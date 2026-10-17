@@ -347,7 +347,7 @@ class Planner:
         best = None
         hit = ""
         # the contact may sit anywhere along the tool face's vertical span: coarse scan upward, then refine down
-        M_, _, _ = self.contact_pose(tool, tp, bp, Ttt, wp0)
+        M_, _n, _c = self.contact_pose(tool, tp, bp, Ttt, wp0)
         tz = M_[:3, :3] @ tp.tangents.T
         v_half = float(sum(abs(tz[2, k]) * tp.extent[k] for k in range(2)))
 
@@ -357,8 +357,15 @@ class Planner:
         dls = [0.0] + [sg * f * h_half for f in (0.5, 0.9) for sg in (-1, 1)]
         dl_cur = [0.0]
 
+        M0_, n0_, c0_ = M_, _n, _c = self.contact_pose(tool, tp, bp, Ttt, wp0)
+        lat0 = np.array([-n0_[1], n0_[0], 0.0])
+        lat0 = lat0 / max(np.linalg.norm(lat0), 1e-9)
+
         def try_dz(dz):
-            M, n_w, c_w = self.contact_pose(tool, tp, bp, Ttt, wp0, dz, dl_cur[0])
+            M = M0_.copy()
+            M[2, 3] += dz
+            M[:3, 3] += lat0 * dl_cur[0]
+            n_w, c_w = n0_, c0_
             eng = self.engagement(tool, tp, M, bp, MB0)
             if eng < MIN_ENGAGE:
                 return None, ""

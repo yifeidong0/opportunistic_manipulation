@@ -298,9 +298,12 @@ class Executor:
 
 def top_down(p, yaw: float = 0.0) -> np.ndarray:
     """TCP pose pointing straight down with jaw-frame yaw (TCP x = world (cos yaw, sin yaw, 0))."""
-    R = np.array([[np.cos(yaw), np.sin(yaw), 0], [np.sin(yaw), -np.cos(yaw), 0], [0, 0, -1.0]]).T
+    c, s = np.cos(yaw), np.sin(yaw)
+    M = np.eye(4)
     # columns: tcp x = (c, s, 0), tcp y = (s, -c, 0), tcp z = (0, 0, -1)
-    return T(p, mat_to_quat(R))
+    M[:3, :3] = np.array([[c, s, 0.0], [s, -c, 0.0], [0.0, 0.0, -1.0]])
+    M[:3, 3] = p
+    return M
 
 
 def tool_pose_world(p, yaw: float) -> np.ndarray:

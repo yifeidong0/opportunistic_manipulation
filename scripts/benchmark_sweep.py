@@ -88,6 +88,8 @@ def main():
     ap.add_argument("--seeds", type=int, nargs="+", required=True)
     ap.add_argument("--out", default="results/bench_v0")
     ap.add_argument("--video-seeds", type=int, nargs="*", default=[])
+    ap.add_argument("--inventory", choices=["default", "heldout"], default="default",
+                    help="heldout: unseen instances of the tool families (generalisation test)")
     a = ap.parse_args()
     out = Path(a.out) / a.task
     (out / "videos").mkdir(parents=True, exist_ok=True)
@@ -99,7 +101,11 @@ def main():
             done.add((r["seed"], r["stage"], r.get("cid")))
     make = TASKS[a.task][0]
     for seed in a.seeds:
-        spec = make(seed)
+        if a.inventory == "heldout":
+            from bdex.assets.tools import heldout_inventory
+            spec = make(seed, tools=heldout_inventory())
+        else:
+            spec = make(seed)
         env = make_env(spec, render=seed in a.video_seeds)
         env.reset(seed=seed)
         tools = tool_table(spec)
