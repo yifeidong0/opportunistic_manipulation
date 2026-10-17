@@ -77,3 +77,13 @@ Every screened-in (tool, grasp, contact-mode) option is executed from the same s
 policies are scored by lookup (success@k under a matched execution budget). Stage 2 starts from the reference state of
 a successful stage 1 of the same seed. Learned scorers: leave-one-seed-out (unseen scenes) and leave-one-tool-out
 (the scored tool never appears in training: unseen geometry).
+
+## D-13 All experiment jobs run in a memory-capped systemd slice (2026-10-18)
+Evidence: the desktop session crashed three times. Kernel logs (`journalctl -b -1 -k`, `-b -2`) show `cicc invoked
+oom-killer` at 00:38 and 00:46 (gsplat JIT-compiling its CUDA kernels with ninja using all 20 cores, ~2.9 GB per
+`cicc`) and, on 2026-10-17 18:26, memory pressure while 18 simulator sweeps ran. The kernel killed VS Code and Chrome
+first (their oom_score_adj is 300, the jobs' 0), and systemd-oomd then killed GNOME session services.
+Fix: `scripts/guard/launch.sh` runs each job as a systemd user unit in `bdex.slice` (MemoryHigh 14G / MemoryMax 18G for
+all jobs, a per-job MemoryMax, no swap, OOMScoreAdjust=1000, MAX_JOBS=2 for compiles); `scripts/guard/queue.py` caps
+parallelism and starts jobs only while MemAvailable > 8 GB. Verified: a job exceeding its cap is killed inside its own
+cgroup ("Finished with result: oom-kill") with nothing else affected. Jobs are no longer children of the Claude session.

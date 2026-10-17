@@ -1,0 +1,10 @@
+online-slot_extract_align-semantic 2500M -- python scripts/run_policies_online.py --task slot_extract_align --policy semantic --seeds 100 101 102 103 104 105 --video
+online-slot_extract_align-learned_lcb 2500M -- python scripts/run_policies_online.py --task slot_extract_align --policy learned_lcb --seeds 100 101 102 103 104 105 --video
+online-recessed_dial_slide-semantic 2500M -- python scripts/run_policies_online.py --task recessed_dial_slide --policy semantic --seeds 100 101 102 103 104 105 --video
+online-recessed_dial_slide-learned_lcb 2500M -- python scripts/run_policies_online.py --task recessed_dial_slide --policy learned_lcb --seeds 100 101 102 103 104 105 --video
+online-edge_lift_seat-semantic 2500M -- python scripts/run_policies_online.py --task edge_lift_seat --policy semantic --seeds 100 101 102 103 104 105 --video
+online-edge_lift_seat-learned_lcb 2500M -- python scripts/run_policies_online.py --task edge_lift_seat --policy learned_lcb --seeds 100 101 102 103 104 105 --video
+online-edge_lift_seat-physical 2500M -- python scripts/run_policies_online.py --task edge_lift_seat --policy physical --seeds 100 101 102 103 104 105 --video
+online-edge_lift_seat-learned 2500M -- python scripts/run_policies_online.py --task edge_lift_seat --policy learned --seeds 100 101 102 103 104 105 --video
+online-edge_lift_seat-random 2500M -- python scripts/run_policies_online.py --task edge_lift_seat --policy random --seeds 100 101 102 103 104 105 --video
+eval-policies-v1 3G -- python scripts/eval_policies.py results/bench_v1
