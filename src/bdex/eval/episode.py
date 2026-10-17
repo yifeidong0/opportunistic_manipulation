@@ -60,6 +60,11 @@ def run_stage_closed_loop(spec, ex, stage: int, choose, budget: int = 3, verbose
         out = run_stage(ex, c, tools[c.tool_id][1], tools[c.tool_id][0], verbose=verbose)
         p, q, _ = measured_B(ex)
         e = ev(spec, p, q)
+        if out.get("checkpoint_B"):              # stage evaluated mid-motion (unstable intermediate state)
+            ck = np.asarray(out["checkpoint_B"])
+            e_ck = ev(spec, ck[:3], ck[3:])
+            e[f"stage{stage}"] = bool(e_ck[f"stage{stage}"])
+            e["checkpoint"] = e_ck
         out.update(cid=c.cid, tool=c.tool_id, grasp=c.grasp.grasp_id, flip=c.flip, features=c.features, eval=e)
         R.attempts.append(out)
         prev = c

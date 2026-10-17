@@ -166,7 +166,73 @@ def eval_recessed_dial_slide(spec: SceneSpec, p, q) -> dict:
                 slide_err=float(max(0.0, g["end_x"] - p[0])), success=bool(seated and upright))
 
 
+# ============================================================================ Task 2: EdgeLiftAndSeat-v0
+def make_edge_lift_seat(seed: int = 0, tools=None, **ov) -> SceneSpec:
+    """B (a thin plate) lies recessed in a tray on a raised platform: its top is level with the tray rim, so it
+    cannot be pinched. Along its near (-x) edge B overhangs a channel cut into the platform; the channel is open at its
+    two ends (along y), where the side walls stop. Stage 1: lift the overhanging edge so B tilts about its far (+x) bottom edge.
+    Stage 2: rotate B on through vertical until it rests on the back support, which leans away by 15-25 deg
+    (seated, leaning: a stable state; a lifted plate below vertical falls back when released)."""
+    r = _rng(seed)
+    P = dict(L=r.uniform(0.09, 0.11), W=r.uniform(0.07, 0.09), T=r.uniform(0.006, 0.009), plat=r.uniform(0.011, 0.014),
+             overhang=r.uniform(0.016, 0.030), clear=0.002, mass=r.uniform(0.05, 0.15), mu_B=r.uniform(0.3, 0.5),
+             back_h=r.uniform(0.11, 0.13), lean_deg=r.uniform(15, 25), x_B=-0.12, y_B=0.0)
+    P.update(ov)
+    L, W, Tt, hp = P["L"], P["W"], P["T"], P["plat"]
+    xB, yB = P["x_B"], P["y_B"]
+    x0, x1 = xB - L / 2, xB + L / 2
+    c, t = P["clear"], 0.01
+    rim = hp + Tt                                  # tray rim level with B's top
+    pf0 = x0 + P["overhang"]                       # platform starts here (channel below the overhang)
+    fx = [
+        _box_part("platform", ((x1 + c - pf0) / 2, W / 2 + c, hp / 2), ((x1 + c + pf0) / 2, yB, hp / 2)),
+        _inclined_support(P["back_h"], t, W / 2 + c + t, x1 + c, yB, P["lean_deg"]),
+        _box_part("side_l", ((x1 + c - x0 + c + 0.02) / 2, t / 2, rim / 2), ((x1 + c + x0 - c - 0.02) / 2, yB + W / 2 + c + t / 2, rim / 2 + 0.0)),
+        _box_part("side_r", ((x1 + c - x0 + c + 0.02) / 2, t / 2, rim / 2), ((x1 + c + x0 - c - 0.02) / 2, yB - W / 2 - c - t / 2, rim / 2 + 0.0)),
+        _box_part("front_lip", (t / 2, W / 2 + c + t, rim / 2), (x0 - c - t / 2, yB, rim / 2)),
+    ]
+    # open the channel ends: the side walls stop above channel height over the overhang
+    for nm, sy in (("side_l", 1), ("side_r", -1)):
+        f = [q for q in fx if q.name == nm][0]
+        fx.remove(f)
+        y = yB + sy * (W / 2 + c + t / 2)
+        fx.append(_box_part(nm, ((x1 + c - pf0) / 2, t / 2, rim / 2), ((x1 + c + pf0) / 2, y, rim / 2)))
+    tgt = Part("target_B", Compound([Box((L / 2, W / 2, Tt / 2))]), ((xB, yB, hp + Tt / 2), (1, 0, 0, 0)), TARGET,
+               P["mu_B"], density=P["mass"] / (L * W * Tt))
+    goal = dict(pivot_x=x1, pivot_z=hp, tilt1_deg=20.0, tilt2_deg=95.0)
+    P.update(goal)
+    cams = [("main", (0.15 + X0 + 0.2 - 0.25, -0.38, 0.30), (xB + 0.02, 0.0, 0.03)), ("side", (xB, -0.40, 0.08), (xB + 0.02, 0.0, 0.04))]
+    return SceneSpec("edge_lift_seat", fx, tgt, tools if tools is not None else default_inventory(), goal, cams, P)
+
+
+def _inclined_support(h, t, half_w, x_pivot, y, lean_deg):
+    """Back support whose inner face starts at the pivot line and leans away from B by lean_deg."""
+    a = np.radians(lean_deg)
+    q = (np.cos(a / 2), 0.0, np.sin(a / 2), 0.0)                  # rotation about +y: top leans toward +x
+    R = quat_to_mat(q)
+    ctr = np.array([x_pivot, y, 0.0]) + R @ np.array([t / 2, 0.0, h / 2])
+    return _box_part("back_support", (t / 2, half_w, h / 2), tuple(ctr), quat=q)
+
+
+def tilt_deg(q) -> float:
+    """Angle between B's normal and world up (deg)."""
+    return float(np.degrees(np.arccos(np.clip(quat_to_mat(q)[2, 2], -1, 1))))
+
+
+def eval_edge_lift_seat(spec: SceneSpec, p, q) -> dict:
+    g = spec.goal
+    tl = tilt_deg(q)
+    R = quat_to_mat(q)
+    # raised edge must be the -x edge (B's x axis tilting up toward +z at the -x end means R[2,0] < 0)
+    toward = R[2, 0] < 0
+    near_support = p[0] >= g["pivot_x"] - spec.params["L"] / 2 - 0.02
+    s1 = tl >= g["tilt1_deg"] and toward
+    s2 = g["tilt2_deg"] <= tl <= 90 + spec.params["lean_deg"] + 8 and toward and near_support
+    return dict(stage1=bool(s1 or s2), stage2=bool(s2), tilt_deg=tl, x=float(p[0]), success=bool(s2))
+
+
 TASKS = {"slot_extract_align": (make_slot_extract_align, eval_slot_extract_align),
+         "edge_lift_seat": (make_edge_lift_seat, eval_edge_lift_seat),
          "recessed_dial_slide": (make_recessed_dial_slide, eval_recessed_dial_slide)}
 
 
@@ -193,6 +259,20 @@ def stage_motion(spec: SceneSpec, stage: int, B_pose):
             return MotionReq([(x, y, yaw + (goal_yaw - yaw) * k / n) for k in range(n + 1)], pivot=(x, y),
                              min_alignment=0.7, press=0.0)
         return MotionReq([(x, y, yaw), (x + 0.5 * (g["end_x"] - x), cy, 0.0), (g["end_x"], cy, 0.0)], min_alignment=0.85)
+    if spec.task == "edge_lift_seat":
+        # B turns about its far bottom edge (world axis along y through the pivot); stage 1 is checked at 25 deg
+        # mid-motion (a lifted plate falls back when released), the same contact continues to ~90 deg (stage 2)
+        from bdex.geometry import T as _T
+        px, pz = g["pivot_x"] + P["clear"], g["pivot_z"]
+        T0 = _T((x, y, P["plat"] + P["T"] / 2), (np.cos(yaw / 2), 0, 0, np.sin(yaw / 2)))
+        angs = np.radians([0, 8, 16, 25, 40, 55, 70, 82, 92, 100]) if stage == 1 else np.radians([0])
+        wps = []
+        for a in angs:
+            c_, s_ = np.cos(a), np.sin(a)
+            Ry = np.array([[c_, 0, s_, 0], [0, 1, 0, 0], [-s_, 0, c_, 0], [0, 0, 0, 1.0]])
+            Tp = _T((px, 0, pz)) @ Ry @ _T((-px, 0, -pz))
+            wps.append(Tp @ T0)
+        return MotionReq(wps, pivot=None, min_alignment=0.5, press=0.0, tool_rotates=False, checkpoint=3)
     raise KeyError(spec.task)
 
 

@@ -98,6 +98,8 @@ class Patch:
     tangents: np.ndarray  # (2, 3) owner frame
 
     sub: float = 0.0      # offset of a contact sub-patch along the face's horizontal tangent (fraction of extent)
+    full_extent: np.ndarray | None = None
+    full_center: np.ndarray | None = None
 
     @property
     def pid(self) -> str:
@@ -152,6 +154,8 @@ class MotionReq:
     pivot: tuple | None = None         # for rotations: world point about which B turns (informative)
     min_alignment: float = 0.80        # cos of the max angle between push direction and contact-point motion
     press: float = 0.004               # push this much beyond the last waypoint (m)
+    tool_rotates: bool = True          # tool follows B rigidly (True) or only translates with the contact point
+    checkpoint: int | None = None      # waypoint index at which an intermediate stage is evaluated (unstable states)
 
 
 @dataclass
@@ -206,7 +210,18 @@ class Planner:
         self.b_z = b_z
         self.b_patches = []
         for p in box_patches("B", b_boxes):
-            if abs(p.normal[2]) >= 0.2 or exposed(p, b_boxes) <= 0.3:
+            if exposed(p, b_boxes) <= 0.3 or p.normal[2] > 0.2:
+                continue
+            if p.normal[2] < -0.8:            # underside: centre + four edge-near sub-patches
+                for k in range(2):
+                    for u in (-0.8, 0.8):
+                        q = Patch(p.owner, p.box, p.axis, p.sign, p.center + p.tangents[k] * u * p.extent[k], p.normal,
+                                  p.extent.copy(), p.tangents)
+                        q.extent[k] = p.extent[k] * 0.2
+                        q.sub = float(u) * (k + 1)
+                        q.full_extent = p.extent.copy()
+                        q.full_center = p.center.copy()
+                        self.b_patches.append(q)
                 continue
             k = int(np.argmin([abs(t[2]) for t in p.tangents]))          # horizontal tangent of the face
             for u in (-0.6, 0.0, 0.6):
@@ -219,6 +234,8 @@ class Planner:
                 self.b_patches.append(q)
 
     def B_world(self, wp) -> np.ndarray:
+        if isinstance(wp, np.ndarray) and wp.shape == (4, 4):
+            return wp
         M = b_pose(wp)
         M[2, 3] = self.b_z
         return M
@@ -231,7 +248,6 @@ class Planner:
             c0 = M0[:3, :3] @ p.center + M0[:3, 3]
             c1 = M1[:3, :3] @ p.center + M1[:3, 3]
             v = c1 - c0
-            v[2] = 0
             if np.linalg.norm(v) < 1e-6:
                 continue
             n_w = M0[:3, :3] @ p.normal
@@ -277,18 +293,30 @@ class Planner:
         b0, b1 = zspan(cb, tb, bp.extent)
         return max(0.0, min(a1, b1) - max(a0, b0))
 
-    def collides(self, tool: Tool, M_tool, Ttt, wp_B, with_B=True, b_margin=0.0005) -> str:
+    def collides(self, tool: Tool, M_tool, Ttt, wp_B, with_B=True, b_margin=0.0005, fix_margin=MARGIN) -> str:
         to = obbs_of(tool.shape.boxes, M_tool)
         go = gripper_obbs(M_tool, Ttt)
         if lowest_z(to) < -0.0005:
             return "tool_below_table"
         if lowest_z(go) < 0.002:
             return "gripper_below_table"
-        if any_overlap(to + go, self.fix, B_aabb=self.fix_aabb):
+        if any_overlap(to + go, self.fix, margin=fix_margin, B_aabb=self.fix_aabb):
             return "fixture"
         if with_B and any_overlap(to + go, obbs_of(self.b_boxes, self.B_world(wp_B)), margin=b_margin):
             return "target"
         return ""
+
+    def push_free(self, tool, poses, Ttt, step=0.004) -> bool:
+        """Swept check of a push path (consecutive tool poses, position-interpolated) against fixtures only."""
+        for Ma, Mb in zip(poses[:-1], poses[1:]):
+            n = max(2, int(np.linalg.norm(Mb[:3, 3] - Ma[:3, 3]) / step) + 1)
+            for s_ in np.linspace(0, 1, n):
+                M = Mb.copy() if s_ > 0.5 else Ma.copy()
+                M[:3, 3] = Ma[:3, 3] + s_ * (Mb[:3, 3] - Ma[:3, 3])
+                if any_overlap(obbs_of(tool.shape.boxes, M) + gripper_obbs(M, Ttt), self.fix, margin=0.0,
+                               B_aabb=self.fix_aabb):
+                    return False
+        return True
 
     def seg_free(self, tool, Ma, Mb, Ttt, wp_B, with_B=True, step=0.006, b_margin=0.0005) -> str:
         n = max(2, int(np.linalg.norm(Mb[:3, 3] - Ma[:3, 3]) / step) + 1)
@@ -427,13 +455,10 @@ class Planner:
                 push[-1] = push[-1].copy()
                 push[-1][:3, 3] += d / np.linalg.norm(d) * req.press
         # screen the swept push path against fixtures only (B moves with the tool)
-        for a, b in zip([M] + push[:-1], push):
-            to = obbs_of(tool.shape.boxes, b)
-            go = gripper_obbs(b, Ttt)
-            if any_overlap(to + go, self.fix, margin=0.0):
-                c.reason = "push_path_hits_fixture"
-                c.features = f
-                return c
+        if not self.push_free(tool, [M] + push, Ttt):
+            c.reason = "push_path_hits_fixture"
+            c.features = f
+            return c
         if self.reach_fn is not None:
             for w in list(chosen[1]) + [M] + push:
                 if not self.reach_fn(w @ inv(Ttt)):
@@ -485,13 +510,16 @@ class Planner:
                 for fl in flips:
                     Ttt = T_tcp_tool(g, fl)
                     for tp in tps:
-                        if abs((Ttt[:3, :3] @ tp.normal)[2]) > 0.2:
-                            continue
                         # the handle is under the fingers: its faces are not functional surfaces
                         if tp.box == 0:
                             continue
+                        mz = (Ttt[:3, :3] @ tp.normal)[2]          # TCP z points down: mz = -1 means face up
                         for bp, al in bps:
-                            out.append(self.evaluate(tool, g, fl, tp, bp, al, req))
+                            if bp.normal[2] < -0.8:
+                                if mz < -0.9:
+                                    out.append(evaluate_under(self, tool, g, fl, tp, bp, al, req))
+                            elif abs(mz) <= 0.2:
+                                out.append(self.evaluate(tool, g, fl, tp, bp, al, req))
         return out
 
 
@@ -628,11 +656,10 @@ def evaluate_slot(planner: "Planner", tool: Tool, grasp: Grasp, flip: bool, bi: 
             c.features = f
             return c
     push = [planner.B_world(wp) @ inv(MB0) @ M for wp in req.waypoints[1:]]
-    for b in push:
-        if any_overlap(obbs_of(tool.shape.boxes, b) + gripper_obbs(b, Ttt), planner.fix, margin=0.0):
-            c.reason = "push_path_hits_fixture"
-            c.features = f
-            return c
+    if not planner.push_free(tool, [M] + push, Ttt):
+        c.reason = "push_path_hits_fixture"
+        c.features = f
+        return c
     if planner.reach_fn is not None:
         for w in [up, above, M] + push:
             if not planner.reach_fn(w @ inv(Ttt)):
@@ -649,4 +676,135 @@ def evaluate_slot(planner: "Planner", tool: Tool, grasp: Grasp, flip: bool, bi: 
     f["push_len"] = 0.0
     c.features = f
     c.feasible = True
+    return c
+
+
+# ----------------------------------------------------------------------------- lifting from below (underside contact)
+def _footprint_overlap(tool, tp: Patch, M_tool, bp: Patch, MB) -> float:
+    """Area (m^2) of the tool face lying under the B face (grid sampling)."""
+    n = 9
+    inside = 0
+    MBi = inv(MB)
+    for u in np.linspace(-1, 1, n):
+        for v in np.linspace(-1, 1, n):
+            q = tp.center + tp.tangents[0] * u * tp.extent[0] + tp.tangents[1] * v * tp.extent[1]
+            qw = M_tool[:3, :3] @ q + M_tool[:3, 3]
+            qb = MBi[:3, :3] @ qw + MBi[:3, 3]
+            d = qb - bp.center
+            a = abs(d @ bp.tangents[0]) <= bp.extent[0] / 0.2 * 1.0 if False else None
+            # the underside patch is a sub-patch: test against the full underside face of B's box
+            if abs(d @ bp.normal) < 0.006:
+                inside += 1 if _in_full_face(qb, bp) else 0
+    return inside / (n * n) * tp.area
+
+
+def _in_full_face(qb, bp: Patch) -> bool:
+    full_ext = bp.full_extent if getattr(bp, "full_extent", None) is not None else bp.extent
+    c = bp.full_center if getattr(bp, "full_center", None) is not None else bp.center
+    d = qb - c
+    return abs(d @ bp.tangents[0]) <= full_ext[0] and abs(d @ bp.tangents[1]) <= full_ext[1]
+
+
+def evaluate_under(planner: "Planner", tool: Tool, grasp: Grasp, flip: bool, tp: Patch, bp: Patch, align: float,
+                   req: MotionReq) -> Candidate:
+    """Slide a tool face (facing up) under a B underside region, then move with the contact point."""
+    c = Candidate(tool.tool_id, grasp, flip, tp, bp)
+    c.mode = "under"
+    Ttt = T_tcp_tool(grasp, flip)
+    wp0 = req.waypoints[0]
+    MB0 = planner.B_world(wp0)
+    n_w = MB0[:3, :3] @ bp.normal
+    c_w = MB0[:3, :3] @ bp.center + MB0[:3, 3]
+    f = dict(align=align, tool_face_area=tp.area, tool_face_exposed=exposed(tp, tool.shape.boxes), tool_mass=tool.mass,
+             grasp_s=grasp.s, pencil=float(grasp.mode == "pencil"))
+    reasons = {}
+    yB = np.arctan2(MB0[1, 0], MB0[0, 0])
+    for k in range(4):
+        e = np.array([np.cos(yB + k * np.pi / 2), np.sin(yB + k * np.pi / 2), 0.0])   # entry direction along B's axes
+        # yaw such that the tool's x axis (handle -> functional end) points along e
+        R0 = (top_down((0, 0, 0), 0.0) @ Ttt)[:3, :3]
+        tx = R0[:, 0]
+        phi = np.arctan2(e[1], e[0]) - np.arctan2(tx[1], tx[0])
+        R = (top_down((0, 0, 0), phi) @ Ttt)[:3, :3]
+        if (R @ tp.normal)[2] < 0.9:
+            reasons["face_not_up"] = 1
+            continue
+        side = np.cross([0, 0, 1.0], e)
+        for back, lat in [(b_, l_) for b_ in np.arange(0.0, 1.0, 0.1) for l_ in (0.0, -0.005, 0.005)]:
+            # tool face centre under the contact point, shifted back along -e and sideways
+            p = c_w + n_w * 0.0008 - R @ tp.center - e * back * 2 * max(tp.extent) + side * lat
+            M = np.eye(4)
+            M[:3, :3] = R
+            M[:3, 3] = p
+            # centre the tool in the free gap below B (arm tracking error is a few mm): lower it by up to 3.5 mm
+            # while its lowest point stays >= 1.5 mm above the table
+            low = lowest_z(obbs_of(tool.shape.boxes, M))
+            M[2, 3] -= max(0.0, min(0.0035, low - 0.0015))
+            ov = _footprint_overlap(tool, tp, M, bp, MB0)
+            if ov < 4e-5:
+                reasons["no_overlap"] = 1
+                continue
+            h = planner.collides(tool, M, Ttt, wp0, b_margin=0.0, fix_margin=0.0003)
+            if h:
+                reasons[h] = 1
+                continue
+            entry = M.copy()
+            entry[:3, 3] -= e * 0.15
+            up = entry.copy()
+            up[2, 3] += planner.z_safe - lowest_z(obbs_of(tool.shape.boxes, entry))
+            bad = planner.seg_free(tool, up, entry, Ttt, wp0, b_margin=CORRIDOR_CLEAR) or \
+                planner.collides(tool, up, Ttt, wp0)
+            if not bad:
+                # slide segment: fixtures with a small margin (the channel is only a few mm taller than the blade)
+                n = 30
+                for s_ in np.linspace(0, 1, n):
+                    Ms = entry.copy()
+                    Ms[:3, 3] = entry[:3, 3] + s_ * (M[:3, 3] - entry[:3, 3])
+                    to = obbs_of(tool.shape.boxes, Ms)
+                    go = gripper_obbs(Ms, Ttt)
+                    if any_overlap(to + go, planner.fix, margin=0.0003, B_aabb=planner.fix_aabb) or lowest_z(to) < -0.0003:
+                        bad = "slide_fixture"
+                        break
+                    if any_overlap(to + go, obbs_of(planner.b_boxes, MB0), margin=0.0):
+                        bad = "slide_target"
+                        break
+            if bad:
+                reasons[bad] = 1
+                continue
+            push = []
+            for wp in req.waypoints[1:]:
+                if req.tool_rotates:
+                    push.append(planner.B_world(wp) @ inv(MB0) @ M)
+                else:
+                    Mi = planner.B_world(wp)
+                    cw_i = Mi[:3, :3] @ bp.center + Mi[:3, 3]
+                    Mt = M.copy()
+                    Mt[:3, 3] += cw_i - c_w
+                    push.append(Mt)
+            hit = not planner.push_free(tool, [M] + push, Ttt)
+            if hit:
+                reasons["push_path_hits_fixture"] = 1
+                continue
+            if planner.reach_fn is not None and not all(planner.reach_fn(w @ inv(Ttt)) for w in [up, entry, M] + push):
+                reasons["ik_unreachable"] = 1
+                continue
+            last = push[-1] if push else M
+            out1 = last.copy()
+            out1[:3, 3] -= e * 0.15
+            out1[2, 3] = min(out1[2, 3], last[2, 3])
+            down = last.copy()
+            down[2, 3] -= 0.004
+            out_up = out1.copy()
+            out_up[2, 3] += 0.10
+            ck = req.checkpoint
+            c.path = [(up, "approach", 0.12), (entry, "approach", 0.08), (M, "slide_in", 0.03)] + \
+                [(w, "push_ck" if ck is not None and i + 1 == ck else "push", 0.03) for i, w in enumerate(push)]
+            c.retreat = [(down, "retreat", 0.03), (out1, "retreat", 0.06), (out_up, "retreat", 0.12)]
+            f.update(overlap_area=float(ov), entry_dir=float(k * 90), back=float(back), lat=float(lat), corridor="slide_in",
+                     corridor_over=0.0, push_len=float(sum(np.linalg.norm(b[:3, 3] - a[:3, 3]) for a, b in zip([M] + push[:-1], push))))
+            c.features = f
+            c.feasible = True
+            return c
+    c.reason = "under:" + ",".join(sorted(reasons))
+    c.features = f
     return c

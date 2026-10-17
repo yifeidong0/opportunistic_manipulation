@@ -32,6 +32,7 @@ def run_stage(ex, cand: Candidate, tool, tool_index: int, settle: int = 6, verbo
         ex.take_tool(cand.tool_id, Ttt, tool_index, tool)
     start_step = ex.step_i
     p0, q0 = T_pq(ex.target_T())
+    checkpoint = None
     ok = transit(ex, cand.path[0][0])
     if verbose:
         print("transit", ok, "tool", ex.tool_T(cand.tool_id)[:3, 3].round(3), "F_fix", round(max(ex.log.f_tool_fixture[-30:]), 1))
@@ -39,6 +40,10 @@ def run_stage(ex, cand: Candidate, tool, tool_index: int, settle: int = 6, verbo
     if ok:
         for M, phase, v in cand.path[1:]:
             ok_i = ex.move_tool(M, speed=v, phase=phase)
+            if phase == "push_ck":
+                ex.hold(3)
+                pc, qc = T_pq(ex.target_T())
+                checkpoint = np.concatenate([pc, qc]).round(5).tolist()
             if verbose:
                 print(phase, ok_i, "tool target", M[:3, 3].round(3), "actual", ex.tool_T(cand.tool_id)[:3, 3].round(3),
                       "B", ex.target_T()[:3, 3].round(3), "F_fix", round(max(ex.log.f_tool_fixture[-20:]), 1), set(ex.log.fixture_hit[-20:]) - {""},
@@ -61,7 +66,7 @@ def run_stage(ex, cand: Candidate, tool, tool_index: int, settle: int = 6, verbo
     p1, q1 = T_pq(ex.target_T())
     L = ex.log
     sl = slice(start_step, ex.step_i)
-    return dict(path_executed=bool(reached), ik_fail=L.ik_fail, steps=ex.step_i - start_step,
+    return dict(path_executed=bool(reached), checkpoint_B=checkpoint, ik_fail=L.ik_fail, steps=ex.step_i - start_step,
                 max_f_tool_B=float(max(L.f_tool_target[sl], default=0.0)),
                 max_f_tool_fixture=float(max(L.f_tool_fixture[sl], default=0.0)),
                 max_f_robot_B=float(max(L.f_robot_target[sl], default=0.0)),

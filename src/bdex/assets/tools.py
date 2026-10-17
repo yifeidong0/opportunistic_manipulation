@@ -111,6 +111,8 @@ def default_inventory() -> list[Tool]:
         pusher("spatula_narrow", blade_w=0.02, blade_t=0.008, drop=0.025, name="butter knife"),
         wedge("wedge_thin", name="putty knife"),
         paddle("paddle_thick", name="ruler"),
+        pusher("offset_pick", neck_len=0.10, blade_w=0.010, blade_l=0.07, blade_t=0.005, drop=0.028, family="offset_pick",
+               name="dental mirror"),
     ]
 
 
@@ -118,7 +120,9 @@ def heldout_inventory() -> list[Tool]:
     """Unseen instances of the same functional families with different proportions."""
     return [
         hook("hook_thin_mid", shaft_len=0.17, shaft_t=0.005, tip_len=0.02, shaft_w=0.016, name="dental pick", split="test_shape"),
-        hook("hook_cranked", shaft_len=0.18, shaft_t=0.006, tip_len=0.014, drop=0.0, name="cable hook", split="test_shape"),
+        hook("hook_cranked", shaft_len=0.18, shaft_t=0.006, tip_len=0.014, drop=0.022, name="cable hook", split="test_shape"),
+        pusher("offset_pick_wide", neck_len=0.11, blade_w=0.014, blade_l=0.06, blade_t=0.004, drop=0.03, family="offset_pick",
+               name="nail file", split="test_shape"),
         pusher("spatula_xwide", blade_w=0.09, blade_l=0.06, blade_t=0.006, drop=0.025, name="pancake turner", split="test_shape"),
         rod("rod_long", length=0.26, t=0.006, name="skewer", split="test_shape"),
         paddle("paddle_thin", t=0.007, w=0.06, name="comb", split="test_shape"),
