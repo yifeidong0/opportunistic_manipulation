@@ -22,7 +22,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from bdex.envs.base import READY_ARM, make_env  # noqa: E402
 from bdex.envs.tasks import TASKS  # noqa: E402
-from bdex.eval.episode import candidates_for, measured_B  # noqa: E402
+from bdex.eval.episode import candidates_for, measured_B, tool_table  # noqa: E402
 from bdex.execution.controller import Executor, top_down  # noqa: E402
 from bdex.execution.rollout import run_stage  # noqa: E402
 
@@ -102,7 +102,7 @@ def main():
         spec = make(seed)
         env = make_env(spec, render=seed in a.video_seeds)
         env.reset(seed=seed)
-        tools = {t.tool_id: (i, t) for i, t in enumerate(spec.tools)}
+        tools = tool_table(spec)
         ex = Executor(env)
         ex.hold(10)
         state0 = env.unwrapped.get_state_dict()

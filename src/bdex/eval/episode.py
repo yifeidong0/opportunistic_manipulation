@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from bdex.assets.tools import grasp_set
+from bdex.assets.tools import Grasp, bare_gripper, grasp_set
 from bdex.envs.tasks import TASKS, planner_for, stage_motion
 from bdex.execution.rollout import run_stage
 from bdex.geometry import T_pq, quat_yaw
@@ -29,18 +29,28 @@ def measured_B(ex):
     return p, q, (float(p[0]), float(p[1]), quat_yaw(q))
 
 
-def candidates_for(spec, ex, stage: int, tools=None, grasps=None):
+def candidates_for(spec, ex, stage: int, tools=None, grasps=None, include_bare=True):
     p, q, b3 = measured_B(ex)
     pl = planner_for(spec, ex.reachable)
     req = stage_motion(spec, stage, b3)
-    C = pl.enumerate(tools if tools is not None else spec.tools, grasps or grasp_set(3), req)
+    tl = tools if tools is not None else spec.tools
+    C = pl.enumerate([t for t in tl if t.tool_id != "bare_gripper"], grasps or grasp_set(3), req)
+    if include_bare and (tools is None or any(t.tool_id == "bare_gripper" for t in tools)):
+        C += pl.enumerate([bare_gripper()], [Grasp(0.0, "bare", "bare")], req)
     return C
+
+
+def tool_table(spec):
+    """tool_id -> (inventory index, Tool); the bare gripper has no inventory slot."""
+    d = {t.tool_id: (i, t) for i, t in enumerate(spec.tools)}
+    d["bare_gripper"] = (-1, bare_gripper())
+    return d
 
 
 def run_stage_closed_loop(spec, ex, stage: int, choose, budget: int = 3, verbose=False) -> StageResult:
     """choose(candidates, attempt, previous_choice) -> Candidate | None (None = give up / safe stop)."""
     ev = TASKS[spec.task][1]
-    tools = {t.tool_id: (i, t) for i, t in enumerate(spec.tools)}
+    tools = tool_table(spec)
     R = StageResult(stage)
     prev = None
     for k in range(budget):
