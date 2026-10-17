@@ -98,7 +98,9 @@ class EffectorEnv(BaseEnv):
     @property
     def _default_human_render_camera_configs(self):
         cams = self.sspec.cameras or [("main", (0.35, -0.45, 0.45), (0.0, 0.05, 0.02))]
-        return [CameraConfig(n, sapien_utils.look_at(list(e), list(t)), 640, 400, 0.9, 0.01, 10) for n, e, t in cams]
+        w, h = self.sspec.params.get("cam_size", (640, 400))
+        fov = self.sspec.params.get("cam_fov", 0.9)
+        return [CameraConfig(n, sapien_utils.look_at(list(e), list(t)), w, h, fov, 0.01, 10) for n, e, t in cams]
 
     def _load_agent(self, options: dict):
         super()._load_agent(options, sapien.Pose(p=list(ROBOT_BASE)))

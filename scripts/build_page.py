@@ -9,12 +9,14 @@ import datetime as dt
 import html
 import json
 import shutil
+import sys
+from collections import defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 SITE = REPO / "results" / "bdex_site"
 MEDIA = SITE / "media"
-BENCH = REPO / "results" / "bench_v0"
+BENCH = REPO / "results" / "bench_v1"
 
 TOOLS = [
     ("hook_thin_long", "thin long hook", "20 cm shaft, 6 mm thick, 16 mm down-tip"),
@@ -28,6 +30,10 @@ TOOLS = [
     ("offset_pick", "offset pick", "1 cm × 5 mm blade, cranked 2.8 cm"),
 ]
 TOOL_NAME = {k: v for k, v, _ in TOOLS}
+TOOL_NAME["bare_gripper"] = "bare gripper"
+sys.path.insert(0, str(REPO / "src"))
+from bdex.assets.tools import heldout_inventory  # noqa: E402
+TOOLS_ALL = dict(TOOL_NAME, **{t.tool_id: f"{t.tool_id.replace('_', ' ')} (unseen)" for t in heldout_inventory()})
 
 
 def rows(task):
@@ -140,42 +146,157 @@ def table(summary, task):
 <h4>Why executed options failed</h4><div class=fms>{bars}</div>"""
 
 
+FAIL_TEXT = {"tool_slipped_in_grasp": "the tool turned/slipped in the fingers",
+             "tool_jammed_on_fixture": "the tool jammed on a fixture",
+             "never_touched_B": "the tool never loaded B",
+             "path_not_executed(IK/tracking)": "the arm could not follow the planned path",
+             "B_moved_wrong(rotation/jam)": "B moved but rotated or jammed"}
+
+
+def failure_mode(r):
+    if not r.get("path_executed"):
+        return "path_not_executed(IK/tracking)"
+    if r.get("grasp_rot_drift_deg", 0) > 5 or r.get("grasp_drift_m", 0) > 0.01:
+        return "tool_slipped_in_grasp"
+    if r.get("max_f_tool_B", 0) < 0.5 and r.get("max_f_robot_B", 0) < 0.5:
+        return "never_touched_B"
+    if r.get("max_f_tool_fixture", 0) > 30:
+        return "tool_jammed_on_fixture"
+    return "B_moved_wrong(rotation/jam)"
+
+
+def auto_clips(task, stage, n_fail=3, seeds=(0, 1, 2)):
+    """One success (most common succeeding tool) + failures from other tools / grasps with distinct failure modes."""
+    rs = [r for r in rows(task) if r.get("video") and r["seed"] in seeds and r["stage"] == stage and (REPO / r["video"]).exists()]
+    k = stage if task != "edge_lift_seat" else 2
+    succ = [r for r in rs if r["eval"].get(f"stage{k}")]
+    fail = [r for r in rs if not r["eval"].get(f"stage{k}")]
+    out = []
+    if succ:
+        tools = defaultdict(int)
+        for r in succ:
+            tools[r["tool"]] += 1
+        best = max(tools, key=tools.get)
+        out.append(min([r for r in succ if r["tool"] == best], key=lambda r: abs(r["grasp_s"])))
+    seen = set()
+    for r in sorted(fail, key=lambda r: (r["tool"] in {o["tool"] for o in out}, r["seed"])):
+        key = (r["tool"], failure_mode(r))
+        if key in seen or len(out) >= 1 + n_fail:
+            continue
+        seen.add(key)
+        out.append(r)
+    return out
+
+
+def clip_row(task, r):
+    url = copy(REPO / r["video"], f"{task}_{Path(r['video']).name}")
+    stage = r["stage"]
+    k = stage if task != "edge_lift_seat" else 2
+    okk = bool(r["eval"].get(f"stage{k}"))
+    mode = {"slot": "seated in the groove", "face": "face push", "under": "lift from below"}[r["mode"]]
+    why = "" if okk else f"<br><span class=why>{FAIL_TEXT[failure_mode(r)]}</span>"
+    if task == "edge_lift_seat":
+        ck = (r["eval"].get("checkpoint") or {}).get("tilt_deg")
+        ttl = f"Seed {r['seed']}: lift (tilt at checkpoint {ck:.0f}°) and seat (final tilt {r['eval']['tilt_deg']:.0f}°)" if ck is not None else f"Seed {r['seed']}"
+    else:
+        ttl = f"Seed {r['seed']}, stage {stage}"
+    return f"""<figure class="clip">
+  <video src="{url}" controls muted loop playsinline preload="metadata"></video>
+  <figcaption><span class="tag {'ok' if okk else 'bad'}">{'succeeded' if okk else 'failed'}</span>
+  <b>{TOOL_NAME.get(r['tool'], r['tool'])}</b> · {grasp_label(r)} · {mode}<br><span class="meta">{html.escape(ttl)} · {fmt_eval(r)}</span>{why}</figcaption>
+</figure>"""
+
+
+def policy_table(pol):
+    if not pol:
+        return "<p class=note>Policy evaluation pending.</p>"
+    names = dict(random="Random feasible option", semantic="Semantic: tool by name, generic grasp",
+                 geometry_generic_grasp="Geometry only, generic grasp", physical="Physical: joint tool + face + grasp (rule)",
+                 learned_seed="Learned scorer (unseen scenes)", learned_tool="Learned scorer (unseen tool)",
+                 single_best_tool="Single best tool for both stages", bare_gripper="Bare gripper (no tool)",
+                 oracle="Oracle (any executed option)")
+    out = ""
+    for task, T in pol.items():
+        P = T["policies"]
+        head = "".join(f"<th>{c}</th>" for c in ("Stage 1", "Stage 2", "Full task", "Full task, 3 tries"))
+        body = ""
+        for k, lab in names.items():
+            if k not in P:
+                continue
+            v = P[k]
+            cells = ""
+            for c in ("stage1@1", "stage2@1", "full@1", "full@3"):
+                x = v.get(c)
+                cells += f"<td style='--p:{x if x is not None else 0:.2f}'>{'—' if x is None else f'{x:.2f}'}</td>"
+            body += f"<tr><th class=rowh>{lab}</th>{cells}</tr>"
+        out += (f"<h3>{TASK_TITLE[task]} <span class=meta>({len(T['seeds'])} seeds)</span></h3>"
+                f"<div class=tablebox><table class=heat><thead><tr><th></th>{head}</tr></thead><tbody>{body}</tbody></table></div>")
+    return out
+
+
+TAKEAWAYS = "<li><span>(filled after the v1 sweeps)</span></li>"
+TASK_TITLE = {"slot_extract_align": "SlotExtractAlign", "recessed_dial_slide": "RecessedDialAndSlide", "edge_lift_seat": "EdgeLiftAndSeat"}
+
+
+def heldout_table(summ):
+    if not summ:
+        return "<p class=note>Held-out tool sweep pending.</p>"
+    out = ""
+    for task, T in summ.items():
+        seeds = len(T["seeds"])
+        rows_ = ""
+        for k in ("1", "2"):
+            for t, v in T["by_tool"][k].items():
+                if v["n_options"]:
+                    rows_ += (f"<tr><td>{TASK_TITLE[task]}</td><td>stage {k}</td><td>{TOOLS_ALL.get(t, t)}</td>"
+                              f"<td>{v['seeds_solved']}/{seeds}</td><td>{v['option_success'] * 100:.0f}% of {v['n_options']}</td></tr>")
+        out += rows_
+    return (f"<div class=tablebox><table><thead><tr><th>Task</th><th>Stage</th><th>Unseen tool</th><th>Seeds solved</th>"
+            f"<th>Options that worked</th></tr></thead><tbody>{out}</tbody></table></div>")
+
+
 def main():
     SITE.mkdir(parents=True, exist_ok=True)
     if MEDIA.exists():
         shutil.rmtree(MEDIA)
     summary = json.loads((BENCH / "summary.json").read_text()) if (BENCH / "summary.json").exists() else {}
+    pol = json.loads((BENCH / "policies.json").read_text()) if (BENCH / "policies.json").exists() else {}
+    hsum_p = REPO / "results/bench_heldout/summary.json"
+    hsum = json.loads(hsum_p.read_text()) if hsum_p.exists() else {}
     img = {t: copy(REPO / f"results/smoke/{t}_2.png", f"scene_{t}.png")
            for t in ("slot_extract_align", "edge_lift_seat", "recessed_dial_slide") if (REPO / f"results/smoke/{t}_2.png").exists()}
-    T1, T3 = "slot_extract_align", "recessed_dial_slide"
-    t1 = "".join([
-        clip(T1, "s0_st1_hook_thin_long_top+0mm_face.mp4", "Stage 1: the thin hook travels over B under the roof, drops behind it and pulls it out"),
-        clip(T1, "s0_st2_spatula_wide_top+0mm_face.mp4", "Stage 2: the wide spatula slides B under the shelf into the dock"),
-        clip(T1, "s0_st2_spatula_narrow_top+0mm_face.mp4", "Stage 2: a 2 cm blade at the same contact lets B spin"),
-        clip(T1, "s0_st2_hook_thin_long_top+0mm_face.mp4", "Stage 2: the hook tip (12 mm contact) also spins B"),
-        clip(T1, "s0_st2_paddle_thick_top+34mm_face.mp4", "Stage 2: thick paddle held at the front jams on the shelf"),
-    ])
-    t3 = "".join([
-        clip(T3, "s0_st1_spatula_narrow_pencil+0mm_slot.mp4", "Stage 1: a blade seated in the groove turns B like a screwdriver"),
-        clip(T3, "s0_st1_rod_thin_pencil+0mm_slot.mp4", "Stage 1: an 8 mm rod in the same groove cannot transmit the moment"),
-        clip(T3, "s0_st1_spatula_narrow_pencil+34mm_slot.mp4", "Stage 1: same blade, grasped at the front of the handle: the tool twists in the fingers"),
-        clip(T3, "s0_st2_rod_thin_pencil+0mm_face.mp4", "Stage 2: the rod pushes B along the guide into the end pocket"),
-        clip(T3, "s0_st2_wedge_thin_pencil+0mm_face.mp4", "Stage 2: the wedge stalls 6 cm short"),
-    ])
-    t2 = "".join([
-        clip_file(REPO / "results/smoke/t2_s2.mp4", "t2_success.mp4", "Offset pick slides under the overhang, lifts, and walks B up onto the leaning support",
-                  True, "seed 2 · tilt 23.7° at the stage-1 checkpoint, 107.7° seated at the end"),
-        clip_file(REPO / "results/smoke/t2_s1.mp4", "t2_fail.mp4", "Same plan on seed 1: the blade passes under B but B does not lift", False,
-                  "seed 1 · tilt 0° (lift failure under investigation)"),
-    ])
-    full = "".join([
-        clip_file(REPO / "results/smoke/t3_blade.mp4", "t3_full.mp4", "RecessedDialAndSlide, both stages, one tool (narrow blade)", True,
-                  "stage 1 in the groove (yaw error 1.1°), stage 2 face push (4 mm from the end)"),
-    ])
+    T1, T2, T3 = "slot_extract_align", "edge_lift_seat", "recessed_dial_slide"
+    sec = {}
+    for task, stages in ((T1, (1, 2)), (T3, (1, 2)), (T2, (1,))):
+        parts = []
+        for st in stages:
+            cl = auto_clips(task, st)
+            if cl:
+                lab = "Both stages (one continuous contact)" if task == T2 else f"Stage {st}"
+                parts.append(f"<h3>{lab}</h3><div class=grid2>" + "".join(clip_row(task, r) for r in cl) + "</div>")
+        sec[task] = "".join(parts)
+    full = clip_file(REPO / "results/smoke/t3_blade.mp4", "t3_full.mp4", "RecessedDialAndSlide, both stages in one episode, narrow blade",
+                     True, "closed loop: stage 1 in the groove (yaw error 1.1°), stage 2 face push (4 mm from the end)")
+    gs = ""
+    gm = REPO / "results/gs/slot_s2/metrics.json"
+    if gm.exists():
+        M = json.loads(gm.read_text())
+        orb = clip_file(REPO / "results/gs/slot_s2/orbit.mp4", "gs_orbit.mp4", "Novel-view orbit rendered from the fitted Gaussian splat",
+                        True, f"{M['n_gaussians']:,} Gaussians, {M['iters']} iterations")
+        hv = sorted((REPO / "results/gs/slot_s2").glob("heldout_*.png"))[:2]
+        ims = "".join(f"<figure class=clip><img src='{copy(h, 'gs_' + h.name)}' alt='held-out view: ground truth left, splat render right'>"
+                      f"<figcaption><span class=meta>held-out view {h.stem[-3:]}: simulator render (left) vs splat (right)</span></figcaption></figure>" for h in hv)
+        gs = (f"<p>Held-out views (1 in 8 never used for fitting): mean PSNR <b>{M['heldout_psnr']:.1f} dB</b> over "
+              f"{M['n_test']} views; {M['n_train']} training views.</p><div class=grid2>{orb}{ims}</div>")
+    from bdex.envs.tasks import TASKS as _T
+    from bdex.stages.oracle import oracle_specs
+    ex_spec = oracle_specs(_T[T1][0](2))[0].to_json()
     page = TEMPLATE.format(generated=dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
-                           img1=img.get(T1, ""), img2=img.get("edge_lift_seat", ""), img3=img.get(T3, ""),
-                           t1=t1, t2=t2, t3=t3, full=full,
-                           tab1=table(summary, T1), tab3=table(summary, T3),
+                           img1=img.get(T1, ""), img2=img.get(T2, ""), img3=img.get(T3, ""),
+                           t1=sec[T1], t2=sec[T2], t3=sec[T3], full=full,
+                           tab1=table(summary, T1), tab2=table(summary, T2), tab3=table(summary, T3),
+                           takeaways=TAKEAWAYS, policies=policy_table(pol), heldout=heldout_table(hsum), gs=gs,
+                           stagespec=html.escape(json.dumps(json.loads(ex_spec), indent=1)),
                            tools="".join(f"<tr><td>{n}</td><td>{d}</td></tr>" for _, n, d in TOOLS))
     (SITE / "index.html").write_text(page)
     print("wrote", SITE / "index.html", len(list(MEDIA.iterdir())), "media files")
@@ -238,53 +359,54 @@ table.heat td.na {{ color:var(--muted); font-size:11.5px; background:transparent
 .pipe div::before {{ counter-increment:p; content:counter(p); font-family:var(--f-mono); color:var(--accent); display:block; }}
 .status td:first-child {{ white-space:nowrap; font-family:var(--f-mono); font-size:12px; }}
 .pill {{ font-family:var(--f-mono); font-size:11px; padding:1px 7px; border-radius:999px; background:var(--chip); }}
+.why {{ color:var(--bad); font-size:12.5px; }}
+.rowh {{ text-transform:none; letter-spacing:0; font-family:var(--f-body); font-size:13px; color:var(--fg); white-space:normal; }}
+pre.code {{ background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:12px; overflow-x:auto; font-family:var(--f-mono); font-size:12px; line-height:1.45; max-height:420px; }}
+.clip img {{ width:100%; display:block; }}
 </style>
 <div class=wrap>
 <header style="display:grid;gap:12px">
   <div class=eyebrow>Borrowed dexterity · sequential object-as-effector manipulation · simulation · updated {generated}</div>
   <h1>Borrowed Dexterity</h1>
-  <p>Can a robot with a plain parallel-jaw gripper reason from the effect a target object B needs, stage by stage, to which everyday object to pick up as a temporary end-effector, which surface of it to use, and how to grasp it so that surface stays useful? This page shows the first deliverable of the plan: a three-task ManiSkill benchmark where the stages genuinely need different contact capabilities, executed on the lab robot model (xArm7 + UFACTORY gripper) with every candidate tested in physics.</p>
+  <p>Can a robot with a plain parallel-jaw gripper reason from the effect a target object B needs, stage by stage, to which everyday object to pick up as a temporary end-effector, which surface of it to use, and how to grasp it so that surface stays useful? This page reports the first deliverables of the plan on the lab robot model (xArm7 + UFACTORY gripper): a three-task physics benchmark, a geometry-only planner that proposes tool × surface × grasp × contact candidates, sweeps where every candidate is executed in physics, and a comparison of selection methods.</p>
+  <p class=note>Contents: takeaways · setup · the three tasks (scene, videos of successes and failures, sweep table) · selection methods compared · unseen tools · the stage-requirement format · first step toward video-reconstructed scenes · status.</p>
 </header>
 
-<section><div class=rule><div class=eyebrow>Takeaways so far</div></div>
-<ol class=take>
-<li><span>Three two-stage tasks run in physics with no shortcuts: B moves only by contact; success is read from B's measured pose. All three have successful oracle executions; the plate task (stage 2) is new and has been run on 3 seeds only.</span></li>
-<li><span>The choice of contact geometry decides the outcome, as designed: only a thin long hook extracts B from the roofed trench; in the dial task only a blade seated in the groove turns B (rod in the same groove: 0/10 seeds); broad faces dock B square while narrow contacts spin it (≈ 82–89° yaw error).</span></li>
-<li><span>The grasp is part of the affordance: the same blade grasped at the front of its handle twists in the fingers (57°) and fails; a thick paddle held at the front jams on the shelf at ≈ 300 N, held at the rear it docks B.</span></li>
-<li><span>Not yet: tool switching is rarely <i>required</i> (the best single tool solves most seeds when its best grasp is known), but tools differ strongly in <i>reliability</i> (dock: wide spatula 92% of options vs hook 30%). The dock is being tightened so stage 2 discriminates more.</span></li>
-</ol></section>
+<section><div class=rule><div class=eyebrow>Takeaways</div></div>
+<ol class=take id=take>{takeaways}</ol></section>
 
 <section><div class=rule><div class=eyebrow>Setup</div><h2>Robot, tool pool, and the selection chain</h2></div>
-<p>xArm7 with the UFACTORY xArm Gripper (85 mm stroke), PhysX CPU at 500 Hz. Tools are procedural rigid bodies (boxes) with a 2 cm graspable handle; the selector never reads their names. Tool acquisition is abstracted by a tool changer between stages (tool placed between the open jaws, jaws close, grasp settles physically); the grasp offset along the handle and the grasp mode (top / pencil) are chosen per candidate.</p>
-<div class=tablebox><table><thead><tr><th>Tool</th><th>Geometry</th></tr></thead><tbody>{tools}</tbody></table></div>
+<p>xArm7 with the UFACTORY xArm Gripper (85 mm stroke), PhysX CPU at 500 Hz. Tools are procedural rigid bodies with a 2 cm graspable handle; the selector never reads their names. Between stages a tool changer places the next tool between the open jaws at the chosen grasp (offset along the handle, top or pencil grasp, flipped or not); the grasp settles physically before anything touches B, and B moves only by contact.</p>
+<div class=tablebox><table><thead><tr><th>Tool</th><th>Geometry</th></tr></thead><tbody>{tools}<tr><td>bare gripper</td><td>closed fingers, 32 × 66 mm</td></tr></tbody></table></div>
 <div class=pipe>
-<div>Stage requirement on B: required B motion (SE(2) / SE(3) waypoints) from the measured pose</div>
-<div>Contacts on B: faces whose push direction matches the motion; grooves (two-sided) for rotations; undersides for lifts</div>
-<div>Tool × functional face × grasp (offset, top/pencil, flip) × yaw</div>
-<div>Geometric screen: engagement, oriented-box collisions of tool + gripper with fixtures/B/table along approach corridors and swept push paths, IK reach</div>
-<div>Execute in physics; verify stage from B's measured state; re-plan from the new state (budget 3)</div>
+<div>Required motion of B for the stage (from its measured pose)</div>
+<div>Contacts on B: faces whose push direction fits the motion; grooves (two-sided, for turning); undersides (for lifting)</div>
+<div>Tool × functional face × grasp × yaw</div>
+<div>Geometric screen: engagement depth, collisions of tool + gripper with fixtures / B / table along approach corridors and swept push paths, IK reach</div>
+<div>Execute in physics, verify from B's measured state, re-plan (budget 3)</div>
 </div>
 </section>
 
 <section><div class=rule><div class=eyebrow>Task 1</div><h2>SlotExtractAlign: pull out of a roofed trench, then dock under a shelf</h2></div>
 <div class=scene><img src="{img1}" alt="SlotExtractAlign scene: roofed trench and shelf dock">
 <div class=stages>
-<div class=stg><b>Stage 1 · extract</b>B sits deep in a trench with a roof; the gap above B is 3–4 cm and the only usable face is B's back face. The tool must travel over B under the roof, drop into the 2.6–3.4 cm gap behind it and pull. Bare fingers and thick tools cannot enter.</div>
-<div class=stg><b>Stage 2 · align and dock</b>Push B sideways through a funnel into a pocket under a 2.6–3.2 cm shelf, within a few mm and 5° of yaw.</div>
+<div class=stg><b>Stage 1 · extract</b>B sits deep in a trench with a roof; the gap above B is 3.2–4 cm and the only usable face is B's back face. The tool must travel over B under the roof, drop into the 2.6–3.4 cm gap behind it and pull. Fingers and thick tools cannot enter.</div>
+<div class=stg><b>Stage 2 · align and dock</b>Push B sideways through a funnel into a pocket under a low shelf, within 2.5–5 mm and 5° of yaw.</div>
 </div></div>
-<div class=grid2>{t1}</div>
-<h3>Benchmark sweep (10 seeds, every screened-in tool × grasp executed)</h3>
+{t1}
+<h3>Sweep: every screened-in tool × grasp executed</h3>
 {tab1}
 </section>
 
 <section><div class=rule><div class=eyebrow>Task 3</div><h2>RecessedDialAndSlide: turn a slotted puck in a deep recess, then slide it out along a guide</h2></div>
 <div class=scene><img src="{img3}" alt="RecessedDialAndSlide scene: deep circular recess with exit guide">
 <div class=stages>
-<div class=stg><b>Stage 1 · rotate</b>B (11 × 8.5 cm) sits misaligned by 35–80° in a 7–9 cm deep recess with 1.5 mm clearance. It can only leave when aligned with the guide (±3°). A screw-head groove on top is the place to apply a moment.</div>
+<div class=stg><b>Stage 1 · rotate</b>B (11 × 8.5 cm) is misaligned by 35–80° in a 7–9 cm deep recess with 1.5 mm clearance and can only leave when aligned with the guide (±3°). A screw-head groove on top is where a moment can be applied.</div>
 <div class=stg><b>Stage 2 · slide</b>Push B along the guide into the end pocket.</div>
 </div></div>
-<div class=grid2>{t3}{full}</div>
-<h3>Benchmark sweep (10 seeds)</h3>
+{t3}
+<div class=grid2>{full}</div>
+<h3>Sweep</h3>
 {tab3}
 </section>
 
@@ -292,18 +414,41 @@ table.heat td.na {{ color:var(--muted); font-size:11.5px; background:transparent
 <div class=scene><img src="{img2}" alt="EdgeLiftAndSeat scene: flush plate in tray with leaning back support">
 <div class=stages>
 <div class=stg><b>Stage 1 · lift</b>The plate is flush with the tray rim (cannot be pinched). Its near edge overhangs a 1.6–3 cm channel open at both ends; a thin cranked blade must slide in under the edge and lift it (≥ 20°).</div>
-<div class=stg><b>Stage 2 · seat</b>Keep lifting through vertical until B rests on the support that leans 15–25° away. A plate lifted below vertical falls back when released, so this task forces one continuous contact: stage 1 is measured mid-motion.</div>
+<div class=stg><b>Stage 2 · seat</b>Keep lifting through vertical until B rests on the support that leans 15–25° away. A plate lifted below vertical falls back when released, so a tool switch between the stages is impossible here: one continuous contact, stage 1 measured mid-motion.</div>
 </div></div>
-<div class=grid2>{t2}</div>
-<p class=note>Benchmark sweep for this task is running next.</p>
+{t2}
+<h3>Sweep</h3>
+{tab2}
+</section>
+
+<section><div class=rule><div class=eyebrow>Selection</div><h2>Which candidate to execute? Methods compared on the executed options</h2></div>
+<p>Every screened-in option was executed from the same start, so a method's first choice can be scored by lookup. Values are success rates over scene seeds with one attempt per stage ("Full task, 3 tries": up to three ranked options per stage). "Learned" is a small network over the planner's geometric and grasp features plus tool geometry, trained on the other seeds (unseen scenes) or without any data of the tool it scores (unseen tool).</p>
+{policies}
+</section>
+
+<section><div class=rule><div class=eyebrow>Generalisation</div><h2>Unseen tool shapes</h2></div>
+<p>The same sweep with a different inventory: new proportions of the hook, spatula, rod, paddle and pick families (never used to design the tasks).</p>
+{heldout}
+</section>
+
+<section><div class=rule><div class=eyebrow>Stage requirements</div><h2>What the planner is told: object-centric, tool-independent</h2></div>
+<p>A StageSpec states what must happen to B (transition, contact regions and normals, motion and phases, force direction), with every length computed from the scene and force magnitudes left to simulation. A validator rejects malformed or invented quantities. Example (Task 1, stage 1, seed 2):</p>
+<pre class=code>{stagespec}</pre>
+</section>
+
+<section><div class=rule><div class=eyebrow>Exploration</div><h2>Toward scenes reconstructed from video: Gaussian-splat toolchain check</h2></div>
+<p>First step of the video → reconstructed scene → tool choice → RL direction. A benchmark scene is "captured" from 96 viewpoints in the simulator (a walk-around with known poses), a 3D Gaussian splat is fitted on the laptop GPU, and views never used for fitting are rendered and compared. A real capture would replace the known poses with structure-from-motion; the physics scene would still use fitted collision geometry.</p>
+{gs}
 </section>
 
 <section><div class=rule><div class=eyebrow>Status</div><h2>Where the plan stands</h2></div>
 <div class=tablebox><table class=status><tbody>
-<tr><td>Stage 0</td><td>Orphan branch, xArm7 + UFACTORY gripper agent, procedural tools, IK executor with tool changer, contact telemetry, videos <span class=pill>done</span></td></tr>
-<tr><td>Stage 1</td><td>Three tasks with oracle executions; sweeps for Tasks 1 and 3; Task 2 sweep and tightened Task 1 dock next <span class=pill>in progress</span></td></tr>
-<tr><td>Stage 2</td><td>Geometry-derived candidate patches, slot detection, exposure tests <span class=pill>partial</span>; YCB / curated meshes <span class=pill>not started</span></td></tr>
-<tr><td>Stage 3–5</td><td>StageSpec schema and oracle specs, baselines (bare gripper, semantic name, geometry-only, generic grasp, single tool), learned scorer on held-out tools <span class=pill>next</span></td></tr>
+<tr><td>Stage 0</td><td>Branch, robot agent, tools, executor, tool changer, telemetry, videos <span class=pill>done</span></td></tr>
+<tr><td>Stage 1</td><td>Three tasks with physics-validated executions and full sweeps <span class=pill>done (v1)</span></td></tr>
+<tr><td>Stage 2</td><td>Geometry-derived patches, groove detection, exposure tests <span class=pill>done</span>; YCB / scanned meshes <span class=pill>not started</span></td></tr>
+<tr><td>Stage 3</td><td>StageSpec schema, validator, oracle specs <span class=pill>done</span>; language-model decomposition <span class=pill>needs API key</span></td></tr>
+<tr><td>Stage 4–5</td><td>Baselines and learned scorer, offline on executed options <span class=pill>first pass</span></td></tr>
+<tr><td>Stage 6</td><td>Video / splat / RL <span class=pill>design + toolchain check</span></td></tr>
 </tbody></table></div>
 </section>
 </div>
