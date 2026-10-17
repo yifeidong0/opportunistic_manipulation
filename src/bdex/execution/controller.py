@@ -66,6 +66,7 @@ class Executor:
         self.T_world_root = _pose_to_T(self.robot.pose)
         self.qmask = np.array([1] * 7 + [0] * (len(self.qpos()) - 7), dtype=np.int32)
         self.held: str | None = None
+        self.bare = False
         self.T_tcp_tool: np.ndarray | None = None
         self.grip = GRIP_OPEN
         self.log = Log()
@@ -229,9 +230,16 @@ class Executor:
 
     # ---------------------------------------------------------------- tool changer
     def take_tool(self, tid: str, T_tcp_tool: np.ndarray, tool_index: int, tool=None, settle: int = 12):
-        """Tool changer: place tool `tid` in the open jaws at grasp T_tcp_tool, close, settle physically."""
+        """Tool changer: place tool `tid` in the open jaws at grasp T_tcp_tool, close, settle physically.
+        tid == "bare_gripper": no tool, the closed fingers are the effector."""
         if self.held is not None:
             self.return_tool()
+        if tid == "bare_gripper":
+            self.phase = "tool_change"
+            self.grip = GRIP_CLOSED
+            self.hold(10)
+            self.held, self.T_tcp_tool, self.bare = None, T_tcp_tool, True
+            return
         self.phase = "tool_change"
         actor = self.u.tools[tid]
         self.grip = GRIP_OPEN
@@ -259,6 +267,10 @@ class Executor:
 
     def return_tool(self):
         self.phase = "tool_change"
+        if self.held is None:
+            self.bare, self.T_tcp_tool = False, None
+            self.grip = GRIP_OPEN
+            return
         tid = self.held
         self.grip = GRIP_OPEN
         self.hold(4)

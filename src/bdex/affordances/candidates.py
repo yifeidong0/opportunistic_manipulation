@@ -180,15 +180,20 @@ class Candidate:
 
 
 def T_tcp_tool(grasp: Grasp, flip: bool) -> np.ndarray:
+    if grasp.mode == "bare":
+        M = np.eye(4)
+        M[:3, :3] = np.array([[1, 0, 0], [0, -1, 0], [0, 0, -1]], float)      # tool z up = -TCP z
+        return M if not flip else T((0, 0, 0), (0, 0, 0, 1)) @ M
     M = grasp.T_tcp_tool()
     if flip:
         M = T((0, 0, 0), (0, 0, 0, 1)) @ M          # 180 deg about the approach axis
     return M
 
 
-def gripper_obbs(T_world_tool: np.ndarray, Ttt: np.ndarray):
+def gripper_obbs(T_world_tool: np.ndarray, Ttt: np.ndarray, skip_fingers: bool = False):
     Tw_tcp = T_world_tool @ inv(Ttt)
-    return [(Tw_tcp[:3, :3] @ np.asarray(c) + Tw_tcp[:3, 3], Tw_tcp[:3, :3], np.asarray(h)) for c, h in GRIPPER_OBBS]
+    obbs = GRIPPER_OBBS[1:] if skip_fingers else GRIPPER_OBBS
+    return [(Tw_tcp[:3, :3] @ np.asarray(c) + Tw_tcp[:3, 3], Tw_tcp[:3, :3], np.asarray(h)) for c, h in obbs]
 
 
 def b_pose(wp) -> np.ndarray:
@@ -511,7 +516,7 @@ class Planner:
                     Ttt = T_tcp_tool(g, fl)
                     for tp in tps:
                         # the handle is under the fingers: its faces are not functional surfaces
-                        if tp.box == 0:
+                        if tp.box == tool.params.get("handle_box", 0):
                             continue
                         mz = (Ttt[:3, :3] @ tp.normal)[2]          # TCP z points down: mz = -1 means face up
                         for bp, al in bps:

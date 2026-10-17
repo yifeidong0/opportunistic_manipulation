@@ -41,7 +41,7 @@ def make_slot_extract_align(seed: int = 0, tools=None, **ov) -> SceneSpec:
     P = dict(L=r.uniform(0.09, 0.11), W=r.uniform(0.045, 0.055), H=r.uniform(0.018, 0.024),
              gap_top=r.uniform(0.032, 0.040), gap_back=r.uniform(0.026, 0.034), clear=0.003,
              mass=r.uniform(0.08, 0.2), mu_B=r.uniform(0.3, 0.5), x_B=0.13 + X0, y_B=r.uniform(-0.01, 0.01),
-             dock_y=r.uniform(0.155, 0.175), dock_depth=r.uniform(0.015, 0.025), dock_clear=r.uniform(0.004, 0.007),
+             dock_y=r.uniform(0.155, 0.175), dock_depth=r.uniform(0.015, 0.025), dock_clear=r.uniform(0.0025, 0.005),
              shelf_gap=0.008)
     P.update(ov)
     L, W, H = P["L"], P["W"], P["H"]
@@ -98,7 +98,7 @@ def eval_slot_extract_align(spec: SceneSpec, p, q) -> dict:
     ex, ey = abs(p[0] - xd), yd - p[1]
     yaw = yaw_err_deg(q)
     upright = abs(quat_to_mat(q)[2, 2]) > 0.98
-    seated = (ey <= 0.008) and (ex <= g["dock_clear"] + 0.002) and yaw <= 6.0 and upright
+    seated = (ey <= 0.008) and (ex <= g["dock_clear"] + 0.002) and yaw <= 5.0 and upright
     return dict(stage1=bool(out1), stage2=bool(seated), dock_err_x=float(ex), dock_err_y=float(ey), yaw_err_deg=yaw,
                 success=bool(seated))
 

@@ -67,6 +67,11 @@ def run_option(env, spec, state, c, tools, stage, video_path=None, every=3):
     out = run_stage(ex, c, tools[c.tool_id][1], tools[c.tool_id][0])
     p, q, _ = measured_B(ex)
     e = TASKS[spec.task][1](spec, p, q)
+    if out.get("checkpoint_B"):          # intermediate stage measured mid-motion (EdgeLiftAndSeat)
+        ck = np.asarray(out["checkpoint_B"])
+        e_ck = TASKS[spec.task][1](spec, ck[:3], ck[3:])
+        e["stage1"] = bool(e_ck["stage1"])
+        e["checkpoint"] = e_ck
     if video_path and ex.log.frames:
         imageio.mimsave(video_path, ex.log.frames, fps=20 // every * 2)
     out.update(stage=stage, cid=c.cid, tool=c.tool_id, family=tools[c.tool_id][1].family, grasp=c.grasp.grasp_id,
@@ -102,7 +107,8 @@ def main():
         ex.hold(10)
         state0 = env.unwrapped.get_state_dict()
         stage_states = {1: state0}
-        for stage in (1, 2):
+        stages = (1,) if a.task == "edge_lift_seat" else (1, 2)      # one continuous contact covers both stages
+        for stage in stages:
             if stage not in stage_states:
                 break
             env.unwrapped.set_state_dict(stage_states[stage])

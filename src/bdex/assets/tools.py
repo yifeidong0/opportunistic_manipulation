@@ -20,6 +20,7 @@ HANDLE_HALF = (0.05, 0.01, 0.01)
 
 @dataclass
 class Tool:
+    """params["handle_box"]: index of the box held by the jaws (default 0); None for the bare gripper."""
     tool_id: str
     family: str                 # semantic label (baselines and reports only)
     display_name: str           # randomised everyday-ish name for the semantic baseline
@@ -100,6 +101,14 @@ def paddle(tool_id, length=0.14, w=0.05, t=0.012, name="paddle", split="train") 
     return Tool(tool_id, "paddle", name, Compound(b), dict(length=length, w=w, t=t), split=split)
 
 
+def bare_gripper() -> Tool:
+    """The robot's own closed fingers as the effector (no tool). Shape = closed-finger envelope in a frame whose
+    origin is the TCP, z up (measured from the xArm Gripper collision meshes). `handle_box=None`: every face is usable."""
+    t = Tool("bare_gripper", "bare_gripper", "fingers", Compound([Box((0.016, 0.033, 0.034), (0, 0, 0.031), role="fingers")]),
+             dict(handle_box=None), density=1.0)
+    return t
+
+
 def default_inventory() -> list[Tool]:
     """v0 pool: families x sizes. Display names are deliberately not geometric (semantic-baseline bait)."""
     return [
@@ -151,6 +160,9 @@ class Grasp:
     def T_tcp_tool(self) -> np.ndarray:
         # TCP frame (xArm): z = approach (out of the fingers), y = jaw closing direction.
         M = np.eye(4)
+        if self.mode == "bare":
+            M[:3, :3] = np.array([[1, 0, 0], [0, -1, 0], [0, 0, -1]], float)
+            return M
         if self.mode == "top":
             R = np.array([[1, 0, 0], [0, -1, 0], [0, 0, -1]], float)       # columns: tool x, y, z in TCP frame
         elif self.mode == "pencil":

@@ -28,7 +28,8 @@ def transit(ex, M_tool_first: np.ndarray):
 def run_stage(ex, cand: Candidate, tool, tool_index: int, settle: int = 6, verbose: bool = False) -> dict:
     """Take the candidate's tool at its grasp (tool changer), follow the corridor, push, retreat."""
     Ttt = T_tcp_tool(cand.grasp, cand.flip)
-    if ex.held != cand.tool_id or ex.T_tcp_tool is None or not np.allclose(ex.T_tcp_tool, Ttt):
+    same = (ex.held == cand.tool_id) or (cand.tool_id == "bare_gripper" and ex.bare)
+    if not same or ex.T_tcp_tool is None or not np.allclose(ex.T_tcp_tool, Ttt):
         ex.take_tool(cand.tool_id, Ttt, tool_index, tool)
     start_step = ex.step_i
     p0, q0 = T_pq(ex.target_T())
