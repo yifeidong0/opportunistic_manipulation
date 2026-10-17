@@ -29,6 +29,7 @@ SEMANTIC = {
     ("recessed_dial_slide", 1): ["key", "knife", "screwdriver", "pick", "chopstick"],
     ("recessed_dial_slide", 2): ["spatula", "ruler", "knife", "chopstick"],
     ("edge_lift_seat", 1): ["putty knife", "knife", "spatula", "file", "pick"],
+    ("edge_lift_seat", 2): ["putty knife", "knife", "spatula", "file", "pick"],      # same continuous contact
 }
 
 FEATS = ["align", "engage", "tool_face_area", "tool_face_exposed", "lever_arm", "lever_vert", "grasp_s", "pencil",
