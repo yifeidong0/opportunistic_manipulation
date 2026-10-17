@@ -9,6 +9,8 @@ import datetime as dt
 import html
 import json
 import shutil
+
+import numpy as np
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -99,7 +101,7 @@ def clip(task, suffix, title, note=""):
     src = REPO / r["video"]
     url = copy(src, f"{task}_{Path(r['video']).name}")
     ok = r["stage_success"]
-    mode = {"slot": "seated in the groove", "face": "face push", "under": "lift from below"}[r["mode"]]
+    mode = {"slot": "seated in the groove", "face": "face push", "under": "lift from below", "press": "press-and-drag"}.get(r["mode"], r["mode"])
     return f"""<figure class="clip">
   <video src="{url}" controls muted loop playsinline preload="metadata"></video>
   <figcaption><span class="tag {'ok' if ok else 'bad'}">{'stage succeeded' if ok else 'stage failed'}</span>
@@ -200,7 +202,7 @@ def clip_row(task, r):
     stage = r["stage"]
     k = stage if task not in ONE_PASS else 2
     okk = bool(r["eval"].get(f"stage{k}"))
-    mode = {"slot": "seated in the groove", "face": "face push", "under": "lift from below"}[r["mode"]]
+    mode = {"slot": "seated in the groove", "face": "face push", "under": "lift from below", "press": "press-and-drag"}.get(r["mode"], r["mode"])
     why = "" if okk else f"<br><span class=why>{FAIL_TEXT[failure_mode(r)]}</span>"
     if task in ONE_PASS:
         ck = (r["eval"].get("checkpoint") or {}).get("tilt_deg")
@@ -241,6 +243,157 @@ def policy_table(pol):
     return out
 
 
+def boot(x, n=2000):
+    x = np.asarray(x, float)
+    if len(x) == 0:
+        return (float("nan"),) * 3
+    rng = np.random.default_rng(0)
+    m = [x[rng.integers(0, len(x), len(x))].mean() for _ in range(n)]
+    return float(x.mean()), float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5))
+
+
+def online_section():
+    f = REPO / "results/online_v1/summary.json"
+    if not f.exists():
+        return "<p class=note>Online episodes pending.</p>"
+    S = json.loads(f.read_text())
+    names = dict(physical="Physical rule (joint tool + face + grasp)", learned="Learned scorer", learned_lcb="Learned, risk-aware (ensemble lower bound)",
+                 random="Random feasible option", semantic="Semantic: tool by name, generic grasp")
+    head = "".join(f"<th>{TASK_TITLE[t]}</th>" for t in S)
+    body = ""
+    for pol, lab in names.items():
+        cells = ""
+        for t in S:
+            e = S[t].get(pol)
+            if not e:
+                cells += "<td>—</td>"
+                continue
+            eps = [json.loads(l) for l in (REPO / f"results/online_v1/{t}/episodes.jsonl").read_text().splitlines()
+                   if l.strip() and json.loads(l)["policy"] == pol]
+            m, lo, hi = boot([float(x["success"]) for x in eps])
+            cells += f"<td style='--p:{m:.2f}'><span class=big>{sum(x['success'] for x in eps)}/{len(eps)}</span><span class=small>95% CI {lo:.2f}–{hi:.2f}</span></td>"
+        body += f"<tr><th class=rowh>{lab}</th>{cells}</tr>"
+    vids = []
+    for t, pol, cap, ok in (("slot_extract_align", "physical", "Physical rule: middle grasps, hook then wide spatula", True),
+                            ("slot_extract_align", "learned", "Learned scorer: prefers end-of-handle / flipped grasps, the tool twists in the fingers", False)):
+        for l in (REPO / f"results/online_v1/{t}/episodes.jsonl").read_text().splitlines():
+            e = json.loads(l)
+            if e["policy"] == pol and e.get("video") and bool(e["success"]) == ok and (REPO / e["video"]).exists():
+                vids.append(clip_file(REPO / e["video"], f"online_{t}_{pol}_{e['seed']}.mp4", cap, ok,
+                                      f"new scene seed {e['seed']} · " + " → ".join(f"{s.get('tool')} ({s.get('grasp')})" for s in e["stages"])))
+                break
+    return (f"<div class=tablebox><table class=heat><thead><tr><th></th>{head}</tr></thead><tbody>{body}</tbody></table></div>"
+            f"<p class=note>Six new scene seeds per task (100–105, never used for training), one execution per stage, stage 2 starts from whatever stage 1 actually left. "
+            f"Intervals: bootstrap over seeds.</p><div class=grid2>{''.join(vids)}</div>")
+
+
+def v2_section():
+    sys.path.insert(0, str(REPO / "src"))
+    from bdex.assets.everyday import all_everyday, silicone_spatula
+    objs = all_everyday() + [silicone_spatula()]
+    rows_ = ""
+    for t in objs:
+        lo, hi = t.shape.aabb()
+        dims = " × ".join(f"{v * 100:.1f}" for v in sorted(hi - lo, reverse=True))
+        rows_ += f"<tr><td>{t.params.get('room', '').replace('_', ' ')}</td><td>{t.display_name}</td><td>{dims} cm</td><td>{t.mass * 1000:.0f} g</td><td>{t.friction:.1f}</td></tr>"
+    obj_tab = (f"<div class=tablebox><table><thead><tr><th>Room</th><th>Object</th><th>Bounding box</th><th>Mass</th><th>Friction</th></tr></thead>"
+               f"<tbody>{rows_}</tbody></table></div>")
+    img_c = copy(REPO / "results/smoke/couch_phone_0.png", "scene_couch.png") if (REPO / "results/smoke/couch_phone_0.png").exists() else ""
+    cf = REPO / "results/bench_v2/couch_phone/rows.jsonl"
+    couch = ""
+    if cf.exists():
+        R = [json.loads(l) for l in cf.read_text().splitlines() if l.strip()]
+        scr = [r for r in R if r.get("cid") == "__screen__"]
+        ex = [r for r in R if r.get("cid") != "__screen__"]
+        ok = sum(bool(r["eval"].get("stage1")) for r in ex)
+        press = [r for r in ex if r["mode"] == "press"]
+        fmax = np.median([r["max_f_tool_B"] for r in press]) if press else 0
+        clips = "".join(clip_row("couch_phone", r) for r in [r for r in ex if r.get("video") and (REPO / r["video"]).exists()][:3])
+        couch = (f"<p>{len(scr)} scenes; geometric screen: {sum(1 for r in scr if r['screen']['feasible'] > 0)} scenes with at least one executable option. "
+                 f"{len(ex)} executed options, {ok} succeeded. Press-and-drag with steel / wood / plastic objects pressed the phone with a median "
+                 f"{fmax:.0f} N and never moved it: the friction condition μ(object, phone) &gt; μ(phone, floor) fails for these materials "
+                 f"(the planner's physics model flags them, see below). The grippy silicone spatula and the hook ends rarely fit the low "
+                 f"clearance with the robot's wrist geometry.</p><div class=grid2>{clips}</div>")
+    prop = clip_file(REPO / "results/smoke/prop_s0.mp4", "prop_s0.mp4", "PropAndStand: the butter knife lifts the board to 22°, then is released as a prop",
+                     False, "the knife topples and the board falls back flat (negative result, see note)")
+    return f"""<p>Everyday effectors with real dimensions (kitchen, office, living room), modelled as rigid compound boxes; the planner sees only their geometry and friction.</p>
+{obj_tab}
+<h3>CouchPhoneRetrieve: a phone under the sofa (parameterised crossover scene)</h3>
+<div class=scene><img src="{img_c}" alt="Phone under a sofa"><div class=stages>
+<div class=stg><b>What varies</b>Sofa clearance 2.2–4 cm (what fits), how deep the phone lies 3–11 cm (what reaches), floor friction 0.25 / 0.45 / 0.7 (whether friction press-and-drag can work). Goal: 3 cm of the phone sticks out past the sofa front.</div>
+<div class=stg><b>Candidate effectors</b>Hook-like ends behind the far edge (coat hanger, bent fork tines, a tilted ruler whose tip drops behind the phone), or press-and-drag on the top face with a grippy object (silicone spatula).</div></div></div>
+{couch}
+<h3>PropAndStand: leave the wedge as a prop (designed, negative so far)</h3>
+<div class=grid2>{prop}</div>
+<p class=note>A prop lying flat must be thicker than the 11–14 mm gap it slid through, so a released flat wedge cannot hold the board; a working prop needs an object inserted thin and turned on edge (a credit card twisted upright) or an environment ledge.</p>"""
+
+
+def physics_section():
+    pe = REPO / "results/bench_v1/physics_eval.json"
+    xo = REPO / "results/crossover/summary.json"
+    out = """<p>For each candidate the planner now computes how much contact force (or groove torque) the grasp can pass to B before the tool slips, twists or tilts between the pads (soft-finger limits, pad and tool friction, 70 N per finger), from the moment arm between grasp and contact; and the margin to what moving B needs (B's mass and friction). Failures in the benchmark are dominated by jams and impacts rather than steady friction, so the transmissible force itself is also used as a robustness score.</p>"""
+    if pe.exists():
+        E = json.loads(pe.read_text())
+        pr = ""
+        fmt = lambda x: "—" if x is None else f"{x:.2f}"
+        for t, v in E["prediction"].items():
+            pr += (f"<tr><td>{TASK_TITLE.get(t, t)}</td><td>{v['n']}</td><td>{v['grasp_fail_rate'] * 100:.0f}%</td>"
+                   f"<td>{fmt(v['auc_cap_vs_no_grasp_failure'])}</td><td>{fmt(v['auc_cap_vs_success'])}</td></tr>")
+        out += (f"<h3>Does the transmissible force predict what happens?</h3><div class=tablebox><table><thead><tr><th>Task</th><th>Executed options</th>"
+                f"<th>Grasp failures</th><th>AUC: capacity vs no grasp failure</th><th>AUC: capacity vs stage success</th></tr></thead><tbody>{pr}</tbody></table></div>")
+        sel = E["selection"]
+        names = dict(geometry="Geometry only", rule="Hand-written physical rule", physics="Physics-aware (margin, alignment, transmissible force)",
+                     learned="Learned (geometry features)", **{"learned+phys": "Learned + physics features"}, random="Random option", oracle="Oracle")
+        head = "".join(f"<th>{TASK_TITLE.get(t, t)} <span class=meta>({E['n_groups'][t]} groups)</span></th>" for t in sel)
+        body = ""
+        for k, lab in names.items():
+            cells = "".join(f"<td style='--p:{sel[t][k][0]:.2f}'><span class=big>{sel[t][k][0]:.2f}</span><span class=small>{sel[t][k][1]:.2f}–{sel[t][k][2]:.2f}</span></td>"
+                            if k in sel[t] else "<td>—</td>" for t in sel)
+            body += f"<tr><th class=rowh>{lab}</th>{cells}</tr>"
+        dif = "".join(f"<li>{TASK_TITLE.get(t, t)}: " + "; ".join(f"{k} {v[0]:+.2f} [{v[1]:+.2f}, {v[2]:+.2f}]" for k, v in d.items()) + "</li>"
+                      for t, d in E["paired_diff"].items())
+        out += (f"<h3>One try per stage: which option to execute (paired groups, 95% bootstrap CI)</h3>"
+                f"<div class=tablebox><table class=heat><thead><tr><th></th>{head}</tr></thead><tbody>{body}</tbody></table></div>"
+                f"<p class=note>Groups: one (scene, stage[, physical variant]) start state; every screened-in option was executed from it. Paired differences:</p><ul class=note>{dif}</ul>")
+    if xo.exists():
+        X = json.loads(xo.read_text())
+        out += crossover_chart(X)
+    return out
+
+
+def crossover_chart(X):
+    """Inline SVG: success of rear / middle / front grasps vs B mass, one panel per (task family, friction)."""
+    html_ = "<h3>Crossover sweep: B's mass and friction vs which grasp still works</h3><div class=grid2>"
+    colors = {"rear": "var(--c1)", "middle": "var(--c2)", "front": "var(--c3)"}
+    for fam, entries in X.items():
+        for mu in sorted({e["mu"] for e in entries}):
+            E = [e for e in entries if e["mu"] == mu]
+            ms = [e["mass"] for e in E]
+            W, H, L, B = 420, 220, 44, 36
+            xs = lambda m: L + (m - min(ms)) / max(1e-9, max(ms) - min(ms)) * (W - L - 16) if len(ms) > 1 else W / 2
+            ys = lambda v: H - B - v * (H - B - 14)
+            svg = f"<svg viewBox='0 0 {W} {H}' width='100%' role='img' aria-label='success vs mass'>"
+            for v in (0, 0.5, 1):
+                svg += f"<line x1='{L}' x2='{W - 10}' y1='{ys(v)}' y2='{ys(v)}' stroke='var(--line)'/><text x='{L - 6}' y='{ys(v) + 4}' text-anchor='end' font-size='11' fill='var(--muted)'>{v:.1f}</text>"
+            for m in ms:
+                svg += f"<text x='{xs(m)}' y='{H - B + 16}' text-anchor='middle' font-size='11' fill='var(--muted)'>{m:g} kg</text>"
+            for g, col in colors.items():
+                pts = [(xs(e["mass"]), ys(e["by_grasp"].get(g, 0))) for e in E if g in e["by_grasp"]]
+                if pts:
+                    svg += f"<polyline fill='none' stroke='{col}' stroke-width='2.5' points='{' '.join(f'{a:.1f},{b:.1f}' for a, b in pts)}'/>"
+                    svg += "".join(f"<circle cx='{a:.1f}' cy='{b:.1f}' r='3.5' fill='{col}'/>" for a, b in pts)
+            gf = [(xs(e["mass"]), ys(e["grasp_failure_rate"])) for e in E]
+            svg += f"<polyline fill='none' stroke='var(--bad)' stroke-dasharray='4 3' stroke-width='1.5' points='{' '.join(f'{a:.1f},{b:.1f}' for a, b in gf)}'/>"
+            svg += "</svg>"
+            title = {"slot": "SlotExtractAlign dock (stage 2)", "dial": "RecessedDialAndSlide turn (stage 1)"}.get(fam, fam)
+            best = ", ".join(f"{e['mass']:g} kg: {e['best'].replace('|', ' ')}" for e in E)
+            html_ += (f"<figure class=clip><div style='padding:10px'>{svg}</div><figcaption><b>{title}, μ_B = {mu}</b><br>"
+                      f"<span class=meta>share of executed options that succeed, by grasp position on the handle: "
+                      f"<span style='color:var(--c1)'>rear</span> · <span style='color:var(--c2)'>middle</span> · <span style='color:var(--c3)'>front</span>; "
+                      f"dashed red: grasp failures</span><br><span class=meta>best option: {best}</span></figcaption></figure>")
+    return html_ + "</div>"
+
+
 TAKEAWAYS = "".join(f"<li><span>{t}</span></li>" for t in [
     "Three two-stage tasks run in physics with no shortcuts (B moves only by contact, success read from B's measured pose); each has physically valid successful executions on the xArm7 model, and every screened-in tool × grasp option was executed: 1,074 options over 12 seeds per task.",
     "Contact geometry decides the outcome as designed: only thin long hooks can extract B from the roofed trench (bare fingers and thick tools never pass the screen); only a blade seated in the groove turns the puck (rod in the same groove: 1/12 seeds); broad faces dock B square while 1–2 cm contacts spin it 80–89°; only thin cranked picks lift the flush plate, and the narrow spatula only where the channel is wide enough.",
@@ -248,7 +401,8 @@ TAKEAWAYS = "".join(f"<li><span>{t}</span></li>" for t in [
     "Choosing by geometry beats choosing by name or using one tool everywhere: on SlotExtractAlign geometry-aware selection completes 12/12 scenes with one try per stage, name-based choice 0/12 (it ranks the thick hook as high as the thin one), the single best tool 0/12, random 45 %. On unseen tool shapes the learned scorer keeps 6/6, the hand-written physical rule drops to 2/6.",
     "Not solved: RecessedDialAndSlide is solvable in only 7/12 scenes by any option and selectors reach 2–3 of them; tool switching is strictly required in 3/12 SlotExtract scenes (elsewhere tools differ in reliability, e.g. dock 86 % vs 19 % of options). EdgeLift forbids switching (B falls back when released).",
 ])
-TASK_TITLE = {"slot_extract_align": "SlotExtractAlign", "recessed_dial_slide": "RecessedDialAndSlide", "edge_lift_seat": "EdgeLiftAndSeat"}
+TASK_TITLE = {"slot_extract_align": "SlotExtractAlign", "recessed_dial_slide": "RecessedDialAndSlide", "edge_lift_seat": "EdgeLiftAndSeat",
+              "couch_phone": "CouchPhoneRetrieve", "prop_and_stand": "PropAndStand"}
 
 
 def heldout_table(summ):
@@ -308,7 +462,8 @@ def main():
                            img1=img.get(T1, ""), img2=img.get(T2, ""), img3=img.get(T3, ""),
                            t1=sec[T1], t2=sec[T2], t3=sec[T3], full=full,
                            tab1=table(summary, T1), tab2=table(summary, T2), tab3=table(summary, T3),
-                           takeaways=TAKEAWAYS, policies=policy_table(pol), heldout=heldout_table(hsum), gs=gs,
+                           takeaways=TAKEAWAYS, policies=policy_table(pol), online=online_section(), v2=v2_section(),
+                           physics=physics_section(), heldout=heldout_table(hsum), gs=gs,
                            stagespec=html.escape(json.dumps(json.loads(ex_spec), indent=1)),
                            tools="".join(f"<tr><td>{n}</td><td>{d}</td></tr>" for _, n, d in TOOLS))
     (SITE / "index.html").write_text(page)
@@ -322,14 +477,14 @@ TEMPLATE = """<title>Borrowed Dexterity</title>
 <style>
 :root {{
   --bg:#f5f4f0; --surface:#fffefb; --fg:#1d1f22; --muted:#5d6168; --line:#dedbd2; --chip:#ece9e1;
-  --accent:#b3541e; --ok:#2f7d4a; --bad:#b33a3a; --heat:179,84,30;
+  --accent:#b3541e; --ok:#2f7d4a; --bad:#b33a3a; --heat:179,84,30; --c1:#3a6ea5; --c2:#b3541e; --c3:#2f7d4a;
   --f-body:"IBM Plex Sans", system-ui, sans-serif; --f-mono:"IBM Plex Mono", ui-monospace, monospace;
 }}
 @media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{
   --bg:#141517; --surface:#1b1d20; --fg:#e8e6e1; --muted:#a3a39d; --line:#2e3135; --chip:#25282c;
-  --accent:#e08a4f; --ok:#66c08a; --bad:#ec7a7a; --heat:224,138,79; color-scheme:dark; }} }}
+  --accent:#e08a4f; --ok:#66c08a; --bad:#ec7a7a; --heat:224,138,79; --c1:#7fa8d9; --c2:#e08a4f; --c3:#66c08a; color-scheme:dark; }} }}
 :root[data-theme="dark"] {{ --bg:#141517; --surface:#1b1d20; --fg:#e8e6e1; --muted:#a3a39d; --line:#2e3135; --chip:#25282c;
-  --accent:#e08a4f; --ok:#66c08a; --bad:#ec7a7a; --heat:224,138,79; color-scheme:dark; }}
+  --accent:#e08a4f; --ok:#66c08a; --bad:#ec7a7a; --heat:224,138,79; --c1:#7fa8d9; --c2:#e08a4f; --c3:#66c08a; color-scheme:dark; }}
 body {{ background:var(--bg); color:var(--fg); font-family:var(--f-body); font-size:15px; line-height:1.55; }}
 .wrap {{ max-width:1080px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); padding-block:28px 64px; display:grid; gap:44px; }}
 h1,h2,h3,h4 {{ margin:0; text-wrap:balance; font-weight:600; }}
@@ -437,6 +592,18 @@ pre.code {{ background:var(--surface); border:1px solid var(--line); border-radi
 <section><div class=rule><div class=eyebrow>Selection</div><h2>Which candidate to execute? Methods compared on the executed options</h2></div>
 <p>Every screened-in option was executed from the same start, so a method's first choice can be scored by lookup. Values are success rates over scene seeds with one attempt per stage ("Full task, 3 tries": up to three ranked options per stage). "Learned" is a small network over the planner's geometric and grasp features plus tool geometry, trained on the other seeds (unseen scenes) or without any data of the tool it scores (unseen tool).</p>
 {policies}
+</section>
+
+<section><div class=rule><div class=eyebrow>Online check</div><h2>Closed-loop episodes on new scenes</h2></div>
+{online}
+</section>
+
+<section><div class=rule><div class=eyebrow>Physics-aware grounding</div><h2>How much force can the grasp pass to B?</h2></div>
+{physics}
+</section>
+
+<section><div class=rule><div class=eyebrow>Benchmark v2</div><h2>Everyday objects as effectors</h2></div>
+{v2}
 </section>
 
 <section><div class=rule><div class=eyebrow>Generalisation</div><h2>Unseen tool shapes</h2></div>
