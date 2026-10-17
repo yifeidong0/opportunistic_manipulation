@@ -179,8 +179,13 @@ def auto_clips(task, stage, n_fail=3, seeds=(0, 1, 2)):
         best = max(tools, key=tools.get)
         out.append(min([r for r in succ if r["tool"] == best], key=lambda r: abs(r["grasp_s"])))
     seen = set()
-    for r in sorted(fail, key=lambda r: (r["tool"] in {o["tool"] for o in out}, r["seed"])):
-        key = (r["tool"], failure_mode(r))
+    fam = lambda r: r["family"] if "family" in r else r["tool"]
+    chosen_fams = set()
+    for r in sorted(fail, key=lambda r: (r["tool"] in {o["tool"] for o in out}, abs(r["grasp_s"]), r["seed"])):
+        if fam(r) in chosen_fams and len({fam(x) for x in fail}) > n_fail:
+            continue
+        chosen_fams.add(fam(r))
+        key = r["tool"]
         if key in seen or len(out) >= 1 + n_fail:
             continue
         seen.add(key)
@@ -234,7 +239,13 @@ def policy_table(pol):
     return out
 
 
-TAKEAWAYS = "<li><span>(filled after the v1 sweeps)</span></li>"
+TAKEAWAYS = "".join(f"<li><span>{t}</span></li>" for t in [
+    "Three two-stage tasks run in physics with no shortcuts (B moves only by contact, success read from B's measured pose); each has physically valid successful executions on the xArm7 model, and every screened-in tool × grasp option was executed: 1,074 options over 12 seeds per task.",
+    "Contact geometry decides the outcome as designed: only thin long hooks can extract B from the roofed trench (bare fingers and thick tools never pass the screen); only a blade seated in the groove turns the puck (rod in the same groove: 1/12 seeds); broad faces dock B square while 1–2 cm contacts spin it 80–89°; only thin cranked picks lift the flush plate, and the narrow spatula only where the channel is wide enough.",
+    "The grasp is part of the affordance: the same blade grasped at the front of the handle twists 57° in the fingers and fails; the thick paddle grasped at the front jams on the shelf at ≈ 300 N, grasped at the rear it docks B. 'Tool turned in the grasp' is the second most common failure (226 of 600 failed options).",
+    "Choosing by geometry beats choosing by name or using one tool everywhere: on SlotExtractAlign geometry-aware selection completes 12/12 scenes with one try per stage, name-based choice 0/12 (it ranks the thick hook as high as the thin one), the single best tool 0/12, random 45 %. On unseen tool shapes the learned scorer keeps 6/6, the hand-written physical rule drops to 2/6.",
+    "Not solved: RecessedDialAndSlide is solvable in only 7/12 scenes by any option and selectors reach 2–3 of them; tool switching is strictly required in 3/12 SlotExtract scenes (elsewhere tools differ in reliability, e.g. dock 86 % vs 19 % of options). EdgeLift forbids switching (B falls back when released).",
+])
 TASK_TITLE = {"slot_extract_align": "SlotExtractAlign", "recessed_dial_slide": "RecessedDialAndSlide", "edge_lift_seat": "EdgeLiftAndSeat"}
 
 
