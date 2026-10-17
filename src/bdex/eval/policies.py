@@ -64,9 +64,9 @@ def ok(r, stage):
     return bool(r["eval"].get(f"stage{stage}"))
 
 
-def tool_descriptors(tool_id: str, tool_patch: str) -> dict:
+def tool_descriptors(tool_id: str, tool_patch: str, tool=None) -> dict:
     """Geometry of the tool and of the box carrying the functional face (no names)."""
-    t = TOOLS[tool_id]
+    t = tool if tool is not None else TOOLS[tool_id]
     lo, hi = t.shape.aabb()
     dims = np.sort(hi - lo)
     try:
@@ -82,7 +82,7 @@ def tool_descriptors(tool_id: str, tool_patch: str) -> dict:
 def feature_vector(r) -> np.ndarray:
     f = r.get("features", {})
     v = [float(f.get(k, 0.0) or 0.0) for k in FEATS]
-    d = tool_descriptors(r["tool"], r.get("tool_patch", ""))
+    d = r.get("tool_geom") or tool_descriptors(r["tool"], r.get("tool_patch", ""))
     v += list(d.values())
     v += [float(r.get("mode") == m) for m in ("face", "slot", "under")]
     v += [float(r.get("flip", False))]
@@ -104,7 +104,7 @@ def score_physical(r):
     """Contact fit + wrench/grasp terms: broad faces for translations (resist B yaw), deep groove fill for moments,
     small moment arms between grasp and contact (tool twisting in the fingers), mid-handle grasps."""
     f = r.get("features", {})
-    d = tool_descriptors(r["tool"], r.get("tool_patch", ""))
+    d = r.get("tool_geom") or tool_descriptors(r["tool"], r.get("tool_patch", ""))
     s = score_geometry(r)
     s += 30 * min(d["part_w"], 0.07)                       # contact width
     s -= 3.0 * f.get("lever_vert", 0) * (1 - f.get("pencil", 0))
@@ -150,6 +150,12 @@ def ranked(policy, task, stage, options, all_tool_ids, rng=None, model=None, bes
         return out
     if policy == "physical":
         return sorted(options, key=lambda r: -score_physical(r))
+    if policy == "physics":           # physics-aware grounding: margin >= 1, push alignment, transmissible force
+        def key(r):
+            f = r.get("features", {})
+            return (float(f.get("phys_margin", 0) >= 1.0), round(f.get("align", 0), 1), f.get("phys_cap_log", -6),
+                    -abs(f.get("grasp_s", 0)))
+        return sorted(options, key=key, reverse=True)
     if policy in ("learned", "learned_lcb"):
         if not options:
             return []

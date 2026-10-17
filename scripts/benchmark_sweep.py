@@ -76,6 +76,9 @@ def run_option(env, spec, state, c, tools, stage, video_path=None, every=3):
         e["checkpoint"] = e_ck
     if video_path and ex.log.frames:
         imageio.mimsave(video_path, ex.log.frames, fps=20 // every * 2)
+    from bdex.eval.policies import tool_descriptors
+    out.update(tool_geom={k: float(v) for k, v in tool_descriptors(c.tool_id, c.tool_patch.pid, tools[c.tool_id][1]).items()},
+               inventory_split=tools[c.tool_id][1].split)
     out.update(stage=stage, cid=c.cid, tool=c.tool_id, family=tools[c.tool_id][1].family, grasp=c.grasp.grasp_id,
                grasp_mode=c.grasp.mode, grasp_s=c.grasp.s, flip=c.flip, mode=c.mode, b_patch=c.b_patch.pid,
                tool_patch=c.tool_patch.pid, features={k: v for k, v in c.features.items()}, eval=e,
@@ -94,7 +97,7 @@ def main():
     ap.add_argument("--only-stage1", action="store_true", help="sweep stage 1 only")
     ap.add_argument("--stage1-ref-only", action="store_true",
                     help="stage 1: execute options (best geometric first) only until one succeeds; sweep stage 2 fully")
-    ap.add_argument("--inventory", choices=["default", "heldout"], default="default",
+    ap.add_argument("--inventory", choices=["default", "heldout", "proc-low", "proc-high", "proc-any"], default="default",
                     help="heldout: unseen instances of the tool families (generalisation test)")
     a = ap.parse_args()
     out = Path(a.out) / a.task
@@ -111,7 +114,10 @@ def main():
         k, v = kv.split("=")
         ov[k] = float(v)
     for seed in a.seeds:
-        if a.inventory == "heldout":
+        if a.inventory.startswith("proc-"):
+            from bdex.assets.tools import sample_inventory
+            spec = make(seed, tools=sample_inventory(seed, 3, a.inventory[5:]), **ov)
+        elif a.inventory == "heldout":
             from bdex.assets.tools import heldout_inventory
             spec = make(seed, tools=heldout_inventory(), **ov)
         else:

@@ -46,9 +46,10 @@ def auc(score, label):
     return float((pos[:, None] > neg[None, :]).mean() + 0.5 * (pos[:, None] == neg[None, :]).mean())
 
 
-def score_phys(r):
+def score_phys(r):            # identical to policies.ranked("physics")
     f = r["features"]
-    return (float(f.get("phys_margin", 0) >= 1.0), round(f.get("align", 0), 1), f.get("phys_cap_log", -6))
+    return (float(f.get("phys_margin", 0) >= 1.0), round(f.get("align", 0), 1), f.get("phys_cap_log", -6),
+            -abs(f.get("grasp_s", 0)))
 
 
 def boot_ci(x, n=2000, seed=0):

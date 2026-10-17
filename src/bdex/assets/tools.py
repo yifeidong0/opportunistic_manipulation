@@ -203,3 +203,40 @@ def grasp_set(n: int = 3, modes=("top", "pencil")) -> list[Grasp]:
 
 def to_dict(t: Tool) -> dict:
     return asdict(t)
+
+
+# ----------------------------------------------------------------------------- procedural families (generalisation)
+FAMILY_RANGES = {
+    "hook": dict(shaft_len=(0.06, 0.26), shaft_t=(0.004, 0.018), shaft_w=(0.008, 0.02), tip_len=(0.008, 0.028)),
+    "pusher": dict(neck_len=(0.06, 0.14), blade_w=(0.01, 0.10), blade_l=(0.04, 0.10), blade_t=(0.003, 0.012), drop=(0.0, 0.035)),
+    "rod": dict(length=(0.10, 0.28), t=(0.005, 0.016)),
+}
+
+
+def sample_tool(rng: np.random.Generator, family: str, idx: int, region: str = "any") -> Tool:
+    """Draw one procedural tool. region = "low" / "high" restricts the family's *key* shape parameter (thickness for
+    hooks and rods, blade width for pushers) to the lower / upper half of its range: used for held-out geometry splits."""
+    R = {k: list(v) for k, v in FAMILY_RANGES[family].items()}
+    key = {"hook": "shaft_t", "pusher": "blade_w", "rod": "t"}[family]
+    lo, hi = R[key]
+    mid = 0.5 * (lo + hi)
+    if region == "low":
+        R[key] = [lo, mid]
+    elif region == "high":
+        R[key] = [mid, hi]
+    p = {k: float(rng.uniform(a, b)) for k, (a, b) in R.items()}
+    tid = f"p{family}_{idx:03d}"
+    if family == "hook":
+        return hook(tid, family="hook", name="hook", split=region, **p)
+    if family == "pusher":
+        return pusher(tid, family="flat_pusher", name="spatula", split=region, **p)
+    return rod(tid, name="rod", split=region, **p)
+
+
+def sample_inventory(seed: int, n_per_family: int = 3, region: str = "any") -> list[Tool]:
+    rng = np.random.default_rng(10_000 + seed)
+    out = []
+    for fam in ("hook", "pusher", "rod"):
+        for i in range(n_per_family):
+            out.append(sample_tool(rng, fam, len(out), region))
+    return out

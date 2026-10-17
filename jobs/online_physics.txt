@@ -1,0 +1,3 @@
+online-slot_extract_align-physics 2500M -- python scripts/run_policies_online.py --task slot_extract_align --policy physics --seeds 100 101 102 103 104 105 --video
+online-recessed_dial_slide-physics 2500M -- python scripts/run_policies_online.py --task recessed_dial_slide --policy physics --seeds 100 101 102 103 104 105 --video
+online-edge_lift_seat-physics 2500M -- python scripts/run_policies_online.py --task edge_lift_seat --policy physics --seeds 100 101 102 103 104 105 --video

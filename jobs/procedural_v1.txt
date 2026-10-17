@@ -1,0 +1,8 @@
+proc-slot_extract_align-low-0_1_2_3_4 3G -- python scripts/benchmark_sweep.py --task slot_extract_align --seeds 0 1 2 3 4 --out results/bench_proc_low --inventory proc-low
+proc-slot_extract_align-low-5_6_7_8_9 3G -- python scripts/benchmark_sweep.py --task slot_extract_align --seeds 5 6 7 8 9 --out results/bench_proc_low --inventory proc-low
+proc-slot_extract_align-high-0_1_2_3_4 3G -- python scripts/benchmark_sweep.py --task slot_extract_align --seeds 0 1 2 3 4 --out results/bench_proc_high --inventory proc-high
+proc-slot_extract_align-high-5_6_7_8_9 3G -- python scripts/benchmark_sweep.py --task slot_extract_align --seeds 5 6 7 8 9 --out results/bench_proc_high --inventory proc-high
+proc-recessed_dial_slide-low-0_1_2_3_4 3G -- python scripts/benchmark_sweep.py --task recessed_dial_slide --seeds 0 1 2 3 4 --out results/bench_proc_low --inventory proc-low
+proc-recessed_dial_slide-low-5_6_7_8_9 3G -- python scripts/benchmark_sweep.py --task recessed_dial_slide --seeds 5 6 7 8 9 --out results/bench_proc_low --inventory proc-low
+proc-recessed_dial_slide-high-0_1_2_3_4 3G -- python scripts/benchmark_sweep.py --task recessed_dial_slide --seeds 0 1 2 3 4 --out results/bench_proc_high --inventory proc-high
+proc-recessed_dial_slide-high-5_6_7_8_9 3G -- python scripts/benchmark_sweep.py --task recessed_dial_slide --seeds 5 6 7 8 9 --out results/bench_proc_high --inventory proc-high
