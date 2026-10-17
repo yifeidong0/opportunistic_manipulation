@@ -1,0 +1,12 @@
+[project]
+name = "bdex"
+version = "0.0.1"
+description = "Borrowed dexterity: sequential object-as-effector manipulation (research code)"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+markers = ["sim: needs the ManiSkill simulator"]
+pythonpath = ["src"]
