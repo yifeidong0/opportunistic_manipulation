@@ -890,12 +890,19 @@ def evaluate_press(planner: "Planner", tool: Tool, grasp: Grasp, flip: bool, tp:
              tool_mu=tool.friction, grasp_s=grasp.s, pencil=float(grasp.mode == "pencil"))
     reasons = {}
     yB = np.arctan2(MB0[1, 0], MB0[0, 0])
-    offs = [(u, v) for u in (0.0, -0.6, 0.6) for v in (0.0, -0.5, 0.5)]   # press anywhere on B's top face
-    for k, (u, v) in [(k, o) for k in range(4) for o in offs]:
+    offs = [(u, v) for u in (0.0, -0.6, 0.6, -0.85, 0.85) for v in (0.0, -0.5, 0.5)]   # where on B's top face
+    backs = (0.0, 0.35, 0.7)          # contact nearer the tool's tip: shift the tool back along its own axis
+    Rk = {}
+    for k in range(4):
         R = (top_down((0, 0, 0), yB + k * np.pi / 2) @ Ttt)[:3, :3]
-        if (R @ tp.normal)[2] > -0.9:
-            reasons["face_not_down"] = 1
-            continue
+        if (R @ tp.normal)[2] <= -0.9:
+            Rk[k] = R
+    if not Rk:
+        c.reason = "press:face_not_down"
+        c.features = f
+        return c
+    for k, (u, v), bk in [(k, o, b_) for k in Rk for o in offs for b_ in backs]:
+        R = Rk[k]
         tcen = R @ tp.center
         cq = c_w + MB0[:3, :3] @ (bp.tangents[0] * u * bp.extent[0] + bp.tangents[1] * v * bp.extent[1])
         # tilted tools: lower the face so its lowest edge sits on B's top
@@ -903,6 +910,12 @@ def evaluate_press(planner: "Planner", tool: Tool, grasp: Grasp, flip: bool, tp:
         M = np.eye(4)
         M[:3, :3] = R
         M[:3, 3] = cq - tcen
+        if bk:
+            tx = R[:, 0].copy()
+            tx[2] = 0
+            tx /= max(np.linalg.norm(tx), 1e-9)
+            ext_x = max(abs(R[:2, :] @ tp.tangents[i]).max() * tp.extent[i] for i in range(2))
+            M[:3, 3] -= tx * bk * ext_x
         fz = []
         for uu in (-1, 1):
             for vv in (-1, 1):
@@ -965,7 +978,7 @@ def evaluate_press(planner: "Planner", tool: Tool, grasp: Grasp, flip: bool, tp:
         Mshift = planner.B_world(req.waypoints[-1]) @ inv(MB0)
         rev = [Mshift @ w for w in reversed(corridor[1][:-1])]
         c.path = [(w, "approach", 0.10) for w in corridor[1]] + [(M, "press", 0.01)] + [(w, "drag", 0.03) for w in push]
-        f.update(press_offset_u=float(u), press_offset_v=float(v))
+        f.update(press_offset_u=float(u), press_offset_v=float(v), press_back=float(bk))
         c.retreat = [(rel, "retreat", 0.03)] + [(w, "retreat", 0.10) for w in rev]
         f.update(planner.physics("press", M, Ttt, cq, np.array([0, 0, -1.0]), tool, req))
         f.update(press_area=float(ov), corridor=corridor[0], corridor_over=0.0,
@@ -978,16 +991,15 @@ def evaluate_press(planner: "Planner", tool: Tool, grasp: Grasp, flip: bool, tp:
     return c
 
 
+_UV = np.stack(np.meshgrid(np.linspace(-1, 1, 9), np.linspace(-1, 1, 9)), -1).reshape(-1, 2)
+
+
 def _footprint_overlap_top(tool, tp: Patch, M_tool, bp: Patch, MB) -> float:
-    n = 9
-    inside = 0
+    """Area (m^2) of the tool face lying on B's top face (vectorised 9 x 9 grid)."""
+    q = tp.center + _UV[:, :1] * tp.tangents[0] * tp.extent[0] + _UV[:, 1:] * tp.tangents[1] * tp.extent[1]
+    qw = q @ M_tool[:3, :3].T + M_tool[:3, 3]
     MBi = inv(MB)
-    for u in np.linspace(-1, 1, n):
-        for v in np.linspace(-1, 1, n):
-            q = tp.center + tp.tangents[0] * u * tp.extent[0] + tp.tangents[1] * v * tp.extent[1]
-            qw = M_tool[:3, :3] @ q + M_tool[:3, 3]
-            qb = MBi[:3, :3] @ qw + MBi[:3, 3]
-            d = qb - bp.center
-            if abs(d @ bp.normal) < 0.004 and abs(d @ bp.tangents[0]) <= bp.extent[0] and abs(d @ bp.tangents[1]) <= bp.extent[1]:
-                inside += 1
-    return inside / (n * n) * tp.area
+    d = qw @ MBi[:3, :3].T + MBi[:3, 3] - bp.center
+    ok = (np.abs(d @ bp.normal) < 0.004) & (np.abs(d @ bp.tangents[0]) <= bp.extent[0]) & \
+        (np.abs(d @ bp.tangents[1]) <= bp.extent[1])
+    return float(ok.mean() * tp.area)
