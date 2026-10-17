@@ -176,6 +176,16 @@ class Executor:
             self._step(seed[:7])
         return True
 
+    def reachable(self, T_world_tcp: np.ndarray) -> bool:
+        """Kinematic screen used by the planner: IK from the ready configuration (and one perturbed seed)."""
+        from bdex.envs.base import READY_ARM
+        base = np.concatenate([READY_ARM, np.zeros(len(self.qpos()) - 7)])
+        if self.ik(T_world_tcp, base) is not None:
+            return True
+        b2 = base.copy()
+        b2[:7] += np.array([0.3, 0.3, -0.3, 0.3, 0.3, -0.3, 0.3])
+        return self.ik(T_world_tcp, b2) is not None
+
     def ik_multi(self, T_world_tcp: np.ndarray):
         from bdex.envs.base import READY_ARM
         seeds = [self.qpos()]
@@ -226,6 +236,14 @@ class Executor:
         actor = self.u.tools[tid]
         self.grip = GRIP_OPEN
         self.hold(4)
+        if tool is not None:      # raise the TCP so the new tool's lowest point clears the table and fixtures
+            lo = min(float((self.tcp() @ T_tcp_tool @ np.r_[c, 1.0])[2]) for c in tool.shape.corners())
+            if lo < 0.12:
+                up = self.tcp()
+                up[2, 3] += 0.12 - lo
+                up[0, 3] = max(up[0, 3], -0.30)
+                if not self.move(up, speed=0.3, phase="tool_change"):
+                    self.move_joint(up, phase="tool_change")
         Tw = self.tcp() @ T_tcp_tool
         p, q = T_pq(Tw)
         self.grip = GRIP_CLOSED

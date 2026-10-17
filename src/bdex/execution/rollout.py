@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from bdex.affordances.candidates import Candidate, T_tcp_tool, Z_SAFE
+from bdex.affordances.candidates import Candidate, T_tcp_tool
 from bdex.geometry import T_pq, inv
 
 
@@ -47,7 +47,7 @@ def run_stage(ex, cand: Candidate, tool, tool_index: int, settle: int = 6, verbo
                 reached = False
                 break
     ex.hold(settle)
-    for M, phase, v in cand.retreat:
+    for M, phase, v in (cand.retreat if ok else []):
         ok_i = ex.move_tool(M, speed=v, phase=phase)
         if verbose:
             print(phase, ok_i, "tool target", M[:3, 3].round(3), "actual", ex.tool_T(cand.tool_id)[:3, 3].round(3),

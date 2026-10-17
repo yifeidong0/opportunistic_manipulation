@@ -1,0 +1,78 @@
+"""Closed-loop two-stage episodes: plan a stage from the *measured* B state, execute, verify from measured state,
+re-plan and retry within a budget. Policies only choose among candidates; they never touch the simulator."""
+
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from bdex.assets.tools import grasp_set
+from bdex.envs.tasks import TASKS, planner_for, stage_motion
+from bdex.execution.rollout import run_stage
+from bdex.geometry import T_pq, quat_yaw
+
+
+@dataclass
+class StageResult:
+    stage: int
+    attempts: list = field(default_factory=list)      # per attempt: dict(cid, features, measured, eval)
+    success: bool = False
+    n_candidates: int = 0
+    n_feasible: int = 0
+    plan_time_s: float = 0.0
+
+
+def measured_B(ex):
+    p, q = T_pq(ex.target_T())
+    return p, q, (float(p[0]), float(p[1]), quat_yaw(q))
+
+
+def candidates_for(spec, ex, stage: int, tools=None, grasps=None):
+    p, q, b3 = measured_B(ex)
+    pl = planner_for(spec, ex.reachable)
+    req = stage_motion(spec, stage, b3)
+    C = pl.enumerate(tools if tools is not None else spec.tools, grasps or grasp_set(3), req)
+    return C
+
+
+def run_stage_closed_loop(spec, ex, stage: int, choose, budget: int = 3, verbose=False) -> StageResult:
+    """choose(candidates, attempt, previous_choice) -> Candidate | None (None = give up / safe stop)."""
+    ev = TASKS[spec.task][1]
+    tools = {t.tool_id: (i, t) for i, t in enumerate(spec.tools)}
+    R = StageResult(stage)
+    prev = None
+    for k in range(budget):
+        t0 = time.time()
+        restrict = None
+        if prev is not None:     # retries keep the stage's tool and grasp (re-plan contact from the measured state)
+            restrict = ([tools[prev.tool_id][1]], [prev.grasp])
+        C = candidates_for(spec, ex, stage, *(restrict or (None, None)))
+        R.plan_time_s += time.time() - t0
+        if k == 0:
+            R.n_candidates = len(C)
+            R.n_feasible = sum(c.feasible for c in C)
+        c = choose(C, k, prev)
+        if c is None:
+            R.attempts.append(dict(cid=None, reason="no_feasible_candidate"))
+            break
+        out = run_stage(ex, c, tools[c.tool_id][1], tools[c.tool_id][0], verbose=verbose)
+        p, q, _ = measured_B(ex)
+        e = ev(spec, p, q)
+        out.update(cid=c.cid, tool=c.tool_id, grasp=c.grasp.grasp_id, flip=c.flip, features=c.features, eval=e)
+        R.attempts.append(out)
+        prev = c
+        if e[f"stage{stage}"]:
+            R.success = True
+            break
+    return R
+
+
+def first_feasible(pref=None):
+    """Choice rule for oracle demos: first feasible candidate whose cid starts with `pref` (same grasp on retries)."""
+    def choose(C, k, prev):
+        F = [c for c in C if c.feasible and (pref is None or c.cid.startswith(pref) or k > 0)]
+        F.sort(key=lambda c: (-round(c.features.get("align", 0), 2), -c.features.get("engage", 0)))
+        return F[0] if F else None
+    return choose
