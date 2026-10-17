@@ -42,7 +42,7 @@ def main():
     out = Path(a.out) / a.task
     (out / "videos").mkdir(parents=True, exist_ok=True)
     model = None
-    if a.policy == "learned":
+    if a.policy in ("learned", "learned_lcb"):
         tr = load_rows(Path("results/bench_v1"), a.task)
         rows = []
         for r in tr:
@@ -64,12 +64,15 @@ def main():
             t0 = time.time()
             C = candidates_for(spec, ex, st)
             reps = [as_row(c) for c in representatives(C)]
-            order = ranked(a.policy if a.policy != "learned" else "learned", a.task, st, reps,
+            order = ranked(a.policy, a.task, st, reps,
                            sorted(tools), rng=rng, model=model)
-            pick = next((r for r in order if r is not None), None)
+            # the first-ranked choice is executed; a choice that the geometric screen rejected (None, e.g. the
+            # semantic baseline picking a tool by name that cannot reach) counts as a failed attempt, as offline
+            pick = order[0] if order else None
             plan_s = time.time() - t0
             if pick is None:
-                rec["stages"].append(dict(stage=st, chosen=None, success=False, n_options=len(reps), plan_s=plan_s))
+                rec["stages"].append(dict(stage=st, chosen=None, success=False, n_options=len(reps), plan_s=plan_s,
+                                          reason="chosen tool/grasp not executable"))
                 break
             c = pick["_c"]
             o = run_stage(ex, c, tools[c.tool_id][1], tools[c.tool_id][0])

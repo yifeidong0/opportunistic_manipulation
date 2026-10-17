@@ -150,10 +150,11 @@ def ranked(policy, task, stage, options, all_tool_ids, rng=None, model=None, bes
         return out
     if policy == "physical":
         return sorted(options, key=lambda r: -score_physical(r))
-    if policy == "learned":
+    if policy in ("learned", "learned_lcb"):
         if not options:
             return []
-        p = model(np.stack([feature_vector(r) for r in options]))
+        X = np.stack([feature_vector(r) for r in options])
+        p = model.lcb(X) if policy == "learned_lcb" and hasattr(model, "lcb") else model(X)
         return [options[i] for i in np.argsort(-p)]
     if policy == "single_best_tool":
         return sorted([r for r in options if r["tool"] == best_tool], key=lambda r: -score_physical(r))
@@ -189,8 +190,16 @@ def train_scorer(X, y, seed=0, members=5, epochs=300):
             opt.step()
         nets.append(net.eval())
 
-    def predict(Xn):
+    def members_p(Xn):
         with torch.no_grad():
             z = torch.tensor((Xn - mu) / sd, dtype=torch.float32)
-            return np.mean([torch.sigmoid(n(z)).squeeze(-1).numpy() for n in nets], axis=0)
+            return np.stack([torch.sigmoid(n(z)).squeeze(-1).numpy() for n in nets])
+
+    def predict(Xn):
+        return members_p(Xn).mean(0)
+
+    def predict_lcb(Xn, k=1.0):
+        P = members_p(Xn)
+        return P.mean(0) - k * P.std(0)
+    predict.lcb = predict_lcb
     return predict

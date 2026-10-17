@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from bdex.eval.policies import TOOLS, feature_vector, load_rows, ok, ranked, success_at, train_scorer  # noqa: E402
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "results/bench_v1")
-POL = ["random", "semantic", "geometry_generic_grasp", "physical", "learned_seed", "learned_tool", "single_best_tool",
+POL = ["random", "semantic", "geometry_generic_grasp", "physical", "learned_seed", "learned_lcb_seed", "learned_tool", "single_best_tool",
        "bare_gripper", "oracle"]
 TASKS = ["slot_extract_align", "recessed_dial_slide", "edge_lift_seat"]
 out = {}
@@ -67,6 +67,8 @@ for task in TASKS:
                     v = np.mean([success_at(ranked("random", task, k, opts, all_tools, rng=rng), kk) for _ in range(50)])
                 elif pol == "learned_seed":
                     v = success_at(ranked("learned", task, k, opts, all_tools, model=model_seed), kk)
+                elif pol == "learned_lcb_seed":
+                    v = success_at(ranked("learned_lcb", task, k, opts, all_tools, model=model_seed), kk)
                 elif pol == "learned_tool":
                     # each candidate is scored by a model trained without any rows of its own tool (unseen geometry)
                     if "lt" not in locals() or lt[0] != (s, k):

@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from bdex.eval.policies import TOOLS, feature_vector, load_rows, ok, ranked, success_at, train_scorer  # noqa: E402
 
 TR, TE = Path("results/bench_v1"), Path("results/bench_heldout")
-POL = ["random", "semantic", "geometry_generic_grasp", "physical", "learned", "oracle"]
+POL = ["random", "semantic", "geometry_generic_grasp", "physical", "learned", "learned_lcb", "oracle"]
 out = {}
 
 
@@ -46,8 +46,8 @@ for task in ("slot_extract_align", "recessed_dial_slide", "edge_lift_seat"):
             for kk in (1, 3):
                 if pol == "random":
                     v = np.mean([success_at(ranked("random", task, k, opts, tools, rng=rng), kk) for _ in range(50)])
-                elif pol == "learned":
-                    v = success_at(ranked("learned", task, k, opts, tools, model=model), kk)
+                elif pol in ("learned", "learned_lcb"):
+                    v = success_at(ranked(pol, task, k, opts, tools, model=model), kk)
                 else:
                     v = success_at(ranked(pol, task, k, opts, tools), kk)
                 res[(pol, k, kk)].append((s, v))
