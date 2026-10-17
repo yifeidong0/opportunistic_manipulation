@@ -53,6 +53,8 @@ def run_stage(ex, cand: Candidate, tool, tool_index: int, settle: int = 6, verbo
                 reached = False
                 break
     ex.hold(settle)
+    if ok and getattr(cand, "leave_tool", False):
+        ex.release_in_place()
     for M, phase, v in (cand.retreat if ok else []):
         ok_i = ex.move_tool(M, speed=v, phase=phase)
         if verbose:

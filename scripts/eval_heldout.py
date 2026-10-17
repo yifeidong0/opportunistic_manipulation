@@ -12,6 +12,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from bdex.eval.policies import TOOLS, feature_vector, load_rows, ok, ranked, success_at, train_scorer  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))  # noqa: E402
+from bdex.envs.tasks import ONE_PASS  # noqa: E402
 
 TR, TE = Path("results/bench_v1"), Path("results/bench_heldout")
 POL = ["random", "semantic", "geometry_generic_grasp", "physical", "learned", "learned_lcb", "oracle"]
@@ -21,7 +23,7 @@ out = {}
 def units_of(rows, task):
     U = defaultdict(list)
     for r in rows:
-        for k in ((1, 2) if task == "edge_lift_seat" else (r["stage"],)):
+        for k in ((1, 2) if task in ONE_PASS else (r["stage"],)):
             rr = dict(r)
             rr["_stage"] = k
             rr["_ok"] = ok(r, k)

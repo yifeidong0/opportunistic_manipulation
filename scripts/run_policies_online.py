@@ -24,6 +24,8 @@ from bdex.eval.episode import candidates_for, measured_B, tool_table  # noqa: E4
 from bdex.eval.policies import feature_vector, load_rows, ok, ranked, train_scorer  # noqa: E402
 from bdex.execution.controller import Executor  # noqa: E402
 from bdex.execution.rollout import run_stage  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))  # noqa: E402
+from bdex.envs.tasks import ONE_PASS  # noqa: E402
 
 
 def as_row(c):
@@ -46,7 +48,7 @@ def main():
         tr = load_rows(Path("results/bench_v1"), a.task)
         rows = []
         for r in tr:
-            for k in ((1, 2) if a.task == "edge_lift_seat" else (r["stage"],)):
+            for k in ((1, 2) if a.task in ONE_PASS else (r["stage"],)):
                 rows.append((feature_vector(r), ok(r, k)))
         model = train_scorer(np.stack([x for x, _ in rows]), np.array([y for _, y in rows], float), seed=0)
     ev = TASKS[a.task][1]
@@ -65,7 +67,7 @@ def main():
         ex = Executor(env, record_every=3 if a.video else 0)
         ex.hold(10)
         tools = tool_table(spec)
-        stages = (1,) if a.task == "edge_lift_seat" else (1, 2)
+        stages = (1,) if a.task in ONE_PASS else (1, 2)
         rec = dict(task=a.task, policy=a.policy, seed=seed, stages=[], params=spec.params)
         rng = np.random.default_rng(seed)
         for st in stages:
@@ -89,7 +91,7 @@ def main():
             if o.get("checkpoint_B"):
                 ck = np.asarray(o["checkpoint_B"])
                 e["stage1"] = bool(ev(spec, ck[:3], ck[3:])["stage1"])
-            succ = bool(e[f"stage{st}"]) if a.task != "edge_lift_seat" else bool(e["stage2"])
+            succ = bool(e[f"stage{st}"]) if a.task not in ONE_PASS else bool(e["stage2"])
             rec["stages"].append(dict(stage=st, chosen=c.cid, tool=c.tool_id, grasp=c.grasp.grasp_id, eval=e,
                                       success=succ, n_options=len(reps), plan_s=plan_s,
                                       max_f_tool_fixture=o["max_f_tool_fixture"], grasp_rot_drift_deg=o["grasp_rot_drift_deg"]))
@@ -99,7 +101,7 @@ def main():
                 break
         rec["success"] = bool(rec["stages"]) and all(s["success"] for s in rec["stages"]) and \
             len(rec["stages"]) == len(stages)
-        if a.task == "edge_lift_seat" and rec["stages"]:
+        if a.task in ONE_PASS and rec["stages"]:
             rec["stage1_success"] = bool(rec["stages"][0].get("eval", {}).get("stage1"))
         if a.video and ex.log.frames:
             vp = out / "videos" / f"{a.policy}_s{seed}.mp4"

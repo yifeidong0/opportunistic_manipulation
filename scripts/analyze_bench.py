@@ -2,11 +2,14 @@
 
   python scripts/analyze_bench.py results/bench_v0  -> results/bench_v0/summary.json (+ printed tables)
 """
-import json, sys
+import json
+import sys, sys
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))  # noqa: E402
+from bdex.envs.tasks import ONE_PASS  # noqa: E402
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "results/bench_v0")
 
@@ -36,7 +39,7 @@ for task in ("slot_extract_align", "edge_lift_seat", "recessed_dial_slide"):
         continue
     seeds = sorted({r["seed"] for r in rows})
     T = dict(n_rows=len(rows), seeds=seeds)
-    two_stage = task != "edge_lift_seat"
+    two_stage = task not in ONE_PASS
     # per tool / stage success (over executed options and over seeds: "any grasp works")
     per = defaultdict(lambda: defaultdict(list))
     per_seed = defaultdict(lambda: defaultdict(lambda: defaultdict(bool)))

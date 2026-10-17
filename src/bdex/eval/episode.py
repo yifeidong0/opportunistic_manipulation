@@ -29,12 +29,28 @@ def measured_B(ex):
     return p, q, (float(p[0]), float(p[1]), quat_yaw(q))
 
 
+def left_tool_obbs(spec, ex):
+    """Tools resting in the scene away from their inventory slot (left behind as props): obstacles for planning."""
+    from bdex.affordances.candidates import obbs_of
+    from bdex.envs.base import park_pose
+    out = []
+    for i, t in enumerate(spec.tools):
+        if t.tool_id == ex.held:
+            continue
+        M = ex.tool_T(t.tool_id)
+        pp, _ = park_pose(i, t)
+        if np.linalg.norm(M[:3, 3] - pp) > 0.03:
+            out += obbs_of(t.shape.boxes, M)
+    return out
+
+
 def candidates_for(spec, ex, stage: int, tools=None, grasps=None, include_bare=True):
     p, q, b3 = measured_B(ex)
-    pl = planner_for(spec, ex.reachable)
-    req = stage_motion(spec, stage, b3)
+    pl = planner_for(spec, ex.reachable, left_tool_obbs(spec, ex))
+    req = stage_motion(spec, stage, b3, B_T=ex.target_T())
     tl = tools if tools is not None else spec.tools
-    C = pl.enumerate([t for t in tl if t.tool_id != "bare_gripper"], grasps or grasp_set(3), req)
+    gs = grasps or grasp_set(3, modes=tuple(spec.params.get("grasp_modes", ("top", "pencil"))))
+    C = pl.enumerate([t for t in tl if t.tool_id != "bare_gripper"], gs, req)
     if include_bare and (tools is None or any(t.tool_id == "bare_gripper" for t in tools)):
         C += pl.enumerate([bare_gripper()], [Grasp(0.0, "bare", "bare")], req)
     return C

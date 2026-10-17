@@ -1,0 +1,14 @@
+xo-slot-m0.1-mu0.3 3G -- python scripts/benchmark_sweep.py --task slot_extract_align --seeds 0 1 2 --out results/crossover/slot_m0.1_mu0.3 --override mass=0.1 mu_B=0.3 --stage1-ref-only
+xo-slot-m0.1-mu0.7 3G -- python scripts/benchmark_sweep.py --task slot_extract_align --seeds 0 1 2 --out results/crossover/slot_m0.1_mu0.7 --override mass=0.1 mu_B=0.7 --stage1-ref-only
+xo-slot-m0.3-mu0.3 3G -- python scripts/benchmark_sweep.py --task slot_extract_align --seeds 0 1 2 --out results/crossover/slot_m0.3_mu0.3 --override mass=0.3 mu_B=0.3 --stage1-ref-only
+xo-slot-m0.3-mu0.7 3G -- python scripts/benchmark_sweep.py --task slot_extract_align --seeds 0 1 2 --out results/crossover/slot_m0.3_mu0.7 --override mass=0.3 mu_B=0.7 --stage1-ref-only
+xo-slot-m0.6-mu0.3 3G -- python scripts/benchmark_sweep.py --task slot_extract_align --seeds 0 1 2 --out results/crossover/slot_m0.6_mu0.3 --override mass=0.6 mu_B=0.3 --stage1-ref-only
+xo-slot-m0.6-mu0.7 3G -- python scripts/benchmark_sweep.py --task slot_extract_align --seeds 0 1 2 --out results/crossover/slot_m0.6_mu0.7 --override mass=0.6 mu_B=0.7 --stage1-ref-only
+xo-slot-m1.0-mu0.3 3G -- python scripts/benchmark_sweep.py --task slot_extract_align --seeds 0 1 2 --out results/crossover/slot_m1.0_mu0.3 --override mass=1.0 mu_B=0.3 --stage1-ref-only
+xo-slot-m1.0-mu0.7 3G -- python scripts/benchmark_sweep.py --task slot_extract_align --seeds 0 1 2 --out results/crossover/slot_m1.0_mu0.7 --override mass=1.0 mu_B=0.7 --stage1-ref-only
+xo-dial-m0.1-mu0.25 3G -- python scripts/benchmark_sweep.py --task recessed_dial_slide --seeds 0 1 2 --out results/crossover/dial_m0.1_mu0.25 --override mass=0.1 mu_B=0.25 --only-stage1
+xo-dial-m0.1-mu0.5 3G -- python scripts/benchmark_sweep.py --task recessed_dial_slide --seeds 0 1 2 --out results/crossover/dial_m0.1_mu0.5 --override mass=0.1 mu_B=0.5 --only-stage1
+xo-dial-m0.3-mu0.25 3G -- python scripts/benchmark_sweep.py --task recessed_dial_slide --seeds 0 1 2 --out results/crossover/dial_m0.3_mu0.25 --override mass=0.3 mu_B=0.25 --only-stage1
+xo-dial-m0.3-mu0.5 3G -- python scripts/benchmark_sweep.py --task recessed_dial_slide --seeds 0 1 2 --out results/crossover/dial_m0.3_mu0.5 --override mass=0.3 mu_B=0.5 --only-stage1
+xo-dial-m0.6-mu0.25 3G -- python scripts/benchmark_sweep.py --task recessed_dial_slide --seeds 0 1 2 --out results/crossover/dial_m0.6_mu0.25 --override mass=0.6 mu_B=0.25 --only-stage1
+xo-dial-m0.6-mu0.5 3G -- python scripts/benchmark_sweep.py --task recessed_dial_slide --seeds 0 1 2 --out results/crossover/dial_m0.6_mu0.5 --override mass=0.6 mu_B=0.5 --only-stage1

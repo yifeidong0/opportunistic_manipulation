@@ -25,6 +25,8 @@ from bdex.envs.tasks import TASKS  # noqa: E402
 from bdex.eval.episode import candidates_for, measured_B, tool_table  # noqa: E402
 from bdex.execution.controller import Executor, top_down  # noqa: E402
 from bdex.execution.rollout import run_stage  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))  # noqa: E402
+from bdex.envs.tasks import ONE_PASS  # noqa: E402
 
 
 def option_key(c):
@@ -88,6 +90,10 @@ def main():
     ap.add_argument("--seeds", type=int, nargs="+", required=True)
     ap.add_argument("--out", default="results/bench_v0")
     ap.add_argument("--video-seeds", type=int, nargs="*", default=[])
+    ap.add_argument("--override", nargs="*", default=[], help="scene parameter overrides k=v (crossover sweeps)")
+    ap.add_argument("--only-stage1", action="store_true", help="sweep stage 1 only")
+    ap.add_argument("--stage1-ref-only", action="store_true",
+                    help="stage 1: execute options (best geometric first) only until one succeeds; sweep stage 2 fully")
     ap.add_argument("--inventory", choices=["default", "heldout"], default="default",
                     help="heldout: unseen instances of the tool families (generalisation test)")
     a = ap.parse_args()
@@ -100,12 +106,16 @@ def main():
             r = json.loads(l)
             done.add((r["seed"], r["stage"], r.get("cid")))
     make = TASKS[a.task][0]
+    ov = {}
+    for kv in a.override:
+        k, v = kv.split("=")
+        ov[k] = float(v)
     for seed in a.seeds:
         if a.inventory == "heldout":
             from bdex.assets.tools import heldout_inventory
-            spec = make(seed, tools=heldout_inventory())
+            spec = make(seed, tools=heldout_inventory(), **ov)
         else:
-            spec = make(seed)
+            spec = make(seed, **ov)
         env = make_env(spec, render=seed in a.video_seeds)
         env.reset(seed=seed)
         tools = tool_table(spec)
@@ -113,7 +123,7 @@ def main():
         ex.hold(10)
         state0 = env.unwrapped.get_state_dict()
         stage_states = {1: state0}
-        stages = (1,) if a.task == "edge_lift_seat" else (1, 2)      # one continuous contact covers both stages
+        stages = (1,) if (a.task in ONE_PASS or a.only_stage1) else (1, 2)   # one contact covers both / stage-1 study
         for stage in stages:
             if stage not in stage_states:
                 break
@@ -131,14 +141,19 @@ def main():
             print(f"[{a.task} s{seed} st{stage}] {summ['feasible']}/{summ['n']} feasible, {len(reps)} options, "
                   f"plan {plan_s:.0f}s", flush=True)
             ref_state = None
+            if stage == 1 and a.stage1_ref_only:
+                reps.sort(key=lambda c: (-round(c.features.get("align", 0), 2), abs(c.grasp.s),
+                                         -c.features.get("engage", 0) - c.features.get("fill_ratio", 0)))
             for c in reps:
+                if stage == 1 and a.stage1_ref_only and ref_state is not None:
+                    break
                 vid = None
                 if seed in a.video_seeds:
                     vid = out / "videos" / f"s{seed}_st{stage}_{c.tool_id}_{c.grasp.grasp_id}{'_flip' if c.flip else ''}_{c.mode}.mp4"
                 if (seed, stage, c.cid) in done and stage == 2:
                     continue
                 r, exr = run_option(env, spec, stage_states[stage], c, tools, stage, vid)
-                r.update(seed=seed, params=spec.params)
+                r.update(seed=seed, params=spec.params, override=ov)
                 if (seed, stage, c.cid) not in done:
                     with rows_f.open("a") as f:
                         f.write(json.dumps(r, default=float) + "\n")

@@ -146,13 +146,15 @@ def tool_by_id(tid: str) -> Tool:
 
 
 PAD_DEPTH = 0.012   # handle axis sits this far above the xArm fingertip TCP (pads span ~0-30 mm above it)
+TILT_DEG = 25.0     # "tilt" grasp: the object is held nose-down so its far end reaches low surfaces (under furniture)
 
 
 @dataclass
 class Grasp:
     """Grasp of the handle at offset s (m along tool x). The jaws always close across the handle (tool y).
     mode "top":    approach along -z_tool; the tool keeps its resting orientation under the gripper.
-    mode "pencil": approach along +x_tool; the tool hangs below the fingers pointing along the approach."""
+    mode "pencil": approach along +x_tool; the tool hangs below the fingers pointing along the approach.
+    mode "tiltNN": like "top" but pitched NN degrees nose-down about the jaw axis (e.g. tilt10, tilt20)."""
     s: float
     mode: str = "top"
     grasp_id: str = ""
@@ -163,8 +165,11 @@ class Grasp:
         if self.mode == "bare":
             M[:3, :3] = np.array([[1, 0, 0], [0, -1, 0], [0, 0, -1]], float)
             return M
-        if self.mode == "top":
+        if self.mode == "top" or self.mode.startswith("tilt"):
             R = np.array([[1, 0, 0], [0, -1, 0], [0, 0, -1]], float)       # columns: tool x, y, z in TCP frame
+            if self.mode.startswith("tilt"):   # held nose-down: tool x pitched toward the TCP approach (world down)
+                a = np.radians(float(self.mode[4:] or TILT_DEG))
+                R = np.array([[np.cos(a), 0, -np.sin(a)], [0, 1, 0], [np.sin(a), 0, np.cos(a)]]) @ R
         elif self.mode == "pencil":
             R = np.array([[0, 0, -1], [0, 1, 0], [1, 0, 0]], float)
         else:
@@ -172,6 +177,23 @@ class Grasp:
         M[:3, :3] = R
         M[:3, 3] = np.array([0, 0, -PAD_DEPTH]) - R @ np.array([self.s, 0, 0])
         return M
+
+
+def tool_grasps(tool: "Tool", grasps: list[Grasp]) -> list[Grasp]:
+    """Map the canonical grasp set (offsets in [-34, +34] mm on the 10 cm reference handle) onto this tool's held
+    region (params["handle_half"]): rear / middle / front of whatever the jaws hold. Bare-gripper grasps pass through."""
+    hh = tool.params.get("handle_half")
+    if hh is None or tool.params.get("handle_box", 0) is None:
+        return grasps
+    ref = HANDLE_HALF[0] - 0.016
+    lim = max(0.0, hh - min(0.016, 0.5 * hh))
+    out = []
+    for g in grasps:
+        if g.mode == "bare":
+            continue
+        s = g.s / ref * lim if ref > 0 else 0.0
+        out.append(Grasp(float(s), g.mode, f"{g.mode}{int(round(s * 1000)):+d}mm"))
+    return out
 
 
 def grasp_set(n: int = 3, modes=("top", "pencil")) -> list[Grasp]:

@@ -281,6 +281,19 @@ class Executor:
         self.held, self.T_tcp_tool = None, None
         self.hold(2)
 
+    def release_in_place(self, lift: float = 0.10):
+        """Open the jaws and lift the hand straight up, leaving the held tool where it is (used as a prop)."""
+        self.phase = "release"
+        self.grip = GRIP_OPEN
+        self.hold(10)
+        left = self.held
+        self.held, self.T_tcp_tool = None, None
+        self.left_tools = getattr(self, "left_tools", []) + ([left] if left else [])
+        up = self.tcp()
+        up[2, 3] += lift
+        self.move(up, speed=0.05, phase="release") or self.move_joint(up, phase="release")
+        self.hold(15)
+
     def grasp_drift(self) -> float:
         """Translation of the held tool relative to the TCP since it was grasped (m)."""
         if not self.held:

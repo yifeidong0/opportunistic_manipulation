@@ -87,3 +87,41 @@ Fix: `scripts/guard/launch.sh` runs each job as a systemd user unit in `bdex.sli
 all jobs, a per-job MemoryMax, no swap, OOMScoreAdjust=1000, MAX_JOBS=2 for compiles); `scripts/guard/queue.py` caps
 parallelism and starts jobs only while MemAvailable > 8 GB. Verified: a job exceeding its cap is killed inside its own
 cgroup ("Finished with result: oom-kill") with nothing else affected. Jobs are no longer children of the Claude session.
+
+## D-14 Benchmark v2: everyday objects with real dimensions; crossover scenes (2026-10-18)
+`assets/everyday.py`: 16 kitchen / office / living-room objects as compound boxes with real dimensions (tablespoon,
+fork, butter knife, wooden spoon, chopstick, offset silicone spatula, cutting board, ruler, credit card, coin, bent
+paper clip, pencil, wire coat hanger, key, TV remote). Per-object held region (`handle_half`) maps the canonical grasp
+offsets (`tools.tool_grasps`). New grasp modes `tiltNN` (object pitched NN° nose-down in the jaws) because flat
+everyday objects have no cranked neck and reaching under furniture is impossible with a vertical wrist.
+New generic planner pieces: horizontal "front-entry" corridors (reach in under an overhang), press-and-drag on B's
+top face (friction only, no edge), leave-the-tool-in-place (prop) with left tools as obstacles, tool-translates-only
+pushes for face contacts, adaptive engagement threshold (thin rulers / cards), 2 mm height scan.
+
+## D-15 CouchPhoneRetrieve is single-stage; the sideways sweep was dropped (2026-10-18)
+A straight object entering from the sofa front cannot sweep the phone sideways past a sofa leg: the shaft hits the
+leg (the planner and physics agree: tool–fixture forces 37–55 N). People pivot the stick about the sofa edge, which
+the translation-only push model cannot express. The scene became a single-stage crossover scene: clearance (2.2–4 cm)
+decides what fits, depth (3–11 cm) what reaches, floor friction (0.25 / 0.45 / 0.7) whether press-and-drag can work.
+First sweep: press-and-drag with steel/wood/plastic objects (μ ≈ 0.5) pressed at 6–15 N never moved the phone —
+consistent with the friction condition μ_tool-B > μ_B-floor (see `affordances/physics.press_feasibility`).
+
+## D-16 PropAndStand: a released flat wedge cannot prop the board (negative result, 2026-10-18)
+The butter knife lifts the cutting board to 22° (B rises 1.9 → 4.6 cm), but released in place it topples and the
+board falls back. Geometric reason: a prop lying flat must be thicker than the 11–14 mm gap it slid through. Working
+props need an object inserted thin and turned on edge (credit card twist) or an environment ledge. Kept in the code as
+a tested negative; not part of the benchmark tables.
+
+## D-17 3D Gaussian splatting parked (2026-10-18)
+gsplat 1.4.0 JIT-builds its CUDA kernels; the system nvcc (CUDA 11.5) fails on gcc-11 headers (`std_function.h:
+parameter packs not expanded`). Needs a conda CUDA toolkit matching torch cu124 (or a prebuilt wheel). Parked per the
+sprint priority (video / RL only when they are the bottleneck). The synthetic 96-view capture with poses and depth
+(`results/gs/slot_s2`) is ready for when the toolchain is fixed.
+
+## D-18 Physics-aware grounding: transmissible contact force (2026-10-18)
+`affordances/physics.py`. Observed failures are dominated by jams/impacts where the controller pushes far harder than
+quasi-static friction requires (a 0.2 kg block needs ~1 N), so the model scores each candidate by the contact force
+(or groove torque) the grasp can transmit before slipping/twisting/tilting in the pads — soft-finger limits with the
+pad and tool friction, 70 N per finger — given the moment arm from grasp to contact, and by its margin to the
+quasi-static need from B's mass and friction (oracle parameters). Evaluated as a ranking signal and against observed
+"tool turned in the grasp" failures (RESULTS.md).

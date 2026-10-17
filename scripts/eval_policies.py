@@ -16,6 +16,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from bdex.eval.policies import TOOLS, feature_vector, load_rows, ok, ranked, success_at, train_scorer  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))  # noqa: E402
+from bdex.envs.tasks import ONE_PASS  # noqa: E402
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "results/bench_v1")
 POL = ["random", "semantic", "geometry_generic_grasp", "physical", "learned_seed", "learned_lcb_seed", "learned_tool", "single_best_tool",
@@ -26,11 +28,11 @@ for task in TASKS:
     rows = load_rows(root, task)
     if not rows:
         continue
-    stages = (1, 2) if task != "edge_lift_seat" else (1, 2)
+    stages = (1, 2) if task not in ONE_PASS else (1, 2)
     # unit = (seed, stage, options); for edge_lift_seat both stages come from the stage-1 rows
     units = defaultdict(list)
     for r in rows:
-        if task == "edge_lift_seat":
+        if task in ONE_PASS:
             for k in (1, 2):
                 rr = dict(r)
                 rr["_stage"] = k

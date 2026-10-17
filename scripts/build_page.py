@@ -33,6 +33,8 @@ TOOL_NAME = {k: v for k, v, _ in TOOLS}
 TOOL_NAME["bare_gripper"] = "bare gripper"
 sys.path.insert(0, str(REPO / "src"))
 from bdex.assets.tools import heldout_inventory  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))  # noqa: E402
+from bdex.envs.tasks import ONE_PASS  # noqa: E402
 TOOLS_ALL = dict(TOOL_NAME, **{t.tool_id: f"{t.tool_id.replace('_', ' ')} (unseen)" for t in heldout_inventory()})
 
 
@@ -168,7 +170,7 @@ def failure_mode(r):
 def auto_clips(task, stage, n_fail=3, seeds=(0, 1, 2)):
     """One success (most common succeeding tool) + failures from other tools / grasps with distinct failure modes."""
     rs = [r for r in rows(task) if r.get("video") and r["seed"] in seeds and r["stage"] == stage and (REPO / r["video"]).exists()]
-    k = stage if task != "edge_lift_seat" else 2
+    k = stage if task not in ONE_PASS else 2
     succ = [r for r in rs if r["eval"].get(f"stage{k}")]
     fail = [r for r in rs if not r["eval"].get(f"stage{k}")]
     out = []
@@ -196,11 +198,11 @@ def auto_clips(task, stage, n_fail=3, seeds=(0, 1, 2)):
 def clip_row(task, r):
     url = copy(REPO / r["video"], f"{task}_{Path(r['video']).name}")
     stage = r["stage"]
-    k = stage if task != "edge_lift_seat" else 2
+    k = stage if task not in ONE_PASS else 2
     okk = bool(r["eval"].get(f"stage{k}"))
     mode = {"slot": "seated in the groove", "face": "face push", "under": "lift from below"}[r["mode"]]
     why = "" if okk else f"<br><span class=why>{FAIL_TEXT[failure_mode(r)]}</span>"
-    if task == "edge_lift_seat":
+    if task in ONE_PASS:
         ck = (r["eval"].get("checkpoint") or {}).get("tilt_deg")
         ttl = f"Seed {r['seed']}: lift (tilt at checkpoint {ck:.0f}°) and seat (final tilt {r['eval']['tilt_deg']:.0f}°)" if ck is not None else f"Seed {r['seed']}"
     else:

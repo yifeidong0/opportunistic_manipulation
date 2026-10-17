@@ -231,13 +231,86 @@ def eval_edge_lift_seat(spec: SceneSpec, p, q) -> dict:
     return dict(stage1=bool(s1 or s2), stage2=bool(s2), tilt_deg=tl, x=float(p[0]), success=bool(s2))
 
 
+# ============================================================================ Task 4: CouchPhoneRetrieve-v0 (v2, everyday)
+def make_couch_phone(seed: int = 0, tools=None, **ov) -> SceneSpec:
+    """A phone slid under a sofa (single stage): drag it out until >= 3 cm sticks out past the sofa front, where the
+    gripper can take it. Parameterised crossover scene: the sofa clearance decides what fits, how deep the phone lies
+    decides reach, and the floor friction (rug vs hardwood) decides whether friction press-and-drag can work at all
+    (hook-like ends do not care). Sofa legs stand to the side."""
+    from bdex.assets.everyday import couch_inventory
+    r = _rng(seed)
+    P = dict(clearance=r.uniform(0.022, 0.040), mu_floor=float(r.choice([0.25, 0.45, 0.7])), depth_in=r.uniform(0.03, 0.11),
+             L=0.150, W=0.072, T=0.008, mass=r.uniform(0.15, 0.22), mu_B=0.4, x_f=-0.13, y_leg=-0.15, leg=0.04, y_B=-0.03,
+             n_stages=1,
+             grasp_modes=("top", "tilt5", "tilt12"))
+    P.update(ov)
+    L, W, Tt, c = P["L"], P["W"], P["T"], P["clearance"]
+    xf, yl, lg = P["x_f"], P["y_leg"], P["leg"]
+    rug_t = 0.002
+    fx = [
+        Part("floor_patch", Compound([Box((0.30, 0.30, rug_t / 2))]), ((xf + 0.05, 0.03, rug_t / 2), (1, 0, 0, 0)),
+             (0.55, 0.45, 0.38, 1), P["mu_floor"]),
+        _box_part("sofa_base", (0.17, 0.30, 0.04), (xf + 0.17, 0.03, rug_t + c + 0.04), (0.35, 0.42, 0.55, 1)),
+        _box_part("sofa_leg_front", (lg / 2, lg / 2, c / 2), (xf + lg / 2 + 0.005, yl, rug_t + c / 2), (0.3, 0.2, 0.15, 1)),
+        _box_part("sofa_leg_front2", (lg / 2, lg / 2, c / 2), (xf + lg / 2 + 0.005, 0.30, rug_t + c / 2), (0.3, 0.2, 0.15, 1)),
+        _box_part("sofa_leg_back", (lg / 2, lg / 2, c / 2), (xf + 0.32, yl, rug_t + c / 2), (0.3, 0.2, 0.15, 1)),
+    ]
+    xB = xf + P["depth_in"] + L / 2
+    tgt = Part("target_B", Compound([Box((L / 2, W / 2, Tt / 2))]), ((xB, P["y_B"], rug_t + Tt / 2), (1, 0, 0, 0)),
+               (0.08, 0.08, 0.10, 1), P["mu_B"], density=P["mass"] / (L * W * Tt))
+    goal = dict(x_out=xf - 0.03 + L / 2, x_front=xf)          # B centre such that 3 cm stick out past the sofa front
+    P.update(goal)
+    cams = [("main", (xf - 0.30, -0.38, 0.22), (xf + 0.05, 0.0, 0.0)), ("low", (xf - 0.28, 0.02, 0.05), (xf + 0.10, 0.0, 0.0))]
+    return SceneSpec("couch_phone", fx, tgt, tools if tools is not None else couch_inventory(), goal, cams, P)
+
+
+def eval_couch_phone(spec: SceneSpec, p, q) -> dict:
+    g = spec.goal
+    out = p[0] <= g["x_out"] and abs(quat_to_mat(q)[2, 2]) > 0.95
+    return dict(stage1=bool(out), stage2=bool(out), x_err=float(max(0.0, p[0] - g["x_out"])), yaw_err_deg=yaw_err_deg(q),
+                success=bool(out))
+
+
+# ============================================================================ Task 5: PropAndStand-v0 (v2, kitchen, multi-object)
+def make_prop_and_stand(seed: int = 0, tools=None, **ov) -> SceneSpec:
+    """A cutting board lies flush in a tray (same mechanism as EdgeLiftAndSeat, kitchen-sized). Stage 1: slide a thin
+    object under the overhanging edge, lift it, and LEAVE that object wedged under the edge as a prop (the board must
+    stay up after the hand lets go). Stage 2: with another object, lift the board on through vertical until it rests
+    on the leaning backsplash. Without a prop the lifted board falls back, so the second effector could not be brought
+    in: the counterintuitive step is to give up the first tool."""
+    from bdex.assets.everyday import butter_knife, credit_card, ruler, silicone_spatula, tablespoon, wooden_spoon
+    r = _rng(seed)
+    o = dict(L=r.uniform(0.14, 0.17), W=r.uniform(0.09, 0.11), T=r.uniform(0.010, 0.014), mass=r.uniform(0.12, 0.25),
+             overhang=r.uniform(0.020, 0.032), plat=r.uniform(0.011, 0.014), back_h=r.uniform(0.14, 0.16), x_B=-0.10)
+    o.update(ov)
+    inv_ = tools if tools is not None else [butter_knife(), credit_card(), silicone_spatula(), wooden_spoon(), ruler(),
+                                             tablespoon()]
+    sp = make_edge_lift_seat(seed, tools=inv_, **o)
+    sp.task = "prop_and_stand"
+    sp.params.update(grasp_modes=("top", "tilt5", "tilt12"), prop_tilt_deg=10.0, lift_deg=22.0)
+    sp.goal.update(prop_tilt_deg=10.0)
+    return sp
+
+
+def eval_prop_and_stand(spec: SceneSpec, p, q) -> dict:
+    e = eval_edge_lift_seat(spec, p, q)
+    R = quat_to_mat(q)
+    propped = e["tilt_deg"] >= spec.goal["prop_tilt_deg"] and R[2, 0] < 0
+    return dict(e, stage1=bool(propped or e["stage2"]))
+
+
+# tasks where one executed option covers both stage predicates (stage 1 checked mid-motion or single-stage)
+ONE_PASS = {"edge_lift_seat", "couch_phone"}
+
 TASKS = {"slot_extract_align": (make_slot_extract_align, eval_slot_extract_align),
          "edge_lift_seat": (make_edge_lift_seat, eval_edge_lift_seat),
-         "recessed_dial_slide": (make_recessed_dial_slide, eval_recessed_dial_slide)}
+         "recessed_dial_slide": (make_recessed_dial_slide, eval_recessed_dial_slide),
+         "couch_phone": (make_couch_phone, eval_couch_phone),
+         "prop_and_stand": (make_prop_and_stand, eval_prop_and_stand)}
 
 
 # ============================================================================ stage requirements (B motion only)
-def stage_motion(spec: SceneSpec, stage: int, B_pose):
+def stage_motion(spec: SceneSpec, stage: int, B_pose, B_T=None):
     """Required B motion for a stage as SE(2) waypoints from the *measured* current pose (x, y, yaw).
     This is the execution-relevant part of the oracle StageSpec (bdex.stages.oracle)."""
     from bdex.affordances.candidates import MotionReq
@@ -259,6 +332,26 @@ def stage_motion(spec: SceneSpec, stage: int, B_pose):
             return MotionReq([(x, y, yaw + (goal_yaw - yaw) * k / n) for k in range(n + 1)], pivot=(x, y),
                              min_alignment=0.7, press=0.0)
         return MotionReq([(x, y, yaw), (x + 0.5 * (g["end_x"] - x), cy, 0.0), (g["end_x"], cy, 0.0)], min_alignment=0.85)
+    if spec.task == "couch_phone":
+        xo = g["x_out"] - 0.01
+        return MotionReq([(x, y, yaw), ((x + xo) / 2, y, yaw), (xo, y, yaw)], min_alignment=0.85, allow_press=True)
+    if spec.task == "prop_and_stand":
+        from bdex.geometry import T as _T
+        px, pz = g["pivot_x"] + P["clear"], g["pivot_z"]
+        if stage == 1:
+            T0 = _T((x, y, P["plat"] + P["T"] / 2), (np.cos(yaw / 2), 0, 0, np.sin(yaw / 2)))
+            angs = np.radians([0, 8, 15, P["lift_deg"]])
+        else:                        # from the measured (propped) pose on through vertical
+            T0 = B_T if B_T is not None else _T((x, y, P["plat"] + P["T"] / 2))
+            angs = np.radians([0, 12, 25, 40, 55, 68, 78, 85])
+            pf = T0[:3, :3] @ np.array([P["L"] / 2, 0, -P["T"] / 2]) + T0[:3, 3]     # current bottom far edge
+            px, pz = pf[0], pf[2]
+        wps = []
+        for a in angs:
+            c_, s_ = np.cos(a), np.sin(a)
+            Ry = np.array([[c_, 0, s_, 0], [0, 1, 0, 0], [-s_, 0, c_, 0], [0, 0, 0, 1.0]])
+            wps.append(_T((px, 0, pz)) @ Ry @ _T((-px, 0, -pz)) @ T0)
+        return MotionReq(wps, pivot=None, min_alignment=0.5, press=0.0, tool_rotates=False, leave_tool=(stage == 1))
     if spec.task == "edge_lift_seat":
         # B turns about its far bottom edge (world axis along y through the pivot); stage 1 is checked at 25 deg
         # mid-motion (a lifted plate falls back when released), the same contact continues to ~90 deg (stage 2)
@@ -276,9 +369,13 @@ def stage_motion(spec: SceneSpec, stage: int, B_pose):
     raise KeyError(spec.task)
 
 
-def planner_for(spec: SceneSpec, reach_fn=None):
+def planner_for(spec: SceneSpec, reach_fn=None, extra_obbs=()):
     from bdex.affordances.candidates import Planner
     from bdex.geometry import T
 
     fb = [(bx, T(f.pose[0], f.pose[1])) for f in spec.fixtures for bx in f.shape.boxes]
-    return Planner(fb, spec.target.shape.boxes, spec.target.pose[0][2], reach_fn)
+    P = spec.params
+    lo, hi = spec.target.shape.aabb()
+    phys = dict(mass=P.get("mass", 0.15), mu_B=P.get("mu_B", 0.4), mu_floor=P.get("mu_floor", 0.3),
+                half_diag=float(np.hypot(*(hi - lo)[:2]) / 2))
+    return Planner(fb, spec.target.shape.boxes, spec.target.pose[0][2], reach_fn, extra_obbs, phys)

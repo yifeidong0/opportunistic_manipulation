@@ -16,7 +16,7 @@ p, q = spec.target.pose
 pl = planner_for(spec)
 req = stage_motion(spec, stage, (p[0], p[1], quat_yaw(np.asarray(q))))
 t = time.time()
-C = pl.enumerate(spec.tools, grasp_set(3), req)
+C = pl.enumerate(spec.tools, grasp_set(3, modes=tuple(spec.params.get("grasp_modes", ("top", "pencil")))), req)
 print(len(C), "candidates", round(time.time() - t, 1), "s")
 by = defaultdict(Counter)
 for c in C:
