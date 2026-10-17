@@ -50,7 +50,15 @@ def main():
                 rows.append((feature_vector(r), ok(r, k)))
         model = train_scorer(np.stack([x for x, _ in rows]), np.array([y for _, y in rows], float), seed=0)
     ev = TASKS[a.task][1]
+    done = set()
+    if (out / "episodes.jsonl").exists():          # resumable: skip (policy, seed) already recorded
+        for l in (out / "episodes.jsonl").read_text().splitlines():
+            if l.strip():
+                r = json.loads(l)
+                done.add((r["policy"], r["seed"]))
     for seed in a.seeds:
+        if (a.policy, seed) in done:
+            continue
         spec = TASKS[a.task][0](seed)
         env = make_env(spec, render=a.video)
         env.reset(seed=seed)
