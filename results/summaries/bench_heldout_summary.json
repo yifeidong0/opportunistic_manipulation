@@ -1,0 +1,489 @@
+{
+ "slot_extract_align": {
+  "n_rows": 252,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "by_tool": {
+   "1": {
+    "hook_cranked": {
+     "option_success": 0.9722222222222222,
+     "n_options": 36,
+     "seeds_solved": 6
+    },
+    "hook_thin_mid": {
+     "option_success": 0.7777777777777778,
+     "n_options": 18,
+     "seeds_solved": 3
+    },
+    "offset_pick_wide": {
+     "option_success": null,
+     "n_options": 0,
+     "seeds_solved": 0
+    },
+    "paddle_thin": {
+     "option_success": null,
+     "n_options": 0,
+     "seeds_solved": 0
+    },
+    "rod_long": {
+     "option_success": null,
+     "n_options": 0,
+     "seeds_solved": 0
+    },
+    "spatula_xwide": {
+     "option_success": null,
+     "n_options": 0,
+     "seeds_solved": 0
+    }
+   },
+   "2": {
+    "hook_cranked": {
+     "option_success": 0.25,
+     "n_options": 36,
+     "seeds_solved": 4
+    },
+    "hook_thin_mid": {
+     "option_success": 0.2619047619047619,
+     "n_options": 42,
+     "seeds_solved": 6
+    },
+    "offset_pick_wide": {
+     "option_success": 0.2777777777777778,
+     "n_options": 36,
+     "seeds_solved": 6
+    },
+    "paddle_thin": {
+     "option_success": 0.5833333333333334,
+     "n_options": 24,
+     "seeds_solved": 4
+    },
+    "rod_long": {
+     "option_success": 0.08333333333333333,
+     "n_options": 24,
+     "seeds_solved": 2
+    },
+    "spatula_xwide": {
+     "option_success": 0.8333333333333334,
+     "n_options": 36,
+     "seeds_solved": 6
+    }
+   }
+  },
+  "screen": {
+   "1": {
+    "feasible": 27.0,
+    "n": 1752.0
+   },
+   "2": {
+    "feasible": 94.0,
+    "n": 1752.0
+   }
+  },
+  "gate_affordance_diversity": {
+   "1": [
+    "hook"
+   ],
+   "2": [
+    "flat_pusher",
+    "hook",
+    "offset_pick",
+    "paddle",
+    "rod"
+   ]
+  },
+  "per_seed": [
+   {
+    "seed": 0,
+    "stage1_tools": [
+     "hook_cranked"
+    ],
+    "stage2_tools": [
+     "hook_thin_mid",
+     "offset_pick_wide",
+     "spatula_xwide"
+    ],
+    "single_tool_both": [],
+    "needs_switch": true,
+    "solvable": true
+   },
+   {
+    "seed": 1,
+    "stage1_tools": [
+     "hook_cranked",
+     "hook_thin_mid"
+    ],
+    "stage2_tools": [
+     "hook_cranked",
+     "hook_thin_mid",
+     "offset_pick_wide",
+     "spatula_xwide"
+    ],
+    "single_tool_both": [
+     "hook_cranked",
+     "hook_thin_mid"
+    ],
+    "needs_switch": false,
+    "solvable": true
+   },
+   {
+    "seed": 2,
+    "stage1_tools": [
+     "hook_cranked"
+    ],
+    "stage2_tools": [
+     "hook_cranked",
+     "hook_thin_mid",
+     "offset_pick_wide",
+     "paddle_thin",
+     "rod_long",
+     "spatula_xwide"
+    ],
+    "single_tool_both": [
+     "hook_cranked"
+    ],
+    "needs_switch": false,
+    "solvable": true
+   },
+   {
+    "seed": 3,
+    "stage1_tools": [
+     "hook_cranked",
+     "hook_thin_mid"
+    ],
+    "stage2_tools": [
+     "hook_thin_mid",
+     "offset_pick_wide",
+     "paddle_thin",
+     "spatula_xwide"
+    ],
+    "single_tool_both": [
+     "hook_thin_mid"
+    ],
+    "needs_switch": false,
+    "solvable": true
+   },
+   {
+    "seed": 4,
+    "stage1_tools": [
+     "hook_cranked"
+    ],
+    "stage2_tools": [
+     "hook_cranked",
+     "hook_thin_mid",
+     "offset_pick_wide",
+     "paddle_thin",
+     "rod_long",
+     "spatula_xwide"
+    ],
+    "single_tool_both": [
+     "hook_cranked"
+    ],
+    "needs_switch": false,
+    "solvable": true
+   },
+   {
+    "seed": 5,
+    "stage1_tools": [
+     "hook_cranked",
+     "hook_thin_mid"
+    ],
+    "stage2_tools": [
+     "hook_cranked",
+     "hook_thin_mid",
+     "offset_pick_wide",
+     "paddle_thin",
+     "spatula_xwide"
+    ],
+    "single_tool_both": [
+     "hook_cranked",
+     "hook_thin_mid"
+    ],
+    "needs_switch": false,
+    "solvable": true
+   }
+  ],
+  "seeds_solvable": 6,
+  "seeds_needing_switch": 1,
+  "seeds_single_tool_ok": 5,
+  "failure_modes": {
+   "tool_slipped_in_grasp": 55,
+   "B_moved_wrong(rotation/jam)": 71,
+   "tool_jammed_on_fixture": 1
+  }
+ },
+ "edge_lift_seat": {
+  "n_rows": 36,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "by_tool": {
+   "1": {
+    "offset_pick_wide": {
+     "option_success": 1.0,
+     "n_options": 36,
+     "seeds_solved": 6
+    }
+   },
+   "2": {
+    "offset_pick_wide": {
+     "option_success": 1.0,
+     "n_options": 36,
+     "seeds_solved": 6
+    }
+   }
+  },
+  "screen": {
+   "1": {
+    "feasible": 6.0,
+    "n": 488.0
+   },
+   "2": {
+    "feasible": 0.0,
+    "n": 0.0
+   }
+  },
+  "gate_affordance_diversity": {
+   "1": [
+    "offset_pick"
+   ],
+   "2": [
+    "offset_pick"
+   ]
+  },
+  "per_seed": [
+   {
+    "seed": 0,
+    "stage1_tools": [
+     "offset_pick_wide"
+    ],
+    "stage2_tools": [
+     "offset_pick_wide"
+    ],
+    "single_tool_both": [
+     "offset_pick_wide"
+    ],
+    "needs_switch": false,
+    "solvable": true
+   },
+   {
+    "seed": 1,
+    "stage1_tools": [
+     "offset_pick_wide"
+    ],
+    "stage2_tools": [
+     "offset_pick_wide"
+    ],
+    "single_tool_both": [
+     "offset_pick_wide"
+    ],
+    "needs_switch": false,
+    "solvable": true
+   },
+   {
+    "seed": 2,
+    "stage1_tools": [
+     "offset_pick_wide"
+    ],
+    "stage2_tools": [
+     "offset_pick_wide"
+    ],
+    "single_tool_both": [
+     "offset_pick_wide"
+    ],
+    "needs_switch": false,
+    "solvable": true
+   },
+   {
+    "seed": 3,
+    "stage1_tools": [
+     "offset_pick_wide"
+    ],
+    "stage2_tools": [
+     "offset_pick_wide"
+    ],
+    "single_tool_both": [
+     "offset_pick_wide"
+    ],
+    "needs_switch": false,
+    "solvable": true
+   },
+   {
+    "seed": 4,
+    "stage1_tools": [
+     "offset_pick_wide"
+    ],
+    "stage2_tools": [
+     "offset_pick_wide"
+    ],
+    "single_tool_both": [
+     "offset_pick_wide"
+    ],
+    "needs_switch": false,
+    "solvable": true
+   },
+   {
+    "seed": 5,
+    "stage1_tools": [
+     "offset_pick_wide"
+    ],
+    "stage2_tools": [
+     "offset_pick_wide"
+    ],
+    "single_tool_both": [
+     "offset_pick_wide"
+    ],
+    "needs_switch": false,
+    "solvable": true
+   }
+  ],
+  "seeds_solvable": 6,
+  "seeds_needing_switch": 0,
+  "seeds_single_tool_ok": 6,
+  "failure_modes": {}
+ },
+ "recessed_dial_slide": {
+  "n_rows": 126,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "by_tool": {
+   "1": {
+    "hook_cranked": {
+     "option_success": null,
+     "n_options": 0,
+     "seeds_solved": 0
+    },
+    "offset_pick_wide": {
+     "option_success": 0.018518518518518517,
+     "n_options": 54,
+     "seeds_solved": 1
+    },
+    "rod_long": {
+     "option_success": 0.0,
+     "n_options": 54,
+     "seeds_solved": 0
+    }
+   },
+   "2": {
+    "hook_cranked": {
+     "option_success": 1.0,
+     "n_options": 6,
+     "seeds_solved": 1
+    },
+    "offset_pick_wide": {
+     "option_success": 0.6666666666666666,
+     "n_options": 6,
+     "seeds_solved": 1
+    },
+    "rod_long": {
+     "option_success": 1.0,
+     "n_options": 6,
+     "seeds_solved": 1
+    }
+   }
+  },
+  "screen": {
+   "1": {
+    "feasible": 78.0,
+    "n": 2414.0
+   },
+   "2": {
+    "feasible": 252.0,
+    "n": 5256.0
+   }
+  },
+  "gate_affordance_diversity": {
+   "1": [
+    "offset_pick"
+   ],
+   "2": [
+    "hook",
+    "offset_pick",
+    "rod"
+   ]
+  },
+  "per_seed": [
+   {
+    "seed": 0,
+    "stage1_tools": [],
+    "stage2_tools": [],
+    "single_tool_both": [],
+    "needs_switch": false,
+    "solvable": false
+   },
+   {
+    "seed": 1,
+    "stage1_tools": [],
+    "stage2_tools": [],
+    "single_tool_both": [],
+    "needs_switch": false,
+    "solvable": false
+   },
+   {
+    "seed": 2,
+    "stage1_tools": [],
+    "stage2_tools": [],
+    "single_tool_both": [],
+    "needs_switch": false,
+    "solvable": false
+   },
+   {
+    "seed": 3,
+    "stage1_tools": [],
+    "stage2_tools": [],
+    "single_tool_both": [],
+    "needs_switch": false,
+    "solvable": false
+   },
+   {
+    "seed": 4,
+    "stage1_tools": [
+     "offset_pick_wide"
+    ],
+    "stage2_tools": [
+     "hook_cranked",
+     "offset_pick_wide",
+     "rod_long"
+    ],
+    "single_tool_both": [
+     "offset_pick_wide"
+    ],
+    "needs_switch": false,
+    "solvable": true
+   },
+   {
+    "seed": 5,
+    "stage1_tools": [],
+    "stage2_tools": [],
+    "single_tool_both": [],
+    "needs_switch": false,
+    "solvable": false
+   }
+  ],
+  "seeds_solvable": 1,
+  "seeds_needing_switch": 0,
+  "seeds_single_tool_ok": 1,
+  "failure_modes": {
+   "B_moved_wrong(rotation/jam)": 45,
+   "tool_slipped_in_grasp": 49,
+   "never_touched_B": 4,
+   "tool_jammed_on_fixture": 11
+  }
+ }
+}
