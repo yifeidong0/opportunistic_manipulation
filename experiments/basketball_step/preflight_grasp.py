@@ -162,6 +162,10 @@ def run_candidate(env, cond, name, Rw, pg, d, pre):
     fl = float(torch.linalg.norm(u._force(u.tool, lm["left_finger"])))
     fr = float(torch.linalg.norm(u._force(u.tool, lm["right_finger"])))
     ref = rel_pose(u)
+    # the env's drop tracker latched while the open jaws travelled to the tool; restart it from the settled grasp
+    u.dropped[:] = False
+    u.no_contact[:] = 0
+    u.T_tcp_tool = E.Pose.create_from_pq(torch.tensor(ref[0])[None], torch.tensor(ref[1])[None])
     settled_qpos = u.agent.robot.get_qpos()[0].numpy().tolist()
     settled_tool = u.tool.pose.raw_pose[0].numpy().tolist()
     if fl < 0.5 or fr < 0.5:

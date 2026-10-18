@@ -142,6 +142,7 @@ class BasketballStepEnv(BaseEnv):
         for body in self.ball._bodies:
             body.linear_damping = bc["linear_damping"]
             body.angular_damping = bc["angular_damping"]
+            body.max_depenetration_velocity = TASK["sim"]["max_depenetration_velocity"]
 
         self.tool = None
         if self.tool_id:
@@ -155,6 +156,8 @@ class BasketballStepEnv(BaseEnv):
             b.add_visual_from_file(str(d / "visual.obj"), material=sapien.render.RenderMaterial(base_color=color))
             b.initial_pose = sapien.Pose(p=[0.0, -1.2, 0.3])
             self.tool = b.build(name="tool")
+            for body in self.tool._bodies:
+                body.max_depenetration_velocity = TASK["sim"]["max_depenetration_velocity"]
             fr = self.tool_meta["functional_region"]
             self.fr_c = torch.tensor(fr["center"], dtype=torch.float32)
             self.fr_n = torch.tensor(fr["normal"], dtype=torch.float32)
@@ -165,7 +168,7 @@ class BasketballStepEnv(BaseEnv):
         self.stable_count, self.no_contact = z(torch.int32), z(torch.int32)
         self.peak_h, self.h_sup_max, self.prev_goal, self.prev_h = z(), z(), z(), z()
         self.slip_t_max, self.slip_r_max = z(), z()
-        self.crossed, self.dropped, self.out = z(torch.bool), z(torch.bool), z(torch.bool)
+        self.crossed, self.dropped, self.out, self.boom = z(torch.bool), z(torch.bool), z(torch.bool), z(torch.bool)
         self.ball_mu = self.ball_mu.to(self.device)
         self.fr_c = self.fr_c.to(self.device) if self.tool is not None else None
         self.fr_n = self.fr_n.to(self.device) if self.tool is not None else None
@@ -205,7 +208,7 @@ class BasketballStepEnv(BaseEnv):
                 getattr(self, name)[env_idx] = 0
             for name in ("peak_h", "h_sup_max", "slip_t_max", "slip_r_max"):
                 getattr(self, name)[env_idx] = 0.0
-            for name in ("crossed", "dropped", "out", "_failed_prev"):
+            for name in ("crossed", "dropped", "out", "boom", "_failed_prev"):
                 getattr(self, name)[env_idx] = False
             self.prev_goal[env_idx] = R.phi_goal(p, self.geom)
             self.prev_h[env_idx] = R.phi_height(p, self.geom)
@@ -277,6 +280,7 @@ class BasketballStepEnv(BaseEnv):
         over = lc["c1_over"] & (h >= g.H - self.succ["z_tol"])
         jam = (m["p"][:, 0] < g.x_edge - R_ + 0.01) & (m["f_step"][:, 0].abs() > 1.0) & (h < g.H - self.succ["z_tol"])
         p = m["p"]
+        boom = (torch.linalg.norm(m["v"], dim=-1) > TASK["sim"]["explosion_speed"]) | (torch.linalg.norm(m["w"], dim=-1) > 60.0)
         out = (p[:, 1].abs() > 0.8) | (p[:, 0] < -0.9) | (p[:, 0] > g.x_edge + TASK["step"]["depth"] + 0.1) | (p[:, 2] < 0.5 * R_)
         drop = torch.zeros_like(out)
         if self.tool is not None:
@@ -287,15 +291,16 @@ class BasketballStepEnv(BaseEnv):
             self.peak_h = torch.maximum(self.peak_h, h)
             self.crossed |= over
             self.out |= out
+            self.boom |= boom
             if self.tool is not None:
                 self.no_contact = torch.where(lost, self.no_contact + 1, torch.zeros_like(self.no_contact))
                 self.dropped |= drop | (self.no_contact >= 5)
                 self.slip_t_max = torch.maximum(self.slip_t_max, m["slip_t"])
                 self.slip_r_max = torch.maximum(self.slip_r_max, m["slip_r"])
         success = self.stable_count >= self.hold_steps
-        fail = (self.dropped | self.out) & ~success
+        fail = (self.dropped | self.out | self.boom) & ~success
         info = dict(success=success, fail=fail, landed=lc["landed"], h=h, peak_h=self.peak_h.clone(), crossed=self.crossed.clone(),
-                    jam=jam, tool_dropped=self.dropped.clone(), ball_out=self.out.clone(), stable_count=self.stable_count.clone(),
+                    jam=jam, tool_dropped=self.dropped.clone(), ball_out=self.out.clone(), physics_violation=self.boom.clone(), stable_count=self.stable_count.clone(),
                     slip_t_max=self.slip_t_max.clone(), slip_r_max=self.slip_r_max.clone(),
                     f_step_z=m["f_step"][:, 2], f_tool_n=torch.linalg.norm(m["f_tool"], dim=-1),
                     f_grip_n=torch.linalg.norm(m["f_grip"], dim=-1), arm_force=m["arm_force"],

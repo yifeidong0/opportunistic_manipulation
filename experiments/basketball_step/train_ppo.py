@@ -31,7 +31,12 @@ import torch.nn as nn
 import torch.optim as optim
 import tyro
 from torch.distributions.normal import Normal
-from torch.utils.tensorboard import SummaryWriter
+try:
+    from torch.utils.tensorboard import SummaryWriter
+except ImportError:          # tensorboard not installed: metrics.jsonl carries everything
+    class SummaryWriter:
+        def __init__(self, *a, **k): pass
+        def add_scalar(self, *a, **k): pass
 
 from mani_skill.utils import gym_utils
 from mani_skill.vector.wrappers.gymnasium import ManiSkillVectorEnv
@@ -118,6 +123,8 @@ def classify(info_end: dict, i: int) -> str:
         return "success"
     if bool(info_end["tool_dropped"][i]):
         return "tool_dropped"
+    if bool(info_end["physics_violation"][i]):
+        return "physics_violation"
     if bool(info_end["ball_out"][i]):
         return "ball_out_of_workspace"
     if bool(info_end["crossed"][i]):
@@ -132,7 +139,7 @@ def classify(info_end: dict, i: int) -> str:
     return "no_lift"
 
 
-KEYS = ("success", "tool_dropped", "ball_out", "crossed", "peak_h", "jam", "slip_t_max", "slip_r_max")
+KEYS = ("success", "tool_dropped", "ball_out", "physics_violation", "crossed", "peak_h", "jam", "slip_t_max", "slip_r_max")
 
 
 @torch.no_grad()
@@ -166,7 +173,7 @@ def evaluate(agent, eval_envs, seeds, max_steps, record_traj=False):
             break
     end = {k: v.cpu().numpy() for k, v in frozen.items()}
     end["success"] = end["success"] > 0.5
-    for k in ("tool_dropped", "ball_out", "crossed", "jam"):
+    for k in ("tool_dropped", "ball_out", "physics_violation", "crossed", "jam"):
         end[k] = end[k] > 0.5
     classes = [classify(end, i) for i in range(n)]
     per_env = [dict(seed=int(s), outcome=c, peak_h=float(end["peak_h"][i]), crossed=bool(end["crossed"][i]),

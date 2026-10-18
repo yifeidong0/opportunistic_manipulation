@@ -1,0 +1,34 @@
+[
+ {
+  "condition": "skillet",
+  "num_envs": 64,
+  "sps": 241.98076017265564,
+  "gpu_mem_gb": 2.513397216796875,
+  "obs_finite": true,
+  "ball_z_mean": 0.11999998986721039
+ },
+ {
+  "condition": "skillet",
+  "num_envs": 128,
+  "sps": 446.4166157467213,
+  "gpu_mem_gb": 2.513397216796875,
+  "obs_finite": true,
+  "ball_z_mean": 0.11999998986721039
+ },
+ {
+  "condition": "skillet",
+  "num_envs": 256,
+  "sps": 798.4384697561412,
+  "gpu_mem_gb": 2.642303466796875,
+  "obs_finite": true,
+  "ball_z_mean": 0.11999998986721039
+ },
+ {
+  "condition": "skillet",
+  "num_envs": 512,
+  "sps": 1229.7479807737532,
+  "gpu_mem_gb": 2.898162841796875,
+  "obs_finite": true,
+  "ball_z_mean": 0.11999998986721039
+ }
+]

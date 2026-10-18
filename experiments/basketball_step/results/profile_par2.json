@@ -1,0 +1,10 @@
+[
+ {
+  "condition": "skillet",
+  "num_envs": 512,
+  "sps": 575.4177669968482,
+  "gpu_mem_gb": 2.898162841796875,
+  "obs_finite": true,
+  "ball_z_mean": 0.11999998986721039
+ }
+]

@@ -9,6 +9,8 @@ sim:
   solver_position_iterations: 15
   solver_velocity_iterations: 1
   bounce_threshold: 2.0    # m/s; PhysX default, restitution applies above this normal speed
+  max_depenetration_velocity: 0.5   # m/s cap on penetration recovery for ball and tool (no energy from pinching)
+  explosion_speed: 4.0     # ball faster than this = physics violation -> episode fails, no reward
 
 ground:
   size_xy: [3.0, 3.0]
@@ -41,8 +43,8 @@ ball:                      # v0: rigid hollow-shell sphere (no deformation)
 
 robot:
   uid: xarm7_bstep          # xArm7 + UFACTORY xArm Gripper G1 (bdex port), URDF effort limits respected
-  base_pos: [-0.10, -0.55, 0.0]
-  base_yaw_deg: 90.0        # base x axis points toward +y (toward the ball and the step)
+  base_pos: [-0.35, -0.45, 0.0]    # chosen by base_sweep.py (IK coverage 99% of the task region)
+  base_yaw_deg: 60.95       # base x axis points toward (-0.1, 0), i.e. at the ball and the riser
   ee_pos_step: 0.02         # m per policy step (max 0.4 m/s)
   ee_rot_step: 0.08         # rad per policy step (max 1.6 rad/s)
   start_tcp_pos: [-0.30, -0.30, 0.40]   # same initial arm configuration for all four conditions
