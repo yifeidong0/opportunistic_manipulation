@@ -150,3 +150,14 @@ online seeds 112–117.
    the hand rule; in both, stage 1 had used a *flipped* hook grasp (a tie in the key), after which the tool change and
    transit left the wide spatula turned 178° / 14° in the gripper. Execution artefact (wrist configuration), not contact
    physics; recorded, not tuned away.
+
+## D-21 Two feasibility/execution fixes found by the fresh-seed tests (2026-10-18)
+1. Grasp self-collision: the planner checked the gripper against fixtures and B but never against the tool it holds.
+   A pencil grasp at the front of the handle puts the handle's tail ~10 cm up into the gripper's palm/knuckles, so the
+   tool is shoved sideways when the jaws close — exactly the front pencil grasps that "twisted" in 92 % of RecessedDial
+   executions. `candidates.grasp_self_collides` now rejects such grasps for every method (it flags `pencil+34mm` for all
+   tools and nothing else).
+2. Wrist reset before every tool change: after a flipped (yaw + 180°) grasp the next tool swung 105–178° in the jaws
+   during transit (4/4 physics-ranking failures on fresh SlotExtract seeds). The executor now returns to the ready
+   configuration in joint space before placing the next tool.
+Both apply to all selection methods; fresh seeds 124–129 re-test all of them.

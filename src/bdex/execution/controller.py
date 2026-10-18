@@ -234,6 +234,14 @@ class Executor:
         tid == "bare_gripper": no tool, the closed fingers are the effector."""
         if self.held is not None:
             self.return_tool()
+        # canonical wrist configuration before every tool change: a change after a flipped (yaw + 180 deg) grasp
+        # otherwise leaves the wrist near a joint limit and the next tool swings in the jaws during transit (D-21)
+        from bdex.envs.base import READY_ARM
+        self.phase = "tool_change"
+        q0 = self.qpos()[:7]
+        n = max(1, int(np.ceil(np.abs(READY_ARM - q0).max() / (1.0 / self.u.control_freq))))
+        for i in range(1, n + 1):
+            self._step(q0 + (READY_ARM - q0) * i / n)
         if tid == "bare_gripper":
             self.phase = "tool_change"
             self.grip = GRIP_CLOSED

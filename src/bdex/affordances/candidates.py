@@ -552,6 +552,8 @@ class Planner:
                 for tool in tools:
                     for g in tool_grasps(tool, grasps):
                         for fl in flips[:1]:
+                            if grasp_self_collides(tool, T_tcp_tool(g, fl)):
+                                continue
                             for bi in range(1, len(tool.shape.boxes)):
                                 out.append(evaluate_slot(self, tool, g, fl, bi, sl, req))
         for tool in tools:
@@ -559,6 +561,9 @@ class Planner:
             for g in tool_grasps(tool, grasps):
                 for fl in flips:
                     Ttt = T_tcp_tool(g, fl)
+                    if grasp_self_collides(tool, Ttt):
+                        out.append(Candidate(tool.tool_id, g, fl, tps[0] if tps else None, None, reason="grasp_self_collision"))
+                        continue
                     for tp in tps:
                         # the handle is under the fingers: its faces are not functional surfaces
                         if tp.box == tool.params.get("handle_box", 0):
@@ -574,6 +579,19 @@ class Planner:
                             elif abs(mz) <= FACE_TILT_MAX:
                                 out.append(self.evaluate(tool, g, fl, tp, bp, al, req))
         return out
+
+
+# ----------------------------------------------------------------------------- grasp kinematic feasibility
+def grasp_self_collides(tool: Tool, Ttt: np.ndarray) -> bool:
+    """The held tool must not pass through the gripper's own linkage/body (fingers excluded: they clamp the handle).
+    E.g. a pencil grasp near the front of the handle puts the handle's tail ~10 cm up into the palm."""
+    hb = tool.params.get("handle_box", 0)
+    if hb is None:
+        return False
+    T_tool = Ttt                                   # tool pose in the TCP frame
+    to = obbs_of(tool.shape.boxes, T_tool)
+    body = [(np.asarray(c), np.eye(3), np.asarray(h)) for c, h in GRIPPER_OBBS[1:]]
+    return any_overlap(to, body, margin=0.0)
 
 
 # ----------------------------------------------------------------------------- B-side push stability
