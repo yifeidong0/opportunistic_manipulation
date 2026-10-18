@@ -1,0 +1,15 @@
+online-slot_extract_align-physics2 2500M -- python scripts/run_policies_online.py --task slot_extract_align --policy physics --seeds 100 101 102 103 104 105 --video
+online2-slot_extract_align-physics 2500M -- python scripts/run_policies_online.py --task slot_extract_align --policy physics --seeds 106 107 108 109 110 111 --out results/online_v2
+online2-slot_extract_align-physical 2500M -- python scripts/run_policies_online.py --task slot_extract_align --policy physical --seeds 106 107 108 109 110 111 --out results/online_v2
+online2-slot_extract_align-learned 2500M -- python scripts/run_policies_online.py --task slot_extract_align --policy learned --seeds 106 107 108 109 110 111 --out results/online_v2
+online2-slot_extract_align-random 2500M -- python scripts/run_policies_online.py --task slot_extract_align --policy random --seeds 106 107 108 109 110 111 --out results/online_v2
+online-recessed_dial_slide-physics2 2500M -- python scripts/run_policies_online.py --task recessed_dial_slide --policy physics --seeds 100 101 102 103 104 105 --video
+online2-recessed_dial_slide-physics 2500M -- python scripts/run_policies_online.py --task recessed_dial_slide --policy physics --seeds 106 107 108 109 110 111 --out results/online_v2
+online2-recessed_dial_slide-physical 2500M -- python scripts/run_policies_online.py --task recessed_dial_slide --policy physical --seeds 106 107 108 109 110 111 --out results/online_v2
+online2-recessed_dial_slide-learned 2500M -- python scripts/run_policies_online.py --task recessed_dial_slide --policy learned --seeds 106 107 108 109 110 111 --out results/online_v2
+online2-recessed_dial_slide-random 2500M -- python scripts/run_policies_online.py --task recessed_dial_slide --policy random --seeds 106 107 108 109 110 111 --out results/online_v2
+online-edge_lift_seat-physics2 2500M -- python scripts/run_policies_online.py --task edge_lift_seat --policy physics --seeds 100 101 102 103 104 105 --video
+online2-edge_lift_seat-physics 2500M -- python scripts/run_policies_online.py --task edge_lift_seat --policy physics --seeds 106 107 108 109 110 111 --out results/online_v2
+online2-edge_lift_seat-physical 2500M -- python scripts/run_policies_online.py --task edge_lift_seat --policy physical --seeds 106 107 108 109 110 111 --out results/online_v2
+online2-edge_lift_seat-learned 2500M -- python scripts/run_policies_online.py --task edge_lift_seat --policy learned --seeds 106 107 108 109 110 111 --out results/online_v2
+online2-edge_lift_seat-random 2500M -- python scripts/run_policies_online.py --task edge_lift_seat --policy random --seeds 106 107 108 109 110 111 --out results/online_v2

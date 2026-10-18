@@ -125,3 +125,14 @@ quasi-static friction requires (a 0.2 kg block needs ~1 N), so the model scores 
 pad and tool friction, 70 N per finger — given the moment arm from grasp to contact, and by its margin to the
 quasi-static need from B's mass and friction (oracle parameters). Evaluated as a ranking signal and against observed
 "tool turned in the grasp" failures (RESULTS.md).
+
+## D-19 Grounding needs both sides of the tool: grasp transmission AND push stability on B (2026-10-18)
+Evidence: ranking online by the grasp-side transmissible force alone (D-18) completed SlotExtractAlign in only 3/6 new
+scenes: it chose the thin hook for docking (pushing along its own axis transmits 182 N) but a 12 mm contact lets B spin
+(the failure seen in every sweep). Added `candidates.push_stability`: the tool-face width that actually overlaps B's face
+along its horizontal tangent, margin = (w/2) / 5 mm (lateral misalignment of the push line: centre-of-mass uncertainty
+plus arm tracking). Values: rod 0.8, offset pick 1.0, thin hook 1.2, narrow blade 2.0, wedge 4.0, paddle 4.6–5.0, wide
+spatula 7.0. The physics ranking is lexicographic: (grasp margin ≥ 1) + (push margin ≥ 2), push alignment, push
+margin, transmissible force, mid-handle grasp. Caveat recorded: this term was added after seeing the online failure,
+so the v1 offline numbers are not an independent test; independent tests are fresh online seeds 106–111 and the
+procedural-tool sweeps (generated before the term existed).

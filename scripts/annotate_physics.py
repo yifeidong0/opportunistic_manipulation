@@ -19,9 +19,16 @@ from bdex.geometry import T, quat_yaw  # noqa: E402
 
 
 def main():
-    for root in sys.argv[1:]:
+    args = sys.argv[1:]
+    only = None
+    if args and args[0].startswith("--task="):
+        only = args[0].split("=", 1)[1]
+        args = args[1:]
+    for root in args:
         for f in sorted(Path(root).glob("*/rows.jsonl")):
             task = f.parent.name
+            if only and task != only:
+                continue
             rows = []
             for l in f.read_text().splitlines():
                 try:
@@ -48,7 +55,7 @@ def main():
                 for r in rs:
                     c = by.get(r["cid"])
                     if c is not None:
-                        r["features"].update({k: v for k, v in c.features.items() if k.startswith("phys_")})
+                        r["features"].update({k: v for k, v in c.features.items() if k.startswith("phys_") or k in ("push_margin", "contact_width")})
                         n_hit += 1
                     out.append(r)
             (f.parent / "rows_phys.jsonl").write_text("\n".join(json.dumps(r, default=float) for r in out) + "\n")

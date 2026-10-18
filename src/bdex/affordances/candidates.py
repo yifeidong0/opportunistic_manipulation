@@ -538,6 +538,7 @@ class Planner:
         c.retreat = lift_route
         f["push_len"] = float(sum(np.linalg.norm(b[:3, 3] - a[:3, 3]) for a, b in zip([M] + push[:-1], push)))
         f.update(self.physics("face", M, Ttt, c_w, -n_w, tool, req))
+        f.update(push_stability(tool, tp, M, bp, MB0, req))
         c.features = f
         c.feasible = True
         return c
@@ -573,6 +574,35 @@ class Planner:
                             elif abs(mz) <= FACE_TILT_MAX:
                                 out.append(self.evaluate(tool, g, fl, tp, bp, al, req))
         return out
+
+
+# ----------------------------------------------------------------------------- B-side push stability
+PUSH_OFFSET_SIGMA = 0.005   # expected lateral misalignment of the push line vs B's centre of friction (CoM + tracking)
+
+
+def push_stability(tool: Tool, tp: Patch, M_tool: np.ndarray, bp: Patch, MB: np.ndarray, req: MotionReq) -> dict:
+    """Width of the tool face that actually lies on B's face, measured along B's horizontal face tangent, and the
+    resulting push-stability margin for translations: a flat contact of width w keeps B from rotating while the push
+    line stays within it, i.e. for lateral misalignments up to w/2 (quasi-static pushing with a line contact);
+    margin = (w/2) / sigma. Rotations (pivot / groove) are not pushes of this kind: margin set high."""
+    if req.pivot is not None:
+        return dict(contact_width=float("nan"), push_margin=10.0)
+    k = int(np.argmin([abs(t[2]) for t in bp.tangents]))
+    t_b = MB[:3, :3] @ bp.tangents[k]
+    cb = MB[:3, :3] @ (getattr(bp, "full_center", None) if getattr(bp, "full_center", None) is not None else bp.center) + MB[:3, 3]
+    ext_b = (getattr(bp, "full_extent", None) if getattr(bp, "full_extent", None) is not None else bp.extent)[k]
+    sub = getattr(bp, "sub", 0.0) or 0.0
+    if sub and getattr(bp, "full_extent", None) is None:      # sub-patches of side faces: use the whole face
+        ext_b = bp.extent[k] / 0.4
+        cb = MB[:3, :3] @ (bp.center - bp.tangents[k] * sub * ext_b) + MB[:3, 3]
+    pts = []
+    for u in (-1, 1):
+        for v in (-1, 1):
+            q = tp.center + tp.tangents[0] * u * tp.extent[0] + tp.tangents[1] * v * tp.extent[1]
+            pts.append((M_tool[:3, :3] @ q + M_tool[:3, 3] - cb) @ t_b)
+    lo, hi = max(min(pts), -ext_b), min(max(pts), ext_b)
+    w = max(0.0, hi - lo)
+    return dict(contact_width=float(w), push_margin=float(w / 2 / PUSH_OFFSET_SIGMA))
 
 
 # ----------------------------------------------------------------------------- two-sided (slot / groove) engagement
