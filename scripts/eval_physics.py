@@ -54,6 +54,17 @@ def score_phys(r):            # identical to policies.ranked("physics")
             -abs(f.get("grasp_s", 0)))
 
 
+def score_grasp_only(r):    # ablation: grasp-side transmission only
+    f = r["features"]
+    return (float(f.get("phys_margin", 0) >= 1.0), round(f.get("align", 0), 1), f.get("phys_cap_log", -6), -abs(f.get("grasp_s", 0)))
+
+
+def score_push_only(r):     # ablation: B-side push stability only
+    f = r["features"]
+    return (float(f.get("push_margin", 10.0) >= 2.0), round(f.get("align", 0), 1), min(f.get("push_margin", 10.0), 6.0),
+            -abs(f.get("grasp_s", 0)))
+
+
 def boot_ci(x, n=2000, seed=0):
     x = np.asarray(x, float)
     rng = np.random.default_rng(seed)
@@ -75,7 +86,7 @@ def load(root):
 
 
 def main():
-    roots = sys.argv[1:] or ["results/bench_v1"]
+    roots = [a for a in sys.argv[1:] if not a.startswith("--")] or ["results/bench_v1"]
     rows = [r for root in roots for r in load(root)]
     rows = [r for r in rows if "phys_cap_log" in r["features"]]
     out = {}
@@ -95,7 +106,8 @@ def main():
             rr = dict(r)
             rr["_ok"] = bool(r["eval"].get(f"stage{k}"))
             groups[(r["_root"], r["_task"], r["seed"], k, json.dumps(r.get("override", {}), sort_keys=True))].append(rr)
-    pols = ["geometry", "rule", "physics", "learned", "learned+phys", "oracle", "random"]
+    no_learn = "--no-learned" in sys.argv
+    pols = ["geometry", "rule", "physics", "grasp_only", "push_only", "oracle", "random"] + ([] if no_learn else ["learned", "learned+phys"])
     res = defaultdict(lambda: defaultdict(list))
     keys = sorted(groups)
     for g in keys:
@@ -109,6 +121,10 @@ def main():
                 pick = max(opts, key=score_physical)
             elif pol == "physics":
                 pick = max(opts, key=score_phys)
+            elif pol == "grasp_only":
+                pick = max(opts, key=score_grasp_only)
+            elif pol == "push_only":
+                pick = max(opts, key=score_push_only)
             elif pol.startswith("learned"):
                 wp = pol.endswith("phys")
                 y = np.array([r["_ok"] for r in train], float)
@@ -136,7 +152,7 @@ def main():
     out["selection"] = sel
     out["paired_diff"] = diffs
     out["n_groups"] = {t: sum(1 for g in keys if g[1] == t) for t in sel}
-    dest = Path(roots[0]) / "physics_eval.json"
+    dest = Path(roots[0]) / ("physics_ablation.json" if no_learn else "physics_eval.json")
     dest.write_text(json.dumps(out, indent=1))
     print(json.dumps(out["prediction"], indent=1))
     for t, d in sel.items():
