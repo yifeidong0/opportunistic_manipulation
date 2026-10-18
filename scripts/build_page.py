@@ -252,13 +252,15 @@ def boot(x, n=2000):
     return float(x.mean()), float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5))
 
 
-def online_section():
-    f = REPO / "results/online_v1/summary.json"
+def online_section(root="results/online_v1", note_seeds="100–105", with_videos=True):
+    f = REPO / root / "summary.json"
     if not f.exists():
         return "<p class=note>Online episodes pending.</p>"
     S = json.loads(f.read_text())
-    names = dict(physical="Physical rule (joint tool + face + grasp)", learned="Learned scorer", learned_lcb="Learned, risk-aware (ensemble lower bound)",
-                 random="Random feasible option", semantic="Semantic: tool by name, generic grasp")
+    names = dict(physics="Physics-aware (grasp transmission + push stability)", physical="Hand-written physical rule",
+                 physics_grasp_only="Physics, grasp side only", learned="Learned scorer",
+                 learned_lcb="Learned, risk-aware (ensemble lower bound)", random="Random feasible option",
+                 semantic="Semantic: tool by name, generic grasp")
     head = "".join(f"<th>{TASK_TITLE[t]}</th>" for t in S)
     body = ""
     for pol, lab in names.items():
@@ -268,14 +270,14 @@ def online_section():
             if not e:
                 cells += "<td>—</td>"
                 continue
-            eps = [json.loads(l) for l in (REPO / f"results/online_v1/{t}/episodes.jsonl").read_text().splitlines()
+            eps = [json.loads(l) for l in (REPO / root / t / "episodes.jsonl").read_text().splitlines()
                    if l.strip() and json.loads(l)["policy"] == pol]
             m, lo, hi = boot([float(x["success"]) for x in eps])
             cells += f"<td style='--p:{m:.2f}'><span class=big>{sum(x['success'] for x in eps)}/{len(eps)}</span><span class=small>95% CI {lo:.2f}–{hi:.2f}</span></td>"
         body += f"<tr><th class=rowh>{lab}</th>{cells}</tr>"
     vids = []
-    for t, pol, cap, ok in (("slot_extract_align", "physical", "Physical rule: middle grasps, hook then wide spatula", True),
-                            ("slot_extract_align", "learned", "Learned scorer: prefers end-of-handle / flipped grasps, the tool twists in the fingers", False)):
+    for t, pol, cap, ok in ([] if not with_videos else (("slot_extract_align", "physical", "Physical rule: middle grasps, hook then wide spatula", True),
+                            ("slot_extract_align", "learned", "Learned scorer: prefers end-of-handle / flipped grasps, the tool twists in the fingers", False))):
         for l in (REPO / f"results/online_v1/{t}/episodes.jsonl").read_text().splitlines():
             e = json.loads(l)
             if e["policy"] == pol and e.get("video") and bool(e["success"]) == ok and (REPO / e["video"]).exists():
@@ -283,7 +285,7 @@ def online_section():
                                       f"new scene seed {e['seed']} · " + " → ".join(f"{s.get('tool')} ({s.get('grasp')})" for s in e["stages"])))
                 break
     return (f"<div class=tablebox><table class=heat><thead><tr><th></th>{head}</tr></thead><tbody>{body}</tbody></table></div>"
-            f"<p class=note>Six new scene seeds per task (100–105, never used for training), one execution per stage, stage 2 starts from whatever stage 1 actually left. "
+            f"<p class=note>Six new scene seeds per task ({note_seeds}, never used for training), one execution per stage, stage 2 starts from whatever stage 1 actually left. "
             f"Intervals: bootstrap over seeds.</p><div class=grid2>{''.join(vids)}</div>")
 
 
@@ -355,10 +357,38 @@ def physics_section():
         out += (f"<h3>One try per stage: which option to execute (paired groups, 95% bootstrap CI)</h3>"
                 f"<div class=tablebox><table class=heat><thead><tr><th></th>{head}</tr></thead><tbody>{body}</tbody></table></div>"
                 f"<p class=note>Groups: one (scene, stage[, physical variant]) start state; every screened-in option was executed from it. Paired differences:</p><ul class=note>{dif}</ul>")
+    out += ablation_table()
     if xo.exists():
         X = json.loads(xo.read_text())
         out += crossover_chart(X)
     return out
+
+
+def ablation_table():
+    rows_ = ""
+    labs = dict(geometry="Geometry only", rule="Hand rule", physics="Physics (both sides)", grasp_only="Grasp side only",
+                push_only="Push stability on B only", oracle="Oracle")
+    sets = [("v1", "results/summaries/ablation_v1.json"), ("crossover", "results/summaries/ablation_crossover.json"),
+            ("unseen tools", "results/summaries/ablation_heldout.json")]
+    cols = []
+    for name, f in sets:
+        if not (REPO / f).exists():
+            continue
+        E = json.loads((REPO / f).read_text())
+        for t, d in E["selection"].items():
+            if t == "edge_lift_seat" and name != "v1":
+                continue
+            cols.append((f"{TASK_TITLE.get(t, t)} · {name} <span class=meta>({E['n_groups'][t]})</span>", d))
+    head = "".join(f"<th>{c}</th>" for c, _ in cols)
+    for k, lab in labs.items():
+        cells = "".join(f"<td style='--p:{d[k][0]:.2f}'><span class=big>{d[k][0]:.2f}</span><span class=small>{d[k][1]:.2f}–{d[k][2]:.2f}</span></td>"
+                        if k in d else "<td>—</td>" for _, d in cols)
+        rows_ += f"<tr><th class=rowh>{lab}</th>{cells}</tr>"
+    return (f"<h3>Which half of the physics matters? (one try per stage, paired groups, 95% CI)</h3>"
+            f"<div class=tablebox><table class=heat><thead><tr><th></th>{head}</tr></thead><tbody>{rows_}</tbody></table></div>"
+            f"<p class=note>For pushes (SlotExtract dock) the gain comes from push stability on B's side (contact width vs. a 5 mm misalignment of the push line); "
+            f"the grasp-side transmission alone is worse than geometry there but decides lifting (EdgeLift). Neither models turning a groove with a pencil-held "
+            f"blade (RecessedDial), where most options fail by the tool twisting between the pads.</p>")
 
 
 def crossover_chart(X):
@@ -462,7 +492,9 @@ def main():
                            img1=img.get(T1, ""), img2=img.get(T2, ""), img3=img.get(T3, ""),
                            t1=sec[T1], t2=sec[T2], t3=sec[T3], full=full,
                            tab1=table(summary, T1), tab2=table(summary, T2), tab3=table(summary, T3),
-                           takeaways=TAKEAWAYS, policies=policy_table(pol), online=online_section(), v2=v2_section(),
+                           takeaways=TAKEAWAYS, policies=policy_table(pol),
+                           online=online_section() + "<h3>Fresh seeds 106–111 (final methods, physics term fixed beforehand)</h3>"
+                           + online_section("results/online_v2", "106–111", with_videos=False), v2=v2_section(),
                            physics=physics_section(), heldout=heldout_table(hsum), gs=gs,
                            stagespec=html.escape(json.dumps(json.loads(ex_spec), indent=1)),
                            tools="".join(f"<tr><td>{n}</td><td>{d}</td></tr>" for _, n, d in TOOLS))

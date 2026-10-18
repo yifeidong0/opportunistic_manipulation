@@ -1,0 +1,193 @@
+{
+ "prediction": {
+  "edge_lift_seat": {
+   "n": 36,
+   "auc_cap_vs_no_grasp_failure": null,
+   "auc_cap_vs_success": null,
+   "grasp_fail_rate": 0.0
+  },
+  "recessed_dial_slide": {
+   "n": 126,
+   "auc_cap_vs_no_grasp_failure": 0.31815843621399176,
+   "auc_cap_vs_success": 0.733405288720993,
+   "grasp_fail_rate": 0.42857142857142855
+  },
+  "slot_extract_align": {
+   "n": 252,
+   "auc_cap_vs_no_grasp_failure": 0.38618983355825465,
+   "auc_cap_vs_success": 0.47581102362204725,
+   "grasp_fail_rate": 0.2261904761904762
+  }
+ },
+ "selection": {
+  "edge_lift_seat": {
+   "geometry": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rule": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "physics": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "grasp_only": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "push_only": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "oracle": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "random": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "recessed_dial_slide": {
+   "geometry": [
+    0.14285714285714285,
+    0.0,
+    0.42857142857142855
+   ],
+   "rule": [
+    0.14285714285714285,
+    0.0,
+    0.42857142857142855
+   ],
+   "physics": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "grasp_only": [
+    0.14285714285714285,
+    0.0,
+    0.42857142857142855
+   ],
+   "push_only": [
+    0.14285714285714285,
+    0.0,
+    0.42857142857142855
+   ],
+   "oracle": [
+    0.2857142857142857,
+    0.0,
+    0.7142857142857143
+   ],
+   "random": [
+    0.1349206349206349,
+    0.0,
+    0.3888888888888889
+   ]
+  },
+  "slot_extract_align": {
+   "geometry": [
+    0.5,
+    0.25,
+    0.75
+   ],
+   "rule": [
+    0.6666666666666666,
+    0.4166666666666667,
+    0.9166666666666666
+   ],
+   "physics": [
+    0.8333333333333334,
+    0.5833333333333334,
+    1.0
+   ],
+   "grasp_only": [
+    0.6666666666666666,
+    0.4166666666666667,
+    0.9166666666666666
+   ],
+   "push_only": [
+    0.9166666666666666,
+    0.75,
+    1.0
+   ],
+   "oracle": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "random": [
+    0.6493055555555555,
+    0.48958333333333326,
+    0.8218171296296295
+   ]
+  }
+ },
+ "paired_diff": {
+  "edge_lift_seat": {
+   "physics-geometry": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "learned+phys-learned": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "physics-rule": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "recessed_dial_slide": {
+   "physics-geometry": [
+    -0.14285714285714285,
+    -0.42857142857142855,
+    0.0
+   ],
+   "learned+phys-learned": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "physics-rule": [
+    -0.14285714285714285,
+    -0.42857142857142855,
+    0.0
+   ]
+  },
+  "slot_extract_align": {
+   "physics-geometry": [
+    0.3333333333333333,
+    0.0,
+    0.6666666666666666
+   ],
+   "learned+phys-learned": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "physics-rule": [
+    0.16666666666666666,
+    0.0,
+    0.4166666666666667
+   ]
+  }
+ },
+ "n_groups": {
+  "edge_lift_seat": 12,
+  "recessed_dial_slide": 7,
+  "slot_extract_align": 12
+ }
+}
