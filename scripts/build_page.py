@@ -391,6 +391,27 @@ def ablation_table():
             f"blade (RecessedDial), where most options fail by the tool twisting between the pads.</p>")
 
 
+def generalization_section():
+    f = REPO / "results/bench_proc_summary.json"
+    if not f.exists():
+        return "<p class=note>Pending.</p>"
+    R = json.loads(f.read_text())
+    labs = dict(physics="Physics-aware ranking", geometry="Geometry only", learned="Learned (geometry features)",
+                **{"learned+phys": "Learned + physics features"}, random="Random option", oracle="Oracle")
+    cols = list(R.items())
+    head = "".join(f"<th>{TASK_TITLE.get(k.split('|')[0], k)}<br><span class=meta>{k.split('|')[1].replace('train_', 'train ').replace('->test_', ' → test ')} ({v['n_groups']})</span></th>" for k, v in cols)
+    body = ""
+    for k, lab in labs.items():
+        cells = "".join(f"<td style='--p:{v[k][0]:.2f}'><span class=big>{v[k][0]:.2f}</span><span class=small>{v[k][1]:.2f}–{v[k][2]:.2f}</span></td>" for _, v in cols)
+        body += f"<tr><th class=rowh>{lab}</th>{cells}</tr>"
+    return (f"<p>Procedural tool families (hooks, pushers, rods) sampled per scene; the key shape parameter (hook/rod thickness, blade width) is split into a "
+            f"thin/narrow region (low) and a thick/wide region (high). Learned scorers train on one region and are tested on the other; rule-based rankings need no training. "
+            f"These sweeps were generated before the push-stability term existed, so they are an independent test of it.</p>"
+            f"<div class=tablebox><table class=heat><thead><tr><th></th>{head}</tr></thead><tbody>{body}</tbody></table></div>"
+            f"<p class=note>One try per (scene, stage); 95% bootstrap CIs. On RecessedDial the physics ranking picks the right effector and mode (a blade seated in the groove) "
+            f"but loses on grasp position: mid-handle pencil grasps twist more often than rear ones, an effect the grasp model does not capture.</p>")
+
+
 def crossover_chart(X):
     """Inline SVG: success of rear / middle / front grasps vs B mass, one panel per (task family, friction)."""
     html_ = "<h3>Crossover sweep: B's mass and friction vs which grasp still works</h3><div class=grid2>"
@@ -425,6 +446,8 @@ def crossover_chart(X):
 
 
 TAKEAWAYS = "".join(f"<li><span>{t}</span></li>" for t in [
+    "Sprint 2 (physics-aware grounding): scoring each candidate by what physically transmits — the force the grasp can pass before the tool slips/twists, and whether the contact on B can push it without spinning it — picks better than geometry or a learned scorer on unseen tool shapes: 0.80 and 0.90 vs 0.60 / 0.65 learned and 0.53 / 0.40 geometry (SlotExtract, train thin → test thick and the reverse; physics − learned +0.25 [0.10, 0.45]).",
+    "Ablation: for pushes the decisive physics is on B's side (contact width vs push-line misalignment); grasp-side transmission decides lifting but not docking; neither yet explains groove turning with a pencil-held blade, where grasp position matters in a way the model does not capture.",
     "Three two-stage tasks run in physics with no shortcuts (B moves only by contact, success read from B's measured pose); each has physically valid successful executions on the xArm7 model, and every screened-in tool × grasp option was executed: 1,074 options over 12 seeds per task.",
     "Contact geometry decides the outcome as designed: only thin long hooks can extract B from the roofed trench (bare fingers and thick tools never pass the screen); only a blade seated in the groove turns the puck (rod in the same groove: 1/12 seeds); broad faces dock B square while 1–2 cm contacts spin it 80–89°; only thin cranked picks lift the flush plate, and the narrow spatula only where the channel is wide enough.",
     "The grasp is part of the affordance: the same blade grasped at the front of the handle twists 57° in the fingers and fails; the thick paddle grasped at the front jams on the shelf at ≈ 300 N, grasped at the rear it docks B. 'Tool turned in the grasp' is the second most common failure (226 of 600 failed options).",
@@ -495,7 +518,7 @@ def main():
                            takeaways=TAKEAWAYS, policies=policy_table(pol),
                            online=online_section() + "<h3>Fresh seeds 106–111 (final methods, physics term fixed beforehand)</h3>"
                            + online_section("results/online_v2", "106–111", with_videos=False), v2=v2_section(),
-                           physics=physics_section(), heldout=heldout_table(hsum), gs=gs,
+                           physics=physics_section(), generalization=generalization_section(), heldout=heldout_table(hsum), gs=gs,
                            stagespec=html.escape(json.dumps(json.loads(ex_spec), indent=1)),
                            tools="".join(f"<tr><td>{n}</td><td>{d}</td></tr>" for _, n, d in TOOLS))
     (SITE / "index.html").write_text(page)
@@ -636,6 +659,10 @@ pre.code {{ background:var(--surface); border:1px solid var(--line); border-radi
 
 <section><div class=rule><div class=eyebrow>Benchmark v2</div><h2>Everyday objects as effectors</h2></div>
 {v2}
+</section>
+
+<section><div class=rule><div class=eyebrow>Held-out geometry</div><h2>Procedural tool families: train on one shape region, test on another</h2></div>
+{generalization}
 </section>
 
 <section><div class=rule><div class=eyebrow>Generalisation</div><h2>Unseen tool shapes</h2></div>
