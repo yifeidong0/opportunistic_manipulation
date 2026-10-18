@@ -61,7 +61,7 @@ def main():
                 for r in rs:
                     c = by.get(r["cid"])
                     if c is not None:
-                        r["features"].update({k: v for k, v in c.features.items() if k.startswith("phys_") or k in ("push_margin", "contact_width")})
+                        r["features"].update({k: v for k, v in c.features.items() if k.startswith("phys_") or k in ("push_margin", "contact_width", "ins_margin", "tip_lever")})
                         n_hit += 1
                     out.append(r)
             (f.parent / "rows_phys.jsonl").write_text("\n".join(json.dumps(r, default=float) for r in out) + "\n")

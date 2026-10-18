@@ -30,6 +30,10 @@ SEMANTIC = {
     ("recessed_dial_slide", 2): ["spatula", "ruler", "knife", "chopstick"],
     ("edge_lift_seat", 1): ["putty knife", "knife", "spatula", "file", "pick"],
     ("edge_lift_seat", 2): ["putty knife", "knife", "spatula", "file", "pick"],      # same continuous contact
+    ("coin_lock", 1): ["coin", "screwdriver", "key", "knife"],
+    ("coin_lock", 2): ["spatula", "knife", "card", "ruler"],
+    ("shelf_tablet", 1): ["spatula", "ruler", "card", "knife"],
+    ("shelf_tablet", 2): ["knife", "spatula", "card", "ruler"],
 }
 
 FEATS = ["align", "engage", "tool_face_area", "tool_face_exposed", "lever_arm", "lever_vert", "grasp_s", "pencil",
@@ -153,7 +157,8 @@ def ranked(policy, task, stage, options, all_tool_ids, rng=None, model=None, bes
     if policy == "physics":           # physics-aware grounding: margin >= 1, push alignment, transmissible force
         def key(r):
             f = r.get("features", {})
-            return (float(f.get("phys_margin", 0) >= 1.0) + float(f.get("push_margin", 10.0) >= 2.0),
+            return (float(f.get("phys_margin", 0) >= 1.0) + float(f.get("push_margin", 10.0) >= 2.0)
+                    + float(f.get("ins_margin", 10.0) >= 1.0),
                     round(f.get("align", 0), 1), min(f.get("push_margin", 10.0), 6.0),
                     float(np.log10(max(f.get("phys_margin", 1e-6), 1e-6))),
                     -abs(f.get("grasp_s", 0)))

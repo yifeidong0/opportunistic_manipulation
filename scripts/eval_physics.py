@@ -49,6 +49,15 @@ def auc(score, label):
 
 def score_phys(r):            # identical to policies.ranked("physics")
     f = r["features"]
+    return (float(f.get("phys_margin", 0) >= 1.0) + float(f.get("push_margin", 10.0) >= 2.0)
+            + float(f.get("ins_margin", 10.0) >= 1.0),
+            round(f.get("align", 0), 1), min(f.get("push_margin", 10.0), 6.0),
+            float(np.log10(max(f.get("phys_margin", 1e-6), 1e-6))),
+            -abs(f.get("grasp_s", 0)))
+
+
+def score_phys_noins(r):      # D-20 ranking (before the insertion-precision term, D-23)
+    f = r["features"]
     return (float(f.get("phys_margin", 0) >= 1.0) + float(f.get("push_margin", 10.0) >= 2.0),
             round(f.get("align", 0), 1), min(f.get("push_margin", 10.0), 6.0),
             float(np.log10(max(f.get("phys_margin", 1e-6), 1e-6))),
@@ -111,7 +120,7 @@ def main():
             rr["_ok"] = bool(r["eval"].get(f"stage{k}"))
             groups[(r["_root"], r["_task"], r["seed"], k, json.dumps(r.get("override", {}), sort_keys=True))].append(rr)
     no_learn = "--no-learned" in sys.argv
-    pols = ["geometry", "rule", "physics", "grasp_only", "push_only", "oracle", "random"] + ([] if no_learn else ["learned", "learned+phys"])
+    pols = ["geometry", "rule", "physics", "physics_noins", "grasp_only", "push_only", "oracle", "random"] + ([] if no_learn else ["learned", "learned+phys"])
     res = defaultdict(lambda: defaultdict(list))
     keys = sorted(groups)
     for g in keys:
@@ -125,6 +134,8 @@ def main():
                 pick = max(opts, key=score_physical)
             elif pol == "physics":
                 pick = max(opts, key=score_phys)
+            elif pol == "physics_noins":
+                pick = max(opts, key=score_phys_noins)
             elif pol == "grasp_only":
                 pick = max(opts, key=score_grasp_only)
             elif pol == "push_only":
@@ -150,7 +161,8 @@ def main():
     # paired difference physics - geometry and learned+phys - learned
     diffs = {}
     for task in sel:
-        for a, b in (("physics", "geometry"), ("learned+phys", "learned"), ("physics", "rule")):
+        for a, b in (("physics", "geometry"), ("learned+phys", "learned"), ("physics", "rule"),
+                     ("physics", "physics_noins")):
             x = np.array(res[(task, a)]["v"]) - np.array(res[(task, b)]["v"])
             diffs.setdefault(task, {})[f"{a}-{b}"] = boot_ci(x)
     out["selection"] = sel

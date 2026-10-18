@@ -29,6 +29,8 @@ INSTRUCTIONS = {
     "edge_lift_seat": "Stand the plate up so it rests against the back support.",
     "couch_phone": "The phone is under the sofa; get it out far enough to pick it up.",
     "prop_and_stand": "Stand the cutting board up against the backsplash.",
+    "shelf_tablet": "The tablet lies flat in the shelf bay; stand it up so it leans against the back support.",
+    "coin_lock": "The small lid sits flush in its round recess; unlock it and slide it out to the end of the channel.",
 }
 
 SYSTEM = """You plan multi-stage manipulation of one target object B for a robot arm with a two-finger gripper that can

@@ -324,6 +324,57 @@ def eval_coin_lock(spec: SceneSpec, p, q) -> dict:
     return eval_recessed_dial_slide(spec, p, q)
 
 
+# ============================================================================ v2: ShelfTabletStand (sequential affordance)
+def make_shelf_tablet(seed: int = 0, tools=None, **ov) -> SceneSpec:
+    """A tablet lies flat and snug in a shelf bay: side rails level with its top, its far edge against the back
+    support, no edge reachable. Stage 1: drag it toward the robot by pressing on its top (friction only; it works
+    only if mu(tool, tablet) > mu(tablet, shelf)) until it overhangs the shelf edge. Stage 2: the overhang now exists:
+    get under it, lift and turn the tablet through vertical until it leans on the back support. Stage 2 has no
+    feasible contact at all before stage 1 (no underside access) -- the affordance is created by the first stage.
+    Crossover: shelf surface friction (slick laminate 0.2 / wood 0.35 / rubber liner 0.6)."""
+    from bdex.assets.everyday import butter_knife, credit_card, eraser, ruler, silicone_spatula, tablespoon, tv_remote_tool
+    r = _rng(seed + 9100)
+    P = dict(L=r.uniform(0.10, 0.12), W=r.uniform(0.075, 0.09), T=r.uniform(0.007, 0.009), plat=r.uniform(0.012, 0.015),
+             overhang=r.uniform(0.020, 0.028), clear=0.002, back_clear=0.001, mass=r.uniform(0.10, 0.22), mu_B=r.uniform(0.3, 0.4),
+             mu_floor=float(r.choice([0.2, 0.35, 0.6])), back_h=r.uniform(0.11, 0.13), lean_deg=r.uniform(15, 25),
+             x_B=-0.12, y_B=0.0, grasp_modes=("top", "tilt5", "tilt12"))
+    P.update(ov)
+    L, W, Tt, hp, c = P["L"], P["W"], P["T"], P["plat"], P["clear"]
+    d = P["overhang"] + 0.006                       # initial set-back: B lies fully on the shelf
+    xg, yB = P["x_B"], P["y_B"]                     # stage-1 goal centre (near edge overhangs by `overhang`)
+    xi = xg + d                                     # initial centre
+    pf0 = xg - L / 2 + P["overhang"]                # shelf front edge
+    xb = xi + L / 2 + P["back_clear"]               # back support pivot line
+    t = 0.01
+    rim = hp + Tt
+    fx = [
+        _box_part("platform", ((xb - pf0) / 2, W / 2 + c + t, hp / 2), ((xb + pf0) / 2, yB, hp / 2), friction=P["mu_floor"]),
+        _inclined_support(P["back_h"], t, W / 2 + c + t, xb, yB, P["lean_deg"]),
+        _box_part("rail_l", ((xb - pf0) / 2, t / 2, rim / 2), ((xb + pf0) / 2, yB + W / 2 + c + t / 2, rim / 2)),
+        _box_part("rail_r", ((xb - pf0) / 2, t / 2, rim / 2), ((xb + pf0) / 2, yB - W / 2 - c - t / 2, rim / 2)),
+    ]
+    tgt = Part("target_B", Compound([Box((L / 2, W / 2, Tt / 2))]), ((xi, yB, hp + Tt / 2), (1, 0, 0, 0)), TARGET,
+               P["mu_B"], density=P["mass"] / (L * W * Tt))
+    goal = dict(x_out=xg + 0.002, pf0=pf0, pivot_z=hp, back_x=xb, tilt2_deg=95.0)
+    P.update(goal)
+    inv_ = tools if tools is not None else [silicone_spatula(), eraser(), butter_knife(), credit_card(), ruler(),
+                                             tablespoon(), tv_remote_tool()]
+    cams = [("main", (0.15 + X0 + 0.2 - 0.25, -0.38, 0.30), (xg + 0.02, 0.0, 0.03)), ("side", (xg, -0.40, 0.08), (xg + 0.02, 0.0, 0.04))]
+    return SceneSpec("shelf_tablet", fx, tgt, inv_, goal, cams, P)
+
+
+def eval_shelf_tablet(spec: SceneSpec, p, q) -> dict:
+    g = spec.goal
+    tl = tilt_deg(q)
+    R = quat_to_mat(q)
+    toward = R[2, 0] < 0                              # the near (-x) edge went up
+    overhang = g["pf0"] - (p[0] - spec.params["L"] / 2) if tl < 10 else None
+    s1 = (tl < 10 and p[0] <= g["x_out"]) or (tl >= 10 and toward)
+    s2 = g["tilt2_deg"] <= tl <= 150 and toward and p[0] > g["pf0"] - 0.01
+    return dict(stage1=bool(s1 or s2), stage2=bool(s2), tilt_deg=tl, x=float(p[0]),
+                overhang=float(overhang) if overhang is not None else -1.0, success=bool(s2))
+
+
 # tasks where one executed option covers both stage predicates (stage 1 checked mid-motion or single-stage)
 ONE_PASS = {"edge_lift_seat", "couch_phone"}
 
@@ -332,11 +383,12 @@ TASKS = {"slot_extract_align": (make_slot_extract_align, eval_slot_extract_align
          "recessed_dial_slide": (make_recessed_dial_slide, eval_recessed_dial_slide),
          "couch_phone": (make_couch_phone, eval_couch_phone),
          "prop_and_stand": (make_prop_and_stand, eval_prop_and_stand),
-         "coin_lock": (make_coin_lock, eval_coin_lock)}
+         "coin_lock": (make_coin_lock, eval_coin_lock),
+         "shelf_tablet": (make_shelf_tablet, eval_shelf_tablet)}
 
 
 # ============================================================================ stage requirements (B motion only)
-def stage_motion(spec: SceneSpec, stage: int, B_pose, B_T=None):
+def stage_motion(spec: SceneSpec, stage: int, B_pose, B_T=None, skill: dict | None = None):
     """Required B motion for a stage as SE(2) waypoints from the *measured* current pose (x, y, yaw).
     This is the execution-relevant part of the oracle StageSpec (bdex.stages.oracle)."""
     from bdex.affordances.candidates import MotionReq
@@ -353,12 +405,31 @@ def stage_motion(spec: SceneSpec, stage: int, B_pose, B_T=None):
         cx, cy = g["center"]
         if stage == 1:
             # turn to yaw 0 plus a small over-rotation that takes up tool play / grasp compliance (closed loop corrects)
-            goal_yaw = -np.sign(yaw) * min(np.radians(7), 0.5 * abs(yaw))
+            sk = skill or {}
+            if "overrot_deg" in sk:          # tuned execution parameter (bdex RL experiment)
+                goal_yaw = -np.sign(yaw) * min(np.radians(sk["overrot_deg"]), abs(yaw))
+            else:
+                goal_yaw = -np.sign(yaw) * min(np.radians(7), 0.5 * abs(yaw))
             n = max(2, int(abs(yaw - goal_yaw) / np.radians(8)) + 1)
             return MotionReq([(x, y, yaw + (goal_yaw - yaw) * k / n) for k in range(n + 1)], pivot=(x, y),
-                             min_alignment=0.7, press=0.0)
+                             min_alignment=0.7, press=0.0, skill=dict(sk))
         return MotionReq([(x, y, yaw), (x + 0.5 * (g["end_x"] - x), cy, 0.0), (g["end_x"], cy, 0.0)], min_alignment=0.85,
                          allow_press=(spec.task == "coin_lock"))
+    if spec.task == "shelf_tablet":
+        if stage == 1:                   # drag toward the robot until the near edge overhangs the shelf
+            # friction drags slip (B lags the tool): ask for 60 % more, keeping B's centre >= 1.5 cm on the shelf
+            xo = max(min(g["x_out"] - 0.004 - 0.6 * max(x - g["x_out"], 0.0), x - 0.012), g["pf0"] + 0.015)
+            return MotionReq([(x, y, yaw), ((x + xo) / 2, y, yaw), (xo, y, yaw)], min_alignment=0.85, allow_press=True)
+        # stage 2: turn about the current far bottom edge, through vertical (it then falls onto the leaning support)
+        from bdex.geometry import T as _T
+        px, pz = x + P["L"] / 2, P["plat"]
+        T0 = _T((x, y, P["plat"] + P["T"] / 2), (np.cos(yaw / 2), 0, 0, np.sin(yaw / 2)))
+        wps = []
+        for a in np.radians([0, 8, 16, 25, 40, 55, 70, 82, 92, 100]):
+            c_, s_ = np.cos(a), np.sin(a)
+            Ry = np.array([[c_, 0, s_, 0], [0, 1, 0, 0], [-s_, 0, c_, 0], [0, 0, 0, 1.0]])
+            wps.append(_T((px, 0, pz)) @ Ry @ _T((-px, 0, -pz)) @ T0)
+        return MotionReq(wps, pivot=None, min_alignment=0.5, press=0.0, tool_rotates=False)
     if spec.task == "couch_phone":
         xo = g["x_out"] - 0.01
         return MotionReq([(x, y, yaw), ((x + xo) / 2, y, yaw), (xo, y, yaw)], min_alignment=0.85, allow_press=True)

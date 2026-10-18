@@ -38,8 +38,8 @@ def oracle_specs(spec: SceneSpec) -> list[StageSpec]:
                       completion=dict(predicate="B_in_dock", **{k: round(v, 4) if isinstance(v, float) else v for k, v in dict(yd=g["dock"][1]).items()}),
                       uncertainties=["yaw drift under narrow contact"]),
         ]
-    if t == "recessed_dial_slide":
-        return [
+    if t in ("recessed_dial_slide", "coin_lock"):
+        out = [
             StageSpec(t, "rotate", "Turn the puck in the recess until it lines up with the exit guide.",
                       goal_B=dict(type="rotation_about_axis", frame="world", axis_world=[0, 0, 1], angle_deg=0.0,
                                   tol_deg=3.0, about="B_center"),
@@ -64,6 +64,11 @@ def oracle_specs(spec: SceneSpec) -> list[StageSpec]:
                       completion=dict(predicate="B_at_guide_end", x_min=round(g["end_x"] - 0.012, 4)),
                       uncertainties=["guide friction"]),
         ]
+        if t == "coin_lock":       # flush lid: the -x face is not reachable from above; either the slot end or friction
+            out[1].contact_B = dict(regions=["slot end (-x wall of the groove)", "top face"],
+                                    normal_B=dict(mean=[-1, 0, 0], cone_half_angle_deg=20), engagement="face_push")
+            out[1].wrench["alternatives"] = "friction drag on the top face if mu(tool,B) > mu(B,floor)"
+        return out
     if t == "edge_lift_seat":
         return [
             StageSpec(t, "lift", "Get under the near edge of the plate and lift it.",
@@ -100,6 +105,31 @@ def oracle_specs(spec: SceneSpec) -> list[StageSpec]:
                                         entities=["sofa_base", "floor_patch"]),
                           completion=dict(predicate="sticks_out", x_max=round(g["x_out"], 4)),
                           uncertainties=["floor friction (rug vs hardwood)"])]
+    if t == "shelf_tablet":
+        return [
+            StageSpec(t, "drag_out", "Drag the tablet toward the robot until its near edge overhangs the shelf edge.",
+                      goal_B=dict(type="relative_displacement", frame="world", axis_B=[-1, 0, 0],
+                                  min_distance_m=round(spec.target.pose[0][0] - g["x_out"], 4)),
+                      contact_B=dict(regions=["top face"], normal_B=dict(mean=[0, 0, 1], cone_half_angle_deg=10),
+                                     engagement="face_push"),
+                      motion=dict(preferred_twist_B=[-0.1, 0, 0, 0, 0, 0], phases=["approach", "engage", "pull", "release"]),
+                      wrench=dict(force_direction_B=[-1, 0, 0], required_magnitude_N=None, magnitude_source="sim",
+                                  mechanism="friction drag: needs mu(tool,B) > mu(B,shelf) and a normal press"),
+                      geometry=dict(overhang_m=round(P["overhang"], 4), rail_height_m=round(P["plat"] + P["T"], 4),
+                                    entities=["platform", "rail_l", "rail_r", "back_support"]),
+                      completion=dict(predicate="overhangs", x_max=round(g["x_out"], 4)),
+                      uncertainties=["shelf surface friction"]),
+            StageSpec(t, "stand", "Get under the overhang, lift and turn the tablet through vertical onto the back support.",
+                      goal_B=dict(type="tilt_about_edge", frame="world", axis_world=[0, 1, 0], angle_deg=100.0, edge="far_bottom"),
+                      contact_B=dict(regions=["underside near -x edge"], normal_B=dict(mean=[0, 0, -1], cone_half_angle_deg=60),
+                                     engagement="lift_from_below"),
+                      motion=dict(preferred_twist_B=[0, 0, 0.05, 0, -0.5, 0], phases=["approach", "insert", "lift", "release"]),
+                      wrench=dict(moment_axis_world=[0, -1, 0], required_magnitude_N=None, magnitude_source="sim"),
+                      geometry=dict(channel_height_m=round(P["plat"], 4), overhang_m=round(P["overhang"], 4),
+                                    entities=["platform", "back_support"]),
+                      completion=dict(predicate="tilt_between", lo=95.0, hi=150.0),
+                      uncertainties=["the underside exists only after stage 1"]),
+        ]
     if t == "prop_and_stand":
         a, b = oracle_specs_edge(spec)
         a.stage_id, a.text = "lift_and_prop", "Lift the board's near edge and leave the lifting object under it as a prop."

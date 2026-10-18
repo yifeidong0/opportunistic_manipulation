@@ -168,3 +168,35 @@ front-of-handle pencil grasp: the grasp-side margin prefers it (shorter lever to
 self-colliding grasp D-21 now rejects. Re-scoring without those grasps (`eval_physics.py --drop-self-colliding`):
 new sample 0.62 (geometry 0.56, hand rule 0.69, oracle 0.88); v1 0.37 (0.47 / 0.42); crossover 0.17 (0.28 / 0.33).
 A further sample generated with the D-21 code (seeds 30–39, `results/bench_proc_final`) is the clean test.
+
+## D-23 Insertion precision is part of grasp-dependent transmission (2026-10-18)
+CoinTwistLock (3 mm slot, 0.4–0.7 mm half clearance): the butter knife never turned the lid (0 % of its executions)
+while the planner ranked it first in 7/12 scenes. Evidence:
+1. Verbose rollout: the knife stops 2 mm above its commanded insertion height and the lid does not move; the tool
+   presses on the lid (85–99 N on B versus 25–35 N for coin/key that turn it).
+2. Free-space measurement (`scripts/measure_tip_error.py`, no contact with B, so independent of task outcomes):
+   lateral error of the working tip at the pre-insertion pose is 0.01–0.09 mm for the coin and the key but 0.5–5.6 mm
+   for the knife (tip 10–17 cm from the grasp; it also slips up to 5.8 mm in the jaws).
+Change: `evaluate_slot` adds `tip_lever` (grasp → lowest point of the part) and
+`ins_margin = (half clearance) / (σθ · lever + 0.05 mm)`, σθ = 0.005 rad = 75th percentile of measured tip error /
+lever over the 24 placements. The physics ranking counts `ins_margin ≥ 1` like the other two margins. Wide grooves
+(RecessedDial, 2.8–6 mm clearance) are almost unaffected. Ablation `physics` vs `physics_noins` in `eval_physics.py`.
+
+## D-24 ShelfTabletStand: an affordance created by the previous stage (2026-10-18)
+A tablet lies flat and snug in a shelf bay: rails level with its top, its far edge against the back support. Stage 2
+(get under the near edge, turn it up onto the support) has 0/792 feasible contacts at the start; stage 1 must create
+the overhang, and the only contact that pulls the tablet toward the robot is pressing on its top (friction:
+μ(tool, tablet) > μ(tablet, shelf)). Crossover parameter: shelf friction 0.2 / 0.35 / 0.6. Inventory adds an
+eraser (μ 1.0) next to the silicone spatula (1.1) and metal / plastic objects (0.5).
+Friction drags slip (B moved 30–60 % of the tool motion), so stage 1 asks for 60 % more than the remaining distance
+(min 12 mm per attempt, B's centre kept ≥ 15 mm on the shelf); the sweep builds the stage-2 start state with a
+closed loop (`--ref-closed-loop 4`) when no single-shot drag reached the goal. Seed 0 oracle: 3 spatula drags →
+2.5 cm overhang; then 50/800 stage-2 contacts feasible; butter knife under the overhang → 123°, leaning: success.
+
+## D-25 RL on the groove-turn bottleneck: execution parameters only, option fixed (2026-10-18)
+Cross-entropy policy search (`scripts/rl_groove_turn.py`) over 5 execution parameters of the groove-turn primitive
+(over-rotation, engagement depth, offset along the groove, tool-orientation follow fraction, speed), reward from B's
+measured yaw only, one execution per episode, tool/grasp fixed to the physics-ranked option per scene. Train seeds
+0–11, test seeds 200+ (paired, same options). Rationale: the critique's rule "RL only for clear bottlenecks" —
+groove turning is the weakest stage of both slotted tasks. Training curves are noisy because scenes whose option
+cannot work (knife, D-23) give zero reward regardless of θ. An ablation resets one learned parameter at a time.

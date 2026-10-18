@@ -170,6 +170,15 @@ def silicone_spatula():
     ], h, 1200, "kitchen", mu=1.1)
 
 
+def eraser():
+    # office eraser (6 x 2.2 x 1.2 cm block of soft rubber, mu ~1.0): the near half is held, the far half presses
+    h = 0.015
+    return _t("eraser", "eraser", "rubber eraser", [
+        Box((h, 0.011, 0.006), (0, 0, 0), role="handle"),
+        Box((0.015, 0.011, 0.006), (h + 0.015, 0, 0), role="pad"),
+    ], h, 1300, "office", mu=1.0)
+
+
 def couch_inventory():
     """Everything a person might grab in a living room / kitchen / office to fish a phone from under a sofa."""
     return [coat_hanger(), ruler(), wooden_spoon(), silicone_spatula(), dinner_fork(), tablespoon(), chopstick(),

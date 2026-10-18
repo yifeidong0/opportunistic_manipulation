@@ -159,6 +159,7 @@ class MotionReq:
     allow_press: bool = False          # also consider press-and-drag on B's top face (friction, no edge needed)
     leave_tool: bool = False           # release the tool at the end of the push and leave it in place (a prop)
     checkpoint: int | None = None      # waypoint index at which an intermediate stage is evaluated (unstable states)
+    skill: dict = field(default_factory=dict)   # execution parameters of the groove-turn primitive (RL / tuning)
 
 
 @dataclass
@@ -678,6 +679,15 @@ def find_slots(b_boxes: list[Box], max_gap=0.03) -> list[Slot]:
     return out
 
 
+INSERT_SIGMA_RAD = 0.005     # held-object angular placement error (rad): 75th pct of measured tip error / tip lever (D-23)
+INSERT_SIGMA_M = 0.00005     # translational floor (m)
+
+
+def _rz(a: float) -> np.ndarray:
+    c, s = np.cos(a), np.sin(a)
+    return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.0]])
+
+
 def _box_world_dims(box: Box, R_tool: np.ndarray):
     """Horizontal footprint of a tool box under tool orientation R_tool: (thin dim, wide dim, unit wide axis,
     vertical half extent). None if the box is not upright (one axis vertical)."""
@@ -723,12 +733,18 @@ def evaluate_slot(planner: "Planner", tool: Tool, grasp: Grasp, flip: bool, bi: 
     # yaw so that the part's wide axis lies along the groove
     ax_slot = MB0[:3, :3] @ slot.axis
     phi = np.arctan2(ax_slot[1], ax_slot[0]) - np.arctan2(ax_tool[1], ax_tool[0])
+    # skill parameters (defaults = the analytical primitive): engagement depth fraction, offset along the groove
+    # (fraction of the free play), tool-orientation follow fraction (1 = rigid twist, 0 = translate like a crank pin)
+    sk = req.skill or {}
+    depth, follow, v_turn = sk.get("depth", 1.0), sk.get("follow", 1.0), sk.get("speed", 0.03)
+    room = max(0.0, (slot.length - wide) / 2 - 0.0005)
+    shift = ax_slot * float(np.clip(sk.get("offset", 0.0), -1, 1)) * room
     best = None
     for ph in (phi, phi + np.pi):
         Tw_tcp = top_down((0, 0, 0), ph)
         R = (Tw_tcp @ Ttt)[:3, :3]
         bc = R @ np.asarray(tool.shape.boxes[bi].pos)
-        sc = MB0[:3, :3] @ slot.center + MB0[:3, 3]
+        sc = MB0[:3, :3] @ slot.center + MB0[:3, 3] + shift
         floor = MB0[2, 3] + slot.z_lo
         M = np.eye(4)
         M[:3, :3] = R
@@ -744,6 +760,17 @@ def evaluate_slot(planner: "Planner", tool: Tool, grasp: Grasp, flip: bool, bi: 
         return c
     M = best
     f["insert_depth"] = float(min(slot.z_hi - slot.z_lo, 2 * hv) - 0.0015)
+    # insertion precision (D-23): the part's tip error grows with its lever from the grasp; a groove only accepts
+    # the part if that error is below half the clearance (sigma calibrated in free space, scripts/measure_tip_error.py)
+    bx = tool.shape.boxes[bi]
+    corners = np.array([[sx, sy, sz] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]) * np.asarray(bx.half)
+    cw = (M[:3, :3] @ (quat_to_mat(bx.quat) @ corners.T + np.asarray(bx.pos)[:, None])).T + M[:3, 3]
+    tip = cw[cw[:, 2] <= cw[:, 2].min() + 1e-4].mean(0)               # the inserted (lowest) end of the part
+    lever = float(np.linalg.norm(tip - (M @ inv(Ttt))[:3, 3]))
+    f["tip_lever"] = lever
+    f["ins_margin"] = float((slot.gap - thin) / 2 / (INSERT_SIGMA_RAD * lever + INSERT_SIGMA_M))
+    if depth < 1.0:
+        M[2, 3] += (1.0 - max(depth, 0.2)) * f["insert_depth"]
     up = M.copy()
     up[2, 3] += planner.z_safe - lowest_z(obbs_of(tool.shape.boxes, M))
     above = M.copy()
@@ -754,6 +781,10 @@ def evaluate_slot(planner: "Planner", tool: Tool, grasp: Grasp, flip: bool, bi: 
             c.features = f
             return c
     push = [planner.B_world(wp) @ inv(MB0) @ M for wp in req.waypoints[1:]]
+    if follow < 1.0:          # the part centre moves with B, the tool turns only by `follow` of B's rotation
+        y0 = req.waypoints[0][2]
+        for k, wp in enumerate(req.waypoints[1:]):
+            push[k][:3, :3] = _rz(follow * (wp[2] - y0)) @ M[:3, :3]
     if not planner.push_free(tool, [M] + push, Ttt):
         c.reason = "push_path_hits_fixture"
         c.features = f
@@ -767,7 +798,7 @@ def evaluate_slot(planner: "Planner", tool: Tool, grasp: Grasp, flip: bool, bi: 
     last = push[-1] if push else M
     lift = last.copy()
     lift[2, 3] = up[2, 3]
-    c.path = [(up, "approach", 0.12), (above, "approach", 0.05), (M, "insert", 0.02)] + [(w, "turn", 0.03) for w in push]
+    c.path = [(up, "approach", 0.12), (above, "approach", 0.05), (M, "insert", 0.02)] + [(w, "turn", v_turn) for w in push]
     c.retreat = [(lift, "retreat", 0.08)]
     f["corridor"] = "drop"
     f["corridor_over"] = 0.0

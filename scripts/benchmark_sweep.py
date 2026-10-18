@@ -97,6 +97,9 @@ def main():
     ap.add_argument("--only-stage1", action="store_true", help="sweep stage 1 only")
     ap.add_argument("--stage1-ref-only", action="store_true",
                     help="stage 1: execute options (best geometric first) only until one succeeds; sweep stage 2 fully")
+    ap.add_argument("--ref-closed-loop", type=int, default=0,
+                    help="if no single-shot stage-1 option succeeded, build the stage-2 start state with a closed loop "
+                         "(up to K attempts) using the stage-1 options that moved B the most (slipping friction drags)")
     ap.add_argument("--inventory", choices=["default", "heldout", "proc-low", "proc-high", "proc-any"], default="default",
                     help="heldout: unseen instances of the tool families (generalisation test)")
     a = ap.parse_args()
@@ -171,6 +174,31 @@ def main():
                     exr.hold(5)
                     ref_state = env.unwrapped.get_state_dict()
                     stage_states[2] = ref_state
+            if stage == 1 and 2 in stages and 2 not in stage_states and a.ref_closed_loop and reps:
+                from bdex.eval.episode import run_stage_closed_loop
+                moved = {}
+                for l in rows_f.read_text().splitlines():
+                    r = json.loads(l)
+                    if r["seed"] == seed and r["stage"] == 1 and r.get("B_after"):
+                        moved[r["cid"]] = float(np.linalg.norm(np.subtract(r["B_after"][:3], r["B_before"][:3])))
+                for c in sorted(reps, key=lambda c: -moved.get(c.cid, 0.0))[:3]:
+                    env.unwrapped.set_state_dict(state0)
+                    exr = Executor(env)
+                    exr.hold(3)
+                    R = run_stage_closed_loop(spec, exr, 1, lambda C, k, prev, c=c: next(
+                        (x for x in C if x.feasible and x.tool_id == c.tool_id and x.grasp.grasp_id == c.grasp.grasp_id
+                         and x.mode == c.mode), None), a.ref_closed_loop)
+                    print(f"   closed-loop reference {c.cid}: success={R.success} attempts={len(R.attempts)}", flush=True)
+                    with (out / "refs.jsonl").open("a") as f:      # kept out of rows.jsonl (not a single-shot row)
+                        f.write(json.dumps(dict(seed=seed, stage=1, option=c.cid, success=R.success,
+                                                attempts=len(R.attempts), evals=[x.get("eval") for x in R.attempts]),
+                                           default=float) + "\n")
+                    if R.success:
+                        exr.return_tool()
+                        go_ready(exr)
+                        exr.hold(5)
+                        stage_states[2] = env.unwrapped.get_state_dict()
+                        break
         env.close()
 
 
