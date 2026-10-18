@@ -1,0 +1,13 @@
+online4-recessed-physics 2500M -- python scripts/run_policies_online.py --task recessed_dial_slide --policy physics --seeds 118 119 120 121 122 123 --out results/online_v4
+online4-recessed-physical 2500M -- python scripts/run_policies_online.py --task recessed_dial_slide --policy physical --seeds 118 119 120 121 122 123 --out results/online_v4
+online4-recessed-learned 2500M -- python scripts/run_policies_online.py --task recessed_dial_slide --policy learned --seeds 118 119 120 121 122 123 --out results/online_v4
+online4-recessed-random 2500M -- python scripts/run_policies_online.py --task recessed_dial_slide --policy random --seeds 118 119 120 121 122 123 --out results/online_v4
+online4-slot-physics 2500M -- python scripts/run_policies_online.py --task slot_extract_align --policy physics --seeds 118 119 120 121 122 123 --out results/online_v4
+online4-slot-physical 2500M -- python scripts/run_policies_online.py --task slot_extract_align --policy physical --seeds 118 119 120 121 122 123 --out results/online_v4
+online4-slot-learned 2500M -- python scripts/run_policies_online.py --task slot_extract_align --policy learned --seeds 118 119 120 121 122 123 --out results/online_v4
+online4-slot-random 2500M -- python scripts/run_policies_online.py --task slot_extract_align --policy random --seeds 118 119 120 121 122 123 --out results/online_v4
+proc-any-slot-20_21_22_23_24 3G -- python scripts/benchmark_sweep.py --task slot_extract_align --seeds 20 21 22 23 24 --out results/bench_proc_any --inventory proc-any
+proc-any-slot-25_26_27_28_29 3G -- python scripts/benchmark_sweep.py --task slot_extract_align --seeds 25 26 27 28 29 --out results/bench_proc_any --inventory proc-any
+proc-any-recessed-20_21_22_23_24 3G -- python scripts/benchmark_sweep.py --task recessed_dial_slide --seeds 20 21 22 23 24 --out results/bench_proc_any --inventory proc-any
+proc-any-recessed-25_26_27_28_29 3G -- python scripts/benchmark_sweep.py --task recessed_dial_slide --seeds 25 26 27 28 29 --out results/bench_proc_any --inventory proc-any
+ann4-dial-rest 2G -- python scripts/annotate_physics.py --task=recessed_dial_slide results/bench_heldout results/crossover/dial_m0.1_mu0.25 results/crossover/dial_m0.1_mu0.5 results/crossover/dial_m0.3_mu0.25 results/crossover/dial_m0.3_mu0.5 results/crossover/dial_m0.6_mu0.25 results/crossover/dial_m0.6_mu0.5 results/bench_proc_low results/bench_proc_high

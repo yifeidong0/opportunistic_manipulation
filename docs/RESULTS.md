@@ -161,7 +161,8 @@ Physics − learned (SlotExtract, high → low) +0.25 [0.10, 0.45]; learned + ph
 New sample generated after the final code (seeds 20–29, full shape range, `results/bench_proc_any`): SlotExtract physics
 0.92 vs geometry 0.58 (+0.33 [0.08, 0.58]) = hand rule 0.92; RecessedDial physics 0.25 vs geometry 0.56 vs hand rule
 0.69 (grasp-side only 0.62, push-side only 0.62: each half alone is fine, their lexicographic combination is not —
-an unresolved defect of the combined key).
+explained by D-22: the combined key picked the self-colliding front pencil grasps that D-21 now rejects; without them
+RecessedDial physics 0.62 vs geometry 0.56 vs hand rule 0.69).
 
 ### 6.7 Online closed loop on fresh seeds (one execution per stage)
 | Seeds | Task | physics | hand rule | learned | random |

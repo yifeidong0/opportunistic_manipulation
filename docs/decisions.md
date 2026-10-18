@@ -161,3 +161,10 @@ online seeds 112–117.
    during transit (4/4 physics-ranking failures on fresh SlotExtract seeds). The executor now returns to the ready
    configuration in joint space before placing the next tool.
 Both apply to all selection methods; fresh seeds 124–129 re-test all of them.
+
+## D-22 The RecessedDial "combined key defect" was the self-collision bug (2026-10-18)
+On the procedural sample generated before D-21, every bad pick of the combined physics key on RecessedDial was a
+front-of-handle pencil grasp: the grasp-side margin prefers it (shorter lever to the contact) but it is the
+self-colliding grasp D-21 now rejects. Re-scoring without those grasps (`eval_physics.py --drop-self-colliding`):
+new sample 0.62 (geometry 0.56, hand rule 0.69, oracle 0.88); v1 0.37 (0.47 / 0.42); crossover 0.17 (0.28 / 0.33).
+A further sample generated with the D-21 code (seeds 30–39, `results/bench_proc_final`) is the clean test.

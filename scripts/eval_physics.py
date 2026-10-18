@@ -91,6 +91,8 @@ def main():
     roots = [a for a in sys.argv[1:] if not a.startswith("--")] or ["results/bench_v1"]
     rows = [r for root in roots for r in load(root)]
     rows = [r for r in rows if "phys_cap_log" in r["features"]]
+    if "--drop-self-colliding" in sys.argv:      # rows executed before D-21 with grasps the planner now rejects
+        rows = [r for r in rows if r.get("grasp") != "pencil+34mm"]
     out = {}
     # ---- 1. prediction
     for task in sorted({r["_task"] for r in rows}):
@@ -154,7 +156,8 @@ def main():
     out["selection"] = sel
     out["paired_diff"] = diffs
     out["n_groups"] = {t: sum(1 for g in keys if g[1] == t) for t in sel}
-    dest = Path(roots[0]) / ("physics_ablation.json" if no_learn else "physics_eval.json")
+    dest = Path(roots[0]) / (("physics_ablation" if no_learn else "physics_eval")
+                             + ("_d21" if "--drop-self-colliding" in sys.argv else "") + ".json")
     dest.write_text(json.dumps(out, indent=1))
     print(json.dumps(out["prediction"], indent=1))
     for t, d in sel.items():

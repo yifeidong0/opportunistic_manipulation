@@ -1,0 +1,8 @@
+online5-slot-physics 2500M -- python scripts/run_policies_online.py --task slot_extract_align --policy physics --seeds 124 125 126 127 128 129 --out results/online_v5
+online5-slot-physical 2500M -- python scripts/run_policies_online.py --task slot_extract_align --policy physical --seeds 124 125 126 127 128 129 --out results/online_v5
+online5-slot-learned 2500M -- python scripts/run_policies_online.py --task slot_extract_align --policy learned --seeds 124 125 126 127 128 129 --out results/online_v5
+online5-slot-random 2500M -- python scripts/run_policies_online.py --task slot_extract_align --policy random --seeds 124 125 126 127 128 129 --out results/online_v5
+online5-recessed-physics 2500M -- python scripts/run_policies_online.py --task recessed_dial_slide --policy physics --seeds 124 125 126 127 128 129 --out results/online_v5
+online5-recessed-physical 2500M -- python scripts/run_policies_online.py --task recessed_dial_slide --policy physical --seeds 124 125 126 127 128 129 --out results/online_v5
+online5-recessed-learned 2500M -- python scripts/run_policies_online.py --task recessed_dial_slide --policy learned --seeds 124 125 126 127 128 129 --out results/online_v5
+online5-recessed-random 2500M -- python scripts/run_policies_online.py --task recessed_dial_slide --policy random --seeds 124 125 126 127 128 129 --out results/online_v5
