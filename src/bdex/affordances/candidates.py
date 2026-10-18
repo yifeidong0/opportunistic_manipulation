@@ -584,9 +584,7 @@ def push_stability(tool: Tool, tp: Patch, M_tool: np.ndarray, bp: Patch, MB: np.
     """Width of the tool face that actually lies on B's face, measured along B's horizontal face tangent, and the
     resulting push-stability margin for translations: a flat contact of width w keeps B from rotating while the push
     line stays within it, i.e. for lateral misalignments up to w/2 (quasi-static pushing with a line contact);
-    margin = (w/2) / sigma. Rotations (pivot / groove) are not pushes of this kind: margin set high."""
-    if req.pivot is not None:
-        return dict(contact_width=float("nan"), push_margin=10.0)
+    margin = (w/2) / sigma. Face pushes that turn B (pivot motions) are scored the same way."""
     k = int(np.argmin([abs(t[2]) for t in bp.tangents]))
     t_b = MB[:3, :3] @ bp.tangents[k]
     cb = MB[:3, :3] @ (getattr(bp, "full_center", None) if getattr(bp, "full_center", None) is not None else bp.center) + MB[:3, 3]
