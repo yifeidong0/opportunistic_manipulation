@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from bdex.assets.tools import grasp_set, heldout_inventory  # noqa: E402
+from bdex.assets.tools import grasp_set, heldout_inventory, sample_inventory  # noqa: E402
 from bdex.envs.tasks import TASKS, planner_for, stage_motion  # noqa: E402
 from bdex.geometry import T, quat_yaw  # noqa: E402
 
@@ -44,7 +44,13 @@ def main():
             out = []
             for (seed, stage, ovs), rs in groups.items():
                 ov = json.loads(ovs)
-                spec = TASKS[task][0](seed, tools=heldout_inventory(), **ov) if heldout else TASKS[task][0](seed, **ov)
+                if "bench_proc_" in str(root):        # procedural inventories are regenerated from (seed, region)
+                    region = str(root).rstrip("/").split("bench_proc_")[1]
+                    spec = TASKS[task][0](seed, tools=sample_inventory(seed, 3, region), **ov)
+                elif heldout:
+                    spec = TASKS[task][0](seed, tools=heldout_inventory(), **ov)
+                else:
+                    spec = TASKS[task][0](seed, **ov)
                 b = np.asarray(rs[0]["B_before"])
                 BT = T(b[:3], b[3:])
                 pl = planner_for(spec)
