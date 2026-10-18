@@ -1,0 +1,238 @@
+{
+ "recessed_dial_slide": {
+  "physics": {
+   "n": 6,
+   "stage1": 0.5,
+   "full": 0.16666666666666666,
+   "tools": [
+    "spatula_narrow",
+    "wedge_thin \u2192 hook_thick",
+    "wedge_thin \u2192 bare_gripper",
+    "wedge_thin \u2192 bare_gripper",
+    "wedge_thin",
+    "spatula_narrow"
+   ],
+   "seeds": [
+    124,
+    125,
+    126,
+    127,
+    128,
+    129
+   ],
+   "videos": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "physical": {
+   "n": 6,
+   "stage1": 0.16666666666666666,
+   "full": 0.16666666666666666,
+   "tools": [
+    "spatula_narrow",
+    "spatula_narrow \u2192 wedge_thin",
+    "spatula_narrow",
+    "spatula_narrow",
+    "spatula_narrow",
+    "spatula_narrow"
+   ],
+   "seeds": [
+    124,
+    125,
+    126,
+    127,
+    128,
+    129
+   ],
+   "videos": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "learned": {
+   "n": 6,
+   "stage1": 0.5,
+   "full": 0.5,
+   "tools": [
+    "spatula_narrow",
+    "spatula_narrow \u2192 hook_thin_long",
+    "spatula_narrow \u2192 hook_thin_long",
+    "spatula_narrow \u2192 hook_thin_long",
+    "spatula_narrow",
+    "spatula_narrow"
+   ],
+   "seeds": [
+    124,
+    125,
+    126,
+    127,
+    128,
+    129
+   ],
+   "videos": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "random": {
+   "n": 6,
+   "stage1": 0.0,
+   "full": 0.0,
+   "tools": [
+    "offset_pick",
+    "rod_thin",
+    "rod_thin",
+    "offset_pick",
+    "rod_thin",
+    "rod_thin"
+   ],
+   "seeds": [
+    124,
+    125,
+    126,
+    127,
+    128,
+    129
+   ],
+   "videos": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ },
+ "slot_extract_align": {
+  "physics": {
+   "n": 6,
+   "stage1": 1.0,
+   "full": 1.0,
+   "tools": [
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_thin_long \u2192 spatula_wide"
+   ],
+   "seeds": [
+    124,
+    125,
+    126,
+    127,
+    128,
+    129
+   ],
+   "videos": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "physical": {
+   "n": 6,
+   "stage1": 1.0,
+   "full": 1.0,
+   "tools": [
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_short \u2192 spatula_wide",
+    "hook_short \u2192 spatula_wide",
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_short \u2192 spatula_wide"
+   ],
+   "seeds": [
+    124,
+    125,
+    126,
+    127,
+    128,
+    129
+   ],
+   "videos": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "random": {
+   "n": 6,
+   "stage1": 1.0,
+   "full": 0.5,
+   "tools": [
+    "hook_thin_long \u2192 paddle_thick",
+    "hook_thin_long \u2192 hook_short",
+    "hook_thin_long \u2192 rod_thin",
+    "hook_short \u2192 paddle_thick",
+    "hook_thin_long \u2192 offset_pick",
+    "hook_thin_long \u2192 hook_short"
+   ],
+   "seeds": [
+    124,
+    125,
+    126,
+    127,
+    128,
+    129
+   ],
+   "videos": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "learned": {
+   "n": 6,
+   "stage1": 1.0,
+   "full": 0.6666666666666666,
+   "tools": [
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_thin_long \u2192 paddle_thick",
+    "hook_short \u2192 spatula_wide",
+    "hook_short \u2192 spatula_wide",
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_short \u2192 rod_thin"
+   ],
+   "seeds": [
+    124,
+    125,
+    126,
+    127,
+    128,
+    129
+   ],
+   "videos": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ }
+}

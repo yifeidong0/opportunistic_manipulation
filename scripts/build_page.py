@@ -369,7 +369,7 @@ def ablation_table():
     labs = dict(geometry="Geometry only", rule="Hand rule", physics="Physics (both sides)", grasp_only="Grasp side only",
                 push_only="Push stability on B only", oracle="Oracle")
     sets = [("v1", "results/summaries/ablation_v1.json"), ("crossover", "results/summaries/ablation_crossover.json"),
-            ("unseen tools", "results/summaries/ablation_heldout.json")]
+            ("unseen tools", "results/summaries/ablation_heldout.json"), ("new procedural sample", "results/summaries/ablation_proc_any.json")]
     cols = []
     for name, f in sets:
         if not (REPO / f).exists():
@@ -447,7 +447,8 @@ def crossover_chart(X):
 
 TAKEAWAYS = "".join(f"<li><span>{t}</span></li>" for t in [
     "Sprint 2 (physics-aware grounding): scoring each candidate by what physically transmits — the force the grasp can pass before the tool slips/twists, and whether the contact on B can push it without spinning it — picks better than geometry or a learned scorer on unseen tool shapes: 0.80 and 0.90 vs 0.60 / 0.65 learned and 0.53 / 0.40 geometry (SlotExtract, train thin → test thick and the reverse; physics − learned +0.25 [0.10, 0.45]).",
-    "Ablation: for pushes the decisive physics is on B's side (contact width vs push-line misalignment); grasp-side transmission decides lifting but not docking; neither yet explains groove turning with a pencil-held blade, where grasp position matters in a way the model does not capture.",
+    "Ablation: for pushes the decisive physics is on B's side (contact width vs push-line misalignment); grasp-side transmission decides lifting but not docking. Not yet better than a carefully hand-tuned physical rule (equal on SlotExtract, worse on groove turning, where the learned scorer is the best online selector, 3/6).",
+    "Online tests on fresh scenes found two real bugs, now fixed for all methods: grasps where the held tool passes through the gripper's own palm (the 'twisting' front pencil grasps), and a wrist configuration after flipped grasps that swung the next tool in the jaws. After the fixes the physics ranking completes SlotExtract 6/6 on new seeds (learned 4/6, random 3/6).",
     "Three two-stage tasks run in physics with no shortcuts (B moves only by contact, success read from B's measured pose); each has physically valid successful executions on the xArm7 model, and every screened-in tool × grasp option was executed: 1,074 options over 12 seeds per task.",
     "Contact geometry decides the outcome as designed: only thin long hooks can extract B from the roofed trench (bare fingers and thick tools never pass the screen); only a blade seated in the groove turns the puck (rod in the same groove: 1/12 seeds); broad faces dock B square while 1–2 cm contacts spin it 80–89°; only thin cranked picks lift the flush plate, and the narrow spatula only where the channel is wide enough.",
     "The grasp is part of the affordance: the same blade grasped at the front of the handle twists 57° in the fingers and fails; the thick paddle grasped at the front jams on the shelf at ≈ 300 N, grasped at the rear it docks B. 'Tool turned in the grasp' is the second most common failure (226 of 600 failed options).",
@@ -516,8 +517,11 @@ def main():
                            t1=sec[T1], t2=sec[T2], t3=sec[T3], full=full,
                            tab1=table(summary, T1), tab2=table(summary, T2), tab3=table(summary, T3),
                            takeaways=TAKEAWAYS, policies=policy_table(pol),
-                           online=online_section() + "<h3>Fresh seeds 106–111 (final methods, physics term fixed beforehand)</h3>"
-                           + online_section("results/online_v2", "106–111", with_videos=False), v2=v2_section(),
+                           online=online_section() + "<h3>Fresh seeds 106–111 (physics term fixed beforehand)</h3>"
+                           + online_section("results/online_v2", "106–111", with_videos=False)
+                           + "<h3>Fresh seeds 118–123</h3>" + online_section("results/online_v4", "118–123", with_videos=False)
+                           + "<h3>Fresh seeds 124–129, after the grasp self-collision and wrist-reset fixes (D-21)</h3>"
+                           + online_section("results/online_v5", "124–129", with_videos=False), v2=v2_section(),
                            physics=physics_section(), generalization=generalization_section(), heldout=heldout_table(hsum), gs=gs,
                            stagespec=html.escape(json.dumps(json.loads(ex_spec), indent=1)),
                            tools="".join(f"<tr><td>{n}</td><td>{d}</td></tr>" for _, n, d in TOOLS))

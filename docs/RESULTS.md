@@ -146,7 +146,47 @@ leave-tool-as-prop. CouchPhoneRetrieve (single-stage crossover scene): press-and
 pressed the phone at 6–15 N and never moved it (friction condition μ(tool,phone) > μ(phone,floor) fails); hook-like ends
 rarely fit the low clearance with the wrist. PropAndStand: negative — a released flat wedge cannot prop the board.
 
-### 6.6 Held-out geometry and fresh-seed online (filled when the runs finish)
+### 6.6 Held-out geometry (procedural tool families; `scripts/eval_generalization.py`, `results/bench_proc_*`)
+Hooks / pushers / rods sampled per scene; the key shape parameter split into a thin/narrow (low) and thick/wide (high)
+region. Learned scorers train on one region and are tested on the other; rule rankings need no training. One try per
+(scene, stage), 95 % bootstrap CIs.
+
+| Test | geometry | learned | learned + physics | physics | oracle |
+|---|---|---|---|---|---|
+| SlotExtract, train low → test high (15) | 0.53 | 0.60 | 0.67 | **0.80** | 0.93 |
+| SlotExtract, train high → test low (20) | 0.40 | 0.65 | 0.85 | **0.90** | 1.00 |
+| RecessedDial, train high → test low (19) | 0.53 | 0.58 | 0.53 | 0.26 | 0.95 |
+
+Physics − learned (SlotExtract, high → low) +0.25 [0.10, 0.45]; learned + physics − learned +0.20 [0.05, 0.40].
+New sample generated after the final code (seeds 20–29, full shape range, `results/bench_proc_any`): SlotExtract physics
+0.92 vs geometry 0.58 (+0.33 [0.08, 0.58]) = hand rule 0.92; RecessedDial physics 0.25 vs geometry 0.56 vs hand rule
+0.69 (grasp-side only 0.62, push-side only 0.62: each half alone is fine, their lexicographic combination is not —
+an unresolved defect of the combined key).
+
+### 6.7 Online closed loop on fresh seeds (one execution per stage)
+| Seeds | Task | physics | hand rule | learned | random |
+|---|---|---|---|---|---|
+| 106–111 | SlotExtract | 4/6 | 6/6 | 0/6 | 2/6 |
+| 118–123 | SlotExtract | 4/6 | 6/6 | 3/6 | 2/6 |
+| 124–129 (after D-21) | SlotExtract | **6/6** | 6/6 | 4/6 | 3/6 |
+| 106–111 | RecessedDial | 0/6 | 2/6 | 3/6 | 0/6 |
+| 118–123 | RecessedDial | 0/6 | 3/6 | 3/6 | 1/6 |
+| 124–129 (after D-21) | RecessedDial | 1/6 | 1/6 | 3/6 | 0/6 |
+| 106–111 | EdgeLift | 6/6 | 6/6 | 6/6 | 5/6 |
+
+All four physics failures on SlotExtract before D-21 were the flipped-grasp wrist artefact (the tool swung 105–178° in
+the jaws after the tool change); with the wrist reset the physics ranking completes 6/6. The front-of-handle pencil grasps
+that "twisted" in 92 % of RecessedDial executions were geometrically self-colliding (handle tail inside the gripper palm);
+they are now rejected for every method (D-21).
+
+### 6.8 Honest summary of sprint 2
+- Supported: physics-grounded contact feasibility (B-side push stability + grasp transmission) chooses better than a
+  geometric fit or a learned geometric scorer when tool shapes are outside the training region (SlotExtract: +0.25 to
+  +0.33 with CIs excluding 0), and the ablation shows which physics matters per stage type (push stability for docking,
+  grasp transmission for lifting).
+- Not yet supported: superiority over a carefully hand-tuned physical rule (equal on SlotExtract, worse on RecessedDial);
+  groove turning (RecessedDial) is not captured by the model; the learned scorer is the best online selector there.
+- Online tests found two real feasibility/execution bugs (grasp self-collision, wrist configuration), now fixed.
 
 ## 7. Next steps
 1. Model the two failure mechanisms the physics model misses: tool twist about its axis in pencil grasps and the couple

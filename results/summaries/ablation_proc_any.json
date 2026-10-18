@@ -1,0 +1,132 @@
+{
+ "prediction": {
+  "recessed_dial_slide": {
+   "n": 420,
+   "auc_cap_vs_no_grasp_failure": 0.36010416666666667,
+   "auc_cap_vs_success": 0.6379712892114936,
+   "grasp_fail_rate": 0.42857142857142855
+  },
+  "slot_extract_align": {
+   "n": 324,
+   "auc_cap_vs_no_grasp_failure": 0.49324324324324326,
+   "auc_cap_vs_success": 0.4275716083756055,
+   "grasp_fail_rate": 0.3148148148148148
+  }
+ },
+ "selection": {
+  "recessed_dial_slide": {
+   "geometry": [
+    0.5625,
+    0.3125,
+    0.8125
+   ],
+   "rule": [
+    0.6875,
+    0.4375,
+    0.875
+   ],
+   "physics": [
+    0.25,
+    0.0625,
+    0.5
+   ],
+   "grasp_only": [
+    0.625,
+    0.375,
+    0.875
+   ],
+   "push_only": [
+    0.625,
+    0.375,
+    0.8125
+   ],
+   "oracle": [
+    0.875,
+    0.6875,
+    1.0
+   ],
+   "random": [
+    0.3775139790764791,
+    0.20854882530663782,
+    0.5477773832070706
+   ]
+  },
+  "slot_extract_align": {
+   "geometry": [
+    0.5833333333333334,
+    0.3333333333333333,
+    0.8333333333333334
+   ],
+   "rule": [
+    0.9166666666666666,
+    0.75,
+    1.0
+   ],
+   "physics": [
+    0.9166666666666666,
+    0.75,
+    1.0
+   ],
+   "grasp_only": [
+    0.5,
+    0.25,
+    0.75
+   ],
+   "push_only": [
+    0.9166666666666666,
+    0.75,
+    1.0
+   ],
+   "oracle": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "random": [
+    0.6272927689594356,
+    0.48611111111111116,
+    0.7699266975308641
+   ]
+  }
+ },
+ "paired_diff": {
+  "recessed_dial_slide": {
+   "physics-geometry": [
+    -0.3125,
+    -0.5640624999999999,
+    0.0
+   ],
+   "learned+phys-learned": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "physics-rule": [
+    -0.4375,
+    -0.6875,
+    -0.1875
+   ]
+  },
+  "slot_extract_align": {
+   "physics-geometry": [
+    0.3333333333333333,
+    0.08333333333333333,
+    0.5833333333333334
+   ],
+   "learned+phys-learned": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "physics-rule": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "n_groups": {
+  "recessed_dial_slide": 16,
+  "slot_extract_align": 12
+ }
+}

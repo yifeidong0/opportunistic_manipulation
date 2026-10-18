@@ -1,0 +1,617 @@
+{
+ "edge_lift_seat": {
+  "physical": {
+   "n": 6,
+   "stage1": 1.0,
+   "full": 1.0,
+   "tools": [
+    "spatula_narrow",
+    "offset_pick",
+    "spatula_narrow",
+    "spatula_narrow",
+    "offset_pick",
+    "spatula_narrow"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/edge_lift_seat/videos/physical_s100.mp4",
+    "results/online_v1/edge_lift_seat/videos/physical_s101.mp4",
+    "results/online_v1/edge_lift_seat/videos/physical_s102.mp4",
+    "results/online_v1/edge_lift_seat/videos/physical_s103.mp4",
+    "results/online_v1/edge_lift_seat/videos/physical_s104.mp4",
+    "results/online_v1/edge_lift_seat/videos/physical_s105.mp4"
+   ]
+  },
+  "random": {
+   "n": 6,
+   "stage1": 0.8333333333333334,
+   "full": 0.8333333333333334,
+   "tools": [
+    "spatula_narrow",
+    "offset_pick",
+    "offset_pick",
+    "spatula_narrow",
+    "offset_pick",
+    "offset_pick"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/edge_lift_seat/videos/random_s100.mp4",
+    "results/online_v1/edge_lift_seat/videos/random_s101.mp4",
+    "results/online_v1/edge_lift_seat/videos/random_s102.mp4",
+    "results/online_v1/edge_lift_seat/videos/random_s103.mp4",
+    "results/online_v1/edge_lift_seat/videos/random_s104.mp4",
+    "results/online_v1/edge_lift_seat/videos/random_s105.mp4"
+   ]
+  },
+  "learned": {
+   "n": 6,
+   "stage1": 1.0,
+   "full": 1.0,
+   "tools": [
+    "spatula_narrow",
+    "offset_pick",
+    "spatula_narrow",
+    "spatula_narrow",
+    "offset_pick",
+    "spatula_narrow"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/edge_lift_seat/videos/learned_s100.mp4",
+    "results/online_v1/edge_lift_seat/videos/learned_s101.mp4",
+    "results/online_v1/edge_lift_seat/videos/learned_s102.mp4",
+    "results/online_v1/edge_lift_seat/videos/learned_s103.mp4",
+    "results/online_v1/edge_lift_seat/videos/learned_s104.mp4",
+    "results/online_v1/edge_lift_seat/videos/learned_s105.mp4"
+   ]
+  },
+  "semantic": {
+   "n": 6,
+   "stage1": 0.0,
+   "full": 0.0,
+   "tools": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/edge_lift_seat/videos/semantic_s100.mp4",
+    "results/online_v1/edge_lift_seat/videos/semantic_s101.mp4",
+    "results/online_v1/edge_lift_seat/videos/semantic_s102.mp4",
+    "results/online_v1/edge_lift_seat/videos/semantic_s103.mp4",
+    "results/online_v1/edge_lift_seat/videos/semantic_s104.mp4",
+    "results/online_v1/edge_lift_seat/videos/semantic_s105.mp4"
+   ]
+  },
+  "learned_lcb": {
+   "n": 6,
+   "stage1": 1.0,
+   "full": 1.0,
+   "tools": [
+    "spatula_narrow",
+    "offset_pick",
+    "spatula_narrow",
+    "spatula_narrow",
+    "offset_pick",
+    "spatula_narrow"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/edge_lift_seat/videos/learned_lcb_s100.mp4",
+    "results/online_v1/edge_lift_seat/videos/learned_lcb_s101.mp4",
+    "results/online_v1/edge_lift_seat/videos/learned_lcb_s102.mp4",
+    "results/online_v1/edge_lift_seat/videos/learned_lcb_s103.mp4",
+    "results/online_v1/edge_lift_seat/videos/learned_lcb_s104.mp4",
+    "results/online_v1/edge_lift_seat/videos/learned_lcb_s105.mp4"
+   ]
+  },
+  "physics_grasp_only": {
+   "n": 6,
+   "stage1": 1.0,
+   "full": 1.0,
+   "tools": [
+    "offset_pick",
+    "offset_pick",
+    "offset_pick",
+    "spatula_narrow",
+    "offset_pick",
+    "spatula_narrow"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/edge_lift_seat/videos/physics_s100.mp4",
+    "results/online_v1/edge_lift_seat/videos/physics_s101.mp4",
+    "results/online_v1/edge_lift_seat/videos/physics_s102.mp4",
+    "results/online_v1/edge_lift_seat/videos/physics_s103.mp4",
+    "results/online_v1/edge_lift_seat/videos/physics_s104.mp4",
+    "results/online_v1/edge_lift_seat/videos/physics_s105.mp4"
+   ]
+  },
+  "physics": {
+   "n": 6,
+   "stage1": 1.0,
+   "full": 1.0,
+   "tools": [
+    "offset_pick",
+    "offset_pick",
+    "offset_pick",
+    "spatula_narrow",
+    "offset_pick",
+    "spatula_narrow"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/edge_lift_seat/videos/physics_s100.mp4",
+    "results/online_v1/edge_lift_seat/videos/physics_s101.mp4",
+    "results/online_v1/edge_lift_seat/videos/physics_s102.mp4",
+    "results/online_v1/edge_lift_seat/videos/physics_s103.mp4",
+    "results/online_v1/edge_lift_seat/videos/physics_s104.mp4",
+    "results/online_v1/edge_lift_seat/videos/physics_s105.mp4"
+   ]
+  }
+ },
+ "recessed_dial_slide": {
+  "learned": {
+   "n": 6,
+   "stage1": 0.0,
+   "full": 0.0,
+   "tools": [
+    "spatula_narrow",
+    "spatula_narrow",
+    "spatula_narrow",
+    "spatula_narrow",
+    "spatula_narrow",
+    "spatula_narrow"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/recessed_dial_slide/videos/learned_s100.mp4",
+    "results/online_v1/recessed_dial_slide/videos/learned_s101.mp4",
+    "results/online_v1/recessed_dial_slide/videos/learned_s102.mp4",
+    "results/online_v1/recessed_dial_slide/videos/learned_s103.mp4",
+    "results/online_v1/recessed_dial_slide/videos/learned_s104.mp4",
+    "results/online_v1/recessed_dial_slide/videos/learned_s105.mp4"
+   ]
+  },
+  "random": {
+   "n": 6,
+   "stage1": 0.0,
+   "full": 0.0,
+   "tools": [
+    "spatula_narrow",
+    "spatula_narrow",
+    "spatula_narrow",
+    "offset_pick",
+    "spatula_narrow",
+    "rod_thin"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/recessed_dial_slide/videos/random_s100.mp4",
+    "results/online_v1/recessed_dial_slide/videos/random_s101.mp4",
+    "results/online_v1/recessed_dial_slide/videos/random_s102.mp4",
+    "results/online_v1/recessed_dial_slide/videos/random_s103.mp4",
+    "results/online_v1/recessed_dial_slide/videos/random_s104.mp4",
+    "results/online_v1/recessed_dial_slide/videos/random_s105.mp4"
+   ]
+  },
+  "physical": {
+   "n": 6,
+   "stage1": 0.16666666666666666,
+   "full": 0.0,
+   "tools": [
+    "spatula_narrow \u2192 wedge_thin",
+    "spatula_narrow",
+    "spatula_narrow",
+    "spatula_narrow",
+    "spatula_narrow",
+    "spatula_narrow"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/recessed_dial_slide/videos/physical_s100.mp4",
+    "results/online_v1/recessed_dial_slide/videos/physical_s101.mp4",
+    "results/online_v1/recessed_dial_slide/videos/physical_s102.mp4",
+    "results/online_v1/recessed_dial_slide/videos/physical_s103.mp4",
+    "results/online_v1/recessed_dial_slide/videos/physical_s104.mp4",
+    "results/online_v1/recessed_dial_slide/videos/physical_s105.mp4"
+   ]
+  },
+  "semantic": {
+   "n": 6,
+   "stage1": 0.0,
+   "full": 0.0,
+   "tools": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/recessed_dial_slide/videos/semantic_s100.mp4",
+    "results/online_v1/recessed_dial_slide/videos/semantic_s101.mp4",
+    "results/online_v1/recessed_dial_slide/videos/semantic_s102.mp4",
+    "results/online_v1/recessed_dial_slide/videos/semantic_s103.mp4",
+    "results/online_v1/recessed_dial_slide/videos/semantic_s104.mp4",
+    "results/online_v1/recessed_dial_slide/videos/semantic_s105.mp4"
+   ]
+  },
+  "learned_lcb": {
+   "n": 6,
+   "stage1": 0.0,
+   "full": 0.0,
+   "tools": [
+    "spatula_narrow",
+    "spatula_narrow",
+    "spatula_narrow",
+    "spatula_narrow",
+    "spatula_narrow",
+    "spatula_narrow"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/recessed_dial_slide/videos/learned_lcb_s100.mp4",
+    "results/online_v1/recessed_dial_slide/videos/learned_lcb_s101.mp4",
+    "results/online_v1/recessed_dial_slide/videos/learned_lcb_s102.mp4",
+    "results/online_v1/recessed_dial_slide/videos/learned_lcb_s103.mp4",
+    "results/online_v1/recessed_dial_slide/videos/learned_lcb_s104.mp4",
+    "results/online_v1/recessed_dial_slide/videos/learned_lcb_s105.mp4"
+   ]
+  },
+  "physics_grasp_only": {
+   "n": 6,
+   "stage1": 0.0,
+   "full": 0.0,
+   "tools": [
+    "wedge_thin",
+    "rod_thin",
+    "offset_pick",
+    "offset_pick",
+    "rod_thin",
+    "offset_pick"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/recessed_dial_slide/videos/physics_s100.mp4",
+    "results/online_v1/recessed_dial_slide/videos/physics_s101.mp4",
+    "results/online_v1/recessed_dial_slide/videos/physics_s102.mp4",
+    "results/online_v1/recessed_dial_slide/videos/physics_s103.mp4",
+    "results/online_v1/recessed_dial_slide/videos/physics_s104.mp4",
+    "results/online_v1/recessed_dial_slide/videos/physics_s105.mp4"
+   ]
+  },
+  "physics": {
+   "n": 6,
+   "stage1": 0.0,
+   "full": 0.0,
+   "tools": [
+    "wedge_thin",
+    "rod_thin",
+    "offset_pick",
+    "offset_pick",
+    "rod_thin",
+    "offset_pick"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/recessed_dial_slide/videos/physics_s100.mp4",
+    "results/online_v1/recessed_dial_slide/videos/physics_s101.mp4",
+    "results/online_v1/recessed_dial_slide/videos/physics_s102.mp4",
+    "results/online_v1/recessed_dial_slide/videos/physics_s103.mp4",
+    "results/online_v1/recessed_dial_slide/videos/physics_s104.mp4",
+    "results/online_v1/recessed_dial_slide/videos/physics_s105.mp4"
+   ]
+  }
+ },
+ "slot_extract_align": {
+  "learned": {
+   "n": 6,
+   "stage1": 0.6666666666666666,
+   "full": 0.16666666666666666,
+   "tools": [
+    "hook_thin_long",
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_short \u2192 spatula_wide",
+    "hook_thin_long",
+    "hook_thin_long \u2192 spatula_wide"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/slot_extract_align/videos/learned_s100.mp4",
+    "results/online_v1/slot_extract_align/videos/learned_s101.mp4",
+    "results/online_v1/slot_extract_align/videos/learned_s102.mp4",
+    "results/online_v1/slot_extract_align/videos/learned_s103.mp4",
+    "results/online_v1/slot_extract_align/videos/learned_s104.mp4",
+    "results/online_v1/slot_extract_align/videos/learned_s105.mp4"
+   ]
+  },
+  "physical": {
+   "n": 6,
+   "stage1": 1.0,
+   "full": 1.0,
+   "tools": [
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_short \u2192 spatula_wide",
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_thin_long \u2192 spatula_wide"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/slot_extract_align/videos/physical_s100.mp4",
+    "results/online_v1/slot_extract_align/videos/physical_s101.mp4",
+    "results/online_v1/slot_extract_align/videos/physical_s102.mp4",
+    "results/online_v1/slot_extract_align/videos/physical_s103.mp4",
+    "results/online_v1/slot_extract_align/videos/physical_s104.mp4",
+    "results/online_v1/slot_extract_align/videos/physical_s105.mp4"
+   ]
+  },
+  "random": {
+   "n": 6,
+   "stage1": 0.8333333333333334,
+   "full": 0.3333333333333333,
+   "tools": [
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_thin_long \u2192 hook_thin_long",
+    "hook_thin_long \u2192 hook_thin_long",
+    "hook_short \u2192 hook_short",
+    "hook_thin_long",
+    "hook_thin_long \u2192 hook_short"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/slot_extract_align/videos/random_s100.mp4",
+    "results/online_v1/slot_extract_align/videos/random_s101.mp4",
+    "results/online_v1/slot_extract_align/videos/random_s102.mp4",
+    "results/online_v1/slot_extract_align/videos/random_s103.mp4",
+    "results/online_v1/slot_extract_align/videos/random_s104.mp4",
+    "results/online_v1/slot_extract_align/videos/random_s105.mp4"
+   ]
+  },
+  "semantic": {
+   "n": 6,
+   "stage1": 0.0,
+   "full": 0.0,
+   "tools": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/slot_extract_align/videos/semantic_s100.mp4",
+    "results/online_v1/slot_extract_align/videos/semantic_s101.mp4",
+    "results/online_v1/slot_extract_align/videos/semantic_s102.mp4",
+    "results/online_v1/slot_extract_align/videos/semantic_s103.mp4",
+    "results/online_v1/slot_extract_align/videos/semantic_s104.mp4",
+    "results/online_v1/slot_extract_align/videos/semantic_s105.mp4"
+   ]
+  },
+  "learned_lcb": {
+   "n": 6,
+   "stage1": 0.6666666666666666,
+   "full": 0.16666666666666666,
+   "tools": [
+    "hook_thin_long",
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_short \u2192 spatula_wide",
+    "hook_thin_long",
+    "hook_thin_long \u2192 spatula_wide"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/slot_extract_align/videos/learned_lcb_s100.mp4",
+    "results/online_v1/slot_extract_align/videos/learned_lcb_s101.mp4",
+    "results/online_v1/slot_extract_align/videos/learned_lcb_s102.mp4",
+    "results/online_v1/slot_extract_align/videos/learned_lcb_s103.mp4",
+    "results/online_v1/slot_extract_align/videos/learned_lcb_s104.mp4",
+    "results/online_v1/slot_extract_align/videos/learned_lcb_s105.mp4"
+   ]
+  },
+  "physics_grasp_only": {
+   "n": 6,
+   "stage1": 1.0,
+   "full": 0.5,
+   "tools": [
+    "hook_thin_long \u2192 hook_thin_long",
+    "hook_thin_long \u2192 hook_thin_long",
+    "hook_thin_long \u2192 hook_thin_long",
+    "hook_thin_long \u2192 hook_thin_long",
+    "hook_thin_long \u2192 hook_thin_long",
+    "hook_thin_long \u2192 hook_thin_long"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/slot_extract_align/videos/physics_s100.mp4",
+    "results/online_v1/slot_extract_align/videos/physics_s101.mp4",
+    "results/online_v1/slot_extract_align/videos/physics_s102.mp4",
+    "results/online_v1/slot_extract_align/videos/physics_s103.mp4",
+    "results/online_v1/slot_extract_align/videos/physics_s104.mp4",
+    "results/online_v1/slot_extract_align/videos/physics_s105.mp4"
+   ]
+  },
+  "physics": {
+   "n": 6,
+   "stage1": 1.0,
+   "full": 1.0,
+   "tools": [
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_thin_long \u2192 spatula_wide",
+    "hook_thin_long \u2192 spatula_wide"
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "videos": [
+    "results/online_v1/slot_extract_align/videos/physics_s100.mp4",
+    "results/online_v1/slot_extract_align/videos/physics_s101.mp4",
+    "results/online_v1/slot_extract_align/videos/physics_s102.mp4",
+    "results/online_v1/slot_extract_align/videos/physics_s103.mp4",
+    "results/online_v1/slot_extract_align/videos/physics_s104.mp4",
+    "results/online_v1/slot_extract_align/videos/physics_s105.mp4"
+   ]
+  }
+ }
+}
