@@ -1,0 +1,6 @@
+online3-dial-physics 2500M -- python scripts/run_policies_online.py --task recessed_dial_slide --policy physics --seeds 112 113 114 115 116 117 --out results/online_v3
+online3-dial-physical 2500M -- python scripts/run_policies_online.py --task recessed_dial_slide --policy physical --seeds 112 113 114 115 116 117 --out results/online_v3
+online3-dial-learned 2500M -- python scripts/run_policies_online.py --task recessed_dial_slide --policy learned --seeds 112 113 114 115 116 117 --out results/online_v3
+online3-dial-random 2500M -- python scripts/run_policies_online.py --task recessed_dial_slide --policy random --seeds 112 113 114 115 116 117 --out results/online_v3
+online3-slot-physics 2500M -- python scripts/run_policies_online.py --task slot_extract_align --policy physics --seeds 112 113 114 115 116 117 --out results/online_v3
+online3-slot-physical 2500M -- python scripts/run_policies_online.py --task slot_extract_align --policy physical --seeds 112 113 114 115 116 117 --out results/online_v3

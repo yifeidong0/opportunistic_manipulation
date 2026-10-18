@@ -154,7 +154,8 @@ def ranked(policy, task, stage, options, all_tool_ids, rng=None, model=None, bes
         def key(r):
             f = r.get("features", {})
             return (float(f.get("phys_margin", 0) >= 1.0) + float(f.get("push_margin", 10.0) >= 2.0),
-                    round(f.get("align", 0), 1), min(f.get("push_margin", 10.0), 6.0), f.get("phys_cap_log", -6),
+                    round(f.get("align", 0), 1), min(f.get("push_margin", 10.0), 6.0),
+                    float(np.log10(max(f.get("phys_margin", 1e-6), 1e-6))),
                     -abs(f.get("grasp_s", 0)))
         return sorted(options, key=key, reverse=True)
     if policy in ("learned", "learned_lcb"):

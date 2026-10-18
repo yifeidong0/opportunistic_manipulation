@@ -757,6 +757,8 @@ def evaluate_slot(planner: "Planner", tool: Tool, grasp: Grasp, flip: bool, bi: 
     f["corridor_over"] = 0.0
     f["push_len"] = 0.0
     f.update(planner.physics("slot", M, Ttt, MB0[:3, :3] @ slot.center + MB0[:3, 3], np.zeros(3), tool, req))
+    # B side of a groove: the part transmits a couple with lever ~ its width / 2 (same misalignment scale as pushes)
+    f.update(contact_width=float(min(wide, slot.length)), push_margin=float(min(wide, slot.length) / 2 / PUSH_OFFSET_SIGMA))
     c.features = f
     c.feasible = True
     return c

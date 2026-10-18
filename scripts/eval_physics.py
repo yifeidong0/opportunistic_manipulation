@@ -50,13 +50,15 @@ def auc(score, label):
 def score_phys(r):            # identical to policies.ranked("physics")
     f = r["features"]
     return (float(f.get("phys_margin", 0) >= 1.0) + float(f.get("push_margin", 10.0) >= 2.0),
-            round(f.get("align", 0), 1), min(f.get("push_margin", 10.0), 6.0), f.get("phys_cap_log", -6),
+            round(f.get("align", 0), 1), min(f.get("push_margin", 10.0), 6.0),
+            float(np.log10(max(f.get("phys_margin", 1e-6), 1e-6))),
             -abs(f.get("grasp_s", 0)))
 
 
 def score_grasp_only(r):    # ablation: grasp-side transmission only
     f = r["features"]
-    return (float(f.get("phys_margin", 0) >= 1.0), round(f.get("align", 0), 1), f.get("phys_cap_log", -6), -abs(f.get("grasp_s", 0)))
+    return (float(f.get("phys_margin", 0) >= 1.0), round(f.get("align", 0), 1),
+            float(np.log10(max(f.get("phys_margin", 1e-6), 1e-6))), -abs(f.get("grasp_s", 0)))
 
 
 def score_push_only(r):     # ablation: B-side push stability only
