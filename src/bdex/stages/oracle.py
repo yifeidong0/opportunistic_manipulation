@@ -87,7 +87,37 @@ def oracle_specs(spec: SceneSpec) -> list[StageSpec]:
                       completion=dict(predicate="tilt_between", lo=95.0, hi=round(90 + P["lean_deg"] + 8, 1)),
                       uncertainties=["seating friction"]),
         ]
+    if t == "couch_phone":
+        return [StageSpec(t, "drag_out", "Get the phone out from under the sofa so its end sticks out.",
+                          goal_B=dict(type="relative_displacement", frame="world", axis_B=[-1, 0, 0],
+                                      min_distance_m=round(spec.target.pose[0][0] - g["x_out"], 4)),
+                          contact_B=dict(regions=["far end face", "top face"], normal_B=dict(mean=[1, 0, 0], cone_half_angle_deg=20),
+                                         engagement="face_push"),
+                          motion=dict(preferred_twist_B=[-0.1, 0, 0, 0, 0, 0], phases=["approach", "engage", "pull", "release"]),
+                          wrench=dict(force_direction_B=[-1, 0, 0], required_magnitude_N=None, magnitude_source="sim",
+                                      alternatives="friction drag on the top face if mu(tool,B) > mu(B,floor)"),
+                          geometry=dict(clearance_m=round(P["clearance"], 4), depth_m=round(P["depth_in"], 4),
+                                        entities=["sofa_base", "floor_patch"]),
+                          completion=dict(predicate="sticks_out", x_max=round(g["x_out"], 4)),
+                          uncertainties=["floor friction (rug vs hardwood)"])]
+    if t == "prop_and_stand":
+        a, b = oracle_specs_edge(spec)
+        a.stage_id, a.text = "lift_and_prop", "Lift the board's near edge and leave the lifting object under it as a prop."
+        a.completion = dict(predicate="tilt_ge_after_release", deg=10.0)
+        a.uncertainties = ["does the released object stay put"]
+        b.stage_id = "stand"
+        return [a, b]
     raise KeyError(t)
+
+
+def oracle_specs_edge(spec: SceneSpec):
+    import copy
+    s2 = copy.deepcopy(spec)
+    s2.task = "edge_lift_seat"
+    out = oracle_specs(s2)
+    for o in out:
+        o.task = spec.task
+    return out
 
 
 def scene_entities(spec: SceneSpec) -> set[str]:

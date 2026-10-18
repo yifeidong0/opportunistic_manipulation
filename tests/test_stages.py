@@ -9,7 +9,7 @@ def test_oracle_specs_valid_for_all_tasks_and_seeds():
         for seed in range(5):
             sp = make(seed)
             specs = oracle_specs(sp)
-            assert len(specs) == 2
+            assert len(specs) == (1 if task == "couch_phone" else 2)
             for s in specs:
                 assert validate(s, scene_entities(sp)) == [], (task, seed, s.stage_id, validate(s, scene_entities(sp)))
                 assert StageSpec.from_dict(__import__("json").loads(s.to_json())).stage_id == s.stage_id
