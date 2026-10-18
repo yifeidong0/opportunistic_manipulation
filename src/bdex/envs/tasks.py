@@ -299,6 +299,31 @@ def eval_prop_and_stand(spec: SceneSpec, p, q) -> dict:
     return dict(e, stage1=bool(propped or e["stage2"]))
 
 
+# ============================================================================ Task 6: CoinTwistLock-v0 (v2, everyday, counterintuitive)
+def make_coin_lock(seed: int = 0, tools=None, **ov) -> SceneSpec:
+    """A small lid (6 x 4.5 cm) sits FLUSH in a shallow round recess (battery cover / cabinet twist lock): its edges
+    cannot be pinched or pushed. Stage 1: turn it 40-80 deg through a 3 mm slot on top - only thin objects fit (a coin,
+    a key, a butter knife); a screwdriver-like rod or a spatula does not. Stage 2: slide it out along a flush channel:
+    either push the slot end with the thin object, or press a grippy object on its top and drag it by friction."""
+    from bdex.assets.everyday import (butter_knife, chopstick, coin, credit_card, house_key, pencil, silicone_spatula,
+                                      tablespoon)
+    r = _rng(seed)
+    o = dict(L=0.060, W=0.045, H=0.008, wall_h=0.008, clear=0.0015, guide_clear=r.uniform(0.0015, 0.003),
+             guide_len=0.10, mass=r.uniform(0.02, 0.05), mu_B=r.uniform(0.3, 0.45), slot_w=r.uniform(0.0028, 0.0034),
+             slot_len=r.uniform(0.026, 0.030), slot_depth=0.004, yaw0=np.radians(r.uniform(40, 80)) * r.choice([-1, 1]))
+    o.update(ov)
+    inv_ = tools if tools is not None else [coin(), house_key(), butter_knife(), credit_card(), silicone_spatula(),
+                                             tablespoon(), pencil(), chopstick()]
+    sp = make_recessed_dial_slide(seed, tools=inv_, **o)
+    sp.task = "coin_lock"
+    sp.params.update(grasp_modes=("pencil", "top", "tilt12"))
+    return sp
+
+
+def eval_coin_lock(spec: SceneSpec, p, q) -> dict:
+    return eval_recessed_dial_slide(spec, p, q)
+
+
 # tasks where one executed option covers both stage predicates (stage 1 checked mid-motion or single-stage)
 ONE_PASS = {"edge_lift_seat", "couch_phone"}
 
@@ -306,7 +331,8 @@ TASKS = {"slot_extract_align": (make_slot_extract_align, eval_slot_extract_align
          "edge_lift_seat": (make_edge_lift_seat, eval_edge_lift_seat),
          "recessed_dial_slide": (make_recessed_dial_slide, eval_recessed_dial_slide),
          "couch_phone": (make_couch_phone, eval_couch_phone),
-         "prop_and_stand": (make_prop_and_stand, eval_prop_and_stand)}
+         "prop_and_stand": (make_prop_and_stand, eval_prop_and_stand),
+         "coin_lock": (make_coin_lock, eval_coin_lock)}
 
 
 # ============================================================================ stage requirements (B motion only)
@@ -323,7 +349,7 @@ def stage_motion(spec: SceneSpec, stage: int, B_pose, B_T=None):
             return MotionReq([(x, y, yaw), (x - 0.5 * (x - xe), y, yaw), (xe, y, yaw)])
         xd, yd = g["dock"]
         return MotionReq([(x, y, yaw), ((x + xd) / 2, (y + yd) / 2, 0.0), (xd, yd, 0.0)], min_alignment=0.85)
-    if spec.task == "recessed_dial_slide":
+    if spec.task in ("recessed_dial_slide", "coin_lock"):
         cx, cy = g["center"]
         if stage == 1:
             # turn to yaw 0 plus a small over-rotation that takes up tool play / grasp compliance (closed loop corrects)
@@ -331,7 +357,8 @@ def stage_motion(spec: SceneSpec, stage: int, B_pose, B_T=None):
             n = max(2, int(abs(yaw - goal_yaw) / np.radians(8)) + 1)
             return MotionReq([(x, y, yaw + (goal_yaw - yaw) * k / n) for k in range(n + 1)], pivot=(x, y),
                              min_alignment=0.7, press=0.0)
-        return MotionReq([(x, y, yaw), (x + 0.5 * (g["end_x"] - x), cy, 0.0), (g["end_x"], cy, 0.0)], min_alignment=0.85)
+        return MotionReq([(x, y, yaw), (x + 0.5 * (g["end_x"] - x), cy, 0.0), (g["end_x"], cy, 0.0)], min_alignment=0.85,
+                         allow_press=(spec.task == "coin_lock"))
     if spec.task == "couch_phone":
         xo = g["x_out"] - 0.01
         return MotionReq([(x, y, yaw), ((x + xo) / 2, y, yaw), (xo, y, yaw)], min_alignment=0.85, allow_press=True)

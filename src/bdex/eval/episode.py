@@ -102,8 +102,13 @@ def run_stage_closed_loop(spec, ex, stage: int, choose, budget: int = 3, verbose
 
 def first_feasible(pref=None):
     """Choice rule for oracle demos: first feasible candidate whose cid starts with `pref` (same grasp on retries)."""
+    mode = None
+    if pref and "@" in pref:                 # "tool|grasp@press" selects a contact mode explicitly
+        pref, mode = pref.split("@", 1)
+
     def choose(C, k, prev):
-        F = [c for c in C if c.feasible and (pref is None or c.cid.startswith(pref) or k > 0)]
+        F = [c for c in C if c.feasible and (pref is None or c.cid.startswith(pref) or k > 0)
+             and (mode is None or c.mode == mode)]
         F.sort(key=lambda c: (-round(c.features.get("align", 0), 2), -c.features.get("engage", 0)))
         return F[0] if F else None
     return choose

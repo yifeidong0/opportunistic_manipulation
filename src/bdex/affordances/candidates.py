@@ -643,7 +643,7 @@ def find_slots(b_boxes: list[Box], max_gap=0.03) -> list[Slot]:
             if a.box == b.box or a.normal @ b.normal > -0.99:
                 continue
             g = float((b.center - a.center) @ a.normal)
-            if not (0.003 < g <= max_gap):
+            if not (0.0015 < g <= max_gap):
                 continue
             axis = np.cross([0, 0, 1.0], a.normal)
             axis /= np.linalg.norm(axis)
