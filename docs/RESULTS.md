@@ -164,6 +164,12 @@ New sample generated after the final code (seeds 20–29, full shape range, `res
 explained by D-22: the combined key picked the self-colliding front pencil grasps that D-21 now rejects; without them
 RecessedDial physics 0.62 vs geometry 0.56 vs hand rule 0.69).
 
+Clean sample generated with the D-21 code (seeds 30–39, `results/bench_proc_final`): SlotExtract physics 0.75 vs geometry
+0.62 (+0.12 [−0.19, 0.44]) vs hand rule 0.81 vs oracle 1.00; RecessedDial physics 0.23 vs geometry 0.38 vs rule 0.31
+(oracle 0.46). Pooled over both untouched samples (seeds 20–39, self-colliding grasps excluded): SlotExtract (28 groups)
+physics 0.82 vs geometry 0.61, +0.21 [0.00, 0.43], hand rule 0.86; RecessedDial (29) physics 0.45 vs geometry 0.48 vs
+rule 0.52 — no difference.
+
 ### 6.7 Online closed loop on fresh seeds (one execution per stage)
 | Seeds | Task | physics | hand rule | learned | random |
 |---|---|---|---|---|---|
@@ -181,10 +187,11 @@ that "twisted" in 92 % of RecessedDial executions were geometrically self-collid
 they are now rejected for every method (D-21).
 
 ### 6.8 Honest summary of sprint 2
-- Supported: physics-grounded contact feasibility (B-side push stability + grasp transmission) chooses better than a
-  geometric fit or a learned geometric scorer when tool shapes are outside the training region (SlotExtract: +0.25 to
-  +0.33 with CIs excluding 0), and the ablation shows which physics matters per stage type (push stability for docking,
-  grasp transmission for lifting).
+- Supported (pushing stages): physics-grounded contact feasibility (B-side push stability + grasp transmission) chooses
+  better than a geometric fit and than a learned geometric scorer when tool shapes are outside the training region
+  (SlotExtract: physics − learned +0.25 [0.10, 0.45] on the shape-region split; physics − geometry +0.21 [0.00, 0.43]
+  pooled over two untouched samples; 6/6 online on fresh seeds after D-21), and the ablation shows which physics matters
+  per stage type (push stability for docking, grasp transmission for lifting).
 - Not yet supported: superiority over a carefully hand-tuned physical rule (equal on SlotExtract, worse on RecessedDial);
   groove turning (RecessedDial) is not captured by the model; the learned scorer is the best online selector there.
 - Online tests found two real feasibility/execution bugs (grasp self-collision, wrist configuration), now fixed.

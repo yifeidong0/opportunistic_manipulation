@@ -369,7 +369,8 @@ def ablation_table():
     labs = dict(geometry="Geometry only", rule="Hand rule", physics="Physics (both sides)", grasp_only="Grasp side only",
                 push_only="Push stability on B only", oracle="Oracle")
     sets = [("v1", "results/summaries/ablation_v1.json"), ("crossover", "results/summaries/ablation_crossover.json"),
-            ("unseen tools", "results/summaries/ablation_heldout.json"), ("new procedural sample", "results/summaries/ablation_proc_any.json")]
+            ("unseen tools", "results/summaries/ablation_heldout.json"),
+            ("procedural seeds 20–39 pooled, after D-21", "results/summaries/ablation_proc_pooled_d21.json")]
     cols = []
     for name, f in sets:
         if not (REPO / f).exists():
