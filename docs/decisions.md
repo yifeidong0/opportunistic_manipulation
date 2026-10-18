@@ -136,3 +136,17 @@ spatula 7.0. The physics ranking is lexicographic: (grasp margin ≥ 1) + (push 
 margin, transmissible force, mid-handle grasp. Caveat recorded: this term was added after seeing the online failure,
 so the v1 offline numbers are not an independent test; independent tests are fresh online seeds 106–111 and the
 procedural-tool sweeps (generated before the term existed).
+
+## D-20 Dimensionless margins; groove couple lever; execution artefact of flipped grasps (2026-10-18)
+1. Bug in the physics ranking: it compared log transmissible *capacity* across contact modes, i.e. newtons (face
+   pushes) against newton-metres (groove couples). On RecessedDial it therefore preferred face pushes (0–33 % success)
+   over groove engagement. Now ranked by the dimensionless margin capacity / need.
+2. Groove B side: the seated part transmits the couple with lever ≈ its width / 2; push_margin = (w/2) / 5 mm, the same
+   misalignment scale as for pushes (blade 2.0, offset pick 1.0, rod 0.8).
+Design data: v1 dial rows (stage-1 options: only the 2 cm blade in the groove succeeds, 33–42 % at rear/middle pencil
+grasps; front pencil grasps twist in 92 %). Independent tests: procedural dial sweep (generated before) and fresh
+online seeds 112–117.
+3. Fresh online seeds 106–111, SlotExtract: the physics ranking failed 2/6 although it chose the same stage-2 option as
+   the hand rule; in both, stage 1 had used a *flipped* hook grasp (a tie in the key), after which the tool change and
+   transit left the wide spatula turned 178° / 14° in the gripper. Execution artefact (wrist configuration), not contact
+   physics; recorded, not tuned away.
