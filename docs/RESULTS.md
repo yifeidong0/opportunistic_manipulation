@@ -93,7 +93,69 @@ Design: `docs/VIDEO_TO_SIM_DIRECTION.md`. Toolchain check: synthetic 96-view cap
 (`scripts/gs_capture_synthetic.py`, RGB + depth + poses), Gaussian splat fit in an isolated CUDA env
 (`scripts/gs_train.py`, env `bdex-gs`). (filled when finished)
 
-## 6. Next steps
+## 6. Sprint 2 (2026-10-18): discrimination, physics-aware grounding, generalisation, online evaluation
+Prompted by the novelty review (iTUP, ToolManip, FORGE already cover LLM staging + tool choice + task-aware grasps):
+the target contribution is *stage-conditioned contact-effect feasibility across unfamiliar geometries, jointly over the
+functional surface, grasp-dependent wrench transmission and sequential B states*. Decisions D-13 … D-19.
+
+### 6.1 Machine safety (D-13)
+Three desktop crashes were kernel OOM kills triggered by a gsplat CUDA JIT build (~20 parallel `cicc` × 3 GB) and by 18
+parallel sweeps; the kernel killed VS Code/Chrome first. All jobs now run as systemd user units in a memory-capped slice
+(`scripts/guard/`), OOM-score 1000, ≤ 5 parallel, start only above 8 GB free. No global OOM since.
+
+### 6.2 Physics-aware grounding (`affordances/physics.py`, `candidates.push_stability`)
+Per candidate: (a) grasp side — the largest contact force (or groove torque) the jaws pass before the tool slips, twists
+or tilts between the pads (soft-finger limits, pad/tool friction, 70 N per finger), from the grasp→contact moment arm,
+and its margin to the quasi-static need; (b) B side — push stability, the overlapped contact width on B's face vs a
+5 mm push-line misalignment. One try per stage, paired over start states, 95 % bootstrap CIs (`scripts/eval_physics.py`):
+
+| Data (groups) | geometry | hand rule | physics (both) | grasp-side only | push-side only | oracle |
+|---|---|---|---|---|---|---|
+| SlotExtract v1 (24) | 0.88 | 1.00 | 1.00 | 0.54 | 1.00 | 1.00 |
+| SlotExtract crossover (48) | 0.77 | 0.92 | 0.92 | 0.73 | 0.92 | 1.00 |
+| SlotExtract unseen tools (12) | 0.50 | 0.67 | 0.83 | 0.67 | 0.92 | 1.00 |
+| EdgeLift v1 (24) | 0.83 | 0.96 | 1.00 | 1.00 | 0.96 | 1.00 |
+| RecessedDial v1 (19) | 0.47 | 0.42 | 0.05 | 0.16 | 0.26 | 0.74 |
+
+Physics − geometry (paired): SlotExtract +0.12 [0.00, 0.25] (v1), +0.15 [0.04, 0.27] (crossover), +0.33 [0.00, 0.67]
+(unseen tools); EdgeLift +0.17 [0.04, 0.33]; RecessedDial −0.42 [−0.63, −0.21].
+Reading: for translations the decisive physics is on B's side (contact width vs misalignment); the grasp-side model
+predicts grasp failures only for lifting (AUC 0.81 EdgeLift) and not for docking (0.50) or groove turning (0.32, inverted).
+Turning a groove with a pencil-held blade fails mostly by the tool twisting between the pads (51 % of options in the
+crossover) and by the couple through the groove — neither is in the model yet. The push-side term was added after the
+online failure below (D-19), so the v1 rows are not an independent test of it; the unseen-tool rows and fresh online
+seeds are. Learned + physics features vs learned: +0.12 [0.00, 0.27] (crossover), +0.17 (dial crossover), −0.04 / −0.17
+elsewhere: mixed.
+
+### 6.3 Crossover sweep (`results/crossover`, `scripts/analyze_crossover.py`)
+SlotExtract dock, B mass 0.1–1.0 kg × μ 0.3 / 0.7 (3 seeds each, 150 options per variant): overall option success
+barely changes with mass (0.43–0.59), so there is no strong tool crossover; but at μ 0.7 grasp failures rise with load
+(23 % → 37 %), and at 1 kg front-of-handle grasps (shorter lever to the contact) hold up better (56 % vs rear 30 %),
+equal at 0.1 kg — a grasp-position crossover in the predicted direction. RecessedDial turn: ~half of all options fail by
+the tool twisting in the grasp at every mass.
+
+### 6.4 Online closed loop, new seeds 100–105 (one execution per stage)
+SlotExtract full task: physical rule 6/6, learned 1/6, risk-aware learned 1/6, random 2/6, semantic 0/6, physics with
+grasp-side only 3/6 (it chose the thin hook to dock: 182 N transmissible along its axis, but a 12 mm contact spins B —
+the failure that motivated the push-side term). EdgeLift: rule / learned / physics 6/6, random 5/6, semantic 0/6.
+RecessedDial: ≤ 0/6 full for all. Fresh seeds 106–111 with the final physics ranking: see 6.6.
+
+### 6.5 Benchmark v2: everyday objects (D-14 … D-16)
+16 kitchen / office / living-room objects with real dimensions; tilted grasps; front-entry corridors; press-and-drag;
+leave-tool-as-prop. CouchPhoneRetrieve (single-stage crossover scene): press-and-drag with steel / wood / plastic objects
+pressed the phone at 6–15 N and never moved it (friction condition μ(tool,phone) > μ(phone,floor) fails); hook-like ends
+rarely fit the low clearance with the wrist. PropAndStand: negative — a released flat wedge cannot prop the board.
+
+### 6.6 Held-out geometry and fresh-seed online (filled when the runs finish)
+
+## 7. Next steps
+1. Model the two failure mechanisms the physics model misses: tool twist about its axis in pencil grasps and the couple
+   through a groove (RecessedDial); then re-test on the procedural dial sweep.
+2. Rotational / pivoting pushes (a stick pivoting about the sofa edge) for the couch scene; a turn-on-edge prop.
+3. Language-model StageSpecs once credentials exist (`scripts/run_agent_stagespecs.py`); oracle → agent drop (H4).
+4. gsplat with a conda CUDA toolkit; real walk-around capture.
+
+## Earlier next steps (v1)
 1. Make RecessedDialAndSlide stage 1 more reliable (IK-path failures in 42 options; grasp twisting) or keep it as the hard task.
 2. Learned scorer with more tool geometries (procedurally sampled families) so leave-one-tool-out is meaningful; calibration.
 3. StageSpec from a language model (needs `ANTHROPIC_API_KEY`), compared with oracle specs (H4) and with the semantic baseline.
