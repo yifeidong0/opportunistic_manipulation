@@ -1,0 +1,183 @@
+{
+ "env_gate": {
+  "E1_drop": {
+   "final_z": 0.12,
+   "max_z_after_first_contact": 0.275,
+   "bounces": 5,
+   "ok": true
+  },
+  "E4_force_sign": {
+   "f_ground_on_ball": [
+    0.0,
+    0.0,
+    5.889999866485596
+   ],
+   "mg": 5.89,
+   "ok": true
+  },
+  "E2_riser_blocks": {
+   "max_x": -0.12,
+   "limit": -0.12,
+   "final_x": -0.12,
+   "ok": true
+  },
+  "E3_platform_support": {
+   "final_z": 0.36,
+   "expected": 0.36,
+   "f_step_z": 5.89,
+   "success_reached": true,
+   "first_success_step": 11,
+   "ok": true
+  }
+ },
+ "reward_gate": {
+  "trajectories": {
+   "landing": {
+    "return_": 58.09,
+    "discounted_return": 23.052,
+    "components": {
+     "goal": 3.943,
+     "lift": 0.336,
+     "contact": 5.0,
+     "success": 50.0,
+     "time": -1.19
+    },
+    "success_step": 119
+   },
+   "landing__w_contact0": {
+    "return_": 53.09,
+    "discounted_return": 19.146,
+    "components": {
+     "goal": 3.943,
+     "lift": 0.336,
+     "contact": 0.0,
+     "success": 50.0,
+     "time": -1.19
+    },
+    "success_step": 119
+   },
+   "riser_jam": {
+    "return_": -10.034,
+    "discounted_return": -0.721,
+    "components": {
+     "goal": -3.294,
+     "lift": -3.75,
+     "contact": 0.0,
+     "success": 0.0,
+     "time": -2.99
+    },
+    "success_step": null
+   },
+   "riser_jam__w_contact0": {
+    "return_": -10.034,
+    "discounted_return": -0.721,
+    "components": {
+     "goal": -3.294,
+     "lift": -3.75,
+     "contact": 0.0,
+     "success": 0.0,
+     "time": -2.99
+    },
+    "success_step": null
+   },
+   "tool_only_lift": {
+    "return_": -13.504,
+    "discounted_return": 3.617,
+    "components": {
+     "goal": -6.581,
+     "lift": -8.934,
+     "contact": 5.0,
+     "success": 0.0,
+     "time": -2.99
+    },
+    "success_step": null
+   },
+   "tool_only_lift__w_contact0": {
+    "return_": -18.504,
+    "discounted_return": -0.489,
+    "components": {
+     "goal": -6.581,
+     "lift": -8.934,
+     "contact": 0.0,
+     "success": 0.0,
+     "time": -2.99
+    },
+    "success_step": null
+   },
+   "over_edge_then_fall": {
+    "return_": -5.991,
+    "discounted_return": 2.96,
+    "components": {
+     "goal": -3.924,
+     "lift": -4.077,
+     "contact": 5.0,
+     "success": 0.0,
+     "time": -2.99
+    },
+    "success_step": null
+   },
+   "over_edge_then_fall__w_contact0": {
+    "return_": -10.991,
+    "discounted_return": -0.946,
+    "components": {
+     "goal": -3.924,
+     "lift": -4.077,
+     "contact": 0.0,
+     "success": 0.0,
+     "time": -2.99
+    },
+    "success_step": null
+   },
+   "on_platform_held_by_tool": {
+    "return_": -20.71,
+    "discounted_return": 3.733,
+    "components": {
+     "goal": -14.057,
+     "lift": -8.664,
+     "contact": 5.0,
+     "success": 0.0,
+     "time": -2.99
+    },
+    "success_step": null
+   },
+   "on_platform_held_by_tool__w_contact0": {
+    "return_": -25.71,
+    "discounted_return": -0.173,
+    "components": {
+     "goal": -14.057,
+     "lift": -8.664,
+     "contact": 0.0,
+     "success": 0.0,
+     "time": -2.99
+    },
+    "success_step": null
+   },
+   "idle": {
+    "return_": -2.887,
+    "discounted_return": -0.918,
+    "components": {
+     "goal": 0.103,
+     "lift": 0.0,
+     "contact": 0.0,
+     "success": 0.0,
+     "time": -2.99
+    },
+    "success_step": null
+   },
+   "idle__w_contact0": {
+    "return_": -2.887,
+    "discounted_return": -0.918,
+    "components": {
+     "goal": 0.103,
+     "lift": 0.0,
+     "contact": 0.0,
+     "success": 0.0,
+     "time": -2.99
+    },
+    "success_step": null
+   }
+  },
+  "ok": true,
+  "rule": "landing beats every non-landing trajectory by > 5 in undiscounted and discounted (0.99) return, with and without the contact term; only landing triggers success"
+ }
+}

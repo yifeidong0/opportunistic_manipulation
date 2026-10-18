@@ -1,0 +1,43 @@
+{
+  "source": "ManiSkill mani_skill2_ycb 033_spatula textured.obj (YCB google_16k)",
+  "frame": "ManiSkill YCB frame (bbox-centered); blade toward +x",
+  "functional_region": {
+    "kind": "blade",
+    "center": [
+      0.1118,
+      0.0006,
+      -0.002
+    ],
+    "normal": [
+      0.3104,
+      -0.0075,
+      0.9506
+    ],
+    "half_extent": [
+      0.045,
+      0.042
+    ],
+    "leading_edge": [
+      0.1556,
+      0.0033,
+      -0.0145
+    ],
+    "x_min": 0.045
+  },
+  "id": "033_spatula",
+  "mass": 0.0515,
+  "n_collision_parts": 24,
+  "collision_volume_m3": 0.0001000927934769935,
+  "density": 514.5225566297873,
+  "bbox_min": [
+    -0.1554,
+    -0.0418,
+    -0.0165
+  ],
+  "bbox_max": [
+    0.1556,
+    0.0418,
+    0.0165
+  ],
+  "part_max_thickness_m": 0.02327624739008162
+}

@@ -1,0 +1,14 @@
+# EXP-1 broad concave support (agent rank #1)
+condition: skillet
+tool: 027_skillet
+grasp: "handle pinch near the pan-handle junction, jaws closing across the handle thickness"   # frozen pose: grasp_preflight.json
+reward:
+  weights:            # shared across all four conditions; only `contact` is ablated (w_contact = 0)
+    goal: 10.0        # PBRS on Phi_goal (path-distance potential, in [~0, 1])
+    lift: 5.0         # PBRS on Phi_height (ball-bottom height / H, clipped to [0, 1])
+    contact: 5.0      # running-max of supported lift through the functional contact (<= 1 per episode)
+    success: 50.0     # once, when the 0.5 s stable landing completes
+    collision: 0.1    # per step: arm link contact > 10 N, or tool/gripper-ball force > 60 N (slam)
+    drop: 10.0        # once: tool dropped/slipped out of the grasp, or ball out of the workspace
+    action: 0.001     # * ||a_arm||^2 (6 EE dims; the jaw command is not penalized)
+    time: 0.01        # per step

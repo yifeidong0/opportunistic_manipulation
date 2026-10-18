@@ -1,0 +1,73 @@
+{
+  "source": "YCB google_16k 027_skillet (assets/ycb_raw/027_skillet/google_16k); lid-free proxy (scan includes lid, see module docstring)",
+  "frame": "origin at pan axis on the outer bottom; handle toward -y; pan opening +z",
+  "proxy": {
+    "r_out": 0.137,
+    "wall": 0.004,
+    "bottom": 0.005,
+    "rim_height": 0.084,
+    "sectors": 24
+  },
+  "handle_sections": [
+    {
+      "y": -0.15,
+      "x": 0.0307,
+      "z": 0.0641,
+      "width_x": 0.0444,
+      "thick_z": 0.0184
+    },
+    {
+      "y": -0.165,
+      "x": 0.025,
+      "z": 0.0678,
+      "width_x": 0.0359,
+      "thick_z": 0.02
+    },
+    {
+      "y": -0.18,
+      "x": 0.0296,
+      "z": 0.0703,
+      "width_x": 0.0308,
+      "thick_z": 0.0197
+    },
+    {
+      "y": -0.2,
+      "x": 0.0333,
+      "z": 0.0742,
+      "width_x": 0.0251,
+      "thick_z": 0.0203
+    }
+  ],
+  "functional_region": {
+    "kind": "disc",
+    "center": [
+      0.0,
+      0.0,
+      0.005
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "radius": 0.133,
+    "outer_radius": 0.137,
+    "rim_height": 0.084
+  },
+  "id": "027_skillet",
+  "mass": 0.95,
+  "n_collision_parts": 37,
+  "collision_volume_m3": 0.0006735109032426435,
+  "density": 1410.5191102715476,
+  "bbox_min": [
+    -0.137,
+    -0.3023,
+    0.0
+  ],
+  "bbox_max": [
+    0.137,
+    0.137,
+    0.096
+  ],
+  "part_max_thickness_m": 0.025847968615239775
+}

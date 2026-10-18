@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.env
+.venv/
+.vscode/
+.idea/
+# outputs (seed-level manifests and small JSON summaries are force-added when useful)
+results/**
+!results/.gitkeep
+*.mp4
+# untracked leftovers from the ccom-dev branch (personal videos, frames, regenerated robots)
+video/
+data/
+assets/robots/fetch_planning/
+outputs/
+logs/
+third_party/
+# basketball-step branch: heavy outputs and raw downloads
+assets/ycb_raw/
+experiments/basketball_step/results/**/checkpoints/
+experiments/basketball_step/results/**/tb/
