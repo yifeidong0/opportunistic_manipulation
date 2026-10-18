@@ -196,7 +196,85 @@ they are now rejected for every method (D-21).
   groove turning (RecessedDial) is not captured by the model; the learned scorer is the best online selector there.
 - Online tests found two real feasibility/execution bugs (grasp self-collision, wrist configuration), now fixed.
 
+## 8. Sprint 3 (2026-10-18): counterintuitive everyday tasks, insertion precision, RL, free local LLM
+
+### 8.1 CoinTwistLock (`coin_lock`, 12 seeds, `results/bench_v2/coin_lock`, 885 executed options)
+A flush 6 × 4.5 cm lid in a round recess, turned 40–80° off its exit channel, with a 2.8–3.4 mm slot on top.
+Stage 1 single shot (analytical turn parameters): house key in the slot 12/36, butter knife in the slot 2/24, coin
+0/10; every face push on the recessed edge 0/120 (spatula, pencil, chopstick, knife). Stage 2 (slide out along the
+flush channel): key pushing the slot end 66/66, coin 8/8, **bare gripper pads press-and-drag 22/22** (pad μ 2.0),
+butter knife push 38/80, silicone spatula press-and-drag 11/66, tablespoon press 13/110, credit card press 0/44.
+Friction drags need μ(effector, lid) > μ(lid, channel) and a pressed area that stays on the 6 cm lid.
+
+### 8.2 Insertion precision (D-23)
+The physics ranking chose the butter knife first in 7/12 scenes; it never entered the slot (tip lands on the lid,
+85–99 N, lid unmoved). Free-space measurement (`scripts/measure_tip_error.py`, `results/precision/coin_lock.jsonl`,
+24 placements): lateral tip error coin/key 0.01–0.09 mm, knife 0.5–5.6 mm (tip 10–17 cm from the grasp; slips up to
+5.8 mm in the jaws) versus 0.4–0.7 mm half clearance. New feature `ins_margin` (σθ = 0.005 rad); the ranking counts
+`ins_margin ≥ 1`. Offline effect on the coin sweep: `results/bench_v2/physics_ablation.json` (physics vs physics_noins).
+
+### 8.3 ShelfTabletStand (`shelf_tablet`, D-24)
+Tablet flat and snug in a shelf bay (rails level with its top, far edge against the back support). Stage-2 contacts
+before stage 1: **0/792 feasible**; after the stage-1 drag: 96/800 (seed 0), 113/800 (seed 3). Seed-0 closed loop:
+silicone spatula, 3 friction drags → 2.5 cm overhang; butter knife under the overhang → 123°, leaning on the support
+(`results/smoke/shelf_s0.mp4`). Sweep (12 seeds, single shot, shelf friction 0.2 / 0.35 / 0.6) in progress; partial
+(5 scenes): stage 1 grippy objects 31/36 on the slick shelf, 12/36 on wood, 9/104 on the rubber liner; steel /
+plastic / wood objects 14/55, 4/88, 4/93 — the friction crossover predicted by μ(tool, B) vs μ(B, shelf).
+
+### 8.4 RL on the groove-turn bottleneck (D-25, `scripts/rl_groove_turn.py`, `scripts/rl_ablate.py`, `results/rl/`)
+CEM over 5 execution parameters (over-rotation, engagement depth, offset along the groove, tool-orientation follow
+fraction, speed); option fixed to the physics-ranked choice; reward from B's measured yaw only; 8 iterations × 20
+samples × 2 scenes = 320 training episodes per task (train seeds 0–11); one execution per test episode.
+
+| Task | Test scenes | Analytical | CEM-learned | Δ [95% CI] | Median yaw error |
+|---|---|---|---|---|---|
+| CoinTwistLock | 16 (200–215) | 0/16 | 7/16 | +0.44 [0.19, 0.69] | 7.4° → 3.4° |
+| CoinTwistLock | 32 (200–231) | 0.00 | 0.50 | +0.50 [0.31, 0.69] | 6.6° → 3.1° |
+| RecessedDial | 16 (200–215) | 6/16 | 12/16 | +0.38 [0.00, 0.69] | 3.8° → 2.0° |
+| RecessedDial | 32 (200–231) | 0.47 | 0.69 | +0.22 [0.00, 0.41] | 3.4° → 2.2° |
+
+Ablation (learned parameters with one reset to its default, 32 scenes):
+- CoinTwistLock: **follow** decides it — reset to 1.0 (rigid twist) drops success 0.50 → 0.12 (learned − this
+  +0.38 [0.16, 0.59]); the others change ≤ 0.09. Learned follow 0.92: the coin turns 8 % less than the lid, ends up
+  cocked ≈ 5° in the slot (a 2.2 mm coin in a 3 mm slot wedges at ≈ 2°) and bites both walls instead of rattling
+  through its play. Object-dependent: the house key succeeds 4/5 with the rigid twist and 1/5 with the learned one.
+- RecessedDial: **over-rotation** (10° instead of 7°) is the main term (reset: 0.69 → 0.53, +0.16 [−0.03, 0.34]);
+  depth and offset do not matter.
+Training curves are flat for the coin (15 % success): 7/12 training scenes use the butter knife, which no execution
+parameter can make work (8.2); the test scenes mostly use the coin.
+
+### 8.5 Free local language model for StageSpecs (`scripts/agent_dump_scenes.py`, `agent_local_llm.py`, `agent_compare_local.py`)
+Qwen2.5-7B-Instruct (open weights, 4-bit nf4 on the RTX 3080 laptop GPU, 10–45 s per scene, no API key), same
+name-free scene description, system prompt and JSON schema as the Claude agent; greedy decoding, one repair round.
+
+| Task (5 seeds) | JSON parsed | Valid | Same stage count | Goal type | Engagement | Normal error |
+|---|---|---|---|---|---|---|
+| SlotExtract | 100 % | 0 % | 80 % | 56 % | 33 % | 90° |
+| RecessedDial | 100 % | 20 % | 20 % | 17 % | 0 % | 90° |
+| EdgeLift | 100 % | 0 % | 0 % | 0 % | 0 % | 90° |
+| CouchPhone | 100 % | 100 % | 100 % | 100 % | 20 % | 90° |
+| ShelfTablet | 100 % | 0 % | 0 % | 20 % | 100 % | 72° |
+| CoinTwistLock | 100 % | 100 % | 100 % | 50 % | 10 % | 99° |
+
+Typical error: SlotExtract stage 1 "lift the block straight up" (the block is under a roof). Planner-level drop
+(agent spec → required motion → planner + physics ranking → executed-sweep outcome): `scripts/agent_plan_check.py`,
+`results/agent/plan_Qwen2.5-7B-Instruct.json` (running). So far SlotExtract: 4/4 agent specs are not executable
+(vertical displacement) where the oracle spec gives 3/4 stage-1 successes.
+
+### 8.6 Honest summary of sprint 3
+- Counterintuitive effects found and explained: the "best-looking" thin tool (knife) is the worst for a 3 mm slot
+  (insertion precision scales with the grasp-to-tip lever); a deliberately misaligned twist (coin cocked in its slot)
+  beats a rigid one; the robot's own rubber pads outperform every held object for a friction drag; a contact affordance
+  (an overhang) can be created by a friction drag in the stage before it is needed.
+- RL helps where execution parameters matter (+0.22 to +0.50 single-shot success on held-out scenes) but cannot fix a
+  wrong object choice; an object-conditioned policy is the obvious next step.
+- A 7B local model produces valid JSON but physically wrong stage structure most of the time; the oracle-to-agent drop
+  is large. Use a stronger model (or a key for a hosted one) before claiming H4.
+
 ## 7. Next steps
+0. (Sprint 3) Object-conditioned execution policy (the coin wants a cocked twist, the key a rigid one); RL over the
+   option choice as well; a stronger language model for StageSpecs; the shelf-friction crossover analysis when the
+   sweep finishes.
 1. Model the two failure mechanisms the physics model misses: tool twist about its axis in pencil grasps and the couple
    through a groove (RecessedDial); then re-test on the procedural dial sweep.
 2. Rotational / pivoting pushes (a stick pivoting about the sofa edge) for the couch scene; a turn-on-edge prop.

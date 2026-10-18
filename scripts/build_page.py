@@ -447,6 +447,10 @@ def crossover_chart(X):
 
 
 TAKEAWAYS = "".join(f"<li><span>{t}</span></li>" for t in [
+    "Sprint 3 (new, top section): two everyday tasks with counterintuitive solutions run end to end in physics. A flush twist-lock is turned with a coin and slid out by friction — best done with the robot's own rubber pads (22/22), not with any held object. A tablet lying snug in a shelf has no reachable edge: it must first be dragged out by pressing on its top (only grippy objects on non-grippy shelves), which creates the overhang the second stage needs (0 → 96–113 feasible stage-2 contacts).",
+    "The 'obvious' thin tool fails for a precise reason: a butter knife's tip lands 0.5–5.6 mm off target because it is 10–17 cm from the fingers, while the 3 mm slot leaves 0.4–0.7 mm. Insertion precision now enters the physics model (D-23).",
+    "RL on the bottleneck (how to turn, not what to turn with): 320 episodes of policy search lift single-shot success on new scenes from 0.00 to 0.50 (coin lock) and 0.47 to 0.69 (slotted dial). The decisive learned trick for the coin is counterintuitive — let it turn 8 % less than the lid so it wedges in the slot.",
+    "A free local language model (Qwen2.5-7B, no API key) writes valid JSON StageSpecs but mostly the wrong physics (e.g. lifting a block straight up through a roof): the oracle-to-agent drop is large.",
     "Sprint 2 (physics-aware grounding): scoring each candidate by what physically transmits — the force the grasp can pass before the tool slips/twists, and whether the contact on B can push it without spinning it — picks better than geometry or a learned scorer on unseen tool shapes: 0.80 and 0.90 vs 0.60 / 0.65 learned and 0.53 / 0.40 geometry (SlotExtract, train thin → test thick and the reverse; physics − learned +0.25 [0.10, 0.45]).",
     "Ablation: for pushes the decisive physics is on B's side (contact width vs push-line misalignment); grasp-side transmission decides lifting but not docking. Not yet better than a carefully hand-tuned physical rule (equal on SlotExtract, worse on groove turning, where the learned scorer is the best online selector, 3/6).",
     "Online tests on fresh scenes found two real bugs, now fixed for all methods: grasps where the held tool passes through the gripper's own palm (the 'twisting' front pencil grasps), and a wrist configuration after flipped grasps that swung the next tool in the jaws. After the fixes the physics ranking completes SlotExtract 6/6 on new seeds (learned 4/6, random 3/6).",
@@ -457,7 +461,8 @@ TAKEAWAYS = "".join(f"<li><span>{t}</span></li>" for t in [
     "Not solved: RecessedDialAndSlide is solvable in only 7/12 scenes by any option and selectors reach 2–3 of them; tool switching is strictly required in 3/12 SlotExtract scenes (elsewhere tools differ in reliability, e.g. dock 86 % vs 19 % of options). EdgeLift forbids switching (B falls back when released).",
 ])
 TASK_TITLE = {"slot_extract_align": "SlotExtractAlign", "recessed_dial_slide": "RecessedDialAndSlide", "edge_lift_seat": "EdgeLiftAndSeat",
-              "couch_phone": "CouchPhoneRetrieve", "prop_and_stand": "PropAndStand"}
+              "couch_phone": "CouchPhoneRetrieve", "prop_and_stand": "PropAndStand", "coin_lock": "CoinTwistLock",
+              "shelf_tablet": "ShelfTabletStand"}
 
 
 def heldout_table(summ):
@@ -475,6 +480,9 @@ def heldout_table(summ):
         out += rows_
     return (f"<div class=tablebox><table><thead><tr><th>Task</th><th>Stage</th><th>Unseen tool</th><th>Seeds solved</th>"
             f"<th>Options that worked</th></tr></thead><tbody>{out}</tbody></table></div>")
+
+
+import page_sprint3 as _s3  # noqa: E402
 
 
 def main():
@@ -523,7 +531,7 @@ def main():
                            + "<h3>Fresh seeds 118–123</h3>" + online_section("results/online_v4", "118–123", with_videos=False)
                            + "<h3>Fresh seeds 124–129, after the grasp self-collision and wrist-reset fixes (D-21)</h3>"
                            + online_section("results/online_v5", "124–129", with_videos=False), v2=v2_section(),
-                           physics=physics_section(), generalization=generalization_section(), heldout=heldout_table(hsum), gs=gs,
+                           physics=physics_section(), s3=_s3.section(copy), s3css=_s3.CSS, generalization=generalization_section(), heldout=heldout_table(hsum), gs=gs,
                            stagespec=html.escape(json.dumps(json.loads(ex_spec), indent=1)),
                            tools="".join(f"<tr><td>{n}</td><td>{d}</td></tr>" for _, n, d in TOOLS))
     (SITE / "index.html").write_text(page)
@@ -591,17 +599,22 @@ table.heat td.na {{ color:var(--muted); font-size:11.5px; background:transparent
 .rowh {{ text-transform:none; letter-spacing:0; font-family:var(--f-body); font-size:13px; color:var(--fg); white-space:normal; }}
 pre.code {{ background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:12px; overflow-x:auto; font-family:var(--f-mono); font-size:12px; line-height:1.45; max-height:420px; }}
 .clip img {{ width:100%; display:block; }}
+{s3css}
 </style>
 <div class=wrap>
 <header style="display:grid;gap:12px">
   <div class=eyebrow>Borrowed dexterity · sequential object-as-effector manipulation · simulation · updated {generated}</div>
   <h1>Borrowed Dexterity</h1>
   <p>Can a robot with a plain parallel-jaw gripper reason from the effect a target object B needs, stage by stage, to which everyday object to pick up as a temporary end-effector, which surface of it to use, and how to grasp it so that surface stays useful? This page reports the first deliverables of the plan on the lab robot model (xArm7 + UFACTORY gripper): a three-task physics benchmark, a geometry-only planner that proposes tool × surface × grasp × contact candidates, sweeps where every candidate is executed in physics, and a comparison of selection methods.</p>
-  <p class=note>Contents: takeaways · setup · the three tasks (scene, videos of successes and failures, sweep table) · selection methods compared · unseen tools · the stage-requirement format · first step toward video-reconstructed scenes · status.</p>
+  <p class=note>Contents: takeaways · sprint 3 (new tasks, precision, RL, local language model) · setup · the three tasks (scene, videos of successes and failures, sweep table) · selection methods compared · unseen tools · the stage-requirement format · first step toward video-reconstructed scenes · status.</p>
 </header>
 
 <section><div class=rule><div class=eyebrow>Takeaways</div></div>
 <ol class=take id=take>{takeaways}</ol></section>
+
+<section><div class=rule><div class=eyebrow>Sprint 3 · new</div><h2>Counterintuitive everyday tasks, a precision limit, RL on the bottleneck, and a free local language model</h2></div>
+{s3}
+</section>
 
 <section><div class=rule><div class=eyebrow>Setup</div><h2>Robot, tool pool, and the selection chain</h2></div>
 <p>xArm7 with the UFACTORY xArm Gripper (85 mm stroke), PhysX CPU at 500 Hz. Tools are procedural rigid bodies with a 2 cm graspable handle; the selector never reads their names. Between stages a tool changer places the next tool between the open jaws at the chosen grasp (offset along the handle, top or pencil grasp, flipped or not); the grasp settles physically before anything touches B, and B moves only by contact.</p>
@@ -690,9 +703,10 @@ pre.code {{ background:var(--surface); border:1px solid var(--line); border-radi
 <tr><td>Stage 0</td><td>Branch, robot agent, tools, executor, tool changer, telemetry, videos <span class=pill>done</span></td></tr>
 <tr><td>Stage 1</td><td>Three tasks with physics-validated executions and full sweeps <span class=pill>done (v1)</span></td></tr>
 <tr><td>Stage 2</td><td>Geometry-derived patches, groove detection, exposure tests <span class=pill>done</span>; YCB / scanned meshes <span class=pill>not started</span></td></tr>
-<tr><td>Stage 3</td><td>StageSpec schema, validator, oracle specs <span class=pill>done</span>; language-model decomposition <span class=pill>needs API key</span></td></tr>
+<tr><td>Stage 3</td><td>StageSpec schema, validator, oracle specs <span class=pill>done</span>; language-model decomposition <span class=pill>local 7B model tested, large drop</span></td></tr>
 <tr><td>Stage 4–5</td><td>Baselines and learned scorer, offline on executed options <span class=pill>first pass</span></td></tr>
-<tr><td>Stage 6</td><td>Video / splat / RL <span class=pill>design + toolchain check</span></td></tr>
+<tr><td>Stage 6</td><td>RL on the groove-turn bottleneck <span class=pill>done, held-out gains</span>; video / splat <span class=pill>design + toolchain check</span></td></tr>
+<tr><td>Benchmark v2</td><td>CoinTwistLock, ShelfTabletStand <span class=pill>sweeps done / running</span>; insertion-precision margin <span class=pill>added</span></td></tr>
 </tbody></table></div>
 </section>
 </div>

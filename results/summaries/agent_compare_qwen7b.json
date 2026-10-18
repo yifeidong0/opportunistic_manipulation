@@ -1,0 +1,785 @@
+{
+ "summary": {
+  "slot_extract_align": {
+   "parsed": 1.0,
+   "valid": 0.0,
+   "same_count": 0.8,
+   "goal_type_match": 0.5555555555555556,
+   "engagement_match": 0.3333333333333333,
+   "normal_err": 90.0,
+   "n": 5
+  },
+  "recessed_dial_slide": {
+   "parsed": 1.0,
+   "valid": 0.2,
+   "same_count": 0.2,
+   "goal_type_match": 0.16666666666666666,
+   "engagement_match": 0.0,
+   "normal_err": 90.0,
+   "n": 5
+  },
+  "edge_lift_seat": {
+   "parsed": 1.0,
+   "valid": 0.0,
+   "same_count": 0.0,
+   "goal_type_match": 0.0,
+   "engagement_match": 0.0,
+   "normal_err": 90.0,
+   "n": 5
+  },
+  "couch_phone": {
+   "parsed": 1.0,
+   "valid": 1.0,
+   "same_count": 1.0,
+   "goal_type_match": 1.0,
+   "engagement_match": 0.2,
+   "normal_err": 90.0,
+   "n": 5
+  },
+  "shelf_tablet": {
+   "parsed": 1.0,
+   "valid": 0.0,
+   "same_count": 0.0,
+   "goal_type_match": 0.2,
+   "engagement_match": 1.0,
+   "normal_err": 72.0,
+   "n": 5
+  },
+  "coin_lock": {
+   "parsed": 1.0,
+   "valid": 1.0,
+   "same_count": 1.0,
+   "goal_type_match": 0.5,
+   "engagement_match": 0.1,
+   "normal_err": 99.0,
+   "n": 5
+  }
+ },
+ "rows": [
+  {
+   "task": "slot_extract_align",
+   "seed": 0,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": false,
+   "diagnostics": [
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]"
+   ],
+   "compare": {
+    "n_agent": 1,
+    "n_oracle": 2,
+    "same_count": false,
+    "stages": [
+     {
+      "goal_type_match": true,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "slot_extract_align",
+   "seed": 1,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": false,
+   "diagnostics": [
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]",
+    "contact_B.engagement 'none' not in ['capture_feature_for_tensile_contact', 'face_push', 'lift_from_below', 'two_sided_groove']",
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]"
+   ],
+   "compare": {
+    "n_agent": 2,
+    "n_oracle": 2,
+    "same_count": true,
+    "stages": [
+     {
+      "goal_type_match": true,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     },
+     {
+      "goal_type_match": false,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "slot_extract_align",
+   "seed": 2,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": false,
+   "diagnostics": [
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]",
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]"
+   ],
+   "compare": {
+    "n_agent": 2,
+    "n_oracle": 2,
+    "same_count": true,
+    "stages": [
+     {
+      "goal_type_match": true,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     },
+     {
+      "goal_type_match": false,
+      "engagement_match": true,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "slot_extract_align",
+   "seed": 3,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": false,
+   "diagnostics": [
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]",
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]"
+   ],
+   "compare": {
+    "n_agent": 2,
+    "n_oracle": 2,
+    "same_count": true,
+    "stages": [
+     {
+      "goal_type_match": true,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     },
+     {
+      "goal_type_match": false,
+      "engagement_match": true,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "slot_extract_align",
+   "seed": 4,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": false,
+   "diagnostics": [
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]",
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]"
+   ],
+   "compare": {
+    "n_agent": 2,
+    "n_oracle": 2,
+    "same_count": true,
+    "stages": [
+     {
+      "goal_type_match": true,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     },
+     {
+      "goal_type_match": false,
+      "engagement_match": true,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "recessed_dial_slide",
+   "seed": 0,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": false,
+   "diagnostics": [
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]"
+   ],
+   "compare": {
+    "n_agent": 1,
+    "n_oracle": 2,
+    "same_count": false,
+    "stages": [
+     {
+      "goal_type_match": false,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "recessed_dial_slide",
+   "seed": 1,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": false,
+   "diagnostics": [
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]"
+   ],
+   "compare": {
+    "n_agent": 1,
+    "n_oracle": 2,
+    "same_count": false,
+    "stages": [
+     {
+      "goal_type_match": false,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "recessed_dial_slide",
+   "seed": 2,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": false,
+   "diagnostics": [
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]",
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]"
+   ],
+   "compare": {
+    "n_agent": 2,
+    "n_oracle": 2,
+    "same_count": true,
+    "stages": [
+     {
+      "goal_type_match": false,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     },
+     {
+      "goal_type_match": true,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "recessed_dial_slide",
+   "seed": 3,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": true,
+   "diagnostics": [],
+   "compare": {
+    "n_agent": 1,
+    "n_oracle": 2,
+    "same_count": false,
+    "stages": [
+     {
+      "goal_type_match": false,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "recessed_dial_slide",
+   "seed": 4,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": false,
+   "diagnostics": [
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]"
+   ],
+   "compare": {
+    "n_agent": 1,
+    "n_oracle": 2,
+    "same_count": false,
+    "stages": [
+     {
+      "goal_type_match": false,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "edge_lift_seat",
+   "seed": 0,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": false,
+   "diagnostics": [
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]"
+   ],
+   "compare": {
+    "n_agent": 1,
+    "n_oracle": 2,
+    "same_count": false,
+    "stages": [
+     {
+      "goal_type_match": false,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "edge_lift_seat",
+   "seed": 1,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": false,
+   "diagnostics": [
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]"
+   ],
+   "compare": {
+    "n_agent": 1,
+    "n_oracle": 2,
+    "same_count": false,
+    "stages": [
+     {
+      "goal_type_match": false,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "edge_lift_seat",
+   "seed": 2,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": false,
+   "diagnostics": [
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]"
+   ],
+   "compare": {
+    "n_agent": 1,
+    "n_oracle": 2,
+    "same_count": false,
+    "stages": [
+     {
+      "goal_type_match": false,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "edge_lift_seat",
+   "seed": 3,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": false,
+   "diagnostics": [
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]"
+   ],
+   "compare": {
+    "n_agent": 1,
+    "n_oracle": 2,
+    "same_count": false,
+    "stages": [
+     {
+      "goal_type_match": false,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "edge_lift_seat",
+   "seed": 4,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": false,
+   "diagnostics": [
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]"
+   ],
+   "compare": {
+    "n_agent": 1,
+    "n_oracle": 2,
+    "same_count": false,
+    "stages": [
+     {
+      "goal_type_match": false,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "couch_phone",
+   "seed": 0,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": true,
+   "diagnostics": [],
+   "compare": {
+    "n_agent": 1,
+    "n_oracle": 1,
+    "same_count": true,
+    "stages": [
+     {
+      "goal_type_match": true,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "couch_phone",
+   "seed": 1,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": true,
+   "diagnostics": [],
+   "compare": {
+    "n_agent": 1,
+    "n_oracle": 1,
+    "same_count": true,
+    "stages": [
+     {
+      "goal_type_match": true,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "couch_phone",
+   "seed": 2,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": true,
+   "diagnostics": [],
+   "compare": {
+    "n_agent": 1,
+    "n_oracle": 1,
+    "same_count": true,
+    "stages": [
+     {
+      "goal_type_match": true,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "couch_phone",
+   "seed": 3,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": true,
+   "diagnostics": [],
+   "compare": {
+    "n_agent": 1,
+    "n_oracle": 1,
+    "same_count": true,
+    "stages": [
+     {
+      "goal_type_match": true,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "couch_phone",
+   "seed": 4,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": true,
+   "diagnostics": [],
+   "compare": {
+    "n_agent": 1,
+    "n_oracle": 1,
+    "same_count": true,
+    "stages": [
+     {
+      "goal_type_match": true,
+      "engagement_match": true,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "shelf_tablet",
+   "seed": 0,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": false,
+   "diagnostics": [
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]"
+   ],
+   "compare": {
+    "n_agent": 1,
+    "n_oracle": 2,
+    "same_count": false,
+    "stages": [
+     {
+      "goal_type_match": false,
+      "engagement_match": true,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "shelf_tablet",
+   "seed": 1,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": false,
+   "diagnostics": [
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]"
+   ],
+   "compare": {
+    "n_agent": 1,
+    "n_oracle": 2,
+    "same_count": false,
+    "stages": [
+     {
+      "goal_type_match": false,
+      "engagement_match": true,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "shelf_tablet",
+   "seed": 2,
+   "parsed": true,
+   "error": null,
+   "repaired": true,
+   "valid": false,
+   "diagnostics": [
+    "relative_displacement needs min_distance_m > 0",
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]"
+   ],
+   "compare": {
+    "n_agent": 1,
+    "n_oracle": 2,
+    "same_count": false,
+    "stages": [
+     {
+      "goal_type_match": true,
+      "engagement_match": true,
+      "normal_angle_err_deg": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "shelf_tablet",
+   "seed": 3,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": false,
+   "diagnostics": [
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]"
+   ],
+   "compare": {
+    "n_agent": 1,
+    "n_oracle": 2,
+    "same_count": false,
+    "stages": [
+     {
+      "goal_type_match": false,
+      "engagement_match": true,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "shelf_tablet",
+   "seed": 4,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": false,
+   "diagnostics": [
+    "contact_B.normal_B.cone_half_angle_deg must be in (0, 90]"
+   ],
+   "compare": {
+    "n_agent": 1,
+    "n_oracle": 2,
+    "same_count": false,
+    "stages": [
+     {
+      "goal_type_match": false,
+      "engagement_match": true,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "coin_lock",
+   "seed": 0,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": true,
+   "diagnostics": [],
+   "compare": {
+    "n_agent": 2,
+    "n_oracle": 2,
+    "same_count": true,
+    "stages": [
+     {
+      "goal_type_match": false,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     },
+     {
+      "goal_type_match": true,
+      "engagement_match": true,
+      "normal_angle_err_deg": 180.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "coin_lock",
+   "seed": 1,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": true,
+   "diagnostics": [],
+   "compare": {
+    "n_agent": 2,
+    "n_oracle": 2,
+    "same_count": true,
+    "stages": [
+     {
+      "goal_type_match": false,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     },
+     {
+      "goal_type_match": true,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "coin_lock",
+   "seed": 2,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": true,
+   "diagnostics": [],
+   "compare": {
+    "n_agent": 2,
+    "n_oracle": 2,
+    "same_count": true,
+    "stages": [
+     {
+      "goal_type_match": false,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     },
+     {
+      "goal_type_match": true,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "coin_lock",
+   "seed": 3,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": true,
+   "diagnostics": [],
+   "compare": {
+    "n_agent": 2,
+    "n_oracle": 2,
+    "same_count": true,
+    "stages": [
+     {
+      "goal_type_match": false,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     },
+     {
+      "goal_type_match": true,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  },
+  {
+   "task": "coin_lock",
+   "seed": 4,
+   "parsed": true,
+   "error": null,
+   "repaired": false,
+   "valid": true,
+   "diagnostics": [],
+   "compare": {
+    "n_agent": 2,
+    "n_oracle": 2,
+    "same_count": true,
+    "stages": [
+     {
+      "goal_type_match": false,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     },
+     {
+      "goal_type_match": true,
+      "engagement_match": false,
+      "normal_angle_err_deg": 90.0
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+{
+ "task": "coin_lock",
+ "n": 32,
+ "seeds": [
+  200,
+  201,
+  202,
+  203,
+  204,
+  205,
+  206,
+  207,
+  208,
+  209,
+  210,
+  211,
+  212,
+  213,
+  214,
+  215,
+  216,
+  217,
+  218,
+  219,
+  220,
+  221,
+  222,
+  223,
+  224,
+  225,
+  226,
+  227,
+  228,
+  229,
+  230,
+  231
+ ],
+ "arms": {
+  "default": {
+   "skill": {},
+   "success": 0.0,
+   "vs_default": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "learned_minus_this": [
+    0.5,
+    0.34296875000000027,
+    0.6875
+   ],
+   "yaw_err_median": 6.636102353082809,
+   "by_tool": {
+    "butter_knife": 0.0,
+    "coin": 0.0,
+    "house_key": 0.0
+   }
+  },
+  "learned": {
+   "skill": {
+    "overrot_deg": 7.103743162848309,
+    "depth": 0.9284343228067429,
+    "offset": 0.19409446901720195,
+    "follow": 0.9190269191885992,
+    "speed": 0.0428622495966624
+   },
+   "success": 0.5,
+   "vs_default": [
+    0.5,
+    0.3125,
+    0.6875
+   ],
+   "learned_minus_this": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw_err_median": 3.067869204542657,
+   "by_tool": {
+    "butter_knife": 0.0,
+    "coin": 0.7142857142857143,
+    "house_key": 0.2
+   }
+  },
+  "learned_but_overrot_deg_default": {
+   "skill": {
+    "overrot_deg": 7.0,
+    "depth": 0.9284343228067429,
+    "offset": 0.19409446901720195,
+    "follow": 0.9190269191885992,
+    "speed": 0.0428622495966624
+   },
+   "success": 0.40625,
+   "vs_default": [
+    0.40625,
+    0.25,
+    0.5625
+   ],
+   "learned_minus_this": [
+    0.09375,
+    -0.03125,
+    0.21875
+   ],
+   "yaw_err_median": 3.58725910188407,
+   "by_tool": {
+    "butter_knife": 0.0,
+    "coin": 0.5714285714285714,
+    "house_key": 0.2
+   }
+  },
+  "learned_but_depth_default": {
+   "skill": {
+    "overrot_deg": 7.103743162848309,
+    "depth": 1.0,
+    "offset": 0.19409446901720195,
+    "follow": 0.9190269191885992,
+    "speed": 0.0428622495966624
+   },
+   "success": 0.4375,
+   "vs_default": [
+    0.4375,
+    0.28125,
+    0.625
+   ],
+   "learned_minus_this": [
+    0.0625,
+    -0.09375,
+    0.21875
+   ],
+   "yaw_err_median": 3.4816980500829504,
+   "by_tool": {
+    "butter_knife": 0.0,
+    "coin": 0.6666666666666666,
+    "house_key": 0.0
+   }
+  },
+  "learned_but_offset_default": {
+   "skill": {
+    "overrot_deg": 7.103743162848309,
+    "depth": 0.9284343228067429,
+    "offset": 0.0,
+    "follow": 0.9190269191885992,
+    "speed": 0.0428622495966624
+   },
+   "success": 0.40625,
+   "vs_default": [
+    0.40625,
+    0.25,
+    0.59375
+   ],
+   "learned_minus_this": [
+    0.09375,
+    0.0,
+    0.21875
+   ],
+   "yaw_err_median": 3.3715228364561503,
+   "by_tool": {
+    "butter_knife": 0.0,
+    "coin": 0.5714285714285714,
+    "house_key": 0.2
+   }
+  },
+  "learned_but_follow_default": {
+   "skill": {
+    "overrot_deg": 7.103743162848309,
+    "depth": 0.9284343228067429,
+    "offset": 0.19409446901720195,
+    "follow": 1.0,
+    "speed": 0.0428622495966624
+   },
+   "success": 0.125,
+   "vs_default": [
+    0.125,
+    0.03125,
+    0.25
+   ],
+   "learned_minus_this": [
+    0.375,
+    0.15625,
+    0.59375
+   ],
+   "yaw_err_median": 7.266928515589143,
+   "by_tool": {
+    "butter_knife": 0.0,
+    "coin": 0.0,
+    "house_key": 0.8
+   }
+  },
+  "learned_but_speed_default": {
+   "skill": {
+    "overrot_deg": 7.103743162848309,
+    "depth": 0.9284343228067429,
+    "offset": 0.19409446901720195,
+    "follow": 0.9190269191885992,
+    "speed": 0.03
+   },
+   "success": 0.5,
+   "vs_default": [
+    0.5,
+    0.3125,
+    0.65625
+   ],
+   "learned_minus_this": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw_err_median": 3.067869204542657,
+   "by_tool": {
+    "butter_knife": 0.0,
+    "coin": 0.7142857142857143,
+    "house_key": 0.2
+   }
+  }
+ }
+}

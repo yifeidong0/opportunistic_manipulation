@@ -1,0 +1,22 @@
+{
+ "task": "recessed_dial_slide",
+ "n_test": 16,
+ "default_success": 0.375,
+ "learned_success": 0.75,
+ "diff": 0.375,
+ "ci95": [
+  0.0,
+  0.6875
+ ],
+ "default_yaw_err_median": 3.8483332114088946,
+ "learned_yaw_err_median": 1.9700490688831378,
+ "learned_skill": {
+  "overrot_deg": 10.16577161413766,
+  "depth": 0.8652209559509034,
+  "offset": -0.6067443125933403,
+  "follow": 0.9932812691494725,
+  "speed": 0.017732007939678177
+ },
+ "episodes_train": 320,
+ "wall_min": 27.2
+}

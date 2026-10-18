@@ -200,3 +200,17 @@ measured yaw only, one execution per episode, tool/grasp fixed to the physics-ra
 0–11, test seeds 200+ (paired, same options). Rationale: the critique's rule "RL only for clear bottlenecks" —
 groove turning is the weakest stage of both slotted tasks. Training curves are noisy because scenes whose option
 cannot work (knife, D-23) give zero reward regardless of θ. An ablation resets one learned parameter at a time.
+Results (RESULTS 8.4): CoinTwistLock 0.00 → 0.50 (+0.50 [0.31, 0.69], 32 held-out scenes), RecessedDial 0.47 → 0.69
+(+0.22 [0.00, 0.41]). Ablation: the coin needs follow 0.92 (cocked, wedging coin), the dial needs over-rotation 10°.
+
+## D-26 Free local language model instead of an API key (2026-10-18)
+No Anthropic / OpenAI key is available. The StageSpec agent runs Qwen2.5-7B-Instruct locally (transformers 4.46 +
+bitsandbytes nf4 in the `bdex-gs` env, GPU alone, guarded unit; weights in the HF cache, not in the repo). The prompt,
+scene description and schema are those of `agent/stagespec_agent.py`; the model's text is parsed and validated with
+the same code; one repair round when JSON is invalid or keys are missing; never silently repaired beyond that.
+Pipeline split across envs (dump scenes in `opman` → generate in `bdex-gs` → compare / plan in `opman`) so the
+simulator is never imported next to CUDA torch. A hosted free endpoint would need a user-created key (not committed).
+
+## D-27 CoinTwistLock stage 2: the robot's own pads count as an effector (2026-10-18)
+The bare-gripper option (closed finger pads, μ 2.0, no held object) succeeds 22/22 as press-and-drag on the flush lid,
+better than any held object. It stays in every method's option set (as since D-07); reported as a finding, not tuned.

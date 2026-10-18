@@ -1,0 +1,22 @@
+{
+ "task": "coin_lock",
+ "n_test": 16,
+ "default_success": 0.0,
+ "learned_success": 0.4375,
+ "diff": 0.4375,
+ "ci95": [
+  0.1875,
+  0.6875
+ ],
+ "default_yaw_err_median": 7.398294225787145,
+ "learned_yaw_err_median": 3.405311651046045,
+ "learned_skill": {
+  "overrot_deg": 7.103743162848309,
+  "depth": 0.9284343228067429,
+  "offset": 0.19409446901720195,
+  "follow": 0.9190269191885992,
+  "speed": 0.0428622495966624
+ },
+ "episodes_train": 320,
+ "wall_min": 25.9
+}
