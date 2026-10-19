@@ -189,7 +189,7 @@ def build():
         f"A transparent scripted plan solves the task with the <b>bare gripper</b> by using the open jaws as a two-rail fork against the riser: "
         f"{sc_cpu[0]['success']:.0%} of 100 held-out seeds on CPU PhysX" + (f", {sc_gpu[0]['success']:.0%} on GPU PhysX" if sc_gpu else "") + ".",
         (f"Behavior cloning with DART noise reproduces it ({bc_cpu[0]['success']:.0%} held-out, CPU PhysX); "
-         if bc_cpu else "") + (f"BC → PPO in GPU PhysX reaches {best_bcppo['success']:.0%} held-out success." if best_bcppo else "BC → PPO in GPU PhysX: see the fallback section."),
+         if bc_cpu else "") + (f"BC → PPO in GPU PhysX reaches {min(r['success'] for r in bcppo):.0%}–{max(r['success'] for r in bcppo):.0%} held-out success over {len(bcppo)} seeds (BC alone: 0% on that backend)." if best_bcppo else "BC → PPO in GPU PhysX: see the fallback section."),
         "No scripted plan with the frozen tool grasps succeeded: the spatula blade cannot be aimed at the riser from its crosswise grasp, "
         "the plate pivots in its rim pinch when pressed to the floor, the skillet slips.",
     ]
@@ -351,7 +351,9 @@ For the bare gripper the wrist is rolled 90° and the jaws opened, so the two fi
         ev = bc_gpu0[0]["eval"]
         if ev:
             bitems.append(("BC (DART) · GPU PhysX (BC → PPO at step 0)", ev[0]["success"], "--s4", ""))
-        curve = [("success", "--s4", [(p["step"], p["success"]) for p in ev]), ("crossed edge", "--s1", [(p["step"], p["crossing"]) for p in ev])]
+        toks = ["--s1", "--s3", "--s4"]
+        curve = [(f"seed {k.split('seed')[1]}", toks[i % 3], [(p["step"], p["success"]) for p in c["eval"]])
+                 for i, (k, c) in enumerate(sorted((k, c) for k, c in D["curves"].items() if k.startswith("bare_gripper/bc_ppo")))]
     for r in bcppo:
         bitems.append((f"BC → PPO · GPU PhysX · seed {r['seed']}", r["success"], "--mark", ""))
     for r in ppo["bare_gripper"]:
@@ -370,7 +372,7 @@ For the bare gripper the wrist is rolled 90° and the jaws opened, so the two fi
 unchanged reward and success test, on GPU PhysX. Held-out seeds are never in the demos.</p>
 <div class="two">
   <figure class="plot"><figcaption>Stable landing on 100 held-out seeds</figcaption>{svg_bars(bitems, 1.0, "success")}</figure>
-  <figure class="plot"><figcaption>BC → PPO held-out evaluation during fine-tuning</figcaption>{svg_lines(curve, "environment steps", "rate", ymin=0, ymax=1, yfmt=lambda v: f"{v:.0%}") if curve else '<p class="pending">Running.</p>'}</figure>
+  <figure class="plot"><figcaption>BC → PPO: held-out stable-landing rate during fine-tuning, per seed</figcaption>{svg_lines(curve, "environment steps", "rate", ymin=0, ymax=1, yfmt=lambda v: f"{v:.0%}") if curve else '<p class="pending">Running.</p>'}</figure>
 </div>
 <div class="clips">
 {video(V / "bc_bare_cpu_seed100003.mp4", "bc_bare_cpu.mp4", "BC (DART) · CPU PhysX · held-out seed 100003 · success")}

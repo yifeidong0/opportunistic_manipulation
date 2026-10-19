@@ -32,8 +32,8 @@ conditions with identical scene, success predicate, horizon, observation/action 
 4. **Fallback B (bare gripper).** BC on clean demonstrations alone: 0/100 (compounding error at the end of the descent,
    where the plan's phase switch is not observable). BC with DART data (executed actions perturbed, clean expert labels):
    **100/100 held-out seeds on CPU PhysX**, 0/100 on GPU PhysX at the start of fine-tuning (lifts to ~0.15 m, then
-   loses the ball). BC → PPO on GPU PhysX: **0 % → 30 % (1M) → 100 % held-out stable landings at 2M** (100/100, Wilson 95 % CI 96–100 %; seed 1), episodes 7.6 s on average vs 12.3 s for the demonstrations; the policy dipped to no-lift at 0.25M before relearning. PPO from scratch on the same backend and budget: 0 %. Seeds 2–3 queued.
-5. Ablation w_contact = 0 (tool conditions): spatula: 0 % with no lift, identical to w_contact = 5 (shaping never fires without ball contact); plate and skillet: queued.
+   loses the ball). BC → PPO on GPU PhysX, 3 seeds: **100 %, 100 %, 99 % held-out stable landings at 2M** (seed 1: 0 → 30 % at 1M → 100 %; seed 2: 95 % already at 0.25M; seed 3: collapsed to no-lift at 0.25–1M, then 99 %). Episodes take 7.6 s on average vs 12.3 s for the demonstrations. PPO from scratch on the same backend and budget: 0 %. The fine-tuning closes the CPU→GPU backend gap that BC alone (0 % on GPU) and the scripted plan (5 % on GPU) could not.
+5. Ablation w_contact = 0 (tool conditions): 0 % with no lift for spatula, plate and skillet, identical to w_contact = 5. The affordance term only pays for supported lift, which never happened without ball contact, so the ablation cannot separate shaping from learned contact behavior here.
 
 Interpretation (task file sec. 6): the agent chose tools, grasps and shaping, so a tool outperforming the bare gripper would
 only have supported the value of a new contact geometry. In this setup the opposite happened: the bare jaws, used as a
@@ -45,11 +45,16 @@ the one available pinning surface (spatula).
 | condition | method | seed | physics | success (95% CI) | crossing | max ball-bottom height (rel. step top) | mean ep len | outcomes | grasp | compute |
 |---|---|---|---|---|---|---|---|---|---|---|
 | skillet | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | r2_handle_y-0.180_tilt-14_d0.03 (INFEASIBLE) | 58 min, 592 sps, 5.2 GB |
+| skillet | ppo_wcontact0 | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | r2_handle_y-0.180_tilt-14_d0.03 (INFEASIBLE) | 41 min, 838 sps, 5.2 GB |
 | spatula | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | neck_x-0.060_tilt+0_d0.02 (feasible) | 55 min, 634 sps, 5.2 GB |
-| spatula | ppo_wcontact0 | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | neck_x-0.060_tilt+0_d0.02 (feasible) |  |
+| spatula | ppo_wcontact0 | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | neck_x-0.060_tilt+0_d0.02 (feasible) | 34 min, 1020 sps, 5.3 GB |
 | plate | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | rim_radial_r0.112_d0.02 (feasible) | 40 min, 858 sps, 5.3 GB |
+| plate | ppo_wcontact0 | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | rim_radial_r0.112_d0.02 (feasible) | 34 min, 1002 sps, 5.3 GB |
 | bare_gripper | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | none (bare jaws) | 15 min, 2348 sps, 4.8 GB |
+| bare_gripper | ppo | 2 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | none (bare jaws) |  |
 | bare_gripper | bc_ppo | 1 | gpu | 1.00 [0.96, 1.00] | 1.00 | 0.240 m (+0.000) | 152 | success 100 | none (bare jaws) | 29 min, 1161 sps, 5.0 GB |
+| bare_gripper | bc_ppo | 2 | gpu | 1.00 [0.96, 1.00] | 1.00 | 0.240 m (+0.000) | 154 | success 100 | none (bare jaws) | 23 min, 1498 sps, 5.0 GB |
+| bare_gripper | bc_ppo | 3 | gpu | 0.99 [0.95, 1.00] | 1.00 | 0.240 m (+0.000) | 151 | ball_out_of_workspace 1, success 99 | none (bare jaws) | 22 min, 1554 sps, 5.0 GB |
 | bare_gripper | bc_nodart | 0 | cpu | 0.00 [0.00, 0.04] | 0.01 | 0.240 m (-0.000) | 289 | ball_out_of_workspace 16, no_lift 83, riser_jam 1 | none (bare jaws) |  |
 | bare_gripper | bc | 0 | cpu | 1.00 [0.96, 1.00] | 1.00 | 0.240 m (+0.000) | 246 | success 100 | none (bare jaws) |  |
 | bare_gripper | scripted | 0 | cpu | 1.00 [0.96, 1.00] | 1.00 | 0.240 m (+0.000) | 245 | success 100 | none (bare jaws) |  |
@@ -101,7 +106,7 @@ skillet scene: 64 → 241, 128 → 446, 256 → 798, 512 → 1229 env-steps/s; t
   pre-registered same-tool variant.
 - Generate fallback demonstrations on the GPU backend directly (or use the 5 % successful GPU rollouts plus DART) to
   remove the backend gap, then BC → PPO; RLPD (SAC + prior data) as the separate comparison of task file sec. 7C.
-- Seeds 2–3 for every PPO condition and the ablation (queued).
+- Seeds 2–3 for every PPO-from-scratch condition (queued after BC → PPO seeds; see summary.md for what finished).
 
 ## Page
 https://claude.ai/artifact/LicrP3vcU5TNSv7eekXTV6 (built by `experiments/basketball_step/build_page.py`; private until shared)

@@ -3,11 +3,16 @@
 | condition | method | seed | physics | success (95% CI) | crossing | max ball-bottom height (rel. step top) | mean ep len | outcomes | grasp | compute |
 |---|---|---|---|---|---|---|---|---|---|---|
 | skillet | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | r2_handle_y-0.180_tilt-14_d0.03 (INFEASIBLE) | 58 min, 592 sps, 5.2 GB |
+| skillet | ppo_wcontact0 | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | r2_handle_y-0.180_tilt-14_d0.03 (INFEASIBLE) | 41 min, 838 sps, 5.2 GB |
 | spatula | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | neck_x-0.060_tilt+0_d0.02 (feasible) | 55 min, 634 sps, 5.2 GB |
-| spatula | ppo_wcontact0 | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | neck_x-0.060_tilt+0_d0.02 (feasible) |  |
+| spatula | ppo_wcontact0 | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | neck_x-0.060_tilt+0_d0.02 (feasible) | 34 min, 1020 sps, 5.3 GB |
 | plate | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | rim_radial_r0.112_d0.02 (feasible) | 40 min, 858 sps, 5.3 GB |
+| plate | ppo_wcontact0 | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | rim_radial_r0.112_d0.02 (feasible) | 34 min, 1002 sps, 5.3 GB |
 | bare_gripper | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | none (bare jaws) | 15 min, 2348 sps, 4.8 GB |
+| bare_gripper | ppo | 2 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | none (bare jaws) |  |
 | bare_gripper | bc_ppo | 1 | gpu | 1.00 [0.96, 1.00] | 1.00 | 0.240 m (+0.000) | 152 | success 100 | none (bare jaws) | 29 min, 1161 sps, 5.0 GB |
+| bare_gripper | bc_ppo | 2 | gpu | 1.00 [0.96, 1.00] | 1.00 | 0.240 m (+0.000) | 154 | success 100 | none (bare jaws) | 23 min, 1498 sps, 5.0 GB |
+| bare_gripper | bc_ppo | 3 | gpu | 0.99 [0.95, 1.00] | 1.00 | 0.240 m (+0.000) | 151 | ball_out_of_workspace 1, success 99 | none (bare jaws) | 22 min, 1554 sps, 5.0 GB |
 | bare_gripper | bc_nodart | 0 | cpu | 0.00 [0.00, 0.04] | 0.01 | 0.240 m (-0.000) | 289 | ball_out_of_workspace 16, no_lift 83, riser_jam 1 | none (bare jaws) |  |
 | bare_gripper | bc | 0 | cpu | 1.00 [0.96, 1.00] | 1.00 | 0.240 m (+0.000) | 246 | success 100 | none (bare jaws) |  |
 | bare_gripper | scripted | 0 | cpu | 1.00 [0.96, 1.00] | 1.00 | 0.240 m (+0.000) | 245 | success 100 | none (bare jaws) |  |
