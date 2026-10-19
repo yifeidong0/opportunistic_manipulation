@@ -68,7 +68,7 @@ def row_from_summary(cond, method, seed, backend, per_env, extra=None):
     for r in per_env:
         oc[r["outcome"]] = oc.get(r["outcome"], 0) + 1
     row = dict(condition=cond, method=method, seed=seed, backend=backend, n=n, success=k / n if n else 0.0, ci_lo=lo, ci_hi=hi,
-               crossing=sum(r["crossed"] for r in per_env) / n if n else 0.0,
+               crossing=(None if any(r["crossed"] is None for r in per_env) else sum(r["crossed"] for r in per_env) / n) if n else 0.0,
                peak_h_max=max(r["peak_h"] for r in per_env), peak_h_mean=sum(r["peak_h"] for r in per_env) / n,
                peak_rel_step_top=max(r["peak_h"] for r in per_env) - H, ep_len_mean=sum(r["ep_len"] for r in per_env) / n,
                outcomes=oc)
@@ -106,7 +106,7 @@ def main():
             rows.append(row_from_summary(cond, "scripted", 0, "cpu", per, dict(source=f"demos/{cond}/heldout")))
         for f in sorted((R / "scripted_gpu" / cond).glob("gpu_*.json")):
             ev = json.loads(f.read_text())
-            per = [dict(outcome="success" if p["success"] else "fail", crossed=False, peak_h=p["peak_h"], ep_len=300) for p in ev["per_seed"]]
+            per = [dict(outcome="success" if p["success"] else "fail", crossed=None, peak_h=p["peak_h"], ep_len=300) for p in ev["per_seed"]]
             rows.append(row_from_summary(cond, "scripted", 0, "gpu", per, dict(source=str(f.relative_to(R)))))
     for r in rows:
         sel = pre.get("selected", {}).get(r["condition"], {})
@@ -124,7 +124,7 @@ def main():
     for r in rows:
         comp = f"{r['wall_min']:.0f} min, {r['sps']:.0f} sps, {r['gpu_gb']:.1f} GB" if r.get("wall_min") else ""
         lines.append(f"| {r['condition']} | {r['method']} | {r['seed']} | {r['backend']} | {r['success']:.2f} [{r['ci_lo']:.2f}, {r['ci_hi']:.2f}] | "
-                     f"{r['crossing']:.2f} | {r['peak_h_max']:.3f} m ({r['peak_rel_step_top']:+.3f}) | {r['ep_len_mean']:.0f} | "
+                     f"{'n/a' if r['crossing'] is None else format(r['crossing'], '.2f')} | {r['peak_h_max']:.3f} m ({r['peak_rel_step_top']:+.3f}) | {r['ep_len_mean']:.0f} | "
                      f"{', '.join(f'{k} {v}' for k, v in sorted(r['outcomes'].items()))} | {r['grasp']} | {comp} |")
     (R / "summary.md").write_text("\n".join(lines) + "\n")
     data = dict(rows=rows, curves=curves, grasp=pre.get("candidates", {}), selected=pre.get("selected", {}),

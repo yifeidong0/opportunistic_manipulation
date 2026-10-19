@@ -1,0 +1,8 @@
+{
+ "seed": 100003,
+ "backend": "gpu",
+ "ckpt": "results/bare_gripper_bc_dart/bc.pt",
+ "outcome": "timeout (no stable landing)",
+ "peak_h": 0.15172183513641357,
+ "steps": 300
+}

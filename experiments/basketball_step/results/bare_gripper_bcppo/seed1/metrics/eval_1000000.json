@@ -1,0 +1,934 @@
+{
+ "summary": {
+  "success_rate": 0.3,
+  "crossing_rate": 0.35,
+  "peak_h_mean": 0.1406591832637787,
+  "peak_h_max": 0.24000012874603271,
+  "peak_rel_step_top_max": 1.2874603272372553e-07,
+  "tool_drop_rate": 0.0,
+  "ep_len_mean": 291.1399841308594,
+  "return_mean": 14.619831085205078,
+  "reward_components": {
+   "r_goal": 0.2501952052116394,
+   "r_lift": 0.11980421841144562,
+   "r_contact": 0.5819904804229736,
+   "r_support": 47.37999725341797,
+   "r_success": 0.28999999165534973,
+   "r_collision": 30.809999465942383,
+   "r_drop": 0.0,
+   "r_action": 388.32122802734375
+  },
+  "outcomes": {
+   "lifted_then_fell": 20,
+   "no_lift": 35,
+   "over_platform_not_settled": 5,
+   "riser_jam": 10,
+   "success": 30
+  },
+  "step": 1000000,
+  "wall_s": 1098.7076358795166,
+  "eval_s": 41.61848521232605
+ },
+ "per_env": [
+  {
+   "seed": 100000,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 275,
+   "ret": 52.40748977661133,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100001,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.671809673309326,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100002,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 259,
+   "ret": 51.879920959472656,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100003,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.8307063579559326,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100004,
+   "outcome": "lifted_then_fell",
+   "peak_h": 0.23999997973442078,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": 3.813048839569092,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100005,
+   "outcome": "lifted_then_fell",
+   "peak_h": 0.23998823761940002,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -0.010596781969070435,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100006,
+   "outcome": "lifted_then_fell",
+   "peak_h": 0.2115785777568817,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": 0.4239110052585602,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100007,
+   "outcome": "lifted_then_fell",
+   "peak_h": 0.23999997973442078,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": 4.3131256103515625,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100008,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.6675479412078857,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100009,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 273,
+   "ret": 51.468502044677734,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100010,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -3.2145659923553467,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100011,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 272,
+   "ret": 52.56349563598633,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100012,
+   "outcome": "over_platform_not_settled",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 300,
+   "ret": -0.8059215545654297,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100013,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.668877601623535,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100014,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -3.2518675327301025,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100015,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -3.14760160446167,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100016,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 259,
+   "ret": 53.53068923950195,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100017,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.584254026412964,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100018,
+   "outcome": "riser_jam",
+   "peak_h": 0.08752716332674026,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": 0.1080750897526741,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100019,
+   "outcome": "lifted_then_fell",
+   "peak_h": 0.24000003933906555,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": 4.612214088439941,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100020,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.8830318450927734,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100021,
+   "outcome": "over_platform_not_settled",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 300,
+   "ret": 0.836585283279419,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100022,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 257,
+   "ret": 51.9551887512207,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100023,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.992794990539551,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100024,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 271,
+   "ret": 51.72379684448242,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100025,
+   "outcome": "riser_jam",
+   "peak_h": 0.11844146996736526,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -0.011470470577478409,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100026,
+   "outcome": "riser_jam",
+   "peak_h": 0.05722776800394058,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -0.9413613080978394,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100027,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -3.4215376377105713,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100028,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 258,
+   "ret": 52.14204025268555,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100029,
+   "outcome": "success",
+   "peak_h": 0.24000009894371033,
+   "crossed": true,
+   "ep_len": 287,
+   "ret": 51.00258255004883,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100030,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 290,
+   "ret": 45.637733459472656,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100031,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 253,
+   "ret": 52.94872283935547,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100032,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 283,
+   "ret": 53.05933380126953,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100033,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.6586012840270996,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100034,
+   "outcome": "riser_jam",
+   "peak_h": 0.14719852805137634,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -1.2465579509735107,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100035,
+   "outcome": "lifted_then_fell",
+   "peak_h": 0.23999997973442078,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": 1.585628867149353,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100036,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -3.086599111557007,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100037,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -3.112532377243042,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100038,
+   "outcome": "lifted_then_fell",
+   "peak_h": 0.23999997973442078,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -4.87786865234375,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100039,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.778439521789551,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100040,
+   "outcome": "riser_jam",
+   "peak_h": 0.10168901830911636,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": 0.06618630886077881,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100041,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.8573999404907227,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100042,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.543178081512451,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100043,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.6231870651245117,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100044,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.878828763961792,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100045,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -3.360785961151123,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100046,
+   "outcome": "lifted_then_fell",
+   "peak_h": 0.18183058500289917,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": 0.12965960800647736,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100047,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -3.070688009262085,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100048,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 262,
+   "ret": 52.834754943847656,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100049,
+   "outcome": "over_platform_not_settled",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 300,
+   "ret": 0.636801540851593,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100050,
+   "outcome": "lifted_then_fell",
+   "peak_h": 0.23999997973442078,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": 4.3863444328308105,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100051,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.8379709720611572,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100052,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 265,
+   "ret": 52.601112365722656,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100053,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 284,
+   "ret": 49.75718688964844,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100054,
+   "outcome": "success",
+   "peak_h": 0.24000000953674316,
+   "crossed": true,
+   "ep_len": 284,
+   "ret": 52.454498291015625,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100055,
+   "outcome": "success",
+   "peak_h": 0.24000012874603271,
+   "crossed": true,
+   "ep_len": 255,
+   "ret": 47.23911666870117,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100056,
+   "outcome": "lifted_then_fell",
+   "peak_h": 0.2338225543498993,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -1.0131596326828003,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100057,
+   "outcome": "lifted_then_fell",
+   "peak_h": 0.23999997973442078,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": 3.378920793533325,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100058,
+   "outcome": "riser_jam",
+   "peak_h": 0.14862287044525146,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -0.7330751419067383,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100059,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.897559642791748,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100060,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.771406888961792,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100061,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 253,
+   "ret": 49.16538619995117,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100062,
+   "outcome": "riser_jam",
+   "peak_h": 0.03165944665670395,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.091151714324951,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100063,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 278,
+   "ret": 50.8132209777832,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100064,
+   "outcome": "lifted_then_fell",
+   "peak_h": 0.1901843249797821,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": 0.5787322521209717,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100065,
+   "outcome": "lifted_then_fell",
+   "peak_h": 0.23999997973442078,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": 2.908421516418457,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100066,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 277,
+   "ret": 51.944000244140625,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100067,
+   "outcome": "over_platform_not_settled",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 300,
+   "ret": 2.474580764770508,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100068,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -3.2650704383850098,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100069,
+   "outcome": "lifted_then_fell",
+   "peak_h": 0.23999997973442078,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": 0.16352331638336182,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100070,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 274,
+   "ret": 51.94590759277344,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100071,
+   "outcome": "riser_jam",
+   "peak_h": 0.1493934690952301,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -0.635228157043457,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100072,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 261,
+   "ret": 52.260494232177734,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100073,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.7553889751434326,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100074,
+   "outcome": "lifted_then_fell",
+   "peak_h": 0.23999997973442078,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": 4.449417591094971,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100075,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 289,
+   "ret": 51.19438171386719,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100076,
+   "outcome": "lifted_then_fell",
+   "peak_h": 0.23999997973442078,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.6242077350616455,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100077,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.9689533710479736,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100078,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 257,
+   "ret": 52.685157775878906,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100079,
+   "outcome": "lifted_then_fell",
+   "peak_h": 0.23999997973442078,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": 4.861389636993408,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100080,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -3.180659294128418,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100081,
+   "outcome": "riser_jam",
+   "peak_h": 0.10085391253232956,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -1.0699846744537354,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100082,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 286,
+   "ret": 47.54001235961914,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100083,
+   "outcome": "lifted_then_fell",
+   "peak_h": 0.23999997973442078,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": 3.626324415206909,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100084,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.7104203701019287,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100085,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -3.1920785903930664,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100086,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -3.061666965484619,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100087,
+   "outcome": "success",
+   "peak_h": 0.24000003933906555,
+   "crossed": true,
+   "ep_len": 244,
+   "ret": 52.64261245727539,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100088,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 285,
+   "ret": 52.35845947265625,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100089,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.5886378288269043,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100090,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 300,
+   "ret": 52.99806594848633,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100091,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 274,
+   "ret": 52.983436584472656,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100092,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -3.264676809310913,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100093,
+   "outcome": "lifted_then_fell",
+   "peak_h": 0.23999997973442078,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -7.221023082733154,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100094,
+   "outcome": "lifted_then_fell",
+   "peak_h": 0.23999997973442078,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": 1.5943381786346436,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100095,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.783618927001953,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100096,
+   "outcome": "success",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 249,
+   "ret": 51.50539016723633,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100097,
+   "outcome": "riser_jam",
+   "peak_h": 0.06590115278959274,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.4421770572662354,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100098,
+   "outcome": "no_lift",
+   "peak_h": 0.0,
+   "crossed": false,
+   "ep_len": 300,
+   "ret": -2.6806774139404297,
+   "slip_t_max": 0.0
+  },
+  {
+   "seed": 100099,
+   "outcome": "over_platform_not_settled",
+   "peak_h": 0.23999997973442078,
+   "crossed": true,
+   "ep_len": 300,
+   "ret": -0.21935079991817474,
+   "slip_t_max": 0.0
+  }
+ ]
+}

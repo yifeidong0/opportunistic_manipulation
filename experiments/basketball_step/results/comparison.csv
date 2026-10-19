@@ -1,8 +1,11 @@
 condition,method,seed,backend,n,success,ci_lo,ci_hi,crossing,peak_h_max,peak_rel_step_top,peak_h_mean,ep_len_mean,outcomes,grasp,wall_min,sps,gpu_gb,steps,source
-skillet,ppo,1,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,80.53,"{""tool_dropped"": 100}",r2_handle_y-0.180_tilt-14_d0.03 (INFEASIBLE),,623.4936,5.2068,409600,skillet/seed1/metrics/eval_250000.json
+skillet,ppo,1,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,300.0,"{""no_lift"": 100}",r2_handle_y-0.180_tilt-14_d0.03 (INFEASIBLE),57.7923,592.0615,5.2087,1998848,skillet/seed1/metrics/eval_2000000.json
 spatula,ppo,1,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,300.0,"{""no_lift"": 100}",neck_x-0.060_tilt+0_d0.02 (feasible),54.6196,633.8892,5.2068,1998848,spatula/seed1/metrics/eval_heldout.json
+spatula,ppo_wcontact0,1,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,300.0,"{""no_lift"": 100}",neck_x-0.060_tilt+0_d0.02 (feasible),,526.8304,5.2029,147456,spatula_wcontact0/seed1/metrics/eval_0.json
 plate,ppo,1,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,300.0,"{""no_lift"": 100}",rim_radial_r0.112_d0.02 (feasible),40.1119,857.5085,5.3298,1998848,plate/seed1/metrics/eval_2000000.json
 bare_gripper,ppo,1,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,300.0,"{""no_lift"": 100}",none (bare jaws),14.6748,2348.4336,4.8239,1998848,bare_gripper/seed1/metrics/eval_2000000.json
+bare_gripper,bc_ppo,1,gpu,100,1.0,0.963,1.0,1.0,0.24,0.0,0.24,151.54,"{""success"": 100}",none (bare jaws),28.9925,1161.3687,4.9509,1998848,bare_gripper_bcppo/seed1/metrics/eval_2000000.json
 bare_gripper,bc_nodart,0,cpu,100,0.0,0.0,0.037,0.01,0.24,-0.0,0.0024,289.32,"{""ball_out_of_workspace"": 16, ""no_lift"": 83, ""riser_jam"": 1}",none (bare jaws),,,,,bare_gripper_bc/metrics/eval_heldout_cpu.json
 bare_gripper,bc,0,cpu,100,1.0,0.963,1.0,1.0,0.24,0.0,0.24,245.87,"{""success"": 100}",none (bare jaws),,,,,bare_gripper_bc_dart/metrics/eval_heldout_cpu.json
 bare_gripper,scripted,0,cpu,100,1.0,0.963,1.0,1.0,0.24,0.0,0.24,245.39,"{""success"": 100}",none (bare jaws),,,,,demos/bare_gripper/heldout
+bare_gripper,scripted,0,gpu,100,0.05,0.0215,0.1118,,0.24,-0.0,0.209,300.0,"{""fail"": 95, ""success"": 5}",none (bare jaws),,,,,scripted_gpu/bare_gripper/gpu_100000_100100.json

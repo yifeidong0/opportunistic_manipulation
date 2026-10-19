@@ -1,0 +1,8 @@
+{
+ "seed": 100086,
+ "backend": "gpu",
+ "ckpt": "results/spatula/seed1/checkpoints/final.pt",
+ "outcome": "timeout (no stable landing)",
+ "peak_h": 0.0,
+ "steps": 300
+}

@@ -2,10 +2,13 @@
 
 | condition | method | seed | physics | success (95% CI) | crossing | max ball-bottom height (rel. step top) | mean ep len | outcomes | grasp | compute |
 |---|---|---|---|---|---|---|---|---|---|---|
-| skillet | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 81 | tool_dropped 100 | r2_handle_y-0.180_tilt-14_d0.03 (INFEASIBLE) |  |
+| skillet | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | r2_handle_y-0.180_tilt-14_d0.03 (INFEASIBLE) | 58 min, 592 sps, 5.2 GB |
 | spatula | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | neck_x-0.060_tilt+0_d0.02 (feasible) | 55 min, 634 sps, 5.2 GB |
+| spatula | ppo_wcontact0 | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | neck_x-0.060_tilt+0_d0.02 (feasible) |  |
 | plate | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | rim_radial_r0.112_d0.02 (feasible) | 40 min, 858 sps, 5.3 GB |
 | bare_gripper | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | none (bare jaws) | 15 min, 2348 sps, 4.8 GB |
+| bare_gripper | bc_ppo | 1 | gpu | 1.00 [0.96, 1.00] | 1.00 | 0.240 m (+0.000) | 152 | success 100 | none (bare jaws) | 29 min, 1161 sps, 5.0 GB |
 | bare_gripper | bc_nodart | 0 | cpu | 0.00 [0.00, 0.04] | 0.01 | 0.240 m (-0.000) | 289 | ball_out_of_workspace 16, no_lift 83, riser_jam 1 | none (bare jaws) |  |
 | bare_gripper | bc | 0 | cpu | 1.00 [0.96, 1.00] | 1.00 | 0.240 m (+0.000) | 246 | success 100 | none (bare jaws) |  |
 | bare_gripper | scripted | 0 | cpu | 1.00 [0.96, 1.00] | 1.00 | 0.240 m (+0.000) | 245 | success 100 | none (bare jaws) |  |
+| bare_gripper | scripted | 0 | gpu | 0.05 [0.02, 0.11] | n/a | 0.240 m (-0.000) | 300 | fail 95, success 5 | none (bare jaws) |  |

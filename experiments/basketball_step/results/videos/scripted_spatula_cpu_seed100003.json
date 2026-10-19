@@ -1,0 +1,7 @@
+{
+ "seed": 100003,
+ "backend": "cpu",
+ "outcome": "failure",
+ "peak_h": 0.02750573307275772,
+ "steps": 192
+}

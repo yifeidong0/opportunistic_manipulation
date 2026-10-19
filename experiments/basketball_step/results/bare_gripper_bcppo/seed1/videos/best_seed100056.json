@@ -1,0 +1,8 @@
+{
+ "seed": 100056,
+ "backend": "gpu",
+ "ckpt": "results/bare_gripper_bcppo/seed1/checkpoints/final.pt",
+ "outcome": "SUCCESS (stable landing)",
+ "peak_h": 0.23999997973442078,
+ "steps": 169
+}

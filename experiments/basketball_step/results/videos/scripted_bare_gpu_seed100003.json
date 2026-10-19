@@ -1,0 +1,7 @@
+{
+ "seed": 100003,
+ "backend": "gpu",
+ "outcome": "timeout",
+ "peak_h": 0.22084584832191467,
+ "steps": 300
+}
