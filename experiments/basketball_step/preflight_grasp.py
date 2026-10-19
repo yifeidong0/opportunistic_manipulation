@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import glob
 import json
+from pathlib import Path
 
 import gymnasium as gym
 import numpy as np
@@ -218,8 +219,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tools", nargs="+", default=["skillet", "spatula", "plate"])
     ap.add_argument("--round2", action="store_true", help="append pre-registered round-2 candidates (skillet)")
+    ap.add_argument("--out", default=str(EXP / "grasp_preflight.json"))
     a = ap.parse_args()
-    pre = E.load_preflight()
+    pre = json.loads(Path(a.out).read_text()) if Path(a.out).exists() else E.load_preflight()
     pre.setdefault("candidates", {})
     pre.setdefault("selected", {})
     for cond in a.tools:
@@ -256,7 +258,7 @@ def main():
                                          **({} if best is None else dict(qpos=best["settled_qpos"], tool_pose=best["settled_tool_pose"],
                                                                         T_tcp_tool=best["T_tcp_tool"])))
         print(cond, "SELECTED", pre["selected"][cond]["name"], "feasible", pre["selected"][cond]["feasible"], flush=True)
-        (EXP / "grasp_preflight.json").write_text(json.dumps(pre, indent=1))
+        Path(a.out).write_text(json.dumps(pre, indent=1))
 
 
 if __name__ == "__main__":

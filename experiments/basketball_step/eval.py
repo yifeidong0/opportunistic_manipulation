@@ -28,10 +28,42 @@ from train_ppo import Agent, evaluate
 MAX_STEPS = E.TASK["sim"]["max_episode_steps"]
 
 
+SMALL_GPU = False
+
+
 def make(condition, n, render=False):
     env = gym.make("BasketballStep-v0", num_envs=n, obs_mode="state", control_mode="pd_ee_delta_pose", reward_mode="dense",
-                   sim_backend="physx_cuda", condition=condition, render_mode="rgb_array" if render else None)
+                   sim_backend="physx_cuda", condition=condition, render_mode="rgb_array" if render else None,
+                   small_gpu_mem=SMALL_GPU or n <= 8)
     return ManiSkillVectorEnv(env, n, ignore_terminations=True, record_metrics=True)
+
+
+@torch.no_grad()
+def evaluate_cpu(agent, condition, seeds):
+    """Same metrics as train_ppo.evaluate on the CPU backend (one env, seeds in sequence)."""
+    from train_ppo import classify, H_STEP
+    env = gym.make("BasketballStep-v0", num_envs=1, obs_mode="state", control_mode="pd_ee_delta_pose", reward_mode="dense",
+                   sim_backend="physx_cpu", condition=condition)
+    per_env = []
+    for s in seeds:
+        obs, _ = env.reset(seed=int(s))
+        end, ret = None, 0.0
+        for t in range(MAX_STEPS):
+            a = agent.get_action(torch.as_tensor(obs, device="cuda", dtype=torch.float32), deterministic=True).cpu()
+            obs, r, term, trunc, info = env.step(torch.clamp(a, -1, 1))
+            ret += float(r[0])
+            if bool(info["success"][0]) or bool(info["fail"][0]) or t == MAX_STEPS - 1:
+                end = {k: (v.cpu().numpy() if torch.is_tensor(v) else v) for k, v in info.items()}
+                break
+        per_env.append(dict(seed=int(s), outcome=classify(end, 0), peak_h=float(end["peak_h"][0]), crossed=bool(end["crossed"][0]),
+                            ep_len=t + 1, ret=ret, slip_t_max=float(end["slip_t_max"][0])))
+    env.close()
+    oc = [r["outcome"] for r in per_env]
+    summ = dict(backend="physx_cpu", success_rate=float(np.mean([o == "success" for o in oc])),
+                crossing_rate=float(np.mean([r["crossed"] for r in per_env])), peak_h_mean=float(np.mean([r["peak_h"] for r in per_env])),
+                peak_h_max=float(np.max([r["peak_h"] for r in per_env])), ep_len_mean=float(np.mean([r["ep_len"] for r in per_env])),
+                outcomes={c: oc.count(c) for c in sorted(set(oc))})
+    return summ, per_env
 
 
 def load_agent(env, ckpt):
@@ -84,12 +116,23 @@ def cmd_run(a):
     out = Path(a.out)
     ev = E.TASK["eval"]
     seeds = list(range(ev["seeds_start"], ev["seeds_start"] + ev["num_seeds"]))
-    env = make(a.condition, len(seeds))
-    agent = load_agent(env, a.ckpt)
-    summ, per_env, _ = evaluate(agent, env, seeds, MAX_STEPS)
-    env.close()
+    global SMALL_GPU
+    SMALL_GPU = a.small_gpu_mem
+    if a.backend == "cpu":
+        agent = Agent(112, 7).cuda()
+        agent.load_state_dict(torch.load(a.ckpt, map_location="cuda")); agent.eval()
+        summ, per_env = evaluate_cpu(agent, a.condition, seeds)
+    else:
+        env = make(a.condition, len(seeds))
+        agent = load_agent(env, a.ckpt)
+    if a.backend == "cpu":
+        pass
+    else:
+        summ, per_env, _ = evaluate(agent, env, seeds, MAX_STEPS)
+        summ["backend"] = "physx_cuda"
+        env.close()
     (out / "metrics").mkdir(parents=True, exist_ok=True)
-    (out / "metrics" / "eval_heldout.json").write_text(json.dumps(dict(ckpt=a.ckpt, summary=summ, per_env=per_env), indent=1))
+    (out / "metrics" / f"eval_heldout{'_cpu' if a.backend == 'cpu' else ''}.json").write_text(json.dumps(dict(ckpt=a.ckpt, summary=summ, per_env=per_env), indent=1))
     print(a.condition, summ["success_rate"], summ["outcomes"], flush=True)
     if a.no_video:
         return
@@ -130,6 +173,8 @@ if __name__ == "__main__":
     r.add_argument("--ckpt", default=None)
     r.add_argument("--out", required=True)
     r.add_argument("--no-video", action="store_true")
+    r.add_argument("--backend", default="gpu", choices=["gpu", "cpu"])
+    r.add_argument("--small-gpu-mem", action="store_true", help="small PhysX buffers (side process next to training)")
     s = sp.add_parser("sbs")
     s.add_argument("--ckpts", nargs="+", required=True)
     s.add_argument("--seed", type=int, default=E.TASK["eval"]["seeds_start"])

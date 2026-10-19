@@ -56,7 +56,8 @@ class BasketballStepEnv(BaseEnv):
 
     def __init__(self, *args, condition: str = "bare_gripper", w_contact: float | None = None, gamma: float = 0.99,
                  grasp: dict | None = None, start_qpos=None, ball_away: bool = False, robot_uids="xarm7_bstep",
-                 **kwargs):
+                 small_gpu_mem: bool = False, **kwargs):
+        self.small_gpu_mem = small_gpu_mem       # small PhysX GPU buffers for side processes (<= ~32 envs)
         self.condition = condition
         self.tool_id = CONDITIONS[condition]
         self.ccfg = load_condition(condition)
@@ -88,9 +89,11 @@ class BasketballStepEnv(BaseEnv):
             scene_config=SceneConfig(solver_position_iterations=s["solver_position_iterations"],
                                      solver_velocity_iterations=s["solver_velocity_iterations"],
                                      bounce_threshold=s["bounce_threshold"]),
-            gpu_memory_config=GPUMemoryConfig(max_rigid_contact_count=2 ** 21, max_rigid_patch_count=2 ** 19,
-                                              found_lost_pairs_capacity=2 ** 26, temp_buffer_capacity=2 ** 25,
-                                              heap_capacity=2 ** 27))
+            gpu_memory_config=GPUMemoryConfig(max_rigid_contact_count=2 ** 17, max_rigid_patch_count=2 ** 16,
+                                              found_lost_pairs_capacity=2 ** 21, temp_buffer_capacity=2 ** 22,
+                                              heap_capacity=2 ** 24) if self.small_gpu_mem else
+            GPUMemoryConfig(max_rigid_contact_count=2 ** 21, max_rigid_patch_count=2 ** 19,
+                            found_lost_pairs_capacity=2 ** 26, temp_buffer_capacity=2 ** 25, heap_capacity=2 ** 27))
 
     @property
     def _default_sensor_configs(self):
@@ -98,8 +101,8 @@ class BasketballStepEnv(BaseEnv):
 
     @property
     def _default_human_render_camera_configs(self):
-        pose = sapien_utils.look_at(eye=[-0.05, 1.05, 0.62], target=[-0.02, -0.12, 0.2])
-        return CameraConfig("render_camera", pose=pose, width=512, height=384, fov=1.05, near=0.01, far=10)
+        pose = sapien_utils.look_at(eye=[0.22, 1.05, 0.80], target=[-0.12, -0.18, 0.22])
+        return CameraConfig("render_camera", pose=pose, width=512, height=384, fov=0.95, near=0.01, far=10)
 
     def _load_agent(self, options: dict):
         r = TASK["robot"]
@@ -114,6 +117,13 @@ class BasketballStepEnv(BaseEnv):
         b.add_box_visual(half_size=[gx / 2, gy / 2, 0.05], material=sapien.render.RenderMaterial(base_color=[0.82, 0.82, 0.8, 1]))
         b.initial_pose = sapien.Pose(p=[0, 0, -0.05])
         self.ground = b.build_static(name="ground")
+
+        if self.render_mode is not None:   # visual-only backdrop for videos (no collision shape, no effect on physics)
+            b = self.scene.create_actor_builder()
+            b.add_box_visual(half_size=[1.6, 0.01, 1.0], material=sapien.render.RenderMaterial(base_color=[0.93, 0.94, 0.96, 1]))
+            b.add_box_visual(sapien.Pose(p=[-1.4, 1.0, 0.0]), half_size=[0.01, 1.6, 1.0], material=sapien.render.RenderMaterial(base_color=[0.93, 0.94, 0.96, 1]))
+            b.initial_pose = sapien.Pose(p=[0.0, -1.2, 0.95])
+            b.build_static(name="backdrop")
 
         st = t["step"]
         hs = [st["depth"] / 2, st["width"] / 2, st["height"] / 2]

@@ -157,6 +157,11 @@ def evaluate(agent, eval_envs, seeds, max_steps, record_traj=False):
     for t in range(max_steps):
         a = agent.get_action(obs, deterministic=True)
         obs, rew, term, trunc, info = eval_envs.step(torch.clamp(a, -1, 1))
+        if "final_info" in info:      # auto-reset at the time limit: use the finished episode's info, not the new one's
+            m = info["_final_info"]
+            info = {k: (torch.where(m.view(-1, *([1] * (v.dim() - 1))), info["final_info"][k], v)
+                        if torch.is_tensor(v) and k in info["final_info"] and torch.is_tensor(info["final_info"][k])
+                        and info["final_info"][k].shape == v.shape else v) for k, v in info.items()}
         live = ~done
         ret += rew * live
         for k, v in info.items():

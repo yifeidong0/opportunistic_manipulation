@@ -1,0 +1,7 @@
+{
+ "seed": 100003,
+ "backend": "cpu",
+ "outcome": "SUCCESS (stable landing)",
+ "peak_h": 0.23999997973442078,
+ "steps": 262
+}

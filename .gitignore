@@ -22,3 +22,4 @@ third_party/
 assets/ycb_raw/
 experiments/basketball_step/results/**/checkpoints/
 experiments/basketball_step/results/**/tb/
+experiments/basketball_step/results/**/*.npz
