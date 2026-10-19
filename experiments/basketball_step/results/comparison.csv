@@ -1,12 +1,19 @@
 condition,method,seed,backend,n,success,ci_lo,ci_hi,crossing,peak_h_max,peak_rel_step_top,peak_h_mean,ep_len_mean,outcomes,grasp,wall_min,sps,gpu_gb,steps,source
 skillet,ppo,1,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,300.0,"{""no_lift"": 100}",r2_handle_y-0.180_tilt-14_d0.03 (INFEASIBLE),57.7923,592.0615,5.2087,1998848,skillet/seed1/metrics/eval_2000000.json
+skillet,ppo,2,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,292.74,"{""no_lift"": 91, ""tool_dropped"": 9}",r2_handle_y-0.180_tilt-14_d0.03 (INFEASIBLE),44.0223,783.7578,5.3318,1998848,skillet/seed2/metrics/eval_2000000.json
+skillet,ppo,3,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,282.9,"{""no_lift"": 69, ""tool_dropped"": 31}",r2_handle_y-0.180_tilt-14_d0.03 (INFEASIBLE),45.0836,763.1169,5.3318,1998848,skillet/seed3/metrics/eval_2000000.json
 skillet,ppo_wcontact0,1,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,300.0,"{""no_lift"": 100}",r2_handle_y-0.180_tilt-14_d0.03 (INFEASIBLE),41.1425,837.7565,5.2087,1998848,skillet_wcontact0/seed1/metrics/eval_2000000.json
 spatula,ppo,1,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,300.0,"{""no_lift"": 100}",neck_x-0.060_tilt+0_d0.02 (feasible),54.6196,633.8892,5.2068,1998848,spatula/seed1/metrics/eval_heldout.json
+spatula,ppo,2,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,300.0,"{""no_lift"": 100}",neck_x-0.060_tilt+0_d0.02 (feasible),33.7289,1023.5455,5.3298,1998848,spatula/seed2/metrics/eval_2000000.json
+spatula,ppo,3,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,300.0,"{""no_lift"": 100}",neck_x-0.060_tilt+0_d0.02 (feasible),32.8453,1053.0051,5.3318,1998848,spatula/seed3/metrics/eval_2000000.json
 spatula,ppo_wcontact0,1,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,300.0,"{""no_lift"": 100}",neck_x-0.060_tilt+0_d0.02 (feasible),33.9537,1019.6429,5.3279,1998848,spatula_wcontact0/seed1/metrics/eval_2000000.json
 plate,ppo,1,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,300.0,"{""no_lift"": 100}",rim_radial_r0.112_d0.02 (feasible),40.1119,857.5085,5.3298,1998848,plate/seed1/metrics/eval_2000000.json
+plate,ppo,2,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,300.0,"{""no_lift"": 100}",rim_radial_r0.112_d0.02 (feasible),37.8212,911.6538,5.3298,1998848,plate/seed2/metrics/eval_2000000.json
+plate,ppo,3,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,300.0,"{""no_lift"": 100}",rim_radial_r0.112_d0.02 (feasible),35.8713,960.7068,5.3298,1998848,plate/seed3/metrics/eval_2000000.json
 plate,ppo_wcontact0,1,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,300.0,"{""no_lift"": 100}",rim_radial_r0.112_d0.02 (feasible),34.4402,1001.6994,5.3298,1998848,plate_wcontact0/seed1/metrics/eval_2000000.json
 bare_gripper,ppo,1,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,300.0,"{""no_lift"": 100}",none (bare jaws),14.6748,2348.4336,4.8239,1998848,bare_gripper/seed1/metrics/eval_2000000.json
-bare_gripper,ppo,2,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,300.0,"{""no_lift"": 100}",none (bare jaws),,1378.081,4.6989,81920,bare_gripper/seed2/metrics/eval_0.json
+bare_gripper,ppo,2,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,300.0,"{""no_lift"": 100}",none (bare jaws),14.0656,2449.9826,4.9489,1998848,bare_gripper/seed2/metrics/eval_2000000.json
+bare_gripper,ppo,3,gpu,100,0.0,0.0,0.037,0.0,0.0,-0.24,0.0,300.0,"{""no_lift"": 100}",none (bare jaws),14.1263,2439.1218,4.8239,1998848,bare_gripper/seed3/metrics/eval_2000000.json
 bare_gripper,bc_ppo,1,gpu,100,1.0,0.963,1.0,1.0,0.24,0.0,0.24,151.54,"{""success"": 100}",none (bare jaws),28.9925,1161.3687,4.9509,1998848,bare_gripper_bcppo/seed1/metrics/eval_2000000.json
 bare_gripper,bc_ppo,2,gpu,100,1.0,0.963,1.0,1.0,0.24,0.0,0.24,154.36,"{""success"": 100}",none (bare jaws),22.6181,1498.0936,4.9509,1998848,bare_gripper_bcppo/seed2/metrics/eval_2000000.json
 bare_gripper,bc_ppo,3,gpu,100,0.99,0.9455,0.9982,1.0,0.2404,0.0004,0.24,150.91,"{""success"": 99, ""ball_out_of_workspace"": 1}",none (bare jaws),21.7904,1554.4458,4.9509,1998848,bare_gripper_bcppo/seed3/metrics/eval_2000000.json

@@ -10,7 +10,7 @@ onto a vertical step of height 2R = 0.24 m, with a YCB skillet, spatula, plate, 
 conditions with identical scene, success predicate, horizon, observation/action spaces, reward weights and 100 held-out seeds.
 
 ## Headline
-1. **PPO from scratch (2M transitions, 512 GPU envs): 0 % stable landing in all four conditions, and no ball lift at all**
+1. **PPO from scratch (2M transitions, 512 GPU envs, 3 seeds per condition = 12 runs): 0 % stable landing in all four conditions, and no ball lift at all**
    (max ball-bottom height 0.000 m on every held-out episode). This triggers the fallback (task file sec. 7).
    What PPO learned: in the tool conditions, mainly to stop dropping the tool (spatula: tool-drop share of finished
    training episodes 97 % → 16 %; plate 100 % → 28 %; skillet see below). The final policies lift the arm up and away
@@ -45,13 +45,20 @@ the one available pinning surface (spatula).
 | condition | method | seed | physics | success (95% CI) | crossing | max ball-bottom height (rel. step top) | mean ep len | outcomes | grasp | compute |
 |---|---|---|---|---|---|---|---|---|---|---|
 | skillet | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | r2_handle_y-0.180_tilt-14_d0.03 (INFEASIBLE) | 58 min, 592 sps, 5.2 GB |
+| skillet | ppo | 2 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 293 | no_lift 91, tool_dropped 9 | r2_handle_y-0.180_tilt-14_d0.03 (INFEASIBLE) | 44 min, 784 sps, 5.3 GB |
+| skillet | ppo | 3 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 283 | no_lift 69, tool_dropped 31 | r2_handle_y-0.180_tilt-14_d0.03 (INFEASIBLE) | 45 min, 763 sps, 5.3 GB |
 | skillet | ppo_wcontact0 | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | r2_handle_y-0.180_tilt-14_d0.03 (INFEASIBLE) | 41 min, 838 sps, 5.2 GB |
 | spatula | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | neck_x-0.060_tilt+0_d0.02 (feasible) | 55 min, 634 sps, 5.2 GB |
+| spatula | ppo | 2 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | neck_x-0.060_tilt+0_d0.02 (feasible) | 34 min, 1024 sps, 5.3 GB |
+| spatula | ppo | 3 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | neck_x-0.060_tilt+0_d0.02 (feasible) | 33 min, 1053 sps, 5.3 GB |
 | spatula | ppo_wcontact0 | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | neck_x-0.060_tilt+0_d0.02 (feasible) | 34 min, 1020 sps, 5.3 GB |
 | plate | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | rim_radial_r0.112_d0.02 (feasible) | 40 min, 858 sps, 5.3 GB |
+| plate | ppo | 2 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | rim_radial_r0.112_d0.02 (feasible) | 38 min, 912 sps, 5.3 GB |
+| plate | ppo | 3 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | rim_radial_r0.112_d0.02 (feasible) | 36 min, 961 sps, 5.3 GB |
 | plate | ppo_wcontact0 | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | rim_radial_r0.112_d0.02 (feasible) | 34 min, 1002 sps, 5.3 GB |
 | bare_gripper | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | none (bare jaws) | 15 min, 2348 sps, 4.8 GB |
-| bare_gripper | ppo | 2 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | none (bare jaws) |  |
+| bare_gripper | ppo | 2 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | none (bare jaws) | 14 min, 2450 sps, 4.9 GB |
+| bare_gripper | ppo | 3 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | none (bare jaws) | 14 min, 2439 sps, 4.8 GB |
 | bare_gripper | bc_ppo | 1 | gpu | 1.00 [0.96, 1.00] | 1.00 | 0.240 m (+0.000) | 152 | success 100 | none (bare jaws) | 29 min, 1161 sps, 5.0 GB |
 | bare_gripper | bc_ppo | 2 | gpu | 1.00 [0.96, 1.00] | 1.00 | 0.240 m (+0.000) | 154 | success 100 | none (bare jaws) | 23 min, 1498 sps, 5.0 GB |
 | bare_gripper | bc_ppo | 3 | gpu | 0.99 [0.95, 1.00] | 1.00 | 0.240 m (+0.000) | 151 | ball_out_of_workspace 1, success 99 | none (bare jaws) | 22 min, 1554 sps, 5.0 GB |
@@ -90,7 +97,7 @@ RTX 3080 Laptop (8 GB), one GPU job at a time (512 train + 100 eval envs = 5.2 G
 skillet scene: 64 → 241, 128 → 446, 256 → 798, 512 → 1229 env-steps/s; two processes do not add throughput.
 
 ## Limitations
-- One PPO seed per condition in the matched pilot (task file allows this when expensive); seeds 2–3 were queued behind the ablations and BC → PPO seeds and had not finished when this document was written.
+- Matched pilot first (1 seed per condition), then seeds 2–3 for every PPO condition (all 12 runs: 0 %). The w_contact = 0 ablation has 1 seed per tool.
 - Fallback demonstrations come from the CPU PhysX backend; the GPU backend (used for PPO and evaluation) differs enough
   that the same plan drops from 100 % to 5 %. The gap is reported, not hidden; BC → PPO is the attempt to bridge it.
 - v0 ball is rigid; rolling resistance is approximated by angular damping.
@@ -106,7 +113,6 @@ skillet scene: 64 → 241, 128 → 446, 256 → 798, 512 → 1229 env-steps/s; t
   pre-registered same-tool variant.
 - Generate fallback demonstrations on the GPU backend directly (or use the 5 % successful GPU rollouts plus DART) to
   remove the backend gap, then BC → PPO; RLPD (SAC + prior data) as the separate comparison of task file sec. 7C.
-- Seeds 2–3 for every PPO-from-scratch condition (queued after BC → PPO seeds; see summary.md for what finished).
 
 ## Page
 https://claude.ai/artifact/LicrP3vcU5TNSv7eekXTV6 (built by `experiments/basketball_step/build_page.py`; private until shared)

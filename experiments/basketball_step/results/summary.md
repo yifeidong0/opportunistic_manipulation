@@ -3,13 +3,20 @@
 | condition | method | seed | physics | success (95% CI) | crossing | max ball-bottom height (rel. step top) | mean ep len | outcomes | grasp | compute |
 |---|---|---|---|---|---|---|---|---|---|---|
 | skillet | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | r2_handle_y-0.180_tilt-14_d0.03 (INFEASIBLE) | 58 min, 592 sps, 5.2 GB |
+| skillet | ppo | 2 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 293 | no_lift 91, tool_dropped 9 | r2_handle_y-0.180_tilt-14_d0.03 (INFEASIBLE) | 44 min, 784 sps, 5.3 GB |
+| skillet | ppo | 3 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 283 | no_lift 69, tool_dropped 31 | r2_handle_y-0.180_tilt-14_d0.03 (INFEASIBLE) | 45 min, 763 sps, 5.3 GB |
 | skillet | ppo_wcontact0 | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | r2_handle_y-0.180_tilt-14_d0.03 (INFEASIBLE) | 41 min, 838 sps, 5.2 GB |
 | spatula | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | neck_x-0.060_tilt+0_d0.02 (feasible) | 55 min, 634 sps, 5.2 GB |
+| spatula | ppo | 2 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | neck_x-0.060_tilt+0_d0.02 (feasible) | 34 min, 1024 sps, 5.3 GB |
+| spatula | ppo | 3 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | neck_x-0.060_tilt+0_d0.02 (feasible) | 33 min, 1053 sps, 5.3 GB |
 | spatula | ppo_wcontact0 | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | neck_x-0.060_tilt+0_d0.02 (feasible) | 34 min, 1020 sps, 5.3 GB |
 | plate | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | rim_radial_r0.112_d0.02 (feasible) | 40 min, 858 sps, 5.3 GB |
+| plate | ppo | 2 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | rim_radial_r0.112_d0.02 (feasible) | 38 min, 912 sps, 5.3 GB |
+| plate | ppo | 3 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | rim_radial_r0.112_d0.02 (feasible) | 36 min, 961 sps, 5.3 GB |
 | plate | ppo_wcontact0 | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | rim_radial_r0.112_d0.02 (feasible) | 34 min, 1002 sps, 5.3 GB |
 | bare_gripper | ppo | 1 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | none (bare jaws) | 15 min, 2348 sps, 4.8 GB |
-| bare_gripper | ppo | 2 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | none (bare jaws) |  |
+| bare_gripper | ppo | 2 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | none (bare jaws) | 14 min, 2450 sps, 4.9 GB |
+| bare_gripper | ppo | 3 | gpu | 0.00 [0.00, 0.04] | 0.00 | 0.000 m (-0.240) | 300 | no_lift 100 | none (bare jaws) | 14 min, 2439 sps, 4.8 GB |
 | bare_gripper | bc_ppo | 1 | gpu | 1.00 [0.96, 1.00] | 1.00 | 0.240 m (+0.000) | 152 | success 100 | none (bare jaws) | 29 min, 1161 sps, 5.0 GB |
 | bare_gripper | bc_ppo | 2 | gpu | 1.00 [0.96, 1.00] | 1.00 | 0.240 m (+0.000) | 154 | success 100 | none (bare jaws) | 23 min, 1498 sps, 5.0 GB |
 | bare_gripper | bc_ppo | 3 | gpu | 0.99 [0.95, 1.00] | 1.00 | 0.240 m (+0.000) | 151 | ball_out_of_workspace 1, success 99 | none (bare jaws) | 22 min, 1554 sps, 5.0 GB |
