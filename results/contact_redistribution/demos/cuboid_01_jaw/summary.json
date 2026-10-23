@@ -1,0 +1,238 @@
+{
+ "plan_source": "results/contact_redistribution/plans/cuboid_01_jaw_wall/plans.json",
+ "method": "functional",
+ "P": [
+  [
+   0.0,
+   0.8084545731544495,
+   0.5777762532234192,
+   -0.42602261900901794,
+   0.15313129127025604,
+   0.05999999865889549
+  ],
+  [
+   2.0,
+   0.08546601980924606,
+   0.35404321551322937,
+   -1.0,
+   0.06580176204442978,
+   0.05999999865889549
+  ]
+ ],
+ "cap": 12,
+ "n_success_counted": 12,
+ "n_tries": 23,
+ "n_train": 9,
+ "n_val": 3,
+ "bank_entries": 358,
+ "episodes": [
+  {
+   "seed": 5000,
+   "success": true,
+   "fail": false,
+   "yaw_err_deg": 1.7825497388839722,
+   "steps": 195,
+   "counted": true,
+   "split": "train"
+  },
+  {
+   "seed": 5001,
+   "success": false,
+   "fail": false,
+   "yaw_err_deg": 1.1222206354141235,
+   "steps": 200,
+   "counted": false,
+   "split": null
+  },
+  {
+   "seed": 5002,
+   "success": false,
+   "fail": false,
+   "yaw_err_deg": 2.791307210922241,
+   "steps": 200,
+   "counted": false,
+   "split": null
+  },
+  {
+   "seed": 5003,
+   "success": true,
+   "fail": false,
+   "yaw_err_deg": 3.0245375633239746,
+   "steps": 197,
+   "counted": true,
+   "split": "train"
+  },
+  {
+   "seed": 5004,
+   "success": true,
+   "fail": false,
+   "yaw_err_deg": 2.552243947982788,
+   "steps": 196,
+   "counted": true,
+   "split": "train"
+  },
+  {
+   "seed": 5005,
+   "success": true,
+   "fail": false,
+   "yaw_err_deg": 2.4406795501708984,
+   "steps": 195,
+   "counted": true,
+   "split": "val"
+  },
+  {
+   "seed": 5006,
+   "success": true,
+   "fail": false,
+   "yaw_err_deg": 0.052640270441770554,
+   "steps": 197,
+   "counted": true,
+   "split": "train"
+  },
+  {
+   "seed": 5007,
+   "success": false,
+   "fail": false,
+   "yaw_err_deg": 1.3897522687911987,
+   "steps": 200,
+   "counted": false,
+   "split": null
+  },
+  {
+   "seed": 5008,
+   "success": false,
+   "fail": false,
+   "yaw_err_deg": 0.58497154712677,
+   "steps": 200,
+   "counted": false,
+   "split": null
+  },
+  {
+   "seed": 5009,
+   "success": false,
+   "fail": false,
+   "yaw_err_deg": 2.265129804611206,
+   "steps": 200,
+   "counted": false,
+   "split": null
+  },
+  {
+   "seed": 5010,
+   "success": true,
+   "fail": false,
+   "yaw_err_deg": 0.22452197968959808,
+   "steps": 196,
+   "counted": true,
+   "split": "train"
+  },
+  {
+   "seed": 5011,
+   "success": false,
+   "fail": false,
+   "yaw_err_deg": 0.5487715601921082,
+   "steps": 200,
+   "counted": false,
+   "split": null
+  },
+  {
+   "seed": 5012,
+   "success": false,
+   "fail": false,
+   "yaw_err_deg": 1.431668996810913,
+   "steps": 200,
+   "counted": false,
+   "split": null
+  },
+  {
+   "seed": 5013,
+   "success": true,
+   "fail": false,
+   "yaw_err_deg": 0.32401734590530396,
+   "steps": 198,
+   "counted": true,
+   "split": "train"
+  },
+  {
+   "seed": 5014,
+   "success": true,
+   "fail": false,
+   "yaw_err_deg": 1.271774411201477,
+   "steps": 195,
+   "counted": true,
+   "split": "val"
+  },
+  {
+   "seed": 5015,
+   "success": false,
+   "fail": false,
+   "yaw_err_deg": 4.114840984344482,
+   "steps": 200,
+   "counted": false,
+   "split": null
+  },
+  {
+   "seed": 5016,
+   "success": true,
+   "fail": false,
+   "yaw_err_deg": 2.1770410537719727,
+   "steps": 198,
+   "counted": true,
+   "split": "train"
+  },
+  {
+   "seed": 5017,
+   "success": false,
+   "fail": false,
+   "yaw_err_deg": 12.642303466796875,
+   "steps": 200,
+   "counted": false,
+   "split": null
+  },
+  {
+   "seed": 5018,
+   "success": true,
+   "fail": false,
+   "yaw_err_deg": 2.253504753112793,
+   "steps": 193,
+   "counted": true,
+   "split": "train"
+  },
+  {
+   "seed": 5019,
+   "success": true,
+   "fail": false,
+   "yaw_err_deg": 0.17875288426876068,
+   "steps": 199,
+   "counted": true,
+   "split": "train"
+  },
+  {
+   "seed": 5020,
+   "success": false,
+   "fail": false,
+   "yaw_err_deg": 0.49566683173179626,
+   "steps": 200,
+   "counted": false,
+   "split": null
+  },
+  {
+   "seed": 5021,
+   "success": false,
+   "fail": false,
+   "yaw_err_deg": 5.449507236480713,
+   "steps": 200,
+   "counted": false,
+   "split": null
+  },
+  {
+   "seed": 5022,
+   "success": true,
+   "fail": false,
+   "yaw_err_deg": 0.034690532833337784,
+   "steps": 200,
+   "counted": true,
+   "split": "val"
+  }
+ ],
+ "note": "hard cap on counted successful demonstrations; failures logged, not used"
+}

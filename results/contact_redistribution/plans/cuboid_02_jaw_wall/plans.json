@@ -1,0 +1,449 @@
+{
+ "cuboid": "cuboid_02",
+ "effector": "jaw",
+ "wall": "wall",
+ "proposer": "agent",
+ "required_functions": {
+  "support_weight": 0.9000000000000006,
+  "resist_translation": 0.9000000000000006,
+  "permit_slip_release": 0.9000000000000006,
+  "drive_rotation": 0.9000000000000006
+ },
+ "teacher": "results/contact_redistribution/teacher/synthetic_cuboid_02",
+ "graphs": [
+  {
+   "graph_id": "jaw_pad+table",
+   "sources": [
+    "jaw_pad",
+    "table"
+   ],
+   "assignment": {
+    "support_weight": "table",
+    "resist_translation": "table",
+    "permit_slip_release": "jaw_pad",
+    "drive_rotation": "jaw_pad"
+   },
+   "rationale": "table friction alone must resist translation: weaker, expect translation",
+   "proposer": "agent"
+  },
+  {
+   "graph_id": "jaw_pad+table+wall",
+   "sources": [
+    "jaw_pad",
+    "table",
+    "wall"
+   ],
+   "assignment": {
+    "support_weight": "table",
+    "resist_translation": "wall",
+    "permit_slip_release": "jaw_pad",
+    "drive_rotation": "jaw_pad",
+    "maintain_pivot": "wall"
+   },
+   "rationale": "teacher fingertips resisted translation while another finger drove the rotation: a wall is a passive unilateral source for that function and also provides a pivot edge; the table replaces the palm as weight support",
+   "proposer": "agent"
+  }
+ ],
+ "budget": {
+  "pop": 64,
+  "iters": 6,
+  "K": 2,
+  "rollouts": 384
+ },
+ "git": "6482901",
+ "methods": {
+  "functional": {
+   "per_graph": [
+    {
+     "graph": "jaw_pad+table",
+     "cost": 0.8663915395736694,
+     "planning_success": false,
+     "heldout": {
+      "n": 32,
+      "success_rate": 0.0,
+      "strict_yaw_rate": 0.0,
+      "yaw_err_deg_mean": 52.03819274902344,
+      "yaw_err_deg_median": 30.546178817749023,
+      "d_xy_mean": 0.01934783160686493,
+      "tilt_deg_mean": 3.18098500429187e-05,
+      "fail_rate": 0.46875,
+      "wall_used_rate": 0.0,
+      "n_transitions_mean": 8.8125,
+      "max_f_robot_max": 111.36809539794922,
+      "max_f_wall_max": 0.0,
+      "physics_violation_rate": 0.0,
+      "unsafe_impulse_rate": 0.46875,
+      "yaw_progress_mean": 0.4218037724494934
+     },
+     "time_s": 1036.3505401611328,
+     "P": [
+      [
+       1,
+       0.7468507885932922,
+       0.6078728437423706,
+       -0.3814029097557068,
+       0.09703879058361053,
+       0.05999999865889549
+      ],
+      [
+       3,
+       0.5077863335609436,
+       0.40942883491516113,
+       -0.8276810646057129,
+       0.06613346934318542,
+       0.05999999865889549
+      ]
+     ]
+    },
+    {
+     "graph": "jaw_pad+table+wall",
+     "cost": 0.21286353468894958,
+     "planning_success": true,
+     "heldout": {
+      "n": 32,
+      "success_rate": 0.625,
+      "strict_yaw_rate": 0.3125,
+      "yaw_err_deg_mean": 16.744396209716797,
+      "yaw_err_deg_median": 6.006949424743652,
+      "d_xy_mean": 0.062439847737550735,
+      "tilt_deg_mean": 0.0004375110729597509,
+      "fail_rate": 0.0,
+      "wall_used_rate": 1.0,
+      "n_transitions_mean": 13.375,
+      "max_f_robot_max": 65.57846069335938,
+      "max_f_wall_max": 64.25611877441406,
+      "physics_violation_rate": 0.0,
+      "unsafe_impulse_rate": 0.0,
+      "yaw_progress_mean": 0.8399620652198792
+     },
+     "time_s": 440.368620634079,
+     "P": [
+      [
+       3.0,
+       0.8209744095802307,
+       0.3942023813724518,
+       -0.15444695949554443,
+       0.1599999964237213,
+       0.05999999865889549
+      ],
+      [
+       3.0,
+       0.053874194622039795,
+       0.5053228139877319,
+       -0.3109779953956604,
+       0.05708581954240799,
+       0.05999999865889549
+      ]
+     ]
+    }
+   ],
+   "best_graph": "jaw_pad+table+wall",
+   "heldout": {
+    "n": 32,
+    "success_rate": 0.625,
+    "strict_yaw_rate": 0.3125,
+    "yaw_err_deg_mean": 16.744396209716797,
+    "yaw_err_deg_median": 6.006949424743652,
+    "d_xy_mean": 0.062439847737550735,
+    "tilt_deg_mean": 0.0004375110729597509,
+    "fail_rate": 0.0,
+    "wall_used_rate": 1.0,
+    "n_transitions_mean": 13.375,
+    "max_f_robot_max": 65.57846069335938,
+    "max_f_wall_max": 64.25611877441406,
+    "physics_violation_rate": 0.0,
+    "unsafe_impulse_rate": 0.0,
+    "yaw_progress_mean": 0.8399620652198792
+   },
+   "planning_success": true,
+   "P": [
+    [
+     3.0,
+     0.8209744095802307,
+     0.3942023813724518,
+     -0.15444695949554443,
+     0.1599999964237213,
+     0.05999999865889549
+    ],
+    [
+     3.0,
+     0.053874194622039795,
+     0.5053228139877319,
+     -0.3109779953956604,
+     0.05708581954240799,
+     0.05999999865889549
+    ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cuboid_02_jaw_wall/videos/functional.mp4",
+    "success": true,
+    "yaw_err_deg": 1.6128193140029907,
+    "fail": false
+   }
+  },
+  "goal_only": {
+   "per_graph": [
+    {
+     "graph": "jaw_pad+table",
+     "cost": 0.12890738248825073,
+     "planning_success": true,
+     "heldout": {
+      "n": 32,
+      "success_rate": 0.21875,
+      "strict_yaw_rate": 0.0625,
+      "yaw_err_deg_mean": 26.767074584960938,
+      "yaw_err_deg_median": 18.91319465637207,
+      "d_xy_mean": 0.025254998356103897,
+      "tilt_deg_mean": 0.0007745751063339412,
+      "fail_rate": 0.125,
+      "wall_used_rate": 0.59375,
+      "n_transitions_mean": 9.5625,
+      "max_f_robot_max": 115.41706085205078,
+      "max_f_wall_max": 58.571685791015625,
+      "physics_violation_rate": 0.0,
+      "unsafe_impulse_rate": 0.125,
+      "yaw_progress_mean": 0.7029710412025452
+     },
+     "time_s": 640.1505680084229,
+     "P": [
+      [
+       3.0,
+       0.8999999761581421,
+       0.4251821041107178,
+       -0.41341641545295715,
+       0.12345226854085922,
+       0.05999999865889549
+      ],
+      [
+       1.0,
+       0.40432965755462646,
+       0.5288031101226807,
+       -1.0,
+       0.14439670741558075,
+       0.05999999865889549
+      ]
+     ]
+    }
+   ],
+   "best_graph": "jaw_pad+table",
+   "heldout": {
+    "n": 32,
+    "success_rate": 0.21875,
+    "strict_yaw_rate": 0.0625,
+    "yaw_err_deg_mean": 26.767074584960938,
+    "yaw_err_deg_median": 18.91319465637207,
+    "d_xy_mean": 0.025254998356103897,
+    "tilt_deg_mean": 0.0007745751063339412,
+    "fail_rate": 0.125,
+    "wall_used_rate": 0.59375,
+    "n_transitions_mean": 9.5625,
+    "max_f_robot_max": 115.41706085205078,
+    "max_f_wall_max": 58.571685791015625,
+    "physics_violation_rate": 0.0,
+    "unsafe_impulse_rate": 0.125,
+    "yaw_progress_mean": 0.7029710412025452
+   },
+   "planning_success": true,
+   "P": [
+    [
+     3.0,
+     0.8999999761581421,
+     0.4251821041107178,
+     -0.41341641545295715,
+     0.12345226854085922,
+     0.05999999865889549
+    ],
+    [
+     1.0,
+     0.40432965755462646,
+     0.5288031101226807,
+     -1.0,
+     0.14439670741558075,
+     0.05999999865889549
+    ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cuboid_02_jaw_wall/videos/goal_only.mp4",
+    "success": false,
+    "yaw_err_deg": 21.98855209350586,
+    "fail": false
+   }
+  },
+  "trajectory_only": {
+   "per_graph": [
+    {
+     "graph": "jaw_pad+table",
+     "cost": 0.23988289586256611,
+     "planning_success": true,
+     "heldout": {
+      "n": 32,
+      "success_rate": 0.21875,
+      "strict_yaw_rate": 0.34375,
+      "yaw_err_deg_mean": 23.316970825195312,
+      "yaw_err_deg_median": 15.737591743469238,
+      "d_xy_mean": 0.03553730621933937,
+      "tilt_deg_mean": 0.0003734854981303215,
+      "fail_rate": 0.0,
+      "wall_used_rate": 0.8125,
+      "n_transitions_mean": 12.90625,
+      "max_f_robot_max": 56.123382568359375,
+      "max_f_wall_max": 53.366050720214844,
+      "physics_violation_rate": 0.0,
+      "unsafe_impulse_rate": 0.0,
+      "yaw_progress_mean": 0.741266131401062
+     },
+     "time_s": 605.1220617294312,
+     "P": [
+      [
+       3.0,
+       0.8502031564712524,
+       0.42949816584587097,
+       -0.3652760684490204,
+       0.1325797438621521,
+       0.05999999865889549
+      ],
+      [
+       1.0,
+       0.23322834074497223,
+       0.5681374073028564,
+       -1.0,
+       0.136924147605896,
+       0.05999999865889549
+      ]
+     ]
+    }
+   ],
+   "best_graph": "jaw_pad+table",
+   "heldout": {
+    "n": 32,
+    "success_rate": 0.21875,
+    "strict_yaw_rate": 0.34375,
+    "yaw_err_deg_mean": 23.316970825195312,
+    "yaw_err_deg_median": 15.737591743469238,
+    "d_xy_mean": 0.03553730621933937,
+    "tilt_deg_mean": 0.0003734854981303215,
+    "fail_rate": 0.0,
+    "wall_used_rate": 0.8125,
+    "n_transitions_mean": 12.90625,
+    "max_f_robot_max": 56.123382568359375,
+    "max_f_wall_max": 53.366050720214844,
+    "physics_violation_rate": 0.0,
+    "unsafe_impulse_rate": 0.0,
+    "yaw_progress_mean": 0.741266131401062
+   },
+   "planning_success": true,
+   "P": [
+    [
+     3.0,
+     0.8502031564712524,
+     0.42949816584587097,
+     -0.3652760684490204,
+     0.1325797438621521,
+     0.05999999865889549
+    ],
+    [
+     1.0,
+     0.23322834074497223,
+     0.5681374073028564,
+     -1.0,
+     0.136924147605896,
+     0.05999999865889549
+    ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cuboid_02_jaw_wall/videos/trajectory_only.mp4",
+    "success": false,
+    "yaw_err_deg": 12.008415222167969,
+    "fail": false
+   }
+  },
+  "direct_contact": {
+   "per_graph": [
+    {
+     "graph": "jaw_pad+table",
+     "cost": 1.0214909315109253,
+     "planning_success": false,
+     "heldout": {
+      "n": 32,
+      "success_rate": 0.0,
+      "strict_yaw_rate": 0.0,
+      "yaw_err_deg_mean": 30.977195739746094,
+      "yaw_err_deg_median": 37.68955993652344,
+      "d_xy_mean": 0.09312909841537476,
+      "tilt_deg_mean": 2.6998226530849934e-05,
+      "fail_rate": 0.0,
+      "wall_used_rate": 0.0,
+      "n_transitions_mean": 10.5,
+      "max_f_robot_max": 4.313249111175537,
+      "max_f_wall_max": 0.0,
+      "physics_violation_rate": 0.0,
+      "unsafe_impulse_rate": 0.0,
+      "yaw_progress_mean": 0.6558094620704651
+     },
+     "time_s": 532.4930033683777,
+     "P": [
+      [
+       1.0,
+       0.2770279347896576,
+       0.6167242527008057,
+       -0.9144679307937622,
+       0.1383591592311859,
+       0.05999999865889549
+      ],
+      [
+       1.0,
+       0.2380111813545227,
+       0.5305001735687256,
+       -0.7400086522102356,
+       0.13602180778980255,
+       0.05999999865889549
+      ]
+     ]
+    }
+   ],
+   "best_graph": "jaw_pad+table",
+   "heldout": {
+    "n": 32,
+    "success_rate": 0.0,
+    "strict_yaw_rate": 0.0,
+    "yaw_err_deg_mean": 30.977195739746094,
+    "yaw_err_deg_median": 37.68955993652344,
+    "d_xy_mean": 0.09312909841537476,
+    "tilt_deg_mean": 2.6998226530849934e-05,
+    "fail_rate": 0.0,
+    "wall_used_rate": 0.0,
+    "n_transitions_mean": 10.5,
+    "max_f_robot_max": 4.313249111175537,
+    "max_f_wall_max": 0.0,
+    "physics_violation_rate": 0.0,
+    "unsafe_impulse_rate": 0.0,
+    "yaw_progress_mean": 0.6558094620704651
+   },
+   "planning_success": false,
+   "P": [
+    [
+     1.0,
+     0.2770279347896576,
+     0.6167242527008057,
+     -0.9144679307937622,
+     0.1383591592311859,
+     0.05999999865889549
+    ],
+    [
+     1.0,
+     0.2380111813545227,
+     0.5305001735687256,
+     -0.7400086522102356,
+     0.13602180778980255,
+     0.05999999865889549
+    ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cuboid_02_jaw_wall/videos/direct_contact.mp4",
+    "success": false,
+    "yaw_err_deg": 42.555049896240234,
+    "fail": false
+   }
+  }
+ }
+}
