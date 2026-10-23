@@ -192,11 +192,12 @@ def sec_plans():
         for m in METHODS:
             if m in d["methods"]:
                 r = d["methods"][m]
-                rows.append(f'<tr><td>{esc(d["cuboid"])}</td><td>{esc(d["effector"])}</td><td>{MLABEL[m]}</td><td>{esc(r["best_graph"])}</td>'
+                tlabel = "synthetic" if d.get("teacher_source", "synthetic") != "human_video" else "real " + d["teacher"].split("/")[-1]
+                rows.append(f'<tr><td>{esc(d["cuboid"])}</td><td>{esc(d["effector"])}</td><td>{esc(tlabel)}</td><td>{MLABEL[m]}</td><td>{esc(r["best_graph"])}</td>'
                             f'<td>{"yes" if r["planning_success"] else "no"}</td><td><b>{r["heldout_success"]:.2f}</b> [{r["heldout_ci"][0]:.2f}, {r["heldout_ci"][1]:.2f}]</td>'
                             f'<td>{r["strict"]:.2f}</td><td>{r["yaw_err_median"]:.1f}</td><td>{r["d_xy"]*100:.1f}</td><td>{r["wall_used"]:.2f}</td><td>{r["transitions"]:.0f}</td>'
                             f'<td>{r["max_f_robot"]:.1f}</td><td>{r["fail"]:.2f}</td><td>{r["time_s"]/60:.0f}</td></tr>')
-    parts.append('<div class="tbl"><table><thead><tr><th>cuboid</th><th>effector</th><th>method</th><th>graph selected by physics</th><th>plan rollout success</th>'
+    parts.append('<div class="tbl"><table><thead><tr><th>cuboid</th><th>effector</th><th>teacher</th><th>method</th><th>graph selected by physics</th><th>plan rollout success</th>'
                  '<th>held-out success (32 starts, Wilson 95%)</th><th>≤5° rate</th><th>median yaw err (°)</th><th>xy drift (cm)</th><th>wall used</th><th>contact transitions</th>'
                  '<th>max robot force (N)</th><th>fail rate</th><th>planner min</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
     for k in keys:
@@ -209,7 +210,8 @@ def sec_plans():
                         for m in METHODS if m in d["methods"] and d["methods"][m].get("video"))
         phases = "".join(f'<li>{MLABEL[m]}: ' + "; ".join(f'push {i+1}: face {int(p[0])} s={p[1]:+.2f} h={p[2]:.2f} δ={np.degrees(p[3]):+.0f}° d={p[4]*100:.0f} cm' for i, p in enumerate(d["methods"][m]["P"])) + "</li>"
                          for m in METHODS if m in d["methods"])
-        parts.append(f'<h3>{esc(d["cuboid"])} · {esc(d["effector"])} · wall · graphs tried: {esc(", ".join(d["graphs"]))}</h3>'
+        tlabel = "synthetic teacher" if d.get("teacher_source", "synthetic") != "human_video" else "real teacher " + d["teacher"].split("/")[-1]
+        parts.append(f'<h3>{esc(d["cuboid"])} · {esc(d["effector"])} · wall · {esc(tlabel)} · graphs tried: {esc(", ".join(d["graphs"]))}</h3>'
                      f'<div class="row">{bar_chart(bars, "Held-out success by method (32 starts)")}{dots(strip, "Final yaw error per held-out start")}</div>'
                      f'<div class="row">{line_chart(cem, "CEM best cost per iteration (same budget: 64 × 6 rollouts)", "iteration", "best cost", xmax=5)}'
                      f'<div class="note"><b>Selected plans</b><ul>{phases}</ul></div></div>{legend([(MLABEL[m], SER[m]) for m in METHODS])}'
@@ -231,6 +233,36 @@ def sec_ablations():
         return "<p class='note'>Ablation runs not finished.</p>"
     return ('<div class="tbl"><table><thead><tr><th>ablation</th><th>setting</th><th>method</th><th>graph</th><th>held-out success</th><th>median yaw err (°)</th><th>wall used</th><th>fail</th></tr></thead><tbody>'
             + "".join(rows) + "</tbody></table></div>")
+
+
+def sec_real_videos():
+    V = S.get("videos") or {}
+    if not V:
+        return "<p class='note'>No real videos processed.</p>"
+    parts = []
+    names = dict(video_01="video 01 · white travel adapter (reorient_1.mp4)", video_02="video 02 · black power bank (reorient_2.mp4)")
+    for v, d in V.items():
+        rot = "".join(f'<tr><td>{p["t"][0]:.2f}–{p["t"][1]:.2f}</td><td>{p["dyaw_deg"]:+.0f}</td><td>{esc(", ".join(p["functions"]))}</td></tr>' for p in d["rotation_phases"])
+        dims = d["dims_m"]; sig = d["dims_sigma_m"]
+        parts.append(f'<h3>{esc(names.get(v, v))}</h3><div class="row">'
+                     f'{video(R / "teacher" / v / "overlay.mp4", f"real_{v}.mp4", f"{v}: tracked top-face box (black), object axes, fingertip contacts and 0.5 s contact-flow trails; filled = side-face contact, hollow = inside the footprint (top or under), small = off")}'
+                     f'<div><div class="tbl"><table><tbody>'
+                     f'<tr><th>frames / fps</th><td>{d["n_frames"]} / {d["fps"]:.0f}</td></tr>'
+                     f'<tr><th>hand detected</th><td>{d["hand_detected_frac"]*100:.0f}% of frames</td></tr>'
+                     f'<tr><th>object tracking</th><td>{esc(d["yaw_source"])}</td></tr>'
+                     f'<tr><th>scale</th><td>~{d["px_per_m_hand_model"]:.0f} px/m from the hand model, ±{d["px_per_m_sigma_rel"]*100:.0f}% (no ruler in the clip)</td></tr>'
+                     f'<tr><th>top face L × W</th><td>{dims[0]*100:.1f} × {dims[1]*100:.1f} cm (± {sig[0]*100:.1f} / {sig[1]*100:.1f}); height not observable</td></tr>'
+                     f'<tr><th>box size jitter</th><td>{d["rect_size_std_px"][0]:.0f} / {d["rect_size_std_px"][1]:.0f} px</td></tr>'
+                     f'<tr><th>total yaw change</th><td>{d["yaw_total_change_deg"]:+.0f}° over the clip (max {d["max_yaw_jump_deg_per_frame"]:.1f}°/frame)</td></tr>'
+                     f'<tr><th>unknown</th><td>{esc(", ".join(d["unknown"]))}</td></tr></tbody></table></div>'
+                     f'<div class="tbl"><table><thead><tr><th>rotation phase (s)</th><th>Δyaw (°)</th><th>inferred functions (forces unknown)</th></tr></thead><tbody>{rot}</tbody></table></div></div></div>')
+        if (R / "teacher" / v / "anchor_frame.jpg").exists() and v == "video_01":
+            parts.append(img(R / "teacher" / v / "anchor_frame.jpg", f"anchor_{v}.jpg", "video 01: manual anchor box at frame 0 (published in annotation.json); colour segmentation of the white adapter leaks into the bright table, so the box is tracked by CSRT position + texture rotation", cls="fig small"))
+    crops = [(k, d) for k, d in (S.get("plans") or {}).items() if d.get("teacher_crop")]
+    if crops:
+        parts.append("<p class='note'>Planner input: each real record is cropped to the contiguous window of phases whose net yaw is closest to the +90° goal: " +
+                     "; ".join(f"{esc(d['teacher'].split('/')[-1])} → [{d['teacher_crop']['t0']:.2f}, {d['teacher_crop']['t1']:.2f}] s, net {d['teacher_crop']['net_yaw_deg']:+.0f}°" for k, d in crops) + ".</p>")
+    return "".join(parts)
 
 
 def sec_teacher():
@@ -302,7 +334,8 @@ def takeaways():
             continue
         ms = {m: r["heldout_success"] for m, r in d["methods"].items()}
         best = max(ms, key=ms.get)
-        t.append(f"<li><b>{esc(d['cuboid'])} / {esc(d['effector'])}</b>: " + ", ".join(f"{MLABEL[m]} {v:.2f}" for m, v in ms.items()) + f". Best: {MLABEL[best]} (graph {esc(d['methods'][best]['best_graph'])}).</li>")
+        tl = "" if d.get("teacher_source", "synthetic") != "human_video" else f" (real {d['teacher'].split('/')[-1]})"
+        t.append(f"<li><b>{esc(d['cuboid'])} / {esc(d['effector'])}{tl}</b>: " + ", ".join(f"{MLABEL[m]} {v:.2f}" for m, v in ms.items()) + f". Best: {MLABEL[best]} (graph {esc(d['methods'][best]['best_graph'])}).</li>")
     RL = S.get("rl") or {}
     if RL:
         fin = {}
@@ -358,7 +391,7 @@ th, td {{ text-align:left; padding:.35rem .55rem; border-bottom:1px solid var(--
 th {{ font-weight:600; color:var(--fg2); font-size:.78rem; }}
 .clips {{ display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:14px; margin:.8rem 0; }}
 .clip video, .fig img {{ width:100%; max-width:100%; border-radius:6px; background:#000; display:block; }}
-.fig img {{ background:transparent; }}
+.fig img {{ background:transparent; }} .fig.small {{ max-width:360px; }}
 figure {{ margin:0; }} figcaption {{ font-size:.8rem; color:var(--fg2); margin-top:.3rem; }}
 .note {{ font-size:.9rem; color:var(--fg2); }}
 .phases {{ font:12px var(--ff-m); background:var(--card); border:1px solid var(--line); padding:.7rem; overflow-x:auto; }}
@@ -378,7 +411,10 @@ figure {{ margin:0; }} figcaption {{ font-size:.8rem; color:var(--fg2); margin-t
 <p class="note">Gate 1: usable jaw opening {fmt(g1.get("jaw_opening_usable_m", 0.0)*100, 1)} cm &lt; cuboid edges; the grasp attempt presses on the top face with {fmt(abs(ga.get("f_z_on_cube_from_fingers", 0.0)), 0)} N and lifts nothing. An oracle straight push (labelled, not the planner) turns the cuboid {fmt(op.get("yaw_change_deg", 0.0), 1)}° per 6 cm with {fmt(op.get("max_f_robot", 0.0), 1)} N.</p></div></div>
 <div class="clips">{video(R / "gate1" / "grasp_attempt.mp4", "gate1_grasp.mp4", "Gate 1 · grasp attempt on cuboid 01: the open jaw lands on the top face, closing lifts nothing")}{video(R / "gate1" / "oracle_push.mp4", "gate1_push.mp4", "Gate 1 · oracle straight push (feasibility only): 10.5° yaw per 6 cm, 1.6 N")}</div>
 
-<h2>2 · Teacher: contact records and functional phases</h2>
+<h2>2 · Teacher: real overhead videos, fingertip tracking and functional phases</h2>
+<p class="note">Two real clips (palm-up in-hand reorientation). Fingertips: MediaPipe hand landmarker; object top face: colour segmentation (power bank) or a manually anchored box tracked by CSRT + texture rotation (adapter). Contact = fingertip inside the top-face footprint; whether it touches the top or the underside is not observable from above. Forces are unknown throughout. The real objects (≈ 6–11 cm) are smaller than the simulated cuboids; the transfer is task-level (yaw goal and contact functions), not object-scale.</p>
+{sec_real_videos()}
+<h3>Synthetic stand-in teacher (used before the clips were available; kept for the LP-force phase inference)</h3>
 {sec_teacher()}
 
 <h2>3 · Student plans: 2 cuboids × 2 effectors × 4 methods</h2>

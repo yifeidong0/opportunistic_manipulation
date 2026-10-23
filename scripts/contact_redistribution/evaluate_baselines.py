@@ -47,6 +47,7 @@ def planning_runs():
                 methods[m]["per_env_success"] = sp["measured"]["per_env"].get("success")
                 methods[m]["cem_log"] = sp["predicted"]["cem_log"]
         out[key] = dict(cuboid=d["cuboid"], effector=d["effector"], wall=d["wall"], proposer=d["proposer"], budget=d["budget"], git=d["git"],
+                        teacher=d.get("teacher"), teacher_source=d.get("teacher_source", "synthetic"), teacher_crop=d.get("teacher_crop"),
                         required_functions=d["required_functions"], graphs=[g["graph_id"] for g in d["graphs"]], methods=methods)
     return out
 
@@ -70,7 +71,13 @@ def rl_runs():
 
 
 def main():
-    summ = dict(gate1=json.loads((R / "gate1" / "gate1.json").read_text()) if (R / "gate1" / "gate1.json").exists() else None,
+    videos = {}
+    for v in ("video_01", "video_02"):
+        f = R / "teacher" / v / "diagnostics.json"
+        if f.exists():
+            videos[v] = json.loads(f.read_text())
+            videos[v]["phases_txt"] = (R / "teacher" / v / "phases.txt").read_text()
+    summ = dict(videos=videos, gate1=json.loads((R / "gate1" / "gate1.json").read_text()) if (R / "gate1" / "gate1.json").exists() else None,
                 teacher=json.loads((R / "teacher" / "summary.json").read_text()) if (R / "teacher" / "summary.json").exists() else None,
                 tools=json.loads((R / "tools" / "summary.json").read_text()) if (R / "tools" / "summary.json").exists() else None,
                 plans=planning_runs(), rl=rl_runs())
