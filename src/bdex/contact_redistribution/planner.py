@@ -145,7 +145,7 @@ class CEMPlanner:
                 face_p[k] = np.eye(4)[face]
                 mu[k, 0], mu[k, 1] = s, h
                 sd[k, 0], sd[k, 1] = 0.05, 0.05
-        if m == "functional" and "wall" in self.graph.sources and self.graph.assignment.get("resist_translation") == "wall":
+        if m == "functional" and "wall" in self.graph.sources and "wall" in self.graph.assignment.values():
             # prior: the first push should bring the object against the passive resisting source. Which face to push and
             # in which direction is derived from the wall normal and the object's start yaw (geometry, not a script).
             yaw0 = float(self.u.yaw0[0])
@@ -201,7 +201,7 @@ class CEMPlanner:
             idx = np.arange(len(k_rot))
             unreal = 0.0
             a = self.graph.assignment
-            if a.get("resist_translation") == "wall":
+            if "wall" in a.values():                        # any function assigned to the wall needs measured wall contact
                 unreal = unreal + (1 - m["wall"][idx, k_rot])
             elif "wall" not in self.graph.sources:
                 unreal = unreal + m["wall"].max(1)          # graph without a wall: wall contact violates the graph
