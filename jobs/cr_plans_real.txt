@@ -2,3 +2,5 @@
 cr_plan_c1_real 6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --cuboid cuboid_01 --effector jaw --wall wall --methods functional trajectory_only direct_contact --teacher results/contact_redistribution/teacher/video_01 --tag _real1
 cr_plan_c2_real 6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --cuboid cuboid_02 --effector jaw --wall wall --methods functional trajectory_only direct_contact --teacher results/contact_redistribution/teacher/video_02 --tag _real2
 cr_plan_c1_spat_real 6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --cuboid cuboid_01 --effector tool:033_spatula --wall wall --methods functional --teacher results/contact_redistribution/teacher/video_01 --tag _real1
+cr_abl_c2_goal2x 6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --cuboid cuboid_02 --effector jaw --wall wall --methods goal_only --iters 12 --tag _goal2x --no-video
+cr_abl_c1_goal2x 6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --cuboid cuboid_01 --effector jaw --wall wall --methods goal_only --iters 12 --tag _goal2x --no-video
