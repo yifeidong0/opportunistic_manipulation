@@ -1,0 +1,66 @@
+# CubeContactTransfer-v0: planar reorientation of a rectangular cuboid on a table next to a wall. Units m, kg, s, N, rad.
+# World frame: z up, ground top at z = 0. Quaternions wxyz. All values are configuration, nothing is a hidden constant.
+sim:
+  sim_freq: 500
+  control_freq: 20
+  max_episode_steps: 200          # 10 s
+  solver_position_iterations: 15
+  solver_velocity_iterations: 1
+  max_depenetration_velocity: 0.5 # cap on penetration-recovery speed for the cuboid (and tool); no energy from pinching
+  explosion_speed: 2.0            # cuboid faster than this (m/s) = physics violation -> failure
+  max_contact_force: 80.0         # any robot<->cuboid or cuboid<->fixture force above this = unsafe impulse -> failure
+
+ground:
+  size_xy: [2.0, 2.0]
+  static_friction: 0.5
+  dynamic_friction: 0.45
+  restitution: 0.0
+
+robot:
+  uid: xarm7_cr
+  base_pos: [-0.56, 0.0, 0.0]
+  base_yaw_deg: 0.0
+  ee_pos_step: 0.02               # m per policy step (0.4 m/s max)
+  ee_rot_step: 0.08               # rad per policy step
+  start_tcp_pos: [-0.22, -0.10, 0.22]
+  start_tcp_down_yaw: 0.0         # TCP z = -world z, TCP x = world (cos yaw, sin yaw, 0)
+  jaw_usable_opening: 0.089       # measured in Gate 1 (validate_cube_env.py) between the open pad tips; nominal 0.085
+
+wall:                              # one vertical wall parallel to x at y = y_wall (inner face toward the robot/cuboid)
+  variant: wall                   # none | wall | corner
+  y_wall: 0.17
+  x_center: -0.05
+  length: 0.60
+  height: 0.10
+  thickness: 0.03
+  static_friction: 0.5
+  dynamic_friction: 0.45
+  corner_x: 0.14                  # second wall (variant corner) with inner face at x = corner_x, parallel to y
+
+cuboids:                           # footprint edges all exceed the usable jaw opening -> no whole-object grasp
+  cuboid_01: {L: 0.120, W: 0.100, H: 0.060, mass: 0.25, static_friction: 0.5, dynamic_friction: 0.45, color: [0.86, 0.62, 0.25, 1]}
+  cuboid_02: {L: 0.150, W: 0.095, H: 0.045, mass: 0.28, static_friction: 0.5, dynamic_friction: 0.45, color: [0.35, 0.55, 0.82, 1]}
+  marker: {half: [0.012, 0.012, 0.002], offset_frac: [0.55, 0.0], color: [0.1, 0.1, 0.1, 1]}   # asymmetric top marker (visual only)
+
+task:
+  cuboid: cuboid_01
+  start_xy: [-0.12, 0.05]
+  start_yaw_deg: 0.0
+  start_xy_noise: 0.02            # uniform +- per axis (episode seed)
+  start_yaw_noise_deg: 8.0
+  goal_yaw_deg: 90.0              # relative to the start yaw
+  goal_region_radius: 0.08        # permitted final xy region around the start xy
+  friction_range: [0.4, 0.6]      # per-env cuboid static friction sampled once per reconfigure (train) / fixed held-out set
+
+success:
+  yaw_tol_deg: 10.0
+  yaw_tol_strict_deg: 5.0
+  tilt_tol_deg: 5.0
+  v_max: 0.02
+  w_max: 0.2
+  hold_time: 0.5                  # s, no robot contact during the hold
+  robot_contact_max: 0.5          # N
+
+eval:
+  heldout_seeds_start: 100000
+  heldout_num: 50
