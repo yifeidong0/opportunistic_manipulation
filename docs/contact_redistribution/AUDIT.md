@@ -1,7 +1,7 @@
 # Contact redistribution — codebase audit (Gate 0)
 
 Branch `contact-redistribution`, created 2026-10-23 from `borrowed-dexterity` (9086cb8). Plan:
-`BORROWED_DEXTERITY_CONTACT_REDISTRIBUTION_PLAN.md`. Every path below was checked in the live checkout.
+`docs/contact_redistribution/PLAN.md`. Every path below was checked in the live checkout.
 
 ## Paths named in the plan vs. the checkout
 
