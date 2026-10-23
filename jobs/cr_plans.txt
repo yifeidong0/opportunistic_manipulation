@@ -1,4 +1,5 @@
 # contact-redistribution planning jobs (GPU, sequential)
+cr_plan_c1_jaw 6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --cuboid cuboid_01 --effector jaw --wall wall
 cr_plan_c2_jaw 6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --cuboid cuboid_02 --effector jaw --wall wall
 cr_plan_c1_spat 6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --cuboid cuboid_01 --effector tool:033_spatula --wall wall --methods functional goal_only
 cr_plan_c2_spat 6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --cuboid cuboid_02 --effector tool:033_spatula --wall wall --methods functional goal_only

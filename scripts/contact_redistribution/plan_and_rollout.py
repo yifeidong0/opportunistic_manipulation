@@ -115,6 +115,13 @@ def main():
                 # baselines do not use functional assignments: one unconstrained run (the graph is irrelevant to their cost)
                 continue
             pc = PL.PlannerConfig(method=method, K=a.K, pop=a.pop, iters=a.iters, seed=a.seed)
+            pf = out / f"{method}_{g.graph_id.replace('+', '_')}.json"
+            if pf.exists():      # resume: a finished (method, graph) run is reused, never recomputed
+                sp = StudentPlan.load(pf)
+                per_graph.append(dict(graph=g.graph_id, cost=sp.predicted["cost"], planning_success=bool(sp.predicted["planning_rollout"]["success"]),
+                                      heldout=sp.measured["heldout"], time_s=sp.meta["time_s"], P=[[p["face"], p["s"], p["h"], p["delta"], p["dist"], p["speed"]] for p in sp.phases]))
+                print(f"== {method} {g.graph_id}: resumed from {pf}", flush=True)
+                continue
             pl = PL.CEMPlanner(env, cfg, fg, pc, g, phases=phases, teacher=tsum)
             best = pl.optimize()
             summ, per_env = heldout_verify(pl, best["P"], seeds_h)
@@ -122,7 +129,7 @@ def main():
                              phases=[dict(face=int(p[0]), s=float(p[1]), h=float(p[2]), delta=float(p[3]), dist=float(p[4]), speed=float(p[5])) for p in best["P"]],
                              method=method, predicted=dict(cost=best["cost"], planning_rollout=best["m"], cem_log=best["log"]),
                              measured=dict(heldout=summ, per_env=per_env), meta=dict(seed=a.seed, budget=results["budget"], time_s=best["time_s"], git=results["git"]))
-            sp.save(out / f"{method}_{g.graph_id.replace('+', '_')}.json")
+            sp.save(pf)
             per_graph.append(dict(graph=g.graph_id, cost=best["cost"], planning_success=bool(best["m"]["success"]), heldout=summ, time_s=best["time_s"], P=best["P"].tolist()))
             print(f"== {method} {g.graph_id}: cost {best['cost']:.3f} plan-success {best['m']['success']} heldout {summ['success_rate']:.2f} yaw {summ['yaw_err_deg_mean']:.1f}", flush=True)
         bestg = min(per_graph, key=lambda r: r["cost"])
