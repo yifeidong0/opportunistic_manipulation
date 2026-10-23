@@ -1,0 +1,156 @@
+{
+ "video_01": {
+  "cuboid": "cuboid_01",
+  "dims_true": [
+   0.12,
+   0.1,
+   0.06
+  ],
+  "dims_annotated": [
+   0.1248,
+   0.104,
+   0.06
+  ],
+  "reproj": {
+   "mean": 0.014707071786244702,
+   "max": 0.048115236835351106
+  },
+  "n_phases_T0": 5,
+  "n_phases_T1": 4,
+  "sensitivity": [
+   {
+    "noise_px": 0.0,
+    "n_phases": 4,
+    "n_rotation_phases": 1,
+    "rotation_dyaw_deg": [
+     87.2
+    ],
+    "reproj_mean_m": 0.0141747940229398,
+    "dims_m": [
+     0.1207,
+     0.1023,
+     0.06
+    ]
+   },
+   {
+    "noise_px": 6.0,
+    "n_phases": 4,
+    "n_rotation_phases": 1,
+    "rotation_dyaw_deg": [
+     87.2
+    ],
+    "reproj_mean_m": 0.016221113432435562,
+    "dims_m": [
+     0.1207,
+     0.1023,
+     0.06
+    ]
+   },
+   {
+    "noise_px": 15.0,
+    "n_phases": 4,
+    "n_rotation_phases": 1,
+    "rotation_dyaw_deg": [
+     87.2
+    ],
+    "reproj_mean_m": 0.019480839381838172,
+    "dims_m": [
+     0.1207,
+     0.1023,
+     0.06
+    ]
+   },
+   {
+    "noise_px": 30.0,
+    "n_phases": 4,
+    "n_rotation_phases": 1,
+    "rotation_dyaw_deg": [
+     87.2
+    ],
+    "reproj_mean_m": 0.016486538927576153,
+    "dims_m": [
+     0.1207,
+     0.1023,
+     0.06
+    ]
+   }
+  ]
+ },
+ "video_02": {
+  "cuboid": "cuboid_02",
+  "dims_true": [
+   0.15,
+   0.095,
+   0.045
+  ],
+  "dims_annotated": [
+   0.1548,
+   0.099,
+   0.045
+  ],
+  "reproj": {
+   "mean": 0.014093227037739848,
+   "max": 0.04561523683535111
+  },
+  "n_phases_T0": 5,
+  "n_phases_T1": 4,
+  "sensitivity": [
+   {
+    "noise_px": 0.0,
+    "n_phases": 4,
+    "n_rotation_phases": 1,
+    "rotation_dyaw_deg": [
+     87.2
+    ],
+    "reproj_mean_m": 0.013666684592135492,
+    "dims_m": [
+     0.1507,
+     0.0973,
+     0.045
+    ]
+   },
+   {
+    "noise_px": 6.0,
+    "n_phases": 4,
+    "n_rotation_phases": 1,
+    "rotation_dyaw_deg": [
+     87.2
+    ],
+    "reproj_mean_m": 0.015608714157269638,
+    "dims_m": [
+     0.1507,
+     0.0973,
+     0.045
+    ]
+   },
+   {
+    "noise_px": 15.0,
+    "n_phases": 4,
+    "n_rotation_phases": 1,
+    "rotation_dyaw_deg": [
+     87.2
+    ],
+    "reproj_mean_m": 0.019678063798128642,
+    "dims_m": [
+     0.1507,
+     0.0973,
+     0.045
+    ]
+   },
+   {
+    "noise_px": 30.0,
+    "n_phases": 4,
+    "n_rotation_phases": 1,
+    "rotation_dyaw_deg": [
+     87.2
+    ],
+    "reproj_mean_m": 0.019305639180569968,
+    "dims_m": [
+     0.1507,
+     0.0973,
+     0.045
+    ]
+   }
+  ]
+ }
+}

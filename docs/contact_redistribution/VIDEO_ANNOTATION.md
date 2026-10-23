@@ -1,0 +1,34 @@
+# Overhead human-video annotation schema (Track T1)
+
+Status (2026-10-23): **no real overhead cuboid videos exist in this checkout** (`video/` holds the ccom-dev mug /
+coffee / headset clips). The importer below is exercised on a *synthetic stand-in clip* rendered from the synthetic
+teacher (`scripts/contact_redistribution/run_teacher_import.py`), labelled as such in every output. When real clips
+arrive, drop them in `data/contact_redistribution/video_0X.mp4`, write the annotation JSON next to them and run the
+same script; nothing else changes. If no scale reference is visible, set `calibration.method = "relative"` and the
+record is produced in relative units (no centimetres are invented).
+
+```json
+{
+  "video": {"name": "video_01", "path": "video_01.mp4", "fps": 30, "width": 1280, "height": 720},
+  "calibration": {
+    "method": "ruler",                     // ruler | fiducial | known_object | relative
+    "reference_px": [[100, 650], [400, 650]], "reference_length_m": 0.30,   // two pixel points with a known distance
+    "origin_px": [640, 360], "image_y_down": true                           // world origin pixel; image y axis points down
+  },
+  "cuboid": {"dims_m": [0.12, 0.10, 0.06], "dims_sigma_m": [0.005, 0.005, 0.02],
+             "dims_method": "L, W from the top-face edges at a keyframe where the top face is parallel to the image plane; H from a side view / unknown (sigma large)"},
+  "keyframes": [
+    {"t": 0.00, "cube": {"center_px": [640, 360], "yaw_deg": 0.0, "corners_px": [[..],[..],[..],[..]]},
+     "contacts": [{"id": "thumb", "px": [600, 420], "active": true, "occluded": false},
+                  {"id": "index", "px": [700, 300], "active": true, "occluded": false},
+                  {"id": "palm",  "px": [640, 360], "active": true, "occluded": true}]},
+    ...
+  ],
+  "notes": "free text: phases seen by the annotator, airborne or on table, uncertainty"
+}
+```
+
+Rules: 5–10 keyframes per clip at contact onsets/offsets and motion extremes; everything between keyframes is
+linearly interpolated and flagged `source = "interpolated"`; fingertip heights on vertical faces and all forces are
+`unknown`; the palm is `occluded`. Outputs per video: `teacher_record.json`, `contact_tracks.json/.csv`,
+`overlay.mp4`, `diagnostics.json` (reprojection face distance of annotated contacts, coverage, calibration).

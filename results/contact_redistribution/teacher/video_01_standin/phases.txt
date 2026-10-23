@@ -1,0 +1,4 @@
+phase 0 [0.00-0.28s] hold dyaw=-0 deg  palm:support_weight, palm:stabilize_orientation  pairs=[]
+phase 1 [0.30-0.58s] hold dyaw=-1 deg  -  pairs=[]
+phase 2 [0.60-2.40s] yaw dyaw=+92 deg  index:drive_rotation, index:permit_slip_release, middle:drive_rotation, middle:permit_slip_release, palm:support_weight, palm:drive_rotation, thumb:drive_rotation, thumb:permit_slip_release  pairs=[]
+phase 3 [2.42-2.80s] hold dyaw=+0 deg  palm:support_weight  pairs=[]

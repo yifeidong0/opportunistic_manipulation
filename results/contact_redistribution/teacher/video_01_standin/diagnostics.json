@@ -1,0 +1,91 @@
+{
+ "n_keyframes": 6,
+ "n_frames": 141,
+ "contacts": [
+  "index",
+  "middle",
+  "palm",
+  "thumb"
+ ],
+ "reprojection_face_distance_m": {
+  "mean": 0.014707071786244702,
+  "max": 0.048115236835351106
+ },
+ "px_per_m": 1800.0,
+ "dims_m": [
+  0.1248,
+  0.104,
+  0.06
+ ],
+ "dims_sigma_m": [
+  0.004,
+  0.004,
+  0.02
+ ],
+ "calibration": "ruler",
+ "sensitivity": [
+  {
+   "noise_px": 0.0,
+   "n_phases": 4,
+   "n_rotation_phases": 1,
+   "rotation_dyaw_deg": [
+    87.2
+   ],
+   "reproj_mean_m": 0.0141747940229398,
+   "dims_m": [
+    0.1207,
+    0.1023,
+    0.06
+   ]
+  },
+  {
+   "noise_px": 6.0,
+   "n_phases": 4,
+   "n_rotation_phases": 1,
+   "rotation_dyaw_deg": [
+    87.2
+   ],
+   "reproj_mean_m": 0.016221113432435562,
+   "dims_m": [
+    0.1207,
+    0.1023,
+    0.06
+   ]
+  },
+  {
+   "noise_px": 15.0,
+   "n_phases": 4,
+   "n_rotation_phases": 1,
+   "rotation_dyaw_deg": [
+    87.2
+   ],
+   "reproj_mean_m": 0.019480839381838172,
+   "dims_m": [
+    0.1207,
+    0.1023,
+    0.06
+   ]
+  },
+  {
+   "noise_px": 30.0,
+   "n_phases": 4,
+   "n_rotation_phases": 1,
+   "rotation_dyaw_deg": [
+    87.2
+   ],
+   "reproj_mean_m": 0.016486538927576153,
+   "dims_m": [
+    0.1207,
+    0.1023,
+    0.06
+   ]
+  }
+ ],
+ "true_dims_m": [
+  0.12,
+  0.1,
+  0.06
+ ],
+ "phases_T0": "phase 0 [0.00-0.28s] hold dyaw=+0 deg  palm:support_weight, palm:stabilize_orientation  pairs=[]\nphase 1 [0.30-0.64s] hold dyaw=+0 deg  index:stabilize_orientation, index:permit_slip_release, middle:stabilize_orientation, middle:permit_slip_release, palm:support_weight, palm:stabilize_orientation, palm:permit_slip_release, thumb:stabilize_orientation, thumb:permit_slip_release  pairs=[['index', 'thumb', 0.5]]\nphase 2 [0.66-2.38s] yaw dyaw=+90 deg  index:support_weight, index:resist_translation, middle:drive_rotation, middle:permit_slip_release, thumb:support_weight, thumb:drive_rotation, thumb:resist_translation  pairs=[['index', 'thumb', 1.5], ['middle', 'thumb', 0.5941699999999999]]\nphase 3 [2.40-2.78s] hold dyaw=+0 deg  index:stabilize_orientation, index:permit_slip_release, middle:stabilize_orientation, middle:permit_slip_release, palm:support_weight, palm:stabilize_orientation, thumb:stabilize_orientation, thumb:permit_slip_release  pairs=[]\nphase 4 [2.80-3.00s] hold dyaw=+0 deg  palm:support_weight, palm:stabilize_orientation  pairs=[]",
+ "phases_T1": "phase 0 [0.00-0.28s] hold dyaw=-0 deg  palm:support_weight, palm:stabilize_orientation  pairs=[]\nphase 1 [0.30-0.58s] hold dyaw=-1 deg  -  pairs=[]\nphase 2 [0.60-2.40s] yaw dyaw=+92 deg  index:drive_rotation, index:permit_slip_release, middle:drive_rotation, middle:permit_slip_release, palm:support_weight, palm:drive_rotation, thumb:drive_rotation, thumb:permit_slip_release  pairs=[]\nphase 3 [2.42-2.80s] hold dyaw=+0 deg  palm:support_weight  pairs=[]"
+}
