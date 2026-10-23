@@ -1,0 +1,140 @@
+"""Gate 3/4 — automatic contact redistribution: for one (cuboid, effector, wall variant) run every method over the
+enumerated contact graphs with the same CEM budget, verify the best plan of every method on held-out starts
+(closed loop at phase boundaries), and record videos. Nothing preassigns a wall phase: graphs are candidates, the
+physics rollouts decide.
+
+  python plan_and_rollout.py --cuboid cuboid_01 --effector jaw --wall wall --methods functional goal_only trajectory_only direct_contact
+Outputs: results/contact_redistribution/plans/<cuboid>_<effector>_<wall>/{plans.json, <method>_<graph>.json, videos/}
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from bdex.contact_redistribution import planner as PL
+from bdex.contact_redistribution.executor import PlanRunner
+from bdex.contact_redistribution.phase_inference import infer_phases
+from bdex.contact_redistribution.schemas import StudentPlan, TeacherRecord
+from bdex.contact_redistribution.video import frame, label, write_mp4
+from bdex.envs.cube_contact_transfer import CFG_DIR, load_config, make_env
+
+TEACHER = Path("results/contact_redistribution/teacher")
+
+
+def git_rev():
+    try:
+        return subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
+    except Exception:
+        return "?"
+
+
+def heldout_verify(planner: PL.CEMPlanner, P, seeds):
+    n = planner.n
+    Pn = np.repeat(P[None], n, 0)
+    m, _ = planner.rollout(Pn, seeds=list(seeds)[:n])
+    k = len(seeds)
+    out = {key: v[:k].tolist() if v.ndim == 1 else None for key, v in m.items() if key != "yaw_hist"}
+    out = {key: v for key, v in out.items() if v is not None}
+    summ = dict(n=k, success_rate=float(m["success"][:k].mean()), strict_yaw_rate=float((m["yaw_err_deg"][:k] <= 5).mean()),
+                yaw_err_deg_mean=float(m["yaw_err_deg"][:k].mean()), yaw_err_deg_median=float(np.median(m["yaw_err_deg"][:k])),
+                d_xy_mean=float(m["d_xy"][:k].mean()), tilt_deg_mean=float(m["tilt_deg"][:k].mean()), fail_rate=float(m["fail"][:k].mean()),
+                wall_used_rate=float((m["wall"][:k].max(1) > 0).mean()), n_transitions_mean=float(m["n_transitions"][:k].mean()),
+                max_f_robot_max=float(m["max_f_robot"][:k].max()), max_f_wall_max=float(m["max_f_wall"][:k].max()),
+                physics_violation_rate=float(m["physics_violation"][:k].mean()), unsafe_impulse_rate=float(m["unsafe_impulse"][:k].mean()),
+                yaw_progress_mean=float(m["yaw_progress"][:k].mean()))
+    return summ, out
+
+
+def record_video(cfg_kw, P, seed, path, title):
+    """Replay a plan on a 1-env CPU render environment (its own outcome is shown in the label)."""
+    env = make_env(1, "physx_cpu", render=True, **cfg_kw)
+    u = env.unwrapped
+    fg = json.loads((CFG_DIR / "finger_geometry.json").read_text())
+    runner = PlanRunner(env, u.dims, fg)
+    env.reset(seed=int(seed))
+    runner.set_plans(torch.as_tensor(P[None]))
+    frames = []
+    info = None
+    for t in range(200):
+        obs, r, term, trunc, info, a = runner.step()
+        if t % 2 == 0:
+            frames.append(label(frame(env), [title, f"t={t/20:.1f}s phase={int(runner.phase[0])} yaw_err={float(info['yaw_err_deg'][0]):.1f} deg f_robot={float(info['f_robot'][0]):.1f}N f_wall={float(info['f_wall'][0]):.1f}N",
+                                             f"success={bool(info['success'][0])} fail={bool(info['fail'][0])} (CPU replay)"]))
+    write_mp4(path, frames, fps=10)
+    env.close()
+    return dict(success=bool(info["success"][0]), yaw_err_deg=float(info["yaw_err_deg"][0]), fail=bool(info["fail"][0]))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cuboid", default="cuboid_01")
+    ap.add_argument("--effector", default="jaw")
+    ap.add_argument("--wall", default="wall")
+    ap.add_argument("--methods", nargs="+", default=["functional", "goal_only", "trajectory_only", "direct_contact"])
+    ap.add_argument("--proposer", default="agent", choices=["agent", "enumerator"])
+    ap.add_argument("--pop", type=int, default=64)
+    ap.add_argument("--iters", type=int, default=6)
+    ap.add_argument("--K", type=int, default=2)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--heldout", type=int, default=32)
+    ap.add_argument("--teacher", default=None, help="teacher record dir (default: synthetic_<cuboid>)")
+    ap.add_argument("--tag", default="")
+    ap.add_argument("--no-video", action="store_true")
+    a = ap.parse_args()
+    cfg = load_config()
+    out = Path("results/contact_redistribution/plans") / f"{a.cuboid}_{a.effector.replace(':', '-')}_{a.wall}{a.tag}"
+    out.mkdir(parents=True, exist_ok=True)
+    tdir = Path(a.teacher) if a.teacher else TEACHER / f"synthetic_{a.cuboid}"
+    rec = TeacherRecord.load(tdir / "teacher_record.json")
+    phases = infer_phases(rec)
+    tsum = PL.teacher_summary(rec, phases)
+    req = PL.required_functions(phases)
+    cfg_kw = dict(cuboid=a.cuboid, effector=a.effector, wall=a.wall)
+    env = make_env(a.pop, "physx_cuda", render=False, **cfg_kw)
+    u = env.unwrapped
+    fg = json.loads((CFG_DIR / "finger_geometry.json").read_text())
+    sources = PL.student_sources(cfg, a.wall, a.effector)
+    graphs = PL.agent_propose(sources, req, phases) if a.proposer == "agent" else PL.enumerate_graphs(sources, req)
+    seeds_h = list(range(cfg["eval"]["heldout_seeds_start"], cfg["eval"]["heldout_seeds_start"] + a.heldout))
+    results = dict(cuboid=a.cuboid, effector=a.effector, wall=a.wall, proposer=a.proposer, required_functions=req, teacher=str(tdir),
+                   graphs=[g.to_dict() for g in graphs], budget=dict(pop=a.pop, iters=a.iters, K=a.K, rollouts=a.pop * a.iters),
+                   git=git_rev(), methods={})
+    for method in a.methods:
+        per_graph = []
+        for g in graphs:
+            if method in ("goal_only", "trajectory_only", "direct_contact") and g is not graphs[0]:
+                # baselines do not use functional assignments: one unconstrained run (the graph is irrelevant to their cost)
+                continue
+            pc = PL.PlannerConfig(method=method, K=a.K, pop=a.pop, iters=a.iters, seed=a.seed)
+            pl = PL.CEMPlanner(env, cfg, fg, pc, g, phases=phases, teacher=tsum)
+            best = pl.optimize()
+            summ, per_env = heldout_verify(pl, best["P"], seeds_h)
+            sp = StudentPlan(plan_id=f"{method}_{g.graph_id}", graph=g.to_dict(), effector=a.effector,
+                             phases=[dict(face=int(p[0]), s=float(p[1]), h=float(p[2]), delta=float(p[3]), dist=float(p[4]), speed=float(p[5])) for p in best["P"]],
+                             method=method, predicted=dict(cost=best["cost"], planning_rollout=best["m"], cem_log=best["log"]),
+                             measured=dict(heldout=summ, per_env=per_env), meta=dict(seed=a.seed, budget=results["budget"], time_s=best["time_s"], git=results["git"]))
+            sp.save(out / f"{method}_{g.graph_id.replace('+', '_')}.json")
+            per_graph.append(dict(graph=g.graph_id, cost=best["cost"], planning_success=bool(best["m"]["success"]), heldout=summ, time_s=best["time_s"], P=best["P"].tolist()))
+            print(f"== {method} {g.graph_id}: cost {best['cost']:.3f} plan-success {best['m']['success']} heldout {summ['success_rate']:.2f} yaw {summ['yaw_err_deg_mean']:.1f}", flush=True)
+        bestg = min(per_graph, key=lambda r: r["cost"])
+        results["methods"][method] = dict(per_graph=per_graph, best_graph=bestg["graph"], heldout=bestg["heldout"], planning_success=bestg["planning_success"], P=bestg["P"])
+        (out / "plans.json").write_text(json.dumps(results, indent=1))
+    env.close()
+    if not a.no_video:
+        vd = out / "videos"; vd.mkdir(exist_ok=True)
+        for method, r in results["methods"].items():
+            v = record_video(cfg_kw, np.array(r["P"], np.float32), seeds_h[0], vd / f"{method}.mp4", f"{method} / {r['best_graph']} / {a.cuboid} {a.effector} {a.wall}")
+            r["video"] = dict(path=str(vd / f"{method}.mp4"), **v)
+        (out / "plans.json").write_text(json.dumps(results, indent=1))
+    print(json.dumps({m: dict(best_graph=r["best_graph"], heldout_success=r["heldout"]["success_rate"], yaw=r["heldout"]["yaw_err_deg_mean"]) for m, r in results["methods"].items()}, indent=1))
+
+
+if __name__ == "__main__":
+    main()

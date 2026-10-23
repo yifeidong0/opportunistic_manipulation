@@ -16,6 +16,7 @@ from bdex.contact_redistribution.geometry import (quat_conj_torch, quat_mul_torc
                                                   top_down_quat_torch)
 
 ROT_SIGN = -1.0   # ManiSkill PDEEPose multiplies the normalized rotation by rot_lower (negative): measured, see validate_cube_env
+TRACK_GAIN = 2.5  # the arm PD realizes ~40% of a commanded delta within one control step (measured in validate_cube_env step 7)
 
 
 def delta_action(p_now, q_now, p_goal, q_goal, pos_step, rot_step, jaw: torch.Tensor | float = 1.0, gain=1.0):
@@ -103,7 +104,7 @@ class WaypointFollower:
         dist = torch.linalg.norm(d, dim=-1, keepdim=True)
         step = (speed * self.dt).unsqueeze(-1)
         p_sub = torch.where(dist > step, p_now + d / dist.clamp(min=1e-9) * step, p_g)
-        a = delta_action(p_now, q_now, p_sub, q_g, self.pos_step, self.rot_step, self.jaw, gain=1.0)
+        a = delta_action(p_now, q_now, p_sub, q_g, self.pos_step, self.rot_step, self.jaw, gain=TRACK_GAIN)
         a[self.done] = 0.0
         a[self.done, 6] = self.jaw[self.done, 0]
         # progress bookkeeping
@@ -123,3 +124,113 @@ def top_down_pose(p, yaw):
     """(p, q) tensors for a top-down TCP pose with jaw-frame yaw (batched or scalar)."""
     yaw = torch.as_tensor(yaw, dtype=torch.float32)
     return torch.as_tensor(p, dtype=torch.float32), top_down_quat_torch(yaw.reshape(-1)).reshape(*yaw.shape, 4)
+
+
+# ------------------------------------------------------------------------------------------------ plan execution
+
+class PlanRunner:
+    """Executes per-env contact plans (K push phases, see schemas.PushPhaseParams) through the WaypointFollower.
+
+    Waypoints of a phase are computed when the phase starts, from the cuboid pose measured at that moment
+    (state-conditioned reference controller). Effector contact frame: for the jaw, the leading outer finger face
+    (finger_geometry.json); for a grasped tool, the tool's functional contact frame from its preflight record."""
+
+    def __init__(self, env, dims, finger_geom: dict, effector_offset: dict | None = None, z_clear=0.10):
+        self.env, self.u = env, env.unwrapped
+        self.fol = WaypointFollower(env)
+        self.n, self.dev = self.fol.n, self.fol.dev
+        self.dims = torch.as_tensor(dims, dtype=torch.float32, device=self.dev)
+        self.pad_tip_z = float(finger_geom["pad_tip_z"])
+        self.lead = float(finger_geom["outer_half_y"])            # distance TCP -> leading finger face along TCP y
+        self.eff = effector_offset                                # tool: dict(p_tcp_E=[..], lead=..., tip_z=...)
+        self.z_clear = z_clear
+        self.K = 0
+        self.params = None
+        self.phase = torch.zeros(self.n, dtype=torch.int32, device=self.dev)
+        self.phase_start_yaw = torch.zeros(self.n, 3, device=self.dev)
+        self.finished = torch.zeros(self.n, dtype=torch.bool, device=self.dev)
+        self.wall_in_phase = torch.zeros(self.n, 3, dtype=torch.bool, device=self.dev)
+        self.yaw_in_phase = torch.zeros(self.n, 3, device=self.dev)
+        self.contact_in_phase = torch.zeros(self.n, 3, dtype=torch.bool, device=self.dev)
+        self.t = 0
+
+    def set_plans(self, params: torch.Tensor):
+        """params: (n, K, 6) = face, s, h, delta, dist, speed per phase."""
+        self.params = params.to(self.dev)
+        self.K = params.shape[1]
+        self.phase[:] = 0
+        self.finished[:] = False
+        self.fol.clear()
+        self.fol.jaw[:] = 1.0
+        self.wall_in_phase[:] = False
+        self.yaw_in_phase[:] = 0.0
+        self.contact_in_phase[:] = False
+        self.t = 0
+
+    def _phase_waypoints(self, mask: torch.Tensor, k: torch.Tensor):
+        """Append the waypoints of phase k (per env) for envs in mask, from the current cuboid pose."""
+        from bdex.contact_redistribution.geometry import quat_to_mat_torch
+        from bdex.envs.cube_contact_transfer import quat_to_euler_zyx
+        ar = torch.arange(self.n, device=self.dev)
+        P = self.params[ar, k.clamp(max=self.K - 1)]
+        face = P[:, 0].long().clamp(0, 3)
+        s, h, delta, dist, speed = P[:, 1], P[:, 2], P[:, 3], P[:, 4], P[:, 5]
+        L, W, H = self.dims
+        pc, qc = self.u.cube.pose.p, self.u.cube.pose.q
+        R = quat_to_mat_torch(qc)
+        normals = torch.tensor([[1, 0, 0], [0, 1, 0], [-1, 0, 0], [0, -1, 0]], device=self.dev, dtype=torch.float32)[face]
+        tangents = torch.tensor([[0, 1, 0], [-1, 0, 0], [0, -1, 0], [1, 0, 0]], device=self.dev, dtype=torch.float32)[face]
+        half_n = torch.where(face % 2 == 0, L / 2, W / 2)
+        half_t = torch.where(face % 2 == 0, W / 2, L / 2)
+        p_obj = normals * half_n[:, None] + tangents * (s * half_t)[:, None]
+        p_obj[:, 2] = (h - 0.5) * H
+        c = pc + (R @ p_obj[..., None]).squeeze(-1)
+        n_in = -(R @ normals[..., None]).squeeze(-1)
+        cz, sz = torch.cos(delta), torch.sin(delta)
+        u = torch.stack([cz * n_in[:, 0] - sz * n_in[:, 1], sz * n_in[:, 0] + cz * n_in[:, 1], torch.zeros_like(cz)], -1)
+        u = u / torch.linalg.norm(u, dim=-1, keepdim=True)
+        yaw_tcp = torch.atan2(u[:, 0], -u[:, 1])
+        q = top_down_quat_torch(yaw_tcp)
+        lead = self.lead if self.eff is None else float(self.eff["lead"])
+        tip_z = self.pad_tip_z if self.eff is None else float(self.eff["tip_z"])
+        z_tcp = (h * H).clamp(min=0.012 + tip_z) + 0.0
+        z_tcp = z_tcp.clamp(min=0.008 + tip_z)
+        pre = c - u * (lead + 0.03); pre[:, 2] = z_tcp
+        hi = pre.clone(); hi[:, 2] = self.z_clear
+        touch = c - u * lead; touch[:, 2] = z_tcp
+        end = touch + u * dist[:, None]; end[:, 2] = z_tcp
+        ret = end - u * 0.02; ret[:, 2] = self.z_clear
+        self.fol.append(mask, hi, q, speed=0.3, tol=0.01, timeout=50, hold=1, tag=1)
+        self.fol.append(mask, pre, q, speed=0.15, tol=0.006, timeout=40, hold=2, tag=1)
+        self.fol.append(mask, end, q, speed=speed.clamp(0.02, 0.15), tol=0.004, timeout=80, hold=6, tag=2)
+        self.fol.append(mask, ret, q, speed=0.3, tol=0.01, timeout=40, hold=2, tag=3)
+        yaw, _, _ = quat_to_euler_zyx(qc)
+        self.phase_start_yaw[mask, k[mask].clamp(max=2)] = yaw[mask]
+
+    def step(self, info_prev=None):
+        """Schedule phases, act, step the env. Returns (obs, rew, term, trunc, info, action)."""
+        from bdex.envs.cube_contact_transfer import quat_to_euler_zyx
+        need = self.fol.done & ~self.finished
+        start = need & (self.phase < self.K)
+        if start.any():
+            self._phase_waypoints(start, self.phase)
+            self.phase = torch.where(start, self.phase + 1, self.phase)
+        done_all = need & (self.phase >= self.K)
+        if done_all.any():       # final retreat to a safe pose, then idle (hold for the success predicate)
+            tcp = self.u.agent.tcp.pose
+            p = tcp.p.clone(); p[:, 2] = self.z_clear + 0.05
+            self.fol.append(done_all, p, tcp.q, speed=0.3, tol=0.01, timeout=40, hold=1, tag=4)
+            self.finished |= done_all
+        a = self.fol.act()
+        out = self.env.step(a)
+        info = out[4]
+        # bookkeeping of what happened during the push waypoint (tag 2) of each phase
+        k = (self.phase - 1).clamp(0, 2)
+        ar = torch.arange(self.n, device=self.dev)
+        pushing = self.fol.current_tag() == 2
+        self.wall_in_phase[ar, k] |= pushing & info["wall_contacted"] & (info["f_wall"] > 0.5)
+        self.contact_in_phase[ar, k] |= pushing & (info["f_robot"] > 0.5)
+        yaw, _, _ = quat_to_euler_zyx(self.u.cube.pose.q)
+        self.yaw_in_phase[ar, k] = torch.atan2(torch.sin(yaw - self.phase_start_yaw[ar, k]), torch.cos(yaw - self.phase_start_yaw[ar, k]))
+        self.t += 1
+        return out + (a,)
