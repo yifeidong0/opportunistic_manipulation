@@ -27,6 +27,8 @@ def load(demo_dir, gamma=0.99, reward_scale=0.1, split="train"):
         for t in reversed(range(T)):
             acc = rew[t] * reward_scale + gamma * acc; g[t] = acc
         O.append(d["obs"]); A.append(np.clip(d["act"], -1, 1)); G.append(g); n += 1
+    if not O:
+        return np.zeros((0, 1), np.float32), np.zeros((0, 7), np.float32), np.zeros(0, np.float32), 0
     return np.concatenate(O), np.concatenate(A), np.concatenate(G), n
 
 
@@ -54,7 +56,7 @@ if __name__ == "__main__":
         opt.zero_grad(); (la + lc).backward(); opt.step()
         if it % 500 == 0 or it == a.iters - 1:
             with torch.no_grad():
-                lv = ((agent.actor_mean(Ov) - Av) ** 2).mean().item() if len(Ov) else float("nan")
+                lv = ((agent.actor_mean(Ov) - Av) ** 2).mean().item() if len(Ov) and Ov.shape[1] == O.shape[1] else float("nan")
             log.append(dict(it=it, actor_mse=float(la), critic_mse=float(lc), val_actor_mse=lv)); print(log[-1], flush=True)
     with torch.no_grad():
         agent.actor_logstd.fill_(-1.5)

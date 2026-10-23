@@ -142,7 +142,9 @@ class PlanRunner:
         self.dims = torch.as_tensor(dims, dtype=torch.float32, device=self.dev)
         self.pad_tip_z = float(finger_geom["pad_tip_z"])
         self.lead = float(finger_geom["outer_half_y"])            # distance TCP -> leading finger face along TCP y
-        self.eff = effector_offset                                # tool: dict(p_tcp_E=[..], lead=..., tip_z=...)
+        if effector_offset is None and getattr(self.u, "tool", None) is not None and self.u.preflight is not None:
+            effector_offset = self.u.preflight.get("effector_offset")
+        self.eff = effector_offset                                # tool: dict(x_off, lead, z_off, tip_z) in the TCP frame
         self.z_clear = z_clear
         self.K = 0
         self.params = None
@@ -193,8 +195,11 @@ class PlanRunner:
         q = top_down_quat_torch(yaw_tcp)
         lead = self.lead if self.eff is None else float(self.eff["lead"])
         tip_z = self.pad_tip_z if self.eff is None else float(self.eff["tip_z"])
-        z_tcp = (h * H).clamp(min=0.012 + tip_z) + 0.0
-        z_tcp = z_tcp.clamp(min=0.008 + tip_z)
+        x_off = 0.0 if self.eff is None else float(self.eff["x_off"])
+        z_off = 0.0 if self.eff is None else float(self.eff["z_off"])
+        z_tcp = (h * H + z_off).clamp(min=0.008 + tip_z)
+        x_tcp = torch.stack([torch.cos(yaw_tcp), torch.sin(yaw_tcp), torch.zeros_like(yaw_tcp)], -1)
+        c = c - x_tcp * x_off                                     # functional point offset along the TCP x axis
         pre = c - u * (lead + 0.03); pre[:, 2] = z_tcp
         hi = pre.clone(); hi[:, 2] = self.z_clear
         touch = c - u * lead; touch[:, 2] = z_tcp

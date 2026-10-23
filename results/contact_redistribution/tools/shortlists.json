@@ -1,0 +1,1204 @@
+{
+ "agent": [
+  {
+   "id": "033_spatula",
+   "score": 5.5,
+   "rationale": "reach 28 cm extends the jaw's reach past the wall; light (~323 g estimated): small grasp wrench; thin handle (26 mm): deep pad engagement; handle wide enough against twisting in the pads; elongated: functional end far from the grasp",
+   "geometry": {
+    "id": "033_spatula",
+    "graspable": true,
+    "grasp_thickness": 0.026182344504862308,
+    "grasp_width": 0.023968099915552314,
+    "length": 0.3112995139129958,
+    "reach": 0.2812995139129958,
+    "grasp_center": [
+     -0.1254,
+     0.0085,
+     -0.0013
+    ],
+    "functional_center": [
+     0.1411,
+     -0.0026,
+     -0.012
+    ],
+    "R_tool": [
+     [
+      0.99914,
+      0.0,
+      0.02432
+     ],
+     [
+      -0.04147,
+      -0.77611,
+      0.63005
+     ],
+     [
+      -0.00236,
+      -0.63059,
+      -0.77544
+     ]
+    ],
+    "n_vertices": 2803,
+    "reason": ""
+   }
+  },
+  {
+   "id": "031_spoon",
+   "score": 5.5,
+   "rationale": "reach 17 cm extends the jaw's reach past the wall; light (~63 g estimated): small grasp wrench; thin handle (18 mm): deep pad engagement; handle wide enough against twisting in the pads; elongated: functional end far from the grasp",
+   "geometry": {
+    "id": "031_spoon",
+    "graspable": true,
+    "grasp_thickness": 0.017780161282196852,
+    "grasp_width": 0.017957182673277776,
+    "length": 0.19719077898483758,
+    "reach": 0.16719077898483758,
+    "grasp_center": [
+     0.0683,
+     0.0085,
+     -0.001
+    ],
+    "functional_center": [
+     -0.0875,
+     -0.0021,
+     -0.0029
+    ],
+    "R_tool": [
+     [
+      -0.99713,
+      -0.20493,
+      -0.03473
+     ],
+     [
+      -0.07319,
+      -0.71724,
+      0.66009
+     ],
+     [
+      0.01953,
+      0.66601,
+      0.70018
+     ]
+    ],
+    "n_vertices": 777,
+    "reason": ""
+   }
+  },
+  {
+   "id": "032_knife",
+   "score": 5.0,
+   "rationale": "reach 19 cm extends the jaw's reach past the wall; light (~25 g estimated): small grasp wrench; thin handle (4 mm): deep pad engagement; elongated: functional end far from the grasp",
+   "geometry": {
+    "id": "032_knife",
+    "graspable": true,
+    "grasp_thickness": 0.0038017401820723256,
+    "grasp_width": 0.0008417060802481582,
+    "length": 0.21508126518500797,
+    "reach": 0.18508126518500795,
+    "grasp_center": [
+     0.0775,
+     -0.0083,
+     0.0041
+    ],
+    "functional_center": [
+     -0.0956,
+     -0.0027,
+     -0.001
+    ],
+    "R_tool": [
+     [
+      -0.99992,
+      -0.10443,
+      -0.01128
+     ],
+     [
+      -0.01275,
+      0.37365,
+      0.92173
+     ],
+     [
+      -0.00126,
+      0.92167,
+      -0.37495
+     ]
+    ],
+    "n_vertices": 605,
+    "reason": ""
+   }
+  },
+  {
+   "id": "043_phillips_screwdriver",
+   "score": 5.0,
+   "rationale": "reach 19 cm extends the jaw's reach past the wall; light (~97 g estimated): small grasp wrench; thin handle (4 mm): deep pad engagement; elongated: functional end far from the grasp",
+   "geometry": {
+    "id": "043_phillips_screwdriver",
+    "graspable": true,
+    "grasp_thickness": 0.003918183855331622,
+    "grasp_width": 0.008101890191033464,
+    "length": 0.21789137704343534,
+    "reach": 0.18789137704343534,
+    "grasp_center": [
+     -0.0786,
+     -0.0024,
+     0.0022
+    ],
+    "functional_center": [
+     0.0988,
+     0.0,
+     -0.0002
+    ],
+    "R_tool": [
+     [
+      0.99993,
+      0.27555,
+      -0.01141
+     ],
+     [
+      0.00674,
+      -0.84604,
+      0.45364
+     ],
+     [
+      -0.00985,
+      -0.45639,
+      -0.84783
+     ]
+    ],
+    "n_vertices": 1161,
+    "reason": ""
+   }
+  },
+  {
+   "id": "044_flat_screwdriver",
+   "score": 5.0,
+   "rationale": "reach 19 cm extends the jaw's reach past the wall; light (~96 g estimated): small grasp wrench; thin handle (5 mm): deep pad engagement; elongated: functional end far from the grasp",
+   "geometry": {
+    "id": "044_flat_screwdriver",
+    "graspable": true,
+    "grasp_thickness": 0.004592237699778519,
+    "grasp_width": 0.00674210183964193,
+    "length": 0.21747472852924005,
+    "reach": 0.18747472852924005,
+    "grasp_center": [
+     -0.0786,
+     -0.0001,
+     -0.0055
+    ],
+    "functional_center": [
+     0.0993,
+     -0.0003,
+     0.001
+    ],
+    "R_tool": [
+     [
+      0.99925,
+      0.48917,
+      -0.03381
+     ],
+     [
+      -0.00677,
+      0.8656,
+      -0.08823
+     ],
+     [
+      0.03823,
+      0.10701,
+      0.86826
+     ]
+    ],
+    "n_vertices": 1326,
+    "reason": ""
+   }
+  }
+ ],
+ "agent_all": [
+  {
+   "id": "033_spatula",
+   "score": 5.5,
+   "rationale": "reach 28 cm extends the jaw's reach past the wall; light (~323 g estimated): small grasp wrench; thin handle (26 mm): deep pad engagement; handle wide enough against twisting in the pads; elongated: functional end far from the grasp",
+   "geometry": {
+    "id": "033_spatula",
+    "graspable": true,
+    "grasp_thickness": 0.026182344504862308,
+    "grasp_width": 0.023968099915552314,
+    "length": 0.3112995139129958,
+    "reach": 0.2812995139129958,
+    "grasp_center": [
+     -0.1254,
+     0.0085,
+     -0.0013
+    ],
+    "functional_center": [
+     0.1411,
+     -0.0026,
+     -0.012
+    ],
+    "R_tool": [
+     [
+      0.99914,
+      0.0,
+      0.02432
+     ],
+     [
+      -0.04147,
+      -0.77611,
+      0.63005
+     ],
+     [
+      -0.00236,
+      -0.63059,
+      -0.77544
+     ]
+    ],
+    "n_vertices": 2803,
+    "reason": ""
+   }
+  },
+  {
+   "id": "031_spoon",
+   "score": 5.5,
+   "rationale": "reach 17 cm extends the jaw's reach past the wall; light (~63 g estimated): small grasp wrench; thin handle (18 mm): deep pad engagement; handle wide enough against twisting in the pads; elongated: functional end far from the grasp",
+   "geometry": {
+    "id": "031_spoon",
+    "graspable": true,
+    "grasp_thickness": 0.017780161282196852,
+    "grasp_width": 0.017957182673277776,
+    "length": 0.19719077898483758,
+    "reach": 0.16719077898483758,
+    "grasp_center": [
+     0.0683,
+     0.0085,
+     -0.001
+    ],
+    "functional_center": [
+     -0.0875,
+     -0.0021,
+     -0.0029
+    ],
+    "R_tool": [
+     [
+      -0.99713,
+      -0.20493,
+      -0.03473
+     ],
+     [
+      -0.07319,
+      -0.71724,
+      0.66009
+     ],
+     [
+      0.01953,
+      0.66601,
+      0.70018
+     ]
+    ],
+    "n_vertices": 777,
+    "reason": ""
+   }
+  },
+  {
+   "id": "032_knife",
+   "score": 5.0,
+   "rationale": "reach 19 cm extends the jaw's reach past the wall; light (~25 g estimated): small grasp wrench; thin handle (4 mm): deep pad engagement; elongated: functional end far from the grasp",
+   "geometry": {
+    "id": "032_knife",
+    "graspable": true,
+    "grasp_thickness": 0.0038017401820723256,
+    "grasp_width": 0.0008417060802481582,
+    "length": 0.21508126518500797,
+    "reach": 0.18508126518500795,
+    "grasp_center": [
+     0.0775,
+     -0.0083,
+     0.0041
+    ],
+    "functional_center": [
+     -0.0956,
+     -0.0027,
+     -0.001
+    ],
+    "R_tool": [
+     [
+      -0.99992,
+      -0.10443,
+      -0.01128
+     ],
+     [
+      -0.01275,
+      0.37365,
+      0.92173
+     ],
+     [
+      -0.00126,
+      0.92167,
+      -0.37495
+     ]
+    ],
+    "n_vertices": 605,
+    "reason": ""
+   }
+  },
+  {
+   "id": "043_phillips_screwdriver",
+   "score": 5.0,
+   "rationale": "reach 19 cm extends the jaw's reach past the wall; light (~97 g estimated): small grasp wrench; thin handle (4 mm): deep pad engagement; elongated: functional end far from the grasp",
+   "geometry": {
+    "id": "043_phillips_screwdriver",
+    "graspable": true,
+    "grasp_thickness": 0.003918183855331622,
+    "grasp_width": 0.008101890191033464,
+    "length": 0.21789137704343534,
+    "reach": 0.18789137704343534,
+    "grasp_center": [
+     -0.0786,
+     -0.0024,
+     0.0022
+    ],
+    "functional_center": [
+     0.0988,
+     0.0,
+     -0.0002
+    ],
+    "R_tool": [
+     [
+      0.99993,
+      0.27555,
+      -0.01141
+     ],
+     [
+      0.00674,
+      -0.84604,
+      0.45364
+     ],
+     [
+      -0.00985,
+      -0.45639,
+      -0.84783
+     ]
+    ],
+    "n_vertices": 1161,
+    "reason": ""
+   }
+  },
+  {
+   "id": "044_flat_screwdriver",
+   "score": 5.0,
+   "rationale": "reach 19 cm extends the jaw's reach past the wall; light (~96 g estimated): small grasp wrench; thin handle (5 mm): deep pad engagement; elongated: functional end far from the grasp",
+   "geometry": {
+    "id": "044_flat_screwdriver",
+    "graspable": true,
+    "grasp_thickness": 0.004592237699778519,
+    "grasp_width": 0.00674210183964193,
+    "length": 0.21747472852924005,
+    "reach": 0.18747472852924005,
+    "grasp_center": [
+     -0.0786,
+     -0.0001,
+     -0.0055
+    ],
+    "functional_center": [
+     0.0993,
+     -0.0003,
+     0.001
+    ],
+    "R_tool": [
+     [
+      0.99925,
+      0.48917,
+      -0.03381
+     ],
+     [
+      -0.00677,
+      0.8656,
+      -0.08823
+     ],
+     [
+      0.03823,
+      0.10701,
+      0.86826
+     ]
+    ],
+    "n_vertices": 1326,
+    "reason": ""
+   }
+  },
+  {
+   "id": "042_adjustable_wrench",
+   "score": 5.0,
+   "rationale": "reach 17 cm extends the jaw's reach past the wall; light (~66 g estimated): small grasp wrench; thin handle (1 mm): deep pad engagement; elongated: functional end far from the grasp",
+   "geometry": {
+    "id": "042_adjustable_wrench",
+    "graspable": true,
+    "grasp_thickness": 0.0010613622185981705,
+    "grasp_width": 0.005719339482553375,
+    "length": 0.20473763154585656,
+    "reach": 0.17473763154585653,
+    "grasp_center": [
+     -0.0263,
+     0.0696,
+     -0.0048
+    ],
+    "functional_center": [
+     -0.002,
+     -0.0887,
+     -0.0006
+    ],
+    "R_tool": [
+     [
+      0.09463,
+      -0.85091,
+      0.47779
+     ],
+     [
+      -0.99523,
+      -0.22503,
+      0.02459
+     ],
+     [
+      0.02389,
+      -0.47468,
+      -0.86814
+     ]
+    ],
+    "n_vertices": 700,
+    "reason": ""
+   }
+  },
+  {
+   "id": "048_hammer",
+   "score": 4.5,
+   "rationale": "reach 30 cm extends the jaw's reach past the wall; thin handle (11 mm): deep pad engagement; handle wide enough against twisting in the pads; elongated: functional end far from the grasp",
+   "geometry": {
+    "id": "048_hammer",
+    "graspable": true,
+    "grasp_thickness": 0.011196845546684323,
+    "grasp_width": 0.018665145275627067,
+    "length": 0.33346053747131865,
+    "reach": 0.3034605374713187,
+    "grasp_center": [
+     0.0487,
+     -0.1348,
+     -0.0124
+    ],
+    "functional_center": [
+     0.01,
+     0.1518,
+     -0.0012
+    ],
+    "R_tool": [
+     [
+      -0.13544,
+      -0.87183,
+      0.41056
+     ],
+     [
+      0.99078,
+      -0.26155,
+      0.05523
+     ],
+     [
+      0.00098,
+      0.41412,
+      0.89922
+     ]
+    ],
+    "n_vertices": 762,
+    "reason": ""
+   }
+  },
+  {
+   "id": "011_banana",
+   "score": 4.5,
+   "rationale": "reach 17 cm extends the jaw's reach past the wall; light (~185 g estimated): small grasp wrench; handle wide enough against twisting in the pads; elongated: functional end far from the grasp",
+   "geometry": {
+    "id": "011_banana",
+    "graspable": true,
+    "grasp_thickness": 0.03056682266842524,
+    "grasp_width": 0.025337948203854037,
+    "length": 0.19763688467555773,
+    "reach": 0.16763688467555773,
+    "grasp_center": [
+     0.004,
+     -0.0705,
+     -0.0005
+    ],
+    "functional_center": [
+     0.0055,
+     0.081,
+     -0.0048
+    ],
+    "R_tool": [
+     [
+      -0.08914,
+      0.64573,
+      -0.18953
+     ],
+     [
+      0.99599,
+      0.73798,
+      -0.02247
+     ],
+     [
+      -0.00774,
+      -0.19602,
+      -0.70892
+     ]
+    ],
+    "n_vertices": 1868,
+    "reason": ""
+   }
+  },
+  {
+   "id": "037_scissors",
+   "score": 4.0,
+   "rationale": "reach 18 cm extends the jaw's reach past the wall; light (~100 g estimated): small grasp wrench; thin handle (2 mm): deep pad engagement",
+   "geometry": {
+    "id": "037_scissors",
+    "graspable": true,
+    "grasp_thickness": 0.002269629987804469,
+    "grasp_width": 0.00229333082036913,
+    "length": 0.20506108871957396,
+    "reach": 0.17506108871957396,
+    "grasp_center": [
+     -0.0154,
+     0.0715,
+     -0.0008
+    ],
+    "functional_center": [
+     0.0076,
+     -0.0878,
+     -0.0002
+    ],
+    "R_tool": [
+     [
+      0.21657,
+      -0.74289,
+      0.64483
+     ],
+     [
+      -0.97626,
+      -0.10708,
+      0.1451
+     ],
+     [
+      -0.00267,
+      -0.6608,
+      -0.74844
+     ]
+    ],
+    "n_vertices": 1450,
+    "reason": ""
+   }
+  },
+  {
+   "id": "051_large_clamp",
+   "score": 3.5,
+   "rationale": "reach 14 cm extends the jaw's reach past the wall; light (~278 g estimated): small grasp wrench; handle wide enough against twisting in the pads",
+   "geometry": {
+    "id": "051_large_clamp",
+    "graspable": true,
+    "grasp_thickness": 0.053351411703796356,
+    "grasp_width": 0.0330098958385059,
+    "length": 0.17135914964866839,
+    "reach": 0.14135914964866836,
+    "grasp_center": [
+     -0.0081,
+     -0.0503,
+     -0.0004
+    ],
+    "functional_center": [
+     0.0144,
+     0.0739,
+     0.0019
+    ],
+    "R_tool": [
+     [
+      0.1129,
+      -0.69353,
+      -0.20799
+     ],
+     [
+      0.99339,
+      0.69353,
+      0.0078
+     ],
+     [
+      0.0205,
+      -0.19505,
+      0.76724
+     ]
+    ],
+    "n_vertices": 1714,
+    "reason": ""
+   }
+  },
+  {
+   "id": "029_plate",
+   "score": 3.5,
+   "rationale": "reach 23 cm extends the jaw's reach past the wall; thin handle (19 mm): deep pad engagement; handle wide enough against twisting in the pads",
+   "geometry": {
+    "id": "029_plate",
+    "graspable": true,
+    "grasp_thickness": 0.01895150984695143,
+    "grasp_width": 0.17699679205866126,
+    "length": 0.26106386360287814,
+    "reach": 0.23106386360287812,
+    "grasp_center": [
+     0.0962,
+     0.0274,
+     0.0068
+    ],
+    "functional_center": [
+     -0.1106,
+     -0.0333,
+     0.0084
+    ],
+    "R_tool": [
+     [
+      -0.96218,
+      0.06916,
+      0.2714
+     ],
+     [
+      -0.27237,
+      0.06916,
+      -0.95791
+     ],
+     [
+      -0.00488,
+      -0.99521,
+      -0.04771
+     ]
+    ],
+    "n_vertices": 2325,
+    "reason": ""
+   }
+  },
+  {
+   "id": "036_wood_block",
+   "score": 3.5,
+   "rationale": "reach 18 cm extends the jaw's reach past the wall; thin handle (11 mm): deep pad engagement; handle wide enough against twisting in the pads",
+   "geometry": {
+    "id": "036_wood_block",
+    "graspable": true,
+    "grasp_thickness": 0.011016583869203704,
+    "grasp_width": 0.09920370891430003,
+    "length": 0.21100910350801122,
+    "reach": 0.1810091035080112,
+    "grasp_center": [
+     -0.0151,
+     -0.0092,
+     -0.0739
+    ],
+    "functional_center": [
+     -0.0015,
+     -0.0014,
+     0.1002
+    ],
+    "R_tool": [
+     [
+      -0.00531,
+      -0.28776,
+      0.94349
+     ],
+     [
+      -0.01194,
+      -0.94539,
+      -0.28693
+     ],
+     [
+      0.99991,
+      0.15305,
+      0.00158
+     ]
+    ],
+    "n_vertices": 228,
+    "reason": ""
+   }
+  },
+  {
+   "id": "004_sugar_box",
+   "score": 3.5,
+   "rationale": "reach 15 cm extends the jaw's reach past the wall; light (~14 g estimated): small grasp wrench; handle wide enough against twisting in the pads",
+   "geometry": {
+    "id": "004_sugar_box",
+    "graspable": true,
+    "grasp_thickness": 0.06639490635469363,
+    "grasp_width": 0.04778900816571269,
+    "length": 0.18168271031698421,
+    "reach": 0.15168271031698422,
+    "grasp_center": [
+     0.0006,
+     -0.0125,
+     -0.0517
+    ],
+    "functional_center": [
+     -0.0046,
+     -0.0083,
+     0.0849
+    ],
+    "R_tool": [
+     [
+      -0.04021,
+      -0.35373,
+      0.67698
+     ],
+     [
+      -0.04758,
+      -0.70746,
+      -0.32844
+     ],
+     [
+      0.99806,
+      0.61186,
+      0.01162
+     ]
+    ],
+    "n_vertices": 257,
+    "reason": ""
+   }
+  },
+  {
+   "id": "019_pitcher_base",
+   "score": 3.5,
+   "rationale": "reach 22 cm extends the jaw's reach past the wall; light (~193 g estimated): small grasp wrench; handle wide enough against twisting in the pads",
+   "geometry": {
+    "id": "019_pitcher_base",
+    "graspable": true,
+    "grasp_thickness": 0.0618048389265082,
+    "grasp_width": 0.06474671690715011,
+    "length": 0.24767812254881874,
+    "reach": 0.21767812254881874,
+    "grasp_center": [
+     0.0013,
+     -0.0002,
+     -0.089
+    ],
+    "functional_center": [
+     -0.0026,
+     -0.0007,
+     0.1119
+    ],
+    "R_tool": [
+     [
+      0.03427,
+      0.57335,
+      -0.15505
+     ],
+     [
+      0.03968,
+      0.18696,
+      0.54522
+     ],
+     [
+      0.99862,
+      0.7977,
+      -0.01634
+     ]
+    ],
+    "n_vertices": 2096,
+    "reason": ""
+   }
+  },
+  {
+   "id": "025_mug",
+   "score": 2.5,
+   "rationale": "reach 9 cm; light (~289 g estimated): small grasp wrench; handle wide enough against twisting in the pads",
+   "geometry": {
+    "id": "025_mug",
+    "graspable": true,
+    "grasp_thickness": 0.03994323150204233,
+    "grasp_width": 0.044997199105142854,
+    "length": 0.11593629988125106,
+    "reach": 0.08593629988125107,
+    "grasp_center": [
+     0.0248,
+     -0.0244,
+     0.0006
+    ],
+    "functional_center": [
+     -0.0282,
+     0.0186,
+     -0.0043
+    ],
+    "R_tool": [
+     [
+      -0.77347,
+      -0.96734,
+      0.10443
+     ],
+     [
+      0.62682,
+      0.21496,
+      0.19489
+     ],
+     [
+      -0.09405,
+      0.13435,
+      0.44008
+     ]
+    ],
+    "n_vertices": 2124,
+    "reason": ""
+   }
+  },
+  {
+   "id": "021_bleach_cleanser",
+   "score": 2.5,
+   "rationale": "reach 23 cm extends the jaw's reach past the wall; handle wide enough against twisting in the pads",
+   "geometry": {
+    "id": "021_bleach_cleanser",
+    "graspable": true,
+    "grasp_thickness": 0.033552588693715274,
+    "grasp_width": 0.026454840705282992,
+    "length": 0.2593381514711166,
+    "reach": 0.22933815147111664,
+    "grasp_center": [
+     0.0038,
+     0.006,
+     0.0985
+    ],
+    "functional_center": [
+     -0.0011,
+     -0.0014,
+     -0.1156
+    ],
+    "R_tool": [
+     [
+      -0.02863,
+      0.45829,
+      0.03516
+     ],
+     [
+      -0.03956,
+      0.0,
+      -0.48319
+     ],
+     [
+      -0.99881,
+      -0.8888,
+      0.01813
+     ]
+    ],
+    "n_vertices": 1032,
+    "reason": ""
+   }
+  },
+  {
+   "id": "061_foam_brick",
+   "score": 2.5,
+   "rationale": "light (~76 g estimated): small grasp wrench; thin handle (23 mm): deep pad engagement; handle wide enough against twisting in the pads",
+   "geometry": {
+    "id": "061_foam_brick",
+    "graspable": true,
+    "grasp_thickness": 0.023226999665933265,
+    "grasp_width": 0.04176037165712635,
+    "length": 0.08543070441917067,
+    "reach": 0.05543070441917067,
+    "grasp_center": [
+     0.003,
+     0.0061,
+     0.0104
+    ],
+    "functional_center": [
+     -0.0009,
+     -0.0297,
+     0.0074
+    ],
+    "R_tool": [
+     [
+      -0.03593,
+      0.3291,
+      -0.43293
+     ],
+     [
+      -0.98962,
+      -0.77057,
+      0.06541
+     ],
+     [
+      0.13915,
+      0.54582,
+      0.35337
+     ]
+    ],
+    "n_vertices": 711,
+    "reason": ""
+   }
+  },
+  {
+   "id": "050_medium_clamp",
+   "score": 1.5,
+   "rationale": "light (~65 g estimated): small grasp wrench; handle wide enough against twisting in the pads",
+   "geometry": {
+    "id": "050_medium_clamp",
+    "graspable": true,
+    "grasp_thickness": 0.059470189601143364,
+    "grasp_width": 0.023950035692289172,
+    "length": 0.09368622893178694,
+    "reach": 0.06368622893178694,
+    "grasp_center": [
+     0.0239,
+     -0.0053,
+     -0.0001
+    ],
+    "functional_center": [
+     -0.025,
+     0.0036,
+     -0.0003
+    ],
+    "R_tool": [
+     [
+      -0.86633,
+      0.0,
+      -0.08651
+     ],
+     [
+      0.49923,
+      0.97898,
+      -0.17669
+     ],
+     [
+      -0.01564,
+      -0.20395,
+      -0.84812
+     ]
+    ],
+    "n_vertices": 1712,
+    "reason": ""
+   }
+  },
+  {
+   "id": "030_fork",
+   "score": -1,
+   "rationale": "rejected: no material at the grasp section"
+  },
+  {
+   "id": "040_large_marker",
+   "score": -1,
+   "rationale": "rejected: no material at the grasp section"
+  },
+  {
+   "id": "035_power_drill",
+   "score": -1,
+   "rationale": "rejected: grasp section 81 mm > jaw opening"
+  },
+  {
+   "id": "024_bowl",
+   "score": -1,
+   "rationale": "rejected: grasp section 120 mm > jaw opening"
+  }
+ ],
+ "heuristic": [
+  {
+   "id": "032_knife",
+   "score": 10.577068488487903,
+   "rationale": "heuristic: elongation",
+   "geometry": {
+    "id": "032_knife",
+    "graspable": true,
+    "grasp_thickness": 0.0038017401820723256,
+    "grasp_width": 0.0008417060802481582,
+    "length": 0.21508126518500797,
+    "reach": 0.18508126518500795,
+    "grasp_center": [
+     0.0775,
+     -0.0083,
+     0.0041
+    ],
+    "functional_center": [
+     -0.0956,
+     -0.0027,
+     -0.001
+    ],
+    "R_tool": [
+     [
+      -0.99992,
+      -0.10443,
+      -0.01128
+     ],
+     [
+      -0.01275,
+      0.37365,
+      0.92173
+     ],
+     [
+      -0.00126,
+      0.92167,
+      -0.37495
+     ]
+    ],
+    "n_vertices": 605,
+    "reason": ""
+   }
+  },
+  {
+   "id": "043_phillips_screwdriver",
+   "score": 6.097552101620398,
+   "rationale": "heuristic: elongation",
+   "geometry": {
+    "id": "043_phillips_screwdriver",
+    "graspable": true,
+    "grasp_thickness": 0.003918183855331622,
+    "grasp_width": 0.008101890191033464,
+    "length": 0.21789137704343534,
+    "reach": 0.18789137704343534,
+    "grasp_center": [
+     -0.0786,
+     -0.0024,
+     0.0022
+    ],
+    "functional_center": [
+     0.0988,
+     0.0,
+     -0.0002
+    ],
+    "R_tool": [
+     [
+      0.99993,
+      0.27555,
+      -0.01141
+     ],
+     [
+      0.00674,
+      -0.84604,
+      0.45364
+     ],
+     [
+      -0.00985,
+      -0.45639,
+      -0.84783
+     ]
+    ],
+    "n_vertices": 1161,
+    "reason": ""
+   }
+  },
+  {
+   "id": "044_flat_screwdriver",
+   "score": 6.042629283398753,
+   "rationale": "heuristic: elongation",
+   "geometry": {
+    "id": "044_flat_screwdriver",
+    "graspable": true,
+    "grasp_thickness": 0.004592237699778519,
+    "grasp_width": 0.00674210183964193,
+    "length": 0.21747472852924005,
+    "reach": 0.18747472852924005,
+    "grasp_center": [
+     -0.0786,
+     -0.0001,
+     -0.0055
+    ],
+    "functional_center": [
+     0.0993,
+     -0.0003,
+     0.001
+    ],
+    "R_tool": [
+     [
+      0.99925,
+      0.48917,
+      -0.03381
+     ],
+     [
+      -0.00677,
+      0.8656,
+      -0.08823
+     ],
+     [
+      0.03823,
+      0.10701,
+      0.86826
+     ]
+    ],
+    "n_vertices": 1326,
+    "reason": ""
+   }
+  },
+  {
+   "id": "031_spoon",
+   "score": 4.578537184947998,
+   "rationale": "heuristic: elongation",
+   "geometry": {
+    "id": "031_spoon",
+    "graspable": true,
+    "grasp_thickness": 0.017780161282196852,
+    "grasp_width": 0.017957182673277776,
+    "length": 0.19719077898483758,
+    "reach": 0.16719077898483758,
+    "grasp_center": [
+     0.0683,
+     0.0085,
+     -0.001
+    ],
+    "functional_center": [
+     -0.0875,
+     -0.0021,
+     -0.0029
+    ],
+    "R_tool": [
+     [
+      -0.99713,
+      -0.20493,
+      -0.03473
+     ],
+     [
+      -0.07319,
+      -0.71724,
+      0.66009
+     ],
+     [
+      0.01953,
+      0.66601,
+      0.70018
+     ]
+    ],
+    "n_vertices": 777,
+    "reason": ""
+   }
+  },
+  {
+   "id": "033_spatula",
+   "score": 3.6416946292229095,
+   "rationale": "heuristic: elongation",
+   "geometry": {
+    "id": "033_spatula",
+    "graspable": true,
+    "grasp_thickness": 0.026182344504862308,
+    "grasp_width": 0.023968099915552314,
+    "length": 0.3112995139129958,
+    "reach": 0.2812995139129958,
+    "grasp_center": [
+     -0.1254,
+     0.0085,
+     -0.0013
+    ],
+    "functional_center": [
+     0.1411,
+     -0.0026,
+     -0.012
+    ],
+    "R_tool": [
+     [
+      0.99914,
+      0.0,
+      0.02432
+     ],
+     [
+      -0.04147,
+      -0.77611,
+      0.63005
+     ],
+     [
+      -0.00236,
+      -0.63059,
+      -0.77544
+     ]
+    ],
+    "n_vertices": 2803,
+    "reason": ""
+   }
+  }
+ ]
+}
