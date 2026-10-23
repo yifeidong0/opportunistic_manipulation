@@ -1,0 +1,1623 @@
+{
+ "video": {
+  "name": "video_01",
+  "path": "reorient_1.mp4",
+  "fps": 29.909365558912388,
+  "width": 720,
+  "height": 1280
+ },
+ "calibration": {
+  "method": "hand_model_approximate",
+  "px_per_m": 3618.261835538985,
+  "origin_px": [
+   360.0,
+   640.0
+  ],
+  "image_y_down": true,
+  "sigma_rel": 0.4
+ },
+ "cuboid": {
+  "dims_m": [
+   0.09325464852389417,
+   0.05871583290860942,
+   0.020550541518013294
+  ],
+  "dims_sigma_m": [
+   0.03730185940955767,
+   0.02348633316344377,
+   0.020550541518013294
+  ],
+  "dims_method": "top-face minAreaRect median; H unobservable"
+ },
+ "keyframes": [
+  {
+   "t": 0.0,
+   "cube": {
+    "center_px": [
+     380.00006103515625,
+     715.0000610351562
+    ],
+    "yaw_deg": 57.80426788330077
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      255.12556314468384,
+      566.6154861450195
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      424.2998456954956,
+      552.1959686279297
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      494.038610458374,
+      612.3273468017578
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      528.6967849731445,
+      699.2240905761719
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      542.6497220993042,
+      854.2559814453125
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      101.26774549484253,
+      999.8786163330078
+     ],
+     "active": false,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 0.46808080808080804,
+   "cube": {
+    "center_px": [
+     384.0,
+     692.5
+    ],
+    "yaw_deg": 46.637472858871135
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      219.26002979278564,
+      549.4725036621094
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      443.0591297149658,
+      459.92610931396484
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      540.3363704681396,
+      621.6643142700195
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      591.9239616394043,
+      677.6194763183594
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      584.8936986923218,
+      780.0996398925781
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      99.89415407180786,
+      1014.5938873291016
+     ],
+     "active": false,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 0.9361616161616161,
+   "cube": {
+    "center_px": [
+     386.5,
+     686.0
+    ],
+    "yaw_deg": 54.66247201977031
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      224.0699815750122,
+      537.9290008544922
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      452.561616897583,
+      534.3927383422852
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      515.4208374023438,
+      654.4483184814453
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      607.6181030273438,
+      729.4013214111328
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      639.7634553909302,
+      837.6755523681641
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      108.24030876159668,
+      1022.4492645263672
+     ],
+     "active": false,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 1.4042424242424243,
+   "cube": {
+    "center_px": [
+     464.0,
+     740.0
+    ],
+    "yaw_deg": 28.85827869874514
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      262.17395782470703,
+      632.6847076416016
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      462.44690895080566,
+      529.8962783813477
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      546.2506198883057,
+      586.6514205932617
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      601.5986251831055,
+      721.6242980957031
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      580.821590423584,
+      941.7399597167969
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      88.50939989089966,
+      1040.6694793701172
+     ],
+     "active": false,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 1.8723232323232322,
+   "cube": {
+    "center_px": [
+     404.0,
+     722.5
+    ],
+    "yaw_deg": -1.910016533366624
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      248.58213186264038,
+      565.8891296386719
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      336.9180679321289,
+      571.1415100097656
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      438.63189697265625,
+      635.6079864501953
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      511.48043632507324,
+      739.1439819335938
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      547.3906230926514,
+      819.0195465087891
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      96.23775601387024,
+      1019.9560546875
+     ],
+     "active": false,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 2.3404040404040405,
+   "cube": {
+    "center_px": [
+     377.49999999999994,
+     751.5
+    ],
+    "yaw_deg": -21.830391701491727
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      259.9884510040283,
+      635.9489059448242
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      488.9160203933716,
+      568.3360290527344
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      576.0545110702515,
+      608.7589263916016
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      591.4437389373779,
+      664.0566253662109
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      559.5872497558594,
+      781.89697265625
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      116.4879298210144,
+      1019.6530914306641
+     ],
+     "active": true,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 2.8084848484848486,
+   "cube": {
+    "center_px": [
+     348.0,
+     744.5000000000001
+    ],
+    "yaw_deg": -33.688313521631336
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      232.19231128692627,
+      621.2743377685547
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      529.0806198120117,
+      555.6439208984375
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      608.4864521026611,
+      631.6449356079102
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      616.5604591369629,
+      744.8696136474609
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      499.8482322692871,
+      943.6007690429688
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      105.42232632637024,
+      1026.2113189697266
+     ],
+     "active": true,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 3.2765656565656562,
+   "cube": {
+    "center_px": [
+     384.0,
+     758.5
+    ],
+    "yaw_deg": -43.56654960337105
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      267.1277403831482,
+      633.8302612304688
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      528.4987735748291,
+      551.739501953125
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      607.5144195556641,
+      618.3818817138672
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      477.1017265319824,
+      832.0487976074219
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      223.86227130889893,
+      1034.6775817871094
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      91.43105506896973,
+      1018.5658264160156
+     ],
+     "active": true,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 3.7446464646464643,
+   "cube": {
+    "center_px": [
+     421.5,
+     796.5
+    ],
+    "yaw_deg": -76.54962570375288
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      251.42935037612915,
+      670.0298309326172
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      518.888053894043,
+      567.0763397216797
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      577.0018672943115,
+      606.6710662841797
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      534.7205543518066,
+      748.6671447753906
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      390.0555467605591,
+      985.1892852783203
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      96.67900085449219,
+      1021.7691040039062
+     ],
+     "active": false,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 4.212727272727273,
+   "cube": {
+    "center_px": [
+     394.0,
+     837.0
+    ],
+    "yaw_deg": -95.09352567786904
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      230.06049156188965,
+      547.3009490966797
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      400.7611656188965,
+      580.4258728027344
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      491.54025077819824,
+      648.8147735595703
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      500.9792232513428,
+      768.2627105712891
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      504.59235191345215,
+      979.5594024658203
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      94.23837304115295,
+      1036.0174560546875
+     ],
+     "active": false,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 4.680808080808081,
+   "cube": {
+    "center_px": [
+     376.0,
+     856.0
+    ],
+    "yaw_deg": -111.41245837163025
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      184.5985507965088,
+      617.9364013671875
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      423.63658905029297,
+      597.2511291503906
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      478.6781358718872,
+      659.8439788818359
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      485.2766704559326,
+      774.405517578125
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      509.397497177124,
+      1002.7325439453125
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      93.85064363479614,
+      1041.7100524902344
+     ],
+     "active": true,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 5.148888888888889,
+   "cube": {
+    "center_px": [
+     397.0,
+     790.5
+    ],
+    "yaw_deg": -119.59321618059035
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      198.59097003936768,
+      573.3805847167969
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      407.54719734191895,
+      604.413948059082
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      469.2378759384155,
+      659.0928649902344
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      510.9894847869873,
+      712.2013854980469
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      564.1912937164307,
+      856.5213775634766
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      100.58923244476318,
+      1030.0979614257812
+     ],
+     "active": false,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 5.616969696969697,
+   "cube": {
+    "center_px": [
+     455.0,
+     789.0
+    ],
+    "yaw_deg": -131.36258338003344
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      269.4771409034729,
+      620.4947662353516
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      437.1140241622925,
+      545.6429672241211
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      509.02610778808594,
+      600.5517578125
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      549.4202184677124,
+      722.7761840820312
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      583.8220596313477,
+      886.7795562744141
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      104.75742816925049,
+      1028.0088806152344
+     ],
+     "active": false,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 6.085050505050505,
+   "cube": {
+    "center_px": [
+     441.0,
+     777.0000000000001
+    ],
+    "yaw_deg": -137.38757297939088
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      179.80902671813965,
+      646.2427520751953
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      364.2188787460327,
+      581.4516830444336
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      434.5279884338379,
+      654.9498748779297
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      483.4642696380615,
+      777.4816131591797
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      490.2662658691406,
+      935.5050659179688
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      93.50910186767578,
+      1039.6112823486328
+     ],
+     "active": false,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 6.5531313131313125,
+   "cube": {
+    "center_px": [
+     453.0,
+     777.5
+    ],
+    "yaw_deg": -149.4677238720862
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      182.5852632522583,
+      636.6049575805664
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      425.5561065673828,
+      552.5843811035156
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      506.71159744262695,
+      618.9511871337891
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      526.7187738418579,
+      730.6345367431641
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      500.1301860809326,
+      874.1899108886719
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      102.85437941551208,
+      1028.1282806396484
+     ],
+     "active": false,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 7.021212121212121,
+   "cube": {
+    "center_px": [
+     416.0,
+     814.5
+    ],
+    "yaw_deg": -177.5717807482699
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      259.908242225647,
+      614.8963165283203
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      370.53648948669434,
+      621.2469482421875
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      452.96523571014404,
+      650.4904174804688
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      505.1093530654907,
+      729.3898773193359
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      527.7102470397949,
+      928.3941650390625
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      107.58310317993164,
+      1049.1291046142578
+     ],
+     "active": true,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 7.489292929292929,
+   "cube": {
+    "center_px": [
+     321.5,
+     805.5
+    ],
+    "yaw_deg": -207.31185985712983
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      172.60635137557983,
+      678.0148315429688
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      388.84284496307373,
+      584.7660064697266
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      563.0642509460449,
+      633.5749435424805
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      617.328085899353,
+      694.6226501464844
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      545.5179691314697,
+      815.4444885253906
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      111.08936190605164,
+      1032.9471588134766
+     ],
+     "active": true,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 7.957373737373737,
+   "cube": {
+    "center_px": [
+     270.0,
+     819.5
+    ],
+    "yaw_deg": -226.69230975482043
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      129.87445950508118,
+      669.5033264160156
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      346.3984966278076,
+      573.626708984375
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      542.9129219055176,
+      648.8829803466797
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      539.858808517456,
+      672.5014495849609
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      509.740047454834,
+      725.3439331054688
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      129.08843278884888,
+      1029.1935729980469
+     ],
+     "active": true,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 8.425454545454546,
+   "cube": {
+    "center_px": [
+     348.49999999999994,
+     817.5
+    ],
+    "yaw_deg": -240.69453715692342
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      218.69831085205078,
+      654.0852355957031
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      405.7397747039795,
+      500.6658172607422
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      485.9837865829468,
+      598.2941818237305
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      524.7010231018066,
+      716.5795135498047
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      445.7941675186157,
+      1010.4617309570312
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      102.49319314956665,
+      1036.5802001953125
+     ],
+     "active": true,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 8.893535353535354,
+   "cube": {
+    "center_px": [
+     392.0,
+     833.5
+    ],
+    "yaw_deg": -252.70406839750595
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      234.52733516693115,
+      687.7896881103516
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      424.1887378692627,
+      503.1828308105469
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      516.2568283081055,
+      605.0586318969727
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      535.3915786743164,
+      738.7521362304688
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      430.402193069458,
+      971.0128784179688
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      96.94894909858704,
+      1053.8972473144531
+     ],
+     "active": true,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 9.361616161616162,
+   "cube": {
+    "center_px": [
+     389.0,
+     832.5
+    ],
+    "yaw_deg": -270.31663903021786
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      178.38851809501648,
+      664.3511962890625
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      375.8293676376343,
+      540.2970886230469
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      487.23296642303467,
+      629.4670104980469
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      505.06261825561523,
+      755.0003051757812
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      465.5468559265137,
+      964.5931243896484
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      111.15979671478271,
+      1035.5747985839844
+     ],
+     "active": false,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 9.82969696969697,
+   "cube": {
+    "center_px": [
+     395.5,
+     829.5
+    ],
+    "yaw_deg": -268.442111815387
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      223.5371446609497,
+      598.9598083496094
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      405.25500297546387,
+      555.2163314819336
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      499.8771142959595,
+      660.3279113769531
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      502.56031036376953,
+      768.3161163330078
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      420.4402542114258,
+      989.6426391601562
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      96.80292963981628,
+      1033.5990905761719
+     ],
+     "active": false,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 10.297777777777778,
+   "cube": {
+    "center_px": [
+     398.5,
+     811.5
+    ],
+    "yaw_deg": -268.0522550512734
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      231.15451097488403,
+      589.7352981567383
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      411.24958992004395,
+      544.0235137939453
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      508.9715623855591,
+      651.8646240234375
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      502.58142471313477,
+      765.3001403808594
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      415.2008056640625,
+      981.5705108642578
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      91.64231657981873,
+      1028.356704711914
+     ],
+     "active": false,
+     "occluded": true
+    }
+   ]
+  },
+  {
+   "t": 10.765858585858586,
+   "cube": {
+    "center_px": [
+     391.5,
+     807.5000000000001
+    ],
+    "yaw_deg": -268.7895367694038
+   },
+   "contacts": [
+    {
+     "id": "thumb",
+     "px": [
+      224.10154581069946,
+      589.3760681152344
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "index",
+     "px": [
+      398.5702085494995,
+      548.2419967651367
+     ],
+     "active": false,
+     "occluded": false
+    },
+    {
+     "id": "middle",
+     "px": [
+      491.5915775299072,
+      636.8826293945312
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "ring",
+     "px": [
+      494.7351264953613,
+      745.9243011474609
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "pinky",
+     "px": [
+      413.6985111236572,
+      960.7910919189453
+     ],
+     "active": true,
+     "occluded": false
+    },
+    {
+     "id": "palm",
+     "px": [
+      93.85374426841736,
+      1029.5634460449219
+     ],
+     "active": false,
+     "occluded": true
+    }
+   ]
+  }
+ ],
+ "manual_anchor": {
+  "frame": 0,
+  "box_px": "210,640 380,520 550,790 380,910"
+ },
+ "notes": "auto-generated from track_video.py; edit to correct"
+}

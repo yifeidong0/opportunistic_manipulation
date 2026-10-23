@@ -305,3 +305,30 @@ def render_overlay(rec: TeacherRecord, frames_fn, out_path, ppm: float, origin, 
         out.append(np.asarray(im.convert("RGB")))
     write_mp4(out_path, out, fps=fps or int(round(1 / rec.dt)))
     return out_path
+
+
+def crop_to_rotation(rec: TeacherRecord, goal_rad: float, phases=None):
+    """Human clips contain several in-hand rotations; the student task is one yaw goal. Return the sub-record over
+    the contiguous window of phases whose net yaw change is closest to the goal (window boundaries at phase limits),
+    plus the window. The caller re-infers phases on the cropped record."""
+    from bdex.contact_redistribution.phase_inference import infer_phases
+    phases = phases or infer_phases(rec)
+    ts = np.asarray(rec.t)
+    best = None
+    for i in range(len(phases)):
+        tot = 0.0
+        for j in range(i, len(phases)):
+            tot += phases[j].objective["delta_rad"]
+            err = abs(abs(tot) - abs(goal_rad))
+            if best is None or err < best[0]:
+                best = (err, phases[i].t_start, phases[j].t_end, tot)
+    _, t0, t1, tot = best
+    m = (ts >= t0 - 1e-9) & (ts <= t1 + 1e-9)
+    idx = np.nonzero(m)[0]
+    sub = TeacherRecord(name=rec.name + "_crop", source=rec.source, dt=rec.dt, object_dims=rec.object_dims, object_dims_sigma=rec.object_dims_sigma,
+                        mass=rec.mass, inertia_diag=rec.inertia_diag, t=(ts[idx] - ts[idx[0]]).tolist(), pose=[rec.pose[k] for k in idx],
+                        twist=[rec.twist[k] for k in idx], target_pose=rec.pose[idx[-1]],
+                        contacts=[dict(c, t=round(c["t"] - ts[idx[0]], 6)) for c in rec.contacts if t0 - 1e-9 <= c["t"] <= t1 + 1e-9],
+                        supports=rec.supports, notes=rec.notes + f" Cropped to [{t0:.2f}, {t1:.2f}] s (net yaw {np.degrees(tot):+.0f} deg) for a {np.degrees(goal_rad):+.0f} deg goal.",
+                        frames=rec.frames)
+    return sub, dict(t0=float(t0), t1=float(t1), net_yaw_deg=float(np.degrees(tot)))

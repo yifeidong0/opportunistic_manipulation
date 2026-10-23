@@ -95,6 +95,11 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     tdir = Path(a.teacher) if a.teacher else TEACHER / f"synthetic_{a.cuboid}"
     rec = TeacherRecord.load(tdir / "teacher_record.json")
+    crop = None
+    if rec.source == "human_video":
+        from bdex.contact_redistribution.teacher_import import crop_to_rotation
+        rec, crop = crop_to_rotation(rec, float(np.deg2rad(cfg["task"]["goal_yaw_deg"])))
+        print("teacher window", crop, flush=True)
     phases = infer_phases(rec)
     tsum = PL.teacher_summary(rec, phases)
     req = PL.required_functions(phases)
@@ -107,7 +112,7 @@ def main():
     seeds_h = list(range(cfg["eval"]["heldout_seeds_start"], cfg["eval"]["heldout_seeds_start"] + a.heldout))
     results = dict(cuboid=a.cuboid, effector=a.effector, wall=a.wall, proposer=a.proposer, required_functions=req, teacher=str(tdir),
                    graphs=[g.to_dict() for g in graphs], budget=dict(pop=a.pop, iters=a.iters, K=a.K, rollouts=a.pop * a.iters),
-                   git=git_rev(), methods={})
+                   git=git_rev(), teacher_source=rec.source, teacher_crop=crop, methods={})
     for method in a.methods:
         per_graph = []
         for g in graphs:

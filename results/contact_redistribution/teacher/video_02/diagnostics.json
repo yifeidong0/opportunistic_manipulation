@@ -1,0 +1,237 @@
+{
+ "video": "reorient_2.mp4",
+ "n_frames": 692,
+ "fps": 29.956709956709958,
+ "hand_detected_frac": 0.9985549132947977,
+ "object_detected_frac": 1.0,
+ "px_per_m_hand_model": 3425.2508596553157,
+ "px_per_m_sigma_rel": 0.4,
+ "dims_px": [
+  361.72166442871094,
+  250.39917755126953
+ ],
+ "dims_m": [
+  0.10560442993804872,
+  0.07310389452072637,
+  null
+ ],
+ "dims_sigma_m": [
+  0.04224177197521949,
+  0.029241557808290547,
+  null
+ ],
+ "rect_size_std_px": [
+  24.14217398626234,
+  16.614756477819597
+ ],
+ "yaw_total_change_deg": 362.3414788246155,
+ "yaw_range_deg": [
+  -1.4320983886718868,
+  361.8039951324463
+ ],
+ "max_yaw_jump_deg_per_frame": 6.732845306396484,
+ "aspect": 1.4468926563151825,
+ "yaw_source": "per-frame colour segmentation, 90-degree branch selected by texture rotation",
+ "tracking_inliers_median": null,
+ "frames_lost": 0,
+ "anchor_frame": 690,
+ "iou_with_segmentation": {
+  "median": 1.0,
+  "p10": 1.0
+ },
+ "n_phases": 19,
+ "feature_rotation_total_deg": -362.3414788246155,
+ "frames_with_feature_rotation": 674,
+ "rotation_phases": [
+  {
+   "t": [
+    0.6342485549132948,
+    1.9695086705202312
+   ],
+   "dyaw_deg": 23.550409317016598,
+   "functions": [
+    "index:drive_rotation",
+    "middle:drive_rotation",
+    "palm:support_weight",
+    "palm:drive_rotation",
+    "palm:maintain_pivot",
+    "palm:permit_slip_release",
+    "pinky:drive_rotation",
+    "thumb:drive_rotation"
+   ]
+  },
+  {
+   "t": [
+    2.0028901734104045,
+    2.4034682080924856
+   ],
+   "dyaw_deg": 8.53418731689453,
+   "functions": [
+    "index:drive_rotation",
+    "thumb:drive_rotation"
+   ]
+  },
+  {
+   "t": [
+    2.436849710982659,
+    3.538439306358381
+   ],
+   "dyaw_deg": 9.519443511962887,
+   "functions": [
+    "index:drive_rotation",
+    "index:permit_slip_release",
+    "palm:support_weight",
+    "palm:drive_rotation",
+    "thumb:drive_rotation",
+    "thumb:permit_slip_release"
+   ]
+  },
+  {
+   "t": [
+    3.5718208092485546,
+    4.30621387283237
+   ],
+   "dyaw_deg": 10.630298614501951,
+   "functions": [
+    "palm:support_weight",
+    "palm:drive_rotation",
+    "palm:maintain_pivot"
+   ]
+  },
+  {
+   "t": [
+    4.773554913294798,
+    5.975289017341041
+   ],
+   "dyaw_deg": 9.770748138427736,
+   "functions": [
+    "middle:drive_rotation"
+   ]
+  },
+  {
+   "t": [
+    6.542774566473988,
+    8.679190751445086
+   ],
+   "dyaw_deg": 52.387371063232415,
+   "functions": [
+    "index:drive_rotation",
+    "middle:drive_rotation",
+    "pinky:drive_rotation",
+    "ring:drive_rotation",
+    "thumb:drive_rotation"
+   ]
+  },
+  {
+   "t": [
+    8.71257225433526,
+    9.313439306358381
+   ],
+   "dyaw_deg": 6.940454483032228,
+   "functions": [
+    "index:drive_rotation",
+    "middle:drive_rotation",
+    "ring:drive_rotation"
+   ]
+  },
+  {
+   "t": [
+    9.346820809248555,
+    12.150867052023122
+   ],
+   "dyaw_deg": 45.395866394042955,
+   "functions": [
+    "index:drive_rotation",
+    "middle:drive_rotation",
+    "palm:support_weight",
+    "palm:drive_rotation",
+    "palm:permit_slip_release",
+    "ring:drive_rotation",
+    "ring:permit_slip_release",
+    "thumb:drive_rotation"
+   ]
+  },
+  {
+   "t": [
+    12.184248554913294,
+    13.452745664739885
+   ],
+   "dyaw_deg": 29.06037139892573,
+   "functions": [
+    "index:drive_rotation",
+    "middle:drive_rotation",
+    "middle:permit_slip_release",
+    "palm:support_weight",
+    "palm:drive_rotation",
+    "pinky:drive_rotation",
+    "ring:drive_rotation",
+    "thumb:drive_rotation"
+   ]
+  },
+  {
+   "t": [
+    13.719797687861272,
+    14.48757225433526
+   ],
+   "dyaw_deg": 6.868432998657238,
+   "functions": [
+    "index:drive_rotation",
+    "thumb:drive_rotation"
+   ]
+  },
+  {
+   "t": [
+    14.921531791907514,
+    15.221965317919075
+   ],
+   "dyaw_deg": 17.253959655761754,
+   "functions": [
+    "index:drive_rotation",
+    "thumb:drive_rotation"
+   ]
+  },
+  {
+   "t": [
+    15.255346820809248,
+    18.19291907514451
+   ],
+   "dyaw_deg": 49.65070343017578,
+   "functions": [
+    "index:drive_rotation",
+    "middle:drive_rotation",
+    "palm:support_weight",
+    "palm:drive_rotation",
+    "pinky:drive_rotation",
+    "ring:drive_rotation",
+    "thumb:drive_rotation"
+   ]
+  },
+  {
+   "t": [
+    18.22630057803468,
+    22.065173410404622
+   ],
+   "dyaw_deg": 75.61955749988557,
+   "functions": [
+    "index:drive_rotation",
+    "middle:drive_rotation",
+    "palm:support_weight",
+    "palm:drive_rotation",
+    "pinky:drive_rotation",
+    "pinky:permit_slip_release",
+    "ring:drive_rotation",
+    "ring:permit_slip_release",
+    "thumb:drive_rotation",
+    "thumb:permit_slip_release"
+   ]
+  }
+ ],
+ "unknown": [
+  "forces",
+  "object height",
+  "contact height on side faces",
+  "top-vs-under for fingertips inside the footprint",
+  "palm underside",
+  "metric scale beyond the hand model"
+ ]
+}
