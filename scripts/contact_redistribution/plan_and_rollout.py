@@ -38,8 +38,10 @@ def git_rev():
 def heldout_verify(planner: PL.CEMPlanner, P, seeds):
     n = planner.n
     Pn = np.repeat(P[None], n, 0)
-    m, _ = planner.rollout(Pn, seeds=list(seeds)[:n])
-    k = len(seeds)
+    seeds = list(seeds)
+    k = min(len(seeds), n)
+    seeds = (seeds + [seeds[-1] + 1 + i for i in range(n)])[:n]      # one seed per env (extra held-out seeds are not reported)
+    m, _ = planner.rollout(Pn, seeds=seeds)
     out = {key: v[:k].tolist() if v.ndim == 1 else None for key, v in m.items() if key != "yaw_hist"}
     out = {key: v for key, v in out.items() if v is not None}
     summ = dict(n=k, success_rate=float(m["success"][:k].mean()), strict_yaw_rate=float((m["yaw_err_deg"][:k] <= 5).mean()),

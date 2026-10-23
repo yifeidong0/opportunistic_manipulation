@@ -219,9 +219,40 @@ class CubeContactTransferEnv(BaseEnv):
         self._failed_prev = z(torch.bool)
         self.prev_phi = z()
         self.T_tcp_tool = None
+        # reset bank (AlphaNIST-style intermediate-state resets from validated demonstrations); None = original starts only
+        self.bank = None
+        self.bank_mode = "uniform"
+        self.bank_frac = 0.0
+        self.bank_eps = 0.1
+        self.bank_id = torch.full((n,), -1, dtype=torch.long, device=self.device)
+        self.bank_rng = np.random.default_rng(0)
         if self.tool is not None and self.preflight is not None:
             g = self.preflight["grasp"]
             self.T_tcp_tool = Pose.create_from_pq(torch.tensor(g["T_tcp_tool"][:3]), torch.tensor(g["T_tcp_tool"][3:]))
+
+    # ------------------------------------------------------------------ reset bank
+    def set_reset_bank(self, bank: dict | None, mode: str = "uniform", frac: float = 0.5, eps: float = 0.1):
+        """bank: dict of tensors (N, ...) with keys cube_p, cube_q, cube_v, cube_w, qpos, qvel, yaw0, yaw_goal, xy0.
+        A fraction `frac` of resets draws an entry (uniform, or success-guided: q_i ~ eps + sqrt(p_i (1 - p_i)))."""
+        self.bank = None if bank is None else {k: torch.as_tensor(v, device=self.device, dtype=torch.float32 if k != "n" else torch.float32) for k, v in bank.items()}
+        self.bank_mode, self.bank_frac, self.bank_eps = mode, frac, eps
+        if self.bank is not None:
+            N = self.bank["cube_p"].shape[0]
+            self.bank_n = np.zeros(N); self.bank_s = np.zeros(N)
+
+    def update_bank_stats(self, ids: torch.Tensor, success: torch.Tensor):
+        ids = ids.cpu().numpy(); succ = success.float().cpu().numpy()
+        for i, s_ in zip(ids, succ):
+            if i >= 0:
+                self.bank_n[i] += 1; self.bank_s[i] += s_
+
+    def bank_probs(self):
+        p = (self.bank_s + 1.0) / (self.bank_n + 2.0)
+        if self.bank_mode == "guided":
+            q = self.bank_eps + np.sqrt(p * (1 - p))
+        else:
+            q = np.ones_like(p)
+        return q / q.sum(), p
 
     # ------------------------------------------------------------------ episode
     def start_qpos(self) -> np.ndarray:
@@ -242,19 +273,36 @@ class CubeContactTransferEnv(BaseEnv):
             p[:, 1] = t["start_xy"][1] + xy[:, 1]
             p[:, 2] = float(self.dims[2] / 2) + 0.0005
             q = torch.stack([torch.cos(yaw / 2), torch.zeros(b), torch.zeros(b), torch.sin(yaw / 2)], -1)
+            v = torch.zeros(b, 3); w = torch.zeros(b, 3)
+            qpos = torch.as_tensor(self.start_qpos(), dtype=torch.float32).repeat(b, 1)
+            qvel = torch.zeros_like(qpos)
+            yaw_goal = wrap(yaw + self.goal_yaw)
+            xy0 = p[:, :2].clone()
+            bank_id = torch.full((b,), -1, dtype=torch.long)
+            if self.bank is not None and self.bank_frac > 0:
+                use = torch.as_tensor(self.bank_rng.random(b) < self.bank_frac)
+                if use.any():
+                    probs, _ = self.bank_probs()
+                    ids = torch.as_tensor(self.bank_rng.choice(len(probs), size=int(use.sum()), p=probs))
+                    bank_id[use] = ids
+                    B = self.bank
+                    p[use] = B["cube_p"][ids]; q[use] = B["cube_q"][ids]; v[use] = B["cube_v"][ids]; w[use] = B["cube_w"][ids]
+                    qpos[use] = B["qpos"][ids]; qvel[use] = B["qvel"][ids]
+                    yaw[use] = B["yaw0"][ids]; yaw_goal[use] = B["yaw_goal"][ids]; xy0[use] = B["xy0"][ids]
+            self.bank_id[env_idx] = bank_id.to(self.device)
             self.cube.set_pose(Pose.create_from_pq(p, q))
-            self.cube.set_linear_velocity(torch.zeros(b, 3))
-            self.cube.set_angular_velocity(torch.zeros(b, 3))
-            qpos = torch.as_tensor(self.start_qpos(), dtype=torch.float32)
-            self.agent.reset(qpos.repeat(b, 1))
+            self.cube.set_linear_velocity(v)
+            self.cube.set_angular_velocity(w)
+            self.agent.reset(qpos)
+            self.agent.robot.set_qvel(qvel)
             if self.tool is not None:
                 tp = torch.as_tensor(self.preflight["tool_pose"] if self.preflight else [0.0, -1.0, 0.3, 1, 0, 0, 0], dtype=torch.float32)
                 self.tool.set_pose(Pose.create_from_pq(tp[:3].repeat(b, 1), tp[3:].repeat(b, 1)))
                 self.tool.set_linear_velocity(torch.zeros(b, 3))
                 self.tool.set_angular_velocity(torch.zeros(b, 3))
             self.yaw0[env_idx] = yaw
-            self.yaw_goal[env_idx] = wrap(yaw + self.goal_yaw)
-            self.xy0[env_idx] = p[:, :2]
+            self.yaw_goal[env_idx] = yaw_goal
+            self.xy0[env_idx] = xy0
             self.hold_count[env_idx] = 0
             for name in ("boom", "slam", "fell", "dropped", "wall_contacted", "_failed_prev"):
                 getattr(self, name)[env_idx] = False
@@ -350,7 +398,7 @@ class CubeContactTransferEnv(BaseEnv):
                     tool_dropped=self.dropped.clone(), wall_contacted=self.wall_contacted.clone(),
                     n_transitions=self.n_transitions.clone(), max_f_robot=self.max_f_robot.clone(), max_f_wall=self.max_f_wall.clone(),
                     f_robot=f_robot, f_wall=torch.linalg.norm(m["f_wall"], dim=-1), f_table=torch.linalg.norm(m["f_table"], dim=-1),
-                    hold_count=self.hold_count.clone(), cube_x=m["p"][:, 0], cube_y=m["p"][:, 1], cube_yaw=yaw)
+                    hold_count=self.hold_count.clone(), cube_x=m["p"][:, 0], cube_y=m["p"][:, 1], cube_yaw=yaw, bank_id=self.bank_id.clone())
         return info
 
     # ------------------------------------------------------------------ observations

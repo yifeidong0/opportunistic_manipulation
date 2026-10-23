@@ -1,0 +1,35 @@
+{
+  "source": "ManiSkill mani_skill2_ycb 029_plate textured.obj (YCB google_16k)",
+  "frame": "ManiSkill YCB frame (bbox-centered); concave side +z",
+  "functional_region": {
+    "kind": "disc",
+    "center": [
+      0.0,
+      0.0,
+      -0.0095
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "radius": 0.09,
+    "outer_radius": 0.13
+  },
+  "id": "029_plate",
+  "mass": 0.279,
+  "n_collision_parts": 49,
+  "collision_volume_m3": 0.00020618035724185113,
+  "density": 1353.1841914151448,
+  "bbox_min": [
+    -0.1301,
+    -0.1294,
+    -0.0134
+  ],
+  "bbox_max": [
+    0.13,
+    0.1306,
+    0.0134
+  ],
+  "part_max_thickness_m": 0.02288092873695578
+}
