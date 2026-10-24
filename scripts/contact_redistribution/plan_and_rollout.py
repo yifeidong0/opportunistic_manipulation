@@ -94,6 +94,7 @@ def main():
     ap.add_argument("--workers", type=int, default=None)
     ap.add_argument("--steps", type=int, default=None, help="rollout length (default 200 for the jaw, 260 for tools: longer transits)")
     ap.add_argument("--dist-max", type=float, default=0.16, help="upper bound of the push distance per phase (m)")
+    ap.add_argument("--starts", type=int, default=1, help="starts per candidate plan inside the CEM (cost = mean); pop/starts unique plans per iteration")
     ap.add_argument("--goal-yaw", type=float, default=None, help="goal yaw in degrees (default: config)")
     ap.add_argument("--goal", default=None, help="orientation goal: flip:<x|y>:<deg> (tumble about a body axis); default: yaw goal")
     ap.add_argument("--phases", default="auto", choices=["auto", "yaw", "general"], help="phase inference: general = any rotation axis (DexCanvas)")
@@ -134,7 +135,7 @@ def main():
     graphs_task = PL.agent_propose(sources, req_task, phases) if a.proposer == "agent" else PL.enumerate_graphs(sources, req_task)
     seeds_h = list(range(cfg["eval"]["heldout_seeds_start"], cfg["eval"]["heldout_seeds_start"] + a.heldout))
     results = dict(cuboid=a.cuboid, effector=a.effector, wall=a.wall, proposer=a.proposer, goal_yaw_deg=(float(a.goal.split(":")[2]) if a.goal else cfg_kw.get("goal_yaw_deg", cfg["task"]["goal_yaw_deg"])), goal=a.goal, required_functions=req, teacher=str(tdir),
-                   graphs=[g.to_dict() for g in graphs], budget=dict(pop=a.pop, iters=a.iters, K=a.K, rollouts=a.pop * a.iters, steps=a.steps, dist_max=a.dist_max),
+                   graphs=[g.to_dict() for g in graphs], budget=dict(pop=a.pop, iters=a.iters, K=a.K, rollouts=a.pop * a.iters, steps=a.steps, dist_max=a.dist_max, starts=a.starts),
                    git=git_rev(), teacher_source=rec.source, teacher_crop=crop, methods={})
     results["required_functions_task"] = req_task
     results["drive_wrench"] = tsum.get("drive_wrench")
@@ -146,7 +147,7 @@ def main():
             if method in ("goal_only", "trajectory_only", "direct_contact") and g is not graphs[0]:
                 # baselines do not use functional assignments: one unconstrained run (the graph is irrelevant to their cost)
                 continue
-            pc = PL.PlannerConfig(method=method, K=a.K, pop=a.pop, iters=a.iters, seed=a.seed, steps=a.steps, dist_max=a.dist_max)
+            pc = PL.PlannerConfig(method=method, K=a.K, pop=a.pop, iters=a.iters, seed=a.seed, steps=a.steps, dist_max=a.dist_max, starts=a.starts)
             pf = out / f"{method}_{g.graph_id.replace('+', '_')}.json"
             if pf.exists():      # resume: a finished (method, graph) run is reused, never recomputed
                 sp = StudentPlan.load(pf)

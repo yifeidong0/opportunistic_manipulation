@@ -119,6 +119,7 @@ class PlannerConfig:
     w_traj: float = 1.0
     w_contact: float = 3.0
     dist_max: float = 0.16                  # upper bound of the per-phase push distance (m); tools drift when it is large
+    starts: int = 1                         # starts (seeds) per candidate plan; the cost is the mean over them (1 = every plan scored on one start)
     init_std: dict = field(default_factory=lambda: dict(s=0.5, h=0.2, delta=0.6, dist=0.05, psi=1.8, elev=0.35))
 
 
@@ -280,12 +281,19 @@ class CEMPlanner:
         face_p, mu, sd = self.init_distribution()
         best = None
         t0 = time.time()
+        S = max(1, int(self.pc.starts)); nu = max(1, self.n // S)
         for it in range(self.pc.iters):
-            P = self.sample(face_p, mu, sd, self.n)
+            P_u = self.sample(face_p, mu, sd, nu)
             if best is not None:
-                P[0] = best["P"]                         # elitism: keep the incumbent in the population
-            m, _ = self.rollout(P)
-            c = self.cost(m)
+                P_u[0] = best["P"]                       # elitism: keep the incumbent in the population
+            # each unique plan is rolled out on S starts (seeds differ per repeat); the remaining envs replay the last plan
+            P = np.concatenate([np.repeat(P_u, S, 0), np.repeat(P_u[-1:], self.n - nu * S, 0)], 0)
+            seeds = [int(self.pc.seed * 1000 + (i % S) * 100 + i // S) for i in range(self.n)]
+            m_all, _ = self.rollout(P, seeds=seeds)
+            c_all = self.cost(m_all)
+            c = c_all[:nu * S].reshape(nu, S).mean(1)
+            m = {k: (v[:nu * S].reshape(nu, S, *v.shape[1:])[:, 0] if v.ndim > 1 else v[:nu * S].reshape(nu, S).mean(1)) for k, v in m_all.items()}
+            P = P_u
             order = np.argsort(c)
             el = order[:self.pc.elite]
             if best is None or c[order[0]] < best["cost"]:
@@ -298,7 +306,7 @@ class CEMPlanner:
             for k in range(self.pc.K):
                 mu[k] = 0.3 * mu[k] + 0.7 * P[el][:, k, cols].mean(0)
                 sd[k] = np.where(sd[k] > 0, np.maximum(0.3 * sd[k] + 0.7 * P[el][:, k, cols].std(0), SD_MIN), 0.0)
-            self.log.append(dict(iter=it, best_cost=float(c[order[0]]), mean_cost=float(c.mean()), success_rate=float(m["success"].mean()),
+            self.log.append(dict(iter=it, best_cost=float(c[order[0]]), mean_cost=float(c.mean()), success_rate=float(m["success"].mean()), starts=S,
                                  yaw_err_best=float(m["yaw_err_deg"][order[0]]), elite_faces=P[el, :, 0].astype(int).tolist(), t=time.time() - t0))
             print(f"[{self.pc.method}/{self.graph.graph_id}] it {it} best {c[order[0]]:.3f} mean {c.mean():.3f} succ {m['success'].mean():.2f} yaw_best {m['yaw_err_deg'][order[0]]:.1f}", flush=True)
         best["time_s"] = time.time() - t0
