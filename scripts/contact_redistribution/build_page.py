@@ -249,7 +249,7 @@ def sec_real_videos():
         dims = d["dims_m"]; sig = d["dims_sigma_m"]
         parts.append(f'<h3>{esc(names.get(v, v))}</h3><div class="row">'
                      f'{video(R / "teacher" / v / "overlay.mp4", f"real_{v}.mp4", f"{v}: tracked top-face box (black), object axes, fingertip contacts and 0.5 s contact-flow trails; filled = side-face contact, hollow = inside the footprint (top or under), small = off")}'
-                     f'<div><div class="tbl"><table><tbody>'
+                     f'<div><details><summary>Tracking details</summary><div class="tbl"><table><tbody>'
                      f'<tr><th>frames / fps</th><td>{d["n_frames"]} / {d["fps"]:.0f}</td></tr>'
                      f'<tr><th>hand detected</th><td>{d["hand_detected_frac"]*100:.0f}% of frames</td></tr>'
                      f'<tr><th>object tracking</th><td>{esc(d["yaw_source"])}</td></tr>'
@@ -257,10 +257,10 @@ def sec_real_videos():
                      f'<tr><th>top face L × W</th><td>{dims[0]*100:.1f} × {dims[1]*100:.1f} cm (± {sig[0]*100:.1f} / {sig[1]*100:.1f}); height not observable</td></tr>'
                      f'<tr><th>box size jitter</th><td>{d["rect_size_std_px"][0]:.0f} / {d["rect_size_std_px"][1]:.0f} px</td></tr>'
                      f'<tr><th>total yaw change</th><td>{d["yaw_total_change_deg"]:+.0f}° over the clip (max {d["max_yaw_jump_deg_per_frame"]:.1f}°/frame)</td></tr>'
-                     f'<tr><th>unknown</th><td>{esc(", ".join(d["unknown"]))}</td></tr></tbody></table></div>'
+                     f'<tr><th>unknown</th><td>{esc(", ".join(d["unknown"]))}</td></tr></tbody></table></div></details>'
                      f'<div class="tbl"><table><thead><tr><th>rotation phase (s)</th><th>Δyaw (°)</th><th>inferred functions (forces unknown)</th></tr></thead><tbody>{rot}</tbody></table></div></div></div>')
         if (R / "teacher" / v / "anchor_frame.jpg").exists() and v == "video_01":
-            parts.append(img(R / "teacher" / v / "anchor_frame.jpg", f"anchor_{v}.jpg", "video 01: manual anchor box at frame 0 (published in annotation.json); colour segmentation of the white adapter leaks into the bright table, so the box is tracked by CSRT position + texture rotation", cls="fig small"))
+            pass
     crops = [(k, d) for k, d in (S.get("plans") or {}).items() if d.get("teacher_crop")]
     if crops:
         parts.append("<p class='note'>Planner input: each real record is cropped to the contiguous window of phases whose net yaw is closest to the +90° goal: " +
@@ -276,13 +276,12 @@ def sec_teacher():
         cub = d["cuboid"]
         v0 = video(R / "teacher" / f"synthetic_{cub}" / "overlay.mp4", f"teacher_{cub}.mp4", f"T0 synthetic multifinger teacher ({cub}): LP contact forces, contact-flow trails")
         v1 = video(R / "teacher" / f"{vid}_standin" / "overlay.mp4", f"standin_{vid}.mp4", f"T1 importer on the synthetic stand-in clip ({vid}): filled = annotated keyframes, hollow = interpolated, forces unknown")
-        parts.append(f'<h3>synthetic teacher · {esc(cub)} (right: the video importer exercised on a synthetic stand-in clip, {esc(vid)}_standin)</h3>'
-                     f'<div class="clips">{v0}{v1}</div>'
-                     f'<div class="row"><div class="tbl"><table><thead><tr><th>keyframe jitter (px)</th><th>phases</th><th>rotation phases</th><th>rotation Δyaw (°)</th><th>reprojection face dist (mm)</th></tr></thead><tbody>{sens}</tbody></table></div>'
-                     f'<div class="note">dims true {[round(x,3) for x in d["dims_true"]]} m, annotated {d["dims_annotated"]} m (height not observable from the top view, σ = 2 cm)</div></div>')
+        parts.append(f'<div class="clips">{v0}{v1}</div>'
+                     f'<details><summary>Importer sensitivity ({esc(cub)})</summary><div class="row"><div class="tbl"><table><thead><tr><th>keyframe jitter (px)</th><th>phases</th><th>rotation phases</th><th>rotation Δyaw (°)</th><th>reprojection face dist (mm)</th></tr></thead><tbody>{sens}</tbody></table></div>'
+                     f'<div class="note">dims true {[round(x,3) for x in d["dims_true"]]} m, annotated {d["dims_annotated"]} m (height not observable from the top view, σ = 2 cm)</div></div></details>')
     pt = (R / "teacher" / "synthetic_cuboid_01" / "phases.txt")
     if pt.exists():
-        parts.append(f'<pre class="phases">{esc(pt.read_text())}</pre>')
+        parts.append(f'<details><summary>Inferred phases (synthetic cuboid_01)</summary><pre class="phases">{esc(pt.read_text())}</pre></details>')
     return "".join(parts)
 
 
@@ -371,62 +370,50 @@ def _wrap(text, n):
 
 
 def pipeline_svg():
-    """Flow of the method: boxes with arrows (inline SVG, theme tokens)."""
-    steps = [("teacher record", "video tracking or synthetic: object pose + hand contacts, forces mostly unknown"),
-             ("functional phases", "support · drive rotation · resist translation · maintain pivot · release"),
-             ("required functions R", "teacher-independent names with confidence"),
-             ("sources & graphs", "jaw or tool (active) + table, wall (passive); every function assigned"),
-             ("push-phase plans Θ", "face, s, h, δ, d, ψ per phase; recomputed from the measured pose"),
-             ("CEM with physics", "64 × 6 rollouts per graph; cost = goal + unrealised functions"),
-             ("held-out check", "32 unseen starts; success is measured, never assumed")]
-    bw, bh, gap = 138, 92, 12
+    """Flow of the method: five boxes (inline SVG, theme tokens)."""
+    steps = [("demonstration", "object pose + hand contacts (video or synthetic)"),
+             ("contact functions", "what each contact did: support, drive, resist, pivot"),
+             ("candidate graphs", "who can do each function here: jaw/tool, table, wall"),
+             ("push plans", "K pushes optimised in physics (CEM, 64 × 6 rollouts)"),
+             ("held-out check", "32 unseen starts; success is measured")]
+    bw, bh, gap = 170, 74, 18
     w = 8 + len(steps) * (bw + gap)
-    out = [f'<svg class="chart diagram" viewBox="0 0 {w} 140" role="img" aria-label="method pipeline">']
+    out = [f'<svg class="chart diagram" viewBox="0 0 {w} 100" role="img" aria-label="method pipeline">']
     for i, (a, b) in enumerate(steps):
         x = 8 + i * (bw + gap)
-        out.append(f'<rect x="{x}" y="14" width="{bw}" height="{bh}" rx="8" class="box"/>')
-        out.append(f'<text class="bt" x="{x + bw/2}" y="34" text-anchor="middle">{esc(a)}</text>')
-        for j, ln in enumerate(_wrap(b, 24)[:4]):
-            out.append(f'<text class="bs" x="{x + bw/2}" y="{50 + 13 * j}" text-anchor="middle">{esc(ln)}</text>')
+        out.append(f'<rect x="{x}" y="12" width="{bw}" height="{bh}" rx="8" class="box"/>')
+        out.append(f'<text class="bt" x="{x + bw/2}" y="32" text-anchor="middle">{esc(a)}</text>')
+        for j, ln in enumerate(_wrap(b, 30)[:3]):
+            out.append(f'<text class="bs" x="{x + bw/2}" y="{48 + 13 * j}" text-anchor="middle">{esc(ln)}</text>')
         if i < len(steps) - 1:
-            out.append(f'<path class="arrow" d="M{x + bw + 2},60 L{x + bw + gap - 2},60"/>')
-    out.append(f'<text class="bs" x="8" y="128">teacher side: what the hand did and why  →  student side: which resource can do the same function here, verified by physics</text></svg>')
+            out.append(f'<path class="arrow" d="M{x + bw + 3},49 L{x + bw + gap - 3},49"/>')
+    out.append("</svg>")
     return "".join(out)
 
 
 def push_geometry_svg():
     """Top view of one push phase: cuboid, chosen face, contact point c, push direction u (angle δ to the inward
-    normal), lateral offset s, effector lead ℓ. Formulas are listed below the drawing."""
+    normal), lateral offset s, effector lead ℓ."""
     import math
-    w, h = 560, 400
+    w, h = 560, 230
     cx, cy = 200, 100
     L, W = 150, 110
     out = [f'<svg class="chart diagram" viewBox="0 0 {w} {h}" role="img" aria-label="push phase geometry">']
     out.append(f'<rect x="{cx-L/2}" y="{cy-W/2}" width="{L}" height="{W}" class="cubebox"/>')
-    out.append(f'<text class="bs" x="{cx}" y="{cy+4}" text-anchor="middle">object B (top view)</text>')
-    out.append(f'<text class="bs" x="{cx+L/2+6}" y="{cy+4}">face 0 (+x)</text><text class="bs" x="{cx-L/2-70}" y="{cy+4}">face 2 (−x)</text>')
-    out.append(f'<text class="bs" x="{cx}" y="{cy-W/2-6}" text-anchor="middle">face 1 (+y)</text>')
+    out.append(f'<text class="bs" x="{cx}" y="{cy+4}" text-anchor="middle">object (top view)</text>')
+    out.append(f'<text class="bs" x="{cx+L/2+6}" y="{cy+4}">face 0</text><text class="bs" x="{cx-L/2-40}" y="{cy+4}">face 2</text>')
+    out.append(f'<text class="bs" x="{cx}" y="{cy-W/2-6}" text-anchor="middle">face 1</text>')
     px, py = cx + 0.4 * L / 2, cy + W / 2
-    out.append(f'<circle cx="{px}" cy="{py}" r="5" class="pt"/><text class="bs" x="{px+9}" y="{py+4}">c (face 3, offset s)</text>')
-    out.append(f'<path class="dim" d="M{cx},{py+14} L{px},{py+14}"/><text class="bs" x="{(cx+px)/2}" y="{py+27}" text-anchor="middle">s·b</text>')
-    out.append(f'<path class="normal" d="M{px},{py+70} L{px},{py+8}"/><text class="bs" x="{px+5}" y="{py+68}">−n (inward normal)</text>')
+    out.append(f'<circle cx="{px}" cy="{py}" r="5" class="pt"/><text class="bs" x="{px+9}" y="{py+4}">contact point: face 3, offset s, height h</text>')
+    out.append(f'<path class="dim" d="M{cx},{py+14} L{px},{py+14}"/><text class="bs" x="{(cx+px)/2}" y="{py+27}" text-anchor="middle">s</text>')
+    out.append(f'<path class="normal" d="M{px},{py+70} L{px},{py+8}"/><text class="bs" x="{px+5}" y="{py+68}">face normal</text>')
     dlt = math.radians(-32)
     ux, uy = math.sin(dlt), -math.cos(dlt)
-    out.append(f'<path class="push" d="M{px-ux*70},{py-uy*70} L{px-ux*7},{py-uy*7}"/><text class="bs" x="{px-ux*78-70}" y="{py-uy*78+12}">u = R_z(δ)(−n)</text>')
+    out.append(f'<path class="push" d="M{px-ux*70},{py-uy*70} L{px-ux*7},{py-uy*7}"/><text class="bs" x="{px-ux*78-90}" y="{py-uy*78+12}">push direction, angle δ, length d</text>')
     out.append(f'<path class="dim" d="M{px},{py+42} A42,42 0 0 1 {px-ux*42},{py-uy*42}"/><text class="bs" x="{px-14}" y="{py+56}">δ</text>')
     ex, ey = px - ux * 62, py - uy * 62
     out.append(f'<g transform="translate({ex},{ey}) rotate({-32})"><rect x="-30" y="-10" width="60" height="20" rx="4" class="eff"/><text class="bs" x="0" y="4" text-anchor="middle">effector</text></g>')
-    out.append(f'<text class="bs" x="{ex+40}" y="{ey+4}">ℓ = lead beyond the functional point</text>')
-    y0 = 262
-    out.append(f'<line class="grid" x1="12" x2="{w-12}" y1="{y0-14}" y2="{y0-14}"/>')
-    for j, ln in enumerate(["c = p_B + R_B( n·a + t·s·b + e_z(h − ½)H )        u = R_z(δ)(−R_B n),  u_z = 0",
-                            "γ_tcp = atan2(u_x, −u_y) + ψ        p_tcp = c − x_tcp f_x − y_tcp f_y",
-                            "z_tcp = max(h·H + z_off, z_tip + 8 mm)        jaw: ℓ = leading finger face",
-                            "tool: ℓ(ψ) = max (v_xy − f_xy)·u_tcp over tool vertices v inside the height band",
-                            "waypoints: transit at z_clear → c − u(ℓ+3 cm) → push to c + u(d−ℓ) at 6 cm/s → retreat",
-                            "per phase: face ∈ {0..3}, s ∈ [−.9,.9], h ∈ [.15,.9], δ ∈ [−1,1] rad, d ≤ 16 cm, ψ (tools)",
-                            "closed loop: the phase is recomputed from the measured pose when it starts"]):
-        out.append(f'<text class="bs" x="12" y="{y0 + 17 * j}">{esc(ln)}</text>')
+    out.append(f'<text class="bs" x="{ex+40}" y="{ey+4}">jaw pad or tool (tool: yaw ψ)</text>')
     out.append("</svg>")
     return "".join(out)
 
@@ -545,31 +532,33 @@ def sec_method():
     P = S["plans"]
     example = next((d for k, d in P.items() if d["pipeline_id"] == "v2" and "functional" in d["methods"]), None) or next((d for d in P.values() if "functional" in d["methods"]), None)
     mt = mapping_table(example) if example else ""
-    ex_lab = f'{example["cuboid"]} · {example["effector"]} · {example["pipeline"].split(" · ")[0]}' if example else ""
+    ex_lab = f'{example["cuboid"]} · {example["effector"]}' if example else ""
     return f"""
-<p>The pipeline transfers <b>what the hand's contacts did</b>, not where the fingers were. Each box below is one module in <code>src/bdex/contact_redistribution/</code>; the full derivation is in <code>docs/contact_redistribution/METHOD.md</code>.</p>
+<p>The demonstration is used for <b>what each hand contact did</b> (its function), not where the fingers were. The robot's resources (jaw pad or tool, table, wall) are assigned those functions, and a physics simulator decides which assignment and which pushes work.</p>
 {pipeline_svg()}
-<div class="row"><div>
-<h3>1 · From a demonstration to functions</h3>
-<p>A teacher record is a time series of the object pose and of hand contacts (point and normal in the object frame, force if known). Phases are cut where the active contact set changes or the object starts/stops rotating. In each phase every contact gets functions from explainable rules with logged evidence, e.g.</p>
-<div class="eq">drive_rotation ⇐ sign(τ<sub>i,z</sub>) = sign(Δψ),  τ<sub>i,z</sub> = p<sub>i,x</sub> f<sub>i,y</sub> − p<sub>i,y</sub> f<sub>i,x</sub><br>
+<div class="tbl"><table><thead><tr><th style="width:14ch">step</th><th>in → out</th><th>how</th></tr></thead><tbody>
+<tr><td>1 contact functions</td><td>demonstration → set of functions R</td><td>Cut the demo into phases where the contact set changes. In each rotating phase label every contact by rules: it <i>drives</i> if its torque has the sign of the rotation, <i>resists translation</i> if it opposes the other contacts while the object stays put, <i>keeps a pivot</i> if it does not move in the world. Only the set R (with confidence) is kept.</td></tr>
+<tr><td>2 candidate graphs</td><td>R + robot resources → assignments</td><td>Sources: jaw pad or grasped tool (active), table and wall (passive). A graph assigns every function in R to a source that can provide it. All passive subsets are enumerated; the graphs are only <i>candidates</i>.</td></tr>
+<tr><td>3 push plans</td><td>graph → K pushes</td><td>A push is one face, a contact point on it (s, h), a direction δ, a distance d and, for tools, the tool yaw ψ (figure below). The push is recomputed from the measured object pose when it starts.</td></tr>
+<tr><td>4 physics selects</td><td>plans → best graph and plan</td><td>Cross-entropy search, 64 plans × 6 iterations per graph, every plan rolled out in the simulator. Cost = goal error + a penalty when a source assigned a function carried no force. The graph whose best plan has the lowest cost wins.</td></tr>
+<tr><td>5 held-out check</td><td>plan → success rate</td><td>32 unseen starts, closed loop at push boundaries. Success is measured; nothing is assumed from the optimiser.</td></tr>
+</tbody></table></div>
+<div class="row"><div>{push_geometry_svg()}<p class="note">One push phase. Jaw: pushes with the leading finger face. Tool: ψ projected to the nearest feasible of 12 yaws; the lead comes from the tool vertices inside the object's height band; a geometric screen rejects poses inside the wall or beyond 0.70 m reach.</p></div>
+<div>{mt}<p class="note">{esc(ex_lab)}: the assignment physics selected. The baselines share the primitives and the budget: <b>goal-only</b> uses no demonstration; <b>trajectory-only</b> tracks the demo's yaw profile; <b>direct contact</b> copies the demo's fingertip location.</p></div></div>
+<details><summary>Formulas</summary>
+<div class="eq">functions:  drive_rotation ⇐ sign(τ<sub>i,z</sub>) = sign(Δψ),  τ<sub>i,z</sub> = p<sub>i,x</sub> f<sub>i,y</sub> − p<sub>i,y</sub> f<sub>i,x</sub><br>
 resist_translation ⇐ f<sub>i</sub> opposes the other contacts' net force while ‖Δp<sub>xy</sub>‖ &lt; 1 cm<br>
-maintain_pivot ⇐ world position of contact i fixed within 5 mm during the rotation</div>
-<p>Only the <b>set of functions</b> R of the rotating phases is passed on (with its confidence). For video the forces are unknown, so drive/resist get low confidence and the rules fall back to motion evidence.</p>
-<h3>2 · Who can provide each function here</h3>
-<p>Sources: jaw pad or a grasped tool (active), table and wall (passive, unilateral). A contact graph is a subset of sources plus an assignment a: R → sources with f ∈ F(a(f)). The enumerator lists every passive subset; the rule-based agent adds a rationale (teacher fingertip that resisted translation → wall). The graph is a <i>candidate</i>: physics picks the one whose optimised plan has the lowest cost.</p>
-{mt}
-<p class="note">{esc(ex_lab)}: the assignment physics selected.</p>
-</div><div>
-<h3>3 · A plan is K push phases, instantiated from the measured state</h3>
-{push_geometry_svg()}
-<h3>4 · Optimisation with the simulator as forward model</h3>
-<div class="eq">C = |Δψ<sub>err</sub>|/90° + 3‖Δp<sub>xy</sub>‖ + 2·tilt/45° + 5·fail + 0.5·(1 − success)  (all methods)<br>
-functional: + w<sub>f</sub> · [ (1 − wall contact in the phase with the largest rotation) if a function is assigned to the wall  +  (1 − robot contact in that phase) ]<br>
-trajectory-only: + w<sub>t</sub> · mean<sub>t</sub> | |ψ<sub>err</sub>(t)| − ψ̂<sub>err</sub>(t) | / Δψ*   ·   direct contact: first (face, s, h) fixed at the teacher's torque-producing fingertip</div>
-<p>Cross-entropy method: 64 plans per iteration from a categorical (face) × Gaussian (s, h, δ, d, ψ) distribution, each rolled out in physics on its own start; the 8 best update the distribution (μ ← 0.3μ + 0.7·mean, σ ← 0.3σ + 0.7·std, floor σ<sub>min</sub>), 6 iterations, incumbent kept. The only functional prior is geometric: when the graph relies on the wall, the first push's face distribution tilts toward faces whose outward normal points away from the wall.</p>
-<p>Before any phase runs, a <b>geometric screen</b> rejects TCP poses that would put the tool or gripper inside the wall or beyond the measured 0.70 m reach; for tools the yaw ψ is projected onto the nearest feasible of 12 candidates. Nothing counts as success unless the held-out physics rollouts say so.</p>
-</div></div>"""
+maintain_pivot ⇐ world position of contact i fixed within 5 mm during the rotation<br><br>
+push:  c = p<sub>B</sub> + R<sub>B</sub>( n·a + t·s·b + e<sub>z</sub>(h − ½)H ),   u = R<sub>z</sub>(δ)(−R<sub>B</sub> n),  u<sub>z</sub> = 0<br>
+γ<sub>tcp</sub> = atan2(u<sub>x</sub>, −u<sub>y</sub>) + ψ,   p<sub>tcp</sub> = c − x<sub>tcp</sub> f<sub>x</sub> − y<sub>tcp</sub> f<sub>y</sub>,   z<sub>tcp</sub> = max(h·H + z<sub>off</sub>, z<sub>tip</sub> + 8 mm)<br>
+tool lead ℓ(ψ) = max (v<sub>xy</sub> − f<sub>xy</sub>)·u over tool vertices v inside the height band<br>
+waypoints: transit at z<sub>clear</sub> → c − u(ℓ+3 cm) → push to c + u(d−ℓ) at 6 cm/s → retreat<br>
+bounds: face ∈ {{0..3}}, s ∈ [−.9,.9], h ∈ [.15,.9], δ ∈ [−1,1] rad, d ≤ 16 cm, ψ ∈ [−π,π]<br><br>
+cost (all methods):  C = |Δψ<sub>err</sub>|/90° + 3‖Δp<sub>xy</sub>‖ + 2·tilt/45° + 5·fail + 0.5·(1 − success)<br>
+functional: + w<sub>f</sub> [ (1 − wall contact in the phase with the largest rotation) if a function is assigned to the wall + (1 − robot contact in that phase) ]<br>
+trajectory-only: + w<sub>t</sub> mean<sub>t</sub> | |ψ<sub>err</sub>(t)| − ψ̂<sub>err</sub>(t) | / Δψ*;   direct contact: first (face, s, h) fixed at the teacher's torque-producing fingertip<br>
+CEM: categorical (face) × Gaussian (s, h, δ, d, ψ); 8 elites; μ ← 0.3μ + 0.7·mean, σ ← 0.3σ + 0.7·std (floor σ<sub>min</sub>); incumbent kept. Functional prior: with a wall in the graph, the first push's face distribution tilts toward faces whose outward normal points away from the wall.</div>
+<p class="note">Full derivation: <code>docs/contact_redistribution/METHOD.md</code>.</p></details>"""
 
 
 def sec_results_v2():
@@ -609,12 +598,12 @@ def sec_results_v2():
             tlabel = "synthetic teacher" if d.get("teacher_source", "synthetic") != "human_video" else "real teacher " + d["teacher"].split("/")[-1]
             tls = "".join(student_timeline(d["methods"][m]["trace"], MLABEL[m], goal, d["effector"]) for m in METHODS if m in d["methods"] and d["methods"][m].get("trace"))
             tt = teacher_timeline(d["teacher"], d.get("teacher_crop"), goal) if d.get("teacher") else ""
-            parts.append(f'<h3>{esc(d["cuboid"])} · {esc(d["effector"])} · {esc(d["wall"])} · {goal:.0f}° · {esc(tlabel)}{(" · " + esc(tlab)) if tlab else ""} · graphs tried: {esc(", ".join(d["graphs"]))}</h3>'
-                         f'<div class="row">{bar_chart(bars, "Held-out success by method (32 starts)")}{dots(strip, "Final yaw error per held-out start")}</div>'
-                         f'<div class="row">{line_chart(cem, "CEM best cost per iteration (same budget per method and graph)", "iteration", "best cost", xmax=max(5, d["budget"]["iters"] - 1))}'
-                         f'<div class="note"><b>Selected plans</b><ul>{phases}</ul></div></div>{legend([(MLABEL[m], SER[m]) for m in METHODS])}'
-                         + (f'<p class="note"><b>Redistribution, visually.</b> Left: which hand contacts were active in the teacher while the object turned. Right: which student sources carried force while the student turned it (CPU replay of the selected plan). The function moves; the contact does not.</p><div class="grid2">{tt}{tls}</div>' if (tt or tls) else "")
-                         + f'<div class="clips">{clips}</div>')
+            parts.append(f'<h3>{esc(d["cuboid"])} · {esc(d["effector"])} · {goal:.0f}°{(" · " + esc(tlab)) if tlab else ""}{" · " + esc(tlabel) if "real" in tlabel else ""}</h3>'
+                         f'<div class="row">{bar_chart(bars, "Held-out success by method (32 starts)")}{dots(strip, "Final yaw error per held-out start")}</div>{legend([(MLABEL[m], SER[m]) for m in METHODS])}'
+                         + (f'<p class="note"><b>Contact timelines.</b> Left: hand contacts active in the demonstration while the object turned. Right: sources carrying force while the robot turned it (replay of the selected plan).</p><div class="grid2">{tt}{tls}</div>' if (tt or tls) else "")
+                         + f'<div class="clips">{clips}</div>'
+                         f'<details><summary>Optimisation curves and selected plan parameters</summary><div class="row">{line_chart(cem, "CEM best cost per iteration (same budget per method and graph)", "iteration", "best cost", xmax=max(5, d["budget"]["iters"] - 1))}'
+                         f'<div class="note"><ul>{phases}</ul></div></div></details>')
     return "".join(parts)
 
 
@@ -661,20 +650,15 @@ def sec_complexity():
 
 def sec_selfeval():
     return """
-<p><b>The honest question.</b> On the 90° turn of cuboid 01 the goal-only planner, which never sees the demonstration, is as good as or better than functional redistribution. Everything the teacher contributes there is a prior over a search space the optimiser can cover alone in 384 rollouts. If that were the whole story this pipeline would not be justified; a planner with primitives and physics would be the simpler, correct method.</p>
-<p><b>Where the demonstration has shown value so far.</b> On cuboid 02 the plan needs the wall as a passive resisting contact; the functional method found the wall graph (0.62) while goal-only did not (0.22) at equal rollouts per graph, but the functional method searched two graphs, so it had twice the budget. The budget-matched run (goal-only, 2× iterations) is the test that decides whether this is information or compute. Direct contact retargeting, i.e. copying the fingertip location, fails everywhere (0.00), which supports transferring <i>functions</i> rather than <i>positions</i>, but is a weak baseline.</p>
-<p><b>What would make the research question worth asking.</b> The claim has to be: contact-function structure from a demonstration reduces the search a planner must do, and the reduction grows with the number of contact transitions the task needs. That is testable, and it predicts a widening gap between functional and goal-only as tasks get harder at fixed budget. The 180° task (three pushes, two wall engagements) and the tool tasks (one more free parameter, a thin feasible set) are the first two steps on that axis; the chart above fills in as they finish. If the gap does not widen, the right conclusion is that the demonstration is not needed for this family of tasks and the contribution reduces to the planner, which should then be reported as such.</p>
-<p><b>Tasks that would motivate it better than reorientation</b> (not implemented yet): a flat object stood on its side (support changes from table to wall edge, a pivot must be maintained while the push height rises), an object retrieved from a corner (the first contact has to free a face before any rotation is possible, i.e. the order of functions matters), and a tall object that tips unless the resisting contact is placed low. In each the goal-only search space is the same primitives, but the sequence of passive-contact engagements is what the demonstration encodes.</p>
-<p><b>What this page does not show.</b> Real hardware, perception from the robot's camera, and any learning result: BC could not replay the planner and BC→PPO stayed at 0.00, so the learning stage is gated off until the planner has a margin to transfer.</p>"""
+<p><b>So far.</b> On the 90° turn of cuboid 01, goal-only (no demonstration) is as good as functional redistribution: the demonstration only narrows a search the optimiser can cover alone in 384 rollouts. On cuboid 02 the functional method found the wall graph (0.62) and goal-only did not (0.22), but the functional method searched two graphs; the 2× budget run decides whether that is information or compute. Copying fingertip positions (direct contact) fails everywhere.</p>
+<p><b>Claim to test.</b> Contact-function structure from a demonstration reduces the planner's search, and the reduction grows with the number of contact transitions the task needs. Prediction: the functional–goal-only gap widens with task difficulty at fixed budget. The 180° turn (three pushes, two wall engagements) and the tool tasks are the first two steps; the chart above fills in as they finish. If the gap does not widen, the contribution is the planner, not the demonstration.</p>
+<p><b>Not shown.</b> Real hardware, robot-camera perception, and learning (BC could not replay the planner; BC→PPO stayed at 0.00, so it is gated off until the planner has a margin).</p>"""
 
 
 def sec_status():
     P = S["plans"]
     n2 = sum(1 for d in P.values() if d["pipeline_id"] == "v2")
-    q = Path("results/logs/cr_queue.log")
-    last = q.read_text().strip().splitlines()[-1] if q.exists() else "no queue log"
-    return (f'<p class="note">Compute: the cluster GPUs (GH200, aarch64) cannot run SAPIEN and the login-node GPU is in prohibited compute mode, so v2 runs use a pool of 16 CPU PhysX processes on the x86 login node (one 200-step rollout ≈ 1 s). '
-            f'{n2} v2 run(s) finished; queue state: <code>{esc(last)}</code>. v1 numbers (GPU workstation) are kept for reference; they used the tool executor before the fix and no geometric screen.</p>')
+    return (f'<p class="note">{n2} v2 run(s) finished (tool executor fixed, geometric screen). v1 rows (before the fix, no screen) are kept for reference. More runs are queued; the charts fill in as they finish.</p>')
 
 
 def tool_diag():
@@ -740,49 +724,50 @@ figure {{ margin:0; }} figcaption {{ font-size:.8rem; color:var(--fg2); margin-t
 .diagram .arrow {{ stroke:var(--fg2); stroke-width:1.5; marker-end:none; }} .diagram .cubebox {{ fill:var(--cube); stroke:var(--fg); opacity:.8; }} .diagram .pt {{ fill:var(--s2); }}
 .diagram .normal {{ stroke:var(--fg2); stroke-width:1.5; stroke-dasharray:4 3; }} .diagram .push {{ stroke:var(--s1); stroke-width:3; }} .diagram .dim {{ stroke:var(--fg2); fill:none; stroke-width:1; }} .diagram .eff {{ fill:var(--wall); }}
 h3.pipe {{ color:var(--accent); font-family:var(--ff-d); font-size:1.15rem; margin-top:2rem; }}
+details {{ margin:.6rem 0; }} summary {{ cursor:pointer; color:var(--accent); font-size:.9rem; }} details[open] summary {{ margin-bottom:.4rem; }}
 .phases {{ font:12px var(--ff-m); background:var(--card); border:1px solid var(--line); padding:.7rem; overflow-x:auto; }}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap">
 <main>
 <div class="eyebrow">Borrowed dexterity · functional contact redistribution · xArm7 + UFACTORY jaw gripper · ManiSkill 3.0.1 · {esc(S["plans"][next(iter(S["plans"]))]["git"] if S["plans"] else "")}</div>
 <h1>Turning an ungraspable cuboid with a jaw, a tool and a wall</h1>
-<p class="lead">A human turns a small box in the hand with four fingers. The robot has two jaw pads, a table and a wall, or a spatula it can hold. Can the <i>functions</i> of the hand's contacts (support, drive the rotation, resist translation, keep a pivot) be reassigned to those resources and executed in physics? And is that reassignment worth more than a planner that never sees the demonstration? Every number is measured in simulation on held-out starts; nothing is teleported.</p>
+<p class="lead">A human turns a small box in the hand with four fingers. The robot has a jaw it cannot grasp with, a table, a wall, and tools it can hold. Question: can the <i>functions</i> of the hand's contacts (support, drive, resist, pivot) be reassigned to those resources, and is that worth more than a planner that never sees the demonstration? All numbers are measured in simulation on held-out starts.</p>
 <div class="take"><b>Takeaways</b><ul>{takeaways()}</ul>{sec_status()}</div>
 
 <h2>1 · Task</h2>
 <div class="row">{scene_map()}<div>
-{img(R / "gate1" / "oracle_push_frame.png", "scene.png", "The scene: xArm7 with the closed jaw as a pushing pad, cuboid 01 with its yaw marker, the wall.")}
-<p class="note">Success: |yaw error| ≤ 10°, xy within 8 cm of the start, tilt ≤ 5°, still, no robot contact, held 0.5 s. Diagnostics: ≤ 5°, yaw progress, forces, contact transitions. Gates: explosion speed 2 m/s, any contact force > 80 N, depenetration cap 0.5 m/s, tool slip > 5 cm or 30°.</p>
-<p class="note">Gate 1: usable jaw opening {fmt(g1.get("jaw_opening_usable_m", 0.0)*100, 1)} cm &lt; cuboid edges; the grasp attempt presses on the top face with {fmt(abs(ga.get("f_z_on_cube_from_fingers", 0.0)), 0)} N and lifts nothing. An oracle straight push (labelled, not the planner) turns the cuboid {fmt(op.get("yaw_change_deg", 0.0), 1)}° per 6 cm with {fmt(op.get("max_f_robot", 0.0), 1)} N.</p></div></div>
-<div class="clips">{video(R / "gate1" / "grasp_attempt.mp4", "gate1_grasp.mp4", "Gate 1 · grasp attempt on cuboid 01: the open jaw lands on the top face, closing lifts nothing")}{video(R / "gate1" / "oracle_push.mp4", "gate1_push.mp4", "Gate 1 · oracle straight push (feasibility only): 10.5° yaw per 6 cm, 1.6 N")}</div>
+{img(R / "gate1" / "oracle_push_frame.png", "scene.png", "xArm7 with the closed jaw as a pushing pad, cuboid 01 with its yaw marker, the wall.")}
+<p class="note">Goal: turn the cuboid by +90° (or 180°) without lifting it. Success: |yaw error| ≤ 10°, xy within 8 cm of the start, tilt ≤ 5°, at rest, robot not touching. The jaw opens {fmt(g1.get("jaw_opening_usable_m", 0.0)*100, 1)} cm, less than any cuboid edge, so grasping is impossible; pushing is the only option.</p>
+<details><summary>Feasibility clips (gate 1)</summary><div class="clips">{video(R / "gate1" / "grasp_attempt.mp4", "gate1_grasp.mp4", "Grasp attempt on cuboid 01: the open jaw lands on the top face, closing lifts nothing")}{video(R / "gate1" / "oracle_push.mp4", "gate1_push.mp4", f"Oracle straight push (not the planner): {fmt(op.get('yaw_change_deg', 0.0), 1)}° yaw per 6 cm, {fmt(op.get('max_f_robot', 0.0), 1)} N")}</div></details></div></div>
 
-<h2>2 · Method: redistribute functions, not fingers</h2>
+<h2>2 · Method: reassign contact functions, not finger positions</h2>
 {sec_method()}
 
-<h2>3 · Teacher: real overhead videos, fingertip tracking and functional phases</h2>
-<p class="note">Two real clips (palm-up in-hand reorientation). Fingertips: MediaPipe hand landmarker; object top face: colour segmentation (power bank) or a manually anchored box tracked by CSRT + texture rotation (adapter). Contact = fingertip inside the top-face footprint; whether it touches the top or the underside is not observable from above. Forces are unknown throughout. The real objects (≈ 6–11 cm) are smaller than the simulated cuboids; the transfer is task-level (yaw goal and contact functions), not object-scale.</p>
+<h2>3 · Demonstrations</h2>
+<p class="note">Two real overhead clips of in-hand reorientation (fingertips from MediaPipe, object top face tracked; forces unknown, contacts inferred from motion) and one synthetic multifinger teacher per cuboid (the only one with known contact forces). The real objects are smaller than the simulated cuboids; what transfers is the yaw goal and the contact functions.</p>
 {sec_real_videos()}
-<h3>Synthetic multifinger teacher (LP contact forces; the only teacher with known forces)</h3>
+<h3>Synthetic teacher</h3>
 {sec_teacher()}
 
-<h2>4 · Results: 2 cuboids × effectors × 4 methods, same budget</h2>
-<p class="note">Same primitives (state-conditioned push phases), same CEM budget per method and graph (64 rollouts × 6 iterations unless stated), same environment. Candidate contact graphs are enumerated from the sources; physics selects the graph. Held-out: 32 unseen start poses (seeds 100000+) with the held-out friction set, executed closed loop at phase boundaries. Two pipelines are shown separately and are not mixed in one chart.</p>
+<h2>4 · Results</h2>
+<p class="note">All methods: same push primitives, same budget per graph (64 × 6 rollouts unless stated), same simulator. Held-out: 32 unseen starts with held-out friction, closed loop at push boundaries. v2 and v1 runs are listed separately.</p>
 {sec_results_v2()}
 
-<h2>5 · Does the demonstration earn its place? Functional vs goal-only as tasks get harder</h2>
+<h2>5 · Does the demonstration help more as tasks get harder?</h2>
 {sec_complexity()}
 {sec_selfeval()}
 
-<h2>6 · Tool mode: YCB proposals, physics validation, and what broke</h2>
-<p class="note">First tool runs (v1) rotated nothing. Single-env traces found two geometric causes: the tool was always held with its handle perpendicular to the push, putting the TCP 27 cm sideways from the contact (often out of reach), and the second phase lowered the spatula onto the 10 cm wall, levering it out of the grasp (slip 7° → 29°). The blade's leading edge was also above the cuboid for part of the push. v2 adds the tool yaw ψ, a height-aware lead, a wall-clearing transit height and the geometric screen.</p>
+<h2>6 · Tool mode</h2>
+<p class="note">The robot can also hold a YCB tool (spatula, spoon, knife) and push with it. v1 tool runs rotated nothing for geometric reasons (tool handle always perpendicular to the push, so the TCP was out of reach; the second phase lowered the tool onto the wall; the blade edge was above the cuboid). v2 fixes these with the tool yaw ψ, a height-aware lead, a wall-clearing transit and the geometric screen. Tool results are in section 4.</p>
 <div class="clips">{tool_diag()}</div>
-{sec_tools()}
+<details><summary>Tool proposals and grasp preflight</summary>{sec_tools()}</details>
 
 <h2>7 · Ablations</h2>
 {sec_ablations()}
 
-<h2>8 · Learning: ≤ 12 planner demonstrations → BC → PPO (gated; paused)</h2>
-{sec_rl()}
+<h2>8 · Learning (paused)</h2>
+<p class="note">Planner demonstrations → behaviour cloning → PPO. Paused: BC cannot replay the planner yet.</p>
+<details><summary>Learning curves and clips</summary>{sec_rl()}</details>
 </main>"""
     (OUT / "index.html").write_text(page)
     for src, name in MEDIA:
