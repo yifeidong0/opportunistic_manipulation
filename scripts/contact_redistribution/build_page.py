@@ -812,6 +812,11 @@ direction, mapped relative to the goal's tipping direction) and a <b>wrench scre
 these runs are in section 4 (pipeline v3); their contact timelines and clips are there too.</p>
 {img(Path("results/dexcanvas/wrench_screen.png"), "wrench_screen.png", "Wrench screen: smallest push force that starts the tip about the far bottom edge, per contact family and position, with and without the ledge; the pivot reaction must stay inside its friction cone. On a plain table only a press at the far top edge is feasible (5 N; the DexCanvas fingers used 3–5.5 N); the ledge makes a lifted side push feasible at 1.5 N.")}
 
+<p class="note"><b>Beyond boxes.</b> The categorical "face" of a push generalises to a categorical over surface <b>patches</b>: sample the mesh, cluster points with their normals,
+classify each patch by its normal in the resting pose (side-pushable, top-pressable, unusable) and run the same wrench screen per patch with the tipping edge taken
+from the support polygon. No simulator yet for these objects; the figure shows the atlas and the screen for four DexCanvas meshes.</p>
+{img(Path("results/dexcanvas/contact_atlas.png"), "contact_atlas.png", "Contact atlas and per-patch wrench screen for DexCanvas meshes in their most stable resting pose (banana, power drill, cube2, bowl): blue = side-pushable, purple = top-pressable, grey = unusable; ringed = the patch can start a tumble toward +y; red arrow = cheapest push. The flat banana cannot be tumbled by any single patch within the friction cone; the drill needs an unreasonable 839 N (its centre of mass sits far from the only pressable patch); the cube and the bowl have cheap far-edge presses (0.8 N, 3.8 N).")}
+
 <h2>7 · Tool mode</h2>
 <p class="note">The robot can also hold a YCB tool (spatula, spoon, knife) and push with it. v1 tool runs rotated nothing for geometric reasons (tool handle always perpendicular to the push, so the TCP was out of reach; the second phase lowered the tool onto the wall; the blade edge was above the cuboid). v2 fixes these with the tool yaw ψ, a height-aware lead, a wall-clearing transit and the geometric screen. Tool results are in section 4.</p>
 <div class="clips">{tool_diag()}</div>

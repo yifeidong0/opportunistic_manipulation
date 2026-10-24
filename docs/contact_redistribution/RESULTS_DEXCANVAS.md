@@ -79,6 +79,21 @@ horizontal force angle, elevation).
 Executor fix found by the hand-made lifted push: a side push with elevation rose from the pre-touch point and passed over the cube; the rise
 now starts at the touch point.
 
+### Contact atlas for irregular objects (exploration, `scripts/dexcanvas/contact_atlas.py`, figure `results/dexcanvas/contact_atlas.png`)
+The discrete "face" parameter is replaced by a categorical over surface patches: 4,000 surface samples with normals, k-means into 24 patches,
+classified in the resting pose (trimesh stable pose) as side-pushable (|n_z| < 0.5, above 1 cm), top-pressable (n_z > 0.6) or unusable; the same
+wrench screen runs per patch with the tipping edge taken from the support polygon.
+
+| object (rest pose) | extents (cm) | patches push / press | feasible | cheapest |
+|---|---|---|---|---|
+| banana | 7.5 × 19.7 × 3.8 | 7 / 9 | 0 | none: flat and wide, no single-patch press within the cone starts a tumble |
+| power drill | 18.4 × 18.7 × 5.7 | 10 / 7 | 1 | press 839 N (the only pressable patch is far from the tipping edge) |
+| cube2 | 6.4 × 6.4 × 5.0 | 15 / 4 | 2 | far-edge press, 0.8 N |
+| bowl | 16.1 × 16.1 × 5.5 | 8 / 4 | 3 | rim press 3.8 N, or a lifted rim push 4.7 N |
+
+So the CEM-over-patches planner would work unchanged for the cube and the bowl, and the screen says honestly where a single push cannot
+work (banana, drill): those need a second contact (the wall, or a two-phase plan) or a different task (yaw instead of tumble).
+
 ## 4. Results (filled in during the session)
 (pending)
 

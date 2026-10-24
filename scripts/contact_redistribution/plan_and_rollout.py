@@ -164,6 +164,9 @@ def main():
             sp.save(pf)
             per_graph.append(dict(graph=g.graph_id, cost=best["cost"], planning_success=bool(best["m"]["success"]), heldout=summ, time_s=best["time_s"], P=best["P"].tolist()))
             print(f"== {method} {g.graph_id}: cost {best['cost']:.3f} plan-success {best['m']['success']} heldout {summ['success_rate']:.2f} yaw {summ['yaw_err_deg_mean']:.1f}", flush=True)
+        if not per_graph:
+            print(f"== {method}: no candidate graph provides every required function with these sources; skipped", flush=True)
+            continue
         bestg = min(per_graph, key=lambda r: r["cost"])
         results["methods"][method] = dict(per_graph=per_graph, best_graph=bestg["graph"], heldout=bestg["heldout"], planning_success=bestg["planning_success"], P=bestg["P"])
         (out / "plans.json").write_text(json.dumps(results, indent=1))

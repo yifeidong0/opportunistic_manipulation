@@ -31,7 +31,7 @@ FACE_DIRS = np.array([[1, 0], [0, 1], [-1, 0], [0, -1]], float)   # outward norm
 
 def student_sources(cfg, wall_variant: str, effector: str = "jaw") -> list[ContactSource]:
     mu_w = 0.5 * (cfg["wall"]["static_friction"] + cfg["cuboids"][cfg["task"]["cuboid"]]["static_friction"])
-    src = [ContactSource("table", "passive", [0, 0, 1], 0.5, float("inf"), ["support_weight", "resist_translation", "stabilize_orientation"])]
+    src = [ContactSource("table", "passive", [0, 0, 1], 0.5, float("inf"), ["support_weight", "resist_translation", "stabilize_orientation", "maintain_pivot"])]   # the support edge is a pivot for tumbling
     if wall_variant in ("wall", "corner", "ledge"):
         src.append(ContactSource("wall", "passive", [0, -1, 0], mu_w, float("inf"), ["resist_translation", "maintain_pivot", "stabilize_orientation"]))
     if wall_variant == "corner":
@@ -163,7 +163,7 @@ class CEMPlanner:
         if m == "direct_contact" and self.teacher is not None:
             face, s, h = self.teacher["drive_contact"]
             for k in range(K):
-                face_p[k] = np.eye(4)[face]
+                face_p[k] = np.eye(self.n_faces)[min(int(face), self.n_faces - 1)]
                 mu[k, 0], mu[k, 1] = s, h
                 sd[k, 0], sd[k, 1] = 0.05, 0.05
         if m == "functional_wrench" and self.teacher is not None and self.teacher.get("drive_wrench"):
