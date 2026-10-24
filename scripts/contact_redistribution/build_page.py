@@ -16,10 +16,11 @@ OUT = R / "page"
 MEDIA = []
 S = json.loads((R / "summary.json").read_text())
 CFG = __import__("yaml").safe_load(open("configs/contact_redistribution/cube_v0.yaml"))
-METHODS = ["functional", "goal_only", "trajectory_only", "direct_contact"]
-MLABEL = dict(functional="Functional redistribution", goal_only="Goal-only", trajectory_only="Trajectory-only", direct_contact="Direct contact retargeting")
-SER = dict(functional="--s1", goal_only="--s2", trajectory_only="--s3", direct_contact="--s4")
-TAGS = dict(_K1="one phase (K=1)", _enum="enumerator proposer", _goal2x="goal-only 2× budget", _180="180° goal, K=3", _real1="real teacher video_01", _real2="real teacher video_02", _K3d08="K=3, push ≤ 8 cm", _K3="K=3", _d08="push ≤ 8 cm")
+METHODS = ["functional", "task_informed", "goal_only", "trajectory_only", "direct_contact"]
+MLABEL = dict(functional="Functional redistribution", task_informed="Task-informed (no teacher)", goal_only="Goal-only", trajectory_only="Trajectory-only", direct_contact="Direct contact retargeting")
+SER = dict(functional="--s1", task_informed="--s6", goal_only="--s2", trajectory_only="--s3", direct_contact="--s4")
+GOALS = dict(yaw="turn +90° (yaw)")
+TAGS = dict(_K1="one push (K=1)", _enum="enumerator proposer", _goal2x="goal-only 2× budget", _180="180° goal, K=3", _real1="real teacher video_01", _real2="real teacher video_02", _K3d08="K=3, push ≤ 8 cm", _K3="K=3", _d08="push ≤ 8 cm")
 VAR = dict(A="A · PPO from scratch", B="B · BC → PPO", C="C · BC → PPO + uniform reset bank", D="D · BC → PPO + success-guided bank", F="F · dense shaping")
 
 
@@ -350,6 +351,20 @@ def takeaways():
 
 # ------------------------------------------------------------------------------------------------ method figures
 
+def tlabel_of(d):
+    src = d.get("teacher_source", "synthetic")
+    name = (d.get("teacher") or "").split("/")[-1]
+    return "synthetic" if src == "synthetic" else ("real " + name if src == "human_video" else f"DexCanvas {name.replace('dexcanvas_', 'traj ')}")
+
+
+def goal_label(d):
+    g = d.get("goal")
+    if not g:
+        return f'turn {d["goal_yaw_deg"]:.0f}°'
+    _, ax, deg = g.split(":")
+    return f"tumble {abs(float(deg)):.0f}° about {ax}" + (" (toward the ledge)" if float(deg) < 0 else " (toward the robot)")
+
+
 def run_tag(k):
     for t, lab in TAGS.items():
         if k.replace("@v1", "").endswith(t):
@@ -565,7 +580,7 @@ def sec_results_v2():
     """Result blocks for every run, grouped by pipeline; each run: table row, bars, strips, CEM curve, timelines, clips."""
     P = S["plans"]
     parts = []
-    for pipe in ("v2", "v1"):
+    for pipe in ("v3", "v2", "v1"):
         keys = [k for k in P if P[k]["pipeline_id"] == pipe]
         if not keys:
             continue
@@ -577,8 +592,8 @@ def sec_results_v2():
             for m in METHODS:
                 if m in d["methods"]:
                     r = d["methods"][m]
-                    tlabel = "synthetic" if d.get("teacher_source", "synthetic") != "human_video" else "real " + d["teacher"].split("/")[-1]
-                    rows.append(f'<tr><td>{esc(d["cuboid"])}</td><td>{esc(d["effector"])}</td><td>{esc(d["wall"])}</td><td>{d["goal_yaw_deg"]:.0f}°</td><td>{esc(tlab or "—")}</td><td>{esc(tlabel)}</td><td>{MLABEL[m]}</td><td>{esc(r["best_graph"])}</td>'
+                    tlabel = tlabel_of(d)
+                    rows.append(f'<tr><td>{esc(d["cuboid"])}</td><td>{esc(d["effector"])}</td><td>{esc(d["wall"])}</td><td>{esc(goal_label(d))}</td><td>{esc(tlab or "—")}</td><td>{esc(tlabel)}</td><td>{MLABEL[m]}</td><td>{esc(r["best_graph"])}</td>'
                                 f'<td><b>{r["heldout_success"]:.2f}</b> [{r["heldout_ci"][0]:.2f}, {r["heldout_ci"][1]:.2f}]</td><td>{r["strict"]:.2f}</td><td>{r["yaw_err_median"]:.1f}</td><td>{r["d_xy"]*100:.1f}</td>'
                                 f'<td>{r["wall_used"]:.2f}</td><td>{r["max_f_robot"]:.0f}</td><td>{r["fail"]:.2f}</td><td>{d["budget"]["pop"]}×{d["budget"]["iters"]}×{len(r["per_graph"])}</td></tr>')
         parts.append('<div class="tbl"><table><thead><tr><th>cuboid</th><th>effector</th><th>wall</th><th>goal</th><th>variant</th><th>teacher</th><th>method</th><th>graph selected by physics</th>'
@@ -595,10 +610,10 @@ def sec_results_v2():
                             for m in METHODS if m in d["methods"] and d["methods"][m].get("video"))
             phases = "".join(f'<li><b>{MLABEL[m]}</b>: ' + "; ".join(f'push {i+1}: face {int(p[0])} s={p[1]:+.2f} h={p[2]:.2f} δ={np.degrees(p[3]):+.0f}° d={p[4]*100:.0f} cm' + (f' ψ={np.degrees(p[6]):+.0f}°' if len(p) > 6 and d["effector"] != "jaw" else "") for i, p in enumerate(d["methods"][m]["P"])) + "</li>"
                              for m in METHODS if m in d["methods"])
-            tlabel = "synthetic teacher" if d.get("teacher_source", "synthetic") != "human_video" else "real teacher " + d["teacher"].split("/")[-1]
+            tlabel = tlabel_of(d) + " teacher"
             tls = "".join(student_timeline(d["methods"][m]["trace"], MLABEL[m], goal, d["effector"]) for m in METHODS if m in d["methods"] and d["methods"][m].get("trace"))
             tt = teacher_timeline(d["teacher"], d.get("teacher_crop"), goal) if d.get("teacher") else ""
-            parts.append(f'<h3>{esc(d["cuboid"])} · {esc(d["effector"])} · {goal:.0f}°{(" · " + esc(tlab)) if tlab else ""}{" · " + esc(tlabel) if "real" in tlabel else ""}</h3>'
+            parts.append(f'<h3>{esc(d["cuboid"])} · {esc(d["effector"])} · {esc(d["wall"])} · {esc(goal_label(d))}{(" · " + esc(tlab)) if tlab else ""}{" · " + esc(tlabel) if "synthetic" not in tlabel else ""}</h3>'
                          f'<div class="row">{bar_chart(bars, "Held-out success by method (32 starts)")}{dots(strip, "Final yaw error per held-out start")}</div>{legend([(MLABEL[m], SER[m]) for m in METHODS])}'
                          + (f'<p class="note"><b>Contact timelines.</b> Left: hand contacts active in the demonstration while the object turned. Right: sources carrying force while the robot turned it (replay of the selected plan).</p><div class="grid2">{tt}{tls}</div>' if (tt or tls) else "")
                          + f'<div class="clips">{clips}</div>'

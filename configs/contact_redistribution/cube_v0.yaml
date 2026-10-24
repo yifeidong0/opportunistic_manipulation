@@ -36,10 +36,13 @@ wall:                              # one vertical wall parallel to x at y = y_wa
   static_friction: 0.5
   dynamic_friction: 0.45
   corner_x: 0.14                  # second wall (variant corner) with inner face at x = corner_x, parallel to y
+  ledge_height: 0.015             # variant ledge: same wall, 1.5 cm high (a pivot stop for tumbling, not a barrier)
 
 cuboids:                           # footprint edges all exceed the usable jaw opening -> no whole-object grasp
   cuboid_01: {L: 0.120, W: 0.100, H: 0.060, mass: 0.25, static_friction: 0.5, dynamic_friction: 0.45, color: [0.86, 0.62, 0.25, 1]}
   cuboid_02: {L: 0.150, W: 0.095, H: 0.045, mass: 0.28, static_friction: 0.5, dynamic_friction: 0.45, color: [0.35, 0.55, 0.82, 1]}
+  cube_dc1: {L: 0.087, W: 0.087, H: 0.081, mass: 0.30, static_friction: 0.5, dynamic_friction: 0.45, color: [0.80, 0.45, 0.30, 1]}    # DexCanvas cube1 extents
+  bar_dc2: {L: 0.151, W: 0.052, H: 0.027, mass: 0.15, static_friction: 0.5, dynamic_friction: 0.45, color: [0.45, 0.70, 0.40, 1]}     # DexCanvas cuboid2 extents (flat bar)
   marker: {half: [0.012, 0.012, 0.002], offset_frac: [0.55, 0.0], color: [0.1, 0.1, 0.1, 1]}   # asymmetric top marker (visual only)
 
 task:
@@ -50,6 +53,7 @@ task:
   start_yaw_noise_deg: 8.0
   goal_yaw_deg: 90.0              # relative to the start yaw
   goal_region_radius: 0.08        # permitted final xy region around the start xy
+  goal_region_radius_flip: 0.12   # tumbling over an edge moves the centroid by about half an edge
   friction_range: [0.4, 0.6]      # per-env cuboid static friction sampled once per reconfigure (train) / fixed held-out set
 
 success:

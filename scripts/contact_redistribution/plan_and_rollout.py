@@ -79,7 +79,8 @@ def main():
     ap.add_argument("--cuboid", default="cuboid_01")
     ap.add_argument("--effector", default="jaw")
     ap.add_argument("--wall", default="wall")
-    ap.add_argument("--methods", nargs="+", default=["functional", "goal_only", "trajectory_only", "direct_contact"])
+    ap.add_argument("--methods", nargs="+", default=["functional", "goal_only", "trajectory_only", "direct_contact"],
+                    help="functional | task_informed (same cost, functions from the goal, no teacher) | goal_only | trajectory_only | direct_contact")
     ap.add_argument("--proposer", default="agent", choices=["agent", "enumerator"])
     ap.add_argument("--pop", type=int, default=64)
     ap.add_argument("--iters", type=int, default=6)
@@ -94,13 +95,16 @@ def main():
     ap.add_argument("--steps", type=int, default=None, help="rollout length (default 200 for the jaw, 260 for tools: longer transits)")
     ap.add_argument("--dist-max", type=float, default=0.16, help="upper bound of the push distance per phase (m)")
     ap.add_argument("--goal-yaw", type=float, default=None, help="goal yaw in degrees (default: config)")
+    ap.add_argument("--goal", default=None, help="orientation goal: flip:<x|y>:<deg> (tumble about a body axis); default: yaw goal")
+    ap.add_argument("--phases", default="auto", choices=["auto", "yaw", "general"], help="phase inference: general = any rotation axis (DexCanvas)")
     a = ap.parse_args()
     cfg = load_config()
     if a.steps is None:
         a.steps = 260 if a.effector.startswith("tool:") else 200
     if a.K > 2:
         a.steps = max(a.steps, 100 * a.K)
-    out = Path("results/contact_redistribution/plans") / f"{a.cuboid}_{a.effector.replace(':', '-')}_{a.wall}{a.tag}"
+    gtag = "" if a.goal is None else "_" + a.goal.replace(":", "")
+    out = Path("results/contact_redistribution/plans") / f"{a.cuboid}_{a.effector.replace(':', '-')}_{a.wall}{gtag}{a.tag}"
     out.mkdir(parents=True, exist_ok=True)
     tdir = Path(a.teacher) if a.teacher else TEACHER / f"synthetic_{a.cuboid}"
     rec = TeacherRecord.load(tdir / "teacher_record.json")
@@ -109,24 +113,34 @@ def main():
         from bdex.contact_redistribution.teacher_import import crop_to_rotation
         rec, crop = crop_to_rotation(rec, float(np.deg2rad(cfg["task"]["goal_yaw_deg"])))
         print("teacher window", crop, flush=True)
-    phases = infer_phases(rec)
+    if a.phases == "general" or (a.phases == "auto" and rec.source == "dexcanvas"):
+        from bdex.contact_redistribution.dexcanvas_import import infer_phases_general
+        phases = infer_phases_general(rec)
+    else:
+        phases = infer_phases(rec)
     tsum = PL.teacher_summary(rec, phases)
     req = PL.required_functions(phases)
     cfg_kw = dict(cuboid=a.cuboid, effector=a.effector, wall=a.wall)
     if a.goal_yaw is not None:
         cfg_kw["goal_yaw_deg"] = a.goal_yaw
+    if a.goal is not None:
+        cfg_kw["goal"] = a.goal
     from bdex.contact_redistribution.sim_pool import BatchedSim, PoolSim
     sim = PoolSim(cfg_kw, a.pop, a.workers, steps=a.steps) if a.backend == "cpu" else BatchedSim(make_env(a.pop, "physx_cuda", render=False, **cfg_kw), steps=a.steps)
     fg = json.loads((CFG_DIR / "finger_geometry.json").read_text())
     sources = PL.student_sources(cfg, a.wall, a.effector)
     graphs = PL.agent_propose(sources, req, phases) if a.proposer == "agent" else PL.enumerate_graphs(sources, req)
+    req_task = PL.task_required_functions("flip" if a.goal else "yaw")
+    graphs_task = PL.agent_propose(sources, req_task, phases) if a.proposer == "agent" else PL.enumerate_graphs(sources, req_task)
     seeds_h = list(range(cfg["eval"]["heldout_seeds_start"], cfg["eval"]["heldout_seeds_start"] + a.heldout))
-    results = dict(cuboid=a.cuboid, effector=a.effector, wall=a.wall, proposer=a.proposer, goal_yaw_deg=cfg_kw.get("goal_yaw_deg", cfg["task"]["goal_yaw_deg"]), required_functions=req, teacher=str(tdir),
+    results = dict(cuboid=a.cuboid, effector=a.effector, wall=a.wall, proposer=a.proposer, goal_yaw_deg=(float(a.goal.split(":")[2]) if a.goal else cfg_kw.get("goal_yaw_deg", cfg["task"]["goal_yaw_deg"])), goal=a.goal, required_functions=req, teacher=str(tdir),
                    graphs=[g.to_dict() for g in graphs], budget=dict(pop=a.pop, iters=a.iters, K=a.K, rollouts=a.pop * a.iters, steps=a.steps, dist_max=a.dist_max),
                    git=git_rev(), teacher_source=rec.source, teacher_crop=crop, methods={})
+    results["required_functions_task"] = req_task
+    results["graphs_task"] = [g.to_dict() for g in graphs_task]
     for method in a.methods:
         per_graph = []
-        for g in graphs:
+        for g in (graphs_task if method == "task_informed" else graphs):
             if method in ("goal_only", "trajectory_only", "direct_contact") and g is not graphs[0]:
                 # baselines do not use functional assignments: one unconstrained run (the graph is irrelevant to their cost)
                 continue
@@ -135,14 +149,14 @@ def main():
             if pf.exists():      # resume: a finished (method, graph) run is reused, never recomputed
                 sp = StudentPlan.load(pf)
                 per_graph.append(dict(graph=g.graph_id, cost=sp.predicted["cost"], planning_success=bool(sp.predicted["planning_rollout"]["success"]),
-                                      heldout=sp.measured["heldout"], time_s=sp.meta["time_s"], P=[[p["face"], p["s"], p["h"], p["delta"], p["dist"], p["speed"], p.get("psi", 0.0)] for p in sp.phases]))
+                                      heldout=sp.measured["heldout"], time_s=sp.meta["time_s"], P=[[p["face"], p["s"], p["h"], p["delta"], p["dist"], p["speed"], p.get("psi", 0.0), p.get("elev", 0.0)] for p in sp.phases]))
                 print(f"== {method} {g.graph_id}: resumed from {pf}", flush=True)
                 continue
             pl = PL.CEMPlanner(sim, cfg, fg, pc, g, phases=phases, teacher=tsum)
             best = pl.optimize()
             summ, per_env = heldout_verify(pl, best["P"], seeds_h)
             sp = StudentPlan(plan_id=f"{method}_{g.graph_id}", graph=g.to_dict(), effector=a.effector,
-                             phases=[dict(face=int(p[0]), s=float(p[1]), h=float(p[2]), delta=float(p[3]), dist=float(p[4]), speed=float(p[5]), psi=float(p[6]) if len(p) > 6 else 0.0) for p in best["P"]],
+                             phases=[dict(face=int(p[0]), s=float(p[1]), h=float(p[2]), delta=float(p[3]), dist=float(p[4]), speed=float(p[5]), psi=float(p[6]) if len(p) > 6 else 0.0, elev=float(p[7]) if len(p) > 7 else 0.0) for p in best["P"]],
                              method=method, predicted=dict(cost=best["cost"], planning_rollout=best["m"], cem_log=best["log"]),
                              measured=dict(heldout=summ, per_env=per_env), meta=dict(seed=a.seed, budget=results["budget"], time_s=best["time_s"], git=results["git"]))
             sp.save(pf)

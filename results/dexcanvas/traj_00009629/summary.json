@@ -1,0 +1,78 @@
+{
+ "trajectory_id": "traj_00009629",
+ "category": "cube2",
+ "label": "10",
+ "shard": 75,
+ "row": 107,
+ "fps": 120.0,
+ "frames": 608,
+ "duration_s": 5.058333333333334,
+ "dims_m": [
+  0.05207256227731705,
+  0.051698511466383934,
+  0.05083165317773819
+ ],
+ "mass_kg": 0.07500000132133523,
+ "n_phases": 9,
+ "n_rotation_phases": 6,
+ "total_rot_deg": 212.18542008118052,
+ "events": [
+  {
+   "t": 1.45,
+   "contact": "index",
+   "event": "contact"
+  },
+  {
+   "t": 1.375,
+   "contact": "middle",
+   "event": "contact"
+  },
+  {
+   "t": 1.3666666666666667,
+   "contact": "thumb",
+   "event": "contact"
+  },
+  {
+   "t": 1.8666666666666667,
+   "contact": "index",
+   "event": "release"
+  },
+  {
+   "t": 2.433333333333333,
+   "contact": "index",
+   "event": "release"
+  },
+  {
+   "t": 2.4416666666666664,
+   "contact": "ring",
+   "event": "release"
+  },
+  {
+   "t": 2.4416666666666664,
+   "contact": "thumb",
+   "event": "release"
+  },
+  {
+   "t": 2.825,
+   "contact": "middle",
+   "event": "contact"
+  },
+  {
+   "t": 2.8166666666666664,
+   "contact": "ring",
+   "event": "contact"
+  },
+  {
+   "t": 3.1083333333333334,
+   "contact": "ring",
+   "event": "release"
+  }
+ ],
+ "contacts": [
+  "index",
+  "middle",
+  "ring",
+  "table",
+  "thumb"
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "trajectory_id": "traj_00031913",
+ "category": "cube1",
+ "label": "002-Prismatic-3-Finger",
+ "shard": 250,
+ "row": 21,
+ "fps": 200.0,
+ "frames": 501,
+ "duration_s": 2.5,
+ "dims_m": [
+  0.08672778680920601,
+  0.0873301737010479,
+  0.08121252432465553
+ ],
+ "mass_kg": 0.3072000015080724,
+ "n_phases": 6,
+ "n_rotation_phases": 4,
+ "total_rot_deg": 98.89557465793497,
+ "events": [
+  {
+   "t": 0.275,
+   "contact": "index",
+   "event": "contact"
+  },
+  {
+   "t": 0.305,
+   "contact": "thumb",
+   "event": "contact"
+  },
+  {
+   "t": 1.2,
+   "contact": "table",
+   "event": "contact"
+  },
+  {
+   "t": 1.68,
+   "contact": "index",
+   "event": "contact"
+  },
+  {
+   "t": 1.555,
+   "contact": "index",
+   "event": "release"
+  },
+  {
+   "t": 1.495,
+   "contact": "table",
+   "event": "contact"
+  },
+  {
+   "t": 1.555,
+   "contact": "thumb",
+   "event": "release"
+  }
+ ],
+ "contacts": [
+  "index",
+  "middle",
+  "table",
+  "thumb"
+ ]
+}

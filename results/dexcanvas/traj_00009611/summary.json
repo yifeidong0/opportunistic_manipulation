@@ -1,0 +1,51 @@
+{
+ "trajectory_id": "traj_00009611",
+ "category": "cube2",
+ "label": "10",
+ "shard": 75,
+ "row": 89,
+ "fps": 120.0,
+ "frames": 631,
+ "duration_s": 5.25,
+ "dims_m": [
+  0.05207256227731705,
+  0.051698511466383934,
+  0.05083165317773819
+ ],
+ "mass_kg": 0.07500000132133523,
+ "n_phases": 8,
+ "n_rotation_phases": 4,
+ "total_rot_deg": 120.9154197926722,
+ "events": [
+  {
+   "t": 1.225,
+   "contact": "middle",
+   "event": "contact"
+  },
+  {
+   "t": 1.275,
+   "contact": "middle",
+   "event": "release"
+  },
+  {
+   "t": 2.9583333333333335,
+   "contact": "thumb",
+   "event": "contact"
+  },
+  {
+   "t": 3.2583333333333333,
+   "contact": "thumb",
+   "event": "contact"
+  },
+  {
+   "t": 3.175,
+   "contact": "thumb",
+   "event": "release"
+  }
+ ],
+ "contacts": [
+  "middle",
+  "table",
+  "thumb"
+ ]
+}

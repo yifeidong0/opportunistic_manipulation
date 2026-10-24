@@ -1,0 +1,87 @@
+{
+ "trajectory_id": "traj_00015998",
+ "category": "powerdrill",
+ "label": "18",
+ "shard": 125,
+ "row": 76,
+ "fps": 120.0,
+ "frames": 1016,
+ "duration_s": 8.458333333333334,
+ "dims_m": [
+  0.18422572314739227,
+  0.060310911387205124,
+  0.18754233419895172
+ ],
+ "mass_kg": 0.6251248064145934,
+ "n_phases": 8,
+ "n_rotation_phases": 5,
+ "total_rot_deg": 209.3781577858216,
+ "events": [
+  {
+   "t": 0.8166666666666667,
+   "contact": "thumb",
+   "event": "contact"
+  },
+  {
+   "t": 3.35,
+   "contact": "index",
+   "event": "contact"
+  },
+  {
+   "t": 3.3166666666666664,
+   "contact": "index",
+   "event": "release"
+  },
+  {
+   "t": 3.408333333333333,
+   "contact": "index",
+   "event": "release"
+  },
+  {
+   "t": 3.4166666666666665,
+   "contact": "pinky",
+   "event": "contact"
+  },
+  {
+   "t": 3.308333333333333,
+   "contact": "pinky",
+   "event": "release"
+  },
+  {
+   "t": 3.2916666666666665,
+   "contact": "table",
+   "event": "contact"
+  },
+  {
+   "t": 3.3916666666666666,
+   "contact": "thumb",
+   "event": "contact"
+  },
+  {
+   "t": 3.525,
+   "contact": "thumb",
+   "event": "contact"
+  },
+  {
+   "t": 3.3,
+   "contact": "thumb",
+   "event": "release"
+  },
+  {
+   "t": 3.425,
+   "contact": "thumb",
+   "event": "release"
+  },
+  {
+   "t": 3.55,
+   "contact": "thumb",
+   "event": "release"
+  }
+ ],
+ "contacts": [
+  "index",
+  "pinky",
+  "table",
+  "thumb"
+ ]
+}

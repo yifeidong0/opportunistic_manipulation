@@ -1,0 +1,129 @@
+{
+ "trajectory_id": "traj_00094853",
+ "category": "bowl",
+ "label": "008-Parallel-Extension",
+ "shard": 750,
+ "row": 113,
+ "fps": 200.0,
+ "frames": 522,
+ "duration_s": 2.605,
+ "dims_m": [
+  0.16123725473880768,
+  0.16096355020999908,
+  0.05484197847545147
+ ],
+ "mass_kg": 0.42699944065336454,
+ "n_phases": 6,
+ "n_rotation_phases": 5,
+ "total_rot_deg": 120.44009918913568,
+ "events": [
+  {
+   "t": 0.165,
+   "contact": "index",
+   "event": "contact"
+  },
+  {
+   "t": 0.685,
+   "contact": "index",
+   "event": "contact"
+  },
+  {
+   "t": 0.515,
+   "contact": "index",
+   "event": "release"
+  },
+  {
+   "t": 0.78,
+   "contact": "index",
+   "event": "release"
+  },
+  {
+   "t": 0.20500000000000002,
+   "contact": "middle",
+   "event": "contact"
+  },
+  {
+   "t": 0.5,
+   "contact": "middle",
+   "event": "release"
+  },
+  {
+   "t": 0.05,
+   "contact": "pinky",
+   "event": "contact"
+  },
+  {
+   "t": 0.105,
+   "contact": "pinky",
+   "event": "release"
+  },
+  {
+   "t": 0.16,
+   "contact": "ring",
+   "event": "contact"
+  },
+  {
+   "t": 0.5,
+   "contact": "ring",
+   "event": "release"
+  },
+  {
+   "t": 0.355,
+   "contact": "thumb",
+   "event": "contact"
+  },
+  {
+   "t": 0.685,
+   "contact": "thumb",
+   "event": "contact"
+  },
+  {
+   "t": 0.525,
+   "contact": "thumb",
+   "event": "release"
+  },
+  {
+   "t": 0.78,
+   "contact": "thumb",
+   "event": "release"
+  },
+  {
+   "t": 1.12,
+   "contact": "ring",
+   "event": "contact"
+  },
+  {
+   "t": 0.995,
+   "contact": "thumb",
+   "event": "contact"
+  },
+  {
+   "t": 1.08,
+   "contact": "thumb",
+   "event": "release"
+  },
+  {
+   "t": 1.57,
+   "contact": "index",
+   "event": "contact"
+  },
+  {
+   "t": 1.5350000000000001,
+   "contact": "index",
+   "event": "release"
+  },
+  {
+   "t": 1.5350000000000001,
+   "contact": "ring",
+   "event": "release"
+  }
+ ],
+ "contacts": [
+  "index",
+  "middle",
+  "pinky",
+  "ring",
+  "table",
+  "thumb"
+ ]
+}

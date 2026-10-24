@@ -1,0 +1,46 @@
+{
+ "trajectory_id": "traj_00057599",
+ "category": "cuboid2",
+ "label": "004-Prismatic-5-Finger",
+ "shard": 450,
+ "row": 107,
+ "fps": 200.0,
+ "frames": 394,
+ "duration_s": 1.965,
+ "dims_m": [
+  0.1508670672774315,
+  0.05172092095017433,
+  0.027409842237830162
+ ],
+ "mass_kg": 0.1124999969023609,
+ "n_phases": 7,
+ "n_rotation_phases": 3,
+ "total_rot_deg": 40.09906939226163,
+ "events": [
+  {
+   "t": 0.215,
+   "contact": "index",
+   "event": "contact"
+  },
+  {
+   "t": 0.25,
+   "contact": "thumb",
+   "event": "contact"
+  },
+  {
+   "t": 1.3900000000000001,
+   "contact": "index",
+   "event": "release"
+  },
+  {
+   "t": 1.375,
+   "contact": "thumb",
+   "event": "release"
+  }
+ ],
+ "contacts": [
+  "index",
+  "table",
+  "thumb"
+ ]
+}

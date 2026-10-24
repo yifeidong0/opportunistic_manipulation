@@ -1,0 +1,935 @@
+[
+ {
+  "phase_id": 0,
+  "t_start": 0.0,
+  "t_end": 0.85,
+  "object_start": [
+   0.1026468276977539,
+   -0.08571624755859375,
+   0.030200771987438202,
+   0.758060211307168,
+   0.01766382874377132,
+   0.010454425225570338,
+   0.6518614961632919
+  ],
+  "object_end": [
+   0.08981609344482422,
+   -0.10214090347290039,
+   0.028730100020766258,
+   0.6774179881122165,
+   -0.0030760291878466953,
+   0.0016954053556363304,
+   0.7355899217819073
+  ],
+  "objective": {
+   "type": "yaw",
+   "delta_rad": 0.23290069892345966,
+   "axis_world": [
+    -0.065,
+    -0.176,
+    0.982
+   ],
+   "angle_rad": 0.2369547754359273,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": true,
+   "translation_m": 0.020842194303207887,
+   "lift_m": -0.0014706719666719437,
+   "airborne_in_teacher": false,
+   "events": [
+    {
+     "t": 0.165,
+     "contact": "index",
+     "event": "contact"
+    },
+    {
+     "t": 0.685,
+     "contact": "index",
+     "event": "contact"
+    },
+    {
+     "t": 0.515,
+     "contact": "index",
+     "event": "release"
+    },
+    {
+     "t": 0.78,
+     "contact": "index",
+     "event": "release"
+    },
+    {
+     "t": 0.20500000000000002,
+     "contact": "middle",
+     "event": "contact"
+    },
+    {
+     "t": 0.5,
+     "contact": "middle",
+     "event": "release"
+    },
+    {
+     "t": 0.05,
+     "contact": "pinky",
+     "event": "contact"
+    },
+    {
+     "t": 0.105,
+     "contact": "pinky",
+     "event": "release"
+    },
+    {
+     "t": 0.16,
+     "contact": "ring",
+     "event": "contact"
+    },
+    {
+     "t": 0.5,
+     "contact": "ring",
+     "event": "release"
+    },
+    {
+     "t": 0.355,
+     "contact": "thumb",
+     "event": "contact"
+    },
+    {
+     "t": 0.685,
+     "contact": "thumb",
+     "event": "contact"
+    },
+    {
+     "t": 0.525,
+     "contact": "thumb",
+     "event": "release"
+    },
+    {
+     "t": 0.78,
+     "contact": "thumb",
+     "event": "release"
+    }
+   ]
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   -1e-05,
+   -4e-05,
+   0.0004
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5
+  },
+  "functions": [
+   {
+    "contact_id": "index",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "mean upward force 32.99 N = 787% of weight",
+    "confidence": 1.0,
+    "magnitude": 32.98586089487161,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "index",
+    "function": "resist_rotation",
+    "mode": "stick",
+    "evidence": "mean torque about the rotation axis -0.2469 N m opposes the rotation",
+    "confidence": 0.8,
+    "magnitude": 0.24693736680429643,
+    "direction_obj": [
+     0.065,
+     0.176,
+     -0.982
+    ]
+   },
+   {
+    "contact_id": "index",
+    "function": "permit_slip_release",
+    "mode": "slide",
+    "evidence": "sliding 59 frames",
+    "confidence": 1.0,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "middle",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "mean upward force 23.49 N = 561% of weight",
+    "confidence": 1.0,
+    "magnitude": 23.48681050907393,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "middle",
+    "function": "resist_rotation",
+    "mode": "stick",
+    "evidence": "mean torque about the rotation axis -0.0368 N m opposes the rotation",
+    "confidence": 0.8,
+    "magnitude": 0.036777604088581634,
+    "direction_obj": [
+     0.065,
+     0.176,
+     -0.982
+    ]
+   },
+   {
+    "contact_id": "middle",
+    "function": "permit_slip_release",
+    "mode": "slide",
+    "evidence": "sliding 46 frames",
+    "confidence": 1.0,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "pinky",
+    "function": "drive_rotation",
+    "mode": "stick",
+    "evidence": "mean torque about the rotation axis +0.0060 N m (rotation 14 deg)",
+    "confidence": 1.0,
+    "magnitude": 0.006045407404244744,
+    "direction_obj": [
+     -0.065,
+     -0.176,
+     0.982
+    ]
+   },
+   {
+    "contact_id": "pinky",
+    "function": "maintain_pivot",
+    "mode": "stick",
+    "evidence": "world position fixed within 3.7 mm during the rotation",
+    "confidence": 1.0,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "pinky",
+    "function": "permit_slip_release",
+    "mode": "slide",
+    "evidence": "sliding 7 frames",
+    "confidence": 1.0,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "ring",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "mean upward force 31.91 N = 762% of weight",
+    "confidence": 1.0,
+    "magnitude": 31.913790709151414,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "ring",
+    "function": "drive_rotation",
+    "mode": "stick",
+    "evidence": "mean torque about the rotation axis +0.1754 N m (rotation 14 deg)",
+    "confidence": 1.0,
+    "magnitude": 0.17535694554955128,
+    "direction_obj": [
+     -0.065,
+     -0.176,
+     0.982
+    ]
+   },
+   {
+    "contact_id": "ring",
+    "function": "permit_slip_release",
+    "mode": "slide",
+    "evidence": "sliding 56 frames",
+    "confidence": 1.0,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "table",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "object resting on the table (force not recorded)",
+    "confidence": 0.6,
+    "magnitude": 0.0,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "thumb",
+    "function": "drive_rotation",
+    "mode": "stick",
+    "evidence": "mean torque about the rotation axis +0.0092 N m (rotation 14 deg)",
+    "confidence": 1.0,
+    "magnitude": 0.009216100343031244,
+    "direction_obj": [
+     -0.065,
+     -0.176,
+     0.982
+    ]
+   },
+   {
+    "contact_id": "thumb",
+    "function": "permit_slip_release",
+    "mode": "slide",
+    "evidence": "sliding 46 frames",
+    "confidence": 1.0,
+    "magnitude": 0.0,
+    "direction_obj": null
+   }
+  ],
+  "constrained_dofs": [
+   "z"
+  ],
+  "allowed_dofs": [
+   "yaw"
+  ],
+  "internal_force_pairs": [],
+  "confidence": 0.9466666666666667,
+  "unobserved": [
+   "object_mass",
+   "table_force"
+  ]
+ },
+ {
+  "phase_id": 1,
+  "t_start": 0.855,
+  "t_end": 1.125,
+  "object_start": [
+   0.08981609344482422,
+   -0.10214090347290039,
+   0.02872988022863865,
+   0.6774198343000049,
+   -0.0030735975208358874,
+   0.0016973431769457257,
+   0.7355882272857373
+  ],
+  "object_end": [
+   0.07439231872558594,
+   -0.11506986618041992,
+   0.04796772077679634,
+   0.6989963687572421,
+   0.026818402866036407,
+   -0.2714758745251176,
+   0.6610489386442785
+  ],
+  "objective": {
+   "type": "rotation",
+   "delta_rad": 0.5730582603277848,
+   "axis_world": [
+    0.782,
+    -0.578,
+    -0.232
+   ],
+   "angle_rad": 0.5730582603277848,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": false,
+   "translation_m": 0.02012587645997671,
+   "lift_m": 0.019237840548157692,
+   "airborne_in_teacher": false,
+   "events": [
+    {
+     "t": 1.12,
+     "contact": "ring",
+     "event": "contact"
+    },
+    {
+     "t": 0.995,
+     "contact": "thumb",
+     "event": "contact"
+    },
+    {
+     "t": 1.08,
+     "contact": "thumb",
+     "event": "release"
+    }
+   ]
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   0.00474,
+   -0.00351,
+   -0.00252
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5
+  },
+  "functions": [
+   {
+    "contact_id": "ring",
+    "function": "resist_rotation",
+    "mode": "stick",
+    "evidence": "mean torque about the rotation axis -0.0105 N m opposes the rotation",
+    "confidence": 0.8,
+    "magnitude": 0.01047415365758051,
+    "direction_obj": [
+     -0.782,
+     0.578,
+     0.232
+    ]
+   },
+   {
+    "contact_id": "table",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "object resting on the table (force not recorded)",
+    "confidence": 0.6,
+    "magnitude": 0.0,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "thumb",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "mean upward force 4.09 N = 98% of weight",
+    "confidence": 1.0,
+    "magnitude": 4.08982759311707,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "thumb",
+    "function": "resist_rotation",
+    "mode": "stick",
+    "evidence": "mean torque about the rotation axis -0.2956 N m opposes the rotation",
+    "confidence": 0.8,
+    "magnitude": 0.295647494995481,
+    "direction_obj": [
+     -0.782,
+     0.578,
+     0.232
+    ]
+   },
+   {
+    "contact_id": "thumb",
+    "function": "permit_slip_release",
+    "mode": "slide",
+    "evidence": "sliding 15 frames",
+    "confidence": 1.0,
+    "magnitude": 0.0,
+    "direction_obj": null
+   }
+  ],
+  "constrained_dofs": [],
+  "allowed_dofs": [
+   "rotation"
+  ],
+  "internal_force_pairs": [],
+  "confidence": 0.8400000000000001,
+  "unobserved": [
+   "object_mass",
+   "table_force"
+  ]
+ },
+ {
+  "phase_id": 2,
+  "t_start": 1.1300000000000001,
+  "t_end": 1.425,
+  "object_start": [
+   0.07304763793945312,
+   -0.1163029670715332,
+   0.048228755593299866,
+   0.6966456218780949,
+   0.03568062302846249,
+   -0.2763661784181082,
+   0.6610850974609501
+  ],
+  "object_end": [
+   0.03878593444824219,
+   -0.12069368362426758,
+   0.0527162104845047,
+   0.5534853987664003,
+   0.11041980383586543,
+   -0.3672596847809159,
+   0.7393116421427909
+  ],
+  "objective": {
+   "type": "yaw",
+   "delta_rad": 0.354991359742288,
+   "axis_world": [
+    0.478,
+    -0.281,
+    0.832
+   ],
+   "angle_rad": 0.40298380687556934,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": true,
+   "translation_m": 0.03454189800758076,
+   "lift_m": 0.004487454891204834,
+   "airborne_in_teacher": false,
+   "events": []
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   -0.00423,
+   0.0025,
+   -0.01323
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5
+  },
+  "functions": [
+   {
+    "contact_id": "index",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "mean upward force 79.48 N = 1897% of weight",
+    "confidence": 1.0,
+    "magnitude": 79.4762350596517,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "index",
+    "function": "resist_rotation",
+    "mode": "stick",
+    "evidence": "mean torque about the rotation axis -1.0891 N m opposes the rotation",
+    "confidence": 0.8,
+    "magnitude": 1.0891239674687054,
+    "direction_obj": [
+     -0.478,
+     0.281,
+     -0.832
+    ]
+   },
+   {
+    "contact_id": "index",
+    "function": "permit_slip_release",
+    "mode": "slide",
+    "evidence": "sliding 48 frames",
+    "confidence": 1.0,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "ring",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "mean upward force 78.61 N = 1877% of weight",
+    "confidence": 1.0,
+    "magnitude": 78.60738066560614,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "ring",
+    "function": "resist_rotation",
+    "mode": "stick",
+    "evidence": "mean torque about the rotation axis -2.6722 N m opposes the rotation",
+    "confidence": 0.8,
+    "magnitude": 2.672172618014582,
+    "direction_obj": [
+     -0.478,
+     0.281,
+     -0.832
+    ]
+   },
+   {
+    "contact_id": "ring",
+    "function": "permit_slip_release",
+    "mode": "slide",
+    "evidence": "sliding 43 frames",
+    "confidence": 1.0,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "table",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "object resting on the table (force not recorded)",
+    "confidence": 0.6,
+    "magnitude": 0.0,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   }
+  ],
+  "constrained_dofs": [
+   "z"
+  ],
+  "allowed_dofs": [
+   "yaw"
+  ],
+  "internal_force_pairs": [],
+  "confidence": 0.8857142857142856,
+  "unobserved": [
+   "object_mass",
+   "table_force"
+  ]
+ },
+ {
+  "phase_id": 3,
+  "t_start": 1.43,
+  "t_end": 1.6,
+  "object_start": [
+   0.03864765167236328,
+   -0.12050771713256836,
+   0.05272335931658745,
+   0.5532204610052562,
+   0.11181713989295665,
+   -0.366843319797819,
+   0.7395066108365805
+  ],
+  "object_end": [
+   0.037322998046875,
+   -0.08648872375488281,
+   0.03148534893989563,
+   0.5810806279677546,
+   0.03474050746757352,
+   -0.011351098255874043,
+   0.8130249402754388
+  ],
+  "objective": {
+   "type": "rotation",
+   "delta_rad": 0.7486662676839473,
+   "axis_world": [
+    -0.918,
+    0.387,
+    0.086
+   ],
+   "angle_rad": 0.7486662676839473,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": false,
+   "translation_m": 0.03404477372018402,
+   "lift_m": -0.021238010376691818,
+   "airborne_in_teacher": false,
+   "events": [
+    {
+     "t": 1.57,
+     "contact": "index",
+     "event": "contact"
+    },
+    {
+     "t": 1.5350000000000001,
+     "contact": "index",
+     "event": "release"
+    },
+    {
+     "t": 1.5350000000000001,
+     "contact": "ring",
+     "event": "release"
+    }
+   ]
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   -0.08171,
+   0.0346,
+   0.01379
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5
+  },
+  "functions": [
+   {
+    "contact_id": "index",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "mean upward force 38.80 N = 926% of weight",
+    "confidence": 1.0,
+    "magnitude": 38.8008031279391,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "index",
+    "function": "drive_rotation",
+    "mode": "stick",
+    "evidence": "mean torque about the rotation axis +0.9432 N m (rotation 43 deg)",
+    "confidence": 1.0,
+    "magnitude": 0.943216072171818,
+    "direction_obj": [
+     -0.918,
+     0.387,
+     0.086
+    ]
+   },
+   {
+    "contact_id": "index",
+    "function": "permit_slip_release",
+    "mode": "slide",
+    "evidence": "sliding 20 frames",
+    "confidence": 1.0,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "ring",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "mean upward force 61.65 N = 1472% of weight",
+    "confidence": 1.0,
+    "magnitude": 61.64604700083828,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "ring",
+    "function": "drive_rotation",
+    "mode": "stick",
+    "evidence": "mean torque about the rotation axis +2.1738 N m (rotation 43 deg)",
+    "confidence": 1.0,
+    "magnitude": 2.1737702577405367,
+    "direction_obj": [
+     -0.918,
+     0.387,
+     0.086
+    ]
+   },
+   {
+    "contact_id": "ring",
+    "function": "maintain_pivot",
+    "mode": "stick",
+    "evidence": "world position fixed within 7.7 mm during the rotation",
+    "confidence": 1.0,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "ring",
+    "function": "permit_slip_release",
+    "mode": "slide",
+    "evidence": "sliding 13 frames",
+    "confidence": 1.0,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "table",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "object resting on the table (force not recorded)",
+    "confidence": 0.6,
+    "magnitude": 0.0,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   }
+  ],
+  "constrained_dofs": [],
+  "allowed_dofs": [
+   "rotation"
+  ],
+  "internal_force_pairs": [],
+  "confidence": 0.95,
+  "unobserved": [
+   "object_mass",
+   "table_force"
+  ]
+ },
+ {
+  "phase_id": 4,
+  "t_start": 1.605,
+  "t_end": 1.73,
+  "object_start": [
+   0.037502288818359375,
+   -0.08581399917602539,
+   0.029888272285461426,
+   0.5735529534730253,
+   0.008385932791577858,
+   0.014744472553089558,
+   0.8189928487005952
+  ],
+  "object_end": [
+   0.04309844970703125,
+   -0.0848841667175293,
+   0.02872966043651104,
+   0.5167808236692758,
+   -0.0033409044388033673,
+   0.0010554208092569519,
+   0.8561105680530704
+  ],
+  "objective": {
+   "type": "yaw",
+   "delta_rad": 0.13545927351780462,
+   "axis_world": [
+    0.079,
+    -0.241,
+    0.967
+   ],
+   "angle_rad": 0.1403956106752782,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": true,
+   "translation_m": 0.005672883313869031,
+   "lift_m": -0.001158611848950386,
+   "airborne_in_teacher": false,
+   "events": []
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   -0.0014,
+   0.00432,
+   -0.03097
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5
+  },
+  "functions": [
+   {
+    "contact_id": "table",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "object resting on the table (force not recorded)",
+    "confidence": 0.6,
+    "magnitude": 0.0,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   }
+  ],
+  "constrained_dofs": [
+   "x",
+   "y",
+   "z"
+  ],
+  "allowed_dofs": [
+   "yaw"
+  ],
+  "internal_force_pairs": [],
+  "confidence": 0.6,
+  "unobserved": [
+   "object_mass",
+   "table_force"
+  ]
+ },
+ {
+  "phase_id": 5,
+  "t_start": 1.735,
+  "t_end": 2.605,
+  "object_start": [
+   0.043099403381347656,
+   -0.0848841667175293,
+   0.028729721903800964,
+   0.5167784838570372,
+   -0.0033384246387462993,
+   0.001057346015282385,
+   0.8561119877462045
+  ],
+  "object_end": [
+   0.04310035705566406,
+   -0.08488607406616211,
+   0.02872956544160843,
+   0.5167800920578528,
+   -0.003345906670265139,
+   0.0010531575927184061,
+   0.8561109929327597
+  ],
+  "objective": {
+   "type": "hold",
+   "delta_rad": 1.7561280463251988e-05,
+   "axis_world": [
+    -0.031,
+    -0.977,
+    -0.213
+   ],
+   "angle_rad": 1.7561280463251988e-05,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": false,
+   "translation_m": 2.132480599880018e-06,
+   "lift_m": -1.564621925354004e-07,
+   "airborne_in_teacher": false,
+   "events": []
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   -0.0,
+   -0.0,
+   -0.0
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5
+  },
+  "functions": [
+   {
+    "contact_id": "table",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "object resting on the table (force not recorded)",
+    "confidence": 0.6,
+    "magnitude": 0.0,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "table",
+    "function": "stabilize_orientation",
+    "mode": "stick",
+    "evidence": "active while the object is at rest at the end of the phase",
+    "confidence": 0.7,
+    "magnitude": 0.0,
+    "direction_obj": null
+   }
+  ],
+  "constrained_dofs": [
+   "x",
+   "y",
+   "z"
+  ],
+  "allowed_dofs": [],
+  "internal_force_pairs": [],
+  "confidence": 0.6499999999999999,
+  "unobserved": [
+   "object_mass",
+   "table_force"
+  ]
+ }
+]

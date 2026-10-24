@@ -180,11 +180,13 @@ class PlanRunner:
         cfgw = self.u.cfg["wall"]
         # transit height: clear the wall with the lowest effector point (jaw pad tips or tool tip) by 3 cm
         tip = self.pad_tip_z if self.eff is None else float(self.eff["tip_z"])
-        self.z_clear = max(z_clear, (cfgw["height"] + tip + 0.03) if (self.u.wall is not None and self.fp is not None) else z_clear)
+        wall_h = cfgw["ledge_height"] if self.u.wall_variant == "ledge" else cfgw["height"]
+        self.z_clear = max(z_clear, (wall_h + tip + 0.03) if (self.u.wall is not None and self.fp is not None) else z_clear)
         # environment boxes for the collision screen: [xmin, xmax, ymin, ymax, zmin, zmax], inflated by 1 cm
         boxes = []
         if self.u.wall is not None:
-            boxes.append([cfgw["x_center"] - cfgw["length"] / 2, cfgw["x_center"] + cfgw["length"] / 2, cfgw["y_wall"], cfgw["y_wall"] + cfgw["thickness"], 0.0, cfgw["height"]])
+            wh = cfgw["ledge_height"] if self.u.wall_variant == "ledge" else cfgw["height"]
+            boxes.append([cfgw["x_center"] - cfgw["length"] / 2, cfgw["x_center"] + cfgw["length"] / 2, cfgw["y_wall"], cfgw["y_wall"] + cfgw["thickness"], 0.0, wh])
         if self.u.corner is not None:
             boxes.append([cfgw["corner_x"], cfgw["corner_x"] + cfgw["thickness"], cfgw["y_wall"] - 0.5, cfgw["y_wall"], 0.0, cfgw["height"]])
         self.boxes = torch.as_tensor(boxes, dtype=torch.float32, device=self.dev) if boxes else None
@@ -196,6 +198,8 @@ class PlanRunner:
         self.params = None
         self.phase = torch.zeros(self.n, dtype=torch.int32, device=self.dev)
         self.phase_start_yaw = torch.zeros(self.n, 3, device=self.dev)
+        self.phase_start_q = torch.zeros(self.n, 3, 4, device=self.dev); self.phase_start_q[..., 0] = 1.0
+        self.goal_type = getattr(self.u, "goal_type", "yaw")
         self.finished = torch.zeros(self.n, dtype=torch.bool, device=self.dev)
         self.wall_in_phase = torch.zeros(self.n, 3, dtype=torch.bool, device=self.dev)
         self.yaw_in_phase = torch.zeros(self.n, 3, device=self.dev)
@@ -205,10 +209,11 @@ class PlanRunner:
         self.t = 0
 
     def set_plans(self, params: torch.Tensor):
-        """params: (n, K, 6 or 7) = face, s, h, delta, dist, speed[, psi] per phase (psi: tool yaw vs push direction)."""
+        """params: (n, K, 6..8) = face, s, h, delta, dist, speed[, psi[, elev]] per phase (psi: tool yaw vs push direction;
+        elev: elevation angle of the push direction, > 0 = the effector rises while pushing)."""
         params = params.to(self.dev).float()
-        if params.shape[-1] == 6:
-            params = torch.cat([params, torch.zeros(*params.shape[:-1], 1, device=self.dev)], -1)
+        if params.shape[-1] < 8:
+            params = torch.cat([params, torch.zeros(*params.shape[:-1], 8 - params.shape[-1], device=self.dev)], -1)
         self.params = params
         self.K = params.shape[1]
         self.phase[:] = 0
@@ -228,31 +233,54 @@ class PlanRunner:
         from bdex.envs.cube_contact_transfer import quat_to_euler_zyx
         ar = torch.arange(self.n, device=self.dev)
         P = self.params[ar, k.clamp(max=self.K - 1)]
-        face = P[:, 0].long().clamp(0, 3)
+        face = P[:, 0].long().clamp(0, 5)
         s, h, delta, dist, speed, psi = P[:, 1], P[:, 2], P[:, 3], P[:, 4], P[:, 5], P[:, 6]
         self._dist = dist
-        L, W, H = self.dims
+        self._elev = P[:, 7]
         pc, qc = self.u.cube.pose.p, self.u.cube.pose.q
         R = quat_to_mat_torch(qc)
-        normals = torch.tensor([[1, 0, 0], [0, 1, 0], [-1, 0, 0], [0, -1, 0]], device=self.dev, dtype=torch.float32)[face]
-        tangents = torch.tensor([[0, 1, 0], [-1, 0, 0], [0, -1, 0], [1, 0, 0]], device=self.dev, dtype=torch.float32)[face]
-        half_n = torch.where(face % 2 == 0, L / 2, W / 2)
-        half_t = torch.where(face % 2 == 0, W / 2, L / 2)
-        p_obj = normals * half_n[:, None] + tangents * (s * half_t)[:, None]
-        p_obj[:, 2] = (h - 0.5) * H
-        c = pc + (R @ p_obj[..., None]).squeeze(-1)
-        n_in = -(R @ normals[..., None]).squeeze(-1)
+        # six body faces (+x, +y, -x, -y, +z, -z); the contact geometry is built in the WORLD frame from the measured
+        # orientation, so the same parametrisation works upright and after a tumble: a face whose outward normal is not
+        # horizontal (|n_z| >= 0.5) cannot be pushed horizontally and is rejected for this phase.
+        body_n = torch.tensor([[1, 0, 0], [0, 1, 0], [-1, 0, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], device=self.dev, dtype=torch.float32)[face]
+        n_w = (R @ body_n[..., None]).squeeze(-1)
+        n_h = n_w.clone(); n_h[:, 2] = 0.0
+        horiz = torch.linalg.norm(n_h, dim=-1)
+        vertical_face = horiz < 0.5                                 # face normal (nearly) vertical: top face (pressable) or bottom face (rejected)
+        bottom_face = vertical_face & (n_w[:, 2] < 0)
+        n_h = n_h / horiz.clamp(min=1e-6)[:, None]
+        t_w = torch.stack([-n_h[:, 1], n_h[:, 0], torch.zeros_like(horiz)], -1)
+        half = lambda d: (self.dims[None, :] / 2 * (R.transpose(1, 2) @ d[..., None]).squeeze(-1).abs()).sum(-1)   # box half-extent along a world direction
+        half_n, half_t = half(n_h), half(t_w)
+        e_z = torch.tensor([0.0, 0.0, 1.0], device=self.dev).expand(self.n, 3)
+        e_x = torch.tensor([1.0, 0.0, 0.0], device=self.dev).expand(self.n, 3)
+        e_y = torch.tensor([0.0, 1.0, 0.0], device=self.dev).expand(self.n, 3)
+        H = 2 * half(e_z)                                           # current height of the box in the world (per env)
+        c = pc + n_h * half_n[:, None] + t_w * (s * half_t)[:, None]
+        c[:, 2] = pc[:, 2] + (h - 0.5) * H
+        n_in = -n_h
         cz, sz = torch.cos(delta), torch.sin(delta)
         u = torch.stack([cz * n_in[:, 0] - sz * n_in[:, 1], sz * n_in[:, 0] + cz * n_in[:, 1], torch.zeros_like(cz)], -1)
         u = u / torch.linalg.norm(u, dim=-1, keepdim=True)
+        # top face: press from above at (s, h) on the face, direction = down tilted by `elev` toward the horizontal direction delta
+        # (the DexCanvas tumble: the finger presses down on the far top edge, then pushes the tilted edge forward)
+        c_top = pc + e_z * half(e_z)[:, None] + e_x * (s * half(e_x))[:, None] + e_y * ((2 * h - 1) * half(e_y))[:, None]
+        ev = self._elev.clamp(min=0.0)
+        u_top = torch.stack([torch.sin(ev) * cz, torch.sin(ev) * sz, -torch.cos(ev)], -1)
+        top = vertical_face & ~bottom_face
+        c = torch.where(top[:, None], c_top, c)
+        u = torch.where(top[:, None], u_top, u)
+        self._top = top
         # TCP yaw: with psi = 0 the TCP y axis is the push direction (jaw: leading outer finger face); a tool may be
         # turned by psi about the vertical, its functional centre stays at the contact point.
         yaw, _, _ = quat_to_euler_zyx(qc)
         self.phase_start_yaw[mask, k[mask].clamp(max=2)] = yaw[mask]
-        yaw_u = torch.atan2(u[:, 0], -u[:, 1])                  # TCP yaw with the TCP y axis along the push direction
+        self.phase_start_q[mask, k[mask].clamp(max=2)] = qc[mask]
+        yaw_u = torch.where(top, torch.atan2(torch.cos(delta), -torch.sin(delta)), torch.atan2(u[:, 0], -u[:, 1]))   # TCP y axis along the (horizontal) push direction
         tip_z = self.pad_tip_z if self.eff is None else float(self.eff["tip_z"])
         z_off = 0.0 if self.eff is None else float(self.eff["z_off"])
-        z_tcp = (h * H + z_off).clamp(min=0.008 + tip_z)
+        z_tcp = (c[:, 2] + z_off).clamp(min=0.008 + tip_z)
+        z_tcp = torch.where(top, c[:, 2] + tip_z, z_tcp)          # pressing: the lowest effector point (pad tip / tool tip) at the face
         if self.fp is None:
             cands = torch.zeros(1, device=self.dev)
         else:   # tools: the sampled yaw psi is projected onto the nearest geometrically feasible yaw (12 candidates)
@@ -274,6 +302,7 @@ class PlanRunner:
             best_dpsi = torch.where(take, d, best_dpsi)
             best_ok |= ok
         pre, hi, touch, end, ret, q = best["pre"], best["hi"], best["touch"], best["end"], best["ret"], best["q"]
+        best_ok &= ~bottom_face
         rej = mask & ~best_ok
         self.infeasible_in_phase[rej, k[rej].clamp(max=2)] = True
         mask = mask & best_ok
@@ -299,7 +328,7 @@ class PlanRunner:
             near, f_xy = self.fp["near"], self.fp["f_xy"]
             d_tcp = torch.stack([(u * x_tcp).sum(-1), (u * y_tcp).sum(-1)], -1)          # push direction in the TCP frame
             vz_world = z_tcp[:, None] - near[None, :, 2]                                  # TCP z points down
-            band = (vz_world > 0.003) & (vz_world < H - 0.003)
+            band = (vz_world > 0.003) & (vz_world < H[:, None] - 0.003)
             ext = ((near[None, :, :2] - f_xy[None, None]) * d_tcp[:, None]).sum(-1)
             lead = torch.where(band, ext, torch.full_like(ext, -1.0)).max(1).values.clamp(min=0.0)
             c = c - x_tcp * f_xy[0] - y_tcp * f_xy[1]
@@ -307,8 +336,17 @@ class PlanRunner:
         pre = c - u * (lead + 0.03)[:, None]; pre[:, 2] = z_tcp
         hi = pre.clone(); hi[:, 2] = self.z_clear
         touch = c - u * lead[:, None]; touch[:, 2] = z_tcp
-        end = touch + u * dist[:, None]; end[:, 2] = z_tcp
-        ret = end - u * 0.02; ret[:, 2] = self.z_clear
+        end = touch + u * (dist * torch.cos(self._elev))[:, None]; end[:, 2] = z_tcp + dist * torch.sin(self._elev)
+        ret = end - u * 0.02; ret[:, 2] = torch.maximum(torch.full_like(z_tcp, self.z_clear), end[:, 2])
+        if hasattr(self, "_top") and self._top.any():          # pressing a top face: approach from above along -u, push along the 3D u
+            top = self._top[:, None]
+            c_t = c.clone(); c_t[:, 2] = z_tcp
+            touch_t = c_t
+            pre_t = c_t - u * 0.03
+            hi_t = pre_t.clone(); hi_t[:, 2] = torch.maximum(pre_t[:, 2], torch.full_like(z_tcp, self.z_clear))
+            end_t = touch_t + u * dist[:, None]
+            ret_t = end_t.clone(); ret_t[:, 2] = torch.maximum(end_t[:, 2] + 0.05, torch.full_like(z_tcp, self.z_clear))
+            pre, hi, touch, end, ret = (torch.where(top, a, b) for a, b in ((pre_t, pre), (hi_t, hi), (touch_t, touch), (end_t, end), (ret_t, ret)))
         return dict(pre=pre, hi=hi, touch=touch, end=end, ret=ret, q=q, x_tcp=x_tcp, y_tcp=y_tcp)
 
     def _screen(self, pose):
@@ -357,6 +395,10 @@ class PlanRunner:
         self.wall_in_phase[ar, k] |= pushing & info["wall_contacted"] & (info["f_wall"] > 0.5)
         self.contact_in_phase[ar, k] |= pushing & (info["f_robot"] > 0.5)
         yaw, _, _ = quat_to_euler_zyx(self.u.cube.pose.q)
-        self.yaw_in_phase[ar, k] = torch.atan2(torch.sin(yaw - self.phase_start_yaw[ar, k]), torch.cos(yaw - self.phase_start_yaw[ar, k]))
+        if self.goal_type == "flip":
+            dq = (self.u.cube.pose.q * self.phase_start_q[ar, k]).sum(-1).abs().clamp(max=1.0)
+            self.yaw_in_phase[ar, k] = 2 * torch.arccos(dq)
+        else:
+            self.yaw_in_phase[ar, k] = torch.atan2(torch.sin(yaw - self.phase_start_yaw[ar, k]), torch.cos(yaw - self.phase_start_yaw[ar, k]))
         self.t += 1
         return out + (a,)

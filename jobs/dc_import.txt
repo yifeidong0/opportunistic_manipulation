@@ -1,0 +1,11 @@
+# DexCanvas imports (CPU): cube tumbles on the table, lifted in-hand rotations, other objects
+dc_9610  3G -- python scripts/dexcanvas/import_traj.py --shard 75 --row 88
+dc_9611  3G -- python scripts/dexcanvas/import_traj.py --shard 75 --row 89
+dc_9625  3G -- python scripts/dexcanvas/import_traj.py --shard 75 --row 103
+dc_9629  3G -- python scripts/dexcanvas/import_traj.py --shard 75 --row 107
+dc_9596  3G -- python scripts/dexcanvas/import_traj.py --shard 75 --row 74
+dc_31913 3G -- python scripts/dexcanvas/import_traj.py --shard 250 --row 21
+dc_15998 3G -- python scripts/dexcanvas/import_traj.py --shard 125 --row 76
+dc_94853 3G -- python scripts/dexcanvas/import_traj.py --shard 750 --row 113
+dc_97909 3G -- python scripts/dexcanvas/import_traj.py --shard 775 --row 45
+dc_57599 3G -- python scripts/dexcanvas/import_traj.py --shard 450 --row 107

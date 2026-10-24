@@ -52,6 +52,13 @@ def quat_to_euler_zyx(q: torch.Tensor):
     return yaw, pitch, roll
 
 
+def _qmul(a, b):
+    """Hamilton product of wxyz quaternions (batched)."""
+    w1, x1, y1, z1 = a.unbind(-1); w2, x2, y2, z2 = b.unbind(-1)
+    return torch.stack([w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2, w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2,
+                        w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2, w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2], -1)
+
+
 def wrap(a):
     return torch.atan2(torch.sin(a), torch.cos(a))
 
@@ -66,7 +73,7 @@ class CubeContactTransferEnv(BaseEnv):
     SUPPORTED_REWARD_MODES = ["sparse", "dense", "none"]
 
     def __init__(self, *args, config: dict | str | None = None, cuboid: str | None = None, wall: str | None = None,
-                 effector: str = "jaw", goal_yaw_deg: float | None = None, heldout: bool = False,
+                 effector: str = "jaw", goal_yaw_deg: float | None = None, goal: str | None = None, heldout: bool = False,
                  small_gpu_mem: bool = False, robot_uids="xarm7_cr", render_size=(512, 384), camera: str = "iso",
                  **kwargs):
         self.cfg = load_config(config) if not isinstance(config, dict) else config
@@ -77,6 +84,14 @@ class CubeContactTransferEnv(BaseEnv):
         self.effector = effector
         self.tool_id = effector.split(":", 1)[1] if effector.startswith("tool:") else None
         self.goal_yaw = np.deg2rad(c["task"]["goal_yaw_deg"] if goal_yaw_deg is None else goal_yaw_deg)
+        # goal: "yaw" (rotation about the vertical by goal_yaw, object stays upright) or "flip:<axis>:<deg>" (rotation about a
+        # body axis x|y by <deg>, e.g. tumble over an edge; success = full orientation error <= yaw_tol)
+        self.goal_type, self.goal_axis = "yaw", np.array([0, 0, 1.0])
+        if goal and goal.startswith("flip"):
+            _, ax, deg = goal.split(":")
+            self.goal_type = "flip"
+            self.goal_axis = {"x": np.array([1.0, 0, 0]), "y": np.array([0, 1.0, 0])}[ax]
+            self.goal_yaw = np.deg2rad(float(deg))
         self.heldout = heldout
         self.small_gpu_mem = small_gpu_mem
         self.render_size = render_size
@@ -132,8 +147,9 @@ class CubeContactTransferEnv(BaseEnv):
         self.fixtures = {"table": self.ground}
         w = c["wall"]
         self.wall = self.corner = None
-        if self.wall_variant in ("wall", "corner"):
-            hs = [w["length"] / 2, w["thickness"] / 2, w["height"] / 2]
+        if self.wall_variant in ("wall", "corner", "ledge"):
+            height = w["ledge_height"] if self.wall_variant == "ledge" else w["height"]
+            hs = [w["length"] / 2, w["thickness"] / 2, height / 2]
             b = self.scene.create_actor_builder()
             b.add_box_collision(half_size=hs, material=_mat(w))
             b.add_box_visual(half_size=hs, material=sapien.render.RenderMaterial(base_color=[0.55, 0.58, 0.62, 1]))
@@ -209,6 +225,7 @@ class CubeContactTransferEnv(BaseEnv):
         self.hold_count = z(torch.int32)
         self.boom, self.slam, self.fell, self.dropped = z(torch.bool), z(torch.bool), z(torch.bool), z(torch.bool)
         self.yaw0, self.yaw_goal, self.xy0 = z(), z(), torch.zeros(n, 2, device=self.device)
+        self.q_goal = torch.zeros(n, 4, device=self.device); self.q_goal[:, 0] = 1.0
         self.best_yaw_err = z() + 10.0
         self.wall_contacted, self.n_transitions = z(torch.bool), z(torch.int32)
         self._contact_prev = torch.zeros(n, 3, dtype=torch.bool, device=self.device)
@@ -302,6 +319,10 @@ class CubeContactTransferEnv(BaseEnv):
                 self.tool.set_angular_velocity(torch.zeros(b, 3))
             self.yaw0[env_idx] = yaw
             self.yaw_goal[env_idx] = yaw_goal
+            if self.goal_type == "flip":      # goal orientation = start orientation composed with a body-frame rotation
+                ha = 0.5 * float(self.goal_yaw)
+                qb = torch.tensor([np.cos(ha), *(np.sin(ha) * self.goal_axis)], dtype=torch.float32).repeat(b, 1)
+                self.q_goal[env_idx] = _qmul(q, qb).to(self.device)
             self.xy0[env_idx] = xy0
             self.hold_count[env_idx] = 0
             for name in ("boom", "slam", "fell", "dropped", "wall_contacted", "_failed_prev"):
@@ -359,12 +380,23 @@ class CubeContactTransferEnv(BaseEnv):
         self._m = m
         s = c["success"]
         yaw, pitch, roll = quat_to_euler_zyx(m["q"])
-        yaw_err = wrap(yaw - self.yaw_goal)
-        tilt = torch.sqrt(pitch ** 2 + roll ** 2)
+        if self.goal_type == "flip":
+            # orientation error = geodesic angle to the goal orientation; "tilt" = angle between the body axis that should
+            # point up at the goal and the world vertical (so the same tolerances apply)
+            dq = (m["q"] * self.q_goal).sum(-1).abs().clamp(max=1.0)
+            yaw_err = 2 * torch.arccos(dq)
+            from bdex.contact_redistribution.geometry import quat_to_mat_torch
+            Rg = quat_to_mat_torch(self.q_goal); Rc = quat_to_mat_torch(m["q"])
+            up_body = Rg[:, 2, :]                                   # body axis that is world-up at the goal (row of R_goal)
+            up_now = (Rc @ up_body[..., None]).squeeze(-1)
+            tilt = torch.arccos(up_now[:, 2].clamp(-1, 1))
+        else:
+            yaw_err = wrap(yaw - self.yaw_goal)
+            tilt = torch.sqrt(pitch ** 2 + roll ** 2)
         d_xy = torch.linalg.norm(m["p"][:, :2] - self.xy0, dim=-1)
         f_robot = torch.linalg.norm(m["f_grip"], dim=-1) + torch.linalg.norm(m["f_tool"], dim=-1)
         still = (torch.linalg.norm(m["v"], dim=-1) < s["v_max"]) & (torch.linalg.norm(m["w"], dim=-1) < s["w_max"])
-        in_region = d_xy <= c["task"]["goal_region_radius"]
+        in_region = d_xy <= (c["task"]["goal_region_radius"] if self.goal_type == "yaw" else c["task"].get("goal_region_radius_flip", 0.12))
         upright = tilt <= np.deg2rad(s["tilt_tol_deg"])
         yaw_ok = yaw_err.abs() <= np.deg2rad(s["yaw_tol_deg"])
         yaw_strict = yaw_err.abs() <= np.deg2rad(s["yaw_tol_strict_deg"])
@@ -373,7 +405,7 @@ class CubeContactTransferEnv(BaseEnv):
         boom = torch.linalg.norm(m["v"], dim=-1) > c["sim"]["explosion_speed"]
         fmax = c["sim"]["max_contact_force"]
         slam = (f_robot > fmax) | (torch.linalg.norm(m["f_wall"], dim=-1) > fmax) | (torch.linalg.norm(m["f_corner"], dim=-1) > fmax)
-        fell = (m["p"][:, 2] < 0.3 * float(self.dims[2])) | (tilt > np.deg2rad(45)) | (m["p"][:, 0].abs() > 0.6) | (m["p"][:, 1].abs() > 0.6)
+        fell = (m["p"][:, 2] < 0.3 * float(self.dims.min())) | ((tilt > np.deg2rad(45)) if self.goal_type == "yaw" else torch.zeros_like(boom)) | (m["p"][:, 0].abs() > 0.6) | (m["p"][:, 1].abs() > 0.6)
         wall_c = torch.linalg.norm(m["f_wall"], dim=-1) > 0.5
         contacts = torch.stack([f_robot > 0.5, wall_c, torch.linalg.norm(m["f_corner"], dim=-1) > 0.5], -1)
         if self._in_step:
@@ -389,7 +421,7 @@ class CubeContactTransferEnv(BaseEnv):
             self.max_f_wall = torch.maximum(self.max_f_wall, torch.linalg.norm(m["f_wall"], dim=-1))
             if self.tool is not None and "slip_t" in m:
                 self.dropped |= (m["slip_t"] > 0.05) | (m["slip_r"] > np.deg2rad(30))
-        success = self.hold_count >= self.hold_steps
+        success = (self.hold_count >= self.hold_steps) & ~self.slam & ~self.boom     # v3: an unsafe impulse or a physics violation is never a success
         fail = (self.boom | self.slam | self.fell | self.dropped) & ~success
         info = dict(success=success, fail=fail, goal_now=goal_now, yaw_err=yaw_err, yaw_err_deg=torch.rad2deg(yaw_err.abs()),
                     yaw_strict=yaw_strict, yaw_progress=1 - self.best_yaw_err / max(abs(float(self.goal_yaw)), 1e-6),

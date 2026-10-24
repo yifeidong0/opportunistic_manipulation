@@ -1,0 +1,8 @@
+phase 0 [0.00-0.08s] hold angle=+3 deg axis=[0.492, -0.87, 0.023] lift=-0.3cm on table  table:support_weight, table:stabilize_orientation
+phase 1 [0.09-1.27s] hold angle=+0 deg axis=[0.999, -0.038, -0.013] lift=+0.0cm on table  table:support_weight, table:stabilize_orientation
+phase 2 [1.27-1.73s] hold angle=+1 deg axis=[-0.894, 0.071, -0.443] lift=-0.1cm on table  middle:permit_slip_release, ring:permit_slip_release, table:support_weight, table:stabilize_orientation  events: 1.64s ring contact
+phase 3 [1.74-1.92s] hold angle=+1 deg axis=[0.923, -0.133, -0.362] lift=+0.0cm on table  middle:permit_slip_release, ring:permit_slip_release, table:support_weight, table:stabilize_orientation  events: 1.88s ring contact; 1.91s ring release
+phase 4 [1.93-2.99s] hold angle=+0 deg axis=[-0.799, 0.426, 0.425] lift=+0.0cm on table  table:support_weight, table:stabilize_orientation
+phase 5 [3.00-3.52s] rotation angle=+18 deg axis=[-0.066, 0.972, 0.227] lift=+0.7cm on table  index:resist_rotation, index:maintain_pivot, index:permit_slip_release, middle:drive_rotation, middle:permit_slip_release, ring:drive_rotation, ring:permit_slip_release, table:support_weight  events: 3.51s index contact; 3.20s middle contact; 3.39s middle contact; 3.47s middle contact; 3.23s middle release; 3.42s middle release; 3.41s ring release
+phase 6 [3.53-3.77s] rotation angle=+70 deg axis=[-0.07, 0.997, -0.022] lift=-0.4cm on table  index:permit_slip_release, table:support_weight  events: 3.74s index release
+phase 7 [3.77-5.28s] hold angle=+1 deg axis=[-0.024, -0.998, 0.051] lift=+0.0cm on table  table:support_weight, table:stabilize_orientation

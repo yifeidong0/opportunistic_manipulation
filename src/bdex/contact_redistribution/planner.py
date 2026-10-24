@@ -32,7 +32,7 @@ FACE_DIRS = np.array([[1, 0], [0, 1], [-1, 0], [0, -1]], float)   # outward norm
 def student_sources(cfg, wall_variant: str, effector: str = "jaw") -> list[ContactSource]:
     mu_w = 0.5 * (cfg["wall"]["static_friction"] + cfg["cuboids"][cfg["task"]["cuboid"]]["static_friction"])
     src = [ContactSource("table", "passive", [0, 0, 1], 0.5, float("inf"), ["support_weight", "resist_translation", "stabilize_orientation"])]
-    if wall_variant in ("wall", "corner"):
+    if wall_variant in ("wall", "corner", "ledge"):
         src.append(ContactSource("wall", "passive", [0, -1, 0], mu_w, float("inf"), ["resist_translation", "maintain_pivot", "stabilize_orientation"]))
     if wall_variant == "corner":
         src.append(ContactSource("corner_wall", "passive", [-1, 0, 0], mu_w, float("inf"), ["resist_translation", "maintain_pivot", "stabilize_orientation"]))
@@ -47,13 +47,20 @@ def required_functions(phases) -> dict:
     """Functions the rotation phase(s) of the teacher needed (teacher-independent names)."""
     req = {}
     for p in phases:
-        if p.objective["type"] != "yaw":
+        if p.objective["type"] not in ("yaw", "rotation"):
             continue
         for f in p.functions:
             req.setdefault(f["function"], 0.0)
             req[f["function"]] = max(req[f["function"]], f["confidence"])
     req.setdefault("support_weight", 0.5)
     return req
+
+
+def task_required_functions(goal_type: str) -> dict:
+    """No-teacher baseline: the functions a planar push task needs, written down from the goal alone (task-informed)."""
+    if goal_type == "flip":
+        return dict(support_weight=0.5, drive_rotation=0.9, maintain_pivot=0.9)
+    return dict(support_weight=0.5, drive_rotation=0.9, resist_translation=0.9)
 
 
 def enumerate_graphs(sources: list[ContactSource], req: dict) -> list[ContactGraph]:
@@ -112,13 +119,13 @@ class PlannerConfig:
     w_traj: float = 1.0
     w_contact: float = 3.0
     dist_max: float = 0.16                  # upper bound of the per-phase push distance (m); tools drift when it is large
-    init_std: dict = field(default_factory=lambda: dict(s=0.5, h=0.2, delta=0.6, dist=0.05, psi=1.8))
+    init_std: dict = field(default_factory=lambda: dict(s=0.5, h=0.2, delta=0.6, dist=0.05, psi=1.8, elev=0.35))
 
 
-BOUNDS = dict(s=(-0.9, 0.9), h=(0.15, 0.9), delta=(-1.0, 1.0), dist=(0.0, 0.16), psi=(-np.pi, np.pi))
-PARAMS = ("s", "h", "delta", "dist", "psi")        # continuous per-phase parameters; P columns: face, s, h, delta, dist, speed, psi
-PCOL = dict(s=1, h=2, delta=3, dist=4, psi=6)
-SD_MIN = [0.03, 0.03, 0.05, 0.01, 0.1]
+BOUNDS = dict(s=(-0.9, 0.9), h=(0.15, 0.9), delta=(-1.0, 1.0), dist=(0.0, 0.16), psi=(-np.pi, np.pi), elev=(-0.3, 1.0))
+PARAMS = ("s", "h", "delta", "dist", "psi", "elev")   # continuous per-phase parameters; P columns: face, s, h, delta, dist, speed, psi, elev
+PCOL = dict(s=1, h=2, delta=3, dist=4, psi=6, elev=7)
+SD_MIN = [0.03, 0.03, 0.05, 0.01, 0.1, 0.05]
 
 
 class CEMPlanner:
@@ -135,18 +142,23 @@ class CEMPlanner:
         self.wall_normal = np.asarray(wall_normal)     # inward normal of the wall (points from wall into free space)
         self.goal_yaw = float(sim.goal_yaw)
         self.tool_mode = bool(getattr(sim, "tool_mode", False))
+        self.n_faces = 6 if getattr(sim, "goal_type", "yaw") == "flip" else 4     # +z/-z faces become pushable after a tumble
         self.log = []
 
     # -- proposal prior ------------------------------------------------------------------------------------------
     def init_distribution(self):
         K = self.pc.K
-        face_p = np.full((K, 4), 0.25)
-        mu = np.zeros((K, 5)); sd = np.zeros((K, 5))
+        face_p = np.full((K, self.n_faces), 1.0 / self.n_faces)
+        if self.n_faces == 6:
+            face_p[:, 5] = 0.05; face_p /= face_p.sum(1, keepdims=True)      # the bottom face is never pushable; the top face can be pressed
+        mu = np.zeros((K, 6)); sd = np.zeros((K, 6))
         for k in range(K):
-            mu[k] = [0.0, 0.5, 0.0, 0.08, 0.0]
+            mu[k] = [0.0, 0.5, 0.0, 0.08, 0.0, 0.0]
             sd[k] = [self.pc.init_std[key] for key in PARAMS]
             if not self.tool_mode:
                 sd[k, 4] = 0.0                       # psi is a tool parameter; the jaw pushes with its leading finger face
+            if self.n_faces == 4:
+                sd[k, 5] = 0.0                       # elevation is only searched for orientation (flip) goals; yaw pushes stay horizontal
         m = self.pc.method
         if m == "direct_contact" and self.teacher is not None:
             face, s, h = self.teacher["drive_contact"]
@@ -162,14 +174,15 @@ class CEMPlanner:
             toward_wall = -self.wall_normal
             scores = (Rw @ FACE_DIRS.T).T @ toward_wall      # faces whose outward normal points away from the wall
             pref = np.exp(-3 * scores); pref /= pref.sum()
-            face_p[0] = 0.7 * pref + 0.3 * 0.25
+            pref = np.concatenate([pref, [0.25, 0.02][:self.n_faces - 4]]); pref /= pref.sum()
+            face_p[0] = 0.7 * pref + 0.3 / self.n_faces
         return face_p, mu, sd
 
     def sample(self, face_p, mu, sd, n):
         K = self.pc.K
-        P = np.zeros((n, K, 7), np.float32)
+        P = np.zeros((n, K, 8), np.float32)
         for k in range(K):
-            P[:, k, 0] = self.rng.choice(4, size=n, p=face_p[k])
+            P[:, k, 0] = self.rng.choice(self.n_faces, size=n, p=face_p[k] / face_p[k].sum())
             for j, key in enumerate(PARAMS):
                 lo, hi = BOUNDS[key]
                 if key == "dist":
@@ -186,7 +199,7 @@ class CEMPlanner:
     def cost(self, m: dict) -> np.ndarray:
         c = m["yaw_err_deg"] / 90.0 + 3.0 * m["d_xy"] + 2.0 * m["tilt_deg"] / 45.0 + 5.0 * m["fail"] + 0.5 * (1 - m["success"])
         meth = self.pc.method
-        if meth == "functional":
+        if meth in ("functional", "task_informed"):
             # unrealized functions: resist_translation assigned to the wall must be observed as wall contact during the
             # phase that produced the largest rotation; drive_rotation requires robot contact in that phase
             k_rot = np.abs(m["dyaw"]).argmax(1)
@@ -224,7 +237,7 @@ class CEMPlanner:
                 best = dict(P=P[order[0]].copy(), cost=float(c[order[0]]), m={k: (v[order[0]].tolist() if v.ndim > 1 else float(v[order[0]])) for k, v in m.items() if k != "yaw_hist"})
             if self.pc.method != "direct_contact":
                 for k in range(self.pc.K):
-                    counts = np.bincount(P[el, k, 0].astype(int), minlength=4) + 0.5
+                    counts = np.bincount(P[el, k, 0].astype(int), minlength=self.n_faces) + 0.5
                     face_p[k] = 0.5 * face_p[k] + 0.5 * counts / counts.sum()
             cols = [PCOL[key] for key in PARAMS]
             for k in range(self.pc.K):
@@ -244,8 +257,9 @@ def teacher_summary(rec, phases) -> dict:
     import numpy as np
     ts = np.asarray(rec.t)
     pose = np.asarray(rec.pose)
-    yaw = np.unwrap(np.arctan2(2 * (pose[:, 3] * pose[:, 6] + pose[:, 4] * pose[:, 5]), 1 - 2 * (pose[:, 5] ** 2 + pose[:, 6] ** 2)))
-    prog = np.abs(yaw - yaw[0])
+    from scipy.spatial.transform import Rotation as R
+    rot = R.from_quat(pose[:, [4, 5, 6, 3]])
+    prog = (rot * rot[0].inv()).magnitude()                 # rotation angle from the start pose (= |yaw| for an upright yaw turn)
     drive = None
     for p in phases:
         for f in p.functions:
@@ -254,8 +268,9 @@ def teacher_summary(rec, phases) -> dict:
                 p_obj = np.mean([c["p_obj"] for c in cs], 0)
                 L, W, H = rec.object_dims
                 n = np.mean([c["n_obj"] for c in cs], 0)
-                face = int(np.argmax(FACE_DIRS @ n[:2]))
-                s = (p_obj[1] / (W / 2)) if face in (0, 2) else (-p_obj[0] / (L / 2) if face == 1 else p_obj[0] / (L / 2))
-                h = p_obj[2] / H + 0.5
+                face6 = np.array([[1, 0, 0], [0, 1, 0], [-1, 0, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1.0]])
+                face = int(np.argmax(face6 @ n))
+                s = (p_obj[1] / (W / 2)) if face in (0, 2, 4, 5) else (-p_obj[0] / (L / 2) if face == 1 else p_obj[0] / (L / 2))
+                h = p_obj[2] / H + 0.5 if face < 4 else 0.5
                 drive = ((face, float(np.clip(s, -0.9, 0.9)), float(np.clip(h, 0.15, 0.9))), f["confidence"])
     return dict(yaw_profile_s=(ts / ts[-1]).tolist(), yaw_profile=prog.tolist(), drive_contact=drive[0] if drive else (3, 0.0, 0.5))
