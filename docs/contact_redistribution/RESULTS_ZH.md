@@ -1,7 +1,7 @@
 # 结果总结（contact-redistribution 分支）
 
-更新：2026-10-24 18:40 CEST。方法见 `METHOD.md`，运行方式见 `README.md`，交接见 `HANDOFF.md`。
-结果网页：https://claude.ai/artifact/RudUPfmNgajjzfmUYr7F18（v11，由 `scripts/contact_redistribution/build_page.py` 生成）。
+更新：2026-10-24 21:20 CEST（本地 PC 队列全部跑完）。方法见 `METHOD.md`，运行方式见 `README.md`，交接见 `HANDOFF.md`。
+结果网页：https://claude.ai/artifact/RudUPfmNgajjzfmUYr7F18（v20，由 `scripts/contact_redistribution/build_page.py` 生成）。
 所有数字都是仿真里**测量**出来的（held-out = 32 个未见过的起始位姿 + held-out 摩擦系数，phase 边界闭环），不是 planner 自己声称的。
 
 两套流水线，网页上分开列：
@@ -19,7 +19,7 @@
 - 两段真实俯拍视频（白色 adapter 330 帧 / +327°，7 个旋转 phase；黑色 power bank 692 帧 / +362°，13 个旋转 phase）：
   MediaPipe 跟手指，颜色分割 / CSRT + 纹理旋转跟顶面。尺度来自手模型（±40 %），**力、接触高度、手掌底面全部 unknown**。
 - 合成 multifinger teacher（LP 准静态接触力）每个 cuboid 一个，另有 180° 版本（`synthetic_cuboid_0{1,2}_180`）；
-  是唯一带力信息的 teacher，也是下面所有 planner 结果的输入（真实视频 teacher 的 `_real1/_real2` 还在队列里）。
+  是唯一带力信息的 teacher，也是 §3–4 所有 planner 结果的输入；真实视频 teacher 的结果见 §6。
 - Phase inference 对标注噪声（0–30 px）不敏感：1 个旋转 phase、Δyaw 87.2° 不变。
 
 ## 3. Planner 主结果：90° 旋转，K = 2，每个 method/graph 同预算 64 × 6 rollouts
@@ -61,11 +61,36 @@ held-out 成功率（Wilson 95 % 区间见网页）。"graph" 是物理选出的
   两把 screwdriver 被拒（掉出夹爪，settle 旋转 62° / 139°）。
 - v1 工具跑不动的原因（几何，已修）：工具朝向固定使 TCP 离接触点 27 cm 超出 reach；第二 phase 把 spatula 压到墙顶撬出夹爪；
   刀面前缘高于 cuboid。v2：每 phase 加 tool yaw ψ（投影到 12 个可行候选）、高度带内的真实 lead、过墙过渡高度、geometric screen（墙盒 + 0.70 m reach）。
-- 修复后：工具会转 cuboid 了（见 §3），spoon 成功，spatula 仍 0。排队中的变体（c01 spatula）：K = 3、`--dist-max 0.08`（推程上限 8 cm）、两者同时。
+- 修复后：工具会转 cuboid 了（见 §3），spoon 成功，spatula 仍 0。c01 spatula 的三个变体都没救回来：
 
-## 6. Ablations
-- no-wall（两个 cuboid）在队列里；corner / K = 1 / enumerator 没有重跑。
-- 真实视频 teacher 驱动的 planner（`_real1/_real2`）在队列里。
+| c01 spatula 变体 | functional | goal-only | 备注 |
+|---|---|---|---|
+| 基线 K = 2 | 0.00（中位 yaw 误差 20.8°） | 0.00 | 第二 phase 顶墙转到 0° 但沿墙滑 8 cm |
+| K = 3 | 0.06（wall graph，fail 0.44） | 0.03（fail 0.47） | 多一次推只增加失败 |
+| 推程 ≤ 8 cm | 0.00（82°） | 0.00（90°，几乎不转） | 去掉漂移也去掉了力矩 |
+| K = 3 + 推程 ≤ 8 cm | 0.00 | 0.00 | – |
+
+  结论：spatula 的问题是推的**方向**（沿墙分量）而不是长度或次数；下一步应在 cost 里直接惩罚沿墙位移，或让第二 phase 的方向绑定墙法线。
+
+## 6. Ablations 与真实视频 teacher
+
+| 90°, jaw | functional | goal-only |
+|---|---|---|
+| c01 无墙 | **0.94** | 0.81 |
+| c02 无墙 | 0.31 | **0.59** |
+
+- **无墙比有墙还好**：c02 goal-only 无墙 0.59 > 有墙（预算匹配）0.41；functional 两种设定都是 0.31。墙对这个 cuboid 不是必要的，
+  它只是多了一个 planner 觉得划算但失败更多的 graph。c01 无墙 functional 0.94 是全表最高。
+- 真实视频 teacher（`_real1/_real2`，无力信息）：
+
+| 设定 | functional | trajectory-only | direct contact | 推断出的 function 集 |
+|---|---|---|---|---|
+| c01, video_01（0.94–3.04 s，+91°） | 0.47（只有 wall graph 可选） | **0.84** | 0.00 | maintain_pivot 0.77、release 0.76、drive 0.23 |
+| c02, video_02（9.35–14.89 s，+90°） | 0.00（wall graph 9° 但漂 8 cm） | 0.19 | 0.00（从未碰到物体） | drive 0.23、release 0.66、support 0.14 |
+
+  视频里没有力，所以 function 集要么缺 resist_translation、要么置信度都很低；video_01 推出 maintain_pivot 迫使 functional 只能用 wall graph（c01 上较差的那个）。
+  视频能稳定传递的只有 yaw 轨迹（trajectory-only 0.84 与合成 teacher 持平）。
+- corner / K = 1 / enumerator 没有重跑。
 
 ## 7. Learning（Gate 5，已暂停）
 - Demos：functional plan 12/23 episode 计入（9 train / 3 val），358 个 reset-bank 快照。
@@ -75,11 +100,11 @@ held-out 成功率（Wilson 95 % 区间见网页）。"graph" 是物理选出的
 
 ## 8. 对研究问题的现状判断
 - 90° 任务：goal-only 在预算匹配后不输于 functional（c01 0.88 vs 0.81；c02 0.41 vs 0.31）。演示的接触功能信息在这个任务族上**没有**显出价值。
-- 要让问题成立，需要 functional–goal-only 的差距随接触切换次数增大：180°（三次推、两次靠墙，K = 3）是第一个检验，正在跑；
-  网页 §5 的图随结果自动填。若差距不扩大，贡献应如实报告为 planner 本身。
+- 180°（K = 3，三次推）两个 cuboid 两种方法全部 0.00：functional 用 table graph 转到 62–65 %、goal-only 53–56 %，wall graph 更差（fail 0.72 / 0.16）。
+  当前预算下谁都做不完，所以复杂度轴还分不出差距；在把 CEM 改成多起点评估之前，180° 不能回答研究问题。
+- 无墙 ablation 进一步削弱"墙是必要的 passive source"这一说法（§6）。目前能如实报告的贡献是 planner + 物理验证，不是演示。
 - 比"转 90°"更能体现 pipeline 的任务（未实现）：把扁物体立起来（支撑从桌面换到墙边、推高时保持 pivot）、从墙角取物（功能顺序有关）、高物体靠低位阻挡才不倒。
 
-## 9. 队列状态（本地 PC，`jobs/cr_plans_v2.txt` → `jobs/cr_tools_v2.txt`，日志 `results/logs/cr2_*.log`）
-已完成：c1_jaw、c1_spoon、c1_knife、c2_jaw、c2_spat、c1_goal2x、c2_goal2x。
-进行中：c1_180。之后：c2_180 → c1_real / c2_real → c1_nowall / c2_nowall → spatula 变体 K3 / d08 / K3d08。
-每个跑完后 `bash scripts/contact_redistribution/refresh_page.sh` 并重新发布网页。
+## 9. 队列状态
+`jobs/cr_plans_v2.txt`（13 项）和 `jobs/cr_tools_v2.txt`（3 项）2026-10-24 21:18 全部跑完（RTX 3080，每项 7–30 min），日志 `results/logs/cr2_*.log`，
+结果已 `git add -f` 到 `results/contact_redistribution/plans/`。下一步见 `HANDOFF.md`。
