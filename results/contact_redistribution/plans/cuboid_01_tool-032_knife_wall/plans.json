@@ -1,0 +1,288 @@
+{
+ "cuboid": "cuboid_01",
+ "effector": "tool:032_knife",
+ "wall": "wall",
+ "proposer": "agent",
+ "goal_yaw_deg": 90.0,
+ "required_functions": {
+  "support_weight": 0.9000000000000006,
+  "resist_translation": 0.9000000000000006,
+  "drive_rotation": 0.9000000000000006,
+  "permit_slip_release": 0.9000000000000006
+ },
+ "teacher": "results/contact_redistribution/teacher/synthetic_cuboid_01",
+ "graphs": [
+  {
+   "graph_id": "tool:032_knife+table",
+   "sources": [
+    "tool:032_knife",
+    "table"
+   ],
+   "assignment": {
+    "support_weight": "table",
+    "resist_translation": "table",
+    "drive_rotation": "tool:032_knife",
+    "permit_slip_release": "tool:032_knife"
+   },
+   "rationale": "table friction alone must resist translation: weaker, expect translation",
+   "proposer": "agent"
+  },
+  {
+   "graph_id": "tool:032_knife+table+wall",
+   "sources": [
+    "tool:032_knife",
+    "table",
+    "wall"
+   ],
+   "assignment": {
+    "support_weight": "table",
+    "resist_translation": "wall",
+    "drive_rotation": "tool:032_knife",
+    "permit_slip_release": "tool:032_knife",
+    "maintain_pivot": "wall"
+   },
+   "rationale": "teacher fingertips resisted translation while another finger drove the rotation: a wall is a passive unilateral source for that function and also provides a pivot edge; the table replaces the palm as weight support",
+   "proposer": "agent"
+  }
+ ],
+ "budget": {
+  "pop": 64,
+  "iters": 6,
+  "K": 2,
+  "rollouts": 384,
+  "steps": 260,
+  "dist_max": 0.16
+ },
+ "git": "8acdf8f",
+ "teacher_source": "synthetic",
+ "teacher_crop": null,
+ "methods": {
+  "functional": {
+   "per_graph": [
+    {
+     "graph": "tool:032_knife+table",
+     "cost": 0.9877843856811523,
+     "planning_success": false,
+     "heldout": {
+      "n": 32,
+      "success_rate": 0.0,
+      "strict_yaw_rate": 0.0,
+      "yaw_err_deg_mean": 77.09475708007812,
+      "yaw_err_deg_median": 89.41204833984375,
+      "d_xy_mean": 0.02871626988053322,
+      "tilt_deg_mean": 2.47050411417149e-05,
+      "fail_rate": 0.1875,
+      "wall_used_rate": 0.0,
+      "n_transitions_mean": 4.125,
+      "max_f_robot_max": 3.8846421241760254,
+      "max_f_wall_max": 0.0,
+      "physics_violation_rate": 0.0,
+      "unsafe_impulse_rate": 0.0,
+      "yaw_progress_mean": 0.1572171002626419
+     },
+     "time_s": 276.3658244609833,
+     "P": [
+      [
+       0.0,
+       0.2053036242723465,
+       0.5705358386039734,
+       -0.7058318853378296,
+       0.0677664577960968,
+       0.05999999865889549,
+       -1.1370044946670532
+      ],
+      [
+       1.0,
+       0.24374787509441376,
+       0.7828831076622009,
+       -0.27900299429893494,
+       0.10012022405862808,
+       0.05999999865889549,
+       0.7540008425712585
+      ]
+     ]
+    },
+    {
+     "graph": "tool:032_knife+table+wall",
+     "cost": 1.2321672439575195,
+     "planning_success": false,
+     "heldout": {
+      "n": 32,
+      "success_rate": 0.0,
+      "strict_yaw_rate": 0.0,
+      "yaw_err_deg_mean": 47.230289459228516,
+      "yaw_err_deg_median": 47.855316162109375,
+      "d_xy_mean": 0.06954941898584366,
+      "tilt_deg_mean": 3.401572030270472e-05,
+      "fail_rate": 0.125,
+      "wall_used_rate": 0.59375,
+      "n_transitions_mean": 18.125,
+      "max_f_robot_max": 15.48466682434082,
+      "max_f_wall_max": 16.401283264160156,
+      "physics_violation_rate": 0.0,
+      "unsafe_impulse_rate": 0.0,
+      "yaw_progress_mean": 0.4773978590965271
+     },
+     "time_s": 274.0307660102844,
+     "P": [
+      [
+       0.0,
+       0.17676347494125366,
+       0.4537472128868103,
+       -0.07572806626558304,
+       0.11042219400405884,
+       0.05999999865889549,
+       -2.6848456859588623
+      ],
+      [
+       2.0,
+       0.20201657712459564,
+       0.47314441204071045,
+       0.20647010207176208,
+       0.08338285237550735,
+       0.05999999865889549,
+       0.4677681028842926
+      ]
+     ]
+    }
+   ],
+   "best_graph": "tool:032_knife+table",
+   "heldout": {
+    "n": 32,
+    "success_rate": 0.0,
+    "strict_yaw_rate": 0.0,
+    "yaw_err_deg_mean": 77.09475708007812,
+    "yaw_err_deg_median": 89.41204833984375,
+    "d_xy_mean": 0.02871626988053322,
+    "tilt_deg_mean": 2.47050411417149e-05,
+    "fail_rate": 0.1875,
+    "wall_used_rate": 0.0,
+    "n_transitions_mean": 4.125,
+    "max_f_robot_max": 3.8846421241760254,
+    "max_f_wall_max": 0.0,
+    "physics_violation_rate": 0.0,
+    "unsafe_impulse_rate": 0.0,
+    "yaw_progress_mean": 0.1572171002626419
+   },
+   "planning_success": false,
+   "P": [
+    [
+     0.0,
+     0.2053036242723465,
+     0.5705358386039734,
+     -0.7058318853378296,
+     0.0677664577960968,
+     0.05999999865889549,
+     -1.1370044946670532
+    ],
+    [
+     1.0,
+     0.24374787509441376,
+     0.7828831076622009,
+     -0.27900299429893494,
+     0.10012022405862808,
+     0.05999999865889549,
+     0.7540008425712585
+    ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cuboid_01_tool-032_knife_wall/videos/functional.mp4",
+    "success": false,
+    "yaw_err_deg": 95.68696594238281,
+    "fail": true
+   }
+  },
+  "goal_only": {
+   "per_graph": [
+    {
+     "graph": "tool:032_knife+table",
+     "cost": 0.10463626682758331,
+     "planning_success": true,
+     "heldout": {
+      "n": 32,
+      "success_rate": 0.46875,
+      "strict_yaw_rate": 0.4375,
+      "yaw_err_deg_mean": 33.876625061035156,
+      "yaw_err_deg_median": 22.77549171447754,
+      "d_xy_mean": 0.02323281206190586,
+      "tilt_deg_mean": 2.9000484573771246e-05,
+      "fail_rate": 0.34375,
+      "wall_used_rate": 0.0625,
+      "n_transitions_mean": 15.5625,
+      "max_f_robot_max": 59.430416107177734,
+      "max_f_wall_max": 6.507299423217773,
+      "physics_violation_rate": 0.0,
+      "unsafe_impulse_rate": 0.0,
+      "yaw_progress_mean": 0.632291853427887
+     },
+     "time_s": 274.3518178462982,
+     "P": [
+      [
+       1.0,
+       0.398040771484375,
+       0.3348662257194519,
+       0.41449517011642456,
+       0.12118077278137207,
+       0.05999999865889549,
+       0.9023959040641785
+      ],
+      [
+       3.0,
+       0.09447042644023895,
+       0.23399701714515686,
+       -0.14840984344482422,
+       0.12196643650531769,
+       0.05999999865889549,
+       -1.0858954191207886
+      ]
+     ]
+    }
+   ],
+   "best_graph": "tool:032_knife+table",
+   "heldout": {
+    "n": 32,
+    "success_rate": 0.46875,
+    "strict_yaw_rate": 0.4375,
+    "yaw_err_deg_mean": 33.876625061035156,
+    "yaw_err_deg_median": 22.77549171447754,
+    "d_xy_mean": 0.02323281206190586,
+    "tilt_deg_mean": 2.9000484573771246e-05,
+    "fail_rate": 0.34375,
+    "wall_used_rate": 0.0625,
+    "n_transitions_mean": 15.5625,
+    "max_f_robot_max": 59.430416107177734,
+    "max_f_wall_max": 6.507299423217773,
+    "physics_violation_rate": 0.0,
+    "unsafe_impulse_rate": 0.0,
+    "yaw_progress_mean": 0.632291853427887
+   },
+   "planning_success": true,
+   "P": [
+    [
+     1.0,
+     0.398040771484375,
+     0.3348662257194519,
+     0.41449517011642456,
+     0.12118077278137207,
+     0.05999999865889549,
+     0.9023959040641785
+    ],
+    [
+     3.0,
+     0.09447042644023895,
+     0.23399701714515686,
+     -0.14840984344482422,
+     0.12196643650531769,
+     0.05999999865889549,
+     -1.0858954191207886
+    ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cuboid_01_tool-032_knife_wall/videos/goal_only.mp4",
+    "success": true,
+    "yaw_err_deg": 8.950921058654785,
+    "fail": false
+   }
+  }
+ }
+}
