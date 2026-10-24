@@ -21,7 +21,7 @@ def screen(dims=(0.087, 0.087, 0.081), mass=0.30, mu_pad=0.8, mu_pivot=0.5, tip=
     faces = {0: np.array([1.0, 0, 0]), 1: np.array([0, 1.0, 0]), 2: np.array([-1.0, 0, 0]), 3: np.array([0, -1.0, 0]), 4: np.array([0, 0, 1.0])}
     for face, n in faces.items():
         if face < 4:
-            pts = [(f"face {face} h={h:.2f}", n * (half @ np.abs(n)) + np.array([0, 0, (h - 0.5) * H]), h) for h in np.linspace(0.15, 0.95, 9)]
+            pts = [(f"face {face} h={h:.2f}", n * (half @ np.abs(n)) + np.array([0, 0, h * H]), h) for h in np.linspace(0.15, 0.95, 9)]   # table frame (z = 0 at the table)
         else:
             pts = [(f"top a={a:+.2f}", np.array([0, 0, H / 2]) + tip * (a * (half @ np.abs(tip))), a) for a in np.linspace(-0.9, 1.0, 11)]
         for name, p, coord in pts:
@@ -55,11 +55,13 @@ def screen(dims=(0.087, 0.087, 0.081), mass=0.30, mu_pad=0.8, mu_pivot=0.5, tip=
 
 
 
-def wrench_prior(dims, mass, tip_world, ledge: bool, yaw0=0.0):
+def wrench_prior(dims, mass, tip_world, ledge: bool, yaw0=0.0, max_side_elev=0.1):
     """Best feasible candidate of the screen -> (face, s, h, delta, elev) in the planner's parametrisation (box upright, start yaw yaw0).
-    tip_world: horizontal unit vector the top should move toward. Returns None when nothing is feasible."""
+    tip_world: horizontal unit vector the top should move toward. Effector constraint (jaw / grasped tool): the pad's contact strip extends
+    upward from the TCP, so a side push that rises faster than `max_side_elev` leaves the edge within a centimetre (measured: a lifted push at
+    39 deg made no contact); such candidates are excluded. Returns None when nothing is feasible."""
     rows, _ = screen(tuple(dims), mass, tip=np.asarray(tip_world, float), ledge=ledge)
-    feas = [r for r in rows if r["feasible"]]
+    feas = [r for r in rows if r["feasible"] and (r["face"] == 4 or np.arcsin(-np.asarray(r["d"])[2]) >= -max_side_elev)]
     if not feas:
         return None
     b = min(feas, key=lambda r: r["F"])

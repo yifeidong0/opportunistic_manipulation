@@ -54,6 +54,31 @@ Methods: functional (DexCanvas traj_00009611 teacher), **task-informed** (same c
 goal-only, trajectory-only (rotation-angle profile), direct contact (teacher's driving contact face/point).
 Results are appended below as they finish.
 
+### Wrench screen (exploration, `src/bdex/contact_redistribution/wrench.py`, figure `results/dexcanvas/wrench_screen.png`)
+Tip-onset model: push F·d at a candidate contact (side faces × height, top face × offset) with d inside the pad friction cone; the box tips
+about its far bottom edge when the push moment exceeds the gravity moment and the pivot reaction stays inside its cone (plain table) or
+against the ledge. Smallest feasible push force:
+
+| object | fixture | feasible families (point contact) | cheapest point-contact push | with the jaw's pad geometry |
+|---|---|---|---|---|
+| cube_dc1 (8.7 cm) | ledge | 13 / 47 | side face −y, lifted push (elev +39°), 1.1 N | top face, far edge, press down + forward, 5.1 N |
+| cube_dc1 | plain table | 7 / 47 | side face −y, lifted push, 1.1 N | top face, far edge, 5.1 N |
+| bar_dc2 (15 × 5 × 2.7 cm) | ledge | 12 / 47 | side face −y, lifted push, 0.7 N | top face, far edge, 4.5 N |
+| bar_dc2 | plain table | 2 / 47 | top face, far edge, 5.5 N | top face, far edge, 5.5 N |
+
+(A first version of the screen placed the side-face points relative to the centroid instead of the table; corrected 01:30.)
+The point-contact screen prefers a side push that rises with the tipping edge (+39°). The jaw cannot do that: its pad's contact strip extends
+6.4 cm **upward** from the TCP, so a rising push leaves the top edge within a centimetre (measured: zero contact force), and a horizontal push
+at the top gets pinned by pad friction (measured: 32 N into the table, 2° rotation). With that effector constraint (side pushes only up to
+elev 0.1 rad) the cheapest feasible family is the **far-edge top press**, for every object and fixture.
+On a plain table the screen reproduces the human strategy (far-edge press, 5 N; DexCanvas fingers 3–5.5 N) with no demonstration at all.
+This is the no-teacher counterpart of the teacher wrench prior: method `wrench_informed` (prior from the screen) vs `functional_wrench`
+(prior from the teacher's measured force at its driving contact, expressed relative to the tipping direction: offset along it, lateral offset,
+horizontal force angle, elevation).
+
+Executor fix found by the hand-made lifted push: a side push with elevation rose from the pre-touch point and passed over the cube; the rise
+now starts at the touch point.
+
 ## 4. Results (filled in during the session)
 (pending)
 

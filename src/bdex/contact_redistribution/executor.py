@@ -310,6 +310,9 @@ class PlanRunner:
             return
         self.fol.append(mask, hi, q, speed=0.3, tol=0.01, timeout=50, hold=1, tag=1)
         self.fol.append(mask, pre, q, speed=0.15, tol=0.006, timeout=40, hold=2, tag=1)
+        lifted = mask & (self._elev.abs() > 0.05) & ~self._top
+        if lifted.any():         # a lifted side push rises only after the touch point, otherwise the pad passes over the object
+            self.fol.append(lifted, touch, q, speed=speed.clamp(0.02, 0.15), tol=0.004, timeout=40, hold=0, tag=2)
         self.fol.append(mask, end, q, speed=speed.clamp(0.02, 0.15), tol=0.004, timeout=80, hold=6, tag=2)
         self.fol.append(mask, ret, q, speed=0.3, tol=0.01, timeout=40, hold=2, tag=3)
 
