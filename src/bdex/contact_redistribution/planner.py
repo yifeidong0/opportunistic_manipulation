@@ -111,6 +111,7 @@ class PlannerConfig:
     w_func: float = 1.0
     w_traj: float = 1.0
     w_contact: float = 3.0
+    dist_max: float = 0.16                  # upper bound of the per-phase push distance (m); tools drift when it is large
     init_std: dict = field(default_factory=lambda: dict(s=0.5, h=0.2, delta=0.6, dist=0.05, psi=1.8))
 
 
@@ -171,6 +172,8 @@ class CEMPlanner:
             P[:, k, 0] = self.rng.choice(4, size=n, p=face_p[k])
             for j, key in enumerate(PARAMS):
                 lo, hi = BOUNDS[key]
+                if key == "dist":
+                    hi = min(hi, self.pc.dist_max)
                 P[:, k, PCOL[key]] = np.clip(self.rng.normal(mu[k, j], sd[k, j], n), lo, hi) if sd[k, j] > 0 else mu[k, j]
             P[:, k, 5] = 0.06
         return P

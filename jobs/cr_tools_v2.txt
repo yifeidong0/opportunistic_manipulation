@@ -1,0 +1,4 @@
+# tool-mode plan-quality variants (HANDOFF step 2): spatula on cuboid_01 with K=3 and with a tighter push-distance bound. GPU, sequential, after jobs/cr_plans_v2.txt.
+cr2_c1_spat_K3   6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cuboid_01 --effector tool:033_spatula --wall wall --methods functional goal_only --K 3 --tag _K3 --no-video
+cr2_c1_spat_d08  6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cuboid_01 --effector tool:033_spatula --wall wall --methods functional goal_only --dist-max 0.08 --tag _d08 --no-video
+cr2_c1_spat_K3d08 6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cuboid_01 --effector tool:033_spatula --wall wall --methods functional goal_only --K 3 --dist-max 0.08 --tag _K3d08 --no-video

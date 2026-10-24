@@ -1,0 +1,15 @@
+# contact-redistribution v2 planning jobs on the PC (GPU PhysX, sequential). Mirrors jobs/cr_cluster_queue.sh with --backend cuda.
+# c1_spat already finished on the cluster (results/contact_redistribution/plans/cuboid_01_tool-033_spatula_wall).
+cr2_c1_jaw    6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cuboid_01 --effector jaw --wall wall
+cr2_c1_spoon  6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cuboid_01 --effector tool:031_spoon --wall wall --methods functional goal_only
+cr2_c1_knife  6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cuboid_01 --effector tool:032_knife --wall wall --methods functional goal_only
+cr2_c2_jaw    6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cuboid_02 --effector jaw --wall wall
+cr2_c2_spat   6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cuboid_02 --effector tool:033_spatula --wall wall --methods functional goal_only
+cr2_c1_goal2x 6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cuboid_01 --effector jaw --wall wall --methods goal_only --iters 12 --tag _goal2x --no-video
+cr2_c2_goal2x 6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cuboid_02 --effector jaw --wall wall --methods goal_only --iters 12 --tag _goal2x --no-video
+cr2_c1_180    6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cuboid_01 --effector jaw --wall wall --methods functional goal_only --goal-yaw 180 --K 3 --tag _180 --teacher results/contact_redistribution/teacher/synthetic_cuboid_01_180
+cr2_c2_180    6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cuboid_02 --effector jaw --wall wall --methods functional goal_only --goal-yaw 180 --K 3 --tag _180 --teacher results/contact_redistribution/teacher/synthetic_cuboid_02_180
+cr2_c1_real   6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cuboid_01 --effector jaw --wall wall --methods functional trajectory_only direct_contact --teacher results/contact_redistribution/teacher/video_01 --tag _real1 --no-video
+cr2_c2_real   6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cuboid_02 --effector jaw --wall wall --methods functional trajectory_only direct_contact --teacher results/contact_redistribution/teacher/video_02 --tag _real2 --no-video
+cr2_c1_nowall 6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cuboid_01 --effector jaw --wall none --methods functional goal_only --no-video
+cr2_c2_nowall 6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cuboid_02 --effector jaw --wall none --methods functional goal_only --no-video
