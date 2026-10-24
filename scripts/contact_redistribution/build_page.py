@@ -286,6 +286,33 @@ def sec_teacher():
     return "".join(parts)
 
 
+def sec_dexcanvas():
+    """DexCanvas demonstrations: imported trajectories (object-centric records with measured forces), phases, clips."""
+    runs = sorted(Path("results/dexcanvas").glob("traj_*/summary.json"))
+    if not runs:
+        return ""
+    rows, clips, tls = [], [], []
+    for f in runs:
+        s = json.loads(f.read_text()); d = f.parent
+        ph = (d / "phases.txt").read_text().splitlines() if (d / "phases.txt").exists() else []
+        rot = [l for l in ph if " rotation " in l or " yaw " in l]
+        ev = s.get("events", [])
+        rows.append(f'<tr><td>{esc(s["trajectory_id"])}</td><td>{esc(s["category"])}</td><td>{esc(str(s["label"]))}</td><td>{s["frames"]} / {s["duration_s"]:.1f} s</td>'
+                    f'<td>{" × ".join(f"{x*100:.1f}" for x in s["dims_m"])} cm</td><td>{s["n_phases"]} / {s["n_rotation_phases"]}</td><td>{s["total_rot_deg"]:.0f}°</td>'
+                    f'<td>{sum(1 for e in ev if e["event"] == "contact")} / {sum(1 for e in ev if e["event"] == "release")}</td><td>{esc(", ".join(c for c in s["contacts"] if c != "table"))}</td></tr>')
+        if s["trajectory_id"] in ("traj_00009611", "traj_00009610", "traj_00009629", "traj_00015998"):
+            clips.append(video(d / "overlay.mp4", f"dc_{s['trajectory_id']}.mp4", f"{s['trajectory_id']} · {s['category']}: hand skeleton, contact points and force arrows (4 mm/N), top and side view"))
+            tls.append(img(d / "timeline.png", f"dc_{s['trajectory_id']}_timeline.png", f"{s['trajectory_id']}: contact lanes (light = sliding), |force| per finger, rotation and height"))
+    tbl = ('<div class="tbl"><table><thead><tr><th>trajectory</th><th>object</th><th>label</th><th>frames / duration</th><th>extents</th><th>phases / rotating</th>'
+           '<th>total rotation</th><th>contact / release events</th><th>fingers in contact</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
+    note = ('<p class="note">Dex-GEM/DexCanvas (HF): 111,857 right-hand trajectories with MANO hand, object pose and per-frame contacts that carry measured forces '
+            '(from the source physics replay). One shard per object class was downloaded (about 100 MB, 128 trajectories each) and scanned for rotation. '
+            'The clean table-top demonstrations are two <b>cube tumbles</b> (90° about a horizontal axis, cube2, 5.2 cm): the thumb or index presses <b>down</b> on the far top '
+            'edge (force elevation −75° to −89°, contact on the top face), then pushes the tilted edge forward while the table carries the weight. Lifted in-hand rotations '
+            '(cube1, power drill, bowl) are multi-finger sequences with 5–15 make/break events each.</p>')
+    return note + tbl + f'<div class="clips">{"".join(clips)}</div><div class="grid2">{"".join(tls)}</div>'
+
+
 def sec_tools():
     T = S.get("tools")
     if not T:
@@ -455,7 +482,8 @@ def teacher_intervals(tdir, crop=None):
         return None
     rec = json.loads(f.read_text())
     ts = np.asarray(rec["t"]); pose = np.asarray(rec["pose"])
-    yaw = np.unwrap(np.arctan2(2 * (pose[:, 3] * pose[:, 6] + pose[:, 4] * pose[:, 5]), 1 - 2 * (pose[:, 5] ** 2 + pose[:, 6] ** 2)))
+    from scipy.spatial.transform import Rotation as Rot
+    rot = Rot.from_quat(pose[:, [4, 5, 6, 3]])
     t0, t1 = (crop["t0"], crop["t1"]) if crop else (ts[0], ts[-1])
     ids = sorted({c["contact_id"] for c in rec["contacts"]})
     act = {i: [] for i in ids}
@@ -474,7 +502,8 @@ def teacher_intervals(tdir, crop=None):
             segs.append((on, a[-1][0]))
         inter[i] = segs
     m = (ts >= t0 - 1e-9) & (ts <= t1 + 1e-9)
-    prog = np.degrees(np.abs(yaw[m] - yaw[m][0]))
+    r0 = rot[int(np.argmax(m))]
+    prog = np.degrees((rot[m] * r0.inv()).magnitude())        # rotation angle from the window start (any axis)
     return dict(t0=float(t0), t1=float(t1), ids=ids, intervals=inter, t=(ts[m] - t0).tolist(), yaw_progress=prog.tolist(), source=rec["source"])
 
 
@@ -763,6 +792,8 @@ details {{ margin:.6rem 0; }} summary {{ cursor:pointer; color:var(--accent); fo
 {sec_real_videos()}
 <h3>Synthetic teacher</h3>
 {sec_teacher()}
+<h3>DexCanvas demonstrations (measured contact forces)</h3>
+{sec_dexcanvas()}
 
 <h2>4 · Results</h2>
 <p class="note">All methods: same push primitives, same budget per graph (64 × 6 rollouts unless stated), same simulator. Held-out: 32 unseen starts with held-out friction, closed loop at push boundaries. v2 and v1 runs are listed separately.</p>

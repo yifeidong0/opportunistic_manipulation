@@ -21,7 +21,9 @@ def trace(run: Path):
     d = json.loads((run / "plans.json").read_text())
     cfg = load_config()
     kw = dict(cuboid=d["cuboid"], effector=d["effector"], wall=d["wall"])
-    if d.get("goal_yaw_deg"):
+    if d.get("goal"):
+        kw["goal"] = d["goal"]
+    elif d.get("goal_yaw_deg"):
         kw["goal_yaw_deg"] = d["goal_yaw_deg"]
     env = make_env(1, "physx_cpu", render=False, **kw)
     u = env.unwrapped

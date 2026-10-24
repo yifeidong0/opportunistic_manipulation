@@ -1,0 +1,71 @@
+# DexCanvas → borrowed dexterity: results log (started 2026-10-25 00:10 CEST)
+
+Autonomous 12 h session. Page: https://claude.ai/artifact/RudUPfmNgajjzfmUYr7F18. Code: `src/bdex/contact_redistribution/dexcanvas_import.py`,
+`scripts/dexcanvas/`. Every number here is measured (held-out physics rollouts or the dataset itself).
+
+## 1. Dataset (Step 1: human motion reconstruction)
+- Dex-GEM/DexCanvas on Hugging Face: 111,857 right-hand trajectories, 55 M frames, 96 M contact records, 958 GB (889 GB images).
+  Trajectory Parquet shards (894 × ~100 MB, one object class per block of shards) hold: MANO hand (shape, 48 pose, 21 joints world,
+  28-DoF URDF), object pose (world rotvec), per-frame contacts with **per-point object-frame positions and world normal forces**
+  (force ON the object BY the hand; verified: normal forces point into the mesh, |R p_obj + t − p_world| = 0, points within 2.4 mm of the surface).
+- No Rubik's cube in the dataset. Object classes: cube1 (8.7 cm), cube2 (5.2 cm), cuboid1–3, cylinder1–7, sphere1–2, banana, bowl, iphone,
+  largeclamp, mayonnaisebottle, pitcherbase, powerdrill, scissor. Downloaded: 12 shards (1.1 GB) covering banana, cube1, cube2, cuboid2, powerdrill, scissor, bowl.
+- Scan of 1,275 trajectories (`results/dexcanvas/scan.csv`): most are lifts with in-hand rotation (median lift 20 cm, net rotation 7°);
+  table-top reorientations with large net rotation exist only for cube2 (label "10"): **traj_00009610, traj_00009611** (90° tumbles, lift < 1.5 cm).
+  Power drill trajectories have the largest in-hand rotations (up to 178° net).
+
+## 2. Object-centric contact representation (Step 2)
+Already in the schema (`schemas.py: ContactSample`): per time step and contact, `p_obj`, `n_obj` (outward mesh normal, trimesh nearest face),
+`f_obj` (object frame, known), finger identity, mode (stick / slide from the drift speed of the object-frame point, 1 cm/s threshold),
+plus a passive `table` contact added when the lowest mesh vertex is within 5 mm of z = 0. Debounced (gaps ≤ 3 frames filled, blips ≤ 2 frames dropped).
+
+General phase analysis (`infer_phases_general`): boundaries at contact-set changes and rotation start/stop (|ω| > 0.5 rad/s, any axis);
+per phase: rotation axis + angle, lift, airborne flag, make/break events; per contact: drive_rotation / resist_rotation (torque component along the
+phase axis), support_weight (upward force share), resist_translation, maintain_pivot (world-fixed point), permit_slip_release, stabilize_orientation.
+
+### What the tumble demonstrations contain (new, decisive for retargeting)
+| trajectory | phase | rotation | driver | mean world force (N) | elevation | contact |
+|---|---|---|---|---|---|---|
+| traj_00009611 | 5 | +95° about x, 0.3 s | thumb | (0.01, 0.86, −3.01), 3.1 N | −74° (down) | 4.4 cm above the table, near the top edge |
+| traj_00009610 | 5 | +18° about y, 0.5 s | ring (+middle, index) | (−0.06, −0.01, −5.47), 5.5 N | −89° (down) | top face, 4.6 cm |
+| traj_00009610 | 6 | +70° about y, 0.25 s | index | (−0.91, −0.08, −1.10), 1.4 N | −50° | tilted top edge |
+
+The human does not push the side face horizontally: it **presses down on the far top edge** to start the tilt, then pushes the tilted edge
+forward. The discrete label "drive_rotation" does not carry this; the force direction (a wrench) does. This is GPT's point 1 (functions should be
+wrench sets) confirmed on data, and it changed the student (below).
+
+## 3. Retargeting to the jaw (Step 3): orientation goals
+Generalisations made so one parametrisation serves both tasks (`executor.py`, `planner.py`, `cube_contact_transfer.py`):
+- goal `flip:<axis>:<deg>`: success = geodesic orientation error ≤ 10°, xy within 12 cm, still, robot free; "tilt" = angle between the body axis that
+  should point up at the goal and the vertical. Yaw task unchanged.
+- six body faces (±x, ±y, ±z) with the contact geometry built in the **world** frame from the measured orientation (works upright and after a tumble);
+  faces facing down are rejected; the **top face can be pressed** from above with a 3-D push direction (down tilted by `elev` toward the horizontal
+  direction δ). New per-phase parameter `elev` (searched only for orientation goals).
+- a `ledge` fixture (the wall at 1.5 cm height, a pivot stop that is not a barrier); new objects `cube_dc1` (DexCanvas cube1 extents 8.7 × 8.7 × 8.1 cm)
+  and `bar_dc2` (cuboid2 extents 15.1 × 5.2 × 2.7 cm, "stand the bar on its side").
+- **success now excludes unsafe impulses** (> 80 N) and physics violations (v3). Earlier v1/v2 successes could include slams (max robot force up to 239 N).
+
+Hand-made checks (CPU, one env): a horizontal push at the top of the side face against the ledge does **not** tip the 8.7 cm cube (pad friction pins it,
+table force 32 N, rotation 2°); a press on the far top edge (face 4, h = 0.9–0.95, elev 0.5–0.9 rad toward +y) tumbles it to 2.4–6.7° error,
+with or without the ledge, but at 80–178 N because the hand-made press goes 12 cm deep. The planner has to find gentle presses (cost + the 80 N rule).
+
+### Planning runs (queued 00:37, `jobs/cr_flip_v3.txt`, GPU, 64 × 6 rollouts per graph, 32 held-out starts)
+Methods: functional (DexCanvas traj_00009611 teacher), **task-informed** (same cost, functions written from the goal, no teacher; GPT's ablation 2),
+goal-only, trajectory-only (rotation-angle profile), direct contact (teacher's driving contact face/point).
+Results are appended below as they finish.
+
+## 4. Results (filled in during the session)
+(pending)
+
+## 5. Planning notes (not implemented; requested as thinking only)
+- **Planner as privileged data generator → distillation.** The CEM plans are open-loop in parameters but closed-loop at phase boundaries from the measured
+  pose. With success now verified on held-out starts, each successful rollout gives (point cloud or object pose, TCP pose, phase index) → action.
+  A diffusion policy or a transformer over (pcd, proprio, last K actions) can be trained from a few hundred such rollouts per task; the privileged
+  information the planner used (exact pose, friction, contact forces) is dropped at distillation time, the phase structure is kept as an auxiliary
+  target (which contact graph is active) so the policy learns the contact schedule, not only the motion.
+- **Agent in the loop.** Today the "agent" is rule-based and only orders the passive-source subsets. Natural next levels: (1) choose K from the
+  teacher's number of rotating sub-phases with distinct contact sets (9611: 1; 9610: 2), (2) propose graphs in priority order with a stated reason
+  and let physics confirm, (3) propose the push family per phase (side push, top press, lift-push) from the teacher's wrench direction.
+- **Wrench-based functions** \(\mathcal F_j = (\mathcal W_j, \mathcal V_j, \mathcal M_j)\): the DexCanvas forces make \(\mathcal W_j\) measurable.
+  A feasibility screen (LP over friction cones at candidate contacts with the passive sources) can rank candidate contacts before CEM; prototyped
+  below if time permits.
