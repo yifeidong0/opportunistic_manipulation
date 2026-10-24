@@ -1,7 +1,7 @@
 {
  "video": {
   "name": "video_02",
-  "path": "reorient_2.mp4",
+  "path": "assets/human_videos/reorient_2.mp4",
   "fps": 29.956709956709958,
   "width": 720,
   "height": 1280
@@ -3331,5 +3331,6 @@
    ]
   }
  ],
+ "manual_anchor": null,
  "notes": "auto-generated from track_video.py; edit to correct"
 }

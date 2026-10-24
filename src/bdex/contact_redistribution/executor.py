@@ -59,6 +59,8 @@ class WaypointFollower:
         self.dt = 1.0 / self.u.control_freq
         self.jaw = torch.ones(n, 1, device=dev)
         self.hooks = []   # callables(follower, env_mask_reached_waypoint) called when waypoints are reached
+        self.last_timeout = torch.zeros(n, dtype=torch.bool, device=dev)   # waypoint advanced by timeout (not reached)
+        self.last_tag = torch.zeros(n, dtype=torch.int32, device=dev)
 
     def clear(self, mask=None):
         mask = torch.ones(self.n, dtype=torch.bool, device=self.dev) if mask is None else mask
@@ -112,12 +114,39 @@ class WaypointFollower:
         self.held = torch.where(reached, self.held + 1, torch.zeros_like(self.held))
         self.t_wp += 1
         advance = ((reached & (self.held > self.wp_hold[ar, i])) | (self.t_wp >= self.wp_timeout[ar, i])) & ~self.done
+        self.last_timeout = advance & ~(reached & (self.held > self.wp_hold[ar, i]))
+        self.last_tag = torch.where(self.done, torch.full_like(self.idx, -1), self.wp_tag[ar, i])
         self.idx = torch.where(advance, self.idx + 1, self.idx)
         self.t_wp = torch.where(advance, torch.zeros_like(self.t_wp), self.t_wp)
         self.held = torch.where(advance, torch.zeros_like(self.held), self.held)
         for h in self.hooks:
             h(self, advance)
         return a
+
+
+def tool_footprint(tool_id: str, preflight: dict, device, radius=0.06, max_pts=600):
+    """Tool collision vertices in the TCP frame (settled grasp): `near` = vertices within `radius` (xy) of the functional
+    centre, used for the push lead (how far the tool extends beyond its functional centre along the push direction,
+    restricted to the vertices that are inside the cuboid's height band at the planned TCP height); `all` = a subsample
+    of every vertex, used for the environment-collision screen. Everything is derived from the grasp; no per-tool
+    constants."""
+    from bdex.contact_redistribution.tools import tool_vertices
+    from bdex.geometry import quat_to_mat
+    V = tool_vertices(tool_id)
+    T = np.eye(4); T[:3, :3] = quat_to_mat(np.asarray(preflight["grasp"]["T_tcp_tool"][3:])); T[:3, 3] = preflight["grasp"]["T_tcp_tool"][:3]
+    Vt = (T @ np.c_[V, np.ones(len(V))].T).T[:, :3]
+    eff = preflight["effector_offset"]
+    f_xy = np.array([eff["x_off"], eff.get("y_off", 0.0)])
+    near = Vt[np.linalg.norm(Vt[:, :2] - f_xy, axis=1) < radius]
+    if len(near) < 3:
+        near = Vt
+    rng = np.random.default_rng(0)
+    if len(Vt) > max_pts:
+        Vt = Vt[rng.choice(len(Vt), max_pts, replace=False)]
+    if len(near) > max_pts:
+        near = near[rng.choice(len(near), max_pts, replace=False)]
+    t = lambda a: torch.as_tensor(np.asarray(a), dtype=torch.float32, device=device)
+    return dict(near=t(near), all=t(Vt), f_xy=t(f_xy))
 
 
 def top_down_pose(p, yaw):
@@ -145,7 +174,24 @@ class PlanRunner:
         if effector_offset is None and getattr(self.u, "tool", None) is not None and self.u.preflight is not None:
             effector_offset = self.u.preflight.get("effector_offset")
         self.eff = effector_offset                                # tool: dict(x_off, lead, z_off, tip_z) in the TCP frame
-        self.z_clear = z_clear
+        self.fp = None                                            # tool footprint (TCP frame), see tool_footprint
+        if self.eff is not None and getattr(self.u, "tool", None) is not None and self.u.preflight is not None:
+            self.fp = tool_footprint(self.u.tool_id, self.u.preflight, self.dev)
+        cfgw = self.u.cfg["wall"]
+        # transit height: clear the wall with the lowest effector point (jaw pad tips or tool tip) by 3 cm
+        tip = self.pad_tip_z if self.eff is None else float(self.eff["tip_z"])
+        self.z_clear = max(z_clear, (cfgw["height"] + tip + 0.03) if (self.u.wall is not None and self.fp is not None) else z_clear)
+        # environment boxes for the collision screen: [xmin, xmax, ymin, ymax, zmin, zmax], inflated by 1 cm
+        boxes = []
+        if self.u.wall is not None:
+            boxes.append([cfgw["x_center"] - cfgw["length"] / 2, cfgw["x_center"] + cfgw["length"] / 2, cfgw["y_wall"], cfgw["y_wall"] + cfgw["thickness"], 0.0, cfgw["height"]])
+        if self.u.corner is not None:
+            boxes.append([cfgw["corner_x"], cfgw["corner_x"] + cfgw["thickness"], cfgw["y_wall"] - 0.5, cfgw["y_wall"], 0.0, cfgw["height"]])
+        self.boxes = torch.as_tensor(boxes, dtype=torch.float32, device=self.dev) if boxes else None
+        ab = torch.tensor([finger_geom["aabb_tcp_min"], finger_geom["aabb_tcp_max"]], dtype=torch.float32, device=self.dev)
+        self.grip_pts = torch.stack([torch.tensor([ab[i, 0], ab[j, 1], ab[k, 2]]) for i in (0, 1) for j in (0, 1) for k in (0, 1)]).to(self.dev)
+        self.base_xy = torch.as_tensor(self.u.cfg["robot"]["base_pos"][:2], dtype=torch.float32, device=self.dev)
+        self.reach = 0.70            # measured: top-down TCP tracks targets up to 0.70 m from the base (z <= 0.10) with < 1 mm error
         self.K = 0
         self.params = None
         self.phase = torch.zeros(self.n, dtype=torch.int32, device=self.dev)
@@ -154,11 +200,16 @@ class PlanRunner:
         self.wall_in_phase = torch.zeros(self.n, 3, dtype=torch.bool, device=self.dev)
         self.yaw_in_phase = torch.zeros(self.n, 3, device=self.dev)
         self.contact_in_phase = torch.zeros(self.n, 3, dtype=torch.bool, device=self.dev)
+        self.timeout_in_phase = torch.zeros(self.n, 3, dtype=torch.int32, device=self.dev)   # approach waypoints not reached
+        self.infeasible_in_phase = torch.zeros(self.n, 3, dtype=torch.bool, device=self.dev) # rejected by the geometric screen
         self.t = 0
 
     def set_plans(self, params: torch.Tensor):
-        """params: (n, K, 6) = face, s, h, delta, dist, speed per phase."""
-        self.params = params.to(self.dev)
+        """params: (n, K, 6 or 7) = face, s, h, delta, dist, speed[, psi] per phase (psi: tool yaw vs push direction)."""
+        params = params.to(self.dev).float()
+        if params.shape[-1] == 6:
+            params = torch.cat([params, torch.zeros(*params.shape[:-1], 1, device=self.dev)], -1)
+        self.params = params
         self.K = params.shape[1]
         self.phase[:] = 0
         self.finished[:] = False
@@ -167,6 +218,8 @@ class PlanRunner:
         self.wall_in_phase[:] = False
         self.yaw_in_phase[:] = 0.0
         self.contact_in_phase[:] = False
+        self.timeout_in_phase[:] = 0
+        self.infeasible_in_phase[:] = False
         self.t = 0
 
     def _phase_waypoints(self, mask: torch.Tensor, k: torch.Tensor):
@@ -176,7 +229,8 @@ class PlanRunner:
         ar = torch.arange(self.n, device=self.dev)
         P = self.params[ar, k.clamp(max=self.K - 1)]
         face = P[:, 0].long().clamp(0, 3)
-        s, h, delta, dist, speed = P[:, 1], P[:, 2], P[:, 3], P[:, 4], P[:, 5]
+        s, h, delta, dist, speed, psi = P[:, 1], P[:, 2], P[:, 3], P[:, 4], P[:, 5], P[:, 6]
+        self._dist = dist
         L, W, H = self.dims
         pc, qc = self.u.cube.pose.p, self.u.cube.pose.q
         R = quat_to_mat_torch(qc)
@@ -191,26 +245,90 @@ class PlanRunner:
         cz, sz = torch.cos(delta), torch.sin(delta)
         u = torch.stack([cz * n_in[:, 0] - sz * n_in[:, 1], sz * n_in[:, 0] + cz * n_in[:, 1], torch.zeros_like(cz)], -1)
         u = u / torch.linalg.norm(u, dim=-1, keepdim=True)
-        yaw_tcp = torch.atan2(u[:, 0], -u[:, 1])
-        q = top_down_quat_torch(yaw_tcp)
-        lead = self.lead if self.eff is None else float(self.eff["lead"])
+        # TCP yaw: with psi = 0 the TCP y axis is the push direction (jaw: leading outer finger face); a tool may be
+        # turned by psi about the vertical, its functional centre stays at the contact point.
+        yaw, _, _ = quat_to_euler_zyx(qc)
+        self.phase_start_yaw[mask, k[mask].clamp(max=2)] = yaw[mask]
+        yaw_u = torch.atan2(u[:, 0], -u[:, 1])                  # TCP yaw with the TCP y axis along the push direction
         tip_z = self.pad_tip_z if self.eff is None else float(self.eff["tip_z"])
-        x_off = 0.0 if self.eff is None else float(self.eff["x_off"])
         z_off = 0.0 if self.eff is None else float(self.eff["z_off"])
         z_tcp = (h * H + z_off).clamp(min=0.008 + tip_z)
-        x_tcp = torch.stack([torch.cos(yaw_tcp), torch.sin(yaw_tcp), torch.zeros_like(yaw_tcp)], -1)
-        c = c - x_tcp * x_off                                     # functional point offset along the TCP x axis
-        pre = c - u * (lead + 0.03); pre[:, 2] = z_tcp
-        hi = pre.clone(); hi[:, 2] = self.z_clear
-        touch = c - u * lead; touch[:, 2] = z_tcp
-        end = touch + u * dist[:, None]; end[:, 2] = z_tcp
-        ret = end - u * 0.02; ret[:, 2] = self.z_clear
+        if self.fp is None:
+            cands = torch.zeros(1, device=self.dev)
+        else:   # tools: the sampled yaw psi is projected onto the nearest geometrically feasible yaw (12 candidates)
+            cands = torch.arange(12, device=self.dev) * (2 * np.pi / 12)
+        best_ok = torch.zeros(self.n, dtype=torch.bool, device=self.dev)
+        best_dpsi = torch.full((self.n,), 1e9, device=self.dev)
+        best = {}
+        for dpsi in cands:
+            psi_c = torch.atan2(torch.sin(psi + dpsi), torch.cos(psi + dpsi)) if self.fp is not None else torch.zeros_like(psi)
+            pose = self._effector_poses(c, u, yaw_u, psi_c, z_tcp, H)
+            ok = self._screen(pose)
+            d = (psi_c - psi).abs() if self.fp is not None else torch.zeros_like(psi)
+            d = torch.minimum(d, 2 * np.pi - d)
+            take = ok & (~best_ok | (d < best_dpsi))
+            if not best:
+                best = {kk: v.clone() for kk, v in pose.items()}
+            for kk, v in pose.items():
+                best[kk][take] = v[take]
+            best_dpsi = torch.where(take, d, best_dpsi)
+            best_ok |= ok
+        pre, hi, touch, end, ret, q = best["pre"], best["hi"], best["touch"], best["end"], best["ret"], best["q"]
+        rej = mask & ~best_ok
+        self.infeasible_in_phase[rej, k[rej].clamp(max=2)] = True
+        mask = mask & best_ok
+        if not mask.any():
+            return
         self.fol.append(mask, hi, q, speed=0.3, tol=0.01, timeout=50, hold=1, tag=1)
         self.fol.append(mask, pre, q, speed=0.15, tol=0.006, timeout=40, hold=2, tag=1)
         self.fol.append(mask, end, q, speed=speed.clamp(0.02, 0.15), tol=0.004, timeout=80, hold=6, tag=2)
         self.fol.append(mask, ret, q, speed=0.3, tol=0.01, timeout=40, hold=2, tag=3)
-        yaw, _, _ = quat_to_euler_zyx(qc)
-        self.phase_start_yaw[mask, k[mask].clamp(max=2)] = yaw[mask]
+
+    def _effector_poses(self, c, u, yaw_u, psi, z_tcp, H):
+        """TCP waypoints for contact point c, push direction u, effector yaw psi (about the vertical, relative to u)."""
+        yaw_tcp = yaw_u + psi
+        q = top_down_quat_torch(yaw_tcp)
+        x_tcp = torch.stack([torch.cos(yaw_tcp), torch.sin(yaw_tcp), torch.zeros_like(yaw_tcp)], -1)
+        y_tcp = torch.stack([torch.sin(yaw_tcp), -torch.cos(yaw_tcp), torch.zeros_like(yaw_tcp)], -1)
+        if self.fp is None:
+            lead = torch.full_like(z_tcp, self.lead if self.eff is None else float(self.eff["lead"]))
+            x_off = 0.0 if self.eff is None else float(self.eff["x_off"])
+            c = c - x_tcp * x_off                                 # functional point offset along the TCP x axis
+        else:
+            # lead along the push direction from the vertices that will be inside the cuboid's height band
+            near, f_xy = self.fp["near"], self.fp["f_xy"]
+            d_tcp = torch.stack([(u * x_tcp).sum(-1), (u * y_tcp).sum(-1)], -1)          # push direction in the TCP frame
+            vz_world = z_tcp[:, None] - near[None, :, 2]                                  # TCP z points down
+            band = (vz_world > 0.003) & (vz_world < H - 0.003)
+            ext = ((near[None, :, :2] - f_xy[None, None]) * d_tcp[:, None]).sum(-1)
+            lead = torch.where(band, ext, torch.full_like(ext, -1.0)).max(1).values.clamp(min=0.0)
+            c = c - x_tcp * f_xy[0] - y_tcp * f_xy[1]
+        dist = self._dist
+        pre = c - u * (lead + 0.03)[:, None]; pre[:, 2] = z_tcp
+        hi = pre.clone(); hi[:, 2] = self.z_clear
+        touch = c - u * lead[:, None]; touch[:, 2] = z_tcp
+        end = touch + u * dist[:, None]; end[:, 2] = z_tcp
+        ret = end - u * 0.02; ret[:, 2] = self.z_clear
+        return dict(pre=pre, hi=hi, touch=touch, end=end, ret=ret, q=q, x_tcp=x_tcp, y_tcp=y_tcp)
+
+    def _screen(self, pose):
+        """Geometric screen (no physics): effector + gripper must not intersect the walls at the pre / touch / end poses
+        and the TCP must stay inside the arm's horizontal reach."""
+        ok = torch.ones(self.n, dtype=torch.bool, device=self.dev)
+        x_tcp, y_tcp = pose["x_tcp"], pose["y_tcp"]
+        for key in ("pre", "touch", "end"):
+            p_t = pose[key]
+            ok &= torch.linalg.norm(p_t[:, :2] - self.base_xy, dim=-1) <= self.reach
+            if self.boxes is not None:
+                pts = [self.grip_pts] + ([self.fp["all"]] if self.fp is not None else [])
+                for v in pts:
+                    w = (p_t[:, None] + x_tcp[:, None] * v[None, :, 0:1] + y_tcp[:, None] * v[None, :, 1:2]
+                         - torch.tensor([0, 0, 1.0], device=self.dev) * v[None, :, 2:3])
+                    for b in self.boxes:
+                        inside = ((w[..., 0] > b[0] - 0.01) & (w[..., 0] < b[1] + 0.01) & (w[..., 1] > b[2] - 0.01) & (w[..., 1] < b[3] + 0.01)
+                                  & (w[..., 2] < b[5] + 0.01))
+                        ok &= ~inside.any(1)
+        return ok
 
     def step(self, info_prev=None):
         """Schedule phases, act, step the env. Returns (obs, rew, term, trunc, info, action)."""
@@ -232,6 +350,7 @@ class PlanRunner:
         # bookkeeping of what happened during the push waypoint (tag 2) of each phase
         k = (self.phase - 1).clamp(0, 2)
         ar = torch.arange(self.n, device=self.dev)
+        self.timeout_in_phase[ar, k] += (self.fol.last_timeout & (self.fol.last_tag == 1)).int()
         pushing = self.fol.current_tag() == 2
         self.wall_in_phase[ar, k] |= pushing & info["wall_contacted"] & (info["f_wall"] > 0.5)
         self.contact_in_phase[ar, k] |= pushing & (info["f_robot"] > 0.5)

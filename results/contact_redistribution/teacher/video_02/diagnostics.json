@@ -1,5 +1,5 @@
 {
- "video": "reorient_2.mp4",
+ "video": "assets/human_videos/reorient_2.mp4",
  "n_frames": 692,
  "fps": 29.956709956709958,
  "hand_detected_frac": 0.9985549132947977,
@@ -103,7 +103,7 @@
     4.773554913294798,
     5.975289017341041
    ],
-   "dyaw_deg": 9.770748138427736,
+   "dyaw_deg": 9.770748138427734,
    "functions": [
     "middle:drive_rotation"
    ]
@@ -173,7 +173,7 @@
     13.719797687861272,
     14.48757225433526
    ],
-   "dyaw_deg": 6.868432998657238,
+   "dyaw_deg": 6.868432998657213,
    "functions": [
     "index:drive_rotation",
     "thumb:drive_rotation"
@@ -184,7 +184,7 @@
     14.921531791907514,
     15.221965317919075
    ],
-   "dyaw_deg": 17.253959655761754,
+   "dyaw_deg": 17.25395965576173,
    "functions": [
     "index:drive_rotation",
     "thumb:drive_rotation"

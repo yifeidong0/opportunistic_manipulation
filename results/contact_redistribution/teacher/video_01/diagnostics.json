@@ -1,5 +1,5 @@
 {
- "video": "reorient_1.mp4",
+ "video": "assets/human_videos/reorient_1.mp4",
  "n_frames": 330,
  "fps": 29.909365558912388,
  "hand_detected_frac": 0.996969696969697,
@@ -7,40 +7,40 @@
  "px_per_m_hand_model": 3618.261835538985,
  "px_per_m_sigma_rel": 0.4,
  "dims_px": [
-  337.41973574060825,
-  212.44925735510546
+  339.19883170061735,
+  213.5697061811591
  ],
  "dims_m": [
-  0.09325464852389417,
-  0.05871583290860942,
+  0.09374634758849326,
+  0.059025497846356176,
   null
  ],
  "dims_sigma_m": [
-  0.03730185940955767,
-  0.02348633316344377,
+  0.03749853903539731,
+  0.02361019913854247,
   null
  ],
  "rect_size_std_px": [
-  32.46069243300211,
-  20.438243147403462
+  32.53373023378862,
+  20.484148694186278
  ],
- "yaw_total_change_deg": 326.60392711398805,
+ "yaw_total_change_deg": 327.37772354363926,
  "yaw_range_deg": [
   -57.80426788330077,
-  278.13678685768207
+  279.0336130324275
  ],
- "max_yaw_jump_deg_per_frame": 8.248680168877002,
- "aspect": 1.5882370537463923,
+ "max_yaw_jump_deg_per_frame": 8.898511870988273,
+ "aspect": 1.5882356367840804,
  "yaw_source": "manual anchor box at frame 0, CSRT position + texture rotation (segmentation accepted 1/330 frames)",
- "tracking_inliers_median": 548.5,
+ "tracking_inliers_median": 564.0,
  "frames_lost": 1,
  "anchor_frame": 328,
  "iou_with_segmentation": {
-  "median": 0.22337109755002826,
+  "median": 0.230147134002595,
   "p10": 0.0
  },
- "n_phases": 13,
- "feature_rotation_total_deg": -326.60392711398805,
+ "n_phases": 11,
+ "feature_rotation_total_deg": -327.37772354363926,
  "frames_with_feature_rotation": 329,
  "rotation_phases": [
   {
@@ -48,21 +48,22 @@
     0.9361616161616161,
     1.9057575757575758
    ],
-   "dyaw_deg": 57.78326522443101,
+   "dyaw_deg": 57.75631644387418,
    "functions": [
     "index:drive_rotation",
     "middle:drive_rotation",
     "pinky:drive_rotation",
     "ring:drive_rotation",
-    "thumb:drive_rotation"
+    "thumb:drive_rotation",
+    "thumb:maintain_pivot"
    ]
   },
   {
    "t": [
     1.9391919191919191,
-    2.9756565656565654
+    3.0425252525252526
    ],
-   "dyaw_deg": 32.304087854855005,
+   "dyaw_deg": 33.33954107145844,
    "functions": [
     "index:drive_rotation",
     "middle:drive_rotation",
@@ -71,16 +72,15 @@
     "palm:drive_rotation",
     "pinky:drive_rotation",
     "pinky:permit_slip_release",
-    "ring:drive_rotation",
-    "ring:permit_slip_release"
+    "ring:drive_rotation"
    ]
   },
   {
    "t": [
-    3.009090909090909,
+    3.075959595959596,
     4.781111111111111
    ],
-   "dyaw_deg": 77.71478090335334,
+   "dyaw_deg": 77.63985145592994,
    "functions": [
     "index:drive_rotation",
     "middle:drive_rotation",
@@ -97,7 +97,7 @@
     4.8145454545454545,
     6.385959595959596
    ],
-   "dyaw_deg": 20.666679571977248,
+   "dyaw_deg": 20.806355260851863,
    "functions": [
     "index:drive_rotation",
     "middle:drive_rotation",
@@ -112,7 +112,7 @@
     6.419393939393939,
     6.887474747474747
    ],
-   "dyaw_deg": 33.73450207126659,
+   "dyaw_deg": 34.13638317705304,
    "functions": [
     "palm:support_weight",
     "palm:drive_rotation",
@@ -124,9 +124,9 @@
   {
    "t": [
     6.920909090909091,
-    7.088080808080808
+    7.154949494949495
    ],
-   "dyaw_deg": 10.449863317490365,
+   "dyaw_deg": 15.834116881169454,
    "functions": [
     "palm:support_weight",
     "palm:drive_rotation",
@@ -137,51 +137,13 @@
   },
   {
    "t": [
-    7.121515151515151,
-    7.288686868686868
+    7.188383838383838,
+    9.26131313131313
    ],
-   "dyaw_deg": 15.280438145116337,
+   "dyaw_deg": 82.2602040516326,
    "functions": [
-    "palm:support_weight",
-    "palm:drive_rotation",
-    "palm:maintain_pivot",
-    "pinky:drive_rotation"
-   ]
-  },
-  {
-   "t": [
-    7.322121212121212,
-    8.091111111111111
-   ],
-   "dyaw_deg": 31.2515590785557,
-   "functions": [
-    "palm:support_weight",
-    "palm:drive_rotation"
-   ]
-  },
-  {
-   "t": [
-    8.124545454545455,
-    8.592626262626263
-   ],
-   "dyaw_deg": 12.678196681748936,
-   "functions": [
-    "palm:support_weight",
-    "palm:drive_rotation",
-    "pinky:drive_rotation",
-    "ring:drive_rotation",
-    "ring:maintain_pivot"
-   ]
-  },
-  {
-   "t": [
-    8.626060606060605,
-    9.695959595959595
-   ],
-   "dyaw_deg": 22.93794689199925,
-   "functions": [
+    "index:drive_rotation",
     "middle:drive_rotation",
-    "middle:maintain_pivot",
     "palm:support_weight",
     "palm:drive_rotation",
     "palm:permit_slip_release",

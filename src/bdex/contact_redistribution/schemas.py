@@ -171,6 +171,7 @@ class PushPhaseParams(_Json):
     delta: float                    # push direction angle relative to the inward face normal (rad)
     dist: float                     # push distance (m)
     speed: float = 0.06             # m/s
+    psi: float = 0.0                # effector yaw about the vertical relative to the push direction (rad); tools only
 
     @classmethod
     def from_dict(cls, d):

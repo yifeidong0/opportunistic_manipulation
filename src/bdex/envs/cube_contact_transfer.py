@@ -458,6 +458,11 @@ class CubeContactTransferEnv(BaseEnv):
 
 
 def make_env(num_envs=1, backend="physx_cpu", render=False, control_mode="pd_ee_delta_pose", reward_mode="sparse", **kw):
+    """render=False: no render system at all (works on machines without a usable Vulkan GPU). render=True: the render
+    backend follows the physics backend unless BDEX_RENDER_BACKEND is set (e.g. sapien_cpu + VK_ICD_FILENAMES=lavapipe)."""
     import gymnasium as gym
+    import os
+    rb = "none" if not render else os.environ.get("BDEX_RENDER_BACKEND", "sapien_cuda" if backend == "physx_cuda" else "sapien_cpu")
+    kw.setdefault("render_backend", rb)
     return gym.make("CubeContactTransfer-v0", num_envs=num_envs, obs_mode="state", control_mode=control_mode, reward_mode=reward_mode,
                     sim_backend=backend, render_mode="rgb_array" if render else None, **kw)

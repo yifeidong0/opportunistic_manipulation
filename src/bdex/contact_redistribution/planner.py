@@ -22,7 +22,6 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from bdex.contact_redistribution.executor import PlanRunner
 from bdex.contact_redistribution.schemas import ContactGraph, ContactSource
 
 FACE_DIRS = np.array([[1, 0], [0, 1], [-1, 0], [0, -1]], float)   # outward normals in the object frame (planar)
@@ -112,32 +111,41 @@ class PlannerConfig:
     w_func: float = 1.0
     w_traj: float = 1.0
     w_contact: float = 3.0
-    init_std: dict = field(default_factory=lambda: dict(s=0.5, h=0.2, delta=0.6, dist=0.05))
+    init_std: dict = field(default_factory=lambda: dict(s=0.5, h=0.2, delta=0.6, dist=0.05, psi=1.8))
 
 
-BOUNDS = dict(s=(-0.9, 0.9), h=(0.15, 0.9), delta=(-1.0, 1.0), dist=(0.0, 0.16))
+BOUNDS = dict(s=(-0.9, 0.9), h=(0.15, 0.9), delta=(-1.0, 1.0), dist=(0.0, 0.16), psi=(-np.pi, np.pi))
+PARAMS = ("s", "h", "delta", "dist", "psi")        # continuous per-phase parameters; P columns: face, s, h, delta, dist, speed, psi
+PCOL = dict(s=1, h=2, delta=3, dist=4, psi=6)
+SD_MIN = [0.03, 0.03, 0.05, 0.01, 0.1]
 
 
 class CEMPlanner:
-    def __init__(self, env, cfg, finger_geom, pc: PlannerConfig, graph: ContactGraph, phases=None, teacher=None, effector_offset=None,
+    def __init__(self, sim, cfg, finger_geom, pc: PlannerConfig, graph: ContactGraph, phases=None, teacher=None, effector_offset=None,
                  wall_normal=(0.0, -1.0)):
-        self.env, self.u, self.cfg, self.pc, self.graph = env, env.unwrapped, cfg, pc, graph
-        self.runner = PlanRunner(env, self.u.dims, finger_geom, effector_offset)
-        self.n = self.u.num_envs
+        """sim: a forward model (sim_pool.BatchedSim / PoolSim) or a batched env (wrapped into BatchedSim)."""
+        from bdex.contact_redistribution.sim_pool import BatchedSim, PoolSim
+        if not isinstance(sim, (BatchedSim, PoolSim)):
+            sim = BatchedSim(sim, finger_geom, effector_offset, steps=pc.steps)
+        self.sim, self.cfg, self.pc, self.graph = sim, cfg, pc, graph
+        self.n = sim.n
         self.rng = np.random.default_rng(pc.seed)
         self.phases, self.teacher = phases, teacher
         self.wall_normal = np.asarray(wall_normal)     # inward normal of the wall (points from wall into free space)
-        self.goal_yaw = float(self.u.goal_yaw)
+        self.goal_yaw = float(sim.goal_yaw)
+        self.tool_mode = bool(getattr(sim, "tool_mode", False))
         self.log = []
 
     # -- proposal prior ------------------------------------------------------------------------------------------
     def init_distribution(self):
         K = self.pc.K
         face_p = np.full((K, 4), 0.25)
-        mu = np.zeros((K, 4)); sd = np.zeros((K, 4))
+        mu = np.zeros((K, 5)); sd = np.zeros((K, 5))
         for k in range(K):
-            mu[k] = [0.0, 0.5, 0.0, 0.08]
-            sd[k] = [self.pc.init_std["s"], self.pc.init_std["h"], self.pc.init_std["delta"], self.pc.init_std["dist"]]
+            mu[k] = [0.0, 0.5, 0.0, 0.08, 0.0]
+            sd[k] = [self.pc.init_std[key] for key in PARAMS]
+            if not self.tool_mode:
+                sd[k, 4] = 0.0                       # psi is a tool parameter; the jaw pushes with its leading finger face
         m = self.pc.method
         if m == "direct_contact" and self.teacher is not None:
             face, s, h = self.teacher["drive_contact"]
@@ -148,7 +156,7 @@ class CEMPlanner:
         if m == "functional" and "wall" in self.graph.sources and "wall" in self.graph.assignment.values():
             # prior: the first push should bring the object against the passive resisting source. Which face to push and
             # in which direction is derived from the wall normal and the object's start yaw (geometry, not a script).
-            yaw0 = float(self.u.yaw0[0])
+            yaw0 = float(self.sim.yaw0_nominal)
             Rw = np.array([[np.cos(yaw0), -np.sin(yaw0)], [np.sin(yaw0), np.cos(yaw0)]])
             toward_wall = -self.wall_normal
             scores = (Rw @ FACE_DIRS.T).T @ toward_wall      # faces whose outward normal points away from the wall
@@ -158,38 +166,19 @@ class CEMPlanner:
 
     def sample(self, face_p, mu, sd, n):
         K = self.pc.K
-        P = np.zeros((n, K, 6), np.float32)
+        P = np.zeros((n, K, 7), np.float32)
         for k in range(K):
             P[:, k, 0] = self.rng.choice(4, size=n, p=face_p[k])
-            for j, key in enumerate(("s", "h", "delta", "dist")):
+            for j, key in enumerate(PARAMS):
                 lo, hi = BOUNDS[key]
-                P[:, k, 1 + j] = np.clip(self.rng.normal(mu[k, j], sd[k, j], n), lo, hi)
+                P[:, k, PCOL[key]] = np.clip(self.rng.normal(mu[k, j], sd[k, j], n), lo, hi) if sd[k, j] > 0 else mu[k, j]
             P[:, k, 5] = 0.06
         return P
 
     # -- rollout + cost ------------------------------------------------------------------------------------------
-    @torch.no_grad()
     def rollout(self, P: np.ndarray, seeds=None, record=None):
-        env, u = self.env, self.u
         seeds = seeds if seeds is not None else [int(self.pc.seed * 1000 + i) for i in range(self.n)]
-        env.reset(seed=list(seeds))
-        self.runner.set_plans(torch.as_tensor(P))
-        yaw_hist, info = [], None
-        frames = []
-        for t in range(self.pc.steps):
-            obs, r, term, trunc, info, a = self.runner.step()
-            yaw_hist.append(info["yaw_err"].clone())
-            if record is not None and t % record.get("every", 2) == 0:
-                frames.append(record["fn"](t, info))
-        yaw_hist = torch.stack(yaw_hist, 1)
-        m = dict(success=info["success"].float(), fail=info["fail"].float(), yaw_err_deg=info["yaw_err_deg"], d_xy=info["d_xy"],
-                 tilt_deg=info["tilt_deg"], wall=self.runner.wall_in_phase.float(), contact=self.runner.contact_in_phase.float(),
-                 dyaw=self.runner.yaw_in_phase, yaw_hist=yaw_hist, n_transitions=info["n_transitions"].float(),
-                 max_f_robot=info["max_f_robot"], max_f_wall=info["max_f_wall"], physics_violation=info["physics_violation"].float(),
-                 unsafe_impulse=info["unsafe_impulse"].float(), fell=info["fell"].float(), still=info["still"].float(),
-                 yaw_progress=info["yaw_progress"], in_region=info["in_region"].float())
-        m = {k: v.detach().cpu().numpy() for k, v in m.items()}
-        return m, frames
+        return self.sim.rollout(P, seeds, record)
 
     def cost(self, m: dict) -> np.ndarray:
         c = m["yaw_err_deg"] / 90.0 + 3.0 * m["d_xy"] + 2.0 * m["tilt_deg"] / 45.0 + 5.0 * m["fail"] + 0.5 * (1 - m["success"])
@@ -234,9 +223,10 @@ class CEMPlanner:
                 for k in range(self.pc.K):
                     counts = np.bincount(P[el, k, 0].astype(int), minlength=4) + 0.5
                     face_p[k] = 0.5 * face_p[k] + 0.5 * counts / counts.sum()
+            cols = [PCOL[key] for key in PARAMS]
             for k in range(self.pc.K):
-                mu[k] = 0.3 * mu[k] + 0.7 * P[el, k, 1:5].mean(0)
-                sd[k] = np.maximum(0.3 * sd[k] + 0.7 * P[el, k, 1:5].std(0), [0.03, 0.03, 0.05, 0.01])
+                mu[k] = 0.3 * mu[k] + 0.7 * P[el][:, k, cols].mean(0)
+                sd[k] = np.where(sd[k] > 0, np.maximum(0.3 * sd[k] + 0.7 * P[el][:, k, cols].std(0), SD_MIN), 0.0)
             self.log.append(dict(iter=it, best_cost=float(c[order[0]]), mean_cost=float(c.mean()), success_rate=float(m["success"].mean()),
                                  yaw_err_best=float(m["yaw_err_deg"][order[0]]), elite_faces=P[el, :, 0].astype(int).tolist(), t=time.time() - t0))
             print(f"[{self.pc.method}/{self.graph.graph_id}] it {it} best {c[order[0]]:.3f} mean {c.mean():.3f} succ {m['success'].mean():.2f} yaw_best {m['yaw_err_deg'][order[0]]:.1f}", flush=True)

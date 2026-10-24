@@ -24,4 +24,4 @@ PYTHONPATH=src:tests python -m pytest tests/test_cr_core.py -q
 ```
 
 Outputs: `results/contact_redistribution/{gate1,teacher,tools,plans,demos,rl,page}`, `summary.json`.
-Human videos: see `VIDEO_ANNOTATION.md` (drop clips + annotation JSON into `data/contact_redistribution/`).
+Method (paper-style, with the math): `METHOD.md`. Human videos: see `VIDEO_ANNOTATION.md` (drop clips + annotation JSON into `data/contact_redistribution/`).
