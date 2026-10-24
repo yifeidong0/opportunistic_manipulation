@@ -166,7 +166,32 @@ class CEMPlanner:
                 face_p[k] = np.eye(4)[face]
                 mu[k, 0], mu[k, 1] = s, h
                 sd[k, 0], sd[k, 1] = 0.05, 0.05
-        if m == "functional" and "wall" in self.graph.sources and "wall" in self.graph.assignment.values():
+        if m == "functional_wrench" and self.teacher is not None and self.teacher.get("drive_wrench"):
+            # the teacher's measured drive wrench seeds the first push: its contact family (face, s, h) and force direction (delta, elev);
+            # everything stays searchable (categorical mass 0.6 on the face, Gaussian spread on the continuous parameters)
+            w = self.teacher["drive_wrench"]
+            face, s_, h_, delta = self.map_wrench_to_student(w)
+            face_p[0] = (1 - 0.6) / self.n_faces
+            if face < self.n_faces:
+                face_p[0, face] += 0.6
+            face_p[0] /= face_p[0].sum()
+            mu[0] = [s_, h_, delta, 0.06, 0.0, w["elev"]]
+            sd[0] = [0.25, 0.08, 0.8, 0.04, sd[0][4], 0.25 if self.n_faces == 6 else 0.0]   # the horizontal direction is the least certain (fingers can pull)
+        if m == "wrench_informed" and self.n_faces == 6:
+            # physics-derived prior, no teacher: the wrench screen's cheapest feasible push family for this box and goal
+            from bdex.contact_redistribution.wrench import wrench_prior
+            axis = Rw3 = None
+            yaw0 = float(self.sim.yaw0_nominal)
+            Rw3 = np.array([[np.cos(yaw0), -np.sin(yaw0), 0], [np.sin(yaw0), np.cos(yaw0), 0], [0, 0, 1.0]])
+            axis = Rw3 @ np.asarray(self.sim.goal_axis_signed, float)
+            tip = np.cross(axis, [0, 0, 1.0]); tip /= max(np.linalg.norm(tip), 1e-9)
+            wp = wrench_prior(np.asarray(self.sim.dims, float), float(getattr(self.sim, "mass", 0.3)), tip, ledge="wall" in self.graph.sources, yaw0=yaw0)
+            self.wrench_prior_used = wp
+            if wp is not None:
+                face_p[0] = (1 - 0.6) / self.n_faces; face_p[0, wp["face"]] += 0.6; face_p[0] /= face_p[0].sum()
+                mu[0] = [wp["s"], wp["h"], wp["delta"], 0.06, 0.0, wp["elev"]]
+                sd[0] = [0.25, 0.08, 0.5, 0.04, sd[0][4], 0.25]
+        if m in ("functional", "functional_wrench") and "wall" in self.graph.sources and "wall" in self.graph.assignment.values() and not (m == "functional_wrench" and self.teacher and self.teacher.get("drive_wrench")):
             # prior: the first push should bring the object against the passive resisting source. Which face to push and
             # in which direction is derived from the wall normal and the object's start yaw (geometry, not a script).
             yaw0 = float(self.sim.yaw0_nominal)
@@ -177,6 +202,36 @@ class CEMPlanner:
             pref = np.concatenate([pref, [0.25, 0.02][:self.n_faces - 4]]); pref /= pref.sum()
             face_p[0] = 0.7 * pref + 0.3 / self.n_faces
         return face_p, mu, sd
+
+    def map_wrench_to_student(self, w):
+        """Teacher drive wrench (goal-relative: a along the tipping direction, b lateral, delta_rel) -> student first push (face, s, h, delta)
+        for the student's own goal: tipping direction = signed goal axis x vertical (flip) or the wall direction (yaw: the contact sits on the
+        face opposite to the tipping/push direction)."""
+        yaw0 = float(self.sim.yaw0_nominal)
+        Rw = np.array([[np.cos(yaw0), -np.sin(yaw0), 0], [np.sin(yaw0), np.cos(yaw0), 0], [0, 0, 1.0]])
+        dims = np.asarray(self.sim.dims, float)
+        if getattr(self.sim, "goal_type", "yaw") == "flip":
+            axis = Rw @ np.asarray(self.sim.goal_axis_signed, float)
+            tip = np.cross(axis, [0, 0, 1.0]); tip /= max(np.linalg.norm(tip), 1e-9)
+        else:
+            tip = np.array([-self.wall_normal[0], -self.wall_normal[1], 0.0])       # toward the wall
+        lat = np.cross([0, 0, 1.0], tip)
+        half = lambda d: float(np.sum(dims / 2 * np.abs(Rw.T @ d)))
+        p = w["a"] * half(tip) * tip + w["b"] * half(lat) * lat                   # contact point relative to the centre, world axes
+        delta_w = float(np.arctan2(tip[1], tip[0]) + w["delta_rel"])
+        if w["top"] and self.n_faces == 6:
+            s_ = float(np.clip(p[0] / max(half(np.array([1.0, 0, 0])), 1e-6), -0.9, 0.9))
+            h_ = float(np.clip((p[1] / max(half(np.array([0, 1.0, 0])), 1e-6) + 1) / 2, 0.15, 0.95))
+            return 4, s_, h_, delta_w
+        # side push: the pushed face is the one whose outward normal points against the push direction
+        u = np.array([np.cos(delta_w), np.sin(delta_w)])
+        face = int(np.argmax(-(FACE_DIRS @ (Rw[:2, :2].T @ u))))
+        t_dir = Rw @ np.array([*np.array([[0, 1], [-1, 0], [0, -1], [1, 0]])[face], 0.0])
+        half_t = half(t_dir)
+        s_ = float(np.clip((p @ t_dir) / max(half_t, 1e-6), -0.9, 0.9))
+        n_face = Rw @ np.array([*FACE_DIRS[face], 0.0])
+        delta_face = float(np.arctan2(-n_face[1], -n_face[0]))
+        return face, s_, w["h_side"], float(np.arctan2(np.sin(delta_w - delta_face), np.cos(delta_w - delta_face)))
 
     def sample(self, face_p, mu, sd, n):
         K = self.pc.K
@@ -199,7 +254,7 @@ class CEMPlanner:
     def cost(self, m: dict) -> np.ndarray:
         c = m["yaw_err_deg"] / 90.0 + 3.0 * m["d_xy"] + 2.0 * m["tilt_deg"] / 45.0 + 5.0 * m["fail"] + 0.5 * (1 - m["success"])
         meth = self.pc.method
-        if meth in ("functional", "task_informed"):
+        if meth in ("functional", "task_informed", "functional_wrench", "wrench_informed"):
             # unrealized functions: resist_translation assigned to the wall must be observed as wall contact during the
             # phase that produced the largest rotation; drive_rotation requires robot contact in that phase
             k_rot = np.abs(m["dyaw"]).argmax(1)
@@ -273,4 +328,43 @@ def teacher_summary(rec, phases) -> dict:
                 s = (p_obj[1] / (W / 2)) if face in (0, 2, 4, 5) else (-p_obj[0] / (L / 2) if face == 1 else p_obj[0] / (L / 2))
                 h = p_obj[2] / H + 0.5 if face < 4 else 0.5
                 drive = ((face, float(np.clip(s, -0.9, 0.9)), float(np.clip(h, 0.15, 0.9))), f["confidence"])
-    return dict(yaw_profile_s=(ts / ts[-1]).tolist(), yaw_profile=prog.tolist(), drive_contact=drive[0] if drive else (3, 0.0, 0.5))
+    # drive wrench (functional_wrench prior): mean WORLD force direction of the strongest driving contact in its rotating phase, its
+    # contact point projected onto the student's push families: a downward force (elevation < -30 deg) maps to a press on the top
+    # face at the contact's horizontal position; otherwise a side push on the contact's face at its height.
+    wrench = None
+    for p in phases:
+        if p.objective["type"] not in ("yaw", "rotation"):
+            continue
+        for f in p.functions:
+            if f["function"] != "drive_rotation":
+                continue
+            cs = [c for c in rec.contacts if c["contact_id"] == f["contact_id"] and c["active"] and p.t_start <= c["t"] <= p.t_end]
+            if len(cs) < 3:
+                continue
+            k = [int(round(c["t"] / rec.dt)) for c in cs]
+            fw = np.array([rot[min(i, len(ts) - 1)].apply(c["f_obj"]) for i, c in zip(k, cs)]).mean(0)
+            mag = float(np.linalg.norm(fw))
+            if mag < 1e-6:
+                continue
+            p_obj = np.mean([c["p_obj"] for c in cs], 0)
+            k0 = min(int(round(p.t_start / rec.dt)), len(ts) - 1)
+            R0 = rot[k0].as_matrix(); center0 = pose[k0, :3]
+            p_w = R0 @ p_obj                                    # contact point relative to the object centre, world axes, at the phase start
+            elevation = float(np.arctan2(fw[2], np.linalg.norm(fw[:2])))
+            # goal-relative description: tipping direction = rotation axis x vertical (horizontal unit vector); the contact is located by
+            # its offset along the tipping direction (a: +1 = far edge) and laterally (b), the horizontal force by its angle to the tipping direction
+            axis = np.asarray(p.objective.get("axis_world", [0, 0, 1.0]), float)
+            tip = np.cross(axis, [0, 0, 1.0]); tip_n = np.linalg.norm(tip)
+            tip = tip / tip_n if tip_n > 1e-6 else np.array([1.0, 0, 0]); lat = np.cross([0, 0, 1.0], tip)
+            half = lambda d: float(np.sum(np.asarray(rec.object_dims) / 2 * np.abs(R0.T @ d)))
+            a = float(np.clip((p_w @ tip) / max(half(tip), 1e-6), -1, 1)); b_ = float(np.clip((p_w @ lat) / max(half(lat), 1e-6), -1, 1))
+            delta_rel = float(np.arctan2(fw @ lat, fw @ tip))
+            top = elevation < -np.pi / 6
+            elev = float(np.clip(np.pi / 2 + elevation, 0.0, 1.0)) if top else float(np.clip(elevation, -0.3, 1.0))
+            h_side = float(np.clip((p_w[2] / max(half(np.array([0, 0, 1.0])), 1e-6) + 1) / 2, 0.15, 0.9))
+            score = mag * f["confidence"] * float(p.objective.get("angle_rad", abs(p.objective.get("delta_rad", 0.0))))
+            if wrench is None or score > wrench["score"]:
+                wrench = dict(score=score, contact=f["contact_id"], force_world=fw.round(3).tolist(), magnitude_N=mag, elevation_deg=float(np.degrees(elevation)),
+                              top=bool(top), a=a, b=b_, delta_rel=delta_rel, elev=elev, h_side=h_side, phase=p.phase_id,
+                              note="a: offset along the tipping direction (+1 = far edge), b: lateral offset, delta_rel: horizontal force angle to the tipping direction")
+    return dict(yaw_profile_s=(ts / ts[-1]).tolist(), yaw_profile=prog.tolist(), drive_contact=drive[0] if drive else (3, 0.0, 0.5), drive_wrench=wrench)

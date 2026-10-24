@@ -80,7 +80,7 @@ def main():
     ap.add_argument("--effector", default="jaw")
     ap.add_argument("--wall", default="wall")
     ap.add_argument("--methods", nargs="+", default=["functional", "goal_only", "trajectory_only", "direct_contact"],
-                    help="functional | task_informed (same cost, functions from the goal, no teacher) | goal_only | trajectory_only | direct_contact")
+                    help="functional | functional_wrench (functional cost, first push seeded by the teacher's measured drive wrench) | task_informed (same cost, functions from the goal, no teacher) | goal_only | trajectory_only | direct_contact")
     ap.add_argument("--proposer", default="agent", choices=["agent", "enumerator"])
     ap.add_argument("--pop", type=int, default=64)
     ap.add_argument("--iters", type=int, default=6)
@@ -137,10 +137,12 @@ def main():
                    graphs=[g.to_dict() for g in graphs], budget=dict(pop=a.pop, iters=a.iters, K=a.K, rollouts=a.pop * a.iters, steps=a.steps, dist_max=a.dist_max),
                    git=git_rev(), teacher_source=rec.source, teacher_crop=crop, methods={})
     results["required_functions_task"] = req_task
+    results["drive_wrench"] = tsum.get("drive_wrench")
+    print("teacher drive wrench:", tsum.get("drive_wrench"), flush=True)
     results["graphs_task"] = [g.to_dict() for g in graphs_task]
     for method in a.methods:
         per_graph = []
-        for g in (graphs_task if method == "task_informed" else graphs):
+        for g in (graphs_task if method in ("task_informed", "wrench_informed") else graphs):
             if method in ("goal_only", "trajectory_only", "direct_contact") and g is not graphs[0]:
                 # baselines do not use functional assignments: one unconstrained run (the graph is irrelevant to their cost)
                 continue

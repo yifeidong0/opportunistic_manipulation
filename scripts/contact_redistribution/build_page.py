@@ -16,9 +16,10 @@ OUT = R / "page"
 MEDIA = []
 S = json.loads((R / "summary.json").read_text())
 CFG = __import__("yaml").safe_load(open("configs/contact_redistribution/cube_v0.yaml"))
-METHODS = ["functional", "task_informed", "goal_only", "trajectory_only", "direct_contact"]
-MLABEL = dict(functional="Functional redistribution", task_informed="Task-informed (no teacher)", goal_only="Goal-only", trajectory_only="Trajectory-only", direct_contact="Direct contact retargeting")
-SER = dict(functional="--s1", task_informed="--s6", goal_only="--s2", trajectory_only="--s3", direct_contact="--s4")
+METHODS = ["functional", "functional_wrench", "task_informed", "wrench_informed", "goal_only", "trajectory_only", "direct_contact"]
+MLABEL = dict(functional="Functional redistribution", functional_wrench="Functional + teacher wrench", task_informed="Task-informed (no teacher)",
+              wrench_informed="Wrench screen prior (no teacher)", goal_only="Goal-only", trajectory_only="Trajectory-only", direct_contact="Direct contact retargeting")
+SER = dict(functional="--s1", functional_wrench="--s5", task_informed="--s6", wrench_informed="--s7", goal_only="--s2", trajectory_only="--s3", direct_contact="--s4")
 GOALS = dict(yaw="turn +90° (yaw)")
 TAGS = dict(_K1="one push (K=1)", _enum="enumerator proposer", _goal2x="goal-only 2× budget", _180="180° goal, K=3", _real1="real teacher video_01", _real2="real teacher video_02", _K3d08="K=3, push ≤ 8 cm", _K3="K=3", _d08="push ≤ 8 cm")
 VAR = dict(A="A · PPO from scratch", B="B · BC → PPO", C="C · BC → PPO + uniform reset bank", D="D · BC → PPO + success-guided bank", F="F · dense shaping")
@@ -722,7 +723,7 @@ def main():
 <style>
 /* layout: single reading column (72ch) with full-width rows for charts and clips; charts are inline SVG to scale */
 :root {{ --bg:#f7f6f2; --fg:#1d1c19; --fg2:#5a5852; --line:#dcd9d0; --card:#ffffff; --accent:#9a4a1f; --table:#e8e4d8; --wall:#8b8f96; --cube:#d9a04a;
-  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#6250d6; --good:#008300; --bad:#e34948; --ff-d:"Source Serif 4", Georgia, serif; --ff-b:"IBM Plex Sans", system-ui, sans-serif; --ff-m:"IBM Plex Mono", ui-monospace, monospace; }}
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#6250d6; --s7:#7a5230; --good:#008300; --bad:#e34948; --ff-d:"Source Serif 4", Georgia, serif; --ff-b:"IBM Plex Sans", system-ui, sans-serif; --ff-m:"IBM Plex Mono", ui-monospace, monospace; }}
 @media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ --bg:#17171a; --fg:#ecebe6; --fg2:#b4b2aa; --line:#33343a; --card:#202125; --accent:#e09a6a; --table:#2b2c2a; --wall:#6d7178; --cube:#c08c3c;
   --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#9085e9; color-scheme: dark; }} }}
 :root[data-theme="dark"] {{ --bg:#17171a; --fg:#ecebe6; --fg2:#b4b2aa; --line:#33343a; --card:#202125; --accent:#e09a6a; --table:#2b2c2a; --wall:#6d7178; --cube:#c08c3c;
@@ -803,15 +804,23 @@ details {{ margin:.6rem 0; }} summary {{ cursor:pointer; color:var(--accent); fo
 {sec_complexity()}
 {sec_selfeval()}
 
-<h2>6 · Tool mode</h2>
+<h2>6 · Orientation goals from DexCanvas: tumble a cube, stand a bar on its side</h2>
+<p class="note">New task family (v3): rotate the object by 90° about a horizontal body axis. The DexCanvas tumbles are the demonstration; the student's
+parametrisation was generalised to six world-aware faces (top-face pressing with a 3-D push direction, elevation parameter), success excludes
+contact forces above 80 N. Two priors are compared with the same functional cost: the <b>teacher's measured drive wrench</b> (contact family + force
+direction, mapped relative to the goal's tipping direction) and a <b>wrench screen</b> computed from the box and the goal alone (below). Results for
+these runs are in section 4 (pipeline v3); their contact timelines and clips are there too.</p>
+{img(Path("results/dexcanvas/wrench_screen.png"), "wrench_screen.png", "Wrench screen: smallest push force that starts the tip about the far bottom edge, per contact family and position, with and without the ledge; the pivot reaction must stay inside its friction cone. On a plain table only a press at the far top edge is feasible (5 N; the DexCanvas fingers used 3–5.5 N); the ledge makes a lifted side push feasible at 1.5 N.")}
+
+<h2>7 · Tool mode</h2>
 <p class="note">The robot can also hold a YCB tool (spatula, spoon, knife) and push with it. v1 tool runs rotated nothing for geometric reasons (tool handle always perpendicular to the push, so the TCP was out of reach; the second phase lowered the tool onto the wall; the blade edge was above the cuboid). v2 fixes these with the tool yaw ψ, a height-aware lead, a wall-clearing transit and the geometric screen. Tool results are in section 4.</p>
 <div class="clips">{tool_diag()}</div>
 <details><summary>Tool proposals and grasp preflight</summary>{sec_tools()}</details>
 
-<h2>7 · Ablations</h2>
+<h2>8 · Ablations</h2>
 {sec_ablations()}
 
-<h2>8 · Learning (paused)</h2>
+<h2>9 · Learning (paused)</h2>
 <p class="note">Planner demonstrations → behaviour cloning → PPO. Paused: BC cannot replay the planner yet.</p>
 <details><summary>Learning curves and clips</summary>{sec_rl()}</details>
 </main>"""

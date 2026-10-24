@@ -44,6 +44,8 @@ class BatchedSim:
         self.yaw0_nominal = float(np.deg2rad(self.u.cfg["task"]["start_yaw_deg"]))
         self.tool_mode = self.u.tool is not None
         self.goal_type = getattr(self.u, "goal_type", "yaw")
+        self.goal_axis_signed = (np.asarray(getattr(self.u, "goal_axis", [0, 0, 1.0]), float) * np.sign(self.goal_yaw)).tolist()
+        self.mass = float(self.u.cub["mass"])
         self.steps = steps
 
     @torch.no_grad()
@@ -109,8 +111,12 @@ class PoolSim:
         self.tool_mode = str(cfg_kw.get("effector", "jaw")).startswith("tool:")
         g = cfg_kw.get("goal")
         self.goal_type = "flip" if (g and str(g).startswith("flip")) else "yaw"
+        self.goal_axis_signed = [0.0, 0.0, 1.0]
+        self.mass = float(cub["mass"])
         if self.goal_type == "flip":
             self.goal_yaw = float(np.deg2rad(float(str(g).split(":")[2])))
+            ax = {"x": [1.0, 0, 0], "y": [0, 1.0, 0]}[str(g).split(":")[1]]
+            self.goal_axis_signed = (np.asarray(ax) * np.sign(self.goal_yaw)).tolist()
         ctx = mp.get_context("spawn")
         self.pool = ctx.Pool(self.workers, initializer=_init_worker, initargs=(self.cfg_kw, steps))
 
