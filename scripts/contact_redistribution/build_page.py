@@ -19,7 +19,7 @@ CFG = __import__("yaml").safe_load(open("configs/contact_redistribution/cube_v0.
 METHODS = ["functional", "goal_only", "trajectory_only", "direct_contact"]
 MLABEL = dict(functional="Functional redistribution", goal_only="Goal-only", trajectory_only="Trajectory-only", direct_contact="Direct contact retargeting")
 SER = dict(functional="--s1", goal_only="--s2", trajectory_only="--s3", direct_contact="--s4")
-TAGS = dict(_K1="one phase (K=1)", _enum="enumerator proposer", _goal2x="goal-only 2× budget", _180="180° goal, K=3", _real1="real teacher video_01", _real2="real teacher video_02")
+TAGS = dict(_K1="one phase (K=1)", _enum="enumerator proposer", _goal2x="goal-only 2× budget", _180="180° goal, K=3", _real1="real teacher video_01", _real2="real teacher video_02", _K3d08="K=3, push ≤ 8 cm", _K3="K=3", _d08="push ≤ 8 cm")
 VAR = dict(A="A · PPO from scratch", B="B · BC → PPO", C="C · BC → PPO + uniform reset bank", D="D · BC → PPO + success-guided bank", F="F · dense shaping")
 
 
@@ -225,7 +225,7 @@ def sec_ablations():
     rows = []
     for k, d in P.items():
         t_, tl_ = run_tag(k)
-        tag = "no wall" if d["wall"] == "none" else ("corner" if d["wall"] == "corner" else (tl_ if t_ in ("_K1", "_enum", "_goal2x") else None))
+        tag = "no wall" if d["wall"] == "none" else ("corner" if d["wall"] == "corner" else (tl_ if t_ in ("_K1", "_enum", "_goal2x", "_K3", "_d08", "_K3d08") else None))
         if tag is None:
             continue
         tag = f'{tag} · {d["pipeline_id"]}' 
@@ -333,7 +333,7 @@ def takeaways():
     t = []
     for k, d in P.items():
         tg, tl_ = run_tag(k)
-        if d["wall"] != "wall" or tg in ("_K1", "_enum", "_goal2x"):
+        if d["wall"] != "wall" or tg in ("_K1", "_enum", "_goal2x", "_K3", "_d08", "_K3d08"):
             continue
         ms = {m: r["heldout_success"] for m, r in d["methods"].items()}
         best = max(ms, key=ms.get)
@@ -615,7 +615,7 @@ def sec_complexity():
         if d["wall"] != "wall":
             continue
         tag, tlab = run_tag(k)
-        if tag in ("_K1", "_enum", "_real1", "_real2", "_goal2x"):
+        if tag in ("_K1", "_enum", "_real1", "_real2", "_goal2x", "_K3", "_d08", "_K3d08"):
             continue
         if d["pipeline_id"] == "v1" and k.replace("@v1", "") in P:      # superseded by a v2 run of the same setting
             continue

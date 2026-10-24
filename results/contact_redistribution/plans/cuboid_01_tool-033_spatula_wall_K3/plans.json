@@ -1,0 +1,321 @@
+{
+ "cuboid": "cuboid_01",
+ "effector": "tool:033_spatula",
+ "wall": "wall",
+ "proposer": "agent",
+ "goal_yaw_deg": 90.0,
+ "required_functions": {
+  "support_weight": 0.9000000000000006,
+  "resist_translation": 0.9000000000000006,
+  "drive_rotation": 0.9000000000000006,
+  "permit_slip_release": 0.9000000000000006
+ },
+ "teacher": "results/contact_redistribution/teacher/synthetic_cuboid_01",
+ "graphs": [
+  {
+   "graph_id": "tool:033_spatula+table",
+   "sources": [
+    "tool:033_spatula",
+    "table"
+   ],
+   "assignment": {
+    "support_weight": "table",
+    "resist_translation": "table",
+    "drive_rotation": "tool:033_spatula",
+    "permit_slip_release": "tool:033_spatula"
+   },
+   "rationale": "table friction alone must resist translation: weaker, expect translation",
+   "proposer": "agent"
+  },
+  {
+   "graph_id": "tool:033_spatula+table+wall",
+   "sources": [
+    "tool:033_spatula",
+    "table",
+    "wall"
+   ],
+   "assignment": {
+    "support_weight": "table",
+    "resist_translation": "wall",
+    "drive_rotation": "tool:033_spatula",
+    "permit_slip_release": "tool:033_spatula",
+    "maintain_pivot": "wall"
+   },
+   "rationale": "teacher fingertips resisted translation while another finger drove the rotation: a wall is a passive unilateral source for that function and also provides a pivot edge; the table replaces the palm as weight support",
+   "proposer": "agent"
+  }
+ ],
+ "budget": {
+  "pop": 64,
+  "iters": 6,
+  "K": 3,
+  "rollouts": 384,
+  "steps": 300,
+  "dist_max": 0.16
+ },
+ "git": "b1f6a27",
+ "teacher_source": "synthetic",
+ "teacher_crop": null,
+ "methods": {
+  "functional": {
+   "per_graph": [
+    {
+     "graph": "tool:033_spatula+table",
+     "cost": 0.8425598740577698,
+     "planning_success": false,
+     "heldout": {
+      "n": 32,
+      "success_rate": 0.0,
+      "strict_yaw_rate": 0.0,
+      "yaw_err_deg_mean": 67.73709106445312,
+      "yaw_err_deg_median": 69.97611999511719,
+      "d_xy_mean": 0.04505748674273491,
+      "tilt_deg_mean": 2.783613308565691e-05,
+      "fail_rate": 0.03125,
+      "wall_used_rate": 0.0,
+      "n_transitions_mean": 11.1875,
+      "max_f_robot_max": 37.69437789916992,
+      "max_f_wall_max": 0.0,
+      "physics_violation_rate": 0.0,
+      "unsafe_impulse_rate": 0.0,
+      "yaw_progress_mean": 0.315452516078949
+     },
+     "time_s": 619.9521343708038,
+     "P": [
+      [
+       3.0,
+       0.28288909792900085,
+       0.5662417411804199,
+       -0.12553560733795166,
+       0.02265414409339428,
+       0.05999999865889549,
+       0.13925616443157196
+      ],
+      [
+       2.0,
+       -0.3383527398109436,
+       0.7074592113494873,
+       -0.9815691113471985,
+       0.07237887382507324,
+       0.05999999865889549,
+       -0.5437528491020203
+      ],
+      [
+       2.0,
+       0.03816613927483559,
+       0.37433382868766785,
+       -0.13387028872966766,
+       0.1184988021850586,
+       0.05999999865889549,
+       0.18239513039588928
+      ]
+     ]
+    },
+    {
+     "graph": "tool:033_spatula+table+wall",
+     "cost": 0.8347307443618774,
+     "planning_success": false,
+     "heldout": {
+      "n": 32,
+      "success_rate": 0.0625,
+      "strict_yaw_rate": 0.1875,
+      "yaw_err_deg_mean": 36.68354034423828,
+      "yaw_err_deg_median": 23.719743728637695,
+      "d_xy_mean": 0.08111556619405746,
+      "tilt_deg_mean": 1.090844750404358,
+      "fail_rate": 0.4375,
+      "wall_used_rate": 0.96875,
+      "n_transitions_mean": 32.6875,
+      "max_f_robot_max": 146.72608947753906,
+      "max_f_wall_max": 142.9080047607422,
+      "physics_violation_rate": 0.0,
+      "unsafe_impulse_rate": 0.40625,
+      "yaw_progress_mean": 0.6761571168899536
+     },
+     "time_s": 516.5332584381104,
+     "P": [
+      [
+       3.0,
+       0.4448559582233429,
+       0.5155335068702698,
+       -0.5759159326553345,
+       0.1599999964237213,
+       0.05999999865889549,
+       -0.6635690927505493
+      ],
+      [
+       2.0,
+       0.041317980736494064,
+       0.46182379126548767,
+       -0.24577157199382782,
+       0.09411705285310745,
+       0.05999999865889549,
+       0.8661501407623291
+      ],
+      [
+       1.0,
+       0.3995495140552521,
+       0.5490070581436157,
+       0.5461896657943726,
+       0.06685148179531097,
+       0.05999999865889549,
+       2.435450315475464
+      ]
+     ]
+    }
+   ],
+   "best_graph": "tool:033_spatula+table+wall",
+   "heldout": {
+    "n": 32,
+    "success_rate": 0.0625,
+    "strict_yaw_rate": 0.1875,
+    "yaw_err_deg_mean": 36.68354034423828,
+    "yaw_err_deg_median": 23.719743728637695,
+    "d_xy_mean": 0.08111556619405746,
+    "tilt_deg_mean": 1.090844750404358,
+    "fail_rate": 0.4375,
+    "wall_used_rate": 0.96875,
+    "n_transitions_mean": 32.6875,
+    "max_f_robot_max": 146.72608947753906,
+    "max_f_wall_max": 142.9080047607422,
+    "physics_violation_rate": 0.0,
+    "unsafe_impulse_rate": 0.40625,
+    "yaw_progress_mean": 0.6761571168899536
+   },
+   "planning_success": false,
+   "P": [
+    [
+     3.0,
+     0.4448559582233429,
+     0.5155335068702698,
+     -0.5759159326553345,
+     0.1599999964237213,
+     0.05999999865889549,
+     -0.6635690927505493
+    ],
+    [
+     2.0,
+     0.041317980736494064,
+     0.46182379126548767,
+     -0.24577157199382782,
+     0.09411705285310745,
+     0.05999999865889549,
+     0.8661501407623291
+    ],
+    [
+     1.0,
+     0.3995495140552521,
+     0.5490070581436157,
+     0.5461896657943726,
+     0.06685148179531097,
+     0.05999999865889549,
+     2.435450315475464
+    ]
+   ]
+  },
+  "goal_only": {
+   "per_graph": [
+    {
+     "graph": "tool:033_spatula+table",
+     "cost": 0.17486971616744995,
+     "planning_success": true,
+     "heldout": {
+      "n": 32,
+      "success_rate": 0.03125,
+      "strict_yaw_rate": 0.09375,
+      "yaw_err_deg_mean": 49.54204177856445,
+      "yaw_err_deg_median": 55.45250701904297,
+      "d_xy_mean": 0.09525882452726364,
+      "tilt_deg_mean": 5.4559775890083984e-05,
+      "fail_rate": 0.46875,
+      "wall_used_rate": 0.8125,
+      "n_transitions_mean": 31.28125,
+      "max_f_robot_max": 211.30816650390625,
+      "max_f_wall_max": 156.20628356933594,
+      "physics_violation_rate": 0.0,
+      "unsafe_impulse_rate": 0.4375,
+      "yaw_progress_mean": 0.5486805438995361
+     },
+     "time_s": 593.5402798652649,
+     "P": [
+      [
+       3.0,
+       0.6625972986221313,
+       0.5598656535148621,
+       -0.048745617270469666,
+       0.09869604557752609,
+       0.05999999865889549,
+       -1.1518261432647705
+      ],
+      [
+       2.0,
+       -0.1738288402557373,
+       0.6158341765403748,
+       -0.8665319085121155,
+       0.14074641466140747,
+       0.05999999865889549,
+       1.018813133239746
+      ],
+      [
+       1.0,
+       0.38989514112472534,
+       0.5818559527397156,
+       0.05842071399092674,
+       0.10651534050703049,
+       0.05999999865889549,
+       0.7986795902252197
+      ]
+     ]
+    }
+   ],
+   "best_graph": "tool:033_spatula+table",
+   "heldout": {
+    "n": 32,
+    "success_rate": 0.03125,
+    "strict_yaw_rate": 0.09375,
+    "yaw_err_deg_mean": 49.54204177856445,
+    "yaw_err_deg_median": 55.45250701904297,
+    "d_xy_mean": 0.09525882452726364,
+    "tilt_deg_mean": 5.4559775890083984e-05,
+    "fail_rate": 0.46875,
+    "wall_used_rate": 0.8125,
+    "n_transitions_mean": 31.28125,
+    "max_f_robot_max": 211.30816650390625,
+    "max_f_wall_max": 156.20628356933594,
+    "physics_violation_rate": 0.0,
+    "unsafe_impulse_rate": 0.4375,
+    "yaw_progress_mean": 0.5486805438995361
+   },
+   "planning_success": true,
+   "P": [
+    [
+     3.0,
+     0.6625972986221313,
+     0.5598656535148621,
+     -0.048745617270469666,
+     0.09869604557752609,
+     0.05999999865889549,
+     -1.1518261432647705
+    ],
+    [
+     2.0,
+     -0.1738288402557373,
+     0.6158341765403748,
+     -0.8665319085121155,
+     0.14074641466140747,
+     0.05999999865889549,
+     1.018813133239746
+    ],
+    [
+     1.0,
+     0.38989514112472534,
+     0.5818559527397156,
+     0.05842071399092674,
+     0.10651534050703049,
+     0.05999999865889549,
+     0.7986795902252197
+    ]
+   ]
+  }
+ }
+}
