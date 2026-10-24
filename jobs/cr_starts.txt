@@ -1,0 +1,5 @@
+# multi-start CEM check (handoff item 1): goal-only on the yaw task, 4 starts per plan, 6 and 12 iterations; functional with 4 starts
+cr4_c1_goal_s4     6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cuboid_01 --effector jaw --wall wall --methods goal_only functional --starts 4 --tag _s4 --no-video
+cr4_c1_goal2x_s4   6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cuboid_01 --effector jaw --wall wall --methods goal_only --starts 4 --iters 12 --tag _s4goal2x --no-video
+cr4_c2_goal_s4     6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cuboid_02 --effector jaw --wall wall --methods goal_only functional --starts 4 --tag _s4 --no-video
+cr4_c2_goal2x_s4   6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cuboid_02 --effector jaw --wall wall --methods goal_only --starts 4 --iters 12 --tag _s4goal2x --no-video
