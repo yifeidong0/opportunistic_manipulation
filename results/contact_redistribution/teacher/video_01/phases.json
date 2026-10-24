@@ -1,0 +1,1109 @@
+[
+ {
+  "phase_id": 0,
+  "t_start": 0.0,
+  "t_end": 0.033434343434343435,
+  "object_start": [
+   0.005527532816645093,
+   -0.020728201673659158,
+   0.15,
+   0.8754465268749689,
+   0.0,
+   0.0,
+   -0.4833149889901557
+  ],
+  "object_end": [
+   0.005527515948005115,
+   -0.021142748501119565,
+   0.15,
+   0.8756196782543623,
+   0.0,
+   0.0,
+   -0.4830012205509704
+  ],
+  "objective": {
+   "type": "hold",
+   "delta_rad": 0.0007167483100478655,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": true,
+   "translation_m": 0.00041454682780361484,
+   "airborne_in_teacher": true
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.0
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5,
+   "note": "any contact set whose wrench balances gravity (+ small inertial torque) and realizes the listed functions"
+  },
+  "functions": [],
+  "constrained_dofs": [
+   "roll",
+   "pitch",
+   "x",
+   "y"
+  ],
+  "allowed_dofs": [],
+  "internal_force_pairs": [],
+  "confidence": 0.2,
+  "unobserved": [
+   "contact_forces",
+   "internal_forces",
+   "palm_underside"
+  ]
+ },
+ {
+  "phase_id": 1,
+  "t_start": 0.06686868686868687,
+  "t_end": 0.9027272727272727,
+  "object_start": [
+   0.006080267542805626,
+   -0.021142748501119565,
+   0.15,
+   0.8765263872365919,
+   0.0,
+   0.0,
+   -0.48135381215688755
+  ],
+  "object_end": [
+   0.0045602006571042195,
+   -0.0135424140726125,
+   0.15,
+   0.8848673159861378,
+   0.0,
+   0.0,
+   -0.46584314216213235
+  ],
+  "objective": {
+   "type": "hold",
+   "delta_rad": 0.0352227195207906,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": true,
+   "translation_m": 0.0077508507121577174,
+   "airborne_in_teacher": true
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.0
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5,
+   "note": "any contact set whose wrench balances gravity (+ small inertial torque) and realizes the listed functions"
+  },
+  "functions": [],
+  "constrained_dofs": [
+   "roll",
+   "pitch",
+   "x",
+   "y"
+  ],
+  "allowed_dofs": [],
+  "internal_force_pairs": [],
+  "confidence": 0.2,
+  "unobserved": [
+   "contact_forces",
+   "internal_forces",
+   "palm_underside"
+  ]
+ },
+ {
+  "phase_id": 2,
+  "t_start": 0.9361616161616161,
+  "t_end": 1.9057575757575758,
+  "object_start": [
+   0.007323958631106777,
+   -0.012713286680411764,
+   0.15,
+   0.8873808238786651,
+   0.0,
+   0.0,
+   -0.4610371713999008
+  ],
+  "object_end": [
+   0.01036409240250959,
+   -0.02224825169072059,
+   0.15,
+   0.9996911229833089,
+   0.0,
+   0.0,
+   0.024852738850491458
+  ],
+  "objective": {
+   "type": "yaw",
+   "delta_rad": 1.008037885769347,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": true,
+   "translation_m": 0.010007895437894895,
+   "airborne_in_teacher": true
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.0
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5,
+   "note": "any contact set whose wrench balances gravity (+ small inertial torque) and realizes the listed functions"
+  },
+  "functions": [
+   {
+    "contact_id": "index",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.2289,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "middle",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.2061272727272727,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "pinky",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.21259999999999998,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "ring",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.15914999999999996,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "thumb",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.22949999999999998,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "thumb",
+    "function": "maintain_pivot",
+    "mode": "stick",
+    "evidence": "world position fixed within 2.8 mm during the rotation",
+    "confidence": 0.765,
+    "magnitude": 0.0,
+    "direction_obj": null
+   }
+  ],
+  "constrained_dofs": [
+   "roll",
+   "pitch"
+  ],
+  "allowed_dofs": [
+   "yaw"
+  ],
+  "internal_force_pairs": [],
+  "confidence": 0.3002128787878788,
+  "unobserved": [
+   "contact_forces",
+   "internal_forces",
+   "palm_underside"
+  ]
+ },
+ {
+  "phase_id": 3,
+  "t_start": 1.9391919191919191,
+  "t_end": 3.0425252525252526,
+  "object_start": [
+   0.009120401314208439,
+   -0.024459258069922635,
+   0.15,
+   0.9995644866623689,
+   0.0,
+   0.0,
+   0.029509947532910683
+  ],
+  "object_end": [
+   0.007047582833706537,
+   -0.03247415619453005,
+   0.15,
+   0.9490916837392902,
+   0.0,
+   0.0,
+   0.31499996167764727
+  ],
+  "objective": {
+   "type": "yaw",
+   "delta_rad": 0.5818847628008279,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": true,
+   "translation_m": 0.008278597006796843,
+   "airborne_in_teacher": true
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.0
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5,
+   "note": "any contact set whose wrench balances gravity (+ small inertial torque) and realizes the listed functions"
+  },
+  "functions": [
+   {
+    "contact_id": "index",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.2319,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "middle",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.22597499999999998,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "middle",
+    "function": "maintain_pivot",
+    "mode": "stick",
+    "evidence": "world position fixed within 3.5 mm during the rotation",
+    "confidence": 0.75325,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "palm",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "palm under the object (occluded); weight support assumed, force unknown",
+    "confidence": 0.15122352941176473,
+    "magnitude": 0.0,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "palm",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.11341764705882353,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "pinky",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.22717199999999999,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "pinky",
+    "function": "permit_slip_release",
+    "mode": "off",
+    "evidence": "contact released or sliding inside the phase",
+    "confidence": 0.75724,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "ring",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.17006666666666667,
+    "magnitude": 0.0,
+    "direction_obj": null
+   }
+  ],
+  "constrained_dofs": [
+   "roll",
+   "pitch",
+   "x",
+   "y"
+  ],
+  "allowed_dofs": [
+   "yaw"
+  ],
+  "internal_force_pairs": [],
+  "confidence": 0.32878060539215687,
+  "unobserved": [
+   "contact_forces",
+   "internal_forces",
+   "palm_underside"
+  ]
+ },
+ {
+  "phase_id": 4,
+  "t_start": 3.075959595959596,
+  "t_end": 4.781111111111111,
+  "object_start": [
+   0.00649483123890601,
+   -0.03302690778933056,
+   0.15,
+   0.9477289869025408,
+   0.0,
+   0.0,
+   0.3190764287513002
+  ],
+  "object_end": [
+   0.006909394935006394,
+   -0.0538932804930499,
+   0.15,
+   0.5383736385683069,
+   0.0,
+   0.0,
+   0.8427062508933478
+  ],
+  "objective": {
+   "type": "yaw",
+   "delta_rad": 1.3550710386652907,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": true,
+   "translation_m": 0.020870490479829362,
+   "airborne_in_teacher": true
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.0
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5,
+   "note": "any contact set whose wrench balances gravity (+ small inertial torque) and realizes the listed functions"
+  },
+  "functions": [
+   {
+    "contact_id": "index",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.18400000000000002,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "middle",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.1662923076923077,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "palm",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "palm under the object (occluded); weight support assumed, force unknown",
+    "confidence": 0.14184827586206894,
+    "magnitude": 0.0,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "palm",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.1063862068965517,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "pinky",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.172475,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "ring",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.2017575,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "ring",
+    "function": "permit_slip_release",
+    "mode": "off",
+    "evidence": "contact released or sliding inside the phase",
+    "confidence": 0.672525,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "thumb",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.22169999999999998,
+    "magnitude": 0.0,
+    "direction_obj": null
+   }
+  ],
+  "constrained_dofs": [
+   "roll",
+   "pitch"
+  ],
+  "allowed_dofs": [
+   "yaw"
+  ],
+  "internal_force_pairs": [],
+  "confidence": 0.23337303630636605,
+  "unobserved": [
+   "contact_forces",
+   "internal_forces",
+   "palm_underside"
+  ]
+ },
+ {
+  "phase_id": 5,
+  "t_start": 4.8145454545454545,
+  "t_end": 6.385959595959596,
+  "object_start": [
+   0.007185770732406649,
+   -0.05278777730344891,
+   0.15,
+   0.5248862865008622,
+   0.0,
+   0.0,
+   0.8511723598915408
+  ],
+  "object_end": [
+   0.023630130677721867,
+   -0.045463818672342074,
+   0.15,
+   0.36255858385078327,
+   0.0,
+   0.0,
+   0.9319609827005176
+  ],
+  "objective": {
+   "type": "yaw",
+   "delta_rad": 0.3631394046415086,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": true,
+   "translation_m": 0.018001592819560493,
+   "airborne_in_teacher": true
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.0
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5,
+   "note": "any contact set whose wrench balances gravity (+ small inertial torque) and realizes the listed functions"
+  },
+  "functions": [
+   {
+    "contact_id": "index",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.19423846153846155,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "middle",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.17233499999999996,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "pinky",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.179832,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "pinky",
+    "function": "permit_slip_release",
+    "mode": "off",
+    "evidence": "contact released or sliding inside the phase",
+    "confidence": 0.59944,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "ring",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.17140434782608696,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "thumb",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.15824999999999997,
+    "magnitude": 0.0,
+    "direction_obj": null
+   }
+  ],
+  "constrained_dofs": [
+   "roll",
+   "pitch"
+  ],
+  "allowed_dofs": [
+   "yaw"
+  ],
+  "internal_force_pairs": [],
+  "confidence": 0.2459166348940914,
+  "unobserved": [
+   "contact_forces",
+   "internal_forces",
+   "palm_underside"
+  ]
+ },
+ {
+  "phase_id": 6,
+  "t_start": 6.419393939393939,
+  "t_end": 6.887474747474747,
+  "object_start": [
+   0.023491942779021738,
+   -0.04463469128014134,
+   0.15,
+   0.35752102294127464,
+   0.0,
+   0.0,
+   0.9339050905499041
+  ],
+  "object_end": [
+   0.013542414072612531,
+   -0.04919489193724552,
+   0.15,
+   0.0676642393707939,
+   0.0,
+   0.0,
+   0.9977081490648314
+  ],
+  "objective": {
+   "type": "yaw",
+   "delta_rad": 0.595792281161978,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": true,
+   "translation_m": 0.010944795635950189,
+   "airborne_in_teacher": true
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.0
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5,
+   "note": "any contact set whose wrench balances gravity (+ small inertial torque) and realizes the listed functions"
+  },
+  "functions": [
+   {
+    "contact_id": "palm",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "palm under the object (occluded); weight support assumed, force unknown",
+    "confidence": 0.1274,
+    "magnitude": 0.0,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "palm",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.09555,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "pinky",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.14650000000000002,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "ring",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.1896857142857143,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "ring",
+    "function": "permit_slip_release",
+    "mode": "off",
+    "evidence": "contact released or sliding inside the phase",
+    "confidence": 0.6322857142857143,
+    "magnitude": 0.0,
+    "direction_obj": null
+   }
+  ],
+  "constrained_dofs": [
+   "roll",
+   "pitch"
+  ],
+  "allowed_dofs": [
+   "yaw"
+  ],
+  "internal_force_pairs": [],
+  "confidence": 0.23828428571428573,
+  "unobserved": [
+   "contact_forces",
+   "internal_forces",
+   "palm_underside"
+  ]
+ },
+ {
+  "phase_id": 7,
+  "t_start": 6.920909090909091,
+  "t_end": 7.154949494949495,
+  "object_start": [
+   0.015753420451814576,
+   -0.049747643532046006,
+   0.15,
+   0.06458141423039918,
+   0.0,
+   0.0,
+   0.9979124415177925
+  ],
+  "object_end": [
+   0.016306172046615074,
+   -0.043943751786640665,
+   0.15,
+   -0.07348604479281544,
+   0.0,
+   0.0,
+   0.9972962454660643
+  ],
+  "objective": {
+   "type": "yaw",
+   "delta_rad": 0.2763574737220227,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": true,
+   "translation_m": 0.00583015383312814,
+   "airborne_in_teacher": true
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.0
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5,
+   "note": "any contact set whose wrench balances gravity (+ small inertial torque) and realizes the listed functions"
+  },
+  "functions": [
+   {
+    "contact_id": "palm",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "palm under the object (occluded); weight support assumed, force unknown",
+    "confidence": 0.11934999999999998,
+    "magnitude": 0.0,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "palm",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.08951249999999998,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "palm",
+    "function": "maintain_pivot",
+    "mode": "stick",
+    "evidence": "world position fixed within 3.8 mm during the rotation",
+    "confidence": 0.29837499999999995,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "pinky",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.179025,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "ring",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.1702125,
+    "magnitude": 0.0,
+    "direction_obj": null
+   }
+  ],
+  "constrained_dofs": [
+   "roll",
+   "pitch",
+   "x",
+   "y"
+  ],
+  "allowed_dofs": [
+   "yaw"
+  ],
+  "internal_force_pairs": [],
+  "confidence": 0.17129499999999998,
+  "unobserved": [
+   "contact_forces",
+   "internal_forces",
+   "palm_underside"
+  ]
+ },
+ {
+  "phase_id": 8,
+  "t_start": 7.188383838383838,
+  "t_end": 9.26131313131313,
+  "object_start": [
+   0.015200668857014082,
+   -0.04283824859703967,
+   0.15,
+   -0.09587618181490029,
+   0.0,
+   0.0,
+   0.9953932678899311
+  ],
+  "object_end": [
+   0.014647917262213555,
+   -0.03979811482563686,
+   0.15,
+   -0.7269565446521014,
+   0.0,
+   0.0,
+   0.6866834657886247
+  ],
+  "objective": {
+   "type": "yaw",
+   "delta_rad": 1.4357114040633683,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": true,
+   "translation_m": 0.0030899753516134072,
+   "airborne_in_teacher": true
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.0
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5,
+   "note": "any contact set whose wrench balances gravity (+ small inertial torque) and realizes the listed functions"
+  },
+  "functions": [
+   {
+    "contact_id": "index",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.2163,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "middle",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.1976625,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "palm",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "palm under the object (occluded); weight support assumed, force unknown",
+    "confidence": 0.15141276595744682,
+    "magnitude": 0.0,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "palm",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.11355957446808511,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "palm",
+    "function": "permit_slip_release",
+    "mode": "off",
+    "evidence": "contact released or sliding inside the phase",
+    "confidence": 0.37853191489361704,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "pinky",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.21820263157894734,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "ring",
+    "function": "drive_rotation",
+    "mode": "unknown",
+    "evidence": "active fingertip during the rotation; torque unknown (no forces in video)",
+    "confidence": 0.19274,
+    "magnitude": 0.0,
+    "direction_obj": null
+   }
+  ],
+  "constrained_dofs": [
+   "roll",
+   "pitch",
+   "x",
+   "y"
+  ],
+  "allowed_dofs": [
+   "yaw"
+  ],
+  "internal_force_pairs": [],
+  "confidence": 0.20977276955687088,
+  "unobserved": [
+   "contact_forces",
+   "internal_forces",
+   "palm_underside"
+  ]
+ },
+ {
+  "phase_id": 9,
+  "t_start": 9.294747474747474,
+  "t_end": 9.695959595959595,
+  "object_start": [
+   0.014647917262213555,
+   -0.04035086642043734,
+   0.15,
+   -0.7234517689872288,
+   0.0,
+   0.0,
+   0.6903749256376923
+  ],
+  "object_end": [
+   0.014233353566113171,
+   -0.041870933306138745,
+   0.15,
+   -0.699150643515441,
+   0.0,
+   0.0,
+   0.714974389521712
+  ],
+  "objective": {
+   "type": "hold",
+   "delta_rad": -0.06916060956338232,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": true,
+   "translation_m": 0.001575584461439751,
+   "airborne_in_teacher": true
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.0
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5,
+   "note": "any contact set whose wrench balances gravity (+ small inertial torque) and realizes the listed functions"
+  },
+  "functions": [
+   {
+    "contact_id": "pinky",
+    "function": "permit_slip_release",
+    "mode": "off",
+    "evidence": "contact released or sliding inside the phase",
+    "confidence": 0.5645,
+    "magnitude": 0.0,
+    "direction_obj": null
+   }
+  ],
+  "constrained_dofs": [
+   "roll",
+   "pitch",
+   "x",
+   "y"
+  ],
+  "allowed_dofs": [],
+  "internal_force_pairs": [],
+  "confidence": 0.5645,
+  "unobserved": [
+   "contact_forces",
+   "internal_forces",
+   "palm_underside"
+  ]
+ },
+ {
+  "phase_id": 10,
+  "t_start": 9.729393939393939,
+  "t_end": 10.99989898989899,
+  "object_start": [
+   0.014233353566113171,
+   -0.042147309103539005,
+   0.15,
+   -0.700387522474268,
+   0.0,
+   0.0,
+   0.7137627885806017
+  ],
+  "object_end": [
+   0.013404226173912404,
+   -0.03661979315553389,
+   0.15,
+   -0.7044698239218319,
+   0.0,
+   0.0,
+   0.7097339411240969
+  ],
+  "objective": {
+   "type": "hold",
+   "delta_rad": 0.011471161601203983,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": true,
+   "translation_m": 0.005589354594937463,
+   "airborne_in_teacher": true
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.0
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5,
+   "note": "any contact set whose wrench balances gravity (+ small inertial torque) and realizes the listed functions"
+  },
+  "functions": [
+   {
+    "contact_id": "ring",
+    "function": "stabilize_orientation",
+    "mode": "stick",
+    "evidence": "active while the object is at rest at the end of the phase",
+    "confidence": 0.3184461538461538,
+    "magnitude": 0.0,
+    "direction_obj": null
+   }
+  ],
+  "constrained_dofs": [
+   "roll",
+   "pitch",
+   "x",
+   "y"
+  ],
+  "allowed_dofs": [],
+  "internal_force_pairs": [],
+  "confidence": 0.3184461538461538,
+  "unobserved": [
+   "contact_forces",
+   "internal_forces",
+   "palm_underside"
+  ]
+ }
+]

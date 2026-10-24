@@ -315,12 +315,14 @@ class PlanRunner:
         """Geometric screen (no physics): effector + gripper must not intersect the walls at the pre / touch / end poses
         and the TCP must stay inside the arm's horizontal reach."""
         ok = torch.ones(self.n, dtype=torch.bool, device=self.dev)
+        if self.fp is None:        # jaw: physics is the arbiter (as in the v1 runs); the screen exists for grasped tools,
+            return ok              # whose long lever can be pushed out of the grasp by the wall before any force is measured
         x_tcp, y_tcp = pose["x_tcp"], pose["y_tcp"]
         for key in ("pre", "touch", "end"):
             p_t = pose[key]
             ok &= torch.linalg.norm(p_t[:, :2] - self.base_xy, dim=-1) <= self.reach
             if self.boxes is not None:
-                pts = [self.grip_pts] + ([self.fp["all"]] if self.fp is not None else [])
+                pts = [self.grip_pts, self.fp["all"]]
                 for v in pts:
                     w = (p_t[:, None] + x_tcp[:, None] * v[None, :, 0:1] + y_tcp[:, None] * v[None, :, 1:2]
                          - torch.tensor([0, 0, 1.0], device=self.dev) * v[None, :, 2:3])

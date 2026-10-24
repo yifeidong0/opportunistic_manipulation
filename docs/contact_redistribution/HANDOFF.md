@@ -1,47 +1,56 @@
-# Handoff — contact redistribution (branch `contact-redistribution`), 2026-10-23 23:40
+# Handoff — contact redistribution (branch `contact-redistribution`), 2026-10-24 13:30 CEST
 
-## What exists (all committed on this branch)
-- Package `src/bdex/contact_redistribution/` (schemas, synthetic + human-video teacher import, phase inference, batched
-  waypoint follower / plan runner, CEM planner with graph proposals and 4 methods, YCB tool agent + preflight),
-  env `src/bdex/envs/cube_contact_transfer.py` (CubeContactTransfer-v0, agent `xarm7_cr`, reset bank support),
-  scripts in `scripts/contact_redistribution/`, config `configs/contact_redistribution/cube_v0.yaml` + preflight JSONs,
-  tests `tests/test_cr_core.py` (9 pass), docs `docs/contact_redistribution/{AUDIT,DESIGN,README,VIDEO_ANNOTATION}.md`.
-- Real videos `reorient_1.mp4` (white adapter), `reorient_2.mp4` (black power bank) tracked by
-  `scripts/contact_redistribution/track_video.py` (MediaPipe hand landmarker, model `assets/models/hand_landmarker.task`;
-  object box: colour segmentation for the dark object, manual anchor box + CSRT + texture rotation for the white one:
-  `--init-frame 0 --init-box "210,640 380,520 550,790 380,910" --seg-tol 0`). Records in
-  `results/contact_redistribution/teacher/video_0{1,2}/` (overlay.mp4, contact_tracks.*, diagnostics.json, phases.txt).
-- Results page: `scripts/contact_redistribution/build_page.py` → `results/contact_redistribution/page/index.html` →
-  https://claude.ai/artifact/RudUPfmNgajjzfmUYr7F18 (private; republish from that same file path with media/ files).
+Continue on the local PC (RTX 3080, GPU PhysX). This note replaces the 2026-10-23 handoff. Chinese summary of all
+results: `RESULTS_ZH.md`. Method with the math: `METHOD.md`. Results page: `scripts/contact_redistribution/build_page.py`
+→ `results/contact_redistribution/page/index.html` → https://claude.ai/artifact/RudUPfmNgajjzfmUYr7F18 (version 3,
+published 2026-10-24; republish from that same file path with the `media/` files).
 
-## Results so far (held-out = 32 unseen starts, GPU PhysX, same CEM budget 64 x 6 rollouts per method/graph)
-| cuboid | functional | goal-only | trajectory-only | direct contact | note |
-|---|---|---|---|---|---|
-| 01 (12x10x6 cm) | 0.78 (jaw+table; wall graph 0.34) | **0.88** | 0.84 | 0.00 | contact info shows no value here |
-| 02 (15x9.5x4.5 cm) | **0.62** (jaw+table+wall; no-wall graph 0.00) | 0.22 | 0.22 | 0.00 | wall as passive source is needed; functional used 2x budget (2 graphs) -> budget-matched goal-only queued (`_goal2x`) |
-| 01, tool 033_spatula | 0.09 (tool+table), wall graph running | – | – | – | |
-Tool agent: spatula / spoon / knife validated by the grasp preflight, both screwdrivers rejected (fell out).
-Demos: 12/23 planner episodes counted (9 train / 3 val, 358 reset-bank snapshots) `results/contact_redistribution/demos/cuboid_01_jaw/`.
-BC (`results/contact_redistribution/rl/bc/bc.pt`): train MSE 0.0014, val 0.0017, closed loop 0/50 held-out and 0/5 from its own
-starts (rotates 25-35 deg then stalls = compounding error). PPO variant B (BC->PPO, sparse reward): 0.00 at 0 / 250k / 500k / 1M
-steps (policy converges to standing still); run stopped at 1.48M, last checkpoint `results/contact_redistribution/rl/B_seed1/checkpoints/ckpt_1000000.pt`.
-Variants A, C, D (reset banks) have NOT run.
+## What happened on the cluster (2026-10-24)
+- The Arrhenius cluster cannot run SAPIEN on any GPU (GH200 nodes are aarch64, the login-node L40 is in prohibited
+  compute mode, fat/cpu partitions reject the account). Everything ran on the login node CPU through a new
+  process-pool forward model (`src/bdex/contact_redistribution/sim_pool.py: PoolSim`, 16 CPU PhysX envs, one
+  200-step rollout ≈ 1 s per env). The GPU path is unchanged (`BatchedSim`); `plan_and_rollout.py --backend cuda`
+  (default) uses it. On the PC use `--backend cuda` as before.
+- **Tool mode diagnosed and fixed** (`executor.py`, all three causes were geometric, see METHOD.md §4.1 and the page §6):
+  tool yaw ψ per phase (projected onto the nearest of 12 feasible candidates), lead from the tool vertices inside the
+  cuboid height band, transit height clears the wall with the tool tip, geometric screen (wall boxes + measured
+  0.70 m reach) for tools only. The jaw path is unchanged from v1 (physics is the arbiter), so v1 jaw numbers stand.
+  v1 GPU results are archived in `results/contact_redistribution/plans_gpu_workstation/`; new runs go to
+  `results/contact_redistribution/plans/` (the aggregator reads both and tags them v1 / v2).
+- First v2 result, cuboid_01 + spatula (CPU, full budget): functional 0.00 held-out but median yaw error 29.8° with
+  the tool+table+wall graph (v1: ~80°); goal-only 0.00 / 71°. The CPU replay of the functional plan ends at 3.6°
+  yaw error but drifts out of the 8 cm region. Tool mode now rotates the cuboid; it does not yet succeed.
+- Regenerated (git-ignored on the workstation, now force-added): teacher records for both real videos and the
+  synthetic teachers, plus 180° synthetic teachers `teacher/synthetic_cuboid_0{1,2}_180`.
+- New scripts: `trace_plan.py` (per-step trace of the selected plans → contact-timeline figures on the page),
+  `refresh_page.sh` (trace missing runs, aggregate, rebuild), `jobs/cr_cluster_queue.sh` (the cluster queue),
+  `scripts/contact_redistribution/env_cluster.sh`, `diag/diag_effector.py`.
 
-## Still running on the workstation (guard units; `systemctl --user list-units 'bdex-*'`)
-`queue-cr-plans` (jobs/cr_plans.txt: c1 spatula wall graph → c2 spatula → ablations no-wall / corner / K=1 / enumerator),
-then `queue-cr-real` (jobs/cr_plans_real.txt: real-video teachers for c1/c2 jaw and c1 spatula, budget-matched goal-only).
-Logs `results/logs/cr_*.log`; per-run outputs `results/contact_redistribution/plans/<cuboid>_<effector>_<wall><tag>/`.
-PPO is PAUSED (queue `queue-cr-rl` stopped).
+## Cluster queue still running when this was written (`jobs/cr_cluster_queue.sh`, logs `results/logs/cr_*.log`)
+Order: c1_spat (done) → c1_jaw → c1_spoon → c1_knife → c2_jaw → c2_spat → c1/c2 goal-only 2× budget (`_goal2x`) →
+c1/c2 180° with K = 3 and the 180° teachers (`_180`) → real-teacher runs (`_real1/_real2`) → no-wall ablations.
+If it finishes, its outputs are in `results/contact_redistribution/plans/<run>/` on the cluster home
+(`~/git/opportunistic_manipulation`); `git add -f` the JSON files and the `videos/` there, or rerun the same
+commands on the PC with `--backend cuda` (about 25 min per cuboid/effector on the 3080; the queue file lists the
+exact arguments). Do not run both: the resume logic reuses any existing `<method>_<graph>.json`.
 
-## To continue on a cluster
-1. Env: conda clone with ManiSkill 3.0.1, SAPIEN 3.0.3, torch 2.4.1+cu124, tyro, imageio[ffmpeg], mediapipe 1.1.1, scipy,
-   trimesh; YCB assets `~/.maniskill/data/assets/mani_skill2_ycb` (ManiSkill `python -m mani_skill.utils.download_asset ycb`).
-   `PYTHONPATH=src` from the repo root; GPU sim `sim_backend="physx_cuda"`.
-2. RL (jobs/cr_rl.txt lists the exact commands; drop the guard wrapper on a cluster):
-   `python scripts/contact_redistribution/train_student_rl.py --variant D --seed 1 --init results/contact_redistribution/rl/bc/bc.pt --bank results/contact_redistribution/demos/cuboid_01_jaw/bank.npz --bank-mode guided --out results/contact_redistribution/rl/D_seed1`
-   (A: no --init; B: --init only; C: --bank-mode uniform). 256 envs ≈ 3 GB GPU, ~270-1300 env-steps/s depending on contention.
-   Resume B from `ckpt_1000000.pt` via `--init` if wanted. Open question before scaling PPO (plan §9.5): BC cannot replay the
-   demonstrations -> inspect obs/action interface (phase timing is not in the observation) before large runs.
-3. Aggregate + page: `python scripts/contact_redistribution/evaluate_baselines.py && python scripts/contact_redistribution/build_page.py`.
-4. Not done yet: RESULTS.md write-up, ablation table on the page (fills automatically once runs finish), effector-conditioned
-   PPO (RL-2, gated on RL-1 success), real-teacher planner runs (queued).
+## Next steps on the PC (priority order)
+1. Run the queue entries with `--backend cuda` through `scripts/guard/launch.sh` (see CLAUDE.md), starting with
+   `c1_jaw` (v2 numbers for the jaw on the same code as the tools), then the tools, `_goal2x`, `_180`.
+2. Tool mode: if success stays 0 with yaw error ≈ 20–30°, the remaining failure is plan quality / drift, not
+   geometry: try K = 3 for tools (`--K 3`), a smaller `dist` bound for tools, or a drift term weight. Inspect with
+   `trace_plan.py <run>` and the page's contact timelines.
+3. Page: `bash scripts/contact_redistribution/refresh_page.sh` then republish `page/index.html` to the artifact URL
+   above (media map = every file in `page/media/`). The "complexity" chart (page §5) and the self-evaluation fill
+   in automatically as `_180` and `_goal2x` runs finish; the research question is only supported if the
+   functional–goal-only gap widens with task complexity at matched budget.
+4. Harder tasks that would motivate the pipeline better than the 90° turn (not implemented): stand a flat object
+   on its side (support changes table → wall edge, pivot maintained while the push height rises), retrieve from a
+   corner (order of functions matters), tall object that tips unless the resisting contact is low.
+5. PPO only on the PC, and only after the planner has a margin (PLAN §9.5): BC cannot replay the demos.
+
+## Environment on the cluster (for reference)
+`source scripts/contact_redistribution/env_cluster.sh` (uv venv `~/venvs/opman`, lavapipe Vulkan for videos).
+Launch long jobs with `setsid nohup ... & disown`; a tool-call interrupt otherwise reaches the process group (that
+is why the first c1_spat run hung in `pool.join`). Never start `PoolSim` from a script without a
+`if __name__ == "__main__":` guard (spawn re-imports the main module).

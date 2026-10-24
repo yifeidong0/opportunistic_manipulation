@@ -1,0 +1,593 @@
+[
+ {
+  "phase_id": 0,
+  "t_start": 0.0,
+  "t_end": 0.28,
+  "object_start": [
+   0.0,
+   0.0,
+   0.15,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "object_end": [
+   0.0,
+   0.0,
+   0.15,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "objective": {
+   "type": "hold",
+   "delta_rad": 0.0,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": true,
+   "translation_m": 0.0,
+   "airborne_in_teacher": true
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.0
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5,
+   "note": "any contact set whose wrench balances gravity (+ small inertial torque) and realizes the listed functions"
+  },
+  "functions": [
+   {
+    "contact_id": "palm",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "mean upward force 2.45 N = 100% of weight",
+    "confidence": 0.9000000000000001,
+    "magnitude": 2.4525,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "palm",
+    "function": "stabilize_orientation",
+    "mode": "stick",
+    "evidence": "active while the object is at rest at the end of the phase",
+    "confidence": 0.63,
+    "magnitude": 0.0,
+    "direction_obj": null
+   }
+  ],
+  "constrained_dofs": [
+   "roll",
+   "pitch",
+   "x",
+   "y"
+  ],
+  "allowed_dofs": [],
+  "internal_force_pairs": [],
+  "confidence": 0.7650000000000001,
+  "unobserved": []
+ },
+ {
+  "phase_id": 1,
+  "t_start": 0.3,
+  "t_end": 0.64,
+  "object_start": [
+   0.0,
+   0.0,
+   0.15,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "object_end": [
+   0.0,
+   0.0,
+   0.15069756473744125,
+   0.9999993429810152,
+   0.0,
+   0.0,
+   0.0011463147638398517
+  ],
+  "objective": {
+   "type": "hold",
+   "delta_rad": 0.0022926300297802095,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": true,
+   "translation_m": 0.0,
+   "airborne_in_teacher": true
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.00020004799089609824
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5,
+   "note": "any contact set whose wrench balances gravity (+ small inertial torque) and realizes the listed functions"
+  },
+  "functions": [
+   {
+    "contact_id": "index",
+    "function": "stabilize_orientation",
+    "mode": "stick",
+    "evidence": "active while the object is at rest at the end of the phase",
+    "confidence": 0.6299999999999999,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "index",
+    "function": "permit_slip_release",
+    "mode": "slide",
+    "evidence": "contact released or sliding inside the phase",
+    "confidence": 0.8999999999999999,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "middle",
+    "function": "stabilize_orientation",
+    "mode": "stick",
+    "evidence": "active while the object is at rest at the end of the phase",
+    "confidence": 0.6299999999999999,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "middle",
+    "function": "permit_slip_release",
+    "mode": "slide",
+    "evidence": "contact released or sliding inside the phase",
+    "confidence": 0.8999999999999999,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "palm",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "mean upward force 1.66 N = 68% of weight",
+    "confidence": 0.9000000000000001,
+    "magnitude": 1.6647446666666665,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "palm",
+    "function": "stabilize_orientation",
+    "mode": "stick",
+    "evidence": "active while the object is at rest at the end of the phase",
+    "confidence": 0.63,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "palm",
+    "function": "permit_slip_release",
+    "mode": "off",
+    "evidence": "contact released or sliding inside the phase",
+    "confidence": 0.9000000000000001,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "thumb",
+    "function": "stabilize_orientation",
+    "mode": "stick",
+    "evidence": "active while the object is at rest at the end of the phase",
+    "confidence": 0.6299999999999999,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "thumb",
+    "function": "permit_slip_release",
+    "mode": "slide",
+    "evidence": "contact released or sliding inside the phase",
+    "confidence": 0.8999999999999999,
+    "magnitude": 0.0,
+    "direction_obj": null
+   }
+  ],
+  "constrained_dofs": [
+   "roll",
+   "pitch",
+   "x",
+   "y"
+  ],
+  "allowed_dofs": [],
+  "internal_force_pairs": [
+   [
+    "index",
+    "thumb",
+    0.5
+   ]
+  ],
+  "confidence": 0.7799999999999999,
+  "unobserved": []
+ },
+ {
+  "phase_id": 2,
+  "t_start": 0.66,
+  "t_end": 2.38,
+  "object_start": [
+   0.0,
+   0.0,
+   0.15104528463267652,
+   0.9999967236722074,
+   0.0,
+   0.0,
+   0.0025598134406587185
+  ],
+  "object_end": [
+   0.0,
+   0.0,
+   0.150348994967025,
+   0.7073109171115252,
+   0.0,
+   0.0,
+   0.7069025863121828
+  ],
+  "objective": {
+   "type": "yaw",
+   "delta_rad": 1.5650992273599917,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": true,
+   "translation_m": 0.0,
+   "airborne_in_teacher": true
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   -3.285959394187024e-05
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5,
+   "note": "any contact set whose wrench balances gravity (+ small inertial torque) and realizes the listed functions"
+  },
+  "functions": [
+   {
+    "contact_id": "index",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "mean upward force 0.79 N = 32% of weight",
+    "confidence": 0.9000000000000006,
+    "magnitude": 0.7865599999999996,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "index",
+    "function": "resist_translation",
+    "mode": "stick",
+    "evidence": "force opposes the other contacts' net force (cos = -0.32); object translation 0.0 cm",
+    "confidence": 0.9000000000000006,
+    "magnitude": 1.8136219897807688,
+    "direction_obj": [
+     -0.278,
+     -0.643,
+     -0.714
+    ]
+   },
+   {
+    "contact_id": "middle",
+    "function": "drive_rotation",
+    "mode": "stick",
+    "evidence": "mean torque about z +0.0170 N m with the sign of the rotation (+90 deg)",
+    "confidence": 0.9000000000000006,
+    "magnitude": 0.01697454000000001,
+    "direction_obj": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   {
+    "contact_id": "middle",
+    "function": "permit_slip_release",
+    "mode": "slide",
+    "evidence": "contact released or sliding inside the phase",
+    "confidence": 0.9000000000000006,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "thumb",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "mean upward force 1.19 N = 49% of weight",
+    "confidence": 0.9000000000000006,
+    "magnitude": 1.1906000000000003,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "thumb",
+    "function": "drive_rotation",
+    "mode": "stick",
+    "evidence": "mean torque about z +0.0046 N m with the sign of the rotation (+90 deg)",
+    "confidence": 0.9000000000000006,
+    "magnitude": 0.004572100919540238,
+    "direction_obj": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   {
+    "contact_id": "thumb",
+    "function": "resist_translation",
+    "mode": "stick",
+    "evidence": "force opposes the other contacts' net force (cos = -0.54); object translation 0.0 cm",
+    "confidence": 0.9000000000000006,
+    "magnitude": 2.5529868058335996,
+    "direction_obj": [
+     0.327,
+     0.809,
+     -0.488
+    ]
+   }
+  ],
+  "constrained_dofs": [
+   "roll",
+   "pitch",
+   "x",
+   "y"
+  ],
+  "allowed_dofs": [
+   "yaw"
+  ],
+  "internal_force_pairs": [
+   [
+    "index",
+    "thumb",
+    1.5
+   ],
+   [
+    "middle",
+    "thumb",
+    0.5941699999999999
+   ]
+  ],
+  "confidence": 0.9000000000000005,
+  "unobserved": []
+ },
+ {
+  "phase_id": 3,
+  "t_start": 2.4,
+  "t_end": 2.7800000000000002,
+  "object_start": [
+   0.0,
+   0.0,
+   0.15,
+   0.7071067811865476,
+   0.0,
+   0.0,
+   0.7071067811865475
+  ],
+  "object_end": [
+   0.0,
+   0.0,
+   0.15,
+   0.7071067811865476,
+   0.0,
+   0.0,
+   0.7071067811865475
+  ],
+  "objective": {
+   "type": "hold",
+   "delta_rad": 0.0,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": true,
+   "translation_m": 0.0,
+   "airborne_in_teacher": true
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   -2.75199099263098e-05
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5,
+   "note": "any contact set whose wrench balances gravity (+ small inertial torque) and realizes the listed functions"
+  },
+  "functions": [
+   {
+    "contact_id": "index",
+    "function": "stabilize_orientation",
+    "mode": "stick",
+    "evidence": "active while the object is at rest at the end of the phase",
+    "confidence": 0.6299999999999998,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "index",
+    "function": "permit_slip_release",
+    "mode": "slide",
+    "evidence": "contact released or sliding inside the phase",
+    "confidence": 0.8999999999999998,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "middle",
+    "function": "stabilize_orientation",
+    "mode": "stick",
+    "evidence": "active while the object is at rest at the end of the phase",
+    "confidence": 0.6299999999999998,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "middle",
+    "function": "permit_slip_release",
+    "mode": "slide",
+    "evidence": "contact released or sliding inside the phase",
+    "confidence": 0.8999999999999998,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "palm",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "mean upward force 1.67 N = 68% of weight",
+    "confidence": 0.8999999999999998,
+    "magnitude": 1.6659994999999999,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "palm",
+    "function": "stabilize_orientation",
+    "mode": "stick",
+    "evidence": "active while the object is at rest at the end of the phase",
+    "confidence": 0.6299999999999998,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "thumb",
+    "function": "stabilize_orientation",
+    "mode": "stick",
+    "evidence": "active while the object is at rest at the end of the phase",
+    "confidence": 0.6299999999999998,
+    "magnitude": 0.0,
+    "direction_obj": null
+   },
+   {
+    "contact_id": "thumb",
+    "function": "permit_slip_release",
+    "mode": "slide",
+    "evidence": "contact released or sliding inside the phase",
+    "confidence": 0.8999999999999998,
+    "magnitude": 0.0,
+    "direction_obj": null
+   }
+  ],
+  "constrained_dofs": [
+   "roll",
+   "pitch",
+   "x",
+   "y"
+  ],
+  "allowed_dofs": [],
+  "internal_force_pairs": [],
+  "confidence": 0.7649999999999998,
+  "unobserved": []
+ },
+ {
+  "phase_id": 4,
+  "t_start": 2.8000000000000003,
+  "t_end": 3.0,
+  "object_start": [
+   0.0,
+   0.0,
+   0.15,
+   0.7071067811865476,
+   0.0,
+   0.0,
+   0.7071067811865475
+  ],
+  "object_end": [
+   0.0,
+   0.0,
+   0.15,
+   0.7071067811865476,
+   0.0,
+   0.0,
+   0.7071067811865475
+  ],
+  "objective": {
+   "type": "hold",
+   "delta_rad": 0.0,
+   "tol_rad": 0.17453292519943295,
+   "keep_upright": true,
+   "translation_m": 0.0,
+   "airborne_in_teacher": true
+  },
+  "net_wrench_obj": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.0
+  ],
+  "compatible_wrench_set": {
+   "type": "quasi_static_balance",
+   "tol_N": 0.5,
+   "note": "any contact set whose wrench balances gravity (+ small inertial torque) and realizes the listed functions"
+  },
+  "functions": [
+   {
+    "contact_id": "palm",
+    "function": "support_weight",
+    "mode": "stick",
+    "evidence": "mean upward force 2.45 N = 100% of weight",
+    "confidence": 0.9,
+    "magnitude": 2.4525,
+    "direction_obj": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "contact_id": "palm",
+    "function": "stabilize_orientation",
+    "mode": "stick",
+    "evidence": "active while the object is at rest at the end of the phase",
+    "confidence": 0.63,
+    "magnitude": 0.0,
+    "direction_obj": null
+   }
+  ],
+  "constrained_dofs": [
+   "roll",
+   "pitch",
+   "x",
+   "y"
+  ],
+  "allowed_dofs": [],
+  "internal_force_pairs": [],
+  "confidence": 0.765,
+  "unobserved": []
+ }
+]

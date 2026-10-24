@@ -22,11 +22,15 @@ def wilson(k, n, z=1.96):
     return [float(c - h), float(c + h)]
 
 
+PIPELINES = {"plans": "v2 · cluster CPU PhysX, tool executor fixed (2026-10-24)", "plans_gpu_workstation": "v1 · workstation GPU PhysX (2026-10-23)"}
+
+
 def planning_runs():
     out = {}
-    for f in sorted(glob.glob(str(R / "plans" / "*" / "plans.json"))):
+    for f in sorted(glob.glob(str(R / "plans" / "*" / "plans.json"))) + sorted(glob.glob(str(R / "plans_gpu_workstation" / "*" / "plans.json"))):
         d = json.loads(Path(f).read_text())
-        key = Path(f).parent.name
+        pipe = Path(f).parents[1].name
+        key = Path(f).parent.name + ("" if pipe == "plans" else "@v1")
         methods = {}
         for m, r in d["methods"].items():
             h = r["heldout"]
@@ -46,7 +50,15 @@ def planning_runs():
                 methods[m]["per_env_yaw"] = sp["measured"]["per_env"].get("yaw_err_deg")
                 methods[m]["per_env_success"] = sp["measured"]["per_env"].get("success")
                 methods[m]["cem_log"] = sp["predicted"]["cem_log"]
-        out[key] = dict(cuboid=d["cuboid"], effector=d["effector"], wall=d["wall"], proposer=d["proposer"], budget=d["budget"], git=d["git"],
+        for m in methods:
+            tf = Path(f).parent / "traces" / f"{m}_trace.json"
+            methods[m]["trace"] = str(tf) if tf.exists() else None
+            v = methods[m].get("video")
+            if v and not Path(v["path"]).exists():        # run directory moved (archived pipeline): look next to plans.json
+                alt = Path(f).parent / "videos" / f"{m}.mp4"
+                methods[m]["video"] = dict(v, path=str(alt)) if alt.exists() else None
+        out[key] = dict(cuboid=d["cuboid"], effector=d["effector"], wall=d["wall"], proposer=d["proposer"], budget=d["budget"], git=d["git"], pipeline=PIPELINES[pipe],
+                        pipeline_id="v1" if pipe != "plans" else "v2", goal_yaw_deg=d.get("goal_yaw_deg", 90.0), run_dir=str(Path(f).parent),
                         teacher=d.get("teacher"), teacher_source=d.get("teacher_source", "synthetic"), teacher_crop=d.get("teacher_crop"),
                         required_functions=d["required_functions"], graphs=[g["graph_id"] for g in d["graphs"]], methods=methods)
     return out

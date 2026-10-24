@@ -67,7 +67,9 @@ _W = {}
 
 
 def _init_worker(cfg_kw, steps):
-    torch.set_num_threads(1)
+    import signal
+    signal.signal(signal.SIGINT, signal.SIG_IGN)      # only the parent decides when workers stop (tool-call interrupts
+    torch.set_num_threads(1)                           # otherwise reach the whole process group)
     from bdex.contact_redistribution.executor import PlanRunner
     env = make_env(1, "physx_cpu", render=False, **cfg_kw)
     u = env.unwrapped
@@ -115,5 +117,5 @@ class PoolSim:
         return m, []
 
     def close(self):
-        self.pool.close()
+        self.pool.terminate()
         self.pool.join()
