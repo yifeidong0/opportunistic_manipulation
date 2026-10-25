@@ -44,10 +44,38 @@ def rot_about(R0, R1, axis):
     return float(np.degrees(rv @ axis))
 
 
-def cam_for(dims, centre):
+def cam_for(dims, centre, az=None):
+    """Camera at distance ~4.6 x object size, 30 deg elevation, horizontal direction az (unit 2-vector, from the object toward the camera)."""
     d = float(np.clip(4.6 * max(dims), 0.22, 0.50))
-    direction = np.array([0.62, -0.62, 0.48]); direction /= np.linalg.norm(direction)
+    az = np.array([0.70, -0.70]) if az is None else np.asarray(az, float) / (np.linalg.norm(az) + 1e-9)
+    direction = np.array([0.87 * az[0], 0.87 * az[1], 0.50])
     return centre + d * direction, centre + np.array([0, 0, 0.3 * max(dims)])
+
+
+def arrow(dr, a, b, col, width=6, head=14, label=None, fnt=None):
+    """2-D arrow from a to b with a filled head; label near the tail."""
+    a = np.asarray(a, float); b = np.asarray(b, float); v = b - a; L = np.linalg.norm(v)
+    if L < 2:
+        return
+    u = v / L; n = np.array([-u[1], u[0]])
+    dr.line([tuple(a), tuple(b - u * head * 0.6)], fill=col, width=width)
+    dr.polygon([tuple(b), tuple(b - u * head + n * head * 0.55), tuple(b - u * head - n * head * 0.55)], fill=col)
+    if label:
+        dr.text((a[0] + 12, a[1] - 30), label, fill=col, font=fnt or font(22, True))
+
+
+def box_corners(dims, Rw, pw):
+    L, W, H = dims
+    c = np.array([[sx * L / 2, sy * W / 2, sz * H / 2] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)])
+    return (Rw @ c.T).T + pw
+
+
+def draw_pivot(dr, project, dims, Rw, pw, tip, col=(90, 90, 90)):
+    """The support edge (two lowest corners, ties toward the tipping direction) as a thick line."""
+    _, pair = _box_bottom_edge_pivot(dims, Rw, pw, tip)
+    a, b = project(pair[0]), project(pair[1])
+    if a and b:
+        dr.line([a, b], fill=col, width=7); dr.text(((a[0] + b[0]) / 2 + 8, (a[1] + b[1]) / 2 + 6), "pivot edge", fill=col, font=font(18, True))
 
 
 # ----------------------------------------------------------------------------------------------------------------------- teacher
@@ -72,7 +100,13 @@ def teacher_frames(row, rec, phase, pre=0.7, post=0.35):
     t0, t1 = phase["t_start"], phase["t_end"]; ta, tb = max(0.0, t0 - pre), min(ts[-1], t1 + post)
     ia, ib = int(np.searchsorted(ts, ta)), int(np.searchsorted(ts, tb)) - 1
     dims = rec["object_dims"]; axis = np.asarray(phase["V"]["axis_world"], float); tip = np.asarray(phase["V"]["tip_world"], float)
-    eye, tgt = cam_for(dims, pos[ia])
+    # camera on the side opposite the hand (hand centroid = mean link position at mid-phase), so the object is not occluded
+    tm = int(np.searchsorted(ts, 0.5 * (t0 + t1))); art.set_qpos(np.asarray(hand["urdf_dof"][tm], float))
+    hc = np.mean([l.pose.p for l in art.get_links()], 0); off = (hc - pos[tm])[:2]
+    az = -off / np.linalg.norm(off) if np.linalg.norm(off) > 0.015 else None
+    if az is not None:                                   # keep some obliqueness so three faces stay visible
+        th = np.arctan2(az[1], az[0]) + np.deg2rad(25); az = np.array([np.cos(th), np.sin(th)])
+    eye, tgt = cam_for(dims, pos[ia], az)
     camera = scene.add_camera("c", width=VIEW_W, height=VIEW_H, fovy=0.9, near=0.01, far=5)
     camera.set_pose(sapien_utils.look_at(eye=eye, target=tgt).sp)
     K_ = camera.get_intrinsic_matrix(); E = camera.get_extrinsic_matrix()
@@ -110,13 +144,17 @@ def teacher_frames(row, rec, phase, pre=0.7, post=0.35):
         path = [p_ for p_ in (project(pp) for pp in pos[ia:t + 1:3]) if p_]
         if len(path) > 1:
             dr.line(path, fill=(70, 70, 70), width=3)
+        Rw = rot[t].as_matrix(); pw_ = pos[t]
+        if abs(axis[2]) < 0.7:
+            draw_pivot(dr, project, dims, Rw, pw_, tip)
         for f, (pw, fw) in seen.items():
-            a = project(pw); b = project(pw + fw * 0.010)
+            mag = float(np.linalg.norm(fw)); a = project(pw); b = project(pw + fw / max(mag, 1e-6) * min(0.012 * mag + 0.01, 0.08))
+            if a:
+                dr.ellipse([a[0] - 9, a[1] - 9, a[0] + 9, a[1] + 9], fill=COL[f], outline=(255, 255, 255), width=2)
             if a and b:
-                dr.line([a, b], fill=COL[f], width=6); dr.ellipse([b[0] - 7, b[1] - 7, b[0] + 7, b[1] + 7], fill=COL[f])
-                dr.text((a[0] + 10, a[1] - 26), "%s  %.1f N" % (f, np.linalg.norm(fw)), fill=COL[f], font=font(22, True))
+                arrow(dr, a, b, COL[f], label="%s  %.1f N" % (f, mag))
         # pivot moment about the lowest edge (same definition as the extraction)
-        Rw = rot[t].as_matrix(); pw_ = pos[t]; e = pw_ if abs(axis[2]) > 0.7 else _box_bottom_edge_pivot(dims, Rw, pw_, tip)[0]
+        e = pw_ if abs(axis[2]) > 0.7 else _box_bottom_edge_pivot(dims, Rw, pw_, tip)[0]
         k = int(np.argmin(np.abs(rec_t - ts[t]))); tau = 0.0; n_act = 0
         for c in by_t.get(round(float(rec_t[k]), 4), []):
             pc = Rw @ np.asarray(c["p_obj"]) + pw_; fc = Rw @ np.asarray(c["f_obj"]); tau += float(np.cross(pc - e, fc) @ axis); n_act += 1
@@ -124,11 +162,31 @@ def teacher_frames(row, rec, phase, pre=0.7, post=0.35):
         frames.append(np.asarray(im))
         meta.append(dict(t=float(ts[t] - ts[ia]), rot=sgn * rot_about(R0, Rw, axis), tau=sgn * tau, contacts=[(f, float(np.linalg.norm(fw))) for f, fw in seen.items()], n_active=n_act, seg=seg))
     segs = [[i for i, m in enumerate(meta) if m["seg"] == s] for s in ("loading", "drive", "release")]
-    return frames, meta, segs
+    return frames, meta, segs, az
 
 
 # ----------------------------------------------------------------------------------------------------------------------- student
-def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goal_deg=90.0):
+def student_contacts(u, j=0):
+    """Robot-object contact points in the CPU simulator: impulse-weighted point, direction of the net impulse (into the object)."""
+    px = u.scene.px; cube_names = {b.entity.name for b in u.cube._bodies}; pts, w, imp = [], [], np.zeros(3)
+    for ct in px.get_contacts():
+        names = [b.entity.name for b in ct.bodies]
+        if not (set(names) & cube_names) or any(n.endswith("ground") or "wall" in n or "ledge" in n for n in names):
+            continue
+        for cp in ct.points:
+            m = float(np.linalg.norm(cp.impulse))
+            if m > 1e-7:
+                pts.append(np.asarray(cp.position)); w.append(m); imp += np.asarray(cp.impulse)
+    if not pts:
+        return None, None
+    p = (np.array(pts) * np.array(w)[:, None]).sum(0) / sum(w); d = imp / (np.linalg.norm(imp) + 1e-9)
+    c = u.cube.pose.p[j].cpu().numpy()
+    if d @ (c - p) < 0:
+        d = -d
+    return p, d
+
+
+def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goal_deg=90.0, az=None):
     import torch
     from bdex.contact_redistribution.executor import PlanRunner
     from bdex.contact_redistribution.contacts import ContactAtlas
@@ -139,8 +197,14 @@ def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goa
     cfg = CCT.load_config(); s0 = cfg["eval"]["heldout_seeds_start"]
     pf = Path(run_dir) / f"{method}_{r['best_graph'].replace('+', '_')}.json"; pe = json.loads(pf.read_text())["measured"]["per_env"].get("success", [])
     ok = [i for i, s_ in enumerate(pe) if s_]; idx = env_idx if env_idx is not None else (ok[0] if ok else 0)
+    if env_idx is None and backend == "physx_cpu" and len(ok) > 1:     # the stored per-env successes may come from the GPU solver: try a few starts on CPU
+        for cand in ok[:4]:
+            fr, me, sg = student_frames(run_dir, method, backend, N, env_idx=cand, goal_deg=goal_deg, az=az)
+            if me[-1]["success"]:
+                return fr, me, sg
+        return fr, me, sg
     dims = [cfg["cuboids"][d["cuboid"]][k] for k in "LWH"]; start = np.array([*cfg["task"]["start_xy"], dims[2] / 2])
-    eye, tgt = cam_for(dims, start); CCT.CubeContactTransferEnv.DEMO_CAM = (eye.tolist(), tgt.tolist())
+    eye, tgt = cam_for(dims, start, az); CCT.CubeContactTransferEnv.DEMO_CAM = (eye.tolist(), tgt.tolist())
     n_env = N if backend == "physx_cuda" else 1; seeds = list(range(s0, s0 + N)) if n_env > 1 else [s0 + idx]; j = idx if n_env > 1 else 0
     env = CCT.make_env(n_env, backend, render=True, render_size=(VIEW_W, VIEW_H), camera="demo", **kw); u = env.unwrapped
     fg = json.loads((CCT.CFG_DIR / "finger_geometry.json").read_text()); runner = PlanRunner(env, u.dims, fg)
@@ -153,6 +217,14 @@ def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goa
     c_obj = ContactAtlas.planner_to_box(dims, int(P0[0]) if int(P0[0]) < 6 else 4, P0[1], P0[2]); kind = "press" if int(P0[0]) == 4 else "push"
     tip = np.array([np.cos(P0[3]), np.sin(P0[3]), 0.0]) if kind == "press" else axis
     q0 = u.cube.pose.q[j].cpu().numpy(); R0 = quat_to_R(q0); frames, meta = [], []; seg = "approach"
+    camc = u.scene.human_render_cameras["render_camera"].camera; K_ = np.asarray(camc.get_intrinsic_matrix()); E = np.asarray(camc.get_extrinsic_matrix())
+    K_ = K_[0] if K_.ndim == 3 else K_; E = E[0] if E.ndim == 3 else E
+
+    def project(pw):
+        pc = E[:3, :3] @ np.asarray(pw) + E[:3, 3]
+        if pc[2] <= 1e-6:
+            return None
+        uv = K_ @ pc; return (float(uv[0] / uv[2]), float(uv[1] / uv[2]))
     for t in range(d["budget"]["steps"]):
         obs, rew, term, trunc, info, a_ = runner.step()
         q = u.cube.pose.q[j].cpu().numpy(); p = u.cube.pose.p[j].cpu().numpy(); Rw = quat_to_R(q)
@@ -165,7 +237,17 @@ def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goa
         elif seg == "push" and tag > 2 and f < 0.5:
             seg = "retreat"
         img = frame(env, j).copy(); img[img.max(-1) < 6] = (226, 226, 229)       # unlit sky beyond the ground -> light grey
-        frames.append(img)
+        im = Image.fromarray(img); dr = ImageDraw.Draw(im)
+        if not yaw_goal:
+            draw_pivot(dr, project, dims, Rw, p, tip)
+        cp_, cd_ = student_contacts(u, j) if backend == "physx_cpu" else (None, None)
+        if cp_ is not None and f > 0.3:
+            a = project(cp_); b = project(cp_ + cd_ * min(0.012 * f + 0.01, 0.08))
+            if a:
+                dr.ellipse([a[0] - 9, a[1] - 9, a[0] + 9, a[1] + 9], fill=C_S, outline=(255, 255, 255), width=2)
+            if a and b:
+                arrow(dr, a, b, C_S, label="pad  %.1f N" % f)
+        frames.append(np.asarray(im))
         err = float(info["yaw_err_deg"][j])
         meta.append(dict(t=t / 20.0, rot=goal_deg - err, tau=f * lever, f=f, err=err, success=bool(info["success"][j]), seg=seg, kind=kind,
                          wall=bool(runner.wall_in_phase[j].any()) if hasattr(runner, "wall_in_phase") else False))
@@ -266,23 +348,32 @@ def main():
     spec = json.loads(Path(a.teacher_spec).read_text()); phase = max(spec["phases"], key=lambda p: p["V"]["angle_rad"])
     d = json.loads((Path(a.run) / "plans.json").read_text()); spec_s = (d.get("wvm_specs") or {}).get(a.method) or (d.get("wvm_specs") or {}).get("wvm_task_WVM")
     Ws = (spec_s or {}).get("phases", [{}])[0].get("W_required", {})
+    if not Ws:                                   # runs that predate the WVM specs: the student's requirement from the task description
+        from bdex.contact_redistribution.wvm import wvm_from_task
+        from bdex.envs.cube_contact_transfer import load_config
+        cub = load_config()["cuboids"][d["cuboid"]]; dims0 = [cub[k] for k in "LWH"]
+        if d.get("goal"):
+            _, ax_, ang_ = d["goal"].split(":"); ax = np.array([float(ax_ == c) for c in "xyz"]) * np.sign(float(ang_)); ang = abs(np.deg2rad(float(ang_))); gt = "flip"
+        else:
+            ax = np.array([0, 0, 1.0]); ang = np.deg2rad(float(d.get("goal_yaw_deg", 90))); gt = "yaw"
+        Ws = wvm_from_task(gt, ax, ang, dims0, cub["mass"], d["wall"]).phases[0]["W_required"]
     cache = Path(a.out).with_suffix(".teacher.npz")
     if cache.exists():
-        z = np.load(cache, allow_pickle=True); left, lmeta, lsegs = list(z["frames"]), list(z["meta"]), [list(x) for x in z["segs"]]
+        z = np.load(cache, allow_pickle=True); left, lmeta, lsegs = list(z["frames"]), list(z["meta"]), [list(x) for x in z["segs"]]; az = z["az"] if z["az"].size else None
     else:
-        left, lmeta, lsegs = teacher_frames(row, rec, phase, a.pre, a.post)
-        np.savez_compressed(cache, frames=np.stack(left), meta=np.array(lmeta, dtype=object), segs=np.array(lsegs, dtype=object))
+        left, lmeta, lsegs, az = teacher_frames(row, rec, phase, a.pre, a.post)
+        np.savez_compressed(cache, frames=np.stack(left), meta=np.array(lmeta, dtype=object), segs=np.array(lsegs, dtype=object), az=np.asarray(az if az is not None else []))
     goal_deg = abs(float(d["goal"].split(":")[-1])) if d.get("goal") else float(d.get("goal_yaw_deg", 90))
     from bdex.envs.cube_contact_transfer import load_config
     cub = load_config()["cuboids"][d["cuboid"]]; dims_s = [cub[k] for k in "LWH"]; mass_s = cub["mass"]
-    right, rmeta, rsegs = student_frames(a.run, a.method, a.backend, env_idx=a.env_idx, goal_deg=goal_deg)
+    right, rmeta, rsegs = student_frames(a.run, a.method, a.backend, env_idx=a.env_idx, goal_deg=goal_deg, az=az)
     li, ri = warp(lsegs, a.n), warp(rsegs, a.n)
     dur = a.n / a.fps
     traj = next((w for w in rec.get("notes", "").split() if w.startswith("traj_")), rec.get("name", ""))
     info = dict(traj=traj, method=a.method, yaw=abs(float(phase["V"]["axis_world"][2])) > 0.7, task=a.task or (d.get("goal") or "yaw %d deg" % d.get("goal_yaw_deg", 90)),
                 goal_deg=abs(float(d["goal"].split(":")[-1])) if d.get("goal") else float(d.get("goal_yaw_deg", 90)), axis=str(np.round(phase["V"]["axis_world"], 1).tolist()),
                 obj_t="%.1f cm box, %.2f kg" % (100 * max(rec["object_dims"]), rec["mass"]), obj_s="%.1f cm box, %.2f kg" % (100 * max(dims_s), mass_s),
-                tau_req_t=max(phase["W_required"].get("tau_min", 0.0), 1e-3), tau_req_s=max(Ws.get("tau_min", 1e-3), 1e-3), ratio_s=Ws.get("tau_max", 3 * Ws.get("tau_min", 1)) / max(Ws.get("tau_min", 1e-3), 1e-3),
+                tau_req_t=max(phase["W_required"].get("tau_min", 0.0), 1e-3), tau_req_s=max(Ws.get("tau_min", 1e-3), 1e-3), ratio_s=min(4.0, Ws.get("tau_max", 3 * Ws.get("tau_min", 1)) / max(Ws.get("tau_min", 1e-3), 1e-3)),
                 speed_t="x%.2f" % ((lmeta[-1]["t"] - lmeta[0]["t"]) / dur), speed_s="x%.2f" % ((rmeta[-1]["t"] - rmeta[0]["t"]) / dur))
     compose([left[i] for i in li], [lmeta[i] for i in li], [right[i] for i in ri], [rmeta[i] for i in ri], info, a.out, fps=a.fps)
 

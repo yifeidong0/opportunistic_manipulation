@@ -129,6 +129,7 @@ Student side: candidate contacts c = (p_obj, n_obj, T_obj, a_contact) on the box
 {p3}
 
 <h2>6 · Teacher vs student, side by side</h2>
+<p class="note">Left: a DexCanvas demonstration replayed kinematically in SAPIEN (MANO hand), per-finger contact points and measured forces (arrow length ∝ force), object path, support edge. Right: the student's plan in the physics simulator on a held-out start, same relative camera (placed opposite the teacher's hand so the object stays visible), the pad's contact point and force from the simulator's contact solver. Phase-aligned (loading / drive / release ↔ approach / push / retreat), slow motion (speed factors in the frame). Bottom panel: rotation about the task axis, task-relevant moment relative to each object's required onset moment, contact redistribution. Tasks, objects and fixtures vary: tumble on a plain table; turn on the open table, in a corner, against a wall; 5.2 cm teacher cube → 8.7 cm cube and 12 cm cuboid.</p>
 {p4}
 </main>"""
     (OUT / "index.html").write_text(page)
