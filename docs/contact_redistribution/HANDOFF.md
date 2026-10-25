@@ -1,4 +1,14 @@
-# HANDOFF — 2026-10-25 21:15 CET (WVM stage; supersedes the 20:00, 16:10 and 10:45 headers below)
+# HANDOFF — 2026-10-25 23:10 CET (WVM stage complete for today; supersedes every header below)
+
+Final numbers (all in `RESULTS_WVM.md`, page v19): tumble 20 seeds — teacher W+V+M 18/20 seeds, held-out 0.14; task W+V+M 15/20, 0.06; paired
+held-out sign test p = 0.01; goal-only and mirrored 0/20 (H1 p = 2e-9). Same-object control (5.2 cm cube): teacher not better than task (0.03 vs 0.06),
+the light cube's feasible set is wide. Yaw with the table-top teacher 9625 at 320 steps: teacher W+V+M 0.96 vs goal-only 0.85, task W+V+M 0.00,
+mirrored 0.38 (200-step protocol truncates gentle plans: 0.29 / 0.53 / 0.00 / 0.01). 180° and cylinder unsolved by constrained arms.
+Rules now in force: teachers = non-prehensile table-top demonstrations only; same-object control next to cross-object results; evaluate
+yaw plans at 320 steps (and say which horizon). Still running: GPU replicate 180° seeds (`queue-p2c-yaw`), a wall-yaw clip with the teacher
+W+V+M plan (`jobs/demo_wall_teacher.sh`). Next: 20 seeds for the yaw H2 test at 320 steps; a teacher search in more shards for other
+non-prehensile categories; M per task class; wider pad or ledge for a robust tumble press.
+
 
 User directions received 21:00 and in progress: (a) **teachers must be non-prehensile table-top demonstrations** (pushing, pivoting, reorienting) —
 the in-hand turn 9596 is being replaced; cube/cuboid shards 275, 300, 425, 600, 625, 850 are being downloaded and scanned for table-top turns
