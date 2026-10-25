@@ -152,6 +152,15 @@ Remaining v3a-code reruns (compliant arm for the new methods, old JSONs resumed 
 recovers that family with the correct direction without any demonstration; the demonstration's direction is wrong for a rigid pad. This is the
 opposite of the yaw task, where goal-only search needed no prior at all. Remaining runs (no ledge, bar, K = 2, toward the robot) follow.
 
+### 4.2b Clean v3c runs (compliant arm + 40 N force limit, fresh directories `_K1c` / `_c`, seven methods)
+| setting | wrench_informed (table / +ledge) | functional_wrench | functional, task-informed, goal-only, trajectory-only, direct |
+|---|---|---|---|
+| cube_dc1 ledge K=1 (04:28) | **0.44 / 0.47** (median err 43° / 15°) | 0.00 / 0.00 | all 0.00 |
+| cube_dc1 none K=1 | pending | | |
+| bar_dc2 ledge K=1 | pending | | |
+| cube_dc1 ledge K=2 | pending | | |
+| cube_dc1 toward the robot K=1 | pending | | |
+
 ### 4.3 Dataset-level phase statistics (`scripts/dexcanvas/batch_phases.py`, 698 rotating phases, 175 trajectories)
 | class | trajs | phases | median angle | airborne | fingers in contact | driving fingers | make/break events | sliding fraction | median peak force (N) | phases about the vertical |
 |---|---|---|---|---|---|---|---|---|---|---|
