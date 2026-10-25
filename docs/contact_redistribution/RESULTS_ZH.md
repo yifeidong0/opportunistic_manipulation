@@ -1,6 +1,6 @@
 # 结果总结（contact-redistribution 分支）
 
-更新：2026-10-24 21:20 CEST（本地 PC 队列全部跑完）。方法见 `METHOD.md`，运行方式见 `README.md`，交接见 `HANDOFF.md`。
+更新：2026-10-25 03:30 CET（DexCanvas + 翻转任务进行中，见 §10；英文详细日志 `RESULTS_DEXCANVAS.md`）。方法见 `METHOD.md`，运行方式见 `README.md`，交接见 `HANDOFF.md`。
 结果网页：https://claude.ai/artifact/RudUPfmNgajjzfmUYr7F18（v20，由 `scripts/contact_redistribution/build_page.py` 生成）。
 所有数字都是仿真里**测量**出来的（held-out = 32 个未见过的起始位姿 + held-out 摩擦系数，phase 边界闭环），不是 planner 自己声称的。
 
@@ -108,3 +108,38 @@ held-out 成功率（Wilson 95 % 区间见网页）。"graph" 是物理选出的
 ## 9. 队列状态
 `jobs/cr_plans_v2.txt`（13 项）和 `jobs/cr_tools_v2.txt`（3 项）2026-10-24 21:18 全部跑完（RTX 3080，每项 7–30 min），日志 `results/logs/cr2_*.log`，
 结果已 `git add -f` 到 `results/contact_redistribution/plans/`。下一步见 `HANDOFF.md`。
+
+
+## 10. 2026-10-25 自主会话：DexCanvas 数据集 + 翻转（orientation）任务
+- **数据集**（Step 1）：Dex-GEM/DexCanvas（HF，ODbL）111,857 条右手轨迹，每帧接触带**物体系接触点 + 世界系法向力**（已验证：力指向物体内部，
+  R p_obj + t = p_world 误差 0）。没有魔方；下载 12 个 shard（1.1 GB：banana、cube1/2、cuboid2、powerdrill、scissor、bowl）。扫描 1,275 条：
+  绝大多数是举起 + 手内旋转（中位抬高 20 cm）；桌面上的大角度重定向只有 cube2 的两条 **翻滚**（traj_00009610/9611，绕水平轴 90°，几乎不抬起）。
+- **物体系接触表示**（Step 2）：已有 schema 直接可用（p_obj、n_obj 来自 mesh 最近面、f_obj 已知、手指身份、stick/slide）；新增通用 phase 分析
+  （任意旋转轴、make/break 事件、drive/resist/support/pivot/release）。`results/dexcanvas/<traj>/`：record、phases、timeline.png、overlay.mp4。
+- **关键发现**：人翻滚立方体不是水平推侧面，而是**按下顶面远端边缘**（力仰角 −75°~−89°，3–5.5 N），再把倾斜的边向前推。离散标签 drive_rotation
+  装不下这个信息，力的方向（wrench）才装得下 —— GPT 的"功能应是 wrench 集合"在数据上得到证实。
+- **数据集级统计**（698 个旋转 phase，175 条轨迹，7 类物体）：每个旋转 phase 中位 10–15°、3 根手指接触、1 根驱动、约一半接触样本在滑动、
+  只有 6–29% 的旋转绕竖直轴 —— 人是靠许多小的"滑-再抓"步骤重定向，不是一次干净的推。
+- **学生侧泛化**（Step 3）：目标 `flip:<axis>:<deg>`（绕体轴翻 90°，成功 = 姿态测地误差 ≤ 10°）；6 个面在**世界系**里建接触几何（翻过去之后同样适用），
+  顶面可从上方**按压**，新增推方向仰角参数 `elev`；ledge（1.5 cm 高的墙）；物体 cube_dc1（8.7 cm）、bar_dc2（15×5×2.7 cm 扁条）。
+  成功判定现在排除 > 80 N 的冲击（v1/v2 有些"成功"其实是 187–239 N 的撞击）。
+- **不规则物体**（contact atlas）："面"变成 mesh 表面 patch 的类别变量：采样 4000 点 + 法向，k-means 成 24 个 patch，按静止姿态分成可推/可按/不可用，
+  每个 patch 跑同一个 wrench 筛选。banana 扁而宽，单点按压翻不动；电钻需要 839 N（可按的 patch 离翻转边太远）；cube2 0.8 N、bowl 3.8 N 可行。
+- **两种先验**：`functional_wrench`（老师测得的驱动 wrench，相对翻转方向表达后映射到学生）和 `wrench_informed`（**不用示范**，只用箱体 + 目标做
+  准静态 wrench 筛选：哪个接触族能以最小力启动绕远端底边的翻转，并考虑夹爪 pad 的几何约束）。
+- **翻滚结果**（GPU 验证，32 个 held-out 起点）：
+  | 设定 | wrench_informed | functional_wrench | functional / task-informed / goal-only / trajectory / direct |
+  |---|---|---|---|
+  | cube 平桌 K=1 | **0.53**（中位误差 9°，峰值力 33 N） | 0.00 | 全部 0.00 |
+  | cube + ledge K=1 | 0.34 / 0.16（两个 graph） | 0.00 | 全部 0.00 |
+  | bar + ledge K=1 / K=2 | 0.09 / 0.12–0.16 | 0.00 | 全部 0.00 |
+  | cube 朝机器人翻 K=1 | 0.00（先验的 h 被裁到 0.15，已修成对称边界，待 v3c 重跑） | 0.00 | 全部 0.00 |
+  一路上发现并修掉的东西：机械臂默认 PD 太硬（每毫米约 40 N，竖直按压一步就超 80 N）→ 翻转任务用柔顺增益（1e3/1e2，慢按压稳定在 7 N）；
+  推/按 waypoint 加 40 N 力限；pad 的接触带从 TCP 向上延伸，所以"抬着推"一厘米内就脱离边缘。CPU PhysX 复现 GPU 规划的按压：32 个起点 0.25（GPU 0.53）。
+- **多起点 CEM**：把种群拆成 16 个 plan × 4 起点（同预算）→ 转 90° 任务 goal-only 从 0.88 掉到 0.00，搜索广度更重要；改为 elite 再评分（每轮最好的 16 个
+  再跑 3 个起点取均值）。
+- **当前结论**：在翻滚任务上，示范贡献的是**接触族**（按顶面远端边缘），而一个 40 行的准静态筛选不用示范就能给出同样的接触族和正确的方向；
+  示范里测到的力方向（朝物体中心、几乎竖直的"弹"）对刚性 pad 反而是错的。与转 90° 任务（goal-only 不需要任何先验）正好相反。
+- **规划笔记（未实现，仅思考）**：planner 作为特权信息数据生成器 → 用成功 rollout（点云/位姿、TCP、phase 索引 → 动作）蒸馏到 diffusion / transformer 策略，
+  保留 phase/graph 作为辅助目标；agent 进一步介入：从老师旋转子 phase 数定 K、按优先级提出 graph 并说明理由、按老师 wrench 方向提出每个 phase 的推法族。
+- 干净的 v3c 重跑（柔顺臂 + 力限，7 种方法，5 个设定）和多起点检查在队列里；网页随结果更新。
