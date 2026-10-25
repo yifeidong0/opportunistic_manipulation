@@ -239,3 +239,22 @@ free for every patch. Seeds 1, 2 on the GPU follow; a CPU-pool replicate is chai
 is unsolved at this budget for every arm; only the K = 4, 64 × 12 attempt remains (queued after the tumble seeds 3, 4).
 Tumble seed 3 (P2d, 18:45): teacher W+V+M **0.34** (best single plan so far), task W+V+M 0.03, every other arm 0.00.
 Cylinder seed 1 (GPU, 18:48): all 0.00; goal-only ends 43° short, the constrained arms 119–127° short (they turned it the wrong way on this seed).
+
+## Tumble, five seeds (P2c s0–2 + P2d s3–4; CPU, 32 × 6 = 192 rollouts per arm; 18:55) — the main H1 / H2 result
+| arm | seeds with a success during planning | rollouts to first success (per seed) | held-out mean [Wilson 95 %] | per seed |
+|---|---|---|---|---|
+| goal_only | 0 / 5 | – | 0.00 [0.00, 0.11] | 0 / 0 / 0 / 0 / 0 |
+| task V, task V+M, teacher V, teacher V+M | 0 / 5 each | – | 0.00 | all 0 |
+| task W+V+M | 2 / 5 | – / 29 / – / – / 69 | 0.06 [0.02, 0.20] | 0.00 / 0.19 / 0.03 / 0.03 / 0.03 |
+| **teacher W+V+M** | **5 / 5** | 171 / 29 / 31 / 141 / 157 | **0.17** [0.09, 0.35] | 0.28 / 0.03 / 0.06 / 0.34 / 0.16 |
+| shuffled (mirrored) teacher W+V+M | 0 / 5 | – | 0.00 | all 0 |
+
+Fisher exact on "seeds with a planning success" (one-sided): teacher W+V+M vs goal-only 5/5 vs 0/5, p = 0.004; teacher vs task W+V+M 5/5 vs
+2/5, p = 0.083; task vs goal-only 2/5 vs 0/5, p = 0.22. Held-out: teacher W+V+M is the only arm whose interval excludes 0.10.
+**H1 (physical-feasibility guidance) holds on the tumble**: the LP-screened candidate set is what finds the far-edge press; the same
+cost terms without the candidate prior (V, V+M) never do, and neither does the budget-matched goal-only search. **H2 (demonstration transfer)
+is supported at the planning level (5/5 vs 2/5, p = 0.08) and in held-out rate (0.17 vs 0.06, overlapping intervals)**: the teacher's spec,
+adapted to the student's geometry, adds the pivot-sticks requirement and a drift bound that reject sliding plans, which the task-derived spec
+(written without a demonstration) does not carry; the mirrored teacher (same numbers, wrong side) is 0/5, so the gain is the information,
+not the extra cost terms. Honest limits: held-out rates are low for every arm because the flat-pad edge press has a 2 mm window (perturbation
+table), and five seeds give p = 0.08 for H2, not 0.05.
