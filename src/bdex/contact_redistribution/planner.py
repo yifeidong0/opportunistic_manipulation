@@ -126,6 +126,7 @@ class PlannerConfig:
     w_m: float = 1.0
     w_w: float = 0.5
     top_n: int = 8
+    atlas: dict | None = None               # mesh contact atlas (p, n, t1, t2, spread, pushable mask); faces 6.. index its patches
     init_std: dict = field(default_factory=lambda: dict(s=0.5, h=0.2, delta=0.6, dist=0.05, psi=1.8, elev=0.35))
 
 
@@ -150,6 +151,8 @@ class CEMPlanner:
         self.goal_yaw = float(sim.goal_yaw)
         self.tool_mode = bool(getattr(sim, "tool_mode", False))
         self.n_faces = 6 if getattr(sim, "goal_type", "yaw") == "flip" else 4     # +z/-z faces become pushable after a tumble
+        if pc.atlas is not None:
+            self.n_faces = 6 + len(pc.atlas["p"])                                # box faces + mesh patches (patches carry the geometry for non-boxes)
         self.log = []
 
     # -- proposal prior ------------------------------------------------------------------------------------------
@@ -158,6 +161,10 @@ class CEMPlanner:
         face_p = np.full((K, self.n_faces), 1.0 / self.n_faces)
         if self.n_faces == 6:
             face_p[:, 5] = 0.05; face_p /= face_p.sum(1, keepdims=True)      # the bottom face is never pushable; the top face can be pressed
+        if self.pc.atlas is not None:
+            push = np.asarray(self.pc.atlas.get("pushable", [1] * len(self.pc.atlas["p"])), float)
+            face_p[:, :6] = 0.0; face_p[:, 6:] = push / max(push.sum(), 1e-9)   # mesh object: only its patches are contact candidates
+            face_p += 1e-6; face_p /= face_p.sum(1, keepdims=True)
         mu = np.zeros((K, 6)); sd = np.zeros((K, 6))
         for k in range(K):
             mu[k] = [0.0, 0.5, 0.0, 0.08, 0.0, 0.0]
@@ -193,8 +200,16 @@ class CEMPlanner:
                 face_p[0, int(f)] += 0.8 / len(faces)
             face_p[0] /= face_p[0].sum()
             arr = np.array([[c["s"], c["h"], c["delta"], c["elev"]] for c in top])
-            mu[0] = [float(arr[:, 0].mean()), float(arr[:, 1].mean()), float(arr[:, 2].mean()), 0.08, 0.0, float(arr[:, 3].mean()) if self.n_faces == 6 else 0.0]
-            sd[0] = [max(0.15, float(arr[:, 0].std())), max(0.06, float(arr[:, 1].std())), 0.8, 0.04, sd[0][4], (0.35 if self.n_faces == 6 else 0.0)]
+            # location from the LP (where a feasible lever exists); DIRECTION from V (push toward where the object should move): the LP's
+            # force direction is a relaxation artefact (it maximises moment per unit normal force) and misled the physics in the first runs
+            V = self.pc.wvm["phases"][0].get("V", {}); tip = np.asarray(V.get("tip_world", [1.0, 0, 0]), float)
+            press = bool(np.mean([c["kind"] == "press" for c in top]) > 0.5)
+            if press:
+                delta_mu = float(np.arctan2(tip[1], tip[0])); elev_mu = 0.5
+            else:
+                delta_mu = 0.0; elev_mu = 0.0
+            mu[0] = [float(arr[:, 0].mean()), float(arr[:, 1].mean()), delta_mu, 0.10, 0.0, elev_mu if self.n_faces >= 6 else 0.0]
+            sd[0] = [max(0.15, float(arr[:, 0].std())), max(0.06, float(arr[:, 1].std())), 0.8, 0.04, sd[0][4], (0.35 if self.n_faces >= 6 else 0.0)]
         if m == "wrench_informed" and self.n_faces == 6:
             # physics-derived prior, no teacher: the wrench screen's cheapest feasible push family for this box and goal
             from bdex.contact_redistribution.wrench import wrench_prior
@@ -217,8 +232,8 @@ class CEMPlanner:
             toward_wall = -self.wall_normal
             scores = (Rw @ FACE_DIRS.T).T @ toward_wall      # faces whose outward normal points away from the wall
             pref = np.exp(-3 * scores); pref /= pref.sum()
-            pref = np.concatenate([pref, [0.25, 0.02][:self.n_faces - 4]]); pref /= pref.sum()
-            face_p[0] = 0.7 * pref + 0.3 / self.n_faces
+            pref = np.concatenate([pref, [0.25, 0.02][:max(0, min(2, self.n_faces - 4))], np.zeros(max(0, self.n_faces - 6))]); pref /= pref.sum()
+            face_p[0] = (0.7 * pref + 0.3 / self.n_faces) if self.pc.atlas is None else face_p[0]
         return face_p, mu, sd
 
     def map_wrench_to_student(self, w):

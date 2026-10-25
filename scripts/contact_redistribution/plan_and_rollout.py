@@ -54,13 +54,13 @@ def heldout_verify(planner: PL.CEMPlanner, P, seeds):
     return summ, out
 
 
-def record_video(cfg_kw, P, seed, path, title, steps=200, backend="physx_cpu"):
+def record_video(cfg_kw, P, seed, path, title, steps=200, backend="physx_cpu", atlas=None):
     """Replay a plan on a 1-env render environment (its own outcome is shown in the label). Orientation goals are replayed on the GPU
     backend they were planned on (CPU PhysX resolves the edge press differently)."""
     env = make_env(1, backend, render=True, **cfg_kw)
     u = env.unwrapped
     fg = json.loads((CFG_DIR / "finger_geometry.json").read_text())
-    runner = PlanRunner(env, u.dims, fg)
+    runner = PlanRunner(env, u.dims, fg); runner.set_atlas(atlas)
     env.reset(seed=int(seed))
     runner.set_plans(torch.as_tensor(P[None]))
     frames = []
@@ -97,6 +97,7 @@ def main():
     ap.add_argument("--dist-max", type=float, default=0.16, help="upper bound of the push distance per phase (m)")
     ap.add_argument("--starts", type=int, default=1, help="starts per candidate plan inside the CEM (cost = mean); pop/starts unique plans per iteration")
     ap.add_argument("--wvm-top", type=int, default=8, help="wvm_*: number of LP-feasible candidates that seed the first phase")
+    ap.add_argument("--atlas", default=None, help="mesh contact atlas for a non-box object: mesh:<stl path>[:ry90]; patches become the contact candidates")
     ap.add_argument("--goal-yaw", type=float, default=None, help="goal yaw in degrees (default: config)")
     ap.add_argument("--goal", default=None, help="orientation goal: flip:<x|y>:<deg> (tumble about a body axis); default: yaw goal")
     ap.add_argument("--phases", default="auto", choices=["auto", "yaw", "general"], help="phase inference: general = any rotation axis (DexCanvas)")
@@ -129,7 +130,22 @@ def main():
     if a.goal is not None:
         cfg_kw["goal"] = a.goal
     from bdex.contact_redistribution.sim_pool import BatchedSim, PoolSim
-    sim = PoolSim(cfg_kw, a.pop, a.workers, steps=a.steps) if a.backend == "cpu" else BatchedSim(make_env(a.pop, "physx_cuda", render=False, **cfg_kw), steps=a.steps)
+    atlas_obj, atlas_d = None, None
+    if a.atlas:
+        import trimesh
+        from bdex.contact_redistribution.contacts import ContactAtlas
+        parts = a.atlas.split(":"); mesh = trimesh.load(parts[1], force="mesh")
+        if len(parts) > 2 and parts[2] == "ry90":
+            mesh.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [0, 1, 0]))
+        mesh.apply_translation(-mesh.centroid)
+        atlas_obj = ContactAtlas.from_mesh(mesh); atlas_d = atlas_obj.runner_dict()
+        (out / "atlas.json").write_text(json.dumps(atlas_obj.to_dict(), indent=1))
+        print(f"atlas: {len(atlas_obj.contacts)} patches, {int(sum(atlas_d['pushable']))} pushable", flush=True)
+    if a.backend == "cpu":
+        sim = PoolSim(dict(cfg_kw, atlas=atlas_d) if atlas_d else cfg_kw, a.pop, a.workers, steps=a.steps)
+    else:
+        env_ = make_env(a.pop, "physx_cuda", render=False, **cfg_kw); env_._bdex_atlas = atlas_d
+        sim = BatchedSim(env_, steps=a.steps)
     fg = json.loads((CFG_DIR / "finger_geometry.json").read_text())
     sources = PL.student_sources(cfg, a.wall, a.effector)
     graphs = PL.agent_propose(sources, req, phases) if a.proposer == "agent" else PL.enumerate_graphs(sources, req)
@@ -158,7 +174,7 @@ def main():
         for ph in t_spec.phases:
             ph["V"]["axis_world"] = axis_signed.tolist(); ph["V"]["tip_world"] = (np.cross(axis_signed, [0, 0, 1.0]) / (np.linalg.norm(np.cross(axis_signed, [0, 0, 1.0])) + 1e-9)).tolist() if goal_type == "flip" else [1.0, 0, 0]
             ph["V"]["angle_rad"] = abs(angle)
-        atlas = ContactAtlas.from_box(dims.tolist())
+        atlas = atlas_obj if atlas_obj is not None else ContactAtlas.from_box(dims.tolist())
         Rw0 = np.eye(3); pw0 = np.array([cfg["task"]["start_xy"][0], cfg["task"]["start_xy"][1], dims[2] / 2])
         for src in ("teacher", "task", "shuffled"):
             for level in ("V", "VM", "WVM"):
@@ -199,7 +215,7 @@ def main():
                 # baselines do not use functional assignments: one unconstrained run (the graph is irrelevant to their cost)
                 continue
             pc = PL.PlannerConfig(method=method, K=a.K, pop=a.pop, iters=a.iters, seed=a.seed, steps=a.steps, dist_max=a.dist_max, starts=a.starts,
-                                  wvm=wvm_specs.get(method), candidates=wvm_cands.get(method), top_n=a.wvm_top)
+                                  wvm=wvm_specs.get(method), candidates=wvm_cands.get(method), top_n=a.wvm_top, atlas=atlas_d)
             pf = out / f"{method}_{g.graph_id.replace('+', '_')}.json"
             if pf.exists():      # resume: a finished (method, graph) run is reused, never recomputed
                 sp = StudentPlan.load(pf)
@@ -239,7 +255,7 @@ def main():
             except Exception:
                 pass
             vbackend = "physx_cuda" if (a.goal and a.backend == "cuda") else "physx_cpu"
-            v = record_video(cfg_kw, np.array(r["P"], np.float32), vseed, vd / f"{method}.mp4", f"{method} / {r['best_graph']} / {a.cuboid} {a.effector} {a.wall}", steps=a.steps, backend=vbackend)
+            v = record_video(cfg_kw, np.array(r["P"], np.float32), vseed, vd / f"{method}.mp4", f"{method} / {r['best_graph']} / {a.cuboid} {a.effector} {a.wall}", steps=a.steps, backend=vbackend, atlas=atlas_d)
             r["video"] = dict(path=str(vd / f"{method}.mp4"), **v)
         (out / "plans.json").write_text(json.dumps(results, indent=1))
     print(json.dumps({m: dict(best_graph=r["best_graph"], heldout_success=r["heldout"]["success_rate"], yaw=r["heldout"]["yaw_err_deg_mean"]) for m, r in results["methods"].items()}, indent=1))

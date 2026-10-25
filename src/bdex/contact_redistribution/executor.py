@@ -201,6 +201,14 @@ class PlanRunner:
         self.phase_start_yaw = torch.zeros(self.n, 3, device=self.dev)
         self.phase_start_q = torch.zeros(self.n, 3, 4, device=self.dev); self.phase_start_q[..., 0] = 1.0
         self.goal_type = getattr(self.u, "goal_type", "yaw")
+        self.atlas = None                                          # optional mesh contact atlas: faces >= 6 index its patches
+
+    def set_atlas(self, atlas: dict | None):
+        """atlas: dict with lists p (N,3) object-frame points, n (N,3) outward normals, t1, t2 (N,3) tangents, spread (N,) metres."""
+        if atlas is None:
+            self.atlas = None; return
+        t = lambda k: torch.as_tensor(np.asarray(atlas[k], np.float32), device=self.dev)
+        self.atlas = dict(p=t("p"), n=t("n"), t1=t("t1"), t2=t("t2"), spread=t("spread"))
         self.finished = torch.zeros(self.n, dtype=torch.bool, device=self.dev)
         self.wall_in_phase = torch.zeros(self.n, 3, dtype=torch.bool, device=self.dev)
         self.yaw_in_phase = torch.zeros(self.n, 3, device=self.dev)
@@ -234,7 +242,8 @@ class PlanRunner:
         from bdex.envs.cube_contact_transfer import quat_to_euler_zyx
         ar = torch.arange(self.n, device=self.dev)
         P = self.params[ar, k.clamp(max=self.K - 1)]
-        face = P[:, 0].long().clamp(0, 5)
+        face_raw = P[:, 0].long()
+        face = face_raw.clamp(0, 5)
         s, h, delta, dist, speed, psi = P[:, 1], P[:, 2], P[:, 3], P[:, 4], P[:, 5], P[:, 6]
         self._dist = dist
         self._elev = P[:, 7]
@@ -271,6 +280,20 @@ class PlanRunner:
         top = vertical_face & ~bottom_face
         c = torch.where(top[:, None], c_top, c)
         u = torch.where(top[:, None], u_top, u)
+        if self.atlas is not None:                         # mesh patches: contact point and normal from the atlas, offsets in the patch plane
+            patch = face_raw >= 6
+            if patch.any():
+                idx = (face_raw - 6).clamp(0, self.atlas["p"].shape[0] - 1)
+                p_o = self.atlas["p"][idx] + self.atlas["t1"][idx] * (s * self.atlas["spread"][idx])[:, None] + self.atlas["t2"][idx] * ((2 * h - 1) * self.atlas["spread"][idx])[:, None]
+                c_p = pc + (R @ p_o[..., None]).squeeze(-1)
+                n_p = (R @ self.atlas["n"][idx][..., None]).squeeze(-1)
+                n_ph = n_p.clone(); n_ph[:, 2] = 0.0; hz = torch.linalg.norm(n_ph, dim=-1); n_ph = n_ph / hz.clamp(min=1e-6)[:, None]
+                top_p = n_p[:, 2] >= 0.5; bottom_p = n_p[:, 2] <= -0.5
+                n_in_p = -n_ph
+                u_side = torch.stack([cz * n_in_p[:, 0] - sz * n_in_p[:, 1], sz * n_in_p[:, 0] + cz * n_in_p[:, 1], torch.zeros_like(cz)], -1)
+                u_p = torch.where(top_p[:, None], u_top, u_side)
+                c = torch.where(patch[:, None], c_p, c); u = torch.where(patch[:, None], u_p, u)
+                top = torch.where(patch, top_p, top); bottom_face = torch.where(patch, bottom_p, bottom_face)
         self._top = top
         # TCP yaw: with psi = 0 the TCP y axis is the push direction (jaw: leading outer finger face); a tool may be
         # turned by psi about the vertical, its functional centre stays at the contact point.

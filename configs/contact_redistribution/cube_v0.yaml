@@ -45,6 +45,7 @@ cuboids:                           # footprint edges all exceed the usable jaw o
   cuboid_02: {L: 0.150, W: 0.095, H: 0.045, mass: 0.28, static_friction: 0.5, dynamic_friction: 0.45, color: [0.35, 0.55, 0.82, 1]}
   cube_dc1: {L: 0.087, W: 0.087, H: 0.081, mass: 0.30, static_friction: 0.5, dynamic_friction: 0.45, color: [0.80, 0.45, 0.30, 1]}    # DexCanvas cube1 extents
   bar_dc2: {L: 0.151, W: 0.052, H: 0.027, mass: 0.15, static_friction: 0.5, dynamic_friction: 0.45, color: [0.45, 0.70, 0.40, 1]}     # DexCanvas cuboid2 extents (flat bar)
+  cyl_dc1: {shape: cylinder, L: 0.151, W: 0.0715, H: 0.0715, radius: 0.03575, mass: 0.35, static_friction: 0.5, dynamic_friction: 0.45, color: [0.60, 0.45, 0.75, 1]}   # DexCanvas cylinder1, lying with its axis along x
   marker: {half: [0.012, 0.012, 0.002], offset_frac: [0.55, 0.0], color: [0.1, 0.1, 0.1, 1]}   # asymmetric top marker (visual only)
 
 task:

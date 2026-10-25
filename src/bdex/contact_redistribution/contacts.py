@@ -92,7 +92,13 @@ class ContactAtlas:
             t1 = np.cross(n, a); t1 /= np.linalg.norm(t1); t2 = np.cross(n, t1)
             out.append(Contact(len(out), p.round(5).tolist(), n.round(4).tolist(), t1.round(4).tolist(), t2.round(4).tolist(), list(footprint), "patch",
                                patch_spread=float(np.linalg.norm(pts[m] - p, axis=1).mean())))
-        return cls(out, mesh=mesh)
+        return cls(out, dims=mesh.extents.tolist(), mesh=mesh)
+
+    def runner_dict(self, R=np.eye(3)):
+        """Tensors for PlanRunner.set_atlas / PlannerConfig.atlas: points, normals, tangents, patch spread, pushable mask (resting pose R)."""
+        return dict(p=[c.p_obj for c in self.contacts], n=[c.n_obj for c in self.contacts], t1=[c.t1_obj for c in self.contacts], t2=[c.t2_obj for c in self.contacts],
+                    spread=[max(c.patch_spread, 0.01) if c.kind == "patch" else 0.02 for c in self.contacts],
+                    pushable=[0.0 if self.pushable(c, R) is None else 1.0 for c in self.contacts])
 
     # ---------------------------------------------------------------- queries
     def world(self, c: Contact, R, p):

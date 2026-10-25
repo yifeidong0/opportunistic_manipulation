@@ -90,7 +90,7 @@ class CubeContactTransferEnv(BaseEnv):
         if goal and goal.startswith("flip"):
             _, ax, deg = goal.split(":")
             self.goal_type = "flip"
-            self.goal_axis = {"x": np.array([1.0, 0, 0]), "y": np.array([0, 1.0, 0])}[ax]
+            self.goal_axis = {"x": np.array([1.0, 0, 0]), "y": np.array([0, 1.0, 0]), "z": np.array([0, 0, 1.0])}[ax]
             self.goal_yaw = np.deg2rad(float(deg))
         self.heldout = heldout
         self.small_gpu_mem = small_gpu_mem
@@ -191,10 +191,17 @@ class CubeContactTransferEnv(BaseEnv):
         for i in range(self.num_envs):
             b = self.scene.create_actor_builder()
             mat = sapien.pysapien.physx.PhysxMaterial(float(mu[i]), float(mu[i] * cub["dynamic_friction"] / cub["static_friction"]), 0.0)
-            b.add_box_collision(half_size=half.tolist(), material=mat)
-            b.add_box_visual(half_size=half.tolist(), material=sapien.render.RenderMaterial(base_color=cub["color"]))
-            b.add_box_visual(sapien.Pose(p=[mk["offset_frac"][0] * half[0], mk["offset_frac"][1] * half[1], half[2] + mk["half"][2]]),
-                             half_size=mk["half"], material=sapien.render.RenderMaterial(base_color=mk["color"]))
+            if cub.get("shape") == "cylinder":          # lying cylinder, axis along the object x (SAPIEN's cylinder axis)
+                r = float(cub["radius"]); hl = float(cub["L"]) / 2
+                b.add_cylinder_collision(radius=r, half_length=hl, material=mat)
+                b.add_cylinder_visual(radius=r, half_length=hl, material=sapien.render.RenderMaterial(base_color=cub["color"]))
+                b.add_box_visual(sapien.Pose(p=[hl * 0.6, 0.0, r + mk["half"][2]]), half_size=mk["half"], material=sapien.render.RenderMaterial(base_color=mk["color"]))
+                I = m * np.array([0.5 * r ** 2, (3 * r ** 2 + (2 * hl) ** 2) / 12, (3 * r ** 2 + (2 * hl) ** 2) / 12])
+            else:
+                b.add_box_collision(half_size=half.tolist(), material=mat)
+                b.add_box_visual(half_size=half.tolist(), material=sapien.render.RenderMaterial(base_color=cub["color"]))
+                b.add_box_visual(sapien.Pose(p=[mk["offset_frac"][0] * half[0], mk["offset_frac"][1] * half[1], half[2] + mk["half"][2]]),
+                                 half_size=mk["half"], material=sapien.render.RenderMaterial(base_color=mk["color"]))
             b.set_mass_and_inertia(m, sapien.Pose(), I.tolist())
             b.initial_pose = sapien.Pose(p=[0.3, -0.4, half[2]])
             b.set_scene_idxs([i])

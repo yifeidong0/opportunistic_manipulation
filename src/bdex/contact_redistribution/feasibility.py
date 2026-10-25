@@ -127,7 +127,9 @@ def screen_phase(W_required: dict, V: dict, M: dict, atlas: ContactAtlas, Rw, pw
     axis = np.asarray(V["axis_world"], float); tip = np.asarray(V["tip_world"], float)
     tumble = goal_type == "flip"
     dims = atlas.dims
-    # pivot edge (world) for the student's object: lowest edge toward tip
+    if atlas.mesh is not None and dims is None:
+        dims = atlas.mesh.extents.tolist()
+    # pivot edge (world) for the student's object: lowest edge toward tip (bounding box; for a mesh the box of its extents)
     L, W, H = dims
     corners = np.array([[sx * L / 2, sy * W / 2, sz * H / 2] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)])
     cw = (Rw @ corners.T).T + pw
@@ -163,7 +165,8 @@ def screen_phase(W_required: dict, V: dict, M: dict, atlas: ContactAtlas, Rw, pw
             delta = float(np.arctan2(n_in[0] * dh[1] - n_in[1] * dh[0], n_in @ dh))
             elev = float(np.clip(np.arctan2(d[2], np.linalg.norm(d[:2])), -0.3, 0.1))     # pad geometry: a side push may not rise faster than 0.1 rad
         feasible = F <= f_max
-        out.append(Candidate(c.cid, kind, c.face, c.s, c.h, c.p_obj, c.n_obj, delta, elev, F, [tau_min, tau_hi], mg, feasible, "ok" if feasible else "needs more than f_max"))
+        face_id = c.face if c.face >= 0 else 6 + c.cid          # mesh patches are addressed as faces 6.. by the executor
+        out.append(Candidate(c.cid, kind, face_id, c.s, c.h, c.p_obj, c.n_obj, delta, elev, F, [tau_min, tau_hi], mg, feasible, "ok" if feasible else "needs more than f_max"))
     feas = sorted([c for c in out if c.feasible], key=lambda c: (c.F, -c.margin))
     return feas + [c for c in out if not c.feasible]          # all feasible candidates, best first (the caller takes top_n for the prior)
 

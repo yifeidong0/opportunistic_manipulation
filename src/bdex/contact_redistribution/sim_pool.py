@@ -38,6 +38,7 @@ class BatchedSim:
         self.env, self.u = env, env.unwrapped
         fg = finger_geom or json.loads((CFG_DIR / "finger_geometry.json").read_text())
         self.runner = PlanRunner(env, self.u.dims, fg, effector_offset)
+        self.runner.set_atlas(getattr(env, "_bdex_atlas", None))
         self.n = self.u.num_envs
         self.dims = np.asarray(self.u.dims, np.float32)
         self.goal_yaw = float(self.u.goal_yaw)
@@ -74,10 +75,12 @@ def _init_worker(cfg_kw, steps):
     signal.signal(signal.SIGINT, signal.SIG_IGN)      # only the parent decides when workers stop (tool-call interrupts
     torch.set_num_threads(1)                           # otherwise reach the whole process group)
     from bdex.contact_redistribution.executor import PlanRunner
+    cfg_kw = dict(cfg_kw); atlas = cfg_kw.pop("atlas", None)
     env = make_env(1, "physx_cpu", render=False, **cfg_kw)
     u = env.unwrapped
     fg = json.loads((CFG_DIR / "finger_geometry.json").read_text())
-    _W.update(env=env, u=u, runner=PlanRunner(env, u.dims, fg), steps=steps)
+    runner = PlanRunner(env, u.dims, fg); runner.set_atlas(atlas)
+    _W.update(env=env, u=u, runner=runner, steps=steps)
 
 
 def _run_one(job):
@@ -102,6 +105,7 @@ class PoolSim:
             raise RuntimeError("PoolSim must be created in the main process only (scripts need an `if __name__ == '__main__':` guard; "
                                "spawned workers re-import the main module)")
         self.cfg_kw, self.n, self.steps = dict(cfg_kw), n, steps
+        cfg_kw = {k: v for k, v in cfg_kw.items() if k != "atlas"}
         self.workers = workers or max(1, min(n, int(os.environ.get("BDEX_WORKERS", "16"))))
         cfg = __import__("yaml").safe_load((CFG_DIR / "cube_v0.yaml").read_text())
         cub = cfg["cuboids"][cfg_kw.get("cuboid") or cfg["task"]["cuboid"]]
