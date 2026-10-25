@@ -64,6 +64,7 @@ def sec_p0():
 def main():
     (OUT / "media").mkdir(parents=True, exist_ok=True)
     p1 = (R / "p1_lp_check.html").read_text() if (R / "p1_lp_check.html").exists() else "<p class='note'>P1 not run.</p>"
+    media(R / "p1_candidates.png", "p1_candidates.png"); media(R / "p2_ablation.png", "p2_ablation.png")
     p2 = (R / "p2_ablation.html").read_text() if (R / "p2_ablation.html").exists() else "<p class='note'>P2 not run.</p>"
     p3 = (R / "p3_cylinder.html").read_text() if (R / "p3_cylinder.html").exists() else "<p class='note'>P3 not run.</p>"
     if (R / "p4_video.json").exists():        # manifest: [{"mp4": path, "caption": text, "note": optional html}]

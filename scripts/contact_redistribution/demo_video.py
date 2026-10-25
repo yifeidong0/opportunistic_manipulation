@@ -159,7 +159,8 @@ def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goa
             seg = "push"
         elif seg == "push" and tag > 2 and f < 0.5:
             seg = "retreat"
-        frames.append(frame(env, j))
+        img = frame(env, j).copy(); img[img.max(-1) < 6] = (226, 226, 229)       # unlit sky beyond the ground -> light grey
+        frames.append(img)
         err = float(info["yaw_err_deg"][j])
         meta.append(dict(t=t / 20.0, rot=goal_deg - err, tau=f * lever, f=f, err=err, success=bool(info["success"][j]), seg=seg, kind=kind,
                          wall=bool(runner.wall_in_phase[j].any()) if hasattr(runner, "wall_in_phase") else False))
@@ -231,10 +232,10 @@ def compose(left, lmeta, right, rmeta, info, out, fps=24):
         dr.text((x, py + 210), "student: %.3f N m estimate  (required onset %.3f N m)   band = W_required [1, %.1f] x onset" % (rm["tau"], info["tau_req_s"], info["ratio_s"]), fill=C_S, font=font(17))
         dr.text((x, py + 234), "student moment = |contact force| x lever arm to the support edge (estimate)", fill=INK2, font=font(14))
         x = 2 * cw + 24; yy = py + 50
-        dr.text((x, yy), "teacher: %d finger contacts" % len(lm["contacts"]), fill=C_T, font=font(18, True)); yy += 28
+        dr.text((x, yy), "teacher: %d finger%s" % (len(lm["contacts"]), "" if len(lm["contacts"]) == 1 else "s"), fill=C_T, font=font(18, True)); yy += 28
         for f, mag in sorted(lm["contacts"], key=lambda z: -z[1])[:5]:
             dr.ellipse([x, yy + 4, x + 14, yy + 18], fill=COL[f]); dr.text((x + 22, yy), "%-7s %5.1f N" % (f, mag), fill=INK, font=font(17)); yy += 24
-        yy = py + 50; xs = x + 250
+        yy = py + 50; xs = x + 270
         dr.text((xs, yy), "student: pad + passive sources", fill=C_S, font=font(18, True)); yy += 28
         dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=C_S); dr.text((xs + 22, yy), "pad (%s)  %5.1f N" % (rm["kind"], rm["f"]), fill=INK, font=font(17)); yy += 24
         dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=(120, 120, 120)); dr.text((xs + 22, yy), "table edge: pivot (passive, sticks)", fill=INK, font=font(17)); yy += 24

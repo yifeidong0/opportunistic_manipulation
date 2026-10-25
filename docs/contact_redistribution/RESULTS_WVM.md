@@ -85,3 +85,17 @@ finds a plan that passes its own rollout but scores 0.12 on 32 held-out starts (
 truncates the push against the wall at the moment the wall reaction rises, so the plans the CEM converges to are brittle. Decision: the force stop
 (like the compliant gains) applies to orientation goals only; yaw pushes are not force-limited (executor, config comment). The P2c yaw queue (not
 started yet) uses pop 64 × 6, the budget at which goal_only is known to solve the task, so the arms are compared on a solvable task.
+
+### Perturbation robustness of the first CPU-verified tumble plan (14:55, `scripts/contact_redistribution/perturb_check.py`, 16 CPU held-out starts)
+| condition | success | median error | max force |
+|---|---|---|---|
+| nominal | 0.25 | 29° | 99 N |
+| contact point +2 mm / −2 mm | 0.00 / 0.00 | 90° / 90° | 111 / 94 N |
+| friction −0.1 / +0.1 | 0.25 / 0.25 | 30° / 29° | 99 / 99 N |
+| solver position iterations ×2 | 0.00 | 90° | 91 N |
+
+The plan keeps its success under friction changes but not under a 2 mm shift of the press point or a different solver iteration count:
+the far-edge press works in a narrow geometric window (the pad must load the far edge without slipping over it), and that window is set by
+the contact solver. This is the same fragility the earlier GPU-planned presses showed when re-checked on CPU; it is a property of the
+edge-press strategy with a flat pad, not of the prior. Reported as is; a robust tumble would need a press that tolerates ±2 mm
+(a wider pad, a ledge, or a slower loading), which is the student's execution problem, not the transfer's.
