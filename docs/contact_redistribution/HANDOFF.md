@@ -1,4 +1,11 @@
-# HANDOFF — 2026-10-25 20:00 CET (WVM stage: experiments complete except the GPU replicate; supersedes the 16:10 and 10:45 headers below)
+# HANDOFF — 2026-10-25 21:15 CET (WVM stage; supersedes the 20:00, 16:10 and 10:45 headers below)
+
+User directions received 21:00 and in progress: (a) **teachers must be non-prehensile table-top demonstrations** (pushing, pivoting, reorienting) —
+the in-hand turn 9596 is being replaced; cube/cuboid shards 275, 300, 425, 600, 625, 850 are being downloaded and scanned for table-top turns
+(`results/dexcanvas/scan.csv`, filter z_max < 0.07, dz < 0.04, large rotation); the yaw teacher arms and the turn clips must then be redone with
+such a teacher; (b) **same-object control**: `cube_dc2` (the 9611 teacher's own 5.2 cm cube) runs as the student object (`jobs/p2h_dc2.txt`,
+chained after tumble seeds 10–19, `jobs/p2g_tumble.txt`); (c) all docs under `docs/contact_redistribution` updated to this state (METHOD §10,
+PLAN / AUDIT / DESIGN / VIDEO_ANNOTATION / RESULTS_DEXCANVAS headers, README commands).
 
 Read first: `docs/contact_redistribution/RESULTS_WVM.md` (chronological, every number), `RESULTS_ZH.md` §11, page https://claude.ai/artifact/9fa8YZJc8KcD8X68VL6i6e
 (v13; builder `scripts/contact_redistribution/build_wvm_page.py`, clips via `results/wvm/p4_video.json`).
