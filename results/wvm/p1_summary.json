@@ -1,0 +1,52 @@
+{
+ "cube_task": {
+  "n_feasible": 20,
+  "n_total": 270,
+  "lp_seconds": 0.25806760787963867,
+  "false_rejection": 0.0,
+  "tau_required": [
+   0.12802049961593848,
+   0.38406149884781543
+  ]
+ },
+ "cube_teacher": {
+  "n_feasible": 20,
+  "n_total": 270,
+  "lp_seconds": 0.2559046745300293,
+  "false_rejection": 0.0,
+  "tau_required": [
+   0.12802049961593848,
+   0.38406149884781543
+  ]
+ },
+ "cube_ledge": {
+  "n_feasible": 148,
+  "n_total": 270,
+  "lp_seconds": 0.4763941764831543,
+  "false_rejection": 0.0,
+  "tau_required": [
+   0.12802049961593848,
+   0.38406149884781543
+  ]
+ },
+ "c01_yaw_task": {
+  "n_feasible": 224,
+  "n_total": 270,
+  "lp_seconds": 0.7005109786987305,
+  "false_rejection": 0.0,
+  "tau_required": [
+   0.047886593325402675,
+   0.14365977997620802
+  ]
+ },
+ "c01_yaw_teacher": {
+  "n_feasible": 224,
+  "n_total": 270,
+  "lp_seconds": 0.6993978023529053,
+  "false_rejection": 0.0,
+  "tau_required": [
+   0.047886593325402675,
+   0.14365977997620802
+  ]
+ }
+}

@@ -1,6 +1,6 @@
 # (W, V, M) stage — results log (started 2026-10-25 11:30 CET)
 
-Plan: `~/.claude/plans/pasted-content-id-5ea5-what-is-piped-pie.md` (third version). Page: results/wvm_site/index.html (new artifact, link below once published).
+Plan: `~/.claude/plans/pasted-content-id-5ea5-what-is-piped-pie.md` (third version). Page: results/wvm_site/index.html → https://claude.ai/artifact/9fa8YZJc8KcD8X68VL6i6e (new artifact; the old page is untouched).
 Hypotheses: H1 physical-feasibility guidance (constraint screening reduces simulated search); H2 demonstration transfer (teacher constraints
 carry information the goal + physics cannot derive). Arms: goal_only; wvm_task_{V,VM,WVM}; wvm_teacher_{V,VM,WVM}; wvm_shuffled_WVM.
 
@@ -22,3 +22,23 @@ with per-unit normalisation, rotation-rate and drift inequalities; M: required s
 
 Verdict: the extraction is consistent with the kinematics and the measured forces (signs, onset directions, braking regime). What transfers is
 τ_onset + the V subspace + the pivot requirement; the demonstrated force directions are embodiment-specific and stay diagnostic.
+
+## P1 — is the LP relaxation reliable? (12:40, `scripts/contact_redistribution/wvm_p1.py`, `src/bdex/contact_redistribution/feasibility.py`)
+LP per candidate (box atlas 6 faces × 5 × 9 = 270): active force at the candidate inside a wide cone (71°, the pad can orient; the executor
+realises the direction), passive table / pivot-edge / wall points unilateral with friction cones, force balance with gravity, moment about
+the pivot along the axis = τ_min, **passive contacts may only resist the demanded rotation** (their moment ≤ 0; without this rule the table's
+friction "drove" the yaw at 0 N), yaw: table tangential forces excluded from the moment row (folded into τ_min as the friction moment).
+Three fixes were needed before the known-plan test passed (passive-resist rule, full feasible list instead of a truncated one, wide cone).
+
+| case | feasible / 270 | LP time | known successful plans rejected | cheapest family |
+|---|---|---|---|---|
+| cube tumble, task spec, plain table | 20 | 0.3 s | 0 / 4 | far-edge top press, 3.8 N |
+| cube tumble, teacher (9610) V+M on the student cube | 20 | 0.3 s | 0 / 4 | far-edge top press, 3.8 N |
+| cube tumble with ledge | 148 | 0.5 s | 0 / 4 | side push at the top toward the ledge, 0.8 N (press 1.1 N) |
+| cuboid_01 yaw +90° with wall, task spec | 224 | 0.7 s | 0 / 4 | pushes on all four side faces, 0.2–0.3 N |
+| cuboid_01 yaw, teacher spec (synthetic) | 224 | 0.7 s | 0 / 4 | same |
+
+Reading: for the tumble the relaxation is selective (20 of 270, all far-edge presses: exactly the family that works in physics); for the yaw
+task it is permissive (224 of 270) — a yaw turn is easy to start, so the LP cannot narrow the search much and any H1 effect on yaw must
+come from V/M, not from W. The ledge case shows the relaxation's limit: a horizontal push at the top is LP-feasible at 0.8 N but physics
+showed it pinned by pad friction (32 N into the table); the physics verifier, not the LP, decides.
