@@ -260,3 +260,8 @@ not the extra cost terms. Honest limits: held-out rates are low for every arm be
 table), and five seeds give p = 0.08 for H2, not 0.05.
 GPU replicate (`_p2cg`, 32-env batch, pop 64 × 6), yaw seed 0 (19:02): goal_only 0.78, task V = teacher V 0.47, V+M / W+V+M / shuffled 0 — the
 same ordering as the CPU solver (0.91 / 0.62 / 0), so the yaw conclusion does not depend on the solver.
+Cylinder seed 2 (GPU, 19:15): all 0.00 (78–96° short). **P3 GPU result: 0 / 3 seeds for every arm.** The non-box pipeline runs (mesh atlas → LP →
+patch-addressed executor) but the lying cylinder is not turned 90° about z by any arm at 32 × 6: the LP is uninformative (moment about z is
+free for every patch of a round body), and side pushes roll the cylinder instead of turning it. CPU replicate (`_p3c`) follows the P2d queue.
+Generalisation to a non-polyhedral object is therefore shown for the representation (no cylinder-specific rules were written) and not for the
+task outcome.
