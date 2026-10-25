@@ -1,5 +1,8 @@
-> **2026-10-25:** audit of the reused code is unchanged; new modules since: `dexcanvas_import.py`, `wrench.py` (contact_redistribution), `scripts/dexcanvas/`,
-> `rerecord_videos.py`; the executor/env/planner changes are listed in `METHOD.md` §1, §4, §5.2, §6.
+> **2026-10-25 21:10:** audit of the reused code unchanged. New modules since the audit: `contact_redistribution/{dexcanvas_import, wrench, wvm, contacts,
+> feasibility}.py` (DexCanvas import, wrench screen, (W,V,M) extraction, contact atlas, LP relaxation), `planner.py` `wvm_*` arms with a per-rollout
+> success log, `sim_pool.py` z-axis goals and atlas threading, `executor.py` world-aware faces / top press / elevation / mesh patches / force stop for
+> orientation goals only, `envs/cube_contact_transfer.py` flip goals, compliant gains, ledge, cylinder, `cube_dc2`, demo camera; scripts
+> `scripts/dexcanvas/`, `scripts/contact_redistribution/{wvm_check, wvm_p1, wvm_p2_summary, wvm_p3_summary, perturb_check, demo_video, build_wvm_page}.py`.
 
 # Contact redistribution — codebase audit (Gate 0)
 

@@ -294,3 +294,54 @@ bank. A behaviour-cloning policy initialises PPO with a binary task reward, in t
 (BC → PPO), C (uniform reset bank), D (success-guided bank, q_i ∝ ε + √(p_i(1 − p_i))). Results so far (workstation
 GPU runs): BC replays fail (compounding error) and B reaches 0.00 held-out success at 1.5 M steps; the stage needs GPU
 simulation and is paused on the cluster.
+
+## 10. (W, V, M) constraint transfer (v4, 2026-10-25 afternoon) — what is implemented
+Numbers in `RESULTS_WVM.md`; page https://claude.ai/artifact/9fa8YZJc8KcD8X68VL6i6e. This section replaces §5.2's "priors" as the transfer mechanism.
+
+**Specification extracted per rotating phase** (`src/bdex/contact_redistribution/wvm.py`, `extract_wvm` from a teacher record and its phases,
+`wvm_from_task` from the goal and geometry alone, `shuffle_wvm` for the mirrored control):
+- W_demo (diagnostic only): onset / drive / release segments of the measured contact wrench about the instantaneous pivot (quantiles of
+  τ_pivot, net-force direction cones, |f| quantiles, active-contact counts). Pivot = the box's lowest edge (ties toward the tipping direction)
+  or the maintain-pivot contact.
+- W_required: the task-relevant projection — τ_pivot ∈ [τ_min, τ_max] with τ_min = the gravity moment about the pivot at onset (zero for a yaw,
+  where the table-friction moment is folded in), τ_max from I·α of the demonstrated twist (drive quantiles may be negative: gravity drives,
+  fingers brake); a drift bound and an unwanted-force bound.
+- V: allowed motion subspace {A v ≤ b, C v = d} fitted from the demonstrated twist, normalised per unit (fixed DoFs as equalities, rotation
+  rate and drift as inequalities); axis, angle, pivot and tip direction attached.
+- M: student requirements, not finger counts: required support modes (pivot sticks through the drive), ≥ 1 active driver, allowed make/break
+  count, invariants; the teacher's finger schedule is kept as a diagnostic.
+- Teacher → student adaptation (`plan_and_rollout.py: adapt`): the main rotating phase first; τ_min recomputed from the *student's* gravity moment,
+  τ_max = τ_min × the teacher's dynamic headroom ratio (clipped 1–4), drift bound scaled by object size, V axis/tip/angle from the student's
+  goal, M as extracted. Without this the teacher's numbers are in the teacher's scale and the screen points at the wrong contact family.
+
+**Candidate contacts** (`contacts.py`): c = (p_obj, n_obj, T_obj, a_contact). `ContactAtlas.from_box` (6 faces × 5 × 9 = 270, bidirectional
+with the planner's (face, s, h)) and `from_mesh` (surface samples → k-means patches with normals; patches are addressed by the planner and the
+executor as face ids ≥ 6). Pushable = horizontal normal (push) or upward normal (press); never from below.
+
+**LP relaxation** (`feasibility.py: screen_phase`): per candidate, a wide active friction cone (μ_pad 3.0 — the executor realises the direction),
+passive unilateral contacts (table / pivot edge / wall / ledge) with 8-facet cones, force balance with gravity, moment about the pivot along
+the axis = τ_min (contacts only; W_required already excludes gravity), **passive contacts may only resist the demanded rotation**, table
+tangential forces excluded from a yaw's moment row, a pad-drag coupling for side pushes during a tumble (the rising edge drags the pad down,
+μ ≈ 1.25). Output: feasible / minimum force F / margin; `false_rejection` reports the fraction of known successful plans rejected (0 / 4 on
+every case). The LP is a relaxation: it cannot rank candidates of a round body about z and it accepts some pushes physics rejects.
+
+**Planner arms** (`planner.py`, methods `wvm_{teacher,task,shuffled}_{V,VM,WVM}`): V adds a drift cost beyond the bound (for yaw goals the
+bound is ≥ 6 cm — a pushed box drifts; an airborne teacher's zero drift removes every working plan); VM adds the drive-contact requirement and
+the transition limit; WVM additionally seeds the first push from the top-8 LP candidates (location from the LP, direction from V) and adds a
+soft force bound. The per-rollout success log gives exact rollouts-to-first-success.
+
+**Protocol**: CPU PhysX pool for planning and held-out (primary; 7 min per 8-arm tumble job on 12 workers vs 32 min on a 32-env GPU batch),
+GPU batch as the second solver (`_p2cg`), 32 held-out starts, Wilson intervals, Fisher tests on seeds-with-a-planning-success, perturbation
+robustness (`perturb_check.py`: contact ±2 mm, friction ±0.1, solver iterations ×2). Two executor rules fixed in this stage: the 40 N force
+stop applies to orientation goals only (it made wall-yaw plans brittle: goal-only 0.12 with it vs 0.91 without); the drift bound as above.
+
+**Demonstration clips** (`demo_video.py`): left = DexCanvas kinematic replay in SAPIEN (MANO URDF, per-finger contact points and measured
+forces, support edge), right = the student's plan on a held-out start with the simulator's contact point and force; camera opposite the
+teacher's hand; phase-aligned (loading / drive / release ↔ approach / push / retreat); the student env receives the run's goal; single-env
+replays reset with an integer seed; "plan done" = no waypoint left (the executor's `finished` flag flips when the last phase is queued).
+
+**Findings (ten tumble seeds, five yaw seeds, three 180° and cylinder seeds)**: H1 holds on the tumble (LP-seeded arms 10/10 and 7/10 seeds
+vs 0/10 for every arm without the candidate prior); H2 consistent but not significant (teacher 10/10 vs task 7/10, p = 0.11; held-out 0.18
+vs 0.08); on the yaw the constraints are neutral (V) or harmful (M, W); 180° solved only by goal-only at K = 4, 64 × 12; cylinder unsolved.
+Teacher rule adopted 21:00: only non-prehensile table-top demonstrations (pushing, pivoting, reorienting) serve as teachers; a same-object
+control (`cube_dc2`, the teacher's own 5.2 cm cube) runs next to the cross-size result.

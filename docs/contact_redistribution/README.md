@@ -36,3 +36,19 @@ Outputs: `results/contact_redistribution/{gate1,teacher,tools,plans,demos,rl,pag
 Method (paper-style, with the math): `METHOD.md`. Results: `RESULTS_DEXCANVAS.md` (2026-10-25 session, every number), `RESULTS_ZH.md` (Chinese, all sessions),
 status and next steps: `HANDOFF.md`. Human videos: see `VIDEO_ANNOTATION.md`. DexCanvas lives in `/home/yif/datasets/dexcanvas/` (12 shards + meshes).
 Planner options added 2026-10-25: `--goal flip:<x|y>:<deg>`, `--methods functional_wrench task_informed wrench_informed`, `--starts N`, `--dist-max`, `--phases general`.
+
+# (W, V, M) stage (2026-10-25; opman env, CPU pool is the primary solver)
+```bash
+python scripts/contact_redistribution/wvm_check.py                      # P0: extraction checks + figure (results/wvm/p0_wvm_check.*)
+python scripts/contact_redistribution/wvm_p1.py                         # P1: LP relaxation, false-rejection test, candidate figure
+# P2: equal-budget ablation, one process per task and seed (eight arms); CPU pool, 12 workers
+BDEX_WORKERS=12 scripts/guard/launch.sh queue-p2c-cpu 1G -- python scripts/guard/queue.py jobs/p2c_cpu.txt --parallel 1 --min-free-gb 10
+python scripts/contact_redistribution/wvm_p2_summary.py                 # groups runs by family (_p2c, _p2ctight, _p2cg), Wilson CIs, curves
+python scripts/contact_redistribution/perturb_check.py results/contact_redistribution/plans/<run> wvm_teacher_WVM --n 16 --workers 8
+# P3: lying cylinder with a mesh atlas (no cylinder-specific rules)
+python scripts/contact_redistribution/plan_and_rollout.py --backend cpu --workers 12 --cuboid cyl_dc1 --effector jaw --wall none --goal flip:z:90 --K 2 --atlas mesh:/home/yif/datasets/dexcanvas/assets/objects/cylinder1/mesh.stl:ry90 --teacher results/contact_redistribution/teacher/dexcanvas_82402 --methods wvm_task_WVM wvm_teacher_WVM goal_only
+python scripts/contact_redistribution/wvm_p3_summary.py
+# Demo clips (teacher replay | student), then the page
+scripts/guard/launch.sh demo 6G -- python scripts/contact_redistribution/demo_video.py --shard 75 --row 89 --teacher results/contact_redistribution/teacher/dexcanvas_9611 --teacher-spec results/wvm/wvm_dexcanvas_9611.json --run results/contact_redistribution/plans/<run> --method wvm_teacher_WVM --backend physx_cpu --out results/wvm/demo_tumble.mp4
+python scripts/contact_redistribution/build_wvm_page.py                 # results/wvm_site/index.html (+ media), manifest results/wvm/p4_video.json
+```

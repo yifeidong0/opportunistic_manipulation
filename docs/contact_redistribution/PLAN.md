@@ -1,7 +1,10 @@
-> **Status 2026-10-25.** This plan is the original brief (2026-10-23). What was actually built and measured since is in `METHOD.md`
-> (method as implemented), `RESULTS_DEXCANVAS.md` / `RESULTS_ZH.md` (results) and `HANDOFF.md` (status, next steps). Deviations from the
-> brief: the primary teacher became DexCanvas (measured forces) next to the two overhead videos; the task family gained orientation goals
-> (tumbles) where the demonstration's contact family matters; the learning stage (§9) is gated off until the planner has a margin.
+> **Status 2026-10-25 21:10.** This plan is the original brief (2026-10-23). What was built and measured since is in `METHOD.md` (§1–§9 the
+> planner / executor / DexCanvas stage, **§10 the (W, V, M) constraint-transfer stage**), `RESULTS_WVM.md` (every number of the WVM stage, chronological),
+> `RESULTS_DEXCANVAS.md` / `RESULTS_ZH.md` (earlier results, Chinese summary) and `HANDOFF.md` (status, queues, next steps). Deviations from the brief:
+> the primary teacher became DexCanvas (measured forces); the task family gained orientation goals (tumbles), where the demonstration's contact
+> family matters; the transfer object became an object-centric spec (W_required, V, M) with an LP relaxation over a contact atlas instead of
+> function labels on contact graphs; the learning stage (§9) stays gated off. Standing rules from the user: teachers are non-prehensile table-top
+> demonstrations only (no in-hand lifted turns); any cross-object comparison carries a same-object control; all jobs through `scripts/guard`.
 
 # Borrowed Dexterity — Functional Contact Redistribution
 ## Claude Code implementation handoff and research abstract
