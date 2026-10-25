@@ -282,3 +282,6 @@ in a corner and against a wall; turn 180° against a wall (goal-only baseline, l
 making them: multi-push plans were cut after the first push (the executor's `finished` flag flips when the last phase is queued, not when it
 ends); the student env must receive the run's goal yaw (the 180° plan was being replayed against a 90° goal); single-env replays must reset
 with an integer seed to reproduce the pool's held-out starts. Every clip now shows the plan's recorded held-out behaviour.
+GPU replicate yaw seed 1 (20:25): goal_only 0.56, task V 0.09, teacher V 0.12 (identical specs, the GPU batch is not bit-reproducible), the rest 0 —
+same ordering as the CPU (0.97 / 0.53 / 0). Tumble seeds 5–9 queued on the idle CPU pool (`jobs/p2f_tumble.txt`, tag `_p2c`) to bring the H2
+test to ten seeds.
