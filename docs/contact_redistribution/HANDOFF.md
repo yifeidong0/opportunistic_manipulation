@@ -1,4 +1,13 @@
-# HANDOFF — 2026-10-25 23:10 CET (WVM stage complete for today; supersedes every header below)
+# HANDOFF — 2026-10-26 00:50 CET (night session in progress; supersedes every header below)
+
+Page is now a process story (v26): §1 one demonstration → many strategies (grid videos `results/wvm/grid_tumble.mp4`, `grid_turn.mp4`; manifests
+`results/wvm/grids.json`, `strategies.json`), §2 pipeline with figures (`results/wvm/fig/*/atlas.png`, `cem.png`, `*_timeline.png`, `pipeline.png`),
+§3 compact findings + collapsed tables, §4 data (`DATASET_ALTERNATIVES.md`) and next steps. Running: `queue-sweep` (effector/fixture sweep, both
+teachers), then `queue-fam` (family-balanced LP prior, `--wvm-prior families`), then `queue-mp` (two tumbles = 180° about x, K = 2). After they
+finish: `wvm_p2_summary.py` does not cover these tags; read `results/logs/sw_*.log`, `fam_*.log`, `mp_*.log` (`== arm ...` lines) and the run dirs
+`plans/*_sw_s*`, `*_fam_s*`, `*_mp_s*`; render clips for successes with `demo_video.py` (CPU), compose grids with `compose_grid.py`, rebuild and
+publish. Teacher rule: non-prehensile table-top demonstrations only (9611 tumble, 9625 pivot-turn).
+
 
 Final numbers (all in `RESULTS_WVM.md`, page v19): tumble 20 seeds — teacher W+V+M 18/20 seeds, held-out 0.14; task W+V+M 15/20, 0.06; paired
 held-out sign test p = 0.01; goal-only and mirrored 0/20 (H1 p = 2e-9). Same-object control (5.2 cm cube): teacher not better than task (0.03 vs 0.06),
