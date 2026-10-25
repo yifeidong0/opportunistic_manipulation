@@ -1,0 +1,7 @@
+# CPU PhysX re-verification (32 held-out starts) of every clean tumble plan of the wrench prior
+cpuv_cube_ledge  8G -- python scripts/dexcanvas/cpu_heldout.py results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c wrench_informed
+cpuv_cube_none   8G -- python scripts/dexcanvas/cpu_heldout.py results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c wrench_informed
+cpuv_bar_ledge   8G -- python scripts/dexcanvas/cpu_heldout.py results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c wrench_informed
+cpuv_bar_fw      8G -- python scripts/dexcanvas/cpu_heldout.py results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c functional_wrench
+cpuv_cube_K2     8G -- python scripts/dexcanvas/cpu_heldout.py results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c wrench_informed
+cpuv_cube_toward 8G -- python scripts/dexcanvas/cpu_heldout.py results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c wrench_informed
