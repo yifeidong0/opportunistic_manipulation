@@ -326,3 +326,22 @@ the page.
 Turn clips re-rendered (21:25) with DexCanvas 9625, phase 4 of the general segmentation (the index–thumb pivot-turn, 23° about z, cube on the
 table, 0.5 s before and 0.4 s after shown; 32° of turn in the window). The in-hand turn 9596 is gone from the page. `demo_video.py --phase`
 selects the teacher phase; the yaw-segmentation phase of 9625 (0–2 s, Euler yaw accumulated across a tilt) was not a turn and is not used.
+
+## Tumble, twenty seeds (P2c/P2d/P2f/P2g; CPU, 192 rollouts per arm; 21:35) — final H2 test
+Seeds 10–19 ran only the four arms that matter for H2 (task W+V+M, teacher W+V+M, mirrored teacher, goal-only).
+
+| arm | seeds with a planning success | rollouts to first success (median) | held-out mean [Wilson 95 %] | paired per-seed |
+|---|---|---|---|---|
+| goal_only | 0 / 20 | – | 0.00 | – |
+| mirrored teacher W+V+M | 0 / 20 | – | 0.00 | – |
+| task W+V+M | 15 / 20 | 63 | 0.055 [0.02, 0.20] | – |
+| **teacher W+V+M** | **18 / 20** | 65 | **0.138** [0.05, 0.28] | teacher > task on 15 seeds, < on 4, tie 1 |
+
+Fisher (seeds with a planning success): teacher vs goal-only p = 2 × 10⁻⁹, task vs goal-only p = 4 × 10⁻⁷ (**H1**); teacher vs task
+18/20 vs 15/20, p = 0.20 (not significant on this metric). Paired held-out success per seed (same seeds, same budget, same LP, same object):
+teacher W+V+M beats task W+V+M on 15 of 19 untied seeds, **exact sign test p = 0.010**, mean difference +0.083 (0.138 vs 0.055).
+Reading: with the candidate set fixed, the teacher-derived spec changes *which* press the CEM keeps (the pivot-sticks requirement and the
+drift bound reject sliding plans), and that shows up as higher held-out success rather than as earlier first successes. The mirrored
+teacher (same numbers, wrong side) is 0 / 20, so the gain is information, not the extra cost terms. **H2 is supported on the held-out
+metric at twenty seeds (p = 0.01) and not on the planning-time metric (p = 0.20)**; both statements go on the page. The same-object control
+(5.2 cm student cube) is running next.
