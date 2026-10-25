@@ -258,3 +258,5 @@ adapted to the student's geometry, adds the pivot-sticks requirement and a drift
 (written without a demonstration) does not carry; the mirrored teacher (same numbers, wrong side) is 0/5, so the gain is the information,
 not the extra cost terms. Honest limits: held-out rates are low for every arm because the flat-pad edge press has a 2 mm window (perturbation
 table), and five seeds give p = 0.08 for H2, not 0.05.
+GPU replicate (`_p2cg`, 32-env batch, pop 64 × 6), yaw seed 0 (19:02): goal_only 0.78, task V = teacher V 0.47, V+M / W+V+M / shuffled 0 — the
+same ordering as the CPU solver (0.91 / 0.62 / 0), so the yaw conclusion does not depend on the solver.
