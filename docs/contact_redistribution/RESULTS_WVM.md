@@ -205,3 +205,4 @@ reported as unsolved at this budget.
 180° seeds 1, 2 (16:26, 16:51): all arms 0.00; goal-only's best plans end 36° and 33° short on the median start, the V arms 43° short on
 seed 1. Three seeds, eight arms, no success: the half turn is unsolved at K = 3, 64 × 6. P2d (extra yaw / tumble / 180 seeds, bigger 180° attempt)
 started 16:51 on the CPU pool.
+P2d yaw seed 0 (corrected bound, 17:08): goal_only 0.91, task V = teacher V 0.62, V+M 0 / 0, W+V+M 0 / 0, shuffled 0 — same ordering on a third seed.
