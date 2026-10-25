@@ -436,3 +436,6 @@ held-out 0.06, verified start). Grid videos: `grid_tumble.mp4` (9611 → plain p
 open table / wall / corner / 180° baseline). Sweep so far: jaw + ledge 0.00 / 0.06, jaw + wall 0.00 / 0.00, jaw + corner 0.00, spatula /
 knife / spoon tumble 0.00 (the knife plan tumbles the planning start but no held-out start; the spatula press times out before reaching the
 edge) — tool-mediated tumbles are not delivered by the current tool executor.
+00:35 — Grasped-tool turn clips rendered from the earlier tool-mode plans (knife + wall goal-only 0.47 GPU, spoon + wall functional 0.31 GPU):
+both replay successfully on CPU-verified held-out starts (the demo renderer now reads tool–object contacts from the solver and uses a
+top-down camera for tool runs). `grid_turn.mp4` is now 1 teacher → 6 student strategies (open table, wall, corner, knife, spoon, 180° baseline).

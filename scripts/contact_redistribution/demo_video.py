@@ -46,9 +46,11 @@ def rot_about(R0, R1, axis):
 
 def cam_for(dims, centre, az=None, tool=False):
     """Camera at distance ~4.6 x object size, 30 deg elevation, horizontal direction az (unit 2-vector, from the object toward the camera)."""
-    d = float(np.clip(4.6 * max(dims), 0.22, 0.50)) * (1.3 if tool else 1.0)
+    d = float(np.clip(4.6 * max(dims), 0.22, 0.50)) * (1.6 if tool else 1.0)
     az = np.array([0.70, -0.70]) if az is None else np.asarray(az, float) / (np.linalg.norm(az) + 1e-9)
-    direction = np.array([0.87 * az[0], 0.87 * az[1], 0.50]) if not tool else np.array([0.75 * az[0], 0.75 * az[1], 0.66])
+    if tool:                                               # a grasped tool brings the whole arm over the object: look down from the +x / -y side
+        az = np.array([0.85, -0.53])
+    direction = np.array([0.87 * az[0], 0.87 * az[1], 0.50]) if not tool else np.array([0.55 * az[0], 0.55 * az[1], 0.84])
     return centre + d * direction, centre + np.array([0, 0, 0.3 * max(dims)])
 
 
