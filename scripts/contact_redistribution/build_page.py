@@ -822,6 +822,11 @@ position controller is stiff (about 40 N per millimetre of commanded penetration
 inside the footprint presses the face flat instead of levering the edge; a rising side push leaves the edge within a centimetre. The DexCanvas 95° tumble itself is
 a 0.3 s flick whose quasi-static torque has the wrong sign. v3 therefore adds a compliant arm for orientation goals (a slow press holds 7 N) and force-limited
 push waypoints (40 N); the clean reruns are listed under v3 as they finish.</p>
+<p class="note"><b>Outcome (v3, clean runs).</b> The wrench-screen prior is the only method that tumbles anything: cube with ledge 0.44 / 0.47 (two graphs),
+cube on the plain table 0.38, bar on its side 0.16 / 0.72, cube K=2 0.16 / 0.59, cube toward the robot 0.22 / 0.25. The teacher-wrench prior, the function-label
+methods, goal-only, trajectory-only and direct contact score 0.00 in every setting. The successful plans never touch the ledge. What the demonstration contributed
+is the contact family (press the far top edge); the screen recovers that family and the correct direction without a demonstration, and the human's measured
+force direction (toward the centre, nearly vertical, a 0.3 s flick) is wrong for a rigid pad.</p>
 <p class="note"><b>Sim-to-sim caveat.</b> The successful presses were planned and verified on GPU PhysX (32 held-out starts). The same plain-table plan re-verified on
 32 CPU PhysX starts succeeds on 0.25 of them (GPU: 0.53; one CPU start reached 82 N): the press relies on the pad corner catching the cube's top edge, which the two
 PhysX back-ends resolve differently. Orientation results are reported as GPU-verified; the single-start CPU replays in the clips fail where they fail.</p>

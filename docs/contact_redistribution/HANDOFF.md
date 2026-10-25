@@ -1,50 +1,55 @@
-# Handoff — contact redistribution (branch `contact-redistribution`), 2026-10-24 21:30 CEST
+# Handoff — contact redistribution (branch `contact-redistribution`), 2026-10-25 06:30 CET
 
-This note replaces the 2026-10-24 13:30 handoff. All queued runs are finished; nothing is running. Chinese summary of every
-result: `RESULTS_ZH.md`. Method: `METHOD.md`. Results page: `scripts/contact_redistribution/build_page.py` →
-`results/contact_redistribution/page/index.html` → https://claude.ai/artifact/RudUPfmNgajjzfmUYr7F18 (version 20).
-Republish from that file path; new clips go in the `files` map as `media/<name>` → `results/contact_redistribution/page/media/<name>`.
+This note replaces the 2026-10-24 21:30 handoff. Nothing is running. Full logs of the night: `RESULTS_DEXCANVAS.md` (English, every
+number), `RESULTS_ZH.md` §10 (Chinese). Page: https://claude.ai/artifact/RudUPfmNgajjzfmUYr7F18 (version 34; republish from
+`results/contact_redistribution/page/index.html`, new clips go in the `files` map as `media/<name>` → `results/contact_redistribution/page/media/<name>`).
 
-## What happened on the PC (2026-10-24 afternoon/evening)
-- The cluster is not reachable non-interactively (key needs a passphrase), so the whole cluster queue was rerun on the
-  RTX 3080 with `--backend cuda` through `scripts/guard/queue.py` (`jobs/cr_plans_v2.txt`, 13 runs, 7–30 min each),
-  then three spatula variants (`jobs/cr_tools_v2.txt`). Results are force-added under `results/contact_redistribution/plans/`.
-  v1 replay clips were moved into `plans_gpu_workstation/<run>/videos/` (they had been left behind by the archive move).
-- New planner option `--dist-max` (upper bound of the per-phase push distance, default 0.16 m, recorded in `budget`).
-- Page reorganised (version 4 onwards): method as a five-step table with formulas folded away, secondary tables and
-  charts in `<details>`, shorter run headings; the section 5 assessment text is rewritten for the budget-matched results.
+## What was built tonight (all committed)
+- **DexCanvas import** (`src/bdex/contact_redistribution/dexcanvas_import.py`, `scripts/dexcanvas/`): HF Dex-GEM/DexCanvas → object-centric
+  TeacherRecord with measured forces, general phase analysis (any rotation axis, make/break, stick/slide), overlay videos, contact timelines,
+  batch statistics (698 rotating phases). Dataset on disk: `/home/yif/datasets/dexcanvas/` (12 shards, 1.1 GB). No Rubik's cube in DexCanvas;
+  the clean table-top demos are the cube2 tumbles traj_00009610/9611.
+- **Orientation goals** (`--goal flip:<x|y>:<deg>`): success = geodesic error ≤ 10°; six world-aware faces, top-face pressing with a 3-D push
+  direction (`elev`), a `ledge` fixture, objects `cube_dc1` and `bar_dc2`; success excludes unsafe impulses; **compliant arm gains** for
+  orientation goals (config `robot.compliant`), **force-limited push waypoints** (`robot.push_force_stop` = 40 N).
+- **Priors**: `functional_wrench` (teacher's measured drive wrench, goal-relative mapping), `wrench_informed` (quasi-static wrench screen,
+  `src/bdex/contact_redistribution/wrench.py`, with the pad-geometry constraint), `task_informed` (functions from the goal, no teacher),
+  `--starts N` (elite re-scoring), contact atlas for irregular meshes (`scripts/dexcanvas/contact_atlas.py`).
 
-## Results (held-out success, 32 starts; full table in RESULTS_ZH.md §3–6 and on the page)
-- 90° jaw: c01 functional 0.81 / goal-only 0.88 (v1: 0.78 / 0.88, so the tool fix did not change the jaw path);
-  c02 functional 0.31 (wall graph, fail 0.50) / goal-only 0.06 (v1: 0.62 / 0.22 → the wall plan is seed-sensitive).
-- Budget-matched goal-only (12 iterations): c01 0.16, c02 0.41 (finds the wall on its own, beats functional).
-  On c01 the extra iterations found a lower single-start cost (0.092 vs 0.173) that generalises worse: **CEM scores every
-  plan on one start**, so a longer search overfits. This is the first thing to fix (below).
-- No wall: c01 0.94 / 0.81, c02 0.31 / 0.59. The wall is not necessary for c02; it adds a graph the planner likes and fails more with.
-- Tools (c01): spoon functional 0.31 (wall graph) / goal-only 0.00; knife 0.00 / 0.47 (table only, wall prior misleads);
-  spatula 0.00 on both cuboids. Spatula variants K=3 (0.06/0.03, fail > 0.4), push ≤ 8 cm (0.00, stops rotating),
-  both (0.00): the spatula failure is the push *direction* in the wall phase (slides ~8 cm along the wall while reaching 0° yaw).
-- 180° (K=3, 180° synthetic teachers): 0.00 for both methods on both cuboids; functional table graph reaches 62–65 % of the
-  rotation, goal-only 53–56 %, wall graph worst. The complexity axis cannot separate the methods at this budget.
-- Real-video teachers: c01 functional 0.47 (only the wall graph was a candidate because the video implied `maintain_pivot`),
-  trajectory-only 0.84; c02 0.00 / 0.19. Without forces the function sets are weak or misleading; the yaw profile is what transfers.
-- Current honest verdict: on this task family the demonstration's contribution is compute, not information; the reportable
-  contribution is the planner + physics verification. Written as such on the page (§5) and in RESULTS_ZH §8.
+## Results that matter (GPU-verified, 32 held-out starts; v3c = compliant arm + force limit)
+| tumble setting | wrench_informed (table / +ledge graph) | every other method |
+|---|---|---|
+| cube_dc1, ledge, K=1 | 0.44 / 0.47 | 0.00 |
+| cube_dc1, plain table, K=1 | 0.38 | 0.00 |
+| bar_dc2 (stand on its side), ledge, K=1 | 0.16 / 0.72 | 0.00 (teacher wrench 0.03) |
+| cube_dc1, ledge, K=2 | 0.16 / 0.59 | 0.00 |
+| cube_dc1, toward the robot, K=1 | 0.22 / 0.25 | 0.00 |
 
-## Next steps (priority order)
-1. **Multi-start scoring in CEM** (`planner.py: CEMPlanner.optimize`): roll out each candidate (or at least the 8 elites and the
-   incumbent) on 3–4 starts and use the mean cost; keep the budget comparable by reducing pop or iterations. Re-run c01/c02 jaw
-   goal-only 6 vs 12 iterations first: the 0.88 → 0.16 drop on c01 must disappear before any other comparison means anything.
-2. **Spatula drift**: add a penalty on displacement tangential to the wall during a wall-contact phase (or bind the push direction
-   of a phase whose graph assigns `resist_translation` to the wall to the wall normal). Check with `trace_plan.py` on
-   `plans/cuboid_01_tool-033_spatula_wall` before and after.
-3. Only after 1 and 2: re-run the 180° tasks with K=3 and the no-wall/goal2x controls. If functional still does not beat
-   goal-only at matched budget on 180°, drop the research claim about demonstrations and report the planner.
-4. Harder tasks that would motivate the pipeline (not implemented): stand a flat object on its side, retrieve from a corner,
-   tall object that tips unless the resisting contact is low (details in the page §5 and the 13:30 handoff).
-5. PPO stays off until the planner has a margin (PLAN §9.5).
+- Across the five settings the physics prior (no demonstration) is the only method that tumbles anything; the teacher-derived wrench prior and
+  the function-label methods never do. The ledge is never touched by the successful plans; the +ledge/table difference is sampling variance.
+- Sim-to-sim: the plain-table plan re-verified on CPU PhysX gives 0.25 (GPU 0.53 in the v3a run). CPU replays in the clips fail where they fail.
+- Yaw task, multi-start CEM: splitting the population (16 plans × 4 starts) drops goal-only from 0.88 to 0.00; elite re-scoring changes nothing
+  (cuboid_02 goal-only 0.00 at 6 iterations, 0.22 at 12). Search breadth is the binding constraint at 384 rollouts.
+
+## What the demonstration contributed, honestly
+The DexCanvas tumble showed the contact family (press the far top edge) and that the human presses down at 3–5 N; the same family and the
+correct direction come out of a 40-line wrench screen with no demonstration, and the human's measured force direction (toward the centre,
+nearly vertical, a 0.3 s flick) is wrong for a rigid pad. On the yaw task the demonstration was compute, not information; on the tumble it is a
+hint that the physics screen reproduces. The reportable contribution is: effector-aware contact-family selection by a wrench screen + CEM in
+physics, with the demonstration as a sanity check of the family. State it that way.
+
+## Next steps (priority)
+1. **Make the tumble robust**: 0.4–0.7 held-out with a single press is seed-limited. Try pop 128 (GPU memory allows) and a second phase that
+   corrects the yaw drift after the tumble (K=2 with the second push on the now-sideways face); add a lateral-drift penalty.
+2. **Wrench screen as the proposal mechanism for all tasks**: run it on the yaw task (torque about z per unit push force with table friction)
+   and use it in place of the teacher-based graph proposal; then the "functional" method is the screen + the demonstration's contact family.
+3. **Irregular objects in simulation**: load DexCanvas meshes (bowl, cube2, banana) as convex-decomposed actors, run the contact atlas as the
+   categorical, and test the bowl press (3.8 N predicted). Banana and drill are predicted infeasible by a single push: use them as negative cases.
+4. **Agent in the loop** (not started): K from the teacher's rotating sub-phases, graph priority with reasons, push family from the wrench
+   direction. **Data generation → distillation** (not started): see RESULTS_DEXCANVAS.md §5.
+5. PPO stays off.
 
 ## Running jobs
-Always through `scripts/guard/launch.sh` or `scripts/guard/queue.py` (CLAUDE.md). GPU env is `bball`; aggregation/page use
-`opman`. `bash scripts/contact_redistribution/refresh_page.sh` traces new runs (CPU, ~1 min each), aggregates and rebuilds.
-The resume logic reuses any existing `<method>_<graph>.json`; delete it to recompute.
+Always through `scripts/guard/launch.sh` / `scripts/guard/queue.py`. GPU env `bball`; CPU/aggregation env `opman` (pyarrow, pandas, rtree
+installed there; the planner envs do not need pyarrow). `bash scripts/contact_redistribution/refresh_page.sh` traces + aggregates + rebuilds.
+Resume logic reuses `<method>_<graph>.json`; delete to recompute. Tumble queues: `jobs/cr_flip_v3c.txt` is the clean template.

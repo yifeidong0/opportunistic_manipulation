@@ -127,13 +127,15 @@ held-out 成功率（Wilson 95 % 区间见网页）。"graph" 是物理选出的
   每个 patch 跑同一个 wrench 筛选。banana 扁而宽，单点按压翻不动；电钻需要 839 N（可按的 patch 离翻转边太远）；cube2 0.8 N、bowl 3.8 N 可行。
 - **两种先验**：`functional_wrench`（老师测得的驱动 wrench，相对翻转方向表达后映射到学生）和 `wrench_informed`（**不用示范**，只用箱体 + 目标做
   准静态 wrench 筛选：哪个接触族能以最小力启动绕远端底边的翻转，并考虑夹爪 pad 的几何约束）。
-- **翻滚结果**（GPU 验证，32 个 held-out 起点）：
-  | 设定 | wrench_informed | functional_wrench | functional / task-informed / goal-only / trajectory / direct |
+- **翻滚结果**（v3c 干净重跑：柔顺臂 + 40 N 力限；GPU 验证，32 个 held-out 起点）：
+  | 设定 | wrench_informed（table / +ledge graph） | functional_wrench | functional / task-informed / goal-only / trajectory / direct |
   |---|---|---|---|
-  | cube 平桌 K=1 | **0.53**（中位误差 9°，峰值力 33 N） | 0.00 | 全部 0.00 |
-  | cube + ledge K=1 | 0.34 / 0.16（两个 graph） | 0.00 | 全部 0.00 |
-  | bar + ledge K=1 / K=2 | 0.09 / 0.12–0.16 | 0.00 | 全部 0.00 |
-  | cube 朝机器人翻 K=1 | 0.00（先验的 h 被裁到 0.15，已修成对称边界，待 v3c 重跑） | 0.00 | 全部 0.00 |
+  | cube + ledge K=1 | **0.44 / 0.47** | 0.00 | 全部 0.00 |
+  | cube 平桌 K=1 | **0.38** | 0.00 | 全部 0.00 |
+  | bar（立起来）+ ledge K=1 | 0.16 / **0.72**（中位误差 4.5°） | 0.03 | 全部 0.00 |
+  | cube + ledge K=2 | 0.16 / **0.59** | 0.00 | 全部 0.00 |
+  | cube 朝机器人翻 K=1 | 0.22 / 0.25 | 0.00 | 全部 0.00 |
+  成功的 plan 都没碰 ledge（两个 graph 的差别是采样方差）。
   一路上发现并修掉的东西：机械臂默认 PD 太硬（每毫米约 40 N，竖直按压一步就超 80 N）→ 翻转任务用柔顺增益（1e3/1e2，慢按压稳定在 7 N）；
   推/按 waypoint 加 40 N 力限；pad 的接触带从 TCP 向上延伸，所以"抬着推"一厘米内就脱离边缘。CPU PhysX 复现 GPU 规划的按压：32 个起点 0.25（GPU 0.53）。
 - **多起点 CEM**：把种群拆成 16 个 plan × 4 起点（同预算）→ 转 90° 任务 goal-only 从 0.88 掉到 0.00，搜索广度更重要；改为 elite 再评分（每轮最好的 16 个
@@ -142,4 +144,4 @@ held-out 成功率（Wilson 95 % 区间见网页）。"graph" 是物理选出的
   示范里测到的力方向（朝物体中心、几乎竖直的"弹"）对刚性 pad 反而是错的。与转 90° 任务（goal-only 不需要任何先验）正好相反。
 - **规划笔记（未实现，仅思考）**：planner 作为特权信息数据生成器 → 用成功 rollout（点云/位姿、TCP、phase 索引 → 动作）蒸馏到 diffusion / transformer 策略，
   保留 phase/graph 作为辅助目标；agent 进一步介入：从老师旋转子 phase 数定 K、按优先级提出 graph 并说明理由、按老师 wrench 方向提出每个 phase 的推法族。
-- 干净的 v3c 重跑（柔顺臂 + 力限，7 种方法，5 个设定）和多起点检查在队列里；网页随结果更新。
+- 多起点 CEM 检查完成（见上）；v3c 五个设定全部跑完，网页 v34。下一步见 `HANDOFF.md`。
