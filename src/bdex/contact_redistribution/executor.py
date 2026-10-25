@@ -202,13 +202,6 @@ class PlanRunner:
         self.phase_start_q = torch.zeros(self.n, 3, 4, device=self.dev); self.phase_start_q[..., 0] = 1.0
         self.goal_type = getattr(self.u, "goal_type", "yaw")
         self.atlas = None                                          # optional mesh contact atlas: faces >= 6 index its patches
-
-    def set_atlas(self, atlas: dict | None):
-        """atlas: dict with lists p (N,3) object-frame points, n (N,3) outward normals, t1, t2 (N,3) tangents, spread (N,) metres."""
-        if atlas is None:
-            self.atlas = None; return
-        t = lambda k: torch.as_tensor(np.asarray(atlas[k], np.float32), device=self.dev)
-        self.atlas = dict(p=t("p"), n=t("n"), t1=t("t1"), t2=t("t2"), spread=t("spread"))
         self.finished = torch.zeros(self.n, dtype=torch.bool, device=self.dev)
         self.wall_in_phase = torch.zeros(self.n, 3, dtype=torch.bool, device=self.dev)
         self.yaw_in_phase = torch.zeros(self.n, 3, device=self.dev)
@@ -216,6 +209,13 @@ class PlanRunner:
         self.timeout_in_phase = torch.zeros(self.n, 3, dtype=torch.int32, device=self.dev)   # approach waypoints not reached
         self.infeasible_in_phase = torch.zeros(self.n, 3, dtype=torch.bool, device=self.dev) # rejected by the geometric screen
         self.t = 0
+
+    def set_atlas(self, atlas: dict | None):
+        """atlas: dict with lists p (N,3) object-frame points, n (N,3) outward normals, t1, t2 (N,3) tangents, spread (N,) metres."""
+        if atlas is None:
+            self.atlas = None; return
+        t = lambda k: torch.as_tensor(np.asarray(atlas[k], np.float32), device=self.dev)
+        self.atlas = dict(p=t("p"), n=t("n"), t1=t("t1"), t2=t("t2"), spread=t("spread"))
 
     def set_plans(self, params: torch.Tensor):
         """params: (n, K, 6..8) = face, s, h, delta, dist, speed[, psi[, elev]] per phase (psi: tool yaw vs push direction;
