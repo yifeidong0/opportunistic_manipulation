@@ -6517,9 +6517,9 @@
      "video": {
       "path": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/videos/functional.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
-      "yaw_err_deg": 90.00347900390625,
+      "yaw_err_deg": 90.00350189208984,
       "fail": false
      },
      "time_s": 279.6073098182678,
@@ -6867,9 +6867,9 @@
      "video": {
       "path": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/videos/functional_wrench.mp4",
       "seed": 100011,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": true,
-      "yaw_err_deg": 5.818248271942139,
+      "yaw_err_deg": 5.401622772216797,
       "fail": false
      },
      "time_s": 265.7702302932739,
@@ -7227,9 +7227,9 @@
      "video": {
       "path": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/videos/task_informed.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
-      "yaw_err_deg": 90.00025177001953,
+      "yaw_err_deg": 90.00028228759766,
       "fail": false
      },
      "time_s": 280.018057346344,
@@ -7577,9 +7577,9 @@
      "video": {
       "path": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/videos/wrench_informed.mp4",
       "seed": 100001,
-      "backend": "physx_cuda",
-      "success": false,
-      "yaw_err_deg": 91.87377166748047,
+      "backend": "physx_cuda_batch32",
+      "success": true,
+      "yaw_err_deg": 0.5322887897491455,
       "fail": false
      },
      "time_s": 282.18951964378357,
@@ -7929,7 +7929,7 @@
      "video": {
       "path": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/videos/goal_only.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
       "yaw_err_deg": 90.00006866455078,
       "fail": false
@@ -8271,7 +8271,7 @@
      "video": {
       "path": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/videos/trajectory_only.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
       "yaw_err_deg": 90.00006866455078,
       "fail": false
@@ -8613,7 +8613,7 @@
      "video": {
       "path": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/videos/direct_contact.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
       "yaw_err_deg": 90.00006866455078,
       "fail": false
@@ -8907,6 +8907,3311 @@
      ],
      "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/traces/direct_contact_trace.json"
+    }
+   }
+  },
+  "bar_dc2_jaw_none_flipy90_K1c": {
+   "cuboid": "bar_dc2",
+   "effector": "jaw",
+   "wall": "none",
+   "proposer": "agent",
+   "budget": {
+    "pop": 64,
+    "iters": 6,
+    "K": 1,
+    "rollouts": 384,
+    "steps": 200,
+    "dist_max": 0.16,
+    "starts": 1,
+    "executor": "v3c: force-limited push (40 N), compliant arm for orientation goals, 6 faces + top press + elevation"
+   },
+   "git": "46a6fcf",
+   "pipeline": "v3 \u00b7 orientation goals, 6 world-aware faces + top-face pressing, success excludes unsafe impulses, compliant arm + force-limited push (2026-10-25)",
+   "pipeline_id": "v3",
+   "goal_yaw_deg": 90.0,
+   "goal": "flip:y:90",
+   "run_dir": "results/contact_redistribution/plans/bar_dc2_jaw_none_flipy90_K1c",
+   "required_functions_task": {
+    "support_weight": 0.5,
+    "drive_rotation": 0.9,
+    "maintain_pivot": 0.9
+   },
+   "graphs_task": [
+    "jaw_pad+table"
+   ],
+   "teacher": "results/contact_redistribution/teacher/dexcanvas_9611",
+   "teacher_source": "dexcanvas",
+   "teacher_crop": null,
+   "required_functions": {
+    "drive_rotation": 1.0,
+    "permit_slip_release": 1.0,
+    "support_weight": 0.6
+   },
+   "graphs": [
+    "jaw_pad+table"
+   ],
+   "methods": {
+    "wrench_informed": {
+     "best_graph": "jaw_pad+table",
+     "planning_success": false,
+     "heldout_success": 0.0,
+     "heldout_ci": [
+      0.0,
+      0.1071827150573635
+     ],
+     "n": 32,
+     "strict": 0.0,
+     "yaw_err_mean": 90.00001525878906,
+     "yaw_err_median": 90.00001525878906,
+     "d_xy": 2.036645309999585e-05,
+     "tilt": 90.0,
+     "fail": 0.0,
+     "wall_used": 0.0,
+     "transitions": 0.75,
+     "max_f_robot": 5.817956447601318,
+     "max_f_wall": 0.0,
+     "violations": 0.0,
+     "impulses": 0.0,
+     "yaw_progress": 1.0803341865539551e-07,
+     "per_graph": [
+      {
+       "graph": "jaw_pad+table",
+       "cost": 5.500024318695068,
+       "planning_success": false,
+       "heldout": 0.0,
+       "wall_used": 0.0,
+       "time_s": 131.661967754364
+      }
+     ],
+     "P": [
+      [
+       4.0,
+       0.7536609172821045,
+       0.4863952696323395,
+       0.16570249199867249,
+       0.0,
+       0.05999999865889549,
+       0.0,
+       0.19390185177326202
+      ]
+     ],
+     "video": {
+      "path": "results/contact_redistribution/plans/bar_dc2_jaw_none_flipy90_K1c/videos/wrench_informed.mp4",
+      "success": false,
+      "yaw_err_deg": 90.00001525878906,
+      "fail": false
+     },
+     "time_s": 131.661967754364,
+     "per_env_yaw": [
+      90.00001525878906,
+      89.99999237060547,
+      90.00005340576172,
+      90.00001525878906,
+      90.00001525878906,
+      90.0000228881836,
+      90.00001525878906,
+      90.0,
+      90.00001525878906,
+      90.0000228881836,
+      90.00001525878906,
+      90.00001525878906,
+      90.0000228881836,
+      90.0000228881836,
+      90.0,
+      90.0000228881836,
+      90.00001525878906,
+      90.0000228881836,
+      90.0000228881836,
+      90.0,
+      90.0000228881836,
+      90.00003051757812,
+      90.00001525878906,
+      90.00003051757812,
+      90.00001525878906,
+      90.00001525878906,
+      90.00001525878906,
+      90.00001525878906,
+      90.00003051757812,
+      90.00001525878906,
+      90.0,
+      90.00001525878906
+     ],
+     "per_env_success": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 5.508947372436523,
+       "mean_cost": 5.984431743621826,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.01396942138672,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         0
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         3
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 22.348851680755615,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 5.500274658203125,
+       "mean_cost": 6.022210121154785,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00001525878906,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         0
+        ],
+        [
+         4
+        ],
+        [
+         2
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 44.399858713150024,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 5.500212669372559,
+       "mean_cost": 6.224541664123535,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0000228881836,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 66.33356046676636,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 5.500024318695068,
+       "mean_cost": 6.078582763671875,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0000228881836,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         2
+        ],
+        [
+         4
+        ],
+        [
+         2
+        ]
+       ],
+       "t": 88.13547420501709,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 5.500040054321289,
+       "mean_cost": 6.065468788146973,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00001525878906,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 109.9539544582367,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 5.500049114227295,
+       "mean_cost": 6.210087776184082,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0000228881836,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 131.66192150115967,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
+     "cpu_heldout": {
+      "run": "results/contact_redistribution/plans/bar_dc2_jaw_none_flipy90_K1c",
+      "method": "wrench_informed",
+      "backend": "physx_cpu",
+      "n": 32,
+      "success_rate": 0.0,
+      "yaw_err_median": 90.0,
+      "fail_rate": 0.0,
+      "max_f_robot": 24.317981719970703,
+      "gpu_success": 0.0
+     },
+     "trace": "results/contact_redistribution/plans/bar_dc2_jaw_none_flipy90_K1c/traces/wrench_informed_trace.json"
+    },
+    "goal_only": {
+     "best_graph": "jaw_pad+table",
+     "planning_success": false,
+     "heldout_success": 0.0,
+     "heldout_ci": [
+      0.0,
+      0.1071827150573635
+     ],
+     "n": 32,
+     "strict": 0.0,
+     "yaw_err_mean": 90.00001525878906,
+     "yaw_err_median": 90.00001525878906,
+     "d_xy": 1.1507587259984575e-05,
+     "tilt": 90.0,
+     "fail": 0.0,
+     "wall_used": 0.0,
+     "transitions": 0.0,
+     "max_f_robot": 0.0,
+     "max_f_wall": 0.0,
+     "violations": 0.0,
+     "impulses": 0.0,
+     "yaw_progress": 1.043081283569336e-07,
+     "per_graph": [
+      {
+       "graph": "jaw_pad+table",
+       "cost": 5.5,
+       "planning_success": false,
+       "heldout": 0.0,
+       "wall_used": 0.0,
+       "time_s": 137.94920682907104
+      }
+     ],
+     "P": [
+      [
+       0.0,
+       -0.25604715943336487,
+       0.44754207134246826,
+       0.13012386858463287,
+       0.007413532119244337,
+       0.05999999865889549,
+       0.0,
+       -0.23429836332798004
+      ]
+     ],
+     "video": {
+      "path": "results/contact_redistribution/plans/bar_dc2_jaw_none_flipy90_K1c/videos/goal_only.mp4",
+      "success": false,
+      "yaw_err_deg": 90.00001525878906,
+      "fail": false
+     },
+     "time_s": 137.94920682907104,
+     "per_env_yaw": [
+      90.00001525878906,
+      90.0,
+      90.00001525878906,
+      90.00001525878906,
+      90.0,
+      90.00001525878906,
+      90.00001525878906,
+      90.0,
+      90.0,
+      90.00001525878906,
+      90.00001525878906,
+      90.0,
+      90.00001525878906,
+      90.00001525878906,
+      90.0,
+      90.0,
+      90.00001525878906,
+      90.0000228881836,
+      90.00001525878906,
+      90.0,
+      90.00001525878906,
+      90.0000228881836,
+      90.0,
+      90.0,
+      89.99999237060547,
+      90.00001525878906,
+      90.00001525878906,
+      90.00001525878906,
+      90.0,
+      90.0,
+      90.0,
+      90.0
+     ],
+     "per_env_success": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 5.500000476837158,
+       "mean_cost": 5.630772113800049,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0,
+       "elite_faces": [
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         3
+        ],
+        [
+         3
+        ],
+        [
+         1
+        ],
+        [
+         2
+        ],
+        [
+         3
+        ],
+        [
+         0
+        ]
+       ],
+       "t": 24.670732498168945,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 5.5,
+       "mean_cost": 5.566121578216553,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0,
+       "elite_faces": [
+        [
+         0
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         3
+        ],
+        [
+         2
+        ],
+        [
+         0
+        ],
+        [
+         5
+        ]
+       ],
+       "t": 48.863466024398804,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 5.500000476837158,
+       "mean_cost": 5.5242695808410645,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0,
+       "elite_faces": [
+        [
+         1
+        ],
+        [
+         3
+        ],
+        [
+         5
+        ],
+        [
+         2
+        ],
+        [
+         0
+        ],
+        [
+         5
+        ],
+        [
+         1
+        ],
+        [
+         2
+        ]
+       ],
+       "t": 72.64617681503296,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 5.5,
+       "mean_cost": 5.511403560638428,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0,
+       "elite_faces": [
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         0
+        ],
+        [
+         5
+        ],
+        [
+         1
+        ],
+        [
+         2
+        ],
+        [
+         1
+        ],
+        [
+         1
+        ]
+       ],
+       "t": 94.42460656166077,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 5.500000476837158,
+       "mean_cost": 5.5089311599731445,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0,
+       "elite_faces": [
+        [
+         5
+        ],
+        [
+         3
+        ],
+        [
+         2
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         2
+        ],
+        [
+         1
+        ],
+        [
+         5
+        ]
+       ],
+       "t": 116.15732383728027,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 5.5,
+       "mean_cost": 5.505824089050293,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0,
+       "elite_faces": [
+        [
+         2
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         2
+        ],
+        [
+         1
+        ],
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "t": 137.94916105270386,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
+     "cpu_heldout": null,
+     "trace": "results/contact_redistribution/plans/bar_dc2_jaw_none_flipy90_K1c/traces/goal_only_trace.json"
+    }
+   }
+  },
+  "bar_dc2_jaw_wall": {
+   "cuboid": "bar_dc2",
+   "effector": "jaw",
+   "wall": "wall",
+   "proposer": "agent",
+   "budget": {
+    "pop": 64,
+    "iters": 6,
+    "K": 2,
+    "rollouts": 384,
+    "steps": 200,
+    "dist_max": 0.16,
+    "starts": 1,
+    "executor": "v3c: force-limited push (40 N), compliant arm for orientation goals, 6 faces + top press + elevation"
+   },
+   "git": "4951690",
+   "pipeline": "v3 \u00b7 orientation goals, 6 world-aware faces + top-face pressing, success excludes unsafe impulses, compliant arm + force-limited push (2026-10-25)",
+   "pipeline_id": "v3",
+   "goal_yaw_deg": 90.0,
+   "goal": null,
+   "run_dir": "results/contact_redistribution/plans/bar_dc2_jaw_wall",
+   "required_functions_task": {
+    "support_weight": 0.5,
+    "drive_rotation": 0.9,
+    "resist_translation": 0.9
+   },
+   "graphs_task": [
+    "jaw_pad+table",
+    "jaw_pad+table+wall"
+   ],
+   "teacher": "results/contact_redistribution/teacher/dexcanvas_9596",
+   "teacher_source": "dexcanvas",
+   "teacher_crop": null,
+   "required_functions": {
+    "resist_rotation": 0.8,
+    "maintain_pivot": 1.0,
+    "permit_slip_release": 1.0,
+    "drive_rotation": 1.0,
+    "support_weight": 1.0,
+    "resist_translation": 1.0
+   },
+   "graphs": [
+    "jaw_pad+table",
+    "jaw_pad+table+wall"
+   ],
+   "methods": {
+    "functional": {
+     "best_graph": "jaw_pad+table",
+     "planning_success": false,
+     "heldout_success": 0.0,
+     "heldout_ci": [
+      0.0,
+      0.1071827150573635
+     ],
+     "n": 32,
+     "strict": 0.0,
+     "yaw_err_mean": 38.902767181396484,
+     "yaw_err_median": 38.705970764160156,
+     "d_xy": 0.07623280584812164,
+     "tilt": 2.37711938098073e-05,
+     "fail": 0.0,
+     "wall_used": 0.0,
+     "transitions": 3.125,
+     "max_f_robot": 3.149444103240967,
+     "max_f_wall": 0.0,
+     "violations": 0.0,
+     "impulses": 0.0,
+     "yaw_progress": 0.5677484273910522,
+     "per_graph": [
+      {
+       "graph": "jaw_pad+table",
+       "cost": 1.0116081237792969,
+       "planning_success": false,
+       "heldout": 0.0,
+       "wall_used": 0.0,
+       "time_s": 172.05109333992004
+      },
+      {
+       "graph": "jaw_pad+table+wall",
+       "cost": 1.1994297504425049,
+       "planning_success": false,
+       "heldout": 0.0,
+       "wall_used": 1.0,
+       "time_s": 172.3703875541687
+      }
+     ],
+     "P": [
+      [
+       2.0,
+       0.8999999761581421,
+       0.5037074089050293,
+       -0.22649633884429932,
+       0.1599999964237213,
+       0.05999999865889549,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.364632248878479,
+       0.31761738657951355,
+       -1.0,
+       0.08928137272596359,
+       0.05999999865889549,
+       0.0,
+       0.0
+      ]
+     ],
+     "video": {
+      "path": "results/contact_redistribution/plans/bar_dc2_jaw_wall/videos/functional.mp4",
+      "success": false,
+      "yaw_err_deg": 37.18410873413086,
+      "fail": false
+     },
+     "time_s": 344.42148089408875,
+     "per_env_yaw": [
+      37.359554290771484,
+      31.618244171142578,
+      43.17447280883789,
+      48.560546875,
+      40.84183120727539,
+      37.427921295166016,
+      48.58299255371094,
+      41.683815002441406,
+      34.44712448120117,
+      48.36448287963867,
+      44.321022033691406,
+      48.62346649169922,
+      28.08734130859375,
+      38.67637252807617,
+      36.05113220214844,
+      41.09009552001953,
+      29.378803253173828,
+      36.022911071777344,
+      29.102506637573242,
+      32.32937240600586,
+      38.735572814941406,
+      33.1983757019043,
+      48.427913665771484,
+      30.839954376220703,
+      33.07784652709961,
+      31.520721435546875,
+      42.811317443847656,
+      39.627811431884766,
+      46.675209045410156,
+      48.629066467285156,
+      40.571834564208984,
+      35.028953552246094
+     ],
+     "per_env_success": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 1.352970838546753,
+       "mean_cost": 2.4828104972839355,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 55.096641540527344,
+       "elite_faces": [
+        [
+         0,
+         2
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         3,
+         1
+        ]
+       ],
+       "t": 28.85448455810547,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 1.3084906339645386,
+       "mean_cost": 2.287815570831299,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 53.064598083496094,
+       "elite_faces": [
+        [
+         3,
+         0
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         3,
+         1
+        ]
+       ],
+       "t": 57.82669639587402,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 1.0116081237792969,
+       "mean_cost": 2.4040749073028564,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 29.049333572387695,
+       "elite_faces": [
+        [
+         2,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         2
+        ]
+       ],
+       "t": 86.6865029335022,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 1.2852215766906738,
+       "mean_cost": 2.1407880783081055,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 54.42186737060547,
+       "elite_faces": [
+        [
+         1,
+         0
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         3
+        ]
+       ],
+       "t": 114.99815773963928,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 1.2797951698303223,
+       "mean_cost": 2.121513605117798,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 56.0129280090332,
+       "elite_faces": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         0
+        ]
+       ],
+       "t": 143.5382697582245,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 1.2304810285568237,
+       "mean_cost": 2.383068084716797,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 57.86327362060547,
+       "elite_faces": [
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "t": 172.05104064941406,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
+     "cpu_heldout": {
+      "run": "results/contact_redistribution/plans/bar_dc2_jaw_wall",
+      "method": "functional",
+      "backend": "physx_cpu",
+      "n": 32,
+      "success_rate": 0.0,
+      "yaw_err_median": 38.95203399658203,
+      "fail_rate": 0.0,
+      "max_f_robot": 2.8740203380584717,
+      "gpu_success": 0.0
+     },
+     "trace": "results/contact_redistribution/plans/bar_dc2_jaw_wall/traces/functional_trace.json"
+    },
+    "task_informed": {
+     "best_graph": "jaw_pad+table+wall",
+     "planning_success": true,
+     "heldout_success": 0.28125,
+     "heldout_ci": [
+      0.15564406845647866,
+      0.4537483693811179
+     ],
+     "n": 32,
+     "strict": 0.21875,
+     "yaw_err_mean": 49.78343200683594,
+     "yaw_err_median": 73.07231140136719,
+     "d_xy": 0.07132743299007416,
+     "tilt": 2.8125529289245605,
+     "fail": 0.25,
+     "wall_used": 1.0,
+     "transitions": 8.375,
+     "max_f_robot": 67.26832580566406,
+     "max_f_wall": 69.1678237915039,
+     "violations": 0.0,
+     "impulses": 0.0,
+     "yaw_progress": 0.7390543222427368,
+     "per_graph": [
+      {
+       "graph": "jaw_pad+table",
+       "cost": 1.051722526550293,
+       "planning_success": false,
+       "heldout": 0.0,
+       "wall_used": 0.0,
+       "time_s": 173.05540490150452
+      },
+      {
+       "graph": "jaw_pad+table+wall",
+       "cost": 0.15952801704406738,
+       "planning_success": true,
+       "heldout": 0.28125,
+       "wall_used": 1.0,
+       "time_s": 173.66516637802124
+      }
+     ],
+     "P": [
+      [
+       3.0,
+       0.680465042591095,
+       0.36984461545944214,
+       -0.420488178730011,
+       0.1599999964237213,
+       0.05999999865889549,
+       0.0,
+       0.0
+      ],
+      [
+       3.0,
+       0.40599337220191956,
+       0.665694534778595,
+       0.04382132738828659,
+       0.10778556764125824,
+       0.05999999865889549,
+       0.0,
+       0.0
+      ]
+     ],
+     "video": {
+      "path": "results/contact_redistribution/plans/bar_dc2_jaw_wall/videos/task_informed.mp4",
+      "success": true,
+      "yaw_err_deg": 0.3024202883243561,
+      "fail": false
+     },
+     "time_s": 346.72057127952576,
+     "per_env_yaw": [
+      87.70381927490234,
+      92.00641632080078,
+      2.93881893157959,
+      4.549090385437012,
+      7.130131244659424,
+      13.060237884521484,
+      4.556487083435059,
+      95.13273620605469,
+      95.81108093261719,
+      0.8914490342140198,
+      95.08403015136719,
+      8.638672828674316,
+      74.85833740234375,
+      23.408451080322266,
+      82.89887237548828,
+      6.0002055168151855,
+      77.31322479248047,
+      97.69999694824219,
+      71.28628540039062,
+      93.85687255859375,
+      13.034385681152344,
+      84.2200927734375,
+      7.144705772399902,
+      88.02216339111328,
+      93.8545150756836,
+      82.12320709228516,
+      3.9483957290649414,
+      86.52935028076172,
+      5.500228404998779,
+      1.9641577005386353,
+      1.4558411836624146,
+      90.44761657714844
+     ],
+     "per_env_success": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 1.5611450672149658,
+       "mean_cost": 3.249454975128174,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 65.53453826904297,
+       "elite_faces": [
+        [
+         3,
+         3
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         1,
+         1
+        ]
+       ],
+       "t": 29.229883193969727,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 1.346095323562622,
+       "mean_cost": 3.204622268676758,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 58.527427673339844,
+       "elite_faces": [
+        [
+         2,
+         3
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         3,
+         3
+        ],
+        [
+         3,
+         3
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         2,
+         1
+        ]
+       ],
+       "t": 58.5683753490448,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 1.0791921615600586,
+       "mean_cost": 2.9975013732910156,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 40.22148132324219,
+       "elite_faces": [
+        [
+         2,
+         3
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         3,
+         3
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         3,
+         0
+        ]
+       ],
+       "t": 87.46618795394897,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 0.15952801704406738,
+       "mean_cost": 2.9313361644744873,
+       "success_rate": 0.015625,
+       "starts": 1,
+       "yaw_err_best": 3.008343458175659,
+       "elite_faces": [
+        [
+         3,
+         3
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         2,
+         3
+        ]
+       ],
+       "t": 115.9412043094635,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 0.6957429051399231,
+       "mean_cost": 3.750718593597412,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 4.338747978210449,
+       "elite_faces": [
+        [
+         3,
+         3
+        ],
+        [
+         3,
+         3
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         3,
+         3
+        ]
+       ],
+       "t": 144.9908745288849,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 0.18761254847049713,
+       "mean_cost": 4.173465728759766,
+       "success_rate": 0.015625,
+       "starts": 1,
+       "yaw_err_best": 4.224915981292725,
+       "elite_faces": [
+        [
+         3,
+         3
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         3,
+         3
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         2,
+         3
+        ]
+       ],
+       "t": 173.66511797904968,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
+     "cpu_heldout": null,
+     "trace": "results/contact_redistribution/plans/bar_dc2_jaw_wall/traces/task_informed_trace.json"
+    },
+    "goal_only": {
+     "best_graph": "jaw_pad+table",
+     "planning_success": false,
+     "heldout_success": 0.0,
+     "heldout_ci": [
+      0.0,
+      0.1071827150573635
+     ],
+     "n": 32,
+     "strict": 0.0,
+     "yaw_err_mean": 28.113101959228516,
+     "yaw_err_median": 26.069683074951172,
+     "d_xy": 0.013061766512691975,
+     "tilt": 3.227198249078356e-05,
+     "fail": 0.0,
+     "wall_used": 0.0,
+     "transitions": 1.5625,
+     "max_f_robot": 1.268641471862793,
+     "max_f_wall": 0.0,
+     "violations": 0.0,
+     "impulses": 0.0,
+     "yaw_progress": 0.6877015829086304,
+     "per_graph": [
+      {
+       "graph": "jaw_pad+table",
+       "cost": 0.7885431051254272,
+       "planning_success": false,
+       "heldout": 0.0,
+       "wall_used": 0.0,
+       "time_s": 175.02524495124817
+      }
+     ],
+     "P": [
+      [
+       0.0,
+       0.5833948850631714,
+       0.5411311984062195,
+       -0.681196928024292,
+       0.10466165095567703,
+       0.05999999865889549,
+       0.0,
+       0.0
+      ],
+      [
+       2.0,
+       -0.2603822350502014,
+       0.4379136264324188,
+       -1.0,
+       0.13254259526729584,
+       0.05999999865889549,
+       0.0,
+       0.0
+      ]
+     ],
+     "video": {
+      "path": "results/contact_redistribution/plans/bar_dc2_jaw_wall/videos/goal_only.mp4",
+      "success": false,
+      "yaw_err_deg": 22.647342681884766,
+      "fail": false
+     },
+     "time_s": 175.02524495124817,
+     "per_env_yaw": [
+      25.583599090576172,
+      25.184457778930664,
+      28.48820686340332,
+      24.38874053955078,
+      25.039234161376953,
+      25.13340187072754,
+      27.111967086791992,
+      27.421693801879883,
+      24.62339210510254,
+      28.193355560302734,
+      24.71218490600586,
+      25.564393997192383,
+      27.186025619506836,
+      64.2064208984375,
+      26.087444305419922,
+      26.364667892456055,
+      26.889829635620117,
+      23.23965072631836,
+      26.39668083190918,
+      23.31322479248047,
+      24.648876190185547,
+      24.772249221801758,
+      27.452293395996094,
+      28.55238151550293,
+      26.657373428344727,
+      24.6726016998291,
+      27.455303192138672,
+      24.549522399902344,
+      27.639801025390625,
+      58.3162841796875,
+      23.722122192382812,
+      26.05191993713379
+     ],
+     "per_env_success": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 0.8983948230743408,
+       "mean_cost": 1.9388290643692017,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 25.915691375732422,
+       "elite_faces": [
+        [
+         0,
+         2
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         3,
+         0
+        ]
+       ],
+       "t": 28.89844036102295,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 0.891082227230072,
+       "mean_cost": 1.6501350402832031,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 26.405948638916016,
+       "elite_faces": [
+        [
+         0,
+         2
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         1
+        ]
+       ],
+       "t": 58.21981167793274,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 0.8910156488418579,
+       "mean_cost": 1.6636877059936523,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 26.415019989013672,
+       "elite_faces": [
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         3,
+         3
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         0,
+         1
+        ]
+       ],
+       "t": 87.39998316764832,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 0.7885431051254272,
+       "mean_cost": 1.6059362888336182,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 23.591930389404297,
+       "elite_faces": [
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         1
+        ]
+       ],
+       "t": 116.62284517288208,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 0.8102682828903198,
+       "mean_cost": 1.4386117458343506,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 25.680438995361328,
+       "elite_faces": [
+        [
+         0,
+         2
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         1
+        ]
+       ],
+       "t": 145.73903822898865,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 0.8102682828903198,
+       "mean_cost": 1.2960195541381836,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 25.680438995361328,
+       "elite_faces": [
+        [
+         0,
+         2
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         1
+        ]
+       ],
+       "t": 175.02519488334656,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
+     "cpu_heldout": null,
+     "trace": "results/contact_redistribution/plans/bar_dc2_jaw_wall/traces/goal_only_trace.json"
+    }
+   }
+  },
+  "cube_dc1_jaw_corner": {
+   "cuboid": "cube_dc1",
+   "effector": "jaw",
+   "wall": "corner",
+   "proposer": "agent",
+   "budget": {
+    "pop": 64,
+    "iters": 6,
+    "K": 2,
+    "rollouts": 384,
+    "steps": 200,
+    "dist_max": 0.16,
+    "starts": 1,
+    "executor": "v3c: force-limited push (40 N), compliant arm for orientation goals, 6 faces + top press + elevation"
+   },
+   "git": "5b00467",
+   "pipeline": "v3 \u00b7 orientation goals, 6 world-aware faces + top-face pressing, success excludes unsafe impulses, compliant arm + force-limited push (2026-10-25)",
+   "pipeline_id": "v3",
+   "goal_yaw_deg": 90.0,
+   "goal": null,
+   "run_dir": "results/contact_redistribution/plans/cube_dc1_jaw_corner",
+   "required_functions_task": {
+    "support_weight": 0.5,
+    "drive_rotation": 0.9,
+    "resist_translation": 0.9
+   },
+   "graphs_task": [
+    "jaw_pad+table",
+    "jaw_pad+table+wall",
+    "jaw_pad+table+corner_wall",
+    "jaw_pad+table+wall+corner_wall"
+   ],
+   "teacher": "results/contact_redistribution/teacher/dexcanvas_9596",
+   "teacher_source": "dexcanvas",
+   "teacher_crop": null,
+   "required_functions": {
+    "resist_rotation": 0.8,
+    "maintain_pivot": 1.0,
+    "permit_slip_release": 1.0,
+    "drive_rotation": 1.0,
+    "support_weight": 1.0,
+    "resist_translation": 1.0
+   },
+   "graphs": [
+    "jaw_pad+table",
+    "jaw_pad+table+wall",
+    "jaw_pad+table+corner_wall",
+    "jaw_pad+table+wall+corner_wall"
+   ],
+   "methods": {
+    "functional": {
+     "best_graph": "jaw_pad+table+corner_wall",
+     "planning_success": true,
+     "heldout_success": 0.6875,
+     "heldout_ci": [
+      0.514330003019676,
+      0.8204764788338126
+     ],
+     "n": 32,
+     "strict": 0.25,
+     "yaw_err_mean": 6.123889923095703,
+     "yaw_err_median": 5.401600360870361,
+     "d_xy": 0.005800114944577217,
+     "tilt": 2.811351077980362e-05,
+     "fail": 0.0,
+     "wall_used": 0.0,
+     "transitions": 21.40625,
+     "max_f_robot": 5.906806945800781,
+     "max_f_wall": 0.0,
+     "violations": 0.0,
+     "impulses": 0.0,
+     "yaw_progress": 0.9791833162307739,
+     "per_graph": [
+      {
+       "graph": "jaw_pad+table",
+       "cost": 0.07684691250324249,
+       "planning_success": true,
+       "heldout": 0.96875,
+       "wall_used": 0.0,
+       "time_s": 186.7254650592804
+      },
+      {
+       "graph": "jaw_pad+table+wall",
+       "cost": 0.19196565449237823,
+       "planning_success": true,
+       "heldout": 0.46875,
+       "wall_used": 0.5,
+       "time_s": 187.5769703388214
+      },
+      {
+       "graph": "jaw_pad+table+corner_wall",
+       "cost": 0.052850596606731415,
+       "planning_success": true,
+       "heldout": 0.6875,
+       "wall_used": 0.0,
+       "time_s": 188.20820331573486
+      },
+      {
+       "graph": "jaw_pad+table+wall+corner_wall",
+       "cost": 0.18260784447193146,
+       "planning_success": true,
+       "heldout": 0.4375,
+       "wall_used": 0.65625,
+       "time_s": 189.84731721878052
+      }
+     ],
+     "P": [
+      [
+       0.0,
+       0.5917655825614929,
+       0.3401551842689514,
+       -0.5316057801246643,
+       0.12171238660812378,
+       0.05999999865889549,
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.4338531196117401,
+       0.44544991850852966,
+       -0.17272114753723145,
+       0.10583370923995972,
+       0.05999999865889549,
+       0.0,
+       0.0
+      ]
+     ],
+     "video": {
+      "path": "results/contact_redistribution/plans/cube_dc1_jaw_corner/videos/functional.mp4",
+      "success": true,
+      "yaw_err_deg": 4.672389507293701,
+      "fail": false
+     },
+     "time_s": 752.3579559326172,
+     "per_env_yaw": [
+      5.024307727813721,
+      5.525937080383301,
+      5.377633571624756,
+      5.633471965789795,
+      3.859541893005371,
+      3.8086564540863037,
+      6.05735969543457,
+      6.099515438079834,
+      5.319726467132568,
+      5.980213165283203,
+      4.520744800567627,
+      5.135797500610352,
+      5.627412796020508,
+      35.92299270629883,
+      6.066286563873291,
+      5.876196384429932,
+      4.463692665100098,
+      6.0223212242126465,
+      5.2663493156433105,
+      5.504183292388916,
+      2.736569881439209,
+      4.045002460479736,
+      5.884665489196777,
+      4.299877166748047,
+      5.425567150115967,
+      6.149622440338135,
+      5.883566379547119,
+      5.314693450927734,
+      5.046403408050537,
+      3.2470037937164307,
+      5.063963890075684,
+      5.775218486785889
+     ],
+     "per_env_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 1.23331618309021,
+       "mean_cost": 2.5578832626342773,
+       "success_rate": 0.015625,
+       "starts": 1,
+       "yaw_err_best": 38.75773239135742,
+       "elite_faces": [
+        [
+         1,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         1,
+         1
+        ]
+       ],
+       "t": 31.249485731124878,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 0.3265616297721863,
+       "mean_cost": 1.7946196794509888,
+       "success_rate": 0.015625,
+       "starts": 1,
+       "yaw_err_best": 9.307703971862793,
+       "elite_faces": [
+        [
+         1,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "t": 62.8346061706543,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 0.2517172694206238,
+       "mean_cost": 1.5164990425109863,
+       "success_rate": 0.046875,
+       "starts": 1,
+       "yaw_err_best": 2.4318275451660156,
+       "elite_faces": [
+        [
+         1,
+         1
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "t": 94.17065286636353,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 0.12357411533594131,
+       "mean_cost": 1.129675269126892,
+       "success_rate": 0.140625,
+       "starts": 1,
+       "yaw_err_best": 7.809474468231201,
+       "elite_faces": [
+        [
+         1,
+         3
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         2
+        ]
+       ],
+       "t": 125.58280754089355,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 0.052850596606731415,
+       "mean_cost": 0.9799884557723999,
+       "success_rate": 0.09375,
+       "starts": 1,
+       "yaw_err_best": 4.369620323181152,
+       "elite_faces": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         3
+        ]
+       ],
+       "t": 156.66643452644348,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 0.05919907987117767,
+       "mean_cost": 0.929175853729248,
+       "success_rate": 0.3125,
+       "starts": 1,
+       "yaw_err_best": 4.607120037078857,
+       "elite_faces": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         0,
+         2
+        ]
+       ],
+       "t": 188.20815467834473,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
+     "cpu_heldout": {
+      "run": "results/contact_redistribution/plans/cube_dc1_jaw_corner",
+      "method": "functional",
+      "backend": "physx_cpu",
+      "n": 32,
+      "success_rate": 0.40625,
+      "yaw_err_median": 5.360950469970703,
+      "fail_rate": 0.0,
+      "max_f_robot": 53.623538970947266,
+      "gpu_success": 0.6875
+     },
+     "trace": "results/contact_redistribution/plans/cube_dc1_jaw_corner/traces/functional_trace.json"
+    },
+    "task_informed": {
+     "best_graph": "jaw_pad+table",
+     "planning_success": true,
+     "heldout_success": 1.0,
+     "heldout_ci": [
+      0.8928172849426366,
+      1.0
+     ],
+     "n": 32,
+     "strict": 1.0,
+     "yaw_err_mean": 2.433826446533203,
+     "yaw_err_median": 2.411999464035034,
+     "d_xy": 0.014158829115331173,
+     "tilt": 4.011004784842953e-05,
+     "fail": 0.0,
+     "wall_used": 0.0,
+     "transitions": 16.25,
+     "max_f_robot": 3.9820523262023926,
+     "max_f_wall": 0.0,
+     "violations": 0.0,
+     "impulses": 0.0,
+     "yaw_progress": 0.9943747520446777,
+     "per_graph": [
+      {
+       "graph": "jaw_pad+table",
+       "cost": 0.06807620078325272,
+       "planning_success": true,
+       "heldout": 1.0,
+       "wall_used": 0.0,
+       "time_s": 187.62673425674438
+      },
+      {
+       "graph": "jaw_pad+table+wall",
+       "cost": 0.22696876525878906,
+       "planning_success": true,
+       "heldout": 0.125,
+       "wall_used": 0.5625,
+       "time_s": 190.38802289962769
+      },
+      {
+       "graph": "jaw_pad+table+corner_wall",
+       "cost": 0.11562096327543259,
+       "planning_success": true,
+       "heldout": 0.375,
+       "wall_used": 0.0,
+       "time_s": 190.13156652450562
+      },
+      {
+       "graph": "jaw_pad+table+wall+corner_wall",
+       "cost": 0.21484167873859406,
+       "planning_success": true,
+       "heldout": 0.21875,
+       "wall_used": 0.84375,
+       "time_s": 188.4416627883911
+      }
+     ],
+     "P": [
+      [
+       2.0,
+       0.438120573759079,
+       0.3986858129501343,
+       -0.5234515070915222,
+       0.11415735632181168,
+       0.05999999865889549,
+       0.0,
+       0.0
+      ],
+      [
+       3.0,
+       0.516377329826355,
+       0.5379910469055176,
+       -0.27464789152145386,
+       0.10644255578517914,
+       0.05999999865889549,
+       0.0,
+       0.0
+      ]
+     ],
+     "video": {
+      "path": "results/contact_redistribution/plans/cube_dc1_jaw_corner/videos/task_informed.mp4",
+      "success": true,
+      "yaw_err_deg": 2.8369054794311523,
+      "fail": false
+     },
+     "time_s": 756.5879864692688,
+     "per_env_yaw": [
+      2.2868568897247314,
+      2.2772328853607178,
+      2.0348706245422363,
+      2.4899251461029053,
+      2.662195920944214,
+      2.5260634422302246,
+      2.7432703971862793,
+      2.7845726013183594,
+      2.3789825439453125,
+      2.754915952682495,
+      1.8416236639022827,
+      2.0253491401672363,
+      2.5227644443511963,
+      2.3905322551727295,
+      2.709850311279297,
+      2.5975005626678467,
+      2.669203519821167,
+      2.408379316329956,
+      2.21468186378479,
+      2.3873629570007324,
+      2.1715221405029297,
+      2.177081823348999,
+      2.4542031288146973,
+      2.1105830669403076,
+      2.6548330783843994,
+      2.946489095687866,
+      2.6729536056518555,
+      2.29844069480896,
+      2.2898483276367188,
+      2.686887264251709,
+      2.2978532314300537,
+      2.4156196117401123
+     ],
+     "per_env_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 1.233257532119751,
+       "mean_cost": 2.46309757232666,
+       "success_rate": 0.015625,
+       "starts": 1,
+       "yaw_err_best": 38.75125503540039,
+       "elite_faces": [
+        [
+         1,
+         1
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ]
+       ],
+       "t": 31.534510374069214,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 0.8343839645385742,
+       "mean_cost": 1.7787212133407593,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 13.26860523223877,
+       "elite_faces": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         2,
+         1
+        ]
+       ],
+       "t": 63.3756787776947,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 0.19565676152706146,
+       "mean_cost": 1.645747423171997,
+       "success_rate": 0.015625,
+       "starts": 1,
+       "yaw_err_best": 0.9053825736045837,
+       "elite_faces": [
+        [
+         2,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "t": 94.78099632263184,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 0.10775946080684662,
+       "mean_cost": 1.0803146362304688,
+       "success_rate": 0.109375,
+       "starts": 1,
+       "yaw_err_best": 6.160878658294678,
+       "elite_faces": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         3
+        ]
+       ],
+       "t": 125.9583728313446,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 0.07387054711580276,
+       "mean_cost": 0.9027500152587891,
+       "success_rate": 0.15625,
+       "starts": 1,
+       "yaw_err_best": 2.604658603668213,
+       "elite_faces": [
+        [
+         2,
+         3
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         0,
+         2
+        ]
+       ],
+       "t": 156.61994123458862,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 0.06807620078325272,
+       "mean_cost": 0.7451683878898621,
+       "success_rate": 0.265625,
+       "starts": 1,
+       "yaw_err_best": 2.20796799659729,
+       "elite_faces": [
+        [
+         2,
+         3
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         2
+        ]
+       ],
+       "t": 187.62669444084167,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
+     "cpu_heldout": null,
+     "trace": "results/contact_redistribution/plans/cube_dc1_jaw_corner/traces/task_informed_trace.json"
+    },
+    "goal_only": {
+     "best_graph": "jaw_pad+table",
+     "planning_success": true,
+     "heldout_success": 1.0,
+     "heldout_ci": [
+      0.8928172849426366,
+      1.0
+     ],
+     "n": 32,
+     "strict": 1.0,
+     "yaw_err_mean": 1.5877655744552612,
+     "yaw_err_median": 1.48268723487854,
+     "d_xy": 0.037082597613334656,
+     "tilt": 5.0804206694010645e-05,
+     "fail": 0.0,
+     "wall_used": 0.0,
+     "transitions": 14.3125,
+     "max_f_robot": 8.481704711914062,
+     "max_f_wall": 0.0,
+     "violations": 0.0,
+     "impulses": 0.0,
+     "yaw_progress": 0.98708176612854,
+     "per_graph": [
+      {
+       "graph": "jaw_pad+table",
+       "cost": 0.12415838986635208,
+       "planning_success": true,
+       "heldout": 1.0,
+       "wall_used": 0.0,
+       "time_s": 186.92444562911987
+      }
+     ],
+     "P": [
+      [
+       0.0,
+       0.6263219714164734,
+       0.5358505249023438,
+       -0.3650568127632141,
+       0.09908338636159897,
+       0.05999999865889549,
+       0.0,
+       0.0
+      ],
+      [
+       2.0,
+       0.27843499183654785,
+       0.5910410284996033,
+       -0.9213939905166626,
+       0.08964628726243973,
+       0.05999999865889549,
+       0.0,
+       0.0
+      ]
+     ],
+     "video": {
+      "path": "results/contact_redistribution/plans/cube_dc1_jaw_corner/videos/goal_only.mp4",
+      "success": true,
+      "yaw_err_deg": 2.4971513748168945,
+      "fail": false
+     },
+     "time_s": 186.92444562911987,
+     "per_env_yaw": [
+      0.376930832862854,
+      1.522749662399292,
+      1.7140223979949951,
+      1.429797649383545,
+      1.5926566123962402,
+      3.443760871887207,
+      2.2975664138793945,
+      1.7410084009170532,
+      1.3430814743041992,
+      2.5171570777893066,
+      3.2795631885528564,
+      0.45147550106048584,
+      0.3842322826385498,
+      2.3990697860717773,
+      0.46519047021865845,
+      0.39576849341392517,
+      0.8868317604064941,
+      1.4426249265670776,
+      0.40593862533569336,
+      0.564378559589386,
+      2.024857521057129,
+      1.0439876317977905,
+      2.9404714107513428,
+      2.6246438026428223,
+      4.373999118804932,
+      0.006119849625974894,
+      1.1958091259002686,
+      3.1404733657836914,
+      2.152540922164917,
+      0.6051957607269287,
+      0.1112501323223114,
+      1.9353477954864502
+     ],
+     "per_env_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 0.27707090973854065,
+       "mean_cost": 2.6641178131103516,
+       "success_rate": 0.015625,
+       "starts": 1,
+       "yaw_err_best": 4.015317916870117,
+       "elite_faces": [
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ]
+       ],
+       "t": 31.24696969985962,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 0.23611263930797577,
+       "mean_cost": 1.5123553276062012,
+       "success_rate": 0.015625,
+       "starts": 1,
+       "yaw_err_best": 1.6442245244979858,
+       "elite_faces": [
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         0
+        ]
+       ],
+       "t": 62.663734912872314,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 0.1927679032087326,
+       "mean_cost": 1.714829683303833,
+       "success_rate": 0.046875,
+       "starts": 1,
+       "yaw_err_best": 2.3594889640808105,
+       "elite_faces": [
+        [
+         2,
+         0
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "t": 93.60703897476196,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 0.16749127209186554,
+       "mean_cost": 1.2561299800872803,
+       "success_rate": 0.046875,
+       "starts": 1,
+       "yaw_err_best": 0.3888426423072815,
+       "elite_faces": [
+        [
+         2,
+         0
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ]
+       ],
+       "t": 124.94934582710266,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 0.1392270028591156,
+       "mean_cost": 0.8614659309387207,
+       "success_rate": 0.15625,
+       "starts": 1,
+       "yaw_err_best": 1.4978536367416382,
+       "elite_faces": [
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         0
+        ]
+       ],
+       "t": 155.8889558315277,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 0.12415838986635208,
+       "mean_cost": 0.7781685590744019,
+       "success_rate": 0.21875,
+       "starts": 1,
+       "yaw_err_best": 0.8482958674430847,
+       "elite_faces": [
+        [
+         0,
+         2
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         0
+        ]
+       ],
+       "t": 186.92439770698547,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
+     "cpu_heldout": null,
+     "trace": "results/contact_redistribution/plans/cube_dc1_jaw_corner/traces/goal_only_trace.json"
     }
    }
   },
@@ -14219,7 +17524,7 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/functional.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
       "yaw_err_deg": 90.00007629394531,
       "fail": false
@@ -14569,9 +17874,9 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/functional_wrench.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
-      "yaw_err_deg": 90.00018310546875,
+      "yaw_err_deg": 90.00011444091797,
       "fail": false
      },
      "time_s": 261.4478132724762,
@@ -14919,10 +18224,10 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/task_informed.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
-      "yaw_err_deg": 110.30477905273438,
-      "fail": false
+      "yaw_err_deg": 109.29145050048828,
+      "fail": true
      },
      "time_s": 295.5544571876526,
      "per_env_yaw": [
@@ -15269,9 +18574,9 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/wrench_informed.mp4",
       "seed": 100003,
-      "backend": "physx_cuda",
-      "success": false,
-      "yaw_err_deg": 90.01070404052734,
+      "backend": "physx_cuda_batch32",
+      "success": true,
+      "yaw_err_deg": 3.8193471431732178,
       "fail": false
      },
      "time_s": 282.2418751716614,
@@ -15621,7 +18926,7 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/goal_only.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
       "yaw_err_deg": 90.00006866455078,
       "fail": false
@@ -15963,9 +19268,9 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/trajectory_only.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
-      "yaw_err_deg": 110.30477905273438,
+      "yaw_err_deg": 122.59500122070312,
       "fail": false
      },
      "time_s": 149.73637437820435,
@@ -16305,7 +19610,7 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/direct_contact.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
       "yaw_err_deg": 90.00006866455078,
       "fail": false
@@ -16710,9 +20015,9 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/functional.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
-      "yaw_err_deg": 32.66837692260742,
+      "yaw_err_deg": 33.533058166503906,
       "fail": false
      },
      "time_s": 351.39631366729736,
@@ -17118,7 +20423,7 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/functional_wrench.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
       "yaw_err_deg": 90.00006866455078,
       "fail": false
@@ -17526,9 +20831,9 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/task_informed.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
-      "yaw_err_deg": 90.68291473388672,
+      "yaw_err_deg": 90.64562225341797,
       "fail": false
      },
      "time_s": 349.8949520587921,
@@ -17934,9 +21239,9 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/wrench_informed.mp4",
       "seed": 100001,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
-      "yaw_err_deg": 15.347311973571777,
+      "yaw_err_deg": 16.23262596130371,
       "fail": false
      },
      "time_s": 344.88060092926025,
@@ -18344,9 +21649,9 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/goal_only.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
-      "yaw_err_deg": 32.66837692260742,
+      "yaw_err_deg": 30.518884658813477,
       "fail": false
      },
      "time_s": 176.89231491088867,
@@ -18744,9 +22049,9 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/trajectory_only.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
-      "yaw_err_deg": 56.54926300048828,
+      "yaw_err_deg": 122.63446044921875,
       "fail": false
      },
      "time_s": 173.76444458961487,
@@ -19144,9 +22449,9 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/direct_contact.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
-      "yaw_err_deg": 22.488706588745117,
+      "yaw_err_deg": 23.61888313293457,
       "fail": false
      },
      "time_s": 178.39856934547424,
@@ -22002,7 +25307,7 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/functional.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
       "yaw_err_deg": 89.99994659423828,
       "fail": false
@@ -22352,7 +25657,7 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/functional_wrench.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
       "yaw_err_deg": 89.99996185302734,
       "fail": false
@@ -22702,9 +26007,9 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/task_informed.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
-      "yaw_err_deg": 89.99994659423828,
+      "yaw_err_deg": 89.99996185302734,
       "fail": false
      },
      "time_s": 288.9827048778534,
@@ -23052,9 +26357,9 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/wrench_informed.mp4",
       "seed": 100005,
-      "backend": "physx_cuda",
-      "success": false,
-      "yaw_err_deg": 90.01089477539062,
+      "backend": "physx_cuda_batch32",
+      "success": true,
+      "yaw_err_deg": 0.1312212198972702,
       "fail": false
      },
      "time_s": 287.47862482070923,
@@ -23404,9 +26709,9 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/goal_only.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
-      "yaw_err_deg": 89.99995422363281,
+      "yaw_err_deg": 89.99996185302734,
       "fail": false
      },
      "time_s": 141.55721068382263,
@@ -23746,9 +27051,9 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/trajectory_only.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
-      "yaw_err_deg": 91.47822570800781,
+      "yaw_err_deg": 90.73251342773438,
       "fail": false
      },
      "time_s": 144.1649100780487,
@@ -24088,9 +27393,9 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/direct_contact.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
-      "yaw_err_deg": 90.00032043457031,
+      "yaw_err_deg": 90.00020599365234,
       "fail": false
      },
      "time_s": 144.1194121837616,
@@ -24382,6 +27687,1256 @@
      ],
      "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/traces/direct_contact_trace.json"
+    }
+   }
+  },
+  "cube_dc1_jaw_none": {
+   "cuboid": "cube_dc1",
+   "effector": "jaw",
+   "wall": "none",
+   "proposer": "agent",
+   "budget": {
+    "pop": 64,
+    "iters": 6,
+    "K": 2,
+    "rollouts": 384,
+    "steps": 200,
+    "dist_max": 0.16,
+    "starts": 1,
+    "executor": "v3c: force-limited push (40 N), compliant arm for orientation goals, 6 faces + top press + elevation"
+   },
+   "git": "dfa3405",
+   "pipeline": "v3 \u00b7 orientation goals, 6 world-aware faces + top-face pressing, success excludes unsafe impulses, compliant arm + force-limited push (2026-10-25)",
+   "pipeline_id": "v3",
+   "goal_yaw_deg": 90.0,
+   "goal": null,
+   "run_dir": "results/contact_redistribution/plans/cube_dc1_jaw_none",
+   "required_functions_task": {
+    "support_weight": 0.5,
+    "drive_rotation": 0.9,
+    "resist_translation": 0.9
+   },
+   "graphs_task": [
+    "jaw_pad+table"
+   ],
+   "teacher": "results/contact_redistribution/teacher/dexcanvas_9596",
+   "teacher_source": "dexcanvas",
+   "teacher_crop": null,
+   "required_functions": {
+    "resist_rotation": 0.8,
+    "maintain_pivot": 1.0,
+    "permit_slip_release": 1.0,
+    "drive_rotation": 1.0,
+    "support_weight": 1.0,
+    "resist_translation": 1.0
+   },
+   "graphs": [
+    "jaw_pad+table"
+   ],
+   "methods": {
+    "functional": {
+     "best_graph": "jaw_pad+table",
+     "planning_success": true,
+     "heldout_success": 1.0,
+     "heldout_ci": [
+      0.8928172849426366,
+      1.0
+     ],
+     "n": 32,
+     "strict": 0.9375,
+     "yaw_err_mean": 3.947972536087036,
+     "yaw_err_median": 4.17363166809082,
+     "d_xy": 0.016680534929037094,
+     "tilt": 5.6297489209100604e-05,
+     "fail": 0.0,
+     "wall_used": 0.0,
+     "transitions": 16.0625,
+     "max_f_robot": 1.5187896490097046,
+     "max_f_wall": 0.0,
+     "violations": 0.0,
+     "impulses": 0.0,
+     "yaw_progress": 0.9738839864730835,
+     "per_graph": [
+      {
+       "graph": "jaw_pad+table",
+       "cost": 0.08200661838054657,
+       "planning_success": true,
+       "heldout": 1.0,
+       "wall_used": 0.0,
+       "time_s": 177.22516465187073
+      }
+     ],
+     "P": [
+      [
+       0.0,
+       0.8652188777923584,
+       0.6012849807739258,
+       -0.35943424701690674,
+       0.10257090628147125,
+       0.05999999865889549,
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.2693762183189392,
+       0.6130194664001465,
+       -0.01959341950714588,
+       0.1022786870598793,
+       0.05999999865889549,
+       0.0,
+       0.0
+      ]
+     ],
+     "video": {
+      "path": "results/contact_redistribution/plans/cube_dc1_jaw_none/videos/functional.mp4",
+      "success": true,
+      "yaw_err_deg": 1.7837859392166138,
+      "fail": false
+     },
+     "time_s": 177.22516465187073,
+     "per_env_yaw": [
+      4.178477764129639,
+      4.168785572052002,
+      5.327001094818115,
+      3.5817105770111084,
+      3.0003178119659424,
+      1.653841495513916,
+      4.332088947296143,
+      4.220783710479736,
+      4.601621627807617,
+      4.658803939819336,
+      4.539159297943115,
+      4.9348320960998535,
+      2.9892256259918213,
+      2.088521718978882,
+      3.796274185180664,
+      3.5323963165283203,
+      3.5392675399780273,
+      4.178921699523926,
+      3.7021474838256836,
+      4.074003219604492,
+      2.9109585285186768,
+      3.439847230911255,
+      4.427881717681885,
+      4.414815425872803,
+      3.9432389736175537,
+      3.6445069313049316,
+      4.3300323486328125,
+      3.7601356506347656,
+      5.398294925689697,
+      4.286394119262695,
+      4.457442760467529,
+      4.223392963409424
+     ],
+     "per_env_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 0.15724998712539673,
+       "mean_cost": 1.8739994764328003,
+       "success_rate": 0.015625,
+       "starts": 1,
+       "yaw_err_best": 1.5557942390441895,
+       "elite_faces": [
+        [
+         3,
+         0
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         0,
+         3
+        ]
+       ],
+       "t": 29.554880142211914,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 0.15964680910110474,
+       "mean_cost": 1.4768359661102295,
+       "success_rate": 0.03125,
+       "starts": 1,
+       "yaw_err_best": 1.5745362043380737,
+       "elite_faces": [
+        [
+         3,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         2,
+         2
+        ]
+       ],
+       "t": 59.12023329734802,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 0.16438208520412445,
+       "mean_cost": 1.2013154029846191,
+       "success_rate": 0.109375,
+       "starts": 1,
+       "yaw_err_best": 1.8212494850158691,
+       "elite_faces": [
+        [
+         3,
+         0
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         2
+        ]
+       ],
+       "t": 88.64086055755615,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 0.10859192162752151,
+       "mean_cost": 0.9144797325134277,
+       "success_rate": 0.15625,
+       "starts": 1,
+       "yaw_err_best": 3.8972718715667725,
+       "elite_faces": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         2,
+         0
+        ]
+       ],
+       "t": 118.27301669120789,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 0.1132928654551506,
+       "mean_cost": 0.869467556476593,
+       "success_rate": 0.15625,
+       "starts": 1,
+       "yaw_err_best": 4.474409580230713,
+       "elite_faces": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         1,
+         1
+        ]
+       ],
+       "t": 147.89620923995972,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 0.08200661838054657,
+       "mean_cost": 0.6830700635910034,
+       "success_rate": 0.328125,
+       "starts": 1,
+       "yaw_err_best": 2.9308204650878906,
+       "elite_faces": [
+        [
+         0,
+         1
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         0
+        ]
+       ],
+       "t": 177.22512030601501,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
+     "cpu_heldout": null,
+     "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none/traces/functional_trace.json"
+    },
+    "task_informed": {
+     "best_graph": "jaw_pad+table",
+     "planning_success": true,
+     "heldout_success": 0.65625,
+     "heldout_ci": [
+      0.4831077350878594,
+      0.7958976664567146
+     ],
+     "n": 32,
+     "strict": 1.0,
+     "yaw_err_mean": 1.0716774463653564,
+     "yaw_err_median": 1.0703282356262207,
+     "d_xy": 0.015120848082005978,
+     "tilt": 4.12542576668784e-05,
+     "fail": 0.0,
+     "wall_used": 0.0,
+     "transitions": 17.6875,
+     "max_f_robot": 2.2867069244384766,
+     "max_f_wall": 0.0,
+     "violations": 0.0,
+     "impulses": 0.0,
+     "yaw_progress": 0.9951502680778503,
+     "per_graph": [
+      {
+       "graph": "jaw_pad+table",
+       "cost": 0.047106459736824036,
+       "planning_success": true,
+       "heldout": 0.65625,
+       "wall_used": 0.0,
+       "time_s": 176.3419270515442
+      }
+     ],
+     "P": [
+      [
+       1.0,
+       0.5997177362442017,
+       0.5088398456573486,
+       -0.5273163318634033,
+       0.09504114091396332,
+       0.05999999865889549,
+       0.0,
+       0.0
+      ],
+      [
+       2.0,
+       0.8985657691955566,
+       0.5227874517440796,
+       -0.2173885852098465,
+       0.12010495364665985,
+       0.05999999865889549,
+       0.0,
+       0.0
+      ]
+     ],
+     "video": {
+      "path": "results/contact_redistribution/plans/cube_dc1_jaw_none/videos/task_informed.mp4",
+      "success": false,
+      "yaw_err_deg": 1.3514212369918823,
+      "fail": false
+     },
+     "time_s": 176.3419270515442,
+     "per_env_yaw": [
+      0.48107072710990906,
+      0.8970838785171509,
+      0.8511713147163391,
+      0.626314640045166,
+      1.0052194595336914,
+      1.587697982788086,
+      1.53669011592865,
+      1.3247425556182861,
+      0.2827630043029785,
+      1.438205599784851,
+      0.7970420718193054,
+      0.5364771485328674,
+      1.3932901620864868,
+      0.6335683465003967,
+      1.8564659357070923,
+      1.4450221061706543,
+      1.0726608037948608,
+      0.9891206622123718,
+      0.7035436630249023,
+      1.566585898399353,
+      1.1000839471817017,
+      1.5277904272079468,
+      1.0679957866668701,
+      1.1446919441223145,
+      0.6753281354904175,
+      1.3664203882217407,
+      1.516780138015747,
+      0.9753100275993347,
+      1.1032804250717163,
+      0.9602631330490112,
+      1.102932095527649,
+      0.7280640006065369
+     ],
+     "per_env_success": [
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 0.15773425996303558,
+       "mean_cost": 1.8742408752441406,
+       "success_rate": 0.015625,
+       "starts": 1,
+       "yaw_err_best": 1.6453720331192017,
+       "elite_faces": [
+        [
+         3,
+         0
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         0,
+         3
+        ]
+       ],
+       "t": 29.432565450668335,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 0.16062860190868378,
+       "mean_cost": 1.477921485900879,
+       "success_rate": 0.03125,
+       "starts": 1,
+       "yaw_err_best": 1.577001929283142,
+       "elite_faces": [
+        [
+         3,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         2,
+         2
+        ]
+       ],
+       "t": 58.93288850784302,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 0.16062860190868378,
+       "mean_cost": 1.1864800453186035,
+       "success_rate": 0.109375,
+       "starts": 1,
+       "yaw_err_best": 1.577001929283142,
+       "elite_faces": [
+        [
+         3,
+         0
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         2
+        ]
+       ],
+       "t": 88.30998182296753,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 0.10802730172872543,
+       "mean_cost": 1.1004928350448608,
+       "success_rate": 0.125,
+       "starts": 1,
+       "yaw_err_best": 3.8280751705169678,
+       "elite_faces": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "t": 117.65477871894836,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 0.047106459736824036,
+       "mean_cost": 0.8328161239624023,
+       "success_rate": 0.234375,
+       "starts": 1,
+       "yaw_err_best": 0.28831595182418823,
+       "elite_faces": [
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         2,
+         0
+        ]
+       ],
+       "t": 147.10386419296265,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 0.13527445495128632,
+       "mean_cost": 0.7881968021392822,
+       "success_rate": 0.28125,
+       "starts": 1,
+       "yaw_err_best": 4.218686580657959,
+       "elite_faces": [
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         2,
+         0
+        ]
+       ],
+       "t": 176.34188079833984,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
+     "cpu_heldout": null,
+     "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none/traces/task_informed_trace.json"
+    },
+    "goal_only": {
+     "best_graph": "jaw_pad+table",
+     "planning_success": true,
+     "heldout_success": 1.0,
+     "heldout_ci": [
+      0.8928172849426366,
+      1.0
+     ],
+     "n": 32,
+     "strict": 1.0,
+     "yaw_err_mean": 1.0999184846878052,
+     "yaw_err_median": 0.9434370398521423,
+     "d_xy": 0.007603357546031475,
+     "tilt": 4.656340752262622e-05,
+     "fail": 0.0,
+     "wall_used": 0.0,
+     "transitions": 12.6875,
+     "max_f_robot": 1.5292766094207764,
+     "max_f_wall": 0.0,
+     "violations": 0.0,
+     "impulses": 0.0,
+     "yaw_progress": 0.9968019127845764,
+     "per_graph": [
+      {
+       "graph": "jaw_pad+table",
+       "cost": 0.03375549986958504,
+       "planning_success": true,
+       "heldout": 1.0,
+       "wall_used": 0.0,
+       "time_s": 175.8879373073578
+      }
+     ],
+     "P": [
+      [
+       0.0,
+       0.8559455871582031,
+       0.5752274990081787,
+       -0.31288447976112366,
+       0.10075828433036804,
+       0.05999999865889549,
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.3427877426147461,
+       0.5742049217224121,
+       -0.02890295535326004,
+       0.09832065552473068,
+       0.05999999865889549,
+       0.0,
+       0.0
+      ]
+     ],
+     "video": {
+      "path": "results/contact_redistribution/plans/cube_dc1_jaw_none/videos/goal_only.mp4",
+      "success": true,
+      "yaw_err_deg": 2.8835692405700684,
+      "fail": false
+     },
+     "time_s": 175.8879373073578,
+     "per_env_yaw": [
+      1.4813246726989746,
+      0.48971089720726013,
+      1.5555959939956665,
+      0.0009152453858405352,
+      2.2272427082061768,
+      2.629404306411743,
+      1.5068422555923462,
+      2.166734218597412,
+      0.94921875,
+      1.5810725688934326,
+      0.29148516058921814,
+      1.2259029150009155,
+      1.7169934511184692,
+      2.1222150325775146,
+      0.47469809651374817,
+      0.03901404142379761,
+      0.9607001543045044,
+      0.07168283313512802,
+      0.6856212019920349,
+      0.7504329085350037,
+      2.44681978225708,
+      2.253279447555542,
+      2.7333803176879883,
+      0.019035739824175835,
+      0.8217331767082214,
+      0.12662488222122192,
+      0.9376553297042847,
+      0.013462303206324577,
+      2.0693421363830566,
+      0.04266819730401039,
+      0.1081833690404892,
+      0.6984004974365234
+     ],
+     "per_env_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 0.15701766312122345,
+       "mean_cost": 1.842978835105896,
+       "success_rate": 0.015625,
+       "starts": 1,
+       "yaw_err_best": 1.5874929428100586,
+       "elite_faces": [
+        [
+         3,
+         0
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         0,
+         3
+        ]
+       ],
+       "t": 29.305665731430054,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 0.16033554077148438,
+       "mean_cost": 1.5559980869293213,
+       "success_rate": 0.03125,
+       "starts": 1,
+       "yaw_err_best": 1.5684300661087036,
+       "elite_faces": [
+        [
+         3,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         2,
+         2
+        ]
+       ],
+       "t": 58.75293207168579,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 0.16722501814365387,
+       "mean_cost": 1.107407569885254,
+       "success_rate": 0.109375,
+       "starts": 1,
+       "yaw_err_best": 2.024693489074707,
+       "elite_faces": [
+        [
+         3,
+         0
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         2
+        ]
+       ],
+       "t": 88.11328506469727,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 0.10159527510404587,
+       "mean_cost": 0.9571083784103394,
+       "success_rate": 0.15625,
+       "starts": 1,
+       "yaw_err_best": 3.330557346343994,
+       "elite_faces": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "t": 117.44421195983887,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 0.11127446591854095,
+       "mean_cost": 0.9125185608863831,
+       "success_rate": 0.15625,
+       "starts": 1,
+       "yaw_err_best": 4.109519958496094,
+       "elite_faces": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         3,
+         1
+        ]
+       ],
+       "t": 146.73557090759277,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 0.03375549986958504,
+       "mean_cost": 0.7374234199523926,
+       "success_rate": 0.3125,
+       "starts": 1,
+       "yaw_err_best": 1.0748804807662964,
+       "elite_faces": [
+        [
+         0,
+         1
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         1
+        ]
+       ],
+       "t": 175.8878927230835,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
+     "cpu_heldout": {
+      "run": "results/contact_redistribution/plans/cube_dc1_jaw_none",
+      "method": "goal_only",
+      "backend": "physx_cpu",
+      "n": 32,
+      "success_rate": 1.0,
+      "yaw_err_median": 2.6390557289123535,
+      "fail_rate": 0.0,
+      "max_f_robot": 8.539042472839355,
+      "gpu_success": 1.0
+     },
+     "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none/traces/goal_only_trace.json"
     }
    }
   },
@@ -26864,7 +31419,7 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/videos/functional.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
       "yaw_err_deg": 90.00006866455078,
       "fail": false
@@ -27206,7 +31761,7 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/videos/functional_wrench.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
       "yaw_err_deg": 90.00006866455078,
       "fail": false
@@ -27548,7 +32103,7 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/videos/task_informed.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
       "yaw_err_deg": 90.00006866455078,
       "fail": false
@@ -27890,9 +32445,9 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/videos/wrench_informed.mp4",
       "seed": 100006,
-      "backend": "physx_cuda",
-      "success": false,
-      "yaw_err_deg": 90.17047119140625,
+      "backend": "physx_cuda_batch32",
+      "success": true,
+      "yaw_err_deg": 2.9853177070617676,
       "fail": false
      },
      "time_s": 139.57367181777954,
@@ -28242,7 +32797,7 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/videos/goal_only.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
       "yaw_err_deg": 90.00006866455078,
       "fail": false
@@ -28584,7 +33139,7 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/videos/trajectory_only.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
       "yaw_err_deg": 90.00006866455078,
       "fail": false
@@ -28926,7 +33481,7 @@
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/videos/direct_contact.mp4",
       "seed": 100000,
-      "backend": "physx_cuda",
+      "backend": "physx_cuda_batch32",
       "success": false,
       "yaw_err_deg": 90.00006866455078,
       "fail": false
@@ -29223,6 +33778,2940 @@
     }
    }
   },
+  "cube_dc1_jaw_none_flipx-90_K1c_pop128": {
+   "cuboid": "cube_dc1",
+   "effector": "jaw",
+   "wall": "none",
+   "proposer": "agent",
+   "budget": {
+    "pop": 128,
+    "iters": 6,
+    "K": 1,
+    "rollouts": 768,
+    "steps": 200,
+    "dist_max": 0.16,
+    "starts": 1,
+    "executor": "v3c: force-limited push (40 N), compliant arm for orientation goals, 6 faces + top press + elevation"
+   },
+   "git": "34e2202",
+   "pipeline": "v3 \u00b7 orientation goals, 6 world-aware faces + top-face pressing, success excludes unsafe impulses, compliant arm + force-limited push (2026-10-25)",
+   "pipeline_id": "v3",
+   "goal_yaw_deg": -90.0,
+   "goal": "flip:x:-90",
+   "run_dir": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c_pop128",
+   "required_functions_task": {
+    "support_weight": 0.5,
+    "drive_rotation": 0.9,
+    "maintain_pivot": 0.9
+   },
+   "graphs_task": [
+    "jaw_pad+table"
+   ],
+   "teacher": "results/contact_redistribution/teacher/dexcanvas_9611",
+   "teacher_source": "dexcanvas",
+   "teacher_crop": null,
+   "required_functions": {
+    "drive_rotation": 1.0,
+    "permit_slip_release": 1.0,
+    "support_weight": 0.6
+   },
+   "graphs": [
+    "jaw_pad+table"
+   ],
+   "methods": {
+    "wrench_informed": {
+     "best_graph": "jaw_pad+table",
+     "planning_success": true,
+     "heldout_success": 0.03125,
+     "heldout_ci": [
+      0.005537717362550945,
+      0.15744607800372734
+     ],
+     "n": 32,
+     "strict": 0.03125,
+     "yaw_err_mean": 80.01924133300781,
+     "yaw_err_median": 90.38478088378906,
+     "d_xy": 0.04084548354148865,
+     "tilt": 75.94261169433594,
+     "fail": 0.0,
+     "wall_used": 0.0,
+     "transitions": 2.6875,
+     "max_f_robot": 31.661331176757812,
+     "max_f_wall": 0.0,
+     "violations": 0.0,
+     "impulses": 0.0,
+     "yaw_progress": 0.2538676857948303,
+     "per_graph": [
+      {
+       "graph": "jaw_pad+table",
+       "cost": 0.13371910154819489,
+       "planning_success": true,
+       "heldout": 0.03125,
+       "wall_used": 0.0,
+       "time_s": 148.01603603363037
+      }
+     ],
+     "P": [
+      [
+       4.0,
+       0.09568928927183151,
+       0.949999988079071,
+       1.0,
+       0.07159896194934845,
+       0.05999999865889549,
+       0.0,
+       0.5857080817222595
+      ]
+     ],
+     "video": {
+      "path": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c_pop128/videos/wrench_informed.mp4",
+      "success": false,
+      "yaw_err_deg": 91.89009094238281,
+      "fail": false
+     },
+     "time_s": 148.01603603363037,
+     "per_env_yaw": [
+      90.28595733642578,
+      90.3259506225586,
+      90.30757904052734,
+      90.8684310913086,
+      90.46546173095703,
+      33.85210037231445,
+      90.7802734375,
+      12.178671836853027,
+      91.15544891357422,
+      91.05186462402344,
+      90.35678100585938,
+      90.6961669921875,
+      90.8767318725586,
+      36.96349334716797,
+      90.72941589355469,
+      90.30719757080078,
+      29.799766540527344,
+      1.415518045425415,
+      90.1600570678711,
+      91.26229095458984,
+      90.65831756591797,
+      90.68621063232422,
+      91.08782958984375,
+      90.25447845458984,
+      91.00559997558594,
+      90.95775604248047,
+      90.25613403320312,
+      90.62598419189453,
+      90.29601287841797,
+      90.22444915771484,
+      90.41278076171875,
+      90.31102752685547
+     ],
+     "per_env_success": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 0.13371910154819489,
+       "mean_cost": 5.440955638885498,
+       "success_rate": 0.0390625,
+       "starts": 1,
+       "yaw_err_best": 1.0497733354568481,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 24.44945454597473,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 0.13412344455718994,
+       "mean_cost": 3.856994152069092,
+       "success_rate": 0.0859375,
+       "starts": 1,
+       "yaw_err_best": 0.3357175886631012,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 49.00207304954529,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 0.15291230380535126,
+       "mean_cost": 3.5309462547302246,
+       "success_rate": 0.171875,
+       "starts": 1,
+       "yaw_err_best": 1.514878511428833,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 73.86920118331909,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 0.17877964675426483,
+       "mean_cost": 3.345560073852539,
+       "success_rate": 0.1171875,
+       "starts": 1,
+       "yaw_err_best": 3.5519402027130127,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 98.61483478546143,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 0.2092796266078949,
+       "mean_cost": 3.1637415885925293,
+       "success_rate": 0.21875,
+       "starts": 1,
+       "yaw_err_best": 7.032717227935791,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 123.28734135627747,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 0.16415485739707947,
+       "mean_cost": 3.258967876434326,
+       "success_rate": 0.203125,
+       "starts": 1,
+       "yaw_err_best": 0.5974143147468567,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 148.01598978042603,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
+     "cpu_heldout": {
+      "run": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c_pop128",
+      "method": "wrench_informed",
+      "backend": "physx_cpu",
+      "n": 32,
+      "success_rate": 0.03125,
+      "yaw_err_median": 90.22474670410156,
+      "fail_rate": 0.21875,
+      "max_f_robot": 99.41400909423828,
+      "gpu_success": 0.03125
+     },
+     "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c_pop128/traces/wrench_informed_trace.json"
+    },
+    "goal_only": {
+     "best_graph": "jaw_pad+table",
+     "planning_success": false,
+     "heldout_success": 0.0,
+     "heldout_ci": [
+      0.0,
+      0.1071827150573635
+     ],
+     "n": 32,
+     "strict": 0.0,
+     "yaw_err_mean": 90.00005340576172,
+     "yaw_err_median": 90.00005340576172,
+     "d_xy": 7.84149051469285e-06,
+     "tilt": 90.00004577636719,
+     "fail": 0.0,
+     "wall_used": 0.0,
+     "transitions": 0.0,
+     "max_f_robot": 0.0,
+     "max_f_wall": 0.0,
+     "violations": 0.0,
+     "impulses": 0.0,
+     "yaw_progress": 4.284083843231201e-08,
+     "per_graph": [
+      {
+       "graph": "jaw_pad+table",
+       "cost": 5.500000476837158,
+       "planning_success": false,
+       "heldout": 0.0,
+       "wall_used": 0.0,
+       "time_s": 159.20691800117493
+      }
+     ],
+     "P": [
+      [
+       5.0,
+       -0.46935421228408813,
+       0.5812609791755676,
+       -0.12742002308368683,
+       0.022487346082925797,
+       0.05999999865889549,
+       0.0,
+       -0.16374658048152924
+      ]
+     ],
+     "video": {
+      "path": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c_pop128/videos/goal_only.mp4",
+      "success": false,
+      "yaw_err_deg": 90.00006866455078,
+      "fail": false
+     },
+     "time_s": 159.20691800117493,
+     "per_env_yaw": [
+      90.00007629394531,
+      90.00005340576172,
+      90.00006866455078,
+      90.00004577636719,
+      90.00006866455078,
+      90.00007629394531,
+      90.00001525878906,
+      90.00004577636719,
+      90.0000228881836,
+      90.00004577636719,
+      90.0000228881836,
+      90.00004577636719,
+      90.00006866455078,
+      90.00005340576172,
+      90.00005340576172,
+      90.00006866455078,
+      90.00007629394531,
+      90.00004577636719,
+      90.00007629394531,
+      90.00006866455078,
+      90.00006866455078,
+      90.00007629394531,
+      90.00005340576172,
+      90.00003051757812,
+      90.00003051757812,
+      90.0000228881836,
+      90.00004577636719,
+      90.00006866455078,
+      90.00003051757812,
+      90.00006866455078,
+      90.00003051757812,
+      90.00006866455078
+     ],
+     "per_env_success": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 5.500000953674316,
+       "mean_cost": 5.716208457946777,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00003051757812,
+       "elite_faces": [
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         3
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         2
+        ]
+       ],
+       "t": 27.533533334732056,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 5.500001430511475,
+       "mean_cost": 5.611781597137451,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00003051757812,
+       "elite_faces": [
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         3
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         3
+        ]
+       ],
+       "t": 54.64265537261963,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 5.500000476837158,
+       "mean_cost": 5.579519271850586,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00001525878906,
+       "elite_faces": [
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         3
+        ],
+        [
+         1
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ]
+       ],
+       "t": 81.20342373847961,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 5.500000953674316,
+       "mean_cost": 5.554481029510498,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00003051757812,
+       "elite_faces": [
+        [
+         1
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         1
+        ],
+        [
+         5
+        ]
+       ],
+       "t": 107.79761838912964,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 5.500001430511475,
+       "mean_cost": 5.544343948364258,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0000228881836,
+       "elite_faces": [
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ]
+       ],
+       "t": 133.76594161987305,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 5.500000476837158,
+       "mean_cost": 5.536476135253906,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00001525878906,
+       "elite_faces": [
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ]
+       ],
+       "t": 159.20687007904053,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
+     "cpu_heldout": null,
+     "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c_pop128/traces/goal_only_trace.json"
+    }
+   }
+  },
+  "cube_dc1_jaw_none_flipx-90_K1c_t9610": {
+   "cuboid": "cube_dc1",
+   "effector": "jaw",
+   "wall": "none",
+   "proposer": "agent",
+   "budget": {
+    "pop": 64,
+    "iters": 6,
+    "K": 1,
+    "rollouts": 384,
+    "steps": 200,
+    "dist_max": 0.16,
+    "starts": 1,
+    "executor": "v3c: force-limited push (40 N), compliant arm for orientation goals, 6 faces + top press + elevation"
+   },
+   "git": "4e9cc77",
+   "pipeline": "v3 \u00b7 orientation goals, 6 world-aware faces + top-face pressing, success excludes unsafe impulses, compliant arm + force-limited push (2026-10-25)",
+   "pipeline_id": "v3",
+   "goal_yaw_deg": -90.0,
+   "goal": "flip:x:-90",
+   "run_dir": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c_t9610",
+   "required_functions_task": {
+    "support_weight": 0.5,
+    "drive_rotation": 0.9,
+    "maintain_pivot": 0.9
+   },
+   "graphs_task": [
+    "jaw_pad+table"
+   ],
+   "teacher": "results/contact_redistribution/teacher/dexcanvas_9610",
+   "teacher_source": "dexcanvas",
+   "teacher_crop": null,
+   "required_functions": {
+    "resist_rotation": 0.8,
+    "maintain_pivot": 1.0,
+    "permit_slip_release": 1.0,
+    "drive_rotation": 1.0,
+    "support_weight": 0.6
+   },
+   "graphs": [
+    "jaw_pad+table"
+   ],
+   "methods": {
+    "functional": {
+     "best_graph": "jaw_pad+table",
+     "planning_success": false,
+     "heldout_success": 0.0,
+     "heldout_ci": [
+      0.0,
+      0.1071827150573635
+     ],
+     "n": 32,
+     "strict": 0.0,
+     "yaw_err_mean": 90.00005340576172,
+     "yaw_err_median": 90.00006103515625,
+     "d_xy": 1.319237253483152e-05,
+     "tilt": 90.00004577636719,
+     "fail": 0.0,
+     "wall_used": 0.0,
+     "transitions": 0.75,
+     "max_f_robot": 6.7328386306762695,
+     "max_f_wall": 0.0,
+     "violations": 0.0,
+     "impulses": 0.0,
+     "yaw_progress": 4.842877388000488e-07,
+     "per_graph": [
+      {
+       "graph": "jaw_pad+table",
+       "cost": 5.500068187713623,
+       "planning_success": false,
+       "heldout": 0.0,
+       "wall_used": 0.0,
+       "time_s": 145.7553515434265
+      }
+     ],
+     "P": [
+      [
+       4.0,
+       0.379501610994339,
+       0.6702141165733337,
+       0.44467031955718994,
+       0.0,
+       0.05999999865889549,
+       0.0,
+       0.4036675691604614
+      ]
+     ],
+     "video": {
+      "path": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c_t9610/videos/functional.mp4",
+      "success": false,
+      "yaw_err_deg": 90.00006866455078,
+      "fail": false
+     },
+     "time_s": 145.7553515434265,
+     "per_env_yaw": [
+      90.00004577636719,
+      90.00005340576172,
+      90.00006866455078,
+      90.00003051757812,
+      90.00005340576172,
+      90.00006866455078,
+      90.00006866455078,
+      90.00005340576172,
+      90.00007629394531,
+      90.0,
+      90.00006866455078,
+      90.00003051757812,
+      90.00006866455078,
+      90.00006866455078,
+      90.00004577636719,
+      90.00006866455078,
+      90.00007629394531,
+      90.00004577636719,
+      90.00003051757812,
+      90.00001525878906,
+      90.00007629394531,
+      90.00004577636719,
+      90.00005340576172,
+      90.00006866455078,
+      90.00005340576172,
+      90.00006866455078,
+      90.00006866455078,
+      90.00006866455078,
+      90.00003051757812,
+      90.00006866455078,
+      90.00003051757812,
+      90.00006866455078
+     ],
+     "per_env_success": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 5.522862911224365,
+       "mean_cost": 5.804969787597656,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.18463897705078,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         3
+        ],
+        [
+         3
+        ],
+        [
+         2
+        ],
+        [
+         1
+        ],
+        [
+         4
+        ],
+        [
+         0
+        ],
+        [
+         2
+        ]
+       ],
+       "t": 26.22137951850891,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 5.506208896636963,
+       "mean_cost": 5.850807189941406,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0005111694336,
+       "elite_faces": [
+        [
+         2
+        ],
+        [
+         4
+        ],
+        [
+         3
+        ],
+        [
+         4
+        ],
+        [
+         0
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         3
+        ]
+       ],
+       "t": 51.447680950164795,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 5.501165866851807,
+       "mean_cost": 5.970738410949707,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0014419555664,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         3
+        ],
+        [
+         1
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         1
+        ],
+        [
+         0
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 76.5084388256073,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 5.500960350036621,
+       "mean_cost": 5.852106094360352,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00590515136719,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         0
+        ],
+        [
+         2
+        ],
+        [
+         4
+        ],
+        [
+         3
+        ],
+        [
+         1
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 99.90116500854492,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 5.501372814178467,
+       "mean_cost": 5.999424934387207,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00623321533203,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         1
+        ],
+        [
+         1
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         0
+        ],
+        [
+         1
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 123.03907108306885,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 5.500068187713623,
+       "mean_cost": 6.096114158630371,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00006866455078,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         0
+        ],
+        [
+         4
+        ],
+        [
+         1
+        ],
+        [
+         1
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 145.7553060054779,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
+     "cpu_heldout": null,
+     "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c_t9610/traces/functional_trace.json"
+    },
+    "functional_wrench": {
+     "best_graph": "jaw_pad+table",
+     "planning_success": false,
+     "heldout_success": 0.0,
+     "heldout_ci": [
+      0.0,
+      0.1071827150573635
+     ],
+     "n": 32,
+     "strict": 0.0,
+     "yaw_err_mean": 90.00006103515625,
+     "yaw_err_median": 90.00005340576172,
+     "d_xy": 1.7746500816429034e-05,
+     "tilt": 90.00004577636719,
+     "fail": 0.0,
+     "wall_used": 0.0,
+     "transitions": 1.5,
+     "max_f_robot": 21.201107025146484,
+     "max_f_wall": 0.0,
+     "violations": 0.0,
+     "impulses": 0.0,
+     "yaw_progress": 6.392411887645721e-05,
+     "per_graph": [
+      {
+       "graph": "jaw_pad+table",
+       "cost": 5.50008487701416,
+       "planning_success": false,
+       "heldout": 0.0,
+       "wall_used": 0.0,
+       "time_s": 132.05761814117432
+      }
+     ],
+     "P": [
+      [
+       4.0,
+       -0.2778971493244171,
+       0.9442565441131592,
+       -0.957888126373291,
+       9.130476246355101e-05,
+       0.05999999865889549,
+       0.0,
+       0.05874861404299736
+      ]
+     ],
+     "video": {
+      "path": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c_t9610/videos/functional_wrench.mp4",
+      "success": false,
+      "yaw_err_deg": 90.00006866455078,
+      "fail": false
+     },
+     "time_s": 132.05761814117432,
+     "per_env_yaw": [
+      90.00006866455078,
+      90.00005340576172,
+      90.00006866455078,
+      90.00006866455078,
+      90.00006866455078,
+      90.00005340576172,
+      90.00004577636719,
+      90.00003051757812,
+      90.00001525878906,
+      90.00005340576172,
+      90.00006866455078,
+      90.00004577636719,
+      90.00006866455078,
+      90.00005340576172,
+      90.00006866455078,
+      90.00005340576172,
+      90.00005340576172,
+      90.00006866455078,
+      90.00003051757812,
+      90.00005340576172,
+      90.00006866455078,
+      90.00006866455078,
+      90.00003051757812,
+      90.00006866455078,
+      90.00004577636719,
+      90.00006866455078,
+      90.00006866455078,
+      90.00004577636719,
+      90.00004577636719,
+      90.00005340576172,
+      89.99999237060547,
+      90.00007629394531
+     ],
+     "per_env_success": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 5.504160404205322,
+       "mean_cost": 5.752251148223877,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00062561035156,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         0
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 22.503928422927856,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 5.502795696258545,
+       "mean_cost": 5.813249588012695,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00032806396484,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 44.580466747283936,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 5.50113582611084,
+       "mean_cost": 5.849358558654785,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00018310546875,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 66.53863596916199,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 5.500638961791992,
+       "mean_cost": 5.934840202331543,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00005340576172,
+       "elite_faces": [
+        [
+         2
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 88.3567361831665,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 5.500327110290527,
+       "mean_cost": 5.994271755218506,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00004577636719,
+       "elite_faces": [
+        [
+         2
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         2
+        ],
+        [
+         3
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 110.2265076637268,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 5.50008487701416,
+       "mean_cost": 6.149499893188477,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00006866455078,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         1
+        ],
+        [
+         2
+        ],
+        [
+         2
+        ],
+        [
+         2
+        ],
+        [
+         3
+        ],
+        [
+         4
+        ],
+        [
+         2
+        ]
+       ],
+       "t": 132.05757784843445,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
+     "cpu_heldout": {
+      "run": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c_t9610",
+      "method": "functional_wrench",
+      "backend": "physx_cpu",
+      "n": 32,
+      "success_rate": 0.0,
+      "yaw_err_median": 90.00000762939453,
+      "fail_rate": 0.0,
+      "max_f_robot": 0.0,
+      "gpu_success": 0.0
+     },
+     "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c_t9610/traces/functional_wrench_trace.json"
+    }
+   }
+  },
+  "cube_dc1_tool-031_spoon_none_flipx-90_K1c": {
+   "cuboid": "cube_dc1",
+   "effector": "tool:031_spoon",
+   "wall": "none",
+   "proposer": "agent",
+   "budget": {
+    "pop": 64,
+    "iters": 6,
+    "K": 1,
+    "rollouts": 384,
+    "steps": 260,
+    "dist_max": 0.16,
+    "starts": 1,
+    "executor": "v3c: force-limited push (40 N), compliant arm for orientation goals, 6 faces + top press + elevation"
+   },
+   "git": "80c8e8f",
+   "pipeline": "v3 \u00b7 orientation goals, 6 world-aware faces + top-face pressing, success excludes unsafe impulses, compliant arm + force-limited push (2026-10-25)",
+   "pipeline_id": "v3",
+   "goal_yaw_deg": -90.0,
+   "goal": "flip:x:-90",
+   "run_dir": "results/contact_redistribution/plans/cube_dc1_tool-031_spoon_none_flipx-90_K1c",
+   "required_functions_task": {
+    "support_weight": 0.5,
+    "drive_rotation": 0.9,
+    "maintain_pivot": 0.9
+   },
+   "graphs_task": [
+    "tool:031_spoon+table"
+   ],
+   "teacher": "results/contact_redistribution/teacher/dexcanvas_9611",
+   "teacher_source": "dexcanvas",
+   "teacher_crop": null,
+   "required_functions": {
+    "drive_rotation": 1.0,
+    "permit_slip_release": 1.0,
+    "support_weight": 0.6
+   },
+   "graphs": [
+    "tool:031_spoon+table"
+   ],
+   "methods": {
+    "wrench_informed": {
+     "best_graph": "tool:031_spoon+table",
+     "planning_success": false,
+     "heldout_success": 0.0,
+     "heldout_ci": [
+      0.0,
+      0.1071827150573635
+     ],
+     "n": 32,
+     "strict": 0.0,
+     "yaw_err_mean": 90.00006866455078,
+     "yaw_err_median": 90.00006866455078,
+     "d_xy": 7.357553113251925e-05,
+     "tilt": 90.00004577636719,
+     "fail": 0.0,
+     "wall_used": 0.0,
+     "transitions": 2.0625,
+     "max_f_robot": 8.809896469116211,
+     "max_f_wall": 0.0,
+     "violations": 0.0,
+     "impulses": 0.0,
+     "yaw_progress": 0.0002151578664779663,
+     "per_graph": [
+      {
+       "graph": "tool:031_spoon+table",
+       "cost": 5.500019073486328,
+       "planning_success": false,
+       "heldout": 0.0,
+       "wall_used": 0.0,
+       "time_s": 231.80387711524963
+      }
+     ],
+     "P": [
+      [
+       4.0,
+       -0.024761762470006943,
+       0.8079566359519958,
+       1.0,
+       0.004630768671631813,
+       0.05999999865889549,
+       2.051692247390747,
+       0.6173557639122009
+      ]
+     ],
+     "video": {
+      "path": "results/contact_redistribution/plans/cube_dc1_tool-031_spoon_none_flipx-90_K1c/videos/wrench_informed.mp4",
+      "success": false,
+      "yaw_err_deg": 90.00006866455078,
+      "fail": false
+     },
+     "time_s": 231.80387711524963,
+     "per_env_yaw": [
+      90.00021362304688,
+      90.00016784667969,
+      90.00006866455078,
+      90.00007629394531,
+      90.00005340576172,
+      90.00006866455078,
+      90.00005340576172,
+      90.0000228881836,
+      90.00004577636719,
+      90.00006866455078,
+      90.00006866455078,
+      90.00005340576172,
+      90.00012969970703,
+      90.00006866455078,
+      90.00006866455078,
+      90.00008392333984,
+      90.00004577636719,
+      90.00006866455078,
+      90.00006866455078,
+      90.00004577636719,
+      90.00005340576172,
+      90.00006866455078,
+      90.00003051757812,
+      90.00003051757812,
+      90.00007629394531,
+      90.0000228881836,
+      90.0000228881836,
+      90.0000228881836,
+      90.00006866455078,
+      90.00006866455078,
+      89.99998474121094,
+      90.00006866455078
+     ],
+     "per_env_success": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 5.500036716461182,
+       "mean_cost": 6.303456783294678,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00006866455078,
+       "elite_faces": [
+        [
+         0
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         1
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         1
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 39.23657464981079,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 5.500576972961426,
+       "mean_cost": 6.222527980804443,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00016784667969,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         0
+        ],
+        [
+         0
+        ],
+        [
+         4
+        ],
+        [
+         1
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 77.77987837791443,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 5.500273704528809,
+       "mean_cost": 5.994699954986572,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00005340576172,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         0
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 116.25760984420776,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 5.500019073486328,
+       "mean_cost": 6.038980484008789,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00005340576172,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         0
+        ]
+       ],
+       "t": 155.33288955688477,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 5.500021934509277,
+       "mean_cost": 6.0779924392700195,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00006866455078,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 194.29985761642456,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 5.500128269195557,
+       "mean_cost": 5.939890384674072,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00006866455078,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 231.80382776260376,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
+     "cpu_heldout": {
+      "run": "results/contact_redistribution/plans/cube_dc1_tool-031_spoon_none_flipx-90_K1c",
+      "method": "wrench_informed",
+      "backend": "physx_cpu",
+      "n": 32,
+      "success_rate": 0.0,
+      "yaw_err_median": 90.00000762939453,
+      "fail_rate": 0.0,
+      "max_f_robot": 7.760737419128418,
+      "gpu_success": 0.0
+     },
+     "trace": "results/contact_redistribution/plans/cube_dc1_tool-031_spoon_none_flipx-90_K1c/traces/wrench_informed_trace.json"
+    },
+    "goal_only": {
+     "best_graph": "tool:031_spoon+table",
+     "planning_success": false,
+     "heldout_success": 0.0,
+     "heldout_ci": [
+      0.0,
+      0.1071827150573635
+     ],
+     "n": 32,
+     "strict": 0.0,
+     "yaw_err_mean": 55.484710693359375,
+     "yaw_err_median": 49.09923553466797,
+     "d_xy": 0.08242754638195038,
+     "tilt": 19.7091121673584,
+     "fail": 0.15625,
+     "wall_used": 0.0,
+     "transitions": 18.125,
+     "max_f_robot": 155.75296020507812,
+     "max_f_wall": 0.0,
+     "violations": 0.0,
+     "impulses": 0.15625,
+     "yaw_progress": 0.6940674781799316,
+     "per_graph": [
+      {
+       "graph": "tool:031_spoon+table",
+       "cost": 1.273900032043457,
+       "planning_success": false,
+       "heldout": 0.0,
+       "wall_used": 0.0,
+       "time_s": 241.11408615112305
+      }
+     ],
+     "P": [
+      [
+       0.0,
+       -0.6097418665885925,
+       0.07565706223249435,
+       0.2979750633239746,
+       0.05906003341078758,
+       0.05999999865889549,
+       0.8740609288215637,
+       0.1937362551689148
+      ]
+     ],
+     "video": {
+      "path": "results/contact_redistribution/plans/cube_dc1_tool-031_spoon_none_flipx-90_K1c/videos/goal_only.mp4",
+      "success": false,
+      "yaw_err_deg": 45.65433120727539,
+      "fail": false
+     },
+     "time_s": 241.11408615112305,
+     "per_env_yaw": [
+      36.66291046142578,
+      51.778465270996094,
+      90.51581573486328,
+      47.4406852722168,
+      50.67479705810547,
+      50.204044342041016,
+      44.82542037963867,
+      90.32665252685547,
+      44.012611389160156,
+      42.83709716796875,
+      48.392356872558594,
+      38.73493194580078,
+      49.58552169799805,
+      53.511024475097656,
+      49.490718841552734,
+      47.10594940185547,
+      49.724098205566406,
+      42.20783233642578,
+      18.053260803222656,
+      41.20974349975586,
+      51.25056076049805,
+      48.196189880371094,
+      48.70774841308594,
+      40.052391052246094,
+      48.150665283203125,
+      46.223915100097656,
+      49.54072570800781,
+      92.20655822753906,
+      90.4029541015625,
+      91.65658569335938,
+      90.27728271484375,
+      91.55121612548828
+     ],
+     "per_env_success": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 5.500001907348633,
+       "mean_cost": 5.697669982910156,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00003051757812,
+       "elite_faces": [
+        [
+         5
+        ],
+        [
+         4
+        ],
+        [
+         5
+        ],
+        [
+         4
+        ],
+        [
+         3
+        ],
+        [
+         3
+        ],
+        [
+         4
+        ],
+        [
+         3
+        ]
+       ],
+       "t": 40.378164529800415,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 5.500001907348633,
+       "mean_cost": 5.808572292327881,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00003051757812,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         3
+        ],
+        [
+         5
+        ],
+        [
+         4
+        ],
+        [
+         5
+        ],
+        [
+         4
+        ],
+        [
+         5
+        ],
+        [
+         3
+        ]
+       ],
+       "t": 81.09765267372131,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 5.500000953674316,
+       "mean_cost": 5.792757511138916,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0000228881836,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         5
+        ],
+        [
+         4
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 121.45932030677795,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 5.500001430511475,
+       "mean_cost": 5.778408050537109,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0000228881836,
+       "elite_faces": [
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         4
+        ],
+        [
+         5
+        ],
+        [
+         4
+        ],
+        [
+         5
+        ]
+       ],
+       "t": 161.2825644016266,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 5.500000953674316,
+       "mean_cost": 5.720325469970703,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0000228881836,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         5
+        ],
+        [
+         3
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         3
+        ],
+        [
+         5
+        ]
+       ],
+       "t": 201.42437267303467,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 1.273900032043457,
+       "mean_cost": 5.699172019958496,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 48.157752990722656,
+       "elite_faces": [
+        [
+         0
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         0
+        ],
+        [
+         5
+        ]
+       ],
+       "t": 241.11403679847717,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
+     "cpu_heldout": null,
+     "trace": "results/contact_redistribution/plans/cube_dc1_tool-031_spoon_none_flipx-90_K1c/traces/goal_only_trace.json"
+    }
+   }
+  },
+  "cube_dc1_tool-032_knife_none_flipx-90_K1c": {
+   "cuboid": "cube_dc1",
+   "effector": "tool:032_knife",
+   "wall": "none",
+   "proposer": "agent",
+   "budget": {
+    "pop": 64,
+    "iters": 6,
+    "K": 1,
+    "rollouts": 384,
+    "steps": 260,
+    "dist_max": 0.16,
+    "starts": 1,
+    "executor": "v3c: force-limited push (40 N), compliant arm for orientation goals, 6 faces + top press + elevation"
+   },
+   "git": "80c8e8f",
+   "pipeline": "v3 \u00b7 orientation goals, 6 world-aware faces + top-face pressing, success excludes unsafe impulses, compliant arm + force-limited push (2026-10-25)",
+   "pipeline_id": "v3",
+   "goal_yaw_deg": -90.0,
+   "goal": "flip:x:-90",
+   "run_dir": "results/contact_redistribution/plans/cube_dc1_tool-032_knife_none_flipx-90_K1c",
+   "required_functions_task": {
+    "support_weight": 0.5,
+    "drive_rotation": 0.9,
+    "maintain_pivot": 0.9
+   },
+   "graphs_task": [
+    "tool:032_knife+table"
+   ],
+   "teacher": "results/contact_redistribution/teacher/dexcanvas_9611",
+   "teacher_source": "dexcanvas",
+   "teacher_crop": null,
+   "required_functions": {
+    "drive_rotation": 1.0,
+    "permit_slip_release": 1.0,
+    "support_weight": 0.6
+   },
+   "graphs": [
+    "tool:032_knife+table"
+   ],
+   "methods": {
+    "wrench_informed": {
+     "best_graph": "tool:032_knife+table",
+     "planning_success": false,
+     "heldout_success": 0.0,
+     "heldout_ci": [
+      0.0,
+      0.1071827150573635
+     ],
+     "n": 32,
+     "strict": 0.0,
+     "yaw_err_mean": 90.0001220703125,
+     "yaw_err_median": 90.00006866455078,
+     "d_xy": 9.649078128859401e-05,
+     "tilt": 90.00004577636719,
+     "fail": 0.0,
+     "wall_used": 0.0,
+     "transitions": 2.125,
+     "max_f_robot": 6.216742038726807,
+     "max_f_wall": 0.0,
+     "violations": 0.0,
+     "impulses": 0.0,
+     "yaw_progress": 7.636845111846924e-08,
+     "per_graph": [
+      {
+       "graph": "tool:032_knife+table",
+       "cost": 5.500007629394531,
+       "planning_success": false,
+       "heldout": 0.0,
+       "wall_used": 0.0,
+       "time_s": 212.62691044807434
+      }
+     ],
+     "P": [
+      [
+       4.0,
+       -0.19050061702728271,
+       0.9430630803108215,
+       0.9363003373146057,
+       0.016472412273287773,
+       0.05999999865889549,
+       2.432403564453125,
+       0.5281456112861633
+      ]
+     ],
+     "video": {
+      "path": "results/contact_redistribution/plans/cube_dc1_tool-032_knife_none_flipx-90_K1c/videos/wrench_informed.mp4",
+      "success": false,
+      "yaw_err_deg": 90.00008392333984,
+      "fail": false
+     },
+     "time_s": 212.62691044807434,
+     "per_env_yaw": [
+      90.00006866455078,
+      90.00006866455078,
+      90.00023651123047,
+      90.0001449584961,
+      90.00006866455078,
+      90.0000228881836,
+      90.00006866455078,
+      90.00004577636719,
+      90.00006866455078,
+      90.00004577636719,
+      90.00013732910156,
+      90.00003051757812,
+      90.00005340576172,
+      90.0001449584961,
+      90.00006866455078,
+      90.00006866455078,
+      90.00009155273438,
+      90.00005340576172,
+      90.00012969970703,
+      90.00006866455078,
+      90.00006866455078,
+      90.00023651123047,
+      90.00132751464844,
+      90.00015258789062,
+      90.00005340576172,
+      90.00004577636719,
+      90.00004577636719,
+      90.00011444091797,
+      90.00006866455078,
+      90.00005340576172,
+      90.00003051757812,
+      90.0
+     ],
+     "per_env_success": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 5.500131607055664,
+       "mean_cost": 6.252095699310303,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00007629394531,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 35.510650396347046,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 5.500212669372559,
+       "mean_cost": 6.195199966430664,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00001525878906,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 71.81737232208252,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 5.50014591217041,
+       "mean_cost": 5.9610161781311035,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00005340576172,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 107.16137290000916,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 5.500042915344238,
+       "mean_cost": 6.085080146789551,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00006866455078,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 142.17401027679443,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 5.500008583068848,
+       "mean_cost": 5.836193084716797,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 177.7067005634308,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 5.500007629394531,
+       "mean_cost": 5.87922477722168,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00005340576172,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 212.6268630027771,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
+     "cpu_heldout": {
+      "run": "results/contact_redistribution/plans/cube_dc1_tool-032_knife_none_flipx-90_K1c",
+      "method": "wrench_informed",
+      "backend": "physx_cpu",
+      "n": 32,
+      "success_rate": 0.0,
+      "yaw_err_median": 90.00167846679688,
+      "fail_rate": 0.0,
+      "max_f_robot": 12.078397750854492,
+      "gpu_success": 0.0
+     },
+     "trace": "results/contact_redistribution/plans/cube_dc1_tool-032_knife_none_flipx-90_K1c/traces/wrench_informed_trace.json"
+    },
+    "goal_only": {
+     "best_graph": "tool:032_knife+table",
+     "planning_success": false,
+     "heldout_success": 0.0,
+     "heldout_ci": [
+      0.0,
+      0.1071827150573635
+     ],
+     "n": 32,
+     "strict": 0.0,
+     "yaw_err_mean": 90.00006103515625,
+     "yaw_err_median": 90.00006866455078,
+     "d_xy": 5.371280622057384e-06,
+     "tilt": 90.00004577636719,
+     "fail": 0.0,
+     "wall_used": 0.0,
+     "transitions": 0.0,
+     "max_f_robot": 0.0,
+     "max_f_wall": 0.0,
+     "violations": 0.0,
+     "impulses": 0.0,
+     "yaw_progress": 8.940696716308594e-08,
+     "per_graph": [
+      {
+       "graph": "tool:032_knife+table",
+       "cost": 5.500000953674316,
+       "planning_success": false,
+       "heldout": 0.0,
+       "wall_used": 0.0,
+       "time_s": 228.54891443252563
+      }
+     ],
+     "P": [
+      [
+       4.0,
+       0.7047194242477417,
+       0.49776673316955566,
+       -0.4189678430557251,
+       0.02085406333208084,
+       0.05999999865889549,
+       0.7859485149383545,
+       -0.05613455921411514
+      ]
+     ],
+     "video": {
+      "path": "results/contact_redistribution/plans/cube_dc1_tool-032_knife_none_flipx-90_K1c/videos/goal_only.mp4",
+      "success": false,
+      "yaw_err_deg": 90.00006866455078,
+      "fail": false
+     },
+     "time_s": 228.54891443252563,
+     "per_env_yaw": [
+      90.00006866455078,
+      90.00004577636719,
+      90.00006866455078,
+      90.00006866455078,
+      90.00005340576172,
+      90.00004577636719,
+      90.00006866455078,
+      90.00004577636719,
+      90.0000228881836,
+      90.00004577636719,
+      90.00006866455078,
+      90.00004577636719,
+      90.00006866455078,
+      90.00006866455078,
+      90.00006866455078,
+      90.00006866455078,
+      90.00008392333984,
+      90.00003051757812,
+      90.00005340576172,
+      90.00006866455078,
+      90.00008392333984,
+      90.00006866455078,
+      90.00004577636719,
+      90.00006866455078,
+      90.00005340576172,
+      90.00006866455078,
+      90.00006866455078,
+      90.00006866455078,
+      90.0000228881836,
+      90.00006866455078,
+      90.00003051757812,
+      90.00005340576172
+     ],
+     "per_env_success": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 5.500001907348633,
+       "mean_cost": 5.860573768615723,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00003051757812,
+       "elite_faces": [
+        [
+         5
+        ],
+        [
+         4
+        ],
+        [
+         5
+        ],
+        [
+         4
+        ],
+        [
+         3
+        ],
+        [
+         3
+        ],
+        [
+         4
+        ],
+        [
+         0
+        ]
+       ],
+       "t": 37.43990683555603,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 5.500001907348633,
+       "mean_cost": 5.888296604156494,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00003051757812,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         3
+        ],
+        [
+         5
+        ],
+        [
+         4
+        ],
+        [
+         5
+        ],
+        [
+         4
+        ],
+        [
+         5
+        ],
+        [
+         3
+        ]
+       ],
+       "t": 75.6439561843872,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 5.500000953674316,
+       "mean_cost": 6.048371315002441,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0000228881836,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         5
+        ],
+        [
+         4
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 113.45183157920837,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 5.500001430511475,
+       "mean_cost": 5.769618988037109,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0000228881836,
+       "elite_faces": [
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         5
+        ]
+       ],
+       "t": 152.41470575332642,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 5.500000953674316,
+       "mean_cost": 5.8670806884765625,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0000228881836,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         5
+        ],
+        [
+         3
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 190.0246012210846,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 5.500000953674316,
+       "mean_cost": 5.844911098480225,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00003051757812,
+       "elite_faces": [
+        [
+         5
+        ],
+        [
+         4
+        ],
+        [
+         0
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ]
+       ],
+       "t": 228.54886651039124,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
+     "cpu_heldout": null,
+     "trace": "results/contact_redistribution/plans/cube_dc1_tool-032_knife_none_flipx-90_K1c/traces/goal_only_trace.json"
+    }
+   }
+  },
   "cube_dc1_tool-033_spatula_none_flipx-90_K1c": {
    "cuboid": "cube_dc1",
    "effector": "tool:033_spatula",
@@ -29308,7 +36797,12 @@
        0.6375879645347595
       ]
      ],
-     "video": null,
+     "video": {
+      "path": "results/contact_redistribution/plans/cube_dc1_tool-033_spatula_none_flipx-90_K1c/videos/wrench_informed.mp4",
+      "success": false,
+      "yaw_err_deg": 90.00004577636719,
+      "fail": false
+     },
      "time_s": 542.5480189323425,
      "per_env_yaw": [
       90.00006866455078,
@@ -29596,8 +37090,358 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": {
+      "run": "results/contact_redistribution/plans/cube_dc1_tool-033_spatula_none_flipx-90_K1c",
+      "method": "wrench_informed",
+      "backend": "physx_cpu",
+      "n": 32,
+      "success_rate": 0.0,
+      "yaw_err_median": 90.00000762939453,
+      "fail_rate": 0.0,
+      "max_f_robot": 0.0,
+      "gpu_success": 0.03125
+     },
+     "trace": "results/contact_redistribution/plans/cube_dc1_tool-033_spatula_none_flipx-90_K1c/traces/wrench_informed_trace.json"
+    },
+    "goal_only": {
+     "best_graph": "tool:033_spatula+table",
+     "planning_success": false,
+     "heldout_success": 0.0,
+     "heldout_ci": [
+      0.0,
+      0.1071827150573635
+     ],
+     "n": 32,
+     "strict": 0.0,
+     "yaw_err_mean": 90.2580337524414,
+     "yaw_err_median": 90.00006866455078,
+     "d_xy": 0.004538883920758963,
+     "tilt": 90.00004577636719,
+     "fail": 0.0625,
+     "wall_used": 0.0,
+     "transitions": 1.0,
+     "max_f_robot": 10.183012008666992,
+     "max_f_wall": 0.0,
+     "violations": 0.0,
+     "impulses": 0.0,
+     "yaw_progress": 1.601874828338623e-07,
+     "per_graph": [
+      {
+       "graph": "tool:033_spatula+table",
+       "cost": 5.500000953674316,
+       "planning_success": false,
+       "heldout": 0.0,
+       "wall_used": 0.0,
+       "time_s": 351.74830508232117
+      }
+     ],
+     "P": [
+      [
+       5.0,
+       0.4037278890609741,
+       0.4788390100002289,
+       -0.10023578256368637,
+       0.025211429223418236,
+       0.05999999865889549,
+       0.8384725451469421,
+       -0.17463184893131256
+      ]
+     ],
+     "video": {
+      "path": "results/contact_redistribution/plans/cube_dc1_tool-033_spatula_none_flipx-90_K1c/videos/goal_only.mp4",
+      "success": false,
+      "yaw_err_deg": 90.00006866455078,
+      "fail": false
+     },
+     "time_s": 351.74830508232117,
+     "per_env_yaw": [
+      90.00006866455078,
+      90.00004577636719,
+      90.00006866455078,
+      90.00006866455078,
+      90.00005340576172,
+      90.00004577636719,
+      90.00006866455078,
+      90.00004577636719,
+      90.0000228881836,
+      90.00004577636719,
+      90.00006866455078,
+      90.00004577636719,
+      90.00006866455078,
+      90.00006866455078,
+      90.00006866455078,
+      90.00006866455078,
+      90.00008392333984,
+      90.00003051757812,
+      98.0382308959961,
+      90.00006866455078,
+      90.00008392333984,
+      90.00006866455078,
+      90.00004577636719,
+      90.00006866455078,
+      90.00005340576172,
+      90.00006866455078,
+      90.00006866455078,
+      90.00006866455078,
+      90.0000228881836,
+      90.21705627441406,
+      90.00003051757812,
+      90.00005340576172
+     ],
+     "per_env_success": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 5.500001907348633,
+       "mean_cost": 5.973929405212402,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00003051757812,
+       "elite_faces": [
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         0
+        ],
+        [
+         3
+        ],
+        [
+         3
+        ],
+        [
+         3
+        ],
+        [
+         3
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 64.42787313461304,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 5.500001907348633,
+       "mean_cost": 6.040539741516113,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00003051757812,
+       "elite_faces": [
+        [
+         5
+        ],
+        [
+         3
+        ],
+        [
+         4
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ]
+       ],
+       "t": 124.40692377090454,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 5.500000953674316,
+       "mean_cost": 6.067729949951172,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0000228881836,
+       "elite_faces": [
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ]
+       ],
+       "t": 182.6067922115326,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 5.500001430511475,
+       "mean_cost": 5.698083877563477,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0000228881836,
+       "elite_faces": [
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         4
+        ],
+        [
+         5
+        ]
+       ],
+       "t": 237.73951601982117,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 5.500000953674316,
+       "mean_cost": 5.730024814605713,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.0000228881836,
+       "elite_faces": [
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ]
+       ],
+       "t": 294.51388597488403,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 5.500000953674316,
+       "mean_cost": 5.807285785675049,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00003051757812,
+       "elite_faces": [
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ],
+        [
+         5
+        ]
+       ],
+       "t": 351.74825716018677,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
      "cpu_heldout": null,
-     "trace": null
+     "trace": "results/contact_redistribution/plans/cube_dc1_tool-033_spatula_none_flipx-90_K1c/traces/goal_only_trace.json"
     }
    }
   },
