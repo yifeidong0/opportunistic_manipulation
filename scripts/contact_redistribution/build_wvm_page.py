@@ -82,7 +82,9 @@ def main():
     else:
         p4 = (R / "p4_video.html").read_text() if (R / "p4_video.html").exists() else "<p class='note'>No video yet.</p>"
     strat = json.loads((R / "strategies.json").read_text()) if (R / "strategies.json").exists() else []
-    strategies = "".join(video(e["mp4"], Path(e["mp4"]).name, e["caption"]) for e in strat) or "<p class='note'>Clips are being rendered.</p>"
+    grids = json.loads((R / "grids.json").read_text()) if (R / "grids.json").exists() else []
+    grid_html = "".join(video(e["mp4"], Path(e["mp4"]).name, e["caption"]) for e in grids)
+    strategies = grid_html + '</div><p class="note">Each pair in full, with the measured quantities:</p><div class="clips">' + ("".join(video(e["mp4"], Path(e["mp4"]).name, e["caption"]) for e in strat) or "<p class='note'>Clips are being rendered.</p>")
     p0_img = img(R / "p0_wvm_check.png", "p0_wvm_check.png", "Demonstrated pivot moment per segment (orange) against the required interval computed from the student's geometry (blue), for the tumble and turn teachers.")
     figs = sorted((R / "fig").glob("*/atlas.png")) if (R / "fig").exists() else []
     atlas_imgs = "".join(img(f, "atlas_" + f.parent.name + ".png", "Candidate contacts on the student object, " + f.parent.name.replace("_", " ") + ": grey = rejected by the LP, blue = feasible (size ∝ 1/required force), ★ = the eight seeds of the search, ○ = the contact of the final plan; thick grey = the pivot edge.") for f in figs)
@@ -105,6 +107,7 @@ h3 {{ font-size:1.05rem; margin:1.4rem 0 .4rem; }} p, li {{ max-width:76ch; }} .
 .take {{ background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); padding:.8rem 1rem; }}
 .tbl {{ overflow-x:auto; margin:.6rem 0; }} table {{ border-collapse:collapse; font-size:.84rem; font-variant-numeric:tabular-nums; min-width:100%; }} th, td {{ text-align:left; padding:.35rem .55rem; border-bottom:1px solid var(--line); vertical-align:top; }} th {{ color:var(--fg2); font-size:.78rem; }}
 .fig img, .clip video {{ width:100%; max-width:100%; border-radius:6px; display:block; }} .clip video {{ background:#000; }} figure {{ margin:.6rem 0; }} figcaption {{ font-size:.8rem; color:var(--fg2); margin-top:.3rem; }}
+.grid1 {{ display:block; }} .grid1 > figure {{ margin-bottom: 1rem; }}
 .clips {{ display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:14px; }} .grid2 {{ display:grid; grid-template-columns:repeat(auto-fill, minmax(420px, 1fr)); gap:16px; }}
 .eq {{ font:13px/1.6 var(--ff-m); background:var(--card); border:1px solid var(--line); border-radius:6px; padding:.6rem .8rem; margin:.5rem 0; overflow-x:auto; }}
 details {{ margin:.6rem 0; }} summary {{ cursor:pointer; color:var(--accent); font-size:.9rem; }}
@@ -116,7 +119,7 @@ details {{ margin:.6rem 0; }} summary {{ cursor:pointer; color:var(--accent); fo
 
 <h2>1 · One demonstration, many strategies</h2>
 <p class="note">The same demonstration on the left; on the right the student's strategy with a different effector or fixture. Contact points and forces are drawn on both sides (arrow length ∝ force). The teacher is a kinematic replay of the dataset; the student is a physics rollout of the planned contact sequence on a held-out start.</p>
-<div class="clips">{strategies}</div>
+<div class="grid1">{strategies}</div>
 
 <h2>2 · How a strategy is generated</h2>
 <div class="grid2">
