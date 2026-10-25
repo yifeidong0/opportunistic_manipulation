@@ -226,3 +226,4 @@ is not variance. H1 for the yaw: no; H2: no (teacher and task specs give the sam
 The prior (where to push) is not the bottleneck on a yaw; the cost terms written for a tumble are harmful here, and an honest method must
 either derive M from the task class (a yaw push may break contact between pushes) or drop M/W where the LP is permissive (224 / 270 feasible
 candidates was the P1 warning sign).
+180° seed 3 (18:08): all 0.00 (goal-only 43° short). Four seeds without a success; seed 4 and the K = 4, 64 × 12 attempt remain.
