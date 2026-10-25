@@ -161,6 +161,14 @@ opposite of the yaw task, where goal-only search needed no prior at all. Remaini
 | cube_dc1 ledge K=2 (05:50) | 0.16 / **0.59** (median err 24° / 18°) | 0.00 / 0.00 | all 0.00 (functional 41°, task-informed 47°, goal-only 50° median) |
 | cube_dc1 toward the robot K=1 (06:20, symmetric press bound) | 0.22 / 0.25 (median err 72° / 69°) | 0.00 / 0.00 | all 0.00 |
 
+### 4.2c Evaluation caveat: GPU PhysX results depend on the batch size (08:40)
+The bar plan (0.72 in the 32-env held-out batch) replayed on the same seeds: 32 envs → 0.72 (reproducible), 8 envs → 0.63 (same per-seed
+pattern), **1 env → 0.25**; CPU PhysX (32 starts) → see §4.2d. Single-env GPU replays of every clean wrench-prior plan on their "successful"
+seeds fail (5 of 5 settings; one bar teacher-wrench clip succeeds). The edge press is marginal: the contact resolution changes with the number
+of scenes in the GPU batch. Protocol from here: planning and held-out numbers are the 32-env GPU batch (the condition the planner optimised
+in), every plan is re-verified on 32 CPU PhysX starts (independent, deterministic solver) and both numbers are reported; replay clips are
+recorded inside a 32-env batch, not in a single-env scene.
+
 ### 4.3 Dataset-level phase statistics (`scripts/dexcanvas/batch_phases.py`, 698 rotating phases, 175 trajectories)
 | class | trajs | phases | median angle | airborne | fingers in contact | driving fingers | make/break events | sliding fraction | median peak force (N) | phases about the vertical |
 |---|---|---|---|---|---|---|---|---|---|---|
