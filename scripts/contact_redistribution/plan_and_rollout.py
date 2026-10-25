@@ -114,7 +114,7 @@ def main():
         from bdex.contact_redistribution.teacher_import import crop_to_rotation
         rec, crop = crop_to_rotation(rec, float(np.deg2rad(cfg["task"]["goal_yaw_deg"])))
         print("teacher window", crop, flush=True)
-    if a.phases == "general" or (a.phases == "auto" and rec.source == "dexcanvas"):
+    if a.phases == "general" or (a.phases == "auto" and (rec.source == "dexcanvas" or "DexCanvas" in rec.notes)):
         from bdex.contact_redistribution.dexcanvas_import import infer_phases_general
         phases = infer_phases_general(rec)
     else:
@@ -135,7 +135,8 @@ def main():
     graphs_task = PL.agent_propose(sources, req_task, phases) if a.proposer == "agent" else PL.enumerate_graphs(sources, req_task)
     seeds_h = list(range(cfg["eval"]["heldout_seeds_start"], cfg["eval"]["heldout_seeds_start"] + a.heldout))
     results = dict(cuboid=a.cuboid, effector=a.effector, wall=a.wall, proposer=a.proposer, goal_yaw_deg=(float(a.goal.split(":")[2]) if a.goal else cfg_kw.get("goal_yaw_deg", cfg["task"]["goal_yaw_deg"])), goal=a.goal, required_functions=req, teacher=str(tdir),
-                   graphs=[g.to_dict() for g in graphs], budget=dict(pop=a.pop, iters=a.iters, K=a.K, rollouts=a.pop * a.iters, steps=a.steps, dist_max=a.dist_max, starts=a.starts),
+                   graphs=[g.to_dict() for g in graphs], budget=dict(pop=a.pop, iters=a.iters, K=a.K, rollouts=a.pop * a.iters, steps=a.steps, dist_max=a.dist_max, starts=a.starts,
+                               executor="v3c: force-limited push (40 N), compliant arm for orientation goals, 6 faces + top press + elevation"),
                    git=git_rev(), teacher_source=rec.source, teacher_crop=crop, methods={})
     results["required_functions_task"] = req_task
     results["drive_wrench"] = tsum.get("drive_wrench")

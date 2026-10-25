@@ -194,6 +194,7 @@ class PlanRunner:
         self.grip_pts = torch.stack([torch.tensor([ab[i, 0], ab[j, 1], ab[k, 2]]) for i in (0, 1) for j in (0, 1) for k in (0, 1)]).to(self.dev)
         self.base_xy = torch.as_tensor(self.u.cfg["robot"]["base_pos"][:2], dtype=torch.float32, device=self.dev)
         self.reach = 0.70            # measured: top-down TCP tracks targets up to 0.70 m from the base (z <= 0.10) with < 1 mm error
+        self.force_stop = float(self.u.cfg["robot"].get("push_force_stop", 40.0))   # v3: a push waypoint ends when the contact force exceeds this (compliant push)
         self.K = 0
         self.params = None
         self.phase = torch.zeros(self.n, dtype=torch.int32, device=self.dev)
@@ -390,6 +391,11 @@ class PlanRunner:
         a = self.fol.act()
         out = self.env.step(a)
         info = out[4]
+        over = (self.fol.current_tag() == 2) & (info["f_robot"] > self.force_stop) & ~self.fol.done
+        if over.any():           # force-limited push: skip the rest of the push waypoint (the retreat follows)
+            self.fol.idx = torch.where(over, self.fol.idx + 1, self.fol.idx)
+            self.fol.t_wp = torch.where(over, torch.zeros_like(self.fol.t_wp), self.fol.t_wp)
+            self.fol.held = torch.where(over, torch.zeros_like(self.fol.held), self.fol.held)
         # bookkeeping of what happened during the push waypoint (tag 2) of each phase
         k = (self.phase - 1).clamp(0, 2)
         ar = torch.arange(self.n, device=self.dev)

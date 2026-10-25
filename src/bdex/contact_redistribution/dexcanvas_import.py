@@ -18,7 +18,6 @@ import json
 from pathlib import Path
 
 import numpy as np
-import pyarrow.parquet as pq
 import trimesh
 from scipy.spatial.transform import Rotation as R
 
@@ -54,6 +53,7 @@ def finger_of(joint_name: str) -> str:
 
 
 def load_row(parquet_path, row: int) -> dict:
+    import pyarrow.parquet as pq           # only the importer needs pyarrow (not the planner environments)
     pf = pq.ParquetFile(parquet_path)
     return pf.read_row_group(row).to_pylist()[0]
 

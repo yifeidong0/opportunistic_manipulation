@@ -21,7 +21,7 @@ MLABEL = dict(functional="Functional redistribution", functional_wrench="Functio
               wrench_informed="Wrench screen prior (no teacher)", goal_only="Goal-only", trajectory_only="Trajectory-only", direct_contact="Direct contact retargeting")
 SER = dict(functional="--s1", functional_wrench="--s5", task_informed="--s6", wrench_informed="--s7", goal_only="--s2", trajectory_only="--s3", direct_contact="--s4")
 GOALS = dict(yaw="turn +90° (yaw)")
-TAGS = dict(_K1="one push (K=1)", _enum="enumerator proposer", _goal2x="goal-only 2× budget", _180="180° goal, K=3", _real1="real teacher video_01", _real2="real teacher video_02", _K3d08="K=3, push ≤ 8 cm", _K3="K=3", _d08="push ≤ 8 cm")
+TAGS = dict(_K1="one push (K=1)", _enum="enumerator proposer", _goal2x="goal-only 2× budget", _180="180° goal, K=3", _real1="real teacher video_01", _real2="real teacher video_02", _K3d08="K=3, push ≤ 8 cm", _K3="K=3", _d08="push ≤ 8 cm", _s4goal2x="4 starts/plan, 2× iterations", _s4="4 starts/plan", _K1c="one push (K=1)", _c="")
 VAR = dict(A="A · PPO from scratch", B="B · BC → PPO", C="C · BC → PPO + uniform reset bank", D="D · BC → PPO + success-guided bank", F="F · dense shaping")
 
 
@@ -227,7 +227,7 @@ def sec_ablations():
     rows = []
     for k, d in P.items():
         t_, tl_ = run_tag(k)
-        tag = "no wall" if d["wall"] == "none" else ("corner" if d["wall"] == "corner" else (tl_ if t_ in ("_K1", "_enum", "_goal2x", "_K3", "_d08", "_K3d08") else None))
+        tag = "no wall" if d["wall"] == "none" else ("corner" if d["wall"] == "corner" else (tl_ if t_ in ("_K1", "_enum", "_goal2x", "_K3", "_d08", "_K3d08", "_s4", "_s4goal2x") else None))
         if tag is None:
             continue
         tag = f'{tag} · {d["pipeline_id"]}' 
@@ -362,7 +362,7 @@ def takeaways():
     t = []
     for k, d in P.items():
         tg, tl_ = run_tag(k)
-        if d["wall"] != "wall" or tg in ("_K1", "_enum", "_goal2x", "_K3", "_d08", "_K3d08"):
+        if d["wall"] != "wall" or tg in ("_K1", "_enum", "_goal2x", "_K3", "_d08", "_K3d08", "_s4", "_s4goal2x"):
             continue
         ms = {m: r["heldout_success"] for m, r in d["methods"].items()}
         best = max(ms, key=ms.get)
@@ -610,7 +610,7 @@ def sec_results_v2():
     """Result blocks for every run, grouped by pipeline; each run: table row, bars, strips, CEM curve, timelines, clips."""
     P = S["plans"]
     parts = []
-    for pipe in ("v3", "v2", "v1"):
+    for pipe in ("v3", "v3a", "v2", "v1"):
         keys = [k for k in P if P[k]["pipeline_id"] == pipe]
         if not keys:
             continue
@@ -660,7 +660,7 @@ def sec_complexity():
         if d["wall"] != "wall":
             continue
         tag, tlab = run_tag(k)
-        if tag in ("_K1", "_enum", "_real1", "_real2", "_goal2x", "_K3", "_d08", "_K3d08"):
+        if tag in ("_K1", "_enum", "_real1", "_real2", "_goal2x", "_K3", "_d08", "_K3d08", "_s4", "_s4goal2x"):
             continue
         if d["pipeline_id"] == "v1" and k.replace("@v1", "") in P:      # superseded by a v2 run of the same setting
             continue

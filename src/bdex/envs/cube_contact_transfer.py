@@ -104,6 +104,12 @@ class CubeContactTransferEnv(BaseEnv):
             self.tool_meta = json.loads(meta.read_text()) if meta.exists() else None
         XArm7CR.ee_pos_step = c["robot"]["ee_pos_step"]
         XArm7CR.ee_rot_step = c["robot"]["ee_rot_step"]
+        # pressing tasks need a compliant arm: the default PD (1e4 / 1e3) loads about 40 N per mm of commanded penetration, so a
+        # vertical press jumps past the 80 N limit within one control step; orientation goals use the soft gains from the config
+        comp = c["robot"].get("compliant", {})
+        self.compliant = self.goal_type == "flip" and bool(comp)
+        XArm7CR.arm_stiffness = float(comp["stiffness"]) if self.compliant else 1e4
+        XArm7CR.arm_damping = float(comp["damping"]) if self.compliant else 1e3
         super().__init__(*args, robot_uids=robot_uids, **kwargs)
 
     # ------------------------------------------------------------------ configuration
