@@ -314,3 +314,12 @@ cost terms. Reported as "consistent with H2, under-powered at ten seeds"; a 0.05
    `cube_dc2` (5.2 × 5.2 × 5.1 cm, 0.08 kg, the 9611 teacher's own object) as a student object; tumble arms teacher / task W+V+M, mirrored,
    goal-only on it for 5 seeds (`jobs/p2h_dc2.txt`, after the seeds 10–19 queue). The table will then read: same object (in-distribution) vs
    8.7 cm cube (size shift).
+
+### Teacher search for non-prehensile turning demonstrations (21:20)
+Six more cube / cuboid shards downloaded (275, 300, 425, 600, 625, 850; 20 shards, 2130 trajectories scanned). DexCanvas is almost entirely
+grasp-and-lift: of the 72 trajectories that rotate the object by more than 45°, 69 lift it above 12 cm and **3 keep it within 7 cm of the
+table — all three are cube2 demonstrations from shard 75**: 9611 (the flick tumble, teacher so far), 9610 (two-phase tumble), and 9625
+(48° rotation with −43° of yaw and 2.3 cm of lift: a pivot-turn). Three bowl demonstrations turn 30° with 2 cm of lift (label
+"Parallel-Extension", i.e. a push). There is no table-top 90° turning demonstration of a box in the dataset's cube shards, so the yaw
+task's teacher becomes 9625 (the closest non-prehensile demonstration), with the limitation stated; the in-hand turn 9596 is removed from
+the page.
