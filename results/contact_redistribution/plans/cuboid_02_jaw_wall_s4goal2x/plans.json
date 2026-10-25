@@ -1,0 +1,210 @@
+{
+ "cuboid": "cuboid_02",
+ "effector": "jaw",
+ "wall": "wall",
+ "proposer": "agent",
+ "goal_yaw_deg": 90.0,
+ "goal": null,
+ "required_functions": {
+  "support_weight": 0.9000000000000006,
+  "resist_translation": 0.9000000000000006,
+  "permit_slip_release": 0.9000000000000006,
+  "drive_rotation": 0.9000000000000006
+ },
+ "teacher": "results/contact_redistribution/teacher/synthetic_cuboid_02",
+ "graphs": [
+  {
+   "graph_id": "jaw_pad+table",
+   "sources": [
+    "jaw_pad",
+    "table"
+   ],
+   "assignment": {
+    "support_weight": "table",
+    "resist_translation": "table",
+    "permit_slip_release": "jaw_pad",
+    "drive_rotation": "jaw_pad"
+   },
+   "rationale": "table friction alone must resist translation: weaker, expect translation",
+   "proposer": "agent"
+  },
+  {
+   "graph_id": "jaw_pad+table+wall",
+   "sources": [
+    "jaw_pad",
+    "table",
+    "wall"
+   ],
+   "assignment": {
+    "support_weight": "table",
+    "resist_translation": "wall",
+    "permit_slip_release": "jaw_pad",
+    "drive_rotation": "jaw_pad",
+    "maintain_pivot": "wall"
+   },
+   "rationale": "teacher fingertips resisted translation while another finger drove the rotation: a wall is a passive unilateral source for that function and also provides a pivot edge; the table replaces the palm as weight support",
+   "proposer": "agent"
+  }
+ ],
+ "budget": {
+  "pop": 64,
+  "iters": 12,
+  "K": 2,
+  "rollouts": 768,
+  "steps": 200,
+  "dist_max": 0.16,
+  "starts": 4,
+  "executor": "v3c: force-limited push (40 N), compliant arm for orientation goals, 6 faces + top press + elevation"
+ },
+ "git": "683ff31",
+ "teacher_source": "synthetic",
+ "teacher_crop": null,
+ "methods": {
+  "goal_only": {
+   "per_graph": [
+    {
+     "graph": "jaw_pad+table",
+     "cost": 0.3044057786464691,
+     "planning_success": true,
+     "heldout": {
+      "n": 32,
+      "success_rate": 0.21875,
+      "strict_yaw_rate": 0.09375,
+      "yaw_err_deg_mean": 14.712394714355469,
+      "yaw_err_deg_median": 16.402889251708984,
+      "d_xy_mean": 0.02498684823513031,
+      "tilt_deg_mean": 3.71118112525437e-05,
+      "fail_rate": 0.03125,
+      "wall_used_rate": 0.78125,
+      "n_transitions_mean": 10.84375,
+      "max_f_robot_max": 66.14484405517578,
+      "max_f_wall_max": 69.13675689697266,
+      "physics_violation_rate": 0.0,
+      "unsafe_impulse_rate": 0.0,
+      "yaw_progress_mean": 0.837327241897583
+     },
+     "time_s": 707.7752549648285,
+     "P": [
+      [
+       3.0,
+       0.7643265128135681,
+       0.38876983523368835,
+       -0.39915481209754944,
+       0.14190949499607086,
+       0.05999999865889549,
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.6833294034004211,
+       0.5062569379806519,
+       -0.7914639115333557,
+       0.09061896055936813,
+       0.05999999865889549,
+       0.0,
+       0.0
+      ]
+     ]
+    }
+   ],
+   "best_graph": "jaw_pad+table",
+   "heldout": {
+    "n": 32,
+    "success_rate": 0.21875,
+    "strict_yaw_rate": 0.09375,
+    "yaw_err_deg_mean": 14.712394714355469,
+    "yaw_err_deg_median": 16.402889251708984,
+    "d_xy_mean": 0.02498684823513031,
+    "tilt_deg_mean": 3.71118112525437e-05,
+    "fail_rate": 0.03125,
+    "wall_used_rate": 0.78125,
+    "n_transitions_mean": 10.84375,
+    "max_f_robot_max": 66.14484405517578,
+    "max_f_wall_max": 69.13675689697266,
+    "physics_violation_rate": 0.0,
+    "unsafe_impulse_rate": 0.0,
+    "yaw_progress_mean": 0.837327241897583
+   },
+   "planning_success": true,
+   "P": [
+    [
+     3.0,
+     0.7643265128135681,
+     0.38876983523368835,
+     -0.39915481209754944,
+     0.14190949499607086,
+     0.05999999865889549,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.6833294034004211,
+     0.5062569379806519,
+     -0.7914639115333557,
+     0.09061896055936813,
+     0.05999999865889549,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "required_functions_task": {
+  "support_weight": 0.5,
+  "drive_rotation": 0.9,
+  "resist_translation": 0.9
+ },
+ "drive_wrench": {
+  "score": 3.570916664800361,
+  "contact": "thumb",
+  "force_world": [
+   -0.708,
+   2.033,
+   1.338
+  ],
+  "magnitude_N": 2.5351013621060936,
+  "elevation_deg": 31.868071074566707,
+  "top": false,
+  "a": -0.2957984225593475,
+  "b": -0.9943867849588363,
+  "delta_rel": 1.9058135135501284,
+  "elev": 0.5562027665107564,
+  "h_side": 0.7000000000000002,
+  "phase": 2,
+  "note": "a: offset along the tipping direction (+1 = far edge), b: lateral offset, delta_rel: horizontal force angle to the tipping direction"
+ },
+ "graphs_task": [
+  {
+   "graph_id": "jaw_pad+table",
+   "sources": [
+    "jaw_pad",
+    "table"
+   ],
+   "assignment": {
+    "support_weight": "table",
+    "drive_rotation": "jaw_pad",
+    "resist_translation": "table"
+   },
+   "rationale": "table friction alone must resist translation: weaker, expect translation",
+   "proposer": "agent"
+  },
+  {
+   "graph_id": "jaw_pad+table+wall",
+   "sources": [
+    "jaw_pad",
+    "table",
+    "wall"
+   ],
+   "assignment": {
+    "support_weight": "table",
+    "drive_rotation": "jaw_pad",
+    "resist_translation": "wall",
+    "maintain_pivot": "wall"
+   },
+   "rationale": "teacher fingertips resisted translation while another finger drove the rotation: a wall is a passive unilateral source for that function and also provides a pivot edge; the table replaces the palm as weight support",
+   "proposer": "agent"
+  }
+ ]
+}
