@@ -132,6 +132,9 @@ the successful plans (wall_used 0.00): the press alone tips the cube, the +0.18 
 (each plan is scored on one start; see the multi-start fix). The teacher's measured wrench, mapped goal-relative, points the press toward the
 object's centre with a nearly vertical direction (the human flick), and the compliant pad cannot tumble the cube that way.
 
+Plain table (no ledge), same setting (03:04): **wrench_informed 0.53** (median error 9.3°, max force 33 N; plan: press face 4 at h = 0.9,
+s = −0.59, δ = 0.94 rad, elev 0.39, 16 cm). Every other method 0.00. So the tumble needs no fixture at all, only the right contact family.
+
 **Reading:** on the tumble, what transfers from the human is the *contact family* (press the far top edge), and a 40-line quasi-static screen
 recovers that family with the correct direction without any demonstration; the demonstration's direction is wrong for a rigid pad. This is the
 opposite of the yaw task, where goal-only search needed no prior at all. Remaining runs (no ledge, bar, K = 2, toward the robot) follow.
