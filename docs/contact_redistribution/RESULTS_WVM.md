@@ -452,3 +452,7 @@ top-down camera for tool runs). `grid_turn.mp4` is now 1 teacher → 6 student s
 Goal-only is 0 on every fixture and effector; the LP-seeded arm finds a verified press with the ledge and the corner but not with a grasped
 tool on the tumble. The tool executor's press (tip-first, lead offset) does not realise the far-edge loading reliably; tool-mediated strategies
 are shown on the turn task instead, where the earlier tool-mode plans replay on CPU.
+01:45 — Per the new CLAUDE.md standard, `REPORT.md` is now the authoritative research report (verdict → question → evidence → related work
+→ alternatives → recommendation → decisive experiments → action plan) and the page (v29) is generated from it by `build_report_page.py`
+(left TOC, executive verdict first, grid videos and figures as evidence, expandable blocks, cited links). The process-story builder is superseded.
+Turn sweep (320-step horizon, teacher 9625 W+V+M / goal-only): open table seed 0 0.97; corner seed 0 1.00; tools against the wall running.
