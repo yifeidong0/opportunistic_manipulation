@@ -204,6 +204,11 @@ def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goa
                 return fr, me, sg
         return fr, me, sg
     dims = [cfg["cuboids"][d["cuboid"]][k] for k in "LWH"]; start = np.array([*cfg["task"]["start_xy"], dims[2] / 2])
+    # fixtures: the wall stands at +y and the corner wall at +x, the arm comes from -x; keep the camera where neither hides the object
+    if d["wall"] == "corner":
+        az = np.array([-0.3, -0.95])
+    elif d["wall"] in ("wall", "ledge") and (az is None or az[1] > -0.3):
+        az = np.array([0.6, -0.8])
     eye, tgt = cam_for(dims, start, az); CCT.CubeContactTransferEnv.DEMO_CAM = (eye.tolist(), tgt.tolist())
     n_env = N if backend == "physx_cuda" else 1; seeds = list(range(s0, s0 + N)) if n_env > 1 else [s0 + idx]; j = idx if n_env > 1 else 0
     env = CCT.make_env(n_env, backend, render=True, render_size=(VIEW_W, VIEW_H), camera="demo", **kw); u = env.unwrapped

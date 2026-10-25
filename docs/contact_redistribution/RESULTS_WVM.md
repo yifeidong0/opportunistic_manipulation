@@ -121,3 +121,34 @@ after the first-pass GPU queue. Summary script groups by family, so both appear 
   candidate (a wall that makes the yaw LP-feasible at 0.2 N outranks a plain-table push at 2 N); (3) the push family from the sign of the
   required pivot moment and the fixture (press when τ_min > 0 and no fixture resists the rise; side push toward a ledge otherwise). All three
   are readable from the spec and the atlas, so they can be rules first and a learned prior later, with the same interface.
+Bar (bar_dc2 on its side, stand up 90°, CPU, first pass, seeds 0–2): every arm 0.00 except single held-out successes (1/32) for task W+V+M (seeds 1, 2)
+and teacher W+V+M (seed 2). The 15 × 5 × 2.7 cm bar needs a press on a 2.7 cm wide top strip 15 cm from the pivot; at this budget no arm finds a
+repeatable press. Kept as a negative result; the clean pass repeats it.
+
+## P2c — clean pass, tumble (cube_dc1, plain table, CPU PhysX planning + 32 CPU held-out starts, 32 × 6 = 192 rollouts per arm, 14:02–14:26)
+`results/wvm/p2_ablation.{json,html,png}` (summary script), run dirs `plans/cube_dc1_jaw_none_flipx-90_p2c_s{0,1,2}`.
+
+| arm | seeds with a success during planning | rollouts to first success (per seed) | held-out mean [Wilson 95 %] | per seed |
+|---|---|---|---|---|
+| goal_only | 0 / 3 | – | 0.00 [0.00, 0.11] | 0 / 0 / 0 |
+| task V | 0 / 3 | – | 0.00 | 0 / 0 / 0 |
+| task V+M | 0 / 3 | – | 0.00 | 0 / 0 / 0 |
+| task W+V+M | 1 / 3 | – / 29 / – | 0.07 [0.02, 0.20] | 0.00 / 0.19 / 0.03 |
+| teacher V | 0 / 3 | – | 0.00 | 0 / 0 / 0 |
+| teacher V+M | 0 / 3 | – | 0.00 | 0 / 0 / 0 |
+| **teacher W+V+M** | **3 / 3** | 171 / 29 / 31 | **0.12** [0.05, 0.28] | 0.28 / 0.03 / 0.06 |
+| shuffled (mirrored) teacher W+V+M | 0 / 3 | – | 0.00 | 0 / 0 / 0 |
+
+Planner wall-clock ≈ 0.8 min per arm (CPU pool, 12 workers), LP screen 0.3 s.
+Reading. **H1**: the only arms that ever find the tumble are the two that seed the push from the LP-feasible candidate set (W+V+M); the six arms
+that start from the uninformed distribution and only add cost terms (goal-only, V, V+M for both sources) are 0 in all 18 seed-arms, and the
+mirrored teacher (whose LP candidates sit at the near edge) is 0 in 3 / 3. At this budget the gain is the candidate set, i.e. where to push, not
+the cost shaping. **H2**: the teacher-derived spec finds a success in 3 / 3 seeds vs 1 / 3 for the task-derived spec with the same LP and the same
+candidate family (both put the press at the far edge of the top face); the difference is the teacher's M (pivot-sticks requirement from the
+demonstrated contact schedule) and its drift bound, which reject plans that slide the cube. Held-out rates overlap (0.12 vs 0.07, n = 3 seeds);
+the planning-time difference is suggestive, not significant — five seeds are needed to claim it. Held-out rates are low for every successful
+arm because the flat-pad edge press has a ~2 mm window (perturbation table above); the clean pass reproduces that, not a planner weakness.
+Perturbation check of the two clean-pass plans (16 CPU starts): teacher W+V+M seed 0 — nominal 0.31, contact +2 mm 0.06, −2 mm 0.25,
+friction ±0.1 0.31 / 0.31, solver ×2 0.19 (keeps 4 / 5 conditions); task W+V+M seed 1 — nominal 0.12, +2 mm 0.06, −2 mm 0.00,
+friction 0.12 / 0.12, solver ×2 0.00 (keeps 3 / 5). The teacher-seeded press sits a little further from the edge (LP top candidate at s −0.9,
+h 0.95 for both, but the CEM moved it) and survives the solver change; the task-seeded one does not.
