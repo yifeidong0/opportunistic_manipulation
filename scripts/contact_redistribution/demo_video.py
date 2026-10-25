@@ -295,6 +295,38 @@ def spark(dr, x, y, w, h, series, i, col, band=(1.0, 3.0), ymax=4.0):
         dr.ellipse([pts[-1][0] - 5, pts[-1][1] - 5, pts[-1][0] + 5, pts[-1][1] + 5], fill=col)
 
 
+def timeline_figure(lmeta, rmeta, info, path):
+    """Contact redistribution as a timeline: which contacts are active when (teacher fingers vs student pad / table edge / wall), the
+    rotation about the task axis and the pivot moment relative to the required onset moment, on the phase-aligned clip time."""
+    import matplotlib; matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    n = len(lmeta); t = np.arange(n) / max(1, n - 1)
+    fingers = ["thumb", "index", "middle", "ring", "pinky", "palm"]
+    fig, axs = plt.subplots(3, 1, figsize=(9, 6.2), sharex=True, gridspec_kw=dict(height_ratios=[2.2, 1.2, 1.2]))
+    ax = axs[0]
+    rows_t = {f: [any(ff == f and mag > 0.3 for ff, mag in m["contacts"]) for m in lmeta] for f in fingers}
+    rows_s = {"pad (active)": [m["f"] > 0.3 for m in rmeta], "table edge / table (passive)": [True] * n, "wall (passive)": [bool(m.get("wall")) for m in rmeta]}
+    y = 0; labels = []
+    for f in fingers:
+        on = np.array(rows_t[f]); 
+        if on.any():
+            ax.fill_between(t, y, y + 0.8, where=on, color=[c / 255 for c in COL[f]], step="mid"); labels.append((y + 0.4, "teacher · " + f)); y += 1
+    y += 0.6
+    for k, on in rows_s.items():
+        on = np.array(on)
+        if on.any():
+            ax.fill_between(t, y, y + 0.8, where=on, color=[c / 255 for c in C_S] if "pad" in k else (0.5, 0.5, 0.5), step="mid"); labels.append((y + 0.4, "student · " + k)); y += 1
+    ax.set_yticks([p for p, _ in labels]); ax.set_yticklabels([l for _, l in labels], fontsize=8); ax.set_ylim(-0.2, y); ax.set_title("contacts over the phase-aligned clip (loading / drive / release  ↔  approach / push / retreat)", fontsize=9)
+    for b in (SHARES[0], SHARES[0] + SHARES[1]):
+        for a_ in axs:
+            a_.axvline(b, color="#bbb", lw=0.8, ls="--")
+    axs[1].plot(t, [m["rot"] for m in lmeta], color=[c / 255 for c in C_T], label="teacher"); axs[1].plot(t, [m["rot"] for m in rmeta], color=[c / 255 for c in C_S], label="student")
+    axs[1].axhline(info["goal_deg"], color="#999", lw=0.8); axs[1].set_ylabel("rotation (deg)", fontsize=8); axs[1].legend(fontsize=8, loc="upper left"); axs[1].grid(alpha=.3)
+    axs[2].plot(t, [m["tau"] / max(info["tau_req_t"], 1e-6) for m in lmeta], color=[c / 255 for c in C_T]); axs[2].plot(t, [m["tau"] / max(info["tau_req_s"], 1e-6) for m in rmeta], color=[c / 255 for c in C_S])
+    axs[2].axhspan(1.0, info["ratio_s"], color="#eeece4"); axs[2].set_ylim(-1, 4); axs[2].set_ylabel("τ_pivot / τ_onset", fontsize=8); axs[2].set_xlabel("clip time (phase-aligned)", fontsize=8); axs[2].grid(alpha=.3)
+    fig.tight_layout(); fig.savefig(path, dpi=130); plt.close(fig)
+
+
 def compose(left, lmeta, right, rmeta, info, out, fps=24):
     import imageio.v2 as imageio
     n = len(left); W, H = 2 * VIEW_W, HEAD_H + VIEW_H + PANEL_H
@@ -339,6 +371,7 @@ def compose(left, lmeta, right, rmeta, info, out, fps=24):
         dr.text((xs, yy + 6), "same W / V / M, different contacts", fill=INK2, font=font(15))
         frames.append(np.asarray(im))
     Path(out).parent.mkdir(parents=True, exist_ok=True)
+    timeline_figure(lmeta, rmeta, info, str(out).replace(".mp4", "_timeline.png"))
     imageio.mimwrite(out, frames, fps=fps, codec="libx264", quality=8, macro_block_size=1)
     Image.fromarray(frames[int(0.5 * n)]).save(str(out).replace(".mp4", "_poster.jpg"), quality=85)
     print("wrote", out, n, "frames")
