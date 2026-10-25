@@ -97,6 +97,7 @@ def main():
     ap.add_argument("--dist-max", type=float, default=0.16, help="upper bound of the push distance per phase (m)")
     ap.add_argument("--starts", type=int, default=1, help="starts per candidate plan inside the CEM (cost = mean); pop/starts unique plans per iteration")
     ap.add_argument("--wvm-top", type=int, default=8, help="wvm_*: number of LP-feasible candidates that seed the first phase")
+    ap.add_argument("--wvm-prior", default="top", choices=["top", "families"], help="WVM prior: top-N LP candidates or the best two per (kind, face) family")
     ap.add_argument("--atlas", default=None, help="mesh contact atlas for a non-box object: mesh:<stl path>[:ry90]; patches become the contact candidates")
     ap.add_argument("--goal-yaw", type=float, default=None, help="goal yaw in degrees (default: config)")
     ap.add_argument("--goal", default=None, help="orientation goal: flip:<x|y>:<deg> (tumble about a body axis); default: yaw goal")
@@ -233,7 +234,7 @@ def main():
                 # baselines do not use functional assignments: one unconstrained run (the graph is irrelevant to their cost)
                 continue
             pc = PL.PlannerConfig(method=method, K=a.K, pop=a.pop, iters=a.iters, seed=a.seed, steps=a.steps, dist_max=a.dist_max, starts=a.starts,
-                                  wvm=wvm_specs.get(method), candidates=wvm_cands.get(method), top_n=a.wvm_top, atlas=atlas_d)
+                                  wvm=wvm_specs.get(method), candidates=wvm_cands.get(method), top_n=a.wvm_top, prior_mode=a.wvm_prior, atlas=atlas_d)
             pf = out / f"{method}_{g.graph_id.replace('+', '_')}.json"
             if pf.exists():      # resume: a finished (method, graph) run is reused, never recomputed
                 sp = StudentPlan.load(pf)

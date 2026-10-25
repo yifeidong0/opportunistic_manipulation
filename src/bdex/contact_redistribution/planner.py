@@ -126,6 +126,7 @@ class PlannerConfig:
     w_m: float = 1.0
     w_w: float = 0.5
     top_n: int = 8
+    prior_mode: str = "top"                 # "top": the top_n LP candidates seed the search; "families": best two per (kind, face) family
     atlas: dict | None = None               # mesh contact atlas (p, n, t1, t2, spread, pushable mask); faces 6.. index its patches
     init_std: dict = field(default_factory=lambda: dict(s=0.5, h=0.2, delta=0.6, dist=0.05, psi=1.8, elev=0.35))
 
@@ -194,7 +195,15 @@ class CEMPlanner:
         if m.startswith("wvm_") and self.pc.candidates and self.pc.wvm and self.pc.wvm.get("level") == "WVM":
             # W level: the LP-feasible candidate set seeds the first phase (categorical over the candidates' faces, Gaussian around their
             # parameters); the V and M levels carry no prior and enter the cost only
-            top = self.pc.candidates[:self.pc.top_n]
+            if getattr(self.pc, "prior_mode", "top") == "families":
+                # family-balanced prior: the best two LP-feasible candidates of every (kind, face) family, so that presses and pushes
+                # toward different fixtures all enter the first population and physics decides between strategies
+                fam = {}
+                for c in self.pc.candidates:
+                    fam.setdefault((c["kind"], int(c["face"])), []).append(c)
+                top = sorted([c for lst in fam.values() for c in sorted(lst, key=lambda c: (c["F"], -c["margin"]))[:2]], key=lambda c: c["F"])
+            else:
+                top = self.pc.candidates[:self.pc.top_n]
             faces = np.array([c["face"] for c in top]); face_p[0] = 0.2 / self.n_faces
             for f in faces:
                 face_p[0, int(f)] += 0.8 / len(faces)
@@ -206,6 +215,8 @@ class CEMPlanner:
             press = bool(np.mean([c["kind"] == "press" for c in top]) > 0.5)
             if press:
                 delta_mu = float(np.arctan2(tip[1], tip[0])); elev_mu = 0.5
+            elif getattr(self.pc, "prior_mode", "top") == "families" and any(c["kind"] == "press" for c in top):
+                delta_mu = float(np.arctan2(tip[1], tip[0])); elev_mu = 0.25      # mixed families: between a press (0.5) and a flat push (0)
             else:
                 delta_mu = 0.0; elev_mu = 0.0
             mu[0] = [float(arr[:, 0].mean()), float(arr[:, 1].mean()), delta_mu, 0.10, 0.0, elev_mu if self.n_faces >= 6 else 0.0]
