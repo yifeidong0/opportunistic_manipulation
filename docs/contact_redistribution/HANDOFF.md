@@ -2,12 +2,12 @@
 
 Read first: `docs/contact_redistribution/RESULTS_WVM.md` (chronological, every number), `RESULTS_ZH.md` §11, page https://claude.ai/artifact/9fa8YZJc8KcD8X68VL6i6e
 (v13; builder `scripts/contact_redistribution/build_wvm_page.py`, clips via `results/wvm/p4_video.json`).
-Main result (tumble, 5 seeds, 192 rollouts/arm, CPU): teacher W+V+M succeeds in 5/5 seeds (held-out 0.17), task W+V+M 2/5 (0.06), every other arm
-0/5 — Fisher p = 0.004 vs goal-only (H1), p = 0.08 vs task spec (H2, suggestive). Yaw 90°: goal-only best (0.53), V ≈ goal-only, M/W terms harmful.
+Main result (tumble, 10 seeds, 192 rollouts/arm, CPU): teacher W+V+M succeeds in 10/10 seeds (held-out 0.18), task W+V+M 7/10 (0.08), every other arm
+0/10 — Fisher p = 5e-6 vs goal-only (H1 holds), p = 0.11 vs task spec (consistent with H2, not significant; ~20 seeds needed). Yaw 90°: goal-only best (0.53), V ≈ goal-only, M/W terms harmful.
 180°: solved only by goal-only at K = 4, 64 × 12 (0.44). Cylinder (mesh atlas): pipeline runs, 0/3 seeds for all arms on both solvers.
 Fixes made today: LP target = τ_min; pad-drag term; teacher spec adapted to the student object; force stop → orientation goals only; yaw drift
 bound ≥ 6 cm; pool z-axis goal; demo multi-push end detection. Still running: GPU replicate `queue-p2c-yaw` (`_p2cg`, long). Next steps:
-(1) five more tumble seeds for H2 at p < 0.05; (2) M written per task class (allow contact breaks for yaw); (3) a wider pad or ledge for a
+(1) ten more tumble seeds for H2 at p < 0.05; (2) M written per task class (allow contact breaks for yaw); (3) a wider pad or ledge for a
 robust tumble press; (4) cylinder: candidates on the end faces, or roll-to-turn decomposition.
 
 # HANDOFF — 2026-10-25 16:10 CET (WVM stage in progress; this header supersedes the 10:45 version below)
