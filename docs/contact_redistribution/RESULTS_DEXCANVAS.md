@@ -156,7 +156,7 @@ opposite of the yaw task, where goal-only search needed no prior at all. Remaini
 | setting | wrench_informed (table / +ledge) | functional_wrench | functional, task-informed, goal-only, trajectory-only, direct |
 |---|---|---|---|
 | cube_dc1 ledge K=1 (04:28) | **0.44 / 0.47** (median err 43° / 15°) | 0.00 / 0.00 | all 0.00 |
-| cube_dc1 none K=1 | pending | | |
+| cube_dc1 none K=1 (04:48) | **0.38** (median err 49°) | 0.00 | all 0.00 |
 | bar_dc2 ledge K=1 | pending | | |
 | cube_dc1 ledge K=2 | pending | | |
 | cube_dc1 toward the robot K=1 | pending | | |
