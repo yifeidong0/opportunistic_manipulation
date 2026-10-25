@@ -21,7 +21,7 @@ def wilson(k, n, z=1.96):
 
 def main():
     runs = {}
-    for f in sorted(glob.glob(str(PL / "*_p2c*" / "plans.json")) + glob.glob(str(PL / "*_p2d*" / "plans.json"))):
+    for f in sorted(glob.glob(str(PL / "*_p2c*" / "plans.json")) + glob.glob(str(PL / "*_p2d*" / "plans.json")) + glob.glob(str(PL / "*_p2i*" / "plans.json"))):
         d = json.loads(Path(f).read_text()); task = Path(f).parent.name.replace("_p2d_", "_p2c_")      # P2d = extra seeds of the corrected P2c protocol
         for m, r in d["methods"].items():
             pf = Path(f).parent / f"{m}_{r['best_graph'].replace('+', '_')}.json"

@@ -361,3 +361,9 @@ goal-only lands a 0.69 plan on one seed and the mirrored teacher is no longer at
 the advantage of demonstration-derived constraints shrinks with it. So the cross-size result (8.7 cm, 0.30 kg: teacher > task, p = 0.01
 paired) is a case where the student's object makes the problem *harder* than the teacher's, and the constraints matter there; it is not an
 in-distribution advantage. Both tables go on the page.
+
+## Yaw 90° with wall, teacher arms re-derived from the table-top pivot-turn 9625 (P2i, CPU, 64 × 6; started 21:52)
+Seed 0 (22:01): teacher V **0.91**, teacher V+M 0.16, teacher **W+V+M 0.94** (median error 8°), mirrored 0.03 — against goal-only 0.91 and the
+airborne-synthetic-teacher arms 0.62 / 0 / 0 on the same seed. With a demonstration that actually pushes the object on the table, the
+teacher's M and drift bound no longer remove the working plans: the pivot-turn's contact schedule (index drives, thumb pivots, table supports)
+is compatible with a two-push turn. Four seeds to go before any claim.
