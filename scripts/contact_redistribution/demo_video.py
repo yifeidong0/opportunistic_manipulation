@@ -112,7 +112,7 @@ def teacher_frames(row, rec, phase, pre=0.7, post=0.35):
                 dr.line([a, b], fill=COL[f], width=6); dr.ellipse([b[0] - 7, b[1] - 7, b[0] + 7, b[1] + 7], fill=COL[f])
                 dr.text((a[0] + 10, a[1] - 26), "%s  %.1f N" % (f, np.linalg.norm(fw)), fill=COL[f], font=font(22, True))
         # pivot moment about the lowest edge (same definition as the extraction)
-        Rw = rot[t].as_matrix(); pw_ = pos[t]; e, _ = _box_bottom_edge_pivot(dims, Rw, pw_, tip)
+        Rw = rot[t].as_matrix(); pw_ = pos[t]; e = pw_ if abs(axis[2]) > 0.7 else _box_bottom_edge_pivot(dims, Rw, pw_, tip)[0]
         k = int(np.argmin(np.abs(rec_t - ts[t]))); tau = 0.0; n_act = 0
         for c in by_t.get(round(float(rec_t[k]), 4), []):
             pc = Rw @ np.asarray(c["p_obj"]) + pw_; fc = Rw @ np.asarray(c["f_obj"]); tau += float(np.cross(pc - e, fc) @ axis); n_act += 1
@@ -152,8 +152,9 @@ def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goa
     for t in range(d["budget"]["steps"]):
         obs, rew, term, trunc, info, a_ = runner.step()
         q = u.cube.pose.q[j].cpu().numpy(); p = u.cube.pose.p[j].cpu().numpy(); Rw = quat_to_R(q)
-        e, _ = _box_bottom_edge_pivot(dims, Rw, p, tip); cw = Rw @ np.asarray(c_obj.p_obj) + p
-        f = float(info["f_robot"][j]); lever = float(np.linalg.norm((cw - e)[:2])) if kind == "press" else float(cw[2] - e[2])
+        yaw_goal = abs(axis[2]) > 0.7; cw = Rw @ np.asarray(c_obj.p_obj) + p
+        e = p if yaw_goal else _box_bottom_edge_pivot(dims, Rw, p, tip)[0]
+        f = float(info["f_robot"][j]); lever = float(np.linalg.norm((cw - e)[:2])) if (kind == "press" or yaw_goal) else float(cw[2] - e[2])
         tag = int(runner.fol.current_tag()[j])
         if seg == "approach" and f >= 0.5:
             seg = "push"
@@ -230,7 +231,7 @@ def compose(left, lmeta, right, rmeta, info, out, fps=24):
         x = cw + 24; spark(dr, x, py + 48, 400, 130, tau_t, i, C_T); spark(dr, x + 420, py + 48, 180, 130, tau_s, i, C_S)
         dr.text((x, py + 186), "teacher: %.3f N m  (required onset %.3f N m)" % (lm["tau"], info["tau_req_t"]), fill=C_T, font=font(17))
         dr.text((x, py + 210), "student: %.3f N m estimate  (required onset %.3f N m)   band = W_required [1, %.1f] x onset" % (rm["tau"], info["tau_req_s"], info["ratio_s"]), fill=C_S, font=font(17))
-        dr.text((x, py + 234), "student moment = |contact force| x lever arm to the support edge (estimate)", fill=INK2, font=font(14))
+        dr.text((x, py + 234), "student moment = |contact force| x lever arm to the %s (estimate)" % ("centre" if info["yaw"] else "support edge"), fill=INK2, font=font(14))
         x = 2 * cw + 24; yy = py + 50
         dr.text((x, yy), "teacher: %d finger%s" % (len(lm["contacts"]), "" if len(lm["contacts"]) == 1 else "s"), fill=C_T, font=font(18, True)); yy += 28
         for f, mag in sorted(lm["contacts"], key=lambda z: -z[1])[:5]:
@@ -238,7 +239,7 @@ def compose(left, lmeta, right, rmeta, info, out, fps=24):
         yy = py + 50; xs = x + 270
         dr.text((xs, yy), "student: pad + passive sources", fill=C_S, font=font(18, True)); yy += 28
         dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=C_S); dr.text((xs + 22, yy), "pad (%s)  %5.1f N" % (rm["kind"], rm["f"]), fill=INK, font=font(17)); yy += 24
-        dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=(120, 120, 120)); dr.text((xs + 22, yy), "table edge: pivot (passive, sticks)", fill=INK, font=font(17)); yy += 24
+        dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=(120, 120, 120)); dr.text((xs + 22, yy), "table: support + friction (passive)" if info["yaw"] else "table edge: pivot (passive, sticks)", fill=INK, font=font(17)); yy += 24
         if rm["wall"]:
             dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=(120, 120, 120)); dr.text((xs + 22, yy), "wall (passive)", fill=INK, font=font(17)); yy += 24
         dr.text((xs, yy + 6), "same W / V / M, different contacts", fill=INK2, font=font(15))
@@ -274,7 +275,7 @@ def main():
     li, ri = warp(lsegs, a.n), warp(rsegs, a.n)
     dur = a.n / a.fps
     traj = next((w for w in rec.get("notes", "").split() if w.startswith("traj_")), rec.get("name", ""))
-    info = dict(traj=traj, method=a.method, task=a.task or (d.get("goal") or "yaw %d deg" % d.get("goal_yaw_deg", 90)),
+    info = dict(traj=traj, method=a.method, yaw=abs(float(phase["V"]["axis_world"][2])) > 0.7, task=a.task or (d.get("goal") or "yaw %d deg" % d.get("goal_yaw_deg", 90)),
                 goal_deg=abs(float(d["goal"].split(":")[-1])) if d.get("goal") else float(d.get("goal_yaw_deg", 90)), axis=str(np.round(phase["V"]["axis_world"], 1).tolist()),
                 obj_t="%.1f cm box, %.2f kg" % (100 * max(rec["object_dims"]), rec["mass"]), obj_s="%.1f cm box, %.2f kg" % (100 * max(dims_s), mass_s),
                 tau_req_t=max(phase["W_required"].get("tau_min", 0.0), 1e-3), tau_req_s=max(Ws.get("tau_min", 1e-3), 1e-3), ratio_s=Ws.get("tau_max", 3 * Ws.get("tau_min", 1)) / max(Ws.get("tau_min", 1e-3), 1e-3),
