@@ -227,3 +227,11 @@ The prior (where to push) is not the bottleneck on a yaw; the cost terms written
 either derive M from the task class (a yaw push may break contact between pushes) or drop M/W where the LP is permissive (224 / 270 feasible
 candidates was the P1 warning sign).
 180° seed 3 (18:08): all 0.00 (goal-only 43° short). Four seeds without a success; seed 4 and the K = 4, 64 × 12 attempt remain.
+
+## P3 — lying cylinder (cyl_dc1 7.15 × 15.1 cm, mesh atlas 24 patches, turn 90° about z, GPU batch, 32 × 6; 18:19)
+Pipeline runs end to end on a non-box object without cylinder-specific rules: the atlas gives 24 k-means patches (face ids 6–29), the LP keeps
+18 (near-zero force, like the box yaw), the planner addresses patches as faces and the executor pushes at patch centres along patch normals.
+Seed 0: goal_only 0.00 (median error 106°, the plan turns the wrong way), task W+V+M 0.00 (82°), teacher W+V+M (DexCanvas 82402 cylinder
+demo) 0.00 (84°): the constrained arms turn the cylinder ~8° in the right direction and no more. A lying cylinder rolls when pushed on its
+side, so the useful pushes are on the end faces (patches with normals along the axis) — the LP cannot rank them because the moment about z is
+free for every patch. Seeds 1, 2 on the GPU follow; a CPU-pool replicate is chained after P2d.

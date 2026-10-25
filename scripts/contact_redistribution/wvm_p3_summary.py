@@ -12,7 +12,7 @@ R = Path("results/wvm"); PL = Path("results/contact_redistribution/plans")
 
 def main():
     runs = {}
-    for f in sorted(glob.glob(str(PL / "*_p3_s*" / "plans.json"))):
+    for f in sorted(glob.glob(str(PL / "*_p3*_s*" / "plans.json"))):
         d = json.loads(Path(f).read_text()); task = Path(f).parent.name; base = task.rsplit("_s", 1)[0]
         cands = d.get("wvm_candidates") or {}
         for m, r in d["methods"].items():
