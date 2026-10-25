@@ -287,19 +287,26 @@ class CEMPlanner:
         face_p, mu, sd = self.init_distribution()
         best = None
         t0 = time.time()
-        S = max(1, int(self.pc.starts)); nu = max(1, self.n // S)
+        S = max(1, int(self.pc.starts))
         for it in range(self.pc.iters):
-            P_u = self.sample(face_p, mu, sd, nu)
+            P = self.sample(face_p, mu, sd, self.n)
             if best is not None:
-                P_u[0] = best["P"]                       # elitism: keep the incumbent in the population
-            # each unique plan is rolled out on S starts (seeds differ per repeat); the remaining envs replay the last plan
-            P = np.concatenate([np.repeat(P_u, S, 0), np.repeat(P_u[-1:], self.n - nu * S, 0)], 0)
-            seeds = [int(self.pc.seed * 1000 + (i % S) * 100 + i // S) for i in range(self.n)]
-            m_all, _ = self.rollout(P, seeds=seeds)
-            c_all = self.cost(m_all)
-            c = c_all[:nu * S].reshape(nu, S).mean(1)
-            m = {k: (v[:nu * S].reshape(nu, S, *v.shape[1:])[:, 0] if v.ndim > 1 else v[:nu * S].reshape(nu, S).mean(1)) for k, v in m_all.items()}
-            P = P_u
+                P[0] = best["P"]                         # elitism: keep the incumbent in the population
+            m, _ = self.rollout(P)
+            c = self.cost(m)
+            if S > 1:
+                # elite re-scoring: the best candidates of this iteration are rolled out again on S-1 further starts and ranked by the
+                # mean cost (breadth of the search is kept: every sample still costs one rollout; the re-scoring adds one batch per iteration)
+                ne = min(self.pc.elite * 2, self.n // max(1, S - 1))
+                cand = np.argsort(c)[:ne]
+                P_re = np.concatenate([np.repeat(P[cand], S - 1, 0), np.repeat(P[cand[:1]], self.n - ne * (S - 1), 0)], 0)
+                seeds = [int(self.pc.seed * 1000 + 100 * (1 + i % (S - 1)) + i // (S - 1)) for i in range(self.n)]
+                m_re, _ = self.rollout(P_re, seeds=seeds)
+                c_re = self.cost(m_re)[:ne * (S - 1)].reshape(ne, S - 1)
+                c[cand] = (c[cand] + c_re.sum(1)) / S
+                for key in ("success", "yaw_err_deg", "d_xy", "fail"):
+                    v = m_re[key][:ne * (S - 1)].reshape(ne, S - 1)
+                    m[key] = m[key].copy(); m[key][cand] = (m[key][cand] + v.sum(1)) / S
             order = np.argsort(c)
             el = order[:self.pc.elite]
             if best is None or c[order[0]] < best["cost"]:
@@ -313,7 +320,7 @@ class CEMPlanner:
                 mu[k] = 0.3 * mu[k] + 0.7 * P[el][:, k, cols].mean(0)
                 sd[k] = np.where(sd[k] > 0, np.maximum(0.3 * sd[k] + 0.7 * P[el][:, k, cols].std(0), SD_MIN), 0.0)
             self.log.append(dict(iter=it, best_cost=float(c[order[0]]), mean_cost=float(c.mean()), success_rate=float(m["success"].mean()), starts=S,
-                                 yaw_err_best=float(m["yaw_err_deg"][order[0]]), elite_faces=P[el, :, 0].astype(int).tolist(), t=time.time() - t0))
+                                 yaw_err_best=float(m["yaw_err_deg"][order[0]]), elite_faces=P[el, :, 0].astype(int).tolist(), t=time.time() - t0, starts_mode="elite_rescoring"))
             print(f"[{self.pc.method}/{self.graph.graph_id}] it {it} best {c[order[0]]:.3f} mean {c.mean():.3f} succ {m['success'].mean():.2f} yaw_best {m['yaw_err_deg'][order[0]]:.1f}", flush=True)
         best["time_s"] = time.time() - t0
         best["log"] = self.log
