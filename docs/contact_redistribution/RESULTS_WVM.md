@@ -323,3 +323,6 @@ table — all three are cube2 demonstrations from shard 75**: 9611 (the flick tu
 "Parallel-Extension", i.e. a push). There is no table-top 90° turning demonstration of a box in the dataset's cube shards, so the yaw
 task's teacher becomes 9625 (the closest non-prehensile demonstration), with the limitation stated; the in-hand turn 9596 is removed from
 the page.
+Turn clips re-rendered (21:25) with DexCanvas 9625, phase 4 of the general segmentation (the index–thumb pivot-turn, 23° about z, cube on the
+table, 0.5 s before and 0.4 s after shown; 32° of turn in the window). The in-hand turn 9596 is gone from the page. `demo_video.py --phase`
+selects the teacher phase; the yaw-segmentation phase of 9625 (0–2 s, Euler yaw accumulated across a tilt) was not a turn and is not used.
