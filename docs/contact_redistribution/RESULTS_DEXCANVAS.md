@@ -174,7 +174,8 @@ the mean. Results: cuboid_01 goal-only 12 iterations, split variant: 0.00. cuboi
 goal-only **0.00** (single-start run: 0.06), functional 0.00 / **0.31** with the wall graph (single-start: 0.31). Re-scoring does not rescue the
 90° task at this budget: the plans that survive 4 starts in planning still fail most of the 32 held-out starts. The 0.88 → 0.16 drop seen
 yesterday (6 vs 12 iterations) is therefore better explained by plain search variance between runs than by single-start overfitting alone;
-the fair fix is more rollouts per decision, not a different estimator. `cem_log.starts_mode` records which variant a run used.
+the fair fix is more rollouts per decision, not a different estimator. cuboid_02 goal-only, 12 iterations with elite re-scoring: 0.22 (planning
+success 0.75 on its four starts; single-start 12 iterations yesterday: 0.41). `cem_log.starts_mode` records which variant a run used.
 
 ## 5. Planning notes (not implemented; requested as thinking only)
 - **Planner as privileged data generator → distillation.** The CEM plans are open-loop in parameters but closed-loop at phase boundaries from the measured
