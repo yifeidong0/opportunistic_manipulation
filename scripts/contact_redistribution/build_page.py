@@ -301,7 +301,7 @@ def sec_dexcanvas():
         rows.append(f'<tr><td>{esc(s["trajectory_id"])}</td><td>{esc(s["category"])}</td><td>{esc(str(s["label"]))}</td><td>{s["frames"]} / {s["duration_s"]:.1f} s</td>'
                     f'<td>{" × ".join(f"{x*100:.1f}" for x in s["dims_m"])} cm</td><td>{s["n_phases"]} / {s["n_rotation_phases"]}</td><td>{s["total_rot_deg"]:.0f}°</td>'
                     f'<td>{sum(1 for e in ev if e["event"] == "contact")} / {sum(1 for e in ev if e["event"] == "release")}</td><td>{esc(", ".join(c for c in s["contacts"] if c != "table"))}</td></tr>')
-        if s["trajectory_id"] in ("traj_00009611", "traj_00009610", "traj_00009629", "traj_00015998"):
+        if True:
             clips.append(video(d / "overlay.mp4", f"dc_{s['trajectory_id']}.mp4", f"{s['trajectory_id']} · {s['category']}: hand skeleton, contact points and force arrows (4 mm/N), top and side view"))
             tls.append(img(d / "timeline.png", f"dc_{s['trajectory_id']}_timeline.png", f"{s['trajectory_id']}: contact lanes (light = sliding), |force| per finger, rotation and height"))
     tbl = ('<div class="tbl"><table><thead><tr><th>trajectory</th><th>object</th><th>label</th><th>frames / duration</th><th>extents</th><th>phases / rotating</th>'

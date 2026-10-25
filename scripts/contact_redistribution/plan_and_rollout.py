@@ -54,9 +54,10 @@ def heldout_verify(planner: PL.CEMPlanner, P, seeds):
     return summ, out
 
 
-def record_video(cfg_kw, P, seed, path, title, steps=200):
-    """Replay a plan on a 1-env CPU render environment (its own outcome is shown in the label)."""
-    env = make_env(1, "physx_cpu", render=True, **cfg_kw)
+def record_video(cfg_kw, P, seed, path, title, steps=200, backend="physx_cpu"):
+    """Replay a plan on a 1-env render environment (its own outcome is shown in the label). Orientation goals are replayed on the GPU
+    backend they were planned on (CPU PhysX resolves the edge press differently)."""
+    env = make_env(1, backend, render=True, **cfg_kw)
     u = env.unwrapped
     fg = json.loads((CFG_DIR / "finger_geometry.json").read_text())
     runner = PlanRunner(env, u.dims, fg)
@@ -68,7 +69,7 @@ def record_video(cfg_kw, P, seed, path, title, steps=200):
         obs, r, term, trunc, info, a = runner.step()
         if t % 2 == 0:
             frames.append(label(frame(env), [title, f"t={t/20:.1f}s phase={int(runner.phase[0])} yaw_err={float(info['yaw_err_deg'][0]):.1f} deg f_robot={float(info['f_robot'][0]):.1f}N f_wall={float(info['f_wall'][0]):.1f}N",
-                                             f"success={bool(info['success'][0])} fail={bool(info['fail'][0])} (CPU replay)"]))
+                                             f"success={bool(info['success'][0])} fail={bool(info['fail'][0])} ({'GPU' if backend == 'physx_cuda' else 'CPU'} replay, seed {seed})"]))
     write_mp4(path, frames, fps=10)
     env.close()
     return dict(success=bool(info["success"][0]), yaw_err_deg=float(info["yaw_err_deg"][0]), fail=bool(info["fail"][0]))
@@ -176,7 +177,18 @@ def main():
     if not a.no_video:
         vd = out / "videos"; vd.mkdir(exist_ok=True)
         for method, r in results["methods"].items():
-            v = record_video(cfg_kw, np.array(r["P"], np.float32), seeds_h[0], vd / f"{method}.mp4", f"{method} / {r['best_graph']} / {a.cuboid} {a.effector} {a.wall}", steps=a.steps)
+            # replay the first held-out start the plan succeeded on (so a success is shown when there is one), else the first start
+            succ = r["heldout"].get("per_env", {}).get("success") if isinstance(r["heldout"].get("per_env"), dict) else None
+            vseed = seeds_h[0]
+            try:
+                pf = out / f"{method}_{r['best_graph'].replace('+', '_')}.json"
+                pe = json.loads(pf.read_text())["measured"]["per_env"].get("success", [])
+                ok_idx = [i for i, s_ in enumerate(pe) if s_]
+                vseed = seeds_h[ok_idx[0]] if ok_idx else seeds_h[0]
+            except Exception:
+                pass
+            vbackend = "physx_cuda" if (a.goal and a.backend == "cuda") else "physx_cpu"
+            v = record_video(cfg_kw, np.array(r["P"], np.float32), vseed, vd / f"{method}.mp4", f"{method} / {r['best_graph']} / {a.cuboid} {a.effector} {a.wall}", steps=a.steps, backend=vbackend)
             r["video"] = dict(path=str(vd / f"{method}.mp4"), **v)
         (out / "plans.json").write_text(json.dumps(results, indent=1))
     print(json.dumps({m: dict(best_graph=r["best_graph"], heldout_success=r["heldout"]["success_rate"], yaw=r["heldout"]["yaw_err_deg_mean"]) for m, r in results["methods"].items()}, indent=1))
