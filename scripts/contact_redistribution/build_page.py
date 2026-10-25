@@ -631,7 +631,7 @@ def sec_results_v2():
                     r = d["methods"][m]
                     tlabel = tlabel_of(d)
                     rows.append(f'<tr><td>{esc(d["cuboid"])}</td><td>{esc(d["effector"])}</td><td>{esc(d["wall"])}</td><td>{esc(goal_label(d))}</td><td>{esc(tlab or "—")}</td><td>{esc(tlabel)}</td><td>{MLABEL[m]}</td><td>{esc(r["best_graph"])}</td>'
-                                f'<td><b>{r["heldout_success"]:.2f}</b> [{r["heldout_ci"][0]:.2f}, {r["heldout_ci"][1]:.2f}]</td><td>{r["strict"]:.2f}</td><td>{r["yaw_err_median"]:.1f}</td><td>{r["d_xy"]*100:.1f}</td>'
+                                f'<td><b>{r["heldout_success"]:.2f}</b> [{r["heldout_ci"][0]:.2f}, {r["heldout_ci"][1]:.2f}]' + (f' · CPU {r["cpu_heldout"]["success_rate"]:.2f}' if r.get("cpu_heldout") else "") + f'</td><td>{r["strict"]:.2f}</td><td>{r["yaw_err_median"]:.1f}</td><td>{r["d_xy"]*100:.1f}</td>'
                                 f'<td>{r["wall_used"]:.2f}</td><td>{r["max_f_robot"]:.0f}</td><td>{r["fail"]:.2f}</td><td>{d["budget"]["pop"]}×{d["budget"]["iters"]}×{len(r["per_graph"])}</td></tr>')
         parts.append('<div class="tbl"><table><thead><tr><th>cuboid</th><th>effector</th><th>wall</th><th>goal</th><th>variant</th><th>teacher</th><th>method</th><th>graph selected by physics</th>'
                      '<th>held-out success (32 starts, Wilson 95%)</th><th>≤5°</th><th>median yaw err (°)</th><th>xy drift (cm)</th><th>wall used</th><th>max robot force (N)</th><th>fail</th><th>rollouts (pop×iters×graphs)</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
@@ -827,9 +827,11 @@ cube on the plain table 0.38, bar on its side 0.16 / 0.72, cube K=2 0.16 / 0.59,
 methods, goal-only, trajectory-only and direct contact score 0.00 in every setting. The successful plans never touch the ledge. What the demonstration contributed
 is the contact family (press the far top edge); the screen recovers that family and the correct direction without a demonstration, and the human's measured
 force direction (toward the centre, nearly vertical, a 0.3 s flick) is wrong for a rigid pad.</p>
-<p class="note"><b>Sim-to-sim caveat.</b> The successful presses were planned and verified on GPU PhysX (32 held-out starts). The same plain-table plan re-verified on
-32 CPU PhysX starts succeeds on 0.25 of them (GPU: 0.53; one CPU start reached 82 N): the press relies on the pad corner catching the cube's top edge, which the two
-PhysX back-ends resolve differently. Orientation results are reported as GPU-verified; the single-start CPU replays in the clips fail where they fail.</p>
+<p class="note"><b>Evaluation caveat (important).</b> The tumble numbers above are from the 32-env GPU PhysX batch the planner optimised in. The same plans replayed with
+one GPU env, or re-verified on 32 CPU PhysX starts, mostly fail: GPU batch 32 → 8 → 1 env gives 0.72 → 0.63 → 0.25 for the bar plan, and the CPU re-check gives
+cube+ledge 0.00, cube plain 0.06, bar 0.00, cube K=2 0.00, and only the toward-the-robot press 0.75 (GPU 0.25). The edge press is marginal and its outcome depends on
+the contact solver configuration. The table in section 4 shows the CPU re-check next to the GPU number where it exists; the replay clips are recorded inside the
+32-env batch. Until a plan passes both back-ends, the tumble is "found by the physics prior in the planning simulator", not "solved".</p>
 {img(Path("results/dexcanvas/wrench_screen.png"), "wrench_screen.png", "Wrench screen: smallest push force that starts the tip about the far bottom edge, per contact family and position, with and without the ledge; the pivot reaction must stay inside its friction cone. On a plain table only a press at the far top edge is feasible (5 N; the DexCanvas fingers used 3–5.5 N); the ledge makes a lifted side push feasible at 1.5 N.")}
 
 <p class="note"><b>Beyond boxes.</b> The categorical "face" of a push generalises to a categorical over surface <b>patches</b>: sample the mesh, cluster points with their normals,

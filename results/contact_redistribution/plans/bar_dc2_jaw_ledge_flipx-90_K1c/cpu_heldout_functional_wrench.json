@@ -1,0 +1,11 @@
+{
+ "run": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c",
+ "method": "functional_wrench",
+ "backend": "physx_cpu",
+ "n": 32,
+ "success_rate": 0.0,
+ "yaw_err_median": 90.0223388671875,
+ "fail_rate": 0.34375,
+ "max_f_robot": 93.9281005859375,
+ "gpu_success": 0.03125
+}

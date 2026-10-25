@@ -55,6 +55,8 @@ def planning_runs():
                 methods[m]["per_env_success"] = sp["measured"]["per_env"].get("success")
                 methods[m]["cem_log"] = sp["predicted"]["cem_log"]
         for m in methods:
+            cf = Path(f).parent / f"cpu_heldout_{m}.json"
+            methods[m]["cpu_heldout"] = json.loads(cf.read_text()) if cf.exists() else None
             tf = Path(f).parent / "traces" / f"{m}_trace.json"
             methods[m]["trace"] = str(tf) if tf.exists() else None
             v = methods[m].get("video")

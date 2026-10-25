@@ -169,6 +169,20 @@ of scenes in the GPU batch. Protocol from here: planning and held-out numbers ar
 in), every plan is re-verified on 32 CPU PhysX starts (independent, deterministic solver) and both numbers are reported; replay clips are
 recorded inside a 32-env batch, not in a single-env scene.
 
+### 4.2d CPU PhysX re-verification of the clean plans (32 held-out starts, 8 workers)
+| plan | GPU batch (32 envs) | CPU PhysX | CPU median error |
+|---|---|---|---|
+| cube + ledge K=1, wrench_informed | 0.47 | **0.00** | 90° |
+| cube plain K=1, wrench_informed | 0.38 | **0.06** | 90° |
+| bar + ledge K=1, wrench_informed | 0.72 | **0.00** | 90° |
+| bar + ledge K=1, functional_wrench | 0.03 | 0.00 | 90° |
+| cube + ledge K=2, wrench_informed | 0.59 | **0.00** | 99° |
+| cube toward the robot K=1, wrench_informed | 0.25 | **0.75** | 6.4° |
+
+Only the toward-the-robot press survives the solver change (and does better there). The rest are artefacts of the batched GPU contact
+resolution for a marginal edge press. Reported on the page next to the GPU numbers; the honest status of the tumble is "the physics prior
+finds the right contact family and tips the object in the planning simulator; robustness across solvers is not there yet".
+
 ### 4.3 Dataset-level phase statistics (`scripts/dexcanvas/batch_phases.py`, 698 rotating phases, 175 trajectories)
 | class | trajs | phases | median angle | airborne | fingers in contact | driving fingers | make/break events | sliding fraction | median peak force (N) | phases about the vertical |
 |---|---|---|---|---|---|---|---|---|---|---|

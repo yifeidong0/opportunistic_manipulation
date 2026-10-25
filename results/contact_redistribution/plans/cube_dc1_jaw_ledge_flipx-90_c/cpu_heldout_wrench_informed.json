@@ -1,0 +1,11 @@
+{
+ "run": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c",
+ "method": "wrench_informed",
+ "backend": "physx_cpu",
+ "n": 32,
+ "success_rate": 0.0,
+ "yaw_err_median": 98.52938842773438,
+ "fail_rate": 0.15625,
+ "max_f_robot": 106.4271011352539,
+ "gpu_success": 0.15625
+}

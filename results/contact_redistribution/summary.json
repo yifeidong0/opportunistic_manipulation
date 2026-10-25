@@ -1623,6 +1623,7 @@
        "t": 166.07462978363037
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90/traces/functional_trace.json"
     },
     "functional_wrench": {
@@ -2022,6 +2023,7 @@
        "t": 158.27035450935364
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90/traces/functional_wrench_trace.json"
     },
     "task_informed": {
@@ -2421,6 +2423,7 @@
        "t": 166.8881275653839
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90/traces/task_informed_trace.json"
     },
     "wrench_informed": {
@@ -2820,6 +2823,7 @@
        "t": 166.8464024066925
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90/traces/wrench_informed_trace.json"
     },
     "goal_only": {
@@ -3211,6 +3215,7 @@
        "t": 161.58943939208984
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90/traces/goal_only_trace.json"
     },
     "trajectory_only": {
@@ -3602,6 +3607,7 @@
        "t": 161.07214832305908
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90/traces/trajectory_only_trace.json"
     },
     "direct_contact": {
@@ -3993,6 +3999,7 @@
        "t": 147.3004446029663
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90/traces/direct_contact_trace.json"
     }
    }
@@ -4379,6 +4386,7 @@
        "t": 142.38461470603943
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1/traces/functional_trace.json"
     },
     "functional_wrench": {
@@ -4720,6 +4728,7 @@
        "t": 135.39716148376465
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1/traces/functional_wrench_trace.json"
     },
     "task_informed": {
@@ -5061,6 +5070,7 @@
        "t": 140.99610900878906
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1/traces/task_informed_trace.json"
     },
     "wrench_informed": {
@@ -5402,6 +5412,7 @@
        "t": 140.88843965530396
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1/traces/wrench_informed_trace.json"
     },
     "goal_only": {
@@ -5735,6 +5746,7 @@
        "t": 139.43384337425232
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1/traces/goal_only_trace.json"
     },
     "trajectory_only": {
@@ -6068,6 +6080,7 @@
        "t": 138.56335043907166
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1/traces/trajectory_only_trace.json"
     },
     "direct_contact": {
@@ -6401,6 +6414,7 @@
        "t": 126.06039381027222
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1/traces/direct_contact_trace.json"
     }
    }
@@ -6502,9 +6516,11 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/videos/functional.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.0001449584961,
-      "fail": true
+      "yaw_err_deg": 90.00347900390625,
+      "fail": false
      },
      "time_s": 279.6073098182678,
      "per_env_yaw": [
@@ -6793,6 +6809,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/traces/functional_trace.json"
     },
     "functional_wrench": {
@@ -6849,8 +6866,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/videos/functional_wrench.mp4",
-      "success": false,
-      "yaw_err_deg": 90.01359558105469,
+      "seed": 100011,
+      "backend": "physx_cuda",
+      "success": true,
+      "yaw_err_deg": 5.818248271942139,
       "fail": false
      },
      "time_s": 265.7702302932739,
@@ -7140,6 +7159,17 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": {
+      "run": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c",
+      "method": "functional_wrench",
+      "backend": "physx_cpu",
+      "n": 32,
+      "success_rate": 0.0,
+      "yaw_err_median": 90.0223388671875,
+      "fail_rate": 0.34375,
+      "max_f_robot": 93.9281005859375,
+      "gpu_success": 0.03125
+     },
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/traces/functional_wrench_trace.json"
     },
     "task_informed": {
@@ -7196,8 +7226,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/videos/task_informed.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.00003051757812,
+      "yaw_err_deg": 90.00025177001953,
       "fail": false
      },
      "time_s": 280.018057346344,
@@ -7487,6 +7519,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/traces/task_informed_trace.json"
     },
     "wrench_informed": {
@@ -7543,8 +7576,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/videos/wrench_informed.mp4",
+      "seed": 100001,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.00007629394531,
+      "yaw_err_deg": 91.87377166748047,
       "fail": false
      },
      "time_s": 282.18951964378357,
@@ -7834,6 +7869,17 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": {
+      "run": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c",
+      "method": "wrench_informed",
+      "backend": "physx_cpu",
+      "n": 32,
+      "success_rate": 0.0,
+      "yaw_err_median": 90.00059509277344,
+      "fail_rate": 0.28125,
+      "max_f_robot": 105.102783203125,
+      "gpu_success": 0.71875
+     },
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/traces/wrench_informed_trace.json"
     },
     "goal_only": {
@@ -7882,8 +7928,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/videos/goal_only.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.0,
+      "yaw_err_deg": 90.00006866455078,
       "fail": false
      },
      "time_s": 141.67554473876953,
@@ -8173,6 +8221,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/traces/goal_only_trace.json"
     },
     "trajectory_only": {
@@ -8221,8 +8270,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/videos/trajectory_only.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.00000762939453,
+      "yaw_err_deg": 90.00006866455078,
       "fail": false
      },
      "time_s": 141.54270362854004,
@@ -8512,6 +8563,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/traces/trajectory_only_trace.json"
     },
     "direct_contact": {
@@ -8560,8 +8612,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/videos/direct_contact.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.00000762939453,
+      "yaw_err_deg": 90.00006866455078,
       "fail": false
      },
      "time_s": 129.27058815956116,
@@ -8851,6 +8905,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/bar_dc2_jaw_ledge_flipx-90_K1c/traces/direct_contact_trace.json"
     }
    }
@@ -9289,6 +9344,7 @@
        "t": 179.33139753341675
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90/traces/functional_trace.json"
     },
     "functional_wrench": {
@@ -9688,6 +9744,7 @@
        "t": 169.39188146591187
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90/traces/functional_wrench_trace.json"
     },
     "task_informed": {
@@ -10081,6 +10138,7 @@
        "t": 178.42308712005615
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90/traces/task_informed_trace.json"
     },
     "wrench_informed": {
@@ -10480,6 +10538,7 @@
        "t": 174.79403233528137
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90/traces/wrench_informed_trace.json"
     },
     "goal_only": {
@@ -10871,6 +10930,7 @@
        "t": 175.23448586463928
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90/traces/goal_only_trace.json"
     },
     "trajectory_only": {
@@ -11262,6 +11322,7 @@
        "t": 179.66860103607178
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90/traces/trajectory_only_trace.json"
     },
     "direct_contact": {
@@ -11653,6 +11714,7 @@
        "t": 178.66475009918213
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90/traces/direct_contact_trace.json"
     }
    }
@@ -12032,6 +12094,7 @@
        "t": 149.47768783569336
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1/traces/functional_trace.json"
     },
     "functional_wrench": {
@@ -12373,6 +12436,7 @@
        "t": 133.87922167778015
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1/traces/functional_wrench_trace.json"
     },
     "task_informed": {
@@ -12708,6 +12772,7 @@
        "t": 148.9986801147461
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1/traces/task_informed_trace.json"
     },
     "wrench_informed": {
@@ -13049,6 +13114,7 @@
        "t": 139.20835208892822
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1/traces/wrench_informed_trace.json"
     },
     "goal_only": {
@@ -13382,6 +13448,7 @@
        "t": 144.63090896606445
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1/traces/goal_only_trace.json"
     },
     "trajectory_only": {
@@ -13715,6 +13782,7 @@
        "t": 144.64935851097107
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1/traces/trajectory_only_trace.json"
     },
     "direct_contact": {
@@ -14048,6 +14116,7 @@
        "t": 143.9521610736847
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1/traces/direct_contact_trace.json"
     }
    }
@@ -14149,8 +14218,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/functional.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.0000228881836,
+      "yaw_err_deg": 90.00007629394531,
       "fail": false
      },
      "time_s": 289.33315420150757,
@@ -14440,6 +14511,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/traces/functional_trace.json"
     },
     "functional_wrench": {
@@ -14496,8 +14568,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/functional_wrench.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.00000762939453,
+      "yaw_err_deg": 90.00018310546875,
       "fail": false
      },
      "time_s": 261.4478132724762,
@@ -14787,6 +14861,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/traces/functional_wrench_trace.json"
     },
     "task_informed": {
@@ -14843,8 +14918,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/task_informed.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 93.82176208496094,
+      "yaw_err_deg": 110.30477905273438,
       "fail": false
      },
      "time_s": 295.5544571876526,
@@ -15134,6 +15211,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/traces/task_informed_trace.json"
     },
     "wrench_informed": {
@@ -15190,8 +15268,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/wrench_informed.mp4",
+      "seed": 100003,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.00057220458984,
+      "yaw_err_deg": 90.01070404052734,
       "fail": false
      },
      "time_s": 282.2418751716614,
@@ -15481,6 +15561,17 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": {
+      "run": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c",
+      "method": "wrench_informed",
+      "backend": "physx_cpu",
+      "n": 32,
+      "success_rate": 0.0,
+      "yaw_err_median": 90.0015640258789,
+      "fail_rate": 0.0625,
+      "max_f_robot": 89.89157104492188,
+      "gpu_success": 0.4375
+     },
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/traces/wrench_informed_trace.json"
     },
     "goal_only": {
@@ -15529,8 +15620,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/goal_only.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.00000762939453,
+      "yaw_err_deg": 90.00006866455078,
       "fail": false
      },
      "time_s": 141.010666847229,
@@ -15820,6 +15913,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/traces/goal_only_trace.json"
     },
     "trajectory_only": {
@@ -15868,8 +15962,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/trajectory_only.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 93.82176208496094,
+      "yaw_err_deg": 110.30477905273438,
       "fail": false
      },
      "time_s": 149.73637437820435,
@@ -16159,6 +16255,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/traces/trajectory_only_trace.json"
     },
     "direct_contact": {
@@ -16207,8 +16304,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/direct_contact.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.0000228881836,
+      "yaw_err_deg": 90.00006866455078,
       "fail": false
      },
      "time_s": 143.32818579673767,
@@ -16498,6 +16597,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/traces/direct_contact_trace.json"
     }
    }
@@ -16609,8 +16709,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/functional.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 23.283939361572266,
+      "yaw_err_deg": 32.66837692260742,
       "fail": false
      },
      "time_s": 351.39631366729736,
@@ -16948,6 +17050,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/traces/functional_trace.json"
     },
     "functional_wrench": {
@@ -17014,8 +17117,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/functional_wrench.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.00000762939453,
+      "yaw_err_deg": 90.00006866455078,
       "fail": false
      },
      "time_s": 328.8812925815582,
@@ -17353,6 +17458,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/traces/functional_wrench_trace.json"
     },
     "task_informed": {
@@ -17419,8 +17525,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/task_informed.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.21295166015625,
+      "yaw_err_deg": 90.68291473388672,
       "fail": false
      },
      "time_s": 349.8949520587921,
@@ -17758,6 +17866,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/traces/task_informed_trace.json"
     },
     "wrench_informed": {
@@ -17824,8 +17933,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/wrench_informed.mp4",
+      "seed": 100001,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 93.4776382446289,
+      "yaw_err_deg": 15.347311973571777,
       "fail": false
      },
      "time_s": 344.88060092926025,
@@ -18163,6 +18274,17 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": {
+      "run": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c",
+      "method": "wrench_informed",
+      "backend": "physx_cpu",
+      "n": 32,
+      "success_rate": 0.0,
+      "yaw_err_median": 98.52938842773438,
+      "fail_rate": 0.15625,
+      "max_f_robot": 106.4271011352539,
+      "gpu_success": 0.15625
+     },
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/traces/wrench_informed_trace.json"
     },
     "goal_only": {
@@ -18221,8 +18343,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/goal_only.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 23.283939361572266,
+      "yaw_err_deg": 32.66837692260742,
       "fail": false
      },
      "time_s": 176.89231491088867,
@@ -18560,6 +18684,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/traces/goal_only_trace.json"
     },
     "trajectory_only": {
@@ -18618,9 +18743,11 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/trajectory_only.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 26.31733512878418,
-      "fail": true
+      "yaw_err_deg": 56.54926300048828,
+      "fail": false
      },
      "time_s": 173.76444458961487,
      "per_env_yaw": [
@@ -18957,6 +19084,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/traces/trajectory_only_trace.json"
     },
     "direct_contact": {
@@ -19015,8 +19143,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/direct_contact.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 23.21994972229004,
+      "yaw_err_deg": 22.488706588745117,
       "fail": false
      },
      "time_s": 178.39856934547424,
@@ -19354,6 +19484,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/traces/direct_contact_trace.json"
     }
    }
@@ -19740,6 +19871,7 @@
        "t": 152.59490966796875
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1/traces/functional_trace.json"
     },
     "functional_wrench": {
@@ -20081,6 +20213,7 @@
        "t": 153.594096660614
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1/traces/functional_wrench_trace.json"
     },
     "task_informed": {
@@ -20422,6 +20555,7 @@
        "t": 148.63906168937683
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1/traces/task_informed_trace.json"
     },
     "wrench_informed": {
@@ -20763,6 +20897,7 @@
        "t": 138.42324018478394
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1/traces/wrench_informed_trace.json"
     },
     "goal_only": {
@@ -21096,6 +21231,7 @@
        "t": 152.3934383392334
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1/traces/goal_only_trace.json"
     },
     "trajectory_only": {
@@ -21429,6 +21565,7 @@
        "t": 144.90024971961975
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1/traces/trajectory_only_trace.json"
     },
     "direct_contact": {
@@ -21762,6 +21899,7 @@
        "t": 128.54404473304749
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1/traces/direct_contact_trace.json"
     }
    }
@@ -21863,8 +22001,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/functional.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 89.99998474121094,
+      "yaw_err_deg": 89.99994659423828,
       "fail": false
      },
      "time_s": 290.4837713241577,
@@ -22154,6 +22294,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/traces/functional_trace.json"
     },
     "functional_wrench": {
@@ -22210,8 +22351,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/functional_wrench.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.0,
+      "yaw_err_deg": 89.99996185302734,
       "fail": false
      },
      "time_s": 313.64408111572266,
@@ -22501,6 +22644,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/traces/functional_wrench_trace.json"
     },
     "task_informed": {
@@ -22557,8 +22701,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/task_informed.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 89.99998474121094,
+      "yaw_err_deg": 89.99994659423828,
       "fail": false
      },
      "time_s": 288.9827048778534,
@@ -22848,6 +22994,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/traces/task_informed_trace.json"
     },
     "wrench_informed": {
@@ -22904,8 +23051,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/wrench_informed.mp4",
+      "seed": 100005,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 11.740047454833984,
+      "yaw_err_deg": 90.01089477539062,
       "fail": false
      },
      "time_s": 287.47862482070923,
@@ -23195,6 +23344,17 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": {
+      "run": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c",
+      "method": "wrench_informed",
+      "backend": "physx_cpu",
+      "n": 32,
+      "success_rate": 0.75,
+      "yaw_err_median": 6.444860935211182,
+      "fail_rate": 0.0625,
+      "max_f_robot": 92.54701232910156,
+      "gpu_success": 0.25
+     },
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/traces/wrench_informed_trace.json"
     },
     "goal_only": {
@@ -23243,8 +23403,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/goal_only.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.0,
+      "yaw_err_deg": 89.99995422363281,
       "fail": false
      },
      "time_s": 141.55721068382263,
@@ -23534,6 +23696,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/traces/goal_only_trace.json"
     },
     "trajectory_only": {
@@ -23582,8 +23745,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/trajectory_only.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.52774047851562,
+      "yaw_err_deg": 91.47822570800781,
       "fail": false
      },
      "time_s": 144.1649100780487,
@@ -23873,6 +24038,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/traces/trajectory_only_trace.json"
     },
     "direct_contact": {
@@ -23921,8 +24087,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/direct_contact.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.0,
+      "yaw_err_deg": 90.00032043457031,
       "fail": false
      },
      "time_s": 144.1194121837616,
@@ -24212,6 +24380,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/traces/direct_contact_trace.json"
     }
    }
@@ -24588,6 +24757,7 @@
        "t": 147.16502165794373
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1/traces/functional_trace.json"
     },
     "functional_wrench": {
@@ -24921,6 +25091,7 @@
        "t": 136.85691380500793
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1/traces/functional_wrench_trace.json"
     },
     "task_informed": {
@@ -25254,6 +25425,7 @@
        "t": 146.5288679599762
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1/traces/task_informed_trace.json"
     },
     "wrench_informed": {
@@ -25587,6 +25759,17 @@
        "t": 136.02297282218933
       }
      ],
+     "cpu_heldout": {
+      "run": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1",
+      "method": "wrench_informed",
+      "backend": "physx_cpu",
+      "n": 32,
+      "success_rate": 0.25,
+      "yaw_err_median": 90.00094604492188,
+      "fail_rate": 0.03125,
+      "max_f_robot": 81.73747253417969,
+      "gpu_success": 0.53125
+     },
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1/traces/wrench_informed_trace.json"
     },
     "goal_only": {
@@ -25920,6 +26103,7 @@
        "t": 143.5623619556427
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1/traces/goal_only_trace.json"
     },
     "trajectory_only": {
@@ -26253,6 +26437,7 @@
        "t": 143.59658098220825
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1/traces/trajectory_only_trace.json"
     },
     "direct_contact": {
@@ -26586,6 +26771,7 @@
        "t": 143.2799208164215
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1/traces/direct_contact_trace.json"
     }
    }
@@ -26677,8 +26863,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/videos/functional.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.00000762939453,
+      "yaw_err_deg": 90.00006866455078,
       "fail": false
      },
      "time_s": 144.2088623046875,
@@ -26968,6 +27156,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/traces/functional_trace.json"
     },
     "functional_wrench": {
@@ -27016,8 +27205,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/videos/functional_wrench.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.00000762939453,
+      "yaw_err_deg": 90.00006866455078,
       "fail": false
      },
      "time_s": 130.63481855392456,
@@ -27307,6 +27498,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/traces/functional_wrench_trace.json"
     },
     "task_informed": {
@@ -27355,8 +27547,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/videos/task_informed.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.00000762939453,
+      "yaw_err_deg": 90.00006866455078,
       "fail": false
      },
      "time_s": 140.67448019981384,
@@ -27646,6 +27840,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/traces/task_informed_trace.json"
     },
     "wrench_informed": {
@@ -27694,8 +27889,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/videos/wrench_informed.mp4",
+      "seed": 100006,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.00959014892578,
+      "yaw_err_deg": 90.17047119140625,
       "fail": false
      },
      "time_s": 139.57367181777954,
@@ -27985,6 +28182,17 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": {
+      "run": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c",
+      "method": "wrench_informed",
+      "backend": "physx_cpu",
+      "n": 32,
+      "success_rate": 0.0625,
+      "yaw_err_median": 90.03961944580078,
+      "fail_rate": 0.03125,
+      "max_f_robot": 94.70732879638672,
+      "gpu_success": 0.375
+     },
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/traces/wrench_informed_trace.json"
     },
     "goal_only": {
@@ -28033,8 +28241,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/videos/goal_only.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.00000762939453,
+      "yaw_err_deg": 90.00006866455078,
       "fail": false
      },
      "time_s": 140.04612708091736,
@@ -28324,6 +28534,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/traces/goal_only_trace.json"
     },
     "trajectory_only": {
@@ -28372,8 +28583,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/videos/trajectory_only.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.00000762939453,
+      "yaw_err_deg": 90.00006866455078,
       "fail": false
      },
      "time_s": 139.8454122543335,
@@ -28663,6 +28876,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/traces/trajectory_only_trace.json"
     },
     "direct_contact": {
@@ -28711,8 +28925,10 @@
      ],
      "video": {
       "path": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/videos/direct_contact.mp4",
+      "seed": 100000,
+      "backend": "physx_cuda",
       "success": false,
-      "yaw_err_deg": 90.00000762939453,
+      "yaw_err_deg": 90.00006866455078,
       "fail": false
      },
      "time_s": 139.59592509269714,
@@ -29002,7 +29218,386 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c/traces/direct_contact_trace.json"
+    }
+   }
+  },
+  "cube_dc1_tool-033_spatula_none_flipx-90_K1c": {
+   "cuboid": "cube_dc1",
+   "effector": "tool:033_spatula",
+   "wall": "none",
+   "proposer": "agent",
+   "budget": {
+    "pop": 64,
+    "iters": 6,
+    "K": 1,
+    "rollouts": 384,
+    "steps": 260,
+    "dist_max": 0.16,
+    "starts": 1,
+    "executor": "v3c: force-limited push (40 N), compliant arm for orientation goals, 6 faces + top press + elevation"
+   },
+   "git": "b9be6df",
+   "pipeline": "v3 \u00b7 orientation goals, 6 world-aware faces + top-face pressing, success excludes unsafe impulses, compliant arm + force-limited push (2026-10-25)",
+   "pipeline_id": "v3",
+   "goal_yaw_deg": -90.0,
+   "goal": "flip:x:-90",
+   "run_dir": "results/contact_redistribution/plans/cube_dc1_tool-033_spatula_none_flipx-90_K1c",
+   "required_functions_task": {
+    "support_weight": 0.5,
+    "drive_rotation": 0.9,
+    "maintain_pivot": 0.9
+   },
+   "graphs_task": [
+    "tool:033_spatula+table"
+   ],
+   "teacher": "results/contact_redistribution/teacher/dexcanvas_9611",
+   "teacher_source": "dexcanvas",
+   "teacher_crop": null,
+   "required_functions": {
+    "drive_rotation": 1.0,
+    "permit_slip_release": 1.0,
+    "support_weight": 0.6
+   },
+   "graphs": [
+    "tool:033_spatula+table"
+   ],
+   "methods": {
+    "wrench_informed": {
+     "best_graph": "tool:033_spatula+table",
+     "planning_success": true,
+     "heldout_success": 0.03125,
+     "heldout_ci": [
+      0.005537717362550945,
+      0.15744607800372734
+     ],
+     "n": 32,
+     "strict": 0.0,
+     "yaw_err_mean": 83.37748718261719,
+     "yaw_err_median": 90.00007629394531,
+     "d_xy": 0.01418623048812151,
+     "tilt": 81.56483459472656,
+     "fail": 0.0,
+     "wall_used": 0.0,
+     "transitions": 1.9375,
+     "max_f_robot": 41.520530700683594,
+     "max_f_wall": 0.0,
+     "violations": 0.0,
+     "impulses": 0.0,
+     "yaw_progress": 0.13478374481201172,
+     "per_graph": [
+      {
+       "graph": "tool:033_spatula+table",
+       "cost": 0.14259757101535797,
+       "planning_success": true,
+       "heldout": 0.03125,
+       "wall_used": 0.0,
+       "time_s": 542.5480189323425
+      }
+     ],
+     "P": [
+      [
+       4.0,
+       -0.3503800630569458,
+       0.9311076402664185,
+       1.0,
+       0.00262874155305326,
+       0.05999999865889549,
+       -0.089560367166996,
+       0.6375879645347595
+      ]
+     ],
+     "video": null,
+     "time_s": 542.5480189323425,
+     "per_env_yaw": [
+      90.00006866455078,
+      90.00004577636719,
+      90.42208862304688,
+      90.18803405761719,
+      92.74295043945312,
+      91.1820068359375,
+      90.39215850830078,
+      16.241525650024414,
+      90.0094985961914,
+      9.890203475952148,
+      90.00006866455078,
+      91.12870788574219,
+      90.57559204101562,
+      92.67251586914062,
+      91.8558349609375,
+      90.00006866455078,
+      90.00008392333984,
+      91.00719451904297,
+      91.56353759765625,
+      90.00006866455078,
+      90.00008392333984,
+      90.00006866455078,
+      90.00004577636719,
+      90.00009155273438,
+      90.00005340576172,
+      18.206378936767578,
+      90.00006866455078,
+      90.00006866455078,
+      90.0000228881836,
+      90.00040435791016,
+      90.00003051757812,
+      90.00005340576172
+     ],
+     "per_env_success": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cem_log": [
+      {
+       "iter": 0,
+       "best_cost": 0.14259757101535797,
+       "mean_cost": 6.12425422668457,
+       "success_rate": 0.015625,
+       "starts": 1,
+       "yaw_err_best": 2.6298444271087646,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         3
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         0
+        ]
+       ],
+       "t": 56.95348334312439,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 1,
+       "best_cost": 1.010735034942627,
+       "mean_cost": 6.170790672302246,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 34.00337600708008,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         0
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         3
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 159.43697905540466,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 2,
+       "best_cost": 5.50309419631958,
+       "mean_cost": 6.217818737030029,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00093078613281,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         3
+        ],
+        [
+         0
+        ],
+        [
+         3
+        ]
+       ],
+       "t": 253.43029189109802,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 3,
+       "best_cost": 0.947310745716095,
+       "mean_cost": 6.153165340423584,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 24.89590072631836,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         3
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         1
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 348.4822132587433,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 4,
+       "best_cost": 5.500850677490234,
+       "mean_cost": 6.106945037841797,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00011444091797,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         0
+        ],
+        [
+         4
+        ],
+        [
+         0
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         1
+        ],
+        [
+         4
+        ]
+       ],
+       "t": 447.14992785453796,
+       "starts_mode": "elite_rescoring"
+      },
+      {
+       "iter": 5,
+       "best_cost": 5.5015974044799805,
+       "mean_cost": 6.245279788970947,
+       "success_rate": 0.0,
+       "starts": 1,
+       "yaw_err_best": 90.00049591064453,
+       "elite_faces": [
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         0
+        ],
+        [
+         0
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         4
+        ],
+        [
+         0
+        ]
+       ],
+       "t": 542.5479667186737,
+       "starts_mode": "elite_rescoring"
+      }
+     ],
+     "cpu_heldout": null,
+     "trace": null
     }
    }
   },
@@ -29416,6 +30011,7 @@
        "t": 172.44292163848877
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_jaw_none/traces/functional_trace.json"
     },
     "goal_only": {
@@ -29794,6 +30390,7 @@
        "t": 172.89729166030884
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_jaw_none/traces/goal_only_trace.json"
     }
    }
@@ -30221,6 +30818,7 @@
        "t": 184.4213457107544
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_jaw_wall/traces/functional_trace.json"
     },
     "goal_only": {
@@ -30604,6 +31202,7 @@
        "t": 187.25549411773682
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_jaw_wall/traces/goal_only_trace.json"
     },
     "trajectory_only": {
@@ -30987,6 +31586,7 @@
        "t": 187.5608193874359
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_jaw_wall/traces/trajectory_only_trace.json"
     },
     "direct_contact": {
@@ -31370,6 +31970,7 @@
        "t": 171.32908725738525
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_jaw_wall/traces/direct_contact_trace.json"
     }
    }
@@ -31855,6 +32456,7 @@
        "t": 287.5509648323059
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_jaw_wall_180/traces/functional_trace.json"
     },
     "goal_only": {
@@ -32295,6 +32897,7 @@
        "t": 287.23115062713623
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_jaw_wall_180/traces/goal_only_trace.json"
     }
    }
@@ -32962,6 +33565,7 @@
        "t": 368.76385021209717
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_jaw_wall_goal2x/traces/goal_only_trace.json"
     }
    }
@@ -33380,6 +33984,7 @@
        "t": 185.54533529281616
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_jaw_wall_real1/traces/functional_trace.json"
     },
     "trajectory_only": {
@@ -33758,6 +34363,7 @@
        "t": 187.16649842262268
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_jaw_wall_real1/traces/trajectory_only_trace.json"
     },
     "direct_contact": {
@@ -34136,6 +34742,7 @@
        "t": 176.20227909088135
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_jaw_wall_real1/traces/direct_contact_trace.json"
     }
    }
@@ -34568,6 +35175,7 @@
        "t": 178.79348754882812
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_jaw_wall_s4/traces/goal_only_trace.json"
     },
     "functional": {
@@ -34962,6 +35570,7 @@
        "t": 179.06287240982056
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_jaw_wall_s4/traces/functional_trace.json"
     }
    }
@@ -35652,6 +36261,7 @@
        "t": 357.5865318775177
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_jaw_wall_s4goal2x/traces/goal_only_trace.json"
     }
    }
@@ -36080,6 +36690,7 @@
        "t": 274.69643998146057
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_tool-031_spoon_wall/traces/functional_trace.json"
     },
     "goal_only": {
@@ -36463,6 +37074,7 @@
        "t": 272.56014227867126
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_tool-031_spoon_wall/traces/goal_only_trace.json"
     }
    }
@@ -36891,6 +37503,7 @@
        "t": 276.3657786846161
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_tool-032_knife_wall/traces/functional_trace.json"
     },
     "goal_only": {
@@ -37274,6 +37887,7 @@
        "t": 274.3517735004425
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_tool-032_knife_wall/traces/goal_only_trace.json"
     }
    }
@@ -37701,6 +38315,7 @@
        "t": 233.32849526405334
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_tool-033_spatula_wall/traces/functional_trace.json"
     },
     "goal_only": {
@@ -38084,6 +38699,7 @@
        "t": 234.70385336875916
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_tool-033_spatula_wall/traces/goal_only_trace.json"
     }
    }
@@ -38564,6 +39180,7 @@
        "t": 516.5332140922546
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_tool-033_spatula_wall_K3/traces/functional_trace.json"
     },
     "goal_only": {
@@ -38999,6 +39616,7 @@
        "t": 593.5402307510376
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_tool-033_spatula_wall_K3/traces/goal_only_trace.json"
     }
    }
@@ -39479,6 +40097,7 @@
        "t": 593.9774415493011
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_tool-033_spatula_wall_K3d08/traces/functional_trace.json"
     },
     "goal_only": {
@@ -39914,6 +40533,7 @@
        "t": 591.3196868896484
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_tool-033_spatula_wall_K3d08/traces/goal_only_trace.json"
     }
    }
@@ -40337,6 +40957,7 @@
        "t": 515.5000877380371
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_tool-033_spatula_wall_d08/traces/functional_trace.json"
     },
     "goal_only": {
@@ -40715,6 +41336,7 @@
        "t": 473.4111406803131
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_01_tool-033_spatula_wall_d08/traces/goal_only_trace.json"
     }
    }
@@ -41129,6 +41751,7 @@
        "t": 169.34262251853943
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_02_jaw_none/traces/functional_trace.json"
     },
     "goal_only": {
@@ -41507,6 +42130,7 @@
        "t": 168.01626348495483
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_02_jaw_none/traces/goal_only_trace.json"
     }
    }
@@ -41935,6 +42559,7 @@
        "t": 177.78537249565125
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_02_jaw_wall/traces/functional_trace.json"
     },
     "goal_only": {
@@ -42318,6 +42943,7 @@
        "t": 182.0608503818512
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_02_jaw_wall/traces/goal_only_trace.json"
     },
     "trajectory_only": {
@@ -42701,6 +43327,7 @@
        "t": 183.45541095733643
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_02_jaw_wall/traces/trajectory_only_trace.json"
     },
     "direct_contact": {
@@ -43084,6 +43711,7 @@
        "t": 168.15792322158813
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_02_jaw_wall/traces/direct_contact_trace.json"
     }
    }
@@ -43569,6 +44197,7 @@
        "t": 279.2549078464508
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_02_jaw_wall_180/traces/functional_trace.json"
     },
     "goal_only": {
@@ -44009,6 +44638,7 @@
        "t": 281.01624727249146
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_02_jaw_wall_180/traces/goal_only_trace.json"
     }
    }
@@ -44676,6 +45306,7 @@
        "t": 358.27797079086304
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_02_jaw_wall_goal2x/traces/goal_only_trace.json"
     }
    }
@@ -45102,6 +45733,7 @@
        "t": 181.47741103172302
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_02_jaw_wall_real2/traces/functional_trace.json"
     },
     "trajectory_only": {
@@ -45480,6 +46112,7 @@
        "t": 183.46502780914307
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_02_jaw_wall_real2/traces/trajectory_only_trace.json"
     },
     "direct_contact": {
@@ -45858,6 +46491,7 @@
        "t": 149.26263332366943
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_02_jaw_wall_real2/traces/direct_contact_trace.json"
     }
    }
@@ -46296,6 +46930,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_02_jaw_wall_s4/traces/goal_only_trace.json"
     },
     "functional": {
@@ -46696,6 +47331,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_02_jaw_wall_s4/traces/functional_trace.json"
     }
    }
@@ -47398,6 +48034,7 @@
        "starts_mode": "elite_rescoring"
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_02_jaw_wall_s4goal2x/traces/goal_only_trace.json"
     }
    }
@@ -47826,6 +48463,7 @@
        "t": 355.1719341278076
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_02_tool-033_spatula_wall/traces/functional_trace.json"
     },
     "goal_only": {
@@ -48209,6 +48847,7 @@
        "t": 468.7864010334015
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans/cuboid_02_tool-033_spatula_wall/traces/goal_only_trace.json"
     }
    }
@@ -48633,6 +49272,7 @@
        "t": 219.03157353401184
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans_gpu_workstation/cuboid_01_jaw_wall/traces/functional_trace.json"
     },
     "goal_only": {
@@ -49014,6 +49654,7 @@
        "t": 314.188294172287
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans_gpu_workstation/cuboid_01_jaw_wall/traces/goal_only_trace.json"
     },
     "trajectory_only": {
@@ -49395,6 +50036,7 @@
        "t": 399.7223813533783
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans_gpu_workstation/cuboid_01_jaw_wall/traces/trajectory_only_trace.json"
     },
     "direct_contact": {
@@ -49776,6 +50418,7 @@
        "t": 427.3193635940552
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans_gpu_workstation/cuboid_01_jaw_wall/traces/direct_contact_trace.json"
     }
    }
@@ -50200,6 +50843,7 @@
        "t": 440.3685510158539
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans_gpu_workstation/cuboid_02_jaw_wall/traces/functional_trace.json"
     },
     "goal_only": {
@@ -50581,6 +51225,7 @@
        "t": 640.1505002975464
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans_gpu_workstation/cuboid_02_jaw_wall/traces/goal_only_trace.json"
     },
     "trajectory_only": {
@@ -50962,6 +51607,7 @@
        "t": 605.1219940185547
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans_gpu_workstation/cuboid_02_jaw_wall/traces/trajectory_only_trace.json"
     },
     "direct_contact": {
@@ -51343,6 +51989,7 @@
        "t": 532.4929354190826
       }
      ],
+     "cpu_heldout": null,
      "trace": "results/contact_redistribution/plans_gpu_workstation/cuboid_02_jaw_wall/traces/direct_contact_trace.json"
     }
    }
