@@ -159,7 +159,7 @@ opposite of the yaw task, where goal-only search needed no prior at all. Remaini
 | cube_dc1 none K=1 (04:48) | **0.38** (median err 49°) | 0.00 | all 0.00 |
 | bar_dc2 ledge K=1 (05:18) | 0.16 / **0.72** (median err 4.5°, 56% within 5°; the ledge is never touched: press face 4 at h = 0.95, elev 0.54, 8 cm, 66 N peak) | 0.00 / 0.03 | all 0.00 |
 | cube_dc1 ledge K=2 (05:50) | 0.16 / **0.59** (median err 24° / 18°) | 0.00 / 0.00 | all 0.00 (functional 41°, task-informed 47°, goal-only 50° median) |
-| cube_dc1 toward the robot K=1 | pending | | |
+| cube_dc1 toward the robot K=1 (06:20, symmetric press bound) | 0.22 / 0.25 (median err 72° / 69°) | 0.00 / 0.00 | all 0.00 |
 
 ### 4.3 Dataset-level phase statistics (`scripts/dexcanvas/batch_phases.py`, 698 rotating phases, 175 trajectories)
 | class | trajs | phases | median angle | airborne | fingers in contact | driving fingers | make/break events | sliding fraction | median peak force (N) | phases about the vertical |
