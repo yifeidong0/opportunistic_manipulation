@@ -44,11 +44,11 @@ def rot_about(R0, R1, axis):
     return float(np.degrees(rv @ axis))
 
 
-def cam_for(dims, centre, az=None):
+def cam_for(dims, centre, az=None, tool=False):
     """Camera at distance ~4.6 x object size, 30 deg elevation, horizontal direction az (unit 2-vector, from the object toward the camera)."""
-    d = float(np.clip(4.6 * max(dims), 0.22, 0.50))
+    d = float(np.clip(4.6 * max(dims), 0.22, 0.50)) * (1.3 if tool else 1.0)
     az = np.array([0.70, -0.70]) if az is None else np.asarray(az, float) / (np.linalg.norm(az) + 1e-9)
-    direction = np.array([0.87 * az[0], 0.87 * az[1], 0.50])
+    direction = np.array([0.87 * az[0], 0.87 * az[1], 0.50]) if not tool else np.array([0.75 * az[0], 0.75 * az[1], 0.66])
     return centre + d * direction, centre + np.array([0, 0, 0.3 * max(dims)])
 
 
@@ -171,8 +171,8 @@ def student_contacts(u, j=0):
     px = u.scene.px; cube_names = {b.entity.name for b in u.cube._bodies}; pts, w, imp = [], [], np.zeros(3)
     for ct in px.get_contacts():
         names = [b.entity.name for b in ct.bodies]
-        if not (set(names) & cube_names) or any(n.endswith("ground") or "wall" in n or "ledge" in n for n in names):
-            continue
+        if not (set(names) & cube_names) or any(n.endswith("ground") or "wall" in n or "ledge" in n or "corner" in n for n in names):
+            continue                                   # everything else touching the object is the student's active contact: pad or grasped tool
         for cp in ct.points:
             m = float(np.linalg.norm(cp.impulse))
             if m > 1e-7:
@@ -213,7 +213,7 @@ def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goa
         az = np.array([0.6, -0.8])
     if az is not None and az[0] < 0.3:                 # the arm comes from -x: keep the camera on the +x side so it never sits inside the robot
         az = np.array([0.6, -0.8 if az[1] < 0 else 0.8]); az /= np.linalg.norm(az)
-    eye, tgt = cam_for(dims, start, az); CCT.CubeContactTransferEnv.DEMO_CAM = (eye.tolist(), tgt.tolist())
+    eye, tgt = cam_for(dims, start, az, tool=str(d["effector"]).startswith("tool:")); CCT.CubeContactTransferEnv.DEMO_CAM = (eye.tolist(), tgt.tolist())
     n_env = N if backend == "physx_cuda" else 1; seeds = list(range(s0, s0 + N)) if n_env > 1 else [s0 + idx]; j = idx if n_env > 1 else 0
     env = CCT.make_env(n_env, backend, render=True, render_size=(VIEW_W, VIEW_H), camera="demo", **kw); u = env.unwrapped
     fg = json.loads((CCT.CFG_DIR / "finger_geometry.json").read_text()); runner = PlanRunner(env, u.dims, fg)
@@ -224,6 +224,7 @@ def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goa
     env.reset(seed=int(seeds[0]) if n_env == 1 else seeds); runner.set_plans(torch.as_tensor(np.repeat(np.array(r["P"], np.float32)[None], n_env, 0)))
     axis = np.asarray(getattr(u, "goal_axis_signed", [0, 0, 1.0]), float); P0 = r["P"][0]
     c_obj = ContactAtlas.planner_to_box(dims, int(P0[0]) if int(P0[0]) < 6 else 4, P0[1], P0[2]); kind = "press" if int(P0[0]) == 4 else "push"
+    active_name = ("tool: " + d["effector"].split(":")[1].split("_")[-1]) if str(d["effector"]).startswith("tool:") else "pad"
     tip = np.array([np.cos(P0[3]), np.sin(P0[3]), 0.0]) if kind == "press" else axis
     q0 = u.cube.pose.q[j].cpu().numpy(); R0 = quat_to_R(q0); frames, meta = [], []; seg = "approach"
     camc = u.scene.human_render_cameras["render_camera"].camera; K_ = np.asarray(camc.get_intrinsic_matrix()); E = np.asarray(camc.get_extrinsic_matrix())
@@ -256,10 +257,10 @@ def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goa
             if a:
                 dr.ellipse([a[0] - 9, a[1] - 9, a[0] + 9, a[1] + 9], fill=C_S, outline=(255, 255, 255), width=2)
             if a and b:
-                arrow(dr, a, b, C_S, label="pad  %.1f N" % f)
+                arrow(dr, a, b, C_S, label="%s  %.1f N" % (active_name, f))
         frames.append(np.asarray(im))
         err = float(info["yaw_err_deg"][j])
-        meta.append(dict(t=t / 20.0, rot=goal_deg - err, tau=f * lever, f=f, err=err, success=bool(info["success"][j]), seg=seg, kind=kind,
+        meta.append(dict(t=t / 20.0, rot=goal_deg - err, tau=f * lever, f=f, err=err, success=bool(info["success"][j]), seg=seg, kind=kind, active=active_name,
                          wall=bool(runner.wall_in_phase[j].any()) if hasattr(runner, "wall_in_phase") else False))
         if seg == "retreat" and len(meta) > 40 and all(m["seg"] == "retreat" for m in meta[-30:]) and (meta[-1]["success"] or abs(meta[-1]["err"] - meta[-30]["err"]) < 0.5):
             break
@@ -365,8 +366,8 @@ def compose(left, lmeta, right, rmeta, info, out, fps=24):
         for f, mag in sorted(lm["contacts"], key=lambda z: -z[1])[:5]:
             dr.ellipse([x, yy + 4, x + 14, yy + 18], fill=COL[f]); dr.text((x + 22, yy), "%-7s %5.1f N" % (f, mag), fill=INK, font=font(17)); yy += 24
         yy = py + 50; xs = x + 270
-        dr.text((xs, yy), "student: pad + passive sources", fill=C_S, font=font(18, True)); yy += 28
-        dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=C_S); dr.text((xs + 22, yy), "pad (%s)  %5.1f N" % (rm["kind"], rm["f"]), fill=INK, font=font(17)); yy += 24
+        dr.text((xs, yy), "student: %s + passive sources" % ("grasped tool" if "tool" in rm.get("active", "pad") else "pad"), fill=C_S, font=font(18, True)); yy += 28
+        dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=C_S); dr.text((xs + 22, yy), "%s (%s)  %5.1f N" % (rm.get("active", "pad"), rm["kind"], rm["f"]), fill=INK, font=font(17)); yy += 24
         dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=(120, 120, 120)); dr.text((xs + 22, yy), "table: support + friction (passive)" if info["yaw"] else "table edge: pivot (passive, sticks)", fill=INK, font=font(17)); yy += 24
         if rm["wall"]:
             dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=(120, 120, 120)); dr.text((xs + 22, yy), "wall (passive)", fill=INK, font=font(17)); yy += 24
