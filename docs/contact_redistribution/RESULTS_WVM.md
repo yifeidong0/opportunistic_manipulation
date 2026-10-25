@@ -206,3 +206,4 @@ reported as unsolved at this budget.
 seed 1. Three seeds, eight arms, no success: the half turn is unsolved at K = 3, 64 × 6. P2d (extra yaw / tumble / 180 seeds, bigger 180° attempt)
 started 16:51 on the CPU pool.
 P2d yaw seed 0 (corrected bound, 17:08): goal_only 0.91, task V = teacher V 0.62, V+M 0 / 0, W+V+M 0 / 0, shuffled 0 — same ordering on a third seed.
+P2d yaw seed 3 (17:25): goal_only 0.34, task V = teacher V 0.38, V+M 0 / 0, W+V+M 0 / 0 (teacher W+V+M ends 15° short), shuffled 0.
