@@ -1,0 +1,265 @@
+{
+ "name": "synthetic_cuboid_01_180",
+ "source": "teacher",
+ "level": "WVM",
+ "object_dims": [
+  0.12,
+  0.1,
+  0.06
+ ],
+ "mass": 0.25,
+ "inertia_diag": [
+  0.00028333333333333335,
+  0.00037499999999999995,
+  0.0005083333333333333
+ ],
+ "phases": [
+  {
+   "phase_id": 2,
+   "t_start": 0.64,
+   "t_end": 2.38,
+   "W_demo": {
+    "segments": [
+     {
+      "name": "onset",
+      "t0": 0.64,
+      "t1": 0.68,
+      "tau_pivot_q": [
+       0.0027272299972727764,
+       0.0027599799972400207,
+       0.0028127799971872135
+      ],
+      "f_dir_obj": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "f_dir_world": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "f_cone_deg": 0.0025663649961320213,
+      "f_mag_q": [
+       2.4525,
+       2.4525,
+       2.4525000000163097
+      ],
+      "n_active_median": 3
+     },
+     {
+      "name": "drive",
+      "t0": 0.7000000000000001,
+      "t1": 2.3000000000000003,
+      "tau_pivot_q": [
+       -0.001314519998685472,
+       -1.9999999964319393e-08,
+       0.0021029799978970476
+      ],
+      "f_dir_obj": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "f_dir_world": [
+       -0.0,
+       0.0,
+       1.0
+      ],
+      "f_cone_deg": 0.002569621536661438,
+      "f_mag_q": [
+       2.4525,
+       2.4525,
+       2.4525000000203874
+      ],
+      "n_active_median": 3
+     },
+     {
+      "name": "release",
+      "t0": 2.32,
+      "t1": 2.38,
+      "tau_pivot_q": [
+       -0.00277651999722347,
+       -0.00272726999727272,
+       -0.0025716699974283144
+      ],
+      "f_dir_obj": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "f_dir_world": [
+       -0.0,
+       0.0,
+       1.0
+      ],
+      "f_cone_deg": 0.0025667333749258845,
+      "f_mag_q": [
+       2.4525,
+       2.4525,
+       2.4525000000142714
+      ],
+      "n_active_median": 3
+     }
+    ],
+    "f_contact_max": 2.56257585975518,
+    "tau_pivot_median_drive": -1.9999999964319393e-08,
+    "known": true
+   },
+   "W_required": {
+    "tau_min": 0.047886593325402675,
+    "tau_max": 0.14365977997620802,
+    "tau_drive_q": [
+     -0.0021030140101763756,
+     -2.1445808092342604e-16,
+     0.0021030140101766324
+    ],
+    "translation_bound_m": 0.02,
+    "f_unwanted_max": 1.22625,
+    "source": "task-geometry",
+    "note": "yaw: the student's object rests on a table, so the moment about z must exceed the table friction moment (mu 0.5); the airborne demonstration itself needs ~0"
+   },
+   "V": {
+    "A": [
+     [
+      0,
+      0,
+      0,
+      0.0,
+      0.0,
+      0.9999999989999999
+     ],
+     [
+      0,
+      0,
+      0,
+      -0.0,
+      -0.0,
+      -0.9999999989999999
+     ],
+     [
+      1.0,
+      0.0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      -1.0,
+      -0.0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "b": [
+     2.710129120110036,
+     0.1,
+     0.02,
+     0.02
+    ],
+    "C": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ]
+    ],
+    "d": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "axis_world": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "angle_rad": 3.135852459605456,
+    "omega_max": 2.617562929879612,
+    "pivot_world": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tip_world": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "translation_m": 0.0,
+    "fixed_dofs": [
+     "vx",
+     "vy",
+     "wx",
+     "wy"
+    ],
+    "residual": 0.0
+   },
+   "M": {
+    "required_support": [
+     "support"
+    ],
+    "min_active": 1,
+    "allowed_transitions": 2,
+    "invariants": [
+     "drive_contact_during_drive",
+     "translation_bounded"
+    ],
+    "teacher_schedule": {
+     "contacts": {
+      "index": {
+       "mode": "stick",
+       "t_on": 0.64,
+       "t_off": 2.38,
+       "role": "support"
+      },
+      "middle": {
+       "mode": "slide",
+       "t_on": 0.64,
+       "t_off": 2.38,
+       "role": "drive"
+      },
+      "thumb": {
+       "mode": "stick",
+       "t_on": 0.64,
+       "t_off": 2.38,
+       "role": "drive"
+      }
+     },
+     "n_simultaneous_median": 3
+    }
+   }
+  }
+ ]
+}

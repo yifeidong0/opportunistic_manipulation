@@ -1,0 +1,130 @@
+{
+ "name": "task_flip",
+ "source": "task",
+ "level": "WVM",
+ "object_dims": [
+  0.087,
+  0.087,
+  0.081
+ ],
+ "mass": 0.3,
+ "inertia_diag": [
+  0.00035325,
+  0.00035325,
+  0.00037844999999999996
+ ],
+ "phases": [
+  {
+   "phase_id": 0,
+   "t_start": 0.0,
+   "t_end": 1.0,
+   "W_demo": null,
+   "W_required": {
+    "tau_min": 0.12802049961593848,
+    "tau_max": 0.38406149884781543,
+    "tau_drive_q": [
+     0.12802049961593848,
+     0.12802049961593848,
+     0.38406149884781543
+    ],
+    "translation_bound_m": 0.06,
+    "f_unwanted_max": 1.4715,
+    "source": "task",
+    "note": "written from the goal and the box geometry"
+   },
+   "V": {
+    "A": [
+     [
+      0,
+      0,
+      0,
+      -0.9999999989999999,
+      0.0,
+      0.0
+     ],
+     [
+      0,
+      0,
+      0,
+      0.9999999989999999,
+      -0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      0.999999999,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      -0.0,
+      -0.999999999,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "b": [
+     3.0,
+     0.1,
+     0.15,
+     0.02
+    ],
+    "C": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "d": [
+     0.0
+    ],
+    "axis_world": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "angle_rad": 1.5707963267948966,
+    "omega_max": 3.0,
+    "pivot_world": [
+     0.0,
+     0.043499999913,
+     -0.0
+    ],
+    "tip_world": [
+     0.0,
+     1.0,
+     -0.0
+    ],
+    "translation_m": 0.0,
+    "fixed_dofs": [
+     "vx"
+    ],
+    "residual": 0.0
+   },
+   "M": {
+    "required_support": [
+     "pivot_stick"
+    ],
+    "min_active": 1,
+    "allowed_transitions": 4,
+    "invariants": [
+     "drive_contact_during_drive",
+     "pivot_contact_during_drive",
+     "translation_bounded"
+    ],
+    "teacher_schedule": {
+     "contacts": {},
+     "n_simultaneous_median": 1
+    }
+   }
+  }
+ ]
+}

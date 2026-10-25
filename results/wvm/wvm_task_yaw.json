@@ -1,0 +1,149 @@
+{
+ "name": "task_yaw",
+ "source": "task",
+ "level": "WVM",
+ "object_dims": [
+  0.12,
+  0.1,
+  0.06
+ ],
+ "mass": 0.25,
+ "inertia_diag": [
+  0.00028333333333333335,
+  0.00037499999999999995,
+  0.0005083333333333333
+ ],
+ "phases": [
+  {
+   "phase_id": 0,
+   "t_start": 0.0,
+   "t_end": 1.0,
+   "W_demo": null,
+   "W_required": {
+    "tau_min": 0.047886593325402675,
+    "tau_max": 0.14365977997620802,
+    "tau_drive_q": [
+     0.047886593325402675,
+     0.047886593325402675,
+     0.14365977997620802
+    ],
+    "translation_bound_m": 0.08,
+    "f_unwanted_max": 1.22625,
+    "source": "task",
+    "note": "written from the goal and the box geometry"
+   },
+   "V": {
+    "A": [
+     [
+      0,
+      0,
+      0,
+      0.0,
+      0.0,
+      0.9999999989999999
+     ],
+     [
+      0,
+      0,
+      0,
+      -0.0,
+      -0.0,
+      -0.9999999989999999
+     ],
+     [
+      1.0,
+      0.0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      -1.0,
+      -0.0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "b": [
+     3.0,
+     0.1,
+     0.05,
+     0.02
+    ],
+    "C": [
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ]
+    ],
+    "d": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "axis_world": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "angle_rad": 1.5707963267948966,
+    "omega_max": 3.0,
+    "pivot_world": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tip_world": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "translation_m": 0.0,
+    "fixed_dofs": [
+     "vz",
+     "wx",
+     "wy"
+    ],
+    "residual": 0.0
+   },
+   "M": {
+    "required_support": [
+     "support"
+    ],
+    "min_active": 1,
+    "allowed_transitions": 4,
+    "invariants": [
+     "drive_contact_during_drive",
+     "translation_bounded"
+    ],
+    "teacher_schedule": {
+     "contacts": {},
+     "n_simultaneous_median": 1
+    }
+   }
+  }
+ ]
+}

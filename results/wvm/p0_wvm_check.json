@@ -1,0 +1,435 @@
+{
+ "synthetic_cuboid_01": [
+  {
+   "phase": 2,
+   "angle_deg": 89.67358024691359,
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "tip": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "tau_req": [
+    0.047886593325402675,
+    0.14365977997620802
+   ],
+   "tau_demo_drive_q": [
+    -0.0005752699994247229,
+    -1.9999999974727733e-08,
+    0.0009199799990800258
+   ],
+   "tau_drive_required_q": [
+    -0.0009200686294521737,
+    -1.0722904046171302e-16,
+    0.000920068629452223
+   ],
+   "demo_drive_sign_ok": true,
+   "demo_covers_required": false,
+   "onset_force_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "onset_down": false,
+   "drive_force_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "fixed_dofs": [
+    "vx",
+    "vy",
+    "wx",
+    "wy"
+   ],
+   "residual": 0.0,
+   "M": [
+    "support"
+   ]
+  }
+ ],
+ "synthetic_cuboid_01_180": [
+  {
+   "phase": 2,
+   "angle_deg": 179.67111111111112,
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "tip": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "tau_req": [
+    0.047886593325402675,
+    0.14365977997620802
+   ],
+   "tau_demo_drive_q": [
+    -0.001314519998685472,
+    -1.9999999964319393e-08,
+    0.0021029799978970476
+   ],
+   "tau_drive_required_q": [
+    -0.0021030140101763756,
+    -2.1445808092342604e-16,
+    0.0021030140101766324
+   ],
+   "demo_drive_sign_ok": true,
+   "demo_covers_required": false,
+   "onset_force_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "onset_down": false,
+   "drive_force_dir": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "fixed_dofs": [
+    "vx",
+    "vy",
+    "wx",
+    "wy"
+   ],
+   "residual": 0.0,
+   "M": [
+    "support"
+   ]
+  }
+ ],
+ "dexcanvas_9611": [
+  {
+   "phase": 2,
+   "angle_deg": 8.24886955928976,
+   "axis": [
+    -0.033,
+    0.9837,
+    -0.1769
+   ],
+   "tip": [
+    0.9994,
+    0.0335,
+    -0.0
+   ],
+   "tau_req": [
+    0.0,
+    0.0
+   ],
+   "tau_demo_drive_q": [
+    0.18472464855394313,
+    0.2311525271021782,
+    0.2660004218459315
+   ],
+   "tau_drive_required_q": [
+    -0.018880105841783394,
+    -0.018329907153873344,
+    -0.017902066878975442
+   ],
+   "demo_drive_sign_ok": true,
+   "demo_covers_required": true,
+   "onset_force_dir": [
+    0.002,
+    -0.001,
+    -1.0
+   ],
+   "onset_down": true,
+   "drive_force_dir": [
+    -0.021,
+    -0.006,
+    -1.0
+   ],
+   "fixed_dofs": [
+    "vy",
+    "wz"
+   ],
+   "residual": 0.05333365072134356,
+   "M": [
+    "pivot_stick"
+   ]
+  },
+  {
+   "phase": 3,
+   "angle_deg": 8.067253830429955,
+   "axis": [
+    0.017,
+    -0.9998,
+    -0.008
+   ],
+   "tip": [
+    -0.9999,
+    -0.017,
+    0.0
+   ],
+   "tau_req": [
+    0.0,
+    0.0
+   ],
+   "tau_demo_drive_q": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tau_drive_required_q": [
+    -0.027537309214206086,
+    -0.016331320564341712,
+    -0.012904523736845452
+   ],
+   "demo_drive_sign_ok": true,
+   "demo_covers_required": true,
+   "onset_force_dir": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "onset_down": false,
+   "drive_force_dir": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fixed_dofs": [
+    "vy",
+    "wx",
+    "wz"
+   ],
+   "residual": 0.09520359043714748,
+   "M": [
+    "pivot_stick"
+   ]
+  },
+  {
+   "phase": 5,
+   "angle_deg": 95.19972887452755,
+   "axis": [
+    0.9982,
+    -0.051,
+    -0.033
+   ],
+   "tip": [
+    -0.051,
+    -0.9987,
+    0.0
+   ],
+   "tau_req": [
+    0.018086474660290508,
+    0.018086474660290508
+   ],
+   "tau_demo_drive_q": [
+    -0.02768098139840883,
+    -0.009929198419386498,
+    0.0
+   ],
+   "tau_drive_required_q": [
+    -0.01437094487325957,
+    0.012374699758568832,
+    0.017939446729506293
+   ],
+   "demo_drive_sign_ok": false,
+   "demo_covers_required": false,
+   "onset_force_dir": [
+    -0.011,
+    0.275,
+    -0.961
+   ],
+   "onset_down": true,
+   "drive_force_dir": [
+    0.003,
+    0.274,
+    -0.962
+   ],
+   "fixed_dofs": [
+    "vx",
+    "wy",
+    "wz"
+   ],
+   "residual": 0.5232175993303759,
+   "M": [
+    "pivot_stick"
+   ]
+  },
+  {
+   "phase": 6,
+   "angle_deg": 5.505786099384568,
+   "axis": [
+    -1.0,
+    0.005,
+    -0.007
+   ],
+   "tip": [
+    0.005,
+    1.0,
+    -0.0
+   ],
+   "tau_req": [
+    0.0,
+    0.0
+   ],
+   "tau_demo_drive_q": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tau_drive_required_q": [
+    -0.024657103156131042,
+    -0.017391388959143973,
+    -0.01304580304689981
+   ],
+   "demo_drive_sign_ok": true,
+   "demo_covers_required": true,
+   "onset_force_dir": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "onset_down": false,
+   "drive_force_dir": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fixed_dofs": [
+    "vx",
+    "wy",
+    "wz"
+   ],
+   "residual": 0.23848464541773362,
+   "M": [
+    "pivot_stick"
+   ]
+  }
+ ],
+ "dexcanvas_9610": [
+  {
+   "phase": 5,
+   "angle_deg": 17.9937650788945,
+   "axis": [
+    -0.066,
+    0.9717,
+    0.2269
+   ],
+   "tip": [
+    0.9977,
+    0.0677,
+    -0.0
+   ],
+   "tau_req": [
+    0.009477814431351508,
+    0.010600268864792798
+   ],
+   "tau_demo_drive_q": [
+    0.0052762026503936545,
+    0.015760278320406447,
+    0.024384238862686255
+   ],
+   "tau_drive_required_q": [
+    0.00010864979784585902,
+    0.009252816186893803,
+    0.010600268864792798
+   ],
+   "demo_drive_sign_ok": true,
+   "demo_covers_required": true,
+   "onset_force_dir": [
+    -0.004,
+    0.001,
+    -1.0
+   ],
+   "onset_down": true,
+   "drive_force_dir": [
+    -0.05,
+    -0.011,
+    -0.999
+   ],
+   "fixed_dofs": [
+    "vy",
+    "wx",
+    "wz"
+   ],
+   "residual": 0.458434984387162,
+   "M": [
+    "pivot_stick"
+   ]
+  },
+  {
+   "phase": 6,
+   "angle_deg": 70.41085080601363,
+   "axis": [
+    -0.07,
+    0.9973,
+    -0.022
+   ],
+   "tip": [
+    0.9975,
+    0.07,
+    -0.0
+   ],
+   "tau_req": [
+    0.011946327276683287,
+    0.011946327276683287
+   ],
+   "tau_demo_drive_q": [
+    -0.0749837444528142,
+    -0.024708261385562598,
+    0.0
+   ],
+   "tau_drive_required_q": [
+    -0.02163463919019206,
+    -0.010290007286704038,
+    0.010657453981077371
+   ],
+   "demo_drive_sign_ok": true,
+   "demo_covers_required": false,
+   "onset_force_dir": [
+    -0.344,
+    -0.034,
+    -0.938
+   ],
+   "onset_down": true,
+   "drive_force_dir": [
+    -0.637,
+    -0.056,
+    -0.769
+   ],
+   "fixed_dofs": [
+    "vy",
+    "wx",
+    "wz"
+   ],
+   "residual": 0.48922960949274874,
+   "M": [
+    "pivot_stick"
+   ]
+  }
+ ],
+ "task_yaw": [
+  {
+   "tau_req": [
+    0.047886593325402675,
+    0.14365977997620802
+   ],
+   "fixed": [
+    "vz",
+    "wx",
+    "wy"
+   ]
+  }
+ ],
+ "task_flip": [
+  {
+   "tau_req": [
+    0.12802049961593848,
+    0.38406149884781543
+   ],
+   "fixed": [
+    "vx"
+   ]
+  }
+ ]
+}
