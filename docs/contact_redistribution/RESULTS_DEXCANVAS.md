@@ -183,6 +183,11 @@ Only the toward-the-robot press survives the solver change (and does better ther
 resolution for a marginal edge press. Reported on the page next to the GPU numbers; the honest status of the tumble is "the physics prior
 finds the right contact family and tips the object in the planning simulator; robustness across solvers is not there yet".
 
+### 4.5 Diverse tasks, tools and environments (queue `jobs/cr_diverse.txt`, 08:11 onwards; GPU batch numbers, CPU re-check follows)
+| setting | wrench_informed | other |
+|---|---|---|
+| cube_dc1 tumble with the **spatula** (plain table, K=1) | 0.03 (tips its planning start, median err 83°) | goal-only 0.00 |
+
 ### 4.3 Dataset-level phase statistics (`scripts/dexcanvas/batch_phases.py`, 698 rotating phases, 175 trajectories)
 | class | trajs | phases | median angle | airborne | fingers in contact | driving fingers | make/break events | sliding fraction | median peak force (N) | phases about the vertical |
 |---|---|---|---|---|---|---|---|---|---|---|
