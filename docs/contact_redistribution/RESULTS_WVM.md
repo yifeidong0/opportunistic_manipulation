@@ -411,3 +411,23 @@ is the LP prior itself; the rest (0.38 → 0.96) is the demonstration's side and
 matters: a non-prehensile demonstration carries information the task description does not (task W+V+M 0.00), and the earlier yaw-negative
 result was the airborne teacher plus the short horizon. Both horizons are reported; the 200-step table is the registered protocol.
 GPU replicate, 180° (K = 3, 64 × 6, seeds 0–2; 22:55): all arms 0.00 on all three seeds, as on the CPU. All queues are now empty (23:00).
+
+# Night session 2026-10-25 23:30 → 2026-10-26 (autonomous, 12 h): one demonstration → many student strategies; process-story page
+Directions: teachers are non-prehensile table-top demonstrations only; show the whole method as figures and clips (how contacts are generated
+for the simple gripper, how the mapping and the optimisation work); the most important visual is **one teacher demonstration transferred to
+different student strategies with different effectors and fixtures**; RSS-level quality; longer-horizon multi-phase skills welcome.
+
+Done so far (00:15):
+- `DATASET_ALTERNATIVES.md`: survey of teacher sources beyond DexCanvas (HOT3D, OakInk2, TACO, DexNoMa/GD2P, DexMove, EgoDex (no object poses),
+  force-glove datasets); what the pipeline needs is hand pose + object pose + mesh, forces optional.
+- Page rebuilt as a process story (v21–22): §1 one demonstration → many strategies (grid video + pairs), §2 how a strategy is generated
+  (constraints → candidate atlas with the LP verdict → search → execution), §3 compact findings with all tables collapsed, §4 data and next.
+- New figures: `process_figures.py` (candidate atlas with LP feasibility, chosen contact, pivot edge, fixture; CEM cost / successes /
+  first-success curve); contact-redistribution timeline per clip (`demo_video.py`); `compose_grid.py` (teacher left, student grid right).
+- Sweep running on the CPU pool (`jobs/sweep_tumble.txt`, `jobs/sweep_yaw.txt`): tumble teacher 9611 × {jaw+ledge, jaw+wall, jaw+corner,
+  spatula, knife, spoon, spatula+ledge} × 3 seeds, then turn teacher 9625 × {jaw open table, jaw corner, spatula+wall, knife+wall, spoon+wall}
+  × 3 seeds at a 320-step horizon; arms teacher W+V+M and goal-only. Then `jobs/fam_tumble.txt`: a family-balanced LP prior (best two
+  candidates per (kind, face) family, `--wvm-prior families`) on the tumble with ledge / wall / corner / none, to test whether the fixture
+  changes the chosen strategy (with the top-8 prior the far-edge press wins everywhere because it is the cheapest LP family).
+- Finding on the way: the earlier GPU-planned ledge successes (cube 0.44, bar 0.72) were 0.00 on the CPU and were top presses as well, so no
+  ledge-specific strategy has been verified yet; first sweep seeds with the ledge / wall / corner / spatula are 0.00 for both arms.
