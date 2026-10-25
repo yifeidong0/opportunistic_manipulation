@@ -120,6 +120,12 @@ class PlannerConfig:
     w_contact: float = 3.0
     dist_max: float = 0.16                  # upper bound of the per-phase push distance (m); tools drift when it is large
     starts: int = 1                         # starts (seeds) per candidate plan; the cost is the mean over them (1 = every plan scored on one start)
+    wvm: dict | None = None                 # (W, V, M) spec dict (wvm.WVMSpec.to_dict()) for the wvm_* methods
+    candidates: list | None = None          # LP-feasible student contacts (feasibility.Candidate dicts, best first) for the first phase
+    w_v: float = 1.0
+    w_m: float = 1.0
+    w_w: float = 0.5
+    top_n: int = 8
     init_std: dict = field(default_factory=lambda: dict(s=0.5, h=0.2, delta=0.6, dist=0.05, psi=1.8, elev=0.35))
 
 
@@ -178,6 +184,17 @@ class CEMPlanner:
             face_p[0] /= face_p[0].sum()
             mu[0] = [s_, h_, delta, 0.06, 0.0, w["elev"]]
             sd[0] = [0.25, 0.08, 0.8, 0.04, sd[0][4], 0.35 if self.n_faces == 6 else 0.0]   # the horizontal direction is the least certain (fingers can pull)
+        if m.startswith("wvm_") and self.pc.candidates and self.pc.wvm and self.pc.wvm.get("level") == "WVM":
+            # W level: the LP-feasible candidate set seeds the first phase (categorical over the candidates' faces, Gaussian around their
+            # parameters); the V and M levels carry no prior and enter the cost only
+            top = self.pc.candidates[:self.pc.top_n]
+            faces = np.array([c["face"] for c in top]); face_p[0] = 0.2 / self.n_faces
+            for f in faces:
+                face_p[0, int(f)] += 0.8 / len(faces)
+            face_p[0] /= face_p[0].sum()
+            arr = np.array([[c["s"], c["h"], c["delta"], c["elev"]] for c in top])
+            mu[0] = [float(arr[:, 0].mean()), float(arr[:, 1].mean()), float(arr[:, 2].mean()), 0.08, 0.0, float(arr[:, 3].mean()) if self.n_faces == 6 else 0.0]
+            sd[0] = [max(0.15, float(arr[:, 0].std())), max(0.06, float(arr[:, 1].std())), 0.8, 0.04, sd[0][4], (0.35 if self.n_faces == 6 else 0.0)]
         if m == "wrench_informed" and self.n_faces == 6:
             # physics-derived prior, no teacher: the wrench screen's cheapest feasible push family for this box and goal
             from bdex.contact_redistribution.wrench import wrench_prior
@@ -261,6 +278,25 @@ class CEMPlanner:
     def cost(self, m: dict) -> np.ndarray:
         c = m["yaw_err_deg"] / 90.0 + 3.0 * m["d_xy"] + 2.0 * m["tilt_deg"] / 45.0 + 5.0 * m["fail"] + 0.5 * (1 - m["success"])
         meth = self.pc.method
+        if meth.startswith("wvm_") and self.pc.wvm:
+            spec = self.pc.wvm; level = spec.get("level", "WVM"); ph = spec["phases"][0]
+            k_rot = np.abs(m["dyaw"]).argmax(1); idx = np.arange(len(k_rot))
+            V = ph.get("V", {}); M = ph.get("M", {}); W = ph.get("W_required", {})
+            # V: the allowed-motion subspace -> drift beyond the bound (translation inequality) and the rotation requirement are
+            # measured on the final state (the base cost already carries the orientation error and the tilt of the fixed DoFs)
+            bound = float(V.get("translation_m", 0.0)) + 0.02 if V else 0.08
+            c = c + self.pc.w_v * np.maximum(0.0, m["d_xy"] - bound) / max(bound, 1e-3)
+            if level in ("VM", "WVM") and M:
+                need_drive = "drive_contact_during_drive" in M.get("invariants", [])
+                if need_drive:
+                    c = c + self.pc.w_m * (1 - m["contact"][idx, k_rot])
+                allowed = float(M.get("allowed_transitions", 4))
+                c = c + self.pc.w_m * np.maximum(0.0, m["n_transitions"] - allowed) / 4.0
+                if "no_wall_contact" in M.get("invariants", []):
+                    c = c + self.pc.w_m * m["wall"].max(1)
+            if level == "WVM" and W:
+                fmax = 60.0
+                c = c + self.pc.w_w * np.maximum(0.0, m["max_f_robot"] - fmax) / fmax
         if meth in ("functional", "task_informed", "functional_wrench", "wrench_informed"):
             # unrealized functions: resist_translation assigned to the wall must be observed as wall contact during the
             # phase that produced the largest rotation; drive_rotation requires robot contact in that phase
@@ -288,12 +324,15 @@ class CEMPlanner:
         best = None
         t0 = time.time()
         S = max(1, int(self.pc.starts))
+        self.per_rollout = []                                  # every rollout: (index, success, cost) -> exact rollouts-to-first-success
         for it in range(self.pc.iters):
             P = self.sample(face_p, mu, sd, self.n)
             if best is not None:
                 P[0] = best["P"]                         # elitism: keep the incumbent in the population
             m, _ = self.rollout(P)
             c = self.cost(m)
+            base = it * self.n
+            self.per_rollout += [dict(i=base + j, success=float(m["success"][j]), cost=float(c[j])) for j in range(self.n)]
             if S > 1:
                 # elite re-scoring: the best candidates of this iteration are rolled out again on S-1 further starts and ranked by the
                 # mean cost (breadth of the search is kept: every sample still costs one rollout; the re-scoring adds one batch per iteration)
@@ -324,6 +363,10 @@ class CEMPlanner:
             print(f"[{self.pc.method}/{self.graph.graph_id}] it {it} best {c[order[0]]:.3f} mean {c.mean():.3f} succ {m['success'].mean():.2f} yaw_best {m['yaw_err_deg'][order[0]]:.1f}", flush=True)
         best["time_s"] = time.time() - t0
         best["log"] = self.log
+        succ_idx = [r["i"] for r in self.per_rollout if r["success"] > 0.5]
+        best["rollouts_to_first_success"] = (succ_idx[0] + 1) if succ_idx else None
+        best["n_success_rollouts"] = len(succ_idx)
+        best["per_rollout_success"] = [int(r["success"] > 0.5) for r in self.per_rollout]
         return best
 
 

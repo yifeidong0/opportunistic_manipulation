@@ -96,6 +96,7 @@ def main():
     ap.add_argument("--steps", type=int, default=None, help="rollout length (default 200 for the jaw, 260 for tools: longer transits)")
     ap.add_argument("--dist-max", type=float, default=0.16, help="upper bound of the push distance per phase (m)")
     ap.add_argument("--starts", type=int, default=1, help="starts per candidate plan inside the CEM (cost = mean); pop/starts unique plans per iteration")
+    ap.add_argument("--wvm-top", type=int, default=8, help="wvm_*: number of LP-feasible candidates that seed the first phase")
     ap.add_argument("--goal-yaw", type=float, default=None, help="goal yaw in degrees (default: config)")
     ap.add_argument("--goal", default=None, help="orientation goal: flip:<x|y>:<deg> (tumble about a body axis); default: yaw goal")
     ap.add_argument("--phases", default="auto", choices=["auto", "yaw", "general"], help="phase inference: general = any rotation axis (DexCanvas)")
@@ -140,16 +141,65 @@ def main():
                                executor="v3c: force-limited push (40 N), compliant arm for orientation goals, 6 faces + top press + elevation"),
                    git=git_rev(), teacher_source=rec.source, teacher_crop=crop, methods={})
     results["required_functions_task"] = req_task
+    # (W, V, M) specs for the wvm_* methods: teacher (extracted), task (from the goal), shuffled (mirrored teacher); LP-feasible candidates
+    wvm_specs, wvm_cands = {}, {}
+    if any(mm.startswith("wvm_") for mm in a.methods):
+        from bdex.contact_redistribution.wvm import extract_wvm, shuffle_wvm, wvm_from_task
+        from bdex.contact_redistribution.contacts import ContactAtlas
+        from bdex.contact_redistribution.feasibility import screen_phase
+        goal_type = "flip" if a.goal else "yaw"
+        axis_signed = np.asarray(getattr(sim, "goal_axis_signed", [0, 0, 1.0]), float)
+        angle = float(sim.goal_yaw)
+        dims = np.asarray(sim.dims, float); mass = float(getattr(sim, "mass", 0.3))
+        t_spec = extract_wvm(rec, phases)
+        if not t_spec.phases:
+            print("teacher has no rotating phase for WVM; falling back to the task spec", flush=True); t_spec = wvm_from_task(goal_type, axis_signed, angle, dims, mass, a.wall)
+        # the student's own goal direction replaces the teacher's axis in V (the demonstration may turn the other way); W and M are kept
+        for ph in t_spec.phases:
+            ph["V"]["axis_world"] = axis_signed.tolist(); ph["V"]["tip_world"] = (np.cross(axis_signed, [0, 0, 1.0]) / (np.linalg.norm(np.cross(axis_signed, [0, 0, 1.0])) + 1e-9)).tolist() if goal_type == "flip" else [1.0, 0, 0]
+            ph["V"]["angle_rad"] = abs(angle)
+        atlas = ContactAtlas.from_box(dims.tolist())
+        Rw0 = np.eye(3); pw0 = np.array([cfg["task"]["start_xy"][0], cfg["task"]["start_xy"][1], dims[2] / 2])
+        for src in ("teacher", "task", "shuffled"):
+            for level in ("V", "VM", "WVM"):
+                mname = f"wvm_{src}_{level}"
+                if mname not in a.methods:
+                    continue
+                if src == "task":
+                    spec = wvm_from_task(goal_type, axis_signed, angle, dims, mass, a.wall, level=level)
+                elif src == "teacher":
+                    spec = extract_wvm(rec, phases, level=level) if extract_wvm(rec, phases).phases else wvm_from_task(goal_type, axis_signed, angle, dims, mass, a.wall, level=level)
+                    for ph in spec.phases:
+                        ph["V"]["axis_world"] = axis_signed.tolist(); ph["V"]["tip_world"] = t_spec.phases[0]["V"]["tip_world"]; ph["V"]["angle_rad"] = abs(angle)
+                else:
+                    spec = shuffle_wvm(extract_wvm(rec, phases, level=level))
+                    for ph in spec.phases:   # mirrored: the teacher's constraints for the opposite direction, applied to this goal
+                        ph["V"]["angle_rad"] = abs(angle)
+                        if goal_type == "flip":
+                            ph["V"]["axis_world"] = (-axis_signed).tolist(); ph["V"]["tip_world"] = (-np.asarray(t_spec.phases[0]["V"]["tip_world"])).tolist()
+                        else:
+                            ph["V"]["axis_world"] = (-axis_signed).tolist()
+                spec_d = spec.to_dict(); wvm_specs[mname] = spec_d
+                ph0 = spec_d["phases"][0]
+                if level == "WVM":
+                    cands = screen_phase(ph0["W_required"], ph0["V"], ph0.get("M", {}), atlas, Rw0, pw0, a.wall, cfg, mass, effector=a.effector, goal_type=goal_type, top_n=a.wvm_top)
+                    wvm_cands[mname] = [c.to_dict() for c in cands if c.feasible]
+                    print(f"{mname}: {len(wvm_cands[mname])} LP-feasible candidates; top: " + ", ".join(f"{c['kind']} f{c['face']} s{c['s']:+.1f} h{c['h']:.2f} ({c['F']:.1f} N)" for c in wvm_cands[mname][:4]), flush=True)
+                else:
+                    wvm_cands[mname] = []
+        results["wvm_specs"] = wvm_specs; results["wvm_candidates"] = {k: v[:16] for k, v in wvm_cands.items()}
     results["drive_wrench"] = tsum.get("drive_wrench")
     print("teacher drive wrench:", tsum.get("drive_wrench"), flush=True)
     results["graphs_task"] = [g.to_dict() for g in graphs_task]
     for method in a.methods:
         per_graph = []
-        for g in (graphs_task if method in ("task_informed", "wrench_informed") else graphs):
+        glist = [PL.ContactGraph("wvm", [s_.source_id for s_ in sources], {}, "wvm: constraints, no graph enumeration", "wvm")] if method.startswith("wvm_") else (graphs_task if method in ("task_informed", "wrench_informed") else graphs)
+        for g in glist:
             if method in ("goal_only", "trajectory_only", "direct_contact") and g is not graphs[0]:
                 # baselines do not use functional assignments: one unconstrained run (the graph is irrelevant to their cost)
                 continue
-            pc = PL.PlannerConfig(method=method, K=a.K, pop=a.pop, iters=a.iters, seed=a.seed, steps=a.steps, dist_max=a.dist_max, starts=a.starts)
+            pc = PL.PlannerConfig(method=method, K=a.K, pop=a.pop, iters=a.iters, seed=a.seed, steps=a.steps, dist_max=a.dist_max, starts=a.starts,
+                                  wvm=wvm_specs.get(method), candidates=wvm_cands.get(method), top_n=a.wvm_top)
             pf = out / f"{method}_{g.graph_id.replace('+', '_')}.json"
             if pf.exists():      # resume: a finished (method, graph) run is reused, never recomputed
                 sp = StudentPlan.load(pf)
@@ -162,7 +212,8 @@ def main():
             summ, per_env = heldout_verify(pl, best["P"], seeds_h)
             sp = StudentPlan(plan_id=f"{method}_{g.graph_id}", graph=g.to_dict(), effector=a.effector,
                              phases=[dict(face=int(p[0]), s=float(p[1]), h=float(p[2]), delta=float(p[3]), dist=float(p[4]), speed=float(p[5]), psi=float(p[6]) if len(p) > 6 else 0.0, elev=float(p[7]) if len(p) > 7 else 0.0) for p in best["P"]],
-                             method=method, predicted=dict(cost=best["cost"], planning_rollout=best["m"], cem_log=best["log"]),
+                             method=method, predicted=dict(cost=best["cost"], planning_rollout=best["m"], cem_log=best["log"], rollouts_to_first_success=best.get("rollouts_to_first_success"),
+                                                           n_success_rollouts=best.get("n_success_rollouts"), per_rollout_success=best.get("per_rollout_success")),
                              measured=dict(heldout=summ, per_env=per_env), meta=dict(seed=a.seed, budget=results["budget"], time_s=best["time_s"], git=results["git"]))
             sp.save(pf)
             per_graph.append(dict(graph=g.graph_id, cost=best["cost"], planning_success=bool(best["m"]["success"]), heldout=summ, time_s=best["time_s"], P=best["P"].tolist()))
