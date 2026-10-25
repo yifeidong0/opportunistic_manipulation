@@ -300,6 +300,8 @@ class CEMPlanner:
             # V: the allowed-motion subspace -> drift beyond the bound (translation inequality) and the rotation requirement are
             # measured on the final state (the base cost already carries the orientation error and the tilt of the fixed DoFs)
             bound = float(V.get("translation_m", 0.0)) + 0.02 if V else 0.08
+            if self.n_faces < 6:           # yaw goals: a pushed box drifts a few cm while it turns (goal-only's working plan: 3.7 cm); an in-hand
+                bound = max(bound, 0.06)   # teacher's ~0 drift is not transferable, so V keeps the axis / fixed DoFs and the drift bound is the task's region
             c = c + self.pc.w_v * np.maximum(0.0, m["d_xy"] - bound) / max(bound, 1e-3)
             if level in ("VM", "WVM") and M:
                 need_drive = "drive_contact_during_drive" in M.get("invariants", [])

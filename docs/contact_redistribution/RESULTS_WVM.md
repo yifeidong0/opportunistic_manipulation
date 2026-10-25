@@ -152,3 +152,23 @@ Perturbation check of the two clean-pass plans (16 CPU starts): teacher W+V+M se
 friction ±0.1 0.31 / 0.31, solver ×2 0.19 (keeps 4 / 5 conditions); task W+V+M seed 1 — nominal 0.12, +2 mm 0.06, −2 mm 0.00,
 friction 0.12 / 0.12, solver ×2 0.00 (keeps 3 / 5). The teacher-seeded press sits a little further from the edge (LP top candidate at s −0.9,
 h 0.95 for both, but the CEM moved it) and survives the solver change; the task-seeded one does not.
+
+### P2c bar (bar_dc2 on its side, stand up 90°, CPU, 14:26–14:51)
+| arm | seeds with a planning success | held-out per seed |
+|---|---|---|
+| goal_only, task V, task V+M, teacher V, teacher V+M, shuffled | 0 / 3 each | 0 / 0 / 0 |
+| task W+V+M | 1 / 3 | 0.00 / 0.00 / 0.12 |
+| teacher W+V+M | 2 / 3 | 0.06 / 0.00 / 0.06 |
+
+Same pattern as the cube at a much lower level: only the LP-seeded arms ever stand the bar up, and the press on a 2.7 cm wide strip 15 cm from
+the pivot is even less repeatable than the cube's. Negative result for the bar at this budget, kept.
+
+### Yaw: why every constrained arm scores 0 while goal-only reaches 0.53 (GPU first pass seed 0; 15:00)
+The V cost penalises centroid drift beyond `V.translation_m + 2 cm`; both the task spec and the in-hand teacher give `translation_m = 0`,
+so the bound is 2 cm. Goal-only's working plan turns the cuboid with 3.7 cm of drift (and, on this seed, without touching the wall); the
+constrained arms converge to plans with 1.3 cm drift and 60° left. A pushed box drifts while it turns; the teacher's zero drift is a property
+of holding the object in the air and does not transfer. Decision: for yaw goals the drift bound is the larger of the V bound and 6 cm (the
+task's success region is 8 cm); V keeps the rotation axis and the fixed DoFs. This affects only the yaw arms (the tumble bound, 6 cm, is
+unchanged). The P2c yaw / 180° CPU jobs already queued run with the tight bound (kept as the record of the finding); the corrected runs are
+queued after them as **P2d** (`jobs/p2d_yaw.txt`, pop 64 × 6, seeds 0–2). First-pass GPU yaw (pop 32): seed 0 goal-only 0.53, seed 1 0.00,
+all constrained arms 0 on all seeds.
