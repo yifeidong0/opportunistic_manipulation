@@ -129,11 +129,13 @@ class CubeContactTransferEnv(BaseEnv):
     def _default_sensor_configs(self):
         return []
 
+    DEMO_CAM = None            # (eye, target) for camera="demo"; set by scripts (demo video) before make_env
+
     @property
     def _default_human_render_camera_configs(self):
         w, h = self.render_size
         cams = dict(iso=([0.45, -0.55, 0.55], [-0.08, 0.06, 0.05]), top=([-0.08, 0.06, 0.9], [-0.08, 0.0601, 0.0]),
-                    side=([-0.1, -0.8, 0.35], [-0.1, 0.05, 0.05]))
+                    side=([-0.1, -0.8, 0.35], [-0.1, 0.05, 0.05]), demo=self.DEMO_CAM or ([0.45, -0.55, 0.55], [-0.08, 0.06, 0.05]))
         eye, tgt = cams[self.camera_name]
         return CameraConfig("render_camera", pose=sapien_utils.look_at(eye=eye, target=tgt), width=w, height=h, fov=0.9,
                             near=0.01, far=10)
@@ -170,9 +172,9 @@ class CubeContactTransferEnv(BaseEnv):
             b.initial_pose = sapien.Pose(p=[w["corner_x"] + hs[0], w["y_wall"] - 0.25, hs[2]])
             self.corner = b.build_static(name="corner_wall")
             self.fixtures["corner_wall"] = self.corner
-        if self.render_mode is not None:      # visual-only backdrop (no collision)
+        if self.render_mode is not None:      # visual-only backdrop (no collision); self-lit so that it reads light grey from every camera
             b = self.scene.create_actor_builder()
-            b.add_box_visual(half_size=[1.6, 0.01, 1.0], material=sapien.render.RenderMaterial(base_color=[0.95, 0.95, 0.97, 1]))
+            b.add_box_visual(half_size=[2.5, 0.01, 1.6], material=sapien.render.RenderMaterial(base_color=[0.93, 0.93, 0.95, 1], emission=[0.55, 0.55, 0.57, 1]))
             b.initial_pose = sapien.Pose(p=[0.0, 1.2, 0.95])
             b.build_static(name="backdrop")
 

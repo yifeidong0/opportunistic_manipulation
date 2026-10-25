@@ -4,7 +4,7 @@
  "phase": 0,
  "n_feasible": 224,
  "n_total": 270,
- "lp_seconds": 0.6993978023529053,
+ "lp_seconds": 1.549478530883789,
  "top": [
   {
    "cid": 36,

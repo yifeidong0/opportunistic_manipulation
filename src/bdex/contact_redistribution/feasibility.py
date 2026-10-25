@@ -68,7 +68,7 @@ def passive_contacts(dims, Rw, pw, fixture: str, cfg: dict, pivot_edge: np.ndarr
     return out
 
 
-def _lp(active_p, active_dir_basis, passives, mass, e, axis, tau_target, f_max, mu_pad, unwanted_dir=None, f_unwanted_max=None, minimize_active=True, passive_moment=True):
+def _lp(active_p, active_dir_basis, passives, mass, e, axis, tau_target, f_max, mu_pad, unwanted_dir=None, f_unwanted_max=None, minimize_active=True, passive_moment=True, drag_mu=None):
     """One LP. Variables: f_a (3, active contact force on the object), f_k (3 each passive). Equalities: force balance with gravity
     (quasi-static: inertial terms are carried by tau_target), moment about the pivot along `axis` = tau_target.
     Returns (ok, f_a, margin)."""
@@ -102,6 +102,10 @@ def _lp(active_p, active_dir_basis, passives, mass, e, axis, tau_target, f_max, 
     for j, pc in enumerate(passives):
         rows = _cone_rows(-pc["n"], pc["mu"])        # _cone_rows takes the OUTWARD object normal; the support pushes along +n
         blk = np.zeros((len(rows), nv)); blk[:, 3 * (1 + j):3 * (1 + j) + 3] = rows; A_ub.append(blk); b_ub.append(np.zeros(len(rows)))
+    if drag_mu is not None:
+        # a flat pad pushing a side face whose edge RISES during the tip drags the object down with kinetic friction: f_z <= -drag_mu * N
+        # (measured: a horizontal top push was pinned, 32 N into the table). Without this the relaxation prefers side pushes that physics rejects.
+        blk = np.zeros((1, nv)); blk[0, 2] = 1.0; blk[0, 0:3] += drag_mu * inward; A_ub.append(blk); b_ub.append(np.zeros(1))
     # passive contacts never inject energy: their moment about the pivot along the demanded rotation axis is <= 0 (they react / resist)
     for j in range(k):
         blk = np.zeros((1, nv)); blk[0, 3 * (1 + j):3 * (1 + j) + 3] = axis @ cross_rows(passives[j]["p"]); A_ub.append(blk); b_ub.append(np.zeros(1))
@@ -139,8 +143,10 @@ def screen_phase(W_required: dict, V: dict, M: dict, atlas: ContactAtlas, Rw, pw
     tau_g = float(np.cross(pw - e, [0, 0, -mass * G]) @ axis)
     passives = passive_contacts(dims, Rw, pw, fixture, cfg, edge, tumble)
     tau_min = float(W_required["tau_min"]); tau_max = float(W_required["tau_max"])
-    # the LP balances gravity explicitly, so the moment target for the contacts is tau_min - tau_g (the caller's tau already excludes gravity)
+    # W_required.tau_min is the CONTACT moment that starts the motion (= -tau_g for a tumble); the LP's moment row contains the contacts only,
+    # so the target is tau_min itself. drag_mu: pad friction coupling for side pushes while the pushed edge rises (tumble only).
     unwanted = np.array([-tip[1], tip[0], 0.0]) if tumble else None
+    drag = 1.25 if tumble else None          # PhysX averages the pad (2.0) and object (0.5) friction
     out = []
     for c in atlas.contacts:
         kind = atlas.pushable(c, Rw)
@@ -148,11 +154,11 @@ def screen_phase(W_required: dict, V: dict, M: dict, atlas: ContactAtlas, Rw, pw
             out.append(Candidate(c.cid, "none", c.face, c.s, c.h, c.p_obj, c.n_obj, 0.0, 0.0, float("inf"), [0.0, 0.0], 0.0, False, "faces down")); continue
         pw_c, nw, t1w, t2w = atlas.world(c, Rw, pw)
         # effector constraint: a side push cannot rise with the edge (pad strip extends upward); a press comes from above
-        ok1, fa, mg = _lp(pw_c, (nw, mu_pad), passives, mass, e, axis, tau_min - tau_g if tumble else tau_min, f_max, mu_pad, unwanted, W_required.get("f_unwanted_max"), passive_moment=tumble)
+        ok1, fa, mg = _lp(pw_c, (nw, mu_pad), passives, mass, e, axis, tau_min, f_max, mu_pad, unwanted, W_required.get("f_unwanted_max"), passive_moment=tumble, drag_mu=(drag if kind == "push" else None))
         if not ok1:
             out.append(Candidate(c.cid, kind, c.face, c.s, c.h, c.p_obj, c.n_obj, 0.0, 0.0, float("inf"), [0.0, 0.0], 0.0, False, "no cone-feasible force reaches tau_min")); continue
         F = float(-fa @ nw)
-        okmax, famax, _ = _lp(pw_c, (nw, mu_pad), passives, mass, e, axis, tau_max - tau_g if tumble else tau_max, f_max, mu_pad, unwanted, W_required.get("f_unwanted_max"), passive_moment=tumble)
+        okmax, famax, _ = _lp(pw_c, (nw, mu_pad), passives, mass, e, axis, tau_max, f_max, mu_pad, unwanted, W_required.get("f_unwanted_max"), passive_moment=tumble, drag_mu=(drag if kind == "push" else None))
         tau_hi = tau_max if okmax else tau_min
         # planner parametrisation of the active force direction
         d = -fa / (np.linalg.norm(fa) + 1e-9)             # direction the effector pushes = direction of the force on the object

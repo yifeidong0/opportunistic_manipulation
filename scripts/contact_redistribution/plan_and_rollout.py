@@ -170,6 +170,23 @@ def main():
         t_spec = extract_wvm(rec, phases)
         if not t_spec.phases:
             print("teacher has no rotating phase for WVM; falling back to the task spec", flush=True); t_spec = wvm_from_task(goal_type, axis_signed, angle, dims, mass, a.wall)
+        task_ref = wvm_from_task(goal_type, axis_signed, angle, dims, mass, a.wall).phases[0]["W_required"]
+
+        def adapt(spec):
+            """Teacher spec -> the student's object: the main rotating phase first; W_required recomputed from the STUDENT's geometry
+            (tau_min = its own gravity moment about the pivot), keeping the teacher's dynamic headroom ratio tau_max/tau_min and its
+            drift bound scaled by object size; V axis/tip/angle from the student's goal; M as extracted."""
+            ph = sorted(spec.phases, key=lambda p: -p["V"]["angle_rad"])
+            spec.phases = ph
+            scale = float(max(dims) / max(rec.object_dims))
+            for p in spec.phases:
+                W = p.get("W_required") or {}
+                if W:
+                    ratio = (W["tau_max"] / W["tau_min"]) if W.get("tau_min", 0) > 1e-6 else 3.0
+                    W["tau_min"] = task_ref["tau_min"]; W["tau_max"] = task_ref["tau_min"] * float(np.clip(ratio, 1.0, 4.0))
+                    W["translation_bound_m"] = float(p["V"].get("translation_m", 0.0)) * scale + 0.02; W["source"] = "teacher headroom x student geometry"
+                p["V"]["translation_m"] = float(p["V"].get("translation_m", 0.0)) * scale
+            return spec
         # the student's own goal direction replaces the teacher's axis in V (the demonstration may turn the other way); W and M are kept
         for ph in t_spec.phases:
             ph["V"]["axis_world"] = axis_signed.tolist(); ph["V"]["tip_world"] = (np.cross(axis_signed, [0, 0, 1.0]) / (np.linalg.norm(np.cross(axis_signed, [0, 0, 1.0])) + 1e-9)).tolist() if goal_type == "flip" else [1.0, 0, 0]
@@ -185,10 +202,11 @@ def main():
                     spec = wvm_from_task(goal_type, axis_signed, angle, dims, mass, a.wall, level=level)
                 elif src == "teacher":
                     spec = extract_wvm(rec, phases, level=level) if extract_wvm(rec, phases).phases else wvm_from_task(goal_type, axis_signed, angle, dims, mass, a.wall, level=level)
+                    spec = adapt(spec)
                     for ph in spec.phases:
                         ph["V"]["axis_world"] = axis_signed.tolist(); ph["V"]["tip_world"] = t_spec.phases[0]["V"]["tip_world"]; ph["V"]["angle_rad"] = abs(angle)
                 else:
-                    spec = shuffle_wvm(extract_wvm(rec, phases, level=level))
+                    spec = adapt(shuffle_wvm(extract_wvm(rec, phases, level=level)))
                     for ph in spec.phases:   # mirrored: the teacher's constraints for the opposite direction, applied to this goal
                         ph["V"]["angle_rad"] = abs(angle)
                         if goal_type == "flip":

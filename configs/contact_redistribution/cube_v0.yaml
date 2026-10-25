@@ -25,7 +25,7 @@ robot:
   start_tcp_pos: [-0.22, -0.10, 0.22]
   start_tcp_down_yaw: 0.0         # TCP z = -world z, TCP x = world (cos yaw, sin yaw, 0)
   jaw_usable_opening: 0.089       # measured in Gate 1 (validate_cube_env.py) between the open pad tips; nominal 0.085
-  push_force_stop: 40.0           # N; a push/press waypoint ends when the robot-object contact force exceeds this (half the 80 N failure limit)
+  push_force_stop: 40.0           # N; orientation (flip) goals only: a push/press waypoint ends when the contact force exceeds this (half the 80 N limit); yaw pushes are not force-limited (the stop made wall-yaw plans brittle)
   compliant: {stiffness: 1000.0, damping: 100.0}   # arm PD gains for orientation (press) goals; yaw tasks keep 1e4 / 1e3
 
 wall:                              # one vertical wall parallel to x at y = y_wall (inner face toward the robot/cuboid)

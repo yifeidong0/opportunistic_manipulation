@@ -1,4 +1,4 @@
-"""P2 summary: collect the equal-budget ablation runs (tag _p2*), compute rollouts-to-first-success, held-out success (GPU/CPU), wall-clock,
+"""P2 summary: collect the equal-budget ablation runs (tag _p2c*), compute rollouts-to-first-success, held-out success (GPU/CPU), wall-clock,
 per-arm means over seeds with Wilson/bootstrap intervals, draw the first-success curves and write results/wvm/p2_ablation.{json,html,png}.
   python scripts/contact_redistribution/wvm_p2_summary.py
 """
@@ -21,7 +21,7 @@ def wilson(k, n, z=1.96):
 
 def main():
     runs = {}
-    for f in sorted(glob.glob(str(PL / "*_p2*" / "plans.json"))):
+    for f in sorted(glob.glob(str(PL / "*_p2c*" / "plans.json"))):
         d = json.loads(Path(f).read_text()); task = Path(f).parent.name
         for m, r in d["methods"].items():
             pf = Path(f).parent / f"{m}_{r['best_graph'].replace('+', '_')}.json"
@@ -33,7 +33,7 @@ def main():
     # group by task family (strip the seed suffix _s<k>)
     fam = {}
     for task, ms in runs.items():
-        base = task.rsplit("_s", 1)[0] if "_s" in task.rsplit("_p2", 1)[-1] else task
+        base = task.rsplit("_s", 1)[0] if "_s" in task.rsplit("_p2c", 1)[-1] else task
         fam.setdefault(base, []).append(ms)
     summary = {}
     for base, lst in fam.items():

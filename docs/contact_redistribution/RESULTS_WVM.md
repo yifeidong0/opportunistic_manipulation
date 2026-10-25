@@ -42,3 +42,46 @@ Reading: for the tumble the relaxation is selective (20 of 270, all far-edge pre
 task it is permissive (224 of 270) — a yaw turn is easy to start, so the LP cannot narrow the search much and any H1 effect on yaw must
 come from V/M, not from W. The ledge case shows the relaxation's limit: a horizontal push at the top is LP-feasible at 0.8 N but physics
 showed it pinned by pad friction (32 N into the table); the physics verifier, not the LP, decides.
+
+## P2 — information ablation at equal budget (launched 13:05)
+Arms (one process per task and seed, same seeds for every arm): goal_only; wvm_task_{V, VM, WVM}; wvm_teacher_{V, VM, WVM}; wvm_shuffled_WVM
+(mirrored teacher). Prior: only the WVM level seeds the first phase from the LP-feasible candidates (top 8); V adds the translation bound to the
+cost; M adds the drive-contact requirement and the transition limit; W adds a soft force bound. Budget 32 × 6 = 192 rollouts per arm; three planner
+seeds; rollouts-to-first-success is read from the per-rollout success log. Tasks: cuboid_01 yaw +90° with wall (K=2, GPU batch), cuboid_01 yaw +180°
+(K=3, GPU, 180° synthetic teacher), cube_dc1 tumble on the plain table (K=1, **CPU PhysX pool**, DexCanvas 9611 teacher), bar_dc2 on its side (CPU).
+Smoke test (pop 8 × 1, CPU) ran all arms end to end. Results are appended as the queues finish.
+
+### P2, first pass (13:05–14:30) — two bugs found by the first finished runs, clean pass (P2c) requeued
+Tumble (cube_dc1, plain table, CPU pool, DexCanvas 9611 teacher), first pass, pop 32 × 6, held-out 32 CPU starts:
+
+| seed | goal_only | task_V | task_VM | task_WVM | teacher_V | teacher_VM | teacher_WVM | shuffled_WVM |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 1 | 0.00 | 0.00 | 0.00 | **0.28** (rollouts to first success 29) | 0.00 | 0.00 | 0.00 | 0.00 |
+| 2 | 0.00 | 0.00 | 0.00 | 0.06 | 0.00 | 0.00 | – | – |
+
+Seed 1 is the first tumble planned *and* verified on CPU PhysX (all earlier tumble successes were GPU-planned and did not transfer to CPU).
+Only the arm that is seeded from the LP candidates (WVM level) finds the far-edge press; V and VM levels add cost terms but start from the
+same uninformed distribution as goal_only, so at 192 rollouts they do not find it either — H1 at this budget is carried by the prior, not by the cost.
+Why the teacher arms scored 0: `wvm_teacher_WVM`'s W_required was copied from the teacher's phase (τ_min = 0, the 9611 flick starts from a
+pre-tilted cube) and its drift bound was in the teacher's 5.2 cm scale, so the LP ranked side pushes (0.4 N) above presses and the prior
+pointed at the wrong family; the shuffled arm inherited the same numbers mirrored. Second bug (both task and teacher): the LP's moment target
+was `tau_min − tau_g` although `tau_min` already *is* the contact moment that balances gravity (the LP's rows contain contacts only), so the
+screen demanded about twice the moment; the seed-1 success came from the prior's location (face 4, far edge), not from a right threshold.
+Fixes (14:05, `feasibility.py`, `plan_and_rollout.py`): LP target = τ_min; a pad friction coupling for side pushes during a tumble
+(the pushed edge rises → the pad drags the object down with μ ≈ 1.25, measured earlier as a horizontal top push pinned at 32 N) so the
+relaxation no longer prefers side pushes that physics rejects; teacher specs are *adapted to the student object*: τ_min from the student's
+gravity moment about its pivot, τ_max from the teacher's dynamic headroom ratio (clipped 1–4), drift bound scaled by object size, V/M kept.
+P1 rerun after the fixes: 30 / 270 feasible for the cube tumble (task and adapted teacher identical: far-edge top presses, 0.5 N), 85 with
+the ledge, 224 for the yaw; false rejection still 0 / 4 everywhere. The clean pass (`jobs/p2c_*.txt`, tag `_p2c`) is chained after the
+first-pass queues; the summary script reads `_p2c` only. First-pass numbers above stay as the record of the bug.
+
+Yaw (cuboid_01, wall, GPU batch, K=2), first pass seed 0: every arm 0.00 with 61–67° median yaw. Earlier (pre-v3 executor) goal_only reached
+0.88 on this task at pop 64. A/B on CPU with the old 0.88 plan: 0.62 with the 40 N force stop, 0.50 without — the force stop is not the cause
+and the old plan still works; the planner at this budget does not find it (14:35, `jobs/yaw_diag.sh`: goal_only at the old budget on CPU with
+and without the stop, running).
+Yaw diagnosis result (14:50, `jobs/yaw_diag.sh`, goal_only pop 64 × 6 seed 0, CPU pool, cuboid_01 + wall): **with the 40 N force stop the planner
+finds a plan that passes its own rollout but scores 0.12 on 32 held-out starts (median 50°); without the stop it finds 0.91 (median 7°)**. The stop
+truncates the push against the wall at the moment the wall reaction rises, so the plans the CEM converges to are brittle. Decision: the force stop
+(like the compliant gains) applies to orientation goals only; yaw pushes are not force-limited (executor, config comment). The P2c yaw queue (not
+started yet) uses pop 64 × 6, the budget at which goal_only is known to solve the task, so the arms are compared on a solvable task.

@@ -3,6 +3,7 @@ Sections: research question + H1/H2 -> P0 WVM checks -> P1 candidates + LP scree
   python scripts/contact_redistribution/build_wvm_page.py
 """
 from __future__ import annotations
+import json
 
 import html, json, shutil
 from pathlib import Path
@@ -65,7 +66,10 @@ def main():
     p1 = (R / "p1_lp_check.html").read_text() if (R / "p1_lp_check.html").exists() else "<p class='note'>P1 not run.</p>"
     p2 = (R / "p2_ablation.html").read_text() if (R / "p2_ablation.html").exists() else "<p class='note'>P2 not run.</p>"
     p3 = (R / "p3_cylinder.html").read_text() if (R / "p3_cylinder.html").exists() else "<p class='note'>P3 not run.</p>"
-    p4 = (R / "p4_video.html").read_text() if (R / "p4_video.html").exists() else "<p class='note'>No video yet.</p>"
+    if (R / "p4_video.json").exists():        # manifest: [{"mp4": path, "caption": text, "note": optional html}]
+        p4 = "".join(video(e["mp4"], Path(e["mp4"]).name, e["caption"]) + e.get("note", "") for e in json.loads((R / "p4_video.json").read_text()))
+    else:
+        p4 = (R / "p4_video.html").read_text() if (R / "p4_video.html").exists() else "<p class='note'>No video yet.</p>"
     page = f"""<title>Contact Constraints Transfer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -88,8 +92,11 @@ details {{ margin:.6rem 0; }} summary {{ cursor:pointer; color:var(--accent); fo
 <h1>Transferring object-centric contact constraints from dexterous demonstrations to a parallel jaw</h1>
 <p class="lead">Can contact constraints (W, V, M) extracted from human in-hand demonstrations guide a simpler embodiment to find physically feasible strategies faster, and do they carry information the goal and the physics alone cannot provide? Two separable hypotheses: <b>H1</b> physical-feasibility guidance reduces simulated search; <b>H2</b> demonstration-derived constraints add information beyond task-derived ones. Every number is measured on held-out starts; CPU PhysX is the primary verifier and GPU PhysX the second.</p>
 <div class="take"><b>Status</b><ul id="status">
-<li>P0 WVM extraction checked on the synthetic yaw teacher and the two DexCanvas tumbles (table below).</li>
-<li>P1 LP screening, P2 ablation, P3 cylinder, P4 video: see the sections as they fill in.</li></ul></div>
+<li>P0 WVM extraction checked on the synthetic yaw teacher and the two DexCanvas tumbles (§2).</li>
+<li>P1 LP relaxation: 0 / 4 known successful plans rejected on every case; selective for the tumble (30 of 270 candidates, all far-edge presses), permissive for the yaw (224 of 270) (§3).</li>
+<li>P2 first pass (tumble, CPU): only the arm seeded from the LP candidates found the tumble (seed 1: held-out 0.28, first success at rollout 29); the teacher arms scored 0 because of a scale bug in the teacher → student transfer, since fixed; the clean pass (P2c) is queued (§4).</li>
+<li>Yaw-with-wall regression found and fixed: the 40 N force stop made wall-yaw plans brittle (goal-only 0.12 with it, 0.91 without); the stop now applies to orientation goals only (§4).</li>
+<li>P3 cylinder and the 180° turn are queued; §6 has the first teacher-vs-student clip (tumble).</li></ul></div>
 
 <h2>1 · What is transferred</h2>
 <div class="eq">W_required: moment about the instantaneous pivot along the rotation axis  τ_pivot ∈ [τ_min, τ_max]  (τ_min = gravity moment about the pivot edge at onset, τ_max = 90th percentile of I·α − τ_g during the demonstrated drive), plus a bound on unwanted translation.<br>
@@ -106,6 +113,15 @@ Student side: candidate contacts c = (p_obj, n_obj, T_obj, a_contact) on the box
 {p1}
 
 <h2>4 · P2 — information ablation at equal budget</h2>
+<h3>First pass (13:05–14:30): the tumble, cube_dc1 on the plain table, CPU PhysX, 32 × 6 rollouts per arm</h3>
+<div class="tbl"><table><thead><tr><th>seed</th><th>goal_only</th><th>task V</th><th>task V+M</th><th>task W+V+M</th><th>teacher V</th><th>teacher V+M</th><th>teacher W+V+M</th><th>shuffled W+V+M</th></tr></thead>
+<tbody><tr><td>0</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td></tr>
+<tr><td>1</td><td>0.00</td><td>0.00</td><td>0.00</td><td><b>0.28</b> (first success at rollout 29)</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td></tr>
+<tr><td>2</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.06</td><td>0.00</td><td>0.00</td><td>–</td><td>–</td></tr></tbody></table></div>
+<p class="note">Held-out success on 32 CPU starts. Seed 1 is the first tumble that was planned <i>and</i> verified on CPU PhysX. Only the W+V+M level seeds the first push from the LP-feasible candidates; the V and V+M levels add cost terms to the same uninformed start as goal-only and do not find the press at 192 rollouts, so at this budget the gain comes from the prior (where to push), not from the cost shaping.</p>
+<p class="note"><b>Why the teacher arms scored 0, and what changed.</b> The teacher's W_required was copied unchanged (τ_min = 0 because the 9611 flick starts from a pre-tilted cube; drift bound in the teacher's 5.2 cm scale), so the LP ranked 0.4 N side pushes above presses and the prior pointed at the wrong family. A second bug affected every arm: the LP's moment target subtracted the gravity moment a second time. Fixes: the LP target is τ_min; side pushes during a tumble carry a pad-friction coupling (the rising edge drags the pad, measured earlier as a horizontal top push pinned at 32 N); teacher specs are adapted to the student object (τ_min from the student's gravity moment, τ_max from the teacher's dynamic headroom ratio, drift bound scaled by size; V and M kept). After the fixes the task and adapted-teacher screens coincide for the cube (30 of 270, far-edge presses, 0.5 N), still 0 / 4 false rejections.</p>
+<p class="note"><b>Yaw with the wall.</b> Every first-pass arm scored 0 (61–67° median). Diagnosis on CPU at the old budget (64 × 6, goal-only): a plan that passes its own rollout but 0.12 held-out with the 40 N force stop, 0.91 without it — the stop truncates the push against the wall when the wall reaction rises. The stop now applies to orientation goals only; the clean yaw pass runs at 64 × 6.</p>
+<h3>Clean pass (P2c)</h3>
 {p2}
 
 <h2>5 · P3 — a non-box object</h2>

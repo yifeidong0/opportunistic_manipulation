@@ -1,151 +1,284 @@
-"""Side-by-side demo: LEFT = DexCanvas demonstration replayed kinematically in SAPIEN (MANO URDF hand, object mesh, contact points, force
-arrows, object path, W/V/M panel); RIGHT = the student's plan replayed in the same scene family (same camera), contacts, used passive
-sources and the same panel. Phase-aligned (teacher onset/drive/release <-> student approach/push/retreat), slow motion, 1920x1080.
-  python scripts/contact_redistribution/demo_video.py --traj results/dexcanvas/traj_00009611 --shard 75 --row 89 --run <plan dir> --method wvm_task_WVM --out results/wvm/demo_tumble.mp4
-The teacher side is a kinematic replay (poses from the dataset); it is labelled as such in the frame.
+"""Side-by-side demo (1920x1080, phase-aligned, slow motion).
+LEFT  = DexCanvas demonstration replayed kinematically in SAPIEN: MANO URDF hand, object mesh, per-finger contact points and force arrows,
+        object path; labelled "kinematic replay" (poses come from the dataset, forces from its source simulation).
+RIGHT = the student's plan in the physics simulator (xArm7 + parallel jaw), same relative camera.
+Bottom panel, both sides: object rotation about the task axis, the task-relevant pivot moment relative to the required onset moment
+(W_required of the respective object), and the contact redistribution (fingers in contact -> pad + passive fixture).
+Phase alignment: teacher loading / drive / release <-> student approach / push / retreat, each warped to a fixed share of the clip.
+  python scripts/contact_redistribution/demo_video.py --shard 75 --row 89 --teacher results/contact_redistribution/teacher/dexcanvas_9611 \
+      --teacher-spec results/wvm/wvm_dexcanvas_9611.json --run <plan dir> --method wvm_task_WVM --backend physx_cpu --out results/wvm/demo_tumble.mp4
 """
 import argparse, json
 from pathlib import Path
 
 import numpy as np
+from PIL import Image, ImageDraw, ImageFont
 
 from bdex.contact_redistribution.dexcanvas_import import load_row
-from bdex.contact_redistribution.wvm import WVMSpec
+from bdex.contact_redistribution.wvm import _box_bottom_edge_pivot
 
 ROOT = Path("/home/yif/datasets/dexcanvas")
-COL = dict(thumb=(0.92, 0.41, 0.2), index=(0.16, 0.47, 0.84), middle=(0.1, 0.69, 0.48), ring=(0.93, 0.63, 0.0), pinky=(0.38, 0.31, 0.84), palm=(0.9, 0.48, 0.64))
+COL = dict(thumb=(235, 105, 50), index=(40, 120, 214), middle=(27, 175, 122), ring=(237, 161, 0), pinky=(98, 80, 214), palm=(232, 123, 164))
+C_T, C_S = (235, 105, 50), (40, 120, 214)           # teacher orange, student blue
+BG, INK, INK2, LINE = (247, 246, 242), (29, 28, 25), (90, 88, 82), (220, 217, 208)
+VIEW_W, VIEW_H, PANEL_H, HEAD_H = 960, 760, 256, 64
+SHARES = (0.22, 0.56, 0.22)                           # loading/approach, drive/push, release/retreat
 
 
-def teacher_frames(row, rec, phases_spec, n_out=120, cam=None):
-    """Render the DexCanvas trajectory in SAPIEN: MANO URDF (kinematic), object mesh, contact spheres and force arrows (thin boxes)."""
-    import sapien, trimesh
+def font(sz, bold=False):
+    try:
+        return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf" % ("-Bold" if bold else ""), sz)
+    except Exception:
+        return ImageFont.load_default()
+
+
+def quat_to_R(q):                                 # wxyz
+    from scipy.spatial.transform import Rotation as Rot
+    return Rot.from_quat([q[1], q[2], q[3], q[0]]).as_matrix()
+
+
+def rot_about(R0, R1, axis):
+    """Signed rotation (deg) of R1 relative to R0 about the world axis."""
+    from scipy.spatial.transform import Rotation as Rot
+    rv = Rot.from_matrix(R1 @ R0.T).as_rotvec()
+    return float(np.degrees(rv @ axis))
+
+
+def cam_for(dims, centre):
+    d = float(np.clip(4.6 * max(dims), 0.22, 0.50))
+    direction = np.array([0.62, -0.62, 0.48]); direction /= np.linalg.norm(direction)
+    return centre + d * direction, centre + np.array([0, 0, 0.3 * max(dims)])
+
+
+# ----------------------------------------------------------------------------------------------------------------------- teacher
+def teacher_frames(row, rec, phase, pre=0.7, post=0.35):
+    """Render the DexCanvas trajectory in SAPIEN between phase start - pre and phase end + post. Returns frames, per-frame meta, segment bounds."""
+    import sapien
     from scipy.spatial.transform import Rotation as R
+    from mani_skill.utils import sapien_utils
     hand = row["hands"][0]; obj = row["objects"][0]
     shape = min(json.load(open(ROOT / "assets" / "manifest.json"))["hands"], key=lambda h: np.linalg.norm(np.asarray(h["mano_shape"]) - np.asarray(hand["mano_shape"])))["shape_id"]
     scene = sapien.Scene(); scene.set_timestep(1 / 100)
-    scene.set_ambient_light([0.5, 0.5, 0.5]); scene.add_directional_light([0.3, -0.5, -1], [1.6, 1.6, 1.6], shadow=True)
-    ground = scene.create_actor_builder(); ground.add_box_visual(half_size=[1, 1, 0.005], material=sapien.render.RenderMaterial(base_color=[0.86, 0.86, 0.84, 1])); ground.initial_pose = sapien.Pose(p=[0, 0, -0.005]); ground.build_static()
+    scene.set_ambient_light([0.45, 0.45, 0.45]); scene.add_directional_light([0.3, -0.5, -1], [1.8, 1.8, 1.8], shadow=True)
+    g = scene.create_actor_builder(); g.add_box_visual(half_size=[1, 1, 0.005], material=sapien.render.RenderMaterial(base_color=[0.86, 0.86, 0.84, 1])); g.initial_pose = sapien.Pose(p=[0, 0, -0.005]); g.build_static()
     loader = scene.create_urdf_loader(); loader.fix_root_link = True
     art = loader.load(str(ROOT / "assets" / "hands" / shape / "mano_hand.urdf"))
-    for l in art.get_links():
-        for v in l.get_visual_bodies() if hasattr(l, "get_visual_bodies") else []:
-            pass
-    mesh_path = ROOT / "assets" / "objects" / obj["category"] / "mesh.stl"
-    ob = scene.create_actor_builder(); ob.add_visual_from_file(str(mesh_path), material=sapien.render.RenderMaterial(base_color=[0.85, 0.63, 0.29, 1])); ob.initial_pose = sapien.Pose(); objact = ob.build_kinematic()
-    # contact markers (one sphere per finger) and force arrows (thin boxes), re-posed every frame
+    ob = scene.create_actor_builder(); ob.add_visual_from_file(str(ROOT / "assets" / "objects" / obj["category"] / "mesh.stl"), material=sapien.render.RenderMaterial(base_color=[0.80, 0.45, 0.30, 1])); ob.initial_pose = sapien.Pose(); objact = ob.build_kinematic()
     marks = {}
     for f, c in COL.items():
-        b = scene.create_actor_builder(); b.add_sphere_visual(radius=0.006, material=sapien.render.RenderMaterial(base_color=[*c, 1])); b.initial_pose = sapien.Pose(p=[0, 0, -1]); marks[f] = b.build_kinematic()
+        b = scene.create_actor_builder(); b.add_sphere_visual(radius=0.0045, material=sapien.render.RenderMaterial(base_color=[c[0] / 255, c[1] / 255, c[2] / 255, 1])); b.initial_pose = sapien.Pose(p=[0, 0, -1]); marks[f] = b.build_kinematic()
+    ts = np.asarray(row["timestamps_s"]) - row["timestamps_s"][0]
     pos = np.asarray(obj["position_world_m"]); rot = R.from_rotvec(np.asarray(obj["rotation_world_rotvec_rad"]))
-    centre = pos.mean(0)
-    cam = cam or dict(eye=centre + np.array([0.35, -0.45, 0.35]), target=centre + np.array([0, 0, 0.02]))
-    from mani_skill.utils import sapien_utils
-    camera = scene.add_camera("c", width=960, height=1080, fovy=0.8, near=0.01, far=5)
-    camera.set_pose(sapien_utils.look_at(eye=cam["eye"], target=cam["target"]).sp)
-    T = len(row["timestamps_s"]); idx = np.linspace(0, T - 1, n_out).astype(int)
-    frames, meta = [], []
-    from PIL import Image, ImageDraw
-    K_ = camera.get_intrinsic_matrix()
+    t0, t1 = phase["t_start"], phase["t_end"]; ta, tb = max(0.0, t0 - pre), min(ts[-1], t1 + post)
+    ia, ib = int(np.searchsorted(ts, ta)), int(np.searchsorted(ts, tb)) - 1
+    dims = rec["object_dims"]; axis = np.asarray(phase["V"]["axis_world"], float); tip = np.asarray(phase["V"]["tip_world"], float)
+    eye, tgt = cam_for(dims, pos[ia])
+    camera = scene.add_camera("c", width=VIEW_W, height=VIEW_H, fovy=0.9, near=0.01, far=5)
+    camera.set_pose(sapien_utils.look_at(eye=eye, target=tgt).sp)
+    K_ = camera.get_intrinsic_matrix(); E = camera.get_extrinsic_matrix()
 
     def project(pw):
-        E = camera.get_extrinsic_matrix()            # world -> camera (OpenCV convention in SAPIEN 3)
         pc = E[:3, :3] @ pw + E[:3, 3]
         if pc[2] <= 1e-6:
             return None
         uv = K_ @ pc; return (float(uv[0] / uv[2]), float(uv[1] / uv[2]))
-    for t in idx:
-        q = np.asarray(hand["urdf_dof"][t], float); art.set_qpos(q)
-        rq = rot[t].as_quat()      # xyzw
-        objact.set_pose(sapien.Pose(p=pos[t], q=[rq[3], rq[0], rq[1], rq[2]]))
+    # pivot moment from the teacher record (object-frame contacts with measured forces)
+    rec_t = np.asarray(rec["t"]); by_t = {}
+    for c in rec["contacts"]:
+        if c["active"] and c["f_known"]:
+            by_t.setdefault(round(c["t"], 4), []).append(c)
+    R0 = rot[ia].as_matrix()
+    frames, meta = [], []
+    for t in range(ia, ib + 1):
+        art.set_qpos(np.asarray(hand["urdf_dof"][t], float))
+        rq = rot[t].as_quat(); objact.set_pose(sapien.Pose(p=pos[t], q=[rq[3], rq[0], rq[1], rq[2]]))
         seen = {}
         for cc in row["contacts"][t]:
             f = next((k for k in COL if cc["joint_name"].startswith(k)), None)
             if f is None or f in seen:
                 continue
             pts = np.array([p["position_world_m"] for p in cc["points"]]); w = np.array([np.linalg.norm(p["normal_force_world_n"]) for p in cc["points"]]) + 1e-6
-            pw = (pts * w[:, None]).sum(0) / w.sum(); fw = np.asarray(cc["total_force_world_n"])
-            seen[f] = (pw, fw); marks[f].set_pose(sapien.Pose(p=pw))
+            seen[f] = ((pts * w[:, None]).sum(0) / w.sum(), np.asarray(cc["total_force_world_n"]))
         for f in COL:
-            if f not in seen:
-                marks[f].set_pose(sapien.Pose(p=[0, 0, -1]))
+            marks[f].set_pose(sapien.Pose(p=seen[f][0]) if f in seen else sapien.Pose(p=[0, 0, -1]))
         scene.update_render(); camera.take_picture()
-        img = (np.clip(camera.get_picture("Color")[..., :3], 0, 1) * 255).astype(np.uint8)
-        im = Image.fromarray(img); dr = ImageDraw.Draw(im)
-        for f, (pw, fw) in seen.items():
-            a = project(pw); b = project(pw + fw * 0.012)
-            if a and b:
-                c = tuple(int(255 * x) for x in COL[f]); dr.line([a, b], fill=c, width=5); dr.ellipse([b[0] - 6, b[1] - 6, b[0] + 6, b[1] + 6], fill=c)
-                dr.text((a[0] + 8, a[1] - 14), f"{f} {np.linalg.norm(fw):.1f} N", fill=c)
-        # object path
-        path = [project(pp) for pp in pos[:t + 1:4]]; path = [p_ for p_ in path if p_]
+        im = Image.fromarray((np.clip(camera.get_picture("Color")[..., :3], 0, 1) * 255).astype(np.uint8)); dr = ImageDraw.Draw(im)
+        path = [p_ for p_ in (project(pp) for pp in pos[ia:t + 1:3]) if p_]
         if len(path) > 1:
-            dr.line(path, fill=(60, 60, 60), width=2)
+            dr.line(path, fill=(70, 70, 70), width=3)
+        for f, (pw, fw) in seen.items():
+            a = project(pw); b = project(pw + fw * 0.010)
+            if a and b:
+                dr.line([a, b], fill=COL[f], width=6); dr.ellipse([b[0] - 7, b[1] - 7, b[0] + 7, b[1] + 7], fill=COL[f])
+                dr.text((a[0] + 10, a[1] - 26), "%s  %.1f N" % (f, np.linalg.norm(fw)), fill=COL[f], font=font(22, True))
+        # pivot moment about the lowest edge (same definition as the extraction)
+        Rw = rot[t].as_matrix(); pw_ = pos[t]; e, _ = _box_bottom_edge_pivot(dims, Rw, pw_, tip)
+        k = int(np.argmin(np.abs(rec_t - ts[t]))); tau = 0.0; n_act = 0
+        for c in by_t.get(round(float(rec_t[k]), 4), []):
+            pc = Rw @ np.asarray(c["p_obj"]) + pw_; fc = Rw @ np.asarray(c["f_obj"]); tau += float(np.cross(pc - e, fc) @ axis); n_act += 1
+        seg = "loading" if ts[t] < t0 else ("drive" if ts[t] <= t1 else "release")
         frames.append(np.asarray(im))
-        meta.append(dict(t=float(row["timestamps_s"][t] - row["timestamps_s"][0]), rot=float(np.degrees((rot[t] * rot[0].inv()).magnitude()))))
-    return frames, meta
+        meta.append(dict(t=float(ts[t] - ts[ia]), rot=rot_about(R0, Rw, axis), tau=tau, contacts=[(f, float(np.linalg.norm(fw))) for f, fw in seen.items()], n_active=n_act, seg=seg))
+    segs = [[i for i, m in enumerate(meta) if m["seg"] == s] for s in ("loading", "drive", "release")]
+    return frames, meta, segs
 
 
-def student_frames(run_dir, method, n_out=120, backend="physx_cuda", N=32):
+# ----------------------------------------------------------------------------------------------------------------------- student
+def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goal_deg=90.0):
     import torch
     from bdex.contact_redistribution.executor import PlanRunner
+    from bdex.contact_redistribution.contacts import ContactAtlas
     from bdex.contact_redistribution.video import frame
-    from bdex.envs.cube_contact_transfer import CFG_DIR, load_config, make_env
+    from bdex.envs import cube_contact_transfer as CCT
     d = json.loads((Path(run_dir) / "plans.json").read_text()); r = d["methods"][method]
     kw = dict(cuboid=d["cuboid"], effector=d["effector"], wall=d["wall"]); kw.update({"goal": d["goal"]} if d.get("goal") else {})
-    cfg = load_config(); s0 = cfg["eval"]["heldout_seeds_start"]
+    cfg = CCT.load_config(); s0 = cfg["eval"]["heldout_seeds_start"]
     pf = Path(run_dir) / f"{method}_{r['best_graph'].replace('+', '_')}.json"; pe = json.loads(pf.read_text())["measured"]["per_env"].get("success", [])
-    ok = [i for i, s_ in enumerate(pe) if s_]; idx = ok[0] if ok else 0
-    env = make_env(N, backend, render=True, render_size=(960, 1080), **kw); u = env.unwrapped
-    fg = json.loads((CFG_DIR / "finger_geometry.json").read_text()); runner = PlanRunner(env, u.dims, fg)
+    ok = [i for i, s_ in enumerate(pe) if s_]; idx = env_idx if env_idx is not None else (ok[0] if ok else 0)
+    dims = [cfg["cuboids"][d["cuboid"]][k] for k in "LWH"]; start = np.array([*cfg["task"]["start_xy"], dims[2] / 2])
+    eye, tgt = cam_for(dims, start); CCT.CubeContactTransferEnv.DEMO_CAM = (eye.tolist(), tgt.tolist())
+    n_env = N if backend == "physx_cuda" else 1; seeds = list(range(s0, s0 + N)) if n_env > 1 else [s0 + idx]; j = idx if n_env > 1 else 0
+    env = CCT.make_env(n_env, backend, render=True, render_size=(VIEW_W, VIEW_H), camera="demo", **kw); u = env.unwrapped
+    fg = json.loads((CCT.CFG_DIR / "finger_geometry.json").read_text()); runner = PlanRunner(env, u.dims, fg)
     atlas = Path(run_dir) / "atlas.json"
     if atlas.exists():
-        from bdex.contact_redistribution.contacts import ContactAtlas, Contact
+        from bdex.contact_redistribution.contacts import Contact
         a = json.loads(atlas.read_text()); runner.set_atlas(ContactAtlas([Contact.from_dict(c) for c in a["contacts"]], dims=a["dims"]).runner_dict())
-    env.reset(seed=list(range(s0, s0 + N))); runner.set_plans(torch.as_tensor(np.repeat(np.array(r["P"], np.float32)[None], N, 0)))
-    steps = d["budget"]["steps"]; frames, meta = [], []
-    for t in range(steps):
+    env.reset(seed=seeds); runner.set_plans(torch.as_tensor(np.repeat(np.array(r["P"], np.float32)[None], n_env, 0)))
+    axis = np.asarray(getattr(u, "goal_axis_signed", [0, 0, 1.0]), float); P0 = r["P"][0]
+    c_obj = ContactAtlas.planner_to_box(dims, int(P0[0]) if int(P0[0]) < 6 else 4, P0[1], P0[2]); kind = "press" if int(P0[0]) == 4 else "push"
+    tip = np.array([np.cos(P0[3]), np.sin(P0[3]), 0.0]) if kind == "press" else axis
+    q0 = u.cube.pose.q[j].cpu().numpy(); R0 = quat_to_R(q0); frames, meta = [], []; seg = "approach"
+    for t in range(d["budget"]["steps"]):
         obs, rew, term, trunc, info, a_ = runner.step()
-        frames.append(frame(env, idx)); meta.append(dict(t=t / 20, err=float(info["yaw_err_deg"][idx]), f=float(info["f_robot"][idx]), phase=int(runner.phase[idx]), tag=int(runner.fol.current_tag()[idx]), success=bool(info["success"][idx])))
+        q = u.cube.pose.q[j].cpu().numpy(); p = u.cube.pose.p[j].cpu().numpy(); Rw = quat_to_R(q)
+        e, _ = _box_bottom_edge_pivot(dims, Rw, p, tip); cw = Rw @ np.asarray(c_obj.p_obj) + p
+        f = float(info["f_robot"][j]); lever = float(np.linalg.norm((cw - e)[:2])) if kind == "press" else float(cw[2] - e[2])
+        tag = int(runner.fol.current_tag()[j])
+        if seg == "approach" and f >= 0.5:
+            seg = "push"
+        elif seg == "push" and tag > 2 and f < 0.5:
+            seg = "retreat"
+        frames.append(frame(env, j))
+        err = float(info["yaw_err_deg"][j])
+        meta.append(dict(t=t / 20.0, rot=goal_deg - err, tau=f * lever, f=f, err=err, success=bool(info["success"][j]), seg=seg, kind=kind,
+                         wall=bool(runner.wall_in_phase[j].any()) if hasattr(runner, "wall_in_phase") else False))
+        if seg == "retreat" and len(meta) > 40 and all(m["seg"] == "retreat" for m in meta[-30:]) and (meta[-1]["success"] or abs(meta[-1]["err"] - meta[-30]["err"]) < 0.5):
+            break
     env.close()
-    sel = np.linspace(0, len(frames) - 1, n_out).astype(int)
-    return [frames[i] for i in sel], [meta[i] for i in sel]
+    segs = [[i for i, m in enumerate(meta) if m["seg"] == s] for s in ("approach", "push", "retreat")]
+    return frames, meta, segs
 
 
-def compose(left, lmeta, right, rmeta, spec_t, spec_s, out, fps=12, title_l="Teacher: DexCanvas (kinematic replay)", title_r="Student: parallel jaw (physics)"):
-    from PIL import Image, ImageDraw
+# ----------------------------------------------------------------------------------------------------------------------- compose
+def warp(segs, n_out):
+    """Frame indices (length n_out) that give each segment a fixed share of the clip; empty segments hold the boundary frame."""
+    out = []; last = 0
+    for share, idx in zip(SHARES, segs):
+        n = int(round(share * n_out)); idx = idx or [last]
+        out += [idx[int(k)] for k in np.linspace(0, len(idx) - 1, n)]; last = idx[-1]
+    while len(out) < n_out:
+        out.append(out[-1])
+    return out[:n_out]
+
+
+def bar(dr, x, y, w, h, frac, col, label=None):
+    dr.rectangle([x, y, x + w, y + h], outline=LINE, fill=(255, 255, 255)); dr.rectangle([x, y, x + int(w * float(np.clip(frac, 0, 1))), y + h], fill=col)
+    if label:
+        dr.text((x + w + 10, y - 3), label, fill=INK, font=font(20))
+
+
+def spark(dr, x, y, w, h, series, i, col, band=(1.0, 3.0), ymax=4.0):
+    dr.rectangle([x, y, x + w, y + h], outline=LINE, fill=(255, 255, 255))
+    y0 = y + h - h * band[0] / ymax; y1 = y + h - h * min(band[1], ymax) / ymax
+    dr.rectangle([x, y1, x + w, y0], fill=(238, 236, 228)); dr.line([x, y + h - h / ymax, x + w, y + h - h / ymax], fill=(190, 186, 176), width=1)
+    pts = [(x + w * k / max(1, len(series) - 1), y + h - h * float(np.clip(v, 0, ymax)) / ymax) for k, v in enumerate(series[:i + 1])]
+    if len(pts) > 1:
+        dr.line(pts, fill=col, width=3)
+    if pts:
+        dr.ellipse([pts[-1][0] - 5, pts[-1][1] - 5, pts[-1][0] + 5, pts[-1][1] + 5], fill=col)
+
+
+def compose(left, lmeta, right, rmeta, info, out, fps=24):
     import imageio.v2 as imageio
-    n = min(len(left), len(right)); frames = []
+    n = len(left); W, H = 2 * VIEW_W, HEAD_H + VIEW_H + PANEL_H
+    tau_t = [m["tau"] / max(info["tau_req_t"], 1e-6) for m in lmeta]; tau_s = [m["tau"] / max(info["tau_req_s"], 1e-6) for m in rmeta]
+    goal = info["goal_deg"]; frames = []
     for i in range(n):
-        L = Image.fromarray(left[i]).resize((960, 1080)); Rr = Image.fromarray(right[i]).resize((960, 1080))
-        canvas = Image.new("RGB", (1920, 1080), (247, 246, 242)); canvas.paste(L, (0, 0)); canvas.paste(Rr, (960, 0))
-        dr = ImageDraw.Draw(canvas)
-        dr.rectangle([0, 0, 1920, 64], fill=(29, 28, 25)); dr.text((20, 18), title_l, fill=(255, 255, 255)); dr.text((980, 18), title_r, fill=(255, 255, 255))
+        im = Image.new("RGB", (W, H), BG); im.paste(Image.fromarray(left[i]), (0, HEAD_H)); im.paste(Image.fromarray(right[i]), (VIEW_W, HEAD_H))
+        dr = ImageDraw.Draw(im)
+        dr.rectangle([0, 0, W, HEAD_H], fill=INK)
+        dr.text((20, 8), "TEACHER   DexCanvas %s" % info["traj"], fill=(255, 255, 255), font=font(24, True))
+        dr.text((20, 38), "kinematic replay in SAPIEN (MANO hand); contact forces from the dataset's source simulation", fill=(200, 200, 200), font=font(16))
+        dr.text((VIEW_W + 20, 8), "STUDENT   xArm7 + parallel jaw, PhysX   plan %s" % info["method"], fill=(255, 255, 255), font=font(24, True))
+        dr.text((VIEW_W + 20, 38), "task: %s   (planned by CEM in simulation; this is a held-out start)" % info["task"], fill=(200, 200, 200), font=font(16))
         lm, rm = lmeta[i], rmeta[i]
-        dr.rectangle([0, 1000, 1920, 1080], fill=(29, 28, 25))
-        dr.text((20, 1012), f"t = {lm['t']:.2f} s   object rotation {lm['rot']:.0f} deg", fill=(255, 255, 255))
-        dr.text((980, 1012), f"t = {rm['t']:.2f} s   orientation error {rm['err']:.0f} deg   contact force {rm['f']:.1f} N   phase {rm['phase']}   {'SUCCESS' if rm['success'] else ''}", fill=(255, 255, 255))
-        if spec_t:
-            W = spec_t.get("W_required", {}); V = spec_t.get("V", {})
-            dr.text((20, 1040), f"W_required: tau_pivot >= {W.get('tau_min', 0):.3f} N m   V: axis {np.round(V.get('axis_world', []), 2).tolist()} angle {np.degrees(V.get('angle_rad', 0)):.0f} deg   M: {spec_t.get('M', {}).get('required_support', [])}", fill=(200, 200, 200))
-        if spec_s:
-            W = spec_s.get("W_required", {}); dr.text((980, 1040), f"student W_required: tau_pivot >= {W.get('tau_min', 0):.3f} N m (same V, same M; different contacts)", fill=(200, 200, 200))
-        frames.append(np.asarray(canvas))
+        dr.rectangle([12, HEAD_H + 12, 330, HEAD_H + 50], fill=(255, 255, 255)); dr.text((20, HEAD_H + 18), "%s   t = %.2f s   %s" % (lm["seg"], lm["t"], info["speed_t"]), fill=C_T, font=font(22, True))
+        dr.rectangle([VIEW_W + 12, HEAD_H + 12, VIEW_W + 420, HEAD_H + 50], fill=(255, 255, 255)); dr.text((VIEW_W + 20, HEAD_H + 18), "%s   t = %.2f s   %s%s" % (rm["seg"], rm["t"], info["speed_s"], "   SUCCESS" if rm["success"] else ""), fill=C_S, font=font(22, True))
+        dr.rectangle([VIEW_W - 2, HEAD_H, VIEW_W + 2, HEAD_H + VIEW_H], fill=BG)
+        py = HEAD_H + VIEW_H; dr.rectangle([0, py, W, H], fill=BG); dr.line([0, py, W, py], fill=LINE, width=2)
+        cw = W // 3
+        for k, title in enumerate(("OBJECT MOTION  rotation about the task axis", "TASK WRENCH  pivot moment / required onset moment", "CONTACT REDISTRIBUTION")):
+            x = k * cw + 24; dr.text((x, py + 14), title, fill=INK2, font=font(18, True))
+            if k > 0:
+                dr.line([k * cw, py + 10, k * cw, H - 10], fill=LINE, width=1)
+        x = 24; bar(dr, x, py + 56, 380, 22, lm["rot"] / goal, C_T, "teacher  %5.0f deg" % lm["rot"]); bar(dr, x, py + 96, 380, 22, rm["rot"] / goal, C_S, "student  %5.0f deg" % rm["rot"])
+        dr.text((x, py + 140), "goal %.0f deg;  teacher %s;  student %s" % (goal, info["obj_t"], info["obj_s"]), fill=INK2, font=font(17))
+        dr.text((x, py + 168), "student: goal minus orientation error (%.0f deg left)   contact force %.1f N" % (rm["err"], rm["f"]), fill=INK2, font=font(17))
+        dr.text((x, py + 196), "phase alignment: loading / drive / release  <->  approach / push / retreat", fill=INK2, font=font(15))
+        x = cw + 24; spark(dr, x, py + 48, 400, 130, tau_t, i, C_T); spark(dr, x + 420, py + 48, 180, 130, tau_s, i, C_S)
+        dr.text((x, py + 186), "teacher: %.3f N m  (required onset %.3f N m)" % (lm["tau"], info["tau_req_t"]), fill=C_T, font=font(17))
+        dr.text((x, py + 210), "student: %.3f N m estimate  (required onset %.3f N m)   band = W_required [1, %.1f] x onset" % (rm["tau"], info["tau_req_s"], info["ratio_s"]), fill=C_S, font=font(17))
+        dr.text((x, py + 234), "student moment = |contact force| x lever arm to the support edge (estimate)", fill=INK2, font=font(14))
+        x = 2 * cw + 24; yy = py + 50
+        dr.text((x, yy), "teacher: %d finger contacts" % len(lm["contacts"]), fill=C_T, font=font(18, True)); yy += 28
+        for f, mag in sorted(lm["contacts"], key=lambda z: -z[1])[:5]:
+            dr.ellipse([x, yy + 4, x + 14, yy + 18], fill=COL[f]); dr.text((x + 22, yy), "%-7s %5.1f N" % (f, mag), fill=INK, font=font(17)); yy += 24
+        yy = py + 50; xs = x + 250
+        dr.text((xs, yy), "student: pad + passive sources", fill=C_S, font=font(18, True)); yy += 28
+        dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=C_S); dr.text((xs + 22, yy), "pad (%s)  %5.1f N" % (rm["kind"], rm["f"]), fill=INK, font=font(17)); yy += 24
+        dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=(120, 120, 120)); dr.text((xs + 22, yy), "table edge: pivot (passive, sticks)", fill=INK, font=font(17)); yy += 24
+        if rm["wall"]:
+            dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=(120, 120, 120)); dr.text((xs + 22, yy), "wall (passive)", fill=INK, font=font(17)); yy += 24
+        dr.text((xs, yy + 6), "same W / V / M, different contacts", fill=INK2, font=font(15))
+        frames.append(np.asarray(im))
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
     imageio.mimwrite(out, frames, fps=fps, codec="libx264", quality=8, macro_block_size=1)
+    Image.fromarray(frames[int(0.5 * n)]).save(str(out).replace(".mp4", "_poster.jpg"), quality=85)
     print("wrote", out, n, "frames")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--shard", type=int, required=True); ap.add_argument("--row", type=int, required=True)
-    ap.add_argument("--run", required=True); ap.add_argument("--method", required=True); ap.add_argument("--out", required=True)
-    ap.add_argument("--teacher-spec", default=None); ap.add_argument("--n", type=int, default=120); ap.add_argument("--backend", default="physx_cuda")
+    ap.add_argument("--shard", type=int, required=True); ap.add_argument("--row", type=int, required=True); ap.add_argument("--teacher", required=True, help="teacher dir (teacher_record.json)")
+    ap.add_argument("--teacher-spec", required=True); ap.add_argument("--run", required=True); ap.add_argument("--method", required=True); ap.add_argument("--out", required=True)
+    ap.add_argument("--n", type=int, default=240); ap.add_argument("--fps", type=int, default=24); ap.add_argument("--backend", default="physx_cpu"); ap.add_argument("--env-idx", type=int, default=None)
+    ap.add_argument("--task", default=""); ap.add_argument("--pre", type=float, default=0.7); ap.add_argument("--post", type=float, default=0.35)
     a = ap.parse_args()
     row = load_row(ROOT / "data" / f"train-{a.shard:05d}.parquet", a.row)
-    spec_t = json.loads(Path(a.teacher_spec).read_text())["phases"][0] if a.teacher_spec else None
-    d = json.loads((Path(a.run) / "plans.json").read_text()); spec_s = (d.get("wvm_specs") or {}).get(a.method, {}).get("phases", [None])[0]
-    left, lmeta = teacher_frames(row, None, spec_t, n_out=a.n)
-    right, rmeta = student_frames(a.run, a.method, n_out=a.n, backend=a.backend)
-    compose(left, lmeta, right, rmeta, spec_t, spec_s, a.out)
+    rec = json.loads((Path(a.teacher) / "teacher_record.json").read_text())
+    spec = json.loads(Path(a.teacher_spec).read_text()); phase = max(spec["phases"], key=lambda p: p["V"]["angle_rad"])
+    d = json.loads((Path(a.run) / "plans.json").read_text()); spec_s = (d.get("wvm_specs") or {}).get(a.method) or (d.get("wvm_specs") or {}).get("wvm_task_WVM")
+    Ws = (spec_s or {}).get("phases", [{}])[0].get("W_required", {})
+    cache = Path(a.out).with_suffix(".teacher.npz")
+    if cache.exists():
+        z = np.load(cache, allow_pickle=True); left, lmeta, lsegs = list(z["frames"]), list(z["meta"]), [list(x) for x in z["segs"]]
+    else:
+        left, lmeta, lsegs = teacher_frames(row, rec, phase, a.pre, a.post)
+        np.savez_compressed(cache, frames=np.stack(left), meta=np.array(lmeta, dtype=object), segs=np.array(lsegs, dtype=object))
+    goal_deg = abs(float(d["goal"].split(":")[-1])) if d.get("goal") else float(d.get("goal_yaw_deg", 90))
+    from bdex.envs.cube_contact_transfer import load_config
+    cub = load_config()["cuboids"][d["cuboid"]]; dims_s = [cub[k] for k in "LWH"]; mass_s = cub["mass"]
+    right, rmeta, rsegs = student_frames(a.run, a.method, a.backend, env_idx=a.env_idx, goal_deg=goal_deg)
+    li, ri = warp(lsegs, a.n), warp(rsegs, a.n)
+    dur = a.n / a.fps
+    traj = next((w for w in rec.get("notes", "").split() if w.startswith("traj_")), rec.get("name", ""))
+    info = dict(traj=traj, method=a.method, task=a.task or (d.get("goal") or "yaw %d deg" % d.get("goal_yaw_deg", 90)),
+                goal_deg=abs(float(d["goal"].split(":")[-1])) if d.get("goal") else float(d.get("goal_yaw_deg", 90)), axis=str(np.round(phase["V"]["axis_world"], 1).tolist()),
+                obj_t="%.1f cm box, %.2f kg" % (100 * max(rec["object_dims"]), rec["mass"]), obj_s="%.1f cm box, %.2f kg" % (100 * max(dims_s), mass_s),
+                tau_req_t=max(phase["W_required"].get("tau_min", 0.0), 1e-3), tau_req_s=max(Ws.get("tau_min", 1e-3), 1e-3), ratio_s=Ws.get("tau_max", 3 * Ws.get("tau_min", 1)) / max(Ws.get("tau_min", 1e-3), 1e-3),
+                speed_t="x%.2f" % ((lmeta[-1]["t"] - lmeta[0]["t"]) / dur), speed_s="x%.2f" % ((rmeta[-1]["t"] - rmeta[0]["t"]) / dur))
+    compose([left[i] for i in li], [lmeta[i] for i in li], [right[i] for i in ri], [rmeta[i] for i in ri], info, a.out, fps=a.fps)
 
 
 if __name__ == "__main__":

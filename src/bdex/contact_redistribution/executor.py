@@ -194,13 +194,17 @@ class PlanRunner:
         self.grip_pts = torch.stack([torch.tensor([ab[i, 0], ab[j, 1], ab[k, 2]]) for i in (0, 1) for j in (0, 1) for k in (0, 1)]).to(self.dev)
         self.base_xy = torch.as_tensor(self.u.cfg["robot"]["base_pos"][:2], dtype=torch.float32, device=self.dev)
         self.reach = 0.70            # measured: top-down TCP tracks targets up to 0.70 m from the base (z <= 0.10) with < 1 mm error
-        self.force_stop = float(self.u.cfg["robot"].get("push_force_stop", 40.0))   # v3: a push waypoint ends when the contact force exceeds this (compliant push)
+        import os
+        self.goal_type = getattr(self.u, "goal_type", "yaw")
+        # v3c: a push/press waypoint ends when the contact force exceeds this (compliant push). Orientation goals only: on the yaw-with-wall task the
+        # stop truncates the push against the wall and the CEM finds brittle plans (goal_only held-out 0.12 with the stop vs 0.91 without, CPU, 2026-10-25).
+        default_stop = self.u.cfg["robot"].get("push_force_stop", 40.0) if self.goal_type == "flip" else float("inf")
+        self.force_stop = float(os.environ.get("BDEX_PUSH_FORCE_STOP", default_stop))
         self.K = 0
         self.params = None
         self.phase = torch.zeros(self.n, dtype=torch.int32, device=self.dev)
         self.phase_start_yaw = torch.zeros(self.n, 3, device=self.dev)
         self.phase_start_q = torch.zeros(self.n, 3, 4, device=self.dev); self.phase_start_q[..., 0] = 1.0
-        self.goal_type = getattr(self.u, "goal_type", "yaw")
         self.atlas = None                                          # optional mesh contact atlas: faces >= 6 index its patches
         self.finished = torch.zeros(self.n, dtype=torch.bool, device=self.dev)
         self.wall_in_phase = torch.zeros(self.n, 3, dtype=torch.bool, device=self.dev)
