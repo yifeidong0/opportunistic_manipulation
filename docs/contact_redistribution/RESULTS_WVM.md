@@ -374,3 +374,20 @@ before the gentle plan has retreated and the object settled (`still` 0.09 and 0.
 horizon truncates them: an artefact of the protocol that penalises exactly the constrained arms. All yaw arms (goal-only, task W+V+M, the
 9625 teacher arms, mirrored) are re-evaluated at 320 steps on the same held-out starts (`jobs/horizon_yaw.txt`), reported next to the
 200-step numbers; the 200-step table stays as the protocol result.
+
+Five seeds with the table-top teacher 9625 (200-step protocol, 22:36), next to the same seeds' task / goal-only arms:
+
+| arm | source | seeds with a planning success | held-out mean [Wilson 95 %] | per seed |
+|---|---|---|---|---|
+| goal_only | – | 5 / 5 | 0.53 [0.36, 0.69] | 0.91 / 0.97 / 0.22 / 0.34 / 0.22 |
+| V | 9625 | 5 / 5 | 0.53 [0.36, 0.69] | 0.91 / 0.97 / 0.22 / 0.34 / 0.22 |
+| V+M | 9625 | 3 / 5 | 0.17 [0.07, 0.32] | 0.16 / 0.00 / 0.69 / 0.00 / 0.00 |
+| W+V+M | 9625 | 4 / 5 | **0.29** [0.16, 0.45] | 0.94 / 0.00 / 0.50 / 0.00 / 0.00 |
+| W+V+M | synthetic airborne teacher | 2 / 5 | 0.00 | 0 / 0 / 0 / 0 / 0 |
+| W+V+M | task description | 4 / 5 | 0.00 | 0 / 0 / 0 / 0 / 0 |
+| mirrored 9625 W+V+M | – | 2 / 5 | 0.01 | 0 / 0 / 0 / 0 / 0.03 |
+
+With a pushing demonstration the W+V+M arm goes from 0.00 to 0.29 at the 200-step protocol (two of its zeros are horizon-truncated gentle
+plans that succeed 32 / 32 at 320 steps, see above), V+M from 0.00 to 0.17; the mirrored spec stays at 0.01. The table-top teacher's M
+(index drives, thumb pivots, table supports, two short turns) is compatible with the student's two-push turn; the airborne and the
+task-written M were not. Teacher V equals goal-only: V alone is the goal's own axis. The 320-step re-evaluation of all arms follows.
