@@ -198,7 +198,7 @@ def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goa
     pf = Path(run_dir) / f"{method}_{r['best_graph'].replace('+', '_')}.json"; pe = json.loads(pf.read_text())["measured"]["per_env"].get("success", [])
     ok = [i for i, s_ in enumerate(pe) if s_]; idx = env_idx if env_idx is not None else (ok[0] if ok else 0)
     if env_idx is None and backend == "physx_cpu" and len(ok) > 1:     # the stored per-env successes may come from the GPU solver: try a few starts on CPU
-        for cand in ok[:4]:
+        for cand in ok[:8]:
             fr, me, sg = student_frames(run_dir, method, backend, N, env_idx=cand, goal_deg=goal_deg, az=az)
             if me[-1]["success"]:
                 return fr, me, sg
