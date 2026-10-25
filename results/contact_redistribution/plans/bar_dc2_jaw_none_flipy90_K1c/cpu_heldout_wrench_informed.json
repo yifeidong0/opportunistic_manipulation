@@ -1,0 +1,11 @@
+{
+ "run": "results/contact_redistribution/plans/bar_dc2_jaw_none_flipy90_K1c",
+ "method": "wrench_informed",
+ "backend": "physx_cpu",
+ "n": 32,
+ "success_rate": 0.0,
+ "yaw_err_median": 90.0,
+ "fail_rate": 0.0,
+ "max_f_robot": 24.317981719970703,
+ "gpu_success": 0.0
+}

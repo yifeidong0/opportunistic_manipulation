@@ -1,0 +1,11 @@
+{
+ "run": "results/contact_redistribution/plans/cube_dc1_jaw_corner",
+ "method": "functional",
+ "backend": "physx_cpu",
+ "n": 32,
+ "success_rate": 0.40625,
+ "yaw_err_median": 5.360950469970703,
+ "fail_rate": 0.0,
+ "max_f_robot": 53.623538970947266,
+ "gpu_success": 0.6875
+}

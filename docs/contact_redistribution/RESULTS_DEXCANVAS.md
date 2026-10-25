@@ -196,6 +196,11 @@ finds the right contact family and tips the object in the planning simulator; ro
 | cube_dc1 **yaw +90°, open table** (no wall), teacher traj_00009596 | functional 1.00, task-informed 0.66, goal-only 1.00 | |
 | cube_dc1 tumble with the **knife** | 0.00 (median err 90°) | goal-only 0.00 |
 
+CPU PhysX re-check of the diverse runs (32 starts; GPU batch number in brackets): spatula tumble 0.00 (0.03), spoon 0.00 (0.00), knife 0.00
+(0.00), bar on its end 0.00 (0.00), population-128 cube tumble 0.03 (0.03), cube yaw corner functional 0.41 (0.69), bar yaw wall functional
+0.00 (0.00), cube yaw open table goal-only **1.00 (1.00)**. The yaw pushes transfer between solvers (the contact is a face push); the edge
+press does not. That separates the two task families cleanly: the planner's tumble successes are solver-fragile, its yaw successes are not.
+
 ### 4.3 Dataset-level phase statistics (`scripts/dexcanvas/batch_phases.py`, 698 rotating phases, 175 trajectories)
 | class | trajs | phases | median angle | airborne | fingers in contact | driving fingers | make/break events | sliding fraction | median peak force (N) | phases about the vertical |
 |---|---|---|---|---|---|---|---|---|---|---|

@@ -1,0 +1,1 @@
+cpuv3_t9610 8G -- python scripts/dexcanvas/cpu_heldout.py results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c_t9610 functional_wrench

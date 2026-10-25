@@ -1,0 +1,11 @@
+{
+ "run": "results/contact_redistribution/plans/bar_dc2_jaw_wall",
+ "method": "functional",
+ "backend": "physx_cpu",
+ "n": 32,
+ "success_rate": 0.0,
+ "yaw_err_median": 38.95203399658203,
+ "fail_rate": 0.0,
+ "max_f_robot": 2.8740203380584717,
+ "gpu_success": 0.0
+}

@@ -1,0 +1,11 @@
+{
+ "run": "results/contact_redistribution/plans/cube_dc1_jaw_none",
+ "method": "goal_only",
+ "backend": "physx_cpu",
+ "n": 32,
+ "success_rate": 1.0,
+ "yaw_err_median": 2.6390557289123535,
+ "fail_rate": 0.0,
+ "max_f_robot": 8.539042472839355,
+ "gpu_success": 1.0
+}
