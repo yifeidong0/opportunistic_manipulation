@@ -166,6 +166,12 @@ opposite of the yaw task, where goal-only search needed no prior at all. Remaini
 Rotations in DexCanvas are short (10–15° per phase), mostly about non-vertical axes, with one driving finger and half of the contact samples
 sliding: the human reorients by many small slip-and-regrasp steps, not by one clean push. Figures: `results/dexcanvas/phases_batch.png`, `phases_drivers.png`.
 
+### 4.4 Multi-start CEM on the yaw task (03:18)
+First variant (population split: 16 unique plans × 4 starts per iteration, same 384 rollouts): cuboid_01 goal-only **0.00** (vs 0.88 with 64 unique
+plans and one start), functional 0.00 / 0.12. Breadth matters more than start-robustness at this budget. Replaced by **elite re-scoring**: every
+sample still costs one rollout, and the 16 best of each iteration are rolled out on 3 more starts (one extra batch per iteration) and ranked by
+the mean. The remaining `_s4` runs in the queue use whichever variant was in place when they started (recorded in `cem_log.starts_mode`).
+
 ## 5. Planning notes (not implemented; requested as thinking only)
 - **Planner as privileged data generator → distillation.** The CEM plans are open-loop in parameters but closed-loop at phase boundaries from the measured
   pose. With success now verified on held-out starts, each successful rollout gives (point cloud or object pose, TCP pose, phase index) → action.
