@@ -350,10 +350,12 @@ def main():
     ap.add_argument("--teacher-spec", required=True); ap.add_argument("--run", required=True); ap.add_argument("--method", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--n", type=int, default=240); ap.add_argument("--fps", type=int, default=24); ap.add_argument("--backend", default="physx_cpu"); ap.add_argument("--env-idx", type=int, default=None)
     ap.add_argument("--task", default=""); ap.add_argument("--pre", type=float, default=0.7); ap.add_argument("--post", type=float, default=0.35)
+    ap.add_argument("--phase", type=int, default=None, help="phase_id of the teacher spec to show (default: the phase with the largest angle)")
     a = ap.parse_args()
     row = load_row(ROOT / "data" / f"train-{a.shard:05d}.parquet", a.row)
     rec = json.loads((Path(a.teacher) / "teacher_record.json").read_text())
-    spec = json.loads(Path(a.teacher_spec).read_text()); phase = max(spec["phases"], key=lambda p: p["V"]["angle_rad"])
+    spec = json.loads(Path(a.teacher_spec).read_text())
+    phase = next(p for p in spec["phases"] if p["phase_id"] == a.phase) if a.phase is not None else max(spec["phases"], key=lambda p: p["V"]["angle_rad"])
     d = json.loads((Path(a.run) / "plans.json").read_text()); spec_s = (d.get("wvm_specs") or {}).get(a.method) or (d.get("wvm_specs") or {}).get("wvm_task_WVM")
     Ws = (spec_s or {}).get("phases", [{}])[0].get("W_required", {})
     if not Ws:                                   # runs that predate the WVM specs: the student's requirement from the task description
