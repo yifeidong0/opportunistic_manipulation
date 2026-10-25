@@ -191,6 +191,7 @@ finds the right contact family and tips the object in the planning simulator; ro
 | bar_dc2 **stood on its end** (flip:y:90, plain table) | 0.00 (nothing tips a 15 cm bar onto a 5 × 2.7 cm base with one press) | goal-only 0.00 |
 | cube_dc1 tumble, teacher traj_00009610 (ring/index press) | skipped: its phases require `resist_rotation`, which no student source listed; table and wall now provide it, rerun queued | |
 | cube_dc1 plain tumble, **population 128** (768 rollouts) | 0.03 (planning start tips; held-out median 80°) vs 0.38 at population 64 | goal-only 0.00 |
+| cube_dc1 **yaw +90°, corner** (two walls), teacher traj_00009596 | functional 0.97 (table) / 0.47 (wall) / 0.69 (corner wall) / 0.44 (both); task-informed 1.00 (table); goal-only 1.00 | the near-cube turns without any wall |
 | cube_dc1 tumble with the **knife** | 0.00 (median err 90°) | goal-only 0.00 |
 
 ### 4.3 Dataset-level phase statistics (`scripts/dexcanvas/batch_phases.py`, 698 rotating phases, 175 trajectories)
