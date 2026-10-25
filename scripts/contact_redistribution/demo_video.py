@@ -237,9 +237,10 @@ def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goa
         e = p if yaw_goal else _box_bottom_edge_pivot(dims, Rw, p, tip)[0]
         f = float(info["f_robot"][j]); lever = float(np.linalg.norm((cw - e)[:2])) if (kind == "press" or yaw_goal) else float(cw[2] - e[2])
         tag = int(runner.fol.current_tag()[j])
+        done_all = bool(runner.finished[j]) if hasattr(runner, "finished") else False
         if seg == "approach" and f >= 0.5:
             seg = "push"
-        elif seg == "push" and tag > 2 and f < 0.5:
+        elif seg == "push" and done_all and f < 0.5:          # all phases executed (multi-push plans keep "push" between pushes)
             seg = "retreat"
         img = frame(env, j).copy(); img[img.max(-1) < 6] = (226, 226, 229)       # unlit sky beyond the ground -> light grey
         im = Image.fromarray(img); dr = ImageDraw.Draw(im)

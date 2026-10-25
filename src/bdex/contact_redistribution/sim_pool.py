@@ -119,7 +119,7 @@ class PoolSim:
         self.mass = float(cub["mass"])
         if self.goal_type == "flip":
             self.goal_yaw = float(np.deg2rad(float(str(g).split(":")[2])))
-            ax = {"x": [1.0, 0, 0], "y": [0, 1.0, 0]}[str(g).split(":")[1]]
+            ax = {"x": [1.0, 0, 0], "y": [0, 1.0, 0], "z": [0, 0, 1.0]}[str(g).split(":")[1]]
             self.goal_axis_signed = (np.asarray(ax) * np.sign(self.goal_yaw)).tolist()
         ctx = mp.get_context("spawn")
         self.pool = ctx.Pool(self.workers, initializer=_init_worker, initargs=(self.cfg_kw, steps))
