@@ -237,3 +237,4 @@ side, so the useful pushes are on the end faces (patches with normals along the 
 free for every patch. Seeds 1, 2 on the GPU follow; a CPU-pool replicate is chained after P2d.
 180° seed 4 (18:36): all 0.00 (goal-only 53° short). **Five seeds, eight arms, zero successes at K = 3, 64 × 6**: the half turn against one wall
 is unsolved at this budget for every arm; only the K = 4, 64 × 12 attempt remains (queued after the tumble seeds 3, 4).
+Tumble seed 3 (P2d, 18:45): teacher W+V+M **0.34** (best single plan so far), task W+V+M 0.03, every other arm 0.00.
