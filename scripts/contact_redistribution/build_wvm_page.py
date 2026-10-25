@@ -91,6 +91,8 @@ def main():
     cems = sorted((R / "fig").glob("*/cem.png")) if (R / "fig").exists() else []
     cem_imgs = "".join(img(f, "cem_" + f.parent.name + ".png", "Search, " + f.parent.name.replace("_", " ") + ": cost per iteration, successes per iteration, cumulative successes per rollout.") for f in cems[:2])
     exec_clip = "".join(video(e["mp4"], Path(e["mp4"]).name, e["caption"]) for e in json.loads((R / "p4_video.json").read_text())[:1]) if (R / "p4_video.json").exists() else ""
+    tls = sorted(R.glob("demo_*_timeline.png"))
+    exec_clip += "".join(img(f, f.name, "Contact redistribution over the phase-aligned clip, " + f.name.replace("demo_", "").replace("_timeline.png", "").replace("_", " ") + ": which contacts are active when (teacher fingers above, student pad and passive sources below), rotation about the task axis, and the pivot moment relative to each object's required onset moment (shaded band = W_required).") for f in tls[:2])
     p2_png = img(R / "p2_ablation.png", "p2_ablation.png", "Fraction of seeds with a success so far, per rollout, for every arm and task family.")
     yaw_table = YAW_TABLE
     p0 = sec_p0()
