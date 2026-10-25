@@ -1,0 +1,171 @@
+# Borrowed Dexterity: functional contact redistribution from dexterous hands to simple grippers — research report
+
+*Status 2026-10-26 01:30 CET. Authoritative source for the web page (`results/wvm_site`). Every number below is measured in simulation on held-out starts unless marked as literature or inference. Logs: `RESULTS_WVM.md` (chronological), `RESULTS_DEXCANVAS.md`, `RESULTS_ZH.md`; method as implemented: `METHOD.md` §10.*
+
+## 1. Executive verdict
+
+**The direction is promising and the evidence for its first claim is strong; the second claim is supported but not yet decisive; the biggest risk is that the current planner cannot deliver robust or multi-phase contact strategies.**
+
+- **Promising.** A simple parallel jaw does obtain the effects a dexterous demonstration needed — a pivot, a driving moment, a bounded motion — from a table edge, a ledge, a corner, a wall or a grasped tool. One tumble demonstration produced five verified student strategies (plain table, ledge, corner, a different object, a task-derived variant) and one pivot-turn demonstration produced six (open table, wall, corner, grasped knife, grasped spoon, a 180° baseline). See §3.1.
+- **Established (measured).** *H1, physical-feasibility guidance*: on the tumble, only the arms seeded from the LP-screened candidate set ever succeed (18/20 and 15/20 seeds); goal-only, motion-only, motion+mode and a mirrored demonstration are 0/20 (Fisher p = 2 × 10⁻⁹). *H2, demonstration information*: demonstration-derived constraints beat task-derived ones on paired held-out success on 15 of 19 untied seeds (sign test p = 0.010); on the turn with a table-top teacher and a fair horizon, 0.96 vs 0.00 (task-derived) and 0.85 (goal-only).
+- **Not established.** H2 on the planning-time metric (p = 0.20); any robustness claim (the far-edge press tolerates ±2 mm at best); the 180° turn and the lying cylinder (no constrained arm succeeds); tool-mediated tumbles.
+- **Biggest novelty threat.** Li & Brock (2026) abstract one demonstration into environmental-constraint primitives and transitions; Contact-Anchored Retargeting (2026) transfers object-side contact structure across hand morphologies; CMGMP (2021) and SCSP (2026) plan contact modes and locations without demonstrations. Our distinct claim must be *cross-embodiment redistribution*: separating the task-necessary wrench/motion/mode constraints from the demonstration's finger-specific realisation and recompiling them into a different contact-mode sequence for a gripper plus its environment. The three-letter representation itself is not the novelty.
+- **Main implementation risk.** The student's edge press is a 2 mm-window strategy whose outcome depends on the contact solver; the fixed-phase-count CEM does not compose multi-phase strategies (180°, cylinder); the LP is uninformative where the feasible set is wide (any yaw).
+
+## 2. Research question
+
+**Hypothesis (falsifiable).** For a parallel-jaw student with environmental contacts, constraints extracted from one *non-prehensile* human demonstration — the required pivot moment W_required, the allowed motion subspace V and the contact-mode requirements M — raise the held-out success of a budget-matched planner above what the same constraints written from the task description alone give, *when the student's physically feasible contact set is narrow*; and they do not help, or hurt, when it is wide.
+
+Broader vision (not tested here): that such constraints are the right interface for learning policies across embodiments and for sim-to-real transfer.
+
+Terms. *Held-out success*: fraction of 32 unseen start poses on which the executed plan reaches the goal, is still, and the robot has retreated. *Budget-matched*: every arm runs the same planner with the same number of physics rollouts and the same seeds. *Arm*: one combination of constraint source (demonstration, task description, mirrored demonstration, none) and constraint level (V, V+M, W+V+M).
+
+## 3. Current evidence
+
+### 3.1 One demonstration, many student strategies (demonstrations)
+
+@video[results/wvm/grid_tumble.mp4](One tumble demonstration (DexCanvas 9611, 5.2 cm cube: the thumb loads the far edge and flicks) and five student strategies planned from its constraints: far-edge press on the plain table (8.7 cm cube), the same press against a ledge, in a corner, a flat bar flipped onto its narrow side, and the task-derived variant. Phase-aligned, slow motion; contact points and forces drawn on both sides.)
+
+@video[results/wvm/grid_turn.mp4](One table-top pivot-turn demonstration (DexCanvas 9625) and six student strategies: two pushes on the open table, a push against a wall planned from the demonstration's constraints, a corner, a grasped knife and a grasped spoon used as the pushing contact against the wall, and a 180° turn (goal-only baseline).)
+
+What is preserved across these strategies is the required pivot moment, the rotation subspace and the pivot-sticks requirement; every contact differs from the demonstration's.
+
+::: details Each pair in full (teacher replay left, student physics right, timelines)
+@video[results/wvm/demo_tumble_teacher_s3.mp4](Tumble, plain table, demonstration-derived plan (best of 20 seeds, held-out 0.34).)
+@video[results/wvm/demo_tumble_ledge.mp4](Tumble against a 1.5 cm ledge (held-out 0.06, verified start).)
+@video[results/wvm/demo_tumble_corner.mp4](Tumble in a corner (held-out 0.12, verified start).)
+@video[results/wvm/demo_tumble_bar.mp4](Flat bar flipped onto its narrow side (task-derived plan, held-out 0.12).)
+@video[results/wvm/demo_yaw_cube_open.mp4](Turn on the open table, goal-only plan (held-out 1.0).)
+@video[results/wvm/demo_yaw_cuboid_wall_teacher.mp4](Turn against a wall, demonstration-derived plan (0.94 at 200 steps, 0.97 at 320).)
+@video[results/wvm/demo_yaw_cube_corner.mp4](Turn in a corner (held-out 1.0).)
+@video[results/wvm/demo_yaw_knife_wall.mp4](Turn with a grasped knife against the wall (GPU-planned 0.47; CPU-verified start).)
+@video[results/wvm/demo_yaw_spoon_wall.mp4](Turn with a grasped spoon against the wall (GPU-planned 0.31; CPU-verified start).)
+@video[results/wvm/demo_yaw180_cuboid_wall.mp4](180° turn with a wall, goal-only baseline (held-out 0.44); no constrained arm solves this task.)
+![](results/wvm/demo_tumble_teacher_s3_timeline.png)
+![](results/wvm/demo_yaw_cuboid_wall_teacher_timeline.png)
+:::
+
+### 3.2 How a strategy is generated
+
+![](results/wvm/fig/pipeline.png)
+
+1. *Demonstration → constraints.* Per rotating phase: W_required (the moment the contacts must produce about the instantaneous support edge: gravity's moment at onset, inertial headroom during the drive), V (axis, angle, drift bound fitted from the twist), M (one contact sticks as the pivot, one drives, allowed make/break count). The demonstrated finger forces are kept only as a diagnostic. The teacher's numbers are re-derived for the student's geometry (its own gravity moment, drift scaled by size).
+2. *Student candidates and the wrench screen.* A contact atlas on the student's object (6 × 5 × 9 grid on a box; k-means surface patches on a mesh) and a linear program per candidate: can the effector at this contact, with the passive contacts available (table edge, wall, ledge, corner), produce W_required under friction, with passive contacts only resisting? The feasible set seeds the search. It is narrow for a tumble (20–45 of 270) and wide for a turn (224 of 270).
+3. *Search in physics.* A cross-entropy search over push phases seeded from the feasible candidates, scored by PhysX rollouts with the constraints as costs; the plan is then verified on 32 held-out starts on the CPU solver (the GPU batch is a second solver).
+
+::: details Candidate atlases and search curves per case
+![](results/wvm/fig/tumble_jaw_none/atlas.png)
+![](results/wvm/fig/tumble_jaw_ledge/atlas.png)
+![](results/wvm/fig/tumble_bar/atlas.png)
+![](results/wvm/fig/yaw_jaw_wall/atlas.png)
+![](results/wvm/fig/yaw_knife_wall/atlas.png)
+![](results/wvm/fig/cylinder_jaw_none/atlas.png)
+![](results/wvm/fig/tumble_jaw_none/cem.png)
+![](results/wvm/fig/yaw_jaw_wall/cem.png)
+:::
+
+### 3.3 What has been measured
+
+**Tumble (cube_dc1 8.7 cm, plain table), 20 planner seeds, 192 rollouts per arm, CPU PhysX.**
+
+| arm | seeds with a planning success | held-out mean [Wilson 95%] | paired per-seed |
+|---|---|---|---|
+| goal-only; V; V+M (task or demonstration); mirrored demonstration | 0 / 20 (V, V+M: 0 / 10) | 0.00 | – |
+| task-derived W+V+M | 15 / 20 | 0.055 [0.02, 0.20] | – |
+| **demonstration-derived W+V+M** | **18 / 20** | **0.138 [0.05, 0.28]** | > task on 15 seeds, < on 4, tie 1 |
+
+Fisher (planning success) vs goal-only: demonstration p = 2 × 10⁻⁹, task p = 4 × 10⁻⁷. Demonstration vs task: planning-success 18 vs 15, p = 0.20 (not significant); paired held-out sign test p = 0.010, mean difference +0.08. The mirrored demonstration (same numbers, wrong side) is 0/20, so the gain is information, not the extra cost terms.
+
+**Same-object control (the teacher's own 5.2 cm, 0.08 kg cube), 5 seeds.** Task W+V+M 5/5 seeds, 0.06; demonstration 4/5, 0.03; mirrored 1/5, 0.02; goal-only one plan at 0.69. The light cube can be tipped by a side push: a wide feasible set, no demonstration advantage. The cross-size result above is therefore a case where the student's object makes the problem harder, not an in-distribution advantage.
+
+**Turn 90° with a wall (cuboid_01 12 cm), 5 seeds, 384 rollouts per arm.** Same plans evaluated at the registered 200-step horizon and at 320 steps (the force-bounded plans push gently and were cut off before the "still" test).
+
+| arm | source | 320-step held-out | 200-step |
+|---|---|---|---|
+| goal-only | – | 0.85 [0.68, 0.93] | 0.53 |
+| V | task | 0.62 | 0.47 |
+| V+M | DexCanvas 9625 (table-top pivot-turn) | 0.39 | 0.17 |
+| **W+V+M** | **DexCanvas 9625** | **0.96 [0.84, 0.99]** | 0.29 |
+| W+V+M | task description | 0.00 | 0.00 |
+| W+V+M | synthetic airborne teacher | – | 0.00 |
+| W+V+M | mirrored 9625 | 0.38 | 0.01 |
+
+With an in-hand (airborne) demonstration the constrained arms removed every working plan (a 2 cm drift bound copied from a hand that holds the object); with a table-top demonstration the demonstration-derived arm is the best arm. The LP prior alone is worth about 0.38 (mirrored spec); the demonstration's side and schedule the rest.
+
+**Effector / fixture sweep (demonstration-derived W+V+M vs goal-only, 3 seeds each).** Tumble teacher: ledge 0.06 (1/3 seeds), corner 0.12 and 0.03 (2/3), wall 0, grasped spatula / knife / spoon 0 (tool presses time out or tumble only the planning start); goal-only 0 everywhere. Turn teacher: open table 0.97 (first seed; sweep running), grasped tools against the wall taken from earlier tool-mode runs (knife 0.47, spoon 0.31, GPU-planned; verified starts shown).
+
+**Negative results, kept.** 180° turn: no constrained arm in 5 seeds at K = 3, 64 × 6; goal-only 0.44 at K = 4, 64 × 12. Lying cylinder (mesh atlas, 24 patches): 0/3 seeds for every arm on both solvers; the LP cannot rank patches of a round body about z. Perturbation (±2 mm contact, ±0.1 friction, solver iterations ×2): the best tumble plans keep 3–4 of 5 conditions; the ±2 mm shift kills most. GPU replicate: same orderings as the CPU on the turn; 180° all zero.
+
+**Uncertain.** Whether a robust press exists for a flat pad at all (a wider pad or a ledge may change this); whether M written per task class (allowing contact breaks between pushes) rescues the turn's V+M arm; whether the demonstration advantage survives on objects the demonstration never touched beyond the bar (one object, one seed with a success).
+
+**Evaluation lessons (measured, not inference).** The 40 N force stop made wall-turn plans brittle (goal-only 0.12 with it, 0.91 without); the 200-step horizon truncated gentle plans (two W+V+M "zeros" are 32/32 at 320 steps); single-env replays must use the pool's integer seeding; the executor's "finished" flag flips when the last phase is queued, not when it ends.
+
+## 4. Related work
+
+Conclusion first: the three ingredients (wrench feasibility, motion constraints, contact modes) each exist in the literature; what does not exist is their use to *redistribute* a dexterous demonstration's contacts onto a gripper plus its environment with a measured information-gain test. The closest threats are marked.
+
+| paper | year | setting | representation | demonstrations | overlap with us | limitation for our question | source |
+|---|---|---|---|---|---|---|---|
+| Chavan-Dafle et al., Extrinsic dexterity: in-hand manipulation with external forces | 2014 | simple gripper + gravity / external contacts | regrasp primitives | no | names the capability we borrow | hand-designed primitives, no demonstration | [ICRA 2014](https://personalrobotics.cs.washington.edu/publications/chavandafle2014extrinsic.pdf) |
+| Qin et al., DexMV | 2021 | human video → dexterous hand | hand + object pose | yes | video→robot pipeline | kinematic translation, same morphology class | [arXiv 2108.05877](https://arxiv.org/abs/2108.05877) |
+| Cheng et al., CMGMP: contact-mode guided motion planning | 2021 | quasi-static dexterous manipulation | discrete contact modes + continuous state | no | the mode sequencing we lack | no demonstration, model complexity | [arXiv 2105.14431](https://arxiv.org/abs/2105.14431) |
+| Zhou & Held, Learning to grasp the ungraspable with emergent extrinsic dexterity | 2022 | gripper + wall / table | implicit (RL policy) | no | gripper borrows the environment | contact structure not explicit, training-heavy | [arXiv 2211.01500](https://arxiv.org/abs/2211.01500) |
+| Hegeler et al., Teaching contact-rich tasks by constraint extraction | 2023 | visual demo → contact-rich task | contact modes + fitted holonomic constraints | yes | closest to our V / M extraction | no wrench transfer, no embodiment change | [arXiv 2303.17481](https://arxiv.org/abs/2303.17481) |
+| Explicit contact optimization (whole-body) | 2024 | contact-rich manipulation | continuous surface contact representation | no | alternative to our discrete atlas | not a gripper + environment setting | [arXiv 2408.15726](https://arxiv.org/abs/2408.15726) |
+| Physics-driven data generation for cross-embodiment contact-rich policies | 2025 | human demo → robot data | physics-refined retargeted trajectories | yes | demo + physics refinement | data generation, no necessary-constraint test | [arXiv 2502.20382](https://arxiv.org/abs/2502.20382) |
+| DexNoMa / GD2P, geometry-aware non-prehensile pushing and pulling with dexterous hands | 2025–26 | dexterous hand pushing 2.3k objects (sim) | hand poses for pushing | synthetic | a possible teacher source | dexterous hand, not a gripper | [arXiv 2509.18455](https://arxiv.org/abs/2509.18455) |
+| **Li & Brock, From a single demonstration to a general policy for contact-rich manipulation** | 2026 | one demo → multi-step contact-rich tasks | environmental-constraint primitives + transitions | yes | **constraint abstraction of one demo (threat)** | same embodiment; no wrench feasibility across effectors | [arXiv 2605.17601](https://arxiv.org/abs/2605.17601) |
+| Zhang et al., SCSP: simultaneous contact selection and planning | 2026 | contact-rich manipulation | discrete/continuous contact locations | no | joint contact-location + trajectory optimisation (our atlas + top-8 is cruder) | no demonstration | [arXiv 2605.27972](https://arxiv.org/abs/2605.27972) |
+| Zhu et al., CHORD: contact wrench guidance from human demonstration | 2026 | bimanual dexterous RL | wrench the hand can apply vs the human's | yes | wrench as the transfer quantity (threat) | hand-to-hand, RL | [arXiv 2607.00033](https://arxiv.org/abs/2607.00033) |
+| C2Dex: contact-consistent reconstruction and retargeting from monocular video | 2026 | video → dexterous hand | object-side contacts in canonical space | yes | object-centric contacts | hand-to-hand | [arXiv 2608.07045](https://arxiv.org/abs/2608.07045) |
+| **Contact-anchored retargeting and residual policy learning** | 2026 | human mocap → four robot hands | object-side contact structure + recovered forces | yes | **contact structure transfers across morphologies (threat)** | hand-to-hand, no environment redistribution | [arXiv 2609.24093](https://arxiv.org/abs/2609.24093) |
+| One-shot transfer of long-horizon extrinsic manipulation through contact retargeting (Stanford) | 2024–25 | gripper, long-horizon extrinsic manipulation | contact constraints as distance cones, hand-designed pivot primitive | one demo | gripper + environment from one demonstration (threat) | primitives are hand-designed | [project page](https://tml.stanford.edu/extrinsic-manipulation/) |
+
+Inference: none of these measures *whether the demonstration adds information beyond the task description* for a different embodiment with a controlled budget; that test, with its negative cases (airborne teacher, light object, wide feasible set), is where our contribution lies.
+
+## 5. Alternative methods
+
+Conclusion first: the planner, not the representation, is the weak part. Five credible options, ordered by expected value for the research question.
+
+| option | what changes | implementation cost | expected value | risk |
+|---|---|---|---|---|
+| **A. Contact-mode sequence search** (CMGMP-style): nodes = active/passive contacts with stick/slide/off; edges checked by the LP and reachability; beam / A* over sequences; CEM only inside an edge | replaces the fixed phase count | medium (2–3 weeks): mode graph, LP on edges, executor hooks | high: directly targets 180°, cylinder, multi-phase; makes M searchable | combinatorial growth; needs good edge feasibility tests |
+| **B. Robust LP ranking**: per candidate, 16–32 perturbation samples (±2–5 mm, normal, μ, mass, CoM); rank by feasibility probability and worst-case margin | changes the prior | low (3–5 days) | medium-high: stops ranking 2 mm-window presses first; measurable against the perturbation table | the physically best press may still be narrow for a flat pad |
+| **C. Contact-implicit / cascaded trajectory optimisation** (MPCC, SCSP) for the inner loop | replaces CEM refinement | high (4–6 weeks) | medium: smoother plans, natural mode switches | numerical difficulty in 3D; solver dependence remains |
+| **D. Residual compliant controller** (impedance + force observation) under the planner | execution layer | medium (1–2 weeks sim; hardware later) | high for robustness of the edge press; required for any sim-to-real claim | adds a learned/tuned component to the claim |
+| **E. Policy distillation conditioned on (W, V, M)** from robustness-gated rollouts | adds learning | medium-high | only after A/B: the data generator must be robust first | premature; dilutes the planning claim |
+
+## 6. Recommended direction
+
+Primary strategy: **keep (W, V, M) as the interface and the LP as the cheap proposal; replace the fixed-K CEM by a contact-mode sequence search (A) with a robust LP ranking (B); keep CEM as the within-edge refinement; add the compliant execution layer (D) before any hardware.** Rationale: the measured failures (180°, cylinder, V+M on the turn, 2 mm press window) are all mode-sequencing or robustness failures, not representation failures; A and B attack them with the smallest new machinery and keep the information-gain test intact. Do not pursue C or E in the next cycle.
+
+Secondary: broaden teachers to table-top non-prehensile demonstrations from HOT3D / OakInk2 / TACO (contacts from hand–mesh proximity; forces optional) so that the turn task has more than one demonstration and the tool-mediated student has a tool-mediated teacher.
+
+## 7. Decisive experiments
+
+| experiment | baselines / controls | metric | expected if the hypothesis holds | go / no-go |
+|---|---|---|---|---|
+| E1 Robust prior (B) vs nominal prior, tumble, 20 seeds | nominal top-8; goal-only | held-out success; perturbation pass rate (5 conditions) | robust prior keeps ≥ 4/5 perturbation conditions on its best plan and raises held-out from 0.14 | go if held-out ≥ 0.25 and perturbation ≥ 4/5 on ≥ 10 seeds; otherwise the flat-pad press is the limit and a wider pad / compliant controller comes first |
+| E2 Mode-sequence search (A) on 180° turn and cylinder, equal rollout budget | fixed-K CEM (K = 3, 4); goal-only | held-out success; rollouts to first success; number of modes used | A solves 180° in ≥ 3/5 seeds with ≤ 768 rollouts; cylinder ≥ 1/3 | go if 180° ≥ 3/5; no-go on the cylinder means the LP needs end-face candidates |
+| E3 H2 with ten more turn seeds at 320 steps | task W+V+M; goal-only; mirrored | paired held-out, Fisher on seeds | demonstration ≥ goal-only, ≫ task | claim H2 on the turn only if paired p < 0.05 over 15 seeds |
+| E4 Second teacher source (HOT3D or OakInk2 table-top turn) | DexCanvas 9625 | same as E3 | same ordering with a different demonstration | if the ordering flips, the 9625 result is teacher-specific |
+| E5 Tool-mediated tumble with a tool-aware press (tip offset, lead) | jaw press | held-out success | ≥ 1/3 seeds with a grasped tool | otherwise drop tool tumbles from the claim and keep tool turns |
+
+Statistics: Wilson intervals on held-out rates; Fisher exact on seeds-with-a-success; paired sign test across seeds; report both horizons and both solvers.
+
+## 8. Action plan
+
+1. (now) Finish the running sweeps (turn with tools, family-balanced prior, two-tumble multi-phase); render and log; no new methods until E1–E2 are designed.
+2. (week 1) B: robust LP ranking + E1 on the tumble (20 seeds); perturbation table per plan.
+3. (weeks 2–4) A: contact-mode graph (stick / slide / off per contact, LP on edges), beam search with a rollout budget, CEM inside edges; E2 on 180° and the cylinder.
+4. (week 2, parallel) Importer for HOT3D / OakInk2 (hand + object pose + mesh → TeacherRecord, contacts from proximity); E4.
+5. (after E1) D: compliant / residual execution layer; perturbation table again.
+6. Do **not** build yet: RL / PPO or distillation (E), contact-implicit TO (C), new objects beyond cube / bar / cuboid / cylinder, hardware.
+
+## Final quality check
+
+1. Verdict stated first with the largest threat and the main risk — yes (§1).
+2. One falsifiable hypothesis separated from the vision — yes (§2).
+3. Measured results, failures and uncertainties separated; planning success never equated with held-out — yes (§3.3).
+4. Every cited paper has a title, year and link — yes (§4); claims from the reference review that could not be verified were left out.
+5. Every recommendation has a reason and a measurable criterion — yes (§6–§7).
