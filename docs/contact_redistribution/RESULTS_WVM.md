@@ -345,3 +345,19 @@ drift bound reject sliding plans), and that shows up as higher held-out success 
 teacher (same numbers, wrong side) is 0 / 20, so the gain is information, not the extra cost terms. **H2 is supported on the held-out
 metric at twenty seeds (p = 0.01) and not on the planning-time metric (p = 0.20)**; both statements go on the page. The same-object control
 (5.2 cm student cube) is running next.
+
+## Same-object control: the teacher's own 5.2 cm, 0.08 kg cube as the student object (cube_dc2, 5 seeds, CPU, 21:52)
+| arm | seeds with a planning success | held-out mean | per seed |
+|---|---|---|---|
+| goal_only | 0 / 5 (one plan generalises anyway) | 0.14 | 0 / 0 / 0 / 0 / 0.69 |
+| mirrored teacher W+V+M | 1 / 5 | 0.02 | 0 / 0 / 0 / 0 / 0.09 |
+| task W+V+M | 5 / 5 | 0.06 | 0.03 / 0.09 / 0.00 / 0.00 / 0.16 |
+| teacher W+V+M | 4 / 5 | 0.03 | 0.00 / 0.03 / 0.00 / 0.06 / 0.03 |
+
+On the teacher's own object the picture changes: the LP keeps 32 of 270 candidates (vs 30 for the big cube) and the arms seeded from them
+still find the press in 4–5 of 5 seeds, but the held-out rates are low for all arms and the teacher-derived spec is **not** better than the
+task-derived one (0.03 vs 0.06, overlapping). The light 5.2 cm cube can also be tipped by a side push with the pad's friction, which is why
+goal-only lands a 0.69 plan on one seed and the mirrored teacher is no longer at zero: the feasible set is wider for a light object, and
+the advantage of demonstration-derived constraints shrinks with it. So the cross-size result (8.7 cm, 0.30 kg: teacher > task, p = 0.01
+paired) is a case where the student's object makes the problem *harder* than the teacher's, and the constraints matter there; it is not an
+in-distribution advantage. Both tables go on the page.
