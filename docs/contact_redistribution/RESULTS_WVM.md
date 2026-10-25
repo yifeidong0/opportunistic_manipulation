@@ -202,3 +202,6 @@ bound) were 0.00 as well. Three pushes at this budget do not compose into a half
 and budget or a decomposition into two 90° turns with a re-approach. One larger attempt is queued after the P2d seeds (`p2e_yaw180_big`:
 K = 4, pop 64 × 12, goal-only / task V / teacher W+V+M) so that a 180° demo can be rendered if anything succeeds; otherwise the 180° task is
 reported as unsolved at this budget.
+180° seeds 1, 2 (16:26, 16:51): all arms 0.00; goal-only's best plans end 36° and 33° short on the median start, the V arms 43° short on
+seed 1. Three seeds, eight arms, no success: the half turn is unsolved at K = 3, 64 × 6. P2d (extra yaw / tumble / 180 seeds, bigger 180° attempt)
+started 16:51 on the CPU pool.
