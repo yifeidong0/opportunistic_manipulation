@@ -96,6 +96,7 @@ def main():
     exec_clip = "".join(video(e["mp4"], Path(e["mp4"]).name, e["caption"]) for e in json.loads((R / "p4_video.json").read_text())[:1]) if (R / "p4_video.json").exists() else ""
     tls = sorted(R.glob("demo_*_timeline.png"))
     exec_clip += "".join(img(f, f.name, "Contact redistribution over the phase-aligned clip, " + f.name.replace("demo_", "").replace("_timeline.png", "").replace("_", " ") + ": which contacts are active when (teacher fingers above, student pad and passive sources below), rotation about the task axis, and the pivot moment relative to each object's required onset moment (shaded band = W_required).") for f in tls[:2])
+    pipeline_img = img(R / "fig" / "pipeline.png", "pipeline.png", "The pipeline on the tumble: one demonstration → the constraints it implies → candidate contacts on the student's object screened by the LP → search in physics → the executed strategy.")
     p2_png = img(R / "p2_ablation.png", "p2_ablation.png", "Fraction of seeds with a success so far, per rollout, for every arm and task family.")
     yaw_table = YAW_TABLE
     p0 = sec_p0()
@@ -127,6 +128,7 @@ details {{ margin:.6rem 0; }} summary {{ cursor:pointer; color:var(--accent); fo
 <div class="grid1">{strategies}</div>
 
 <h2>2 · How a strategy is generated</h2>
+{pipeline_img}
 <div class="grid2">
 <div><h3>a · From the demonstration to constraints</h3>
 <p class="note">Per rotating phase we take the demonstrated object motion and contacts and compute three embodiment-free quantities: <b>W_required</b> — the moment the contacts must produce about the instantaneous support edge (gravity's moment at onset, the inertial headroom during the drive); <b>V</b> — the allowed object motion (rotation axis, angle, drift bound); <b>M</b> — what the student's contacts must do (one contact sticks as the pivot, one drives, allowed make/break count). The demonstrated finger forces are kept only as a diagnostic: they are the teacher's solution, not the requirement.</p>
