@@ -31,9 +31,9 @@ FACE_DIRS = np.array([[1, 0], [0, 1], [-1, 0], [0, -1]], float)   # outward norm
 
 def student_sources(cfg, wall_variant: str, effector: str = "jaw") -> list[ContactSource]:
     mu_w = 0.5 * (cfg["wall"]["static_friction"] + cfg["cuboids"][cfg["task"]["cuboid"]]["static_friction"])
-    src = [ContactSource("table", "passive", [0, 0, 1], 0.5, float("inf"), ["support_weight", "resist_translation", "stabilize_orientation", "maintain_pivot"])]   # the support edge is a pivot for tumbling
+    src = [ContactSource("table", "passive", [0, 0, 1], 0.5, float("inf"), ["support_weight", "resist_translation", "resist_rotation", "stabilize_orientation", "maintain_pivot"])]   # the support edge is a pivot for tumbling; friction resists rotation
     if wall_variant in ("wall", "corner", "ledge"):
-        src.append(ContactSource("wall", "passive", [0, -1, 0], mu_w, float("inf"), ["resist_translation", "maintain_pivot", "stabilize_orientation"]))
+        src.append(ContactSource("wall", "passive", [0, -1, 0], mu_w, float("inf"), ["resist_translation", "resist_rotation", "maintain_pivot", "stabilize_orientation"]))
     if wall_variant == "corner":
         src.append(ContactSource("corner_wall", "passive", [-1, 0, 0], mu_w, float("inf"), ["resist_translation", "maintain_pivot", "stabilize_orientation"]))
     if effector == "jaw":

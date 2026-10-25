@@ -1,0 +1,1 @@
+cr5_cube_flip_t9610b 6G --env bball -- python scripts/contact_redistribution/plan_and_rollout.py --backend cuda --cuboid cube_dc1 --effector jaw --wall none --goal flip:x:-90 --K 1 --tag _K1c_t9610 --teacher results/contact_redistribution/teacher/dexcanvas_9610 --methods functional functional_wrench
