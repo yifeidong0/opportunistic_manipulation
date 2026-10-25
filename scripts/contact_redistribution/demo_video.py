@@ -194,6 +194,8 @@ def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goa
     from bdex.envs import cube_contact_transfer as CCT
     d = json.loads((Path(run_dir) / "plans.json").read_text()); r = d["methods"][method]
     kw = dict(cuboid=d["cuboid"], effector=d["effector"], wall=d["wall"]); kw.update({"goal": d["goal"]} if d.get("goal") else {})
+    if d.get("goal_yaw_deg") and not d.get("goal"):
+        kw["goal_yaw_deg"] = float(d["goal_yaw_deg"])          # the 180-degree runs: the env's goal and success test must match the plan's
     cfg = CCT.load_config(); s0 = cfg["eval"]["heldout_seeds_start"]
     pf = Path(run_dir) / f"{method}_{r['best_graph'].replace('+', '_')}.json"; pe = json.loads(pf.read_text())["measured"]["per_env"].get("success", [])
     ok = [i for i, s_ in enumerate(pe) if s_]; idx = env_idx if env_idx is not None else (ok[0] if ok else 0)
