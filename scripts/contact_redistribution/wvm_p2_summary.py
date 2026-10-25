@@ -21,8 +21,8 @@ def wilson(k, n, z=1.96):
 
 def main():
     runs = {}
-    for f in sorted(glob.glob(str(PL / "*_p2c*" / "plans.json"))):
-        d = json.loads(Path(f).read_text()); task = Path(f).parent.name
+    for f in sorted(glob.glob(str(PL / "*_p2c*" / "plans.json")) + glob.glob(str(PL / "*_p2d*" / "plans.json"))):
+        d = json.loads(Path(f).read_text()); task = Path(f).parent.name.replace("_p2d_", "_p2c_")      # P2d = extra seeds of the corrected P2c protocol
         for m, r in d["methods"].items():
             pf = Path(f).parent / f"{m}_{r['best_graph'].replace('+', '_')}.json"
             sp = json.loads(pf.read_text())
@@ -33,7 +33,7 @@ def main():
     # group by task family (strip the seed suffix _s<k>)
     fam = {}
     for task, ms in runs.items():
-        base = task.rsplit("_s", 1)[0] if "_s" in task.rsplit("_p2c", 1)[-1] else task
+        base = task.rsplit("_s", 1)[0]
         fam.setdefault(base, []).append(ms)
     summary = {}
     for base, lst in fam.items():
@@ -50,7 +50,7 @@ def main():
                                       curve=np.mean([np.cumsum(v["curve"]) > 0 for v in vals if v["curve"]], 0).tolist() if any(v["curve"] for v in vals) else None)
     (R / "p2_ablation.json").write_text(json.dumps(summary, indent=1))
     # html
-    parts = ['<p class="note">Equal budget per arm (pop × iterations rollouts, same seeds); rollouts-to-first-success is read from the per-rollout success log '
+    parts = ['<p class="note">Families: <code>_p2c</code> = clean pass (CPU PhysX planning and held-out; the yaw family holds the corrected-drift-bound seeds, P2d seeds merge into it), <code>_p2ctight</code> = the one yaw seed that ran with the 2 cm drift bound (kept as the record of that finding), <code>_p2cg</code> = GPU replicate. Budget: tumble and bar 32 × 6, yaw 64 × 6, 180° 64 × 6.</p><p class="note">Equal budget per arm (pop × iterations rollouts, same seeds); rollouts-to-first-success is read from the per-rollout success log '
              '(exact, not per iteration). Held-out: 32 starts on the planning back-end; CPU column = re-check on 32 CPU PhysX starts where run. '
              'Arms: goal-only; task-derived constraints at levels V / V+M / W+V+M; teacher-derived constraints at the same levels; shuffled (mirrored) teacher at W+V+M.</p>']
     for base, arms in summary.items():

@@ -95,9 +95,11 @@ details {{ margin:.6rem 0; }} summary {{ cursor:pointer; color:var(--accent); fo
 <div class="take"><b>Status</b><ul id="status">
 <li>P0 WVM extraction checked on the synthetic yaw teacher and the two DexCanvas tumbles (§2).</li>
 <li>P1 LP relaxation: 0 / 4 known successful plans rejected on every case; selective for the tumble (30 of 270 candidates, all far-edge presses), permissive for the yaw (224 of 270) (§3).</li>
-<li>P2 first pass (tumble, CPU): only the arm seeded from the LP candidates found the tumble (seed 1: held-out 0.28, first success at rollout 29); the teacher arms scored 0 because of a scale bug in the teacher → student transfer, since fixed; the clean pass (P2c) is queued (§4).</li>
-<li>Yaw-with-wall regression found and fixed: the 40 N force stop made wall-yaw plans brittle (goal-only 0.12 with it, 0.91 without); the stop now applies to orientation goals only (§4).</li>
-<li>P3 cylinder and the 180° turn are queued; §6 has the first teacher-vs-student clip (tumble).</li></ul></div>
+<li>P2 clean pass, tumble (CPU, 3 seeds): only the two arms seeded from the LP-feasible candidates ever tumble the cube; the teacher-derived spec finds a success in 3/3 seeds (held-out 0.12), the task-derived in 1/3 (0.07); goal-only, V, V+M and the mirrored teacher: 0 in 18/18 seed-arms (§4). Bar: same direction, weaker.</li>
+<li>P2 clean pass, yaw 90° with wall (CPU, pop 64): goal-only 0.97 / 0.22, V-level 0.53 / 0.25, V+M and W+V+M 0 — constraints written for an easy-to-start rotation only remove working plans; a 2 cm drift bound copied from an airborne teacher removed all of them (seed 0, kept as its own row) (§4).</li>
+<li>Two executor/planner findings on the way: the 40 N force stop made wall-yaw plans brittle (goal-only 0.12 with it, 0.91 without) → orientation goals only; the V drift bound must not be tighter than what a pushed box needs (now ≥ 6 cm for yaw).</li>
+<li>Perturbation checks (±2 mm contact, ±0.1 friction, solver ×2): the teacher-seeded tumble press keeps 4/5 conditions, the task-seeded one 3/5; the flat-pad edge press has a ~2 mm window.</li>
+<li>Queued: 180° turn (3 + 2 seeds), extra yaw/tumble seeds, GPU replicate, P3 cylinder. §6 has five teacher-vs-student clips (tumble, open-table turn, corner turn, wall turn).</li></ul></div>
 
 <h2>1 · What is transferred</h2>
 <div class="eq">W_required: moment about the instantaneous pivot along the rotation axis  τ_pivot ∈ [τ_min, τ_max]  (τ_min = gravity moment about the pivot edge at onset, τ_max = 90th percentile of I·α − τ_g during the demonstrated drive), plus a bound on unwanted translation.<br>

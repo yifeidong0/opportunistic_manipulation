@@ -172,3 +172,26 @@ task's success region is 8 cm); V keeps the rotation axis and the fixed DoFs. Th
 unchanged). The P2c yaw / 180° CPU jobs already queued run with the tight bound (kept as the record of the finding); the corrected runs are
 queued after them as **P2d** (`jobs/p2d_yaw.txt`, pop 64 × 6, seeds 0–2). First-pass GPU yaw (pop 32): seed 0 goal-only 0.53, seed 1 0.00,
 all constrained arms 0 on all seeds.
+P2c yaw seed 0 (CPU, pop 64 × 6, tight 2 cm bound, 15:06): goal_only **0.91** (median 7°); every constrained arm 0.00 (medians 38–86°).
+This is the cleanest statement of the drift-bound problem: the same budget, same solver, and the constraint itself removes the solution.
+Seeds 1, 2 of the same queue run with the corrected bound (planner patched at 15:00, loaded at process start).
+P2c yaw seed 1 (corrected bound, 15:22): goal_only **0.97** (first success at rollout 285 of 384); task V = teacher V **0.53** (identical specs at
+the V level: same axis and fixed DoFs, same seed → same plan); V+M 0.00 / 0.00; W+V+M 0.00 / 0.00 (task W+V+M had its first planning success at
+rollout 142, earlier than goal-only, but its final plan does not generalise); shuffled 0.00. On the yaw task the constraints do not help and
+M hurts: the task's M (keep the driving contact through the drive, ≤ 4 transitions) penalises the two-push plans that turn the cuboid, and the
+airborne teacher has nothing to add. This is the expected H1-negative / H2-negative case for the yaw task (plan §5), now measured.
+P2c yaw seed 2 (corrected, 15:38): goal_only 0.22 (median 5.4° — the plan reaches the goal angle but drifts/tilts out of the region on most starts),
+task V = teacher V 0.25, V+M 0 / 0, W+V+M 0 / 0, shuffled 0. Corrected-bound yaw after two seeds: goal_only 0.97 / 0.22, V 0.53 / 0.25, the rest 0.
+The tight-bound seed-0 run is kept as `cuboid_01_jaw_wall_p2ctight_s0` (its own row); P2d adds corrected seeds 0, 3, 4 to the clean family.
+
+## Interim reading after the tumble, bar and yaw clean passes (15:45)
+| task | best arm | goal-only | reading |
+|---|---|---|---|
+| tumble (cube, plain table) | teacher W+V+M, success in 3/3 seeds during planning, held-out 0.12 | 0.00 (0/3) | H1 yes (the LP candidate set finds the far-edge press, nothing else does); H2 suggestive (teacher 3/3 vs task 1/3 seeds), not significant |
+| bar stand-up | teacher W+V+M 2/3 seeds, held-out 0.04 | 0.00 | same direction, weaker, plans not repeatable |
+| yaw 90° with wall | goal_only | 0.97 / 0.22 | H1 no, H2 no: an easy-to-start rotation needs no wrench screening, and M/W terms from a task description or an airborne teacher only remove working plans |
+
+Interpretation for the research question: the transfer helps exactly where physics has a narrow feasible set (a tumble needs a far-edge press
+with the pivot sticking) and is neutral-to-harmful where the feasible set is wide (a yaw push). The object-centric spec is the right carrier:
+the teacher's spec, adapted to the student's geometry, outperformed the task-derived spec on the tumble because its M/drift terms rule out
+sliding plans; the same terms, written for a yaw, rule out the two-push turn.
