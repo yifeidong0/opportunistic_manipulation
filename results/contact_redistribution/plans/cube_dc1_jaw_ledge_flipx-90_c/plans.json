@@ -189,7 +189,13 @@
      0.0,
      0.18933948874473572
     ]
-   ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/functional.mp4",
+    "success": false,
+    "yaw_err_deg": 23.283939361572266,
+    "fail": false
+   }
   },
   "functional_wrench": {
    "per_graph": [
@@ -324,7 +330,13 @@
      0.0,
      0.42964720726013184
     ]
-   ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/functional_wrench.mp4",
+    "success": false,
+    "yaw_err_deg": 90.00000762939453,
+    "fail": false
+   }
   },
   "task_informed": {
    "per_graph": [
@@ -459,7 +471,13 @@
      0.0,
      0.162385031580925
     ]
-   ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/task_informed.mp4",
+    "success": false,
+    "yaw_err_deg": 90.21295166015625,
+    "fail": false
+   }
   },
   "wrench_informed": {
    "per_graph": [
@@ -594,7 +612,13 @@
      0.0,
      0.30101364850997925
     ]
-   ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/wrench_informed.mp4",
+    "success": false,
+    "yaw_err_deg": 93.4776382446289,
+    "fail": false
+   }
   },
   "goal_only": {
    "per_graph": [
@@ -684,7 +708,13 @@
      0.0,
      0.18933948874473572
     ]
-   ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/goal_only.mp4",
+    "success": false,
+    "yaw_err_deg": 23.283939361572266,
+    "fail": false
+   }
   },
   "trajectory_only": {
    "per_graph": [
@@ -774,7 +804,109 @@
      0.0,
      -0.12200022488832474
     ]
-   ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/trajectory_only.mp4",
+    "success": false,
+    "yaw_err_deg": 26.31733512878418,
+    "fail": true
+   }
+  },
+  "direct_contact": {
+   "per_graph": [
+    {
+     "graph": "jaw_pad+table",
+     "cost": 1.63727867603302,
+     "planning_success": false,
+     "heldout": {
+      "n": 32,
+      "success_rate": 0.0,
+      "strict_yaw_rate": 0.0,
+      "yaw_err_deg_mean": 75.54039001464844,
+      "yaw_err_deg_median": 91.14134216308594,
+      "d_xy_mean": 0.10307857394218445,
+      "tilt_deg_mean": 69.07962799072266,
+      "fail_rate": 0.0625,
+      "wall_used_rate": 1.0,
+      "n_transitions_mean": 25.3125,
+      "max_f_robot_max": 141.8511505126953,
+      "max_f_wall_max": 184.50350952148438,
+      "physics_violation_rate": 0.0,
+      "unsafe_impulse_rate": 0.0625,
+      "yaw_progress_mean": 0.3645557165145874
+     },
+     "time_s": 178.39856934547424,
+     "P": [
+      [
+       0.0,
+       -0.7833954095840454,
+       0.1292167752981186,
+       -0.9866616129875183,
+       0.14359913766384125,
+       0.05999999865889549,
+       0.0,
+       0.1542477011680603
+      ],
+      [
+       0.0,
+       -0.7395748496055603,
+       0.19102999567985535,
+       0.6224430203437805,
+       0.12067583948373795,
+       0.05999999865889549,
+       0.0,
+       0.14649850130081177
+      ]
+     ]
+    }
+   ],
+   "best_graph": "jaw_pad+table",
+   "heldout": {
+    "n": 32,
+    "success_rate": 0.0,
+    "strict_yaw_rate": 0.0,
+    "yaw_err_deg_mean": 75.54039001464844,
+    "yaw_err_deg_median": 91.14134216308594,
+    "d_xy_mean": 0.10307857394218445,
+    "tilt_deg_mean": 69.07962799072266,
+    "fail_rate": 0.0625,
+    "wall_used_rate": 1.0,
+    "n_transitions_mean": 25.3125,
+    "max_f_robot_max": 141.8511505126953,
+    "max_f_wall_max": 184.50350952148438,
+    "physics_violation_rate": 0.0,
+    "unsafe_impulse_rate": 0.0625,
+    "yaw_progress_mean": 0.3645557165145874
+   },
+   "planning_success": false,
+   "P": [
+    [
+     0.0,
+     -0.7833954095840454,
+     0.1292167752981186,
+     -0.9866616129875183,
+     0.14359913766384125,
+     0.05999999865889549,
+     0.0,
+     0.1542477011680603
+    ],
+    [
+     0.0,
+     -0.7395748496055603,
+     0.19102999567985535,
+     0.6224430203437805,
+     0.12067583948373795,
+     0.05999999865889549,
+     0.0,
+     0.14649850130081177
+    ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_c/videos/direct_contact.mp4",
+    "success": false,
+    "yaw_err_deg": 23.21994972229004,
+    "fail": false
+   }
   }
  },
  "required_functions_task": {
