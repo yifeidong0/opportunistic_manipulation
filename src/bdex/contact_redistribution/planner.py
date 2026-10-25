@@ -177,7 +177,7 @@ class CEMPlanner:
                 face_p[0, face] += 0.6
             face_p[0] /= face_p[0].sum()
             mu[0] = [s_, h_, delta, 0.06, 0.0, w["elev"]]
-            sd[0] = [0.25, 0.08, 0.8, 0.04, sd[0][4], 0.25 if self.n_faces == 6 else 0.0]   # the horizontal direction is the least certain (fingers can pull)
+            sd[0] = [0.25, 0.08, 0.8, 0.04, sd[0][4], 0.35 if self.n_faces == 6 else 0.0]   # the horizontal direction is the least certain (fingers can pull)
         if m == "wrench_informed" and self.n_faces == 6:
             # physics-derived prior, no teacher: the wrench screen's cheapest feasible push family for this box and goal
             from bdex.contact_redistribution.wrench import wrench_prior
@@ -221,6 +221,10 @@ class CEMPlanner:
         p = w["a"] * half(tip) * tip + w["b"] * half(lat) * lat                   # contact point relative to the centre, world axes
         delta_w = float(np.arctan2(tip[1], tip[0]) + w["delta_rel"])
         if w["top"] and self.n_faces == 6:
+            # a finger pressing the outer region of the top face acts as a lever on the edge (its pad overhangs); the rigid pad must be
+            # placed AT the edge (a -> 1) for the same effect, so an outer-region press is snapped to the edge along the tipping direction
+            a = w["a"] if w["a"] < 0.4 else 1.0
+            p = a * half(tip) * tip + w["b"] * half(lat) * lat
             s_ = float(np.clip(p[0] / max(half(np.array([1.0, 0, 0])), 1e-6), -0.9, 0.9))
             h_ = float(np.clip((p[1] / max(half(np.array([0, 1.0, 0])), 1e-6) + 1) / 2, 0.15, 0.95))
             return 4, s_, h_, delta_w
