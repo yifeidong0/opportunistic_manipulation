@@ -159,7 +159,13 @@
      0.0,
      0.3182911276817322
     ]
-   ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/functional.mp4",
+    "success": false,
+    "yaw_err_deg": 89.99998474121094,
+    "fail": false
+   }
   },
   "functional_wrench": {
    "per_graph": [
@@ -264,7 +270,13 @@
      0.0,
      0.06714118272066116
     ]
-   ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/functional_wrench.mp4",
+    "success": false,
+    "yaw_err_deg": 90.0,
+    "fail": false
+   }
   },
   "task_informed": {
    "per_graph": [
@@ -369,7 +381,13 @@
      0.0,
      0.3223611116409302
     ]
-   ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/task_informed.mp4",
+    "success": false,
+    "yaw_err_deg": 89.99998474121094,
+    "fail": false
+   }
   },
   "wrench_informed": {
    "per_graph": [
@@ -474,7 +492,13 @@
      0.0,
      0.8578956723213196
     ]
-   ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/wrench_informed.mp4",
+    "success": false,
+    "yaw_err_deg": 11.740047454833984,
+    "fail": false
+   }
   },
   "goal_only": {
    "per_graph": [
@@ -544,7 +568,13 @@
      0.0,
      0.37012726068496704
     ]
-   ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/goal_only.mp4",
+    "success": false,
+    "yaw_err_deg": 90.0,
+    "fail": false
+   }
   },
   "trajectory_only": {
    "per_graph": [
@@ -614,7 +644,89 @@
      0.0,
      0.24774368107318878
     ]
-   ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/trajectory_only.mp4",
+    "success": false,
+    "yaw_err_deg": 90.52774047851562,
+    "fail": false
+   }
+  },
+  "direct_contact": {
+   "per_graph": [
+    {
+     "graph": "jaw_pad+table",
+     "cost": 5.499996185302734,
+     "planning_success": false,
+     "heldout": {
+      "n": 32,
+      "success_rate": 0.0,
+      "strict_yaw_rate": 0.0,
+      "yaw_err_deg_mean": 90.02826690673828,
+      "yaw_err_deg_median": 90.00567626953125,
+      "d_xy_mean": 0.0033051003701984882,
+      "tilt_deg_mean": 89.99996185302734,
+      "fail_rate": 0.0,
+      "wall_used_rate": 0.0,
+      "n_transitions_mean": 1.4375,
+      "max_f_robot_max": 10.746097564697266,
+      "max_f_wall_max": 0.0,
+      "physics_violation_rate": 0.0,
+      "unsafe_impulse_rate": 0.0,
+      "yaw_progress_mean": 7.152557373046875e-07
+     },
+     "time_s": 144.1194121837616,
+     "P": [
+      [
+       0.0,
+       -0.7803628444671631,
+       0.1560322642326355,
+       -0.9497839212417603,
+       0.0001708179188426584,
+       0.05999999865889549,
+       0.0,
+       0.08195507526397705
+      ]
+     ]
+    }
+   ],
+   "best_graph": "jaw_pad+table",
+   "heldout": {
+    "n": 32,
+    "success_rate": 0.0,
+    "strict_yaw_rate": 0.0,
+    "yaw_err_deg_mean": 90.02826690673828,
+    "yaw_err_deg_median": 90.00567626953125,
+    "d_xy_mean": 0.0033051003701984882,
+    "tilt_deg_mean": 89.99996185302734,
+    "fail_rate": 0.0,
+    "wall_used_rate": 0.0,
+    "n_transitions_mean": 1.4375,
+    "max_f_robot_max": 10.746097564697266,
+    "max_f_wall_max": 0.0,
+    "physics_violation_rate": 0.0,
+    "unsafe_impulse_rate": 0.0,
+    "yaw_progress_mean": 7.152557373046875e-07
+   },
+   "planning_success": false,
+   "P": [
+    [
+     0.0,
+     -0.7803628444671631,
+     0.1560322642326355,
+     -0.9497839212417603,
+     0.0001708179188426584,
+     0.05999999865889549,
+     0.0,
+     0.08195507526397705
+    ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx90_K1c/videos/direct_contact.mp4",
+    "success": false,
+    "yaw_err_deg": 90.0,
+    "fail": false
+   }
   }
  },
  "required_functions_task": {
