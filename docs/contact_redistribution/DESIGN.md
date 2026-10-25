@@ -1,3 +1,9 @@
+> **Status 2026-10-25 21:10.** This design note describes the original yaw task (cuboid_01 / cuboid_02, one wall or a corner). Since then the
+> config gained orientation goals (`--goal flip:<axis>:<deg>`, geodesic error, 0.12 m region), the objects `cube_dc1` (8.7 cm DexCanvas cube1),
+> `cube_dc2` (5.2 cm cube2, the teacher's own object), `bar_dc2`, `cyl_dc1` (lying cylinder, mesh atlas), the `ledge` fixture, compliant arm gains
+> for press goals and a force stop for orientation goals only. The transfer mechanism is now the (W, V, M) spec of `METHOD.md` §10. Everything
+> below about the yaw task geometry, the success test and the physics gates still holds.
+
 # Contact redistribution — design note
 
 ## Task (configs/contact_redistribution/cube_v0.yaml)

@@ -1,3 +1,7 @@
+> **2026-10-25 21:10.** This file covers the DexCanvas import and the orientation-goal (tumble) stage up to the morning of 2026-10-25. The
+> afternoon's (W, V, M) constraint-transfer stage — extraction checks, LP relaxation, the equal-budget ablation (ten tumble seeds, five yaw
+> seeds, 180°, cylinder), perturbation checks and the demo clips — is in `RESULTS_WVM.md`; the method in `METHOD.md` §10.
+
 # DexCanvas → borrowed dexterity: results log (started 2026-10-25 00:10 CEST)
 
 Autonomous 12 h session. Page: https://claude.ai/artifact/RudUPfmNgajjzfmUYr7F18. Code: `src/bdex/contact_redistribution/dexcanvas_import.py`,

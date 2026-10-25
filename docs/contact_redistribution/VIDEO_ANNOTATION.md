@@ -1,3 +1,8 @@
+> **Status 2026-10-25.** Still no real overhead cuboid videos. The primary teacher source became the DexCanvas dataset (MANO replays with
+> measured contact forces; importer `src/bdex/contact_redistribution/dexcanvas_import.py`, scan in `results/dexcanvas/scan.csv`). The schema below
+> stays the contract for real overhead videos if they arrive. Teacher rule from the user (2026-10-25): only non-prehensile table-top demonstrations
+> (pushing, pivoting, reorienting) are used as teachers; in-hand lifted turns are excluded.
+
 # Overhead human-video annotation schema (Track T1)
 
 Status (2026-10-23): **no real overhead cuboid videos exist in this checkout** (`video/` holds the ccom-dev mug /

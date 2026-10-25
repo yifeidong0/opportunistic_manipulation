@@ -1,6 +1,7 @@
 # Method: functional contact redistribution for a jaw gripper, grasped tools and the environment
 
-Updated 2026-10-25 (orientation goals, DexCanvas teachers, wrench priors, compliant pushing, evaluation protocol); results in
+Updated 2026-10-25 21:10 (orientation goals, DexCanvas teachers, wrench priors, compliant pushing, evaluation protocol; **§10: the (W, V, M)
+constraint-transfer stage, which supersedes the function-label priors of §5.2 as the transfer mechanism**); results in `RESULTS_WVM.md` (WVM stage),
 `RESULTS_DEXCANVAS.md` and `RESULTS_ZH.md`, current status in `HANDOFF.md`.
 
 This note is the method section for the `contact-redistribution` branch, written in paper style and matched to the
