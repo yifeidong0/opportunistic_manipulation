@@ -1,0 +1,10 @@
+# CPU re-verification of the diverse runs' best plans (32 held-out starts)
+cpuv2_spat   8G -- python scripts/dexcanvas/cpu_heldout.py results/contact_redistribution/plans/cube_dc1_tool-033_spatula_none_flipx-90_K1c wrench_informed
+cpuv2_spoon  8G -- python scripts/dexcanvas/cpu_heldout.py results/contact_redistribution/plans/cube_dc1_tool-031_spoon_none_flipx-90_K1c wrench_informed
+cpuv2_knife  8G -- python scripts/dexcanvas/cpu_heldout.py results/contact_redistribution/plans/cube_dc1_tool-032_knife_none_flipx-90_K1c wrench_informed
+cpuv2_bary   8G -- python scripts/dexcanvas/cpu_heldout.py results/contact_redistribution/plans/bar_dc2_jaw_none_flipy90_K1c wrench_informed
+cpuv2_t9610  8G -- python scripts/dexcanvas/cpu_heldout.py results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c_t9610 functional_wrench
+cpuv2_pop128 8G -- python scripts/dexcanvas/cpu_heldout.py results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c_pop128 wrench_informed
+cpuv2_corner 8G -- python scripts/dexcanvas/cpu_heldout.py results/contact_redistribution/plans/cube_dc1_jaw_corner functional
+cpuv2_baryaw 8G -- python scripts/dexcanvas/cpu_heldout.py results/contact_redistribution/plans/bar_dc2_jaw_wall functional
+cpuv2_cubeyaw 8G -- python scripts/dexcanvas/cpu_heldout.py results/contact_redistribution/plans/cube_dc1_jaw_none goal_only
