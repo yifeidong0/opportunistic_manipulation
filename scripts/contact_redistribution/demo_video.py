@@ -237,7 +237,7 @@ def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goa
         e = p if yaw_goal else _box_bottom_edge_pivot(dims, Rw, p, tip)[0]
         f = float(info["f_robot"][j]); lever = float(np.linalg.norm((cw - e)[:2])) if (kind == "press" or yaw_goal) else float(cw[2] - e[2])
         tag = int(runner.fol.current_tag()[j])
-        done_all = bool(runner.finished[j]) if hasattr(runner, "finished") else False
+        done_all = bool(runner.finished[j]) and tag < 0      # `finished` flips when the last phase is queued; tag -1 = no waypoint left
         if seg == "approach" and f >= 0.5:
             seg = "push"
         elif seg == "push" and done_all and f < 0.5:          # all phases executed (multi-push plans keep "push" between pushes)
