@@ -1,3 +1,14 @@
+# HANDOFF — 2026-10-25 16:10 CET (WVM stage in progress; this header supersedes the 10:45 version below)
+
+Read first: `docs/contact_redistribution/RESULTS_WVM.md` (every number of the (W,V,M) stage, chronological), `RESULTS_ZH.md` §11 (Chinese),
+new page https://claude.ai/artifact/9fa8YZJc8KcD8X68VL6i6e (`results/wvm_site`, builder `scripts/contact_redistribution/build_wvm_page.py`).
+Running queues (all under the guard): `queue-p2c-cpu` (180° seeds 1–2), then `queue-p2d-cpu` (yaw seeds 0,3,4; 180° seeds 3,4; tumble seeds 3,4;
+one bigger 180° attempt), GPU: first-pass 180° → `p2-rerun-s0` → `queue-p2c-tumble` (GPU replicate `_p2cg`) and `queue-p3` (cylinder).
+After they finish: `wvm_p2_summary.py`, `wvm_p3_summary.py`, `build_wvm_page.py`, publish to the artifact above (files in `results/wvm_site/media`).
+Demo clips: `demo_video.py` (see RESULTS_WVM.md for the pipeline); `jobs/demo_180.sh <run> <unit>` renders a 180° clip when a run has a success.
+Key findings so far: tumble — only LP-seeded arms succeed, teacher spec 3/3 seeds vs task 1/3; yaw — goal-only best, constraints neutral-to-harmful;
+two fixes on the way (force stop → orientation goals only; drift bound ≥ 6 cm for yaw); 180° unsolved at pop 64 × 6.
+
 # Handoff — contact redistribution (branch `contact-redistribution`), 2026-10-25 10:45 CET
 
 This note replaces the 2026-10-24 21:30 handoff. Nothing is running. Full logs of the night: `RESULTS_DEXCANVAS.md` (English, every
