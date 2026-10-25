@@ -99,3 +99,25 @@ the far-edge press works in a narrow geometric window (the pad must load the far
 the contact solver. This is the same fragility the earlier GPU-planned presses showed when re-checked on CPU; it is a property of the
 edge-press strategy with a flat pad, not of the prior. Reported as is; a robust tumble would need a press that tolerates ±2 mm
 (a wider pad, a ledge, or a slower loading), which is the student's execution problem, not the transfer's.
+
+### Queue change (14:00)
+The CPU pool is the faster solver for this problem size (a tumble job with 8 arms × 192 rollouts takes 7 min on 12 workers; the GPU batch takes
+32 min for the same job because the CEM is sequential in iterations and the batch is only 32 wide) and it is the primary verifier of the protocol,
+so the clean pass **P2c runs on the CPU pool** (`jobs/p2c_cpu.txt`: tumble, bar, yaw 90 at pop 64, yaw 180 at pop 64, seeds 0–2; one job at a
+time, 14 GB cap, started when the first-pass CPU queue is done). The GPU clean pass keeps running as a second-solver replicate with tag `_p2cg`
+after the first-pass GPU queue. Summary script groups by family, so both appear as separate rows.
+
+### Planning notes, WVM stage (thinking only; continues RESULTS_DEXCANVAS.md §5)
+- **What a distilled policy should be conditioned on.** Not on the teacher trajectory and not on the tool name, but on the (W_required, V, M)
+  spec of the phase: the required pivot-moment interval, the motion subspace (axis, angle, drift bound) and the contact requirements. These are
+  embodiment-free, low-dimensional (≈ 12 numbers per phase) and already computed by `wvm.py` from either a demonstration or a task description, so
+  one policy can serve both sources. The planner's rollouts give the (spec, object pose, proprioception) → action pairs; the LP candidate set
+  gives a dense auxiliary target (which contact family the policy should be heading for) that is cheaper than labelling contact graphs.
+- **Only robust plans are worth distilling.** The perturbation check above shows the seed-1 press dies under a 2 mm shift. A data generator
+  should emit a plan only if it keeps ≥ 50 % of its success under the five perturbations; otherwise the policy learns a solver artefact.
+  That filter is the real cost of "planner as data generator", not the rollouts.
+- **Where the agent decides.** (1) The number of phases = the number of rotating segments in V with distinct required-support modes (9611: 1,
+  9610: 2, the 180° turn: 2–3 because the wall must be released and re-found); (2) the priority of passive sources from the LP margin per
+  candidate (a wall that makes the yaw LP-feasible at 0.2 N outranks a plain-table push at 2 N); (3) the push family from the sign of the
+  required pivot moment and the fixture (press when τ_min > 0 and no fixture resists the rise; side push toward a ledge otherwise). All three
+  are readable from the spec and the atlas, so they can be rules first and a learned prior later, with the same interface.
