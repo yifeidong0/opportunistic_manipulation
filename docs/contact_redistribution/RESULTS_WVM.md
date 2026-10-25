@@ -431,3 +431,8 @@ Done so far (00:15):
   changes the chosen strategy (with the top-8 prior the far-edge press wins everywhere because it is the cheapest LP family).
 - Finding on the way: the earlier GPU-planned ledge successes (cube 0.44, bar 0.72) were 0.00 on the CPU and were top presses as well, so no
   ledge-specific strategy has been verified yet; first sweep seeds with the ledge / wall / corner / spatula are 0.00 for both arms.
+00:20 — Clips: bar flipped onto its side (task W+V+M seed 2 plan, a verified start), tumble against a 1.5 cm ledge (teacher W+V+M, sweep seed 1,
+held-out 0.06, verified start). Grid videos: `grid_tumble.mp4` (9611 → plain press / ledge / bar / task-derived) and `grid_turn.mp4` (9625 →
+open table / wall / corner / 180° baseline). Sweep so far: jaw + ledge 0.00 / 0.06, jaw + wall 0.00 / 0.00, jaw + corner 0.00, spatula /
+knife / spoon tumble 0.00 (the knife plan tumbles the planning start but no held-out start; the spatula press times out before reaching the
+edge) — tool-mediated tumbles are not delivered by the current tool executor.
