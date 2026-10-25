@@ -207,3 +207,22 @@ seed 1. Three seeds, eight arms, no success: the half turn is unsolved at K = 3,
 started 16:51 on the CPU pool.
 P2d yaw seed 0 (corrected bound, 17:08): goal_only 0.91, task V = teacher V 0.62, V+M 0 / 0, W+V+M 0 / 0, shuffled 0 — same ordering on a third seed.
 P2d yaw seed 3 (17:25): goal_only 0.34, task V = teacher V 0.38, V+M 0 / 0, W+V+M 0 / 0 (teacher W+V+M ends 15° short), shuffled 0.
+
+## Yaw 90° with wall, five corrected-bound seeds (P2c s1, s2 + P2d s0, s3, s4; CPU, 64 × 6; 17:42)
+| arm | seeds with a planning success | rollouts to first success (per seed) | held-out mean [Wilson 95 %] |
+|---|---|---|---|
+| goal_only | 5 / 5 | 285 / 249 / 47 / 148 / 286 | **0.53** [0.36, 0.69] |
+| task V = teacher V | 4 / 5 | – / 209 / 47 / 262 / 286 | 0.47 [0.31, 0.64] |
+| task V+M = teacher V+M | 1 / 5 | 47 | 0.00 |
+| task W+V+M | 4 / 5 | 142 / – / 180 / 23 / 270 | 0.00 |
+| teacher W+V+M | 2 / 5 | 137 / 38 | 0.00 |
+| shuffled teacher W+V+M | 0 / 5 | – | 0.00 |
+
+Reading. The V level is statistically indistinguishable from goal-only (its only information for a yaw is the axis and the fixed DoFs, which
+the goal carries too). The LP-seeded arms find a first success *earlier* in 3 of 4 seeds where both succeed (23 / 142 / 180 vs 148 / 285 / 47 —
+mixed), but their final plans never generalise: the M term (keep the driving contact, ≤ 4 transitions) and the W term pull the elite set
+toward one-contact plans that turn the cuboid on the planning start only. Per-seed held-out of the W+V+M arms is 0 on all five seeds, so this
+is not variance. H1 for the yaw: no; H2: no (teacher and task specs give the same V and the teacher W+V+M is not better than the task one).
+The prior (where to push) is not the bottleneck on a yaw; the cost terms written for a tumble are harmful here, and an honest method must
+either derive M from the task class (a yaw push may break contact between pushes) or drop M/W where the LP is permissive (224 / 270 feasible
+candidates was the P1 warning sign).
