@@ -301,3 +301,16 @@ Fisher exact, one-sided, on seeds with a planning success: teacher W+V+M vs goal
 **H2 is not established**: the teacher-derived spec is better on every summary (10/10 vs 7/10 seeds, 0.18 vs 0.08 held-out, earlier first
 success is *not* the case — median 97 vs 63 rollouts) but p = 0.11 / 0.09; the mirrored teacher at 0 / 10 shows the gain is not from the extra
 cost terms. Reported as "consistent with H2, under-powered at ten seeds"; a 0.05 claim would need ~20 seeds at this effect size.
+
+## Direction from the user (21:00) and what changes
+1. **No in-hand lifting teachers.** The yaw clips used DexCanvas 9596, an in-hand turn with the object lifted; that is the wrong kind of
+   demonstration for a parallel jaw and is being replaced. The local shards hold no table-top turning demonstration of a box (only the two
+   tumbles 9610 / 9611), so the remaining cube / cuboid shards (275, 300, 425, 600, 625, 850) are being downloaded and scanned for
+   pushing / pivoting demonstrations (object stays on the table, |yaw| > 45° or a tumble). The yaw teacher arms and the turn clips will
+   be redone with such a teacher; until then the yaw H2 result rests on the synthetic airborne teacher and is labelled as such.
+2. **Why the student object differs from the teacher's.** Not a designed out-of-distribution test: the student objects were the task set's
+   (12 cm cuboid_01 for the turn, 8.7 cm DexCanvas cube1 for the tumble) and the teacher is the cube DexCanvas has locally (5.2 cm cube2).
+   The spec is adapted to the student's geometry, so the size change is part of the claim, but a same-object control was missing. Added:
+   `cube_dc2` (5.2 × 5.2 × 5.1 cm, 0.08 kg, the 9611 teacher's own object) as a student object; tumble arms teacher / task W+V+M, mirrored,
+   goal-only on it for 5 seeds (`jobs/p2h_dc2.txt`, after the seeds 10–19 queue). The table will then read: same object (in-distribution) vs
+   8.7 cm cube (size shift).
