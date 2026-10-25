@@ -187,6 +187,8 @@ finds the right contact family and tips the object in the planning simulator; ro
 | setting | wrench_informed | other |
 |---|---|---|
 | cube_dc1 tumble with the **spatula** (plain table, K=1) | 0.03 (tips its planning start, median err 83°) | goal-only 0.00 |
+| cube_dc1 tumble with the **spoon** | 0.00 | goal-only 0.00 (median 56°) |
+| cube_dc1 tumble with the **knife** | 0.00 (median err 90°) | goal-only 0.00 |
 
 ### 4.3 Dataset-level phase statistics (`scripts/dexcanvas/batch_phases.py`, 698 rotating phases, 175 trajectories)
 | class | trajs | phases | median angle | airborne | fingers in contact | driving fingers | make/break events | sliding fraction | median peak force (N) | phases about the vertical |
