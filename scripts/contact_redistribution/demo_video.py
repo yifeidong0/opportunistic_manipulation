@@ -88,6 +88,10 @@ def teacher_frames(row, rec, phase, pre=0.7, post=0.35):
         if c["active"] and c["f_known"]:
             by_t.setdefault(round(c["t"], 4), []).append(c)
     R0 = rot[ia].as_matrix()
+    # drive window from the object's own motion (the phase bounds of the segmentation may include the approach): 5 % -> 95 % of the rotation
+    prog = np.array([rot_about(R0, rot[t].as_matrix(), axis) for t in range(ia, ib + 1)]); total = prog[-1] if abs(prog[-1]) > 1 else prog[np.argmax(np.abs(prog))]
+    frac = prog / total; k0 = int(np.argmax(frac >= 0.05)); k1 = int(np.argmax(frac >= 0.95)) if (frac >= 0.95).any() else len(frac) - 1
+    t0, t1 = ts[ia + k0], ts[ia + k1]; sgn = 1.0 if total >= 0 else -1.0     # report rotation and moment in the direction the object actually turned
     frames, meta = [], []
     for t in range(ia, ib + 1):
         art.set_qpos(np.asarray(hand["urdf_dof"][t], float))
@@ -118,7 +122,7 @@ def teacher_frames(row, rec, phase, pre=0.7, post=0.35):
             pc = Rw @ np.asarray(c["p_obj"]) + pw_; fc = Rw @ np.asarray(c["f_obj"]); tau += float(np.cross(pc - e, fc) @ axis); n_act += 1
         seg = "loading" if ts[t] < t0 else ("drive" if ts[t] <= t1 else "release")
         frames.append(np.asarray(im))
-        meta.append(dict(t=float(ts[t] - ts[ia]), rot=rot_about(R0, Rw, axis), tau=tau, contacts=[(f, float(np.linalg.norm(fw))) for f, fw in seen.items()], n_active=n_act, seg=seg))
+        meta.append(dict(t=float(ts[t] - ts[ia]), rot=sgn * rot_about(R0, Rw, axis), tau=sgn * tau, contacts=[(f, float(np.linalg.norm(fw))) for f, fw in seen.items()], n_active=n_act, seg=seg))
     segs = [[i for i, m in enumerate(meta) if m["seg"] == s] for s in ("loading", "drive", "release")]
     return frames, meta, segs
 
