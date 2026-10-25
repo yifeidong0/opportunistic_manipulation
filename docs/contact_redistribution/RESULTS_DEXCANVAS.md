@@ -95,7 +95,30 @@ So the CEM-over-patches planner would work unchanged for the cube and the bowl, 
 work (banana, drill): those need a second contact (the wall, or a two-phase plan) or a different task (yaw instead of tumble).
 
 ## 4. Results (filled in during the session)
-(pending)
+
+### 4.1 First tumble runs, stiff arm (v3a, 00:37–02:21): everything 0.00
+cube_dc1 ledge/none K=1, cube_dc1 ledge K=2, bar_dc2 ledge K=1/K=2, cube toward the robot K=1; methods functional (DexCanvas 9611 teacher),
+task-informed, goal-only, trajectory-only, direct contact, and the teacher-wrench prior: **held-out success 0.00 in every run**. Best median
+orientation errors: functional K=2 on the cube 42°, everything else 63–90° (no rotation at all on the bar).
+
+Why, found by hand-made rollouts (CPU, one env):
+1. The press family is never sampled by an unseeded CEM (face 4 ∧ h near the edge ∧ elevation > 0 ≈ 1 sample in 1,000 at 384 rollouts).
+2. With the seeded prior it is sampled, but the **arm is stiff**: the default PD gains (1e4 / 1e3) load about 40 N per millimetre of commanded
+   penetration, so any vertical press on the top face passes the 80 N limit within one control step (measured: 33 → 54 → 61 N in three steps
+   without the TCP moving; spikes of 93–178 N at first contact, independent of approach speed). The earlier "successful" hand-made presses
+   tumbled the cube with 158–178 N, which the v3 success rule now rejects.
+3. A pad pressing inside the footprint is a flat face press (load path straight into the table); the lever that the human finger exerts needs
+   the contact at or beyond the edge, but a rigid pad cannot act beyond the edge of an untilted box.
+4. A rising side push loses the edge within a centimetre (pad strip extends upward from the TCP); a slowly rising push (elev 0.1–0.2) with the
+   compliant arm tilts the cube by at most 12° and it falls back.
+5. The DexCanvas 95° tumble (traj_00009611, 0.3 s, 316°/s) is dynamic: the thumb's quasi-static torque about the pivot edge has the wrong sign,
+   so the motion is a flick, not a quasi-static lever. The quasi-static retargeting that works for the 90° yaw task does not carry the flick.
+
+Changes made (v3c): compliant arm gains for orientation goals (1e3 / 1e2: a slow press holds 7 N instead of 90 N), force-limited push
+waypoints (a push ends when the contact force exceeds 40 N), `--starts` multi-start CEM. Clean reruns of all tumble settings with the seven
+methods are queued (`jobs/cr_flip_v3c.txt`); until they finish, the honest tumble result is 0.00 for every method and every prior.
+
+### 4.2 (pending) v3c tumble runs and the multi-start yaw check
 
 ## 5. Planning notes (not implemented; requested as thinking only)
 - **Planner as privileged data generator → distillation.** The CEM plans are open-loop in parameters but closed-loop at phase boundaries from the measured

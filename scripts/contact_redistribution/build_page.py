@@ -810,6 +810,11 @@ parametrisation was generalised to six world-aware faces (top-face pressing with
 contact forces above 80 N. Two priors are compared with the same functional cost: the <b>teacher's measured drive wrench</b> (contact family + force
 direction, mapped relative to the goal's tipping direction) and a <b>wrench screen</b> computed from the box and the goal alone (below). Results for
 these runs are in section 4 (pipeline v3); their contact timelines and clips are there too.</p>
+<p class="note"><b>What the first runs taught (v3a, all 0.00).</b> An unseeded search never samples the press family. A seeded search samples it, but the arm's default
+position controller is stiff (about 40 N per millimetre of commanded penetration), so a vertical press passes the 80 N limit within one control step; a rigid pad
+inside the footprint presses the face flat instead of levering the edge; a rising side push leaves the edge within a centimetre. The DexCanvas 95° tumble itself is
+a 0.3 s flick whose quasi-static torque has the wrong sign. v3 therefore adds a compliant arm for orientation goals (a slow press holds 7 N) and force-limited
+push waypoints (40 N); the clean reruns are listed under v3 as they finish.</p>
 {img(Path("results/dexcanvas/wrench_screen.png"), "wrench_screen.png", "Wrench screen: smallest push force that starts the tip about the far bottom edge, per contact family and position, with and without the ledge; the pivot reaction must stay inside its friction cone. On a plain table only a press at the far top edge is feasible (5 N; the DexCanvas fingers used 3–5.5 N); the ledge makes a lifted side push feasible at 1.5 N.")}
 
 <p class="note"><b>Beyond boxes.</b> The categorical "face" of a push generalises to a categorical over surface <b>patches</b>: sample the mesh, cluster points with their normals,
