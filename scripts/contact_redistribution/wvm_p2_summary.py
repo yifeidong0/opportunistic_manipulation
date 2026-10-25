@@ -54,8 +54,12 @@ def main():
              '(exact, not per iteration). Held-out: 32 starts on the planning back-end; CPU column = re-check on 32 CPU PhysX starts where run. '
              'Arms: goal-only; task-derived constraints at levels V / V+M / W+V+M; teacher-derived constraints at the same levels; shuffled (mirrored) teacher at W+V+M.</p>']
     for base, arms in summary.items():
-        rows = "".join(f"<tr><td>{arm}</td><td>{a['seeds']}</td><td>{a['found']}/{a['seeds']}</td><td>{a['rtfs_median']:.0f}</td><td>{esc(a['rtfs_all'])}</td><td><b>{a['heldout_mean']:.2f}</b> [{a['heldout_ci'][0]:.2f}, {a['heldout_ci'][1]:.2f}]</td><td>{'–' if a['cpu_mean'] is None else f'{a['cpu_mean']:.2f}'}</td><td>{a['time_s'] / 60:.1f}</td></tr>".replace("{a['rtfs_median']:.0f}", f"{a['rtfs_median']:.0f}" if a['rtfs_median'] else "–")
-                       for arm, a in arms.items())
+        def row(arm, a):
+            rt = "%.0f" % a["rtfs_median"] if a["rtfs_median"] else "–"
+            cpu = "–" if a["cpu_mean"] is None else "%.2f" % a["cpu_mean"]
+            return ("<tr><td>%s</td><td>%d</td><td>%d/%d</td><td>%s</td><td>%s</td><td><b>%.2f</b> [%.2f, %.2f]</td><td>%s</td><td>%.1f</td></tr>"
+                    % (arm, a["seeds"], a["found"], a["seeds"], rt, esc(a["rtfs_all"]), a["heldout_mean"], a["heldout_ci"][0], a["heldout_ci"][1], cpu, a["time_s"] / 60))
+        rows = "".join(row(arm, a) for arm, a in arms.items())
         parts.append(f"<h3>{esc(base)}</h3><div class='tbl'><table><thead><tr><th>arm</th><th>seeds</th><th>seeds with a success during planning</th><th>rollouts to first success (median)</th><th>per seed</th><th>held-out success (mean, Wilson 95%)</th><th>CPU re-check</th><th>planner min</th></tr></thead><tbody>{rows}</tbody></table></div>")
     (R / "p2_ablation.html").write_text("".join(parts))
     # curves
