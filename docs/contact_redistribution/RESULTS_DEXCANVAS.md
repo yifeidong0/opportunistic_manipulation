@@ -135,9 +135,27 @@ object's centre with a nearly vertical direction (the human flick), and the comp
 Plain table (no ledge), same setting (03:04): **wrench_informed 0.53** (median error 9.3°, max force 33 N; plan: press face 4 at h = 0.9,
 s = −0.59, δ = 0.94 rad, elev 0.39, 16 cm). Every other method 0.00. So the tumble needs no fixture at all, only the right contact family.
 
+**Caveat (03:30):** the GPU-planned press plans do not tip the cube when replayed on CPU PhysX (one env, seed 100000: 92° error, 34 N peak).
+The press depends on the pad corner catching the top edge, which the two PhysX back-ends resolve differently. All orientation numbers are
+GPU-verified (32 held-out starts); the CPU replays are shown as failures where they fail.
+
 **Reading:** on the tumble, what transfers from the human is the *contact family* (press the far top edge), and a 40-line quasi-static screen
 recovers that family with the correct direction without any demonstration; the demonstration's direction is wrong for a rigid pad. This is the
 opposite of the yaw task, where goal-only search needed no prior at all. Remaining runs (no ledge, bar, K = 2, toward the robot) follow.
+
+### 4.3 Dataset-level phase statistics (`scripts/dexcanvas/batch_phases.py`, 698 rotating phases, 175 trajectories)
+| class | trajs | phases | median angle | airborne | fingers in contact | driving fingers | make/break events | sliding fraction | median peak force (N) | phases about the vertical |
+|---|---|---|---|---|---|---|---|---|---|---|
+| banana | 20 | 113 | 15° | 22% | 3 | 1 | 0 | 0.52 | 11.6 | 6% |
+| bowl | 19 | 58 | 12° | 0% | 3 | 1 | 3 | 0.62 | 89.4 | 22% |
+| cube1 | 40 | 141 | 10° | 49% | 3 | 1 | 2 | 0.48 | 37.3 | 12% |
+| cube2 | 40 | 150 | 11° | 39% | 3 | 2 | 0 | 0.72 | 10.9 | 18% |
+| cuboid2 | 20 | 62 | 13° | 34% | 2 | 1 | 1 | 0.63 | 25.6 | 18% |
+| power drill | 19 | 112 | 12° | 22% | 3 | 1 | 0 | 0.55 | 12.5 | 29% |
+| scissors | 17 | 62 | 13° | 16% | 4 | 1 | 4 | 0.64 | 56.7 | 18% |
+
+Rotations in DexCanvas are short (10–15° per phase), mostly about non-vertical axes, with one driving finger and half of the contact samples
+sliding: the human reorients by many small slip-and-regrasp steps, not by one clean push. Figures: `results/dexcanvas/phases_batch.png`, `phases_drivers.png`.
 
 ## 5. Planning notes (not implemented; requested as thinking only)
 - **Planner as privileged data generator → distillation.** The CEM plans are open-loop in parameters but closed-loop at phase boundaries from the measured

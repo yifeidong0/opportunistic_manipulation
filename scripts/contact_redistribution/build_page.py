@@ -311,7 +311,14 @@ def sec_dexcanvas():
             'The clean table-top demonstrations are two <b>cube tumbles</b> (90° about a horizontal axis, cube2, 5.2 cm): the thumb or index presses <b>down</b> on the far top '
             'edge (force elevation −75° to −89°, contact on the top face), then pushes the tilted edge forward while the table carries the weight. Lifted in-hand rotations '
             '(cube1, power drill, bowl) are multi-finger sequences with 5–15 make/break events each.</p>')
-    return note + tbl + f'<div class="clips">{"".join(clips)}</div><div class="grid2">{"".join(tls)}</div>'
+    batch = ""
+    if Path("results/dexcanvas/phases_batch.png").exists():
+        batch = ('<p class="note"><b>Across the dataset</b> (698 rotating phases from 175 trajectories, 7 object classes, 20–40 trajectories each): a rotating phase '
+                 'typically has 3 fingers in contact, one driving finger, half of the contact samples sliding, and the rotation axis is vertical in only 6–29% of phases; '
+                 'the bowl and the scissors show the largest forces (median peak 57–89 N) and the most make/break events per phase (3–4).</p>'
+                 + img(Path("results/dexcanvas/phases_batch.png"), "dc_phases_batch.png", "DexCanvas rotating phases per object class: fingers in contact, make/break events, sliding fraction, fraction of phases about the vertical (medians / means over phases)")
+                 + img(Path("results/dexcanvas/phases_drivers.png"), "dc_phases_drivers.png", "Which finger drives the rotation (fraction of rotating phases in which the finger's torque component along the rotation axis is positive)"))
+    return note + tbl + f'<div class="clips">{"".join(clips)}</div><div class="grid2">{"".join(tls)}</div>' + batch
 
 
 def sec_tools():
@@ -815,6 +822,9 @@ position controller is stiff (about 40 N per millimetre of commanded penetration
 inside the footprint presses the face flat instead of levering the edge; a rising side push leaves the edge within a centimetre. The DexCanvas 95° tumble itself is
 a 0.3 s flick whose quasi-static torque has the wrong sign. v3 therefore adds a compliant arm for orientation goals (a slow press holds 7 N) and force-limited
 push waypoints (40 N); the clean reruns are listed under v3 as they finish.</p>
+<p class="note"><b>Sim-to-sim caveat.</b> The successful presses were planned and verified on GPU PhysX (32 held-out starts). Replaying the same plans on CPU PhysX
+(the clips and timelines on this page) does not tip the cube: the press relies on the pad corner catching the cube's top edge, which the two PhysX back-ends resolve
+differently. The orientation results are therefore reported as GPU-verified, and the CPU replay is shown as a failure where it fails.</p>
 {img(Path("results/dexcanvas/wrench_screen.png"), "wrench_screen.png", "Wrench screen: smallest push force that starts the tip about the far bottom edge, per contact family and position, with and without the ledge; the pivot reaction must stay inside its friction cone. On a plain table only a press at the far top edge is feasible (5 N; the DexCanvas fingers used 3–5.5 N); the ledge makes a lifted side push feasible at 1.5 N.")}
 
 <p class="note"><b>Beyond boxes.</b> The categorical "face" of a push generalises to a categorical over surface <b>patches</b>: sample the mesh, cluster points with their normals,
