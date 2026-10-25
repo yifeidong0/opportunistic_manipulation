@@ -1,4 +1,4 @@
-# Handoff — contact redistribution (branch `contact-redistribution`), 2026-10-25 06:30 CET
+# Handoff — contact redistribution (branch `contact-redistribution`), 2026-10-25 10:45 CET
 
 This note replaces the 2026-10-24 21:30 handoff. Nothing is running. Full logs of the night: `RESULTS_DEXCANVAS.md` (English, every
 number), `RESULTS_ZH.md` §10 (Chinese). Page: https://claude.ai/artifact/RudUPfmNgajjzfmUYr7F18 (version 34; republish from
@@ -31,6 +31,17 @@ number), `RESULTS_ZH.md` §10 (Chinese). Page: https://claude.ai/artifact/RudUPf
 - Yaw task, multi-start CEM: splitting the population (16 plans × 4 starts) drops goal-only from 0.88 to 0.00; elite re-scoring changes nothing
   (cuboid_02 goal-only 0.00 at 6 iterations, 0.22 at 12). Search breadth is the binding constraint at 384 rollouts.
 
+## Added 08:10–10:45 (second block of the session)
+- **Evaluation caveat that changes the reading of the tumble results**: GPU PhysX results depend on the batch size (bar plan 0.72 / 0.63 / 0.25
+  for 32 / 8 / 1 envs on the same seeds); CPU PhysX re-checks of the clean tumble plans: 0.00, 0.06, 0.00, 0.00 and 0.75 (toward the robot).
+  Yaw plans transfer between solvers (cube open-table goal-only 1.00 on both), the edge press does not. Protocol: 32-env GPU number + CPU
+  re-check side by side (`scripts/dexcanvas/cpu_heldout.py`, shown in the page table), clips recorded inside the 32-env batch
+  (`scripts/contact_redistribution/rerecord_videos.py`; the successes reproduce there).
+- **Diverse runs** (`jobs/cr_diverse.txt`): spatula / spoon / knife pressing the cube 0.03 / 0.00 / 0.00; bar stood on its end 0.00;
+  population 128 0.03; second DexCanvas teacher (9610) 0.00; cube yaw corner functional 0.97 (table) / goal-only 1.00 / task-informed 1.00;
+  bar yaw with wall: only task-informed wall graph 0.28; cube yaw open table functional 1.00 / goal-only 1.00 / task-informed 0.66.
+  All ten DexCanvas overlay clips are on the page.
+
 ## What the demonstration contributed, honestly
 The DexCanvas tumble showed the contact family (press the far top edge) and that the human presses down at 3–5 N; the same family and the
 correct direction come out of a 40-line wrench screen with no demonstration, and the human's measured force direction (toward the centre,
@@ -39,8 +50,9 @@ hint that the physics screen reproduces. The reportable contribution is: effecto
 physics, with the demonstration as a sanity check of the family. State it that way.
 
 ## Next steps (priority)
-1. **Make the tumble robust**: 0.4–0.7 held-out with a single press is seed-limited. Try pop 128 (GPU memory allows) and a second phase that
-   corrects the yaw drift after the tumble (K=2 with the second push on the now-sideways face); add a lateral-drift penalty.
+1. **Make the tumble robust across solvers**: the only plan that passes CPU PhysX is the toward-the-robot press (0.75). Population 128 did not
+   help (0.03). Candidates: plan on CPU PhysX (PoolSim, 16 workers) or on a mixed batch of both back-ends; use the CPU re-check inside the
+   CEM selection (score elites on CPU); a second phase that corrects the drift after the tumble; a lateral-drift penalty.
 2. **Wrench screen as the proposal mechanism for all tasks**: run it on the yaw task (torque about z per unit push force with table friction)
    and use it in place of the teacher-based graph proposal; then the "functional" method is the screen + the demonstration's contact family.
 3. **Irregular objects in simulation**: load DexCanvas meshes (bowl, cube2, banana) as convex-decomposed actors, run the contact atlas as the

@@ -1,0 +1,11 @@
+{
+ "run": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c_t9610",
+ "method": "functional_wrench",
+ "backend": "physx_cpu",
+ "n": 32,
+ "success_rate": 0.0,
+ "yaw_err_median": 90.00000762939453,
+ "fail_rate": 0.0,
+ "max_f_robot": 0.0,
+ "gpu_success": 0.0
+}

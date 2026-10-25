@@ -162,8 +162,10 @@
    ],
    "video": {
     "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/functional.mp4",
+    "seed": 100000,
+    "backend": "physx_cuda_batch32",
     "success": false,
-    "yaw_err_deg": 90.0000228881836,
+    "yaw_err_deg": 90.00007629394531,
     "fail": false
    }
   },
@@ -273,8 +275,10 @@
    ],
    "video": {
     "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/functional_wrench.mp4",
+    "seed": 100000,
+    "backend": "physx_cuda_batch32",
     "success": false,
-    "yaw_err_deg": 90.00000762939453,
+    "yaw_err_deg": 90.00011444091797,
     "fail": false
    }
   },
@@ -384,9 +388,11 @@
    ],
    "video": {
     "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/task_informed.mp4",
+    "seed": 100000,
+    "backend": "physx_cuda_batch32",
     "success": false,
-    "yaw_err_deg": 93.82176208496094,
-    "fail": false
+    "yaw_err_deg": 109.29145050048828,
+    "fail": true
    }
   },
   "wrench_informed": {
@@ -495,8 +501,10 @@
    ],
    "video": {
     "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/wrench_informed.mp4",
-    "success": false,
-    "yaw_err_deg": 90.00057220458984,
+    "seed": 100003,
+    "backend": "physx_cuda_batch32",
+    "success": true,
+    "yaw_err_deg": 3.8193471431732178,
     "fail": false
    }
   },
@@ -571,8 +579,10 @@
    ],
    "video": {
     "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/goal_only.mp4",
+    "seed": 100000,
+    "backend": "physx_cuda_batch32",
     "success": false,
-    "yaw_err_deg": 90.00000762939453,
+    "yaw_err_deg": 90.00006866455078,
     "fail": false
    }
   },
@@ -647,8 +657,10 @@
    ],
    "video": {
     "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/trajectory_only.mp4",
+    "seed": 100000,
+    "backend": "physx_cuda_batch32",
     "success": false,
-    "yaw_err_deg": 93.82176208496094,
+    "yaw_err_deg": 122.59500122070312,
     "fail": false
    }
   },
@@ -723,8 +735,10 @@
    ],
    "video": {
     "path": "results/contact_redistribution/plans/cube_dc1_jaw_ledge_flipx-90_K1c/videos/direct_contact.mp4",
+    "seed": 100000,
+    "backend": "physx_cuda_batch32",
     "success": false,
-    "yaw_err_deg": 90.0000228881836,
+    "yaw_err_deg": 90.00006866455078,
     "fail": false
    }
   }

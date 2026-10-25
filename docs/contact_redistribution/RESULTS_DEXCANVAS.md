@@ -189,7 +189,7 @@ finds the right contact family and tips the object in the planning simulator; ro
 | cube_dc1 tumble with the **spatula** (plain table, K=1) | 0.03 (tips its planning start, median err 83°) | goal-only 0.00 |
 | cube_dc1 tumble with the **spoon** | 0.00 | goal-only 0.00 (median 56°) |
 | bar_dc2 **stood on its end** (flip:y:90, plain table) | 0.00 (nothing tips a 15 cm bar onto a 5 × 2.7 cm base with one press) | goal-only 0.00 |
-| cube_dc1 tumble, teacher traj_00009610 (ring/index press) | skipped: its phases require `resist_rotation`, which no student source listed; table and wall now provide it, rerun queued | |
+| cube_dc1 tumble, teacher traj_00009610 (ring/index press) | functional 0.00, functional_wrench 0.00 (GPU and CPU) after letting table/wall provide `resist_rotation` | the second human teacher does not help either |
 | cube_dc1 plain tumble, **population 128** (768 rollouts) | 0.03 (planning start tips; held-out median 80°) vs 0.38 at population 64 | goal-only 0.00 |
 | cube_dc1 **yaw +90°, corner** (two walls), teacher traj_00009596 | functional 0.97 (table) / 0.47 (wall) / 0.69 (corner wall) / 0.44 (both); task-informed 1.00 (table); goal-only 1.00 | the near-cube turns without any wall |
 | bar_dc2 **yaw +90°, wall** (15 × 5 cm bar), teacher traj_00009596 | functional 0.00 / 0.00; task-informed 0.00 (table) / **0.28** (wall graph); goal-only 0.00 (median 28°) | the long bar is the hardest yaw object so far; only the task-informed wall graph turns it |
@@ -200,6 +200,10 @@ CPU PhysX re-check of the diverse runs (32 starts; GPU batch number in brackets)
 (0.00), bar on its end 0.00 (0.00), population-128 cube tumble 0.03 (0.03), cube yaw corner functional 0.41 (0.69), bar yaw wall functional
 0.00 (0.00), cube yaw open table goal-only **1.00 (1.00)**. The yaw pushes transfer between solvers (the contact is a face push); the edge
 press does not. That separates the two task families cleanly: the planner's tumble successes are solver-fragile, its yaw successes are not.
+
+**Replay clips (10:30).** Re-recorded inside a 32-env GPU batch on the first held-out start each plan succeeded on: the successes reproduce
+(cube+ledge seed 100003, cube plain seed 100006 at 3.0°, bar seeds 100001/100011, cube toward the robot seed 100005), so the page now shows
+real successful tumbles with the backend and seed in the label; the single-env replays that failed are gone.
 
 ### 4.3 Dataset-level phase statistics (`scripts/dexcanvas/batch_phases.py`, 698 rotating phases, 175 trajectories)
 | class | trajs | phases | median angle | airborne | fingers in contact | driving fingers | make/break events | sliding fraction | median peak force (N) | phases about the vertical |

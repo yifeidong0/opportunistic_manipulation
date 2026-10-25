@@ -1,0 +1,241 @@
+{
+ "cuboid": "cube_dc1",
+ "effector": "jaw",
+ "wall": "none",
+ "proposer": "agent",
+ "goal_yaw_deg": -90.0,
+ "goal": "flip:x:-90",
+ "required_functions": {
+  "resist_rotation": 0.8,
+  "maintain_pivot": 1.0,
+  "permit_slip_release": 1.0,
+  "drive_rotation": 1.0,
+  "support_weight": 0.6
+ },
+ "teacher": "results/contact_redistribution/teacher/dexcanvas_9610",
+ "graphs": [
+  {
+   "graph_id": "jaw_pad+table",
+   "sources": [
+    "jaw_pad",
+    "table"
+   ],
+   "assignment": {
+    "resist_rotation": "table",
+    "maintain_pivot": "table",
+    "permit_slip_release": "jaw_pad",
+    "drive_rotation": "jaw_pad",
+    "support_weight": "table"
+   },
+   "rationale": "table friction alone must resist translation: weaker, expect translation",
+   "proposer": "agent"
+  }
+ ],
+ "budget": {
+  "pop": 64,
+  "iters": 6,
+  "K": 1,
+  "rollouts": 384,
+  "steps": 200,
+  "dist_max": 0.16,
+  "starts": 1,
+  "executor": "v3c: force-limited push (40 N), compliant arm for orientation goals, 6 faces + top press + elevation"
+ },
+ "git": "4e9cc77",
+ "teacher_source": "dexcanvas",
+ "teacher_crop": null,
+ "methods": {
+  "functional": {
+   "per_graph": [
+    {
+     "graph": "jaw_pad+table",
+     "cost": 5.500068187713623,
+     "planning_success": false,
+     "heldout": {
+      "n": 32,
+      "success_rate": 0.0,
+      "strict_yaw_rate": 0.0,
+      "yaw_err_deg_mean": 90.00005340576172,
+      "yaw_err_deg_median": 90.00006103515625,
+      "d_xy_mean": 1.319237253483152e-05,
+      "tilt_deg_mean": 90.00004577636719,
+      "fail_rate": 0.0,
+      "wall_used_rate": 0.0,
+      "n_transitions_mean": 0.75,
+      "max_f_robot_max": 6.7328386306762695,
+      "max_f_wall_max": 0.0,
+      "physics_violation_rate": 0.0,
+      "unsafe_impulse_rate": 0.0,
+      "yaw_progress_mean": 4.842877388000488e-07
+     },
+     "time_s": 145.7553515434265,
+     "P": [
+      [
+       4.0,
+       0.379501610994339,
+       0.6702141165733337,
+       0.44467031955718994,
+       0.0,
+       0.05999999865889549,
+       0.0,
+       0.4036675691604614
+      ]
+     ]
+    }
+   ],
+   "best_graph": "jaw_pad+table",
+   "heldout": {
+    "n": 32,
+    "success_rate": 0.0,
+    "strict_yaw_rate": 0.0,
+    "yaw_err_deg_mean": 90.00005340576172,
+    "yaw_err_deg_median": 90.00006103515625,
+    "d_xy_mean": 1.319237253483152e-05,
+    "tilt_deg_mean": 90.00004577636719,
+    "fail_rate": 0.0,
+    "wall_used_rate": 0.0,
+    "n_transitions_mean": 0.75,
+    "max_f_robot_max": 6.7328386306762695,
+    "max_f_wall_max": 0.0,
+    "physics_violation_rate": 0.0,
+    "unsafe_impulse_rate": 0.0,
+    "yaw_progress_mean": 4.842877388000488e-07
+   },
+   "planning_success": false,
+   "P": [
+    [
+     4.0,
+     0.379501610994339,
+     0.6702141165733337,
+     0.44467031955718994,
+     0.0,
+     0.05999999865889549,
+     0.0,
+     0.4036675691604614
+    ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c_t9610/videos/functional.mp4",
+    "success": false,
+    "yaw_err_deg": 90.00006866455078,
+    "fail": false
+   }
+  },
+  "functional_wrench": {
+   "per_graph": [
+    {
+     "graph": "jaw_pad+table",
+     "cost": 5.50008487701416,
+     "planning_success": false,
+     "heldout": {
+      "n": 32,
+      "success_rate": 0.0,
+      "strict_yaw_rate": 0.0,
+      "yaw_err_deg_mean": 90.00006103515625,
+      "yaw_err_deg_median": 90.00005340576172,
+      "d_xy_mean": 1.7746500816429034e-05,
+      "tilt_deg_mean": 90.00004577636719,
+      "fail_rate": 0.0,
+      "wall_used_rate": 0.0,
+      "n_transitions_mean": 1.5,
+      "max_f_robot_max": 21.201107025146484,
+      "max_f_wall_max": 0.0,
+      "physics_violation_rate": 0.0,
+      "unsafe_impulse_rate": 0.0,
+      "yaw_progress_mean": 6.392411887645721e-05
+     },
+     "time_s": 132.05761814117432,
+     "P": [
+      [
+       4.0,
+       -0.2778971493244171,
+       0.9442565441131592,
+       -0.957888126373291,
+       9.130476246355101e-05,
+       0.05999999865889549,
+       0.0,
+       0.05874861404299736
+      ]
+     ]
+    }
+   ],
+   "best_graph": "jaw_pad+table",
+   "heldout": {
+    "n": 32,
+    "success_rate": 0.0,
+    "strict_yaw_rate": 0.0,
+    "yaw_err_deg_mean": 90.00006103515625,
+    "yaw_err_deg_median": 90.00005340576172,
+    "d_xy_mean": 1.7746500816429034e-05,
+    "tilt_deg_mean": 90.00004577636719,
+    "fail_rate": 0.0,
+    "wall_used_rate": 0.0,
+    "n_transitions_mean": 1.5,
+    "max_f_robot_max": 21.201107025146484,
+    "max_f_wall_max": 0.0,
+    "physics_violation_rate": 0.0,
+    "unsafe_impulse_rate": 0.0,
+    "yaw_progress_mean": 6.392411887645721e-05
+   },
+   "planning_success": false,
+   "P": [
+    [
+     4.0,
+     -0.2778971493244171,
+     0.9442565441131592,
+     -0.957888126373291,
+     9.130476246355101e-05,
+     0.05999999865889549,
+     0.0,
+     0.05874861404299736
+    ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/cube_dc1_jaw_none_flipx-90_K1c_t9610/videos/functional_wrench.mp4",
+    "success": false,
+    "yaw_err_deg": 90.00006866455078,
+    "fail": false
+   }
+  }
+ },
+ "required_functions_task": {
+  "support_weight": 0.5,
+  "drive_rotation": 0.9,
+  "maintain_pivot": 0.9
+ },
+ "drive_wrench": {
+  "score": 1.7189645128561926,
+  "contact": "ring",
+  "force_world": [
+   -0.063,
+   -0.012,
+   -5.473
+  ],
+  "magnitude_N": 5.473529930372546,
+  "elevation_deg": -89.33201448136121,
+  "top": true,
+  "a": 0.6159202545655857,
+  "b": 0.2074301887355502,
+  "delta_rel": -3.0135128850119015,
+  "elev": 0.011658546655888724,
+  "h_side": 0.9,
+  "phase": 5,
+  "note": "a: offset along the tipping direction (+1 = far edge), b: lateral offset, delta_rel: horizontal force angle to the tipping direction"
+ },
+ "graphs_task": [
+  {
+   "graph_id": "jaw_pad+table",
+   "sources": [
+    "jaw_pad",
+    "table"
+   ],
+   "assignment": {
+    "support_weight": "table",
+    "drive_rotation": "jaw_pad",
+    "maintain_pivot": "table"
+   },
+   "rationale": "table friction alone must resist translation: weaker, expect translation",
+   "proposer": "agent"
+  }
+ ]
+}

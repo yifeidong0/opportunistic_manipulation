@@ -1,0 +1,237 @@
+{
+ "cuboid": "bar_dc2",
+ "effector": "jaw",
+ "wall": "none",
+ "proposer": "agent",
+ "goal_yaw_deg": 90.0,
+ "goal": "flip:y:90",
+ "required_functions": {
+  "drive_rotation": 1.0,
+  "permit_slip_release": 1.0,
+  "support_weight": 0.6
+ },
+ "teacher": "results/contact_redistribution/teacher/dexcanvas_9611",
+ "graphs": [
+  {
+   "graph_id": "jaw_pad+table",
+   "sources": [
+    "jaw_pad",
+    "table"
+   ],
+   "assignment": {
+    "drive_rotation": "jaw_pad",
+    "permit_slip_release": "jaw_pad",
+    "support_weight": "table"
+   },
+   "rationale": "table friction alone must resist translation: weaker, expect translation",
+   "proposer": "agent"
+  }
+ ],
+ "budget": {
+  "pop": 64,
+  "iters": 6,
+  "K": 1,
+  "rollouts": 384,
+  "steps": 200,
+  "dist_max": 0.16,
+  "starts": 1,
+  "executor": "v3c: force-limited push (40 N), compliant arm for orientation goals, 6 faces + top press + elevation"
+ },
+ "git": "46a6fcf",
+ "teacher_source": "dexcanvas",
+ "teacher_crop": null,
+ "methods": {
+  "wrench_informed": {
+   "per_graph": [
+    {
+     "graph": "jaw_pad+table",
+     "cost": 5.500024318695068,
+     "planning_success": false,
+     "heldout": {
+      "n": 32,
+      "success_rate": 0.0,
+      "strict_yaw_rate": 0.0,
+      "yaw_err_deg_mean": 90.00001525878906,
+      "yaw_err_deg_median": 90.00001525878906,
+      "d_xy_mean": 2.036645309999585e-05,
+      "tilt_deg_mean": 90.0,
+      "fail_rate": 0.0,
+      "wall_used_rate": 0.0,
+      "n_transitions_mean": 0.75,
+      "max_f_robot_max": 5.817956447601318,
+      "max_f_wall_max": 0.0,
+      "physics_violation_rate": 0.0,
+      "unsafe_impulse_rate": 0.0,
+      "yaw_progress_mean": 1.0803341865539551e-07
+     },
+     "time_s": 131.661967754364,
+     "P": [
+      [
+       4.0,
+       0.7536609172821045,
+       0.4863952696323395,
+       0.16570249199867249,
+       0.0,
+       0.05999999865889549,
+       0.0,
+       0.19390185177326202
+      ]
+     ]
+    }
+   ],
+   "best_graph": "jaw_pad+table",
+   "heldout": {
+    "n": 32,
+    "success_rate": 0.0,
+    "strict_yaw_rate": 0.0,
+    "yaw_err_deg_mean": 90.00001525878906,
+    "yaw_err_deg_median": 90.00001525878906,
+    "d_xy_mean": 2.036645309999585e-05,
+    "tilt_deg_mean": 90.0,
+    "fail_rate": 0.0,
+    "wall_used_rate": 0.0,
+    "n_transitions_mean": 0.75,
+    "max_f_robot_max": 5.817956447601318,
+    "max_f_wall_max": 0.0,
+    "physics_violation_rate": 0.0,
+    "unsafe_impulse_rate": 0.0,
+    "yaw_progress_mean": 1.0803341865539551e-07
+   },
+   "planning_success": false,
+   "P": [
+    [
+     4.0,
+     0.7536609172821045,
+     0.4863952696323395,
+     0.16570249199867249,
+     0.0,
+     0.05999999865889549,
+     0.0,
+     0.19390185177326202
+    ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/bar_dc2_jaw_none_flipy90_K1c/videos/wrench_informed.mp4",
+    "success": false,
+    "yaw_err_deg": 90.00001525878906,
+    "fail": false
+   }
+  },
+  "goal_only": {
+   "per_graph": [
+    {
+     "graph": "jaw_pad+table",
+     "cost": 5.5,
+     "planning_success": false,
+     "heldout": {
+      "n": 32,
+      "success_rate": 0.0,
+      "strict_yaw_rate": 0.0,
+      "yaw_err_deg_mean": 90.00001525878906,
+      "yaw_err_deg_median": 90.00001525878906,
+      "d_xy_mean": 1.1507587259984575e-05,
+      "tilt_deg_mean": 90.0,
+      "fail_rate": 0.0,
+      "wall_used_rate": 0.0,
+      "n_transitions_mean": 0.0,
+      "max_f_robot_max": 0.0,
+      "max_f_wall_max": 0.0,
+      "physics_violation_rate": 0.0,
+      "unsafe_impulse_rate": 0.0,
+      "yaw_progress_mean": 1.043081283569336e-07
+     },
+     "time_s": 137.94920682907104,
+     "P": [
+      [
+       0.0,
+       -0.25604715943336487,
+       0.44754207134246826,
+       0.13012386858463287,
+       0.007413532119244337,
+       0.05999999865889549,
+       0.0,
+       -0.23429836332798004
+      ]
+     ]
+    }
+   ],
+   "best_graph": "jaw_pad+table",
+   "heldout": {
+    "n": 32,
+    "success_rate": 0.0,
+    "strict_yaw_rate": 0.0,
+    "yaw_err_deg_mean": 90.00001525878906,
+    "yaw_err_deg_median": 90.00001525878906,
+    "d_xy_mean": 1.1507587259984575e-05,
+    "tilt_deg_mean": 90.0,
+    "fail_rate": 0.0,
+    "wall_used_rate": 0.0,
+    "n_transitions_mean": 0.0,
+    "max_f_robot_max": 0.0,
+    "max_f_wall_max": 0.0,
+    "physics_violation_rate": 0.0,
+    "unsafe_impulse_rate": 0.0,
+    "yaw_progress_mean": 1.043081283569336e-07
+   },
+   "planning_success": false,
+   "P": [
+    [
+     0.0,
+     -0.25604715943336487,
+     0.44754207134246826,
+     0.13012386858463287,
+     0.007413532119244337,
+     0.05999999865889549,
+     0.0,
+     -0.23429836332798004
+    ]
+   ],
+   "video": {
+    "path": "results/contact_redistribution/plans/bar_dc2_jaw_none_flipy90_K1c/videos/goal_only.mp4",
+    "success": false,
+    "yaw_err_deg": 90.00001525878906,
+    "fail": false
+   }
+  }
+ },
+ "required_functions_task": {
+  "support_weight": 0.5,
+  "drive_rotation": 0.9,
+  "maintain_pivot": 0.9
+ },
+ "drive_wrench": {
+  "score": 5.206958669238217,
+  "contact": "thumb",
+  "force_world": [
+   0.009,
+   0.859,
+   -3.014
+  ],
+  "magnitude_N": 3.1337983770900313,
+  "elevation_deg": -74.08961967919218,
+  "top": true,
+  "a": 0.669124802417457,
+  "b": 0.7859395467348554,
+  "delta_rel": -3.1007491715562674,
+  "elev": 0.27768852184260817,
+  "h_side": 0.9,
+  "phase": 5,
+  "note": "a: offset along the tipping direction (+1 = far edge), b: lateral offset, delta_rel: horizontal force angle to the tipping direction"
+ },
+ "graphs_task": [
+  {
+   "graph_id": "jaw_pad+table",
+   "sources": [
+    "jaw_pad",
+    "table"
+   ],
+   "assignment": {
+    "support_weight": "table",
+    "drive_rotation": "jaw_pad",
+    "maintain_pivot": "table"
+   },
+   "rationale": "table friction alone must resist translation: weaker, expect translation",
+   "proposer": "agent"
+  }
+ ]
+}
