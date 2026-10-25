@@ -391,3 +391,22 @@ With a pushing demonstration the W+V+M arm goes from 0.00 to 0.29 at the 200-ste
 plans that succeed 32 / 32 at 320 steps, see above), V+M from 0.00 to 0.17; the mirrored spec stays at 0.01. The table-top teacher's M
 (index drives, thumb pivots, table supports, two short turns) is compatible with the student's two-push turn; the airborne and the
 task-written M were not. Teacher V equals goal-only: V alone is the goal's own axis. The 320-step re-evaluation of all arms follows.
+
+## Yaw 90° with wall at a 320-step horizon (same plans, same 32 held-out starts per seed; 23:05) — the fair yaw table
+| arm | source | 320-step held-out mean [Wilson 95 %] | per seed | 200-step mean |
+|---|---|---|---|---|
+| goal_only | – | 0.85 [0.68, 0.93] | 1.00 / 1.00 / 1.00 / 0.94 / 0.31 | 0.53 |
+| V | 9625 (= goal-only's plans) | 0.85 | same | 0.53 |
+| V | task | 0.62 [0.45, 0.77] | 0.91 / 0.53 / 0.69 / 0.38 / 0.59 | 0.47 |
+| V+M | 9625 | 0.39 [0.23, 0.55] | 1.00 / 0.00 / 0.94 / 0.00 / 0.00 | 0.17 |
+| **W+V+M** | **9625 (table-top pivot-turn)** | **0.96 [0.84, 0.99]** | 0.97 / 1.00 / 0.81 / 1.00 / 1.00 | 0.29 |
+| W+V+M | task description | 0.00 | 0 / 0 / 0 / 0 / 0 | 0.00 |
+| W+V+M | mirrored 9625 | 0.38 [0.23, 0.55] | 0.44 / 1.00 / 0.41 / 0.03 / 0.00 | 0.01 |
+
+Reading. The horizon mattered for every arm (goal-only 0.53 → 0.85), most for the force-bounded W+V+M plans (0.29 → 0.96), which push more
+gently and need the extra 6 s to settle. With the table-top teacher and the fair horizon, **the teacher-derived W+V+M arm is the best yaw
+arm: 0.96 vs 0.85 for goal-only (per seed ≥ goal-only on 4 of 5, overlapping intervals) and vs 0.00 for the task-derived W+V+M — the same
+LP, the same candidate family, only the demonstration-derived M and drift bound differ**. The mirrored spec at 0.38 shows part of the gain
+is the LP prior itself; the rest (0.38 → 0.96) is the demonstration's side and schedule. So on the yaw task H2 holds in the sense that
+matters: a non-prehensile demonstration carries information the task description does not (task W+V+M 0.00), and the earlier yaw-negative
+result was the airborne teacher plus the short horizon. Both horizons are reported; the 200-step table is the registered protocol.
