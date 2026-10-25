@@ -135,9 +135,9 @@ object's centre with a nearly vertical direction (the human flick), and the comp
 Plain table (no ledge), same setting (03:04): **wrench_informed 0.53** (median error 9.3°, max force 33 N; plan: press face 4 at h = 0.9,
 s = −0.59, δ = 0.94 rad, elev 0.39, 16 cm). Every other method 0.00. So the tumble needs no fixture at all, only the right contact family.
 
-**Caveat (03:30):** the GPU-planned press plans do not tip the cube when replayed on CPU PhysX (one env, seed 100000: 92° error, 34 N peak).
-The press depends on the pad corner catching the top edge, which the two PhysX back-ends resolve differently. All orientation numbers are
-GPU-verified (32 held-out starts); the CPU replays are shown as failures where they fail.
+**Caveat (03:30):** the plain-table plan re-verified on 32 CPU PhysX held-out starts: **0.25** success (GPU 0.53), median error 90°, one start
+at 82 N (`cpu_heldout_wrench_informed.json`). The press depends on the pad corner catching the top edge, which the two PhysX back-ends resolve
+differently. All orientation numbers are GPU-verified; the single-start CPU replays in the clips fail where they fail.
 
 **Reading:** on the tumble, what transfers from the human is the *contact family* (press the far top edge), and a 40-line quasi-static screen
 recovers that family with the correct direction without any demonstration; the demonstration's direction is wrong for a rigid pad. This is the
