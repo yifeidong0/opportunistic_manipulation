@@ -1,4 +1,10 @@
-# HANDOFF — 2026-10-26 00:50 CET (night session in progress; supersedes every header below)
+# HANDOFF — 2026-10-26 01:45 CET (night session in progress; supersedes every header below)
+
+**Page standard (CLAUDE.md, 2026-10-26):** `docs/contact_redistribution/REPORT.md` is the authoritative research report (8 sections: verdict,
+question, evidence, related work, alternatives, recommendation, decisive experiments, action plan); the page is generated from it by
+`scripts/contact_redistribution/build_report_page.py` (left TOC, videos/figures as evidence, expandable blocks, cited links). Edit the report,
+rebuild, publish to https://claude.ai/artifact/9fa8YZJc8KcD8X68VL6i6e with the media files listed by `grep -o 'media/[^"]*' results/wvm_site/index.html`.
+`build_wvm_page.py` (process-story layout) is superseded.
 
 Page is now a process story (v26): §1 one demonstration → many strategies (grid videos `results/wvm/grid_tumble.mp4`, `grid_turn.mp4`; manifests
 `results/wvm/grids.json`, `strategies.json`), §2 pipeline with figures (`results/wvm/fig/*/atlas.png`, `cem.png`, `*_timeline.png`, `pipeline.png`),
