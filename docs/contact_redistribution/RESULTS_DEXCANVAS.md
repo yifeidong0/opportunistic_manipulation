@@ -118,7 +118,23 @@ Changes made (v3c): compliant arm gains for orientation goals (1e3 / 1e2: a slow
 waypoints (a push ends when the contact force exceeds 40 N), `--starts` multi-start CEM. Clean reruns of all tumble settings with the seven
 methods are queued (`jobs/cr_flip_v3c.txt`); until they finish, the honest tumble result is 0.00 for every method and every prior.
 
-### 4.2 (pending) v3c tumble runs and the multi-start yaw check
+### 4.2 First tumble success (02:46): the physics prior, not the demonstration
+cube_dc1, ledge, K = 1, compliant arm + force-limited push, 64 × 6 rollouts per graph, 32 held-out starts:
+
+| method | prior | jaw+table | jaw+table+ledge | plan found |
+|---|---|---|---|---|
+| **wrench_informed** (screen, no teacher) | far-edge top press, elev 0.67, toward +y | **0.16** (median err 90°, 16% complete) | **0.34** (median err 17°) | press face 4 at h = 0.9, δ ≈ 1.0 rad, elev 0.7–0.8, 15–16 cm, max force 46–67 N, no impulses |
+| functional_wrench (teacher drive wrench) | corner press toward the centre, elev 0.28 | 0.00 | 0.00 | – |
+| functional, task-informed, goal-only, trajectory-only, direct contact | none / teacher labels | 0.00 | 0.00 | – |
+
+The CEM finds the tumble in its first iteration from the screen prior (cost 5.5 → 0.3) and never from the others. The ledge is not touched in
+the successful plans (wall_used 0.00): the press alone tips the cube, the +0.18 difference between the two graphs is sampling variance
+(each plan is scored on one start; see the multi-start fix). The teacher's measured wrench, mapped goal-relative, points the press toward the
+object's centre with a nearly vertical direction (the human flick), and the compliant pad cannot tumble the cube that way.
+
+**Reading:** on the tumble, what transfers from the human is the *contact family* (press the far top edge), and a 40-line quasi-static screen
+recovers that family with the correct direction without any demonstration; the demonstration's direction is wrong for a rigid pad. This is the
+opposite of the yaw task, where goal-only search needed no prior at all. Remaining runs (no ledge, bar, K = 2, toward the robot) follow.
 
 ## 5. Planning notes (not implemented; requested as thinking only)
 - **Planner as privileged data generator → distillation.** The CEM plans are open-loop in parameters but closed-loop at phase boundaries from the measured
