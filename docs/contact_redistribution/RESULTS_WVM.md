@@ -285,4 +285,4 @@ with an integer seed to reproduce the pool's held-out starts. Every clip now sho
 GPU replicate yaw seed 1 (20:25): goal_only 0.56, task V 0.09, teacher V 0.12 (identical specs, the GPU batch is not bit-reproducible), the rest 0 —
 same ordering as the CPU (0.97 / 0.53 / 0). Tumble seeds 5–9 queued on the idle CPU pool (`jobs/p2f_tumble.txt`, tag `_p2c`) to bring the H2
 test to ten seeds.
-GPU replicate yaw seed 2 (20:14): wvm_task_V 0.75, wvm_task_VM 0.00, wvm_task_WVM 0.00, wvm_teacher_V 0.53, wvm_teacher_VM 0.00, wvm_teacher_WVM 0.00, wvm_shuffled_WVM 0.00, goal_only 0.25, . Three GPU seeds agree with the CPU ordering.
+GPU replicate yaw seed 2 (20:14): wvm_task_V 0.75, wvm_task_VM 0.00, wvm_task_WVM 0.00, wvm_teacher_V 0.53, wvm_teacher_VM 0.00, wvm_teacher_WVM 0.00, wvm_shuffled_WVM 0.00, goal_only 0.25, . Over three GPU seeds: goal-only 0.53, task V 0.44, teacher V 0.37, V+M and W+V+M 0 — V ≈ goal-only and the M/W terms kill the plans, as on the CPU.
