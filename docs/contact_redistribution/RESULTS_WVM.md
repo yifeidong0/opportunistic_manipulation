@@ -195,3 +195,10 @@ Interpretation for the research question: the transfer helps exactly where physi
 with the pivot sticking) and is neutral-to-harmful where the feasible set is wide (a yaw push). The object-centric spec is the right carrier:
 the teacher's spec, adapted to the student's geometry, outperformed the task-derived spec on the tumble because its M/drift terms rule out
 sliding plans; the same terms, written for a yaw, rule out the two-push turn.
+
+### 180° turn (cuboid_01 with wall, K = 3, CPU, pop 64 × 6, corrected bound; 16:02)
+Seed 0: every arm 0.00, goal-only included (median error 119°, i.e. the best plan turns about 60°); the first-pass GPU seeds (pop 32, tight
+bound) were 0.00 as well. Three pushes at this budget do not compose into a half turn against one wall; the task needs either more phases
+and budget or a decomposition into two 90° turns with a re-approach. One larger attempt is queued after the P2d seeds (`p2e_yaw180_big`:
+K = 4, pop 64 × 12, goal-only / task V / teacher W+V+M) so that a 180° demo can be rendered if anything succeeds; otherwise the 180° task is
+reported as unsolved at this budget.

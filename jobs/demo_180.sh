@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # render the 180-degree demo as soon as the first clean-pass 180 seed has an arm with held-out successes
-RUN=results/contact_redistribution/plans/cuboid_01_jaw_wall_180_p2c_s0
-until [ -f $RUN/plans.json ] && ! systemctl --user is-active --quiet bdex-p2c_yaw180_s0; do sleep 30; done
-M=$(python - <<'PY'
-import json; d=json.load(open("results/contact_redistribution/plans/cuboid_01_jaw_wall_180_p2c_s0/plans.json"))
+RUN=${1:-results/contact_redistribution/plans/cuboid_01_jaw_wall_180_p2c_s0}; UNIT=${2:-bdex-p2c_yaw180_s0}
+until [ -f $RUN/plans.json ] && ! systemctl --user is-active --quiet $UNIT; do sleep 60; done
+export RUN; M=$(python - <<'PY'
+import json; d=json.load(open(__import__("os").environ["RUN"]+"/plans.json"))
 best=max(d["methods"].items(), key=lambda kv: kv[1]["heldout"]["success_rate"]); print(best[0] if best[1]["heldout"]["success_rate"]>0 else "")
 PY
 )
