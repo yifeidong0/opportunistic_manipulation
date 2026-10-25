@@ -1,5 +1,8 @@
 # Method: functional contact redistribution for a jaw gripper, grasped tools and the environment
 
+Updated 2026-10-25 (orientation goals, DexCanvas teachers, wrench priors, compliant pushing, evaluation protocol); results in
+`RESULTS_DEXCANVAS.md` and `RESULTS_ZH.md`, current status in `HANDOFF.md`.
+
 This note is the method section for the `contact-redistribution` branch, written in paper style and matched to the
 code in `src/bdex/contact_redistribution/` (file names in brackets). Quaternions are wxyz; `T_XY` is the pose of Y in X.
 Frames: `world` (z up, table top at z = 0), `object` (cuboid body frame, x along L, y along W, z along H, origin at the
@@ -23,7 +26,14 @@ Let x_B = (p_B, q_B, v_B, ω_B) be the measured state of B. Success is a predica
 with physics gates that mark an episode as failed: ‖v_B‖ > 2 m/s (explosion), any contact force > 80 N (unsafe
 impulse), B fallen or out of the workspace, or the tool slipping in the grasp by more than 5 cm or 30°. A 5° yaw
 tolerance is reported as a stricter diagnostic. B is only ever moved by contact; nothing is teleported inside an
-episode.
+episode. Since v3 (2026-10-25) an unsafe impulse or a physics violation is never a success, even if the hold predicate is met later.
+
+**Orientation goals (v3).** The task family also contains tumbles: `goal = flip:<axis>:<deg>` asks for a rotation about a body axis
+(x or y) by ±90°, i.e. the object ends on an adjacent face (cube) or on its side (flat bar). The goal orientation is q_goal = q₀ ⊗ q(axis, Δ),
+the error is the geodesic angle 2 arccos|⟨q_B, q_goal⟩| ≤ 10°, "tilt" is the angle between the body axis that should point up at the goal and
+e_z (≤ 5°), the xy region is 12 cm (tumbling moves the centroid by about half an edge), and the "fell" gate drops its tilt condition. Objects
+for this family: `cube_dc1` (8.7 × 8.7 × 8.1 cm, DexCanvas cube1 extents) and `bar_dc2` (15.1 × 5.2 × 2.7 cm); fixture `ledge` = the wall at
+1.5 cm height (a pivot stop, not a barrier).
 
 ## 2. Teacher record and functional contact phases
 
@@ -81,8 +91,8 @@ a fixed world normal for passive planar sources (table e_z, wall −e_y, corner 
 transmissible force bound (60 N for the jaw pad, 20 N for a tool, ∞ for passive sources, enforced by the 80 N gate)
 and the set F(s) of functions it can provide:
 
-    table:        {support_weight, resist_translation, stabilize_orientation}
-    wall, corner: {resist_translation, maintain_pivot, stabilize_orientation}
+    table:        {support_weight, resist_translation, resist_rotation, stabilize_orientation, maintain_pivot}   (the support edge is a pivot)
+    wall, corner: {resist_translation, resist_rotation, maintain_pivot, stabilize_orientation}
     jaw / tool:   {drive_rotation, resist_translation, permit_slip_release}
 
 A contact graph G = (S_G, a_G) is a subset S_G of sources containing the active source and the table, together with an
@@ -94,16 +104,28 @@ resist_translation and maintain_pivot to the wall. Graphs are candidates only; p
 ## 4. Plan parameterisation and the state-conditioned reference controller
 
 [`executor.py: PlanRunner, WaypointFollower`] A student plan is a sequence of K push phases (K = 2 for 90°, K = 3 for
-180°). Phase k has parameters
+180°, K = 1 or 2 for tumbles). Phase k has parameters
 
-    θ_k = (face_k ∈ {0,1,2,3},  s_k ∈ [−0.9, 0.9],  h_k ∈ [0.15, 0.9],  δ_k ∈ [−1, 1] rad,  d_k ∈ [0, 0.16] m,  ψ_k ∈ [−π, π]),
+    θ_k = (face_k ∈ {0..5},  s_k ∈ [−0.9, 0.9],  h_k ∈ [0.15, 0.9] (top press: [0.05, 0.95]),  δ_k ∈ [−1, 1] rad,
+           d_k ∈ [0, 0.16] m,  ψ_k ∈ [−π, π],  e_k ∈ [−0.3, 1.0] rad),
 
-face = which vertical face of B is contacted (outward object normals e_x, e_y, −e_x, −e_y), s = lateral position along
-the face as a fraction of its half-length, h = contact height as a fraction of H, δ = push direction relative to the
-inward face normal, d = push distance, ψ = yaw of the effector about the vertical relative to the push direction
-(tools only; the jaw always pushes with its leading outer finger face, ψ ≡ 0). Phase k is instantiated from the
-measured object pose (p_B, R_B) at the moment it starts (closed loop at phase boundaries):
+face = which body face of B is contacted (outward body normals ±e_x, ±e_y, ±e_z), s = lateral position along the face as
+a fraction of its half-length, h = contact height as a fraction of the object's current height (side faces) or the position
+across the top face (top press), δ = push direction relative to the inward face normal, d = push distance, ψ = yaw of the
+effector about the vertical relative to the push direction (tools only; the jaw always pushes with its leading outer finger
+face, ψ ≡ 0), e = elevation of the push direction (v3; searched only for orientation goals, 0 for yaw tasks). Phase k is
+instantiated from the measured object pose (p_B, R_B) at the moment it starts (closed loop at phase boundaries). Since v3
+the contact geometry is built in the **world** frame from the measured orientation, so the same parametrisation serves the
+object upright and after a tumble: with n_w = R_B n_face, its horizontal part n_h, the tangent t = e_z × n_h and the box
+half-extents along a world direction a(d) = Σ_i ½ dims_i |R_B^T d|_i,
 
+    side face (|n_w,z| < 0.5):  c = p_B + n_h a(n_h) + t s_k a(t) + e_z (h_k − ½) · 2 a(e_z),
+                                u = R_z(δ_k)(−n_h) rotated up by e_k   (u_z = sin e_k),
+    top face  (n_w,z ≥ 0.5):    c = p_B + e_z a(e_z) + e_x s_k a(e_x) + e_y (2 h_k − 1) a(e_y),
+                                u = sin e_k (cos δ_k, sin δ_k, 0) − cos e_k e_z     (press from above, tilted toward δ_k),
+    bottom face (n_w,z ≤ −0.5): rejected for this phase.
+
+For the yaw task (faces 0–3 while upright) this reduces to the original form
     contact point  c = p_B + R_B ( n_face · a_face + t_face · s_k · b_face + e_z (h_k − ½) H ),
     push direction u = R_z(δ_k) (−R_B n_face),  u_z = 0,
     TCP yaw        γ = atan2(u_x, −u_y) + ψ_k,   so that  y_tcp = u when ψ_k = 0,
@@ -119,7 +141,14 @@ from geometry: the leading finger face for the jaw, and for a tool
 the maximum over the tool's collision vertices V_tool (TCP frame) that lie inside the cuboid's height band at the
 planned TCP height. Four waypoints are then appended: transit at the clearance height z_clear (10 cm for the jaw;
 wall height + z_tip + 3 cm for a tool), pre-contact c − u(ℓ + 3 cm), push end c + u(d_k − ℓ) at speed v_k = 0.06 m/s,
-and retreat. After the last phase the TCP retreats upward and idles so that the success predicate can hold.
+and retreat. After the last phase the TCP retreats upward and idles so that the success predicate can hold. For a top
+press the TCP approaches from above along −u and the lowest effector point (pad tip or tool tip) is placed on the face; a
+side push with e_k ≠ 0 keeps its height until the touch point and rises only afterwards (otherwise the pad passes over
+the object). Two v3 execution rules make pressing possible at all: (i) a push or press waypoint ends when the measured
+robot–object contact force exceeds `robot.push_force_stop` = 40 N (a compliant push; the retreat follows), and
+(ii) orientation goals use soft arm gains (`robot.compliant`: stiffness 1e3, damping 1e2 instead of 1e4 / 1e3). With
+the default gains the arm loads about 40 N per millimetre of commanded penetration, so a vertical press passes the 80 N
+gate within one control step; with the soft gains a slow press settles at about 7 N.
 
 The waypoint follower is the shared reference controller u_ref(o): at every control step (20 Hz) the action is the
 clipped, normalised pose error to the current waypoint on the bounded end-effector delta-pose interface (2 cm, 0.08
@@ -130,7 +159,7 @@ controller serves the demonstration recorder and the residual-RL baseline.
 
 Before a phase is executed, its pre-contact, touch and end TCP poses are checked without physics: the gripper's
 bounding box and all tool vertices, transformed to the world, must not intersect the wall boxes (inflated by 1 cm) and
-the TCP must lie within 0.66 m horizontally of the arm base. A rejected phase is skipped and counted
+the TCP must lie within 0.70 m horizontally of the arm base. A rejected phase is skipped and counted
 (`infeasible_in_phase`), which the cost sees as an unrealised phase. This replaces the earlier behaviour where a tool
 could be lowered onto the wall and levered out of the grasp (the cause of the tool failures in the first runs).
 
@@ -151,6 +180,37 @@ budget-matched 2× setting). The initial distribution is uniform over faces, μ 
 graph assigns a function to the wall, the first face distribution is tilted toward faces whose outward normal points
 away from the wall, π_1(face) ∝ 0.7 softmax(−3 (R_B n_face)·(−n_wall)) + 0.3 uniform, i.e. the first push tends to
 bring B toward the passive resisting source.
+
+**Multi-start scoring (`--starts S`, v3).** Every sample still costs one rollout on its own start; the 16 best of an
+iteration are rolled out on S − 1 further starts (one extra batch per iteration) and ranked by the mean cost (elite
+re-scoring). An earlier variant that split the population into N/S unique plans × S starts lost the search breadth and
+dropped the 90° goal-only result from 0.88 to 0.00; it is not used.
+
+### 5.2 Priors for the first push (v3)
+
+Two further methods share the functional cost and differ only in where the initial distribution of the first phase comes from:
+
+* **Teacher wrench (`functional_wrench`).** From the teacher record the strongest driving contact of a rotating phase
+  (score = |f| · confidence · phase angle) is described relative to the phase's tipping direction t = axis × e_z: offset a
+  along t (+1 = the edge toward which the top moves), lateral offset b, the horizontal angle of its mean world force to t,
+  and the force elevation. A downward force (elevation < −30°) is a top press, otherwise a side push at the contact's height.
+  The student maps this with its own goal (its tipping direction from the signed goal axis, or the wall direction for yaw):
+  a press in the outer region (a > 0.4) is snapped to the edge (a rigid pad acts as a lever only there). The categorical
+  puts 0.6 on that face; (s, h, δ, e) get the mapped means with σ = (0.25, 0.08, 0.8, 0.35).
+* **Wrench screen (`wrench_informed`, no teacher).** [`wrench.py`] For the box, its mass and the goal, a quasi-static
+  tip-onset screen enumerates contact families (side faces × height, top face × offset) and push directions inside the pad
+  friction cone and computes the smallest push force that starts the tip about the far bottom edge, with the pivot reaction
+  inside its cone (plain table) or against the ledge, under the effector constraint that a side push cannot rise faster than
+  0.1 rad (the pad's contact strip extends upward from the TCP and leaves the edge). The cheapest feasible family seeds the
+  first phase the same way. For every box tested the screen selects the far-edge top press (5 N for the cube, 4.5–5.5 N
+  for the bar), the family the DexCanvas fingers use (3–5.5 N).
+* **Task-informed (`task_informed`).** The functional cost with the required functions written from the goal alone
+  (yaw: drive, resist translation, support; tumble: drive, maintain pivot, support), no teacher: the control for
+  "demonstration-informed" versus "task-informed" graph proposals.
+
+For irregular objects the categorical over faces becomes a categorical over surface **patches** (`scripts/dexcanvas/contact_atlas.py`):
+4,000 surface samples with normals are clustered into 24 patches, classified in the resting pose as side-pushable, top-pressable or
+unusable, and the same screen runs per patch with the tipping edge taken from the support polygon. No simulator runs on these meshes yet.
 
 ### 5.1 Cost
 
@@ -176,8 +236,17 @@ closed loop at phase boundaries, and the following are stored per start: success
 xy drift, tilt, fail reason (explosion, unsafe impulse, fell, tool dropped), wall used, number of contact transitions,
 maximum robot and wall forces, physics violations, approach timeouts and screen rejections per phase. Methods are
 compared on the held-out success rate with Wilson 95 % intervals; the graph of a method is the one with the lowest
-optimiser cost (selected by physics, not by name). Videos are CPU replays of the selected plan from the first
-held-out start and show their own outcome.
+optimiser cost (selected by physics, not by name).
+
+**Evaluation protocol since v3 (important).** GPU PhysX results depend on the number of scenes in the batch: the bar
+tumble plan scores 0.72 in the 32-env batch, 0.63 with 8 envs and 0.25 with 1 env on the same seeds, and the CPU PhysX
+re-check of the clean tumble plans gives 0.00–0.06 for four of five settings (0.75 for the toward-the-robot press). The
+edge press is a marginal contact whose outcome changes with the contact-solver configuration. Therefore: (i) planning and
+held-out numbers are reported for the 32-env GPU batch the planner optimised in, (ii) every selected plan is re-verified on
+32 CPU PhysX held-out starts (`scripts/dexcanvas/cpu_heldout.py`) and both numbers are shown side by side, (iii) replay
+clips are recorded inside a 32-env GPU batch on the first held-out start the plan succeeded on
+(`scripts/contact_redistribution/rerecord_videos.py`), never in a single-env scene, and the label states the backend and
+the seed. A tumble counts as solved only when a plan passes both back-ends.
 
 ## 7. Tool mode
 
@@ -197,7 +266,26 @@ configuration and the effector offsets (functional centre (f_x, f_y) in the TCP 
 `configs/contact_redistribution/preflight_<tool>.json` and used by §4; episodes start from this settled state. The
 planner never reads tool names; it reads the validated effector frame and footprint.
 
-## 8. Learning stage (gated, not run on the cluster)
+## 8. DexCanvas teachers and what they showed (v3)
+
+[`dexcanvas_import.py`] Dex-GEM/DexCanvas (HF) trajectories carry the object pose, 21 hand joints and per-frame contacts with
+per-point object-frame positions and world normal forces (force on the object by the hand; verified consistent with the pose and
+within 2.4 mm of the mesh). A trajectory becomes a TeacherRecord with one contact per finger (normal-force-weighted point, summed
+force, outward mesh normal from the nearest face, stick/slide from the drift speed of the object-frame point, debounced) plus a
+passive `table` contact whenever the lowest vertex is within 5 mm of the table. `infer_phases_general` segments on contact-set
+changes and |ω| (any axis) and labels drive_rotation / resist_rotation (torque component along the phase axis), support_weight,
+resist_translation, maintain_pivot, permit_slip_release, stabilize_orientation, with make/break events; `teacher_summary` then
+yields the drive wrench of §5.2. The planner reads these records like any other teacher (`--teacher .../dexcanvas_<id>`).
+
+What the data showed: the only table-top reorientations with large net rotation are cube tumbles in which the finger presses
+**down** on the far top edge (force elevation −75° to −89°, 3–5.5 N) and then pushes the tilted edge forward; the 95° tumble is a
+0.3 s flick whose quasi-static torque about the pivot has the wrong sign. Across 698 rotating phases of seven object classes a
+phase rotates 10–15°, has three fingers in contact, one driver, half of its contact samples sliding, and is about the vertical in
+only 6–29 % of cases. The discrete function label does not carry the pressing direction; the wrench does, and a rigid pad cannot
+reproduce the human's direction (toward the centre, nearly vertical). The physics screen of §5.2 recovers the same contact family
+with a direction the pad can execute.
+
+## 9. Learning stage (gated, not run on the cluster)
 
 Only after the model-based planner succeeds: at most 12 successful planner executions from distinct starts are
 recorded on the policy interface (observation: privileged state, proprioception, goal, wall geometry, previous action;

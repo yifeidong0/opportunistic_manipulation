@@ -1,3 +1,6 @@
+> **2026-10-25:** audit of the reused code is unchanged; new modules since: `dexcanvas_import.py`, `wrench.py` (contact_redistribution), `scripts/dexcanvas/`,
+> `rerecord_videos.py`; the executor/env/planner changes are listed in `METHOD.md` §1, §4, §5.2, §6.
+
 # Contact redistribution — codebase audit (Gate 0)
 
 Branch `contact-redistribution`, created 2026-10-23 from `borrowed-dexterity` (9086cb8). Plan:

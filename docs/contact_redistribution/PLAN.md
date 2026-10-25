@@ -1,3 +1,8 @@
+> **Status 2026-10-25.** This plan is the original brief (2026-10-23). What was actually built and measured since is in `METHOD.md`
+> (method as implemented), `RESULTS_DEXCANVAS.md` / `RESULTS_ZH.md` (results) and `HANDOFF.md` (status, next steps). Deviations from the
+> brief: the primary teacher became DexCanvas (measured forces) next to the two overhead videos; the task family gained orientation goals
+> (tumbles) where the demonstration's contact family matters; the learning stage (§9) is gated off until the planner has a margin.
+
 # Borrowed Dexterity — Functional Contact Redistribution
 ## Claude Code implementation handoff and research abstract
 
