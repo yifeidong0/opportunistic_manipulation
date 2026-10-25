@@ -26,16 +26,41 @@ def box_edges(dims):
 def atlas_figure(run, arm, out):
     d = json.loads((run / "plans.json").read_text()); r = d["methods"][arm]; cfg = load_config()
     cub = cfg["cuboids"][d["cuboid"]]; dims = [cub[k] for k in "LWH"]; mass = cub["mass"]
-    spec = (d.get("wvm_specs") or {}).get(arm) or (d.get("wvm_specs") or {}).get("wvm_task_WVM"); ph = spec["phases"][0]
+    specs = d.get("wvm_specs") or {}
+    spec = specs.get(arm) or specs.get("wvm_task_WVM") or next((v for k, v in specs.items() if v and v.get("phases")), None)
+    if spec is None:
+        from bdex.contact_redistribution.wvm import wvm_from_task
+        if d.get("goal"):
+            _, ax_, ang_ = d["goal"].split(":"); axs_ = np.array([float(ax_ == c) for c in "xyz"]) * np.sign(float(ang_)); spec = wvm_from_task("flip", axs_, abs(np.deg2rad(float(ang_))), dims, mass, d["wall"]).to_dict()
+        else:
+            spec = wvm_from_task("yaw", np.array([0, 0, 1.0]), np.deg2rad(float(d.get("goal_yaw_deg", 90))), dims, mass, d["wall"]).to_dict()
+    ph = spec["phases"][0]
     goal_type = "flip" if d.get("goal") else "yaw"
-    atlas = ContactAtlas.from_box(dims); Rw0 = np.eye(3); pw0 = np.array([cfg["task"]["start_xy"][0], cfg["task"]["start_xy"][1], dims[2] / 2])
+    atlas_f = run / "atlas.json"
+    if atlas_f.exists():                                   # mesh atlas (non-box object): patches with normals
+        from bdex.contact_redistribution.contacts import Contact
+        a = json.loads(atlas_f.read_text()); atlas = ContactAtlas([Contact.from_dict(c) for c in a["contacts"]], dims=a["dims"])
+    else:
+        atlas = ContactAtlas.from_box(dims)
+    Rw0 = np.eye(3); pw0 = np.array([cfg["task"]["start_xy"][0], cfg["task"]["start_xy"][1], dims[2] / 2])
     cands = screen_phase(ph["W_required"], ph["V"], ph.get("M", {}), atlas, Rw0, pw0, d["wall"], cfg, mass, effector=d["effector"], goal_type=goal_type, top_n=8)
+    lim = max(dims) * 0.9
     feas = [c for c in cands if c.feasible]; top = sorted(feas, key=lambda c: (c.F, -c.margin))[:8]
     pts = {c.cid: c for c in cands}
     fig = plt.figure(figsize=(7.2, 6)); ax = fig.add_subplot(111, projection="3d")
-    corners, edges = box_edges(dims)
-    for a, b in edges:
-        ax.plot(*zip(corners[a], corners[b]), color="#1d1c19", lw=1.2)
+    if atlas_f.exists():
+        for c in atlas.contacts:                            # patch normals of the mesh atlas
+            p_ = np.asarray(c.p_obj); n_ = np.asarray(c.n_obj); ax.plot(*zip(p_, p_ + 0.012 * n_), color="#bbb", lw=0.8)
+        if cub.get("shape") == "cylinder":                  # wireframe: axis along x, radius r
+            r_ = float(cub["radius"]); th = np.linspace(0, 2 * np.pi, 48)
+            for x_ in (-dims[0] / 2, dims[0] / 2):
+                ax.plot(np.full_like(th, x_), r_ * np.cos(th), r_ * np.sin(th), color="#1d1c19", lw=1.0)
+            for t_ in np.linspace(0, 2 * np.pi, 8, endpoint=False):
+                ax.plot([-dims[0] / 2, dims[0] / 2], [r_ * np.cos(t_)] * 2, [r_ * np.sin(t_)] * 2, color="#1d1c19", lw=0.6)
+    else:
+        corners, edges = box_edges(dims)
+        for a, b in edges:
+            ax.plot(*zip(corners[a], corners[b]), color="#1d1c19", lw=1.2)
     # atlas points
     for c in atlas.contacts:
         cc = pts.get(c.cid); p = np.asarray(c.p_obj)
@@ -47,6 +72,8 @@ def atlas_figure(run, arm, out):
         ax.scatter(*cc.p_obj, s=120, marker="*", color=C_TOP, edgecolor="k", lw=0.4, depthshade=False, zorder=5)
     # chosen contact of the final plan
     P0 = r["P"][0]; face = int(P0[0])
+    if face >= 6 and atlas_f.exists():
+        c6 = atlas.contacts[face - 6]; ax.scatter(*c6.p_obj, s=220, marker="o", facecolor="none", edgecolor=C_PLAN, lw=2.5, depthshade=False, zorder=6)
     if face < 6:
         cp = ContactAtlas.planner_to_box(dims, face, P0[1], P0[2]); ax.scatter(*cp.p_obj, s=220, marker="o", facecolor="none", edgecolor=C_PLAN, lw=2.5, depthshade=False, zorder=6)
         n = np.asarray(cp.n_obj); ax.quiver(*(np.asarray(cp.p_obj) + 0.02 * n), *(-0.018 * n), color=C_PLAN, lw=2.5, arrow_length_ratio=0.35)
@@ -57,12 +84,16 @@ def atlas_figure(run, arm, out):
         e, pair = _box_bottom_edge_pivot(dims, Rw0, np.zeros(3), tip); ax.plot(*zip(pair[0], pair[1]), color="#555", lw=5, label="pivot edge")
     # fixture
     if d["wall"] in ("wall", "ledge", "corner"):
-        w = cfg["wall"]; y = w["y_wall"] - pw0[1]; h = w["ledge_height"] if d["wall"] == "ledge" else w["height"]
-        xs = np.array([-0.12, 0.12]); zs = np.array([-dims[2] / 2, -dims[2] / 2 + h]); X, Z = np.meshgrid(xs, zs); ax.plot_surface(X, np.full_like(X, y), Z, color=C_FIX, alpha=0.35)
+        w = cfg["wall"]; y = w["y_wall"] - pw0[1]; h = w["ledge_height"] if d["wall"] == "ledge" else min(w["height"], 2 * lim)
+        xs = np.array([-lim, lim]); zs = np.array([-dims[2] / 2, -dims[2] / 2 + h]); X, Z = np.meshgrid(xs, zs); ax.plot_surface(X, np.full_like(X, y), Z, color=C_FIX, alpha=0.5)
+        ax.text(0, y, -dims[2] / 2 + h + 0.005, d["wall"], color="#555", fontsize=8)
     if d["wall"] == "corner":
         x = cfg["wall"]["corner_x"] - pw0[0]; ys = np.array([-0.12, 0.12]); Y, Z = np.meshgrid(ys, np.array([-dims[2] / 2, -dims[2] / 2 + cfg["wall"]["height"]])); ax.plot_surface(np.full_like(Y, x), Y, Z, color=C_FIX, alpha=0.35)
-    ax.set_box_aspect((1, 1, 0.8)); lim = max(dims) * 0.9
-    ax.set_xlim(-lim, lim); ax.set_ylim(-lim, lim); ax.set_zlim(-dims[2] / 2 - 0.01, lim)
+    ylim_hi = lim
+    if d["wall"] in ("wall", "ledge", "corner"):
+        ylim_hi = max(lim, cfg["wall"]["y_wall"] - pw0[1] + 0.03)
+    ax.set_box_aspect((1, (lim + ylim_hi) / (2 * lim), 0.8))
+    ax.set_xlim(-lim, lim); ax.set_ylim(-lim, ylim_hi); ax.set_zlim(-dims[2] / 2 - 0.01, lim)
     ax.view_init(elev=28, azim=-55); ax.set_axis_off()
     W = ph["W_required"]
     ax.set_title("%s · %s · %s\n%d / %d candidates LP-feasible (blue, size ∝ 1/F); ★ top-8 prior; ○ chosen contact" % (

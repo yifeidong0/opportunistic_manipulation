@@ -87,8 +87,11 @@ def main():
     strategies = grid_html + '</div><p class="note">Each pair in full, with the measured quantities:</p><div class="clips">' + ("".join(video(e["mp4"], Path(e["mp4"]).name, e["caption"]) for e in strat) or "<p class='note'>Clips are being rendered.</p>")
     p0_img = img(R / "p0_wvm_check.png", "p0_wvm_check.png", "Demonstrated pivot moment per segment (orange) against the required interval computed from the student's geometry (blue), for the tumble and turn teachers.")
     figs = sorted((R / "fig").glob("*/atlas.png")) if (R / "fig").exists() else []
-    atlas_imgs = "".join(img(f, "atlas_" + f.parent.name + ".png", "Candidate contacts on the student object, " + f.parent.name.replace("_", " ") + ": grey = rejected by the LP, blue = feasible (size ∝ 1/required force), ★ = the eight seeds of the search, ○ = the contact of the final plan; thick grey = the pivot edge.") for f in figs)
+    order = ["tumble_jaw_none", "tumble_jaw_ledge", "tumble_bar", "yaw_jaw_wall", "yaw_knife_wall", "cylinder_jaw_none", "yaw180_jaw_wall"]
+    figs = sorted(figs, key=lambda f: order.index(f.parent.name) if f.parent.name in order else 99)
+    atlas_imgs = '<div class="clips">' + "".join(img(f, "atlas_" + f.parent.name + ".png", "Candidate contacts on the student object, " + f.parent.name.replace("_", " ") + ": grey = rejected by the LP, blue = feasible (size ∝ 1/required force), ★ = the eight seeds of the search, ○ = the contact of the final plan; thick grey = the pivot edge; translucent = fixture.") for f in figs) + "</div>"
     cems = sorted((R / "fig").glob("*/cem.png")) if (R / "fig").exists() else []
+    cems = sorted(cems, key=lambda f: order.index(f.parent.name) if f.parent.name in order else 99)
     cem_imgs = "".join(img(f, "cem_" + f.parent.name + ".png", "Search, " + f.parent.name.replace("_", " ") + ": cost per iteration, successes per iteration, cumulative successes per rollout.") for f in cems[:2])
     exec_clip = "".join(video(e["mp4"], Path(e["mp4"]).name, e["caption"]) for e in json.loads((R / "p4_video.json").read_text())[:1]) if (R / "p4_video.json").exists() else ""
     tls = sorted(R.glob("demo_*_timeline.png"))
