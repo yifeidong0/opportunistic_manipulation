@@ -367,3 +367,10 @@ Seed 0 (22:01): teacher V **0.91**, teacher V+M 0.16, teacher **W+V+M 0.94** (me
 airborne-synthetic-teacher arms 0.62 / 0 / 0 on the same seed. With a demonstration that actually pushes the object on the table, the
 teacher's M and drift bound no longer remove the working plans: the pivot-turn's contact schedule (index drives, thumb pivots, table supports)
 is compatible with a two-push turn. Four seeds to go before any claim.
+Seeds 1–3 (22:09–22:26): teacher V 0.97 / 0.22 / 0.34, V+M 0.00 / 0.69 / 0.00, W+V+M 0.00 / 0.50 / 0.00, mirrored 0 / 0 / 0. The two W+V+M "zeros"
+end 7° and 3° from the goal with the cuboid inside the region and no tilt: they fail only the **still** test — the 200-step horizon ends
+before the gentle plan has retreated and the object settled (`still` 0.09 and 0.59). **Re-evaluated at 320 steps the same plans succeed on
+32 / 32 held-out starts (1.00 / 1.00; `cpu_heldout.py --steps 320`).** The force-bounded W arm plans slower pushes, and the evaluation
+horizon truncates them: an artefact of the protocol that penalises exactly the constrained arms. All yaw arms (goal-only, task W+V+M, the
+9625 teacher arms, mirrored) are re-evaluated at 320 steps on the same held-out starts (`jobs/horizon_yaw.txt`), reported next to the
+200-step numbers; the 200-step table stays as the protocol result.
