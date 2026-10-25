@@ -170,7 +170,11 @@ sliding: the human reorients by many small slip-and-regrasp steps, not by one cl
 First variant (population split: 16 unique plans × 4 starts per iteration, same 384 rollouts): cuboid_01 goal-only **0.00** (vs 0.88 with 64 unique
 plans and one start), functional 0.00 / 0.12. Breadth matters more than start-robustness at this budget. Replaced by **elite re-scoring**: every
 sample still costs one rollout, and the 16 best of each iteration are rolled out on 3 more starts (one extra batch per iteration) and ranked by
-the mean. The remaining `_s4` runs in the queue use whichever variant was in place when they started (recorded in `cem_log.starts_mode`).
+the mean. Results: cuboid_01 goal-only 12 iterations, split variant: 0.00. cuboid_02, elite re-scoring (4 starts on the 16 best per iteration):
+goal-only **0.00** (single-start run: 0.06), functional 0.00 / **0.31** with the wall graph (single-start: 0.31). Re-scoring does not rescue the
+90° task at this budget: the plans that survive 4 starts in planning still fail most of the 32 held-out starts. The 0.88 → 0.16 drop seen
+yesterday (6 vs 12 iterations) is therefore better explained by plain search variance between runs than by single-start overfitting alone;
+the fair fix is more rollouts per decision, not a different estimator. `cem_log.starts_mode` records which variant a run used.
 
 ## 5. Planning notes (not implemented; requested as thinking only)
 - **Planner as privileged data generator → distillation.** The CEM plans are open-loop in parameters but closed-loop at phase boundaries from the measured
