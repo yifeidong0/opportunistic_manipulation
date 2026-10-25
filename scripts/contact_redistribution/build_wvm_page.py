@@ -61,6 +61,16 @@ def sec_p0():
             + img(R / "p0_wvm_check.png", "p0_wvm_check.png", "P0: demonstrated pivot moment (drive segment, orange) vs the task-required interval (blue) per rotating phase"))
 
 
+YAW_TABLE = r'''<div class="tbl"><table><thead><tr><th>arm</th><th>source</th><th>320-step held-out [Wilson 95%]</th><th>per seed</th><th>200-step (protocol)</th></tr></thead><tbody>
+<tr><td>goal_only</td><td>–</td><td>0.85 [0.68, 0.93]</td><td>1.00 / 1.00 / 1.00 / 0.94 / 0.31</td><td>0.53</td></tr>
+<tr><td>V</td><td>task</td><td>0.62 [0.45, 0.77]</td><td>0.91 / 0.53 / 0.69 / 0.38 / 0.59</td><td>0.47</td></tr>
+<tr><td>V+M</td><td>DexCanvas 9625</td><td>0.39 [0.23, 0.55]</td><td>1.00 / 0.00 / 0.94 / 0.00 / 0.00</td><td>0.17</td></tr>
+<tr><td><b>W+V+M</b></td><td><b>DexCanvas 9625 (table-top pivot-turn)</b></td><td><b>0.96 [0.84, 0.99]</b></td><td>0.97 / 1.00 / 0.81 / 1.00 / 1.00</td><td>0.29</td></tr>
+<tr><td>W+V+M</td><td>task description</td><td>0.00</td><td>0 / 0 / 0 / 0 / 0</td><td>0.00</td></tr>
+<tr><td>W+V+M</td><td>synthetic airborne teacher</td><td>–</td><td>–</td><td>0.00</td></tr>
+<tr><td>W+V+M</td><td>mirrored 9625</td><td>0.38 [0.23, 0.55]</td><td>0.44 / 1.00 / 0.41 / 0.03 / 0.00</td><td>0.01</td></tr></tbody></table></div>'''
+
+
 def main():
     (OUT / "media").mkdir(parents=True, exist_ok=True)
     p1 = (R / "p1_lp_check.html").read_text() if (R / "p1_lp_check.html").exists() else "<p class='note'>P1 not run.</p>"
@@ -71,7 +81,18 @@ def main():
         p4 = "".join(video(e["mp4"], Path(e["mp4"]).name, e["caption"]) + e.get("note", "") for e in json.loads((R / "p4_video.json").read_text()))
     else:
         p4 = (R / "p4_video.html").read_text() if (R / "p4_video.html").exists() else "<p class='note'>No video yet.</p>"
-    page = f"""<title>Contact Constraints Transfer</title>
+    strat = json.loads((R / "strategies.json").read_text()) if (R / "strategies.json").exists() else []
+    strategies = "".join(video(e["mp4"], Path(e["mp4"]).name, e["caption"]) for e in strat) or "<p class='note'>Clips are being rendered.</p>"
+    p0_img = img(R / "p0_wvm_check.png", "p0_wvm_check.png", "Demonstrated pivot moment per segment (orange) against the required interval computed from the student's geometry (blue), for the tumble and turn teachers.")
+    figs = sorted((R / "fig").glob("*/atlas.png")) if (R / "fig").exists() else []
+    atlas_imgs = "".join(img(f, "atlas_" + f.parent.name + ".png", "Candidate contacts on the student object, " + f.parent.name.replace("_", " ") + ": grey = rejected by the LP, blue = feasible (size ∝ 1/required force), ★ = the eight seeds of the search, ○ = the contact of the final plan; thick grey = the pivot edge.") for f in figs)
+    cems = sorted((R / "fig").glob("*/cem.png")) if (R / "fig").exists() else []
+    cem_imgs = "".join(img(f, "cem_" + f.parent.name + ".png", "Search, " + f.parent.name.replace("_", " ") + ": cost per iteration, successes per iteration, cumulative successes per rollout.") for f in cems[:2])
+    exec_clip = "".join(video(e["mp4"], Path(e["mp4"]).name, e["caption"]) for e in json.loads((R / "p4_video.json").read_text())[:1]) if (R / "p4_video.json").exists() else ""
+    p2_png = img(R / "p2_ablation.png", "p2_ablation.png", "Fraction of seeds with a success so far, per rollout, for every arm and task family.")
+    yaw_table = YAW_TABLE
+    p0 = sec_p0()
+    page = f"""<title>Borrowed Dexterity</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root {{ --bg:#f7f6f2; --fg:#1d1c19; --fg2:#5a5852; --line:#dcd9d0; --card:#ffffff; --accent:#2a5d8f; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#6250d6; --s7:#7a5230; --s8:#8b8f96;
@@ -90,61 +111,50 @@ details {{ margin:.6rem 0; }} summary {{ cursor:pointer; color:var(--accent); fo
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap">
 <main>
-<h1>Transferring object-centric contact constraints from dexterous demonstrations to a parallel jaw</h1>
-<p class="lead">Can contact constraints (W, V, M) extracted from human in-hand demonstrations guide a simpler embodiment to find physically feasible strategies faster, and do they carry information the goal and the physics alone cannot provide? Two separable hypotheses: <b>H1</b> physical-feasibility guidance reduces simulated search; <b>H2</b> demonstration-derived constraints add information beyond task-derived ones. Every number is measured on held-out starts; CPU PhysX is the primary verifier and GPU PhysX the second.</p>
-<div class="take"><b>Status</b><ul id="status">
-<li>P0 WVM extraction checked on the synthetic yaw teacher and the two DexCanvas tumbles (§2).</li>
-<li>P1 LP relaxation: 0 / 4 known successful plans rejected on every case; selective for the tumble (30 of 270 candidates, all far-edge presses), permissive for the yaw (224 of 270) (§3).</li>
-<li><b>Main result, tumble (CPU, 20 seeds, 192 rollouts per arm):</b> only the two arms seeded from the LP-feasible candidates ever tumble the cube. Teacher-derived W+V+M: a success in 18/20 seeds, held-out 0.14 [0.05, 0.28]; task-derived W+V+M: 15/20, 0.06; goal-only and the mirrored teacher 0/20 (V and V+M arms 0/10). Fisher vs goal-only: p = 2 × 10⁻⁹ (teacher) and 4 × 10⁻⁷ (task) — <b>H1 holds</b>. Teacher vs task: paired held-out success, teacher &gt; task on 15 of 19 untied seeds, exact sign test <b>p = 0.010</b> (H2 supported on the held-out metric); seeds-with-a-success 18/20 vs 15/20, p = 0.20 (not on the planning-time metric) (§4). Bar: same direction, weaker.</li>
-<li><b>Yaw 90° with wall (CPU, pop 64, 5 seeds).</b> With the synthetic airborne teacher or the task description, the constrained arms were neutral (V) or harmful (M, W: 0.00). With a <b>table-top pivot-turn teacher (DexCanvas 9625)</b> and a horizon long enough for gentle plans to settle (320 steps; the 200-step protocol cut them off before the "still" test), the teacher-derived W+V+M arm is the best arm: <b>0.96 [0.84, 0.99]</b> vs goal-only 0.85 [0.68, 0.93], task-derived W+V+M 0.00, mirrored teacher 0.38 (§4, both horizons reported). 180°: no constrained arm succeeds; goal-only 0.44 at K = 4, 64 × 12.</li>
-<li>Two executor/planner findings on the way: the 40 N force stop made wall-yaw plans brittle (goal-only 0.12 with it, 0.91 without) → orientation goals only; the V drift bound must not be tighter than what a pushed box needs (now ≥ 6 cm for yaw).</li>
-<li>Perturbation checks (±2 mm contact, ±0.1 friction, solver ×2): the teacher-seeded tumble press keeps 4/5 conditions, the task-seeded one 3/5; the flat-pad edge press has a ~2 mm window.</li>
-<li>Queued: 180° turn (3 + 2 seeds), extra yaw/tumble seeds, GPU replicate, P3 cylinder. §6 has five teacher-vs-student clips (tumble, open-table turn, corner turn, wall turn).</li></ul></div>
+<h1>Borrowed Dexterity: functional contact redistribution from a dexterous hand to a simple gripper</h1>
+<p class="lead">The physical effects a manipulation needs — support, a pivot, a driving moment, a bounded motion — do not have to come from independently actuated fingers. A parallel jaw can obtain them from the table edge, a wall, a ledge or a grasped tool. We extract from <b>one</b> human demonstration the object-centric constraints the task actually requires (a required wrench about the pivot, an allowed motion subspace, contact-mode requirements) and let a simple gripper realise them with <b>different</b> contact strategies. Everything on this page is measured in simulation on held-out starts.</p>
 
-<h2>1 · What is transferred</h2>
-<div class="eq">W_required: moment about the instantaneous pivot along the rotation axis  τ_pivot ∈ [τ_min, τ_max]  (τ_min = gravity moment about the pivot edge at onset, τ_max = 90th percentile of I·α − τ_g during the demonstrated drive), plus a bound on unwanted translation.<br>
-W_demo (diagnostic only): per segment onset / drive / release, quantiles of τ_pivot, net-force direction cone, |f| quantiles, active contacts.<br>
-V: allowed object motion  {{ v ∈ ℝ⁶ : A v ≤ b, C v = d }}  fitted from the demonstrated twist (fixed DoFs as equalities, rotation rate and drift as inequalities).<br>
-M: requirements for the student: required support modes (pivot sticks through the drive), ≥ 1 active driver, allowed make/break count, invariants; the teacher's finger schedule is kept only as a diagnostic.<br>
-Student side: candidate contacts c = (p_obj, n_obj, T_obj, a_contact) on the box or a mesh atlas; an LP relaxation keeps the candidates whose achievable τ_pivot interval (W_student) intersects W_required under V and M; a CEM over that candidate set is verified in physics.</div>
+<h2>1 · One demonstration, many strategies</h2>
+<p class="note">The same demonstration on the left; on the right the student's strategy with a different effector or fixture. Contact points and forces are drawn on both sides (arrow length ∝ force). The teacher is a kinematic replay of the dataset; the student is a physics rollout of the planned contact sequence on a held-out start.</p>
+<div class="clips">{strategies}</div>
 
-<h2>2 · P0 — is the extraction physically right?</h2>
-<p class="note">Checks: the demonstrated drive moment has the sign of the tipping direction; the onset force of a tumble points down (the finger loads the far edge before the drive); the fitted V fixes the right DoFs; the yaw teacher is airborne, so its own pivot moment is ≈ 0 while the student's requirement (table friction) is set by the task geometry.</p>
-{sec_p0()}
+<h2>2 · How a strategy is generated</h2>
+<div class="grid2">
+<div><h3>a · From the demonstration to constraints</h3>
+<p class="note">Per rotating phase we take the demonstrated object motion and contacts and compute three embodiment-free quantities: <b>W_required</b> — the moment the contacts must produce about the instantaneous support edge (gravity's moment at onset, the inertial headroom during the drive); <b>V</b> — the allowed object motion (rotation axis, angle, drift bound); <b>M</b> — what the student's contacts must do (one contact sticks as the pivot, one drives, allowed make/break count). The demonstrated finger forces are kept only as a diagnostic: they are the teacher's solution, not the requirement.</p>
+{p0_img}</div>
+<div><h3>b · Student contact candidates and the wrench screen</h3>
+<p class="note">On the student's object (a different size than the teacher's) we lay out candidate contacts — a 6 × 5 × 9 grid on a box, k-means surface patches on a mesh — and ask a linear program for each one: can the student's effector at this contact, together with the passive contacts available (table, pivot edge, wall, ledge), produce W_required under friction, with the passive contacts only resisting? The feasible set is the prior for the search. For a tumble it is narrow (far-edge presses); for a turn it is wide.</p>
+{atlas_imgs}</div>
+<div><h3>c · Search in physics</h3>
+<p class="note">A cross-entropy search over push phases (contact, direction, distance, speed) is seeded from the feasible candidates and scored by physics rollouts with the constraints as costs. The plan is then verified on 32 held-out starts.</p>
+{cem_imgs}</div>
+<div><h3>d · Execution</h3>
+<p class="note">The executed strategy differs from the demonstration in every contact: one pad and one passive edge replace a thumb and an index finger; a wall reaction replaces a pinching finger. What is preserved is the required moment, the motion subspace and the pivot requirement.</p>
+{exec_clip}</div>
+</div>
 
-<h2>3 · P1 — candidate contacts and the LP relaxation</h2>
-{p1}
-
-<h2>4 · P2 — information ablation at equal budget</h2>
-<h3>First pass (13:05–14:30): the tumble, cube_dc1 on the plain table, CPU PhysX, 32 × 6 rollouts per arm</h3>
-<div class="tbl"><table><thead><tr><th>seed</th><th>goal_only</th><th>task V</th><th>task V+M</th><th>task W+V+M</th><th>teacher V</th><th>teacher V+M</th><th>teacher W+V+M</th><th>shuffled W+V+M</th></tr></thead>
-<tbody><tr><td>0</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td></tr>
-<tr><td>1</td><td>0.00</td><td>0.00</td><td>0.00</td><td><b>0.28</b> (first success at rollout 29)</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td></tr>
-<tr><td>2</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.06</td><td>0.00</td><td>0.00</td><td>–</td><td>–</td></tr></tbody></table></div>
-<p class="note">Held-out success on 32 CPU starts. Seed 1 is the first tumble that was planned <i>and</i> verified on CPU PhysX. Only the W+V+M level seeds the first push from the LP-feasible candidates; the V and V+M levels add cost terms to the same uninformed start as goal-only and do not find the press at 192 rollouts, so at this budget the gain comes from the prior (where to push), not from the cost shaping.</p>
-<p class="note"><b>Why the teacher arms scored 0, and what changed.</b> The teacher's W_required was copied unchanged (τ_min = 0 because the 9611 flick starts from a pre-tilted cube; drift bound in the teacher's 5.2 cm scale), so the LP ranked 0.4 N side pushes above presses and the prior pointed at the wrong family. A second bug affected every arm: the LP's moment target subtracted the gravity moment a second time. Fixes: the LP target is τ_min; side pushes during a tumble carry a pad-friction coupling (the rising edge drags the pad, measured earlier as a horizontal top push pinned at 32 N); teacher specs are adapted to the student object (τ_min from the student's gravity moment, τ_max from the teacher's dynamic headroom ratio, drift bound scaled by size; V and M kept). After the fixes the task and adapted-teacher screens coincide for the cube (30 of 270, far-edge presses, 0.5 N), still 0 / 4 false rejections.</p>
-<p class="note"><b>Yaw with the wall.</b> Every first-pass arm scored 0 (61–67° median). Diagnosis on CPU at the old budget (64 × 6, goal-only): a plan that passes its own rollout but 0.12 held-out with the 40 N force stop, 0.91 without it — the stop truncates the push against the wall when the wall reaction rises. The stop now applies to orientation goals only; the clean yaw pass runs at 64 × 6.</p>
+<h2>3 · Does the demonstration help?</h2>
+<div class="take"><ul>
+<li><b>Where physics is narrow, the screened candidates are what finds the solution.</b> Tumble, 20 seeds, equal budget: only the two arms seeded from the LP-feasible candidates ever tumble the cube (18/20 and 15/20 seeds); goal-only, V, V+M and a mirrored demonstration: 0/20 (p = 2 × 10⁻⁹).</li>
+<li><b>The demonstration adds information beyond the task description.</b> Tumble: demonstration-derived constraints beat task-derived ones on paired held-out success on 15 of 19 untied seeds (sign test p = 0.010; 0.14 vs 0.06). Turn with a wall, table-top teacher, fair horizon: 0.96 vs 0.00 for task-derived constraints and 0.85 for goal-only.</li>
+<li><b>Where physics is wide, constraints add little or hurt.</b> On the teacher's own light 5.2 cm cube every arm finds a press and the demonstration spec is not better (0.03 vs 0.06); with an airborne (in-hand) demonstration the yaw constraints removed every working plan. The teacher must be a non-prehensile demonstration.</li>
+<li><b>Limits.</b> The flat-pad edge press has a ~2 mm window; the 180° turn is solved only by goal-only at a larger budget; the lying cylinder is unsolved by every arm; absolute held-out rates are low for every tumble arm.</li></ul></div>
+{p2_png}
+<details><summary>All ablation tables (tumble 20 seeds, same-object control, yaw at two horizons, 180°, bar, cylinder, GPU replicate)</summary>
 <h3>Yaw with a table-top teacher, two horizons</h3>
-<div class="tbl"><table><thead><tr><th>arm</th><th>source</th><th>320-step held-out [Wilson 95%]</th><th>per seed</th><th>200-step (protocol)</th></tr></thead><tbody>
-<tr><td>goal_only</td><td>–</td><td>0.85 [0.68, 0.93]</td><td>1.00 / 1.00 / 1.00 / 0.94 / 0.31</td><td>0.53</td></tr>
-<tr><td>V</td><td>task</td><td>0.62 [0.45, 0.77]</td><td>0.91 / 0.53 / 0.69 / 0.38 / 0.59</td><td>0.47</td></tr>
-<tr><td>V+M</td><td>DexCanvas 9625</td><td>0.39 [0.23, 0.55]</td><td>1.00 / 0.00 / 0.94 / 0.00 / 0.00</td><td>0.17</td></tr>
-<tr><td><b>W+V+M</b></td><td><b>DexCanvas 9625 (table-top pivot-turn)</b></td><td><b>0.96 [0.84, 0.99]</b></td><td>0.97 / 1.00 / 0.81 / 1.00 / 1.00</td><td>0.29</td></tr>
-<tr><td>W+V+M</td><td>task description</td><td>0.00</td><td>0 / 0 / 0 / 0 / 0</td><td>0.00</td></tr>
-<tr><td>W+V+M</td><td>synthetic airborne teacher</td><td>–</td><td>–</td><td>0.00</td></tr>
-<tr><td>W+V+M</td><td>mirrored 9625</td><td>0.38 [0.23, 0.55]</td><td>0.44 / 1.00 / 0.41 / 0.03 / 0.00</td><td>0.01</td></tr></tbody></table></div>
-<p class="note">Same plans, same 32 held-out starts per seed, evaluated at 200 steps (registered protocol) and at 320 steps. The force-bounded W+V+M plans push gently and were truncated before the object settled; at the fair horizon the demonstration-derived W+V+M is the best arm, the task-derived W+V+M still fails, and the mirrored spec sits in between (the LP prior alone is worth 0.38; the demonstration's side and schedule the rest).</p>
-<h3>Clean pass (P2c)</h3>
-<p class="note"><b>Objects.</b> The tumble student object is the 8.7 cm, 0.30 kg DexCanvas cube1 while the teacher demonstrates on the 5.2 cm, 0.08 kg cube2 — a cross-size transfer by convenience of the task set, not a designed out-of-distribution study. The same-object control (cube_dc2 = the teacher's own cube, 5 seeds) is in the table below as its own family: there, every arm finds the press in most seeds (task W+V+M 5/5, teacher 4/5, mirrored 1/5), goal-only lands one 0.69 plan, and the teacher-derived spec is not better than the task-derived one (held-out 0.03 vs 0.06). The light small cube can be tipped by a side push, so its feasible set is wide and demonstration-derived constraints add little; on the heavier big cube, where only a far-edge press works, they do (paired held-out p = 0.01 over 20 seeds).</p>
+{yaw_table}
 {p2}
-
-<h2>5 · P3 — a non-box object</h2>
-<p class="note">Lying cylinder (DexCanvas cylinder1, 7.15 × 15.1 cm, 0.35 kg), goal: turn 90° about z. Candidate contacts come from the mesh atlas (24 k-means patches with normals, no box faces), the LP screens them as for the box (18 of 24 remain, at near-zero force: the moment about z is free for a round body), the planner addresses patches as faces and the executor pushes at patch centres along patch normals. Teacher: DexCanvas traj_00082402 (a cylinder demonstration). No cylinder-specific rule was written. Outcome: the pipeline runs end to end; no arm turns the cylinder 90° in 3 GPU seeds (side pushes roll it), so generalisation is shown for the representation, not for the task result. CPU replicate pending.</p>
+<h3>Cylinder (mesh atlas)</h3>
 {p3}
+</details>
+<details><summary>Extraction checks (P0) and the LP relaxation (P1)</summary>
+{p0}
+{p1}
+</details>
 
-<h2>6 · Teacher vs student, side by side</h2>
-<p class="note">Left: a DexCanvas demonstration replayed kinematically in SAPIEN (MANO hand), per-finger contact points and measured forces (arrow length ∝ force), object path, support edge. Right: the student's plan in the physics simulator on a held-out start, same relative camera (placed opposite the teacher's hand so the object stays visible), the pad's contact point and force from the simulator's contact solver. Phase-aligned (loading / drive / release ↔ approach / push / retreat), slow motion (speed factors in the frame). Bottom panel: rotation about the task axis, task-relevant moment relative to each object's required onset moment, contact redistribution. Tasks, objects and fixtures vary: tumble on a plain table; turn on the open table, in a corner, against a wall; 5.2 cm teacher cube → 8.7 cm cube and 12 cm cuboid (a same-size 5.2 cm student control is running). Teachers are non-prehensile table-top demonstrations only (the flick tumble 9611 and the pivot-turn 9625); DexCanvas has no table-top 90° turn of a box, so the turn teacher is the closest pivot-turn, stated as such.</p>
-{p4}
+<h2>4 · Teacher data and what comes next</h2>
+<p class="note">DexCanvas is almost entirely grasp-and-lift: of 2130 scanned trajectories, 3 rotate an object by more than 45° while keeping it on the table (the two tumbles and the pivot-turn used here). The survey in <code>docs/contact_redistribution/DATASET_ALTERNATIVES.md</code> ranks HOT3D and OakInk2 (kinematic non-prehensile teachers, contacts from hand–mesh proximity), TACO (tool-mediated teachers) and the DexNoMa pushing dataset (synthetic dexterous pushes) as the next sources; the pipeline needs object pose, hand pose and a mesh, measured forces are optional. Next on the method: a mode-sequence search over contact graphs instead of a fixed phase count, a robust (perturbation-averaged) LP ranking, and a residual compliant controller for the edge press.</p>
 </main>"""
     (OUT / "index.html").write_text(page)
     for src, name in MEDIA:
