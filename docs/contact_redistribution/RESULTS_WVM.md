@@ -235,3 +235,5 @@ Seed 0: goal_only 0.00 (median error 106°, the plan turns the wrong way), task 
 demo) 0.00 (84°): the constrained arms turn the cylinder ~8° in the right direction and no more. A lying cylinder rolls when pushed on its
 side, so the useful pushes are on the end faces (patches with normals along the axis) — the LP cannot rank them because the moment about z is
 free for every patch. Seeds 1, 2 on the GPU follow; a CPU-pool replicate is chained after P2d.
+180° seed 4 (18:36): all 0.00 (goal-only 53° short). **Five seeds, eight arms, zero successes at K = 3, 64 × 6**: the half turn against one wall
+is unsolved at this budget for every arm; only the K = 4, 64 × 12 attempt remains (queued after the tumble seeds 3, 4).
