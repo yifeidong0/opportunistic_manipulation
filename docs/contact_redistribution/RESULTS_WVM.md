@@ -265,3 +265,10 @@ patch-addressed executor) but the lying cylinder is not turned 90° about z by a
 free for every patch of a round body), and side pushes roll the cylinder instead of turning it. CPU replicate (`_p3c`) follows the P2d queue.
 Generalisation to a non-polyhedral object is therefore shown for the representation (no cylinder-specific rules were written) and not for the
 task outcome.
+
+### 180° at a larger budget (K = 4, 64 × 12 = 768 rollouts, CPU; 19:18)
+goal_only **0.44** held-out (median error 10°; its planning start itself was not solved — the CEM's best plan generalises to 14 of 32 held-out
+starts), task V 0.00 (45° short), teacher W+V+M 0.00 (160° short: the LP-seeded single-contact family cannot compose four pushes into a half
+turn). So the half turn is solvable by the budget-matched goal-only search with four phases, and the constraints again only remove plans.
+This is the 180° demo clip's plan (goal-only, labelled as such on the page): the method is not stronger than the baseline on this task and
+the page says so.
