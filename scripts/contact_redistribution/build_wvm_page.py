@@ -128,6 +128,7 @@ Student side: candidate contacts c = (p_obj, n_obj, T_obj, a_contact) on the box
 {p2}
 
 <h2>5 · P3 — a non-box object</h2>
+<p class="note">Lying cylinder (DexCanvas cylinder1, 7.15 × 15.1 cm, 0.35 kg), goal: turn 90° about z. Candidate contacts come from the mesh atlas (24 k-means patches with normals, no box faces), the LP screens them as for the box (18 of 24 remain, at near-zero force: the moment about z is free for a round body), the planner addresses patches as faces and the executor pushes at patch centres along patch normals. Teacher: DexCanvas traj_00082402 (a cylinder demonstration). No cylinder-specific rule was written. Outcome: the pipeline runs end to end; no arm turns the cylinder 90° in 3 GPU seeds (side pushes roll it), so generalisation is shown for the representation, not for the task result. CPU replicate pending.</p>
 {p3}
 
 <h2>6 · Teacher vs student, side by side</h2>
