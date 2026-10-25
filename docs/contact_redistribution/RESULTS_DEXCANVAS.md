@@ -157,7 +157,7 @@ opposite of the yaw task, where goal-only search needed no prior at all. Remaini
 |---|---|---|---|
 | cube_dc1 ledge K=1 (04:28) | **0.44 / 0.47** (median err 43° / 15°) | 0.00 / 0.00 | all 0.00 |
 | cube_dc1 none K=1 (04:48) | **0.38** (median err 49°) | 0.00 | all 0.00 |
-| bar_dc2 ledge K=1 | pending | | |
+| bar_dc2 ledge K=1 (05:18) | 0.16 / **0.72** (median err 4.5°, 56% within 5°; the ledge is never touched: press face 4 at h = 0.95, elev 0.54, 8 cm, 66 N peak) | 0.00 / 0.03 | all 0.00 |
 | cube_dc1 ledge K=2 | pending | | |
 | cube_dc1 toward the robot K=1 | pending | | |
 
