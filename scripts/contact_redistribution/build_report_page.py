@@ -1,0 +1,153 @@
+"""Generate the web page from the authoritative Markdown report (docs/contact_redistribution/REPORT.md).
+Supported Markdown: # / ## / ### headings, paragraphs, - and 1. lists, pipe tables, ![](path) images, @video[path](caption) clips,
+::: details Title ... ::: expandable blocks, inline **bold**, *italic*, `code`, [text](url). Left table of contents from ## headings.
+  python scripts/contact_redistribution/build_report_page.py   ->  results/wvm_site/index.html (+ media/)
+"""
+import html, re, shutil
+from pathlib import Path
+
+SRC = Path("docs/contact_redistribution/REPORT.md"); OUT = Path("results/wvm_site"); MEDIA = []
+
+
+def esc(s):
+    return html.escape(s, quote=False)
+
+
+def inline(s):
+    s = esc(s)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"(?<![\w*])\*([^*]+)\*(?![\w*])", r"<i>\1</i>", s)
+    s = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', s)
+    return s
+
+
+def media(src):
+    src = Path(src)
+    if not src.exists():
+        return None
+    name = src.name if src.parent.name in ("wvm", "media") else src.parent.name + "_" + src.name
+    MEDIA.append((src, name)); return "media/" + name
+
+
+def video_html(path, caption):
+    m = media(path)
+    if m is None:
+        return ""
+    import imageio.v2 as imageio
+    pst = OUT / "media" / Path(m).name.replace(".mp4", "_poster.jpg"); pst.parent.mkdir(parents=True, exist_ok=True)
+    src_poster = Path(path).with_name(Path(path).stem + "_poster.jpg")
+    if src_poster.exists():
+        shutil.copy(src_poster, pst)
+    elif not pst.exists():
+        fr = [f for f in imageio.get_reader(path)]; imageio.imwrite(pst, fr[int(len(fr) * 0.55)], quality=80)
+    return f'<figure class="clip"><video src="{m}" poster="media/{pst.name}" controls muted loop playsinline preload="none"></video><figcaption>{inline(caption)}</figcaption></figure>'
+
+
+def img_html(path):
+    m = media(path)
+    return "" if m is None else f'<figure class="fig"><img src="{m}" alt="{esc(Path(path).stem)}" loading="lazy"></figure>'
+
+
+def table_html(rows):
+    head = rows[0]; body = rows[2:] if len(rows) > 1 and set(rows[1].replace("|", "").strip()) <= set("-: ") else rows[1:]
+    cells = lambda r: [c.strip() for c in r.strip().strip("|").split("|")]
+    out = "<div class='tbl'><table><thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in cells(head)) + "</tr></thead><tbody>"
+    for r in body:
+        out += "<tr>" + "".join(f"<td>{inline(c)}</td>" for c in cells(r)) + "</tr>"
+    return out + "</tbody></table></div>"
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def convert(md):
+    lines = md.splitlines(); i = 0; out = []; toc = []; title = ""; para = []; list_type = None; items = []
+    def flush_para():
+        nonlocal para
+        if para:
+            out.append("<p>" + inline(" ".join(para)) + "</p>"); para = []
+    def flush_list():
+        nonlocal items, list_type
+        if items:
+            out.append(("<ol>" if list_type == "ol" else "<ul>") + "".join(f"<li>{inline(x)}</li>" for x in items) + ("</ol>" if list_type == "ol" else "</ul>")); items = []; list_type = None
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith("# ") and not title:
+            title = ln[2:].strip(); i += 1; continue
+        if ln.startswith("## "):
+            flush_para(); flush_list(); h = ln[3:].strip(); sid = slug(h); toc.append((sid, h, 2)); out.append(f'<h2 id="{sid}">{inline(h)}</h2>'); i += 1; continue
+        if ln.startswith("### "):
+            flush_para(); flush_list(); h = ln[4:].strip(); sid = slug(h); toc.append((sid, h, 3)); out.append(f'<h3 id="{sid}">{inline(h)}</h3>'); i += 1; continue
+        if ln.startswith("::: details"):
+            flush_para(); flush_list(); out.append(f"<details><summary>{inline(ln[len('::: details'):].strip())}</summary>"); i += 1; continue
+        if ln.strip() == ":::":
+            flush_para(); flush_list(); out.append("</details>"); i += 1; continue
+        m = re.match(r"@video\[([^\]]+)\]\((.*)\)\s*$", ln)
+        if m:
+            flush_para(); flush_list(); out.append(video_html(m.group(1), m.group(2))); i += 1; continue
+        m = re.match(r"!\[[^\]]*\]\(([^)]+)\)\s*$", ln)
+        if m:
+            flush_para(); flush_list(); out.append(img_html(m.group(1))); i += 1; continue
+        if ln.startswith("|"):
+            flush_para(); flush_list(); rows = []
+            while i < len(lines) and lines[i].startswith("|"):
+                rows.append(lines[i]); i += 1
+            out.append(table_html(rows)); continue
+        m = re.match(r"^(\d+)\.\s+(.*)", ln)
+        if m or ln.startswith("- "):
+            flush_para(); t = "ol" if m else "ul"
+            if list_type and list_type != t:
+                flush_list()
+            list_type = t; items.append(m.group(2) if m else ln[2:]); i += 1; continue
+        if ln.strip() == "":
+            flush_para(); flush_list(); i += 1; continue
+        if ln.startswith("*") and ln.endswith("*") and not ln.startswith("**"):
+            flush_para(); flush_list(); out.append(f'<p class="status">{inline(ln.strip("*"))}</p>'); i += 1; continue
+        para.append(ln.strip()); i += 1
+    flush_para(); flush_list()
+    return title, toc, "\n".join(out)
+
+
+CSS = """
+:root { --bg:#fbfaf7; --fg:#1d1c19; --fg2:#5a5852; --line:#dcd9d0; --card:#ffffff; --accent:#2a5d8f; --ff-b:"IBM Plex Sans", system-ui, sans-serif; --ff-m:"IBM Plex Mono", ui-monospace, monospace; --ff-d:"Source Serif 4", Georgia, serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#17171a; --fg:#ecebe6; --fg2:#b4b2aa; --line:#33343a; --card:#202125; --accent:#7fb0e0; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#17171a; --fg:#ecebe6; --fg2:#b4b2aa; --line:#33343a; --card:#202125; --accent:#7fb0e0; color-scheme: dark; }
+* { box-sizing: border-box; } body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 var(--ff-b); }
+a { color:var(--accent); } code { font:0.9em var(--ff-m); background:var(--card); border:1px solid var(--line); border-radius:4px; padding:0 .3em; }
+.wrap { display:grid; grid-template-columns: 260px minmax(0, 1fr); gap:0; max-width:1380px; margin:0 auto; }
+nav.toc { position:sticky; top:0; height:100vh; overflow:auto; padding:1.4rem 1rem 1rem 1.2rem; border-right:1px solid var(--line); font-size:.86rem; }
+nav.toc .t { font-weight:600; margin-bottom:.6rem; color:var(--fg2); font-size:.78rem; letter-spacing:.04em; text-transform:uppercase; }
+nav.toc a { display:block; color:var(--fg); text-decoration:none; padding:.22rem 0; border-left:2px solid transparent; padding-left:.5rem; }
+nav.toc a.l3 { padding-left:1.3rem; color:var(--fg2); font-size:.82rem; } nav.toc a:hover { border-left-color:var(--accent); }
+main { padding: 1.6rem 2rem 4rem 2.2rem; max-width: 980px; }
+h1 { font: 600 1.7rem/1.25 var(--ff-d); margin:.2rem 0 .6rem; } h2 { font: 600 1.3rem/1.3 var(--ff-d); margin:2.2rem 0 .7rem; padding-top:.6rem; border-top:1px solid var(--line); }
+h3 { font: 600 1.05rem/1.3 var(--ff-b); margin:1.5rem 0 .5rem; } p { margin:.5rem 0 .8rem; } p.status { color:var(--fg2); font-size:.9rem; }
+ul, ol { padding-left:1.3rem; } li { margin:.25rem 0; }
+.tbl { overflow-x:auto; margin:.6rem 0 1rem; } table { border-collapse:collapse; font-size:.86rem; min-width:100%; } th, td { text-align:left; padding:.4rem .55rem; border-bottom:1px solid var(--line); vertical-align:top; } th { color:var(--fg2); font-size:.78rem; }
+figure { margin:.8rem 0 1.1rem; } .fig img, .clip video { width:100%; max-width:100%; border-radius:6px; display:block; border:1px solid var(--line); } .clip video { background:#000; }
+figcaption { font-size:.84rem; color:var(--fg2); margin-top:.35rem; }
+details { margin:.8rem 0 1.2rem; border:1px solid var(--line); border-radius:6px; padding:.4rem .9rem; background:var(--card); } summary { cursor:pointer; color:var(--accent); font-size:.92rem; padding:.2rem 0; }
+@media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } nav.toc { position:static; height:auto; border-right:0; border-bottom:1px solid var(--line); } main { padding:1rem 16px 3rem; } }
+"""
+
+
+def main():
+    (OUT / "media").mkdir(parents=True, exist_ok=True)
+    title, toc, body = convert(SRC.read_text())
+    nav = '<div class="t">Contents</div>' + "".join(f'<a class="l{lvl}" href="#{sid}">{inline(h)}</a>' for sid, h, lvl in toc)
+    page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Borrowed Dexterity</title>
+<meta name="description" content="Research report: functional contact redistribution from dexterous demonstrations to a simple gripper">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap"><style>{CSS}</style></head>
+<body><div class="wrap"><nav class="toc">{nav}</nav><main><h1>{inline(title)}</h1>{body}</main></div></body></html>"""
+    (OUT / "index.html").write_text(page)
+    for src, name in MEDIA:
+        dst = OUT / "media" / name
+        if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
+            shutil.copy(src, dst)
+    print("wrote", OUT / "index.html", "sections", len(toc), "media", len(MEDIA))
+
+
+if __name__ == "__main__":
+    main()
