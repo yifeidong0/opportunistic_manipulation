@@ -439,3 +439,16 @@ edge) — tool-mediated tumbles are not delivered by the current tool executor.
 00:35 — Grasped-tool turn clips rendered from the earlier tool-mode plans (knife + wall goal-only 0.47 GPU, spoon + wall functional 0.31 GPU):
 both replay successfully on CPU-verified held-out starts (the demo renderer now reads tool–object contacts from the solver and uses a
 top-down camera for tool runs). `grid_turn.mp4` is now 1 teacher → 6 student strategies (open table, wall, corner, knife, spoon, 180° baseline).
+
+### Effector / fixture sweep, tumble teacher 9611 (CPU, 32 × 6, 3 seeds; arms teacher W+V+M / goal-only; 00:45)
+| student | seed 0 | seed 1 | seed 2 | note |
+|---|---|---|---|---|
+| jaw, plain table (reference, 20 seeds) | – | – | – | teacher W+V+M 18/20 seeds, 0.14; goal-only 0/20 |
+| jaw + ledge | 0.00 / 0.00 | 0.06 / 0.00 | 0.00 / 0.00 | press loads the edge resting on the ledge (clip) |
+| jaw + wall | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | the wall is 12 cm away: not reached by a press |
+| jaw + corner | 0.00 / 0.00 | 0.12 / 0.00 | 0.03 / 0.00 | press, corner walls as stops (clip) |
+| grasped spatula / knife / spoon, plain | 0 / 0 (all) | 0 / 0 | 0 / 0 | tool presses time out or tumble the planning start only |
+| grasped spatula + ledge | 0 / 0 | 0 / 0 | 0 / 0 | – |
+Goal-only is 0 on every fixture and effector; the LP-seeded arm finds a verified press with the ledge and the corner but not with a grasped
+tool on the tumble. The tool executor's press (tip-first, lead offset) does not realise the far-edge loading reliably; tool-mediated strategies
+are shown on the turn task instead, where the earlier tool-mode plans replay on CPU.
