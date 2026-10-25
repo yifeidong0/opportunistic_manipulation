@@ -139,6 +139,15 @@ s = −0.59, δ = 0.94 rad, elev 0.39, 16 cm). Every other method 0.00. So the t
 at 82 N (`cpu_heldout_wrench_informed.json`). The press depends on the pad corner catching the top edge, which the two PhysX back-ends resolve
 differently. All orientation numbers are GPU-verified; the single-start CPU replays in the clips fail where they fail.
 
+Remaining v3a-code reruns (compliant arm for the new methods, old JSONs resumed for the rest):
+
+| setting | wrench_informed (table / +ledge) | functional_wrench | others |
+|---|---|---|---|
+| bar_dc2 ledge K=1 | 0.09 / 0.09 (planning start tipped, held-out median 80°) | 0.00 | 0.00 |
+| bar_dc2 ledge K=2 | 0.12 / 0.16 | 0.00 | 0.00 |
+| cube_dc1 ledge K=2 | 0.00 / 0.00 (the prior's first push was not kept; see v3c) | 0.00 | 0.00 (functional 41° median) |
+| cube_dc1 toward the robot K=1 | 0.00 / 0.00 | 0.00 | 0.00 |
+
 **Reading:** on the tumble, what transfers from the human is the *contact family* (press the far top edge), and a 40-line quasi-static screen
 recovers that family with the correct direction without any demonstration; the demonstration's direction is wrong for a rigid pad. This is the
 opposite of the yaw task, where goal-only search needed no prior at all. Remaining runs (no ledge, bar, K = 2, toward the robot) follow.
