@@ -286,3 +286,18 @@ GPU replicate yaw seed 1 (20:25): goal_only 0.56, task V 0.09, teacher V 0.12 (i
 same ordering as the CPU (0.97 / 0.53 / 0). Tumble seeds 5–9 queued on the idle CPU pool (`jobs/p2f_tumble.txt`, tag `_p2c`) to bring the H2
 test to ten seeds.
 GPU replicate yaw seed 2 (20:14): wvm_task_V 0.75, wvm_task_VM 0.00, wvm_task_WVM 0.00, wvm_teacher_V 0.53, wvm_teacher_VM 0.00, wvm_teacher_WVM 0.00, wvm_shuffled_WVM 0.00, goal_only 0.25, . Over three GPU seeds: goal-only 0.53, task V 0.44, teacher V 0.37, V+M and W+V+M 0 — V ≈ goal-only and the M/W terms kill the plans, as on the CPU.
+
+## Tumble, ten seeds (P2c s0–2, P2d s3–4, P2f s5–9; CPU, 192 rollouts per arm; 20:40) — final H1 / H2 numbers
+| arm | seeds with a success during planning | rollouts to first success (median) | held-out mean [Wilson 95 %] | per seed |
+|---|---|---|---|---|
+| goal_only, task V, task V+M, teacher V, teacher V+M, shuffled teacher | 0 / 10 each | – | 0.00 [0.00, 0.11] | all 0 |
+| task W+V+M | 7 / 10 | 63 | 0.075 [0.02, 0.20] | 0.00 / 0.19 / 0.03 / 0.03 / 0.03 / 0.03 / 0.16 / 0.12 / 0.00 / 0.16 |
+| **teacher W+V+M** | **10 / 10** | 97 | **0.178** [0.09, 0.35] | 0.28 / 0.03 / 0.06 / 0.34 / 0.16 / 0.16 / 0.22 / 0.12 / 0.38 / 0.03 |
+
+Fisher exact, one-sided, on seeds with a planning success: teacher W+V+M vs goal-only 10/10 vs 0/10, **p = 5 × 10⁻⁶**; task W+V+M vs goal-only
+7/10 vs 0/10, p = 0.0015; teacher vs task 10/10 vs 7/10, **p = 0.11**. Paired per-seed held-out: teacher > task on 7 seeds, < on 2, tie 1
+(sign test p ≈ 0.09); mean difference +0.10.
+**H1 holds** (both LP-seeded arms beat every budget-matched arm without the candidate prior; 60 / 60 seed-arms of those are 0).
+**H2 is not established**: the teacher-derived spec is better on every summary (10/10 vs 7/10 seeds, 0.18 vs 0.08 held-out, earlier first
+success is *not* the case — median 97 vs 63 rollouts) but p = 0.11 / 0.09; the mirrored teacher at 0 / 10 shows the gain is not from the extra
+cost terms. Reported as "consistent with H2, under-powered at ten seeds"; a 0.05 claim would need ~20 seeds at this effect size.
