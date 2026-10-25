@@ -193,6 +193,7 @@ finds the right contact family and tips the object in the planning simulator; ro
 | cube_dc1 plain tumble, **population 128** (768 rollouts) | 0.03 (planning start tips; held-out median 80°) vs 0.38 at population 64 | goal-only 0.00 |
 | cube_dc1 **yaw +90°, corner** (two walls), teacher traj_00009596 | functional 0.97 (table) / 0.47 (wall) / 0.69 (corner wall) / 0.44 (both); task-informed 1.00 (table); goal-only 1.00 | the near-cube turns without any wall |
 | bar_dc2 **yaw +90°, wall** (15 × 5 cm bar), teacher traj_00009596 | functional 0.00 / 0.00; task-informed 0.00 (table) / **0.28** (wall graph); goal-only 0.00 (median 28°) | the long bar is the hardest yaw object so far; only the task-informed wall graph turns it |
+| cube_dc1 **yaw +90°, open table** (no wall), teacher traj_00009596 | functional 1.00, task-informed 0.66, goal-only 1.00 | |
 | cube_dc1 tumble with the **knife** | 0.00 (median err 90°) | goal-only 0.00 |
 
 ### 4.3 Dataset-level phase statistics (`scripts/dexcanvas/batch_phases.py`, 698 rotating phases, 175 trajectories)
