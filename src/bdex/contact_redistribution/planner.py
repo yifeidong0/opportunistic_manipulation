@@ -226,7 +226,7 @@ class CEMPlanner:
             a = w["a"] if w["a"] < 0.4 else 1.0
             p = a * half(tip) * tip + w["b"] * half(lat) * lat
             s_ = float(np.clip(p[0] / max(half(np.array([1.0, 0, 0])), 1e-6), -0.9, 0.9))
-            h_ = float(np.clip((p[1] / max(half(np.array([0, 1.0, 0])), 1e-6) + 1) / 2, 0.15, 0.95))
+            h_ = float(np.clip((p[1] / max(half(np.array([0, 1.0, 0])), 1e-6) + 1) / 2, 0.05, 0.95))
             return 4, s_, h_, delta_w
         # side push: the pushed face is the one whose outward normal points against the push direction
         u = np.array([np.cos(delta_w), np.sin(delta_w)])
@@ -247,6 +247,8 @@ class CEMPlanner:
                 lo, hi = BOUNDS[key]
                 if key == "dist":
                     hi = min(hi, self.pc.dist_max)
+                if key == "h" and self.n_faces == 6:
+                    lo, hi = 0.05, 0.95                  # orientation goals: a top press must reach both edges (h is the position across the top face)
                 P[:, k, PCOL[key]] = np.clip(self.rng.normal(mu[k, j], sd[k, j], n), lo, hi) if sd[k, j] > 0 else mu[k, j]
             P[:, k, 5] = 0.06
         return P

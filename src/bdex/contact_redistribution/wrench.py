@@ -69,7 +69,7 @@ def wrench_prior(dims, mass, tip_world, ledge: bool, yaw0=0.0, max_side_elev=0.1
     delta_w = float(np.arctan2(horiz[1], horiz[0])) if np.linalg.norm(horiz) > 1e-6 else float(np.arctan2(tip_world[1], tip_world[0]))
     if b["face"] == 4:
         p = np.asarray(b["p"]); half = np.asarray(dims) / 2
-        s = float(np.clip(p[0] / half[0], -0.9, 0.9)); h = float(np.clip((p[1] / half[1] + 1) / 2, 0.15, 0.95))
+        s = float(np.clip(p[0] / half[0], -0.9, 0.9)); h = float(np.clip((p[1] / half[1] + 1) / 2, 0.05, 0.95))
         elev = float(np.clip(np.arccos(np.clip(-d[2], -1, 1)), 0.0, 1.0))             # angle from straight down
         return dict(face=4, s=s, h=h, delta=delta_w, elev=elev, F=b["F"], name=b["name"])
     face = b["face"]
