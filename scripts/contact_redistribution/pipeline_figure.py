@@ -26,8 +26,8 @@ def main():
     fig = plt.figure(figsize=(16, 5.2)); gs = fig.add_gridspec(2, 5, height_ratios=[3.0, 1.7], wspace=0.14, hspace=0.08)
     panels = [("1  Demonstration", "dexterous hand, one trajectory\n(DexCanvas: hand + object pose,\ncontacts, forces)", thumb_from_clip(a.clip, 0.45, "left")),
               ("2  Constraints (W, V, M)", "W_required: pivot moment the\ncontacts must produce\nV: allowed motion subspace\nM: pivot sticks, one driver,\n≤ k make/break", None),
-              ("3  Student candidates + LP", "contact atlas on the student's\nobject (box grid / mesh patches);\nLP: can this contact + the passive\nsources (table edge, wall, ledge)\nproduce W_required?", np.asarray(Image.open(a.atlas).convert("RGB"))),
-              ("4  Search in physics", "CEM over push phases seeded\nfrom the LP-feasible set;\nconstraints as costs;\n32 held-out starts", np.asarray(Image.open(a.cem).convert("RGB"))),
+              ("3  Candidates + LP screen", "contact atlas on the student's\nobject (box grid / mesh patches);\nLP: can this contact + the passive\nsources (table edge, wall, ledge)\nproduce W_required?", np.asarray(Image.open(a.atlas).convert("RGB"))),
+              ("4  Physics search", "CEM over push phases seeded\nfrom the LP-feasible set;\nconstraints as costs;\n32 held-out starts", np.asarray(Image.open(a.cem).convert("RGB"))),
               ("5  Student strategy", "one pad + one passive edge,\na wall reaction, or a grasped\ntool — different contacts,\nsame required effects", thumb_from_clip(a.clip, 0.55, "right"))]
     axes = []
     for i, (title, text, im) in enumerate(panels):
@@ -43,8 +43,8 @@ def main():
             ax.set_xlim(0, 1); ax.set_ylim(0, 1)
             ax.add_patch(plt.Rectangle((0.3, 0.25), 0.4, 0.4, fill=False, lw=2, color=INK))
             ax.plot([0.3, 0.7], [0.25, 0.25], lw=6, color="#555"); ax.text(0.5, 0.17, "pivot edge (M: sticks)", ha="center", fontsize=9, color=INK2)
-            ax.annotate("", xy=(0.52, 0.66), xytext=(0.52, 0.95), arrowprops=dict(arrowstyle="-|>", lw=2.5, color=C_S)); ax.text(0.55, 0.83, "W_required\nτ_pivot ≥ m g d", fontsize=9, color=C_S)
-            arc = np.linspace(0.1, 1.3, 30); ax.plot(0.7 + 0.25 * np.cos(arc), 0.25 + 0.25 * np.sin(arc), color=C_T, lw=2); ax.text(0.72, 0.72, "V: axis, angle,\ndrift bound", fontsize=9, color=C_T, ha="center")
+            ax.annotate("", xy=(0.52, 0.66), xytext=(0.52, 0.95), arrowprops=dict(arrowstyle="-|>", lw=2.5, color=C_S)); ax.text(0.05, 0.80, "W_required\nτ_pivot ≥ m g d", fontsize=9, color=C_S)
+            arc = np.linspace(0.1, 1.3, 30); ax.plot(0.7 + 0.25 * np.cos(arc), 0.25 + 0.25 * np.sin(arc), color=C_T, lw=2); ax.text(0.86, 0.12, "V: axis, angle,\ndrift bound", fontsize=9, color=C_T, ha="center")
         tx = fig.add_subplot(gs[1, i]); tx.set_axis_off(); tx.text(0.0, 0.95, text, fontsize=10, va="top", color=INK2, linespacing=1.4)
     fig.canvas.draw()
     for i in range(4):
