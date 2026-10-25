@@ -217,7 +217,7 @@ def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goa
     if atlas.exists():
         from bdex.contact_redistribution.contacts import Contact
         a = json.loads(atlas.read_text()); runner.set_atlas(ContactAtlas([Contact.from_dict(c) for c in a["contacts"]], dims=a["dims"]).runner_dict())
-    env.reset(seed=seeds); runner.set_plans(torch.as_tensor(np.repeat(np.array(r["P"], np.float32)[None], n_env, 0)))
+    env.reset(seed=int(seeds[0]) if n_env == 1 else seeds); runner.set_plans(torch.as_tensor(np.repeat(np.array(r["P"], np.float32)[None], n_env, 0)))
     axis = np.asarray(getattr(u, "goal_axis_signed", [0, 0, 1.0]), float); P0 = r["P"][0]
     c_obj = ContactAtlas.planner_to_box(dims, int(P0[0]) if int(P0[0]) < 6 else 4, P0[1], P0[2]); kind = "press" if int(P0[0]) == 4 else "push"
     tip = np.array([np.cos(P0[3]), np.sin(P0[3]), 0.0]) if kind == "press" else axis
