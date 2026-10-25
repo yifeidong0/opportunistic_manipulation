@@ -274,3 +274,4 @@ This is the 180° demo clip's plan (goal-only, labelled as such on the page): th
 the page says so.
 Cylinder CPU replicate (`_p3c`, 19:24–19:27, seeds 0–1): all 0.00; goal-only and the teacher arm do not move the cylinder at all on seed 0
 (median error 90°), the task arm turns it the wrong way. Same verdict as the GPU: the lying cylinder is not solved by any arm at this budget.
+Cylinder CPU seed 2 (19:31): all 0.00. **P3 final: 0 / 3 seeds on both solvers for all three arms.**
