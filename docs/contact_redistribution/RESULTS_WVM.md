@@ -410,3 +410,4 @@ LP, the same candidate family, only the demonstration-derived M and drift bound 
 is the LP prior itself; the rest (0.38 → 0.96) is the demonstration's side and schedule. So on the yaw task H2 holds in the sense that
 matters: a non-prehensile demonstration carries information the task description does not (task W+V+M 0.00), and the earlier yaw-negative
 result was the airborne teacher plus the short horizon. Both horizons are reported; the 200-step table is the registered protocol.
+GPU replicate, 180° (K = 3, 64 × 6, seeds 0–2; 22:55): all arms 0.00 on all three seeds, as on the CPU. All queues are now empty (23:00).
