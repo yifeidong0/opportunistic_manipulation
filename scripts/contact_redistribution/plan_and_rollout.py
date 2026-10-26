@@ -35,6 +35,18 @@ def git_rev():
         return "?"
 
 
+def footprint_ok(c, dims, effector, d1, d2):
+    """Robustness proxy for a box contact: the effector's footprint (pad strip 3.2 x 6.4 cm for a side push, 3.2 x 1.0 cm tip for a press;
+    2 x 1 cm for a tool tip) shifted by (d1, d2) along the face tangents must stay inside the face."""
+    from bdex.contact_redistribution.contacts import FACE_N, FACE_T
+    if c.face < 0 or c.face >= 6:
+        return True
+    half = np.array(dims) / 2; n = FACE_N[c.face]; t1 = FACE_T[c.face]; t2 = np.cross(n, t1); p = np.asarray(c.p_obj)
+    fp = (0.01, 0.005) if str(effector).startswith("tool:") else ((0.016, 0.005) if c.kind == "press" else (0.016, 0.032))
+    a1 = float(half @ np.abs(t1)); a2 = float(half @ np.abs(t2)); u1 = float(p @ t1) + d1; u2 = float(p @ t2) + d2
+    return (abs(u1) + fp[0] <= a1 + 1e-6) and (abs(u2) + fp[1] <= a2 + 1e-6)
+
+
 def heldout_verify(planner: PL.CEMPlanner, P, seeds):
     n = planner.n
     Pn = np.repeat(P[None], n, 0)
@@ -230,8 +242,9 @@ def main():
                             W_p = dict(ph0["W_required"]); sc = float(rng.uniform(0.9, 1.1)); W_p["tau_min"] = W_p["tau_min"] * sc; W_p["tau_max"] = max(W_p["tau_max"] * sc, W_p["tau_min"])
                             pw_p = pw0 + np.array([rng.uniform(-0.003, 0.003), rng.uniform(-0.003, 0.003), 0.0])
                             cs = screen_phase(W_p, ph0["V"], ph0.get("M", {}), atlas, Rw0, pw_p, a.wall, cfg_p, mass * float(rng.uniform(0.9, 1.1)), effector=a.effector, goal_type=goal_type, top_n=a.wvm_top)
+                            d1, d2 = float(rng.uniform(-0.003, 0.003)), float(rng.uniform(-0.003, 0.003))   # contact-point shift on the surface
                             for c in cs:
-                                if c.cid in hits and c.feasible:
+                                if c.cid in hits and c.feasible and footprint_ok(c, dims, a.effector, d1, d2):
                                     hits[c.cid] += 1; fsum[c.cid] += c.F
                         for c in feas:
                             c["p_feasible"] = hits[c["cid"]] / n_s; c["F_mean"] = (fsum[c["cid"]] / hits[c["cid"]]) if hits[c["cid"]] else c["F"]
