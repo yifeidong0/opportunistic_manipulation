@@ -506,3 +506,10 @@ Best nominal plans (p2c seeds 3 and 8; 16 starts): nominal 0.50 / 0.62; ±2 mm 0
 **arm stiffness ×0.5 or ×0.25 (with or without the ±2 mm shift): 0.00 in all twelve conditions** — the pad no longer loads the edge
 (contact force stays below the required moment or the press deflects). So "D: compliant execution" cannot be a gain reduction; it has to be
 force-controlled loading (track a commanded contact force at the edge while the object rotates), which the current executor does not have.
+
+### E3 in progress (03:20): planning at the 320-step horizon changes the task-derived arm
+Seeds 5–7 (planned *and* evaluated at 320 steps): task W+V+M 0.88 / 0.94 / 0.00, teacher W+V+M 1.00 / 1.00 / 1.00, goal-only 1.00 / 0.44 / 0.88,
+mirrored 0.00 / 0.62 / 0.03. The earlier five seeds were planned at 200 steps and only re-evaluated at 320, which left the task-derived arm at
+0.00; when the planner itself scores 320-step rollouts, slow task-constrained plans get credit during the search. So the "0.96 vs 0.00"
+contrast of the five-seed table overstates the demonstration's advantage on the turn; the fair comparison is this E3 set (same horizon for
+planning and evaluation). Full ten seeds and the paired tests follow.
