@@ -200,6 +200,13 @@ class PlanRunner:
         # stop truncates the push against the wall and the CEM finds brittle plans (goal_only held-out 0.12 with the stop vs 0.91 without, CPU, 2026-10-25).
         default_stop = self.u.cfg["robot"].get("push_force_stop", 40.0) if self.goal_type == "flip" else float("inf")
         self.force_stop = float(os.environ.get("BDEX_PUSH_FORCE_STOP", default_stop))
+        self.press_force = float(os.environ.get("BDEX_PRESS_FORCE", "0"))          # > 0: force-regulated top presses (N)
+        self.press_gain = float(os.environ.get("BDEX_PRESS_GAIN", "0.0002"))       # m of commanded penetration per N of force error per step
+        self.press_pen_max = float(os.environ.get("BDEX_PRESS_PEN_MAX", "0.012"))  # m
+        if self.press_force > 0:
+            self.force_stop = max(self.force_stop, 3.0 * self.press_force)           # the regulator, not the stop, bounds the force
+        self._pen = torch.zeros(self.n, device=self.dev); self._f_last = torch.zeros(self.n, device=self.dev)
+        self._was_pressing = torch.zeros(self.n, dtype=torch.bool, device=self.dev)
         self.K = 0
         self.params = None
         self.phase = torch.zeros(self.n, dtype=torch.int32, device=self.dev)
@@ -238,6 +245,7 @@ class PlanRunner:
         self.contact_in_phase[:] = False
         self.timeout_in_phase[:] = 0
         self.infeasible_in_phase[:] = False
+        self._pen[:] = 0.0; self._f_last[:] = 0.0; self._was_pressing[:] = False
         self.t = 0
 
     def _phase_waypoints(self, mask: torch.Tensor, k: torch.Tensor):
@@ -416,8 +424,21 @@ class PlanRunner:
             self.fol.append(done_all, p, tcp.q, speed=0.3, tol=0.01, timeout=40, hold=1, tag=4)
             self.finished |= done_all
         a = self.fol.act()
+        if self.press_force > 0 and hasattr(self, "_top") and self._top.any():
+            # force-regulated loading for top presses (opt-in, BDEX_PRESS_FORCE=<N>): while the push waypoint of a press runs, the follower keeps
+            # the horizontal motion and the vertical command becomes an integrator on the commanded penetration that tracks the target
+            # contact force, so the pad stays loaded on the edge whatever the exact contact height (hybrid force / position control)
+            pressing = (self.fol.current_tag() == 2) & self._top & ~self.fol.done
+            started = pressing & ~self._was_pressing
+            self._pen = torch.where(started, torch.zeros_like(self._pen), self._pen)
+            err = self.press_force - self._f_last
+            self._pen = torch.where(pressing, (self._pen + self.press_gain * err).clamp(0.0, self.press_pen_max), self._pen)
+            a_z = (-self._pen * TRACK_GAIN / self.fol.pos_step).clamp(-1, 1)
+            a[:, 2] = torch.where(pressing, a_z, a[:, 2])
+            self._was_pressing = pressing
         out = self.env.step(a)
         info = out[4]
+        self._f_last = info["f_robot"].float()
         over = (self.fol.current_tag() == 2) & (info["f_robot"] > self.force_stop) & ~self.fol.done
         if over.any():           # force-limited push: skip the rest of the push waypoint (the retreat follows)
             self.fol.idx = torch.where(over, self.fol.idx + 1, self.fol.idx)

@@ -57,7 +57,9 @@ def main():
         print("%-22s success %.2f  err median %5.1f  max F %5.1f" % (name, out[name]["success"], out[name]["err_median"], out[name]["max_f"]), flush=True)
     nom = out["nominal"]["success"]; kept = [k for k, v in out.items() if k != "nominal" and v["success"] >= 0.5 * nom and (nom == 0 or v["success"] > 0)]
     res = dict(run=str(run), method=a.method, n=a.n, conditions=out, kept=kept, kept_frac=len(kept) / (len(out) - 1))
-    (run / f"perturb_{a.method}{'_compliance' if a.compliance else ''}.json").write_text(json.dumps(res, indent=1)); print(json.dumps(dict(kept=kept, kept_frac=res["kept_frac"])))
+    import os
+    tag = ("_compliance" if a.compliance else "") + ("_pf%s" % os.environ["BDEX_PRESS_FORCE"] if os.environ.get("BDEX_PRESS_FORCE") else "")
+    (run / f"perturb_{a.method}{tag}.json").write_text(json.dumps(res, indent=1)); print(json.dumps(dict(kept=kept, kept_frac=res["kept_frac"])))
 
 
 if __name__ == "__main__":
