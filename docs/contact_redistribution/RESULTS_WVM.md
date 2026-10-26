@@ -585,3 +585,7 @@ and 8, 16 held-out starts per cell; plans unchanged, only execution differs):
 peak force; 12 N is too weak, 20 N matches the mean but with 279 N peaks. This is the first measured robustness gain for the press, and it
 comes from execution, as E1 / E5 / the stiffness diagnostic suggested. Small samples (16 starts per cell, two plans) — next: plan under
 regulated execution (10 tumble seeds) and the two-tumble task with regulated presses (queued).
+First debounced tool result (09:35): grasped spatula + wall, seed 0, teacher 9625 W+V+M with debounced transitions: **0.59** held-out
+(raw count: 0.00; goal-only on this seed 0.50); the V+M arm without prior 0.00 (19.9° left). Remaining 8 tool runs queued.
+Press comparison clip: same plan (+2 mm shift), same start: position-controlled 91° left, force-regulated 4° left (`grid_pressforce.mp4`).
+Two-tumble with the repeat prior, seed 3: all arms 0 (two-tumble runs with the V-axis term queued as `mp3`).
