@@ -135,7 +135,10 @@ With the jaw the demonstration-derived arm matches or beats goal-only on every f
 | mean of the perturbed cells | 0.32 | 0.46 |
 | max contact force | 136 N | 104 N |
 
-12 N is too weak (0.14) and 20 N matches 15 N on average but peaks at 279 N. The press's 2 mm window and solver sensitivity are largely an execution artefact of position-controlled loading; samples are small (two plans) and planning under regulated execution is the next run.
+12 N is too weak (0.14) and 20 N matches 15 N on average but peaks at 279 N.
+
+@video[results/wvm/grid_pressforce.mp4](Same tumble plan with its contact shifted 2 mm, same held-out start. Left: position-controlled press — the pad slides off the edge and the cube stays (91° left). Right: force-regulated press at 15 N — the pad holds 10–13 N, follows the edge down while sweeping forward, and the cube tumbles (4° left). Over 16 starts with the +2 mm shift: 4 successes position-controlled, 9 regulated.)
+ The press's 2 mm window and solver sensitivity are largely an execution artefact of position-controlled loading; samples are small (two plans) and planning under regulated execution is the next run.
 
 **E5 (margin-ranked prior), negative.** Ranking LP candidates by slack instead of force picks mid-face presses (h 0.61–0.73): tumble 0.047 vs 0.178 on the same ten seeds (worse on 9); grasped tools on the turn 0/9 again. Neither minimal force nor maximal slack selects what physics rewards (the tumble needs the far edge; tools need the wall-side face pushed hard), so the ranking is not the lever for tools.
 

@@ -188,6 +188,9 @@ def student_contacts(u, j=0):
     return p, d
 
 
+PLAN_OVERRIDE = None                     # (K, 8) array: execute this plan instead of the stored one (e.g. a contact-shifted plan)
+
+
 def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goal_deg=90.0, az=None):
     import torch
     from bdex.contact_redistribution.executor import PlanRunner
@@ -223,8 +226,9 @@ def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goa
     if atlas.exists():
         from bdex.contact_redistribution.contacts import Contact
         a = json.loads(atlas.read_text()); runner.set_atlas(ContactAtlas([Contact.from_dict(c) for c in a["contacts"]], dims=a["dims"]).runner_dict())
-    env.reset(seed=int(seeds[0]) if n_env == 1 else seeds); runner.set_plans(torch.as_tensor(np.repeat(np.array(r["P"], np.float32)[None], n_env, 0)))
-    axis = np.asarray(getattr(u, "goal_axis_signed", [0, 0, 1.0]), float); P0 = r["P"][0]
+    P_exec = np.asarray(PLAN_OVERRIDE, np.float32) if PLAN_OVERRIDE is not None else np.array(r["P"], np.float32)
+    env.reset(seed=int(seeds[0]) if n_env == 1 else seeds); runner.set_plans(torch.as_tensor(np.repeat(P_exec[None], n_env, 0)))
+    axis = np.asarray(getattr(u, "goal_axis_signed", [0, 0, 1.0]), float); P0 = (PLAN_OVERRIDE if PLAN_OVERRIDE is not None else r["P"])[0]
     c_obj = ContactAtlas.planner_to_box(dims, int(P0[0]) if int(P0[0]) < 6 else 4, P0[1], P0[2]); kind = "press" if int(P0[0]) == 4 else "push"
     active_name = ("tool: " + d["effector"].split(":")[1].split("_")[-1]) if str(d["effector"]).startswith("tool:") else "pad"
     tip = np.array([np.cos(P0[3]), np.sin(P0[3]), 0.0]) if kind == "press" else axis
@@ -388,8 +392,12 @@ def main():
     ap.add_argument("--teacher-spec", required=True); ap.add_argument("--run", required=True); ap.add_argument("--method", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--n", type=int, default=240); ap.add_argument("--fps", type=int, default=24); ap.add_argument("--backend", default="physx_cpu"); ap.add_argument("--env-idx", type=int, default=None)
     ap.add_argument("--task", default=""); ap.add_argument("--pre", type=float, default=0.7); ap.add_argument("--post", type=float, default=0.35)
+    ap.add_argument("--plan-npy", default=None, help="execute this (K, 8) plan instead of the stored one")
     ap.add_argument("--phase", type=int, default=None, help="phase_id of the teacher spec to show (default: the phase with the largest angle)")
     a = ap.parse_args()
+    global PLAN_OVERRIDE
+    if a.plan_npy:
+        PLAN_OVERRIDE = np.load(a.plan_npy)
     row = load_row(ROOT / "data" / f"train-{a.shard:05d}.parquet", a.row)
     rec = json.loads((Path(a.teacher) / "teacher_record.json").read_text())
     spec = json.loads(Path(a.teacher_spec).read_text())
