@@ -204,7 +204,7 @@ class PlanRunner:
         self.press_gain = float(os.environ.get("BDEX_PRESS_GAIN", "0.0002"))       # m of commanded penetration per N of force error per step
         self.press_pen_max = float(os.environ.get("BDEX_PRESS_PEN_MAX", "0.012"))  # m
         if self.press_force > 0:
-            self.force_stop = max(self.force_stop, 3.0 * self.press_force)           # the regulator, not the stop, bounds the force
+            self.force_stop = float(os.environ.get("BDEX_PRESS_STOP", "80"))         # the regulator bounds the force; the stop only guards the 80 N failure limit
         self._pen = torch.zeros(self.n, device=self.dev); self._f_last = torch.zeros(self.n, device=self.dev)
         self._was_pressing = torch.zeros(self.n, dtype=torch.bool, device=self.dev); self._contacted = torch.zeros(self.n, dtype=torch.bool, device=self.dev)
         self.K = 0
