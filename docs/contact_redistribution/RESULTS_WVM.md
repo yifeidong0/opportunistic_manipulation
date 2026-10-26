@@ -557,3 +557,13 @@ events per rollout (a grasped tool chatters on and off the surface) against the 
 when the new state lasts ≥ 0.25 s) the same rollouts have 2–8, and the jaw plans 4–6 (raw 6–12). M's transition limit is a mode-change
 count, so the debounced count is the right measurement. Added `n_transitions_db` (env, pool metrics) and `--m-transitions debounced`
 (default `raw` keeps all earlier results reproducible). Tool runs re-queued with the debounced count (`jobs/tool_db.txt`).
+
+## D: force-regulated loading for the edge press (09:00–09:40)
+`BDEX_PRESS_FORCE=<N>` (executor, opt-in): during a top press's push waypoint the follower keeps the horizontal motion and the vertical
+command becomes an integrator on commanded penetration that tracks a target contact force, engaged only after first contact; the force stop
+moves to the 80 N safety limit. Iterations: (1) integrator 2e-4 m/N/step, engaged before contact → slams, 300 N peaks, 0 % (all conditions);
+(2) 2e-5 m/N, 4 mm cap, still engaged before contact → 82 N peaks, 0 %; (3) contact-gated but the 40 N stop still active → a transient spike
+ended every push after ~16 steps, 0 %; (4) contact-gated, stop at 80 N: on a held-out start where the position-controlled press fails (91°
+left), regulation at 15 N holds 10–13 N, follows the edge down while sweeping forward and tumbles the cube (4.6° left); at 8 N the cube
+reaches 60° and falls back. The clean perturbation evaluation (12 / 15 / 20 N × the two best plans × the six conditions) is running.
+Runs (1)–(3) are recorded in `results/logs/press-force{,2,3}.log`; their `perturb_*_pf*.json` files were overwritten by later settings.
