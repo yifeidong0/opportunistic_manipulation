@@ -6,7 +6,7 @@
 
 **The direction is promising and the evidence for its first claim is strong; the second claim is supported but not yet decisive; the biggest risk is that the current planner cannot deliver robust or multi-phase contact strategies.**
 
-- **Promising.** A simple parallel jaw does obtain the effects a dexterous demonstration needed — a pivot, a driving moment, a bounded motion — from a table edge, a ledge, a corner, a wall or a grasped tool. One tumble demonstration produced five verified student strategies (plain table, ledge, corner, a different object, a task-derived variant) and one pivot-turn demonstration produced six (open table, wall, corner, grasped knife, grasped spoon, a 180° baseline). See §3.1.
+- **Promising.** A simple parallel jaw does obtain the effects a dexterous demonstration needed — a pivot, a driving moment, a bounded motion — from a table edge, a ledge, a corner, a wall or a grasped tool. One tumble demonstration produced five verified student strategies (plain table, ledge, corner, a different object, a task-derived variant) and one pivot-turn demonstration produced seven (open table, wall, corner, grasped spatula / knife / spoon, a 180° baseline; the tool strategies come from the goal-only planner, the constraints did not transfer to tools). See §3.1.
 - **Established (measured).** *H1, physical-feasibility guidance*: on the tumble, only the arms seeded from the LP-screened candidate set ever succeed (18/20 and 15/20 seeds); goal-only, motion-only, motion+mode and a mirrored demonstration are 0/20 (Fisher p = 2 × 10⁻⁹). *H2, demonstration information*: demonstration-derived constraints beat task-derived ones on paired held-out success on 15 of 19 untied seeds (sign test p = 0.010); on the turn with a table-top teacher and a fair horizon, 0.96 vs 0.00 (task-derived) and 0.85 (goal-only).
 - **Not established.** H2 on the planning-time metric (p = 0.20); any robustness claim (the far-edge press tolerates ±2 mm at best); the 180° turn and the lying cylinder (no constrained arm succeeds); tool-mediated tumbles.
 - **Biggest novelty threat.** Li & Brock (2026) abstract one demonstration into environmental-constraint primitives and transitions; Contact-Anchored Retargeting (2026) transfers object-side contact structure across hand morphologies; CMGMP (2021) and SCSP (2026) plan contact modes and locations without demonstrations. Our distinct claim must be *cross-embodiment redistribution*: separating the task-necessary wrench/motion/mode constraints from the demonstration's finger-specific realisation and recompiling them into a different contact-mode sequence for a gripper plus its environment. The three-letter representation itself is not the novelty.
@@ -26,7 +26,7 @@ Terms. *Held-out success*: fraction of 32 unseen start poses on which the execut
 
 @video[results/wvm/grid_tumble.mp4](One tumble demonstration (DexCanvas 9611, 5.2 cm cube: the thumb loads the far edge and flicks) and five student strategies planned from its constraints: far-edge press on the plain table (8.7 cm cube), the same press against a ledge, in a corner, a flat bar flipped onto its narrow side, and the task-derived variant. Phase-aligned, slow motion; contact points and forces drawn on both sides.)
 
-@video[results/wvm/grid_turn.mp4](One table-top pivot-turn demonstration (DexCanvas 9625) and six student strategies: two pushes on the open table, a push against a wall planned from the demonstration's constraints, a corner, a grasped knife and a grasped spoon used as the pushing contact against the wall, and a 180° turn (goal-only baseline).)
+@video[results/wvm/grid_turn.mp4](One table-top pivot-turn demonstration (DexCanvas 9625) and seven student strategies: two pushes on the open table, a push against a wall planned from the demonstration's constraints, a corner, a grasped spatula, knife and spoon used as the pushing contact against the wall (goal-only plans: the demonstration constraints did not transfer to tools, see §3.3), and a 180° turn (goal-only baseline).)
 
 What is preserved across these strategies is the required pivot moment, the rotation subspace and the pivot-sticks requirement; every contact differs from the demonstration's.
 
@@ -38,8 +38,9 @@ What is preserved across these strategies is the required pivot moment, the rota
 @video[results/wvm/demo_yaw_cube_open.mp4](Turn on the open table, goal-only plan (held-out 1.0).)
 @video[results/wvm/demo_yaw_cuboid_wall_teacher.mp4](Turn against a wall, demonstration-derived plan (0.94 at 200 steps, 0.97 at 320).)
 @video[results/wvm/demo_yaw_cube_corner.mp4](Turn in a corner (held-out 1.0).)
-@video[results/wvm/demo_yaw_knife_wall.mp4](Turn with a grasped knife against the wall (GPU-planned 0.47; CPU-verified start).)
-@video[results/wvm/demo_yaw_spoon_wall.mp4](Turn with a grasped spoon against the wall (GPU-planned 0.31; CPU-verified start).)
+@video[results/wvm/demo_yaw_spatula_wall.mp4](Turn with a grasped spatula against the wall (goal-only, CPU-planned, held-out 0.50).)
+@video[results/wvm/demo_yaw_knife_wall.mp4](Turn with a grasped knife against the wall (goal-only, earlier GPU-planned run 0.47; CPU-verified start).)
+@video[results/wvm/demo_yaw_spoon_wall.mp4](Turn with a grasped spoon against the wall (goal-only, CPU-planned, held-out 0.72).)
 @video[results/wvm/demo_yaw180_cuboid_wall.mp4](180° turn with a wall, goal-only baseline (held-out 0.44); no constrained arm solves this task.)
 ![](results/wvm/demo_tumble_teacher_s3_timeline.png)
 ![](results/wvm/demo_yaw_cuboid_wall_teacher_timeline.png)
