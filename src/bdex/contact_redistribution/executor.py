@@ -206,7 +206,7 @@ class PlanRunner:
         if self.press_force > 0:
             self.force_stop = max(self.force_stop, 3.0 * self.press_force)           # the regulator, not the stop, bounds the force
         self._pen = torch.zeros(self.n, device=self.dev); self._f_last = torch.zeros(self.n, device=self.dev)
-        self._was_pressing = torch.zeros(self.n, dtype=torch.bool, device=self.dev)
+        self._was_pressing = torch.zeros(self.n, dtype=torch.bool, device=self.dev); self._contacted = torch.zeros(self.n, dtype=torch.bool, device=self.dev)
         self.K = 0
         self.params = None
         self.phase = torch.zeros(self.n, dtype=torch.int32, device=self.dev)
@@ -245,7 +245,7 @@ class PlanRunner:
         self.contact_in_phase[:] = False
         self.timeout_in_phase[:] = 0
         self.infeasible_in_phase[:] = False
-        self._pen[:] = 0.0; self._f_last[:] = 0.0; self._was_pressing[:] = False
+        self._pen[:] = 0.0; self._f_last[:] = 0.0; self._was_pressing[:] = False; self._contacted[:] = False
         self.t = 0
 
     def _phase_waypoints(self, mask: torch.Tensor, k: torch.Tensor):
@@ -431,10 +431,12 @@ class PlanRunner:
             pressing = (self.fol.current_tag() == 2) & self._top & ~self.fol.done
             started = pressing & ~self._was_pressing
             self._pen = torch.where(started, torch.zeros_like(self._pen), self._pen)
+            self._contacted = torch.where(started, torch.zeros_like(self._contacted), self._contacted) | (pressing & (self._f_last > 1.0))
+            reg = pressing & self._contacted                 # approach under position control; regulate only after first contact
             err = self.press_force - self._f_last
-            self._pen = torch.where(pressing, (self._pen + self.press_gain * err).clamp(0.0, self.press_pen_max), self._pen)
+            self._pen = torch.where(reg, (self._pen + self.press_gain * err).clamp(0.0, self.press_pen_max), self._pen)
             a_z = (-self._pen * TRACK_GAIN / self.fol.pos_step).clamp(-1, 1)
-            a[:, 2] = torch.where(pressing, a_z, a[:, 2])
+            a[:, 2] = torch.where(reg, a_z, a[:, 2])
             self._was_pressing = pressing
         out = self.env.step(a)
         info = out[4]
