@@ -61,6 +61,9 @@ def render(row, sel, out_path, stride_hz=50, fps_out=25):
     g.initial_pose = sapien.Pose(p=[0, 0, z_table - 0.005]); g.build_static()
     loader = scene.create_urdf_loader(); loader.fix_root_link = True
     art = loader.load(str(ROOT / "assets" / "hands" / shape / "mano_hand.urdf"))
+    # SAPIEN orders active joints breadth-first; the dataset's urdf_dof follows the URDF file order (manifest joint_names): map by name
+    ref = next(h for h in hands if h["shape_id"] == shape)["joint_names"]
+    perm = [ref.index(j.name) for j in art.get_active_joints()]
     ob = scene.create_actor_builder(); ob.add_visual_from_file(str(mesh_path), material=sapien.render.RenderMaterial(base_color=[0.80, 0.45, 0.30, 1]))
     objact = ob.build_kinematic()
     marks = {}
@@ -93,7 +96,7 @@ def render(row, sel, out_path, stride_hz=50, fps_out=25):
             if pc[2] <= 1e-6:
                 return None
             uv = K_ @ pc; return (float(uv[0] / uv[2]), float(uv[1] / uv[2]))
-        art.set_qpos(np.asarray(hand["urdf_dof"][t], float))
+        art.set_qpos(np.asarray(hand["urdf_dof"][t], float)[perm])
         q = rot[t].as_quat(); objact.set_pose(sapien.Pose(p=pos[t], q=[q[3], q[0], q[1], q[2]]))
         seen = {}
         for cc in row["contacts"][t]:

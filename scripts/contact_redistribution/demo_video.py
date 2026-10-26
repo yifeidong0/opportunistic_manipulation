@@ -87,12 +87,16 @@ def teacher_frames(row, rec, phase, pre=0.7, post=0.35):
     from scipy.spatial.transform import Rotation as R
     from mani_skill.utils import sapien_utils
     hand = row["hands"][0]; obj = row["objects"][0]
-    shape = min(json.load(open(ROOT / "assets" / "manifest.json"))["hands"], key=lambda h: np.linalg.norm(np.asarray(h["mano_shape"]) - np.asarray(hand["mano_shape"])))["shape_id"]
+    hands_m = json.load(open(ROOT / "assets" / "manifest.json"))["hands"]
+    shape = min(hands_m, key=lambda h: np.linalg.norm(np.asarray(h["mano_shape"]) - np.asarray(hand["mano_shape"])))["shape_id"]
     scene = sapien.Scene(); scene.set_timestep(1 / 100)
     scene.set_ambient_light([0.45, 0.45, 0.45]); scene.add_directional_light([0.3, -0.5, -1], [1.8, 1.8, 1.8], shadow=True)
     g = scene.create_actor_builder(); g.add_box_visual(half_size=[1, 1, 0.005], material=sapien.render.RenderMaterial(base_color=[0.86, 0.86, 0.84, 1])); g.initial_pose = sapien.Pose(p=[0, 0, -0.005]); g.build_static()
     loader = scene.create_urdf_loader(); loader.fix_root_link = True
     art = loader.load(str(ROOT / "assets" / "hands" / shape / "mano_hand.urdf"))
+    # SAPIEN orders active joints breadth-first; the dataset's urdf_dof follows the URDF file order (manifest joint_names): map by name.
+    # (Before 2026-10-27 the dataset order was passed directly: every finger joint received another joint's angle.)
+    perm = [next(h for h in hands_m if h["shape_id"] == shape)["joint_names"].index(j.name) for j in art.get_active_joints()]
     ob = scene.create_actor_builder(); ob.add_visual_from_file(str(ROOT / "assets" / "objects" / obj["category"] / "mesh.stl"), material=sapien.render.RenderMaterial(base_color=[0.80, 0.45, 0.30, 1])); ob.initial_pose = sapien.Pose(); objact = ob.build_kinematic()
     marks = {}
     for f, c in COL.items():
@@ -103,7 +107,7 @@ def teacher_frames(row, rec, phase, pre=0.7, post=0.35):
     ia, ib = int(np.searchsorted(ts, ta)), int(np.searchsorted(ts, tb)) - 1
     dims = rec["object_dims"]; axis = np.asarray(phase["V"]["axis_world"], float); tip = np.asarray(phase["V"]["tip_world"], float)
     # camera on the side opposite the hand (hand centroid = mean link position at mid-phase), so the object is not occluded
-    tm = int(np.searchsorted(ts, 0.5 * (t0 + t1))); art.set_qpos(np.asarray(hand["urdf_dof"][tm], float))
+    tm = int(np.searchsorted(ts, 0.5 * (t0 + t1))); art.set_qpos(np.asarray(hand["urdf_dof"][tm], float)[perm])
     hc = np.mean([l.pose.p for l in art.get_links()], 0); off = (hc - pos[tm])[:2]
     az = -off / np.linalg.norm(off) if np.linalg.norm(off) > 0.015 else None
     if az is not None:                                   # keep some obliqueness so three faces stay visible
@@ -130,7 +134,7 @@ def teacher_frames(row, rec, phase, pre=0.7, post=0.35):
     t0, t1 = ts[ia + k0], ts[ia + k1]; sgn = 1.0 if total >= 0 else -1.0     # report rotation and moment in the direction the object actually turned
     frames, meta = [], []
     for t in range(ia, ib + 1):
-        art.set_qpos(np.asarray(hand["urdf_dof"][t], float))
+        art.set_qpos(np.asarray(hand["urdf_dof"][t], float)[perm])
         rq = rot[t].as_quat(); objact.set_pose(sapien.Pose(p=pos[t], q=[rq[3], rq[0], rq[1], rq[2]]))
         seen = {}
         for cc in row["contacts"][t]:

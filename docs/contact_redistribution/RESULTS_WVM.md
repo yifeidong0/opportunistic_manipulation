@@ -637,3 +637,14 @@ all re-queued.
 [0.18, 0.25], 12/15; goal-only 0.585 [0.54, 0.63], 13/15; teacher vs task 13/1/1 (p = 0.0018); teacher vs goal-only 10/5 (p = 0.30).
 Without: teacher 0.719 [0.68, 0.76], 14/15; task 0.206 [0.17, 0.24], 6/15; teacher vs task 12/1/2 (p = 0.0034); vs goal-only 10/5 (p = 0.30).
 Pooled teacher vs task 25/2/3, p = 5.6e-6. Per-seed values in `results/wvm/stop_summary.json`. Figure: `results/wvm/fig/tumble_jaw_stop/`.
+
+## 2026-10-27: DexCanvas hand replay joint-order bug (affects every teacher replay rendered before today)
+SAPIEN orders the MANO URDF's active joints breadth-first (all abductions, then all flexions); the dataset's `urdf_dof` follows the URDF file
+order (`assets/manifest.json` joint_names, as in the official `replay/urdf_kinematics.py`). `demo_video.py` and `render_gallery.py` passed the
+dataset order straight to `set_qpos`, so every finger joint received another joint's angle (wrist pose was correct). Measured on 22
+trajectories: dataset contact points lie 0.1–4 mm from the posed object surface (object poses were right); distance from contact points to the
+rendered hand surface, median: 4–45 mm with the bug, 0.3–4.5 mm with name-mapped joints; hand penetration into the object, median of the
+per-frame maximum: up to 9 mm with the bug, ≤ 0.5 mm with the fix except traj_00000171 (5 mm, present in the data). Fixed in both renderers;
+all eight hand shapes and the official replay code are now on disk. The research page's teacher halves (demo_*.mp4, grids) and the
+DexCanvas gallery before 18:40 show scrambled fingers; contact points, forces and object motion in them were correct, and no planner input
+used the URDF hand (constraints come from object poses and dataset contacts).
