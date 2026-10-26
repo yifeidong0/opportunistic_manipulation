@@ -97,7 +97,7 @@ def main():
     ap.add_argument("--dist-max", type=float, default=0.16, help="upper bound of the push distance per phase (m)")
     ap.add_argument("--starts", type=int, default=1, help="starts per candidate plan inside the CEM (cost = mean); pop/starts unique plans per iteration")
     ap.add_argument("--wvm-top", type=int, default=8, help="wvm_*: number of LP-feasible candidates that seed the first phase")
-    ap.add_argument("--wvm-prior", default="top", choices=["top", "families"], help="WVM prior: top-N LP candidates or the best two per (kind, face) family")
+    ap.add_argument("--wvm-prior", default="top", choices=["top", "families", "robust"], help="WVM prior: top-N LP candidates or the best two per (kind, face) family")
     ap.add_argument("--atlas", default=None, help="mesh contact atlas for a non-box object: mesh:<stl path>[:ry90]; patches become the contact candidates")
     ap.add_argument("--goal-yaw", type=float, default=None, help="goal yaw in degrees (default: config)")
     ap.add_argument("--goal", default=None, help="orientation goal: flip:<x|y>:<deg> (tumble about a body axis); default: yaw goal")
@@ -218,7 +218,26 @@ def main():
                 ph0 = spec_d["phases"][0]
                 if level == "WVM":
                     cands = screen_phase(ph0["W_required"], ph0["V"], ph0.get("M", {}), atlas, Rw0, pw0, a.wall, cfg, mass, effector=a.effector, goal_type=goal_type, top_n=a.wvm_top)
-                    wvm_cands[mname] = [c.to_dict() for c in cands if c.feasible]
+                    feas = [c.to_dict() for c in cands if c.feasible]
+                    if a.wvm_prior == "robust" and feas:
+                        # robust ranking (E1): re-screen under sampled perturbations of the object pose (+-3 mm), friction (+-0.1), mass (+-10 %)
+                        # and the required moment (+-10 %); rank by the fraction of samples in which the candidate stays feasible, then by force
+                        rng = np.random.default_rng(1234); n_s = 16; hits = {c["cid"]: 0 for c in feas}; fsum = {c["cid"]: 0.0 for c in feas}
+                        import copy as _copy
+                        for _ in range(n_s):
+                            cfg_p = _copy.deepcopy(cfg); cub_p = cfg_p["cuboids"][a.cuboid]
+                            dmu = float(rng.uniform(-0.1, 0.1)); cub_p["static_friction"] = max(0.05, cub_p["static_friction"] + dmu); cub_p["dynamic_friction"] = max(0.05, cub_p["dynamic_friction"] + dmu)
+                            W_p = dict(ph0["W_required"]); sc = float(rng.uniform(0.9, 1.1)); W_p["tau_min"] = W_p["tau_min"] * sc; W_p["tau_max"] = max(W_p["tau_max"] * sc, W_p["tau_min"])
+                            pw_p = pw0 + np.array([rng.uniform(-0.003, 0.003), rng.uniform(-0.003, 0.003), 0.0])
+                            cs = screen_phase(W_p, ph0["V"], ph0.get("M", {}), atlas, Rw0, pw_p, a.wall, cfg_p, mass * float(rng.uniform(0.9, 1.1)), effector=a.effector, goal_type=goal_type, top_n=a.wvm_top)
+                            for c in cs:
+                                if c.cid in hits and c.feasible:
+                                    hits[c.cid] += 1; fsum[c.cid] += c.F
+                        for c in feas:
+                            c["p_feasible"] = hits[c["cid"]] / n_s; c["F_mean"] = (fsum[c["cid"]] / hits[c["cid"]]) if hits[c["cid"]] else c["F"]
+                        feas.sort(key=lambda c: (-c["p_feasible"], c["F_mean"]))
+                        print(f"{mname}: robust ranking over {n_s} samples; top p_feasible " + ", ".join(f"{c['p_feasible']:.2f}" for c in feas[:8]), flush=True)
+                    wvm_cands[mname] = feas
                     print(f"{mname}: {len(wvm_cands[mname])} LP-feasible candidates; top: " + ", ".join(f"{c['kind']} f{c['face']} s{c['s']:+.1f} h{c['h']:.2f} ({c['F']:.1f} N)" for c in wvm_cands[mname][:4]), flush=True)
                 else:
                     wvm_cands[mname] = []
