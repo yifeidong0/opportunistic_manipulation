@@ -471,3 +471,10 @@ spatula + wall: 0 / 0 / 0 vs 0.50 / 0.00 / 0.41; knife + wall: 0 / 0 / 0 vs 0 / 
 Reading: with the pad the demonstration-derived arm is at least as good as goal-only on every fixture; with a grasped tool it is 0 on nine of
 nine seeds while goal-only finds plans on five — the LP candidates / push families / M are pad-specific. Negative result, kept; tool clips on
 the page use goal-only plans (spoon seed 2, spatula seed 0, CPU-verified).
+
+### Family-balanced prior, seed 0 (02:20): ledge 0.41, corner 0.16, wall 0.00 (teacher W+V+M)
+Higher than the top-8 prior on the same fixtures (ledge 0.00 / 0.06 / 0.00, corner 0.00 / 0.12 / 0.03 over three seeds), **but every chosen
+plan is still a top-face press (face 4, h 0.88–0.95) and the wall-contact flags are 0 in all three**: the fixture did not change the strategy,
+the broader initial population changed where the CEM converged (ledge: s −0.65, h 0.88, a press slightly inside the edge). So "the fixture
+changes the strategy" is not supported by this test; what it shows is that the top-8 prior over-concentrates the first population on the
+h = 0.95 row. Seeds 1–2 follow; this feeds E1 (robust ranking), which demotes that row for the same reason.
