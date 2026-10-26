@@ -1,6 +1,6 @@
 # Borrowed Dexterity: functional contact redistribution from dexterous hands to simple grippers — research report
 
-*Status 2026-10-26 01:30 CET. Authoritative source for the web page (`results/wvm_site`). Every number below is measured in simulation on held-out starts unless marked as literature or inference. Logs: `RESULTS_WVM.md` (chronological), `RESULTS_DEXCANVAS.md`, `RESULTS_ZH.md`; method as implemented: `METHOD.md` §10.*
+*Status 2026-10-26 01:10 CET. Authoritative source for the web page (`results/wvm_site`). Every number below is measured in simulation on held-out starts unless marked as literature or inference. Logs: `RESULTS_WVM.md` (chronological), `RESULTS_DEXCANVAS.md`, `RESULTS_ZH.md`; method as implemented: `METHOD.md` §10.*
 
 ## 1. Executive verdict
 
@@ -92,7 +92,7 @@ Fisher (planning success) vs goal-only: demonstration p = 2 × 10⁻⁹, task p 
 
 With an in-hand (airborne) demonstration the constrained arms removed every working plan (a 2 cm drift bound copied from a hand that holds the object); with a table-top demonstration the demonstration-derived arm is the best arm. The LP prior alone is worth about 0.38 (mirrored spec); the demonstration's side and schedule the rest.
 
-**Effector / fixture sweep (demonstration-derived W+V+M vs goal-only, 3 seeds each).** Tumble teacher: ledge 0.06 (1/3 seeds), corner 0.12 and 0.03 (2/3), wall 0, grasped spatula / knife / spoon 0 (tool presses time out or tumble only the planning start); goal-only 0 everywhere. Turn teacher: open table 0.97 (first seed; sweep running), grasped tools against the wall taken from earlier tool-mode runs (knife 0.47, spoon 0.31, GPU-planned; verified starts shown).
+**Effector / fixture sweep (demonstration-derived W+V+M vs goal-only, 3 seeds each).** Tumble teacher: ledge 0.06 (1/3 seeds), corner 0.12 and 0.03 (2/3), wall 0, grasped spatula / knife / spoon 0 (tool presses time out or tumble only the planning start); goal-only 0 everywhere. Turn teacher (320-step horizon, demonstration-derived W+V+M vs goal-only, seed 0 so far; seeds 1–2 running): open table 0.97 vs –, corner 1.00 vs 0.66, grasped spatula + wall 0.00 vs 0.50, grasped knife + wall 0.00 vs 0.00. The grasped-tool clips in §3.1 come from the earlier tool-mode runs (knife 0.47, spoon 0.31, GPU-planned, verified starts shown): with the demonstration constraints the tool runs have not yet produced a plan that generalises — the LP candidates and the push families are written for the pad, and the tool's lead offset changes which pushes are reachable.
 
 **Negative results, kept.** 180° turn: no constrained arm in 5 seeds at K = 3, 64 × 6; goal-only 0.44 at K = 4, 64 × 12. Lying cylinder (mesh atlas, 24 patches): 0/3 seeds for every arm on both solvers; the LP cannot rank patches of a round body about z. Perturbation (±2 mm contact, ±0.1 friction, solver iterations ×2): the best tumble plans keep 3–4 of 5 conditions; the ±2 mm shift kills most. GPU replicate: same orderings as the CPU on the turn; 180° all zero.
 
