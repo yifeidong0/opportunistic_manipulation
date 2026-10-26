@@ -498,3 +498,11 @@ lever arm is shorter and the physics needs a press the pad cannot deliver cleanl
 the far-edge press needs the edge; what fails under ±2 mm is the pad sliding over it during loading, not the pad overhanging at rest. E1's own
 go / no-go criterion (held-out ≥ 0.25 and ≥ 4 / 5 perturbations on ≥ 10 seeds) is not met → **no-go for B as implemented**; the robustness of
 the edge press has to come from execution (compliant loading, a wider pad) or from a proxy that models the loading phase, not from the LP.
+Perturbation of the two best robust-prior plans (e1 s0, s8; 16 starts): nominal 0.12 / 0.12, and both *improve* when the contact is shifted
+2 mm toward the edge (0.56 / 0.31) — the robust proxy had moved the press away from where it works.
+
+### Compliance diagnostic (03:05): softer arm gains do not make the press robust — they remove it
+Best nominal plans (p2c seeds 3 and 8; 16 starts): nominal 0.50 / 0.62; ±2 mm 0.12–0.31; friction ±0.1 0.44–0.62; solver ×2 0.19 / 0.19;
+**arm stiffness ×0.5 or ×0.25 (with or without the ±2 mm shift): 0.00 in all twelve conditions** — the pad no longer loads the edge
+(contact force stays below the required moment or the press deflects). So "D: compliant execution" cannot be a gain reduction; it has to be
+force-controlled loading (track a commanded contact force at the edge while the object rotates), which the current executor does not have.
