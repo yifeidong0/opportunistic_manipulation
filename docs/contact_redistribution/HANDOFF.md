@@ -2,9 +2,8 @@
 
 Done tonight: sweep of effectors/fixtures for both teachers (jaw ≥ goal-only on every fixture; tools: demonstration arm 0/9, goal-only 5/9);
 family-balanced prior (no strategy change); two consecutive tumbles (0/3); **E1 robust LP ranking: negative (0.09 vs 0.18)**; stiffness
-diagnostic: softer gains kill the press. Grids: `grid_tumble.mp4` (5 strategies), `grid_turn.mp4` (7). Running: `queue-e3` (ten more turn seeds
-with teacher 9625 at 320 steps, arms task/teacher W+V+M, mirrored, goal-only; `results/logs/e3_*.log`, run dirs `*_9625_e3_s*`) — when done, update
-REPORT.md §3.3 (turn table) with 15-seed numbers (paired sign test teacher vs task, teacher vs goal-only), rebuild, publish.
+diagnostic: softer gains kill the press. Grids: `grid_tumble.mp4` (5 strategies), `grid_turn.mp4` (7). E3 done (04:15): turn at a consistent 320-step horizon, ten seeds — goal-only 0.88, demonstration W+V+M 0.83, task W+V+M 0.38, mirrored 0.29;
+demonstration > task (8/10, p = 0.055), = goal-only. REPORT.md §3.3 updated; all queues empty.
 
 **Page standard (CLAUDE.md, 2026-10-26):** `docs/contact_redistribution/REPORT.md` is the authoritative research report (8 sections: verdict,
 question, evidence, related work, alternatives, recommendation, decisive experiments, action plan); the page is generated from it by

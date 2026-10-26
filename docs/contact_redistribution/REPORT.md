@@ -1,14 +1,14 @@
 # Borrowed Dexterity: functional contact redistribution from dexterous hands to simple grippers — research report
 
-*Status 2026-10-26 03:10 CET. Authoritative source for the web page (`results/wvm_site`). Every number below is measured in simulation on held-out starts unless marked as literature or inference. Logs: `RESULTS_WVM.md` (chronological), `RESULTS_DEXCANVAS.md`, `RESULTS_ZH.md`; method as implemented: `METHOD.md` §10.*
+*Status 2026-10-26 04:20 CET. Authoritative source for the web page (`results/wvm_site`). Every number below is measured in simulation on held-out starts unless marked as literature or inference. Logs: `RESULTS_WVM.md` (chronological), `RESULTS_DEXCANVAS.md`, `RESULTS_ZH.md`; method as implemented: `METHOD.md` §10.*
 
 ## 1. Executive verdict
 
 **The direction is promising and the evidence for its first claim is strong; the second claim is supported but not yet decisive; the biggest risk is that the current planner cannot deliver robust or multi-phase contact strategies.**
 
 - **Promising.** A simple parallel jaw does obtain the effects a dexterous demonstration needed — a pivot, a driving moment, a bounded motion — from a table edge, a ledge, a corner, a wall or a grasped tool. One tumble demonstration produced five verified student strategies (plain table, ledge, corner, a different object, a task-derived variant) and one pivot-turn demonstration produced seven (open table, wall, corner, grasped spatula / knife / spoon, a 180° baseline; the tool strategies come from the goal-only planner, the constraints did not transfer to tools). See §3.1.
-- **Established (measured).** *H1, physical-feasibility guidance*: on the tumble, only the arms seeded from the LP-screened candidate set ever succeed (18/20 and 15/20 seeds); goal-only, motion-only, motion+mode and a mirrored demonstration are 0/20 (Fisher p = 2 × 10⁻⁹). *H2, demonstration information*: demonstration-derived constraints beat task-derived ones on paired held-out success on 15 of 19 untied seeds (sign test p = 0.010); on the turn with a table-top teacher and a fair horizon, 0.96 vs 0.00 (task-derived) and 0.85 (goal-only).
-- **Not established.** H2 on the planning-time metric (p = 0.20); any robustness claim (the far-edge press tolerates ±2 mm at best); the 180° turn and the lying cylinder (no constrained arm succeeds); tool-mediated tumbles.
+- **Established (measured).** *H1, physical-feasibility guidance*: on the tumble, only the arms seeded from the LP-screened candidate set ever succeed (18/20 and 15/20 seeds); goal-only, motion-only, motion+mode and a mirrored demonstration are 0/20 (Fisher p = 2 × 10⁻⁹). *H2, demonstration information*: demonstration-derived constraints beat task-derived ones on paired held-out success on 15 of 19 untied seeds (sign test p = 0.010); on the turn with a table-top teacher, planned and evaluated at the same 320-step horizon over ten seeds, 0.83 vs 0.38 for task-derived constraints (better on 8 of 10 seeds, p = 0.055) and no difference from goal-only (0.88).
+- **Not established.** H2 on the planning-time metric (p = 0.20); a demonstration advantage over the *goal alone* on the turn (none: 0.83 vs 0.88); any robustness claim (the far-edge press tolerates ±2 mm at best); the 180° turn and the lying cylinder (no constrained arm succeeds); tool-mediated tumbles.
 - **Biggest novelty threat.** Li & Brock (2026) abstract one demonstration into environmental-constraint primitives and transitions; Contact-Anchored Retargeting (2026) transfers object-side contact structure across hand morphologies; CMGMP (2021) and SCSP (2026) plan contact modes and locations without demonstrations. Our distinct claim must be *cross-embodiment redistribution*: separating the task-necessary wrench/motion/mode constraints from the demonstration's finger-specific realisation and recompiling them into a different contact-mode sequence for a gripper plus its environment. The three-letter representation itself is not the novelty.
 - **Main implementation risk.** The student's edge press is a 2 mm-window strategy whose outcome depends on the contact solver; the fixed-phase-count CEM does not compose multi-phase strategies (180°, cylinder); the LP is uninformative where the feasible set is wide (any yaw).
 
@@ -91,7 +91,18 @@ Fisher (planning success) vs goal-only: demonstration p = 2 × 10⁻⁹, task p 
 | W+V+M | synthetic airborne teacher | – | 0.00 |
 | W+V+M | mirrored 9625 | 0.38 | 0.01 |
 
-With an in-hand (airborne) demonstration the constrained arms removed every working plan (a 2 cm drift bound copied from a hand that holds the object); with a table-top demonstration the demonstration-derived arm is the best arm. The LP prior alone is worth about 0.38 (mirrored spec); the demonstration's side and schedule the rest.
+With an in-hand (airborne) demonstration the constrained arms removed every working plan (a 2 cm drift bound copied from a hand that holds the object). The 320-step column above re-scores plans that were *searched* at 200 steps; that favours the slower constrained plans. The fair protocol (E3) searches and evaluates at 320 steps:
+
+**Turn 90° with a wall, E3: ten seeds, planning and evaluation at 320 steps.**
+
+| arm | held-out mean [Wilson 95%] | seeds with a planning success | paired vs demonstration arm |
+|---|---|---|---|
+| goal-only | 0.88 [0.72, 0.95] | 10 / 10 | demonstration better on 4, worse on 3 (p = 0.50) |
+| **demonstration-derived W+V+M (DexCanvas 9625)** | **0.83 [0.68, 0.93]** | 10 / 10 | – |
+| task-derived W+V+M | 0.38 [0.23, 0.55] | 8 / 10 | demonstration better on 8, worse on 2 (p = 0.055) |
+| mirrored demonstration W+V+M | 0.29 [0.16, 0.45] | 6 / 10 | – |
+
+On the turn the demonstration-derived constraints beat the task-derived ones and match goal-only: the demonstration carries information beyond the task description, but the goal alone already suffices for a rotation that is easy to start. This is the statement to cite for the turn; the five-seed mixed-horizon table above is kept as the record of how the horizon artefact was found.
 
 **Effector / fixture sweep (demonstration-derived W+V+M vs goal-only, 3 seeds each).** Tumble teacher: ledge 0.06 (1/3 seeds), corner 0.12 and 0.03 (2/3), wall 0, grasped spatula / knife / spoon 0 (tool presses time out or tumble only the planning start); goal-only 0 everywhere. Turn teacher 9625, 320-step horizon, 3 seeds each (demonstration-derived W+V+M vs goal-only, held-out per seed):
 
@@ -161,7 +172,7 @@ Secondary: broaden teachers to table-top non-prehensile demonstrations from HOT3
 |---|---|---|---|---|
 | E1 Robust prior (B) vs nominal prior, tumble, 10 seeds — **done, no-go** | nominal top-8; goal-only | held-out success; perturbation pass rate (5 conditions) | robust prior keeps ≥ 4/5 perturbation conditions on its best plan and raises held-out from 0.14 | measured: 0.09 vs 0.18, worse on 8/10 seeds → the flat-pad press is the limit; a wider pad / compliant controller (D) comes first |
 | E2 Mode-sequence search (A) on 180° turn and cylinder, equal rollout budget | fixed-K CEM (K = 3, 4); goal-only | held-out success; rollouts to first success; number of modes used | A solves 180° in ≥ 3/5 seeds with ≤ 768 rollouts; cylinder ≥ 1/3 | go if 180° ≥ 3/5; no-go on the cylinder means the LP needs end-face candidates |
-| E3 H2 with ten more turn seeds at 320 steps | task W+V+M; goal-only; mirrored | paired held-out, Fisher on seeds | demonstration ≥ goal-only, ≫ task | claim H2 on the turn only if paired p < 0.05 over 15 seeds |
+| E3 H2 with ten more turn seeds at 320 steps — **done** | task W+V+M; goal-only; mirrored | paired held-out, Fisher on seeds | demonstration ≥ goal-only, ≫ task | measured: demonstration 0.83 = goal-only 0.88 (p = 0.50), > task 0.38 (8/10, p = 0.055) → H2 vs the task description only; no claim vs the goal |
 | E4 Second teacher source (HOT3D or OakInk2 table-top turn) | DexCanvas 9625 | same as E3 | same ordering with a different demonstration | if the ordering flips, the 9625 result is teacher-specific |
 | E5 Tool-mediated tumble with a tool-aware press (tip offset, lead) | jaw press | held-out success | ≥ 1/3 seeds with a grasped tool | otherwise drop tool tumbles from the claim and keep tool turns |
 

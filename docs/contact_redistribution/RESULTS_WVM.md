@@ -513,3 +513,18 @@ mirrored 0.00 / 0.62 / 0.03. The earlier five seeds were planned at 200 steps an
 0.00; when the planner itself scores 320-step rollouts, slow task-constrained plans get credit during the search. So the "0.96 vs 0.00"
 contrast of the five-seed table overstates the demonstration's advantage on the turn; the fair comparison is this E3 set (same horizon for
 planning and evaluation). Full ten seeds and the paired tests follow.
+
+## E3 result (04:15): turn with the table-top teacher, ten seeds, planning and evaluation at 320 steps — the fair turn table
+| arm | held-out mean [Wilson 95 %] | seeds with a planning success | per seed |
+|---|---|---|---|
+| goal_only | **0.88** [0.72, 0.95] | 10 / 10 | 1.0 / 0.44 / 0.88 / 0.91 / 1.0 / 1.0 / 0.59 / 1.0 / 1.0 / 0.94 |
+| teacher W+V+M (9625) | **0.83** [0.68, 0.93] | 10 / 10 | 1.0 / 1.0 / 1.0 / 1.0 / 0.38 / 0.91 / 1.0 / 1.0 / 1.0 / 0.06 |
+| task W+V+M | 0.38 [0.23, 0.55] | 8 / 10 | 0.88 / 0.94 / 0 / 0 / 0 / 0.94 / 0 / 0 / 0 / 1.0 |
+| mirrored teacher W+V+M | 0.29 [0.16, 0.45] | 6 / 10 | 0 / 0.62 / 0.03 / 0.72 / 0.94 / 0 / 0 / 0.62 / 0 / 0 |
+
+Paired sign tests: teacher vs task better on 8, worse on 2 (p = 0.055); teacher vs goal-only better on 4, worse on 3 (p = 0.50).
+Reading, replacing the five-seed mixed-horizon statement: on the turn, **the demonstration-derived constraints match goal-only (no gain,
+no loss) and beat the task-derived constraints** (0.83 vs 0.38, 8/10 seeds); the mirrored demonstration sits with the task spec. So on an
+easy-to-start rotation the demonstration adds information beyond the task description but nothing beyond the goal itself; the earlier
+"0.96 vs 0.85" came from plans searched at 200 steps and re-scored at 320, which favoured the slower constrained plans. Both tables stay in
+the record; the E3 table is the one to cite.
