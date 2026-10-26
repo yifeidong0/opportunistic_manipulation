@@ -168,7 +168,7 @@ Conclusion first: the planner, not the representation, is the weak part. Five cr
 
 Primary strategy: **keep (W, V, M) as the interface and the LP as the cheap proposal; replace the fixed-K CEM by a contact-mode sequence search (A); keep CEM as the within-edge refinement; add the compliant execution layer (D) before any hardware and treat press robustness as an execution problem, not a ranking problem (E1 was negative).** Rationale: the measured failures (180°, two tumbles, cylinder, V+M on the turn) are mode-sequencing failures and the 2 mm press window is an execution failure; A and D attack them with the smallest new machinery and keep the information-gain test intact. Do not pursue B (static robust ranking), C or E in the next cycle.
 
-Secondary: broaden teachers to table-top non-prehensile demonstrations from HOT3D / OakInk2 / TACO (contacts from hand–mesh proximity; forces optional) so that the turn task has more than one demonstration and the tool-mediated student has a tool-mediated teacher.
+Secondary: broaden teachers. Checked tonight: OakInk2 (2 841 labelled segments) has non-prehensile verbs only for articulated objects (drawer pushes, cap flips); DexCanvas has 3 table-top reorientations in 2 130 trajectories; EgoDex has no object poses; HOT3D needs a registration by the user. Human table-top non-prehensile demonstrations are essentially absent from public data, so the practical options are recording a small set of our own pushing / pivoting demonstrations, or a synthetic dexterous pushing source (DexNoMa / GD2P) as the teacher.
 
 ## 7. Decisive experiments
 
@@ -187,7 +187,7 @@ Statistics: Wilson intervals on held-out rates; Fisher exact on seeds-with-a-suc
 1. (now) Finish the running sweeps (turn with tools, family-balanced prior, two-tumble multi-phase); render and log; no new methods until E1–E2 are designed.
 2. (week 1) D: force-controlled loading for the press (commanded contact force at the edge, force-rate limit) and a wider pad variant; re-run the perturbation table — E1 showed the ranking cannot buy this and the stiffness diagnostic showed softer gains cannot either.
 3. (weeks 2–4) A: contact-mode graph (stick / slide / off per contact, LP on edges), beam search with a rollout budget, CEM inside edges; E2 on 180° and the cylinder.
-4. (week 2, parallel) Importer for HOT3D / OakInk2 (hand + object pose + mesh → TeacherRecord, contacts from proximity); E4.
+4. (week 2, parallel) Teacher data: record 10–20 own table-top pushing / pivoting demonstrations (hand + object tracking), or import DexNoMa synthetic pushes; OakInk2 and DexCanvas do not contain them (checked).
 5. (after D) residual policy on top of the compliant layer only if the perturbation table improves.
 6. Do **not** build yet: RL / PPO or distillation (E), contact-implicit TO (C), new objects beyond cube / bar / cuboid / cylinder, hardware.
 

@@ -41,3 +41,16 @@ Sources: ARCTIC https://arxiv.org/abs/2204.13662 · HOT3D https://facebookresear
 OakInk2 https://oakink.net/v2 · GigaHands https://ivl.cs.brown.edu/research/gigahands · EgoDex https://github.com/apple/ml-egodex ·
 DexNoMa / GD2P https://arxiv.org/abs/2509.18455 · DexMove (ICLR 2026) · VTDexManip (ICLR 2025) · EgoForce / FACT https://arxiv.org/abs/2610.19155 ·
 TactiDex https://arxiv.org/abs/2607.09190 · DexViTac https://arxiv.org/abs/2603.17851 · HRDexDB https://arxiv.org/abs/2604.14944
+
+## Checked 2026-10-26 09:00
+- **OakInk2** (Hugging Face `kelvin34501/OakInk-v2`, CC-BY-SA-4.0, not gated; 627 sequences, annotations 36.7 GB as per-sequence pickles,
+  object meshes 16 MB, task programs 4 MB). Downloaded only `program.tar` and `object_raw.tar` to `/home/yif/datasets/oakink2`. Its 2 841
+  language-labelled segments contain non-prehensile verbs only for "push in the drawer" (36, articulated) and "flip open / close the cap of the
+  toothpaste tube" (22, articulated); no rigid object is pushed, pivoted, tipped or slid on the table. Not a source of table-top reorientation
+  teachers; the drawer pushes could serve a different (articulated) task. Annotations are pickles: read them only with a whitelist unpickler.
+- **HOT3D**: full set needs registration and licence review on the project site (links expire after 14 days); HOT3D-Clips is on Hugging Face.
+  Needs the user to register.
+- Conclusion: in the three datasets checked (DexCanvas 2 130 trajectories scanned, OakInk2 2 841 segments, EgoDex without object poses), human
+  non-prehensile table-top reorientation is essentially absent. Options: (a) record a small set of our own pushing / pivoting demonstrations
+  (hand tracking + object tracking), (b) use a synthetic dexterous pushing source (DexNoMa / GD2P) as the teacher, (c) keep the three DexCanvas
+  cube2 demonstrations and state the limitation.
