@@ -204,7 +204,10 @@ class CEMPlanner:
                 top = sorted([c for lst in fam.values() for c in sorted(lst, key=lambda c: (c["F"], -c["margin"]))[:2]], key=lambda c: c["F"])
             else:
                 top = self.pc.candidates[:self.pc.top_n]
-            faces = np.array([c["face"] for c in top]); face_p[0] = 0.2 / self.n_faces
+            top = [c for c in top if int(c["face"]) < self.n_faces] or [c for c in self.pc.candidates if int(c["face"]) < self.n_faces][:self.pc.top_n]
+            if not top:
+                top = self.pc.candidates[:self.pc.top_n]   # nothing addressable: fall back (faces are clamped below)
+            faces = np.array([min(int(c["face"]), self.n_faces - 1) for c in top]); face_p[0] = 0.2 / self.n_faces
             for f in faces:
                 face_p[0, int(f)] += 0.8 / len(faces)
             face_p[0] /= face_p[0].sum()
