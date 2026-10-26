@@ -1,6 +1,6 @@
 # Borrowed Dexterity: functional contact redistribution from dexterous hands to simple grippers — research report
 
-*Status 2026-10-26 01:10 CET. Authoritative source for the web page (`results/wvm_site`). Every number below is measured in simulation on held-out starts unless marked as literature or inference. Logs: `RESULTS_WVM.md` (chronological), `RESULTS_DEXCANVAS.md`, `RESULTS_ZH.md`; method as implemented: `METHOD.md` §10.*
+*Status 2026-10-26 02:50 CET. Authoritative source for the web page (`results/wvm_site`). Every number below is measured in simulation on held-out starts unless marked as literature or inference. Logs: `RESULTS_WVM.md` (chronological), `RESULTS_DEXCANVAS.md`, `RESULTS_ZH.md`; method as implemented: `METHOD.md` §10.*
 
 ## 1. Executive verdict
 
@@ -108,6 +108,8 @@ With the jaw the demonstration-derived arm matches or beats goal-only on every f
 
 **Negative results, kept.** 180° turn: no constrained arm in 5 seeds at K = 3, 64 × 6; goal-only 0.44 at K = 4, 64 × 12. Two consecutive tumbles (180° about x, K = 2): no arm in 3 seeds — the LP seeds only the first push and the fixed-phase search does not find the second far-edge press on the rotated cube. Family-balanced LP prior (best two candidates per contact family): every plan is still a top press; it helps with the ledge (0.41 / 0.22 / 0.03 vs 0.00 / 0.06 / 0.00) and not elsewhere, so the fixture does not change the strategy family with this planner. Lying cylinder (mesh atlas, 24 patches): 0/3 seeds for every arm on both solvers; the LP cannot rank patches of a round body about z. Perturbation (±2 mm contact, ±0.1 friction, solver iterations ×2): the best tumble plans keep 3–4 of 5 conditions; the ±2 mm shift kills most. GPU replicate: same orderings as the CPU on the turn; 180° all zero.
 
+**E1 (robust LP ranking), run tonight — negative.** Re-ranking the LP candidates by feasibility under sampled perturbations with an effector-footprint-inside-face proxy moved the chosen press 1 cm inward (h 0.82 vs 0.90) and *lowered* held-out success on the same ten seeds: 0.09 [0.03, 0.24] vs 0.18 [0.09, 0.35], planning successes 4/10 vs 10/10, worse on 8 of 10 seeds. The proxy mis-modelled the fragility: the far-edge press needs the edge, and what fails under a ±2 mm shift is the pad sliding over the edge while loading, not the pad overhanging at rest. E1's go/no-go criterion is not met; robustness has to come from execution (compliant loading, a wider pad) or a proxy that models the loading phase.
+
 **Uncertain.** Whether a robust press exists for a flat pad at all (a wider pad or a ledge may change this); whether M written per task class (allowing contact breaks between pushes) rescues the turn's V+M arm; whether the demonstration advantage survives on objects the demonstration never touched beyond the bar (one object, one seed with a success).
 
 **Evaluation lessons (measured, not inference).** The 40 N force stop made wall-turn plans brittle (goal-only 0.12 with it, 0.91 without); the 200-step horizon truncated gentle plans (two W+V+M "zeros" are 32/32 at 320 steps); single-env replays must use the pool's integer seeding; the executor's "finished" flag flips when the last phase is queued, not when it ends.
@@ -142,14 +144,14 @@ Conclusion first: the planner, not the representation, is the weak part. Five cr
 | option | what changes | implementation cost | expected value | risk |
 |---|---|---|---|---|
 | **A. Contact-mode sequence search** (CMGMP-style): nodes = active/passive contacts with stick/slide/off; edges checked by the LP and reachability; beam / A* over sequences; CEM only inside an edge | replaces the fixed phase count | medium (2–3 weeks): mode graph, LP on edges, executor hooks | high: directly targets 180°, cylinder, multi-phase; makes M searchable | combinatorial growth; needs good edge feasibility tests |
-| **B. Robust LP ranking**: per candidate, 16–32 perturbation samples (±2–5 mm, normal, μ, mass, CoM); rank by feasibility probability and worst-case margin | changes the prior | low (3–5 days) | medium-high: stops ranking 2 mm-window presses first; measurable against the perturbation table | the physically best press may still be narrow for a flat pad |
+| **B. Robust LP ranking**: per candidate, 16–32 perturbation samples (±2–5 mm, normal, μ, mass, CoM); rank by feasibility probability and worst-case margin | changes the prior | low (3–5 days) | **tested (E1): negative** with a footprint-inside-face proxy — the LP has no model of the loading phase in which the press fails | the physically best press is at the edge; a static proxy pushes away from it |
 | **C. Contact-implicit / cascaded trajectory optimisation** (MPCC, SCSP) for the inner loop | replaces CEM refinement | high (4–6 weeks) | medium: smoother plans, natural mode switches | numerical difficulty in 3D; solver dependence remains |
 | **D. Residual compliant controller** (impedance + force observation) under the planner | execution layer | medium (1–2 weeks sim; hardware later) | high for robustness of the edge press; required for any sim-to-real claim | adds a learned/tuned component to the claim |
 | **E. Policy distillation conditioned on (W, V, M)** from robustness-gated rollouts | adds learning | medium-high | only after A/B: the data generator must be robust first | premature; dilutes the planning claim |
 
 ## 6. Recommended direction
 
-Primary strategy: **keep (W, V, M) as the interface and the LP as the cheap proposal; replace the fixed-K CEM by a contact-mode sequence search (A) with a robust LP ranking (B); keep CEM as the within-edge refinement; add the compliant execution layer (D) before any hardware.** Rationale: the measured failures (180°, cylinder, V+M on the turn, 2 mm press window) are all mode-sequencing or robustness failures, not representation failures; A and B attack them with the smallest new machinery and keep the information-gain test intact. Do not pursue C or E in the next cycle.
+Primary strategy: **keep (W, V, M) as the interface and the LP as the cheap proposal; replace the fixed-K CEM by a contact-mode sequence search (A); keep CEM as the within-edge refinement; add the compliant execution layer (D) before any hardware and treat press robustness as an execution problem, not a ranking problem (E1 was negative).** Rationale: the measured failures (180°, two tumbles, cylinder, V+M on the turn) are mode-sequencing failures and the 2 mm press window is an execution failure; A and D attack them with the smallest new machinery and keep the information-gain test intact. Do not pursue B (static robust ranking), C or E in the next cycle.
 
 Secondary: broaden teachers to table-top non-prehensile demonstrations from HOT3D / OakInk2 / TACO (contacts from hand–mesh proximity; forces optional) so that the turn task has more than one demonstration and the tool-mediated student has a tool-mediated teacher.
 
@@ -157,7 +159,7 @@ Secondary: broaden teachers to table-top non-prehensile demonstrations from HOT3
 
 | experiment | baselines / controls | metric | expected if the hypothesis holds | go / no-go |
 |---|---|---|---|---|
-| E1 Robust prior (B) vs nominal prior, tumble, 20 seeds | nominal top-8; goal-only | held-out success; perturbation pass rate (5 conditions) | robust prior keeps ≥ 4/5 perturbation conditions on its best plan and raises held-out from 0.14 | go if held-out ≥ 0.25 and perturbation ≥ 4/5 on ≥ 10 seeds; otherwise the flat-pad press is the limit and a wider pad / compliant controller comes first |
+| E1 Robust prior (B) vs nominal prior, tumble, 10 seeds — **done, no-go** | nominal top-8; goal-only | held-out success; perturbation pass rate (5 conditions) | robust prior keeps ≥ 4/5 perturbation conditions on its best plan and raises held-out from 0.14 | measured: 0.09 vs 0.18, worse on 8/10 seeds → the flat-pad press is the limit; a wider pad / compliant controller (D) comes first |
 | E2 Mode-sequence search (A) on 180° turn and cylinder, equal rollout budget | fixed-K CEM (K = 3, 4); goal-only | held-out success; rollouts to first success; number of modes used | A solves 180° in ≥ 3/5 seeds with ≤ 768 rollouts; cylinder ≥ 1/3 | go if 180° ≥ 3/5; no-go on the cylinder means the LP needs end-face candidates |
 | E3 H2 with ten more turn seeds at 320 steps | task W+V+M; goal-only; mirrored | paired held-out, Fisher on seeds | demonstration ≥ goal-only, ≫ task | claim H2 on the turn only if paired p < 0.05 over 15 seeds |
 | E4 Second teacher source (HOT3D or OakInk2 table-top turn) | DexCanvas 9625 | same as E3 | same ordering with a different demonstration | if the ordering flips, the 9625 result is teacher-specific |
@@ -168,10 +170,10 @@ Statistics: Wilson intervals on held-out rates; Fisher exact on seeds-with-a-suc
 ## 8. Action plan
 
 1. (now) Finish the running sweeps (turn with tools, family-balanced prior, two-tumble multi-phase); render and log; no new methods until E1–E2 are designed.
-2. (week 1) B: robust LP ranking + E1 on the tumble (20 seeds); perturbation table per plan.
+2. (week 1) D: compliant loading for the press (impedance on the approach, force-rate limit) and a wider pad variant; re-run the perturbation table — E1 showed the ranking cannot buy this.
 3. (weeks 2–4) A: contact-mode graph (stick / slide / off per contact, LP on edges), beam search with a rollout budget, CEM inside edges; E2 on 180° and the cylinder.
 4. (week 2, parallel) Importer for HOT3D / OakInk2 (hand + object pose + mesh → TeacherRecord, contacts from proximity); E4.
-5. (after E1) D: compliant / residual execution layer; perturbation table again.
+5. (after D) residual policy on top of the compliant layer only if the perturbation table improves.
 6. Do **not** build yet: RL / PPO or distillation (E), contact-implicit TO (C), new objects beyond cube / bar / cuboid / cylinder, hardware.
 
 ## Final quality check

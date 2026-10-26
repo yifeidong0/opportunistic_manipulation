@@ -489,3 +489,12 @@ seed 1: wvm_teacher_WVM 0.00 (median error 119.0°), goal_only 0.00 (median erro
 seed 2: wvm_teacher_WVM 0.00 (median error 156.8°), goal_only 0.00 (median error 180.0°), 
 No arm chains two tumbles: the LP seeds only the first push and the fixed two-phase CEM does not find the second far-edge press after the
 cube has turned (the second phase's contact must be chosen on the rotated object). Negative; this is exactly the mode-sequence problem (E2).
+
+## E1 result (02:42): robust LP ranking is WORSE than the nominal top-8 prior — no-go
+Ten tumble seeds, teacher W+V+M, same seeds and budget: robust prior held-out **0.09** [0.03, 0.24] vs nominal **0.18** [0.09, 0.35]; seeds with a
+planning success 4 / 10 vs 10 / 10; robust better on 2 seeds, worse on 8 (seed 0: 0.38 vs 0.28; seed 9: 0.09 vs 0.03; all others worse).
+Chosen presses moved from h ≈ 0.90 (nominal) to h ≈ 0.82 (robust): the footprint-inside-face proxy pushed the contact 1 cm inward, where the
+lever arm is shorter and the physics needs a press the pad cannot deliver cleanly. The proxy was wrong about what makes the press fragile —
+the far-edge press needs the edge; what fails under ±2 mm is the pad sliding over it during loading, not the pad overhanging at rest. E1's own
+go / no-go criterion (held-out ≥ 0.25 and ≥ 4 / 5 perturbations on ≥ 10 seeds) is not met → **no-go for B as implemented**; the robustness of
+the edge press has to come from execution (compliant loading, a wider pad) or from a proxy that models the loading phase, not from the LP.
