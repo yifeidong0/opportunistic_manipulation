@@ -126,6 +126,7 @@ class PlannerConfig:
     w_m: float = 1.0
     w_w: float = 0.5
     top_n: int = 8
+    phase_prior: str = "first"              # "first": the LP prior seeds phase 1 only; "repeat": every phase, mapped through the predicted rotations
     prior_mode: str = "top"                 # "top": the top_n LP candidates seed the search; "families": best two per (kind, face) family
     atlas: dict | None = None               # mesh contact atlas (p, n, t1, t2, spread, pushable mask); faces 6.. index its patches
     init_std: dict = field(default_factory=lambda: dict(s=0.5, h=0.2, delta=0.6, dist=0.05, psi=1.8, elev=0.35))
@@ -224,6 +225,25 @@ class CEMPlanner:
                 delta_mu = 0.0; elev_mu = 0.0
             mu[0] = [float(arr[:, 0].mean()), float(arr[:, 1].mean()), delta_mu, 0.10, 0.0, elev_mu if self.n_faces >= 6 else 0.0]
             sd[0] = [max(0.15, float(arr[:, 0].std())), max(0.06, float(arr[:, 1].std())), 0.8, 0.04, sd[0][4], (0.35 if self.n_faces >= 6 else 0.0)]
+            if getattr(self.pc, "phase_prior", "first") == "repeat" and self.pc.K > 1 and self.n_faces >= 6:
+                # multi-phase student skill from a one-phase demonstration (mode chain): the goal rotation is split into K equal rotations
+                # about the same axis; phase k re-uses the screened contact in WORLD terms, addressed through the body face that will face
+                # the same world direction after the k preceding rotations (the executor addresses body faces; a press is built in world axes)
+                ax = np.asarray(V.get("axis_world", [1.0, 0, 0]), float); ax = ax / (np.linalg.norm(ax) + 1e-9)
+                th = float(V.get("angle_rad", np.pi / 2)) / self.pc.K
+                Kx = np.array([[0, -ax[2], ax[1]], [ax[2], 0, -ax[0]], [-ax[1], ax[0], 0]])
+                body_n = np.array([[1, 0, 0], [0, 1, 0], [-1, 0, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1.0]])
+                w0 = face_p[0].copy()
+                for k in range(1, self.pc.K):
+                    Rk = np.eye(3) + np.sin(k * th) * Kx + (1 - np.cos(k * th)) * (Kx @ Kx)
+                    fp = np.full(self.n_faces, 0.2 / self.n_faces)
+                    for f0 in range(6):
+                        if w0[f0] <= 0.2 / self.n_faces + 1e-9:
+                            continue
+                        n_world = body_n[f0]                                  # world direction of face f0 at the start (upright box)
+                        fk = int(np.argmax((Rk @ body_n.T).T @ n_world))      # body face pointing that way after k rotations
+                        fp[fk] += w0[f0] - 0.2 / self.n_faces
+                    face_p[k] = fp / fp.sum(); mu[k] = mu[0].copy(); sd[k] = sd[0].copy()
         if m == "wrench_informed" and self.n_faces == 6:
             # physics-derived prior, no teacher: the wrench screen's cheapest feasible push family for this box and goal
             from bdex.contact_redistribution.wrench import wrench_prior
