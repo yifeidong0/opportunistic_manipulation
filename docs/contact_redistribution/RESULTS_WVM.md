@@ -528,3 +528,6 @@ no loss) and beat the task-derived constraints** (0.83 vs 0.38, 8/10 seeds); the
 easy-to-start rotation the demonstration adds information beyond the task description but nothing beyond the goal itself; the earlier
 "0.96 vs 0.85" came from plans searched at 200 steps and re-scored at 320, which favoured the slower constrained plans. Both tables stay in
 the record; the E3 table is the one to cite.
+Tool diagnosis (04:30, planning rollouts of the turn sweep): demonstration-arm tool plans start on face 0 (the LP's 0.2 N family), never touch
+the wall (wall flags 0 in 9/9), peak tool force 2–12 N; the goal-only plans that generalise push face 3 into the wall at 18–68 N. Same lesson as
+E1: ranking by minimal LP force selects marginal contacts. E4 (second tumble teacher 9610, ten seeds) queued.
