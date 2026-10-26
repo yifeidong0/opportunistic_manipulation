@@ -109,6 +109,7 @@ def main():
     ap.add_argument("--dist-max", type=float, default=0.16, help="upper bound of the push distance per phase (m)")
     ap.add_argument("--starts", type=int, default=1, help="starts per candidate plan inside the CEM (cost = mean); pop/starts unique plans per iteration")
     ap.add_argument("--wvm-top", type=int, default=8, help="wvm_*: number of LP-feasible candidates that seed the first phase")
+    ap.add_argument("--wvm-rank", default="force", choices=["force", "margin"], help="order of the LP-feasible candidates that seed the search")
     ap.add_argument("--wvm-prior", default="top", choices=["top", "families", "robust"], help="WVM prior: top-N LP candidates or the best two per (kind, face) family")
     ap.add_argument("--atlas", default=None, help="mesh contact atlas for a non-box object: mesh:<stl path>[:ry90]; patches become the contact candidates")
     ap.add_argument("--goal-yaw", type=float, default=None, help="goal yaw in degrees (default: config)")
@@ -231,6 +232,8 @@ def main():
                 if level == "WVM":
                     cands = screen_phase(ph0["W_required"], ph0["V"], ph0.get("M", {}), atlas, Rw0, pw0, a.wall, cfg, mass, effector=a.effector, goal_type=goal_type, top_n=a.wvm_top)
                     feas = [c.to_dict() for c in cands if c.feasible]
+                    if a.wvm_rank == "margin" and feas:      # rank by LP slack (largest first) instead of minimal force: E1 and the tool runs showed minimal-force picks marginal contacts
+                        feas.sort(key=lambda c: (-c["margin"], c["F"]))
                     if a.wvm_prior == "robust" and feas:
                         # robust ranking (E1): re-screen under sampled perturbations of the object pose (+-3 mm), friction (+-0.1), mass (+-10 %)
                         # and the required moment (+-10 %); rank by the fraction of samples in which the candidate stays feasible, then by force
