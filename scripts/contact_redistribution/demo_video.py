@@ -188,6 +188,37 @@ def student_contacts(u, j=0):
     return p, d
 
 
+C_FIX = (27, 160, 110)                   # passive fixture contacts (wall, corner wall, ledge)
+
+
+def fixture_contacts(u, j=0, sim_freq=500.0):
+    """Contacts between the object and fixtures (wall / corner wall / ledge) in the CPU simulator: per fixture actor, the impulse-weighted
+    contact point, the direction of the force on the object (pointing into the object) and its magnitude (|impulse| x sim_freq, last substep)."""
+    px = u.scene.px; cube_names = {b.entity.name for b in u.cube._bodies}; acc = {}
+    for ct in px.get_contacts():
+        names = [b.entity.name for b in ct.bodies]
+        if not (set(names) & cube_names):
+            continue
+        fix = next((n for n in names if n.endswith("wall") or "corner" in n or "ledge" in n), None)
+        if fix is None:
+            continue
+        a = acc.setdefault(fix, dict(pts=[], w=[], imp=np.zeros(3)))
+        for cp in ct.points:
+            m = float(np.linalg.norm(cp.impulse))
+            if m > 1e-7:
+                a["pts"].append(np.asarray(cp.position)); a["w"].append(m); a["imp"] += np.asarray(cp.impulse)
+    out = []; c = u.cube.pose.p[j].cpu().numpy()
+    for fix, a in acc.items():
+        if not a["pts"]:
+            continue
+        p = (np.array(a["pts"]) * np.array(a["w"])[:, None]).sum(0) / sum(a["w"]); f = float(np.linalg.norm(a["imp"])) * sim_freq
+        d = a["imp"] / (np.linalg.norm(a["imp"]) + 1e-9)
+        if d @ (c - p) < 0:
+            d = -d
+        out.append(("corner wall" if "corner" in fix else "wall", p, d, f))
+    return out
+
+
 PLAN_OVERRIDE = None                     # (K, 8) array: execute this plan instead of the stored one (e.g. a contact-shifted plan)
 
 
@@ -264,10 +295,20 @@ def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goa
                 dr.ellipse([a[0] - 9, a[1] - 9, a[0] + 9, a[1] + 9], fill=C_S, outline=(255, 255, 255), width=2)
             if a and b:
                 arrow(dr, a, b, C_S, label="%s  %.1f N" % (active_name, f))
+        fixtures = fixture_contacts(u, j, float(getattr(u, "sim_freq", 500))) if backend == "physx_cpu" else []
+        f_fix = 0.0
+        for fname, fp_, fd_, ff in fixtures:
+            if ff < 0.3:
+                continue
+            f_fix = max(f_fix, ff); a = project(fp_); b = project(fp_ + fd_ * min(0.012 * ff + 0.01, 0.08))
+            if a:
+                dr.ellipse([a[0] - 8, a[1] - 8, a[0] + 8, a[1] + 8], fill=C_FIX, outline=(255, 255, 255), width=2)
+            if a and b:
+                arrow(dr, a, b, C_FIX, label="%s  %.1f N" % (fname, ff))
         frames.append(np.asarray(im))
         err = float(info["yaw_err_deg"][j])
         meta.append(dict(t=t / 20.0, rot=goal_deg - err, tau=f * lever, f=f, err=err, success=bool(info["success"][j]), seg=seg, kind=kind, active=active_name,
-                         wall=bool(runner.wall_in_phase[j].any()) if hasattr(runner, "wall_in_phase") else False))
+                         wall=bool(runner.wall_in_phase[j].any()) if hasattr(runner, "wall_in_phase") else False, f_fix=f_fix, has_fix=d["wall"] in ("wall", "corner", "ledge")))
         if seg == "retreat" and len(meta) > 40 and all(m["seg"] == "retreat" for m in meta[-30:]) and (meta[-1]["success"] or abs(meta[-1]["err"] - meta[-30]["err"]) < 0.5):
             break
     env.close()
@@ -314,7 +355,7 @@ def timeline_figure(lmeta, rmeta, info, path):
     fig, axs = plt.subplots(3, 1, figsize=(9, 6.2), sharex=True, gridspec_kw=dict(height_ratios=[2.2, 1.2, 1.2]))
     ax = axs[0]
     rows_t = {f: [any(ff == f and mag > 0.3 for ff, mag in m["contacts"]) for m in lmeta] for f in fingers}
-    rows_s = {"pad (active)": [m["f"] > 0.3 for m in rmeta], "table edge / table (passive)": [True] * n, "wall (passive)": [bool(m.get("wall")) for m in rmeta]}
+    rows_s = {"pad (active)": [m["f"] > 0.3 for m in rmeta], "table edge / table (passive)": [True] * n, "wall (passive)": [m.get("f_fix", 0.0) > 0.3 for m in rmeta]}
     y = 0; labels = []
     for f in fingers:
         on = np.array(rows_t[f]); 
@@ -324,7 +365,7 @@ def timeline_figure(lmeta, rmeta, info, path):
     for k, on in rows_s.items():
         on = np.array(on)
         if on.any():
-            ax.fill_between(t, y, y + 0.8, where=on, color=[c / 255 for c in C_S] if "pad" in k else (0.5, 0.5, 0.5), step="mid"); labels.append((y + 0.4, "student · " + k)); y += 1
+            ax.fill_between(t, y, y + 0.8, where=on, color=[c / 255 for c in (C_S if "pad" in k else (C_FIX if "wall" in k else (128, 128, 128)))], step="mid"); labels.append((y + 0.4, "student · " + k)); y += 1
     ax.set_yticks([p for p, _ in labels]); ax.set_yticklabels([l for _, l in labels], fontsize=8); ax.set_ylim(-0.2, y); ax.set_title("contacts over the phase-aligned clip (loading / drive / release  ↔  approach / push / retreat)", fontsize=9)
     for b in (SHARES[0], SHARES[0] + SHARES[1]):
         for a_ in axs:
@@ -375,8 +416,8 @@ def compose(left, lmeta, right, rmeta, info, out, fps=24):
         dr.text((xs, yy), "student: %s + passive sources" % ("grasped tool" if "tool" in rm.get("active", "pad") else "pad"), fill=C_S, font=font(18, True)); yy += 28
         dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=C_S); dr.text((xs + 22, yy), "%s (%s)  %5.1f N" % (rm.get("active", "pad"), rm["kind"], rm["f"]), fill=INK, font=font(17)); yy += 24
         dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=(120, 120, 120)); dr.text((xs + 22, yy), "table: support + friction (passive)" if info["yaw"] else "table edge: pivot (passive, sticks)", fill=INK, font=font(17)); yy += 24
-        if rm["wall"]:
-            dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=(120, 120, 120)); dr.text((xs + 22, yy), "wall (passive)", fill=INK, font=font(17)); yy += 24
+        if rm.get("has_fix") or rm["wall"]:
+            dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=C_FIX); dr.text((xs + 22, yy), "wall (passive)  %5.1f N" % rm.get("f_fix", 0.0), fill=INK, font=font(17)); yy += 24
         dr.text((xs, yy + 6), "same W / V / M, different contacts", fill=INK2, font=font(15))
         frames.append(np.asarray(im))
     Path(out).parent.mkdir(parents=True, exist_ok=True)
