@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import time
 from pathlib import Path
@@ -109,16 +110,21 @@ def main():
     ap.add_argument("--dist-max", type=float, default=0.16, help="upper bound of the push distance per phase (m)")
     ap.add_argument("--starts", type=int, default=1, help="starts per candidate plan inside the CEM (cost = mean); pop/starts unique plans per iteration")
     ap.add_argument("--wvm-top", type=int, default=8, help="wvm_*: number of LP-feasible candidates that seed the first phase")
+    ap.add_argument("--config", default=None, help="scene variant yaml (default configs/contact_redistribution/cube_v0.yaml)")
+    ap.add_argument("--lp-rising-push", action="store_true", help="LP: side pushes may rise with the face (no downward pad drag); default keeps the flat-push drag model")
+    ap.add_argument("--require-fixture", action="store_true", help="M: measured fixture contact during the main rotating phase (VM/WVM levels)")
     ap.add_argument("--v-axis", action="store_true", help="add V's rotation-axis constraint to the cost (orientation goals)")
     ap.add_argument("--m-transitions", default="raw", choices=["raw", "debounced"], help="contact transitions counted for M: raw flickers or debounced (>= 0.25 s)")
     ap.add_argument("--wvm-phases", default="first", choices=["first", "repeat"], help="LP prior on the first phase only, or on every phase through the predicted rotations")
     ap.add_argument("--wvm-rank", default="force", choices=["force", "margin"], help="order of the LP-feasible candidates that seed the search")
-    ap.add_argument("--wvm-prior", default="top", choices=["top", "families", "robust"], help="WVM prior: top-N LP candidates or the best two per (kind, face) family")
+    ap.add_argument("--wvm-prior", default="top", choices=["top", "families", "mixture", "robust"], help="WVM prior: top-N LP candidates, the best two per (kind, face) family (one shared Gaussian), or a per-family mixture")
     ap.add_argument("--atlas", default=None, help="mesh contact atlas for a non-box object: mesh:<stl path>[:ry90]; patches become the contact candidates")
     ap.add_argument("--goal-yaw", type=float, default=None, help="goal yaw in degrees (default: config)")
     ap.add_argument("--goal", default=None, help="orientation goal: flip:<x|y>:<deg> (tumble about a body axis); default: yaw goal")
     ap.add_argument("--phases", default="auto", choices=["auto", "yaw", "general"], help="phase inference: general = any rotation axis (DexCanvas)")
     a = ap.parse_args()
+    if a.config:
+        os.environ["BDEX_CONFIG"] = str(Path(a.config).resolve())     # env + spawned pool workers load the scene variant
     cfg = load_config()
     if a.steps is None:
         a.steps = 260 if a.effector.startswith("tool:") else 200
@@ -170,7 +176,7 @@ def main():
     graphs_task = PL.agent_propose(sources, req_task, phases) if a.proposer == "agent" else PL.enumerate_graphs(sources, req_task)
     seeds_h = list(range(cfg["eval"]["heldout_seeds_start"], cfg["eval"]["heldout_seeds_start"] + a.heldout))
     results = dict(cuboid=a.cuboid, effector=a.effector, wall=a.wall, proposer=a.proposer, goal_yaw_deg=(float(a.goal.split(":")[2]) if a.goal else cfg_kw.get("goal_yaw_deg", cfg["task"]["goal_yaw_deg"])), goal=a.goal, required_functions=req, teacher=str(tdir),
-                   graphs=[g.to_dict() for g in graphs], budget=dict(pop=a.pop, iters=a.iters, K=a.K, rollouts=a.pop * a.iters, steps=a.steps, dist_max=a.dist_max, starts=a.starts,
+                   graphs=[g.to_dict() for g in graphs], config=a.config, require_fixture=a.require_fixture, lp_rising_push=a.lp_rising_push, wvm_prior=a.wvm_prior, budget=dict(pop=a.pop, iters=a.iters, K=a.K, rollouts=a.pop * a.iters, steps=a.steps, dist_max=a.dist_max, starts=a.starts,
                                executor="v3c: force-limited push (40 N), compliant arm for orientation goals, 6 faces + top press + elevation"),
                    git=git_rev(), teacher_source=rec.source, teacher_crop=crop, methods={})
     results["required_functions_task"] = req_task
@@ -233,7 +239,7 @@ def main():
                 spec_d = spec.to_dict(); wvm_specs[mname] = spec_d
                 ph0 = spec_d["phases"][0]
                 if level == "WVM":
-                    cands = screen_phase(ph0["W_required"], ph0["V"], ph0.get("M", {}), atlas, Rw0, pw0, a.wall, cfg, mass, effector=a.effector, goal_type=goal_type, top_n=a.wvm_top)
+                    cands = screen_phase(ph0["W_required"], ph0["V"], ph0.get("M", {}), atlas, Rw0, pw0, a.wall, cfg, mass, effector=a.effector, goal_type=goal_type, top_n=a.wvm_top, rising_push=a.lp_rising_push)
                     feas = [c.to_dict() for c in cands if c.feasible]
                     if a.wvm_rank == "margin" and feas:      # rank by LP slack (largest first) instead of minimal force: E1 and the tool runs showed minimal-force picks marginal contacts
                         feas.sort(key=lambda c: (-c["margin"], c["F"]))
@@ -247,7 +253,7 @@ def main():
                             dmu = float(rng.uniform(-0.1, 0.1)); cub_p["static_friction"] = max(0.05, cub_p["static_friction"] + dmu); cub_p["dynamic_friction"] = max(0.05, cub_p["dynamic_friction"] + dmu)
                             W_p = dict(ph0["W_required"]); sc = float(rng.uniform(0.9, 1.1)); W_p["tau_min"] = W_p["tau_min"] * sc; W_p["tau_max"] = max(W_p["tau_max"] * sc, W_p["tau_min"])
                             pw_p = pw0 + np.array([rng.uniform(-0.003, 0.003), rng.uniform(-0.003, 0.003), 0.0])
-                            cs = screen_phase(W_p, ph0["V"], ph0.get("M", {}), atlas, Rw0, pw_p, a.wall, cfg_p, mass * float(rng.uniform(0.9, 1.1)), effector=a.effector, goal_type=goal_type, top_n=a.wvm_top)
+                            cs = screen_phase(W_p, ph0["V"], ph0.get("M", {}), atlas, Rw0, pw_p, a.wall, cfg_p, mass * float(rng.uniform(0.9, 1.1)), effector=a.effector, goal_type=goal_type, top_n=a.wvm_top, rising_push=a.lp_rising_push)
                             d1, d2 = float(rng.uniform(-0.003, 0.003)), float(rng.uniform(-0.003, 0.003))   # contact-point shift on the surface
                             for c in cs:
                                 if c.cid in hits and c.feasible and footprint_ok(c, dims, a.effector, d1, d2):
@@ -272,7 +278,7 @@ def main():
                 # baselines do not use functional assignments: one unconstrained run (the graph is irrelevant to their cost)
                 continue
             pc = PL.PlannerConfig(method=method, K=a.K, pop=a.pop, iters=a.iters, seed=a.seed, steps=a.steps, dist_max=a.dist_max, starts=a.starts,
-                                  wvm=wvm_specs.get(method), candidates=wvm_cands.get(method), top_n=a.wvm_top, prior_mode=a.wvm_prior, phase_prior=a.wvm_phases, m_transitions=a.m_transitions, v_axis=a.v_axis, atlas=atlas_d)
+                                  wvm=wvm_specs.get(method), candidates=wvm_cands.get(method), top_n=a.wvm_top, prior_mode=a.wvm_prior, phase_prior=a.wvm_phases, m_transitions=a.m_transitions, v_axis=a.v_axis, require_fixture=a.require_fixture, atlas=atlas_d)
             pf = out / f"{method}_{g.graph_id.replace('+', '_')}.json"
             if pf.exists():      # resume: a finished (method, graph) run is reused, never recomputed
                 sp = StudentPlan.load(pf)

@@ -124,7 +124,8 @@ def _lp(active_p, active_dir_basis, passives, mass, e, axis, tau_target, f_max, 
 
 
 def screen_phase(W_required: dict, V: dict, M: dict, atlas: ContactAtlas, Rw, pw, fixture: str, cfg: dict, mass: float,
-                 effector: str = "jaw", mu_pad: float = 3.0, f_max: float = 60.0, goal_type: str = "flip", top_n: int = 8) -> list[Candidate]:
+                 effector: str = "jaw", mu_pad: float = 3.0, f_max: float = 60.0, goal_type: str = "flip", top_n: int = 8,
+                 rising_push: bool = False) -> list[Candidate]:
     # mu_pad = 3.0 (71 deg half-angle): the effector can orient its pad, so the active force direction is only required to point into the
     # object (relaxation); the executor realises the direction by its push direction delta / elevation, physics decides whether it sticks
     """Rank the atlas contacts by the LP relaxation for one phase. Rw, pw: object pose at the phase start (world)."""
@@ -147,6 +148,10 @@ def screen_phase(W_required: dict, V: dict, M: dict, atlas: ContactAtlas, Rw, pw
     # so the target is tau_min itself. drag_mu: pad friction coupling for side pushes while the pushed edge rises (tumble only).
     unwanted = np.array([-tip[1], tip[0], 0.0]) if tumble else None
     drag = 1.25 if tumble else None          # PhysX averages the pad (2.0) and object (0.5) friction
+    if rising_push:
+        # the executor can raise the pad while it pushes (elevation > 0), following the face as its edge rises: the pad then does not
+        # drag the object down, so the drag coupling (measured for flat, non-rising pushes) is dropped and the push may rise up to 1 rad
+        drag = None
     out = []
     for c in atlas.contacts:
         kind = atlas.pushable(c, Rw)
@@ -169,7 +174,7 @@ def screen_phase(W_required: dict, V: dict, M: dict, atlas: ContactAtlas, Rw, pw
             n_in = -nw; n_in[2] = 0; n_in /= np.linalg.norm(n_in) + 1e-9
             dh = d.copy(); dh[2] = 0; dh /= np.linalg.norm(dh) + 1e-9
             delta = float(np.arctan2(n_in[0] * dh[1] - n_in[1] * dh[0], n_in @ dh))
-            elev = float(np.clip(np.arctan2(d[2], np.linalg.norm(d[:2])), -0.3, 0.1))     # pad geometry: a side push may not rise faster than 0.1 rad
+            elev = float(np.clip(np.arctan2(d[2], np.linalg.norm(d[:2])), -0.3, 1.0 if rising_push else 0.1))     # pad geometry: a flat side push may not rise faster than 0.1 rad
         feasible = F <= f_max
         face_id = c.face if c.face >= 0 else 6 + c.cid          # mesh patches are addressed as faces 6.. by the executor
         out.append(Candidate(c.cid, kind, face_id, c.s, c.h, c.p_obj, c.n_obj, delta, elev, F, [tau_min, tau_hi], mg, feasible, "ok" if feasible else "needs more than f_max"))

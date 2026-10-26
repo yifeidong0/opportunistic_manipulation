@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import multiprocessing as mp
 import os
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -123,7 +124,7 @@ class PoolSim:
         self.cfg_kw, self.n, self.steps = dict(cfg_kw), n, steps
         cfg_kw = {k: v for k, v in cfg_kw.items() if k != "atlas"}
         self.workers = workers or max(1, min(n, int(os.environ.get("BDEX_WORKERS", "16"))))
-        cfg = __import__("yaml").safe_load((CFG_DIR / "cube_v0.yaml").read_text())
+        cfg = __import__("yaml").safe_load(Path(os.environ.get("BDEX_CONFIG") or CFG_DIR / "cube_v0.yaml").read_text())
         cub = cfg["cuboids"][cfg_kw.get("cuboid") or cfg["task"]["cuboid"]]
         self.dims = np.array([cub["L"], cub["W"], cub["H"]], np.float32)
         self.goal_yaw = float(np.deg2rad(cfg_kw.get("goal_yaw_deg") or cfg["task"]["goal_yaw_deg"]))

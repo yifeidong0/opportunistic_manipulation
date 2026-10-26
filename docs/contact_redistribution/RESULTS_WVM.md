@@ -593,3 +593,43 @@ Two-tumble with the repeat phase prior (P2-lite `mp2`, 5 seeds, K = 2, 32 × 8, 
 The demonstration arm executes two rotations on 2 of 5 seeds but the second one about the wrong axis (face 2 instead of the seeded face 3);
 the task arm completes both tumbles on its planning start on seed 1 (7° left, first success at rollout 81) without generalising. The cost
 rewarded wrong-axis rotations slightly; `mp3` adds V's axis term and runs with position-controlled and force-regulated presses.
+
+## 2026-10-26 morning (10:00–11:10): measured fixture use, extrinsic stop tumble
+
+**Fixture forces in the clips.** `demo_video.py` now draws object–fixture contacts (wall, corner wall, ledge, stop) from the CPU contact list
+(green arrows, |impulse| × sim_freq) and writes `<clip>.json` (peak fixture force, frames in contact). A colour scan of every clip: the wall is
+touched in the goal-only wall-pivot turn (`demo_yaw_cuboid_wallpivot`, 37/200 frames, ≤ 13 N; wall survey: 7/8 CPU starts at 320 steps, wall
+> 1 N on 5 of the 7 successes, median peak 27 N), the spatula turn (demonstration-derived, debounced M) and the spoon turn (goal-only, ≤ 35 N).
+It is **never touched** in the demonstration-derived wall turn (p2i_s0), the corner turn, the 180° turn, the knife turn, the ledge tumble and
+the corner tumble — earlier captions claimed otherwise and were corrected. The functional-graph wall turn failed on its CPU start (dropped).
+`grid_turn.mp4` recomposed (6 cells, labels state wall use); `compose_grid.py` now decodes clips one at a time with ffmpeg (parallel imageio
+readers timed out while the CPU was saturated).
+
+**Stop scene.** `configs/contact_redistribution/cube_stop.yaml`: 5 × 5 mm stop 4.5 mm beyond the cube_dc1 +y face, start noise [0.02, 0.003];
+`--config`, `--require-fixture` (M), per-axis start noise, `ledge_thickness`. Smoke and families-prior runs: 0 for every arm (plans press the
+top or push the cube into the stop without tipping). Direct sweep of a face-3 push (`stop_sweep2`, 27 settings × 3 starts): h 0.55–0.75,
+dist 0.13–0.15, elevation 0.15–0.40 tip the cube on 3/3 starts (stop 6–14 N); flat (elev 0) or short pushes fail.
+Two planner causes: (1) LP drag coupling f_z ≤ −1.25 N for side pushes makes every face-3 push infeasible — wrong for a rising pad →
+`--lp-rising-push` (face-3 family: 0 → 45 feasible candidates); (2) the families prior shared one Gaussian, sampling pushes with a press's
+h ≈ 0.95 and delta clipped at 1 rad → `--wvm-prior mixture` (per-family Gaussians updated from per-family elites).
+Mixture prior without rising push (stopmx_rf s0, s1): teacher 0.00 / 0.03 (still top presses).
+
+**E6 stop tumble, rising-push LP + mixture prior, seeds 0–4, 32 × 6 per arm, 32 held-out (CPU):**
+| arm | fixture required | per seed | mean [Wilson, pooled] | face-3 plans |
+|---|---|---|---|---|
+| teacher 9611 W+V+M | yes | 0.219 / 0.750 / 0.438 / 0.969 / 0.812 | 0.638 [0.56, 0.71] | 5/5 |
+| task W+V+M | yes | 0.000 / 0.375 / 0.000 / 0.031 / 0.250 | 0.131 [0.09, 0.19] | 4/5 |
+| teacher 9611 W+V+M | no | 0.906 / 0.750 / 0.875 / 1.000 / 0.000 | 0.706 [0.63, 0.77] | 4/5 |
+| task W+V+M | no | 0.906 / 0.000 / 0.969 / 0.000 / 0.000 | 0.375 [0.30, 0.45] | 2/5 |
+| goal-only | – | 0.000 / 0.000 / 0.625 / 0.875 / 0.875 | 0.475 [0.40, 0.55] | 4/5 |
+Paired teacher vs task: required 5/0 (p = 0.0625), not required 2/1/2 ties (p = 1.0), pooled 7/1 (p = 0.070). Stop used on 100 % of held-out
+starts by every face-3 teacher plan; peak stop forces 23–81 N (held-out max). Best plan rendered: `demo_tumble_stop.mp4` (rf s3, stop in
+contact 122/163 frames, ≤ 19 N); `grid_tumble.mp4` recomposed (press, stop push, bar, task press; ledge / corner cells removed).
+Seeds 5–14 of both variants queued first in `jobs/master.txt`.
+
+**Other queues (partial; oomd killed knife s1, spoon s1, spatula s2, knife s2 and mp3_pos_s1b at 10:13–10:23 with 5 pools running;
+consolidated into one master queue, ≤ 2 jobs).** Two tumbles mp3 (repeat prior + V axis, position control): s0 task 0.156 (first success on
+this task), teacher 0, goal-only 0; s3 all 0; s2 teacher 0 (task / goal-only pending). Regulated planning pf15, seeds 0–6: teacher
+0.031 / 0 / 0.219 / 0.188 / 0.156 / 0.125 / 0.125 (mean 0.12), task 0.188 / 0.062 / 0.25 / 0.031 / 0.062 / 0.031 / 0.094 (0.10).
+Debounced tools: spatula s1 0.00. A 10:00 edit dropped `import os` from the env module for ~3 min and crashed mp3 s1 / s2 and two renders;
+all re-queued.

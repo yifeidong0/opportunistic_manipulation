@@ -10,6 +10,8 @@ contact, held `hold_time`. Diagnostics: strict yaw, yaw progress, contact forces
 
 from __future__ import annotations
 
+import os
+
 import json
 from pathlib import Path
 
@@ -39,7 +41,8 @@ ARM_LINKS = ["link1", "link2", "link3", "link4", "link5", "link6", "link7"]
 
 
 def load_config(path=None) -> dict:
-    return yaml.safe_load(Path(path or CFG_DIR / "cube_v0.yaml").read_text())
+    """path, else $BDEX_CONFIG (scene variants; inherited by spawned pool workers), else cube_v0.yaml."""
+    return yaml.safe_load(Path(path or os.environ.get("BDEX_CONFIG") or CFG_DIR / "cube_v0.yaml").read_text())
 
 
 def quat_to_euler_zyx(q: torch.Tensor):
@@ -157,7 +160,8 @@ class CubeContactTransferEnv(BaseEnv):
         self.wall = self.corner = None
         if self.wall_variant in ("wall", "corner", "ledge"):
             height = w["ledge_height"] if self.wall_variant == "ledge" else w["height"]
-            hs = [w["length"] / 2, w["thickness"] / 2, height / 2]
+            thick = w.get("ledge_thickness", w["thickness"]) if self.wall_variant == "ledge" else w["thickness"]
+            hs = [w["length"] / 2, thick / 2, height / 2]
             b = self.scene.create_actor_builder()
             b.add_box_collision(half_size=hs, material=_mat(w))
             b.add_box_visual(half_size=hs, material=sapien.render.RenderMaterial(base_color=[0.55, 0.58, 0.62, 1]))
@@ -301,7 +305,8 @@ class CubeContactTransferEnv(BaseEnv):
             b = len(env_idx)
             t = self.cfg["task"]
             rng = self._batched_episode_rng[env_idx]
-            xy = torch.as_tensor(rng.uniform(-t["start_xy_noise"], t["start_xy_noise"], size=(2,)), dtype=torch.float32).reshape(b, 2)
+            nz = np.broadcast_to(np.asarray(t["start_xy_noise"], float), (2,))      # scalar or per-axis [x, y]
+            xy = torch.as_tensor(rng.uniform(-1, 1, size=(2,)), dtype=torch.float32).reshape(b, 2) * torch.as_tensor(nz, dtype=torch.float32)
             yaw = torch.as_tensor(rng.uniform(-1, 1), dtype=torch.float32).reshape(b) * np.deg2rad(t["start_yaw_noise_deg"])
             yaw = yaw + np.deg2rad(t["start_yaw_deg"])
             p = torch.zeros(b, 3)

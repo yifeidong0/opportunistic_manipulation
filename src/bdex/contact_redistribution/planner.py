@@ -127,6 +127,7 @@ class PlannerConfig:
     w_w: float = 0.5
     top_n: int = 8
     v_axis: bool = False                    # V's axis constraint as a cost for orientation goals (rotation off the task axis is penalised)
+    require_fixture: bool = False           # M: a passive fixture (wall/ledge/stop) must be in contact during the main rotating phase
     m_transitions: str = "raw"              # "raw": every contact flicker counts toward M's transition limit; "debounced": changes lasting >= 0.25 s
     phase_prior: str = "first"              # "first": the LP prior seeds phase 1 only; "repeat": every phase, mapped through the predicted rotations
     prior_mode: str = "top"                 # "top": the top_n LP candidates seed the search; "families": best two per (kind, face) family
@@ -198,7 +199,7 @@ class CEMPlanner:
         if m.startswith("wvm_") and self.pc.candidates and self.pc.wvm and self.pc.wvm.get("level") == "WVM":
             # W level: the LP-feasible candidate set seeds the first phase (categorical over the candidates' faces, Gaussian around their
             # parameters); the V and M levels carry no prior and enter the cost only
-            if getattr(self.pc, "prior_mode", "top") == "families":
+            if getattr(self.pc, "prior_mode", "top") in ("families", "mixture"):
                 # family-balanced prior: the best two LP-feasible candidates of every (kind, face) family, so that presses and pushes
                 # toward different fixtures all enter the first population and physics decides between strategies
                 fam = {}
@@ -227,6 +228,16 @@ class CEMPlanner:
                 delta_mu = 0.0; elev_mu = 0.0
             mu[0] = [float(arr[:, 0].mean()), float(arr[:, 1].mean()), delta_mu, 0.10, 0.0, elev_mu if self.n_faces >= 6 else 0.0]
             sd[0] = [max(0.15, float(arr[:, 0].std())), max(0.06, float(arr[:, 1].std())), 0.8, 0.04, sd[0][4], (0.35 if self.n_faces >= 6 else 0.0)]
+            if getattr(self.pc, "prior_mode", "top") == "mixture" and self.n_faces >= 6:
+                # mixture prior: every (kind, face) family keeps its own parameter Gaussian, so that a side push into a fixture is not
+                # sampled with a press's height and direction. Press: direction toward V's tip, elevation 0.5 (mostly down). Push: along
+                # the face's inward normal (delta 0, relative to the face), elevation 0.25 (slightly down, keeps the pad on the face).
+                self.fam_mu, self.fam_sd = {}, {}
+                for f in sorted(set(int(x) for x in faces)):
+                    cf = [c for c in top if min(int(c["face"]), self.n_faces - 1) == f]
+                    a_ = np.array([[c["s"], c["h"]] for c in cf]); is_press = cf[0]["kind"] == "press"
+                    self.fam_mu[f] = np.array([a_[:, 0].mean(), a_[:, 1].mean(), float(np.arctan2(tip[1], tip[0])) if is_press else 0.0, 0.10, 0.0, 0.5 if is_press else 0.25])
+                    self.fam_sd[f] = np.array([max(0.15, a_[:, 0].std()), max(0.08, a_[:, 1].std()), 0.4, 0.04, sd[0][4], 0.25])
             if getattr(self.pc, "phase_prior", "first") == "repeat" and self.pc.K > 1 and self.n_faces >= 6:
                 # multi-phase student skill from a one-phase demonstration (mode chain): the goal rotation is split into K equal rotations
                 # about the same axis; phase k re-uses the screened contact in WORLD terms, addressed through the body face that will face
@@ -319,6 +330,17 @@ class CEMPlanner:
                     lo, hi = 0.05, 0.95                  # orientation goals: a top press must reach both edges (h is the position across the top face)
                 P[:, k, PCOL[key]] = np.clip(self.rng.normal(mu[k, j], sd[k, j], n), lo, hi) if sd[k, j] > 0 else mu[k, j]
             P[:, k, 5] = 0.06
+        if getattr(self, "fam_mu", None):
+            for f, mf in self.fam_mu.items():           # phase 0: family-conditioned parameters (mixture prior)
+                idx = np.where(P[:, 0, 0].astype(int) == f)[0]
+                for j, key in enumerate(PARAMS):
+                    lo, hi = BOUNDS[key]
+                    if key == "dist":
+                        hi = min(hi, self.pc.dist_max)
+                    if key == "h":
+                        lo, hi = 0.05, 0.95
+                    sdj = self.fam_sd[f][j]
+                    P[idx, 0, PCOL[key]] = np.clip(self.rng.normal(mf[j], sdj, len(idx)), lo, hi) if sdj > 0 else mf[j]
         return P
 
     # -- rollout + cost ------------------------------------------------------------------------------------------
@@ -355,6 +377,10 @@ class CEMPlanner:
                 c = c + self.pc.w_m * np.maximum(0.0, ntr - allowed) / 4.0
                 if "no_wall_contact" in M.get("invariants", []):
                     c = c + self.pc.w_m * m["wall"].max(1)
+                if getattr(self.pc, "require_fixture", False):
+                    # the student's support set includes a fixture: the pivot/support function is redistributed to it, so the
+                    # rotating phase must show measured fixture contact (> 0.5 N)
+                    c = c + self.pc.w_m * (1 - m["wall"][idx, k_rot])
             if level == "WVM" and W:
                 fmax = 60.0
                 c = c + self.pc.w_w * np.maximum(0.0, m["max_f_robot"] - fmax) / fmax
@@ -416,6 +442,12 @@ class CEMPlanner:
                     counts = np.bincount(P[el, k, 0].astype(int), minlength=self.n_faces) + 0.5
                     face_p[k] = 0.5 * face_p[k] + 0.5 * counts / counts.sum()
             cols = [PCOL[key] for key in PARAMS]
+            if getattr(self, "fam_mu", None):
+                for f in self.fam_mu:
+                    ef = el[P[el, 0, 0].astype(int) == f]
+                    if len(ef) >= 2:
+                        self.fam_mu[f] = 0.3 * self.fam_mu[f] + 0.7 * P[ef][:, 0, cols].mean(0)
+                        self.fam_sd[f] = np.where(self.fam_sd[f] > 0, np.maximum(0.3 * self.fam_sd[f] + 0.7 * P[ef][:, 0, cols].std(0), SD_MIN), 0.0)
             for k in range(self.pc.K):
                 mu[k] = 0.3 * mu[k] + 0.7 * P[el][:, k, cols].mean(0)
                 sd[k] = np.where(sd[k] > 0, np.maximum(0.3 * sd[k] + 0.7 * P[el][:, k, cols].std(0), SD_MIN), 0.0)

@@ -8,7 +8,7 @@ Phase alignment: teacher loading / drive / release <-> student approach / push /
   python scripts/contact_redistribution/demo_video.py --shard 75 --row 89 --teacher results/contact_redistribution/teacher/dexcanvas_9611 \
       --teacher-spec results/wvm/wvm_dexcanvas_9611.json --run <plan dir> --method wvm_task_WVM --backend physx_cpu --out results/wvm/demo_tumble.mp4
 """
-import argparse, json
+import argparse, json, os
 from pathlib import Path
 
 import numpy as np
@@ -215,8 +215,16 @@ def fixture_contacts(u, j=0, sim_freq=500.0):
         d = a["imp"] / (np.linalg.norm(a["imp"]) + 1e-9)
         if d @ (c - p) < 0:
             d = -d
-        out.append(("corner wall" if "corner" in fix else "wall", p, d, f))
+        out.append(("corner wall" if "corner" in fix else fixture_name(u), p, d, f))
     return out
+
+
+def fixture_name(u):
+    """display name of the main fixture: a ledge lower than 1 cm is a 'stop'"""
+    v = getattr(u, "wall_variant", "wall")
+    if v == "ledge":
+        return "stop" if float(u.cfg["wall"]["ledge_height"]) < 0.01 else "ledge"
+    return "wall"
 
 
 PLAN_OVERRIDE = None                     # (K, 8) array: execute this plan instead of the stored one (e.g. a contact-shifted plan)
@@ -308,7 +316,7 @@ def student_frames(run_dir, method, backend="physx_cpu", N=32, env_idx=None, goa
         frames.append(np.asarray(im))
         err = float(info["yaw_err_deg"][j])
         meta.append(dict(t=t / 20.0, rot=goal_deg - err, tau=f * lever, f=f, err=err, success=bool(info["success"][j]), seg=seg, kind=kind, active=active_name,
-                         wall=bool(runner.wall_in_phase[j].any()) if hasattr(runner, "wall_in_phase") else False, f_fix=f_fix, has_fix=d["wall"] in ("wall", "corner", "ledge")))
+                         wall=bool(runner.wall_in_phase[j].any()) if hasattr(runner, "wall_in_phase") else False, f_fix=f_fix, has_fix=d["wall"] in ("wall", "corner", "ledge"), fix_name=fixture_name(u)))
         if seg == "retreat" and len(meta) > 40 and all(m["seg"] == "retreat" for m in meta[-30:]) and (meta[-1]["success"] or abs(meta[-1]["err"] - meta[-30]["err"]) < 0.5):
             break
     env.close()
@@ -355,7 +363,7 @@ def timeline_figure(lmeta, rmeta, info, path):
     fig, axs = plt.subplots(3, 1, figsize=(9, 6.2), sharex=True, gridspec_kw=dict(height_ratios=[2.2, 1.2, 1.2]))
     ax = axs[0]
     rows_t = {f: [any(ff == f and mag > 0.3 for ff, mag in m["contacts"]) for m in lmeta] for f in fingers}
-    rows_s = {"pad (active)": [m["f"] > 0.3 for m in rmeta], "table edge / table (passive)": [True] * n, "wall (passive)": [m.get("f_fix", 0.0) > 0.3 for m in rmeta]}
+    rows_s = {"pad (active)": [m["f"] > 0.3 for m in rmeta], "table edge / table (passive)": [True] * n, "%s (passive)" % rmeta[0].get("fix_name", "wall"): [m.get("f_fix", 0.0) > 0.3 for m in rmeta]}
     y = 0; labels = []
     for f in fingers:
         on = np.array(rows_t[f]); 
@@ -413,11 +421,11 @@ def compose(left, lmeta, right, rmeta, info, out, fps=24):
         for f, mag in sorted(lm["contacts"], key=lambda z: -z[1])[:5]:
             dr.ellipse([x, yy + 4, x + 14, yy + 18], fill=COL[f]); dr.text((x + 22, yy), "%-7s %5.1f N" % (f, mag), fill=INK, font=font(17)); yy += 24
         yy = py + 50; xs = x + 270
-        dr.text((xs, yy), "student: %s + passive sources" % ("grasped tool" if "tool" in rm.get("active", "pad") else "pad"), fill=C_S, font=font(18, True)); yy += 28
+        dr.text((xs, yy), "student: %s + passive" % ("tool" if "tool" in rm.get("active", "pad") else "pad"), fill=C_S, font=font(18, True)); yy += 28
         dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=C_S); dr.text((xs + 22, yy), "%s (%s)  %5.1f N" % (rm.get("active", "pad"), rm["kind"], rm["f"]), fill=INK, font=font(17)); yy += 24
         dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=(120, 120, 120)); dr.text((xs + 22, yy), "table: support + friction (passive)" if info["yaw"] else "table edge: pivot (passive, sticks)", fill=INK, font=font(17)); yy += 24
         if rm.get("has_fix") or rm["wall"]:
-            dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=C_FIX); dr.text((xs + 22, yy), "wall (passive)  %5.1f N" % rm.get("f_fix", 0.0), fill=INK, font=font(17)); yy += 24
+            dr.ellipse([xs, yy + 4, xs + 14, yy + 18], fill=C_FIX); dr.text((xs + 22, yy), "%s (passive)  %5.1f N" % (rm.get("fix_name", "wall"), rm.get("f_fix", 0.0)), fill=INK, font=font(17)); yy += 24
         dr.text((xs, yy + 6), "same W / V / M, different contacts", fill=INK2, font=font(15))
         frames.append(np.asarray(im))
     Path(out).parent.mkdir(parents=True, exist_ok=True)
@@ -443,7 +451,10 @@ def main():
     rec = json.loads((Path(a.teacher) / "teacher_record.json").read_text())
     spec = json.loads(Path(a.teacher_spec).read_text())
     phase = next(p for p in spec["phases"] if p["phase_id"] == a.phase) if a.phase is not None else max(spec["phases"], key=lambda p: p["V"]["angle_rad"])
-    d = json.loads((Path(a.run) / "plans.json").read_text()); spec_s = (d.get("wvm_specs") or {}).get(a.method) or (d.get("wvm_specs") or {}).get("wvm_task_WVM")
+    d = json.loads((Path(a.run) / "plans.json").read_text())
+    if d.get("config"):
+        os.environ["BDEX_CONFIG"] = str(Path(d["config"]).resolve())      # scene variant the plan was made in
+    spec_s = (d.get("wvm_specs") or {}).get(a.method) or (d.get("wvm_specs") or {}).get("wvm_task_WVM")
     Ws = (spec_s or {}).get("phases", [{}])[0].get("W_required", {})
     if not Ws:                                   # runs that predate the WVM specs: the student's requirement from the task description
         from bdex.contact_redistribution.wvm import wvm_from_task
@@ -473,6 +484,11 @@ def main():
                 tau_req_t=max(phase["W_required"].get("tau_min", 0.0), 1e-3), tau_req_s=max(Ws.get("tau_min", 1e-3), 1e-3), ratio_s=min(4.0, Ws.get("tau_max", 3 * Ws.get("tau_min", 1)) / max(Ws.get("tau_min", 1e-3), 1e-3)),
                 speed_t="x%.2f" % ((lmeta[-1]["t"] - lmeta[0]["t"]) / dur), speed_s="x%.2f" % ((rmeta[-1]["t"] - rmeta[0]["t"]) / dur))
     compose([left[i] for i in li], [lmeta[i] for i in li], [right[i] for i in ri], [rmeta[i] for i in ri], info, a.out, fps=a.fps)
+    ff = [m.get("f_fix", 0.0) for m in rmeta]
+    side = dict(run=a.run, method=a.method, env_idx=a.env_idx, fixture=rmeta[0].get("fix_name") if rmeta[0].get("has_fix") else None,
+                max_fixture_force_N=float(max(ff) if ff else 0.0), frames_with_fixture_contact=int(sum(f > 0.3 for f in ff)), frames=len(ff),
+                success=bool(rmeta[-1].get("success", False)))
+    Path(a.out).with_suffix(".json").write_text(json.dumps(side, indent=1)); print("fixture summary", side, flush=True)
 
 
 if __name__ == "__main__":

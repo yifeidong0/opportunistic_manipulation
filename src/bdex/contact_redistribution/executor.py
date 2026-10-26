@@ -186,7 +186,7 @@ class PlanRunner:
         boxes = []
         if self.u.wall is not None:
             wh = cfgw["ledge_height"] if self.u.wall_variant == "ledge" else cfgw["height"]
-            boxes.append([cfgw["x_center"] - cfgw["length"] / 2, cfgw["x_center"] + cfgw["length"] / 2, cfgw["y_wall"], cfgw["y_wall"] + cfgw["thickness"], 0.0, wh])
+            boxes.append([cfgw["x_center"] - cfgw["length"] / 2, cfgw["x_center"] + cfgw["length"] / 2, cfgw["y_wall"], cfgw["y_wall"] + (cfgw.get("ledge_thickness", cfgw["thickness"]) if self.u.wall_variant == "ledge" else cfgw["thickness"]), 0.0, wh])
         if self.u.corner is not None:
             boxes.append([cfgw["corner_x"], cfgw["corner_x"] + cfgw["thickness"], cfgw["y_wall"] - 0.5, cfgw["y_wall"], 0.0, cfgw["height"]])
         self.boxes = torch.as_tensor(boxes, dtype=torch.float32, device=self.dev) if boxes else None

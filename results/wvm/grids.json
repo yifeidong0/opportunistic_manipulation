@@ -1,0 +1,10 @@
+[
+ {
+  "mp4": "results/wvm/grid_tumble.mp4",
+  "caption": "One tumble demonstration (DexCanvas 9611) and four student strategies: far-edge press against the table-edge pivot, a push into a 5 mm stop that becomes the pivot (extrinsic dexterity; green arrows = measured stop force), a flat bar flipped onto its side, and the task-derived press."
+ },
+ {
+  "mp4": "results/wvm/grid_turn.mp4",
+  "caption": "One pivot-turn demonstration (DexCanvas 9625) and six student strategies; green arrows are measured wall forces. Open-table pushes; demonstration-derived pushes with the wall unused; goal-only pivot against the wall; spatula with the wall stopping the cuboid; spoon pushing into the wall; knife pushes with the wall unused."
+ }
+]

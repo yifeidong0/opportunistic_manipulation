@@ -358,3 +358,23 @@ control (`cube_dc2`, the teacher's own 5.2 cm cube) runs next to the cross-size 
   contacts and camera, `e1_compare.py`, `e3_summary.py`.
 - Page: `REPORT.md` is the authoritative report; `build_report_page.py` generates `results/wvm_site/index.html` from it (CLAUDE.md standard).
 - Protocol lesson: plan and evaluate at the same horizon (E3); re-scoring 200-step plans at 320 steps favours slow constrained plans.
+
+### 10.2 Additions of 2026-10-26 (morning): fixtures that are actually used
+- **Measured fixture use.** `demo_video.py` reads the CPU contact list every frame and draws object–fixture contacts (wall, corner wall,
+  ledge, stop) as green arrows with |impulse| × sim_freq, and writes `<clip>.json` with the peak fixture force and the number of frames in
+  contact. A frame scan (arrow colour) found that several earlier "fixture" clips never touch the fixture (demonstration-derived wall turn,
+  corner turn, 180° turn, knife, ledge tumble, corner tumble). Captions now state measured fixture use.
+- **Scene variants.** `--config <yaml>` (sets `BDEX_CONFIG`, inherited by the pool workers and read back by `demo_video.py` from
+  `plans.json`). `configs/contact_redistribution/cube_stop.yaml`: a 5 mm × 5 mm stop 4.5 mm beyond the cube's +y face (variant `ledge` with
+  `ledge_thickness`), start noise per axis `[0.02, 0.003]`.
+- **M: fixture requirement.** `--require-fixture`: the main rotating phase must show measured fixture contact (> 0.5 N), cost
+  `w_m (1 − wall[k_rot])` at the VM / WVM levels. It encodes "the pivot function is redistributed to a fixture" as a contact-mode requirement.
+- **Mixture prior.** `--wvm-prior mixture`: each LP-feasible (kind, face) family keeps its own Gaussian over (s, h, delta, dist, elev)
+  (press: direction toward V's tip, elevation 0.5; push: along the face normal, elevation 0.25), updated from that family's elites. The
+  earlier `families` prior shares one Gaussian across families, so a side push was sampled with a press's height and a 57° direction; this is
+  why `families` never changed the strategy family.
+- **LP rising push.** `--lp-rising-push`: side pushes may rise with the face (the executor's elevation > 0), so the pad does not drag the
+  object down; the drag coupling measured for flat pushes is dropped for them and the candidate elevation may reach 1 rad. Without it every
+  push on the face opposite the tipping direction is LP-infeasible; with it that family is feasible (45 candidates on the stop scene).
+- Direct check of the stop mechanism (`stop_sweep2`, face 3 push, 3 starts): pushes at 55–75 % height, 13–15 cm long, rising 0.15–0.4 rad
+  tip the 8.7 cm cube against the stop on all three starts (stop force 6–14 N); flat or short pushes do not.
