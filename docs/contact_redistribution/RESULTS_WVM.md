@@ -482,3 +482,10 @@ Family-balanced prior, all seeds (02:24; teacher W+V+M, 32 × 6): ledge 0.41 / 0
 (0.00 / 0.12 / 0.03), wall 0 / 0 / 0 (0 / 0 / 0), plain table 0.06 / 0.12 / 0.03 (0.28 / 0.03 / 0.06 on the same seeds). Every plan is a top
 press; the broader population helps with the ledge (the press that lands slightly inside the edge is the one the ledge rewards) and does
 nothing elsewhere. Not a strategy change; kept as a prior-design observation feeding E1.
+
+### Multi-phase student skill: two consecutive tumbles (flip 180° about x, K = 2, 32 × 8, 320 steps; 02:33)
+seed 0: wvm_teacher_WVM 0.00 (median error 165.8°), goal_only 0.00 (median error 142.9°), 
+seed 1: wvm_teacher_WVM 0.00 (median error 119.0°), goal_only 0.00 (median error 180.0°), 
+seed 2: wvm_teacher_WVM 0.00 (median error 156.8°), goal_only 0.00 (median error 180.0°), 
+No arm chains two tumbles: the LP seeds only the first push and the fixed two-phase CEM does not find the second far-edge press after the
+cube has turned (the second phase's contact must be chosen on the rotated object). Negative; this is exactly the mode-sequence problem (E2).
