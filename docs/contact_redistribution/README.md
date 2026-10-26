@@ -52,3 +52,10 @@ python scripts/contact_redistribution/wvm_p3_summary.py
 scripts/guard/launch.sh demo 6G -- python scripts/contact_redistribution/demo_video.py --shard 75 --row 89 --teacher results/contact_redistribution/teacher/dexcanvas_9611 --teacher-spec results/wvm/wvm_dexcanvas_9611.json --run results/contact_redistribution/plans/<run> --method wvm_teacher_WVM --backend physx_cpu --out results/wvm/demo_tumble.mp4
 python scripts/contact_redistribution/build_wvm_page.py                 # results/wvm_site/index.html (+ media), manifest results/wvm/p4_video.json
 ```
+# Report-driven page (2026-10-26)
+```bash
+python scripts/contact_redistribution/build_report_page.py          # docs/contact_redistribution/REPORT.md -> results/wvm_site/index.html (+ media)
+python scripts/contact_redistribution/process_figures.py results/contact_redistribution/plans/<run> wvm_teacher_WVM --out results/wvm/fig/<name>
+python scripts/contact_redistribution/compose_grid.py --out results/wvm/grid_x.mp4 --title "..." clip1.mp4:label1 clip2.mp4:label2
+python scripts/contact_redistribution/e1_compare.py; python scripts/contact_redistribution/e3_summary.py
+```

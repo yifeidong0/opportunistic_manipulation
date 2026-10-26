@@ -346,3 +346,15 @@ vs 0/10 for every arm without the candidate prior); H2 consistent but not signif
 vs 0.08); on the yaw the constraints are neutral (V) or harmful (M, W); 180° solved only by goal-only at K = 4, 64 × 12; cylinder unsolved.
 Teacher rule adopted 21:00: only non-prehensile table-top demonstrations (pushing, pivoting, reorienting) serve as teachers; a same-object
 control (`cube_dc2`, the teacher's own 5.2 cm cube) runs next to the cross-size result.
+
+### 10.1 Additions of 2026-10-26 (night session)
+- `--wvm-prior {top, families, robust}` in `plan_and_rollout.py`: `families` seeds the first population with the best two LP candidates per
+  (kind, face) family; `robust` re-ranks LP-feasible candidates by feasibility under 16 sampled perturbations (object pose ±3 mm, friction ±0.1,
+  mass ±10 %, required moment ±10 %, contact ±3 mm) with an effector-footprint-inside-face proxy. Measured: `families` does not change the
+  strategy family; `robust` is worse than `top` on the tumble (E1, 0.09 vs 0.18) because the far-edge press needs the edge.
+- `perturb_check.py --compliance`: adds arm-stiffness ×0.5 / ×0.25 conditions; softer gains make the press fail on every start.
+- `process_figures.py` (candidate atlas with the LP verdict, chosen contact, pivot edge, fixture; mesh atlases), `pipeline_figure.py`,
+  `compose_grid.py` (teacher left, student grid right), timeline figure in `demo_video.py`, `--phase` teacher-phase selector, grasped-tool
+  contacts and camera, `e1_compare.py`, `e3_summary.py`.
+- Page: `REPORT.md` is the authoritative report; `build_report_page.py` generates `results/wvm_site/index.html` from it (CLAUDE.md standard).
+- Protocol lesson: plan and evaluate at the same horizon (E3); re-scoring 200-step plans at 320 steps favours slow constrained plans.
