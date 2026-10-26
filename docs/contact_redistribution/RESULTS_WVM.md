@@ -464,3 +464,10 @@ press, pad strip 3.2 × 6.4 cm for a side push, 2 × 1 cm for a tool tip); candi
 then by force. On the cube the ranking moves from the h = 0.95 far-edge row (p_feasible 0.44: the pad overhangs the edge under a 3 mm shift)
 to the h = 0.84 / 0.72 rows with |s| ≤ 0.45 (p = 1.00). Ten tumble seeds (0–9, teacher W+V+M, same seeds as the 20-seed table) run after the
 sweeps (`jobs/e1_robust.txt`); the comparison is held-out success and the perturbation pass rate of the best plan vs the nominal prior.
+
+### Effector / fixture sweep, turn teacher 9625 (CPU, 64 × 6, 320-step horizon, 3 seeds; 02:12)
+jaw open table: teacher W+V+M 0.97 / 1.00 / 1.00 vs goal-only 1.00 / 1.00 / 1.00; jaw corner: 1.00 / 1.00 / 1.00 vs 0.66 / 0.84 / 0.88;
+spatula + wall: 0 / 0 / 0 vs 0.50 / 0.00 / 0.41; knife + wall: 0 / 0 / 0 vs 0 / 0 / 0.28; spoon + wall: 0 / 0 / 0 vs 0.31 / 0 / 0.72.
+Reading: with the pad the demonstration-derived arm is at least as good as goal-only on every fixture; with a grasped tool it is 0 on nine of
+nine seeds while goal-only finds plans on five — the LP candidates / push families / M are pad-specific. Negative result, kept; tool clips on
+the page use goal-only plans (spoon seed 2, spatula seed 0, CPU-verified).
