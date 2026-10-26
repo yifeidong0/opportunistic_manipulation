@@ -28,8 +28,24 @@ def _metrics_from_info(info, runner, yaw_hist):
              unsafe_impulse=info["unsafe_impulse"].float(), fell=info["fell"].float(), still=info["still"].float(),
              yaw_progress=info["yaw_progress"], in_region=info["in_region"].float(), tool_dropped=info["tool_dropped"].float(),
              cube_x=info["cube_x"], cube_y=info["cube_y"], timeouts=runner.timeout_in_phase.float(),
-             infeasible=runner.infeasible_in_phase.float())
+             infeasible=runner.infeasible_in_phase.float(), rotvec=_phase_rotvecs(runner))
     return {k: v.detach().cpu().numpy() for k, v in m.items()}
+
+
+def _phase_rotvecs(runner):
+    """World-frame rotation vector of the object over each phase (n, 3, 3): phase k runs from its start pose to the next phase's start pose
+    (or the current pose for the last started phase); zero for phases that did not start. Used by V's axis term for orientation goals."""
+    from bdex.contact_redistribution.geometry import quat_conj_torch, quat_mul_torch, rotvec_from_quat_torch
+    q_now = runner.u.cube.pose.q
+    out = torch.zeros(q_now.shape[0], 3, 3, device=q_now.device)
+    started = runner.phase.long()
+    for k in range(3):
+        q_s = runner.phase_start_q[:, k]
+        q_e = runner.phase_start_q[:, k + 1] if k < 2 else q_now
+        q_e = torch.where((started > k + 1)[:, None], q_e, q_now)
+        rv = rotvec_from_quat_torch(quat_mul_torch(q_e, quat_conj_torch(q_s)))
+        out[:, k] = torch.where((started > k)[:, None], rv, torch.zeros_like(rv))
+    return out
 
 
 class BatchedSim:

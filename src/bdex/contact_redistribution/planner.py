@@ -126,6 +126,7 @@ class PlannerConfig:
     w_m: float = 1.0
     w_w: float = 0.5
     top_n: int = 8
+    v_axis: bool = False                    # V's axis constraint as a cost for orientation goals (rotation off the task axis is penalised)
     m_transitions: str = "raw"              # "raw": every contact flicker counts toward M's transition limit; "debounced": changes lasting >= 0.25 s
     phase_prior: str = "first"              # "first": the LP prior seeds phase 1 only; "repeat": every phase, mapped through the predicted rotations
     prior_mode: str = "top"                 # "top": the top_n LP candidates seed the search; "families": best two per (kind, face) family
@@ -338,6 +339,13 @@ class CEMPlanner:
             if self.n_faces < 6:           # yaw goals: a pushed box drifts a few cm while it turns (goal-only's working plan: 3.7 cm); an in-hand
                 bound = max(bound, 0.06)   # teacher's ~0 drift is not transferable, so V keeps the axis / fixed DoFs and the drift bound is the task's region
             c = c + self.pc.w_v * np.maximum(0.0, m["d_xy"] - bound) / max(bound, 1e-3)
+            if getattr(self.pc, "v_axis", False) and self.n_faces >= 6 and "rotvec" in m and V.get("axis_world") is not None:
+                # V's axis constraint for orientation goals: each phase may rotate the object only about the task axis; the rotation
+                # component orthogonal to it (rad) is a violation of the allowed motion subspace
+                ax = np.asarray(V["axis_world"], float); ax = ax / (np.linalg.norm(ax) + 1e-9)
+                rv = np.asarray(m["rotvec"])                                   # (n, 3, 3)
+                perp = rv - (rv @ ax)[..., None] * ax
+                c = c + self.pc.w_v * np.linalg.norm(perp, axis=-1).sum(-1) / (np.pi / 2)
             if level in ("VM", "WVM") and M:
                 need_drive = "drive_contact_during_drive" in M.get("invariants", [])
                 if need_drive:

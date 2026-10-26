@@ -109,6 +109,7 @@ def main():
     ap.add_argument("--dist-max", type=float, default=0.16, help="upper bound of the push distance per phase (m)")
     ap.add_argument("--starts", type=int, default=1, help="starts per candidate plan inside the CEM (cost = mean); pop/starts unique plans per iteration")
     ap.add_argument("--wvm-top", type=int, default=8, help="wvm_*: number of LP-feasible candidates that seed the first phase")
+    ap.add_argument("--v-axis", action="store_true", help="add V's rotation-axis constraint to the cost (orientation goals)")
     ap.add_argument("--m-transitions", default="raw", choices=["raw", "debounced"], help="contact transitions counted for M: raw flickers or debounced (>= 0.25 s)")
     ap.add_argument("--wvm-phases", default="first", choices=["first", "repeat"], help="LP prior on the first phase only, or on every phase through the predicted rotations")
     ap.add_argument("--wvm-rank", default="force", choices=["force", "margin"], help="order of the LP-feasible candidates that seed the search")
@@ -271,7 +272,7 @@ def main():
                 # baselines do not use functional assignments: one unconstrained run (the graph is irrelevant to their cost)
                 continue
             pc = PL.PlannerConfig(method=method, K=a.K, pop=a.pop, iters=a.iters, seed=a.seed, steps=a.steps, dist_max=a.dist_max, starts=a.starts,
-                                  wvm=wvm_specs.get(method), candidates=wvm_cands.get(method), top_n=a.wvm_top, prior_mode=a.wvm_prior, phase_prior=a.wvm_phases, m_transitions=a.m_transitions, atlas=atlas_d)
+                                  wvm=wvm_specs.get(method), candidates=wvm_cands.get(method), top_n=a.wvm_top, prior_mode=a.wvm_prior, phase_prior=a.wvm_phases, m_transitions=a.m_transitions, v_axis=a.v_axis, atlas=atlas_d)
             pf = out / f"{method}_{g.graph_id.replace('+', '_')}.json"
             if pf.exists():      # resume: a finished (method, graph) run is reused, never recomputed
                 sp = StudentPlan.load(pf)
