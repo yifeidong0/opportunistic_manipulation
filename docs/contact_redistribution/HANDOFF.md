@@ -2,12 +2,11 @@
 
 Read `REPORT.md` first. New this morning: clips draw measured fixture forces (green arrows; `<clip>.json` per render) and captions state
 whether a fixture is touched (several earlier "fixture" clips never touched it). **E6 extrinsic stop tumble** (`configs/contact_redistribution/
-cube_stop.yaml`, `--config`, `--require-fixture`, `--lp-rising-push`, `--wvm-prior mixture`): demonstration W+V+M 0.64 / 0.71 (with / without
-the fixture requirement) vs task 0.13 / 0.38, goal-only 0.48; 9/10 demonstration plans push into the stop; summary `stop_summary.py` →
+cube_stop.yaml`, `--config`, `--require-fixture`, `--lp-rising-push`, `--wvm-prior mixture`): 15 seeds × 2 variants: demonstration W+V+M 0.71 / 0.72
+(with / without the fixture requirement) vs task 0.21 / 0.21, goal-only 0.59; paired vs task 25/2 (p = 6e-6), vs goal-only 10/5 (n.s.); summary `stop_summary.py` →
 `results/wvm/stop_summary.json`. Grids recomposed (`jobs/compose_tumble.sh`, `jobs/compose_turn.sh`).
-Running: one master queue `jobs/master.txt` (unit `bdex-queue-master4`, ≤ 2 jobs, ≥ 10 GB free): stop seeds 5–14 (both variants) first, then
-mp3 two-tumble seeds, oomd re-queues (tools, mp3 s1), pf15 s7–9. Do not start parallel queues next to it: five pools at once made systemd-oomd
-kill five jobs. After it finishes: rerun `stop_summary.py` (extend its seed range to 15), update REPORT §3.3 E6 and the verdict, rebuild
+Running: one master queue `jobs/master.txt` (unit `bdex-queue-master4`, ≤ 2 jobs, ≥ 10 GB free; stop seeds 5–14 done): mp3 two-tumble seeds, oomd re-queues (tools, mp3 s1), pf15 s7–9. Do not start parallel queues next to it: five pools at once made systemd-oomd
+kill five jobs. After it finishes: update REPORT §3.3 (two tumbles, tools, regulated planning), rebuild
 (`build_report_page.py`) and publish to the same artifact.
 
 # HANDOFF — 2026-10-26 05:10 CET (night session complete; all queues empty; supersedes every header below)

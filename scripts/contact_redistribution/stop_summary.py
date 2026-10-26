@@ -21,7 +21,7 @@ def sign_p(b, w):
 out = {}
 for var in ("rf", "nf"):
     rows = {}
-    for s in range(5):
+    for s in range(15):
         f = PL / f"cube_dc1_jaw_ledge_flipx-90_stoprp{var}_s{s}" / "plans.json"
         if not f.exists():
             continue
@@ -43,5 +43,9 @@ for var in ("rf", "nf"):
 a = [x for v in ("rf", "nf") for x in out[v]["wvm_teacher_WVM"]["per_seed"]]; b = [x for v in ("rf", "nf") for x in out[v]["wvm_task_WVM"]["per_seed"]]
 bt = sum(x > y for x, y in zip(a, b)); wt = sum(x < y for x, y in zip(a, b))
 out["pooled_teacher_vs_task"] = dict(better=bt, worse=wt, ties=len(a) - bt - wt, sign_p=sign_p(bt, wt))
+g = out["rf"]["goal_only"]["per_seed"]      # goal-only does not depend on the M requirement: compare both teacher variants against it
+for v in ("rf", "nf"):
+    t = out[v]["wvm_teacher_WVM"]["per_seed"]; bt = sum(x > y for x, y in zip(t, g)); wt = sum(x < y for x, y in zip(t, g))
+    out[v]["paired_teacher_vs_goal_only"] = dict(better=bt, worse=wt, ties=len(t) - bt - wt, sign_p=sign_p(bt, wt))
 Path("results/wvm/stop_summary.json").write_text(json.dumps(out, indent=1))
 print(json.dumps(out, indent=1))

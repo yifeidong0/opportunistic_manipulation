@@ -24,7 +24,10 @@ def box_edges(dims):
 
 
 def atlas_figure(run, arm, out):
-    d = json.loads((run / "plans.json").read_text()); r = d["methods"][arm]; cfg = load_config()
+    d = json.loads((run / "plans.json").read_text()); r = d["methods"][arm]
+    if d.get("config"):
+        import os; os.environ["BDEX_CONFIG"] = str(Path(d["config"]).resolve())      # scene variant of the run
+    cfg = load_config()
     cub = cfg["cuboids"][d["cuboid"]]; dims = [cub[k] for k in "LWH"]; mass = cub["mass"]
     specs = d.get("wvm_specs") or {}
     spec = specs.get(arm) or specs.get("wvm_task_WVM") or next((v for k, v in specs.items() if v and v.get("phases")), None)
@@ -43,7 +46,7 @@ def atlas_figure(run, arm, out):
     else:
         atlas = ContactAtlas.from_box(dims)
     Rw0 = np.eye(3); pw0 = np.array([cfg["task"]["start_xy"][0], cfg["task"]["start_xy"][1], dims[2] / 2])
-    cands = screen_phase(ph["W_required"], ph["V"], ph.get("M", {}), atlas, Rw0, pw0, d["wall"], cfg, mass, effector=d["effector"], goal_type=goal_type, top_n=8)
+    cands = screen_phase(ph["W_required"], ph["V"], ph.get("M", {}), atlas, Rw0, pw0, d["wall"], cfg, mass, effector=d["effector"], goal_type=goal_type, top_n=8, rising_push=bool(d.get("lp_rising_push", False)))
     lim = max(dims) * 0.9
     feas = [c for c in cands if c.feasible]; top = sorted(feas, key=lambda c: (c.F, -c.margin))[:8]
     pts = {c.cid: c for c in cands}
@@ -86,7 +89,8 @@ def atlas_figure(run, arm, out):
     if d["wall"] in ("wall", "ledge", "corner"):
         w = cfg["wall"]; y = w["y_wall"] - pw0[1]; h = w["ledge_height"] if d["wall"] == "ledge" else min(w["height"], 2 * lim)
         xs = np.array([-lim, lim]); zs = np.array([-dims[2] / 2, -dims[2] / 2 + h]); X, Z = np.meshgrid(xs, zs); ax.plot_surface(X, np.full_like(X, y), Z, color=C_FIX, alpha=0.5)
-        ax.text(0, y, -dims[2] / 2 + h + 0.005, d["wall"], color="#555", fontsize=8)
+        fname = "5 mm stop" if (d["wall"] == "ledge" and float(w["ledge_height"]) < 0.01) else d["wall"]
+        ax.text(0, y, -dims[2] / 2 + h + 0.005, fname, color="#555", fontsize=8)
     if d["wall"] == "corner":
         x = cfg["wall"]["corner_x"] - pw0[0]; ys = np.array([-0.12, 0.12]); Y, Z = np.meshgrid(ys, np.array([-dims[2] / 2, -dims[2] / 2 + cfg["wall"]["height"]])); ax.plot_surface(np.full_like(Y, x), Y, Z, color=C_FIX, alpha=0.35)
     ylim_hi = lim

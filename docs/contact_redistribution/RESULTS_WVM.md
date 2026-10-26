@@ -633,3 +633,7 @@ this task), teacher 0, goal-only 0; s3 all 0; s2 teacher 0 (task / goal-only pen
 0.031 / 0 / 0.219 / 0.188 / 0.156 / 0.125 / 0.125 (mean 0.12), task 0.188 / 0.062 / 0.25 / 0.031 / 0.062 / 0.031 / 0.094 (0.10).
 Debounced tools: spatula s1 0.00. A 10:00 edit dropped `import os` from the env module for ~3 min and crashed mp3 s1 / s2 and two renders;
 all re-queued.
+**E6 extended to 15 seeds per variant (12:15).** With the fixture requirement: teacher 0.7125 [0.67, 0.75], 15/15 face-3 plans; task 0.2125
+[0.18, 0.25], 12/15; goal-only 0.585 [0.54, 0.63], 13/15; teacher vs task 13/1/1 (p = 0.0018); teacher vs goal-only 10/5 (p = 0.30).
+Without: teacher 0.719 [0.68, 0.76], 14/15; task 0.206 [0.17, 0.24], 6/15; teacher vs task 12/1/2 (p = 0.0034); vs goal-only 10/5 (p = 0.30).
+Pooled teacher vs task 25/2/3, p = 5.6e-6. Per-seed values in `results/wvm/stop_summary.json`. Figure: `results/wvm/fig/tumble_jaw_stop/`.
