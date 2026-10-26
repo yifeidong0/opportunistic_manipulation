@@ -542,3 +542,10 @@ E4 at twenty seeds (05:05): teacher 9610 W+V+M mean **0.145** [0.07, 0.32], plan
 task-derived spec on the same seeds: **better on 12, worse on 4, sign test p = 0.038**; vs teacher 9611: better on 10, worse on 9 (p = 0.5).
 The demonstration advantage over the task description reproduces with a second, different on-table demonstration; the two demonstrations are
 indistinguishable from each other. All queues empty.
+
+## E5 (05:30): margin-ranked LP prior (`--wvm-rank margin`) — negative on both tasks
+Tumble, ten seeds, teacher W+V+M: margin ranking 0.047 (1/10 seeds find the press) vs force ranking 0.178 on the same seeds (worse on 9 of 10).
+The largest-slack candidates are mid-face presses (h 0.61–0.73), where the lever is short; the far-edge press is the one that works.
+Grasped tools on the turn (spatula / knife / spoon × 3 seeds, 320 steps): 0 / 9 again. Neither minimal force nor maximal margin picks the
+contact that physics rewards: the tumble needs the far edge (minimal force), the tools need the wall-side face with a large force (neither).
+The ranking is not the lever; next test separates the prior's concentration from the cost terms for tools.
