@@ -567,3 +567,21 @@ ended every push after ~16 steps, 0 %; (4) contact-gated, stop at 80 N: on a hel
 left), regulation at 15 N holds 10–13 N, follows the edge down while sweeping forward and tumbles the cube (4.6° left); at 8 N the cube
 reaches 60° and falls back. The clean perturbation evaluation (12 / 15 / 20 N × the two best plans × the six conditions) is running.
 Runs (1)–(3) are recorded in `results/logs/press-force{,2,3}.log`; their `perturb_*_pf*.json` files were overwritten by later settings.
+D, clean evaluation (09:45; contact-gated regulator, integrator 2e-5 m/N/step, 4 mm cap, stop at 80 N; the two best tumble plans, p2c seeds 3
+and 8, 16 held-out starts per cell; plans unchanged, only execution differs):
+
+| condition (plan s3 / plan s8) | position control | 12 N | **15 N** | 20 N |
+|---|---|---|---|---|
+| nominal | 0.50 / 0.62 | 0.19 / 0.12 | 0.56 / 0.50 | 0.31 / 0.50 |
+| contact +2 mm | 0.12 / 0.19 | 0.31 / 0.38 | **0.50 / 0.50** | 0.56 / 0.50 |
+| contact −2 mm | 0.19 / 0.31 | 0.00 / 0.00 | 0.38 / 0.25 | 0.81 / 0.56 |
+| friction −0.1 | 0.44 / 0.62 | 0.19 / 0.12 | 0.62 / 0.50 | 0.38 / 0.50 |
+| friction +0.1 | 0.44 / 0.50 | 0.19 / 0.12 | 0.62 / 0.50 | 0.31 / 0.50 |
+| solver iterations ×2 | 0.19 / 0.19 | 0.06 / 0.00 | **0.50 / 0.25** | 0.31 / 0.44 |
+| mean of 12 cells / perturbed cells only | 0.36 / 0.32 | 0.14 / 0.14 | **0.47 / 0.46** | 0.47 / 0.49 |
+| max contact force | 136 N | 159 N | 104 N | 279 N |
+
+15 N is the operating point: the ±2 mm and solver sensitivity of the edge press drops substantially at unchanged nominal success and lower
+peak force; 12 N is too weak, 20 N matches the mean but with 279 N peaks. This is the first measured robustness gain for the press, and it
+comes from execution, as E1 / E5 / the stiffness diagnostic suggested. Small samples (16 starts per cell, two plans) — next: plan under
+regulated execution (10 tumble seeds) and the two-tumble task with regulated presses (queued).
