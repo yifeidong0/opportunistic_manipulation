@@ -1,4 +1,11 @@
-# HANDOFF — 2026-10-26 03:10 CET (night session; supersedes every header below)
+# HANDOFF — 2026-10-26 05:10 CET (night session complete; all queues empty; supersedes every header below)
+
+Read `REPORT.md` first (authoritative; page v37 generated from it). Tonight's measured additions: effector/fixture sweeps for both teachers;
+family-balanced prior (no strategy change); two consecutive tumbles (0/3); E1 robust LP ranking (negative, 0.09 vs 0.18); stiffness diagnostic
+(softer gains kill the press); E3 turn at a consistent 320-step horizon (goal-only 0.88 = demonstration 0.83 > task 0.38, p = 0.055);
+E4 second tumble teacher 9610 over 20 seeds (0.145 vs task 0.055, p = 0.038; ≈ 9611). Tool diagnosis: minimal-force LP ranking anchors the
+tool on a marginal contact. Next (per REPORT §8): force-controlled loading for the press (not gain reduction), contact-mode sequence search
+for multi-phase tasks, tool-aware candidates with a force target, HOT3D / OakInk2 importer for more non-prehensile teachers.
 
 Done tonight: sweep of effectors/fixtures for both teachers (jaw ≥ goal-only on every fixture; tools: demonstration arm 0/9, goal-only 5/9);
 family-balanced prior (no strategy change); two consecutive tumbles (0/3); **E1 robust LP ranking: negative (0.09 vs 0.18)**; stiffness

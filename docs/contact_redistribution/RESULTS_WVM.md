@@ -538,3 +538,7 @@ mirrored 9610: 0 / 10. On the same seeds: teacher 9611 0.18, task-derived 0.075.
 9610 vs 9611 better on 4, worse on 6. Reading: the second demonstration reproduces the direction (0.15 vs 0.075, 9/10 seeds find the press,
 the mirrored spec never does) but not the paired significance the 9611 result had at twenty seeds; seeds 10–19 for 9610 queued to make the
 comparison 20 vs 20.
+E4 at twenty seeds (05:05): teacher 9610 W+V+M mean **0.145** [0.07, 0.32], planning success 18 / 20, mirrored 0 / 20; paired vs the
+task-derived spec on the same seeds: **better on 12, worse on 4, sign test p = 0.038**; vs teacher 9611: better on 10, worse on 9 (p = 0.5).
+The demonstration advantage over the task description reproduces with a second, different on-table demonstration; the two demonstrations are
+indistinguishable from each other. All queues empty.
