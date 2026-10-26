@@ -478,3 +478,7 @@ plan is still a top-face press (face 4, h 0.88–0.95) and the wall-contact flag
 the broader initial population changed where the CEM converged (ledge: s −0.65, h 0.88, a press slightly inside the edge). So "the fixture
 changes the strategy" is not supported by this test; what it shows is that the top-8 prior over-concentrates the first population on the
 h = 0.95 row. Seeds 1–2 follow; this feeds E1 (robust ranking), which demotes that row for the same reason.
+Family-balanced prior, all seeds (02:24; teacher W+V+M, 32 × 6): ledge 0.41 / 0.22 / 0.03 (top-8 prior: 0.00 / 0.06 / 0.00), corner 0.16 / 0 / 0
+(0.00 / 0.12 / 0.03), wall 0 / 0 / 0 (0 / 0 / 0), plain table 0.06 / 0.12 / 0.03 (0.28 / 0.03 / 0.06 on the same seeds). Every plan is a top
+press; the broader population helps with the ledge (the press that lands slightly inside the edge is the one the ledge rewards) and does
+nothing elsewhere. Not a strategy change; kept as a prior-design observation feeding E1.
