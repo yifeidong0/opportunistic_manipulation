@@ -531,3 +531,10 @@ the record; the E3 table is the one to cite.
 Tool diagnosis (04:30, planning rollouts of the turn sweep): demonstration-arm tool plans start on face 0 (the LP's 0.2 N family), never touch
 the wall (wall flags 0 in 9/9), peak tool force 2–12 N; the goal-only plans that generalise push face 3 into the wall at 18–68 N. Same lesson as
 E1: ranking by minimal LP force selects marginal contacts. E4 (second tumble teacher 9610, ten seeds) queued.
+
+## E4 (04:45): a second on-table tumble teacher (DexCanvas 9610, two-phase tumble), ten seeds, same seeds as the 20-seed table
+teacher 9610 W+V+M: held-out mean 0.15 [0.07, 0.32], planning success 9 / 10, per seed 0 / 0.12 / 0 / 0.06 / 0.12 / 0 / 0.44 / 0.59 / 0.06 / 0.09;
+mirrored 9610: 0 / 10. On the same seeds: teacher 9611 0.18, task-derived 0.075. Paired: 9610 vs task better on 5, worse on 4 (p = 0.5);
+9610 vs 9611 better on 4, worse on 6. Reading: the second demonstration reproduces the direction (0.15 vs 0.075, 9/10 seeds find the press,
+the mirrored spec never does) but not the paired significance the 9611 result had at twenty seeds; seeds 10–19 for 9610 queued to make the
+comparison 20 vs 20.
