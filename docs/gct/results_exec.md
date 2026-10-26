@@ -1,0 +1,1 @@
+- force-regulated vs fixed depth, 8 paired plans (same teacher and student): held-out success 4/96 vs 13/96; better on 1 plans, worse on 2 (sign test p = 1).

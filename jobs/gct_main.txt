@@ -1,0 +1,221 @@
+# GCT main (23:55): C force-regulated; B s0 (force); D = contact recovery + fixed depth (_rc); B s1; rest of A
+gC_cube_tumble_jaw_table 7G -- python scripts/gct/plan.py --teacher cube_tumble --student jaw_table --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_ball_spin_jaw_table 7G -- python scripts/gct/plan.py --teacher ball_spin --student jaw_table --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cyl_lift_jaw_table 7G -- python scripts/gct/plan.py --teacher cyl_lift --student jaw_table --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_bowl_tilt_jaw_table 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student jaw_table --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cube_tumble_push_table 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_table --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_ball_spin_push_table 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_table --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cyl_lift_push_table 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_table --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_bowl_tilt_push_table 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_table --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cube_tumble_push_wall 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_wall --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_ball_spin_push_wall 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_wall --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cyl_lift_push_wall 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_wall --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_bowl_tilt_push_wall 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_wall --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cube_tumble_spatula_table 7G -- python scripts/gct/plan.py --teacher cube_tumble --student spatula_table --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_ball_spin_spatula_table 7G -- python scripts/gct/plan.py --teacher ball_spin --student spatula_table --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cyl_lift_spatula_table 7G -- python scripts/gct/plan.py --teacher cyl_lift --student spatula_table --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_bowl_tilt_spatula_table 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student spatula_table --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cube_tumble_hook_table 7G -- python scripts/gct/plan.py --teacher cube_tumble --student hook_table --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_ball_spin_hook_table 7G -- python scripts/gct/plan.py --teacher ball_spin --student hook_table --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cyl_lift_hook_table 7G -- python scripts/gct/plan.py --teacher cyl_lift --student hook_table --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_bowl_tilt_hook_table 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student hook_table --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cube_tumble_jaw_wall 7G -- python scripts/gct/plan.py --teacher cube_tumble --student jaw_wall --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_ball_spin_jaw_wall 7G -- python scripts/gct/plan.py --teacher ball_spin --student jaw_wall --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cyl_lift_jaw_wall 7G -- python scripts/gct/plan.py --teacher cyl_lift --student jaw_wall --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_bowl_tilt_jaw_wall 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student jaw_wall --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cube_tumble_push_corner 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_corner --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_ball_spin_push_corner 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_corner --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cyl_lift_push_corner 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_corner --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_bowl_tilt_push_corner 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_corner --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cube_tumble_push_stop 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_stop --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_ball_spin_push_stop 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_stop --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cyl_lift_push_stop 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_stop --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_bowl_tilt_push_stop 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_stop --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cube_tumble_spatula_wall 7G -- python scripts/gct/plan.py --teacher cube_tumble --student spatula_wall --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_ball_spin_spatula_wall 7G -- python scripts/gct/plan.py --teacher ball_spin --student spatula_wall --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cyl_lift_spatula_wall 7G -- python scripts/gct/plan.py --teacher cyl_lift --student spatula_wall --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_bowl_tilt_spatula_wall 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student spatula_wall --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cube_tumble_hook_wall 7G -- python scripts/gct/plan.py --teacher cube_tumble --student hook_wall --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_ball_spin_hook_wall 7G -- python scripts/gct/plan.py --teacher ball_spin --student hook_wall --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cyl_lift_hook_wall 7G -- python scripts/gct/plan.py --teacher cyl_lift --student hook_wall --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_bowl_tilt_hook_wall 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student hook_wall --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cube_tumble_rod_corner 7G -- python scripts/gct/plan.py --teacher cube_tumble --student rod_corner --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_ball_spin_rod_corner 7G -- python scripts/gct/plan.py --teacher ball_spin --student rod_corner --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cyl_lift_rod_corner 7G -- python scripts/gct/plan.py --teacher cyl_lift --student rod_corner --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_bowl_tilt_rod_corner 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student rod_corner --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cube_tumble_jaw_table_r 7G -- python scripts/gct/plan.py --teacher cube_tumble --student jaw_table --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_ball_spin_jaw_table_r 7G -- python scripts/gct/plan.py --teacher ball_spin --student jaw_table --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_cyl_lift_jaw_table_r 7G -- python scripts/gct/plan.py --teacher cyl_lift --student jaw_table --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gC_bowl_tilt_jaw_table_r 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student jaw_table --arm VM --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_jaw_table_goal_s0 7G -- python scripts/gct/plan.py --teacher cube_tumble --student jaw_table --arm goal --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_jaw_table_goal_s0 7G -- python scripts/gct/plan.py --teacher ball_spin --student jaw_table --arm goal --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_jaw_table_goal_s0 7G -- python scripts/gct/plan.py --teacher cyl_lift --student jaw_table --arm goal --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_jaw_table_goal_s0 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student jaw_table --arm goal --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_push_table_goal_s0 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_table --arm goal --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_push_table_goal_s0 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_table --arm goal --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_push_table_goal_s0 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_table --arm goal --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_push_table_goal_s0 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_table --arm goal --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_push_wall_goal_s0 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_wall --arm goal --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_push_wall_goal_s0 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_wall --arm goal --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_push_wall_goal_s0 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_wall --arm goal --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_push_wall_goal_s0 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_wall --arm goal --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_jaw_table_V_s0 7G -- python scripts/gct/plan.py --teacher cube_tumble --student jaw_table --arm V --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_jaw_table_V_s0 7G -- python scripts/gct/plan.py --teacher ball_spin --student jaw_table --arm V --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_jaw_table_V_s0 7G -- python scripts/gct/plan.py --teacher cyl_lift --student jaw_table --arm V --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_jaw_table_V_s0 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student jaw_table --arm V --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_push_table_V_s0 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_table --arm V --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_push_table_V_s0 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_table --arm V --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_push_table_V_s0 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_table --arm V --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_push_table_V_s0 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_table --arm V --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_push_wall_V_s0 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_wall --arm V --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_push_wall_V_s0 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_wall --arm V --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_push_wall_V_s0 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_wall --arm V --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_push_wall_V_s0 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_wall --arm V --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_jaw_table_VMW_s0 7G -- python scripts/gct/plan.py --teacher cube_tumble --student jaw_table --arm VMW --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_jaw_table_VMW_s0 7G -- python scripts/gct/plan.py --teacher ball_spin --student jaw_table --arm VMW --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_jaw_table_VMW_s0 7G -- python scripts/gct/plan.py --teacher cyl_lift --student jaw_table --arm VMW --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_jaw_table_VMW_s0 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student jaw_table --arm VMW --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_push_table_VMW_s0 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_table --arm VMW --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_push_table_VMW_s0 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_table --arm VMW --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_push_table_VMW_s0 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_table --arm VMW --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_push_table_VMW_s0 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_table --arm VMW --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_push_wall_VMW_s0 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_wall --arm VMW --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_push_wall_VMW_s0 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_wall --arm VMW --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_push_wall_VMW_s0 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_wall --arm VMW --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_push_wall_VMW_s0 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_wall --arm VMW --seed 0 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cube_tumble_jaw_table 7G -- python scripts/gct/plan.py --teacher cube_tumble --student jaw_table --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_ball_spin_jaw_table 7G -- python scripts/gct/plan.py --teacher ball_spin --student jaw_table --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cyl_lift_jaw_table 7G -- python scripts/gct/plan.py --teacher cyl_lift --student jaw_table --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_bowl_tilt_jaw_table 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student jaw_table --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cube_tumble_push_table 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_table --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_ball_spin_push_table 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_table --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cyl_lift_push_table 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_table --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_bowl_tilt_push_table 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_table --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cube_tumble_push_wall 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_wall --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_ball_spin_push_wall 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_wall --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cyl_lift_push_wall 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_wall --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_bowl_tilt_push_wall 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_wall --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cube_tumble_spatula_table 7G -- python scripts/gct/plan.py --teacher cube_tumble --student spatula_table --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_ball_spin_spatula_table 7G -- python scripts/gct/plan.py --teacher ball_spin --student spatula_table --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cyl_lift_spatula_table 7G -- python scripts/gct/plan.py --teacher cyl_lift --student spatula_table --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_bowl_tilt_spatula_table 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student spatula_table --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cube_tumble_hook_table 7G -- python scripts/gct/plan.py --teacher cube_tumble --student hook_table --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_ball_spin_hook_table 7G -- python scripts/gct/plan.py --teacher ball_spin --student hook_table --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cyl_lift_hook_table 7G -- python scripts/gct/plan.py --teacher cyl_lift --student hook_table --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_bowl_tilt_hook_table 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student hook_table --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cube_tumble_jaw_wall 7G -- python scripts/gct/plan.py --teacher cube_tumble --student jaw_wall --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_ball_spin_jaw_wall 7G -- python scripts/gct/plan.py --teacher ball_spin --student jaw_wall --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cyl_lift_jaw_wall 7G -- python scripts/gct/plan.py --teacher cyl_lift --student jaw_wall --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_bowl_tilt_jaw_wall 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student jaw_wall --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cube_tumble_push_corner 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_corner --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_ball_spin_push_corner 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_corner --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cyl_lift_push_corner 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_corner --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_bowl_tilt_push_corner 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_corner --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cube_tumble_push_stop 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_stop --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_ball_spin_push_stop 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_stop --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cyl_lift_push_stop 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_stop --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_bowl_tilt_push_stop 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_stop --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cube_tumble_spatula_wall 7G -- python scripts/gct/plan.py --teacher cube_tumble --student spatula_wall --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_ball_spin_spatula_wall 7G -- python scripts/gct/plan.py --teacher ball_spin --student spatula_wall --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cyl_lift_spatula_wall 7G -- python scripts/gct/plan.py --teacher cyl_lift --student spatula_wall --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_bowl_tilt_spatula_wall 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student spatula_wall --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cube_tumble_hook_wall 7G -- python scripts/gct/plan.py --teacher cube_tumble --student hook_wall --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_ball_spin_hook_wall 7G -- python scripts/gct/plan.py --teacher ball_spin --student hook_wall --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cyl_lift_hook_wall 7G -- python scripts/gct/plan.py --teacher cyl_lift --student hook_wall --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_bowl_tilt_hook_wall 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student hook_wall --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cube_tumble_rod_corner 7G -- python scripts/gct/plan.py --teacher cube_tumble --student rod_corner --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_ball_spin_rod_corner 7G -- python scripts/gct/plan.py --teacher ball_spin --student rod_corner --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_cyl_lift_rod_corner 7G -- python scripts/gct/plan.py --teacher cyl_lift --student rod_corner --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gD_bowl_tilt_rod_corner 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student rod_corner --arm VM --seed 0 --recover --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_jaw_table_goal_s1 7G -- python scripts/gct/plan.py --teacher cube_tumble --student jaw_table --arm goal --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_jaw_table_goal_s1 7G -- python scripts/gct/plan.py --teacher ball_spin --student jaw_table --arm goal --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_jaw_table_goal_s1 7G -- python scripts/gct/plan.py --teacher cyl_lift --student jaw_table --arm goal --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_jaw_table_goal_s1 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student jaw_table --arm goal --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_push_table_goal_s1 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_table --arm goal --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_push_table_goal_s1 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_table --arm goal --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_push_table_goal_s1 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_table --arm goal --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_push_table_goal_s1 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_table --arm goal --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_push_wall_goal_s1 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_wall --arm goal --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_push_wall_goal_s1 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_wall --arm goal --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_push_wall_goal_s1 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_wall --arm goal --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_push_wall_goal_s1 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_wall --arm goal --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_jaw_table_V_s1 7G -- python scripts/gct/plan.py --teacher cube_tumble --student jaw_table --arm V --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_jaw_table_V_s1 7G -- python scripts/gct/plan.py --teacher ball_spin --student jaw_table --arm V --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_jaw_table_V_s1 7G -- python scripts/gct/plan.py --teacher cyl_lift --student jaw_table --arm V --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_jaw_table_V_s1 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student jaw_table --arm V --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_push_table_V_s1 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_table --arm V --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_push_table_V_s1 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_table --arm V --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_push_table_V_s1 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_table --arm V --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_push_table_V_s1 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_table --arm V --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_push_wall_V_s1 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_wall --arm V --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_push_wall_V_s1 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_wall --arm V --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_push_wall_V_s1 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_wall --arm V --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_push_wall_V_s1 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_wall --arm V --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_jaw_table_VMW_s1 7G -- python scripts/gct/plan.py --teacher cube_tumble --student jaw_table --arm VMW --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_jaw_table_VMW_s1 7G -- python scripts/gct/plan.py --teacher ball_spin --student jaw_table --arm VMW --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_jaw_table_VMW_s1 7G -- python scripts/gct/plan.py --teacher cyl_lift --student jaw_table --arm VMW --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_jaw_table_VMW_s1 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student jaw_table --arm VMW --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_push_table_VMW_s1 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_table --arm VMW --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_push_table_VMW_s1 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_table --arm VMW --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_push_table_VMW_s1 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_table --arm VMW --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_push_table_VMW_s1 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_table --arm VMW --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_push_wall_VMW_s1 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_wall --arm VMW --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_push_wall_VMW_s1 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_wall --arm VMW --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_push_wall_VMW_s1 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_wall --arm VMW --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_push_wall_VMW_s1 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_wall --arm VMW --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_jaw_table_VM_s1 7G -- python scripts/gct/plan.py --teacher cube_tumble --student jaw_table --arm VM --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_jaw_table_VM_s1 7G -- python scripts/gct/plan.py --teacher ball_spin --student jaw_table --arm VM --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_jaw_table_VM_s1 7G -- python scripts/gct/plan.py --teacher cyl_lift --student jaw_table --arm VM --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_jaw_table_VM_s1 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student jaw_table --arm VM --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_push_table_VM_s1 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_table --arm VM --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_push_table_VM_s1 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_table --arm VM --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_push_table_VM_s1 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_table --arm VM --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_push_table_VM_s1 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_table --arm VM --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cube_tumble_push_wall_VM_s1 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_wall --arm VM --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_ball_spin_push_wall_VM_s1 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_wall --arm VM --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_cyl_lift_push_wall_VM_s1 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_wall --arm VM --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB_bowl_tilt_push_wall_VM_s1 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_wall --arm VM --seed 1 --force-ctl --tag _fc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cube_tumble_jaw_table 7G -- python scripts/gct/plan.py --teacher cube_tumble --student jaw_table --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_ball_spin_jaw_table 7G -- python scripts/gct/plan.py --teacher ball_spin --student jaw_table --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cyl_lift_jaw_table 7G -- python scripts/gct/plan.py --teacher cyl_lift --student jaw_table --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_bowl_tilt_jaw_table 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student jaw_table --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cube_tumble_push_table 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_table --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_ball_spin_push_table 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_table --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cyl_lift_push_table 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_table --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_bowl_tilt_push_table 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_table --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cube_tumble_push_wall 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_wall --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_ball_spin_push_wall 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_wall --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cyl_lift_push_wall 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_wall --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_bowl_tilt_push_wall 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_wall --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cube_tumble_spatula_table 7G -- python scripts/gct/plan.py --teacher cube_tumble --student spatula_table --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_ball_spin_spatula_table 7G -- python scripts/gct/plan.py --teacher ball_spin --student spatula_table --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cyl_lift_spatula_table 7G -- python scripts/gct/plan.py --teacher cyl_lift --student spatula_table --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_bowl_tilt_spatula_table 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student spatula_table --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cube_tumble_hook_table 7G -- python scripts/gct/plan.py --teacher cube_tumble --student hook_table --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_ball_spin_hook_table 7G -- python scripts/gct/plan.py --teacher ball_spin --student hook_table --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cyl_lift_hook_table 7G -- python scripts/gct/plan.py --teacher cyl_lift --student hook_table --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_bowl_tilt_hook_table 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student hook_table --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cube_tumble_jaw_wall 7G -- python scripts/gct/plan.py --teacher cube_tumble --student jaw_wall --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_ball_spin_jaw_wall 7G -- python scripts/gct/plan.py --teacher ball_spin --student jaw_wall --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cyl_lift_jaw_wall 7G -- python scripts/gct/plan.py --teacher cyl_lift --student jaw_wall --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_bowl_tilt_jaw_wall 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student jaw_wall --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cube_tumble_push_corner 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_corner --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_ball_spin_push_corner 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_corner --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cyl_lift_push_corner 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_corner --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_bowl_tilt_push_corner 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_corner --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cube_tumble_push_stop 7G -- python scripts/gct/plan.py --teacher cube_tumble --student push_stop --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_ball_spin_push_stop 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_stop --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cyl_lift_push_stop 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_stop --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_bowl_tilt_push_stop 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_stop --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cube_tumble_spatula_wall 7G -- python scripts/gct/plan.py --teacher cube_tumble --student spatula_wall --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_ball_spin_spatula_wall 7G -- python scripts/gct/plan.py --teacher ball_spin --student spatula_wall --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cyl_lift_spatula_wall 7G -- python scripts/gct/plan.py --teacher cyl_lift --student spatula_wall --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_bowl_tilt_spatula_wall 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student spatula_wall --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cube_tumble_hook_wall 7G -- python scripts/gct/plan.py --teacher cube_tumble --student hook_wall --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_ball_spin_hook_wall 7G -- python scripts/gct/plan.py --teacher ball_spin --student hook_wall --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cyl_lift_hook_wall 7G -- python scripts/gct/plan.py --teacher cyl_lift --student hook_wall --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_bowl_tilt_hook_wall 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student hook_wall --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cube_tumble_rod_corner 7G -- python scripts/gct/plan.py --teacher cube_tumble --student rod_corner --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_ball_spin_rod_corner 7G -- python scripts/gct/plan.py --teacher ball_spin --student rod_corner --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_cyl_lift_rod_corner 7G -- python scripts/gct/plan.py --teacher cyl_lift --student rod_corner --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gA_bowl_tilt_rod_corner 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student rod_corner --arm VM --seed 0 --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12

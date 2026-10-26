@@ -1,0 +1,174 @@
+# Geometry-general contact transfer: one teacher, many students
+
+*Stage report, 2026-10-26/27 (branch contact-redistribution). Authoritative source for the web page; every number comes from runs in results/gct/runs and is reproducible with the commands in §8.*
+
+## 1. Executive verdict
+
+@include[docs/gct/verdict.md]
+
+## 2. Research question
+
+**Hypothesis (falsifiable).** Given only the object-level behaviour of one demonstration — its object pose trajectory V, its per-frame contact-mode signature M and, when measured, its manipulator wrench W — a planner that never uses box faces or task-specific primitives (mesh contact atlas → state-dependent wrench screen → contact-sequence search → physics search) finds strategies for a parallel-jaw arm, with or without a mounted tool and a fixture, whose *object* follows the teacher's object closely (DTW pose error ≤ 3 cm and 20°), and does so more often than the same planner given only the start and goal pose, at equal rollout budget.
+
+**Broader vision (not tested here).** Dexterous behaviour is described by what happens to the object; a simpler robot reproduces that behaviour by redistributing the hand's contacts onto its own effector, a tool, and the environment.
+
+What would falsify it: goal-only plans that match the teacher's trajectory as often as teacher-informed plans (then the trajectory carries no information the planner uses), or teachers for which no student config tracks the trajectory although the motion is physically reachable.
+
+## 3. Current evidence
+
+### 3.1 Starting point: one demonstration, many student strategies
+
+Conclusion: the previous stage showed that one tumble demonstration seeds several student strategies, including an extrinsic pivot against a 5 mm stop. Its planner was box-specific (§3.2 lists what changed). The clip below is the old §3.1 tumble grid re-rendered with the corrected MANO joint order (the earlier teacher halves had scrambled fingers; contacts, forces and object motion were always correct).
+
+@video[results/gct/media/v1_grid_tumble.mp4](DexCanvas 9611 (5.2 cm cube, the thumb loads the far edge and flicks it over) and four student strategies from the previous, box-specific planner, re-rendered with the corrected hand. Far-edge press; push into a 5 mm stop that becomes the pivot (green arrows = measured stop force); flat bar flipped onto its narrow side; far-edge press from task-derived constraints.)
+
+### 3.2 How a strategy is generated (geometry-general method)
+
+Conclusion: every step now works on a triangle mesh and on the object's *current* contact state, so the same code plans for a cube, a cylinder, a concave bowl and a sphere, with a jaw, a grasp, three mounted tools and walls. The pipeline has four modules; the teacher only enters through the reference (V, M, W).
+
+@include[docs/gct/pipeline_svg.md]
+
+**Module 1 — contact representation.** The object is a mesh (concave objects as a convex decomposition: the bowl is 48 coacd parts). Candidates are k-means patches of an area-uniform surface sample, each c_i = (p_i, n_i, T_i) with an outward normal and tangent frame (96 per object). During search the contact moves continuously on the surface: p_c = ProjectSurface(p_i + u t_i1 + v t_i2), so curved surfaces keep the point on the object. The student is described the same way: an *effector atlas* of working faces e = (e_p, e_n) in the TCP frame (closed-jaw tip and four sides, antipodal grasp pairs for the open jaw, the box faces of each mounted tool) plus body points for collision checks.
+
+![](results/gct/fig/m1_atlas.png)
+
+![](results/gct/fig/m1_effectors.png)
+
+**Module 2 — state-dependent feasibility.** Keyframes are placed uniformly in motion progress (1 cm, 6° or 0.4 s each), so a 0.3 s flick gets as many keyframes as a long rest. At each keyframe the environment contacts are recomputed from the mesh at the reference pose (hull points within 4 mm of the table or a fixture face) and classified from the reference velocity at that point: separating (no force), sliding (force on the friction-cone edge opposite the slip) or sticking (full pyramid). There is no pivot axis and no support polygon assumed: the support structure is whatever the geometry gives (a cube edge, a cylinder rim, the bowl's rim, the ball's contact point). A linear program per candidate asks whether that contact (unilateral push, or both pads of a grasp), together with these environment contacts, produces the Newton–Euler wrench the reference requires. Two additions over a plain force balance: a **drive condition** — if the object could rest without the robot but the reference moves, the robot's wrench must do positive work along the reference twist (otherwise "no contact" is always feasible for a slow ball spin) — and a reach / collision check of the effector body against table, fixtures and the object at that pose. The LP is a relaxation used as a cheap screen; it does not certify execution.
+
+@include[docs/gct/fig_m2.md]
+
+**Module 3 — contact-mode sequence.** States are {none} ∪ {push(patch, face)} ∪ {grasp(pair)}. A Viterbi pass over the keyframes minimises LP residual + contact force, with a switch cost; switching to a new contact pauses the reference, so it is allowed only where the object is in static equilibrium without the robot (static LP). Penalising the patches already used and re-running gives the top-B diverse sequences; a push-only and a grasp-only sequence are always added. The number of segments is an output of the search, not a parameter.
+
+@include[docs/gct/fig_m3.md]
+
+**Module 4 — continuous optimisation and execution.** Given a sequence, a cross-entropy search (24 samples × 6 iterations, CPU PhysX, start noise ±5 mm / ±2.5°) optimises per segment the surface offset (u, v), the push direction d = R_O(−n + a t1 + b t2), the penetration depth (force), the wrist roll about the contact normal and how far the TCP turns with the object, plus a global time scale, look-ahead and feedback gain. Execution is **contact-anchored reference tracking**: the effector face is placed at X_ref(τ + look-ahead)·c, pressed along d, so the object is driven along the teacher's trajectory through that contact; a lagging object raises the penetration (force); grasp segments follow X_ref(τ)·T_obj_tcp. Each segment re-anchors on the measured pose and hands back to the absolute reference by its end; the reference clock stops during re-approaches and slows when the object lags. The cost is the DTW pose error to the teacher plus final error, failures, and (arm V + M) mode disagreement.
+
+@include[docs/gct/fig_m4.md]
+
+What changed relative to the box-specific planner of the previous stage:
+
+| question about the old implementation | previous stage | this stage |
+|---|---|---|
+| contact = face id + grid index? | yes, (face, s, h) on 6 box faces | atlas patch (p, n, T) on the mesh + continuous (u, v) projected back onto the surface |
+| push direction bound to the 6 face normals? | yes | d = R_O(−n + a t1 + b t2) from the actual contact normal; effector face, wrist roll and approach are separate variables |
+| LP pivot from straight box edges? | bounding-box corners | environment contacts recomputed from the mesh at each keyframe; stick / slide / separate from the point velocity |
+| contact can move within a phase? | no | the contact is fixed on the object and follows it; (u, v) are continuous; segments switch contacts |
+| one push primitive per phase, fixed K? | yes | Viterbi chooses none / push / grasp per keyframe; K is an output |
+| contact mode recomputed as the object rotates? | robot / wall / corner flags only | per-frame signature (support stick / slide / pivot / airborne, manipulator, rotation class) for teacher and student |
+
+### 3.3 Four teachers
+
+Conclusion: three DexCanvas demonstrations (measured hand–object contacts and forces) and one human video (no forces) cover rolling about an edge, a prehensile pick-swing-place, a concave object tipped on its rim, and a full in-hand rotation.
+
+| teacher | source | object (student uses the same mesh) | what the object does | manipulator wrench W |
+|---|---|---|---|---|
+| cube tumble | DexCanvas traj_00009611 | 5.2 cm cube, 80 g | rests, is pressed, tumbles 92° about an edge, 5 cm | measured finger normal forces (max 6.6 N) |
+| ball spin | human video (30 fps, 11.9 s) | 6.5 cm ball, 250 g | full turn (+363° after loop closure) about the palm normal | Newton–Euler estimate of the tracked motion (≤ 1 × 10⁻³ N m); finger forces unobservable |
+| cylinder pick-swing-place | DexCanvas traj_00082452 | 7.1 × 15.1 cm cylinder, 350 g | lifted 15.7 cm, swung 78°, set down upright 16.6 cm away | measured (max 9.4 N) |
+| bowl drag and rim tilt | DexCanvas traj_00094789 | 16 cm bowl, 250 g, concave | dragged 5.5 cm, tipped 55° up on its rim, dropped back | measured (up to 131 N in the dataset) |
+
+@video[results/gct/media/teacher_cyl_lift.mp4](Teacher: cylinder pick-swing-place (DexCanvas 82452), kinematic replay, dataset finger forces, ×0.5.)
+
+@video[results/gct/media/teacher_bowl_tilt.mp4](Teacher: bowl drag and rim tilt (DexCanvas 94789), fingers inside the bowl, ×0.5.)
+
+@video[results/gct/media/teacher_ball_spin.mp4](Teacher: human video of a 360° ball turn with the tracker overlay (fitted circle, tracked orientation line, fingertip contacts).)
+
+::: details How the human video was turned into a reference
+- Ball circle: blue segmentation + robust circle fit (median radius 235 px → 0.139 mm per px from the 6.5 cm diameter). No tracking failures in 356 frames.
+- Rotation: corner features on the ball surface tracked with optical flow, back-projected onto the sphere (orthographic), Kabsch + RANSAC against keyframes up to 2 s back. The tracker gives +351.5°; a SIFT match between the first and last frame closes the loop at +362.7°, and the 11° deficit is spread over the motion in proportion to the turn rate. Mean tilt of the ball axis 6.7°, peak 27°: mostly, not purely, a rotation about the palm normal.
+- The camera looks at a palm facing it, not down at a table. The palm is mapped to the student's table (the spin axis becomes vertical) and the palm is treated as the support in the mode signature. Gravity therefore points differently relative to the support for teacher and student; the video wrench is the gravity-free part [m a, I α].
+- Contacts: MediaPipe fingertips are unreliable on this view (hand found in 75 % of frames, handedness flips); the manipulator-contact flag uses skin pixels touching the ball rim instead (median 3 contact arcs).
+:::
+
+![](results/gct/teachers/cube_tumble/reference.png)
+
+### 3.4 Evaluation: does the student's object behave like the teacher's?
+
+Conclusion: every strategy is scored against the teacher's (retargeted) object behaviour, whichever information the planner was given. The teacher trajectory is rotated about the vertical by the yaw the screen chose and translated to the student's start; both trajectories are aligned by dynamic time warping on the poses, and M and W are compared on the same aligned frames.
+
+| quantity | definition | used as |
+|---|---|---|
+| V pose error | mean DTW-aligned position (cm) and orientation (deg) error; final pose error | success: mean ≤ 3 cm and ≤ 20°, final ≤ 3 cm and ≤ 15°, no explosion, fall or force above 80 N; V score = exp(−e_p/3 cm)·exp(−e_r/30°) |
+| M agreement | fraction of aligned frames where support state (airborne / stick / slide / pivot-roll), manipulator contact (on / off) and rotation class (still / vertical / horizontal axis) agree | reported, and a cost term in arm V + M |
+| W similarity | cosine between teacher hand wrench and student robot + fixture wrench (force and torque/5 cm), frames where both are ≤ 0.3 N count as agreeing | reported, and a cost term in arm V + M + W |
+
+Held-out evaluation: 12 starts per plan with ±1 cm and ±5° start noise (training used half of that), CPU PhysX.
+
+### 3.5 Results per teacher
+
+@include[docs/gct/results_text.md]
+
+@include[docs/gct/results_headline.md]
+
+@include[docs/gct/results_exec.md]
+
+@include[docs/gct/results_videos.md]
+
+@include[docs/gct/results_A.md]
+
+### 3.6 Does the teacher's information matter? (goal vs V vs V + M vs V + M + W)
+
+@include[docs/gct/results_B_text.md]
+
+@include[docs/gct/results_B.md]
+
+@include[docs/gct/results_B_paired.md]
+
+### 3.7 Human video: wrench from the video vs wrench found by the planner
+
+@include[docs/gct/results_ball_text.md]
+
+@include[docs/gct/results_ball_W.md]
+
+### 3.8 Failures and caveats
+
+@include[docs/gct/caveats.md]
+
+## 4. Related work
+
+Conclusion: contact-mode planning (CMGMP), extrinsic dexterity and object-centric transfer from video each exist; the combination tested here — a geometry-general planner that redistributes a dexterous teacher's object behaviour onto a gripper, tools and fixtures, scored by how closely the student's object follows the teacher's — is not in the papers below. The closest threats are marked.
+
+| paper | year | setting | representation | demonstrations | overlap with this stage | limitation for our question | source |
+|---|---|---|---|---|---|---|---|
+| Chavan-Dafle et al., Extrinsic dexterity: in-hand manipulation with external forces | 2014 | simple gripper + gravity / external contacts | regrasp primitives | no | the capability students borrow from walls | hand-designed primitives, no demonstration | [ICRA 2014](https://personalrobotics.cs.washington.edu/publications/chavandafle2014extrinsic.pdf) |
+| **Cheng et al., CMGMP: contact-mode guided motion planning** | 2021 | quasi-static dexterous manipulation in 3D | contact modes + continuous state, mesh objects | no | **module 3 follows its idea (threat on the planner)** | no demonstration; plans to a goal, not along a trajectory | [arXiv 2105.14431](https://arxiv.org/abs/2105.14431) |
+| Qin et al., DexMV | 2021 | human video → dexterous hand | hand + object pose | yes | video → robot | same morphology class, kinematic retargeting | [arXiv 2108.05877](https://arxiv.org/abs/2108.05877) |
+| Zhou & Held, Learning to grasp the ungraspable with emergent extrinsic dexterity | 2022 | gripper + wall | implicit (RL policy) | no | gripper uses the environment | contact structure implicit, per-task training | [arXiv 2211.01500](https://arxiv.org/abs/2211.01500) |
+| Hegeler et al., Teaching contact-rich tasks by constraint extraction | 2023 | visual demo → contact-rich task | contact modes + fitted constraints | yes | close to our V / M extraction | no embodiment change, no wrench | [arXiv 2303.17481](https://arxiv.org/abs/2303.17481) |
+| One-shot transfer of long-horizon extrinsic manipulation through contact retargeting (Stanford) | 2024–25 | gripper, extrinsic manipulation | contact constraints, hand-designed pivot primitive | one demo | gripper + environment from one demo (threat) | primitives are hand-designed | [project page](https://tml.stanford.edu/extrinsic-manipulation/) |
+| Physics-driven data generation for cross-embodiment contact-rich policies | 2025 | human demo → robot data | physics-refined retargeted trajectories | yes | demo + physics refinement | data generation, no information test | [arXiv 2502.20382](https://arxiv.org/abs/2502.20382) |
+| **Li & Brock, From a single demonstration to a general policy for contact-rich manipulation** | 2026 | one demo → multi-step contact-rich tasks | environmental-constraint primitives + transitions | yes | **constraint abstraction of one demo (threat)** | same embodiment | [arXiv 2605.17601](https://arxiv.org/abs/2605.17601) |
+| Zhang et al., SCSP: simultaneous contact selection and planning | 2026 | contact-rich manipulation | discrete / continuous contact locations | no | atlas + continuous offset, like modules 1 and 4 | no demonstration | [arXiv 2605.27972](https://arxiv.org/abs/2605.27972) |
+| **Contact-anchored retargeting and residual policy learning** | 2026 | human mocap → four robot hands | object-side contact structure + recovered forces | yes | **object-side contacts transfer across morphologies (threat)** | hand-to-hand, no environment or tools | [arXiv 2609.24093](https://arxiv.org/abs/2609.24093) |
+| C2Dex: contact-consistent reconstruction and retargeting from monocular video | 2026 | video → dexterous hand | object-side contacts | yes | contacts from a monocular video, like our ball teacher | hand-to-hand | [arXiv 2608.07045](https://arxiv.org/abs/2608.07045) |
+
+Inference (author): the novelty that survives these papers is the *cross-embodiment* direction (hand → jaw + tool + fixture, chosen by one planner) together with a measured test of what the teacher's trajectory adds over the goal. The planner modules themselves are close to CMGMP and SCSP and should be presented as engineering, not as the contribution.
+
+## 5. Alternative methods
+
+Conclusion: the geometry-general planner is now in place; the open choice is how to make plans robust and how to use the teacher beyond a tracking target.
+
+| option | what changes | implementation cost | expected value | risk |
+|---|---|---|---|---|
+| A. Keep this planner, add force-controlled contact segments (commanded normal force instead of penetration depth) | execution layer | low (days) | high: the depth parameter is the most sensitive one in the CEM | needs force sensing on hardware |
+| B. Sliding contacts within a segment (contact trajectory on the surface, rolling contacts) | module 3 states and module 4 parameters | medium (1–2 weeks) | high for the ball and the bowl, where a sticking contact must re-grasp often | larger search space |
+| C. Use M and W as hard constraints in the screen (mode-consistent sequences only) instead of costs | modules 2–3 | low | medium: sharper test of H2, fewer wasted rollouts | can exclude valid strategies that redistribute contacts differently |
+| D. Learned residual policy on top of the tracked plans | execution | medium-high | medium after A | premature before the plans are robust |
+| E. Contact-implicit trajectory optimisation for module 4 | replaces CEM | high | medium | solver dependence, 3D friction |
+
+## 6. Recommended direction
+
+@include[docs/gct/recommendation.md]
+
+## 7. Decisive experiments
+
+@include[docs/gct/experiments.md]
+
+## 8. Action plan
+
+@include[docs/gct/action.md]
+
+## Final quality check
+
+@include[docs/gct/quality.md]

@@ -44,7 +44,12 @@ def main():
             if name not in done:
                 jobs.append((name, l))
     running = {}
+    seen = {n for n, _ in jobs} | done
     while jobs or running:
+        for l in jf.read_text().splitlines():          # jobs appended to the file while the queue runs
+            l = l.strip()
+            if l and not l.startswith("#") and l.split()[0] not in seen:
+                jobs.append((l.split()[0], l)); seen.add(l.split()[0])
         for name in list(running):
             if not active(name):
                 running.pop(name)

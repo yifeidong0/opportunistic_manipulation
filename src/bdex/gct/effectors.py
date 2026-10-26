@@ -1,0 +1,188 @@
+"""Student effectors: the closed jaw, the open jaw (grasp) and procedural tools mounted on the gripper (tool-changer
+mount: a fixed URDF link on the TCP, not a grasp). Every effector exposes an *effector atlas* in the TCP frame:
+faces e = (point e_p, outward normal e_n) that can touch the object, plus body points for the collision screen.
+
+TCP frame (xArm gripper): z = approach (out of the fingers), y = finger closing axis.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+from scipy.spatial.transform import Rotation as R
+
+from bdex.gct.objects import REPO
+
+ROBOT_DIR = REPO / "assets" / "robots" / "xarm7_xarm_gripper"
+GEOM_JSON = REPO / "configs" / "gct" / "gripper_points.json"
+TOOL_IDS = ("spatula_wide", "hook_thin_long", "rod_thin")
+JAW_OPEN_MAX = 0.080          # usable jaw opening for a grasp (m; measured 0.089 between pad tips, keep a margin)
+
+# closed fingers in the TCP frame (configs/contact_redistribution/finger_geometry.json)
+FINGER_LO = np.array([-0.016, -0.0327, -0.0644]); FINGER_HI = np.array([0.016, 0.0327, 0.0025])
+
+
+def _box_corners(lo, hi):
+    return np.array([[x, y, z] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])])
+
+
+def _grid_box(lo, hi, n=4, spacing=0.01):
+    """Points on the surface of a box, at most `spacing` apart (at least n per axis)."""
+    g = [np.linspace(lo[k], hi[k], max(n, int(np.ceil((hi[k] - lo[k]) / spacing)) + 1)) for k in range(3)]
+    P = np.stack(np.meshgrid(*g, indexing="ij"), -1).reshape(-1, 3)
+    on = (np.isclose(P, lo) | np.isclose(P, hi)).any(1)
+    return P[on]
+
+
+# ------------------------------------------------------------------------------------------------ tools as URDF links
+
+def tool_boxes(tool_id):
+    """Boxes of a procedural tool in the TCP frame: list of (center, R (3x3), half, role). Mount: tool x = TCP x,
+    tool z = -TCP z (the tool lies flat under a top-down gripper), tool origin (handle centre) at the TCP."""
+    from bdex.assets.tools import default_inventory
+    tool = next(t for t in default_inventory() if t.tool_id == tool_id)
+    Rm = R.from_euler("x", np.pi)
+    out = []
+    for b in tool.shape.boxes:
+        q = np.asarray(b.quat, float)                       # wxyz
+        Rb = Rm * R.from_quat([q[1], q[2], q[3], q[0]])
+        out.append((Rm.apply(np.asarray(b.pos, float)), Rb.as_matrix(), np.asarray(b.half, float), b.role))
+    return out, tool
+
+
+def tool_agent_uid(tool_id):
+    """Write the gripper URDF with the tool as a fixed link on `tcp` and register an agent class for it."""
+    from mani_skill.agents.registration import REGISTERED_AGENTS, register_agent
+    from bdex.contact_redistribution.robot import XArm7CR
+    uid = f"xarm7_cr_{tool_id}"
+    if uid in REGISTERED_AGENTS:
+        return uid
+    boxes, tool = tool_boxes(tool_id)
+    base = (ROBOT_DIR / "xarm7_xarm_gripper.urdf").read_text()
+    m = tool.mass
+    geo = []
+    for c, Rb, h, role in boxes:
+        rpy = R.from_matrix(Rb).as_euler("xyz")
+        org = '<origin xyz="%.5f %.5f %.5f" rpy="%.5f %.5f %.5f"/>' % (*c, *rpy)
+        box = '<geometry><box size="%.5f %.5f %.5f"/></geometry>' % tuple(2 * h)
+        geo.append(f'<visual>{org}{box}<material name="tool_{role}"><color rgba="0.22 0.24 0.28 1"/></material></visual>')
+        geo.append(f"<collision>{org}{box}</collision>")
+    I = m * 0.01 ** 2
+    link = (f'<link name="tool"><inertial><origin xyz="0.05 0 0"/><mass value="{m:.4f}"/>'
+            f'<inertia ixx="{I:.2e}" ixy="0" ixz="0" iyy="{I:.2e}" iyz="0" izz="{I:.2e}"/></inertial>{"".join(geo)}</link>'
+            '<joint name="tool_fix" type="fixed"><parent link="tcp"/><child link="tool"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>')
+    path = ROBOT_DIR / f"xarm7_cr_{tool_id}.urdf"
+    path.write_text(base.replace("</robot>", link + "</robot>"))
+    srdf = ROBOT_DIR / "xarm7_xarm_gripper.srdf"
+    if srdf.exists():
+        (ROBOT_DIR / f"xarm7_cr_{tool_id}.srdf").write_text(srdf.read_text())
+    cfg = dict(XArm7CR.urdf_config)
+    cfg = dict(_materials=dict(cfg["_materials"], tool=dict(static_friction=0.6, dynamic_friction=0.6, restitution=0.0)),
+               link=dict(cfg["link"], tool=dict(material="tool")))
+    cls = type(f"XArm7CR_{tool_id}", (XArm7CR,), dict(uid=uid, urdf_path=str(path), urdf_config=cfg, disable_self_collisions=True))
+    register_agent()(cls)
+    return uid
+
+
+# ------------------------------------------------------------------------------------------------ effector atlas
+
+class Effector:
+    """kind: 'jaw' (closed-jaw pushes + open-jaw grasps), 'jaw_push' (pushes only) or 'tool:<id>'."""
+
+    def __init__(self, kind: str):
+        self.kind = kind
+        self.tool_id = kind.split(":", 1)[1] if kind.startswith("tool:") else None
+        self.can_grasp = kind == "jaw"
+        g = json.loads(GEOM_JSON.read_text()) if GEOM_JSON.exists() else {}
+        body = [_grid_box(FINGER_LO, FINGER_HI)]
+        for lo, hi in g.get("gripper_aabbs", []):              # gripper base / knuckles in the TCP frame (closed jaw)
+            body.append(_grid_box(np.asarray(lo), np.asarray(hi), 3, spacing=0.02))
+        faces = []
+        if self.tool_id is None:
+            lo, hi = FINGER_LO, FINGER_HI
+            mid = 0.5 * (lo + hi); z_face = hi[2] - 0.012          # side faces: 12 mm behind the pad tips
+            faces = [("tip", [0, 0, hi[2]], [0, 0, 1.0], 0.016),
+                     ("side+y", [0, hi[1], z_face], [0, 1.0, 0], 0.016), ("side-y", [0, lo[1], z_face], [0, -1.0, 0], 0.016),
+                     ("side+x", [hi[0], 0, z_face], [1.0, 0, 0], 0.016), ("side-x", [lo[0], 0, z_face], [-1.0, 0, 0], 0.016)]
+            self.mu = 1.0                                           # pad (2.0) against object (0.5), PhysX average
+        else:
+            boxes, _ = tool_boxes(self.tool_id)
+            for c, Rb, h, role in boxes:
+                corners = (Rb @ (_box_corners(-h, h)).T).T + c
+                body.append(corners); body.append((Rb @ _grid_box(-h, h, 4).T).T + c)
+                if role in ("handle", "neck", "crank"):      # connectors are not working faces
+                    continue
+                for ax in range(3):
+                    for sgn in (1, -1):
+                        n = sgn * Rb[:, ax]; p = c + sgn * h[ax] * Rb[:, ax]
+                        probe = p + 0.005 * n
+                        occl = any(np.all(np.abs(Rb2.T @ (probe - c2)) < h2) for c2, Rb2, h2, r2 in boxes if r2 != role)
+                        size = float(np.prod(np.delete(h, ax)) ** 0.5)
+                        if not occl and size > 0.002:
+                            faces.append((f"{role}{'+-'[sgn < 0]}{'xyz'[ax]}", p, n, size))
+            self.mu = 0.55                                          # tool (0.6) against object (0.5)
+        self.faces = [dict(name=f[0], p=np.asarray(f[1], float), n=np.asarray(f[2], float), size=f[3]) for f in faces]
+        self.body = np.concatenate(body, 0)
+
+    def tcp_from_contact(self, face, p_w, d_w, psi, prefer=np.array([0, 0, -1.0])):
+        """TCP pose (p, R) that puts effector face `face` at world point p_w with its outward normal along d_w (the
+        push direction, into the object), rotated by psi about d_w from the orientation whose approach axis is closest to
+        `prefer` (down)."""
+        e_n, e_p = face["n"], face["p"]
+        R0 = _align(e_n, d_w)
+        a = R0.apply([0, 0, 1.0]); a = a - (a @ d_w) * d_w; b = prefer - (prefer @ d_w) * d_w
+        best = float(np.arctan2(d_w @ np.cross(a, b), a @ b)) if np.linalg.norm(a) > 1e-6 and np.linalg.norm(b) > 1e-6 else 0.0
+        Rt = R.from_rotvec((best + psi) * d_w) * R0
+        return p_w - Rt.apply(e_p), Rt
+
+    def tcp_grasp(self, p_mid, axis_w, psi, prefer=np.array([0, 0, -1.0])):
+        """Grasp TCP: y along the closing axis, approach z perpendicular to it, rotated by psi from the most downward."""
+        y = axis_w / np.linalg.norm(axis_w)
+        z0 = prefer - (prefer @ y) * y
+        if np.linalg.norm(z0) < 1e-3:
+            z0 = np.cross(y, [1.0, 0, 0])
+        z0 /= np.linalg.norm(z0)
+        z = R.from_rotvec(psi * y).apply(z0)
+        x = np.cross(y, z)
+        return p_mid, R.from_matrix(np.stack([x, y, z], 1))
+
+
+def _align(a, b):
+    """Rotation taking unit vector a to unit vector b."""
+    a = a / np.linalg.norm(a); b = b / np.linalg.norm(b)
+    v = np.cross(a, b); c = float(a @ b)
+    if np.linalg.norm(v) < 1e-8:
+        if c > 0:
+            return R.identity()
+        p = np.cross(a, [1.0, 0, 0]) if abs(a[0]) < 0.9 else np.cross(a, [0, 1.0, 0])
+        return R.from_rotvec(np.pi * p / np.linalg.norm(p))
+    return R.from_rotvec(v / np.linalg.norm(v) * np.arctan2(np.linalg.norm(v), c))
+
+
+def grasp_pairs(atlas, obj=None, max_open=JAW_OPEN_MAX, min_w=0.0005, cos_tol=0.85, k=48):
+    """Antipodal grasp pairs: from every atlas patch a ray goes into the material along -n and leaves it at q with outward
+    normal m; (p, q) is a pair when m is opposite to n and the width fits the jaw. Works for thin walls (a bowl rim pinch),
+    cylinders and spheres alike. Returns dicts (i, p1, n1, p2, n2, w), most antipodal first."""
+    P, N = atlas["p"], atlas["n"]
+    if obj is None:
+        out = []
+        for i in range(len(P)):
+            for j in range(i + 1, len(P)):
+                d = P[j] - P[i]; w = np.linalg.norm(d)
+                if min_w < w < max_open and N[i] @ N[j] < -cos_tol and (-N[i]) @ (d / w) > 0.8 and N[j] @ (d / w) > 0.8:
+                    out.append(dict(i=i, p1=P[i], n1=N[i], p2=P[j], n2=N[j], w=float(w)))
+        return out[:k]
+    m = obj.surface()
+    loc, ray, tri = m.ray.intersects_location(P - 1e-4 * N, -N, multiple_hits=False)
+    out = []
+    for q, r, t in zip(loc, ray, tri):
+        nq = m.face_normals[t]
+        if nq @ N[r] > 0:                         # mesh normals may be inward: the exit normal must oppose n
+            nq = -nq
+        w = float(np.linalg.norm(q - P[r]))
+        if min_w < w < max_open and nq @ N[r] < -cos_tol:
+            out.append(dict(i=int(r), p1=np.array(P[r]), n1=np.array(N[r]), p2=np.array(q), n2=np.array(nq), w=w))
+    out.sort(key=lambda x: float(x["n1"] @ x["n2"]))
+    return out[:k]

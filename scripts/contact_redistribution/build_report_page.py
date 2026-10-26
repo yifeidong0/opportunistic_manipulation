@@ -2,11 +2,15 @@
 Supported Markdown: # / ## / ### headings, paragraphs, - and 1. lists, pipe tables, ![](path) images, @video[path](caption) clips,
 ::: details Title ... ::: expandable blocks, inline **bold**, *italic*, `code`, [text](url). Left table of contents from ## headings.
   python scripts/contact_redistribution/build_report_page.py   ->  results/wvm_site/index.html (+ media/)
+  python scripts/contact_redistribution/build_report_page.py <report.md> <out_dir> "<page title>" "<description>"   (other reports)
+@include[path.md] inserts another Markdown file (e.g. generated result tables) before conversion; lines between <svg and </svg> pass through as raw SVG.
 """
-import html, re, shutil
+import html, re, shutil, sys
 from pathlib import Path
 
-SRC = Path("docs/contact_redistribution/REPORT.md"); OUT = Path("results/wvm_site"); MEDIA = []
+SRC = Path(sys.argv[1] if len(sys.argv) > 1 else "docs/contact_redistribution/REPORT.md"); OUT = Path(sys.argv[2] if len(sys.argv) > 2 else "results/wvm_site"); MEDIA = []
+TITLE = sys.argv[3] if len(sys.argv) > 3 else "Borrowed Dexterity"
+DESC = sys.argv[4] if len(sys.argv) > 4 else "Research report: functional contact redistribution from dexterous demonstrations to a simple gripper"
 
 
 def esc(s):
@@ -74,6 +78,13 @@ def convert(md):
             out.append(("<ol>" if list_type == "ol" else "<ul>") + "".join(f"<li>{inline(x)}</li>" for x in items) + ("</ol>" if list_type == "ol" else "</ul>")); items = []; list_type = None
     while i < len(lines):
         ln = lines[i]
+        if ln.lstrip().startswith("<svg"):
+            flush_para(); flush_list(); raw = []
+            while i < len(lines):
+                raw.append(lines[i]); i += 1
+                if "</svg>" in raw[-1]:
+                    break
+            out.append('<figure class="svg">' + "\n".join(raw) + "</figure>"); continue
         if ln.startswith("# ") and not title:
             title = ln[2:].strip(); i += 1; continue
         if ln.startswith("## "):
@@ -129,16 +140,26 @@ ul, ol { padding-left:1.3rem; } li { margin:.25rem 0; }
 figure { margin:.8rem 0 1.1rem; } .fig img, .clip video { width:100%; max-width:100%; border-radius:6px; display:block; border:1px solid var(--line); } .clip video { background:#000; }
 figcaption { font-size:.84rem; color:var(--fg2); margin-top:.35rem; }
 details { margin:.8rem 0 1.2rem; border:1px solid var(--line); border-radius:6px; padding:.4rem .9rem; background:var(--card); } summary { cursor:pointer; color:var(--accent); font-size:.92rem; padding:.2rem 0; }
+figure.svg svg { width:100%; height:auto; display:block; } figure.svg { overflow-x:auto; }
 @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } nav.toc { position:static; height:auto; border-right:0; border-bottom:1px solid var(--line); } main { padding:1rem 16px 3rem; } }
 """
 
 
 def main():
     (OUT / "media").mkdir(parents=True, exist_ok=True)
-    title, toc, body = convert(SRC.read_text())
+    md = re.sub(r"^@include\[([^\]]+)\]\s*$", lambda m: Path(m.group(1)).read_text() if Path(m.group(1)).exists() else "", SRC.read_text(), flags=re.M)
+    title, toc, body = convert(md)
     nav = '<div class="t">Contents</div>' + "".join(f'<a class="l{lvl}" href="#{sid}">{inline(h)}</a>' for sid, h, lvl in toc)
-    page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Borrowed Dexterity</title>
-<meta name="description" content="Research report: functional contact redistribution from dexterous demonstrations to a simple gripper">
+    if len(sys.argv) > 5 and sys.argv[5] == "fragment":       # artifact page contract: no document skeleton, safe-area gutters
+        page = f"""<title>{TITLE}</title><meta name="claude:viewport-fit-sides" content="cover"><meta name="description" content="{DESC}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap"><style>{CSS}
+main {{ padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:1.6rem 4rem; }}
+nav.toc {{ padding-left:max(16px, env(safe-area-inset-left, 0px)); top:env(safe-area-inset-top, 0px); }}
+h1, h2, h3 {{ text-wrap:balance; }} td {{ font-variant-numeric:tabular-nums; }}</style>
+<div class="wrap"><nav class="toc">{nav}</nav><main><h1>{inline(title)}</h1>{body}</main></div>"""
+    else:
+        page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{TITLE}</title>
+<meta name="description" content="{DESC}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap"><style>{CSS}</style></head>
 <body><div class="wrap"><nav class="toc">{nav}</nav><main><h1>{inline(title)}</h1>{body}</main></div></body></html>"""
     (OUT / "index.html").write_text(page)

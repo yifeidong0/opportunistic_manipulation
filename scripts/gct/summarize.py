@@ -1,0 +1,205 @@
+"""Collect every GCT run into tables (Markdown fragments included by docs/gct/REPORT.md) and results/gct/summary.json.
+Run directories: results/gct/runs/<teacher>/<student>/<arm>_s<seed>[_<tag>]; tag "fc" = force-regulated pushes, no tag = fixed depth.
+  python scripts/gct/summarize.py
+"""
+import json
+import re
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+RUNS = REPO / "results/gct/runs"; DOC = REPO / "docs/gct"; MEDIA = REPO / "results/gct/media"
+TEACHERS = ["cube_tumble", "ball_spin", "cyl_lift", "bowl_tilt"]
+TNAME = dict(cube_tumble="cube tumble (DexCanvas 9611)", ball_spin="ball 360° spin (human video)", cyl_lift="cylinder pick-swing-place (DexCanvas 82452)",
+             bowl_tilt="bowl drag and rim tilt (DexCanvas 94789)")
+ARMS = ["goal", "V", "VM", "VMW"]
+ARM_NAME = dict(goal="goal only", V="teacher V", VM="teacher V + M", VMW="teacher V + M + W")
+ABL = ("jaw_table", "push_table", "push_wall")
+FIXTURE_STUDENTS = ("wall", "corner", "stop")
+
+
+def wilson(k, n, z=1.96):
+    if n == 0:
+        return (0.0, 0.0)
+    p = k / n; d = 1 + z * z / n; c = (p + z * z / (2 * n)) / d; h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return (max(0.0, c - h), min(1.0, c + h))
+
+
+def sign_p(b, w):
+    from scipy.stats import binomtest
+    return binomtest(b, b + w).pvalue if b + w else 1.0
+
+
+def load():
+    rows = []
+    for h in sorted(RUNS.glob("*/*/*/heldout.json")):
+        run = h.parent; m = re.match(r"(\w+?)_s(\d+)(?:_(\w+))?$", run.name)
+        if not m or (run / "best.json").exists() is False:
+            continue
+        hj = json.loads(h.read_text()); bj = json.loads((run / "best.json").read_text()); H = hj["rollouts"]
+        cem = json.loads((run / "cem.json").read_text()) if (run / "cem.json").exists() else {}
+        fx = None
+        if (run / "best_trace.npz").exists():
+            z = np.load(run / "best_trace.npz"); fx = int((np.linalg.norm(z["W_fixture"][:, :3], axis=1) > 0.5).sum())
+        rows.append(dict(teacher=run.parts[-3], student=run.parts[-2], arm=m.group(1), seed=int(m.group(2)), tag=m.group(3) or "",
+                         robust="robust" in cem, run=str(run.relative_to(REPO)), name=run.name, kinds=bj["kinds"], label=bj["student"]["label"],
+                         n=len(H), succ=int(sum(r["success"] for r in H)),
+                         V=float(np.mean([r["V_score"] for r in H])), M=float(np.mean([r["M_score"] for r in H])), W=float(np.mean([r["W_score"] for r in H])),
+                         pos=float(np.mean([r["pos_err_cm"] for r in H])), rot=float(np.mean([r["rot_err_deg"] for r in H])),
+                         fpos=float(np.mean([r["final_pos_cm"] for r in H])), frot=float(np.mean([r["final_rot_deg"] for r in H])),
+                         fails=sum(r["fail"] in ("explosion", "fell", "unsafe_force") for r in H), fixture_frames=fx, theta=bj["theta_deg"],
+                         wall=hj.get("wall_clock_s", 0.0)))
+    return rows
+
+
+def plan_str(k):
+    out = []
+    for x in k:
+        y = {"none": "wait", "push": "push", "grasp": "grasp"}[x]
+        if not (out and out[-1] == y == "wait"):
+            out.append(y)
+    while out and out[0] == "wait":
+        out.pop(0)
+    while out and out[-1] == "wait":
+        out.pop()
+    return " → ".join(out) or "wait"
+
+
+def get(rows, **kw):
+    return [r for r in rows if all(r[k] == v for k, v in kw.items())]
+
+
+def one(rows, **kw):
+    R = get(rows, **kw)
+    return R[0] if R else None
+
+
+def fx_str(r):
+    if not any(f in r["student"] for f in FIXTURE_STUDENTS):
+        return "–"
+    return "never touched" if not r["fixture_frames"] else "%d frames" % r["fixture_frames"]
+
+
+def main():
+    rows = load(); DOC.mkdir(parents=True, exist_ok=True)
+    (REPO / "results/gct/summary.json").write_text(json.dumps(rows, indent=1, default=float))
+    # ---------------- per teacher: every student, three execution variants (fixed depth, force-regulated, fixed depth + contact recovery)
+    VAR = [("", "fixed depth"), ("fc", "force-regulated"), ("rc", "contact recovery")]
+    md = []
+    for t in TEACHERS:
+        studs = sorted({r["student"] for r in get(rows, teacher=t, arm="VM", seed=0)})
+        if not studs:
+            continue
+        md.append(f"::: details All {len(studs)} student strategies for the {TNAME[t]} (teacher V + M, seed 0, 12 held-out starts per plan)")
+        md.append("| student (effector, fixtures) | fixed depth | force-regulated | contact recovery | best: V score | mean pose error | final error | M agreement | W score | contact sequence (best) | fixture contact (best) |")
+        md.append("|---|---|---|---|---|---|---|---|---|---|---|")
+        lines = []
+        for st in studs:
+            V = {tag: one(rows, teacher=t, student=st, arm="VM", seed=0, tag=tag) for tag, _ in VAR}
+            r = max([x for x in V.values() if x], key=lambda x: (x["succ"], x["V"]))
+            cell = lambda x: "%d/%d" % (x["succ"], x["n"]) if x else "–"
+            lines.append((r["succ"] + r["V"], "| %s | %s | %s | %s | %.2f | %.1f cm, %.0f° | %.1f cm, %.0f° | %.0f %% | %.2f | %s | %s |" % (
+                r["label"], cell(V[""]), cell(V["fc"]), cell(V["rc"]), r["V"], r["pos"], r["rot"], r["fpos"], r["frot"], 100 * r["M"], r["W"],
+                plan_str(r["kinds"]), fx_str(r))))
+        md += [l for _, l in sorted(lines, key=lambda x: -x[0])]
+        md.append(":::"); md.append("")
+    (DOC / "results_A.md").write_text("\n".join(md))
+    # ---------------- headline
+    md = ["| teacher | students planned | students tracking the teacher on ≥ 1 of 12 held-out starts (depth / force / recovery) | best student (variant, held-out success, mean pose error) | students with ≥ 6/12 (any variant) |",
+          "|---|---|---|---|---|"]
+    for t in TEACHERS:
+        R = {tag: get(rows, teacher=t, arm="VM", seed=0, tag=tag) for tag, _ in VAR}
+        allr = sum(R.values(), [])
+        if not allr:
+            continue
+        b = max(allr, key=lambda r: (r["succ"], r["V"]))
+        best_per = {}
+        for r in allr:
+            best_per[r["student"]] = max(best_per.get(r["student"], 0), r["succ"])
+        md.append("| %s | %d | %s | %s, %s (%d/%d, %.1f cm / %.0f°) | %d |" % (
+            TNAME[t], len(best_per), " / ".join(str(sum(r["succ"] > 0 for r in R[tag])) if R[tag] else "–" for tag, _ in VAR), b["label"],
+            dict(VAR)[b["tag"]], b["succ"], b["n"], b["pos"], b["rot"], sum(v >= 6 for v in best_per.values())))
+    (DOC / "results_headline.md").write_text("\n".join(md))
+    # ---------------- execution variants, paired by teacher x student
+    lines = []
+    for tag, name in VAR[1:]:
+        pairs = [(a, one(rows, teacher=a["teacher"], student=a["student"], arm="VM", seed=0, tag=tag)) for a in get(rows, arm="VM", seed=0, tag="") if a["robust"]]
+        pairs = [(a, c) for a, c in pairs if c]
+        if pairs:
+            b = sum(c["succ"] > a["succ"] for a, c in pairs); w = sum(c["succ"] < a["succ"] for a, c in pairs)
+            ka, kc, n = sum(a["succ"] for a, _ in pairs), sum(c["succ"] for _, c in pairs), sum(a["n"] for a, _ in pairs)
+            lines.append("- %s vs fixed depth, %d paired plans (same teacher and student): held-out success %d/%d vs %d/%d; better on %d plans, worse on %d (sign test p = %.2g)." % (
+                name, len(pairs), kc, n, ka, n, b, w, sign_p(b, w)))
+    (DOC / "results_exec.md").write_text("\n".join(lines) + "\n" if lines else "Execution-variant comparison pending.\n")
+    # ---------------- information ablation (force-regulated executor)
+    md = ["| teacher | information given to the planner | plans | held-out success (pooled, Wilson 95 %) | V score | mean pose error | M agreement | W score |", "|---|---|---|---|---|---|---|---|"]
+    for t in TEACHERS:
+        for arm in ARMS:
+            R = [r for r in get(rows, teacher=t, arm=arm, tag="fc") if r["student"] in ABL]
+            if not R:
+                continue
+            k = sum(r["succ"] for r in R); n = sum(r["n"] for r in R); lo, hi = wilson(k, n)
+            md.append("| %s | %s | %d | %d/%d = %.2f [%.2f, %.2f] | %.2f | %.1f cm, %.0f° | %.0f %% | %.2f |" % (
+                TNAME[t], ARM_NAME[arm], len(R), k, n, k / max(n, 1), lo, hi, np.mean([r["V"] for r in R]), np.mean([r["pos"] for r in R]),
+                np.mean([r["rot"] for r in R]), 100 * np.mean([r["M"] for r in R]), np.mean([r["W"] for r in R])))
+    (DOC / "results_B.md").write_text("\n".join(md))
+    lines = []
+    for x, y in (("VM", "goal"), ("V", "goal"), ("VM", "V"), ("VMW", "VM")):
+        P = []
+        for r in get(rows, arm=x, tag="fc"):
+            if r["student"] not in ABL:
+                continue
+            g = one(rows, teacher=r["teacher"], student=r["student"], seed=r["seed"], arm=y, tag="fc")
+            if g:
+                P.append((r, g))
+        if P:
+            b = sum(r["V"] > g["V"] for r, g in P); w = sum(r["V"] < g["V"] for r, g in P)
+            bs = sum(r["succ"] > g["succ"] for r, g in P); ws = sum(r["succ"] < g["succ"] for r, g in P)
+            lines.append("- %s vs %s, %d paired plans (same teacher, student, seed): higher V score in %d, lower in %d (sign test p = %.2g); more held-out successes in %d, fewer in %d (p = %.2g)." % (
+                ARM_NAME[x], ARM_NAME[y], len(P), b, w, sign_p(b, w), bs, ws, sign_p(bs, ws)))
+    (DOC / "results_B_paired.md").write_text("\n".join(lines) + "\n" if lines else "Paired comparison pending.\n")
+    # ---------------- ball: W from the video vs W found by the planner
+    md = ["| ball student | wrench information | seeds | held-out success | V score | mean pose error | M agreement | W score |", "|---|---|---|---|---|---|---|---|"]
+    for st in ABL:
+        for arm in ("VM", "VMW"):
+            R = [r for r in get(rows, teacher="ball_spin", student=st, arm=arm, tag="fc")]
+            if not R:
+                continue
+            md.append("| %s | %s | %d | %d/%d | %.2f | %.1f cm, %.0f° | %.0f %% | %.2f |" % (
+                R[0]["label"], "video estimate as a target (V + M + W)" if arm == "VMW" else "found by the planner (V + M)", len(R), sum(r["succ"] for r in R),
+                sum(r["n"] for r in R), np.mean([r["V"] for r in R]), np.mean([r["pos"] for r in R]), np.mean([r["rot"] for r in R]),
+                100 * np.mean([r["M"] for r in R]), np.mean([r["W"] for r in R])))
+    (DOC / "results_ball_W.md").write_text("\n".join(md))
+    # ---------------- videos per teacher
+    md = []
+    for t in TEACHERS:
+        R = get(rows, teacher=t, arm="VM", seed=0)
+        if not R:
+            continue
+        bestR = {}
+        for r in R:
+            if r["student"] not in bestR or (r["succ"], r["V"]) > (bestR[r["student"]]["succ"], bestR[r["student"]]["V"]):
+                bestR[r["student"]] = r
+        R = list(bestR.values())
+        md.append(f"#### {TNAME[t]}")
+        g = MEDIA / f"grid_{t}.mp4"
+        if g.exists():
+            md.append(f"@video[results/gct/media/grid_{t}.mp4](Every student strategy planned for the {TNAME[t]} (force-regulated executor), one cell each; top left is the teacher. Orange outline: the teacher's object pose at the aligned instant. Blue: student object path and robot force. Green: fixture force, drawn only when the fixture is touched.)")
+        R.sort(key=lambda r: (-r["succ"], -r["V"]))
+        shown = 0
+        for r in R:
+            v = MEDIA / f"{t}__{r['student']}__{r['name']}.mp4"
+            if not v.exists() or shown >= 2:
+                continue
+            fx = "" if fx_str(r) == "–" else (" The fixture is never touched." if fx_str(r) == "never touched" else " The fixture carries force on %d frames of this rollout." % r["fixture_frames"])
+            md.append("@video[results/gct/media/%s__%s__%s.mp4](Teacher (left) and student (right): %s, %s executor, contact sequence %s; held-out success %d/%d, mean pose error %.1f cm / %.0f°, M agreement %.0f %%, W score %.2f.%s The clip is the plan's nominal start; the plots share the DTW-aligned time axis, the red line is the current frame.)" % (
+                t, r["student"], r["name"], r["label"], {"fc": "force-regulated", "rc": "contact-recovery", "": "fixed-depth"}[r["tag"]], plan_str(r["kinds"]), r["succ"], r["n"], r["pos"], r["rot"], 100 * r["M"], r["W"], fx))
+            shown += 1
+        md.append("")
+    (DOC / "results_videos.md").write_text("\n".join(md))
+    print("runs", len(rows), "->", DOC)
+
+
+if __name__ == "__main__":
+    main()
