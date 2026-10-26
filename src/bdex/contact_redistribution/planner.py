@@ -126,6 +126,7 @@ class PlannerConfig:
     w_m: float = 1.0
     w_w: float = 0.5
     top_n: int = 8
+    m_transitions: str = "raw"              # "raw": every contact flicker counts toward M's transition limit; "debounced": changes lasting >= 0.25 s
     phase_prior: str = "first"              # "first": the LP prior seeds phase 1 only; "repeat": every phase, mapped through the predicted rotations
     prior_mode: str = "top"                 # "top": the top_n LP candidates seed the search; "families": best two per (kind, face) family
     atlas: dict | None = None               # mesh contact atlas (p, n, t1, t2, spread, pushable mask); faces 6.. index its patches
@@ -342,7 +343,8 @@ class CEMPlanner:
                 if need_drive:
                     c = c + self.pc.w_m * (1 - m["contact"][idx, k_rot])
                 allowed = float(M.get("allowed_transitions", 4))
-                c = c + self.pc.w_m * np.maximum(0.0, m["n_transitions"] - allowed) / 4.0
+                ntr = m["n_transitions_db"] if (getattr(self.pc, "m_transitions", "raw") == "debounced" and "n_transitions_db" in m) else m["n_transitions"]
+                c = c + self.pc.w_m * np.maximum(0.0, ntr - allowed) / 4.0
                 if "no_wall_contact" in M.get("invariants", []):
                     c = c + self.pc.w_m * m["wall"].max(1)
             if level == "WVM" and W:

@@ -549,3 +549,11 @@ The largest-slack candidates are mid-face presses (h 0.61–0.73), where the lev
 Grasped tools on the turn (spatula / knife / spoon × 3 seeds, 320 steps): 0 / 9 again. Neither minimal force nor maximal margin picks the
 contact that physics rewards: the tumble needs the far edge (minimal force), the tools need the wall-side face with a large force (neither).
 The ranking is not the lever; next test separates the prior's concentration from the cost terms for tools.
+
+## Tools: the failure was a measurement artefact in M (09:20)
+Tool ablation seed 0 (spatula, teacher 9625): family-balanced prior W+V+M 0.00 and the V+M arm *without any prior* 0.00, where goal-only had
+0.50 — so the cost terms, not the prior, reject the working plans. The working goal-only spatula plan registers 10–42 raw contact make/break
+events per rollout (a grasped tool chatters on and off the surface) against the demonstration's limit of 6; debounced (a change counts only
+when the new state lasts ≥ 0.25 s) the same rollouts have 2–8, and the jaw plans 4–6 (raw 6–12). M's transition limit is a mode-change
+count, so the debounced count is the right measurement. Added `n_transitions_db` (env, pool metrics) and `--m-transitions debounced`
+(default `raw` keeps all earlier results reproducible). Tool runs re-queued with the debounced count (`jobs/tool_db.txt`).

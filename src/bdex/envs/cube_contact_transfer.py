@@ -244,6 +244,10 @@ class CubeContactTransferEnv(BaseEnv):
         self.best_yaw_err = z() + 10.0
         self.wall_contacted, self.n_transitions = z(torch.bool), z(torch.int32)
         self._contact_prev = torch.zeros(n, 3, dtype=torch.bool, device=self.device)
+        # debounced contact transitions: a contact change counts only when the new state persists for DB_STEPS control steps
+        # (a grasped tool chatters on and off a surface; the raw count then measures chatter, not contact-mode changes)
+        self._db_state = torch.zeros(n, 3, dtype=torch.bool, device=self.device); self._db_count = torch.zeros(n, 3, dtype=torch.int32, device=self.device)
+        self.n_transitions_db = torch.zeros(n, dtype=torch.int32, device=self.device)
         self.cub_mu = self.cub_mu.to(self.device)
         self.max_f_robot, self.max_f_wall = z(), z()
         self.prev_action = torch.zeros(n, 7, device=self.device)
@@ -345,6 +349,7 @@ class CubeContactTransferEnv(BaseEnv):
             self.best_yaw_err[env_idx] = abs(float(self.goal_yaw))
             self.n_transitions[env_idx] = 0
             self._contact_prev[env_idx] = False
+            self._db_state[env_idx] = False; self._db_count[env_idx] = 0; self.n_transitions_db[env_idx] = 0
             self.max_f_robot[env_idx] = 0.0
             self.max_f_wall[env_idx] = 0.0
             self.prev_action[env_idx] = 0.0
@@ -432,6 +437,11 @@ class CubeContactTransferEnv(BaseEnv):
             self.wall_contacted |= wall_c
             self.n_transitions += (contacts != self._contact_prev).sum(-1).int()
             self._contact_prev = contacts
+            diff = contacts != self._db_state
+            self._db_count = torch.where(diff, self._db_count + 1, torch.zeros_like(self._db_count))
+            flip = self._db_count >= 5
+            self.n_transitions_db += flip.sum(-1).int()
+            self._db_state = torch.where(flip, contacts, self._db_state); self._db_count = torch.where(flip, torch.zeros_like(self._db_count), self._db_count)
             self.max_f_robot = torch.maximum(self.max_f_robot, f_robot)
             self.max_f_wall = torch.maximum(self.max_f_wall, torch.linalg.norm(m["f_wall"], dim=-1))
             if self.tool is not None and "slip_t" in m:
@@ -443,7 +453,7 @@ class CubeContactTransferEnv(BaseEnv):
                     tilt_deg=torch.rad2deg(tilt), d_xy=d_xy, in_region=in_region, upright=upright, still=still, free=free,
                     physics_violation=self.boom.clone(), unsafe_impulse=self.slam.clone(), fell=self.fell.clone(),
                     tool_dropped=self.dropped.clone(), wall_contacted=self.wall_contacted.clone(),
-                    n_transitions=self.n_transitions.clone(), max_f_robot=self.max_f_robot.clone(), max_f_wall=self.max_f_wall.clone(),
+                    n_transitions=self.n_transitions.clone(), n_transitions_db=self.n_transitions_db.clone(), max_f_robot=self.max_f_robot.clone(), max_f_wall=self.max_f_wall.clone(),
                     f_robot=f_robot, f_wall=torch.linalg.norm(m["f_wall"], dim=-1), f_table=torch.linalg.norm(m["f_table"], dim=-1),
                     hold_count=self.hold_count.clone(), cube_x=m["p"][:, 0], cube_y=m["p"][:, 1], cube_yaw=yaw, bank_id=self.bank_id.clone())
         return info

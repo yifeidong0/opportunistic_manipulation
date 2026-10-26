@@ -23,7 +23,7 @@ KEYS_PHASE = ("wall", "contact", "dyaw")
 def _metrics_from_info(info, runner, yaw_hist):
     m = dict(success=info["success"].float(), fail=info["fail"].float(), yaw_err_deg=info["yaw_err_deg"], d_xy=info["d_xy"],
              tilt_deg=info["tilt_deg"], wall=runner.wall_in_phase.float(), contact=runner.contact_in_phase.float(),
-             dyaw=runner.yaw_in_phase, yaw_hist=yaw_hist, n_transitions=info["n_transitions"].float(),
+             dyaw=runner.yaw_in_phase, yaw_hist=yaw_hist, n_transitions=info["n_transitions"].float(), n_transitions_db=info["n_transitions_db"].float(),
              max_f_robot=info["max_f_robot"], max_f_wall=info["max_f_wall"], physics_violation=info["physics_violation"].float(),
              unsafe_impulse=info["unsafe_impulse"].float(), fell=info["fell"].float(), still=info["still"].float(),
              yaw_progress=info["yaw_progress"], in_region=info["in_region"].float(), tool_dropped=info["tool_dropped"].float(),
