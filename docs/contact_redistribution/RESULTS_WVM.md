@@ -589,3 +589,7 @@ First debounced tool result (09:35): grasped spatula + wall, seed 0, teacher 962
 (raw count: 0.00; goal-only on this seed 0.50); the V+M arm without prior 0.00 (19.9° left). Remaining 8 tool runs queued.
 Press comparison clip: same plan (+2 mm shift), same start: position-controlled 91° left, force-regulated 4° left (`grid_pressforce.mp4`).
 Two-tumble with the repeat prior, seed 3: all arms 0 (two-tumble runs with the V-axis term queued as `mp3`).
+Two-tumble with the repeat phase prior (P2-lite `mp2`, 5 seeds, K = 2, 32 × 8, 400 steps; 09:47): held-out 0.00 for every arm on every seed.
+The demonstration arm executes two rotations on 2 of 5 seeds but the second one about the wrong axis (face 2 instead of the seeded face 3);
+the task arm completes both tumbles on its planning start on seed 1 (7° left, first success at rollout 81) without generalising. The cost
+rewarded wrong-axis rotations slightly; `mp3` adds V's axis term and runs with position-controlled and force-regulated presses.
