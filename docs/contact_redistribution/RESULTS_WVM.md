@@ -456,3 +456,11 @@ are shown on the turn task instead, where the earlier tool-mode plans replay on 
 → alternatives → recommendation → decisive experiments → action plan) and the page (v29) is generated from it by `build_report_page.py`
 (left TOC, executive verdict first, grid videos and figures as evidence, expandable blocks, cited links). The process-story builder is superseded.
 Turn sweep (320-step horizon, teacher 9625 W+V+M / goal-only): open table seed 0 0.97; corner seed 0 1.00; tools against the wall running.
+
+### E1 implemented and queued (01:30): robust LP ranking
+`--wvm-prior robust`: each LP-feasible candidate is re-screened under 16 sampled perturbations (object pose ±3 mm, friction ±0.1, mass ±10 %,
+required moment ±10 %, contact point ±3 mm on the surface) and must keep the effector's footprint inside the face (pad tip 3.2 × 1 cm for a
+press, pad strip 3.2 × 6.4 cm for a side push, 2 × 1 cm for a tool tip); candidates are ranked by the fraction of samples that stay feasible,
+then by force. On the cube the ranking moves from the h = 0.95 far-edge row (p_feasible 0.44: the pad overhangs the edge under a 3 mm shift)
+to the h = 0.84 / 0.72 rows with |s| ≤ 0.45 (p = 1.00). Ten tumble seeds (0–9, teacher W+V+M, same seeds as the 20-seed table) run after the
+sweeps (`jobs/e1_robust.txt`); the comparison is held-out success and the perturbation pass rate of the best plan vs the nominal prior.
