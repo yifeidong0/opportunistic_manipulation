@@ -44,3 +44,24 @@ Authoritative report: `docs/gct/REPORT.md` (page https://claude.ai/artifact/3UtT
   then the tipped cylinder rolls away; a carried object needs a grasp or a sustained friction pinch the plans do not achieve.
 - Non-prehensile bowl (_v2): pushes with a wall 10/12 mean-error but 0/12 strict and the wall never touched — the tilt is skipped; `--max-cost` (largest
   error in the cost) and a larger search (32 × 8) running as _v6 for eight wall / corner / stop students.
+
+## 2026-10-27 09:00–09:40 — non-prehensile bowl: v6 negative, physics probe, v7 queued
+- v6 (whole-motion cost, 32 × 8, fitted wall + projection): push_wall 7/12 mean-error, push_corner 0, spatula_wall 5, hook_wall 0, rod_wall 4 —
+  **0/12 strict in all five**; largest rotation error 26–85° (the teacher tilts 52.9°): no student tilts the bowl. Measured wall contact on the
+  nominal rollout: 0, 0, 0, 4 %, 15 % (push_wall 14 %) of frames. Not demo material.
+- Teacher geometry: the bowl tips over its own base edge (rim radius 8.3 cm, base 5.1 cm, COM rises 2.6 cm; it passes over the edge only at 62°),
+  so the tilt must be held; the top tips toward the side where the fitted wall stands, the rim reaches the wall (≤ 1 mm) at the peak.
+- Physics probe (`scripts/gct/probe_bowl_wall.py`, jaw, yaw 150°, nominal start, one push over the whole motion; contacts chosen from geometry
+  relative to the tipping direction, 32 rollouts): pressing the rim lip on the wall side (patch 91, down into the surface) tips the bowl to
+  47–56° at the teacher's peak time (teacher 52.9°), the rim rests on the wall on 22–52 % of frames, the bowl slides 1.5–3 cm. Lifting under the
+  far rim from outside: the jaw never reaches the contact (0 % robot contact). Pushing the far upper wall toward the wall: ≤ 14° tilt.
+- Why the planner missed it: the screen rejects patch 91 at most keyframes — at the peak the jaw body overlaps the wall in the geometry check
+  (0/13 roll angles pass), so no Viterbi sequence contains it (false rejection by module 2/3).
+- All press-in probes ended "unsafe_force". Force trace: the no-tangent variant follows the tilt (14 → 53 → 59 → 4°) with 0.3–7 N and one
+  single-step impulse of 126 N (rim hitting the wall); the variant with an upward tangent jams for real (66–150 N over ~40 steps).
+- Changes (v7): `plan.py --probe-contacts K` (module 3b: one nominal single-push rollout per atlas patch, the K best join the CEM sequences;
+  `probe.json` records each patch's cost and the fraction of keyframes the screen rejected it), `--unsafe-window 4` (force averaged over 0.2 s before
+  the unsafe-force check; per-step check unchanged for all earlier runs), `fix_frac` (measured fixture-contact fraction) in every held-out row.
+- Demo selection now requires ≥ 1/12 strict and, for wall / corner / stop students, measured fixture force; the bowl demo therefore shows only the
+  two grasping plans until a non-prehensile plan tilts the bowl.
+- Queued (front of `jobs/gct_main.txt`): _v7 for the eight bowl wall / corner / stop students and the six in-place cylinder students.

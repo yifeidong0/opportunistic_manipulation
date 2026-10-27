@@ -26,6 +26,7 @@ from bdex.gct.students import STUDENTS, Pool, fixture_fit, place_fixtures, proje
 
 NS = 12                                   # max contact segments per plan
 MAXCOST = False                           # --max-cost: add the largest DTW error to the tracking cost
+UNSAFE_W = 1                              # --unsafe-window: steps the force is averaged over before the unsafe-force check
 SEG_P = ["du", "dv", "a1", "a2", "depth", "dpsi", "beta"]
 LO = dict(s=1.5, lead=0.0, k_fb=0.0, du=-1.5, dv=-1.5, a1=-0.7, a2=-0.7, depth=0.0, dpsi=-0.8, beta=0.0)
 HI = dict(s=5.0, lead=0.3, k_fb=1.5, du=1.5, dv=1.5, a1=0.7, a2=0.7, depth=0.02, dpsi=0.8, beta=1.0)
@@ -83,7 +84,8 @@ def build_plan(x, seq, obj, force_ctl=False, recover=False, budget="short"):
             o.update(p_obj=(np.asarray(sg["p_obj"]) + 0.006 * (v[f"du@{j}"] * e1 + v[f"dv@{j}"] * e2)).tolist(), axis_obj=ax.tolist(),
                      psi=float(sg["psi"] + v[f"dpsi@{j}"]))
         segs.append(o)
-    return dict(s=float(v["s"]), lead=float(v["lead"]), k_fb=float(v["k_fb"]), segments=segs, force_ctl=bool(force_ctl), recover=bool(recover), budget=budget)
+    return dict(s=float(v["s"]), lead=float(v["lead"]), k_fb=float(v["k_fb"]), segments=segs, force_ctl=bool(force_ctl), recover=bool(recover), budget=budget,
+                unsafe_window=UNSAFE_W)
 
 
 def score(tr, obj, T, arm, ref_exec):
@@ -104,6 +106,7 @@ def score(tr, obj, T, arm, ref_exec):
             c += 3 * (1 - sim["M_score"])
         if arm == "VMW":
             c += 3 * (1 - sim["W_score"])
+    sim["fix_frac"] = float((np.linalg.norm(tr["W_fixture"][:, :3], axis=1) > 0.05).mean())   # measured fixture contact (report / demo filter)
     sim.pop("series", None)
     sim["success"] = bool(tracking_success(sim, failed=fail in ("explosion", "fell", "unsafe_force")))
     sim["fail"] = fail
@@ -127,9 +130,11 @@ def main():
     ap.add_argument("--long-budget", action="store_true", help="3x episode budget (see students.episode_steps)")
     ap.add_argument("--recover", action="store_true", help="contact recovery: restart a segment whose object is lost (see controller)")
     ap.add_argument("--force-ctl", action="store_true", help="push segments regulate a target force (2 + 1150 x depth N) instead of a fixed depth")
+    ap.add_argument("--unsafe-window", type=int, default=1, help="average the contact force over this many steps before the unsafe-force check (1 = per step)")
+    ap.add_argument("--probe-contacts", type=int, default=0, help="physics probe: one nominal single-push rollout per atlas patch; the K best join the CEM sequences")
     a = ap.parse_args()
-    global MAXCOST
-    MAXCOST = a.max_cost
+    global MAXCOST, UNSAFE_W
+    MAXCOST = a.max_cost; UNSAFE_W = a.unsafe_window
     t_start = time.time()
     st = STUDENTS[a.student]
     ref0, meta = rf.load(a.teacher); obj = load_object(meta["object"])
@@ -191,6 +196,27 @@ def main():
     cfg = dict(object=meta["object"], fixtures=fx, effector=st["effector"], ref={k: ref[k] for k in ("t", "pos", "quat")})
     pool = Pool(cfg, a.workers)
     rng = np.random.default_rng(a.seed)
+    budget = "long" if a.long_budget else "short"
+    if a.probe_contacts and seqs[0]["variant"] != "idle":
+        # physics probe (module 3b): one nominal rollout per atlas patch, a single push held over the whole motion (d = -n, default
+        # parameters). The K best patches join the screened sequences: this catches contacts the LP / geometry screen rejects wrongly.
+        A = atlas; Tend = float(ref["t"][-1]); cand = []
+        for i in range(len(A["p"])):
+            f_ok = next((j for j in range(len(eff.faces)) if scr.push_cost[0, i, j] < INF), 0)
+            cand.append(dict(cost=seqs[0]["cost"], variant="probe", segments=[dict(
+                kind="push", t0=0.0, t1=Tend, k0=0, k1=len(scr.kt) - 1, i=i, face=int(f_ok), p_obj=A["p"][i].tolist(), n_obj=A["n"][i].tolist(),
+                psi=float(scr.push_psi[0, i, f_ok]), spread=float(A["spread"][i]))]))
+        x0 = np.array([MU0[_key(n)] for n in NAMES]); t0_ = time.time()
+        trs = pool.run([(build_plan(x0, q, obj, a.force_ctl, a.recover, budget), 0, 0.0) for q in cand])
+        res = [score(tr, obj, T, a.arm, ref) for tr in trs]
+        pc = np.array([c_ for c_, _ in res]); top = [int(i) for i in np.argsort(pc)[:a.probe_contacts]]
+        rej = (scr.push_cost.min(2) >= INF).mean(0)                    # fraction of keyframes the screen rejects each patch
+        (out / "probe.json").write_text(json.dumps(dict(top=top, wall_clock_s=time.time() - t0_, rows=[dict(
+            i=i, cost=float(pc[i]), fail=res[i][1]["fail"], success=res[i][1]["success"], max_rot_deg=res[i][1]["max_rot_deg"],
+            fix_frac=res[i][1]["fix_frac"], screen_reject_frac=float(rej[i])) for i in range(len(cand))]), indent=1))
+        print("probe: best patches %s cost %s screen-rejected keyframe fraction %s (%.0f s)" % (
+            top, np.round(pc[top], 2), np.round(rej[top], 2), time.time() - t0_), flush=True)
+        seqs = seqs + [cand[i] for i in top]
     nb = len(seqs)
     probs = np.exp(-(np.array([s_["cost"] for s_ in seqs]) - seqs[0]["cost"]) / 2.0); probs /= probs.sum()
     mu = np.tile([MU0[_key(n)] for n in NAMES], (nb, 1)); sd = np.tile([SD0[_key(n)] for n in NAMES], (nb, 1))
@@ -239,7 +265,7 @@ def main():
     H = [score(tr, obj, T, a.arm, ref)[1] for tr in trs[:-1]]
     nom_c, nom = score(trs[-1], obj, T, a.arm, ref)
     np.savez_compressed(out / "best_trace.npz", **{k: v for k, v in trs[-1].items() if isinstance(v, np.ndarray)}, fail=trs[-1]["fail"])
-    summ = {k: float(np.mean([h[k] for h in H])) for k in ("V_score", "M_score", "W_score", "pos_err_cm", "rot_err_deg", "final_pos_cm", "final_rot_deg", "M_support", "M_manip", "M_rot", "W_cosF", "W_cosTau")}
+    summ = {k: float(np.mean([h[k] for h in H])) for k in ("V_score", "M_score", "W_score", "pos_err_cm", "rot_err_deg", "final_pos_cm", "final_rot_deg", "M_support", "M_manip", "M_rot", "W_cosF", "W_cosTau", "fix_frac")}
     summ["success_rate"] = float(np.mean([h["success"] for h in H])); summ["n"] = len(H)
     kinds = [g["kind"] for g in best_plan["segments"]]
     (out / "best.json").write_text(json.dumps(dict(plan=best_plan, seq_index=best_b, seq_variant=seqs[best_b]["variant"], train_cost=best_c, robust_selection=robust, project=bool(a.project and fx), project_table=bool(a.project_table), inplace=bool(a.inplace), no_grasp=bool(a.no_grasp),

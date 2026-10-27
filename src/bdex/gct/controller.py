@@ -216,6 +216,7 @@ def run_episode(env, eff, obj, ref, plan, fixtures=(), max_steps=1200, f_unsafe=
     keys = ("p", "q", "W_table", "W_robot", "W_fixture", "c_robot", "c_robot_l", "c_robot_r", "c_robot_o", "c_fixture", "tcp_p", "tcp_q")
     trace = {k: [] for k in keys}; trace.update(tau=[], seg=[], phase=[], jaw=[])
     fail = ""
+    fr, ff, w_unsafe = [], [], int(plan.get("unsafe_window", 1))
     m = u.measure()
     for t in range(max_steps):
         a = tr.step(m)
@@ -228,7 +229,10 @@ def run_episode(env, eff, obj, ref, plan, fixtures=(), max_steps=1200, f_unsafe=
             record(u, m, tr)
         if np.linalg.norm(m["v"]) > 2.0 or not np.isfinite(m["p"]).all():
             fail = "explosion"; break
-        if np.linalg.norm(m["W_robot"][:3]) > f_unsafe or np.linalg.norm(m["W_fixture"][:3]) > 2 * f_unsafe:
+        # plan["unsafe_window"] = w > 1: the force averaged over the last w steps must exceed the limit (a one-step contact
+        # impulse, e.g. the object hitting a wall, is not a sustained unsafe force); w = 1 is the original per-step check
+        fr.append(np.linalg.norm(m["W_robot"][:3])); ff.append(np.linalg.norm(m["W_fixture"][:3]))
+        if np.mean(fr[-w_unsafe:]) > f_unsafe or np.mean(ff[-w_unsafe:]) > 2 * f_unsafe:
             fail = "unsafe_force"
         if abs(m["p"][0]) > 0.7 or abs(m["p"][1]) > 0.7 or m["p"][2] < -0.05:
             fail = "fell"; break

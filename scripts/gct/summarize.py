@@ -69,13 +69,15 @@ def plan_str(k):
 
 
 VARIANT_NAME = {"": "fixed depth", "fc": "force-regulated", "rc": "contact recovery", "fl": "force, long budget", "v2": "non-prehensile, fitted walls",
-                "v3": "non-prehensile, table + walls", "v4": "non-prehensile, merged segments", "v5": "non-prehensile, in place", "v6": "non-prehensile, whole-motion cost"}
+                "v3": "non-prehensile, table + walls", "v4": "non-prehensile, merged segments", "v5": "non-prehensile, in place", "v6": "non-prehensile, whole-motion cost",
+                "v7": "non-prehensile, physics contact probe"}
 NONPREHENSILE_FIRST = ("cyl_lift", "bowl_tilt")
 
 
 def demo_selection(rows, t, media=None, need_clip=True):
     """Students shown in the demo for teacher t: per student the best plan (strict, then mean-error successes, then V score) among
-    V + M seed-0 plans that have a rendered clip; only plans that work (>= 1/12 strict or >= 4/12 mean-error); for the cylinder
+    V + M seed-0 plans that have a rendered clip; only plans that follow the whole motion (>= 1/12 strict) and, for fixture
+    students, touch their fixture; for the cylinder
     and the bowl, grasping plans are left out when at least two non-prehensile plans work."""
     media = media or MEDIA
     best = {}
@@ -87,7 +89,9 @@ def demo_selection(rows, t, media=None, need_clip=True):
         k = r["student"]
         if k not in best or (r["strict"], r["succ"], r["V"]) > (best[k]["strict"], best[k]["succ"], best[k]["V"]):
             best[k] = r
-    ok = [r for r in best.values() if r["strict"] >= 1 or r["succ"] >= 4]
+    ok = [r for r in best.values() if r["strict"] >= 1]          # mean-error-only passes can skip the tilt / lift: not shown
+    # a wall / corner / stop strategy is shown only if its fixture carries force in the rollout (otherwise it is not that strategy)
+    ok = [r for r in ok if not any(f in r["student"] for f in FIXTURE_STUDENTS) or (r["fixture_frames"] or 0) > 0]
     if t in NONPREHENSILE_FIRST:
         np_ok = [r for r in ok if "grasp" not in r["kinds"]]
         if len(np_ok) >= 2:
