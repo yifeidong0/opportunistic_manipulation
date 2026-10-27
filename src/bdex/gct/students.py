@@ -221,8 +221,10 @@ def _run(job):
 
 
 class Pool:
-    def __init__(self, cfg, workers=6):
-        self.p = mp.get_context("spawn").Pool(workers, initializer=_init, initargs=(cfg,))
+    def __init__(self, cfg, workers=6, fresh=False):
+        # fresh=True: one new worker process (new simulator instance) per rollout — contact-rich rollouts are not bit-reproducible
+        # across simulator instances, so a re-test in fresh simulators checks that a result does not depend on the pool's history
+        self.p = mp.get_context("spawn").Pool(workers, initializer=_init, initargs=(cfg,), maxtasksperchild=1 if fresh else None)
 
     def run(self, jobs):
         return self.p.map(_run, jobs, chunksize=1)

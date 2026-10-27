@@ -486,7 +486,8 @@ def main():
             dr.line([(x, H_ - plots.height + 30), (x, H_ - 52)], fill=(200, 30, 30), width=2)
         vid.append_data(np.asarray(im))
     vid.close(); vid_s.close()
-    meta_out = dict(similarity={k: v for k, v in sim.items() if k != "series"}, fail=tr["fail"], frames=len(frames), run=str(run))
+    meta_out = dict(similarity={k: v for k, v in sim.items() if k != "series"}, fail=tr["fail"], frames=len(frames), run=str(run),
+                    start=int(a.heldout), verified_strict=bool(a.find_strict))
     out.with_suffix(".json").write_text(json.dumps(meta_out, indent=1, default=float))
     print("wrote", out, len(frames), "frames", json.dumps(meta_out["similarity"]))
 

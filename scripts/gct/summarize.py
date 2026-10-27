@@ -71,7 +71,7 @@ def plan_str(k):
 VARIANT_NAME = {"": "fixed depth", "fc": "force-regulated", "rc": "contact recovery", "fl": "force, long budget", "v2": "non-prehensile, fitted walls",
                 "v3": "non-prehensile, table + walls", "v4": "non-prehensile, merged segments", "v5": "non-prehensile, in place", "v6": "non-prehensile, whole-motion cost",
                 "v7": "non-prehensile, physics contact probe", "v8": "non-prehensile, probe + strict cost",
-                "v9": "YCB tool, probe + strict cost + slide-under", "v10": "non-prehensile, probe hybrids + strict cost"}
+                "v9": "YCB tool, probe + strict cost + slide-under", "v10": "non-prehensile, probe hybrids + strict cost", "v11": "YCB tool, probe hybrids + strict cost + slide-under"}
 NONPREHENSILE_FIRST = ("cyl_lift", "bowl_tilt")
 
 
@@ -237,15 +237,18 @@ def main():
         md.append(f"#### {TNAME[t]}")
         g = MEDIA / f"grid_{t}.mp4"
         if g.exists():
-            md.append(f"@video[results/gct/media/grid_{t}.mp4](Student strategies that reproduce the {TNAME[t]} (at least 1 of 12 held-out starts under the strict criterion or 4 of 12 under the mean-error criterion), one cell each with its best execution variant; students that failed are only in the table below. For the cylinder and the bowl, grasping students are left out when two non-prehensile students work. Top left is the teacher. Orange outline: the teacher's object pose at the aligned instant. Blue: student object path and robot force. Green: fixture force, drawn only when the fixture is touched.)")
+            md.append(f"@video[results/gct/media/grid_{t}.mp4](Student strategies that reproduce the {TNAME[t]} (at least 1 of 12 held-out starts under the strict criterion and, for a wall, corner or stop student, measured fixture force), one cell each with its best variant; students that failed are only in the table below. For the cylinder and the bowl, grasping students are left out when two non-prehensile students work. Top left is the teacher. Orange outline: the teacher's object pose at the aligned instant. Blue: student object path and robot force. Green: fixture force, drawn only when the fixture is touched.)")
         shown = 0
         for r in R:
             v = MEDIA / f"{t}__{r['student']}__{r['name']}.mp4"
             if not v.exists() or shown >= 3:
                 continue
             fx = "" if fx_str(r) == "–" else (" The fixture is never touched." if fx_str(r) == "never touched" else " The fixture carries force on %d frames of this rollout." % r["fixture_frames"])
-            md.append("@video[results/gct/media/%s__%s__%s.mp4](Teacher (left) and student (right): %s, %s executor, contact sequence %s; held-out success %d/%d, mean pose error %.1f cm / %.0f°, M agreement %.0f %%, W score %.2f.%s The clip is the plan's nominal start; the plots share the DTW-aligned time axis, the red line is the current frame.)" % (
-                t, r["student"], r["name"], r["label"], VARIANT_NAME[r["tag"]], plan_str(r["kinds"]), r["succ"], r["n"], r["pos"], r["rot"], 100 * r["M"], r["W"], fx))
+            cj = json.loads(v.with_suffix(".json").read_text()) if v.with_suffix(".json").exists() else {}
+            shown_start = ("held-out start %d, re-simulated and strict in the render simulator" % cj["start"]) if cj.get("verified_strict") else "the plan's nominal start"
+            md.append("@video[results/gct/media/%s__%s__%s.mp4](Teacher (left) and student (right): %s, %s, contact sequence %s; held-out success %d/%d (strict %d), mean pose error %.1f cm / %.0f°, M agreement %.0f %%, W score %.2f.%s The clip shows %s; the plots share the DTW-aligned time axis, the red line is the current frame.)" % (
+                t, r["student"], r["name"], r["label"], VARIANT_NAME[r["tag"]] + ("" if r["tag"].startswith("v") else " executor"), plan_str(r["kinds"]), r["succ"], r["n"], r["strict"],
+                r["pos"], r["rot"], 100 * r["M"], r["W"], fx.replace("this rollout", "the nominal rollout"), shown_start))
             shown += 1
         md.append("")
     (DOC / "results_videos.md").write_text("\n".join(md))

@@ -17,6 +17,7 @@ def main():
     from bdex.gct.students import STUDENTS, Pool, project_inplace, project_table, project_to_walls, start_xy_for
     ap = argparse.ArgumentParser(); ap.add_argument("run"); ap.add_argument("--set", action="append", default=[]); ap.add_argument("--n", type=int, default=4)
     ap.add_argument("--workers", type=int, default=3); ap.add_argument("--dump", default="")
+    ap.add_argument("--fresh", action="store_true", help="every rollout in a new simulator instance")
     a = ap.parse_args()
     run = Path(a.run); b = json.loads((run / "best.json").read_text()); sj = json.loads((run / "screen.json").read_text())
     teacher, student = run.parts[-3], run.parts[-2]
@@ -31,13 +32,15 @@ def main():
         ref = project_to_walls(ref, obj, fx)
     T_ref = rf.retarget(ref0, th, start_xy_for(ref0, th))
     T = dict(t=T_ref["t"], pos=T_ref["pos"], quat=T_ref["quat"], modes=ref0["modes"], W=T_ref["W"])
-    variants = [("stored", dict(b["plan"]))]
+    variants = [("stored" + (" (fresh simulators)" if a.fresh else ""), dict(b["plan"]))]
     mod = dict(b["plan"])
     for kv in a.set:
         k, v = kv.split("="); mod[k] = type(mod.get(k, 1.0))(float(v)) if not isinstance(mod.get(k), bool) else bool(int(v))
-    variants.append(("modified " + " ".join(a.set), mod))
-    pool = Pool(dict(object=meta["object"], fixtures=fx, effector=st["effector"], ref={k: ref[k] for k in ("t", "pos", "quat")}), a.workers)
+    if a.set:
+        variants.append(("modified " + " ".join(a.set), mod))
+    pool = Pool(dict(object=meta["object"], fixtures=fx, effector=st["effector"], ref={k: ref[k] for k in ("t", "pos", "quat")}), a.workers, fresh=a.fresh)
     for name, pl in variants:
+        eff_st = st["effector"]
         trs = pool.run([(pl, 0, 0.0)] + [(pl, 10 ** 6 + k, 1.0) for k in range(a.n)])
         S = [P.score(tr, obj, T, "VM", ref)[1] for tr in trs]
         if a.dump:

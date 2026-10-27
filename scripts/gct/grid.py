@@ -37,9 +37,9 @@ class Clip:
         return self.last
 
 
-def grid_frames(cells, cols, cw, ch, title, head=56, lab=26, max_frames=1200):
+def grid_frames(cells, cols, cw, ch, title, head=56, lab=26, max_frames=1200, min_rows=1):
     clips = [(Clip(p, cw, ch), l) for p, l in cells]
-    rows = (len(clips) + cols - 1) // cols
+    rows = max(min_rows, (len(clips) + cols - 1) // cols)
     W, H = cols * cw, head + rows * (ch + lab)
     n = min(max_frames, max(c.n for c, _ in clips))
     for k in range(n):
@@ -94,8 +94,8 @@ def main():
         cells = [(MEDIA / f"teacher_{t}.mp4", "TEACHER: " + TNAME[t])] + [
             (MEDIA / f"{t}__{r['student']}__{r['name']}_student.mp4", "%s  (%s, held-out %d/%d)" % (r["label"], plan_str(r["kinds"]), r["succ"], r["n"])) for r in pick]
         W, H = 2 * 952, 56 + 2 * (536 + 26)
-        write(card(TNAME[t], "teacher top left; three student strategies found by the same planner", W, H), None, w=wr)
-        write(grid_frames(cells, 2, 952, 536, "Same object behaviour, different contacts: %s" % TNAME[t]), None, w=wr)
+        write(card(TNAME[t], "teacher top left; %d student strateg%s that pass the strict held-out test" % (len(pick), "y" if len(pick) == 1 else "ies"), W, H), None, w=wr)
+        write(grid_frames(cells, 2, 952, 536, "Same object behaviour, different contacts: %s" % TNAME[t], min_rows=2), None, w=wr)
     wr.close(); print("wrote", a.out)
 
 

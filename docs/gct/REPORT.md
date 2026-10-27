@@ -6,7 +6,7 @@
 
 @include[docs/gct/verdict.md]
 
-@video[results/gct/media/reel.mp4](Highlight reel: for each teacher, the demonstration (top left) and three student strategies found by the same planner with different contacts (jaw grasp, pushes, tools, walls). Orange outline = where the teacher's object is at the aligned instant; blue = the student's object path and robot force; green = fixture force. Held-out success is in each cell's label.)
+@video[results/gct/media/reel.mp4](Highlight reel (v4): for each teacher, the demonstration (top left) and up to three student strategies found by the same planner with different contacts; only plans that pass the strict test on held-out starts are shown, and a wall, corner or stop student only if the fixture carries measured force. The bowl now includes the non-prehensile wall strategy; the cylinder and the ball have grasping strategies only. Orange outline = where the teacher's object is at the aligned instant; blue = the student's object path and robot force; green = measured fixture force. Held-out success is in each cell's label.)
 
 ## 2. Research question
 
@@ -74,7 +74,7 @@ Conclusion: three DexCanvas demonstrations (measured hand–object contacts and 
 
 @video[results/gct/media/teacher_bowl_tilt.mp4](Teacher: bowl drag and rim tilt (DexCanvas 94789), fingers inside the bowl, ×0.5.)
 
-@video[results/gct/media/teacher_ball_spin.mp4](Teacher: human video of a 360° ball turn with the tracker overlay (fitted circle, tracked orientation line, fingertip contacts).)
+@video[results/gct/media/teacher_ball_spin.mp4](Teacher: human video of a 360° ball turn with the tracker overlay (v4): fitted circle (yellow), tracked orientation (red line), contacts from skin pressing on the ball's rim — a run of up to 40° of rim is a fingertip (orange arc, green dot), a longer run is the palm (grey). MediaPipe fingertips were dropped: they were wrong on this palm-facing view.)
 
 ::: details How the human video was turned into a reference
 - Ball circle: blue segmentation + robust circle fit (median radius 235 px → 0.139 mm per px from the 6.5 cm diameter). No tracking failures in 356 frames.
@@ -105,7 +105,7 @@ Held-out evaluation: 12 starts per plan with ±1 cm and ±5° start noise (train
 
 @include[docs/gct/results_exec.md]
 
-![Held-out success of every student strategy, per teacher and execution variant (12 starts each). Hollow marker: success under the mean-error criterion; filled marker: strict success (the whole motion within 5 cm and 30°); the line between them is what a plan loses when brief excursions count. Shapes: circle fixed depth, triangle force-regulated, square contact recovery, diamond force-regulated with the long budget.](results/gct/fig/summary_students.png)
+![Held-out success of every student strategy, per teacher and execution variant (12 starts each). Hollow marker: success under the mean-error criterion; filled marker: strict success (the whole motion within 5 cm and 30°); the line between them is what a plan loses when brief excursions count. Shapes: circle fixed depth, triangle force-regulated, square contact recovery, diamond force-regulated with the long budget. Black stars (v4): the best planner variant per student (physics probe, probe hybrids, YCB tools; tags v2–v11) — for the bowl, closed-jaw pushes with a wall reach 10/12 strict.](results/gct/fig/summary_students.png)
 
 ::: details Where the hand touched vs where the students touch (object frame, best four students per teacher)
 ![](results/gct/fig/redistribution_cube_tumble.png)
@@ -141,6 +141,10 @@ Held-out evaluation: 12 starts per plan with ±1 cm and ±5° start noise (train
 ### 3.8 Failures and caveats
 
 @include[docs/gct/caveats.md]
+
+### 3.9 Feedback on v3: fixes, a wall strategy for the bowl, none for the cylinder
+
+@include[docs/gct/feedback_v4.md]
 
 ## 4. Related work
 
