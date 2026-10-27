@@ -74,7 +74,9 @@ Conclusion: three DexCanvas demonstrations (measured hand–object contacts and 
 
 @video[results/gct/media/teacher_bowl_tilt.mp4](Teacher: bowl drag and rim tilt (DexCanvas 94789), fingers inside the bowl, ×0.5.)
 
-@video[results/gct/media/teacher_ball_spin.mp4](Teacher: human video of a 360° ball turn with the tracker overlay (v4): fitted circle (yellow), tracked orientation (red line), contacts from skin pressing on the ball's rim — a run of up to 40° of rim is a fingertip (orange arc, green dot), a longer run is the palm (grey). MediaPipe fingertips were dropped: they were wrong on this palm-facing view.)
+@video[results/gct/media/teacher_ball_spin.mp4](Teacher: human video of a 360° ball turn. Overlay: fitted ball circle (yellow), tracked orientation (red line), and per-finger contacts **annotated by eye** every 8th frame (T thumb, I index, M middle, R ring, L little; filled green = contact, hollow = uncertain, e.g. a finger at the rim that may be behind the ball). Thumb, index and middle hold the ball almost throughout; the thumb lifts briefly three times; the ring finger touches the lower-left rim in the first 0.8 s and twice later, otherwise it is uncertain; the little finger points away.)
+
+![Ball video: finger contacts annotated by eye on every 8th frame (thin grey lines = keyframes; configs/gct/ball_contacts_annotated.json). Only green intervals enter the teacher reference; grey = uncertain (a finger at the rim that may be behind the ball, or the thumb blurred while it lifts). Monocular video cannot settle the uncertain cases; corrections go into the JSON file.](results/gct/fig/ball_contacts_timeline.png)
 
 ::: details How the human video was turned into a reference
 - Ball circle: blue segmentation + robust circle fit (median radius 235 px → 0.139 mm per px from the 6.5 cm diameter). No tracking failures in 356 frames.

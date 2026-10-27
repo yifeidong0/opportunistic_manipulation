@@ -1,10 +1,16 @@
-"""Teacher overlay for the ball video without MediaPipe fingertips (unreliable on this palm-facing view): fitted ball circle,
-tracked orientation (projected body x axis, loop-closed rotation), and contacts from skin pixels touching the rim — runs of
-5-degree bins; a run up to 40 deg is a fingertip contact (dot at its centre), a longer run is the palm / hand behind the rim.
-Also returns the per-frame fingertip contact directions (world image-plane angles) for the reference.
-  python scripts/gct/ball_overlay.py  ->  results/gct/teachers/ball_video/overlay.mp4 (+ contacts.npz)
+"""Teacher overlay for the ball video: fitted ball circle, tracked orientation (projected body x axis, loop-closed rotation) and
+the finger contacts.
+Contacts (default): per-finger annotation configs/gct/ball_contacts_annotated.json (keyframes every 8 frames, by eye; status of
+the nearer keyframe, positions interpolated). Filled dot = contact, hollow = uncertain, letter = digit (T thumb, I index, M middle,
+R ring, L little). --rim: the earlier heuristic (skin pixels touching the rim, runs <= 40 deg = fingertip), which marked the thumb
+as palm and flickered on fingers behind the ball. Also writes the per-frame contact directions (world image-plane angles) for the
+reference (contacts.npz; only status "c").
+  python scripts/gct/ball_overlay.py [--rim]  ->  results/gct/teachers/ball_video/overlay.mp4 (+ contacts.npz)
 """
 from pathlib import Path
+
+import json
+import sys
 
 import cv2
 import imageio.v2 as imageio
@@ -14,6 +20,22 @@ from scipy.spatial.transform import Rotation as R
 REPO = Path(__file__).resolve().parents[2]
 D = REPO / "results/gct/teachers/ball_video"
 N_ARC = 72; FINGER_MAX_DEG = 40
+ANN = REPO / "configs/gct/ball_contacts_annotated.json"
+
+
+def annotated(k, K, keys):
+    """Contacts at frame k from the keyframe annotation: [(digit, clock, status)]."""
+    i = int(np.searchsorted(keys, k, side="right")) - 1; i = max(0, min(i, len(keys) - 1))
+    ka = keys[i]; kb = keys[min(i + 1, len(keys) - 1)]
+    near = K[str(ka)] if (k - ka) <= (kb - k) or kb == ka else K[str(kb)]
+    out = []
+    for d, (clk, st) in near.items():
+        a, b = K[str(ka)].get(d), K[str(kb)].get(d)
+        if a is not None and b is not None and kb > ka:
+            da = (b[0] - a[0] + 6) % 12 - 6                                   # shortest way around the clock
+            clk = (a[0] + da * (k - ka) / (kb - ka)) % 12
+        out.append((d, clk, st))
+    return out
 
 
 def runs(mask):
@@ -34,7 +56,12 @@ def runs(mask):
     return out
 
 
+RIM = "--rim" in sys.argv
+
+
 def main():
+    global K, keys
+    doc = json.loads(ANN.read_text()); K = doc["keyframes"]; keys = np.array(sorted(int(x) for x in K))
     z = np.load(D / "reference.npz")
     q = z["quat_loopclosed"] if "quat_loopclosed" in z.files else z["quat"]
     Rs = R.from_quat(np.concatenate([q[:, 1:], q[:, :1]], 1))
@@ -49,7 +76,17 @@ def main():
         x = Rs[k].apply([1.0, 0, 0])                                   # body x axis, world (x right, y up, z toward camera)
         cv2.line(im, (cx, cy), (int(cx + 0.9 * r * x[0]), int(cy - 0.9 * r * x[1])), (220, 30, 30), 4)
         angs = []
-        for s, L in runs(z["rim_skin"][k]):
+        if not RIM:
+            for d, clk, st in annotated(k, K, keys):
+                th = np.deg2rad(30.0 * clk); p = (int(cx + 1.02 * r * np.sin(th)), int(cy - 1.02 * r * np.cos(th)))
+                if st == "c":
+                    cv2.circle(im, p, 15, (40, 200, 60), -1); cv2.circle(im, p, 15, (255, 255, 255), 3); angs.append(np.deg2rad(90.0 - 30.0 * clk))
+                else:
+                    cv2.circle(im, p, 15, (255, 255, 255), 4)
+                q = (int(cx + 1.17 * r * np.sin(th)) - 11, int(cy - 1.17 * r * np.cos(th)) + 11)
+                cv2.putText(im, d, q, cv2.FONT_HERSHEY_SIMPLEX, 1.0, (20, 20, 20), 6, cv2.LINE_AA)
+                cv2.putText(im, d, q, cv2.FONT_HERSHEY_SIMPLEX, 1.0, (255, 255, 255), 2, cv2.LINE_AA)
+        for s, L in (runs(z["rim_skin"][k]) if RIM else []):
             a0 = s * 360.0 / N_ARC; a1 = a0 + L * 360.0 / N_ARC
             finger = L * 360.0 / N_ARC <= FINGER_MAX_DEG
             # bins are world-frame angles (counter-clockwise, y up); image angles are their negatives
@@ -60,9 +97,16 @@ def main():
                 cv2.circle(im, (int(cx + 1.07 * r * np.cos(am)), int(cy - 1.07 * r * np.sin(am))), 11, (255, 255, 255), 2)
         finger_angles.append(angs)
         cv2.rectangle(im, (0, 0), (im.shape[1], 54), (255, 255, 255), -1)
-        cv2.putText(im, "t %.2f s   rotation %+.0f deg   fingertip contacts %d (green)   grey: palm" % (
-            z["t"][k], z["angle_z_deg_loopclosed"][k] if "angle_z_deg_loopclosed" in z.files else z["angle_z_deg"][k], len(angs)),
-            (12, 36), cv2.FONT_HERSHEY_SIMPLEX, 0.85, (30, 30, 30), 2, cv2.LINE_AA)
+        rot = z["angle_z_deg_loopclosed"][k] if "angle_z_deg_loopclosed" in z.files else z["angle_z_deg"][k]
+        if RIM:
+            cv2.putText(im, "t %.2f s   rotation %+.0f deg   fingertip contacts %d (green)   grey: palm" % (z["t"][k], rot, len(angs)),
+                        (12, 36), cv2.FONT_HERSHEY_SIMPLEX, 0.85, (30, 30, 30), 2, cv2.LINE_AA)
+        else:
+            cv2.rectangle(im, (0, 54), (im.shape[1], 96), (255, 255, 255), -1)
+            cv2.putText(im, "t %.2f s   rotation %+.0f deg   contacts annotated by eye (every 8th frame)" % (z["t"][k], rot),
+                        (12, 36), cv2.FONT_HERSHEY_SIMPLEX, 0.85, (30, 30, 30), 2, cv2.LINE_AA)
+            cv2.putText(im, "T thumb  I index  M middle  R ring  L little   |   filled green = contact, hollow = uncertain",
+                        (12, 82), cv2.FONT_HERSHEY_SIMPLEX, 0.85, (30, 30, 30), 2, cv2.LINE_AA)
         w.append_data(cv2.resize(im, (im.shape[1] // 2, im.shape[0] // 2), interpolation=cv2.INTER_AREA))
     w.close()
     n = max(len(a) for a in finger_angles); A = np.full((len(finger_angles), max(n, 1)), np.nan)

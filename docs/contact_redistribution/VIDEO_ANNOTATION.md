@@ -1,3 +1,8 @@
+> **Update 2026-10-27 13:30.** The rim-skin contact heuristic was replaced for the ball video: it classed the thumb (whose contact runs along
+> the rim together with the base of the thumb) as palm and marked fingers lying behind the ball. Contacts are now annotated by eye per finger
+> (T, I, M, R, L) on every 8th frame in `configs/gct/ball_contacts_annotated.json`; uncertain cases (a finger at the rim, possibly behind the
+> ball) are marked "u" and drawn hollow; only "c" contacts enter the reference (`scripts/gct/ball_overlay.py`; `--rim` keeps the heuristic).
+
 > **Status 2026-10-27 08:45.** First real human video used as a teacher: `video/inhand-reorient.mp4` (ball 6.5 cm, 250 g, 360° turn). Pipeline:
 > `scripts/gct/track_ball.py` (circle fit, sphere back-projection of tracked features, Kabsch + RANSAC against keyframes, SIFT loop closure → +363°),
 > `scripts/gct/ball_overlay.py` (contacts = skin pressing on the rim, runs ≤ 40° are fingertips; MediaPipe fingertips were wrong on this palm-facing

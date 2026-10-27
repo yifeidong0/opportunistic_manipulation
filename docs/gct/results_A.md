@@ -55,7 +55,7 @@
 | mounted rod, wall | – | – | – | – | – | 0/12 | 0.01 | 18.0 cm, 82° | 34.1 cm, 140° | 30 % | 0.63 | push → push | 1 frames |
 :::
 
-::: details All 14 student strategies for the bowl drag and rim tilt (DexCanvas 94789) (teacher V + M, seed 0, 12 held-out starts per plan)
+::: details All 16 student strategies for the bowl drag and rim tilt (DexCanvas 94789) (teacher V + M, seed 0, 12 held-out starts per plan)
 | student (effector, fixtures) | fixed depth | force-regulated | contact recovery | force, long budget | non-prehensile, fitted walls | best (any variant): strict success | V score | mean pose error | largest error | M agreement | W score | contact sequence (best) | fixture contact (best) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | jaw (push + grasp), open table | 9/12 | 12/12 | 12/12 | 12/12 | – | 12/12 | 0.63 | 0.9 cm, 5° | 2.2 cm, 22° | 46 % | 0.64 | grasp → grasp | – |
@@ -63,13 +63,15 @@
 | closed-jaw pushes only, 6 mm stop | – | 8/12 | 12/12 | – | – | 0/12 | 0.40 | 1.5 cm, 12° | 4.2 cm, 39° | 36 % | 0.75 | push → push → push → wait → push | 8 frames |
 | closed-jaw pushes only, wall | 0/12 | 0/12 | 11/12 | 5/12 | 10/12 | 10/12 | 0.38 | 1.7 cm, 13° | 3.1 cm, 26° | 37 % | 0.62 | push → push | 148 frames |
 | mounted spatula, open table | 0/12 | 6/12 | 11/12 | – | – | 0/12 | 0.27 | 2.6 cm, 16° | 6.7 cm, 55° | 41 % | 0.73 | push → push → push → push → push → push → push → wait → push | – |
+| mounted rod, wall | – | – | – | – | – | 2/12 | 0.35 | 1.7 cm, 16° | 3.4 cm, 45° | 51 % | 0.69 | push | 81 frames |
 | mounted hook, wall | – | 0/12 | 0/12 | – | – | 0/12 | 0.31 | 1.7 cm, 20° | 3.1 cm, 46° | 53 % | 0.66 | push | 115 frames |
 | closed-jaw pushes only, open table | 0/12 | 4/12 | 8/12 | 0/12 | – | 0/12 | 0.25 | 2.4 cm, 19° | 4.9 cm, 53° | 28 % | 0.69 | push → push → push → push → push → push → wait → push | – |
 | mounted hook, open table | – | 8/12 | 2/12 | – | – | 0/12 | 0.24 | 2.6 cm, 17° | 6.1 cm, 58° | 34 % | 0.69 | push → push → push → push → push → wait → push | – |
+| YCB pan (027 skillet, lid-free proxy), wall | – | – | – | – | – | 0/12 | 0.31 | 2.0 cm, 17° | 3.5 cm, 53° | 37 % | 0.65 | push | 170 frames |
 | mounted spatula, wall | – | 2/12 | 0/12 | – | 7/12 | 2/12 | 0.27 | 2.0 cm, 22° | 3.5 cm, 50° | 38 % | 0.67 | push | 123 frames |
-| mounted rod, wall | – | – | – | – | – | 0/12 | 0.27 | 2.1 cm, 18° | 4.8 cm, 55° | 36 % | 0.69 | push → push | 95 frames |
+| YCB spatula (033), wall | – | – | – | – | – | 0/12 | 0.30 | 1.7 cm, 20° | 3.5 cm, 47° | 43 % | 0.70 | push | 188 frames |
+| mounted spatula, corner | – | – | – | – | – | 2/12 | 0.24 | 2.4 cm, 20° | 4.9 cm, 40° | 45 % | 0.68 | push | 162 frames |
 | closed-jaw pushes only, corner | – | 0/12 | 1/12 | – | – | 0/12 | 0.29 | 2.3 cm, 18° | 5.1 cm, 61° | 26 % | 0.64 | push → push → push → push → push → push → push → push → push | 528 frames |
 | mounted rod, corner | – | 0/12 | 0/12 | – | – | 0/12 | 0.27 | 2.4 cm, 16° | 4.8 cm, 50° | 27 % | 0.68 | push → push → push → push → push → wait → push → push → push → wait → push | 34 frames |
-| mounted spatula, corner | – | – | – | – | – | 0/12 | 0.27 | 2.5 cm, 19° | 4.3 cm, 55° | 40 % | 0.71 | push → push | 46 frames |
-| mounted hook, corner | – | – | – | – | – | 0/12 | 0.23 | 2.3 cm, 21° | 3.8 cm, 54° | 31 % | 0.63 | push → push | 6 frames |
+| mounted hook, corner | – | – | – | – | – | 0/12 | 0.24 | 2.8 cm, 17° | 5.4 cm, 42° | 35 % | 0.68 | push | 18 frames |
 :::
