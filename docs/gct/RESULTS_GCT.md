@@ -85,3 +85,11 @@ Authoritative report: `docs/gct/REPORT.md` (page https://claude.ai/artifact/3UtT
   cylinder over instead of wedging under its flat base. No lift (0–4 cm vs the teacher's 18 cm). Scooping an upright flat-bottomed cylinder
   probably needs it tipped first (a gap under the base), i.e. a two-contact sequence; queued the YCB students (v9) to let the probe and CEM
   search, without expecting a scoop.
+- v8 push_wall (strict cost): the probe now ranks the tilting press-in patches first (66, 16); the plan tilts the bowl with real wall contact
+  (34–71 % of frames, largest error 17–55°) but **all 12 held-out starts end in unsafe_force** (> 80 N over 0.2 s). Force trace: the robot force
+  jumps 41 → 152 N within two control steps when the rim reaches the wall at the peak tilt (wall 97–114 N) — the bowl is clamped.
+- `--comply` (opt-in, controller COMPLY_F = 20–40 N): fades lag compensation, look-ahead, press depth and the reference clock with the measured
+  robot force, backs off 3 mm at 40 N. Replay (`scripts/gct/replay_plan.py`, nominal + 4 held-out): without 4/5 unsafe, largest error 16–42°;
+  with the first version 4/5 unsafe; with clock gating 3/5 unsafe and worse tracking (39–110°): the force chatters 25 ↔ 100–160 N step to step
+  (bowl wedged between the position-controlled jaw and the wall). Negative: a 20 Hz force-limited push does not hold a wedged object; not used
+  in any queued run.

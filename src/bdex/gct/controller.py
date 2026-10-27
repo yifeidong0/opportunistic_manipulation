@@ -22,6 +22,7 @@ from bdex.gct.motion import wxyz_to_R
 POS_STEP, ROT_STEP = 0.02, 0.08
 DT = 0.05
 SLIDE_PITCH, SLIDE_LEN = np.deg2rad(12.0), 0.10          # slide-under approach: ramp pitch of the working face, insertion length
+COMPLY_F, COMPLY_BACK = (20.0, 40.0), 0.003              # compliance: force band (N) and back-off at the upper limit (m)
 
 
 def _act(p_now, R_now, p_goal, R_goal, jaw, gain=TRACK_GAIN):
@@ -63,6 +64,9 @@ class Tracker:
         self.body_min = {}
         self.fixtures = list(fixtures)
         self.slide = bool(plan.get("slide", False)); self.slides = 0      # plan["slide"]: slide-under approach for underside contacts
+        # plan["comply"]: above COMPLY_F[0] N of robot force the lag compensation, the look-ahead, the press depth and the reference
+        # clock fade out; at COMPLY_F[1] N the face backs off COMPLY_BACK along the push direction (a blocked object is not driven harder)
+        self.comply = bool(plan.get("comply", False)); self.cw = 1.0
 
     # ------------------------------------------------------------------ helpers
     def _anchor(self, m, seg):
@@ -79,14 +83,15 @@ class Tracker:
         return self.p_r0 + w * self.D_p + DR.apply(p - self.p_r0), DR * Rr
 
     def _push_target(self, tau, seg, m, lead=True):
-        p_r, R_r = self._ref_anch(tau + (self.lead if lead else 0.0), seg)
+        p_r, R_r = self._ref_anch(tau + ((self.cw if self.comply else 1.0) * self.lead if lead else 0.0), seg)
         c, n = np.asarray(seg["p_obj"]), np.asarray(seg["n_obj"])
         d = R_r.apply(np.asarray(seg["d_obj"]))
         pc = R_r.apply(c) + p_r
+        w = self.cw if self.comply else 1.0                      # compliance weight (1 = free, 0 = at the force limit)
         if lead and self.kfb > 0:                                # lag compensation (object behind its reference)
             p0, R0 = self._ref_anch(tau, seg)
             pm = wxyz_to_R(m["q"]).apply(c) + m["p"]
-            pc = pc + self.kfb * (R0.apply(c) + p0 - pm)
+            pc = pc + w * self.kfb * (R0.apply(c) + p0 - pm)
         face = self.eff.faces[seg["face"]]
         if not hasattr(self, "R_obj_tcp"):
             _, Rt = self.eff.tcp_from_contact(face, pc, d, seg.get("psi", 0.0))
@@ -94,7 +99,7 @@ class Tracker:
         beta = float(seg.get("beta", 0.5))
         Rf = R_r * self.R_obj_tcp
         Rt = Slerp([0, 1], R.concatenate([self.R_fix, Rf]))([beta])[0]
-        p_face = pc + (self.pen if self.force_ctl else seg.get("depth", 0.005)) * d
+        p_face = pc + (w * (self.pen if self.force_ctl else seg.get("depth", 0.005)) - COMPLY_BACK * (1.0 - w)) * d
         return p_face - Rt.apply(face["p"]), Rt, d
 
     def _grasp_target(self, tau, seg):
@@ -210,11 +215,16 @@ class Tracker:
                     self._recovering = True
                     return _act(tcp_p, tcp_R, tcp_p + np.array([0, 0, 0.01]), tcp_R, self.jaw)
             rate = float(np.clip(1.5 - 0.5 * e, 0.25, 1.0)) if seg["kind"] != "none" else 1.0
+            if self.comply and seg["kind"] == "push":
+                rate *= self.cw                                    # force at the limit: the reference clock waits
             self.tau = min(seg["t1"], self.tau + rate * DT / self.s)
             self.cnt += 1
             if self.tau >= seg["t1"] - 1e-9 or self.cnt > int(3.0 * (seg["t1"] - seg["t0"]) * self.s / DT) + 40:
                 self.phase = "release"; self.cnt = 0
             if seg["kind"] == "push":
+                if self.comply:                                    # blocked object (e.g. clamped on a wall): stop driving into it
+                    F = float(np.linalg.norm(m["W_robot"][:3]))
+                    self.cw = float(np.clip((COMPLY_F[1] - F) / (COMPLY_F[1] - COMPLY_F[0]), 0.0, 1.0))
                 if self.force_ctl and hasattr(self, "last_d"):
                     f = float(np.asarray(m["W_robot"][:3]) @ self.last_d)
                     self.pen = float(np.clip(self.pen + self.k_pen * (seg.get("f_target", 8.0) - f), 0.0, 0.025))

@@ -27,6 +27,7 @@ from bdex.gct.students import STUDENTS, Pool, fixture_fit, place_fixtures, proje
 NS = 12                                   # max contact segments per plan
 MAXCOST = False                           # --max-cost: add the largest DTW error to the tracking cost
 STRICTCOST = False                        # --strict-cost: penalise the strict-success thresholds (largest error 5 cm / 30 deg) heavily
+COMPLY = False                            # --comply: force-limited pushes (controller COMPLY_F)
 SLIDE = False                             # --slide: slide-under approach for contacts on the object's underside (controller)
 UNSAFE_W = 1                              # --unsafe-window: steps the force is averaged over before the unsafe-force check
 SEG_P = ["du", "dv", "a1", "a2", "depth", "dpsi", "beta"]
@@ -87,7 +88,7 @@ def build_plan(x, seq, obj, force_ctl=False, recover=False, budget="short"):
                      psi=float(sg["psi"] + v[f"dpsi@{j}"]))
         segs.append(o)
     return dict(s=float(v["s"]), lead=float(v["lead"]), k_fb=float(v["k_fb"]), segments=segs, force_ctl=bool(force_ctl), recover=bool(recover), budget=budget,
-                unsafe_window=UNSAFE_W, slide=SLIDE)
+                unsafe_window=UNSAFE_W, slide=SLIDE, comply=COMPLY)
 
 
 def score(tr, obj, T, arm, ref_exec):
@@ -135,13 +136,14 @@ def main():
     ap.add_argument("--recover", action="store_true", help="contact recovery: restart a segment whose object is lost (see controller)")
     ap.add_argument("--force-ctl", action="store_true", help="push segments regulate a target force (2 + 1150 x depth N) instead of a fixed depth")
     ap.add_argument("--tall-walls", action="store_true", help="walls touch the start footprint and are higher than the reference path (without --fixture-fit)")
+    ap.add_argument("--comply", action="store_true", help="force-limited pushes: lag compensation and depth fade out between 20 and 40 N")
     ap.add_argument("--slide", action="store_true", help="underside contacts on a resting object are approached edge-first along the table (scoop)")
     ap.add_argument("--strict-cost", action="store_true", help="add hinge penalties at the strict-success limits (largest error 5 cm / 30 deg)")
     ap.add_argument("--unsafe-window", type=int, default=1, help="average the contact force over this many steps before the unsafe-force check (1 = per step)")
     ap.add_argument("--probe-contacts", type=int, default=0, help="physics probe: one nominal single-push rollout per atlas patch; the K best join the CEM sequences")
     a = ap.parse_args()
-    global MAXCOST, UNSAFE_W, STRICTCOST, SLIDE
-    MAXCOST = a.max_cost; UNSAFE_W = a.unsafe_window; STRICTCOST = a.strict_cost; SLIDE = a.slide
+    global MAXCOST, UNSAFE_W, STRICTCOST, SLIDE, COMPLY
+    MAXCOST = a.max_cost; UNSAFE_W = a.unsafe_window; STRICTCOST = a.strict_cost; SLIDE = a.slide; COMPLY = a.comply
     t_start = time.time()
     st = STUDENTS[a.student]
     ref0, meta = rf.load(a.teacher); obj = load_object(meta["object"])
