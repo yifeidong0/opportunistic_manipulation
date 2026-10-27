@@ -71,7 +71,7 @@ def plan_str(k):
 VARIANT_NAME = {"": "fixed depth", "fc": "force-regulated", "rc": "contact recovery", "fl": "force, long budget", "v2": "non-prehensile, fitted walls",
                 "v3": "non-prehensile, table + walls", "v4": "non-prehensile, merged segments", "v5": "non-prehensile, in place", "v6": "non-prehensile, whole-motion cost",
                 "v7": "non-prehensile, physics contact probe", "v8": "non-prehensile, probe + strict cost",
-                "v9": "YCB tool, probe + strict cost + slide-under"}
+                "v9": "YCB tool, probe + strict cost + slide-under", "v10": "non-prehensile, probe hybrids + strict cost"}
 NONPREHENSILE_FIRST = ("cyl_lift", "bowl_tilt")
 
 

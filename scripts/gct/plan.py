@@ -144,6 +144,7 @@ def main():
     ap.add_argument("--slide", action="store_true", help="underside contacts on a resting object are approached edge-first along the table (scoop)")
     ap.add_argument("--strict-cost", action="store_true", help="add hinge penalties at the strict-success limits (largest error 5 cm / 30 deg)")
     ap.add_argument("--unsafe-window", type=int, default=1, help="average the contact force over this many steps before the unsafe-force check (1 = per step)")
+    ap.add_argument("--probe-hybrid", action="store_true", help="also probe screened-sequence heads followed by a probe contact (with --probe-contacts)")
     ap.add_argument("--probe-contacts", type=int, default=0, help="physics probe: one nominal single-push rollout per atlas patch; the K best join the CEM sequences")
     a = ap.parse_args()
     global MAXCOST, UNSAFE_W, STRICTCOST, SLIDE, COMPLY
@@ -233,7 +234,23 @@ def main():
             fix_frac=res[i][1]["fix_frac"], screen_reject_frac=float(rej[i])) for i in range(len(cand))]), indent=1))
         print("probe: best patches %s cost %s screen-rejected keyframe fraction %s (%.0f s)" % (
             top, np.round(pc[top], 2), np.round(rej[top], 2), time.time() - t0_), flush=True)
-        seqs = seqs + [cand[i] for i in top]
+        seqs_screen = seqs; seqs = seqs + [cand[i] for i in top]
+        if a.probe_hybrid:
+            # hybrids: the first segments of the two best screened sequences (e.g. a drag) followed, from one of their segment
+            # boundaries on, by a probe contact held to the end (e.g. the tilt); nominal rollouts, the 2 best join the CEM sequences
+            hyb = []
+            for sq in seqs_screen[:2]:
+                sg = sq["segments"]
+                for j in range(1, len(sg)):
+                    for i in top:
+                        head = [dict(g) for g in sg[:j]]; head[-1]["t1"] = sg[j]["t0"]
+                        hyb.append(dict(cost=seqs_screen[0]["cost"], variant="probe_hybrid",
+                                        segments=head + [dict(cand[i]["segments"][0], t0=sg[j]["t0"], k0=sg[j]["k0"])]))
+            if hyb:
+                trs = pool.run([(build_plan(x0, q, obj, a.force_ctl, a.recover, budget), 0, 0.0) for q in hyb])
+                hc = np.array([score(tr, obj, T, a.arm, ref)[0] for tr in trs]); hb = [int(i) for i in np.argsort(hc)[:2]]
+                print("probe hybrids: %d tried, best cost %s (single-contact best %.2f)" % (len(hyb), np.round(hc[hb], 2), pc[top[0]]), flush=True)
+                seqs = seqs + [hyb[i] for i in hb]
     nb = len(seqs)
     probs = np.exp(-(np.array([s_["cost"] for s_ in seqs]) - seqs[0]["cost"]) / 2.0); probs /= probs.sum()
     mu = np.tile([MU0[_key(n)] for n in NAMES], (nb, 1)); sd = np.tile([SD0[_key(n)] for n in NAMES], (nb, 1))
