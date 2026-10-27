@@ -93,3 +93,18 @@ Authoritative report: `docs/gct/REPORT.md` (page https://claude.ai/artifact/3UtT
   with the first version 4/5 unsafe; with clock gating 3/5 unsafe and worse tracking (39–110°): the force chatters 25 ↔ 100–160 N step to step
   (bowl wedged between the position-controlled jaw and the wall). Negative: a 20 Hz force-limited push does not hold a wedged object; not used
   in any queued run.
+
+## 2026-10-27 10:40–11:25 — YCB cylinder students, v8 bowl, reproducibility of borderline plans
+- YCB tools on the cylinder (v9; first runs had the large tool overlapping the object at reset → `env.START_LIFT_LARGE`, re-run as `_r`):
+  spatula / plate / pan with a tall wall: **0/12 strict and 0/12 mean-error in all three; largest lift 0 / 1.5 / 0 cm** (teacher 18 cm); the
+  cylinder stands against the wall (41–70 % of frames) but the tool reaches it on 12–36 % of frames. spatula_corner: same (0/12).
+- v8 bowl (strict cost): push_corner follows the tilt (largest rotation error 19–27° in 8/12 starts, corner walls touched 18–40 %, no unsafe
+  force) but ends 5–6 cm from the teacher's final position — the single pressing contact tilts the bowl and never drags it (teacher drags
+  ~5 cm first): 0/12. spatula_wall 1/12 strict (v7: 2/12), push_stop 0/12 (no tilt, stop never touched).
+- `plan.py --probe-hybrid` (v10): screened-sequence heads (e.g. a drag) + a probe contact (the tilt). push_wall: best hybrid 7.76 vs best single
+  contact 12.52 (lower is better); CEM round 0 already 6/32 mean-error successes.
+- **Reproducibility of borderline plans.** The held-out test runs in a pool whose workers reuse one simulator instance for many episodes. The
+  v7 spatula_wall plan (2/12 strict in the pool) re-simulated in a fresh simulator: **0/13 strict** over all 12 held-out starts and the nominal
+  start (largest rotation error 30–83°; the closest, start 2, 30° largest and 19° final). Contact-rich plans near the threshold are not
+  bit-reproducible across simulator instances; strict counts of 1–2/12 are within that noise. Renderer: `--find-strict N` re-simulates
+  candidate starts and renders only a start that is strict in its own simulator (`render_pending.py --demo` uses it), otherwise nothing.

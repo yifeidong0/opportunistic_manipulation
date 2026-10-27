@@ -17,8 +17,24 @@ def main():
     ap.add_argument("--teachers", nargs="*", default=None); ap.add_argument("--grid-name", default="VM_s0_fc")
     ap.add_argument("--best-per-student", action="store_true", help="per (teacher, student) only the better executor of VM_s0 / VM_s0_fc")
     ap.add_argument("--older-than", type=float, default=None, help="re-render clips whose file is older than this epoch time")
+    ap.add_argument("--demo", action="store_true", help="render the plans summarize.demo_selection would show (strict, fixture touched) that lack a clip")
     a = ap.parse_args()
-    if a.best_per_student:
+    if a.demo:
+        import json
+        sys.path.insert(0, str(REPO / "scripts/gct"))
+        from summarize import demo_selection
+        rows = json.loads((REPO / "results/gct/summary.json").read_text())
+        for t in (a.teachers or ("cube_tumble", "ball_spin", "cyl_lift", "bowl_tilt")):
+            for r in demo_selection(rows, t, need_clip=False):
+                out = MEDIA / f"{t}__{r['student']}__{r['name']}.mp4"
+                if not (MEDIA / f"{t}__{r['student']}__{r['name']}_student.mp4").exists():
+                    # show a held-out start that passes the strict test (the one with the smallest largest rotation error)
+                    H = json.loads((REPO / r["run"] / "heldout.json").read_text())["rollouts"]
+                    ok = [k for k, h in enumerate(H) if h["success"] and h["max_pos_cm"] <= 5.0 and h["max_rot_deg"] <= 30.0]
+                    k = min(ok, key=lambda k: H[k]["max_rot_deg"]) if ok else -1
+                    print("render", r["run"], "(first strict start in the render simulator)", flush=True)
+                    subprocess.run([sys.executable, str(REPO / "scripts/gct/render_result.py"), str(REPO / r["run"]), "--out", str(out), "--find-strict", "13"], check=False)
+    elif a.best_per_student:
         import json
         rows = json.loads((REPO / "results/gct/summary.json").read_text())
         pick = {}
