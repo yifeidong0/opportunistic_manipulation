@@ -1,0 +1,210 @@
+"""Plan one student strategy for one contact-role benchmark task and evaluate it on held-out starts.
+
+  python scripts/crt/plan.py --task box_tip --student push_stop --arm goal --seed 0 [--pop 16 --iters 5 --workers 4]
+
+Arms (what the planner gets from the teacher; the goal is always given and always dominates the cost):
+  goal      nothing
+  roles     the teacher's sequence of contact-role phases (ranking prior + J_contact)
+  subgoals  the teacher's resting key states (ranking prior only)
+  traj      the teacher's full object trajectory as a soft cost (J_ref) and as one extra candidate path to follow
+  all       roles + subgoals + traj
+Outputs results/crt/runs/<task>/<student>/<arm>_s<seed>/{search,validation,cem,best,heldout}.json, best_trace.npz.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+
+from bdex.crt import planner as PL
+from bdex.crt.modes import signature
+from bdex.crt.student import STUDENTS, Pool, phase_signatures, score, student_fixtures
+from bdex.crt.tasks import TASKS, start_pose
+from bdex.gct.effectors import Effector
+from bdex.gct.motion import R_to_wxyz, wxyz_to_R
+from bdex.gct.objects import REPO, load_object
+
+TEACH = REPO / "results" / "crt" / "teachers"
+
+
+def teacher_info(task):
+    d = TEACH / task
+    z = np.load(d / "demo.npz"); cts = json.loads((d / "contacts.json").read_text())
+    t = z["t"].astype(float); sigs = [signature(c) for c in cts]
+    ps = phase_signatures(t, sigs)
+    types = []
+    for s in ps:
+        roles = dict(s)
+        if roles.get("table") == "pivot" or roles.get("fixture") == "pivot":
+            types.append("pivot")
+        elif "table" not in roles and "fixture" not in roles:
+            types.append("carry")
+        else:
+            types.append("slide")
+    merged = []
+    for x in types:
+        if not merged or merged[-1] != x:
+            merged.append(x)
+    # resting subgoals: the object at rest after each manipulation phase (speed small, hand contact gone or about to go)
+    from bdex.crt.modes import phases
+    sub = []
+    for ph in phases(t, sigs):
+        if not any(g == "manip" for g, _ in ph["sig"]):
+            i = ph["i1"]
+            if np.linalg.norm(z["v"][i]) < 0.03 and (not sub or np.linalg.norm(np.asarray(sub[-1][0]) - z["p"][i]) > 0.02):
+                sub.append((z["p"][i].tolist(), z["q"][i].tolist()))
+    sub = sub[1:] if sub else sub                      # the first rest is the start
+    from bdex.gct.reference import _trim, continuous_quat
+    sl = _trim(t, z["p"], z["q"])
+    T = dict(t=t[sl] - t[sl][0], pos=z["p"][sl].astype(float), quat=continuous_quat(z["q"][sl].astype(float)), modes=np.zeros((sl.stop - sl.start, 3), int), W=np.zeros((sl.stop - sl.start, 6)))
+    return dict(phase_sigs=ps, types=merged, subgoals=sub, T=T)
+
+
+def follow_action(teacher):
+    """The teacher's object path (moving part) as one candidate action for the student (traj / all arms)."""
+    T = teacher["T"]; tt = np.arange(0, T["t"][-1], 1.0 / PL.NPTS)
+    from scipy.spatial.transform import Slerp
+    pos = np.stack([np.interp(tt, T["t"], T["pos"][:, k]) for k in range(3)], 1)
+    q = R_to_wxyz(Slerp(T["t"], wxyz_to_R(T["quat"]))(tt))
+    return PL.Action(type="follow", path=(pos, q), p1=pos[-1], R1=wxyz_to_R(q[-1]), kind="push")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--task", required=True); ap.add_argument("--student", required=True)
+    ap.add_argument("--arm", default="goal", choices=["goal", "roles", "subgoals", "traj", "all"]); ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--pop", type=int, default=16); ap.add_argument("--iters", type=int, default=5); ap.add_argument("--elite", type=int, default=4)
+    ap.add_argument("--workers", type=int, default=4); ap.add_argument("--heldout", type=int, default=12); ap.add_argument("--depth", type=int, default=3)
+    ap.add_argument("--k-seq", type=int, default=4); ap.add_argument("--tag", default="")
+    a = ap.parse_args(); t_start = time.time(); rng = np.random.default_rng(a.seed)
+    obj = load_object(TASKS[a.task]["object"]); st = STUDENTS[a.student]; eff = Effector(st["effector"])
+    fx = student_fixtures(a.task, a.student, obj)
+    out = REPO / "results" / "crt" / "runs" / a.task / a.student / f"{a.arm}_s{a.seed}{a.tag}"; out.mkdir(parents=True, exist_ok=True)
+    teacher = teacher_info(a.task) if (TEACH / a.task / "demo.npz").exists() else None
+    use = {"goal": (), "roles": ("contact",), "subgoals": (), "traj": ("ref",), "all": ("contact", "ref")}[a.arm]
+    p0, q0 = start_pose(a.task, obj); R0 = wxyz_to_R(q0)
+    # ---------------- 1. transition search over resting states
+    t0 = time.time()
+    seqs = PL.search(obj, p0, R0, fx, a.task, depth=a.depth, can_grasp=eff.can_grasp)
+    if a.arm in ("traj", "all") and teacher is not None:
+        seqs = seqs + [[follow_action(teacher)]]
+    seqs = PL.rank(seqs, a.arm, teacher)[: a.k_seq]
+    print("search: %d candidate sequences (%.1f s): %s" % (len(seqs), time.time() - t0, " | ".join(PL.describe(s) for s in seqs)), flush=True)
+    cfg = dict(object=TASKS[a.task]["object"], fixtures=fx, effector=st["effector"])
+    pool = Pool(cfg, a.workers)
+    first_success = None
+    log_search = dict(teacher=None if teacher is None else dict(types=teacher["types"], subgoals=teacher["subgoals"], phase_sigs=[list(map(list, s)) for s in teacher["phase_sigs"]]),
+                      candidates=[PL.describe(s) for s in seqs], fixtures=fx)
+    # ---------------- 2.-3. contact-role allocation (LP) and transition validation (short rollouts)
+    progs, val_log = [], []
+    jobs, meta = [], []
+    for si, seq in enumerate(seqs):
+        t_, pos, quat, segs = PL.program_path(seq, p0, R0)
+        ref = PL.make_ref(t_, pos, quat)
+        cands, scr = PL.allocate(obj, eff, ref, segs, seq, fx)
+        progs.append(dict(seq=seq, ref=ref, segs=segs, cands=cands))
+        pj, Rj = p0, R0
+        for j, (a_, cs) in enumerate(zip(seq, cands)):
+            Pp, Pq = a_["path"]; tt = np.arange(len(Pp)) / PL.NPTS
+            r1 = PL.make_ref(tt, Pp, Pq)
+            for ci, c in enumerate(cs):
+                x0 = PL.vec(PL.MU0, 1)
+                plan = PL.build_plan(x0, [(0.0, float(tt[-1]))], [c], obj)
+                jobs.append((plan, {k: r1[k] for k in ("t", "pos", "quat")}, (np.asarray(pj), R_to_wxyz(Rj)), 1000 + len(jobs)))
+                meta.append((si, j, ci, a_))
+            pj, Rj = a_["p1"], a_["R1"]
+    trs = pool.run(jobs) if jobs else []
+    ok = {}
+    for (si, j, ci, a_), tr in zip(meta, trs):
+        pe = tr["p"][-1].astype(float); Re = wxyz_to_R(tr["q"][-1].astype(float))
+        dpos = float(np.linalg.norm(pe - a_["p1"])); dup = float(np.degrees(np.arccos(np.clip(Re.apply([0, 0, 1.0]) @ a_["R1"].apply([0, 0, 1.0]), -1, 1))))
+        good = dpos < 0.04 and dup < 20 and tr["fail"] not in ("explosion", "fell")
+        val_log.append(dict(seq=si, action=j, contact=ci, type=a_["type"], end_pos_err_cm=100 * dpos, end_up_err_deg=dup, fail=tr["fail"], validated=bool(good),
+                            fix_frac=float((np.linalg.norm(tr["W_fixture"][:, :3], axis=1) > 0.3).mean())))
+        if good and (si, j) not in ok:
+            ok[(si, j)] = ci
+    n_val = len(jobs)
+    for si, pg in enumerate(progs):
+        pg["chosen"] = [ok.get((si, j), 0) for j in range(len(pg["seq"]))]
+        pg["validated"] = all((si, j) in ok for j in range(len(pg["seq"]))) and all(len(c) for c in pg["cands"])
+        pg["feasible"] = all(len(c) for c in pg["cands"])
+    print("validation: %d rollouts; validated sequences %s" % (n_val, [pg["validated"] for pg in progs]), flush=True)
+    (out / "search.json").write_text(json.dumps(log_search, indent=1, default=float))
+    (out / "validation.json").write_text(json.dumps(val_log, indent=1, default=float))
+    live = [pg for pg in progs if pg["feasible"]]
+    if not live:
+        (out / "heldout.json").write_text(json.dumps(dict(summary=dict(success_rate=0.0, n=0, note="no candidate with LP-feasible contacts"), rollouts=[], wall_clock_s=time.time() - t_start, n_rollouts=n_val)))
+        print("HELDOUT", a.task, a.student, a.arm, "no feasible candidate"); pool.close(); return
+    # prior over sequences: validated first, then rank order
+    pr = np.array([(3.0 if pg["validated"] else 1.0) / (1 + i) for i, pg in enumerate(live)]); pr /= pr.sum()
+    # ---------------- 4. CEM over the whole program
+    nb = len(live)
+    mus = [PL.vec(PL.MU0, len(pg["segs"])) for pg in live]; sds = [PL.vec(PL.SD0, len(pg["segs"])) for pg in live]
+    los = [PL.vec(PL.LO, len(pg["segs"])) for pg in live]; his = [PL.vec(PL.HI, len(pg["segs"])) for pg in live]
+    contacts = [[pg["cands"][j][pg["chosen"][j]] for j in range(len(pg["segs"]))] for pg in live]
+    st0 = (p0, q0); all_s, log = [], []
+    best = (np.inf, None, None, None)
+    for it in range(a.iters):
+        bs = rng.choice(nb, size=a.pop, p=pr)
+        X = [np.clip(mus[b] + sds[b] * rng.standard_normal(len(mus[b])), los[b], his[b]) for b in bs]
+        if it == 0:
+            for i in range(min(nb, a.pop)):
+                bs[i] = i; X[i] = mus[i].copy()
+        plans = [PL.build_plan(X[i], live[bs[i]]["segs"], contacts[bs[i]], obj) for i in range(a.pop)]
+        starts = [start_pose(a.task, obj, noise=0.5, seed=int(rng.integers(1 << 30))) for _ in range(a.pop)]
+        trs = pool.run([(plans[i], {k: live[bs[i]]["ref"][k] for k in ("t", "pos", "quat")}, starts[i], int(rng.integers(1 << 30))) for i in range(a.pop)])
+        res = [score(a.task, tr, obj, teacher, use) for tr in trs]
+        C = np.array([r[0] for r in res])
+        for i, (c_, o_) in enumerate(res):
+            if o_["success"] and first_success is None:
+                first_success = n_val + it * a.pop + i + 1
+            all_s.append((float(c_), X[i].copy(), int(bs[i])))
+        el = np.argsort(C)[: a.elite]
+        for b in range(nb):
+            e = [i for i in el if bs[i] == b]
+            if e:
+                Xe = np.stack([X[i] for i in e]); mus[b] = 0.7 * Xe.mean(0) + 0.3 * mus[b]
+                sds[b] = np.maximum(0.7 * Xe.std(0) + 0.3 * sds[b], 0.05 * (his[b] - los[b]))
+        cnt = np.bincount(bs[el], minlength=nb) / len(el); pr = 0.6 * cnt + 0.4 * pr; pr = np.maximum(pr, 0.03); pr /= pr.sum()
+        i = int(np.argmin(C))
+        if C[i] < best[0]:
+            best = (float(C[i]), X[i].copy(), int(bs[i]), res[i][1])
+        log.append(dict(iter=it, cost=C.tolist(), seq=bs.tolist(), success=[r[1]["success"] for r in res], fail=[r[1]["fail"] for r in res],
+                        role_sim=[r[1].get("role_sim") for r in res], best=best[0]))
+        print("iter %d best %.2f succ %d/%d  (best: %s, seq %d)" % (it, best[0], sum(r[1]["success"] for r in res), a.pop,
+              {k: (round(v, 2) if isinstance(v, float) else v) for k, v in best[3]["eval"].items()}, best[2]), flush=True)
+    # robust selection: the 5 best samples on 3 noisy starts each
+    all_s.sort(key=lambda r: r[0]); cand = all_s[:5]
+    jobs = []
+    for ci, (_, x, b) in enumerate(cand):
+        for k in range(3):
+            jobs.append((PL.build_plan(x, live[b]["segs"], contacts[b], obj), {kk: live[b]["ref"][kk] for kk in ("t", "pos", "quat")},
+                         start_pose(a.task, obj, noise=1.0, seed=5 * 10 ** 5 + 31 * ci + k), 77 + k))
+    trs = pool.run(jobs)
+    rc = np.array([score(a.task, tr, obj, teacher, use)[0] for tr in trs]).reshape(len(cand), 3).mean(1)
+    j = int(np.argmin(rc)); x_b, b_b = cand[j][1], cand[j][2]
+    best_plan = PL.build_plan(x_b, live[b_b]["segs"], contacts[b_b], obj); ref_b = {k: live[b_b]["ref"][k] for k in ("t", "pos", "quat")}
+    n_search = pool.n
+    # ---------------- held-out starts (+-1 cm, +-5 deg) and the nominal trace
+    trs = pool.run([(best_plan, ref_b, start_pose(a.task, obj, noise=1.0, seed=10 ** 6 + k), 10 ** 6 + k) for k in range(a.heldout)] + [(best_plan, ref_b, (p0, q0), 0)])
+    pool.close()
+    H = [score(a.task, tr, obj, teacher, use)[1] for tr in trs[:-1]]; nom = score(a.task, trs[-1], obj, teacher, use)[1]
+    np.savez_compressed(out / "best_trace.npz", **{k: v for k, v in trs[-1].items() if isinstance(v, np.ndarray)}, fail=trs[-1]["fail"], ref_t=ref_b["t"], ref_pos=ref_b["pos"], ref_quat=ref_b["quat"])
+    summ = dict(success_rate=float(np.mean([h["success"] for h in H])), n=len(H), n_success=int(sum(h["success"] for h in H)),
+                fix_frac=float(np.mean([h["fix_frac"] for h in H])), role_sim=float(np.mean([h.get("role_sim", np.nan) for h in H])) if teacher else None,
+                ref_pos_cm=float(np.mean([h.get("ref_pos_cm", np.nan) for h in H])) if teacher else None,
+                ref_rot_deg=float(np.mean([h.get("ref_rot_deg", np.nan) for h in H])) if teacher else None,
+                rollouts_search=n_search, rollouts_to_first_success=first_success, validation_rollouts=n_val)
+    (out / "cem.json").write_text(json.dumps(dict(log=log, robust=dict(costs=rc.tolist(), chosen=j)), default=float))
+    (out / "best.json").write_text(json.dumps(dict(plan=best_plan, sequence=PL.describe(live[b_b]["seq"]), seq_index=b_b, validated=live[b_b]["validated"],
+                                                   contacts=contacts[b_b], nominal=nom, fixtures=fx, student=st, task=a.task, arm=a.arm), indent=1, default=float))
+    (out / "heldout.json").write_text(json.dumps(dict(summary=summ, rollouts=H, wall_clock_s=time.time() - t_start), indent=1, default=float))
+    print("HELDOUT", a.task, a.student, a.arm, json.dumps(summ, default=float), "sequence", PL.describe(live[b_b]["seq"]), "%.0f s" % (time.time() - t_start), flush=True)
+
+
+if __name__ == "__main__":
+    main()

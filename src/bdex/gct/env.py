@@ -134,14 +134,15 @@ class GCTEnv(BaseEnv):
             self._q_high = [float(x) for x in np.asarray(sol)[:7]] if ok else list(START_QPOS)
         return self._q_high
 
-    def set_start(self, p, q):
-        self.start_pose = (np.asarray(p, float), np.asarray(q, float))
+    def set_start(self, p, q, keep_z=False):
+        """Object start pose; keep_z: use p[2] as given (an object resting on a fixture), else rest it on the table."""
+        self.start_pose = (np.asarray(p, float), np.asarray(q, float)); self.keep_z = bool(keep_z)
 
     def _initialize_episode(self, env_idx, options):
         with torch.device(self.device):
             p, q = self.start_pose
             from bdex.gct.motion import wxyz_to_R
-            z = -(wxyz_to_R(q).apply(self.obj.hull_pts)[:, 2]).min() + 0.0005
+            z = float(p[2]) if getattr(self, "keep_z", False) else -(wxyz_to_R(q).apply(self.obj.hull_pts)[:, 2]).min() + 0.0005
             self.object.set_pose(Pose.create_from_pq(torch.tensor([[p[0], p[1], z]], dtype=torch.float32), torch.tensor([q], dtype=torch.float32)))
             self.object.set_linear_velocity(torch.zeros(1, 3)); self.object.set_angular_velocity(torch.zeros(1, 3))
             qpos = torch.tensor([self._start_qpos() + [0.85] * 6], dtype=torch.float32)

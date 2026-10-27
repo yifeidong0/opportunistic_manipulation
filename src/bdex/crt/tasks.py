@@ -1,0 +1,107 @@
+"""Contact-role benchmark tasks: scene (object, task fixtures), start, goal, and success from the measured object state.
+
+World as in the robot scene (bdex.gct.env): table z = 0, robot base at (-0.56, 0, 0). Goals are orientation classes (which
+body axis points up) plus a region, so a student may reach them along a path other than the teacher's.
+
+  box_tip       oversized box (13 x 9.5 x 8.5 cm, wider than the jaw's 8.9 cm maximum opening in every direction) tipped 90 deg onto its
+                +x face (body -x up)
+  box_flip      the same box turned upside down (180 deg)
+  box_turn_air  goal of box_tip, but the teacher lifts the box and turns it in the air (the student cannot)
+  ball_stairs   28 cm ball (0.55 kg) up two 5 cm steps onto a landing 10 cm high
+  tile_slot     tile (10 x 7 x 2.4 cm) pulled out of a shelf slot (3 cm exposed), turned upside down, pushed into a second slot
+  plate_flip    thin plate (20 x 15 x 0.8 cm) on a 6 cm platform turned upside down (cannot be grasped from above)
+"""
+
+from __future__ import annotations
+
+import numpy as np
+
+from bdex.crt.primitives import up_axis_error
+from bdex.gct.motion import wxyz_to_R
+
+GREY = [0.55, 0.58, 0.62, 1]; DARK = [0.38, 0.40, 0.45, 1]; SLOT = [0.50, 0.46, 0.40, 1]
+
+
+def _box(name, lo, hi, color=GREY, mu=0.5):
+    lo, hi = np.asarray(lo, float), np.asarray(hi, float)
+    return dict(name=name, center=(0.5 * (lo + hi)).tolist(), half=(0.5 * (hi - lo)).tolist(), color=color, mu=mu)
+
+
+def _shelf(name, x0, x1, y_open, y_back, gap, roof=0.016, side=0.012):
+    """Shelf slot: a roof at height `gap` over [x0, x1] x [y_open, y_back] on two side walls; open toward y_open."""
+    ylo, yhi = min(y_open, y_back), max(y_open, y_back)
+    return [_box(f"{name}_roof", [x0 - side, ylo, gap], [x1 + side, yhi, gap + roof], SLOT),
+            _box(f"{name}_l", [x0 - side, ylo, 0.0], [x0, yhi, gap], SLOT), _box(f"{name}_r", [x1, ylo, 0.0], [x1 + side, yhi, gap], SLOT)]
+
+
+STAIRS = [_box("step1", [-0.13, -0.25, 0.0], [0.03, 0.25, 0.05], DARK), _box("step2", [0.03, -0.25, 0.0], [0.30, 0.25, 0.10], DARK)]
+SLOTS = _shelf("src", -0.18, -0.06, 0.10, 0.22, 0.032) + _shelf("dst", -0.18, -0.06, -0.10, -0.22, 0.032)
+PLATFORM = [_box("platform", [-0.42, -0.25, 0.0], [-0.06, 0.25, 0.06], DARK)]
+
+TASKS = {
+    "box_tip": dict(object="obox", start=[-0.15, 0.0], yaw=0.0, fixtures=[], goal=dict(up=[-1, 0, 0], center=[-0.0425, 0.0], radius=0.10),
+                    teacher="tip_grasp", desc="tip an oversized box 90 deg onto its far face"),
+    "box_flip": dict(object="obox", start=[-0.17, 0.0], yaw=0.0, fixtures=[], goal=dict(up=[0, 0, -1], center=[-0.05, 0.0], radius=0.22),
+                     teacher="flip_twice", desc="turn an oversized box upside down"),
+    "box_turn_air": dict(object="obox", start=[-0.15, 0.0], yaw=0.0, fixtures=[], goal=dict(up=[-1, 0, 0], center=[-0.10, 0.0], radius=0.13),
+                         teacher="turn_air", desc="same goal as box_tip; the teacher turns the box in the air"),
+    "ball_stairs": dict(object="bigball", start=[-0.30, 0.0], yaw=0.0, fixtures=STAIRS, goal=dict(z_min=0.225, x_min=0.05, radius_y=0.2),
+                        teacher="roll_up", desc="push a 28 cm ball up two 5 cm steps"),
+    "tile_slot": dict(object="tile", start=[-0.12, 0.105], yaw=0.0, fixtures=SLOTS, goal=dict(up=[0, 0, -1], y_max=-0.115, x_range=[-0.17, -0.07]),
+                      teacher="slot_swap", desc="pull a tile out of a slot, turn it over, push it into the other slot"),
+    "plate_flip": dict(object="plate", start=[-0.22, 0.0], yaw=0.0, fixtures=PLATFORM, goal=dict(up=[0, 0, -1], on_top=0.06, x_range=[-0.42, -0.06]),
+                       teacher="edge_flip", desc="turn a thin plate on a platform upside down"),
+}
+
+
+def start_pose(task, obj, noise=0.0, seed=0):
+    """Resting start pose (p, q wxyz) of a task, with optional +-1 cm, +-5 deg noise (x noise)."""
+    from scipy.spatial.transform import Rotation as R
+    from bdex.gct.motion import R_to_wxyz
+    T = TASKS[task]; rng = np.random.default_rng(seed)
+    xy = np.asarray(T["start"], float) + (rng.uniform(-1, 1, 2) * 0.01 * noise if noise else 0.0)
+    yaw = T["yaw"] + (rng.uniform(-1, 1) * np.deg2rad(5) * noise if noise else 0.0)
+    q = R_to_wxyz(R.from_euler("z", yaw))
+    Rm = wxyz_to_R(q); z = -(Rm.apply(obj.hull_pts)[:, 2]).min()
+    base = 0.0
+    for f in T["fixtures"]:                       # resting on a fixture top (plate on the platform)
+        c, h = np.asarray(f["center"]), np.asarray(f["half"])
+        if abs(xy[0] - c[0]) <= h[0] and abs(xy[1] - c[1]) <= h[1] and c[2] - h[2] < 0.001 and f["name"] in ("platform",):
+            base = max(base, c[2] + h[2])
+    return np.array([xy[0], xy[1], base + z + 0.0005]), q
+
+
+def evaluate(task, p, q, v=None, w=None):
+    """Success from the measured final object state."""
+    g = TASKS[task]["goal"]; Rm = wxyz_to_R(q); out = {}
+    ok = True
+    if "up" in g:
+        e = up_axis_error(Rm, g["up"]); out["up_err_deg"] = e; ok &= e <= 15.0
+    if "center" in g:
+        d = float(np.linalg.norm(np.asarray(p[:2]) - g["center"])); out["center_dist"] = d; ok &= d <= g["radius"]
+    if "z_min" in g:
+        out["z"] = float(p[2]); ok &= p[2] >= g["z_min"] and p[0] >= g["x_min"] and abs(p[1]) <= g["radius_y"]
+    if "y_max" in g:
+        out["y"] = float(p[1]); ok &= p[1] <= g["y_max"] and g["x_range"][0] <= p[0] <= g["x_range"][1]
+    if "on_top" in g:
+        out["z"] = float(p[2]); ok &= g["on_top"] < p[2] < g["on_top"] + 0.03 and g["x_range"][0] <= p[0] <= g["x_range"][1]
+    if v is not None:
+        rest = float(np.linalg.norm(v)) < 0.05 and float(np.linalg.norm(w)) < 0.5; out["resting"] = rest; ok &= rest
+    out["success"] = bool(ok)
+    return out
+
+
+def goal_error(task, p, q):
+    """Continuous goal error (for costs): orientation (deg / 15) + distance outside the goal region (cm / 3)."""
+    g = TASKS[task]["goal"]; Rm = wxyz_to_R(q); c = 0.0
+    if "up" in g:
+        c += up_axis_error(Rm, g["up"]) / 15.0
+    if "center" in g:
+        c += max(0.0, float(np.linalg.norm(np.asarray(p[:2]) - g["center"])) - g["radius"]) * 100 / 3
+    if "z_min" in g:
+        c += max(0.0, g["z_min"] - p[2]) * 100 / 3 + max(0.0, g["x_min"] - p[0]) * 100 / 3
+    if "y_max" in g:
+        c += max(0.0, p[1] - g["y_max"]) * 100 / 3 + max(0.0, g["x_range"][0] - p[0], p[0] - g["x_range"][1]) * 100 / 3
+    if "on_top" in g:
+        c += max(0.0, g["x_range"][0] - p[0], p[0] - g["x_range"][1]) * 100 / 3 + max(0.0, g["on_top"] - p[2]) * 100 / 3
+    return float(c)

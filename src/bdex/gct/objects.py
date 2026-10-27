@@ -26,6 +26,12 @@ SPECS = {
     "ball": dict(sphere=0.0325, mass=0.25, mu=0.6, color=[0.42, 0.62, 0.86, 1]),
     # puck from the user's second video (video/inhand-reorient-cylinder.mp4): 75 mm x 45 mm, 200 g, "relatively low friction"
     "puck": dict(cylinder=(0.0375, 0.045), mass=0.20, mu=0.3, color=[0.18, 0.18, 0.20, 1]),
+    # contact-role benchmark (src/bdex/crt/tasks.py): box primitives = full extents (m), object frame at the centre
+    "obox": dict(box=(0.13, 0.095, 0.085), mass=0.30, mu=0.5, color=[0.80, 0.55, 0.30, 1]),        # wider than the jaw (8.9 cm max) in every direction
+    "tile": dict(box=(0.10, 0.07, 0.024), mass=0.10, mu=0.45, color=[0.30, 0.55, 0.75, 1]),        # slot extraction / flip / insertion
+    "plate": dict(box=(0.20, 0.15, 0.008), mass=0.30, mu=0.4, color=[0.62, 0.66, 0.70, 1]),         # thin plate, cannot be grasped from above
+    "bar": dict(box=(0.22, 0.028, 0.028), mass=0.12, mu=0.45, color=[0.55, 0.40, 0.70, 1]),         # long object reorientation / insertion
+    "bigball": dict(sphere=0.14, mass=0.55, mu=0.7, color=[0.90, 0.45, 0.20, 1]),                  # 28 cm ball for the stairs
 }
 
 
@@ -167,7 +173,10 @@ def load_object(name: str) -> ObjectModel:
     if spec.get("cylinder") and not (d / "mesh.stl").exists():          # primitive cylinder (axis = object z, centred)
         d.mkdir(parents=True, exist_ok=True)
         r_, h_ = spec["cylinder"]; trimesh.creation.cylinder(radius=r_, height=h_, sections=64).export(str(d / "mesh.stl"))
-    if spec.get("cylinder"):
+    if spec.get("box") and not (d / "mesh.stl").exists():               # primitive box (full extents, centred)
+        d.mkdir(parents=True, exist_ok=True)
+        trimesh.creation.box(extents=spec["box"]).export(str(d / "mesh.stl"))
+    if spec.get("cylinder") or spec.get("box"):
         spec = dict(spec, mesh=d / "mesh.stl")
     if not (d / "props.json").exists():
         d.mkdir(parents=True, exist_ok=True)
