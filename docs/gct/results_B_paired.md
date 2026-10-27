@@ -1,1 +1,1 @@
-Paired comparison pending.
+- teacher V + M vs goal only, 1 paired plans (same teacher, student, seed): higher V score in 1, lower in 0 (sign test p = 1); more held-out successes in 0, fewer in 0 (p = 1).

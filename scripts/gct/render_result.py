@@ -85,6 +85,18 @@ def polyline(draw, proj, P, col, width=2, dash=False):
         draw.line(uv, fill=col, width=width)
 
 
+def visible(img, proj, Rk, pk, obj, every=7):
+    """Fraction of the object's projected hull points that land on coloured pixels (objects are coloured; robot, table and
+    background are grey): how much of the object a view shows."""
+    a = np.asarray(img); h, w = a.shape[:2]; n = 0; c = 0
+    for x in Rk.apply(obj.hull_pts[::every]) + pk:
+        uv = proj(x)
+        if uv is None or not (0 <= uv[0] < w and 0 <= uv[1] < h):
+            continue
+        px = a[int(uv[1]), int(uv[0])].astype(int); n += 1; c += int(px.max() - px.min() > 28)
+    return c / n if n else 0.0
+
+
 def force_arrow(draw, proj, p, f, col, label, scale=0.006, cap=0.09):
     m = float(np.linalg.norm(f))
     if not np.isfinite(p).all() or m < 0.3:
@@ -192,29 +204,29 @@ def make_plots(series, ts, sim, T_ref, out_png):
     ax2 = ax.twinx(); ax2.plot(tS, series["dispT"], "--", color=np.array(ORANGE) / 255, lw=1.4); ax2.plot(tS, series["dispS"], "--", color=np.array(BLUE) / 255, lw=1.4)
     ax2.set_ylabel("displacement (cm), dashed", fontsize=9); ax.set_ylabel("rotation from start (deg)", fontsize=9); ax.legend(fontsize=8, loc="upper left")
     ax.set_xlabel("student time (s)", fontsize=9)
-    ax = fig.add_subplot(gs[1]); ax.set_title("W  manipulator wrench (hand | robot + fixtures)", fontsize=11, loc="left")
+    ax = fig.add_subplot(gs[1]); ax.set_title("W  manipulator wrench (student: 0.25 s average)", fontsize=11, loc="left")
     ax.plot(tS, series["FT"], color=np.array(ORANGE) / 255, lw=2, label="teacher |F| (N)"); ax.plot(tS, series["FS"], color=np.array(BLUE) / 255, lw=2, label="student |F| (N)")
     ax.plot(tS, series["tauT"], ":", color=np.array(ORANGE) / 255, lw=2, label="teacher torque on axis (N cm)")
     ax.plot(tS, series["tauS"], ":", color=np.array(BLUE) / 255, lw=2, label="student torque on axis (N cm)")
     ax.legend(fontsize=7.5, loc="upper left"); ax.set_xlabel("student time (s)", fontsize=9)
     ax = fig.add_subplot(gs[2]); ax.set_title("M  contact mode (teacher row above student row)", fontsize=11, loc="left")
-    cm = plt.get_cmap("tab10")
+    cm = plt.get_cmap("tab10"); OFF = [0, 4, 6]          # colour offsets per mode component (support 0-3, manipulator 4-5, rotation 6-8)
     rows = [("support", 0, SUPPORT_NAMES), ("manipulator", 1, ["off", "on"]), ("rotation", 2, ROT_NAMES)]
     for r, (lab, c, names) in enumerate(rows):
         for who, y0, M in (("T", 2 * (2 - r) + 1, series["mT"]), ("S", 2 * (2 - r), series["mS"])):
-            ax.scatter(tS, np.full(len(tS), y0), c=[cm(int(v) + 3 * c) for v in M[:, c]], s=22, marker="s")
+            ax.scatter(tS, np.full(len(tS), y0), c=[cm(int(v) + OFF[c]) for v in M[:, c]], s=22, marker="s")
     ax.set_yticks(range(6)); ax.set_yticklabels(["S rot", "T rot", "S manip", "T manip", "S support", "T support"], fontsize=8)
     ax.set_xlabel("student time (s)", fontsize=9)
-    hs = [plt.Line2D([], [], marker="s", ls="", color=cm(i + 3 * c), label=n) for lab, c, names in rows for i, n in enumerate(names)]
-    ax.legend(handles=hs, fontsize=6.5, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.17), frameon=False)
+    hs = [plt.Line2D([], [], marker="s", ls="", color=cm(i + OFF[c]), label="%s: %s" % (lab, n)) for lab, c, names in rows for i, n in enumerate(names)]
     ax = fig.add_subplot(gs[3]); ax.axis("off")
+    ax.legend(handles=hs, fontsize=7.5, ncol=2, loc="lower left", bbox_to_anchor=(-0.05, -0.12), frameon=False, title="mode colours", title_fontsize=8)
     txt = ("similarity to the teacher\n(whole rollout, DTW-aligned)\n\n"
            "V  mean pose error  %.1f cm, %.0f deg\n    final  %.1f cm, %.0f deg\n    V score %.2f\n\n"
            "M  mode agreement  %.0f %%\n    (support %.0f, manip. %.0f, rot. %.0f %%)\n\n"
            "W  cos(force) %.2f   cos(torque) %.2f\n    W score %.2f") % (
         sim["pos_err_cm"], sim["rot_err_deg"], sim["final_pos_cm"], sim["final_rot_deg"], sim["V_score"], 100 * sim["M_score"],
         100 * sim["M_support"], 100 * sim["M_manip"], 100 * sim["M_rot"], sim["W_cosF"], sim["W_cosTau"], sim["W_score"])
-    ax.text(0.0, 1.0, txt, va="top", fontsize=10, family="DejaVu Sans")
+    ax.text(0.0, 1.02, txt, va="top", fontsize=9.5, family="DejaVu Sans")
     fig.savefig(out_png); plt.close(fig)
     # time axis -> pixel x for the first three panels
     xs = []
@@ -319,9 +331,9 @@ def main():
         rec_steps.append(cnt[0] - 1)
         b = io.BytesIO(); Image.fromarray(env.render()[0].cpu().numpy().astype(np.uint8)).save(b, "JPEG", quality=92); frames.append(b.getvalue())
     plan = best["plan"]
-    n_con = sum(s["kind"] != "none" for s in plan["segments"]); Tt = sum(s["t1"] - s["t0"] for s in plan["segments"])
+    from bdex.gct.students import episode_steps
     tr = run_episode(env, Effector(st["effector"]), obj, {k: ref[k] for k in ("t", "pos", "quat")}, plan, fx,
-                     max_steps=int(min(2400, 1.6 * Tt * plan["s"] / 0.05 + 140 * n_con + 80)), record=rec)
+                     max_steps=episode_steps(plan), record=rec)
     env.close()
     S = PLAN.student_series(tr, obj)
     T = dict(t=T_ref["t"], pos=T_ref["pos"], quat=T_ref["quat"], modes=ref0["modes"], W=T_ref["W"])
@@ -343,7 +355,8 @@ def main():
         inc = (Rs[1:] * Rs[:-1].inv()).as_rotvec() @ axis
         return np.degrees(np.concatenate([[0], np.cumsum(inc)]))
     angT_full = ang(RT); angS = ang(RS)
-    WT = T_ref["W"][iT]; WS = S["W"]
+    WT = T_ref["W"][iT]
+    WS = np.stack([np.convolve(S["W"][:, c], np.ones(5) / 5, mode="same") for c in range(6)], 1)   # 0.25 s moving average (plot only)
     series = dict(tS=tS, tT=tT, angT=angT_full[iT], angS=angS, dispT=100 * np.linalg.norm(T_ref["pos"][iT] - T_ref["pos"][0], axis=1),
                   dispS=100 * np.linalg.norm(S["pos"] - S["pos"][0], axis=1), FT=np.linalg.norm(WT[:, :3], axis=1), FS=np.linalg.norm(WS[:, :3], axis=1),
                   tauT=100 * WT[:, 3:] @ axis, tauS=100 * WS[:, 3:] @ axis, mT=np.asarray(ref0["modes"])[iT], mS=np.asarray(S["modes"]))
@@ -358,9 +371,12 @@ def main():
     Tpath = T_ref["pos"]
     vid = imageio.get_writer(str(out), fps=a.fps, codec="libx264", quality=7, macro_block_size=1)
     vid_s = imageio.get_writer(str(out.with_name(out.stem + "_student.mp4")), fps=a.fps, codec="libx264", quality=7, macro_block_size=1)
-    head = "%s  ->  student: %s   [%s]" % (meta["task"], st["label"], {"goal": "goal-only", "V": "teacher motion V", "VM": "teacher motion + modes (V, M)", "VMW": "teacher V, M + wrench W"}[arm])
+    short = dict(cube_tumble="cube tumble (DexCanvas 9611)", ball_spin="ball 360 deg turn (human video)", cyl_lift="cylinder pick-swing-place (DexCanvas 82452)",
+                 bowl_tilt="bowl drag and rim tilt (DexCanvas 94789)")[teacher]
+    head = "%s  ->  %s   [%s]" % (short, st["label"], {"goal": "goal-only", "V": "teacher motion V", "VM": "teacher motion + modes (V, M)", "VMW": "teacher V, M + wrench W"}[arm])
     sub = "plan: %s   |   held-out success %d/%d   |   retargeting yaw %.0f deg   |   DexCanvas / video teacher on the left, PhysX student on the right" % (
         " -> ".join(best["kinds"]), round(ho["summary"]["success_rate"] * ho["summary"]["n"]), ho["summary"]["n"], best["theta_deg"])
+    swapped, streak = False, 0
     for j, k in enumerate(rec_steps):
         k = min(k, len(tS) - 1)
         im = Image.new("RGB", (W_, H_), (250, 250, 248)); dr = ImageDraw.Draw(im)
@@ -369,27 +385,37 @@ def main():
         tp = teach.frame(tT[k]); im.paste(tp, (4, TOP + 4))
         import io
         both = Image.open(io.BytesIO(frames[j])).convert("RGB")
-        sp = both.crop((0, 0, PW, PH)); ds = ImageDraw.Draw(sp)
-        top = both.crop((PW, 0, 2 * PW, PH)) if both.width >= 2 * PW else None
+        A = both.crop((0, 0, PW, PH)); B = both.crop((PW, 0, 2 * PW, PH)) if both.width >= 2 * PW else None
         RTk = wxyz_to_R(T_ref["quat"][iT[k]])
-        outline(ds, proj, RTk.apply(obj.hull_pts) + T_ref["pos"][iT[k]], ORANGE, 3, dash=True)
-        polyline(ds, proj, Tpath[: iT[k] + 1: 2], ORANGE, 2, dash=True); polyline(ds, proj, S["pos"][: k + 1: 2], BLUE, 3)
+        if B is not None:                             # main view = the one in which more of the object is visible (5-frame hysteresis)
+            vA, vB = visible(A, proj, RS[k], S["pos"][k], obj), visible(B, proj_top, RS[k], S["pos"][k], obj)
+            if j == 0:
+                swapped = vB > vA + 0.25
+            else:
+                want = (vB > vA + 0.25) if not swapped else not (vA > vB + 0.25)
+                streak = streak + 1 if want != swapped else 0
+                if streak >= 5:
+                    swapped, streak = not swapped, 0
+        sp, mproj, ins_img, iproj = (B, proj_top, A, proj) if swapped else (A, proj, B, proj_top)
+        ds = ImageDraw.Draw(sp)
+        outline(ds, mproj, RTk.apply(obj.hull_pts) + T_ref["pos"][iT[k]], ORANGE, 3, dash=True)
+        polyline(ds, mproj, Tpath[: iT[k] + 1: 2], ORANGE, 2, dash=True); polyline(ds, mproj, S["pos"][: k + 1: 2], BLUE, 3)
         if meta["source"] == "dexcanvas":            # where the teacher's hand touched the object, drawn on the student's object
             co = np.asarray(ref0["contact_obj"][iT[k]]); co = co[~np.isnan(co).any(1)] if co.ndim == 2 else np.zeros((0, 3))
             for x in RS[k].apply(co) + S["pos"][k]:
-                uv = proj(x)
+                uv = mproj(x)
                 if uv is not None:
                     ds.ellipse([uv[0] - 5, uv[1] - 5, uv[0] + 5, uv[1] + 5], fill=ORANGE, outline=(255, 255, 255), width=2)
             if len(co):
                 ds.text((10, PH - 58), "orange dots: teacher's hand contacts (object frame)", fill=ORANGE, font=font(14, True))
-        force_arrow(ds, proj, tr["c_robot"][k], tr["W_robot"][k, :3], BLUE, "robot")
-        force_arrow(ds, proj, tr["c_fixture"][k], tr["W_fixture"][k, :3], GREEN, "fixture")
-        if top is not None:                                  # top-down inset with the same overlays, upper right corner
-            dt = ImageDraw.Draw(top)
-            outline(dt, proj_top, RTk.apply(obj.hull_pts) + T_ref["pos"][iT[k]], ORANGE, 4, dash=True)
-            polyline(dt, proj_top, S["pos"][: k + 1: 2], BLUE, 4)
-            ins = top.resize((int(PW * 0.4), int(PH * 0.4))); di = ImageDraw.Draw(ins); di.rectangle([0, 0, ins.width - 1, ins.height - 1], outline=(60, 60, 60), width=2)
-            di.text((6, 4), "view from above", fill=(40, 40, 40), font=font(13, True))
+        force_arrow(ds, mproj, tr["c_robot"][k], tr["W_robot"][k, :3], BLUE, "robot")
+        force_arrow(ds, mproj, tr["c_fixture"][k], tr["W_fixture"][k, :3], GREEN, "fixture")
+        if ins_img is not None:                              # the other view as an inset with the same object overlays, upper right corner
+            dt = ImageDraw.Draw(ins_img)
+            outline(dt, iproj, RTk.apply(obj.hull_pts) + T_ref["pos"][iT[k]], ORANGE, 4, dash=True)
+            polyline(dt, iproj, S["pos"][: k + 1: 2], BLUE, 4)
+            ins = ins_img.resize((int(PW * 0.4), int(PH * 0.4))); di = ImageDraw.Draw(ins); di.rectangle([0, 0, ins.width - 1, ins.height - 1], outline=(60, 60, 60), width=2)
+            di.text((6, 4), "second view", fill=(40, 40, 40), font=font(13, True))
             sp.paste(ins, (PW - ins.width - 6, 44))
         im.paste(sp, (W_ - PW - 4, TOP + 4))
         cl = sp.copy(); dc = ImageDraw.Draw(cl)

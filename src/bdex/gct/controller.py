@@ -213,7 +213,7 @@ def run_episode(env, eff, obj, ref, plan, fixtures=(), max_steps=1200, f_unsafe=
     """Execute one plan; returns the per-step trace (object state, wrenches, contacts, tracker state)."""
     u = env.unwrapped
     tr = Tracker(u, eff, obj, ref, plan, fixtures)
-    keys = ("p", "q", "W_table", "W_robot", "W_fixture", "c_robot", "c_fixture", "tcp_p", "tcp_q")
+    keys = ("p", "q", "W_table", "W_robot", "W_fixture", "c_robot", "c_robot_l", "c_robot_r", "c_robot_o", "c_fixture", "tcp_p", "tcp_q")
     trace = {k: [] for k in keys}; trace.update(tau=[], seg=[], phase=[], jaw=[])
     fail = ""
     m = u.measure()

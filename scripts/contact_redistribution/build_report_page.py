@@ -48,9 +48,12 @@ def video_html(path, caption):
     return f'<figure class="clip"><video src="{m}" poster="media/{pst.name}" controls muted loop playsinline preload="none"></video><figcaption>{inline(caption)}</figcaption></figure>'
 
 
-def img_html(path):
+def img_html(path, caption=""):
     m = media(path)
-    return "" if m is None else f'<figure class="fig"><img src="{m}" alt="{esc(Path(path).stem)}" loading="lazy"></figure>'
+    if m is None:
+        return ""
+    cap = f"<figcaption>{inline(caption)}</figcaption>" if caption else ""
+    return f'<figure class="fig"><img src="{m}" alt="{esc(caption or Path(path).stem)}" loading="lazy">{cap}</figure>'
 
 
 def table_html(rows):
@@ -98,9 +101,9 @@ def convert(md):
         m = re.match(r"@video\[([^\]]+)\]\((.*)\)\s*$", ln)
         if m:
             flush_para(); flush_list(); out.append(video_html(m.group(1), m.group(2))); i += 1; continue
-        m = re.match(r"!\[[^\]]*\]\(([^)]+)\)\s*$", ln)
+        m = re.match(r"!\[([^\]]*)\]\(([^)]+)\)\s*$", ln)
         if m:
-            flush_para(); flush_list(); out.append(img_html(m.group(1))); i += 1; continue
+            flush_para(); flush_list(); out.append(img_html(m.group(2), m.group(1))); i += 1; continue
         if ln.startswith("|"):
             flush_para(); flush_list(); rows = []
             while i < len(lines) and lines[i].startswith("|"):

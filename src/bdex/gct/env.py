@@ -150,6 +150,7 @@ class GCTEnv(BaseEnv):
         com = wxyz_to_R(q).apply(self.obj.com) + p
         obj_names = {b.entity.name for b in o._bodies}
         acc = {k: dict(F=np.zeros(3), T=np.zeros(3), pts=[], w=[]) for k in ("table", "robot", "fixture")}
+        side = {k: dict(pts=[], w=[]) for k in ("l", "r", "o")}         # robot contacts split by finger (a grasp has two)
         for ct in self.scene.px.get_contacts():
             names = [b.entity.name for b in ct.bodies]
             if names[0] in obj_names:
@@ -168,10 +169,15 @@ class GCTEnv(BaseEnv):
                     continue
                 x = np.asarray(cp.position, float)
                 a["F"] += f; a["T"] += np.cross(x - com, f); a["pts"].append(x); a["w"].append(m)
+                if cat == "robot":
+                    sd = side["l" if other.startswith("left") else ("r" if other.startswith("right") else "o")]
+                    sd["pts"].append(x); sd["w"].append(m)
         out = dict(p=p, q=q, v=o.linear_velocity[0].cpu().numpy().astype(float), w=o.angular_velocity[0].cpu().numpy().astype(float))
         for k, a in acc.items():
             out["W_" + k] = np.concatenate([a["F"], a["T"]])
             out["c_" + k] = (np.array(a["pts"]) * np.array(a["w"])[:, None]).sum(0) / sum(a["w"]) if a["w"] else np.full(3, np.nan)
+        for k, sd in side.items():
+            out["c_robot_" + k] = (np.array(sd["pts"]) * np.array(sd["w"])[:, None]).sum(0) / sum(sd["w"]) if sd["w"] else np.full(3, np.nan)
         tcp = self.agent.tcp.pose
         out["tcp_p"] = tcp.p[0].cpu().numpy().astype(float); out["tcp_q"] = tcp.q[0].cpu().numpy().astype(float)
         return out

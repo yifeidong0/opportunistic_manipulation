@@ -81,16 +81,23 @@ def start_with_noise(ref, seed, noise):
     return p, q
 
 
+def episode_steps(plan):
+    """Control-step budget of one rollout. "long" (plans made from 2026-10-27 00:30): 3x the time-scaled reference plus approaches;
+    the original budget (1.6x) cut off rollouts whose object lagged and slowed the reference clock."""
+    n_con = sum(s["kind"] != "none" for s in plan["segments"])
+    T = sum(s["t1"] - s["t0"] for s in plan["segments"])
+    if plan.get("budget") == "long":
+        return int(min(3600, 3.0 * T * plan["s"] / 0.05 + 160 * n_con + 120))
+    return int(min(2400, 1.6 * T * plan["s"] / 0.05 + 140 * n_con + 80))
+
+
 def _run(job):
     from bdex.gct.controller import run_episode
     plan, seed, noise = job
     env = _G["env"]; u = env.unwrapped
     u.set_start(*start_with_noise(_G["ref"], seed, noise)); env.reset(seed=int(seed))
-    n_con = sum(s["kind"] != "none" for s in plan["segments"])
-    T = sum(s["t1"] - s["t0"] for s in plan["segments"])
-    max_steps = int(min(2400, 1.6 * T * plan["s"] / 0.05 + 140 * n_con + 80))
-    tr = run_episode(env, _G["eff"], _G["obj"], _G["ref"], plan, _G["fixtures"], max_steps=max_steps)
-    keep = ("t", "p", "q", "W_table", "W_robot", "W_fixture", "c_robot", "c_fixture", "tcp_p", "tcp_q", "tau", "seg", "jaw")
+    tr = run_episode(env, _G["eff"], _G["obj"], _G["ref"], plan, _G["fixtures"], max_steps=episode_steps(plan))
+    keep = ("t", "p", "q", "W_table", "W_robot", "W_fixture", "c_robot", "c_robot_l", "c_robot_r", "c_robot_o", "c_fixture", "tcp_p", "tcp_q", "tau", "seg", "jaw")
     return {**{k: np.asarray(tr[k], np.float32) for k in keep}, "phase": tr["phase"], "fail": tr["fail"], "steps": tr["steps"]}
 
 

@@ -1,7 +1,7 @@
-![](results/gct/fig/m2_feasibility_cube_tumble.png)
+![Module 2 on the cube tumble: at rest (left) four corners stick and most contacts can hold the cube; mid-tumble (centre) the support shrinks to the two points of the pivot edge and contacts on the face the cube rolls toward can no longer produce the required wrench; after the tumble (right) the support is a face again.](results/gct/fig/m2_feasibility_cube_tumble.png)
 
 ::: details Feasibility at keyframes for the other three teachers
-![](results/gct/fig/m2_feasibility_cyl_lift.png)
-![](results/gct/fig/m2_feasibility_bowl_tilt.png)
-![](results/gct/fig/m2_feasibility_ball_spin.png)
+![Module 2 on the cylinder pick-swing-place, closed-jaw pushes only: at the start the base ring slides with the teacher's motion and only 5 of 96 pushes can produce the required wrench; in the air (1.28 s) there is no environment contact and no push can carry the cylinder (0 of 96); after it is set down, 79 of 96 are feasible. A pushing student cannot reproduce the lift; a grasping one can.](results/gct/fig/m2_feasibility_cyl_lift.png)
+![Module 2 on the bowl: at rest the support is the base ring; while the bowl is tipped on its rim the support slides and no single push contact can produce the required wrench (0 of 96).](results/gct/fig/m2_feasibility_bowl_tilt.png)
+![Module 2 on the ball, closed-jaw pushes only: the support is a small contact cap whose off-centre points slide while the ball spins (purple), so the spin has to overcome torsional friction; about half of the contacts on the upper hemisphere can supply the required torque and drive the motion (green).](results/gct/fig/m2_feasibility_ball_spin.png)
 :::

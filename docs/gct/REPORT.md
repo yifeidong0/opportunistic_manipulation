@@ -6,6 +6,8 @@
 
 @include[docs/gct/verdict.md]
 
+@video[results/gct/media/reel.mp4](Highlight reel: for each teacher, the demonstration (top left) and three student strategies found by the same planner with different contacts (jaw grasp, pushes, tools, walls). Orange outline = where the teacher's object is at the aligned instant; blue = the student's object path and robot force; green = fixture force. Held-out success is in each cell's label.)
+
 ## 2. Research question
 
 **Hypothesis (falsifiable).** Given only the object-level behaviour of one demonstration — its object pose trajectory V, its per-frame contact-mode signature M and, when measured, its manipulator wrench W — a planner that never uses box faces or task-specific primitives (mesh contact atlas → state-dependent wrench screen → contact-sequence search → physics search) finds strategies for a parallel-jaw arm, with or without a mounted tool and a fixture, whose *object* follows the teacher's object closely (DTW pose error ≤ 3 cm and 20°), and does so more often than the same planner given only the start and goal pose, at equal rollout budget.
@@ -30,9 +32,9 @@ Conclusion: every step now works on a triangle mesh and on the object's *current
 
 **Module 1 — contact representation.** The object is a mesh (concave objects as a convex decomposition: the bowl is 48 coacd parts). Candidates are k-means patches of an area-uniform surface sample, each c_i = (p_i, n_i, T_i) with an outward normal and tangent frame (96 per object). During search the contact moves continuously on the surface: p_c = ProjectSurface(p_i + u t_i1 + v t_i2), so curved surfaces keep the point on the object. The student is described the same way: an *effector atlas* of working faces e = (e_p, e_n) in the TCP frame (closed-jaw tip and four sides, antipodal grasp pairs for the open jaw, the box faces of each mounted tool) plus body points for collision checks.
 
-![](results/gct/fig/m1_atlas.png)
+![Module 1, objects. Every object is a mesh; its contact candidates are 96 k-means patches of an area-uniform surface sample, each with a point, an outward normal and a tangent frame. The same code produces the cube's faces and edges, the cylinder's side and caps, both the inside and the outside of the bowl, and the sphere.](results/gct/fig/m1_atlas.png)
 
-![](results/gct/fig/m1_effectors.png)
+![Module 1, student. The effector is described the same way, in the gripper (TCP) frame: orange arrows are the working faces a contact can use (closed-jaw tip and sides; the blade, hook or rod faces of a mounted tool), grey points are the body checked for collisions. The open-jaw grasp adds antipodal pairs found by casting a ray through the object from each patch.](results/gct/fig/m1_effectors.png)
 
 **Module 2 — state-dependent feasibility.** Keyframes are placed uniformly in motion progress (1 cm, 6° or 0.4 s each), so a 0.3 s flick gets as many keyframes as a long rest. At each keyframe the environment contacts are recomputed from the mesh at the reference pose (hull points within 4 mm of the table or a fixture face) and classified from the reference velocity at that point: separating (no force), sliding (force on the friction-cone edge opposite the slip) or sticking (full pyramid). There is no pivot axis and no support polygon assumed: the support structure is whatever the geometry gives (a cube edge, a cylinder rim, the bowl's rim, the ball's contact point). A linear program per candidate asks whether that contact (unilateral push, or both pads of a grasp), together with these environment contacts, produces the Newton–Euler wrench the reference requires. Two additions over a plain force balance: a **drive condition** — if the object could rest without the robot but the reference moves, the robot's wrench must do positive work along the reference twist (otherwise "no contact" is always feasible for a slow ball spin) — and a reach / collision check of the effector body against table, fixtures and the object at that pose. The LP is a relaxation used as a cheap screen; it does not certify execution.
 
@@ -81,7 +83,7 @@ Conclusion: three DexCanvas demonstrations (measured hand–object contacts and 
 - Contacts: MediaPipe fingertips are unreliable on this view (hand found in 75 % of frames, handedness flips); the manipulator-contact flag uses skin pixels touching the ball rim instead (median 3 contact arcs).
 :::
 
-![](results/gct/teachers/cube_tumble/reference.png)
+![Teacher reference of the cube tumble, as the planner sees it: object displacement and rotation, the measured hand force, and the per-frame mode signature (support state, manipulator contact, rotation class). The hand presses the cube for 0.8 s without moving it, then flicks it over in 0.3 s.](results/gct/teachers/cube_tumble/reference.png)
 
 ### 3.4 Evaluation: does the student's object behave like the teacher's?
 
@@ -102,6 +104,15 @@ Held-out evaluation: 12 starts per plan with ±1 cm and ±5° start noise (train
 @include[docs/gct/results_headline.md]
 
 @include[docs/gct/results_exec.md]
+
+![Held-out success of every student strategy, per teacher and execution variant (12 starts each; markers: circle fixed depth, triangle force-regulated, square contact recovery). Read across a row to compare the execution variants of one student, down a panel to compare embodiments for one teacher.](results/gct/fig/summary_students.png)
+
+::: details Where the hand touched vs where the students touch (object frame, best four students per teacher)
+![](results/gct/fig/redistribution_cube_tumble.png)
+![](results/gct/fig/redistribution_ball_spin.png)
+![](results/gct/fig/redistribution_cyl_lift.png)
+![](results/gct/fig/redistribution_bowl_tilt.png)
+:::
 
 @include[docs/gct/results_videos.md]
 

@@ -60,7 +60,7 @@ def student_series(tr, obj):
     return dict(t=t, pos=p, quat=q, modes=mode_labels(t, p, q, obj.hull_pts, man, sup), W=(tr["W_robot"] + tr["W_fixture"]).astype(float))
 
 
-def build_plan(x, seq, obj, force_ctl=False, recover=False):
+def build_plan(x, seq, obj, force_ctl=False, recover=False, budget="short"):
     v = dict(zip(NAMES, x))
     segs = []
     for j, sg in enumerate(seq["segments"][:NS]):
@@ -82,7 +82,7 @@ def build_plan(x, seq, obj, force_ctl=False, recover=False):
             o.update(p_obj=(np.asarray(sg["p_obj"]) + 0.006 * (v[f"du@{j}"] * e1 + v[f"dv@{j}"] * e2)).tolist(), axis_obj=ax.tolist(),
                      psi=float(sg["psi"] + v[f"dpsi@{j}"]))
         segs.append(o)
-    return dict(s=float(v["s"]), lead=float(v["lead"]), k_fb=float(v["k_fb"]), segments=segs, force_ctl=bool(force_ctl), recover=bool(recover))
+    return dict(s=float(v["s"]), lead=float(v["lead"]), k_fb=float(v["k_fb"]), segments=segs, force_ctl=bool(force_ctl), recover=bool(recover), budget=budget)
 
 
 def score(tr, obj, T, arm, ref_exec):
@@ -114,6 +114,7 @@ def main():
     ap.add_argument("--pop", type=int, default=32); ap.add_argument("--iters", type=int, default=8); ap.add_argument("--elite", type=int, default=6)
     ap.add_argument("--workers", type=int, default=6); ap.add_argument("--heldout", type=int, default=12)
     ap.add_argument("--thetas", default="0,90,180,270"); ap.add_argument("--tag", default="")
+    ap.add_argument("--long-budget", action="store_true", help="3x episode budget (see students.episode_steps)")
     ap.add_argument("--recover", action="store_true", help="contact recovery: restart a segment whose object is lost (see controller)")
     ap.add_argument("--force-ctl", action="store_true", help="push segments regulate a target force (2 + 1150 x depth N) instead of a fixed depth")
     a = ap.parse_args()
@@ -166,7 +167,7 @@ def main():
         X = np.clip(mu[bs] + sd[bs] * rng.standard_normal((a.pop, len(NAMES))), lo, hi)
         if it == 0:
             X[:nb] = mu[:nb]; bs[:nb] = np.arange(nb)
-        plans = [build_plan(X[i], seqs[bs[i]], obj, a.force_ctl, a.recover) for i in range(a.pop)]
+        plans = [build_plan(X[i], seqs[bs[i]], obj, a.force_ctl, a.recover, "long" if a.long_budget else "short") for i in range(a.pop)]
         seeds = rng.integers(0, 10 ** 6, a.pop)
         trs = pool.run([(p, int(sd_), 0.5) for p, sd_ in zip(plans, seeds)])
         C, sims = zip(*[score(tr, obj, T, a.arm, ref) for tr in trs])
@@ -189,14 +190,14 @@ def main():
             best_sim["final_pos_cm"], best_sim["final_rot_deg"], best_sim["M_score"], best_sim["W_score"], best_b), flush=True)
     # robust selection: the 6 best samples re-evaluated on 4 noisy starts each (noise as in the held-out test); keep the best mean
     pool_all.sort(key=lambda r: r[0]); cand = pool_all[:6]
-    jobs = [(build_plan(x, seqs[b], obj, a.force_ctl, a.recover), 5 * 10 ** 5 + 31 * ci + k, 1.0) for ci, (_, x, b) in enumerate(cand) for k in range(4)]
+    jobs = [(build_plan(x, seqs[b], obj, a.force_ctl, a.recover, "long" if a.long_budget else "short"), 5 * 10 ** 5 + 31 * ci + k, 1.0) for ci, (_, x, b) in enumerate(cand) for k in range(4)]
     trs = pool.run(jobs)
     rc = np.array([score(tr, obj, T, a.arm, ref)[0] for tr in trs]).reshape(len(cand), 4).mean(1)
     j = int(np.argmin(rc)); best_c, best_x, best_b = float(rc[j]), cand[j][1], cand[j][2]
     robust = dict(single_costs=[c_ for c_, _, _ in cand], mean_costs=rc.tolist(), chosen=j)
     print("robust selection: single %s -> mean %s, chose %d" % (np.round([c_ for c_, _, _ in cand], 2), np.round(rc, 2), j), flush=True)
     (out / "cem.json").write_text(json.dumps(dict(log=log, names=NAMES, robust=robust), default=float))
-    best_plan = build_plan(best_x, seqs[best_b], obj, a.force_ctl, a.recover)
+    best_plan = build_plan(best_x, seqs[best_b], obj, a.force_ctl, a.recover, "long" if a.long_budget else "short")
     # ---------------- held-out starts (noise 1.0: +-1 cm, +-5 deg) and the nominal trace for the video
     trs = pool.run([(best_plan, 10 ** 6 + k, 1.0) for k in range(a.heldout)] + [(best_plan, 0, 0.0)])
     pool.close()

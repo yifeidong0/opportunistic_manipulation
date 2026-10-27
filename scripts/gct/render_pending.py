@@ -16,19 +16,20 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--names", nargs="*", default=["VM_s0_fc"]); ap.add_argument("--grids-only", action="store_true")
     ap.add_argument("--teachers", nargs="*", default=None); ap.add_argument("--grid-name", default="VM_s0_fc")
     ap.add_argument("--best-per-student", action="store_true", help="per (teacher, student) only the better executor of VM_s0 / VM_s0_fc")
+    ap.add_argument("--older-than", type=float, default=None, help="re-render clips whose file is older than this epoch time")
     a = ap.parse_args()
     if a.best_per_student:
         import json
         rows = json.loads((REPO / "results/gct/summary.json").read_text())
         pick = {}
         for r in rows:
-            if r["arm"] == "VM" and r["seed"] == 0 and r["name"] in ("VM_s0", "VM_s0_fc", "VM_s0_rc") and (not a.teachers or r["teacher"] in a.teachers):
+            if r["arm"] == "VM" and r["seed"] == 0 and r["name"] in ("VM_s0", "VM_s0_fc", "VM_s0_rc", "VM_s0_fl") and (not a.teachers or r["teacher"] in a.teachers):
                 k = (r["teacher"], r["student"])
                 if k not in pick or (r["succ"], r["V"]) > (pick[k]["succ"], pick[k]["V"]):
                     pick[k] = r
         for (t, st), r in sorted(pick.items()):
             out = MEDIA / f"{t}__{st}__{r['name']}.mp4"
-            if not out.exists():
+            if not out.exists() or (a.older_than and out.stat().st_mtime < a.older_than):
                 print("render", r["run"], flush=True)
                 subprocess.run([sys.executable, str(REPO / "scripts/gct/render_result.py"), str(REPO / r["run"]), "--out", str(out)], check=False)
     elif not a.grids_only:
@@ -51,7 +52,7 @@ def main():
             if not R:
                 continue
             r = max(R, key=lambda r: (r["succ"], r["V"]))
-            cells.append(f"{MEDIA}/{t}__{st}__{r['name']}_student.mp4:{r['label']} ({dict(fc='force', rc='recovery').get(r['tag'], 'depth')}), held-out {r['succ']}/{r['n']}")
+            cells.append(f"{MEDIA}/{t}__{st}__{r['name']}_student.mp4:{r['label']} ({dict(fc='force', rc='recovery', fl='force, long budget').get(r['tag'], 'depth')}), held-out {r['succ']}/{r['n']}")
         if len(cells) >= 5:
             out = MEDIA / f"grid_{t}.mp4"
             subprocess.run([sys.executable, str(REPO / "scripts/gct/grid.py"), "grid", "--out", str(out), "--cols", "4",

@@ -72,7 +72,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["grid", "reel"]); ap.add_argument("cells", nargs="*")
     ap.add_argument("--out", required=True); ap.add_argument("--cols", type=int, default=4); ap.add_argument("--title", default="")
     ap.add_argument("--cw", type=int, default=476); ap.add_argument("--ch", type=int, default=268)
-    a = ap.parse_args()
+    a = ap.parse_intermixed_args()
     if a.mode == "grid":
         cells = [c.rsplit(".mp4:", 1) for c in a.cells]; cells = [(p + ".mp4", l) for p, l in cells]
         write(grid_frames(cells, a.cols, a.cw, a.ch, a.title), a.out); print("wrote", a.out); return
@@ -81,9 +81,13 @@ def main():
     rows = json.loads((REPO / "results/gct/summary.json").read_text())
     wr = imageio.get_writer(str(a.out), fps=20, codec="libx264", quality=7, macro_block_size=1)
     for t in ("cube_tumble", "ball_spin", "cyl_lift", "bowl_tilt"):
-        R = [r for r in rows if r["teacher"] == t and r["arm"] == "VM" and r["seed"] == 0 and r["tag"] == "fc"
-             and (MEDIA / f"{t}__{r['student']}__{r['name']}_student.mp4").exists()]
-        R.sort(key=lambda r: (-r["succ"], -r["V"])); pick, kinds = [], set()
+        cand = [r for r in rows if r["teacher"] == t and r["arm"] == "VM" and r["seed"] == 0
+                and (MEDIA / f"{t}__{r['student']}__{r['name']}_student.mp4").exists()]
+        best = {}
+        for r in cand:                               # best execution variant per student
+            if r["student"] not in best or (r["succ"], r["V"]) > (best[r["student"]]["succ"], best[r["student"]]["V"]):
+                best[r["student"]] = r
+        R = sorted(best.values(), key=lambda r: (-r["succ"], -r["V"])); pick, kinds = [], set()
         for r in R:                                  # three best, preferring different contact sequences
             k = plan_str(r["kinds"])
             if k not in kinds or len(R) <= 3:
