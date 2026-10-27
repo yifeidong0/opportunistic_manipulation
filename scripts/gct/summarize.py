@@ -45,6 +45,8 @@ def load():
         rows.append(dict(teacher=run.parts[-3], student=run.parts[-2], arm=m.group(1), seed=int(m.group(2)), tag=m.group(3) or "",
                          robust="robust" in cem, run=str(run.relative_to(REPO)), name=run.name, kinds=bj["kinds"], label=bj["student"]["label"],
                          n=len(H), succ=int(sum(r["success"] for r in H)),
+                         strict=int(sum(r["success"] and r["max_pos_cm"] <= 5.0 and r["max_rot_deg"] <= 30.0 for r in H)),
+                         maxrot=float(np.mean([r["max_rot_deg"] for r in H])), maxpos=float(np.mean([r["max_pos_cm"] for r in H])),
                          V=float(np.mean([r["V_score"] for r in H])), M=float(np.mean([r["M_score"] for r in H])), W=float(np.mean([r["W_score"] for r in H])),
                          pos=float(np.mean([r["pos_err_cm"] for r in H])), rot=float(np.mean([r["rot_err_deg"] for r in H])),
                          fpos=float(np.mean([r["final_pos_cm"] for r in H])), frot=float(np.mean([r["final_rot_deg"] for r in H])),
@@ -92,34 +94,34 @@ def main():
         if not studs:
             continue
         md.append(f"::: details All {len(studs)} student strategies for the {TNAME[t]} (teacher V + M, seed 0, 12 held-out starts per plan)")
-        md.append("| student (effector, fixtures) | fixed depth | force-regulated | contact recovery | force, long budget | best: V score | mean pose error | final error | M agreement | W score | contact sequence (best) | fixture contact (best) |")
-        md.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
+        md.append("| student (effector, fixtures) | fixed depth | force-regulated | contact recovery | force, long budget | best: strict success | V score | mean pose error | largest error | M agreement | W score | contact sequence (best) | fixture contact (best) |")
+        md.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         lines = []
         for st in studs:
             V = {tag: one(rows, teacher=t, student=st, arm="VM", seed=0, tag=tag) for tag, _ in VAR}
             r = max([x for x in V.values() if x], key=lambda x: (x["succ"], x["V"]))
             cell = lambda x: "%d/%d" % (x["succ"], x["n"]) if x else "–"
-            lines.append((r["succ"] + r["V"], "| %s | %s | %s | %s | %s | %.2f | %.1f cm, %.0f° | %.1f cm, %.0f° | %.0f %% | %.2f | %s | %s |" % (
-                r["label"], cell(V[""]), cell(V["fc"]), cell(V["rc"]), cell(V["fl"]), r["V"], r["pos"], r["rot"], r["fpos"], r["frot"], 100 * r["M"], r["W"],
+            lines.append((r["succ"] + r["V"], "| %s | %s | %s | %s | %s | %d/%d | %.2f | %.1f cm, %.0f° | %.1f cm, %.0f° | %.0f %% | %.2f | %s | %s |" % (
+                r["label"], cell(V[""]), cell(V["fc"]), cell(V["rc"]), cell(V["fl"]), r["strict"], r["n"], r["V"], r["pos"], r["rot"], r["maxpos"], r["maxrot"], 100 * r["M"], r["W"],
                 plan_str(r["kinds"]), fx_str(r))))
         md += [l for _, l in sorted(lines, key=lambda x: -x[0])]
         md.append(":::"); md.append("")
     (DOC / "results_A.md").write_text("\n".join(md))
     # ---------------- headline
-    md = ["| teacher | students planned | students tracking the teacher on ≥ 1 of 12 held-out starts (depth / force / recovery / force + long budget) | best student (variant, held-out success, mean pose error) | students with ≥ 6/12 (any variant) |",
-          "|---|---|---|---|---|"]
+    md = ["| teacher | students planned | students tracking the teacher on ≥ 1 of 12 held-out starts (depth / force / recovery / force + long budget) | best student (variant, held-out success, mean pose error) | students with ≥ 6/12 (any variant) | students with ≥ 6/12 strict (max error ≤ 5 cm, 30°) |",
+          "|---|---|---|---|---|---|"]
     for t in TEACHERS:
         R = {tag: get(rows, teacher=t, arm="VM", seed=0, tag=tag) for tag, _ in VAR}
         allr = sum(R.values(), [])
         if not allr:
             continue
         b = max(allr, key=lambda r: (r["succ"], r["V"]))
-        best_per = {}
+        best_per, best_strict = {}, {}
         for r in allr:
-            best_per[r["student"]] = max(best_per.get(r["student"], 0), r["succ"])
-        md.append("| %s | %d | %s | %s, %s (%d/%d, %.1f cm / %.0f°) | %d |" % (
+            best_per[r["student"]] = max(best_per.get(r["student"], 0), r["succ"]); best_strict[r["student"]] = max(best_strict.get(r["student"], 0), r["strict"])
+        md.append("| %s | %d | %s | %s, %s (%d/%d, %.1f cm / %.0f°) | %d | %d |" % (
             TNAME[t], len(best_per), " / ".join(str(sum(r["succ"] > 0 for r in R[tag])) if R[tag] else "–" for tag, _ in VAR), b["label"],
-            dict(VAR)[b["tag"]], b["succ"], b["n"], b["pos"], b["rot"], sum(v >= 6 for v in best_per.values())))
+            dict(VAR)[b["tag"]], b["succ"], b["n"], b["pos"], b["rot"], sum(v >= 6 for v in best_per.values()), sum(v >= 6 for v in best_strict.values())))
     (DOC / "results_headline.md").write_text("\n".join(md))
     # ---------------- execution variants, paired by teacher x student
     lines = []
@@ -133,16 +135,16 @@ def main():
                 name, len(pairs), kc, n, ka, n, b, w, sign_p(b, w)))
     (DOC / "results_exec.md").write_text("\n".join(lines) + "\n" if lines else "Execution-variant comparison pending.\n")
     # ---------------- information ablation (force-regulated executor)
-    md = ["| teacher | information given to the planner | plans | held-out success (pooled, Wilson 95 %) | V score | mean pose error | M agreement | W score |", "|---|---|---|---|---|---|---|---|"]
+    md = ["| teacher | information given to the planner | plans | held-out success (pooled, Wilson 95 %) | strict success (max error ≤ 5 cm, 30°) | V score | mean pose error | largest pose error | M agreement | W score |", "|---|---|---|---|---|---|---|---|---|---|"]
     for t in TEACHERS:
         for arm in ARMS:
             R = [r for r in get(rows, teacher=t, arm=arm, tag="fl") if r["student"] in ABL]
             if not R:
                 continue
-            k = sum(r["succ"] for r in R); n = sum(r["n"] for r in R); lo, hi = wilson(k, n)
-            md.append("| %s | %s | %d | %d/%d = %.2f [%.2f, %.2f] | %.2f | %.1f cm, %.0f° | %.0f %% | %.2f |" % (
-                TNAME[t], ARM_NAME[arm], len(R), k, n, k / max(n, 1), lo, hi, np.mean([r["V"] for r in R]), np.mean([r["pos"] for r in R]),
-                np.mean([r["rot"] for r in R]), 100 * np.mean([r["M"] for r in R]), np.mean([r["W"] for r in R])))
+            k = sum(r["succ"] for r in R); n = sum(r["n"] for r in R); lo, hi = wilson(k, n); ks = sum(r["strict"] for r in R)
+            md.append("| %s | %s | %d | %d/%d = %.2f [%.2f, %.2f] | %d/%d | %.2f | %.1f cm, %.0f° | %.1f cm, %.0f° | %.0f %% | %.2f |" % (
+                TNAME[t], ARM_NAME[arm], len(R), k, n, k / max(n, 1), lo, hi, ks, n, np.mean([r["V"] for r in R]), np.mean([r["pos"] for r in R]),
+                np.mean([r["rot"] for r in R]), np.mean([r["maxpos"] for r in R]), np.mean([r["maxrot"] for r in R]), 100 * np.mean([r["M"] for r in R]), np.mean([r["W"] for r in R])))
     (DOC / "results_B.md").write_text("\n".join(md))
     lines = []
     for x, y in (("VM", "goal"), ("V", "goal"), ("VM", "V"), ("VMW", "VM")):
@@ -156,8 +158,27 @@ def main():
         if P:
             b = sum(r["V"] > g["V"] for r, g in P); w = sum(r["V"] < g["V"] for r, g in P)
             bs = sum(r["succ"] > g["succ"] for r, g in P); ws = sum(r["succ"] < g["succ"] for r, g in P)
-            lines.append("- %s vs %s, %d paired plans (same teacher, student, seed): higher V score in %d, lower in %d (sign test p = %.2g); more held-out successes in %d, fewer in %d (p = %.2g)." % (
-                ARM_NAME[x], ARM_NAME[y], len(P), b, w, sign_p(b, w), bs, ws, sign_p(bs, ws)))
+            bt = sum(r["strict"] > g["strict"] for r, g in P); wt = sum(r["strict"] < g["strict"] for r, g in P)
+            lines.append("- %s vs %s, %d paired plans (same teacher, student, seed): higher V score in %d, lower in %d (sign test p = %.2g); more held-out successes in %d, fewer in %d (p = %.2g); more strict successes in %d, fewer in %d (p = %.2g)." % (
+                ARM_NAME[x], ARM_NAME[y], len(P), b, w, sign_p(b, w), bs, ws, sign_p(bs, ws), bt, wt, sign_p(bt, wt)))
+    # pooled strict successes: teachers whose path the goal does not imply (ball, cylinder, bowl) vs the cube
+    from scipy.stats import fisher_exact
+    pooled = []
+    for group, ts in (("ball, cylinder and bowl (the goal pose does not imply the path)", ("ball_spin", "cyl_lift", "bowl_tilt")), ("cube tumble (the goal pose nearly fixes the path)", ("cube_tumble",))):
+        cnt, plans = {}, {}
+        for arm in ARMS:
+            R = [r for r in rows if r["tag"] == "fl" and r["student"] in ABL and r["arm"] == arm and r["teacher"] in ts]
+            cnt[arm] = (sum(r["strict"] for r in R), sum(r["n"] for r in R))
+            plans[arm] = (sum(r["strict"] >= 6 for r in R), len(R))
+        if all(cnt[a][1] for a in ARMS):
+            def fe(a, b):
+                return fisher_exact([[cnt[a][0], cnt[a][1] - cnt[a][0]], [cnt[b][0], cnt[b][1] - cnt[b][0]]])[1]
+            pooled.append("- %s, strict successes pooled over students and seeds: goal only %d/%d, teacher V %d/%d, V + M %d/%d, V + M + W %d/%d "
+                          "(Fisher exact: V vs goal p = %.2g, V + M vs V p = %.2g, V + M + W vs V + M p = %.2g)." % (
+                              group, *cnt["goal"], *cnt["V"], *cnt["VM"], *cnt["VMW"], fe("V", "goal"), fe("VM", "V"), fe("VMW", "VM"))
+                          + " Plans with ≥ 6/12 strict successes: goal only %d/%d, V %d/%d, V + M %d/%d, V + M + W %d/%d. Held-out starts of one plan are correlated, so the rollout-level p-values overstate the evidence; the plan counts are the conservative reading." % (
+                              *plans["goal"], *plans["V"], *plans["VM"], *plans["VMW"]))
+    lines = pooled + lines
     (DOC / "results_B_paired.md").write_text("\n".join(lines) + "\n" if lines else "Paired comparison pending.\n")
     # ---------------- ball: W from the video vs W found by the planner
     md = ["| ball student | wrench information | seeds | held-out success | V score | mean pose error | M agreement | W score |", "|---|---|---|---|---|---|---|---|"]

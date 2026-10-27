@@ -91,7 +91,7 @@ Conclusion: every strategy is scored against the teacher's (retargeted) object b
 
 | quantity | definition | used as |
 |---|---|---|
-| V pose error | mean DTW-aligned position (cm) and orientation (deg) error; final pose error | success: mean ≤ 3 cm and ≤ 20°, final ≤ 3 cm and ≤ 15°, no explosion, fall or force above 80 N; V score = exp(−e_p/3 cm)·exp(−e_r/30°) |
+| V pose error | mean and largest DTW-aligned position (cm) and orientation (deg) error; final pose error | success: mean ≤ 3 cm and ≤ 20°, final ≤ 3 cm and ≤ 15°, no explosion, fall or force above 80 N; *strict* success: also largest error ≤ 5 cm and ≤ 30° (the whole motion, including brief excursions); V score = exp(−e_p/3 cm)·exp(−e_r/30°) |
 | M agreement | fraction of aligned frames where support state (airborne / stick / slide / pivot-roll), manipulator contact (on / off) and rotation class (still / vertical / horizontal axis) agree | reported, and a cost term in arm V + M |
 | W similarity | cosine between teacher hand wrench and student robot + fixture wrench (force and torque/5 cm), frames where both are ≤ 0.3 N count as agreeing | reported, and a cost term in arm V + M + W |
 
@@ -105,7 +105,7 @@ Held-out evaluation: 12 starts per plan with ±1 cm and ±5° start noise (train
 
 @include[docs/gct/results_exec.md]
 
-![Held-out success of every student strategy, per teacher and execution variant (12 starts each; markers: circle fixed depth, triangle force-regulated, square contact recovery). Read across a row to compare the execution variants of one student, down a panel to compare embodiments for one teacher.](results/gct/fig/summary_students.png)
+![Held-out success of every student strategy, per teacher and execution variant (12 starts each). Hollow marker: success under the mean-error criterion; filled marker: strict success (the whole motion within 5 cm and 30°); the line between them is what a plan loses when brief excursions count. Shapes: circle fixed depth, triangle force-regulated, square contact recovery, diamond force-regulated with the long budget.](results/gct/fig/summary_students.png)
 
 ::: details Where the hand touched vs where the students touch (object frame, best four students per teacher)
 ![](results/gct/fig/redistribution_cube_tumble.png)
@@ -122,6 +122,8 @@ Held-out evaluation: 12 starts per plan with ±1 cm and ±5° start noise (train
 
 @include[docs/gct/results_B_text.md]
 
+![Information ablation: similarity to the teacher (top) and held-out success (bottom) for the same planner and budget given only the goal, the teacher's object trajectory V, V + contact modes M, and V + M + the teacher's manipulator wrench W. Three students per teacher (jaw, closed-jaw pushes, closed-jaw pushes with a wall), one dot per plan.](results/gct/fig/ablation.png)
+
 @include[docs/gct/results_B.md]
 
 @include[docs/gct/results_B_paired.md]
@@ -131,6 +133,10 @@ Held-out evaluation: 12 starts per plan with ±1 cm and ±5° start noise (train
 @include[docs/gct/results_ball_text.md]
 
 @include[docs/gct/results_ball_W.md]
+
+@video[results/gct/media/ball_spin__jaw_table__VM_s0_fl.mp4](Ball turn from the human video, jaw student, wrench found by the planner (V + M): the jaw grasps the ball and twists the wrist through the full turn; 4/12 held-out starts within tolerance.)
+
+@video[results/gct/media/ball_spin__jaw_table__VMW_s0_fl.mp4](Same student with the video's Newton–Euler wrench as a target (V + M + W): 0/12 held-out starts; compare the rotation curve (left plot) with the clip above.)
 
 ### 3.8 Failures and caveats
 

@@ -1,2 +1,2 @@
 - force-regulated vs fixed depth, 13 paired plans (same teacher and student): held-out success 15/156 vs 21/156; better on 2 plans, worse on 3 (sign test p = 1).
-- force-regulated, long budget vs fixed depth, 4 paired plans (same teacher and student): held-out success 0/48 vs 9/48; better on 0 plans, worse on 1 (sign test p = 1).
+- force-regulated, long budget vs fixed depth, 7 paired plans (same teacher and student): held-out success 5/84 vs 9/84; better on 1 plans, worse on 1 (sign test p = 1).

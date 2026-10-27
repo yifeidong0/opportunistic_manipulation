@@ -5,6 +5,7 @@ cd "$(dirname "$0")/../.."
 python scripts/gct/summarize.py
 PYTHONPATH=src python scripts/gct/summary_figure.py
 PYTHONPATH=src python scripts/gct/redistribution_figure.py
+PYTHONPATH=src python scripts/gct/ablation_figure.py
 [ -n "$REEL" ] && python scripts/gct/grid.py reel --out results/gct/media/reel.mp4
 python scripts/contact_redistribution/build_report_page.py docs/gct/REPORT.md results/gct_site "Geometry-General Contact Transfer" \
   "Stage report: one dexterous demonstration, many simple-gripper strategies whose object follows the teacher's object" fragment

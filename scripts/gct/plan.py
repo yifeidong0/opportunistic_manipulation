@@ -142,7 +142,14 @@ def main():
         if seqs and (best is None or c < best[0]):
             best = (c, th, ref, fx, scr, seqs)
     if best is None:
-        (out / "screen.json").write_text(json.dumps(dict(thetas=scr_log, error="no feasible contact sequence"), indent=1)); print("no sequence"); return
+        # no contact sequence (e.g. the goal-only reference of a motion that ends where it starts asks for no motion at all):
+        # the student stays idle; evaluate that on the held-out starts like any other plan
+        th = np.deg2rad(float(a.thetas.split(",")[0])); ref = rf.retarget(src, th, start_xy_for(src, th))
+        fx = place_fixtures(st["fixtures"], obj, ref)
+        scr = Screen(obj, eff, ref, fx, s=3.0, atlas=atlas)
+        seqs = [dict(cost=INF, variant="idle", key=(("none", ()),), segments=[dict(kind="none", t0=0.0, t1=float(ref["t"][-1]))])]
+        best = (INF, th, ref, fx, scr, seqs)
+        print("no contact sequence: idle plan", flush=True)
     _, th, ref, fx, scr, seqs = best
     T_ref = rf.retarget(ref0, th, start_xy_for(src, th))      # teacher in the student's world (scoring is always against it)
     T = dict(t=T_ref["t"], pos=T_ref["pos"], quat=T_ref["quat"], modes=ref0["modes"], W=T_ref["W"])
@@ -150,6 +157,9 @@ def main():
               keyframes=scr.kt.tolist(), effector_faces=[f["name"] for f in eff.faces], n_atlas=len(atlas["p"]), n_grasp_pairs=len(scr.pairs),
               sequences=[dict(cost=s_["cost"], variant=s_["variant"], segments=[{k: v for k, v in g.items() if k != "state"} for g in s_["segments"]]) for s_ in seqs])
     (out / "screen.json").write_text(json.dumps(sj, indent=1, default=float))
+    if not hasattr(scr, "push_cost"):
+        scr.push_cost = np.zeros((len(scr.kt), 0, 0)); scr.push_lp = np.zeros((len(scr.kt), 0)); scr.grasp_cost = np.zeros((len(scr.kt), 0))
+        scr.none_cost = np.zeros(len(scr.kt)); scr.static_cost = np.zeros(len(scr.kt))
     np.savez(out / "screen.npz", push_cost=scr.push_cost, push_lp=scr.push_lp, grasp_cost=scr.grasp_cost, none_cost=scr.none_cost,
              static_cost=scr.static_cost, kt=scr.kt, atlas_p=atlas["p"], atlas_n=atlas["n"])
     # ---------------- CEM in physics (module 4)

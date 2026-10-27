@@ -95,6 +95,7 @@ gB2_cube_tumble_push_wall_VMW_s0 7G -- python scripts/gct/plan.py --teacher cube
 gB2_ball_spin_push_wall_VMW_s0 7G -- python scripts/gct/plan.py --teacher ball_spin --student push_wall --arm VMW --seed 0 --force-ctl --long-budget --tag _fl --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
 gB2_cyl_lift_push_wall_VMW_s0 7G -- python scripts/gct/plan.py --teacher cyl_lift --student push_wall --arm VMW --seed 0 --force-ctl --long-budget --tag _fl --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
 gB2_bowl_tilt_push_wall_VMW_s0 7G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_wall --arm VMW --seed 0 --force-ctl --long-budget --tag _fl --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
+gB2_ball_spin_jaw_table_goal_s0_r 7G -- python scripts/gct/plan.py --teacher ball_spin --student jaw_table --arm goal --seed 0 --force-ctl --long-budget --tag _fl --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
 gD_cube_tumble_jaw_table 7G -- python scripts/gct/plan.py --teacher cube_tumble --student jaw_table --arm VM --seed 0 --recover --long-budget --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
 gD_ball_spin_jaw_table 7G -- python scripts/gct/plan.py --teacher ball_spin --student jaw_table --arm VM --seed 0 --recover --long-budget --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
 gD_cyl_lift_jaw_table 7G -- python scripts/gct/plan.py --teacher cyl_lift --student jaw_table --arm VM --seed 0 --recover --long-budget --tag _rc --pop 24 --iters 6 --elite 5 --workers 4 --heldout 12
