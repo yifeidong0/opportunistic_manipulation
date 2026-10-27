@@ -126,3 +126,12 @@ Authoritative report: `docs/gct/REPORT.md` (page https://claude.ai/artifact/3UtT
 - In-place cylinder with probe hybrids (v10): hook_wall 0/0 (cylinder knocked over: largest error up to 52 cm / 180°), rod_wall 0/0.
 - Ball video contacts: per-finger annotation by eye (configs/gct/ball_contacts_annotated.json, 45 keyframes) replaces the rim heuristic (thumb
   never marked, fingers behind the ball marked); two keyframes corrected after a full-resolution re-check; page v4.1.
+
+## 2026-10-27 16:30 — information ablation, two seeds (E1, E2 complete)
+- Path-dependent teachers (ball, cylinder, bowl; 3 students each), strict rollouts seed 0 / seed 1 / pooled: goal 0/0/**0 of 216**, V 23/20/**43**,
+  V + M 23/19/**42**, V + M + W 13/33/**46**. Plans with ≥ 6/12 strict: goal 0/18, V 4/18, V + M 4/18, V + M + W 4/18 (one-sided Fisher p = 0.05).
+  Rollout level goal vs V p ≈ 2e-14 (starts of one plan not independent). V vs V + M + W p = 0.8.
+- Cube (goal pose fixes the path): goal 48/72, V 38/72, V + M 26/72, V + M + W 50/72.
+- **Seed 0's "W is harmful" does not replicate** (seed 1: V + M + W best). Plans are near all-or-nothing per seed: ball jaw V + M + W 0/12 → 11/12
+  strict, bowl jaw V + M + W 2/12 → 12/12. E2 (video W vs planner W on the ball): 0/12 → 11/12 vs 4/12 (loose) → 0/12: seed-dominated, no conclusion.
+- Page text (verdict, §3.6, §3.7, experiments, recommendation, action) rewritten accordingly.

@@ -181,7 +181,7 @@ class CachedTeacher:
 
 class VideoTeacher:
     def __init__(self, meta):
-        self.rd = imageio.get_reader(str(REPO / "results/gct/teachers/ball_video/overlay.mp4"))
+        self.rd = imageio.get_reader(str(REPO / "results/gct/teachers" / meta.get("track", "ball_video") / "overlay.mp4"))
         self.fps = self.rd.get_meta_data()["fps"]; self.n = self.rd.count_frames(); self.t_off = float(meta["t_offset"])
 
     def frame(self, t_ref):
@@ -261,7 +261,7 @@ def teacher_only(name, out, slow=2.0, fps=20):
     import multiprocessing as mp
     ref0, meta = rf.load(name); obj = load_object(meta["object"])
     if meta["source"] != "dexcanvas":
-        import shutil; shutil.copy(REPO / "results/gct/teachers/ball_video/overlay.mp4", out); return
+        import shutil; shutil.copy(REPO / "results/gct/teachers" / meta.get("track", "ball_video") / "overlay.mp4", out); return
     sxy = PLAN.start_xy_for(ref0, 0.0); T_ref = rf.retarget(ref0, 0.0, sxy); eye, tgt = camera_for(T_ref, obj)
     p0 = ref0["pos"][0]; inv = lambda p: np.asarray(p) - [sxy[0], sxy[1], 0] + [p0[0], p0[1], 0]
     grid = np.arange(0, T_ref["t"][-1] + 1e-6, 1.0 / (fps * slow))
@@ -415,7 +415,7 @@ def main():
     vid = imageio.get_writer(str(out), fps=a.fps, codec="libx264", quality=7, macro_block_size=1)
     vid_s = imageio.get_writer(str(out.with_name(out.stem + "_student.mp4")), fps=a.fps, codec="libx264", quality=7, macro_block_size=1)
     short = dict(cube_tumble="cube tumble (DexCanvas 9611)", ball_spin="ball 360 deg turn (human video)", cyl_lift="cylinder pick-swing-place (DexCanvas 82452)",
-                 bowl_tilt="bowl drag and rim tilt (DexCanvas 94789)")[teacher]
+                 bowl_tilt="bowl drag and rim tilt (DexCanvas 94789)", puck_turn="puck one full turn (human video)")[teacher]
     head = "%s  ->  %s   [%s]" % (short, st["label"], {"goal": "goal-only", "V": "teacher motion V", "VM": "teacher motion + modes (V, M)", "VMW": "teacher V, M + wrench W"}[arm])
     Hh = ho["rollouts"]; n_strict = sum(h["success"] and h["max_pos_cm"] <= 5.0 and h["max_rot_deg"] <= 30.0 for h in Hh)
     sub = "plan: %s   |   held-out success %d/%d (strict %d)   |   shown: %s   |   retargeting yaw %.0f deg   |   teacher left, PhysX student right" % (

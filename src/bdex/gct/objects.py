@@ -24,6 +24,8 @@ SPECS = {
     "cylinder1": dict(mesh=DEX / "cylinder1" / "mesh.stl", mass=0.35, mu=0.5, color=[0.60, 0.45, 0.75, 1]),
     "bowl": dict(mesh=DEX / "bowl" / "mesh.stl", mass=0.25, mu=0.5, color=[0.85, 0.62, 0.45, 1], decompose=True),
     "ball": dict(sphere=0.0325, mass=0.25, mu=0.6, color=[0.42, 0.62, 0.86, 1]),
+    # puck from the user's second video (video/inhand-reorient-cylinder.mp4): 75 mm x 45 mm, 200 g, "relatively low friction"
+    "puck": dict(cylinder=(0.0375, 0.045), mass=0.20, mu=0.3, color=[0.18, 0.18, 0.20, 1]),
 }
 
 
@@ -162,6 +164,11 @@ def load_object(name: str) -> ObjectModel:
         r = spec["sphere"]; m = spec["mass"]
         return ObjectModel(name, m, spec["mu"], spec["color"], r, [], None, np.zeros(3), np.eye(3) * 0.4 * m * r * r,
                            _fibonacci_sphere(600) * r, np.full(3, 2 * r))
+    if spec.get("cylinder") and not (d / "mesh.stl").exists():          # primitive cylinder (axis = object z, centred)
+        d.mkdir(parents=True, exist_ok=True)
+        r_, h_ = spec["cylinder"]; trimesh.creation.cylinder(radius=r_, height=h_, sections=64).export(str(d / "mesh.stl"))
+    if spec.get("cylinder"):
+        spec = dict(spec, mesh=d / "mesh.stl")
     if not (d / "props.json").exists():
         d.mkdir(parents=True, exist_ok=True)
         mesh = trimesh.load(str(spec["mesh"]), force="mesh"); mesh.merge_vertices()

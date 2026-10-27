@@ -77,20 +77,23 @@ NONPREHENSILE_FIRST = ("cyl_lift", "bowl_tilt")
 
 def demo_selection(rows, t, media=None, need_clip=True):
     """Students shown in the demo for teacher t: per student the best plan (strict, then mean-error successes, then V score) among
-    V + M seed-0 plans that have a rendered clip; only plans that follow the whole motion (>= 1/12 strict) and, for fixture
+    V + M seed-0 plans that have a rendered clip; only plans that follow the whole motion (>= 3/12 strict) and, for fixture
     students, touch their fixture; for the cylinder
     and the bowl, grasping plans are left out when at least two non-prehensile plans work."""
     media = media or MEDIA
     best = {}
     for r in rows:
-        if r["teacher"] != t or r["arm"] != "VM" or r["seed"] != 0:
+        # V + M seed 0 is the main table; a plan of another arm / seed (V, V + M + W, seed 1) replaces it only with more strict successes
+        if r["teacher"] != t or r["arm"] not in ("V", "VM", "VMW"):
             continue
         if need_clip and not (media / f"{t}__{r['student']}__{r['name']}_student.mp4").exists():
             continue
-        k = r["student"]
-        if k not in best or (r["strict"], r["succ"], r["V"]) > (best[k]["strict"], best[k]["succ"], best[k]["V"]):
-            best[k] = r
-    ok = [r for r in best.values() if r["strict"] >= 1]          # mean-error-only passes can skip the tilt / lift: not shown
+        k = r["student"]; main = r["arm"] == "VM" and r["seed"] == 0
+        key = (r["strict"], main, r["succ"], r["V"])
+        if k not in best or key > best[k][0]:
+            best[k] = (key, r)
+    best = {k: v[1] for k, v in best.items()}
+    ok = [r for r in best.values() if r["strict"] >= 3]          # strict only (mean-error passes can skip the tilt); 1-2/12 is simulator noise (§3.9)
     # a wall / corner / stop strategy is shown only if its fixture carries force in the rollout (otherwise it is not that strategy)
     ok = [r for r in ok if not any(f in r["student"] for f in FIXTURE_STUDENTS) or (r["fixture_frames"] or 0) > 0]
     if t in NONPREHENSILE_FIRST:
@@ -237,7 +240,7 @@ def main():
         md.append(f"#### {TNAME[t]}")
         g = MEDIA / f"grid_{t}.mp4"
         if g.exists():
-            md.append(f"@video[results/gct/media/grid_{t}.mp4](Student strategies that reproduce the {TNAME[t]} (at least 1 of 12 held-out starts under the strict criterion and, for a wall, corner or stop student, measured fixture force), one cell each with its best variant; students that failed are only in the table below. For the cylinder and the bowl, grasping students are left out when two non-prehensile students work. Top left is the teacher. Orange outline: the teacher's object pose at the aligned instant. Blue: student object path and robot force. Green: fixture force, drawn only when the fixture is touched.)")
+            md.append(f"@video[results/gct/media/grid_{t}.mp4](Student strategies that reproduce the {TNAME[t]} (at least 3 of 12 held-out starts under the strict criterion — 1–2/12 is within simulator noise, §3.9 — and, for a wall, corner or stop student, measured fixture force; the best plan of any information arm and seed per student, the main V + M seed-0 plan unless another has more strict successes), one cell each with its best variant; students that failed are only in the table below. For the cylinder and the bowl, grasping students are left out when two non-prehensile students work. Top left is the teacher. Orange outline: the teacher's object pose at the aligned instant. Blue: student object path and robot force. Green: fixture force, drawn only when the fixture is touched.)")
         shown = 0
         for r in R:
             v = MEDIA / f"{t}__{r['student']}__{r['name']}.mp4"

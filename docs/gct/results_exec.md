@@ -1,5 +1,5 @@
-- force-regulated vs fixed depth, 13 paired plans (same teacher and student): held-out success 15/156 vs 21/156; better on 2 plans, worse on 3 (sign test p = 1).
-- contact recovery vs fixed depth, 13 paired plans (same teacher and student): held-out success 44/156 vs 21/156; better on 4 plans, worse on 2 (sign test p = 0.69).
+- force-regulated vs fixed depth, 23 paired plans (same teacher and student): held-out success 49/276 vs 51/276; better on 3 plans, worse on 5 (sign test p = 0.73).
+- contact recovery vs fixed depth, 23 paired plans (same teacher and student): held-out success 70/276 vs 51/276; better on 6 plans, worse on 5 (sign test p = 1).
 - force-regulated, long budget vs fixed depth, 7 paired plans (same teacher and student): held-out success 5/84 vs 9/84; better on 1 plans, worse on 1 (sign test p = 1).
-- non-prehensile, fitted walls vs fixed depth, 4 paired plans (same teacher and student): held-out success 10/48 vs 0/48; better on 1 plans, worse on 0 (sign test p = 1).
+- non-prehensile, fitted walls vs fixed depth, 4 paired plans (same teacher and student): held-out success 11/48 vs 0/48; better on 1 plans, worse on 0 (sign test p = 1).
 - The contact-recovery and long-budget variants also ran with the 3× episode budget, so their comparison with fixed depth mixes the execution change with the budget change; only robust-selection fixed-depth plans are paired.

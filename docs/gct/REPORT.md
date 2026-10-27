@@ -6,7 +6,7 @@
 
 @include[docs/gct/verdict.md]
 
-@video[results/gct/media/reel.mp4](Highlight reel (v4): for each teacher, the demonstration (top left) and up to three student strategies found by the same planner with different contacts; only plans that pass the strict test on held-out starts are shown, and a wall, corner or stop student only if the fixture carries measured force. The bowl now includes the non-prehensile wall strategy; the cylinder and the ball have grasping strategies only. Orange outline = where the teacher's object is at the aligned instant; blue = the student's object path and robot force; green = measured fixture force. Held-out success is in each cell's label.)
+@video[results/gct/media/reel.mp4](Highlight reel (v4): for each teacher, the demonstration (top left) and up to three student strategies found by the same planner with different contacts; only plans that pass the strict test on at least 3 of 12 held-out starts are shown (the best plan per student over information arms and seeds), and a wall, corner or stop student only if the fixture carries measured force. The bowl now includes the non-prehensile wall strategy; the cylinder and the ball have grasping strategies only (the ball's: the seed-1 jaw plan, 11/12 strict, 12/13 in fresh simulators). Orange outline = where the teacher's object is at the aligned instant; blue = the student's object path and robot force; green = measured fixture force. Held-out success is in each cell's label.)
 
 ## 2. Research question
 
@@ -136,9 +136,11 @@ Held-out evaluation: 12 starts per plan with ±1 cm and ±5° start noise (train
 
 @include[docs/gct/results_ball_W.md]
 
-@video[results/gct/media/ball_spin__jaw_table__VM_s0_fl.mp4](Ball turn from the human video, jaw student, wrench found by the planner (V + M): the jaw grasps the ball and twists the wrist through the full turn; 4/12 held-out starts within tolerance.)
+@video[results/gct/media/ball_spin__jaw_table__VMW_s1_fl.mp4](Ball turn from the human video, jaw student, seed 1, video wrench as a target (V + M + W): the best ball plan — the jaw grasps the ball and twists the wrist through the full turn; **11/12 strict** on held-out starts, **12/13 in fresh simulators** (largest rotation error 7–11° on 12 of them). Held-out start re-simulated and strict in the render simulator.)
 
-@video[results/gct/media/ball_spin__jaw_table__VMW_s0_fl.mp4](Same student with the video's Newton–Euler wrench as a target (V + M + W): 0/12 held-out starts; compare the rotation curve (left plot) with the clip above.)
+@video[results/gct/media/ball_spin__jaw_table__VM_s0_fl.mp4](Seed 0, wrench found by the planner (V + M): same grasp-and-twist, 4/12 held-out starts under the mean-error criterion, 0/12 strict (final pose 18–21° off).)
+
+@video[results/gct/media/ball_spin__jaw_table__VMW_s0_fl.mp4](Seed 0 with the video's wrench as a target (V + M + W): 0/12 — the same arm that reaches 11/12 in seed 1; the outcome depends on the seed's search, not on the wrench source.)
 
 ### 3.8 Failures and caveats
 

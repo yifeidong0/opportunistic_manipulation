@@ -29,6 +29,8 @@ CATALOG = {
                       task="drag a bowl with fingers inside it and tip it 46 deg up on its rim"),
     "ball_spin": dict(source="video", video="video/inhand-reorient.mp4", object="ball",
                       task="turn a 6.5 cm ball 360 deg in place (human video, palm as support)"),
+    "puck_turn": dict(source="video", video="video/inhand-reorient-cylinder.mp4", object="puck", track="puck_video",
+                      task="turn a 75 x 45 mm puck about its axis by one full turn (human video from above, palm as support)"),
 }
 
 
@@ -98,7 +100,8 @@ def from_video(name, hz=50.0):
     """Reads the tracker output (scripts/gct/track_ball.py): the palm is the support (support flag = 1 throughout)."""
     c = CATALOG[name]
     d = TEACHERS / name
-    z = np.load(d / "tracked.npz") if (d / "tracked.npz").exists() else np.load(TEACHERS / "ball_video" / "reference.npz")
+    vd = TEACHERS / c.get("track", "ball_video")                    # tracker output directory of this video
+    z = np.load(vd / "tracked.npz") if (vd / "tracked.npz").exists() else np.load(vd / "reference.npz")
     obj = load_object(c["object"])
     ok = z["valid"].astype(bool)
     qk = "quat_loopclosed" if "quat_loopclosed" in z.files else "quat"
@@ -111,7 +114,8 @@ def from_video(name, hz=50.0):
     manip = (z["n_rim_arcs"][ok] > 0) if "n_rim_arcs" in z.files else z["finger_contact"][ok].any(1)
     # fingertip contacts from skin pressing on the rim (scripts/gct/ball_overlay.py): points on the ball's equator (palm normal = z)
     # at the contact's image angle, in the ball frame; MediaPipe fingertips are unreliable on this palm-facing view
-    cfile = TEACHERS / "ball_video" / "contacts.npz"
+    cfile = vd / "contacts.npz"
+    r_rim = obj.radius if obj.radius is not None else float(np.max(np.linalg.norm(obj.hull_pts[:, :2], axis=1)))   # sphere / cylinder rim
     if cfile.exists():
         A = np.load(cfile)["finger_angle_world"][: len(z["t"])][ok]
         Rq = wxyz_to_R(continuous_quat(z[qk][ok]))
@@ -119,7 +123,7 @@ def from_video(name, hz=50.0):
         for i in range(len(A)):
             a = A[i][~np.isnan(A[i])]
             if len(a):
-                co_all[i, :len(a)] = Rq[i].inv().apply(np.stack([np.cos(a), np.sin(a), np.zeros_like(a)], 1) * obj.radius)
+                co_all[i, :len(a)] = Rq[i].inv().apply(np.stack([np.cos(a), np.sin(a), np.zeros_like(a)], 1) * r_rim)
     else:
         co_all = z["contact_obj"][ok]
     sl = _trim(t, pos, quat, eps_p=0.004, eps_r=np.deg2rad(6))
@@ -129,7 +133,7 @@ def from_video(name, hz=50.0):
     co = co_all[sl]
     ref = dict(t=ti, pos=pos[idx], quat=continuous_quat(quat[idx]), W=W[idx], manip=manip[idx],
                contact_obj=[co[i][~np.isnan(co[i]).any(1)] for i in idx])
-    ref["pos"][:, 2] = obj.radius                                     # resting height on the student's table
+    ref["pos"][:, 2] = obj.radius if obj.radius is not None else -float(obj.hull_pts[:, 2].min())   # resting height on the student's table
     ref["modes"] = mode_labels(ref["t"], ref["pos"], ref["quat"], obj.hull_pts, ref["manip"], support=np.ones(len(ti), bool))
     meta = dict(name=name, **c, t_offset=t_offset, duration_s=float(ti[-1]), wrench="Newton-Euler estimate of the tracked motion without gravity, [m a, I alpha] (video)",
                 support="palm (treated as support, like the student's table)")
