@@ -108,3 +108,13 @@ Authoritative report: `docs/gct/REPORT.md` (page https://claude.ai/artifact/3UtT
   start (largest rotation error 30–83°; the closest, start 2, 30° largest and 19° final). Contact-rich plans near the threshold are not
   bit-reproducible across simulator instances; strict counts of 1–2/12 are within that noise. Renderer: `--find-strict N` re-simulates
   candidate starts and renders only a start that is strict in its own simulator (`render_pending.py --demo` uses it), otherwise nothing.
+
+## 2026-10-27 11:35–12:35 — v10 (probe hybrids): only the jaw works on the bowl; page v4
+- v10 push_wall (jaw): drag (screened head) then press the near rim (probe contact): **10/12 strict, 12/12 mean-error** in the pool; **fresh-simulator
+  re-test 11/13 strict** (`replay_plan.py --fresh`, one simulator per rollout); wall force on 16–73 % of frames; no unsafe force. Demo clip rendered
+  from held-out start 8 (strict in the render simulator).
+- v10 tools on the bowl (strict / mean-error / largest rotation error): spatula_wall 0/4 (28–63°, 7/12 unsafe — clamped against the wall),
+  hook_wall 0/5 (33–69°), rod_wall 2/9 (28–65°; 2/12 is within simulator noise), spatula_corner 0/0 (30–54°, 4 unsafe), hook_corner 0/0 (26–63°),
+  push_corner 0/0 (the single contact never drags the bowl, final 4.8–8.1 cm). Hybrids are rarely chosen for tools (their cost is higher).
+- v8 for comparison: hook_wall 0/4, rod_wall 0/6, spatula_corner 2/2 (within noise).
+- Page v4 published (feedback section §3.9, ball overlay clips re-rendered, curated demos, summary figure with planner variants).
