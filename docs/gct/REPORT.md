@@ -59,9 +59,9 @@ What changed relative to the box-specific planner of the previous stage:
 | one push primitive per phase, fixed K? | yes | Viterbi chooses none / push / grasp per keyframe; K is an output |
 | contact mode recomputed as the object rotates? | robot / wall / corner flags only | per-frame signature (support stick / slide / pivot / airborne, manipulator, rotation class) for teacher and student |
 
-### 3.3 Four teachers
+### 3.3 Five teachers
 
-Conclusion: three DexCanvas demonstrations (measured hand–object contacts and forces) and one human video (no forces) cover rolling about an edge, a prehensile pick-swing-place, a concave object tipped on its rim, and a full in-hand rotation.
+Conclusion: three DexCanvas demonstrations (measured hand–object contacts and forces) and two human videos (no forces) cover rolling about an edge, a prehensile pick-swing-place, a concave object tipped on its rim, and two full in-hand rotations (a ball, and a puck turned in the fingers, §3.10). The summary figures and the information ablation (§3.6) cover the first four; the puck has its own section.
 
 | teacher | source | object (student uses the same mesh) | what the object does | manipulator wrench W |
 |---|---|---|---|---|
@@ -69,6 +69,7 @@ Conclusion: three DexCanvas demonstrations (measured hand–object contacts and 
 | ball spin | human video (30 fps, 11.9 s) | 6.5 cm ball, 250 g | full turn (+363° after loop closure) about the palm normal | Newton–Euler estimate of the tracked motion (≤ 1 × 10⁻³ N m); finger forces unobservable |
 | cylinder pick-swing-place | DexCanvas traj_00082452 | 7.1 × 15.1 cm cylinder, 350 g | lifted 15.7 cm, swung 78°, set down upright 16.6 cm away | measured (max 9.4 N) |
 | bowl drag and rim tilt | DexCanvas traj_00094789 | 16 cm bowl, 250 g, concave | dragged 5.5 cm, tipped 55° up on its rim, dropped back | measured (up to 131 N in the dataset) |
+| puck turn (§3.10) | human video (top view, 23.6 s) | 75 × 45 mm cylinder, 200 g, μ = 0.3 (assumed; "relatively low friction") | one full turn (+380°) about its axis in the fingers, drifting ≈ 4 cm | Newton–Euler estimate of the tracked motion |
 
 @video[results/gct/media/teacher_cyl_lift.mp4](Teacher: cylinder pick-swing-place (DexCanvas 82452), kinematic replay, dataset finger forces, ×0.5.)
 
@@ -149,6 +150,18 @@ Held-out evaluation: 12 starts per plan with ±1 cm and ±5° start noise (train
 ### 3.9 Feedback on v3: fixes, a wall strategy for the bowl, none for the cylinder
 
 @include[docs/gct/feedback_v4.md]
+
+### 3.10 A fifth teacher: a puck turned in the fingers (human video)
+
+@include[docs/gct/results_puck_text.md]
+
+@video[results/gct/media/teacher_puck_turn.mp4](Teacher: human video of a puck (75 × 45 mm, 200 g) turned once counter-clockwise by four fingers. Overlay: fitted rim (yellow), the hole used to read the turn (magenta), and the tracked turn angle (red line from 12 o'clock). Contacts are not drawn per frame: from this view a fingertip at the rim may or may not touch it; the header states the user's description (three, sometimes four, of four fingers on the rim).)
+
+@video[results/gct/media/puck_turn__jaw_table__V_s0_p.mp4](Teacher (left) and student (right): jaw on the open table, teacher V, one grasp and a wrist twist through the full +380° turn; 12/12 strict on held-out starts, 14/14 when re-run in fresh simulators (largest error 0.9 cm / 13° on the start shown). Held-out start 2, re-simulated and strict in the render simulator; the plots share the DTW-aligned time axis, the red line is the current frame.)
+
+::: details All 17 puck plans (seed 0, 12 held-out starts per plan; strict = largest error ≤ 5 cm and 30° over the whole motion)
+@include[docs/gct/results_puck.md]
+:::
 
 ## 4. Related work
 

@@ -71,7 +71,8 @@ def plan_str(k):
 VARIANT_NAME = {"": "fixed depth", "fc": "force-regulated", "rc": "contact recovery", "fl": "force, long budget", "v2": "non-prehensile, fitted walls",
                 "v3": "non-prehensile, table + walls", "v4": "non-prehensile, merged segments", "v5": "non-prehensile, in place", "v6": "non-prehensile, whole-motion cost",
                 "v7": "non-prehensile, physics contact probe", "v8": "non-prehensile, probe + strict cost",
-                "v9": "YCB tool, probe + strict cost + slide-under", "v10": "non-prehensile, probe hybrids + strict cost", "v11": "YCB tool, probe hybrids + strict cost + slide-under"}
+                "v9": "YCB tool, probe + strict cost + slide-under", "v10": "non-prehensile, probe hybrids + strict cost", "v11": "YCB tool, probe hybrids + strict cost + slide-under",
+                "p": "probe hybrids + strict cost"}
 NONPREHENSILE_FIRST = ("cyl_lift", "bowl_tilt")
 
 
@@ -255,7 +256,30 @@ def main():
             shown += 1
         md.append("")
     (DOC / "results_videos.md").write_text("\n".join(md))
+    puck_table(rows)
     print("runs", len(rows), "->", DOC)
+
+
+def yaw_turn(run):
+    """Unwrapped yaw change of the student object over the nominal rollout (deg)."""
+    q = np.load(REPO / run / "best_trace.npz")["q"]; w, x, y, z = q.T
+    yaw = np.unwrap(np.arctan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z)))
+    return float(np.degrees(yaw[-1] - yaw[0])), float(np.degrees(yaw.max() - yaw[0]))
+
+
+def puck_table(rows):
+    """Puck video teacher (in-hand turn, +380°): every student (V + M) and the information arms for the jaw and the closed-jaw push."""
+    R = [r for r in rows if r["teacher"] == "puck_turn" and r["tag"] == "p" and r["seed"] == 0]
+    if not R:
+        return
+    md = ["| student (effector, fixtures) | information | strict success | held-out success | puck turn, nominal rollout (end / largest) | largest rotation error (mean) | final rotation error (mean) | contact sequence | fixture contact |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    order = {a: i for i, a in enumerate(ARMS)}
+    for r in sorted(R, key=lambda r: (-r["strict"], r["student"], order[r["arm"]])):
+        end, big = yaw_turn(r["run"])
+        md.append("| %s | %s | **%d/%d** | %d/%d | %+.0f° / %+.0f° | %.0f° | %.0f° | %s | %s |" % (
+            r["label"], ARM_NAME[r["arm"]], r["strict"], r["n"], r["succ"], r["n"], end, big, r["maxrot"], r["frot"], plan_str(r["kinds"]), fx_str(r)))
+    (DOC / "results_puck.md").write_text("\n".join(md) + "\n")
 
 
 if __name__ == "__main__":

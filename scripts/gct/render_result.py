@@ -87,13 +87,15 @@ def polyline(draw, proj, P, col, width=2, dash=False):
 
 def visible(img, proj, Rk, pk, obj, every=7):
     """Fraction of the object's projected hull points that land on coloured pixels (objects are coloured; robot, table and
-    background are grey): how much of the object a view shows."""
-    a = np.asarray(img); h, w = a.shape[:2]; n = 0; c = 0
+    background are grey): how much of the object a view shows. A dark grey object (the puck) counts its dark pixels instead:
+    robot, table and backdrop are light, and the dark background cannot lie in front of the object."""
+    a = np.asarray(img); h, w = a.shape[:2]; n = 0; c = 0; dark = float(np.dot(obj.color[:3], [0.3, 0.6, 0.1])) < 0.35
     for x in Rk.apply(obj.hull_pts[::every]) + pk:
         uv = proj(x)
         if uv is None or not (0 <= uv[0] < w and 0 <= uv[1] < h):
             continue
-        px = a[int(uv[1]), int(uv[0])].astype(int); n += 1; c += int(px.max() - px.min() > 28)
+        px = a[int(uv[1]), int(uv[0])].astype(int); n += 1
+        c += int(px.max() < 90) if dark else int(px.max() - px.min() > 28)
     return c / n if n else 0.0
 
 

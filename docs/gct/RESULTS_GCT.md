@@ -135,3 +135,14 @@ Authoritative report: `docs/gct/REPORT.md` (page https://claude.ai/artifact/3UtT
 - **Seed 0's "W is harmful" does not replicate** (seed 1: V + M + W best). Plans are near all-or-nothing per seed: ball jaw V + M + W 0/12 → 11/12
   strict, bowl jaw V + M + W 2/12 → 12/12. E2 (video W vs planner W on the ball): 0/12 → 11/12 vs 4/12 (loose) → 0/12: seed-dominated, no conclusion.
 - Page text (verdict, §3.6, §3.7, experiments, recommendation, action) rewritten accordingly.
+
+## 2026-10-27 — fifth teacher: puck turned in the fingers (video/inhand-reorient-cylinder.mp4)
+- Object (user): 75 mm × 45 mm, 200 g, "relatively low friction"; sim μ = 0.3 (assumed). Contacts (user): 3, sometimes 4, of four fingers; not annotated per frame.
+- Tracker `scripts/gct/track_puck.py`: rim ellipse + hole angle, +380° CCW over 23.6 s, all frames; apparent tilt (median 10°, max 20°) treated as perspective, yaw-only reference + ≈ 4 cm drift. Overlay `scripts/gct/puck_overlay.py`.
+- 17 plans, seed 0, tag `_p` (probe hybrids + strict cost), 12 held-out starts:
+  - jaw_table V / V + M / V + M + W: 12/12 / 12/12 / 12/12 strict (one grasp, wrist twist +381°, largest rot error 14–16° mean); goal only 0/12 (idle; goal 21° from start).
+  - jaw_table V re-run in fresh simulators: 14/14 strict (max rot 13–15°).
+  - jaw_wall V + M 4/12 (grasp only, wall touched 6 frames — not a wall strategy).
+  - All non-prehensile plans 0/12: push_table V +319° nominal but mean largest rot error 105°; V + M +211°; V + M + W +22°; push_wall +68°, push_corner +49°, push_stop +21°, rod_corner +37°, hook_wall +41°, hook_table 0°, spatula_wall +41°, spatula_table +26°.
+- Render: visual-only light marker + side stripe added for dark objects (env.py) so the student's turn is visible; physics unchanged.
+- Report §3.10, §3.3 row, verdict updated (also the stale ball "4 of 12" → 11/12 seed 1 / 0/12 seed 0).

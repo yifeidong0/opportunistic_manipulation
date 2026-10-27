@@ -99,6 +99,9 @@ class GCTEnv(BaseEnv):
                 b.add_convex_collision_from_file(self._part_file(V, F), material=m)
             b.add_visual_from_file(o.visual, material=col)
             ext = o.extents; top = float(max(V[:, 2].max() for V, _ in o.parts))
+            if np.dot(o.color[:3], [0.3, 0.6, 0.1]) < 0.35:             # dark object (puck): light markers, plus a side stripe so a turn is visible
+                dark = sapien.render.RenderMaterial(base_color=[0.95, 0.85, 0.30, 1]); bot = float(min(V[:, 2].min() for V, _ in o.parts))
+                b.add_box_visual(sapien.Pose(p=[0.5 * ext[0] + 0.0008, 0, 0.5 * (top + bot)]), half_size=[0.001, 0.005, 0.45 * (top - bot)], material=dark)
             b.add_box_visual(sapien.Pose(p=[0.3 * ext[0], 0, top + 0.0015]), half_size=[0.008, 0.008, 0.0015], material=dark)
         w, v = np.linalg.eigh(o.inertia)
         qa = __import__("scipy.spatial.transform", fromlist=["Rotation"]).Rotation.from_matrix(v * np.sign(np.linalg.det(v))).as_quat()
