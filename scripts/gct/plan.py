@@ -92,6 +92,10 @@ def build_plan(x, seq, obj, force_ctl=False, recover=False, budget="short"):
 
 
 def score(tr, obj, T, arm, ref_exec):
+    if len(tr["t"]) < 10:                        # an episode that ended at once (e.g. explosion at reset): hold its last state
+        tr = {k: (np.concatenate([v, np.repeat(v[-1:], 10 - len(v), 0)]) if isinstance(v, np.ndarray) and v.ndim >= 1 and len(v) == len(tr["t"]) else v)
+              for k, v in tr.items()}
+        tr["t"] = np.arange(10) * 0.05
     S = student_series(tr, obj)
     sim = similarity(T, S)
     fail = tr["fail"]

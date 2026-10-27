@@ -25,6 +25,7 @@ from bdex.gct.objects import load_object
 
 BASE = np.array([-0.56, 0.0, 0.0])
 START_QPOS = [-0.10053, -0.40703, -0.16404, 0.75197, -0.07073, 1.15503, -0.22276]   # top-down TCP at (-0.22, -0.10, 0.22)
+START_LIFT_LARGE = 0.22      # large mesh tools (effectors.YCB_TOOLS) start this much higher (same orientation, IK) to clear the scene
 SIM_FREQ, CTRL_FREQ = 500, 20
 
 
@@ -115,6 +116,21 @@ class GCTEnv(BaseEnv):
             trimesh.Trimesh(V, F).export(p)
         return p
 
+    def _start_qpos(self):
+        from bdex.gct.effectors import YCB_TOOLS
+        if not (self.effector.startswith("tool:") and self.effector.split(":", 1)[1] in YCB_TOOLS):
+            return list(START_QPOS)
+        if getattr(self, "_q_high", None) is None:
+            art = self.agent.robot._objs[0]; pin = art.create_pinocchio_model()
+            tcp_idx = [l for l in art.links].index(self.agent.tcp._objs[0])
+            q0 = np.array(START_QPOS + [0.85] * 6, np.float64)
+            pin.compute_forward_kinematics(q0); P = pin.get_link_pose(tcp_idx)
+            mask = np.array([1] * 7 + [0] * (len(q0) - 7), dtype=np.int32)
+            sol, ok, _ = pin.compute_inverse_kinematics(tcp_idx, sapien.Pose(p=P.p + np.array([0, 0, START_LIFT_LARGE]), q=P.q),
+                                                        initial_qpos=q0, active_qmask=mask, max_iterations=500)
+            self._q_high = [float(x) for x in np.asarray(sol)[:7]] if ok else list(START_QPOS)
+        return self._q_high
+
     def set_start(self, p, q):
         self.start_pose = (np.asarray(p, float), np.asarray(q, float))
 
@@ -125,7 +141,7 @@ class GCTEnv(BaseEnv):
             z = -(wxyz_to_R(q).apply(self.obj.hull_pts)[:, 2]).min() + 0.0005
             self.object.set_pose(Pose.create_from_pq(torch.tensor([[p[0], p[1], z]], dtype=torch.float32), torch.tensor([q], dtype=torch.float32)))
             self.object.set_linear_velocity(torch.zeros(1, 3)); self.object.set_angular_velocity(torch.zeros(1, 3))
-            qpos = torch.tensor([START_QPOS + [0.85] * 6], dtype=torch.float32)
+            qpos = torch.tensor([self._start_qpos() + [0.85] * 6], dtype=torch.float32)
             self.agent.reset(qpos); self.agent.robot.set_qvel(torch.zeros_like(qpos))
 
     def evaluate(self):
