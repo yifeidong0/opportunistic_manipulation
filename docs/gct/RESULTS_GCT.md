@@ -118,3 +118,11 @@ Authoritative report: `docs/gct/REPORT.md` (page https://claude.ai/artifact/3UtT
   push_corner 0/0 (the single contact never drags the bowl, final 4.8–8.1 cm). Hybrids are rarely chosen for tools (their cost is higher).
 - v8 for comparison: hook_wall 0/4, rod_wall 0/6, spatula_corner 2/2 (within noise).
 - Page v4 published (feedback section §3.9, ball overlay clips re-rendered, curated demos, summary figure with planner variants).
+
+## 2026-10-27 12:35–13:40 — YCB tools on the bowl (v11), in-place cylinder (v10); ball contacts annotated
+- YCB on the bowl (strict / mean-error, largest rotation error): yspatula_wall 0/2 (30–76°, unsafe on several), plate_wall 0/0 (27–34° but all 12 unsafe,
+  wall touched 0–3 %), pan_wall 0/6 (52–55°, never tilts), plate_corner 0/0 (53–56°), pan_corner 0/0 (52–57°, 9 failures), yspatula_corner 0/0 (23–73°, 6 failures).
+  No YCB tool reproduces the bowl tilt.
+- In-place cylinder with probe hybrids (v10): hook_wall 0/0 (cylinder knocked over: largest error up to 52 cm / 180°), rod_wall 0/0.
+- Ball video contacts: per-finger annotation by eye (configs/gct/ball_contacts_annotated.json, 45 keyframes) replaces the rim heuristic (thumb
+  never marked, fingers behind the ball marked); two keyframes corrected after a full-resolution re-check; page v4.1.
