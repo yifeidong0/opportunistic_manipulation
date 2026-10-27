@@ -26,6 +26,13 @@ STUDENTS = {
     "spatula_corner": dict(effector="tool:spatula_wide", fixtures=["wall", "wall_x"], label="mounted spatula, corner"),
     "hook_corner": dict(effector="tool:hook_thin_long", fixtures=["wall", "wall_x"], label="mounted hook, corner"),
     "rod_wall": dict(effector="tool:rod_thin", fixtures=["wall"], label="mounted rod, wall"),
+    # YCB scans as mounted tools (effectors.YCB_TOOLS)
+    "pan_wall": dict(effector="tool:pan", fixtures=["wall"], label="YCB pan (027 skillet, lid-free proxy), wall"),
+    "pan_corner": dict(effector="tool:pan", fixtures=["wall", "wall_x"], label="YCB pan (027 skillet, lid-free proxy), corner"),
+    "plate_wall": dict(effector="tool:plate", fixtures=["wall"], label="YCB plate (029), wall"),
+    "plate_corner": dict(effector="tool:plate", fixtures=["wall", "wall_x"], label="YCB plate (029), corner"),
+    "yspatula_wall": dict(effector="tool:yspatula", fixtures=["wall"], label="YCB spatula (033), wall"),
+    "yspatula_corner": dict(effector="tool:yspatula", fixtures=["wall", "wall_x"], label="YCB spatula (033), corner"),
 }
 START_CENTER = np.array([-0.12, 0.0])
 
@@ -39,14 +46,16 @@ def footprint(obj, p, q):
     return X.min(0), X.max(0)
 
 
-def _place_start(names, obj, ref):
+def _place_start(names, obj, ref, tall=False):
+    """Fixtures touching the start footprint; walls 10 cm high, or (tall) higher than the whole reference path."""
     lo, hi = footprint(obj, ref["pos"][0], ref["quat"][0])
     c = 0.5 * (lo + hi); out = []
+    h = max(0.05, 0.5 * (_swept(obj, ref)[..., 2].max() + 0.03)) if tall else 0.05
     for n in names:
         if n == "wall":
-            out.append(dict(name="wall", center=[c[0], hi[1] + 0.001 + 0.015, 0.05], half=[0.22, 0.015, 0.05]))
+            out.append(dict(name="wall", center=[c[0], hi[1] + 0.001 + 0.015, h], half=[0.22, 0.015, h]))
         elif n == "wall_x":
-            out.append(dict(name="wall_x", center=[hi[0] + 0.001 + 0.015, c[1] - 0.2 + 0.03, 0.05], half=[0.015, 0.22, 0.05]))
+            out.append(dict(name="wall_x", center=[hi[0] + 0.001 + 0.015, c[1] - 0.2 + 0.03, h], half=[0.015, 0.22, h]))
         elif n == "stop":
             out.append(dict(name="stop", center=[c[0], hi[1] + 0.001 + 0.0025, 0.003], half=[0.15, 0.0025, 0.003], color=[0.35, 0.36, 0.40, 1]))
     return out
@@ -80,11 +89,11 @@ def fixture_fit(names, obj, ref, tol=0.005):
     return float(cov[need].mean())
 
 
-def place_fixtures(names, obj, ref, fit=False):
+def place_fixtures(names, obj, ref, fit=False, tall=False):
     """fit=False: fixtures touch the start footprint. fit=True: each wall sits at the extreme of the whole swept volume (touches
     the object wherever the reference reaches it, never penetrated) and is taller than the reference path."""
     if not fit:
-        return _place_start(names, obj, ref)
+        return _place_start(names, obj, ref, tall)
     X = _swept(obj, ref).reshape(-1, 3)
     lo, hi = X.min(0), X.max(0); c = 0.5 * (lo + hi); h = max(0.05, 0.5 * (hi[2] + 0.03)); out = []
     for n in names:

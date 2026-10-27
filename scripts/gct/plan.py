@@ -26,6 +26,8 @@ from bdex.gct.students import STUDENTS, Pool, fixture_fit, place_fixtures, proje
 
 NS = 12                                   # max contact segments per plan
 MAXCOST = False                           # --max-cost: add the largest DTW error to the tracking cost
+STRICTCOST = False                        # --strict-cost: penalise the strict-success thresholds (largest error 5 cm / 30 deg) heavily
+SLIDE = False                             # --slide: slide-under approach for contacts on the object's underside (controller)
 UNSAFE_W = 1                              # --unsafe-window: steps the force is averaged over before the unsafe-force check
 SEG_P = ["du", "dv", "a1", "a2", "depth", "dpsi", "beta"]
 LO = dict(s=1.5, lead=0.0, k_fb=0.0, du=-1.5, dv=-1.5, a1=-0.7, a2=-0.7, depth=0.0, dpsi=-0.8, beta=0.0)
@@ -85,7 +87,7 @@ def build_plan(x, seq, obj, force_ctl=False, recover=False, budget="short"):
                      psi=float(sg["psi"] + v[f"dpsi@{j}"]))
         segs.append(o)
     return dict(s=float(v["s"]), lead=float(v["lead"]), k_fb=float(v["k_fb"]), segments=segs, force_ctl=bool(force_ctl), recover=bool(recover), budget=budget,
-                unsafe_window=UNSAFE_W)
+                unsafe_window=UNSAFE_W, slide=SLIDE)
 
 
 def score(tr, obj, T, arm, ref_exec):
@@ -102,6 +104,8 @@ def score(tr, obj, T, arm, ref_exec):
         c = sim["pos_err_cm"] / 3 + sim["rot_err_deg"] / 20 + sim["final_pos_cm"] / 3 + sim["final_rot_deg"] / 15 + pen
         if MAXCOST:                                  # follow the whole motion: the largest error along the path counts too
             c += max(0.0, sim["max_pos_cm"] - 2.0) / 3 + max(0.0, sim["max_rot_deg"] - 15.0) / 15
+        if STRICTCOST:                               # DTW can squeeze a skipped tilt / lift into a few frames: the mean error stays small, so
+            c += 3 * max(0.0, sim["max_rot_deg"] - 30.0) / 10 + 3 * max(0.0, sim["max_pos_cm"] - 5.0) / 2   # charge the strict limits
         if arm in ("VM", "VMW"):
             c += 3 * (1 - sim["M_score"])
         if arm == "VMW":
@@ -130,11 +134,14 @@ def main():
     ap.add_argument("--long-budget", action="store_true", help="3x episode budget (see students.episode_steps)")
     ap.add_argument("--recover", action="store_true", help="contact recovery: restart a segment whose object is lost (see controller)")
     ap.add_argument("--force-ctl", action="store_true", help="push segments regulate a target force (2 + 1150 x depth N) instead of a fixed depth")
+    ap.add_argument("--tall-walls", action="store_true", help="walls touch the start footprint and are higher than the reference path (without --fixture-fit)")
+    ap.add_argument("--slide", action="store_true", help="underside contacts on a resting object are approached edge-first along the table (scoop)")
+    ap.add_argument("--strict-cost", action="store_true", help="add hinge penalties at the strict-success limits (largest error 5 cm / 30 deg)")
     ap.add_argument("--unsafe-window", type=int, default=1, help="average the contact force over this many steps before the unsafe-force check (1 = per step)")
     ap.add_argument("--probe-contacts", type=int, default=0, help="physics probe: one nominal single-push rollout per atlas patch; the K best join the CEM sequences")
     a = ap.parse_args()
-    global MAXCOST, UNSAFE_W
-    MAXCOST = a.max_cost; UNSAFE_W = a.unsafe_window
+    global MAXCOST, UNSAFE_W, STRICTCOST, SLIDE
+    MAXCOST = a.max_cost; UNSAFE_W = a.unsafe_window; STRICTCOST = a.strict_cost; SLIDE = a.slide
     t_start = time.time()
     st = STUDENTS[a.student]
     ref0, meta = rf.load(a.teacher); obj = load_object(meta["object"])
@@ -158,7 +165,7 @@ def main():
             ref = project_inplace(ref, obj)
         elif a.project_table:
             ref = project_table(ref, obj)
-        fx = place_fixtures(st["fixtures"], obj, ref, fit=a.fixture_fit)
+        fx = place_fixtures(st["fixtures"], obj, ref, fit=a.fixture_fit, tall=a.tall_walls)
         if a.project and fx:
             ref = project_to_walls(ref, obj, fx)
         t0 = time.time()
@@ -175,7 +182,7 @@ def main():
         # no contact sequence (e.g. the goal-only reference of a motion that ends where it starts asks for no motion at all):
         # the student stays idle; evaluate that on the held-out starts like any other plan
         th = np.deg2rad(float(a.thetas.split(",")[0])); ref = rf.retarget(src, th, start_xy_for(src, th))
-        fx = place_fixtures(st["fixtures"], obj, ref, fit=a.fixture_fit)
+        fx = place_fixtures(st["fixtures"], obj, ref, fit=a.fixture_fit, tall=a.tall_walls)
         scr = Screen(obj, eff, ref, fx, s=3.0, atlas=atlas)
         seqs = [dict(cost=INF, variant="idle", key=(("none", ()),), segments=[dict(kind="none", t0=0.0, t1=float(ref["t"][-1]))])]
         best = (INF, th, ref, fx, scr, seqs)
@@ -201,8 +208,12 @@ def main():
         # physics probe (module 3b): one nominal rollout per atlas patch, a single push held over the whole motion (d = -n, default
         # parameters). The K best patches join the screened sequences: this catches contacts the LP / geometry screen rejects wrongly.
         A = atlas; Tend = float(ref["t"][-1]); cand = []
+        p0, R0 = scr._state(0)[:2]
         for i in range(len(A["p"])):
-            f_ok = next((j for j in range(len(eff.faces)) if scr.push_cost[0, i, j] < INF), 0)
+            f_ok = next((j for j in range(len(eff.faces)) if scr.push_cost[0, i, j] < INF), None)
+            if f_ok is None:                       # no face passes the start-pose screen: the face whose TCP approach is most downward
+                x_, n_ = R0.apply(A["p"][i]) + p0, R0.apply(A["n"][i])
+                f_ok = int(np.argmin([eff.tcp_from_contact(f_, x_, -n_, 0.0)[1].apply([0, 0, 1.0])[2] for f_ in eff.faces]))
             cand.append(dict(cost=seqs[0]["cost"], variant="probe", segments=[dict(
                 kind="push", t0=0.0, t1=Tend, k0=0, k1=len(scr.kt) - 1, i=i, face=int(f_ok), p_obj=A["p"][i].tolist(), n_obj=A["n"][i].tolist(),
                 psi=float(scr.push_psi[0, i, f_ok]), spread=float(A["spread"][i]))]))
@@ -227,7 +238,7 @@ def main():
         bs = rng.choice(nb, size=a.pop, p=probs)
         X = np.clip(mu[bs] + sd[bs] * rng.standard_normal((a.pop, len(NAMES))), lo, hi)
         if it == 0:
-            X[:nb] = mu[:nb]; bs[:nb] = np.arange(nb)
+            k0 = min(nb, a.pop); X[:k0] = mu[:k0]; bs[:k0] = np.arange(k0)
         plans = [build_plan(X[i], seqs[bs[i]], obj, a.force_ctl, a.recover, "long" if a.long_budget else "short") for i in range(a.pop)]
         seeds = rng.integers(0, 10 ** 6, a.pop)
         trs = pool.run([(p, int(sd_), 0.5) for p, sd_ in zip(plans, seeds)])

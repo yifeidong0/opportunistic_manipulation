@@ -65,3 +65,23 @@ Authoritative report: `docs/gct/REPORT.md` (page https://claude.ai/artifact/3UtT
 - Demo selection now requires ≥ 1/12 strict and, for wall / corner / stop students, measured fixture force; the bowl demo therefore shows only the
   two grasping plans until a non-prehensile plan tilts the bowl.
 - Queued (front of `jobs/gct_main.txt`): _v7 for the eight bowl wall / corner / stop students and the six in-place cylinder students.
+
+## 2026-10-27 09:55–10:40 — strict cost, YCB tools as mesh tools, slide-under approach
+- v7 bowl results: push_wall chose a probe patch that does **not** tilt the bowl (12/12 mean-error, 0/12 strict, largest error 52–53°, no wall
+  contact) — the cost rewards skipping the tilt (DTW squeezes the tilt into a few frames). push_corner, spatula_wall, hook_wall: spatula_wall
+  is the first non-prehensile bowl plan with strict successes (2/12, largest error 28° and 29°, wall touched on 15 % / 3 % of their frames;
+  probe patch 26); hook_wall 0/12 strict (40–57°, wall touched 11–75 %).
+- `plan.py --strict-cost`: hinge terms at the strict limits, 3 × (largest rotation error − 30°)/10 + 3 × (largest position error − 5 cm)/2.
+  v8 = v7 + strict cost (eight bowl students, six in-place cylinder students).
+- YCB tools (user request: "pan to scoop the cylinder up against the wall"): `scripts/gct/build_ycb_tools.py` (ported from the basketball-step
+  branch) builds convex collision parts for 033 spatula and 029 plate (scans) and a lid-free 027 skillet proxy (r 13.7 cm, rim 8.4 cm, 0.95 kg;
+  the scan has its lid on). `effectors.YCB_TOOLS`: rigid mount on the TCP (pan and spatula at the handle, plate by a top-down rim pinch);
+  working faces = clusters of the outer surface by position and normal (13–14 per tool); students pan / plate / yspatula × wall / corner.
+- Slide-under approach (`--slide`, controller `_slide_under`): a contact on the object's underside while it rests on the table is approached
+  edge-first along the table, the working face pitched 12° (leading edge on the table, face as a ramp), toward the nearest wall.
+  `--tall-walls`: walls touch the start footprint and are higher than the reference path.
+- Scoop tests (YCB spatula, cylinder, one underside contact, nominal start): with the fitted wall (10 cm away) nothing holds the cylinder;
+  with the tall start wall the blade slides in along the table but meets the cylinder's vertical side above the table — it pushes and tips the
+  cylinder over instead of wedging under its flat base. No lift (0–4 cm vs the teacher's 18 cm). Scooping an upright flat-bottomed cylinder
+  probably needs it tipped first (a gap under the base), i.e. a two-contact sequence; queued the YCB students (v9) to let the probe and CEM
+  search, without expecting a scoop.

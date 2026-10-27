@@ -21,6 +21,7 @@ from bdex.gct.motion import wxyz_to_R
 
 POS_STEP, ROT_STEP = 0.02, 0.08
 DT = 0.05
+SLIDE_PITCH, SLIDE_LEN = np.deg2rad(12.0), 0.10          # slide-under approach: ramp pitch of the working face, insertion length
 
 
 def _act(p_now, R_now, p_goal, R_goal, jaw, gain=TRACK_GAIN):
@@ -60,6 +61,8 @@ class Tracker:
         # restarted from the current reference time: re-anchor on the measured pose, re-approach the same contact (at most twice)
         self.recover = bool(plan.get("recover", False)); self.lost = 0; self.n_recover = 0; self.recoveries = 0
         self.body_min = {}
+        self.fixtures = list(fixtures)
+        self.slide = bool(plan.get("slide", False)); self.slides = 0      # plan["slide"]: slide-under approach for underside contacts
 
     # ------------------------------------------------------------------ helpers
     def _anchor(self, m, seg):
@@ -103,6 +106,41 @@ class Tracker:
         low = float(Rt.apply(self.eff.body)[:, 2].min())
         return max(top, self.fx_top) + 0.04 - low
 
+    def _slide_under(self, seg, m, g_p, g_R):
+        """Slide-under approach for a contact on the object's underside while it rests on the table (world normal pointing
+        down, contact within 1 cm of the table): the effector comes in edge-first along the table, pitched by SLIDE_PITCH so
+        its leading edge touches the table first and its working face forms a ramp, and slides SLIDE_LEN under the object
+        (toward the nearest fixture, which holds the object, if there is one). Returns waypoints or None."""
+        Rm = wxyz_to_R(m["q"]); n_w = Rm.apply(seg["n_obj"]); c_w = Rm.apply(seg["p_obj"]) + m["p"]
+        if n_w[2] > -0.7 or c_w[2] > 0.01:
+            return None
+        face = self.eff.faces[seg["face"]]
+        h = g_R.apply(face["p"]); h[2] = 0.0
+        if np.linalg.norm(h) < 0.03:                                # the face is not ahead of the TCP (e.g. the jaw tip): no slide
+            return None
+        h /= np.linalg.norm(h)
+        if self.fixtures:                                           # turn about the vertical so the slide goes toward the nearest wall
+            best = None
+            for f in self.fixtures:
+                c, hf = np.asarray(f["center"]), np.asarray(f["half"])
+                q = np.clip(m["p"], c - hf, c + hf); v = q - m["p"]; v[2] = 0.0
+                if np.linalg.norm(v) > 1e-6 and (best is None or np.linalg.norm(v) < np.linalg.norm(best)):
+                    best = v
+            if best is not None:
+                w = best / np.linalg.norm(best)
+                ang = np.arctan2(np.cross(h, w)[2], h @ w)
+                Rz = R.from_rotvec([0, 0, ang]); g_R = Rz * g_R; g_p = c_w + Rz.apply(g_p - c_w); h = w
+        a = np.cross(h, [0, 0, -1.0]); a /= np.linalg.norm(a)
+        Rr = R.from_rotvec(SLIDE_PITCH * a) * g_R                   # leading edge (along h) dips toward the table
+        fp = Rr.apply(face["p"]); B = Rr.apply(self.eff.body)
+        tool = B[np.linalg.norm(self.eff.body, axis=1) > 0.05] if (np.linalg.norm(self.eff.body, axis=1) > 0.05).any() else B
+        goal = np.array([c_w[0] - fp[0], c_w[1] - fp[1], 0.0015 - tool[:, 2].min()])
+        # start clear of the object: the tool's reach ahead of the face plus the object's extent ahead of the contact, + margin
+        X = Rm.apply(self.obj.hull_pts) + m["p"]
+        L = max(SLIDE_LEN, float(((tool - fp) @ h).max()) + float(((X - c_w) @ h).max()) + 0.02)
+        pre = goal - L * h
+        return [(pre, Rr, 0.12, 50), (goal, Rr, 0.03, int(L / 0.03 / DT) + 40)], (pre, Rr)
+
     def _start_segment(self, m):
         seg = self.segs[self.k]
         for a in ("R_obj_tcp", "R_fix"):
@@ -117,6 +155,10 @@ class Tracker:
             g_p, g_R, d = self._push_target(seg["t0"], seg, m, lead=False)
             pre = g_p - 0.03 * d
             eng = [(g_p, g_R, 0.04, 30)]
+            sl = self._slide_under(seg, m, g_p, g_R) if self.slide else None
+            if sl is not None:
+                eng, (pre, g_R) = sl[0][1:] + eng, sl[1]
+                self.slides += 1
         else:
             p_r, R_r = self._ref_anch(seg["t0"], seg)
             gp, gR = self.eff.tcp_grasp(R_r.apply(seg["p_obj"]) + p_r, R_r.apply(seg["axis_obj"]), seg.get("psi", 0.0))
@@ -239,6 +281,6 @@ def run_episode(env, eff, obj, ref, plan, fixtures=(), max_steps=1200, f_unsafe=
         if tr.done:
             break
     out = {k: np.asarray(v) for k, v in trace.items() if k != "phase"}
-    out["phase"] = np.asarray(trace["phase"]); out["fail"] = fail; out["steps"] = t + 1
+    out["phase"] = np.asarray(trace["phase"]); out["fail"] = fail; out["steps"] = t + 1; out["slides"] = tr.slides
     out["t"] = np.arange(len(out["p"])) * DT
     return out
