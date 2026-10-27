@@ -107,6 +107,7 @@ class Effector:
                      ("side+y", [0, hi[1], z_face], [0, 1.0, 0], 0.016), ("side-y", [0, lo[1], z_face], [0, -1.0, 0], 0.016),
                      ("side+x", [hi[0], 0, z_face], [1.0, 0, 0], 0.016), ("side-x", [lo[0], 0, z_face], [-1.0, 0, 0], 0.016)]
             self.mu = 1.0                                           # pad (2.0) against object (0.5), PhysX average
+            self.torsion_r = 0.015                                  # finger links have a 1.5 cm torsional patch (robot.py): soft-finger contact
         else:
             boxes, _ = tool_boxes(self.tool_id)
             for c, Rb, h, role in boxes:
@@ -123,6 +124,7 @@ class Effector:
                         if not occl and size > 0.002:
                             faces.append((f"{role}{'+-'[sgn < 0]}{'xyz'[ax]}", p, n, size))
             self.mu = 0.55                                          # tool (0.6) against object (0.5)
+            self.torsion_r = 0.0                                    # tool links: point contacts
         self.faces = [dict(name=f[0], p=np.asarray(f[1], float), n=np.asarray(f[2], float), size=f[3]) for f in faces]
         self.body = np.concatenate(body, 0)
 

@@ -109,11 +109,24 @@ def from_video(name, hz=50.0):
     v, om, a, al = kinematics(t, pos, quat, win_s=0.5)
     W = np.concatenate([obj.mass * a, (obj.inertia @ al.T).T], 1)
     manip = (z["n_rim_arcs"][ok] > 0) if "n_rim_arcs" in z.files else z["finger_contact"][ok].any(1)
+    # fingertip contacts from skin pressing on the rim (scripts/gct/ball_overlay.py): points on the ball's equator (palm normal = z)
+    # at the contact's image angle, in the ball frame; MediaPipe fingertips are unreliable on this palm-facing view
+    cfile = TEACHERS / "ball_video" / "contacts.npz"
+    if cfile.exists():
+        A = np.load(cfile)["finger_angle_world"][: len(z["t"])][ok]
+        Rq = wxyz_to_R(continuous_quat(z[qk][ok]))
+        co_all = np.full((len(A), A.shape[1], 3), np.nan)
+        for i in range(len(A)):
+            a = A[i][~np.isnan(A[i])]
+            if len(a):
+                co_all[i, :len(a)] = Rq[i].inv().apply(np.stack([np.cos(a), np.sin(a), np.zeros_like(a)], 1) * obj.radius)
+    else:
+        co_all = z["contact_obj"][ok]
     sl = _trim(t, pos, quat, eps_p=0.004, eps_r=np.deg2rad(6))
     t_offset = float(t[sl][0] + z["t"][ok][0])
     t, pos, quat, W, manip = t[sl] - t[sl][0], pos[sl], quat[sl], W[sl], manip[sl]
     ti = np.arange(0, t[-1] + 1e-9, 1.0 / hz); idx = np.searchsorted(t, ti).clip(0, len(t) - 1)
-    co = z["contact_obj"][ok][sl]
+    co = co_all[sl]
     ref = dict(t=ti, pos=pos[idx], quat=continuous_quat(quat[idx]), W=W[idx], manip=manip[idx],
                contact_obj=[co[i][~np.isnan(co[i]).any(1)] for i in idx])
     ref["pos"][:, 2] = obj.radius                                     # resting height on the student's table

@@ -1,3 +1,6 @@
+> **2026-10-27 08:45.** This report covers the (W, V, M) stage up to 2026-10-26 noon and stays the source of page 9fa8YZJc8KcD8X68VL6i6e. The next stage
+> (geometry-general planner, four teachers, information ablation) has its own report `docs/gct/REPORT.md` and page 3UtTTLpcHbiRZeUN94XTPv.
+
 # Borrowed Dexterity: functional contact redistribution from dexterous hands to simple grippers — research report
 
 *Status 2026-10-26 12:20 CET. Authoritative source for the web page (`results/wvm_site`). Every number below is measured in simulation on held-out starts unless marked as literature or inference. Logs: `RESULTS_WVM.md` (chronological), `RESULTS_DEXCANVAS.md`, `RESULTS_ZH.md`; method as implemented: `METHOD.md` §10.*

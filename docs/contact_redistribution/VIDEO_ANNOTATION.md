@@ -1,3 +1,10 @@
+> **Status 2026-10-27 08:45.** First real human video used as a teacher: `video/inhand-reorient.mp4` (ball 6.5 cm, 250 g, 360° turn). Pipeline:
+> `scripts/gct/track_ball.py` (circle fit, sphere back-projection of tracked features, Kabsch + RANSAC against keyframes, SIFT loop closure → +363°),
+> `scripts/gct/ball_overlay.py` (contacts = skin pressing on the rim, runs ≤ 40° are fingertips; MediaPipe fingertips were wrong on this palm-facing
+> view and are not used). The camera faces the palm, so the palm is mapped to the table. Result videos (`scripts/gct/render_result.py`): teacher
+> left, student right (three cameras, the most visible one as the main view), orange outline = teacher object pose at the aligned instant, orange dots
+> = teacher hand contacts on the student object, blue = robot force, green = fixture force only when touched, V/M/W plots on the DTW-aligned axis.
+
 > **Status 2026-10-25.** Still no real overhead cuboid videos. The primary teacher source became the DexCanvas dataset (MANO replays with
 > measured contact forces; importer `src/bdex/contact_redistribution/dexcanvas_import.py`, scan in `results/dexcanvas/scan.csv`). The schema below
 > stays the contract for real overhead videos if they arrive. Teacher rule from the user (2026-10-25): only non-prehensile table-top demonstrations

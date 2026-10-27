@@ -1,3 +1,24 @@
+# HANDOFF — 2026-10-27 08:45 CET (GCT stage, supersedes every header below)
+
+GCT stage: method `METHOD.md` §11, report `docs/gct/REPORT.md` (authoritative for page https://claude.ai/artifact/3UtTTLpcHbiRZeUN94XTPv, v3 published
+04:00), log `docs/gct/RESULTS_GCT.md`, Chinese `RESULTS_ZH.md` §14, commands `README.md` (last section). Main results: cube 6 students ≥ 6/12 strict,
+bowl and cylinder 2 each (grasping only), ball 0 (grasp-twist 4/12 mean-error); information ablation: teacher trajectory necessary where the goal does not
+imply the path (0/108 vs 23/108 strict), M neutral, W harmful.
+Running (queue `jobs/gct_main.txt`, manager `bdex-queue-gct-main19`, 3 parallel): _v6 non-prehensile bowl students (whole-motion cost, fitted walls),
+_v6 in-place cylinder and ball students, then information-ablation seed 1 (_fl), then the rest of A. User feedback to honour (memory
+`demo-feedback-gct.md`): demo shows only working plans with real contact; no wrong overlays; prefer non-prehensile wall/tool strategies for cylinder
+and bowl; avoid occlusion. Next: when _v6 finishes, `python scripts/gct/render_pending.py --best-per-student`, reel, `bash scripts/gct/build_page.sh`,
+publish with the media listed in the page; update `docs/gct/results_text.md` (narrative) by hand.
+
+# HANDOFF — 2026-10-27 04:30 CET (GCT stage; supersedes every header below)
+
+New stage: geometry-general contact transfer (`src/bdex/gct`, `scripts/gct`, report `docs/gct/REPORT.md`, log `docs/gct/RESULTS_GCT.md`, page
+https://claude.ai/artifact/3UtTTLpcHbiRZeUN94XTPv built by `scripts/gct/build_page.sh`). Four teachers (DexCanvas 9611 tumble, 82452 cylinder,
+94789 bowl, human ball video), 11 students each, four execution variants, information ablation (goal / V / V+M / V+M+W). Running: one queue
+(`jobs/gct_main.txt`, manager unit `bdex-queue-gct-main11`, 4 parallel × 4 workers): D contact recovery, then ablation seed 1, then the rest of A.
+After it finishes: `python scripts/gct/render_pending.py --best-per-student`, `python scripts/gct/grid.py reel --out results/gct/media/reel.mp4`,
+`bash scripts/gct/build_page.sh`, publish `results/gct_site/index.html` with the media listed by `grep -o 'media/[^"]*' results/gct_site/index.html`.
+
 # HANDOFF — 2026-10-26 11:15 CET (morning session; supersedes every header below)
 
 Read `REPORT.md` first. New this morning: clips draw measured fixture forces (green arrows; `<clip>.json` per render) and captions state

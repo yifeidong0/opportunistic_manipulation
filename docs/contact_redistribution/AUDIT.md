@@ -1,3 +1,12 @@
+> **2026-10-27 08:45 — GCT stage.** New package `src/bdex/gct/` (objects, motion, reference, effectors, env GCT-v0, controller, planner, students) and
+> `scripts/gct/`; it does not touch the code audited below. It removes the six box-specific assumptions of the previous planner: contacts as
+> (face, s, h) → mesh atlas patches with continuous surface offsets; push directions bound to six face normals → d = R(−n + a t1 + b t2); pivot from
+> bounding-box edges → environment contacts recomputed from the mesh per keyframe; no contact change inside a phase → contact fixed on the object
+> and segments switch contacts; one primitive per phase with fixed K → Viterbi sequences; robot/wall/corner flags → per-frame mode signature.
+> Defects found in the new code and fixed: read-only trimesh arrays passed to SciPy (grasp screen crash), episode budget cutting off lagging
+> rollouts, mean-error success hiding skipped excursions (strict criterion), sparse tool collision points (1 cm spacing now), memory overlap of
+> parallel queues (systemd-oomd kills).
+
 > **2026-10-25 21:10:** audit of the reused code unchanged. New modules since the audit: `contact_redistribution/{dexcanvas_import, wrench, wvm, contacts,
 > feasibility}.py` (DexCanvas import, wrench screen, (W,V,M) extraction, contact atlas, LP relaxation), `planner.py` `wvm_*` arms with a per-rollout
 > success log, `sim_pool.py` z-axis goals and atlas threading, `executor.py` world-aware faces / top press / elevation / mesh patches / force stop for

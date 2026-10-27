@@ -59,3 +59,24 @@ python scripts/contact_redistribution/process_figures.py results/contact_redistr
 python scripts/contact_redistribution/compose_grid.py --out results/wvm/grid_x.mp4 --title "..." clip1.mp4:label1 clip2.mp4:label2
 python scripts/contact_redistribution/e1_compare.py; python scripts/contact_redistribution/e3_summary.py
 ```
+
+
+## Geometry-general contact transfer (GCT, 2026-10-26/27)
+
+Env `opman` (CPU PhysX, `render_backend="sapien_cpu"`); jobs through `scripts/guard/launch.sh` / `queue.py` (≤ 3 parallel × 4 workers, ~0.8 GB per worker).
+
+```bash
+# teachers (DexCanvas references; the ball video: tracker in env bball, then overlay + reference)
+PYTHONPATH=src python scripts/gct/extract_teachers.py                     # cube_tumble cyl_lift bowl_tilt
+PYTHONPATH=src python scripts/gct/track_ball.py                           # conda bball (MediaPipe); results/gct/teachers/ball_video
+PYTHONPATH=src python scripts/gct/ball_overlay.py && PYTHONPATH=src python scripts/gct/extract_teachers.py ball_spin
+# one student: screen (modules 2-3) + CEM in physics (module 4) + 12 held-out starts -> results/gct/runs/<teacher>/<student>/<arm>_s<seed>[_tag]
+PYTHONPATH=src python scripts/gct/plan.py --teacher cube_tumble --student push_wall --arm VM --seed 0 --workers 4 \
+    [--force-ctl] [--recover] [--long-budget] [--no-grasp --fixture-fit --project|--project-table|--inplace --min-seg 0.4 --max-cost] --tag _x
+# result video (teacher | student + V/M/W plots), student-only clip, grids, reel, tables, page
+PYTHONPATH=src python scripts/gct/render_result.py results/gct/runs/<teacher>/<student>/<run>
+PYTHONPATH=src python scripts/gct/render_pending.py --best-per-student    # missing clips + per-teacher grids (working plans only)
+PYTHONPATH=src python scripts/gct/grid.py reel --out results/gct/media/reel.mp4
+bash scripts/gct/build_page.sh                                            # summarize + figures + results/gct_site (publish index.html + media)
+```
+Students: `src/bdex/gct/students.py:STUDENTS` (14). Arms: goal | V | VM | VMW. Queue file: `jobs/gct_main.txt`.

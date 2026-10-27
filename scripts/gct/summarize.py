@@ -68,6 +68,33 @@ def plan_str(k):
     return " → ".join(out) or "wait"
 
 
+VARIANT_NAME = {"": "fixed depth", "fc": "force-regulated", "rc": "contact recovery", "fl": "force, long budget", "v2": "non-prehensile, fitted walls",
+                "v3": "non-prehensile, table + walls", "v4": "non-prehensile, merged segments", "v5": "non-prehensile, in place", "v6": "non-prehensile, whole-motion cost"}
+NONPREHENSILE_FIRST = ("cyl_lift", "bowl_tilt")
+
+
+def demo_selection(rows, t, media=None, need_clip=True):
+    """Students shown in the demo for teacher t: per student the best plan (strict, then mean-error successes, then V score) among
+    V + M seed-0 plans that have a rendered clip; only plans that work (>= 1/12 strict or >= 4/12 mean-error); for the cylinder
+    and the bowl, grasping plans are left out when at least two non-prehensile plans work."""
+    media = media or MEDIA
+    best = {}
+    for r in rows:
+        if r["teacher"] != t or r["arm"] != "VM" or r["seed"] != 0:
+            continue
+        if need_clip and not (media / f"{t}__{r['student']}__{r['name']}_student.mp4").exists():
+            continue
+        k = r["student"]
+        if k not in best or (r["strict"], r["succ"], r["V"]) > (best[k]["strict"], best[k]["succ"], best[k]["V"]):
+            best[k] = r
+    ok = [r for r in best.values() if r["strict"] >= 1 or r["succ"] >= 4]
+    if t in NONPREHENSILE_FIRST:
+        np_ok = [r for r in ok if "grasp" not in r["kinds"]]
+        if len(np_ok) >= 2:
+            ok = np_ok
+    return sorted(ok, key=lambda r: (-r["strict"], -r["succ"], -r["V"]))
+
+
 def get(rows, **kw):
     return [r for r in rows if all(r[k] == v for k, v in kw.items())]
 
@@ -87,28 +114,29 @@ def main():
     rows = load(); DOC.mkdir(parents=True, exist_ok=True)
     (REPO / "results/gct/summary.json").write_text(json.dumps(rows, indent=1, default=float))
     # ---------------- per teacher: every student, three execution variants (fixed depth, force-regulated, fixed depth + contact recovery)
-    VAR = [("", "fixed depth"), ("fc", "force-regulated"), ("rc", "contact recovery"), ("fl", "force-regulated, long budget")]
+    VAR = [("", "fixed depth"), ("fc", "force-regulated"), ("rc", "contact recovery"), ("fl", "force-regulated, long budget"), ("v2", "non-prehensile, fitted walls")]
     md = []
     for t in TEACHERS:
         studs = sorted({r["student"] for r in get(rows, teacher=t, arm="VM", seed=0)})
         if not studs:
             continue
         md.append(f"::: details All {len(studs)} student strategies for the {TNAME[t]} (teacher V + M, seed 0, 12 held-out starts per plan)")
-        md.append("| student (effector, fixtures) | fixed depth | force-regulated | contact recovery | force, long budget | best: strict success | V score | mean pose error | largest error | M agreement | W score | contact sequence (best) | fixture contact (best) |")
-        md.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+        md.append("| student (effector, fixtures) | fixed depth | force-regulated | contact recovery | force, long budget | non-prehensile, fitted walls | best (any variant): strict success | V score | mean pose error | largest error | M agreement | W score | contact sequence (best) | fixture contact (best) |")
+        md.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         lines = []
         for st in studs:
             V = {tag: one(rows, teacher=t, student=st, arm="VM", seed=0, tag=tag) for tag, _ in VAR}
-            r = max([x for x in V.values() if x], key=lambda x: (x["succ"], x["V"]))
+            allv = [x for x in get(rows, teacher=t, student=st, arm="VM", seed=0)]
+            r = max(allv, key=lambda x: (x["strict"], x["succ"], x["V"]))
             cell = lambda x: "%d/%d" % (x["succ"], x["n"]) if x else "–"
-            lines.append((r["succ"] + r["V"], "| %s | %s | %s | %s | %s | %d/%d | %.2f | %.1f cm, %.0f° | %.1f cm, %.0f° | %.0f %% | %.2f | %s | %s |" % (
-                r["label"], cell(V[""]), cell(V["fc"]), cell(V["rc"]), cell(V["fl"]), r["strict"], r["n"], r["V"], r["pos"], r["rot"], r["maxpos"], r["maxrot"], 100 * r["M"], r["W"],
+            lines.append((r["succ"] + r["V"], "| %s | %s | %s | %s | %s | %s | %d/%d | %.2f | %.1f cm, %.0f° | %.1f cm, %.0f° | %.0f %% | %.2f | %s | %s |" % (
+                r["label"], cell(V[""]), cell(V["fc"]), cell(V["rc"]), cell(V["fl"]), cell(V["v2"]), r["strict"], r["n"], r["V"], r["pos"], r["rot"], r["maxpos"], r["maxrot"], 100 * r["M"], r["W"],
                 plan_str(r["kinds"]), fx_str(r))))
         md += [l for _, l in sorted(lines, key=lambda x: -x[0])]
         md.append(":::"); md.append("")
     (DOC / "results_A.md").write_text("\n".join(md))
     # ---------------- headline
-    md = ["| teacher | students planned | students tracking the teacher on ≥ 1 of 12 held-out starts (depth / force / recovery / force + long budget) | best student (variant, held-out success, mean pose error) | students with ≥ 6/12 (any variant) | students with ≥ 6/12 strict (max error ≤ 5 cm, 30°) |",
+    md = ["| teacher | students planned | students tracking the teacher on ≥ 1 of 12 held-out starts (depth / force / recovery / force + long budget / non-prehensile fitted walls) | best student (variant, held-out success, mean pose error) | students with ≥ 6/12 (any variant) | students with ≥ 6/12 strict (max error ≤ 5 cm, 30°) |",
           "|---|---|---|---|---|---|"]
     for t in TEACHERS:
         R = {tag: get(rows, teacher=t, arm="VM", seed=0, tag=tag) for tag, _ in VAR}
@@ -133,6 +161,8 @@ def main():
             ka, kc, n = sum(a["succ"] for a, _ in pairs), sum(c["succ"] for _, c in pairs), sum(a["n"] for a, _ in pairs)
             lines.append("- %s vs fixed depth, %d paired plans (same teacher and student): held-out success %d/%d vs %d/%d; better on %d plans, worse on %d (sign test p = %.2g)." % (
                 name, len(pairs), kc, n, ka, n, b, w, sign_p(b, w)))
+    if lines:
+        lines.append("- The contact-recovery and long-budget variants also ran with the 3× episode budget, so their comparison with fixed depth mixes the execution change with the budget change; only robust-selection fixed-depth plans are paired.")
     (DOC / "results_exec.md").write_text("\n".join(lines) + "\n" if lines else "Execution-variant comparison pending.\n")
     # ---------------- information ablation (force-regulated executor)
     md = ["| teacher | information given to the planner | plans | held-out success (pooled, Wilson 95 %) | strict success (max error ≤ 5 cm, 30°) | V score | mean pose error | largest pose error | M agreement | W score |", "|---|---|---|---|---|---|---|---|---|---|"]
@@ -198,26 +228,19 @@ def main():
         R = get(rows, teacher=t, arm="VM", seed=0)
         if not R:
             continue
-        bestR = {}
-        for r in R:
-            if not (MEDIA / f"{t}__{r['student']}__{r['name']}.mp4").exists():
-                continue
-            if r["student"] not in bestR or (r["succ"], r["V"]) > (bestR[r["student"]]["succ"], bestR[r["student"]]["V"]):
-                bestR[r["student"]] = r
-        R = list(bestR.values())
+        R = demo_selection(rows, t)
         md.append(f"#### {TNAME[t]}")
         g = MEDIA / f"grid_{t}.mp4"
         if g.exists():
-            md.append(f"@video[results/gct/media/grid_{t}.mp4](Every student strategy planned for the {TNAME[t]}, one cell each with its best execution variant and held-out score; top left is the teacher. Orange outline: the teacher's object pose at the aligned instant. Blue: student object path and robot force. Green: fixture force, drawn only when the fixture is touched.)")
-        R.sort(key=lambda r: (-r["succ"], -r["V"]))
+            md.append(f"@video[results/gct/media/grid_{t}.mp4](Student strategies that reproduce the {TNAME[t]} (at least 1 of 12 held-out starts under the strict criterion or 4 of 12 under the mean-error criterion), one cell each with its best execution variant; students that failed are only in the table below. For the cylinder and the bowl, grasping students are left out when two non-prehensile students work. Top left is the teacher. Orange outline: the teacher's object pose at the aligned instant. Blue: student object path and robot force. Green: fixture force, drawn only when the fixture is touched.)")
         shown = 0
         for r in R:
             v = MEDIA / f"{t}__{r['student']}__{r['name']}.mp4"
-            if not v.exists() or shown >= 2:
+            if not v.exists() or shown >= 3:
                 continue
             fx = "" if fx_str(r) == "–" else (" The fixture is never touched." if fx_str(r) == "never touched" else " The fixture carries force on %d frames of this rollout." % r["fixture_frames"])
             md.append("@video[results/gct/media/%s__%s__%s.mp4](Teacher (left) and student (right): %s, %s executor, contact sequence %s; held-out success %d/%d, mean pose error %.1f cm / %.0f°, M agreement %.0f %%, W score %.2f.%s The clip is the plan's nominal start; the plots share the DTW-aligned time axis, the red line is the current frame.)" % (
-                t, r["student"], r["name"], r["label"], {"fc": "force-regulated", "rc": "contact-recovery", "fl": "force-regulated, long-budget", "": "fixed-depth"}[r["tag"]], plan_str(r["kinds"]), r["succ"], r["n"], r["pos"], r["rot"], 100 * r["M"], r["W"], fx))
+                t, r["student"], r["name"], r["label"], VARIANT_NAME[r["tag"]], plan_str(r["kinds"]), r["succ"], r["n"], r["pos"], r["rot"], 100 * r["M"], r["W"], fx))
             shown += 1
         md.append("")
     (DOC / "results_videos.md").write_text("\n".join(md))

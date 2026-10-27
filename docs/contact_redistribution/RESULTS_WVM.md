@@ -648,3 +648,28 @@ per-frame maximum: up to 9 mm with the bug, ≤ 0.5 mm with the fix except traj_
 all eight hand shapes and the official replay code are now on disk. The research page's teacher halves (demo_*.mp4, grids) and the
 DexCanvas gallery before 18:40 show scrambled fingers; contact points, forces and object motion in them were correct, and no planner input
 used the URDF hand (constraints come from object poses and dataset contacts).
+
+## 2026-10-26 20:40 – 2026-10-27 08:45: geometry-general contact transfer (GCT) stage
+
+New stage with its own report, log and page (`docs/gct/REPORT.md`, `docs/gct/RESULTS_GCT.md`, https://claude.ai/artifact/3UtTTLpcHbiRZeUN94XTPv);
+method in `METHOD.md` §11. Teachers: DexCanvas 9611 (cube tumble), 82452 (cylinder pick-swing-place), 94789 (bowl drag and rim tilt) and a human video
+(ball 360° turn, `video/inhand-reorient.mp4`). 11 student embodiments per teacher (jaw with and without grasping, mounted spatula / hook / rod, wall,
+corner, 6 mm stop), up to five execution variants, 12 held-out starts per plan, scored against the teacher's object trajectory (DTW pose error; strict =
+largest error ≤ 5 cm and 30°).
+
+- Students with ≥ 6/12 strict successes: cube 6 (jaw grasp 12/12, rod in a corner 10/12, pushes with a wall 9/12, hook 8/12, spatula with a wall 7/12,
+  hook with a wall 6/12); bowl 2 (both by grasping; pushing and tool students pass the mean-error criterion — up to 12/12 — but never tilt the bowl,
+  largest error 35–58° against the 55° tilt); cylinder 2 (jaw grasp 11/12, jaw with a wall 9/12); ball 0 (jaw grasp-and-twist 4/12 under the
+  mean-error criterion: follows the full turn, ends 18–21° off against a 15° tolerance).
+- Information ablation (force-regulated, long budget; seed 0 complete, seed 1 running): on the teachers whose path the goal does not imply (ball,
+  cylinder, bowl) the goal-only planner never reproduces the motion (0/108 strict rollouts, 0/9 plans), the teacher's trajectory does (V 23/108, 2/9
+  plans); M adds nothing measurable, W lowers it (13/108). On the cube the goal pose nearly fixes the path and goal-only is as good. Video teacher: jaw
+  student 4/12 with the planner-found wrench, 0/12 with the video's Newton–Euler wrench as a target.
+- Bugs found and fixed during the stage: read-only trimesh arrays in SciPy (grasp runs crashed), episode budget cut off lagging rollouts (ball 14/15,
+  cylinder 12/14, bowl 6/13 nominal rollouts — long budget from 00:30), mean-error success hid skipped excursions (strict criterion added),
+  systemd-oomd killed jobs when parallel queues overlapped (parallel ≤ 3 × 4 workers from 07:45).
+- User feedback 07:00–08:30 and response: wrong MediaPipe fingertips on the ball overlay (replaced by rim-skin fingertip contacts); students whose tool
+  never touches the object shown as strategies (demo now shows only working plans); bowl hidden by the arm (three-camera view selection); wish for
+  non-prehensile cylinder and bowl strategies with walls / tools. Non-prehensile cylinder: 0/12 in every variant so far (fitted walls, reference projected
+  onto wall or table, merged segments, in-place swing) — without a grasp the cylinder cannot be carried, and once tipped it rolls away. Non-prehensile
+  bowl with the whole-motion cost and a fitted wall: running.

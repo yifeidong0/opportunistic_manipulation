@@ -22,9 +22,10 @@ from bdex.gct.effectors import Effector
 from bdex.gct.motion import R_to_wxyz, mode_labels, similarity, tracking_success, wxyz_to_R
 from bdex.gct.objects import REPO, load_object
 from bdex.gct.planner import INF, Screen
-from bdex.gct.students import STUDENTS, Pool, place_fixtures, start_xy_for
+from bdex.gct.students import STUDENTS, Pool, fixture_fit, place_fixtures, project_inplace, project_table, project_to_walls, start_xy_for
 
 NS = 12                                   # max contact segments per plan
+MAXCOST = False                           # --max-cost: add the largest DTW error to the tracking cost
 SEG_P = ["du", "dv", "a1", "a2", "depth", "dpsi", "beta"]
 LO = dict(s=1.5, lead=0.0, k_fb=0.0, du=-1.5, dv=-1.5, a1=-0.7, a2=-0.7, depth=0.0, dpsi=-0.8, beta=0.0)
 HI = dict(s=5.0, lead=0.3, k_fb=1.5, du=1.5, dv=1.5, a1=0.7, a2=0.7, depth=0.02, dpsi=0.8, beta=1.0)
@@ -97,6 +98,8 @@ def score(tr, obj, T, arm, ref_exec):
         c = 100 * dp / 3 + np.degrees(dr) / 15 + pen
     else:
         c = sim["pos_err_cm"] / 3 + sim["rot_err_deg"] / 20 + sim["final_pos_cm"] / 3 + sim["final_rot_deg"] / 15 + pen
+        if MAXCOST:                                  # follow the whole motion: the largest error along the path counts too
+            c += max(0.0, sim["max_pos_cm"] - 2.0) / 3 + max(0.0, sim["max_rot_deg"] - 15.0) / 15
         if arm in ("VM", "VMW"):
             c += 3 * (1 - sim["M_score"])
         if arm == "VMW":
@@ -114,26 +117,48 @@ def main():
     ap.add_argument("--pop", type=int, default=32); ap.add_argument("--iters", type=int, default=8); ap.add_argument("--elite", type=int, default=6)
     ap.add_argument("--workers", type=int, default=6); ap.add_argument("--heldout", type=int, default=12)
     ap.add_argument("--thetas", default="0,90,180,270"); ap.add_argument("--tag", default="")
+    ap.add_argument("--fixture-fit", action="store_true", help="walls at the extreme of the reference's swept volume; yaw candidates = the 4 of 24 whose walls support most of the motion")
+    ap.add_argument("--no-grasp", action="store_true", help="non-prehensile: the jaw may not grasp")
+    ap.add_argument("--max-cost", action="store_true", help="add the largest error along the aligned path to the cost (follow brief excursions)")
+    ap.add_argument("--min-seg", type=float, default=0.0, help="merge contact segments shorter than this (teacher time, s)")
+    ap.add_argument("--inplace", action="store_true", help="keep the teacher's orientation profile, pivot about the lowest point, lowered onto the table")
+    ap.add_argument("--project-table", action="store_true", help="lower the lifted part of the reference onto the table (non-prehensile students)")
+    ap.add_argument("--project", action="store_true", help="shift the off-table part of the reference onto the walls (students.project_to_walls)")
     ap.add_argument("--long-budget", action="store_true", help="3x episode budget (see students.episode_steps)")
     ap.add_argument("--recover", action="store_true", help="contact recovery: restart a segment whose object is lost (see controller)")
     ap.add_argument("--force-ctl", action="store_true", help="push segments regulate a target force (2 + 1150 x depth N) instead of a fixed depth")
     a = ap.parse_args()
+    global MAXCOST
+    MAXCOST = a.max_cost
     t_start = time.time()
     st = STUDENTS[a.student]
     ref0, meta = rf.load(a.teacher); obj = load_object(meta["object"])
-    eff = Effector(st["effector"])
+    eff = Effector("jaw_push" if (a.no_grasp and st["effector"] == "jaw") else st["effector"])
     out = REPO / "results" / "gct" / "runs" / a.teacher / a.student / f"{a.arm}_s{a.seed}{a.tag}"
     out.mkdir(parents=True, exist_ok=True)
     src = goal_reference(ref0) if a.arm == "goal" else ref0
     atlas = obj.atlas(seed=0)
     # ---------------- screen over retargeting yaws (modules 2-3)
     best, scr_log = None, []
-    for th in [np.deg2rad(float(x)) for x in a.thetas.split(",")]:
+    thetas = [np.deg2rad(float(x)) for x in a.thetas.split(",")]
+    if a.fixture_fit and st["fixtures"]:
+        grid = np.deg2rad(np.arange(0, 360, 15.0))
+        _r = lambda g: (project_inplace if a.inplace else project_table)(rf.retarget(src, g, start_xy_for(src, g)), obj) if (a.project_table or a.inplace) else rf.retarget(src, g, start_xy_for(src, g))
+        fits = [fixture_fit(st["fixtures"], obj, _r(g)) for g in grid]
+        thetas = [grid[i] for i in np.argsort(fits)[::-1][:4]]
+        print("fixture fit: best yaws %s, support coverage %s" % (np.round(np.degrees(thetas)), np.round(sorted(fits)[::-1][:4], 2)), flush=True)
+    for th in thetas:
         ref = rf.retarget(src, th, start_xy_for(src, th))
-        fx = place_fixtures(st["fixtures"], obj, ref)
+        if a.inplace:
+            ref = project_inplace(ref, obj)
+        elif a.project_table:
+            ref = project_table(ref, obj)
+        fx = place_fixtures(st["fixtures"], obj, ref, fit=a.fixture_fit)
+        if a.project and fx:
+            ref = project_to_walls(ref, obj, fx)
         t0 = time.time()
         scr = Screen(obj, eff, ref, fx, s=3.0, atlas=atlas, use_M=a.arm in ("VM", "VMW"), use_W=a.arm == "VMW").run()
-        seqs = scr.sequences(B=6)
+        seqs = scr.sequences(B=6, min_seg=a.min_seg)
         c = seqs[0]["cost"] if seqs else INF
         scr_log.append(dict(theta_deg=float(np.degrees(th)), cost=c, ref_penetrates_fixture=int((~scr.ref_ok).sum()), lp_time_s=time.time() - t0,
                             n_push_feasible=[int(((scr.push_cost[k].min(1) < 1e5) & (scr.push_lp[k] < 0.5)).sum()) for k in range(len(scr.kt))],
@@ -145,7 +170,7 @@ def main():
         # no contact sequence (e.g. the goal-only reference of a motion that ends where it starts asks for no motion at all):
         # the student stays idle; evaluate that on the held-out starts like any other plan
         th = np.deg2rad(float(a.thetas.split(",")[0])); ref = rf.retarget(src, th, start_xy_for(src, th))
-        fx = place_fixtures(st["fixtures"], obj, ref)
+        fx = place_fixtures(st["fixtures"], obj, ref, fit=a.fixture_fit)
         scr = Screen(obj, eff, ref, fx, s=3.0, atlas=atlas)
         seqs = [dict(cost=INF, variant="idle", key=(("none", ()),), segments=[dict(kind="none", t0=0.0, t1=float(ref["t"][-1]))])]
         best = (INF, th, ref, fx, scr, seqs)
@@ -217,7 +242,7 @@ def main():
     summ = {k: float(np.mean([h[k] for h in H])) for k in ("V_score", "M_score", "W_score", "pos_err_cm", "rot_err_deg", "final_pos_cm", "final_rot_deg", "M_support", "M_manip", "M_rot", "W_cosF", "W_cosTau")}
     summ["success_rate"] = float(np.mean([h["success"] for h in H])); summ["n"] = len(H)
     kinds = [g["kind"] for g in best_plan["segments"]]
-    (out / "best.json").write_text(json.dumps(dict(plan=best_plan, seq_index=best_b, seq_variant=seqs[best_b]["variant"], train_cost=best_c, robust_selection=robust,
+    (out / "best.json").write_text(json.dumps(dict(plan=best_plan, seq_index=best_b, seq_variant=seqs[best_b]["variant"], train_cost=best_c, robust_selection=robust, project=bool(a.project and fx), project_table=bool(a.project_table), inplace=bool(a.inplace), no_grasp=bool(a.no_grasp),
                                                    train_sim=best_sim, nominal=nom, nominal_cost=nom_c, kinds=kinds, theta_deg=float(np.degrees(th)),
                                                    fixtures=fx, student=st, teacher_meta=meta), indent=1, default=float))
     (out / "heldout.json").write_text(json.dumps(dict(summary=summ, rollouts=H, wall_clock_s=time.time() - t_start), indent=1, default=float))

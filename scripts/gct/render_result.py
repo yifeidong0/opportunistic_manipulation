@@ -241,14 +241,14 @@ def _sight_blocked(eye, tgt, fixtures):
     return bool(fixtures) and bool(in_boxes(P, fixtures, 0.003).any())
 
 
-def camera_for(T_ref, obj, contact_dirs=None, fixtures=(), el_deg=42.0, scale=1.0):
+def camera_for(T_ref, obj, contact_dirs=None, fixtures=(), el_deg=42.0, scale=1.0, az_offset=0.0):
     """Camera on the far side of the object from where the robot touches it (the object hides the gripper tip, not the
     other way round); raised until it sees over the fixtures. Without a dominant contact side: side view from -y."""
     X = np.concatenate([wxyz_to_R(T_ref["quat"][k]).apply(obj.hull_pts) + T_ref["pos"][k] for k in range(0, len(T_ref["t"]), 5)])
     c = 0.5 * (X.min(0) + X.max(0)); ext = float(np.max(X.max(0) - X.min(0)))
-    tgt = c + [0, 0, 0.01]; d = scale * float(np.clip(1.3 * ext + 0.2, 0.3, 0.65))
+    tgt = c + [0, 0, 0.01]; d = scale * float(np.clip(1.5 * ext + 0.25, 0.35, 0.8))
     u = np.mean(contact_dirs, 0) if contact_dirs is not None and len(contact_dirs) else np.zeros(2)
-    az = float(np.arctan2(-u[1], -u[0])) if np.linalg.norm(u) > 0.01 else np.deg2rad(-90)
+    az = (float(np.arctan2(-u[1], -u[0])) if np.linalg.norm(u) > 0.01 else np.deg2rad(-90)) + az_offset
     for el in np.deg2rad(np.arange(el_deg, 76, 6)):
         eye = tgt + d * np.array([np.cos(el) * np.cos(az), np.cos(el) * np.sin(az), np.sin(el)])
         if not _sight_blocked(eye, tgt, fixtures):
@@ -290,6 +290,13 @@ def main():
     sxy = PLAN.start_xy_for(src, th)
     ref = rf.retarget(src, th, sxy); T_ref = rf.retarget(ref0, th, sxy)
     fx = best["fixtures"]; st = best["student"]
+    from bdex.gct.students import project_inplace, project_table, project_to_walls
+    if best.get("inplace"):                         # the executed reference pivots in place (non-prehensile adaptation)
+        ref = project_inplace(ref, obj)
+    elif best.get("project_table"):                   # the executed reference was lowered onto the table (non-prehensile student)
+        ref = project_table(ref, obj)
+    if best.get("project"):                         # ... and shifted onto the walls where it needed support
+        ref = project_to_walls(ref, obj, fx)
     # ---------------- camera: from the stored nominal trace, perpendicular to the robot's contact side, on the free side of the scene
     cdirs = None
     if (run / "best_trace.npz").exists():
@@ -299,7 +306,8 @@ def main():
     # grasps (the gripper sits on top of the object); the inset shows the other one
     grasping = "grasp" in best["kinds"]
     eye, tgt = camera_for(T_ref, obj, None if grasping else cdirs, best["fixtures"], el_deg=24.0 if grasping else 38.0)
-    top_eye, _ = camera_for(T_ref, obj, None, best["fixtures"], el_deg=70.0, scale=1.2)
+    eyes = [eye, camera_for(T_ref, obj, None, best["fixtures"], el_deg=72.0, scale=1.3)[0],
+            camera_for(T_ref, obj, cdirs, best["fixtures"], el_deg=28.0, scale=1.15, az_offset=np.pi / 2)[0]]
     # ---------------- teacher panel
     if meta["source"] == "dexcanvas":
         A_R = R.from_euler("z", th); p0 = ref0["pos"][0]
@@ -320,7 +328,7 @@ def main():
     from bdex.gct.students import env_effector
     env = gym.make("GCT-v0", obj=meta["object"], fixtures=fx, effector=env_effector(st["effector"]), num_envs=1, obs_mode="state",
                    control_mode="pd_ee_delta_pose", sim_backend="physx_cpu", render_backend="sapien_cpu", render_mode="rgb_array", render_size=(PW, PH),
-                   cam=(eye.tolist(), tgt.tolist(), top_eye.tolist(), tgt.tolist()))
+                   cam=tuple(x for e in eyes for x in (e.tolist(), tgt.tolist())))
     u = env.unwrapped; u.set_start(ref["pos"][0], ref["quat"][0]); env.reset(seed=0)
     frames, rec_steps, cnt = [], [], [0]
     def rec(u_, m, tr):                               # every a.stride-th control step, kept as JPEG in memory (long rollouts)
@@ -332,7 +340,8 @@ def main():
         b = io.BytesIO(); Image.fromarray(env.render()[0].cpu().numpy().astype(np.uint8)).save(b, "JPEG", quality=92); frames.append(b.getvalue())
     plan = best["plan"]
     from bdex.gct.students import episode_steps
-    tr = run_episode(env, Effector(st["effector"]), obj, {k: ref[k] for k in ("t", "pos", "quat")}, plan, fx,
+    eff_kind = "jaw_push" if (best.get("no_grasp") and st["effector"] == "jaw") else st["effector"]
+    tr = run_episode(env, Effector(eff_kind), obj, {k: ref[k] for k in ("t", "pos", "quat")}, plan, fx,
                      max_steps=episode_steps(plan), record=rec)
     env.close()
     S = PLAN.student_series(tr, obj)
@@ -367,7 +376,7 @@ def main():
     plots = Image.open(png).convert("RGB")
     axs = fig.axes
     px = [(ax_.get_position().x0 * W_, ax_.get_position().x1 * W_, ax_.get_xlim()) for ax_ in (axs[0], axs[2], axs[3])]
-    proj = projector(eye, tgt, PW, PH, 0.9); proj_top = projector(top_eye, tgt, PW, PH, 0.9)
+    projs = [projector(e, tgt, PW, PH, 0.9) for e in eyes]; proj = projs[0]
     Tpath = T_ref["pos"]
     vid = imageio.get_writer(str(out), fps=a.fps, codec="libx264", quality=7, macro_block_size=1)
     vid_s = imageio.get_writer(str(out.with_name(out.stem + "_student.mp4")), fps=a.fps, codec="libx264", quality=7, macro_block_size=1)
@@ -376,7 +385,7 @@ def main():
     head = "%s  ->  %s   [%s]" % (short, st["label"], {"goal": "goal-only", "V": "teacher motion V", "VM": "teacher motion + modes (V, M)", "VMW": "teacher V, M + wrench W"}[arm])
     sub = "plan: %s   |   held-out success %d/%d   |   retargeting yaw %.0f deg   |   DexCanvas / video teacher on the left, PhysX student on the right" % (
         " -> ".join(best["kinds"]), round(ho["summary"]["success_rate"] * ho["summary"]["n"]), ho["summary"]["n"], best["theta_deg"])
-    swapped, streak = False, 0
+    cur, streak = 0, 0
     for j, k in enumerate(rec_steps):
         k = min(k, len(tS) - 1)
         im = Image.new("RGB", (W_, H_), (250, 250, 248)); dr = ImageDraw.Draw(im)
@@ -385,18 +394,23 @@ def main():
         tp = teach.frame(tT[k]); im.paste(tp, (4, TOP + 4))
         import io
         both = Image.open(io.BytesIO(frames[j])).convert("RGB")
-        A = both.crop((0, 0, PW, PH)); B = both.crop((PW, 0, 2 * PW, PH)) if both.width >= 2 * PW else None
+        views = [both.crop((i * PW, 0, (i + 1) * PW, PH)) for i in range(both.width // PW)]
         RTk = wxyz_to_R(T_ref["quat"][iT[k]])
-        if B is not None:                             # main view = the one in which more of the object is visible (5-frame hysteresis)
-            vA, vB = visible(A, proj, RS[k], S["pos"][k], obj), visible(B, proj_top, RS[k], S["pos"][k], obj)
-            if j == 0:
-                swapped = vB > vA + 0.25
-            else:
-                want = (vB > vA + 0.25) if not swapped else not (vA > vB + 0.25)
-                streak = streak + 1 if want != swapped else 0
-                if streak >= 5:
-                    swapped, streak = not swapped, 0
-        sp, mproj, ins_img, iproj = (B, proj_top, A, proj) if swapped else (A, proj, B, proj_top)
+        # main view = the camera in which most of the object is visible (switch after 5 frames of a clear advantage); inset = best other
+        vis = [visible(v, projs[i], RS[k], S["pos"][k], obj) for i, v in enumerate(views)]
+        bi = int(np.argmax(vis))
+        if j == 0:
+            cur = bi
+        elif bi != cur and vis[bi] > vis[cur] + 0.2:
+            streak += 1
+            if streak >= 5:
+                cur, streak = bi, 0
+        else:
+            streak = 0
+        others = [i for i in range(len(views)) if i != cur]
+        oi = max(others, key=lambda i: vis[i]) if others else None
+        sp, mproj = views[cur], projs[cur]
+        ins_img, iproj = (views[oi], projs[oi]) if oi is not None else (None, None)
         ds = ImageDraw.Draw(sp)
         outline(ds, mproj, RTk.apply(obj.hull_pts) + T_ref["pos"][iT[k]], ORANGE, 3, dash=True)
         polyline(ds, mproj, Tpath[: iT[k] + 1: 2], ORANGE, 2, dash=True); polyline(ds, mproj, S["pos"][: k + 1: 2], BLUE, 3)

@@ -23,7 +23,7 @@ def main():
         rows = json.loads((REPO / "results/gct/summary.json").read_text())
         pick = {}
         for r in rows:
-            if r["arm"] == "VM" and r["seed"] == 0 and r["name"] in ("VM_s0", "VM_s0_fc", "VM_s0_rc", "VM_s0_fl") and (not a.teachers or r["teacher"] in a.teachers):
+            if r["arm"] == "VM" and r["seed"] == 0 and r["name"] in ("VM_s0", "VM_s0_fc", "VM_s0_rc", "VM_s0_fl", "VM_s0_v2") and (not a.teachers or r["teacher"] in a.teachers):
                 k = (r["teacher"], r["student"])
                 if k not in pick or (r["succ"], r["V"]) > (pick[k]["succ"], pick[k]["V"]):
                     pick[k] = r
@@ -44,16 +44,14 @@ def main():
             subprocess.run([sys.executable, str(REPO / "scripts/gct/render_result.py"), str(run), "--out", str(out)], check=False)
     import json
     rows = json.loads((REPO / "results/gct/summary.json").read_text()) if (REPO / "results/gct/summary.json").exists() else []
+    sys.path.insert(0, str(REPO / "scripts/gct"))
+    from summarize import VARIANT_NAME, demo_selection
     for t in ("cube_tumble", "ball_spin", "cyl_lift", "bowl_tilt"):
         cells = [f"{MEDIA}/teacher_{t}.mp4:TEACHER ({t})"]
-        for st in ORDER:                 # per student the better executor (held-out successes, then V score) among the rendered runs
-            R = [r for r in rows if r["teacher"] == t and r["student"] == st and r["arm"] == "VM" and r["seed"] == 0
-                 and (MEDIA / f"{t}__{st}__{r['name']}_student.mp4").exists()]
-            if not R:
-                continue
-            r = max(R, key=lambda r: (r["succ"], r["V"]))
-            cells.append(f"{MEDIA}/{t}__{st}__{r['name']}_student.mp4:{r['label']} ({dict(fc='force', rc='recovery', fl='force, long budget').get(r['tag'], 'depth')}), held-out {r['succ']}/{r['n']}")
-        if len(cells) >= 5:
+        for r in demo_selection(rows, t)[:11]:            # only plans that work; per student its best variant
+            fx = "" if not any(f in r["student"] for f in ("wall", "corner", "stop")) else (", fixture touched" if r["fixture_frames"] else ", fixture not touched")
+            cells.append(f"{MEDIA}/{t}__{r['student']}__{r['name']}_student.mp4:{r['label']} ({VARIANT_NAME[r['tag']]}){fx}, held-out {r['succ']}/{r['n']} (strict {r['strict']})")
+        if len(cells) >= 2:
             out = MEDIA / f"grid_{t}.mp4"
             subprocess.run([sys.executable, str(REPO / "scripts/gct/grid.py"), "grid", "--out", str(out), "--cols", "4",
                             "--title", f"{t}: teacher (top left) and every student strategy (orange outline = teacher's object pose at the aligned instant)"] + cells[:12], check=False)

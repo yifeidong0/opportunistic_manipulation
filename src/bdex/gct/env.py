@@ -59,11 +59,9 @@ class GCTEnv(BaseEnv):
     @property
     def _default_human_render_camera_configs(self):
         w, h = self.render_size
-        cams = [CameraConfig("render_camera", pose=sapien_utils.look_at(eye=self.cam[0], target=self.cam[1]), width=w, height=h,
-                             fov=0.9, near=0.01, far=10)]
-        if len(self.cam) > 2:                      # optional second view (eye, target) for an inset, rendered at the same size
-            cams.append(CameraConfig("render_camera_2", pose=sapien_utils.look_at(eye=self.cam[2], target=self.cam[3]), width=w, height=h,
-                                     fov=0.9, near=0.01, far=10))
+        # cam = (eye, target[, eye2, target2, ...]): one render camera per pair, tiled horizontally by env.render()
+        cams = [CameraConfig("render_camera" if i == 0 else f"render_camera_{i // 2 + 1}", pose=sapien_utils.look_at(eye=self.cam[i], target=self.cam[i + 1]),
+                             width=w, height=h, fov=0.9, near=0.01, far=10) for i in range(0, len(self.cam), 2)]
         return cams
 
     def _load_agent(self, options: dict):

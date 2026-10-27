@@ -23,6 +23,9 @@ STUDENTS = {
     "hook_table": dict(effector="tool:hook_thin_long", fixtures=[], label="mounted hook, open table"),
     "hook_wall": dict(effector="tool:hook_thin_long", fixtures=["wall"], label="mounted hook, wall"),
     "rod_corner": dict(effector="tool:rod_thin", fixtures=["wall", "wall_x"], label="mounted rod, corner"),
+    "spatula_corner": dict(effector="tool:spatula_wide", fixtures=["wall", "wall_x"], label="mounted spatula, corner"),
+    "hook_corner": dict(effector="tool:hook_thin_long", fixtures=["wall", "wall_x"], label="mounted hook, corner"),
+    "rod_wall": dict(effector="tool:rod_thin", fixtures=["wall"], label="mounted rod, wall"),
 }
 START_CENTER = np.array([-0.12, 0.0])
 
@@ -36,7 +39,7 @@ def footprint(obj, p, q):
     return X.min(0), X.max(0)
 
 
-def place_fixtures(names, obj, ref):
+def _place_start(names, obj, ref):
     lo, hi = footprint(obj, ref["pos"][0], ref["quat"][0])
     c = 0.5 * (lo + hi); out = []
     for n in names:
@@ -46,6 +49,113 @@ def place_fixtures(names, obj, ref):
             out.append(dict(name="wall_x", center=[hi[0] + 0.001 + 0.015, c[1] - 0.2 + 0.03, 0.05], half=[0.015, 0.22, 0.05]))
         elif n == "stop":
             out.append(dict(name="stop", center=[c[0], hi[1] + 0.001 + 0.0025, 0.003], half=[0.15, 0.0025, 0.003], color=[0.35, 0.36, 0.40, 1]))
+    return out
+
+
+def _swept(obj, ref, every=2, n_pts=200):
+    from bdex.gct.objects import _fps
+    H = _fps(obj.hull_pts, n_pts)
+    return np.stack([wxyz_to_R(ref["quat"][k]).apply(H) + ref["pos"][k] for k in range(0, len(ref["t"]), every)])
+
+
+def _needs_support(ref, zmin, every=1, tilt_deg=10.0):
+    """Frames in which the hand held the object up or tipped: off the table, or tilted by more than tilt_deg from the start."""
+    Rs = wxyz_to_R(ref["quat"][::every]); up0 = Rs[0].inv().apply([0, 0, 1.0])
+    tilt = np.degrees(np.arccos(np.clip(Rs.apply(up0)[:, 2], -1, 1)))
+    return (zmin > 0.004) | (tilt > tilt_deg)
+
+
+def fixture_fit(names, obj, ref, tol=0.005):
+    """How much of the motion the fixtures can support: fraction of keyframes that need support (object off the table; all
+    keyframes if it never leaves the table) in which the object touches every wall when each wall is placed at the extreme
+    of the swept volume (+y for a wall, +x for the corner's second wall)."""
+    X = _swept(obj, ref)
+    need = _needs_support(ref, X[..., 2].min(1), every=2)
+    if not need.any():
+        need = np.ones(len(X), bool)
+    cov = np.ones(len(X), bool)
+    for n, ax in (("wall", 1), ("wall_x", 0)):
+        if n in names:
+            ext = X[..., ax].max(1); cov &= ext >= ext.max() - tol
+    return float(cov[need].mean())
+
+
+def place_fixtures(names, obj, ref, fit=False):
+    """fit=False: fixtures touch the start footprint. fit=True: each wall sits at the extreme of the whole swept volume (touches
+    the object wherever the reference reaches it, never penetrated) and is taller than the reference path."""
+    if not fit:
+        return _place_start(names, obj, ref)
+    X = _swept(obj, ref).reshape(-1, 3)
+    lo, hi = X.min(0), X.max(0); c = 0.5 * (lo + hi); h = max(0.05, 0.5 * (hi[2] + 0.03)); out = []
+    for n in names:
+        if n == "wall":
+            out.append(dict(name="wall", center=[c[0], hi[1] + 0.001 + 0.015, h], half=[0.25, 0.015, h]))
+        elif n == "wall_x":
+            out.append(dict(name="wall_x", center=[hi[0] + 0.001 + 0.015, c[1] - 0.2 + 0.03, h], half=[0.015, 0.25, h]))
+        elif n == "stop":
+            out.append(dict(name="stop", center=[c[0], hi[1] + 0.001 + 0.0025, 0.003], half=[0.15, 0.0025, 0.003], color=[0.35, 0.36, 0.40, 1]))
+    return out
+
+
+def project_to_walls(ref, obj, fixtures, win_s=0.3):
+    """Contact redistribution of support: where the reference object is off the table or tipped (the hand held it), shift it along
+    each wall's normal until it touches that wall, so a non-prehensile student can hold it against the wall by friction.
+    Height, tilt and motion along the wall are kept; the shift is smoothed in time and never penetrates a wall."""
+    from bdex.gct.motion import kinematics
+    out = dict(ref); pos = np.array(ref["pos"], float)
+    Rs = wxyz_to_R(ref["quat"]); H = obj.hull_pts
+    X = np.einsum("tij,mj->tmi", Rs.as_matrix(), H) + pos[:, None]
+    need = _needs_support(ref, X[..., 2].min(1))
+    dt = float(np.median(np.diff(ref["t"]))); w = max(1, int(win_s / dt))
+    for f in fixtures:
+        ax = {"wall": 1, "wall_x": 0}.get(f["name"])
+        if ax is None:
+            continue
+        plane = f["center"][ax] - f["half"][ax]                     # inner face
+        ext = X[..., ax].max(1)
+        d = np.where(need, plane - 0.001 - ext, 0.0)
+        d = np.convolve(np.pad(d, w, mode="edge"), np.ones(2 * w + 1) / (2 * w + 1), mode="same")[w:-w]
+        d = np.minimum(d, plane - 0.001 - ext)                      # never into the wall
+        pos[:, ax] += d; X[..., ax] += d[:, None]
+    out["pos"] = pos
+    v, om, a, al = kinematics(out["t"], pos, out["quat"]); out.update(v=v, w=om, a=a, alpha=al)
+    return out
+
+
+def project_inplace(ref, obj, win_s=0.3):
+    """Non-prehensile, in place: keep the teacher's orientation profile but pivot about the lowest point — the hull point that is
+    lowest in each frame stays where it was at the start (the object tips over its own edge instead of being carried away)."""
+    from bdex.gct.motion import kinematics
+    out = dict(ref); pos = np.array(ref["pos"], float)
+    Rs = wxyz_to_R(ref["quat"]); H = obj.hull_pts
+    X = np.einsum("tij,mj->tmi", Rs.as_matrix(), H) + pos[:, None]
+    X0 = Rs[0].apply(H) + pos[0]
+    i = X[..., 2].argmin(1)
+    dxy = X0[i, :2] - X[np.arange(len(i)), i, :2]
+    dt = float(np.median(np.diff(ref["t"]))); w = max(1, int(win_s / dt))
+    for c in range(2):
+        dxy[:, c] = np.convolve(np.pad(dxy[:, c], w, mode="edge"), np.ones(2 * w + 1) / (2 * w + 1), mode="same")[w:-w]
+    pos[:, :2] += dxy
+    out["pos"] = pos
+    v, om, a, al = kinematics(out["t"], pos, out["quat"]); out.update(v=v, w=om, a=a, alpha=al)
+    return project_table(out, obj, win_s)
+
+
+def project_table(ref, obj, win_s=0.3):
+    """Non-prehensile support: where the hand lifted the object, lower it onto the table (lowest point at z = 0) keeping its
+    orientation and horizontal motion — a student without a grasp tips and slides it instead of carrying it."""
+    from bdex.gct.motion import kinematics
+    out = dict(ref); pos = np.array(ref["pos"], float)
+    Rs = wxyz_to_R(ref["quat"]); zmin = (np.einsum("tij,mj->tmi", Rs.as_matrix(), obj.hull_pts) + pos[:, None])[..., 2].min(1)
+    dt = float(np.median(np.diff(ref["t"]))); w = max(1, int(win_s / dt))
+    from scipy.ndimage import minimum_filter1d
+    d = np.where(zmin > 0.004, -zmin, 0.0)
+    d = minimum_filter1d(d, 2 * w + 1, mode="nearest")                  # widen first so smoothing never leaves it hovering
+    d = np.convolve(np.pad(d, w, mode="edge"), np.ones(2 * w + 1) / (2 * w + 1), mode="same")[w:-w]
+    d = np.minimum(d, np.where(zmin > 0.004, -zmin, d))                 # off-table frames reach the table
+    pos[:, 2] += np.maximum(d, -zmin)                                  # never below the table
+    out["pos"] = pos
+    v, om, a, al = kinematics(out["t"], pos, out["quat"]); out.update(v=v, w=om, a=a, alpha=al)
     return out
 
 

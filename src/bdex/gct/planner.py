@@ -62,6 +62,12 @@ def _pyramid(x, n, mu, com):
     return np.array(cols).T
 
 
+def _soft_finger(x, d, mu, r, com):
+    """Torsional-friction generators of a soft-finger contact (patch radius r): normal force d with a torque +-mu r about d."""
+    base = np.cross(x - com, d)
+    return np.stack([np.concatenate([d, (base + s * mu * r * d) / L_TAU]) for s in (1.0, -1.0)], 1)
+
+
 def env_generators(obj, p, Rm, v, w, faces, com, mu=0.5, tol=0.004, static=False, max_pts=10):
     """Environment contact generators at one reference state. Returns (G (6, k), is_fixture (k,))."""
     X = Rm.apply(obj.hull_pts) + p
@@ -219,6 +225,8 @@ class Screen:
             for i in range(nP):
                 x = Rm.apply(A["p"][i]) + p; n = Rm.apply(A["n"][i])
                 Gr = _pyramid(x, -n, self.eff.mu, com)
+                if getattr(self.eff, "torsion_r", 0.0) > 0:
+                    Gr = np.concatenate([Gr, _soft_finger(x, -n, self.eff.mu, self.eff.torsion_r, com)], 1)
                 res, f, Wm = solve_lp(Ge, Gr, W, self.f_push, fix, Wt, self.w_W, drive)
                 res *= nrm
                 self.push_lp[k, i] = res; self.Wman_push[k, i] = Wm
@@ -237,7 +245,8 @@ class Screen:
                 wd = pr["w"]
                 xi = Rm.apply(pr["p1"]) + p; xj = Rm.apply(pr["p2"]) + p
                 ni = Rm.apply(pr["n1"]); nj = Rm.apply(pr["n2"])
-                Gr = np.concatenate([_pyramid(xi, -ni, 1.0, com), _pyramid(xj, -nj, 1.0, com)], 1)
+                Gr = np.concatenate([_pyramid(xi, -ni, 1.0, com), _pyramid(xj, -nj, 1.0, com),
+                                     _soft_finger(xi, -ni, 1.0, 0.015, com), _soft_finger(xj, -nj, 1.0, 0.015, com)], 1)
                 res, f, _ = solve_lp(Ge, Gr, W, self.f_grasp, fix, Wt, self.w_W, drive)
                 res *= nrm
                 body = _open_jaw_body(self.eff, wd)
@@ -279,7 +288,7 @@ class Screen:
             j = int(bp[k, j]); path.append(j)
         return path[::-1], float(D[-1].min())
 
-    def sequences(self, B=6, w_sw=1.5, w_static=2.0, penalty=0.6):
+    def sequences(self, B=6, w_sw=1.5, w_static=2.0, penalty=0.6, min_seg=0.0):
         """Top-B diverse contact sequences: Viterbi, then penalise the contact states used and repeat; plus the best
         grasp-only and push-only sequences when they are different."""
         S, C0 = self.states()
@@ -299,6 +308,8 @@ class Screen:
                 continue
             raw = float(sum(C0[k, j] for k, j in enumerate(path)))
             segs = self._segments(path, S)
+            if min_seg > 0:
+                segs = merge_short(segs, min_seg)
             key = tuple((sg["kind"], sg.get("state")) for sg in segs)
             if key not in [o["key"] for o in out]:
                 out.append(dict(key=key, cost=raw, segments=segs, variant=v or "viterbi"))
@@ -328,6 +339,26 @@ class Screen:
         if len(segs) > 1 and segs[-1]["t1"] - segs[-1]["t0"] < 1e-6:
             segs[-2]["t1"] = segs[-1]["t1"]; segs.pop()
         return segs
+
+
+def merge_short(segs, min_dur):
+    """Merge segments shorter than min_dur (teacher time) into a neighbour, keeping the neighbour's contact: every contact
+    change costs a full re-approach, so a sequence of very short contacts never loads the object."""
+    segs = [dict(g) for g in segs]
+    while len(segs) > 1:
+        dur = [g["t1"] - g["t0"] for g in segs]
+        i = int(np.argmin(dur))
+        if dur[i] >= min_dur:
+            break
+        # prefer the longer neighbour that is a contact
+        cand = [j for j in (i - 1, i + 1) if 0 <= j < len(segs)]
+        j = max(cand, key=lambda j: (segs[j]["kind"] != "none", dur[j]))
+        if j < i:
+            segs[j]["t1"] = segs[i]["t1"]
+        else:
+            segs[j]["t0"] = segs[i]["t0"]; segs[j]["k0"] = segs[i]["k0"]
+        segs.pop(i)
+    return segs
 
 
 def _open_jaw_body(eff, width):

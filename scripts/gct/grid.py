@@ -81,14 +81,9 @@ def main():
     rows = json.loads((REPO / "results/gct/summary.json").read_text())
     wr = imageio.get_writer(str(a.out), fps=20, codec="libx264", quality=7, macro_block_size=1)
     for t in ("cube_tumble", "ball_spin", "cyl_lift", "bowl_tilt"):
-        cand = [r for r in rows if r["teacher"] == t and r["arm"] == "VM" and r["seed"] == 0
-                and (MEDIA / f"{t}__{r['student']}__{r['name']}_student.mp4").exists()]
-        best = {}
-        for r in cand:                               # best execution variant per student
-            if r["student"] not in best or (r["succ"], r["V"]) > (best[r["student"]]["succ"], best[r["student"]]["V"]):
-                best[r["student"]] = r
-        R = sorted(best.values(), key=lambda r: (-r["succ"], -r["V"])); pick, kinds = [], set()
-        for r in R:                                  # three best, preferring different contact sequences
+        from summarize import demo_selection
+        R = demo_selection(rows, t); pick, kinds = [], set()
+        for r in R:                                  # three best working plans, preferring different contact sequences
             k = plan_str(r["kinds"])
             if k not in kinds or len(R) <= 3:
                 pick.append(r); kinds.add(k)

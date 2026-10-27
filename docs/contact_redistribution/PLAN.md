@@ -1,3 +1,8 @@
+> **Status 2026-10-27 08:45.** The geometry-general contact-transfer (GCT) stage (`METHOD.md` §11, `docs/gct/REPORT.md`) replaces the
+> box-specific planner of this plan for new work: mesh contact atlas, state-dependent LP screen with a drive condition, Viterbi contact sequences,
+> CEM with contact-anchored tracking; teachers DexCanvas 9611 / 82452 / 94789 and a human ball video; 11+ student embodiments per teacher; evaluation
+> by similarity to the teacher's object trajectory. The learning stage (§9) stays gated off.
+
 > **Status 2026-10-25 21:10.** This plan is the original brief (2026-10-23). What was built and measured since is in `METHOD.md` (§1–§9 the
 > planner / executor / DexCanvas stage, **§10 the (W, V, M) constraint-transfer stage**), `RESULTS_WVM.md` (every number of the WVM stage, chronological),
 > `RESULTS_DEXCANVAS.md` / `RESULTS_ZH.md` (earlier results, Chinese summary) and `HANDOFF.md` (status, queues, next steps). Deviations from the brief:

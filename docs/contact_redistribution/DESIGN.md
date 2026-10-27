@@ -1,3 +1,8 @@
+> **Status 2026-10-27 08:45.** The GCT stage uses its own scene (`src/bdex/gct/env.py`, GCT-v0): any mesh object (cube2, cylinder1, bowl, ball),
+> fixture boxes placed relative to the reference (walls, corner, 6 mm stop; `--fixture-fit` puts walls at the extreme of the swept path), the jaw,
+> or a spatula / hook / rod mounted as a URDF link on the TCP; CPU PhysX, contact wrenches split into table / robot / fixture. The design below
+> still describes `CubeContactTransfer-v0`.
+
 > **Status 2026-10-25 21:10.** This design note describes the original yaw task (cuboid_01 / cuboid_02, one wall or a corner). Since then the
 > config gained orientation goals (`--goal flip:<axis>:<deg>`, geodesic error, 0.12 m region), the objects `cube_dc1` (8.7 cm DexCanvas cube1),
 > `cube_dc2` (5.2 cm cube2, the teacher's own object), `bar_dc2`, `cyl_dc1` (lying cylinder, mesh atlas), the `ledge` fixture, compliant arm gains

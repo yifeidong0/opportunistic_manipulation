@@ -1,6 +1,7 @@
 # Method: functional contact redistribution for a jaw gripper, grasped tools and the environment
 
-Updated 2026-10-25 21:10 (orientation goals, DexCanvas teachers, wrench priors, compliant pushing, evaluation protocol; **§10: the (W, V, M)
+Updated 2026-10-27 08:45: **§11 describes the geometry-general contact-transfer (GCT) stage (`src/bdex/gct`), which replaces the box-specific planner of
+§3–§10 for new work** (report `docs/gct/REPORT.md`, log `docs/gct/RESULTS_GCT.md`). Earlier: 2026-10-25 21:10 (orientation goals, DexCanvas teachers, wrench priors, compliant pushing, evaluation protocol; **§10: the (W, V, M)
 constraint-transfer stage, which supersedes the function-label priors of §5.2 as the transfer mechanism**); results in `RESULTS_WVM.md` (WVM stage),
 `RESULTS_DEXCANVAS.md` and `RESULTS_ZH.md`, current status in `HANDOFF.md`.
 
@@ -378,3 +379,51 @@ control (`cube_dc2`, the teacher's own 5.2 cm cube) runs next to the cross-size 
   push on the face opposite the tipping direction is LP-infeasible; with it that family is feasible (45 candidates on the stop scene).
 - Direct check of the stop mechanism (`stop_sweep2`, face 3 push, 3 starts): pushes at 55–75 % height, 13–15 cm long, rising 0.15–0.4 rad
   tip the 8.7 cm cube against the stop on all three starts (stop force 6–14 N); flat or short pushes do not.
+
+
+## 11. Geometry-general contact transfer (GCT, 2026-10-26/27) — what is implemented
+
+Why: the planner of §3–§10 parameterised contacts as (face, s, h) on a box, bound push directions to the six face normals, took the pivot from
+bounding-box edges, allowed one straight push per phase with a fixed phase count, and recorded contact modes only as robot/wall/corner flags.
+GCT removes all six assumptions; the same code plans for a cube, a cylinder, a concave bowl (48 coacd parts) and a sphere. Code: `src/bdex/gct/`
+(`objects, motion, reference, effectors, env, controller, planner, students`), scripts `scripts/gct/` (`plan, render_result, render_pending, grid,
+summarize, method_figures, summary_figure, ablation_figure, redistribution_figure, track_ball, ball_overlay, extract_teachers, build_page.sh`).
+
+**Teacher reference (V, M, W).** Object pose trajectory V (DexCanvas: dataset poses, table at z = 0; video: tracked rotation, palm mapped to the table),
+per-frame mode signature M = (support state airborne/stick/slide/pivot-roll from hull-point velocities, manipulator contact on/off, rotation class
+still/vertical/horizontal), manipulator wrench W about the COM (DexCanvas: measured finger normal forces; video: gravity-free Newton–Euler [m a, I α]).
+Retargeting into the student's world: yaw θ about the vertical through the start, start position chosen to centre the swept path in reach.
+
+**Module 1 — contact representation.** Atlas A(O) = 96 k-means patches of an area-uniform surface sample, c_i = (p_i, n_i, T_i), normals oriented into
+free space with the convex parts; during search the contact moves continuously, p_c = ProjectSurface(p_i + u t1 + v t2). Effector atlas in the TCP frame:
+closed-jaw tip and side faces (soft-finger contacts, 1.5 cm torsional patch), antipodal grasp pairs found by ray casting through the object (works for
+thin walls), box faces of mounted tools (spatula, hook, rod as fixed URDF links on the TCP; point contacts); body points (≤ 1–2 cm spacing) for collision checks.
+
+**Module 2 — state-dependent feasibility.** Keyframes uniform in motion progress (1 cm, 6° or 0.4 s per unit, ≤ 60). Per keyframe: environment contacts
+recomputed from the hull at the reference pose (≤ 4 mm from table or fixture faces), each classified from the reference velocity (separating: no force;
+sliding: friction-cone edge opposite the slip; sticking: pyramid). LP per candidate (push pyramid + soft-finger torsion; grasp = two pads): residual of the
+Newton–Euler wrench (units of the object's weight × 4), a force cap, and a **drive condition** (if the object could rest without the robot but the
+reference moves, the robot wrench must do positive work along the reference twist). Static LP without the robot = where contact switches are allowed.
+Reach and effector-body collision (table, fixtures, object) per keyframe. Optional W term: match the teacher's manipulator wrench.
+
+**Module 3 — contact sequence.** Viterbi over keyframes, states {none, push(patch, face), grasp(pair)}, switch cost + static-equilibrium cost at a switch;
+top-B diverse sequences by penalising used patches, plus push-only and grasp-only variants; `--min-seg` merges segments shorter than a duration into a
+neighbour (a contact change costs a re-approach).
+
+**Module 4 — CEM and execution.** Parameters per segment: (u, v), push tilt (a, b), depth or target force, wrist roll, TCP rotation-follow β; global time
+scale, look-ahead, feedback gain; categorical over sequences. Contact-anchored tracking (`controller.py`): the effector face sits at X_ref(τ + look-ahead)·c
+pressed along d = R(−n + a t1 + b t2); grasps follow X_ref·T_obj_tcp; each segment re-anchors on the measured pose and hands back to the absolute
+reference by its end; the reference clock pauses during re-approaches and slows when the object lags. Execution variants: fixed depth, force-regulated
+(`--force-ctl`, integrator on penetration), contact recovery (`--recover`, restart a segment from the current τ when the object is lost), long budget
+(`--long-budget`, 3× the time-scaled reference — the original 1.6× cut off lagging rollouts). Robust final selection: the 6 best samples re-evaluated on 4
+noisy starts, best mean.
+
+**Non-prehensile support (2026-10-27, user request).** `--no-grasp`; `--fixture-fit` places walls at the extreme of the reference's swept volume and picks
+the yaw (of 24) whose walls touch the object in most frames that need support (off the table or tipped > 10°); `--project` shifts those frames along the
+wall normal onto the wall; `--project-table` lowers lifted frames onto the table; `--inplace` keeps the teacher's orientation profile while pivoting about
+the lowest point (no lift, no relocation); `--max-cost` adds the largest DTW error to the cost so brief excursions (the bowl tilt) are not skipped.
+
+**Evaluation.** Every plan is scored against the teacher's retargeted trajectory, never against its own projected reference: DTW-aligned pose error
+(mean, largest, final), success = mean ≤ 3 cm and 20°, final ≤ 3 cm and 15°, no explosion/fall/force > 80 N; **strict success** = also largest error
+≤ 5 cm and 30°; M agreement on aligned frames; W cosine of force and torque (teacher hand vs student robot + fixtures). 12 held-out starts (±1 cm, ±5°).
+Information ablation arms: goal only (straight interpolation of start and final pose), V, V + M, V + M + W.

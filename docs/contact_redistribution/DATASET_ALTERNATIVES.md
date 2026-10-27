@@ -1,3 +1,6 @@
+> **2026-10-27 08:45.** In use now: DexCanvas 9611 (tumble), 82452 (cylinder pick-swing-place), 94789 (bowl drag and tilt) and one own human video
+> (ball turn, `video/inhand-reorient.mp4`). The video showed what a monocular teacher gives: a reliable object rotation, coarse contacts, no forces.
+
 # Teacher data beyond DexCanvas — survey for non-prehensile, table-top demonstrations (2026-10-25 23:30)
 
 ## What the pipeline needs from a demonstration

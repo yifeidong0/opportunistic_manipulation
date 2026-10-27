@@ -1,3 +1,6 @@
+> **2026-10-27 08:45.** The GCT stage (two more DexCanvas teachers: 82452 cylinder, 94789 bowl, plus 9611) is logged in `docs/gct/RESULTS_GCT.md`;
+> the DexCanvas hand-render joint-order fix is in `RESULTS_WVM.md` (2026-10-27 section).
+
 > **2026-10-25 21:10.** This file covers the DexCanvas import and the orientation-goal (tumble) stage up to the morning of 2026-10-25. The
 > afternoon's (W, V, M) constraint-transfer stage — extraction checks, LP relaxation, the equal-budget ablation (ten tumble seeds, five yaw
 > seeds, 180°, cylinder), perturbation checks and the demo clips — is in `RESULTS_WVM.md`; the method in `METHOD.md` §10.
