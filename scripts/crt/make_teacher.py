@@ -2,6 +2,7 @@
 is recorded, abstracted into contact-role phases and saved; optionally the video is rendered.
 
   python scripts/crt/make_teacher.py box_tip [--iters 4 --pop 12 --workers 4] [--video]
+  python scripts/crt/make_teacher.py box_tip --reuse --timing fast --video     (human-speed variant -> results/crt/teachers_fast)
 
 Outputs results/crt/teachers/<task>/: demo.npz (object, hand root pose, finger joints per 25 Hz step), contacts.json
 (per-step contacts with body velocity, state and role from bdex.crt.teacher.relabel, the students' estimator), teacher.json
@@ -23,10 +24,16 @@ OUT = REPO / "results" / "crt" / "teachers"
 _G = {}
 
 
-def _init(task):
+def out_dir(timing="default"):
+    """Teachers of the default timing in results/crt/teachers; an opt-in timing variant (bdex.crt.teacher.TIMINGS, e.g.
+    --timing fast) in results/crt/teachers_<timing>, so the v2 teachers are never overwritten."""
+    return OUT if timing in (None, "", "default") else OUT.parent / f"teachers_{timing}"
+
+
+def _init(task, timing="default"):
     from bdex.crt.hand import HandSim
     from bdex.crt.teacher import Runner
-    T = TASKS[task]; sim = HandSim(T["object"], T["fixtures"], mu_hand=T.get("mu_hand", 1.2), **T.get("hand", {})); _G.update(run=Runner(sim, task), obj=load_object(T["object"]), task=task)
+    T = TASKS[task]; sim = HandSim(T["object"], T["fixtures"], mu_hand=T.get("mu_hand", 1.2), **T.get("hand", {})); _G.update(run=Runner(sim, task, timing=timing), obj=load_object(T["object"]), task=task)
 
 
 def _roll(job):
@@ -38,11 +45,11 @@ def _roll(job):
     return float(c), bool(ev["success"]), out["fmax"]
 
 
-def optimise(task, iters, pop, workers, n_starts=3, seed=0):
+def optimise(task, iters, pop, workers, n_starts=3, seed=0, timing="default"):
     from bdex.crt.teacher import bounds, defaults, program
     prog = program(TASKS[task]["teacher"]); x0 = defaults(prog); lo, hi = bounds(prog)
     rng = np.random.default_rng(seed); mu = x0.copy(); sd = 0.25 * (hi - lo)
-    pool = mp.get_context("spawn").Pool(workers, initializer=_init, initargs=(task,))
+    pool = mp.get_context("spawn").Pool(workers, initializer=_init, initargs=(task, timing))
     log, best, cands = [], (np.inf, x0, 0.0), []
     for it in range(iters):
         X = np.clip(mu + sd * rng.standard_normal((pop, len(mu))), lo, hi)
@@ -70,25 +77,28 @@ def optimise(task, iters, pop, workers, n_starts=3, seed=0):
     return chosen, log, float(np.mean([r[1] for r in R]))
 
 
-def robustness(task, x, workers):
-    """Share of the 8 noisy starts (the same seeds as optimise) on which parameters x reach the goal."""
-    pool = mp.get_context("spawn").Pool(workers, initializer=_init, initargs=(task,))
+def robustness(task, x, workers, timing="default", detail=None):
+    """Share of the 8 noisy starts (the same seeds as optimise) on which parameters x reach the goal. detail (list): gets
+    (seed, success, max hand force) per start."""
+    pool = mp.get_context("spawn").Pool(workers, initializer=_init, initargs=(task, timing))
     R = pool.map(_roll, [(x, 50000 + k, 1.0) for k in range(8)], chunksize=1); pool.terminate()
+    if detail is not None:
+        detail.extend((50000 + k, bool(r[1]), float(r[2])) for k, r in enumerate(R))
     return float(np.mean([r[1] for r in R]))
 
 
-def save(task, x, log, robust):
+def save(task, x, log, robust, timing="default", extra=None):
     from bdex.crt.hand import HandSim
     from bdex.crt.teacher import Runner, param_names, program, relabel
     from bdex.gct.motion import mode_labels, wrench_about
     from bdex.gct.reference import continuous_quat
     T = TASKS[task]; obj = load_object(T["object"])
-    sim = HandSim(T["object"], T["fixtures"], mu_hand=T.get("mu_hand", 1.2), **T.get("hand", {})); run = Runner(sim, task)
+    sim = HandSim(T["object"], T["fixtures"], mu_hand=T.get("mu_hand", 1.2), **T.get("hand", {})); run = Runner(sim, task, timing=timing)
     out = run.run(x, record=True); rec = out["rec"]
     # roles as for the students: the shared velocity estimator on the recorded object and hand-link pose tracks
     cl = relabel({k: np.asarray(rec[k]) for k in ("t", "p", "q", "palm_p", "palm_q", "qf")}, rec["contacts"], obj)
     rec["contacts"] = [[to_json(c) for c in fr] for fr in cl]; rec["sig"] = [signature(c) for c in cl]
-    d = OUT / task; d.mkdir(parents=True, exist_ok=True)
+    d = out_dir(timing) / task; d.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(d / "demo.npz", **{k: np.asarray(rec[k]) for k in ("t", "p", "q", "v", "w", "palm_p", "palm_q", "qf", "phase")})
     (d / "contacts.json").write_text(json.dumps(rec["contacts"]))
     ph = phases(rec["t"], rec["sig"], poses=(rec["p"], rec["q"]))
@@ -99,6 +109,9 @@ def save(task, x, log, robust):
               eval=out["eval"], goal_err=out["goal_err"], fmax_N=out["fmax"], duration_s=out["t"], robust_success_8=robust,
               phases=ph, cem=log, hand="DexCanvas MANO hand_shape_01 (free root, force-limited drives)",
               postures={p_["posture"]: True for p_ in prog if "posture" in p_})
+    if run.tm is not None:                       # timing variant: the profile used and the palm drive force check
+        tj.update(timing=run.timing, timing_profile={k: v for k, v in run.tm.items() if k != "per_program"},
+                  drive_fmax_N=out.get("drive_fmax"), drive_tmax_Nm=out.get("drive_tmax"), **(extra or {}))
     (d / "teacher.json").write_text(json.dumps(tj, indent=1, default=float))
     # bdex.gct reference format (object trajectory, manipulator wrench, contact modes) for the shared tools
     t = np.asarray(rec["t"]); pos = np.asarray(rec["p"]); quat = continuous_quat(np.asarray(rec["q"]))
@@ -121,12 +134,12 @@ def save(task, x, log, robust):
     return rec
 
 
-def video(task, slow=1.0):
+def video(task, slow=1.0, timing="default"):
     import imageio.v2 as imageio
     from PIL import ImageDraw
     from bdex.crt.render import DemoRenderer, font, ROLE_COL
     from bdex.crt.modes import sig_str as ss
-    T = TASKS[task]; d = OUT / task
+    T = TASKS[task]; d = out_dir(timing) / task
     z = np.load(d / "demo.npz"); cts = json.loads((d / "contacts.json").read_text()); tj = json.loads((d / "teacher.json").read_text())
     rec = {k: z[k] for k in z.files}; rec["contacts"] = cts
     dr = DemoRenderer(T["object"], T["fixtures"], size=(960, 640))
@@ -138,7 +151,8 @@ def video(task, slow=1.0):
         g = ImageDraw.Draw(im)
         sig = sorted({(cc["group"], cc["role"]) for cc in cts[i]})
         g.rectangle([0, 0, im.width, 58], fill=(255, 255, 255))
-        g.text((10, 6), "TEACHER  %s   t = %.2f s   simulated MANO hand (physics), DexCanvas finger postures" % (task, rec["t"][i]), fill=(30, 30, 30), font=font(17, True))
+        g.text((10, 6), "TEACHER  %s%s   t = %.2f s   simulated MANO hand (physics), DexCanvas finger postures" % (
+            task, "" if timing in (None, "", "default") else " (%s timing)" % timing, rec["t"][i]), fill=(30, 30, 30), font=font(17, True))
         g.text((10, 32), "contact roles: " + (ss(sig) if sig else "free"), fill=(60, 60, 60), font=font(16))
         g.text((10, im.height - 26), "arrows: force on the object (finger colours; green = table / fixture)", fill=(70, 70, 70), font=font(14))
         w.append_data(np.asarray(im))
@@ -149,20 +163,30 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("task"); ap.add_argument("--iters", type=int, default=4); ap.add_argument("--pop", type=int, default=12)
     ap.add_argument("--workers", type=int, default=4); ap.add_argument("--video", action="store_true"); ap.add_argument("--no-opt", action="store_true")
     ap.add_argument("--reuse", action="store_true", help="re-record with the parameters stored in teacher.json (no CEM)")
+    ap.add_argument("--timing", default=None, help="opt-in timing variant (bdex.crt.teacher.TIMINGS, e.g. fast; default: the "
+                    "CRT_TEACHER_TIMING environment variable, unset = the v1 / v2 timing); writes results/crt/teachers_<timing>/<task>. "
+                    "With --reuse the parameters come from results/crt/teachers/<task>/teacher.json and robustness is re-measured")
     a = ap.parse_args(); t0 = time.time()
+    import os
+    timing = a.timing if a.timing is not None else (os.environ.get("CRT_TEACHER_TIMING", "") or "default")
+    variant = timing not in ("", "default")
     from bdex.crt.teacher import defaults, program
+    extra = {}
     if a.reuse:
         tj = json.loads((OUT / a.task / "teacher.json").read_text()); from bdex.crt.teacher import param_names
         x = np.array([tj["params"][k] for k in param_names(program(TASKS[a.task]["teacher"]))]); log, rob = tj["cem"], tj["robust_success_8"]
+        if variant:                                     # stored parameters, new timing: robustness measured again
+            det = []; rob = robustness(a.task, x, a.workers, timing, det)
+            extra = dict(params_from=str(OUT / a.task / "teacher.json"), robust_detail=det, robust_success_8_default_timing=tj["robust_success_8"])
     elif a.no_opt:
         x, log = defaults(program(TASKS[a.task]["teacher"])), []
-        rob = robustness(a.task, x, a.workers)          # hand-tuned program: no CEM, robustness still measured
+        rob = robustness(a.task, x, a.workers, timing)  # hand-tuned program: no CEM, robustness still measured
     else:
-        x, log, rob = optimise(a.task, a.iters, a.pop, a.workers)
+        x, log, rob = optimise(a.task, a.iters, a.pop, a.workers, timing=timing)
     print("robust success on 8 noisy starts: %.2f" % rob)
-    save(a.task, x, log, rob)
+    save(a.task, x, log, rob, timing, extra)
     if a.video:
-        video(a.task)
+        video(a.task, timing=timing)
     print("done %.0f s" % (time.time() - t0))
 
 

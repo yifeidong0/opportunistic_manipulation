@@ -183,9 +183,11 @@ class HandSim:
         # the D6 drive's force limit is not enforced (a target 7 cm inside the table gave 167 N), so set_targets clamps the
         # target to within F_MAX / k (T_MAX / k_rot) of the current palm pose: hand forces stay below ~25 N and 2.5 N m
         self.k_lin, self.k_rot = 3000.0, 60.0
+        self.c_lin, self.c_rot = 50.0, 0.8
         for ax in ("x", "y", "z"):
-            getattr(self.drive, f"set_drive_property_{ax}")(self.k_lin, 50.0)
-        self.drive.set_drive_property_slerp(self.k_rot, 0.8)
+            getattr(self.drive, f"set_drive_property_{ax}")(self.k_lin, self.c_lin)
+        self.drive.set_drive_property_slerp(self.k_rot, self.c_rot)
+        self.ff = False                         # opt-in velocity feed-forward (set_feedforward); off = the v1 / v2 hand
         self.link_by_name = {l.name: l for l in self.art.get_links()}
         self.cams = []
         if render:
@@ -208,16 +210,71 @@ class HandSim:
         self.set_targets(palm_p, palm_R, q_fingers, clamp=False)
 
     F_MAX, T_MAX = 25.0, 2.5
+    FF_V, FF_W = 1.6, 10.0                      # feed-forward only for target motion slower than these (m/s, rad/s)
+
+    def set_feedforward(self, on):
+        """Opt-in (the human-speed teacher timing, bdex.crt.teacher.TIMINGS): the palm drive also gets a velocity target,
+        the commanded target's velocity over the control step, and the pose target moves linearly (slerp) over the physics
+        substeps instead of jumping once per control step, so the drive's damping no longer brakes a commanded motion (the
+        default hand cannot exceed F_MAX / damping = 0.5 m/s). The spring offset is clamped as in the default hand, and the
+        drive force as a whole, spring + damping, to F_MAX / T_MAX (the default clamps the spring part only), so the hand
+        never pushes harder than the default one. Off (default): zero velocity target, as in v1 / v2."""
+        self.ff = bool(on)
+        if not self.ff:
+            self.drive.set_drive_velocity_target(np.zeros(3, np.float32), np.zeros(3, np.float32))
+        if not hasattr(self, "ff_force_max"):                 # largest clamped drive force / torque commanded (a check)
+            self.ff_force_max = 0.0; self.ff_torque_max = 0.0
 
     def set_targets(self, palm_p, palm_R, q_fingers, clamp=True):
         """Desired palm pose and finger joints; the palm drive target is re-clamped every physics substep (step())."""
+        if self.ff:                             # interpolation start: the previous target (a reset starts at rest)
+            prev = (self._tp, self._tR) if (clamp and getattr(self, "_tp", None) is not None) else (np.asarray(palm_p, float), palm_R)
+            # a target that jumps faster than FF_V / FF_W (a re-planned grasp, a switched hand frame) is not a trajectory:
+            # no feed-forward and no interpolation for it, as the default hand (velocity limited by the damping)
+            if np.linalg.norm(np.asarray(palm_p, float) - prev[0]) * self.CTRL > self.FF_V:
+                prev = (np.asarray(palm_p, float), prev[1])
+            if (palm_R * prev[1].inv()).magnitude() * self.CTRL > self.FF_W:
+                prev = (prev[0], palm_R)
+            self._fp0, self._fR0, self._fk = prev[0], prev[1], 0
         self._tp, self._tR, self._clamp = np.asarray(palm_p, float), palm_R, clamp
         if not clamp:
             self.drive.set_drive_target(self.palm_link_pose(palm_p, palm_R))
+            if self.ff:
+                self.drive.set_drive_velocity_target(np.zeros(3, np.float32), np.zeros(3, np.float32))
         for j, x in zip(self.J, q_fingers):
             j.set_drive_target(float(x))
 
+    def _palm_velocity(self):
+        """World linear velocity of the palm link origin (the drive's frame) and angular velocity."""
+        w = np.asarray(self.palm.angular_velocity, float); v = np.asarray(self.palm.linear_velocity, float)   # at the COM
+        P = self.palm.entity_pose; com = np.asarray((P * self.palm.cmass_local_pose).p, float)
+        return v + np.cross(w, np.asarray(P.p, float) - com), w
+
+    def _apply_clamp_ff(self):
+        K = SIM_FREQ // self.CTRL; self._fk = min(self._fk + 1, K); s = self._fk / K
+        rv01 = (self._tR * self._fR0.inv()).as_rotvec()
+        p_t = self._fp0 + s * (self._tp - self._fp0); R_t = R.from_rotvec(s * rv01) * self._fR0
+        v_ff = (self._tp - self._fp0) * self.CTRL; w_ff = rv01 * self.CTRL
+        cp, cR = self.hand_pose(); v, w = self._palm_velocity()
+        # the spring offset is clamped first, as in the default hand (so a target far from the hand is approached at the
+        # damping-limited speed, never faster), then spring + damping together are scaled to F_MAX
+        d = p_t - cp; L = float(np.linalg.norm(d)); lim = self.F_MAX / self.k_lin
+        if L > lim:
+            d = d * lim / L
+        e = v_ff - v; F = self.k_lin * d + self.c_lin * e; nF = float(np.linalg.norm(F))
+        a = min(1.0, self.F_MAX / nF) if nF > 1e-12 else 1.0
+        rv = (R_t * cR.inv()).as_rotvec(); ra = float(np.linalg.norm(rv)); alim = self.T_MAX / self.k_rot
+        if ra > alim:
+            rv = rv * alim / ra
+        er = w_ff - w; Tq = self.k_rot * rv + self.c_rot * er; nT = float(np.linalg.norm(Tq))
+        b = min(1.0, self.T_MAX / nT) if nT > 1e-12 else 1.0
+        self.ff_force_max = max(self.ff_force_max, a * nF); self.ff_torque_max = max(self.ff_torque_max, b * nT)
+        self.drive.set_drive_target(self.palm_link_pose(cp + a * d, R.from_rotvec(b * rv) * cR))
+        self.drive.set_drive_velocity_target((v + a * e).astype(np.float32), (w + b * er).astype(np.float32))
+
     def _apply_clamp(self):
+        if self.ff:
+            return self._apply_clamp_ff()
         cp, cR = self.hand_pose(); palm_p, palm_R = self._tp, self._tR
         d = palm_p - cp; L = float(np.linalg.norm(d)); lim = self.F_MAX / self.k_lin
         if L > lim:
