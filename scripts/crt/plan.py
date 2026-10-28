@@ -123,7 +123,7 @@ def main():
     valid = tj_f.exists() and json.loads(tj_f.read_text())["eval"]["success"]       # only a demonstration that reaches the goal
     teacher = teacher_info(a.task) if valid else None
     if a.arm != "goal" and teacher is None:
-        (out / "heldout.json").write_text(json.dumps(dict(summary=dict(success_rate=0.0, n=0, note="no valid teacher for this task"), rollouts=[], wall_clock_s=0.0)))
+        (out / "heldout.json").write_text(json.dumps(dict(summary=dict(success_rate=0.0, n=0, n_heldout=a.heldout, note="no valid teacher for this task"), rollouts=[], wall_clock_s=0.0)))
         print("HELDOUT", a.task, a.student, a.arm, "no valid teacher"); return
     use = {"goal": (), "roles": ("contact",), "subgoals": (), "traj": ("ref",), "all": ("contact", "ref")}[a.arm]
     p0, q0 = start_pose(a.task, obj); R0 = wxyz_to_R(q0)
@@ -160,7 +160,8 @@ def main():
     pool = Pool(cfg, a.workers)
     first_success = cem_first = None
     log_search = dict(teacher=None if teacher is None else dict(types=teacher["types"], subgoals=teacher["subgoals"], phase_sigs=[list(map(list, s)) for s in teacher["phase_sigs"]]),
-                      n_reaching_goal=n_found, n_screened=screened, candidates=[PL.describe(s) for s in seqs], fixtures=fx)
+                      n_reaching_goal=n_found, n_screened=screened, candidates=[PL.describe(s) for s in seqs], fixtures=fx,
+                      search_stats=dict(PL.LAST_SEARCH))           # nodes, states expanded, cut by max_nodes
     if follow is not None:
         log_search["follow"] = follow                   # n_reaching_goal counts search sequences only (v1: + follow)
     # ---------------- 2.-3. contact-role allocation (LP) and transition validation (short rollouts)
@@ -201,7 +202,7 @@ def main():
     (out / "validation.json").write_text(json.dumps(val_log, indent=1, default=float))
     live = [pg for pg in progs if pg["feasible"]]
     if not live:
-        (out / "heldout.json").write_text(json.dumps(dict(summary=dict(success_rate=0.0, n=0, note="no candidate with LP-feasible contacts"), rollouts=[], wall_clock_s=time.time() - t_start, n_rollouts=n_val)))
+        (out / "heldout.json").write_text(json.dumps(dict(summary=dict(success_rate=0.0, n=0, n_heldout=a.heldout, note="no candidate with LP-feasible contacts"), rollouts=[], wall_clock_s=time.time() - t_start, n_rollouts=n_val)))
         print("HELDOUT", a.task, a.student, a.arm, "no feasible candidate"); pool.close(); return
     # prior over sequences: validated first, then rank order
     pr = np.array([(3.0 if pg["validated"] else 1.0) / (1 + i) for i, pg in enumerate(live)]); pr /= pr.sum()
