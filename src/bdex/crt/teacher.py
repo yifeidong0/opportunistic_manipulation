@@ -32,7 +32,8 @@ CTRL = 25
 DT = 1.0 / CTRL
 PRESHAPE = -0.4            # flexion offset of the pre-grasp shape (rad): opens the thumb-finger aperture by ~6 cm
 TIMING = 1.0               # duration scale of reach / close / release (0.65 with a faster hand reaches human wrist speeds but breaks
-                           # three teachers; kept at 1 for the v1 experiment, see docs/crt/action.md)
+                           # three teachers; kept at 1 for the v1 experiment, see docs/crt/action.md). The human-speed
+                           # variant is opt-in: TIMINGS below, docs/crt/teachers_fast.md
 
 
 # ------------------------------------------------------------------------------------------------ hand placement
@@ -288,6 +289,70 @@ PARAMS = dict(          # name: (lo, hi, default) — per act phase unless noted
 )
 
 
+# ------------------------------------------------------------------------------------------------ timing variants
+# Opt-in human-speed timing (docs/crt/teachers_fast.md): Runner(timing="fast") or CRT_TEACHER_TIMING=fast;
+# scripts/crt/make_teacher.py --timing fast writes to results/crt/teachers_fast. Unset / "default": the v1 / v2 teachers,
+# unchanged. Free-space motion is fast and blended (a reach does not stop at its stand-off pose), contact phases keep
+# their min-jerk / object-following profiles, scaled. The palm drive gets a velocity feed-forward (HandSim.set_feedforward),
+# without which the hand cannot exceed 0.43 m/s; its force (spring + damping) stays clamped to F_MAX / T_MAX.
+TIMINGS = dict(
+    fast=dict(
+        ff=True,             # palm drive velocity feed-forward
+        reach_v=1.0,         # peak wrist speed of a free-space reach (m/s): duration from the arc length, min-jerk-like
+        reach_w=7.0,         # peak wrist angular speed of a reach (rad/s)
+        reach_min=0.35,      # shortest reach (s)
+        reach_rot_frac=0.8,  # the reach's turn is done at this fraction of the transport (1: coupled to the position)
+        blend=True,          # reach + the close's approach as one movement: no stop at the stand-off pose
+        approach_v=0.25,     # wrist speed passing the stand-off pose (m/s); the approach decelerates from it to rest
+        approach_k=1.7,      # approach duration = approach_k * stand-off distance / approach_v
+        approach_extra=0.0,  # blend: the transport ends this much farther back along the approach (m)
+        close=0.6,           # duration scale of the close phase (its squeeze part when blended)
+        act=0.5,             # duration scale of the object-following phases (after the CEM tscale); a list = per act phase
+        settle=0.5,          # scale of an act phase's final hold
+        clock_tol=2.0,       # scale of the object-lag tolerance (2 cm, 0.3 rad) at which an act phase's clock slows
+        lead_in=True,        # an object-following phase (pose / material / position anchor) starts on its path's first
+                             # sample: the clock starts `lead` behind. Without it the first target is `lead` + 1 samples into
+                             # a path that is now 2-3x shorter, a step the feed-forward hand follows (the tile was yanked
+                             # off the table at 1.2 m/s, the box at 0.74 m/s and 7 rad/s in the first 0.24 s of a carry)
+        ff_feedback=False,   # feed-forward also for targets computed from the measured object (steer, progress anchors)
+        release_open=0.2,    # finger opening in place before the back-off (s)
+        release_v=0.6,       # peak wrist speed of the back-off (m/s)
+        release_min=0.25,    # shortest back-off (s)
+        wait=0.5,            # scale of a pause between two contact phases
+        final_wait=0.7,      # scale of the final wait (the object must be at rest for evaluate)
+        per_program=dict(    # overrides by program name (tuned on the nominal start + 8 noisy starts, scripts/crt/timing_sweep.py)
+            tip_grasp=dict(act=0.4),                     # at 0.5 the pivot stays below 0.21 m/s (median 0.18)
+            # the ball pushes are already at human speed (median 0.34 m/s); faster pushes roll it off the landing, a
+            # blended close changes which noisy starts climb the second step: only the free-space motion is faster
+            roll_up=dict(act=1.0, final_wait=1.0, blend=False, close=1.0),
+            edge_flip=dict(approach_extra=0.04),         # fingers under a 5 cm overhang: a longer straight approach
+            slot_pinchroll=dict(act=[0.3, 0.4, 0.4, 0.3, 0.3]),   # drag and the two pushes are the slowest phases
+        ),
+    ),
+)
+
+
+def timing_profile(name=None, program_name=None):
+    """(profile dict or None, name). name None: the CRT_TEACHER_TIMING environment variable; '' / 'default': None (the
+    v1 / v2 timing). With program_name, that program's overrides are merged in."""
+    import os
+    name = os.environ.get("CRT_TEACHER_TIMING", "") if name is None else name
+    if name in ("", "default"):
+        return None, "default"
+    tm = dict(TIMINGS[name]); tm.update(tm.get("per_program", {}).get(program_name, {}))
+    return tm, name
+
+
+def _quintic(L, v0, v1, D, n):
+    """Arc length at n equal steps over D s of a quintic from 0 to L with end speeds v0, v1 and zero end accelerations
+    (v0 = v1 = 0: the min-jerk profile); clipped monotone."""
+    s = np.arange(1, n + 1) / n
+    h = 10 * s ** 3 - 15 * s ** 4 + 6 * s ** 5
+    g0 = s - 6 * s ** 3 + 8 * s ** 4 - 3 * s ** 5
+    g1 = -4 * s ** 3 + 7 * s ** 4 - 3 * s ** 5
+    return np.clip(np.maximum.accumulate(L * h + v0 * D * g0 + v1 * D * g1), 0.0, L)
+
+
 def n_act(prog):
     return sum(p["kind"] == "act" for p in prog)
 
@@ -317,9 +382,46 @@ def bounds(prog):
 class Runner:
     """Executes a program in a HandSim and records the demonstration."""
 
-    def __init__(self, sim, task, placer=None):
+    def __init__(self, sim, task, placer=None, timing=None):
         self.sim, self.task = sim, task; self.T = TASKS[task]; self.obj = sim.obj
         self.pl = placer or Placer()
+        # opt-in timing variant (TIMINGS); None reads CRT_TEACHER_TIMING; unset = the v1 / v2 timing
+        self.tm, self.timing = timing_profile(timing, self.T["teacher"])
+
+    def _steps(self, P_, R_, Q_, t, k, rec, record):
+        """Timing variant: send one target per control step; returns (t, max hand force on the object)."""
+        fm = 0.0
+        for i in range(len(P_)):
+            self.sim.set_targets(P_[i], R_[i], Q_[i]); self.sim.step(); t += DT
+            fm = max(fm, self._log(rec, t, k, record))
+        return t, fm
+
+    def _reach_fast(self, cur, sp, g_R, q_pre, g_p=None, appr=None):
+        """Timing variant: free-space reach to the stand-off pose sp (arc 4 cm up, as the default reach), quintic progress
+        along the arc length with peak speed ~reach_v; with g_p (blend) it passes sp at approach_v and goes straight on to
+        the grasp pose g_p, decelerating to rest (no stop at sp). approach_extra (m, blend only): the transport ends that much
+        farther back along the approach direction appr, so the straight approach is longer (a hand descending onto a stand-off
+        pose close to the object sweeps its fingertips through it). Returns per-step targets (P, R list, fingers)."""
+        tm = self.tm; cur_p, cur_R, cur_q = cur
+        if g_p is not None and appr is not None and tm.get("approach_extra", 0.0):
+            sp = sp - tm["approach_extra"] * np.asarray(appr, float) / np.linalg.norm(appr)
+        s = np.linspace(0, 1, 401); X = cur_p + np.outer(s, sp - cur_p); X[:, 2] += 0.04 * np.sin(np.pi * s)
+        Lc = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))]); LA = float(Lc[-1])
+        ang = float((g_R * cur_R.inv()).magnitude()); v1 = tm["approach_v"] if g_p is not None else 0.0
+        fr = min(1.0, tm.get("reach_rot_frac", 1.0))
+        DA = max(tm["reach_min"], 1.875 * LA / tm["reach_v"], 1.875 * ang / (tm["reach_w"] * fr)); nA = max(2, int(round(DA * CTRL)))
+        u = _quintic(LA, 0.0, v1, DA, nA); sa = np.interp(u, Lc, s) if LA > 1e-6 else P.min_jerk(np.arange(1, nA + 1) / nA)
+        PA = cur_p + np.outer(sa, sp - cur_p); PA[:, 2] += 0.04 * np.sin(np.pi * sa)
+        # the hand turns on its own min-jerk clock, done at reach_rot_frac of the transport (people orient the hand before
+        # the final approach; a hand still turning when it reaches the stand-off pose sweeps its fingertips into the object)
+        sr = P.min_jerk(np.clip(np.arange(1, nA + 1) / (nA * fr), 0, 1)) if fr < 1.0 else sa
+        sl = Slerp([0, 1], R.concatenate([cur_R, g_R])); RA = list(sl(sr))
+        fa = P.min_jerk(np.arange(1, nA + 1) / nA); QA = [(1 - f) * cur_q + f * q_pre for f in fa]
+        if g_p is None:
+            return PA, RA, QA
+        LB = float(np.linalg.norm(g_p - sp)); DB = max(0.12, tm["approach_k"] * LB / max(v1, 1e-3)); nB = max(2, int(round(DB * CTRL)))
+        uB = _quintic(LB, v1, 0.0, DB, nB); PB = sp + np.outer(uB / max(LB, 1e-9), g_p - sp)
+        return np.concatenate([PA, PB]), RA + [g_R] * nB, QA + [q_pre] * nB
 
     def _grip_targets(self, ph, p, q, j_par, standoff=0.0):
         c, h = box_frame(self.obj, p, q)
@@ -368,7 +470,12 @@ class Runner:
         raise KeyError(ty)
 
     def run(self, x=None, record=False, start=None, seed=0):
-        sim, pl = self.sim, self.pl
+        sim, pl = self.sim, self.pl; tm = self.tm
+        if bool(tm and tm.get("ff")) != bool(getattr(sim, "ff", False)):
+            sim.set_feedforward(bool(tm and tm.get("ff")))
+        if getattr(sim, "ff", False):
+            sim.ff_force_max = sim.ff_torque_max = 0.0
+        blended = False                          # timing variant: the last reach already did the close's approach
         prog = program(self.T["teacher"]); names = param_names(prog)
         xv = defaults(prog) if x is None else np.asarray(x, float)
         par = [dict() for _ in range(n_act(prog))]
@@ -390,6 +497,13 @@ class Runner:
             if ph["kind"] == "act":
                 ia += 1; jp = par[ia]
             T = ph["T"] * (jp.get("tscale", 1.0) if ph["kind"] == "act" else (TIMING if ph["kind"] in ("reach", "close", "release") else 1.0))
+            if tm is not None:                   # timing variant (reach and release durations follow from distances)
+                if ph["kind"] == "act":
+                    T *= tm["act"][ia] if isinstance(tm["act"], (list, tuple)) else tm["act"]
+                elif ph["kind"] == "close":
+                    T = ph["T"] * tm["close"]
+                elif ph["kind"] == "wait":
+                    T = ph["T"] * (tm["final_wait"] if k == len(prog) - 1 else tm["wait"])
             n = max(1, int(round(T * CTRL)))
             if ph["kind"] in ("reach", "close"):
                 # reach: pre-shaped hand (the posture with its flexion joints extended: a wide aperture) at the grasp pose
@@ -404,6 +518,16 @@ class Runner:
                     self.debug.append((k, {kk: round(100 * v, 1) for kk, v in self.residual.items()}))
                     segs = [(g_p, g_R, q_pre, 0.45, 0.0), (g_p + jp.get("press", ph.get("press", 0.006)) * nrm, g_R,
                                                                  pl.posture(ph["posture"], ph.get("place_flex", 0.0) + jp.get("flex", 0.2)), 0.55, 0.0)]
+                if tm is not None and ph["kind"] == "reach":
+                    nxt = prog[k + 1] if k + 1 < len(prog) else None
+                    blended = bool(tm["blend"] and nxt is not None and nxt["kind"] == "close")
+                    P_, R_, Q_ = self._reach_fast((cur_p, cur_R, cur_q), segs[0][0], g_R, q_pre, g_p if blended else None, appr)
+                    t, fm = self._steps(P_, R_, Q_, t, k, rec, record); fmax = max(fmax, fm)
+                    cur_p, cur_R, cur_q = np.asarray(P_[-1], float), R_[-1], Q_[-1]
+                    segs = []
+                elif tm is not None and blended:     # the approach was part of the reach: squeeze only (from where the
+                    segs = [segs[1][:3] + (1.0, 0.0)]  # reach ended to the re-measured grasp pose + press)
+                    blended = False
                 for (t_p, t_R, q_to, frac, up) in segs:
                     m_ = max(1, int(round(n * frac)))
                     path = _hand_path(cur_p, cur_R, t_p, t_R, m_, via_up=up)
@@ -415,6 +539,13 @@ class Runner:
                     cur_p, cur_R, cur_q = t_p, t_R, q_to
                 last_grip = (ph, appr if ph.get("approach") else nrm)
             elif ph["kind"] == "act":
+                # timing variant: targets computed from the measured object every step (steer, progress) get no velocity
+                # feed-forward (it would feed the object's own motion back into the push); the clock's lag tolerance
+                # scales with the speed-up (a fixed lag in metres is a shorter delay at a higher speed)
+                ff_off = tm is not None and sim.ff and ph["anchor"] in ("steer", "progress") and not tm.get("ff_feedback", False)
+                if ff_off:
+                    sim.set_feedforward(False)
+                ctol = tm.get("clock_tol", 1.0) if tm is not None else 1.0
                 Pp, Pq = self._path(ph["motion"], po, qo, T, jp)
                 if ph["anchor"] in ("progress", "steer"):  # equal index steps = equal distances (the lead is in metres)
                     L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(Pp, axis=0), axis=1))])
@@ -427,6 +558,8 @@ class Runner:
                 else:                                            # position / progress: the hand keeps its world orientation
                     T_R = cur_R; T_p = cur_p - X0p
                 tau, lead = 0.0, jp.get("lead", 0.08)
+                if tm is not None and tm.get("lead_in") and ph["anchor"] not in ("progress", "steer"):
+                    tau = -lead * CTRL                   # timing variant: the target leaves the path start smoothly
                 steps, i_ref = 0, 0
                 while tau < len(Pp) - 1 and steps < 3 * len(Pp):
                     m = sim.measure()
@@ -461,10 +594,14 @@ class Runner:
                         j = int(min(len(Pp) - 1, i_ref + max(1, round((0.008 + 0.06 * lead) / step_m))))
                         h_R = T_R; h_p = Pp[j] + T_p
                     else:
-                        i_ref = int(min(len(Pp) - 1, tau)); e = np.linalg.norm(m["p"] - Pp[i_ref]) / 0.02 + (wxyz_to_R(m["q"]) * wxyz_to_R(Pq[i_ref]).inv()).magnitude() / 0.3
+                        i_ref = int(min(len(Pp) - 1, max(tau, 0.0))); e = np.linalg.norm(m["p"] - Pp[i_ref]) / (0.02 * ctol) + (wxyz_to_R(m["q"]) * wxyz_to_R(Pq[i_ref]).inv()).magnitude() / (0.3 * ctol)
                         tau += float(np.clip(1.4 - 0.5 * e, 0.2, 1.0))
                         j = int(min(len(Pp) - 1, tau + lead * CTRL))
                         XR = wxyz_to_R(Pq[j]); Xp = Pp[j]
+                        fj = min(len(Pp) - 1.0, tau + lead * CTRL) - j
+                        if tm is not None and j < len(Pp) - 1 and fj > 1e-9:     # timing variant: between two path samples
+                            XR = Slerp([0, 1], R.concatenate([XR, wxyz_to_R(Pq[j + 1])]))(fj)   # (a slowed clock moves
+                            Xp = (1 - fj) * Pp[j] + fj * Pp[j + 1]                            # the target smoothly)
                         if ph["anchor"] == "pose":
                             h_R = XR * T_R; h_p = XR.apply(T_p) + Xp
                         elif ph["anchor"] == "material":    # no slip at the contact: the palm moves with the touched point
@@ -479,9 +616,11 @@ class Runner:
                         v_ = sim.measure()["p"][un[0]]
                         if (v_ < un[2]) if un[1] == "<" else (v_ > un[2]):
                             break
-                for _ in range(int(ph.get("settle", 0.0) * CTRL)):     # hold the final target: the force-limited hand catches up
+                for _ in range(int(ph.get("settle", 0.0) * (tm["settle"] if tm is not None else 1.0) * CTRL)):     # hold the final target: the force-limited hand catches up
                     sim.set_targets(cur_p, cur_R, cur_q); sim.step(); t += DT
                     fmax = max(fmax, self._log(rec, t, k, record))
+                if ff_off:
+                    sim.set_feedforward(True)
             elif ph["kind"] == "release":
                 # open the fingers in place (40 %), then back off against the approach direction and up (60 %)
                 nrm = last_grip[1] if last_grip else np.array([0, 0, -1.0])
@@ -497,6 +636,9 @@ class Runner:
                 # otherwise against the approach direction and up
                 g_p = cur_p + (np.array([0, 0, 0.09]) if lg.get("release_up") else -0.05 * nrm + np.array([0, 0, 0.05]))
                 n1 = max(1, int(0.4 * n)); n2 = max(1, n - n1)
+                if tm is not None:                   # timing variant: open in release_open s, back off at ~release_v peak
+                    n1 = max(1, int(round(tm["release_open"] * CTRL)))
+                    n2 = max(1, int(round(max(tm["release_min"], 1.875 * float(np.linalg.norm(g_p - cur_p)) / tm["release_v"]) * CTRL)))
                 for i in range(n1):
                     s = P.min_jerk((i + 1) / n1)
                     sim.set_targets(cur_p, cur_R, (1 - s) * cur_q + s * q_to); sim.step(); t += DT
@@ -516,6 +658,8 @@ class Runner:
         m = sim.measure()
         ev = evaluate(self.task, m["p"], m["q"], m["v"], m["w"])
         out = dict(eval=ev, goal_err=goal_error(self.task, m["p"], m["q"]), fmax=fmax, fail=fail, t=t, placement_cm=self.debug)
+        if tm is not None:                       # timing variant: its name and the largest clamped palm drive force / torque
+            out.update(timing=self.timing, drive_fmax=float(getattr(sim, "ff_force_max", 0.0)), drive_tmax=float(getattr(sim, "ff_torque_max", 0.0)))
         if record:
             out["rec"] = {k: (np.asarray(v) if k not in ("contacts", "sig") else v) for k, v in rec.items()}
         return out

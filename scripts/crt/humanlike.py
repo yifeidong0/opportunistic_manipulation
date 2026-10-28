@@ -8,7 +8,11 @@ flexion joints of max - min, rad) and peak finger joint speed (rad/s). The movin
 rest-to-rest phases, so its LDLJ also counts the stops between them. "Moving" is an absolute 0.02 m/s threshold, which
 trims a slow reach's tails more: a minimum-jerk reach scores about -4.3 at 1 s / 0.2 m and -2.8 at 8 s / 0.2 m.
   python scripts/crt/humanlike.py  ->  docs/crt/results_humanlike.md, results/crt/humanlike.json
+  python scripts/crt/humanlike.py --teachers results/crt/teachers_fast --compare <dir of the current teachers>
+      --md docs/crt/results_humanlike_fast.md --json results/crt/humanlike_fast.json
+                                   (a timing variant, bdex.crt.teacher.TIMINGS, against the current teachers)
 """
+import argparse
 import json
 from pathlib import Path
 
@@ -58,11 +62,11 @@ def dexcanvas(n_per_shard=20):
     return out
 
 
-def teachers():
+def teachers(root=None):
     from bdex.crt.hand import HandKin
     names = HandKin().names; fi = [i for i, n in enumerate(names) if any(s in n for s in ("flex", "pip", "dip", "_ip"))]
     out = {}
-    for d in sorted((REPO / "results" / "crt" / "teachers").glob("*/demo.npz")):
+    for d in sorted(Path(root or REPO / "results" / "crt" / "teachers").glob("*/demo.npz")):
         tj = json.loads((d.parent / "teacher.json").read_text())
         if not tj["eval"]["success"]:
             continue
@@ -73,8 +77,55 @@ def teachers():
     return out
 
 
+KEYS = [("peak_speed", "peak wrist speed (m/s)", "%.2f"), ("median_speed", "median wrist speed while moving (m/s)", "%.2f"),
+        ("ldlj", "LDLJ (wrist)", "%.1f"), ("finger_range", "finger flexion range (rad)", "%.2f"),
+        ("finger_peak_speed", "peak finger joint speed (rad/s)", "%.1f")]
+
+
+def compare(D, root, ref, md_path, json_path):
+    """Timing variant (root) against the current teachers (ref): per task nominal success, robust k/8, duration and the
+    metrics; values inside the DexCanvas 10th-90th percentile band are marked with *."""
+    band = {k: (np.percentile([d[k] for d in D], 10), np.percentile([d[k] for d in D], 90)) for k, _, _ in KEYS}
+    rows, data = [], {}
+    for d in sorted(Path(root).glob("*/teacher.json")):
+        task = d.parent.name; out = {}
+        for tag, base in (("current", Path(ref) / task), ("fast", d.parent)):
+            if not (base / "teacher.json").exists():
+                continue
+            tj = json.loads((base / "teacher.json").read_text()); z = np.load(base / "demo.npz")
+            from bdex.crt.hand import HandKin
+            fi = [i for i, n in enumerate(HandKin().names) if any(s in n for s in ("flex", "pip", "dip", "_ip"))]
+            m = metrics(z["t"], z["palm_p"], z["qf"][:, fi]) or {}
+            out[tag] = dict(success=bool(tj["eval"]["success"]), robust=int(round(8 * tj["robust_success_8"])), duration=float(tj["duration_s"]),
+                            fmax=float(tj.get("fmax_N", np.nan)), drive_fmax=tj.get("drive_fmax_N"), **m)
+        data[task] = out
+        for tag in ("current", "fast"):
+            if tag not in out:
+                continue
+            o = out[tag]
+            cells = [(k[2] % o[k[0]]) + (" *" if band[k[0]][0] <= o[k[0]] <= band[k[0]][1] else "") for k in KEYS]
+            rows.append("| %s | %s | %s | %d/8 | %.1f | " % (task if tag == "current" else "", tag, "yes" if o["success"] else "**no**", o["robust"], o["duration"]) + " | ".join(cells) + " |")
+    hdr = ["| task | teacher | nominal success | robust (8 noisy starts) | duration (s) | " + " | ".join(k[1] for k in KEYS) + " |",
+           "|---|---|---|---|---|" + "---|" * len(KEYS),
+           "| DexCanvas, %d human trajectories: 10th–90th percentile | | | | | " % len(D) + " | ".join(
+               (k[2] + " – " + k[2]) % band[k[0]] for k in KEYS) + " |"]
+    Path(md_path).write_text("\n".join(hdr + rows) + "\n")
+    Path(json_path).write_text(json.dumps(dict(ldlj_form=LDLJ_FORM, band={k: list(v) for k, v in band.items()}, teachers=data,
+                                               root=str(root), ref=str(ref)), indent=1, default=float))
+    print("\n".join(hdr + rows))
+
+
 def main():
-    D = dexcanvas(); T = teachers()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--teachers", default=None, help="teacher directory (default results/crt/teachers)")
+    ap.add_argument("--compare", default=None, help="with --teachers: the current teachers, for a variant-vs-current table")
+    ap.add_argument("--md", default=None); ap.add_argument("--json", default=None)
+    a = ap.parse_args()
+    if a.compare:
+        D = dexcanvas()
+        return compare(D, a.teachers, a.compare, a.md or REPO / "docs" / "crt" / "results_humanlike_fast.md",
+                       a.json or REPO / "results" / "crt" / "humanlike_fast.json")
+    D = dexcanvas(); T = teachers(a.teachers)
     keys = [("peak_speed", "peak wrist speed (m/s)", "%.2f"), ("median_speed", "median wrist speed while moving (m/s)", "%.2f"),
             ("ldlj", "log dimensionless jerk (wrist, velocity-based)", "%.1f"), ("finger_range", "finger flexion range (rad)", "%.2f"),
             ("finger_peak_speed", "peak finger joint speed (rad/s)", "%.1f")]
@@ -83,8 +134,9 @@ def main():
         (k[2] + " [" + k[2] + ", " + k[2] + "]") % (np.median([d[k[0]] for d in D]), np.percentile([d[k[0]] for d in D], 10), np.percentile([d[k[0]] for d in D], 90)) for k in keys) + " |")
     for name, m in T.items():
         md.append("| MANO teacher: %s | " % name + " | ".join(k[2] % m[k[0]] for k in keys) + " |")
-    (REPO / "docs" / "crt" / "results_humanlike.md").write_text("\n".join(md) + "\n")
-    (REPO / "results" / "crt" / "humanlike.json").write_text(json.dumps(dict(ldlj_form=LDLJ_FORM, dexcanvas=D, teachers=T), indent=1))
+    sfx = "" if a.teachers is None else "_" + Path(a.teachers).name.replace("teachers_", "")    # never overwrite the v2 files
+    Path(a.md or REPO / "docs" / "crt" / f"results_humanlike{sfx}.md").write_text("\n".join(md) + "\n")
+    Path(a.json or REPO / "results" / "crt" / f"humanlike{sfx}.json").write_text(json.dumps(dict(ldlj_form=LDLJ_FORM, dexcanvas=D, teachers=T), indent=1))
     print("\n".join(md))
 
 
