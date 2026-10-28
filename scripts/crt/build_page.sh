@@ -4,6 +4,8 @@ set -e
 cd "$(dirname "$0")/../.."
 PYTHONPATH=src python scripts/crt/summarize.py
 PYTHONPATH=src python scripts/crt/arms_figure.py
+PYTHONPATH=src python scripts/crt/roles_figure.py
+PYTHONPATH=src python scripts/crt/summarize.py > /dev/null
 [ -f results/crt/humanlike.json ] || PYTHONPATH=src python scripts/crt/humanlike.py
 rm -rf results/crt_site/media
 python scripts/contact_redistribution/build_report_page.py docs/crt/REPORT.md results/crt_site "Contact-Role Transfer" \

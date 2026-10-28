@@ -189,13 +189,13 @@ def program(name):
         pick = dict(posture="press", place_flex=0.1, flex=0.08, preshape=-0.5, release_flex=-0.7, tips=dict(thumb=(-1, 0.0, 0.0, -0.002, 0, 0), middle=(1, 0.0, 0.0, 0.002, 0, 0)),
                     normal=(0, 0, -1))
         shove = dict(posture="point2", tips=dict(index=(0.25, 1, 0.1, 0, 0.002, 0), middle=(-0.25, 1, 0.1, 0, 0.002, 0)),
-                     normal=(0, 0, -1), fdir=(0, -1, -0.2), press_dir=(0, -1, 0), approach=(0, -1, 0))
+                     normal=(0, 0, -1), fdir=(0, -1, -0.2), press_dir=(0, -1, 0), approach=(0, -0.6, -0.8))
         return [_ph("reach", 1.3, standoff=0.04, **drag), _ph("close", 0.5, **drag),
                 _ph("act", 2.4, anchor="position", motion=dict(type="slide", dxy=(0, -0.10), until=(1, "<", 0.058)), **drag), _ph("release", 0.6),
                 _ph("reach", 1.3, standoff=0.05, **pick), _ph("close", 0.6, **pick),
                 _ph("act", 3.8, anchor="pose", settle=0.8, motion=dict(type="carry", lift=0.14, rot=(180, 0, 0), to=(-0.12, -0.045)), **pick),
                 _ph("release", 0.6),
-                _ph("reach", 1.2, standoff=0.05, **shove), _ph("close", 0.5, **shove),
+                _ph("reach", 1.2, standoff=0.08, **shove), _ph("close", 0.5, **shove),
                 _ph("act", 2.6, anchor="position", motion=dict(type="slide_to", xy=(-0.12, -0.16)), **shove),
                 _ph("release", 0.6), _ph("wait", 1.0)]
     if name == "insert_upright":
