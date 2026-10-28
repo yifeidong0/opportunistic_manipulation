@@ -3,7 +3,10 @@ on the TCP), any object from bdex.gct.objects (convex parts), any fixture boxes 
 CPU PhysX, one env per process (the planner runs a pool of these). The object is only moved by contact.
 
 Per control step `measure()` returns the object state and the contact wrenches on the object about its COM (world):
-support (table), robot (links + mounted tool) and fixtures, plus the contact points used for the overlays.
+support (table), robot (links + mounted tool) and fixtures, plus the contact points used for the overlays. Additive detail
+for the crt contact roles: per-category contact normals n_*, the robot wrench per side (W_robot_l / _r / _o), the fixture
+wrench per fixture (W_fxs, spec order) and split into the student's own fixtures (W_sfix: specs with "student": True) and the
+task's (W_tfix); W_fixture stays the total.
 """
 
 from __future__ import annotations
@@ -175,6 +178,12 @@ class GCTEnv(BaseEnv):
         obj_names = {b.entity.name for b in o._bodies}
         acc = {k: dict(F=np.zeros(3), T=np.zeros(3), pts=[], w=[]) for k in ("table", "robot", "fixture")}
         side = {k: dict(pts=[], w=[]) for k in ("l", "r", "o")}         # robot contacts split by finger (a grasp has two)
+        # additive detail (crt roles; the keys above are unchanged): per-category force-weighted normals, robot force per
+        # side, fixture force per fixture and split into the student's own fixtures (spec "student": True) and the task's
+        new = lambda: dict(F=np.zeros(3), T=np.zeros(3), N=np.zeros(3), pts=[], w=[])
+        det = {k: new() for k in ("table", "robot", "fixture", "robot_l", "robot_r", "robot_o", "sfix", "tfix")}
+        fxs = [new() for _ in self.fixture_specs]; fx_i = {"fx_" + f["name"]: i for i, f in enumerate(self.fixture_specs)}
+        sfix = {"fx_" + f["name"] for f in self.fixture_specs if f.get("student", False)}
         for ct in self.scene.px.get_contacts():
             names = [b.entity.name for b in ct.bodies]
             if names[0] in obj_names:
@@ -193,15 +202,34 @@ class GCTEnv(BaseEnv):
                     continue
                 x = np.asarray(cp.position, float)
                 a["F"] += f; a["T"] += np.cross(x - com, f); a["pts"].append(x); a["w"].append(m)
+                sk = None
                 if cat == "robot":
-                    sd = side["l" if other.startswith("left") else ("r" if other.startswith("right") else "o")]
+                    sk = "l" if other.startswith("left") else ("r" if other.startswith("right") else "o")
+                    sd = side[sk]
                     sd["pts"].append(x); sd["w"].append(m)
+                nrm = sgn * np.asarray(cp.normal, float)
+                nrm = nrm if nrm @ f >= 0 else -nrm                         # unit normal into the object
+                tgt = [det[cat]] + ([det["robot_" + sk]] if sk else [])
+                if cat == "fixture":
+                    tgt += [det["sfix" if other in sfix else "tfix"]] + ([fxs[fx_i[other]]] if other in fx_i else [])
+                for d in tgt:
+                    d["F"] += f; d["T"] += np.cross(x - com, f); d["N"] += m * nrm; d["pts"].append(x); d["w"].append(m)
         out = dict(p=p, q=q, v=o.linear_velocity[0].cpu().numpy().astype(float), w=o.angular_velocity[0].cpu().numpy().astype(float))
         for k, a in acc.items():
             out["W_" + k] = np.concatenate([a["F"], a["T"]])
             out["c_" + k] = (np.array(a["pts"]) * np.array(a["w"])[:, None]).sum(0) / sum(a["w"]) if a["w"] else np.full(3, np.nan)
         for k, sd in side.items():
             out["c_robot_" + k] = (np.array(sd["pts"]) * np.array(sd["w"])[:, None]).sum(0) / sum(sd["w"]) if sd["w"] else np.full(3, np.nan)
+        cn = lambda d: ((np.array(d["pts"]) * np.array(d["w"])[:, None]).sum(0) / sum(d["w"]) if d["w"] else np.full(3, np.nan),
+                        d["N"] / np.linalg.norm(d["N"]) if np.linalg.norm(d["N"]) > 1e-12 else np.full(3, np.nan))
+        for k, d in det.items():                    # n_<k>: force-weighted contact normal; W_ / c_ only for the new categories
+            c_, n_ = cn(d); out["n_" + k] = n_
+            if k not in acc:
+                out["W_" + k] = np.concatenate([d["F"], d["T"]])
+                if k in ("sfix", "tfix"):
+                    out["c_" + k] = c_
+        out["W_fxs"] = np.array([np.concatenate([d["F"], d["T"]]) for d in fxs]).reshape(-1, 6)       # per fixture, spec order
+        out["c_fxs"] = np.array([cn(d)[0] for d in fxs]).reshape(-1, 3); out["n_fxs"] = np.array([cn(d)[1] for d in fxs]).reshape(-1, 3)
         tcp = self.agent.tcp.pose
         out["tcp_p"] = tcp.p[0].cpu().numpy().astype(float); out["tcp_q"] = tcp.q[0].cpu().numpy().astype(float)
         return out

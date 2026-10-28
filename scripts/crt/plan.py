@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 
 from bdex.crt import planner as PL
-from bdex.crt.modes import signature
+from bdex.crt.modes import signature, stored_frames, track_contacts
 from bdex.crt.student import STUDENTS, Pool, phase_signatures, score, student_fixtures
 from bdex.crt.tasks import TASKS, start_pose
 from bdex.gct.effectors import Effector
@@ -31,9 +31,23 @@ from bdex.gct.objects import REPO, load_object
 TEACH = REPO / "results" / "crt" / "teachers"
 
 
-def teacher_info(task):
+def teacher_info(task, relabel=True):
+    """Teacher phase signatures, abstract actions, resting subgoals and object path. relabel: the contacts are classified by
+    the students' code path (modes.track_contacts: the same velocity estimator on the demonstration's object poses and the
+    stored hand-link body velocities, which bdex.crt.teacher.hand_velocities computes when contacts.json has none);
+    False: the roles stored in contacts.json as they are (v1)."""
     d = TEACH / task
     z = np.load(d / "demo.npz"); cts = json.loads((d / "contacts.json").read_text())
+    if relabel:
+        if any(c["group"] == "manip" and "vb" not in c for fr in cts for c in fr):    # not relabelled yet (scripts/crt/relabel_teachers.py)
+            from bdex.crt.teacher import hand_velocities
+            cts = hand_velocities(z, cts)
+        cts = track_contacts(z["t"].astype(float), z["p"].astype(float), z["q"].astype(float), stored_frames(cts), load_object(TASKS[task]["object"]))
+    return teacher_summary(z, cts)
+
+
+def teacher_summary(z, cts):
+    """teacher_info from demo.npz arrays z and classified contacts per frame (dicts with group, role)."""
     t = z["t"].astype(float); sigs = [signature(c) for c in cts]
     ps = phase_signatures(t, sigs)
     # abstract action per manipulation phase from the object's motion: rotation > 25 deg with an environment contact = pivot,
