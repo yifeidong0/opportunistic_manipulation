@@ -79,7 +79,7 @@ def main():
     name = "toolbox_" + a.toolbox; st = STUDENTS[name]; kinds = list(st["effectors"]); effs = [Effector(k) for k in kinds]
     obj = load_object(TASKS[a.task]["object"]); fx = student_fixtures(a.task, name, obj)
     out = REPO / "results" / "crt" / "runs" / a.task / name / f"{a.arm}_s{a.seed}{a.tag}"
-    if not a.probe:
+    if not (a.probe or a.list):
         out.mkdir(parents=True, exist_ok=True)
     tj_f = CP.TEACH / a.task / "teacher.json"
     valid = tj_f.exists() and json.loads(tj_f.read_text())["eval"]["success"]
