@@ -135,7 +135,7 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 | box_tip/rod_stop | 0.00 | 0.38 | – | – | – | – |
 | box_flip/push_stops | 0.64 | 0.00 | – | – | – | – |
 | box_flip/spatula_stop | 0.68 | 0.59 | – | – | – | – |
-| box_flip/hook_table | 0.79 | – | – | – | – | – |
+| box_flip/hook_table | 0.79 | 0.00 | – | – | – | – |
 | box_turn_air/push_stop | 0.88 |  | – | – | – | – |
 
 **Per run: stages**
@@ -207,6 +207,7 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 | box_flip/spatula_stop | full | 7/8 | 7/8 | 1/8 | 6/8 | 8/8 | 6/8 | 5/8 | 6/8 | 6/8 | 0.68 |
 | box_flip/spatula_stop | k1 | 8/8 | 8/8 | 0/8 | 5/8 | 6/8 | 7/8 | 5/8 | 4/8 | 6/8 | 0.59 |
 | box_flip/hook_table | full | 7/8 | 7/8 | 7/8 | 4/8 | 7/8 | 8/8 | 8/8 | 4/8 | 6/8 | 0.79 |
+| box_flip/hook_table | k1 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0.00 |
 | box_turn_air/push_stop | full | 8/8 | 8/8 | 4/8 | 7/8 | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 0.88 |
 
 #### Information arms (full pipeline)
