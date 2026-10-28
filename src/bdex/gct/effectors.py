@@ -24,6 +24,12 @@ JAW_OPEN_MAX = 0.080          # usable jaw opening for a grasp (m; measured 0.08
 FINGER_LO = np.array([-0.016, -0.0327, -0.0644]); FINGER_HI = np.array([0.016, 0.0327, 0.0025])
 
 
+
+def _atomic_write(path, text):
+    """Write via a temporary file and rename, so a concurrent reader never sees a half-written file."""
+    import os
+    tmp = path.with_name(path.name + ".%d.tmp" % os.getpid()); tmp.write_text(text); os.replace(tmp, path)
+
 def _box_corners(lo, hi):
     return np.array([[x, y, z] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])])
 
@@ -86,10 +92,10 @@ def tool_agent_uid(tool_id):
             f'<inertia ixx="{I[0]:.2e}" ixy="0" ixz="0" iyy="{I[1]:.2e}" iyz="0" izz="{I[2]:.2e}"/></inertial>{"".join(geo)}</link>'
             '<joint name="tool_fix" type="fixed"><parent link="tcp"/><child link="tool"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>')
     path = ROBOT_DIR / f"xarm7_cr_{tool_id}.urdf"
-    path.write_text(base.replace("</robot>", link + "</robot>"))
+    _atomic_write(path, base.replace("</robot>", link + "</robot>"))         # parallel jobs read it while others rewrite it
     srdf = ROBOT_DIR / "xarm7_xarm_gripper.srdf"
     if srdf.exists():
-        (ROBOT_DIR / f"xarm7_cr_{tool_id}.srdf").write_text(srdf.read_text())
+        _atomic_write(ROBOT_DIR / f"xarm7_cr_{tool_id}.srdf", srdf.read_text())
     cfg = dict(XArm7CR.urdf_config)
     cfg = dict(_materials=dict(cfg["_materials"], tool=dict(static_friction=0.6, dynamic_friction=0.6, restitution=0.0)),
                link=dict(cfg["link"], tool=dict(material="tool")))
