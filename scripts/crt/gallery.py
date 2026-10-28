@@ -124,7 +124,7 @@ def render():
         subprocess.run([sys.executable, str(REPO / "scripts/crt/render_student.py"), str(RUNS / t / st / f"{arm}_s{seed}"), "--student-only", "--out", str(out)], check=False)
 
 
-def grid(cells, cols, cw, ch, title, head=56, lab=28, max_frames=1100):
+def grid(cells, cols, cw, ch, title, head=56, lab=28, max_frames=1100, min_rows=1):
     """Labelled grid; label bar green for a success, red for a failure, beige for the teacher; cards for runs without a plan."""
     clips = []
     for c in cells:
@@ -135,7 +135,7 @@ def grid(cells, cols, cw, ch, title, head=56, lab=28, max_frames=1100):
             clips.append((None, np.asarray(im), c))
         else:
             clips.append((Clip(c["path"], cw, ch), None, c))
-    rows = (len(clips) + cols - 1) // cols; W, H = cols * cw, head + rows * (ch + lab)
+    rows = max(min_rows, (len(clips) + cols - 1) // cols); W, H = cols * cw, head + rows * (ch + lab)
     W, H = W + W % 2, H + H % 2                            # H.264 / yuv420p needs even sizes
     n = min(max_frames, max([cl.n for cl, _, _ in clips if cl] or [1]))
     for k in range(n):
@@ -173,10 +173,10 @@ def compose():
         cells = [dict(path=tv, teacher=True, ok=True, label="TEACHER: simulated MANO hand")] + cs
         title = "%s: one teacher, %d students" % (TASK_NAME[t], len(cs))
         out = MEDIA / f"transfer_{t}.mp4"
-        write(grid(cells, 3, 520, 325, title), out); outs.append(out); print("wrote", out)
-        W, H = 3 * 520, 56 + ((len(cells) + 2) // 3) * (325 + 28); H += H % 2
+        write(grid(cells, 3, 520, 325, title, min_rows=3), out); outs.append(out); print("wrote", out)
+        W, H = 3 * 520, 56 + 3 * (325 + 28); H += H % 2                      # every task on the same 3 x 3 canvas
         write(card(TASK_NAME[t], "teacher top left; each other cell is one student's best run", W, H), None, w=wr)
-        write(grid(cells, 3, 520, 325, title), None, w=wr)
+        write(grid(cells, 3, 520, 325, title, min_rows=3), None, w=wr)
     wr.close(); outs.append(MEDIA / "transfer_reel.mp4")
     for o in outs:                                         # web size
         if o.stat().st_size > 4_500_000:
