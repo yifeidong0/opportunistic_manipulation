@@ -33,8 +33,9 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy.spatial import ConvexHull
 
-from bdex.crt.modes import sig_str
-from bdex.crt.student import ROLE_KEYS, role_signatures, tag_fixtures
+from bdex.crt import overlay as OV
+from bdex.crt.modes import phases, sig_str, signature
+from bdex.crt.student import ROLE_KEYS, role_contacts, tag_fixtures
 from bdex.crt.tasks import TASKS, evaluate, start_pose
 from bdex.gct.motion import wxyz_to_R
 from bdex.gct.objects import REPO, load_object
@@ -47,7 +48,9 @@ def _load(path, name):
 
 GR = _load(REPO / "scripts/gct/render_result.py", "gct_render")
 PW, PH = 800, 600
-W_, H_ = 2 * PW + 12, PH + 120
+W_, H_ = 2 * PW + 12, PH + 232
+OVERLAY = 2                              # clip format: per-body role arrows, role timelines, role mapping (render_pending re-renders older clips)
+STRIP_TEACHER = 92                       # the teacher clip's own role strip under its camera image (make_teacher.video)
 BLUE, GREEN, ORANGE = (40, 110, 210), (30, 160, 80), (232, 110, 40)
 
 # student cameras: eye offset from the start centre c0 (all aim at c0 + TGT_OFF) and the caption shown on the panel
@@ -207,6 +210,8 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--view", choices=("auto", "legacy"), default="auto", help="auto: measured occlusion-free camera choice; legacy: original")
     ap.add_argument("--cams", default=None, help="auto: comma-separated candidate cameras (default: %s)" % ",".join(AUTO))
+    ap.add_argument("--student-only", action="store_true", help="only the student panel with its role timeline (for grids)")
+    ap.add_argument("--render-backend", default="sapien_cpu", help="ManiSkill render backend (gpu: the CUDA renderer)")
     a = ap.parse_args()
     run = Path(a.run); best = json.loads((run / "best.json").read_text()); ho = json.loads((run / "heldout.json").read_text())
     croot = run.resolve().parents[3]                       # results/crt of the run (teachers, scene figures) ...
@@ -227,7 +232,7 @@ def main():
     from bdex.gct.effectors import Effector
     from bdex.gct.students import env_effector, episode_steps
     env = gym.make("GCT-v0", obj=T["object"], fixtures=fx, effector=env_effector(st["effector"]), num_envs=1, obs_mode="state",
-                   control_mode="pd_ee_delta_pose", sim_backend="physx_cpu", render_backend="sapien_cpu", render_mode="rgb_array",
+                   control_mode="pd_ee_delta_pose", sim_backend="physx_cpu", render_backend=a.render_backend, render_mode="rgb_array",
                    render_size=(PW, PH), cam=tuple(x for n, _ in cam_list for x in (eyes[n].tolist(), tgt.tolist())),
                    cam_sizes=[s for _, s in cam_list], backdrop_all_sides=a.view != "legacy")
     u = env.unwrapped; u.set_start(start[0], start[1], keep_z=True); env.reset(seed=0 if a.start < 0 else 10 ** 6 + a.start)
@@ -270,7 +275,8 @@ def main():
         print("camera scores (worst decile):", {n: round(float(single[i]), 3) for i, n in enumerate(score_cams)},
               "-> ", [score_cams[i] for i in seq[np.r_[0, np.nonzero(np.diff(seq))[0] + 1]]], flush=True)
     t_score = time.time() - t0
-    sigs = role_signatures(dict(tr, fx_names=np.array([f["name"] for f in fx])), obj)       # per-body contacts, TCP velocity
+    scl = role_contacts(dict(tr, fx_names=np.array([f["name"] for f in fx])), obj)          # per-body contacts, TCP velocity
+    sigs = [signature(c) for c in scl]
     # teacher video frames (time-scaled to the student's duration)
     td = croot / "teachers" / task
     valid = (td / "teacher.json").exists() and json.loads((td / "teacher.json").read_text())["eval"]["success"]
@@ -282,7 +288,6 @@ def main():
         d0 = ImageDraw.Draw(sc); d0.rectangle([0, sc.height - 40, sc.width, sc.height], fill=(255, 255, 255))
         d0.text((8, sc.height - 34), "no valid teacher demonstration for this task (goal-only planning)", fill=(150, 40, 40), font=GR.font(16, True))
         tf = [np.asarray(sc)]; tcts = [[]]
-    from bdex.crt.modes import signature
     tsig = [signature(c) for c in tcts]
 
     def progress(P_, Q_):                        # normalised cumulative object motion (1 cm or 0.3 rad = one unit)
@@ -290,7 +295,13 @@ def main():
         d = np.linalg.norm(np.diff(np.asarray(P_, float), axis=0), axis=1) / 0.01 + (Rq[1:] * Rq[:-1].inv()).magnitude() / 0.3
         c = np.concatenate([[0], np.cumsum(d)]); return c / max(c[-1], 1e-9)
     prS = progress(tr["p"], tr["q"])
-    prT = progress(*(lambda z_: (z_["p"], z_["q"]))(np.load(td / "demo.npz"))) if valid else np.linspace(0, 1, 2)
+    zt = np.load(td / "demo.npz") if valid else None
+    prT = progress(zt["p"], zt["q"]) if valid else np.linspace(0, 1, 2)
+    # role timelines on the object-motion axis, mode changes (frame index of each phase start), the teacher's object path
+    LS, marksS = OV.lanes(sigs, prS), OV.changes(tr["t"], sigs, prS); chS = [(p_["i0"], p_["sig"]) for p_ in phases(tr["t"].astype(float), sigs)[1:]]
+    LT, marksT = (OV.lanes(tsig, prT), OV.changes(zt["t"], tsig, prT)) if valid else (None, [])
+    chT = [(p_["i0"], p_["sig"]) for p_ in phases(zt["t"].astype(float), tsig)[1:]] if valid else []
+    tpath = np.asarray(zt["p"], float) if valid else None
     out = Path(a.out) if a.out else REPO / "results" / "crt" / "media" / f"{task}__{run.parts[-2]}__{run.name}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
     w = imageio.get_writer(str(out), fps=20, codec="libx264", quality=7, macro_block_size=1)
@@ -328,6 +339,8 @@ def main():
         mk = silhouette(obj, tr["p"][k], wxyz_to_R(tr["q"][k]), pj, PW, PH)
         meas.append(meter(seg, pj, tr["p"][k], tr["q"][k], frame_contacts(tr, k), mask=mk))
         d = ImageDraw.Draw(sp)
+        if tpath is not None and a.view != "legacy":       # the teacher's object path (same start), dashed, for comparison
+            OV.dashed(d, [pj(x) for x in tpath[::3]], (120, 116, 108), w=2)
         Ptrail.append(tr["p"][k].copy()); GR.polyline(d, pj, np.array(Ptrail)[::2], BLUE, 3)
         table_on = np.isfinite(tr["c_table"][k]).all() and abs(float(np.linalg.norm(tr["W_table"][k, :3])) - obj.mass * 9.81) > 1.0
         if a.view == "legacy":
@@ -338,9 +351,12 @@ def main():
         else:                                    # which camera (a mirrored view reverses left and right w.r.t. the teacher)
             cap = VIEWS[name][1]; tw = d.textlength(cap, font=GR.font(14))
             d.rectangle([6, 6, 18 + tw, 28], fill=(255, 255, 255)); d.text((12, 9), cap, fill=(90, 90, 90), font=GR.font(14))
-            items = [(tr["c_robot"][k], tr["W_robot"][k, :3], BLUE, "robot"), (tr["c_fixture"][k], tr["W_fixture"][k, :3], GREEN, "fixture")]
-            items += [(tr["c_table"][k], tr["W_table"][k, :3], GREEN, "table")] if table_on else []
+            # one arrow per touching body (jaw sides, arm / tool, table, each fixture), coloured by its contact role
+            items = [(c_["x"], c_["f"], OV.ROLE_RGB.get(c_.get("role"), (90, 90, 90)), "%s %s" % (OV.body_name(c_), c_.get("role", ""))) for c_ in scl[k]]
             draw_forces(d, (PW, PH), pj, items, sil=mk, keep_out=[(0, 0, 24 + tw, 34)])
+            ch = [sg for i0, sg in chS if 0 <= k - i0 < 20]       # a mode change within the last second
+            if ch:
+                OV.draw_banner(d, 8, PH - 34, "mode change -> " + sig_str(ch[-1]).replace("manip", "robot"))
         # teacher frame at the same fraction of the object's motion (both still before / after it: same fraction of time)
         if 0.001 < prS[k] < 0.999:
             it = int(np.searchsorted(prT, prS[k]))
@@ -352,17 +368,38 @@ def main():
                 k1 = mS[-1] if len(mS) else 0; i1 = mT[-1] if len(mT) else 0
                 it = int(round(i1 + (k - k1) / max(1, n_steps - 1 - k1) * (len(tf) - 1 - i1)))
         it = int(np.clip(it, 0, len(tf) - 1))
-        timg = Image.fromarray(tf[it]).convert("RGB").resize((PW, int(PW * tf[it].shape[0] / tf[it].shape[1])))
+        th_ = tf[it].shape[0] - (STRIP_TEACHER if valid and tf[it].shape[0] > 700 else 0)     # camera part of the teacher clip
+        timg = Image.fromarray(tf[it][:th_]).convert("RGB").resize((PW, int(PW * th_ / tf[it].shape[1])))
+        if valid:
+            chT_now = [sg for i0, sg in chT if 0 <= it - i0 < 25]
+            if chT_now:
+                OV.draw_banner(ImageDraw.Draw(timg), 8, min(PH, timg.height) - 34, "mode change -> " + sig_str(chT_now[-1]).replace("manip", "hand"))
+        tsg = tsig[min(it, len(tsig) - 1)] if valid else ()
+        mapping = OV.role_mapping(tsg, sigs[k], scl[k]) if valid else []
+        y0 = 64 + PH + 8
+        if a.student_only:                       # student panel + its timeline + the role mapping (grid cell)
+            im = Image.new("RGB", (PW, 64 + PH + 150), (250, 250, 248)); dr = ImageDraw.Draw(im)
+            dr.rectangle([0, 0, PW, 60], fill=(29, 28, 25)); dr.text((10, 6), st["label"] + "   [" + best["arm"] + "]", fill=(255, 255, 255), font=GR.font(18, True))
+            dr.text((10, 34), "plan: " + best["sequence"][:90], fill=(215, 215, 215), font=GR.font(13))
+            im.paste(sp, (0, 64))
+            OV.draw_timeline(dr, 96, y0 + 18, PW - 110, LS, marksS, prS[k], "student roles over the object's motion")
+            if valid:
+                OV.draw_mapping(dr, 10, y0 + 76, mapping)
+            dr.text((10, y0 + 108), "arrows: force on the object per body, colour = role (blue drive, orange pivot, green support, violet guide)", fill=(90, 90, 90), font=GR.font(12))
+            w.append_data(np.asarray(im)); continue
         im = Image.new("RGB", (W_, H_), (250, 250, 248)); dr = ImageDraw.Draw(im)
         dr.rectangle([0, 0, W_, 60], fill=(29, 28, 25))
         dr.text((12, 6), head, fill=(255, 255, 255), font=GR.font(20, True)); dr.text((12, 34), sub, fill=(215, 215, 215), font=GR.font(15))
         im.paste(timg.crop((0, 0, PW, min(PH, timg.height))), (4, 64)); im.paste(sp, (PW + 8, 64))
         if valid:
-            dr.text((12, 64 + PH + 8), "teacher roles: " + sig_str(tsig[min(it, len(tsig) - 1)]), fill=(70, 70, 70), font=GR.font(16))
-        dr.text((PW + 16, 64 + PH + 8), "student roles: " + sig_str(sigs[k]), fill=(30, 70, 150), font=GR.font(16))
-        dr.text((PW + 16, 64 + PH + 34), "blue: robot force on the object   green: table / fixture force   blue trail: object path", fill=(90, 90, 90), font=GR.font(14))
+            dr.text((12, y0), "teacher roles: " + sig_str(tsg), fill=(70, 70, 70), font=GR.font(16))
+            OV.draw_timeline(dr, 96, y0 + 44, PW - 110, LT, marksT, prT[it], "teacher roles over the object's motion")
+        dr.text((PW + 16, y0), "student roles: " + sig_str(sigs[k]), fill=(30, 70, 150), font=GR.font(16))
+        OV.draw_timeline(dr, PW + 8 + 96, y0 + 44, PW - 110, LS, marksS, prS[k], "student roles over the object's motion")
         if valid:
-            dr.text((12, 64 + PH + 34), "simulated MANO hand, aligned by object-motion progress", fill=(90, 90, 90), font=GR.font(14))
+            OV.draw_mapping(dr, 12, y0 + 112, mapping)
+        dr.text((12, y0 + 146), "arrows: force on the object, one per body, colour = role (blue drive, orange pivot, green support, violet guide); "
+                "blue trail: object path; grey dashes: the teacher's object path; both sides aligned by the object's motion", fill=(90, 90, 90), font=GR.font(14))
         w.append_data(np.asarray(im))
     w.close()
     env.close()
@@ -380,7 +417,8 @@ def main():
                 per_frame=dict(cam=used, vis=[round(float(v), 3) for v in vis]))
     print("view:", {k_: v_ for k_, v_ in view.items() if k_ != "per_frame"}, flush=True)
     (out.with_suffix(".json")).write_text(json.dumps(dict(eval=ev, fail=tr["fail"], start=a.start, fixture_frames=int((np.linalg.norm(tr["W_sfix"][:, :3], axis=1) > 0.3).sum()),     # the student's own fixtures
-                                                       task_fixture_frames=int((np.linalg.norm(tr["W_tfix"][:, :3], axis=1) > 0.3).sum()), view=view), default=float))
+                                                       task_fixture_frames=int((np.linalg.norm(tr["W_tfix"][:, :3], axis=1) > 0.3).sum()), view=view,
+                                                       overlay=OVERLAY, student_only=a.student_only), default=float))
     print("wrote", out)
 
 

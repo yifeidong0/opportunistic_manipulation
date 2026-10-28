@@ -16,7 +16,8 @@ def main():
             name = f"{r['arm']}_s{r['seed']}"
             clip = REPO / "results" / "crt" / "media" / f"{task}__{r['student']}__{name}.mp4"
             run = REPO / "results" / "crt" / "runs" / task / r["student"] / name
-            if clip.exists() and clip.stat().st_mtime > (run / "best.json").stat().st_mtime:
+            meta = clip.with_suffix(".json")
+            if clip.exists() and clip.stat().st_mtime > (run / "best.json").stat().st_mtime and meta.exists() and json.loads(meta.read_text()).get("overlay", 1) >= 2:
                 continue
             print("render", run, flush=True)
             subprocess.run([sys.executable, str(REPO / "scripts" / "crt" / "render_student.py"), str(run)], check=False)

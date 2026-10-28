@@ -117,8 +117,8 @@ def render():
     sel = json.loads(SEL.read_text())
     todo = {(c["task"], c["student"], c["arm"], c["seed"]) for c in sel["gallery"] + [c for cs in sel["transfer"].values() for c in cs] if not c.get("card")}
     for t, st, arm, seed in sorted(todo):
-        out = clip_path(dict(task=t, student=st, arm=arm, seed=seed))
-        if out.exists():
+        out = clip_path(dict(task=t, student=st, arm=arm, seed=seed)); meta = out.with_suffix(".json")
+        if out.exists() and meta.exists() and json.loads(meta.read_text()).get("overlay", 1) >= 2:
             continue
         print("render", t, st, arm, seed, flush=True)
         subprocess.run([sys.executable, str(REPO / "scripts/crt/render_student.py"), str(RUNS / t / st / f"{arm}_s{seed}"), "--student-only", "--out", str(out)], check=False)
