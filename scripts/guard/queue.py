@@ -3,7 +3,8 @@ bdex.slice). At most --parallel jobs run at once, and a new job starts only whil
 
   scripts/guard/launch.sh queue-online 1G -- python scripts/guard/queue.py jobs/online.txt --parallel 6
 Job file: one job per line, "<name> <mem_max> [--env X] -- <command ...>", '#' comments allowed. Finished jobs are
-recorded in <jobfile>.done (resumable: a job already done is skipped).
+recorded in <jobfile>.done (resumable: a job already done is skipped). --global-prefix P: --parallel also counts every
+active bdex-P* unit started elsewhere (another queue, a manual launch), so several queues never oversubscribe the slice.
 """
 
 import argparse
@@ -22,6 +23,11 @@ def mem_available_gb() -> float:
     return 0.0
 
 
+def n_active(prefix: str) -> int:
+    r = subprocess.run(["systemctl", "--user", "list-units", f"bdex-{prefix}*", "--no-legend", "--state=active"], capture_output=True, text=True)
+    return sum(1 for l in r.stdout.splitlines() if l.strip())
+
+
 def active(name: str) -> bool:
     r = subprocess.run(["systemctl", "--user", "is-active", f"bdex-{name}"], capture_output=True, text=True)
     return r.stdout.strip() in ("active", "activating")
@@ -32,6 +38,7 @@ def main():
     ap.add_argument("jobfile")
     ap.add_argument("--parallel", type=int, default=6)
     ap.add_argument("--min-free-gb", type=float, default=8.0)
+    ap.add_argument("--global-prefix", default="", help="count every active bdex-<prefix>* unit against --parallel")
     a = ap.parse_args()
     jf = Path(a.jobfile)
     done_f = jf.with_suffix(jf.suffix + ".done")
@@ -56,7 +63,8 @@ def main():
                 with done_f.open("a") as f:
                     f.write(name + "\n")
                 print(time.strftime("%H:%M:%S"), "finished", name, flush=True)
-        while jobs and len(running) < a.parallel and mem_available_gb() > a.min_free_gb:
+        busy = lambda: max(len(running), n_active(a.global_prefix)) if a.global_prefix else len(running)
+        while jobs and busy() < a.parallel and mem_available_gb() > a.min_free_gb:
             name, line = jobs.pop(0)
             if active(name):          # already running from an earlier queue instance
                 running[name] = line

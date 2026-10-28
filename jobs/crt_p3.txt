@@ -1,0 +1,91 @@
+# CRT phase 3 (2026-10-28 09:40): rest of v2 seed 0, then hypothesis / ablation / demo jobs appended below
+c2_tile_slot_rod_stop_roles_s0 6G -- python scripts/crt/plan.py --task tile_slot --student rod_stop --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_tile_slot_rod_stop_subgoals_s0 6G -- python scripts/crt/plan.py --task tile_slot --student rod_stop --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_tile_slot_rod_stop_traj_s0 6G -- python scripts/crt/plan.py --task tile_slot --student rod_stop --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_tile_slot_rod_stop_all_s0 6G -- python scripts/crt/plan.py --task tile_slot --student rod_stop --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_bar_insert_jaw_table_goal_s0 6G -- python scripts/crt/plan.py --task bar_insert --student jaw_table --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_bar_insert_jaw_table_roles_s0 6G -- python scripts/crt/plan.py --task bar_insert --student jaw_table --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_bar_insert_jaw_table_subgoals_s0 6G -- python scripts/crt/plan.py --task bar_insert --student jaw_table --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_bar_insert_jaw_table_traj_s0 6G -- python scripts/crt/plan.py --task bar_insert --student jaw_table --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_bar_insert_jaw_table_all_s0 6G -- python scripts/crt/plan.py --task bar_insert --student jaw_table --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_bar_insert_push_table_goal_s0 6G -- python scripts/crt/plan.py --task bar_insert --student push_table --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_bar_insert_push_table_roles_s0 6G -- python scripts/crt/plan.py --task bar_insert --student push_table --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_bar_insert_push_table_subgoals_s0 6G -- python scripts/crt/plan.py --task bar_insert --student push_table --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_bar_insert_push_table_traj_s0 6G -- python scripts/crt/plan.py --task bar_insert --student push_table --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_bar_insert_push_table_all_s0 6G -- python scripts/crt/plan.py --task bar_insert --student push_table --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_bar_insert_spatula_table_goal_s0 6G -- python scripts/crt/plan.py --task bar_insert --student spatula_table --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_bar_insert_spatula_table_roles_s0 6G -- python scripts/crt/plan.py --task bar_insert --student spatula_table --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_bar_insert_spatula_table_subgoals_s0 6G -- python scripts/crt/plan.py --task bar_insert --student spatula_table --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_bar_insert_spatula_table_traj_s0 6G -- python scripts/crt/plan.py --task bar_insert --student spatula_table --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_bar_insert_spatula_table_all_s0 6G -- python scripts/crt/plan.py --task bar_insert --student spatula_table --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_bar_insert_hook_table_goal_s0 6G -- python scripts/crt/plan.py --task bar_insert --student hook_table --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_bar_insert_hook_table_roles_s0 6G -- python scripts/crt/plan.py --task bar_insert --student hook_table --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_bar_insert_hook_table_subgoals_s0 6G -- python scripts/crt/plan.py --task bar_insert --student hook_table --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_bar_insert_hook_table_traj_s0 6G -- python scripts/crt/plan.py --task bar_insert --student hook_table --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2_bar_insert_hook_table_all_s0 6G -- python scripts/crt/plan.py --task bar_insert --student hook_table --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+# hypothesis A: ranking decides (k_seq 1), cells with successes
+c3k1_box_tip_push_stop_goal_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_push_stop_roles_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_stop --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_push_stop_subgoals_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_stop --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_push_stop_traj_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_stop --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_push_stop_all_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_stop --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_spatula_table_goal_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_table --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_spatula_table_roles_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_table --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_spatula_table_subgoals_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_table --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_spatula_table_traj_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_table --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_spatula_table_all_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_table --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_hook_table_goal_s0 6G -- python scripts/crt/plan.py --task box_tip --student hook_table --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_hook_table_roles_s0 6G -- python scripts/crt/plan.py --task box_tip --student hook_table --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_hook_table_subgoals_s0 6G -- python scripts/crt/plan.py --task box_tip --student hook_table --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_hook_table_traj_s0 6G -- python scripts/crt/plan.py --task box_tip --student hook_table --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_hook_table_all_s0 6G -- python scripts/crt/plan.py --task box_tip --student hook_table --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_rod_stop_goal_s0 6G -- python scripts/crt/plan.py --task box_tip --student rod_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_rod_stop_roles_s0 6G -- python scripts/crt/plan.py --task box_tip --student rod_stop --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_rod_stop_subgoals_s0 6G -- python scripts/crt/plan.py --task box_tip --student rod_stop --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_rod_stop_traj_s0 6G -- python scripts/crt/plan.py --task box_tip --student rod_stop --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_rod_stop_all_s0 6G -- python scripts/crt/plan.py --task box_tip --student rod_stop --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_spatula_stop_goal_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_spatula_stop_roles_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_stop --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_spatula_stop_subgoals_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_stop --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_spatula_stop_traj_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_stop --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_tip_spatula_stop_all_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_stop --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_push_stop_goal_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_push_stop_roles_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stop --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_push_stop_subgoals_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stop --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_push_stop_traj_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stop --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_push_stop_all_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stop --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_push_stops_goal_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stops --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_push_stops_roles_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stops --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_push_stops_subgoals_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stops --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_push_stops_traj_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stops --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_push_stops_all_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stops --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_spatula_stop_goal_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_spatula_stop_roles_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_stop --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_spatula_stop_subgoals_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_stop --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_spatula_stop_traj_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_stop --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_spatula_stop_all_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_stop --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_hook_table_goal_s0 6G -- python scripts/crt/plan.py --task box_flip --student hook_table --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_hook_table_roles_s0 6G -- python scripts/crt/plan.py --task box_flip --student hook_table --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_hook_table_subgoals_s0 6G -- python scripts/crt/plan.py --task box_flip --student hook_table --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_hook_table_traj_s0 6G -- python scripts/crt/plan.py --task box_flip --student hook_table --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_hook_table_all_s0 6G -- python scripts/crt/plan.py --task box_flip --student hook_table --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_rod_stop_goal_s0 6G -- python scripts/crt/plan.py --task box_flip --student rod_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_rod_stop_roles_s0 6G -- python scripts/crt/plan.py --task box_flip --student rod_stop --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_rod_stop_subgoals_s0 6G -- python scripts/crt/plan.py --task box_flip --student rod_stop --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_rod_stop_traj_s0 6G -- python scripts/crt/plan.py --task box_flip --student rod_stop --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_rod_stop_all_s0 6G -- python scripts/crt/plan.py --task box_flip --student rod_stop --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_spatula_table_goal_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_table --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_spatula_table_roles_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_table --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_spatula_table_subgoals_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_table --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_spatula_table_traj_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_table --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_flip_spatula_table_all_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_table --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_turn_air_push_stop_goal_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_turn_air_push_stop_roles_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_turn_air_push_stop_subgoals_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_turn_air_push_stop_traj_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_turn_air_push_stop_all_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_turn_air_spatula_stop_goal_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student spatula_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_turn_air_spatula_stop_roles_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student spatula_stop --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_turn_air_spatula_stop_subgoals_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student spatula_stop --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_turn_air_spatula_stop_traj_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student spatula_stop --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1_box_turn_air_spatula_stop_all_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student spatula_stop --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
