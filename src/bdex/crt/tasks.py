@@ -57,7 +57,8 @@ TASKS = {
     "tile_slot": dict(object="tile", start=[-0.12, 0.095], yaw=0.0, fixtures=SLOTS, goal=dict(up=[0, 0, -1], y_max=-0.115, x_range=[-0.17, -0.07], z_max=0.03),
                       teacher="slot_pinchroll", hand=dict(finger_kp=6.0, finger_max=1.5), desc="pull a tile out of a slot, turn it over, push it into the other slot"),
     "bar_insert": dict(object="bar", start=[-0.16, -0.06], yaw=0.0, fixtures=TUBE, goal=dict(up=[1, 0, 0], center=list(TUBE_C), radius=0.012, z_max=0.13),
-                       teacher="fulcrum_insert", desc="stand a 22 cm bar upright inside a 4.4 cm square receptacle"),
+                       teacher="fulcrum_insert", cam=([0.05, -0.50, 0.30], [0.07, 0.10, 0.10]),      # camera wide enough for the upright bar
+                       desc="stand a 22 cm bar upright inside a 4.4 cm square receptacle"),
     "plate_flip": dict(object="plate", start=[-0.22, 0.0], yaw=0.0, fixtures=PLATFORM, goal=dict(up=[0, 0, -1], on_top=0.06, x_range=[-0.42, -0.06]),
                        teacher="edge_flip", desc="turn a thin plate on a platform upside down"),
 }

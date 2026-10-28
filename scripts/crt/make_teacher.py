@@ -70,6 +70,13 @@ def optimise(task, iters, pop, workers, n_starts=3, seed=0):
     return chosen, log, float(np.mean([r[1] for r in R]))
 
 
+def robustness(task, x, workers):
+    """Share of the 8 noisy starts (the same seeds as optimise) on which parameters x reach the goal."""
+    pool = mp.get_context("spawn").Pool(workers, initializer=_init, initargs=(task,))
+    R = pool.map(_roll, [(x, 50000 + k, 1.0) for k in range(8)], chunksize=1); pool.terminate()
+    return float(np.mean([r[1] for r in R]))
+
+
 def save(task, x, log, robust):
     from bdex.crt.hand import HandSim
     from bdex.crt.teacher import Runner, param_names, program, relabel
@@ -148,7 +155,8 @@ def main():
         tj = json.loads((OUT / a.task / "teacher.json").read_text()); from bdex.crt.teacher import param_names
         x = np.array([tj["params"][k] for k in param_names(program(TASKS[a.task]["teacher"]))]); log, rob = tj["cem"], tj["robust_success_8"]
     elif a.no_opt:
-        x, log, rob = defaults(program(TASKS[a.task]["teacher"])), [], float("nan")
+        x, log = defaults(program(TASKS[a.task]["teacher"])), []
+        rob = robustness(a.task, x, a.workers)          # hand-tuned program: no CEM, robustness still measured
     else:
         x, log, rob = optimise(a.task, a.iters, a.pop, a.workers)
     print("robust success on 8 noisy starts: %.2f" % rob)

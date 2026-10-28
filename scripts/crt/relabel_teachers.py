@@ -40,6 +40,9 @@ def main():
     for task in tasks:
         d = TEACH / task
         c1, t1 = d / "contacts.json.v1", d / "teacher.json.v1"
+        if t1.exists() and t1.stat().st_mtime < (d / "demo.npz").stat().st_mtime:      # backups of an older demonstration
+            for b_ in (c1, t1):                                                         # (re-recorded teacher): set aside
+                b_.rename(b_.with_name(b_.name + ".superseded"))
         cts0 = json.loads((c1 if c1.exists() else d / "contacts.json").read_text())
         tj = json.loads((t1 if t1.exists() else d / "teacher.json").read_text())
         z = np.load(d / "demo.npz"); t = z["t"].astype(float); obj = load_object(TASKS[task]["object"])
