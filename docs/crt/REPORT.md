@@ -79,9 +79,9 @@ Conclusion: the pipeline is four stages — transition search, role allocation, 
 
 | problem with the previous stage (GCT) | change in this stage | where it is measured |
 |---|---|---|
-| 1. The student tracked the teacher's object trajectory, which a different embodiment may not be able to follow | the goal is required and dominates the cost; the trajectory is an optional soft term (J_ref) and a reserved candidate slot; roles-only and subgoals-only arms | 3.6 (arms), A3 (in-air teacher) |
-| 2. Contact modes were coarse (none / push / grasp + a support flag) | M_t = (contact set, stick / slide / roll, support / drive / pivot / guide) for every touching body, the same for teacher and student | role labels in every clip; role similarity in 3.6 |
-| 3. Instantaneous LP feasibility is not whole-motion feasibility | every mode switch is run alone in physics from its resting start (short rollout) before the full CEM; failed contacts are replaced | 3.7 |
+| 1. The student tracked the teacher's object trajectory, which a different embodiment may not be able to follow | the goal is required and dominates the cost; the trajectory is an optional soft term (J_ref) and a reserved candidate slot; roles-only and subgoals-only arms | 3.7 (arms), A3 (in-air teacher) |
+| 2. Contact modes were coarse (none / push / grasp + a support flag) | M_t = (contact set, stick / slide / roll, support / drive / pivot / guide) for every touching body, the same for teacher and student | role labels in every clip; role similarity in 3.7 |
+| 3. Instantaneous LP feasibility is not whole-motion feasibility | every mode switch is run alone in physics from its resting start (short rollout) before the full CEM; failed contacts are replaced | 3.9 |
 | The pipeline had grown (probe, hybrids, strict cost, per-teacher projections) | four stages: transition search, role allocation, transition check, refinement | 3.3 |
 
 **What changed in v2** (after the code review of v1 and the diagnosis of the cells without a plan; every v2 run uses all of it unless noted):
@@ -100,12 +100,26 @@ Conclusion: the pipeline is four stages — transition search, role allocation, 
 | measures | J_ref on a trimmed teacher vs an untrimmed student; rests without an angular-speed test; rollouts to the first success counted validation rollouts | both paths trimmed; rest = linear and angular speed below a threshold; CEM rollouts to the first search success, with runs without one counted | |
 | reporting | each arm pooled over its own runs; Wilson intervals over held-out starts | matched (student, seed) cells, intention-to-treat beside them; two-stage cluster bootstrap (students, then seeds) and paired arm − goal differences | different denominators per arm; intervals ≈ 3× too narrow |
 
-- **Contact state M_t = (C_t, S_t, A_t).** C_t: one contact per touching body (finger link, palm, robot, tool, table, each fixture). S_t: stick, slide or roll from the relative velocity at the contact. A_t: drive (a moving body pushing the object or carrying it along while sticking), pivot (the object rotates about a sticking contact), support (carries ≥ 25 % of the weight), guide (anything else, e.g. a wall the object slides along). Computed by the same code for the teacher and the student (v2; the remaining differences — sampling rate, per-finger vs per-jaw-side grouping — are in 3.8). *SAPIEN reports contact normal impulses only (verified: a box held by friction against a 3 N push shows no friction force), so the forces drawn and used are normal forces.*
+- **Contact state M_t = (C_t, S_t, A_t).** C_t: one contact per touching body (finger link, palm, robot, tool, table, each fixture). S_t: stick, slide or roll from the relative velocity at the contact. A_t: drive (a moving body pushing the object or carrying it along while sticking), pivot (the object rotates about a sticking contact), support (carries ≥ 25 % of the weight), guide (anything else, e.g. a wall the object slides along). Computed by the same code for the teacher and the student (v2; the remaining differences — sampling rate, per-finger vs per-jaw-side grouping — are in 3.11). *SAPIEN reports contact normal impulses only (verified: a box held by friction against a 3 N push shows no friction force), so the forces drawn and used are normal forces.*
 - **Cost.** J = J_goal + J_risk (+ 0.5 J_contact + 0.3 J_ref in the teacher arms). J_goal = goal error (orientation / 15°, distance outside the goal region / 3 cm) + 3 if the rollout is not a success (goal missed, or a sustained force above the limit). J_contact = 3 (1 − similarity of the student's and the teacher's contact-episode sequences). J_ref = DTW pose error to the teacher's object path. Goal success always comes from the measured final object state.
 - **Budget.** Equal per arm: ≤ 4 candidate sequences, transition checks for ≤ 3 contacts per action, CEM 16 × 5 rollouts, 5 × 3 for robust selection, then 12 held-out starts (±1 cm, ±5°). In the trajectory and all arms the teacher's object path takes one of the 4 candidate slots when its contacts are feasible (screened first), so the budget is equal; arms can still differ in whether they have a plan (the ranking decides which 12 sequences are screened), so the arm tables compare arms on matched (student, seed) cells and list runs without a plan separately.
 - **Success.** A held-out rollout succeeds when the measured final state is in the goal region, the object did not explode or fall, and no contact force stayed above the limit (robot 80 N or fixture 160 N, averaged over 4 control steps). Goal reached with any force is reported beside it.
 
-### 3.4 Results: oversized box (A1–A3)
+### 3.4 What the students do: rollout gallery and one teacher → many students
+
+@include[docs/crt/gallery_text.md]
+
+@video[results/crt/media/transfer_reel.mp4](One teacher, many students, every task in turn (title card per task). Top left: the MANO teacher with one force arrow per finger, palm, table and fixture, coloured by role, and its role timeline. Every other cell: one student's best run (nominal start); bar green = success without a force flag, red = failure with its measured cause; under each panel the student's role timeline and which surface holds the teacher's current role.)
+
+@video[results/crt/media/gallery_0.mp4](Rollout gallery 1 of 4: two successes, then one failure, in turn; diverse effectors (jaw push, jaw grasp, spatula, hook, rod) and environment constraints (open table, stop, staged stops, wall, corner, platform, slots, receptacle, stairs).)
+
+@video[results/crt/media/gallery_1.mp4](Rollout gallery 2 of 4.)
+
+@video[results/crt/media/gallery_2.mp4](Rollout gallery 3 of 4.)
+
+@video[results/crt/media/gallery_3.mp4](Rollout gallery 4 of 4.)
+
+### 3.5 Results: oversized box (A1–A3)
 
 @include[docs/crt/results_box_text.md]
 
@@ -127,7 +141,7 @@ Conclusion: the pipeline is four stages — transition search, role allocation, 
 
 @include[docs/crt/videos_box_turn_air.md]
 
-### 3.5 Results: tile, plate, ball (B, C, F)
+### 3.6 Results: tile, plate, bar, ball (B, C, E, F)
 
 @include[docs/crt/results_bcf_text.md]
 
@@ -155,7 +169,7 @@ Conclusion: the pipeline is four stages — transition search, role allocation, 
 
 @include[docs/crt/videos_ball_stairs.md]
 
-### 3.6 Does the teacher help? (information arms)
+### 3.7 Does the teacher help? (information arms)
 
 @include[docs/crt/results_arms_text.md]
 
@@ -181,13 +195,31 @@ Conclusion: the pipeline is four stages — transition search, role allocation, 
 
 ![](results/crt/fig/timeline_ball_stairs.png)
 
-### 3.7 Transition validation: how often an LP-feasible step works in physics
+### 3.8 Why does the teacher not help? Hypotheses A, B, C
+
+@include[docs/crt/hypotheses_text.md]
+
+@include[docs/crt/results_hypotheses.md]
+
+@include[docs/crt/results_hypC.md]
+
+### 3.9 Pipeline ablation, robustness and transition validation
+
+@include[docs/crt/ablation_text.md]
+
+@include[docs/crt/results_ablation.md]
+
+#### Transition validation: how often an LP-feasible step works in physics
 
 @include[docs/crt/results_validation_text.md]
 
 @include[docs/crt/results_validation.md]
 
-### 3.8 Failures and caveats
+### 3.10 Tool use across phases: a tool, a tool change, then the bare jaw
+
+@include[docs/crt/toolchange_text.md]
+
+### 3.11 Failures and caveats
 
 @include[docs/crt/caveats.md]
 

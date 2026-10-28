@@ -7,4 +7,4 @@
 - **Mounted tools work without a fixture but vary with the arm:** A1 hook 0–12/12, spatula 8–12/12; A2 hook 0–10/12, spatula 0–12/12; rod with a stop A1 0–10/12, A2 0–10/12.
 - **Walls and corners: 0/12 everywhere.** Before the wall fix (3.3) the search found no sequence; with it, the planner tips the box "down the wall", but the jaw jams between box and wall (400–800 N in the diagnosis) and never tips it.
 - **A3, the teacher turns the box in the air:** the jaw cannot follow that path — the teacher-path candidate was feasible in 0 of 4 trajectory-arm runs — and the students reach the same goal by tipping (stop 12/12, spatula with a stop 3–10/12).
-- **Run-to-run variance is large:** the same student scores 0/12 in one arm and 12/12 in another (the hook on A1, the spatula on the open table on A2), so one seed cannot separate the arms (3.6).
+- **Run-to-run variance is large:** the same student scores 0/12 in one arm and 12/12 in another (the hook on A1, the spatula on the open table on A2), so one seed cannot separate the arms (3.7).

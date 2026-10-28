@@ -1,1 +1,8 @@
-*Runs pending.*
+| student | goal only | + teacher roles | + teacher subgoals | + teacher trajectory (soft) | + roles, subgoals, trajectory | plan of the best run | student-fixture contact (best run) | task-fixture contact (best run) | search: runs with a success, median CEM rollouts to it |
+|---|---|---|---|---|---|---|---|---|---|
+| closed-jaw pushes, open table | no sequence | no sequence | no sequence | no sequence | no sequence | no goal sequence in the search | – | – | – |
+| jaw (push + grasp), open table | 12/12 (12) | 12/12 (12) | 10/12 (10) | 9/12 (9) | 12/12 (12) | slide to_tube_s 11 cm -> carry (goal) | 0 % | 3 % | 5/5, median 1 |
+| mounted hook, open table | no sequence | no sequence | no sequence | no sequence | no sequence | no goal sequence in the search | – | – | – |
+| mounted spatula, open table | no sequence | no sequence | no sequence | no sequence | no sequence | no goal sequence in the search | – | – | – |
+
+*Cells: held-out successes (goal reached, no explosion or fall, and no sustained contact force above the limit — robot 80 N or fixture 160 N averaged over 4 control steps) / held-out starts, pooled over seeds; in brackets: goal reached with any force. no sequence: the transition search (pivots, slides, carries for students that can grasp) found no sequence of resting states that reaches the goal; no plan: sequences exist, but none has LP-feasible robot contacts; no valid teacher: the arm was not run because the teacher demonstration does not reach the goal; –: not run. Best run: the highest success among the runs with a plan (arm in brackets). Fixture contact: share of the frames in which the student's own fixtures (stop, wall, rails) or the task's fixtures (platform, stairs, slots, receptacle) carry > 0.3 N. Search: CEM samples (validation rollouts not counted) until the first sample that reaches the goal from a noisier start during the search — not a held-out success; runs without one are counted, not dropped.*
