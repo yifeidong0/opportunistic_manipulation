@@ -1,12 +1,12 @@
-Conclusion: finish E1 with three seeds, then test teacher information where the search is the bottleneck (E5) and fix the planner limits behind the plate, ball and wall failures — not learning, and not more teacher polish until the roles are re-checked.
+Conclusion: confirm the ranking-prior effect over seeds and at matched rollouts, then grow the search space; keep the tool-change capability and fix friction robustness — no learning yet.
 
-1. **(now, running)** Finish v2 seeds 1–2 (queue ends ≈ 17:30) and rewrite sections 1, 3.5–3.9 and 6 from the full tables. Criterion: every box task × arm has 3 seeds per student, so the two-stage bootstrap sees seed-to-seed variation; report whether any paired arm − goal interval lies above 0.
-2. **(next)** E5 scene family with a growing number of goal sequences (extra fixtures, depth 5) at a fixed screening budget. Criterion: the go / no-go in section 7.
-3. **(next)** Plate: allow one contact switch inside a merged pivot chain (split the action at the balance point and hold the object with the second contact), or a local contact optimiser for that action. Criterion: a plan with LP-feasible contacts for the jaw and the pusher, and ≥ 1/12 held-out success.
-4. **(next)** Ball and walls: inspect the failed climbs (which contact slips, where the ball rolls back) and give the wall pusher compliance (the GCT executor's force-limited mode) instead of jamming. Criterion: ≥ 3/12 for one ball student; the wall student tips the box without a force flag on ≥ 1/12.
-5. **(this week)** Re-check the role abstraction on the human-speed teachers (3.2): adapt the velocity window or thresholds until the fast and slow teachers give the same role phases, then use the fast teachers in v3. Criterion: identical coarse role sequences for 7/7 tasks, wrist speeds in the DexCanvas band, jerk in the band for ≥ 6/7.
+1. **(next)** Seeds 1–2 of the k_seq 1 comparison for goal, subgoals, constraints and physics on the 13 cells, plus a goal-only k_seq 4 reference with matched rollouts. Criterion: section 6, rank 1.
+2. **(next)** E5 scene family (extra fixtures and distractor stops, depth 5) where goal-only cannot screen every sequence. Criterion: section 7.
+3. **(next)** Tool changes: 3 seeds for the tile at the full budget (queued), and a task designed so the tool phase and the bare-jaw phase are both necessary (e.g. a spatula lifts a flat object onto an edge, the jaw grasps it). Criterion: ≥ 6/12 over seeds.
+4. **(this week)** Friction-robust selection (robust starts with friction ×0.6–1.4) and the planner fixes found in phase 3: dense support points in the LP screen (overhang), an IK check in the geometry screen.
+5. **(this week)** Plate, ball, wall: one contact switch inside a merged 180° action; climb failure analysis; a compliant (force-limited) wall push.
 6. **(this week)** E4 hardware check of the stop tip and the staged-stop flip.
 
-**Done in this round:** the v1 code review (25 confirmed findings fixed, v1 stopped); working tile and bar teachers (8/8 each); the climb-path and wall-pivot planner fixes; the human-speed teacher variant (all 7 teachers in the human wrist-speed band, success kept).
+**Done in phase 3:** gallery and teacher → students videos with per-body role-coloured wrenches, role timelines, mode changes and role mapping; hypotheses A–C (the teacher helps only as a budget-limited ranking prior); pipeline ablation (every stage needed); perturbation robustness; multi-effector plans with tool changes.
 
-**Do not build yet:** a learned role-allocation model or RL shaping from teacher roles (no teacher arm has shown a gain); D (ring) before E1 and E5 are settled; more teacher programs before the role abstraction is checked at human speed.
+**Do not build yet:** learned role priors or RL shaping from teacher roles; more teacher cost terms (they did not help); D (ring) before E5.
