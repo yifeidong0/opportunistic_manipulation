@@ -19,7 +19,8 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[2]
 RUNS = REPO / "results" / "crt" / "runs"; DOC = REPO / "docs" / "crt"
 ARMS = ["goal", "roles", "subgoals", "traj", "all"]
-ARM_NAME = dict(goal="goal only", roles="+ teacher roles", subgoals="+ teacher subgoals", traj="+ teacher trajectory (soft)", all="+ roles, subgoals, trajectory")
+ARM_NAME = dict(goal="goal only", roles="+ teacher roles", subgoals="+ teacher subgoals", traj="+ teacher trajectory (soft)", all="+ roles, subgoals, trajectory",
+                constraints="+ teacher constraints (C)", wrench="+ teacher wrench (C)", transitions="+ teacher transitions (C)", physics="+ physics teacher (C)")
 TASKS = ["box_tip", "box_flip", "box_turn_air", "tile_slot", "plate_flip", "bar_insert", "ball_stairs"]
 HELDOUT = 12                    # plan.py --heldout: denominator of a no-plan run when no planned run of the task shows it
 NBOOT = 4000
