@@ -96,7 +96,9 @@ def main():
     s = ho["summary"]; n_steps = len(tr["p"])
     head = "%s  ->  %s   [%s]" % (T["desc"], st["label"], {"goal": "goal only", "roles": "goal + teacher contact roles", "subgoals": "goal + teacher subgoals",
                                                              "traj": "goal + teacher trajectory (soft)", "all": "goal + roles + subgoals + trajectory"}[best["arm"]])
-    sub = "plan: %s   |   held-out goal success %d/%d   |   shown: %s" % (best["sequence"], s["n_success"], s["n"], "nominal start" if a.start < 0 else "held-out start %d" % a.start)
+    ho_s = ("held-out success %d/%d (goal reached %d)" % (s["n_success"], s["n"], s["n_goal_success"]) if "n_goal_success" in s     # v2: no unsafe force
+            else "held-out goal success %d/%d" % (s["n_success"], s["n"]))
+    sub = "plan: %s   |   %s   |   shown: %s" % (best["sequence"], ho_s, "nominal start" if a.start < 0 else "held-out start %d" % a.start)
     cur, streak = 0, 0
     Ptrail = []
     for j, k in enumerate(steps):

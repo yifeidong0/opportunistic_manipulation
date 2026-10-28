@@ -12,7 +12,8 @@ Arms (what the planner gets from the teacher; the goal is always given and alway
   all       roles + subgoals + traj
 Success = goal reached at rest without explosion / fall and without a sustained unsafe force (goal_success: force ignored).
 Noisy starts (CEM, robust selection, held-out) are rejection-sampled to >= 1 mm clearance from every fixture the object
-does not rest on (same seeds -> same starts for every arm of a student).
+does not rest on. Robust-selection and held-out seeds are fixed, so every arm of a student gets the same starts there; CEM
+seeds come from the run's rng, whose stream depends on the candidate set, so CEM starts are not paired across arms.
 Outputs results/crt/runs/<task>/<student>/<arm>_s<seed>/{search,validation,cem,best,heldout}.json, best_trace.npz.
 """
 
