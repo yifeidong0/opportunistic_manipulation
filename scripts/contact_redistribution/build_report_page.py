@@ -3,7 +3,8 @@ Supported Markdown: # / ## / ### headings, paragraphs, - and 1. lists, pipe tabl
 ::: details Title ... ::: expandable blocks, inline **bold**, *italic*, `code`, [text](url). Left table of contents from ## headings.
   python scripts/contact_redistribution/build_report_page.py   ->  results/wvm_site/index.html (+ media/)
   python scripts/contact_redistribution/build_report_page.py <report.md> <out_dir> "<page title>" "<description>"   (other reports)
-@include[path.md] inserts another Markdown file (e.g. generated result tables) before conversion; lines between <svg and </svg> pass through as raw SVG.
+@include[path.md] inserts another Markdown file (e.g. generated result tables) before conversion; lines between <svg and </svg> pass through as raw SVG,
+lines between <!--raw--> and <!--/raw--> as raw HTML.
 """
 import html, re, shutil, sys
 from pathlib import Path
@@ -92,6 +93,15 @@ def convert(md):
                 if "</svg>" in raw[-1]:
                     break
             out.append('<figure class="svg">' + "\n".join(raw) + "</figure>"); continue
+        if ln.strip() == "<!--flat-->":                 # Markdown twin of a raw block, for flat text snapshots only
+            while i < len(lines) and lines[i].strip() != "<!--/flat-->":
+                i += 1
+            i += 1; continue
+        if ln.strip() == "<!--raw-->":                  # raw HTML block (e.g. generated heat tables) up to <!--/raw-->
+            flush_para(); flush_list(); raw = []; i += 1
+            while i < len(lines) and lines[i].strip() != "<!--/raw-->":
+                raw.append(lines[i]); i += 1
+            out.append("\n".join(raw)); i += 1; continue
         if ln.startswith("# ") and not title:
             title = ln[2:].strip(); i += 1; continue
         if ln.startswith("## "):
@@ -148,6 +158,9 @@ figure { margin:.8rem 0 1.1rem; } .fig img, .clip video { width:100%; max-width:
 figcaption { font-size:.84rem; color:var(--fg2); margin-top:.35rem; }
 details { margin:.8rem 0 1.2rem; border:1px solid var(--line); border-radius:6px; padding:.4rem .9rem; background:var(--card); } summary { cursor:pointer; color:var(--accent); font-size:.92rem; padding:.2rem 0; }
 figure.svg svg { width:100%; height:auto; display:block; } figure.svg { overflow-x:auto; }
+.heat td.v { text-align:center; min-width:3.2rem; color:var(--hfg, var(--fg)); } .heat td.v.dk { color:#ffffff; } .heat th, .heat td.k { white-space:nowrap; }
+.heat caption { caption-side:bottom; text-align:left; font-size:.82rem; color:var(--fg2); padding-top:.35rem; }
+.exec { border:1px solid var(--line); background:var(--card); border-radius:8px; padding:.7rem 1rem; margin:.6rem 0 1.2rem; }
 @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } nav.toc { position:static; height:auto; border-right:0; border-bottom:1px solid var(--line); } main { padding:1rem 16px 3rem; } }
 """
 

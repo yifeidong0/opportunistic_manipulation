@@ -222,6 +222,8 @@ def main():
     ap.add_argument("--cams", default=None, help="auto: comma-separated candidate cameras (default: %s)" % ",".join(AUTO))
     ap.add_argument("--student-only", action="store_true", help="only the student panel with its role timeline (for grids)")
     ap.add_argument("--render-backend", default="sapien_cpu", help="ManiSkill render backend (gpu: the CUDA renderer)")
+    ap.add_argument("--degrade", default="", help="oct29 control-precision condition of scripts/crt/perturb.py (DEGRADE names or noise_x3): "
+                    "the same plan with what the tracker sees / sends degraded (seeded as in perturb.py for this --start)")
     a = ap.parse_args()
     run = Path(a.run); best = json.loads((run / "best.json").read_text()); ho = json.loads((run / "heldout.json").read_text())
     croot = run.resolve().parents[3]                       # results/crt of the run (teachers, scene figures) ...
@@ -231,6 +233,14 @@ def main():
     ref = dict(t=z["ref_t"], pos=z["ref_pos"], quat=z["ref_quat"])
     hs = ho.get("rollouts", [])[a.start] if 0 <= a.start < len(ho.get("rollouts", [])) else {}       # v2 logs the start it used
     start = start_pose(task, obj) if a.start < 0 else ((np.asarray(hs["start_p"]), np.asarray(hs["start_q"])) if "start_p" in hs else start_pose(task, obj, noise=1.0, seed=10 ** 6 + a.start))
+    plan = best["plan"]
+    if a.degrade:                                       # control-precision condition (perturb.py --only ctl), same seeds
+        spec = importlib.util.spec_from_file_location("perturb", str(Path(__file__).with_name("perturb.py"))); PT = importlib.util.module_from_spec(spec); spec.loader.exec_module(PT)
+        k_ = max(a.start, 0)
+        if a.degrade == "noise_x3":
+            start = start_pose(task, obj, noise=3.0, seed=10 ** 6 + k_, fixtures=fx)
+        else:
+            plan = dict(plan, degrade=dict(PT.DEGRADE[a.degrade], seed=10 ** 6 + k_))
     c0 = np.asarray(start[0]); tgt = c0 + TGT_OFF
     shown = list(LEGACY) if a.view == "legacy" else (a.cams.split(",") if a.cams else list(AUTO))
     eyes = {n: c0 + np.array(VIEWS[n][0]) for n in shown}
@@ -257,7 +267,7 @@ def main():
         if (cnt[0] - 1) % a.stride:
             return
         steps.append(cnt[0] - 1); states.append(u.get_state().clone())     # replayed below (exact: same pixels as a live render)
-    tr = run_episode(env, Effector(st["effector"]), obj, ref, best["plan"], fx, max_steps=episode_steps(best["plan"]), record=rec, extra_keys=ROLE_KEYS)
+    tr = run_episode(env, Effector(st["effector"]), obj, ref, plan, fx, max_steps=episode_steps(plan), record=rec, extra_keys=ROLE_KEYS)
     t_sim = time.time() - t_start
     ev = evaluate(task, tr["p"][-1], tr["q"][-1])
     print("re-simulated:", ev, "fail", tr["fail"], flush=True)
@@ -323,6 +333,9 @@ def main():
     ho_s = ("held-out success %d/%d (goal reached %d)" % (s["n_success"], s["n"], s["n_goal_success"]) if "n_goal_success" in s     # v2: no unsafe force
             else "held-out goal success %d/%d" % (s["n_success"], s["n"]))
     sub = "plan: %s   |   %s   |   shown: %s" % (best["sequence"], ho_s, "nominal start" if a.start < 0 else "held-out start %d" % a.start)
+    if a.degrade:
+        sub += "   |   condition: %s" % {"obs_5mm": "pose noise 5 mm / 3 deg", "obs_10mm": "pose noise 10 mm / 6 deg", "bias_1cm": "seen pose 1 cm off",
+                                         "blind": "no object feedback", "act_noise": "action noise 30 %", "noise_x3": "start noise x3"}.get(a.degrade, a.degrade)
     cur, streak = 0, 0
     Ptrail = []
     used, meas, heur = [], [], []

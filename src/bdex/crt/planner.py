@@ -20,7 +20,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation as R
 
 from bdex.crt import primitives as P
-from bdex.crt.tasks import TASKS, evaluate
+from bdex.crt.tasks import MU_ENV, TASKS, evaluate
 from bdex.gct.motion import R_to_wxyz, kinematics, wxyz_to_R
 from bdex.gct.planner import INF, Screen, in_boxes
 
@@ -166,7 +166,17 @@ def successors(obj, p, Rm, fixtures, task, can_grasp=False, grasp_ok=None):
             Pe, a = P.tip_edge(obj, p, Rm, d, fixtures, pts=D)
             own = [(Pe, a, "edge")] if any(d @ e > 0.98 for e in sd) else []
             for (Pe, a, about) in own + P.fixture_pivots(obj, p, Rm, d, fixtures):
-                chain = _pivot_chain(obj, p, Rm, d, Pe, a, fixtures)
+                # oct29 (planner v3): a fixture edge more than 1.5 mm ahead is first reached by a short slide (the pivot about an
+                # edge the object does not touch has no contact there, and the LP rejects it); the hand-made stops sit 1 mm ahead
+                p_s, pre = p, None
+                if about != "edge":
+                    gap = float(np.asarray(Pe, float) @ np.asarray(d, float) - (P.world_hull(obj, p, Rm) @ np.asarray(d, float)).max())
+                    if gap > 0.0015:
+                        sh = (gap - 0.0005) * np.asarray(d, float); sh[2] = 0.0; p_s = np.asarray(p, float) + sh
+                        pre = P.slide_path(p, Rm, sh[:2], 0.0, max(4, int(0.5 * NPTS)))
+                        if _blocked(obj, pre[0][:-1], pre[1][:-1], fixtures):
+                            continue
+                chain = _pivot_chain(obj, p_s, Rm, d, Pe, a, fixtures)
                 wp = _wall_pivot(obj, p, Rm, d, Pe, a, fixtures) if chain is None and about == "edge" else None
                 if chain is None and wp is None:
                     continue
@@ -175,7 +185,13 @@ def successors(obj, p, Rm, fixtures, task, can_grasp=False, grasp_ok=None):
                 else:
                     ang = sum(c[2] for c in chain)
                     n = max(8, int(DUR_PIVOT * ang / (np.pi / 2) * NPTS))
-                    Pp, Pq = P.pivot_path(p, Rm, Pe, a, ang, n) if len(chain) == 1 else P.pivot_chain_path(p, Rm, chain, n)
+                    Pp, Pq = P.pivot_path(p_s, Rm, Pe, a, ang, n) if len(chain) == 1 else P.pivot_chain_path(p_s, Rm, chain, n)
+                    if pre is not None:                  # slide into contact, then the pivot (quaternion signs kept continuous)
+                        Pp = np.concatenate([pre[0][:-1], Pp]); Pq = np.concatenate([pre[1][:-1], Pq])
+                        for i in range(1, len(Pq)):
+                            if Pq[i] @ Pq[i - 1] < 0:
+                                Pq[i] = -Pq[i]
+                        about = "%s (slid %.0f mm)" % (about, 1000 * gap)
                 if _blocked(obj, Pp[:-2], Pq[:-2], fixtures):
                     continue
                 Rn = wxyz_to_R(Pq[-1]); pn = _settle(obj, Pp[-1], Rn, fixtures)
@@ -422,7 +438,7 @@ def allocate(obj, eff, ref, segs, seq, fixtures, top=4, bias=None):
     followed through a student's wall) gets no contact. bias(j, scr) -> (per patch, per grasp pair): added to the mean cost
     of the feasible candidates when ordering them (feasibility unchanged; bdex.crt.teacher_physics.alloc_bias): the first
     top - 1 candidates by the biased cost, the last slot keeps the LP's own best (a fallback for transition validation)."""
-    scr = Screen(obj, eff, ref, fixtures, s=3.0).run()
+    scr = Screen(obj, eff, ref, fixtures, s=3.0, mu_env=MU_ENV.get(obj.name, 0.5)).run()
     out = []
     for j, ((t0, t1), a) in enumerate(zip(segs, seq)):
         bj = None if bias is None else bias(j, scr)
@@ -516,7 +532,7 @@ def allocate_geom(obj, eff, ref, segs, seq, fixtures, top=4, rng=None):
     (rounded to 0.05, so the patches of one face tie), ties in random order (rng); at most 2 per effector face, `top` kept
     (no motion direction: all tie). Grasp: feasible pairs in random order. psi: the screen's at the first feasible keyframe."""
     rng = np.random.default_rng(0) if rng is None else rng
-    scr = GeomScreen(obj, eff, ref, fixtures, s=3.0).run()
+    scr = GeomScreen(obj, eff, ref, fixtures, s=3.0, mu_env=MU_ENV.get(obj.name, 0.5)).run()
     out = []
     for (t0, t1), a in zip(segs, seq):
         ks = np.nonzero((scr.kt >= t0 - 1e-6) & (scr.kt <= t1 + 1e-6))[0]

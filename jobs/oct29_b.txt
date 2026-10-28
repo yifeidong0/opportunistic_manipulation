@@ -1,0 +1,1 @@
+# oct29 queue B: Qwen3-8B design screens and full design runs (appended when ready)

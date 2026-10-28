@@ -17,7 +17,7 @@ import torch
 from scipy.spatial.transform import Rotation as R, Slerp
 
 from bdex.contact_redistribution.executor import ROT_SIGN, TRACK_GAIN
-from bdex.gct.motion import wxyz_to_R
+from bdex.gct.motion import R_to_wxyz, wxyz_to_R
 
 POS_STEP, ROT_STEP = 0.02, 0.08
 DT = 0.05
@@ -271,9 +271,30 @@ def run_episode(env, eff, obj, ref, plan, fixtures=(), max_steps=1200, f_unsafe=
     trace = {k: [] for k in keys}; trace.update(tau=[], seg=[], phase=[], jaw=[])
     fail = ""
     fr, ff, w_unsafe = [], [], int(plan.get("unsafe_window", 1))
+    # plan["degrade"] (opt-in, control-precision tests, scripts/crt/perturb.py): what the tracker sees and sends is degraded,
+    # the simulation and the trace are not. blind: the object pose the tracker sees is its reference (no object feedback);
+    # sigma_p (m) / sigma_deg: white noise on the seen object pose per control step; bias_p (m): constant offset of the seen
+    # position; sigma_a: white noise on the normalised end-effector action (6 pose components, clipped to [-1, 1])
+    dg = plan.get("degrade") or {}; rng = np.random.default_rng(int(dg.get("seed", 0)))
+
+    def seen(m):
+        if not dg:
+            return m
+        m = dict(m)
+        if dg.get("blind"):
+            p_r, R_r = tr.ref(tr.tau); m["p"], m["q"] = np.asarray(p_r, float), R_to_wxyz(R_r)
+        if dg.get("bias_p") is not None:
+            m["p"] = m["p"] + np.asarray(dg["bias_p"], float)
+        if dg.get("sigma_p"):
+            m["p"] = m["p"] + rng.normal(0.0, dg["sigma_p"], 3)
+        if dg.get("sigma_deg"):
+            m["q"] = R_to_wxyz(R.from_rotvec(rng.normal(0.0, np.deg2rad(dg["sigma_deg"]), 3)) * wxyz_to_R(m["q"]))
+        return m
     m = u.measure()
     for t in range(max_steps):
-        a = tr.step(m)
+        a = tr.step(seen(m))
+        if dg.get("sigma_a"):
+            a = a.copy(); a[:6] = np.clip(a[:6] + rng.normal(0.0, dg["sigma_a"], 6), -1, 1)
         env.step(torch.as_tensor(a[None], dtype=torch.float32))
         m = u.measure()
         for k in keys:

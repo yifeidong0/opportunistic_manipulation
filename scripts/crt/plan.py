@@ -50,7 +50,7 @@ from bdex.crt import planner as PL
 from bdex.crt import teacher_physics as TP
 from bdex.crt.modes import signature, stored_frames, track_contacts
 from bdex.crt.student import STUDENTS, Pool, phase_signatures, role_signatures, score, student_fixtures
-from bdex.crt.tasks import TASKS, start_pose
+from bdex.crt.tasks import TASKS, base_task, start_pose
 from bdex.gct.effectors import Effector
 from bdex.gct.motion import R_to_wxyz, wxyz_to_R
 from bdex.gct.objects import REPO, load_object
@@ -137,6 +137,8 @@ def main():
     ap.add_argument("--workers", type=int, default=4); ap.add_argument("--heldout", type=int, default=12); ap.add_argument("--depth", type=int, default=0, help="search depth (0: per task, see DEPTH)")
     ap.add_argument("--k-seq", type=int, default=4); ap.add_argument("--tag", default="")
     ap.add_argument("--ablate", default="none", choices=ABLATE, help="pipeline ablation (none: the full pipeline; see the docstring)")
+    ap.add_argument("--design", default="", help="design JSON (bdex.crt.design): effector + parametric fixtures; --student names the run")
+    ap.add_argument("--screen-only", action="store_true", help="stop after transition validation and write screen.json (design screen)")
     a = ap.parse_args(); t_start = time.time(); rng = np.random.default_rng(a.seed)
     TS, NR, tic = {}, dict(validation=0, cem=0, robust=0, heldout=0), [t_start]
 
@@ -151,9 +153,14 @@ def main():
         if o is not None and "phases" in o:
             return o["phases"]
         return [list(map(list, s)) for s in phase_signatures(tr["t"].astype(float), role_signatures(tr, obj))]
-    a.depth = a.depth or dict(box_tip=3, box_flip=3, box_turn_air=3, ball_stairs=2, tile_slot=4, plate_flip=3, bar_insert=3)[a.task]
-    obj = load_object(TASKS[a.task]["object"]); st = STUDENTS[a.student]; eff = Effector(st["effector"])
-    fx = student_fixtures(a.task, a.student, obj)
+    a.depth = a.depth or dict(box_tip=3, box_flip=3, box_turn_air=3, ball_stairs=2, tile_slot=4, plate_flip=3, bar_insert=3)[base_task(a.task)]
+    obj = load_object(TASKS[a.task]["object"])
+    if a.design:                                        # oct29 design: effector + parametric fixtures (bdex.crt.design)
+        from bdex.crt import design as DS
+        did, dsg = DS.load(a.design); st = DS.student_of(did, dsg); fx = DS.build_fixtures(a.task, dsg, obj)
+    else:
+        st = STUDENTS[a.student]; fx = student_fixtures(a.task, a.student, obj)
+    eff = Effector(st["effector"])
     out = REPO / "results" / "crt" / "runs" / a.task / a.student / f"{a.arm}_s{a.seed}{a.tag}"; out.mkdir(parents=True, exist_ok=True)
     tj_f = TEACH / a.task / "teacher.json"
     valid = tj_f.exists() and json.loads(tj_f.read_text())["eval"]["success"]       # only a demonstration that reaches the goal
@@ -249,9 +256,19 @@ def main():
         pg["validated"] = all((si, j) in ok for j in range(len(pg["seq"]))) and all(len(c) for c in pg["cands"])
         pg["feasible"] = all(len(c) for c in pg["cands"])
     print("validation: %d rollouts; validated sequences %s" % (n_val, [pg["validated"] for pg in progs]), flush=True)
+    log_search["student"] = st
     (out / "search.json").write_text(json.dumps(log_search, indent=1, default=float))
     (out / "validation.json").write_text(json.dumps(val_log, indent=1, default=float))
     lap("validation")
+    if a.screen_only:                                   # design screen: physics-only score, no CEM
+        frac = [np.mean([(si, j) in ok for j in range(len(pg["seq"]))]) if pg["feasible"] else 0.0 for si, pg in enumerate(progs)]
+        best_i = int(np.argmax([2 * pg["validated"] + f_ - 0.05 * len(pg["seq"]) for pg, f_ in zip(progs, frac)])) if progs else None
+        sc = -1.0 if not n_found else (-0.5 if not progs else float(2 * progs[best_i]["validated"] + frac[best_i] - 0.05 * len(progs[best_i]["seq"])))
+        (out / "screen.json").write_text(json.dumps(dict(task=a.task, student=a.student, design=st.get("design"), score=sc, n_reaching_goal=n_found,
+                                                         n_screened=screened, n_feasible=len(progs), validated=[pg["validated"] for pg in progs],
+                                                         frac_validated=[float(f_) for f_ in frac], candidates=[PL.describe(pg["seq"]) for pg in progs],
+                                                         rollouts=n_val, fixtures=fx, **stages()), indent=1, default=float))
+        print("SCREEN", a.task, a.student, "score %.2f" % sc, flush=True); pool.close(); return
     live = [pg for pg in progs if pg["feasible"]]
     if not live:
         (out / "heldout.json").write_text(json.dumps(dict(summary=dict(success_rate=0.0, n=0, n_heldout=a.heldout, note="no candidate with LP-feasible contacts" + (" (direct path misses the goal)" if a.ablate == "no_search" and not n_found else ""), **stages()), rollouts=[], wall_clock_s=time.time() - t_start, n_rollouts=n_val)))

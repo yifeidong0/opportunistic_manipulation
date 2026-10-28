@@ -161,3 +161,45 @@ def goal_error(task, p, q):
     if "on_top" in g:
         c += max(0.0, g["x_range"][0] - p[0], p[0] - g["x_range"][1]) * 100 / 3 + max(0.0, g["on_top"] - p[2]) * 100 / 3
     return float(c)
+
+
+# ------------------------------------------------------------------------------------------------ boundary families (oct29)
+# Parametric variants of three base tasks for the transfer-boundary sweeps. A variant keeps its base task's scene and goal
+# type; only the named parameter changes. Variants have no teacher (goal-only students). Object mass stays that of the base
+# object, so geometry and friction are the only variables.
+#   box_tip__s{100 s}_m{10 mu}   the box_tip box scaled by s, object material mu (PhysX averages it with the table's 0.5)
+#   ball_stairs__h{cm}           two steps of h cm each (landing 2 h); goal: the ball's centre above 2 h + r - 1.5 cm
+#   plate_flip__t{mm}            the plate with thickness t mm
+# MU_ENV: object -> object-table friction the wrench LP assumes (the averaged pair; base objects: 0.5 as before)
+MU_ENV = {}
+BOX_SCALES, BOX_MUS, BALL_STEPS_CM, PLATE_MM = (0.6, 0.8, 1.0, 1.25), (0.1, 0.5, 1.0), (2, 3.5, 5, 6.5), (8, 16, 32, 50)
+
+
+def _register_variants():
+    from bdex.gct.objects import SPECS
+    base = SPECS["obox"]; L, W, H = base["box"]
+    for s in BOX_SCALES:
+        for mu in BOX_MUS:
+            on = "obox_s%03d_m%02d" % (round(100 * s), round(10 * mu))
+            SPECS[on] = dict(base, box=(L * s, W * s, H * s), mu=mu); MU_ENV[on] = 0.5 * (mu + 0.5)
+            T = dict(TASKS["box_tip"], object=on, base="box_tip", desc="box_tip, box x%.2f, object friction %.1f" % (s, mu))
+            x0 = T["start"][0]; T["goal"] = dict(T["goal"], center=[x0 + 0.5 * (L * s + H * s), 0.0])
+            TASKS["box_tip__s%03d_m%02d" % (round(100 * s), round(10 * mu))] = T
+    for h in BALL_STEPS_CM:
+        hm = h / 100
+        st = [_box("step1", [-0.13, -0.25, 0.0], [0.03, 0.25, hm], DARK), _box("step2", [0.03, -0.25, 0.0], [0.45, 0.25, 2 * hm], DARK)]
+        g = dict(TASKS["ball_stairs"]["goal"], z_min=2 * hm + 0.14 - 0.015)
+        TASKS["ball_stairs__h%02d" % round(10 * h)] = dict(TASKS["ball_stairs"], fixtures=st, goal=g, base="ball_stairs", desc="ball_stairs, %.1f cm steps" % h)
+    pb = SPECS["plate"]
+    for t in PLATE_MM:
+        on = "plate_t%02d" % t
+        SPECS[on] = dict(pb, box=(pb["box"][0], pb["box"][1], t / 1000)); MU_ENV[on] = 0.5
+        TASKS["plate_flip__t%02d" % t] = dict(TASKS["plate_flip"], object=on, base="plate_flip", desc="plate_flip, %d mm plate" % t)
+
+
+def base_task(task):
+    """The base benchmark task of a variant (itself for a base task)."""
+    return TASKS[task].get("base", task)
+
+
+_register_variants()

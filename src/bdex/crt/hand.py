@@ -123,7 +123,10 @@ class HandSim:
 
     CTRL = 25
 
-    def __init__(self, obj_name, fixtures=(), render=False, render_size=(640, 480), mu_hand=1.2, finger_kp=2.5, finger_max=0.9):
+    def __init__(self, obj_name, fixtures=(), render=False, render_size=(640, 480), mu_hand=1.2, finger_kp=2.5, finger_max=0.9,
+                 mu_obj=None, mass_scale=1.0):
+        # mu_obj / mass_scale (opt-in, scripts/crt/teacher_perturb.py): simulated object material and mass x scale; the
+        # program and its parameters stay nominal
         sapien.physx.set_body_config(solver_position_iterations=20, solver_velocity_iterations=2)
         self.obj = load_object(obj_name); self.fixture_specs = [dict(f) for f in fixtures]
         sc = sapien.Scene(); sc.set_timestep(1.0 / SIM_FREQ); self.sc = sc; self.px = sc.physx_system
@@ -142,7 +145,7 @@ class HandSim:
                 b.add_box_visual(half_size=f["half"], material=sapien.render.RenderMaterial(base_color=f.get("color", [0.55, 0.58, 0.62, 1])))
             q = f.get("q") or [np.cos(f.get("yaw", 0) / 2), 0, 0, np.sin(f.get("yaw", 0) / 2)]
             b.initial_pose = sapien.Pose(p=f["center"], q=q); b.build_static(name="fx_" + f["name"])
-        o = self.obj; b = sc.create_actor_builder(); m = _mat(sc, o.mu)
+        o = self.obj; b = sc.create_actor_builder(); m = _mat(sc, o.mu if mu_obj is None else float(mu_obj))
         col = sapien.render.RenderMaterial(base_color=o.color); dark = sapien.render.RenderMaterial(base_color=[0.12, 0.12, 0.14, 1])
         if o.radius is not None:
             b.add_sphere_collision(radius=o.radius, material=m)
@@ -163,7 +166,7 @@ class HandSim:
                 b.add_box_visual(sapien.Pose(p=[0.3 * ext[0], 0, top + 0.0015]), half_size=[0.008, 0.008, 0.0015], material=dark)
         w, v = np.linalg.eigh(o.inertia)
         qa = R.from_matrix(v * np.sign(np.linalg.det(v))).as_quat()
-        b.set_mass_and_inertia(o.mass, sapien.Pose(p=o.com.tolist(), q=[qa[3], qa[0], qa[1], qa[2]]), np.maximum(w, 1e-7).tolist())
+        b.set_mass_and_inertia(o.mass * mass_scale, sapien.Pose(p=o.com.tolist(), q=[qa[3], qa[0], qa[1], qa[2]]), (np.maximum(w, 1e-7) * mass_scale).tolist())
         b.initial_pose = sapien.Pose(p=[0.5, 0.5, 0.2]); self.object = b.build(name="object")
         self.rb = self.object.find_component_by_type(sapien.physx.PhysxRigidDynamicComponent); self.rb.max_depenetration_velocity = 0.5
         if o.radius is not None:                    # rolling resistance (PhysX has none: a pushed ball would never stop)
