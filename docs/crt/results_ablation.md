@@ -10,122 +10,133 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 
 **Held-out success (no force flag)**
 
-| cell | full (goal) | k_seq 1 |
-|---|---|---|
-| box_tip/push_stop | 12/12 | 12/12 |
-| box_tip/spatula_table | 12/12 | 12/12 |
-| box_tip/hook_table | 12/12 | 10/12 |
-| box_tip/rod_stop | 0/12 | 3/12 |
-| box_flip/push_stops | 12/12 | 0/12 |
-| box_flip/spatula_stop | 10/12 | 12/12 |
-| box_flip/hook_table | 10/12 | 0/12 |
-| box_turn_air/push_stop | 12/12 |  |
+| cell | full (goal) | k_seq 1 | no search | no LP | no validation | no CEM |
+|---|---|---|---|---|---|---|
+| box_tip/push_stop | 12/12 | 12/12 | 0/12 | 8/12 | 12/12 | 7/12 |
+| box_tip/spatula_table | 12/12 | 12/12 | 12/12 | 0/12 | 11/12 | 1/12 |
+| box_tip/hook_table | 12/12 | 10/12 | 11/12 | 0/12 | 0/12 | 0/12 |
+| box_tip/rod_stop | 0/12 | 3/12 | 6/12 | 8/12 | 3/12 | 0/12 |
+| box_flip/push_stops | 12/12 | 0/12 | no plan | 8/12 | 1/12 | 1/12 |
+| box_flip/spatula_stop | 10/12 | 12/12 | no plan | 9/12 | 5/12 | 7/12 |
+| box_flip/hook_table | 10/12 | 0/12 | no plan | 0/12 | 9/12 | 0/12 |
+| box_turn_air/push_stop | 12/12 |  | no plan | 8/12 | 12/12 | 7/12 |
 
 **Goal reached, any force**
 
-| cell | full (goal) | k_seq 1 |
-|---|---|---|
-| box_tip/push_stop | 12/12 | 12/12 |
-| box_tip/spatula_table | 12/12 | 12/12 |
-| box_tip/hook_table | 12/12 | 10/12 |
-| box_tip/rod_stop | 7/12 | 8/12 |
-| box_flip/push_stops | 12/12 | 0/12 |
-| box_flip/spatula_stop | 12/12 | 12/12 |
-| box_flip/hook_table | 10/12 | 0/12 |
-| box_turn_air/push_stop | 12/12 |  |
+| cell | full (goal) | k_seq 1 | no search | no LP | no validation | no CEM |
+|---|---|---|---|---|---|---|
+| box_tip/push_stop | 12/12 | 12/12 | 0/12 | 12/12 | 12/12 | 7/12 |
+| box_tip/spatula_table | 12/12 | 12/12 | 12/12 | 0/12 | 11/12 | 4/12 |
+| box_tip/hook_table | 12/12 | 10/12 | 11/12 | 0/12 | 0/12 | 0/12 |
+| box_tip/rod_stop | 7/12 | 8/12 | 6/12 | 12/12 | 6/12 | 7/12 |
+| box_flip/push_stops | 12/12 | 0/12 | no plan | 12/12 | 11/12 | 7/12 |
+| box_flip/spatula_stop | 12/12 | 12/12 | no plan | 10/12 | 12/12 | 11/12 |
+| box_flip/hook_table | 10/12 | 0/12 | no plan | 0/12 | 9/12 | 0/12 |
+| box_turn_air/push_stop | 12/12 |  | no plan | 12/12 | 12/12 | 7/12 |
 
 **Wall clock (min)**
 
-| cell | full (goal) | k_seq 1 |
-|---|---|---|
-| box_tip/push_stop | 4.9 | 3.7 |
-| box_tip/spatula_table | 11.1 | 3.8 |
-| box_tip/hook_table | 9.1 | 3.9 |
-| box_tip/rod_stop | 7.5 | 3.6 |
-| box_flip/push_stops | 12.6 | 8.8 |
-| box_flip/spatula_stop | 13.3 | 8.0 |
-| box_flip/hook_table | 14.0 | 8.7 |
-| box_turn_air/push_stop | 6.8 |  |
+| cell | full (goal) | k_seq 1 | no search | no LP | no validation | no CEM |
+|---|---|---|---|---|---|---|
+| box_tip/push_stop | 4.9 | 3.7 | 3.7 | 4.2 | 4.9 | 3.6 |
+| box_tip/spatula_table | 11.1 | 3.8 | 3.3 | 5.5 | 6.7 | 4.1 |
+| box_tip/hook_table | 9.1 | 3.9 | 3.3 | 7.1 | 7.0 | 4.8 |
+| box_tip/rod_stop | 7.5 | 3.6 | 3.2 | 5.1 | 4.8 | 3.9 |
+| box_flip/push_stops | 12.6 | 8.8 | 0.8 | 8.4 | 7.4 | 6.1 |
+| box_flip/spatula_stop | 13.3 | 8.0 | 1.0 | 8.3 | 9.2 | 6.6 |
+| box_flip/hook_table | 14.0 | 8.7 | 0.9 | 8.9 | 8.8 | 7.5 |
+| box_turn_air/push_stop | 6.8 |  | 0.3 | 4.7 | 4.6 | 2.9 |
 
 **Physics rollouts (validation + CEM + robust + held-out)**
 
-| cell | full (goal) | k_seq 1 |
-|---|---|---|
-| box_tip/push_stop | 128 | 112 |
-| box_tip/spatula_table | 140 | 112 |
-| box_tip/hook_table | 140 | 112 |
-| box_tip/rod_stop | 128 | 112 |
-| box_flip/push_stops | 144 | 116 |
-| box_flip/spatula_stop | 144 | 116 |
-| box_flip/hook_table | 144 | 116 |
-| box_turn_air/push_stop | 128 |  |
+| cell | full (goal) | k_seq 1 | no search | no LP | no validation | no CEM |
+|---|---|---|---|---|---|---|
+| box_tip/push_stop | 128 | 112 | 112 | 128 | 108 | 48 |
+| box_tip/spatula_table | 140 | 112 | 112 | 140 | 108 | 60 |
+| box_tip/hook_table | 140 | 112 | 112 | 140 | 108 | 60 |
+| box_tip/rod_stop | 128 | 112 | 112 | 128 | 108 | 48 |
+| box_flip/push_stops | 144 | 116 | 0 | 144 | 108 | 64 |
+| box_flip/spatula_stop | 144 | 116 | 0 | 144 | 108 | 64 |
+| box_flip/hook_table | 144 | 116 | 0 | 144 | 108 | 64 |
+| box_turn_air/push_stop | 128 |  | 0 | 128 | 108 | 48 |
 
 **Rollouts to the first success (validation + CEM)**
 
-| cell | full (goal) | k_seq 1 |
-|---|---|---|
-| box_tip/push_stop | 21 | 5 |
-| box_tip/spatula_table | 35 | 7 |
-| box_tip/hook_table | 57 | 9 |
-| box_tip/rod_stop | none | 13 |
-| box_flip/push_stops | 44 | none |
-| box_flip/spatula_stop | 37 | 9 |
-| box_flip/hook_table | 65 | none |
-| box_turn_air/push_stop | 21 |  |
+| cell | full (goal) | k_seq 1 | no search | no LP | no validation | no CEM |
+|---|---|---|---|---|---|---|
+| box_tip/push_stop | 21 | 5 | none | 28 | 1 | 21 |
+| box_tip/spatula_table | 35 | 7 | 9 | none | 3 | 34 |
+| box_tip/hook_table | 57 | 9 | 9 | none | none | none |
+| box_tip/rod_stop | none | 13 | 68 | 21 | 71 | none |
+| box_flip/push_stops | 44 | none | none | 62 | 8 | 40 |
+| box_flip/spatula_stop | 37 | 9 | none | 56 | 77 | 37 |
+| box_flip/hook_table | 65 | none | none | none | 13 | none |
+| box_turn_air/push_stop | 21 |  | none | 28 | 1 | 21 |
 
 **Diversity (a): validated validation rollouts: distinct sequences / mode sets**
 
-| cell | full (goal) | k_seq 1 |
-|---|---|---|
-| box_tip/push_stop | – | – |
-| box_tip/spatula_table | – | – |
-| box_tip/hook_table | – | – |
-| box_tip/rod_stop | – | – |
-| box_flip/push_stops | – | 0 (n 0) |
-| box_flip/spatula_stop | – | 1 / 1 sets (H 0.0 / 0.0, n 1) |
-| box_flip/hook_table | – | 2 / 2 sets (H 1.0 / 1.0, n 2) |
-| box_turn_air/push_stop | – |  |
+| cell | full (goal) | k_seq 1 | no search | no LP | no validation | no CEM |
+|---|---|---|---|---|---|---|
+| box_tip/push_stop | – | – | 0 (n 0) | 11 / 10 sets (H 3.4 / 3.3, n 12) | – | 11 / 10 sets (H 3.5 / 3.3, n 11) |
+| box_tip/spatula_table | – | – | 0 (n 0) | 2 / 2 sets (H 0.9 / 0.9, n 9) | – | 7 / 4 sets (H 2.5 / 1.9, n 13) |
+| box_tip/hook_table | – | – | 0 (n 0) | 2 / 2 sets (H 1.0 / 1.0, n 7) | – | 2 / 2 sets (H 0.8 / 0.8, n 4) |
+| box_tip/rod_stop | – | – | 0 (n 0) | 9 / 9 sets (H 3.1 / 3.1, n 10) | – | 7 / 7 sets (H 2.8 / 2.8, n 8) |
+| box_flip/push_stops | – | 0 (n 0) | – | 9 / 9 sets (H 3.1 / 3.1, n 10) | – | 8 / 8 sets (H 3.0 / 3.0, n 8) |
+| box_flip/spatula_stop | – | 1 / 1 sets (H 0.0 / 0.0, n 1) | – | 8 / 8 sets (H 3.0 / 3.0, n 8) | – | 3 / 3 sets (H 1.5 / 1.5, n 4) |
+| box_flip/hook_table | – | 2 / 2 sets (H 1.0 / 1.0, n 2) | – | 6 / 2 sets (H 2.4 / 0.9, n 9) | – | 5 / 5 sets (H 2.3 / 2.3, n 5) |
+| box_turn_air/push_stop | – |  | – | 10 / 9 sets (H 3.2 / 3.0, n 12) | – | 11 / 10 sets (H 3.4 / 3.3, n 12) |
 
 **Diversity (b): goal-reaching CEM rollouts: distinct sequences / mode sets**
 
-| cell | full (goal) | k_seq 1 |
-|---|---|---|
-| box_tip/push_stop | – | – |
-| box_tip/spatula_table | – | – |
-| box_tip/hook_table | – | – |
-| box_tip/rod_stop | – | – |
-| box_flip/push_stops | – | 0 (n 0) |
-| box_flip/spatula_stop | – | 52 / 38 sets (H 5.7 / 5.0, n 53) |
-| box_flip/hook_table | – | 0 (n 0) |
-| box_turn_air/push_stop | – |  |
+| cell | full (goal) | k_seq 1 | no search | no LP | no validation | no CEM |
+|---|---|---|---|---|---|---|
+| box_tip/push_stop | – | – | 0 (n 0) | 40 / 37 sets (H 5.3 / 5.1, n 44) | 15 / 15 sets (H 2.5 / 2.5, n 54) | 2 / 2 sets (H 0.9 / 0.9, n 3) [robust] |
+| box_tip/spatula_table | – | – | 25 / 5 sets (H 4.5 / 1.7, n 30) | 0 (n 0) | 6 / 2 sets (H 2.6 / 0.7, n 6) | 2 / 2 sets (H 1.0 / 1.0, n 2) [robust] |
+| box_tip/hook_table | – | – | 23 / 5 sets (H 4.4 / 2.1, n 31) | 0 (n 0) | 0 (n 0) | 0 (n 0) [robust] |
+| box_tip/rod_stop | – | – | 9 / 9 sets (H 3.2 / 3.2, n 9) | 49 / 47 sets (H 5.6 / 5.5, n 49) | 31 / 30 sets (H 4.9 / 4.8, n 33) | 7 / 7 sets (H 2.8 / 2.8, n 8) [robust] |
+| box_flip/push_stops | – | 0 (n 0) | – | 50 / 49 sets (H 5.6 / 5.6, n 51) | 41 / 35 sets (H 5.0 / 4.8, n 50) | 2 / 2 sets (H 1.0 / 1.0, n 2) [robust] |
+| box_flip/spatula_stop | – | 52 / 38 sets (H 5.7 / 5.0, n 53) | – | 12 / 12 sets (H 3.6 / 3.6, n 12) | 32 / 15 sets (H 5.0 / 3.2, n 33) | 3 / 3 sets (H 1.6 / 1.6, n 3) [robust] |
+| box_flip/hook_table | – | 0 (n 0) | – | 0 (n 0) | 4 / 3 sets (H 2.0 / 1.5, n 4) | 0 (n 0) [robust] |
+| box_turn_air/push_stop | – |  | – | 41 / 38 sets (H 5.3 / 5.2, n 45) | 15 / 15 sets (H 2.5 / 2.5, n 54) | 2 / 2 sets (H 0.9 / 0.9, n 3) [robust] |
 
 **Proxy: candidate sequences used by goal-reaching CEM rollouts (sequences / rollouts)**
 
-| cell | full (goal) | k_seq 1 |
-|---|---|---|
-| box_tip/push_stop | 1 seq / 56 | 1 seq / 52 |
-| box_tip/spatula_table | 2 seq / 20 | 1 seq / 43 |
-| box_tip/hook_table | 2 seq / 14 | 1 seq / 35 |
-| box_tip/rod_stop | 2 seq / 34 | 1 seq / 55 |
-| box_flip/push_stops | 1 seq / 51 | 0 seq / 0 |
-| box_flip/spatula_stop | 1 seq / 42 | 1 seq / 53 |
-| box_flip/hook_table | 1 seq / 21 | 0 seq / 0 |
-| box_turn_air/push_stop | 1 seq / 56 |  |
+| cell | full (goal) | k_seq 1 | no search | no LP | no validation | no CEM |
+|---|---|---|---|---|---|---|
+| box_tip/push_stop | 1 seq / 56 | 1 seq / 52 | 0 seq / 0 | 2 seq / 44 | 2 seq / 54 | – |
+| box_tip/spatula_table | 2 seq / 20 | 1 seq / 43 | 1 seq / 30 | 0 seq / 0 | 1 seq / 6 | – |
+| box_tip/hook_table | 2 seq / 14 | 1 seq / 35 | 1 seq / 31 | 0 seq / 0 | 0 seq / 0 | – |
+| box_tip/rod_stop | 2 seq / 34 | 1 seq / 55 | 1 seq / 9 | 3 seq / 49 | 1 seq / 33 | – |
+| box_flip/push_stops | 1 seq / 51 | 0 seq / 0 | – | 1 seq / 51 | 1 seq / 50 | – |
+| box_flip/spatula_stop | 1 seq / 42 | 1 seq / 53 | – | 1 seq / 12 | 1 seq / 33 | – |
+| box_flip/hook_table | 1 seq / 21 | 0 seq / 0 | – | 0 seq / 0 | 1 seq / 4 | – |
+| box_turn_air/push_stop | 1 seq / 56 |  | – | 2 seq / 45 | 2 seq / 54 | – |
 
 **Noise floor: goal-reaching held-out rollouts of the chosen plan: distinct sequences / mode sets**
 
-| cell | full (goal) | k_seq 1 |
-|---|---|---|
-| box_tip/push_stop | 5 / 3 sets (H 1.9 / 1.3, n 12) | 6 / 4 sets (H 2.1 / 1.4, n 12) |
-| box_tip/spatula_table | 11 / 3 sets (H 3.4 / 1.2, n 12) | 6 / 2 sets (H 2.1 / 0.8, n 12) |
-| box_tip/hook_table | 4 / 2 sets (H 1.6 / 0.4, n 12) | 9 / 2 sets (H 3.1 / 0.7, n 10) |
-| box_tip/rod_stop | 7 / 6 sets (H 2.8 / 2.5, n 7) | 6 / 6 sets (H 2.4 / 2.4, n 8) |
-| box_flip/push_stops | 10 / 7 sets (H 3.3 / 2.5, n 12) | – |
-| box_flip/spatula_stop | 12 / 8 sets (H 3.6 / 2.8, n 12) | 12 / 9 sets (H 3.6 / 3.0, n 12) |
-| box_flip/hook_table | 7 / 3 sets (H 2.6 / 0.9, n 10) | – |
-| box_turn_air/push_stop | 5 / 3 sets (H 1.9 / 1.3, n 12) |  |
+| cell | full (goal) | k_seq 1 | no search | no LP | no validation | no CEM |
+|---|---|---|---|---|---|---|
+| box_tip/push_stop | 5 / 3 sets (H 1.9 / 1.3, n 12) | 6 / 4 sets (H 2.1 / 1.4, n 12) | – | 10 / 9 sets (H 3.3 / 3.0, n 12) | 4 / 4 sets (H 1.6 / 1.6, n 12) | 6 / 5 sets (H 2.5 / 2.2, n 7) |
+| box_tip/spatula_table | 11 / 3 sets (H 3.4 / 1.2, n 12) | 6 / 2 sets (H 2.1 / 0.8, n 12) | 7 / 3 sets (H 2.6 / 1.0, n 12) | – | 10 / 2 sets (H 3.3 / 0.8, n 11) | 3 / 1 sets (H 1.5 / 0.0, n 4) |
+| box_tip/hook_table | 4 / 2 sets (H 1.6 / 0.4, n 12) | 9 / 2 sets (H 3.1 / 0.7, n 10) | 10 / 3 sets (H 3.3 / 1.5, n 11) | – | – | – |
+| box_tip/rod_stop | 7 / 6 sets (H 2.8 / 2.5, n 7) | 6 / 6 sets (H 2.4 / 2.4, n 8) | 4 / 3 sets (H 1.9 / 1.5, n 6) | 12 / 12 sets (H 3.6 / 3.6, n 12) | 6 / 6 sets (H 2.6 / 2.6, n 6) | 7 / 6 sets (H 2.8 / 2.5, n 7) |
+| box_flip/push_stops | 10 / 7 sets (H 3.3 / 2.5, n 12) | – | – | 8 / 8 sets (H 2.9 / 2.9, n 12) | 9 / 7 sets (H 3.1 / 2.7, n 11) | 7 / 7 sets (H 2.8 / 2.8, n 7) |
+| box_flip/spatula_stop | 12 / 8 sets (H 3.6 / 2.8, n 12) | 12 / 9 sets (H 3.6 / 3.0, n 12) | – | 10 / 10 sets (H 3.3 / 3.3, n 10) | 6 / 2 sets (H 2.3 / 0.8, n 12) | 9 / 8 sets (H 3.1 / 2.9, n 11) |
+| box_flip/hook_table | 7 / 3 sets (H 2.6 / 0.9, n 10) | – | – | – | 7 / 3 sets (H 2.6 / 1.4, n 9) | – |
+| box_turn_air/push_stop | 5 / 3 sets (H 1.9 / 1.3, n 12) |  | – | 10 / 9 sets (H 3.3 / 3.0, n 12) | 4 / 4 sets (H 1.6 / 1.6, n 12) | 6 / 5 sets (H 2.5 / 2.2, n 7) |
 
-**Robustness (mean success over 7 perturbations)**: not recorded by these runs.
+**Robustness (mean success over 7 perturbations)**
+
+| cell | full (goal) | k_seq 1 | no search | no LP | no validation | no CEM |
+|---|---|---|---|---|---|---|
+| box_tip/push_stop | 0.88 | 0.91 | – | – | – | – |
+| box_tip/spatula_table | 0.88 | 0.88 | – | – | – | – |
+| box_tip/hook_table | 0.77 | 0.64 | – | – | – | – |
+| box_tip/rod_stop | 0.00 | 0.38 | – | – | – | – |
+| box_flip/push_stops | 0.64 | 0.00 | – | – | – | – |
+| box_flip/spatula_stop | 0.68 | 0.59 | – | – | – | – |
+| box_flip/hook_table | 0.79 | – | – | – | – | – |
+| box_turn_air/push_stop | 0.88 |  | – | – | – | – |
 
 **Per run: stages**
 
@@ -133,19 +144,70 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 |---|---|---|---|---|---|
 | box_tip/push_stop | full | 3 | tip [1.0, 0.0] over stop 100 deg | total only (search 0.4) | 20 / 80 / 15 / 13 |
 | box_tip/push_stop | k1 | 1 | tip [1.0, 0.0] over stop 100 deg | total only (search 0.6) | 4 / 80 / 15 / 13 |
+| box_tip/push_stop | no_search | 1 | direct | 0 / 0 / 28 / 5 / 9 / 131 / 20 / 30 | 4 / 80 / 15 / 13 |
+| box_tip/push_stop | no_lp | 3 | tip [1.0, 0.0] over stop 100 deg | 0 / 1 / 59 / 5 / 28 / 124 / 22 / 15 | 20 / 80 / 15 / 13 |
+| box_tip/push_stop | no_val | 3 | tip [1.0, 0.0] over stop 100 deg | 0 / 1 / 135 / 5 / 0 / 125 / 11 / 15 | 0 / 80 / 15 / 13 |
+| box_tip/push_stop | no_cem | 3 | tip [1.0, 0.0] over stop 100 deg | 1 / 1 / 141 / 5 / 30 / 0 / 26 / 15 | 20 / 0 / 15 / 13 |
 | box_tip/spatula_table | full | 4 | tip [1.0, 0.0] over edge 90 deg | total only (search 0.4) | 32 / 80 / 15 / 13 |
 | box_tip/spatula_table | k1 | 1 | tip [1.0, 0.0] over edge 90 deg | total only (search 1.1) | 4 / 80 / 15 / 13 |
+| box_tip/spatula_table | no_search | 1 | direct | 0 / 0 / 21 / 7 / 7 / 125 / 18 / 21 | 4 / 80 / 15 / 13 |
+| box_tip/spatula_table | no_lp | 4 | tip [1.0, 0.0] over edge 90 deg | 0 / 0 / 98 / 6 / 43 / 131 / 22 / 29 | 32 / 80 / 15 / 13 |
+| box_tip/spatula_table | no_val | 4 | tip [0.0, 1.0] over edge 90 deg -> tip [1.0, -0.0] over edge 90 deg | 0 / 0 / 143 / 5 / 0 / 177 / 34 / 44 | 0 / 80 / 15 / 13 |
+| box_tip/spatula_table | no_cem | 4 | tip [1.0, 0.0] over edge 90 deg | 0 / 1 / 134 / 7 / 34 / 0 / 49 / 19 | 32 / 0 / 15 / 13 |
 | box_tip/hook_table | full | 4 | tip [1.0, 0.0] over edge 90 deg | total only (search 0.4) | 32 / 80 / 15 / 13 |
 | box_tip/hook_table | k1 | 1 | tip [1.0, 0.0] over edge 90 deg | total only (search 1.0) | 4 / 80 / 15 / 13 |
+| box_tip/hook_table | no_search | 1 | direct | 0 / 0 / 44 / 5 / 8 / 105 / 18 / 19 | 4 / 80 / 15 / 13 |
+| box_tip/hook_table | no_lp | 4 | tip [1.0, 0.0] over edge 90 deg | 0 / 1 / 158 / 6 / 55 / 150 / 30 / 27 | 32 / 80 / 15 / 13 |
+| box_tip/hook_table | no_val | 4 | tip [1.0, 0.0] over edge 90 deg | 0 / 0 / 212 / 6 / 0 / 146 / 23 / 32 | 0 / 80 / 15 / 13 |
+| box_tip/hook_table | no_cem | 4 | tip [1.0, 0.0] over edge 90 deg | 0 / 1 / 196 / 6 / 34 / 0 / 32 / 17 | 32 / 0 / 15 / 13 |
 | box_tip/rod_stop | full | 3 | tip [-0.0, -1.0] over edge 90 deg -> tip [1.0, -0.0] over stop 99 deg | total only (search 0.6) | 20 / 80 / 15 / 13 |
 | box_tip/rod_stop | k1 | 1 | tip [1.0, 0.0] over stop 100 deg | total only (search 1.3) | 4 / 80 / 15 / 13 |
+| box_tip/rod_stop | no_search | 1 | direct | 0 / 0 / 37 / 5 / 5 / 106 / 19 / 17 | 4 / 80 / 15 / 13 |
+| box_tip/rod_stop | no_lp | 3 | tip [1.0, 0.0] over stop 100 deg | 0 / 1 / 121 / 6 / 22 / 122 / 13 / 21 | 20 / 80 / 15 / 13 |
+| box_tip/rod_stop | no_val | 3 | tip [1.0, 0.0] over stop 100 deg | 0 / 1 / 93 / 7 / 0 / 146 / 17 / 24 | 0 / 80 / 15 / 13 |
+| box_tip/rod_stop | no_cem | 3 | tip [-0.0, -1.0] over edge 90 deg -> tip [1.0, -0.0] over stop 99 deg | 0 / 0 / 128 / 6 / 26 / 0 / 27 / 47 | 20 / 0 / 15 / 13 |
 | box_flip/push_stops | full | 4 | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 87 deg (53+34) | total only (search 0.7) | 36 / 80 / 15 / 13 |
 | box_flip/push_stops | k1 | 1 | tip [-0.0, -1.0] over edge 90 deg -> tip [-0.0, -1.0] over edge 90 deg | 0 / 1 / 46 / 6 / 16 / 348 / 53 / 58 | 8 / 80 / 15 / 13 |
+| box_flip/push_stops | no_search | 0 | no candidate with LP-feasible contacts | 0 / 0 / 44 / 6 / 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| box_flip/push_stops | no_lp | 4 | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 87 deg (53+34) | 1 / 1 / 129 / 5 / 51 / 229 / 48 / 38 | 36 / 80 / 15 / 13 |
+| box_flip/push_stops | no_val | 4 | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 87 deg (53+34) | 1 / 1 / 176 / 5 / 0 / 178 / 52 / 32 | 0 / 80 / 15 / 13 |
+| box_flip/push_stops | no_cem | 4 | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 87 deg (53+34) | 1 / 2 / 208 / 6 / 52 / 0 / 50 / 46 | 36 / 0 / 15 / 13 |
 | box_flip/spatula_stop | full | 4 | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg | total only (search 0.5) | 36 / 80 / 15 / 13 |
 | box_flip/spatula_stop | k1 | 1 | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg | 0 / 1 / 80 / 4 / 15 / 278 / 46 / 58 | 8 / 80 / 15 / 13 |
+| box_flip/spatula_stop | no_search | 0 | no candidate with LP-feasible contacts | 1 / 0 / 51 / 6 / 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| box_flip/spatula_stop | no_lp | 4 | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg | 0 / 1 / 139 / 5 / 46 / 222 / 43 / 43 | 36 / 80 / 15 / 13 |
+| box_flip/spatula_stop | no_val | 4 | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg | 1 / 1 / 289 / 5 / 0 / 194 / 27 / 37 | 0 / 80 / 15 / 13 |
+| box_flip/spatula_stop | no_cem | 4 | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg | 1 / 1 / 263 / 6 / 41 / 0 / 45 / 41 | 36 / 0 / 15 / 13 |
 | box_flip/hook_table | full | 4 | tip [0.0, 1.0] over edge 90 deg -> tip [0.0, 1.0] over edge 90 deg | total only (search 0.5) | 36 / 80 / 15 / 13 |
 | box_flip/hook_table | k1 | 1 | tip [-0.0, -1.0] over edge 90 deg -> tip [-0.0, -1.0] over edge 90 deg | 0 / 1 / 125 / 6 / 17 / 284 / 49 / 36 | 8 / 80 / 15 / 13 |
+| box_flip/hook_table | no_search | 0 | no candidate with LP-feasible contacts | 1 / 0 / 50 / 5 / 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| box_flip/hook_table | no_lp | 4 | tip [-0.0, -1.0] over edge 90 deg -> tip [-0.0, -1.0] over edge 90 deg | 0 / 0 / 184 / 6 / 58 / 209 / 42 / 32 | 36 / 80 / 15 / 13 |
+| box_flip/hook_table | no_val | 4 | tip [0.0, 1.0] over edge 90 deg -> tip [0.0, 1.0] over edge 90 deg | 0 / 0 / 265 / 7 / 0 / 189 / 31 / 34 | 0 / 80 / 15 / 13 |
+| box_flip/hook_table | no_cem | 4 | tip [0.0, 1.0] over edge 90 deg -> tip [0.0, 1.0] over edge 90 deg | 1 / 1 / 293 / 5 / 48 / 0 / 54 / 46 | 36 / 0 / 15 / 13 |
 | box_turn_air/push_stop | full | 3 | tip [1.0, 0.0] over stop 100 deg | total only (search 0.5) | 20 / 80 / 15 / 13 |
+| box_turn_air/push_stop | no_search | 0 | no candidate with LP-feasible contacts | 0 / 0 / 12 / 7 / 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| box_turn_air/push_stop | no_lp | 3 | tip [1.0, 0.0] over stop 100 deg | 0 / 1 / 72 / 7 / 24 / 131 / 24 / 23 | 20 / 80 / 15 / 13 |
+| box_turn_air/push_stop | no_val | 3 | tip [1.0, 0.0] over stop 100 deg | 1 / 1 / 145 / 5 / 0 / 100 / 10 / 13 | 0 / 80 / 15 / 13 |
+| box_turn_air/push_stop | no_cem | 3 | tip [1.0, 0.0] over stop 100 deg | 1 / 1 / 92 / 5 / 23 / 0 / 33 / 16 | 20 / 0 / 15 / 13 |
+
+**Per run: perturbations (k/n; held-out ref = the same starts unperturbed in the run's held-out set)**
+
+| cell | condition | held-out ref | none | friction_x0.6 | friction_x1.4 | mass_x0.7 | mass_x1.3 | noise_x2 | contact_+5mm | contact_-5mm | robustness |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| box_tip/push_stop | full | 8/8 | 8/8 | 4/8 | 7/8 | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 0.88 |
+| box_tip/push_stop | k1 | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 8/8 | 6/8 | 7/8 | 8/8 | 0.91 |
+| box_tip/spatula_table | full | 8/8 | 8/8 | 2/8 | 8/8 | 7/8 | 8/8 | 8/8 | 8/8 | 8/8 | 0.88 |
+| box_tip/spatula_table | k1 | 8/8 | 8/8 | 2/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 7/8 | 0.88 |
+| box_tip/hook_table | full | 8/8 | 8/8 | 1/8 | 7/8 | 8/8 | 7/8 | 6/8 | 6/8 | 8/8 | 0.77 |
+| box_tip/hook_table | k1 | 7/8 | 7/8 | 1/8 | 8/8 | 8/8 | 4/8 | 4/8 | 8/8 | 3/8 | 0.64 |
+| box_tip/rod_stop | full | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0.00 |
+| box_tip/rod_stop | k1 | 2/8 | 2/8 | 1/8 | 3/8 | 4/8 | 4/8 | 5/8 | 1/8 | 3/8 | 0.38 |
+| box_flip/push_stops | full | 8/8 | 8/8 | 5/8 | 0/8 | 8/8 | 6/8 | 6/8 | 5/8 | 6/8 | 0.64 |
+| box_flip/push_stops | k1 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0.00 |
+| box_flip/spatula_stop | full | 7/8 | 7/8 | 1/8 | 6/8 | 8/8 | 6/8 | 5/8 | 6/8 | 6/8 | 0.68 |
+| box_flip/spatula_stop | k1 | 8/8 | 8/8 | 0/8 | 5/8 | 6/8 | 7/8 | 5/8 | 4/8 | 6/8 | 0.59 |
+| box_flip/hook_table | full | 7/8 | 7/8 | 7/8 | 4/8 | 7/8 | 8/8 | 8/8 | 4/8 | 6/8 | 0.79 |
+| box_turn_air/push_stop | full | 8/8 | 8/8 | 4/8 | 7/8 | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 0.88 |
 
 #### Information arms (full pipeline)
 
@@ -244,7 +306,18 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 | box_flip/hook_table | 7 / 3 sets (H 2.6 / 0.9, n 10) | 11 / 4 sets (H 3.5 / 1.5, n 11) | 7 / 2 sets (H 2.7 / 0.8, n 9) | 10 / 2 sets (H 3.3 / 1.0, n 12) | – |
 | box_turn_air/push_stop | 5 / 3 sets (H 1.9 / 1.3, n 12) | 7 / 7 sets (H 2.5 / 2.5, n 12) | 5 / 3 sets (H 1.9 / 1.3, n 12) | 7 / 7 sets (H 2.5 / 2.5, n 12) | 7 / 7 sets (H 2.5 / 2.5, n 12) |
 
-**Robustness (mean success over 7 perturbations)**: not recorded by these runs.
+**Robustness (mean success over 7 perturbations)**
+
+| cell | goal | + roles | + subgoals | + trajectory | all |
+|---|---|---|---|---|---|
+| box_tip/push_stop | 0.88 | 0.88 | 0.88 | 0.79 | 0.61 |
+| box_tip/spatula_table | 0.88 | 0.80 | 0.38 | 0.68 | 0.91 |
+| box_tip/hook_table | 0.77 | 0.45 | 0.48 | 0.05 | 0.70 |
+| box_tip/rod_stop | 0.00 | 0.00 | 0.23 | 0.00 | 0.82 |
+| box_flip/push_stops | 0.64 | 0.52 | 1.00 | 0.79 | 0.98 |
+| box_flip/spatula_stop | 0.68 | 0.66 | 0.45 | 0.43 | 0.68 |
+| box_flip/hook_table | 0.79 | 0.68 | 0.52 | 0.62 | 0.00 |
+| box_turn_air/push_stop | 0.88 | 0.96 | 0.88 | 0.96 | 0.96 |
 
 **Per run: stages**
 
@@ -290,4 +363,49 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 | box_turn_air/push_stop | subgoals | 3 | tip [1.0, 0.0] over stop 100 deg | total only (search 1.3) | 20 / 80 / 15 / 13 |
 | box_turn_air/push_stop | traj | 3 | tip [1.0, 0.0] over stop 100 deg | total only (search 1.3) | 20 / 80 / 15 / 13 |
 | box_turn_air/push_stop | all | 3 | tip [1.0, 0.0] over stop 100 deg | total only (search 0.9) | 20 / 80 / 15 / 13 |
+
+**Per run: perturbations (k/n; held-out ref = the same starts unperturbed in the run's held-out set)**
+
+| cell | condition | held-out ref | none | friction_x0.6 | friction_x1.4 | mass_x0.7 | mass_x1.3 | noise_x2 | contact_+5mm | contact_-5mm | robustness |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| box_tip/push_stop | all | 5/8 | 5/8 | 6/8 | 4/8 | 6/8 | 6/8 | 3/8 | 1/8 | 8/8 | 0.61 |
+| box_tip/push_stop | goal | 8/8 | 8/8 | 4/8 | 7/8 | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 0.88 |
+| box_tip/push_stop | roles | 8/8 | 8/8 | 4/8 | 6/8 | 8/8 | 8/8 | 7/8 | 8/8 | 8/8 | 0.88 |
+| box_tip/push_stop | subgoals | 8/8 | 8/8 | 4/8 | 7/8 | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 0.88 |
+| box_tip/push_stop | traj | 8/8 | 8/8 | 0/8 | 7/8 | 8/8 | 8/8 | 5/8 | 8/8 | 8/8 | 0.79 |
+| box_tip/spatula_table | all | 7/8 | 7/8 | 5/8 | 8/8 | 8/8 | 8/8 | 7/8 | 7/8 | 8/8 | 0.91 |
+| box_tip/spatula_table | goal | 8/8 | 8/8 | 2/8 | 8/8 | 7/8 | 8/8 | 8/8 | 8/8 | 8/8 | 0.88 |
+| box_tip/spatula_table | roles | 7/8 | 7/8 | 3/8 | 8/8 | 6/8 | 6/8 | 7/8 | 8/8 | 7/8 | 0.80 |
+| box_tip/spatula_table | subgoals | 5/8 | 5/8 | 0/8 | 1/8 | 5/8 | 6/8 | 3/8 | 6/8 | 0/8 | 0.38 |
+| box_tip/spatula_table | traj | 7/8 | 7/8 | 0/8 | 8/8 | 7/8 | 4/8 | 3/8 | 8/8 | 8/8 | 0.68 |
+| box_tip/hook_table | all | 5/8 | 5/8 | 1/8 | 6/8 | 6/8 | 8/8 | 4/8 | 6/8 | 8/8 | 0.70 |
+| box_tip/hook_table | goal | 8/8 | 8/8 | 1/8 | 7/8 | 8/8 | 7/8 | 6/8 | 6/8 | 8/8 | 0.77 |
+| box_tip/hook_table | roles | 6/8 | 6/8 | 0/8 | 5/8 | 5/8 | 0/8 | 5/8 | 6/8 | 4/8 | 0.45 |
+| box_tip/hook_table | subgoals | 6/8 | 6/8 | 1/8 | 6/8 | 6/8 | 4/8 | 4/8 | 6/8 | 0/8 | 0.48 |
+| box_tip/hook_table | traj | 0/8 | 0/8 | 0/8 | 1/8 | 1/8 | 0/8 | 1/8 | 0/8 | 0/8 | 0.05 |
+| box_tip/rod_stop | all | 8/8 | 8/8 | 8/8 | 5/8 | 8/8 | 8/8 | 4/8 | 5/8 | 8/8 | 0.82 |
+| box_tip/rod_stop | goal | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0.00 |
+| box_tip/rod_stop | roles | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0.00 |
+| box_tip/rod_stop | subgoals | 3/8 | 3/8 | 2/8 | 2/8 | 3/8 | 3/8 | 1/8 | 2/8 | 0/8 | 0.23 |
+| box_tip/rod_stop | traj | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0.00 |
+| box_flip/push_stops | all | 8/8 | 8/8 | 7/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 0.98 |
+| box_flip/push_stops | goal | 8/8 | 8/8 | 5/8 | 0/8 | 8/8 | 6/8 | 6/8 | 5/8 | 6/8 | 0.64 |
+| box_flip/push_stops | roles | 5/8 | 5/8 | 1/8 | 8/8 | 5/8 | 5/8 | 2/8 | 1/8 | 7/8 | 0.52 |
+| box_flip/push_stops | subgoals | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 1.00 |
+| box_flip/push_stops | traj | 8/8 | 8/8 | 0/8 | 5/8 | 8/8 | 8/8 | 7/8 | 8/8 | 8/8 | 0.79 |
+| box_flip/spatula_stop | all | 8/8 | 8/8 | 0/8 | 5/8 | 7/8 | 6/8 | 7/8 | 8/8 | 5/8 | 0.68 |
+| box_flip/spatula_stop | goal | 7/8 | 7/8 | 1/8 | 6/8 | 8/8 | 6/8 | 5/8 | 6/8 | 6/8 | 0.68 |
+| box_flip/spatula_stop | roles | 4/8 | 4/8 | 5/8 | 5/8 | 6/8 | 6/8 | 5/8 | 5/8 | 5/8 | 0.66 |
+| box_flip/spatula_stop | subgoals | 4/8 | 4/8 | 5/8 | 1/8 | 6/8 | 2/8 | 4/8 | 3/8 | 4/8 | 0.45 |
+| box_flip/spatula_stop | traj | 4/8 | 4/8 | 0/8 | 4/8 | 5/8 | 5/8 | 2/8 | 3/8 | 5/8 | 0.43 |
+| box_flip/hook_table | all | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0.00 |
+| box_flip/hook_table | goal | 7/8 | 7/8 | 7/8 | 4/8 | 7/8 | 8/8 | 8/8 | 4/8 | 6/8 | 0.79 |
+| box_flip/hook_table | roles | 6/8 | 6/8 | 7/8 | 4/8 | 8/8 | 6/8 | 3/8 | 3/8 | 7/8 | 0.68 |
+| box_flip/hook_table | subgoals | 6/8 | 6/8 | 3/8 | 3/8 | 6/8 | 5/8 | 5/8 | 1/8 | 6/8 | 0.52 |
+| box_flip/hook_table | traj | 5/8 | 5/8 | 2/8 | 3/8 | 7/8 | 6/8 | 6/8 | 5/8 | 6/8 | 0.62 |
+| box_turn_air/push_stop | all | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 0.96 |
+| box_turn_air/push_stop | goal | 8/8 | 8/8 | 4/8 | 7/8 | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 0.88 |
+| box_turn_air/push_stop | roles | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 0.96 |
+| box_turn_air/push_stop | subgoals | 8/8 | 8/8 | 4/8 | 7/8 | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 0.88 |
+| box_turn_air/push_stop | traj | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 0.96 |
 
