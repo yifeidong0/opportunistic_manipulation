@@ -47,6 +47,18 @@ def surface_pts(obj, n=400):
     return obj._surf_pts
 
 
+def dense_pts(obj, n=6000):
+    """Denser surface samples (object frame) for contact sets: a box leaning on a stop edge, rest checks."""
+    if getattr(obj, "_dense_pts", None) is None:
+        if obj.radius is not None:
+            obj._dense_pts = obj.hull_pts
+        else:
+            import trimesh
+            pts, _ = trimesh.sample.sample_surface_even(obj.surface(), n, seed=0)
+            obj._dense_pts = np.concatenate([obj.hull_pts, pts])
+    return obj._dense_pts
+
+
 def _settle(obj, p, Rm, fixtures):
     X = Rm.apply(surface_pts(obj)) + np.asarray(p); z = P.support_height(X, fixtures)
     p = np.asarray(p, float).copy(); p[2] += z - X[:, 2].min() + 0.0005
@@ -79,33 +91,70 @@ def goal_point(task, p):
     return None
 
 
+MAX_CHAIN = 3            # pivots merged into one action while the landings are not rests
+
+
+def _pivot_chain(obj, p, Rm, d, Pe, a, fixtures):
+    """Pivot about (Pe, a) toward d to the next contact; a landing that is not a static rest (COM beyond, or within the
+    stability margin of, the new support's far side along d: a plate balanced on its edge) continues over the next edge in
+    the same direction, merged into one action. Returns [(P, a, angle)] or None (the landing would fall back or sideways,
+    or never rests)."""
+    S, D = surface_pts(obj), dense_pts(obj)
+    ang = P.landing_angle(obj, p, Rm, Pe, a, fixtures, pts=S, tight=True)
+    if ang > np.deg2rad(182) or ang < np.deg2rad(30):
+        return None
+    chain = [(np.asarray(Pe, float), np.asarray(a, float), float(ang))]
+    Rr = R.from_rotvec(ang * a / np.linalg.norm(a)); pe = Rr.apply(np.asarray(p) - Pe) + Pe; Re = Rr * Rm
+    pn = _settle(obj, pe, Re, fixtures)
+    while True:
+        stable, slack = P.rest_margin(obj, pn, Re, fixtures, D, d)
+        if stable:
+            break
+        if slack >= 0 or len(chain) >= MAX_CHAIN:
+            return None
+        P2, a2 = P.tip_edge(obj, pn, Re, d, fixtures, pts=D)
+        g = P.landing_angle(obj, pn, Re, P2, a2, fixtures, pts=S, tight=True)
+        if g < np.deg2rad(5) or sum(c[2] for c in chain) + g > np.deg2rad(182):
+            return None
+        P2 = P2 - (pn - pe)                                   # the chain runs on the unsettled poses
+        chain.append((P2, np.asarray(a2, float), float(g)))
+        Rr = R.from_rotvec(g * a2 / np.linalg.norm(a2)); pe = Rr.apply(pe - P2) + P2; Re = Rr * Re
+        pn = _settle(obj, pe, Re, fixtures)
+    return chain
+
+
 def successors(obj, p, Rm, fixtures, task, can_grasp=False, grasp_ok=None):
     out = []
     if obj.radius is None:
-        dirs = P.support_directions(obj, p, Rm, fixtures=fixtures)
+        D = dense_pts(obj)                       # support from dense samples where the hull corners give none (leaning)
+        sd = P.support_directions(obj, p, Rm, fixtures=fixtures, pts=D)
+        dirs = list(sd)
         for w in ((1.0, 0, 0), (-1.0, 0, 0), (0, 1.0, 0), (0, -1.0, 0)):           # fixture pivots in the world directions too
             if all(np.asarray(w) @ d < 0.98 for d in dirs):
                 dirs.append(np.asarray(w))
-        sd = P.support_directions(obj, p, Rm, fixtures=fixtures)
         for d in dirs:
-            Pe, a = P.tip_edge(obj, p, Rm, d, fixtures)
+            Pe, a = P.tip_edge(obj, p, Rm, d, fixtures, pts=D)
             own = [(Pe, a, "edge")] if any(d @ e > 0.98 for e in sd) else []
             for (Pe, a, about) in own + P.fixture_pivots(obj, p, Rm, d, fixtures):
-                ang = P.landing_angle(obj, p, Rm, Pe, a, fixtures, pts=surface_pts(obj))
-                if ang > np.deg2rad(182) or ang < np.deg2rad(30):
+                chain = _pivot_chain(obj, p, Rm, d, Pe, a, fixtures)
+                if chain is None:
                     continue
+                ang = sum(c[2] for c in chain)
                 n = max(8, int(DUR_PIVOT * ang / (np.pi / 2) * NPTS))
-                Pp, Pq = P.pivot_path(p, Rm, Pe, a, ang, n)
+                Pp, Pq = P.pivot_path(p, Rm, Pe, a, ang, n) if len(chain) == 1 else P.pivot_chain_path(p, Rm, chain, n)
                 if _blocked(obj, Pp[:-2], Pq[:-2], fixtures):
                     continue
                 Rn = wxyz_to_R(Pq[-1]); pn = _settle(obj, Pp[-1], Rn, fixtures)
                 if _in_ws(pn):
-                    # a push can drive a tip up to the balance point and let it fall; beyond ~100 deg (a plate turned over its
-                    # edge) only a grasp can carry it, so jaws also get the grasp-driven pivot
-                    if ang <= np.deg2rad(120):
-                        out.append(Action(type="pivot", dir=d.tolist(), about=about, angle=float(ang), path=(Pp, Pq), p1=pn, R1=Rn, kind="push"))
+                    # a push can drive a tip up to the balance point (the first landing) and let it fall on; a first landing
+                    # beyond ~120 deg needs a grasp to carry it, so jaws also get the grasp-driven pivot
+                    kw = dict(type="pivot", dir=d.tolist(), about=about, angle=float(ang), path=(Pp, Pq), p1=pn, R1=Rn)
+                    if len(chain) > 1:
+                        kw["chain_deg"] = [float(np.degrees(c[2])) for c in chain]
+                    if chain[0][2] <= np.deg2rad(120):
+                        out.append(Action(kw, kind="push"))
                     if can_grasp:
-                        out.append(Action(type="pivot", dir=d.tolist(), about=about, angle=float(ang), path=(Pp, Pq), p1=pn, R1=Rn, kind="grasp"))
+                        out.append(Action(kw, kind="grasp"))
     else:
         for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0)):
             from bdex.crt.teacher import climb_path
@@ -152,10 +201,13 @@ def successors(obj, p, Rm, fixtures, task, can_grasp=False, grasp_ok=None):
         L = float(np.linalg.norm(v))
         if L < 0.01:
             continue
-        v = v * min(1.0, 0.16 / L)
+        over = name.startswith("over_")              # an overhang slide cut to 16 cm would not overhang: full length or none
+        if over and L > 0.25:
+            continue
+        v = v if over else v * min(1.0, 0.16 / L)
         n = max(8, int(DUR_SLIDE * max(0.5, np.linalg.norm(v) / 0.1) * NPTS))
         Pp, Pq = P.slide_path(p, Rm, v, 0.0, n)
-        if _blocked(obj, Pp[:-1], Pq[:-1], fixtures):
+        if (over and not _in_ws(Pp[-1])) or _blocked(obj, Pp[:-1], Pq[:-1], fixtures):
             continue
         out.append(Action(type="slide", to=name, dxy=v.tolist(), path=(Pp, Pq), p1=Pp[-1].copy(), R1=Rm, kind="push"))
     if can_grasp and (grasp_ok is None or grasp_ok):
@@ -179,34 +231,62 @@ def _key(p, Rm):
     return tuple(np.round(np.concatenate([p[:2] / 0.015, up * 3, x * 2])).astype(int))
 
 
-def search(obj, p0, R0, fixtures, task, depth=3, can_grasp=False, max_nodes=400):
-    """Breadth-first search over resting states; returns the action sequences that reach the goal (shortest first)."""
-    frontier = [(p0, R0, [])]; seen = {_key(p0, R0)}; goals = []; nodes = 0
-    for dlev in range(depth):
+LAST_SEARCH = {}         # stats of the last search() call (nodes, states expanded, cut by max_nodes)
+
+
+def search(obj, p0, R0, fixtures, task, depth=3, can_grasp=False, max_nodes=5000, stats=None):
+    """Breadth-first search over resting states; returns the action sequences that reach the goal (shortest first).
+    A state is expanded once, but every driving variant of the motion that first reached it (the push- and the
+    grasp-driven pivot of the same tip) is kept: sequences are expanded over the variants of each step at the end, so a
+    grasp can lift or turn the object before a later action. max_nodes bounds the generated actions (logged if hit)."""
+    import itertools
+    import time
+    t0 = time.time()
+    frontier = [(p0, R0, [])]; seen = {_key(p0, R0)}; goals = []; nodes = 0; expanded = 0; cut = False; lev = 0
+    for lev in range(depth):
         nxt = []
         for p, Rm, seq in frontier:
+            if nodes >= max_nodes:
+                cut = True; break
+            expanded += 1; steps = {}
             for a in successors(obj, p, Rm, fixtures, task, can_grasp):
                 nodes += 1
-                k = _key(a["p1"], a["R1"])
-                s2 = seq + [a]
+                sk = (_key(a["p1"], a["R1"]), describe([a], kinds=False))     # same motion, other driving kind: 2 variants
+                if sk in steps:
+                    if all(b["kind"] != a["kind"] for b in steps[sk]):
+                        steps[sk].append(a)
+                    continue
+                steps[sk] = [a]
+            for (k, _), step in steps.items():
+                a = step[0]; s2 = seq + [step]
                 if evaluate(task, a["p1"], R_to_wxyz(a["R1"]))["success"]:
                     goals.append(s2); continue
                 if k in seen or a["type"] == "carry":
                     continue
                 seen.add(k); nxt.append((a["p1"], a["R1"], s2))
-                if nodes > max_nodes:
-                    break
         frontier = nxt
-        if not frontier:
+        if cut or not frontier:
             break
-    return goals
+    out = [list(v) for s in goals for v in itertools.product(*s)]
+    st = dict(nodes=nodes, expanded=expanded, states=len(seen), depth_reached=lev + 1, cut=cut, goal_paths=len(goals),
+              sequences=len(out), time_s=round(time.time() - t0, 2))
+    LAST_SEARCH.clear(); LAST_SEARCH.update(st)
+    if stats is not None:
+        stats.update(st)
+    print("search: %(nodes)d actions from %(expanded)d expanded states (%(states)d distinct), depth %(depth_reached)d, "
+          "cut by max_nodes %(cut)s, %(goal_paths)d goal paths -> %(sequences)d sequences, %(time_s).1f s" % st, flush=True)
+    return out
 
 
-def describe(seq):
+def describe(seq, kinds=True):
+    """One line per sequence; a pivot merged over several edges shows its parts (97+83), a grasp-driven pivot [grasp]."""
     out = []
     for a in seq:
         if a["type"] == "pivot":
-            out.append("tip %s over %s %.0f deg" % (np.round(a["dir"][:2], 2).tolist(), a.get("about", "edge"), np.degrees(a["angle"])))
+            s = "tip %s over %s %.0f deg" % (np.round(a["dir"][:2], 2).tolist(), a.get("about", "edge"), np.degrees(a["angle"]))
+            if a.get("chain_deg"):
+                s += " (%s)" % "+".join("%.0f" % g for g in a["chain_deg"])
+            out.append(s + (" [grasp]" if kinds and a.get("kind") == "grasp" else ""))
         elif a["type"] == "slide":
             out.append("slide %s %.0f cm" % (a["to"], 100 * np.linalg.norm(a["dxy"])))
         else:
@@ -275,7 +355,9 @@ def make_ref(t, pos, quat):
 
 def allocate(obj, eff, ref, segs, seq, fixtures, top=4):
     """Robot contact per action from the wrench LP + geometry screen: best `top` (patch, face) for pushes or grasp pairs,
-    by mean screen cost over the action's keyframes (feasible at all of them)."""
+    by mean screen cost over the action's keyframes (feasible at >= 80 % of them; the wrist angle psi is the one the screen
+    found at the first feasible keyframe). An action whose object path enters a fixture (Screen.ref_ok: the teacher's path
+    followed through a student's wall) gets no contact."""
     scr = Screen(obj, eff, ref, fixtures, s=3.0).run()
     out = []
     for (t0, t1), a in zip(segs, seq):
@@ -283,6 +365,8 @@ def allocate(obj, eff, ref, segs, seq, fixtures, top=4):
         if len(ks) == 0:
             ks = np.array([int(np.argmin(np.abs(scr.kt - t0)))])
         cands = []
+        if not scr.ref_ok[ks].all():
+            out.append(cands); continue
         if a["kind"] == "push":
             C = scr.push_cost[ks]                                   # (k, patch, face)
             ok = (C < INF / 10).mean(0) >= 0.8
@@ -297,18 +381,18 @@ def allocate(obj, eff, ref, segs, seq, fixtures, top=4):
                 if per_face.get(int(f), 0) >= 2:
                     continue
                 per_face[int(f)] = per_face.get(int(f), 0) + 1
-                A = scr.atlas
+                A = scr.atlas; k0 = ks[int(np.argmax(C[:, i, f] < INF / 10))]          # push_psi is 0 where infeasible
                 cands.append(dict(kind="push", i=int(i), face=int(f), p_obj=A["p"][i].tolist(), n_obj=A["n"][i].tolist(),
-                                  psi=float(scr.push_psi[ks[0], i, f]), spread=float(A["spread"][i]), lp=float(mc[i, f])))
+                                  psi=float(scr.push_psi[k0, i, f]), spread=float(A["spread"][i]), lp=float(mc[i, f])))
         else:
             C = scr.grasp_cost[ks]; ok = (C < INF / 10).mean(0) >= 0.8
             mc = np.where(ok, np.where(C < INF / 10, C, 5.0).mean(0), INF)
             for g in np.argsort(mc)[:top]:
                 if mc[g] >= INF / 10:
                     break
-                pr = scr.pairs[g]
+                pr = scr.pairs[g]; k0 = ks[int(np.argmax(C[:, g] < INF / 10))]
                 cands.append(dict(kind="grasp", g=int(g), p_obj=(0.5 * (pr["p1"] + pr["p2"])).tolist(), axis_obj=(pr["p2"] - pr["p1"]).tolist(),
-                                  psi=float(scr.grasp_psi[ks[0], g]), lp=float(mc[g])))
+                                  psi=float(scr.grasp_psi[k0, g]), lp=float(mc[g])))
         out.append(cands)
     return out, scr
 
