@@ -164,18 +164,28 @@ class Pool:
 LAMBDA = dict(goal=1.0, contact=0.5, risk=1.0, ref=0.3)
 
 
+def _frac(W):
+    return float((np.linalg.norm(np.asarray(W)[:, :3], axis=1) > 0.3).mean())
+
+
 def score(task, tr, obj, teacher=None, use=(), lam=LAMBDA):
-    """J and the measured outcome of one rollout. use: subset of {"contact", "ref"} (teacher terms; goal and risk always)."""
+    """J and the measured outcome of one rollout. use: subset of {"contact", "ref"} (teacher terms; goal and risk always).
+    success: goal reached at rest, no explosion / fall and no sustained unsafe force; goal_success ignores the force flag.
+    fix_frac: share of frames the student's own fixtures carry force (W_sfix; older traces: all fixtures), tfix_frac: the
+    task's fixtures (W_tfix, None if not recorded)."""
+    from bdex.gct.reference import _trim
     p = tr["p"][-1].astype(float); q = tr["q"][-1].astype(float)
-    n = len(tr["p"]); k = max(0, n - 6)
-    v = (tr["p"][-1] - tr["p"][k]).astype(float) / max(1e-6, float(tr["t"][-1] - tr["t"][k])) if n > 1 else np.zeros(3)
-    ev = evaluate(task, p, q, v, np.zeros(3))
-    fail = tr["fail"]
+    n = len(tr["p"]); k = max(0, n - 6); dt = max(1e-6, float(tr["t"][-1] - tr["t"][k])) if n > 1 else 1.0
+    v = (tr["p"][-1] - tr["p"][k]).astype(float) / dt if n > 1 else np.zeros(3)
+    w = (wxyz_to_R(q) * wxyz_to_R(tr["q"][k].astype(float)).inv()).as_rotvec() / dt if n > 1 else np.zeros(3)   # world frame
+    ev = evaluate(task, p, q, v, w)
+    fail = str(tr["fail"])
     risk = (5.0 if fail in ("explosion", "fell") else (2.0 if fail == "unsafe_force" else 0.0))
     risk += 0.02 * max(0.0, float(np.linalg.norm(tr["W_robot"][:, :3], axis=1).max()) - 60.0)
-    J_goal = goal_error(task, p, q) + 3.0 * (not ev["success"])
-    out = dict(eval=ev, success=bool(ev["success"]) and fail not in ("explosion", "fell"), fail=fail, J_goal=J_goal, J_risk=risk,
-               fix_frac=float((np.linalg.norm(tr["W_fixture"][:, :3], axis=1) > 0.3).mean()))
+    goal_ok = bool(ev["success"]) and fail not in ("explosion", "fell"); ok = goal_ok and fail != "unsafe_force"
+    J_goal = goal_error(task, p, q) + 3.0 * (not ok)
+    out = dict(eval=ev, success=ok, goal_success=goal_ok, fail=fail, J_goal=J_goal, J_risk=risk,
+               fix_frac=_frac(tr["W_sfix"] if "W_sfix" in tr else tr["W_fixture"]), tfix_frac=_frac(tr["W_tfix"]) if "W_tfix" in tr else None)
     J = lam["goal"] * J_goal + lam["risk"] * risk
     sigs = None
     if teacher is not None:
@@ -186,9 +196,16 @@ def score(task, tr, obj, teacher=None, use=(), lam=LAMBDA):
         for i in range(1, len(qq)):
             if qq[i] @ qq[i - 1] < 0:
                 qq[i] = -qq[i]
-        S = dict(t=tr["t"].astype(float), pos=tr["p"].astype(float), quat=qq, modes=np.zeros((n, 3), int), W=np.zeros((n, 6)))
+        tt, pp = tr["t"].astype(float), tr["p"].astype(float)
+        sl = _trim(tt, pp, qq) if n >= 5 else slice(0, n)         # the moving part, cut like the teacher's T
+        if sl.stop - sl.start < 2:
+            sl = slice(0, n)
+        m = sl.stop - sl.start
+        S = dict(t=tt[sl] - tt[sl][0], pos=pp[sl], quat=qq[sl], modes=np.zeros((m, 3), int), W=np.zeros((m, 6)))
         sim = similarity(teacher["T"], S, n=80)
-        out.update(ref_pos_cm=sim["pos_err_cm"], ref_rot_deg=sim["rot_err_deg"])
+        out.update(ref_pos_cm=sim["pos_err_cm"], ref_rot_deg=sim["rot_err_deg"],          # path (DTW) error of the moving parts
+                   ref_final_pos_cm=100 * float(np.linalg.norm(p - teacher["T"]["pos"][-1])),  # final-pose error, separate
+                   ref_final_rot_deg=float(np.degrees((wxyz_to_R(q) * wxyz_to_R(teacher["T"]["quat"][-1]).inv()).magnitude())))
         if "contact" in use:
             J += lam["contact"] * 3.0 * (1 - out["role_sim"])
         if "ref" in use:

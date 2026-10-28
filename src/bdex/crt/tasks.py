@@ -53,7 +53,8 @@ TASKS = {
                          teacher="turn_air", desc="same goal as box_tip; the teacher turns the box in the air"),
     "ball_stairs": dict(object="bigball", start=[-0.30, 0.0], yaw=0.0, fixtures=STAIRS, goal=dict(z_min=0.225, x_min=0.05, radius_y=0.2),
                         teacher="roll_up", mu_hand=0.0, cam=([0.05, -0.80, 0.50], [0.20, 0.0, 0.10]), desc="push a 28 cm ball up two 5 cm steps"),
-    "tile_slot": dict(object="tile", start=[-0.12, 0.095], yaw=0.0, fixtures=SLOTS, goal=dict(up=[0, 0, -1], y_max=-0.115, x_range=[-0.17, -0.07]),
+    # tile_slot z_max: in the slot the tile's centre is at 1.2 cm (roof underside 3.2 cm); lying on the dst roof it is at 6 cm
+    "tile_slot": dict(object="tile", start=[-0.12, 0.095], yaw=0.0, fixtures=SLOTS, goal=dict(up=[0, 0, -1], y_max=-0.115, x_range=[-0.17, -0.07], z_max=0.03),
                       teacher="slot_swap", hand=dict(finger_kp=6.0, finger_max=1.5), desc="pull a tile out of a slot, turn it over, push it into the other slot"),
     "bar_insert": dict(object="bar", start=[-0.16, -0.06], yaw=0.0, fixtures=TUBE, goal=dict(up=[1, 0, 0], center=list(TUBE_C), radius=0.012, z_max=0.13),
                        teacher="insert_upright", desc="stand a 22 cm bar upright inside a 4.4 cm square receptacle"),
@@ -62,21 +63,63 @@ TASKS = {
 }
 
 
-def start_pose(task, obj, noise=0.0, seed=0):
-    """Resting start pose (p, q wxyz) of a task, with optional +-1 cm, +-5 deg noise (x noise)."""
+def _box_axes(f):
+    y = f.get("yaw", 0.0)
+    return np.array([[np.cos(y), -np.sin(y), 0], [np.sin(y), np.cos(y), 0], [0, 0, 1.0]])     # columns: box axes (world)
+
+
+def clearance(obj, p, q, fixtures):
+    """Separation (m) between the object at (p, q) and the fixture boxes it does not rest on (boxes whose top is at or below
+    the object's lowest point are skipped: supports); < 0: penetration depth. Separating-axis test over the box axes, the hull
+    face normals and edge x box-axis crosses: exact for a penetration, a lower bound of a positive gap. inf: no box."""
+    Rm = wxyz_to_R(q); p = np.asarray(p, float)
+    zmin = float((Rm.apply(obj.hull_pts)[:, 2] + p[2]).min())
+    out = np.inf
+    for f in fixtures:
+        c, h = np.asarray(f["center"], float), np.asarray(f["half"], float); A = _box_axes(f)
+        if c[2] + h[2] <= zmin + 1e-4:
+            continue
+        if obj.radius is not None:                                   # sphere: exact distance from the centre
+            L = (p - c) @ A; d = np.abs(L) - h
+            out = min(out, float(np.linalg.norm(np.maximum(d, 0)) + min(d.max(), 0.0)) - obj.radius); continue
+        for V, F in obj.parts:
+            X = Rm.apply(V) + p; T = X[np.asarray(F)]
+            nrm = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); E = np.concatenate([T[:, 1] - T[:, 0], T[:, 2] - T[:, 1], T[:, 0] - T[:, 2]])
+            ax = np.concatenate([A.T, nrm] + [np.cross(E, A[:, k]) for k in range(3)])
+            nn = np.linalg.norm(ax, axis=1); ax = ax[nn > 1e-9] / nn[nn > 1e-9, None]
+            po = X @ ax.T; pc = c @ ax.T; r = np.abs(ax @ A) @ h                 # object interval, box centre and radius per axis
+            gap = np.maximum(pc - r - po.max(0), po.min(0) - pc - r)
+            out = min(out, float(gap.max()))
+    return out
+
+
+def start_pose(task, obj, noise=0.0, seed=0, fixtures=None, clear=0.001, info=None, max_draws=2000):
+    """Resting start pose (p, q wxyz) of a task, with optional +-1 cm, +-5 deg noise (x noise). fixtures: the scene's
+    fixture boxes; a noisy draw closer than `clear` to any of them (an object starting inside a stop, a wall or a slot wall)
+    is rejected and redrawn from the same seed stream, so every arm of a student gets the same starts. info (dict): gets
+    clearance_mm (None: no fixture to clear) and draws."""
     from scipy.spatial.transform import Rotation as R
     from bdex.gct.motion import R_to_wxyz
-    T = TASKS[task]; rng = np.random.default_rng(seed)
-    xy = np.asarray(T["start"], float) + (rng.uniform(-1, 1, 2) * 0.01 * noise if noise else 0.0)
-    yaw = T["yaw"] + (rng.uniform(-1, 1) * np.deg2rad(5) * noise if noise else 0.0)
-    q = R_to_wxyz(R.from_euler("z", yaw))
-    Rm = wxyz_to_R(q); z = -(Rm.apply(obj.hull_pts)[:, 2]).min()
-    base = 0.0
-    for f in T["fixtures"]:                       # resting on a fixture top (plate on the platform)
-        c, h = np.asarray(f["center"]), np.asarray(f["half"])
-        if abs(xy[0] - c[0]) <= h[0] and abs(xy[1] - c[1]) <= h[1] and c[2] - h[2] < 0.001 and f["name"] in ("platform",):
-            base = max(base, c[2] + h[2])
-    return np.array([xy[0], xy[1], base + z + 0.0005]), q
+    T = TASKS[task]; rng = np.random.default_rng(seed); best = None
+    for k in range(max_draws if (noise and fixtures) else 1):
+        xy = np.asarray(T["start"], float) + (rng.uniform(-1, 1, 2) * 0.01 * noise if noise else 0.0)
+        yaw = T["yaw"] + (rng.uniform(-1, 1) * np.deg2rad(5) * noise if noise else 0.0)
+        q = R_to_wxyz(R.from_euler("z", yaw))
+        Rm = wxyz_to_R(q); z = -(Rm.apply(obj.hull_pts)[:, 2]).min()
+        base = 0.0
+        for f in T["fixtures"]:                       # resting on a fixture top (plate on the platform)
+            c, h = np.asarray(f["center"]), np.asarray(f["half"])
+            if abs(xy[0] - c[0]) <= h[0] and abs(xy[1] - c[1]) <= h[1] and c[2] - h[2] < 0.001 and f["name"] in ("platform",):
+                base = max(base, c[2] + h[2])
+        p = np.array([xy[0], xy[1], base + z + 0.0005])
+        cl = clearance(obj, p, q, fixtures) if fixtures else np.inf
+        if best is None or cl > best[2]:
+            best = (p, q, cl)
+        if cl >= clear - 1e-6:                          # the nominal start sits exactly `clear` from a student's stop / wall
+            break
+    if info is not None:
+        info.update(clearance_mm=1000 * best[2] if np.isfinite(best[2]) else None, draws=k + 1)
+    return best[0], best[1]
 
 
 def evaluate(task, p, q, v=None, w=None):

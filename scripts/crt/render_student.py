@@ -42,7 +42,8 @@ def main():
     z = np.load(run / "best_trace.npz"); task = best["task"]; T = TASKS[task]; obj = load_object(T["object"])
     fx = best["fixtures"]; st = best["student"]
     ref = dict(t=z["ref_t"], pos=z["ref_pos"], quat=z["ref_quat"])
-    start = start_pose(task, obj) if a.start < 0 else start_pose(task, obj, noise=1.0, seed=10 ** 6 + a.start)
+    hs = ho.get("rollouts", [])[a.start] if 0 <= a.start < len(ho.get("rollouts", [])) else {}       # v2 logs the start it used
+    start = start_pose(task, obj) if a.start < 0 else ((np.asarray(hs["start_p"]), np.asarray(hs["start_q"])) if "start_p" in hs else start_pose(task, obj, noise=1.0, seed=10 ** 6 + a.start))
     c0 = np.asarray(start[0])
     eyes = [c0 + np.array([-0.05, -0.62, 0.40]), c0 + np.array([0.55, -0.40, 0.38]), c0 + np.array([-0.10, -0.38, 0.66])]   # all from the backdrop side
     tgt = c0 + np.array([0.06, 0.0, 0.02])
