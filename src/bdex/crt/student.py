@@ -41,6 +41,21 @@ TASK_STUDENTS = {
     "plate_flip": ["jaw_table", "push_table", "push_stop", "spatula_table", "hook_table"],
     "bar_insert": ["jaw_table", "push_table", "spatula_table", "hook_table"],
 }
+# toolbox students (bdex.crt.toolchange, scripts/crt/plan_toolchange.py): several effectors, one per action, the effector
+# changed on a tool changer while the object rests between two actions; single-effector toolboxes are the controls
+TOOLBOXES = {
+    "spatula_jaw": dict(effectors=["jaw", "tool:spatula_wide"], fixtures=[], label="toolbox: bare jaw (push + grasp) + spatula, tool changes, open table"),
+    "hook_jaw": dict(effectors=["jaw", "tool:hook_thin_long"], fixtures=[], label="toolbox: bare jaw (push + grasp) + hook, tool changes, open table"),
+    "rod_jaw": dict(effectors=["jaw", "tool:rod_thin"], fixtures=[], label="toolbox: bare jaw (push + grasp) + rod, tool changes, open table"),
+    "spatula_hook_jaw": dict(effectors=["jaw", "tool:spatula_wide", "tool:hook_thin_long"], fixtures=[],
+                             label="toolbox: bare jaw + spatula + hook, tool changes, open table"),
+    "all_jaw": dict(effectors=["jaw", "tool:spatula_wide", "tool:hook_thin_long", "tool:rod_thin"], fixtures=[],
+                    label="toolbox: bare jaw + spatula, hook, rod, tool changes, open table"),
+    "spatula_jaw_stop": dict(effectors=["jaw", "tool:spatula_wide"], fixtures=["stop_far"], label="toolbox: bare jaw + spatula, tool changes, 12 mm stop"),
+    "jaw": dict(effectors=["jaw"], fixtures=[], label="toolbox control: bare jaw only (same planner), open table"),
+    "spatula": dict(effectors=["tool:spatula_wide"], fixtures=[], label="toolbox control: spatula only (same planner), open table"),
+}
+STUDENTS.update({"toolbox_" + k: dict(effector="toolbox", **v) for k, v in TOOLBOXES.items()})
 DARKF = [0.40, 0.42, 0.47, 1]
 
 
