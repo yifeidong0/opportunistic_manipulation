@@ -70,15 +70,17 @@ def action_cost(results):
     return min(map(result_cost, results)) if results else np.inf
 
 
-def assignments(C, keep=2, w_switch=W_SWITCH):
+def assignments(C, keep=2, w_switch=W_SWITCH, min_changes=0):
     """Best `keep` effector assignments for one sequence. C: (n_actions, n_effectors) per-action costs (inf: infeasible).
     Total = sum of the action costs + w_switch per change of effector between consecutive actions (the first effector is
-    free: the robot starts with any tool mounted). Returns [(total, tuple of effector indices)], finite totals only."""
+    free: the robot starts with any tool mounted). min_changes: only assignments with at least that many changes (an
+    ablation that forces a tool change). Returns [(total, tuple of effector indices)], finite totals only."""
     n, m = C.shape
     out = []
     for a in itertools.product(range(m), repeat=n):
-        c = float(sum(C[j, e] for j, e in enumerate(a))) + w_switch * sum(a[j] != a[j - 1] for j in range(1, n))
-        if np.isfinite(c):
+        nc = sum(a[j] != a[j - 1] for j in range(1, n))
+        c = float(sum(C[j, e] for j, e in enumerate(a))) + w_switch * nc
+        if np.isfinite(c) and nc >= min_changes:
             out.append((c, a))
     out.sort(key=lambda x: (x[0], sum(a != b for a, b in zip(x[1][1:], x[1][:-1]))))
     return out[:keep]

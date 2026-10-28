@@ -32,7 +32,8 @@ def _load(path, name):
 
 GR = _load(REPO / "scripts/gct/render_result.py", "gct_render")
 PW, PH = 960, 720
-W_, H_ = PW + 8, PH + 64 + 70
+HEAD = 86
+W_, H_ = PW + 8, PH + HEAD + 70
 BLUE, GREEN, ORANGE = (40, 110, 210), (30, 160, 80), (232, 110, 40)
 CARD_S = 2.0                                      # s of the tool-change card in the clip
 
@@ -90,7 +91,7 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     w = imageio.get_writer(str(out), fps=20, codec="libx264", quality=7, macro_block_size=1)
     s = ho["summary"]; n_steps = len(tr["p"])
-    head = "%s  ->  %s" % (T["desc"], best["student"]["label"])
+    head = "%s: %s" % (task, T["desc"])
     sub = "plan: %s" % best["sequence"]
     res = "held-out success %d/%d (goal reached %d), tool changes %d, duration %.0f s incl. %.0f s per change   |   shown: %s" % (
         s["n_success"], s["n"], s["n_goal_success"], s["tool_changes_planned"], s["duration_s"], s["t_change_s"],
@@ -103,28 +104,28 @@ def main():
 
     def frame(sp, k, note=None):
         im = Image.new("RGB", (W_, H_), (250, 250, 248)); dr = ImageDraw.Draw(im)
-        dr.rectangle([0, 0, W_, 64], fill=(29, 28, 25))
-        dr.text((10, 4), head, fill=(255, 255, 255), font=GR.font(17, True)); dr.text((10, 26), sub[:150], fill=(215, 215, 215), font=GR.font(13))
-        dr.text((10, 45), res, fill=(215, 215, 215), font=GR.font(13))
-        im.paste(sp, (4, 66))
+        dr.rectangle([0, 0, W_, HEAD - 2], fill=(29, 28, 25))
+        dr.text((10, 4), head, fill=(255, 255, 255), font=GR.font(17, True)); dr.text((10, 26), best["student"]["label"], fill=(215, 215, 215), font=GR.font(13))
+        dr.text((10, 45), sub[:140], fill=(215, 215, 215), font=GR.font(13)); dr.text((10, 64), res, fill=(215, 215, 215), font=GR.font(13))
+        im.paste(sp, (4, HEAD))
         st_ = int(tr["stage"][k]); kind = stages[st_][0]
-        dr.text((12, 66 + PH + 6), "stage %d/%d, effector: %s   |   action %d" % (st_ + 1, len(stages), eff_name(kind), int(tr["seg"][k]) + 1), fill=ORANGE, font=GR.font(16, True))
-        dr.text((12, 66 + PH + 28), "student roles: " + sig_str(sigs[k]), fill=(30, 70, 150), font=GR.font(14))
-        dr.text((12, 66 + PH + 48), "blue: robot / tool force on the object   green: table / fixture force   blue trail: object path", fill=(90, 90, 90), font=GR.font(13))
+        dr.text((12, HEAD + PH + 6), "stage %d/%d, effector: %s   |   action %d" % (st_ + 1, len(stages), eff_name(kind), int(tr["seg"][k]) + 1), fill=ORANGE, font=GR.font(16, True))
+        dr.text((12, HEAD + PH + 28), "student roles: " + sig_str(sigs[k]), fill=(30, 70, 150), font=GR.font(14))
+        dr.text((12, HEAD + PH + 48), "blue: robot / tool force on the object   green: table / fixture force   blue trail: object path", fill=(90, 90, 90), font=GR.font(13))
         return im
     ci = 0
     for jf, k in enumerate(steps):
         while ci < len(cards) and cards[ci][0] == jf and last is not None:          # tool-change card before this frame
             info = cards[ci][1]; ci += 1
             base = last.copy(); ov = Image.new("RGB", base.size, (20, 20, 20)); base = Image.blend(base, ov, 0.55); d = ImageDraw.Draw(base)
-            x0, y0 = 60, 66 + 170
+            x0, y0 = 60, HEAD + 170
             d.rectangle([x0 - 20, y0 - 20, W_ - 40, y0 + 300], fill=(250, 250, 248), outline=ORANGE, width=4)
             lines = [("TOOL CHANGE (tool changer, object at rest)", ORANGE, 24, True),
                      ("%s  ->  %s   after action %d" % (eff_name(info["from_eff"]), eff_name(info["to_eff"]), info["after_action"] + 1), (30, 30, 30), 20, True),
-                     ("object at rest after the robot lifted off: |v| = %.1f mm/s, |w| = %.3f rad/s (hold %.2f s)" % (1000 * info["v"], info["w"], info["hold_s"]), (40, 40, 40), 16, False),
-                     ("hand-over to the %s robot at the measured resting pose; object drift before first touch: %.2f mm, %.2f deg" % (
-                         eff_name(info["to_eff"]), info.get("drift_mm", float("nan")), info.get("drift_deg", float("nan"))), (40, 40, 40), 16, False),
-                     ("not simulated: trip to the rack, tool put-down / pick-up (+%.0f s in the plan's duration)" % TC.T_CHANGE, (120, 60, 30), 16, False)]
+                     ("object at rest once the robot lifted off: |v| = %.1f mm/s, |w| = %.3f rad/s after %.2f s" % (1000 * info["v"], info["w"], info["hold_s"]), (40, 40, 40), 16, False),
+                     ("hand-over to the %s robot at the measured resting pose" % eff_name(info["to_eff"]), (40, 40, 40), 16, False),
+                     ("object drift before the first touch: %.2f mm, %.2f deg" % (info.get("drift_mm", float("nan")), info.get("drift_deg", float("nan"))), (40, 40, 40), 16, False),
+                     ("not simulated: rack trip, tool put-down / pick-up (+%.0f s in the duration)" % TC.T_CHANGE, (120, 60, 30), 16, False)]
             y = y0
             for txt, col, sz, bold in lines:
                 d.text((x0, y), txt, fill=col, font=GR.font(sz, bold)); y += sz + 22

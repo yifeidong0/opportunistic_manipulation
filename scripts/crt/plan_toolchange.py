@@ -6,15 +6,19 @@ object rests between actions) for one contact-role task and evaluate it on held-
   1. transition search over resting states (a grasp is allowed if any effector of the toolbox can grasp)
   2. contact allocation (wrench LP + geometry) of every action for every effector; a sequence is a candidate if every
      action has a feasible contact for at least one effector (first k_seq of the ranking, at most --max-screen screened;
-     --per-sig n: at most n kept sequences with the same action types / angles, so mirror variants do not fill every slot)
+     --per-sig n: at most n kept sequences per signature, --sig up = action type, driving kind and the body axis closest to
+     vertical after each action, so the mirror flips of a plate do not fill every slot; --dense-support n: n surface samples
+     added to the screen's environment-contact points, without which a box overhanging a fixture edge has no support there)
   3. transition validation: the best --n-val contacts of every (action, effector) run alone in physics from the action's
      planned resting start (deduplicated over sequences sharing a prefix); effector assignment per sequence = the --keep best
-     of all assignments by validation cost + --w-switch per tool change
+     of all assignments by validation cost (toolchange.result_cost: end error, + 0.3 for a sustained unsafe force, + 1 if not
+     validated) + --w-switch per tool change (--w-switch 100: no change in practice; --min-changes 1: at least one change)
   4. CEM over the program parameters on full multi-stage rollouts (tool change = object at rest, state hand-over to the next
-     effector's env), robust selection, held-out starts
+     effector's env), robust selection (--robust best samples x 3 starts), held-out starts
 
-  python scripts/crt/plan_toolchange.py --task plate_flip --toolbox spatula_jaw --arm goal --seed 0 [--pop 12 --iters 4 --workers 2]
-  python scripts/crt/plan_toolchange.py --task plate_flip --toolbox spatula_jaw --probe        (stages 1-2 only, no physics)
+  python scripts/crt/plan_toolchange.py --task tile_slot --toolbox spatula_hook_jaw --arm goal --seed 0 [--pop 12 --iters 4 --workers 2]
+  python scripts/crt/plan_toolchange.py --task plate_flip --toolbox spatula_jaw --probe [--pick 4,5]   (stages 1-2 only, no physics)
+  python scripts/crt/plan_toolchange.py --task bar_insert --toolbox spatula_jaw --list                 (the ranked sequences)
 Outputs results/crt/runs/<task>/toolbox_<name>/<arm>_s<seed>/{search,validation,cem,best,heldout}.json, best_trace.npz
 (best.json also has "stages": effector, actions and plan per stage; heldout.json the tool changes and durations).
 """
@@ -65,6 +69,7 @@ def main():
     ap.add_argument("--n-val", type=int, default=2, help="validated contacts per (action, effector)"); ap.add_argument("--keep", type=int, default=2, help="assignments per sequence")
     ap.add_argument("--w-switch", type=float, default=TC.W_SWITCH); ap.add_argument("--robust", type=int, default=5, help="robust-selection candidates (x 3 starts)")
     ap.add_argument("--max-envs", type=int, default=2, help="envs (robot models) kept per worker")
+    ap.add_argument("--min-changes", type=int, default=0, help="ablation: keep only effector assignments with at least this many tool changes")
     ap.add_argument("--dense-support", type=int, default=0, help="surface samples added to the screen's environment-contact points")
     ap.add_argument("--sig", default="up", choices=["up", "angle"], help="--per-sig signature: vertical body axis after each action, or turn angle")
     ap.add_argument("--tag", default=""); ap.add_argument("--probe", action="store_true"); ap.add_argument("--list", action="store_true", help="ranked sequences only")
@@ -138,7 +143,7 @@ def main():
     log_search = dict(teacher=None if teacher is None else dict(types=teacher["types"], subgoals=teacher["subgoals"], phase_sigs=[list(map(list, s)) for s in teacher["phase_sigs"]]),
                       n_reaching_goal=n_found, n_screened=screened, candidates=[PL.describe(k[0]) for k in kept], fixtures=fx, effectors=kinds,
                       search_stats=dict(PL.LAST_SEARCH), screen=probe_log, options=dict(per_sig=a.per_sig, sig=a.sig, dense_support=a.dense_support,
-                                                                                         k_seq=a.k_seq, n_val=a.n_val, keep=a.keep, w_switch=a.w_switch))
+                                                                                         k_seq=a.k_seq, n_val=a.n_val, keep=a.keep, w_switch=a.w_switch, min_changes=a.min_changes))
     if follow is not None:
         log_search["follow"] = follow
     if a.probe:
@@ -184,7 +189,7 @@ def main():
     for si, (seq, al, src) in enumerate(kept):
         C = np.array([[TC.action_cost([r[:4] for r in res.get((PL.describe(seq[:j + 1]), k), [])]) for k in kinds] for j in range(len(seq))])
         t_, pos, quat, segs = PL.program_path(seq, p0, R0); ref = PL.make_ref(t_, pos, quat)
-        for tot, asg in TC.assignments(C, a.keep, a.w_switch):
+        for tot, asg in TC.assignments(C, a.keep, a.w_switch, a.min_changes):
             ks = [kinds[e] for e in asg]; contacts, vals = [], []
             for j, k in enumerate(ks):
                 rr = res.get((PL.describe(seq[:j + 1]), k), [])
@@ -198,6 +203,10 @@ def main():
     log_search["programs"] = [dict(desc=g["desc"], seq=g["si"], effectors=g["kinds"], cost=g["cost"], action_costs=g["C"], validated=g["validated"], n_changes=g["n_changes"]) for g in live]
     (out / "search.json").write_text(json.dumps(log_search, indent=1, default=float))
     (out / "validation.json").write_text(json.dumps(val_log, indent=1, default=float))
+    if not live:
+        (out / "heldout.json").write_text(json.dumps(dict(summary=dict(success_rate=0.0, n=0, n_heldout=a.heldout, note="no effector assignment (min_changes)"), rollouts=[],
+                                                          wall_clock_s=time.time() - t_start, n_rollouts=n_val)))
+        print("HELDOUT", a.task, name, a.arm, "no effector assignment"); pool.close(); return
     # ---------------- 4. CEM over the whole program (multi-stage rollouts)
     def job(x, b, start, seed):
         g = live[b]; plan = PL.build_plan(x, g["segs"], g["contacts"], obj)
