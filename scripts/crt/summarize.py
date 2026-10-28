@@ -6,8 +6,8 @@ Success (primary) = goal reached, no explosion / fall and no sustained contact f
 "success"; v1 files: "success" and fail != "unsafe_force"); goal success (secondary) = goal reached with any force.
 Arm comparison per task: on the matched (student, seed) cells in which every arm of the table has a plan (headline), and
 intention-to-treat over every run of the students that planned in at least one arm (a no-plan run = 0 / held-out starts).
-The run is the unit of uncertainty (all held-out starts of a run execute one plan): cluster bootstrap over runs,
-stratified by student; arm - goal differences by a paired bootstrap over the matched cells.
+The run is the unit of uncertainty (all held-out starts of a run execute one plan): two-stage cluster bootstrap (students
+with replacement, then each drawn student's runs); arm - goal differences by the same bootstrap, paired over the matched cells.
 """
 import json
 import re
@@ -70,27 +70,28 @@ def load():
 
 
 # ---------------------------------------------------------------- run-level uncertainty
-def _strata(students):
-    """Resampling strata: one per student with >= 2 runs; students with a single run share one stratum."""
-    g = {}
-    for i, s in enumerate(students):
-        g.setdefault(s, []).append(i)
-    single = [v[0] for v in g.values() if len(v) == 1]
-    return [np.array(v) for v in g.values() if len(v) > 1] + ([np.array(single)] if single else [])
-
-
 def boot_idx(students, seed=0):
-    """NBOOT x N resampled run indices: cluster bootstrap over runs, stratified by student."""
+    """Two-stage cluster bootstrap: per resample, draw students with replacement, then each drawn student's runs (seeds)
+    with replacement. Returns NBOOT x (n_students * max runs) run indices and 0/1 weights (a drawn student keeps its run
+    count). Student-to-student and seed-to-seed differences both count as noise; with one run per student this is the
+    plain bootstrap over runs. (Stratifying by student instead drops the student differences: with 2 agreeing seeds per
+    student, one student's gain gave a zero-width interval.)"""
     rng = np.random.default_rng(seed)
-    return np.concatenate([S[rng.integers(0, len(S), (NBOOT, len(S)))] for S in _strata(students)], 1)
+    order = list(dict.fromkeys(students)); runs = [np.flatnonzero(np.asarray(students) == s) for s in order]
+    cnt = np.array([len(r) for r in runs]); m = cnt.max(); tab = np.zeros((len(order), m), int)
+    for i, r in enumerate(runs):
+        tab[i, :len(r)] = r
+    S = rng.integers(0, len(order), (NBOOT, len(order)))                         # stage 1: students
+    U = (rng.random((NBOOT, len(order), m)) * cnt[S][..., None]).astype(int)    # stage 2: runs of each drawn student
+    return tab[S[..., None], U].reshape(NBOOT, -1), (np.arange(m) < cnt[S][..., None]).reshape(NBOOT, -1).astype(float)
 
 
 def boot_rate(k, n, students):
-    """95 % run-level bootstrap interval of the pooled rate sum(k) / sum(n); None with fewer than 2 runs."""
+    """95 % bootstrap interval (students, then their runs) of the pooled rate sum(k) / sum(n); None with fewer than 2 runs."""
     k, n = np.asarray(k, float), np.asarray(n, float)
     if len(k) < 2 or n.sum() == 0:
         return None
-    I = boot_idx(students); return tuple(np.percentile(k[I].sum(1) / np.maximum(n[I].sum(1), 1), [2.5, 97.5]))
+    I, w = boot_idx(students); return tuple(np.percentile((k[I] * w).sum(1) / np.maximum((n[I] * w).sum(1), 1), [2.5, 97.5]))
 
 
 def boot_diff(ka, na, kg, ng, students):
@@ -99,7 +100,7 @@ def boot_diff(ka, na, kg, ng, students):
     d = ka.sum() / na.sum() - kg.sum() / ng.sum()
     if len(ka) < 2:
         return d, None
-    I = boot_idx(students); b = ka[I].sum(1) / na[I].sum(1) - kg[I].sum(1) / ng[I].sum(1)
+    I, w = boot_idx(students); b = (ka[I] * w).sum(1) / (na[I] * w).sum(1) - (kg[I] * w).sum(1) / (ng[I] * w).sum(1)
     return d, tuple(np.percentile(b, [2.5, 97.5]))
 
 
@@ -132,10 +133,12 @@ def matched_rows(R, cells, a):
     return [ix[c] for c in cells]
 
 
-def itt_rows(R, a):
-    """Every run of arm a (planned or no plan) of the students that have a plan in at least one arm."""
+def itt_cells(R, arms):
+    """Intention-to-treat cells: (student, seed) cells in which every arm of the comparison has a run (with or without a
+    plan) and whose student has a plan in at least one arm; a seed run by one arm only (e.g. goal-only seeds) stays out."""
     planned = {r["student"] for r in R if r["n"]}
-    return [r for r in R if r["arm"] == a and r["status"] != "no_teacher" and r["student"] in planned]
+    have = {(r["student"], r["seed"], r["arm"]) for r in R if r["status"] != "no_teacher"}
+    return sorted(c for c in {(r["student"], r["seed"]) for r in R} if c[0] in planned and all(c + (a,) in have for a in arms))
 
 
 FIXTURE_WORDS = ("stop", "wall", "corner", "rails")
@@ -256,7 +259,7 @@ def arms_tables(rows):
         R = [r for r in rows if r["task"] == t]
         if not R:
             continue
-        arms = arms_of(R); cells = matched_cells(R, arms)
+        arms = arms_of(R); cells = matched_cells(R, arms); icells = itt_cells(R, arms)
         G = matched_rows(R, cells, "goal") if "goal" in arms else []
         allc = sorted({(r["student"], r["seed"]) for r in R if r["arm"] in arms})
         if len(cells) < len(allc):
@@ -286,7 +289,7 @@ def arms_tables(rows):
             cnt = "%d / %d / %d" % (len(P), npl, nt)
             if a not in arms:
                 B_md.append("| %s | %s | %s | not run: no valid teacher | – | – | – | – |" % (t, ARM_NAME[a], cnt)); continue
-            I = itt_rows(R, a)
+            I = matched_rows(R, icells, a)
             if I:
                 nn = [r["n"] or r["n_cfg"] for r in I]; st = [r["student"] for r in I]
                 itt = fmt_rate(sum(r["succ"] for r in I), sum(nn), boot_rate([r["succ"] for r in I], nn, st))
@@ -304,11 +307,11 @@ def arms_tables(rows):
             B_md.append("| %s | %s | %s | %s | %s | %s | %s | %s |" % (t, ARM_NAME[a], cnt, itt, gitt, fmt_search(P), ("%g" % np.median(vr)) if vr else "–", fol))
     A_md.append("\n*Matched runs: per task, only the (student, seed) cells in which every arm of the comparison has a plan, so every arm is scored on the same students, seeds and held-out starts. "
                 "Success: goal reached, no explosion or fall, and no sustained contact force above the limit; goal reached with any force is the secondary column. "
-                "Intervals are computed over runs, not held-out starts (all starts of a run execute one plan): a cluster bootstrap over runs (%d resamples) stratified by student — with several seeds per student it measures seed-to-seed variation for these students; students with a single run share one stratum, so with one seed per student the interval also counts student-to-student differences as noise; "
+                "Intervals are computed over runs, not held-out starts (all starts of a run execute one plan): a two-stage cluster bootstrap (%d resamples: students with replacement, then each drawn student's runs, i.e. seeds, with replacement), so differences between students and between seeds both count as noise and a gain that comes from one or two students does not separate the arms; "
                 "minus goal only: the same pooled difference with the matched cells resampled together (paired). An interval that contains 0 does not separate the arms. The traj and all arms also get the teacher's object path as one more candidate sequence.*" % NBOOT)
     if excl:
         A_md.append("\n*Left out of the matched set: " + "; ".join(excl) + ".*")
-    B_md.append("\n*Every run. Intention-to-treat: every run of the students that have a plan in at least one arm; a run without a plan counts as 0 successes out of the task's held-out starts. "
+    B_md.append("\n*Every run. Intention-to-treat: every (student, seed) cell in which every arm of the comparison has a run, for the students that have a plan in at least one arm; a run without a plan counts as 0 successes out of the task's held-out starts (seeds run by one arm only are left out). "
                 "Search: runs (of those with a plan) whose CEM found a sample that reaches the goal from a noisier start, and the median number of CEM samples to the first one among them; transition-validation rollouts are listed separately. "
                 "Teacher path kept: in how many traj / all runs the teacher's object path ('follow') survived screening and was among the candidate sequences; held-out success of the runs with it vs without it. Where it was not kept, the arm differs from goal only by its soft cost terms and ranking.*")
     if any(r["fmt"] == "v1" for r in rows):

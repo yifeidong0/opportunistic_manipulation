@@ -28,9 +28,8 @@ CAP = 80                            # CEM budget shown (pop 16 x 5 iterations)
 
 def main():
     rows = json.loads((REPO / "results/crt/summary.json").read_text())
-    for r in rows:                                  # summary.json of an older summarize.py (v1 keys only)
-        r.setdefault("status", "planned" if r["n"] else ("no_teacher" if r.get("note", "").startswith("no valid teacher") else "no_plan"))
-        r.setdefault("goal_succ", r["succ"]); r.setdefault("first_cem", r.get("first"))
+    if rows and "status" not in rows[0]:            # older summarize.py: "succ" / "rate" counted forceful successes, "first" validation rollouts
+        sys.exit("results/crt/summary.json is from an older summarize.py; run scripts/crt/summarize.py first")
     sets = {}
     for t, name in TASKS:
         R = [r for r in rows if r["task"] == t]

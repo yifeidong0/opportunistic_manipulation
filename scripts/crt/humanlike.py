@@ -5,7 +5,8 @@ Per trajectory: peak and median wrist speed while the hand moves, the velocity-b
 path (LDLJ = -log(T^3 / v_peak^2 * integral |d^2v/dt^2|^2 dt), T = moving time; Balasubramanian et al. 2015; closer to 0 =
 smoother; dimensionless, so it does not penalise longer movements by itself), finger flexion range (mean over the 15
 flexion joints of max - min, rad) and peak finger joint speed (rad/s). The moving time of a teacher joins several
-rest-to-rest phases, so its LDLJ also counts the stops between them.
+rest-to-rest phases, so its LDLJ also counts the stops between them. "Moving" is an absolute 0.02 m/s threshold, which
+trims a slow reach's tails more: a minimum-jerk reach scores about -4.3 at 1 s / 0.2 m and -2.8 at 8 s / 0.2 m.
   python scripts/crt/humanlike.py  ->  docs/crt/results_humanlike.md, results/crt/humanlike.json
 """
 import json
