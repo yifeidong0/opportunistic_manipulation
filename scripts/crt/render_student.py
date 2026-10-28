@@ -317,7 +317,9 @@ def main():
     w = imageio.get_writer(str(out), fps=20, codec="libx264", quality=7, macro_block_size=1)
     s = ho["summary"]
     head = "%s  ->  %s   [%s]" % (T["desc"], st["label"], {"goal": "goal only", "roles": "goal + teacher contact roles", "subgoals": "goal + teacher subgoals",
-                                                             "traj": "goal + teacher trajectory (soft)", "all": "goal + roles + subgoals + trajectory"}[best["arm"]])
+                                                             "traj": "goal + teacher trajectory (soft)", "all": "goal + roles + subgoals + trajectory",
+                                                             "constraints": "goal + teacher constraints (ranking, contacts)", "wrench": "goal + teacher wrench (cost)",
+                                                             "transitions": "goal + teacher transitions (cost)", "physics": "goal + physics teacher"}.get(best["arm"], best["arm"]))
     ho_s = ("held-out success %d/%d (goal reached %d)" % (s["n_success"], s["n"], s["n_goal_success"]) if "n_goal_success" in s     # v2: no unsafe force
             else "held-out goal success %d/%d" % (s["n_success"], s["n"]))
     sub = "plan: %s   |   %s   |   shown: %s" % (best["sequence"], ho_s, "nominal start" if a.start < 0 else "held-out start %d" % a.start)
