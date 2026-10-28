@@ -72,7 +72,8 @@ def main():
     td = REPO / "results" / "crt" / "teachers" / task
     valid = (td / "teacher.json").exists() and json.loads((td / "teacher.json").read_text())["eval"]["success"]
     if valid:
-        trd = imageio.get_reader(str(td / "teacher.mp4")); tf = [f for f in trd]; tcts = json.loads((td / "contacts.json").read_text())
+        from bdex.crt.teacher import relabel            # teacher roles by the students' code path (as plan.teacher_info), also for v1 contacts.json
+        trd = imageio.get_reader(str(td / "teacher.mp4")); tf = [f for f in trd]; tcts = relabel(np.load(td / "demo.npz"), json.loads((td / "contacts.json").read_text()), obj)
     else:                                   # no valid demonstration: show the task scene instead of a failed teacher
         sc = Image.open(REPO / "results" / "crt" / "fig" / f"scene_{task}.png").convert("RGB"); sc.thumbnail((PW, PH))
         d0 = ImageDraw.Draw(sc); d0.rectangle([0, sc.height - 40, sc.width, sc.height], fill=(255, 255, 255))

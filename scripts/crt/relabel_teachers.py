@@ -1,13 +1,14 @@
 """Re-classify the stored teacher demonstrations' contact roles with the students' code path, without new simulation.
 
-  python scripts/crt/relabel_teachers.py [task ...]          (default: every teacher in results/crt/teachers)
+  python scripts/crt/relabel_teachers.py [task ...] [--video]          (default: every teacher in results/crt/teachers)
 
 Per teacher: each hand contact's body velocity from the finger link's pose track (forward kinematics of the recorded palm
 pose + finger joints in demo.npz, bdex.crt.teacher.hand_velocities), the object's from its recorded poses, both with the one
 estimator of bdex.crt.modes (track_velocity); states and roles from modes.track_contacts, as for a student trace. Rewrites
 contacts.json (+ body, vb, wb, power per contact) and the phases in teacher.json; the originals are kept once as
 contacts.json.v1 / teacher.json.v1 (a rerun starts again from the .v1 files). Prints the coarse phase signatures and
-teacher_info(task)["types"] before -> after.
+teacher_info(task)["types"] before -> after. --video: re-render teacher.mp4 from the stored demonstration (no simulation), so
+its role overlay shows the relabelled roles.
 """
 import argparse
 import json
@@ -32,7 +33,7 @@ def fmt(ps):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("tasks", nargs="*")
+    ap = argparse.ArgumentParser(); ap.add_argument("tasks", nargs="*"); ap.add_argument("--video", action="store_true")
     a = ap.parse_args()
     tasks = a.tasks or [t for t in TASKS if (TEACH / t / "contacts.json").exists()]
     kin = HandKin()
@@ -72,6 +73,9 @@ def main():
         print("  types before -> after  : %s -> %s" % (before["types"], after["types"]))
         print("  teacher.json phases    : " + " | ".join("%.2f-%.2f %s" % (p["t0"], p["t1"], p["label"]) for p in ph))
         assert [tuple(s) for s in after["phase_sigs"]] == [tuple(s) for s in teacher_summary(z, cl)["phase_sigs"]]
+        if a.video and (d / "teacher.mp4").exists():
+            from make_teacher import video
+            video(task)                                     # the role text in the clip comes from contacts.json
 
 
 if __name__ == "__main__":
