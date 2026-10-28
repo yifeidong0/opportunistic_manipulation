@@ -135,27 +135,35 @@ def save(task, x, log, robust, timing="default", extra=None):
 
 
 def video(task, slow=1.0, timing="default"):
+    """Teacher clip: the replayed demonstration, one force arrow per touching body (finger link, palm, table, each fixture)
+    coloured by its contact role, and under it the role timeline over the object's motion (cursor, mode changes ticked)."""
     import imageio.v2 as imageio
-    from PIL import ImageDraw
-    from bdex.crt.render import DemoRenderer, font, ROLE_COL
-    from bdex.crt.modes import sig_str as ss
+    from PIL import Image, ImageDraw
+    from bdex.crt import overlay as OV
+    from bdex.crt.modes import sig_str as ss, signature
+    from bdex.crt.render import DemoRenderer, font
+    from bdex.crt.teacher import relabel
+    from bdex.gct.objects import load_object
     T = TASKS[task]; d = out_dir(timing) / task
-    z = np.load(d / "demo.npz"); cts = json.loads((d / "contacts.json").read_text()); tj = json.loads((d / "teacher.json").read_text())
+    z = np.load(d / "demo.npz"); cts = relabel(z, json.loads((d / "contacts.json").read_text()), load_object(T["object"]))
     rec = {k: z[k] for k in z.files}; rec["contacts"] = cts
     dr = DemoRenderer(T["object"], T["fixtures"], size=(960, 640))
     c = np.asarray(rec["p"][0]); cam = T.get("cam", ([-0.20, -0.30, 0.24], [0.06, 0, 0.03]))
     dr.set_camera(c + np.asarray(cam[0]), c + np.asarray(cam[1]))
+    sigs = [signature(cc) for cc in cts]; pr = OV.progress(rec["p"], rec["q"]); L = OV.lanes(sigs, pr); marks = OV.changes(rec["t"], sigs, pr)
     w = imageio.get_writer(str(d / "teacher.mp4"), fps=int(25 * slow), codec="libx264", quality=7, macro_block_size=1)
     for i in range(len(rec["t"])):
-        im = dr.frame(rec, i, roles=False)
+        im = dr.frame(rec, i, roles=False, role_colors=True)
         g = ImageDraw.Draw(im)
-        sig = sorted({(cc["group"], cc["role"]) for cc in cts[i]})
         g.rectangle([0, 0, im.width, 58], fill=(255, 255, 255))
         g.text((10, 6), "TEACHER  %s%s   t = %.2f s   simulated MANO hand (physics), DexCanvas finger postures" % (
             task, "" if timing in (None, "", "default") else " (%s timing)" % timing, rec["t"][i]), fill=(30, 30, 30), font=font(17, True))
-        g.text((10, 32), "contact roles: " + (ss(sig) if sig else "free"), fill=(60, 60, 60), font=font(16))
-        g.text((10, im.height - 26), "arrows: force on the object (finger colours; green = table / fixture)", fill=(70, 70, 70), font=font(14))
-        w.append_data(np.asarray(im))
+        g.text((10, 32), "contact roles: " + ss(sigs[i]), fill=(60, 60, 60), font=font(16))
+        out = Image.new("RGB", (im.width, im.height + 92), (250, 250, 248)); out.paste(im, (0, 0)); g = ImageDraw.Draw(out)
+        OV.draw_timeline(g, 96, im.height + 24, im.width - 120, L, marks, pr[i], "contact roles over the object's motion (ticks: mode changes)")
+        g.text((10, out.height - 18), "arrows: force on the object, one per body; colour = role: blue drive, orange pivot, green support, violet guide",
+               fill=(70, 70, 70), font=font(13))
+        w.append_data(np.asarray(out))
     w.close(); print("wrote", d / "teacher.mp4")
 
 

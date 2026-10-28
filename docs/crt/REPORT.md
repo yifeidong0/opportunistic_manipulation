@@ -163,6 +163,24 @@ Conclusion: the pipeline is four stages — transition search, role allocation, 
 
 @include[docs/crt/results_arms.md]
 
+#### Teacher–student correspondence: who holds which role, when
+
+@include[docs/crt/correspondence_text.md]
+
+![](results/crt/fig/role_vs_success.png)
+
+![](results/crt/fig/timeline_box_tip.png)
+
+![](results/crt/fig/timeline_box_flip.png)
+
+![](results/crt/fig/timeline_box_turn_air.png)
+
+![](results/crt/fig/timeline_tile_slot.png)
+
+![](results/crt/fig/timeline_plate_flip.png)
+
+![](results/crt/fig/timeline_ball_stairs.png)
+
 ### 3.7 Transition validation: how often an LP-feasible step works in physics
 
 @include[docs/crt/results_validation_text.md]

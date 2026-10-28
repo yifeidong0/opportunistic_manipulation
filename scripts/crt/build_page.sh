@@ -5,6 +5,8 @@ cd "$(dirname "$0")/../.."
 PYTHONPATH=src python scripts/crt/summarize.py
 PYTHONPATH=src python scripts/crt/arms_figure.py
 PYTHONPATH=src python scripts/crt/roles_figure.py
+PYTHONPATH=src python scripts/crt/gallery.py select
+PYTHONPATH=src python scripts/crt/correspondence.py
 PYTHONPATH=src python scripts/crt/summarize.py > /dev/null
 grep -qs "\"ldlj_form\": \"T3_vpeak2\"" results/crt/humanlike.json || PYTHONPATH=src python scripts/crt/humanlike.py   # re-run when missing or from the T^5 LDLJ (v1)
 rm -rf results/crt_site/media
