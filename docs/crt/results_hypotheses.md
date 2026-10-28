@@ -8,6 +8,7 @@
 | ball_stairs | push_table | 1 | 0 | – | – | – | – | – |
 | ball_stairs | rod_rails | 3 | 0 | – | – | – | – | – |
 | ball_stairs | spatula_table | 1 | 0 | – | – | – | – | – |
+| bar_insert | jaw_table | 72 | 2 | 0 | 0 | 0 | 0 | 0 |
 | box_flip | hook_table | 15 | 2 | 2 | 2 | 3 | 3 | – |
 | box_flip | push_corner | 9 | 0 | – | – | – | – | – |
 | box_flip | push_stop | 5 | 0 | – | – | – | – | – |
@@ -30,10 +31,12 @@
 | box_turn_air | spatula_stop | 3 | 1 | 0 | 0 | 0 | 0 | 0 |
 | plate_flip | jaw_table | 36 | 0 | – | – | – | – | – |
 | plate_flip | push_table | 18 | 0 | – | – | – | – | – |
+| tile_slot | hook_table | 1 | 0 | – | – | – | – | – |
 | tile_slot | push_stop | 1 | 0 | – | – | – | – | – |
+| tile_slot | rod_stop | 1 | 0 | – | – | – | – | – |
 | tile_slot | spatula_stop | 1 | 0 | – | – | – | – | – |
 
-*Of 12 cells with a working sequence, goal only ranks one first in 9; the teacher arms rank one first in: + roles 9, + subgoals 10, + trajectory 4, all 4.*
+*Of 13 cells with a working sequence, goal only ranks one first in 10; the teacher arms rank one first in: + roles 10, + subgoals 11, + trajectory 5, all 5.*
 
 **Hypothesis B — does the teacher's prior move the student away from what works?** Cells where an arm's first candidate differs from goal only's first candidate; held-out success of the two runs (success without a force flag / 12).
 

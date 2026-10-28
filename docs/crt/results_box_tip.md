@@ -1,6 +1,6 @@
 | student | goal only | + teacher roles | + teacher subgoals | + teacher trajectory (soft) | + roles, subgoals, trajectory | plan of the best run | student-fixture contact (best run) | task-fixture contact (best run) | search: runs with a success, median CEM rollouts to it |
 |---|---|---|---|---|---|---|---|---|---|
-| closed-jaw pushes, 12 mm stop beyond the far side | 12/12 (12) | 12/12 (12) | 12/12 (12) | 12/12 (12) | 9/12 (10) | tip [1.0, 0.0] over stop 100 deg (goal) | 60 % | 0 % | 5/5, median 1 |
+| closed-jaw pushes, 12 mm stop beyond the far side | 12/12 (12) | 12/12 (12) | 12/12 (12) | 12/12 (12) | 9/12 (10) | tip [1.0, 0.0] over stop 100 deg (goal) | 60 % | 0 % | 7/7, median 1 |
 | closed-jaw pushes, corner (far + side wall) | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | tip [1.0, 0.0] over edge, down wall 90 deg (goal) | 0 % | 0 % | 0/5 |
 | closed-jaw pushes, open table | 0/12 (0) | 0/12 (0) | 0/12 (10) | 0/12 (0) | 0/12 (7) | tip [1.0, 0.0] over edge 90 deg (subgoals) | 0 % | 0 % | 0/5 |
 | closed-jaw pushes, wall beyond the far side | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | tip [1.0, 0.0] over edge, down wall 90 deg (goal) | 2 % | 0 % | 0/5 |

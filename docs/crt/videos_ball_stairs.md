@@ -1,1 +1,3 @@
+@video[results/crt/media/transfer_ball_stairs.mp4](One teacher, every student of this task: top left the MANO teacher (one force arrow per body, coloured by role, and its role timeline); every other cell one student's best run from the nominal start — green bar: success without a force flag, red: failure and its measured cause; under each panel the student's role timeline and which surface holds the teacher's current role.)
+
 @video[results/crt/teachers/ball_stairs/teacher.mp4](Teacher: simulated MANO hand, physics, reaches the goal; robust on 38 % of 8 noisy starts. Arrows: measured contact normal forces on the object, per finger; green = table / fixture. Roles at the top: the contact state M_t computed from the simulation.)
