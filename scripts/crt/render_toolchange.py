@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw
 
 from bdex.crt import toolchange as TC
 from bdex.crt.modes import sig_str
-from bdex.crt.student import ROLE_KEYS, role_signatures, tag_fixtures
+from bdex.crt.student import role_signatures, tag_fixtures
 from bdex.crt.tasks import TASKS, evaluate, start_pose
 from bdex.gct.motion import wxyz_to_R
 from bdex.gct.objects import REPO, load_object
@@ -96,10 +96,6 @@ def main():
     res = "held-out success %d/%d (goal reached %d), tool changes %d, duration %.0f s incl. %.0f s per change   |   shown: %s" % (
         s["n_success"], s["n"], s["n_goal_success"], s["tool_changes_planned"], s["duration_s"], s["t_change_s"],
         "nominal start" if a.start < 0 else "held-out start %d" % a.start)
-    eff_of = {}
-    for k, _, acts in stages:
-        for j in acts:
-            eff_of[j] = k
     Ptrail, cur, streak, last = [], 0, 0, None
 
     def frame(sp, k, note=None):
