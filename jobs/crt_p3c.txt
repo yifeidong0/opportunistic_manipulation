@@ -114,3 +114,8 @@ c3P_box_flip_hook_table_traj_s0_k1_rerun 4G -- python scripts/crt/perturb.py res
 c3k1r_box_turn_air_push_stop_goal_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
 c3k1r_box_turn_air_push_stop_roles_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
 c3k1r_box_turn_air_push_stop_subgoals_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c2r_tile_slot_rod_stop_subgoals_s0 6G -- python scripts/crt/plan.py --task tile_slot --student rod_stop --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2r_tile_slot_rod_stop_traj_s0 6G -- python scripts/crt/plan.py --task tile_slot --student rod_stop --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3Cr_box_tip_push_stop_transitions_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_stop --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3k1r_box_flip_spatula_table_all_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_table --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1r_box_flip_spatula_table_traj_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_table --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
