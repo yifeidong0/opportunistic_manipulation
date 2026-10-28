@@ -191,14 +191,17 @@ def _hull_edges(S):
     return out
 
 
-def _facing_edge(S, d):
+def _facing_edge(S, d, max_rise=0.003):
     """Pivot line on the support polygon's side facing d: the hull edge whose normal is closest to d (> 0.98), refit to all
     support points within 0.5 mm of it (a hull edge between two sampled points is skewed by ~0.5 deg, enough to sink the far
-    end of a 20 cm plate). Returns (P, unit horizontal direction) or None."""
+    end of a 20 cm plate). Returns (P, unit horizontal direction) or None (also when the side rises by > max_rise: a box
+    leaning on a stop has sides from the table up to the stop edge, it would roll about a tilted axis, not modelled)."""
     E = _hull_edges(S); b = max(E, key=lambda x: x[2] @ d[:2], default=None)
     if b is None or b[2] @ d[:2] <= 0.98:
         return None
     L = S[np.abs((S[:, :2] - S[b[0], :2]) @ b[2]) < 0.0005]
+    if np.ptp(L[:, 2]) > max_rise:
+        return None
     u = np.linalg.svd(L[:, :2] - L[:, :2].mean(0), full_matrices=False)[2][0]; t = L[:, :2] @ u
     n = np.array([u[1], -u[0]]); n = n if n @ b[2] > 0 else -n
     P = np.append(L[:, :2].mean(0) + (0.5 * (t.min() + t.max()) - t.mean()) * u, L[:, 2].min())
@@ -279,13 +282,15 @@ def landing_angle(obj, p, Rm, P, a, fixtures=(), max_deg=185.0, step_deg=1.0, pt
 
 def support_directions(obj, p, Rm, tol=0.004, fixtures=(), pts=None):
     """Outward horizontal normals of the support polygon's edges (the directions the object can tip in). pts: see
-    support_points."""
-    S = support_points(obj, p, Rm, fixtures, tol, pts)[0]
+    support_points (dense support: only sides that are horizontal pivot lines, see _facing_edge)."""
+    S, dense = support_points(obj, p, Rm, fixtures, tol, pts)
     if len(S) < 3:
         return []
     uniq = []
     for _, _, nrm in _hull_edges(S):
         v = np.array([nrm[0], nrm[1], 0.0])
+        if dense and _facing_edge(S, v) is None:
+            continue
         if all(v @ u < 0.98 for u in uniq):
             uniq.append(v)
     return uniq

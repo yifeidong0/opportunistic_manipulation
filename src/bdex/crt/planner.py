@@ -112,6 +112,8 @@ def _pivot_chain(obj, p, Rm, d, Pe, a, fixtures):
             break
         if slack >= 0 or len(chain) >= MAX_CHAIN:
             return None
+        if not any(d @ e > 0.98 for e in P.support_directions(obj, pn, Re, fixtures=fixtures, pts=D)):
+            return None                                       # no pivot line facing d (as for the first pivot in successors)
         P2, a2 = P.tip_edge(obj, pn, Re, d, fixtures, pts=D)
         g = P.landing_angle(obj, pn, Re, P2, a2, fixtures, pts=S, tight=True)
         if g < np.deg2rad(5) or sum(c[2] for c in chain) + g > np.deg2rad(182):
