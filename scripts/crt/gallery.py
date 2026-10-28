@@ -136,6 +136,7 @@ def grid(cells, cols, cw, ch, title, head=56, lab=28, max_frames=1100):
         else:
             clips.append((Clip(c["path"], cw, ch), None, c))
     rows = (len(clips) + cols - 1) // cols; W, H = cols * cw, head + rows * (ch + lab)
+    W, H = W + W % 2, H + H % 2                            # H.264 / yuv420p needs even sizes
     n = min(max_frames, max([cl.n for cl, _, _ in clips if cl] or [1]))
     for k in range(n):
         im = Image.new("RGB", (W, H), (250, 250, 248)); d = ImageDraw.Draw(im)
@@ -173,7 +174,7 @@ def compose():
         title = "%s: one teacher, %d students" % (TASK_NAME[t], len(cs))
         out = MEDIA / f"transfer_{t}.mp4"
         write(grid(cells, 3, 520, 325, title), out); outs.append(out); print("wrote", out)
-        W, H = 3 * 520, 56 + ((len(cells) + 2) // 3) * (325 + 28)
+        W, H = 3 * 520, 56 + ((len(cells) + 2) // 3) * (325 + 28); H += H % 2
         write(card(TASK_NAME[t], "teacher top left; each other cell is one student's best run", W, H), None, w=wr)
         write(grid(cells, 3, 520, 325, title), None, w=wr)
     wr.close(); outs.append(MEDIA / "transfer_reel.mp4")
