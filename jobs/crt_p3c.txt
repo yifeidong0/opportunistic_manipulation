@@ -1,0 +1,105 @@
+# CRT hypothesis C (physics teacher: constraints / wrench / transitions / physics arms), k_seq 4 and k_seq 1 (tag _k1)
+c3C_box_tip_push_stop_constraints_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_stop --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_tip_push_stop_wrench_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_stop --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_tip_push_stop_transitions_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_stop --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_tip_push_stop_physics_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_stop --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_tip_spatula_table_constraints_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_table --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_tip_spatula_table_wrench_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_table --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_tip_spatula_table_transitions_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_table --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_tip_spatula_table_physics_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_table --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_tip_hook_table_constraints_s0 6G -- python scripts/crt/plan.py --task box_tip --student hook_table --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_tip_hook_table_wrench_s0 6G -- python scripts/crt/plan.py --task box_tip --student hook_table --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_tip_hook_table_transitions_s0 6G -- python scripts/crt/plan.py --task box_tip --student hook_table --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_tip_hook_table_physics_s0 6G -- python scripts/crt/plan.py --task box_tip --student hook_table --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_tip_rod_stop_constraints_s0 6G -- python scripts/crt/plan.py --task box_tip --student rod_stop --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_tip_rod_stop_wrench_s0 6G -- python scripts/crt/plan.py --task box_tip --student rod_stop --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_tip_rod_stop_transitions_s0 6G -- python scripts/crt/plan.py --task box_tip --student rod_stop --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_tip_rod_stop_physics_s0 6G -- python scripts/crt/plan.py --task box_tip --student rod_stop --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_tip_spatula_stop_constraints_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_stop --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_tip_spatula_stop_wrench_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_stop --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_tip_spatula_stop_transitions_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_stop --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_tip_spatula_stop_physics_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_stop --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_push_stop_constraints_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stop --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_push_stop_wrench_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stop --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_push_stop_transitions_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stop --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_push_stop_physics_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stop --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_push_stops_constraints_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stops --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_push_stops_wrench_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stops --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_push_stops_transitions_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stops --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_push_stops_physics_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stops --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_spatula_stop_constraints_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_stop --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_spatula_stop_wrench_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_stop --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_spatula_stop_transitions_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_stop --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_spatula_stop_physics_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_stop --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_hook_table_constraints_s0 6G -- python scripts/crt/plan.py --task box_flip --student hook_table --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_hook_table_wrench_s0 6G -- python scripts/crt/plan.py --task box_flip --student hook_table --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_hook_table_transitions_s0 6G -- python scripts/crt/plan.py --task box_flip --student hook_table --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_hook_table_physics_s0 6G -- python scripts/crt/plan.py --task box_flip --student hook_table --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_rod_stop_constraints_s0 6G -- python scripts/crt/plan.py --task box_flip --student rod_stop --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_rod_stop_wrench_s0 6G -- python scripts/crt/plan.py --task box_flip --student rod_stop --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_rod_stop_transitions_s0 6G -- python scripts/crt/plan.py --task box_flip --student rod_stop --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_rod_stop_physics_s0 6G -- python scripts/crt/plan.py --task box_flip --student rod_stop --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_spatula_table_constraints_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_table --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_spatula_table_wrench_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_table --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_spatula_table_transitions_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_table --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_flip_spatula_table_physics_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_table --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_turn_air_push_stop_constraints_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_turn_air_push_stop_wrench_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_turn_air_push_stop_transitions_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_turn_air_push_stop_physics_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_turn_air_spatula_stop_constraints_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student spatula_stop --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_turn_air_spatula_stop_wrench_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student spatula_stop --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_turn_air_spatula_stop_transitions_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student spatula_stop --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3C_box_turn_air_spatula_stop_physics_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student spatula_stop --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c3Ck1_box_tip_push_stop_constraints_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_stop --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_tip_push_stop_wrench_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_stop --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_tip_push_stop_transitions_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_stop --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_tip_push_stop_physics_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_stop --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_tip_spatula_table_constraints_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_table --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_tip_spatula_table_wrench_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_table --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_tip_spatula_table_transitions_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_table --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_tip_spatula_table_physics_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_table --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_tip_hook_table_constraints_s0 6G -- python scripts/crt/plan.py --task box_tip --student hook_table --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_tip_hook_table_wrench_s0 6G -- python scripts/crt/plan.py --task box_tip --student hook_table --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_tip_hook_table_transitions_s0 6G -- python scripts/crt/plan.py --task box_tip --student hook_table --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_tip_hook_table_physics_s0 6G -- python scripts/crt/plan.py --task box_tip --student hook_table --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_tip_rod_stop_constraints_s0 6G -- python scripts/crt/plan.py --task box_tip --student rod_stop --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_tip_rod_stop_wrench_s0 6G -- python scripts/crt/plan.py --task box_tip --student rod_stop --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_tip_rod_stop_transitions_s0 6G -- python scripts/crt/plan.py --task box_tip --student rod_stop --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_tip_rod_stop_physics_s0 6G -- python scripts/crt/plan.py --task box_tip --student rod_stop --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_tip_spatula_stop_constraints_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_stop --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_tip_spatula_stop_wrench_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_stop --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_tip_spatula_stop_transitions_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_stop --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_tip_spatula_stop_physics_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_stop --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_push_stop_constraints_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stop --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_push_stop_wrench_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stop --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_push_stop_transitions_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stop --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_push_stop_physics_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stop --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_push_stops_constraints_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stops --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_push_stops_wrench_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stops --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_push_stops_transitions_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stops --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_push_stops_physics_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stops --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_spatula_stop_constraints_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_stop --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_spatula_stop_wrench_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_stop --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_spatula_stop_transitions_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_stop --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_spatula_stop_physics_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_stop --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_hook_table_constraints_s0 6G -- python scripts/crt/plan.py --task box_flip --student hook_table --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_hook_table_wrench_s0 6G -- python scripts/crt/plan.py --task box_flip --student hook_table --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_hook_table_transitions_s0 6G -- python scripts/crt/plan.py --task box_flip --student hook_table --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_hook_table_physics_s0 6G -- python scripts/crt/plan.py --task box_flip --student hook_table --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_rod_stop_constraints_s0 6G -- python scripts/crt/plan.py --task box_flip --student rod_stop --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_rod_stop_wrench_s0 6G -- python scripts/crt/plan.py --task box_flip --student rod_stop --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_rod_stop_transitions_s0 6G -- python scripts/crt/plan.py --task box_flip --student rod_stop --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_rod_stop_physics_s0 6G -- python scripts/crt/plan.py --task box_flip --student rod_stop --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_spatula_table_constraints_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_table --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_spatula_table_wrench_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_table --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_spatula_table_transitions_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_table --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_flip_spatula_table_physics_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_table --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_turn_air_push_stop_constraints_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_turn_air_push_stop_wrench_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_turn_air_push_stop_transitions_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_turn_air_push_stop_physics_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_turn_air_spatula_stop_constraints_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student spatula_stop --arm constraints --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_turn_air_spatula_stop_wrench_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student spatula_stop --arm wrench --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_turn_air_spatula_stop_transitions_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student spatula_stop --arm transitions --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3Ck1_box_turn_air_spatula_stop_physics_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student spatula_stop --arm physics --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
