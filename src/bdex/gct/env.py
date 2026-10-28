@@ -37,13 +37,15 @@ class GCTEnv(BaseEnv):
     SUPPORTED_ROBOTS = ["xarm7_cr"]
 
     def __init__(self, *args, obj="cube2", fixtures=(), effector="jaw", mu=None, stiffness=2000.0, damping=200.0,
-                 render_size=(640, 480), cam=None, robot_uids=None, **kw):
+                 render_size=(640, 480), cam=None, cam_sizes=None, backdrop_all_sides=False, robot_uids=None, **kw):
         self.obj = load_object(obj)
         self.fixture_specs = [dict(f) for f in fixtures]
         self.effector = effector
         self.mu = self.obj.mu if mu is None else float(mu)
         self.render_size = render_size
         self.cam = cam or ([0.25, -0.55, 0.45], [-0.08, 0.02, 0.05])
+        self.cam_sizes = cam_sizes                  # opt-in: (w, h) per camera pair of `cam` (default: render_size for every camera)
+        self.backdrop_all_sides = backdrop_all_sides    # opt-in: render-only backdrop also on the -y side (views from +y)
         self.start_pose = (np.array([-0.10, 0.0, 0.05]), np.array([1.0, 0, 0, 0]))
         XArm7CR.arm_stiffness, XArm7CR.arm_damping = stiffness, damping
         XArm7CR.ee_pos_step, XArm7CR.ee_rot_step = 0.02, 0.08
@@ -62,10 +64,10 @@ class GCTEnv(BaseEnv):
 
     @property
     def _default_human_render_camera_configs(self):
-        w, h = self.render_size
         # cam = (eye, target[, eye2, target2, ...]): one render camera per pair, tiled horizontally by env.render()
+        size = lambda i: tuple(self.cam_sizes[i // 2]) if self.cam_sizes is not None else tuple(self.render_size)
         cams = [CameraConfig("render_camera" if i == 0 else f"render_camera_{i // 2 + 1}", pose=sapien_utils.look_at(eye=self.cam[i], target=self.cam[i + 1]),
-                             width=w, height=h, fov=0.9, near=0.01, far=10) for i in range(0, len(self.cam), 2)]
+                             width=size(i)[0], height=size(i)[1], fov=0.9, near=0.01, far=10) for i in range(0, len(self.cam), 2)]
         return cams
 
     def _load_agent(self, options: dict):
@@ -92,6 +94,10 @@ class GCTEnv(BaseEnv):
                 b = self.scene.create_actor_builder()
                 b.add_box_visual(half_size=[0.01, 2.5, 1.6], material=sapien.render.RenderMaterial(base_color=[0.93, 0.93, 0.95, 1], emission=[0.5, 0.5, 0.52, 1]))
                 b.initial_pose = sapien.Pose(p=[x_, 0.0, 0.95]); b.build_static(name=nm)
+            if self.backdrop_all_sides:                                         # render only: views from the +y side
+                b = self.scene.create_actor_builder()
+                b.add_box_visual(half_size=[2.5, 0.01, 1.6], material=sapien.render.RenderMaterial(base_color=[0.93, 0.93, 0.95, 1], emission=[0.5, 0.5, 0.52, 1]))
+                b.initial_pose = sapien.Pose(p=[0.0, -1.2, 0.95]); b.build_static(name="backdrop_y0")
         o = self.obj
         b = self.scene.create_actor_builder()
         m = mat(self.mu); col = sapien.render.RenderMaterial(base_color=o.color)
