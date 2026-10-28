@@ -106,7 +106,7 @@ class HandSim:
 
     CTRL = 25
 
-    def __init__(self, obj_name, fixtures=(), render=False, render_size=(640, 480), mu_hand=1.2):
+    def __init__(self, obj_name, fixtures=(), render=False, render_size=(640, 480), mu_hand=1.2, finger_kp=2.5, finger_max=0.9):
         sapien.physx.set_body_config(solver_position_iterations=20, solver_velocity_iterations=2)
         self.obj = load_object(obj_name); self.fixture_specs = [dict(f) for f in fixtures]
         sc = sapien.Scene(); sc.set_timestep(1.0 / SIM_FREQ); self.sc = sc; self.px = sc.physx_system
@@ -157,7 +157,7 @@ class HandSim:
             for s in l.collision_shapes:
                 g = list(s.get_collision_groups()); g[2] |= 1 << 1; s.set_collision_groups(g)
         for j in self.J:
-            j.set_drive_properties(2.5, 0.06, 0.9)              # N m / rad, N m s / rad, N m: fingertip forces up to ~10 N
+            j.set_drive_properties(finger_kp, 0.024 * finger_kp, finger_max)   # default 2.5 N m/rad, 0.9 N m: fingertip forces up to ~10 N
         self.palm = self.art.find_link_by_name("palm")
         self.anchor = sc.create_actor_builder().build_kinematic(name="anchor")
         self.drive = sc.create_drive(self.anchor, sapien.Pose(), self.palm, sapien.Pose())

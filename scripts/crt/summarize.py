@@ -42,13 +42,78 @@ def load():
     return rows
 
 
+FIXTURE_WORDS = ("stop", "wall", "corner", "rails")
+
+
+def demo_runs(rows, t):
+    """Clips shown for task t: per student the best run (held-out success, then fewer rollouts to the first success); only
+    runs that reach the goal on >= 3 of 12 held-out starts, and for a fixture student only if the fixture carries force."""
+    best = {}
+    for r in rows:
+        if r["task"] != t or not r["n"]:
+            continue
+        k = (r["succ"], -(r["first"] or 10 ** 6), r["arm"] == "goal")
+        if r["student"] not in best or k > best[r["student"]][0]:
+            best[r["student"]] = (k, r)
+    out = []
+    for st, (_, r) in best.items():
+        if r["succ"] < 3:
+            continue
+        if any(w in r["label"] for w in FIXTURE_WORDS) and (r["fix"] or 0) < 0.02:
+            continue
+        out.append(r)
+    return sorted(out, key=lambda r: -r["succ"])
+
+
+def videos_md(rows, t):
+    md = []
+    tv = REPO / "results" / "crt" / "teachers" / t / "teacher.mp4"
+    tj = REPO / "results" / "crt" / "teachers" / t / "teacher.json"
+    if tv.exists() and tj.exists():
+        j = json.loads(tj.read_text())
+        md.append("@video[%s](Teacher: simulated MANO hand, physics, %s; %s. Arrows: measured contact normal forces on the object, per finger; green = table / fixture. Roles at the top: the contact state M_t computed from the simulation.)" % (
+            tv.relative_to(REPO), "reaches the goal" if j["eval"]["success"] else "**does not reach the goal (not used as a teacher)**",
+            "robust on %.0f %% of 8 noisy starts" % (100 * j["robust_success_8"]) if j.get("robust_success_8") == j.get("robust_success_8") else "robustness not tested"))
+    for r in demo_runs(rows, t):
+        v = REPO / "results" / "crt" / "media" / f"{t}__{r['student']}__{r['arm']}_s{r['seed']}.mp4"
+        if v.exists():
+            md.append("@video[%s](Teacher (left, aligned by object-motion progress) and student (right): %s, %s; plan %s; held-out goal success %d/%d%s.)" % (
+                v.relative_to(REPO), r["label"], ARM_NAME[r["arm"]], r["seq"], r["succ"], r["n"],
+                (", fixture carries force on %.0f %% of the frames" % (100 * r["fix"])) if r["fix"] else ""))
+    return "\n\n".join(md) + "\n" if md else "*Clips pending.*\n"
+
+
 def fmt_first(xs):
     xs = [x for x in xs if x is not None]
     return "–" if not xs else ("%d" % np.median(xs) if len(xs) > 1 else "%d" % xs[0])
 
 
+def teachers_table():
+    """One row per task: the oracle teacher's nominal outcome, robustness, duration, peak hand force, contact episodes."""
+    import sys
+    sys.path.insert(0, str(REPO / "scripts" / "crt"))
+    from plan import teacher_info
+    from bdex.crt.tasks import TASKS as TT
+    md = ["| task | teacher program | nominal demonstration reaches the goal | robust success (8 noisy starts) | duration | peak hand force | contact episodes (object motion) | used as teacher |",
+          "|---|---|---|---|---|---|---|---|"]
+    for t in TASKS:
+        f = REPO / "results" / "crt" / "teachers" / t / "teacher.json"
+        if not f.exists():
+            md.append("| %s | %s | not built | – | – | – | – | no |" % (t, TT[t]["teacher"])); continue
+        tj = json.loads(f.read_text()); ok = tj["eval"]["success"]; rob = tj.get("robust_success_8")
+        try:
+            types = " → ".join(teacher_info(t)["types"]) or "–"
+        except Exception:
+            types = "–"
+        used = ok and rob is not None and rob == rob and rob >= 0.5
+        md.append("| %s | %s | %s | %s | %.1f s | %.0f N | %s | %s |" % (t, tj["program"], "yes" if ok else "**no**", ("%.2f" % rob) if rob == rob else "–",
+                  tj["duration_s"], tj["fmax_N"], types, "yes" if used else "**no**"))
+    (DOC / "results_teachers.md").write_text("\n".join(md) + "\n")
+
+
 def main():
     rows = load(); DOC.mkdir(parents=True, exist_ok=True)
+    teachers_table()
     (REPO / "results" / "crt" / "summary.json").write_text(json.dumps(rows, indent=1, default=float))
     for t in TASKS:
         R = [r for r in rows if r["task"] == t]
@@ -67,6 +132,10 @@ def main():
             md.append("| %s | %s | %s | %s | %s |" % (S[0]["label"], " | ".join(cells), b["seq"] if b["n"] else ("no feasible candidate" if b["note"] else "–"),
                                                       ("%.0f %%" % (100 * b["fix"])) if b["fix"] is not None and b["n"] else "–", fmt_first([r["first"] for r in S])))
         (DOC / f"results_{t}.md").write_text("\n".join(md) + "\n")
+    for t in TASKS:
+        (DOC / f"videos_{t}.md").write_text(videos_md(rows, t))
+    json.dump({t: [dict(student=r["student"], arm=r["arm"], seed=r["seed"]) for r in demo_runs(rows, t)] for t in TASKS},
+              open(REPO / "results" / "crt" / "demo_runs.json", "w"), indent=1)
     # arm comparison pooled over tasks / students
     md = ["| task | information | runs | held-out goal success (pooled, Wilson 95 %) | runs with any held-out success | rollouts to first success (median) | role similarity to the teacher | DTW error to the teacher's object path |",
           "|---|---|---|---|---|---|---|---|"]

@@ -26,7 +26,7 @@ _G = {}
 def _init(task):
     from bdex.crt.hand import HandSim
     from bdex.crt.teacher import Runner
-    T = TASKS[task]; sim = HandSim(T["object"], T["fixtures"]); _G.update(run=Runner(sim, task), obj=load_object(T["object"]), task=task)
+    T = TASKS[task]; sim = HandSim(T["object"], T["fixtures"], mu_hand=T.get("mu_hand", 1.2), **T.get("hand", {})); _G.update(run=Runner(sim, task), obj=load_object(T["object"]), task=task)
 
 
 def _roll(job):
@@ -70,7 +70,7 @@ def save(task, x, log, robust):
     from bdex.gct.motion import mode_labels, wrench_about
     from bdex.gct.reference import continuous_quat
     T = TASKS[task]; obj = load_object(T["object"])
-    sim = HandSim(T["object"], T["fixtures"]); run = Runner(sim, task)
+    sim = HandSim(T["object"], T["fixtures"], mu_hand=T.get("mu_hand", 1.2), **T.get("hand", {})); run = Runner(sim, task)
     out = run.run(x, record=True); rec = out["rec"]
     d = OUT / task; d.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(d / "demo.npz", **{k: np.asarray(rec[k]) for k in ("t", "p", "q", "v", "w", "palm_p", "palm_q", "qf", "phase")})

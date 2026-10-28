@@ -48,7 +48,7 @@ TASKS = {
     "ball_stairs": dict(object="bigball", start=[-0.30, 0.0], yaw=0.0, fixtures=STAIRS, goal=dict(z_min=0.225, x_min=0.05, radius_y=0.2),
                         teacher="roll_up", mu_hand=0.6, desc="push a 28 cm ball up two 5 cm steps"),
     "tile_slot": dict(object="tile", start=[-0.12, 0.095], yaw=0.0, fixtures=SLOTS, goal=dict(up=[0, 0, -1], y_max=-0.115, x_range=[-0.17, -0.07]),
-                      teacher="slot_swap", desc="pull a tile out of a slot, turn it over, push it into the other slot"),
+                      teacher="slot_swap", hand=dict(finger_kp=6.0, finger_max=1.5), desc="pull a tile out of a slot, turn it over, push it into the other slot"),
     "plate_flip": dict(object="plate", start=[-0.22, 0.0], yaw=0.0, fixtures=PLATFORM, goal=dict(up=[0, 0, -1], on_top=0.06, x_range=[-0.42, -0.06]),
                        teacher="edge_flip", desc="turn a thin plate on a platform upside down"),
 }

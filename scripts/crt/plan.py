@@ -93,7 +93,12 @@ def main():
     obj = load_object(TASKS[a.task]["object"]); st = STUDENTS[a.student]; eff = Effector(st["effector"])
     fx = student_fixtures(a.task, a.student, obj)
     out = REPO / "results" / "crt" / "runs" / a.task / a.student / f"{a.arm}_s{a.seed}{a.tag}"; out.mkdir(parents=True, exist_ok=True)
-    teacher = teacher_info(a.task) if (TEACH / a.task / "demo.npz").exists() else None
+    tj_f = TEACH / a.task / "teacher.json"
+    valid = tj_f.exists() and json.loads(tj_f.read_text())["eval"]["success"]       # only a demonstration that reaches the goal
+    teacher = teacher_info(a.task) if valid else None
+    if a.arm != "goal" and teacher is None:
+        (out / "heldout.json").write_text(json.dumps(dict(summary=dict(success_rate=0.0, n=0, note="no valid teacher for this task"), rollouts=[], wall_clock_s=0.0)))
+        print("HELDOUT", a.task, a.student, a.arm, "no valid teacher"); return
     use = {"goal": (), "roles": ("contact",), "subgoals": (), "traj": ("ref",), "all": ("contact", "ref")}[a.arm]
     p0, q0 = start_pose(a.task, obj); R0 = wxyz_to_R(q0)
     # ---------------- 1. transition search over resting states
