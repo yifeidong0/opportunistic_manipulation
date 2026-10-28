@@ -1,4 +1,4 @@
-| task | teacher program | nominal demonstration reaches the goal | robust success (8 noisy starts) | duration | peak hand force | contact episodes (object motion) | used as teacher |
+| task | teacher program | nominal demonstration reaches the goal | robust success (8 noisy starts) | duration | peak force of one finger or the palm | contact episodes (object motion) | used as teacher |
 |---|---|---|---|---|---|---|---|
 | box_tip | tip_grasp | yes | 0.88 | 8.6 s | 20 N | pivot | yes |
 | box_flip | flip_twice | yes | 1.00 | 14.2 s | 27 N | pivot → pivot | yes |

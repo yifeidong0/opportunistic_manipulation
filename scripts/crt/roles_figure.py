@@ -1,5 +1,6 @@
 """Contact-role reassignment figure: for each task, the fraction of the manipulation time in which each surface holds each
-role — teacher (MANO hand) next to the best student runs. Rows = (surface, role); one sequential hue, darker = more time.
+role — teacher (MANO hand) next to every student run selected for the clips (results/crt/demo_runs.json, same order), so
+the caption "student columns = the clips below" holds. Rows = (surface, role); one sequential hue, darker = more time.
   python scripts/crt/roles_figure.py  ->  results/crt/fig/roles_<task>.png
 """
 import json
@@ -37,10 +38,10 @@ def main():
             continue
         cols, labels = [fractions([signature(c) for c in json.loads((td / "contacts.json").read_text())])], ["teacher\n(MANO hand)"]
         obj = load_object(TASKS[task]["object"])
-        for r in runs[:5]:
+        for r in runs:                              # every clip run (the caption says the columns are the clips below)
             z = np.load(REPO / "results" / "crt" / "runs" / task / r["student"] / f"{r['arm']}_s{r['seed']}" / "best_trace.npz")
-            tr = {k: z[k] for k in ("t", "p", "q", "W_table", "W_robot", "W_fixture", "c_table", "c_robot", "c_fixture") if k in z.files}
-            cols.append(fractions(role_signatures(tr, obj))); labels.append(STUDENTS[r["student"]]["label"].replace(", ", "\n", 1))
+            tr = {k: z[k] for k in z.files if z[k].ndim and z[k].dtype.kind != "U"}     # every trace array (v2 adds per-side contacts, fixture splits)
+            cols.append(fractions(role_signatures(tr, obj))); labels.append(STUDENTS[r["student"]]["label"].replace(", ", "\n", 1) + "\n(%s arm)" % r["arm"])
         M = np.stack(cols, 1)
         fig, ax = plt.subplots(figsize=(1.9 * M.shape[1] + 2.6, 4.6))
         ax.imshow(M, cmap="Blues", vmin=0, vmax=1, aspect="auto")

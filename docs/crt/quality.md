@@ -1,1 +1,1 @@
-*Pending: written when the v1 runs finish.*
+*Pending: written when the v2 runs finish (v1 stopped after the code review, 3.8).*

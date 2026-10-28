@@ -1,9 +1,11 @@
 """How human-like are the oracle teachers? Wrist and finger kinematics of each teacher demonstration against real DexCanvas
 trajectories on box-like objects (the same shards the finger postures come from).
 
-Per trajectory: peak and median wrist speed while the hand moves, the log dimensionless jerk of the wrist path (LDLJ:
--log(T^5 / v_peak^2 * integral |jerk|^2); closer to 0 = smoother; human reaches are typically -6 to -10), finger
-flexion range (mean over the 15 flexion joints of max - min, rad) and peak finger joint speed (rad/s).
+Per trajectory: peak and median wrist speed while the hand moves, the velocity-based log dimensionless jerk of the wrist
+path (LDLJ = -log(T^3 / v_peak^2 * integral |d^2v/dt^2|^2 dt), T = moving time; Balasubramanian et al. 2015; closer to 0 =
+smoother; dimensionless, so it does not penalise longer movements by itself), finger flexion range (mean over the 15
+flexion joints of max - min, rad) and peak finger joint speed (rad/s). The moving time of a teacher joins several
+rest-to-rest phases, so its LDLJ also counts the stops between them.
   python scripts/crt/humanlike.py  ->  docs/crt/results_humanlike.md, results/crt/humanlike.json
 """
 import json
@@ -16,6 +18,7 @@ from scipy.signal import savgol_filter
 REPO = Path(__file__).resolve().parents[2]
 DEX = Path("/home/yif/datasets/dexcanvas")
 SHARDS = ["00075", "00150", "00300", "00450", "00625"]
+LDLJ_FORM = "T3_vpeak2"           # written to humanlike.json; build_page.sh re-runs this script when it is missing (v1 used T^5)
 
 
 def metrics(t, wrist, fingers):
@@ -28,7 +31,7 @@ def metrics(t, wrist, fingers):
     if moving.sum() < 5:
         return None
     T = moving.sum() * dt; vp = sp.max()
-    ldlj = -np.log(T ** 5 / vp ** 2 * float((np.linalg.norm(j[moving], axis=1) ** 2).sum() * dt))
+    ldlj = -np.log(T ** 3 / vp ** 2 * float((np.linalg.norm(j[moving], axis=1) ** 2).sum() * dt))     # j = d^2v/dt^2 (m/s^3)
     fv = savgol_filter(fingers, w, 3, deriv=1, delta=dt, axis=0)
     return dict(peak_speed=float(vp), median_speed=float(np.median(sp[moving])), ldlj=float(ldlj),
                 finger_range=float(np.mean(fingers.max(0) - fingers.min(0))), finger_peak_speed=float(np.abs(fv).max()))
@@ -72,15 +75,15 @@ def teachers():
 def main():
     D = dexcanvas(); T = teachers()
     keys = [("peak_speed", "peak wrist speed (m/s)", "%.2f"), ("median_speed", "median wrist speed while moving (m/s)", "%.2f"),
-            ("ldlj", "log dimensionless jerk (wrist)", "%.1f"), ("finger_range", "finger flexion range (rad)", "%.2f"),
+            ("ldlj", "log dimensionless jerk (wrist, velocity-based)", "%.1f"), ("finger_range", "finger flexion range (rad)", "%.2f"),
             ("finger_peak_speed", "peak finger joint speed (rad/s)", "%.1f")]
     md = ["| demonstration | " + " | ".join(k[1] for k in keys) + " |", "|---|" + "---|" * len(keys)]
     md.append("| **DexCanvas, %d human trajectories (box-like objects): median [10th–90th percentile]** | " % len(D) + " | ".join(
-        (k[2] + " [" + k[2] + "–" + k[2] + "]") % (np.median([d[k[0]] for d in D]), np.percentile([d[k[0]] for d in D], 10), np.percentile([d[k[0]] for d in D], 90)) for k in keys) + " |")
+        (k[2] + " [" + k[2] + ", " + k[2] + "]") % (np.median([d[k[0]] for d in D]), np.percentile([d[k[0]] for d in D], 10), np.percentile([d[k[0]] for d in D], 90)) for k in keys) + " |")
     for name, m in T.items():
         md.append("| MANO teacher: %s | " % name + " | ".join(k[2] % m[k[0]] for k in keys) + " |")
     (REPO / "docs" / "crt" / "results_humanlike.md").write_text("\n".join(md) + "\n")
-    (REPO / "results" / "crt" / "humanlike.json").write_text(json.dumps(dict(dexcanvas=D, teachers=T), indent=1))
+    (REPO / "results" / "crt" / "humanlike.json").write_text(json.dumps(dict(ldlj_form=LDLJ_FORM, dexcanvas=D, teachers=T), indent=1))
     print("\n".join(md))
 
 

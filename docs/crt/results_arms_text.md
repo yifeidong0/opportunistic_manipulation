@@ -1,1 +1,1 @@
-*Pending: written when the v1 runs finish.*
+*Pending: written when the v2 runs finish (v1 stopped after the code review, 3.8). The headline table compares arms on matched (student, seed) cells, in which every arm has a plan; the second table counts every run, with a run without a plan as 0 successes.*
