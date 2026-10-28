@@ -89,3 +89,118 @@ c3k1_box_turn_air_spatula_stop_roles_s0 6G -- python scripts/crt/plan.py --task 
 c3k1_box_turn_air_spatula_stop_subgoals_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student spatula_stop --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
 c3k1_box_turn_air_spatula_stop_traj_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student spatula_stop --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
 c3k1_box_turn_air_spatula_stop_all_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student spatula_stop --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+# pipeline ablations (goal arm)
+c3E_box_tip_push_stop_no_search_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_search --tag _abl_no_search
+c3E_box_tip_spatula_table_no_search_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_table --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_search --tag _abl_no_search
+c3E_box_tip_hook_table_no_search_s0 6G -- python scripts/crt/plan.py --task box_tip --student hook_table --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_search --tag _abl_no_search
+c3E_box_tip_rod_stop_no_search_s0 6G -- python scripts/crt/plan.py --task box_tip --student rod_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_search --tag _abl_no_search
+c3E_box_flip_push_stops_no_search_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stops --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_search --tag _abl_no_search
+c3E_box_flip_spatula_stop_no_search_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_search --tag _abl_no_search
+c3E_box_flip_hook_table_no_search_s0 6G -- python scripts/crt/plan.py --task box_flip --student hook_table --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_search --tag _abl_no_search
+c3E_box_turn_air_push_stop_no_search_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_search --tag _abl_no_search
+c3E_box_tip_push_stop_no_lp_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_lp --tag _abl_no_lp
+c3E_box_tip_spatula_table_no_lp_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_table --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_lp --tag _abl_no_lp
+c3E_box_tip_hook_table_no_lp_s0 6G -- python scripts/crt/plan.py --task box_tip --student hook_table --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_lp --tag _abl_no_lp
+c3E_box_tip_rod_stop_no_lp_s0 6G -- python scripts/crt/plan.py --task box_tip --student rod_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_lp --tag _abl_no_lp
+c3E_box_flip_push_stops_no_lp_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stops --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_lp --tag _abl_no_lp
+c3E_box_flip_spatula_stop_no_lp_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_lp --tag _abl_no_lp
+c3E_box_flip_hook_table_no_lp_s0 6G -- python scripts/crt/plan.py --task box_flip --student hook_table --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_lp --tag _abl_no_lp
+c3E_box_turn_air_push_stop_no_lp_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_lp --tag _abl_no_lp
+c3E_box_tip_push_stop_no_val_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_val --tag _abl_no_val
+c3E_box_tip_spatula_table_no_val_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_table --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_val --tag _abl_no_val
+c3E_box_tip_hook_table_no_val_s0 6G -- python scripts/crt/plan.py --task box_tip --student hook_table --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_val --tag _abl_no_val
+c3E_box_tip_rod_stop_no_val_s0 6G -- python scripts/crt/plan.py --task box_tip --student rod_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_val --tag _abl_no_val
+c3E_box_flip_push_stops_no_val_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stops --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_val --tag _abl_no_val
+c3E_box_flip_spatula_stop_no_val_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_val --tag _abl_no_val
+c3E_box_flip_hook_table_no_val_s0 6G -- python scripts/crt/plan.py --task box_flip --student hook_table --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_val --tag _abl_no_val
+c3E_box_turn_air_push_stop_no_val_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_val --tag _abl_no_val
+c3E_box_tip_push_stop_no_cem_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_cem --tag _abl_no_cem
+c3E_box_tip_spatula_table_no_cem_s0 6G -- python scripts/crt/plan.py --task box_tip --student spatula_table --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_cem --tag _abl_no_cem
+c3E_box_tip_hook_table_no_cem_s0 6G -- python scripts/crt/plan.py --task box_tip --student hook_table --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_cem --tag _abl_no_cem
+c3E_box_tip_rod_stop_no_cem_s0 6G -- python scripts/crt/plan.py --task box_tip --student rod_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_cem --tag _abl_no_cem
+c3E_box_flip_push_stops_no_cem_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_stops --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_cem --tag _abl_no_cem
+c3E_box_flip_spatula_stop_no_cem_s0 6G -- python scripts/crt/plan.py --task box_flip --student spatula_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_cem --tag _abl_no_cem
+c3E_box_flip_hook_table_no_cem_s0 6G -- python scripts/crt/plan.py --task box_flip --student hook_table --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_cem --tag _abl_no_cem
+c3E_box_turn_air_push_stop_no_cem_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --ablate no_cem --tag _abl_no_cem
+# perturbation robustness of the finished arms
+c3P_box_tip_push_stop_goal_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/push_stop/goal_s0 --workers 4
+c3P_box_tip_push_stop_roles_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/push_stop/roles_s0 --workers 4
+c3P_box_tip_push_stop_subgoals_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/push_stop/subgoals_s0 --workers 4
+c3P_box_tip_push_stop_traj_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/push_stop/traj_s0 --workers 4
+c3P_box_tip_push_stop_all_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/push_stop/all_s0 --workers 4
+c3P_box_tip_spatula_table_goal_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/spatula_table/goal_s0 --workers 4
+c3P_box_tip_spatula_table_roles_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/spatula_table/roles_s0 --workers 4
+c3P_box_tip_spatula_table_subgoals_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/spatula_table/subgoals_s0 --workers 4
+c3P_box_tip_spatula_table_traj_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/spatula_table/traj_s0 --workers 4
+c3P_box_tip_spatula_table_all_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/spatula_table/all_s0 --workers 4
+c3P_box_tip_hook_table_goal_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/hook_table/goal_s0 --workers 4
+c3P_box_tip_hook_table_roles_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/hook_table/roles_s0 --workers 4
+c3P_box_tip_hook_table_subgoals_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/hook_table/subgoals_s0 --workers 4
+c3P_box_tip_hook_table_traj_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/hook_table/traj_s0 --workers 4
+c3P_box_tip_hook_table_all_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/hook_table/all_s0 --workers 4
+c3P_box_tip_rod_stop_goal_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/rod_stop/goal_s0 --workers 4
+c3P_box_tip_rod_stop_roles_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/rod_stop/roles_s0 --workers 4
+c3P_box_tip_rod_stop_subgoals_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/rod_stop/subgoals_s0 --workers 4
+c3P_box_tip_rod_stop_traj_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/rod_stop/traj_s0 --workers 4
+c3P_box_tip_rod_stop_all_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/rod_stop/all_s0 --workers 4
+c3P_box_flip_push_stops_goal_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/push_stops/goal_s0 --workers 4
+c3P_box_flip_push_stops_roles_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/push_stops/roles_s0 --workers 4
+c3P_box_flip_push_stops_subgoals_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/push_stops/subgoals_s0 --workers 4
+c3P_box_flip_push_stops_traj_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/push_stops/traj_s0 --workers 4
+c3P_box_flip_push_stops_all_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/push_stops/all_s0 --workers 4
+c3P_box_flip_spatula_stop_goal_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/spatula_stop/goal_s0 --workers 4
+c3P_box_flip_spatula_stop_roles_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/spatula_stop/roles_s0 --workers 4
+c3P_box_flip_spatula_stop_subgoals_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/spatula_stop/subgoals_s0 --workers 4
+c3P_box_flip_spatula_stop_traj_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/spatula_stop/traj_s0 --workers 4
+c3P_box_flip_spatula_stop_all_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/spatula_stop/all_s0 --workers 4
+c3P_box_flip_hook_table_goal_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/hook_table/goal_s0 --workers 4
+c3P_box_flip_hook_table_roles_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/hook_table/roles_s0 --workers 4
+c3P_box_flip_hook_table_subgoals_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/hook_table/subgoals_s0 --workers 4
+c3P_box_flip_hook_table_traj_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/hook_table/traj_s0 --workers 4
+c3P_box_flip_hook_table_all_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/hook_table/all_s0 --workers 4
+c3P_box_turn_air_push_stop_goal_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_turn_air/push_stop/goal_s0 --workers 4
+c3P_box_turn_air_push_stop_roles_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_turn_air/push_stop/roles_s0 --workers 4
+c3P_box_turn_air_push_stop_subgoals_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_turn_air/push_stop/subgoals_s0 --workers 4
+c3P_box_turn_air_push_stop_traj_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_turn_air/push_stop/traj_s0 --workers 4
+c3P_box_turn_air_push_stop_all_s0 4G -- python scripts/crt/perturb.py results/crt/runs/box_turn_air/push_stop/all_s0 --workers 4
+# perturbation robustness of the k_seq 1 runs
+c3P_box_tip_push_stop_goal_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/push_stop/goal_s0_k1 --workers 4
+c3P_box_tip_push_stop_roles_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/push_stop/roles_s0_k1 --workers 4
+c3P_box_tip_push_stop_subgoals_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/push_stop/subgoals_s0_k1 --workers 4
+c3P_box_tip_push_stop_traj_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/push_stop/traj_s0_k1 --workers 4
+c3P_box_tip_push_stop_all_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/push_stop/all_s0_k1 --workers 4
+c3P_box_tip_spatula_table_goal_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/spatula_table/goal_s0_k1 --workers 4
+c3P_box_tip_spatula_table_roles_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/spatula_table/roles_s0_k1 --workers 4
+c3P_box_tip_spatula_table_subgoals_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/spatula_table/subgoals_s0_k1 --workers 4
+c3P_box_tip_spatula_table_traj_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/spatula_table/traj_s0_k1 --workers 4
+c3P_box_tip_spatula_table_all_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/spatula_table/all_s0_k1 --workers 4
+c3P_box_tip_hook_table_goal_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/hook_table/goal_s0_k1 --workers 4
+c3P_box_tip_hook_table_roles_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/hook_table/roles_s0_k1 --workers 4
+c3P_box_tip_hook_table_subgoals_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/hook_table/subgoals_s0_k1 --workers 4
+c3P_box_tip_hook_table_traj_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/hook_table/traj_s0_k1 --workers 4
+c3P_box_tip_hook_table_all_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/hook_table/all_s0_k1 --workers 4
+c3P_box_tip_rod_stop_goal_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/rod_stop/goal_s0_k1 --workers 4
+c3P_box_tip_rod_stop_roles_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/rod_stop/roles_s0_k1 --workers 4
+c3P_box_tip_rod_stop_subgoals_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/rod_stop/subgoals_s0_k1 --workers 4
+c3P_box_tip_rod_stop_traj_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/rod_stop/traj_s0_k1 --workers 4
+c3P_box_tip_rod_stop_all_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_tip/rod_stop/all_s0_k1 --workers 4
+c3P_box_flip_push_stops_goal_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/push_stops/goal_s0_k1 --workers 4
+c3P_box_flip_push_stops_roles_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/push_stops/roles_s0_k1 --workers 4
+c3P_box_flip_push_stops_subgoals_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/push_stops/subgoals_s0_k1 --workers 4
+c3P_box_flip_push_stops_traj_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/push_stops/traj_s0_k1 --workers 4
+c3P_box_flip_push_stops_all_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/push_stops/all_s0_k1 --workers 4
+c3P_box_flip_spatula_stop_goal_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/spatula_stop/goal_s0_k1 --workers 4
+c3P_box_flip_spatula_stop_roles_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/spatula_stop/roles_s0_k1 --workers 4
+c3P_box_flip_spatula_stop_subgoals_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/spatula_stop/subgoals_s0_k1 --workers 4
+c3P_box_flip_spatula_stop_traj_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/spatula_stop/traj_s0_k1 --workers 4
+c3P_box_flip_spatula_stop_all_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/spatula_stop/all_s0_k1 --workers 4
+c3P_box_flip_hook_table_goal_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/hook_table/goal_s0_k1 --workers 4
+c3P_box_flip_hook_table_roles_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/hook_table/roles_s0_k1 --workers 4
+c3P_box_flip_hook_table_subgoals_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/hook_table/subgoals_s0_k1 --workers 4
+c3P_box_flip_hook_table_traj_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/hook_table/traj_s0_k1 --workers 4
+c3P_box_flip_hook_table_all_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/hook_table/all_s0_k1 --workers 4
+c3P_box_turn_air_push_stop_goal_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_turn_air/push_stop/goal_s0_k1 --workers 4
+c3P_box_turn_air_push_stop_roles_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_turn_air/push_stop/roles_s0_k1 --workers 4
+c3P_box_turn_air_push_stop_subgoals_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_turn_air/push_stop/subgoals_s0_k1 --workers 4
+c3P_box_turn_air_push_stop_traj_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_turn_air/push_stop/traj_s0_k1 --workers 4
+c3P_box_turn_air_push_stop_all_s0_k1 4G -- python scripts/crt/perturb.py results/crt/runs/box_turn_air/push_stop/all_s0_k1 --workers 4
