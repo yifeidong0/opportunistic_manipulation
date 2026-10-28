@@ -4,8 +4,8 @@ is recorded, abstracted into contact-role phases and saved; optionally the video
   python scripts/crt/make_teacher.py box_tip [--iters 4 --pop 12 --workers 4] [--video]
 
 Outputs results/crt/teachers/<task>/: demo.npz (object, hand root pose, finger joints per 25 Hz step), contacts.json
-(per-step contacts with state and role), teacher.json (phases, subgoals, success, CEM log), reference.npz + meta.json
-(the bdex.gct reference format), teacher.mp4.
+(per-step contacts with body velocity, state and role from bdex.crt.teacher.relabel, the students' estimator), teacher.json
+(phases, subgoals, success, CEM log), reference.npz + meta.json (the bdex.gct reference format), teacher.mp4.
 """
 import argparse
 import json
@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-from bdex.crt.modes import phases, sig_str
+from bdex.crt.modes import phases, sig_str, signature, to_json
 from bdex.crt.tasks import TASKS, start_pose
 from bdex.gct.objects import REPO, load_object
 
@@ -72,12 +72,15 @@ def optimise(task, iters, pop, workers, n_starts=3, seed=0):
 
 def save(task, x, log, robust):
     from bdex.crt.hand import HandSim
-    from bdex.crt.teacher import Runner, param_names, program
+    from bdex.crt.teacher import Runner, param_names, program, relabel
     from bdex.gct.motion import mode_labels, wrench_about
     from bdex.gct.reference import continuous_quat
     T = TASKS[task]; obj = load_object(T["object"])
     sim = HandSim(T["object"], T["fixtures"], mu_hand=T.get("mu_hand", 1.2), **T.get("hand", {})); run = Runner(sim, task)
     out = run.run(x, record=True); rec = out["rec"]
+    # roles as for the students: the shared velocity estimator on the recorded object and hand-link pose tracks
+    cl = relabel({k: np.asarray(rec[k]) for k in ("t", "p", "q", "palm_p", "palm_q", "qf")}, rec["contacts"], obj)
+    rec["contacts"] = [[to_json(c) for c in fr] for fr in cl]; rec["sig"] = [signature(c) for c in cl]
     d = OUT / task; d.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(d / "demo.npz", **{k: np.asarray(rec[k]) for k in ("t", "p", "q", "v", "w", "palm_p", "palm_q", "qf", "phase")})
     (d / "contacts.json").write_text(json.dumps(rec["contacts"]))

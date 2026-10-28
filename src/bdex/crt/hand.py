@@ -96,6 +96,23 @@ class HandKin:
         F = self.frames(q)
         return {f: F[TIP_LINK[f]][1].apply(self.tip_off[TIP_LINK[f]]) + F[TIP_LINK[f]][0] for f in FINGERS}
 
+    def solid_links(self):
+        """Links with collision geometry (palm + phalanges), parent before child."""
+        return [l.name for l in self.art.get_links() if len(l.collision_shapes)]
+
+    def world_tracks(self, palm_p, palm_q, qf, links=None):
+        """World pose tracks {link: (p (T, 3), q (T, 4) wxyz)} of a recorded hand: palm_p / palm_q = the hand frame H as
+        logged by HandSim.measure, qf = finger joints (as HandSim.art.get_qpos(), the active-joint order of this model)."""
+        from bdex.gct.motion import R_to_wxyz
+        links = links or self.solid_links(); n = len(qf)
+        P = {l: np.zeros((n, 3)) for l in links}; Q = {l: np.zeros((n, 4)) for l in links}
+        for i in range(n):
+            RH = wxyz_to_R(np.asarray(palm_q[i], float)); F = self.frames(qf[i])
+            for l in links:
+                ph, Rl = F[l]
+                P[l][i] = np.asarray(palm_p[i], float) + RH.apply(ph); Q[l][i] = R_to_wxyz(RH * Rl)
+        return {l: (P[l], Q[l]) for l in links}
+
 
 def _mat(sc, mu):
     return sc.create_physical_material(mu, 0.9 * mu, 0.0)

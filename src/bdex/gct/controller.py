@@ -261,11 +261,13 @@ class Tracker:
         return np.zeros(7)
 
 
-def run_episode(env, eff, obj, ref, plan, fixtures=(), max_steps=1200, f_unsafe=80.0, record=None):
-    """Execute one plan; returns the per-step trace (object state, wrenches, contacts, tracker state)."""
+def run_episode(env, eff, obj, ref, plan, fixtures=(), max_steps=1200, f_unsafe=80.0, record=None, extra_keys=()):
+    """Execute one plan; returns the per-step trace (object state, wrenches, contacts, tracker state). extra_keys: further
+    GCTEnv.measure() keys to record (opt-in; the default trace is unchanged)."""
     u = env.unwrapped
     tr = Tracker(u, eff, obj, ref, plan, fixtures)
     keys = ("p", "q", "W_table", "W_robot", "W_fixture", "c_robot", "c_robot_l", "c_robot_r", "c_robot_o", "c_fixture", "c_table", "tcp_p", "tcp_q")
+    keys = keys + tuple(k for k in extra_keys if k not in keys)
     trace = {k: [] for k in keys}; trace.update(tau=[], seg=[], phase=[], jaw=[])
     fail = ""
     fr, ff, w_unsafe = [], [], int(plan.get("unsafe_window", 1))

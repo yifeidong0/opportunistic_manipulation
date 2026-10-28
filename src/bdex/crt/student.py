@@ -13,9 +13,9 @@ import multiprocessing as mp
 
 import numpy as np
 
-from bdex.crt.modes import frame_contacts, phases, signature
+from bdex.crt.modes import phases, signature, track_contacts, track_velocity
 from bdex.crt.tasks import TASKS, evaluate, goal_error
-from bdex.gct.motion import kinematics, similarity, wxyz_to_R
+from bdex.gct.motion import similarity, wxyz_to_R
 
 STUDENTS = {
     "jaw_table": dict(effector="jaw", fixtures=[], label="jaw (push + grasp), open table"),
@@ -44,20 +44,26 @@ TASK_STUDENTS = {
 DARKF = [0.40, 0.42, 0.47, 1]
 
 
+SFIX_NAMES = ("stop", "stop2", "wall", "wall_side", "rail_l", "rail_r")       # the student's own fixtures (W_sfix)
+
+
 def student_fixtures(task, student, obj):
-    """Task fixtures + the student's, relative to the start footprint (x = the far direction)."""
+    """Task fixtures + the student's (marked "student": True: measured apart as W_sfix), relative to the start footprint
+    (x = the far direction). Stops stand on the surface the object rests on (the table, or the plate_flip platform top: a
+    stop at z = 0 there would be buried inside the platform)."""
     from bdex.crt.tasks import start_pose
     T = TASKS[task]; p, q = start_pose(task, obj)
     X = wxyz_to_R(q).apply(obj.hull_pts) + p; lo, hi = X.min(0), X.max(0); c = 0.5 * (lo + hi)
-    out = [dict(f) for f in T["fixtures"]]
+    zb = float(lo[2] - 0.0005) if lo[2] > 0.002 else 0.0          # support height under the start footprint
+    out = [dict(f, student=False) for f in T["fixtures"]]
     for n in STUDENTS[student]["fixtures"]:
         if n == "stop_far" and task == "tile_slot":    # the tile turns over between the slots: a stop along the line between them
             out.append(dict(name="stop", center=[c[0], 0.0, 0.0025], half=[0.09, 0.004, 0.0025], color=DARKF))     # 5 mm (tile 24 mm)
         elif n == "stop_far":
-            out.append(dict(name="stop", center=[hi[0] + 0.001 + 0.004, c[1], 0.006], half=[0.004, 0.15, 0.006], color=DARKF))
+            out.append(dict(name="stop", center=[hi[0] + 0.001 + 0.004, c[1], zb + 0.006], half=[0.004, 0.15, 0.006], color=DARKF))
         elif n == "stop_far2":                 # where the far edge lands after one tip over the first stop (+ the box height)
             x2 = hi[0] + 0.009 + (hi[2] - lo[2]) + 0.001
-            out.append(dict(name="stop2", center=[x2 + 0.004, c[1], 0.006], half=[0.004, 0.15, 0.006], color=DARKF))
+            out.append(dict(name="stop2", center=[x2 + 0.004, c[1], zb + 0.006], half=[0.004, 0.15, 0.006], color=DARKF))
         elif n == "wall_far":
             out.append(dict(name="wall", center=[hi[0] + 0.001 + 0.015, c[1], 0.08], half=[0.015, 0.22, 0.08], color=DARKF))
         elif n == "wall_side":
@@ -65,32 +71,64 @@ def student_fixtures(task, student, obj):
         elif n == "rails":
             for s, nm in ((1, "rail_l"), (-1, "rail_r")):
                 out.append(dict(name=nm, center=[0.05, c[1] + s * (0.5 * (hi[1] - lo[1]) + 0.025 + 0.01), 0.06], half=[0.42, 0.01, 0.06], color=DARKF))
+    for f in out[len(T["fixtures"]):]:
+        f["student"] = True
     return out
+
+
+def tag_fixtures(fx):
+    """Fixture specs with the student / task flag (older best.json / search.json specs have none: by name)."""
+    return [dict(f, student=f.get("student", f["name"] in SFIX_NAMES)) for f in fx]
 
 
 # ------------------------------------------------------------------------------------------------ roles from a robot trace
 
-def trace_contacts(tr, obj, i, v, w):
-    """Contact list (frame_contacts input) of step i of a GCT trace: per category (table, robot, fixture) the force and the
-    force-weighted point (the executor records aggregates, not single points)."""
-    p = tr["p"][i].astype(float); q = tr["q"][i].astype(float); com = wxyz_to_R(q).apply(obj.com) + p
-    cts = []
-    for cat, lab in (("table", "table"), ("fixture", "fixture"), ("robot", "robot")):
-        F = tr[f"W_{cat}"][i, :3].astype(float); x = tr[f"c_{cat}"][i].astype(float)
-        if np.linalg.norm(F) < 0.05 or not np.isfinite(x).all():
-            continue
-        n = F / np.linalg.norm(F)
-        cts.append(dict(cat=cat if cat != "robot" else "hand", label=lab, body=lab, x=x, f=F, n=n, vb=np.zeros(3)))
-    return dict(p=p, v=v, w=w, com=com, contacts=cts)
+# GCTEnv.measure() detail recorded for the roles (run_episode extra_keys) and kept in the trace with the per-side points
+ROLE_KEYS = ("W_robot_l", "W_robot_r", "W_robot_o", "n_robot", "n_robot_l", "n_robot_r", "n_robot_o", "n_table", "n_fixture",
+             "W_sfix", "W_tfix", "c_sfix", "c_tfix", "W_fxs", "c_fxs", "n_fxs")
+
+
+def _contact(cat, lab, W, c, n, vb=None, wb=None):
+    F = np.asarray(W, float)[:3]; x = np.asarray(c, float)
+    if np.linalg.norm(F) < 0.05 or not np.isfinite(x).all():
+        return None
+    n = np.asarray(n, float) if n is not None and np.isfinite(n).all() else F / np.linalg.norm(F)
+    return dict(cat=cat, label=lab, body=lab, x=x, f=F, n=n, vb=np.zeros(3) if vb is None else vb(x), wb=np.zeros(3) if wb is None else wb)
+
+
+def trace_contacts(tr, i, vt=None, wt=None):
+    """Contact list (frame_contacts input) of step i of a GCT trace, per body as for the teacher: the table, each fixture
+    (W_fxs; pooled "fixture" in older traces) and the robot per side (left / right finger, other links + tool; pooled "robot"
+    in older traces), each with its force, force-weighted point and contact normal (n_*; F/|F| in older traces). The robot's
+    body velocity at the point is the TCP's (vt, wt: track_velocity of tcp_p / tcp_q); the table and fixtures are at rest."""
+    g = lambda k: tr[k][i] if k in tr else None
+    vb = None if vt is None else (lambda x: vt[i] + np.cross(wt[i], x - tr["tcp_p"][i].astype(float)))
+    wb = None if wt is None else wt[i]
+    cts = [_contact("table", "table", tr["W_table"][i], tr["c_table"][i], g("n_table"))]
+    if "W_fxs" in tr and tr["W_fxs"].ndim == 3:
+        names = [str(s) for s in tr["fx_names"]] if "fx_names" in tr else [f"fx{j}" for j in range(tr["W_fxs"].shape[1])]
+        cts += [_contact("fixture", names[j], tr["W_fxs"][i, j], tr["c_fxs"][i, j], tr["n_fxs"][i, j]) for j in range(len(names))]
+    else:
+        cts.append(_contact("fixture", "fixture", tr["W_fixture"][i], tr["c_fixture"][i], g("n_fixture")))
+    if "W_robot_l" in tr:
+        cts += [_contact("hand", "robot_" + s, tr["W_robot_" + s][i], tr["c_robot_" + s][i], g("n_robot_" + s), vb, wb) for s in ("l", "r", "o")]
+    else:
+        cts.append(_contact("hand", "robot", tr["W_robot"][i], tr["c_robot"][i], g("n_robot"), vb, wb))
+    return [c for c in cts if c is not None]
+
+
+def role_contacts(tr, obj):
+    """Classified contacts of every step of a GCT trace (modes.track_contacts: the same estimator as for the teacher)."""
+    t = tr["t"].astype(float)
+    vt = wt = None
+    if "tcp_p" in tr and "tcp_q" in tr:
+        vt, wt = track_velocity(t, tr["tcp_p"].astype(float), tr["tcp_q"].astype(float))
+    frames = [trace_contacts(tr, i, vt, wt) for i in range(len(t))]
+    return track_contacts(t, tr["p"].astype(float), tr["q"].astype(float), frames, obj)
 
 
 def role_signatures(tr, obj):
-    t = tr["t"].astype(float); q = tr["q"].astype(float).copy()
-    for i in range(1, len(q)):
-        if q[i] @ q[i - 1] < 0:
-            q[i] = -q[i]
-    v, w, _, _ = kinematics(t, tr["p"].astype(float), q, win_s=0.15) if len(t) >= 5 else (np.zeros((len(t), 3)),) * 2 + (None, None)
-    return [signature(frame_contacts(trace_contacts(tr, obj, i, v[i], w[i]), obj.mass)) for i in range(len(t))]
+    return [signature(c) for c in role_contacts(tr, obj)]
 
 
 def phase_signatures(t, sigs):
@@ -126,9 +164,10 @@ def _init(cfg):
     from bdex.gct.effectors import Effector
     from bdex.gct.objects import load_object
     from bdex.gct.students import env_effector
-    env = gym.make("GCT-v0", obj=cfg["object"], fixtures=cfg["fixtures"], effector=env_effector(cfg["effector"]), num_envs=1,
+    fx = tag_fixtures(cfg["fixtures"])
+    env = gym.make("GCT-v0", obj=cfg["object"], fixtures=fx, effector=env_effector(cfg["effector"]), num_envs=1,
                    obs_mode="state", control_mode="pd_ee_delta_pose", sim_backend="physx_cpu", render_mode=None)
-    _G.update(env=env, eff=Effector(cfg["effector"]), obj=load_object(cfg["object"]), fixtures=cfg["fixtures"])
+    _G.update(env=env, eff=Effector(cfg["effector"]), obj=load_object(cfg["object"]), fixtures=fx)
 
 
 def _run(job):
@@ -137,11 +176,12 @@ def _run(job):
     plan, ref, start, seed = job
     env = _G["env"]; u = env.unwrapped
     u.set_start(start[0], start[1], keep_z=True); env.reset(seed=int(seed))
-    tr = run_episode(env, _G["eff"], _G["obj"], ref, plan, _G["fixtures"], max_steps=episode_steps(plan))
-    keep = ("t", "p", "q", "W_table", "W_robot", "W_fixture", "c_robot", "c_table", "c_fixture", "tcp_p", "tcp_q", "seg")
+    tr = run_episode(env, _G["eff"], _G["obj"], ref, plan, _G["fixtures"], max_steps=episode_steps(plan), extra_keys=ROLE_KEYS)
+    keep = ("t", "p", "q", "W_table", "W_robot", "W_fixture", "c_robot", "c_table", "c_fixture", "tcp_p", "tcp_q", "seg", "c_robot_l", "c_robot_r", "c_robot_o") + ROLE_KEYS
     out = {k: np.asarray(tr[k], np.float32) for k in keep if k in tr}
     if "c_table" not in out:
         out["c_table"] = np.full((len(out["t"]), 3), np.nan, np.float32)
+    out["fx_names"] = np.array([f["name"] for f in _G["fixtures"]])
     out.update(phase=tr["phase"], fail=tr["fail"], steps=tr["steps"])
     return out
 

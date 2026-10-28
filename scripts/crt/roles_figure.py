@@ -39,7 +39,7 @@ def main():
         obj = load_object(TASKS[task]["object"])
         for r in runs[:5]:
             z = np.load(REPO / "results" / "crt" / "runs" / task / r["student"] / f"{r['arm']}_s{r['seed']}" / "best_trace.npz")
-            tr = {k: z[k] for k in ("t", "p", "q", "W_table", "W_robot", "W_fixture", "c_table", "c_robot", "c_fixture") if k in z.files}
+            tr = {k: z[k] for k in z.files if k != "fail"}         # all keys: tcp_p / tcp_q (robot body velocity), per-side / per-fixture forces
             cols.append(fractions(role_signatures(tr, obj))); labels.append(STUDENTS[r["student"]]["label"].replace(", ", "\n", 1))
         M = np.stack(cols, 1)
         fig, ax = plt.subplots(figsize=(1.9 * M.shape[1] + 2.6, 4.6))

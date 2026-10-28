@@ -24,7 +24,7 @@ from scipy.spatial.transform import Rotation as R, Slerp
 
 from bdex.crt import primitives as P
 from bdex.crt.hand import FINGERS, HandKin, load_postures
-from bdex.crt.modes import frame_contacts, signature
+from bdex.crt.modes import frame_contacts, signature, stored_frames, track_contacts, track_velocity
 from bdex.crt.tasks import TASKS, evaluate, goal_error
 from bdex.gct.motion import R_to_wxyz, wxyz_to_R
 
@@ -458,10 +458,63 @@ class Runner:
             for key in ("p", "q", "v", "w", "palm_p", "palm_q", "qf"):
                 rec[key].append(np.asarray(m[key], float))
             rec["t"].append(t); rec["phase"].append(k)
-            rec["contacts"].append([dict(group=c["group"], label=c["label"], x=c["x"].tolist(), f=c["f"].tolist(), n=c["n"].tolist(),
+            # online roles from the raw simulator velocities; make_teacher re-classifies them with relabel() before saving
+            rec["contacts"].append([dict(group=c["group"], label=c["label"], body=c["body"], x=c["x"].tolist(), f=c["f"].tolist(), n=c["n"].tolist(),
                                          state=c["state"], role=c["role"]) for c in cts])
             rec["sig"].append(signature(cts))
         return fh
+
+
+# ------------------------------------------------------------------------------------------------ roles of a recorded demo
+
+def _seg_dist(x, a, b):
+    d = b - a; s = np.clip((x - a) @ d / max(d @ d, 1e-12), 0.0, 1.0)
+    return float(np.linalg.norm(x - (a + s * d)))
+
+
+def hand_velocities(z, cts, kin=None):
+    """Contacts of a recorded demonstration (contacts.json frames) with each hand contact's body velocity from the shared
+    estimator (modes.track_velocity) of its link's pose track: forward kinematics of the recorded palm pose and finger joints
+    (z: demo.npz t, palm_p, palm_q, qf). The link is the stored body, else (v1 files: merged per finger) the finger's link
+    whose segment (origin to the next link's origin / the fingertip) is nearest to the contact point. Adds body, vb, wb and
+    link_dist (point to link segment, m: a check of the reconstruction)."""
+    kin = kin or HandKin(); t = np.asarray(z["t"], float)
+    links = kin.solid_links(); tr = kin.world_tracks(z["palm_p"], z["palm_q"], z["qf"], links)
+    vel = {l: track_velocity(t, *tr[l]) for l in links}
+    chain = {f: [l for l in links if l.startswith(f)] for f in FINGERS}
+
+    def seg(l, i):                              # segment of link l at frame i
+        f = next((f for f in FINGERS if l.startswith(f)), None)
+        a = tr[l][0][i]
+        if f is None:
+            return a, a
+        k = chain[f].index(l)
+        if k + 1 < len(chain[f]):
+            return a, tr[chain[f][k + 1]][0][i]
+        return a, a + wxyz_to_R(tr[l][1][i]).apply(kin.tip_off[l]) if l in kin.tip_off else a
+    out = []
+    for i, fr in enumerate(cts):
+        row = []
+        for c in fr:
+            c = dict(c)
+            if c["group"] == "manip":
+                x = np.asarray(c["x"], float)
+                cand = [c["body"]] if c.get("body") in tr else (chain.get(c["label"]) or ["palm"])
+                d = [_seg_dist(x, *seg(l, i)) for l in cand]; l = cand[int(np.argmin(d))]
+                v_, w_ = vel[l][0][i], vel[l][1][i]
+                c.update(body=l, vb=(v_ + np.cross(w_, x - tr[l][0][i])).tolist(), wb=w_.tolist(), link_dist=float(min(d)))
+            row.append(c)
+        out.append(row)
+    return out
+
+
+def relabel(z, cts, obj, kin=None):
+    """Teacher contacts classified exactly as the student's (modes.track_contacts: object velocity from the demonstration's
+    poses z["t"], z["p"], z["q"], hand body velocities from hand_velocities with the same estimator; stored vb are used when
+    every hand contact has one). Returns the classified contacts per frame (modes.frame_contacts dicts)."""
+    if any(c["group"] == "manip" and "vb" not in c for fr in cts for c in fr):
+        cts = hand_velocities(z, cts, kin)
+    return track_contacts(np.asarray(z["t"], float), np.asarray(z["p"], float), np.asarray(z["q"], float), stored_frames(cts), obj)
 
 
 def _frame(normal, up):

@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from bdex.crt.modes import sig_str
-from bdex.crt.student import role_signatures
+from bdex.crt.student import ROLE_KEYS, role_signatures, tag_fixtures
 from bdex.crt.tasks import TASKS, evaluate, start_pose
 from bdex.gct.motion import wxyz_to_R
 from bdex.gct.objects import REPO, load_object
@@ -40,7 +40,7 @@ def main():
     a = ap.parse_args()
     run = Path(a.run); best = json.loads((run / "best.json").read_text()); ho = json.loads((run / "heldout.json").read_text())
     z = np.load(run / "best_trace.npz"); task = best["task"]; T = TASKS[task]; obj = load_object(T["object"])
-    fx = best["fixtures"]; st = best["student"]
+    fx = tag_fixtures(best["fixtures"]); st = best["student"]
     ref = dict(t=z["ref_t"], pos=z["ref_pos"], quat=z["ref_quat"])
     start = start_pose(task, obj) if a.start < 0 else start_pose(task, obj, noise=1.0, seed=10 ** 6 + a.start)
     c0 = np.asarray(start[0])
@@ -63,11 +63,11 @@ def main():
             return
         steps.append(cnt[0] - 1); b = io.BytesIO()
         Image.fromarray(env.render()[0].cpu().numpy().astype(np.uint8)).save(b, "JPEG", quality=92); frames.append(b.getvalue())
-    tr = run_episode(env, Effector(st["effector"]), obj, ref, best["plan"], fx, max_steps=episode_steps(best["plan"]), record=rec)
+    tr = run_episode(env, Effector(st["effector"]), obj, ref, best["plan"], fx, max_steps=episode_steps(best["plan"]), record=rec, extra_keys=ROLE_KEYS)
     env.close()
     ev = evaluate(task, tr["p"][-1], tr["q"][-1])
     print("re-simulated:", ev, "fail", tr["fail"])
-    sigs = role_signatures({k: tr[k] for k in ("t", "p", "q", "W_table", "W_robot", "W_fixture", "c_table", "c_robot", "c_fixture")}, obj)
+    sigs = role_signatures(dict(tr, fx_names=np.array([f["name"] for f in fx])), obj)       # per-body contacts, TCP velocity
     # teacher video frames (time-scaled to the student's duration)
     td = REPO / "results" / "crt" / "teachers" / task
     valid = (td / "teacher.json").exists() and json.loads((td / "teacher.json").read_text())["eval"]["success"]
@@ -142,7 +142,8 @@ def main():
             dr.text((12, 64 + PH + 34), "simulated MANO hand, aligned by object-motion progress", fill=(90, 90, 90), font=GR.font(14))
         w.append_data(np.asarray(im))
     w.close()
-    (out.with_suffix(".json")).write_text(json.dumps(dict(eval=ev, fail=tr["fail"], start=a.start, fixture_frames=int((np.linalg.norm(tr["W_fixture"][:, :3], axis=1) > 0.3).sum())), default=float))
+    (out.with_suffix(".json")).write_text(json.dumps(dict(eval=ev, fail=tr["fail"], start=a.start, fixture_frames=int((np.linalg.norm(tr["W_sfix"][:, :3], axis=1) > 0.3).sum()),     # the student's own fixtures
+                                                       task_fixture_frames=int((np.linalg.norm(tr["W_tfix"][:, :3], axis=1) > 0.3).sum())), default=float))
     print("wrote", out)
 
 
