@@ -55,7 +55,7 @@ TASKS = {
                         teacher="roll_up", mu_hand=0.0, cam=([0.05, -0.80, 0.50], [0.20, 0.0, 0.10]), desc="push a 28 cm ball up two 5 cm steps"),
     # tile_slot z_max: in the slot the tile's centre is at 1.2 cm (roof underside 3.2 cm); lying on the dst roof it is at 6 cm
     "tile_slot": dict(object="tile", start=[-0.12, 0.095], yaw=0.0, fixtures=SLOTS, goal=dict(up=[0, 0, -1], y_max=-0.115, x_range=[-0.17, -0.07], z_max=0.03),
-                      teacher="slot_swap", hand=dict(finger_kp=6.0, finger_max=1.5), desc="pull a tile out of a slot, turn it over, push it into the other slot"),
+                      teacher="slot_pinchroll", hand=dict(finger_kp=6.0, finger_max=1.5), desc="pull a tile out of a slot, turn it over, push it into the other slot"),
     "bar_insert": dict(object="bar", start=[-0.16, -0.06], yaw=0.0, fixtures=TUBE, goal=dict(up=[1, 0, 0], center=list(TUBE_C), radius=0.012, z_max=0.13),
                        teacher="fulcrum_insert", desc="stand a 22 cm bar upright inside a 4.4 cm square receptacle"),
     "plate_flip": dict(object="plate", start=[-0.22, 0.0], yaw=0.0, fixtures=PLATFORM, goal=dict(up=[0, 0, -1], on_top=0.06, x_range=[-0.42, -0.06]),

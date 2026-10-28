@@ -198,6 +198,44 @@ def program(name):
                 _ph("reach", 1.2, standoff=0.08, **shove), _ph("close", 0.5, **shove),
                 _ph("act", 2.6, anchor="position", motion=dict(type="slide_to", xy=(-0.12, -0.16)), **shove),
                 _ph("release", 0.6), _ph("wait", 1.0)]
+    if name == "slot_pinchroll":
+        # drag the tile out with two straight fingertips, then turn it over in two in-hand quarter turns with the palm above
+        # the tile: pinch the two short ends from above (thumb on the near end face, index / ring / middle on the far one),
+        # lift, roll the wrist 90 deg about the pinch axis and set the tile down, first on its long edge, then (a second pinch
+        # from above) flat and upside down in front of the other slot; push it in with the fingertips on its near side face.
+        # A single 180 deg turn in a rigid grasp cannot end with the palm above: the turn maps a hand above the tile to below.
+        # Drag: fingertips nearer the middle of the exposed strip than in slot_swap, lifted off without moving the fingers
+        # (a fingertip that slides to the front edge and extends there stands the tile up on its long edge).
+        drag = dict(posture="point2", tips=dict(index=(0.15, -0.4, 1, 0, 0, 0.001), middle=(-0.15, -0.4, 1, 0, 0, 0.001)),
+                    normal=(0, 0.6, -0.8), fdir=(0, 0.6, -0.8), press_dir=(0, -0.3, -1), release_flex=0.2, release_up=True,
+                    release_from="measured")
+        # pinch below mid-height of the end faces (a pinch at the top edges slips); the palm tilted 30 deg toward the thumb
+        # end so that the DexCanvas span posture's thumb and middle tips both reach the end faces (placement residual 0.1 cm)
+        pick_flat = dict(posture="span", flex=0.15, preshape=-0.4, release_flex=-0.7, release_up=True, normal=(-0.5, 0, -0.87),
+                         tips=dict(thumb=(-1, 0.0, -0.2, -0.002, 0, 0), middle=(1, 0.0, -0.2, 0.002, 0, 0)))
+        pick_edge = dict(pick_flat, flex=0.1, tips=dict(thumb=(-1, 0.0, 0.0, -0.002, 0, 0), middle=(1, 0.0, 0.0, 0.002, 0, 0)))
+        # push with the fingertips on the near (+y) side face, in two strokes: fingers 30 deg down while the wrist is above
+        # the source shelf (normal and finger direction consistent), then nearly level for the last 4 cm (fingertips 30 deg
+        # down ride up onto the top face and stop at the shelf roof)
+        push = dict(posture="point2", tips=dict(index=(0.35, 1, 0.2, 0, 0.002, 0), middle=(-0.35, 1, 0.2, 0, 0.002, 0)),
+                    normal=(0, 0.5, -0.87), fdir=(0, -0.87, -0.5), press_dir=(0, -1, 0), approach=(0, -1, 0), release_flex=0.0,
+                    release_from="measured")
+        push_in = dict(push, tips=dict(index=(0.35, 1, 0.0, 0, 0.002, 0), middle=(-0.35, 1, 0.0, 0, 0.002, 0)),
+                       normal=(0, 0.2, -0.98), fdir=(0, -0.98, -0.2))
+        return [_ph("reach", 1.3, standoff=0.04, **drag), _ph("close", 0.5, **drag),
+                _ph("act", 2.4, anchor="position", motion=dict(type="slide", dxy=(0, -0.10), until=(1, "<", 0.058)), **drag), _ph("release", 0.6),
+                _ph("reach", 1.3, standoff=0.05, **pick_flat), _ph("close", 0.6, **pick_flat),
+                _ph("act", 3.0, anchor="pose", settle=0.6, motion=dict(type="carry", lift=0.05, rot=(-90, 0, 0), to=(-0.12, -0.03)), **pick_flat),
+                _ph("release", 0.6),
+                _ph("reach", 1.3, standoff=0.05, **pick_edge), _ph("close", 0.6, **pick_edge),
+                _ph("act", 3.0, anchor="pose", settle=0.6, motion=dict(type="carry", lift=0.06, rot=(-90, 0, 0), to=(-0.12, -0.05)), **pick_edge),
+                _ph("release", 0.6),
+                _ph("reach", 1.2, standoff=0.05, **push), _ph("close", 0.5, **push),
+                _ph("act", 2.0, anchor="position", motion=dict(type="slide_to", xy=(-0.12, -0.12), until=(1, "<", -0.10)), **push),
+                _ph("release", 0.6),
+                _ph("reach", 1.0, standoff=0.04, **push_in), _ph("close", 0.5, **push_in),
+                _ph("act", 2.0, anchor="position", motion=dict(type="slide_to", xy=(-0.12, -0.15), until=(1, "<", -0.135)), **push_in),
+                _ph("release", 0.6), _ph("wait", 1.0)]
     if name == "insert_upright":
         # pinch across the middle of the bar (thumb on -y, index on +y), lift, turn it upright in the air
         # (body x up), lower it into the receptacle, release
@@ -450,6 +488,10 @@ class Runner:
                 # relax the grasp (the phase posture, slightly extended) instead of snapping the hand fully open: an open
                 # flick of stiff fingers kicks a light object
                 lg = last_grip[0] if last_grip else {}
+                if lg.get("release_from") == "measured":
+                    # opt-in: release from where the force-limited hand actually is, not from the last commanded target (a
+                    # target left ahead of a lagging or blocked push makes the hand lunge forward when it lets go)
+                    cur_p, cur_R = sim.hand_pose()
                 q_to = pl.posture(lg["posture"], lg["release_flex"]) if "release_flex" in lg else pl.posture("open", PRESHAPE / 2)
                 # back off: straight up after a press from above (dragging the fingertips off sideways tips a light object),
                 # otherwise against the approach direction and up
