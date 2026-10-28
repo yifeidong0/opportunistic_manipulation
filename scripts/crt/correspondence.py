@@ -23,7 +23,7 @@ ROLE_C = dict(drive="#2a78d6", pivot="#eb6834", support="#1baf7a", guide="#6250d
 LANES = [("manip", "hand / robot / tool"), ("table", "table"), ("fixture", "fixture")]
 ARM_C = dict(goal="#8a8780", roles="#2a78d6", subgoals="#eb6834", traj="#1baf7a", all="#6250d6")
 ARM_M = dict(goal="o", roles="s", subgoals="^", traj="D", all="v")
-ARM_N = dict(goal="goal only", roles="+ roles", subgoals="+ subgoals", traj="+ trajectory", all="all")
+ARM_N = dict(goal="goal only", roles="+ roles", subgoals="+ subgoals", traj="+ trajectory", all="all", constraints="+ constraints", wrench="+ wrench", transitions="+ transitions", physics="+ physics")
 INK, MUTED, GRID = "#1d1c19", "#5a5852", "#e4e2dc"
 FIG = REPO / "results" / "crt" / "fig"; RUNS = REPO / "results" / "crt" / "runs"
 NB = 240

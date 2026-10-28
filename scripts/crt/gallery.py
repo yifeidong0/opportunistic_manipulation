@@ -22,7 +22,8 @@ RUNS = REPO / "results" / "crt" / "runs"; MEDIA = REPO / "results" / "crt" / "me
 TASK_NAME = dict(box_tip="A1 tip an oversized box 90°", box_flip="A2 turn an oversized box upside down", box_turn_air="A3 box tip (the teacher turns it in the air)",
                  tile_slot="B tile: out of a slot, over, into another", plate_flip="C flip a thin plate on a platform", bar_insert="E stand a bar in a receptacle",
                  ball_stairs="F push a 28 cm ball up two steps")
-ARM = dict(goal="goal only", roles="+ roles", subgoals="+ subgoals", traj="+ trajectory", all="all")
+ARM = dict(goal="goal only", roles="+ roles", subgoals="+ subgoals", traj="+ trajectory", all="all", constraints="+ constraints", wrench="+ wrench",
+           transitions="+ transitions", physics="+ physics")
 N_SUCC, N_FAIL = 16, 8
 OK_C, BAD_C, HEAD_C = (214, 236, 214), (246, 214, 210), (235, 233, 228)
 
