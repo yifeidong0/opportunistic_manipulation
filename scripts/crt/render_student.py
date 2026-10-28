@@ -10,9 +10,11 @@ exactly the live frames. --view auto (default): occlusion-free camera choice. Ev
 scoring cameras (VIEWS, preference order AUTO: the original -y side and oblique views, their mirror images from the +y side
 with a render-only backdrop there, GCTEnv(backdrop_all_sides=True), and a front view facing the robot). The visible
 fraction of the object is measured with SAPIEN's per-actor segmentation: object pixels inside the projected silhouette of
-its convex parts / silhouette pixels (the robot, the tool and fixtures in front of it all count as covering). A frame whose
+its convex parts / pixel area of the whole silhouette (the robot, the tool and fixtures in front of it all count as covering,
+and so does the image border: a part outside the frame is not visible). A frame whose
 robot or fixture contact point is covered by an arm link (not the fingers or tool) scores at most 0.5. One camera per clip:
-the best worst-decile (10th percentile) score over all frames, ties within 0.05 go to the earlier camera of AUTO; only if
+the best worst-decile (10th percentile) score over all frames; near-ties (within 0.05) go to the camera with the fewest
+frames below 0.7, then to the earlier camera of AUTO; only if
 that camera's worst decile is below 0.7 may the view switch, at most twice, chosen by dynamic programming with segments of
 at least 3 s and a per-switch penalty (hysteresis). --view legacy: the original choice (three cameras on the backdrop side,
 per-frame colour heuristic GR.visible with hysteresis). Both modes measure the shown view at full resolution and add the
@@ -73,8 +75,10 @@ EFFECTOR_LINKS = {"tool", "tcp", "left_finger", "right_finger", "left_inner_knuc
 
 
 def silhouette(obj, p, Rk, proj, w, h):
-    """Unoccluded silhouette of the object (union of its projected convex parts; a sphere: its hull points), bool (h, w)."""
-    m = Image.new("L", (w, h), 0); d = ImageDraw.Draw(m)
+    """Unoccluded silhouette of the object (union of its projected convex parts; a sphere: its hull points): the bool (h, w)
+    mask of its part inside the image and the pixel area of the whole silhouette, drawn on a canvas three times the image
+    size, so that the part of an object that leaves the frame counts as not visible."""
+    m = Image.new("L", (3 * w, 3 * h), 0); d = ImageDraw.Draw(m)
     for V in ([V for V, _ in obj.parts] or [obj.hull_pts]):
         uv = [proj(x) for x in Rk.apply(V) + p]; uv = np.array([q for q in uv if q is not None])
         if len(uv) < 3:
@@ -83,8 +87,9 @@ def silhouette(obj, p, Rk, proj, w, h):
             hu = ConvexHull(uv)
         except Exception:                                       # degenerate (edge-on) part
             continue
-        d.polygon([tuple(uv[j]) for j in hu.vertices], fill=1)
-    return np.asarray(m, bool)
+        d.polygon([(uv[j][0] + w, uv[j][1] + h) for j in hu.vertices], fill=1)
+    M = np.asarray(m, bool)
+    return M[h:2 * h, w:2 * w], int(M.sum())
 
 
 class ViewMeter:
@@ -96,8 +101,9 @@ class ViewMeter:
         self.robot = np.array(sorted(links)); self.arm = np.array(sorted(i for i, n in links.items() if n not in EFFECTOR_LINKS))
 
     def __call__(self, seg, proj, p, q, contacts, mask=None):
-        h, w = seg.shape; Rk = wxyz_to_R(q); mk = silhouette(self.obj, p, Rk, proj, w, h) if mask is None else mask; n = int(mk.sum())
-        vis = float((seg[mk] == self.oid).sum()) / n if n else 0.0
+        """mask: (in-image silhouette, whole silhouette area) as silhouette() returns it, if already computed."""
+        h, w = seg.shape; Rk = wxyz_to_R(q); mk, n = silhouette(self.obj, p, Rk, proj, w, h) if mask is None else mask
+        vis = float((seg[mk] == self.oid).sum()) / n if n else 0.0        # visible / whole silhouette (outside the image: not visible)
         ok = None
         for c in contacts:                                      # contact points (world) that carry a force this frame
             uv = proj(c); good = False
@@ -105,7 +111,8 @@ class ViewMeter:
                 x, y = int(uv[0]), int(uv[1]); patch = seg[max(0, y - 2):y + 3, max(0, x - 2):x + 3]
                 good = float(np.isin(patch, self.arm).mean()) <= 0.5
             ok = good if ok is None else (ok and good)
-        return dict(vis=vis, robot=float(np.isin(seg, self.robot).mean()), bg=float((seg == 0).mean()), contact_ok=ok)
+        return dict(vis=vis, inframe=float(mk.sum()) / n if n else 0.0, robot=float(np.isin(seg, self.robot).mean()), bg=float((seg == 0).mean()),
+                    contact_ok=ok)
 
 
 def _overlap(a, b):
@@ -173,7 +180,10 @@ def choose_views(S, robot, dwell, max_switch=2):
     Returns the per-frame camera index and the per-camera single-camera scores."""
     C, F = S.shape
     single = np.percentile(S, 10, axis=1) - 0.5 * np.maximum(0.0, robot.mean(1) - 0.25)    # worst decile, arm not filling the view
-    j0 = int(next(j for j in range(C) if single[j] >= single.max() - TIE_TOL))
+    # near-ties: fewest frames below VIS_OK first (a short full occlusion, e.g. the last 5 % of the clip, does not move the
+    # worst decile), then the preference order
+    near = [j for j in range(C) if single[j] >= single.max() - TIE_TOL]; low = (S < VIS_OK).mean(1)
+    j0 = int(min(near, key=lambda j: (round(float(low[j]), 3), j)))
     seq = np.full(F, j0)
     if np.percentile(S[j0], 10) >= VIS_OK or F < 2 * dwell or max_switch < 1:
         return seq, single
@@ -336,8 +346,8 @@ def main():
         else:
             name = shown[int(seq[j])]; rgb, seg = grab(full[name]); sp = Image.fromarray(rgb)
         used.append(name); pj = projs[name]
-        mk = silhouette(obj, tr["p"][k], wxyz_to_R(tr["q"][k]), pj, PW, PH)
-        meas.append(meter(seg, pj, tr["p"][k], tr["q"][k], frame_contacts(tr, k), mask=mk))
+        mk, area = silhouette(obj, tr["p"][k], wxyz_to_R(tr["q"][k]), pj, PW, PH)
+        meas.append(meter(seg, pj, tr["p"][k], tr["q"][k], frame_contacts(tr, k), mask=(mk, area)))
         d = ImageDraw.Draw(sp)
         if tpath is not None and a.view != "legacy":       # the teacher's object path (same start), dashed, for comparison
             OV.dashed(d, [pj(x) for x in tpath[::3]], (120, 116, 108), w=2)
@@ -408,6 +418,7 @@ def main():
     switches = int(sum(x != y for x, y in zip(used[:-1], used[1:])))
     view = dict(mode=a.view, cameras=list(dict.fromkeys(used)), switches=switches, frames=len(used),
                 frac_vis70=float((vis >= VIS_OK).mean()), vis_p10=float(np.percentile(vis, 10)), vis_mean=float(vis.mean()),
+                inframe_min=float(min(m["inframe"] for m in meas)),
                 frac_contact_ok=float(np.mean(cok)) if cok else None, n_contact_frames=len(cok),
                 robot_px_mean=float(np.mean([m["robot"] for m in meas])), bg_px_max=float(max(m["bg"] for m in meas)),
                 single_scores=None if single is None else {n: float(single[i]) for i, n in enumerate(score_cams)},
