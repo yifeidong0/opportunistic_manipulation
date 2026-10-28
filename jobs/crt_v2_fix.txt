@@ -1,0 +1,15 @@
+c2f_box_tip_push_wall_goal_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_wall --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2f_box_tip_push_wall_roles_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_wall --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2f_box_tip_push_wall_subgoals_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_wall --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2f_box_tip_push_wall_traj_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_wall --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2f_box_tip_push_wall_all_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_wall --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2f_box_tip_push_corner_goal_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_corner --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2f_box_tip_push_corner_roles_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_corner --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2f_box_tip_push_corner_subgoals_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_corner --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2f_box_tip_push_corner_traj_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_corner --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2f_box_tip_push_corner_all_s0 6G -- python scripts/crt/plan.py --task box_tip --student push_corner --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2f_box_flip_push_corner_goal_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_corner --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2f_box_flip_push_corner_roles_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_corner --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2f_box_flip_push_corner_subgoals_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_corner --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2f_box_flip_push_corner_traj_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_corner --arm traj --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
+c2f_box_flip_push_corner_all_s0 6G -- python scripts/crt/plan.py --task box_flip --student push_corner --arm all --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4
