@@ -312,6 +312,34 @@ def search(obj, p0, R0, fixtures, task, depth=3, can_grasp=False, max_nodes=5000
     return out
 
 
+def direct(obj, p0, R0, fixtures, task, depth=None, can_grasp=False):
+    """Ablation no_search: no transition search and no resting-state primitives, one action straight from the start to the
+    goal: orientation slerped to the goal's up-axis class by the minimal rotation (as the carry action; upside down: about
+    world x), the position linear to the goal point, every pose resting on its support (_settle: lowest point on the table
+    or the platform it stands on; fixtures in the way are not avoided), min-jerk progress, DUR_PIVOT per 90 deg or
+    DUR_SLIDE per 10 cm, whichever is longer. A push variant (and a grasp variant if the effector can grasp). [] if the end
+    pose misses the goal. depth: unused (search() signature)."""
+    import time
+    from scipy.spatial.transform import Slerp
+    t0 = time.time(); g = TASKS[task]["goal"]; Rg = R0; out = []
+    if "up" in g:
+        u = R0.apply(np.asarray(g["up"], float)); ax = np.cross(u, [0, 0, 1.0])
+        Rg = (R.from_rotvec(ax / np.linalg.norm(ax) * np.arccos(np.clip(u[2], -1, 1))) if np.linalg.norm(ax) > 1e-6 else (R.identity() if u[2] > 0 else R.from_rotvec([np.pi, 0, 0]))) * R0
+    gp = goal_point(task, p0); p1 = np.array([gp[0], gp[1], p0[2]]) if gp is not None else np.asarray(p0, float).copy()
+    ang = (Rg * R0.inv()).magnitude(); L = float(np.linalg.norm(p1[:2] - np.asarray(p0)[:2]))
+    n = max(8, int(max(DUR_PIVOT * ang / (np.pi / 2), DUR_SLIDE * L / 0.1) * NPTS)); sv = P.min_jerk(np.linspace(0, 1, n))
+    Rs = Slerp([0, 1], R.concatenate([R0, Rg]))(sv); Pp = np.asarray(p0, float) + np.outer(sv, p1 - np.asarray(p0, float))
+    Pp = np.array([_settle(obj, Pp[i], Rs[i], fixtures) for i in range(n)]); Pp, Pq = P._path(Pp, Rs)
+    if evaluate(task, Pp[-1], Pq[-1])["success"]:
+        kw = dict(type="direct", angle=float(ang), path=(Pp, Pq), p1=Pp[-1].copy(), R1=Rg)
+        out = [[Action(kw, kind="push")]] + ([[Action(kw, kind="grasp")]] if can_grasp else [])
+    st = dict(nodes=len(out), expanded=1, states=1, depth_reached=1, cut=False, goal_paths=int(bool(out)), sequences=len(out),
+              time_s=round(time.time() - t0, 2), direct=True)
+    LAST_SEARCH.clear(); LAST_SEARCH.update(st)
+    print("direct (no search): %.0f deg, %.1f cm, %d samples -> %d sequences" % (np.degrees(ang), 100 * L, n, len(out)), flush=True)
+    return out
+
+
 def describe(seq, kinds=True):
     """One line per sequence; a pivot merged over several edges shows its parts (97+83), a grasp-driven pivot [grasp]."""
     out = []
@@ -328,7 +356,7 @@ def describe(seq, kinds=True):
     return " -> ".join(out)
 
 
-ABSTRACT = dict(pivot="pivot", climb="pivot", slide="slide", carry="carry", follow="follow")
+ABSTRACT = dict(pivot="pivot", climb="pivot", slide="slide", carry="carry", follow="follow", direct="follow")
 
 
 def rank(seqs, arm, teacher):
@@ -427,6 +455,89 @@ def allocate(obj, eff, ref, segs, seq, fixtures, top=4):
                 pr = scr.pairs[g]; k0 = ks[int(np.argmax(C[:, g] < INF / 10))]
                 cands.append(dict(kind="grasp", g=int(g), p_obj=(0.5 * (pr["p1"] + pr["p2"])).tolist(), axis_obj=(pr["p2"] - pr["p1"]).tolist(),
                                   psi=float(scr.grasp_psi[k0, g]), lp=float(mc[g])))
+        out.append(cands)
+    return out, scr
+
+
+class GeomScreen(Screen):
+    """Screen without the wrench LP (ablation no_lp): per keyframe only the reference's fixture check (ref_ok) and the
+    geometry of every (patch, face) push and grasp pair (reach, approach direction, effector collisions: geometry_ok)."""
+
+    def run(self, verbose=False):
+        from bdex.gct.planner import _open_jaw_body
+        nk, A = len(self.kt), self.atlas; nP, nF, nG = len(A["p"]), len(self.eff.faces), len(self.pairs)
+        self.push_ok = np.zeros((nk, nP, nF), bool); self.push_psi = np.zeros((nk, nP, nF)); self.n_w = np.zeros((nk, nP, 3))
+        self.grasp_ok = np.zeros((nk, nG), bool); self.grasp_psi = np.zeros((nk, nG)); self.ref_ok = np.ones(nk, bool)
+        for k in range(nk):
+            i_ = self.ki[k]; p, Rm = self.ref["pos"][i_], wxyz_to_R(self.ref["quat"][i_]); self._cur = (Rm, p)
+            if self.fixtures and in_boxes(Rm.apply(self.obj.hull_pts) + p, self.fixtures, -0.007).any():
+                self.ref_ok[k] = False
+            for i in range(nP):
+                x = Rm.apply(A["p"][i]) + p; n = Rm.apply(A["n"][i]); self.n_w[k, i] = n
+                for j, face in enumerate(self.eff.faces):
+                    for psi in (0.0, 1.2, -1.2, np.pi / 2, -np.pi / 2, np.pi):
+                        pt, Rt = self.eff.tcp_from_contact(face, x, -n, psi)
+                        if self.geometry_ok(pt, Rt, face["p"]):
+                            self.push_ok[k, i, j] = True; self.push_psi[k, i, j] = psi; break
+            for g, pr in enumerate(self.pairs):
+                xi = Rm.apply(pr["p1"]) + p; xj = Rm.apply(pr["p2"]) + p; body = _open_jaw_body(self.eff, pr["w"])
+                for psi in (0.0, 1.0, -1.0, 2.0, -2.0, np.pi):
+                    pt, Rt = self.eff.tcp_grasp(0.5 * (xi + xj), xj - xi, psi)
+                    if self.geometry_ok(pt, Rt, None, body):
+                        self.grasp_ok[k, g] = True; self.grasp_psi[k, g] = psi; break
+        return self
+
+
+def motion_dir(a):
+    """Direction an action moves the object (ablation no_lp): a tip's direction, a slide's, else the object's net
+    displacement over the path (None below 1 cm)."""
+    if a["type"] == "pivot":
+        d = np.asarray(a["dir"], float)
+    elif a["type"] == "slide":
+        d = np.array([*a["dxy"], 0.0])
+    else:
+        d = np.asarray(a["path"][0][-1], float) - a["path"][0][0]
+        if np.linalg.norm(d) < 0.01:
+            return None
+    return d / np.linalg.norm(d)
+
+
+def allocate_geom(obj, eff, ref, segs, seq, fixtures, top=4, rng=None):
+    """allocate() without the wrench LP (ablation no_lp). Push: (patch, face) pairs feasible by geometry alone at >= 80 %
+    of the action's keyframes, ranked by the alignment cos(push direction -n, motion_dir) at the action's first keyframe
+    (rounded to 0.05, so the patches of one face tie), ties in random order (rng); at most 2 per effector face, `top` kept
+    (no motion direction: all tie). Grasp: feasible pairs in random order. psi: the screen's at the first feasible keyframe."""
+    rng = np.random.default_rng(0) if rng is None else rng
+    scr = GeomScreen(obj, eff, ref, fixtures, s=3.0).run()
+    out = []
+    for (t0, t1), a in zip(segs, seq):
+        ks = np.nonzero((scr.kt >= t0 - 1e-6) & (scr.kt <= t1 + 1e-6))[0]
+        if len(ks) == 0:
+            ks = np.array([int(np.argmin(np.abs(scr.kt - t0)))])
+        cands = []
+        if not scr.ref_ok[ks].all():
+            out.append(cands); continue
+        if a["kind"] == "push":
+            ok = scr.push_ok[ks].mean(0) >= 0.8; d = motion_dir(a)                       # (patch, face)
+            al = np.zeros(ok.shape[0]) if d is None else np.round((-scr.n_w[ks[0]] @ d) / 0.05) * 0.05
+            I, F = np.nonzero(ok); order = np.lexsort((rng.random(len(I)), -al[I])) if len(I) else []
+            per_face = {}
+            for o_ in order:
+                i, f = int(I[o_]), int(F[o_])
+                if len(cands) >= top:
+                    break
+                if per_face.get(f, 0) >= 2:
+                    continue
+                per_face[f] = per_face.get(f, 0) + 1
+                A = scr.atlas; k0 = ks[int(np.argmax(scr.push_ok[ks, i, f]))]
+                cands.append(dict(kind="push", i=i, face=f, p_obj=A["p"][i].tolist(), n_obj=A["n"][i].tolist(), psi=float(scr.push_psi[k0, i, f]),
+                                  spread=float(A["spread"][i]), lp=None, align=float(al[i])))
+        else:
+            ok = np.flatnonzero(scr.grasp_ok[ks].mean(0) >= 0.8)
+            for g in rng.permutation(ok)[:top]:
+                pr = scr.pairs[g]; k0 = ks[int(np.argmax(scr.grasp_ok[ks, g]))]
+                cands.append(dict(kind="grasp", g=int(g), p_obj=(0.5 * (pr["p1"] + pr["p2"])).tolist(), axis_obj=(pr["p2"] - pr["p1"]).tolist(),
+                                  psi=float(scr.grasp_psi[k0, g]), lp=None))
         out.append(cands)
     return out, scr
 
