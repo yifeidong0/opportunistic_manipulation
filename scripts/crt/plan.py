@@ -10,6 +10,14 @@ Arms (what the planner gets from the teacher; the goal is always given and alway
             with a reserved slot: screened first, kept (as candidate 0) if its contacts are LP-feasible, the other k_seq - 1
             slots from the goal ranking; otherwise all k_seq from the ranking (search.json "follow": screened / feasible / kept)
   all       roles + subgoals + traj
+Physics-teacher arms (hypothesis C, bdex.crt.teacher_physics): object-environment constraints, transition conditions, hand
+wrench and force redistribution extracted from the teacher demonstration (the same code on the student rollouts):
+  constraints  ranking by the planned pivot / support geometry (object frame) vs the teacher's + LP contact allocation biased
+               toward the teacher's line of action and force direction (object frame)
+  wrench       + CEM term 0.5 * 3 * (1 - sim_wrench): hand force direction and environment weight share over progress
+  transitions  + CEM term 0.5 * 3 * (1 - sim_transitions): object state (tilt, COM margin) at the mode changes
+  physics      constraints + wrench + transitions (the two CEM terms averaged: at most 1.5, as J_contact)
+Every run logs the physics similarities of its held-out rollouts (heldout.json phys_*; existing arms unchanged otherwise).
 Success = goal reached at rest without explosion / fall and without a sustained unsafe force (goal_success: force ignored).
 Noisy starts (CEM, robust selection, held-out) are rejection-sampled to >= 1 mm clearance from every fixture the object
 does not rest on. Robust-selection and held-out seeds are fixed, so every arm of a student gets the same starts there; CEM
@@ -39,6 +47,7 @@ from pathlib import Path
 import numpy as np
 
 from bdex.crt import planner as PL
+from bdex.crt import teacher_physics as TP
 from bdex.crt.modes import signature, stored_frames, track_contacts
 from bdex.crt.student import STUDENTS, Pool, phase_signatures, role_signatures, score, student_fixtures
 from bdex.crt.tasks import TASKS, start_pose
@@ -123,7 +132,7 @@ def follow_action(teacher):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--task", required=True); ap.add_argument("--student", required=True)
-    ap.add_argument("--arm", default="goal", choices=["goal", "roles", "subgoals", "traj", "all"]); ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--arm", default="goal", choices=["goal", "roles", "subgoals", "traj", "all"] + list(TP.ARMS)); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--pop", type=int, default=16); ap.add_argument("--iters", type=int, default=5); ap.add_argument("--elite", type=int, default=4)
     ap.add_argument("--workers", type=int, default=4); ap.add_argument("--heldout", type=int, default=12); ap.add_argument("--depth", type=int, default=0, help="search depth (0: per task, see DEPTH)")
     ap.add_argument("--k-seq", type=int, default=4); ap.add_argument("--tag", default="")
@@ -149,29 +158,35 @@ def main():
     tj_f = TEACH / a.task / "teacher.json"
     valid = tj_f.exists() and json.loads(tj_f.read_text())["eval"]["success"]       # only a demonstration that reaches the goal
     teacher = teacher_info(a.task) if valid else None
+    TP.attach(teacher, a.task, a.arm)                                               # physics description (hypothesis C)
     if a.arm != "goal" and teacher is None:
         (out / "heldout.json").write_text(json.dumps(dict(summary=dict(success_rate=0.0, n=0, n_heldout=a.heldout, note="no valid teacher for this task", **stages()), rollouts=[], wall_clock_s=0.0)))
         print("HELDOUT", a.task, a.student, a.arm, "no valid teacher"); return
-    use = {"goal": (), "roles": ("contact",), "subgoals": (), "traj": ("ref",), "all": ("contact", "ref")}[a.arm]
+    use = {"goal": (), "roles": ("contact",), "subgoals": (), "traj": ("ref",), "all": ("contact", "ref"), **{k: v["use"] for k, v in TP.ARMS.items()}}[a.arm]
     p0, q0 = start_pose(a.task, obj); R0 = wxyz_to_R(q0)
     noisy = lambda noise, seed, info=None: start_pose(a.task, obj, noise=noise, seed=seed, fixtures=fx, info=info)   # >= 1 mm clear
     # ---------------- 1. transition search over resting states
     lap("setup"); t0 = time.time()
     seqs = (PL.direct if a.ablate == "no_search" else PL.search)(obj, p0, R0, fx, a.task, depth=a.depth, can_grasp=eff.can_grasp)
-    ranked = PL.rank(seqs, a.arm, teacher); n_found = len(ranked)
+    ranked = TP.rank(seqs, a.arm, teacher, obj, fx) if a.arm in TP.ARMS else PL.rank(seqs, a.arm, teacher); n_found = len(ranked)
     print("search: %d sequences reach the goal (%.1f s)" % (n_found, time.time() - t0), flush=True)
     lap("search")
     arng = np.random.default_rng(10 ** 4 + a.seed)     # no_lp tie-breaks: own stream, the run's rng stays as in the full pipeline
 
     def screen(seq):
         t_, pos, quat, segs = PL.program_path(seq, p0, R0)
-        alloc = (lambda *x: PL.allocate_geom(*x, rng=arng)) if a.ablate == "no_lp" else PL.allocate
-        cands, _ = alloc(obj, eff, PL.make_ref(t_, pos, quat), segs, seq, fx)
+        bias = TP.alloc_bias(teacher, a.arm, pos, quat, segs)                      # None outside the constraints / physics arms
+        if a.ablate == "no_lp":
+            cands, _ = PL.allocate_geom(obj, eff, PL.make_ref(t_, pos, quat), segs, seq, fx, rng=arng)
+        else:
+            cands, _ = PL.allocate(obj, eff, PL.make_ref(t_, pos, quat), segs, seq, fx, bias=bias)
+        if bias is not None:
+            bias_log.append(dict(seq=PL.describe(seq), actions=bias.log))
         return cands, all(len(c) for c in cands)
     # contact-role allocation as a filter: down the ranked list, keep the first k_seq sequences whose every action has an
     # LP- and geometry-feasible robot contact (at most 12 screened). traj / all: the teacher's path has a reserved slot
     # (screened first; if feasible it is candidate 0 and the list fills k_seq - 1 slots), so it is never ranked out
-    kept, screened, follow = [], 0, None
+    kept, screened, follow, bias_log = [], 0, None, []
     if a.arm in ("traj", "all"):
         fseq = [follow_action(teacher)]; cands, ok_ = screen(fseq); screened += 1
         follow = dict(screened=True, feasible=bool(ok_), kept=bool(ok_))
@@ -195,6 +210,8 @@ def main():
                       search_stats=dict(PL.LAST_SEARCH), ablate=a.ablate)           # nodes, states expanded, cut by max_nodes
     if follow is not None:
         log_search["follow"] = follow                   # n_reaching_goal counts search sequences only (v1: + follow)
+    if a.arm in TP.ARMS:
+        log_search.update(teacher_phys=TP.compact(teacher["phys"]), constraint_dist=TP.rank_log(seqs, teacher, obj, fx), alloc_bias=bias_log)
     # ---------------- 2.-3. contact-role allocation (LP) and transition validation (short rollouts)
     progs, val_log = [], []
     jobs, meta = [], []
@@ -257,7 +274,7 @@ def main():
         plans = [PL.build_plan(X[i], live[bs[i]]["segs"], contacts[bs[i]], obj) for i in range(a.pop)]
         starts = [noisy(0.5, int(rng.integers(1 << 30))) for _ in range(a.pop)]
         trs = pool.run([(plans[i], {k: live[bs[i]]["ref"][k] for k in ("t", "pos", "quat")}, starts[i], int(rng.integers(1 << 30))) for i in range(a.pop)])
-        res = [score(a.task, tr, obj, teacher, use) for tr in trs]
+        res = [TP.score(a.task, tr, obj, teacher, use, fx) for tr in trs]
         C = np.array([r[0] for r in res])
         for i, (c_, o_) in enumerate(res):
             if o_["success"] and first_success is None:
@@ -274,7 +291,7 @@ def main():
         if C[i] < best[0]:
             best = (float(C[i]), X[i].copy(), int(bs[i]), res[i][1])
         log.append(dict(iter=it, cost=C.tolist(), seq=bs.tolist(), success=[r[1]["success"] for r in res], goal_success=[r[1]["goal_success"] for r in res], fail=[r[1]["fail"] for r in res],
-                        role_sim=[r[1].get("role_sim") for r in res], best=best[0], phases=[phases_of(tr, r[1]) for tr, r in zip(trs, res)]))
+                        role_sim=[r[1].get("role_sim") for r in res], best=best[0], phases=[phases_of(tr, r[1]) for tr, r in zip(trs, res)], **TP.log_fields(res)))
         print("iter %d best %.2f succ %d/%d  (best: %s, seq %d)" % (it, best[0], sum(r[1]["success"] for r in res), a.pop,
               {k: (round(v, 2) if isinstance(v, float) else v) for k, v in best[3]["eval"].items()}, best[2]), flush=True)
     NR["cem"] = a.pop * len(log)
@@ -291,7 +308,7 @@ def main():
         for k in range(3):
             jobs.append((PL.build_plan(x, live[b]["segs"], contacts[b], obj), {kk: live[b]["ref"][kk] for kk in ("t", "pos", "quat")}, rs_starts[k], 77 + k))
     trs = pool.run(jobs); NR["robust"] = len(jobs)
-    rs = [score(a.task, tr, obj, teacher, use) for tr in trs]; rc = np.array([r[0] for r in rs]).reshape(len(cand), 3).mean(1)
+    rs = [TP.score(a.task, tr, obj, teacher, use, fx) for tr in trs]; rc = np.array([r[0] for r in rs]).reshape(len(cand), 3).mean(1)
     robust_first = next((i + 1 for i, r in enumerate(rs) if r[1]["success"]), None)
     rob_log = dict(success=[r[1]["success"] for r in rs], goal_success=[r[1]["goal_success"] for r in rs], phases=[phases_of(tr, r[1]) for tr, r in zip(trs, rs)])
     j = int(np.argmin(rc)); x_b, b_b = cand[j][1], cand[j][2]
@@ -301,7 +318,8 @@ def main():
     hinfo = [{} for _ in range(a.heldout)]; hstarts = [noisy(1.0, 10 ** 6 + k, hinfo[k]) for k in range(a.heldout)]
     trs = pool.run([(best_plan, ref_b, hstarts[k], 10 ** 6 + k) for k in range(a.heldout)] + [(best_plan, ref_b, (p0, q0), 0)])
     pool.close(); NR["heldout"] = a.heldout + 1
-    H = [score(a.task, tr, obj, teacher, use)[1] for tr in trs[:-1]]; nom = score(a.task, trs[-1], obj, teacher, use)[1]
+    H = [TP.score(a.task, tr, obj, teacher, use, fx)[1] for tr in trs[:-1]]; nom = TP.score(a.task, trs[-1], obj, teacher, use, fx)[1]
+    phys = TP.annotate(H, trs, obj, teacher, fx); TP.annotate([nom], trs[-1:], obj, teacher, fx)     # physics similarities, every arm (logged)
     for h, (sp, sq), inf in zip(H, hstarts, hinfo):     # the start actually used (render_student replays it)
         h.update(start_p=np.asarray(sp).tolist(), start_q=np.asarray(sq).tolist(), start_clearance_mm=inf["clearance_mm"], start_draws=inf["draws"])
     mean = lambda k: float(np.mean([h.get(k, np.nan) for h in H])) if teacher else None
@@ -315,7 +333,7 @@ def main():
                 rollouts_search=n_search, rollouts_to_first_success=first_success, cem_rollouts_to_first_success=cem_first, validation_rollouts=n_val,
                 start_clearance_min_mm=min([i["clearance_mm"] for i in hinfo if i["clearance_mm"] is not None], default=None),
                 robust_rollouts_to_first_success=robust_first,      # _any: validation + CEM (+ robust if CEM had none; no_cem)
-                rollouts_to_first_success_any=first_success if first_success is not None else (n_val + NR["cem"] + robust_first if robust_first else None))
+                rollouts_to_first_success_any=first_success if first_success is not None else (n_val + NR["cem"] + robust_first if robust_first else None), **phys)
     lap("heldout"); summ.update(stages())
     (out / "cem.json").write_text(json.dumps(dict(log=log, robust=dict(costs=rc.tolist(), chosen=j, **rob_log)), default=float))
     (out / "best.json").write_text(json.dumps(dict(plan=best_plan, sequence=PL.describe(live[b_b]["seq"]), seq_index=b_b, validated=live[b_b]["validated"],

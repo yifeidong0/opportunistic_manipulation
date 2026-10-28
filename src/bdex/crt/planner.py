@@ -415,14 +415,17 @@ def make_ref(t, pos, quat):
     return dict(t=t, pos=pos, quat=quat, v=v, w=w, a=a, alpha=al, manip=np.ones(len(t), bool), W=np.zeros((len(t), 6)))
 
 
-def allocate(obj, eff, ref, segs, seq, fixtures, top=4):
+def allocate(obj, eff, ref, segs, seq, fixtures, top=4, bias=None):
     """Robot contact per action from the wrench LP + geometry screen: best `top` (patch, face) for pushes or grasp pairs,
     by mean screen cost over the action's keyframes (feasible at >= 80 % of them; the wrist angle psi is the one the screen
     found at the first feasible keyframe). An action whose object path enters a fixture (Screen.ref_ok: the teacher's path
-    followed through a student's wall) gets no contact."""
+    followed through a student's wall) gets no contact. bias(j, scr) -> (per patch, per grasp pair): added to the mean cost
+    of the feasible candidates when ordering them (feasibility unchanged; bdex.crt.teacher_physics.alloc_bias): the first
+    top - 1 candidates by the biased cost, the last slot keeps the LP's own best (a fallback for transition validation)."""
     scr = Screen(obj, eff, ref, fixtures, s=3.0).run()
     out = []
-    for (t0, t1), a in zip(segs, seq):
+    for j, ((t0, t1), a) in enumerate(zip(segs, seq)):
+        bj = None if bias is None else bias(j, scr)
         ks = np.nonzero((scr.kt >= t0 - 1e-6) & (scr.kt <= t1 + 1e-6))[0]
         if len(ks) == 0:
             ks = np.array([int(np.argmin(np.abs(scr.kt - t0)))])
@@ -433,28 +436,33 @@ def allocate(obj, eff, ref, segs, seq, fixtures, top=4):
             C = scr.push_cost[ks]                                   # (k, patch, face)
             ok = (C < INF / 10).mean(0) >= 0.8
             mc = np.where(ok, np.where(C < INF / 10, C, 5.0).mean(0), INF)
-            per_face = {}
-            for idx in np.argsort(mc, axis=None):              # diverse candidates: at most 2 per effector face
-                if len(cands) >= top:
-                    break
-                i, f = np.unravel_index(idx, mc.shape)
-                if mc[i, f] >= INF / 10:
-                    break
-                if per_face.get(int(f), 0) >= 2:
-                    continue
-                per_face[int(f)] = per_face.get(int(f), 0) + 1
-                A = scr.atlas; k0 = ks[int(np.argmax(C[:, i, f] < INF / 10))]          # push_psi is 0 where infeasible
-                cands.append(dict(kind="push", i=int(i), face=int(f), p_obj=A["p"][i].tolist(), n_obj=A["n"][i].tolist(),
-                                  psi=float(scr.push_psi[k0, i, f]), spread=float(A["spread"][i]), lp=float(mc[i, f])))
+            per_face, seen = {}, set()                              # diverse candidates: at most 2 per effector face
+            passes = [(np.argsort(mc, axis=None), top, True)] if bj is None else [
+                (np.argsort(np.where(mc < INF / 10, mc + bj[0][:, None], INF), axis=None), top - 1, True), (np.argsort(mc, axis=None), top, False)]
+            for order, n_max, diverse in passes:
+                for idx in order:
+                    if len(cands) >= n_max:
+                        break
+                    i, f = np.unravel_index(idx, mc.shape)
+                    if mc[i, f] >= INF / 10:
+                        break
+                    if (i, f) in seen or (diverse and per_face.get(int(f), 0) >= 2):
+                        continue
+                    per_face[int(f)] = per_face.get(int(f), 0) + 1; seen.add((i, f))
+                    A = scr.atlas; k0 = ks[int(np.argmax(C[:, i, f] < INF / 10))]          # push_psi is 0 where infeasible
+                    cands.append(dict(kind="push", i=int(i), face=int(f), p_obj=A["p"][i].tolist(), n_obj=A["n"][i].tolist(),
+                                      psi=float(scr.push_psi[k0, i, f]), spread=float(A["spread"][i]), lp=float(mc[i, f]),
+                                      **({} if bj is None else dict(bias=float(bj[0][i])))))
         else:
             C = scr.grasp_cost[ks]; ok = (C < INF / 10).mean(0) >= 0.8
             mc = np.where(ok, np.where(C < INF / 10, C, 5.0).mean(0), INF)
-            for g in np.argsort(mc)[:top]:
+            order = np.argsort(mc)[:top] if bj is None else list(dict.fromkeys(list(np.argsort(np.where(mc < INF / 10, mc + bj[1], INF))[:top - 1]) + list(np.argsort(mc)[:top])))[:top]
+            for g in order:
                 if mc[g] >= INF / 10:
                     break
                 pr = scr.pairs[g]; k0 = ks[int(np.argmax(C[:, g] < INF / 10))]
                 cands.append(dict(kind="grasp", g=int(g), p_obj=(0.5 * (pr["p1"] + pr["p2"])).tolist(), axis_obj=(pr["p2"] - pr["p1"]).tolist(),
-                                  psi=float(scr.grasp_psi[k0, g]), lp=float(mc[g])))
+                                  psi=float(scr.grasp_psi[k0, g]), lp=float(mc[g]), **({} if bj is None else dict(bias=float(bj[1][g])))))
         out.append(cands)
     return out, scr
 
