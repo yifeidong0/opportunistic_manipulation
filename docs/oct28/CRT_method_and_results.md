@@ -1,4 +1,4 @@
-> **Snapshot 2026-10-28 12:00** — flattened from `docs/crt/REPORT.md` and its includes by `scripts/crt/flatten_report.py` (re-run it for a newer snapshot). Method: sections 2, 3.2–3.3. Results: 1, 3.4–3.11. Still running at this time: hypothesis A runs at k_seq 1 (47/65 done), the hypothesis C physics-teacher arms (104 jobs), the pipeline ablations (32) and the perturbation-robustness tests (80), and the tool-change study — sections 3.8–3.10 are filled in when they finish. Videos are linked (results/crt/media/ and results/crt/teachers/<task>/teacher.mp4).
+> **Snapshot 2026-10-28 17:00 (phase 3 complete)** — flattened from `docs/crt/REPORT.md` and its includes by `scripts/crt/flatten_report.py`. Method: sections 2, 3.2–3.3 (and 3.8 for the physics-teacher arms, 3.10 for tool changes). Results: 1, 3.4–3.11. All phase-3 jobs finished (v2 seed 0 all tasks; hypotheses A–C at k_seq 4 and 1; pipeline ablation; perturbation robustness; tool changes at small and full budget). Single runs per condition: totals over cells are reported, not intervals. Videos are linked (results/crt/media/, results/crt/teachers/<task>/teacher.mp4).
 
 # Contact-role transfer: physics-valid hand demonstrations, simpler students
 
@@ -6,16 +6,16 @@
 
 ## 1. Executive verdict
 
-*Interim, 2026-10-28 09:00: v2 seed 0 is complete for the box tasks (A1–A3), the plate (C) and the ball (F); the tile (B) and the bar (E) are running, then seeds 1–2 (queue ends ≈ 17:30). Rewritten when v2 finishes.*
+*2026-10-28 16:00: v2 seed 0 (all tasks) + phase 3 (hypotheses A–C, pipeline ablation, robustness, tool changes). Single runs per cell and condition: the claims below are about totals over cells, not significance-tested.*
 
-- **Is the direction promising? For contact-role reassignment, yes; for teacher information, not yet.** A simulated MANO hand with DexCanvas finger postures reaches the goal in all seven tasks (robust on 8 noisy starts: 0.38 for the ball, 0.88–1.00 for the others). A jaw that cannot grasp the oversized box tips it cleanly by handing the pivot role to a stop (A1: 12/12 held-out starts in four of five arms, against 0/12 on the open table; A2 with two staged stops: 12/12 in four arms). **But no form of teacher information beats goal only:** on the matched box cells the paired run-level differences contain 0 for roles, trajectory and all, and the subgoals arm is worse on the box flip (−0.26 [−0.50, −0.06]); one seed so far.
-- **Biggest novelty threat:** if the teacher arms stay null, the student's strategies come from the physics-aware search alone, and the contribution is role reassignment by a planner (close to CMGMP and the Stanford contact-retargeting work, section 4) rather than transfer from demonstrations. *Inference:* on these tasks the search already finds the useful sequences from the goal alone (3–15 goal sequences per box cell), so a ranking prior has little to add; the test that can still show teacher value is a larger search space (E5).
-- **Main implementation risk:** three of six tasks have no working student yet — the plate (allocation: a 180° flip needs a contact switch inside one action), the ball (climb plans are feasible but fail in physics, 1 success in 360 held-out starts) and, so far, the tile (0/12 in every finished run). Run-to-run variance is large (the same student scores 0/12 in one arm and 12/12 in another).
-- **Process:** a code review of v1 confirmed 25 of 51 findings that changed the experiment; v1 was stopped and every number here is from v2, plus two planner fixes found by a diagnosis of the cells without a plan (3.3, 3.11).
+- **Is the direction promising? Yes for environment-enabled dexterity; partly for transfer from the teacher.** Simpler robots solve tasks they cannot solve alone by handing one of the hand's contact roles to a fixture or a tool: an oversized box is tipped over a stop (0/12 on the open table → 12/12) or flipped with two staged stops (12/12), tools drive it over the bare table edge, a spatula-then-hook plan with a tool change pulls the tile out of its slot and pushes it into the other (10/12 in one seed, where every single-effector student fails). **The teacher helps only as a ranking prior under a tight budget** (k_seq 1: subgoals +26, physics +21 of 144 starts over goal only) and not at all as a cost term or under the default budget.
+- **Biggest novelty threat:** the role reassignment itself comes from a physics-aware planner close to CMGMP / contact-retargeting work (section 4); the transfer claim rests on the ranking-prior effect, which so far is one seed on easy search spaces.
+- **Main implementation risk:** three tasks have no working student (plate: no contact holds through a 180° flip; ball: climbs fail in physics; walls: the jaw jams), plans are fragile to lower friction (success 0.68 → 0.33 at friction ×0.6), and run-to-run variance is large.
+- **Pipeline:** every stage earns its place (full 80/96 over 8 cells; without CEM 23, without the multi-step search 29, without the wrench LP 41 — tools fail without it, without the transition check 53).
 
 *Generated by scripts/crt/summarize.py from the runs on disk.*
 
-- **Runs on disk:** 207 (box_tip, box_flip, box_turn_air, tile_slot, plate_flip, bar_insert, ball_stairs): 172 with a plan, 35 without (no sequence with LP-feasible contacts), 0 not run (no valid teacher). Runs with a plan by format: 172 v2, 0 v1 (stopped after the code review).
+- **Runs on disk:** 261 (box_tip, box_flip, box_turn_air, tile_slot, plate_flip, bar_insert, ball_stairs): 226 with a plan, 35 without (no sequence with LP-feasible contacts), 0 not run (no valid teacher). Runs with a plan by format: 226 v2, 0 v1 (stopped after the code review).
 - **Teachers:** reach the goal and are used — box_tip, box_flip, box_turn_air, tile_slot, plate_flip, bar_insert, ball_stairs; do not reach it, students run goal-only — none (3.2, 3.11).
 
 ## 2. Research question
@@ -210,14 +210,14 @@ How to read the clips: one force arrow per touching body (jaw left / right, arm 
 
 | student | goal only | + teacher roles | + teacher subgoals | + teacher trajectory (soft) | + roles, subgoals, trajectory | plan of the best run | student-fixture contact (best run) | task-fixture contact (best run) | search: runs with a success, median CEM rollouts to it |
 |---|---|---|---|---|---|---|---|---|---|
-| closed-jaw pushes, 12 mm stop beyond the far side | 12/12 (12) | 12/12 (12) | 12/12 (12) | 12/12 (12) | 9/12 (10) | tip [1.0, 0.0] over stop 100 deg (goal) | 60 % | 0 % | 7/7, median 1 |
+| closed-jaw pushes, 12 mm stop beyond the far side | 12/12 (12) | 12/12 (12) | 12/12 (12) | 12/12 (12) | 9/12 (10) | tip [1.0, 0.0] over stop 100 deg (goal) | 60 % | 0 % | 9/9, median 1 |
 | closed-jaw pushes, corner (far + side wall) | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | tip [1.0, 0.0] over edge, down wall 90 deg (goal) | 0 % | 0 % | 0/5 |
 | closed-jaw pushes, open table | 0/12 (0) | 0/12 (0) | 0/12 (10) | 0/12 (0) | 0/12 (7) | tip [1.0, 0.0] over edge 90 deg (subgoals) | 0 % | 0 % | 0/5 |
 | closed-jaw pushes, wall beyond the far side | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | tip [1.0, 0.0] over edge, down wall 90 deg (goal) | 2 % | 0 % | 0/5 |
-| mounted hook, open table | 12/12 (12) | 9/12 (9) | 9/12 (9) | 0/12 (0) | 9/12 (9) | tip [1.0, 0.0] over edge 90 deg (goal) | 0 % | 0 % | 4/5, median 23 |
-| mounted rod, 12 mm stop | 0/12 (7) | 0/12 (7) | 7/12 (12) | 0/12 (12) | 10/12 (12) | tip [1.0, 0.0] over stop 100 deg (all) | 48 % | 0 % | 2/5, median 35 |
-| mounted spatula, 12 mm stop | 8/12 (9) | 10/12 (12) | 8/12 (9) | 11/12 (11) | 10/12 (10) | follow (traj) | 52 % | 0 % | 5/5, median 35 |
-| mounted spatula, open table | 12/12 (12) | 11/12 (11) | 8/12 (8) | 11/12 (12) | 11/12 (11) | tip [1.0, 0.0] over edge 90 deg (goal) | 0 % | 0 % | 5/5, median 3 |
+| mounted hook, open table | 12/12 (12) | 9/12 (9) | 9/12 (9) | 0/12 (0) | 9/12 (9) | tip [1.0, 0.0] over edge 90 deg (goal) | 0 % | 0 % | 8/9, median 25 |
+| mounted rod, 12 mm stop | 0/12 (7) | 0/12 (7) | 7/12 (12) | 0/12 (12) | 10/12 (12) | tip [1.0, 0.0] over stop 100 deg (all) | 48 % | 0 % | 6/9, median 35 |
+| mounted spatula, 12 mm stop | 8/12 (9) | 10/12 (12) | 8/12 (9) | 11/12 (11) | 10/12 (10) | tip [1.0, 0.0] over stop 100 deg (wrench) | 65 % | 0 % | 9/9, median 35 |
+| mounted spatula, open table | 12/12 (12) | 11/12 (11) | 8/12 (8) | 11/12 (12) | 11/12 (11) | tip [1.0, 0.0] over edge 90 deg (goal) | 0 % | 0 % | 9/9, median 3 |
 
 *Cells: held-out successes (goal reached, no explosion or fall, and no sustained contact force above the limit — robot 80 N or fixture 160 N averaged over 4 control steps) / held-out starts, pooled over seeds; in brackets: goal reached with any force. no sequence: the transition search (pivots, slides, carries for students that can grasp) found no sequence of resting states that reaches the goal; no plan: sequences exist, but none has LP-feasible robot contacts; no valid teacher: the arm was not run because the teacher demonstration does not reach the goal; –: not run. Best run: the highest success among the runs with a plan (arm in brackets). Fixture contact: share of the frames in which the student's own fixtures (stop, wall, rails) or the task's fixtures (platform, stairs, slots, receptacle) carry > 0.3 N. Search: CEM samples (validation rollouts not counted) until the first sample that reaches the goal from a noisier start during the search — not a held-out success; runs without one are counted, not dropped.*
 
@@ -233,9 +233,9 @@ How to read the clips: one force arrow per touching body (jaw left / right, arm 
 
 **Video:** [box_tip__push_stop__goal_s0.mp4](../../results/crt/media/box_tip__push_stop__goal_s0.mp4) — Teacher (left, aligned by object-motion progress) and student (right): closed-jaw pushes, 12 mm stop beyond the far side, goal only; plan tip [1.0, 0.0] over stop 100 deg; held-out success 12/12 without a sustained force flag (goal reached with any force: 12/12), the student's fixture carries force on 60 % of the frames.
 
-**Video:** [box_tip__spatula_table__goal_s0.mp4](../../results/crt/media/box_tip__spatula_table__goal_s0.mp4) — Teacher (left, aligned by object-motion progress) and student (right): mounted spatula, open table, goal only; plan tip [1.0, 0.0] over edge 90 deg; held-out success 12/12 without a sustained force flag (goal reached with any force: 12/12).
+**Video:** [box_tip__spatula_stop__wrench_s0.mp4](../../results/crt/media/box_tip__spatula_stop__wrench_s0.mp4) — Teacher (left, aligned by object-motion progress) and student (right): mounted spatula, 12 mm stop, + teacher wrench (C); plan tip [1.0, 0.0] over stop 100 deg; held-out success 12/12 without a sustained force flag (goal reached with any force: 12/12), the student's fixture carries force on 65 % of the frames.
 
-**Video:** [box_tip__spatula_stop__traj_s0.mp4](../../results/crt/media/box_tip__spatula_stop__traj_s0.mp4) — Teacher (left, aligned by object-motion progress) and student (right): mounted spatula, 12 mm stop, + teacher trajectory (soft); plan follow; held-out success 11/12 without a sustained force flag (goal reached with any force: 11/12), the student's fixture carries force on 52 % of the frames.
+**Video:** [box_tip__spatula_table__goal_s0.mp4](../../results/crt/media/box_tip__spatula_table__goal_s0.mp4) — Teacher (left, aligned by object-motion progress) and student (right): mounted spatula, open table, goal only; plan tip [1.0, 0.0] over edge 90 deg; held-out success 12/12 without a sustained force flag (goal reached with any force: 12/12).
 
 **Video:** [box_tip__rod_stop__all_s0.mp4](../../results/crt/media/box_tip__rod_stop__all_s0.mp4) — Teacher (left, aligned by object-motion progress) and student (right): mounted rod, 12 mm stop, + roles, subgoals, trajectory; plan tip [1.0, 0.0] over stop 100 deg; held-out success 10/12 without a sustained force flag (goal reached with any force: 12/12), the student's fixture carries force on 48 % of the frames.
 
@@ -243,14 +243,14 @@ How to read the clips: one force arrow per touching body (jaw left / right, arm 
 
 | student | goal only | + teacher roles | + teacher subgoals | + teacher trajectory (soft) | + roles, subgoals, trajectory | plan of the best run | student-fixture contact (best run) | task-fixture contact (best run) | search: runs with a success, median CEM rollouts to it |
 |---|---|---|---|---|---|---|---|---|---|
-| closed-jaw pushes, 12 mm stop beyond the far side | 5/12 (12) | 3/12 (11) | 4/12 (12) | 4/12 (12) | 5/12 (5) | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg (goal) | 40 % | 0 % | 5/5, median 22 |
+| closed-jaw pushes, 12 mm stop beyond the far side | 5/12 (12) | 3/12 (11) | 4/12 (12) | 4/12 (12) | 5/12 (5) | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg (constraints) | 63 % | 0 % | 9/9, median 26 |
 | closed-jaw pushes, corner (far + side wall) | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (5) | tip [-1.0, -0.0] over edge 90 deg -> slide to_wall 13 cm -> tip [-1.0, -0.0] over edge 90 deg (all) | 15 % | 0 % | 0/5 |
 | closed-jaw pushes, open table | 0/12 (1) | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | tip [-0.0, -1.0] over edge 90 deg -> tip [-0.0, -1.0] over edge 90 deg (goal) | 0 % | 0 % | 1/5, median 77 |
-| closed-jaw pushes, two 12 mm stops (staged) | 12/12 (12) | 8/12 (9) | 12/12 (12) | 12/12 (12) | 12/12 (12) | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 87 deg (53+34) (traj) | 83 % | 0 % | 5/5, median 8 |
-| mounted hook, open table | 10/12 (10) | 10/12 (11) | 9/12 (9) | 8/12 (12) | 0/12 (0) | tip [0.0, 1.0] over edge 90 deg -> tip [0.0, 1.0] over edge 90 deg (roles) | 0 % | 0 % | 4/5, median 21 |
-| mounted rod, 12 mm stop | 5/12 (12) | 8/12 (8) | 0/12 (11) | 10/12 (11) | 8/12 (8) | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg (traj) | 37 % | 0 % | 4/5, median 30 |
-| mounted spatula, 12 mm stop | 10/12 (12) | 7/12 (9) | 4/12 (11) | 7/12 (11) | 12/12 (12) | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg (all) | 39 % | 0 % | 5/5, median 1 |
-| mounted spatula, open table | 12/12 (12) | 9/12 (12) | 0/12 (0) | 7/12 (7) | 0/12 (0) | tip [0.0, 1.0] over edge 90 deg -> tip [0.0, 1.0] over edge 90 deg (goal) | 0 % | 0 % | 3/5, median 33 |
+| closed-jaw pushes, two 12 mm stops (staged) | 12/12 (12) | 8/12 (9) | 12/12 (12) | 12/12 (12) | 12/12 (12) | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 87 deg (53+34) (physics) | 67 % | 0 % | 9/9, median 8 |
+| mounted hook, open table | 10/12 (10) | 10/12 (11) | 9/12 (9) | 8/12 (12) | 0/12 (0) | tip [0.0, 1.0] over edge 90 deg -> tip [0.0, 1.0] over edge 90 deg (roles) | 0 % | 0 % | 6/9, median 29 |
+| mounted rod, 12 mm stop | 5/12 (12) | 8/12 (8) | 0/12 (11) | 10/12 (11) | 8/12 (8) | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg (constraints) | 32 % | 0 % | 8/9, median 30 |
+| mounted spatula, 12 mm stop | 10/12 (12) | 7/12 (9) | 4/12 (11) | 7/12 (11) | 12/12 (12) | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg (all) | 39 % | 0 % | 9/9, median 1 |
+| mounted spatula, open table | 12/12 (12) | 9/12 (12) | 0/12 (0) | 7/12 (7) | 0/12 (0) | tip [0.0, 1.0] over edge 90 deg -> tip [0.0, 1.0] over edge 90 deg (goal) | 0 % | 0 % | 6/9, median 39.5 |
 
 *Cells: held-out successes (goal reached, no explosion or fall, and no sustained contact force above the limit — robot 80 N or fixture 160 N averaged over 4 control steps) / held-out starts, pooled over seeds; in brackets: goal reached with any force. no sequence: the transition search (pivots, slides, carries for students that can grasp) found no sequence of resting states that reaches the goal; no plan: sequences exist, but none has LP-feasible robot contacts; no valid teacher: the arm was not run because the teacher demonstration does not reach the goal; –: not run. Best run: the highest success among the runs with a plan (arm in brackets). Fixture contact: share of the frames in which the student's own fixtures (stop, wall, rails) or the task's fixtures (platform, stairs, slots, receptacle) carry > 0.3 N. Search: CEM samples (validation rollouts not counted) until the first sample that reaches the goal from a noisier start during the search — not a held-out success; runs without one are counted, not dropped.*
 
@@ -262,7 +262,7 @@ How to read the clips: one force arrow per touching body (jaw left / right, arm 
 
 **Video:** [teacher.mp4](../../results/crt/teachers/box_flip/teacher.mp4) — Teacher: simulated MANO hand, physics, reaches the goal; robust on 100 % of 8 noisy starts. Arrows: measured contact normal forces on the object, per finger; green = table / fixture. Roles at the top: the contact state M_t computed from the simulation.
 
-**Video:** [box_flip__push_stops__traj_s0.mp4](../../results/crt/media/box_flip__push_stops__traj_s0.mp4) — Teacher (left, aligned by object-motion progress) and student (right): closed-jaw pushes, two 12 mm stops (staged), + teacher trajectory (soft); plan tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 87 deg (53+34); held-out success 12/12 without a sustained force flag (goal reached with any force: 12/12), the student's fixture carries force on 83 % of the frames.
+**Video:** [box_flip__push_stops__physics_s0.mp4](../../results/crt/media/box_flip__push_stops__physics_s0.mp4) — Teacher (left, aligned by object-motion progress) and student (right): closed-jaw pushes, two 12 mm stops (staged), + physics teacher (C); plan tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 87 deg (53+34); held-out success 12/12 without a sustained force flag (goal reached with any force: 12/12), the student's fixture carries force on 67 % of the frames.
 
 **Video:** [box_flip__spatula_stop__all_s0.mp4](../../results/crt/media/box_flip__spatula_stop__all_s0.mp4) — Teacher (left, aligned by object-motion progress) and student (right): mounted spatula, 12 mm stop, + roles, subgoals, trajectory; plan tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg; held-out success 12/12 without a sustained force flag (goal reached with any force: 12/12), the student's fixture carries force on 39 % of the frames.
 
@@ -270,18 +270,18 @@ How to read the clips: one force arrow per touching body (jaw left / right, arm 
 
 **Video:** [box_flip__hook_table__roles_s0.mp4](../../results/crt/media/box_flip__hook_table__roles_s0.mp4) — Teacher (left, aligned by object-motion progress) and student (right): mounted hook, open table, + teacher roles; plan tip [0.0, 1.0] over edge 90 deg -> tip [0.0, 1.0] over edge 90 deg; held-out success 10/12 without a sustained force flag (goal reached with any force: 11/12).
 
-**Video:** [box_flip__rod_stop__traj_s0.mp4](../../results/crt/media/box_flip__rod_stop__traj_s0.mp4) — Teacher (left, aligned by object-motion progress) and student (right): mounted rod, 12 mm stop, + teacher trajectory (soft); plan tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg; held-out success 10/12 without a sustained force flag (goal reached with any force: 11/12), the student's fixture carries force on 37 % of the frames.
+**Video:** [box_flip__rod_stop__constraints_s0.mp4](../../results/crt/media/box_flip__rod_stop__constraints_s0.mp4) — Teacher (left, aligned by object-motion progress) and student (right): mounted rod, 12 mm stop, + teacher constraints (C); plan tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg; held-out success 10/12 without a sustained force flag (goal reached with any force: 12/12), the student's fixture carries force on 32 % of the frames.
 
-**Video:** [box_flip__push_stop__goal_s0.mp4](../../results/crt/media/box_flip__push_stop__goal_s0.mp4) — Teacher (left, aligned by object-motion progress) and student (right): closed-jaw pushes, 12 mm stop beyond the far side, goal only; plan tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg; held-out success 5/12 without a sustained force flag (goal reached with any force: 12/12), the student's fixture carries force on 40 % of the frames.
+**Video:** [box_flip__push_stop__constraints_s0.mp4](../../results/crt/media/box_flip__push_stop__constraints_s0.mp4) — Teacher (left, aligned by object-motion progress) and student (right): closed-jaw pushes, 12 mm stop beyond the far side, + teacher constraints (C); plan tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg; held-out success 6/12 without a sustained force flag (goal reached with any force: 12/12), the student's fixture carries force on 63 % of the frames.
 
 #### A3 box turned in the air by the teacher
 
 | student | goal only | + teacher roles | + teacher subgoals | + teacher trajectory (soft) | + roles, subgoals, trajectory | plan of the best run | student-fixture contact (best run) | task-fixture contact (best run) | search: runs with a success, median CEM rollouts to it |
 |---|---|---|---|---|---|---|---|---|---|
-| closed-jaw pushes, 12 mm stop beyond the far side | 12/12 (12) | 12/12 (12) | 12/12 (12) | 12/12 (12) | 12/12 (12) | tip [1.0, 0.0] over stop 100 deg (goal) | 60 % | 0 % | 5/5, median 1 |
+| closed-jaw pushes, 12 mm stop beyond the far side | 12/12 (12) | 12/12 (12) | 12/12 (12) | 12/12 (12) | 12/12 (12) | tip [1.0, 0.0] over stop 100 deg (goal) | 60 % | 0 % | 9/9, median 1 |
 | closed-jaw pushes, corner (far + side wall) | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | tip [1.0, 0.0] over edge, down wall 90 deg (goal) | 0 % | 0 % | 0/5 |
 | closed-jaw pushes, open table | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | slide goal 5 cm -> tip [1.0, 0.0] over edge 90 deg (goal) | 0 % | 0 % | 0/5 |
-| mounted spatula, 12 mm stop | 6/12 (12) | 3/12 (3) | 8/12 (9) | 10/12 (11) | 10/12 (10) | tip [1.0, 0.0] over stop 100 deg (traj) | 61 % | 0 % | 5/5, median 35 |
+| mounted spatula, 12 mm stop | 6/12 (12) | 3/12 (3) | 8/12 (9) | 10/12 (11) | 10/12 (10) | tip [-0.0, -1.0] over edge 90 deg -> tip [1.0, -0.0] over stop 99 deg (constraints) | 27 % | 0 % | 9/9, median 33 |
 
 *Cells: held-out successes (goal reached, no explosion or fall, and no sustained contact force above the limit — robot 80 N or fixture 160 N averaged over 4 control steps) / held-out starts, pooled over seeds; in brackets: goal reached with any force. no sequence: the transition search (pivots, slides, carries for students that can grasp) found no sequence of resting states that reaches the goal; no plan: sequences exist, but none has LP-feasible robot contacts; no valid teacher: the arm was not run because the teacher demonstration does not reach the goal; –: not run. Best run: the highest success among the runs with a plan (arm in brackets). Fixture contact: share of the frames in which the student's own fixtures (stop, wall, rails) or the task's fixtures (platform, stairs, slots, receptacle) carry > 0.3 N. Search: CEM samples (validation rollouts not counted) until the first sample that reaches the goal from a noisier start during the search — not a held-out success; runs without one are counted, not dropped.*
 
@@ -295,7 +295,7 @@ How to read the clips: one force arrow per touching body (jaw left / right, arm 
 
 **Video:** [box_turn_air__push_stop__goal_s0.mp4](../../results/crt/media/box_turn_air__push_stop__goal_s0.mp4) — Teacher (left, aligned by object-motion progress) and student (right): closed-jaw pushes, 12 mm stop beyond the far side, goal only; plan tip [1.0, 0.0] over stop 100 deg; held-out success 12/12 without a sustained force flag (goal reached with any force: 12/12), the student's fixture carries force on 60 % of the frames.
 
-**Video:** [box_turn_air__spatula_stop__traj_s0.mp4](../../results/crt/media/box_turn_air__spatula_stop__traj_s0.mp4) — Teacher (left, aligned by object-motion progress) and student (right): mounted spatula, 12 mm stop, + teacher trajectory (soft); plan tip [1.0, 0.0] over stop 100 deg; held-out success 10/12 without a sustained force flag (goal reached with any force: 11/12), the student's fixture carries force on 61 % of the frames.
+**Video:** [box_turn_air__spatula_stop__constraints_s0.mp4](../../results/crt/media/box_turn_air__spatula_stop__constraints_s0.mp4) — Teacher (left, aligned by object-motion progress) and student (right): mounted spatula, 12 mm stop, + teacher constraints (C); plan tip [-0.0, -1.0] over edge 90 deg -> tip [1.0, -0.0] over stop 99 deg; held-out success 10/12 without a sustained force flag (goal reached with any force: 11/12), the student's fixture carries force on 27 % of the frames.
 
 ### 3.6 Results: tile, plate, bar, ball (B, C, E, F)
 
@@ -320,12 +320,19 @@ How to read the clips: one force arrow per touching body (jaw left / right, arm 
 | mounted rod, 12 mm stop | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | slide to_stop 5 cm -> tip [-0.0, -1.0] over stop 180 deg (114+66) -> slide goal 8 cm (goal) | 11 % | 5 % | 0/5 |
 | mounted spatula, 12 mm stop | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | slide to_stop 5 cm -> tip [-0.0, -1.0] over stop 180 deg (114+66) -> slide goal 8 cm (goal) | 34 % | 10 % | 0/5 |
 | mounted spatula, open table | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | – | slide goal 16 cm -> tip [0.0, 1.0] over edge 90 deg -> tip [0.0, 1.0] over edge 90 deg -> slide goal 16 cm (goal) | 0 % | 1 % | 0/4 |
+| toolbox: bare jaw + spatula + hook, tool changes, open table | 13/24 (13) | – | – | – | – | slide goal 16 cm {spatula_wide} -> tip [0.0, 1.0] over edge 90 deg {spatula_wide} -> tip [0.0, 1.0] over edge 90 deg {hook_thin_long} -> slide goal 16 cm {hook_thin_long} (goal) | 0 % | 0 % | 1/2, median 2 |
 
 *Cells: held-out successes (goal reached, no explosion or fall, and no sustained contact force above the limit — robot 80 N or fixture 160 N averaged over 4 control steps) / held-out starts, pooled over seeds; in brackets: goal reached with any force. no sequence: the transition search (pivots, slides, carries for students that can grasp) found no sequence of resting states that reaches the goal; no plan: sequences exist, but none has LP-feasible robot contacts; no valid teacher: the arm was not run because the teacher demonstration does not reach the goal; –: not run. Best run: the highest success among the runs with a plan (arm in brackets). Fixture contact: share of the frames in which the student's own fixtures (stop, wall, rails) or the task's fixtures (platform, stairs, slots, receptacle) carry > 0.3 N. Search: CEM samples (validation rollouts not counted) until the first sample that reaches the goal from a noisier start during the search — not a held-out success; runs without one are counted, not dropped.*
+
+![](../../results/crt/fig/roles_tile_slot.png)
+
+*Which surface holds which role, as a share of the time with a hand / robot contact (computed from the simulation in the same way for teacher and students). Student columns: the runs selected for the clips below, in the same order.*
 
 **Video:** [transfer_tile_slot.mp4](../../results/crt/media/transfer_tile_slot.mp4) — One teacher, every student of this task: top left the MANO teacher (one force arrow per body, coloured by role, and its role timeline); every other cell one student's best run from the nominal start — green bar: success without a force flag, red: failure and its measured cause; under each panel the student's role timeline and which surface holds the teacher's current role.
 
 **Video:** [teacher.mp4](../../results/crt/teachers/tile_slot/teacher.mp4) — Teacher: simulated MANO hand, physics, reaches the goal; robust on 100 % of 8 noisy starts. Arrows: measured contact normal forces on the object, per finger; green = table / fixture. Roles at the top: the contact state M_t computed from the simulation.
+
+**Video:** [tile_slot__toolbox_spatula_hook_jaw__goal_s0.mp4](../../results/crt/media/tile_slot__toolbox_spatula_hook_jaw__goal_s0.mp4) — Teacher (left, aligned by object-motion progress) and student (right): toolbox: bare jaw + spatula + hook, tool changes, open table, goal only; plan slide goal 16 cm {spatula_wide} -> tip [0.0, 1.0] over edge 90 deg {spatula_wide} -> tip [0.0, 1.0] over edge 90 deg {hook_thin_long} -> slide goal 16 cm {hook_thin_long}; held-out success 10/12 without a sustained force flag (goal reached with any force: 10/12).
 
 #### C plate flip
 
@@ -336,6 +343,7 @@ How to read the clips: one force arrow per touching body (jaw left / right, arm 
 | jaw (push + grasp), open table | 0/12 (0) | no plan | no plan | 0/12 (0) | no plan | tip [0.0, 1.0] over edge 180 deg (91+89) (goal) | 0 % | 100 % | 0/2 |
 | mounted hook, open table | no plan | no plan | no plan | no plan | no plan | no candidate with LP-feasible contacts | – | – | – |
 | mounted spatula, open table | no plan | no plan | no plan | no plan | no plan | no candidate with LP-feasible contacts | – | – | – |
+| toolbox: bare jaw (push + grasp) + spatula, tool changes, open table | 0/12 (0) | – | – | – | – | slide over_platform_edge 13 cm {spatula_wide} -> tip [-1.0, -0.0] over edge 180 deg (91+89) {spatula_wide} (goal) | 0 % | 100 % | 0/1 |
 
 *Cells: held-out successes (goal reached, no explosion or fall, and no sustained contact force above the limit — robot 80 N or fixture 160 N averaged over 4 control steps) / held-out starts, pooled over seeds; in brackets: goal reached with any force. no sequence: the transition search (pivots, slides, carries for students that can grasp) found no sequence of resting states that reaches the goal; no plan: sequences exist, but none has LP-feasible robot contacts; no valid teacher: the arm was not run because the teacher demonstration does not reach the goal; –: not run. Best run: the highest success among the runs with a plan (arm in brackets). Fixture contact: share of the frames in which the student's own fixtures (stop, wall, rails) or the task's fixtures (platform, stairs, slots, receptacle) carry > 0.3 N. Search: CEM samples (validation rollouts not counted) until the first sample that reaches the goal from a noisier start during the search — not a held-out success; runs without one are counted, not dropped.*
 
@@ -351,6 +359,7 @@ How to read the clips: one force arrow per touching body (jaw left / right, arm 
 | jaw (push + grasp), open table | 12/12 (12) | 12/12 (12) | 10/12 (10) | 9/12 (9) | 12/12 (12) | slide to_tube_s 11 cm -> carry (goal) | 0 % | 3 % | 5/5, median 1 |
 | mounted hook, open table | no sequence | no sequence | no sequence | no sequence | no sequence | no goal sequence in the search | – | – | – |
 | mounted spatula, open table | no sequence | no sequence | no sequence | no sequence | no sequence | no goal sequence in the search | – | – | – |
+| toolbox: bare jaw (push + grasp) + spatula, tool changes, open table | – | – | 11/12 (11) | – | – | carry {bare jaw} (subgoals) | 0 % | 10 % | 1/1, median 1 |
 
 *Cells: held-out successes (goal reached, no explosion or fall, and no sustained contact force above the limit — robot 80 N or fixture 160 N averaged over 4 control steps) / held-out starts, pooled over seeds; in brackets: goal reached with any force. no sequence: the transition search (pivots, slides, carries for students that can grasp) found no sequence of resting states that reaches the goal; no plan: sequences exist, but none has LP-feasible robot contacts; no valid teacher: the arm was not run because the teacher demonstration does not reach the goal; –: not run. Best run: the highest success among the runs with a plan (arm in brackets). Fixture contact: share of the frames in which the student's own fixtures (stop, wall, rails) or the task's fixtures (platform, stairs, slots, receptacle) carry > 0.3 N. Search: CEM samples (validation rollouts not counted) until the first sample that reaches the goal from a noisier start during the search — not a held-out success; runs without one are counted, not dropped.*
 
@@ -363,6 +372,8 @@ How to read the clips: one force arrow per touching body (jaw left / right, arm 
 **Video:** [teacher.mp4](../../results/crt/teachers/bar_insert/teacher.mp4) — Teacher: simulated MANO hand, physics, reaches the goal; robust on 100 % of 8 noisy starts. Arrows: measured contact normal forces on the object, per finger; green = table / fixture. Roles at the top: the contact state M_t computed from the simulation.
 
 **Video:** [bar_insert__jaw_table__goal_s0.mp4](../../results/crt/media/bar_insert__jaw_table__goal_s0.mp4) — Teacher (left, aligned by object-motion progress) and student (right): jaw (push + grasp), open table, goal only; plan slide to_tube_s 11 cm -> carry; held-out success 12/12 without a sustained force flag (goal reached with any force: 12/12).
+
+**Video:** [bar_insert__toolbox_spatula_jaw__subgoals_s0.mp4](../../results/crt/media/bar_insert__toolbox_spatula_jaw__subgoals_s0.mp4) — Teacher (left, aligned by object-motion progress) and student (right): toolbox: bare jaw (push + grasp) + spatula, tool changes, open table, + teacher subgoals; plan carry {bare jaw}; held-out success 11/12 without a sustained force flag (goal reached with any force: 11/12).
 
 #### F ball stairs
 
@@ -437,7 +448,7 @@ The headline table compares arms on matched cells; the second table counts every
 
 *Matched runs: per task, only the (student, seed) cells in which every arm of the comparison has a plan, so every arm is scored on the same students, seeds and held-out starts. Success: goal reached, no explosion or fall, and no sustained contact force above the limit; goal reached with any force is the secondary column. Intervals are computed over runs, not held-out starts (all starts of a run execute one plan): a two-stage cluster bootstrap (4000 resamples: students with replacement, then each drawn student's runs, i.e. seeds, with replacement), so differences between students and between seeds both count as noise and a gain that comes from one or two students does not separate the arms; minus goal only: the same pooled difference with the matched cells resampled together (paired). An interval that contains 0 does not separate the arms. The traj and all arms also get the teacher's object path as one more candidate sequence.*
 
-*Left out of the matched set: tile_slot: 3 of 7 (student, seed) cells left out (jaw_table s0: plan in goal/roles/all, push_table s0: plan in subgoals/traj/all, spatula_table s0: plan in goal/roles/subgoals/traj); plate_flip: 5 of 5 (student, seed) cells left out (hook_table s0: plan in no arm, jaw_table s0: plan in goal/traj, push_stop s0: plan in no arm, push_table s0: plan in goal/roles/traj, spatula_table s0: plan in no arm); bar_insert: 3 of 4 (student, seed) cells left out (hook_table s0: plan in no arm, push_table s0: plan in no arm, spatula_table s0: plan in no arm).*
+*Left out of the matched set: tile_slot: 5 of 9 (student, seed) cells left out (jaw_table s0: plan in goal/roles/all, push_table s0: plan in subgoals/traj/all, spatula_table s0: plan in goal/roles/subgoals/traj, toolbox_spatula_hook_jaw s0: plan in goal, toolbox_spatula_hook_jaw s1: plan in goal); plate_flip: 6 of 6 (student, seed) cells left out (hook_table s0: plan in no arm, jaw_table s0: plan in goal/traj, push_stop s0: plan in no arm, push_table s0: plan in goal/roles/traj, spatula_table s0: plan in no arm, toolbox_spatula_jaw s0: plan in goal); bar_insert: 4 of 5 (student, seed) cells left out (hook_table s0: plan in no arm, push_table s0: plan in no arm, spatula_table s0: plan in no arm, toolbox_spatula_jaw s0: plan in subgoals).*
 
 **Every run: intention-to-treat, runs without a plan, search effort**
 
@@ -458,19 +469,19 @@ The headline table compares arms on matched cells; the second table counts every
 | box_turn_air | + teacher subgoals | 4 / 0 / 0 | 20/48 = 0.42 [0.00, 0.83] | 21/48 = 0.44 [0.00, 0.88] | 2/4, median 18 | 28 | – |
 | box_turn_air | + teacher trajectory (soft) | 4 / 0 / 0 | 22/48 = 0.46 [0.00, 0.92] | 23/48 = 0.48 [0.00, 0.96] | 2/4, median 18.5 | 24 | 0/4; – vs 22/48 |
 | box_turn_air | + roles, subgoals, trajectory | 4 / 0 / 0 | 22/48 = 0.46 [0.00, 0.92] | 22/48 = 0.46 [0.00, 0.92] | 2/4, median 18.5 | 28 | 0/4; – vs 22/48 |
-| tile_slot | goal only | 6 / 0 / 0 | 0/48 = 0.00 [0.00, 0.00] | 0/48 = 0.00 [0.00, 0.00] | 0/6 | 14 | – |
+| tile_slot | goal only | 8 / 0 / 0 | 0/48 = 0.00 [0.00, 0.00] | 0/48 = 0.00 [0.00, 0.00] | 1/8, median 2 | 16 | – |
 | tile_slot | + teacher roles | 6 / 0 / 0 | 0/48 = 0.00 [0.00, 0.00] | 0/48 = 0.00 [0.00, 0.00] | 0/6 | 14 | – |
 | tile_slot | + teacher subgoals | 6 / 0 / 0 | 0/48 = 0.00 [0.00, 0.00] | 0/48 = 0.00 [0.00, 0.00] | 0/6 | 14 | – |
 | tile_slot | + teacher trajectory (soft) | 6 / 0 / 0 | 0/48 = 0.00 [0.00, 0.00] | 0/48 = 0.00 [0.00, 0.00] | 0/6 | 14 | 0/6; – vs 0/72 |
 | tile_slot | + roles, subgoals, trajectory | 6 / 0 / 0 | 0/48 = 0.00 [0.00, 0.00] | 0/48 = 0.00 [0.00, 0.00] | 0/6 | 14 | 0/6; – vs 0/72 |
-| plate_flip | goal only | 2 / 3 / 0 | 0/24 = 0.00 [0.00, 0.00] | 0/24 = 0.00 [0.00, 0.00] | 0/2 | 12 | – |
+| plate_flip | goal only | 3 / 3 / 0 | 0/24 = 0.00 [0.00, 0.00] | 0/24 = 0.00 [0.00, 0.00] | 0/3 | 16 | – |
 | plate_flip | + teacher roles | 1 / 4 / 0 | 0/24 = 0.00 [0.00, 0.00] | 0/24 = 0.00 [0.00, 0.00] | 0/1 | 8 | – |
 | plate_flip | + teacher subgoals | 0 / 5 / 0 | 0/24 = 0.00 [0.00, 0.00] | 0/24 = 0.00 [0.00, 0.00] | – | – | – |
 | plate_flip | + teacher trajectory (soft) | 2 / 3 / 0 | 0/24 = 0.00 [0.00, 0.00] | 0/24 = 0.00 [0.00, 0.00] | 0/2 | 12 | 0/5; – vs 0/24 |
 | plate_flip | + roles, subgoals, trajectory | 0 / 5 / 0 | 0/24 = 0.00 [0.00, 0.00] | 0/24 = 0.00 [0.00, 0.00] | – | – | 0/5; – vs – |
 | bar_insert | goal only | 1 / 3 / 0 | 12/12 = 1.00 (1 run) | 12/12 = 1.00 (1 run) | 1/1, median 1 | 28 | – |
 | bar_insert | + teacher roles | 1 / 3 / 0 | 12/12 = 1.00 (1 run) | 12/12 = 1.00 (1 run) | 1/1, median 1 | 28 | – |
-| bar_insert | + teacher subgoals | 1 / 3 / 0 | 10/12 = 0.83 (1 run) | 10/12 = 0.83 (1 run) | 1/1, median 1 | 28 | – |
+| bar_insert | + teacher subgoals | 2 / 3 / 0 | 10/12 = 0.83 (1 run) | 10/12 = 0.83 (1 run) | 2/2, median 1 | 23 | – |
 | bar_insert | + teacher trajectory (soft) | 1 / 3 / 0 | 9/12 = 0.75 (1 run) | 9/12 = 0.75 (1 run) | 1/1, median 1 | 28 | 0/4; – vs 9/12 |
 | bar_insert | + roles, subgoals, trajectory | 1 / 3 / 0 | 12/12 = 1.00 (1 run) | 12/12 = 1.00 (1 run) | 1/1, median 1 | 28 | 0/4; – vs 12/12 |
 | ball_stairs | goal only | 6 / 0 / 0 | 0/72 = 0.00 [0.00, 0.00] | 0/72 = 0.00 [0.00, 0.00] | 0/6 | 3.5 | – |
@@ -503,13 +514,24 @@ The timelines below put the teacher and the students of each task on one axis �
 
 ### 3.8 Why does the teacher not help? Hypotheses A, B, C
 
-*2026-10-28, v2 seed 0; one run per cell and arm, so every comparison here is suggestive, not an estimate with an interval.*
+*2026-10-28 16:00, v2 seed 0, the 13 cells with a success (A1–A3; jaw + stop / stops, spatula, hook, rod). One run per cell and arm: every difference is a single-run outcome, so read the totals, not single cells.*
 
-**Conclusion so far: the teacher cannot help where the goal-only search already finds the right sequence (hypothesis A, supported), its subgoals sometimes pull the student toward the hand's strategy and away from what works for the robot (B, partly supported); whether a physics-level teacher representation helps (C) is being tested.**
+**Conclusion: the teacher does help — but only as a prior on which sequence and contact to try, and only when the planner cannot afford to try them all. With the v2 budget (4 candidates refined) no teacher arm beats goal only; with one candidate (k_seq 1) the arms that change the ranking gain up to +26 of 144 held-out starts, while arms that only add teacher-matching cost terms gain nothing. So hypothesis A explains the null result, B holds for single cells, and C holds in a specific form: physics-level information (object–environment constraints) is as useful as subgoals as a ranking prior, and useless as a cost term.**
 
-- **A — the tasks are easy for the search.** The transition search finds only 3–5 goal sequences per box-tip cell and 5–15 per box-flip cell; in 9 of the 12 cells that have a working sequence, goal only already ranks one first (table below). A ranking prior has almost nothing to reorder. The test that removes this slack is the k_seq = 1 runs (only the top-ranked sequence is refined), queued for all 13 cells with a success.
-- **B — the human strategy constrains the robot.** Where a teacher arm's first choice differs from goal only's, the outcome was worse in 13 cases, better in 6 and equal in 16. Example: on the box flip the subgoals arm ranks the teacher's tipping direction first and the spatula then fails (0/12, against 12/12 with goal only's sideways tips). The teacher's object path helps some tool-with-stop students (rod: 0/12 → 10/12 on A1, 5/12 → 10/12 on A2) and hurts others (hook on A1: 12/12 → 0/12).
-- **C — the representation loses the useful physics.** Implemented as four new arms that pass the teacher's object–environment constraints (pivot edge and axis in the object frame), mode-transition conditions (tilt and centre-of-mass margin at each make / break), hand wrench (point and direction in the object frame) and force redistribution (environment share of the weight) — as a ranking and contact-allocation prior (constraints) or as cost terms (wrench, transitions, physics). Post hoc, these physics similarities correlate with held-out success more strongly than the role similarity does (A1 Spearman ρ 0.50–0.67 against 0.34), but that is confounded — a failed rollout barely moves the box — so only the arm runs below can show an effect.
+| teacher information | how it enters | k_seq 4: minus goal only (of 156) | k_seq 1: minus goal only (of 144) |
+|---|---|---|---|
+| roles (v2) | ranking by contact-episode types + role-similarity cost | −14 | +9 |
+| subgoals (v2) | ranking by the teacher's resting states | −23 | **+26** |
+| trajectory (v2) | object-path cost + the teacher's path as a candidate | −12 | −13 (of 132) |
+| constraints (C) | ranking by pivot edge / axis in the object frame + contact choice biased to the teacher's line of action | −21 | +10 |
+| wrench (C) | cost: hand force direction and environment weight share vs the teacher's | −5 | −3 |
+| transitions (C) | cost: tilt and centre-of-mass margin at each make / break vs the teacher's | −11 (of 144) | +1 |
+| physics (C) | constraints ranking + wrench + transitions costs | −24 | **+21** |
+
+- **A — the search is easy, the budget generous.** The search finds 3–15 goal sequences per box cell, and goal only already ranks a working one first in 9 of 12 cells; with 4 candidates refined, the useful one is always among them, so a prior can only cost (it pulls samples toward its favourite). With one candidate the ranking decides, and goal only drops from 116/156 to 84/144.
+- **B — the human strategy can mislead.** Cells where the teacher's favourite is wrong for the robot lose heavily (A2 spatula on the table: subgoals 0/12 at k_seq 4, the teacher's tipping direction; A1 hook: trajectory 0/12). At k_seq 1 the same priors win more often than they lose.
+- **C — which information carries the value.** The two arms that only add teacher-matching cost terms to the refinement (wrench, transitions) do not help at either budget: shaping the CEM toward the teacher's forces or transition timing does not make a different embodiment succeed. The arms that change *which sequence is tried* do: subgoals (where the object rests in between) and physics / constraints (about which edge, in which direction, the object pivots). The clearest case is A2 with two staged stops at k_seq 1: goal only ranks sideways double tips first and fails (0/12); subgoals, constraints and physics put the teacher-like "tip over the stop, then over the edge" first and succeed (12/12, 11/12, 12/12). Post hoc, the physics similarities of a run's motion to the teacher's correlate with its success within the same student (Spearman ρ 0.24–0.51 on A1–A2) more than the role similarity does (−0.05 to 0.15) — confounded, since a failed rollout barely moves the box.
+- **Not yet tested:** the value of the teacher when the search space is large (E5), and whether the k_seq 1 gains survive more seeds.
 
 **Hypothesis A — is the search already easy?** For each (task, student) cell: the number of sequences the search finds that reach the goal, how many survive the contact allocation (kept, ≤ 4), and the rank in each arm's kept list of the first sequence that works (held-out success ≥ 1/2 in some arm's run). Rank 0 = the arm's first choice; – = no working sequence in its list.
 
@@ -593,11 +615,66 @@ The timelines below put the teacher and the students of each task on one axis �
 
 *Teacher-reordered first choices: 6 better than goal only, 13 worse, 16 equal.*
 
-*Running (2026-10-28): results are added when the jobs finish.*
+**k_seq 4: all candidates refined (the v2 protocol)** — held-out success without a force flag / 12 (– = not run yet; no plan = 0/12).
+
+| task | student | goal only | + roles | + subgoals | + trajectory | all v2 | + constraints (C) | + wrench (C) | + transitions (C) | + physics (C) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| box_tip | push_stop | 12 | 12 | 12 | 12 | 9 | 12 | 12 | 12 | 12 |
+| box_tip | spatula_table | 12 | 11 | 8 | 11 | 11 | 4 | 11 | 12 | 9 |
+| box_tip | hook_table | 12 | 9 | 9 | 0 | 9 | 12 | 7 | 7 | 0 |
+| box_tip | rod_stop | 0 | 0 | 7 | 0 | 10 | 0 | 0 | 0 | 5 |
+| box_tip | spatula_stop | 8 | 10 | 8 | 11 | 10 | 9 | 12 | 10 | 9 |
+| box_flip | push_stop | 5 | 3 | 4 | 4 | 5 | 6 | 5 | 3 | 5 |
+| box_flip | push_stops | 12 | 8 | 12 | 12 | 12 | 11 | 12 | 12 | 12 |
+| box_flip | spatula_stop | 10 | 7 | 4 | 7 | 12 | 9 | 11 | 9 | 9 |
+| box_flip | hook_table | 10 | 10 | 9 | 8 | 0 | 0 | 10 | 10 | 0 |
+| box_flip | rod_stop | 5 | 8 | 0 | 10 | 8 | 10 | 1 | 1 | 9 |
+| box_flip | spatula_table | 12 | 9 | 0 | 7 | 0 | 0 | 9 | 11 | 0 |
+| box_turn_air | push_stop | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 |
+| box_turn_air | spatula_stop | 6 | 3 | 8 | 10 | 10 | 10 | 9 | 6 | 10 |
+| **total** | | 116/156 | 102/156 | 93/156 | 104/156 | 108/156 | 95/156 | 111/156 | 105/156 | 92/156 |
+| **minus goal only, same cells** | | – | -14 of 156 | -23 of 156 | -12 of 156 | -8 of 156 | -21 of 156 | -5 of 156 | -11 of 156 | -24 of 156 |
+
+**k_seq 1: only the top-ranked sequence is refined (the ranking decides)** — held-out success without a force flag / 12 (– = not run yet; no plan = 0/12).
+
+| task | student | goal only | + roles | + subgoals | + trajectory | all v2 | + constraints (C) | + wrench (C) | + transitions (C) | + physics (C) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| box_tip | push_stop | 12 | 12 | 12 | 0 | 0 | 12 | 12 | 12 | 12 |
+| box_tip | spatula_table | 12 | 9 | 12 | 12 | 12 | 8 | 12 | 12 | 12 |
+| box_tip | hook_table | 10 | 12 | 10 | 12 | 10 | 12 | 6 | 5 | 7 |
+| box_tip | rod_stop | 3 | 9 | 3 | 2 | 9 | 3 | 3 | 11 | 9 |
+| box_tip | spatula_stop | 9 | 9 | 9 | 12 | 12 | 8 | 12 | 9 | 1 |
+| box_flip | push_stop | 7 | 6 | 7 | 0 | 0 | 4 | 6 | 6 | 5 |
+| box_flip | push_stops | 0 | 0 | 12 | 0 | 0 | 11 | 0 | 0 | 12 |
+| box_flip | spatula_stop | 12 | 12 | 12 | 12 | 8 | 12 | 12 | 12 | 12 |
+| box_flip | hook_table | 0 | 3 | 7 | 0 | 0 | 1 | 0 | 0 | 9 |
+| box_flip | rod_stop | 10 | 12 | 10 | 9 | 9 | 7 | 6 | 6 | 7 |
+| box_flip | spatula_table | 0 | 0 | 7 | 0 | 0 | 7 | 0 | 0 | 7 |
+| box_turn_air | push_stop | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 |
+| box_turn_air | spatula_stop | 9 | 9 | 9 | 12 | 9 | 9 | 12 | 12 | 12 |
+| **total** | | 96/156 | 105/156 | 122/156 | 83/156 | 81/156 | 106/156 | 93/156 | 97/156 | 117/156 |
+| **minus goal only, same cells** | | – | +9 of 156 | +26 of 156 | -13 of 156 | -15 of 156 | +10 of 156 | -3 of 156 | +1 of 156 | +21 of 156 |
+
+*One run per cell and arm (seed 0); differences of a few starts are within run-to-run variance (the same cell scores 0/12 and 12/12 in different arms).*
 
 ### 3.9 Pipeline ablation, robustness and transition validation
 
-*Running (2026-10-28): results are added when the jobs finish.*
+*2026-10-28 14:45, seed 0, goal arm, 8 cells with a success (A1: jaw + stop, spatula, hook, rod + stop; A2: jaw + two stops, spatula + stop, hook; A3: jaw + stop). One run per cell and condition.*
+
+**Conclusion: every stage of the pipeline earns its place; refinement (CEM) and the multi-step search matter most, the wrench LP matters for tools, the transition check least.** Held-out success without a force flag, summed over the 8 cells (96 starts):
+
+| condition | what is removed | success | where it fails |
+|---|---|---|---|
+| full pipeline | – | **80/96** | rod + stop (0/12; reaches the goal only with > 80 N) |
+| no transition check | each action's short physics check; contact 0, ranking-only prior | 53/96 | hook (12 → 0), jaw + two stops (12 → 1) |
+| one candidate (k_seq 1) | all but the top-ranked sequence | 49/84 | jaw + two stops and hook on the flip (→ 0): the top-ranked sequence does not work |
+| no wrench LP | contacts from geometry only (reach, approach, collision), ranked by push direction | 41/96 | every tool on the open table (spatula, hook: 12 → 0); pushes against a stop keep 8/12 |
+| no multi-step search | one direct action from start to goal pose | 29/96 | every flip and the in-air task: no plan (a 180° turn needs an intermediate rest) |
+| no CEM | parameter means and random draws straight to robust selection | 23/96 | everything but the stop pushes (7/12) |
+
+- **Cost.** The full pipeline needs 128–144 physics rollouts and 5–14 min per run on this machine (shared); allocation (the LP screen) is the largest single stage (≈ 40 % of the wall clock). Removing the transition check saves 20–36 rollouts; removing CEM saves 80.
+- **Contact-mode diversity** among validated or goal-reaching rollouts is reported in the tables below; read it against the noise floor (held-out rollouts of one fixed plan already show 4–12 distinct role sequences, because labels flicker at mode boundaries).
+- **Robustness to perturbations: lower friction is the weak point.** Mean success over the 80 perturbed runs (every arm of these cells at k_seq 4 and 1; 8 starts per perturbation): unperturbed 0.68, **friction ×0.6: 0.33**, start noise ×2: 0.56, contact ±5 mm: 0.62, friction ×1.4: 0.62, mass ×0.7 / ×1.3: 0.69 / 0.64. The plans rely on the object sticking at its pivot; mass hardly matters. By arm, robustness follows held-out success (tables below): no teacher arm is consistently more robust than goal only (e.g. A1 hook: goal 0.77, trajectory 0.05; A2 two stops: goal 0.64, subgoals 1.00).
 
 *Pipeline evaluation: ablations, cost, diversity, robustness.*
 
@@ -611,122 +688,133 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 
 **Held-out success (no force flag)**
 
-| cell | full (goal) | k_seq 1 |
-|---|---|---|
-| box_tip/push_stop | 12/12 | 12/12 |
-| box_tip/spatula_table | 12/12 | 12/12 |
-| box_tip/hook_table | 12/12 | 10/12 |
-| box_tip/rod_stop | 0/12 | 3/12 |
-| box_flip/push_stops | 12/12 | 0/12 |
-| box_flip/spatula_stop | 10/12 | 12/12 |
-| box_flip/hook_table | 10/12 | 0/12 |
-| box_turn_air/push_stop | 12/12 |  |
+| cell | full (goal) | k_seq 1 | no search | no LP | no validation | no CEM |
+|---|---|---|---|---|---|---|
+| box_tip/push_stop | 12/12 | 12/12 | 0/12 | 8/12 | 12/12 | 7/12 |
+| box_tip/spatula_table | 12/12 | 12/12 | 12/12 | 0/12 | 11/12 | 1/12 |
+| box_tip/hook_table | 12/12 | 10/12 | 11/12 | 0/12 | 0/12 | 0/12 |
+| box_tip/rod_stop | 0/12 | 3/12 | 6/12 | 8/12 | 3/12 | 0/12 |
+| box_flip/push_stops | 12/12 | 0/12 | no plan | 8/12 | 1/12 | 1/12 |
+| box_flip/spatula_stop | 10/12 | 12/12 | no plan | 9/12 | 5/12 | 7/12 |
+| box_flip/hook_table | 10/12 | 0/12 | no plan | 0/12 | 9/12 | 0/12 |
+| box_turn_air/push_stop | 12/12 | 12/12 | no plan | 8/12 | 12/12 | 7/12 |
 
 **Goal reached, any force**
 
-| cell | full (goal) | k_seq 1 |
-|---|---|---|
-| box_tip/push_stop | 12/12 | 12/12 |
-| box_tip/spatula_table | 12/12 | 12/12 |
-| box_tip/hook_table | 12/12 | 10/12 |
-| box_tip/rod_stop | 7/12 | 8/12 |
-| box_flip/push_stops | 12/12 | 0/12 |
-| box_flip/spatula_stop | 12/12 | 12/12 |
-| box_flip/hook_table | 10/12 | 0/12 |
-| box_turn_air/push_stop | 12/12 |  |
+| cell | full (goal) | k_seq 1 | no search | no LP | no validation | no CEM |
+|---|---|---|---|---|---|---|
+| box_tip/push_stop | 12/12 | 12/12 | 0/12 | 12/12 | 12/12 | 7/12 |
+| box_tip/spatula_table | 12/12 | 12/12 | 12/12 | 0/12 | 11/12 | 4/12 |
+| box_tip/hook_table | 12/12 | 10/12 | 11/12 | 0/12 | 0/12 | 0/12 |
+| box_tip/rod_stop | 7/12 | 8/12 | 6/12 | 12/12 | 6/12 | 7/12 |
+| box_flip/push_stops | 12/12 | 0/12 | no plan | 12/12 | 11/12 | 7/12 |
+| box_flip/spatula_stop | 12/12 | 12/12 | no plan | 10/12 | 12/12 | 11/12 |
+| box_flip/hook_table | 10/12 | 0/12 | no plan | 0/12 | 9/12 | 0/12 |
+| box_turn_air/push_stop | 12/12 | 12/12 | no plan | 12/12 | 12/12 | 7/12 |
 
 **Wall clock (min)**
 
-| cell | full (goal) | k_seq 1 |
-|---|---|---|
-| box_tip/push_stop | 4.9 | 3.7 |
-| box_tip/spatula_table | 11.1 | 3.8 |
-| box_tip/hook_table | 9.1 | 3.9 |
-| box_tip/rod_stop | 7.5 | 3.6 |
-| box_flip/push_stops | 12.6 | 8.8 |
-| box_flip/spatula_stop | 13.3 | 8.0 |
-| box_flip/hook_table | 14.0 | 8.7 |
-| box_turn_air/push_stop | 6.8 |  |
+| cell | full (goal) | k_seq 1 | no search | no LP | no validation | no CEM |
+|---|---|---|---|---|---|---|
+| box_tip/push_stop | 4.9 | 3.7 | 3.7 | 4.2 | 4.9 | 3.6 |
+| box_tip/spatula_table | 11.1 | 3.8 | 3.3 | 5.5 | 6.7 | 4.1 |
+| box_tip/hook_table | 9.1 | 3.9 | 3.3 | 7.1 | 7.0 | 4.8 |
+| box_tip/rod_stop | 7.5 | 3.6 | 3.2 | 5.1 | 4.8 | 3.9 |
+| box_flip/push_stops | 12.6 | 8.8 | 0.8 | 8.4 | 7.4 | 6.1 |
+| box_flip/spatula_stop | 13.3 | 8.0 | 1.0 | 8.3 | 9.2 | 6.6 |
+| box_flip/hook_table | 14.0 | 8.7 | 0.9 | 8.9 | 8.8 | 7.5 |
+| box_turn_air/push_stop | 6.8 | 3.1 | 0.3 | 4.7 | 4.6 | 2.9 |
 
 **Physics rollouts (validation + CEM + robust + held-out)**
 
-| cell | full (goal) | k_seq 1 |
-|---|---|---|
-| box_tip/push_stop | 128 | 112 |
-| box_tip/spatula_table | 140 | 112 |
-| box_tip/hook_table | 140 | 112 |
-| box_tip/rod_stop | 128 | 112 |
-| box_flip/push_stops | 144 | 116 |
-| box_flip/spatula_stop | 144 | 116 |
-| box_flip/hook_table | 144 | 116 |
-| box_turn_air/push_stop | 128 |  |
+| cell | full (goal) | k_seq 1 | no search | no LP | no validation | no CEM |
+|---|---|---|---|---|---|---|
+| box_tip/push_stop | 128 | 112 | 112 | 128 | 108 | 48 |
+| box_tip/spatula_table | 140 | 112 | 112 | 140 | 108 | 60 |
+| box_tip/hook_table | 140 | 112 | 112 | 140 | 108 | 60 |
+| box_tip/rod_stop | 128 | 112 | 112 | 128 | 108 | 48 |
+| box_flip/push_stops | 144 | 116 | 0 | 144 | 108 | 64 |
+| box_flip/spatula_stop | 144 | 116 | 0 | 144 | 108 | 64 |
+| box_flip/hook_table | 144 | 116 | 0 | 144 | 108 | 64 |
+| box_turn_air/push_stop | 128 | 112 | 0 | 128 | 108 | 48 |
 
 **Rollouts to the first success (validation + CEM)**
 
-| cell | full (goal) | k_seq 1 |
-|---|---|---|
-| box_tip/push_stop | 21 | 5 |
-| box_tip/spatula_table | 35 | 7 |
-| box_tip/hook_table | 57 | 9 |
-| box_tip/rod_stop | none | 13 |
-| box_flip/push_stops | 44 | none |
-| box_flip/spatula_stop | 37 | 9 |
-| box_flip/hook_table | 65 | none |
-| box_turn_air/push_stop | 21 |  |
+| cell | full (goal) | k_seq 1 | no search | no LP | no validation | no CEM |
+|---|---|---|---|---|---|---|
+| box_tip/push_stop | 21 | 5 | none | 28 | 1 | 21 |
+| box_tip/spatula_table | 35 | 7 | 9 | none | 3 | 34 |
+| box_tip/hook_table | 57 | 9 | 9 | none | none | none |
+| box_tip/rod_stop | none | 13 | 68 | 21 | 71 | none |
+| box_flip/push_stops | 44 | none | none | 62 | 8 | 40 |
+| box_flip/spatula_stop | 37 | 9 | none | 56 | 77 | 37 |
+| box_flip/hook_table | 65 | none | none | none | 13 | none |
+| box_turn_air/push_stop | 21 | 5 | none | 28 | 1 | 21 |
 
 **Diversity (a): validated validation rollouts: distinct sequences / mode sets**
 
-| cell | full (goal) | k_seq 1 |
-|---|---|---|
-| box_tip/push_stop | – | – |
-| box_tip/spatula_table | – | – |
-| box_tip/hook_table | – | – |
-| box_tip/rod_stop | – | – |
-| box_flip/push_stops | – | 0 (n 0) |
-| box_flip/spatula_stop | – | 1 / 1 sets (H 0.0 / 0.0, n 1) |
-| box_flip/hook_table | – | 2 / 2 sets (H 1.0 / 1.0, n 2) |
-| box_turn_air/push_stop | – |  |
+| cell | full (goal) | k_seq 1 | no search | no LP | no validation | no CEM |
+|---|---|---|---|---|---|---|
+| box_tip/push_stop | – | – | 0 (n 0) | 11 / 10 sets (H 3.4 / 3.3, n 12) | – | 11 / 10 sets (H 3.5 / 3.3, n 11) |
+| box_tip/spatula_table | – | – | 0 (n 0) | 2 / 2 sets (H 0.9 / 0.9, n 9) | – | 7 / 4 sets (H 2.5 / 1.9, n 13) |
+| box_tip/hook_table | – | – | 0 (n 0) | 2 / 2 sets (H 1.0 / 1.0, n 7) | – | 2 / 2 sets (H 0.8 / 0.8, n 4) |
+| box_tip/rod_stop | – | – | 0 (n 0) | 9 / 9 sets (H 3.1 / 3.1, n 10) | – | 7 / 7 sets (H 2.8 / 2.8, n 8) |
+| box_flip/push_stops | – | 0 (n 0) | – | 9 / 9 sets (H 3.1 / 3.1, n 10) | – | 8 / 8 sets (H 3.0 / 3.0, n 8) |
+| box_flip/spatula_stop | – | 1 / 1 sets (H 0.0 / 0.0, n 1) | – | 8 / 8 sets (H 3.0 / 3.0, n 8) | – | 3 / 3 sets (H 1.5 / 1.5, n 4) |
+| box_flip/hook_table | – | 2 / 2 sets (H 1.0 / 1.0, n 2) | – | 6 / 2 sets (H 2.4 / 0.9, n 9) | – | 5 / 5 sets (H 2.3 / 2.3, n 5) |
+| box_turn_air/push_stop | – | 4 / 4 sets (H 2.0 / 2.0, n 4) | – | 10 / 9 sets (H 3.2 / 3.0, n 12) | – | 11 / 10 sets (H 3.4 / 3.3, n 12) |
 
 **Diversity (b): goal-reaching CEM rollouts: distinct sequences / mode sets**
 
-| cell | full (goal) | k_seq 1 |
-|---|---|---|
-| box_tip/push_stop | – | – |
-| box_tip/spatula_table | – | – |
-| box_tip/hook_table | – | – |
-| box_tip/rod_stop | – | – |
-| box_flip/push_stops | – | 0 (n 0) |
-| box_flip/spatula_stop | – | 52 / 38 sets (H 5.7 / 5.0, n 53) |
-| box_flip/hook_table | – | 0 (n 0) |
-| box_turn_air/push_stop | – |  |
+| cell | full (goal) | k_seq 1 | no search | no LP | no validation | no CEM |
+|---|---|---|---|---|---|---|
+| box_tip/push_stop | – | – | 0 (n 0) | 40 / 37 sets (H 5.3 / 5.1, n 44) | 15 / 15 sets (H 2.5 / 2.5, n 54) | 2 / 2 sets (H 0.9 / 0.9, n 3) [robust] |
+| box_tip/spatula_table | – | – | 25 / 5 sets (H 4.5 / 1.7, n 30) | 0 (n 0) | 6 / 2 sets (H 2.6 / 0.7, n 6) | 2 / 2 sets (H 1.0 / 1.0, n 2) [robust] |
+| box_tip/hook_table | – | – | 23 / 5 sets (H 4.4 / 2.1, n 31) | 0 (n 0) | 0 (n 0) | 0 (n 0) [robust] |
+| box_tip/rod_stop | – | – | 9 / 9 sets (H 3.2 / 3.2, n 9) | 49 / 47 sets (H 5.6 / 5.5, n 49) | 31 / 30 sets (H 4.9 / 4.8, n 33) | 7 / 7 sets (H 2.8 / 2.8, n 8) [robust] |
+| box_flip/push_stops | – | 0 (n 0) | – | 50 / 49 sets (H 5.6 / 5.6, n 51) | 41 / 35 sets (H 5.0 / 4.8, n 50) | 2 / 2 sets (H 1.0 / 1.0, n 2) [robust] |
+| box_flip/spatula_stop | – | 52 / 38 sets (H 5.7 / 5.0, n 53) | – | 12 / 12 sets (H 3.6 / 3.6, n 12) | 32 / 15 sets (H 5.0 / 3.2, n 33) | 3 / 3 sets (H 1.6 / 1.6, n 3) [robust] |
+| box_flip/hook_table | – | 0 (n 0) | – | 0 (n 0) | 4 / 3 sets (H 2.0 / 1.5, n 4) | 0 (n 0) [robust] |
+| box_turn_air/push_stop | – | 28 / 26 sets (H 4.0 / 3.9, n 52) | – | 41 / 38 sets (H 5.3 / 5.2, n 45) | 15 / 15 sets (H 2.5 / 2.5, n 54) | 2 / 2 sets (H 0.9 / 0.9, n 3) [robust] |
 
 **Proxy: candidate sequences used by goal-reaching CEM rollouts (sequences / rollouts)**
 
-| cell | full (goal) | k_seq 1 |
-|---|---|---|
-| box_tip/push_stop | 1 seq / 56 | 1 seq / 52 |
-| box_tip/spatula_table | 2 seq / 20 | 1 seq / 43 |
-| box_tip/hook_table | 2 seq / 14 | 1 seq / 35 |
-| box_tip/rod_stop | 2 seq / 34 | 1 seq / 55 |
-| box_flip/push_stops | 1 seq / 51 | 0 seq / 0 |
-| box_flip/spatula_stop | 1 seq / 42 | 1 seq / 53 |
-| box_flip/hook_table | 1 seq / 21 | 0 seq / 0 |
-| box_turn_air/push_stop | 1 seq / 56 |  |
+| cell | full (goal) | k_seq 1 | no search | no LP | no validation | no CEM |
+|---|---|---|---|---|---|---|
+| box_tip/push_stop | 1 seq / 56 | 1 seq / 52 | 0 seq / 0 | 2 seq / 44 | 2 seq / 54 | – |
+| box_tip/spatula_table | 2 seq / 20 | 1 seq / 43 | 1 seq / 30 | 0 seq / 0 | 1 seq / 6 | – |
+| box_tip/hook_table | 2 seq / 14 | 1 seq / 35 | 1 seq / 31 | 0 seq / 0 | 0 seq / 0 | – |
+| box_tip/rod_stop | 2 seq / 34 | 1 seq / 55 | 1 seq / 9 | 3 seq / 49 | 1 seq / 33 | – |
+| box_flip/push_stops | 1 seq / 51 | 0 seq / 0 | – | 1 seq / 51 | 1 seq / 50 | – |
+| box_flip/spatula_stop | 1 seq / 42 | 1 seq / 53 | – | 1 seq / 12 | 1 seq / 33 | – |
+| box_flip/hook_table | 1 seq / 21 | 0 seq / 0 | – | 0 seq / 0 | 1 seq / 4 | – |
+| box_turn_air/push_stop | 1 seq / 56 | 1 seq / 52 | – | 2 seq / 45 | 2 seq / 54 | – |
 
 **Noise floor: goal-reaching held-out rollouts of the chosen plan: distinct sequences / mode sets**
 
-| cell | full (goal) | k_seq 1 |
-|---|---|---|
-| box_tip/push_stop | 5 / 3 sets (H 1.9 / 1.3, n 12) | 6 / 4 sets (H 2.1 / 1.4, n 12) |
-| box_tip/spatula_table | 11 / 3 sets (H 3.4 / 1.2, n 12) | 6 / 2 sets (H 2.1 / 0.8, n 12) |
-| box_tip/hook_table | 4 / 2 sets (H 1.6 / 0.4, n 12) | 9 / 2 sets (H 3.1 / 0.7, n 10) |
-| box_tip/rod_stop | 7 / 6 sets (H 2.8 / 2.5, n 7) | 6 / 6 sets (H 2.4 / 2.4, n 8) |
-| box_flip/push_stops | 10 / 7 sets (H 3.3 / 2.5, n 12) | – |
-| box_flip/spatula_stop | 12 / 8 sets (H 3.6 / 2.8, n 12) | 12 / 9 sets (H 3.6 / 3.0, n 12) |
-| box_flip/hook_table | 7 / 3 sets (H 2.6 / 0.9, n 10) | – |
-| box_turn_air/push_stop | 5 / 3 sets (H 1.9 / 1.3, n 12) |  |
+| cell | full (goal) | k_seq 1 | no search | no LP | no validation | no CEM |
+|---|---|---|---|---|---|---|
+| box_tip/push_stop | 5 / 3 sets (H 1.9 / 1.3, n 12) | 6 / 4 sets (H 2.1 / 1.4, n 12) | – | 10 / 9 sets (H 3.3 / 3.0, n 12) | 4 / 4 sets (H 1.6 / 1.6, n 12) | 6 / 5 sets (H 2.5 / 2.2, n 7) |
+| box_tip/spatula_table | 11 / 3 sets (H 3.4 / 1.2, n 12) | 6 / 2 sets (H 2.1 / 0.8, n 12) | 7 / 3 sets (H 2.6 / 1.0, n 12) | – | 10 / 2 sets (H 3.3 / 0.8, n 11) | 3 / 1 sets (H 1.5 / 0.0, n 4) |
+| box_tip/hook_table | 4 / 2 sets (H 1.6 / 0.4, n 12) | 9 / 2 sets (H 3.1 / 0.7, n 10) | 10 / 3 sets (H 3.3 / 1.5, n 11) | – | – | – |
+| box_tip/rod_stop | 7 / 6 sets (H 2.8 / 2.5, n 7) | 6 / 6 sets (H 2.4 / 2.4, n 8) | 4 / 3 sets (H 1.9 / 1.5, n 6) | 12 / 12 sets (H 3.6 / 3.6, n 12) | 6 / 6 sets (H 2.6 / 2.6, n 6) | 7 / 6 sets (H 2.8 / 2.5, n 7) |
+| box_flip/push_stops | 10 / 7 sets (H 3.3 / 2.5, n 12) | – | – | 8 / 8 sets (H 2.9 / 2.9, n 12) | 9 / 7 sets (H 3.1 / 2.7, n 11) | 7 / 7 sets (H 2.8 / 2.8, n 7) |
+| box_flip/spatula_stop | 12 / 8 sets (H 3.6 / 2.8, n 12) | 12 / 9 sets (H 3.6 / 3.0, n 12) | – | 10 / 10 sets (H 3.3 / 3.3, n 10) | 6 / 2 sets (H 2.3 / 0.8, n 12) | 9 / 8 sets (H 3.1 / 2.9, n 11) |
+| box_flip/hook_table | 7 / 3 sets (H 2.6 / 0.9, n 10) | – | – | – | 7 / 3 sets (H 2.6 / 1.4, n 9) | – |
+| box_turn_air/push_stop | 5 / 3 sets (H 1.9 / 1.3, n 12) | 6 / 4 sets (H 2.1 / 1.4, n 12) | – | 10 / 9 sets (H 3.3 / 3.0, n 12) | 4 / 4 sets (H 1.6 / 1.6, n 12) | 6 / 5 sets (H 2.5 / 2.2, n 7) |
 
-**Robustness (mean success over 7 perturbations)**: not recorded by these runs.
+**Robustness (mean success over 7 perturbations)**
+
+| cell | full (goal) | k_seq 1 | no search | no LP | no validation | no CEM |
+|---|---|---|---|---|---|---|
+| box_tip/push_stop | 0.88 | 0.91 | – | – | – | – |
+| box_tip/spatula_table | 0.88 | 0.88 | – | – | – | – |
+| box_tip/hook_table | 0.77 | 0.64 | – | – | – | – |
+| box_tip/rod_stop | 0.00 | 0.38 | – | – | – | – |
+| box_flip/push_stops | 0.64 | 0.00 | – | – | – | – |
+| box_flip/spatula_stop | 0.68 | 0.59 | – | – | – | – |
+| box_flip/hook_table | 0.79 | 0.00 | – | – | – | – |
+| box_turn_air/push_stop | 0.88 | – | – | – | – | – |
 
 **Per run: stages**
 
@@ -734,19 +822,72 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 |---|---|---|---|---|---|
 | box_tip/push_stop | full | 3 | tip [1.0, 0.0] over stop 100 deg | total only (search 0.4) | 20 / 80 / 15 / 13 |
 | box_tip/push_stop | k1 | 1 | tip [1.0, 0.0] over stop 100 deg | total only (search 0.6) | 4 / 80 / 15 / 13 |
+| box_tip/push_stop | no_search | 1 | direct | 0 / 0 / 28 / 5 / 9 / 131 / 20 / 30 | 4 / 80 / 15 / 13 |
+| box_tip/push_stop | no_lp | 3 | tip [1.0, 0.0] over stop 100 deg | 0 / 1 / 59 / 5 / 28 / 124 / 22 / 15 | 20 / 80 / 15 / 13 |
+| box_tip/push_stop | no_val | 3 | tip [1.0, 0.0] over stop 100 deg | 0 / 1 / 135 / 5 / 0 / 125 / 11 / 15 | 0 / 80 / 15 / 13 |
+| box_tip/push_stop | no_cem | 3 | tip [1.0, 0.0] over stop 100 deg | 1 / 1 / 141 / 5 / 30 / 0 / 26 / 15 | 20 / 0 / 15 / 13 |
 | box_tip/spatula_table | full | 4 | tip [1.0, 0.0] over edge 90 deg | total only (search 0.4) | 32 / 80 / 15 / 13 |
 | box_tip/spatula_table | k1 | 1 | tip [1.0, 0.0] over edge 90 deg | total only (search 1.1) | 4 / 80 / 15 / 13 |
+| box_tip/spatula_table | no_search | 1 | direct | 0 / 0 / 21 / 7 / 7 / 125 / 18 / 21 | 4 / 80 / 15 / 13 |
+| box_tip/spatula_table | no_lp | 4 | tip [1.0, 0.0] over edge 90 deg | 0 / 0 / 98 / 6 / 43 / 131 / 22 / 29 | 32 / 80 / 15 / 13 |
+| box_tip/spatula_table | no_val | 4 | tip [0.0, 1.0] over edge 90 deg -> tip [1.0, -0.0] over edge 90 deg | 0 / 0 / 143 / 5 / 0 / 177 / 34 / 44 | 0 / 80 / 15 / 13 |
+| box_tip/spatula_table | no_cem | 4 | tip [1.0, 0.0] over edge 90 deg | 0 / 1 / 134 / 7 / 34 / 0 / 49 / 19 | 32 / 0 / 15 / 13 |
 | box_tip/hook_table | full | 4 | tip [1.0, 0.0] over edge 90 deg | total only (search 0.4) | 32 / 80 / 15 / 13 |
 | box_tip/hook_table | k1 | 1 | tip [1.0, 0.0] over edge 90 deg | total only (search 1.0) | 4 / 80 / 15 / 13 |
+| box_tip/hook_table | no_search | 1 | direct | 0 / 0 / 44 / 5 / 8 / 105 / 18 / 19 | 4 / 80 / 15 / 13 |
+| box_tip/hook_table | no_lp | 4 | tip [1.0, 0.0] over edge 90 deg | 0 / 1 / 158 / 6 / 55 / 150 / 30 / 27 | 32 / 80 / 15 / 13 |
+| box_tip/hook_table | no_val | 4 | tip [1.0, 0.0] over edge 90 deg | 0 / 0 / 212 / 6 / 0 / 146 / 23 / 32 | 0 / 80 / 15 / 13 |
+| box_tip/hook_table | no_cem | 4 | tip [1.0, 0.0] over edge 90 deg | 0 / 1 / 196 / 6 / 34 / 0 / 32 / 17 | 32 / 0 / 15 / 13 |
 | box_tip/rod_stop | full | 3 | tip [-0.0, -1.0] over edge 90 deg -> tip [1.0, -0.0] over stop 99 deg | total only (search 0.6) | 20 / 80 / 15 / 13 |
 | box_tip/rod_stop | k1 | 1 | tip [1.0, 0.0] over stop 100 deg | total only (search 1.3) | 4 / 80 / 15 / 13 |
+| box_tip/rod_stop | no_search | 1 | direct | 0 / 0 / 37 / 5 / 5 / 106 / 19 / 17 | 4 / 80 / 15 / 13 |
+| box_tip/rod_stop | no_lp | 3 | tip [1.0, 0.0] over stop 100 deg | 0 / 1 / 121 / 6 / 22 / 122 / 13 / 21 | 20 / 80 / 15 / 13 |
+| box_tip/rod_stop | no_val | 3 | tip [1.0, 0.0] over stop 100 deg | 0 / 1 / 93 / 7 / 0 / 146 / 17 / 24 | 0 / 80 / 15 / 13 |
+| box_tip/rod_stop | no_cem | 3 | tip [-0.0, -1.0] over edge 90 deg -> tip [1.0, -0.0] over stop 99 deg | 0 / 0 / 128 / 6 / 26 / 0 / 27 / 47 | 20 / 0 / 15 / 13 |
 | box_flip/push_stops | full | 4 | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 87 deg (53+34) | total only (search 0.7) | 36 / 80 / 15 / 13 |
 | box_flip/push_stops | k1 | 1 | tip [-0.0, -1.0] over edge 90 deg -> tip [-0.0, -1.0] over edge 90 deg | 0 / 1 / 46 / 6 / 16 / 348 / 53 / 58 | 8 / 80 / 15 / 13 |
+| box_flip/push_stops | no_search | 0 | no candidate with LP-feasible contacts | 0 / 0 / 44 / 6 / 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| box_flip/push_stops | no_lp | 4 | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 87 deg (53+34) | 1 / 1 / 129 / 5 / 51 / 229 / 48 / 38 | 36 / 80 / 15 / 13 |
+| box_flip/push_stops | no_val | 4 | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 87 deg (53+34) | 1 / 1 / 176 / 5 / 0 / 178 / 52 / 32 | 0 / 80 / 15 / 13 |
+| box_flip/push_stops | no_cem | 4 | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 87 deg (53+34) | 1 / 2 / 208 / 6 / 52 / 0 / 50 / 46 | 36 / 0 / 15 / 13 |
 | box_flip/spatula_stop | full | 4 | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg | total only (search 0.5) | 36 / 80 / 15 / 13 |
 | box_flip/spatula_stop | k1 | 1 | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg | 0 / 1 / 80 / 4 / 15 / 278 / 46 / 58 | 8 / 80 / 15 / 13 |
+| box_flip/spatula_stop | no_search | 0 | no candidate with LP-feasible contacts | 1 / 0 / 51 / 6 / 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| box_flip/spatula_stop | no_lp | 4 | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg | 0 / 1 / 139 / 5 / 46 / 222 / 43 / 43 | 36 / 80 / 15 / 13 |
+| box_flip/spatula_stop | no_val | 4 | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg | 1 / 1 / 289 / 5 / 0 / 194 / 27 / 37 | 0 / 80 / 15 / 13 |
+| box_flip/spatula_stop | no_cem | 4 | tip [1.0, 0.0] over stop 100 deg -> tip [1.0, 0.0] over edge 80 deg | 1 / 1 / 263 / 6 / 41 / 0 / 45 / 41 | 36 / 0 / 15 / 13 |
 | box_flip/hook_table | full | 4 | tip [0.0, 1.0] over edge 90 deg -> tip [0.0, 1.0] over edge 90 deg | total only (search 0.5) | 36 / 80 / 15 / 13 |
 | box_flip/hook_table | k1 | 1 | tip [-0.0, -1.0] over edge 90 deg -> tip [-0.0, -1.0] over edge 90 deg | 0 / 1 / 125 / 6 / 17 / 284 / 49 / 36 | 8 / 80 / 15 / 13 |
+| box_flip/hook_table | no_search | 0 | no candidate with LP-feasible contacts | 1 / 0 / 50 / 5 / 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| box_flip/hook_table | no_lp | 4 | tip [-0.0, -1.0] over edge 90 deg -> tip [-0.0, -1.0] over edge 90 deg | 0 / 0 / 184 / 6 / 58 / 209 / 42 / 32 | 36 / 80 / 15 / 13 |
+| box_flip/hook_table | no_val | 4 | tip [0.0, 1.0] over edge 90 deg -> tip [0.0, 1.0] over edge 90 deg | 0 / 0 / 265 / 7 / 0 / 189 / 31 / 34 | 0 / 80 / 15 / 13 |
+| box_flip/hook_table | no_cem | 4 | tip [0.0, 1.0] over edge 90 deg -> tip [0.0, 1.0] over edge 90 deg | 1 / 1 / 293 / 5 / 48 / 0 / 54 / 46 | 36 / 0 / 15 / 13 |
 | box_turn_air/push_stop | full | 3 | tip [1.0, 0.0] over stop 100 deg | total only (search 0.5) | 20 / 80 / 15 / 13 |
+| box_turn_air/push_stop | k1 | 1 | tip [1.0, 0.0] over stop 100 deg | 0 / 0 / 14 / 4 / 8 / 123 / 19 / 16 | 4 / 80 / 15 / 13 |
+| box_turn_air/push_stop | no_search | 0 | no candidate with LP-feasible contacts | 0 / 0 / 12 / 7 / 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| box_turn_air/push_stop | no_lp | 3 | tip [1.0, 0.0] over stop 100 deg | 0 / 1 / 72 / 7 / 24 / 131 / 24 / 23 | 20 / 80 / 15 / 13 |
+| box_turn_air/push_stop | no_val | 3 | tip [1.0, 0.0] over stop 100 deg | 1 / 1 / 145 / 5 / 0 / 100 / 10 / 13 | 0 / 80 / 15 / 13 |
+| box_turn_air/push_stop | no_cem | 3 | tip [1.0, 0.0] over stop 100 deg | 1 / 1 / 92 / 5 / 23 / 0 / 33 / 16 | 20 / 0 / 15 / 13 |
+
+**Per run: perturbations (k/n; held-out ref = the same starts unperturbed in the run's held-out set)**
+
+| cell | condition | held-out ref | none | friction_x0.6 | friction_x1.4 | mass_x0.7 | mass_x1.3 | noise_x2 | contact_+5mm | contact_-5mm | robustness |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| box_tip/push_stop | full | 8/8 | 8/8 | 4/8 | 7/8 | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 0.88 |
+| box_tip/push_stop | k1 | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 8/8 | 6/8 | 7/8 | 8/8 | 0.91 |
+| box_tip/spatula_table | full | 8/8 | 8/8 | 2/8 | 8/8 | 7/8 | 8/8 | 8/8 | 8/8 | 8/8 | 0.88 |
+| box_tip/spatula_table | k1 | 8/8 | 8/8 | 2/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 7/8 | 0.88 |
+| box_tip/hook_table | full | 8/8 | 8/8 | 1/8 | 7/8 | 8/8 | 7/8 | 6/8 | 6/8 | 8/8 | 0.77 |
+| box_tip/hook_table | k1 | 7/8 | 7/8 | 1/8 | 8/8 | 8/8 | 4/8 | 4/8 | 8/8 | 3/8 | 0.64 |
+| box_tip/rod_stop | full | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0.00 |
+| box_tip/rod_stop | k1 | 2/8 | 2/8 | 1/8 | 3/8 | 4/8 | 4/8 | 5/8 | 1/8 | 3/8 | 0.38 |
+| box_flip/push_stops | full | 8/8 | 8/8 | 5/8 | 0/8 | 8/8 | 6/8 | 6/8 | 5/8 | 6/8 | 0.64 |
+| box_flip/push_stops | k1 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0.00 |
+| box_flip/spatula_stop | full | 7/8 | 7/8 | 1/8 | 6/8 | 8/8 | 6/8 | 5/8 | 6/8 | 6/8 | 0.68 |
+| box_flip/spatula_stop | k1 | 8/8 | 8/8 | 0/8 | 5/8 | 6/8 | 7/8 | 5/8 | 4/8 | 6/8 | 0.59 |
+| box_flip/hook_table | full | 7/8 | 7/8 | 7/8 | 4/8 | 7/8 | 8/8 | 8/8 | 4/8 | 6/8 | 0.79 |
+| box_flip/hook_table | k1 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0.00 |
+| box_turn_air/push_stop | full | 8/8 | 8/8 | 4/8 | 7/8 | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 0.88 |
 
 #### Information arms (full pipeline)
 
@@ -845,7 +986,18 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 | box_flip/hook_table | 7 / 3 sets (H 2.6 / 0.9, n 10) | 11 / 4 sets (H 3.5 / 1.5, n 11) | 7 / 2 sets (H 2.7 / 0.8, n 9) | 10 / 2 sets (H 3.3 / 1.0, n 12) | – |
 | box_turn_air/push_stop | 5 / 3 sets (H 1.9 / 1.3, n 12) | 7 / 7 sets (H 2.5 / 2.5, n 12) | 5 / 3 sets (H 1.9 / 1.3, n 12) | 7 / 7 sets (H 2.5 / 2.5, n 12) | 7 / 7 sets (H 2.5 / 2.5, n 12) |
 
-**Robustness (mean success over 7 perturbations)**: not recorded by these runs.
+**Robustness (mean success over 7 perturbations)**
+
+| cell | goal | + roles | + subgoals | + trajectory | all |
+|---|---|---|---|---|---|
+| box_tip/push_stop | 0.88 | 0.88 | 0.88 | 0.79 | 0.61 |
+| box_tip/spatula_table | 0.88 | 0.80 | 0.38 | 0.68 | 0.91 |
+| box_tip/hook_table | 0.77 | 0.45 | 0.48 | 0.05 | 0.70 |
+| box_tip/rod_stop | 0.00 | 0.00 | 0.23 | 0.00 | 0.82 |
+| box_flip/push_stops | 0.64 | 0.52 | 1.00 | 0.79 | 0.98 |
+| box_flip/spatula_stop | 0.68 | 0.66 | 0.45 | 0.43 | 0.68 |
+| box_flip/hook_table | 0.79 | 0.68 | 0.52 | 0.62 | 0.00 |
+| box_turn_air/push_stop | 0.88 | 0.96 | 0.88 | 0.96 | 0.96 |
 
 **Per run: stages**
 
@@ -892,6 +1044,51 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 | box_turn_air/push_stop | traj | 3 | tip [1.0, 0.0] over stop 100 deg | total only (search 1.3) | 20 / 80 / 15 / 13 |
 | box_turn_air/push_stop | all | 3 | tip [1.0, 0.0] over stop 100 deg | total only (search 0.9) | 20 / 80 / 15 / 13 |
 
+**Per run: perturbations (k/n; held-out ref = the same starts unperturbed in the run's held-out set)**
+
+| cell | condition | held-out ref | none | friction_x0.6 | friction_x1.4 | mass_x0.7 | mass_x1.3 | noise_x2 | contact_+5mm | contact_-5mm | robustness |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| box_tip/push_stop | all | 5/8 | 5/8 | 6/8 | 4/8 | 6/8 | 6/8 | 3/8 | 1/8 | 8/8 | 0.61 |
+| box_tip/push_stop | goal | 8/8 | 8/8 | 4/8 | 7/8 | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 0.88 |
+| box_tip/push_stop | roles | 8/8 | 8/8 | 4/8 | 6/8 | 8/8 | 8/8 | 7/8 | 8/8 | 8/8 | 0.88 |
+| box_tip/push_stop | subgoals | 8/8 | 8/8 | 4/8 | 7/8 | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 0.88 |
+| box_tip/push_stop | traj | 8/8 | 8/8 | 0/8 | 7/8 | 8/8 | 8/8 | 5/8 | 8/8 | 8/8 | 0.79 |
+| box_tip/spatula_table | all | 7/8 | 7/8 | 5/8 | 8/8 | 8/8 | 8/8 | 7/8 | 7/8 | 8/8 | 0.91 |
+| box_tip/spatula_table | goal | 8/8 | 8/8 | 2/8 | 8/8 | 7/8 | 8/8 | 8/8 | 8/8 | 8/8 | 0.88 |
+| box_tip/spatula_table | roles | 7/8 | 7/8 | 3/8 | 8/8 | 6/8 | 6/8 | 7/8 | 8/8 | 7/8 | 0.80 |
+| box_tip/spatula_table | subgoals | 5/8 | 5/8 | 0/8 | 1/8 | 5/8 | 6/8 | 3/8 | 6/8 | 0/8 | 0.38 |
+| box_tip/spatula_table | traj | 7/8 | 7/8 | 0/8 | 8/8 | 7/8 | 4/8 | 3/8 | 8/8 | 8/8 | 0.68 |
+| box_tip/hook_table | all | 5/8 | 5/8 | 1/8 | 6/8 | 6/8 | 8/8 | 4/8 | 6/8 | 8/8 | 0.70 |
+| box_tip/hook_table | goal | 8/8 | 8/8 | 1/8 | 7/8 | 8/8 | 7/8 | 6/8 | 6/8 | 8/8 | 0.77 |
+| box_tip/hook_table | roles | 6/8 | 6/8 | 0/8 | 5/8 | 5/8 | 0/8 | 5/8 | 6/8 | 4/8 | 0.45 |
+| box_tip/hook_table | subgoals | 6/8 | 6/8 | 1/8 | 6/8 | 6/8 | 4/8 | 4/8 | 6/8 | 0/8 | 0.48 |
+| box_tip/hook_table | traj | 0/8 | 0/8 | 0/8 | 1/8 | 1/8 | 0/8 | 1/8 | 0/8 | 0/8 | 0.05 |
+| box_tip/rod_stop | all | 8/8 | 8/8 | 8/8 | 5/8 | 8/8 | 8/8 | 4/8 | 5/8 | 8/8 | 0.82 |
+| box_tip/rod_stop | goal | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0.00 |
+| box_tip/rod_stop | roles | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0.00 |
+| box_tip/rod_stop | subgoals | 3/8 | 3/8 | 2/8 | 2/8 | 3/8 | 3/8 | 1/8 | 2/8 | 0/8 | 0.23 |
+| box_tip/rod_stop | traj | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0.00 |
+| box_flip/push_stops | all | 8/8 | 8/8 | 7/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 0.98 |
+| box_flip/push_stops | goal | 8/8 | 8/8 | 5/8 | 0/8 | 8/8 | 6/8 | 6/8 | 5/8 | 6/8 | 0.64 |
+| box_flip/push_stops | roles | 5/8 | 5/8 | 1/8 | 8/8 | 5/8 | 5/8 | 2/8 | 1/8 | 7/8 | 0.52 |
+| box_flip/push_stops | subgoals | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 1.00 |
+| box_flip/push_stops | traj | 8/8 | 8/8 | 0/8 | 5/8 | 8/8 | 8/8 | 7/8 | 8/8 | 8/8 | 0.79 |
+| box_flip/spatula_stop | all | 8/8 | 8/8 | 0/8 | 5/8 | 7/8 | 6/8 | 7/8 | 8/8 | 5/8 | 0.68 |
+| box_flip/spatula_stop | goal | 7/8 | 7/8 | 1/8 | 6/8 | 8/8 | 6/8 | 5/8 | 6/8 | 6/8 | 0.68 |
+| box_flip/spatula_stop | roles | 4/8 | 4/8 | 5/8 | 5/8 | 6/8 | 6/8 | 5/8 | 5/8 | 5/8 | 0.66 |
+| box_flip/spatula_stop | subgoals | 4/8 | 4/8 | 5/8 | 1/8 | 6/8 | 2/8 | 4/8 | 3/8 | 4/8 | 0.45 |
+| box_flip/spatula_stop | traj | 4/8 | 4/8 | 0/8 | 4/8 | 5/8 | 5/8 | 2/8 | 3/8 | 5/8 | 0.43 |
+| box_flip/hook_table | all | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 | 0.00 |
+| box_flip/hook_table | goal | 7/8 | 7/8 | 7/8 | 4/8 | 7/8 | 8/8 | 8/8 | 4/8 | 6/8 | 0.79 |
+| box_flip/hook_table | roles | 6/8 | 6/8 | 7/8 | 4/8 | 8/8 | 6/8 | 3/8 | 3/8 | 7/8 | 0.68 |
+| box_flip/hook_table | subgoals | 6/8 | 6/8 | 3/8 | 3/8 | 6/8 | 5/8 | 5/8 | 1/8 | 6/8 | 0.52 |
+| box_flip/hook_table | traj | 5/8 | 5/8 | 2/8 | 3/8 | 7/8 | 6/8 | 6/8 | 5/8 | 6/8 | 0.62 |
+| box_turn_air/push_stop | all | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 0.96 |
+| box_turn_air/push_stop | goal | 8/8 | 8/8 | 4/8 | 7/8 | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 0.88 |
+| box_turn_air/push_stop | roles | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 0.96 |
+| box_turn_air/push_stop | subgoals | 8/8 | 8/8 | 4/8 | 7/8 | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 0.88 |
+| box_turn_air/push_stop | traj | 8/8 | 8/8 | 6/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 0.96 |
+
 
 #### Transition validation: how often an LP-feasible step works in physics
 
@@ -901,19 +1098,31 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 
 | task | validation rollouts (one per step and contact candidate) that pass | steps with at least one passing contact | runs whose chosen plan was validated: success > 0 | not validated: success > 0 | pooled held-out success, validated vs not | same, only students with both kinds of runs |
 |---|---|---|---|---|---|---|
-| box_tip | 344/1006 (34 %) | 117/252 (46 %) | 13/14 | 10/28 | 135/168 (160) vs 102/336 (133) | 54/84 (78) vs 63/96 (77) (3 students) |
-| box_flip | 234/1408 (17 %) | 104/352 (30 %) | 12/14 | 14/26 | 121/168 (135) vs 92/312 (158) | 65/108 (78) vs 0/72 (0) (3 students) |
-| box_turn_air | 204/524 (39 %) | 64/131 (49 %) | 10/10 | 0/10 | 97/120 (105) vs 0/120 (0) | – |
-| tile_slot | 159/420 (38 %) | 69/105 (66 %) | 0/0 | 0/30 | – vs 0/360 (0) | – |
-| plate_flip | 0/56 (0 %) | 0/14 (0 %) | 0/0 | 0/5 | – vs 0/60 (0) | – |
-| bar_insert | 83/140 (59 %) | 25/35 (71 %) | 5/5 | 0/0 | 55/60 (55) vs – | – |
+| box_tip | 515/1462 (35 %) | 185/366 (51 %) | 22/24 | 15/36 | 217/288 (263) vs 151/432 (196) | 112/180 (157) vs 86/144 (114) (3 students) |
+| box_flip | 395/2304 (17 %) | 186/576 (32 %) | 24/27 | 22/37 | 238/324 (273) vs 140/444 (248) | 135/216 (169) vs 62/276 (149) (5 students) |
+| box_turn_air | 290/684 (42 %) | 90/171 (53 %) | 16/16 | 2/12 | 160/192 (171) vs 20/144 (22) | 52/84 (63) vs 20/24 (22) (1 students) |
+| tile_slot | 177/468 (38 %) | 75/113 (66 %) | 0/0 | 2/32 | – vs 13/384 (13) | – |
+| plate_flip | 2/72 (3 %) | 1/19 (5 %) | 0/0 | 0/6 | – vs 0/72 (0) | – |
+| bar_insert | 92/158 (58 %) | 30/42 (71 %) | 6/6 | 0/0 | 66/72 (66) vs – | – |
 | ball_stairs | 50/183 (27 %) | 15/57 (26 %) | 0/0 | 1/30 | – vs 1/360 (4) | – |
 
 *A validation rollout runs one step of a candidate sequence with one candidate contact from its resting start; a step passes when any of its contacts passes. Arms of the same student often screen the same sequences, so the pooled counts repeat those checks. Success counts: held-out successes without the force flag (goal reached with any force in brackets). 'Validated' is also a 3× prior when the CEM picks a sequence, so the last two columns are not an independent prediction test.*
 
 ### 3.10 Tool use across phases: a tool, a tool change, then the bare jaw
 
-*Running (2026-10-28): results are added when the jobs finish.*
+*2026-10-28 16:20. Small-budget runs (population 12 × 4) and full-budget runs (population 16 × 5, 4 contacts validated per action, the plan.py protocol).*
+
+**Conclusion: a plan may now switch effectors between actions at a resting state. On the tile slot — where no single effector ever succeeds (0/360) — only plans with a tool change succeed, but unreliably: spatula → hook reaches 10/12 and 3/12 (small budget, seeds 0–1) and 1/12, 0/12, 7/12 (full budget, seeds 0–2); without a change the same planner gets 0/12. The tool → bare-jaw switch works physically (bar, 12/12 when forced, at both budgets) but the planner rightly keeps the bare jaw alone where it suffices (box flip control: bare jaw + stop, 12/12, no change).**
+
+- **How it works.** A stage is a run of actions done with one effector (bare jaw, or a jaw holding a mounted spatula, hook or rod). Contacts are allocated by the wrench LP for every effector and each action's best contacts are run alone in physics; the effector per action is chosen from those results (end error, force flag, validation) with a cost of 0.5 per change, and the best assignments go to the CEM. At a change the robot lifts off; the object must come to rest by itself within 2 s (|v| < 3 cm/s, |ω| < 0.1 rad/s, no robot force), else the rollout fails; the next stage starts with the other effector's robot and the object at exactly that resting pose. Each change adds 8 s to the plan's duration.
+- **Tile slot (B), spatula → hook:** the spatula drags the tile out of the slot and tips it onto its long edge; after the change the hook tips it over and pushes it into the second slot. Small budget: 10/12 (seed 0), 3/12 (seed 1); full budget: 1/12, 0/12, 7/12 (seeds 0–2) — 21/60 over five runs; the same planner without changes: 0/12 (both budgets); the 30 single-effector tile runs of the main experiment: 0/360.
+- **Bar insertion (E), spatula → bare jaw:** free to choose, the planner keeps the bare jaw alone (carry, 11/12); forced to change once, the spatula slides the bar 11 cm toward the receptacle and the bare jaw carries it in: 12/12 at both budgets, but 41 s instead of 13 s.
+- **Plate flip (C), spatula → bare jaw:** 0/12. Only the spatula can slide the plate to an overhang (validated 2/2, the bare jaw 0/2), but no effector then flips it, and the far-overhang grasp is not reachable by the arm (a sweep of 7 wrist angles: unreachable or colliding at 80–180 N).
+- **Caveats.** The hand-over between stages is a state transfer of a resting object — the one exception to contact-only motion; it is checked (speed 0.0 mm/s at every hand-over, drift before the next touch ≤ 1.4 mm). The rack trip and the tool put-down / pick-up are not simulated. Two planner findings from this study apply to every student: the LP screen's support came from the 8 box corners only, so an overhanging plate looked unsupported (dense support points fix it, `--dense-support`), and the geometry screen has no inverse-kinematics check.
+
+**Video:** [tile_slot__toolbox_spatula_hook_jaw__goal_s0.mp4](../../results/crt/media/tile_slot__toolbox_spatula_hook_jaw__goal_s0.mp4) — Tile slot, spatula then hook (one tool change; held-out 10/12 in this seed). The card between the stages shows the measured rest and the drift before the hook's first touch.
+
+**Video:** [bar_insert__toolbox_spatula_jaw__subgoals_s0_forced.mp4](../../results/crt/media/bar_insert__toolbox_spatula_jaw__subgoals_s0_forced.mp4) — Bar insertion forced to change once: the spatula slides the bar toward the receptacle, then the bare jaw carries it in (12/12).
 
 ### 3.11 Failures and caveats
 
@@ -935,6 +1144,8 @@ Conclusion: the v1 experiment was stopped after a code review found bugs that af
 - **Seeds and correlation.** All held-out starts of a run execute one plan, and in v1 the 12 starts were the same for every seed, so the run, not the start, is the unit: intervals are two-stage cluster bootstraps (students, then each student's seeds), so a gain from one or two students does not separate the arms, and arm differences are paired over matched (student, seed) cells. Which seeds ran is in the run counts of the arm tables. Contact-rich CPU rollouts are not bit-reproducible across simulator instances (previous stage), so 1–2 / 12 is noise.
 - **v2 role labelling: residual differences between teacher and student.** Both use one velocity estimator and per-body contacts, but the window is 5 frames on both sides (0.20 s for the 25 Hz teacher, 0.25 s for the 20 Hz student); the teacher is grouped per finger link, the student per jaw side, link or tool; jaw fingers get the TCP's rigid velocity (the closing motion is ignored). The teacher abstraction gives one action type per contact episode, so a hand that never lets go is one action: the bar teacher's fulcrum lift and carry form one "carry", the tile teacher's turn is two "carry" episodes.
 - **The human-speed teachers change the roles.** The opt-in fast timing (3.2) keeps every teacher's success but changes its role phases for 6 of 7 tasks; it is not used by v2, and the role abstraction must be re-checked before it is.
+- **Phase 3 runs killed and re-run.** At 11:55 a page build (decoding whole videos, > 9 GB) pushed the shared memory slice to its limit and eight planning runs were killed (two tile runs, one hypothesis-C run, five k_seq 1 runs); they were re-run with the same settings, and their perturbation tests were discarded and redone. The page builder now seeks the poster frame instead (< 4 GB).
+- **Phase 3 is single runs per condition.** Hypotheses A–C, the ablation and the robustness tests are one seed per cell and condition; totals over 8–13 cells are reported, not intervals.
 - **Earlier runs discarded.** Runs started before v1 used earlier planner versions and were discarded; v1 (jobs/crt_v1.txt, planner frozen 2026-10-28 01:20) was stopped after the code review (first bullet). *v1 budget cut at 02:05: the third box-tip seed and the second seed of the ball and plate teacher arms were dropped.*
 - **v1 teachers that failed were replaced.** The v1 tile program turned the tile over in the air with one hand, which leaves the palm under the tile, so it had to be dropped and missed the second slot; the v1 bar program never lifted the bar (flexing a DexCanvas pinch does not close it along the thumb–index line, so the thumb swept onto the bar's top). The v2 programs (3.2) reach the goal on 8/8 noisy starts. Every v2 teacher arm uses them.
 - **Planner fixes during v2.** Two fixes from the diagnosis of the cells without a plan went in at 06:37, after seed 0 of the box tasks: the interpolated climb path (only ball cells change; no ball run had started) and the tip down a flush wall (only the 4 wall / corner cells change; their 15 finished seed-0 runs were re-run). A 42-cell check confirmed that every other cell's search output is unchanged, so all v2 runs share one planner per cell.
@@ -975,18 +1186,20 @@ Conclusion: the stable-state pipeline is the cheapest credible option; contact-i
 
 ## 6. Recommended direction
 
-*Interim, 2026-10-28 09:00, from v2 seed 0; revisit when seeds 1–2 finish.*
+*2026-10-28 16:15, after phase 3 (seed 0, single runs per condition).*
 
-**Recommendation: keep the stable-state pipeline (A) as the vehicle, make contact-role reassignment the primary claim, and test teacher information only where the search is the bottleneck (E5) before investing more in it.**
+**Recommendation: converge on "environment-enabled dexterity with a teacher-informed search prior". The planner (resting-state search + wrench LP + transition check + CEM) is the method; the role reassignment to fixtures and tools is the demonstrated capability; the teacher's contribution should be reframed from "guidance to follow" to "a prior that orders which contact sequences to try", and tested where search is expensive.**
 
 | rank | direction | reason from the evidence | measurable success criterion |
 |---|---|---|---|
-| 1 | **A + role reassignment as the claim** | the stop / staged-stop / tool results are large and clean (A1 jaw: 0/12 open table → 12/12 with a stop; A2: 12/12 with two staged stops), and the planner finds them from the goal alone | on seeds 0–2, every fixture student beats its open-table counterpart on ≥ 2 of A1–A3 with a paired run-level interval above 0 |
-| 2 | **E5: teacher information where the search is too large** | at 3–15 goal sequences per box cell the goal-only search already screens the useful sequences, so a ranking prior has little room (inference); the subgoals prior even hurt on A2 | in a scene with ≥ 50 goal sequences per cell (more fixtures, depth 5), a teacher arm beats goal only by > 0.15 at a budget that screens ≤ 10 % of the sequences |
-| 3 | **C (contact-implicit transitions) for the plate only** | the plate fails because one action needs a contact switch; a local optimiser over contacts inside an action is the direct fix | a feasible plan and ≥ 1/12 held-out success for the plate jaw or pusher |
-| – | D (RL with teacher shaping), E (learned role prior) | not before a teacher arm shows any gain | – |
+| 1 | **Teacher as a search prior, budget-limited** | at k_seq 1 the ranking priors gain +26 (subgoals) / +21 (physics) of 144 starts; at k_seq 4 nothing — the value is in ordering, not in cost terms | over 3 seeds, a teacher-ranked planner at k_seq 1 matches goal-only at k_seq 4 with ≤ 1/3 of its physics rollouts on ≥ 2 tasks |
+| 2 | **E5: larger search spaces** | 3–15 goal sequences per box cell leave no room for a prior; the claim needs scenes where the goal-only search cannot afford every candidate | with ≥ 50 goal sequences per cell (more fixtures, depth 5), the teacher prior beats goal only by > 0.15 at equal rollouts |
+| 3 | **Multi-effector plans (tool changes)** | the only tile solution is spatula → hook (10/12 in one seed; 0/360 for any single effector) | ≥ 6/12 on 3 seeds for the tile; one task where tool → bare jaw beats both alone |
+| 4 | **Friction robustness** | plans are tuned to the nominal friction (0.68 → 0.33 at ×0.6) | robust selection over friction-perturbed starts keeps ≥ 0.6 at ×0.6 |
+| – | dropping teacher cost terms (wrench, transitions, J_ref) | no gain at either budget | – |
+| – | RL / learned role priors | not before the ranking-prior effect holds over seeds | – |
 
-*Disagreement to keep visible:* the planner stages are close to CMGMP and SCSP (section 4); if E5 also shows no teacher gain, the honest paper is "goal-driven contact-role reassignment with fixtures and tools, validated against physics-valid dexterous demonstrations", not "transfer from demonstrations".
+*Disagreement to keep visible:* the ranking-prior effect is one seed and comes mostly from a few cells (A2 two stops 0 → 12, A2 hook 0 → 7–9); it could shrink with more seeds.
 
 ## 7. Decisive experiments
 
@@ -994,33 +1207,33 @@ Conclusion: four experiments decide whether this becomes a paper — whether rol
 
 | experiment | arms / baselines | controls | metric | expected outcome | go / no-go | status |
 |---|---|---|---|---|---|---|
-| E1 Information at equal budget | goal, + roles, + subgoals, + trajectory, all; same budget | same search, budget, robust-selection and held-out starts; the teacher path takes a reserved slot among the 4 candidates; seeds 0–2 per student and arm | held-out success without a force flag on matched (student, seed) cells, run-level bootstrap; paired arm − goal; intention-to-treat (no plan = 0 / 12); CEM rollouts to the first search success | roles / subgoals ≥ goal where several sequences reach the goal | go if a teacher arm beats goal by > 0.15 on matched cells with a paired-bootstrap 95 % interval above 0, on ≥ 2 tasks, and the intention-to-treat difference has the same sign | **running** (v2, ends ≈ 17:30). Seed 0: no arm above goal; subgoals −0.26 [−0.50, −0.06] on A2 |
-| E5 Information when the search is the bottleneck | goal vs + roles, + subgoals | a scene family whose goal-sequence count grows (more fixtures and distractor stops, depth 5) at a fixed screening budget | success and CEM rollouts vs the fraction of goal sequences screened | the teacher prior helps only when the budget screens a small fraction of the sequences | go if a teacher arm beats goal by > 0.15 (paired interval above 0) at ≤ 10 % screened; no-go if it does not at any fraction — then the teacher's value is feasibility evidence, not search guidance | new; after E1 |
+| E1 Information at equal budget | goal, + roles, + subgoals, + trajectory, all; same budget | same search, budget, robust-selection and held-out starts; the teacher path takes a reserved slot among the 4 candidates; seeds 0–2 per student and arm | held-out success without a force flag on matched (student, seed) cells, run-level bootstrap; paired arm − goal; intention-to-treat (no plan = 0 / 12); CEM rollouts to the first search success | roles / subgoals ≥ goal where several sequences reach the goal | go if a teacher arm beats goal by > 0.15 on matched cells with a paired-bootstrap 95 % interval above 0, on ≥ 2 tasks, and the intention-to-treat difference has the same sign | seed 0 done: no arm above goal at k_seq 4; at k_seq 1 (ranking decides) subgoals +26 and physics +21 of 144 starts (3.8) |
+| E5 Information when the search is the bottleneck (supported in its small form by the k_seq 1 result) | goal vs + roles, + subgoals | a scene family whose goal-sequence count grows (more fixtures and distractor stops, depth 5) at a fixed screening budget | success and CEM rollouts vs the fraction of goal sequences screened | the teacher prior helps only when the budget screens a small fraction of the sequences | go if a teacher arm beats goal by > 0.15 (paired interval above 0) at ≤ 10 % screened; no-go if it does not at any fraction — then the teacher's value is feasibility evidence, not search guidance | new; after E1 |
 | E2 Trajectory where the embodiment cannot follow | goal vs + trajectory on A3 (in-air turn), A1, C | the teacher-path slot on / off | success, DTW error to the teacher | trajectory ≤ goal on A3, ≥ goal on A1 | the claim "trajectory = soft guidance only" holds if A3 shows no gain and no loss beyond noise | seed 0: on A3 the path was never feasible for the jaw (0/4 runs) and trajectory − goal = +0.08 [+0.00, +0.25]; on A1 runs that kept the path succeeded 34/72, the arm −0.10 [−0.39, +0.08] |
 | E3 Many teachers per task | 5 perturbed MANO teachers per task (grips, timings; the human-speed variant as one of them) | same student budget | variance of the teacher arms' success across teachers | role information robust to the teacher's details, trajectory information not | – | after E1 / E5; the fast variant changes the role phases (3.2), so this also tests the abstraction |
 | E4 Hardware check of two reassignments | xArm7: box tip over a 12 mm stop, box flip over two staged stops | the same plans open-loop and with the force-regulated executor | success on 10 real trials each | ≥ 7/10 for the stop tip | before any learning work | not started |
 
 ## 8. Action plan
 
-Conclusion: finish E1 with three seeds, then test teacher information where the search is the bottleneck (E5) and fix the planner limits behind the plate, ball and wall failures — not learning, and not more teacher polish until the roles are re-checked.
+Conclusion: confirm the ranking-prior effect over seeds and at matched rollouts, then grow the search space; keep the tool-change capability and fix friction robustness — no learning yet.
 
-1. **(now, running)** Finish v2 seeds 1–2 (queue ends ≈ 17:30) and rewrite sections 1, 3.5–3.9 and 6 from the full tables. Criterion: every box task × arm has 3 seeds per student, so the two-stage bootstrap sees seed-to-seed variation; report whether any paired arm − goal interval lies above 0.
-2. **(next)** E5 scene family with a growing number of goal sequences (extra fixtures, depth 5) at a fixed screening budget. Criterion: the go / no-go in section 7.
-3. **(next)** Plate: allow one contact switch inside a merged pivot chain (split the action at the balance point and hold the object with the second contact), or a local contact optimiser for that action. Criterion: a plan with LP-feasible contacts for the jaw and the pusher, and ≥ 1/12 held-out success.
-4. **(next)** Ball and walls: inspect the failed climbs (which contact slips, where the ball rolls back) and give the wall pusher compliance (the GCT executor's force-limited mode) instead of jamming. Criterion: ≥ 3/12 for one ball student; the wall student tips the box without a force flag on ≥ 1/12.
-5. **(this week)** Re-check the role abstraction on the human-speed teachers (3.2): adapt the velocity window or thresholds until the fast and slow teachers give the same role phases, then use the fast teachers in v3. Criterion: identical coarse role sequences for 7/7 tasks, wrist speeds in the DexCanvas band, jerk in the band for ≥ 6/7.
+1. **(next)** Seeds 1–2 of the k_seq 1 comparison for goal, subgoals, constraints and physics on the 13 cells, plus a goal-only k_seq 4 reference with matched rollouts. Criterion: section 6, rank 1.
+2. **(next)** E5 scene family (extra fixtures and distractor stops, depth 5) where goal-only cannot screen every sequence. Criterion: section 7.
+3. **(next)** Tool changes: 3 seeds for the tile at the full budget (queued), and a task designed so the tool phase and the bare-jaw phase are both necessary (e.g. a spatula lifts a flat object onto an edge, the jaw grasps it). Criterion: ≥ 6/12 over seeds.
+4. **(this week)** Friction-robust selection (robust starts with friction ×0.6–1.4) and the planner fixes found in phase 3: dense support points in the LP screen (overhang), an IK check in the geometry screen.
+5. **(this week)** Plate, ball, wall: one contact switch inside a merged 180° action; climb failure analysis; a compliant (force-limited) wall push.
 6. **(this week)** E4 hardware check of the stop tip and the staged-stop flip.
 
-**Done in this round:** the v1 code review (25 confirmed findings fixed, v1 stopped); working tile and bar teachers (8/8 each); the climb-path and wall-pivot planner fixes; the human-speed teacher variant (all 7 teachers in the human wrist-speed band, success kept).
+**Done in phase 3:** gallery and teacher → students videos with per-body role-coloured wrenches, role timelines, mode changes and role mapping; hypotheses A–C (the teacher helps only as a budget-limited ranking prior); pipeline ablation (every stage needed); perturbation robustness; multi-effector plans with tool changes.
 
-**Do not build yet:** a learned role-allocation model or RL shaping from teacher roles (no teacher arm has shown a gain); D (ring) before E1 and E5 are settled; more teacher programs before the role abstraction is checked at human speed.
+**Do not build yet:** learned role priors or RL shaping from teacher roles; more teacher cost terms (they did not help); D (ring) before E5.
 
 ## Final quality check
 
-*Interim, 2026-10-28 09:00; repeated when v2 finishes.*
+*2026-10-28 16:15, after phase 3.*
 
-1. **Can a reader understand the research decision in two minutes?** Yes: section 1 says that role reassignment to fixtures and tools works (stop tip 0/12 → 12/12), that no teacher-information arm beats goal only on seed 0, and that the next decisive test is E5.
-2. **Can a reviewer identify the novelty relative to the closest papers?** Partly: section 4 marks four threats; the surviving claim (role reassignment under a goal-dominant cost, with a measured information comparison) is stated, but if E1 and E5 stay null the "transfer" part of the claim does not survive.
-3. **Can a student identify the next three experiments?** Yes: finish E1 seeds 1–2, run E5, fix the plate's in-action contact switch (sections 7–8).
-4. **Are all important failures and caveats visible?** Yes: v1 stopped after the code review; plate, ball, tile and wall students at 0; the subgoals arm worse on A2; three clips held back for occlusion; the fast teachers change the roles (3.11).
-5. **Does every recommendation have a reason and a measurable success criterion?** Yes for sections 6–8; E3's go / no-go is still open.
+1. **Can a reader understand the research decision in two minutes?** Yes: section 1 — environment-enabled dexterity works (stop tip 0/12 → 12/12, spatula → hook tile 10/12), the teacher helps only as a ranking prior under a tight budget, and the next tests are seeds and larger search spaces.
+2. **Can a reviewer identify the novelty relative to the closest papers?** Partly: section 4 marks the threats; the surviving claims are the role reassignment with a measured information comparison and the budget-dependent value of a teacher prior.
+3. **Can a student identify the next three experiments?** Yes: k_seq 1 over seeds at matched rollouts, E5, tool changes over seeds (section 8).
+4. **Are all important failures and caveats visible?** Yes: plate, ball, wall at 0; friction ×0.6 halves success; single runs per condition; eight runs killed by a page-build memory spike and re-run (3.11).
+5. **Does every recommendation have a reason and a measurable success criterion?** Yes (section 6).

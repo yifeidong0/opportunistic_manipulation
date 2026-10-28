@@ -1,12 +1,12 @@
 | student | goal only | + teacher roles | + teacher subgoals | + teacher trajectory (soft) | + roles, subgoals, trajectory | plan of the best run | student-fixture contact (best run) | task-fixture contact (best run) | search: runs with a success, median CEM rollouts to it |
 |---|---|---|---|---|---|---|---|---|---|
-| closed-jaw pushes, 12 mm stop beyond the far side | 12/12 (12) | 12/12 (12) | 12/12 (12) | 12/12 (12) | 9/12 (10) | tip [1.0, 0.0] over stop 100 deg (goal) | 60 % | 0 % | 7/7, median 1 |
+| closed-jaw pushes, 12 mm stop beyond the far side | 12/12 (12) | 12/12 (12) | 12/12 (12) | 12/12 (12) | 9/12 (10) | tip [1.0, 0.0] over stop 100 deg (goal) | 60 % | 0 % | 9/9, median 1 |
 | closed-jaw pushes, corner (far + side wall) | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | tip [1.0, 0.0] over edge, down wall 90 deg (goal) | 0 % | 0 % | 0/5 |
 | closed-jaw pushes, open table | 0/12 (0) | 0/12 (0) | 0/12 (10) | 0/12 (0) | 0/12 (7) | tip [1.0, 0.0] over edge 90 deg (subgoals) | 0 % | 0 % | 0/5 |
 | closed-jaw pushes, wall beyond the far side | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | 0/12 (0) | tip [1.0, 0.0] over edge, down wall 90 deg (goal) | 2 % | 0 % | 0/5 |
-| mounted hook, open table | 12/12 (12) | 9/12 (9) | 9/12 (9) | 0/12 (0) | 9/12 (9) | tip [1.0, 0.0] over edge 90 deg (goal) | 0 % | 0 % | 4/5, median 23 |
-| mounted rod, 12 mm stop | 0/12 (7) | 0/12 (7) | 7/12 (12) | 0/12 (12) | 10/12 (12) | tip [1.0, 0.0] over stop 100 deg (all) | 48 % | 0 % | 2/5, median 35 |
-| mounted spatula, 12 mm stop | 8/12 (9) | 10/12 (12) | 8/12 (9) | 11/12 (11) | 10/12 (10) | follow (traj) | 52 % | 0 % | 5/5, median 35 |
-| mounted spatula, open table | 12/12 (12) | 11/12 (11) | 8/12 (8) | 11/12 (12) | 11/12 (11) | tip [1.0, 0.0] over edge 90 deg (goal) | 0 % | 0 % | 5/5, median 3 |
+| mounted hook, open table | 12/12 (12) | 9/12 (9) | 9/12 (9) | 0/12 (0) | 9/12 (9) | tip [1.0, 0.0] over edge 90 deg (goal) | 0 % | 0 % | 8/9, median 25 |
+| mounted rod, 12 mm stop | 0/12 (7) | 0/12 (7) | 7/12 (12) | 0/12 (12) | 10/12 (12) | tip [1.0, 0.0] over stop 100 deg (all) | 48 % | 0 % | 6/9, median 35 |
+| mounted spatula, 12 mm stop | 8/12 (9) | 10/12 (12) | 8/12 (9) | 11/12 (11) | 10/12 (10) | tip [1.0, 0.0] over stop 100 deg (wrench) | 65 % | 0 % | 9/9, median 35 |
+| mounted spatula, open table | 12/12 (12) | 11/12 (11) | 8/12 (8) | 11/12 (12) | 11/12 (11) | tip [1.0, 0.0] over edge 90 deg (goal) | 0 % | 0 % | 9/9, median 3 |
 
 *Cells: held-out successes (goal reached, no explosion or fall, and no sustained contact force above the limit — robot 80 N or fixture 160 N averaged over 4 control steps) / held-out starts, pooled over seeds; in brackets: goal reached with any force. no sequence: the transition search (pivots, slides, carries for students that can grasp) found no sequence of resting states that reaches the goal; no plan: sequences exist, but none has LP-feasible robot contacts; no valid teacher: the arm was not run because the teacher demonstration does not reach the goal; –: not run. Best run: the highest success among the runs with a plan (arm in brackets). Fixture contact: share of the frames in which the student's own fixtures (stop, wall, rails) or the task's fixtures (platform, stairs, slots, receptacle) carry > 0.3 N. Search: CEM samples (validation rollouts not counted) until the first sample that reaches the goal from a noisier start during the search — not a held-out success; runs without one are counted, not dropped.*

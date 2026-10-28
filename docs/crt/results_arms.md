@@ -38,7 +38,7 @@
 
 *Matched runs: per task, only the (student, seed) cells in which every arm of the comparison has a plan, so every arm is scored on the same students, seeds and held-out starts. Success: goal reached, no explosion or fall, and no sustained contact force above the limit; goal reached with any force is the secondary column. Intervals are computed over runs, not held-out starts (all starts of a run execute one plan): a two-stage cluster bootstrap (4000 resamples: students with replacement, then each drawn student's runs, i.e. seeds, with replacement), so differences between students and between seeds both count as noise and a gain that comes from one or two students does not separate the arms; minus goal only: the same pooled difference with the matched cells resampled together (paired). An interval that contains 0 does not separate the arms. The traj and all arms also get the teacher's object path as one more candidate sequence.*
 
-*Left out of the matched set: tile_slot: 3 of 7 (student, seed) cells left out (jaw_table s0: plan in goal/roles/all, push_table s0: plan in subgoals/traj/all, spatula_table s0: plan in goal/roles/subgoals/traj); plate_flip: 5 of 5 (student, seed) cells left out (hook_table s0: plan in no arm, jaw_table s0: plan in goal/traj, push_stop s0: plan in no arm, push_table s0: plan in goal/roles/traj, spatula_table s0: plan in no arm); bar_insert: 3 of 4 (student, seed) cells left out (hook_table s0: plan in no arm, push_table s0: plan in no arm, spatula_table s0: plan in no arm).*
+*Left out of the matched set: tile_slot: 5 of 9 (student, seed) cells left out (jaw_table s0: plan in goal/roles/all, push_table s0: plan in subgoals/traj/all, spatula_table s0: plan in goal/roles/subgoals/traj, toolbox_spatula_hook_jaw s0: plan in goal, toolbox_spatula_hook_jaw s1: plan in goal); plate_flip: 6 of 6 (student, seed) cells left out (hook_table s0: plan in no arm, jaw_table s0: plan in goal/traj, push_stop s0: plan in no arm, push_table s0: plan in goal/roles/traj, spatula_table s0: plan in no arm, toolbox_spatula_jaw s0: plan in goal); bar_insert: 4 of 5 (student, seed) cells left out (hook_table s0: plan in no arm, push_table s0: plan in no arm, spatula_table s0: plan in no arm, toolbox_spatula_jaw s0: plan in subgoals).*
 
 **Every run: intention-to-treat, runs without a plan, search effort**
 
@@ -59,19 +59,19 @@
 | box_turn_air | + teacher subgoals | 4 / 0 / 0 | 20/48 = 0.42 [0.00, 0.83] | 21/48 = 0.44 [0.00, 0.88] | 2/4, median 18 | 28 | – |
 | box_turn_air | + teacher trajectory (soft) | 4 / 0 / 0 | 22/48 = 0.46 [0.00, 0.92] | 23/48 = 0.48 [0.00, 0.96] | 2/4, median 18.5 | 24 | 0/4; – vs 22/48 |
 | box_turn_air | + roles, subgoals, trajectory | 4 / 0 / 0 | 22/48 = 0.46 [0.00, 0.92] | 22/48 = 0.46 [0.00, 0.92] | 2/4, median 18.5 | 28 | 0/4; – vs 22/48 |
-| tile_slot | goal only | 6 / 0 / 0 | 0/48 = 0.00 [0.00, 0.00] | 0/48 = 0.00 [0.00, 0.00] | 0/6 | 14 | – |
+| tile_slot | goal only | 8 / 0 / 0 | 0/48 = 0.00 [0.00, 0.00] | 0/48 = 0.00 [0.00, 0.00] | 1/8, median 2 | 16 | – |
 | tile_slot | + teacher roles | 6 / 0 / 0 | 0/48 = 0.00 [0.00, 0.00] | 0/48 = 0.00 [0.00, 0.00] | 0/6 | 14 | – |
 | tile_slot | + teacher subgoals | 6 / 0 / 0 | 0/48 = 0.00 [0.00, 0.00] | 0/48 = 0.00 [0.00, 0.00] | 0/6 | 14 | – |
 | tile_slot | + teacher trajectory (soft) | 6 / 0 / 0 | 0/48 = 0.00 [0.00, 0.00] | 0/48 = 0.00 [0.00, 0.00] | 0/6 | 14 | 0/6; – vs 0/72 |
 | tile_slot | + roles, subgoals, trajectory | 6 / 0 / 0 | 0/48 = 0.00 [0.00, 0.00] | 0/48 = 0.00 [0.00, 0.00] | 0/6 | 14 | 0/6; – vs 0/72 |
-| plate_flip | goal only | 2 / 3 / 0 | 0/24 = 0.00 [0.00, 0.00] | 0/24 = 0.00 [0.00, 0.00] | 0/2 | 12 | – |
+| plate_flip | goal only | 3 / 3 / 0 | 0/24 = 0.00 [0.00, 0.00] | 0/24 = 0.00 [0.00, 0.00] | 0/3 | 16 | – |
 | plate_flip | + teacher roles | 1 / 4 / 0 | 0/24 = 0.00 [0.00, 0.00] | 0/24 = 0.00 [0.00, 0.00] | 0/1 | 8 | – |
 | plate_flip | + teacher subgoals | 0 / 5 / 0 | 0/24 = 0.00 [0.00, 0.00] | 0/24 = 0.00 [0.00, 0.00] | – | – | – |
 | plate_flip | + teacher trajectory (soft) | 2 / 3 / 0 | 0/24 = 0.00 [0.00, 0.00] | 0/24 = 0.00 [0.00, 0.00] | 0/2 | 12 | 0/5; – vs 0/24 |
 | plate_flip | + roles, subgoals, trajectory | 0 / 5 / 0 | 0/24 = 0.00 [0.00, 0.00] | 0/24 = 0.00 [0.00, 0.00] | – | – | 0/5; – vs – |
 | bar_insert | goal only | 1 / 3 / 0 | 12/12 = 1.00 (1 run) | 12/12 = 1.00 (1 run) | 1/1, median 1 | 28 | – |
 | bar_insert | + teacher roles | 1 / 3 / 0 | 12/12 = 1.00 (1 run) | 12/12 = 1.00 (1 run) | 1/1, median 1 | 28 | – |
-| bar_insert | + teacher subgoals | 1 / 3 / 0 | 10/12 = 0.83 (1 run) | 10/12 = 0.83 (1 run) | 1/1, median 1 | 28 | – |
+| bar_insert | + teacher subgoals | 2 / 3 / 0 | 10/12 = 0.83 (1 run) | 10/12 = 0.83 (1 run) | 2/2, median 1 | 23 | – |
 | bar_insert | + teacher trajectory (soft) | 1 / 3 / 0 | 9/12 = 0.75 (1 run) | 9/12 = 0.75 (1 run) | 1/1, median 1 | 28 | 0/4; – vs 9/12 |
 | bar_insert | + roles, subgoals, trajectory | 1 / 3 / 0 | 12/12 = 1.00 (1 run) | 12/12 = 1.00 (1 run) | 1/1, median 1 | 28 | 0/4; – vs 12/12 |
 | ball_stairs | goal only | 6 / 0 / 0 | 0/72 = 0.00 [0.00, 0.00] | 0/72 = 0.00 [0.00, 0.00] | 0/6 | 3.5 | – |

@@ -10,8 +10,8 @@
 
 @video[results/crt/media/box_tip__push_stop__goal_s0.mp4](Teacher (left, aligned by object-motion progress) and student (right): closed-jaw pushes, 12 mm stop beyond the far side, goal only; plan tip [1.0, 0.0] over stop 100 deg; held-out success 12/12 without a sustained force flag (goal reached with any force: 12/12), the student's fixture carries force on 60 % of the frames.)
 
-@video[results/crt/media/box_tip__spatula_table__goal_s0.mp4](Teacher (left, aligned by object-motion progress) and student (right): mounted spatula, open table, goal only; plan tip [1.0, 0.0] over edge 90 deg; held-out success 12/12 without a sustained force flag (goal reached with any force: 12/12).)
+@video[results/crt/media/box_tip__spatula_stop__wrench_s0.mp4](Teacher (left, aligned by object-motion progress) and student (right): mounted spatula, 12 mm stop, + teacher wrench (C); plan tip [1.0, 0.0] over stop 100 deg; held-out success 12/12 without a sustained force flag (goal reached with any force: 12/12), the student's fixture carries force on 65 % of the frames.)
 
-@video[results/crt/media/box_tip__spatula_stop__traj_s0.mp4](Teacher (left, aligned by object-motion progress) and student (right): mounted spatula, 12 mm stop, + teacher trajectory (soft); plan follow; held-out success 11/12 without a sustained force flag (goal reached with any force: 11/12), the student's fixture carries force on 52 % of the frames.)
+@video[results/crt/media/box_tip__spatula_table__goal_s0.mp4](Teacher (left, aligned by object-motion progress) and student (right): mounted spatula, open table, goal only; plan tip [1.0, 0.0] over edge 90 deg; held-out success 12/12 without a sustained force flag (goal reached with any force: 12/12).)
 
 @video[results/crt/media/box_tip__rod_stop__all_s0.mp4](Teacher (left, aligned by object-motion progress) and student (right): mounted rod, 12 mm stop, + roles, subgoals, trajectory; plan tip [1.0, 0.0] over stop 100 deg; held-out success 10/12 without a sustained force flag (goal reached with any force: 12/12), the student's fixture carries force on 48 % of the frames.)

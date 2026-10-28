@@ -19,7 +19,7 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 | box_flip/push_stops | 12/12 | 0/12 | no plan | 8/12 | 1/12 | 1/12 |
 | box_flip/spatula_stop | 10/12 | 12/12 | no plan | 9/12 | 5/12 | 7/12 |
 | box_flip/hook_table | 10/12 | 0/12 | no plan | 0/12 | 9/12 | 0/12 |
-| box_turn_air/push_stop | 12/12 |  | no plan | 8/12 | 12/12 | 7/12 |
+| box_turn_air/push_stop | 12/12 | 12/12 | no plan | 8/12 | 12/12 | 7/12 |
 
 **Goal reached, any force**
 
@@ -32,7 +32,7 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 | box_flip/push_stops | 12/12 | 0/12 | no plan | 12/12 | 11/12 | 7/12 |
 | box_flip/spatula_stop | 12/12 | 12/12 | no plan | 10/12 | 12/12 | 11/12 |
 | box_flip/hook_table | 10/12 | 0/12 | no plan | 0/12 | 9/12 | 0/12 |
-| box_turn_air/push_stop | 12/12 |  | no plan | 12/12 | 12/12 | 7/12 |
+| box_turn_air/push_stop | 12/12 | 12/12 | no plan | 12/12 | 12/12 | 7/12 |
 
 **Wall clock (min)**
 
@@ -45,7 +45,7 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 | box_flip/push_stops | 12.6 | 8.8 | 0.8 | 8.4 | 7.4 | 6.1 |
 | box_flip/spatula_stop | 13.3 | 8.0 | 1.0 | 8.3 | 9.2 | 6.6 |
 | box_flip/hook_table | 14.0 | 8.7 | 0.9 | 8.9 | 8.8 | 7.5 |
-| box_turn_air/push_stop | 6.8 |  | 0.3 | 4.7 | 4.6 | 2.9 |
+| box_turn_air/push_stop | 6.8 | 3.1 | 0.3 | 4.7 | 4.6 | 2.9 |
 
 **Physics rollouts (validation + CEM + robust + held-out)**
 
@@ -58,7 +58,7 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 | box_flip/push_stops | 144 | 116 | 0 | 144 | 108 | 64 |
 | box_flip/spatula_stop | 144 | 116 | 0 | 144 | 108 | 64 |
 | box_flip/hook_table | 144 | 116 | 0 | 144 | 108 | 64 |
-| box_turn_air/push_stop | 128 |  | 0 | 128 | 108 | 48 |
+| box_turn_air/push_stop | 128 | 112 | 0 | 128 | 108 | 48 |
 
 **Rollouts to the first success (validation + CEM)**
 
@@ -71,7 +71,7 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 | box_flip/push_stops | 44 | none | none | 62 | 8 | 40 |
 | box_flip/spatula_stop | 37 | 9 | none | 56 | 77 | 37 |
 | box_flip/hook_table | 65 | none | none | none | 13 | none |
-| box_turn_air/push_stop | 21 |  | none | 28 | 1 | 21 |
+| box_turn_air/push_stop | 21 | 5 | none | 28 | 1 | 21 |
 
 **Diversity (a): validated validation rollouts: distinct sequences / mode sets**
 
@@ -84,7 +84,7 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 | box_flip/push_stops | – | 0 (n 0) | – | 9 / 9 sets (H 3.1 / 3.1, n 10) | – | 8 / 8 sets (H 3.0 / 3.0, n 8) |
 | box_flip/spatula_stop | – | 1 / 1 sets (H 0.0 / 0.0, n 1) | – | 8 / 8 sets (H 3.0 / 3.0, n 8) | – | 3 / 3 sets (H 1.5 / 1.5, n 4) |
 | box_flip/hook_table | – | 2 / 2 sets (H 1.0 / 1.0, n 2) | – | 6 / 2 sets (H 2.4 / 0.9, n 9) | – | 5 / 5 sets (H 2.3 / 2.3, n 5) |
-| box_turn_air/push_stop | – |  | – | 10 / 9 sets (H 3.2 / 3.0, n 12) | – | 11 / 10 sets (H 3.4 / 3.3, n 12) |
+| box_turn_air/push_stop | – | 4 / 4 sets (H 2.0 / 2.0, n 4) | – | 10 / 9 sets (H 3.2 / 3.0, n 12) | – | 11 / 10 sets (H 3.4 / 3.3, n 12) |
 
 **Diversity (b): goal-reaching CEM rollouts: distinct sequences / mode sets**
 
@@ -97,7 +97,7 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 | box_flip/push_stops | – | 0 (n 0) | – | 50 / 49 sets (H 5.6 / 5.6, n 51) | 41 / 35 sets (H 5.0 / 4.8, n 50) | 2 / 2 sets (H 1.0 / 1.0, n 2) [robust] |
 | box_flip/spatula_stop | – | 52 / 38 sets (H 5.7 / 5.0, n 53) | – | 12 / 12 sets (H 3.6 / 3.6, n 12) | 32 / 15 sets (H 5.0 / 3.2, n 33) | 3 / 3 sets (H 1.6 / 1.6, n 3) [robust] |
 | box_flip/hook_table | – | 0 (n 0) | – | 0 (n 0) | 4 / 3 sets (H 2.0 / 1.5, n 4) | 0 (n 0) [robust] |
-| box_turn_air/push_stop | – |  | – | 41 / 38 sets (H 5.3 / 5.2, n 45) | 15 / 15 sets (H 2.5 / 2.5, n 54) | 2 / 2 sets (H 0.9 / 0.9, n 3) [robust] |
+| box_turn_air/push_stop | – | 28 / 26 sets (H 4.0 / 3.9, n 52) | – | 41 / 38 sets (H 5.3 / 5.2, n 45) | 15 / 15 sets (H 2.5 / 2.5, n 54) | 2 / 2 sets (H 0.9 / 0.9, n 3) [robust] |
 
 **Proxy: candidate sequences used by goal-reaching CEM rollouts (sequences / rollouts)**
 
@@ -110,7 +110,7 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 | box_flip/push_stops | 1 seq / 51 | 0 seq / 0 | – | 1 seq / 51 | 1 seq / 50 | – |
 | box_flip/spatula_stop | 1 seq / 42 | 1 seq / 53 | – | 1 seq / 12 | 1 seq / 33 | – |
 | box_flip/hook_table | 1 seq / 21 | 0 seq / 0 | – | 0 seq / 0 | 1 seq / 4 | – |
-| box_turn_air/push_stop | 1 seq / 56 |  | – | 2 seq / 45 | 2 seq / 54 | – |
+| box_turn_air/push_stop | 1 seq / 56 | 1 seq / 52 | – | 2 seq / 45 | 2 seq / 54 | – |
 
 **Noise floor: goal-reaching held-out rollouts of the chosen plan: distinct sequences / mode sets**
 
@@ -123,7 +123,7 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 | box_flip/push_stops | 10 / 7 sets (H 3.3 / 2.5, n 12) | – | – | 8 / 8 sets (H 2.9 / 2.9, n 12) | 9 / 7 sets (H 3.1 / 2.7, n 11) | 7 / 7 sets (H 2.8 / 2.8, n 7) |
 | box_flip/spatula_stop | 12 / 8 sets (H 3.6 / 2.8, n 12) | 12 / 9 sets (H 3.6 / 3.0, n 12) | – | 10 / 10 sets (H 3.3 / 3.3, n 10) | 6 / 2 sets (H 2.3 / 0.8, n 12) | 9 / 8 sets (H 3.1 / 2.9, n 11) |
 | box_flip/hook_table | 7 / 3 sets (H 2.6 / 0.9, n 10) | – | – | – | 7 / 3 sets (H 2.6 / 1.4, n 9) | – |
-| box_turn_air/push_stop | 5 / 3 sets (H 1.9 / 1.3, n 12) |  | – | 10 / 9 sets (H 3.3 / 3.0, n 12) | 4 / 4 sets (H 1.6 / 1.6, n 12) | 6 / 5 sets (H 2.5 / 2.2, n 7) |
+| box_turn_air/push_stop | 5 / 3 sets (H 1.9 / 1.3, n 12) | 6 / 4 sets (H 2.1 / 1.4, n 12) | – | 10 / 9 sets (H 3.3 / 3.0, n 12) | 4 / 4 sets (H 1.6 / 1.6, n 12) | 6 / 5 sets (H 2.5 / 2.2, n 7) |
 
 **Robustness (mean success over 7 perturbations)**
 
@@ -136,7 +136,7 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 | box_flip/push_stops | 0.64 | 0.00 | – | – | – | – |
 | box_flip/spatula_stop | 0.68 | 0.59 | – | – | – | – |
 | box_flip/hook_table | 0.79 | 0.00 | – | – | – | – |
-| box_turn_air/push_stop | 0.88 |  | – | – | – | – |
+| box_turn_air/push_stop | 0.88 | – | – | – | – | – |
 
 **Per run: stages**
 
@@ -185,6 +185,7 @@ Metrics. Success = held-out starts (±1 cm, ±5°) where the goal is reached at 
 | box_flip/hook_table | no_val | 4 | tip [0.0, 1.0] over edge 90 deg -> tip [0.0, 1.0] over edge 90 deg | 0 / 0 / 265 / 7 / 0 / 189 / 31 / 34 | 0 / 80 / 15 / 13 |
 | box_flip/hook_table | no_cem | 4 | tip [0.0, 1.0] over edge 90 deg -> tip [0.0, 1.0] over edge 90 deg | 1 / 1 / 293 / 5 / 48 / 0 / 54 / 46 | 36 / 0 / 15 / 13 |
 | box_turn_air/push_stop | full | 3 | tip [1.0, 0.0] over stop 100 deg | total only (search 0.5) | 20 / 80 / 15 / 13 |
+| box_turn_air/push_stop | k1 | 1 | tip [1.0, 0.0] over stop 100 deg | 0 / 0 / 14 / 4 / 8 / 123 / 19 / 16 | 4 / 80 / 15 / 13 |
 | box_turn_air/push_stop | no_search | 0 | no candidate with LP-feasible contacts | 0 / 0 / 12 / 7 / 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
 | box_turn_air/push_stop | no_lp | 3 | tip [1.0, 0.0] over stop 100 deg | 0 / 1 / 72 / 7 / 24 / 131 / 24 / 23 | 20 / 80 / 15 / 13 |
 | box_turn_air/push_stop | no_val | 3 | tip [1.0, 0.0] over stop 100 deg | 1 / 1 / 145 / 5 / 0 / 100 / 10 / 13 | 0 / 80 / 15 / 13 |
