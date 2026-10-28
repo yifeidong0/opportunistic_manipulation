@@ -61,8 +61,19 @@ def reason(r, nom):
     return miss(r, ev)
 
 
+SHORT = [("closed-jaw pushes", "jaw push"), ("jaw (push + grasp)", "jaw grasp"), ("mounted ", ""), (", 12 mm stop beyond the far side", " + stop"),
+         (", 12 mm stop", " + stop"), (", two 12 mm stops (staged)", " + 2 staged stops"), (", open table", ", table"),
+         (", corner (far + side wall)", " + corner"), (", wall beyond the far side", " + wall"), (", side rails", " + rails")]
+
+
+def short(lab):
+    for a, b in SHORT:
+        lab = lab.replace(a, b)
+    return lab
+
+
 def label(r, nom, ok):
-    return "%s %s | %s | %s | held-out %d/%d" % ("SUCCESS" if ok else "FAILURE:", "" if ok else reason(r, nom), r["label"], ARM[r["arm"]], r["succ"], r["n"])
+    return "%s %d/%d | %s | %s" % ("SUCCESS" if ok else "FAILURE (%s)" % reason(r, nom), r["succ"], r["n"], short(r["label"]), ARM[r["arm"]])
 
 
 def select():
@@ -107,7 +118,7 @@ def select():
                 A = [r for r in allrows if r["task"] == t and r["student"] == st]
                 if A:
                     why = "no goal sequence (no grasp)" if all(r.get("n_goal_seqs") == 0 for r in A) else "no plan with feasible contacts"
-                    cells.append(dict(task=t, student=st, card=True, ok=False, label="NO PLAN: %s | %s" % (why, A[0]["label"])))
+                    cells.append(dict(task=t, student=st, card=True, ok=False, label="NO PLAN: %s | %s" % (why, short(A[0]["label"]))))
         trans[t] = cells
     SEL.write_text(json.dumps(dict(gallery=gal, transfer=trans), indent=1))
     print("gallery: %d successes, %d failures; transfer cells: %s" % (len(succ), len(fail), {t: len(c) for t, c in trans.items()}))
