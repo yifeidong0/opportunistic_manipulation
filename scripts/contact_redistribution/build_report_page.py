@@ -44,7 +44,11 @@ def video_html(path, caption):
     if src_poster.exists():
         shutil.copy(src_poster, pst)
     elif not pst.exists():
-        fr = [f for f in imageio.get_reader(path)]; imageio.imwrite(pst, fr[int(len(fr) * 0.55)], quality=80)
+        import subprocess                      # seek to 55 % with ffmpeg (decoding every frame of a long grid video needs GBs)
+        d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)], capture_output=True, text=True).stdout or 0)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "%.2f" % (0.55 * d), "-i", str(path), "-frames:v", "1", "-q:v", "4", str(pst)], check=False)
+        if not pst.exists():
+            r = imageio.get_reader(path); imageio.imwrite(pst, r.get_data(0), quality=80)
     return f'<figure class="clip"><video src="{m}" poster="media/{pst.name}" controls muted loop playsinline preload="none"></video><figcaption>{inline(caption)}</figcaption></figure>'
 
 
