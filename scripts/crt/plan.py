@@ -89,7 +89,7 @@ def main():
     ap.add_argument("--workers", type=int, default=4); ap.add_argument("--heldout", type=int, default=12); ap.add_argument("--depth", type=int, default=0, help="search depth (0: per task, see DEPTH)")
     ap.add_argument("--k-seq", type=int, default=4); ap.add_argument("--tag", default="")
     a = ap.parse_args(); t_start = time.time(); rng = np.random.default_rng(a.seed)
-    a.depth = a.depth or dict(box_tip=3, box_flip=3, box_turn_air=3, ball_stairs=2, tile_slot=4, plate_flip=3)[a.task]
+    a.depth = a.depth or dict(box_tip=3, box_flip=3, box_turn_air=3, ball_stairs=2, tile_slot=4, plate_flip=3, bar_insert=3)[a.task]
     obj = load_object(TASKS[a.task]["object"]); st = STUDENTS[a.student]; eff = Effector(st["effector"])
     fx = student_fixtures(a.task, a.student, obj)
     out = REPO / "results" / "crt" / "runs" / a.task / a.student / f"{a.arm}_s{a.seed}{a.tag}"; out.mkdir(parents=True, exist_ok=True)

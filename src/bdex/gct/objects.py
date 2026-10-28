@@ -31,7 +31,7 @@ SPECS = {
     "tile": dict(box=(0.10, 0.07, 0.024), mass=0.10, mu=0.45, color=[0.30, 0.55, 0.75, 1]),        # slot extraction / flip / insertion
     "plate": dict(box=(0.20, 0.15, 0.008), mass=0.30, mu=0.4, color=[0.62, 0.66, 0.70, 1]),         # thin plate, cannot be grasped from above
     "bar": dict(box=(0.22, 0.028, 0.028), mass=0.12, mu=0.45, color=[0.55, 0.40, 0.70, 1]),         # long object reorientation / insertion
-    "bigball": dict(sphere=0.14, mass=0.55, mu=0.7, color=[0.90, 0.45, 0.20, 1]),                  # 28 cm ball for the stairs
+    "bigball": dict(sphere=0.14, mass=0.55, mu=0.5, color=[0.90, 0.45, 0.20, 1]),                  # 28 cm ball for the stairs
 }
 
 

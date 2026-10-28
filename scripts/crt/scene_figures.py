@@ -18,7 +18,7 @@ OUT = REPO / "results" / "crt" / "fig"
 GOAL_TXT = dict(box_tip="goal: body -x up (tipped 90 deg onto the far face), within 10 cm of the shown spot",
                 box_flip="goal: upside down (body -z up), within 22 cm", box_turn_air="goal: as box_tip, within 13 cm of the start",
                 ball_stairs="goal: ball resting on the 10 cm landing", tile_slot="goal: upside down and >= 5 of 7 cm inside the other slot",
-                plate_flip="goal: upside down, resting on the platform")
+                plate_flip="goal: upside down, resting on the platform", bar_insert="goal: upright (body x up) inside the 4.4 cm receptacle")
 
 
 def goal_pose(task, obj, p0, q0):
@@ -28,6 +28,8 @@ def goal_pose(task, obj, p0, q0):
         P, Q = climb_path(obj, p0, R0, (1, 0, 0), TASKS[task]["fixtures"], 50); return P[-1], Q[-1]
     up = np.asarray(g["up"], float); u = R0.apply(up); ax = np.cross(u, [0, 0, 1.0])
     Rg = (R.from_rotvec(ax / np.linalg.norm(ax) * np.arccos(np.clip(u[2], -1, 1))) if np.linalg.norm(ax) > 1e-6 else R.from_rotvec([np.pi, 0, 0])) * R0
+    if task == "bar_insert":
+        xy = np.asarray(g["center"]); return np.array([xy[0], xy[1], -(Rg.apply(obj.hull_pts)[:, 2]).min()]), R_to_wxyz(Rg)
     if "center" in g:
         xy = np.asarray(g["center"])
     elif "y_max" in g:

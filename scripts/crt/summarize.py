@@ -12,7 +12,7 @@ REPO = Path(__file__).resolve().parents[2]
 RUNS = REPO / "results" / "crt" / "runs"; DOC = REPO / "docs" / "crt"
 ARMS = ["goal", "roles", "subgoals", "traj", "all"]
 ARM_NAME = dict(goal="goal only", roles="+ teacher roles", subgoals="+ teacher subgoals", traj="+ teacher trajectory (soft)", all="+ roles, subgoals, trajectory")
-TASKS = ["box_tip", "box_flip", "box_turn_air", "tile_slot", "plate_flip", "ball_stairs"]
+TASKS = ["box_tip", "box_flip", "box_turn_air", "tile_slot", "plate_flip", "bar_insert", "ball_stairs"]
 
 
 def wilson(k, n, z=1.96):
@@ -69,7 +69,7 @@ def videos_md(rows, t):
     md = []
     tv = REPO / "results" / "crt" / "teachers" / t / "teacher.mp4"
     tj = REPO / "results" / "crt" / "teachers" / t / "teacher.json"
-    if tv.exists() and tj.exists():
+    if tv.exists() and tj.exists() and json.loads(tj.read_text())["eval"]["success"]:     # failed teachers: table and caveats only
         j = json.loads(tj.read_text())
         md.append("@video[%s](Teacher: simulated MANO hand, physics, %s; %s. Arrows: measured contact normal forces on the object, per finger; green = table / fixture. Roles at the top: the contact state M_t computed from the simulation.)" % (
             tv.relative_to(REPO), "reaches the goal" if j["eval"]["success"] else "**does not reach the goal (not used as a teacher)**",
@@ -105,7 +105,7 @@ def teachers_table():
             types = " → ".join(teacher_info(t)["types"]) or "–"
         except Exception:
             types = "–"
-        used = ok and rob is not None and rob == rob and rob >= 0.5
+        used = ok                                   # one demonstration that reaches the goal; robustness reported
         md.append("| %s | %s | %s | %s | %.1f s | %.0f N | %s | %s |" % (t, tj["program"], "yes" if ok else "**no**", ("%.2f" % rob) if rob == rob else "–",
                   tj["duration_s"], tj["fmax_N"], types, "yes" if used else "**no**"))
     (DOC / "results_teachers.md").write_text("\n".join(md) + "\n")
@@ -152,13 +152,16 @@ def main():
                 "%.2f" % np.mean(rs) if rs else "–", "%.1f cm / %.0f°" % (np.mean(rp), np.mean(rr)) if rp else "–"))
     (DOC / "results_arms.md").write_text("\n".join(md) + "\n")
     # transition validation: how often an LP-feasible action survives its physics rollout
-    md = ["| task | validation rollouts | actions validated | sequences with every action validated | of those, held-out success > 0 |", "|---|---|---|---|---|"]
+    md = ["| task | validation rollouts | actions validated in physics | runs whose chosen plan was validated: held-out success > 0 | runs whose chosen plan was not validated: held-out success > 0 | pooled held-out success, validated vs not |",
+          "|---|---|---|---|---|---|"]
     for t in TASKS:
-        R = [r for r in rows if r["task"] == t]
+        R = [r for r in rows if r["task"] == t and r["n"]]
         if not R:
             continue
-        vn = sum(r["val_n"] for r in R); vo = sum(r["val_ok"] for r in R); vs = [r for r in R if r["validated"]]
-        md.append("| %s | %d | %d (%.0f %%) | %d/%d runs | %d/%d |" % (t, vn, vo, 100 * vo / max(vn, 1), len(vs), len(R), sum(r["succ"] > 0 for r in vs), len(vs)))
+        vn = sum(r["val_n"] for r in R); vo = sum(r["val_ok"] for r in R); vs = [r for r in R if r["validated"]]; nv = [r for r in R if not r["validated"]]
+        rate = lambda X: (sum(r["succ"] for r in X), sum(r["n"] for r in X))
+        md.append("| %s | %d | %d (%.0f %%) | %d/%d | %d/%d | %d/%d vs %d/%d |" % (t, vn, vo, 100 * vo / max(vn, 1), sum(r["succ"] > 0 for r in vs), len(vs),
+                  sum(r["succ"] > 0 for r in nv), len(nv), *rate(vs), *rate(nv)))
     (DOC / "results_validation.md").write_text("\n".join(md) + "\n")
     print("runs", len(rows), "->", DOC)
 

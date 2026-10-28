@@ -149,6 +149,8 @@ class HandSim:
         b.set_mass_and_inertia(o.mass, sapien.Pose(p=o.com.tolist(), q=[qa[3], qa[0], qa[1], qa[2]]), np.maximum(w, 1e-7).tolist())
         b.initial_pose = sapien.Pose(p=[0.5, 0.5, 0.2]); self.object = b.build(name="object")
         self.rb = self.object.find_component_by_type(sapien.physx.PhysxRigidDynamicComponent); self.rb.max_depenetration_velocity = 0.5
+        if o.radius is not None:                    # rolling resistance (PhysX has none: a pushed ball would never stop)
+            self.rb.linear_damping = 0.4; self.rb.angular_damping = 2.0
         path, self.tip_off = free_urdf()
         ld = sc.create_urdf_loader(); ld.fix_root_link = False; ld.set_material(mu_hand, 0.9 * mu_hand, 0.0)
         self.art = ld.load(str(path)); self.J = self.art.get_active_joints(); self.jn = [j.name for j in self.J]

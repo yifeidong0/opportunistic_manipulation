@@ -110,6 +110,8 @@ class GCTEnv(BaseEnv):
         self.object = b.build(name="object")
         for body in self.object._bodies:
             body.max_depenetration_velocity = 0.5
+            if o.radius is not None and o.radius > 0.1:       # large balls (crt ball_stairs): rolling resistance, as in the teacher scene
+                body.linear_damping = 0.4; body.angular_damping = 2.0
 
     def _part_file(self, V, F):
         import hashlib, tempfile, trimesh, os

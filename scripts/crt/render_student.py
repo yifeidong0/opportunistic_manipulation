@@ -44,7 +44,7 @@ def main():
     ref = dict(t=z["ref_t"], pos=z["ref_pos"], quat=z["ref_quat"])
     start = start_pose(task, obj) if a.start < 0 else start_pose(task, obj, noise=1.0, seed=10 ** 6 + a.start)
     c0 = np.asarray(start[0])
-    eyes = [c0 + np.array([-0.05, -0.50, 0.34]), c0 + np.array([0.42, -0.30, 0.30]), c0 + np.array([-0.15, 0.48, 0.34])]
+    eyes = [c0 + np.array([-0.05, -0.50, 0.34]), c0 + np.array([0.42, -0.30, 0.30]), c0 + np.array([-0.10, -0.28, 0.55])]   # all from the backdrop side
     tgt = c0 + np.array([0.06, 0.0, 0.02])
     import gymnasium as gym
     import bdex.gct.env  # noqa: F401
@@ -70,7 +70,15 @@ def main():
     sigs = role_signatures({k: tr[k] for k in ("t", "p", "q", "W_table", "W_robot", "W_fixture", "c_table", "c_robot", "c_fixture")}, obj)
     # teacher video frames (time-scaled to the student's duration)
     td = REPO / "results" / "crt" / "teachers" / task
-    trd = imageio.get_reader(str(td / "teacher.mp4")); tf = [f for f in trd]; tcts = json.loads((td / "contacts.json").read_text())
+    valid = (td / "teacher.json").exists() and json.loads((td / "teacher.json").read_text())["eval"]["success"]
+    if valid:
+        trd = imageio.get_reader(str(td / "teacher.mp4")); tf = [f for f in trd]; tcts = json.loads((td / "contacts.json").read_text())
+    else:                                   # no valid demonstration: show the task scene instead of a failed teacher
+        sc = Image.open(REPO / "results" / "crt" / "fig" / f"scene_{task}.png").convert("RGB"); sc.thumbnail((PW, PH))
+        d0 = ImageDraw.Draw(sc); d0.rectangle([0, sc.height - 40, sc.width, sc.height], fill=(255, 255, 255))
+        d0.text((8, sc.height - 34), "no valid teacher demonstration for this task (goal-only planning)", fill=(150, 40, 40), font=GR.font(16, True))
+        tf = [np.asarray(sc)]; tcts = [[]]
+        tz_dummy = None
     from bdex.crt.modes import signature
     tsig = [signature(c) for c in tcts]
     projs = [GR.projector(e, tgt, PW, PH, 0.9) for e in eyes]
@@ -79,7 +87,8 @@ def main():
         Rq = wxyz_to_R(np.asarray(Q_, float))
         d = np.linalg.norm(np.diff(np.asarray(P_, float), axis=0), axis=1) / 0.01 + (Rq[1:] * Rq[:-1].inv()).magnitude() / 0.3
         c = np.concatenate([[0], np.cumsum(d)]); return c / max(c[-1], 1e-9)
-    tz = np.load(td / "demo.npz"); prT = progress(tz["p"], tz["q"]); prS = progress(tr["p"], tr["q"])
+    prS = progress(tr["p"], tr["q"])
+    prT = progress(*(lambda z_: (z_["p"], z_["q"]))(np.load(td / "demo.npz"))) if valid else np.linspace(0, 1, 2)
     out = Path(a.out) if a.out else REPO / "results" / "crt" / "media" / f"{task}__{run.parts[-2]}__{run.name}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
     w = imageio.get_writer(str(out), fps=20, codec="libx264", quality=7, macro_block_size=1)
@@ -125,10 +134,12 @@ def main():
         dr.rectangle([0, 0, W_, 60], fill=(29, 28, 25))
         dr.text((12, 6), head, fill=(255, 255, 255), font=GR.font(20, True)); dr.text((12, 34), sub, fill=(215, 215, 215), font=GR.font(15))
         im.paste(timg.crop((0, 0, PW, min(PH, timg.height))), (4, 64)); im.paste(sp, (PW + 8, 64))
-        dr.text((12, 64 + PH + 8), "teacher roles: " + sig_str(tsig[min(it, len(tsig) - 1)]), fill=(70, 70, 70), font=GR.font(16))
+        if valid:
+            dr.text((12, 64 + PH + 8), "teacher roles: " + sig_str(tsig[min(it, len(tsig) - 1)]), fill=(70, 70, 70), font=GR.font(16))
         dr.text((PW + 16, 64 + PH + 8), "student roles: " + sig_str(sigs[k]), fill=(30, 70, 150), font=GR.font(16))
         dr.text((PW + 16, 64 + PH + 34), "blue: robot force on the object   green: table / fixture force   blue trail: object path", fill=(90, 90, 90), font=GR.font(14))
-        dr.text((12, 64 + PH + 34), "simulated MANO hand, time-scaled to the student's duration", fill=(90, 90, 90), font=GR.font(14))
+        if valid:
+            dr.text((12, 64 + PH + 34), "simulated MANO hand, aligned by object-motion progress", fill=(90, 90, 90), font=GR.font(14))
         w.append_data(np.asarray(im))
     w.close()
     (out.with_suffix(".json")).write_text(json.dumps(dict(eval=ev, fail=tr["fail"], start=a.start, fixture_frames=int((np.linalg.norm(tr["W_fixture"][:, :3], axis=1) > 0.3).sum())), default=float))

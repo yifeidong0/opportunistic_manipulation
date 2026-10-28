@@ -165,7 +165,10 @@ def successors(obj, p, Rm, fixtures, task, can_grasp=False, grasp_ok=None):
             Rg = (R.from_rotvec(ax / np.linalg.norm(ax) * np.arccos(np.clip(u[2], -1, 1))) if np.linalg.norm(ax) > 1e-6 else (R.identity() if u[2] > 0 else R.from_rotvec([np.pi, 0, 0]))) * Rm
             gp2 = goal_point(task, p); pg = np.array([gp2[0], gp2[1], 0.0]) if gp2 is not None else p.copy()
             pg = _settle(obj, pg, Rg, fixtures)
-            Pp, Pq = P.carry_path(p, Rm, pg, Rg, 0.06, int(DUR_CARRY * NPTS))
+            # lift enough that the object, turned to its goal orientation, clears every fixture top by 2 cm
+            zg = (Rg.apply(obj.hull_pts)[:, 2] + pg[2]).min(); tops = [f["center"][2] + f["half"][2] for f in fixtures] or [0.0]
+            lift = max(0.06, max(tops) + 0.02 - zg)
+            Pp, Pq = P.carry_path(p, Rm, pg, Rg, lift, int(DUR_CARRY * NPTS))
             if not _blocked(obj, Pp[2:-2], Pq[2:-2], fixtures):
                 out.append(Action(type="carry", path=(Pp, Pq), p1=pg, R1=Rg, kind="grasp"))
     return out

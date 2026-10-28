@@ -19,6 +19,7 @@ from bdex.gct.motion import kinematics, similarity, wxyz_to_R
 
 STUDENTS = {
     "jaw_table": dict(effector="jaw", fixtures=[], label="jaw (push + grasp), open table"),
+    "jaw_wall": dict(effector="jaw", fixtures=["wall_far"], label="jaw (push + grasp), wall beyond the far side"),
     "push_table": dict(effector="jaw_push", fixtures=[], label="closed-jaw pushes, open table"),
     "push_stop": dict(effector="jaw_push", fixtures=["stop_far"], label="closed-jaw pushes, 12 mm stop beyond the far side"),
     "push_stops": dict(effector="jaw_push", fixtures=["stop_far", "stop_far2"], label="closed-jaw pushes, two 12 mm stops (staged)"),
@@ -38,6 +39,7 @@ TASK_STUDENTS = {
     "ball_stairs": ["push_table", "push_rails", "spatula_table", "hook_table", "rod_rails", "jaw_table"],
     "tile_slot": ["jaw_table", "push_table", "push_stop", "spatula_table", "spatula_stop", "hook_table", "rod_stop"],
     "plate_flip": ["jaw_table", "push_table", "push_stop", "spatula_table", "hook_table"],
+    "bar_insert": ["jaw_table", "push_table", "spatula_table", "hook_table"],
 }
 DARKF = [0.40, 0.42, 0.47, 1]
 

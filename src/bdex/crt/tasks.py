@@ -9,6 +9,7 @@ body axis points up) plus a region, so a student may reach them along a path oth
   box_turn_air  goal of box_tip, but the teacher lifts the box and turns it in the air (the student cannot)
   ball_stairs   28 cm ball (0.55 kg) up two 5 cm steps onto a landing 10 cm high
   tile_slot     tile (10 x 7 x 2.4 cm) pulled out of a shelf slot (4 cm exposed), turned upside down, pushed into a second slot
+  bar_insert    22 cm bar lying on the table stood upright inside a square receptacle (lift over a 7 cm rim)
   plate_flip    thin plate (20 x 15 x 0.8 cm) on a 6 cm platform turned upside down (cannot be grasped from above)
 """
 
@@ -34,9 +35,14 @@ def _shelf(name, x0, x1, y_open, y_back, gap, roof=0.016, side=0.012):
             _box(f"{name}_l", [x0 - side, ylo, 0.0], [x0, yhi, gap], SLOT), _box(f"{name}_r", [x1, ylo, 0.0], [x1 + side, yhi, gap], SLOT)]
 
 
-STAIRS = [_box("step1", [-0.13, -0.25, 0.0], [0.03, 0.25, 0.05], DARK), _box("step2", [0.03, -0.25, 0.0], [0.30, 0.25, 0.10], DARK)]
+STAIRS = [_box("step1", [-0.13, -0.25, 0.0], [0.03, 0.25, 0.05], DARK), _box("step2", [0.03, -0.25, 0.0], [0.45, 0.25, 0.10], DARK)]
 SLOTS = _shelf("src", -0.18, -0.06, 0.10, 0.22, 0.032) + _shelf("dst", -0.18, -0.06, -0.10, -0.22, 0.032)
 PLATFORM = [_box("platform", [-0.42, -0.25, 0.0], [-0.06, 0.25, 0.06], DARK)]
+TUBE_C, TUBE_IN, TUBE_T, TUBE_H = (-0.05, 0.10), 0.022, 0.01, 0.07      # square receptacle: inner half width 2.2 cm
+TUBE = [_box("tube_n", [TUBE_C[0] - TUBE_IN - TUBE_T, TUBE_C[1] + TUBE_IN, 0], [TUBE_C[0] + TUBE_IN + TUBE_T, TUBE_C[1] + TUBE_IN + TUBE_T, TUBE_H], SLOT),
+        _box("tube_s", [TUBE_C[0] - TUBE_IN - TUBE_T, TUBE_C[1] - TUBE_IN - TUBE_T, 0], [TUBE_C[0] + TUBE_IN + TUBE_T, TUBE_C[1] - TUBE_IN, TUBE_H], SLOT),
+        _box("tube_e", [TUBE_C[0] + TUBE_IN, TUBE_C[1] - TUBE_IN, 0], [TUBE_C[0] + TUBE_IN + TUBE_T, TUBE_C[1] + TUBE_IN, TUBE_H], SLOT),
+        _box("tube_w", [TUBE_C[0] - TUBE_IN - TUBE_T, TUBE_C[1] - TUBE_IN, 0], [TUBE_C[0] - TUBE_IN, TUBE_C[1] + TUBE_IN, TUBE_H], SLOT)]
 
 TASKS = {
     "box_tip": dict(object="obox", start=[-0.15, 0.0], yaw=0.0, fixtures=[], goal=dict(up=[-1, 0, 0], center=[-0.0425, 0.0], radius=0.10),
@@ -46,9 +52,11 @@ TASKS = {
     "box_turn_air": dict(object="obox", start=[-0.15, 0.0], yaw=0.0, fixtures=[], goal=dict(up=[-1, 0, 0], center=[-0.10, 0.0], radius=0.13),
                          teacher="turn_air", desc="same goal as box_tip; the teacher turns the box in the air"),
     "ball_stairs": dict(object="bigball", start=[-0.30, 0.0], yaw=0.0, fixtures=STAIRS, goal=dict(z_min=0.225, x_min=0.05, radius_y=0.2),
-                        teacher="roll_up", mu_hand=0.6, desc="push a 28 cm ball up two 5 cm steps"),
+                        teacher="roll_up", mu_hand=0.0, cam=([0.05, -0.80, 0.50], [0.20, 0.0, 0.10]), desc="push a 28 cm ball up two 5 cm steps"),
     "tile_slot": dict(object="tile", start=[-0.12, 0.095], yaw=0.0, fixtures=SLOTS, goal=dict(up=[0, 0, -1], y_max=-0.115, x_range=[-0.17, -0.07]),
                       teacher="slot_swap", hand=dict(finger_kp=6.0, finger_max=1.5), desc="pull a tile out of a slot, turn it over, push it into the other slot"),
+    "bar_insert": dict(object="bar", start=[-0.16, -0.06], yaw=0.0, fixtures=TUBE, goal=dict(up=[1, 0, 0], center=list(TUBE_C), radius=0.012, z_max=0.13),
+                       teacher="insert_upright", desc="stand a 22 cm bar upright inside a 4.4 cm square receptacle"),
     "plate_flip": dict(object="plate", start=[-0.22, 0.0], yaw=0.0, fixtures=PLATFORM, goal=dict(up=[0, 0, -1], on_top=0.06, x_range=[-0.42, -0.06]),
                        teacher="edge_flip", desc="turn a thin plate on a platform upside down"),
 }
@@ -79,6 +87,8 @@ def evaluate(task, p, q, v=None, w=None):
         e = up_axis_error(Rm, g["up"]); out["up_err_deg"] = e; ok &= e <= 15.0
     if "center" in g:
         d = float(np.linalg.norm(np.asarray(p[:2]) - g["center"])); out["center_dist"] = d; ok &= d <= g["radius"]
+    if "z_max" in g:
+        out["z"] = float(p[2]); ok &= p[2] <= g["z_max"]
     if "z_min" in g:
         out["z"] = float(p[2]); ok &= p[2] >= g["z_min"] and p[0] >= g["x_min"] and abs(p[1]) <= g["radius_y"]
     if "y_max" in g:
@@ -100,6 +110,8 @@ def goal_error(task, p, q):
         c += max(0.0, float(np.linalg.norm(np.asarray(p[:2]) - g["center"])) - g["radius"]) * 100 / 3
     if "z_min" in g:
         c += max(0.0, g["z_min"] - p[2]) * 100 / 3 + max(0.0, g["x_min"] - p[0]) * 100 / 3
+    if "z_max" in g:
+        c += max(0.0, p[2] - g["z_max"]) * 100 / 3
     if "y_max" in g:
         c += max(0.0, p[1] - g["y_max"]) * 100 / 3 + max(0.0, g["x_range"][0] - p[0], p[0] - g["x_range"][1]) * 100 / 3
     if "on_top" in g:

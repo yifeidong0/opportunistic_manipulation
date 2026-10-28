@@ -21,7 +21,7 @@ Two problems are separated:
 
 ## 3. Current evidence
 
-### 3.1 Benchmark: five task scenes, one object each
+### 3.1 Benchmark: six task scenes, one object each
 
 Conclusion: every task forces the student to give at least one of the hand's contact roles to the environment or to a tool — the box is wider than the jaw opens, the tile is half inside a slot, the plate is too thin to pick up, the ball is three times wider than the jaw.
 
@@ -32,15 +32,18 @@ Conclusion: every task forces the student to give at least one of the hand's con
 | A3 box turn in the air | same | goal of A1; the teacher lifts and turns the box in the air | the student cannot lift it: same goal, different path | highest |
 | B tile slot | tile 10 × 7 × 2.4 cm, 0.10 kg, 3 cm sticking out of a 3.2 cm slot | pulled out, turned over, pushed into a second slot | slot-edge contact, drag, pivots, repositioning | highest |
 | C plate flip | plate 20 × 15 × 0.8 cm, 0.30 kg, on a 6 cm platform | turned upside down | slide to the edge, edge grasp or tool, pivot | |
-| F ball stairs | ball 28 cm, 0.55 kg | pushed up two 5 cm steps | pivots over step edges, guiding | |
+| E bar insertion | bar 22 × 2.8 × 2.8 cm, 0.12 kg, lying on the table | stood upright inside a 4.4 cm square receptacle with a 7 cm rim | reorientation by 90°, lift over the rim, placement | |
+| F ball stairs | ball 28 cm, 0.55 kg, μ 0.5, rolling resistance | pushed up two 5 cm steps onto a 42 cm deep landing | pivots over step edges, guiding | |
 
-D (obstructed ring) and E (long-object insertion) are not built yet.
+D (obstructed ring or handle) is not built.
 
 ![](results/crt/fig/scene_box_tip.png)
 
 ![](results/crt/fig/scene_tile_slot.png)
 
 ![](results/crt/fig/scene_plate_flip.png)
+
+![](results/crt/fig/scene_bar_insert.png)
 
 ![](results/crt/fig/scene_ball_stairs.png)
 
@@ -60,6 +63,13 @@ Conclusion: the teachers are physically valid — the object moves only through 
 Conclusion: the pipeline is four stages — transition search, role allocation, transition check, refinement — and the teacher is an optional prior on the first and a soft term in the last; the goal is always required.
 
 @include[docs/crt/pipeline_svg.md]
+
+| problem with the previous stage (GCT) | change in this stage | where it is measured |
+|---|---|---|
+| 1. The student tracked the teacher's object trajectory, which a different embodiment may not be able to follow | the goal is required and dominates the cost; the trajectory is an optional soft term (J_ref) and one extra candidate; roles-only and subgoals-only arms | 3.6 (arms), A3 (in-air teacher) |
+| 2. Contact modes were coarse (none / push / grasp + a support flag) | M_t = (contact set, stick / slide / roll, support / drive / pivot / guide) for every touching body, the same for teacher and student | role labels in every clip; role similarity in 3.6 |
+| 3. Instantaneous LP feasibility is not whole-motion feasibility | every mode switch is run alone in physics from its resting start (short rollout) before the full CEM; failed contacts are replaced | 3.7 |
+| The pipeline had grown (probe, hybrids, strict cost, per-teacher projections) | four stages: transition search, role allocation, transition check, refinement | 3.3 |
 
 - **Contact state M_t = (C_t, S_t, A_t).** C_t: one contact per touching body (finger link, palm, robot, tool, table, each fixture). S_t: stick, slide or roll from the relative velocity at the contact. A_t: drive (a moving body pushing the object or carrying it along while sticking), pivot (the object rotates about a sticking contact), support (carries ≥ 25 % of the weight), guide (anything else, e.g. a wall the object slides along). Computed identically for the teacher and the student. *SAPIEN reports contact normal impulses only (verified: a box held by friction against a 3 N push shows no friction force), so the forces drawn and used are normal forces.*
 - **Cost.** J = J_goal + J_risk (+ 0.5 J_contact + 0.3 J_ref in the teacher arms). J_goal = goal error (orientation / 15°, distance outside the goal region / 3 cm) + 3 if the measured final state misses the goal. J_contact = 3 (1 − similarity of the student's and the teacher's contact-episode sequences). J_ref = DTW pose error to the teacher's object path. Goal success always comes from the measured final object state.
@@ -95,17 +105,31 @@ Conclusion: the pipeline is four stages — transition search, role allocation, 
 
 @include[docs/crt/results_tile_slot.md]
 
+@include[docs/crt/videos_tile_slot.md]
+
 #### C plate flip
 
 @include[docs/crt/results_plate_flip.md]
+
+@include[docs/crt/videos_plate_flip.md]
+
+#### E bar insertion
+
+@include[docs/crt/results_bar_insert.md]
+
+@include[docs/crt/videos_bar_insert.md]
 
 #### F ball stairs
 
 @include[docs/crt/results_ball_stairs.md]
 
+@include[docs/crt/videos_ball_stairs.md]
+
 ### 3.6 Does the teacher help? (information arms)
 
 @include[docs/crt/results_arms_text.md]
+
+![](results/crt/fig/arms.png)
 
 @include[docs/crt/results_arms.md]
 

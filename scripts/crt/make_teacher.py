@@ -43,7 +43,7 @@ def optimise(task, iters, pop, workers, n_starts=3, seed=0):
     prog = program(TASKS[task]["teacher"]); x0 = defaults(prog); lo, hi = bounds(prog)
     rng = np.random.default_rng(seed); mu = x0.copy(); sd = 0.25 * (hi - lo)
     pool = mp.get_context("spawn").Pool(workers, initializer=_init, initargs=(task,))
-    log, best = [], (np.inf, x0, 0.0)
+    log, best, cands = [], (np.inf, x0, 0.0), []
     for it in range(iters):
         X = np.clip(mu + sd * rng.standard_normal((pop, len(mu))), lo, hi)
         if it == 0:
@@ -57,11 +57,17 @@ def optimise(task, iters, pop, workers, n_starts=3, seed=0):
         if C[i] < best[0]:
             best = (float(C[i]), X[i].copy(), float(S[i]))
         log.append(dict(iter=it, cost=C.tolist(), success=S.tolist(), best=best[0]))
+        cands = sorted(zip(C.tolist(), [x.copy() for x in X]), key=lambda r: r[0])[:3] + (cands if it else [])
         print("teacher CEM %s iter %d best %.2f (success %.2f) mean success %.2f" % (task, it, best[0], best[2], S.mean()), flush=True)
-    # robustness of the chosen parameters on 8 noisy starts
-    R = pool.map(_roll, [(best[1], 50000 + k, 1.0) for k in range(8)], chunksize=1)
+    # the demonstration is the nominal start: among the best candidates (and the defaults) keep the lowest-cost one whose
+    # nominal rollout reaches the goal; then its robustness on 8 noisy starts
+    cands = sorted(cands, key=lambda r: r[0])[:8] + [(np.inf, x0)]
+    nom = pool.map(_roll, [(x, 0, 0.0) for _, x in cands], chunksize=1)
+    ok = [x for (_, x), r in zip(cands, nom) if r[1]]
+    chosen = ok[0] if ok else best[1]
+    R = pool.map(_roll, [(chosen, 50000 + k, 1.0) for k in range(8)], chunksize=1)
     pool.terminate()
-    return best[1], log, float(np.mean([r[1] for r in R]))
+    return chosen, log, float(np.mean([r[1] for r in R]))
 
 
 def save(task, x, log, robust):

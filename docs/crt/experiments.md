@@ -1,1 +1,8 @@
-*Pending: written when the v1 runs finish.*
+Conclusion: three experiments decide whether this becomes a paper — whether role or subgoal information beats the goal at equal budget on tasks with many strategies, whether following the teacher's path fails exactly where the embodiments differ, and whether the planned contact-role reassignments survive on hardware.
+
+| experiment | arms / baselines | controls | metric | expected outcome | go / no-go |
+|---|---|---|---|---|---|
+| E1 Information at equal budget (running) | goal, + roles, + subgoals, + trajectory, all; same budget | same candidate set; seeds 0–2 (box tip), 0–1 elsewhere | held-out goal success (pooled, Wilson CI), rollouts to the first success | roles / subgoals ≥ goal where several sequences reach the goal (box flip, tile); no difference on single-strategy tasks | go if a teacher arm beats goal by > 0.15 pooled success with non-overlapping CIs on ≥ 2 tasks; else the teacher's value is as a ranking prior only |
+| E2 Trajectory where the embodiment cannot follow | goal vs + trajectory on the in-air turn (A3), the box tip (A1), the plate (C) | the "follow" candidate on / off | success, DTW error to the teacher | trajectory arm ≤ goal on A3 (the jaw cannot carry the box), ≥ goal on A1 | the stage's claim "trajectory = soft guidance only" holds if A3 shows no gain and no loss beyond noise |
+| E3 Many teachers per task | 5 perturbed MANO teachers per task (different grips, timings) | same student budget | variance of the teacher arms' success across teachers | role information robust to the teacher's details, trajectory information not | next week |
+| E4 Hardware check of two reassignments | xArm7: box tip over a 12 mm stop, plate edge lift | the same plans open-loop and with the force-regulated executor | success on 10 real trials each | ≥ 7/10 for the stop tip | before any learning work |
