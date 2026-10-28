@@ -36,19 +36,24 @@ def teacher_info(task):
     z = np.load(d / "demo.npz"); cts = json.loads((d / "contacts.json").read_text())
     t = z["t"].astype(float); sigs = [signature(c) for c in cts]
     ps = phase_signatures(t, sigs)
-    types = []
-    for s in ps:
-        roles = dict(s)
-        if roles.get("table") == "pivot" or roles.get("fixture") == "pivot":
-            types.append("pivot")
-        elif "table" not in roles and "fixture" not in roles:
-            types.append("carry")
-        else:
-            types.append("slide")
-    merged = []
-    for x in types:
-        if not merged or merged[-1] != x:
-            merged.append(x)
+    # abstract action per manipulation phase from the object's motion: rotation > 25 deg with an environment contact = pivot,
+    # without one (in the air) = carry, translation > 2 cm = slide
+    from bdex.crt.modes import phases as _phases
+    types, eps = [], []
+    for ph in _phases(t, sigs):                 # contact episodes: consecutive phases with the hand on the object
+        if "manip" in dict(ph["sig"]):
+            if eps and eps[-1][1] == ph["i0"] - 1:
+                eps[-1][1] = ph["i1"]
+            else:
+                eps.append([ph["i0"], ph["i1"]])
+    for i, j in eps:
+        rot = float(np.degrees((wxyz_to_R(z["q"][j]) * wxyz_to_R(z["q"][i]).inv()).magnitude())); dp = float(np.linalg.norm(z["p"][j] - z["p"][i]))
+        env = np.mean([any(c["group"] != "manip" for c in cts[k]) for k in range(i, j + 1)]) > 0.5
+        if rot > 25:
+            types.append("pivot" if env else "carry")
+        elif dp > 0.02:
+            types.append("slide" if env else "carry")
+    merged = types                              # one abstract action per contact episode
     # resting subgoals: the object at rest after each manipulation phase (speed small, hand contact gone or about to go)
     from bdex.crt.modes import phases
     sub = []
@@ -57,7 +62,10 @@ def teacher_info(task):
             i = ph["i1"]
             if np.linalg.norm(z["v"][i]) < 0.03 and (not sub or np.linalg.norm(np.asarray(sub[-1][0]) - z["p"][i]) > 0.02):
                 sub.append((z["p"][i].tolist(), z["q"][i].tolist()))
-    sub = sub[1:] if sub else sub                      # the first rest is the start
+    if np.linalg.norm(z["v"][-1]) < 0.03 and (not sub or np.linalg.norm(np.asarray(sub[-1][0]) - z["p"][-1]) > 0.02):
+        sub.append((z["p"][-1].tolist(), z["q"][-1].tolist()))   # the final resting state
+    R0_ = wxyz_to_R(z["q"][0])                          # drop rests at the start pose
+    sub = [(p_, q_) for p_, q_ in sub if np.linalg.norm(np.asarray(p_) - z["p"][0]) > 0.02 or (wxyz_to_R(q_) * R0_.inv()).magnitude() > 0.2]
     from bdex.gct.reference import _trim, continuous_quat
     sl = _trim(t, z["p"], z["q"])
     T = dict(t=t[sl] - t[sl][0], pos=z["p"][sl].astype(float), quat=continuous_quat(z["q"][sl].astype(float)), modes=np.zeros((sl.stop - sl.start, 3), int), W=np.zeros((sl.stop - sl.start, 6)))
@@ -78,9 +86,10 @@ def main():
     ap.add_argument("--task", required=True); ap.add_argument("--student", required=True)
     ap.add_argument("--arm", default="goal", choices=["goal", "roles", "subgoals", "traj", "all"]); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--pop", type=int, default=16); ap.add_argument("--iters", type=int, default=5); ap.add_argument("--elite", type=int, default=4)
-    ap.add_argument("--workers", type=int, default=4); ap.add_argument("--heldout", type=int, default=12); ap.add_argument("--depth", type=int, default=3)
+    ap.add_argument("--workers", type=int, default=4); ap.add_argument("--heldout", type=int, default=12); ap.add_argument("--depth", type=int, default=0, help="search depth (0: per task, see DEPTH)")
     ap.add_argument("--k-seq", type=int, default=4); ap.add_argument("--tag", default="")
     a = ap.parse_args(); t_start = time.time(); rng = np.random.default_rng(a.seed)
+    a.depth = a.depth or dict(box_tip=3, box_flip=3, box_turn_air=3, ball_stairs=2, tile_slot=4, plate_flip=3)[a.task]
     obj = load_object(TASKS[a.task]["object"]); st = STUDENTS[a.student]; eff = Effector(st["effector"])
     fx = student_fixtures(a.task, a.student, obj)
     out = REPO / "results" / "crt" / "runs" / a.task / a.student / f"{a.arm}_s{a.seed}{a.tag}"; out.mkdir(parents=True, exist_ok=True)
@@ -92,20 +101,32 @@ def main():
     seqs = PL.search(obj, p0, R0, fx, a.task, depth=a.depth, can_grasp=eff.can_grasp)
     if a.arm in ("traj", "all") and teacher is not None:
         seqs = seqs + [[follow_action(teacher)]]
-    seqs = PL.rank(seqs, a.arm, teacher)[: a.k_seq]
-    print("search: %d candidate sequences (%.1f s): %s" % (len(seqs), time.time() - t0, " | ".join(PL.describe(s) for s in seqs)), flush=True)
+    ranked = PL.rank(seqs, a.arm, teacher); n_found = len(ranked)
+    print("search: %d sequences reach the goal (%.1f s)" % (n_found, time.time() - t0), flush=True)
+    # contact-role allocation as a filter: down the ranked list, keep the first k_seq sequences whose every action has an
+    # LP- and geometry-feasible robot contact (at most 12 screened)
+    kept, screened = [], 0
+    for seq in ranked[:12]:
+        t_, pos, quat, segs = PL.program_path(seq, p0, R0)
+        cands, _ = PL.allocate(obj, eff, PL.make_ref(t_, pos, quat), segs, seq, fx); screened += 1
+        if all(len(c) for c in cands):
+            kept.append((seq, cands))
+        if len(kept) >= a.k_seq:
+            break
+    seqs = [k[0] for k in kept]; alloc_cache = [k[1] for k in kept]
+    print("allocation: %d of %d screened sequences have feasible contacts: %s" % (len(seqs), screened, " | ".join(PL.describe(s) for s in seqs)), flush=True)
     cfg = dict(object=TASKS[a.task]["object"], fixtures=fx, effector=st["effector"])
     pool = Pool(cfg, a.workers)
     first_success = None
     log_search = dict(teacher=None if teacher is None else dict(types=teacher["types"], subgoals=teacher["subgoals"], phase_sigs=[list(map(list, s)) for s in teacher["phase_sigs"]]),
-                      candidates=[PL.describe(s) for s in seqs], fixtures=fx)
+                      n_reaching_goal=n_found, n_screened=screened, candidates=[PL.describe(s) for s in seqs], fixtures=fx)
     # ---------------- 2.-3. contact-role allocation (LP) and transition validation (short rollouts)
     progs, val_log = [], []
     jobs, meta = [], []
     for si, seq in enumerate(seqs):
         t_, pos, quat, segs = PL.program_path(seq, p0, R0)
         ref = PL.make_ref(t_, pos, quat)
-        cands, scr = PL.allocate(obj, eff, ref, segs, seq, fx)
+        cands = alloc_cache[si]
         progs.append(dict(seq=seq, ref=ref, segs=segs, cands=cands))
         pj, Rj = p0, R0
         for j, (a_, cs) in enumerate(zip(seq, cands)):

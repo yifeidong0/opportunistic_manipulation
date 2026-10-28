@@ -1,0 +1,98 @@
+"""Collect every CRT run into Markdown tables (included by docs/crt/REPORT.md) and results/crt/summary.json.
+Runs: results/crt/runs/<task>/<student>/<arm>_s<seed>/.
+  python scripts/crt/summarize.py
+"""
+import json
+import re
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+RUNS = REPO / "results" / "crt" / "runs"; DOC = REPO / "docs" / "crt"
+ARMS = ["goal", "roles", "subgoals", "traj", "all"]
+ARM_NAME = dict(goal="goal only", roles="+ teacher roles", subgoals="+ teacher subgoals", traj="+ teacher trajectory (soft)", all="+ roles, subgoals, trajectory")
+TASKS = ["box_tip", "box_flip", "box_turn_air", "tile_slot", "plate_flip", "ball_stairs"]
+
+
+def wilson(k, n, z=1.96):
+    if n == 0:
+        return (0.0, 0.0)
+    p = k / n; d = 1 + z * z / n; c = (p + z * z / (2 * n)) / d; h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return (max(0.0, c - h), min(1.0, c + h))
+
+
+def load():
+    from bdex.crt.student import STUDENTS
+    rows = []
+    for h in sorted(RUNS.glob("*/*/*/heldout.json")):
+        run = h.parent; m = re.match(r"(\w+?)_s(\d+)(_\w+)?$", run.name)
+        if not m or m.group(3):
+            continue
+        hj = json.loads(h.read_text()); s = hj["summary"]
+        bj = json.loads((run / "best.json").read_text()) if (run / "best.json").exists() else {}
+        sj = json.loads((run / "search.json").read_text()) if (run / "search.json").exists() else {}
+        vj = json.loads((run / "validation.json").read_text()) if (run / "validation.json").exists() else []
+        rows.append(dict(task=run.parts[-3], student=run.parts[-2], label=STUDENTS[run.parts[-2]]["label"], arm=m.group(1), seed=int(m.group(2)),
+                         n=s.get("n", 0), succ=s.get("n_success", 0), rate=s.get("success_rate", 0.0), first=s.get("rollouts_to_first_success"),
+                         rollouts=s.get("rollouts_search"), fix=s.get("fix_frac"), role_sim=s.get("role_sim"), ref_pos=s.get("ref_pos_cm"),
+                         ref_rot=s.get("ref_rot_deg"), seq=bj.get("sequence", "none"), validated=bj.get("validated"), n_goal_seqs=sj.get("n_reaching_goal"),
+                         n_cand=len(sj.get("candidates", [])), val_n=len(vj), val_ok=sum(v["validated"] for v in vj), wall=hj.get("wall_clock_s", 0.0),
+                         note=s.get("note", "")))
+    return rows
+
+
+def fmt_first(xs):
+    xs = [x for x in xs if x is not None]
+    return "–" if not xs else ("%d" % np.median(xs) if len(xs) > 1 else "%d" % xs[0])
+
+
+def main():
+    rows = load(); DOC.mkdir(parents=True, exist_ok=True)
+    (REPO / "results" / "crt" / "summary.json").write_text(json.dumps(rows, indent=1, default=float))
+    for t in TASKS:
+        R = [r for r in rows if r["task"] == t]
+        if not R:
+            (DOC / f"results_{t}.md").write_text("*Runs pending.*\n"); continue
+        studs = sorted({r["student"] for r in R}, key=lambda s: [r["label"] for r in R if r["student"] == s][0])
+        md = ["| student | " + " | ".join(ARM_NAME[a] for a in ARMS) + " | plan of the best run | fixture contact (best) | rollouts to first success (median) |",
+              "|---|" + "---|" * len(ARMS) + "---|---|---|"]
+        for st in studs:
+            S = [r for r in R if r["student"] == st]
+            cells = []
+            for a in ARMS:
+                A = [r for r in S if r["arm"] == a]
+                cells.append("%d/%d" % (sum(r["succ"] for r in A), sum(r["n"] for r in A)) if A and sum(r["n"] for r in A) else ("no plan" if A else "–"))
+            b = max(S, key=lambda r: (r["rate"], -(r["first"] or 1e9)))
+            md.append("| %s | %s | %s | %s | %s |" % (S[0]["label"], " | ".join(cells), b["seq"] if b["n"] else ("no feasible candidate" if b["note"] else "–"),
+                                                      ("%.0f %%" % (100 * b["fix"])) if b["fix"] is not None and b["n"] else "–", fmt_first([r["first"] for r in S])))
+        (DOC / f"results_{t}.md").write_text("\n".join(md) + "\n")
+    # arm comparison pooled over tasks / students
+    md = ["| task | information | runs | held-out goal success (pooled, Wilson 95 %) | runs with any held-out success | rollouts to first success (median) | role similarity to the teacher | DTW error to the teacher's object path |",
+          "|---|---|---|---|---|---|---|---|"]
+    for t in TASKS:
+        R = [r for r in rows if r["task"] == t and r["n"]]
+        for a in ARMS:
+            A = [r for r in R if r["arm"] == a]
+            if not A:
+                continue
+            k = sum(r["succ"] for r in A); n = sum(r["n"] for r in A); lo, hi = wilson(k, n)
+            rs = [r["role_sim"] for r in A if r["role_sim"] is not None]; rp = [r["ref_pos"] for r in A if r["ref_pos"] is not None]; rr = [r["ref_rot"] for r in A if r["ref_rot"] is not None]
+            md.append("| %s | %s | %d | %d/%d = %.2f [%.2f, %.2f] | %d/%d | %s | %s | %s |" % (
+                t, ARM_NAME[a], len(A), k, n, k / n, lo, hi, sum(r["succ"] > 0 for r in A), len(A), fmt_first([r["first"] for r in A]),
+                "%.2f" % np.mean(rs) if rs else "–", "%.1f cm / %.0f°" % (np.mean(rp), np.mean(rr)) if rp else "–"))
+    (DOC / "results_arms.md").write_text("\n".join(md) + "\n")
+    # transition validation: how often an LP-feasible action survives its physics rollout
+    md = ["| task | validation rollouts | actions validated | sequences with every action validated | of those, held-out success > 0 |", "|---|---|---|---|---|"]
+    for t in TASKS:
+        R = [r for r in rows if r["task"] == t]
+        if not R:
+            continue
+        vn = sum(r["val_n"] for r in R); vo = sum(r["val_ok"] for r in R); vs = [r for r in R if r["validated"]]
+        md.append("| %s | %d | %d (%.0f %%) | %d/%d runs | %d/%d |" % (t, vn, vo, 100 * vo / max(vn, 1), len(vs), len(R), sum(r["succ"] > 0 for r in vs), len(vs)))
+    (DOC / "results_validation.md").write_text("\n".join(md) + "\n")
+    print("runs", len(rows), "->", DOC)
+
+
+if __name__ == "__main__":
+    main()

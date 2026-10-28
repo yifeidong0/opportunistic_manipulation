@@ -8,7 +8,7 @@ body axis points up) plus a region, so a student may reach them along a path oth
   box_flip      the same box turned upside down (180 deg)
   box_turn_air  goal of box_tip, but the teacher lifts the box and turns it in the air (the student cannot)
   ball_stairs   28 cm ball (0.55 kg) up two 5 cm steps onto a landing 10 cm high
-  tile_slot     tile (10 x 7 x 2.4 cm) pulled out of a shelf slot (3 cm exposed), turned upside down, pushed into a second slot
+  tile_slot     tile (10 x 7 x 2.4 cm) pulled out of a shelf slot (4 cm exposed), turned upside down, pushed into a second slot
   plate_flip    thin plate (20 x 15 x 0.8 cm) on a 6 cm platform turned upside down (cannot be grasped from above)
 """
 
@@ -46,8 +46,8 @@ TASKS = {
     "box_turn_air": dict(object="obox", start=[-0.15, 0.0], yaw=0.0, fixtures=[], goal=dict(up=[-1, 0, 0], center=[-0.10, 0.0], radius=0.13),
                          teacher="turn_air", desc="same goal as box_tip; the teacher turns the box in the air"),
     "ball_stairs": dict(object="bigball", start=[-0.30, 0.0], yaw=0.0, fixtures=STAIRS, goal=dict(z_min=0.225, x_min=0.05, radius_y=0.2),
-                        teacher="roll_up", desc="push a 28 cm ball up two 5 cm steps"),
-    "tile_slot": dict(object="tile", start=[-0.12, 0.105], yaw=0.0, fixtures=SLOTS, goal=dict(up=[0, 0, -1], y_max=-0.115, x_range=[-0.17, -0.07]),
+                        teacher="roll_up", mu_hand=0.6, desc="push a 28 cm ball up two 5 cm steps"),
+    "tile_slot": dict(object="tile", start=[-0.12, 0.095], yaw=0.0, fixtures=SLOTS, goal=dict(up=[0, 0, -1], y_max=-0.115, x_range=[-0.17, -0.07]),
                       teacher="slot_swap", desc="pull a tile out of a slot, turn it over, push it into the other slot"),
     "plate_flip": dict(object="plate", start=[-0.22, 0.0], yaw=0.0, fixtures=PLATFORM, goal=dict(up=[0, 0, -1], on_top=0.06, x_range=[-0.42, -0.06]),
                        teacher="edge_flip", desc="turn a thin plate on a platform upside down"),

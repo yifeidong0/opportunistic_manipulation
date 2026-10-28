@@ -106,7 +106,7 @@ class HandSim:
 
     CTRL = 25
 
-    def __init__(self, obj_name, fixtures=(), render=False, render_size=(640, 480), mu_hand=0.9):
+    def __init__(self, obj_name, fixtures=(), render=False, render_size=(640, 480), mu_hand=1.2):
         sapien.physx.set_body_config(solver_position_iterations=20, solver_velocity_iterations=2)
         self.obj = load_object(obj_name); self.fixture_specs = [dict(f) for f in fixtures]
         sc = sapien.Scene(); sc.set_timestep(1.0 / SIM_FREQ); self.sc = sc; self.px = sc.physx_system

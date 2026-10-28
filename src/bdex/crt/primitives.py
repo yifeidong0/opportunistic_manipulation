@@ -91,12 +91,21 @@ def support_height(X, fixtures):
     return best
 
 
+def support_mask(X, fixtures=(), tol=0.004):
+    """Points resting on the table (lowest band) or on a fixture top (within 3 mm of it, inside its footprint)."""
+    m = X[:, 2] <= X[:, 2].min() + tol
+    for f in fixtures:
+        c, h = np.asarray(f["center"], float), np.asarray(f["half"], float); top = c[2] + h[2]
+        m |= (np.abs(X[:, 2] - top) < 0.005) & (np.abs(X[:, 0] - c[0]) <= h[0] + 0.003) & (np.abs(X[:, 1] - c[1]) <= h[1] + 0.003)
+    return m
+
+
 def tip_edge(obj, p, Rm, d, fixtures=(), tol=0.004):
     """Edge the object tips over when its top is pushed along horizontal direction d: the support points extreme along d.
     Returns (P on the edge, unit axis a such that a positive rotation about a moves the top toward d)."""
     d = np.asarray(d, float); d[2] = 0; d /= np.linalg.norm(d)
-    X = world_hull(obj, p, Rm); zs = X[:, 2].min()
-    S = X[X[:, 2] <= zs + tol]
+    X = world_hull(obj, p, Rm)
+    S = X[support_mask(X, fixtures, tol)]
     if obj.radius is not None:
         return np.asarray(p) - [0, 0, obj.radius], np.cross(Z, d)
     pr = S @ d; E = S[pr >= pr.max() - tol]
@@ -145,17 +154,17 @@ def landing_angle(obj, p, Rm, P, a, fixtures=(), max_deg=185.0, step_deg=1.0, pt
     a = np.asarray(a, float) / np.linalg.norm(a)
     S = obj.hull_pts if pts is None else pts
     X0 = Rm.apply(S) + np.asarray(p); z_sup = support_height(X0, fixtures)
-    far = np.linalg.norm(np.cross(X0 - P, a), axis=1) > 0.015          # points near the axis approach the support slowly
+    far = np.linalg.norm(np.cross(X0 - P, a), axis=1) > 0.001          # everything but the axis itself
     for deg in np.arange(5.0, max_deg, step_deg):
         X = R.from_rotvec(np.deg2rad(deg) * a).apply(X0 - P) + P
-        if (X[far, 2] <= z_sup + 0.001).any() or (fixtures and in_boxes(X[far], fixtures, -0.001).any()):
-            return np.deg2rad(deg)
+        if (X[far, 2] < z_sup - 0.0005).any() or (fixtures and in_boxes(X[far], fixtures, -0.0005).any()):
+            return np.deg2rad(deg - step_deg)                            # the last angle before the next face penetrates
     return np.deg2rad(max_deg)
 
 
-def support_directions(obj, p, Rm, tol=0.004):
+def support_directions(obj, p, Rm, tol=0.004, fixtures=()):
     """Outward horizontal normals of the support polygon's edges (the directions the object can tip in)."""
-    X = world_hull(obj, p, Rm); S = X[X[:, 2] <= X[:, 2].min() + tol][:, :2]
+    X = world_hull(obj, p, Rm); S = X[support_mask(X, fixtures, tol)][:, :2]
     if len(S) < 3:
         return []
     from scipy.spatial import ConvexHull

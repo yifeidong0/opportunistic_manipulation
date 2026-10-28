@@ -21,6 +21,7 @@ STUDENTS = {
     "jaw_table": dict(effector="jaw", fixtures=[], label="jaw (push + grasp), open table"),
     "push_table": dict(effector="jaw_push", fixtures=[], label="closed-jaw pushes, open table"),
     "push_stop": dict(effector="jaw_push", fixtures=["stop_far"], label="closed-jaw pushes, 12 mm stop beyond the far side"),
+    "push_stops": dict(effector="jaw_push", fixtures=["stop_far", "stop_far2"], label="closed-jaw pushes, two 12 mm stops (staged)"),
     "push_wall": dict(effector="jaw_push", fixtures=["wall_far"], label="closed-jaw pushes, wall beyond the far side"),
     "push_corner": dict(effector="jaw_push", fixtures=["wall_far", "wall_side"], label="closed-jaw pushes, corner (far + side wall)"),
     "push_rails": dict(effector="jaw_push", fixtures=["rails"], label="closed-jaw pushes, side rails"),
@@ -32,10 +33,10 @@ STUDENTS = {
 }
 TASK_STUDENTS = {
     "box_tip": ["push_table", "push_stop", "push_wall", "push_corner", "spatula_table", "spatula_stop", "hook_table", "rod_stop"],
-    "box_flip": ["push_table", "push_stop", "push_wall", "push_corner", "spatula_table", "spatula_stop", "hook_table", "rod_stop"],
+    "box_flip": ["push_table", "push_stop", "push_stops", "push_corner", "spatula_table", "spatula_stop", "hook_table", "rod_stop"],
     "box_turn_air": ["push_table", "push_stop", "push_corner", "spatula_stop"],
     "ball_stairs": ["push_table", "push_rails", "spatula_table", "hook_table", "rod_rails", "jaw_table"],
-    "tile_slot": ["jaw_table", "push_table", "push_stop", "spatula_table", "hook_table", "rod_stop"],
+    "tile_slot": ["jaw_table", "push_table", "push_stop", "spatula_table", "spatula_stop", "hook_table", "rod_stop"],
     "plate_flip": ["jaw_table", "push_table", "push_stop", "spatula_table", "hook_table"],
 }
 DARKF = [0.40, 0.42, 0.47, 1]
@@ -48,8 +49,13 @@ def student_fixtures(task, student, obj):
     X = wxyz_to_R(q).apply(obj.hull_pts) + p; lo, hi = X.min(0), X.max(0); c = 0.5 * (lo + hi)
     out = [dict(f) for f in T["fixtures"]]
     for n in STUDENTS[student]["fixtures"]:
-        if n == "stop_far":
+        if n == "stop_far" and task == "tile_slot":    # the tile turns over between the slots: a stop along the line between them
+            out.append(dict(name="stop", center=[c[0], 0.0, 0.0025], half=[0.09, 0.004, 0.0025], color=DARKF))     # 5 mm (tile 24 mm)
+        elif n == "stop_far":
             out.append(dict(name="stop", center=[hi[0] + 0.001 + 0.004, c[1], 0.006], half=[0.004, 0.15, 0.006], color=DARKF))
+        elif n == "stop_far2":                 # where the far edge lands after one tip over the first stop (+ the box height)
+            x2 = hi[0] + 0.009 + (hi[2] - lo[2]) + 0.001
+            out.append(dict(name="stop2", center=[x2 + 0.004, c[1], 0.006], half=[0.004, 0.15, 0.006], color=DARKF))
         elif n == "wall_far":
             out.append(dict(name="wall", center=[hi[0] + 0.001 + 0.015, c[1], 0.08], half=[0.015, 0.22, 0.08], color=DARKF))
         elif n == "wall_side":

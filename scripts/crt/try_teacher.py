@@ -16,7 +16,7 @@ from bdex.crt.teacher import Runner, defaults, param_names, program
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("task"); ap.add_argument("--frames", default=""); ap.add_argument("--x", default="")
     a = ap.parse_args()
-    T = TASKS[a.task]; sim = HandSim(T["object"], T["fixtures"])
+    T = TASKS[a.task]; sim = HandSim(T["object"], T["fixtures"], mu_hand=T.get("mu_hand", 1.2))
     run = Runner(sim, a.task)
     x = None if not a.x else np.array(json.loads(a.x))
     out = run.run(x, record=True)

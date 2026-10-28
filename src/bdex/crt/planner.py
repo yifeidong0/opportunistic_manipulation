@@ -53,7 +53,7 @@ def _settle(obj, p, Rm, fixtures):
     return p
 
 
-def _blocked(obj, Pp, Pq, fixtures, every=4, margin=-0.003):
+def _blocked(obj, Pp, Pq, fixtures, every=4, margin=-0.001):
     if not fixtures:
         return False
     S = surface_pts(obj)
@@ -82,11 +82,17 @@ def goal_point(task, p):
 def successors(obj, p, Rm, fixtures, task, can_grasp=False, grasp_ok=None):
     out = []
     if obj.radius is None:
-        for d in P.support_directions(obj, p, Rm):
+        dirs = P.support_directions(obj, p, Rm, fixtures=fixtures)
+        for w in ((1.0, 0, 0), (-1.0, 0, 0), (0, 1.0, 0), (0, -1.0, 0)):           # fixture pivots in the world directions too
+            if all(np.asarray(w) @ d < 0.98 for d in dirs):
+                dirs.append(np.asarray(w))
+        sd = P.support_directions(obj, p, Rm, fixtures=fixtures)
+        for d in dirs:
             Pe, a = P.tip_edge(obj, p, Rm, d, fixtures)
-            for (Pe, a, about) in [(Pe, a, "edge")] + P.fixture_pivots(obj, p, Rm, d, fixtures):
+            own = [(Pe, a, "edge")] if any(d @ e > 0.98 for e in sd) else []
+            for (Pe, a, about) in own + P.fixture_pivots(obj, p, Rm, d, fixtures):
                 ang = P.landing_angle(obj, p, Rm, Pe, a, fixtures, pts=surface_pts(obj))
-                if ang > np.deg2rad(170) or ang < np.deg2rad(30):
+                if ang > np.deg2rad(182) or ang < np.deg2rad(30):
                     continue
                 n = max(8, int(DUR_PIVOT * ang / (np.pi / 2) * NPTS))
                 Pp, Pq = P.pivot_path(p, Rm, Pe, a, ang, n)
@@ -94,7 +100,12 @@ def successors(obj, p, Rm, fixtures, task, can_grasp=False, grasp_ok=None):
                     continue
                 Rn = wxyz_to_R(Pq[-1]); pn = _settle(obj, Pp[-1], Rn, fixtures)
                 if _in_ws(pn):
-                    out.append(Action(type="pivot", dir=d.tolist(), about=about, angle=float(ang), path=(Pp, Pq), p1=pn, R1=Rn, kind="push"))
+                    # a push can drive a tip up to the balance point and let it fall; beyond ~100 deg (a plate turned over its
+                    # edge) only a grasp can carry it, so jaws also get the grasp-driven pivot
+                    if ang <= np.deg2rad(120):
+                        out.append(Action(type="pivot", dir=d.tolist(), about=about, angle=float(ang), path=(Pp, Pq), p1=pn, R1=Rn, kind="push"))
+                    if can_grasp:
+                        out.append(Action(type="pivot", dir=d.tolist(), about=about, angle=float(ang), path=(Pp, Pq), p1=pn, R1=Rn, kind="grasp"))
     else:
         for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0)):
             from bdex.crt.teacher import climb_path
@@ -114,7 +125,7 @@ def successors(obj, p, Rm, fixtures, task, can_grasp=False, grasp_ok=None):
     X = P.world_hull(obj, p, Rm)
     for f in fixtures:
         c, h = np.asarray(f["center"]), np.asarray(f["half"])
-        if c[2] + h[2] < 0.004 or f["name"] in ("platform", "step1", "step2"):
+        if c[2] + h[2] < 0.004 or f["name"] in ("platform", "step1", "step2") or "roof" in f["name"]:
             continue
         for ax in (0, 1):
             for s in (1, -1):
@@ -124,6 +135,19 @@ def successors(obj, p, Rm, fixtures, task, can_grasp=False, grasp_ok=None):
                 overlap = X[:, other].max() > c[other] - h[other] and X[:, other].min() < c[other] + h[other]
                 if 0.005 < gap < 0.15 and overlap:
                     v = np.zeros(2); v[ax] = s * (gap - 0.003); targets.append((f"to_{f['name']}", v))
+    # overhang slides: an object resting on a fixture top (a platform) is slid over its edge until a third of the object
+    # overhangs (the centre of mass stays on the support) - the edge becomes graspable or a pivot
+    for f in fixtures:
+        c, h = np.asarray(f["center"]), np.asarray(f["half"]); top = c[2] + h[2]
+        if abs(X[:, 2].min() - top) > 0.004:
+            continue
+        for ax in (0, 1):
+            for sgn in (1, -1):
+                edge = c[ax] + sgn * h[ax]; ext = X[:, ax].max() - X[:, ax].min()
+                front = X[:, ax].max() if sgn > 0 else X[:, ax].min()
+                shift = (edge + sgn * ext / 3) - front
+                if sgn * shift > 0.01:
+                    v = np.zeros(2); v[ax] = shift; targets.append((f"over_{f['name']}_edge", v))
     for name, v in targets:
         L = float(np.linalg.norm(v))
         if L < 0.01:
@@ -142,7 +166,8 @@ def successors(obj, p, Rm, fixtures, task, can_grasp=False, grasp_ok=None):
             gp2 = goal_point(task, p); pg = np.array([gp2[0], gp2[1], 0.0]) if gp2 is not None else p.copy()
             pg = _settle(obj, pg, Rg, fixtures)
             Pp, Pq = P.carry_path(p, Rm, pg, Rg, 0.06, int(DUR_CARRY * NPTS))
-            out.append(Action(type="carry", path=(Pp, Pq), p1=pg, R1=Rg, kind="grasp"))
+            if not _blocked(obj, Pp[2:-2], Pq[2:-2], fixtures):
+                out.append(Action(type="carry", path=(Pp, Pq), p1=pg, R1=Rg, kind="grasp"))
     return out
 
 
@@ -245,7 +270,7 @@ def make_ref(t, pos, quat):
     return dict(t=t, pos=pos, quat=quat, v=v, w=w, a=a, alpha=al, manip=np.ones(len(t), bool), W=np.zeros((len(t), 6)))
 
 
-def allocate(obj, eff, ref, segs, seq, fixtures, top=3):
+def allocate(obj, eff, ref, segs, seq, fixtures, top=4):
     """Robot contact per action from the wrench LP + geometry screen: best `top` (patch, face) for pushes or grasp pairs,
     by mean screen cost over the action's keyframes (feasible at all of them)."""
     scr = Screen(obj, eff, ref, fixtures, s=3.0).run()
@@ -259,10 +284,16 @@ def allocate(obj, eff, ref, segs, seq, fixtures, top=3):
             C = scr.push_cost[ks]                                   # (k, patch, face)
             ok = (C < INF / 10).mean(0) >= 0.8
             mc = np.where(ok, np.where(C < INF / 10, C, 5.0).mean(0), INF)
-            for idx in np.argsort(mc, axis=None)[:top]:
+            per_face = {}
+            for idx in np.argsort(mc, axis=None):              # diverse candidates: at most 2 per effector face
+                if len(cands) >= top:
+                    break
                 i, f = np.unravel_index(idx, mc.shape)
                 if mc[i, f] >= INF / 10:
                     break
+                if per_face.get(int(f), 0) >= 2:
+                    continue
+                per_face[int(f)] = per_face.get(int(f), 0) + 1
                 A = scr.atlas
                 cands.append(dict(kind="push", i=int(i), face=int(f), p_obj=A["p"][i].tolist(), n_obj=A["n"][i].tolist(),
                                   psi=float(scr.push_psi[ks[0], i, f]), spread=float(A["spread"][i]), lp=float(mc[i, f])))

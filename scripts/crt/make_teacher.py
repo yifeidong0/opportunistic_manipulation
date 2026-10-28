@@ -132,9 +132,13 @@ def video(task, slow=1.0):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("task"); ap.add_argument("--iters", type=int, default=4); ap.add_argument("--pop", type=int, default=12)
     ap.add_argument("--workers", type=int, default=4); ap.add_argument("--video", action="store_true"); ap.add_argument("--no-opt", action="store_true")
+    ap.add_argument("--reuse", action="store_true", help="re-record with the parameters stored in teacher.json (no CEM)")
     a = ap.parse_args(); t0 = time.time()
     from bdex.crt.teacher import defaults, program
-    if a.no_opt:
+    if a.reuse:
+        tj = json.loads((OUT / a.task / "teacher.json").read_text()); from bdex.crt.teacher import param_names
+        x = np.array([tj["params"][k] for k in param_names(program(TASKS[a.task]["teacher"]))]); log, rob = tj["cem"], tj["robust_success_8"]
+    elif a.no_opt:
         x, log, rob = defaults(program(TASKS[a.task]["teacher"])), [], float("nan")
     else:
         x, log, rob = optimise(a.task, a.iters, a.pop, a.workers)

@@ -1,5 +1,5 @@
 """Contact state M_t = (C_t, S_t, A_t), computed the same way for the teacher (MANO hand in simulation) and the student
-(robot, tool, fixtures):
+(robot, tool, fixtures). Forces are the simulator's contact normal forces (SAPIEN reports no friction impulses):
 
   C_t  the contacts on the object, one per touching body (a finger link, the palm, a robot finger, a tool, the table, a
        fixture), with the force on the object and the force-weighted contact point;
@@ -45,7 +45,9 @@ def frame_contacts(meas, mass):
         state = "slide" if np.linalg.norm(vt) > V_SLIP else ("roll" if rot else "stick")
         f = b["f"]; P = float(f @ vx)
         moving = cat not in ("table", "fixture")
-        if moving and P > P_DRIVE:
+        # SAPIEN's contact impulses are normal impulses only (friction is not reported), so a friction drag does no
+        # measured work: a moving manipulator contact also drives when it sticks to the object while the object moves
+        if moving and (P > P_DRIVE or (state == "stick" and float(np.linalg.norm(vx)) > 0.01)):
             role = "drive"
         elif state != "slide" and rot:
             role = "pivot"

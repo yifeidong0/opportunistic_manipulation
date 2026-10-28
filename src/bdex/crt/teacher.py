@@ -39,6 +39,16 @@ class Placer:
     def __init__(self):
         self.kin = HandKin(); self.post = load_postures()
         self.q = {k: self.kin.q_of(v["q"]) for k, v in self.post.items()}
+        # "flat": the DexCanvas open hand with the thumb brought into the palm plane (CMC flexion -0.4 rad), for pressing a
+        # surface with the whole hand (the open posture's thumb hangs 6 cm below the palm and jams against the surface)
+        fl = self.q["open"].copy(); fl[self.kin.names.index("j1_thumb_cmc_flex")] = -0.4; self.q["flat"] = fl
+        # "point2": the open hand with ring and little finger curled (+0.9 rad on their flexion joints): index and middle
+        # straight, so a fingertip press goes along the finger bones (a thin strip, a narrow face)
+        pt = fl.copy()
+        for i, n in enumerate(self.kin.names):
+            if (n.startswith("j4_ring") or n.startswith("j5_pinky")) and any(x in n for x in ("flex", "pip", "dip")):
+                pt[i] += 0.9
+        self.q["point2"] = np.clip(pt, self.kin.lim[:, 0], self.kin.lim[:, 1])
         self._kp = {}
 
     def keypoints(self, name, flex=0.0):
@@ -47,9 +57,17 @@ class Placer:
         if key not in self._kp:
             q = self.posture(name, flex); T = self.kin.tips(q); F = self.kin.frames(q)
             mcp = np.mean([F[f"{f}_mcp"][0] for f in ("index", "middle", "ring", "pinky")], 0)
-            palm = 0.5 * (mcp + F["palm"][0]) + np.array([0, 0, -0.012])
+            palm = 0.5 * (mcp + F["palm"][0]); palm[2] = self.palm_skin_z(palm) + 0.001   # on the palm skin (collision mesh)
             self._kp[key] = dict(T, palm=palm)
         return self._kp[key]
+
+    def palm_skin_z(self, c):
+        if not hasattr(self, "_palm_V"):
+            import trimesh
+            from bdex.crt.hand import HAND_SRC, R_PJ
+            self._palm_V = R_PJ.apply(trimesh.load(str(HAND_SRC / "meshes" / "palm.stl")).vertices)
+        V = self._palm_V; near = V[(np.abs(V[:, 0] - c[0]) < 0.015) & (np.abs(V[:, 1] - c[1]) < 0.015)]
+        return float(near[:, 2].min()) if len(near) else float(c[2])
 
     def posture(self, name, flex=0.0, blend_open=0.0):
         """Joint vector of a posture, with extra flexion `flex` (rad) on the flexion joints, blended toward 'open'."""
@@ -153,7 +171,7 @@ def program(name):
     if name == "roll_up":
         # flat hand on the back of the ball a little below its centre, fingers up: push forward and slightly up, so the push
         # passes above each step edge and rolls the ball over it (a push from above the centre passes behind the edge)
-        push = dict(posture="open", tips=dict(palm=(-1.0, 0, -0.05, -0.004, 0, 0)), normal=(1, 0, 0.25), fdir=(0, 0, 1), approach=(1, 0, 0.1))
+        push = dict(posture="flat", tips=dict(palm=(-1.0, 0, -0.05, -0.004, 0, 0)), normal=(1, 0, 0.25), fdir=(0, 0, 1), approach=(1, 0, 0.1))
         return [_ph("reach", 1.4, standoff=0.06, **push), _ph("close", 0.5, **push),
                 _ph("act", 6.0, anchor="steer", motion=dict(type="climb", dir=(1, 0, 0)), **push),
                 _ph("release", 0.6), _ph("wait", 1.4)]
@@ -161,15 +179,16 @@ def program(name):
         # press the 3 cm exposed strip with the flat hand (fingers along the slot mouth) and drag the tile out; pick it up by
         # its two ends (span grasp), turn it over in the air, set it down in front of the other slot; push it in with the
         # fingertips
-        drag = dict(posture="open", tips=dict(palm=(0.2, -0.57, 1, 0, 0, 0.0)), normal=(0, 0, -1), fdir=(1, 0, 0))
+        drag = dict(posture="point2", tips=dict(index=(0.15, -0.6, 1, 0, 0, 0.001), middle=(-0.15, -0.6, 1, 0, 0, 0.001)),
+                    normal=(0, 0.6, -0.8), fdir=(0, 0.6, -0.8), press_dir=(0, -0.3, -1))
         pick = dict(posture="span", tips=dict(thumb=(-1, -0.1, -0.2, -0.003, 0, 0), middle=(1, -0.1, 0.3, 0.003, 0, 0), ring=(1, 0.4, 0.2, 0.003, 0, 0)),
                     normal=(0, 0, -1))
-        shove = dict(posture="press", tips=dict(index=(0.2, 1, 0.1, 0, 0.004, 0), middle=(-0.2, 1, 0.1, 0, 0.004, 0)),
-                     normal=(0, -0.6, -0.8), fdir=(0, -0.3, -1), approach=(0, -1, -0.3))
+        shove = dict(posture="point2", tips=dict(index=(0.25, 1, 0.1, 0, 0.002, 0), middle=(-0.25, 1, 0.1, 0, 0.002, 0)),
+                     normal=(0, 0, -1), fdir=(0, -1, -0.2), press_dir=(0, -1, 0), approach=(0, -1, 0))
         return [_ph("reach", 1.3, standoff=0.04, **drag), _ph("close", 0.5, **drag),
-                _ph("act", 1.8, anchor="progress", motion=dict(type="slide", dxy=(0, -0.075)), **drag), _ph("release", 0.6),
+                _ph("act", 2.4, anchor="position", motion=dict(type="slide", dxy=(0, -0.10)), **drag), _ph("release", 0.6),
                 _ph("reach", 1.3, standoff=0.05, **pick), _ph("close", 0.6, **pick),
-                _ph("act", 2.8, anchor="pose", motion=dict(type="carry", lift=0.06, rot=(180, 0, 0), to=(-0.12, -0.045)), **pick),
+                _ph("act", 2.8, anchor="pose", motion=dict(type="carry", lift=0.14, rot=(180, 0, 0), to=(-0.12, -0.045)), **pick),
                 _ph("release", 0.6),
                 _ph("reach", 1.2, standoff=0.05, **shove), _ph("close", 0.5, **shove),
                 _ph("act", 2.0, anchor="progress", motion=dict(type="slide", dxy=(0, -0.085)), **shove),
@@ -177,11 +196,11 @@ def program(name):
     if name == "edge_flip":
         # flat hand on the plate drags it over the platform edge (5 cm overhang); thumb under the overhang, index on top:
         # lift that edge, the plate pivots on its far edge; past vertical it falls over onto its back
-        drag = dict(posture="open", tips=dict(palm=(-0.2, 0.0, 1, 0, 0, 0.0)), normal=(0, 0, -1), fdir=(1, 0, 0))
-        lift = dict(posture="pinch", tips=dict(thumb=(0.85, 0.0, -1, 0, 0, -0.004), index=(0.75, 0.0, 1, 0, 0, 0.003)),
-                    normal=(0.3, 0, -0.95), fdir=(-1, 0, 0.1), approach=(-1, 0, 0))
+        drag = dict(posture="flat", tips=dict(palm=(-0.2, 0.0, 1, 0, 0, 0.0)), normal=(0, 0, -1), fdir=(1, 0, 0))
+        lift = dict(posture="pinch", place_flex=0.2, tips=dict(thumb=(0.85, 0.0, -1, 0, 0, -0.002), index=(0.75, 0.0, 1, 0, 0, 0.002)),
+                    normal=(0.3, 0, -0.95), approach=(-1, 0, 0))
         return [_ph("reach", 1.3, standoff=0.04, **drag), _ph("close", 0.5, **drag),
-                _ph("act", 2.2, anchor="progress", motion=dict(type="slide", dxy=(0.115, 0)), **drag), _ph("release", 0.6),
+                _ph("act", 2.2, anchor="position", motion=dict(type="slide", dxy=(0.115, 0)), **drag), _ph("release", 0.6),
                 _ph("reach", 1.4, standoff=0.05, **lift), _ph("close", 0.6, **lift),
                 _ph("act", 2.6, anchor="pose", motion=dict(type="pivot", dir=(-1, 0, 0), angle="release"), **lift),
                 _ph("release", 0.6), _ph("wait", 1.6)]
@@ -190,7 +209,7 @@ def program(name):
 
 PARAMS = dict(          # name: (lo, hi, default) — per act phase unless noted
     dx=(-0.012, 0.012, 0.0), dy=(-0.012, 0.012, 0.0), dz=(-0.012, 0.012, 0.0),       # keypoint shift of the whole grip (m)
-    press=(0.0, 0.02, 0.006),                                                       # press / squeeze depth into the object (m)
+    press=(0.0, 0.02, 0.004),                                                       # press / squeeze depth into the object (m)
     flex=(0.0, 0.45, 0.2),                                                          # extra finger flexion during contact (rad)
     tscale=(0.7, 1.5, 1.0),                                                         # act duration scale
     rel=(55.0, 95.0, 75.0),                                                         # pivot release angle (deg)
@@ -229,12 +248,14 @@ class Runner:
         sh = np.array([j_par.get("dx", 0.0), j_par.get("dy", 0.0), j_par.get("dz", 0.0)])
         tg = {k: kp_world(v, c, h) + sh for k, v in ph["tips"].items()}
         nrm = np.asarray(ph["normal"], float); nrm /= np.linalg.norm(nrm)
-        hp, hR = self.pl.place(ph["posture"], tg, normal=nrm, fdir=ph.get("fdir"), flex=0.0)
-        K = self.pl.keypoints(ph["posture"])
+        pdir = np.asarray(ph.get("press_dir", nrm), float); pdir /= np.linalg.norm(pdir)     # press direction (default: palm normal)
+        pf = ph.get("place_flex", 0.0)                    # thin objects: place with the partly closed posture
+        hp, hR = self.pl.place(ph["posture"], tg, normal=nrm, fdir=ph.get("fdir"), flex=pf)
+        K = self.pl.keypoints(ph["posture"], pf)
         self.residual = {k: float(np.linalg.norm(hR.apply(K[k]) + hp - x)) for k, x in tg.items()}
         if standoff:
             hp = hp - standoff * nrm + np.array([0, 0, 0.5 * standoff])
-        return hp, hR, nrm
+        return hp, hR, pdir
 
     def _path(self, motion, p, q, T, j_par):
         n = max(2, int(T * CTRL) + 1)
@@ -286,12 +307,13 @@ class Runner:
                 # the fingers past contact (posture + flex) and press along the palm normal
                 g_p, g_R, nrm = self._grip_targets(ph, po, qo, jp)
                 appr = np.asarray(ph.get("approach", (0, 0, -1.0)), float); appr /= np.linalg.norm(appr)
-                q_pre = pl.posture(ph["posture"], PRESHAPE)
+                q_pre = pl.posture(ph["posture"], PRESHAPE + 0.5 * ph.get("place_flex", 0.0))
                 if ph["kind"] == "reach":
                     segs = [(g_p - ph.get("standoff", 0.05) * appr, g_R, q_pre, 1.0, 0.04)]
                 else:
                     self.debug.append((k, {kk: round(100 * v, 1) for kk, v in self.residual.items()}))
-                    segs = [(g_p, g_R, q_pre, 0.45, 0.0), (g_p + jp.get("press", 0.006) * nrm, g_R, pl.posture(ph["posture"], jp.get("flex", 0.2)), 0.55, 0.0)]
+                    segs = [(g_p, g_R, q_pre, 0.45, 0.0), (g_p + jp.get("press", ph.get("press", 0.006)) * nrm, g_R,
+                                                                 pl.posture(ph["posture"], ph.get("place_flex", 0.0) + jp.get("flex", 0.2)), 0.55, 0.0)]
                 for (t_p, t_R, q_to, frac, up) in segs:
                     m_ = max(1, int(round(n * frac)))
                     path = _hand_path(cur_p, cur_R, t_p, t_R, m_, via_up=up)
@@ -329,10 +351,16 @@ class Runner:
                         if np.linalg.norm(dh) < 1e-4:
                             dh = np.asarray(ph["motion"].get("dir", (1, 0, 0)), float)
                         dh /= np.linalg.norm(dh)
-                        dc = dh + np.array([0, 0, 0.12]); dc /= np.linalg.norm(dc)
+                        jf = int(min(len(Pp) - 1, i_ref + max(2, round(0.06 / step_m))))
+                        climbing = Pp[jf][2] > m["p"][2] + 0.004          # an edge ahead: scoop from below-behind (45 deg)
+                        if climbing:                                       # at an edge push straight over it: a sideways
+                            dh = np.asarray(ph["motion"].get("dir", (1, 0, 0)), float); dh[2] = 0; dh /= np.linalg.norm(dh)   # component rolls the ball along the edge
+                        dc = dh + np.array([0, 0, jp.get("tilt", 0.0) if climbing else 0.12]); dc /= np.linalg.norm(dc)
                         r_ = self.obj.radius
-                        palm_w = m["p"] - (r_ - jp.get("press", 0.006)) * dc
-                        h_R = _frame(dc, np.array([0, 0, 1.0]))
+                        ahead = Pp[j] - m["p"]; La = float(np.linalg.norm(ahead))
+                        cen = m["p"] + (ahead * min(1.0, 0.03 / La) if La > 1e-6 else 0.0)   # move with the planned roll (a
+                        palm_w = cen - (r_ - jp.get("press", 0.003)) * dc + np.array([0, 0, jp.get("dz", 0.0) + 0.02])   # static palm locks it by friction)
+                        h_R = _frame(dc, np.cross(dc, [0, 0, 1.0]) if climbing else np.array([0, 0, 1.0]))   # scooping: fingers sideways
                         K = self.pl.keypoints(ph["posture"]); h_p = palm_w - h_R.apply(K["palm"])
                     elif ph["anchor"] == "progress":
                         # pushing: the clock is the object's measured progress along the planned path; the hand keeps

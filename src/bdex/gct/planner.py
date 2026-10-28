@@ -234,7 +234,7 @@ class Screen:
                     continue
                 for j, face in enumerate(self.eff.faces):
                     best = None
-                    for psi in (0.0, 1.2, -1.2):
+                    for psi in (0.0, 1.2, -1.2, np.pi / 2, -np.pi / 2, np.pi):
                         pt, Rt = self.eff.tcp_from_contact(face, x, -n, psi)
                         if self.geometry_ok(pt, Rt, face["p"]):
                             best = psi; break
