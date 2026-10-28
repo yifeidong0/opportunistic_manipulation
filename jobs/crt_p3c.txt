@@ -111,3 +111,6 @@ c3T_tile_slot_toolbox_goal_s0_noswitch 6G -- python scripts/crt/plan_toolchange.
 c3T_bar_insert_toolbox_subgoals_s0_forced 6G -- python scripts/crt/plan_toolchange.py --task bar_insert --toolbox spatula_jaw --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --n-val 4 --per-sig 1 --dense-support 300 --min-changes 1 --tag _full_forced
 c3T_box_flip_toolbox_goal_s0 6G -- python scripts/crt/plan_toolchange.py --task box_flip --toolbox spatula_jaw_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 4 --n-val 4 --dense-support 300 --tag _full
 c3P_box_flip_hook_table_traj_s0_k1_rerun 4G -- python scripts/crt/perturb.py results/crt/runs/box_flip/hook_table/traj_s0_k1 --workers 4
+c3k1r_box_turn_air_push_stop_goal_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm goal --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1r_box_turn_air_push_stop_roles_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm roles --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
+c3k1r_box_turn_air_push_stop_subgoals_s0 6G -- python scripts/crt/plan.py --task box_turn_air --student push_stop --arm subgoals --seed 0 --pop 16 --iters 5 --workers 4 --heldout 12 --k-seq 1 --tag _k1
