@@ -37,8 +37,9 @@ class GCTEnv(BaseEnv):
     SUPPORTED_ROBOTS = ["xarm7_cr"]
 
     def __init__(self, *args, obj="cube2", fixtures=(), effector="jaw", mu=None, stiffness=2000.0, damping=200.0,
-                 render_size=(640, 480), cam=None, cam_sizes=None, backdrop_all_sides=False, robot_uids=None, **kw):
+                 render_size=(640, 480), cam=None, cam_sizes=None, backdrop_all_sides=False, robot_uids=None, mass_scale=1.0, **kw):
         self.obj = load_object(obj)
+        self.mass_scale = float(mass_scale)         # simulated object mass and inertia x this (perturbation tests; the planner keeps obj.mass)
         self.fixture_specs = [dict(f) for f in fixtures]
         self.effector = effector
         self.mu = self.obj.mu if mu is None else float(mu)
@@ -118,7 +119,7 @@ class GCTEnv(BaseEnv):
             b.add_box_visual(sapien.Pose(p=[0.3 * ext[0], 0, top + 0.0015]), half_size=[0.008, 0.008, 0.0015], material=dark)
         w, v = np.linalg.eigh(o.inertia)
         qa = __import__("scipy.spatial.transform", fromlist=["Rotation"]).Rotation.from_matrix(v * np.sign(np.linalg.det(v))).as_quat()
-        b.set_mass_and_inertia(o.mass, sapien.Pose(p=o.com.tolist(), q=[qa[3], qa[0], qa[1], qa[2]]), np.maximum(w, 1e-7).tolist())
+        b.set_mass_and_inertia(o.mass * self.mass_scale, sapien.Pose(p=o.com.tolist(), q=[qa[3], qa[0], qa[1], qa[2]]), (np.maximum(w, 1e-7) * self.mass_scale).tolist())
         b.initial_pose = sapien.Pose(p=[-0.1, 0, 0.1])
         self.object = b.build(name="object")
         for body in self.object._bodies:

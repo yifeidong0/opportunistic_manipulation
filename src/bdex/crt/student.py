@@ -158,16 +158,22 @@ def seq_similarity(a, b):
 _G = {}
 
 
-def _init(cfg):
+def _init(cfg, barrier=None):
     import gymnasium as gym
     import bdex.gct.env  # noqa: F401
     from bdex.gct.effectors import Effector
     from bdex.gct.objects import load_object
     from bdex.gct.students import env_effector
     fx = tag_fixtures(cfg["fixtures"])
+    # cfg["env_kw"] (opt-in): extra GCTEnv arguments, e.g. mu / mass_scale for perturbation tests (the controller keeps obj)
     env = gym.make("GCT-v0", obj=cfg["object"], fixtures=fx, effector=env_effector(cfg["effector"]), num_envs=1,
-                   obs_mode="state", control_mode="pd_ee_delta_pose", sim_backend="physx_cpu", render_mode=None)
-    _G.update(env=env, eff=Effector(cfg["effector"]), obj=load_object(cfg["object"]), fixtures=fx)
+                   obs_mode="state", control_mode="pd_ee_delta_pose", sim_backend="physx_cpu", render_mode=None, **cfg.get("env_kw", {}))
+    _G.update(env=env, eff=Effector(cfg["effector"]), obj=load_object(cfg["object"]), fixtures=fx, barrier=barrier)
+
+
+def _wait(_):
+    _G["barrier"].wait(timeout=900)
+    return 0
 
 
 def _run(job):
@@ -188,8 +194,13 @@ def _run(job):
 
 class Pool:
     def __init__(self, cfg, workers=4, fresh=False):
-        self.p = mp.get_context("spawn").Pool(workers, initializer=_init, initargs=(cfg,), maxtasksperchild=1 if fresh else None)
+        ctx = mp.get_context("spawn"); self.bar = ctx.Barrier(workers); self.workers = workers
+        self.p = ctx.Pool(workers, initializer=_init, initargs=(cfg, self.bar), maxtasksperchild=1 if fresh else None)
         self.n = 0
+
+    def warm(self):
+        """Block until every worker has built its env (each takes one barrier job), so that the start-up is timed apart."""
+        self.p.map(_wait, range(self.workers), chunksize=1)
 
     def run(self, jobs):
         self.n += len(jobs)
