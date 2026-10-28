@@ -1,1 +1,1 @@
-*Clips pending.*
+@video[results/crt/teachers/bar_insert/teacher.mp4](Teacher: simulated MANO hand, physics, reaches the goal; robust on 100 % of 8 noisy starts. Arrows: measured contact normal forces on the object, per finger; green = table / fixture. Roles at the top: the contact state M_t computed from the simulation.)

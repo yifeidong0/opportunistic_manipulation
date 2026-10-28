@@ -142,6 +142,8 @@ Conclusion: the pipeline is four stages — transition search, role allocation, 
 
 ### 3.7 Transition validation: how often an LP-feasible step works in physics
 
+@include[docs/crt/results_validation_text.md]
+
 @include[docs/crt/results_validation.md]
 
 ### 3.8 Failures and caveats

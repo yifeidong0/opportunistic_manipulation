@@ -1,1 +1,3 @@
-*Pending: written when the v2 runs finish (v1 stopped after the code review, 3.8). The headline table compares arms on matched (student, seed) cells, in which every arm has a plan; the second table counts every run, with a run without a plan as 0 successes.*
+*Interim, 2026-10-28 05:10: box tip, seed 0 only. Rewritten when the v2 runs finish.*
+
+**Conclusion so far: no form of teacher information separates from goal only.** On the 6 box-tip (student, seed) cells where every arm has a plan, the paired run-level differences to goal only all contain 0: roles −0.03 [−0.12, +0.07], subgoals +0.00 [−0.21, +0.25], trajectory −0.14 [−0.50, +0.11], all +0.07 [−0.18, +0.40]. With one seed per student these intervals are wide; seeds 1 and 2 are queued. The headline table compares arms on matched cells; the second table counts every run, with a run without a plan as 0 successes.
