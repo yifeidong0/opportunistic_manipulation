@@ -20,7 +20,8 @@ def main():
             if clip.exists() and clip.stat().st_mtime > (run / "best.json").stat().st_mtime and meta.exists() and json.loads(meta.read_text()).get("overlay", 1) >= 2:
                 continue
             print("render", run, flush=True)
-            subprocess.run([sys.executable, str(REPO / "scripts" / "crt" / "render_student.py"), str(run)], check=False)
+            multi = "stages" in json.loads((run / "best.json").read_text())        # a toolbox run: tool changes between stages
+            subprocess.run([sys.executable, str(REPO / "scripts" / "crt" / ("render_toolchange.py" if multi else "render_student.py")), str(run)], check=False)
 
 
 if __name__ == "__main__":

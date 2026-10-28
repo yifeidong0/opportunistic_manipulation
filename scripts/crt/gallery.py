@@ -132,7 +132,11 @@ def render():
         if out.exists() and meta.exists() and json.loads(meta.read_text()).get("overlay", 1) >= 2:
             continue
         print("render", t, st, arm, seed, flush=True)
-        subprocess.run([sys.executable, str(REPO / "scripts/crt/render_student.py"), str(RUNS / t / st / f"{arm}_s{seed}"), "--student-only", "--out", str(out)], check=False)
+        run = RUNS / t / st / f"{arm}_s{seed}"
+        if "stages" in json.loads((run / "best.json").read_text()):         # a toolbox run: stages joined by a tool-change card
+            subprocess.run([sys.executable, str(REPO / "scripts/crt/render_toolchange.py"), str(run), "--out", str(out)], check=False)
+        else:
+            subprocess.run([sys.executable, str(REPO / "scripts/crt/render_student.py"), str(run), "--student-only", "--out", str(out)], check=False)
 
 
 def grid(cells, cols, cw, ch, title, head=56, lab=28, max_frames=1100, min_rows=1):
