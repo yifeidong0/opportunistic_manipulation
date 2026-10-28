@@ -125,6 +125,34 @@ def _pivot_chain(obj, p, Rm, d, Pe, a, fixtures):
     return chain
 
 
+def _wall_pivot(obj, p, Rm, d, Pe, a, fixtures, reach=0.006):
+    """Tip toward d against a wall the object touches (a fixture face facing -d within `reach` of the object's front, as high
+    as the object, overlapping it sideways): the tip about (Pe, a) is blocked at once, but the object turns the same way with
+    its pivot edge sliding back on the support and its top edge sliding down the wall (a ladder: the near side is lifted,
+    the object ends on the face that touched the wall). Path: the tip shifted against d so the object stays 0.5 mm off the
+    wall plane, up to the landing angle without the wall; the landing must be a rest. Returns (Pp, Pq, angle, wall) or None."""
+    S = surface_pts(obj); X = Rm.apply(S) + np.asarray(p); front = float((X @ d).max()); ax = int(np.argmax(np.abs(d[:2])))
+    for f in fixtures:
+        c, h = np.asarray(f["center"], float), np.asarray(f["half"], float); o = 1 - ax
+        if f.get("yaw", 0.0) or abs(d[ax]) < 0.98 or c[2] + h[2] < X[:, 2].max() + 0.005 or c[2] - h[2] > X[:, 2].min() + 0.003:
+            continue
+        plane = float(np.sign(d[ax]) * c[ax] - h[ax])                  # the wall face looking back at the object, along d
+        if not -0.001 <= plane - front <= reach or X[:, o].max() <= c[o] - h[o] or X[:, o].min() >= c[o] + h[o]:
+            continue
+        ang = P.landing_angle(obj, p, Rm, Pe, a, [g for g in fixtures if g is not f], pts=S, tight=True)
+        if not np.deg2rad(30) <= ang <= np.deg2rad(120):
+            return None
+        n = max(8, int(DUR_PIVOT * ang / (np.pi / 2) * NPTS))
+        Pp, Pq = P.pivot_path(p, Rm, Pe, a, ang, n)
+        for i in range(n):
+            Pp[i] -= max(0.0, float((wxyz_to_R(Pq[i]).apply(S) @ d).max() + Pp[i] @ d) - (plane - 0.0005)) * d
+        Rn = wxyz_to_R(Pq[-1]); pn = _settle(obj, Pp[-1], Rn, fixtures)
+        if not P.rest_margin(obj, pn, Rn, fixtures, dense_pts(obj), d)[0]:
+            return None
+        return Pp, Pq, float(ang), f["name"]
+    return None
+
+
 def successors(obj, p, Rm, fixtures, task, can_grasp=False, grasp_ok=None):
     out = []
     if obj.radius is None:
@@ -139,11 +167,15 @@ def successors(obj, p, Rm, fixtures, task, can_grasp=False, grasp_ok=None):
             own = [(Pe, a, "edge")] if any(d @ e > 0.98 for e in sd) else []
             for (Pe, a, about) in own + P.fixture_pivots(obj, p, Rm, d, fixtures):
                 chain = _pivot_chain(obj, p, Rm, d, Pe, a, fixtures)
-                if chain is None:
+                wp = _wall_pivot(obj, p, Rm, d, Pe, a, fixtures) if chain is None and about == "edge" else None
+                if chain is None and wp is None:
                     continue
-                ang = sum(c[2] for c in chain)
-                n = max(8, int(DUR_PIVOT * ang / (np.pi / 2) * NPTS))
-                Pp, Pq = P.pivot_path(p, Rm, Pe, a, ang, n) if len(chain) == 1 else P.pivot_chain_path(p, Rm, chain, n)
+                if wp is not None:                       # a wall flush ahead blocks the tip: turn with the top sliding down it
+                    Pp, Pq, ang, wname = wp; chain = [(Pe, a, ang)]; about = "edge, down " + wname
+                else:
+                    ang = sum(c[2] for c in chain)
+                    n = max(8, int(DUR_PIVOT * ang / (np.pi / 2) * NPTS))
+                    Pp, Pq = P.pivot_path(p, Rm, Pe, a, ang, n) if len(chain) == 1 else P.pivot_chain_path(p, Rm, chain, n)
                 if _blocked(obj, Pp[:-2], Pq[:-2], fixtures):
                     continue
                 Rn = wxyz_to_R(Pq[-1]); pn = _settle(obj, Pp[-1], Rn, fixtures)

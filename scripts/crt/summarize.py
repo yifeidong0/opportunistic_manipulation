@@ -228,7 +228,7 @@ def task_table(R):
             if not A:
                 cells.append("–")
             elif not Ap:
-                cells.append("no plan" if npl else "no valid teacher")
+                cells.append(("no sequence" if all(r["n_goal_seqs"] == 0 for r in A if r["status"] == "no_plan") else "no plan") if npl else "no valid teacher")
             else:
                 cells.append("%d/%d (%d)" % (sum(r["succ"] for r in Ap), sum(r["n"] for r in Ap), sum(r["goal_succ"] for r in Ap)) + (" + %d no plan" % npl if npl else ""))
         if P:                                       # best run among the runs with a plan only
@@ -236,11 +236,12 @@ def task_table(R):
             plan = "%s (%s)" % (b["seq"], b["arm"])
             fx = ("%.0f %%" % (100 * b["fix"])) if b["fix"] is not None else "–"; tf = ("%.0f %%" % (100 * b["tfix"])) if b["tfix"] is not None else "–"
         else:
-            plan = "; ".join(x for x in ("no feasible candidate" if any(r["status"] == "no_plan" for r in S) else "",
+            nseq = any(r["status"] == "no_plan" and r["n_goal_seqs"] == 0 for r in S)
+            plan = "; ".join(x for x in (("no goal sequence in the search" if nseq else "no candidate with LP-feasible contacts") if any(r["status"] == "no_plan" for r in S) else "",
                                          "no valid teacher (teacher arms)" if any(r["status"] == "no_teacher" for r in S) else "") if x); fx = tf = "–"
         md.append("| %s | %s | %s | %s | %s | %s |" % (S[0]["label"], " | ".join(cells), plan, fx, tf, fmt_search(P)))
     md.append("\n*Cells: held-out successes (goal reached, no explosion or fall, and no sustained contact force above the limit — robot 80 N or fixture 160 N averaged over 4 control steps) / held-out starts, pooled over seeds; in brackets: goal reached with any force. "
-              "no plan: the search found no sequence with LP-feasible contacts; no valid teacher: the arm was not run because the teacher demonstration does not reach the goal; –: not run. "
+              "no sequence: the transition search (pivots, slides, carries for students that can grasp) found no sequence of resting states that reaches the goal; no plan: sequences exist, but none has LP-feasible robot contacts; no valid teacher: the arm was not run because the teacher demonstration does not reach the goal; –: not run. "
               "Best run: the highest success among the runs with a plan (arm in brackets). Fixture contact: share of the frames in which the student's own fixtures (stop, wall, rails) or the task's fixtures (platform, stairs, slots, receptacle) carry > 0.3 N. "
               "Search: CEM samples (validation rollouts not counted) until the first sample that reaches the goal from a noisier start during the search — not a held-out success; runs without one are counted, not dropped.*")
     if any(r["fmt"] == "v1" for r in R):

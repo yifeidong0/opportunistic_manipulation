@@ -639,7 +639,10 @@ def climb_path(obj, p, Rm, d, fixtures, n):
         segs.append(P.pivot_path(cp, cR, E, a, ang + np.deg2rad(2), 20)); cp = segs[-1][0][-1]; cR = wxyz_to_R(segs[-1][1][-1])
     segs.append(P.roll_path(cp, cR, r, d, 0.12, 20))
     Pp, Pq = P.concat(*segs)
-    # resample to n by arc length
+    # resample to n by arc length, interpolating between the distinct samples (positions linear, rotations slerp). Picking
+    # the next sample instead repeated poses (the 20-sample min-jerk legs are sparse mid-leg: 76 of 150 repeats on the stairs),
+    # and the finite-difference twist of that staircase made the rolling / edge contacts look sliding or separating to the
+    # wrench LP (bdex.gct.planner.Screen): no robot contact was LP-feasible at the step pivots and on the final roll
     L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(Pp, axis=0), axis=1))])
-    u = np.linspace(0, L[-1], n); idx = np.searchsorted(L, u).clip(0, len(Pp) - 1)
-    return Pp[idx], Pq[idx]
+    u = np.linspace(0, L[-1], n); m = np.concatenate([[True], np.diff(L) > 1e-9])
+    return P._path(np.stack([np.interp(u, L[m], Pp[m, k]) for k in range(3)], 1), Slerp(L[m], wxyz_to_R(Pq[m]))(u))
