@@ -31,6 +31,8 @@ from bdex.gct.motion import R_to_wxyz, wxyz_to_R
 CTRL = 25
 DT = 1.0 / CTRL
 PRESHAPE = -0.4            # flexion offset of the pre-grasp shape (rad): opens the thumb-finger aperture by ~6 cm
+TIMING = 1.0               # duration scale of reach / close / release (0.65 with a faster hand reaches human wrist speeds but breaks
+                           # three teachers; kept at 1 for the v1 experiment, see docs/crt/action.md)
 
 
 # ------------------------------------------------------------------------------------------------ hand placement
@@ -183,7 +185,7 @@ def program(name):
         # its two ends (span grasp), turn it over in the air, set it down in front of the other slot; push it in with the
         # fingertips
         drag = dict(posture="point2", tips=dict(index=(0.15, -0.6, 1, 0, 0, 0.001), middle=(-0.15, -0.6, 1, 0, 0, 0.001)),
-                    normal=(0, 0.6, -0.8), fdir=(0, 0.6, -0.8), press_dir=(0, -0.3, -1), release_flex=0.0)
+                    normal=(0, 0.6, -0.8), fdir=(0, 0.6, -0.8), press_dir=(0, -0.3, -1), release_flex=0.0, release_up=True)
         pick = dict(posture="press", place_flex=0.1, flex=0.08, preshape=-0.5, release_flex=-0.7, tips=dict(thumb=(-1, 0.0, 0.0, -0.002, 0, 0), middle=(1, 0.0, 0.0, 0.002, 0, 0)),
                     normal=(0, 0, -1))
         shove = dict(posture="point2", tips=dict(index=(0.25, 1, 0.1, 0, 0.002, 0), middle=(-0.25, 1, 0.1, 0, 0.002, 0)),
@@ -321,7 +323,7 @@ class Runner:
             jp = par[ia + 1] if ia + 1 < len(par) else (par[-1] if par else {})
             if ph["kind"] == "act":
                 ia += 1; jp = par[ia]
-            T = ph["T"] * (jp.get("tscale", 1.0) if ph["kind"] == "act" else 1.0)
+            T = ph["T"] * (jp.get("tscale", 1.0) if ph["kind"] == "act" else (TIMING if ph["kind"] in ("reach", "close", "release") else 1.0))
             n = max(1, int(round(T * CTRL)))
             if ph["kind"] in ("reach", "close"):
                 # reach: pre-shaped hand (the posture with its flexion joints extended: a wide aperture) at the grasp pose
@@ -419,10 +421,11 @@ class Runner:
                 nrm = last_grip[1] if last_grip else np.array([0, 0, -1.0])
                 # relax the grasp (the phase posture, slightly extended) instead of snapping the hand fully open: an open
                 # flick of stiff fingers kicks a light object
-                q_to = pl.posture(last_grip[0]["posture"], last_grip[0].get("release_flex", -0.15)) if last_grip else pl.posture("open", PRESHAPE / 2)
+                lg = last_grip[0] if last_grip else {}
+                q_to = pl.posture(lg["posture"], lg["release_flex"]) if "release_flex" in lg else pl.posture("open", PRESHAPE / 2)
                 # back off: straight up after a press from above (dragging the fingertips off sideways tips a light object),
                 # otherwise against the approach direction and up
-                g_p = cur_p + (np.array([0, 0, 0.09]) if nrm[2] < -0.7 else -0.05 * nrm + np.array([0, 0, 0.05]))
+                g_p = cur_p + (np.array([0, 0, 0.09]) if lg.get("release_up") else -0.05 * nrm + np.array([0, 0, 0.05]))
                 n1 = max(1, int(0.4 * n)); n2 = max(1, n - n1)
                 for i in range(n1):
                     s = P.min_jerk((i + 1) / n1)

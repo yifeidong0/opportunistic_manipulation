@@ -58,6 +58,10 @@ Conclusion: the teachers are physically valid — the object moves only through 
 
 @include[docs/crt/results_teachers.md]
 
+**How human-like are they?** Measured against 100 DexCanvas human trajectories on box-like objects (scripts/crt/humanlike.py): the fingers are — flexion range and peak finger speed lie inside the human 10th–90th percentile band — but the wrist is not: the teachers' wrist moves at about half the human peak speed (0.44 m/s, capped by the hand's force limit, vs 0.86 m/s) and, because every phase starts and ends at rest, its path is less smooth than a human's (log dimensionless jerk −17 to −20 vs −14). The running experiment uses these teachers unchanged; faster, blended phases are in the action plan.
+
+@include[docs/crt/results_humanlike.md]
+
 ### 3.3 Contact state and the student pipeline
 
 Conclusion: the pipeline is four stages — transition search, role allocation, transition check, refinement — and the teacher is an optional prior on the first and a soft term in the last; the goal is always required.

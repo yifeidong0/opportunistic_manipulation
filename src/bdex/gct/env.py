@@ -85,6 +85,10 @@ class GCTEnv(BaseEnv):
             b = self.scene.create_actor_builder()
             b.add_box_visual(half_size=[2.5, 0.01, 1.6], material=sapien.render.RenderMaterial(base_color=[0.93, 0.93, 0.95, 1], emission=[0.5, 0.5, 0.52, 1]))
             b.initial_pose = sapien.Pose(p=[0.0, 1.2, 0.95]); b.build_static(name="backdrop")
+            for x_, nm in ((-1.6, "backdrop_x0"), (1.6, "backdrop_x1")):        # render only: no black sky behind side views
+                b = self.scene.create_actor_builder()
+                b.add_box_visual(half_size=[0.01, 2.5, 1.6], material=sapien.render.RenderMaterial(base_color=[0.93, 0.93, 0.95, 1], emission=[0.5, 0.5, 0.52, 1]))
+                b.initial_pose = sapien.Pose(p=[x_, 0.0, 0.95]); b.build_static(name=nm)
         o = self.obj
         b = self.scene.create_actor_builder()
         m = mat(self.mu); col = sapien.render.RenderMaterial(base_color=o.color)

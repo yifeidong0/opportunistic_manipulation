@@ -44,7 +44,7 @@ def main():
     ref = dict(t=z["ref_t"], pos=z["ref_pos"], quat=z["ref_quat"])
     start = start_pose(task, obj) if a.start < 0 else start_pose(task, obj, noise=1.0, seed=10 ** 6 + a.start)
     c0 = np.asarray(start[0])
-    eyes = [c0 + np.array([-0.05, -0.50, 0.34]), c0 + np.array([0.42, -0.30, 0.30]), c0 + np.array([-0.10, -0.28, 0.55])]   # all from the backdrop side
+    eyes = [c0 + np.array([-0.05, -0.62, 0.40]), c0 + np.array([0.55, -0.40, 0.38]), c0 + np.array([-0.10, -0.38, 0.66])]   # all from the backdrop side
     tgt = c0 + np.array([0.06, 0.0, 0.02])
     import gymnasium as gym
     import bdex.gct.env  # noqa: F401
