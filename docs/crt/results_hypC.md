@@ -22,20 +22,20 @@
 
 | task | student | goal only | + roles | + subgoals | + trajectory | all v2 | + constraints (C) | + wrench (C) | + transitions (C) | + physics (C) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| box_tip | push_stop | 12 | 12 | 12 | 0 | 0 | 12 | 12 | – | – |
-| box_tip | spatula_table | 12 | 9 | 12 | 12 | 12 | – | – | – | – |
-| box_tip | hook_table | 10 | 12 | 10 | 12 | 10 | – | – | – | – |
-| box_tip | rod_stop | 3 | 9 | 3 | 2 | 9 | – | – | – | – |
-| box_tip | spatula_stop | 9 | 9 | 9 | 12 | 12 | – | – | – | – |
-| box_flip | push_stop | 7 | 6 | 7 | 0 | 0 | – | – | – | – |
-| box_flip | push_stops | 0 | 0 | 12 | 0 | 0 | – | – | – | – |
-| box_flip | spatula_stop | 12 | 12 | 12 | 12 | 8 | – | – | – | – |
-| box_flip | hook_table | 0 | 3 | 7 | 0 | 0 | – | – | – | – |
-| box_flip | rod_stop | 10 | 12 | 10 | 9 | 9 | – | – | – | – |
-| box_flip | spatula_table | 0 | 0 | 7 | – | – | – | – | – | – |
-| box_turn_air | push_stop | – | – | – | 12 | 12 | – | – | – | – |
-| box_turn_air | spatula_stop | 9 | 9 | 9 | 12 | 9 | – | – | – | – |
-| **total** | | 84/144 | 93/144 | 110/144 | 83/144 | 81/144 | 12/12 | 12/12 | – | – |
-| **minus goal only, same cells** | | – | +9 of 144 | +26 of 144 | -13 of 132 | -15 of 132 | +0 of 12 | +0 of 12 | – | – |
+| box_tip | push_stop | 12 | 12 | 12 | 0 | 0 | 12 | 12 | 12 | 12 |
+| box_tip | spatula_table | 12 | 9 | 12 | 12 | 12 | 8 | 12 | 12 | 12 |
+| box_tip | hook_table | 10 | 12 | 10 | 12 | 10 | 12 | 6 | 5 | 7 |
+| box_tip | rod_stop | 3 | 9 | 3 | 2 | 9 | 3 | 3 | 11 | 9 |
+| box_tip | spatula_stop | 9 | 9 | 9 | 12 | 12 | 8 | 12 | 9 | 1 |
+| box_flip | push_stop | 7 | 6 | 7 | 0 | 0 | 4 | 6 | 6 | 5 |
+| box_flip | push_stops | 0 | 0 | 12 | 0 | 0 | 11 | 0 | 0 | 12 |
+| box_flip | spatula_stop | 12 | 12 | 12 | 12 | 8 | 12 | 12 | 12 | 12 |
+| box_flip | hook_table | 0 | 3 | 7 | 0 | 0 | 1 | 0 | 0 | 9 |
+| box_flip | rod_stop | 10 | 12 | 10 | 9 | 9 | 7 | 6 | 6 | 7 |
+| box_flip | spatula_table | 0 | 0 | 7 | – | – | 7 | 0 | 0 | 7 |
+| box_turn_air | push_stop | – | – | – | 12 | 12 | 12 | 12 | 12 | 12 |
+| box_turn_air | spatula_stop | 9 | 9 | 9 | 12 | 9 | 9 | 12 | 12 | 12 |
+| **total** | | 84/144 | 93/144 | 110/144 | 83/144 | 81/144 | 106/156 | 93/156 | 97/156 | 117/156 |
+| **minus goal only, same cells** | | – | +9 of 144 | +26 of 144 | -13 of 132 | -15 of 132 | +10 of 144 | -3 of 144 | +1 of 144 | +21 of 144 |
 
 *One run per cell and arm (seed 0); differences of a few starts are within run-to-run variance (the same cell scores 0/12 and 12/12 in different arms).*
