@@ -18,6 +18,6 @@
 <text x="830" y="42" font-weight="700">4 Refinement</text><text x="830" y="62">CEM on full rollouts,</text><text x="830" y="80">J = goal + risk</text><text x="830" y="98">(+ teacher terms)</text>
 <text x="280" y="162" font-weight="700">What the teacher can contribute (the information arms)</text>
 <text x="280" y="184">roles: rank sequences by the teacher's contact episodes, + 0.5 J_contact · subgoals: rank by the teacher's resting states</text>
-<text x="280" y="206">trajectory: + 0.3 J_ref (DTW to the teacher's object path) and the teacher's path as one more candidate · goal only: none</text>
+<text x="280" y="206">trajectory: + 0.3 J_ref (DTW to the teacher's object path) and the teacher's path in a reserved candidate slot · goal only: none</text>
 </g>
 </svg>

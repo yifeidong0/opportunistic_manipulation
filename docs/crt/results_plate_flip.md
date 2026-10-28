@@ -1,1 +1,9 @@
-*Runs pending.*
+| student | goal only | + teacher roles | + teacher subgoals | + teacher trajectory (soft) | + roles, subgoals, trajectory | plan of the best run | student-fixture contact (best run) | task-fixture contact (best run) | search: runs with a success, median CEM rollouts to it |
+|---|---|---|---|---|---|---|---|---|---|
+| closed-jaw pushes, 12 mm stop beyond the far side | no plan | no plan | no plan | no plan | no plan | no candidate with LP-feasible contacts | – | – | – |
+| closed-jaw pushes, open table | 0/12 (0) | 0/12 (0) | no plan | 0/12 (0) | no plan | tip [0.0, 1.0] over edge 180 deg (91+89) (goal) | 0 % | 100 % | 0/3 |
+| jaw (push + grasp), open table | 0/12 (0) | no plan | no plan | 0/12 (0) | no plan | tip [0.0, 1.0] over edge 180 deg (91+89) (goal) | 0 % | 100 % | 0/2 |
+| mounted hook, open table | no plan | no plan | no plan | no plan | no plan | no candidate with LP-feasible contacts | – | – | – |
+| mounted spatula, open table | no plan | no plan | no plan | no plan | no plan | no candidate with LP-feasible contacts | – | – | – |
+
+*Cells: held-out successes (goal reached, no explosion or fall, and no sustained contact force above the limit — robot 80 N or fixture 160 N averaged over 4 control steps) / held-out starts, pooled over seeds; in brackets: goal reached with any force. no sequence: the transition search (pivots, slides, carries for students that can grasp) found no sequence of resting states that reaches the goal; no plan: sequences exist, but none has LP-feasible robot contacts; no valid teacher: the arm was not run because the teacher demonstration does not reach the goal; –: not run. Best run: the highest success among the runs with a plan (arm in brackets). Fixture contact: share of the frames in which the student's own fixtures (stop, wall, rails) or the task's fixtures (platform, stairs, slots, receptacle) carry > 0.3 N. Search: CEM samples (validation rollouts not counted) until the first sample that reaches the goal from a noisier start during the search — not a held-out success; runs without one are counted, not dropped.*

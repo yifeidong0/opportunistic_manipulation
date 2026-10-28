@@ -1,9 +1,10 @@
-*Interim, 2026-10-28 05:10: v2 box-tip runs of seed 0 only (8 students × 5 arms); seeds 1–2 and the other box tasks are queued. Numbers below are held-out successes without the force flag, out of 12 noisy starts, from the table under this text.*
+*Interim, 2026-10-28 09:00: v2 seed 0, every box student × arm (A1 and A2: 8 students, A3: 4); seeds 1–2 are queued. Numbers are held-out successes without the force flag out of 12 noisy starts, from the tables under this text.*
 
-**Conclusion so far: a jaw that cannot grasp the box tips it cleanly only with a stop; on the open table it reaches the goal only by pressing harder than the force limit.**
+**Conclusion so far: a jaw that cannot grasp the box succeeds only by handing the pivot role to a fixture; tools succeed on the open table; walls do not help.**
 
-- **The stop is used where it exists.** Closed-jaw pushes with a 12 mm stop: 12/12 in four of five arms (9/12 in the fifth); the plan tips the box over the stop (100°), and the stop carries force in 60 % of the frames of the best run.
-- **Open table, same jaw: 0/12 in every arm.** It reaches the goal only with a sustained force above 80 N (up to 10/12 with the subgoals arm), which v2 counts as a failure. This was the same in v1.
-- **Mounted tools on the open table succeed without a fixture:** hook 9–12/12 in four arms (0/12 in the trajectory arm), spatula 8–12/12. **Rod with a stop** varies most with the arm: 0/12 (goal only, roles) to 10/12 (all).
-- **No plan for the wall and corner students:** the search finds no sequence with LP-feasible contacts. (v1's corner runs used only the teacher-path candidate, which passes through the walls; v2's reference check rejects it.)
-- **Run-to-run variance is large:** the same student scores 0/12 in one arm and 12/12 in another (hook, rod), so one seed cannot separate the arms (3.6).
+- **Stops take the pivot role.** Closed-jaw pushes with a 12 mm stop: A1 12/12 in four of five arms (9/12 in the fifth), the box tipped over the stop (100°), the stop carrying force in 60 % of the frames of the best run; A3 12/12 in every arm; A2 3–5/12 with one stop (the second tip is over the bare table edge and often needs more than the force limit: goal reached in 11–12/12 in four arms), and 8–12/12 with **two staged stops**, one per tip.
+- **Open table, same jaw: 0/12 in every arm of A1–A3.** It reaches the goal only by pressing harder than 80 N (A1 subgoals: goal reached 10/12), which v2 counts as a failure.
+- **Mounted tools work without a fixture but vary with the arm:** A1 hook 0–12/12, spatula 8–12/12; A2 hook 0–10/12, spatula 0–12/12; rod with a stop A1 0–10/12, A2 0–10/12.
+- **Walls and corners: 0/12 everywhere.** Before the wall fix (3.3) the search found no sequence; with it, the planner tips the box "down the wall", but the jaw jams between box and wall (400–800 N in the diagnosis) and never tips it.
+- **A3, the teacher turns the box in the air:** the jaw cannot follow that path — the teacher-path candidate was feasible in 0 of 4 trajectory-arm runs — and the students reach the same goal by tipping (stop 12/12, spatula with a stop 3–10/12).
+- **Run-to-run variance is large:** the same student scores 0/12 in one arm and 12/12 in another (the hook on A1, the spatula on the open table on A2), so one seed cannot separate the arms (3.6).

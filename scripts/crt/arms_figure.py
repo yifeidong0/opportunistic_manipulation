@@ -19,7 +19,7 @@ from bdex.gct.objects import REPO
 sys.path.insert(0, str(REPO / "scripts" / "crt"))
 from summarize import arms_of, matched_cells, matched_rows      # noqa: E402  (one matched-set rule for table and figure)
 
-TASKS = [("box_tip", "A1 box tip"), ("box_flip", "A2 box flip"), ("box_turn_air", "A3 box, teacher turns it in the air"),
+TASKS = [("box_tip", "A1 box tip"), ("box_flip", "A2 box flip"), ("box_turn_air", "A3 box, in-air teacher"),
          ("tile_slot", "B tile slot"), ("plate_flip", "C plate flip"), ("bar_insert", "E bar insertion"), ("ball_stairs", "F ball stairs")]
 ARMS = [("goal", "goal only"), ("roles", "+ roles"), ("subgoals", "+ subgoals"), ("traj", "+ trajectory"), ("all", "all")]
 INK, MUTED, GRID, DOT, MEAN = "#1d1c19", "#5a5852", "#e4e2dc", "#2a78d6", "#1d1c19"
@@ -76,7 +76,7 @@ def main():
                 ax.set_title("%s (%d matched cells)" % (name, len(cells)), fontsize=10, color=INK, loc="left")
             ax.set_xlabel(lab + (" (open: none in %d)" % CAP if key == "first_cem" else ""), fontsize=8.5, color=INK)
     fig.suptitle(textwrap.fill("Matched (student, seed) cells: every arm has a plan in each; dots = runs, bar = mean (rollouts: median among runs with a search success, "
-                               "k/N at the right). No-plan runs are left out here and counted at the right. The trajectory and all arms also get the teacher's path as one extra candidate.",
+                               "k/N at the right). No-plan runs are left out here and counted at the right. In the trajectory and all arms the teacher's path takes a reserved candidate slot.",
                                int(13 * fig.get_figwidth())), fontsize=10, color=INK)
     fig.tight_layout()                               # leaves room for the suptitle itself
     out = REPO / "results/crt/fig/arms.png"; out.parent.mkdir(parents=True, exist_ok=True); fig.savefig(out, dpi=120); plt.close(fig); print("wrote", out)
