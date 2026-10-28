@@ -16,6 +16,7 @@ def test_env_and_program_overrides(monkeypatch):
     monkeypatch.setenv("CRT_TEACHER_TIMING", "fast")
     tm, name = TT.timing_profile(None, "roll_up")
     assert name == "fast" and tm["ff"] and tm["act"] == 1.0 and tm["blend"] is False
+    assert tm["lead_in"] is True                          # act phases leave the path start smoothly (no lead step)
     tm2, _ = TT.timing_profile("fast", "turn_air")
     assert tm2["act"] == TT.TIMINGS["fast"]["act"]
     tm["act"] = 0.123                                     # a copy: the module profile is not changed

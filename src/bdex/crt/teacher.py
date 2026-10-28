@@ -310,6 +310,10 @@ TIMINGS = dict(
         act=0.5,             # duration scale of the object-following phases (after the CEM tscale); a list = per act phase
         settle=0.5,          # scale of an act phase's final hold
         clock_tol=2.0,       # scale of the object-lag tolerance (2 cm, 0.3 rad) at which an act phase's clock slows
+        lead_in=True,        # an object-following phase (pose / material / position anchor) starts on its path's first
+                             # sample: the clock starts `lead` behind. Without it the first target is `lead` + 1 samples into
+                             # a path that is now 2-3x shorter, a step the feed-forward hand follows (the tile was yanked
+                             # off the table at 1.2 m/s, the box at 0.74 m/s and 7 rad/s in the first 0.24 s of a carry)
         ff_feedback=False,   # feed-forward also for targets computed from the measured object (steer, progress anchors)
         release_open=0.2,    # finger opening in place before the back-off (s)
         release_v=0.6,       # peak wrist speed of the back-off (m/s)
@@ -554,6 +558,8 @@ class Runner:
                 else:                                            # position / progress: the hand keeps its world orientation
                     T_R = cur_R; T_p = cur_p - X0p
                 tau, lead = 0.0, jp.get("lead", 0.08)
+                if tm is not None and tm.get("lead_in") and ph["anchor"] not in ("progress", "steer"):
+                    tau = -lead * CTRL                   # timing variant: the target leaves the path start smoothly
                 steps, i_ref = 0, 0
                 while tau < len(Pp) - 1 and steps < 3 * len(Pp):
                     m = sim.measure()
@@ -588,7 +594,7 @@ class Runner:
                         j = int(min(len(Pp) - 1, i_ref + max(1, round((0.008 + 0.06 * lead) / step_m))))
                         h_R = T_R; h_p = Pp[j] + T_p
                     else:
-                        i_ref = int(min(len(Pp) - 1, tau)); e = np.linalg.norm(m["p"] - Pp[i_ref]) / (0.02 * ctol) + (wxyz_to_R(m["q"]) * wxyz_to_R(Pq[i_ref]).inv()).magnitude() / (0.3 * ctol)
+                        i_ref = int(min(len(Pp) - 1, max(tau, 0.0))); e = np.linalg.norm(m["p"] - Pp[i_ref]) / (0.02 * ctol) + (wxyz_to_R(m["q"]) * wxyz_to_R(Pq[i_ref]).inv()).magnitude() / (0.3 * ctol)
                         tau += float(np.clip(1.4 - 0.5 * e, 0.2, 1.0))
                         j = int(min(len(Pp) - 1, tau + lead * CTRL))
                         XR = wxyz_to_R(Pq[j]); Xp = Pp[j]
