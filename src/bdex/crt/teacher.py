@@ -205,6 +205,26 @@ def program(name):
         return [_ph("reach", 1.4, standoff=0.05, **grip), _ph("close", 0.6, **grip),
                 _ph("act", 3.4, anchor="pose", motion=dict(type="carry", lift=0.11, rot=(0, -90, 0), to=(-0.05, 0.10)), **grip),
                 _ph("release", 0.7), _ph("wait", 1.4)]
+    if name == "fulcrum_insert":
+        # fulcrum lift, as people stand up a stick: pinch the far (+x) end across its width from above (thumb on +y,
+        # index on -y, fingers forward); raise that end along the arc about the near bottom edge, which stays on the table
+        # (the fulcrum), the wrist turning with the bar to upright (95 deg planned: the compliant grip lags ~5 deg); the
+        # upright bar then hangs from the pinch near its top: lift it over the 7 cm rim to 8 cm above its rest height
+        # over the receptacle (turning it exactly upright), re-aim its lower end at the opening (the bar swings about the
+        # pinch axis during the move, so the measured lower end, not the centre, is aimed), lower it in; with the lower
+        # end on the floor, move the top over it (upright), release straight up.
+        # Squeeze: the pinch is placed at flex 0.15 (aperture = bar width + pads) and closed by only 0.06 rad more: past
+        # ~0.25 the DexCanvas pinch's thumb and index tips cross, and the closing thumb then twists the bar (yaw) instead
+        # of squeezing it
+        pinch = dict(posture="pinch", place_flex=0.15, preshape=-0.25, flex=0.06, release_flex=-0.3, release_up=True,
+                     tips=dict(thumb=(0.7, 1, 0.1, 0, 0.004, 0), index=(0.7, -1, 0.1, 0, -0.004, 0)), normal=(0, 0, -1))
+        return [_ph("reach", 1.4, standoff=0.05, **pinch), _ph("close", 0.7, **pinch),
+                _ph("act", 2.6, anchor="pose", motion=dict(type="pivot", dir=(-1, 0, 0), angle="release", rel=95.0), **pinch),
+                _ph("act", 4.0, anchor="pose", motion=dict(type="carry", lift=0.03, rot=(0, 0, 0), align=(1, 0, 0), to=(-0.05, 0.10), z_above=0.08), **pinch),
+                _ph("act", 1.2, anchor="pose", motion=dict(type="carry", lift=0.0, rot=(0, 0, 0), aim=(-1, 0, 0), to=(-0.05, 0.10), z_above=0.08), **pinch),
+                _ph("act", 2.0, anchor="pose", motion=dict(type="carry", lift=0.0, rot=(0, 0, 0), aim=(-1, 0, 0), to=(-0.05, 0.10)), **pinch),
+                _ph("act", 1.0, anchor="pose", settle=0.4, motion=dict(type="carry", lift=0.0, rot=(0, 0, 0), align=(1, 0, 0), aim=(-1, 0, 0), to=(-0.05, 0.10)), **pinch),
+                _ph("release", 0.7), _ph("wait", 1.4)]
     if name == "edge_flip":
         # flat hand on the plate drags it over the platform edge (5 cm overhang); thumb under the overhang, index on top:
         # lift that edge, the plate pivots on its far edge; past vertical it falls over onto its back
@@ -291,9 +311,17 @@ class Runner:
             return P.slide_path(p, Rm, np.asarray(motion["xy"]) - np.asarray(p[:2]), 0.0, n)
         if ty == "carry":
             R1 = R.from_euler("xyz", motion["rot"], degrees=True) * Rm
+            if motion.get("align") is not None:          # opt-in: end with this body axis exactly up (corrects a tilt)
+                u = R1.apply(motion["align"]); ax = np.cross(u, P.Z); s_ = float(np.linalg.norm(ax))
+                if s_ > 1e-9:
+                    R1 = R.from_rotvec(ax / s_ * np.arctan2(s_, float(u @ P.Z))) * R1
             to = motion.get("to")
             p1 = np.array([to[0], to[1], 0.0]) if to is not None else np.array([p[0], p[1], 0.0])
-            p1[2] = -(R1.apply(self.obj.hull_pts)[:, 2]).min() + 0.002
+            p1[2] = -(R1.apply(self.obj.hull_pts)[:, 2]).min() + 0.002 + motion.get("z_above", 0.0)   # opt-in: end above the rest pose
+            if to is not None and motion.get("aim") is not None:
+                # opt-in: `to` is where this body point (fractions of the half extents, e.g. the lower end) ends, not the centre
+                H = self.obj.hull_pts; hc, hh = 0.5 * (H.max(0) + H.min(0)), 0.5 * (H.max(0) - H.min(0))
+                p1[:2] -= R1.apply(hc + np.asarray(motion["aim"], float) * hh)[:2]
             return P.carry_path(p, Rm, p1, R1, motion["lift"], n)
         if ty == "climb":
             return climb_path(self.obj, p, Rm, motion["dir"], fx, n)
