@@ -1,6 +1,6 @@
-*Interim, 2026-10-28 09:00: seed 0 (one run per student and arm). Rewritten when seeds 1–2 finish.*
+*Final for this stage (2026-10-28): seed 0, one run per student and arm, k_seq 4. Seeds 1–2 were not run: after seed 0 the budget went to phase 3 (hypotheses A–C, ablation, robustness, tool changes, 3.8–3.10). The budget dependence (k_seq 1) and the physics-teacher arms are in 3.8.*
 
-**Conclusion so far: no teacher-informed arm beats goal only; the subgoals arm is worse on the box flip.** Paired run-level differences to goal only on matched (student, seed) cells:
+**Conclusion (k_seq 4): no teacher-informed arm beats goal only; the subgoals arm is worse on the box flip.** Paired run-level differences to goal only on matched (student, seed) cells:
 
 - **A1 box tip (8 cells):** roles −0.02 [−0.10, +0.05], subgoals +0.00 [−0.16, +0.19], trajectory −0.10 [−0.39, +0.08], all +0.05 [−0.13, +0.30].
 - **A2 box flip (8 cells):** roles −0.09 [−0.21, +0.03], **subgoals −0.26 [−0.50, −0.06]**, trajectory −0.06 [−0.21, +0.09], all −0.18 [−0.52, +0.09]. *Inference, not tested:* ranking by the teacher's intermediate rest favours sequences that pass through the teacher's state over the stop sequences that work for this jaw.

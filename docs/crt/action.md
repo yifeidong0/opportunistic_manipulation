@@ -2,7 +2,7 @@ Conclusion: confirm the ranking-prior effect over seeds and at matched rollouts,
 
 1. **(next)** Seeds 1–2 of the k_seq 1 comparison for goal, subgoals, constraints and physics on the 13 cells, plus a goal-only k_seq 4 reference with matched rollouts. Criterion: section 6, rank 1.
 2. **(next)** E5 scene family (extra fixtures and distractor stops, depth 5) where goal-only cannot screen every sequence. Criterion: section 7.
-3. **(next)** Tool changes: 3 seeds for the tile at the full budget (queued), and a task designed so the tool phase and the bare-jaw phase are both necessary (e.g. a spatula lifts a flat object onto an edge, the jaw grasps it). Criterion: ≥ 6/12 over seeds.
+3. **(next)** Tool changes: more seeds for the tile (5 runs so far: 21/60, 0–10/12 per run; 3.10), and a task designed so the tool phase and the bare-jaw phase are both necessary (e.g. a spatula lifts a flat object onto an edge, the jaw grasps it). Criterion: ≥ 6/12 over seeds.
 4. **(this week)** Friction-robust selection (robust starts with friction ×0.6–1.4) and the planner fixes found in phase 3: dense support points in the LP screen (overhang), an IK check in the geometry screen.
 5. **(this week)** Plate, ball, wall: one contact switch inside a merged 180° action; climb failure analysis; a compliant (force-limited) wall push.
 6. **(this week)** E4 hardware check of the stop tip and the staged-stop flip.

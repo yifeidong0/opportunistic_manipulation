@@ -260,3 +260,5 @@ Inference (author): the contribution that survives these papers is the *role rea
 ## Final quality check
 
 @include[docs/crt/quality.md]
+
+@include[docs/crt/method_spec.md]
