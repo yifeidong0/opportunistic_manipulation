@@ -229,6 +229,7 @@ input[type=range]{width:100%}
       <p>Drag the cube to orbit it; the readout shows which colour is up and which is in front. Pick a goal class and show the ghost to see the target orientation relative to the current pose: yaw-90 and yaw-180 keep the top colour, flip-90 brings a side colour on top.</p>
       <div class="media-grid" id="cube-renders"></div>
       <p class="note">Rendered simulation screenshots of the actual scene before any learning (gate G0). The white face is up and green faces the camera in the default start pose, matching the map above.</p>
+      <div id="g0-diag"></div>
     </div>
   </div>
 </section>
@@ -245,6 +246,7 @@ input[type=range]{width:100%}
     <figure id="fig-patch"></figure>
     <figure id="fig-modes"></figure>
   </div>
+  <figure id="fig-teacher" style="margin-top:18px"></figure>
   <h3 style="margin-top:22px">Play clips (real physics, goal-free)</h3>
   <div class="media-grid" id="play-videos"></div>
 </section>
@@ -397,7 +399,7 @@ function upFront(Rw){let best={top:null,front:null,ts:-2,fs:-2};for(const ax of 
   $('#setstart').onclick=()=>{start=q.slice();render();};$('#goalsel').onchange=render;$('#showgoal').onchange=render;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)$('#spin').checked=false;
   function tick(){if($('#spin').checked&&!drag){q=qmul(qaxis([0,0,1],0.4),q);render();}requestAnimationFrame(tick);}render();tick();
-  const g0=MD.g0||{};const rend=$('#cube-renders');for(const k of ['jaw_nostep_start','box_nostep_start','apple_step_start','jaw_nostep_push']){if(g0[k])rend.append(el('figure',{},el('img',{src:g0[k],alt:'simulation render '+k.replace(/_/g,' ')}),el('figcaption',{},k.replace(/_/g,' ')+' (rendered scene, before learning)')));}
+  const g0=MD.g0||{};const rend=$('#cube-renders');const dg=MD.g0_diagnostic;if(dg){const box=$('#g0-diag');box.append(el('h4',{style:'margin-top:14px'},'Gate G0 reachability diagnostic (scripted, not learning data)'));const ul=el('ul',{});for(const[k,v]of Object.entries(dg)){ul.append(el('li',{},`${k.replace(/_/g,' ')}: cube rotated ${fmt(v.rotation_deg,0)}°, moved ${fmt(100*v.displacement_m,1)} cm, afterwards top ${v.faces_after.top[0]} / front ${v.faces_after.front[0]}`));}box.append(ul);const vg=el('div',{class:'media-grid'});for(const[k,v]of Object.entries(g0)){if(k.startsWith('g0_jaw_')&&v.endsWith('.mp4'))vg.append(el('figure',{},el('video',{src:v,controls:'',muted:'',loop:'',playsinline:'',preload:'none'}),el('figcaption',{},el('span',{class:'pill real'},'real physics'),' scripted '+k.replace('g0_jaw_','').replace(/_/g,' ')+' (uses the known cube pose; a reachability check, not a learned result)')));}box.append(vg);box.append(el('p',{class:'note'},'An off-centre side push yaws the cube; a straight push at the top edge only slides it, because the jaw\'s long pads spread the contact over the whole side face. Tipping the cube (flip-90) therefore needs a different contact strategy than a straight push with this jaw.'));}for(const k of ['jaw_nostep_start','box_nostep_start','apple_step_start','jaw_nostep_push']){if(g0[k])rend.append(el('figure',{},el('img',{src:g0[k],alt:'simulation render '+k.replace(/_/g,' ')}),el('figcaption',{},k.replace(/_/g,' ')+' (rendered scene, before learning)')));}
 })();
 
 // ---------- SVG chart helpers
@@ -449,6 +451,7 @@ document.querySelectorAll('#stage-tabs button').forEach(b=>b.onclick=()=>{docume
   if(a0)groups.push({label:'A0 random walk',bars:[{name:'contact fraction',v:a0.contact_frac,k:Math.round(a0.contact_frac*a0.ticks),n:a0.ticks,color:COL.random}]});
   if(groups.length)barChart($('#playbars'),groups,{yl:'fraction of ticks with robot–cube contact',h:260});
   const F=MD.figures||{};if(F.patch_coverage)$('#fig-patch').append(el('img',{src:F.patch_coverage,alt:'cube surface patch coverage per effector'}),el('figcaption',{},'Robot-contact events per cube patch (log colour), six unfolded faces, per effector. Which parts of the cube each effector can reach and touch.'));
+  if(F.teacher_density)$('#fig-teacher').append(el('img',{src:F.teacher_density,alt:'teacher contact density and jaw contact coverage per cube patch'}),el('figcaption',{},'Left: where five DexCanvas human cube demonstrations touched the cube (kernel density over cube patches, the optional teacher prior). Right: where the jaw actually touched the cube in plain play and in teacher-guided play (robot-contact events per patch, log). The prior biases exploration toward the side faces; whether that helps is decided by the matched comparison in Results.'));
   if(F.mode_transitions)$('#fig-modes').append(el('img',{src:F.mode_transitions,alt:'contact mode transition matrices'}),el('figcaption',{},'Robot–cube contact-mode transition counts (log), inferred labels. Rows: previous mode, columns: current mode.'));
   const pv=$('#play-videos');for(const[cond,list]of Object.entries(MD.play_videos||{})){for(const v of list){pv.append(el('figure',{},el('video',{src:v.src,poster:v.poster||'',controls:'',muted:'',loop:'',playsinline:'',preload:'none'}),el('figcaption',{},el('span',{class:'pill real'},'real physics'),' ',v.caption)));}}
   if(!pv.children.length)pv.append(el('p',{class:'note'},'No play clips available yet.'));

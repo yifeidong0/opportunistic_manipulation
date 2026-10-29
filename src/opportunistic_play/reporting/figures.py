@@ -177,9 +177,40 @@ def fig_error_traces(M, out):
     return _save(fig, out, "error_traces_s1")
 
 
+def fig_teacher_density(M, out):
+    """Where the five DexCanvas human cube demonstrations touched the cube (kernel density per patch, unfolded faces) and, beside it,
+    where the jaw actually touched it in teacher-guided vs plain play (robot-contact events per patch)."""
+    try:
+        from opportunistic_play.contacts.teacher_prior import TeacherPrior, import_dexcanvas
+        tp = TeacherPrior(import_dexcanvas()); d = tp.patch_density(0.057)
+    except Exception:
+        return None
+    S1 = M["stages"].get("s1", {}); panels = [("DexCanvas human contacts (density)", d, "Purples")]
+    for name, lab in (("jaw_no_step", "jaw play, no teacher"), ("jaw_no_step_teacher", "jaw play, teacher prior")):
+        pm = S1.get("play", {}).get(name) if S1.get("status") == "done" else None
+        if pm and "patch_pair_counts" in pm:
+            cnt = np.zeros(54)
+            for k, v in pm["patch_pair_counts"].items():
+                p_, pr = k.split("|")
+                if pr == "robot":
+                    cnt[int(p_)] += v
+            panels.append((lab + " (robot-contact events, log)", np.log1p(cnt), "Oranges"))
+    fig, axs = plt.subplots(1, len(panels), figsize=(3.6 * len(panels), 2.6), squeeze=False)
+    faces = ["+x red", "-x orange", "+y blue", "-y green", "+z white", "-z yellow"]
+    for ax, (title, vals, cmap) in zip(axs[0], panels):
+        img = np.zeros((3, 18))
+        for f in range(6):
+            img[:, 3 * f:3 * f + 3] = vals[9 * f:9 * f + 9].reshape(3, 3)
+        ax.imshow(img, cmap=cmap, aspect="equal"); ax.set_yticks([]); ax.set_xticks([3 * f + 1 for f in range(6)]); ax.set_xticklabels(faces, fontsize=6, rotation=30)
+        for f in range(1, 6):
+            ax.axvline(3 * f - 0.5, color="k", lw=0.6)
+        ax.set_title(title, fontsize=8)
+    return _save(fig, out, "teacher_density")
+
+
 def make_all(metrics_path: Path, out: Path) -> dict:
     M = json.loads(Path(metrics_path).read_text()); made = {}
-    for fn in (fig_occupancy, fig_mode_transitions, fig_patch_coverage, fig_wm_errors, fig_success, fig_transfer, fig_error_traces):
+    for fn in (fig_occupancy, fig_mode_transitions, fig_patch_coverage, fig_wm_errors, fig_success, fig_transfer, fig_error_traces, fig_teacher_density):
         try:
             r = fn(M, out)
             if r:

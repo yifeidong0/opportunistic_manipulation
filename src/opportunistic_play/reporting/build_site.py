@@ -37,8 +37,17 @@ def poster(video: Path, dst: Path, t=0.5):
 def collect_media(M: dict, do_video=True) -> dict:
     media = dict(renders={}, play_videos={}, eval_videos={}, rollouts={}, traces={}, g0={})
     # G0 renders (scene screenshots before learning)
+    REN.mkdir(parents=True, exist_ok=True)
     for f in sorted((RESULTS / "g0").glob("*.png")):
         shutil.copy(f, REN / f.name); media["g0"][f.stem] = f"assets/renders/{f.name}"
+    if do_video:
+        for f in sorted((RESULTS / "g0").glob("g0_*.mp4")):
+            d = web_video(f, VID / f.name)
+            if d:
+                media["g0"][f.stem] = f"assets/videos/{d.name}"
+    dj = RESULTS / "g0" / "g0_jaw_diagnostic.json"
+    if dj.exists():
+        media["g0_diagnostic"] = json.loads(dj.read_text())
     for stage in ("s1", "s2", "s3"):
         sd = RESULTS / stage
         if not sd.exists():
