@@ -66,10 +66,17 @@ class CEMPlanner:
         else:
             mean = np.concatenate([self.mean[self.c["execute"]:], np.repeat(self.mean[-1:], self.c["execute"], 0)]); std = np.full((H, 7), self.c["sigma0"] * 0.6)
         seeds = self._seed_population(m, agg, K, H)
+        if self.c["sigma0"] == 0.0:                       # play-proposal mode: the population is made of play proposals only
+            while len(seeds) < K:
+                more = self._seed_population(m, agg, K, H)
+                if not more:
+                    break
+                seeds += more
+            seeds = seeds[:K]
         best = None; rec = []
         for it in range(self.c["iterations"]):
-            n_gauss = K - (len(seeds) if it == 0 else 0)
-            A = np.clip(mean[None] + std[None] * self.rng.normal(size=(n_gauss, H, 7)), -1, 1)
+            n_gauss = max(0, K - (len(seeds) if it == 0 else 0))
+            A = np.clip(mean[None] + std[None] * self.rng.normal(size=(n_gauss, H, 7)), -1, 1) if n_gauss else np.zeros((0, H, 7))
             if it == 0 and seeds:
                 A = np.concatenate([np.stack(seeds), A])
             if self.mask_jaw:

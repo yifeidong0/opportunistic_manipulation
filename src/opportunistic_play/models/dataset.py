@@ -8,7 +8,7 @@ import numpy as np
 import torch
 
 from opportunistic_play.common import wxyz_to_R
-from opportunistic_play.envs.effectors import EFFECTOR_IDS
+from opportunistic_play.envs.effectors import EFFECTOR_IDS, effector_index
 from opportunistic_play.models.features import step_vector
 
 FIXTURE_IDX = {"no_step": 0, "step": 1}
@@ -23,7 +23,7 @@ def load_episodes(dirs, min_ticks: int = 8) -> list[dict]:
                 continue
             z = np.load(d / e["file"], allow_pickle=True)
             ep = {k: z[k] for k in z.files}
-            ep.update(meta=e, effector=e["effector_id"], fixture=e["fixture"], eff_index=EFFECTOR_IDS.index(e["effector_id"]),
+            ep.update(meta=e, effector=e["effector_id"], fixture=e["fixture"], eff_index=effector_index(e["effector_id"]),
                       step=step_vector({k: np.asarray(v) for k, v in e["step_geometry"].items()} if e.get("step_geometry") else None), dataset=d.name)
             eps.append(ep)
     return eps

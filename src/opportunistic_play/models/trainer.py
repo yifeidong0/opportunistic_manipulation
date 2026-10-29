@@ -72,7 +72,8 @@ def loss_unroll(wm, ts, starts, K, member=None):
 
 
 def train(dataset_dirs, out_dir, geometry=None, steps=3000, batch=512, unroll_k=5, unroll_every=2, lr=1e-3, seed=0, n_members=5,
-          no_contact=False, id_onehot=False, val_frac=0.2, log_every=200, init=None, extra_replay_dirs=(), verbose=True, width=256, depth=3):
+          no_contact=False, id_onehot=False, val_frac=0.2, log_every=200, init=None, extra_replay_dirs=(), verbose=True, width=256, depth=3,
+          cond_mode="legacy", effector_ids=None):
     """Train an ensemble on the episodes of `dataset_dirs` (train/val split by episode). extra_replay_dirs: source-effector data
     mixed in with per-condition balancing (transfer). Saves the model, train log and held-out metrics in out_dir."""
     t0 = time.time(); rng = np.random.default_rng(seed); torch.manual_seed(seed)
@@ -82,7 +83,8 @@ def train(dataset_dirs, out_dir, geometry=None, steps=3000, batch=512, unroll_k=
     ts = TransitionSet(tr); vs = TransitionSet(va) if va else None
     man = json.loads((Path(dataset_dirs[0]) / "index.json").read_text())["manifest"]
     edge = float(man["cube"]["edge"]); obj_spec = man.get("object_spec") or dict(kind="box", size=[edge] * 3)
-    wm = init if init is not None else EnsembleWorldModel(n_members=n_members, no_contact=no_contact, id_onehot=id_onehot, cube_edge=edge, seed=seed, width=width, depth=depth, object_spec=obj_spec)
+    wm = init if init is not None else EnsembleWorldModel(n_members=n_members, no_contact=no_contact, id_onehot=id_onehot, cube_edge=edge, seed=seed, width=width, depth=depth, object_spec=obj_spec,
+                                                           cond_mode=cond_mode, effector_ids=effector_ids)
     if init is None:
         fit_normalizers(wm, ts, rng)
     opt = torch.optim.Adam(wm.parameters(), lr=lr)

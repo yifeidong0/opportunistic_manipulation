@@ -29,7 +29,7 @@ def rest_quats(obj) -> dict:
     return {k: R_to_wxyz(r) for k, r in obj.rest_rotations().items()}
 
 
-SCORE_TERMS = ("s_c", "s_p", "s_x", "s_d", "s_u", "s_T", "s_s", "w_T")
+SCORE_TERMS = ("s_c", "s_p", "s_x", "s_d", "s_u", "s_T", "s_s", "w_T", "s_tr")
 INTENT_TIMEOUT = dict(approach=60, press_drag=40, env_push=50, sweep=50, tangential=16, radial=12, twist=12)
 STALL_TICKS = 6
 
@@ -84,6 +84,8 @@ class PlayCollector:
         self.g = EffectorGeometry(effector)
         self.obj = self.u.obj; self.edge = self.obj.size
         self.archive = init_archive if init_archive is not None else ContactArchive(self.obj)
+        self.archive.effector = effector                      # cross-effector bookkeeping; transfer term active when other effectors are in the archive
+        self.w_transfer = float(cfg.get("w_transfer", 1.0))
         self.gen = CandidateGenerator(self.g, self.obj, horizon=int(cfg.get("play_horizon", 6)), step=None, rng=self.rng)
         self.K = int(cfg.get("play_candidates", 48)); self.E = int(cfg.get("play_execute", 2))
         self.episode_len = int(cfg.get("play_episode_ticks", 200))
@@ -131,6 +133,9 @@ class PlayCollector:
             e = c["expected"]
             if e["kind"] == "flip" and "down_to" in e:
                 S["s_p"][i] = self.archive.novelty_flip(down, e["down_to"]) + self.archive.novelty_pose(self._expected_pose(c, Rc, m["p"]))
+                S["s_tr"][i] = self.archive.novelty_transfer_flip(down, e["down_to"]) + self.archive.novelty_transfer_pose(self._expected_pose(c, Rc, m["p"]))
+            elif e["kind"] == "yaw":
+                S["s_tr"][i] = self.archive.novelty_transfer_pose(self._expected_pose(c, Rc, m["p"]))
             elif e["kind"] == "flip":                              # replayed snippet of a flipping motion: outcome edge unknown
                 S["s_p"][i] = 0.5
             elif e["kind"] == "yaw":
@@ -161,7 +166,8 @@ class PlayCollector:
             S["s_u"] = np.clip(S["s_u"] / max(q, 1e-3), 0, 2.0)
         w_T = teacher_weight(tick, self.budget, self.w_T0) if self.teacher is not None else 0.0
         S["w_T"][:] = w_T
-        total = w["w_c"] * S["s_c"] + w["w_p"] * S["s_p"] + w.get("w_x", 0.8) * S["s_x"] + w["w_d"] * S["s_d"] + w["w_u"] * S["s_u"] + w_T * S["s_T"] - w["w_s"] * S["s_s"]
+        total = (w["w_c"] * S["s_c"] + w["w_p"] * S["s_p"] + w.get("w_x", 0.8) * S["s_x"] + w["w_d"] * S["s_d"] + w["w_u"] * S["s_u"] + w_T * S["s_T"] - w["w_s"] * S["s_s"]
+                 + self.w_transfer * S["s_tr"])
         return total, np.stack([S[k] for k in SCORE_TERMS], 1)
 
     def _select(self, cands, total):

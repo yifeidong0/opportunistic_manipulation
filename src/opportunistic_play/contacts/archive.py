@@ -47,6 +47,8 @@ class ContactArchive:
         self.n_flip_events = 0
         self.last_pose = None; self.last_down = None
         self.configs = Counter()       # joint (object pose, patch, approach direction, env contact) configurations
+        # cross-effector bookkeeping (Phase 2): which effector produced which object-centric bin; the current effector id
+        self.effector = None; self.cov_by_eff = {}; self.flips_by_eff = {}; self.pose_by_eff = {}
 
     # ------------------------------------------------------------------ updates
     def update_contacts(self, agg: dict, modes: np.ndarray, prev_modes: np.ndarray | None) -> tuple[float, list]:
@@ -67,6 +69,8 @@ class ContactArchive:
                 n = self.cov[key]; self.cov[key] += 1; self.patch_pair[(patch, pair)] += 1
                 bonus += 1.0 / np.sqrt(1.0 + n); events.append(key)
                 self.last_key[pair] = key
+                if self.effector is not None:
+                    self.cov_by_eff.setdefault(self.effector, Counter())[key] += 1
             if prev_modes is not None and int(prev_modes[pi]) != int(modes[pi]):
                 self.trans[(pair, MODES[int(prev_modes[pi])], mode)] += 1
         return float(min(bonus, 2.0)), events
@@ -101,6 +105,10 @@ class ContactArchive:
             if self.last_down is not None and b[0] != self.last_down and b[2] == 0:
                 k = self.flips[(self.last_down, b[0])]; self.flips[(self.last_down, b[0])] += 1; self.n_flip_events += 1
                 bonus += 3.0 / np.sqrt(1.0 + k); info["flip"] = True
+                if self.effector is not None:
+                    self.flips_by_eff.setdefault(self.effector, Counter())[(self.last_down, b[0])] += 1
+            if self.effector is not None:
+                self.pose_by_eff.setdefault(self.effector, Counter())[b] += 1
             if b[2] == 0:
                 self.last_down = b[0]
             self.last_pose = b
@@ -124,6 +132,21 @@ class ContactArchive:
             return 0.0
         key = (self.obj.pose_bin(Rc)[:2], int(robot_patch), approach_bin(approach_dir_w), bool(env_contact))
         return float(1.0 / np.sqrt(1.0 + self.configs[key]))
+
+    # ---- transferable coverage (Phase 2): object-centric outcomes other effectors produced that THIS effector has not yet reproduced
+    def novelty_transfer_flip(self, down_from: int, down_to: int) -> float:
+        if self.effector is None or down_from == down_to:
+            return 0.0
+        key = (down_from, down_to); known = self.flips.get(key, 0) - self.flips_by_eff.get(self.effector, Counter()).get(key, 0)
+        mine = self.flips_by_eff.get(self.effector, Counter()).get(key, 0)
+        return float(1.0 / np.sqrt(1.0 + mine)) if known > 0 else 0.0
+
+    def novelty_transfer_pose(self, Rc) -> float:
+        if self.effector is None:
+            return 0.0
+        b = self.obj.pose_bin(Rc); known = self.pose_bins.get(b, 0) - self.pose_by_eff.get(self.effector, Counter()).get(b, 0)
+        mine = self.pose_by_eff.get(self.effector, Counter()).get(b, 0)
+        return float(1.0 / np.sqrt(1.0 + mine)) if known > 0 else 0.0
 
     def novelty_env(self, pair: str = "step") -> float:
         """Novelty of making the cube touch an environment fixture (counts the cube-fixture contact events so far)."""
@@ -167,6 +190,7 @@ class ContactArchive:
                     n_pose_bins=len(self.pose_bins), so3_coverage_flat=len([b for b in self.pose_bins if b[2] == 0]) / (self.obj.n_faces * N_YAW_BINS),
                     n_tilted_bins=len([b for b in self.pose_bins if b[2] > 0]), n_rest_states=len(self.rest_states), faces_down_visited=len({b[0] for b in self.pose_bins}),
                     n_flip_events=self.n_flip_events, n_flip_transitions=len(self.flips), n_configs=len(self.configs),
+                    effectors_in_archive=sorted(self.cov_by_eff), effector=self.effector,
                     mode_counts={m: sum(c for (p, pr, mm), c in self.cov.items() if mm == m) for m in MODES},
                     pair_counts={pr: sum(c for (p, pq), c in self.patch_pair.items() if pq == pr) for pr in PAIRS})
 
@@ -179,7 +203,10 @@ class ContactArchive:
                     snippets=[dict(actions=s["actions"].tolist(), family=s["family"], score=s["score"]) for s in self.snippets],
                     history=self.history, pose_bins={"|".join(map(str, k)): v for k, v in self.pose_bins.items()},
                     rest_states={"|".join(map(str, k)): v for k, v in self.rest_states.items()}, flips={"|".join(map(str, k)): v for k, v in self.flips.items()},
-                    n_flip_events=self.n_flip_events, n_configs=len(self.configs), object=self.obj.summary())
+                    n_flip_events=self.n_flip_events, n_configs=len(self.configs), object=self.obj.summary(),
+                    cov_by_eff={e: {"|".join(map(str, k)): v for k, v in c.items()} for e, c in self.cov_by_eff.items()},
+                    flips_by_eff={e: {"|".join(map(str, k)): v for k, v in c.items()} for e, c in self.flips_by_eff.items()},
+                    pose_by_eff={e: {"|".join(map(str, k)): v for k, v in c.items()} for e, c in self.pose_by_eff.items()})
 
     @classmethod
     def from_dict(cls, d: dict, semantic_only: bool = False, obj=None) -> "ContactArchive":
@@ -202,6 +229,12 @@ class ContactArchive:
         for k, v in d.get("flips", {}).items():
             a.flips[tuple(int(x) for x in k.split("|"))] = v
         a.n_flip_events = d.get("n_flip_events", 0)
+        for e, c in d.get("cov_by_eff", {}).items():
+            a.cov_by_eff[e] = Counter({(int(k.split("|")[0]), k.split("|")[1], k.split("|")[2]): v for k, v in c.items()})
+        for e, c in d.get("flips_by_eff", {}).items():
+            a.flips_by_eff[e] = Counter({tuple(int(x) for x in k.split("|")): v for k, v in c.items()})
+        for e, c in d.get("pose_by_eff", {}).items():
+            a.pose_by_eff[e] = Counter({tuple(int(x) for x in k.split("|")): v for k, v in c.items()})
         if not semantic_only:
             a.snippets = [dict(actions=np.asarray(s["actions"], np.float32), family=s["family"], score=s["score"]) for s in d["snippets"]]
         return a

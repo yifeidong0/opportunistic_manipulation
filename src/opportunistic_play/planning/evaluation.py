@@ -16,7 +16,7 @@ from opportunistic_play.common import R_to_wxyz, dump_json, face_up_front, geode
 from opportunistic_play.contacts.archive import ContactArchive
 from opportunistic_play.contacts.extract import aggregate_pairs, label_modes
 from opportunistic_play.envs.cube_scene import make_env
-from opportunistic_play.envs.effectors import EFFECTOR_IDS, EffectorGeometry
+from opportunistic_play.envs.effectors import EFFECTOR_IDS, EffectorGeometry, effector_index
 from opportunistic_play.envs.robot_controller import DT, SafetyMonitor
 from opportunistic_play.play.candidate_generator import CandidateGenerator
 from opportunistic_play.play.collector import rest_quats
@@ -73,6 +73,9 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
         if policy == "cem":
             pl = CEMPlanner(wm, g, gen, archive, edge, u.step_geometry(), cfg=planner_cfg, rng=np.random.default_rng(seed * 1000 + ti), mask_jaw=mask,
                             record_candidates=ti < record_candidates_trials)
+        elif policy == "play_mpc":      # PlayPolicy-style: N play proposals (archive snippets + geometric contact candidates), best predicted goal reward, execute prefix
+            pl = CEMPlanner(wm, g, gen, archive, edge, u.step_geometry(), cfg=dict(planner_cfg or {}, candidates=128, iterations=1, frac_snippets=0.5, frac_geometric=0.5, sigma0=0.0),
+                            rng=np.random.default_rng(seed * 1000 + ti), mask_jaw=mask, record_candidates=ti < record_candidates_trials)
         elif policy == "oracle":        # diagnostic upper bound: real simulator as the model, small CEM budget
             pl = CEMPlanner(SimOracleModel(env, obj), g, gen, archive, edge, u.step_geometry(), cfg=dict(planner_cfg or {}, candidates=16, iterations=2, w_U=0.0),
                             rng=np.random.default_rng(seed * 1000 + ti), mask_jaw=mask, record_candidates=False)
@@ -84,15 +87,17 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
         m = u.measure(); agg = aggregate_pairs(m); modes, conf = label_modes(None, agg, m["w"], DT); prev = agg
         th0 = geodesic_deg(wxyz_to_R(m["q"]), R_goal)
         th_hist = [th0]; pred_hist = []; dis_hist = []; frames = []; hold = 0; t_succ30 = None; t_succ15 = None; hold15 = 0; reason = None
+        q_hist = [m["q"].tolist()]; p_hist = [m["p"].tolist()]; tcp_hist = [m["tcp_p"].tolist()]
         n_act = 0; plan_time = []
         while n_act < max_actions:
-            t0 = time.time(); acts, info = pl.plan(m, agg, modes, R_goal, EFFECTOR_IDS.index(effector)); plan_time.append(time.time() - t0)
+            t0 = time.time(); acts, info = pl.plan(m, agg, modes, R_goal, effector_index(effector)); plan_time.append(time.time() - t0)
             for k, a in enumerate(acts):
                 if mask:
                     a = np.array(a, np.float32); a[6] = 0.0
                 env.step(torch.as_tensor(np.asarray(a, np.float32))[None]); n_act += 1
                 m = u.measure(); agg = aggregate_pairs(m); modes, conf = label_modes(prev, agg, m["w"], DT); prev = agg
                 th = geodesic_deg(wxyz_to_R(m["q"]), R_goal); th_hist.append(th)
+                q_hist.append(m["q"].tolist()); p_hist.append(m["p"].tolist()); tcp_hist.append(m["tcp_p"].tolist())
                 if info.get("th_pred") is not None and k < len(info["th_pred"]):
                     pred_hist.append(float(info["th_pred"][k]))
                 else:
@@ -114,7 +119,8 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
         ff = face_up_front(wxyz_to_R(m["q"]))
         res = dict(trial=ti, **tr, th0_deg=th0, th_final_deg=th_hist[-1], th_best_deg=float(min(th_hist)), success30=t_succ30 is not None, success15=t_succ15 is not None,
                    t_success30=t_succ30, t_success15=t_succ15, n_actions=n_act, reason=reason, displacement_m=float(np.linalg.norm(m["p"][:2] - p0[:2])),
-                   final_top=ff["top"][0], final_front=ff["front"][0], th_hist=th_hist, th_pred=pred_hist, disagreement=dis_hist, plan_time_s=float(np.mean(plan_time)) if plan_time else 0.0)
+                   final_top=ff["top"][0], final_front=ff["front"][0], th_hist=th_hist, th_pred=pred_hist, disagreement=dis_hist, plan_time_s=float(np.mean(plan_time)) if plan_time else 0.0,
+                   q_hist=q_hist, p_hist=p_hist, tcp_hist=tcp_hist, q_goal=R_to_wxyz(R_goal).tolist(), video_every=video_every)
         results.append(res)
         if frames:
             import imageio
@@ -122,7 +128,7 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
             fn = vd / f"trial{ti:02d}_{tr['goal_class']}_{'ok' if res['success30'] else 'fail'}.mp4"
             imageio.mimwrite(fn, frames, fps=max(1, int(round(10 / video_every))), codec="libx264", quality=7); vids.append(str(fn))
             res["video"] = str(fn)
-        if policy == "cem" and pl.record and pl.trace:
+        if policy in ("cem", "play_mpc") and pl.record and pl.trace:
             traces.append(dict(trial=ti, goal_class=tr["goal_class"], steps=pl.trace, th_hist=th_hist))
         if verbose:
             print(f"[eval {effector}/{fixture}/{policy}] trial {ti} {tr['goal_class']} th0={th0:.0f} final={th_hist[-1]:.0f} best={min(th_hist):.0f} "

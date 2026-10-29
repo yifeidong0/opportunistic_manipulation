@@ -39,6 +39,20 @@ EFFECTORS = {
 EFFECTOR_IDS = ("jaw", "box", "apple")
 
 
+def effector_index(eid: str) -> int:
+    """Index of an effector in the model's descriptor table (Phase 1 ids 0-2; library effectors appended in sorted order)."""
+    if eid in EFFECTOR_IDS:
+        return EFFECTOR_IDS.index(eid)
+    ensure_registered(eid)
+    lib = sorted(k for k in EFFECTORS if k.startswith("ycb:"))
+    return len(EFFECTOR_IDS) + lib.index(eid)
+
+
+def all_effector_ids() -> list:
+    ensure_registered("ycb:004_sugar_box")
+    return list(EFFECTOR_IDS) + sorted(k for k in EFFECTORS if k.startswith("ycb:"))
+
+
 def grip_qpos(width_m: float | None) -> float:
     """drive_joint value (rad) that displays a jaw opening of `width_m` (linear proxy of the parallelogram)."""
     if width_m is None:
@@ -46,8 +60,17 @@ def grip_qpos(width_m: float | None) -> float:
     return float(np.clip(0.85 * (1.0 - width_m / GRIPPER_MAX_WIDTH), 0.0, 0.85))
 
 
+def ensure_registered(eid: str):
+    """Library effectors `ycb:<id>` are added to EFFECTORS on first use (Phase 2)."""
+    if eid not in EFFECTORS and eid.startswith("ycb:"):
+        from opportunistic_play.envs.effector_library import register_ycb_effectors
+        register_ycb_effectors()
+    if eid not in EFFECTORS:
+        raise KeyError(f"unknown effector {eid}")
+
+
 def _tool_dir(eid: str) -> Path:
-    return ROBOT_DIR / f"oplay_{eid}"
+    return ROBOT_DIR / f"oplay_{eid.replace(':', '_')}"
 
 
 def tool_meshes(eid: str):
@@ -78,30 +101,31 @@ def effector_agent_uid(eid: str) -> str:
     """Register (once per process) the robot agent carrying effector `eid` and return its uid."""
     from mani_skill.agents.registration import REGISTERED_AGENTS, register_agent
     from bdex.contact_redistribution.robot import XArm7CR
+    ensure_registered(eid)
     if eid == "jaw":
         return "xarm7_cr"
-    uid = f"xarm7_oplay_{eid}"
+    uid = f"xarm7_oplay_{eid.replace(':', '_')}"
     if uid in REGISTERED_AGENTS:
         return uid
     col, _, meta = tool_meshes(eid)
     m = float(meta["mass"]); e = np.ptp(col.vertices, 0); com = col.center_mass
     I = [m / 12 * (e[1] ** 2 + e[2] ** 2), m / 12 * (e[0] ** 2 + e[2] ** 2), m / 12 * (e[0] ** 2 + e[1] ** 2)]
-    sub = f"oplay_{eid}"
+    sub = f"oplay_{eid.replace(':', '_')}"
     link = (f'<link name="tool"><inertial><origin xyz="{com[0]:.4f} {com[1]:.4f} {com[2]:.4f}"/><mass value="{m:.4f}"/>'
             f'<inertia ixx="{I[0]:.2e}" ixy="0" ixz="0" iyy="{I[1]:.2e}" iyz="0" izz="{I[2]:.2e}"/></inertial>'
             f'<collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="{sub}/collision.obj"/></geometry></collision>'
             f'<visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="{sub}/visual.obj"/></geometry></visual></link>'
             '<joint name="tool_fix" type="fixed"><parent link="tcp"/><child link="tool"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>')
     base = (ROBOT_DIR / "xarm7_xarm_gripper.urdf").read_text()
-    path = ROBOT_DIR / f"xarm7_oplay_{eid}.urdf"
+    path = ROBOT_DIR / f"xarm7_oplay_{eid.replace(':', '_')}.urdf"
     tmp = path.with_suffix(".urdf.tmp"); tmp.write_text(base.replace("</robot>", link + "</robot>")); tmp.replace(path)
     srdf = ROBOT_DIR / "xarm7_xarm_gripper.srdf"
     if srdf.exists():
-        shutil.copy(srdf, ROBOT_DIR / f"xarm7_oplay_{eid}.srdf")
+        shutil.copy(srdf, ROBOT_DIR / f"xarm7_oplay_{eid.replace(':', '_')}.srdf")
     cfg = dict(XArm7CR.urdf_config)
     cfg = dict(_materials=dict(cfg["_materials"], tool=dict(static_friction=0.6, dynamic_friction=0.6, restitution=0.0)),
                link=dict(cfg["link"], tool=dict(material="tool")))
-    cls = type(f"XArm7OPlay_{eid}", (XArm7CR,), dict(uid=uid, urdf_path=str(path), urdf_config=cfg, disable_self_collisions=True))
+    cls = type(f"XArm7OPlay_{eid.replace(':', '_').replace('-', '_')}", (XArm7CR,), dict(uid=uid, urdf_path=str(path), urdf_config=cfg, disable_self_collisions=True))
     register_agent()(cls)
     return uid
 
@@ -121,7 +145,7 @@ class EffectorGeometry:
     """Geometry descriptor of one effector in the TCP frame."""
 
     def __init__(self, eid: str, n_surface: int = 96, seed: int = 0):
-        assert eid in EFFECTORS, eid
+        ensure_registered(eid)
         self.eid = eid; self.spec = EFFECTORS[eid]
         rng = np.random.default_rng(seed)
         g = json.loads(GRIPPER_GEOM.read_text()) if GRIPPER_GEOM.exists() else {}
@@ -171,6 +195,13 @@ class EffectorGeometry:
     def descriptor(self) -> np.ndarray:
         """(N, 6) surface points + normals in the TCP frame: the world model's geometry input."""
         return np.concatenate([self.surface_p, self.surface_n], 1).astype(np.float32)
+
+    def curvature(self, k: int = 8) -> np.ndarray:
+        """(N,) local curvature proxy per surface sample: 1 - mean cosine between a point's normal and its k nearest neighbours' normals
+        (0 on flat faces, large on edges / small-radius surfaces). Used by the contact-centric conditioning."""
+        P, N = self.surface_p, self.surface_n
+        d = np.linalg.norm(P[:, None] - P[None], axis=-1); idx = np.argsort(d, 1)[:, 1:k + 1]
+        cos = np.einsum("ij,ikj->ik", N, N[idx]); return np.clip(1.0 - cos.mean(1), 0, 2).astype(np.float32)
 
     def tcp_from_face(self, face: dict, p_w: np.ndarray, d_w: np.ndarray, psi: float = 0.0, prefer=np.array([0, 0, -1.0])):
         """TCP pose (p, R) placing effector face `face` at world point p_w with its outward normal along d_w (into the cube),

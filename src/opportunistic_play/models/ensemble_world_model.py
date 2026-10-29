@@ -38,21 +38,39 @@ class BLinear(nn.Module):
 
 
 class EnsembleNet(nn.Module):
-    def __init__(self, M=5, width=256, depth=3, pt_width=64, n_eff=3, id_onehot=False):
+    """cond_mode: 'legacy' (Phase 1: point encoder over all effector points in the object frame), 'local' (contact-centric: the K effector
+    points nearest to the object, relative to the nearest object surface point, with normals, curvature and signed distance), 'global'
+    (pose-invariant PointNet over all effector points in the TCP frame), 'both' (local + global), 'id' (one-hot only, no geometry)."""
+
+    def __init__(self, M=5, width=256, depth=3, pt_width=64, n_eff=3, id_onehot=False, cond_mode="legacy", k_local=16):
         super().__init__()
-        self.M, self.id_onehot, self.n_eff = M, id_onehot, n_eff
-        self.pt1 = BLinear(M, 7, pt_width); self.pt2 = BLinear(M, pt_width, pt_width)
-        n_in = N_SCALAR + pt_width + (n_eff if id_onehot else 0)
+        self.M, self.id_onehot, self.n_eff, self.cond_mode, self.k_local = M, id_onehot, n_eff, cond_mode, k_local
+        self.pt1 = BLinear(M, 7, pt_width); self.pt2 = BLinear(M, pt_width, pt_width)            # legacy / local branch (7 or 8 inputs)
+        n_in = N_SCALAR + (n_eff if (id_onehot or cond_mode == "id") else 0)
+        if cond_mode in ("legacy", "local", "both"):
+            n_in += pt_width
+        if cond_mode == "local" or cond_mode == "both":
+            self.loc1 = BLinear(M, 11, pt_width); self.loc2 = BLinear(M, pt_width, pt_width)
+        if cond_mode in ("global", "both"):
+            self.gl1 = BLinear(M, 7, pt_width); self.gl2 = BLinear(M, pt_width, pt_width); n_in += pt_width
         dims = [n_in] + [width] * depth + [N_OUT]
         self.layers = nn.ModuleList([BLinear(M, a, b) for a, b in zip(dims[:-1], dims[1:])])
 
-    def forward(self, scal, pts, eff, idx=None):
-        """scal (m, B, N_SCALAR), pts (m, B, N, 7), eff (m, B) -> (m, B, N_OUT); idx selects members (default all M)."""
-        m, B, N, _ = pts.shape
-        z = torch.nn.functional.silu(self.pt1(pts.reshape(m, B * N, 7), idx))
-        z = torch.nn.functional.silu(self.pt2(z, idx)).reshape(m, B, N, -1).max(2).values
-        x = [scal, z]
-        if self.id_onehot:
+    def _pool(self, l1, l2, x, idx):
+        m, B, N, D = x.shape
+        z = torch.nn.functional.silu(l1(x.reshape(m, B * N, D), idx)); z = torch.nn.functional.silu(l2(z, idx))
+        return z.reshape(m, B, N, -1).max(2).values
+
+    def forward(self, scal, pts, eff, idx=None, local=None, glob=None):
+        """scal (m,B,N_SCALAR); pts (m,B,N,7) object-frame points+normals+sdf; local (m,B,K,11); glob (m,B,N,7) TCP-frame points+normals+curv."""
+        x = [scal]
+        if self.cond_mode == "legacy":
+            x.append(self._pool(self.pt1, self.pt2, pts, idx))
+        if self.cond_mode in ("local", "both"):
+            x.append(self._pool(self.loc1, self.loc2, local, idx))
+        if self.cond_mode in ("global", "both"):
+            x.append(self._pool(self.gl1, self.gl2, glob, idx))
+        if self.id_onehot or self.cond_mode == "id":
             x.append(torch.nn.functional.one_hot(eff, self.n_eff).to(scal.dtype))
         h = torch.cat(x, -1)
         for i, layer in enumerate(self.layers):
@@ -63,19 +81,24 @@ class EnsembleNet(nn.Module):
 
 
 class EnsembleWorldModel:
-    def __init__(self, n_members=5, width=256, depth=3, no_contact=False, id_onehot=False, cube_edge=0.057, seed=0, descriptors=None, object_spec=None):
+    def __init__(self, n_members=5, width=256, depth=3, no_contact=False, id_onehot=False, cube_edge=0.057, seed=0, descriptors=None, object_spec=None,
+                 cond_mode="legacy", effector_ids=None, k_local=16, curvatures=None):
         from opportunistic_play.objects import ObjectModel
         torch.manual_seed(seed)
         object_spec = object_spec or dict(kind="box", size=[cube_edge] * 3)
-        self.cfg = dict(n_members=n_members, width=width, depth=depth, no_contact=no_contact, id_onehot=id_onehot, cube_edge=cube_edge, seed=seed, object_spec=object_spec)
-        self.n_members = n_members
-        self.net = EnsembleNet(n_members, width, depth, id_onehot=id_onehot)
+        effector_ids = list(effector_ids) if effector_ids is not None else list(EFFECTOR_IDS)
+        self.cfg = dict(n_members=n_members, width=width, depth=depth, no_contact=no_contact, id_onehot=id_onehot, cube_edge=cube_edge, seed=seed, object_spec=object_spec,
+                        cond_mode=cond_mode, effector_ids=effector_ids, k_local=k_local)
+        self.n_members = n_members; self.cond_mode = cond_mode; self.k_local = k_local; self.effector_ids = effector_ids
+        self.net = EnsembleNet(n_members, width, depth, id_onehot=id_onehot, cond_mode=cond_mode, n_eff=len(effector_ids), k_local=k_local)
         self.obj = ObjectModel.from_spec(object_spec); self.edge = self.obj.size; self.no_contact = no_contact
         self.in_mu = torch.zeros(N_SCALAR); self.in_sd = torch.ones(N_SCALAR)
         self.out_mu = torch.zeros(N_OUT); self.out_sd = torch.ones(N_OUT)
         if descriptors is None:
-            descriptors = np.stack([EffectorGeometry(e).descriptor() for e in EFFECTOR_IDS])
+            geos = [EffectorGeometry(e) for e in effector_ids]
+            descriptors = np.stack([g.descriptor() for g in geos]); curvatures = np.stack([g.curvature() for g in geos])
         self.desc = torch.as_tensor(np.asarray(descriptors), dtype=torch.float32)     # (E, N, 6) effector surface descriptors, TCP frame
+        self.curv = torch.as_tensor(np.asarray(curvatures), dtype=torch.float32) if curvatures is not None else torch.zeros(self.desc.shape[:2])
         self.train_log = []
 
     # ------------------------------------------------------------------ core
@@ -86,11 +109,23 @@ class EnsembleWorldModel:
         self.net.train(flag)
 
     def _prep(self, st, a):
-        desc = self.desc[st["eff"]]
-        scal, pts, _ = features(st, a, desc, self.obj)
+        desc = self.desc[st["eff"]]; curv = self.curv[st["eff"]]
+        scal, pts, aux = features(st, a, desc, self.obj)
         if self.no_contact:
             scal = scal.clone(); scal[:, TOK_SLICE] = 0.0
-        return ((scal - self.in_mu) / self.in_sd).clamp(-6.0, 6.0), pts, desc
+        extra = {}
+        if self.cond_mode in ("local", "both"):
+            # contact-centric: the K effector points nearest to the object (by signed distance), expressed relative to their projection on the
+            # object surface (position offset, point normal, object surface normal, curvature, sdf) in the object frame
+            from opportunistic_play.models.features import _surface_point_normal
+            sdf = aux["sdf"]; K = min(self.k_local, sdf.shape[1]); idx = sdf.topk(K, dim=1, largest=False).indices           # (B,K)
+            P = torch.gather(aux["P_c"], 1, idx[..., None].expand(-1, -1, 3)); Nn = torch.gather(pts[..., 3:6], 1, idx[..., None].expand(-1, -1, 3))
+            B = P.shape[0]; flat = P.reshape(B * K, 3); sp, on = _surface_point_normal(self.obj, flat); sp = sp.reshape(B, K, 3); on = on.reshape(B, K, 3)
+            cv = torch.gather(curv, 1, idx); sd = torch.gather(sdf, 1, idx)
+            extra["local"] = torch.cat([(P - sp) / 0.02, Nn, on, cv[..., None], sd[..., None] / 0.02], -1)                        # (B,K,11)
+        if self.cond_mode in ("global", "both"):
+            extra["glob"] = torch.cat([desc, curv[..., None]], -1)                                                              # (B,N,7) TCP frame
+        return ((scal - self.in_mu) / self.in_sd).clamp(-6.0, 6.0), pts, desc, extra
 
     def _denorm(self, y, hard=False):
         reg = y[..., :19] * self.out_sd[:19] + self.out_mu[:19]
@@ -105,13 +140,14 @@ class EnsembleWorldModel:
 
     def predict_members(self, st, a, hard=False):
         """Flat batch of size M*B (member-major: sample i belongs to member i // B). Returns y (M*B, N_OUT) and desc."""
-        scal, pts, desc = self._prep(st, a); MB = scal.shape[0]; B = MB // self.n_members
-        y = self.net(scal.reshape(self.n_members, B, -1), pts.reshape(self.n_members, B, *pts.shape[1:]), st["eff"].reshape(self.n_members, B))
+        scal, pts, desc, ex = self._prep(st, a); MB = scal.shape[0]; B = MB // self.n_members; M = self.n_members
+        y = self.net(scal.reshape(M, B, -1), pts.reshape(M, B, *pts.shape[1:]), st["eff"].reshape(M, B),
+                     local=ex["local"].reshape(M, B, *ex["local"].shape[1:]) if "local" in ex else None, glob=ex["glob"].reshape(M, B, *ex["glob"].shape[1:]) if "glob" in ex else None)
         return self._denorm(y, hard).reshape(MB, -1), desc
 
     def predict_raw(self, st, a, member: int, hard=False):
-        scal, pts, desc = self._prep(st, a)
-        y = self.net(scal[None], pts[None], st["eff"][None], idx=torch.tensor([member]))[0]
+        scal, pts, desc, ex = self._prep(st, a)
+        y = self.net(scal[None], pts[None], st["eff"][None], idx=torch.tensor([member]), local=ex.get("local", None) and ex["local"][None], glob=ex.get("glob", None) and ex["glob"][None])[0]
         return self._denorm(y, hard), desc
 
     def step(self, st, a, member: int, hard_modes=True):
@@ -148,13 +184,13 @@ class EnsembleWorldModel:
     def save(self, path):
         path = Path(path); path.mkdir(parents=True, exist_ok=True)
         torch.save(dict(cfg=self.cfg, net=self.net.state_dict(), in_mu=self.in_mu, in_sd=self.in_sd, out_mu=self.out_mu, out_sd=self.out_sd, desc=self.desc,
-                        train_log=self.train_log), path / "ensemble.pt")
+                        curv=self.curv, train_log=self.train_log), path / "ensemble.pt")
         (path / "config.json").write_text(json.dumps(self.cfg, indent=1))
 
     @classmethod
     def load(cls, path):
         d = torch.load(Path(path) / "ensemble.pt", weights_only=False)
-        wm = cls(**d["cfg"], descriptors=d["desc"].numpy())
+        wm = cls(**d["cfg"], descriptors=d["desc"].numpy(), curvatures=d["curv"].numpy() if "curv" in d else None)
         wm.net.load_state_dict(d["net"])
         wm.in_mu, wm.in_sd, wm.out_mu, wm.out_sd = d["in_mu"], d["in_sd"], d["out_mu"], d["out_sd"]; wm.train_log = d.get("train_log", [])
         return wm
