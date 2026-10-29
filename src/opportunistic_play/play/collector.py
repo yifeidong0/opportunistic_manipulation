@@ -16,27 +16,27 @@ from scipy.spatial.transform import Rotation as R
 
 from opportunistic_play.common import RESULTS, config_hash, dump_json, manifest, wxyz_to_R, R_to_wxyz
 from opportunistic_play.contacts.archive import WINDOW, ContactArchive
-from opportunistic_play.contacts.extract import MODE_IDX, PAIR_IDX, aggregate_pairs, contact_tokens, cube_pose_bin, label_modes, patch_index
+from opportunistic_play.contacts.extract import MODE_IDX, PAIR_IDX, aggregate_pairs, contact_tokens, label_modes
 from opportunistic_play.contacts.teacher_prior import TeacherPrior, teacher_weight
 from opportunistic_play.envs.cube_scene import make_env
 from opportunistic_play.envs.effectors import EffectorGeometry
 from opportunistic_play.envs.robot_controller import DT, SafetyMonitor, robot_force
-from opportunistic_play.play.candidate_generator import FACE_AXES_BODY, CandidateGenerator
+from opportunistic_play.play.candidate_generator import CandidateGenerator
 from opportunistic_play.play.curriculum import FAMILY_PROBS, RANDOM_WALK_PROBS, WEIGHTS, phase_for
 
-FLAT_QUATS = {  # the 24 "flat" orientations are not all used: a declared subset of face-up classes for play starts
-    "white_up": [1, 0, 0, 0], "red_up": R_to_wxyz(R.from_euler("y", -90, degrees=True)).tolist(),
-    "blue_up": R_to_wxyz(R.from_euler("x", 90, degrees=True)).tolist(), "yellow_up": R_to_wxyz(R.from_euler("x", 180, degrees=True)).tolist(),
-    "orange_up": R_to_wxyz(R.from_euler("y", 90, degrees=True)).tolist(), "green_up": R_to_wxyz(R.from_euler("x", -90, degrees=True)).tolist(),
-}
-SCORE_TERMS = ("s_c", "s_p", "s_d", "s_u", "s_T", "s_s", "w_T")
+def rest_quats(obj) -> dict:
+    """Named resting orientations (one per stable face of the object, that face down), wxyz."""
+    return {k: R_to_wxyz(r) for k, r in obj.rest_rotations().items()}
+
+
+SCORE_TERMS = ("s_c", "s_p", "s_x", "s_d", "s_u", "s_T", "s_s", "w_T")
 INTENT_TIMEOUT = dict(approach=60, press_drag=40, env_push=50, sweep=50, tangential=16, radial=12, twist=12)
 STALL_TICKS = 6
 
 
-def random_flat_start(rng, xy_center=(-0.10, 0.0), xy_range=0.05):
-    name = str(rng.choice(list(FLAT_QUATS)))
-    q0 = wxyz_to_R(FLAT_QUATS[name]); yaw = float(rng.uniform(-np.pi, np.pi))
+def random_flat_start(rng, obj, xy_center=(-0.10, 0.0), xy_range=0.05):
+    rq = rest_quats(obj); name = str(rng.choice(list(rq)))
+    q0 = wxyz_to_R(rq[name]); yaw = float(rng.uniform(-np.pi, np.pi))
     q = R_to_wxyz(R.from_euler("z", yaw) * q0)
     p = np.array([xy_center[0] + rng.uniform(-xy_range, xy_range), xy_center[1] + rng.uniform(-xy_range, xy_range), 0.03])
     return p, q, dict(face_up=name, yaw=yaw)
@@ -45,7 +45,8 @@ def random_flat_start(rng, xy_center=(-0.10, 0.0), xy_range=0.05):
 class EpisodeLog:
     KEYS = ("cube_p", "cube_q", "cube_v", "cube_w", "tcp_p", "tcp_q", "tcp_v", "tcp_w", "gap", "qpos", "tokens", "modes", "conf", "agg_J", "pose_bin")
 
-    def __init__(self):
+    def __init__(self, obj=None):
+        self.obj = obj
         self.d = {k: [] for k in self.KEYS}; self.actions = []; self.family = []; self.phase = []; self.scores = []
         self.contacts = []    # raw per-contact records (step, pair, x, n, J, v_other)
 
@@ -53,7 +54,7 @@ class EpisodeLog:
         self.d["cube_p"].append(m["p"]); self.d["cube_q"].append(m["q"]); self.d["cube_v"].append(m["v"]); self.d["cube_w"].append(m["w"])
         self.d["tcp_p"].append(m["tcp_p"]); self.d["tcp_q"].append(m["tcp_q"]); self.d["tcp_v"].append(m["tcp_v"]); self.d["tcp_w"].append(m["tcp_w"])
         self.d["gap"].append(m["gap"]); self.d["qpos"].append(m["qpos"]); self.d["tokens"].append(contact_tokens(agg, modes))
-        self.d["modes"].append(modes); self.d["conf"].append(conf); self.d["agg_J"].append(agg["J"]); self.d["pose_bin"].append(cube_pose_bin(wxyz_to_R(m["q"])))
+        self.d["modes"].append(modes); self.d["conf"].append(conf); self.d["agg_J"].append(agg["J"]); self.d["pose_bin"].append(self.obj.pose_bin(wxyz_to_R(m["q"])))
         for c in m["contacts"]:
             self.contacts.append([step_idx, PAIR_IDX[c["pair"]], *c["x"], *c["n"], c["J"], *c["v_other"]])
 
@@ -78,12 +79,12 @@ class PlayCollector:
         self.budget = int(budget); self.policy = policy
         self.rng = np.random.default_rng(seed)
         step = fixture == "step"
-        self.env = make_env(effector, step=step, render=render_every > 0, step_spec=cfg.get("step_spec"))
+        self.env = make_env(effector, step=step, render=render_every > 0, step_spec=cfg.get("step_spec"), object_spec=cfg.get("object"), fixtures=cfg.get("fixture_boxes") if step else None)
         self.u = self.env.unwrapped
         self.g = EffectorGeometry(effector)
-        self.edge = self.u.cube_edge
-        self.archive = init_archive if init_archive is not None else ContactArchive(self.edge)
-        self.gen = CandidateGenerator(self.g, self.edge, horizon=int(cfg.get("play_horizon", 6)), step=None, rng=self.rng)
+        self.obj = self.u.obj; self.edge = self.obj.size
+        self.archive = init_archive if init_archive is not None else ContactArchive(self.obj)
+        self.gen = CandidateGenerator(self.g, self.obj, horizon=int(cfg.get("play_horizon", 6)), step=None, rng=self.rng)
         self.K = int(cfg.get("play_candidates", 48)); self.E = int(cfg.get("play_execute", 2))
         self.episode_len = int(cfg.get("play_episode_ticks", 200))
         self.wm = init_wm; self.wm_refit_every, self.wm_refit_steps = wm_refit_every, wm_refit_steps
@@ -92,8 +93,8 @@ class PlayCollector:
         self.teacher = None
         if teacher == "contact_prior":
             from opportunistic_play.contacts.teacher_prior import import_dexcanvas
-            self.teacher = TeacherPrior(import_dexcanvas(cube_edge=self.edge))
-            self.teacher_patch = self.teacher.patch_density(self.edge)
+            self.teacher = TeacherPrior(import_dexcanvas(cube_edge=self.edge))         # the demos are of a cube: scaled to this object's size
+            self.teacher_patch = np.array([self.teacher.density(*self.obj.patch_center_normal(i)) for i in range(self.obj.n_patches)])
             self.w_T0 = float(cfg.get("teacher_w0", 0.3))
         self.norm = dict(u=[])
         self.verbose = verbose
@@ -104,13 +105,10 @@ class PlayCollector:
 
     # ------------------------------------------------------------------ scoring
     def _expected_pose(self, c, Rc, p_c):
-        """Cube orientation expected after the candidate, from its declared outcome (geometry only, no simulator)."""
+        """Object orientation expected after the candidate, from its declared outcome (geometry only, no simulator)."""
         e = c["expected"]
-        if e["kind"] == "flip" and "down_to" in e:
-            d_body = FACE_AXES_BODY[e["down_to"]]; axis = np.cross(Rc.apply(d_body), [0, 0, 1.0])   # tip about the bottom edge under the drag direction
-            if np.linalg.norm(axis) < 1e-6:
-                return Rc
-            return R.from_rotvec(-np.pi / 2 * axis / np.linalg.norm(axis)) * Rc
+        if e["kind"] == "flip" and "edge" in e:
+            return self.obj.roll_rotation(Rc, dict(dir=np.asarray(e["edge"]["dir"]), new_down=e["edge"]["new_down"]))
         if e["kind"] == "yaw":
             return R.from_euler("z", float(self.rng.choice([-1, 1])) * np.radians(30)) * Rc
         return Rc
@@ -119,8 +117,9 @@ class PlayCollector:
         w = WEIGHTS[phase]
         n = len(cands); S = {k: np.zeros(n) for k in SCORE_TERMS}
         in_contact = bool(agg["active"][PAIR_IDX["robot"]])
-        cur_patch = patch_index(agg["x_c"][PAIR_IDX["robot"]], self.edge) if in_contact else (self.recent[2] if (self.recent is not None and tick - self.recent[0] <= 6) else None)
-        Rc = wxyz_to_R(m["q"]); down, _, _ = cube_pose_bin(Rc)
+        cur_patch = self.obj.patch_index(agg["x_c"][PAIR_IDX["robot"]]) if in_contact else (self.recent[2] if (self.recent is not None and tick - self.recent[0] <= 6) else None)
+        Rc = wxyz_to_R(m["q"]); down, _, _ = self.obj.pose_bin(Rc)
+        env_now = bool(agg["active"][PAIR_IDX["step"]])
         for i, c in enumerate(cands):
             if c["target_patch"] is not None and not c["meta"].get("navigation", False):
                 S["s_c"][i] = self.archive.novelty_patch(c["target_patch"])
@@ -136,8 +135,12 @@ class PlayCollector:
                 S["s_p"][i] = 0.5
             elif e["kind"] == "yaw":
                 S["s_p"][i] = self.archive.novelty_pose(self._expected_pose(c, Rc, m["p"]))
-            elif e["kind"] == "env_contact":                       # make the cube touch the fixture: new contact pair, tilted / raised poses
+            elif e["kind"] == "env_contact":                       # make the object touch the fixture: new contact pair, tilted / raised poses
                 S["s_p"][i] = self.archive.novelty_env("step")
+            # joint configuration novelty: expected object pose x targeted patch x effector approach direction x env contact
+            if c["target_patch"] is not None and c.get("wps"):
+                R_exp = self._expected_pose(c, Rc, m["p"]); appr = c["wps"][-1][1].apply([0, 0, 1.0])
+                S["s_x"][i] = self.archive.novelty_config(R_exp, c["target_patch"], appr, env_now or e["kind"] == "env_contact")
         if self.wm is not None and (w["w_d"] > 0 or w["w_u"] > 0 or w["w_p"] > 0):
             from opportunistic_play.models.features import state_from_measure
             st = state_from_measure(m, agg, self.last_modes, self.g, self.u.step_geometry())
@@ -148,7 +151,7 @@ class PlayCollector:
                 moving = ro["contact_prob"][i].max() > 0.5 or np.linalg.norm(dr) > np.radians(5)
                 S["s_d"][i] = self.archive.novelty_rot(dr) if moving else 0.0
                 if moving:                                       # predicted pose novelty (model) blended with the geometric prior
-                    pb = self.archive.novelty_pose(R_end); d_end = cube_pose_bin(R_end)[0]
+                    pb = self.archive.novelty_pose(R_end); d_end = self.obj.pose_bin(R_end)[0]
                     S["s_p"][i] = max(S["s_p"][i], pb + self.archive.novelty_flip(down, d_end))
                 S["s_u"][i] = float(np.clip(ro["disagreement"][i].mean(), 0, 0.5))
                 zmax = ro["cube_p"][i, :, 2].max(); disp = np.linalg.norm(ro["cube_p"][i, -1, :2] - m["p"][:2])
@@ -158,7 +161,7 @@ class PlayCollector:
             S["s_u"] = np.clip(S["s_u"] / max(q, 1e-3), 0, 2.0)
         w_T = teacher_weight(tick, self.budget, self.w_T0) if self.teacher is not None else 0.0
         S["w_T"][:] = w_T
-        total = w["w_c"] * S["s_c"] + w["w_p"] * S["s_p"] + w["w_d"] * S["s_d"] + w["w_u"] * S["s_u"] + w_T * S["s_T"] - w["w_s"] * S["s_s"]
+        total = w["w_c"] * S["s_c"] + w["w_p"] * S["s_p"] + w.get("w_x", 0.8) * S["s_x"] + w["w_d"] * S["s_d"] + w["w_u"] * S["s_u"] + w_T * S["s_T"] - w["w_s"] * S["s_s"]
         return total, np.stack([S[k] for k in SCORE_TERMS], 1)
 
     def _select(self, cands, total):
@@ -191,11 +194,11 @@ class PlayCollector:
         return intent["k"] == len(intent["wps"]) - 1 and np.linalg.norm(m["tcp_p"] - intent["wps"][-1][0]) < 0.012
 
     def _episode(self, ep_idx):
-        p0, q0, start_meta = random_flat_start(self.rng)
+        p0, q0, start_meta = random_flat_start(self.rng, self.obj)
         step_dy = float(self.rng.uniform(-1, 1) * self.u.step_spec.get("jitter_y", 0.01)) if self.u.has_step else 0.0
         self.u.set_start(p0, q0, step_dy); self.env.reset(seed=int(self.rng.integers(1 << 31)))
         self.gen.step = self.u.step_geometry()
-        self.safety.reset(); log = EpisodeLog(); self.recent = None; self.gen.recent_normal = None; self.archive.reset_pose_tracking()
+        self.safety.reset(); log = EpisodeLog(self.obj); self.recent = None; self.gen.recent_normal = None; self.archive.reset_pose_tracking()
         m = self.u.measure(); agg = aggregate_pairs(m); modes, conf = label_modes(None, agg, m["w"], DT)
         self.last_modes = modes; prev_agg = agg
         log.add_state(m, agg, modes, conf, 0); self.archive.update_pose(wxyz_to_R(m["q"]))
@@ -245,7 +248,8 @@ class PlayCollector:
                         intent["flips"] += 1
                 in_c = bool(agg["active"][PAIR_IDX["robot"]])
                 if in_c:
-                    self.recent = (self.tick, agg["n_w"][PAIR_IDX["robot"]].copy(), patch_index(agg["x_c"][PAIR_IDX["robot"]], self.edge))
+                    self.recent = (self.tick, agg["n_w"][PAIR_IDX["robot"]].copy(), self.obj.patch_index(agg["x_c"][PAIR_IDX["robot"]]))
+                    self.archive.update_config(wxyz_to_R(m["q"]), self.recent[2], wxyz_to_R(m["tcp_q"]).apply([0, 0, 1.0]), bool(agg["active"][PAIR_IDX["step"]]))
                 self.gen.recent_normal = self.recent[1] if (self.recent is not None and self.tick - self.recent[0] <= 6) else None
                 self.stats["contact_ticks" if in_c else "free_space_ticks"] += 1
                 made_contact |= in_c
@@ -314,6 +318,7 @@ class PlayCollector:
         idx = dict(manifest=manifest(self.cfg, effector=self.effector, fixture=self.fixture, teacher_mode=self.teacher_mode, seed=self.seed,
                                      policy=self.policy, budget_ticks=self.budget, control_hz=10, sim_hz=500, pos_step_m=0.03, rot_step_rad=0.15,
                                      cube=dict(edge=self.u.cube_edge, mass=self.u.cube_mass, mu=self.u.cube_mu, table_mu=self.u.table_mu),
+                                     object_spec=self.u.object_spec, object=self.obj.summary(), fixtures=self.u.fixture_specs,
                                      effector_geometry=self.g.summary(), step_spec=self.u.step_spec if self.u.has_step else None, score_terms=list(SCORE_TERMS)),
                    episodes=self.episodes, archive_summary=self.archive.summary(), stats=dict(self.stats, ticks=self.tick, wall_s=wall), intent_log=self.intent_log,
                    teacher_demos=(self.teacher.demos if self.teacher else None), final=final)

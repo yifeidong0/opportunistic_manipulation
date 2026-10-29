@@ -1,8 +1,9 @@
-"""OPlayCube-v0: xArm7 + prescribed effector, a horizontal table (z = 0), one rigid 57 mm six-colour cube and an optional
-low step. CPU PhysX, one env per process. The cube is only ever moved by contact.
+"""OPlayCube-v0: xArm7 + prescribed effector, a horizontal table (z = 0), one rigid manipulated object and optional box fixtures.
+CPU PhysX, one env per process. The object is only ever moved by contact.
 
-The cube is ONE rigid body (box collision). Its six faces are rendered in Rubik colours following common.FACE_AXES
-(+z white, -z yellow, +x red, -x orange, +y blue, -y green) with 3x3 stickers and dark grid lines (visual only).
+The object is any `ObjectModel` spec: a cuboid (`kind: box`, default the 57 mm six-colour cube: faces rendered in Rubik colours
+following common.FACE_AXES with 3x3 stickers, visual only) or a convex-ish mesh (`kind: mesh`, e.g. a YCB scan: convex-hull collision,
+textured visual). Fixtures: a list of static boxes (a low step is the default one-fixture case).
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ from mani_skill.utils.structs.types import SceneConfig, SimConfig
 
 from opportunistic_play.common import AXIS_VEC, FACE_AXES, FACE_RGB, wxyz_to_R
 from opportunistic_play.envs.effectors import EFFECTORS, effector_agent_uid, grip_qpos
+from opportunistic_play.objects import ObjectModel
 
 BASE = np.array([-0.56, 0.0, 0.0])
 START_QPOS = [-0.10053, -0.40703, -0.16404, 0.75197, -0.07073, 1.15503, -0.22276]   # top-down TCP at (-0.22, -0.10, 0.22)
@@ -39,14 +41,21 @@ def cube_vertices_body(edge=CUBE_EDGE):
 class OPlayCubeEnv(BaseEnv):
     SUPPORTED_ROBOTS = ["xarm7_cr"]
 
-    def __init__(self, *args, effector="jaw", step=False, step_spec=None, cube_edge=CUBE_EDGE, cube_mass=CUBE_MASS,
+    def __init__(self, *args, effector="jaw", step=False, step_spec=None, object_spec=None, fixtures=None, cube_edge=CUBE_EDGE, cube_mass=CUBE_MASS,
                  cube_mu=CUBE_MU, table_mu=TABLE_MU, render_size=(640, 480), cam=None, stiffness=2000.0, damping=200.0,
                  robot_uids=None, **kw):
         assert effector in EFFECTORS, effector
         self.effector = effector
-        self.has_step = bool(step)
+        self.object_spec = dict(object_spec) if object_spec else dict(kind="box", size=[float(cube_edge)] * 3, mass=float(cube_mass), mu=float(cube_mu), name="cube")
+        self.obj = ObjectModel.from_spec(self.object_spec)
+        # fixtures: list of box specs; `step=True` is the one-fixture shortcut (the default low step)
+        self.fixture_specs = [dict(f) for f in (fixtures or [])]
+        if step and not self.fixture_specs:
+            s_ = dict(DEFAULT_STEP, **(step_spec or {}))
+            self.fixture_specs = [dict(name="step", half=[s_["half_x"], s_["half_y"], s_["height"] / 2], center=[s_["center_xy"][0], s_["center_xy"][1], s_["height"] / 2], mu=s_["mu"], jitter_y=s_.get("jitter_y", 0.01))]
+        self.has_step = bool(self.fixture_specs)
         self.step_spec = dict(DEFAULT_STEP, **(step_spec or {}))
-        self.cube_edge, self.cube_mass, self.cube_mu, self.table_mu = float(cube_edge), float(cube_mass), float(cube_mu), float(table_mu)
+        self.cube_edge, self.cube_mass, self.cube_mu, self.table_mu = self.obj.size, self.obj.mass, self.obj.mu, float(table_mu)
         self.render_size = render_size; self.cam = cam or DEFAULT_CAM
         self.start_pose = (np.array([-0.10, 0.0, self.cube_edge / 2]), np.array([1.0, 0, 0, 0]))
         self.step_dy = 0.0
@@ -85,41 +94,55 @@ class OPlayCubeEnv(BaseEnv):
         b.add_box_collision(half_size=[1.0, 1.0, 0.05], material=mat(self.table_mu))
         b.add_box_visual(half_size=[1.0, 1.0, 0.05], material=sapien.render.RenderMaterial(base_color=[0.82, 0.82, 0.80, 1]))
         b.initial_pose = sapien.Pose(p=[0, 0, -0.05]); self.table = b.build_static(name="table")
-        self.step_actor = None
-        if self.has_step:
-            s = self.step_spec; hz = s["height"] / 2
+        self.step_actor = None; self.fixture_actors = []
+        for i, f in enumerate(self.fixture_specs):
             b = self.scene.create_actor_builder()
-            b.add_box_collision(half_size=[s["half_x"], s["half_y"], hz], material=mat(s["mu"]))
-            b.add_box_visual(half_size=[s["half_x"], s["half_y"], hz], material=sapien.render.RenderMaterial(base_color=[0.45, 0.47, 0.52, 1]))
-            b.initial_pose = sapien.Pose(p=[s["center_xy"][0], s["center_xy"][1], hz])
-            self.step_actor = b.build_kinematic(name="step")      # kinematic: fixed in the episode, re-placed (jitter) at reset
+            b.add_box_collision(half_size=f["half"], material=mat(f.get("mu", 0.6)))
+            b.add_box_visual(half_size=f["half"], material=sapien.render.RenderMaterial(base_color=f.get("color", [0.45, 0.47, 0.52, 1])))
+            b.initial_pose = sapien.Pose(p=list(f["center"]))
+            a = b.build_kinematic(name="step" if i == 0 else f"fx_{i}")   # kinematic: fixed in the episode, re-placed (jitter) at reset
+            self.fixture_actors.append(a)
+        self.step_actor = self.fixture_actors[0] if self.fixture_actors else None
         if self.render_mode is not None:
             for p, half in (([0.0, 1.2, 0.95], [2.5, 0.01, 1.6]), ([-1.6, 0.0, 0.95], [0.01, 2.5, 1.6]), ([1.6, 0.0, 0.95], [0.01, 2.5, 1.6])):
                 b = self.scene.create_actor_builder()
                 b.add_box_visual(half_size=half, material=sapien.render.RenderMaterial(base_color=[0.95, 0.95, 0.96, 1], emission=[0.45, 0.45, 0.47, 1]))
                 b.initial_pose = sapien.Pose(p=p); b.build_static(name=f"backdrop_{len(self.scene.actors)}")
-        self._build_cube(mat(self.cube_mu))
+        self._build_object(mat(self.cube_mu))
 
-    def _build_cube(self, material):
-        h = self.cube_edge / 2
+    def _build_object(self, material):
+        o = self.obj
         b = self.scene.create_actor_builder()
-        b.add_box_collision(half_size=[h, h, h], material=material)
-        dark = sapien.render.RenderMaterial(base_color=[0.07, 0.07, 0.08, 1])
-        b.add_box_visual(half_size=[h - 0.0004, h - 0.0004, h - 0.0004], material=dark)      # body: shows as grid lines
-        s = h / 3; inset = 0.88 * s; t = 0.0007
-        for ax_name, colour in FACE_AXES.items():
-            n = np.asarray(AXIS_VEC[ax_name], float); ax = int(np.argmax(np.abs(n)))
-            rgb = FACE_RGB[colour]
-            rm = sapien.render.RenderMaterial(base_color=[*rgb, 1.0], roughness=0.5)
-            others = [k for k in range(3) if k != ax]
-            for i in (-1, 0, 1):
-                for j in (-1, 0, 1):
-                    c = n * (h + t / 2)
-                    c[others[0]] = 2 * s * i; c[others[1]] = 2 * s * j
-                    half = np.full(3, inset); half[ax] = t / 2
-                    b.add_box_visual(sapien.Pose(p=c.tolist()), half_size=half.tolist(), material=rm)
-        m = self.cube_mass; I = m * (2 * h) ** 2 / 6
-        b.set_mass_and_inertia(m, sapien.Pose(), [I, I, I])
+        if o.kind == "box":
+            hx, hy, hz = (o.size_xyz / 2).tolist()
+            b.add_box_collision(half_size=[hx, hy, hz], material=material)
+            dark = sapien.render.RenderMaterial(base_color=[0.07, 0.07, 0.08, 1])
+            b.add_box_visual(half_size=[hx - 0.0004, hy - 0.0004, hz - 0.0004], material=dark)      # body: shows as grid lines
+            t = 0.0007
+            for fi, f in enumerate(o.faces):                        # coloured 3x3 stickers per face (display only)
+                n = f["n"]; ax = int(np.argmax(np.abs(n))); others = [k for k in range(3) if k != ax]
+                rm = sapien.render.RenderMaterial(base_color=[*o.rgb[fi], 1.0], roughness=0.5)
+                s0, s1 = (o.size_xyz[others[0]] / 2) / 3, (o.size_xyz[others[1]] / 2) / 3
+                for i in (-1, 0, 1):
+                    for j in (-1, 0, 1):
+                        c = n * (o.size_xyz[ax] / 2 + t / 2); c = c.copy(); c[others[0]] = 2 * s0 * i; c[others[1]] = 2 * s1 * j
+                        half = np.zeros(3); half[others[0]] = 0.88 * s0; half[others[1]] = 0.88 * s1; half[ax] = t / 2
+                        b.add_box_visual(sapien.Pose(p=c.tolist()), half_size=half.tolist(), material=rm)
+            m = o.mass; sx, sy, sz = o.size_xyz
+            I = [m / 12 * (sy ** 2 + sz ** 2), m / 12 * (sx ** 2 + sz ** 2), m / 12 * (sx ** 2 + sy ** 2)]
+            b.set_mass_and_inertia(m, sapien.Pose(), I)
+        else:
+            import tempfile, os
+            hull_path = os.path.join(tempfile.gettempdir(), f"oplay_hull_{o.name}.obj")
+            if not os.path.exists(hull_path):
+                o.hull.export(hull_path)
+            b.add_convex_collision_from_file(hull_path, material=material)
+            if o.visual_path:
+                b.add_visual_from_file(o.visual_path)
+            else:
+                b.add_visual_from_file(hull_path, material=sapien.render.RenderMaterial(base_color=[0.8, 0.5, 0.2, 1]))
+            m = o.mass; I = np.diag(o.hull.moment_inertia / max(o.hull.volume, 1e-9) * (m / max(o.hull.density, 1e-9)) * o.hull.density) if False else None
+            b.set_mass_and_inertia(m, sapien.Pose(p=o.hull.center_mass.tolist()), (m * np.diag(o.hull.moment_inertia) / (o.hull.volume * o.hull.density)).tolist())
         b.initial_pose = sapien.Pose(p=[-0.1, 0, 0.1])
         self.cube = b.build(name="cube")
         for body in self.cube._bodies:
@@ -151,12 +174,12 @@ class OPlayCubeEnv(BaseEnv):
     def _initialize_episode(self, env_idx, options):
         with torch.device(self.device):
             p, q = self.start_pose
-            z = -(wxyz_to_R(q).apply(cube_vertices_body(self.cube_edge))[:, 2]).min() + 0.0005
+            z = -(wxyz_to_R(q).apply(np.asarray(self.obj.hull.vertices))[:, 2]).min() + 0.0005
             self.cube.set_pose(Pose.create_from_pq(torch.tensor([[p[0], p[1], z]], dtype=torch.float32), torch.tensor([q / np.linalg.norm(q)], dtype=torch.float32)))
             self.cube.set_linear_velocity(torch.zeros(1, 3)); self.cube.set_angular_velocity(torch.zeros(1, 3))
-            if self.step_actor is not None:
-                s = self.step_spec
-                self.step_actor.set_pose(Pose.create_from_pq(torch.tensor([[s["center_xy"][0], s["center_xy"][1] + self.step_dy, s["height"] / 2]], dtype=torch.float32)))
+            for f, a in zip(self.fixture_specs, self.fixture_actors):
+                c = list(f["center"]); c[1] += self.step_dy if f.get("jitter_y", 0) else 0.0
+                a.set_pose(Pose.create_from_pq(torch.tensor([c], dtype=torch.float32)))
             jaw = grip_qpos(EFFECTORS[self.effector]["grip_width"]) if self.effector != "jaw" else 0.85
             qpos = torch.tensor([self._start_qpos() + [jaw] * 6], dtype=torch.float32)
             self.agent.reset(qpos); self.agent.robot.set_qvel(torch.zeros_like(qpos))
@@ -174,13 +197,17 @@ class OPlayCubeEnv(BaseEnv):
         return torch.zeros(1)
 
     # ------------------------------------------------------------------ geometry queries
+    def fixture_geometry(self):
+        """List of fixture boxes (center xyz, half extents) in the world at their current (jittered) pose."""
+        out = []
+        for f in self.fixture_specs:
+            c = np.array(f["center"], float); c[1] += self.step_dy if f.get("jitter_y", 0) else 0.0
+            out.append(dict(center=c, half=np.array(f["half"], float)))
+        return out
+
     def step_geometry(self):
-        """Step box (center xyz, half extents) in the world, or None."""
-        if self.step_actor is None:
-            return None
-        s = self.step_spec
-        return dict(center=np.array([s["center_xy"][0], s["center_xy"][1] + self.step_dy, s["height"] / 2]),
-                    half=np.array([s["half_x"], s["half_y"], s["height"] / 2]))
+        """First fixture (center xyz, half extents) or None (the world-model feature slot and the play heuristics use the nearest/first)."""
+        fx = self.fixture_geometry(); return fx[0] if fx else None
 
     # ------------------------------------------------------------------ measurement (CPU, single env)
     def measure(self) -> dict:
@@ -228,9 +255,9 @@ class OPlayCubeEnv(BaseEnv):
         return out
 
 
-def make_env(effector="jaw", step=False, render=False, render_size=(640, 480), cam=None, step_spec=None, **kw):
+def make_env(effector="jaw", step=False, render=False, render_size=(640, 480), cam=None, step_spec=None, object_spec=None, fixtures=None, **kw):
     """Single CPU env, `pd_ee_delta_pose` control. render=True enables the rgb_array camera (needs Vulkan)."""
     import gymnasium as gym
-    return gym.make("OPlayCube-v0", effector=effector, step=step, step_spec=step_spec, num_envs=1, obs_mode="state",
+    return gym.make("OPlayCube-v0", effector=effector, step=step, step_spec=step_spec, object_spec=object_spec, fixtures=fixtures, num_envs=1, obs_mode="state",
                     control_mode="pd_ee_delta_pose", sim_backend="physx_cpu", render_mode="rgb_array" if render else None,
                     render_backend="sapien_cpu" if render else "none", render_size=render_size, cam=cam, **kw)

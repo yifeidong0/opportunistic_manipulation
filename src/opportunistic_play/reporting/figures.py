@@ -226,9 +226,12 @@ def fig_pose_coverage(M, out):
     a0 = M.get("ablations", {}).get("A0_random_walk_jaw")
     if a0 and "pose_bins" in a0:
         rows.append(("A0 random walk", a0))
+    v1 = M.get("ablations", {}).get("v1_s1_jaw_no_step")
+    if v1 and "pose_bins" in v1:
+        rows.append(("v1 objective (contact bins only), jaw", v1))
     if not rows:
         return None
-    rows = rows[:8]
+    rows = rows[:9]
     fig, axs = plt.subplots(len(rows), 2, figsize=(9, 1.5 * len(rows) + 0.6), squeeze=False, gridspec_kw=dict(width_ratios=[3, 1]))
     faces = ["+x red", "-x orange", "+y blue", "-y green", "+z white", "-z yellow"]
     for (lab, pm), (ax, ax2) in zip(rows, axs):

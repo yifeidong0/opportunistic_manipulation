@@ -85,50 +85,35 @@ def contact_tokens(agg: dict, modes: np.ndarray) -> np.ndarray:
     return T
 
 
-def patch_index(x_c: np.ndarray, edge: float) -> int:
-    """Cube-surface patch 0..53 of a cube-frame point: face (6) x 3x3 grid."""
-    x = np.asarray(x_c, float); ax = int(np.argmax(np.abs(x))); sgn = 0 if x[ax] > 0 else 1
-    face = 2 * ax + sgn
-    others = [k for k in range(3) if k != ax]
-    h = edge / 2
-    u = int(np.clip(np.floor((x[others[0]] + h) / (2 * h) * 3), 0, 2)); v = int(np.clip(np.floor((x[others[1]] + h) / (2 * h) * 3), 0, 2))
-    return face * 9 + u * 3 + v
+def patch_index(x_c, edge: float) -> int:
+    return _box(edge).patch_index(x_c)
 
 
 def patch_center_normal(idx: int, edge: float):
-    face, rem = divmod(idx, 9); u, v = divmod(rem, 3)
-    ax, sgn = divmod(face, 2); h = edge / 2
-    n = np.zeros(3); n[ax] = 1.0 if sgn == 0 else -1.0
-    others = [k for k in range(3) if k != ax]
-    c = n * h; c[others[0]] = -h + (u + 0.5) * (2 * h / 3); c[others[1]] = -h + (v + 0.5) * (2 * h / 3)
-    return c, n
+    return _box(edge).patch_center_normal(idx)
 
 
+# ------------------------------------------------------------------------------------------------ object pose bins
+# Generic definitions live in opportunistic_play.objects (ObjectModel.pose_bin / patch_index / front_face). The functions below are
+# compatibility wrappers for a cuboid of edge `edge` (the six-colour cube) used by older logs and tests.
+N_YAW_BINS = 24
 PATCH_FACE_NAMES = ("+x", "-x", "+y", "-y", "+z", "-z")
 
 
-# ------------------------------------------------------------------------------------------------ cube pose bins
-FACE_NAMES = ("+x", "-x", "+y", "-y", "+z", "-z")
-N_YAW_BINS = 24                     # 15 deg
-TILT_FLAT, TILT_EDGE = np.radians(12.0), np.radians(60.0)
+def _box(edge):
+    from opportunistic_play.objects import BoxObject
+    key = round(float(edge), 6)
+    if key not in _BOXES:
+        _BOXES[key] = BoxObject([edge] * 3)
+    return _BOXES[key]
 
 
-def cube_pose_bin(Rc) -> tuple[int, int, int]:
-    """Discrete cube orientation: (down face 0..5, yaw bin 0..23 of the face frame about world z, tilt class 0 flat / 1 tilted / 2 on edge or
-    beyond). Flat bins (tilt 0) form a 6 x 24 = 144-cell cover of the resting orientations; a 'flip' is a change of the down face."""
-    Rm = Rc.as_matrix() if hasattr(Rc, "as_matrix") else np.asarray(Rc)
-    g_body = Rm.T @ np.array([0, 0, -1.0])                       # gravity direction in the body frame
-    ax = int(np.argmax(np.abs(g_body))); down = 2 * ax + (0 if g_body[ax] > 0 else 1)
-    tilt = float(np.arccos(np.clip(np.abs(g_body[ax]), -1, 1)))
-    tilt_cls = 0 if tilt < TILT_FLAT else (1 if tilt < TILT_EDGE else 2)
-    # yaw: direction of the first body axis that is not the down axis, projected on the table plane
-    other = [k for k in range(3) if k != ax][0]
-    v = Rm[:, other]; yaw = float(np.arctan2(v[1], v[0]))
-    ybin = int(np.floor((yaw + np.pi) / (2 * np.pi) * N_YAW_BINS)) % N_YAW_BINS
-    return down, ybin, tilt_cls
+_BOXES = {}
 
 
-def front_face(Rc) -> int:
-    Rm = Rc.as_matrix() if hasattr(Rc, "as_matrix") else np.asarray(Rc)
-    f_body = Rm.T @ np.array([0, -1.0, 0]); ax = int(np.argmax(np.abs(f_body)))
-    return 2 * ax + (0 if f_body[ax] > 0 else 1)
+def cube_pose_bin(Rc, edge=0.057):
+    return _box(edge).pose_bin(Rc)
+
+
+def front_face(Rc, edge=0.057):
+    return _box(edge).front_face(Rc)

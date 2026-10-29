@@ -13,17 +13,19 @@ import numpy as np
 from scipy.spatial.transform import Rotation as R
 
 from opportunistic_play.common import wxyz_to_R
-from opportunistic_play.contacts.extract import PAIR_IDX, cube_pose_bin, patch_center_normal
+from opportunistic_play.contacts.extract import PAIR_IDX
 from opportunistic_play.envs.robot_controller import body_clearance, in_workspace, predict_sequence, waypoint_actions
 
 DRAG_STEP = 0.33                 # normalized command limit along the drag path (1 cm/tick commanded: flips without exceeding ~70 N)
 FAMILIES = ("approach", "press_drag", "env_push", "tangential", "radial", "twist", "sweep", "retract", "snippet", "random")
-FACE_AXES_BODY = [np.array(v, float) for v in ([1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1])]
 
 
 class CandidateGenerator:
-    def __init__(self, geometry, cube_edge: float, horizon: int = 6, step=None, rng=None):
-        self.g = geometry; self.edge = cube_edge; self.H = horizon; self.step = step
+    def __init__(self, geometry, obj, horizon: int = 6, step=None, rng=None):
+        """geometry: EffectorGeometry; obj: ObjectModel (or a cuboid edge length for older call sites); step: first box fixture or None."""
+        from opportunistic_play.objects import BoxObject, ObjectModel
+        self.obj = obj if isinstance(obj, ObjectModel) else BoxObject([float(obj)] * 3)
+        self.g = geometry; self.edge = self.obj.size; self.H = horizon; self.step = step
         self.rng = rng or np.random.default_rng(0)
         self.jaw_fixed = geometry.fixed_aperture is not None
         self.recent_normal = None                     # last robot-contact normal (set by the collector, valid a few ticks)
@@ -78,12 +80,13 @@ class CandidateGenerator:
     def approach(self, m, archive=None, patch=None, face=None, standoff=0.025, push_depth=None, psi=None):
         """Approach a cube patch with an effector face and push into it (side patches: a push, top patches: a press)."""
         Rc = wxyz_to_R(m["q"]); p_c = m["p"]
+        n_p = self.obj.n_patches
         if patch is None:
-            w = archive.rare_patch_weights() if archive is not None else np.ones(54) / 54
-            ok = np.array([Rc.apply(patch_center_normal(i, self.edge)[1])[2] > -0.5 for i in range(54)], float)
+            w = archive.rare_patch_weights(n_p) if archive is not None else np.ones(n_p) / n_p
+            ok = np.array([Rc.apply(self.obj.patch_center_normal(i)[1])[2] > -0.5 for i in range(n_p)], float)
             w = w * ok; w = w / w.sum()
-            patch = int(self.rng.choice(54, p=w))
-        c_b, n_b = patch_center_normal(patch, self.edge)
+            patch = int(self.rng.choice(n_p, p=w))
+        c_b, n_b = self.obj.patch_center_normal(patch)
         x_w = Rc.apply(c_b) + p_c; n_w = Rc.apply(n_b); d_w = -n_w
         tcp_p, tcp_R = m["tcp_p"], wxyz_to_R(m["tcp_q"])
         psi = float(self.rng.choice([0.0, 0.35, -0.35])) if psi is None else psi
@@ -112,28 +115,29 @@ class CandidateGenerator:
         return self._finish(acts, "approach", tcp_p, tcp_R, target_patch=patch, wps=wps, until="contact", expected=expected,
                             meta=dict(face=face["name"], psi=psi, navigation=bool(far), dist=float(np.linalg.norm(pre_p - tcp_p))))
 
-    def press_drag(self, m, archive=None, edge_dir=None, face=None, press=None, descent=None, drag=None):
-        """Press the effector's end face onto the top face of the cube near one of its four top edges and drag outward over that edge
-        while descending: the cube tips 90 deg about the opposite... no: about the bottom edge under the drag direction. Expected
-        outcome: flip with the face in the drag direction going down."""
-        Rc = wxyz_to_R(m["q"]); p_c = m["p"]; h = self.edge / 2
-        down, _, tilt = cube_pose_bin(Rc)
+    def press_drag(self, m, archive=None, edge=None, face=None, press=None, descent=None, drag=None):
+        """Press the effector's end face onto the object's top face near one of its edges and drag outward over that edge while
+        descending: the object rolls over the bottom edge under the drag direction. Edges and the expected new resting face come from
+        the object's hull (ObjectModel.top_edges), so this works for any convex object with a flat top."""
+        Rc = wxyz_to_R(m["q"]); p_c = m["p"]
+        down, _, tilt = self.obj.pose_bin(Rc)
         if tilt != 0:
             return None
-        up_axis = down ^ 1                               # body face index pointing up
-        cands = [k for k in range(6) if k // 2 != down // 2]           # the four side faces
-        if edge_dir is None:
-            w = np.array([(archive.novelty_flip(down, k) if archive is not None else 1.0) + 0.2 for k in cands])
+        inset = float(self.rng.uniform(0.12, 0.25)) * self.obj.size * 0.5          # 8-16 mm on the 57 mm cube, scaled with the object
+        edges = self.obj.top_edges(Rc, inset)
+        if not edges:
+            return None
+        if edge is None:
+            w = np.array([(archive.novelty_flip(down, e["new_down"]) if archive is not None else 1.0) + 0.2 for e in edges])
             sd, sdist = self._step_dir(p_c)
-            if sd is not None and sdist < 0.03:            # adjacent to the step: tipping onto it creates new tilted / raised poses
-                w = w + 2.0 * np.array([max(0.0, float(Rc.apply(FACE_AXES_BODY[k])[:2] @ sd[:2])) for k in cands])
-            w /= w.sum(); edge_dir = int(self.rng.choice(cands, p=w))
-        d_w = Rc.apply(FACE_AXES_BODY[edge_dir]); d_w[2] = 0.0; d_w /= max(np.linalg.norm(d_w), 1e-9)
-        top_w = Rc.apply(FACE_AXES_BODY[up_axis]) * h + p_c
-        inset = float(self.rng.uniform(0.008, 0.016)); press = float(self.rng.uniform(0.0035, 0.005)) if press is None else press
+            if sd is not None and sdist < 0.03:            # adjacent to a fixture: rolling onto it creates new tilted / raised poses
+                w = w + 2.0 * np.array([max(0.0, float(Rc.apply(e["dir"])[:2] @ sd[:2])) for e in edges])
+            w /= w.sum(); edge = edges[int(self.rng.choice(len(edges), p=w))]
+        d_w = Rc.apply(edge["dir"]); d_w[2] = 0.0; d_w /= max(np.linalg.norm(d_w), 1e-9)
+        x_w = Rc.apply(edge["press"]) + p_c                # press point on the top face, `inset` inside the edge
+        press = float(self.rng.uniform(0.0035, 0.005)) if press is None else press
         descent = float(self.rng.uniform(0.55, 0.8)) if descent is None else descent
-        drag = float(self.rng.uniform(0.05, 0.075)) if drag is None else drag
-        x_w = top_w + (h - inset) * d_w                   # press point: top face, `inset` inside the edge toward which we drag
+        drag = float(self.rng.uniform(0.9, 1.3)) * self.obj.size if drag is None else drag
         tcp_p, tcp_R = m["tcp_p"], wxyz_to_R(m["tcp_q"])
         faces = [face] if face is not None else [f for f in self.g.faces if f["n"][2] > 0.9] or self.g.faces[:1]   # end / tip faces
         r = None
@@ -150,16 +154,13 @@ class CandidateGenerator:
         con_p, _ = self.g.tcp_from_face(face, x_w - np.array([0, 0, press]), np.array([0, 0, -1.0]), psi)
         end_p = con_p + drag * d_w - np.array([0, 0, descent * drag])
         end_p[2] = max(end_p[2], 0.010 + self.g.protrusion)
-        # gentle press (<= 3.6 mm vertical command per tick ~ 20 N) and drag with a slow descent; the press waypoint counts as
-        # reached as soon as the effector touches the cube (collector: touch_k)
         nav = self._navigate(tcp_p, tcp_R, pre_p, Rt)
-        wps = nav + [(pre_p, Rt), (con_p, Rt, (0.5, 0.5, 0.12)), (end_p, Rt, DRAG_STEP)]     # no intermediate drag waypoint: it stalls the press
-        touch_k = len(nav) + 1
+        wps = nav + [(pre_p, Rt), (con_p, Rt, (0.5, 0.5, 0.12)), (end_p, Rt, DRAG_STEP)]     # gentle press, slow drag; the press waypoint
+        touch_k = len(nav) + 1                                                                  # counts as reached when touching (collector)
         acts = waypoint_actions(tcp_p, tcp_R, wps, self.H, self._jaw(), gain=1.0)
-        # patch index of the press point (top face, near the edge) for contact-coverage novelty
-        patch = __import__("opportunistic_play.contacts.extract", fromlist=["patch_index"]).patch_index(Rc.inv().apply(x_w - p_c), self.edge)
+        patch = self.obj.patch_index(Rc.inv().apply(x_w - p_c))
         return self._finish(acts, "press_drag", tcp_p, tcp_R, target_patch=patch, wps=wps, until="done",
-                            expected=dict(kind="flip", down_from=down, down_to=edge_dir),
+                            expected=dict(kind="flip", down_from=down, down_to=edge["new_down"], edge=dict(dir=edge["dir"].tolist(), new_down=edge["new_down"])),
                             meta=dict(face=face["name"], psi=psi, press=press, descent=descent, drag=drag, navigation=len(nav) > 0, touch_k=touch_k))
 
     def _step_dir(self, p_c):

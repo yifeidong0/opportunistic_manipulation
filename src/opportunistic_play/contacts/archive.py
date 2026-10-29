@@ -8,11 +8,17 @@ from collections import Counter
 import numpy as np
 from scipy.spatial.transform import Rotation as R
 
-from opportunistic_play.contacts.extract import MODES, MODE_IDX, PAIRS, N_YAW_BINS, cube_pose_bin, front_face, patch_index
+from opportunistic_play.contacts.extract import MODES, MODE_IDX, PAIRS, N_YAW_BINS
 
 ROT_EDGES = np.radians([3.0, 10.0, 30.0, 60.0])        # magnitude bins of the cube rotation over a window
 TRANS_EDGES = np.array([0.01, 0.03, 0.08])
 WINDOW = 5                                               # ticks (0.5 s) for dynamics bins
+APPROACH_DIRS = np.array([[0, 0, -1], [0, 0, 1], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0.7, 0, -0.7], [-0.7, 0, -0.7], [0, 0.7, -0.7], [0, -0.7, -0.7]], float)
+
+
+def approach_bin(d_w) -> int:
+    """Bin of the effector approach axis (world): one of 10 canonical directions."""
+    d = np.asarray(d_w, float); return int(np.argmax(APPROACH_DIRS @ d))
 HIGH_CONF_MODES = ("impact", "sticking", "sliding", "pivoting", "rolling", "release")
 
 
@@ -21,8 +27,10 @@ def _axis_bin(vec: np.ndarray) -> int:
 
 
 class ContactArchive:
-    def __init__(self, cube_edge: float, max_snippets: int = 400):
-        self.edge = cube_edge
+    def __init__(self, obj, max_snippets: int = 400):
+        from opportunistic_play.objects import BoxObject, ObjectModel
+        self.obj = obj if isinstance(obj, ObjectModel) else BoxObject([float(obj)] * 3)      # a number = cube edge (older call sites)
+        self.edge = self.obj.size
         self.cov = Counter()           # (patch, pair, mode)
         self.trans = Counter()         # (pair, prev_mode, mode)
         self.dyn_rot = Counter()       # (axis6, mag_bin) for windows with robot contact
@@ -38,6 +46,7 @@ class ContactArchive:
         self.flips = Counter()         # (down_prev, down_now) events
         self.n_flip_events = 0
         self.last_pose = None; self.last_down = None
+        self.configs = Counter()       # joint (object pose, patch, approach direction, env contact) configurations
 
     # ------------------------------------------------------------------ updates
     def update_contacts(self, agg: dict, modes: np.ndarray, prev_modes: np.ndarray | None) -> tuple[float, list]:
@@ -50,7 +59,7 @@ class ContactArchive:
             if mode == "release":
                 patch = self.last_key.get(pair, (None,))[0]
             else:
-                patch = patch_index(agg["x_c"][pi], self.edge) if np.isfinite(agg["x_c"][pi]).all() else None
+                patch = self.obj.patch_index(agg["x_c"][pi]) if np.isfinite(agg["x_c"][pi]).all() else None
             if patch is None:
                 continue
             key = (patch, pair, mode)
@@ -81,14 +90,14 @@ class ContactArchive:
     def update_pose(self, Rc) -> tuple[float, dict]:
         """Register the cube orientation of one tick. Bonus for a new (down, yaw, tilt) bin, a new resting state and a new down-face
         transition (flip). Returns (bonus, info)."""
-        b = cube_pose_bin(Rc); bonus = 0.0; info = dict(flip=False, new_bin=False)
+        b = self.obj.pose_bin(Rc); bonus = 0.0; info = dict(flip=False, new_bin=False)
         if b != self.last_pose:
             n = self.pose_bins[b]; self.pose_bins[b] += 1
             if n == 0:
                 info["new_bin"] = True
             bonus += (1.5 if b[2] else 1.0) / np.sqrt(1.0 + n)                      # tilted / on-edge bins are rarer and worth more
             if b[2] == 0:
-                rs = (b[0], front_face(Rc)); m = self.rest_states[rs]; self.rest_states[rs] += 1; bonus += 1.0 / np.sqrt(1.0 + m)
+                rs = (b[0], self.obj.front_face(Rc)); m = self.rest_states[rs]; self.rest_states[rs] += 1; bonus += 1.0 / np.sqrt(1.0 + m)
             if self.last_down is not None and b[0] != self.last_down and b[2] == 0:
                 k = self.flips[(self.last_down, b[0])]; self.flips[(self.last_down, b[0])] += 1; self.n_flip_events += 1
                 bonus += 3.0 / np.sqrt(1.0 + k); info["flip"] = True
@@ -98,7 +107,23 @@ class ContactArchive:
         return float(min(bonus, 5.0)), info
 
     def novelty_pose(self, Rc) -> float:
-        b = cube_pose_bin(Rc); return float((1.5 if b[2] else 1.0) / np.sqrt(1.0 + self.pose_bins[b]))
+        b = self.obj.pose_bin(Rc); return float((1.5 if b[2] else 1.0) / np.sqrt(1.0 + self.pose_bins[b]))
+
+    # ---- joint configuration coverage: object pose bin x contacted object patch x effector approach-direction bin x env-contact flag
+    def update_config(self, Rc, robot_patch, approach_dir_w, env_contact: bool) -> float:
+        if robot_patch is None:
+            return 0.0
+        key = (self.obj.pose_bin(Rc)[:2], int(robot_patch), approach_bin(approach_dir_w), bool(env_contact))
+        if key == getattr(self, "_last_cfg", None):
+            return 0.0
+        self._last_cfg = key; n = self.configs[key]; self.configs[key] += 1
+        return float(1.0 / np.sqrt(1.0 + n))
+
+    def novelty_config(self, Rc, robot_patch, approach_dir_w, env_contact: bool) -> float:
+        if robot_patch is None:
+            return 0.0
+        key = (self.obj.pose_bin(Rc)[:2], int(robot_patch), approach_bin(approach_dir_w), bool(env_contact))
+        return float(1.0 / np.sqrt(1.0 + self.configs[key]))
 
     def novelty_env(self, pair: str = "step") -> float:
         """Novelty of making the cube touch an environment fixture (counts the cube-fixture contact events so far)."""
@@ -129,7 +154,8 @@ class ContactArchive:
             return 0.0
         return float(1.0 / np.sqrt(1.0 + self.dyn_rot[(_axis_bin(dr_cube), int(np.searchsorted(ROT_EDGES, mag)))]))
 
-    def rare_patch_weights(self, n_patches: int = 54, pair: str = "robot") -> np.ndarray:
+    def rare_patch_weights(self, n_patches: int | None = None, pair: str = "robot") -> np.ndarray:
+        n_patches = n_patches or self.obj.n_patches
         w = np.array([1.0 / np.sqrt(1.0 + self.patch_pair[(i, pair)]) for i in range(n_patches)])
         return w / w.sum()
 
@@ -138,9 +164,9 @@ class ContactArchive:
         return dict(n_cov_bins=len(self.cov), n_cov_bins_high_conf=hc, n_trans_bins=len(self.trans), n_dyn_rot_bins=len(self.dyn_rot),
                     n_dyn_trans_bins=len(self.dyn_trans), n_snippets=len(self.snippets),
                     patches_touched_robot=len({p for (p, pr) in self.patch_pair if pr == "robot"}),
-                    n_pose_bins=len(self.pose_bins), so3_coverage_flat=len([b for b in self.pose_bins if b[2] == 0]) / (6 * N_YAW_BINS),
+                    n_pose_bins=len(self.pose_bins), so3_coverage_flat=len([b for b in self.pose_bins if b[2] == 0]) / (self.obj.n_faces * N_YAW_BINS),
                     n_tilted_bins=len([b for b in self.pose_bins if b[2] > 0]), n_rest_states=len(self.rest_states), faces_down_visited=len({b[0] for b in self.pose_bins}),
-                    n_flip_events=self.n_flip_events, n_flip_transitions=len(self.flips),
+                    n_flip_events=self.n_flip_events, n_flip_transitions=len(self.flips), n_configs=len(self.configs),
                     mode_counts={m: sum(c for (p, pr, mm), c in self.cov.items() if mm == m) for m in MODES},
                     pair_counts={pr: sum(c for (p, pq), c in self.patch_pair.items() if pq == pr) for pr in PAIRS})
 
@@ -153,12 +179,12 @@ class ContactArchive:
                     snippets=[dict(actions=s["actions"].tolist(), family=s["family"], score=s["score"]) for s in self.snippets],
                     history=self.history, pose_bins={"|".join(map(str, k)): v for k, v in self.pose_bins.items()},
                     rest_states={"|".join(map(str, k)): v for k, v in self.rest_states.items()}, flips={"|".join(map(str, k)): v for k, v in self.flips.items()},
-                    n_flip_events=self.n_flip_events)
+                    n_flip_events=self.n_flip_events, n_configs=len(self.configs), object=self.obj.summary())
 
     @classmethod
-    def from_dict(cls, d: dict, semantic_only: bool = False) -> "ContactArchive":
-        """semantic_only: transfer the cube-surface / dynamics coverage but NOT the source effector's action snippets."""
-        a = cls(d["edge"])
+    def from_dict(cls, d: dict, semantic_only: bool = False, obj=None) -> "ContactArchive":
+        """semantic_only: transfer the object-surface / dynamics coverage but NOT the source effector's action snippets."""
+        a = cls(obj if obj is not None else d["edge"])
         for k, v in d["cov"].items():
             p, pr, m = k.split("|"); a.cov[(int(p), pr, m)] = v
         for k, v in d["trans"].items():

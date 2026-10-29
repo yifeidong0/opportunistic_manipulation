@@ -33,7 +33,7 @@ def targets(ts: TransitionSet, i):
 def fit_normalizers(wm: EnsembleWorldModel, ts: TransitionSet, rng, n=4096):
     i = ts.sample(min(n, len(ts.t_idx)), rng, rare_frac=0.3)
     s0, _, y = targets(ts, i)
-    scal, _, _ = features(s0, ts.action[i], wm.desc[s0["eff"]], wm.edge)
+    scal, _, _ = features(s0, ts.action[i], wm.desc[s0["eff"]], wm.obj)
     wm.in_mu = scal.mean(0); wm.in_sd = scal.std(0).clamp_min(1e-3)
     from opportunistic_play.models.features import N_OUT
     wm.out_mu = torch.zeros(N_OUT); wm.out_sd = torch.ones(N_OUT)
@@ -80,8 +80,9 @@ def train(dataset_dirs, out_dir, geometry=None, steps=3000, batch=512, unroll_k=
     if extra_replay_dirs:
         tr = tr + load_episodes(extra_replay_dirs)
     ts = TransitionSet(tr); vs = TransitionSet(va) if va else None
-    edge = float(json.loads((Path(dataset_dirs[0]) / "index.json").read_text())["manifest"]["cube"]["edge"])
-    wm = init if init is not None else EnsembleWorldModel(n_members=n_members, no_contact=no_contact, id_onehot=id_onehot, cube_edge=edge, seed=seed, width=width, depth=depth)
+    man = json.loads((Path(dataset_dirs[0]) / "index.json").read_text())["manifest"]
+    edge = float(man["cube"]["edge"]); obj_spec = man.get("object_spec") or dict(kind="box", size=[edge] * 3)
+    wm = init if init is not None else EnsembleWorldModel(n_members=n_members, no_contact=no_contact, id_onehot=id_onehot, cube_edge=edge, seed=seed, width=width, depth=depth, object_spec=obj_spec)
     if init is None:
         fit_normalizers(wm, ts, rng)
     opt = torch.optim.Adam(wm.parameters(), lr=lr)

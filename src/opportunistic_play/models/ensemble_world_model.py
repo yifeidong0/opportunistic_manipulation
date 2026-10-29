@@ -63,12 +63,14 @@ class EnsembleNet(nn.Module):
 
 
 class EnsembleWorldModel:
-    def __init__(self, n_members=5, width=256, depth=3, no_contact=False, id_onehot=False, cube_edge=0.057, seed=0, descriptors=None):
+    def __init__(self, n_members=5, width=256, depth=3, no_contact=False, id_onehot=False, cube_edge=0.057, seed=0, descriptors=None, object_spec=None):
+        from opportunistic_play.objects import ObjectModel
         torch.manual_seed(seed)
-        self.cfg = dict(n_members=n_members, width=width, depth=depth, no_contact=no_contact, id_onehot=id_onehot, cube_edge=cube_edge, seed=seed)
+        object_spec = object_spec or dict(kind="box", size=[cube_edge] * 3)
+        self.cfg = dict(n_members=n_members, width=width, depth=depth, no_contact=no_contact, id_onehot=id_onehot, cube_edge=cube_edge, seed=seed, object_spec=object_spec)
         self.n_members = n_members
         self.net = EnsembleNet(n_members, width, depth, id_onehot=id_onehot)
-        self.edge = cube_edge; self.no_contact = no_contact
+        self.obj = ObjectModel.from_spec(object_spec); self.edge = self.obj.size; self.no_contact = no_contact
         self.in_mu = torch.zeros(N_SCALAR); self.in_sd = torch.ones(N_SCALAR)
         self.out_mu = torch.zeros(N_OUT); self.out_sd = torch.ones(N_OUT)
         if descriptors is None:
@@ -85,7 +87,7 @@ class EnsembleWorldModel:
 
     def _prep(self, st, a):
         desc = self.desc[st["eff"]]
-        scal, pts, _ = features(st, a, desc, self.edge)
+        scal, pts, _ = features(st, a, desc, self.obj)
         if self.no_contact:
             scal = scal.clone(); scal[:, TOK_SLICE] = 0.0
         return ((scal - self.in_mu) / self.in_sd).clamp(-6.0, 6.0), pts, desc
@@ -115,12 +117,12 @@ class EnsembleWorldModel:
     def step(self, st, a, member: int, hard_modes=True):
         """hard_modes=True is the rollout / evaluation path (hard motion gate, argmax modes); False is the differentiable training path."""
         y, desc = self.predict_raw(st, a, member, hard=hard_modes)
-        return compose(st, a, y, desc, self.edge, hard_modes=hard_modes) + (y,)
+        return compose(st, a, y, desc, self.obj, hard_modes=hard_modes) + (y,)
 
     def step_members(self, st, a, hard_modes=True):
         """One step for a member-major flat batch (M*B)."""
         y, desc = self.predict_members(st, a, hard=hard_modes)
-        return compose(st, a, y, desc, self.edge, hard_modes=hard_modes) + (y,)
+        return compose(st, a, y, desc, self.obj, hard_modes=hard_modes) + (y,)
 
     @torch.no_grad()
     def rollout(self, state: dict, actions: np.ndarray) -> dict:

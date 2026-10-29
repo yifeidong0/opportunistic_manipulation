@@ -19,7 +19,7 @@ from opportunistic_play.envs.cube_scene import make_env
 from opportunistic_play.envs.effectors import EFFECTOR_IDS, EffectorGeometry
 from opportunistic_play.envs.robot_controller import DT, SafetyMonitor
 from opportunistic_play.play.candidate_generator import CandidateGenerator
-from opportunistic_play.play.collector import FLAT_QUATS
+from opportunistic_play.play.collector import rest_quats
 from opportunistic_play.planning.cem_mpc import CEMPlanner, RandomCandidatePolicy, StaticPolicy
 
 GOAL_CLASSES = {
@@ -27,10 +27,11 @@ GOAL_CLASSES = {
     "yaw180": [("z", 180.0)],
     "flip90": [("x", 90.0), ("x", -90.0), ("y", 90.0), ("y", -90.0)],
 }
-# held-out initial states: face-up class, yaw (deg), xy offset. Play uses random yaws / offsets; these specific values are fixed.
-EVAL_STARTS = [("white_up", 12.0, (0.01, -0.02)), ("red_up", -33.0, (-0.02, 0.015)), ("blue_up", 58.0, (0.015, 0.02)),
-               ("yellow_up", -77.0, (-0.015, -0.015)), ("green_up", 101.0, (0.0, 0.025)), ("orange_up", -140.0, (0.02, 0.0)),
-               ("white_up", 166.0, (-0.025, 0.01)), ("red_up", 41.0, (0.01, 0.01)), ("blue_up", -8.0, (-0.01, -0.025)), ("yellow_up", 125.0, (0.025, -0.01))]
+# held-out initial states: resting-face index (modulo the object's number of stable faces), yaw (deg), xy offset. Play uses random
+# yaws / offsets; these specific values are fixed. (For the cube: 0 red, 1 orange, 2 blue, 3 green, 4 white, 5 yellow face DOWN.)
+EVAL_STARTS = [(5, 12.0, (0.01, -0.02)), (1, -33.0, (-0.02, 0.015)), (3, 58.0, (0.015, 0.02)),
+               (4, -77.0, (-0.015, -0.015)), (2, 101.0, (0.0, 0.025)), (0, -140.0, (0.02, 0.0)),
+               (5, 166.0, (-0.025, 0.01)), (1, 41.0, (0.01, 0.01)), (3, -8.0, (-0.01, -0.025)), (4, 125.0, (0.025, -0.01))]
 
 
 def goal_set(n_starts: int, seed: int = 0):
@@ -45,8 +46,8 @@ def goal_set(n_starts: int, seed: int = 0):
     return trials
 
 
-def start_pose(trial):
-    q0 = wxyz_to_R(FLAT_QUATS[trial["start"]]); Rs = R.from_euler("z", trial["yaw_deg"], degrees=True) * q0
+def start_pose(trial, obj):
+    rq = list(rest_quats(obj).values()); q0 = wxyz_to_R(rq[int(trial["start"]) % len(rq)]); Rs = R.from_euler("z", trial["yaw_deg"], degrees=True) * q0
     p = np.array([-0.10 + trial["xy"][0], 0.0 + trial["xy"][1], 0.03])
     return p, R_to_wxyz(Rs), Rs
 
@@ -56,18 +57,18 @@ def goal_rotation_for(trial, Rs: R) -> R:
 
 
 def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_starts=10, max_actions=150, cfg=None, seed=0, video_every=0,
-             record_candidates_trials=2, step_spec=None, planner_cfg=None, verbose=True, label=None):
+             record_candidates_trials=2, step_spec=None, planner_cfg=None, verbose=True, label=None, object_spec=None, fixtures=None):
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(seed)
-    env = make_env(effector, step=fixture == "step", render=video_every > 0, step_spec=step_spec); u = env.unwrapped
-    g = EffectorGeometry(effector); edge = u.cube_edge
-    gen = CandidateGenerator(g, edge, horizon=15, step=None, rng=rng)
+    env = make_env(effector, step=fixture == "step", render=video_every > 0, step_spec=step_spec, object_spec=object_spec, fixtures=fixtures); u = env.unwrapped
+    g = EffectorGeometry(effector); edge = u.cube_edge; obj = u.obj
+    gen = CandidateGenerator(g, obj, horizon=15, step=None, rng=rng)
     mask = g.fixed_aperture is not None
     trials = goal_set(n_starts, seed=1234)
     results = []; vids = []; traces = []
     t_wall = time.time()
     for ti, tr in enumerate(trials):
-        p0, q0, Rs = start_pose(tr); R_goal = goal_rotation_for(tr, Rs)
+        p0, q0, Rs = start_pose(tr, obj); R_goal = goal_rotation_for(tr, Rs)
         u.set_start(p0, q0, 0.0); env.reset(seed=1000 + ti); gen.step = u.step_geometry()
         if policy == "cem":
             pl = CEMPlanner(wm, g, gen, archive, edge, u.step_geometry(), cfg=planner_cfg, rng=np.random.default_rng(seed * 1000 + ti), mask_jaw=mask,

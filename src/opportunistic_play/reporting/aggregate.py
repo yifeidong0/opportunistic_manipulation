@@ -96,6 +96,11 @@ def aggregate(runs: Path, site: Path):
                 T[d.name] = dict(play=play_metrics(d / "ds") if (d / "ds").exists() else dict(status="not_applicable"), wm=wm_metrics(d / "wm") if (d / "wm").exists() else dict(status="not_applicable"),
                                  eval=eval_metrics(d / "eval"))
             M["transfer"][tag] = T
+    v1 = runs / "v1_contactbins"                       # first play objective (contact bins only, no press-drag): baseline for the pose objective
+    if v1.exists():
+        for sd in sorted(v1.glob("s*")):
+            for d in sorted(sd.glob("ds_*")):
+                M["ablations"][f"v1_{sd.name}_{d.name[3:]}"] = dict(kind="play_v1", **play_metrics(d))
     ab = runs / "ablations"
     if ab.exists():
         for d in sorted(ab.iterdir()):

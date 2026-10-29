@@ -34,10 +34,24 @@ def cmd_inspect(a):
     print("teacher records:", [(t, (DEXCANVAS / t / "teacher_record.json").exists()) for t in DEFAULT_TRAJS])
 
 
+def _object_override(cfg, a):
+    """--object box:0.057 | box:0.05,0.07,0.05 | mesh:061_foam_brick overrides the config's object; --fixtures JSON overrides fixtures."""
+    if getattr(a, "object", None):
+        kind, _, arg = a.object.partition(":")
+        if kind == "box":
+            sz = [float(x) for x in arg.split(",")] if arg else [0.057]; sz = sz * 3 if len(sz) == 1 else sz
+            cfg["object"] = dict(kind="box", size=sz, mass=cfg.get("object", {}).get("mass", 0.1), name="box_%dx%dx%d" % tuple(int(round(1000 * v)) for v in sz))
+        else:
+            cfg["object"] = dict(kind="mesh", asset=arg, name=arg)
+    if getattr(a, "fixtures", None):
+        cfg["fixture_boxes"] = json.loads(a.fixtures)
+    return cfg
+
+
 def cmd_collect(a):
     from opportunistic_play.contacts.archive import ContactArchive
     from opportunistic_play.play.collector import PlayCollector
-    cfg = load_config(a.config)
+    cfg = _object_override(load_config(a.config), a)
     out = Path(a.out) if a.out else RESULTS / "datasets" / f"{a.effector}_{a.fixture}_{a.teacher}_{a.policy}_s{a.seed}"
     init_archive = None
     if a.init_archive:
@@ -65,7 +79,7 @@ def cmd_train(a):
 def cmd_eval(a):
     from opportunistic_play.contacts.archive import ContactArchive
     from opportunistic_play.planning.evaluation import run_eval
-    cfg = load_config(a.config) if a.config else {}
+    cfg = _object_override(load_config(a.config) if a.config else {}, a)
     wm = None
     if a.policy == "cem":
         if a.persistence:
@@ -74,14 +88,18 @@ def cmd_eval(a):
         else:
             from opportunistic_play.models.ensemble_world_model import EnsembleWorldModel
             wm = EnsembleWorldModel.load(a.checkpoint)
-    archive = ContactArchive.from_dict(json.loads(Path(a.archive).read_text())) if a.archive else None
+    archive = None
+    if a.archive:
+        from opportunistic_play.objects import ObjectModel
+        archive = ContactArchive.from_dict(json.loads(Path(a.archive).read_text()), obj=ObjectModel.from_spec(cfg.get("object")) if cfg.get("object") else None)
     pc = dict(cfg.get("mpc", {})); pc.pop("max_episode_actions", None)
     if a.horizon:
         pc["horizon"] = a.horizon
     if a.candidates:
         pc["candidates"] = a.candidates
     run_eval(a.effector, a.fixture, a.out, wm=wm, archive=archive, policy=a.policy, n_starts=a.eval_seeds, max_actions=a.max_actions or cfg.get("mpc", {}).get("max_episode_actions", 150),
-             cfg=cfg, seed=a.seed, video_every=a.video_every, step_spec=cfg.get("step_spec"), planner_cfg=pc, label=a.label, record_candidates_trials=a.record_trials)
+             cfg=cfg, seed=a.seed, video_every=a.video_every, step_spec=cfg.get("step_spec"), planner_cfg=pc, label=a.label, record_candidates_trials=a.record_trials,
+             object_spec=cfg.get("object"), fixtures=cfg.get("fixture_boxes"))
 
 
 def cmd_smoke(a):
@@ -138,7 +156,8 @@ def main(argv=None):
     p.add_argument("--fixture", default="no_step", choices=["no_step", "step"]); p.add_argument("--teacher", default="none", choices=["none", "contact_prior"])
     p.add_argument("--seed", type=int, default=0); p.add_argument("--steps", type=int, required=True); p.add_argument("--out", default=None)
     p.add_argument("--policy", default="contact_play", choices=["contact_play", "random_walk"]); p.add_argument("--init-archive", default=None); p.add_argument("--init-wm", default=None)
-    p.add_argument("--video-every", type=int, default=0); p.add_argument("--video-episodes", type=int, default=4); p.add_argument("--wm-refit-every", type=int, default=2500); p.add_argument("--wm-refit-steps", type=int, default=300); p.set_defaults(fn=cmd_collect)
+    p.add_argument("--video-every", type=int, default=0); p.add_argument("--video-episodes", type=int, default=4); p.add_argument("--wm-refit-every", type=int, default=2500); p.add_argument("--wm-refit-steps", type=int, default=300)
+    p.add_argument("--object", default=None, help="box:0.057 | box:sx,sy,sz | mesh:<ycb id>"); p.add_argument("--fixtures", default=None, help="JSON list of box fixtures"); p.set_defaults(fn=cmd_collect)
     p = sub.add_parser("train-wm"); p.add_argument("--dataset", nargs="+", required=True); p.add_argument("--out", required=True); p.add_argument("--seed", type=int, default=0)
     p.add_argument("--steps", type=int, default=None); p.add_argument("--unroll-k", type=int, default=None); p.add_argument("--config", default=None); p.add_argument("--no-contact", action="store_true")
     p.add_argument("--id-onehot", action="store_true"); p.add_argument("--replay", nargs="*", default=[]); p.add_argument("--init", default=None); p.set_defaults(fn=cmd_train)
@@ -146,7 +165,8 @@ def main(argv=None):
     p.add_argument("--archive", default=None); p.add_argument("--eval-seeds", type=int, default=10); p.add_argument("--out", required=True); p.add_argument("--config", default=None)
     p.add_argument("--policy", default="cem", choices=["cem", "random", "static"]); p.add_argument("--persistence", action="store_true"); p.add_argument("--seed", type=int, default=0)
     p.add_argument("--max-actions", type=int, default=None); p.add_argument("--video-every", type=int, default=0); p.add_argument("--horizon", type=int, default=None)
-    p.add_argument("--candidates", type=int, default=None); p.add_argument("--label", default=None); p.add_argument("--record-trials", type=int, default=2); p.set_defaults(fn=cmd_eval)
+    p.add_argument("--candidates", type=int, default=None); p.add_argument("--label", default=None); p.add_argument("--record-trials", type=int, default=2)
+    p.add_argument("--object", default=None); p.add_argument("--fixtures", default=None); p.set_defaults(fn=cmd_eval)
     for n, s in (("stage2", 2), ("stage3", 3)):
         p = sub.add_parser(n); p.add_argument("--config", required=True); p.add_argument("--smoke", action="store_true"); p.set_defaults(fn=lambda a, s=s: cmd_jobs(a, s))
     p = sub.add_parser("transfer"); p.add_argument("--source", default="jaw"); p.add_argument("--target", default="apple"); p.add_argument("--fixture", default="no_step")
