@@ -1,0 +1,20 @@
+# Substage 2: cross-effector, no fixture. Independent goal-free play per effector; shared geometry-conditioned WM vs separate WMs.
+substage: 2
+effectors: [jaw, box, apple]
+fixtures: [no_step]
+teacher: none
+play_budget_ticks: 10000
+play_candidates: 48
+play_horizon: 6
+play_execute: 2
+play_episode_ticks: 200
+play_uniform_frac: 0.2
+wm:
+  n_members: 5
+  width: 256
+  depth: 3
+  steps: 3000
+  batch: 512
+  unroll_k: 5
+mpc: {horizon: 15, execute: 2, candidates: 128, elites: 16, iterations: 4, max_episode_actions: 150}
+eval_starts_final: 10

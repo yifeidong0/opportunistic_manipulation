@@ -1,0 +1,21 @@
+# Substage 3: 3 effectors x {no_step, step}. Both fixture conditions get real play data; shared WM on all six conditions.
+substage: 3
+effectors: [jaw, box, apple]
+fixtures: [no_step, step]
+teacher: none
+step_spec: {height: 0.015, half_x: 0.08, half_y: 0.03, center_xy: [-0.10, 0.11], mu: 0.6, jitter_y: 0.01}
+play_budget_ticks: 6000
+play_candidates: 48
+play_horizon: 6
+play_execute: 2
+play_episode_ticks: 200
+play_uniform_frac: 0.2
+wm:
+  n_members: 5
+  width: 256
+  depth: 3
+  steps: 3000
+  batch: 512
+  unroll_k: 5
+mpc: {horizon: 15, execute: 2, candidates: 128, elites: 16, iterations: 4, max_episode_actions: 150}
+eval_starts_final: 10

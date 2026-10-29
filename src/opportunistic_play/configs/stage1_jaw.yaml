@@ -1,0 +1,28 @@
+# Substage 1: minimal feasibility. Bare jaw, no step, goal-free play -> jaw WM -> CEM-MPC face line-up.
+substage: 1
+effectors: [jaw]
+fixtures: [no_step]
+teacher: none                 # none | contact_prior
+play_budget_ticks: 10000      # control ticks (10 Hz) of goal-free play per condition
+play_candidates: 48
+play_horizon: 6
+play_execute: 2
+play_episode_ticks: 200
+play_uniform_frac: 0.2
+teacher_w0: 0.3
+wm:
+  n_members: 5
+  width: 256
+  depth: 3
+  steps: 3000
+  batch: 512
+  unroll_k: 5
+mpc:
+  horizon: 15
+  execute: 2
+  candidates: 128
+  elites: 16
+  iterations: 4
+  max_episode_actions: 150
+eval_starts_pilot: 10
+eval_starts_final: 10         # x 3 goal classes = 30 trials

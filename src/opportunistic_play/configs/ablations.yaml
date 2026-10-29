@@ -1,0 +1,11 @@
+# Controlled comparisons (IDs from the specification). Each entry names the collect / train / eval variants to run.
+ablations:
+  A0: {desc: "contact-targeted play vs TCP random walk", policies: [contact_play, random_walk], metric: "useful contact-transition bins per 1k actions"}
+  A1: {desc: "goal-free geometry + coverage/dynamics/uncertainty curriculum, no teacher", teacher: none}
+  A2: {desc: "A1 with the decaying DexCanvas contact prior", teacher: contact_prior}
+  A3: {desc: "coverage+dynamics vs coverage+dynamics+uncertainty", wm_refit_every: [0, 2500]}
+  A4: {desc: "shared contact-conditioned WM vs separate WMs", models: [shared, separate]}
+  A5: {desc: "shared WM vs shared no-contact WM", models: [shared, shared_no_contact]}
+  A6: {desc: "jaw -> apple transfer vs apple scratch at matched apple budgets", budgets: [0, 1000, 2500, 5000]}
+  A7: {desc: "transfer WM only vs archive only vs both", arms: [wm_only, archive_only, both, scratch]}
+  A8: {desc: "same effector with / without the low step", fixtures: [no_step, step]}

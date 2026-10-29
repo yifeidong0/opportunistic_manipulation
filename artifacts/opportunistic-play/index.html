@@ -1,0 +1,513 @@
+<title>Opportunistic Manipulation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky top nav + left TOC on wide screens; a single long-form page whose sections load measured data from data/*.json. */
+:root{
+  --bg:#f7f8f7; --bg2:#eef0ee; --ink:#1b1f23; --ink2:#4a5157; --muted:#7a8288; --line:#d9dddb;
+  --accent:#2a6f97; --jaw:#2a6f97; --box:#b7472a; --apple:#2e8b57; --teacher:#7d4ea3; --random:#9aa0a6; --step:#c96a1b;
+  --good:#2e8b57; --bad:#b7472a; --warn:#c9881b;
+  --white:#f2f2f2; --yellow:#f5c400; --red:#c8141a; --orange:#f07a12; --blue:#0a47b8; --green:#13a04a;
+  --display:"Source Serif 4", Georgia, "Times New Roman", serif; --body:"Source Sans 3", "Helvetica Neue", Arial, sans-serif; --mono:"JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#15181b; --bg2:#1e2226; --ink:#e8eaec; --ink2:#b9bfc4; --muted:#8a9197; --line:#333a40; --accent:#6aa9cf; --jaw:#6aa9cf; --box:#e0785a; --apple:#58b47e; --teacher:#b08ad6; --random:#6f767c; --step:#e4934a; --good:#58b47e; --bad:#e0785a; --warn:#e0a84a; color-scheme:dark } }
+:root[data-theme="dark"]{ --bg:#15181b; --bg2:#1e2226; --ink:#e8eaec; --ink2:#b9bfc4; --muted:#8a9197; --line:#333a40; --accent:#6aa9cf; --jaw:#6aa9cf; --box:#e0785a; --apple:#58b47e; --teacher:#b08ad6; --random:#6f767c; --step:#e4934a; --good:#58b47e; --bad:#e0785a; --warn:#e0a84a; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;margin:0}
+a{color:var(--accent)}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0 0 .4em;line-height:1.15}
+h1{font-size:clamp(34px,5vw,54px);font-weight:600}
+h2{font-size:clamp(24px,3vw,32px);font-weight:600;margin-top:0}
+h3{font-size:20px;font-weight:600}
+h4{font-size:17px;font-family:var(--body);font-weight:600}
+p,li{max-width:70ch}
+code,.mono{font-family:var(--mono);font-size:.88em}
+pre{background:var(--bg2);border:1px solid var(--line);padding:12px 14px;overflow-x:auto;border-radius:4px;font-family:var(--mono);font-size:13px;line-height:1.45}
+.eyebrow{font-family:var(--body);text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--muted);font-weight:600}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+nav.top .in{display:flex;gap:4px 18px;align-items:center;flex-wrap:wrap;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+nav.top .brand{font-family:var(--display);font-weight:600;font-size:17px;margin-right:auto}
+nav.top a{color:var(--ink2);text-decoration:none;font-size:14px}
+nav.top a:hover{color:var(--accent)}
+.shell{display:grid;grid-template-columns:1fr;gap:28px;max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 60px}
+@media (min-width:1100px){.shell{grid-template-columns:220px minmax(0,1fr)}}
+aside.toc{display:none}
+@media (min-width:1100px){aside.toc{display:block;position:sticky;top:60px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;padding-top:28px;font-size:13.5px}}
+aside.toc a{display:block;color:var(--ink2);text-decoration:none;padding:3px 0 3px 10px;border-left:2px solid var(--line)}
+aside.toc a.on{border-left-color:var(--accent);color:var(--accent)}
+main{min-width:0}
+section{padding-block:40px 8px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.hero{padding-block:40px 24px}
+.hero .grid{display:grid;grid-template-columns:1fr;gap:24px}
+@media (min-width:900px){.hero .grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}}
+.tag{font-family:var(--display);font-size:clamp(18px,2.2vw,24px);color:var(--ink2);font-style:italic;margin:.2em 0 .8em}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-block;border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:4px;font-size:14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--ink2);margin-top:6px;max-width:none}
+video,img{max-width:100%;display:block;border-radius:4px;background:var(--bg2)}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;letter-spacing:.02em;border:1px solid var(--line);color:var(--ink2);background:var(--bg2)}
+.pill.real{border-color:var(--good);color:var(--good)}
+.pill.pred{border-color:var(--teacher);color:var(--teacher)}
+.pill.ok{background:var(--good);color:#fff;border-color:var(--good)}
+.pill.fail{background:var(--bad);color:#fff;border-color:var(--bad)}
+.pill.notrun{border-style:dashed}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink2);font-size:13px}
+td.num,th.num{text-align:right}
+.two{display:grid;grid-template-columns:1fr;gap:22px}
+@media (min-width:860px){.two{grid-template-columns:1fr 1fr}}
+.three{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:860px){.three{grid-template-columns:repeat(3,1fr)}}
+.card{border:1px solid var(--line);border-radius:6px;padding:14px 16px;background:var(--bg)}
+.callout{border-left:3px solid var(--accent);padding:8px 14px;background:var(--bg2);margin:14px 0}
+.verdict{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:860px){.verdict{grid-template-columns:repeat(3,1fr)}}
+.verdict .card h4{margin-bottom:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+.tabs button{border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:7px 12px;border-radius:4px;cursor:pointer;font:inherit;font-size:14px}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tabs button:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stat{font-family:var(--mono);font-size:13px;color:var(--ink2)}
+.stat b{color:var(--ink);font-weight:500}
+.chart{width:100%;overflow-x:auto}
+.chart svg{display:block;max-width:100%;height:auto;font-family:var(--body)}
+.chart text{fill:var(--ink2);font-size:11px}
+.chart .axis line,.chart .axis path{stroke:var(--line)}
+.chart .grid line{stroke:var(--line);stroke-dasharray:2 3}
+.chart .title{fill:var(--ink);font-size:13px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2);margin:6px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+.scene{position:relative;perspective:900px;width:260px;height:260px;margin:0 auto;touch-action:none;cursor:grab}
+.cube{position:relative;width:120px;height:120px;transform-style:preserve-3d;margin:70px auto}
+.face{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;background:#111;border-radius:6px;backface-visibility:hidden}
+.face i{display:block;border-radius:3px}
+.ghost .face{opacity:.35}
+.cubewrap{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+@media (min-width:860px){.cubewrap{grid-template-columns:300px 1fr}}
+input[type=range]{width:100%}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--ink2);margin:8px 0}
+.note{font-size:13px;color:var(--muted)}
+.faq details{border-top:1px solid var(--line);padding:10px 0}
+.faq summary{cursor:pointer;font-weight:600;font-family:var(--body)}
+.dist{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:860px){.dist{grid-template-columns:1fr 1fr}}
+.dist .card h4{color:var(--ink2);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv b{font-weight:600;color:var(--ink2)}
+.sec-note{font-size:13px;color:var(--muted);margin-top:-4px}
+@media (prefers-reduced-motion: reduce){.cube{transition:none !important}}
+</style>
+
+<nav class="top"><div class="in">
+  <span class="brand">Opportunistic Manipulation</span>
+  <a href="#verdict">Verdict</a><a href="#question">Question</a><a href="#pipeline">Pipeline</a><a href="#stages">Stages</a><a href="#cube-section">Cube</a><a href="#play">Play</a><a href="#wm">World model</a><a href="#mpc">MPC</a><a href="#results">Results</a><a href="#failures">Failures</a><a href="#repro">Reproduce</a><a href="#faq">FAQ</a>
+</div></nav>
+
+<div class="shell">
+<aside class="toc" id="toc"></aside>
+<main>
+
+<section class="hero" id="top">
+  <div class="grid">
+    <div>
+      <div class="eyebrow">Simulation feasibility study · xArm7 + parallel jaw · YCB sugar box · YCB apple</div>
+      <h1>Opportunistic Manipulation</h1>
+      <p class="tag">Learning what simple effectors can do through contact-rich play.</p>
+      <p>Given an effector that is <em>prescribed</em> (a bare parallel jaw, or a YCB box or apple held rigidly in that jaw), can a robot discover contact-rich movements that reorient a six-colour cube the way a multifingered hand would, from goal-free play, one shared world model, and model-predictive control, and how much of that contact knowledge transfers to an effector it has never held?</p>
+      <p class="mono" style="color:var(--ink2);font-size:14px">goal-free contact play → geometry-conditioned world model → CEM-MPC (goal enters only here)</p>
+      <div class="btns">
+        <a class="btn primary" href="#results">Measured results</a>
+        <a class="btn" href="#repro">Reproduce</a>
+        <a class="btn" href="https://arxiv.org/abs/2610.22340" target="_blank" rel="noopener">PlayPolicy (He et al. 2026), the reference pipeline</a>
+      </div>
+      <p class="note" id="hero-status">Loading measured data…</p>
+    </div>
+    <figure id="hero-media"><div class="card">Representative clip loads from the measured runs.</div></figure>
+  </div>
+</section>
+
+<section id="verdict">
+  <div class="eyebrow">Executive verdict</div>
+  <h2 id="verdict-h">What this study found</h2>
+  <div class="verdict" id="verdict-cards"></div>
+  <div class="callout" id="verdict-text"></div>
+  <p class="sec-note">Every number on this page is read from <code>data/metrics.json</code>, generated from the logged runs. Cells that did not run say so.</p>
+</section>
+
+<section id="question">
+  <div class="eyebrow">Research question</div>
+  <h2>One falsifiable hypothesis, and how it differs from PlayPolicy</h2>
+  <p><strong>Hypothesis.</strong> Object-centric contact-transition knowledge (where on the cube, which contact pair, which contact mode, what the cube did) collected by one simple effector improves the exploration efficiency and the downstream model-predictive success of a <em>geometrically incompatible</em> effector on the same object, when the knowledge is stored as cube-surface coverage bins and a geometry-conditioned dynamics model rather than as motions.</p>
+  <p><strong>Falsified if</strong> a jaw-pretrained archive and world model give no measurable gain in apple sample efficiency over apple play from scratch at matched apple interaction budgets, or if pooled training does not beat per-effector models at matched per-effector data.</p>
+  <div class="dist">
+    <div class="card"><h4>PlayPolicy · Dexterity from Supervised Play</h4>
+      <ul><li>Human play teleoperation → goal-free play policy (behaviour cloning) → autonomous play</li><li>Action-conditioned world model (diffusion forcing) on one dexterous hand</li><li>Play-proposal MPC; optional distillation to a policy</li><li>Dexterity comes from the hand's own fingers</li></ul>
+      <p class="note">He, Dou, Aloimonos, Malik, Sharma, Liu. <a href="https://arxiv.org/abs/2610.22340" target="_blank" rel="noopener">arXiv:2610.22340</a> · <a href="https://play-policy.github.io/" target="_blank" rel="noopener">project page</a>. The skeleton play → world model → MPC is shared; it is not the claim here.</p></div>
+    <div class="card"><h4>This study · Contact-guided play across simple effectors</h4>
+      <ul><li>No human or multifinger demonstrations needed: play is driven by novelty of <em>object-centric contact transitions</em>; a multifinger teacher is an optional, decaying density over where/how the cube was touched</li><li>One small state-based ensemble shared across effectors, conditioned on effector surface geometry and contact tokens</li><li>Effectors are prescribed (jaw, held box, held apple); the robot never chooses one; a low step is an optional extrinsic contact</li><li>The tested claim: transfer of contact-transition knowledge between incompatible effector geometries</li></ul></div>
+  </div>
+</section>
+
+<section id="pipeline">
+  <div class="eyebrow">Pipeline</div>
+  <h2>Contact acquisition → coverage → shared world model → CEM-MPC</h2>
+  <div class="chart" style="max-width:980px">
+  <svg viewBox="0 0 980 300" role="img" aria-label="Pipeline diagram: goal-free contact play per effector feeds a contact and transition archive and a shared geometry-conditioned world model; CEM-MPC receives the goal; an optional dashed teacher prior feeds play; a transfer arrow carries jaw archive and model to apple or box play.">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink2)"/></marker>
+    <marker id="ard" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--teacher)"/></marker></defs>
+    <g font-size="12">
+      <rect x="20" y="120" width="170" height="78" rx="6" fill="var(--bg2)" stroke="var(--ink2)"/>
+      <text x="105" y="145" text-anchor="middle" class="title">Contact-guided play</text>
+      <text x="105" y="163" text-anchor="middle">one prescribed effector</text>
+      <text x="105" y="179" text-anchor="middle">acquisition → diversity → dynamics</text>
+      <rect x="20" y="20" width="170" height="60" rx="6" fill="none" stroke="var(--teacher)" stroke-dasharray="5 4"/>
+      <text x="105" y="44" text-anchor="middle" fill="var(--teacher)">optional teacher contact prior</text>
+      <text x="105" y="62" text-anchor="middle" fill="var(--teacher)">decays to 0, removable</text>
+      <line x1="105" y1="80" x2="105" y2="118" stroke="var(--teacher)" stroke-dasharray="5 4" marker-end="url(#ard)"/>
+      <rect x="20" y="230" width="170" height="50" rx="6" fill="none" stroke="var(--ink2)"/>
+      <text x="105" y="251" text-anchor="middle">geometry rules: faces, clearance,</text><text x="105" y="267" text-anchor="middle">feasible actions (no goal)</text>
+      <line x1="105" y1="230" x2="105" y2="200" stroke="var(--ink2)" marker-end="url(#ar)"/>
+      <line x1="190" y1="159" x2="248" y2="159" stroke="var(--ink2)" marker-end="url(#ar)"/>
+      <rect x="250" y="110" width="190" height="98" rx="6" fill="var(--bg2)" stroke="var(--ink2)"/>
+      <text x="345" y="134" text-anchor="middle" class="title">Transition + contact archive</text>
+      <text x="345" y="152" text-anchor="middle">54 cube patches × pair × mode</text>
+      <text x="345" y="168" text-anchor="middle">mode transitions, Δrotation bins</text>
+      <text x="345" y="184" text-anchor="middle">action snippets that made contact</text>
+      <text x="345" y="200" text-anchor="middle" fill="var(--jaw)">jaw/none  <tspan fill="var(--box)">box/none</tspan>  <tspan fill="var(--apple)">apple/none</tspan></text>
+      <line x1="440" y1="159" x2="498" y2="159" stroke="var(--ink2)" marker-end="url(#ar)"/>
+      <rect x="500" y="110" width="200" height="98" rx="6" fill="var(--bg2)" stroke="var(--ink2)"/>
+      <text x="600" y="134" text-anchor="middle" class="title">Shared world model</text>
+      <text x="600" y="152" text-anchor="middle">ensemble of 5, cube-frame residuals</text>
+      <text x="600" y="168" text-anchor="middle">inputs: effector surface points,</text>
+      <text x="600" y="184" text-anchor="middle">table/step geometry, contact tokens</text>
+      <text x="600" y="200" text-anchor="middle">never sees a goal</text>
+      <line x1="700" y1="159" x2="758" y2="159" stroke="var(--ink2)" marker-end="url(#ar)"/>
+      <rect x="760" y="110" width="200" height="98" rx="6" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="860" y="134" text-anchor="middle" class="title">CEM-MPC</text>
+      <text x="860" y="152" text-anchor="middle">propose → predict → score → execute</text>
+      <text x="860" y="168" text-anchor="middle">desired top + front colour</text>
+      <text x="860" y="184" text-anchor="middle">closed loop on real physics</text>
+      <text x="860" y="200" text-anchor="middle" fill="var(--accent)">the only place the goal enters</text>
+      <path d="M345 110 C 345 60, 600 60, 600 110" fill="none" stroke="var(--ink2)" marker-end="url(#ar)"/>
+      <text x="472" y="62" text-anchor="middle">50 % recent / 50 % rare-event replay</text>
+      <path d="M440 190 C 470 250, 300 250, 190 240" fill="none" stroke="var(--apple)" stroke-dasharray="6 3" marker-end="url(#ar)"/>
+      <text x="330" y="262" text-anchor="middle" fill="var(--apple)">transfer: jaw archive bins + jaw model → apple / box play (no jaw motions)</text>
+      <path d="M600 208 C 600 250, 820 290, 860 208" fill="none" stroke="var(--ink2)" stroke-dasharray="2 3" marker-end="url(#ar)"/>
+      <text x="740" y="286" text-anchor="middle">uncertainty: bonus in play, risk penalty in MPC</text>
+    </g>
+  </svg></div>
+</section>
+
+<section id="stages">
+  <div class="eyebrow">Experimental matrix</div>
+  <h2>Three substages, one prescribed effector per run</h2>
+  <p>Stage 1 asks whether a bare jaw plus the table can reorient the cube at all. Stage 2 adds two physically different held effectors and a pooled world model. Stage 3 adds an optional 15 mm step as extrinsic contact, giving a 3 × 2 factorial. No run ever switches effector; the <em>dataset</em> spans effectors, an <em>execution episode</em> does not.</p>
+  <div class="tabs" id="stage-tabs"><button class="on" data-s="s1">Stage 1 · jaw, no step</button><button data-s="s2">Stage 2 · jaw / box / apple</button><button data-s="s3">Stage 3 · × step</button></div>
+  <div id="stage-body"></div>
+</section>
+
+<section id="cube-section">
+  <div class="eyebrow">Task object</div>
+  <h2>The six-face cube and the face line-up goals</h2>
+  <div class="cubewrap">
+    <div>
+      <div class="scene" id="scene"><div class="cube" id="cube3d"></div></div>
+      <div class="ctrl"><label><input type="checkbox" id="spin" checked> auto-orbit</label><label><input type="checkbox" id="showgoal"> show goal (ghost)</label></div>
+      <div class="ctrl"><span>goal class:</span><select id="goalsel"><option value="yaw90">yaw-90</option><option value="yaw180">yaw-180</option><option value="flipx">flip-90 about x</option><option value="flipy">flip-90 about y</option></select><button class="btn" id="setstart" type="button">use current pose as start</button></div>
+      <div class="stat" id="cube-stat"></div>
+    </div>
+    <div>
+      <p>One rigid body, 57 mm edge, 100 g, friction 0.6. Body-frame axes map to colours: <b style="color:var(--red)">+x red</b>, <b style="color:var(--orange)">−x orange</b>, <b style="color:var(--blue)">+y blue</b>, <b style="color:var(--green)">−y green</b>, <b>+z white</b>, <b style="color:var(--yellow)">−z yellow</b>. Opposite pairs white/yellow, red/orange, blue/green. The 3 × 3 stickers and grid are visual only; the physics object is a single box.</p>
+      <p>A goal is a full world orientation <code>R_goal</code>, described by its top and front colour (front = the face toward world −y, the camera side). The error is the geodesic angle on SO(3) and is <em>not</em> quotiented by the cube's 24 symmetries: a 90° yaw of a white-up cube counts as 90° although white still faces up. Success: error ≤ 30° (secondary ≤ 15°) held for 0.3 s with the cube on the table.</p>
+      <p>Drag the cube to orbit it; the readout shows which colour is up and which is in front. Pick a goal class and show the ghost to see the target orientation relative to the current pose: yaw-90 and yaw-180 keep the top colour, flip-90 brings a side colour on top.</p>
+      <div class="media-grid" id="cube-renders"></div>
+      <p class="note">Rendered simulation screenshots of the actual scene before any learning (gate G0). The white face is up and green faces the camera in the default start pose, matching the map above.</p>
+    </div>
+  </div>
+</section>
+
+<section id="play">
+  <div class="eyebrow">Goal-free play</div>
+  <h2>Exploration measured in object-centric contact transitions</h2>
+  <p>The play controller proposes short action sequences from generic motion families (approach a cube patch with any effector face that keeps the gripper upright, tangential and radial pushes, twists, sweeps, retract-and-recontact, perturbed archived snippets, bounded random) and picks by novelty of the resulting contact bins and, once an ensemble exists, by predicted cube response and ensemble disagreement. Free-space motion earns nothing. Modes are <em>inferred</em> from kinematics and normal impulses (impact, sticking, sliding, pivoting, rolling, release, unknown), not measured with tactile sensing.</p>
+  <div class="two">
+    <figure><div class="chart" id="occ-chart"></div><figcaption id="occ-cap"></figcaption></figure>
+    <figure><div class="chart" id="playbars"></div><figcaption>Per-condition interaction statistics from the logged play (ticks = 0.1 s). Random walk (A0): uniformly random bounded TCP actions, same action interface.</figcaption></figure>
+  </div>
+  <div class="two" style="margin-top:18px">
+    <figure id="fig-patch"></figure>
+    <figure id="fig-modes"></figure>
+  </div>
+  <h3 style="margin-top:22px">Play clips (real physics, goal-free)</h3>
+  <div class="media-grid" id="play-videos"></div>
+</section>
+
+<section id="wm">
+  <div class="eyebrow">World model</div>
+  <h2>Predicted versus real cube orientation</h2>
+  <p>Open-loop rollouts of the ensemble along a logged play episode, with the logged actions. Left: the real cube. Right: the ensemble-mean prediction, with each member's orientation as a thin ghost. The readout gives the rotation error per step. Clips are from the training distribution of each model and are illustrations; the held-out numbers are in the chart.</p>
+  <div class="tabs" id="wm-tabs"></div>
+  <div class="cubewrap" style="grid-template-columns:1fr">
+    <div class="two">
+      <div><div class="eyebrow">real (simulator)</div><div class="scene" style="width:220px;height:220px"><div class="cube" id="cube-real" style="margin:50px auto"></div></div></div>
+      <div><div class="eyebrow">predicted (ensemble mean + members)</div><div class="scene" style="width:220px;height:220px"><div class="cube ghost" id="cube-members" style="margin:50px auto;position:absolute;left:0;right:0"></div><div class="cube" id="cube-pred" style="margin:50px auto"></div></div></div>
+    </div>
+    <div><input type="range" id="wm-slider" min="1" max="15" value="1" aria-label="prediction step"><div class="stat" id="wm-stat"></div></div>
+  </div>
+  <div class="two" style="margin-top:18px">
+    <figure><div class="chart" id="wm-chart"></div><figcaption>Held-out open-loop rotation error versus horizon on real physics trajectories (episode-level split). Dotted: no-motion persistence baseline on the same windows. A model is only useful where it lies below its dotted line.</figcaption></figure>
+    <figure><div class="tbl" id="wm-table"></div><figcaption>Held-out errors stratified by effector × fixture (5- and 15-step horizons, mean degrees) and by the robot-contact mode at the window start.</figcaption></figure>
+  </div>
+</section>
+
+<section id="mpc">
+  <div class="eyebrow">Planning</div>
+  <h2>One replanning step: propose, predict, score, execute</h2>
+  <p>Recorded from the closed-loop evaluation: at each replanning step the CEM population is seeded from archived play snippets, geometry-feasible contact candidates and perturbations of the previous solution; the ensemble predicts every candidate's cube trajectory; the cost is the minimum predicted orientation error over the 1.5 s horizon plus hold, action, risk and uncertainty terms; the first two actions of the best candidate are executed in the real simulator. The plot shows the five best candidates' <em>predicted</em> error curves at the selected step, the chosen one, and the <em>real</em> error that followed.</p>
+  <div class="tabs" id="mpc-tabs"></div>
+  <div class="two">
+    <figure><div class="chart" id="mpc-chart"></div><figcaption id="mpc-cap"></figcaption></figure>
+    <figure id="mpc-video"></figure>
+  </div>
+  <div class="ctrl"><span>replanning step</span><input type="range" id="mpc-slider" min="0" max="0" value="0" aria-label="replanning step" style="max-width:400px"></div>
+</section>
+
+<section id="results">
+  <div class="eyebrow">Results</div>
+  <h2>Closed-loop success in the real simulator, with the controls</h2>
+  <p>30 trials per cell (10 fixed held-out starts × yaw-90, yaw-180, flip-90), 150 actions (15 s) each. Bars are SR@30° with Wilson 95 % intervals. These are exploratory rates; no statistical significance is claimed at n = 30.</p>
+  <figure><div class="chart" id="sr-chart"></div><figcaption id="sr-cap"></figcaption></figure>
+  <h3 style="margin-top:22px">All evaluated cells</h3>
+  <div class="tbl" id="res-table"></div>
+  <h3 style="margin-top:22px">Critical comparisons</h3>
+  <div class="three" id="ablation-cards"></div>
+  <h3 style="margin-top:22px">Transfer: jaw → apple at matched apple budgets</h3>
+  <p>The primary figure of the study. x-axis: apple play ticks (new-effector interactions). Pretrained arms additionally consumed the 10 000 jaw ticks shown as source cost. n = 0 is a zero-shot, out-of-distribution diagnostic, not an in-distribution result.</p>
+  <figure><div class="chart" id="tr-chart"></div><figcaption id="tr-cap"></figcaption></figure>
+  <h3 style="margin-top:22px">Evaluation clips</h3>
+  <div class="media-grid" id="eval-videos"></div>
+</section>
+
+<section id="failures">
+  <div class="eyebrow">Failures and limitations</div>
+  <h2>What did not work, and what this study cannot say</h2>
+  <div id="failure-text"></div>
+  <ul>
+    <li><b>Simulation only.</b> CPU PhysX, convex-hull collision for the held YCB objects (the apple's stem dimple is lost), rigid attachment by a fixed joint. Nothing here establishes sim-to-real transfer.</li>
+    <li><b>Inferred contact modes.</b> PhysX reports normal impulses only; sticking/sliding/pivoting/rolling are kinematic inferences with a confidence; ambiguous frames are labelled unknown and excluded from high-confidence coverage.</li>
+    <li><b>Effector geometry enters as 96 surface points.</b> Local effects (apple rolling on the cube, the long sugar box levering) are learned per geometry; the shared model claims only shared cube physics and contact-response structure.</li>
+    <li><b>Data budgets are small</b> (6 000–10 000 ticks per condition, one play seed); comparisons use one training seed unless stated. Unrun ablations are marked as such.</li>
+    <li><b>The shared model sees three times the total data</b> of a separate model; the matched quantity is per-effector data, and the transfer experiment reports both new-effector and total interactions.</li>
+  </ul>
+</section>
+
+<section id="repro">
+  <div class="eyebrow">Reproduce</div>
+  <h2>Commands, paths and provenance</h2>
+  <div class="kv" id="prov"></div>
+  <pre id="cmds">source ~/miniconda3/etc/profile.d/conda.sh && conda activate opman && export PYTHONPATH=src
+python -m opportunistic_play.cli inspect
+python -m opportunistic_play.cli smoke --config src/opportunistic_play/configs/stage1_jaw.yaml
+# Stage 1
+python -m opportunistic_play.cli collect --config src/opportunistic_play/configs/stage1_jaw.yaml --effector jaw --fixture no_step --teacher none --seed 0 --steps 10000 --out results/oplay/s1/ds_jaw_no_step --video-every 2
+python -m opportunistic_play.cli train-wm --config src/opportunistic_play/configs/stage1_jaw.yaml --dataset results/oplay/s1/ds_jaw_no_step --out results/oplay/s1/wm_jaw_no_step --seed 0
+python -m opportunistic_play.cli eval-mpc --config src/opportunistic_play/configs/stage1_jaw.yaml --checkpoint results/oplay/s1/wm_jaw_no_step --effector jaw --fixture no_step --archive results/oplay/s1/ds_jaw_no_step/archive.json --eval-seeds 10 --out results/oplay/s1/eval_jaw_no_step_cem --video-every 2
+# Stage 2 / 3 job lists: jobs/oplay_collect.txt, jobs/oplay_wm.txt, jobs/oplay_eval.txt (run through scripts/guard/queue.py)
+python -m opportunistic_play.cli transfer --source jaw --target apple --fixture no_step --budgets 0,1000,2500,5000
+python -m opportunistic_play.cli aggregate --runs results/oplay --site artifacts/opportunistic-play/data
+python -m opportunistic_play.reporting.build_site
+python -m pytest src/opportunistic_play/tests -q
+# try the environment yourself (interactive SAPIEN window, keyboard teleop / autonomous play / MPC)
+python -m opportunistic_play.cli viewer --effector apple --fixture step
+python -m opportunistic_play.cli viewer --effector jaw --policy mpc --checkpoint results/oplay/s1/wm_jaw_no_step --archive results/oplay/s1/ds_jaw_no_step/archive.json
+python -m opportunistic_play.cli wm-rollout --checkpoint results/oplay/s1/wm_jaw_no_step --dataset results/oplay/s1/ds_jaw_no_step --episode 40 --t0 30 --out results/oplay/rollouts/demo</pre>
+  <h3>References</h3>
+  <ul>
+    <li>B. He, Y. Dou, Y. Aloimonos, J. Malik, A. Sharma, R. Liu. <i>PlayPolicy: Dexterity from Supervised Play</i>. arXiv:2610.22340, 2026. <a href="https://arxiv.org/abs/2610.22340" target="_blank" rel="noopener">arxiv.org/abs/2610.22340</a> · <a href="https://play-policy.github.io/" target="_blank" rel="noopener">play-policy.github.io</a></li>
+    <li>B. Calli, A. Singh, A. Walsman, S. Srinivasa, P. Abbeel, A. M. Dollar. <i>The YCB Object and Model Set: Towards Common Benchmarks for Manipulation Research</i>. ICAR 2015. <a href="https://www.ycbbenchmarks.com/" target="_blank" rel="noopener">ycbbenchmarks.com</a> (assets: ManiSkill copy of the google_16k scans, 004_sugar_box, 013_apple)</li>
+    <li>DexCanvas (Dex-GEM), human hand-object demonstrations replayed with MANO hands, used only as a contact-location prior. <a href="https://huggingface.co/datasets/Dex-GEM/DexCanvas" target="_blank" rel="noopener">huggingface.co/datasets/Dex-GEM/DexCanvas</a></li>
+    <li>SAPIEN 3.0.3 / ManiSkill 3.0.1 (PhysX CPU). <a href="https://maniskill.readthedocs.io/" target="_blank" rel="noopener">maniskill.readthedocs.io</a></li>
+  </ul>
+  <p class="note">Feasibility tests in simulation; they do not establish sim-to-real transfer. Report: <code>docs/opportunistic_play/RESULTS.md</code>, method: <code>docs/opportunistic_play/METHOD.md</code>, failures: <code>docs/opportunistic_play/FAILURES.md</code>.</p>
+</section>
+
+<section id="faq" class="faq">
+  <div class="eyebrow">FAQ</div>
+  <h2>Questions a reviewer would ask</h2>
+  <details open><summary>Is this just PlayPolicy with a gripper?</summary><p>The skeleton play → world model → MPC is the same and is not claimed as novel. The tested difference is (i) play driven by object-centric contact-transition novelty with no demonstrations, (ii) one geometry- and contact-conditioned model shared across incompatible effectors, (iii) a measured transfer curve from one effector's play to another, and (iv) prescribed simple effectors with an optional extrinsic contact. If the transfer curve shows no gain, that is the result.</p></details>
+  <details><summary>Does the robot pick the best tool?</summary><p>No. Each run is assigned one effector and one fixture condition. There is no tool selection, switching or optimisation anywhere in these experiments.</p></details>
+  <details><summary>Does play ever see the goal?</summary><p>No. The play modules contain no goal, reward or orientation target (checked by a unit test that scans the source). The goal enters only in the MPC cost. Evaluation starts and goals are a fixed set never used during play.</p></details>
+  <details><summary>Could the world model cheat with future contacts?</summary><p>Its inputs are the current state, the action, the effector surface points and the current observed contact tokens. During rollouts the next tokens are derived from the predicted geometry and predicted modes; the simulator is never queried during planning (unit test).</p></details>
+  <details><summary>Why is the teacher optional?</summary><p>The optional prior is a kernel density over where and how five human DexCanvas cube demonstrations touched the cube, scaled to this cube, decaying to zero by half the budget. It never provides hand trajectories, gripper targets or goals. It stays in the pipeline only if the matched comparison shows a robust gain; the result is on this page either way.</p></details>
+  <details><summary>Why 30 trials and why Wilson intervals?</summary><p>Each cell runs 10 declared held-out starts × 3 goal classes. At n = 30 a rate has a wide interval, so bars carry Wilson 95 % intervals and the page avoids significance language.</p></details>
+  <details><summary>Can I try the environment?</summary><p>Yes: <code>python -m opportunistic_play.cli viewer --effector apple --fixture step</code> opens a SAPIEN window with keyboard teleop of the same bounded action interface; <code>--policy play</code> runs the goal-free controller, <code>--policy mpc</code> the planner with a checkpoint. See Reproduce.</p></details>
+</section>
+
+</main></div>
+
+<script>
+(async function(){
+const $=s=>document.querySelector(s); const el=(t,a={},...c)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(a)){if(k==='class')e.className=v;else if(k==='html')e.innerHTML=v;else e.setAttribute(k,v);}for(const x of c){if(x==null)continue;e.append(x.nodeType?x:document.createTextNode(x));}return e;};
+const COL={jaw:'var(--jaw)',box:'var(--box)',apple:'var(--apple)',teacher:'var(--teacher)',random:'var(--random)',step:'var(--step)'};
+const FACES={'+x':'var(--red)','-x':'var(--orange)','+y':'var(--blue)','-y':'var(--green)','+z':'var(--white)','-z':'var(--yellow)'};
+const NAMES={'+x':'red','-x':'orange','+y':'blue','-y':'green','+z':'white','-z':'yellow'};
+const fmt=(x,d=1)=>x==null||Number.isNaN(x)?'—':(+x).toFixed(d);
+const pct=x=>x==null?'—':Math.round(100*x)+'%';
+async function getJ(p){try{const r=await fetch(p);if(!r.ok)return null;return await r.json();}catch(e){return null;}}
+const M=await getJ('data/metrics.json'); const MD=await getJ('data/media.json')||{};
+if(!M){$('#hero-status').textContent='data/metrics.json is missing: no measured results are shown.';return;}
+$('#hero-status').textContent='Generated from logged runs at repository commit '+(M.git_commit||'?')+'. Stages: '+Object.entries(M.stages).map(([k,v])=>k+' '+v.status).join(', ')+'.';
+
+// ---------- TOC
+const toc=$('#toc'); document.querySelectorAll('main section').forEach(s=>{const h=s.querySelector('h2,h1');if(!h)return;toc.append(el('a',{href:'#'+s.id},h.textContent));});
+const links=[...toc.querySelectorAll('a')]; const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));}})},{rootMargin:'-20% 0px -70% 0px'}); document.querySelectorAll('main section').forEach(s=>io.observe(s));
+
+// ---------- quaternion helpers (wxyz) -> CSS matrix3d; CSS y axis points down, so we map sim (x,y,z) -> screen (x, -z, y) via a fixed view
+function qmat(q){const[w,x,y,z]=q;return[[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]];}
+function mmul(A,B){const C=[[0,0,0],[0,0,0],[0,0,0]];for(let i=0;i<3;i++)for(let j=0;j<3;j++)for(let k=0;k<3;k++)C[i][j]+=A[i][k]*B[k][j];return C;}
+function qmul(a,b){const[aw,ax,ay,az]=a,[bw,bx,by,bz]=b;return[aw*bw-ax*bx-ay*by-az*bz,aw*bx+ax*bw+ay*bz-az*by,aw*by-ax*bz+ay*bw+az*bx,aw*bz+ax*by-ay*bx+az*bw];}
+function qaxis(ax,deg){const h=deg*Math.PI/360;return[Math.cos(h),ax[0]*Math.sin(h),ax[1]*Math.sin(h),ax[2]*Math.sin(h)];}
+function qconj(q){return[q[0],-q[1],-q[2],-q[3]];}
+function angle(qa,qb){const d=Math.abs(qa[0]*qb[0]+qa[1]*qb[1]+qa[2]*qb[2]+qa[3]*qb[3]);return 2*Math.acos(Math.min(1,d))*180/Math.PI;}
+// view: camera on the -y side, slightly above (like the simulation camera). World->screen: sx = wx, sy = -wz, sz = -wy  (right-handed, y down on screen)
+const TILT=(()=>{const a=-28*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return[[1,0,0],[0,c,-s],[0,s,c]];})();const VIEW=mmul(TILT,[[1,0,0],[0,0,-1],[0,-1,0]]);
+function css(Rw){const R=mmul(VIEW,Rw);const m=[R[0][0],R[1][0],R[2][0],0,R[0][1],R[1][1],R[2][1],0,R[0][2],R[1][2],R[2][2],0,0,0,0,1];return'matrix3d('+m.map(v=>v.toFixed(5)).join(',')+')';}
+function buildCube(root,size){root.innerHTML='';const h=size/2;const defs=[['+z',`translateZ(${h}px)`],['-z',`rotateY(180deg) translateZ(${h}px)`],['+x',`rotateY(90deg) translateZ(${h}px)`],['-x',`rotateY(-90deg) translateZ(${h}px)`],['+y',`rotateX(-90deg) translateZ(${h}px)`],['-y',`rotateX(90deg) translateZ(${h}px)`]];
+  // face placement in the cube's own (sim) frame expressed in CSS axes: CSS x = sim x, CSS y = -sim z (down), CSS z = -sim y. So sim +z -> CSS -y (rotateX(90)), sim +y -> CSS -z (rotateY(180)), sim +x -> CSS +x.
+  const place={'+x':`rotateY(90deg) translateZ(${h}px)`,'-x':`rotateY(-90deg) translateZ(${h}px)`,'+z':`rotateX(90deg) translateZ(${h}px)`,'-z':`rotateX(-90deg) translateZ(${h}px)`,'+y':`rotateY(180deg) translateZ(${h}px)`,'-y':`translateZ(${h}px)`};
+  for(const f of Object.keys(place)){const d=el('div',{class:'face',style:`transform:${place[f]}`});for(let i=0;i<9;i++)d.append(el('i',{style:'background:'+FACES[f]}));root.append(d);}
+  root.style.width=size+'px';root.style.height=size+'px';}
+function upFront(Rw){let best={top:null,front:null,ts:-2,fs:-2};for(const ax of Object.keys(FACES)){const s=ax[0]==='+'?1:-1;const i={x:0,y:1,z:2}[ax[1]];const v=[Rw[0][i]*s,Rw[1][i]*s,Rw[2][i]*s];if(v[2]>best.ts){best.ts=v[2];best.top=ax;}if(-v[1]>best.fs){best.fs=-v[1];best.front=ax;}}return best;}
+
+// ---------- interactive cube
+(function(){const cube=$("#cube3d");buildCube(cube,120);let q=[1,0,0,0];let start=[1,0,0,0];let orbit=0;let drag=null;const ghost=el('div',{class:'cube ghost',id:'cube-ghost',style:'position:absolute;left:0;right:0;margin:70px auto;pointer-events:none'});buildCube(ghost,120);ghost.hidden=true;$('#scene').style.position='relative';$('#scene').append(ghost);
+  function goalQ(){const v=$('#goalsel').value;const ax={yaw90:[[0,0,1],90],yaw180:[[0,0,1],180],flipx:[[1,0,0],90],flipy:[[0,1,0],90]}[v];return qmul(qaxis(ax[0],ax[1]),start);}
+  function render(){const Rw=qmat(q);cube.style.transform=css(Rw);const uf=upFront(Rw);const gq=goalQ();ghost.style.transform=css(qmat(gq));ghost.hidden=!$('#showgoal').checked;const gu=upFront(qmat(gq));
+    $('#cube-stat').innerHTML=`top <b>${NAMES[uf.top]}</b> · front <b>${NAMES[uf.front]}</b>${$('#showgoal').checked?` · goal: top <b>${NAMES[gu.top]}</b>, front <b>${NAMES[gu.front]}</b> · SO(3) error <b>${fmt(angle(q,gq),0)}°</b>`:''}`;}
+  $('#scene').addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];$('#scene').setPointerCapture(e.pointerId);$('#spin').checked=false;});
+  $('#scene').addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag=[e.clientX,e.clientY];q=qmul(qaxis([0,0,1],dx*0.6),q);q=qmul(qaxis([1,0,0],-dy*0.6),q);const n=Math.hypot(...q);q=q.map(v=>v/n);render();});
+  $('#scene').addEventListener('pointerup',()=>drag=null);
+  $('#setstart').onclick=()=>{start=q.slice();render();};$('#goalsel').onchange=render;$('#showgoal').onchange=render;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)$('#spin').checked=false;
+  function tick(){if($('#spin').checked&&!drag){q=qmul(qaxis([0,0,1],0.4),q);render();}requestAnimationFrame(tick);}render();tick();
+  const g0=MD.g0||{};const rend=$('#cube-renders');for(const k of ['jaw_nostep_start','box_nostep_start','apple_step_start','jaw_nostep_push']){if(g0[k])rend.append(el('figure',{},el('img',{src:g0[k],alt:'simulation render '+k.replace(/_/g,' ')}),el('figcaption',{},k.replace(/_/g,' ')+' (rendered scene, before learning)')));}
+})();
+
+// ---------- SVG chart helpers
+function svg(w,h){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.setAttribute('width',w);return s;}
+function S(tag,attrs,text){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);if(text!=null)e.textContent=text;return e;}
+function axes(s,x0,y0,x1,y1,xt,yt,xl,yl){const g=S('g',{class:'axis'});g.append(S('line',{x1:x0,y1:y1,x2:x1,y2:y1,stroke:'currentColor'}));g.append(S('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'currentColor'}));for(const[t,x]of xt){g.append(S('line',{x1:x,y1:y1,x2:x,y2:y1+4,stroke:'currentColor'}));g.append(S('text',{x:x,y:y1+16,'text-anchor':'middle'},t));}for(const[t,y]of yt){g.append(S('line',{x1:x0-4,y1:y,x2:x0,y2:y,stroke:'currentColor'}));g.append(S('text',{x:x0-7,y:y+4,'text-anchor':'end'},t));const gl=S('line',{x1:x0,y1:y,x2:x1,y2:y,class:'grid'});gl.setAttribute('stroke','var(--line)');gl.setAttribute('stroke-dasharray','2 3');g.append(gl);}if(xl)g.append(S('text',{x:(x0+x1)/2,y:y1+32,'text-anchor':'middle'},xl));if(yl){const t=S('text',{x:12,y:(y0+y1)/2,'text-anchor':'middle',transform:`rotate(-90 12 ${(y0+y1)/2})`},yl);g.append(t);}s.append(g);}
+function lineChart(host,series,opts){const W=opts.w||460,H=opts.h||260,x0=52,y0=14,x1=W-14,y1=H-44;const xs=series.flatMap(s=>s.pts.map(p=>p[0])),ys=series.flatMap(s=>s.pts.map(p=>p[1]));const xmax=opts.xmax||Math.max(...xs,1),ymax=opts.ymax||Math.max(...ys,1)*1.08;const X=v=>x0+(x1-x0)*v/xmax,Y=v=>y1-(y1-y0)*v/ymax;const s=svg(W,H);const xt=[],yt=[];for(let i=0;i<=4;i++){xt.push([opts.xfmt?opts.xfmt(xmax*i/4):Math.round(xmax*i/4),X(xmax*i/4)]);yt.push([Math.round(ymax*i/4*10)/10,Y(ymax*i/4)]);}
+  axes(s,x0,y0,x1,y1,xt,yt,opts.xl,opts.yl);for(const se of series){const d=se.pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');const p=S('path',{d,fill:'none',stroke:se.color,'stroke-width':se.width||2,'stroke-dasharray':se.dash||'none','stroke-linejoin':'round'});p.append(S('title',{},se.name));s.append(p);if(se.err){se.pts.forEach((pt,i)=>{const[lo,hi]=se.err[i];s.append(S('line',{x1:X(pt[0]),x2:X(pt[0]),y1:Y(lo),y2:Y(hi),stroke:se.color,'stroke-width':1.2}));});}if(se.marks){se.pts.forEach(pt=>{const c=S('circle',{cx:X(pt[0]),cy:Y(pt[1]),r:3.5,fill:se.color});c.append(S('title',{},`${se.name}: ${pt[0]}, ${fmt(pt[1],2)}`));s.append(c);});}}
+  host.innerHTML='';host.append(s);const lg=el('div',{class:'legend'});for(const se of series){lg.append(el('span',{},el('i',{style:'background:'+se.color+(se.dash&&se.dash!=='none'?';opacity:.6':'')}),se.name));}host.append(lg);}
+function barChart(host,groups,opts){const W=opts.w||Math.max(420,groups.length*110+90),H=opts.h||280,x0=50,y0=14,x1=W-10,y1=H-70;const s=svg(W,H);const Y=v=>y1-(y1-y0)*v;const yt=[0,.25,.5,.75,1].map(v=>[Math.round(v*100)+'%',Y(v)]);axes(s,x0,y0,x1,y1,[],yt,'',opts.yl||'SR@30°');const gw=(x1-x0)/groups.length;groups.forEach((g,gi)=>{const n=g.bars.length,bw=Math.min(26,(gw-20)/n);g.bars.forEach((b,bi)=>{const x=x0+gi*gw+gw/2-(n*bw+(n-1)*2)/2+bi*(bw+2);if(b.v==null){s.append(S('text',{x:x+bw/2,y:y1-6,'text-anchor':'middle','font-size':9},'not run'));return;}const r=S('rect',{x,y:Y(b.v),width:bw,height:Math.max(0,y1-Y(b.v)),fill:b.color,rx:2});r.append(S('title',{},`${g.label} · ${b.name}: ${b.k}/${b.n} = ${pct(b.v)} [${pct(b.lo)}, ${pct(b.hi)}]`));s.append(r);if(b.lo!=null){s.append(S('line',{x1:x+bw/2,x2:x+bw/2,y1:Y(b.lo),y2:Y(b.hi),stroke:'var(--ink2)','stroke-width':1.2}));}s.append(S('text',{x:x+bw/2,y:Y(Math.max(b.v,0))-(b.hi!=null?(Y(b.v)-Y(b.hi))+4:4),'text-anchor':'middle','font-size':10},`${b.k}/${b.n}`));});const lab=S('text',{x:x0+gi*gw+gw/2,y:y1+16,'text-anchor':'middle','font-size':10},g.label);s.append(lab);if(g.sub)s.append(S('text',{x:x0+gi*gw+gw/2,y:y1+30,'text-anchor':'middle','font-size':9},g.sub));});host.innerHTML='';host.append(s);if(opts.legend){const lg=el('div',{class:'legend'});for(const[n,c]of opts.legend)lg.append(el('span',{},el('i',{style:'background:'+c}),n));host.append(lg);}}
+
+// ---------- data accessors
+const st=M.stages; const play=(s,n)=>st[s]&&st[s].play&&st[s].play[n]&&st[s].play[n].status!=='not_run'?st[s].play[n]:null;
+const wm=(s,n)=>st[s]&&st[s].wm&&st[s].wm[n]&&st[s].wm[n].status==='done'?st[s].wm[n]:null;
+const ev=(s,n)=>st[s]&&st[s].eval&&st[s].eval[n]&&st[s].eval[n].status==='done'?st[s].eval[n]:null;
+const effOf=n=>n.split('_')[0]; const fixOf=n=>n.includes('no_step')?'no step':'step';
+
+// ---------- verdict (numbers from data; wording fixed)
+(function(){const cards=$('#verdict-cards');const e1=ev('s1','jaw_no_step_cem'),rnd=ev('s1','jaw_no_step_random'),stc=ev('s1','jaw_no_step_static');const p1=play('s1','jaw_no_step'),a0=M.ablations&&M.ablations.A0_random_walk_jaw;
+  const g1=p1&&a0?`${p1.archive.n_cov_bins} vs ${a0.archive.n_cov_bins} distinct contact bins (contact play vs TCP random walk, ${p1.ticks} ticks each); robot-cube contact in ${pct(p1.contact_frac)} vs ${pct(a0.contact_frac)} of ticks`:'not run';
+  const g2=e1?`jaw, no step: SR@30° ${e1.summary.overall.k30}/${e1.summary.overall.n} = ${pct(e1.summary.overall.sr30)} [${pct(e1.summary.overall.sr30_ci[0])}, ${pct(e1.summary.overall.sr30_ci[1])}]${rnd?`; random-candidate control ${rnd.summary.overall.k30}/${rnd.summary.overall.n}`:''}${stc?`; static ${stc.summary.overall.k30}/${stc.summary.overall.n}`:''}`:'not run yet';
+  const T=M.transfer&&M.transfer.tr;let g4='not run yet';if(T){const cells=Object.entries(T).filter(([k,v])=>v.eval.status==='done');if(cells.length){g4=cells.map(([k,v])=>`${k.replace(/_s\d$/,'')}: ${v.eval.summary.overall.k30}/${v.eval.summary.overall.n}`).join(' · ');}}
+  cards.append(el('div',{class:'card'},el('h4',{},'Gate G1 · exploration'),el('p',{class:'stat'},g1)));
+  cards.append(el('div',{class:'card'},el('h4',{},'Gate G2 · learned planning'),el('p',{class:'stat'},g2)));
+  cards.append(el('div',{class:'card'},el('h4',{},'Gate G4 · transfer jaw → apple'),el('p',{class:'stat'},g4)));
+  const vt=$('#verdict-text');vt.innerHTML=`<p><b>Promising direction, with a clear boundary.</b> Contact-targeted goal-free play is far more informative than random motion (G1 passes by an order of magnitude in contact-bin coverage). Whether the learned ensemble turns that data into closed-loop reorientation (G2), whether pooling across effectors helps (G3), and whether jaw play transfers to the apple (G4) are read from the measured cells below as they complete; unfinished cells say "not run". The biggest novelty threat is PlayPolicy's play → world model → MPC skeleton: only the cross-effector transfer result distinguishes this study. The main implementation risk is model exploitation by CEM (predicted success without real success), which the predicted-vs-real traces in the MPC section expose directly.</p>`;
+})();
+
+// ---------- stages
+function stageCard(s,cond){const p=play(s,cond);const eff=effOf(cond);const evs=Object.entries(st[s].eval||{}).filter(([k,v])=>k.startsWith(cond)&&v.status==='done');const wms=Object.entries(st[s].wm||{}).filter(([k,v])=>v.status==='done'&&(k.includes(cond)||k.startsWith('shared')));
+  const c=el('div',{class:'card'});c.append(el('h4',{},el('span',{style:'color:'+COL[eff]},eff),` · ${fixOf(cond)}`));
+  if(!p){c.append(el('p',{class:'stat'},el('span',{class:'pill notrun'},'play not run')));return c;}
+  c.append(el('p',{class:'stat'},`play: ${p.ticks} ticks · contact ${pct(p.contact_frac)} · ${p.archive.n_cov_bins} bins · ${p.archive.n_trans_bins} transitions · ${fmt(p.cube_rotation_deg_per_1k,0)}° cube rotation / 1k ticks · resets ${Object.entries(p.resets).map(([k,v])=>k+' '+v).join(', ')}`));
+  for(const[k,w] of wms){const h=w.heldout&&w.heldout.by_condition&&w.heldout.by_condition[`${eff}/${cond.replace(eff+'_','')}`];const o=w.heldout&&w.heldout.overall;c.append(el('p',{class:'stat'},`WM ${k}: held-out 5-step rot err ${h?fmt(h.rot_deg_h5):o?fmt(o.rot_deg_h5.mean):'—'}° (persistence ${w.persistence?fmt(w.persistence.rot_deg_h5):'—'}°)`));}
+  if(!evs.length)c.append(el('p',{class:'stat'},el('span',{class:'pill notrun'},'MPC evaluation not run')));
+  for(const[k,e] of evs){const o=e.summary.overall;c.append(el('p',{class:'stat'},el('span',{class:'pill '+(o.sr30>0?'real':'')},k.replace(cond+'_','')),` SR@30° ${o.k30}/${o.n} = ${pct(o.sr30)} [${pct(o.sr30_ci[0])}, ${pct(o.sr30_ci[1])}] · SR@15° ${o.k15}/${o.n} · median final ${fmt(o.median_final_deg,0)}° (start ${fmt(o.median_th0_deg,0)}°)`));}
+  const pv=(MD.play_videos||{})[`${s}/${cond}`];if(pv&&pv.length){const v=el('video',{src:pv[0].src,poster:pv[0].poster||'',controls:'',muted:'',loop:'',playsinline:'',preload:'none'});c.append(el('figure',{},v,el('figcaption',{},el('span',{class:'pill real'},'real physics'),' ',pv[0].caption)));}
+  return c;}
+function renderStage(s){const body=$('#stage-body');body.innerHTML='';const conds={s1:['jaw_no_step'],s2:['jaw_no_step','box_no_step','apple_no_step'],s3:['jaw_no_step','jaw_step','box_no_step','box_step','apple_no_step','apple_step']}[s];const intro={s1:'Can simple jaw / table interaction generate useful reorientation at all? Goal-free play with the bare jaw → jaw world model → CEM-MPC on yaw-90, yaw-180 and flip-90.',s2:'Three physically different effectors collect their own goal-free data under identical rules (Stage 1 jaw data is reused). One shared geometry-conditioned model is compared with per-effector models, in-distribution for each effector.',s3:'The same three effectors with and without a 15 mm step. Both fixture conditions have real play data; the shared six-condition model is evaluated on every cell. Question: does the step create distinct contact transitions and new feasible goal classes?'}[s];
+  body.append(el('p',{},intro));if(!st[s]||st[s].status!=='done'){body.append(el('p',{},el('span',{class:'pill notrun'},'stage not run')));return;}const g=el('div',{class:'three'});for(const c of conds)g.append(stageCard(s,c));body.append(g);}
+document.querySelectorAll('#stage-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#stage-tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderStage(b.dataset.s);});renderStage('s1');
+
+// ---------- play section
+(function(){const series=[];const seen=new Set();for(const s of ['s1','s2','s3']){if(!st[s]||st[s].status!=='done')continue;for(const[n,p]of Object.entries(st[s].play)){if(!p.occupancy_curve||seen.has(s+n))continue;seen.add(s+n);const eff=effOf(n);const isT=n.includes('teacher');series.push({name:`${s} ${n.replace(/_/g,' ')}`,color:isT?COL.teacher:COL[eff],dash:n.endsWith('_step')?'6 4':'none',pts:p.occupancy_curve.map(h=>[h[0],h[1]])});}}
+  const a0=M.ablations&&M.ablations.A0_random_walk_jaw;if(a0&&a0.occupancy_curve)series.push({name:'A0 TCP random walk (jaw)',color:COL.random,dash:'2 3',width:2.5,pts:a0.occupancy_curve.map(h=>[h[0],h[1]])});
+  if(series.length){lineChart($('#occ-chart'),series,{xl:'play ticks (0.1 s)',yl:'distinct (patch, pair, mode) bins'});$('#occ-cap').textContent='Archive occupancy: distinct object-centric contact bins (54 cube patches × contact pair × inferred mode) versus play ticks, per condition. Dotted grey: the random-walk control with the same action interface.';}
+  // play bars: contact fraction and bins per 1k
+  const groups=[];for(const s of ['s1','s2','s3']){if(!st[s]||st[s].status!=='done')continue;for(const[n,p]of Object.entries(st[s].play)){if(p.status==='not_run')continue;groups.push({label:`${s} ${n.replace(/_/g,' ')}`,bars:[{name:'contact fraction',v:p.contact_frac,k:Math.round(p.contact_frac*p.ticks),n:p.ticks,color:n.includes('teacher')?COL.teacher:COL[effOf(n)]}]});}}
+  if(a0)groups.push({label:'A0 random walk',bars:[{name:'contact fraction',v:a0.contact_frac,k:Math.round(a0.contact_frac*a0.ticks),n:a0.ticks,color:COL.random}]});
+  if(groups.length)barChart($('#playbars'),groups,{yl:'fraction of ticks with robot–cube contact',h:260});
+  const F=MD.figures||{};if(F.patch_coverage)$('#fig-patch').append(el('img',{src:F.patch_coverage,alt:'cube surface patch coverage per effector'}),el('figcaption',{},'Robot-contact events per cube patch (log colour), six unfolded faces, per effector. Which parts of the cube each effector can reach and touch.'));
+  if(F.mode_transitions)$('#fig-modes').append(el('img',{src:F.mode_transitions,alt:'contact mode transition matrices'}),el('figcaption',{},'Robot–cube contact-mode transition counts (log), inferred labels. Rows: previous mode, columns: current mode.'));
+  const pv=$('#play-videos');for(const[cond,list]of Object.entries(MD.play_videos||{})){for(const v of list){pv.append(el('figure',{},el('video',{src:v.src,poster:v.poster||'',controls:'',muted:'',loop:'',playsinline:'',preload:'none'}),el('figcaption',{},el('span',{class:'pill real'},'real physics'),' ',v.caption)));}}
+  if(!pv.children.length)pv.append(el('p',{class:'note'},'No play clips available yet.'));
+})();
+
+// ---------- world model section
+(function(){const tabs=$('#wm-tabs');const R=MD.rollouts||{};const keys=Object.keys(R);if(!keys.length){tabs.append(el('span',{class:'pill notrun'},'no rollout recorded yet'));}
+  buildCube($('#cube-real'),100);buildCube($('#cube-pred'),100);const mem=$('#cube-members');let data=null;
+  function show(k){tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));getJ(R[k]).then(d=>{data=d;if(!d)return;$('#wm-slider').max=d.steps.length;$('#wm-slider').value=1;upd();});}
+  function upd(){if(!data)return;const i=+$('#wm-slider').value-1;const s=data.steps[i];$('#cube-real').style.transform=css(qmat(s.real.q));$('#cube-pred').style.transform=css(qmat(s.pred.q));mem.innerHTML='';mem.style.width='100px';mem.style.height='100px';for(const m of s.members){const c=el('div',{class:'cube ghost',style:'position:absolute;inset:0;margin:0'});buildCube(c,100);c.style.transform=css(qmat(m.q));mem.append(c);}
+    const ufr=upFront(qmat(s.real.q)),ufp=upFront(qmat(s.pred.q));$('#wm-stat').innerHTML=`${data.effector} / ${data.fixture} · episode ${data.episode} · step ${s.h} of ${data.steps.length} (${(s.h/10).toFixed(1)} s) · real top/front <b>${NAMES[ufr.top]}/${NAMES[ufr.front]}</b> · predicted <b>${NAMES[ufp.top]}/${NAMES[ufp.front]}</b> · rotation error <b>${fmt(s.rot_err_deg)}°</b> · real robot-contact mode: <b>${['none','impact','sticking','sliding','pivoting','rolling','release','unknown'][s.real.modes[0]]}</b>`;}
+  for(const k of keys){tabs.append(el('button',{'data-k':k,onclick:''},k.replace('_',' / ')));}
+  tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.dataset.k));if(keys.length)show(keys[0]);$('#wm-slider').oninput=upd;
+  // held-out error chart
+  const series=[];let pers=null;for(const s of ['s1','s2','s3']){if(!st[s]||st[s].status!=='done')continue;for(const[n,w]of Object.entries(st[s].wm)){if(w.status!=='done'||!w.heldout||!w.heldout.overall)continue;const o=w.heldout.overall;const hs=[1,5,10,15].filter(h=>o['rot_deg_h'+h]);series.push({name:`${s} ${n.replace(/_/g,' ')}`,color:n.includes('shared')?(n.includes('nocontact')?COL.random:n.includes('_id')?COL.teacher:COL.step):n.includes('teacher')?COL.teacher:COL[n.split('_')[0]==='sep'?n.split('_')[1]:n.split('_')[0]]||COL.jaw,pts:hs.map(h=>[h,o['rot_deg_h'+h].mean]),marks:true});if(w.persistence&&!pers)pers={name:'persistence (no motion)',color:COL.random,dash:'2 3',pts:hs.map(h=>[h,w.persistence['rot_deg_h'+h]])};}}
+  if(pers)series.push(pers);if(series.length)lineChart($('#wm-chart'),series,{xl:'open-loop horizon (ticks of 0.1 s)',yl:'mean rotation error (deg)',xmax:15});else $('#wm-chart').append(el('span',{class:'pill notrun'},'no trained model yet'));
+  // table
+  const rows=[];for(const s of ['s1','s2','s3']){if(!st[s]||st[s].status!=='done')continue;for(const[n,w]of Object.entries(st[s].wm)){if(w.status!=='done'||!w.heldout)continue;for(const[c,v]of Object.entries(w.heldout.by_condition||{}))rows.push([`${s}/${n}`,c,v.n,v.rot_deg_h5,v.rot_deg_h15,v.pos_cm_h5]);}}
+  if(rows.length){const t=el('table',{});t.append(el('tr',{},...['model','effector / fixture','windows','rot° @5','rot° @15','pos cm @5'].map((h,i)=>el('th',{class:i>1?'num':''},h))));for(const r of rows)t.append(el('tr',{},...r.map((v,i)=>el('td',{class:i>1?'num':''},typeof v==='number'?fmt(v,i===2?0:1):v))));$('#wm-table').append(t);}
+})();
+
+// ---------- MPC section
+(function(){const T=MD.traces||{};const keys=Object.keys(T);const tabs=$('#mpc-tabs');if(!keys.length){tabs.append(el('span',{class:'pill notrun'},'no candidate traces recorded yet'));return;}
+  let data=null,trial=0;function show(k){tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));getJ(T[k]).then(d=>{data=d;trial=0;if(!d||!d.length)return;const vids=(MD.eval_videos||{})[k]||[];$('#mpc-video').innerHTML='';const tv=vids.find(v=>v.trial===d[0].trial)||vids[0];if(tv)$('#mpc-video').append(el('video',{src:tv.src,poster:tv.poster||'',controls:'',muted:'',loop:'',playsinline:'',preload:'none'}),el('figcaption',{},el('span',{class:'pill real'},'real physics'),' ',tv.caption));
+    $('#mpc-slider').max=Math.max(0,d[0].steps.length-1);$('#mpc-slider').value=0;upd(k);});}
+  function upd(k){if(!data)return;const d=data[trial];const i=+$('#mpc-slider').value;const stp=d.steps[i];const H=stp.selected.th.length;const series=stp.candidates.map((c,j)=>({name:j===0?'best candidate (predicted)':`candidate ${j+1} (predicted)`,color:j===0?COL.jaw:COL.random,width:j===0?2.5:1,dash:'4 3',pts:c.th.map((v,h)=>[2*i+h+1,v])}));
+    series.push({name:'real error (executed)',color:COL.apple,width:2.5,pts:d.th_hist.map((v,h)=>[h,v]).slice(0,2*i+H+1)});lineChart($('#mpc-chart'),series,{xl:'actions (0.1 s each)',yl:'orientation error (deg)',xmax:Math.max(d.th_hist.length,2*i+H+1),ymax:190});
+    $('#mpc-cap').textContent=`${k.replace('/',' · ').replace(/_/g,' ')} · trial ${d.trial} (${d.goal_class}) · replanning step ${i+1} of ${d.steps.length}: dashed = predicted error of the 5 best CEM candidates over the 15-action horizon (blue = chosen), green = real error that followed. Predicted cost of the chosen candidate J = ${fmt(stp.selected.J,2)}, ensemble disagreement ${fmt(stp.selected.disagreement*180/Math.PI,1)}°.`;}
+  for(const k of keys)tabs.append(el('button',{'data-k':k},k.replace('/',' · ').replace(/_/g,' ')));tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.dataset.k));show(keys[0]);$('#mpc-slider').oninput=()=>upd(tabs.querySelector('button.on').dataset.k);
+})();
+
+// ---------- results
+(function(){const groups=[];const rows=[];for(const s of ['s1','s2','s3']){if(!st[s]||st[s].status!=='done')continue;for(const[n,e]of Object.entries(st[s].eval)){if(e.status!=='done')continue;const o=e.summary.overall;const bars=['yaw90','yaw180','flip90'].map((g,i)=>{const b=e.summary.by_goal[g];return{name:g,v:b.sr30,k:b.k30,n:b.n,lo:b.sr30_ci[0],hi:b.sr30_ci[1],color:['var(--jaw)','#5fa8d3','var(--box)'][i]};});groups.push({label:`${s} ${n.replace(/_/g,' ')}`,sub:`all: ${o.k30}/${o.n}`,bars});
+      rows.push([`${s}/${n}`,`${o.k30}/${o.n}`,`${pct(o.sr30)} [${pct(o.sr30_ci[0])}, ${pct(o.sr30_ci[1])}]`,`${o.k15}/${o.n}`,fmt(o.median_th0_deg,0),fmt(o.median_final_deg,0),fmt(o.median_best_deg,0),o.median_t_success30==null?'—':fmt(o.median_t_success30/10,1)+' s',o.safety_failures,fmt(o.mean_plan_ms,0)]);}}
+  if(groups.length){barChart($('#sr-chart'),groups,{legend:[['yaw-90','var(--jaw)'],['yaw-180','#5fa8d3'],['flip-90','var(--box)']],h:300});$('#sr-cap').textContent='SR@30° per goal class and condition (k/n above each bar; whiskers Wilson 95 %). "cem" = CEM-MPC over the learned ensemble; "random" = same proposals, uniformly random choice, no model; "static" = no action; "persistence" = CEM over a no-motion model; "teacher" = model trained on teacher-guided play data; "shared" / "sep" = pooled vs per-effector model; "h30" = horizon 30 × 64 candidates.';}else $('#sr-chart').append(el('span',{class:'pill notrun'},'no evaluation finished yet'));
+  if(rows.length){const t=el('table',{});t.append(el('tr',{},...['cell','SR@30° k/n','rate [95 % CI]','SR@15° k/n','median start °','median final °','median best °','median time to success','safety stops','plan ms'].map((h,i)=>el('th',{class:i?'num':''},h))));for(const r of rows)t.append(el('tr',{},...r.map((v,i)=>el('td',{class:i?'num':''},v))));$('#res-table').append(t);}
+  // ablation cards
+  const ac=$('#ablation-cards');function cmp(title,a,b,la,lb,note){const c=el('div',{class:'card'});c.append(el('h4',{},title));if(!a||!b){c.append(el('p',{class:'stat'},el('span',{class:'pill notrun'},'not run')));}else{const oa=a.summary.overall,ob=b.summary.overall;c.append(el('p',{class:'stat'},`${la}: ${oa.k30}/${oa.n} (${pct(oa.sr30)}) · ${lb}: ${ob.k30}/${ob.n} (${pct(ob.sr30)})`));c.append(el('p',{class:'stat'},note));}ac.append(c);}
+  cmp('A2 · teacher prior vs none (jaw)',ev('s1','jaw_no_step_cem_teacher'),ev('s1','jaw_no_step_cem'),'teacher','no teacher','Same budget, seed and model class; only the play data differ. A teacher is kept only on a robust gain, after its data-preparation cost.');
+  cmp('A4 · shared vs separate WM (apple)',ev('s2','apple_no_step_shared'),ev('s2','apple_no_step_sep'),'shared (3 effectors)','separate','Shared sees 3× total data; per-effector data are matched.');
+  cmp('A5 · contact tokens vs none (apple)',ev('s2','apple_no_step_shared'),ev('s2','apple_no_step_shared_nocontact'),'with contact tokens','no contact tokens','Same capacity, data and training budget.');
+  cmp('A8 · step vs no step (jaw, shared6 WM)',ev('s3','jaw_step_shared6'),ev('s3','jaw_no_step_shared6'),'step','no step','Same model, same goals; the step is a fixed 15 mm bar beside the cube.');
+  cmp('G2 · learned model vs random candidates (jaw)',ev('s1','jaw_no_step_cem'),ev('s1','jaw_no_step_random'),'CEM over ensemble','random candidate','Identical proposal families and action budget.');
+  cmp('horizon · 15 × 128 vs 30 × 64 (jaw)',ev('s1','jaw_no_step_cem'),ev('s1','jaw_no_step_cem_h30'),'1.5 s','3.0 s','Equal number of model evaluations per replanning step.');
+  // transfer chart
+  const T=M.transfer&&M.transfer.tr;if(T){const arms={};for(const[k,c]of Object.entries(T)){if(c.eval.status!=='done')continue;const m=k.match(/^(.*)_n(\d+)_s(\d+)$/);if(!m)continue;(arms[m[1]]=arms[m[1]]||[]).push([+m[2],c.eval.summary.overall.sr30,c.eval.summary.overall.sr30_ci]);}
+    const cols={both:COL.apple,wm_only:COL.jaw,archive_only:COL.step,scratch:COL.random};const series=Object.entries(arms).map(([a,p])=>{p.sort((x,y)=>x[0]-y[0]);return{name:a.replace('_',' '),color:cols[a]||COL.teacher,pts:p.map(x=>[x[0],x[1]]),err:p.map(x=>x[2]),marks:true};});
+    if(series.length){lineChart($('#tr-chart'),series,{xl:'apple play ticks (new-effector interactions); pretrained arms also used 10 000 jaw ticks',yl:'apple SR@30° (30 trials)',ymax:1.05,xmax:5000});$('#tr-cap').textContent='both = jaw archive bins + jaw world model, fine-tuned with balanced jaw replay; wm only = jaw model, empty archive; archive only = jaw bins, model from scratch; scratch = neither. Whiskers: Wilson 95 %.';}else $('#tr-chart').append(el('span',{class:'pill notrun'},'transfer not run'));}else $('#tr-chart').append(el('span',{class:'pill notrun'},'transfer not run'));
+  const evv=$('#eval-videos');for(const[cond,list]of Object.entries(MD.eval_videos||{})){for(const v of list){evv.append(el('figure',{},el('video',{src:v.src,poster:v.poster||'',controls:'',muted:'',loop:'',playsinline:'',preload:'none'}),el('figcaption',{},el('span',{class:'pill '+(v.success?'ok':'fail')},v.success?'success':'failure'),' ',el('span',{class:'pill real'},'real physics'),' ',v.caption)));}}
+  if(!evv.children.length)evv.append(el('p',{class:'note'},'No evaluation clips yet.'));
+  // hero media: a success clip if any, else a play clip, labelled
+  const hm=$('#hero-media');const allEv=Object.values(MD.eval_videos||{}).flat();const okv=allEv.find(v=>v.success);const anyPlay=Object.values(MD.play_videos||{}).flat()[0];const pick=okv||anyPlay;if(pick){hm.innerHTML='';hm.append(el('video',{src:pick.src,poster:pick.poster||'',controls:'',autoplay:'',muted:'',loop:'',playsinline:''}),el('figcaption',{},el('span',{class:'pill real'},okv?'real closed-loop success':'environment preview: goal-free play, no success demo yet'),' ',pick.caption));}
+})();
+
+// ---------- failures text (measured facts only)
+(function(){const ft=$('#failure-text');const items=[];for(const s of ['s1','s2','s3']){if(!st[s]||st[s].status!=='done')continue;for(const[n,e]of Object.entries(st[s].eval)){if(e.status!=='done')continue;const o=e.summary.overall;const worst=Object.entries(e.summary.by_goal).sort((a,b)=>a[1].sr30-b[1].sr30)[0];items.push(`${s}/${n}: weakest goal class ${worst[0]} at ${worst[1].k30}/${worst[1].n}; ${o.safety_failures} safety stops; median best error ${fmt(o.median_best_deg,0)}° (from ${fmt(o.median_th0_deg,0)}°).`);}}
+  if(items.length){const ul=el('ul',{});for(const i of items)ul.append(el('li',{},i));ft.append(ul);}else ft.append(el('p',{class:'note'},'Per-cell failure statistics appear here once evaluations finish.'));})();
+
+// ---------- provenance
+(function(){const p=$('#prov');const m=(play('s1','jaw_no_step')||{}).manifest||{};const kv=[['commit',M.git_commit],['simulator',m.sapien?`SAPIEN ${m.sapien} / ManiSkill ${m.mani_skill}, PhysX CPU, 500 Hz, control 10 Hz`:'—'],['torch',m.torch?`${m.torch} (CUDA ${m.cuda})`:'—'],['cube',m.cube?`edge ${m.cube.edge} m, mass ${m.cube.mass} kg, μ ${m.cube.mu} (table ${m.cube.table_mu})`:'—'],['action bounds',m.pos_step_m?`${m.pos_step_m} m, ${m.rot_step_rad} rad per tick`:'—'],['config hash (stage 1)',m.config_hash||'—'],['datasets / models / videos','results/oplay/{s1,s2,s3,tr}/ (ds_*, wm_*, eval_*/video)'],['site data','artifacts/opportunistic-play/data/{metrics,media}.json']];for(const[k,v]of kv){p.append(el('b',{},k));p.append(el('span',{class:'mono',style:'font-size:13px'},v||'—'));}})();
+})();
+</script>
