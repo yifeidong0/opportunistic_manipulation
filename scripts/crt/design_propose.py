@@ -29,6 +29,7 @@ from bdex.gct.objects import REPO, load_object
 OUT = REPO / "results" / "crt" / "design"
 BASE = ["box_tip", "box_flip", "box_turn_air", "ball_stairs", "tile_slot", "bar_insert", "plate_flip"]
 N_DESIGNS = 6
+N_SCREEN = 3                # designs per task and proposer that are screened (equal budget); the best-screened one is planned in full
 ARMS = ("roles", "random", "llm_geom", "llm_named")
 
 SYSTEM = """You design how a simple robot reproduces a manipulation that a human hand demonstrated. The robot is a 7-DoF arm
@@ -127,6 +128,21 @@ def parse(text):
                 if isinstance(d, dict) and isinstance(d.get("designs"), list):
                     return d["designs"], None
                 break
+    # item-level fallback (same for every model): the outer object is malformed (e.g. a bracket mismatch at the end), so
+    # every balanced {...} that holds an "effector_id" is parsed on its own; collect() counts these replies as recovered
+    items = []
+    for m in re.finditer(r'\{\s*"effector_id"', text):
+        depth = 0
+        for i in range(m.start(), len(text)):
+            depth += text[i] == "{"; depth -= text[i] == "}"
+            if depth == 0:
+                try:
+                    items.append(json.loads(text[m.start():i + 1]))
+                except json.JSONDecodeError:
+                    pass
+                break
+    if items:
+        return items, "recovered"
     return None, "no JSON object with a 'designs' list"
 
 
@@ -172,7 +188,8 @@ def cmd_collect(files, tag):
             r = json.loads(line)
             task, arm = r["task"], r["arm"] + ("_" + tag if tag else ""); obj = load_object(TASKS[task]["object"])
             designs, err = parse(r.get("raw", ""))
-            st = stats.setdefault("%s|%s" % (task, arm), dict(parsed=designs is not None, n=0, valid=0, repaired=0, errors=[], model=r.get("model"), gen_s=r.get("gen_s"), tokens=r.get("tokens")))
+            st = stats.setdefault("%s|%s" % (task, arm), dict(parsed=designs is not None, recovered=err == "recovered", n=0, valid=0, repaired=0, errors=[],
+                                                               model=r.get("model"), gen_s=r.get("gen_s"), tokens=r.get("tokens"), forced=r.get("forced_answer")))
             if designs is None:
                 st["errors"].append(err); continue
             for d in designs[:N_DESIGNS]:
@@ -205,17 +222,24 @@ def cmd_jobs(path, screen, topk, prefix, arms):
                     continue
                 lines.append("%s_%s_%s 6G -- python scripts/crt/plan.py --task %s --student d_%s --design %s --arm goal --seed 0 --workers 4 "
                              "--k-seq 4 --tag _screen --screen-only" % (prefix, task, did, task, did, f.relative_to(REPO)))
-        else:
+        else:                                           # only once all N_SCREEN designs of (task, proposer) are screened
             sc = screen_scores(task)
             for arm in arms:
-                cand = sorted([(v, k) for k, v in sc.items() if k.startswith("d_" + arm + "_")], reverse=True)[:topk]
-                for v, k in cand:
+                ids = ["d_%s_%d" % (arm, i) for i in range(N_SCREEN) if (OUT / task / ("%s_%d.json" % (arm, i))).exists()]
+                if not ids or any(k not in sc for k in ids):
+                    continue
+                cand = sorted([(sc[k], -int(k.rsplit("_", 1)[1]), k) for k in ids], reverse=True)[:topk]
+                for v, _, k in cand:
                     if v < 0:
                         continue
                     f = OUT / task / (k[2:] + ".json")
                     lines.append("%s_%s_%s 6G -- python scripts/crt/plan.py --task %s --student %s --design %s --arm goal --seed 0 --pop 16 "
                                  "--iters 5 --workers 4 --heldout 12 --k-seq 4" % (prefix, task, k, task, k, f.relative_to(REPO)))
-    Path(path).write_text("\n".join(lines) + "\n"); print(len(lines), "jobs ->", path)
+    old = set(l.split()[0] for l in Path(path).read_text().splitlines() if l.strip() and not l.startswith("#")) if Path(path).exists() else set()
+    new = [l for l in lines if l.split()[0] not in old]
+    with open(path, "a") as fh:
+        fh.write("".join(l + "\n" for l in new))
+    print(len(new), "new jobs ->", path)
 
 
 if __name__ == "__main__":

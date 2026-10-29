@@ -223,7 +223,8 @@ class Screen:
             self.none_cost[k] = nrm * solve_lp(Ge, np.zeros((6, 0)), W, 0.0, drive=drive)[0]
             m_teacher = bool(self.ref["manip"][self.ki[k]])
             for i in range(nP):
-                x = Rm.apply(A["p"][i]) + p; n = Rm.apply(A["n"][i])
+                Rc = Rm if getattr(self, "contact_R", None) is None else self.contact_R      # oct29 opt-in: non-rolling sphere frame
+                x = Rc.apply(A["p"][i]) + p; n = Rc.apply(A["n"][i])
                 Gr = _pyramid(x, -n, self.eff.mu, com)
                 if getattr(self.eff, "torsion_r", 0.0) > 0:
                     Gr = np.concatenate([Gr, _soft_finger(x, -n, self.eff.mu, self.eff.torsion_r, com)], 1)

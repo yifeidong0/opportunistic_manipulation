@@ -25,8 +25,10 @@ ap.add_argument("--answer", type=int, default=1800)
 a = ap.parse_args()
 
 tok = AutoTokenizer.from_pretrained(a.model)
+# lm_head stays in fp16 (bitsandbytes default; quantizing it breaks tied embeddings, e.g. Qwen3-4B, and Qwen3-8B with it
+# quantized still ran out of memory on the 8 GB laptop GPU it shares with the simulator workers' CUDA contexts)
 q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True)
-model = AutoModelForCausalLM.from_pretrained(a.model, quantization_config=q, device_map="cuda:0", low_cpu_mem_usage=True, torch_dtype=torch.float16)
+model = AutoModelForCausalLM.from_pretrained(a.model, quantization_config=q, device_map="cuda:0", low_cpu_mem_usage=True, dtype=torch.float16)
 model.eval()
 print("loaded", a.model, "GPU GB %.1f" % (torch.cuda.memory_allocated() / 1e9), flush=True)
 END = tok.convert_tokens_to_ids("</think>") if a.think else None

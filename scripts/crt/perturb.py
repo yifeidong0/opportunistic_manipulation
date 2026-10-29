@@ -43,13 +43,16 @@ PERTURB = {"none": ({}, 1.0, 0.0), "friction_x0.6": (dict(mu=0.6), 1.0, 0.0), "f
            "contact_+5mm": ({}, 1.0, 0.005), "contact_-5mm": ({}, 1.0, -0.005),
            # oct29 control-precision conditions (hypothesis H4; run with --only ... --tag _ctl): bdex.gct.controller plan["degrade"]
            "obs_5mm": ({}, 1.0, 0.0), "obs_10mm": ({}, 1.0, 0.0), "bias_1cm": ({}, 1.0, 0.0), "blind": ({}, 1.0, 0.0),
-           "act_noise": ({}, 1.0, 0.0), "noise_x3": ({}, 3.0, 0.0)}
+           "act_noise": ({}, 1.0, 0.0), "noise_x3": ({}, 3.0, 0.0),
+           "obs_1mm": ({}, 1.0, 0.0), "obs_2mm": ({}, 1.0, 0.0), "act_10": ({}, 1.0, 0.0)}
 # what the tracker sees / sends (the simulated object is nominal): seen-pose noise per control step, a constant 1 cm offset of
 # the seen position (toward +x), no object feedback at all (the tracker sees its reference), action noise (fraction of the
 # per-step limit: 0.3 = 6 mm / 0.024 rad)
 DEGRADE = {"obs_5mm": dict(sigma_p=0.005, sigma_deg=3.0), "obs_10mm": dict(sigma_p=0.01, sigma_deg=6.0), "bias_1cm": dict(bias_p=[0.01, 0.0, 0.0]),
-           "blind": dict(blind=True), "act_noise": dict(sigma_a=0.3)}
+           "blind": dict(blind=True), "act_noise": dict(sigma_a=0.3),
+           "obs_1mm": dict(sigma_p=0.001, sigma_deg=0.5), "obs_2mm": dict(sigma_p=0.002, sigma_deg=1.0), "act_10": dict(sigma_a=0.1)}
 CTL = ["none", "obs_5mm", "obs_10mm", "bias_1cm", "blind", "act_noise", "noise_x3"]
+CTL2 = ["obs_1mm", "obs_2mm", "act_10"]       # dose-response follow-up (--only ctl2 --tag _ctl2)
 
 
 def offset_plan(plan, obj, d):
@@ -78,7 +81,7 @@ def perturb_run(run, workers, n_starts, only=None, tag=""):
     task = bj["task"]; obj = load_object(TASKS[task]["object"]); fx = tag_fixtures(bj["fixtures"])
     ref = dict(t=z["ref_t"].astype(float), pos=z["ref_pos"].astype(float), quat=z["ref_quat"].astype(float))
     H = json.loads((run / "heldout.json").read_text()).get("rollouts", []) if (run / "heldout.json").exists() else []
-    names = [n for n in PERTURB if (n in only if only else n not in CTL[1:])]     # default: the phase-3 set (CTL only on request)
+    names = [n for n in PERTURB if (n in only if only else n not in CTL[1:] + CTL2)]     # default: the phase-3 set (CTL only on request)
     starts, sinfo = {}, {}
     for nz in sorted({PERTURB[n][1] for n in names}):
         sinfo[nz] = [{} for _ in range(n_starts)]
@@ -129,7 +132,7 @@ def main():
     ap.add_argument("runs", nargs="+"); ap.add_argument("--workers", type=int, default=2); ap.add_argument("--starts", type=int, default=8)
     ap.add_argument("--only", default="", help="comma-separated perturbation names (default: all; 'ctl': the oct29 control-precision set)"); ap.add_argument("--tag", default="")
     a = ap.parse_args()
-    only = set(CTL) if a.only == "ctl" else (set(a.only.split(",")) if a.only else None)
+    only = set(CTL) if a.only == "ctl" else (set(CTL2) if a.only == "ctl2" else (set(a.only.split(",")) if a.only else None))
     if only and only - set(PERTURB):
         ap.error("unknown perturbation(s) %s; choose from %s" % (sorted(only - set(PERTURB)), list(PERTURB)))
     for r in a.runs:

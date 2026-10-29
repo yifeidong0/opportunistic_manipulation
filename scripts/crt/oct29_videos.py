@@ -8,8 +8,8 @@ clips the first failed one, and the caption says which):
   strategies  per task, the best run of each resource level (R0-R4, any proposer) with >= 1/12, preferring designs
   designs     each automatically proposed design with >= 6/12 whose effector + fixture types differ from every hand-made
               student of that task (a new strategy)
-  boundary    the edges of the sweeps: per student and family, the last success and the first failure along the swept parameter
-  control     H4: for each plan re-executed without object feedback, the blind rollout of one start (success or failure)
+  boundary    hand-picked contrasts along the sweeps (grasp vs size, stop vs friction, ball, the thinnest flippable plate)
+  control     H4: three contrasts (1 cm pose bias with a stop / with a grasped bar; pose noise without a fixture)
 """
 import json
 import sys
@@ -59,37 +59,43 @@ def picks():
             P.append(dict(group="designs", task=r["task"], student=sid, run="goal_s0", start=st, ok=True,
                           cap="%s, design %s by the %s proposer (new strategy): %s — held-out %d/12, shown: a successful start (%d). Proposer's rationale: %s" % (
                               AN.SHORT[r["task"]], r["id"], r["proposer"], _ddesc(r), r["full"]["k"], st, r["rationale"][:200])))
-    bnd, _ = AN.boundary()
-    fam = {}
-    for key, r in bnd.items():
-        t, s = key.split("|")
+    # boundary: hand-picked contrasts along the sweeps (success shows a successful start, failure a failed one)
+    for t, s, want, why in (("box_tip__s080_m05", "jaw_table", True, "a box that fits the 8.9 cm jaw is grasped and turned"),
+                            ("box_tip__s100_m05", "jaw_table", False, "the benchmark box is too wide to grasp: the gripper alone fails"),
+                            ("box_tip__s100_m01", "push_stop", True, "low friction (pair 0.30): the stop holds the pivot"),
+                            ("box_tip__s100_m01", "spatula_table", False, "low friction (pair 0.30): without a stop the pivot slides"),
+                            ("ball_stairs__h20", "push_table", False, "even 2 cm steps: the push jams the rolling ball"),
+                            ("ball_stairs__h20", "rod_rails", True, "2 cm steps: rod + rails, the one ball success in the sweep")):
+        r = AN.held(t, s, "goal_s0")
         if r is None or r["n"] == 0:
             continue
-        fam.setdefault((t.split("__")[0], s, t.split("__")[1].split("_m")[1] if "_m" in t else ""), []).append((t, r))
-    for (base, s, mu), L in fam.items():
-        L.sort()
-        ok = [x for x in L if x[1]["k"] >= 6]; bad = [x for x in L if x[1]["k"] == 0]
-        sel = []
-        if ok:
-            sel.append((ok[0], True))
-        if bad and ok:
-            sel.append((bad[0], False))
-        for (t, r), good in sel:
-            st = first(t, s, "goal_s0", good)
-            if st is not None:
-                P.append(dict(group="boundary", task=t, student=s, run="goal_s0", start=st, ok=good,
-                              cap="%s with %s — held-out %d/12, shown: a %s held-out start (%d)" % (AN.TASKS[t]["desc"], STUDENTS[s]["label"], r["k"],
-                                                                                                   "successful" if good else "FAILED", st)))
-    ctl, _, _ = AN.h4()
-    for key, v in ctl.items():
-        t, s, run = key.split("|")
-        if "blind" not in v["P"]:
+        st = first(t, s, "goal_s0", want)
+        if st is not None:
+            P.append(dict(group="boundary", task=t, student=s, run="goal_s0", start=st, ok=want,
+                          cap="%s with %s — held-out %d/12 (goal reached with any force %d): %s; shown: a %s held-out start (%d)" % (
+                              AN.TASKS[t]["desc"], STUDENTS[s]["label"], r["k"], r["goal"], why, "successful" if want else "FAILED", st)))
+    for t in ("plate_flip__t16", "plate_flip__t32", "plate_flip__t50"):      # the thinnest plate any student flips
+        for s in ("jaw_table", "push_table", "spatula_table", "push_stop"):
+            r = AN.held(t, s, "goal_s0")
+            if r and r["n"] and r["k"] >= 3 and first(t, s, "goal_s0", True) is not None:
+                st = first(t, s, "goal_s0", True)
+                P.append(dict(group="boundary", task=t, student=s, run="goal_s0", start=st, ok=True,
+                              cap="%s with %s — held-out %d/12: the thinnest plate a student flips; shown: a successful start (%d)" % (AN.TASKS[t]["desc"], STUDENTS[s]["label"], r["k"], st)))
+                break
+        else:
             continue
-        pc = AN.jl(AN.RUNS / t / s / run / "perturb_ctl.json")
-        R = pc["perturbations"]["blind"]["rollouts"]; k = next((x["k"] for x in R if not x["success"]), R[0]["k"]); ok = R[[x["k"] for x in R].index(k)]["success"]
-        P.append(dict(group="control", task=t, student=s, run=run, start=k, ok=ok, degrade="blind",
-                      cap="%s — %s, the same plan WITHOUT object feedback (blind %d/12 vs nominal %d/12); shown: held-out start %d, %s" % (
-                          AN.SHORT[t], STUDENTS[s]["label"], v["P"]["blind"][0], v["P"]["none"][0], k, "success" if ok else "FAILED")))
+        break
+    # H4: three contrasts (systematic vs random error, with and without a passive stop)
+    for t, s, cond in (("box_tip", "push_stop", "bias_1cm"), ("bar_insert", "jaw_table", "bias_1cm"), ("box_tip", "spatula_table", "obs_5mm")):
+        pc = AN.jl(AN.RUNS / t / s / "goal_s0" / "perturb_ctl.json")
+        if not pc or cond not in pc["perturbations"]:
+            continue
+        R = pc["perturbations"][cond]["rollouts"]; want_fail = pc["perturbations"][cond]["k"] < 6
+        x = next((r for r in R if r["success"] != want_fail), R[0])
+        P.append(dict(group="control", task=t, student=s, run="goal_s0", start=x["k"], ok=x["success"], degrade=cond,
+                      cap="%s — %s, the same plan with %s (%d/12 vs nominal %d/12); shown: held-out start %d, %s" % (
+                          AN.SHORT[t], STUDENTS[s]["label"], {"bias_1cm": "the seen object position 1 cm off", "obs_5mm": "pose noise 5 mm / 3° per control step"}[cond],
+                          pc["perturbations"][cond]["k"], pc["perturbations"]["none"]["k"], x["k"], "success" if x["success"] else "FAILED")))
     return P
 
 
@@ -113,7 +119,11 @@ def clip_path(p):
 
 
 def main():
-    P = picks(); MEDIA.mkdir(parents=True, exist_ok=True)
+    P, seen = [], set()
+    for p in picks():                                   # one clip per (run, start, condition), first group wins
+        if clip_path(p) not in seen:
+            seen.add(clip_path(p)); P.append(p)
+    MEDIA.mkdir(parents=True, exist_ok=True)
     (REPO / "results" / "crt" / "oct29").mkdir(parents=True, exist_ok=True)
     (REPO / "results" / "crt" / "oct29" / "videos.json").write_text(json.dumps(P, indent=1))
     if sys.argv[1] == "jobs":

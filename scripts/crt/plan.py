@@ -139,7 +139,9 @@ def main():
     ap.add_argument("--ablate", default="none", choices=ABLATE, help="pipeline ablation (none: the full pipeline; see the docstring)")
     ap.add_argument("--design", default="", help="design JSON (bdex.crt.design): effector + parametric fixtures; --student names the run")
     ap.add_argument("--screen-only", action="store_true", help="stop after transition validation and write screen.json (design screen)")
+    ap.add_argument("--sphere-frame", action="store_true", help="oct29: plan and execute a sphere's contacts in a non-rolling frame (planner.SPHERE_FIXED_FRAME)")
     a = ap.parse_args(); t_start = time.time(); rng = np.random.default_rng(a.seed)
+    PL.SPHERE_FIXED_FRAME = a.sphere_frame
     TS, NR, tic = {}, dict(validation=0, cem=0, robust=0, heldout=0), [t_start]
 
     def lap(stage):                                     # wall clock of the stage that ends now

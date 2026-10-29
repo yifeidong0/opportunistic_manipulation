@@ -64,8 +64,13 @@ A design is one effector plus 0–2 passive fixtures (`bdex.crt.design`).
   It returns 6 designs as JSON with a one-sentence rationale each. Parsing, clipping and validation are the same as for every other proposer. The LLM never decides feasibility.
 
   Models (free and local, 8 GB laptop GPU, 4-bit NF4):
-  - **Qwen3-8B, thinking mode:** temperature 0.6, top-p 0.95, top-k 20; thinking cut at 5000 tokens, then `</think>` appended and up to 1800 answer tokens.
-  - **Qwen2.5-7B-Instruct:** same sampling, no thinking.
+  - **Qwen3-4B-Thinking-2507 (tag q3):** thinking model, 4-bit NF4 (`lm_head` tied to the embeddings, fp16); temperature 0.6, top-p 0.95, top-k 20. Thinking is cut at 2000 tokens, then `</think>` appended and up to 1500 answer tokens (budget forcing).
+
+    Qwen3-8B was tried first and does not fit on this 8 GB GPU next to the simulator workers (each holds a ~40 MB CUDA context):
+    - with a 5000-token thinking budget, the KV cache of ~9k tokens ran out of memory, at about 5 tokens/s;
+    - with 1000 tokens it still ran out of memory;
+    - quantizing `lm_head` ran out of memory while loading it.
+  - **Qwen2.5-7B-Instruct (tag q25):** no thinking mode; same sampling, up to 2500 answer tokens.
 
   Qwen3.5-9B was available but needs a newer torch / transformers stack than this machine's GPU env, so it was not used.
 - **hand:** the hand-made students of oct28 (the reference; not budget-matched, all planned in full).

@@ -21,6 +21,8 @@ from bdex.crt.student import STUDENTS, TASK_STUDENTS
 from bdex.crt.tasks import BALL_STEPS_CM, BOX_MUS, BOX_SCALES, PLATE_MM, TASKS
 from bdex.gct.objects import REPO
 
+N_SCREEN = 3
+BOX_MUS_RUN = (0.1, 0.5)          # the μ_obj 1.0 column of the family was cut to fit the 12 h budget
 RUNS = REPO / "results" / "crt" / "runs"; DOC = REPO / "docs" / "oct29"; OUT = REPO / "results" / "crt" / "oct29"
 BASE = ["box_tip", "box_flip", "box_turn_air", "ball_stairs", "tile_slot", "bar_insert", "plate_flip"]
 SHORT = dict(box_tip="box tip 90°", box_flip="box flip 180°", box_turn_air="box turn (in air)", ball_stairs="ball up stairs",
@@ -107,18 +109,19 @@ def design_rows():
     out = []
     for t in BASE:
         for f in sorted((REPO / "results" / "crt" / "design" / t).glob("*.json")):
+            if int(f.stem.rsplit("_", 1)[1]) >= N_SCREEN:   # equal budget: the first N_SCREEN designs of every proposer
+                continue
             d = json.loads(f.read_text()); sid = "d_" + f.stem
             sc = screen(t, sid); fu = held(t, sid, "goal_s0")
             out.append(dict(task=t, id=f.stem, proposer=d["proposer"], effector=d["effector_id"], fixtures=[x["type"] for x in d["fixtures"]],
                             rationale=d.get("rationale", ""), notes=d.get("notes", []), screen=None if sc is None else sc["score"],
                             validated=None if sc is None else any(sc["validated"]), n_feasible=None if sc is None else sc["n_feasible"],
                             full=fu, design=d))
-        for s in TASK_STUDENTS[t]:                     # hand-made students screened by the same code
-            sc = screen(t, s)
-            if sc is not None:
-                st = STUDENTS[s]
-                out.append(dict(task=t, id=s, proposer="hand", effector=EFF_OF.get(st["effector"]), fixtures=st["fixtures"], rationale=st["label"], notes=[],
-                                screen=sc["score"], validated=any(sc["validated"]), n_feasible=sc["n_feasible"], full=held(t, s, "goal_s0_v3") or held(t, s, "goal_s0"), design=None))
+        for s in TASK_STUDENTS[t]:                     # hand-made students (full runs: planner v3 where re-run, else oct28 v2)
+            sc = screen(t, s); st = STUDENTS[s]
+            out.append(dict(task=t, id=s, proposer="hand", effector=EFF_OF.get(st["effector"]), fixtures=st["fixtures"], rationale=st["label"], notes=[],
+                            screen=None if sc is None else sc["score"], validated=None if sc is None else any(sc["validated"]),
+                            n_feasible=None if sc is None else sc["n_feasible"], full=held(t, s, "goal_s0_v3") or held(t, s, "goal_s0"), design=None))
     return out
 
 
@@ -190,7 +193,7 @@ def screen_calibration(D):
 
 
 def llm_validity():
-    md = ["| model | variant | task | parsed | valid / proposed | repaired | gen. time (s) | tokens |", "|---|---|---|---|---|---|---|---|"]
+    md = ["| model | variant | task | parsed (outer JSON / items recovered) | valid / proposed | numbers repaired | thinking cut | gen. time (s) | tokens |", "|---|---|---|---|---|---|---|---|---|"]
     tot = {}
     for tag in ("q3", "q25"):
         V = jl(REPO / "results" / "crt" / "design" / ("llm_validity_%s.json" % tag))
@@ -198,7 +201,8 @@ def llm_validity():
             continue
         for k, v in V.items():
             t, arm = k.split("|")
-            md.append("| %s | %s | %s | %s | %d/%d | %d | %s | %s |" % (v.get("model", tag), arm.split("_")[1], SHORT[t], "yes" if v["parsed"] else "no", v["valid"], v["n"], v["repaired"], v.get("gen_s"), v.get("tokens")))
+            md.append("| %s | %s | %s | %s | %d/%d | %d | %s | %s | %s |" % (v.get("model", tag), arm.split("_")[1], SHORT[t], "no" if not v["parsed"] else ("items recovered" if v.get("recovered") else "yes"),
+                                                                    v["valid"], v["n"], v["repaired"], {True: "yes", False: "no"}.get(v.get("forced"), "–"), v.get("gen_s"), v.get("tokens")))
             T = tot.setdefault(arm, dict(valid=0, n=0, parsed=0, prompts=0)); T["valid"] += v["valid"]; T["n"] += v["n"]; T["parsed"] += v["parsed"]; T["prompts"] += 1
     return tot, "\n".join(md) + "\n"
 
@@ -214,10 +218,12 @@ def boundary():
     for st in sts:
         def cell(s, m, st=st):
             t = "box_tip__s%03d_m%02d" % (round(100 * s), round(10 * m)); r = held(t, st, "goal_s0")
+            if r is None and abs(s - 1.0) < 1e-9 and abs(m - 0.5) < 1e-9:         # = the benchmark box_tip: its v3 / oct28 run
+                r = held("box_tip", st, "goal_s0_v3") or held("box_tip", st, "goal_s0")
             out["%s|%s" % (t, st)] = r
             return None if r is None else (r["k"], r["n"], "%s, %s: goal reached (any force) %d" % (t, st, r["goal"]))
         md.append("**%s**\n\n" % lab[st] + heat([("box ×%.2f (%.1f × %.1f × %.1f cm)" % (s, 13 * s, 9.5 * s, 8.5 * s), s) for s in BOX_SCALES],
-                                                   ["μ_obj %.1f (pair %.2f)" % (m, 0.5 * (m + 0.5)) for m in BOX_MUS], lambda s, c, cell=cell: cell(s, float(c.split()[1])),
+                                                   ["μ_obj %.1f (pair %.2f)" % (m, 0.5 * (m + 0.5)) for m in BOX_MUS_RUN], lambda s, c, cell=cell: cell(s, float(c.split()[1])),
                                                    corner="box size \\ friction"))
     ball_st = ["push_table", "push_rails", "rod_rails"]
 
@@ -236,17 +242,22 @@ def boundary():
 
 # ------------------------------------------------------------------------------------------------ H1, H2, H3, H4, H5
 
+SHARED = ("friction_x0.6", "friction_x1.4", "mass_x0.7", "mass_x1.3", "noise_x2")       # perturbations applied to teacher and students
+
+
 def h1():
-    """Teacher vs student robustness under the same perturbations (fixed plans, the same 12 / 8 starts)."""
-    md = ["| task | teacher (MANO hand) nominal | teacher robustness | students' robustness (goal arm, nominal ≥ 6/8): mean [min, max] (n) | best student |", "|---|---|---|---|---|"]
+    """Teacher vs student robustness under the same perturbations (fixed plans; teacher 12 starts, students 8 (oct28) or 12):
+    the mean success rate over SHARED (the contact-offset perturbations have no hand counterpart)."""
+    md = ["| task | teacher (MANO hand) nominal | teacher robustness | students' robustness (goal arm, nominal ≥ 75 %): mean [min, max] (n plans) | most robust student |", "|---|---|---|---|---|"]
     out = {}
     for t in BASE:
         tp = jl(REPO / "results" / "crt" / "teacher_perturb" / (t + ".json"))
         S = []
         for f in glob.glob(str(RUNS / t / "*" / "goal_s0" / "perturb.json")):
             d = jl(f)
-            if d and d.get("robustness") is not None and d["perturbations"].get("none", {}).get("k", 0) >= 6:
-                S.append((d["robustness"], f.split("/")[-3]))
+            P = (d or {}).get("perturbations", {})
+            if d and d.get("robustness") is not None and P.get("none", {}).get("k", 0) >= 0.75 * P.get("none", {}).get("n", 8):
+                S.append((float(np.mean([P[n]["k"] / P[n]["n"] for n in SHARED if n in P])), f.split("/")[-3]))   # the teacher's perturbations only
         out[t] = dict(teacher=None if tp is None else tp["robustness"], teacher_nom=None if tp is None else tp["perturbations"]["none"]["k"], students=S)
         md.append("| %s | %s | %s | %s | %s |" % (SHORT[t], "–" if tp is None else "%d/12" % tp["perturbations"]["none"]["k"], "–" if tp is None else "%.2f" % tp["robustness"],
                                                    "%.2f [%.2f, %.2f] (%d)" % (np.mean([s for s, _ in S]), min(s for s, _ in S), max(s for s, _ in S), len(S)) if S else "no student with a nominal plan",
@@ -273,13 +284,14 @@ def h2():
 
     def cell(r, d):
         t, s = r.split("|"); run = {"1": "goal_s0_d1", "2": "goal_s0_d2", "3": "goal_s0_v3"}[d[0]]
-        x = held(t, s, run); out["%s|%s" % (r, d)] = x
+        x = held(t, s, run) or (held(t, s, "goal_s0") if d[0] == "3" else None)    # depth 3: v3 re-run, else oct28 (no fixture: same planner)
+        out["%s|%s" % (r, d)] = x
         return None if x is None else (x["k"], x["n"], "%s %s depth %s" % (t, s, d[0]))
     for t, ss in cfg.items():
         for s in ss:
             rows.append(("%s — %s" % (SHORT[t], STUDENTS[s]["label"]), "%s|%s" % (t, s)))
     return out, heat(rows, ["1 action", "2 actions", "3 actions"], cell, "Held-out success with the transition search limited to 1, 2 or 3 actions "
-                     "(resting states between actions); depth 3 = the planner v3 re-run of the main protocol.", "task — student \\ max. actions")
+                     "(resting states between actions); depth 3 = the main protocol (planner v3 re-run, or the oct28 run for students without fixtures, which v3 does not change).", "task — student \\ max. actions")
 
 
 def h3():
@@ -323,12 +335,15 @@ def h3():
 
 def h4():
     from_ctl = {}
-    conds = ["none", "obs_5mm", "obs_10mm", "bias_1cm", "blind", "act_noise", "noise_x3"]
-    lab = dict(none="nominal", obs_5mm="pose noise 5 mm / 3°", obs_10mm="pose noise 10 mm / 6°", bias_1cm="pose bias 1 cm", blind="no object feedback",
-               act_noise="action noise 30 %", noise_x3="start noise ×3")
+    conds = ["none", "obs_1mm", "obs_2mm", "obs_5mm", "obs_10mm", "bias_1cm", "blind", "act_10", "act_noise", "noise_x3"]
+    lab = dict(none="nominal", obs_1mm="pose noise 1 mm / 0.5°", obs_2mm="pose noise 2 mm / 1°", obs_5mm="pose noise 5 mm / 3°", obs_10mm="pose noise 10 mm / 6°",
+               bias_1cm="pose bias 1 cm", blind="no object feedback", act_10="action noise 10 %", act_noise="action noise 30 %", noise_x3="start noise ×3")
     rows = []
     for f in sorted(glob.glob(str(RUNS / "*" / "*" / "*" / "perturb_ctl.json"))):
         d = jl(f); p = Path(f).parent
+        d2 = jl(p / "perturb_ctl2.json")                # dose-response follow-up (obs_1mm, obs_2mm, act_10)
+        if d2:
+            d["perturbations"].update(d2["perturbations"])
         fix = (jl(p / "heldout.json") or {}).get("summary", {}).get("fix_frac") or 0.0
         key = "%s|%s|%s" % (p.parent.parent.name, p.parent.name, p.name); from_ctl[key] = dict(fix=fix, P={n: (v["k"], v["n"]) for n, v in d["perturbations"].items()})
         rows.append(("%s — %s%s" % (SHORT.get(p.parent.parent.name, p.parent.parent.name), p.parent.name, " (fixture contact %.0f %%)" % (100 * fix) if fix > 0.05 else ""), key))

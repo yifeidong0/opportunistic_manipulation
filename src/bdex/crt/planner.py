@@ -92,6 +92,11 @@ def goal_point(task, p):
 
 
 MAX_CHAIN = 3            # pivots merged into one action while the landings are not rests
+# oct29 opt-in (plan.py --sphere-frame): for a sphere, the robot's contact is planned and executed in a frame that translates
+# with the ball but does not roll with it (the climb's reference rolls the ball by more than 100 deg, and a push point and
+# direction anchored in the object frame turn with it: the robot ends up pushing from above / downward, stalls and > 80 N).
+# The environment contacts keep the rolling reference (the wrench LP's twist), only the robot patches use the start rotation.
+SPHERE_FIXED_FRAME = False
 
 
 def _pivot_chain(obj, p, Rm, d, Pe, a, fixtures):
@@ -438,7 +443,10 @@ def allocate(obj, eff, ref, segs, seq, fixtures, top=4, bias=None):
     followed through a student's wall) gets no contact. bias(j, scr) -> (per patch, per grasp pair): added to the mean cost
     of the feasible candidates when ordering them (feasibility unchanged; bdex.crt.teacher_physics.alloc_bias): the first
     top - 1 candidates by the biased cost, the last slot keeps the LP's own best (a fallback for transition validation)."""
-    scr = Screen(obj, eff, ref, fixtures, s=3.0, mu_env=MU_ENV.get(obj.name, 0.5)).run()
+    scr = Screen(obj, eff, ref, fixtures, s=3.0, mu_env=MU_ENV.get(obj.name, 0.5))
+    if SPHERE_FIXED_FRAME and obj.radius is not None:     # robot patches in the non-rolling frame (the environment keeps the roll)
+        scr.contact_R = wxyz_to_R(np.asarray(ref["quat"][0], float))
+    scr = scr.run()
     out = []
     for j, ((t0, t1), a) in enumerate(zip(segs, seq)):
         bj = None if bias is None else bias(j, scr)
@@ -601,5 +609,8 @@ def build_plan(x, segs, contacts, obj, budget="long"):
             o.update(p_obj=(np.asarray(c["p_obj"]) + 0.006 * (v[f"du@{j}"] * e1 + v[f"dv@{j}"] * e2)).tolist(), axis_obj=ax.tolist(),
                      psi=float(c["psi"] + v[f"dpsi@{j}"]))
         out.append(o)
-    return dict(s=float(v["s"]), lead=float(v["lead"]), k_fb=float(v["k_fb"]), segments=out, force_ctl=True, recover=True, budget=budget,
+    plan = dict(s=float(v["s"]), lead=float(v["lead"]), k_fb=float(v["k_fb"]), segments=out, force_ctl=True, recover=True, budget=budget,
                 unsafe_window=4, slide=True, comply=False)
+    if SPHERE_FIXED_FRAME and obj.radius is not None:
+        plan["fixed_frame"] = True                      # bdex.gct.controller: the tracker ignores the measured rolling
+    return plan

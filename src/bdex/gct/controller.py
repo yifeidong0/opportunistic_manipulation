@@ -48,6 +48,8 @@ class Tracker:
     """Single-env plan executor (numpy). `step(m)` takes the measurement dict of GCTEnv.measure() and returns the action."""
 
     def __init__(self, env, eff, obj, ref, plan, fixtures=()):
+        if plan.get("fixed_frame"):                     # oct29 opt-in: a sphere's contact frame does not roll (constant orientation)
+            ref = dict(ref, quat=np.repeat(np.asarray(ref["quat"], float)[:1], len(ref["quat"]), 0))
         self.u, self.eff, self.obj, self.ref = env, eff, obj, RefTraj(ref)
         self.plan = plan
         self.segs = [s for s in plan["segments"]]
@@ -277,7 +279,12 @@ def run_episode(env, eff, obj, ref, plan, fixtures=(), max_steps=1200, f_unsafe=
     # position; sigma_a: white noise on the normalised end-effector action (6 pose components, clipped to [-1, 1])
     dg = plan.get("degrade") or {}; rng = np.random.default_rng(int(dg.get("seed", 0)))
 
+    fixed = bool(plan.get("fixed_frame"))              # oct29 opt-in (crt planner SPHERE_FIXED_FRAME): a sphere's contact frame
+    q_fixed = R_to_wxyz(tr.ref(0.0)[1]) if fixed else None     # does not roll: the tracker sees the reference's constant orientation
+
     def seen(m):
+        if fixed:
+            m = dict(m); m["q"] = q_fixed
         if not dg:
             return m
         m = dict(m)
