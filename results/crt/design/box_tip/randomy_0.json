@@ -1,0 +1,21 @@
+{
+ "id": "randomy_0",
+ "task": "box_tip",
+ "proposer": "randomy",
+ "effector_id": "Y8",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    0.031658213769333504,
+    -1.0
+   ],
+   "offset": 0.07046068713403457,
+   "height": 0.008253784013983412,
+   "length": 0.18229697704664982
+  }
+ ],
+ "rationale": "uniform random draw",
+ "notes": [],
+ "draw": 0
+}

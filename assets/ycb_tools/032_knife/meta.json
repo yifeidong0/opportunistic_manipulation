@@ -1,0 +1,21 @@
+{
+  "source": "ManiSkill mani_skill2_ycb 032_knife textured.obj (YCB google_16k)",
+  "frame": "ManiSkill YCB frame; slices along the principal axis",
+  "generic": true,
+  "id": "032_knife",
+  "mass": 0.031,
+  "n_collision_parts": 16,
+  "collision_volume_m3": 3.15786336664121e-05,
+  "density": 981.6764185390467,
+  "bbox_min": [
+    -0.1075,
+    -0.0099,
+    -0.0076
+  ],
+  "bbox_max": [
+    0.1074,
+    0.0101,
+    0.0076
+  ],
+  "part_max_thickness_m": 0.018008148957164488
+}

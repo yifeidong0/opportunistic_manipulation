@@ -1,0 +1,21 @@
+{
+ "id": "llm_geom_q25y_5",
+ "task": "plate_flip",
+ "proposer": "llm_geom_q25y",
+ "effector_id": "E1",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.012,
+   "length": 0.3
+  }
+ ],
+ "rationale": "E1 pushes the plate to slide and pivot on the stop, with the flat end of E1 guiding the plate during the flip.",
+ "notes": [],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

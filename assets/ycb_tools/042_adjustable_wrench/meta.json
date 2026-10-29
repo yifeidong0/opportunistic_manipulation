@@ -1,0 +1,21 @@
+{
+  "source": "ManiSkill mani_skill2_ycb 042_adjustable_wrench textured.obj (YCB google_16k)",
+  "frame": "ManiSkill YCB frame; slices along the principal axis",
+  "generic": true,
+  "id": "042_adjustable_wrench",
+  "mass": 0.252,
+  "n_collision_parts": 15,
+  "collision_volume_m3": 4.560537766906339e-05,
+  "density": 5525.6641405021255,
+  "bbox_min": [
+    -0.0294,
+    -0.1013,
+    -0.0074
+  ],
+  "bbox_max": [
+    0.0292,
+    0.1015,
+    0.0068
+  ],
+  "part_max_thickness_m": 0.016418905289302288
+}

@@ -125,8 +125,12 @@ def design_rows():
     return out
 
 
-def design_tables(D):
-    props = [p for p in ["hand", "roles", "random", "llm_geom_q3", "llm_named_q3", "llm_geom_q25", "llm_named_q25"] if any(r["proposer"] == p for r in D)]
+BASE_PROPS = ["hand", "roles", "random", "llm_geom_q3", "llm_named_q3", "llm_geom_q25", "llm_named_q25"]
+YCB_PROPS = ["random", "llm_named_q25", "randomy", "llm_geom_q25y", "llm_named_q25y", "llm_geom_q3y", "llm_named_q3y"]
+
+
+def design_tables(D, props=BASE_PROPS):
+    props = [p for p in props if any(r["proposer"] == p for r in D)]
     md = ["| proposer | designs | screened | LP-feasible | fully validated | planned in full | best held-out per task (" + ", ".join(SHORT[t] for t in BASE) + ") | tasks with ≥ 6/12 |",
           "|---|---|---|---|---|---|---|---|"]
     summ = {}
@@ -142,19 +146,20 @@ def design_tables(D):
         md.append("| %s | %d | %d | %d | %d | %d | %s | %d |" % (p, s["n"], s["screened"], s["feasible"], s["validated"], s["full"],
                                                             " · ".join("–" if b is None else "%d" % b for b in best), s["solved"]))
     # effector choices
-    md2 = ["| proposer | " + " | ".join("%s %s" % (e, EFF_NAMES[e]) for e in EFFECTORS) + " | fixtures per design | stop / wall / rail_pair |", "|---|" + "---|" * (len(EFFECTORS) + 2)]
+    effs = [e for e in EFFECTORS if any(r["effector"] == e for r in D if r["proposer"] in props)]
+    md2 = ["| proposer | " + " | ".join("%s %s" % (e, EFF_NAMES[e]) for e in effs) + " | fixtures per design | stop / wall / rail_pair |", "|---|" + "---|" * (len(effs) + 2)]
     for p in props:
         R = [r for r in D if r["proposer"] == p]
         if not R:
             continue
         ce = Counter(r["effector"] for r in R); cf = Counter(x for r in R for x in r["fixtures"])
-        md2.append("| %s | %s | %.2f | %s |" % (p, " | ".join(str(ce.get(e, 0)) for e in EFFECTORS), np.mean([len(r["fixtures"]) for r in R]),
+        md2.append("| %s | %s | %.2f | %s |" % (p, " | ".join(str(ce.get(e, 0)) for e in effs), np.mean([len(r["fixtures"]) for r in R]),
                                                " / ".join(str(sum(v for k, v in cf.items() if k.startswith(x))) for x in ("stop", "wall", "rail"))))
     return summ, "\n".join(md) + "\n", "\n".join(md2) + "\n"
 
 
-def design_heat(D):
-    props = [p for p in ["hand", "roles", "random", "llm_geom_q3", "llm_named_q3", "llm_geom_q25", "llm_named_q25"] if any(r["proposer"] == p for r in D)]
+def design_heat(D, props=BASE_PROPS):
+    props = [p for p in props if any(r["proposer"] == p for r in D)]
 
     def cell(t, p):
         R = [r for r in D if r["task"] == t and r["proposer"] == p and r["full"] is not None and r["full"]["n"]]
@@ -216,13 +221,21 @@ def boundary():
                push_rails="push + rails", rod_rails="rod + rails")
     md = []
     for st in sts:
-        def cell(s, m, st=st):
-            t = "box_tip__s%03d_m%02d" % (round(100 * s), round(10 * m)); r = held(t, st, "goal_s0")
-            if r is None and abs(s - 1.0) < 1e-9 and abs(m - 0.5) < 1e-9:         # = the benchmark box_tip: its v3 / oct28 run
-                r = held("box_tip", st, "goal_s0_v3") or held("box_tip", st, "goal_s0")
-            out["%s|%s" % (t, st)] = r
-            return None if r is None else (r["k"], r["n"], "%s, %s: goal reached (any force) %d" % (t, st, r["goal"]))
-        md.append("**%s**\n\n" % lab[st] + heat([("box ×%.2f (%.1f × %.1f × %.1f cm)" % (s, 13 * s, 9.5 * s, 8.5 * s), s) for s in BOX_SCALES],
+        def cell(s, m, st=st):                         # pooled over the seeds on disk (0: goal_s0; 1-2: goal_s<k>_v3)
+            t = "box_tip__s%03d_m%02d" % (round(100 * s), round(10 * m)); src = t
+            R = [held(t, st, "goal_s0"), held(t, st, "goal_s1_v3"), held(t, st, "goal_s2_v3")]
+            if R[0] is None and abs(s - 1.0) < 1e-9 and abs(m - 0.5) < 1e-9:      # = the benchmark box_tip: its runs
+                src = "box_tip"; R = [held("box_tip", st, "goal_s0_v3") or held("box_tip", st, "goal_s0"), held("box_tip", st, "goal_s1_v3"), held("box_tip", st, "goal_s2_v3")]
+            ok = [r for r in R if r is not None]
+            out["%s|%s" % (t, st)] = R[0]
+            out["%s|%s|seeds" % (t, st)] = [None if r is None else r["k"] for r in R]
+            if not ok:
+                return None
+            k = sum(r["k"] for r in ok); n = sum(max(r["n"], 12) if r["n"] else 0 for r in ok)
+            if n == 0:
+                return (0, 0, "%s, %s: no plan" % (src, st))
+            return (k, n, "%s, %s: per seed %s" % (src, st, " / ".join("-" if r is None else ("no plan" if r["n"] == 0 else "%d" % r["k"]) for r in R)))
+        md.append("**%s** (pooled over the seeds run: 3 seeds per cell = n 36; hover for the per-seed counts)\n\n" % lab[st] + heat([("box ×%.2f (%.1f × %.1f × %.1f cm)" % (s, 13 * s, 9.5 * s, 8.5 * s), s) for s in BOX_SCALES],
                                                    ["μ_obj %.1f (pair %.2f)" % (m, 0.5 * (m + 0.5)) for m in BOX_MUS_RUN], lambda s, c, cell=cell: cell(s, float(c.split()[1])),
                                                    corner="box size \\ friction"))
     ball_st = ["push_table", "push_rails", "rod_rails"]
@@ -452,6 +465,8 @@ def main():
     A["design_summary"], t1, t2 = design_tables(D)
     (DOC / "auto_design.md").write_text(t1 + "\n" + design_heat(D) + "\n**Effector and fixture choices per proposer (all proposed designs)**\n\n" + t2 + "\n")
     (DOC / "auto_design_detail.md").write_text(design_detail(D)); (DOC / "auto_screen_calib.md").write_text(screen_calibration(D))
+    A["design_summary_ycb"], t1, t2 = design_tables(D, YCB_PROPS)
+    (DOC / "auto_design_ycb.md").write_text(t1 + "\n" + design_heat(D, YCB_PROPS) + "\n**Effector and fixture choices per proposer (extended library; the base-library proposers for reference)**\n\n" + t2 + "\n")
     A["llm"], md = llm_validity(); (DOC / "auto_llm.md").write_text(md)
     A["boundary"], md = boundary(); (DOC / "auto_boundary.md").write_text(md)
     A["h1"], m1, m1d = h1(); (DOC / "auto_h1.md").write_text(m1); (DOC / "auto_h1_detail.md").write_text(m1d)

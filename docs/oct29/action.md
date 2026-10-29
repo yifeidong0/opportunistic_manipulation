@@ -1,6 +1,6 @@
 **Conclusion: next week is seeds, placement sweeps and the approach fix, in that order.**
 
-1. **Seeds.** Run seeds 3–4 for the 17 cells of the seed check, and seeds 1–4 for the 24 box-boundary cells (≈ 120 runs, ≈ 4 h on this machine). Report Wilson intervals in the boundary heat tables.
+1. **Seeds.** Run seeds 3–4 for the 17 cells of the seed check and for the box-boundary cells, which have 3 seeds each after this stage (≈ 100 runs, ≈ 3 h on this machine). Add seeds 1–2 to the ball and plate families. Report Wilson intervals in the heat tables.
 2. **Placement sweep, second pass** (experiment 2). The first pass (grid design files `results/crt/design/<task>/grid_*.json`, `jobs/oct29_c.txt`) gave a 2 cm working band for stops on box tip and turn. Next:
    - seeds 1–2 for the band;
    - friction ×0.6;

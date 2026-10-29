@@ -1,0 +1,23 @@
+{
+ "id": "llm_geom_q25y_3",
+ "task": "plate_flip",
+ "proposer": "llm_geom_q25y",
+ "effector_id": "E5",
+ "fixtures": [
+  {
+   "type": "rail_pair",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.02,
+   "length": 0.2
+  }
+ ],
+ "rationale": "E5 slides the plate along the rails until it is upside down, with the rails providing lateral guidance and support.",
+ "notes": [
+  "fixture 0: height 0.012 clipped to 0.020"
+ ],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

@@ -1,0 +1,21 @@
+{
+ "id": "llm_named_q25y_2",
+ "task": "box_tip",
+ "proposer": "llm_named_q25y",
+ "effector_id": "E5",
+ "fixtures": [
+  {
+   "type": "wall",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.04,
+   "length": 0.5
+  }
+ ],
+ "rationale": "E5 pushes the box against the wall to rotate it 90 degrees, while the wall provides lateral guidance.",
+ "notes": [],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

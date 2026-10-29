@@ -1,0 +1,21 @@
+{
+ "id": "randomy_1",
+ "task": "plate_flip",
+ "proposer": "randomy",
+ "effector_id": "Y7",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    0.04168641781240984,
+    -1.0
+   ],
+   "offset": 0.09513828908226957,
+   "height": 0.016724432336216767,
+   "length": 0.08381332622316719
+  }
+ ],
+ "rationale": "uniform random draw",
+ "notes": [],
+ "draw": 1
+}

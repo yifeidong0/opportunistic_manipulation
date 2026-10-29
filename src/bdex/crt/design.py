@@ -41,6 +41,30 @@ EFF_GEOM = {
     "E5": "rigid tool fixed to the wrist: straight 22 cm shaft, 8 mm square section; pushes with its end or its side from up to "
           "22 cm away from the wrist; mu 0.55",
 }
+# oct29 extended library: YCB scans mounted on the wrist (bdex.gct.effectors.YCB_TOOLS); geometry text measured from the mesh
+YCB_LIB = {"Y1": "yspatula", "Y2": "yfork", "Y3": "yspoon", "Y4": "yknife", "Y5": "yscrewdriver", "Y6": "yhammer", "Y7": "ywrench",
+           "Y8": "pan", "Y9": "plate"}
+YCB_NAMES = {"Y1": "spatula (YCB 033)", "Y2": "fork (YCB 030)", "Y3": "spoon (YCB 031)", "Y4": "knife (YCB 032)", "Y5": "flat screwdriver (YCB 044)",
+             "Y6": "hammer (YCB 048)", "Y7": "adjustable wrench (YCB 042)", "Y8": "skillet (YCB 027)", "Y9": "plate (YCB 029)"}
+EFFECTORS.update({k: "tool:" + v for k, v in YCB_LIB.items()})
+EFF_NAMES.update(YCB_NAMES)
+BASE_LIB = ("E1", "E2", "E3", "E4", "E5")
+FULL_LIB = BASE_LIB + tuple(YCB_LIB)
+
+
+def ycb_geometry(eid):
+    """Geometry text of a YCB tool from its collision mesh in the wrist (TCP) frame: reach, overall width / thickness, the
+    far end's width / thickness (last 3 cm), mass; a coarse shape word from those numbers only."""
+    from bdex.gct.effectors import ycb_tool_parts
+    parts, _, meta = ycb_tool_parts(YCB_LIB[eid]); V = np.concatenate([p.vertices for p in parts])
+    x1 = V[:, 0].max(); far = V[V[:, 0] > x1 - 0.03]
+    fw, ft = np.ptp(far[:, 1]), np.ptp(far[:, 2]); W, T = np.ptp(V[:, 1]), np.ptp(V[:, 2])
+    shape = ("a wide flat end" if fw > 0.06 and ft < 0.03 else "a flat blade-like end" if ft < 0.012 and fw > 0.02 else
+             "a narrow tip" if fw < 0.015 else "a head wider than the shaft" if fw > 1.8 * np.ptp(V[V[:, 0] < x1 * 0.5][:, 1]) else "a rounded end")
+    return ("rigid tool fixed to the wrist (a scanned object): reaches %.0f cm beyond the wrist; overall %.1f cm wide and %.1f cm thick; "
+            "its far end is %.1f cm wide and %.1f cm thick (%s); mass %.0f g; mu about 0.6" % (100 * x1, 100 * W, 100 * T, 100 * fw, 100 * ft, shape, 1000 * meta["mass"]))
+
+
 FIXTURE_RANGES = {
     "stop": dict(offset=(0.001, 0.10), height=(0.004, 0.04), length=(0.05, 0.40), thick=0.008),
     "wall": dict(offset=(0.001, 0.12), height=(0.04, 0.20), length=(0.10, 0.50), thick=0.03),
@@ -169,7 +193,7 @@ def hand_designs(task):
 
 # ------------------------------------------------------------------------------------------------ random proposer
 
-def propose_random(task, n=6, seed=0):
+def propose_random(task, n=6, seed=0, lib=BASE_LIB):
     """n designs drawn uniformly: effector uniform; 0, 1 or 2 fixtures (probability 1/3 each); type uniform; side uniform over
     the four footprint sides, position along the side uniform in +-5 cm; offset, height, length uniform in their ranges."""
     rng = np.random.default_rng(10 ** 5 + seed + 97 * sum(map(ord, task)))
@@ -181,7 +205,7 @@ def propose_random(task, n=6, seed=0):
             side = int(rng.integers(4)); along = float(rng.uniform(-0.05, 0.05))
             a = [[1.0, along], [-1.0, along], [along, 1.0], [along, -1.0]][side]
             fx.append(dict(type=t, anchor=a, **{k: float(rng.uniform(*R[k])) for k in ("offset", "height", "length")}))
-        out.append(dict(effector_id=str(rng.choice(list(EFFECTORS))), fixtures=fx, rationale="uniform random draw"))
+        out.append(dict(effector_id=str(rng.choice(list(lib))), fixtures=fx, rationale="uniform random draw"))
     return out
 
 

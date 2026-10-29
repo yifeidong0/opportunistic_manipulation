@@ -1,0 +1,21 @@
+{
+  "source": "ManiSkill mani_skill2_ycb 031_spoon textured.obj (YCB google_16k)",
+  "frame": "ManiSkill YCB frame; slices along the principal axis",
+  "generic": true,
+  "id": "031_spoon",
+  "mass": 0.03,
+  "n_collision_parts": 15,
+  "collision_volume_m3": 3.805291804984734e-05,
+  "density": 788.3758076240451,
+  "bbox_min": [
+    -0.0976,
+    -0.0206,
+    -0.0104
+  ],
+  "bbox_max": [
+    0.0977,
+    0.0211,
+    0.0104
+  ],
+  "part_max_thickness_m": 0.01908086949923231
+}

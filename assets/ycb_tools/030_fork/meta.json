@@ -1,0 +1,21 @@
+{
+  "source": "ManiSkill mani_skill2_ycb 030_fork textured.obj (YCB google_16k)",
+  "frame": "ManiSkill YCB frame; slices along the principal axis",
+  "generic": true,
+  "id": "030_fork",
+  "mass": 0.034,
+  "n_collision_parts": 15,
+  "collision_volume_m3": 2.9904662403833787e-05,
+  "density": 1136.946458076089,
+  "bbox_min": [
+    -0.0989,
+    -0.013,
+    -0.0077
+  ],
+  "bbox_max": [
+    0.0988,
+    0.013,
+    0.0077
+  ],
+  "part_max_thickness_m": 0.018037476677178282
+}

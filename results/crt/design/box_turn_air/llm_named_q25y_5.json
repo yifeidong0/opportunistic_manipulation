@@ -1,0 +1,21 @@
+{
+ "id": "llm_named_q25y_5",
+ "task": "box_turn_air",
+ "proposer": "llm_named_q25y",
+ "effector_id": "Y4",
+ "fixtures": [
+  {
+   "type": "wall",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.05,
+   "height": 0.08,
+   "length": 0.25
+  }
+ ],
+ "rationale": "The knife-shaped YCB object slides under the box while the wall guides the box's rotation.",
+ "notes": [],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

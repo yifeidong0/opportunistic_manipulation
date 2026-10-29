@@ -1,0 +1,21 @@
+{
+ "id": "llm_geom_q25y_2",
+ "task": "plate_flip",
+ "proposer": "llm_geom_q25y",
+ "effector_id": "Y1",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.012,
+   "length": 0.3
+  }
+ ],
+ "rationale": "Y1 uses the stop to pivot the plate, with the flat end of Y1 guiding the plate until it is upside down.",
+ "notes": [],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

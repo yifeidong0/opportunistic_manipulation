@@ -721,6 +721,51 @@
   },
   {
    "task": "box_tip",
+   "id": "llm_geom_q25y_0",
+   "proposer": "llm_geom_q25y",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E2 drives the pivot while the stop acts as the support.",
+   "notes": [],
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 3,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "llm_geom_q25y_1",
+   "proposer": "llm_geom_q25y",
+   "effector": "Y8",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "llm_geom_q25y_2",
+   "proposer": "llm_geom_q25y",
+   "effector": "E3",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "",
+   "notes": [],
+   "screen": 0.5166666666666666,
+   "validated": false,
+   "n_feasible": 2,
+   "full": null
+  },
+  {
+   "task": "box_tip",
    "id": "llm_geom_q3_0",
    "proposer": "llm_geom_q3",
    "effector": "E2",
@@ -821,6 +866,51 @@
    "screen": 0.4,
    "validated": false,
    "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "llm_named_q25y_0",
+   "proposer": "llm_named_q25y",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E2 pushes the box 90 degrees using the table as a pivot, while the stop prevents lateral movement.",
+   "notes": [],
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 3,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "llm_named_q25y_1",
+   "proposer": "llm_named_q25y",
+   "effector": "E3",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E3 slides under the box to act as a pivot, while the stop prevents lateral movement.",
+   "notes": [],
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 3,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "llm_named_q25y_2",
+   "proposer": "llm_named_q25y",
+   "effector": "E5",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "E5 pushes the box against the wall to rotate it 90 degrees, while the wall provides lateral guidance.",
+   "notes": [],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -926,6 +1016,47 @@
     "total_s": 511.8,
     "rollouts": 140
    }
+  },
+  {
+   "task": "box_tip",
+   "id": "randomy_0",
+   "proposer": "randomy",
+   "effector": "Y8",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": 2.9,
+   "validated": true,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "randomy_1",
+   "proposer": "randomy",
+   "effector": "Y6",
+   "fixtures": [],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": 0.5166666666666666,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "randomy_2",
+   "proposer": "randomy",
+   "effector": "Y2",
+   "fixtures": [],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": 0.5166666666666666,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
   },
   {
    "task": "box_tip",
@@ -1214,6 +1345,51 @@
   },
   {
    "task": "box_flip",
+   "id": "llm_geom_q25y_0",
+   "proposer": "llm_geom_q25y",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E2 pushes against the stop to pivot the box. The stop supports the box as it flips.",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "llm_geom_q25y_1",
+   "proposer": "llm_geom_q25y",
+   "effector": "E3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "",
+   "notes": [],
+   "screen": 2.9,
+   "validated": true,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "llm_geom_q25y_2",
+   "proposer": "llm_geom_q25y",
+   "effector": "Y1",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_flip",
    "id": "llm_geom_q3_0",
    "proposer": "llm_geom_q3",
    "effector": "E2",
@@ -1325,6 +1501,51 @@
   },
   {
    "task": "box_flip",
+   "id": "llm_named_q25y_0",
+   "proposer": "llm_named_q25y",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E2 pushes the box to flip, while the stop provides a pivot point.",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "llm_named_q25y_1",
+   "proposer": "llm_named_q25y",
+   "effector": "E3",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E3 slides under the box to provide guidance and support, while the stop acts as a pivot.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "llm_named_q25y_2",
+   "proposer": "llm_named_q25y",
+   "effector": "Y1",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "Y1 uses the wall to guide the box during flipping, while the wall stops the box from sliding off.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_flip",
    "id": "llm_named_q3_0",
    "proposer": "llm_named_q3",
    "effector": "E2",
@@ -1397,6 +1618,50 @@
    "screen": -0.1,
    "validated": false,
    "n_feasible": 3,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "randomy_0",
+   "proposer": "randomy",
+   "effector": "E1",
+   "fixtures": [
+    "rail_pair",
+    "rail_pair"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "randomy_1",
+   "proposer": "randomy",
+   "effector": "Y9",
+   "fixtures": [],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "randomy_2",
+   "proposer": "randomy",
+   "effector": "E2",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
    "full": null
   },
   {
@@ -1689,6 +1954,51 @@
   },
   {
    "task": "box_turn_air",
+   "id": "llm_geom_q25y_0",
+   "proposer": "llm_geom_q25y",
+   "effector": "E3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "E3 slides under the box, wall stops the box from sliding sideways",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_geom_q25y_1",
+   "proposer": "llm_geom_q25y",
+   "effector": "E5",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "E5 pushes the box, wall stops the box from sliding sideways",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_geom_q25y_2",
+   "proposer": "llm_geom_q25y",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E2 pushes the box, stop prevents it from sliding sideways",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
    "id": "llm_geom_q3_0",
    "proposer": "llm_geom_q3",
    "effector": "E3",
@@ -1797,6 +2107,51 @@
    "screen": 2.95,
    "validated": true,
    "n_feasible": 3,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_named_q25y_0",
+   "proposer": "llm_named_q25y",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The parallel gripper pushes the box while the stop provides a pivot point for the box to turn.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_named_q25y_1",
+   "proposer": "llm_named_q25y",
+   "effector": "Y1",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "The spatula-shaped YCB object slides under the box while the wall guides the box's rotation.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_named_q25y_2",
+   "proposer": "llm_named_q25y",
+   "effector": "E3",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The spatula pushes the box while the stop provides a pivot point for the box to turn.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
    "full": null
   },
   {
@@ -1913,6 +2268,53 @@
    "screen": 0.4,
    "validated": false,
    "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "randomy_0",
+   "proposer": "randomy",
+   "effector": "E2",
+   "fixtures": [
+    "stop",
+    "rail_pair"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "randomy_1",
+   "proposer": "randomy",
+   "effector": "E1",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "randomy_2",
+   "proposer": "randomy",
+   "effector": "Y6",
+   "fixtures": [
+    "wall",
+    "stop"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
    "full": null
   },
   {
@@ -2116,6 +2518,51 @@
   },
   {
    "task": "ball_stairs",
+   "id": "llm_geom_q25y_0",
+   "proposer": "llm_geom_q25y",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The flat pusher E2 can drive the ball up the steps while the stop prevents it from rolling back.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_geom_q25y_1",
+   "proposer": "llm_geom_q25y",
+   "effector": "Y9",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The wide flat end of Y9 can hold the ball, with the stop preventing it from rolling back.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_geom_q25y_2",
+   "proposer": "llm_geom_q25y",
+   "effector": "E3",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "The flat plate on E3 can guide the ball up the steps using the rails for lateral control.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
    "id": "llm_geom_q3_0",
    "proposer": "llm_geom_q3",
    "effector": "E3",
@@ -2217,6 +2664,51 @@
     "total_s": 549.92,
     "rollouts": 128
    }
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_named_q25y_0",
+   "proposer": "llm_named_q25y",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The parallel gripper pushes the ball up the steps while the stop fixture provides support and prevents the ball from sliding backward.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_named_q25y_1",
+   "proposer": "llm_named_q25y",
+   "effector": "E3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "The spatula slides the ball up the steps while the wall provides lateral guidance and prevents the ball from moving sideways.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_named_q25y_2",
+   "proposer": "llm_named_q25y",
+   "effector": "Y1",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "The spatula-shaped YCB tool slides the ball up the steps while the wall provides lateral guidance and prevents the ball from moving sideways.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
   },
   {
    "task": "ball_stairs",
@@ -2324,6 +2816,53 @@
    "screen": -0.05,
    "validated": false,
    "n_feasible": 2,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "randomy_0",
+   "proposer": "randomy",
+   "effector": "Y5",
+   "fixtures": [
+    "wall",
+    "stop"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "randomy_1",
+   "proposer": "randomy",
+   "effector": "Y6",
+   "fixtures": [
+    "wall",
+    "stop"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "randomy_2",
+   "proposer": "randomy",
+   "effector": "Y4",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
    "full": null
   },
   {
@@ -2561,6 +3100,54 @@
   },
   {
    "task": "tile_slot",
+   "id": "llm_geom_q25y_0",
+   "proposer": "llm_geom_q25y",
+   "effector": "E4",
+   "fixtures": [
+    "wall",
+    "stop"
+   ],
+   "rationale": "",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
+   "id": "llm_geom_q25y_1",
+   "proposer": "llm_geom_q25y",
+   "effector": "E5",
+   "fixtures": [
+    "wall",
+    "stop"
+   ],
+   "rationale": "",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
+   "id": "llm_geom_q25y_2",
+   "proposer": "llm_geom_q25y",
+   "effector": "E3",
+   "fixtures": [
+    "wall",
+    "stop"
+   ],
+   "rationale": "",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
    "id": "llm_geom_q3_0",
    "proposer": "llm_geom_q3",
    "effector": "E2",
@@ -2633,6 +3220,51 @@
    "screen": 0.3,
    "validated": false,
    "n_feasible": 1,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
+   "id": "llm_named_q25y_0",
+   "proposer": "llm_named_q25y",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The parallel gripper pushes the tile, the stop provides support for pivoting.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
+   "id": "llm_named_q25y_1",
+   "proposer": "llm_named_q25y",
+   "effector": "E3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "The spatula slides under the tile, the wall guides the movement.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
+   "id": "llm_named_q25y_2",
+   "proposer": "llm_named_q25y",
+   "effector": "E5",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "The rod pushes the tile under the rails, guiding the movement.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
    "full": null
   },
   {
@@ -2744,6 +3376,51 @@
    "screen": 0.55,
    "validated": false,
    "n_feasible": 1,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
+   "id": "randomy_0",
+   "proposer": "randomy",
+   "effector": "Y9",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
+   "id": "randomy_1",
+   "proposer": "randomy",
+   "effector": "Y8",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
+   "id": "randomy_2",
+   "proposer": "randomy",
+   "effector": "Y7",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
    "full": null
   },
   {
@@ -3001,6 +3678,51 @@
   },
   {
    "task": "bar_insert",
+   "id": "llm_geom_q25y_0",
+   "proposer": "llm_geom_q25y",
+   "effector": "E5",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "llm_geom_q25y_1",
+   "proposer": "llm_geom_q25y",
+   "effector": "E4",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "llm_geom_q25y_2",
+   "proposer": "llm_geom_q25y",
+   "effector": "E3",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
    "id": "llm_geom_q3_0",
    "proposer": "llm_geom_q3",
    "effector": "E2",
@@ -3094,6 +3816,63 @@
   },
   {
    "task": "bar_insert",
+   "id": "llm_named_q25y_0",
+   "proposer": "llm_named_q25y",
+   "effector": "E5",
+   "fixtures": [
+    "wall",
+    "stop"
+   ],
+   "rationale": "",
+   "notes": [
+    "fixture 0: height 0.035 clipped to 0.040",
+    "fixture 0: length 0.050 clipped to 0.100"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "llm_named_q25y_1",
+   "proposer": "llm_named_q25y",
+   "effector": "E3",
+   "fixtures": [
+    "wall",
+    "stop"
+   ],
+   "rationale": "",
+   "notes": [
+    "fixture 0: height 0.035 clipped to 0.040",
+    "fixture 0: length 0.050 clipped to 0.100"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "llm_named_q25y_2",
+   "proposer": "llm_named_q25y",
+   "effector": "E1",
+   "fixtures": [
+    "wall",
+    "stop"
+   ],
+   "rationale": "",
+   "notes": [
+    "fixture 0: height 0.035 clipped to 0.040",
+    "fixture 0: length 0.050 clipped to 0.100"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
    "id": "llm_named_q3_0",
    "proposer": "llm_named_q3",
    "effector": "E2",
@@ -3152,6 +3931,52 @@
    "screen": -1.0,
    "validated": false,
    "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "randomy_0",
+   "proposer": "randomy",
+   "effector": "Y9",
+   "fixtures": [
+    "rail_pair",
+    "rail_pair"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "randomy_1",
+   "proposer": "randomy",
+   "effector": "Y8",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "randomy_2",
+   "proposer": "randomy",
+   "effector": "Y1",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
    "full": null
   },
   {
@@ -3340,6 +4165,51 @@
   },
   {
    "task": "plate_flip",
+   "id": "llm_geom_q25y_0",
+   "proposer": "llm_geom_q25y",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E2 pushes the plate to slide and pivot on the stop, while the stop supports the plate as it flips.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "llm_geom_q25y_1",
+   "proposer": "llm_geom_q25y",
+   "effector": "E3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "E3 slides the plate along the wall until it is upside down, with the wall providing lateral guidance and support.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "llm_geom_q25y_2",
+   "proposer": "llm_geom_q25y",
+   "effector": "Y1",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "Y1 uses the stop to pivot the plate, with the flat end of Y1 guiding the plate until it is upside down.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
    "id": "llm_geom_q3_0",
    "proposer": "llm_geom_q3",
    "effector": "E2",
@@ -3440,6 +4310,51 @@
    "screen": -0.5,
    "validated": false,
    "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "llm_named_q25y_0",
+   "proposer": "llm_named_q25y",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The parallel gripper (E2) pushes the plate to the edge of the platform, the stop fixture prevents further movement, allowing the plate to flip.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "llm_named_q25y_1",
+   "proposer": "llm_named_q25y",
+   "effector": "Y9",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "The plate is slid along the wall until it pivots, the wall provides lateral guidance and support.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "llm_named_q25y_2",
+   "proposer": "llm_named_q25y",
+   "effector": "E3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "The spatula (E3) slides the plate along the wall until it pivots, the wall provides guidance and support.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
    "full": null
   },
   {
@@ -3552,6 +4467,52 @@
     "total_s": 1869.01,
     "rollouts": 148
    }
+  },
+  {
+   "task": "plate_flip",
+   "id": "randomy_0",
+   "proposer": "randomy",
+   "effector": "Y9",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "randomy_1",
+   "proposer": "randomy",
+   "effector": "Y7",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "randomy_2",
+   "proposer": "randomy",
+   "effector": "Y6",
+   "fixtures": [
+    "rail_pair",
+    "stop"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
   },
   {
    "task": "plate_flip",
@@ -3833,6 +4794,93 @@
    "solved": 2
   }
  },
+ "design_summary_ycb": {
+  "random": {
+   "n": 21,
+   "screened": 21,
+   "feasible": 16,
+   "validated": 2,
+   "full": 6,
+   "best": [
+    12,
+    2,
+    0,
+    0,
+    0,
+    null,
+    0
+   ],
+   "solved": 1
+  },
+  "llm_named_q25": {
+   "n": 21,
+   "screened": 21,
+   "feasible": 14,
+   "validated": 3,
+   "full": 5,
+   "best": [
+    12,
+    0,
+    11,
+    0,
+    0,
+    null,
+    null
+   ],
+   "solved": 2
+  },
+  "randomy": {
+   "n": 21,
+   "screened": 3,
+   "feasible": 3,
+   "validated": 1,
+   "full": 0,
+   "best": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "solved": 0
+  },
+  "llm_geom_q25y": {
+   "n": 21,
+   "screened": 5,
+   "feasible": 5,
+   "validated": 2,
+   "full": 0,
+   "best": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "solved": 0
+  },
+  "llm_named_q25y": {
+   "n": 21,
+   "screened": 4,
+   "feasible": 3,
+   "validated": 2,
+   "full": 0,
+   "best": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "solved": 0
+  }
+ },
  "llm": {
   "llm_geom_q3": {
    "valid": 37,
@@ -3869,6 +4917,11 @@
    "total_s": 412.29,
    "rollouts": 128
   },
+  "box_tip__s060_m01|jaw_table|seeds": [
+   12,
+   12,
+   12
+  ],
   "box_tip__s060_m05|jaw_table": {
    "k": 12,
    "n": 12,
@@ -3878,6 +4931,11 @@
    "total_s": 328.85,
    "rollouts": 128
   },
+  "box_tip__s060_m05|jaw_table|seeds": [
+   12,
+   12,
+   12
+  ],
   "box_tip__s080_m01|jaw_table": {
    "k": 12,
    "n": 12,
@@ -3887,6 +4945,11 @@
    "total_s": 533.73,
    "rollouts": 128
   },
+  "box_tip__s080_m01|jaw_table|seeds": [
+   12,
+   12,
+   8
+  ],
   "box_tip__s080_m05|jaw_table": {
    "k": 12,
    "n": 12,
@@ -3896,6 +4959,11 @@
    "total_s": 397.02,
    "rollouts": 128
   },
+  "box_tip__s080_m05|jaw_table|seeds": [
+   12,
+   12,
+   12
+  ],
   "box_tip__s100_m01|jaw_table": {
    "k": 0,
    "n": 12,
@@ -3905,6 +4973,11 @@
    "total_s": 892.26,
    "rollouts": 128
   },
+  "box_tip__s100_m01|jaw_table|seeds": [
+   0,
+   0,
+   0
+  ],
   "box_tip__s100_m05|jaw_table": {
    "k": 0,
    "n": 12,
@@ -3914,6 +4987,11 @@
    "total_s": 1002.18,
    "rollouts": 128
   },
+  "box_tip__s100_m05|jaw_table|seeds": [
+   0,
+   0,
+   0
+  ],
   "box_tip__s125_m01|jaw_table": {
    "k": 0,
    "n": 12,
@@ -3923,6 +5001,11 @@
    "total_s": 831.5,
    "rollouts": 124
   },
+  "box_tip__s125_m01|jaw_table|seeds": [
+   0,
+   0,
+   0
+  ],
   "box_tip__s125_m05|jaw_table": {
    "k": 0,
    "n": 12,
@@ -3932,6 +5015,11 @@
    "total_s": 917.73,
    "rollouts": 124
   },
+  "box_tip__s125_m05|jaw_table|seeds": [
+   0,
+   0,
+   0
+  ],
   "box_tip__s060_m01|push_table": {
    "k": 8,
    "n": 12,
@@ -3941,6 +5029,11 @@
    "total_s": 524.0,
    "rollouts": 136
   },
+  "box_tip__s060_m01|push_table|seeds": [
+   8,
+   6,
+   11
+  ],
   "box_tip__s060_m05|push_table": {
    "k": 0,
    "n": 12,
@@ -3950,6 +5043,11 @@
    "total_s": 528.7,
    "rollouts": 136
   },
+  "box_tip__s060_m05|push_table|seeds": [
+   0,
+   0,
+   0
+  ],
   "box_tip__s080_m01|push_table": {
    "k": 5,
    "n": 12,
@@ -3959,6 +5057,11 @@
    "total_s": 544.46,
    "rollouts": 136
   },
+  "box_tip__s080_m01|push_table|seeds": [
+   5,
+   8,
+   0
+  ],
   "box_tip__s080_m05|push_table": {
    "k": 0,
    "n": 12,
@@ -3968,6 +5071,11 @@
    "total_s": 677.5,
    "rollouts": 136
   },
+  "box_tip__s080_m05|push_table|seeds": [
+   0,
+   0,
+   0
+  ],
   "box_tip__s100_m01|push_table": {
    "k": 0,
    "n": 12,
@@ -3977,6 +5085,11 @@
    "total_s": 535.01,
    "rollouts": 140
   },
+  "box_tip__s100_m01|push_table|seeds": [
+   0,
+   0,
+   0
+  ],
   "box_tip__s100_m05|push_table": {
    "k": 0,
    "n": 12,
@@ -3986,6 +5099,11 @@
    "total_s": 394.36,
    "rollouts": 140
   },
+  "box_tip__s100_m05|push_table|seeds": [
+   0,
+   0,
+   0
+  ],
   "box_tip__s125_m01|push_table": {
    "k": 0,
    "n": 12,
@@ -3995,6 +5113,11 @@
    "total_s": 875.04,
    "rollouts": 148
   },
+  "box_tip__s125_m01|push_table|seeds": [
+   0,
+   0,
+   0
+  ],
   "box_tip__s125_m05|push_table": {
    "k": 0,
    "n": 12,
@@ -4004,6 +5127,11 @@
    "total_s": 649.6,
    "rollouts": 148
   },
+  "box_tip__s125_m05|push_table|seeds": [
+   0,
+   5,
+   0
+  ],
   "box_tip__s060_m01|push_stop": {
    "k": 0,
    "n": 12,
@@ -4013,6 +5141,11 @@
    "total_s": 318.18,
    "rollouts": 112
   },
+  "box_tip__s060_m01|push_stop|seeds": [
+   0,
+   0,
+   0
+  ],
   "box_tip__s060_m05|push_stop": {
    "k": 8,
    "n": 12,
@@ -4022,6 +5155,11 @@
    "total_s": 359.45,
    "rollouts": 112
   },
+  "box_tip__s060_m05|push_stop|seeds": [
+   8,
+   6,
+   0
+  ],
   "box_tip__s080_m01|push_stop": {
    "k": 0,
    "n": 12,
@@ -4031,6 +5169,11 @@
    "total_s": 366.52,
    "rollouts": 128
   },
+  "box_tip__s080_m01|push_stop|seeds": [
+   0,
+   0,
+   1
+  ],
   "box_tip__s080_m05|push_stop": {
    "k": 1,
    "n": 12,
@@ -4040,6 +5183,11 @@
    "total_s": 402.17,
    "rollouts": 128
   },
+  "box_tip__s080_m05|push_stop|seeds": [
+   1,
+   0,
+   0
+  ],
   "box_tip__s100_m01|push_stop": {
    "k": 9,
    "n": 12,
@@ -4049,6 +5197,11 @@
    "total_s": 444.19,
    "rollouts": 128
   },
+  "box_tip__s100_m01|push_stop|seeds": [
+   9,
+   7,
+   4
+  ],
   "box_tip__s100_m05|push_stop": {
    "k": 12,
    "n": 12,
@@ -4058,6 +5211,11 @@
    "total_s": 308.65,
    "rollouts": 128
   },
+  "box_tip__s100_m05|push_stop|seeds": [
+   12,
+   12,
+   12
+  ],
   "box_tip__s125_m01|push_stop": {
    "k": 12,
    "n": 12,
@@ -4067,6 +5225,11 @@
    "total_s": 535.23,
    "rollouts": 136
   },
+  "box_tip__s125_m01|push_stop|seeds": [
+   12,
+   0,
+   0
+  ],
   "box_tip__s125_m05|push_stop": {
    "k": 6,
    "n": 12,
@@ -4076,6 +5239,11 @@
    "total_s": 427.82,
    "rollouts": 124
   },
+  "box_tip__s125_m05|push_stop|seeds": [
+   6,
+   6,
+   0
+  ],
   "box_tip__s060_m01|spatula_table": {
    "k": 8,
    "n": 12,
@@ -4085,6 +5253,11 @@
    "total_s": 660.8,
    "rollouts": 136
   },
+  "box_tip__s060_m01|spatula_table|seeds": [
+   8,
+   9,
+   8
+  ],
   "box_tip__s060_m05|spatula_table": {
    "k": 10,
    "n": 12,
@@ -4094,6 +5267,11 @@
    "total_s": 567.84,
    "rollouts": 136
   },
+  "box_tip__s060_m05|spatula_table|seeds": [
+   10,
+   11,
+   11
+  ],
   "box_tip__s080_m01|spatula_table": {
    "k": 6,
    "n": 12,
@@ -4103,6 +5281,11 @@
    "total_s": 518.06,
    "rollouts": 136
   },
+  "box_tip__s080_m01|spatula_table|seeds": [
+   6,
+   11,
+   10
+  ],
   "box_tip__s080_m05|spatula_table": {
    "k": 7,
    "n": 12,
@@ -4112,6 +5295,11 @@
    "total_s": 493.31,
    "rollouts": 136
   },
+  "box_tip__s080_m05|spatula_table|seeds": [
+   7,
+   7,
+   12
+  ],
   "box_tip__s100_m01|spatula_table": {
    "k": 0,
    "n": 12,
@@ -4121,6 +5309,11 @@
    "total_s": 609.36,
    "rollouts": 140
   },
+  "box_tip__s100_m01|spatula_table|seeds": [
+   0,
+   12,
+   12
+  ],
   "box_tip__s100_m05|spatula_table": {
    "k": 12,
    "n": 12,
@@ -4130,6 +5323,11 @@
    "total_s": 411.01,
    "rollouts": 140
   },
+  "box_tip__s100_m05|spatula_table|seeds": [
+   12,
+   12,
+   11
+  ],
   "box_tip__s125_m01|spatula_table": {
    "k": 12,
    "n": 12,
@@ -4139,6 +5337,11 @@
    "total_s": 659.39,
    "rollouts": 148
   },
+  "box_tip__s125_m01|spatula_table|seeds": [
+   12,
+   9,
+   8
+  ],
   "box_tip__s125_m05|spatula_table": {
    "k": 10,
    "n": 12,
@@ -4148,6 +5351,11 @@
    "total_s": 744.66,
    "rollouts": 148
   },
+  "box_tip__s125_m05|spatula_table|seeds": [
+   10,
+   12,
+   7
+  ],
   "ball_stairs__h20|push_table": {
    "k": 0,
    "n": 12,

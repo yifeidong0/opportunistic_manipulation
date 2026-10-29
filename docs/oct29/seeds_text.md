@@ -18,3 +18,5 @@ The headline "0/12 → 12/12 once a contact role moves to a stop or a tool" is t
 - spatula flip: 12, 7, 7/12.
 
 Differences of this size between single-run cells elsewhere in this report (design comparisons, boundary cells) should be read as noise.
+
+The box boundary family was afterwards re-run with seeds 1–2 in every cell. Its heat tables show the pooled counts, and the boundary text uses them. Seed 0 alone had also overstated the stop on the ×1.25 box at low friction (12/12; then 0 and 0).

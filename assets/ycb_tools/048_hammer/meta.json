@@ -1,0 +1,21 @@
+{
+  "source": "ManiSkill mani_skill2_ycb 048_hammer textured.obj (YCB google_16k)",
+  "frame": "ManiSkill YCB frame; slices along the principal axis",
+  "generic": true,
+  "id": "048_hammer",
+  "mass": 0.665,
+  "n_collision_parts": 25,
+  "collision_volume_m3": 0.0003989141555036533,
+  "density": 1667.025325687922,
+  "bbox_min": [
+    -0.0632,
+    -0.1679,
+    -0.0164
+  ],
+  "bbox_max": [
+    0.0632,
+    0.1676,
+    0.0164
+  ],
+  "part_max_thickness_m": 0.03378145234983776
+}

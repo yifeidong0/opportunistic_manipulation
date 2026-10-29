@@ -1,0 +1,21 @@
+{
+ "id": "llm_geom_q25y_0",
+ "task": "ball_stairs",
+ "proposer": "llm_geom_q25y",
+ "effector_id": "E2",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.012,
+   "length": 0.3
+  }
+ ],
+ "rationale": "The flat pusher E2 can drive the ball up the steps while the stop prevents it from rolling back.",
+ "notes": [],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

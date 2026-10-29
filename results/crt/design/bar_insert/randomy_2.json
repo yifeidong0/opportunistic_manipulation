@@ -1,0 +1,21 @@
+{
+ "id": "randomy_2",
+ "task": "bar_insert",
+ "proposer": "randomy",
+ "effector_id": "Y1",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    1.0,
+    -0.033563340315475365
+   ],
+   "offset": 0.044910290276609456,
+   "height": 0.034642516521760924,
+   "length": 0.3495751320930333
+  }
+ ],
+ "rationale": "uniform random draw",
+ "notes": [],
+ "draw": 2
+}

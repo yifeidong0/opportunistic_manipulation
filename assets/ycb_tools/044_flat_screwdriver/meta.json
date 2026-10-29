@@ -1,0 +1,21 @@
+{
+  "source": "ManiSkill mani_skill2_ycb 044_flat_screwdriver textured.obj (YCB google_16k)",
+  "frame": "ManiSkill YCB frame; slices along the principal axis",
+  "generic": true,
+  "id": "044_flat_screwdriver",
+  "mass": 0.098,
+  "n_collision_parts": 16,
+  "collision_volume_m3": 0.0001023944149961501,
+  "density": 957.0834503394026,
+  "bbox_min": [
+    -0.108,
+    -0.0173,
+    -0.0175
+  ],
+  "bbox_max": [
+    0.108,
+    0.0172,
+    0.0175
+  ],
+  "part_max_thickness_m": 0.03636532628186318
+}

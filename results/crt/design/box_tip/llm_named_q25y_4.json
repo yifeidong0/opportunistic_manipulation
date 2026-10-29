@@ -1,0 +1,21 @@
+{
+ "id": "llm_named_q25y_4",
+ "task": "box_tip",
+ "proposer": "llm_named_q25y",
+ "effector_id": "Y1",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.012,
+   "length": 0.3
+  }
+ ],
+ "rationale": "Y1 slides under the box to act as a pivot, while the stop prevents lateral movement.",
+ "notes": [],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

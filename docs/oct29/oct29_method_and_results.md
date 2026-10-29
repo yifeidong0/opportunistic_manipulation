@@ -1,4 +1,4 @@
-> **Snapshot 2026-10-29 07:10 (oct29 stage complete, incl. placement sweep)** — single-file text version of docs/oct29/REPORT.md (the web page has the same claims; videos are referenced by path and caption only).
+> **Snapshot 2026-10-29 08:30 (extended YCB library running)** — single-file text version of docs/oct29/REPORT.md (the web page has the same claims; videos are referenced by path and caption only).
 
 # When Can Extrinsic Dexterity Replace Intrinsic Dexterity?
 
@@ -9,7 +9,7 @@
 - **Is the direction promising? Yes, as a boundary study, not as a transfer method.**
   - On box-like reorientation (tip 90°, flip 180°, turn), a parallel gripper alone fails (0/12). The same gripper reaches 12/12 once a hand's contact role moves to a passive stop or a tool.
   - The 0/12 → 12/12 contrast repeats over 3 seeds (gripper alone 0/36; push + stop 36/36 on tip and turn; staged stops 35/36 on flip).
-  - A size × friction sweep shows complementary regions: grasping covers boxes that fit the jaw, a stop the large ones, a spatula most of the rest. Only their union covers every cell. One seed-0 friction contrast did not repeat.
+  - A size × friction sweep (3 seeds per cell) shows a sharp grasp boundary at the jaw opening (36/36 → 0/36). The spatula covers every cell at ≥ 2/3; a stop tuned to one box size transfers poorly to other sizes. Two seed-0 contrasts did not repeat.
   - Two tasks stay out of reach at every resource level tried: the ball (an accessibility failure of the arm's approach) and the plate (no stable intermediate). The tile fails for every single effector and is reached only with a tool change.
 - **Biggest novelty threat.** Shared grasping (Hou, Jia & Mason 2020) already states role substitution in planar form, and HiDex (Cheng et al. 2024) plans environment and robot contacts jointly. A language model proposing tools or designs that simulation checks is also published (VLMgineer 2026). What remains new is the *measured boundary*: which resources reach which task classes, and why the rest fail.
 - **Main implementation risk.** Almost every cell is a single run, and seeds move cells by several starts (seed check). The executor's feedback turns pose noise into failures. The ball and plate results measure the executor as much as extrinsic dexterity.
@@ -17,7 +17,7 @@
 **What this stage found:**
 - **H1 – substitution keeps feasibility but costs robustness.** On the box tasks the MANO hand keeps 12/12 under every perturbation (robustness 1.00); the students that substitute its grasp keep 0.73–0.82, losing most at friction ×0.6. On the bar, where the student keeps the grasp, it keeps 0.95.
 - **H2 – sequences replace in-air turns.** One tip over a stop replaces the hand's in-air turn (12/12 with a single action); the tile needs a two-tool sequence.
-- **H3 – validated transitions predict success.** Runs with a sequence validated action by action average 0.64; LP-feasible ones without average 0.10.
+- **H3 – validated transitions predict success.** Runs with a sequence validated action by action average 0.67; LP-feasible ones without average 0.10.
 - **H4 – fixtures absorb systematic error, not noise.** A 1 cm pose bias leaves fixture plans at 0.92 vs 0.68. Random pose noise hurts both, and plans run better blind than with noisy feedback.
 - **Who designs the student.** At three screened designs per task, a ten-line rule from the teacher's contact roles solves 3 tasks, local LLMs (Qwen3-4B-Thinking, Qwen2.5-7B) 0–2, random draws 1. No proposer beats the hand-made students; tool names help one LLM and hurt the other.
 
@@ -63,9 +63,9 @@ All numbers below are single runs (seed 0) with 12 held-out starts each, in simu
 |---|---|---|---|
 | **H1** roles substitutable, robustness cost | supported for box-like reorientation | box tip / flip / turn: gripper alone 0/12 → 12/12 with a stop or a tool; hand robustness 1.00 vs substituting students 0.73–0.82 on the same perturbations, the gap at low friction; control: the bar student keeps the hand's grasp and keeps 0.95 | a student matching the hand under friction ×0.6 with ≥ 5 seeds |
 | **H2** sequential replaces simultaneous | supported for the two in-air turns | box turn: one tip over a stop replaces the in-air turn (12/12 with one action); tile: only a two-tool sequence works (10/12); box flip needs a resting intermediate for every embodiment (no single-action plan) | a single-action student solving the tile, or the in-air turn failing with the stop |
-| **H3** connectivity, not modes alone | supported | runs with a sequence validated action by action: mean success 0.64, 34 of 48 ≥ 6/12; LP-feasible but not validated: 0.10 (8 of 71); no path or no feasible contact: 0 of 9 | many validated runs failing held-out, or unvalidated ones succeeding |
+| **H3** connectivity, not modes alone | supported | runs with a sequence validated action by action: mean success 0.67, 48 of 64 ≥ 6/12; LP-feasible but not validated: 0.10 (8 of 74); no path or no feasible contact: 0 of 23 | many validated runs failing held-out, or unvalidated ones succeeding |
 | **H4** passive constraints lower the precision needed | partly: systematic error yes, random error no | 1 cm pose bias: fixture plans 0.92 vs 0.68 (bar insertion 12/12 → 0/12); pose noise 2 mm: 0.12 vs 0.38; start noise ×3: 0.47 vs 0.82 | the same comparison with correlated noise and more plans per group |
-| **H5** resource-dependent boundary | supported | box size × friction: grasp covers boxes that fit the jaw, the stop the large ones, the spatula most; only the union covers all 8 cells (a seed-0 friction contrast did not repeat over seeds); ball and plate unreachable at every resource level; R0 → R1 / R2 gains repeat over 3 seeds (0/36 → 35–36/36) | a resource level that solves the ball or plate after the approach is made collision-aware |
+| **H5** resource-dependent boundary | supported | box size × friction (3 seeds per cell): grasp has a sharp boundary at the jaw opening (32–36/36 → 0/36), the spatula covers all 8 cells at ≥ 24/36, a fixed stop works only near its design size; ball and plate unreachable at every resource level; R0 → R1 / R2 gains repeat over 3 seeds (0/36 → 35–36/36) | a resource level that solves the ball or plate after the approach is made collision-aware |
 
 The sections below give each claim with its table. Design proposers (rules, random, two local LLMs) and planner v3 follow after the hypotheses.
 
@@ -106,6 +106,8 @@ The headline "0/12 → 12/12 once a contact role moves to a stop or a tool" is t
 
 Differences of this size between single-run cells elsewhere in this report (design comparisons, boundary cells) should be read as noise.
 
+The box boundary family was afterwards re-run with seeds 1–2 in every cell. Its heat tables show the pooled counts, and the boundary text uses them. Seed 0 alone had also overstated the stop on the ×1.25 box at low friction (12/12; then 0 and 0).
+
 | task | student | seed 0 | seed 1 | seed 2 | pooled | runs with ≥ 6/12 |
 |---|---|---|---|---|---|---|
 | box tip 90° | closed-jaw pushes, open table | 0/12 | 0/12 | 0/12 | 0/36 = 0.00 | 0/3 |
@@ -128,15 +130,17 @@ Differences of this size between single-run cells elsewhere in this report (desi
 
 ### Boundary sweeps: when the substitution fails
 
-**Conclusion: on the box family the boundary is set mainly by geometry, and each resource covers a different region. Grasping covers boxes that fit the jaw, the stop covers the large ones, the spatula most cells. No single student solves every box in one run, while the union solves all eight size × friction cells. Friction mattered less than seed 0 suggested.** The ball and plate families show the other side of the boundary:
+**Conclusion: on the box family the boundary is set mainly by geometry. Grasping has a sharp size boundary (the jaw opening); the spatula covers every cell at ≥ 2/3 over three seeds; a fixed stop works only near the box size it was made for. Friction mattered less than seed 0 suggested.** The ball and plate families show the other side of the boundary:
 - the ball fails at every step height, because the arm knocks it during its approach (accessibility);
 - the plate fails at every thickness, because the strategy needs an intermediate rest that is barely stable.
 
-**Box tip, size × friction.** One goal-only run per cell; the benchmark box is ×1.00 at pair friction 0.50.
-- **The gripper alone (grasp + push)** works exactly when a box side fits the 8.9 cm jaw: ×0.6 and ×0.8 are 12/12 at both frictions (it grasps and turns the box). ×1.0 and ×1.25 are 0/12. This is the one place where the simple gripper does what the hand does, with the same contact roles: a grasp.
-- **Push + stop** covers the large boxes, including low friction: ×1.0 is 9/12 at pair 0.30 (pooled over 3 seeds 20/36) and 12/12 at 0.50; ×1.25 is 12/12 and 6/12. It fails on the small boxes (×0.6: 0/12 and 8/12; ×0.8: 0/12 and 1/12), where the 12 mm stop is a large share of the box's 5–7 cm height.
-- **Spatula** covers most cells (6–12/12). Seed 0 had 0/12 on the benchmark box at low friction, but seeds 1–2 had 12/12 each (pooled 24/36). The apparent "stop works where the spatula slides" contrast was a single-run artefact (seed check).
-- **Plain pushing** never tips the benchmark box (0/12). It manages the two smallest boxes only at low friction (8/12, 5/12), where they slide and topple rather than pivot. This is a single-run observation, not explained.
+**Box tip, size × friction (pooled over 3 seeds, n = 36 per cell; per-seed counts on hover).** The benchmark box is ×1.00 at pair friction 0.50.
+- **The gripper alone (grasp + push)** has the sharpest boundary: it works exactly when a box side fits the 8.9 cm jaw. ×0.6 and ×0.8 give 32–36/36 at both frictions (it grasps and turns the box); ×1.0 and ×1.25 give **0/36**. This is the one place where the simple gripper does what the hand does, with the same contact roles: a grasp.
+- **The spatula is the most general resource:** 24–35/36 in every one of the eight cells, the only student that never drops below two thirds.
+- **Push + stop (a fixed 12 mm stop)** is reliable only near the size it was made for: 36/36 on the benchmark box, 20/36 there at low friction, 12/36 on the ×1.25 box. On the small boxes it gets 0–14/36, where the 12 mm stop is a large share of the box's 5–7 cm height. Seed 0 alone had suggested 12/12 on the ×1.25 box at low friction; the other two seeds gave 0.
+- **Plain pushing** never tips the benchmark or the large box (0–5/36). It tips the two smallest boxes only at low friction (25/36 and 13/36), where they slide and topple rather than pivot.
+
+So no fixed resource is best everywhere. Grasping wins where it applies, and the spatula is second-best almost everywhere. A fixture tuned for one object size transfers poorly to other sizes, while the placement sweep shows it tolerates a 2 cm placement error at its own size.
 
 **Ball up two steps, step height.** At **2 cm** steps (the benchmark is 5 cm), plain push, push + rails and rod + rails reach 0/12, 0/12 and 1/12. A 2 cm step needs only about 3 N of horizontal push at the ball's centre, so height is not the limit. The traces show why: in every ball run, the ball is displaced during the free-space *approach*, before the planned contact (up to 70 cm sideways; 2–4 cm with the rails). The 28 cm ball starts with its back 12 cm from the robot base, so the arm must reach between the base and the ball.
 
@@ -150,41 +154,41 @@ The plans are two 90° tips over the plate's long edge. In between, the plate re
 
 *Author inference:* this intermediate is a resting state in the planner's static check but barely stable in physics, so the second tip starts from a toppling plate. The plate is where H2's precondition (a passively stable intermediate) fails. The teacher instead pivots the plate 180° in one continuous motion over the platform edge, supporting it with the palm (support and drive at once). This is the clearest candidate for a task class that needs simultaneous control. A wall to lean the plate against, which would make the intermediate stable, was proposed only by the language models (gap 15–20 mm) and did not work at that placement. The placement sweep (experiment 2) should test it properly.
 
-**gripper (grasp + push)**
+**gripper (grasp + push)** (pooled over the seeds run: 3 seeds per cell = n 36; hover for the per-seed counts)
 
 | box size / friction | μ_obj 0.1 (pair 0.30) | μ_obj 0.5 (pair 0.50) |
 |---|---|---|
-| box ×0.60 (7.8 × 5.7 × 5.1 cm) | 12/12 | 12/12 |
-| box ×0.80 (10.4 × 7.6 × 6.8 cm) | 12/12 | 12/12 |
-| box ×1.00 (13.0 × 9.5 × 8.5 cm) | 0/12 | 0/12 |
-| box ×1.25 (16.2 × 11.9 × 10.6 cm) | 0/12 | 0/12 |
+| box ×0.60 (7.8 × 5.7 × 5.1 cm) | 36/36 | 36/36 |
+| box ×0.80 (10.4 × 7.6 × 6.8 cm) | 32/36 | 36/36 |
+| box ×1.00 (13.0 × 9.5 × 8.5 cm) | 0/36 | 0/36 |
+| box ×1.25 (16.2 × 11.9 × 10.6 cm) | 0/36 | 0/36 |
 
-**gripper, push only**
-
-| box size / friction | μ_obj 0.1 (pair 0.30) | μ_obj 0.5 (pair 0.50) |
-|---|---|---|
-| box ×0.60 (7.8 × 5.7 × 5.1 cm) | 8/12 | 0/12 |
-| box ×0.80 (10.4 × 7.6 × 6.8 cm) | 5/12 | 0/12 |
-| box ×1.00 (13.0 × 9.5 × 8.5 cm) | 0/12 | 0/12 |
-| box ×1.25 (16.2 × 11.9 × 10.6 cm) | 0/12 | 0/12 |
-
-**push + stop**
+**gripper, push only** (pooled over the seeds run: 3 seeds per cell = n 36; hover for the per-seed counts)
 
 | box size / friction | μ_obj 0.1 (pair 0.30) | μ_obj 0.5 (pair 0.50) |
 |---|---|---|
-| box ×0.60 (7.8 × 5.7 × 5.1 cm) | 0/12 | 8/12 |
-| box ×0.80 (10.4 × 7.6 × 6.8 cm) | 0/12 | 1/12 |
-| box ×1.00 (13.0 × 9.5 × 8.5 cm) | 9/12 | 12/12 |
-| box ×1.25 (16.2 × 11.9 × 10.6 cm) | 12/12 | 6/12 |
+| box ×0.60 (7.8 × 5.7 × 5.1 cm) | 25/36 | 0/36 |
+| box ×0.80 (10.4 × 7.6 × 6.8 cm) | 13/36 | 0/36 |
+| box ×1.00 (13.0 × 9.5 × 8.5 cm) | 0/36 | 0/36 |
+| box ×1.25 (16.2 × 11.9 × 10.6 cm) | 0/36 | 5/36 |
 
-**spatula**
+**push + stop** (pooled over the seeds run: 3 seeds per cell = n 36; hover for the per-seed counts)
 
 | box size / friction | μ_obj 0.1 (pair 0.30) | μ_obj 0.5 (pair 0.50) |
 |---|---|---|
-| box ×0.60 (7.8 × 5.7 × 5.1 cm) | 8/12 | 10/12 |
-| box ×0.80 (10.4 × 7.6 × 6.8 cm) | 6/12 | 7/12 |
-| box ×1.00 (13.0 × 9.5 × 8.5 cm) | 0/12 | 12/12 |
-| box ×1.25 (16.2 × 11.9 × 10.6 cm) | 12/12 | 10/12 |
+| box ×0.60 (7.8 × 5.7 × 5.1 cm) | 0/36 | 14/36 |
+| box ×0.80 (10.4 × 7.6 × 6.8 cm) | 1/36 | 1/36 |
+| box ×1.00 (13.0 × 9.5 × 8.5 cm) | 20/36 | 36/36 |
+| box ×1.25 (16.2 × 11.9 × 10.6 cm) | 12/36 | 12/36 |
+
+**spatula** (pooled over the seeds run: 3 seeds per cell = n 36; hover for the per-seed counts)
+
+| box size / friction | μ_obj 0.1 (pair 0.30) | μ_obj 0.5 (pair 0.50) |
+|---|---|---|
+| box ×0.60 (7.8 × 5.7 × 5.1 cm) | 25/36 | 32/36 |
+| box ×0.80 (10.4 × 7.6 × 6.8 cm) | 27/36 | 26/36 |
+| box ×1.00 (13.0 × 9.5 × 8.5 cm) | 24/36 | 35/36 |
+| box ×1.25 (16.2 × 11.9 × 10.6 cm) | 29/36 | 29/36 |
 
 **ball up two steps (28 cm ball)**
 
@@ -321,10 +325,10 @@ Where it is measured (box tasks: H5 table), feasibility survives the substitutio
 
 **Conclusion: supported.** Whether the search finds a chain of resting states that physics confirms *action by action* predicts held-out success far better than whether contacts are wrench-feasible.
 
-Across every oct29 run (planner v3 re-runs, depth sweeps, boundary families, designs):
-- Runs that stop at **"LP-feasible contacts but no sequence validated action by action"** average **0.10** held-out success (71 runs, 8 reach ≥ 6/12).
-- Runs with **a fully validated sequence** average **0.64** (48 runs, 34 reach ≥ 6/12).
-- With **no resting-state path** there is nothing to execute.
+Across every oct29 seed-0 run (161: planner v3 re-runs, depth sweeps, boundary families, designs, placement grid):
+- Runs that stop at **"LP-feasible contacts but no sequence validated action by action"** average **0.10** held-out success (74 runs, 8 reach ≥ 6/12).
+- Runs with **a fully validated sequence** average **0.67** (64 runs, 48 reach ≥ 6/12).
+- With **no resting-state path**, or paths but no LP-feasible contact, there is nothing to execute (23 runs).
 
 The cheap design screen shows the same split: all 18 fully planned designs without a validated sequence reached 0/12, and the 14 with one averaged 0.61 (screen-calibration table in the design section).
 
@@ -594,6 +598,52 @@ None of this changes which tasks are reachable: the boundary is set by the task 
 | a fully validated sequence | 14 | 0.61 | 8 |
 
 :::
+
+### Extended tool library: YCB scans as candidate tools
+
+**Status (running at the time of this snapshot):** the extended-library comparison is in progress. The tables below fill in as screens and full runs finish.
+
+**What changed.** The design library now has 14 tools instead of 5:
+- the five built-in effectors;
+- nine scanned YCB objects mounted rigidly on the wrist: spatula, fork, spoon, knife, flat screwdriver, hammer, adjustable wrench, skillet, plate.
+
+The six new scans (fork, spoon, knife, screwdriver, hammer, wrench) get collision geometry from convex hulls of ~1.3 cm slices along their principal axis (`scripts/gct/build_ycb_tools.py generic`). Their mount is derived from the geometry alone (`bdex.gct.effectors._auto_mount`):
+- the handle is the thinner end, gripped 3 cm inside it;
+- the functional end points away from the wrist;
+- the thinnest direction of the functional end faces up.
+
+The LLM gets a description measured from each mesh: reach, width, thickness, the far end's size, and mass, plus the YCB name in the named variant. The proposers on this library are Qwen2.5-7B (geometry-only / named), Qwen3-4B-Thinking (thinking cut at 1000 tokens), and uniform random draws, each with 3 screened designs per task as before.
+
+| proposer | designs | screened | LP-feasible | fully validated | planned in full | best held-out per task (box tip 90°, box flip 180°, box turn (in air), ball up stairs, tile slot to slot, bar upright in tube, plate flip) | tasks with ≥ 6/12 |
+|---|---|---|---|---|---|---|---|
+| random | 21 | 21 | 16 | 2 | 6 | 12 · 2 · 0 · 0 · 0 · – · 0 | 1 |
+| llm_named_q25 | 21 | 21 | 14 | 3 | 5 | 12 · 0 · 11 · 0 · 0 · – · – | 2 |
+| randomy | 21 | 3 | 3 | 1 | 0 | – · – · – · – · – · – · – | 0 |
+| llm_geom_q25y | 21 | 5 | 5 | 2 | 0 | – · – · – · – · – · – · – | 0 |
+| llm_named_q25y | 21 | 4 | 3 | 2 | 0 | – · – · – · – · – · – · – | 0 |
+
+| task / proposer | random | llm_named_q25 | randomy | llm_geom_q25y | llm_named_q25y |
+|---|---|---|---|---|---|
+| box tip 90° | 12/12 | 12/12 | – | – | – |
+| box flip 180° | 2/12 | 0/12 | – | – | – |
+| box turn (in air) | 0/12 | 11/12 | – | – | – |
+| ball up stairs | 0/12 | 0/12 | – | – | – |
+| tile slot to slot | 0/12 | 0/12 | – | – | – |
+| bar upright in tube | – | – | – | – | – |
+| plate flip | 0/12 | – | – | – | – |
+
+*Best held-out success (k/12) among each proposer's fully planned designs (hand: the best hand-made student, planner v3 where re-run). Hover a cell for the design.*
+
+**Effector and fixture choices per proposer (extended library; the base-library proposers for reference)**
+
+| proposer | E1 parallel gripper (grasp or push) | E2 parallel gripper, push only | E3 spatula | E4 hook | E5 rod | Y1 spatula (YCB 033) | Y2 fork (YCB 030) | Y4 knife (YCB 032) | Y5 flat screwdriver (YCB 044) | Y6 hammer (YCB 048) | Y7 adjustable wrench (YCB 042) | Y8 skillet (YCB 027) | Y9 plate (YCB 029) | fixtures per design | stop / wall / rail_pair |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| random | 4 | 0 | 2 | 6 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.19 | 11 / 6 / 8 |
+| llm_named_q25 | 0 | 8 | 7 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.95 | 10 / 8 / 2 |
+| randomy | 2 | 2 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 4 | 2 | 3 | 4 | 1.19 | 11 / 6 / 8 |
+| llm_geom_q25y | 0 | 5 | 7 | 2 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1.14 | 12 / 9 / 3 |
+| llm_named_q25y | 1 | 6 | 7 | 0 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1.14 | 12 / 11 / 1 |
+
 
 ### Planner v3 and the hand-made students
 
@@ -886,7 +936,7 @@ Stop approach E (more teacher information) for now. oct28 showed the teacher hel
 
 | # | experiment | baselines and controls | metric | go / no-go |
 |---|---|---|---|---|
-| 1 | **Seeded boundary maps.** Box size × friction (8 cells, 4 students); add μ 1.0 and a 5th size; add one non-box family (a cylinder lying → standing) | gripper alone (R0) as the lower baseline, the MANO teacher on the same starts as the upper reference; 5 seeds per cell | held-out success with Wilson 95 % intervals; union coverage per resource level | **go** if ≥ 1 boundary per family is separated by non-overlapping intervals; **no-go** for the boundary claim if seed variance swamps every difference (as the 7/12 vs 12/12 single-run spread warns) |
+| 1 | **Seeded boundary maps.** Box size × friction (8 cells, 4 students; 3 seeds done this stage, extend to 5); add μ 1.0 and a 5th size; add one non-box family (a cylinder lying → standing) | gripper alone (R0) as the lower baseline, the MANO teacher on the same starts as the upper reference; 5 seeds per cell | held-out success with Wilson 95 % intervals; union coverage per resource level | **go** if ≥ 1 boundary per family is separated by non-overlapping intervals; **no-go** for the boundary claim if seed variance swamps every difference (as the 7/12 vs 12/12 single-run spread warns) |
 | 2 | **Placement-robustness of the working designs** (*first pass done this stage: go on box tip and turn, plate inconclusive; see Placement robustness*). Next: seeds, low friction, box flip's staged stops, plate with walls on both sides | the hand-made placement (1 mm, 12 mm) as the reference point; random placements as the control | fraction of the grid with ≥ 9/12; the same under friction ×0.6 | **go** (H1 "substitution is robust") if the working region is ≥ 1 cm wide in offset at nominal friction; report as negative if it collapses to a point |
 | 3 | **Accessibility vs physics on the ball and plate.** Collision-aware approach (approach from the travel direction, keep the arm outside a margin around the object); ball start 10 cm further from the base | current executor (approach knocks the ball) as baseline; ball with damped rolling as a control | fraction of rollouts in which the planned contact is reached before the object moves > 2 cm; held-out success | **go** if the planned contact is reached in ≥ 90 % of rollouts; then any remaining failure is a physical boundary, otherwise the ball result stays an executor limitation |
 
@@ -899,7 +949,7 @@ Stop approach E (more teacher information) for now. oct28 showed the teacher hel
 
 **Conclusion: next week is seeds, placement sweeps and the approach fix, in that order.**
 
-1. **Seeds.** Run seeds 3–4 for the 17 cells of the seed check, and seeds 1–4 for the 24 box-boundary cells (≈ 120 runs, ≈ 4 h on this machine). Report Wilson intervals in the boundary heat tables.
+1. **Seeds.** Run seeds 3–4 for the 17 cells of the seed check and for the box-boundary cells, which have 3 seeds each after this stage (≈ 100 runs, ≈ 3 h on this machine). Add seeds 1–2 to the ball and plate families. Report Wilson intervals in the heat tables.
 2. **Placement sweep, second pass** (experiment 2). The first pass (grid design files `results/crt/design/<task>/grid_*.json`, `jobs/oct29_c.txt`) gave a 2 cm working band for stops on box tip and turn. Next:
    - seeds 1–2 for the band;
    - friction ×0.6;

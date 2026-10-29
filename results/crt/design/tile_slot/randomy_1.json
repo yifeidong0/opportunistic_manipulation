@@ -1,0 +1,21 @@
+{
+ "id": "randomy_1",
+ "task": "tile_slot",
+ "proposer": "randomy",
+ "effector_id": "Y8",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    0.021523596318511348,
+    1.0
+   ],
+   "offset": 0.09192429175752741,
+   "height": 0.03946964987428893,
+   "length": 0.14319915214788054
+  }
+ ],
+ "rationale": "uniform random draw",
+ "notes": [],
+ "draw": 1
+}

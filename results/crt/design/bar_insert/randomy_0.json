@@ -1,0 +1,31 @@
+{
+ "id": "randomy_0",
+ "task": "bar_insert",
+ "proposer": "randomy",
+ "effector_id": "Y9",
+ "fixtures": [
+  {
+   "type": "rail_pair",
+   "anchor": [
+    1.0,
+    0.013987499336205772
+   ],
+   "offset": 0.024295594453744032,
+   "height": 0.05806232284341674,
+   "length": 0.4891949647987026
+  },
+  {
+   "type": "rail_pair",
+   "anchor": [
+    0.02888477050514654,
+    1.0
+   ],
+   "offset": 0.005725720494043848,
+   "height": 0.10514726405606514,
+   "length": 0.3554275691665518
+  }
+ ],
+ "rationale": "uniform random draw",
+ "notes": [],
+ "draw": 0
+}

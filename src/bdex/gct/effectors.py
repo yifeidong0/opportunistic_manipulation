@@ -115,7 +115,35 @@ YCB_TOOLS = {
     "pan": dict(asset="027_skillet", label="YCB 027 skillet (lid-free proxy)", M=[[0, 1, 0], [1, 0, 0], [0, 0, -1]], grip="handle@-0.18"),
     "plate": dict(asset="029_plate", label="YCB 029 plate", M=[[0, -1, 0], [-1, 0, 0], [0, 0, -1]], grip="rim"),
     "yspatula": dict(asset="033_spatula", label="YCB 033 spatula", M=[[1, 0, 0], [0, -1, 0], [0, 0, -1]], grip="handle_end"),
+    # oct29: elongated YCB scans with a mount derived from the geometry (M / grip "auto", _auto_mount)
+    "yfork": dict(asset="030_fork", label="YCB 030 fork", M="auto", grip="auto"),
+    "yspoon": dict(asset="031_spoon", label="YCB 031 spoon", M="auto", grip="auto"),
+    "yknife": dict(asset="032_knife", label="YCB 032 knife", M="auto", grip="auto"),
+    "yscrewdriver": dict(asset="044_flat_screwdriver", label="YCB 044 flat screwdriver", M="auto", grip="auto"),
+    "yhammer": dict(asset="048_hammer", label="YCB 048 hammer", M="auto", grip="auto"),
+    "ywrench": dict(asset="042_adjustable_wrench", label="YCB 042 adjustable wrench", M="auto", grip="auto"),
 }
+
+
+def _auto_mount(V):
+    """Mount of an elongated tool from its vertices (asset frame): tool x = principal axis from the handle end (the end with
+    the smaller cross-section) to the functional end; tool z = the thinnest direction of the functional end (a blade or bowl
+    lies flat, its face along z); grip = 3 cm inside the handle end on the centre line. Returns (M, grip) with
+    p_tcp = M (p_asset - grip), as the hand-written mounts."""
+    c = V.mean(0); _, _, vt = np.linalg.svd(V - c, full_matrices=False); ax = vt[0]
+    t = (V - c) @ ax; lo, hi = t.min(), t.max()
+
+    def section(mask):
+        d = V[mask] - c; d = d - np.outer(d @ ax, ax)
+        return float(np.linalg.norm(d, axis=1).max()) if mask.sum() > 3 else 1.0
+    if section(t < lo + 0.25 * (hi - lo)) > section(t > hi - 0.25 * (hi - lo)):
+        ax = -ax; t = -t; lo, hi = -hi, -lo
+    far = V[t > hi - 0.25 * (hi - lo)] - c; far = far - np.outer(far @ ax, ax)
+    _, _, w = np.linalg.svd(far, full_matrices=False); z = w[1] - (w[1] @ ax) * ax; z /= np.linalg.norm(z)   # w[2] is ax itself
+    y = np.cross(z, ax); M = np.stack([ax, y, z])
+    near = V[np.abs(t - (lo + 0.03)) < 0.006]
+    g = (near.mean(0) if len(near) > 3 else c + ax * (lo + 0.03))
+    return M, g
 
 
 def _ycb_grip(spec, meta, V):
@@ -135,8 +163,11 @@ def ycb_tool_parts(tool_id):
     spec = YCB_TOOLS[tool_id]; d = YCB_DIR / spec["asset"]
     meta = json.loads((d / "meta.json").read_text())
     parts = [trimesh.load(f, force="mesh") for f in sorted(d.glob("collision_*.obj"))]
-    g = _ycb_grip(spec, meta, np.concatenate([p.vertices for p in parts]))
-    T = np.eye(4); M = np.asarray(spec["M"], float); T[:3, :3] = M; T[:3, 3] = -M @ g
+    if spec["M"] == "auto":
+        M, g = _auto_mount(np.concatenate([p.vertices for p in parts]))
+    else:
+        g = _ycb_grip(spec, meta, np.concatenate([p.vertices for p in parts])); M = np.asarray(spec["M"], float)
+    T = np.eye(4); T[:3, :3] = M; T[:3, 3] = -M @ g
     assert np.isclose(np.linalg.det(M), 1.0)
     for p in parts:
         p.apply_transform(T)

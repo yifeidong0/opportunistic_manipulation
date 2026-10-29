@@ -29,7 +29,11 @@ import trimesh
 REPO = Path(__file__).resolve().parents[2]          # ported from the basketball-step branch (experiments/basketball_step)
 OUT = REPO / "assets" / "ycb_tools"
 YCB = Path.home() / ".maniskill/data/assets/mani_skill2_ycb/models"
-MASS = {"027_skillet": 0.950, "029_plate": 0.279, "033_spatula": 0.0515}
+MASS = {"027_skillet": 0.950, "029_plate": 0.279, "033_spatula": 0.0515,
+        # oct29 generic tools (YCB published masses, Calli et al. 2015, rounded)
+        "030_fork": 0.034, "031_spoon": 0.030, "032_knife": 0.031, "044_flat_screwdriver": 0.098, "048_hammer": 0.665,
+        "042_adjustable_wrench": 0.252}
+GENERIC = ("030_fork", "031_spoon", "032_knife", "044_flat_screwdriver", "048_hammer", "042_adjustable_wrench")
 
 
 def hull_parts_from_slices(v: np.ndarray, axis: int, edges: np.ndarray, pad: float) -> list[trimesh.Trimesh]:
@@ -150,7 +154,31 @@ def build_skillet(scan_dir: Path):
     write_tool("027_skillet", parts, visual, meta)
 
 
+def build_generic(tid: str):
+    """oct29: any elongated YCB scan as a tool. Collision = convex hulls of ~1.3 cm slices along the scan's principal axis
+    (thin parts stay thin, as for the spatula); the mount (grip point, axes) is derived in bdex.gct.effectors (grip "auto")."""
+    m = trimesh.load(YCB / tid / "textured.obj", force="mesh")
+    v = np.asarray(m.vertices); c = v.mean(0)
+    _, _, vt = np.linalg.svd(v - c, full_matrices=False)
+    t = (v - c) @ vt[0]
+    edges = np.linspace(t.min(), t.max(), max(8, int((t.max() - t.min()) / 0.013) + 1))
+    parts = []
+    for a, b in zip(edges[:-1], edges[1:]):
+        sl = v[(t >= a - 0.002) & (t <= b + 0.002)]
+        if len(sl) >= 8:
+            try:
+                parts.append(trimesh.convex.convex_hull(sl))
+            except Exception:
+                pass
+    write_tool(tid, parts, m, dict(source="ManiSkill mani_skill2_ycb %s textured.obj (YCB google_16k)" % tid,
+                                   frame="ManiSkill YCB frame; slices along the principal axis", generic=True))
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "generic":     # python scripts/gct/build_ycb_tools.py generic
+        for tid in GENERIC:
+            build_generic(tid)
+        sys.exit(0)
     # python scripts/gct/build_ycb_tools.py [assets/ycb_raw/027_skillet/google_16k]
     build_spatula()
     build_plate()

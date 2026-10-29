@@ -81,10 +81,10 @@ def scene_text(task):
     return "\n".join(L)
 
 
-def library_text(named):
+def library_text(named, lib=DS.BASE_LIB):
     L = ["End-effectors (pick one by its id):"]
-    for e in DS.EFFECTORS:
-        L.append("  %s%s: %s" % (e, " (%s)" % DS.EFF_NAMES[e] if named else "", DS.EFF_GEOM[e]))
+    for e in lib:
+        L.append("  %s%s: %s" % (e, " (%s)" % DS.EFF_NAMES[e] if named else "", DS.EFF_GEOM[e] if e in DS.EFF_GEOM else DS.ycb_geometry(e)))
     L.append("Fixture types (0, 1 or 2 fixtures; each one is an axis-aligned block standing on the surface the object rests on):")
     for t, R in DS.FIXTURE_RANGES.items():
         L.append("  %s: %s; offset %.3f..%.3f m, height %.3f..%.3f m, length %.2f..%.2f m" % (t, DS.FIXTURE_DESC[t], *R["offset"], *R["height"], *R["length"]))
@@ -96,7 +96,7 @@ def library_text(named):
     return "\n".join(L)
 
 
-def prompt(task, named):
+def prompt(task, named, lib=DS.BASE_LIB):
     D = TP.describe_teacher(task)
     demo = TP.text(D, task)
     eg = {"designs": [{"effector_id": "E2", "fixtures": [{"type": "stop", "anchor": [1.0, 0.0], "offset": 0.002, "height": 0.012, "length": 0.3}],
@@ -106,7 +106,7 @@ def prompt(task, named):
         "Human demonstration, physics description (object frame = the object's body frame, which equals the world frame at the "
         "start; pr = progress 0..1; 'carriers' = which environment body carries the object's weight; 'env weight share' = the "
         "fraction of the object's weight the environment carries; roles: support, pivot (rotating about a contact), guide, drive):\n" + demo,
-        library_text(named),
+        library_text(named, lib),
         "Propose %d different designs, the most promising first. Reply with one JSON object of exactly this form and nothing "
         "else:\n%s" % (N_DESIGNS, json.dumps(eg))])
     return dict(task=task, arm="llm_named" if named else "llm_geom", system=SYSTEM, user=user)
@@ -248,13 +248,15 @@ if __name__ == "__main__":
     ap.add_argument("--screen", action="store_true"); ap.add_argument("--full", type=int, default=0)
     ap.add_argument("--prefix", default="dz"); ap.add_argument("--arms", default=",".join(ARMS)); ap.add_argument("--tag", default="")
     a = ap.parse_args()
-    if a.cmd == "prompts":
+    if a.cmd == "prompts":                               # --tag ycb: the extended library (E1-E5 + YCB tools Y1-Y9)
         OUT.mkdir(parents=True, exist_ok=True)
-        with open(OUT / "prompts.jsonl", "w") as fh:
+        lib = DS.FULL_LIB if a.tag == "ycb" else DS.BASE_LIB
+        fn = OUT / ("prompts_ycb.jsonl" if a.tag == "ycb" else "prompts.jsonl")
+        with open(fn, "w") as fh:
             for task in BASE:
                 for named in (False, True):
-                    fh.write(json.dumps(prompt(task, named)) + "\n")
-        print("prompts ->", OUT / "prompts.jsonl")
+                    fh.write(json.dumps(prompt(task, named, lib)) + "\n")
+        print("prompts ->", fn)
     elif a.cmd == "rules":
         cmd_rules()
     elif a.cmd == "collect":

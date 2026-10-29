@@ -1,0 +1,21 @@
+{
+ "id": "llm_geom_q25y_2",
+ "task": "box_tip",
+ "proposer": "llm_geom_q25y",
+ "effector_id": "E3",
+ "fixtures": [
+  {
+   "type": "rail_pair",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.005,
+   "height": 0.03,
+   "length": 0.5
+  }
+ ],
+ "rationale": "",
+ "notes": [],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

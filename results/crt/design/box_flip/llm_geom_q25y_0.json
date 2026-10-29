@@ -1,0 +1,21 @@
+{
+ "id": "llm_geom_q25y_0",
+ "task": "box_flip",
+ "proposer": "llm_geom_q25y",
+ "effector_id": "E2",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.012,
+   "length": 0.3
+  }
+ ],
+ "rationale": "E2 pushes against the stop to pivot the box. The stop supports the box as it flips.",
+ "notes": [],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

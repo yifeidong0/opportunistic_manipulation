@@ -80,6 +80,12 @@
 @include[docs/oct29/auto_screen_calib.md]
 :::
 
+### Extended tool library: YCB scans as candidate tools
+
+@include[docs/oct29/ycb_text.md]
+
+@include[docs/oct29/auto_design_ycb.md]
+
 ### Planner v3 and the hand-made students
 
 @include[docs/oct29/v3_text.md]

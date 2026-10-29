@@ -1,0 +1,21 @@
+{
+ "id": "randomy_2",
+ "task": "box_flip",
+ "proposer": "randomy",
+ "effector_id": "E2",
+ "fixtures": [
+  {
+   "type": "wall",
+   "anchor": [
+    -1.0,
+    -0.029225629410615173
+   ],
+   "offset": 0.08782213848595416,
+   "height": 0.06910757476225225,
+   "length": 0.4973328431010656
+  }
+ ],
+ "rationale": "uniform random draw",
+ "notes": [],
+ "draw": 2
+}
