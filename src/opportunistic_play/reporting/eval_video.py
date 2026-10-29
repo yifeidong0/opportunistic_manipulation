@@ -45,6 +45,7 @@ def render(eval_dir: Path, trial: int, out: Path | None = None, fps: int = 5):
     out = out or eval_dir / "video" / f"trial{trial:02d}_{t['goal_class']}_panel.mp4"
     writer = imageio.get_writer(out, fps=fps, codec="libx264", quality=7); h = frames[0].shape[0]
     zs = np.array([wxyz_to_R(qq).as_matrix()[:, 2] for qq in q])          # body +z axis in world over time
+    xs = np.array([wxyz_to_R(qq).as_matrix()[:, 0] for qq in q])          # body +x axis (shows yaw)
     for i, fr in enumerate(frames):
         k = min(T, (i + 1) * ve)
         fig = plt.figure(figsize=(4.2, h / 100), dpi=100); fig.patch.set_facecolor("#6b6f74")
@@ -53,14 +54,16 @@ def render(eval_dir: Path, trial: int, out: Path | None = None, fps: int = 5):
             _cube_poly(ax, Rm, obj, scale=1.0); ax.set_xlim(-0.04, 0.04); ax.set_ylim(-0.04, 0.04); ax.set_zlim(-0.04, 0.04); ax.view_init(elev=28, azim=-55)
             ax.set_title(lab, color="white", fontsize=11, pad=0)
         fig.text(0.27, 0.655, f"{th[0]:.0f}° at start", color="white", ha="center", fontsize=9); fig.text(0.74, 0.655, f"{th[k]:.0f}° to goal", color="white", ha="center", fontsize=9)
-        ax2 = fig.add_axes([0.16, 0.40, 0.78, 0.22]); ax2.set_facecolor("#6b6f74")
+        ax2 = fig.add_axes([0.16, 0.44, 0.78, 0.19]); ax2.set_facecolor("#6b6f74")
         ax2.plot(np.arange(k + 1) / 10, th[:k + 1], color="#2a2a8a", lw=1.5); ax2.plot([k / 10], [th[k]], "o", color="white", ms=5)
         ax2.axhline(30, color="#58b47e", ls="--", lw=1); ax2.set_xlim(0, T / 10); ax2.set_ylim(0, 185); ax2.set_ylabel("to goal (deg)", color="white", fontsize=8)
         ax2.tick_params(colors="white", labelsize=7); [sp.set_color("white") for sp in ax2.spines.values()]
-        ax3 = fig.add_axes([0.08, 0.02, 0.84, 0.36], projection="3d"); ax3.set_axis_off(); ax3.set_facecolor("#6b6f74")
+        ax3 = fig.add_axes([0.02, -0.02, 0.96, 0.42], projection="3d"); ax3.set_axis_off(); ax3.set_facecolor("#6b6f74")
         u, v = np.mgrid[0:2 * np.pi:40j, 0:np.pi:20j]; ax3.plot_wireframe(np.cos(u) * np.sin(v), np.sin(u) * np.sin(v), np.cos(v), color="white", alpha=0.15, lw=0.4)
-        ax3.plot(zs[:k + 1, 0], zs[:k + 1, 1], zs[:k + 1, 2], color="#2a2a8a", lw=1.5); ax3.scatter(*zs[k], color="white", s=20); ax3.scatter(*Rg[:, 2], color="#e0473a", marker="*", s=60)
-        ax3.set_xlim(-1, 1); ax3.set_ylim(-1, 1); ax3.set_zlim(-1, 1); ax3.view_init(elev=25, azim=-60); ax3.set_title("SO(3) trajectory (body +z axis; star = goal)", color="white", fontsize=8, pad=0)
+        ax3.plot(zs[:k + 1, 0], zs[:k + 1, 1], zs[:k + 1, 2], color="#2a2a8a", lw=1.6); ax3.scatter(*zs[k], color="white", s=22); ax3.scatter(*Rg[:, 2], color="#e0473a", marker="*", s=70)
+        ax3.plot(xs[:k + 1, 0], xs[:k + 1, 1], xs[:k + 1, 2], color="#e08a2a", lw=1.6); ax3.scatter(*xs[k], color="#e08a2a", s=22, edgecolor="white"); ax3.scatter(*Rg[:, 0], color="#e08a2a", marker="*", s=70, edgecolor="white")
+        ax3.set_xlim(-0.75, 0.75); ax3.set_ylim(-0.75, 0.75); ax3.set_zlim(-0.75, 0.75); ax3.view_init(elev=25, azim=-60)
+        fig.text(0.5, 0.025, "SO(3) trajectory: body +z (blue) and +x (orange) axes; stars = goal", color="white", fontsize=8, ha="center")
         fig.canvas.draw(); panel = np.asarray(fig.canvas.buffer_rgba())[..., :3].copy(); plt.close(fig)
         if panel.shape[0] != h:
             import PIL.Image as Image

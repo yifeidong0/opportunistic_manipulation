@@ -34,6 +34,25 @@ def poster(video: Path, dst: Path, t=0.5):
     return dst if dst.exists() else None
 
 
+def render_panels(ev_dir: Path, max_per_cell: int = 4):
+    """PlayPolicy-style panel videos for the trials of an evaluation that have a clip and logged poses (successes first)."""
+    try:
+        from opportunistic_play.reporting.eval_video import render
+    except Exception:
+        return
+    e = json.loads((ev_dir / "eval.json").read_text()) if (ev_dir / "eval.json").exists() else None
+    if not e:
+        return
+    trials = sorted([t for t in e["trials"] if "video" in t and "q_hist" in t], key=lambda t: (not t["success30"], t["trial"]))[:max_per_cell]
+    for t in trials:
+        out = ev_dir / "video" / f"trial{t['trial']:02d}_{t['goal_class']}_panel.mp4"
+        if not out.exists():
+            try:
+                render(ev_dir, t["trial"], out)
+            except Exception as ex:
+                print("panel failed", ev_dir.name, t["trial"], repr(ex)[:120])
+
+
 def collect_media(M: dict, do_video=True) -> dict:
     media = dict(renders={}, play_videos={}, eval_videos={}, rollouts={}, traces={}, g0={})
     # G0 renders (scene screenshots before learning)
@@ -78,13 +97,16 @@ def collect_media(M: dict, do_video=True) -> dict:
             cond = f"{stage}/{ev.name[5:]}"
             out = []
             if do_video:
+                render_panels(ev)
                 tr = {t["trial"]: t for t in e["trials"]}
                 succ = [t for t in e["trials"] if t["success30"] and "video" in t]; fail = [t for t in e["trials"] if not t["success30"] and "video" in t]
                 for t in (succ[:3] + fail[:2]):
-                    v = Path(t["video"])
+                    v = Path(t["video"]); pan = v.with_name(v.stem.rsplit("_", 1)[0] + "_panel.mp4")
+                    if pan.exists():
+                        v = pan                                        # prefer the PlayPolicy-style panel clip when rendered
                     if not v.exists():
                         continue
-                    d = web_video(v, VID / f"eval_{stage}_{ev.name[5:]}_{v.stem}.mp4")
+                    d = web_video(v, VID / f"eval_{stage}_{ev.name[5:]}_{v.stem}.mp4", max_w=960)
                     if d:
                         p = poster(d, d.with_suffix(".jpg"))
                         out.append(dict(src=f"assets/videos/{d.name}", poster=f"assets/videos/{p.name}" if p else None, success=t["success30"], goal=t["goal_class"], trial=t["trial"],

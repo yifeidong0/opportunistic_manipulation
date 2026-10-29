@@ -148,7 +148,8 @@ class PlayCollector:
                 S["s_x"][i] = self.archive.novelty_config(R_exp, c["target_patch"], appr, env_now or e["kind"] == "env_contact")
         if self.wm is not None and (w["w_d"] > 0 or w["w_u"] > 0 or w["w_p"] > 0):
             from opportunistic_play.models.features import state_from_measure
-            st = state_from_measure(m, agg, self.last_modes, self.g, self.u.step_geometry())
+            ei = self.wm.effector_ids.index(self.effector) if (hasattr(self.wm, 'effector_ids') and self.effector in self.wm.effector_ids) else 0
+            st = state_from_measure(m, agg, self.last_modes, self.g, self.u.step_geometry(), ei)
             acts = np.stack([c["actions"] for c in cands])
             ro = self.wm.rollout(st, acts)
             for i in range(n):

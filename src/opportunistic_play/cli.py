@@ -155,7 +155,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="opportunistic_play"); sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("inspect").set_defaults(fn=cmd_inspect)
     p = sub.add_parser("smoke"); p.add_argument("--config", default=str(CONFIGS / "stage1_jaw.yaml")); p.set_defaults(fn=cmd_smoke)
-    p = sub.add_parser("collect"); p.add_argument("--config", required=True); p.add_argument("--effector", required=True, choices=["jaw", "box", "apple"])
+    p = sub.add_parser("collect"); p.add_argument("--config", required=True); p.add_argument("--effector", required=True)
     p.add_argument("--fixture", default="no_step", choices=["no_step", "step"]); p.add_argument("--teacher", default="none", choices=["none", "contact_prior"])
     p.add_argument("--seed", type=int, default=0); p.add_argument("--steps", type=int, required=True); p.add_argument("--out", default=None)
     p.add_argument("--policy", default="contact_play", choices=["contact_play", "random_walk"]); p.add_argument("--init-archive", default=None); p.add_argument("--init-wm", default=None)

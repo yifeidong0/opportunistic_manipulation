@@ -14,6 +14,7 @@ from opportunistic_play.contacts.extract import MODES
 from opportunistic_play.models import so3
 from opportunistic_play.models.dataset import TransitionSet, load_episodes, split_episodes
 from opportunistic_play.models.ensemble_world_model import EnsembleWorldModel
+from opportunistic_play.envs.effectors import EFFECTOR_IDS
 from opportunistic_play.models.features import OUT_SLICES, compose, features
 
 LAMBDA = dict(p=1.0, R=2.0, v=0.3, w=0.3, tcp=0.5, gap=0.2, mode=0.5, J=0.1, unroll=1.0, gate=0.5)
@@ -80,11 +81,14 @@ def train(dataset_dirs, out_dir, geometry=None, steps=3000, batch=512, unroll_k=
     eps = load_episodes(dataset_dirs); tr, va = split_episodes(eps, val_frac, seed)
     if extra_replay_dirs:
         tr = tr + load_episodes(extra_replay_dirs)
-    ts = TransitionSet(tr); vs = TransitionSet(va) if va else None
     man = json.loads((Path(dataset_dirs[0]) / "index.json").read_text())["manifest"]
     edge = float(man["cube"]["edge"]); obj_spec = man.get("object_spec") or dict(kind="box", size=[edge] * 3)
     wm = init if init is not None else EnsembleWorldModel(n_members=n_members, no_contact=no_contact, id_onehot=id_onehot, cube_edge=edge, seed=seed, width=width, depth=depth, object_spec=obj_spec,
                                                            cond_mode=cond_mode, effector_ids=effector_ids)
+    eff_map = {e: i for i, e in enumerate(getattr(wm, "effector_ids", []))}
+    missing = {e["effector"] for e in tr + va} - set(eff_map)
+    assert not missing, f"effectors not in the model's table: {missing}"
+    ts = TransitionSet(tr, eff_map=eff_map); vs = TransitionSet(va, eff_map=eff_map) if va else None
     if init is None:
         fit_normalizers(wm, ts, rng)
     opt = torch.optim.Adam(wm.parameters(), lr=lr)
@@ -196,4 +200,6 @@ def persistence_errors(ts: TransitionSet, horizons=(1, 5, 10, 15), n=512, rng=No
 
 def quick_fit(dataset_dir, geometry, steps=300, init=None, seed=0):
     """Small refit during play (uncertainty term). Uses all episodes so far (no held-out), no checkpoint written."""
-    return train([dataset_dir], None, steps=steps, batch=256, unroll_k=0, seed=seed, n_members=3, init=init, val_frac=0.0, verbose=False, width=128, depth=2)
+    idx = json.loads((Path(dataset_dir) / "index.json").read_text()); eff = idx["manifest"]["effector"]
+    ids = None if init is not None else (list(EFFECTOR_IDS) if eff in EFFECTOR_IDS else [eff])
+    return train([dataset_dir], None, steps=steps, batch=256, unroll_k=0, seed=seed, n_members=3, init=init, val_frac=0.0, verbose=False, width=128, depth=2, effector_ids=ids)

@@ -39,24 +39,24 @@ def split_episodes(eps: list[dict], val_frac: float = 0.2, seed: int = 0):
     return tr, va
 
 
-def episode_states(ep: dict) -> dict:
-    """World-state tensors (T+1, ...) for an episode."""
-    T1 = len(ep["cube_p"])
+def episode_states(ep: dict, eff_map: dict | None = None) -> dict:
+    """World-state tensors (T+1, ...) for an episode. eff_map: effector id -> index in the MODEL's descriptor table."""
+    T1 = len(ep["cube_p"]); eff_i = eff_map[ep["effector"]] if eff_map is not None else ep["eff_index"]
     cR = np.stack([wxyz_to_R(q).as_matrix() for q in ep["cube_q"]]).astype(np.float32)
     tR = np.stack([wxyz_to_R(q).as_matrix() for q in ep["tcp_q"]]).astype(np.float32)
     st = dict(cp=ep["cube_p"].astype(np.float32), cR=cR, cv=ep["cube_v"].astype(np.float32), cw=ep["cube_w"].astype(np.float32),
               tp=ep["tcp_p"].astype(np.float32), tR=tR, tv=ep["tcp_v"].astype(np.float32), tw=ep["tcp_w"].astype(np.float32),
               gap=ep["gap"].astype(np.float32).reshape(-1, 1), tok=ep["tokens"].astype(np.float32),
-              step=np.repeat(ep["step"][None], T1, 0).astype(np.float32), eff=np.full(T1, ep["eff_index"], np.int64))
+              step=np.repeat(ep["step"][None], T1, 0).astype(np.float32), eff=np.full(T1, eff_i, np.int64))
     return {k: torch.as_tensor(v) for k, v in st.items()}
 
 
 class TransitionSet:
     """All transitions of a list of episodes, concatenated, with episode boundaries for window sampling."""
 
-    def __init__(self, eps: list[dict], per_condition_balance: bool = True):
+    def __init__(self, eps: list[dict], per_condition_balance: bool = True, eff_map: dict | None = None):
         self.eps = eps
-        S = [episode_states(e) for e in eps]
+        S = [episode_states(e, eff_map) for e in eps]
         self.T = [len(e["action"]) for e in eps]
         self.state = {k: torch.cat([s[k] for s in S]) for k in S[0]}
         self.action = torch.cat([torch.as_tensor(e["action"], dtype=torch.float32) for e in eps])

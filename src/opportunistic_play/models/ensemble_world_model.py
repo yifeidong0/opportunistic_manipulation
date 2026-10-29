@@ -147,7 +147,7 @@ class EnsembleWorldModel:
 
     def predict_raw(self, st, a, member: int, hard=False):
         scal, pts, desc, ex = self._prep(st, a)
-        y = self.net(scal[None], pts[None], st["eff"][None], idx=torch.tensor([member]), local=ex.get("local", None) and ex["local"][None], glob=ex.get("glob", None) and ex["glob"][None])[0]
+        y = self.net(scal[None], pts[None], st["eff"][None], idx=torch.tensor([member]), local=(ex["local"][None] if "local" in ex else None), glob=(ex["glob"][None] if "glob" in ex else None))[0]
         return self._denorm(y, hard), desc
 
     def step(self, st, a, member: int, hard_modes=True):

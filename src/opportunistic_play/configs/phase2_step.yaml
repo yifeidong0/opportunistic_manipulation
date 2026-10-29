@@ -1,0 +1,14 @@
+# Phase 2: cross-effector WM. Fixed step (assists tumbling), library effectors ycb:<id>, contact-centric conditioning.
+substage: 4
+fixtures: [step]
+teacher: none
+step_spec: {height: 0.015, half_x: 0.08, half_y: 0.03, center_xy: [-0.10, 0.11], mu: 0.6, jitter_y: 0.0}
+play_budget_ticks: 4000
+play_candidates: 48
+play_horizon: 6
+play_execute: 2
+play_episode_ticks: 200
+play_uniform_frac: 0.2
+w_transfer: 1.0
+wm: {n_members: 5, width: 256, depth: 3, steps: 1500, batch: 512, unroll_k: 5}
+mpc: {horizon: 15, execute: 2, candidates: 128, elites: 16, iterations: 1, max_episode_actions: 120}

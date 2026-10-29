@@ -44,7 +44,8 @@ class OPlayCubeEnv(BaseEnv):
     def __init__(self, *args, effector="jaw", step=False, step_spec=None, object_spec=None, fixtures=None, cube_edge=CUBE_EDGE, cube_mass=CUBE_MASS,
                  cube_mu=CUBE_MU, table_mu=TABLE_MU, render_size=(640, 480), cam=None, stiffness=2000.0, damping=200.0,
                  robot_uids=None, **kw):
-        assert effector in EFFECTORS, effector
+        from opportunistic_play.envs.effectors import ensure_registered
+        ensure_registered(effector)
         self.effector = effector
         self.object_spec = dict(object_spec) if object_spec else dict(kind="box", size=[float(cube_edge)] * 3, mass=float(cube_mass), mu=float(cube_mu), name="cube")
         self.obj = ObjectModel.from_spec(self.object_spec)
