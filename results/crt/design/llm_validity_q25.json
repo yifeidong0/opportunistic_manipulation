@@ -1,0 +1,181 @@
+{
+ "box_tip|llm_geom_q25": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 6,
+  "repaired": 0,
+  "errors": [],
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "gen_s": 17.2,
+  "tokens": 385,
+  "forced": false
+ },
+ "box_tip|llm_named_q25": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 6,
+  "repaired": 0,
+  "errors": [],
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "gen_s": 20.0,
+  "tokens": 449,
+  "forced": false
+ },
+ "box_flip|llm_geom_q25": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 6,
+  "repaired": 1,
+  "errors": [],
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "gen_s": 27.3,
+  "tokens": 562,
+  "forced": false
+ },
+ "box_flip|llm_named_q25": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 6,
+  "repaired": 0,
+  "errors": [],
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "gen_s": 29.4,
+  "tokens": 386,
+  "forced": false
+ },
+ "box_turn_air|llm_geom_q25": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 6,
+  "repaired": 0,
+  "errors": [],
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "gen_s": 35.7,
+  "tokens": 486,
+  "forced": false
+ },
+ "box_turn_air|llm_named_q25": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 6,
+  "repaired": 0,
+  "errors": [],
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "gen_s": 46.6,
+  "tokens": 496,
+  "forced": false
+ },
+ "ball_stairs|llm_geom_q25": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 4,
+  "repaired": 0,
+  "errors": [
+   "d0_wall lies at the robot base (x < -0.45)",
+   "d0_wall lies at the robot base (x < -0.45)"
+  ],
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "gen_s": 64.3,
+  "tokens": 515,
+  "forced": false
+ },
+ "ball_stairs|llm_named_q25": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 3,
+  "repaired": 0,
+  "errors": [
+   "d0_wall lies at the robot base (x < -0.45)",
+   "d0_wall lies at the robot base (x < -0.45)",
+   "d0_wall lies at the robot base (x < -0.45)"
+  ],
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "gen_s": 41.9,
+  "tokens": 523,
+  "forced": false
+ },
+ "tile_slot|llm_geom_q25": {
+  "parsed": true,
+  "recovered": false,
+  "n": 5,
+  "valid": 5,
+  "repaired": 0,
+  "errors": [],
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "gen_s": 74.7,
+  "tokens": 678,
+  "forced": false
+ },
+ "tile_slot|llm_named_q25": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 5,
+  "repaired": 0,
+  "errors": [
+   "fixture 0: float() argument must be a string or a real number, not 'list'"
+  ],
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "gen_s": 55.4,
+  "tokens": 491,
+  "forced": false
+ },
+ "bar_insert|llm_geom_q25": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 5,
+  "repaired": 0,
+  "errors": [
+   "fixture 0: float() argument must be a string or a real number, not 'list'"
+  ],
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "gen_s": 41.0,
+  "tokens": 380,
+  "forced": false
+ },
+ "bar_insert|llm_named_q25": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 6,
+  "repaired": 0,
+  "errors": [],
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "gen_s": 57.9,
+  "tokens": 503,
+  "forced": false
+ },
+ "plate_flip|llm_geom_q25": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 6,
+  "repaired": 0,
+  "errors": [],
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "gen_s": 64.8,
+  "tokens": 550,
+  "forced": false
+ },
+ "plate_flip|llm_named_q25": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 6,
+  "repaired": 0,
+  "errors": [],
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "gen_s": 67.0,
+  "tokens": 564,
+  "forced": false
+ }
+}

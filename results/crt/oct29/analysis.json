@@ -1,0 +1,6571 @@
+{
+ "hand": {
+  "box_tip|push_table": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 394.36,
+    "rollouts": 140
+   }
+  },
+  "box_tip|push_stop": {
+   "v2": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.6045650740353951,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.6045650740353951,
+    "total_s": 308.65,
+    "rollouts": 128
+   }
+  },
+  "box_tip|push_wall": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.02466525722339676,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.02466525722339676,
+    "total_s": 169.76,
+    "rollouts": 112
+   }
+  },
+  "box_tip|push_corner": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 437.01,
+    "rollouts": 144
+   }
+  },
+  "box_tip|spatula_table": {
+   "v2": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 411.01,
+    "rollouts": 140
+   }
+  },
+  "box_tip|spatula_stop": {
+   "v2": {
+    "k": 8,
+    "n": 12,
+    "goal": 9,
+    "note": null,
+    "fix": 0.7546413277647389,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": {
+    "k": 8,
+    "n": 12,
+    "goal": 9,
+    "note": null,
+    "fix": 0.7546413277647389,
+    "total_s": 290.82,
+    "rollouts": 128
+   }
+  },
+  "box_tip|hook_table": {
+   "v2": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "box_tip|rod_stop": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 7,
+    "note": null,
+    "fix": 0.774765003615329,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "box_flip|push_table": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 1,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "box_flip|push_stop": {
+   "v2": {
+    "k": 5,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.39621010913202853,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": {
+    "k": 5,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.39621010913202853,
+    "total_s": 476.31,
+    "rollouts": 144
+   }
+  },
+  "box_flip|push_stops": {
+   "v2": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.7688735905718768,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.7688735905718768,
+    "total_s": 486.28,
+    "rollouts": 144
+   }
+  },
+  "box_flip|push_corner": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "box_flip|spatula_table": {
+   "v2": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "box_flip|spatula_stop": {
+   "v2": {
+    "k": 10,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.2244287268770403,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": {
+    "k": 10,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.2244287268770403,
+    "total_s": 594.93,
+    "rollouts": 144
+   }
+  },
+  "box_flip|hook_table": {
+   "v2": {
+    "k": 10,
+    "n": 12,
+    "goal": 10,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "box_flip|rod_stop": {
+   "v2": {
+    "k": 5,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.2786640213545028,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "box_turn_air|push_table": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "box_turn_air|push_stop": {
+   "v2": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.6045650740353951,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "box_turn_air|push_corner": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "box_turn_air|spatula_stop": {
+   "v2": {
+    "k": 6,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.6460787137352727,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "ball_stairs|push_table": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "ball_stairs|push_rails": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0340843443096476,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "ball_stairs|spatula_table": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "ball_stairs|hook_table": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "ball_stairs|rod_rails": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.4675105485232068,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "ball_stairs|jaw_table": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "tile_slot|jaw_table": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 941.39,
+    "rollouts": 124
+   }
+  },
+  "tile_slot|push_table": {
+   "v2": null,
+   "v3": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 699.81,
+    "rollouts": 124
+   }
+  },
+  "tile_slot|push_stop": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.00015179113539769278,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.01569557362240289,
+    "total_s": 513.99,
+    "rollouts": 120
+   }
+  },
+  "tile_slot|spatula_table": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 781.35,
+    "rollouts": 124
+   }
+  },
+  "tile_slot|spatula_stop": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.3449098621420997,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.007458847736625514,
+    "total_s": 630.1,
+    "rollouts": 120
+   }
+  },
+  "tile_slot|hook_table": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 722.63,
+    "rollouts": 124
+   }
+  },
+  "tile_slot|rod_stop": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.11104762278281093,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.00033428844317096463,
+    "total_s": 616.5,
+    "rollouts": 120
+   }
+  },
+  "bar_insert|jaw_table": {
+   "v2": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "bar_insert|push_table": {
+   "v2": {
+    "k": 0,
+    "n": 0,
+    "goal": 0,
+    "note": "no candidate with LP-feasible contacts",
+    "fix": null,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "bar_insert|spatula_table": {
+   "v2": {
+    "k": 0,
+    "n": 0,
+    "goal": 0,
+    "note": "no candidate with LP-feasible contacts",
+    "fix": null,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "bar_insert|hook_table": {
+   "v2": {
+    "k": 0,
+    "n": 0,
+    "goal": 0,
+    "note": "no candidate with LP-feasible contacts",
+    "fix": null,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": null
+  },
+  "plate_flip|jaw_table": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 425.41,
+    "rollouts": 124
+   }
+  },
+  "plate_flip|push_table": {
+   "v2": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 515.56,
+    "rollouts": 116
+   }
+  },
+  "plate_flip|push_stop": {
+   "v2": {
+    "k": 0,
+    "n": 0,
+    "goal": 0,
+    "note": "no candidate with LP-feasible contacts",
+    "fix": null,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": {
+    "k": 0,
+    "n": 0,
+    "goal": 0,
+    "note": "no candidate with LP-feasible contacts",
+    "fix": null,
+    "total_s": 221.5,
+    "rollouts": 0
+   }
+  },
+  "plate_flip|spatula_table": {
+   "v2": {
+    "k": 0,
+    "n": 0,
+    "goal": 0,
+    "note": "no candidate with LP-feasible contacts",
+    "fix": null,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": {
+    "k": 0,
+    "n": 0,
+    "goal": 0,
+    "note": "no candidate with LP-feasible contacts",
+    "fix": null,
+    "total_s": 331.68,
+    "rollouts": 0
+   }
+  },
+  "plate_flip|hook_table": {
+   "v2": {
+    "k": 0,
+    "n": 0,
+    "goal": 0,
+    "note": "no candidate with LP-feasible contacts",
+    "fix": null,
+    "total_s": null,
+    "rollouts": null
+   },
+   "v3": {
+    "k": 0,
+    "n": 0,
+    "goal": 0,
+    "note": "no candidate with LP-feasible contacts",
+    "fix": null,
+    "total_s": 517.33,
+    "rollouts": 0
+   }
+  }
+ },
+ "designs": [
+  {
+   "task": "box_tip",
+   "id": "llm_geom_q25_0",
+   "proposer": "llm_geom_q25",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The end-effector pushes the box, the stop fixture provides a pivot point for tipping the box.",
+   "notes": [],
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 3,
+   "full": {
+    "k": 4,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.721448204658044,
+    "total_s": 396.2,
+    "rollouts": 128
+   }
+  },
+  {
+   "task": "box_tip",
+   "id": "llm_geom_q25_1",
+   "proposer": "llm_geom_q25",
+   "effector": "E3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "",
+   "notes": [],
+   "screen": 2.9,
+   "validated": true,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "llm_geom_q25_2",
+   "proposer": "llm_geom_q25",
+   "effector": "E5",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "llm_geom_q3_0",
+   "proposer": "llm_geom_q3",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E2 pushes the box's far edge to rotate around the stop fixture pivot (contact role: pivot) as in human demo",
+   "notes": [],
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 3,
+   "full": {
+    "k": 7,
+    "n": 12,
+    "goal": 8,
+    "note": null,
+    "fix": 0.8110077041835951,
+    "total_s": 266.61,
+    "rollouts": 128
+   }
+  },
+  {
+   "task": "box_tip",
+   "id": "llm_geom_q3_1",
+   "proposer": "llm_geom_q3",
+   "effector": "E3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "E3's sliding plate guides rotation while wall fixture acts as pivot contact (contact role: pivot)",
+   "notes": [],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "llm_geom_q3_2",
+   "proposer": "llm_geom_q3",
+   "effector": "E5",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "E5 pushes from 22 cm away while rail_pair guides rotation (contact role: guide)",
+   "notes": [],
+   "screen": 0.5166666666666666,
+   "validated": false,
+   "n_feasible": 2,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "llm_named_q25_0",
+   "proposer": "llm_named_q25",
+   "effector": "E2",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "The wall provides support while the robot pivots the box 90 degrees.",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "llm_named_q25_1",
+   "proposer": "llm_named_q25",
+   "effector": "E3",
+   "fixtures": [],
+   "rationale": "The spatula can slide under the box to provide guidance and pivot it.",
+   "notes": [],
+   "screen": 2.9,
+   "validated": true,
+   "n_feasible": 4,
+   "full": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 427.4,
+    "rollouts": 140
+   }
+  },
+  {
+   "task": "box_tip",
+   "id": "llm_named_q25_2",
+   "proposer": "llm_named_q25",
+   "effector": "E4",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "The hook can pull the box towards the robot, and the wall provides support during the pivot.",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "llm_named_q3_0",
+   "proposer": "llm_named_q3",
+   "effector": "E2",
+   "fixtures": [],
+   "rationale": "Use E2's push face to pivot the box around its natural contact point on the table (no fixtures needed as human demo shows table acts as pivot support)",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 347.83,
+    "rollouts": 140
+   }
+  },
+  {
+   "task": "box_tip",
+   "id": "llm_named_q3_1",
+   "proposer": "llm_named_q3",
+   "effector": "E3",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E3's spatula guides the box's edge while stop fixture provides pivot point for controlled rotation",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "llm_named_q3_2",
+   "proposer": "llm_named_q3",
+   "effector": "E2",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "Wall fixture acts as pivot point while E2 pushes to rotate box 90\u00b0 around contact",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "random_0",
+   "proposer": "random",
+   "effector": "E5",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": 0.5166666666666666,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "random_1",
+   "proposer": "random",
+   "effector": "E4",
+   "fixtures": [],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "random_2",
+   "proposer": "random",
+   "effector": "E3",
+   "fixtures": [],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": 2.9,
+   "validated": true,
+   "n_feasible": 4,
+   "full": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 511.8,
+    "rollouts": 140
+   }
+  },
+  {
+   "task": "box_tip",
+   "id": "roles_0",
+   "proposer": "roles",
+   "effector": "E1",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "pivot on table: a stop holds the pivot edge; effector E1 (role score 24.6)",
+   "notes": [],
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 3,
+   "full": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.5133058978789832,
+    "total_s": 701.73,
+    "rollouts": 128
+   }
+  },
+  {
+   "task": "box_tip",
+   "id": "roles_1",
+   "proposer": "roles",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "pivot on table: a stop holds the pivot edge; effector E2 (role score 22.3)",
+   "notes": [],
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 3,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "roles_2",
+   "proposer": "roles",
+   "effector": "E1",
+   "fixtures": [],
+   "rationale": "no fixture: the effector alone; effector E1 (role score 24.6)",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 3,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "push_table",
+   "proposer": "hand",
+   "effector": "E2",
+   "fixtures": [],
+   "rationale": "closed-jaw pushes, open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 394.36,
+    "rollouts": 140
+   }
+  },
+  {
+   "task": "box_tip",
+   "id": "push_stop",
+   "proposer": "hand",
+   "effector": "E2",
+   "fixtures": [
+    "stop_far"
+   ],
+   "rationale": "closed-jaw pushes, 12 mm stop beyond the far side",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.6045650740353951,
+    "total_s": 308.65,
+    "rollouts": 128
+   }
+  },
+  {
+   "task": "box_tip",
+   "id": "push_wall",
+   "proposer": "hand",
+   "effector": "E2",
+   "fixtures": [
+    "wall_far"
+   ],
+   "rationale": "closed-jaw pushes, wall beyond the far side",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.02466525722339676,
+    "total_s": 169.76,
+    "rollouts": 112
+   }
+  },
+  {
+   "task": "box_tip",
+   "id": "push_corner",
+   "proposer": "hand",
+   "effector": "E2",
+   "fixtures": [
+    "wall_far",
+    "wall_side"
+   ],
+   "rationale": "closed-jaw pushes, corner (far + side wall)",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 437.01,
+    "rollouts": 144
+   }
+  },
+  {
+   "task": "box_tip",
+   "id": "spatula_table",
+   "proposer": "hand",
+   "effector": "E3",
+   "fixtures": [],
+   "rationale": "mounted spatula, open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 411.01,
+    "rollouts": 140
+   }
+  },
+  {
+   "task": "box_tip",
+   "id": "spatula_stop",
+   "proposer": "hand",
+   "effector": "E3",
+   "fixtures": [
+    "stop_far"
+   ],
+   "rationale": "mounted spatula, 12 mm stop",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 8,
+    "n": 12,
+    "goal": 9,
+    "note": null,
+    "fix": 0.7546413277647389,
+    "total_s": 290.82,
+    "rollouts": 128
+   }
+  },
+  {
+   "task": "box_tip",
+   "id": "hook_table",
+   "proposer": "hand",
+   "effector": "E4",
+   "fixtures": [],
+   "rationale": "mounted hook, open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "box_tip",
+   "id": "rod_stop",
+   "proposer": "hand",
+   "effector": "E5",
+   "fixtures": [
+    "stop_far"
+   ],
+   "rationale": "mounted rod, 12 mm stop",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 7,
+    "note": null,
+    "fix": 0.774765003615329,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "box_flip",
+   "id": "llm_geom_q25_0",
+   "proposer": "llm_geom_q25",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The E2 end-effector pushes the box while the stop fixture prevents further forward movement, allowing the box to pivot until it is upside down.",
+   "notes": [],
+   "screen": 0.1833333333333333,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "llm_geom_q25_1",
+   "proposer": "llm_geom_q25",
+   "effector": "E3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "The E3 end-effector slides under the box, lifting it while the wall provides lateral guidance and support for pivoting.",
+   "notes": [],
+   "screen": 2.9,
+   "validated": true,
+   "n_feasible": 4,
+   "full": {
+    "k": 1,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.06814144438054145,
+    "total_s": 711.17,
+    "rollouts": 148
+   }
+  },
+  {
+   "task": "box_flip",
+   "id": "llm_geom_q25_2",
+   "proposer": "llm_geom_q25",
+   "effector": "E4",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "The E4 end-effector pulls the box towards the robot using the rail_pair as a guide for lateral movement and pivoting.",
+   "notes": [
+    "fixture 0: height 0.012 clipped to 0.020"
+   ],
+   "screen": 0.5166666666666666,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "llm_geom_q3_0",
+   "proposer": "llm_geom_q3",
+   "effector": "E2",
+   "fixtures": [
+    "stop",
+    "stop"
+   ],
+   "rationale": "E2 provides pushing force while fixtures act as pivot points to minimize sliding and ensure controlled rotation",
+   "notes": [],
+   "screen": 2.9,
+   "validated": true,
+   "n_feasible": 2,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.26512643845269473,
+    "total_s": 422.1,
+    "rollouts": 124
+   }
+  },
+  {
+   "task": "box_flip",
+   "id": "llm_geom_q3_1",
+   "proposer": "llm_geom_q3",
+   "effector": "E5",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "E5 pushes with lateral guidance from wall fixture to pivot box without slipping",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": 2.9,
+   "validated": true,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "llm_geom_q3_2",
+   "proposer": "llm_geom_q3",
+   "effector": "E3",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "E3 slides along rail_pair to guide rotation while minimizing friction",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": 0.5166666666666666,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "llm_named_q25_0",
+   "proposer": "llm_named_q25",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The parallel gripper pushes the box while the stop provides a pivot point.",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "llm_named_q25_1",
+   "proposer": "llm_named_q25",
+   "effector": "E3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "llm_named_q25_2",
+   "proposer": "llm_named_q25",
+   "effector": "E4",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "",
+   "notes": [],
+   "screen": 0.5166666666666666,
+   "validated": false,
+   "n_feasible": 4,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.004435636089090222,
+    "total_s": 772.32,
+    "rollouts": 148
+   }
+  },
+  {
+   "task": "box_flip",
+   "id": "llm_named_q3_0",
+   "proposer": "llm_named_q3",
+   "effector": "E2",
+   "fixtures": [
+    "stop",
+    "stop"
+   ],
+   "rationale": "E2 provides push force to drive rotation while fixtures act as pivot points for stable inversion",
+   "notes": [],
+   "screen": 2.9,
+   "validated": true,
+   "n_feasible": 2,
+   "full": {
+    "k": 4,
+    "n": 12,
+    "goal": 5,
+    "note": null,
+    "fix": 0.29961996335995644,
+    "total_s": 369.4,
+    "rollouts": 124
+   }
+  },
+  {
+   "task": "box_flip",
+   "id": "random_0",
+   "proposer": "random",
+   "effector": "E1",
+   "fixtures": [
+    "rail_pair",
+    "rail_pair"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": 0.1833333333333333,
+   "validated": false,
+   "n_feasible": 3,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "random_1",
+   "proposer": "random",
+   "effector": "E5",
+   "fixtures": [],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": 2.9,
+   "validated": true,
+   "n_feasible": 4,
+   "full": {
+    "k": 2,
+    "n": 12,
+    "goal": 9,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 635.82,
+    "rollouts": 144
+   }
+  },
+  {
+   "task": "box_flip",
+   "id": "random_2",
+   "proposer": "random",
+   "effector": "E1",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": -0.1,
+   "validated": false,
+   "n_feasible": 3,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "roles_0",
+   "proposer": "roles",
+   "effector": "E1",
+   "fixtures": [
+    "stop",
+    "stop"
+   ],
+   "rationale": "pivot on table: a stop holds the pivot edge; pivot on table: a stop holds the pivot edge; effector E1 (role score 24.4)",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 3,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.4044467496382918,
+    "total_s": 914.84,
+    "rollouts": 136
+   }
+  },
+  {
+   "task": "box_flip",
+   "id": "roles_1",
+   "proposer": "roles",
+   "effector": "E2",
+   "fixtures": [
+    "stop",
+    "stop"
+   ],
+   "rationale": "pivot on table: a stop holds the pivot edge; pivot on table: a stop holds the pivot edge; effector E2 (role score 19.3)",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "roles_2",
+   "proposer": "roles",
+   "effector": "E1",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "pivot on table: a stop holds the pivot edge; effector E1 (role score 24.4)",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 3,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "push_table",
+   "proposer": "hand",
+   "effector": "E2",
+   "fixtures": [],
+   "rationale": "closed-jaw pushes, open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 1,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "box_flip",
+   "id": "push_stop",
+   "proposer": "hand",
+   "effector": "E2",
+   "fixtures": [
+    "stop_far"
+   ],
+   "rationale": "closed-jaw pushes, 12 mm stop beyond the far side",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 5,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.39621010913202853,
+    "total_s": 476.31,
+    "rollouts": 144
+   }
+  },
+  {
+   "task": "box_flip",
+   "id": "push_stops",
+   "proposer": "hand",
+   "effector": "E2",
+   "fixtures": [
+    "stop_far",
+    "stop_far2"
+   ],
+   "rationale": "closed-jaw pushes, two 12 mm stops (staged)",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.7688735905718768,
+    "total_s": 486.28,
+    "rollouts": 144
+   }
+  },
+  {
+   "task": "box_flip",
+   "id": "push_corner",
+   "proposer": "hand",
+   "effector": "E2",
+   "fixtures": [
+    "wall_far",
+    "wall_side"
+   ],
+   "rationale": "closed-jaw pushes, corner (far + side wall)",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "box_flip",
+   "id": "spatula_table",
+   "proposer": "hand",
+   "effector": "E3",
+   "fixtures": [],
+   "rationale": "mounted spatula, open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "box_flip",
+   "id": "spatula_stop",
+   "proposer": "hand",
+   "effector": "E3",
+   "fixtures": [
+    "stop_far"
+   ],
+   "rationale": "mounted spatula, 12 mm stop",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 10,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.2244287268770403,
+    "total_s": 594.93,
+    "rollouts": 144
+   }
+  },
+  {
+   "task": "box_flip",
+   "id": "hook_table",
+   "proposer": "hand",
+   "effector": "E4",
+   "fixtures": [],
+   "rationale": "mounted hook, open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 10,
+    "n": 12,
+    "goal": 10,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "box_flip",
+   "id": "rod_stop",
+   "proposer": "hand",
+   "effector": "E5",
+   "fixtures": [
+    "stop_far"
+   ],
+   "rationale": "mounted rod, 12 mm stop",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 5,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.2786640213545028,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_geom_q25_0",
+   "proposer": "llm_geom_q25",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The end-effector pushes the box, while the stop fixture allows pivoting.",
+   "notes": [],
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 3,
+   "full": {
+    "k": 4,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.721448204658044,
+    "total_s": 401.66,
+    "rollouts": 128
+   }
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_geom_q25_1",
+   "proposer": "llm_geom_q25",
+   "effector": "E3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "The end-effector slides the box, while the wall fixture guides the movement.",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_geom_q25_2",
+   "proposer": "llm_geom_q25",
+   "effector": "E4",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "The end-effector pulls the box, while the rail pair guides the movement.",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_geom_q3_0",
+   "proposer": "llm_geom_q3",
+   "effector": "E3",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E3 acts as a pivot point for rotation while the fixture provides a stable pivot axis against the table during lift",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 3,
+   "full": {
+    "k": 10,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.8670617323476902,
+    "total_s": 340.55,
+    "rollouts": 128
+   }
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_geom_q3_1",
+   "proposer": "llm_geom_q3",
+   "effector": "E5",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "E5 applies lateral force while rail_pair guides rotation axis to minimize torque",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 2,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_geom_q3_2",
+   "proposer": "llm_geom_q3",
+   "effector": "E3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "E3 slides under box while wall provides pivot point for controlled rotation",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": 2.85,
+   "validated": true,
+   "n_feasible": 3,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_named_q25_0",
+   "proposer": "llm_named_q25",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The parallel gripper pushes the box while the stop fixture provides a pivot point.",
+   "notes": [],
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 3,
+   "full": {
+    "k": 11,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.7481936550755734,
+    "total_s": 306.67,
+    "rollouts": 128
+   }
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_named_q25_1",
+   "proposer": "llm_named_q25",
+   "effector": "E3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "The spatula slides under the box for guiding while the wall provides a stable leaning surface.",
+   "notes": [],
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_named_q25_2",
+   "proposer": "llm_named_q25",
+   "effector": "E4",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The hook pulls the box while the stop fixture offers a pivot point.",
+   "notes": [],
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 3,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_named_q3_0",
+   "proposer": "llm_named_q3",
+   "effector": "E3",
+   "fixtures": [
+    "stop",
+    "stop"
+   ],
+   "rationale": "spatula provides pivot point and guide contact to rotate box while maintaining contact with table during transition to upright position",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]",
+    "fixture 1: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_named_q3_1",
+   "proposer": "llm_named_q3",
+   "effector": "E2",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "rail_pair guides rotation while minimizing contact with table during air rotation phase",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 2,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.3569364930300658,
+    "total_s": 226.2,
+    "rollouts": 120
+   }
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_named_q3_2",
+   "proposer": "llm_named_q3",
+   "effector": "E5",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "rod provides push force to rotate box while stop fixture creates pivot point for controlled rotation",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "random_0",
+   "proposer": "random",
+   "effector": "E1",
+   "fixtures": [
+    "stop",
+    "rail_pair"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 3,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 8,
+    "note": null,
+    "fix": 0.17348444440007083,
+    "total_s": 845.38,
+    "rollouts": 128
+   }
+  },
+  {
+   "task": "box_turn_air",
+   "id": "random_1",
+   "proposer": "random",
+   "effector": "E1",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "random_2",
+   "proposer": "random",
+   "effector": "E4",
+   "fixtures": [
+    "wall",
+    "stop"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "roles_0",
+   "proposer": "roles",
+   "effector": "E3",
+   "fixtures": [
+    "stop",
+    "stop"
+   ],
+   "rationale": "turn in the air: tip it over a stop instead; turn in the air: tip it over a stop instead (other side); effector E3 (role score 5.9)",
+   "notes": [],
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 3,
+   "full": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.5917101779942375,
+    "total_s": 420.86,
+    "rollouts": 128
+   }
+  },
+  {
+   "task": "box_turn_air",
+   "id": "roles_1",
+   "proposer": "roles",
+   "effector": "E4",
+   "fixtures": [
+    "stop",
+    "stop"
+   ],
+   "rationale": "turn in the air: tip it over a stop instead; turn in the air: tip it over a stop instead (other side); effector E4 (role score 5.9)",
+   "notes": [],
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 3,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "roles_2",
+   "proposer": "roles",
+   "effector": "E3",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "turn in the air: tip it over a stop instead; effector E3 (role score 5.9)",
+   "notes": [],
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 3,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "push_table",
+   "proposer": "hand",
+   "effector": "E2",
+   "fixtures": [],
+   "rationale": "closed-jaw pushes, open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "box_turn_air",
+   "id": "push_stop",
+   "proposer": "hand",
+   "effector": "E2",
+   "fixtures": [
+    "stop_far"
+   ],
+   "rationale": "closed-jaw pushes, 12 mm stop beyond the far side",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.6045650740353951,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "box_turn_air",
+   "id": "push_corner",
+   "proposer": "hand",
+   "effector": "E2",
+   "fixtures": [
+    "wall_far",
+    "wall_side"
+   ],
+   "rationale": "closed-jaw pushes, corner (far + side wall)",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "box_turn_air",
+   "id": "spatula_stop",
+   "proposer": "hand",
+   "effector": "E3",
+   "fixtures": [
+    "stop_far"
+   ],
+   "rationale": "mounted spatula, 12 mm stop",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 6,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.6460787137352727,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_geom_q25_0",
+   "proposer": "llm_geom_q25",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The end-effector pushes the ball up the steps, while the stop fixture prevents the ball from rolling back.",
+   "notes": [],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_geom_q25_1",
+   "proposer": "llm_geom_q25",
+   "effector": "E5",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "The end-effector pushes the ball along the rails to lift it, with the rail_pair providing guidance.",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 3,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.25759162303664923,
+    "total_s": 439.91,
+    "rollouts": 128
+   }
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_geom_q25_2",
+   "proposer": "llm_geom_q25",
+   "effector": "E4",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The end-effector pulls the ball towards the robot, using the stop fixture to prevent rollback.",
+   "notes": [],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_geom_q3_0",
+   "proposer": "llm_geom_q3",
+   "effector": "E3",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E3 provides a flat contact surface for pivoting the ball around step2 (pivot role), while the stop fixture acts as a temporary pivot anchor to stabilize the rotation during the climb",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_geom_q3_1",
+   "proposer": "llm_geom_q3",
+   "effector": "E5",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "E5's push capability transfers the pivot role to step2 via the wall fixture, creating a stable rotational axis to lift the ball without direct contact with the steps",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_geom_q3_2",
+   "proposer": "llm_geom_q3",
+   "effector": "E2",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "E2 provides the necessary pushing force while rail_pair guides the ball's lateral movement during the pivot phase to minimize slippage",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": -0.05,
+   "validated": false,
+   "n_feasible": 1,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_named_q25_0",
+   "proposer": "llm_named_q25",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The parallel gripper pushes the ball up the steps while the stop fixture prevents the ball from rolling back.",
+   "notes": [],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_named_q25_1",
+   "proposer": "llm_named_q25",
+   "effector": "E2",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "The parallel gripper slides the ball up the steps using the rails for lateral guidance.",
+   "notes": [],
+   "screen": -0.05,
+   "validated": false,
+   "n_feasible": 3,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_named_q25_2",
+   "proposer": "llm_named_q25",
+   "effector": "E3",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "The spatula slides under the ball and uses the rails to guide the lifting motion.",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 3,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.32019080996884736,
+    "total_s": 549.92,
+    "rollouts": 128
+   }
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_named_q3_0",
+   "proposer": "llm_named_q3",
+   "effector": "E2",
+   "fixtures": [
+    "stop",
+    "rail_pair"
+   ],
+   "rationale": "E2 provides push force to drive the ball upward while rail_pair guides lateral movement and stop fixture pivots the ball onto step2",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]",
+    "fixture 1: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_named_q3_1",
+   "proposer": "llm_named_q3",
+   "effector": "E2",
+   "fixtures": [
+    "stop",
+    "stop"
+   ],
+   "rationale": "Two stop fixtures pivot the ball sequentially on step1 and step2 to avoid slipping during the 10 cm vertical lift",
+   "notes": [],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_named_q3_2",
+   "proposer": "llm_named_q3",
+   "effector": "E2",
+   "fixtures": [
+    "rail_pair",
+    "stop"
+   ],
+   "rationale": "Rail_pair provides lateral guidance during the push while stop fixture acts as pivot point for step2 transition",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "random_0",
+   "proposer": "random",
+   "effector": "E4",
+   "fixtures": [
+    "wall",
+    "stop"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "random_1",
+   "proposer": "random",
+   "effector": "E4",
+   "fixtures": [
+    "wall",
+    "stop"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 2,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.12184280034390337,
+    "total_s": 456.31,
+    "rollouts": 120
+   }
+  },
+  {
+   "task": "ball_stairs",
+   "id": "random_2",
+   "proposer": "random",
+   "effector": "E4",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": -0.05,
+   "validated": false,
+   "n_feasible": 2,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "roles_0",
+   "proposer": "roles",
+   "effector": "E3",
+   "fixtures": [
+    "stop",
+    "rail_pair"
+   ],
+   "rationale": "pivot on fixture:step2: a stop holds the pivot edge; guided travel: rails on both sides; effector E3 (role score 8.0)",
+   "notes": [],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "roles_1",
+   "proposer": "roles",
+   "effector": "E1",
+   "fixtures": [
+    "stop",
+    "rail_pair"
+   ],
+   "rationale": "pivot on fixture:step2: a stop holds the pivot edge; guided travel: rails on both sides; effector E1 (role score 1.2)",
+   "notes": [],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "roles_2",
+   "proposer": "roles",
+   "effector": "E3",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "pivot on fixture:step2: a stop holds the pivot edge; effector E3 (role score 8.0)",
+   "notes": [],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "push_table",
+   "proposer": "hand",
+   "effector": "E2",
+   "fixtures": [],
+   "rationale": "closed-jaw pushes, open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "ball_stairs",
+   "id": "push_rails",
+   "proposer": "hand",
+   "effector": "E2",
+   "fixtures": [
+    "rails"
+   ],
+   "rationale": "closed-jaw pushes, side rails",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0340843443096476,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "ball_stairs",
+   "id": "spatula_table",
+   "proposer": "hand",
+   "effector": "E3",
+   "fixtures": [],
+   "rationale": "mounted spatula, open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "ball_stairs",
+   "id": "hook_table",
+   "proposer": "hand",
+   "effector": "E4",
+   "fixtures": [],
+   "rationale": "mounted hook, open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "ball_stairs",
+   "id": "rod_rails",
+   "proposer": "hand",
+   "effector": "E5",
+   "fixtures": [
+    "rails"
+   ],
+   "rationale": "mounted rod, side rails",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.4675105485232068,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "ball_stairs",
+   "id": "jaw_table",
+   "proposer": "hand",
+   "effector": "E1",
+   "fixtures": [],
+   "rationale": "jaw (push + grasp), open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "tile_slot",
+   "id": "llm_geom_q25_0",
+   "proposer": "llm_geom_q25",
+   "effector": "E4",
+   "fixtures": [
+    "wall",
+    "stop"
+   ],
+   "rationale": "E4 pulls the tile from the slot, wall guides it, and stop prevents it from overshooting",
+   "notes": [],
+   "screen": 0.55,
+   "validated": false,
+   "n_feasible": 1,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.19814600231749713,
+    "total_s": 911.61,
+    "rollouts": 124
+   }
+  },
+  {
+   "task": "tile_slot",
+   "id": "llm_geom_q25_1",
+   "proposer": "llm_geom_q25",
+   "effector": "E5",
+   "fixtures": [
+    "wall",
+    "stop"
+   ],
+   "rationale": "E5 pushes the tile from the slot, wall guides it, and stop prevents it from overshooting",
+   "notes": [],
+   "screen": 0.04999999999999999,
+   "validated": false,
+   "n_feasible": 1,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
+   "id": "llm_geom_q25_2",
+   "proposer": "llm_geom_q25",
+   "effector": "E3",
+   "fixtures": [
+    "wall",
+    "stop"
+   ],
+   "rationale": "E3 slides the tile from the slot, wall guides it, and stop prevents it from overshooting",
+   "notes": [],
+   "screen": 0.3,
+   "validated": false,
+   "n_feasible": 1,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
+   "id": "llm_geom_q3_0",
+   "proposer": "llm_geom_q3",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "one sentence: which contact role each element takes over",
+   "notes": [],
+   "screen": 0.04999999999999999,
+   "validated": false,
+   "n_feasible": 1,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.11824894514767932,
+    "total_s": 819.98,
+    "rollouts": 124
+   }
+  },
+  {
+   "task": "tile_slot",
+   "id": "llm_named_q25_0",
+   "proposer": "llm_named_q25",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The parallel gripper pushes the tile, using the stop to pivot it over.",
+   "notes": [],
+   "screen": 0.04999999999999999,
+   "validated": false,
+   "n_feasible": 1,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
+   "id": "llm_named_q25_1",
+   "proposer": "llm_named_q25",
+   "effector": "E3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "The spatula slides under the tile and uses the wall to guide it into the new slot.",
+   "notes": [],
+   "screen": 0.55,
+   "validated": false,
+   "n_feasible": 1,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 822.03,
+    "rollouts": 124
+   }
+  },
+  {
+   "task": "tile_slot",
+   "id": "llm_named_q25_2",
+   "proposer": "llm_named_q25",
+   "effector": "E4",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The hook pulls the tile over using the stop as a pivot point.",
+   "notes": [],
+   "screen": 0.3,
+   "validated": false,
+   "n_feasible": 1,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
+   "id": "llm_named_q3_0",
+   "proposer": "llm_named_q3",
+   "effector": "E2",
+   "fixtures": [
+    "stop",
+    "stop"
+   ],
+   "rationale": "E2 provides push-only contact for sliding out of slot; stop fixtures pivot tile around table edge during 14\u00b0 rotation",
+   "notes": [],
+   "screen": 0.04999999999999999,
+   "validated": false,
+   "n_feasible": 1,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
+   "id": "llm_named_q3_1",
+   "proposer": "llm_named_q3",
+   "effector": "E3",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "E3 slides tile with spatula edge; rail_pair guides lateral movement during pivot",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
+   "id": "llm_named_q3_2",
+   "proposer": "llm_named_q3",
+   "effector": "E4",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "E4 pulls tile from slot; wall acts as pivot point for 14\u00b0 rotation",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": 0.55,
+   "validated": false,
+   "n_feasible": 1,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 706.14,
+    "rollouts": 124
+   }
+  },
+  {
+   "task": "tile_slot",
+   "id": "random_0",
+   "proposer": "random",
+   "effector": "E5",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": 0.55,
+   "validated": false,
+   "n_feasible": 1,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 792.91,
+    "rollouts": 124
+   }
+  },
+  {
+   "task": "tile_slot",
+   "id": "random_1",
+   "proposer": "random",
+   "effector": "E5",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": 0.3,
+   "validated": false,
+   "n_feasible": 1,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
+   "id": "random_2",
+   "proposer": "random",
+   "effector": "E5",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": 0.55,
+   "validated": false,
+   "n_feasible": 1,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
+   "id": "roles_0",
+   "proposer": "roles",
+   "effector": "E3",
+   "fixtures": [
+    "stop",
+    "stop"
+   ],
+   "rationale": "turn in the air: tip it over a stop instead; turn in the air: tip it over a stop instead (other side); effector E3 (role score 16.2)",
+   "notes": [],
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
+   "id": "roles_1",
+   "proposer": "roles",
+   "effector": "E1",
+   "fixtures": [
+    "stop",
+    "stop"
+   ],
+   "rationale": "turn in the air: tip it over a stop instead; turn in the air: tip it over a stop instead (other side); effector E1 (role score 5.2)",
+   "notes": [],
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
+   "id": "roles_2",
+   "proposer": "roles",
+   "effector": "E3",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "turn in the air: tip it over a stop instead; effector E3 (role score 16.2)",
+   "notes": [],
+   "screen": 0.55,
+   "validated": false,
+   "n_feasible": 1,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 799.14,
+    "rollouts": 124
+   }
+  },
+  {
+   "task": "tile_slot",
+   "id": "jaw_table",
+   "proposer": "hand",
+   "effector": "E1",
+   "fixtures": [],
+   "rationale": "jaw (push + grasp), open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 941.39,
+    "rollouts": 124
+   }
+  },
+  {
+   "task": "tile_slot",
+   "id": "push_table",
+   "proposer": "hand",
+   "effector": "E2",
+   "fixtures": [],
+   "rationale": "closed-jaw pushes, open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 699.81,
+    "rollouts": 124
+   }
+  },
+  {
+   "task": "tile_slot",
+   "id": "push_stop",
+   "proposer": "hand",
+   "effector": "E2",
+   "fixtures": [
+    "stop_far"
+   ],
+   "rationale": "closed-jaw pushes, 12 mm stop beyond the far side",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.01569557362240289,
+    "total_s": 513.99,
+    "rollouts": 120
+   }
+  },
+  {
+   "task": "tile_slot",
+   "id": "spatula_table",
+   "proposer": "hand",
+   "effector": "E3",
+   "fixtures": [],
+   "rationale": "mounted spatula, open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 781.35,
+    "rollouts": 124
+   }
+  },
+  {
+   "task": "tile_slot",
+   "id": "spatula_stop",
+   "proposer": "hand",
+   "effector": "E3",
+   "fixtures": [
+    "stop_far"
+   ],
+   "rationale": "mounted spatula, 12 mm stop",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.007458847736625514,
+    "total_s": 630.1,
+    "rollouts": 120
+   }
+  },
+  {
+   "task": "tile_slot",
+   "id": "hook_table",
+   "proposer": "hand",
+   "effector": "E4",
+   "fixtures": [],
+   "rationale": "mounted hook, open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 722.63,
+    "rollouts": 124
+   }
+  },
+  {
+   "task": "tile_slot",
+   "id": "rod_stop",
+   "proposer": "hand",
+   "effector": "E5",
+   "fixtures": [
+    "stop_far"
+   ],
+   "rationale": "mounted rod, 12 mm stop",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.00033428844317096463,
+    "total_s": 616.5,
+    "rollouts": 120
+   }
+  },
+  {
+   "task": "bar_insert",
+   "id": "llm_geom_q25_0",
+   "proposer": "llm_geom_q25",
+   "effector": "E5",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "",
+   "notes": [],
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "llm_geom_q25_1",
+   "proposer": "llm_geom_q25",
+   "effector": "E3",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "",
+   "notes": [],
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "llm_geom_q25_2",
+   "proposer": "llm_geom_q25",
+   "effector": "E4",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "",
+   "notes": [],
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "llm_geom_q3_0",
+   "proposer": "llm_geom_q3",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E2 pushes the bar to pivot against the stop fixture, taking over support and pivot roles to rotate the bar upright in the receptacle",
+   "notes": [],
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "llm_geom_q3_1",
+   "proposer": "llm_geom_q3",
+   "effector": "E3",
+   "fixtures": [
+    "wall",
+    "wall"
+   ],
+   "rationale": "E3 slides the bar along the walls for guidance during pivoting, with fixtures acting as pivot points to stabilize rotation",
+   "notes": [],
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "llm_geom_q3_2",
+   "proposer": "llm_geom_q3",
+   "effector": "E5",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "E5 pushes the bar through the rail_pair to guide it into the receptacle while maintaining pivot stability",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "llm_named_q25_0",
+   "proposer": "llm_named_q25",
+   "effector": "E5",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "The rod end acts as a drive, pushing the bar into the wall which acts as a guide.",
+   "notes": [],
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "llm_named_q25_1",
+   "proposer": "llm_named_q25",
+   "effector": "E3",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The spatula slides under the bar and pivots it against the stop.",
+   "notes": [],
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "llm_named_q25_2",
+   "proposer": "llm_named_q25",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The pusher holds the bar and pivots it against the stop.",
+   "notes": [],
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "llm_named_q3_0",
+   "proposer": "llm_named_q3",
+   "effector": "E2",
+   "fixtures": [
+    "stop",
+    "wall"
+   ],
+   "rationale": "Stop fixture acts as pivot point (replacing hand's pivot role) while wall fixture provides lateral support (replacing hand's support role) to stabilize upright position",
+   "notes": [],
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "random_0",
+   "proposer": "random",
+   "effector": "E5",
+   "fixtures": [
+    "rail_pair",
+    "rail_pair"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "random_1",
+   "proposer": "random",
+   "effector": "E5",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "random_2",
+   "proposer": "random",
+   "effector": "E3",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "roles_0",
+   "proposer": "roles",
+   "effector": "E1",
+   "fixtures": [
+    "stop",
+    "stop"
+   ],
+   "rationale": "pivot on table: a stop holds the pivot edge; turn in the air: tip it over a stop instead; effector E1 (role score 0.4)",
+   "notes": [],
+   "screen": 0.1833333333333333,
+   "validated": false,
+   "n_feasible": 2,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "roles_1",
+   "proposer": "roles",
+   "effector": "E2",
+   "fixtures": [
+    "stop",
+    "stop"
+   ],
+   "rationale": "pivot on table: a stop holds the pivot edge; turn in the air: tip it over a stop instead; effector E2 (role score 0.0)",
+   "notes": [],
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "bar_insert",
+   "id": "roles_2",
+   "proposer": "roles",
+   "effector": "E1",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "pivot on table: a stop holds the pivot edge; effector E1 (role score 0.4)",
+   "notes": [],
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 4,
+   "full": {
+    "k": 11,
+    "n": 12,
+    "goal": 11,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 485.5,
+    "rollouts": 136
+   }
+  },
+  {
+   "task": "bar_insert",
+   "id": "jaw_table",
+   "proposer": "hand",
+   "effector": "E1",
+   "fixtures": [],
+   "rationale": "jaw (push + grasp), open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 12,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.0,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "bar_insert",
+   "id": "push_table",
+   "proposer": "hand",
+   "effector": "E2",
+   "fixtures": [],
+   "rationale": "closed-jaw pushes, open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 0,
+    "goal": 0,
+    "note": "no candidate with LP-feasible contacts",
+    "fix": null,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "bar_insert",
+   "id": "spatula_table",
+   "proposer": "hand",
+   "effector": "E3",
+   "fixtures": [],
+   "rationale": "mounted spatula, open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 0,
+    "goal": 0,
+    "note": "no candidate with LP-feasible contacts",
+    "fix": null,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "bar_insert",
+   "id": "hook_table",
+   "proposer": "hand",
+   "effector": "E4",
+   "fixtures": [],
+   "rationale": "mounted hook, open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 0,
+    "goal": 0,
+    "note": "no candidate with LP-feasible contacts",
+    "fix": null,
+    "total_s": null,
+    "rollouts": null
+   }
+  },
+  {
+   "task": "plate_flip",
+   "id": "llm_geom_q25_0",
+   "proposer": "llm_geom_q25",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E2 pushes the plate to slide it and stop it at the target orientation; stop prevents the plate from sliding further.",
+   "notes": [],
+   "screen": -0.1,
+   "validated": false,
+   "n_feasible": 2,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "llm_geom_q25_1",
+   "proposer": "llm_geom_q25",
+   "effector": "E3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "E3 slides the plate under it and pivots it on the wall; wall provides lateral guidance and stops the plate.",
+   "notes": [],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "llm_geom_q25_2",
+   "proposer": "llm_geom_q25",
+   "effector": "E4",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "E4 pulls the plate towards the robot and pivots it on the wall; wall provides lateral guidance and stops the plate.",
+   "notes": [],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "llm_geom_q3_0",
+   "proposer": "llm_geom_q3",
+   "effector": "E2",
+   "fixtures": [
+    "stop",
+    "stop"
+   ],
+   "rationale": "E2 pushes to slide the plate toward the pivot point; fixtures act as pivot anchors to reduce rotation friction and guide the pivot axis",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]",
+    "fixture 1: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": -0.05,
+   "validated": false,
+   "n_feasible": 2,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "llm_geom_q3_1",
+   "proposer": "llm_geom_q3",
+   "effector": "E3",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "E3 slides under the plate to guide rotation; rail_pair provides lateral guidance to stabilize the pivot motion",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 2,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.15240293560606064,
+    "total_s": 617.82,
+    "rollouts": 124
+   }
+  },
+  {
+   "task": "plate_flip",
+   "id": "llm_geom_q3_2",
+   "proposer": "llm_geom_q3",
+   "effector": "E5",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "E5 pushes to apply torque; wall fixture acts as pivot point to minimize sliding resistance",
+   "notes": [],
+   "screen": -0.05,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "llm_named_q25_0",
+   "proposer": "llm_named_q25",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "The parallel gripper (E2) pushes the plate to pivot around the stop. The stop acts as a pivot, while the gripper pushes.",
+   "notes": [],
+   "screen": -0.1,
+   "validated": false,
+   "n_feasible": 2,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "llm_named_q25_1",
+   "proposer": "llm_named_q25",
+   "effector": "E3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "The spatula (E3) slides under the plate to lift it. The wall acts as a guide, preventing lateral movement.",
+   "notes": [],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "llm_named_q25_2",
+   "proposer": "llm_named_q25",
+   "effector": "E4",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "The hook (E4) pulls the plate. The wall acts as a guide, ensuring the plate moves only along the desired path.",
+   "notes": [],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "llm_named_q3_0",
+   "proposer": "llm_named_q3",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E2 pushes the plate to slide it onto the platform for pivoting; the stop fixture acts as a pivot point to stabilize rotation",
+   "notes": [],
+   "screen": -0.1,
+   "validated": false,
+   "n_feasible": 2,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "llm_named_q3_1",
+   "proposer": "llm_named_q3",
+   "effector": "E3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "E3 slides under the plate to guide rotation; the wall fixture provides a pivot axis for controlled flipping",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 2,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 870.69,
+    "rollouts": 124
+   }
+  },
+  {
+   "task": "plate_flip",
+   "id": "llm_named_q3_2",
+   "proposer": "llm_named_q3",
+   "effector": "E5",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "E5 pushes along the rail_pair to guide the plate's rotation; rails act as guides during pivot phase",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": 0.1833333333333333,
+   "validated": false,
+   "n_feasible": 1,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "random_0",
+   "proposer": "random",
+   "effector": "E5",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "random_1",
+   "proposer": "random",
+   "effector": "E5",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "random_2",
+   "proposer": "random",
+   "effector": "E4",
+   "fixtures": [
+    "rail_pair",
+    "stop"
+   ],
+   "rationale": "uniform random draw",
+   "notes": [],
+   "screen": 0.5166666666666666,
+   "validated": false,
+   "n_feasible": 4,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.050157232704402525,
+    "total_s": 1869.01,
+    "rollouts": 148
+   }
+  },
+  {
+   "task": "plate_flip",
+   "id": "roles_0",
+   "proposer": "roles",
+   "effector": "E4",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "pivot on fixture:platform: a stop holds the pivot edge; effector E4 (role score 134.8)",
+   "notes": [],
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 2,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.07986845196147523,
+    "total_s": 1294.66,
+    "rollouts": 124
+   }
+  },
+  {
+   "task": "plate_flip",
+   "id": "roles_1",
+   "proposer": "roles",
+   "effector": "E1",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "pivot on fixture:platform: a stop holds the pivot edge; effector E1 (role score 20.5)",
+   "notes": [],
+   "screen": -0.05,
+   "validated": false,
+   "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "roles_2",
+   "proposer": "roles",
+   "effector": "E4",
+   "fixtures": [],
+   "rationale": "no fixture: the effector alone; effector E4 (role score 134.8)",
+   "notes": [],
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "plate_flip",
+   "id": "jaw_table",
+   "proposer": "hand",
+   "effector": "E1",
+   "fixtures": [],
+   "rationale": "jaw (push + grasp), open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 425.41,
+    "rollouts": 124
+   }
+  },
+  {
+   "task": "plate_flip",
+   "id": "push_table",
+   "proposer": "hand",
+   "effector": "E2",
+   "fixtures": [],
+   "rationale": "closed-jaw pushes, open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 515.56,
+    "rollouts": 116
+   }
+  },
+  {
+   "task": "plate_flip",
+   "id": "push_stop",
+   "proposer": "hand",
+   "effector": "E2",
+   "fixtures": [
+    "stop_far"
+   ],
+   "rationale": "closed-jaw pushes, 12 mm stop beyond the far side",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 0,
+    "goal": 0,
+    "note": "no candidate with LP-feasible contacts",
+    "fix": null,
+    "total_s": 221.5,
+    "rollouts": 0
+   }
+  },
+  {
+   "task": "plate_flip",
+   "id": "spatula_table",
+   "proposer": "hand",
+   "effector": "E3",
+   "fixtures": [],
+   "rationale": "mounted spatula, open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 0,
+    "goal": 0,
+    "note": "no candidate with LP-feasible contacts",
+    "fix": null,
+    "total_s": 331.68,
+    "rollouts": 0
+   }
+  },
+  {
+   "task": "plate_flip",
+   "id": "hook_table",
+   "proposer": "hand",
+   "effector": "E4",
+   "fixtures": [],
+   "rationale": "mounted hook, open table",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": {
+    "k": 0,
+    "n": 0,
+    "goal": 0,
+    "note": "no candidate with LP-feasible contacts",
+    "fix": null,
+    "total_s": 517.33,
+    "rollouts": 0
+   }
+  }
+ ],
+ "design_summary": {
+  "hand": {
+   "n": 42,
+   "screened": 0,
+   "feasible": 0,
+   "validated": 0,
+   "full": 42,
+   "best": [
+    12,
+    12,
+    12,
+    0,
+    0,
+    12,
+    0
+   ],
+   "solved": 4
+  },
+  "roles": {
+   "n": 21,
+   "screened": 21,
+   "feasible": 14,
+   "validated": 6,
+   "full": 6,
+   "best": [
+    12,
+    0,
+    12,
+    null,
+    0,
+    11,
+    0
+   ],
+   "solved": 3
+  },
+  "random": {
+   "n": 21,
+   "screened": 21,
+   "feasible": 16,
+   "validated": 2,
+   "full": 6,
+   "best": [
+    12,
+    2,
+    0,
+    0,
+    0,
+    null,
+    0
+   ],
+   "solved": 1
+  },
+  "llm_geom_q3": {
+   "n": 19,
+   "screened": 19,
+   "feasible": 13,
+   "validated": 5,
+   "full": 5,
+   "best": [
+    7,
+    0,
+    10,
+    null,
+    0,
+    null,
+    0
+   ],
+   "solved": 2
+  },
+  "llm_named_q3": {
+   "n": 17,
+   "screened": 17,
+   "feasible": 8,
+   "validated": 1,
+   "full": 5,
+   "best": [
+    0,
+    4,
+    0,
+    null,
+    0,
+    null,
+    0
+   ],
+   "solved": 0
+  },
+  "llm_geom_q25": {
+   "n": 21,
+   "screened": 21,
+   "feasible": 14,
+   "validated": 4,
+   "full": 5,
+   "best": [
+    4,
+    1,
+    4,
+    0,
+    0,
+    null,
+    null
+   ],
+   "solved": 0
+  },
+  "llm_named_q25": {
+   "n": 21,
+   "screened": 21,
+   "feasible": 14,
+   "validated": 3,
+   "full": 5,
+   "best": [
+    12,
+    0,
+    11,
+    0,
+    0,
+    null,
+    null
+   ],
+   "solved": 2
+  }
+ },
+ "llm": {
+  "llm_geom_q3": {
+   "valid": 37,
+   "n": 37,
+   "parsed": 7,
+   "prompts": 7
+  },
+  "llm_named_q3": {
+   "valid": 32,
+   "n": 32,
+   "parsed": 7,
+   "prompts": 7
+  },
+  "llm_geom_q25": {
+   "valid": 38,
+   "n": 41,
+   "parsed": 7,
+   "prompts": 7
+  },
+  "llm_named_q25": {
+   "valid": 38,
+   "n": 42,
+   "parsed": 7,
+   "prompts": 7
+  }
+ },
+ "boundary": {
+  "box_tip__s060_m01|jaw_table": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 412.29,
+   "rollouts": 128
+  },
+  "box_tip__s060_m05|jaw_table": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 328.85,
+   "rollouts": 128
+  },
+  "box_tip__s080_m01|jaw_table": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 533.73,
+   "rollouts": 128
+  },
+  "box_tip__s080_m05|jaw_table": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 397.02,
+   "rollouts": 128
+  },
+  "box_tip__s100_m01|jaw_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 892.26,
+   "rollouts": 128
+  },
+  "box_tip__s100_m05|jaw_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 6,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 1002.18,
+   "rollouts": 128
+  },
+  "box_tip__s125_m01|jaw_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 831.5,
+   "rollouts": 124
+  },
+  "box_tip__s125_m05|jaw_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 917.73,
+   "rollouts": 124
+  },
+  "box_tip__s060_m01|push_table": {
+   "k": 8,
+   "n": 12,
+   "goal": 9,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 524.0,
+   "rollouts": 136
+  },
+  "box_tip__s060_m05|push_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 528.7,
+   "rollouts": 136
+  },
+  "box_tip__s080_m01|push_table": {
+   "k": 5,
+   "n": 12,
+   "goal": 5,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 544.46,
+   "rollouts": 136
+  },
+  "box_tip__s080_m05|push_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 677.5,
+   "rollouts": 136
+  },
+  "box_tip__s100_m01|push_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 535.01,
+   "rollouts": 140
+  },
+  "box_tip__s100_m05|push_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 394.36,
+   "rollouts": 140
+  },
+  "box_tip__s125_m01|push_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 1,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 875.04,
+   "rollouts": 148
+  },
+  "box_tip__s125_m05|push_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 649.6,
+   "rollouts": 148
+  },
+  "box_tip__s060_m01|push_stop": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.2502381227613116,
+   "total_s": 318.18,
+   "rollouts": 112
+  },
+  "box_tip__s060_m05|push_stop": {
+   "k": 8,
+   "n": 12,
+   "goal": 9,
+   "note": null,
+   "fix": 0.7623026316459786,
+   "total_s": 359.45,
+   "rollouts": 112
+  },
+  "box_tip__s080_m01|push_stop": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.47271487706067655,
+   "total_s": 366.52,
+   "rollouts": 128
+  },
+  "box_tip__s080_m05|push_stop": {
+   "k": 1,
+   "n": 12,
+   "goal": 1,
+   "note": null,
+   "fix": 0.7049911418317144,
+   "total_s": 402.17,
+   "rollouts": 128
+  },
+  "box_tip__s100_m01|push_stop": {
+   "k": 9,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.8860317499174079,
+   "total_s": 444.19,
+   "rollouts": 128
+  },
+  "box_tip__s100_m05|push_stop": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.6045650740353951,
+   "total_s": 308.65,
+   "rollouts": 128
+  },
+  "box_tip__s125_m01|push_stop": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.47819826616346867,
+   "total_s": 535.23,
+   "rollouts": 136
+  },
+  "box_tip__s125_m05|push_stop": {
+   "k": 6,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.4920029494741538,
+   "total_s": 427.82,
+   "rollouts": 124
+  },
+  "box_tip__s060_m01|spatula_table": {
+   "k": 8,
+   "n": 12,
+   "goal": 8,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 660.8,
+   "rollouts": 136
+  },
+  "box_tip__s060_m05|spatula_table": {
+   "k": 10,
+   "n": 12,
+   "goal": 10,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 567.84,
+   "rollouts": 136
+  },
+  "box_tip__s080_m01|spatula_table": {
+   "k": 6,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 518.06,
+   "rollouts": 136
+  },
+  "box_tip__s080_m05|spatula_table": {
+   "k": 7,
+   "n": 12,
+   "goal": 7,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 493.31,
+   "rollouts": 136
+  },
+  "box_tip__s100_m01|spatula_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 609.36,
+   "rollouts": 140
+  },
+  "box_tip__s100_m05|spatula_table": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 411.01,
+   "rollouts": 140
+  },
+  "box_tip__s125_m01|spatula_table": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 659.39,
+   "rollouts": 148
+  },
+  "box_tip__s125_m05|spatula_table": {
+   "k": 10,
+   "n": 12,
+   "goal": 10,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 744.66,
+   "rollouts": 148
+  },
+  "ball_stairs__h20|push_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 451.65,
+   "rollouts": 110
+  },
+  "ball_stairs__h35|push_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 536.69,
+   "rollouts": 110
+  },
+  "ball_stairs__h50|push_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 483.58,
+   "rollouts": 110
+  },
+  "ball_stairs__h65|push_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 463.73,
+   "rollouts": 110
+  },
+  "ball_stairs__h20|push_rails": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.15413870246085007,
+   "total_s": 774.46,
+   "rollouts": 117
+  },
+  "ball_stairs__h35|push_rails": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.020128205128205127,
+   "total_s": 825.22,
+   "rollouts": 118
+  },
+  "ball_stairs__h50|push_rails": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.055289052890528906,
+   "total_s": 1125.02,
+   "rollouts": 111
+  },
+  "ball_stairs__h65|push_rails": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.009768009768009768,
+   "total_s": 855.24,
+   "rollouts": 115
+  },
+  "ball_stairs__h20|rod_rails": {
+   "k": 1,
+   "n": 12,
+   "goal": 3,
+   "note": null,
+   "fix": 0.42074066960072826,
+   "total_s": 655.87,
+   "rollouts": 128
+  },
+  "ball_stairs__h35|rod_rails": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.14797211660329532,
+   "total_s": 658.38,
+   "rollouts": 128
+  },
+  "ball_stairs__h50|rod_rails": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.2855796418473138,
+   "total_s": 718.3,
+   "rollouts": 128
+  },
+  "ball_stairs__h65|rod_rails": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.3518052057094878,
+   "total_s": 746.66,
+   "rollouts": 128
+  },
+  "plate_flip__t08|jaw_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 564.72,
+   "rollouts": 124
+  },
+  "plate_flip__t16|jaw_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 442.06,
+   "rollouts": 140
+  },
+  "plate_flip__t32|jaw_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 573.6,
+   "rollouts": 140
+  },
+  "plate_flip__t50|jaw_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 528.25,
+   "rollouts": 140
+  },
+  "plate_flip__t08|push_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 688.54,
+   "rollouts": 116
+  },
+  "plate_flip__t16|push_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 526.82,
+   "rollouts": 148
+  },
+  "plate_flip__t32|push_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 654.47,
+   "rollouts": 148
+  },
+  "plate_flip__t50|push_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 4,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 649.43,
+   "rollouts": 148
+  },
+  "plate_flip__t08|push_stop": {
+   "k": 0,
+   "n": 0,
+   "goal": 0,
+   "note": "no candidate with LP-feasible contacts",
+   "fix": null,
+   "total_s": 328.92,
+   "rollouts": 0
+  },
+  "plate_flip__t16|push_stop": {
+   "k": 1,
+   "n": 12,
+   "goal": 3,
+   "note": null,
+   "fix": 0.21198924731182792,
+   "total_s": 789.01,
+   "rollouts": 117
+  },
+  "plate_flip__t32|push_stop": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.002250514403292181,
+   "total_s": 598.9,
+   "rollouts": 148
+  },
+  "plate_flip__t50|push_stop": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 612.5,
+   "rollouts": 148
+  },
+  "plate_flip__t08|spatula_table": {
+   "k": 0,
+   "n": 0,
+   "goal": 0,
+   "note": "no candidate with LP-feasible contacts",
+   "fix": null,
+   "total_s": 442.76,
+   "rollouts": 0
+  },
+  "plate_flip__t16|spatula_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 602.03,
+   "rollouts": 140
+  },
+  "plate_flip__t32|spatula_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 0,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 785.25,
+   "rollouts": 145
+  },
+  "plate_flip__t50|spatula_table": {
+   "k": 0,
+   "n": 12,
+   "goal": 5,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 798.79,
+   "rollouts": 124
+  }
+ },
+ "h1": {
+  "box_tip": {
+   "teacher": 1.0,
+   "teacher_nom": 12,
+   "students": [
+    [
+     0.725,
+     "hook_table"
+    ],
+    [
+     0.825,
+     "spatula_table"
+    ],
+    [
+     0.825,
+     "push_stop"
+    ]
+   ]
+  },
+  "box_flip": {
+   "teacher": 1.0,
+   "teacher_nom": 12,
+   "students": [
+    [
+     0.85,
+     "hook_table"
+    ],
+    [
+     0.8,
+     "spatula_table"
+    ],
+    [
+     0.625,
+     "push_stops"
+    ],
+    [
+     0.65,
+     "spatula_stop"
+    ]
+   ]
+  },
+  "box_turn_air": {
+   "teacher": 1.0,
+   "teacher_nom": 12,
+   "students": [
+    [
+     0.825,
+     "push_stop"
+    ]
+   ]
+  },
+  "ball_stairs": {
+   "teacher": 0.11666666666666665,
+   "teacher_nom": 3,
+   "students": []
+  },
+  "tile_slot": {
+   "teacher": 0.7333333333333333,
+   "teacher_nom": 12,
+   "students": []
+  },
+  "bar_insert": {
+   "teacher": 1.0,
+   "teacher_nom": 12,
+   "students": [
+    [
+     0.95,
+     "jaw_table"
+    ]
+   ]
+  },
+  "plate_flip": {
+   "teacher": 0.6166666666666667,
+   "teacher_nom": 9,
+   "students": []
+  }
+ },
+ "h2": {
+  "box_flip|push_stops|1 action": {
+   "k": 0,
+   "n": 0,
+   "goal": 0,
+   "note": "no candidate with LP-feasible contacts",
+   "fix": null,
+   "total_s": 5.51,
+   "rollouts": 0
+  },
+  "box_flip|push_stops|2 actions": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.8574664167447672,
+   "total_s": 428.99,
+   "rollouts": 132
+  },
+  "box_flip|push_stops|3 actions": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.7688735905718768,
+   "total_s": 486.28,
+   "rollouts": 144
+  },
+  "box_flip|push_stop|1 action": {
+   "k": 0,
+   "n": 0,
+   "goal": 0,
+   "note": "no candidate with LP-feasible contacts",
+   "fix": null,
+   "total_s": 5.39,
+   "rollouts": 0
+  },
+  "box_flip|push_stop|2 actions": {
+   "k": 6,
+   "n": 12,
+   "goal": 8,
+   "note": null,
+   "fix": 0.5357509798276118,
+   "total_s": 442.72,
+   "rollouts": 132
+  },
+  "box_flip|push_stop|3 actions": {
+   "k": 5,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.39621010913202853,
+   "total_s": 476.31,
+   "rollouts": 144
+  },
+  "box_flip|spatula_table|1 action": {
+   "k": 0,
+   "n": 0,
+   "goal": 0,
+   "note": "no candidate with LP-feasible contacts",
+   "fix": null,
+   "total_s": 5.86,
+   "rollouts": 0
+  },
+  "box_flip|spatula_table|2 actions": {
+   "k": 6,
+   "n": 12,
+   "goal": 10,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 588.28,
+   "rollouts": 132
+  },
+  "box_flip|spatula_table|3 actions": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.0,
+   "total_s": null,
+   "rollouts": null
+  },
+  "box_flip|hook_table|1 action": {
+   "k": 0,
+   "n": 0,
+   "goal": 0,
+   "note": "no candidate with LP-feasible contacts",
+   "fix": null,
+   "total_s": 6.12,
+   "rollouts": 0
+  },
+  "box_flip|hook_table|2 actions": {
+   "k": 10,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 735.01,
+   "rollouts": 132
+  },
+  "box_flip|hook_table|3 actions": {
+   "k": 10,
+   "n": 12,
+   "goal": 10,
+   "note": null,
+   "fix": 0.0,
+   "total_s": null,
+   "rollouts": null
+  },
+  "box_tip|push_stop|1 action": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.5318297261912845,
+   "total_s": 247.09,
+   "rollouts": 112
+  },
+  "box_tip|push_stop|2 actions": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.6045650740353951,
+   "total_s": 419.23,
+   "rollouts": 128
+  },
+  "box_tip|push_stop|3 actions": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.6045650740353951,
+   "total_s": 308.65,
+   "rollouts": 128
+  },
+  "box_tip|spatula_table|1 action": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 224.64,
+   "rollouts": 112
+  },
+  "box_tip|spatula_table|2 actions": {
+   "k": 7,
+   "n": 12,
+   "goal": 7,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 533.02,
+   "rollouts": 128
+  },
+  "box_tip|spatula_table|3 actions": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 411.01,
+   "rollouts": 140
+  },
+  "box_tip|hook_table|1 action": {
+   "k": 10,
+   "n": 12,
+   "goal": 10,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 283.6,
+   "rollouts": 112
+  },
+  "box_tip|hook_table|2 actions": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 735.74,
+   "rollouts": 128
+  },
+  "box_tip|hook_table|3 actions": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.0,
+   "total_s": null,
+   "rollouts": null
+  },
+  "box_turn_air|push_stop|1 action": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.5318297261912845,
+   "total_s": 252.83,
+   "rollouts": 112
+  },
+  "box_turn_air|push_stop|2 actions": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.6045650740353951,
+   "total_s": 509.54,
+   "rollouts": 128
+  },
+  "box_turn_air|push_stop|3 actions": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.6045650740353951,
+   "total_s": null,
+   "rollouts": null
+  },
+  "bar_insert|jaw_table|1 action": {
+   "k": 11,
+   "n": 12,
+   "goal": 11,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 343.17,
+   "rollouts": 112
+  },
+  "bar_insert|jaw_table|2 actions": {
+   "k": 10,
+   "n": 12,
+   "goal": 10,
+   "note": null,
+   "fix": 0.0,
+   "total_s": 631.2,
+   "rollouts": 136
+  },
+  "bar_insert|jaw_table|3 actions": {
+   "k": 12,
+   "n": 12,
+   "goal": 12,
+   "note": null,
+   "fix": 0.0,
+   "total_s": null,
+   "rollouts": null
+  }
+ },
+ "h3": [
+  {
+   "run": "plate_flip/d_random_2/goal_s0",
+   "reach": 13,
+   "feasible": 4,
+   "states": 35,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "plate_flip/push_table/goal_s0_v3",
+   "reach": 18,
+   "feasible": 2,
+   "states": 9,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "plate_flip/d_llm_named_q3_1/goal_s0",
+   "reach": 19,
+   "feasible": 2,
+   "states": 17,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "plate_flip/jaw_table/goal_s0_v3",
+   "reach": 36,
+   "feasible": 4,
+   "states": 9,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "plate_flip/d_llm_geom_q3_1/goal_s0",
+   "reach": 2,
+   "feasible": 2,
+   "states": 3,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "plate_flip/hook_table/goal_s0_v3",
+   "reach": 18,
+   "feasible": 0,
+   "states": 9,
+   "validated": null,
+   "k": 0,
+   "n": 0
+  },
+  {
+   "run": "plate_flip/d_roles_0/goal_s0",
+   "reach": 9,
+   "feasible": 2,
+   "states": 8,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "plate_flip/spatula_table/goal_s0_v3",
+   "reach": 18,
+   "feasible": 0,
+   "states": 9,
+   "validated": null,
+   "k": 0,
+   "n": 0
+  },
+  {
+   "run": "plate_flip/push_stop/goal_s0_v3",
+   "reach": 9,
+   "feasible": 0,
+   "states": 8,
+   "validated": null,
+   "k": 0,
+   "n": 0
+  },
+  {
+   "run": "ball_stairs__h65/push_table/goal_s0",
+   "reach": 1,
+   "feasible": 1,
+   "states": 1,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "ball_stairs__h65/rod_rails/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 9,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "ball_stairs__h65/push_rails/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 9,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_tip/d_llm_named_q25_1/goal_s0",
+   "reach": 4,
+   "feasible": 4,
+   "states": 70,
+   "validated": true,
+   "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_tip/d_random_2/goal_s0",
+   "reach": 4,
+   "feasible": 4,
+   "states": 70,
+   "validated": true,
+   "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_tip/push_table/goal_s0_v3",
+   "reach": 4,
+   "feasible": 4,
+   "states": 70,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_tip/d_llm_named_q3_0/goal_s0",
+   "reach": 4,
+   "feasible": 4,
+   "states": 70,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_tip/d_llm_geom_q25_0/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 39,
+   "validated": true,
+   "k": 4,
+   "n": 12
+  },
+  {
+   "run": "box_tip/hook_table/goal_s0_d2",
+   "reach": 3,
+   "feasible": 3,
+   "states": 19,
+   "validated": false,
+   "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_tip/hook_table/goal_s0_d1",
+   "reach": 1,
+   "feasible": 1,
+   "states": 5,
+   "validated": false,
+   "k": 10,
+   "n": 12
+  },
+  {
+   "run": "box_tip/push_wall/goal_s0_v3",
+   "reach": 1,
+   "feasible": 1,
+   "states": 48,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_tip/d_roles_0/goal_s0",
+   "reach": 10,
+   "feasible": 3,
+   "states": 40,
+   "validated": true,
+   "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_tip/spatula_table/goal_s0_v3",
+   "reach": 4,
+   "feasible": 4,
+   "states": 70,
+   "validated": true,
+   "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_tip/spatula_table/goal_s0_d2",
+   "reach": 3,
+   "feasible": 3,
+   "states": 19,
+   "validated": true,
+   "k": 7,
+   "n": 12
+  },
+  {
+   "run": "box_tip/spatula_table/goal_s0_d1",
+   "reach": 1,
+   "feasible": 1,
+   "states": 5,
+   "validated": false,
+   "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_tip/push_corner/goal_s0_v3",
+   "reach": 5,
+   "feasible": 4,
+   "states": 51,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_tip/push_stop/goal_s0_v3",
+   "reach": 3,
+   "feasible": 3,
+   "states": 40,
+   "validated": true,
+   "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_tip/push_stop/goal_s0_d2",
+   "reach": 3,
+   "feasible": 3,
+   "states": 12,
+   "validated": true,
+   "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_tip/push_stop/goal_s0_d1",
+   "reach": 1,
+   "feasible": 1,
+   "states": 4,
+   "validated": true,
+   "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_tip/spatula_stop/goal_s0_v3",
+   "reach": 3,
+   "feasible": 3,
+   "states": 40,
+   "validated": true,
+   "k": 8,
+   "n": 12
+  },
+  {
+   "run": "box_tip/d_llm_geom_q3_0/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 39,
+   "validated": true,
+   "k": 7,
+   "n": 12
+  },
+  {
+   "run": "tile_slot/rod_stop/goal_s0_v3",
+   "reach": 1,
+   "feasible": 1,
+   "states": 52,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "tile_slot/d_roles_2/goal_s0",
+   "reach": 1,
+   "feasible": 1,
+   "states": 64,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "tile_slot/d_llm_named_q25_1/goal_s0",
+   "reach": 1,
+   "feasible": 1,
+   "states": 79,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "tile_slot/d_llm_named_q3_2/goal_s0",
+   "reach": 1,
+   "feasible": 1,
+   "states": 61,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "tile_slot/push_table/goal_s0_v3",
+   "reach": 1,
+   "feasible": 1,
+   "states": 63,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "tile_slot/jaw_table/goal_s0_v3",
+   "reach": 4,
+   "feasible": 1,
+   "states": 73,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "tile_slot/d_llm_geom_q25_0/goal_s0",
+   "reach": 1,
+   "feasible": 1,
+   "states": 55,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "tile_slot/hook_table/goal_s0_v3",
+   "reach": 1,
+   "feasible": 1,
+   "states": 63,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "tile_slot/spatula_table/goal_s0_v3",
+   "reach": 1,
+   "feasible": 1,
+   "states": 63,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "tile_slot/d_random_0/goal_s0",
+   "reach": 1,
+   "feasible": 1,
+   "states": 77,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "tile_slot/push_stop/goal_s0_v3",
+   "reach": 1,
+   "feasible": 1,
+   "states": 52,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "tile_slot/spatula_stop/goal_s0_v3",
+   "reach": 1,
+   "feasible": 1,
+   "states": 52,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "tile_slot/d_llm_geom_q3_0/goal_s0",
+   "reach": 1,
+   "feasible": 1,
+   "states": 55,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "plate_flip__t50/push_table/goal_s0",
+   "reach": 12,
+   "feasible": 4,
+   "states": 87,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "plate_flip__t50/jaw_table/goal_s0",
+   "reach": 56,
+   "feasible": 4,
+   "states": 87,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "plate_flip__t50/spatula_table/goal_s0",
+   "reach": 12,
+   "feasible": 2,
+   "states": 87,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "plate_flip__t50/push_stop/goal_s0",
+   "reach": 9,
+   "feasible": 4,
+   "states": 67,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_flip/d_llm_named_q25_2/goal_s0",
+   "reach": 4,
+   "feasible": 4,
+   "states": 35,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_flip/d_llm_named_q3_0/goal_s0",
+   "reach": 2,
+   "feasible": 2,
+   "states": 13,
+   "validated": true,
+   "k": 4,
+   "n": 12
+  },
+  {
+   "run": "box_flip/hook_table/goal_s0_d2",
+   "reach": 3,
+   "feasible": 3,
+   "states": 22,
+   "validated": true,
+   "k": 10,
+   "n": 12
+  },
+  {
+   "run": "box_flip/hook_table/goal_s0_d1",
+   "reach": 0,
+   "feasible": 0,
+   "states": 6,
+   "validated": null,
+   "k": 0,
+   "n": 0
+  },
+  {
+   "run": "box_flip/d_roles_0/goal_s0",
+   "reach": 16,
+   "feasible": 3,
+   "states": 33,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_flip/spatula_table/goal_s0_d2",
+   "reach": 3,
+   "feasible": 3,
+   "states": 22,
+   "validated": true,
+   "k": 6,
+   "n": 12
+  },
+  {
+   "run": "box_flip/spatula_table/goal_s0_d1",
+   "reach": 0,
+   "feasible": 0,
+   "states": 6,
+   "validated": null,
+   "k": 0,
+   "n": 0
+  },
+  {
+   "run": "box_flip/d_random_1/goal_s0",
+   "reach": 15,
+   "feasible": 4,
+   "states": 72,
+   "validated": true,
+   "k": 2,
+   "n": 12
+  },
+  {
+   "run": "box_flip/push_stop/goal_s0_v3",
+   "reach": 5,
+   "feasible": 4,
+   "states": 37,
+   "validated": false,
+   "k": 5,
+   "n": 12
+  },
+  {
+   "run": "box_flip/push_stop/goal_s0_d2",
+   "reach": 3,
+   "feasible": 3,
+   "states": 13,
+   "validated": false,
+   "k": 6,
+   "n": 12
+  },
+  {
+   "run": "box_flip/push_stop/goal_s0_d1",
+   "reach": 0,
+   "feasible": 0,
+   "states": 5,
+   "validated": null,
+   "k": 0,
+   "n": 0
+  },
+  {
+   "run": "box_flip/push_stops/goal_s0_v3",
+   "reach": 5,
+   "feasible": 4,
+   "states": 36,
+   "validated": true,
+   "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_flip/push_stops/goal_s0_d2",
+   "reach": 3,
+   "feasible": 3,
+   "states": 13,
+   "validated": true,
+   "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_flip/push_stops/goal_s0_d1",
+   "reach": 0,
+   "feasible": 0,
+   "states": 5,
+   "validated": null,
+   "k": 0,
+   "n": 0
+  },
+  {
+   "run": "box_flip/spatula_stop/goal_s0_v3",
+   "reach": 5,
+   "feasible": 4,
+   "states": 37,
+   "validated": false,
+   "k": 10,
+   "n": 12
+  },
+  {
+   "run": "box_flip/d_llm_geom_q3_0/goal_s0",
+   "reach": 2,
+   "feasible": 2,
+   "states": 13,
+   "validated": true,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_flip/d_llm_geom_q25_1/goal_s0",
+   "reach": 6,
+   "feasible": 4,
+   "states": 46,
+   "validated": true,
+   "k": 1,
+   "n": 12
+  },
+  {
+   "run": "plate_flip__t32/push_table/goal_s0",
+   "reach": 12,
+   "feasible": 4,
+   "states": 86,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "plate_flip__t32/jaw_table/goal_s0",
+   "reach": 56,
+   "feasible": 4,
+   "states": 86,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "plate_flip__t32/spatula_table/goal_s0",
+   "reach": 12,
+   "feasible": 4,
+   "states": 86,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "plate_flip__t32/push_stop/goal_s0",
+   "reach": 8,
+   "feasible": 4,
+   "states": 62,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s080_m05/push_table/goal_s0",
+   "reach": 6,
+   "feasible": 4,
+   "states": 64,
+   "validated": true,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s080_m05/jaw_table/goal_s0",
+   "reach": 68,
+   "feasible": 4,
+   "states": 64,
+   "validated": false,
+   "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s080_m05/spatula_table/goal_s0",
+   "reach": 6,
+   "feasible": 4,
+   "states": 64,
+   "validated": true,
+   "k": 7,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s080_m05/push_stop/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 40,
+   "validated": true,
+   "k": 1,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s060_m05/push_table/goal_s0",
+   "reach": 8,
+   "feasible": 4,
+   "states": 62,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s060_m05/jaw_table/goal_s0",
+   "reach": 76,
+   "feasible": 4,
+   "states": 62,
+   "validated": true,
+   "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s060_m05/spatula_table/goal_s0",
+   "reach": 8,
+   "feasible": 4,
+   "states": 62,
+   "validated": true,
+   "k": 10,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s060_m05/push_stop/goal_s0",
+   "reach": 3,
+   "feasible": 1,
+   "states": 40,
+   "validated": true,
+   "k": 8,
+   "n": 12
+  },
+  {
+   "run": "box_turn_air/d_llm_named_q3_1/goal_s0",
+   "reach": 2,
+   "feasible": 2,
+   "states": 15,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_turn_air/d_llm_geom_q25_0/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 41,
+   "validated": true,
+   "k": 4,
+   "n": 12
+  },
+  {
+   "run": "box_turn_air/d_roles_0/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 20,
+   "validated": true,
+   "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_turn_air/d_random_0/goal_s0",
+   "reach": 19,
+   "feasible": 3,
+   "states": 15,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_turn_air/push_stop/goal_s0_d2",
+   "reach": 3,
+   "feasible": 3,
+   "states": 12,
+   "validated": true,
+   "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_turn_air/push_stop/goal_s0_d1",
+   "reach": 1,
+   "feasible": 1,
+   "states": 4,
+   "validated": true,
+   "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_turn_air/d_llm_geom_q3_0/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 41,
+   "validated": true,
+   "k": 10,
+   "n": 12
+  },
+  {
+   "run": "box_turn_air/d_llm_named_q25_0/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 41,
+   "validated": true,
+   "k": 11,
+   "n": 12
+  },
+  {
+   "run": "ball_stairs__h20/push_table/goal_s0",
+   "reach": 1,
+   "feasible": 1,
+   "states": 1,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "ball_stairs__h20/rod_rails/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 11,
+   "validated": false,
+   "k": 1,
+   "n": 12
+  },
+  {
+   "run": "ball_stairs__h20/push_rails/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 11,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s060_m01/push_table/goal_s0",
+   "reach": 8,
+   "feasible": 4,
+   "states": 62,
+   "validated": true,
+   "k": 8,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s060_m01/jaw_table/goal_s0",
+   "reach": 76,
+   "feasible": 4,
+   "states": 62,
+   "validated": true,
+   "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s060_m01/spatula_table/goal_s0",
+   "reach": 8,
+   "feasible": 4,
+   "states": 62,
+   "validated": false,
+   "k": 8,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s060_m01/push_stop/goal_s0",
+   "reach": 3,
+   "feasible": 1,
+   "states": 40,
+   "validated": true,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s080_m01/push_table/goal_s0",
+   "reach": 6,
+   "feasible": 4,
+   "states": 64,
+   "validated": true,
+   "k": 5,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s080_m01/jaw_table/goal_s0",
+   "reach": 68,
+   "feasible": 4,
+   "states": 64,
+   "validated": true,
+   "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s080_m01/spatula_table/goal_s0",
+   "reach": 6,
+   "feasible": 4,
+   "states": 64,
+   "validated": true,
+   "k": 6,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s080_m01/push_stop/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 40,
+   "validated": true,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "ball_stairs__h50/push_table/goal_s0",
+   "reach": 1,
+   "feasible": 1,
+   "states": 1,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "ball_stairs__h50/rod_rails/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 9,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "ball_stairs__h50/push_rails/goal_s0",
+   "reach": 3,
+   "feasible": 1,
+   "states": 9,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "bar_insert/d_roles_2/goal_s0",
+   "reach": 64,
+   "feasible": 4,
+   "states": 62,
+   "validated": true,
+   "k": 11,
+   "n": 12
+  },
+  {
+   "run": "bar_insert/jaw_table/goal_s0_d2",
+   "reach": 10,
+   "feasible": 4,
+   "states": 25,
+   "validated": true,
+   "k": 10,
+   "n": 12
+  },
+  {
+   "run": "bar_insert/jaw_table/goal_s0_d1",
+   "reach": 1,
+   "feasible": 1,
+   "states": 6,
+   "validated": true,
+   "k": 11,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s125_m05/push_table/goal_s0",
+   "reach": 4,
+   "feasible": 4,
+   "states": 80,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s125_m05/jaw_table/goal_s0",
+   "reach": 70,
+   "feasible": 2,
+   "states": 80,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s125_m05/spatula_table/goal_s0",
+   "reach": 4,
+   "feasible": 4,
+   "states": 80,
+   "validated": true,
+   "k": 10,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s125_m05/push_stop/goal_s0",
+   "reach": 3,
+   "feasible": 2,
+   "states": 44,
+   "validated": true,
+   "k": 6,
+   "n": 12
+  },
+  {
+   "run": "plate_flip__t08/push_table/goal_s0",
+   "reach": 18,
+   "feasible": 2,
+   "states": 9,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "plate_flip__t08/jaw_table/goal_s0",
+   "reach": 36,
+   "feasible": 4,
+   "states": 9,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "plate_flip__t08/spatula_table/goal_s0",
+   "reach": 18,
+   "feasible": 0,
+   "states": 9,
+   "validated": null,
+   "k": 0,
+   "n": 0
+  },
+  {
+   "run": "plate_flip__t08/push_stop/goal_s0",
+   "reach": 9,
+   "feasible": 0,
+   "states": 8,
+   "validated": null,
+   "k": 0,
+   "n": 0
+  },
+  {
+   "run": "box_tip__s100_m01/push_table/goal_s0",
+   "reach": 4,
+   "feasible": 4,
+   "states": 70,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s100_m01/jaw_table/goal_s0",
+   "reach": 62,
+   "feasible": 3,
+   "states": 70,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s100_m01/spatula_table/goal_s0",
+   "reach": 4,
+   "feasible": 4,
+   "states": 70,
+   "validated": true,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s100_m01/push_stop/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 40,
+   "validated": true,
+   "k": 9,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s125_m01/push_table/goal_s0",
+   "reach": 4,
+   "feasible": 4,
+   "states": 80,
+   "validated": true,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s125_m01/jaw_table/goal_s0",
+   "reach": 70,
+   "feasible": 2,
+   "states": 80,
+   "validated": true,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s125_m01/spatula_table/goal_s0",
+   "reach": 4,
+   "feasible": 4,
+   "states": 80,
+   "validated": false,
+   "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s125_m01/push_stop/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 44,
+   "validated": true,
+   "k": 12,
+   "n": 12
+  },
+  {
+   "run": "ball_stairs__h35/push_table/goal_s0",
+   "reach": 1,
+   "feasible": 1,
+   "states": 1,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "ball_stairs__h35/rod_rails/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 9,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "ball_stairs__h35/push_rails/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 9,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "ball_stairs/d_llm_named_q25_2/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 3,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "ball_stairs/d_random_1/goal_s0",
+   "reach": 2,
+   "feasible": 2,
+   "states": 6,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "ball_stairs/d_llm_geom_q25_1/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 9,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_tip__s100_m05/jaw_table/goal_s0",
+   "reach": 62,
+   "feasible": 3,
+   "states": 70,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "plate_flip__t16/push_table/goal_s0",
+   "reach": 16,
+   "feasible": 4,
+   "states": 45,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "plate_flip__t16/jaw_table/goal_s0",
+   "reach": 60,
+   "feasible": 4,
+   "states": 45,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "plate_flip__t16/spatula_table/goal_s0",
+   "reach": 16,
+   "feasible": 4,
+   "states": 45,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "plate_flip__t16/push_stop/goal_s0",
+   "reach": 8,
+   "feasible": 1,
+   "states": 24,
+   "validated": false,
+   "k": 1,
+   "n": 12
+  }
+ ],
+ "h4": {
+  "bar_insert|jaw_table|goal_s0": {
+   "fix": 0.0,
+   "P": {
+    "none": [
+     12,
+     12
+    ],
+    "obs_5mm": [
+     6,
+     12
+    ],
+    "obs_10mm": [
+     1,
+     12
+    ],
+    "bias_1cm": [
+     0,
+     12
+    ],
+    "blind": [
+     6,
+     12
+    ],
+    "act_noise": [
+     7,
+     12
+    ],
+    "noise_x3": [
+     11,
+     12
+    ],
+    "obs_1mm": [
+     11,
+     12
+    ],
+    "obs_2mm": [
+     10,
+     12
+    ],
+    "act_10": [
+     11,
+     12
+    ]
+   }
+  },
+  "box_flip|hook_table|goal_s0": {
+   "fix": 0.0,
+   "P": {
+    "none": [
+     10,
+     12
+    ],
+    "obs_5mm": [
+     2,
+     12
+    ],
+    "obs_10mm": [
+     0,
+     12
+    ],
+    "bias_1cm": [
+     9,
+     12
+    ],
+    "blind": [
+     0,
+     12
+    ],
+    "act_noise": [
+     0,
+     12
+    ],
+    "noise_x3": [
+     9,
+     12
+    ],
+    "obs_1mm": [
+     7,
+     12
+    ],
+    "obs_2mm": [
+     0,
+     12
+    ],
+    "act_10": [
+     5,
+     12
+    ]
+   }
+  },
+  "box_flip|push_stops|goal_s0": {
+   "fix": 0.7688735905718768,
+   "P": {
+    "none": [
+     12,
+     12
+    ],
+    "obs_5mm": [
+     0,
+     12
+    ],
+    "obs_10mm": [
+     0,
+     12
+    ],
+    "bias_1cm": [
+     12,
+     12
+    ],
+    "blind": [
+     12,
+     12
+    ],
+    "act_noise": [
+     0,
+     12
+    ],
+    "noise_x3": [
+     3,
+     12
+    ],
+    "obs_1mm": [
+     3,
+     12
+    ],
+    "obs_2mm": [
+     0,
+     12
+    ],
+    "act_10": [
+     0,
+     12
+    ]
+   }
+  },
+  "box_flip|spatula_stop|goal_s0": {
+   "fix": 0.2244287268770403,
+   "P": {
+    "none": [
+     10,
+     12
+    ],
+    "obs_5mm": [
+     3,
+     12
+    ],
+    "obs_10mm": [
+     0,
+     12
+    ],
+    "bias_1cm": [
+     11,
+     12
+    ],
+    "blind": [
+     8,
+     12
+    ],
+    "act_noise": [
+     3,
+     12
+    ],
+    "noise_x3": [
+     5,
+     12
+    ],
+    "obs_1mm": [
+     11,
+     12
+    ],
+    "obs_2mm": [
+     6,
+     12
+    ],
+    "act_10": [
+     8,
+     12
+    ]
+   }
+  },
+  "box_flip|spatula_table|goal_s0": {
+   "fix": 0.0,
+   "P": {
+    "none": [
+     12,
+     12
+    ],
+    "obs_5mm": [
+     0,
+     12
+    ],
+    "obs_10mm": [
+     0,
+     12
+    ],
+    "bias_1cm": [
+     11,
+     12
+    ],
+    "blind": [
+     12,
+     12
+    ],
+    "act_noise": [
+     0,
+     12
+    ],
+    "noise_x3": [
+     11,
+     12
+    ],
+    "obs_1mm": [
+     7,
+     12
+    ],
+    "obs_2mm": [
+     1,
+     12
+    ],
+    "act_10": [
+     0,
+     12
+    ]
+   }
+  },
+  "box_tip|hook_table|goal_s0": {
+   "fix": 0.0,
+   "P": {
+    "none": [
+     12,
+     12
+    ],
+    "obs_5mm": [
+     0,
+     12
+    ],
+    "obs_10mm": [
+     0,
+     12
+    ],
+    "bias_1cm": [
+     10,
+     12
+    ],
+    "blind": [
+     12,
+     12
+    ],
+    "act_noise": [
+     0,
+     12
+    ],
+    "noise_x3": [
+     7,
+     12
+    ],
+    "obs_1mm": [
+     0,
+     12
+    ],
+    "obs_2mm": [
+     0,
+     12
+    ],
+    "act_10": [
+     0,
+     12
+    ]
+   }
+  },
+  "box_tip|push_stop|goal_s0": {
+   "fix": 0.6045650740353951,
+   "P": {
+    "none": [
+     12,
+     12
+    ],
+    "obs_5mm": [
+     0,
+     12
+    ],
+    "obs_10mm": [
+     0,
+     12
+    ],
+    "bias_1cm": [
+     12,
+     12
+    ],
+    "blind": [
+     12,
+     12
+    ],
+    "act_noise": [
+     0,
+     12
+    ],
+    "noise_x3": [
+     8,
+     12
+    ],
+    "obs_1mm": [
+     7,
+     12
+    ],
+    "obs_2mm": [
+     0,
+     12
+    ],
+    "act_10": [
+     5,
+     12
+    ]
+   }
+  },
+  "box_tip|spatula_stop|goal_s0": {
+   "fix": 0.7546413277647389,
+   "P": {
+    "none": [
+     8,
+     12
+    ],
+    "obs_5mm": [
+     0,
+     12
+    ],
+    "obs_10mm": [
+     0,
+     12
+    ],
+    "bias_1cm": [
+     8,
+     12
+    ],
+    "blind": [
+     0,
+     12
+    ],
+    "act_noise": [
+     0,
+     12
+    ],
+    "noise_x3": [
+     4,
+     12
+    ],
+    "obs_1mm": [
+     7,
+     12
+    ],
+    "obs_2mm": [
+     1,
+     12
+    ],
+    "act_10": [
+     4,
+     12
+    ]
+   }
+  },
+  "box_tip|spatula_table|goal_s0": {
+   "fix": 0.0,
+   "P": {
+    "none": [
+     12,
+     12
+    ],
+    "obs_5mm": [
+     1,
+     12
+    ],
+    "obs_10mm": [
+     1,
+     12
+    ],
+    "bias_1cm": [
+     11,
+     12
+    ],
+    "blind": [
+     12,
+     12
+    ],
+    "act_noise": [
+     2,
+     12
+    ],
+    "noise_x3": [
+     11,
+     12
+    ],
+    "obs_1mm": [
+     9,
+     12
+    ],
+    "obs_2mm": [
+     12,
+     12
+    ],
+    "act_10": [
+     12,
+     12
+    ]
+   }
+  },
+  "box_turn_air|push_stop|goal_s0": {
+   "fix": 0.6045650740353951,
+   "P": {
+    "none": [
+     12,
+     12
+    ],
+    "obs_5mm": [
+     0,
+     12
+    ],
+    "obs_10mm": [
+     0,
+     12
+    ],
+    "bias_1cm": [
+     12,
+     12
+    ],
+    "blind": [
+     12,
+     12
+    ],
+    "act_noise": [
+     0,
+     12
+    ],
+    "noise_x3": [
+     8,
+     12
+    ],
+    "obs_1mm": [
+     7,
+     12
+    ],
+    "obs_2mm": [
+     0,
+     12
+    ],
+    "act_10": [
+     5,
+     12
+    ]
+   }
+  }
+ },
+ "h5": {
+  "box_tip|R3": [
+   8,
+   9,
+   12,
+   "spatula_stop/goal_s0"
+  ],
+  "box_tip|R2": [
+   12,
+   12,
+   12,
+   "d_llm_named_q25_1/goal_s0"
+  ],
+  "box_tip|R0": [
+   0,
+   0,
+   12,
+   "push_table/goal_s0"
+  ],
+  "box_tip|R1": [
+   12,
+   12,
+   12,
+   "d_roles_0/goal_s0"
+  ],
+  "box_flip|R3": [
+   10,
+   12,
+   12,
+   "spatula_stop/goal_s0"
+  ],
+  "box_flip|R0": [
+   0,
+   1,
+   12,
+   "push_table/goal_s0"
+  ],
+  "box_flip|R1": [
+   12,
+   12,
+   12,
+   "push_stops/goal_s0"
+  ],
+  "box_flip|R2": [
+   12,
+   12,
+   12,
+   "spatula_table/goal_s0"
+  ],
+  "box_turn_air|R0": [
+   0,
+   0,
+   12,
+   "push_table/goal_s0"
+  ],
+  "box_turn_air|R1": [
+   12,
+   12,
+   12,
+   "push_stop/goal_s0"
+  ],
+  "box_turn_air|R3": [
+   12,
+   12,
+   12,
+   "d_roles_0/goal_s0"
+  ],
+  "ball_stairs|R0": [
+   0,
+   0,
+   12,
+   "push_table/goal_s0"
+  ],
+  "ball_stairs|R3": [
+   0,
+   0,
+   12,
+   "d_llm_named_q25_2/goal_s0"
+  ],
+  "ball_stairs|R2": [
+   0,
+   0,
+   12,
+   "hook_table/goal_s0"
+  ],
+  "ball_stairs|R1": [
+   0,
+   0,
+   12,
+   "push_rails/goal_s0"
+  ],
+  "tile_slot|R3": [
+   0,
+   0,
+   12,
+   "rod_stop/goal_s0"
+  ],
+  "tile_slot|R0": [
+   0,
+   0,
+   12,
+   "push_table/goal_s0_v3"
+  ],
+  "tile_slot|R2": [
+   0,
+   0,
+   12,
+   "hook_table/goal_s0"
+  ],
+  "tile_slot|R1": [
+   0,
+   0,
+   12,
+   "push_stop/goal_s0"
+  ],
+  "tile_slot|R4": [
+   10,
+   10,
+   12,
+   "toolbox_spatula_hook_jaw/goal_s0"
+  ],
+  "bar_insert|R1": [
+   11,
+   11,
+   12,
+   "d_roles_2/goal_s0"
+  ],
+  "bar_insert|R0": [
+   12,
+   12,
+   12,
+   "jaw_table/goal_s0"
+  ],
+  "plate_flip|R3": [
+   0,
+   0,
+   12,
+   "d_random_2/goal_s0"
+  ],
+  "plate_flip|R0": [
+   0,
+   0,
+   12,
+   "push_table/goal_s0"
+  ],
+  "plate_flip|R4": [
+   0,
+   0,
+   12,
+   "toolbox_spatula_jaw/goal_s0"
+  ]
+ },
+ "seeds": {
+  "box_tip|push_table": [
+   0,
+   0,
+   0
+  ],
+  "box_tip|push_stop": [
+   12,
+   12,
+   12
+  ],
+  "box_tip|spatula_table": [
+   12,
+   12,
+   11
+  ],
+  "box_tip|spatula_stop": [
+   8,
+   4,
+   10
+  ],
+  "box_flip|push_table": [
+   0,
+   0,
+   0
+  ],
+  "box_flip|push_stops": [
+   12,
+   11,
+   12
+  ],
+  "box_flip|spatula_table": [
+   12,
+   7,
+   7
+  ],
+  "box_flip|spatula_stop": [
+   10,
+   10,
+   7
+  ],
+  "box_turn_air|push_table": [
+   0,
+   0,
+   0
+  ],
+  "box_turn_air|push_stop": [
+   12,
+   12,
+   12
+  ],
+  "box_turn_air|spatula_stop": [
+   6,
+   4,
+   10
+  ],
+  "box_tip__s100_m01|push_stop": [
+   9,
+   7,
+   4
+  ],
+  "box_tip__s100_m01|spatula_table": [
+   0,
+   12,
+   12
+  ],
+  "box_tip__s080_m05|jaw_table": [
+   12,
+   12,
+   12
+  ],
+  "box_tip__s100_m05|jaw_table": [
+   0,
+   0,
+   0
+  ],
+  "box_tip|d_roles_0": [
+   12,
+   12,
+   12
+  ],
+  "box_turn_air|d_roles_0": [
+   12,
+   9,
+   12
+  ]
+ }
+}

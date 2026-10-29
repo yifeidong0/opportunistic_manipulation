@@ -1,0 +1,21 @@
+{
+ "id": "llm_named_q25_0",
+ "task": "box_flip",
+ "proposer": "llm_named_q25",
+ "effector_id": "E2",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.012,
+   "length": 0.3
+  }
+ ],
+ "rationale": "The parallel gripper pushes the box while the stop provides a pivot point.",
+ "notes": [],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

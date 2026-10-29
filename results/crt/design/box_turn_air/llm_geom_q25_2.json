@@ -1,0 +1,21 @@
+{
+ "id": "llm_geom_q25_2",
+ "task": "box_turn_air",
+ "proposer": "llm_geom_q25",
+ "effector_id": "E4",
+ "fixtures": [
+  {
+   "type": "rail_pair",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.02,
+   "height": 0.02,
+   "length": 0.9
+  }
+ ],
+ "rationale": "The end-effector pulls the box, while the rail pair guides the movement.",
+ "notes": [],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

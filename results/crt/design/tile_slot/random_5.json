@@ -1,0 +1,31 @@
+{
+ "id": "random_5",
+ "task": "tile_slot",
+ "proposer": "random",
+ "effector_id": "E5",
+ "fixtures": [
+  {
+   "type": "wall",
+   "anchor": [
+    1.0,
+    -0.032945238701479654
+   ],
+   "offset": 0.04352894816561512,
+   "height": 0.15004375029685846,
+   "length": 0.2621370769069079
+  },
+  {
+   "type": "stop",
+   "anchor": [
+    1.0,
+    -0.04119965398319636
+   ],
+   "offset": 0.03580957431803218,
+   "height": 0.009053098051069582,
+   "length": 0.2523754513838696
+  }
+ ],
+ "rationale": "uniform random draw",
+ "notes": [],
+ "draw": 5
+}

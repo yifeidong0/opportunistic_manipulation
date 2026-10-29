@@ -1,0 +1,10 @@
+{
+ "id": "random_5",
+ "task": "box_tip",
+ "proposer": "random",
+ "effector_id": "E5",
+ "fixtures": [],
+ "rationale": "uniform random draw",
+ "notes": [],
+ "draw": 5
+}

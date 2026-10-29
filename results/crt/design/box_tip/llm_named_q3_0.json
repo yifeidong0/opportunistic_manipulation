@@ -1,0 +1,10 @@
+{
+ "id": "llm_named_q3_0",
+ "task": "box_tip",
+ "proposer": "llm_named_q3",
+ "effector_id": "E2",
+ "fixtures": [],
+ "rationale": "Use E2's push face to pivot the box around its natural contact point on the table (no fixtures needed as human demo shows table acts as pivot support)",
+ "notes": [],
+ "model": "Qwen/Qwen3-4B-Thinking-2507"
+}

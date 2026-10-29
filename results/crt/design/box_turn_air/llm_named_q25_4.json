@@ -1,0 +1,21 @@
+{
+ "id": "llm_named_q25_4",
+ "task": "box_turn_air",
+ "proposer": "llm_named_q25",
+ "effector_id": "E2",
+ "fixtures": [
+  {
+   "type": "rail_pair",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.02,
+   "length": 0.2
+  }
+ ],
+ "rationale": "The parallel gripper pushes the box while the rail pair guides its movement.",
+ "notes": [],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

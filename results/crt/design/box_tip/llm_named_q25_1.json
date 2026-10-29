@@ -1,0 +1,10 @@
+{
+ "id": "llm_named_q25_1",
+ "task": "box_tip",
+ "proposer": "llm_named_q25",
+ "effector_id": "E3",
+ "fixtures": [],
+ "rationale": "The spatula can slide under the box to provide guidance and pivot it.",
+ "notes": [],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

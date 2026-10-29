@@ -1,0 +1,10 @@
+{
+ "id": "random_4",
+ "task": "box_turn_air",
+ "proposer": "random",
+ "effector_id": "E4",
+ "fixtures": [],
+ "rationale": "uniform random draw",
+ "notes": [],
+ "draw": 4
+}

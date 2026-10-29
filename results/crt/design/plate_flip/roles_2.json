@@ -1,0 +1,9 @@
+{
+ "id": "roles_2",
+ "task": "plate_flip",
+ "proposer": "roles",
+ "effector_id": "E4",
+ "fixtures": [],
+ "rationale": "no fixture: the effector alone; effector E4 (role score 134.8)",
+ "notes": []
+}

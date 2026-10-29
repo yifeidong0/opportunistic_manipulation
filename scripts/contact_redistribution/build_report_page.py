@@ -82,8 +82,9 @@ def convert(md):
             out.append("<p>" + inline(" ".join(para)) + "</p>"); para = []
     def flush_list():
         nonlocal items, list_type
-        if items:
-            out.append(("<ol>" if list_type == "ol" else "<ul>") + "".join(f"<li>{inline(x)}</li>" for x in items) + ("</ol>" if list_type == "ol" else "</ul>")); items = []; list_type = None
+        if items:                                       # items: [text, sub-items, sub-list type]; one level of nesting
+            li = lambda x: f"<li>{inline(x[0])}" + (("<ol>" if x[2] == "ol" else "<ul>") + "".join(f"<li>{inline(c)}</li>" for c in x[1]) + ("</ol>" if x[2] == "ol" else "</ul>") if x[1] else "") + "</li>"
+            out.append(("<ol>" if list_type == "ol" else "<ul>") + "".join(li(x) for x in items) + ("</ol>" if list_type == "ol" else "</ul>")); items = []; list_type = None
     while i < len(lines):
         ln = lines[i]
         if ln.lstrip().startswith("<svg"):
@@ -123,13 +124,27 @@ def convert(md):
             while i < len(lines) and lines[i].startswith("|"):
                 rows.append(lines[i]); i += 1
             out.append(table_html(rows)); continue
+        if list_type and items and ln.startswith("  ") and ln.strip():     # inside a list: a sub-item or a continuation line
+            ms = re.match(r"^\s+(?:([-*])|(\d+)\.)\s+(.*)", ln)
+            if ms:
+                items[-1][1].append(ms.group(3)); items[-1][2] = "ol" if ms.group(2) else "ul"
+            elif items[-1][1]:
+                items[-1][1][-1] += " " + ln.strip()
+            else:
+                items[-1][0] += " " + ln.strip()
+            i += 1; continue
         m = re.match(r"^(\d+)\.\s+(.*)", ln)
         if m or ln.startswith("- "):
             flush_para(); t = "ol" if m else "ul"
             if list_type and list_type != t:
                 flush_list()
-            list_type = t; items.append(m.group(2) if m else ln[2:]); i += 1; continue
+            list_type = t; items.append([m.group(2) if m else ln[2:], [], "ul"]); i += 1; continue
         if ln.strip() == "":
+            j = i + 1                                   # a blank line inside a list item (the next text is indented) keeps the list
+            while j < len(lines) and lines[j].strip() == "":
+                j += 1
+            if list_type and j < len(lines) and lines[j].startswith("  "):
+                i = j; continue
             flush_para(); flush_list(); i += 1; continue
         if ln.startswith("*") and ln.endswith("*") and not ln.startswith("**"):
             flush_para(); flush_list(); out.append(f'<p class="status">{inline(ln.strip("*"))}</p>'); i += 1; continue
@@ -158,7 +173,7 @@ figure { margin:.8rem 0 1.1rem; } .fig img, .clip video { width:100%; max-width:
 figcaption { font-size:.84rem; color:var(--fg2); margin-top:.35rem; }
 details { margin:.8rem 0 1.2rem; border:1px solid var(--line); border-radius:6px; padding:.4rem .9rem; background:var(--card); } summary { cursor:pointer; color:var(--accent); font-size:.92rem; padding:.2rem 0; }
 figure.svg svg { width:100%; height:auto; display:block; } figure.svg { overflow-x:auto; }
-.heat td.v { text-align:center; min-width:3.2rem; color:var(--hfg, var(--fg)); } .heat td.v.dk { color:#ffffff; } .heat th, .heat td.k { white-space:nowrap; }
+.heat td.v { text-align:center; min-width:3.2rem; color:var(--fg); } .heat td.v.dk { color:#ffffff; } .heat td.v.f { color:#14202c; } .heat th, .heat td.k { white-space:nowrap; }
 .heat caption { caption-side:bottom; text-align:left; font-size:.82rem; color:var(--fg2); padding-top:.35rem; }
 .exec { border:1px solid var(--line); background:var(--card); border-radius:8px; padding:.7rem 1rem; margin:.6rem 0 1.2rem; }
 @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } nav.toc { position:static; height:auto; border-right:0; border-bottom:1px solid var(--line); } main { padding:1rem 16px 3rem; } }

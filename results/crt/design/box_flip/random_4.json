@@ -1,0 +1,21 @@
+{
+ "id": "random_4",
+ "task": "box_flip",
+ "proposer": "random",
+ "effector_id": "E1",
+ "fixtures": [
+  {
+   "type": "rail_pair",
+   "anchor": [
+    0.04159146682103408,
+    1.0
+   ],
+   "offset": 0.05658621458812521,
+   "height": 0.047210476823484594,
+   "length": 0.656699434767338
+  }
+ ],
+ "rationale": "uniform random draw",
+ "notes": [],
+ "draw": 4
+}

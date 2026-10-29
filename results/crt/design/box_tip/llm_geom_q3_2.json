@@ -1,0 +1,21 @@
+{
+ "id": "llm_geom_q3_2",
+ "task": "box_tip",
+ "proposer": "llm_geom_q3",
+ "effector_id": "E5",
+ "fixtures": [
+  {
+   "type": "rail_pair",
+   "anchor": [
+    0.05,
+    -0.045
+   ],
+   "offset": 0.002,
+   "height": 0.02,
+   "length": 0.3
+  }
+ ],
+ "rationale": "E5 pushes from 22 cm away while rail_pair guides rotation (contact role: guide)",
+ "notes": [],
+ "model": "Qwen/Qwen3-4B-Thinking-2507"
+}

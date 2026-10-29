@@ -1,0 +1,23 @@
+{
+ "id": "llm_geom_q3_2",
+ "task": "box_flip",
+ "proposer": "llm_geom_q3",
+ "effector_id": "E3",
+ "fixtures": [
+  {
+   "type": "rail_pair",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.003,
+   "height": 0.03,
+   "length": 0.4
+  }
+ ],
+ "rationale": "E3 slides along rail_pair to guide rotation while minimizing friction",
+ "notes": [
+  "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+ ],
+ "model": "Qwen/Qwen3-4B-Thinking-2507"
+}

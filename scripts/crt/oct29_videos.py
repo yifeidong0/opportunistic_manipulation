@@ -62,8 +62,8 @@ def picks():
     # boundary: hand-picked contrasts along the sweeps (success shows a successful start, failure a failed one)
     for t, s, want, why in (("box_tip__s080_m05", "jaw_table", True, "a box that fits the 8.9 cm jaw is grasped and turned"),
                             ("box_tip__s100_m05", "jaw_table", False, "the benchmark box is too wide to grasp: the gripper alone fails"),
-                            ("box_tip__s100_m01", "push_stop", True, "low friction (pair 0.30): the stop holds the pivot"),
-                            ("box_tip__s100_m01", "spatula_table", False, "low friction (pair 0.30): without a stop the pivot slides"),
+                            ("box_tip__s100_m01", "push_stop", True, "low friction (pair 0.30): tipping over the stop (pooled over 3 seeds 20/36)"),
+                            ("box_tip__s100_m01", "spatula_table", False, "low friction (pair 0.30), seed 0: the spatula fails in every start, yet seeds 1-2 reach 12/12 each, so this is a run-level failure, not a friction boundary"),
                             ("ball_stairs__h20", "push_table", False, "even 2 cm steps: the push jams the rolling ball"),
                             ("ball_stairs__h20", "rod_rails", True, "2 cm steps: rod + rails, the one ball success in the sweep")):
         r = AN.held(t, s, "goal_s0")
@@ -133,11 +133,16 @@ def main():
             if out.exists():
                 continue
             nm = "o9rv_" + out.stem[:90].replace(".", "_")
-            L.append("%s 5G -- python scripts/crt/render_student.py results/crt/runs/%s/%s/%s --start %d --out %s%s" % (
-                nm, p["task"], p["student"], p["run"], p["start"], out.relative_to(REPO), " --degrade " + p["degrade"] if p.get("degrade") else ""))
-        old = set(Path(sys.argv[2]).read_text().split("\n")) if Path(sys.argv[2]).exists() else set()
-        with open(sys.argv[2], "a") as fh:
+            script = "render_toolchange.py" if p["student"].startswith("toolbox_") else "render_student.py"     # tool changes: own renderer
+            L.append("%s 5G -- python scripts/crt/%s results/crt/runs/%s/%s/%s --start %d --out %s%s" % (
+                nm, script, p["task"], p["student"], p["run"], p["start"], out.relative_to(REPO), " --degrade " + p["degrade"] if p.get("degrade") else ""))
+        jf = Path(sys.argv[2]); rerun = 0                # a job that ran and left no clip (failed) is re-queued under a new name
+        old = set(jf.read_text().split("\n")) if jf.exists() else set()
+        done = set((jf.parent / (jf.name + ".done")).read_text().split()) if (jf.parent / (jf.name + ".done")).exists() else set()
+        with open(jf, "a") as fh:
             for l in L:
+                if l in old and l.split()[0] in done:
+                    l = l.replace(l.split()[0], l.split()[0] + "_r", 1); rerun += 1
                 if l not in old:
                     fh.write(l + "\n")
         print(len(P), "picks,", len(L), "to render")

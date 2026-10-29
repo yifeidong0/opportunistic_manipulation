@@ -1,0 +1,10 @@
+{
+ "id": "random_4",
+ "task": "plate_flip",
+ "proposer": "random",
+ "effector_id": "E4",
+ "fixtures": [],
+ "rationale": "uniform random draw",
+ "notes": [],
+ "draw": 4
+}

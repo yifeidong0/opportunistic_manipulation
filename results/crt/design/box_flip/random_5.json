@@ -1,0 +1,31 @@
+{
+ "id": "random_5",
+ "task": "box_flip",
+ "proposer": "random",
+ "effector_id": "E4",
+ "fixtures": [
+  {
+   "type": "wall",
+   "anchor": [
+    -1.0,
+    -0.021756994664645382
+   ],
+   "offset": 0.08599132080972752,
+   "height": 0.07770397241887916,
+   "length": 0.48574019770647336
+  },
+  {
+   "type": "rail_pair",
+   "anchor": [
+    -1.0,
+    -0.046980431479615684
+   ],
+   "offset": 0.02868232920534093,
+   "height": 0.04711607021463663,
+   "length": 0.30102197892054305
+  }
+ ],
+ "rationale": "uniform random draw",
+ "notes": [],
+ "draw": 5
+}

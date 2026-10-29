@@ -1,0 +1,21 @@
+{
+ "id": "llm_geom_q25_3",
+ "task": "plate_flip",
+ "proposer": "llm_geom_q25",
+ "effector_id": "E5",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.012,
+   "length": 0.3
+  }
+ ],
+ "rationale": "E5 pushes the plate under it and pivots it on the stop; stop prevents the plate from sliding further.",
+ "notes": [],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

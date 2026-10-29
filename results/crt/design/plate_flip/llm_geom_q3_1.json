@@ -1,0 +1,23 @@
+{
+ "id": "llm_geom_q3_1",
+ "task": "plate_flip",
+ "proposer": "llm_geom_q3",
+ "effector_id": "E3",
+ "fixtures": [
+  {
+   "type": "rail_pair",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.003,
+   "height": 0.025,
+   "length": 0.35
+  }
+ ],
+ "rationale": "E3 slides under the plate to guide rotation; rail_pair provides lateral guidance to stabilize the pivot motion",
+ "notes": [
+  "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+ ],
+ "model": "Qwen/Qwen3-4B-Thinking-2507"
+}

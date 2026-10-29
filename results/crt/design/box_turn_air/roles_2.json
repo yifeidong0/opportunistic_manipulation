@@ -1,0 +1,20 @@
+{
+ "id": "roles_2",
+ "task": "box_turn_air",
+ "proposer": "roles",
+ "effector_id": "E3",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.008,
+   "length": 0.3
+  }
+ ],
+ "rationale": "turn in the air: tip it over a stop instead; effector E3 (role score 5.9)",
+ "notes": []
+}

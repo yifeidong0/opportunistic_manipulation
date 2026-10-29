@@ -1,0 +1,21 @@
+{
+ "id": "llm_named_q25_0",
+ "task": "tile_slot",
+ "proposer": "llm_named_q25",
+ "effector_id": "E2",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.012,
+   "length": 0.3
+  }
+ ],
+ "rationale": "The parallel gripper pushes the tile, using the stop to pivot it over.",
+ "notes": [],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

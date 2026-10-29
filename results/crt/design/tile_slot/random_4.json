@@ -1,0 +1,21 @@
+{
+ "id": "random_4",
+ "task": "tile_slot",
+ "proposer": "random",
+ "effector_id": "E1",
+ "fixtures": [
+  {
+   "type": "wall",
+   "anchor": [
+    -0.012465151832666665,
+    -1.0
+   ],
+   "offset": 0.09705063021167848,
+   "height": 0.05748276548456445,
+   "length": 0.1748636990809408
+  }
+ ],
+ "rationale": "uniform random draw",
+ "notes": [],
+ "draw": 4
+}

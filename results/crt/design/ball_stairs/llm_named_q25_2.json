@@ -1,0 +1,21 @@
+{
+ "id": "llm_named_q25_2",
+ "task": "ball_stairs",
+ "proposer": "llm_named_q25",
+ "effector_id": "E3",
+ "fixtures": [
+  {
+   "type": "rail_pair",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.03,
+   "height": 0.02,
+   "length": 0.2
+  }
+ ],
+ "rationale": "The spatula slides under the ball and uses the rails to guide the lifting motion.",
+ "notes": [],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

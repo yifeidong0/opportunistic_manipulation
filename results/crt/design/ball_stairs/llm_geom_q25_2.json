@@ -1,0 +1,21 @@
+{
+ "id": "llm_geom_q25_2",
+ "task": "ball_stairs",
+ "proposer": "llm_geom_q25",
+ "effector_id": "E4",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.012,
+   "length": 0.3
+  }
+ ],
+ "rationale": "The end-effector pulls the ball towards the robot, using the stop fixture to prevent rollback.",
+ "notes": [],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

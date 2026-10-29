@@ -1,0 +1,10 @@
+{
+ "id": "random_4",
+ "task": "ball_stairs",
+ "proposer": "random",
+ "effector_id": "E5",
+ "fixtures": [],
+ "rationale": "uniform random draw",
+ "notes": [],
+ "draw": 6
+}

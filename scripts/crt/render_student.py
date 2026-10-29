@@ -304,9 +304,15 @@ def main():
         from bdex.crt.teacher import relabel            # teacher roles by the students' code path (as plan.teacher_info), also for v1 contacts.json
         trd = imageio.get_reader(str(td / "teacher.mp4")); tf = [f for f in trd]; tcts = relabel(np.load(td / "demo.npz"), json.loads((td / "contacts.json").read_text()), obj)
     else:                                   # no valid demonstration: show the task scene instead of a failed teacher
-        sc = Image.open(croot / "fig" / f"scene_{task}.png").convert("RGB"); sc.thumbnail((PW, PH))
-        d0 = ImageDraw.Draw(sc); d0.rectangle([0, sc.height - 40, sc.width, sc.height], fill=(255, 255, 255))
-        d0.text((8, sc.height - 34), "no valid teacher demonstration for this task (goal-only planning)", fill=(150, 40, 40), font=GR.font(16, True))
+        from bdex.crt.tasks import base_task
+        sf = croot / "fig" / f"scene_{task}.png"; variant = not sf.exists()      # oct29 boundary variants: the base task's scene
+        sc = Image.open(sf if not variant else croot / "fig" / f"scene_{base_task(task)}.png").convert("RGB"); sc.thumbnail((PW, PH))
+        d0 = ImageDraw.Draw(sc); d0.rectangle([0, sc.height - (64 if variant else 40), sc.width, sc.height], fill=(255, 255, 255))
+        if variant:
+            d0.text((8, sc.height - 58), "boundary variant: %s" % T["desc"], fill=(40, 40, 40), font=GR.font(15, True))
+            d0.text((8, sc.height - 34), "(base task shown here; no teacher: goal-only planning)", fill=(150, 40, 40), font=GR.font(15, True))
+        else:
+            d0.text((8, sc.height - 34), "no valid teacher demonstration for this task (goal-only planning)", fill=(150, 40, 40), font=GR.font(16, True))
         tf = [np.asarray(sc)]; tcts = [[]]
     tsig = [signature(c) for c in tcts]
 

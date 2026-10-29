@@ -1,0 +1,21 @@
+{
+ "id": "llm_geom_q3_1",
+ "task": "box_tip",
+ "proposer": "llm_geom_q3",
+ "effector_id": "E3",
+ "fixtures": [
+  {
+   "type": "wall",
+   "anchor": [
+    0.05,
+    -0.045
+   ],
+   "offset": 0.002,
+   "height": 0.04,
+   "length": 0.25
+  }
+ ],
+ "rationale": "E3's sliding plate guides rotation while wall fixture acts as pivot contact (contact role: pivot)",
+ "notes": [],
+ "model": "Qwen/Qwen3-4B-Thinking-2507"
+}

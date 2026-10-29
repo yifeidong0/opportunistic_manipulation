@@ -1,0 +1,20 @@
+{
+ "id": "roles_3",
+ "task": "ball_stairs",
+ "proposer": "roles",
+ "effector_id": "E1",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.03,
+   "length": 0.3
+  }
+ ],
+ "rationale": "pivot on fixture:step2: a stop holds the pivot edge; effector E1 (role score 1.2)",
+ "notes": []
+}

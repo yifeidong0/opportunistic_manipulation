@@ -1,0 +1,31 @@
+{
+ "id": "random_0",
+ "task": "ball_stairs",
+ "proposer": "random",
+ "effector_id": "E4",
+ "fixtures": [
+  {
+   "type": "wall",
+   "anchor": [
+    1.0,
+    -0.03055023133899587
+   ],
+   "offset": 0.10290141200537757,
+   "height": 0.1005527614942183,
+   "length": 0.1887818682059772
+  },
+  {
+   "type": "stop",
+   "anchor": [
+    -0.03018475060516066,
+    -1.0
+   ],
+   "offset": 0.08138882114692618,
+   "height": 0.0335374188837399,
+   "length": 0.13174879643379425
+  }
+ ],
+ "rationale": "uniform random draw",
+ "notes": [],
+ "draw": 2
+}

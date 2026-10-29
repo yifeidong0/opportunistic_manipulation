@@ -16,6 +16,12 @@
 
 @include[docs/oct29/auto_h5.md]
 
+### Seed check: are the key cells repeatable?
+
+@include[docs/oct29/seeds_text.md]
+
+@include[docs/oct29/auto_seeds.md]
+
 ### Boundary sweeps: when the substitution fails
 
 @include[docs/oct29/boundary_text.md]

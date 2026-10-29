@@ -1,0 +1,20 @@
+{
+ "id": "roles_0",
+ "task": "plate_flip",
+ "proposer": "roles",
+ "effector_id": "E4",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    -1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.006,
+   "length": 0.3
+  }
+ ],
+ "rationale": "pivot on fixture:platform: a stop holds the pivot edge; effector E4 (role score 134.8)",
+ "notes": []
+}

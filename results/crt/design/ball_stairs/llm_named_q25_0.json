@@ -1,0 +1,21 @@
+{
+ "id": "llm_named_q25_0",
+ "task": "ball_stairs",
+ "proposer": "llm_named_q25",
+ "effector_id": "E2",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.012,
+   "length": 0.3
+  }
+ ],
+ "rationale": "The parallel gripper pushes the ball up the steps while the stop fixture prevents the ball from rolling back.",
+ "notes": [],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

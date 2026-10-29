@@ -1,0 +1,20 @@
+{
+ "id": "roles_5",
+ "task": "ball_stairs",
+ "proposer": "roles",
+ "effector_id": "E1",
+ "fixtures": [
+  {
+   "type": "rail_pair",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.01,
+   "height": 0.06,
+   "length": 0.84
+  }
+ ],
+ "rationale": "guided travel: rails on both sides; effector E1 (role score 1.2)",
+ "notes": []
+}

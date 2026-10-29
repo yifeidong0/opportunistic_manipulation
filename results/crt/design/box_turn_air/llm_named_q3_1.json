@@ -1,0 +1,23 @@
+{
+ "id": "llm_named_q3_1",
+ "task": "box_turn_air",
+ "proposer": "llm_named_q3",
+ "effector_id": "E2",
+ "fixtures": [
+  {
+   "type": "rail_pair",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.025,
+   "length": 0.35
+  }
+ ],
+ "rationale": "rail_pair guides rotation while minimizing contact with table during air rotation phase",
+ "notes": [
+  "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+ ],
+ "model": "Qwen/Qwen3-4B-Thinking-2507"
+}

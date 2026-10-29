@@ -1,0 +1,21 @@
+{
+ "id": "random_3",
+ "task": "ball_stairs",
+ "proposer": "random",
+ "effector_id": "E1",
+ "fixtures": [
+  {
+   "type": "rail_pair",
+   "anchor": [
+    1.0,
+    -0.007463451898568375
+   ],
+   "offset": 0.03758630766670992,
+   "height": 0.07895055624578112,
+   "length": 0.3949982111569007
+  }
+ ],
+ "rationale": "uniform random draw",
+ "notes": [],
+ "draw": 5
+}

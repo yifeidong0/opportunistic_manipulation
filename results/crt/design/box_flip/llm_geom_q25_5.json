@@ -1,0 +1,21 @@
+{
+ "id": "llm_geom_q25_5",
+ "task": "box_flip",
+ "proposer": "llm_geom_q25",
+ "effector_id": "E3",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.048,
+   "height": 0.012,
+   "length": 0.2
+  }
+ ],
+ "rationale": "The E3 end-effector slides under the box, lifting it while the stop fixture prevents further forward movement, allowing the box to pivot until it is upside down.",
+ "notes": [],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

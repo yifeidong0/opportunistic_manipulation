@@ -1,0 +1,31 @@
+{
+ "id": "random_4",
+ "task": "bar_insert",
+ "proposer": "random",
+ "effector_id": "E5",
+ "fixtures": [
+  {
+   "type": "wall",
+   "anchor": [
+    -1.0,
+    0.029097682142144962
+   ],
+   "offset": 0.04513053176182949,
+   "height": 0.09892031019504749,
+   "length": 0.3346524820104674
+  },
+  {
+   "type": "wall",
+   "anchor": [
+    0.04698593814768012,
+    1.0
+   ],
+   "offset": 0.06459133161881725,
+   "height": 0.10942203802761855,
+   "length": 0.10921468309360104
+  }
+ ],
+ "rationale": "uniform random draw",
+ "notes": [],
+ "draw": 4
+}

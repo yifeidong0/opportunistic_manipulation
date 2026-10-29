@@ -1,0 +1,23 @@
+{
+ "id": "llm_geom_q25_2",
+ "task": "box_flip",
+ "proposer": "llm_geom_q25",
+ "effector_id": "E4",
+ "fixtures": [
+  {
+   "type": "rail_pair",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.048,
+   "height": 0.02,
+   "length": 0.3
+  }
+ ],
+ "rationale": "The E4 end-effector pulls the box towards the robot using the rail_pair as a guide for lateral movement and pivoting.",
+ "notes": [
+  "fixture 0: height 0.012 clipped to 0.020"
+ ],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

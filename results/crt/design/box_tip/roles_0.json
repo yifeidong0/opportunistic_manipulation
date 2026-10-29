@@ -1,0 +1,20 @@
+{
+ "id": "roles_0",
+ "task": "box_tip",
+ "proposer": "roles",
+ "effector_id": "E1",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.012750000134110451,
+   "length": 0.3
+  }
+ ],
+ "rationale": "pivot on table: a stop holds the pivot edge; effector E1 (role score 24.6)",
+ "notes": []
+}

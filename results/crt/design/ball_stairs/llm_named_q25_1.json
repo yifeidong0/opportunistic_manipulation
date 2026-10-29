@@ -1,0 +1,21 @@
+{
+ "id": "llm_named_q25_1",
+ "task": "ball_stairs",
+ "proposer": "llm_named_q25",
+ "effector_id": "E2",
+ "fixtures": [
+  {
+   "type": "rail_pair",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.03,
+   "height": 0.02,
+   "length": 0.2
+  }
+ ],
+ "rationale": "The parallel gripper slides the ball up the steps using the rails for lateral guidance.",
+ "notes": [],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}

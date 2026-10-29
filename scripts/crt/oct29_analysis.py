@@ -71,7 +71,7 @@ def heat(rows, cols, cell, caption="", corner=""):
                 tds.append('<td class="v" title="%s">no plan</td>' % title); continue
             f = k / n; i = int(round(f * (len(RAMP) - 1)))
             col = RAMP[i] if k > 0 else "transparent"
-            tds.append('<td class="v%s" style="background:%s" title="%s">%d/%d</td>' % (" dk" if i >= 7 else "", col, title, k, n))
+            tds.append('<td class="v%s" style="background:%s" title="%s">%d/%d</td>' % (" dk" if i >= 7 else (" f" if k > 0 else ""), col, title, k, n))
         h.append('<tr><td class="k">%s</td>%s</tr>' % (rl, "".join(tds)))
     h.append("</tbody>%s</table></div>" % ("<caption>%s</caption>" % caption if caption else ""))
     md = ["| %s | %s |" % (corner.replace("\\", "/") or " ", " | ".join(cols)), "|---|" + "---|" * len(cols)]
@@ -403,6 +403,28 @@ def h5(D):
                                                                                              "seed 0, any planner version and any proposer; hover for the run).", "task \\ resources")
 
 
+SEED_CELLS = [("box_tip", "push_table"), ("box_tip", "push_stop"), ("box_tip", "spatula_table"), ("box_tip", "spatula_stop"),
+              ("box_flip", "push_table"), ("box_flip", "push_stops"), ("box_flip", "spatula_table"), ("box_flip", "spatula_stop"),
+              ("box_turn_air", "push_table"), ("box_turn_air", "push_stop"), ("box_turn_air", "spatula_stop"),
+              ("box_tip__s100_m01", "push_stop"), ("box_tip__s100_m01", "spatula_table"), ("box_tip__s080_m05", "jaw_table"), ("box_tip__s100_m05", "jaw_table"),
+              ("box_tip", "d_roles_0"), ("box_turn_air", "d_roles_0")]
+
+
+def seeds():
+    """Seed 0 (planner v3 where re-run, else oct28) and seeds 1-2 (v3) of the cells the conclusions rest on; pooled k / n."""
+    md = ["| task | student | seed 0 | seed 1 | seed 2 | pooled | runs with ≥ 6/12 |", "|---|---|---|---|---|---|---|"]
+    out = {}
+    for t, st in SEED_CELLS:
+        R = [held(t, st, "goal_s0_v3") or held(t, st, "goal_s0"), held(t, st, "goal_s1_v3"), held(t, st, "goal_s2_v3")]
+        ok = [r for r in R if r is not None]
+        k = sum(r["k"] for r in ok); n = sum(max(r["n"], 12) for r in ok)
+        out["%s|%s" % (t, st)] = [None if r is None else r["k"] for r in R]
+        lab = STUDENTS[st]["label"] if st in STUDENTS else "design " + st[2:]
+        md.append("| %s | %s | %s | %s | %s | %s | %d/%d |" % (TASKS[t]["desc"] if "__" in t else SHORT[t], lab, kn(R[0]), kn(R[1]), kn(R[2]),
+                                                               "%d/%d = %.2f" % (k, n, k / n) if n else "–", sum(r["k"] >= 6 for r in ok), len(ok)))
+    return out, "\n".join(md) + "\n"
+
+
 def main():
     DOC.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
     A = {}
@@ -418,6 +440,7 @@ def main():
     A["h3"], m3, m3b = h3(); (DOC / "auto_h3.md").write_text(m3 + "\n" + m3b)
     A["h4"], tab, md = h4(); (DOC / "auto_h4.md").write_text(md + "\n" + tab)
     A["h5"], md = h5(D); (DOC / "auto_h5.md").write_text(md)
+    A["seeds"], md = seeds(); (DOC / "auto_seeds.md").write_text(md)
     (OUT / "analysis.json").write_text(json.dumps(A, indent=1, default=lambda o: None))
     print("designs", len(D), "| h3 runs", len(A["h3"]), "| h4 plans", len(A["h4"]), "| boundary cells", sum(v is not None for v in A["boundary"].values()))
 

@@ -1,0 +1,185 @@
+[
+ {
+  "group": "strategies",
+  "task": "bar_insert",
+  "student": "jaw_table",
+  "run": "goal_s0",
+  "start": 0,
+  "ok": true,
+  "cap": "bar upright in tube, resource level R0: jaw (push + grasp), open table \u2014 held-out 12/12, shown: a successful held-out start (0)"
+ },
+ {
+  "group": "strategies",
+  "task": "bar_insert",
+  "student": "d_roles_2",
+  "run": "goal_s0",
+  "start": 0,
+  "ok": true,
+  "cap": "bar upright in tube, resource level R1: design roles_2 (parallel gripper (grasp or push), stop) \u2014 held-out 11/12, shown: a successful held-out start (0)"
+ },
+ {
+  "group": "strategies",
+  "task": "box_flip",
+  "student": "push_stops",
+  "run": "goal_s0",
+  "start": 0,
+  "ok": true,
+  "cap": "box flip 180\u00b0, resource level R1: closed-jaw pushes, two 12 mm stops (staged) \u2014 held-out 12/12, shown: a successful held-out start (0)"
+ },
+ {
+  "group": "strategies",
+  "task": "box_flip",
+  "student": "spatula_table",
+  "run": "goal_s0",
+  "start": 0,
+  "ok": true,
+  "cap": "box flip 180\u00b0, resource level R2: mounted spatula, open table \u2014 held-out 12/12, shown: a successful held-out start (0)"
+ },
+ {
+  "group": "strategies",
+  "task": "box_flip",
+  "student": "spatula_stop",
+  "run": "goal_s0",
+  "start": 0,
+  "ok": true,
+  "cap": "box flip 180\u00b0, resource level R3: mounted spatula, 12 mm stop \u2014 held-out 10/12, shown: a successful held-out start (0)"
+ },
+ {
+  "group": "strategies",
+  "task": "box_tip",
+  "student": "d_roles_0",
+  "run": "goal_s0",
+  "start": 0,
+  "ok": true,
+  "cap": "box tip 90\u00b0, resource level R1: design roles_0 (parallel gripper (grasp or push), stop) \u2014 held-out 12/12, shown: a successful held-out start (0)"
+ },
+ {
+  "group": "strategies",
+  "task": "box_tip",
+  "student": "d_llm_named_q25_1",
+  "run": "goal_s0",
+  "start": 0,
+  "ok": true,
+  "cap": "box tip 90\u00b0, resource level R2: design llm_named_q25_1 (spatula, no fixture) \u2014 held-out 12/12, shown: a successful held-out start (0)"
+ },
+ {
+  "group": "strategies",
+  "task": "box_tip",
+  "student": "spatula_stop",
+  "run": "goal_s0",
+  "start": 0,
+  "ok": true,
+  "cap": "box tip 90\u00b0, resource level R3: mounted spatula, 12 mm stop \u2014 held-out 8/12, shown: a successful held-out start (0)"
+ },
+ {
+  "group": "strategies",
+  "task": "box_turn_air",
+  "student": "push_stop",
+  "run": "goal_s0",
+  "start": 0,
+  "ok": true,
+  "cap": "box turn (in air), resource level R1: closed-jaw pushes, 12 mm stop beyond the far side \u2014 held-out 12/12, shown: a successful held-out start (0)"
+ },
+ {
+  "group": "strategies",
+  "task": "box_turn_air",
+  "student": "d_roles_0",
+  "run": "goal_s0",
+  "start": 0,
+  "ok": true,
+  "cap": "box turn (in air), resource level R3: design roles_0 (spatula, stop, stop) \u2014 held-out 12/12, shown: a successful held-out start (0)"
+ },
+ {
+  "group": "strategies",
+  "task": "tile_slot",
+  "student": "toolbox_spatula_hook_jaw",
+  "run": "goal_s0",
+  "start": 0,
+  "ok": true,
+  "cap": "tile slot to slot, resource level R4: toolbox: bare jaw + spatula + hook, tool changes, open table \u2014 held-out 10/12, shown: a successful held-out start (0)"
+ },
+ {
+  "group": "boundary",
+  "task": "box_tip__s080_m05",
+  "student": "jaw_table",
+  "run": "goal_s0",
+  "start": 0,
+  "ok": true,
+  "cap": "box_tip, box x0.80, object friction 0.5 with jaw (push + grasp), open table \u2014 held-out 12/12 (goal reached with any force 12): a box that fits the 8.9 cm jaw is grasped and turned; shown: a successful held-out start (0)"
+ },
+ {
+  "group": "boundary",
+  "task": "box_tip__s100_m05",
+  "student": "jaw_table",
+  "run": "goal_s0",
+  "start": 0,
+  "ok": false,
+  "cap": "box_tip, box x1.00, object friction 0.5 with jaw (push + grasp), open table \u2014 held-out 0/12 (goal reached with any force 6): the benchmark box is too wide to grasp: the gripper alone fails; shown: a FAILED held-out start (0)"
+ },
+ {
+  "group": "boundary",
+  "task": "box_tip__s100_m01",
+  "student": "push_stop",
+  "run": "goal_s0",
+  "start": 0,
+  "ok": true,
+  "cap": "box_tip, box x1.00, object friction 0.1 with closed-jaw pushes, 12 mm stop beyond the far side \u2014 held-out 9/12 (goal reached with any force 12): low friction (pair 0.30): tipping over the stop (pooled over 3 seeds 20/36); shown: a successful held-out start (0)"
+ },
+ {
+  "group": "boundary",
+  "task": "box_tip__s100_m01",
+  "student": "spatula_table",
+  "run": "goal_s0",
+  "start": 0,
+  "ok": false,
+  "cap": "box_tip, box x1.00, object friction 0.1 with mounted spatula, open table \u2014 held-out 0/12 (goal reached with any force 0): low friction (pair 0.30), seed 0: the spatula fails in every start, yet seeds 1-2 reach 12/12 each, so this is a run-level failure, not a friction boundary; shown: a FAILED held-out start (0)"
+ },
+ {
+  "group": "boundary",
+  "task": "ball_stairs__h20",
+  "student": "push_table",
+  "run": "goal_s0",
+  "start": 0,
+  "ok": false,
+  "cap": "ball_stairs, 2.0 cm steps with closed-jaw pushes, open table \u2014 held-out 0/12 (goal reached with any force 0): even 2 cm steps: the push jams the rolling ball; shown: a FAILED held-out start (0)"
+ },
+ {
+  "group": "boundary",
+  "task": "ball_stairs__h20",
+  "student": "rod_rails",
+  "run": "goal_s0",
+  "start": 9,
+  "ok": true,
+  "cap": "ball_stairs, 2.0 cm steps with mounted rod, side rails \u2014 held-out 1/12 (goal reached with any force 3): 2 cm steps: rod + rails, the one ball success in the sweep; shown: a successful held-out start (9)"
+ },
+ {
+  "group": "control",
+  "task": "box_tip",
+  "student": "push_stop",
+  "run": "goal_s0",
+  "start": 0,
+  "ok": true,
+  "degrade": "bias_1cm",
+  "cap": "box tip 90\u00b0 \u2014 closed-jaw pushes, 12 mm stop beyond the far side, the same plan with the seen object position 1 cm off (12/12 vs nominal 12/12); shown: held-out start 0, success"
+ },
+ {
+  "group": "control",
+  "task": "bar_insert",
+  "student": "jaw_table",
+  "run": "goal_s0",
+  "start": 0,
+  "ok": false,
+  "degrade": "bias_1cm",
+  "cap": "bar upright in tube \u2014 jaw (push + grasp), open table, the same plan with the seen object position 1 cm off (0/12 vs nominal 12/12); shown: held-out start 0, FAILED"
+ },
+ {
+  "group": "control",
+  "task": "box_tip",
+  "student": "spatula_table",
+  "run": "goal_s0",
+  "start": 0,
+  "ok": false,
+  "degrade": "obs_5mm",
+  "cap": "box tip 90\u00b0 \u2014 mounted spatula, open table, the same plan with pose noise 5 mm / 3\u00b0 per control step (1/12 vs nominal 12/12); shown: held-out start 0, FAILED"
+ }
+]

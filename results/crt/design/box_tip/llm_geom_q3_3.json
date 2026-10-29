@@ -1,0 +1,21 @@
+{
+ "id": "llm_geom_q3_3",
+ "task": "box_tip",
+ "proposer": "llm_geom_q3",
+ "effector_id": "E4",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    0.05,
+    -0.045
+   ],
+   "offset": 0.002,
+   "height": 0.012,
+   "length": 0.3
+  }
+ ],
+ "rationale": "E4 pulls box toward pivot point with stop fixture providing stable rotation axis (contact role: pivot)",
+ "notes": [],
+ "model": "Qwen/Qwen3-4B-Thinking-2507"
+}

@@ -1,0 +1,21 @@
+{
+ "id": "llm_geom_q3_4",
+ "task": "box_tip",
+ "proposer": "llm_geom_q3",
+ "effector_id": "E1",
+ "fixtures": [
+  {
+   "type": "wall",
+   "anchor": [
+    0.05,
+    -0.045
+   ],
+   "offset": 0.002,
+   "height": 0.04,
+   "length": 0.25
+  }
+ ],
+ "rationale": "E1 grasps box edge to transfer force while wall fixture acts as pivot (contact role: pivot)",
+ "notes": [],
+ "model": "Qwen/Qwen3-4B-Thinking-2507"
+}

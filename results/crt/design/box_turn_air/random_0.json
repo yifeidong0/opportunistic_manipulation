@@ -1,0 +1,31 @@
+{
+ "id": "random_0",
+ "task": "box_turn_air",
+ "proposer": "random",
+ "effector_id": "E1",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    -1.0,
+    0.013072078069155252
+   ],
+   "offset": 0.06586389794958122,
+   "height": 0.03255375310839776,
+   "length": 0.09070344770774594
+  },
+  {
+   "type": "rail_pair",
+   "anchor": [
+    -1.0,
+    0.024415085471278644
+   ],
+   "offset": 0.0021367551441775316,
+   "height": 0.09306273440091249,
+   "length": 0.7771245164460066
+  }
+ ],
+ "rationale": "uniform random draw",
+ "notes": [],
+ "draw": 0
+}

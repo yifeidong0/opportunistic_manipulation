@@ -1,0 +1,31 @@
+{
+ "id": "llm_geom_q25_4",
+ "task": "tile_slot",
+ "proposer": "llm_geom_q25",
+ "effector_id": "E5",
+ "fixtures": [
+  {
+   "type": "rail_pair",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.02,
+   "length": 0.2
+  },
+  {
+   "type": "wall",
+   "anchor": [
+    -1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.04,
+   "length": 0.1
+  }
+ ],
+ "rationale": "E5 slides the tile from the slot using the rail, wall keeps it in place during rotation",
+ "notes": [],
+ "model": "Qwen/Qwen2.5-7B-Instruct"
+}
