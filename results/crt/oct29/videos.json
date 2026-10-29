@@ -108,6 +108,15 @@
   "cap": "box tip 90\u00b0, design roles_0 by the roles proposer (new strategy): parallel gripper (grasp or push) + stop \u2014 held-out 12/12, shown: a successful start (0). Proposer's rationale: pivot on table: a stop holds the pivot edge; effector E1 (role score 24.6)"
  },
  {
+  "group": "designs",
+  "task": "box_flip",
+  "student": "d_llm_geom_q25y_1",
+  "run": "goal_s0",
+  "start": 1,
+  "ok": true,
+  "cap": "box flip 180\u00b0, design llm_geom_q25y_1 by the llm_geom_q25y proposer (new strategy): spatula + wall \u2014 held-out 6/12, shown: a successful start (1). Proposer's rationale: "
+ },
+ {
   "group": "boundary",
   "task": "box_tip__s080_m05",
   "student": "jaw_table",

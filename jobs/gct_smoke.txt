@@ -1,0 +1,17 @@
+# smoke: every teacher x 3 students, tiny budgets
+gsm_cube_tumble_jaw_table 6G -- python scripts/gct/plan.py --teacher cube_tumble --student jaw_table --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0,180 --tag _smoke
+gsm_cube_tumble_push_wall 6G -- python scripts/gct/plan.py --teacher cube_tumble --student push_wall --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0,180 --tag _smoke
+gsm_cube_tumble_spatula_table 6G -- python scripts/gct/plan.py --teacher cube_tumble --student spatula_table --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0,180 --tag _smoke
+gsm_cube_tumble_hook_wall 6G -- python scripts/gct/plan.py --teacher cube_tumble --student hook_wall --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0,180 --tag _smoke
+gsm_cyl_lift_jaw_table 6G -- python scripts/gct/plan.py --teacher cyl_lift --student jaw_table --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0,180 --tag _smoke
+gsm_cyl_lift_push_wall 6G -- python scripts/gct/plan.py --teacher cyl_lift --student push_wall --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0,180 --tag _smoke
+gsm_cyl_lift_spatula_table 6G -- python scripts/gct/plan.py --teacher cyl_lift --student spatula_table --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0,180 --tag _smoke
+gsm_cyl_lift_hook_wall 6G -- python scripts/gct/plan.py --teacher cyl_lift --student hook_wall --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0,180 --tag _smoke
+gsm_bowl_tilt_jaw_table 6G -- python scripts/gct/plan.py --teacher bowl_tilt --student jaw_table --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0,180 --tag _smoke
+gsm_bowl_tilt_push_wall 6G -- python scripts/gct/plan.py --teacher bowl_tilt --student push_wall --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0,180 --tag _smoke
+gsm_bowl_tilt_spatula_table 6G -- python scripts/gct/plan.py --teacher bowl_tilt --student spatula_table --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0,180 --tag _smoke
+gsm_bowl_tilt_hook_wall 6G -- python scripts/gct/plan.py --teacher bowl_tilt --student hook_wall --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0,180 --tag _smoke
+gsm_ball_spin_jaw_table 6G -- python scripts/gct/plan.py --teacher ball_spin --student jaw_table --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0,180 --tag _smoke
+gsm_ball_spin_push_wall 6G -- python scripts/gct/plan.py --teacher ball_spin --student push_wall --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0,180 --tag _smoke
+gsm_ball_spin_spatula_table 6G -- python scripts/gct/plan.py --teacher ball_spin --student spatula_table --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0,180 --tag _smoke
+gsm_ball_spin_hook_wall 6G -- python scripts/gct/plan.py --teacher ball_spin --student hook_wall --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0,180 --tag _smoke

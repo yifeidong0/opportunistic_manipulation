@@ -1,0 +1,6 @@
+# smoke 2: bowl, ball, tools with the faster screen
+gsm2_bowl_tilt_jaw_table 6G -- python scripts/gct/plan.py --teacher bowl_tilt --student jaw_table --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0 --tag _smoke
+gsm2_ball_spin_push_wall 6G -- python scripts/gct/plan.py --teacher ball_spin --student push_wall --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0 --tag _smoke
+gsm2_bowl_tilt_hook_table 6G -- python scripts/gct/plan.py --teacher bowl_tilt --student hook_table --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0 --tag _smoke
+gsm2_ball_spin_jaw_table 6G -- python scripts/gct/plan.py --teacher ball_spin --student jaw_table --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0 --tag _smoke
+gsm2_cyl_lift_spatula_wall 6G -- python scripts/gct/plan.py --teacher cyl_lift --student spatula_wall --arm VM --pop 8 --iters 1 --elite 3 --workers 5 --heldout 2 --thetas 0 --tag _smoke
