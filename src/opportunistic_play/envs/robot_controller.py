@@ -44,15 +44,21 @@ def predict_sequence(tcp_p, tcp_R: R, actions) -> list[tuple[np.ndarray, R]]:
 
 
 def waypoint_actions(tcp_p, tcp_R: R, waypoints, H: int, jaw: float, gain: float = 1.0) -> np.ndarray:
-    """Open-loop H-tick action sequence that drives the (kinematically predicted) TCP through `waypoints` [(p, R), ...]."""
+    """Open-loop H-tick action sequence that drives the (kinematically predicted) TCP through `waypoints` [(p, R[, max_step]), ...];
+    an optional third element limits the normalized translation command toward that waypoint (gentle presses / drags)."""
     p, Rr = np.asarray(tcp_p, float), tcp_R; acts = []; k = 0
     while k < len(waypoints) - 1 and np.linalg.norm(waypoints[k][0] - p) < 0.012 and (waypoints[k][1] * Rr.inv()).magnitude() < 0.1:
         k += 1                                           # skip waypoints already reached (re-planning every few ticks)
     for _ in range(H):
         if k >= len(waypoints):
             acts.append(np.array([0, 0, 0, 0, 0, 0, jaw], np.float32)); continue
-        gp, gR = waypoints[k]
+        gp, gR = waypoints[k][0], waypoints[k][1]; ms = np.asarray(waypoints[k][2] if len(waypoints[k]) > 2 else 1.0, float)
         a = delta_action(p, Rr, gp, gR, jaw, gain)
+        if ms.ndim == 0:                                 # scalar limit: scale the translation uniformly (keeps the path direction, e.g. a drag slope)
+            dp = (np.asarray(gp, float) - p) / POS_STEP * gain; n = np.linalg.norm(dp)
+            a[:3] = dp * min(1.0, float(ms) / max(n, 1e-9))
+        else:                                            # per-axis limit: a small vertical command = a gentle press
+            a[:3] = np.clip(a[:3], -ms, ms)
         acts.append(a); p, Rr = predict_tcp(p, Rr, a)
         if np.linalg.norm(gp - p) < 0.004 and (gR * Rr.inv()).magnitude() < 0.05:
             k += 1

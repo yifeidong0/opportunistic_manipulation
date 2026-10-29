@@ -90,29 +90,36 @@ class EnsembleWorldModel:
             scal = scal.clone(); scal[:, TOK_SLICE] = 0.0
         return ((scal - self.in_mu) / self.in_sd).clamp(-6.0, 6.0), pts, desc
 
-    def _denorm(self, y):
+    def _denorm(self, y, hard=False):
         reg = y[..., :19] * self.out_sd[:19] + self.out_mu[:19]
         reg = torch.maximum(torch.minimum(reg, OUT_BOUND), -OUT_BOUND)                    # physical bounds per 0.1 s tick
+        # motion gate: a resting cube with no contact must stay exactly at rest (persistence), so the cube increments and twists
+        # (dims 0:12) are scaled by sigmoid(gate logit); the TCP / jaw dims are not gated
+        g = torch.sigmoid(y[..., 46:47])
+        if hard:                                                                          # rollouts: a cube predicted not to move stays exactly still
+            g = (g > 0.5).to(g.dtype)
+        reg = torch.cat([reg[..., :12] * g, reg[..., 12:]], -1)
         return torch.cat([reg, y[..., 19:]], -1)
 
-    def predict_members(self, st, a):
+    def predict_members(self, st, a, hard=False):
         """Flat batch of size M*B (member-major: sample i belongs to member i // B). Returns y (M*B, N_OUT) and desc."""
         scal, pts, desc = self._prep(st, a); MB = scal.shape[0]; B = MB // self.n_members
         y = self.net(scal.reshape(self.n_members, B, -1), pts.reshape(self.n_members, B, *pts.shape[1:]), st["eff"].reshape(self.n_members, B))
-        return self._denorm(y).reshape(MB, -1), desc
+        return self._denorm(y, hard).reshape(MB, -1), desc
 
-    def predict_raw(self, st, a, member: int):
+    def predict_raw(self, st, a, member: int, hard=False):
         scal, pts, desc = self._prep(st, a)
         y = self.net(scal[None], pts[None], st["eff"][None], idx=torch.tensor([member]))[0]
-        return self._denorm(y), desc
+        return self._denorm(y, hard), desc
 
     def step(self, st, a, member: int, hard_modes=True):
-        y, desc = self.predict_raw(st, a, member)
+        """hard_modes=True is the rollout / evaluation path (hard motion gate, argmax modes); False is the differentiable training path."""
+        y, desc = self.predict_raw(st, a, member, hard=hard_modes)
         return compose(st, a, y, desc, self.edge, hard_modes=hard_modes) + (y,)
 
     def step_members(self, st, a, hard_modes=True):
         """One step for a member-major flat batch (M*B)."""
-        y, desc = self.predict_members(st, a)
+        y, desc = self.predict_members(st, a, hard=hard_modes)
         return compose(st, a, y, desc, self.edge, hard_modes=hard_modes) + (y,)
 
     @torch.no_grad()

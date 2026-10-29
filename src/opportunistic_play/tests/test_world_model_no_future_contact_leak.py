@@ -20,7 +20,7 @@ def test_compose_derives_next_tokens_from_prediction_only():
     st = dict(cp=torch.zeros(B, 3), cR=torch.eye(3).expand(B, 3, 3).clone(), cv=torch.zeros(B, 3), cw=torch.zeros(B, 3), tp=torch.tensor([[0, 0, 0.1]] * B),
               tR=torch.eye(3).expand(B, 3, 3).clone(), tv=torch.zeros(B, 3), tw=torch.zeros(B, 3), gap=torch.full((B, 1), 0.05), tok=torch.zeros(B, 3, 17),
               step=torch.zeros(B, 7), eff=torch.zeros(B, dtype=torch.long))
-    y = torch.zeros(B, 46); y[:, 19 + 8 * 0 + 2] = 5.0        # robot pair predicted sticking
+    y = torch.zeros(B, features.N_OUT); y[:, 19 + 8 * 0 + 2] = 5.0        # robot pair predicted sticking
     st2, probs = features.compose(st, torch.zeros(B, 7), y, desc, 0.057)
     assert st2["tok"].shape == (B, 3, 17) and float(st2["tok"][0, 0, 0]) == 1.0
     scal, pts, _ = features.features(st2, torch.zeros(B, 7), desc, 0.057)

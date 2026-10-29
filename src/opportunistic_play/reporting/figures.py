@@ -23,7 +23,7 @@ def _save(fig, out: Path, name: str):
 
 def fig_occupancy(M, out):
     """Archive occupancy curves (distinct coverage bins vs play ticks) for every collected condition + the random-walk baseline."""
-    fig, ax = plt.subplots(1, 2, figsize=(9, 3.2))
+    fig, ax = plt.subplots(1, 3, figsize=(12, 3.2))
     for stage, S in M["stages"].items():
         if S.get("status") != "done":
             continue
@@ -36,10 +36,15 @@ def fig_occupancy(M, out):
             lab = f"{stage} {name}"
             ax[0].plot(h[:, 0], h[:, 1], ls, color=col, label=lab, lw=1.3)
             ax[1].plot(h[:, 0], h[:, 2], ls, color=col, lw=1.3)
+            if h.shape[1] >= 5:
+                ax[2].plot(h[:, 0], h[:, 4], ls, color=col, lw=1.3)
     rw = M.get("ablations", {}).get("A0_random_walk_jaw")
     if rw and "occupancy_curve" in rw:
         h = np.array(rw["occupancy_curve"]); ax[0].plot(h[:, 0], h[:, 1], ":", color=C["random"], label="A0 TCP random walk", lw=2); ax[1].plot(h[:, 0], h[:, 2], ":", color=C["random"], lw=2)
+        if h.shape[1] >= 5:
+            ax[2].plot(h[:, 0], h[:, 4], ":", color=C["random"], lw=2)
     ax[0].set_xlabel("play ticks (0.1 s)"); ax[0].set_ylabel("distinct (patch, pair, mode) bins"); ax[1].set_xlabel("play ticks"); ax[1].set_ylabel("distinct mode transitions")
+    ax[2].set_xlabel("play ticks"); ax[2].set_ylabel("distinct cube orientation bins"); ax[2].set_title("object pose coverage")
     ax[0].legend(fontsize=6, ncol=2); ax[0].set_title("contact coverage"); ax[1].set_title("transition coverage")
     return _save(fig, out, "occupancy")
 
@@ -208,9 +213,44 @@ def fig_teacher_density(M, out):
     return _save(fig, out, "teacher_density")
 
 
+def fig_pose_coverage(M, out):
+    """Object-pose coverage per condition: visited flat orientation bins (6 down faces x 24 yaw bins) and resting-state transitions (flips)."""
+    rows = []
+    for stage in ("s1", "s2", "s3"):
+        S = M["stages"].get(stage, {})
+        if S.get("status") != "done":
+            continue
+        for name, pm in S["play"].items():
+            if pm.get("status") in ("done", "partial") and "pose_bins" in pm:
+                rows.append((f"{stage} {name}", pm))
+    a0 = M.get("ablations", {}).get("A0_random_walk_jaw")
+    if a0 and "pose_bins" in a0:
+        rows.append(("A0 random walk", a0))
+    if not rows:
+        return None
+    rows = rows[:8]
+    fig, axs = plt.subplots(len(rows), 2, figsize=(9, 1.5 * len(rows) + 0.6), squeeze=False, gridspec_kw=dict(width_ratios=[3, 1]))
+    faces = ["+x red", "-x orange", "+y blue", "-y green", "+z white", "-z yellow"]
+    for (lab, pm), (ax, ax2) in zip(rows, axs):
+        img = np.zeros((6, 24)); fl = np.zeros((6, 6))
+        for k, v in pm["pose_bins"].items():
+            d, y, t = map(int, k.split("|"))
+            if t == 0:
+                img[d, y] += v
+        for k, v in pm.get("flip_transitions", {}).items():
+            a, b = map(int, k.split("|")); fl[a, b] += v
+        ax.imshow(np.log1p(img), cmap="Greens", aspect="auto"); ax.set_yticks(range(6)); ax.set_yticklabels([f.split()[1] for f in faces], fontsize=7)
+        ax.set_xticks([0, 6, 12, 18, 23]); ax.set_xticklabels(["-180", "-90", "0", "90", "180"], fontsize=7)
+        cov = (img > 0).mean(); ax.set_title(f"{lab}: {100 * cov:.0f} % of 144 flat orientation bins visited, {pm.get('flips', 0)} flips", fontsize=8, loc="left")
+        ax2.imshow(np.log1p(fl), cmap="Reds"); ax2.set_xticks(range(6)); ax2.set_yticks(range(6)); ax2.set_xticklabels([f.split()[0] for f in faces], fontsize=6, rotation=90)
+        ax2.set_yticklabels([f.split()[0] for f in faces], fontsize=6); ax2.set_title("down face: from -> to (log)", fontsize=7)
+    axs[-1][0].set_xlabel("yaw of the resting cube (deg); rows: face that is down"); fig.tight_layout()
+    return _save(fig, out, "pose_coverage")
+
+
 def make_all(metrics_path: Path, out: Path) -> dict:
     M = json.loads(Path(metrics_path).read_text()); made = {}
-    for fn in (fig_occupancy, fig_mode_transitions, fig_patch_coverage, fig_wm_errors, fig_success, fig_transfer, fig_error_traces, fig_teacher_density):
+    for fn in (fig_occupancy, fig_mode_transitions, fig_patch_coverage, fig_wm_errors, fig_success, fig_transfer, fig_error_traces, fig_teacher_density, fig_pose_coverage):
         try:
             r = fn(M, out)
             if r:

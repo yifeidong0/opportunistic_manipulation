@@ -1,20 +1,24 @@
 """Three-phase play curriculum inside each effector condition: contact acquisition (first 20 % of the budget), contact diversity
-(next 35 %), dynamics diversity (last 45 %). Phases also advance early on logged progress. Each phase sets the candidate-family
-mixture and the intrinsic-score weights (initial values, logged, tuned only on training diagnostics)."""
+(next 35 %), pose / dynamics diversity (last 45 %). Phases also advance early on logged progress. Each phase sets the candidate-family
+mixture and the intrinsic-score weights (initial values, logged, tuned only on training diagnostics).
+
+Score = w_c * contact-bin novelty + w_p * object-POSE novelty (new orientation bins, resting states, flips; from the expected outcome
+before a world model exists, from predicted poses afterwards) + w_d * cube-response bins + w_u * ensemble disagreement
++ w_T(t) * teacher - w_s * safety."""
 from __future__ import annotations
 
 PHASES = ("acquisition", "diversity", "dynamics")
 PHASE_FRACTION = dict(acquisition=0.20, diversity=0.35, dynamics=0.45)
 
 FAMILY_PROBS = dict(
-    acquisition=dict(approach=0.55, sweep=0.15, radial=0.05, tangential=0.05, retract=0.05, snippet=0.05, random=0.10),
-    diversity=dict(approach=0.30, tangential=0.15, radial=0.10, twist=0.10, sweep=0.10, retract=0.05, snippet=0.10, random=0.10),
-    dynamics=dict(approach=0.15, tangential=0.20, radial=0.15, twist=0.15, sweep=0.10, retract=0.05, snippet=0.10, random=0.10),
+    acquisition=dict(approach=0.40, press_drag=0.15, env_push=0.10, sweep=0.08, radial=0.04, tangential=0.04, retract=0.04, snippet=0.05, random=0.10),
+    diversity=dict(approach=0.22, press_drag=0.20, env_push=0.12, tangential=0.10, radial=0.06, twist=0.09, sweep=0.06, retract=0.03, snippet=0.07, random=0.05),
+    dynamics=dict(approach=0.14, press_drag=0.24, env_push=0.12, tangential=0.12, radial=0.08, twist=0.10, sweep=0.06, retract=0.03, snippet=0.06, random=0.05),
 )
 WEIGHTS = dict(
-    acquisition=dict(w_c=1.0, w_d=0.0, w_u=0.0, w_s=2.0),
-    diversity=dict(w_c=1.0, w_d=0.6, w_u=0.3, w_s=2.0),
-    dynamics=dict(w_c=0.5, w_d=1.0, w_u=0.3, w_s=2.0),
+    acquisition=dict(w_c=1.0, w_p=1.0, w_d=0.0, w_u=0.0, w_s=2.0),
+    diversity=dict(w_c=0.8, w_p=1.5, w_d=0.5, w_u=0.3, w_s=2.0),
+    dynamics=dict(w_c=0.4, w_p=2.0, w_d=0.8, w_u=0.3, w_s=2.0),
 )
 RANDOM_WALK_PROBS = dict(random=1.0)
 

@@ -105,3 +105,30 @@ def patch_center_normal(idx: int, edge: float):
 
 
 PATCH_FACE_NAMES = ("+x", "-x", "+y", "-y", "+z", "-z")
+
+
+# ------------------------------------------------------------------------------------------------ cube pose bins
+FACE_NAMES = ("+x", "-x", "+y", "-y", "+z", "-z")
+N_YAW_BINS = 24                     # 15 deg
+TILT_FLAT, TILT_EDGE = np.radians(12.0), np.radians(60.0)
+
+
+def cube_pose_bin(Rc) -> tuple[int, int, int]:
+    """Discrete cube orientation: (down face 0..5, yaw bin 0..23 of the face frame about world z, tilt class 0 flat / 1 tilted / 2 on edge or
+    beyond). Flat bins (tilt 0) form a 6 x 24 = 144-cell cover of the resting orientations; a 'flip' is a change of the down face."""
+    Rm = Rc.as_matrix() if hasattr(Rc, "as_matrix") else np.asarray(Rc)
+    g_body = Rm.T @ np.array([0, 0, -1.0])                       # gravity direction in the body frame
+    ax = int(np.argmax(np.abs(g_body))); down = 2 * ax + (0 if g_body[ax] > 0 else 1)
+    tilt = float(np.arccos(np.clip(np.abs(g_body[ax]), -1, 1)))
+    tilt_cls = 0 if tilt < TILT_FLAT else (1 if tilt < TILT_EDGE else 2)
+    # yaw: direction of the first body axis that is not the down axis, projected on the table plane
+    other = [k for k in range(3) if k != ax][0]
+    v = Rm[:, other]; yaw = float(np.arctan2(v[1], v[0]))
+    ybin = int(np.floor((yaw + np.pi) / (2 * np.pi) * N_YAW_BINS)) % N_YAW_BINS
+    return down, ybin, tilt_cls
+
+
+def front_face(Rc) -> int:
+    Rm = Rc.as_matrix() if hasattr(Rc, "as_matrix") else np.asarray(Rc)
+    f_body = Rm.T @ np.array([0, -1.0, 0]); ax = int(np.argmax(np.abs(f_body)))
+    return 2 * ax + (0 if f_body[ax] > 0 else 1)

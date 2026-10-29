@@ -8,7 +8,7 @@ from collections import Counter
 import numpy as np
 from scipy.spatial.transform import Rotation as R
 
-from opportunistic_play.contacts.extract import MODES, MODE_IDX, PAIRS, patch_index
+from opportunistic_play.contacts.extract import MODES, MODE_IDX, PAIRS, N_YAW_BINS, cube_pose_bin, front_face, patch_index
 
 ROT_EDGES = np.radians([3.0, 10.0, 30.0, 60.0])        # magnitude bins of the cube rotation over a window
 TRANS_EDGES = np.array([0.01, 0.03, 0.08])
@@ -30,8 +30,14 @@ class ContactArchive:
         self.patch_pair = Counter()    # (patch, pair) regardless of mode
         self.snippets = []             # dicts(actions, family, score)
         self.max_snippets = max_snippets
-        self.history = []              # (tick, n_cov, n_trans, n_dyn)
+        self.history = []              # (tick, n_cov, n_trans, n_dyn, n_pose_bins, n_flips)
         self.last_key = {}
+        # object POSE coverage: discrete orientation bins (down face x 15-deg yaw x tilt) and resting-state transitions
+        self.pose_bins = Counter()     # (down, yaw_bin, tilt)
+        self.rest_states = Counter()   # (down, front) resting states (24)
+        self.flips = Counter()         # (down_prev, down_now) events
+        self.n_flip_events = 0
+        self.last_pose = None; self.last_down = None
 
     # ------------------------------------------------------------------ updates
     def update_contacts(self, agg: dict, modes: np.ndarray, prev_modes: np.ndarray | None) -> tuple[float, list]:
@@ -72,13 +78,46 @@ class ContactArchive:
             n = self.dyn_trans[key]; self.dyn_trans[key] += 1; bonus += 0.5 / np.sqrt(1.0 + n)
         return float(min(bonus, 1.5))
 
+    def update_pose(self, Rc) -> tuple[float, dict]:
+        """Register the cube orientation of one tick. Bonus for a new (down, yaw, tilt) bin, a new resting state and a new down-face
+        transition (flip). Returns (bonus, info)."""
+        b = cube_pose_bin(Rc); bonus = 0.0; info = dict(flip=False, new_bin=False)
+        if b != self.last_pose:
+            n = self.pose_bins[b]; self.pose_bins[b] += 1
+            if n == 0:
+                info["new_bin"] = True
+            bonus += (1.5 if b[2] else 1.0) / np.sqrt(1.0 + n)                      # tilted / on-edge bins are rarer and worth more
+            if b[2] == 0:
+                rs = (b[0], front_face(Rc)); m = self.rest_states[rs]; self.rest_states[rs] += 1; bonus += 1.0 / np.sqrt(1.0 + m)
+            if self.last_down is not None and b[0] != self.last_down and b[2] == 0:
+                k = self.flips[(self.last_down, b[0])]; self.flips[(self.last_down, b[0])] += 1; self.n_flip_events += 1
+                bonus += 3.0 / np.sqrt(1.0 + k); info["flip"] = True
+            if b[2] == 0:
+                self.last_down = b[0]
+            self.last_pose = b
+        return float(min(bonus, 5.0)), info
+
+    def novelty_pose(self, Rc) -> float:
+        b = cube_pose_bin(Rc); return float((1.5 if b[2] else 1.0) / np.sqrt(1.0 + self.pose_bins[b]))
+
+    def novelty_env(self, pair: str = "step") -> float:
+        """Novelty of making the cube touch an environment fixture (counts the cube-fixture contact events so far)."""
+        n = sum(v for (p, pr), v in self.patch_pair.items() if pr == pair)
+        return float(2.0 / np.sqrt(1.0 + n))
+
+    def novelty_flip(self, down_from: int, down_to: int) -> float:
+        return float(2.0 / np.sqrt(1.0 + self.flips[(down_from, down_to)])) if down_from != down_to else 0.0
+
+    def reset_pose_tracking(self):
+        self.last_pose = None; self.last_down = None
+
     def add_snippet(self, actions: np.ndarray, family: str, score: float, rng: np.random.Generator):
         self.snippets.append(dict(actions=np.asarray(actions, np.float32), family=family, score=float(score)))
         if len(self.snippets) > self.max_snippets:
             self.snippets.pop(int(rng.integers(len(self.snippets))))
 
     def log_occupancy(self, tick: int):
-        self.history.append((int(tick), len(self.cov), len(self.trans), len(self.dyn_rot) + len(self.dyn_trans)))
+        self.history.append((int(tick), len(self.cov), len(self.trans), len(self.dyn_rot) + len(self.dyn_trans), len(self.pose_bins), self.n_flip_events))
 
     # ------------------------------------------------------------------ queries
     def novelty_patch(self, patch: int, pair: str = "robot") -> float:
@@ -99,6 +138,9 @@ class ContactArchive:
         return dict(n_cov_bins=len(self.cov), n_cov_bins_high_conf=hc, n_trans_bins=len(self.trans), n_dyn_rot_bins=len(self.dyn_rot),
                     n_dyn_trans_bins=len(self.dyn_trans), n_snippets=len(self.snippets),
                     patches_touched_robot=len({p for (p, pr) in self.patch_pair if pr == "robot"}),
+                    n_pose_bins=len(self.pose_bins), so3_coverage_flat=len([b for b in self.pose_bins if b[2] == 0]) / (6 * N_YAW_BINS),
+                    n_tilted_bins=len([b for b in self.pose_bins if b[2] > 0]), n_rest_states=len(self.rest_states), faces_down_visited=len({b[0] for b in self.pose_bins}),
+                    n_flip_events=self.n_flip_events, n_flip_transitions=len(self.flips),
                     mode_counts={m: sum(c for (p, pr, mm), c in self.cov.items() if mm == m) for m in MODES},
                     pair_counts={pr: sum(c for (p, pq), c in self.patch_pair.items() if pq == pr) for pr in PAIRS})
 
@@ -109,7 +151,9 @@ class ContactArchive:
                     dyn_trans={"|".join(map(str, k)): v for k, v in self.dyn_trans.items()},
                     patch_pair={"|".join(map(str, k)): v for k, v in self.patch_pair.items()},
                     snippets=[dict(actions=s["actions"].tolist(), family=s["family"], score=s["score"]) for s in self.snippets],
-                    history=self.history)
+                    history=self.history, pose_bins={"|".join(map(str, k)): v for k, v in self.pose_bins.items()},
+                    rest_states={"|".join(map(str, k)): v for k, v in self.rest_states.items()}, flips={"|".join(map(str, k)): v for k, v in self.flips.items()},
+                    n_flip_events=self.n_flip_events)
 
     @classmethod
     def from_dict(cls, d: dict, semantic_only: bool = False) -> "ContactArchive":
@@ -125,6 +169,13 @@ class ContactArchive:
             x, y = k.split("|"); a.dyn_trans[(int(x), int(y))] = v
         for k, v in d["patch_pair"].items():
             p, pr = k.split("|"); a.patch_pair[(int(p), pr)] = v
+        for k, v in d.get("pose_bins", {}).items():
+            a.pose_bins[tuple(int(x) for x in k.split("|"))] = v
+        for k, v in d.get("rest_states", {}).items():
+            a.rest_states[tuple(int(x) for x in k.split("|"))] = v
+        for k, v in d.get("flips", {}).items():
+            a.flips[tuple(int(x) for x in k.split("|"))] = v
+        a.n_flip_events = d.get("n_flip_events", 0)
         if not semantic_only:
             a.snippets = [dict(actions=np.asarray(s["actions"], np.float32), family=s["family"], score=s["score"]) for s in d["snippets"]]
         return a

@@ -43,16 +43,32 @@ inferences, not ground truth. **Archive bins**: (54 cube surface patches × pair
 contact-conditioned cube rotation bins (6 signed body axes × 4 magnitude bins over 0.5 s windows), translation bins, and action
 snippets that produced contact. Counts are events (bin changes), not frames; novelty = 1/√(1+n).
 
-## 5. Goal-free play (`play/`)
-Each round: propose K = 48 candidate 6-tick action sequences from generic families (approach a patch with any effector face whose
-alignment keeps the approach axis near vertical, tangential push, radial push, twist, sweep, retract-recontact, perturbed archived
-snippet, bounded random) → kinematic screen (workspace, table/step clearance of effector body points) → score →
-softmax-sample (τ = 0.3; 20 % uniform) → execute the first 2 ticks → observe real contacts → update archive. An approach is kept as
-a persistent intention until contact, arrival or a 60-tick timeout. Score
-`w_c r_coverage + w_d r_dynamics + w_u r_uncertainty + w_T(t) r_teacher − w_s r_safety` with phase weights
-acquisition (1, 0, 0, 2) → diversity (1, 0.6, 0.3, 2) → dynamics (0.5, 1, 0.3, 2) at 20 % / 55 % of the budget (earlier on progress).
-`r_dynamics` and `r_uncertainty` come from the ensemble fitted on the data collected so far (refit every 2500 ticks, 3 members);
-free-space motion earns nothing. Episodes: 200 ticks from a random flat cube pose (6 face-up classes, random yaw, ±5 cm).
+## 5. Goal-free play (`play/`) — v2: cover as many cube poses as possible
+The primary drive is **object-pose coverage**: visit as many cube orientations and resting-state transitions as possible, with
+contact-bin coverage as the secondary drive. Cube pose is discretised as (face down ∈ 6) × (yaw of the resting cube in 15° bins ∈ 24) ×
+(tilt class flat / tilted / on-edge); the 144 flat bins are the "SO(3) coverage" denominator, the 24 (down, front) pairs are the
+resting states, and a change of the down face is a **flip** event (`contacts/extract.cube_pose_bin`, `archive.update_pose`). Bonuses:
+new orientation bin 1/√(1+n) (×1.5 for tilted/on-edge bins), new resting state 1/√(1+n), new down-face transition 2/√(1+n).
+
+Each round: propose K = 48 candidate 6-tick action sequences from generic families usable with any effector geometry (approach a patch
+with any face whose alignment keeps the approach axis near vertical and push / press; **press-and-drag**: press the end face 3–6 mm onto
+the top face 8–16 mm inside one of the four top edges and drag 5–7.5 cm outward over that edge while descending (0.5–0.85 × drag), which
+tips the cube 90° about the bottom edge under the drag direction for all three effectors (verified by a scripted sweep); tangential
+push, radial push, twist, sweep, retract-recontact, perturbed archived snippet, bounded random) → kinematic screen (workspace, table/step
+clearance of effector body points) → score → softmax-sample (τ = 0.3; 20 % uniform) → execute 2 ticks → observe → update archive.
+Every candidate declares its **expected qualitative outcome** (none / push / yaw / flip with the expected down face), computed from
+geometry only; its pose-novelty score is the archive novelty of that expected pose (and of the flip transition). Once an ensemble exists,
+the predicted end pose of each candidate replaces the geometric expectation (max of the two), and the predicted contact-conditioned
+rotation bin novelty and ensemble disagreement are added. Free-space motion earns nothing.
+A chosen candidate becomes a persistent **intention**: its world-frame waypoints are re-planned from the current pose every round, the
+waypoint index advances as waypoints are reached, and the intention ends at its completion rule (robot contact for approaches; motion
+finished for presses/drags/sweeps/pushes) or after 70 ticks.
+Score `w_c r_contact-bins + w_p r_pose + w_d r_dynamics + w_u r_uncertainty + w_T(t) r_teacher − w_s r_safety`, phase weights
+acquisition (1, 1, 0, 0, 2) → diversity (0.8, 1.5, 0.5, 0.3, 2) → dynamics (0.4, 2, 0.8, 0.3, 2) at 20 % / 55 % of the budget (earlier on
+progress); family mixtures per phase in `play/curriculum.py`. Episodes: 200 ticks from a random flat cube pose (6 face-up classes,
+random yaw, ±5 cm); safety stop on sustained robot force > 80 N, lost cube or workspace exit.
+**v1 (archived as a baseline, `results/oplay/v1_contactbins/`)**: contact-bin novelty only, no press-drag, intention until contact. It
+never flipped the cube in 10 000 ticks per condition (robot contact 8–12 % of ticks; the user noticed this from the clips).
 **Teacher (optional)**: kernel density over (cube-frame contact point, outward normal, mode) of 1933 contact events from five
 DexCanvas human cube demonstrations (MANO replay), scaled to 57 mm, weight 0.3 → 0 at half the budget. No hand trajectory, no
 goal, no imitation loss. `--teacher none` makes the term identically zero.
@@ -66,7 +82,8 @@ mode one-hot, tangential speed, log impulse), action. Outputs (46): cube Δp, Δ
 contact-mode logits per pair, log impulse per pair. Next-step contact tokens are **derived from the predicted geometry and
 predicted modes** (nearest effector point → cube surface, lowest vertex → table, nearest vertex → step); no simulator query.
 Loss: L1 on standardized regression targets (orientation weight 2) + confidence-weighted cross-entropy on modes + L1 on impulses,
-plus a 5-step unrolled pose loss. Inputs clamped to ±6 σ, outputs bounded by physical per-tick limits. Train/val split by episode id.
+plus a 5-step unrolled pose loss, plus a binary cross-entropy on a learned **motion gate** ("the cube moves this tick") that multiplies the
+cube increments (hard-thresholded in rollouts so a resting cube stays exactly at rest). Inputs clamped to ±6 σ, outputs bounded by physical per-tick limits. Train/val split by episode id.
 Baselines: `WM-separate`, `WM-shared` (per-condition balanced sampling), `WM-shared-ID`, `WM-shared-no-contact`, persistence.
 
 ## 7. CEM-MPC (`planning/cem_mpc.py`)

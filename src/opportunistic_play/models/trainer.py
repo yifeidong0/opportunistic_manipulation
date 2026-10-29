@@ -16,7 +16,7 @@ from opportunistic_play.models.dataset import TransitionSet, load_episodes, spli
 from opportunistic_play.models.ensemble_world_model import EnsembleWorldModel
 from opportunistic_play.models.features import OUT_SLICES, compose, features
 
-LAMBDA = dict(p=1.0, R=2.0, v=0.3, w=0.3, tcp=0.5, gap=0.2, mode=0.5, J=0.1, unroll=1.0)
+LAMBDA = dict(p=1.0, R=2.0, v=0.3, w=0.3, tcp=0.5, gap=0.2, mode=0.5, J=0.1, unroll=1.0, gate=0.5)
 
 
 def targets(ts: TransitionSet, i):
@@ -35,7 +35,8 @@ def fit_normalizers(wm: EnsembleWorldModel, ts: TransitionSet, rng, n=4096):
     s0, _, y = targets(ts, i)
     scal, _, _ = features(s0, ts.action[i], wm.desc[s0["eff"]], wm.edge)
     wm.in_mu = scal.mean(0); wm.in_sd = scal.std(0).clamp_min(1e-3)
-    wm.out_mu = torch.zeros(46); wm.out_sd = torch.ones(46)
+    from opportunistic_play.models.features import N_OUT
+    wm.out_mu = torch.zeros(N_OUT); wm.out_sd = torch.ones(N_OUT)
     wm.out_mu[:19] = y.mean(0); wm.out_sd[:19] = y.std(0).clamp_min(1e-4)
 
 
@@ -52,6 +53,8 @@ def loss_one_step(wm, ts, i, member=None):
     L = L + LAMBDA["mode"] * (ce * ts.conf_next[i].clamp_min(0.2)).mean()
     act = (ts.J_next[i] > 0.3).float()
     L = L + LAMBDA["J"] * ((pred[:, OUT_SLICES["logJ"]] - torch.log1p(ts.J_next[i])).abs() * act).sum() / act.sum().clamp_min(1)
+    moved = ((y[:, 3:6].norm(dim=-1) > np.radians(0.5)) | (y[:, 0:3].norm(dim=-1) > 0.001)).float()
+    L = L + LAMBDA["gate"] * torch.nn.functional.binary_cross_entropy_with_logits(pred[:, OUT_SLICES["gate"]].squeeze(-1), moved)
     return L, dict(rot_deg=float(torch.rad2deg((pred[:, 3:6] - y[:, 3:6]).norm(dim=-1).mean())), pos_cm=float(100 * (pred[:, 0:3] - y[:, 0:3]).norm(dim=-1).mean()))
 
 
@@ -143,9 +146,14 @@ def rollout_errors(wm, ts: TransitionSet, horizons=(1, 5, 10, 15), n=512, rng=No
         for c in np.unique(cond):
             m = cond == c
             out["by_condition"][c] = {f"rot_deg_h{h}": float(eR[m, h - 1].mean()) for h in horizons} | {f"pos_cm_h{h}": float(ep[m, h - 1].mean()) for h in horizons} | dict(n=int(m.sum()))
+        s0 = ts.gather_state(ts.t_idx[starts])
         for mo in np.unique(mode0):
             m = mode0 == mo
-            out["by_mode"][MODES[int(mo)]] = {f"rot_deg_h{h}": float(eR[m, h - 1].mean()) for h in horizons} | dict(n=int(m.sum()))
+            rec = {f"rot_deg_h{h}": float(eR[m, h - 1].mean()) for h in horizons} | dict(n=int(m.sum()))
+            for h in horizons:
+                s1 = ts.gather_state(ts.t_idx[starts[m]] + h)
+                rec[f"persist_rot_deg_h{h}"] = float(torch.rad2deg(so3.geodesic(s0["cR"][m], s1["cR"])).mean())
+            out["by_mode"][MODES[int(mo)]] = rec
         # calibration: predicted disagreement vs observed error at horizon 5, binned
         d5 = dis[:, min(5, H) - 1]; e5 = eR[:, min(5, H) - 1]
         qs = np.quantile(d5, [0, 0.25, 0.5, 0.75, 1.0])

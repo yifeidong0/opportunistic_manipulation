@@ -27,7 +27,11 @@ def play_metrics(ds_dir: Path) -> dict:
     out = dict(status="done" if idx.get("final", True) else "partial", ticks=st["ticks"], wall_s=st.get("wall_s"), contact_frac=st["contact_ticks"] / ticks,
                free_space_frac=st["free_space_ticks"] / ticks, resets=dict(zip(*np.unique(st["resets"], return_counts=True))) if st["resets"] else {},
                archive=idx["archive_summary"], episodes=len(idx["episodes"]), manifest=idx["manifest"], teacher_demos=idx.get("teacher_demos"),
-               bins_per_1k=1000 * idx["archive_summary"]["n_cov_bins"] / ticks, trans_per_1k=1000 * idx["archive_summary"]["n_trans_bins"] / ticks)
+               bins_per_1k=1000 * idx["archive_summary"]["n_cov_bins"] / ticks, trans_per_1k=1000 * idx["archive_summary"]["n_trans_bins"] / ticks,
+               flips=st.get("flips", 0), flips_per_1k=1000 * st.get("flips", 0) / ticks, flips_by_family=st.get("flips_by_family", {}),
+               so3_coverage_flat=idx["archive_summary"].get("so3_coverage_flat"), n_pose_bins=idx["archive_summary"].get("n_pose_bins"),
+               n_rest_states=idx["archive_summary"].get("n_rest_states"), faces_down_visited=idx["archive_summary"].get("faces_down_visited"),
+               n_flip_transitions=idx["archive_summary"].get("n_flip_transitions"), intents=st.get("intents"))
     out["resets"] = {str(k): int(v) for k, v in out["resets"].items()}
     if arch:
         out["occupancy_curve"] = arch["history"]
@@ -36,6 +40,7 @@ def play_metrics(ds_dir: Path) -> dict:
         for k, v in cov.items():
             p, pr, m = k.split("|"); pm.setdefault(pr, {}).setdefault(m, 0); pm[pr][m] += v
         out["mode_events_by_pair"] = pm
+        out["pose_bins"] = arch.get("pose_bins", {}); out["flip_transitions"] = arch.get("flips", {}); out["rest_states"] = arch.get("rest_states", {})
     # physically realised cube rotation per 1k actions and per-episode stats from the NPZ logs
     rot = 0.0; n = 0; fam = {}
     for e in idx["episodes"]:

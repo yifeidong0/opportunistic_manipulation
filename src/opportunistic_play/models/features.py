@@ -12,9 +12,9 @@ from opportunistic_play.models import so3
 
 STATE_KEYS = ("cp", "cR", "cv", "cw", "tp", "tR", "tv", "tw", "gap", "tok", "step", "eff")
 N_SCALAR = 108
-N_OUT = 46
+N_OUT = 47
 OUT_SLICES = dict(dp=slice(0, 3), dth=slice(3, 6), v=slice(6, 9), w=slice(9, 12), tdp=slice(12, 15), tdth=slice(15, 18), dgap=slice(18, 19),
-                  modes=slice(19, 43), logJ=slice(43, 46))
+                  modes=slice(19, 43), logJ=slice(43, 46), gate=slice(46, 47))   # gate: logit "the cube moves this tick"
 REG_DIMS = list(range(0, 19))
 DT = 0.1
 
