@@ -47,14 +47,43 @@ Tables are regenerated from `artifacts/opportunistic-play/data/metrics.json` by 
 ## 3. Matrix of measured results
 @include RESULTS_TABLES.md
 
-## 4. Transfer learning curve (jaw → apple)
-(see table "Transfer" above and `assets/figures/transfer.png`)
+## 4. Transfer (jaw → apple, no step; matched apple budgets; 15 trials per cell unless noted)
+| arm | apple ticks | total ticks | apple SR@30° | note |
+|---|---|---|---|---|
+| zero-shot jaw model (wm_only, n = 0) | 0 | 10 000 | 3/30 | OOD diagnostic, not in-distribution |
+| both (jaw archive bins + jaw model, fine-tuned with jaw replay) | 2 500 | 12 500 | 1/15 | |
+| wm_only (jaw model, empty archive) | 2 500 | 12 500 | 2/15 | |
+| archive_only (jaw bins, model from scratch) | 2 500 | 12 500 | 1/15 | |
+| scratch | 2 500 | 2 500 | running | |
+With success rates of 0–3 per cell the transfer curve is **censored**: no arm reaches the prespecified threshold q = 40 % SR@30°, and the
+differences (1–3 successes) are within the Wilson intervals. Transfer is **not established** at this model quality (Gate G4 inconclusive).
+World-model error and coverage per arm are in RESULTS_TABLES.md (the model, not the data, is the bottleneck, see §6).
 
 ## 5. Teacher recommendation
-(filled after A2)
+**Remove.** The DexCanvas contact prior changed neither coverage (96 vs 93 flips, 78 % vs 82 % orientation bins, same contact fraction) nor
+downstream success (0/30 vs 1/30), while it costs demonstration data and a cube-specific preprocessing step. Gate G5: no robust gain.
 
 ## 6. Failure analysis and credibility threats
-(filled; see also FAILURES.md)
+Distinguishing the five failure classes of the specification with measured evidence:
+1. *Mechanically unreachable*: no — the oracle-simulator MPC reached 13° on flip-90 and 33° on yaw-180 within 40 actions (3-trial probe;
+   15-trial cell in RESULTS_TABLES.md once finished), and play itself flipped the cube 93 times.
+2. *Contact acquisition fails*: no — planners reach and touch the cube within ~20 replans (after the approach-shaping fix, FAILURES F8).
+3. *Model inaccurate / exploited*: **yes** — predicted-vs-real traces (page, `assets/figures/pred_vs_real.png`) show predicted minimum errors of
+   50–70° where the real cube moves little or the wrong way; the held-out one-step error is good (0.5–0.8°) but 15-step open-loop error is
+   9–13°, and the ensemble members agree with each other, so the disagreement penalty does not protect against exploitation.
+4. *Search insufficient*: not the primary cause — the same proposal families succeed under the oracle model; play-proposal MPC (PlayPolicy
+   style, proposals only from play) did not change the outcome (jaw 0/15).
+5. *Predicted success but physics fails*: the same phenomenon as 3, seen in the traces.
+Other threats: one play seed and one training seed per cell; 15–30 trials per cell (Wilson intervals shown); contact modes are inferred; the
+shared model sees three times the total data of a separate one; convex-hull collision for held objects; CPU time forced a 64 × 3 CEM
+budget; several evaluation cells were cut to 15 trials for time; the first play objective (v1) was replaced after the user noticed no flips,
+and all v1 data are kept as a baseline.
 
 ## 7. Go / no-go
-(filled)
+**Go for the direction, no-go for the current model.** Pose-coverage play with generic geometric primitives is a reusable, object- and
+effector-agnostic data engine (93 flips and 82 % orientation coverage per 10 000 ticks for the jaw; the same code ran on a YCB brick and
+on arbitrary YCB effectors). The learned ensemble is not yet reliable enough under contact for receding-horizon control, and that single
+weakness explains the flat success rates, the censored transfer curve and the inconclusive step effect. **Single highest-value next
+experiment**: a contact-centric conditioned model trained on many effectors (Phase 2, branch `oct_30_cross_effector_wm`) evaluated with
+the *same* play-proposal MPC and the oracle upper bound, so that any success gain is attributable to the model alone. Secondary: a
+CUDA torch build so the ensemble can be larger and trained longer within the same wall-clock.

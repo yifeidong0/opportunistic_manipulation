@@ -25,5 +25,11 @@ of this file once the runs finish.
 - Random-walk control (A0) starts from the same 22 cm TCP height as play: it is a control for "free-space flailing", not a strong exploration baseline.
 - One play seed and one training seed per cell; 30 evaluation trials per cell. Rates carry Wilson intervals and no significance claims.
 
-## Scientific negative results
-(filled from the measured runs; see RESULTS.md)
+## Scientific negative results (measured)
+- Learned-model CEM-MPC: jaw 1/30, teacher-model 0/30, horizon-30 0/30, play-proposal 0/15; box shared 2/30, separate 0/15; apple shared 2/15,
+  separate 1/15, no-contact 1/15; Stage 3 cells 1–2/15; all no-model controls 0/30. The oracle-simulator MPC reaches the goals, so the
+  learned model is the bottleneck (model exploitation under contact).
+- Teacher contact prior: no effect on coverage or success → removed from the recommended pipeline.
+- Transfer jaw → apple: censored (no arm above 3 successes); exploration-efficiency transfer could not be read from MPC success at this model quality.
+- Box as effector: flips rarely in play (14 vs 93 for the jaw in 10 000 ticks) because its wide end face overhangs the cube; its world model
+  is not better than persistence (the cube barely moves under the box).

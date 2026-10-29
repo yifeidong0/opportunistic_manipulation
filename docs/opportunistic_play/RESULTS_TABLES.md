@@ -1,4 +1,4 @@
-Generated from `artifacts/opportunistic-play/data/metrics.json` (commit 65bb376).
+Generated from `artifacts/opportunistic-play/data/metrics.json` (commit d0a6fef).
 
 ### Play (goal-free) per condition
 
@@ -49,16 +49,24 @@ Generated from `artifacts/opportunistic-play/data/metrics.json` (commit 65bb376)
 | cell | SR@30° k/n [Wilson 95 %] | SR@15° | yaw-90 | yaw-180 | flip-90 | median start → final → best (°) | median time to success | safety stops |
 |---|---|---|---|---|---|---|---|---|
 | s1 / jaw_no_step_cem | 1/30 = 3 % [1 %, 17 %] | 0/30 | 1/10 | 0/10 | 0/10 | 90 → 106 → 90 | 3.8 s | 6 |
-| s1 / jaw_no_step_cem_h30 | not run | | | | | | | |
+| s1 / jaw_no_step_cem_h30 | 0/30 = 0 % [-0 %, 11 %] | 0/30 | 0/10 | 0/10 | 0/10 | 90 → 91 → 90 | — | 4 |
 | s1 / jaw_no_step_cem_teacher | 0/30 = 0 % [-0 %, 11 %] | 0/30 | 0/10 | 0/10 | 0/10 | 90 → 96 → 89 | — | 2 |
+| s1 / jaw_no_step_oracle | not run | | | | | | | |
 | s1 / jaw_no_step_persistence | 0/30 = 0 % [-0 %, 11 %] | 0/30 | 0/10 | 0/10 | 0/10 | 90 → 90 → 90 | — | 1 |
+| s1 / jaw_no_step_plaympc | not run | | | | | | | |
 | s1 / jaw_no_step_random | 0/30 = 0 % [-0 %, 11 %] | 0/30 | 0/10 | 0/10 | 0/10 | 90 → 90 → 90 | — | 0 |
 | s1 / jaw_no_step_static | 0/30 = 0 % [-0 %, 11 %] | 0/30 | 0/10 | 0/10 | 0/10 | 90 → 90 → 90 | — | 0 |
-| s2 / apple_no_step_sep | not run | | | | | | | |
+| s2 / apple_no_step_plaympc | not run | | | | | | | |
+| s2 / apple_no_step_sep | 1/15 = 7 % [1 %, 30 %] | 0/15 | 1/5 | 0/5 | 0/5 | 90 → 125 → 86 | 14.7 s | 1 |
 | s2 / apple_no_step_shared | 2/15 = 13 % [4 %, 38 %] | 2/15 | 2/5 | 0/5 | 0/5 | 90 → 101 → 84 | 4.0 s | 1 |
-| s2 / apple_no_step_shared_nocontact | not run | | | | | | | |
-| s2 / box_no_step_sep | not run | | | | | | | |
+| s2 / apple_no_step_shared_nocontact | 1/15 = 7 % [1 %, 30 %] | 0/15 | 1/5 | 0/5 | 0/5 | 90 → 117 → 86 | 11.0 s | 3 |
+| s2 / box_no_step_sep | 0/15 = 0 % [-0 %, 20 %] | 0/15 | 0/5 | 0/5 | 0/5 | 90 → 101 → 90 | — | 1 |
 | s2 / box_no_step_shared | 2/30 = 7 % [2 %, 21 %] | 1/30 | 2/10 | 0/10 | 0/10 | 90 → 95 → 88 | 8.8 s | 4 |
+| s3 / apple_no_step_shared6 | not run | | | | | | | |
+| s3 / apple_step_shared6 | 1/15 = 7 % [1 %, 30 %] | 1/15 | 0/5 | 1/5 | 0/5 | 90 → 91 → 63 | 7.8 s | 4 |
+| s3 / jaw_no_step_shared6 | 1/15 = 7 % [1 %, 30 %] | 0/15 | 0/5 | 0/5 | 1/5 | 90 → 94 → 74 | 8.0 s | 4 |
+| s3 / jaw_step_random | 0/15 = 0 % [-0 %, 20 %] | 0/15 | 0/5 | 0/5 | 0/5 | 90 → 90 → 90 | — | 0 |
+| s3 / jaw_step_shared6 | 1/15 = 7 % [1 %, 30 %] | 1/15 | 1/5 | 0/5 | 0/5 | 90 → 95 → 83 | 6.2 s | 0 |
 
 ### Transfer jaw → apple (no step)
 
@@ -66,6 +74,7 @@ Generated from `artifacts/opportunistic-play/data/metrics.json` (commit 65bb376)
 |---|---|---|---|---|---|
 | wm_only | 0 | 10000 | 3/30 = 10 % [3 %, 26 %] | — | done (zero-shot, OOD) |
 | wm_only | 1000 | 11000 | not run | | not_run |
-| archive_only | 2500 | 2500 | not run | | not_run |
+| archive_only | 2500 | 2500 | 1/15 = 7 % [1 %, 30 %] | 3.7 | done |
 | both | 2500 | 12500 | 1/15 = 7 % [1 %, 30 %] | 3.7 | done |
-| wm_only | 2500 | 12500 | not run | | not_run |
+| scratch | 2500 | 2500 | not run | | not_run |
+| wm_only | 2500 | 12500 | 2/15 = 13 % [4 %, 38 %] | 2.5 | done |
