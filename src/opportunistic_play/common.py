@@ -112,11 +112,26 @@ def manifest(cfg: dict, **extra) -> dict:
     return m
 
 
+def _sanitize(o):
+    """NaN / inf are not valid JSON (browsers refuse the whole file): replace by None."""
+    if isinstance(o, float):
+        return None if (o != o or o in (float("inf"), float("-inf"))) else o
+    if isinstance(o, dict):
+        return {k: _sanitize(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_sanitize(v) for v in o]
+    if isinstance(o, np.ndarray):
+        return _sanitize(o.tolist())
+    if isinstance(o, (np.floating, np.integer)):
+        return _sanitize(o.item())
+    return o
+
+
 def dump_json(obj, path):
     path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
     with open(tmp, "w") as f:
-        json.dump(obj, f, indent=1, default=_json_default)
+        json.dump(_sanitize(obj), f, indent=1, default=_json_default, allow_nan=False)
     os.replace(tmp, path)
 
 

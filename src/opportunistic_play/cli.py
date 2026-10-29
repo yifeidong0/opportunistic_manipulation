@@ -163,7 +163,7 @@ def main(argv=None):
     p.add_argument("--id-onehot", action="store_true"); p.add_argument("--replay", nargs="*", default=[]); p.add_argument("--init", default=None); p.set_defaults(fn=cmd_train)
     p = sub.add_parser("eval-mpc"); p.add_argument("--checkpoint", default=None); p.add_argument("--effector", required=True); p.add_argument("--fixture", default="no_step")
     p.add_argument("--archive", default=None); p.add_argument("--eval-seeds", type=int, default=10); p.add_argument("--out", required=True); p.add_argument("--config", default=None)
-    p.add_argument("--policy", default="cem", choices=["cem", "random", "static"]); p.add_argument("--persistence", action="store_true"); p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--policy", default="cem", choices=["cem", "random", "static", "oracle"]); p.add_argument("--persistence", action="store_true"); p.add_argument("--seed", type=int, default=0)
     p.add_argument("--max-actions", type=int, default=None); p.add_argument("--video-every", type=int, default=0); p.add_argument("--horizon", type=int, default=None)
     p.add_argument("--candidates", type=int, default=None); p.add_argument("--label", default=None); p.add_argument("--record-trials", type=int, default=2)
     p.add_argument("--object", default=None); p.add_argument("--fixtures", default=None); p.set_defaults(fn=cmd_eval)

@@ -120,3 +120,26 @@ class StaticPolicy:
 
     def plan(self, m, agg, modes, R_goal, eff_index=0):
         return np.zeros((2, 7), np.float32), dict(J=np.nan, th_pred=None, disagreement=np.nan)
+
+
+class SimOracleModel:
+    """DIAGNOSTIC ONLY (never the headline method): the real simulator used as the 'model' inside CEM, to measure what the planner's
+    proposals can physically achieve when prediction error is zero. Rolls each candidate out in the live env from a saved state
+    and restores the state afterwards. Same rollout API as the ensemble (no disagreement)."""
+
+    def __init__(self, env, obj):
+        self.env, self.u, self.obj = env, env.unwrapped, obj; self.n_members = 1; self.edge = obj.size
+
+    def rollout(self, state, actions):
+        import torch
+        from opportunistic_play.common import wxyz_to_R
+        A = np.asarray(actions, np.float32); K, H, _ = A.shape
+        saved = self.env.unwrapped.get_state_dict()
+        cR = np.zeros((K, H, 3, 3)); cp = np.zeros((K, H, 3)); tp = np.zeros((K, H, 3)); contact = np.zeros((K, H))
+        for k in range(K):
+            self.env.unwrapped.set_state_dict(saved)
+            for h in range(H):
+                self.env.step(torch.as_tensor(A[k, h])[None]); m = self.u.measure()
+                cR[k, h] = wxyz_to_R(m["q"]).as_matrix(); cp[k, h] = m["p"]; tp[k, h] = m["tcp_p"]; contact[k, h] = float(any(c["pair"] == "robot" for c in m["contacts"]))
+        self.env.unwrapped.set_state_dict(saved)
+        return dict(cube_R=cR, cube_p=cp, tcp_p=tp, disagreement=np.zeros((K, H)), disagreement_p=np.zeros((K, H)), contact_prob=contact, modes=np.zeros((K, H, 3), int))

@@ -110,7 +110,8 @@ drop + 0.5·ensemble disagreement/0.1 rad + 2·predicted effector–object dista
 approach shaping: it only breaks ties when no candidate is predicted to move the object). In rollouts the TCP pose is advanced
 kinematically from the commanded delta (realized fraction 0.6); the object state comes from the learned ensemble. Closed loop: real state → CEM over the learned ensemble → execute 2 real ticks → repeat;
 the simulator is never called inside planning. Diagnostics: random-candidate policy (same proposals, no model), static policy,
-persistence-model MPC.
+persistence-model MPC, and an **oracle-simulator MPC** (the live simulator rolled out from a saved state as the model, 16 candidates × 2
+iterations; separately labelled upper bound on what the proposals and search can physically achieve — never the headline method).
 
 ## 8. Transfer (`transfer/sample_efficiency.py`)
 Source jaw → target apple (box optional): arms `both` (jaw archive semantic bins + jaw WM init, apple fine-tuning with balanced jaw

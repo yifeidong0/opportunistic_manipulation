@@ -20,7 +20,7 @@ from opportunistic_play.envs.effectors import EFFECTOR_IDS, EffectorGeometry
 from opportunistic_play.envs.robot_controller import DT, SafetyMonitor
 from opportunistic_play.play.candidate_generator import CandidateGenerator
 from opportunistic_play.play.collector import rest_quats
-from opportunistic_play.planning.cem_mpc import CEMPlanner, RandomCandidatePolicy, StaticPolicy
+from opportunistic_play.planning.cem_mpc import CEMPlanner, RandomCandidatePolicy, SimOracleModel, StaticPolicy
 
 GOAL_CLASSES = {
     "yaw90": [("z", 90.0), ("z", -90.0)],
@@ -73,6 +73,9 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
         if policy == "cem":
             pl = CEMPlanner(wm, g, gen, archive, edge, u.step_geometry(), cfg=planner_cfg, rng=np.random.default_rng(seed * 1000 + ti), mask_jaw=mask,
                             record_candidates=ti < record_candidates_trials)
+        elif policy == "oracle":        # diagnostic upper bound: real simulator as the model, small CEM budget
+            pl = CEMPlanner(SimOracleModel(env, obj), g, gen, archive, edge, u.step_geometry(), cfg=dict(planner_cfg or {}, candidates=16, iterations=2, w_U=0.0),
+                            rng=np.random.default_rng(seed * 1000 + ti), mask_jaw=mask, record_candidates=False)
         elif policy == "random":
             pl = RandomCandidatePolicy(gen, archive, np.random.default_rng(seed * 1000 + ti), mask_jaw=mask)
         else:

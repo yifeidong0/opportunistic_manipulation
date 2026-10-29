@@ -41,7 +41,7 @@ section{padding-block:40px 8px;border-top:1px solid var(--line)}
 section:first-of-type{border-top:0}
 .hero{padding-block:40px 24px}
 .hero .grid{display:grid;grid-template-columns:1fr;gap:24px}
-@media (min-width:900px){.hero .grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}}
+@media (min-width:900px){.hero .grid{grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);align-items:center}}
 .tag{font-family:var(--display);font-size:clamp(18px,2.2vw,24px);color:var(--ink2);font-style:italic;margin:.2em 0 .8em}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .btn{display:inline-block;border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:4px;font-size:14px}
@@ -49,7 +49,12 @@ section:first-of-type{border-top:0}
 figure{margin:0}
 figcaption{font-size:13px;color:var(--ink2);margin-top:6px;max-width:none}
 video,img{max-width:100%;display:block;border-radius:4px;background:var(--bg2)}
-.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.media-grid.wide{grid-template-columns:repeat(auto-fill,minmax(440px,1fr))}
+details.more{border-left:2px solid var(--line);padding:4px 12px;margin:10px 0;color:var(--ink2);font-size:15px}
+details.more summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
+details.more p,details.more li{max-width:80ch}
+.lead{font-size:16px;max-width:80ch;margin:0 0 12px}
 .pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;letter-spacing:.02em;border:1px solid var(--line);color:var(--ink2);background:var(--bg2)}
 .pill.real{border-color:var(--good);color:var(--good)}
 .pill.pred{border-color:var(--teacher);color:var(--teacher)}
@@ -120,7 +125,7 @@ input[type=range]{width:100%}
       <div class="eyebrow">Simulation feasibility study · xArm7 + parallel jaw · YCB sugar box · YCB apple</div>
       <h1>Opportunistic Manipulation</h1>
       <p class="tag">Learning what simple effectors can do through contact-rich play.</p>
-      <p>Given an effector that is <em>prescribed</em> (a bare parallel jaw, or a YCB box or apple held rigidly in that jaw), can a robot discover contact-rich movements that reorient a six-colour cube the way a multifingered hand would, from goal-free play, one shared world model, and model-predictive control, and how much of that contact knowledge transfers to an effector it has never held?</p>
+      <p class="lead">Can a prescribed simple effector (bare jaw, held YCB box, held YCB apple) learn to reorient an object from goal-free play, one shared world model and MPC, and does that knowledge transfer to an effector it never held?</p>
       <p class="mono" style="color:var(--ink2);font-size:14px">goal-free contact play → geometry-conditioned world model → CEM-MPC (goal enters only here)</p>
       <div class="btns">
         <a class="btn primary" href="#results">Measured results</a>
@@ -144,6 +149,8 @@ input[type=range]{width:100%}
 <section id="question">
   <div class="eyebrow">Research question</div>
   <h2>One falsifiable hypothesis, and how it differs from PlayPolicy</h2>
+  <p class="lead"><strong>Hypothesis.</strong> Contact-transition knowledge collected by one simple effector (object poses reached, where and how the object was touched, what it did) improves exploration efficiency and MPC success of a <em>geometrically incompatible</em> effector on the same object. Falsified if the jaw-pretrained archive and model give no gain over apple play from scratch at matched apple budgets.</p>
+  <details class="more"><summary>Full statement and the PlayPolicy comparison</summary>
   <p><strong>Hypothesis.</strong> Object-centric contact-transition knowledge (where on the cube, which contact pair, which contact mode, what the cube did) collected by one simple effector improves the exploration efficiency and the downstream model-predictive success of a <em>geometrically incompatible</em> effector on the same object, when the knowledge is stored as cube-surface coverage bins and a geometry-conditioned dynamics model rather than as motions.</p>
   <p><strong>Falsified if</strong> a jaw-pretrained archive and world model give no measurable gain in apple sample efficiency over apple play from scratch at matched apple interaction budgets, or if pooled training does not beat per-effector models at matched per-effector data.</p>
   <div class="dist">
@@ -153,6 +160,7 @@ input[type=range]{width:100%}
     <div class="card"><h4>This study · Contact-guided play across simple effectors</h4>
       <ul><li>No human or multifinger demonstrations needed: play is driven by novelty of <em>object-centric contact transitions</em>; a multifinger teacher is an optional, decaying density over where/how the cube was touched</li><li>One small state-based ensemble shared across effectors, conditioned on effector surface geometry and contact tokens</li><li>Effectors are prescribed (jaw, held box, held apple); the robot never chooses one; a low step is an optional extrinsic contact</li><li>The tested claim: transfer of contact-transition knowledge between incompatible effector geometries</li></ul></div>
   </div>
+  </details>
 </section>
 
 <section id="pipeline">
@@ -208,7 +216,7 @@ input[type=range]{width:100%}
 <section id="stages">
   <div class="eyebrow">Experimental matrix</div>
   <h2>Three substages, one prescribed effector per run</h2>
-  <p>Stage 1 asks whether a bare jaw plus the table can reorient the cube at all. Stage 2 adds two physically different held effectors and a pooled world model. Stage 3 adds an optional 15 mm step as extrinsic contact, giving a 3 × 2 factorial. No run ever switches effector; the <em>dataset</em> spans effectors, an <em>execution episode</em> does not.</p>
+  <p class="lead">Stage 1: bare jaw. Stage 2: jaw, held box, held apple with a pooled model. Stage 3: the same three with and without a 15 mm step. One effector per run; the dataset spans effectors, an episode never does.</p>
   <div class="tabs" id="stage-tabs"><button class="on" data-s="s1">Stage 1 · jaw, no step</button><button data-s="s2">Stage 2 · jaw / box / apple</button><button data-s="s3">Stage 3 · × step</button></div>
   <div id="stage-body"></div>
 </section>
@@ -224,9 +232,12 @@ input[type=range]{width:100%}
       <div class="stat" id="cube-stat"></div>
     </div>
     <div>
+      <p class="lead">One rigid 57 mm body; face colours mark the body axes, goals are full SO(3) orientations (top + front colour), success is error ≤ 30° held 0.3 s. Drag the cube; pick a goal class to see the target as a ghost.</p>
+      <details class="more"><summary>Colour map, metric and goal classes</summary>
       <p>One rigid body, 57 mm edge, 100 g, friction 0.6. Body-frame axes map to colours: <b style="color:var(--red)">+x red</b>, <b style="color:var(--orange)">−x orange</b>, <b style="color:var(--blue)">+y blue</b>, <b style="color:var(--green)">−y green</b>, <b>+z white</b>, <b style="color:var(--yellow)">−z yellow</b>. Opposite pairs white/yellow, red/orange, blue/green. The 3 × 3 stickers and grid are visual only; the physics object is a single box.</p>
       <p>A goal is a full world orientation <code>R_goal</code>, described by its top and front colour (front = the face toward world −y, the camera side). The error is the geodesic angle on SO(3) and is <em>not</em> quotiented by the cube's 24 symmetries: a 90° yaw of a white-up cube counts as 90° although white still faces up. Success: error ≤ 30° (secondary ≤ 15°) held for 0.3 s with the cube on the table.</p>
       <p>Drag the cube to orbit it; the readout shows which colour is up and which is in front. Pick a goal class and show the ghost to see the target orientation relative to the current pose: yaw-90 and yaw-180 keep the top colour, flip-90 brings a side colour on top.</p>
+      </details>
       <div class="media-grid" id="cube-renders"></div>
       <p class="note">Rendered simulation screenshots of the actual scene before any learning (gate G0). The white face is up and green faces the camera in the default start pose, matching the map above.</p>
       <div id="g0-diag"></div>
@@ -237,7 +248,12 @@ input[type=range]{width:100%}
 <section id="play">
   <div class="eyebrow">Goal-free play</div>
   <h2>Exploration that covers as many cube poses as possible</h2>
+  <p class="lead">Play is goal-free: it seeks new object poses, new resting-state transitions (flips), new object–fixture contacts and new object–effector–environment configurations. v1 (contact bins only) never flipped the cube; v2 does.</p>
+  <h3>Highlights: flips and fixture use discovered in play</h3>
+  <div class="media-grid wide" id="highlight-videos"></div>
+  <details class="more"><summary>How candidates are generated and scored</summary>
   <p>The play controller's primary drive is object-pose coverage: visit new cube orientations (face down × 15° yaw bins × tilt, 144 flat bins), new resting states (24) and new resting-state transitions (flips). It proposes short action sequences from generic motion families usable with any effector geometry (approach a cube patch and push or press, press-and-drag over a top edge, tangential and radial pushes, twists, sweeps, retract-and-recontact, perturbed archived snippets, bounded random). Each candidate declares the qualitative cube outcome it should produce (push, yaw, flip toward a given face) from geometry alone; its score is the archive novelty of that expected pose plus contact-bin novelty, and once an ensemble exists the predicted end pose, predicted response bins and ensemble disagreement. A chosen motion is kept as an intention until it completes. Free-space motion earns nothing. Contact modes are <em>inferred</em> from kinematics and normal impulses, not measured with tactile sensing. The first version of this objective (contact bins only, no press-drag) never flipped the cube in 10 000 ticks per condition; it is kept as a baseline.</p>
+  </details>
   <figure id="fig-pose" style="margin-bottom:18px"></figure>
   <div class="two">
     <figure><div class="chart" id="occ-chart"></div><figcaption id="occ-cap"></figcaption></figure>
@@ -248,8 +264,6 @@ input[type=range]{width:100%}
     <figure id="fig-modes"></figure>
   </div>
   <figure id="fig-teacher" style="margin-top:18px"></figure>
-  <h3 style="margin-top:22px">Highlights: flips and fixture use discovered in play</h3>
-  <div class="media-grid" id="highlight-videos"></div>
   <h3 style="margin-top:22px">Play clips (real physics, goal-free)</h3>
   <div class="media-grid" id="play-videos"></div>
 </section>
@@ -257,7 +271,7 @@ input[type=range]{width:100%}
 <section id="wm">
   <div class="eyebrow">World model</div>
   <h2>Predicted versus real cube orientation</h2>
-  <p>Open-loop rollouts of the ensemble along a logged play episode, with the logged actions. Left: the real cube. Right: the ensemble-mean prediction, with each member's orientation as a thin ghost. The readout gives the rotation error per step. Clips are from the training distribution of each model and are illustrations; the held-out numbers are in the chart.</p>
+  <p class="lead">Left: real cube along a logged play episode. Right: the ensemble's open-loop prediction from the same actions (members as ghosts). Slide through the 15 steps; held-out numbers are in the chart below.</p>
   <div class="tabs" id="wm-tabs"></div>
   <div class="cubewrap" style="grid-template-columns:1fr">
     <div class="two">
@@ -275,7 +289,8 @@ input[type=range]{width:100%}
 <section id="mpc">
   <div class="eyebrow">Planning</div>
   <h2>One replanning step: propose, predict, score, execute</h2>
-  <p>Recorded from the closed-loop evaluation: at each replanning step the CEM population is seeded from archived play snippets, geometry-feasible contact candidates and perturbations of the previous solution; the ensemble predicts every candidate's cube trajectory; the cost is the minimum predicted orientation error over the 1.5 s horizon plus hold, action, risk and uncertainty terms; the first two actions of the best candidate are executed in the real simulator. The plot shows the five best candidates' <em>predicted</em> error curves at the selected step, the chosen one, and the <em>real</em> error that followed.</p>
+  <p class="lead">Recorded replanning steps: dashed = predicted error of the five best candidates, blue = chosen, green = what really happened. Slide through the steps; the clip is the same trial.</p>
+  <details class="more"><summary>How a replanning step works</summary><p>The CEM population is seeded from archived play snippets, geometry-feasible contact candidates and perturbations of the previous solution; the ensemble predicts every candidate's object trajectory; the cost is the minimum predicted orientation error over the 1.5 s horizon plus hold, action, risk, uncertainty and approach-shaping terms; the first two actions of the best candidate are executed in the real simulator, then the loop repeats.</p></details>
   <div class="tabs" id="mpc-tabs"></div>
   <div class="two">
     <figure><div class="chart" id="mpc-chart"></div><figcaption id="mpc-cap"></figcaption></figure>
@@ -287,23 +302,23 @@ input[type=range]{width:100%}
 <section id="results">
   <div class="eyebrow">Results</div>
   <h2>Closed-loop success in the real simulator, with the controls</h2>
-  <p>30 trials per cell (10 fixed held-out starts × yaw-90, yaw-180, flip-90), 150 actions (15 s) each. Bars are SR@30° with Wilson 95 % intervals. These are exploratory rates; no statistical significance is claimed at n = 30.</p>
+  <p class="lead">30 held-out trials per cell (10 starts × yaw-90 / yaw-180 / flip-90), 150 actions each; bars show SR@30° with Wilson 95 % intervals. Exploratory rates, no significance claims.</p>
   <figure><div class="chart" id="sr-chart"></div><figcaption id="sr-cap"></figcaption></figure>
-  <h3 style="margin-top:22px">All evaluated cells</h3>
-  <div class="tbl" id="res-table"></div>
+  <details class="more"><summary>All evaluated cells (table)</summary><div class="tbl" id="res-table"></div></details>
   <h3 style="margin-top:22px">Critical comparisons</h3>
   <div class="three" id="ablation-cards"></div>
   <h3 style="margin-top:22px">Transfer: jaw → apple at matched apple budgets</h3>
-  <p>The primary figure of the study. x-axis: apple play ticks (new-effector interactions). Pretrained arms additionally consumed the 10 000 jaw ticks shown as source cost. n = 0 is a zero-shot, out-of-distribution diagnostic, not an in-distribution result.</p>
+  <p class="lead">Primary figure: apple success vs apple play ticks; pretrained arms also used 10 000 jaw ticks. n = 0 is a zero-shot diagnostic, not in-distribution.</p>
   <figure><div class="chart" id="tr-chart"></div><figcaption id="tr-cap"></figcaption></figure>
   <h3 style="margin-top:22px">Evaluation clips</h3>
-  <div class="media-grid" id="eval-videos"></div>
+  <div class="media-grid wide" id="eval-videos"></div>
 </section>
 
 <section id="failures">
   <div class="eyebrow">Failures and limitations</div>
   <h2>What did not work, and what this study cannot say</h2>
   <div id="failure-text"></div>
+  <details class="more"><summary>Limitations</summary>
   <ul>
     <li><b>Simulation only.</b> CPU PhysX, convex-hull collision for the held YCB objects (the apple's stem dimple is lost), rigid attachment by a fixed joint. Nothing here establishes sim-to-real transfer.</li>
     <li><b>Inferred contact modes.</b> PhysX reports normal impulses only; sticking/sliding/pivoting/rolling are kinematic inferences with a confidence; ambiguous frames are labelled unknown and excluded from high-confidence coverage.</li>
@@ -311,12 +326,14 @@ input[type=range]{width:100%}
     <li><b>Data budgets are small</b> (6 000–10 000 ticks per condition, one play seed); comparisons use one training seed unless stated. Unrun ablations are marked as such.</li>
     <li><b>The shared model sees three times the total data</b> of a separate model; the matched quantity is per-effector data, and the transfer experiment reports both new-effector and total interactions.</li>
   </ul>
+  </details>
 </section>
 
 <section id="repro">
   <div class="eyebrow">Reproduce</div>
   <h2>Commands, paths and provenance</h2>
   <div class="kv" id="prov"></div>
+  <details class="more"><summary>Commands</summary>
   <pre id="cmds">source ~/miniconda3/etc/profile.d/conda.sh && conda activate opman && export PYTHONPATH=src
 python -m opportunistic_play.cli inspect
 python -m opportunistic_play.cli smoke --config src/opportunistic_play/configs/stage1_jaw.yaml
@@ -333,6 +350,7 @@ python -m pytest src/opportunistic_play/tests -q
 python -m opportunistic_play.cli viewer --effector apple --fixture step
 python -m opportunistic_play.cli viewer --effector jaw --policy mpc --checkpoint results/oplay/s1/wm_jaw_no_step --archive results/oplay/s1/ds_jaw_no_step/archive.json
 python -m opportunistic_play.cli wm-rollout --checkpoint results/oplay/s1/wm_jaw_no_step --dataset results/oplay/s1/ds_jaw_no_step --episode 40 --t0 30 --out results/oplay/rollouts/demo</pre>
+  </details>
   <h3>References</h3>
   <ul>
     <li>B. He, Y. Dou, Y. Aloimonos, J. Malik, A. Sharma, R. Liu. <i>PlayPolicy: Dexterity from Supervised Play</i>. arXiv:2610.22340, 2026. <a href="https://arxiv.org/abs/2610.22340" target="_blank" rel="noopener">arxiv.org/abs/2610.22340</a> · <a href="https://play-policy.github.io/" target="_blank" rel="noopener">play-policy.github.io</a></li>
@@ -346,7 +364,7 @@ python -m opportunistic_play.cli wm-rollout --checkpoint results/oplay/s1/wm_jaw
 <section id="faq" class="faq">
   <div class="eyebrow">FAQ</div>
   <h2>Questions a reviewer would ask</h2>
-  <details open><summary>Is this just PlayPolicy with a gripper?</summary><p>The skeleton play → world model → MPC is the same and is not claimed as novel. The tested difference is (i) play driven by object-centric contact-transition novelty with no demonstrations, (ii) one geometry- and contact-conditioned model shared across incompatible effectors, (iii) a measured transfer curve from one effector's play to another, and (iv) prescribed simple effectors with an optional extrinsic contact. If the transfer curve shows no gain, that is the result.</p></details>
+  <details><summary>Is this just PlayPolicy with a gripper?</summary><p>The skeleton play → world model → MPC is the same and is not claimed as novel. The tested difference is (i) play driven by object-centric contact-transition novelty with no demonstrations, (ii) one geometry- and contact-conditioned model shared across incompatible effectors, (iii) a measured transfer curve from one effector's play to another, and (iv) prescribed simple effectors with an optional extrinsic contact. If the transfer curve shows no gain, that is the result.</p></details>
   <details><summary>Does the robot pick the best tool?</summary><p>No. Each run is assigned one effector and one fixture condition. There is no tool selection, switching or optimisation anywhere in these experiments.</p></details>
   <details><summary>Does play ever see the goal?</summary><p>No. The play modules contain no goal, reward or orientation target (checked by a unit test that scans the source). The goal enters only in the MPC cost. Evaluation starts and goals are a fixed set never used during play.</p></details>
   <details><summary>Could the world model cheat with future contacts?</summary><p>Its inputs are the current state, the action, the effector surface points and the current observed contact tokens. During rollouts the next tokens are derived from the predicted geometry and predicted modes; the simulator is never queried during planning (unit test).</p></details>
@@ -429,26 +447,28 @@ const effOf=n=>n.split('_')[0]; const fixOf=n=>n.includes('no_step')?'no step':'
   cards.append(el('div',{class:'card'},el('h4',{},'Gate G1 · exploration'),el('p',{class:'stat'},g1)));
   cards.append(el('div',{class:'card'},el('h4',{},'Gate G2 · learned planning'),el('p',{class:'stat'},g2)));
   cards.append(el('div',{class:'card'},el('h4',{},'Gate G4 · transfer jaw → apple'),el('p',{class:'stat'},g4)));
-  const vt=$('#verdict-text');vt.innerHTML=`<p><b>Promising direction, with a clear boundary.</b> Contact-targeted goal-free play is far more informative than random motion (G1 passes by an order of magnitude in contact-bin coverage). Whether the learned ensemble turns that data into closed-loop reorientation (G2), whether pooling across effectors helps (G3), and whether jaw play transfers to the apple (G4) are read from the measured cells below as they complete; unfinished cells say "not run". The biggest novelty threat is PlayPolicy's play → world model → MPC skeleton: only the cross-effector transfer result distinguishes this study. The main implementation risk is model exploitation by CEM (predicted success without real success), which the predicted-vs-real traces in the MPC section expose directly.</p>`;
+  const vt=$('#verdict-text');vt.innerHTML=`<p><b>Promising, with a clear boundary.</b> Pose-coverage play flips the cube and covers most orientations where contact-bin play and random motion never did; whether the learned model turns that into closed-loop reorientation (G2), whether pooling helps (G3) and whether jaw play transfers to the apple (G4) is read from the measured cells below. Novelty threat: the PlayPolicy skeleton (play, world model, MPC); only cross-effector transfer distinguishes this study.</p>`;
 })();
 
 // ---------- stages
 function stageCard(s,cond){const p=play(s,cond);const eff=effOf(cond);const evs=Object.entries(st[s].eval||{}).filter(([k,v])=>k.startsWith(cond)&&v.status==='done');const wms=Object.entries(st[s].wm||{}).filter(([k,v])=>v.status==='done'&&(k.includes(cond)||k.startsWith('shared')));
   const c=el('div',{class:'card'});c.append(el('h4',{},el('span',{style:'color:'+COL[eff]},eff),` · ${fixOf(cond)}`));
   if(!p){c.append(el('p',{class:'stat'},el('span',{class:'pill notrun'},'play not run')));return c;}
+  const evv0=(MD.eval_videos||{});const evlist=Object.entries(evv0).filter(([k])=>k.startsWith(`${s}/${cond}`)).flatMap(([k,v])=>v);const evclip=evlist.find(v=>v.success)||evlist[0];
+  const pv0=(MD.play_videos||{})[`${s}/${cond}`];const clip=evclip||(pv0&&pv0[0]);
+  if(clip){c.append(el('figure',{},el('video',{src:clip.src,poster:clip.poster||'',controls:'',autoplay:'',muted:'',loop:'',playsinline:'',preload:'metadata'}),el('figcaption',{},el('span',{class:'pill '+(evclip?(evclip.success?'ok':'fail'):'real')},evclip?(evclip.success?'MPC success':'MPC failure'):'goal-free play'),' ',clip.caption)));}
   c.append(el('p',{class:'stat'},`play: ${p.ticks} ticks · contact ${pct(p.contact_frac)} · ${p.flips||0} flips (${fmt(p.flips_per_1k,1)} / 1k ticks) · ${p.so3_coverage_flat!=null?pct(p.so3_coverage_flat)+' of 144 orientation bins':''} · ${p.n_rest_states!=null?p.n_rest_states+'/24 resting states':''} · ${p.archive.n_cov_bins} contact bins · ${fmt(p.cube_rotation_deg_per_1k,0)}° cube rotation / 1k ticks · resets ${Object.entries(p.resets).map(([k,v])=>k+' '+v).join(', ')}`));
   for(const[k,w] of wms){const h=w.heldout&&w.heldout.by_condition&&w.heldout.by_condition[`${eff}/${cond.replace(eff+'_','')}`];const o=w.heldout&&w.heldout.overall;c.append(el('p',{class:'stat'},`WM ${k}: held-out 5-step rot err ${h?fmt(h.rot_deg_h5):o?fmt(o.rot_deg_h5.mean):'—'}° (persistence ${w.persistence?fmt(w.persistence.rot_deg_h5):'—'}°)`));}
   if(!evs.length)c.append(el('p',{class:'stat'},el('span',{class:'pill notrun'},'MPC evaluation not run')));
   for(const[k,e] of evs){const o=e.summary.overall;c.append(el('p',{class:'stat'},el('span',{class:'pill '+(o.sr30>0?'real':'')},k.replace(cond+'_','')),` SR@30° ${o.k30}/${o.n} = ${pct(o.sr30)} [${pct(o.sr30_ci[0])}, ${pct(o.sr30_ci[1])}] · SR@15° ${o.k15}/${o.n} · median final ${fmt(o.median_final_deg,0)}° (start ${fmt(o.median_th0_deg,0)}°)`));}
-  const pv=(MD.play_videos||{})[`${s}/${cond}`];if(pv&&pv.length){const v=el('video',{src:pv[0].src,poster:pv[0].poster||'',controls:'',muted:'',loop:'',playsinline:'',preload:'none'});c.append(el('figure',{},v,el('figcaption',{},el('span',{class:'pill real'},'real physics'),' ',pv[0].caption)));}
   return c;}
 function renderStage(s){const body=$('#stage-body');body.innerHTML='';const conds={s1:['jaw_no_step'],s2:['jaw_no_step','box_no_step','apple_no_step'],s3:['jaw_no_step','jaw_step','box_no_step','box_step','apple_no_step','apple_step']}[s];const intro={s1:'Can simple jaw / table interaction generate useful reorientation at all? Goal-free play with the bare jaw → jaw world model → CEM-MPC on yaw-90, yaw-180 and flip-90.',s2:'Three physically different effectors collect their own goal-free data under identical rules (Stage 1 jaw data is reused). One shared geometry-conditioned model is compared with per-effector models, in-distribution for each effector.',s3:'The same three effectors with and without a 15 mm step. Both fixture conditions have real play data; the shared six-condition model is evaluated on every cell. Question: does the step create distinct contact transitions and new feasible goal classes?'}[s];
-  body.append(el('p',{},intro));if(!st[s]||st[s].status!=='done'){body.append(el('p',{},el('span',{class:'pill notrun'},'stage not run')));return;}const g=el('div',{class:'three'});for(const c of conds)g.append(stageCard(s,c));body.append(g);}
+  body.append(el('details',{class:'more'},el('summary',{},'What this stage asks'),el('p',{},intro)));if(!st[s]||st[s].status!=='done'){body.append(el('p',{},el('span',{class:'pill notrun'},'stage not run')));return;}const g=el('div',{class:'three'});for(const c of conds)g.append(stageCard(s,c));body.append(g);}
 document.querySelectorAll('#stage-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#stage-tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderStage(b.dataset.s);});renderStage('s1');
 
 // ---------- play section
-(function(){const series=[];const seen=new Set();for(const s of ['s1','s2','s3']){if(!st[s]||st[s].status!=='done')continue;for(const[n,p]of Object.entries(st[s].play)){if(!p.occupancy_curve||seen.has(s+n))continue;seen.add(s+n);const eff=effOf(n);const isT=n.includes('teacher');const col=p.occupancy_curve[0].length>=5?4:1;series.push({name:`${s} ${n.replace(/_/g,' ')}`,color:isT?COL.teacher:COL[eff],dash:n.endsWith('_step')?'6 4':'none',pts:p.occupancy_curve.map(h=>[h[0],h[col]])});}}
-  const a0=M.ablations&&M.ablations.A0_random_walk_jaw;if(a0&&a0.occupancy_curve){const col=a0.occupancy_curve[0].length>=5?4:1;series.push({name:'A0 TCP random walk (jaw)',color:COL.random,dash:'2 3',width:2.5,pts:a0.occupancy_curve.map(h=>[h[0],h[col]])});}
+(function(){const series=[];const seen=new Set();for(const s of ['s1','s2','s3']){if(!st[s]||st[s].status!=='done')continue;for(const[n,p]of Object.entries(st[s].play)){if(!p.occupancy_curve||!p.occupancy_curve.length||seen.has(s+n))continue;seen.add(s+n);const eff=effOf(n);const isT=n.includes('teacher');const col=(p.occupancy_curve[0]||[]).length>=5?4:1;series.push({name:`${s} ${n.replace(/_/g,' ')}`,color:isT?COL.teacher:COL[eff],dash:n.endsWith('_step')?'6 4':'none',pts:p.occupancy_curve.map(h=>[h[0],h[col]])});}}
+  const a0=M.ablations&&M.ablations.A0_random_walk_jaw;if(a0&&a0.occupancy_curve&&a0.occupancy_curve.length){const col=(a0.occupancy_curve[0]||[]).length>=5?4:1;series.push({name:'A0 TCP random walk (jaw)',color:COL.random,dash:'2 3',width:2.5,pts:a0.occupancy_curve.map(h=>[h[0],h[col]])});}
   if(series.length){lineChart($('#occ-chart'),series,{xl:'play ticks (0.1 s)',yl:'distinct cube orientation bins visited'});$('#occ-cap').textContent='Object-pose coverage: distinct cube orientation bins (face down × 15° yaw × tilt) visited versus play ticks, per condition. Dotted grey: the random-walk control with the same action interface. Contact-bin coverage curves are in the figure below.';}
   // play bars: contact fraction and bins per 1k
   const groups=[];for(const s of ['s1','s2','s3']){if(!st[s]||st[s].status!=='done')continue;for(const[n,p]of Object.entries(st[s].play)){if(p.status==='not_run')continue;groups.push({label:`${s} ${n.replace(/_/g,' ')}`,bars:[{name:'contact fraction',v:p.contact_frac,k:Math.round(p.contact_frac*p.ticks),n:p.ticks,color:n.includes('teacher')?COL.teacher:COL[effOf(n)]}]});}}
@@ -460,7 +480,7 @@ document.querySelectorAll('#stage-tabs button').forEach(b=>b.onclick=()=>{docume
   if(F.mode_transitions)$('#fig-modes').append(el('img',{src:F.mode_transitions,alt:'contact mode transition matrices'}),el('figcaption',{},'Robot–cube contact-mode transition counts (log), inferred labels. Rows: previous mode, columns: current mode.'));
   const hv=$('#highlight-videos');for(const[k,v]of Object.entries(MD.highlights||{})){hv.append(el('figure',{},el('video',{src:v.src,controls:'',muted:'',loop:'',playsinline:'',preload:'metadata'}),el('figcaption',{},el('span',{class:'pill real'},'real physics'),' ',v.caption)));}
   if(!hv.children.length)hv.append(el('p',{class:'note'},'No highlight clips yet.'));
-  const pv=$('#play-videos');for(const[cond,list]of Object.entries(MD.play_videos||{})){for(const v of list){pv.append(el('figure',{},el('video',{src:v.src,poster:v.poster||'',controls:'',muted:'',loop:'',playsinline:'',preload:'none'}),el('figcaption',{},el('span',{class:'pill real'},'real physics'),' ',v.caption)));}}
+  const pv=$('#play-videos');for(const[cond,list]of Object.entries(MD.play_videos||{})){for(const v of list){pv.append(el('figure',{},el('video',{src:v.src,poster:v.poster||'',controls:'',muted:'',loop:'',playsinline:'',preload:'metadata'}),el('figcaption',{},el('span',{class:'pill real'},'real physics'),' ',v.caption)));}}
   if(!pv.children.length)pv.append(el('p',{class:'note'},'No play clips available yet.'));
 })();
 
@@ -507,7 +527,7 @@ document.querySelectorAll('#stage-tabs button').forEach(b=>b.onclick=()=>{docume
   const T=M.transfer&&M.transfer.tr;if(T){const arms={};for(const[k,c]of Object.entries(T)){if(c.eval.status!=='done')continue;const m=k.match(/^(.*)_n(\d+)_s(\d+)$/);if(!m)continue;(arms[m[1]]=arms[m[1]]||[]).push([+m[2],c.eval.summary.overall.sr30,c.eval.summary.overall.sr30_ci]);}
     const cols={both:COL.apple,wm_only:COL.jaw,archive_only:COL.step,scratch:COL.random};const series=Object.entries(arms).map(([a,p])=>{p.sort((x,y)=>x[0]-y[0]);return{name:a.replace('_',' '),color:cols[a]||COL.teacher,pts:p.map(x=>[x[0],x[1]]),err:p.map(x=>x[2]),marks:true};});
     if(series.length){lineChart($('#tr-chart'),series,{xl:'apple play ticks (new-effector interactions); pretrained arms also used 10 000 jaw ticks',yl:'apple SR@30° (30 trials)',ymax:1.05,xmax:5000});$('#tr-cap').textContent='both = jaw archive bins + jaw world model, fine-tuned with balanced jaw replay; wm only = jaw model, empty archive; archive only = jaw bins, model from scratch; scratch = neither. Whiskers: Wilson 95 %.';}else $('#tr-chart').append(el('span',{class:'pill notrun'},'transfer not run'));}else $('#tr-chart').append(el('span',{class:'pill notrun'},'transfer not run'));
-  const evv=$('#eval-videos');for(const[cond,list]of Object.entries(MD.eval_videos||{})){for(const v of list){evv.append(el('figure',{},el('video',{src:v.src,poster:v.poster||'',controls:'',muted:'',loop:'',playsinline:'',preload:'none'}),el('figcaption',{},el('span',{class:'pill '+(v.success?'ok':'fail')},v.success?'success':'failure'),' ',el('span',{class:'pill real'},'real physics'),' ',v.caption)));}}
+  const evv=$('#eval-videos');for(const[cond,list]of Object.entries(MD.eval_videos||{})){for(const v of list){evv.append(el('figure',{},el('video',{src:v.src,poster:v.poster||'',controls:'',muted:'',loop:'',playsinline:'',preload:'metadata'}),el('figcaption',{},el('span',{class:'pill '+(v.success?'ok':'fail')},v.success?'success':'failure'),' ',el('span',{class:'pill real'},'real physics'),' ',v.caption)));}}
   if(!evv.children.length)evv.append(el('p',{class:'note'},'No evaluation clips yet.'));
   // hero media: a success clip if any, else a play clip, labelled
   const hm=$('#hero-media');const allEv=Object.values(MD.eval_videos||{}).flat();const okv=allEv.find(v=>v.success);const anyPlay=Object.values(MD.play_videos||{}).flat()[0];const pick=okv||anyPlay;if(pick){hm.innerHTML='';hm.append(el('video',{src:pick.src,poster:pick.poster||'',controls:'',autoplay:'',muted:'',loop:'',playsinline:''}),el('figcaption',{},el('span',{class:'pill real'},okv?'real closed-loop success':'environment preview: goal-free play, no success demo yet'),' ',pick.caption));}
