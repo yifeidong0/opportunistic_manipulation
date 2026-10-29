@@ -182,7 +182,8 @@ def _init(cfg, barrier=None):
     fx = tag_fixtures(cfg["fixtures"])
     # cfg["env_kw"] (opt-in): extra GCTEnv arguments, e.g. mu / mass_scale for perturbation tests (the controller keeps obj)
     env = gym.make("GCT-v0", obj=cfg["object"], fixtures=fx, effector=env_effector(cfg["effector"]), num_envs=1,
-                   obs_mode="state", control_mode="pd_ee_delta_pose", sim_backend="physx_cpu", render_mode=None, **cfg.get("env_kw", {}))
+                   obs_mode="state", control_mode="pd_ee_delta_pose", sim_backend="physx_cpu", render_mode=None,
+                   render_backend="none", **cfg.get("env_kw", {}))     # the pool never renders: no Vulkan device (physics unchanged)
     _G.update(env=env, eff=Effector(cfg["effector"]), obj=load_object(cfg["object"]), fixtures=fx, barrier=barrier)
 
 

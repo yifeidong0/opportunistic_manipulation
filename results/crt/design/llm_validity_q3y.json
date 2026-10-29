@@ -1,0 +1,110 @@
+{
+ "box_tip|llm_geom_q3y": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 6,
+  "repaired": 1,
+  "errors": [],
+  "model": "Qwen/Qwen3-4B-Thinking-2507",
+  "gen_s": 393.0,
+  "tokens": 1725,
+  "forced": true
+ },
+ "box_tip|llm_named_q3y": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 6,
+  "repaired": 2,
+  "errors": [],
+  "model": "Qwen/Qwen3-4B-Thinking-2507",
+  "gen_s": 363.5,
+  "tokens": 1622,
+  "forced": true
+ },
+ "box_flip|llm_geom_q3y": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 6,
+  "repaired": 3,
+  "errors": [],
+  "model": "Qwen/Qwen3-4B-Thinking-2507",
+  "gen_s": 376.5,
+  "tokens": 1631,
+  "forced": true
+ },
+ "box_flip|llm_named_q3y": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 6,
+  "repaired": 6,
+  "errors": [],
+  "model": "Qwen/Qwen3-4B-Thinking-2507",
+  "gen_s": 358.5,
+  "tokens": 1447,
+  "forced": true
+ },
+ "box_turn_air|llm_geom_q3y": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 6,
+  "repaired": 6,
+  "errors": [],
+  "model": "Qwen/Qwen3-4B-Thinking-2507",
+  "gen_s": 366.0,
+  "tokens": 1626,
+  "forced": true
+ },
+ "box_turn_air|llm_named_q3y": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 6,
+  "repaired": 2,
+  "errors": [],
+  "model": "Qwen/Qwen3-4B-Thinking-2507",
+  "gen_s": 355.5,
+  "tokens": 1603,
+  "forced": true
+ },
+ "ball_stairs|llm_geom_q3y": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 6,
+  "repaired": 4,
+  "errors": [],
+  "model": "Qwen/Qwen3-4B-Thinking-2507",
+  "gen_s": 368.5,
+  "tokens": 1610,
+  "forced": true
+ },
+ "ball_stairs|llm_named_q3y": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 6,
+  "repaired": 5,
+  "errors": [],
+  "model": "Qwen/Qwen3-4B-Thinking-2507",
+  "gen_s": 373.9,
+  "tokens": 1655,
+  "forced": true
+ },
+ "tile_slot|llm_geom_q3y": {
+  "parsed": true,
+  "recovered": false,
+  "n": 6,
+  "valid": 6,
+  "repaired": 6,
+  "errors": [],
+  "model": "Qwen/Qwen3-4B-Thinking-2507",
+  "gen_s": 511.5,
+  "tokens": 1713,
+  "forced": true
+ }
+}

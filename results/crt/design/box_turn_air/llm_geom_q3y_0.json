@@ -1,0 +1,23 @@
+{
+ "id": "llm_geom_q3y_0",
+ "task": "box_turn_air",
+ "proposer": "llm_geom_q3y",
+ "effector_id": "E2",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.012,
+   "length": 0.3
+  }
+ ],
+ "rationale": "E2 acts as pivot to rotate box in air while fixture provides stable pivot point against table to prevent contact during rotation",
+ "notes": [
+  "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+ ],
+ "model": "Qwen/Qwen3-4B-Thinking-2507"
+}

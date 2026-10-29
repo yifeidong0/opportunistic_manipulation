@@ -1,0 +1,23 @@
+{
+ "id": "llm_named_q3y_2",
+ "task": "box_tip",
+ "proposer": "llm_named_q3y",
+ "effector_id": "Y3",
+ "fixtures": [
+  {
+   "type": "rail_pair",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.008,
+   "height": 0.025,
+   "length": 0.35
+  }
+ ],
+ "rationale": "Y3 acts as drive during pivot while rail_pair provides lateral guidance to maintain center of mass",
+ "notes": [
+  "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+ ],
+ "model": "Qwen/Qwen3-4B-Thinking-2507"
+}

@@ -196,7 +196,7 @@ def _get_env(kind):
         while len(_G["envs"]) >= _G["cfg"].get("max_envs", 2):
             _G["envs"].pop(next(iter(_G["envs"]))).close()
         _G["envs"][uid] = gym.make("GCT-v0", obj=_G["cfg"]["object"], fixtures=_G["fixtures"], effector=uid, num_envs=1, obs_mode="state",
-                                   control_mode="pd_ee_delta_pose", sim_backend="physx_cpu", render_mode=None)
+                                   control_mode="pd_ee_delta_pose", sim_backend="physx_cpu", render_mode=None, render_backend="none")
     if kind not in _G["effs"]:
         _G["effs"][kind] = Effector(kind)
     return _G["envs"][uid], _G["effs"][kind]

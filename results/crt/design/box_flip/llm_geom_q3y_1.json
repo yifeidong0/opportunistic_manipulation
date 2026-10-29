@@ -1,0 +1,23 @@
+{
+ "id": "llm_geom_q3y_1",
+ "task": "box_flip",
+ "proposer": "llm_geom_q3y",
+ "effector_id": "E3",
+ "fixtures": [
+  {
+   "type": "wall",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.005,
+   "height": 0.15,
+   "length": 0.25
+  }
+ ],
+ "rationale": "E3 guides the box's edge while the wall fixture acts as a pivot point for the initial rotation, minimizing friction during the 90-degree tilt transition.",
+ "notes": [
+  "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+ ],
+ "model": "Qwen/Qwen3-4B-Thinking-2507"
+}

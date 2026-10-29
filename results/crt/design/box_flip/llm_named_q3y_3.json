@@ -1,0 +1,23 @@
+{
+ "id": "llm_named_q3y_3",
+ "task": "box_flip",
+ "proposer": "llm_named_q3y",
+ "effector_id": "Y5",
+ "fixtures": [
+  {
+   "type": "rail_pair",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.003,
+   "height": 0.05,
+   "length": 0.4
+  }
+ ],
+ "rationale": "",
+ "notes": [
+  "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+ ],
+ "model": "Qwen/Qwen3-4B-Thinking-2507"
+}

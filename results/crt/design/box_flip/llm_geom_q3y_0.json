@@ -1,0 +1,31 @@
+{
+ "id": "llm_geom_q3y_0",
+ "task": "box_flip",
+ "proposer": "llm_geom_q3y",
+ "effector_id": "E2",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.012,
+   "length": 0.3
+  },
+  {
+   "type": "stop",
+   "anchor": [
+    -1.0,
+    0.0
+   ],
+   "offset": 0.002,
+   "height": 0.012,
+   "length": 0.3
+  }
+ ],
+ "rationale": "E2 provides pivot drive force to rotate the box around the stop fixtures acting as pivot points during the initial tilt phase, with fixtures preventing lateral slip while the box pivots on the table surface.",
+ "notes": [],
+ "model": "Qwen/Qwen3-4B-Thinking-2507"
+}

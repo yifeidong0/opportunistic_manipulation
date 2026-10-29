@@ -1,0 +1,31 @@
+{
+ "id": "llm_geom_q3y_1",
+ "task": "box_tip",
+ "proposer": "llm_geom_q3y",
+ "effector_id": "Y6",
+ "fixtures": [
+  {
+   "type": "wall",
+   "anchor": [
+    0.0,
+    0.1
+   ],
+   "offset": 0.015,
+   "height": 0.15,
+   "length": 0.25
+  },
+  {
+   "type": "wall",
+   "anchor": [
+    0.0,
+    -0.1
+   ],
+   "offset": 0.015,
+   "height": 0.15,
+   "length": 0.25
+  }
+ ],
+ "rationale": "Y6's wide flat end guides rotation while dual walls provide lateral stability and pivot points for controlled 90-degree tipping",
+ "notes": [],
+ "model": "Qwen/Qwen3-4B-Thinking-2507"
+}
