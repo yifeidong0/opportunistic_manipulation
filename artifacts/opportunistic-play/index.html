@@ -297,6 +297,7 @@ input[type=range]{width:100%}
     <figure id="mpc-video"></figure>
   </div>
   <div class="ctrl"><span>replanning step</span><input type="range" id="mpc-slider" min="0" max="0" value="0" aria-label="replanning step" style="max-width:400px"></div>
+  <div class="two" style="margin-top:18px"><figure id="fig-predreal"></figure><figure id="fig-traces"></figure></div>
 </section>
 
 <section id="results">
@@ -476,6 +477,8 @@ document.querySelectorAll('#stage-tabs button').forEach(b=>b.onclick=()=>{docume
   if(groups.length)barChart($('#playbars'),groups,{yl:'fraction of ticks with robot–cube contact',h:260});
   const F=MD.figures||{};if(F.patch_coverage)$('#fig-patch').append(el('img',{src:F.patch_coverage,alt:'cube surface patch coverage per effector'}),el('figcaption',{},'Robot-contact events per cube patch (log colour), six unfolded faces, per effector. Which parts of the cube each effector can reach and touch.'));
   if(F.pose_coverage)$('#fig-pose').append(el('img',{src:F.pose_coverage,alt:'cube orientation bins visited and flip transitions per condition'}),el('figcaption',{},'Object-pose coverage per play condition: visited flat orientation bins (rows: face down, columns: yaw of the resting cube, log counts) and the matrix of down-face transitions (flips). Measured from the logged cube poses.'));
+  if(F.pred_vs_real)$('#fig-predreal').append(el('img',{src:F.pred_vs_real,alt:'predicted versus real orientation error per replanning step'}),el('figcaption',{},'Model exploitation check from the recorded evaluations: the planner\'s predicted minimum error over its horizon against the real error reached in the following 1.5 s, one point per replanning step. Points above the diagonal are optimistic predictions.'));
+  if(F.error_traces_s1)$('#fig-traces').append(el('img',{src:F.error_traces_s1,alt:'orientation error over time for the Stage 1 jaw trials'}),el('figcaption',{},'Orientation error over time for every Stage 1 jaw CEM trial (green: reached 30°, red: not).'));
   if(F.teacher_density)$('#fig-teacher').append(el('img',{src:F.teacher_density,alt:'teacher contact density and jaw contact coverage per cube patch'}),el('figcaption',{},'Left: where five DexCanvas human cube demonstrations touched the cube (kernel density over cube patches, the optional teacher prior). Right: where the jaw actually touched the cube in plain play and in teacher-guided play (robot-contact events per patch, log). The prior biases exploration toward the side faces; whether that helps is decided by the matched comparison in Results.'));
   if(F.mode_transitions)$('#fig-modes').append(el('img',{src:F.mode_transitions,alt:'contact mode transition matrices'}),el('figcaption',{},'Robot–cube contact-mode transition counts (log), inferred labels. Rows: previous mode, columns: current mode.'));
   const hv=$('#highlight-videos');for(const[k,v]of Object.entries(MD.highlights||{})){hv.append(el('figure',{},el('video',{src:v.src,controls:'',muted:'',loop:'',playsinline:'',preload:'metadata'}),el('figcaption',{},el('span',{class:'pill real'},'real physics'),' ',v.caption)));}

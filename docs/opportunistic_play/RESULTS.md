@@ -15,13 +15,19 @@ Tables are regenerated from `artifacts/opportunistic-play/data/metrics.json` by 
 - **World models (held-out, open-loop)**: jaw 3.3° at 5 ticks / 12.9° at 15 vs persistence 5.1° / 15.4°; shared 3-effector model 2.6° / 8.8°
   vs 3.7° / 11.2°; apple 3.5° / 12.7° vs 4.6° / 13.2°; box 1.1° vs 0.9° (not better: the box rarely moves the cube). The first (v1) models were
   not better than persistence; the motion gate and the richer v2 data changed that.
-- **MPC (first cells, in progress)**: no-model controls (random candidates, static, persistence-model CEM) 0/30 each. Learned-model CEM reaches
-  and touches the cube but rarely reorients it (first 11 jaw trials: best errors mostly at the start value, two at 71–81°; zero-shot jaw-model
-  on the apple 1/12 so far). **Oracle-simulator MPC diagnostic** (real physics as the model, 16 candidates × 2 iterations, 3 trials × 40
-  actions): yaw-90 90→ 90°, yaw-180 180 → 33°, flip-90 90 → 13° (success) — the proposal families and the search CAN reach the goals when
-  prediction is exact, so the failure is in the learned model (failure class 3/5 of the spec: inaccurate / exploited model), not in
-  reachability or search. Full oracle cell (15 trials × 100 actions) queued.
-- **Transfer, teacher decision**: queued / running.
+- **MPC, closed loop in the real simulator (measured, 2026-10-29 23:20)**: no-model controls 0/30 each (random candidates, static,
+  persistence-model CEM). Learned-model CEM: jaw 1/30 at 30° (yaw-90 1/10, yaw-180 0/10, flip-90 0/10; median best error 90° = start),
+  jaw with the teacher-trained model 0/30, box with the shared 3-effector model 2/30, apple with the shared model 2/15 (both yaw-90),
+  zero-shot jaw-model on the apple 3/30, apple fine-tuned with 2 500 apple ticks + jaw replay 1/15. **Gate G2 fails**: the planner reaches
+  and touches the cube (safety stops 1–6 per cell from over-pressing) but does not reorient it reliably.
+- **Why (diagnosed, not guessed)**: the oracle-simulator MPC (real physics as the model, 16 candidates × 2 iterations) reached 13° on flip-90
+  and 33° on yaw-180 within 40 actions, so the proposal families and the search are sufficient; the predicted-vs-real traces show the
+  learned ensemble predicting 50–70° error reductions where the real cube moves little or the wrong way (model exploitation under contact;
+  members agree with each other, so the disagreement penalty does not protect). Failure class 3/5 of the specification.
+- **Transfer (G4)**: with the model as the bottleneck the transfer curve cannot show a sample-efficiency gain in MPC success; it is reported
+  as censored, with world-model error and coverage as the informative metrics (see tables).
+- **Teacher (G5)**: the teacher prior did not change coverage (96 vs 93 flips, 78 % vs 82 % orientation bins) nor success (0/30 vs 1/30):
+  recommendation **remove** it from the pipeline.
 
 ## 2. Reproducibility
 - Branch `play_wm`, code `src/opportunistic_play/` (commit recorded in `metrics.json: git_commit` and in every dataset's `index.json: manifest`).

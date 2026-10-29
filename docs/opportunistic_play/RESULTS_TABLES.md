@@ -1,4 +1,4 @@
-Generated from `artifacts/opportunistic-play/data/metrics.json` (commit 12da74d).
+Generated from `artifacts/opportunistic-play/data/metrics.json` (commit cb642b4).
 
 ### Play (goal-free) per condition
 
@@ -37,8 +37,35 @@ Generated from `artifacts/opportunistic-play/data/metrics.json` (commit 12da74d)
 | s2 / sep_box_no_step | 45 / 8142 | 0.3 | 1.1 | 1.9 | 2.5 | 0.9 / 1.8 | 0.25 |
 | s2 / sep_jaw_no_step | 40 / 7600 | 0.6 | 3.3 | 7.7 | 12.9 | 5.1 / 15.4 | 0.26 |
 | s2 / shared | 123 / 23212 | 0.5 | 2.6 | 5.5 | 8.8 | 3.7 / 11.2 | 0.28 |
+| s2 / shared_id | 123 / 23212 | 0.5 | 2.5 | 5.3 | 8.7 | 3.7 / 11.2 | 0.27 |
+| s2 / shared_nocontact | 123 / 23212 | 0.6 | 2.7 | 5.4 | 8.7 | 3.7 / 11.2 | 0.26 |
+| s3 / sep_apple_step | 24 / 4601 | 1.2 | 5.9 | 12.7 | 20.7 | 5.2 / 13.3 | 0.45 |
+| s3 / sep_box_step | 27 / 4932 | 0.7 | 3.4 | 6.8 | 9.7 | 2.3 / 5.9 | 0.24 |
+| s3 / sep_jaw_step | 27 / 5001 | 0.7 | 4.0 | 9.8 | 17.2 | 5.0 / 16.6 | 0.35 |
+| s3 / shared6 | 154 / 28563 | 0.7 | 3.2 | 6.7 | 10.7 | 4.3 / 12.1 | 0.26 |
 
 ### Closed-loop evaluation (real simulator, 30 trials per cell unless noted)
 
 | cell | SR@30° k/n [Wilson 95 %] | SR@15° | yaw-90 | yaw-180 | flip-90 | median start → final → best (°) | median time to success | safety stops |
 |---|---|---|---|---|---|---|---|---|
+| s1 / jaw_no_step_cem | 1/30 = 3 % [1 %, 17 %] | 0/30 | 1/10 | 0/10 | 0/10 | 90 → 106 → 90 | 3.8 s | 6 |
+| s1 / jaw_no_step_cem_h30 | not run | | | | | | | |
+| s1 / jaw_no_step_cem_teacher | 0/30 = 0 % [-0 %, 11 %] | 0/30 | 0/10 | 0/10 | 0/10 | 90 → 96 → 89 | — | 2 |
+| s1 / jaw_no_step_persistence | 0/30 = 0 % [-0 %, 11 %] | 0/30 | 0/10 | 0/10 | 0/10 | 90 → 90 → 90 | — | 1 |
+| s1 / jaw_no_step_random | 0/30 = 0 % [-0 %, 11 %] | 0/30 | 0/10 | 0/10 | 0/10 | 90 → 90 → 90 | — | 0 |
+| s1 / jaw_no_step_static | 0/30 = 0 % [-0 %, 11 %] | 0/30 | 0/10 | 0/10 | 0/10 | 90 → 90 → 90 | — | 0 |
+| s2 / apple_no_step_sep | not run | | | | | | | |
+| s2 / apple_no_step_shared | 2/15 = 13 % [4 %, 38 %] | 2/15 | 2/5 | 0/5 | 0/5 | 90 → 101 → 84 | 4.0 s | 1 |
+| s2 / apple_no_step_shared_nocontact | not run | | | | | | | |
+| s2 / box_no_step_sep | not run | | | | | | | |
+| s2 / box_no_step_shared | 2/30 = 7 % [2 %, 21 %] | 1/30 | 2/10 | 0/10 | 0/10 | 90 → 95 → 88 | 8.8 s | 4 |
+
+### Transfer jaw → apple (no step)
+
+| arm | apple ticks n | total ticks (jaw 10 000 + n) | apple SR@30° k/n [95 %] | WM rot° @5 (held-out apple) | status |
+|---|---|---|---|---|---|
+| wm_only | 0 | 10000 | 3/30 = 10 % [3 %, 26 %] | — | done (zero-shot, OOD) |
+| wm_only | 1000 | 11000 | not run | | not_run |
+| archive_only | 2500 | 2500 | not run | | not_run |
+| both | 2500 | 12500 | 1/15 = 7 % [1 %, 30 %] | 3.7 | done |
+| wm_only | 2500 | 12500 | not run | | not_run |
