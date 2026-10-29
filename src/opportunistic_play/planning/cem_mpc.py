@@ -9,7 +9,7 @@ from scipy.spatial.transform import Rotation as R
 from opportunistic_play.common import wxyz_to_R
 from opportunistic_play.models.features import state_from_measure
 
-DEFAULT = dict(horizon=15, execute=2, candidates=128, elites=16, iterations=4, w_R=1.0, w_p=2.0, w_a=0.02, w_risk=3.0, w_U=0.5, sigma0=0.5,
+DEFAULT = dict(horizon=15, execute=2, candidates=64, elites=12, iterations=3, w_R=1.0, w_p=2.0, w_a=0.02, w_risk=3.0, w_U=0.5, sigma0=0.5,
                frac_snippets=0.25, frac_geometric=0.25, hold_penalty=0.3)
 
 

@@ -1,10 +1,21 @@
 # Results — Opportunistic Manipulation feasibility study (simulation)
 
-Status: **runs in progress** (this file is rewritten when the queues finish; the tables below are regenerated from
-`artifacts/opportunistic-play/data/metrics.json` by `python -m opportunistic_play.reporting.results_md`).
+Status: **runs in progress** — v2 play collections done (2026-10-29 20:40), world models training, evaluations and transfer queued.
+Tables are regenerated from `artifacts/opportunistic-play/data/metrics.json` by `python -m opportunistic_play.reporting.results_md`
+(`RESULTS_TABLES.md`). Page: https://claude.ai/artifact/RuLBMdA5pAvrGJ2vEiGUCg.
 
-## 1. Executive summary
-(filled from the measured cells; see §3–§5)
+## 1. Executive summary (interim)
+- **Play (v2 objective: object-pose + configuration coverage, press-and-drag, persistent intentions)**: with 10 000 ticks the jaw flipped
+  the cube 93 times, visited 82 % of the 144 flat orientation bins and all 24 resting states, with robot contact in 27 % of ticks; apple 56
+  flips / 72 %; box 14 flips / 58 % (its wide end face overhangs the cube and mostly slides). The v1 objective (contact bins only) produced 0
+  flips in 10 000 ticks per condition; the TCP random walk 0 flips, 0 % contact.
+- **Step scenes (6 000 ticks)**: cube–step contact in 5–7 % of ticks, in 12–13 of ~32 episodes per effector, 182–204 contact events;
+  87 (jaw) / 83 (apple) / 37 (box) tilted or raised pose bins vs 19 or fewer rotation bins in flat scenes; 4–5 flips per condition occurred
+  within 1 s of step contact (the rest on the table). Clips: `results/oplay/progress/step_interactions_play.mp4`, flips: `flips_play.mp4`.
+- **World models (held-out, open-loop)**: jaw 3.3° at 5 ticks / 12.9° at 15 vs persistence 5.1° / 15.4°; shared 3-effector model 2.6° / 8.8°
+  vs 3.7° / 11.2°; apple 3.5° / 12.7° vs 4.6° / 13.2°; box 1.1° vs 0.9° (not better: the box rarely moves the cube). The first (v1) models were
+  not better than persistence; the motion gate and the richer v2 data changed that.
+- **MPC success, transfer, teacher decision**: not yet run (queued).
 
 ## 2. Reproducibility
 - Branch `play_wm`, code `src/opportunistic_play/` (commit recorded in `metrics.json: git_commit` and in every dataset's `index.json: manifest`).

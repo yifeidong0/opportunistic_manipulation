@@ -1,0 +1,44 @@
+Generated from `artifacts/opportunistic-play/data/metrics.json` (commit 12da74d).
+
+### Play (goal-free) per condition
+
+| stage / condition | ticks | contact ticks | flips | flat orientation bins visited | resting states | configurations | contact bins | fixture contact events | object rotation / 1k ticks | resets | status |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| s1 / jaw_no_step | 10000 | 27 % | 93 | 82 % | 24/24 | — | 496 | 0 | 1768° | episode_end 48, unsafe_force 4 | done |
+| s1 / jaw_no_step_teacher | 10001 | 27 % | 96 | 78 % | 24/24 | — | 510 | 0 | 1716° | episode_end 49, unsafe_force 4 | done |
+| s2 / apple_no_step | 10001 | 31 % | 56 | 72 % | 24/24 | — | 530 | 0 | 2198° | episode_end 47, unsafe_force 4 | done |
+| s2 / box_no_step | 10000 | 34 % | 14 | 58 % | 24/24 | — | 553 | 0 | 2602° | episode_end 44, unsafe_force 13 | done |
+| s2 / jaw_no_step | 10000 | 27 % | 93 | 82 % | 24/24 | — | 496 | 0 | 1768° | episode_end 48, unsafe_force 4 | done |
+| s3 / apple_no_step | 6000 | 28 % | 31 | 45 % | 21/24 | — | 462 | 0 | 2017° | episode_end 29, unsafe_force 3 | done |
+| s3 / apple_step | 6001 | 30 % | 31 | 49 % | 24/24 | — | 631 | 204 | 2112° | episode_end 30, unsafe_force 1 | done |
+| s3 / box_no_step | 6001 | 34 % | 6 | 42 % | 20/24 | — | 488 | 0 | 2758° | episode_end 27, unsafe_force 6 | done |
+| s3 / box_step | 6001 | 35 % | 7 | 44 % | 23/24 | — | 555 | 201 | 2502° | episode_end 26, unsafe_force 7 | done |
+| s3 / jaw_no_step | 6001 | 28 % | 54 | 62 % | 24/24 | — | 453 | 0 | 1827° | episode_end 28, unsafe_force 3 | done |
+| s3 / jaw_step | 6001 | 28 % | 54 | 63 % | 24/24 | — | 591 | 182 | 1852° | episode_end 28, unsafe_force 4 | done |
+| A0 TCP random walk (jaw) | 10000 | 0 % | 0 | 31 % | 22/24 | — | 23 | 0 | 11° | — | done |
+| v1 s1 jaw no step (v1 objective) | 10000 | 11 % | 0 | — | —/24 | — | 466 | 0 | 1118° | — | baseline |
+| v1 s1 jaw no step teacher (v1 objective) | 10000 | 12 % | 0 | — | —/24 | — | 466 | 0 | 948° | — | baseline |
+| v1 s2 apple no step (v1 objective) | 10001 | 12 % | 0 | — | —/24 | — | 484 | 0 | 1163° | — | baseline |
+| v1 s2 box no step (v1 objective) | 10000 | 12 % | 0 | — | —/24 | — | 482 | 0 | 1803° | — | baseline |
+| v1 s3 apple no step (v1 objective) | 6000 | 12 % | 0 | — | —/24 | — | 401 | 0 | 1212° | — | baseline |
+| v1 s3 apple step (v1 objective) | 6000 | 13 % | 0 | — | —/24 | — | 558 | 148 | 1533° | — | baseline |
+| v1 s3 box no step (v1 objective) | 6001 | 13 % | 0 | — | —/24 | — | 419 | 0 | 1781° | — | baseline |
+| v1 s3 box step (v1 objective) | 6001 | 14 % | 0 | — | —/24 | — | 495 | 87 | 2049° | — | baseline |
+| v1 s3 jaw no step (v1 objective) | 6001 | 11 % | 0 | — | —/24 | — | 398 | 0 | 874° | — | baseline |
+| v1 s3 jaw step (v1 objective) | 6001 | 11 % | 0 | — | —/24 | — | 468 | 66 | 1115° | — | baseline |
+
+### World models (held-out open-loop error on real trajectories, mean)
+
+| model | train eps / transitions | rot° @1 | rot° @5 | rot° @10 | rot° @15 | persistence @5 / @15 | pos cm @5 |
+|---|---|---|---|---|---|---|---|
+| s1 / jaw_no_step | 40 / 7600 | 0.6 | 3.3 | 7.7 | 12.9 | 5.1 / 15.4 | 0.26 |
+| s1 / jaw_no_step_teacher | 42 / 8124 | 0.5 | 2.4 | 5.2 | 9.1 | 4.5 / 14.2 | 0.21 |
+| s2 / sep_apple_no_step | 38 / 7470 | 0.8 | 3.5 | 8.0 | 12.7 | 4.6 / 13.2 | 0.28 |
+| s2 / sep_box_no_step | 45 / 8142 | 0.3 | 1.1 | 1.9 | 2.5 | 0.9 / 1.8 | 0.25 |
+| s2 / sep_jaw_no_step | 40 / 7600 | 0.6 | 3.3 | 7.7 | 12.9 | 5.1 / 15.4 | 0.26 |
+| s2 / shared | 123 / 23212 | 0.5 | 2.6 | 5.5 | 8.8 | 3.7 / 11.2 | 0.28 |
+
+### Closed-loop evaluation (real simulator, 30 trials per cell unless noted)
+
+| cell | SR@30° k/n [Wilson 95 %] | SR@15° | yaw-90 | yaw-180 | flip-90 | median start → final → best (°) | median time to success | safety stops |
+|---|---|---|---|---|---|---|---|---|

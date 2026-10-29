@@ -5,6 +5,18 @@ ensemble world model shared across effectors → receding-horizon CEM-MPC that i
 multifinger teacher enters only as an optional, decaying density over *where and how* the cube was touched. All code is in
 `src/opportunistic_play/`; every experiment is a CLI command (see RUN_LOG.md).
 
+## 0. Generality (what is data, what is code)
+Nothing in the method refers to a cube, a face colour, a particular tool or a step. The object is an `ObjectModel` built from geometry
+(`objects.py`): a cuboid (`kind: box`, the 57 mm six-colour cube is the default instance) or any convex-ish mesh (`kind: mesh`, e.g. a
+YCB scan). From the geometry it derives: surface patches (3×3 grid per face for a box, k-means clusters of hull surface samples for a mesh),
+stable resting faces (merged coplanar hull faces whose polygon contains the centre of mass), the pose bins used for coverage (resting face ×
+15° yaw × tilt class), the edges of the current top face and the resting face reached by rolling over each edge (the press-and-drag
+primitive and its expected outcome), support extremes and a signed distance (world-model features). Effectors are meshes mounted on the
+TCP with a declared transform, described to the model by surface points + normals; fixtures are a list of static boxes. The same code ran
+unchanged on the cube and on the YCB foam brick (`--object mesh:061_foam_brick`, `results/oplay/gen/`). Known limits: hull-based face
+extraction merges scanned faces imperfectly (4 of 6 faces found on the wood block), the fixture feature slot holds one box, and the
+world model is trained per object (an object descriptor input is the obvious next step; see RESULTS.md).
+
 ## 1. Task and scene (`envs/cube_scene.py`)
 - **Cube**: one rigid body, edge 57 mm, mass 0.100 kg, uniform inertia, friction 0.6 (table 0.6, PhysX average). Six face colours in the
   body frame: +z white, −z yellow, +x red, −x orange, +y blue, −y green (3×3 stickers, dark grid lines; visuals only). Saved map:
@@ -63,7 +75,11 @@ rotation bin novelty and ensemble disagreement are added. Free-space motion earn
 A chosen candidate becomes a persistent **intention**: its world-frame waypoints are re-planned from the current pose every round, the
 waypoint index advances as waypoints are reached, and the intention ends at its completion rule (robot contact for approaches; motion
 finished for presses/drags/sweeps/pushes) or after 70 ticks.
-Score `w_c r_contact-bins + w_p r_pose + w_d r_dynamics + w_u r_uncertainty + w_T(t) r_teacher − w_s r_safety`, phase weights
+A fourth coverage term counts **joint configurations**: (object pose bin, contacted object patch, effector approach-direction bin (10
+canonical directions), fixture-contact flag); each new configuration pays 1/√(1+n), and a candidate's expected configuration (its expected
+pose, target patch, final approach axis, expected fixture contact) is scored with the same novelty (`r_config`, weight 0.8). This spreads
+play over object–effector–environment–end-effector combinations rather than over object poses alone.
+Score `w_c r_contact-bins + w_p r_pose + w_x r_config + w_d r_dynamics + w_u r_uncertainty + w_T(t) r_teacher − w_s r_safety`, phase weights
 acquisition (1, 1, 0, 0, 2) → diversity (0.8, 1.5, 0.5, 0.3, 2) → dynamics (0.4, 2, 0.8, 0.3, 2) at 20 % / 55 % of the budget (earlier on
 progress); family mixtures per phase in `play/curriculum.py`. Episodes: 200 ticks from a random flat cube pose (6 face-up classes,
 random yaw, ±5 cm); safety stop on sustained robot force > 80 N, lost cube or workspace exit.

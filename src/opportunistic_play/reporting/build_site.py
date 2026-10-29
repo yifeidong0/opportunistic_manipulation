@@ -45,6 +45,14 @@ def collect_media(M: dict, do_video=True) -> dict:
             d = web_video(f, VID / f.name)
             if d:
                 media["g0"][f.stem] = f"assets/videos/{d.name}"
+    media["highlights"] = {}
+    for name, cap in (("flips_play.mp4", "flip highlights from goal-free play (press-and-drag): jaw, jaw with step, apple; real physics"),
+                      ("step_interactions_play.mp4", "cube-step interactions from goal-free play (Stage 3, apple / jaw / box); real physics")):
+        src = RESULTS / "progress" / name
+        if src.exists() and do_video:
+            d = web_video(src, VID / name)
+            if d:
+                media["highlights"][name.split("_")[0]] = dict(src=f"assets/videos/{d.name}", caption=cap)
     dj = RESULTS / "g0" / "g0_jaw_diagnostic.json"
     if dj.exists():
         media["g0_diagnostic"] = json.loads(dj.read_text())

@@ -20,16 +20,19 @@ def main():
     M = json.loads((SITE / "data" / "metrics.json").read_text()); out = []
     out.append(f"Generated from `artifacts/opportunistic-play/data/metrics.json` (commit {M['git_commit']}).\n")
     out.append("### Play (goal-free) per condition\n")
-    out.append("| stage / condition | ticks | contact ticks | distinct contact bins | transitions | rotation bins | cube rotation / 1k ticks | resets | status |\n|---|---|---|---|---|---|---|---|---|")
+    out.append("| stage / condition | ticks | contact ticks | flips | flat orientation bins visited | resting states | configurations | contact bins | fixture contact events | object rotation / 1k ticks | resets | status |\n|---|---|---|---|---|---|---|---|---|---|---|---|")
     for s, S in M["stages"].items():
         for n, p in S.get("play", {}).items():
             if p.get("status") == "not_run":
                 out.append(f"| {s} / {n} | — | — | — | — | — | — | — | not run |"); continue
             a = p["archive"]
-            out.append(f"| {s} / {n} | {p['ticks']} | {pct(p['contact_frac'])} | {a['n_cov_bins']} | {a['n_trans_bins']} | {a['n_dyn_rot_bins']} | {f(p['cube_rotation_deg_per_1k'], 0)}° | {', '.join(k + ' ' + str(v) for k, v in p['resets'].items())} | {p['status']} |")
+            out.append(f"| {s} / {n} | {p['ticks']} | {pct(p['contact_frac'])} | {p.get('flips', 0)} | {pct(a.get('so3_coverage_flat'))} | {a.get('n_rest_states', '—')}/24 | {a.get('n_configs', '—')} | {a['n_cov_bins']} | {a.get('pair_counts', {}).get('step', 0)} | {f(p['cube_rotation_deg_per_1k'], 0)}° | {', '.join(k + ' ' + str(v) for k, v in p['resets'].items())} | {p['status']} |")
     a0 = M.get("ablations", {}).get("A0_random_walk_jaw")
     if a0:
-        a = a0["archive"]; out.append(f"| A0 TCP random walk (jaw) | {a0['ticks']} | {pct(a0['contact_frac'])} | {a['n_cov_bins']} | {a['n_trans_bins']} | {a['n_dyn_rot_bins']} | {f(a0['cube_rotation_deg_per_1k'], 0)}° | — | done |")
+        a = a0["archive"]; out.append(f"| A0 TCP random walk (jaw) | {a0['ticks']} | {pct(a0['contact_frac'])} | {a0.get('flips', 0)} | {pct(a.get('so3_coverage_flat'))} | {a.get('n_rest_states', '—')}/24 | {a.get('n_configs', '—')} | {a['n_cov_bins']} | 0 | {f(a0['cube_rotation_deg_per_1k'], 0)}° | — | done |")
+    for k, v1 in sorted(M.get("ablations", {}).items()):
+        if k.startswith("v1_") and v1.get("status") in ("done", "partial"):
+            a = v1["archive"]; out.append(f"| {k.replace('_', ' ')} (v1 objective) | {v1['ticks']} | {pct(v1['contact_frac'])} | {v1.get('flips', 0)} | {pct(a.get('so3_coverage_flat'))} | {a.get('n_rest_states', '—')}/24 | — | {a['n_cov_bins']} | {a.get('pair_counts', {}).get('step', 0)} | {f(v1['cube_rotation_deg_per_1k'], 0)}° | — | baseline |")
     out.append("\n### World models (held-out open-loop error on real trajectories, mean)\n")
     out.append("| model | train eps / transitions | rot° @1 | rot° @5 | rot° @10 | rot° @15 | persistence @5 / @15 | pos cm @5 |\n|---|---|---|---|---|---|---|---|")
     for s, S in M["stages"].items():

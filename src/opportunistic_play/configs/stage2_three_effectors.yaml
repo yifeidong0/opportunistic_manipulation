@@ -16,5 +16,5 @@ wm:
   steps: 3000
   batch: 512
   unroll_k: 5
-mpc: {horizon: 15, execute: 2, candidates: 128, elites: 16, iterations: 4, max_episode_actions: 150}
+mpc: {horizon: 15, execute: 2, candidates: 64, elites: 16, iterations: 3, max_episode_actions: 150}
 eval_starts_final: 10

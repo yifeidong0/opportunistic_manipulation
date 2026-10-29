@@ -20,9 +20,9 @@ wm:
 mpc:
   horizon: 15
   execute: 2
-  candidates: 128
+  candidates: 64
   elites: 16
-  iterations: 4
+  iterations: 3
   max_episode_actions: 150
 eval_starts_pilot: 10
 eval_starts_final: 10         # x 3 goal classes = 30 trials

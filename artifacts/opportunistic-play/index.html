@@ -248,6 +248,8 @@ input[type=range]{width:100%}
     <figure id="fig-modes"></figure>
   </div>
   <figure id="fig-teacher" style="margin-top:18px"></figure>
+  <h3 style="margin-top:22px">Highlights: flips and fixture use discovered in play</h3>
+  <div class="media-grid" id="highlight-videos"></div>
   <h3 style="margin-top:22px">Play clips (real physics, goal-free)</h3>
   <div class="media-grid" id="play-videos"></div>
 </section>
@@ -420,7 +422,8 @@ const effOf=n=>n.split('_')[0]; const fixOf=n=>n.includes('no_step')?'no step':'
 
 // ---------- verdict (numbers from data; wording fixed)
 (function(){const cards=$('#verdict-cards');const e1=ev('s1','jaw_no_step_cem'),rnd=ev('s1','jaw_no_step_random'),stc=ev('s1','jaw_no_step_static');const p1=play('s1','jaw_no_step'),a0=M.ablations&&M.ablations.A0_random_walk_jaw;
-  const g1=p1&&a0?`${p1.flips||0} vs ${a0.flips||0} cube flips, ${pct(p1.so3_coverage_flat)} vs ${pct(a0.so3_coverage_flat)} of the 144 flat orientation bins, ${p1.archive.n_cov_bins} vs ${a0.archive.n_cov_bins} contact bins (pose-coverage play vs TCP random walk, ${p1.ticks} ticks each); robot-cube contact in ${pct(p1.contact_frac)} vs ${pct(a0.contact_frac)} of ticks`:'not run';
+  const v1=M.ablations&&M.ablations.v1_s1_jaw_no_step;
+  const g1=p1?`v2 pose-coverage play (jaw, ${p1.ticks} ticks): ${p1.flips||0} flips, ${pct(p1.so3_coverage_flat)} of the 144 flat orientation bins, ${p1.n_rest_states}/24 resting states, contact in ${pct(p1.contact_frac)} of ticks`+(v1?` · v1 contact-bin objective: ${v1.flips||0} flips, ${v1.so3_coverage_flat!=null?pct(v1.so3_coverage_flat):'—'} bins, contact ${pct(v1.contact_frac)}`:'')+(a0?` · TCP random walk: ${a0.flips||0} flips, ${a0.so3_coverage_flat!=null?pct(a0.so3_coverage_flat):'—'} bins, contact ${pct(a0.contact_frac)}`:''):'not run';
   const g2=e1?`jaw, no step: SR@30° ${e1.summary.overall.k30}/${e1.summary.overall.n} = ${pct(e1.summary.overall.sr30)} [${pct(e1.summary.overall.sr30_ci[0])}, ${pct(e1.summary.overall.sr30_ci[1])}]${rnd?`; random-candidate control ${rnd.summary.overall.k30}/${rnd.summary.overall.n}`:''}${stc?`; static ${stc.summary.overall.k30}/${stc.summary.overall.n}`:''}`:'not run yet';
   const T=M.transfer&&M.transfer.tr;let g4='not run yet';if(T){const cells=Object.entries(T).filter(([k,v])=>v.eval.status==='done');if(cells.length){g4=cells.map(([k,v])=>`${k.replace(/_s\d$/,'')}: ${v.eval.summary.overall.k30}/${v.eval.summary.overall.n}`).join(' · ');}}
   cards.append(el('div',{class:'card'},el('h4',{},'Gate G1 · exploration'),el('p',{class:'stat'},g1)));
@@ -455,6 +458,8 @@ document.querySelectorAll('#stage-tabs button').forEach(b=>b.onclick=()=>{docume
   if(F.pose_coverage)$('#fig-pose').append(el('img',{src:F.pose_coverage,alt:'cube orientation bins visited and flip transitions per condition'}),el('figcaption',{},'Object-pose coverage per play condition: visited flat orientation bins (rows: face down, columns: yaw of the resting cube, log counts) and the matrix of down-face transitions (flips). Measured from the logged cube poses.'));
   if(F.teacher_density)$('#fig-teacher').append(el('img',{src:F.teacher_density,alt:'teacher contact density and jaw contact coverage per cube patch'}),el('figcaption',{},'Left: where five DexCanvas human cube demonstrations touched the cube (kernel density over cube patches, the optional teacher prior). Right: where the jaw actually touched the cube in plain play and in teacher-guided play (robot-contact events per patch, log). The prior biases exploration toward the side faces; whether that helps is decided by the matched comparison in Results.'));
   if(F.mode_transitions)$('#fig-modes').append(el('img',{src:F.mode_transitions,alt:'contact mode transition matrices'}),el('figcaption',{},'Robot–cube contact-mode transition counts (log), inferred labels. Rows: previous mode, columns: current mode.'));
+  const hv=$('#highlight-videos');for(const[k,v]of Object.entries(MD.highlights||{})){hv.append(el('figure',{},el('video',{src:v.src,controls:'',muted:'',loop:'',playsinline:'',preload:'metadata'}),el('figcaption',{},el('span',{class:'pill real'},'real physics'),' ',v.caption)));}
+  if(!hv.children.length)hv.append(el('p',{class:'note'},'No highlight clips yet.'));
   const pv=$('#play-videos');for(const[cond,list]of Object.entries(MD.play_videos||{})){for(const v of list){pv.append(el('figure',{},el('video',{src:v.src,poster:v.poster||'',controls:'',muted:'',loop:'',playsinline:'',preload:'none'}),el('figcaption',{},el('span',{class:'pill real'},'real physics'),' ',v.caption)));}}
   if(!pv.children.length)pv.append(el('p',{class:'note'},'No play clips available yet.'));
 })();
