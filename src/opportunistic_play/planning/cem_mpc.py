@@ -9,7 +9,7 @@ from scipy.spatial.transform import Rotation as R
 from opportunistic_play.common import wxyz_to_R
 from opportunistic_play.models.features import state_from_measure
 
-DEFAULT = dict(horizon=15, execute=2, candidates=64, elites=12, iterations=3, w_R=1.0, w_p=2.0, w_a=0.02, w_risk=3.0, w_U=0.5, sigma0=0.5,
+DEFAULT = dict(horizon=15, execute=2, candidates=64, elites=12, iterations=3, w_R=1.0, w_p=2.0, w_a=0.02, w_risk=3.0, w_U=0.5, w_prox=2.0, sigma0=0.5,
                frac_snippets=0.25, frac_geometric=0.25, hold_penalty=0.3)
 
 
@@ -51,6 +51,9 @@ class CEMPlanner:
         tail = np.array([th[k, k_best[k]:].mean() for k in range(K)]) / 30.0
         J = J + self.c["hold_penalty"] * tail
         J = J + self.c["w_a"] * (A ** 2).sum((1, 2)) / H
+        # approach shaping (goal-agnostic): predicted effector-object distance at the horizon end; breaks the tie when no candidate is
+        # predicted to move the object (a 1.5 s horizon cannot cover the approach from the start pose)
+        J = J + self.c["w_prox"] * np.linalg.norm(ro["tcp_p"][:, -1] - ro["cube_p"][:, -1], axis=1)
         risk = (ro["cube_p"][..., 2] > 0.12).any(1) | (ro["cube_p"][..., 2] < -0.02).any(1)
         J = J + self.c["w_risk"] * risk + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1
         return J, th

@@ -95,7 +95,10 @@ def compose(st: dict, a: torch.Tensor, y: torch.Tensor, desc: torch.Tensor, obj,
     dp, dth = y[:, OUT_SLICES["dp"]], y[:, OUT_SLICES["dth"]]
     cR2 = cR @ so3.exp(dth); cp2 = cp + (cR @ dp[..., None])[..., 0]
     cv2 = (cR @ y[:, OUT_SLICES["v"], None])[..., 0]; cw2 = (cR @ y[:, OUT_SLICES["w"], None])[..., 0]
-    tdp = (cR @ y[:, OUT_SLICES["tdp"], None])[..., 0]; tdth = (cR @ y[:, OUT_SLICES["tdth"], None])[..., 0]
+    # TCP: kinematic prediction of the commanded delta (the arm realizes REALIZE of it per tick); the learned TCP residual is trained but
+    # not used for rollouts (it drifted ~9 cm over 15 zero-action steps, which wrecked the approach shaping and contact prediction)
+    from opportunistic_play.envs.robot_controller import POS_STEP, REALIZE, ROT_SIGN, ROT_STEP
+    tdp = a[:, :3].clamp(-1, 1) * (POS_STEP * REALIZE); tdth = a[:, 3:6].clamp(-1, 1) * (ROT_STEP * ROT_SIGN * REALIZE)
     tp2 = st["tp"] + tdp; tR2 = so3.exp(tdth) @ st["tR"]
     tv2 = tdp / DT; tw2 = tdth / DT
     gap2 = (st["gap"] + y[:, OUT_SLICES["dgap"]]).clamp(0.0, 0.085)

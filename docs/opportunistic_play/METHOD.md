@@ -103,10 +103,12 @@ cube increments (hard-thresholded in rollouts so a resting cube stays exactly at
 Baselines: `WM-separate`, `WM-shared` (per-condition balanced sampling), `WM-shared-ID`, `WM-shared-no-contact`, persistence.
 
 ## 7. CEM-MPC (`planning/cem_mpc.py`)
-Horizon 15 actions (1.5 s), execute 2, 128 candidates, 16 elites, 4 iterations. Population seeded by 25 % archived play snippets,
+Horizon 15 actions (1.5 s), execute 2, 64 candidates, 12–16 elites, 3 iterations (reduced from 128 × 4 for CPU time). Population seeded by 25 % archived play snippets,
 25 % geometry-feasible contact candidates (same generator as play), rest Gaussian around the shifted previous solution.
 Cost: `min_k [θ_k/30° + 2·out_of_workspace] + 0.3·mean tail error after the best step (reach AND hold) + 0.02·Σ|a|² + 3·predicted
-drop + 0.5·ensemble disagreement/0.1 rad`. Closed loop: real state → CEM over the learned ensemble → execute 2 real ticks → repeat;
+drop + 0.5·ensemble disagreement/0.1 rad + 2·predicted effector–object distance at the horizon end (m)` (the last term is goal-agnostic
+approach shaping: it only breaks ties when no candidate is predicted to move the object). In rollouts the TCP pose is advanced
+kinematically from the commanded delta (realized fraction 0.6); the object state comes from the learned ensemble. Closed loop: real state → CEM over the learned ensemble → execute 2 real ticks → repeat;
 the simulator is never called inside planning. Diagnostics: random-candidate policy (same proposals, no model), static policy,
 persistence-model MPC.
 
