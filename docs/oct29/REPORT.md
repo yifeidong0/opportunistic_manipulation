@@ -56,6 +56,12 @@
 
 @include[docs/oct29/auto_h4.md]
 
+### Placement robustness: how large is the set of working fixtures?
+
+@include[docs/oct29/placement_text.md]
+
+@include[docs/oct29/auto_placement.md]
+
 ### Who designs the student: rules, random, or a language model
 
 @include[docs/oct29/design_text.md]

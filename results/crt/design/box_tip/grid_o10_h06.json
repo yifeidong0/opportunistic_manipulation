@@ -1,0 +1,19 @@
+{
+ "id": "grid_o10_h06",
+ "task": "box_tip",
+ "proposer": "grid",
+ "effector_id": "E2",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.01,
+   "height": 0.006,
+   "length": 0.3
+  }
+ ],
+ "rationale": "placement grid"
+}

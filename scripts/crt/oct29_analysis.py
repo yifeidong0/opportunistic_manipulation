@@ -109,7 +109,7 @@ def design_rows():
     out = []
     for t in BASE:
         for f in sorted((REPO / "results" / "crt" / "design" / t).glob("*.json")):
-            if int(f.stem.rsplit("_", 1)[1]) >= N_SCREEN:   # equal budget: the first N_SCREEN designs of every proposer
+            if f.stem.startswith("grid_") or int(f.stem.rsplit("_", 1)[1]) >= N_SCREEN:   # placement grid (not a proposer); equal budget: the first N_SCREEN
                 continue
             d = json.loads(f.read_text()); sid = "d_" + f.stem
             sc = screen(t, sid); fu = held(t, sid, "goal_s0")
@@ -400,7 +400,7 @@ def h5(D):
         return None if b is None else (b[0], b[2], "%s (goal reached with any force %d)" % (b[3], b[1]))
     cols = ["MANO hand (teacher)"] + ["%s %s" % (rk, lab) for rk, lab, _ in RES]
     return {"%s|%s" % k: v for k, v in best.items()}, heat([(SHORT[t], t) for t in BASE], cols, cell, "Best held-out success per resource level (goal-only planning, "
-                                                                                             "seed 0, any planner version and any proposer; hover for the run).", "task \\ resources")
+                                                                                             "seed 0, any planner version, any proposer or placement-grid design; hover for the run).", "task \\ resources")
 
 
 SEED_CELLS = [("box_tip", "push_table"), ("box_tip", "push_stop"), ("box_tip", "spatula_table"), ("box_tip", "spatula_stop"),
@@ -425,6 +425,25 @@ def seeds():
     return out, "\n".join(md) + "\n"
 
 
+def placement():
+    """Experiment 2: held-out success over a grid of fixture placements (design files results/crt/design/<task>/grid_*.json)."""
+    out, md = {}, []
+
+    def g(task, gid):
+        r = held(task, "d_grid_" + gid, "goal_s0"); out["%s|%s" % (task, gid)] = r
+        return None if r is None else (r["k"], r["n"], "%s grid_%s (goal reached with any force %d)" % (task, gid, r["goal"]))
+    md.append("**Box tip, closed-gripper push + one stop beyond the far edge** (hand-made student: 1 mm, 12 mm)\n\n" + heat(
+        [("gap %d mm" % o, o) for o in (1, 5, 10, 20, 40)], ["height %d mm" % h for h in (6, 12, 24)],
+        lambda o, c: g("box_tip", "o%02d_h%02d" % (o, int(c.split()[1]))), corner="stop gap \\ height"))
+    md.append("**Box turn (in air), spatula + a stop on each side** (the rule design: 2 mm, 8 mm)\n\n" + heat(
+        [("gap %d mm" % o, o) for o in (1, 5, 10, 20, 40)], ["height %d mm" % h for h in (8, 16)],
+        lambda o, c: g("box_turn_air", "o%02d_h%02d" % (o, int(c.split()[1]))), corner="stop gap \\ height"))
+    md.append("**Plate flip, a 12 cm wall on the side the plate tips toward** (a resting place for the plate standing on its edge)\n\n" + heat(
+        [("wall gap %d mm" % o, o) for o in (5, 20, 50, 100)], ["E2 push", "E3 spatula"],
+        lambda o, c: g("plate_flip", "wall_o%03d_%s" % (o, c.split()[0])), corner="wall gap \\ effector"))
+    return out, "\n".join(md)
+
+
 def main():
     DOC.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
     A = {}
@@ -441,6 +460,7 @@ def main():
     A["h4"], tab, md = h4(); (DOC / "auto_h4.md").write_text(md + "\n" + tab)
     A["h5"], md = h5(D); (DOC / "auto_h5.md").write_text(md)
     A["seeds"], md = seeds(); (DOC / "auto_seeds.md").write_text(md)
+    A["placement"], md = placement(); (DOC / "auto_placement.md").write_text(md)
     (OUT / "analysis.json").write_text(json.dumps(A, indent=1, default=lambda o: None))
     print("designs", len(D), "| h3 runs", len(A["h3"]), "| h4 plans", len(A["h4"]), "| boundary cells", sum(v is not None for v in A["boundary"].values()))
 

@@ -12,8 +12,6 @@ Left: the MANO teacher (time-scaled; for a boundary variant, which has no teache
 
 @video[results/crt/media/oct29/box_flip__spatula_stop__goal_s0__k0.mp4](box flip 180°, resource level R3: mounted spatula, 12 mm stop — held-out 10/12, shown: a successful held-out start (0))
 
-@video[results/crt/media/oct29/box_tip__d_roles_0__goal_s0__k0.mp4](box tip 90°, resource level R1: design roles_0 (parallel gripper (grasp or push), stop) — held-out 12/12, shown: a successful held-out start (0))
-
 @video[results/crt/media/oct29/box_tip__d_llm_named_q25_1__goal_s0__k0.mp4](box tip 90°, resource level R2: design llm_named_q25_1 (spatula, no fixture) — held-out 12/12, shown: a successful held-out start (0))
 
 @video[results/crt/media/oct29/box_tip__spatula_stop__goal_s0__k0.mp4](box tip 90°, resource level R3: mounted spatula, 12 mm stop — held-out 8/12, shown: a successful held-out start (0))
@@ -23,6 +21,10 @@ Left: the MANO teacher (time-scaled; for a boundary variant, which has no teache
 @video[results/crt/media/oct29/box_turn_air__d_roles_0__goal_s0__k0.mp4](box turn (in air), resource level R3: design roles_0 (spatula, stop, stop) — held-out 12/12, shown: a successful held-out start (0))
 
 @video[results/crt/media/oct29/tile_slot__toolbox_spatula_hook_jaw__goal_s0__k0.mp4](tile slot to slot, resource level R4: toolbox: bare jaw + spatula + hook, tool changes, open table — held-out 10/12, shown: a successful held-out start (0))
+
+**New strategies found by the design proposers**
+
+@video[results/crt/media/oct29/box_tip__d_roles_0__goal_s0__k0.mp4](box tip 90°, design roles_0 by the roles proposer (new strategy): parallel gripper (grasp or push) + stop — held-out 12/12, shown: a successful start (0). Proposer's rationale: pivot on table: a stop holds the pivot edge; effector E1 (role score 24.6))
 
 **Boundary sweeps: last success and first failure**
 

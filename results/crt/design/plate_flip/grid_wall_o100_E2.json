@@ -1,0 +1,19 @@
+{
+ "id": "grid_wall_o100_E2",
+ "task": "plate_flip",
+ "proposer": "grid",
+ "effector_id": "E2",
+ "fixtures": [
+  {
+   "type": "wall",
+   "anchor": [
+    0.0,
+    -1.0
+   ],
+   "offset": 0.1,
+   "height": 0.12,
+   "length": 0.36
+  }
+ ],
+ "rationale": "lean-against wall on the tipping side (H2 precondition test)"
+}

@@ -47,11 +47,11 @@
  {
   "group": "strategies",
   "task": "box_tip",
-  "student": "d_roles_0",
+  "student": "d_grid_o10_h06",
   "run": "goal_s0",
   "start": 0,
   "ok": true,
-  "cap": "box tip 90\u00b0, resource level R1: design roles_0 (parallel gripper (grasp or push), stop) \u2014 held-out 12/12, shown: a successful held-out start (0)"
+  "cap": "box tip 90\u00b0, resource level R1: design grid_o10_h06 (parallel gripper, push only, stop) \u2014 held-out 12/12, shown: a successful held-out start (0)"
  },
  {
   "group": "strategies",
@@ -97,6 +97,15 @@
   "start": 0,
   "ok": true,
   "cap": "tile slot to slot, resource level R4: toolbox: bare jaw + spatula + hook, tool changes, open table \u2014 held-out 10/12, shown: a successful held-out start (0)"
+ },
+ {
+  "group": "designs",
+  "task": "box_tip",
+  "student": "d_roles_0",
+  "run": "goal_s0",
+  "start": 0,
+  "ok": true,
+  "cap": "box tip 90\u00b0, design roles_0 by the roles proposer (new strategy): parallel gripper (grasp or push) + stop \u2014 held-out 12/12, shown: a successful start (0). Proposer's rationale: pivot on table: a stop holds the pivot edge; effector E1 (role score 24.6)"
  },
  {
   "group": "boundary",

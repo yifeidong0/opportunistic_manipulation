@@ -1,0 +1,29 @@
+{
+ "id": "grid_o20_h08",
+ "task": "box_turn_air",
+ "proposer": "grid",
+ "effector_id": "E3",
+ "fixtures": [
+  {
+   "type": "stop",
+   "anchor": [
+    1.0,
+    0.0
+   ],
+   "offset": 0.02,
+   "height": 0.008,
+   "length": 0.3
+  },
+  {
+   "type": "stop",
+   "anchor": [
+    -1.0,
+    0.0
+   ],
+   "offset": 0.02,
+   "height": 0.008,
+   "length": 0.3
+  }
+ ],
+ "rationale": "placement grid"
+}

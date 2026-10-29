@@ -117,3 +117,10 @@ Parametric variants of three base tasks, with goal-only planning (no teacher) an
   - R4 tool changes (oct28 toolbox runs).
 
   The teacher's nominal success on the same starts is the reference.
+- **Placement robustness (decisive experiment 2, first pass).** Grid designs (`results/crt/design/<task>/grid_*.json`, proposer "grid") are planned in full like every design:
+  - box tip: closed-gripper push + one far stop, gap 1 / 5 / 10 / 20 / 40 mm × height 6 / 12 / 24 mm;
+  - box turn: spatula + a stop on each side, the same gaps × height 8 / 16 mm;
+  - plate: push or spatula + a 12 cm wall on the side the plate tipped toward in oct28, gap 5 / 20 / 50 / 100 mm.
+
+  Grid designs are not a proposer: they are excluded from the equal-budget design comparison, but they count in the resource matrix (H5).
+

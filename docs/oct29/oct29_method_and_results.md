@@ -1,4 +1,4 @@
-> **Snapshot 2026-10-29 06:45 (oct29 stage complete)** — single-file text version of docs/oct29/REPORT.md (the web page has the same claims; videos are referenced by path and caption only).
+> **Snapshot 2026-10-29 07:10 (oct29 stage complete, incl. placement sweep)** — single-file text version of docs/oct29/REPORT.md (the web page has the same claims; videos are referenced by path and caption only).
 
 # When Can Extrinsic Dexterity Replace Intrinsic Dexterity?
 
@@ -21,7 +21,9 @@
 - **H4 – fixtures absorb systematic error, not noise.** A 1 cm pose bias leaves fixture plans at 0.92 vs 0.68. Random pose noise hurts both, and plans run better blind than with noisy feedback.
 - **Who designs the student.** At three screened designs per task, a ten-line rule from the teacher's contact roles solves 3 tasks, local LLMs (Qwen3-4B-Thinking, Qwen2.5-7B) 0–2, random draws 1. No proposer beats the hand-made students; tool names help one LLM and hurt the other.
 
-**Next three experiments:** 5-seed boundary maps; fixture-placement robustness sweeps; a collision-aware approach to separate executor limits from physical boundaries on the ball and plate (Decisive experiments).
+**Placement robustness (first pass of the next experiment, run at the end of this stage):** a stop works over a 2 cm band of gaps (1–20 mm) if it is low (≤ 12 mm, about 15 % of the box height). Taller stops have no plan.
+
+**Next three experiments:** 5-seed boundary maps; the placement sweep's second pass (seeds, low friction, flip, plate with walls on both sides); a collision-aware approach to separate executor limits from physical boundaries on the ball and plate (Decisive experiments).
 
 
 ## Research question
@@ -77,9 +79,9 @@ The sections below give each claim with its table. Design proposers (rules, rand
 | ball up stairs | 3/12 | 0/12 | 0/12 | 0/12 | 0/12 | – |
 | tile slot to slot | 12/12 | 0/12 | 0/12 | 0/12 | 0/12 | 10/12 |
 | bar upright in tube | 12/12 | 12/12 | 11/12 | – | – | – |
-| plate flip | 9/12 | 0/12 | – | – | 0/12 | 0/12 |
+| plate flip | 9/12 | 0/12 | 0/12 | – | 0/12 | 0/12 |
 
-*Best held-out success per resource level (goal-only planning, seed 0, any planner version and any proposer; hover for the run).*
+*Best held-out success per resource level (goal-only planning, seed 0, any planner version, any proposer or placement-grid design; hover for the run).*
 
 ### Seed check: are the key cells repeatable?
 
@@ -335,15 +337,15 @@ The number of goal-reaching sequences the search finds is a weaker signal. Runs 
 | where the run stops | runs | runs with ≥ 1/12 | runs with ≥ 6/12 | mean held-out success |
 |---|---|---|---|---|
 | no resting-state path to the goal (search) | 4 | 0 | 0 | 0.00 |
-| paths exist, no LP-feasible contacts | 5 | 0 | 0 | 0.00 |
-| LP-feasible, no sequence validated action by action | 71 | 11 | 8 | 0.10 |
-| a fully validated sequence | 48 | 41 | 34 | 0.64 |
+| paths exist, no LP-feasible contacts | 19 | 0 | 0 | 0.00 |
+| LP-feasible, no sequence validated action by action | 74 | 11 | 8 | 0.10 |
+| a fully validated sequence | 64 | 56 | 48 | 0.67 |
 
 | goal-reaching sequences found by the search | runs | mean held-out success | with ≥ 6/12 |
 |---|---|---|---|
 | 0 | 4 | 0.00 | 0 |
-| 1–3 | 60 | 0.34 | 23 |
-| 4–19 | 50 | 0.26 | 14 |
+| 1–3 | 74 | 0.35 | 29 |
+| 4–19 | 69 | 0.28 | 22 |
 | ≥ 20 | 14 | 0.35 | 5 |
 
 ### H4: do passive constraints lower the precision needed?
@@ -390,6 +392,57 @@ They are *less* tolerant of ×3 start noise (0.47 vs 0.82). The stop sits where 
 | box turn (in air) — push_stop (fixture contact 60 %) | 12/12 | 7/12 | 0/12 | 0/12 | 0/12 | 12/12 | 12/12 | 5/12 | 0/12 | 8/12 |
 
 *Each row: one finished plan re-executed on the same 12 held-out starts with what the tracker sees or sends degraded (the simulated object is nominal). Fixture contact: share of held-out steps with a student-fixture force.*
+
+### Placement robustness: how large is the set of working fixtures?
+
+**Conclusion: the stop substitution is not a knife-edge. A stop works over a 2 cm band of placements but only below a height limit. The plate wall test is inconclusive.**
+
+This is decisive experiment 2, run at the end of this stage on single seeds. Each cell is one full plan (goal only, seed 0) with the fixture placed as the row and column say; the effector and the rest of the pipeline are unchanged.
+
+**Box tip, push + stop:**
+- **Low stops (6 and 12 mm, i.e. 7–14 % of the box's 8.5 cm height) work at every gap from 1 to 20 mm:** 10–12/12, with one 0/12 outlier at 5 mm / 12 mm amid 12/12 neighbours (read as run variance, see the seed check).
+- At a 40 mm gap they degrade (8/12, 2/12): the box has to be pushed 4 cm before it reaches the stop.
+- **A 24 mm stop has no feasible plan at any gap:** tipping over it needs more torque than the LP allows within the push limit.
+
+**Box turn, spatula + a stop on each side:**
+- **8 mm stops work at every gap from 1 to 20 mm (11–12/12)** and drop to 6/12 at 40 mm.
+- 16 mm stops have no plan up to 20 mm, and 6/12 at 40 mm.
+
+**What this means for the go criterion** ("working region ≥ 1 cm wide in offset at nominal friction"): **go**. The working region is about 2 cm wide in gap for both tasks, bounded above in height at roughly 15 % of the object's height. A role handed to a fixture survives a centimetre-scale placement error, consistent with H4's finding that stops absorb systematic error.
+
+**Plate, a 12 cm wall on the side the plate tipped toward in oct28: inconclusive.**
+- With the wall in place, the planner tipped the plate the *other* way in every run (a chained 180° tip away from the wall), so the lean-against-wall rest was never used.
+- Push: 0/12 at 20–100 mm; no plan at 5 mm. Spatula: no plan at any gap.
+- Testing H2's precondition on the plate needs walls on both sides, or a search that seeks the leaning rest.
+
+**Box tip, closed-gripper push + one stop beyond the far edge** (hand-made student: 1 mm, 12 mm)
+
+| stop gap / height | height 6 mm | height 12 mm | height 24 mm |
+|---|---|---|---|
+| gap 1 mm | 11/12 | 12/12 | no plan |
+| gap 5 mm | 10/12 | 0/12 | no plan |
+| gap 10 mm | 12/12 | 12/12 | no plan |
+| gap 20 mm | 10/12 | 11/12 | no plan |
+| gap 40 mm | 8/12 | 2/12 | no plan |
+
+**Box turn (in air), spatula + a stop on each side** (the rule design: 2 mm, 8 mm)
+
+| stop gap / height | height 8 mm | height 16 mm |
+|---|---|---|
+| gap 1 mm | 12/12 | no plan |
+| gap 5 mm | 12/12 | no plan |
+| gap 10 mm | 12/12 | no plan |
+| gap 20 mm | 11/12 | no plan |
+| gap 40 mm | 6/12 | 6/12 |
+
+**Plate flip, a 12 cm wall on the side the plate tips toward** (a resting place for the plate standing on its edge)
+
+| wall gap / effector | E2 push | E3 spatula |
+|---|---|---|
+| wall gap 5 mm | no plan | no plan |
+| wall gap 20 mm | 0/12 | no plan |
+| wall gap 50 mm | 0/12 | no plan |
+| wall gap 100 mm | 0/12 | no plan |
 
 ### Who designs the student: rules, random, or a language model
 
@@ -618,12 +671,14 @@ Left: the MANO teacher (time-scaled; for a boundary variant, which has no teache
 > Video `results/crt/media/oct29/box_flip__push_stops__goal_s0__k0.mp4`: box flip 180°, resource level R1: closed-jaw pushes, two 12 mm stops (staged) — held-out 12/12, shown: a successful held-out start (0)
 > Video `results/crt/media/oct29/box_flip__spatula_table__goal_s0__k0.mp4`: box flip 180°, resource level R2: mounted spatula, open table — held-out 12/12, shown: a successful held-out start (0)
 > Video `results/crt/media/oct29/box_flip__spatula_stop__goal_s0__k0.mp4`: box flip 180°, resource level R3: mounted spatula, 12 mm stop — held-out 10/12, shown: a successful held-out start (0)
-> Video `results/crt/media/oct29/box_tip__d_roles_0__goal_s0__k0.mp4`: box tip 90°, resource level R1: design roles_0 (parallel gripper (grasp or push), stop) — held-out 12/12, shown: a successful held-out start (0)
 > Video `results/crt/media/oct29/box_tip__d_llm_named_q25_1__goal_s0__k0.mp4`: box tip 90°, resource level R2: design llm_named_q25_1 (spatula, no fixture) — held-out 12/12, shown: a successful held-out start (0)
 > Video `results/crt/media/oct29/box_tip__spatula_stop__goal_s0__k0.mp4`: box tip 90°, resource level R3: mounted spatula, 12 mm stop — held-out 8/12, shown: a successful held-out start (0)
 > Video `results/crt/media/oct29/box_turn_air__push_stop__goal_s0__k0.mp4`: box turn (in air), resource level R1: closed-jaw pushes, 12 mm stop beyond the far side — held-out 12/12, shown: a successful held-out start (0)
 > Video `results/crt/media/oct29/box_turn_air__d_roles_0__goal_s0__k0.mp4`: box turn (in air), resource level R3: design roles_0 (spatula, stop, stop) — held-out 12/12, shown: a successful held-out start (0)
 > Video `results/crt/media/oct29/tile_slot__toolbox_spatula_hook_jaw__goal_s0__k0.mp4`: tile slot to slot, resource level R4: toolbox: bare jaw + spatula + hook, tool changes, open table — held-out 10/12, shown: a successful held-out start (0)
+**New strategies found by the design proposers**
+
+> Video `results/crt/media/oct29/box_tip__d_roles_0__goal_s0__k0.mp4`: box tip 90°, design roles_0 by the roles proposer (new strategy): parallel gripper (grasp or push) + stop — held-out 12/12, shown: a successful start (0). Proposer's rationale: pivot on table: a stop holds the pivot edge; effector E1 (role score 24.6)
 **Boundary sweeps: last success and first failure**
 
 > Video `results/crt/media/oct29/box_tip__s080_m05__jaw_table__goal_s0__k0.mp4`: box_tip, box x0.80, object friction 0.5 with jaw (push + grasp), open table — held-out 12/12 (goal reached with any force 12): a box that fits the 8.9 cm jaw is grasped and turned; shown: a successful held-out start (0)
@@ -818,7 +873,7 @@ Approach A is cheap and answers the research question directly. C strengthens A,
 | rank | approach | why | measurable success criterion |
 |---|---|---|---|
 | 1 | **A. Boundary map** (task families × resource levels, physics-verified) | the only result not already in the literature; the box family already shows complementary regions (grasp / stop / spatula) and a measured robustness cost | ≥ 3 task families, 5 seeds per cell, a boundary that moves with resources (Wilson 95 % intervals not overlapping across at least one boundary per family) |
-| 2 | **C. Placement-robustness of designs** | turns "a design exists" into "how large is the set of working designs" and tests H1 / H4 on design space, not only on perturbations | the fraction of a fixture's parameter box that keeps ≥ 9/12, reported per task; a stop whose working region is wider than 1 cm |
+| 2 | **C. Placement-robustness of designs** | turns "a design exists" into "how large is the set of working designs"; the first pass found a 2 cm working band for low stops (box tip, turn) | the fraction of a fixture's parameter box that keeps ≥ 9/12, reported per task; a stop whose working region is wider than 1 cm |
 | 3 | **Fix accessibility in the executor** (collision-aware approach) | the ball fails before the planned contact; until this is fixed, its boundary measures the executor, not extrinsic dexterity | ball family: any cell ≥ 6/12, or traces showing the planned contact is reached and the failure is elsewhere |
 | 4 | **B. LLM proposer with simulation feedback** | at equal budget, rules and the named Qwen2.5 matched the hand on 2–3 tasks; a feedback loop is cheap to add | beats the rule proposer on ≥ 2 tasks at equal screens, 3 seeds |
 | 5 | **D. Closed-loop policy** | needed before hardware; the open-loop result (H4) says filtering matters more than feedback gain | robustness ≥ hand robustness on one box task |
@@ -832,7 +887,7 @@ Stop approach E (more teacher information) for now. oct28 showed the teacher hel
 | # | experiment | baselines and controls | metric | go / no-go |
 |---|---|---|---|---|
 | 1 | **Seeded boundary maps.** Box size × friction (8 cells, 4 students); add μ 1.0 and a 5th size; add one non-box family (a cylinder lying → standing) | gripper alone (R0) as the lower baseline, the MANO teacher on the same starts as the upper reference; 5 seeds per cell | held-out success with Wilson 95 % intervals; union coverage per resource level | **go** if ≥ 1 boundary per family is separated by non-overlapping intervals; **no-go** for the boundary claim if seed variance swamps every difference (as the 7/12 vs 12/12 single-run spread warns) |
-| 2 | **Placement-robustness of the working designs.** For push + stop (box tip, flip, turn) and spatula + stops (turn): grid over stop offset 1–30 mm × height 4–40 mm | the hand-made placement (1 mm, 12 mm) as the reference point; random placements as the control | fraction of the grid with ≥ 9/12; the same under friction ×0.6 | **go** (H1 "substitution is robust") if the working region is ≥ 1 cm wide in offset at nominal friction; report as negative if it collapses to a point |
+| 2 | **Placement-robustness of the working designs** (*first pass done this stage: go on box tip and turn, plate inconclusive; see Placement robustness*). Next: seeds, low friction, box flip's staged stops, plate with walls on both sides | the hand-made placement (1 mm, 12 mm) as the reference point; random placements as the control | fraction of the grid with ≥ 9/12; the same under friction ×0.6 | **go** (H1 "substitution is robust") if the working region is ≥ 1 cm wide in offset at nominal friction; report as negative if it collapses to a point |
 | 3 | **Accessibility vs physics on the ball and plate.** Collision-aware approach (approach from the travel direction, keep the arm outside a margin around the object); ball start 10 cm further from the base | current executor (approach knocks the ball) as baseline; ball with damped rolling as a control | fraction of rollouts in which the planned contact is reached before the object moves > 2 cm; held-out success | **go** if the planned contact is reached in ≥ 90 % of rollouts; then any remaining failure is a physical boundary, otherwise the ball result stays an executor limitation |
 
 **Secondary experiments, after these three:**
@@ -845,7 +900,11 @@ Stop approach E (more teacher information) for now. oct28 showed the teacher hel
 **Conclusion: next week is seeds, placement sweeps and the approach fix, in that order.**
 
 1. **Seeds.** Run seeds 3–4 for the 17 cells of the seed check, and seeds 1–4 for the 24 box-boundary cells (≈ 120 runs, ≈ 4 h on this machine). Report Wilson intervals in the boundary heat tables.
-2. **Placement sweep** (experiment 2). Add a `--fixture-grid` mode to `scripts/crt/design_propose.py` that writes design files over offset × height, then screen and plan them with the existing queue: ≈ 60 designs per task.
+2. **Placement sweep, second pass** (experiment 2). The first pass (grid design files `results/crt/design/<task>/grid_*.json`, `jobs/oct29_c.txt`) gave a 2 cm working band for stops on box tip and turn. Next:
+   - seeds 1–2 for the band;
+   - friction ×0.6;
+   - the staged second stop of the box flip;
+   - the plate with walls on both tipping sides.
 3. **Collision-aware approach** in `bdex.gct.controller.Tracker` (the free-space approach waypoints). Re-run the ball family and the plate family, and log "object moved > 2 cm before first planned contact" per rollout.
 4. **One new family:** a cylinder lying → standing, which needs a pivot on a curved edge. It is the first test of whether the boundary conclusions transfer beyond boxes.
 5. **Docs.** Turn the boundary tables into a figure with intervals; keep docs/oct29 as the method reference.
@@ -998,6 +1057,13 @@ Parametric variants of three base tasks, with goal-only planning (no teacher) an
   - R4 tool changes (oct28 toolbox runs).
 
   The teacher's nominal success on the same starts is the reference.
+- **Placement robustness (decisive experiment 2, first pass).** Grid designs (`results/crt/design/<task>/grid_*.json`, proposer "grid") are planned in full like every design:
+  - box tip: closed-gripper push + one far stop, gap 1 / 5 / 10 / 20 / 40 mm × height 6 / 12 / 24 mm;
+  - box turn: spatula + a stop on each side, the same gaps × height 8 / 16 mm;
+  - plate: push or spatula + a 12 cm wall on the side the plate tipped toward in oct28, gap 5 / 20 / 50 / 100 mm.
+
+  Grid designs are not a proposer: they are excluded from the equal-budget design comparison, but they count in the resource matrix (H5).
+
 
 ## Appendix A. Method specification and run inventory
 
