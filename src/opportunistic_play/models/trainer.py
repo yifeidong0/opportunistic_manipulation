@@ -88,8 +88,20 @@ def train(dataset_dirs, out_dir, geometry=None, steps=3000, batch=512, unroll_k=
     opt = torch.optim.Adam(wm.parameters(), lr=lr)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps)
     wm.train_mode(True)
-    log = []; M = wm.n_members
-    for it in range(steps):
+    log = []; M = wm.n_members; start_it = 0
+    ck = Path(out_dir) / "train_state.json" if out_dir is not None else None
+    if ck is not None and ck.exists() and (Path(out_dir) / "ensemble.pt").exists():          # resume after a timeout / interruption
+        state = json.loads(ck.read_text())
+        if state.get("steps") == steps and state.get("it", 0) < steps - 1:
+            wm = EnsembleWorldModel.load(out_dir); wm.train_mode(True)
+            opt = torch.optim.Adam(wm.parameters(), lr=lr); sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps)
+            opt.load_state_dict(torch.load(Path(out_dir) / "optimizer.pt", weights_only=False)) if (Path(out_dir) / "optimizer.pt").exists() else None
+            for _ in range(state["it"] + 1):
+                sched.step()
+            start_it = state["it"] + 1; log = wm.train_log; rng = np.random.default_rng(seed + start_it)
+            if verbose:
+                print(f"resumed from step {start_it}", flush=True)
+    for it in range(start_it, steps):
         opt.zero_grad(); info = {}
         i = np.concatenate([ts.sample(batch, rng) for _ in range(M)])                 # independent bootstrap batch per member
         L, info = loss_one_step(wm, ts, i)
@@ -106,7 +118,10 @@ def train(dataset_dirs, out_dir, geometry=None, steps=3000, batch=512, unroll_k=
             log.append(rec)
             if verbose:
                 print(json.dumps(rec), flush=True)
-    wm.train_log += log
+        if out_dir is not None and it > 0 and it % 500 == 0:                                   # checkpoint (resume above)
+            wm.train_log = log; wm.save(out_dir); torch.save(opt.state_dict(), Path(out_dir) / "optimizer.pt")
+            dump_json(dict(it=it, steps=steps, seed=seed), Path(out_dir) / "train_state.json")
+    wm.train_log = log
     if out_dir is not None:
         out_dir = Path(out_dir); wm.save(out_dir)
         metrics = dict(n_train_eps=len(tr), n_val_eps=len(va), n_train_transitions=int(len(ts.t_idx)), steps=steps, batch=batch, unroll_k=unroll_k, seed=seed,
@@ -114,7 +129,7 @@ def train(dataset_dirs, out_dir, geometry=None, steps=3000, batch=512, unroll_k=
         if vs is not None:
             metrics["heldout"] = rollout_errors(wm, vs, horizons=(1, 5, 10, 15), n=512, rng=np.random.default_rng(2))
             metrics["persistence"] = persistence_errors(vs, horizons=(1, 5, 10, 15), n=512, rng=np.random.default_rng(2))
-        dump_json(metrics, out_dir / "metrics.json")
+        dump_json(metrics, out_dir / "metrics.json"); dump_json(dict(it=steps - 1, steps=steps, seed=seed, finished=True), out_dir / "train_state.json")
     return wm
 
 

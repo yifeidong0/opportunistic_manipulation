@@ -1,7 +1,7 @@
 # CLAUDE.md — borrowed-dexterity branch (sequential object-as-effector manipulation)
 
-This is an orphan branch (no shared history with `ccom-dev`). Research plan: `docs/RESEARCH_PLAN_SEQUENTIAL_EFFECTORS.md`.
-Decisions with evidence: `docs/decisions.md`. Results (numbers, paths, analysis, next steps): `docs/RESULTS.md`.
+<!-- This is an orphan branch (no shared history with `ccom-dev`). Research plan: `docs/RESEARCH_PLAN_SEQUENTIAL_EFFECTORS.md`.
+Decisions with evidence: `docs/decisions.md`. Results (numbers, paths, analysis, next steps): `docs/RESULTS.md`. -->
 
 ## Environment
 - conda env `opman` (Python 3.11), ManiSkill 3.0.1 / SAPIEN 3.0.3, PhysX CPU. Run with `PYTHONPATH=src` (clear any other PYTHONPATH).
@@ -29,3 +29,85 @@ desktop session three times on 2026-10-17/18 (`journalctl -b -1 -k | grep oom`).
 - B is only ever moved by contact. No teleports of B, no joints, no progress-conditioned state changes.
 - Selection code never reads tool names/families (`Tool.family`, `display_name` are for reports and the semantic baseline only).
 - Success comes from measured B state (`envs/tasks.py: eval_*`), never from the chosen tool.
+
+
+# Research Goal
+Dexterous robotic manipulation is often pursued through increasingly articulated hands capable of coordinating multiple active contacts. Yet the physical effects required by many manipulation tasks—support, rotation, stabilization, and constrained motion—need not be generated exclusively by independently actuated fingers. A simple gripper may obtain complementary capabilities by exploiting contact with surrounding surfaces or by grasping objects that temporarily serve as alternative end-effectors. This motivates a central question: can successful dexterous manipulation demonstrations be translated into physically different contact strategies that a simpler robot can execute?
+
+# Research Report and Webpage Standards
+
+When writing a research review, literature survey, experiment analysis, or research roadmap:
+
+## Audience and objective
+
+Write for a robotics PhD student deciding what to implement, what to stop, and what can become a publishable contribution.
+
+Optimize for scientific clarity and decision usefulness, not visual impressiveness.
+
+## Required information architecture
+
+1. **Executive verdict** — Is the research direction promising? What is the biggest novelty threat? What is the main implementation risk?
+2. **Research question** — One falsifiable hypothesis, clearly distinguished from the broader vision.
+3. **Current evidence** — What has been demonstrated, what failed, and what remains uncertain.
+4. **Related work** — A comparison matrix of papers, methods, overlap, limitations, and links.
+5. **Alternative methods** — Compare 3–5 credible approaches, including implementation cost and expected value.
+6. **Recommended direction** — Rank alternatives and select a primary research strategy.
+7. **Decisive experiments** — Specify baselines, controls, metrics, expected outcomes, and go/no-go criteria.
+8. **Action plan** — Prioritized tasks, with explicit instructions on what not to build yet.
+
+## Evidence discipline
+
+- Separate established literature, measured project results, and author inference.
+- Never treat a planning success as equivalent to robust held-out execution.
+- Do not claim statistical significance without evidence.
+- Every cited paper must have a verifiable title, year, and source URL.
+- Preserve negative results; do not bury them.
+- State when a claim is uncertain or a comparison is unfair.
+
+## Writing style
+
+- Start every major section with its conclusion.
+- Explain specialized terms on first use.
+- Use short paragraphs and descriptive headings.
+- Prefer comparison tables for alternatives and baselines.
+- Avoid repeated background explanations.
+- Avoid generic motivational language.
+- Highlight important disagreements and unresolved questions.
+
+## Webpage requirements
+
+Generate the Markdown report first. Treat it as the authoritative source.
+
+Then generate a responsive HTML webpage from that report:
+
+- Use a left-hand table of contents on desktop.
+- Provide an executive summary visible without scrolling through the literature.
+- Use comparison tables with readable column widths.
+- Make paper details expandable while keeping key conclusions visible.
+- Display citations as clickable links.
+- Use restrained academic styling, readable typography, and accessible contrast.
+- Do not use decorative animations, oversized hero sections, or excessive cards.
+- Ensure the webpage and Markdown make the same scientific claims.
+
+## Final quality check
+
+Before delivery, answer:
+
+1. Can a reader understand the research decision in two minutes?
+2. Can a reviewer identify the novelty relative to the closest papers?
+3. Can a student identify the next three experiments?
+4. Are all important failures and caveats visible?
+5. Does every recommendation have a reason and a measurable success criterion?
+
+Revise the report if any answer is no.
+## Autonomous experiment runs (added 2026-10-29, opportunistic_play stage)
+- Every finished experiment cell, and at least every 30 minutes, re-aggregate the logs (`python -m opportunistic_play.reporting.build_site`)
+  and republish the artifact page; cells that have not finished must show "not run" / "partial", never estimated numbers.
+- Model training saves checkpoints (`ensemble.pt` + `train_state.json` every 500 steps) and resumes from them; a timeout or interruption
+  must never lose finished results.
+- Respect the memory-capped slice: limit parallel jobs (≤ 4 planner evaluations, ≤ 6 play collections) and per-process memory; never hold
+  several PhysX scenes or large point clouds in one process; videos are written per episode, never accumulated in RAM.
+- Deterministic train / validation / test splits by episode id and start seed (hash split in `models/dataset.py`); evaluation starts and
+  goals are a fixed set never used in play. No object, trajectory segment or start state may appear in two splits.
+- Never delete, overwrite or retrain validated results of an earlier stage; superseded runs are moved to a labelled folder
+  (e.g. `results/oplay/v1_contactbins/`) and kept as baselines.
