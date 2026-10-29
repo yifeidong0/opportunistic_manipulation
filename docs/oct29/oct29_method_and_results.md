@@ -1,4 +1,4 @@
-> **Snapshot 2026-10-29 11:05 (extended YCB library in progress)** — single-file text version of docs/oct29/REPORT.md (the web page has the same claims; videos are referenced by path and caption only).
+> **Snapshot 2026-10-29 12:40 (all CPU experiments complete incl. YCB library)** — single-file text version of docs/oct29/REPORT.md (the web page has the same claims; videos are referenced by path and caption only).
 
 # When Can Extrinsic Dexterity Replace Intrinsic Dexterity?
 
@@ -19,7 +19,7 @@
 - **H2 – sequences replace in-air turns.** One tip over a stop replaces the hand's in-air turn (12/12 with a single action); the tile needs a two-tool sequence.
 - **H3 – validated transitions predict success.** Runs with a sequence validated action by action average 0.65; LP-feasible ones without average 0.10.
 - **H4 – fixtures absorb systematic error, not noise.** A 1 cm pose bias leaves fixture plans at 0.92 vs 0.68. Random pose noise hurts both, and plans run better blind than with noisy feedback.
-- **Who designs the student.** At three screened designs per task, a ten-line rule from the teacher's contact roles solves 3 tasks, local LLMs (Qwen3-4B-Thinking, Qwen2.5-7B) 0–2, random draws 1. No proposer beats the hand-made students; tool names help one LLM and hurt the other.
+- **Who designs the student.** At three screened designs per task, a ten-line rule from the teacher's contact roles solves 3 tasks, local LLMs (Qwen3-4B-Thinking, Qwen2.5-7B) 0–2, random draws 1. No proposer beats the hand-made students; tool names help one LLM and hurt the other. Adding nine scanned YCB tools to the library produced no better student: the LLMs rarely chose them, and only one YCB design passed physics validation (0/12 in full).
 
 **Placement robustness (first pass of the next experiment, run at the end of this stage):** a stop works over a 2 cm band of gaps (1–20 mm) if it is low (≤ 12 mm, about 15 % of the box height). Taller stops have no plan.
 
@@ -342,14 +342,14 @@ The number of goal-reaching sequences the search finds is a weaker signal. Runs 
 |---|---|---|---|---|
 | no resting-state path to the goal (search) | 4 | 0 | 0 | 0.00 |
 | paths exist, no LP-feasible contacts | 19 | 0 | 0 | 0.00 |
-| LP-feasible, no sequence validated action by action | 74 | 11 | 8 | 0.10 |
-| a fully validated sequence | 68 | 59 | 49 | 0.65 |
+| LP-feasible, no sequence validated action by action | 89 | 11 | 8 | 0.08 |
+| a fully validated sequence | 74 | 65 | 49 | 0.62 |
 
 | goal-reaching sequences found by the search | runs | mean held-out success | with ≥ 6/12 |
 |---|---|---|---|
 | 0 | 4 | 0.00 | 0 |
-| 1–3 | 76 | 0.35 | 29 |
-| 4–19 | 71 | 0.28 | 23 |
+| 1–3 | 91 | 0.31 | 29 |
+| 4–19 | 77 | 0.26 | 23 |
 | ≥ 20 | 14 | 0.35 | 5 |
 
 ### H4: do passive constraints lower the precision needed?
@@ -562,35 +562,56 @@ None of this changes which tasks are reachable: the boundary is set by the task 
 | box tip 90° | llm_geom_q3_0 | llm_geom_q3 | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far | 2.95 | 7/12 | E2 pushes the box's far edge to rotate around the stop fixture pivot (contact role: pivot) as in human demo |
 | box tip 90° | llm_geom_q25_0 | llm_geom_q25 | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far | 2.95 | 4/12 | The end-effector pushes the box, the stop fixture provides a pivot point for tipping the box. |
 | box tip 90° | llm_geom_q25y_0 | llm_geom_q25y | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far | 2.95 | 4/12 | E2 drives the pivot while the stop acts as the support. |
+| box tip 90° | llm_geom_q3y_0 | llm_geom_q3y | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far | 2.95 | 4/12 | E2 acts as pivot (driving rotation) while the stop fixture provides a fixed pivot point on the table to minimize lateral drift during rotation |
 | box tip 90° | llm_named_q25y_0 | llm_named_q25y | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far | 2.95 | 4/12 | E2 pushes the box 90 degrees using the table as a pivot, while the stop prevents lateral movement. |
 | box tip 90° | llm_named_q3_0 | llm_named_q3 | E2 (parallel gripper, push only) | none | 0.40 | 0/12 | Use E2's push face to pivot the box around its natural contact point on the table (no fixtures needed as human demo shows table acts as pivot support) |
+| box tip 90° | llm_named_q3y_2 | llm_named_q3y | Y3 (spoon (YCB 031)) | rail_pair h 25 mm, gap 8 mm, side far | 0.52 | 0/12 | Y3 acts as drive during pivot while rail_pair provides lateral guidance to maintain center of mass |
 | box tip 90° | randomy_0 | randomy | Y8 (skillet (YCB 027)) | stop h 8 mm, gap 70 mm, side right | 2.90 | 0/12 | uniform random draw |
 | box flip 180° | llm_geom_q25y_1 | llm_geom_q25y | E3 (spatula) | wall h 40 mm, gap 20 mm, side near | 2.90 | 6/12 |  |
 | box flip 180° | llm_named_q3_0 | llm_named_q3 | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far; stop h 12 mm, gap 2 mm, side near | 2.90 | 4/12 | E2 provides push force to drive rotation while fixtures act as pivot points for stable inversion |
 | box flip 180° | random_1 | random | E5 (rod) | none | 2.90 | 2/12 | uniform random draw |
 | box flip 180° | llm_geom_q25_1 | llm_geom_q25 | E3 (spatula) | wall h 40 mm, gap 60 mm, side far | 2.90 | 1/12 | The E3 end-effector slides under the box, lifting it while the wall provides lateral guidance and support for pivoting. |
+| box flip 180° | llm_geom_q3y_0 | llm_geom_q3y | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far; stop h 12 mm, gap 2 mm, side near | 2.90 | 1/12 | E2 provides pivot drive force to rotate the box around the stop fixtures acting as pivot points during the initial tilt phase, with fixtures preventing lateral  |
 | box flip 180° | llm_geom_q3_0 | llm_geom_q3 | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far; stop h 12 mm, gap 2 mm, side near | 2.90 | 0/12 | E2 provides pushing force while fixtures act as pivot points to minimize sliding and ensure controlled rotation |
 | box flip 180° | llm_named_q25_2 | llm_named_q25 | E4 (hook) | stop h 12 mm, gap 2 mm, side far | 0.52 | 0/12 |  |
+| box flip 180° | llm_named_q25y_2 | llm_named_q25y | Y1 (spatula (YCB 033)) | wall h 40 mm, gap 2 mm, side far | 0.52 | 0/12 | Y1 uses the wall to guide the box during flipping, while the wall stops the box from sliding off. |
+| box flip 180° | llm_named_q3y_1 | llm_named_q3y | Y3 (spoon (YCB 031)) | wall h 150 mm, gap 10 mm, side far | 0.52 | 0/12 |  |
+| box flip 180° | randomy_1 | randomy | Y9 (plate (YCB 029)) | none | 0.52 | 0/12 | uniform random draw |
 | box flip 180° | roles_0 | roles | E1 (parallel gripper (grasp or push)) | stop h 13 mm, gap 2 mm, side far; stop h 13 mm, gap 2 mm, side far | 0.40 | 0/12 | pivot on table: a stop holds the pivot edge; pivot on table: a stop holds the pivot edge; effector E1 (role score 24.4) |
 | box turn (in air) | roles_0 | roles | E3 (spatula) | stop h 8 mm, gap 2 mm, side far; stop h 8 mm, gap 2 mm, side near | 2.95 | 12/12 | turn in the air: tip it over a stop instead; turn in the air: tip it over a stop instead (other side); effector E3 (role score 5.9) |
 | box turn (in air) | llm_named_q25_0 | llm_named_q25 | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far | 2.95 | 11/12 | The parallel gripper pushes the box while the stop fixture provides a pivot point. |
 | box turn (in air) | llm_geom_q3_0 | llm_geom_q3 | E3 (spatula) | stop h 12 mm, gap 2 mm, side far | 2.95 | 10/12 | E3 acts as a pivot point for rotation while the fixture provides a stable pivot axis against the table during lift |
 | box turn (in air) | llm_geom_q25_0 | llm_geom_q25 | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far | 2.95 | 4/12 | The end-effector pushes the box, while the stop fixture allows pivoting. |
+| box turn (in air) | llm_geom_q25y_2 | llm_geom_q25y | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far | 2.95 | 4/12 | E2 pushes the box, stop prevents it from sliding sideways |
+| box turn (in air) | llm_geom_q3y_0 | llm_geom_q3y | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far | 2.95 | 4/12 | E2 acts as pivot to rotate box in air while fixture provides stable pivot point against table to prevent contact during rotation |
+| box turn (in air) | llm_named_q25y_0 | llm_named_q25y | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far | 2.95 | 4/12 | The parallel gripper pushes the box while the stop provides a pivot point for the box to turn. |
+| box turn (in air) | llm_named_q3y_0 | llm_named_q3y | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far | 2.95 | 4/12 | E2 provides pivot point contact for rotation while fixtures stabilize the base during air rotation |
 | box turn (in air) | llm_named_q3_1 | llm_named_q3 | E2 (parallel gripper, push only) | rail_pair h 25 mm, gap 2 mm, side far | 0.40 | 0/12 | rail_pair guides rotation while minimizing contact with table during air rotation phase |
 | box turn (in air) | random_0 | random | E1 (parallel gripper (grasp or push)) | stop h 33 mm, gap 66 mm, side near; rail_pair h 93 mm, gap 2 mm, side near | 0.40 | 0/12 | uniform random draw |
+| box turn (in air) | randomy_0 | randomy | E2 (parallel gripper, push only) | stop h 33 mm, gap 66 mm, side near; rail_pair h 93 mm, gap 2 mm, side near | 0.40 | 0/12 | uniform random draw |
 | ball up stairs | llm_geom_q25_1 | llm_geom_q25 | E5 (rod) | rail_pair h 60 mm, gap 30 mm, side far | 0.40 | 0/12 | The end-effector pushes the ball along the rails to lift it, with the rail_pair providing guidance. |
+| ball up stairs | llm_geom_q25y_2 | llm_geom_q25y | E3 (spatula) | rail_pair h 40 mm, gap 30 mm, side far | 0.40 | 0/12 | The flat plate on E3 can guide the ball up the steps using the rails for lateral control. |
 | ball up stairs | llm_named_q25_2 | llm_named_q25 | E3 (spatula) | rail_pair h 20 mm, gap 30 mm, side far | 0.40 | 0/12 | The spatula slides under the ball and uses the rails to guide the lifting motion. |
+| ball up stairs | llm_named_q25y_2 | llm_named_q25y | Y1 (spatula (YCB 033)) | wall h 40 mm, gap 50 mm, side far | 0.40 | 0/12 | The spatula-shaped YCB tool slides the ball up the steps while the wall provides lateral guidance and prevents the ball from moving sideways. |
+| ball up stairs | llm_named_q3y_1 | llm_named_q3y | Y8 (skillet (YCB 027)) | wall h 80 mm, gap 20 mm, side far | 0.40 | 0/12 | Y8's wide flat end acts as a guide to maintain contact with the ball while the wall fixture provides pivot support during step transitions |
 | ball up stairs | random_1 | random | E4 (hook) | wall h 88 mm, gap 7 mm, side right; stop h 19 mm, gap 58 mm, side left | 0.40 | 0/12 | uniform random draw |
+| ball up stairs | randomy_1 | randomy | Y6 (hammer (YCB 048)) | wall h 88 mm, gap 7 mm, side right; stop h 19 mm, gap 58 mm, side left | 0.40 | 0/12 | uniform random draw |
 | tile slot to slot | llm_geom_q25_0 | llm_geom_q25 | E4 (hook) | wall h 40 mm, gap 2 mm, side near; stop h 12 mm, gap 2 mm, side far | 0.55 | 0/12 | E4 pulls the tile from the slot, wall guides it, and stop prevents it from overshooting |
+| tile slot to slot | llm_geom_q25y_0 | llm_geom_q25y | E4 (hook) | wall h 40 mm, gap 2 mm, side near; stop h 12 mm, gap 2 mm, side far | 0.55 | 0/12 |  |
 | tile slot to slot | llm_geom_q3_0 | llm_geom_q3 | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far | 0.05 | 0/12 | one sentence: which contact role each element takes over |
+| tile slot to slot | llm_geom_q3y_2 | llm_geom_q3y | E1 (parallel gripper (grasp or push)) | stop h 18 mm, gap 4 mm, side far | 0.05 | 0/12 | E1 handles initial grasp and pivot, fixture provides pivot point for 180° rotation during turning phase |
 | tile slot to slot | llm_named_q25_1 | llm_named_q25 | E3 (spatula) | wall h 40 mm, gap 60 mm, side far | 0.55 | 0/12 | The spatula slides under the tile and uses the wall to guide it into the new slot. |
+| tile slot to slot | llm_named_q25y_1 | llm_named_q25y | E3 (spatula) | wall h 40 mm, gap 60 mm, side far | 0.55 | 0/12 | The spatula slides under the tile, the wall guides the movement. |
 | tile slot to slot | llm_named_q3_2 | llm_named_q3 | E4 (hook) | wall h 80 mm, gap 20 mm, side far | 0.55 | 0/12 | E4 pulls tile from slot; wall acts as pivot point for 14° rotation |
 | tile slot to slot | random_0 | random | E5 (rod) | stop h 10 mm, gap 19 mm, side left | 0.55 | 0/12 | uniform random draw |
+| tile slot to slot | randomy_2 | randomy | Y7 (adjustable wrench (YCB 042)) | stop h 14 mm, gap 67 mm, side left | 0.55 | 0/12 | uniform random draw |
 | tile slot to slot | roles_2 | roles | E3 (spatula) | stop h 8 mm, gap 2 mm, side left | 0.55 | 0/12 | turn in the air: tip it over a stop instead; effector E3 (role score 16.2) |
 | bar upright in tube | roles_2 | roles | E1 (parallel gripper (grasp or push)) | stop h 6 mm, gap 2 mm, side near | 2.95 | 11/12 | pivot on table: a stop holds the pivot edge; effector E1 (role score 0.4) |
+| plate flip | llm_geom_q25y_1 | llm_geom_q25y | E3 (spatula) | wall h 60 mm, gap 60 mm, side near | 0.40 | 0/12 | E3 slides the plate along the wall until it is upside down, with the wall providing lateral guidance and support. |
 | plate flip | llm_geom_q3_1 | llm_geom_q3 | E3 (spatula) | rail_pair h 25 mm, gap 3 mm, side far | 0.40 | 0/12 | E3 slides under the plate to guide rotation; rail_pair provides lateral guidance to stabilize the pivot motion |
 | plate flip | llm_named_q3_1 | llm_named_q3 | E3 (spatula) | wall h 50 mm, gap 15 mm, side far | 0.40 | 0/12 | E3 slides under the plate to guide rotation; the wall fixture provides a pivot axis for controlled flipping |
 | plate flip | random_2 | random | E4 (hook) | rail_pair h 103 mm, gap 52 mm, side right; stop h 33 mm, gap 90 mm, side right | 0.52 | 0/12 | uniform random draw |
+| plate flip | randomy_2 | randomy | Y6 (hammer (YCB 048)) | rail_pair h 103 mm, gap 52 mm, side right; stop h 33 mm, gap 90 mm, side right | 0.52 | 0/12 | uniform random draw |
 | plate flip | roles_0 | roles | E4 (hook) | stop h 6 mm, gap 2 mm, side near | 0.40 | 0/12 | pivot on fixture:platform: a stop holds the pivot edge; effector E4 (role score 134.8) |
 
 :::
@@ -598,45 +619,70 @@ None of this changes which tasks are reachable: the boundary is set by the task 
 ::: details Does the cheap screen predict the full run?
 | screen outcome | designs planned in full | mean held-out success | with ≥ 6/12 |
 |---|---|---|---|
-| feasible, no fully validated sequence | 18 | 0.00 | 0 |
-| a fully validated sequence | 18 | 0.54 | 9 |
+| feasible, no fully validated sequence | 33 | 0.00 | 0 |
+| a fully validated sequence | 24 | 0.48 | 9 |
 
 :::
 
 ### Extended tool library: YCB scans as candidate tools
 
-**Status (running at the time of this snapshot):** the extended-library comparison is in progress. The tables below fill in as screens and full runs finish.
+**Conclusion: offering the proposers nine scanned YCB tools did not produce a single better student. The language models mostly kept choosing the built-in tools, and the YCB designs they or the random draws proposed almost never passed physics validation.**
 
-**What changed.** The design library now has 14 tools instead of 5:
+**What changed.** The design library grew from 5 to 14 tools:
 - the five built-in effectors;
 - nine scanned YCB objects mounted rigidly on the wrist: spatula, fork, spoon, knife, flat screwdriver, hammer, adjustable wrench, skillet, plate.
 
-The six new scans (fork, spoon, knife, screwdriver, hammer, wrench) get collision geometry from convex hulls of ~1.3 cm slices along their principal axis (`scripts/gct/build_ycb_tools.py generic`). Their mount is derived from the geometry alone (`bdex.gct.effectors._auto_mount`):
-- the handle is the thinner end, gripped 3 cm inside it;
-- the functional end points away from the wrist;
-- the thinnest direction of the functional end faces up.
+How the six new scans (fork, spoon, knife, screwdriver, hammer, wrench) were set up:
+- **Collision geometry:** convex hulls of ~1.3 cm slices along their principal axis (`scripts/gct/build_ycb_tools.py generic`).
+- **Mount**, derived from the geometry alone (`bdex.gct.effectors._auto_mount`): the handle is the thinner end, gripped 3 cm inside it; the functional end points away from the wrist; the thinnest direction of the functional end faces up.
+- **Description given to the LLMs:** measured from each mesh (reach, width, thickness, the far end's size, mass), plus the YCB name in the named variant.
 
-The LLM gets a description measured from each mesh: reach, width, thickness, the far end's size, and mass, plus the YCB name in the named variant. The proposers on this library are Qwen2.5-7B (geometry-only / named), Qwen3-4B-Thinking (thinking cut at 1000 tokens), and uniform random draws, each with 3 screened designs per task as before.
+**Proposers and budget:**
+- Qwen2.5-7B, geometry only / named;
+- Qwen3-4B-Thinking, thinking cut at 1000 tokens. Only 9 of 14 replies exist: the run crashed with a CUDA "unspecified launch failure", and after the PC's suspend the GPU was unavailable;
+- uniform random draws over all 14 tools.
+
+As before: 3 screened designs per task, and the best-screened one planned in full.
+
+**How often a YCB tool was chosen** (screened designs):
+- Qwen2.5: 8 of 42 (the YCB spatula 5, plate 2, skillet 1);
+- Qwen3-4B: 9 of 27 (spoon 3, hammer 2, skillet 2, knife 1, screwdriver 1);
+- random: 17 of 21.
+
+With names shown, Qwen2.5 picked the YCB spatula more often; Qwen3 picked the spoon. Both still preferred the built-in push-only gripper and spatula.
+
+**What physics said:**
+- YCB designs were LP-feasible on several tasks: the YCB spatula on the box flip and the ball; skillet, hammer and fork on the box tip; the hammer on the box turn; the wrench on the tile.
+- Only **one** passed transition validation (skillet + stop on the box tip, a random draw), and its full run got **0/12**.
+- Every full-run success on the extended library used a built-in tool: spatula + wall on the box flip 6/12 (Qwen2.5 geometry only), and push + stop on the box tip and turn 4/12. The push + stop runs reached the goal in 12/12 starts but lost 8 on force above 80 N. Their stop sits 2 mm away; the hand-made design's sits 1 mm away and gets 36/36 over 3 seeds.
+- At an equal budget the larger library did *worse* than the base one: Qwen2.5 solved 0–1 tasks instead of 0–2, and random 0 instead of 1.
+
+**Why, as far as the data shows (author inference):**
+- The scanned tools are short (17–19 cm for the cutlery) and have rounded, thick working ends: 0.9–1.9 cm, against the procedural spatula's 8 mm plate offset 2.5 cm below its shaft.
+- The YCB spatula and plate have thin ends, but their blades are tilted and curved relative to the mount, so the edge does not lie flat on the table to slide under an object.
+- More choice mainly added designs that the screen rejects.
+
+A real tool search would need either mounts optimised per tool (an angle, a grasp point), or designs that also choose how the tool is held.
 
 | proposer | designs | screened | LP-feasible | fully validated | planned in full | best held-out per task (box tip 90°, box flip 180°, box turn (in air), ball up stairs, tile slot to slot, bar upright in tube, plate flip) | tasks with ≥ 6/12 |
 |---|---|---|---|---|---|---|---|
 | random | 21 | 21 | 16 | 2 | 6 | 12 · 2 · 0 · 0 · 0 · – · 0 | 1 |
 | llm_named_q25 | 21 | 21 | 14 | 3 | 5 | 12 · 0 · 11 · 0 · 0 · – · – | 2 |
-| randomy | 21 | 20 | 12 | 1 | 1 | 0 · – · – · – · – · – · – | 0 |
-| llm_geom_q25y | 21 | 21 | 15 | 4 | 2 | 4 · 6 · – · – · – · – · – | 1 |
-| llm_named_q25y | 21 | 21 | 13 | 4 | 1 | 4 · – · – · – · – · – · – | 0 |
-| llm_geom_q3y | 15 | 0 | 0 | 0 | 0 | – · – · – · – · – · – · – | 0 |
-| llm_named_q3y | 12 | 0 | 0 | 0 | 0 | – · – · – · – · – · – · – | 0 |
+| randomy | 21 | 21 | 13 | 1 | 6 | 0 · 0 · 0 · 0 · 0 · – · 0 | 0 |
+| llm_geom_q25y | 21 | 21 | 15 | 4 | 6 | 4 · 6 · 4 · 0 · 0 · – · 0 | 1 |
+| llm_named_q25y | 21 | 21 | 13 | 4 | 5 | 4 · 0 · 4 · 0 · 0 · – · – | 0 |
+| llm_geom_q3y | 15 | 15 | 11 | 3 | 4 | 4 · 1 · 4 · – · 0 · – · – | 0 |
+| llm_named_q3y | 12 | 12 | 9 | 3 | 4 | 0 · 0 · 4 · 0 · – · – · – | 0 |
 
 | task / proposer | random | llm_named_q25 | randomy | llm_geom_q25y | llm_named_q25y | llm_geom_q3y | llm_named_q3y |
 |---|---|---|---|---|---|---|---|
-| box tip 90° | 12/12 | 12/12 | 0/12 | 4/12 | 4/12 | – | – |
-| box flip 180° | 2/12 | 0/12 | – | 6/12 | – | – | – |
-| box turn (in air) | 0/12 | 11/12 | – | – | – | – | – |
-| ball up stairs | 0/12 | 0/12 | – | – | – | – | – |
-| tile slot to slot | 0/12 | 0/12 | – | – | – | – | – |
+| box tip 90° | 12/12 | 12/12 | 0/12 | 4/12 | 4/12 | 4/12 | 0/12 |
+| box flip 180° | 2/12 | 0/12 | 0/12 | 6/12 | 0/12 | 1/12 | 0/12 |
+| box turn (in air) | 0/12 | 11/12 | 0/12 | 4/12 | 4/12 | 4/12 | 4/12 |
+| ball up stairs | 0/12 | 0/12 | 0/12 | 0/12 | 0/12 | – | 0/12 |
+| tile slot to slot | 0/12 | 0/12 | 0/12 | 0/12 | 0/12 | 0/12 | – |
 | bar upright in tube | – | – | – | – | – | – | – |
-| plate flip | 0/12 | – | – | – | – | – | – |
+| plate flip | 0/12 | – | 0/12 | 0/12 | – | – | – |
 
 *Best held-out success (k/12) among each proposer's fully planned designs (hand: the best hand-made student, planner v3 where re-run). Hover a cell for the design.*
 
@@ -1121,6 +1167,11 @@ Parametric variants of three base tasks, with goal-only planning (no teacher) an
   - plate: push or spatula + a 12 cm wall on the side the plate tipped toward in oct28, gap 5 / 20 / 50 / 100 mm.
 
   Grid designs are not a proposer: they are excluded from the equal-budget design comparison, but they count in the resource matrix (H5).
+- **Extended tool library (YCB).** Nine scanned YCB objects are added as effectors Y1–Y9: spatula, fork, spoon, knife, flat screwdriver, hammer, adjustable wrench, skillet, plate.
+  - **Collision:** slice hulls along the principal axis.
+  - **Mount, derived from geometry:** handle = the thinner end, gripped 3 cm in; the thinnest direction of the far end faces up.
+  - **Description given to proposers:** measured from the mesh.
+  - **Proposers on this library:** Qwen2.5 (geometry only / named), Qwen3-4B-Thinking (thinking cut at 1000 tokens) and random, with the same equal budget and screen.
 
 
 ## Appendix A. Method specification and run inventory

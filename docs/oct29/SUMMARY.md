@@ -1,6 +1,6 @@
 # oct29 summary: when can extrinsic dexterity replace intrinsic dexterity?
 
-*Status 2026-10-29 11:00. Simulation only (SAPIEN 3 / PhysX CPU). Branch `contact-redistribution`.*
+*Status 2026-10-29 12:35. Simulation only (SAPIEN 3 / PhysX CPU). Branch `contact-redistribution`.*
 
 **Where to find more:**
 - Full report: `docs/oct29/REPORT.md`; single-file version: `docs/oct29/oct29_method_and_results.md`.
@@ -11,9 +11,7 @@
 - "k/36" is pooled over seeds 0–2;
 - success means the goal is reached at rest, with no explosion or fall and no sustained force above 80 N.
 
-**Still running (the extended YCB tool library, section 6.6):**
-- The rest of the extended-library screens and full runs, on CPU.
-- The last 5 Qwen3 prompts and all rollout videos are blocked: after the PC's suspend, CUDA and Vulkan fail until `sudo rmmod nvidia_uvm && sudo modprobe nvidia_uvm` or a reboot.
+**Still open:** the last 5 Qwen3 prompts on the extended library and 577 of 605 rollout videos. Both need the GPU, which has failed since the PC's suspend (CUDA and Vulkan); `sudo rmmod nvidia_uvm && sudo modprobe nvidia_uvm` or a reboot fixes it. Everything else is complete.
 
 ---
 
@@ -259,26 +257,21 @@ The cheap screen is a reliable filter. Three screens plus one full run take abou
 
 The rule proposer was not extended to the YCB tools.
 
-### 6.6 Extended library (E1–E5 + YCB Y1–Y9), in progress
+### 6.6 Extended library (E1–E5 + YCB Y1–Y9)
 
-**Screens so far:**
-- Qwen2.5 geometry only: 21 screened, 15 LP-feasible, 4 validated.
-- Qwen2.5 named: 21, 13, 4.
-- Random: 20, 12, 1.
-- Qwen3: 27 screens queued (9 of 14 replies; the rest await the GPU).
+**No better student.** No YCB design reached ≥ 6/12.
 
-**YCB choice rate:**
-- Qwen2.5 picked a YCB tool in 8 of 42 screened designs (spatula, plate, skillet).
-- Qwen3 in 9 of 27 (spoon, hammer, skillet, knife, screwdriver).
-- Random in 12 of 20.
+**How often a YCB tool was chosen** (screened designs):
+- Qwen2.5: 8 of 42 (YCB spatula 5, plate 2, skillet 1);
+- Qwen3-4B: 9 of 27 (spoon 3, hammer 2, skillet 2, knife 1, screwdriver 1; only 9 of 14 replies, GPU failure);
+- random: 17 of 21.
 
-**YCB designs that screen LP-feasible:** spatula on box flip and the ball, skillet / hammer / fork on box tip, hammer on box turn, wrench on the tile. Only the skillet (random design, box tip) passed validation, and its full run got **0/12**.
+**Physics:**
+- Only one YCB design passed transition validation (skillet + stop, random), and it got 0/12 in full.
+- The extended-library successes all used built-in tools: spatula + wall on box flip 6/12; push + stop on box tip and turn 4/12 (goal reached 12/12, lost on force; 2 mm gap instead of the hand-made 1 mm).
+- At an equal budget the larger library did not beat the base one (Qwen2.5 0–1 tasks vs 0–2; random 0 vs 1).
 
-**Full runs finished so far:**
-- push + stop on box tip 4/12 (goal 12/12; lost on force), for both Qwen2.5 variants;
-- spatula + wall on box flip 6/12 (Qwen2.5 geometry only).
-
-So far the larger library has not produced a better student. More choice mainly adds designs that the screen rejects.
+**Why (inference):** the scanned tools are short with thick, rounded working ends, and the YCB spatula and plate are tilted or curved at the fixed mount. A real tool search needs mounts optimised per tool, or designs that also choose the grasp.
 
 ## 7. Caveats
 

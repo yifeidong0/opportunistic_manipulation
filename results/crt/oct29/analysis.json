@@ -835,10 +835,18 @@
    ],
    "rationale": "E2 acts as pivot (driving rotation) while the stop fixture provides a fixed pivot point on the table to minimize lateral drift during rotation",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
-   "full": null
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 3,
+   "full": {
+    "k": 4,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.721448204658044,
+    "total_s": 421.25,
+    "rollouts": 128
+   }
   },
   {
    "task": "box_tip",
@@ -851,9 +859,9 @@
    ],
    "rationale": "Y6's wide flat end guides rotation while dual walls provide lateral stability and pivot points for controlled 90-degree tipping",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.5166666666666666,
+   "validated": false,
+   "n_feasible": 1,
    "full": null
   },
   {
@@ -868,9 +876,9 @@
    "notes": [
     "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.5166666666666666,
+   "validated": false,
+   "n_feasible": 4,
    "full": null
   },
   {
@@ -1042,9 +1050,9 @@
    ],
    "rationale": "E2 acts as pivot to rotate box around fixture stop, which takes over support role to prevent sliding during pivot",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -1059,9 +1067,9 @@
    "notes": [
     "fixture 0: height 0.030 clipped to 0.040"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -1076,10 +1084,18 @@
    "notes": [
     "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
-   "full": null
+   "screen": 0.5166666666666666,
+   "validated": false,
+   "n_feasible": 2,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.08779227077802737,
+    "total_s": 638.75,
+    "rollouts": 124
+   }
   },
   {
    "task": "box_tip",
@@ -1586,10 +1602,18 @@
    ],
    "rationale": "E2 provides pivot drive force to rotate the box around the stop fixtures acting as pivot points during the initial tilt phase, with fixtures preventing lateral slip while the box pivots on the table surface.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
-   "full": null
+   "screen": 2.9,
+   "validated": true,
+   "n_feasible": 2,
+   "full": {
+    "k": 1,
+    "n": 12,
+    "goal": 1,
+    "note": null,
+    "fix": 0.3094676368745466,
+    "total_s": 443.0,
+    "rollouts": 124
+   }
   },
   {
    "task": "box_flip",
@@ -1603,9 +1627,9 @@
    "notes": [
     "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
    "full": null
   },
   {
@@ -1620,9 +1644,9 @@
    "notes": [
     "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.5166666666666666,
+   "validated": false,
+   "n_feasible": 4,
    "full": null
   },
   {
@@ -1721,7 +1745,15 @@
    "screen": 0.5166666666666666,
    "validated": false,
    "n_feasible": 4,
-   "full": null
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.002047720797720798,
+    "total_s": 1216.99,
+    "rollouts": 148
+   }
   },
   {
    "task": "box_flip",
@@ -1759,9 +1791,9 @@
    "notes": [
     "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.1833333333333333,
+   "validated": false,
+   "n_feasible": 4,
    "full": null
   },
   {
@@ -1776,10 +1808,18 @@
    "notes": [
     "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
-   "full": null
+   "screen": 0.5166666666666666,
+   "validated": false,
+   "n_feasible": 4,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 1145.19,
+    "rollouts": 148
+   }
   },
   {
    "task": "box_flip",
@@ -1795,9 +1835,9 @@
     "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]",
     "fixture 1: anchor [0.0, 0.0] replaced by [1, 0]"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
    "full": null
   },
   {
@@ -1879,7 +1919,15 @@
    "screen": 0.5166666666666666,
    "validated": false,
    "n_feasible": 4,
-   "full": null
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 1144.49,
+    "rollouts": 144
+   }
   },
   {
    "task": "box_flip",
@@ -2227,7 +2275,15 @@
    "screen": 2.95,
    "validated": true,
    "n_feasible": 3,
-   "full": null
+   "full": {
+    "k": 4,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.721448204658044,
+    "total_s": 529.15,
+    "rollouts": 128
+   }
   },
   {
    "task": "box_turn_air",
@@ -2300,10 +2356,18 @@
    "notes": [
     "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
-   "full": null
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 3,
+   "full": {
+    "k": 4,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.721448204658044,
+    "total_s": 485.0,
+    "rollouts": 128
+   }
   },
   {
    "task": "box_turn_air",
@@ -2317,9 +2381,9 @@
    "notes": [
     "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 2,
    "full": null
   },
   {
@@ -2334,9 +2398,9 @@
    "notes": [
     "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -2405,7 +2469,15 @@
    "screen": 2.95,
    "validated": true,
    "n_feasible": 3,
-   "full": null
+   "full": {
+    "k": 4,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.721448204658044,
+    "total_s": 551.67,
+    "rollouts": 128
+   }
   },
   {
    "task": "box_turn_air",
@@ -2508,10 +2580,18 @@
    ],
    "rationale": "E2 provides pivot point contact for rotation while fixtures stabilize the base during air rotation",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
-   "full": null
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 3,
+   "full": {
+    "k": 4,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.721448204658044,
+    "total_s": 478.12,
+    "rollouts": 128
+   }
   },
   {
    "task": "box_turn_air",
@@ -2523,9 +2603,9 @@
    ],
    "rationale": "Y3 acts as guide during rotation while wall fixture provides pivot point for controlled turning",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 2.9,
+   "validated": true,
+   "n_feasible": 4,
    "full": null
   },
   {
@@ -2538,9 +2618,9 @@
    ],
    "rationale": "E1 provides drive contact while fixture serves as pivot point for rotation without table contact",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 2.9,
+   "validated": true,
+   "n_feasible": 4,
    "full": null
   },
   {
@@ -2612,7 +2692,15 @@
    "screen": 0.4,
    "validated": false,
    "n_feasible": 3,
-   "full": null
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 9,
+    "note": null,
+    "fix": 0.28667846593460217,
+    "total_s": 430.02,
+    "rollouts": 128
+   }
   },
   {
    "task": "box_turn_air",
@@ -2887,7 +2975,15 @@
    "screen": 0.4,
    "validated": false,
    "n_feasible": 3,
-   "full": null
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.08563559066804155,
+    "total_s": 591.02,
+    "rollouts": 128
+   }
   },
   {
    "task": "ball_stairs",
@@ -2951,9 +3047,9 @@
    ],
    "rationale": "E2 acts as pivot at step2 while fixtures guide ball along x-axis during step transition, taking over support and drive roles to minimize contact forces",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -2968,9 +3064,9 @@
    "notes": [
     "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.05,
+   "validated": false,
+   "n_feasible": 1,
    "full": null
   },
   {
@@ -2985,9 +3081,9 @@
    "notes": [
     "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.05,
+   "validated": false,
+   "n_feasible": 1,
    "full": null
   },
   {
@@ -3086,7 +3182,15 @@
    "screen": 0.4,
    "validated": false,
    "n_feasible": 2,
-   "full": null
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 1098.42,
+    "rollouts": 120
+   }
   },
   {
    "task": "ball_stairs",
@@ -3153,9 +3257,9 @@
    "notes": [
     "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -3170,10 +3274,18 @@
    "notes": [
     "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
-   "full": null
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 2,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0009534706331045003,
+    "total_s": 708.34,
+    "rollouts": 120
+   }
   },
   {
    "task": "ball_stairs",
@@ -3187,9 +3299,9 @@
    "notes": [
     "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.05,
+   "validated": false,
+   "n_feasible": 1,
    "full": null
   },
   {
@@ -3277,7 +3389,15 @@
    "screen": 0.4,
    "validated": false,
    "n_feasible": 2,
-   "full": null
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.181453634085213,
+    "total_s": 1000.14,
+    "rollouts": 120
+   }
   },
   {
    "task": "ball_stairs",
@@ -3541,7 +3661,15 @@
    "screen": 0.55,
    "validated": false,
    "n_feasible": 1,
-   "full": null
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.16190706679574057,
+    "total_s": 1161.15,
+    "rollouts": 124
+   }
   },
   {
    "task": "tile_slot",
@@ -3611,9 +3739,9 @@
    "notes": [
     "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -3628,9 +3756,9 @@
    "notes": [
     "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -3645,10 +3773,18 @@
    "notes": [
     "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
-   "full": null
+   "screen": 0.04999999999999999,
+   "validated": false,
+   "n_feasible": 1,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 833.06,
+    "rollouts": 124
+   }
   },
   {
    "task": "tile_slot",
@@ -3731,7 +3867,15 @@
    "screen": 0.55,
    "validated": false,
    "n_feasible": 1,
-   "full": null
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 1091.66,
+    "rollouts": 124
+   }
   },
   {
    "task": "tile_slot",
@@ -3902,7 +4046,15 @@
    "screen": 0.55,
    "validated": false,
    "n_feasible": 1,
-   "full": null
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 1346.97,
+    "rollouts": 124
+   }
   },
   {
    "task": "tile_slot",
@@ -4672,7 +4824,15 @@
    "screen": 0.4,
    "validated": false,
    "n_feasible": 2,
-   "full": null
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.047527296082209375,
+    "total_s": 925.05,
+    "rollouts": 124
+   }
   },
   {
    "task": "plate_flip",
@@ -4990,10 +5150,18 @@
    ],
    "rationale": "uniform random draw",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
-   "full": null
+   "screen": 0.5166666666666666,
+   "validated": false,
+   "n_feasible": 2,
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 2297.81,
+    "rollouts": 123
+   }
   },
   {
    "task": "plate_flip",
@@ -5312,18 +5480,18 @@
   },
   "randomy": {
    "n": 21,
-   "screened": 20,
-   "feasible": 12,
+   "screened": 21,
+   "feasible": 13,
    "validated": 1,
-   "full": 1,
+   "full": 6,
    "best": [
     0,
+    0,
+    0,
+    0,
+    0,
     null,
-    null,
-    null,
-    null,
-    null,
-    null
+    0
    ],
    "solved": 0
   },
@@ -5332,15 +5500,15 @@
    "screened": 21,
    "feasible": 15,
    "validated": 4,
-   "full": 2,
+   "full": 6,
    "best": [
     4,
     6,
+    4,
+    0,
+    0,
     null,
-    null,
-    null,
-    null,
-    null
+    0
    ],
    "solved": 1
   },
@@ -5349,13 +5517,13 @@
    "screened": 21,
    "feasible": 13,
    "validated": 4,
-   "full": 1,
+   "full": 5,
    "best": [
     4,
-    null,
-    null,
-    null,
-    null,
+    0,
+    4,
+    0,
+    0,
     null,
     null
    ],
@@ -5363,16 +5531,16 @@
   },
   "llm_geom_q3y": {
    "n": 15,
-   "screened": 0,
-   "feasible": 0,
-   "validated": 0,
-   "full": 0,
+   "screened": 15,
+   "feasible": 11,
+   "validated": 3,
+   "full": 4,
    "best": [
+    4,
+    1,
+    4,
     null,
-    null,
-    null,
-    null,
-    null,
+    0,
     null,
     null
    ],
@@ -5380,15 +5548,15 @@
   },
   "llm_named_q3y": {
    "n": 12,
-   "screened": 0,
-   "feasible": 0,
-   "validated": 0,
-   "full": 0,
+   "screened": 12,
+   "feasible": 9,
+   "validated": 3,
+   "full": 4,
    "best": [
-    null,
-    null,
-    null,
-    null,
+    0,
+    0,
+    4,
+    0,
     null,
     null,
     null
@@ -6502,6 +6670,15 @@
    "n": 12
   },
   {
+   "run": "plate_flip/d_randomy_2/goal_s0",
+   "reach": 13,
+   "feasible": 2,
+   "states": 35,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
    "run": "plate_flip/d_llm_geom_q3_1/goal_s0",
    "reach": 2,
    "feasible": 2,
@@ -6563,6 +6740,15 @@
    "validated": null,
    "k": 0,
    "n": 0
+  },
+  {
+   "run": "plate_flip/d_llm_geom_q25y_1/goal_s0",
+   "reach": 19,
+   "feasible": 2,
+   "states": 13,
+   "validated": false,
+   "k": 0,
+   "n": 12
   },
   {
    "run": "plate_flip/d_grid_wall_o005_E2/goal_s0",
@@ -6670,6 +6856,15 @@
    "states": 39,
    "validated": true,
    "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_tip/d_llm_named_q3y_2/goal_s0",
+   "reach": 2,
+   "feasible": 2,
+   "states": 19,
+   "validated": false,
+   "k": 0,
    "n": 12
   },
   {
@@ -6889,6 +7084,15 @@
    "n": 12
   },
   {
+   "run": "box_tip/d_llm_geom_q3y_0/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 39,
+   "validated": true,
+   "k": 4,
+   "n": 12
+  },
+  {
    "run": "box_tip/push_stop/goal_s0_v3",
    "reach": 3,
    "feasible": 3,
@@ -6961,6 +7165,24 @@
    "n": 12
   },
   {
+   "run": "tile_slot/d_llm_geom_q3y_2/goal_s0",
+   "reach": 4,
+   "feasible": 1,
+   "states": 79,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "tile_slot/d_llm_named_q25y_1/goal_s0",
+   "reach": 1,
+   "feasible": 1,
+   "states": 79,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
    "run": "tile_slot/d_roles_2/goal_s0",
    "reach": 1,
    "feasible": 1,
@@ -6997,10 +7219,28 @@
    "n": 12
   },
   {
+   "run": "tile_slot/d_llm_geom_q25y_0/goal_s0",
+   "reach": 1,
+   "feasible": 1,
+   "states": 55,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
    "run": "tile_slot/jaw_table/goal_s0_v3",
    "reach": 4,
    "feasible": 1,
    "states": 73,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "tile_slot/d_randomy_2/goal_s0",
+   "reach": 1,
+   "feasible": 1,
+   "states": 82,
    "validated": false,
    "k": 0,
    "n": 12
@@ -7141,6 +7381,15 @@
    "n": 0
   },
   {
+   "run": "box_flip/d_llm_named_q25y_2/goal_s0",
+   "reach": 4,
+   "feasible": 4,
+   "states": 30,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
    "run": "box_flip/d_roles_0/goal_s0",
    "reach": 16,
    "feasible": 3,
@@ -7186,6 +7435,15 @@
    "n": 12
   },
   {
+   "run": "box_flip/d_llm_geom_q3y_0/goal_s0",
+   "reach": 2,
+   "feasible": 2,
+   "states": 13,
+   "validated": true,
+   "k": 1,
+   "n": 12
+  },
+  {
    "run": "box_flip/push_stop/goal_s0_v3",
    "reach": 5,
    "feasible": 4,
@@ -7211,6 +7469,15 @@
    "validated": null,
    "k": 0,
    "n": 0
+  },
+  {
+   "run": "box_flip/d_randomy_1/goal_s0",
+   "reach": 15,
+   "feasible": 4,
+   "states": 72,
+   "validated": false,
+   "k": 0,
+   "n": 12
   },
   {
    "run": "box_flip/push_stops/goal_s0_v3",
@@ -7254,6 +7521,15 @@
    "feasible": 2,
    "states": 13,
    "validated": true,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_flip/d_llm_named_q3y_1/goal_s0",
+   "reach": 4,
+   "feasible": 4,
+   "states": 29,
+   "validated": false,
    "k": 0,
    "n": 12
   },
@@ -7375,6 +7651,33 @@
    "n": 12
   },
   {
+   "run": "box_turn_air/d_llm_named_q3y_0/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 41,
+   "validated": true,
+   "k": 4,
+   "n": 12
+  },
+  {
+   "run": "box_turn_air/d_llm_named_q25y_0/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 41,
+   "validated": true,
+   "k": 4,
+   "n": 12
+  },
+  {
+   "run": "box_turn_air/d_randomy_0/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 15,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
    "run": "box_turn_air/d_llm_named_q3_1/goal_s0",
    "reach": 2,
    "feasible": 2,
@@ -7483,12 +7786,30 @@
    "n": 12
   },
   {
+   "run": "box_turn_air/d_llm_geom_q25y_2/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 41,
+   "validated": true,
+   "k": 4,
+   "n": 12
+  },
+  {
    "run": "box_turn_air/d_grid_o05_h08/goal_s0",
    "reach": 3,
    "feasible": 3,
    "states": 20,
    "validated": true,
    "k": 12,
+   "n": 12
+  },
+  {
+   "run": "box_turn_air/d_llm_geom_q3y_0/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 41,
+   "validated": true,
+   "k": 4,
    "n": 12
   },
   {
@@ -7870,10 +8191,46 @@
    "n": 12
   },
   {
+   "run": "ball_stairs/d_llm_named_q25y_2/goal_s0",
+   "reach": 2,
+   "feasible": 2,
+   "states": 2,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
    "run": "ball_stairs/d_random_1/goal_s0",
    "reach": 2,
    "feasible": 2,
    "states": 6,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "ball_stairs/d_llm_geom_q25y_2/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 9,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "ball_stairs/d_randomy_1/goal_s0",
+   "reach": 2,
+   "feasible": 2,
+   "states": 6,
+   "validated": false,
+   "k": 0,
+   "n": 12
+  },
+  {
+   "run": "ball_stairs/d_llm_named_q3y_1/goal_s0",
+   "reach": 2,
+   "feasible": 2,
+   "states": 2,
    "validated": false,
    "k": 0,
    "n": 12
@@ -8434,17 +8791,17 @@
    12,
    "spatula_table/goal_s0"
   ],
-  "box_turn_air|R0": [
-   0,
-   0,
-   12,
-   "push_table/goal_s0"
-  ],
   "box_turn_air|R1": [
    12,
    12,
    12,
    "push_stop/goal_s0"
+  ],
+  "box_turn_air|R0": [
+   0,
+   0,
+   12,
+   "push_table/goal_s0"
   ],
   "box_turn_air|R3": [
    12,
@@ -8482,6 +8839,12 @@
    12,
    "rod_stop/goal_s0"
   ],
+  "tile_slot|R1": [
+   0,
+   0,
+   12,
+   "d_llm_geom_q3y_2/goal_s0"
+  ],
   "tile_slot|R0": [
    0,
    0,
@@ -8493,12 +8856,6 @@
    0,
    12,
    "hook_table/goal_s0"
-  ],
-  "tile_slot|R1": [
-   0,
-   0,
-   12,
-   "push_stop/goal_s0"
   ],
   "tile_slot|R4": [
    10,

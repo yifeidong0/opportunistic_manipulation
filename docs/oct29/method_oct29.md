@@ -123,4 +123,9 @@ Parametric variants of three base tasks, with goal-only planning (no teacher) an
   - plate: push or spatula + a 12 cm wall on the side the plate tipped toward in oct28, gap 5 / 20 / 50 / 100 mm.
 
   Grid designs are not a proposer: they are excluded from the equal-budget design comparison, but they count in the resource matrix (H5).
+- **Extended tool library (YCB).** Nine scanned YCB objects are added as effectors Y1–Y9: spatula, fork, spoon, knife, flat screwdriver, hammer, adjustable wrench, skillet, plate.
+  - **Collision:** slice hulls along the principal axis.
+  - **Mount, derived from geometry:** handle = the thinner end, gripped 3 cm in; the thinnest direction of the far end faces up.
+  - **Description given to proposers:** measured from the mesh.
+  - **Proposers on this library:** Qwen2.5 (geometry only / named), Qwen3-4B-Thinking (thinking cut at 1000 tokens) and random, with the same equal budget and screen.
 
