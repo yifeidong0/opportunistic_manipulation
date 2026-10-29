@@ -1,4 +1,4 @@
-> **Snapshot 2026-10-29 08:30 (extended YCB library running)** — single-file text version of docs/oct29/REPORT.md (the web page has the same claims; videos are referenced by path and caption only).
+> **Snapshot 2026-10-29 11:05 (extended YCB library in progress)** — single-file text version of docs/oct29/REPORT.md (the web page has the same claims; videos are referenced by path and caption only).
 
 # When Can Extrinsic Dexterity Replace Intrinsic Dexterity?
 
@@ -17,7 +17,7 @@
 **What this stage found:**
 - **H1 – substitution keeps feasibility but costs robustness.** On the box tasks the MANO hand keeps 12/12 under every perturbation (robustness 1.00); the students that substitute its grasp keep 0.73–0.82, losing most at friction ×0.6. On the bar, where the student keeps the grasp, it keeps 0.95.
 - **H2 – sequences replace in-air turns.** One tip over a stop replaces the hand's in-air turn (12/12 with a single action); the tile needs a two-tool sequence.
-- **H3 – validated transitions predict success.** Runs with a sequence validated action by action average 0.67; LP-feasible ones without average 0.10.
+- **H3 – validated transitions predict success.** Runs with a sequence validated action by action average 0.65; LP-feasible ones without average 0.10.
 - **H4 – fixtures absorb systematic error, not noise.** A 1 cm pose bias leaves fixture plans at 0.92 vs 0.68. Random pose noise hurts both, and plans run better blind than with noisy feedback.
 - **Who designs the student.** At three screened designs per task, a ten-line rule from the teacher's contact roles solves 3 tasks, local LLMs (Qwen3-4B-Thinking, Qwen2.5-7B) 0–2, random draws 1. No proposer beats the hand-made students; tool names help one LLM and hurt the other.
 
@@ -63,7 +63,7 @@ All numbers below are single runs (seed 0) with 12 held-out starts each, in simu
 |---|---|---|---|
 | **H1** roles substitutable, robustness cost | supported for box-like reorientation | box tip / flip / turn: gripper alone 0/12 → 12/12 with a stop or a tool; hand robustness 1.00 vs substituting students 0.73–0.82 on the same perturbations, the gap at low friction; control: the bar student keeps the hand's grasp and keeps 0.95 | a student matching the hand under friction ×0.6 with ≥ 5 seeds |
 | **H2** sequential replaces simultaneous | supported for the two in-air turns | box turn: one tip over a stop replaces the in-air turn (12/12 with one action); tile: only a two-tool sequence works (10/12); box flip needs a resting intermediate for every embodiment (no single-action plan) | a single-action student solving the tile, or the in-air turn failing with the stop |
-| **H3** connectivity, not modes alone | supported | runs with a sequence validated action by action: mean success 0.67, 48 of 64 ≥ 6/12; LP-feasible but not validated: 0.10 (8 of 74); no path or no feasible contact: 0 of 23 | many validated runs failing held-out, or unvalidated ones succeeding |
+| **H3** connectivity, not modes alone | supported | runs with a sequence validated action by action: mean success 0.65, 49 of 68 ≥ 6/12; LP-feasible but not validated: 0.10 (8 of 74); no path or no feasible contact: 0 of 23 | many validated runs failing held-out, or unvalidated ones succeeding |
 | **H4** passive constraints lower the precision needed | partly: systematic error yes, random error no | 1 cm pose bias: fixture plans 0.92 vs 0.68 (bar insertion 12/12 → 0/12); pose noise 2 mm: 0.12 vs 0.38; start noise ×3: 0.47 vs 0.82 | the same comparison with correlated noise and more plans per group |
 | **H5** resource-dependent boundary | supported | box size × friction (3 seeds per cell): grasp has a sharp boundary at the jaw opening (32–36/36 → 0/36), the spatula covers all 8 cells at ≥ 24/36, a fixed stop works only near its design size; ball and plate unreachable at every resource level; R0 → R1 / R2 gains repeat over 3 seeds (0/36 → 35–36/36) | a resource level that solves the ball or plate after the approach is made collision-aware |
 
@@ -325,9 +325,9 @@ Where it is measured (box tasks: H5 table), feasibility survives the substitutio
 
 **Conclusion: supported.** Whether the search finds a chain of resting states that physics confirms *action by action* predicts held-out success far better than whether contacts are wrench-feasible.
 
-Across every oct29 seed-0 run (161: planner v3 re-runs, depth sweeps, boundary families, designs, placement grid):
+Across every oct29 seed-0 run (planner v3 re-runs, depth sweeps, boundary families, designs, placement grid):
 - Runs that stop at **"LP-feasible contacts but no sequence validated action by action"** average **0.10** held-out success (74 runs, 8 reach ≥ 6/12).
-- Runs with **a fully validated sequence** average **0.67** (64 runs, 48 reach ≥ 6/12).
+- Runs with **a fully validated sequence** average **0.65** (68 runs, 49 reach ≥ 6/12).
 - With **no resting-state path**, or paths but no LP-feasible contact, there is nothing to execute (23 runs).
 
 The cheap design screen shows the same split: all 18 fully planned designs without a validated sequence reached 0/12, and the 14 with one averaged 0.61 (screen-calibration table in the design section).
@@ -343,13 +343,13 @@ The number of goal-reaching sequences the search finds is a weaker signal. Runs 
 | no resting-state path to the goal (search) | 4 | 0 | 0 | 0.00 |
 | paths exist, no LP-feasible contacts | 19 | 0 | 0 | 0.00 |
 | LP-feasible, no sequence validated action by action | 74 | 11 | 8 | 0.10 |
-| a fully validated sequence | 64 | 56 | 48 | 0.67 |
+| a fully validated sequence | 68 | 59 | 49 | 0.65 |
 
 | goal-reaching sequences found by the search | runs | mean held-out success | with ≥ 6/12 |
 |---|---|---|---|
 | 0 | 4 | 0.00 | 0 |
-| 1–3 | 74 | 0.35 | 29 |
-| 4–19 | 69 | 0.28 | 22 |
+| 1–3 | 76 | 0.35 | 29 |
+| 4–19 | 71 | 0.28 | 23 |
 | ≥ 20 | 14 | 0.35 | 5 |
 
 ### H4: do passive constraints lower the precision needed?
@@ -561,7 +561,11 @@ None of this changes which tasks are reachable: the boundary is set by the task 
 | box tip 90° | roles_0 | roles | E1 (parallel gripper (grasp or push)) | stop h 13 mm, gap 2 mm, side far | 2.95 | 12/12 | pivot on table: a stop holds the pivot edge; effector E1 (role score 24.6) |
 | box tip 90° | llm_geom_q3_0 | llm_geom_q3 | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far | 2.95 | 7/12 | E2 pushes the box's far edge to rotate around the stop fixture pivot (contact role: pivot) as in human demo |
 | box tip 90° | llm_geom_q25_0 | llm_geom_q25 | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far | 2.95 | 4/12 | The end-effector pushes the box, the stop fixture provides a pivot point for tipping the box. |
+| box tip 90° | llm_geom_q25y_0 | llm_geom_q25y | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far | 2.95 | 4/12 | E2 drives the pivot while the stop acts as the support. |
+| box tip 90° | llm_named_q25y_0 | llm_named_q25y | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far | 2.95 | 4/12 | E2 pushes the box 90 degrees using the table as a pivot, while the stop prevents lateral movement. |
 | box tip 90° | llm_named_q3_0 | llm_named_q3 | E2 (parallel gripper, push only) | none | 0.40 | 0/12 | Use E2's push face to pivot the box around its natural contact point on the table (no fixtures needed as human demo shows table acts as pivot support) |
+| box tip 90° | randomy_0 | randomy | Y8 (skillet (YCB 027)) | stop h 8 mm, gap 70 mm, side right | 2.90 | 0/12 | uniform random draw |
+| box flip 180° | llm_geom_q25y_1 | llm_geom_q25y | E3 (spatula) | wall h 40 mm, gap 20 mm, side near | 2.90 | 6/12 |  |
 | box flip 180° | llm_named_q3_0 | llm_named_q3 | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far; stop h 12 mm, gap 2 mm, side near | 2.90 | 4/12 | E2 provides push force to drive rotation while fixtures act as pivot points for stable inversion |
 | box flip 180° | random_1 | random | E5 (rod) | none | 2.90 | 2/12 | uniform random draw |
 | box flip 180° | llm_geom_q25_1 | llm_geom_q25 | E3 (spatula) | wall h 40 mm, gap 60 mm, side far | 2.90 | 1/12 | The E3 end-effector slides under the box, lifting it while the wall provides lateral guidance and support for pivoting. |
@@ -595,7 +599,7 @@ None of this changes which tasks are reachable: the boundary is set by the task 
 | screen outcome | designs planned in full | mean held-out success | with ≥ 6/12 |
 |---|---|---|---|
 | feasible, no fully validated sequence | 18 | 0.00 | 0 |
-| a fully validated sequence | 14 | 0.61 | 8 |
+| a fully validated sequence | 18 | 0.54 | 9 |
 
 :::
 
@@ -618,31 +622,35 @@ The LLM gets a description measured from each mesh: reach, width, thickness, the
 |---|---|---|---|---|---|---|---|
 | random | 21 | 21 | 16 | 2 | 6 | 12 · 2 · 0 · 0 · 0 · – · 0 | 1 |
 | llm_named_q25 | 21 | 21 | 14 | 3 | 5 | 12 · 0 · 11 · 0 · 0 · – · – | 2 |
-| randomy | 21 | 3 | 3 | 1 | 0 | – · – · – · – · – · – · – | 0 |
-| llm_geom_q25y | 21 | 5 | 5 | 2 | 0 | – · – · – · – · – · – · – | 0 |
-| llm_named_q25y | 21 | 4 | 3 | 2 | 0 | – · – · – · – · – · – · – | 0 |
+| randomy | 21 | 20 | 12 | 1 | 1 | 0 · – · – · – · – · – · – | 0 |
+| llm_geom_q25y | 21 | 21 | 15 | 4 | 2 | 4 · 6 · – · – · – · – · – | 1 |
+| llm_named_q25y | 21 | 21 | 13 | 4 | 1 | 4 · – · – · – · – · – · – | 0 |
+| llm_geom_q3y | 15 | 0 | 0 | 0 | 0 | – · – · – · – · – · – · – | 0 |
+| llm_named_q3y | 12 | 0 | 0 | 0 | 0 | – · – · – · – · – · – · – | 0 |
 
-| task / proposer | random | llm_named_q25 | randomy | llm_geom_q25y | llm_named_q25y |
-|---|---|---|---|---|---|
-| box tip 90° | 12/12 | 12/12 | – | – | – |
-| box flip 180° | 2/12 | 0/12 | – | – | – |
-| box turn (in air) | 0/12 | 11/12 | – | – | – |
-| ball up stairs | 0/12 | 0/12 | – | – | – |
-| tile slot to slot | 0/12 | 0/12 | – | – | – |
-| bar upright in tube | – | – | – | – | – |
-| plate flip | 0/12 | – | – | – | – |
+| task / proposer | random | llm_named_q25 | randomy | llm_geom_q25y | llm_named_q25y | llm_geom_q3y | llm_named_q3y |
+|---|---|---|---|---|---|---|---|
+| box tip 90° | 12/12 | 12/12 | 0/12 | 4/12 | 4/12 | – | – |
+| box flip 180° | 2/12 | 0/12 | – | 6/12 | – | – | – |
+| box turn (in air) | 0/12 | 11/12 | – | – | – | – | – |
+| ball up stairs | 0/12 | 0/12 | – | – | – | – | – |
+| tile slot to slot | 0/12 | 0/12 | – | – | – | – | – |
+| bar upright in tube | – | – | – | – | – | – | – |
+| plate flip | 0/12 | – | – | – | – | – | – |
 
 *Best held-out success (k/12) among each proposer's fully planned designs (hand: the best hand-made student, planner v3 where re-run). Hover a cell for the design.*
 
 **Effector and fixture choices per proposer (extended library; the base-library proposers for reference)**
 
-| proposer | E1 parallel gripper (grasp or push) | E2 parallel gripper, push only | E3 spatula | E4 hook | E5 rod | Y1 spatula (YCB 033) | Y2 fork (YCB 030) | Y4 knife (YCB 032) | Y5 flat screwdriver (YCB 044) | Y6 hammer (YCB 048) | Y7 adjustable wrench (YCB 042) | Y8 skillet (YCB 027) | Y9 plate (YCB 029) | fixtures per design | stop / wall / rail_pair |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| random | 4 | 0 | 2 | 6 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.19 | 11 / 6 / 8 |
-| llm_named_q25 | 0 | 8 | 7 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.95 | 10 / 8 / 2 |
-| randomy | 2 | 2 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 4 | 2 | 3 | 4 | 1.19 | 11 / 6 / 8 |
-| llm_geom_q25y | 0 | 5 | 7 | 2 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1.14 | 12 / 9 / 3 |
-| llm_named_q25y | 1 | 6 | 7 | 0 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1.14 | 12 / 11 / 1 |
+| proposer | E1 parallel gripper (grasp or push) | E2 parallel gripper, push only | E3 spatula | E4 hook | E5 rod | Y1 spatula (YCB 033) | Y2 fork (YCB 030) | Y3 spoon (YCB 031) | Y4 knife (YCB 032) | Y5 flat screwdriver (YCB 044) | Y6 hammer (YCB 048) | Y7 adjustable wrench (YCB 042) | Y8 skillet (YCB 027) | Y9 plate (YCB 029) | fixtures per design | stop / wall / rail_pair |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| random | 4 | 0 | 2 | 6 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.19 | 11 / 6 / 8 |
+| llm_named_q25 | 0 | 8 | 7 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.95 | 10 / 8 / 2 |
+| randomy | 2 | 2 | 0 | 0 | 0 | 1 | 1 | 0 | 1 | 1 | 4 | 2 | 3 | 4 | 1.19 | 11 / 6 / 8 |
+| llm_geom_q25y | 0 | 5 | 7 | 2 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1.14 | 12 / 9 / 3 |
+| llm_named_q25y | 1 | 6 | 7 | 0 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1.14 | 12 / 11 / 1 |
+| llm_geom_q3y | 1 | 5 | 4 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 2 | 0 | 1 | 0 | 1.27 | 10 / 4 / 5 |
+| llm_named_q3y | 1 | 5 | 1 | 0 | 1 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 1 | 0 | 1.08 | 7 / 4 / 2 |
 
 
 ### Planner v3 and the hand-made students

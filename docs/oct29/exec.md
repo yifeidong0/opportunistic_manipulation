@@ -14,7 +14,7 @@
 **What this stage found:**
 - **H1 – substitution keeps feasibility but costs robustness.** On the box tasks the MANO hand keeps 12/12 under every perturbation (robustness 1.00); the students that substitute its grasp keep 0.73–0.82, losing most at friction ×0.6. On the bar, where the student keeps the grasp, it keeps 0.95.
 - **H2 – sequences replace in-air turns.** One tip over a stop replaces the hand's in-air turn (12/12 with a single action); the tile needs a two-tool sequence.
-- **H3 – validated transitions predict success.** Runs with a sequence validated action by action average 0.67; LP-feasible ones without average 0.10.
+- **H3 – validated transitions predict success.** Runs with a sequence validated action by action average 0.65; LP-feasible ones without average 0.10.
 - **H4 – fixtures absorb systematic error, not noise.** A 1 cm pose bias leaves fixture plans at 0.92 vs 0.68. Random pose noise hurts both, and plans run better blind than with noisy feedback.
 - **Who designs the student.** At three screened designs per task, a ten-line rule from the teacher's contact roles solves 3 tasks, local LLMs (Qwen3-4B-Thinking, Qwen2.5-7B) 0–2, random draws 1. No proposer beats the hand-made students; tool names help one LLM and hurt the other.
 

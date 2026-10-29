@@ -5,7 +5,11 @@
 | box tip 90° | roles_0 | roles | E1 (parallel gripper (grasp or push)) | stop h 13 mm, gap 2 mm, side far | 2.95 | 12/12 | pivot on table: a stop holds the pivot edge; effector E1 (role score 24.6) |
 | box tip 90° | llm_geom_q3_0 | llm_geom_q3 | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far | 2.95 | 7/12 | E2 pushes the box's far edge to rotate around the stop fixture pivot (contact role: pivot) as in human demo |
 | box tip 90° | llm_geom_q25_0 | llm_geom_q25 | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far | 2.95 | 4/12 | The end-effector pushes the box, the stop fixture provides a pivot point for tipping the box. |
+| box tip 90° | llm_geom_q25y_0 | llm_geom_q25y | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far | 2.95 | 4/12 | E2 drives the pivot while the stop acts as the support. |
+| box tip 90° | llm_named_q25y_0 | llm_named_q25y | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far | 2.95 | 4/12 | E2 pushes the box 90 degrees using the table as a pivot, while the stop prevents lateral movement. |
 | box tip 90° | llm_named_q3_0 | llm_named_q3 | E2 (parallel gripper, push only) | none | 0.40 | 0/12 | Use E2's push face to pivot the box around its natural contact point on the table (no fixtures needed as human demo shows table acts as pivot support) |
+| box tip 90° | randomy_0 | randomy | Y8 (skillet (YCB 027)) | stop h 8 mm, gap 70 mm, side right | 2.90 | 0/12 | uniform random draw |
+| box flip 180° | llm_geom_q25y_1 | llm_geom_q25y | E3 (spatula) | wall h 40 mm, gap 20 mm, side near | 2.90 | 6/12 |  |
 | box flip 180° | llm_named_q3_0 | llm_named_q3 | E2 (parallel gripper, push only) | stop h 12 mm, gap 2 mm, side far; stop h 12 mm, gap 2 mm, side near | 2.90 | 4/12 | E2 provides push force to drive rotation while fixtures act as pivot points for stable inversion |
 | box flip 180° | random_1 | random | E5 (rod) | none | 2.90 | 2/12 | uniform random draw |
 | box flip 180° | llm_geom_q25_1 | llm_geom_q25 | E3 (spatula) | wall h 40 mm, gap 60 mm, side far | 2.90 | 1/12 | The E3 end-effector slides under the box, lifting it while the wall provides lateral guidance and support for pivoting. |

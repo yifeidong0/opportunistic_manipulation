@@ -732,7 +732,15 @@
    "screen": 2.95,
    "validated": true,
    "n_feasible": 3,
-   "full": null
+   "full": {
+    "k": 4,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.721448204658044,
+    "total_s": 409.42,
+    "rollouts": 128
+   }
   },
   {
    "task": "box_tip",
@@ -819,6 +827,54 @@
   },
   {
    "task": "box_tip",
+   "id": "llm_geom_q3y_0",
+   "proposer": "llm_geom_q3y",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E2 acts as pivot (driving rotation) while the stop fixture provides a fixed pivot point on the table to minimize lateral drift during rotation",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "llm_geom_q3y_1",
+   "proposer": "llm_geom_q3y",
+   "effector": "Y6",
+   "fixtures": [
+    "wall",
+    "wall"
+   ],
+   "rationale": "Y6's wide flat end guides rotation while dual walls provide lateral stability and pivot points for controlled 90-degree tipping",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "llm_geom_q3y_2",
+   "proposer": "llm_geom_q3y",
+   "effector": "E3",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "E3's flat plate acts as pivot while rail_pair guides precise rotation without lateral slipping",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_tip",
    "id": "llm_named_q25_0",
    "proposer": "llm_named_q25",
    "effector": "E2",
@@ -881,7 +937,15 @@
    "screen": 2.95,
    "validated": true,
    "n_feasible": 3,
-   "full": null
+   "full": {
+    "k": 4,
+    "n": 12,
+    "goal": 12,
+    "note": null,
+    "fix": 0.721448204658044,
+    "total_s": 362.71,
+    "rollouts": 128
+   }
   },
   {
    "task": "box_tip",
@@ -970,6 +1034,55 @@
   },
   {
    "task": "box_tip",
+   "id": "llm_named_q3y_0",
+   "proposer": "llm_named_q3y",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E2 acts as pivot to rotate box around fixture stop, which takes over support role to prevent sliding during pivot",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "llm_named_q3y_1",
+   "proposer": "llm_named_q3y",
+   "effector": "E3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "E3 provides pivot guidance while wall fixture anchors pivot point for stable 90\u00b0 rotation",
+   "notes": [
+    "fixture 0: height 0.030 clipped to 0.040"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_tip",
+   "id": "llm_named_q3y_2",
+   "proposer": "llm_named_q3y",
+   "effector": "Y3",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "Y3 acts as drive during pivot while rail_pair provides lateral guidance to maintain center of mass",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_tip",
    "id": "random_0",
    "proposer": "random",
    "effector": "E5",
@@ -1030,7 +1143,15 @@
    "screen": 2.9,
    "validated": true,
    "n_feasible": 4,
-   "full": null
+   "full": {
+    "k": 0,
+    "n": 12,
+    "goal": 0,
+    "note": null,
+    "fix": 0.02568270481144343,
+    "total_s": 710.17,
+    "rollouts": 140
+   }
   },
   {
    "task": "box_tip",
@@ -1371,7 +1492,15 @@
    "screen": 2.9,
    "validated": true,
    "n_feasible": 4,
-   "full": null
+   "full": {
+    "k": 6,
+    "n": 12,
+    "goal": 6,
+    "note": null,
+    "fix": 0.0,
+    "total_s": 478.19,
+    "rollouts": 144
+   }
   },
   {
    "task": "box_flip",
@@ -1383,9 +1512,9 @@
    ],
    "rationale": "",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.5166666666666666,
+   "validated": false,
+   "n_feasible": 4,
    "full": null
   },
   {
@@ -1444,6 +1573,56 @@
    "screen": 0.5166666666666666,
    "validated": false,
    "n_feasible": 4,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "llm_geom_q3y_0",
+   "proposer": "llm_geom_q3y",
+   "effector": "E2",
+   "fixtures": [
+    "stop",
+    "stop"
+   ],
+   "rationale": "E2 provides pivot drive force to rotate the box around the stop fixtures acting as pivot points during the initial tilt phase, with fixtures preventing lateral slip while the box pivots on the table surface.",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "llm_geom_q3y_1",
+   "proposer": "llm_geom_q3y",
+   "effector": "E3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "E3 guides the box's edge while the wall fixture acts as a pivot point for the initial rotation, minimizing friction during the 90-degree tilt transition.",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "llm_geom_q3y_2",
+   "proposer": "llm_geom_q3y",
+   "effector": "Y6",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "Y6's wide flat end provides stable contact for guiding the box during rotation, with rail_pair fixtures enabling controlled lateral movement to maintain pivot stability.",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
    "full": null
   },
   {
@@ -1524,9 +1703,9 @@
    ],
    "rationale": "E3 slides under the box to provide guidance and support, while the stop acts as a pivot.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
    "full": null
   },
   {
@@ -1539,9 +1718,9 @@
    ],
    "rationale": "Y1 uses the wall to guide the box during flipping, while the wall stops the box from sliding off.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.5166666666666666,
+   "validated": false,
+   "n_feasible": 4,
    "full": null
   },
   {
@@ -1567,6 +1746,59 @@
     "total_s": 369.4,
     "rollouts": 124
    }
+  },
+  {
+   "task": "box_flip",
+   "id": "llm_named_q3y_0",
+   "proposer": "llm_named_q3y",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E2 provides push force to pivot the box against the stop fixture (contact role: pivot) while the fixture anchors the pivot point on the table surface",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "llm_named_q3y_1",
+   "proposer": "llm_named_q3y",
+   "effector": "Y3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_flip",
+   "id": "llm_named_q3y_2",
+   "proposer": "llm_named_q3y",
+   "effector": "E2",
+   "fixtures": [
+    "stop",
+    "stop"
+   ],
+   "rationale": "",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]",
+    "fixture 1: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
   },
   {
    "task": "box_flip",
@@ -1631,9 +1863,9 @@
    ],
    "rationale": "uniform random draw",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.1833333333333333,
+   "validated": false,
+   "n_feasible": 3,
    "full": null
   },
   {
@@ -1644,9 +1876,9 @@
    "fixtures": [],
    "rationale": "uniform random draw",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.5166666666666666,
+   "validated": false,
+   "n_feasible": 4,
    "full": null
   },
   {
@@ -1659,9 +1891,9 @@
    ],
    "rationale": "uniform random draw",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.1833333333333333,
+   "validated": false,
+   "n_feasible": 4,
    "full": null
   },
   {
@@ -1962,9 +2194,9 @@
    ],
    "rationale": "E3 slides under the box, wall stops the box from sliding sideways",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 2.9,
+   "validated": true,
+   "n_feasible": 4,
    "full": null
   },
   {
@@ -1977,9 +2209,9 @@
    ],
    "rationale": "E5 pushes the box, wall stops the box from sliding sideways",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
    "full": null
   },
   {
@@ -1992,9 +2224,9 @@
    ],
    "rationale": "E2 pushes the box, stop prevents it from sliding sideways",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 3,
    "full": null
   },
   {
@@ -2054,6 +2286,57 @@
    "screen": 2.85,
    "validated": true,
    "n_feasible": 3,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_geom_q3y_0",
+   "proposer": "llm_geom_q3y",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E2 acts as pivot to rotate box in air while fixture provides stable pivot point against table to prevent contact during rotation",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_geom_q3y_1",
+   "proposer": "llm_geom_q3y",
+   "effector": "E3",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "E3 guides rotation via sliding contact while rail_pair provides lateral guidance to maintain stable pivot during rotation",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_geom_q3y_2",
+   "proposer": "llm_geom_q3y",
+   "effector": "Y5",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "Y5 provides precise contact for pivot while fixture anchors rotation axis to prevent table contact",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
    "full": null
   },
   {
@@ -2119,9 +2402,9 @@
    ],
    "rationale": "The parallel gripper pushes the box while the stop provides a pivot point for the box to turn.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 3,
    "full": null
   },
   {
@@ -2134,9 +2417,9 @@
    ],
    "rationale": "The spatula-shaped YCB object slides under the box while the wall guides the box's rotation.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -2149,9 +2432,9 @@
    ],
    "rationale": "The spatula pushes the box while the stop provides a pivot point for the box to turn.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 2.95,
+   "validated": true,
+   "n_feasible": 3,
    "full": null
   },
   {
@@ -2213,6 +2496,51 @@
    "screen": -0.5,
    "validated": false,
    "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_named_q3y_0",
+   "proposer": "llm_named_q3y",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E2 provides pivot point contact for rotation while fixtures stabilize the base during air rotation",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_named_q3y_1",
+   "proposer": "llm_named_q3y",
+   "effector": "Y3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "Y3 acts as guide during rotation while wall fixture provides pivot point for controlled turning",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "box_turn_air",
+   "id": "llm_named_q3y_2",
+   "proposer": "llm_named_q3y",
+   "effector": "E1",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E1 provides drive contact while fixture serves as pivot point for rotation without table contact",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
    "full": null
   },
   {
@@ -2281,9 +2609,9 @@
    ],
    "rationale": "uniform random draw",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 3,
    "full": null
   },
   {
@@ -2296,9 +2624,9 @@
    ],
    "rationale": "uniform random draw",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
    "full": null
   },
   {
@@ -2312,9 +2640,9 @@
    ],
    "rationale": "uniform random draw",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 4,
    "full": null
   },
   {
@@ -2526,9 +2854,9 @@
    ],
    "rationale": "The flat pusher E2 can drive the ball up the steps while the stop prevents it from rolling back.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -2541,9 +2869,9 @@
    ],
    "rationale": "The wide flat end of Y9 can hold the ball, with the stop preventing it from rolling back.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -2556,9 +2884,9 @@
    ],
    "rationale": "The flat plate on E3 can guide the ball up the steps using the rails for lateral control.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 3,
    "full": null
   },
   {
@@ -2610,6 +2938,56 @@
    "screen": -0.05,
    "validated": false,
    "n_feasible": 1,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_geom_q3y_0",
+   "proposer": "llm_geom_q3y",
+   "effector": "E2",
+   "fixtures": [
+    "stop",
+    "stop"
+   ],
+   "rationale": "E2 acts as pivot at step2 while fixtures guide ball along x-axis during step transition, taking over support and drive roles to minimize contact forces",
+   "notes": [],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_geom_q3y_1",
+   "proposer": "llm_geom_q3y",
+   "effector": "E3",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "E3's flat plate guides ball along x-axis while wall fixture provides pivot point for step transition without extra force",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_geom_q3y_2",
+   "proposer": "llm_geom_q3y",
+   "effector": "Y8",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "Y8's long reach provides stable pivot during step transition while rail_pair guides ball along path",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
    "full": null
   },
   {
@@ -2675,9 +3053,9 @@
    ],
    "rationale": "The parallel gripper pushes the ball up the steps while the stop fixture provides support and prevents the ball from sliding backward.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -2690,9 +3068,9 @@
    ],
    "rationale": "The spatula slides the ball up the steps while the wall provides lateral guidance and prevents the ball from moving sideways.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.05,
+   "validated": false,
+   "n_feasible": 2,
    "full": null
   },
   {
@@ -2705,9 +3083,9 @@
    ],
    "rationale": "The spatula-shaped YCB tool slides the ball up the steps while the wall provides lateral guidance and prevents the ball from moving sideways.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 2,
    "full": null
   },
   {
@@ -2761,6 +3139,57 @@
    "screen": -0.5,
    "validated": false,
    "n_feasible": 0,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_named_q3y_0",
+   "proposer": "llm_named_q3y",
+   "effector": "E2",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E2 provides push force to pivot the ball on step2 while the stop fixture anchors the pivot point to prevent lateral slip during ascent",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_named_q3y_1",
+   "proposer": "llm_named_q3y",
+   "effector": "Y8",
+   "fixtures": [
+    "wall"
+   ],
+   "rationale": "Y8's wide flat end acts as a guide to maintain contact with the ball while the wall fixture provides pivot support during step transitions",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "ball_stairs",
+   "id": "llm_named_q3y_2",
+   "proposer": "llm_named_q3y",
+   "effector": "E5",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "E5's rod provides push force while rail_pair guides the ball's trajectory along the step edges without lateral drift",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
    "full": null
   },
   {
@@ -2829,9 +3258,9 @@
    ],
    "rationale": "uniform random draw",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -2845,9 +3274,9 @@
    ],
    "rationale": "uniform random draw",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 2,
    "full": null
   },
   {
@@ -2860,9 +3289,9 @@
    ],
    "rationale": "uniform random draw",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.05,
+   "validated": false,
+   "n_feasible": 2,
    "full": null
   },
   {
@@ -3109,9 +3538,9 @@
    ],
    "rationale": "",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.55,
+   "validated": false,
+   "n_feasible": 1,
    "full": null
   },
   {
@@ -3125,9 +3554,9 @@
    ],
    "rationale": "",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.04999999999999999,
+   "validated": false,
+   "n_feasible": 1,
    "full": null
   },
   {
@@ -3141,9 +3570,9 @@
    ],
    "rationale": "",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.3,
+   "validated": false,
+   "n_feasible": 1,
    "full": null
   },
   {
@@ -3168,6 +3597,58 @@
     "total_s": 819.98,
     "rollouts": 124
    }
+  },
+  {
+   "task": "tile_slot",
+   "id": "llm_geom_q3y_0",
+   "proposer": "llm_geom_q3y",
+   "effector": "E2",
+   "fixtures": [
+    "stop",
+    "stop"
+   ],
+   "rationale": "E2 takes over drive/guide roles during sliding and pivot, first fixture pivots tile on table edge during rotation, second fixture stabilizes lateral movement during slot transition",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
+   "id": "llm_geom_q3y_1",
+   "proposer": "llm_geom_q3y",
+   "effector": "Y4",
+   "fixtures": [
+    "rail_pair"
+   ],
+   "rationale": "Y4 provides low-friction guidance for sliding motion, rail_pair guides tile along y-axis during slot transition without additional contact forces",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
+  },
+  {
+   "task": "tile_slot",
+   "id": "llm_geom_q3y_2",
+   "proposer": "llm_geom_q3y",
+   "effector": "E1",
+   "fixtures": [
+    "stop"
+   ],
+   "rationale": "E1 handles initial grasp and pivot, fixture provides pivot point for 180\u00b0 rotation during turning phase",
+   "notes": [
+    "fixture 0: anchor [0.0, 0.0] replaced by [1, 0]"
+   ],
+   "screen": null,
+   "validated": null,
+   "n_feasible": null,
+   "full": null
   },
   {
    "task": "tile_slot",
@@ -3232,9 +3713,9 @@
    ],
    "rationale": "The parallel gripper pushes the tile, the stop provides support for pivoting.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.04999999999999999,
+   "validated": false,
+   "n_feasible": 1,
    "full": null
   },
   {
@@ -3247,9 +3728,9 @@
    ],
    "rationale": "The spatula slides under the tile, the wall guides the movement.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.55,
+   "validated": false,
+   "n_feasible": 1,
    "full": null
   },
   {
@@ -3262,9 +3743,9 @@
    ],
    "rationale": "The rod pushes the tile under the rails, guiding the movement.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -3388,9 +3869,9 @@
    ],
    "rationale": "uniform random draw",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -3403,9 +3884,9 @@
    ],
    "rationale": "uniform random draw",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -3418,9 +3899,9 @@
    ],
    "rationale": "uniform random draw",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.55,
+   "validated": false,
+   "n_feasible": 1,
    "full": null
   },
   {
@@ -3686,9 +4167,9 @@
    ],
    "rationale": "",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -3701,9 +4182,9 @@
    ],
    "rationale": "",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -3716,9 +4197,9 @@
    ],
    "rationale": "",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -3828,9 +4309,9 @@
     "fixture 0: height 0.035 clipped to 0.040",
     "fixture 0: length 0.050 clipped to 0.100"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -3847,9 +4328,9 @@
     "fixture 0: height 0.035 clipped to 0.040",
     "fixture 0: length 0.050 clipped to 0.100"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -3866,9 +4347,9 @@
     "fixture 0: height 0.035 clipped to 0.040",
     "fixture 0: length 0.050 clipped to 0.100"
    ],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -3944,9 +4425,9 @@
    ],
    "rationale": "uniform random draw",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -3959,9 +4440,9 @@
    ],
    "rationale": "uniform random draw",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -3974,9 +4455,9 @@
    ],
    "rationale": "uniform random draw",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -1.0,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -4173,9 +4654,9 @@
    ],
    "rationale": "E2 pushes the plate to slide and pivot on the stop, while the stop supports the plate as it flips.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.1,
+   "validated": false,
+   "n_feasible": 2,
    "full": null
   },
   {
@@ -4188,9 +4669,9 @@
    ],
    "rationale": "E3 slides the plate along the wall until it is upside down, with the wall providing lateral guidance and support.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": 0.4,
+   "validated": false,
+   "n_feasible": 2,
    "full": null
   },
   {
@@ -4203,9 +4684,9 @@
    ],
    "rationale": "Y1 uses the stop to pivot the plate, with the flat end of Y1 guiding the plate until it is upside down.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -4322,9 +4803,9 @@
    ],
    "rationale": "The parallel gripper (E2) pushes the plate to the edge of the platform, the stop fixture prevents further movement, allowing the plate to flip.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.1,
+   "validated": false,
+   "n_feasible": 2,
    "full": null
   },
   {
@@ -4337,9 +4818,9 @@
    ],
    "rationale": "The plate is slid along the wall until it pivots, the wall provides lateral guidance and support.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -4352,9 +4833,9 @@
    ],
    "rationale": "The spatula (E3) slides the plate along the wall until it pivots, the wall provides guidance and support.",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.05,
+   "validated": false,
+   "n_feasible": 2,
    "full": null
   },
   {
@@ -4478,9 +4959,9 @@
    ],
    "rationale": "uniform random draw",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -4493,9 +4974,9 @@
    ],
    "rationale": "uniform random draw",
    "notes": [],
-   "screen": null,
-   "validated": null,
-   "n_feasible": null,
+   "screen": -0.5,
+   "validated": false,
+   "n_feasible": 0,
    "full": null
   },
   {
@@ -4831,12 +5312,12 @@
   },
   "randomy": {
    "n": 21,
-   "screened": 3,
-   "feasible": 3,
+   "screened": 20,
+   "feasible": 12,
    "validated": 1,
-   "full": 0,
+   "full": 1,
    "best": [
-    null,
+    0,
     null,
     null,
     null,
@@ -4848,9 +5329,43 @@
   },
   "llm_geom_q25y": {
    "n": 21,
-   "screened": 5,
-   "feasible": 5,
-   "validated": 2,
+   "screened": 21,
+   "feasible": 15,
+   "validated": 4,
+   "full": 2,
+   "best": [
+    4,
+    6,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "solved": 1
+  },
+  "llm_named_q25y": {
+   "n": 21,
+   "screened": 21,
+   "feasible": 13,
+   "validated": 4,
+   "full": 1,
+   "best": [
+    4,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "solved": 0
+  },
+  "llm_geom_q3y": {
+   "n": 15,
+   "screened": 0,
+   "feasible": 0,
+   "validated": 0,
    "full": 0,
    "best": [
     null,
@@ -4863,11 +5378,11 @@
    ],
    "solved": 0
   },
-  "llm_named_q25y": {
-   "n": 21,
-   "screened": 4,
-   "feasible": 3,
-   "validated": 2,
+  "llm_named_q3y": {
+   "n": 12,
+   "screened": 0,
+   "feasible": 0,
+   "validated": 0,
    "full": 0,
    "best": [
     null,
@@ -6122,12 +6637,30 @@
    "n": 0
   },
   {
+   "run": "box_tip/d_llm_named_q25y_0/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 39,
+   "validated": true,
+   "k": 4,
+   "n": 12
+  },
+  {
    "run": "box_tip/d_grid_o20_h12/goal_s0",
    "reach": 8,
    "feasible": 4,
    "states": 55,
    "validated": true,
    "k": 11,
+   "n": 12
+  },
+  {
+   "run": "box_tip/d_randomy_0/goal_s0",
+   "reach": 5,
+   "feasible": 4,
+   "states": 73,
+   "validated": true,
+   "k": 0,
    "n": 12
   },
   {
@@ -6164,6 +6697,15 @@
    "states": 70,
    "validated": false,
    "k": 0,
+   "n": 12
+  },
+  {
+   "run": "box_tip/d_llm_geom_q25y_0/goal_s0",
+   "reach": 3,
+   "feasible": 3,
+   "states": 39,
+   "validated": true,
+   "k": 4,
    "n": 12
   },
   {
@@ -6624,6 +7166,15 @@
    "validated": null,
    "k": 0,
    "n": 0
+  },
+  {
+   "run": "box_flip/d_llm_geom_q25y_1/goal_s0",
+   "reach": 14,
+   "feasible": 4,
+   "states": 65,
+   "validated": true,
+   "k": 6,
+   "n": 12
   },
   {
    "run": "box_flip/d_random_1/goal_s0",

@@ -1,8 +1,8 @@
 **Conclusion: supported.** Whether the search finds a chain of resting states that physics confirms *action by action* predicts held-out success far better than whether contacts are wrench-feasible.
 
-Across every oct29 seed-0 run (161: planner v3 re-runs, depth sweeps, boundary families, designs, placement grid):
+Across every oct29 seed-0 run (planner v3 re-runs, depth sweeps, boundary families, designs, placement grid):
 - Runs that stop at **"LP-feasible contacts but no sequence validated action by action"** average **0.10** held-out success (74 runs, 8 reach ≥ 6/12).
-- Runs with **a fully validated sequence** average **0.67** (64 runs, 48 reach ≥ 6/12).
+- Runs with **a fully validated sequence** average **0.65** (68 runs, 49 reach ≥ 6/12).
 - With **no resting-state path**, or paths but no LP-feasible contact, there is nothing to execute (23 runs).
 
 The cheap design screen shows the same split: all 18 fully planned designs without a validated sequence reached 0/12, and the 14 with one averaged 0.61 (screen-calibration table in the design section).
