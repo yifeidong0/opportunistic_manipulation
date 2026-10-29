@@ -12,6 +12,19 @@ from opportunistic_play.reporting.build_site import poster, render_panels, web_v
 OUT = REPO / "results" / "oplay2"; SITE = REPO / "artifacts" / "cross-effector-wm"
 
 
+def per_effector_coverage(ds_dir: Path) -> dict:
+    """Coverage attributable to THIS effector's run (the shared archive it started from contains other effectors' bins)."""
+    a = json.loads((ds_dir / "archive.json").read_text()) if (ds_dir / "archive.json").exists() else None
+    idx = json.loads((ds_dir / "index.json").read_text()) if (ds_dir / "index.json").exists() else None
+    if not a or not idx:
+        return {}
+    eff = idx["manifest"]["effector"]; n_faces = (a.get("object") or {}).get("n_faces", 6)
+    pb = a.get("pose_by_eff", {}).get(eff, {}); flat = {k for k in pb if k.endswith("|0")}
+    fl = a.get("flips_by_eff", {}).get(eff, {}); cov = a.get("cov_by_eff", {}).get(eff, {})
+    return dict(so3_eff=len(flat) / (n_faces * 24), pose_bins_eff=len(pb), flip_transitions_eff=len(fl), flips_eff=sum(fl.values()), contact_bins_eff=len(cov),
+                step_events_eff=sum(v for k, v in cov.items() if k.split("|")[1] == "step"))
+
+
 def aggregate2(do_video=True):
     split = json.loads((REPO / "configs/oplay/effector_split.json").read_text()); lib = json.loads((REPO / "configs/oplay/effector_library.json").read_text())
     M = dict(git_commit=git_commit(), split=split, library={a: {k: e[k] for k in ("usable", "reason", "family", "grip_width", "protrusion", "mass", "hull_volume_cm3") if k in e} for a, e in lib.items()},
@@ -20,7 +33,7 @@ def aggregate2(do_video=True):
     VID = SITE / "assets" / "videos"; VID.mkdir(parents=True, exist_ok=True)
     for i, e in enumerate(split["sequence"]):
         d = OUT / "seq" / f"{i:02d}_{e}"
-        cell = dict(index=i, effector=e, family=lib.get(e, {}).get("family"), play=play_metrics(d / "ds") if (d / "ds" / "index.json").exists() else dict(status="not_run"),
+        cell = dict(index=i, effector=e, family=lib.get(e, {}).get("family"), play=play_metrics(d / "ds") if (d / "ds" / "index.json").exists() else dict(status="not_run"), own=per_effector_coverage(d / "ds"),
                     eval=eval_metrics(d / "eval_full") if (d / "eval_full" / "eval.json").exists() else dict(status="not_run"))
         wmm = OUT / "shared" / "wm" / "metrics.json"
         cell["wm_after"] = dict(status="not_run")
@@ -43,7 +56,7 @@ def aggregate2(do_video=True):
         M["shared_wm"] = wm_metrics(OUT / "shared" / "wm")
     for d in sorted((OUT / "abl").glob("*/*")) if (OUT / "abl").exists() else []:
         key = f"{d.parent.name}/{d.name}"
-        M["ablations"][key] = dict(play=play_metrics(d / "ds") if (d / "ds" / "index.json").exists() else dict(status="not_run"), wm=wm_metrics(d / "wm") if (d / "wm").exists() else dict(status="not_run"),
+        M["ablations"][key] = dict(play=play_metrics(d / "ds") if (d / "ds" / "index.json").exists() else dict(status="not_run"), own=per_effector_coverage(d / "ds"), wm=wm_metrics(d / "wm") if (d / "wm").exists() else dict(status="not_run"),
                                    eval=eval_metrics(d / "eval") if (d / "eval" / "eval.json").exists() else dict(status="not_run"))
     for d in sorted((OUT / "ood").glob("*")) if (OUT / "ood").exists() else []:
         M["ood"][d.name] = dict(play=play_metrics(d / "ds") if (d / "ds" / "index.json").exists() else dict(status="not_run"), eval=eval_metrics(d / "eval") if (d / "eval" / "eval.json").exists() else dict(status="not_run"),
