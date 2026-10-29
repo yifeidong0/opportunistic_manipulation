@@ -111,3 +111,6 @@ Revise the report if any answer is no.
   goals are a fixed set never used in play. No object, trajectory segment or start state may appear in two splits.
 - Never delete, overwrite or retrain validated results of an earlier stage; superseded runs are moved to a labelled folder
   (e.g. `results/oplay/v1_contactbins/`) and kept as baselines.
+- Research milestones are isolated by branch: before starting a new phase, commit all results, docs and methods of the previous phase,
+  then `git checkout -b <month>_<day>_<topic>` (e.g. `oct_30_cross_effector_wm`) and continue there. Running jobs of the previous phase
+  keep working from their already-imported code; new code must stay backward compatible with their checkpoints and logs until they finish.

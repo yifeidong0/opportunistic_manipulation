@@ -39,7 +39,7 @@ def write_jobs(source, target, fixture, budgets, config, tag="tr", seeds=1):
                 else:
                     arch = f"{src_ds}/archive.json"; ckpt = src_wm
                 cmds.append(f"python -m opportunistic_play.cli eval-mpc --config {config} --checkpoint {ckpt} --effector {target} --fixture {fixture} "
-                            f"--archive {arch} --eval-seeds 10 --out {ev} --seed {seed} --label {arm}_n{n} --video-every {2 if n in (0, 5000) else 0}")
+                            f"--archive {arch} --eval-seeds 5 --max-actions 120 --out {ev} --seed {seed} --label {arm}_n{n} --video-every {2 if n in (0, 2500) else 0}")
                 lines.append(f"op_{tag}_{arm}_n{n}_s{seed} 4G -- bash -c {shlex.quote(' && '.join(cmds))}")
     jf = REPO / "jobs" / f"oplay_{tag}.txt"; jf.write_text("\n".join(lines) + "\n")
     print(f"{len(lines) - 1} jobs ->", jf)

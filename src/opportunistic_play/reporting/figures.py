@@ -251,9 +251,41 @@ def fig_pose_coverage(M, out):
     return _save(fig, out, "pose_coverage")
 
 
+def fig_pred_vs_real(M, out):
+    """Model exploitation check: per replanning step, the planner's predicted minimum orientation error over its horizon versus the real
+    error reached within that horizon, pooled over all CEM trials of the Stage 1/2 cells that logged predictions."""
+    import json as _json
+    from opportunistic_play.common import RESULTS
+    pts = {}
+    for stage in ("s1", "s2", "s3"):
+        S = M["stages"].get(stage, {})
+        for name, ev in S.get("eval", {}).items() if S.get("status") == "done" else []:
+            if ev.get("status") != "done" or "cem" not in name and "shared" not in name and "sep" not in name:
+                continue
+            f = RESULTS / stage / f"eval_{name}" / "eval.json"
+            if not f.exists():
+                continue
+            e = _json.loads(f.read_text()); eff = name.split("_")[0]
+            for t in e["trials"]:
+                th, pr = np.asarray(t["th_hist"], float), np.asarray(t.get("th_pred", []), float)
+                for k in range(0, min(len(pr), len(th) - 1), 2):
+                    if np.isnan(pr[k]):
+                        continue
+                    real = th[k + 1:k + 16].min() if k + 1 < len(th) else th[-1]
+                    pts.setdefault(eff, []).append((pr[k], real))
+    if not pts:
+        return None
+    fig, ax = plt.subplots(figsize=(4.6, 4.2))
+    for eff, v in pts.items():
+        v = np.array(v); ax.scatter(v[:, 0], v[:, 1], s=6, alpha=0.35, color=C.get(eff, C["neutral"]), label=f"{eff} (n={len(v)})")
+    ax.plot([0, 180], [0, 180], "k:", lw=1); ax.set_xlabel("predicted min orientation error over the 1.5 s horizon (deg)"); ax.set_ylabel("real min error reached in the next 1.5 s (deg)")
+    ax.set_title("predicted vs real: points above the diagonal = optimistic model", fontsize=9); ax.legend(fontsize=7); ax.set_xlim(0, 185); ax.set_ylim(0, 185)
+    return _save(fig, out, "pred_vs_real")
+
+
 def make_all(metrics_path: Path, out: Path) -> dict:
     M = json.loads(Path(metrics_path).read_text()); made = {}
-    for fn in (fig_occupancy, fig_mode_transitions, fig_patch_coverage, fig_wm_errors, fig_success, fig_transfer, fig_error_traces, fig_teacher_density, fig_pose_coverage):
+    for fn in (fig_occupancy, fig_mode_transitions, fig_patch_coverage, fig_wm_errors, fig_success, fig_transfer, fig_error_traces, fig_teacher_density, fig_pose_coverage, fig_pred_vs_real):
         try:
             r = fn(M, out)
             if r:

@@ -1,0 +1,84 @@
+{
+ "note": "Fixed before any Phase 2 run (2026-10-29 23:55). Usability screen only (jaw fit, hull volume, protrusion, mass); no performance screening. OOD effectors never used for exploration, training or model selection.",
+ "train": [
+  "004_sugar_box",
+  "008_pudding_box",
+  "061_foam_brick",
+  "010_potted_meat_can",
+  "005_tomato_soup_can",
+  "040_large_marker",
+  "013_apple",
+  "017_orange",
+  "015_peach",
+  "056_tennis_ball",
+  "031_spoon",
+  "044_flat_screwdriver",
+  "042_adjustable_wrench",
+  "030_fork",
+  "065-a_cups"
+ ],
+ "ood_familiar": [
+  "009_gelatin_box",
+  "057_racquetball",
+  "043_phillips_screwdriver"
+ ],
+ "ood_novel": [
+  "007_tuna_fish_can",
+  "037_scissors"
+ ],
+ "families": {
+  "box": [
+   "004_sugar_box",
+   "008_pudding_box",
+   "061_foam_brick",
+   "010_potted_meat_can",
+   "009_gelatin_box"
+  ],
+  "cylinder": [
+   "005_tomato_soup_can",
+   "040_large_marker"
+  ],
+  "round": [
+   "013_apple",
+   "017_orange",
+   "015_peach",
+   "056_tennis_ball",
+   "057_racquetball"
+  ],
+  "elongated": [
+   "031_spoon",
+   "044_flat_screwdriver",
+   "042_adjustable_wrench",
+   "030_fork",
+   "043_phillips_screwdriver",
+   "037_scissors"
+  ],
+  "irregular": [
+   "065-a_cups",
+   "007_tuna_fish_can"
+  ]
+ },
+ "sequence": [
+  "004_sugar_box",
+  "013_apple",
+  "005_tomato_soup_can",
+  "031_spoon",
+  "061_foam_brick",
+  "017_orange",
+  "044_flat_screwdriver",
+  "065-a_cups",
+  "008_pudding_box",
+  "056_tennis_ball",
+  "040_large_marker",
+  "042_adjustable_wrench",
+  "010_potted_meat_can",
+  "015_peach",
+  "030_fork"
+ ],
+ "ablation_positions": [
+  3,
+  7,
+  11,
+  15
+ ]
+}

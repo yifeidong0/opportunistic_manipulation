@@ -1,4 +1,4 @@
-Generated from `artifacts/opportunistic-play/data/metrics.json` (commit cb642b4).
+Generated from `artifacts/opportunistic-play/data/metrics.json` (commit 65bb376).
 
 ### Play (goal-free) per condition
 
