@@ -118,7 +118,7 @@ class EffectLibrary:
         w = np.array([1.0 / np.sqrt(1.0 + self.bins[r["bin"]]) for r in pool]); w /= w.sum()
         return [pool[i] for i in rng.choice(len(pool), size=min(n, len(pool)), replace=False, p=w)]
 
-    def retrieve_for_goal(self, Rc: R, R_goal: R, g_b, effector: str | None, n: int, rng, same_eff_bonus=0.8, min_cos_g=0.8, exclude=(), env_now=None, flip_boost=False, down_now=None) -> list:
+    def retrieve_for_goal(self, Rc: R, R_goal: R, g_b, effector: str | None, n: int, rng, same_eff_bonus=0.8, min_cos_g=0.8, exclude=(), env_now=None, flip_boost=False, down_now=None, per_bin=0) -> list:
         """Records whose measured effect, applied at the current pose, brings the object closest to the goal (soft top-n).
         exclude: record indices already tried without effect in this episode."""
         from opportunistic_play.common import geodesic_deg
@@ -140,7 +140,14 @@ class EffectLibrary:
             cands.append((err, r))
         if not cands:
             return []
-        cands.sort(key=lambda t: t[0]); top = cands[: max(n * 3, 6)]
+        cands.sort(key=lambda t: t[0])
+        if per_bin > 0:                                                   # effect-space diversity: at most per_bin records per effect bin
+            cnt = Counter(); kept = []
+            for err, r in cands:
+                if cnt[r["bin"]] < per_bin:
+                    kept.append((err, r)); cnt[r["bin"]] += 1
+            cands = kept
+        top = cands[: max(n * 3, 6)]
         errs = np.array([t[0] for t in top]); w = np.exp(-(errs - errs.min()) / 15.0); w /= w.sum()
         pick = rng.choice(len(top), size=min(n, len(top)), replace=False, p=w)
         return [dict(top[i][1], goal_err=float(errs[i]), gain=float(th_now - errs[i])) for i in pick]

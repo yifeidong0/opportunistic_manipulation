@@ -195,12 +195,18 @@ class GenericContactGenerator(CandidateGenerator):
                 out.append(c)
         return out
 
-    def propose_goal(self, m, agg, lib, K: int, R_goal: R, frac_retrieval=0.5, frac_random=0.3, exclude=(), env_now=None, frac_opt=0.0, n_pool=300, flip_boost=False) -> list:
+    def propose_goal(self, m, agg, lib, K: int, R_goal: R, frac_retrieval=0.5, frac_random=0.3, exclude=(), env_now=None, frac_opt=0.0, n_pool=300, flip_boost=False, frac_moment=0.0, per_bin=0) -> list:
         """Planning proposals: goal-directed retrieval from the effect library (re-instantiated at the current pose, lightly perturbed
         copies), plus random theta for exploration. Every candidate carries the kNN-predicted effect as its expected outcome."""
         Rc = wxyz_to_R(m["q"]); g_b = self._g_b(m); out = []
-        n_ret = int(round(K * frac_retrieval)); n_rand = int(round(K * frac_random)); n_pert = max(0, K - n_ret - n_rand - (int(round(K * frac_opt)) if (lib is not None and lib.model is not None) else 0))
-        recs = lib.retrieve_for_goal(Rc, R_goal, g_b, self.effector, n_ret, self.rng, exclude=exclude, env_now=env_now, flip_boost=flip_boost, down_now=int(self.obj.pose_bin(Rc)[0])) if (lib is not None and len(lib)) else []
+        n_mom = 0
+        if frac_moment > 0:                                               # geometry-derived lever-arm proposals when the goal needs a face change
+            for th in self.moment_thetas(m, R_goal, int(round(K * frac_moment))):
+                c = self.instantiate(m, th, source="moment", pred=(lib.predict(th, g_b, self.shape, self.effector) if (lib is not None and len(lib)) else None), meta_extra=dict(kind=th.get("kind")))
+                if c is not None:
+                    out.append(c); n_mom += 1
+        n_ret = int(round(K * frac_retrieval)); n_rand = int(round(K * frac_random)); n_pert = max(0, K - n_ret - n_rand - n_mom - (int(round(K * frac_opt)) if (lib is not None and lib.model is not None) else 0))
+        recs = lib.retrieve_for_goal(Rc, R_goal, g_b, self.effector, n_ret, self.rng, exclude=exclude, env_now=env_now, flip_boost=flip_boost, down_now=int(self.obj.pose_bin(Rc)[0]), per_bin=per_bin) if (lib is not None and len(lib)) else []
         for r in recs:
             th = self._theta_from_record(r); c = self.instantiate(m, th, source="retrieval", pred=lib.predict(th, g_b, self.shape, self.effector), meta_extra=dict(rec_gain=r.get("gain"), rec_id=r.get("_id")))
             if c is not None:
@@ -230,6 +236,47 @@ class GenericContactGenerator(CandidateGenerator):
             c = self.instantiate(m, th, source="random", pred=(lib.predict(th, g_b, self.shape, self.effector) if lib is not None else None))
             if c is not None:
                 out.append(c)
+        return out
+
+    # ------------------------------------------------------------------ moment-directed proposals (generic geometry: lever arm about the pivot edge)
+    def moment_thetas(self, m, R_goal: R, n: int, rng=None) -> list:
+        """Goal-directed contact parameters from geometry alone, for goals that need a resting-face change. The required rotation's
+        horizontal axis a gives the tipping direction t = a x z (the top of the object moves along t) and the pivot = the bottom edge on
+        the t side. Contacts with a large lever arm about that edge: (i) high points of the side facing -t, pushed along t; (ii) top
+        points near the pivot side, pressed and dragged along t while descending. If a fixture lies along t within reach the second leg
+        keeps pushing so the pivot edge is blocked by the fixture before the torque is applied. Works for any convex object / effector."""
+        rng = rng or self.rng; Rc = wxyz_to_R(m["q"]); p_c = np.asarray(m["p"], float)
+        dr = (R_goal * Rc.inv()).as_rotvec(); ang = float(np.linalg.norm(dr))
+        if ang < np.radians(40):
+            return []
+        a_h = dr / ang; a_h = np.array([a_h[0], a_h[1], 0.0])
+        if np.linalg.norm(a_h) < 0.5:
+            return []                                                     # mostly a yaw: no face change needed
+        a_h /= np.linalg.norm(a_h); t = np.cross(a_h, [0, 0, 1.0]); t /= np.linalg.norm(t)
+        P, N = self.obj.surface_p, self.obj.surface_n; Pw = Rc.apply(P) + p_c; Nw = Rc.apply(N); h = Pw[:, 2] - p_c[2]
+        back = np.where(((Nw @ t) < -0.7) & (h > -0.1 * self.obj.size))[0]
+        top = np.where((Nw[:, 2] > 0.7) & (((Pw - p_c) @ t) > 0.15 * self.obj.size))[0]
+        sd, sdist = self._step_dir(p_c)
+        fixture_ahead = sd is not None and float(sd @ t) > 0.7 and sdist < 0.15
+        out = []
+        for _ in range(n):
+            if (rng.random() < 0.5 or len(top) == 0) and len(back):
+                i = int(rng.choice(back)); n_w = Nw[i]
+                a_w = -n_w + rng.normal(0, 0.15, 3); a_w[2] = min(a_w[2], 0.0); a_w /= np.linalg.norm(a_w)
+                v_w = t + rng.normal(0, 0.1, 3); v_w[2] = float(rng.uniform(-0.2, 0.1)); v_w /= np.linalg.norm(v_w)
+                L = float(rng.uniform(0.05, 0.11)); delta = float(rng.uniform(0.006, 0.025)); kind = "lever_push"
+            elif len(top):
+                i = int(rng.choice(top)); n_w = Nw[i]
+                a_w = -n_w + 0.3 * t; a_w /= np.linalg.norm(a_w)
+                beta = float(rng.uniform(0.35, 0.8)); v_w = np.cos(beta) * t - np.sin(beta) * np.array([0, 0, 1.0])
+                L = float(rng.uniform(0.04, 0.09)); delta = float(rng.uniform(0.003, 0.008)); kind = "press_drag_geom"
+            else:
+                return out
+            th = dict(s=P[i], a=Rc.inv().apply(a_w), v=Rc.inv().apply(v_w), L=L, delta=delta, ms=float(rng.choice([0.3, 0.5])), w=np.array([0, 0, 1.0]), phi=0.0,
+                      v2=None, L2=0.0, leg2="none", s2=None, psi=float(rng.uniform(-np.pi, np.pi)), face=None, kind=kind)
+            if fixture_ahead and rng.random() < 0.7:                       # use the fixture: keep pushing along t so the pivot edge is blocked
+                th["leg2"] = "maintain"; th["L2"] = float(rng.uniform(0.03, 0.07))
+            out.append(th)
         return out
 
     @staticmethod
