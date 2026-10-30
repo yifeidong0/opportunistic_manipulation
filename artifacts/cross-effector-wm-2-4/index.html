@@ -1,0 +1,73 @@
+<title>Pushing Goal Reaching</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#f7f8f7;--bg2:#eef0ee;--ink:#1b1f23;--ink2:#4a5157;--muted:#7a8288;--line:#d9dddb;--accent:#2a6f97;--good:#2e8b57;--bad:#b7472a;--warn:#c9881b;--teal:#1f8a8a;--orange:#d35400;--purple:#7d4ea3;--grey:#9aa0a6;
+--display:"Source Serif 4",Georgia,serif;--body:"Source Sans 3","Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",Menlo,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15181b;--bg2:#1e2226;--ink:#e8eaec;--ink2:#b9bfc4;--muted:#8a9197;--line:#333a40;--accent:#6aa9cf;--good:#58b47e;--bad:#e0785a;--warn:#e0a84a;--teal:#4fb3b3;--orange:#e4934a;--purple:#b08ad6;--grey:#6f767c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15181b;--bg2:#1e2226;--ink:#e8eaec;--ink2:#b9bfc4;--muted:#8a9197;--line:#333a40;--accent:#6aa9cf;--good:#58b47e;--bad:#e0785a;--warn:#e0a84a;--teal:#4fb3b3;--orange:#e4934a;--purple:#b08ad6;--grey:#6f767c;color-scheme:dark}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;margin:0}a{color:var(--accent)}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0 0 .4em;line-height:1.15}h1{font-size:clamp(32px,5vw,50px);font-weight:600}h2{font-size:clamp(22px,3vw,30px);font-weight:600}h3{font-size:19px;font-weight:600}h4{font-size:15px;font-family:var(--body);font-weight:600;margin:0 0 .3em}
+p,li{max-width:76ch}code,.mono{font-family:var(--mono);font-size:.88em}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--muted);font-weight:600}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+nav.top .in{display:flex;gap:4px 16px;align-items:center;flex-wrap:wrap;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+nav.top .brand{font-family:var(--display);font-weight:600;font-size:17px;margin-right:auto}nav.top a{color:var(--ink2);text-decoration:none;font-size:14px}
+.shell{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 60px}
+section{padding-block:36px 8px;border-top:1px solid var(--line)}section:first-of-type{border-top:0}
+.lead{font-size:16px;max-width:80ch;margin:0 0 10px}.note{font-size:13px;color:var(--muted);max-width:90ch}
+figure{margin:0;min-width:0}figcaption{font-size:13px;color:var(--ink2);margin-top:5px}video,img{max-width:100%;display:block;border-radius:4px;background:var(--bg2)}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.media-grid.wide{grid-template-columns:repeat(auto-fill,minmax(440px,1fr))}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;border:1px solid var(--line);color:var(--ink2);background:var(--bg2)}.pill.ok{background:var(--good);color:#fff;border-color:var(--good)}.pill.fail{background:var(--bad);color:#fff;border-color:var(--bad)}.pill.notrun{border-style:dashed}.pill.real{border-color:var(--good);color:var(--good)}
+.card{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--bg);min-width:0}.three{display:grid;grid-template-columns:1fr;gap:14px}@media (min-width:860px){.three{grid-template-columns:repeat(3,1fr)}}.two{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:860px){.two{grid-template-columns:1fr 1fr}}
+.stat{font-family:var(--mono);font-size:13px;color:var(--ink2);margin:0}.stat b{color:var(--ink);font-weight:500}table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}.tbl{overflow-x:auto;min-width:0}th,td{text-align:left;padding:5px 9px;border-bottom:1px solid var(--line)}th{color:var(--ink2);font-size:12.5px}td.num,th.num{text-align:right}
+.chart svg{display:block;max-width:100%;height:auto}.chart text{fill:var(--ink2);font-size:11px}.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2);margin:6px 0}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+.stages{display:grid;grid-template-columns:1fr;gap:10px}@media (min-width:900px){.stages{grid-template-columns:repeat(4,1fr)}}.stage{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--bg2);font-size:14px}.stage .n{font-family:var(--mono);color:var(--accent);font-size:12px}
+details.more{border-left:2px solid var(--line);padding:4px 12px;margin:8px 0;color:var(--ink2);font-size:14px}details.more summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
+</style>
+<nav class="top"><div class="in"><span class="brand">Pushing Goal Reaching</span><a href="#verdict">Verdict</a><a href="#ladder">Oracle ladder</a><a href="#sweeps">Ablations</a><a href="#final">Final</a><a href="#runs">Runs</a></div></nav>
+<div class="shell"><main>
+<section id="top" style="padding-block:36px 20px"><div class="eyebrow">Phase 2.4 · branch oct_30_cross_effector_wm_2_4 · simulation · all numbers measured · pending cells labelled</div><h1>Pushing Goal Reaching</h1>
+  <p class="lead" style="font-family:var(--display);font-size:19px;font-style:italic;color:var(--ink2)">Twelve hours of ablations on the skill-level MPC: a paired oracle ladder, planner hyperparameters, world-model capacity, retrieve-and-refine, stagnation recovery, richer proposals and library growth, against the frozen Phase 2.3 reference (library 60 % in-domain / 56 % held-out, hybrid 61 % / 55 % at 300 control steps). Targets: ≥ 85 % in-domain, ≥ 65 % held-out.</p>
+  <p class="note" id="status">Loading measured data…</p></section>
+<section id="verdict"><div class="eyebrow">Executive verdict (measured)</div><h2>Where Phase 2.4 stands</h2><div class="three" id="verdict-cards" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"></div></section>
+<section id="ladder"><div class="eyebrow">Oracle ladder</div><h2>Same proposals, different selectors</h2>
+  <p class="lead">A = library selector (realised), B = simulator oracle ranking the identical 24 proposals (ranking headroom), B600 = the same at 600 steps (time headroom), C = oracle on a richer generic proposal space (48 candidates, moment-directed share, more diversity).</p>
+  <div class="tbl" id="ladder-table"></div><p class="note" id="ladder-cap"></p></section>
+<section id="sweeps"><div class="eyebrow">Ablations</div><h2>One knob at a time (5 starts × 3 goals per effector, 300 steps)</h2>
+  <div class="tbl" id="sweep-table"></div><p class="note" id="sweep-cap"></p>
+  <h3 style="margin-top:18px">World-model capacity</h3><div class="tbl" id="wm-table"></div><p class="note" id="wm-cap"></p></section>
+<section id="final"><div class="eyebrow">Final</div><h2>Combination on the fixed protocol (10 starts × 3 goals in-domain, 15 trials per held-out effector)</h2>
+  <div class="tbl" id="final-table"></div><p class="note" id="final-cap"></p><div class="media-grid wide" id="panel-videos" style="margin-top:12px"></div></section>
+<section id="runs"><div class="eyebrow">Runs</div><h2>Provenance</h2><div id="runs-list" class="note"></div></section>
+</main></div>
+<script type="module">
+(async()=>{
+const $=s=>document.querySelector(s);const el=(t,a={},...c)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);for(const x of c)e.append(x);return e;};
+const fmt=(v,d=1)=>v==null||Number.isNaN(v)?'—':Number(v).toFixed(d);
+async function getJ(p){try{const r=await fetch(p);if(!r.ok)return null;return await r.json();}catch(e){return null;}}
+const M=await getJ('data/metrics.json');const MD=await getJ('data/media.json')||{};
+if(!M){$('#status').textContent='data/metrics.json missing.';return;}
+const short=e=>e.replace(/^\d+_|-a/g,'').replace(/_/g,' ');const EFFS=M.in_domain,UNS=M.unseen;const ev=M.evals||{};
+const tbl=(head,rows)=>{const t=el('table',{});t.append(el('tr',{},...head.map((h,i)=>el('th',{class:i>0?'num':''},h))));rows.forEach(r=>t.append(el('tr',{},...r.map((c,i)=>el('td',{class:i>0?'num':''},c==null?el('span',{class:'pill notrun'},'not run'):String(c))))));return t;};
+const groups={};for(const k in ev){const [g,p,e]=k.split('/');(groups[g]=groups[g]||{});(groups[g][p]=groups[g][p]||{})[e]=ev[k];}
+function row(label,g,p,effs){let K=0,N=0,S=0;const bg={};const per=effs.map(e=>{const c=((groups[g]||{})[p]||{})[e];if(!c||c.status!=='done')return null;K+=c.k30;N+=c.n;S+=c.safety||0;for(const [gc,v] of Object.entries(c.by_goal)){bg[gc]=bg[gc]||[0,0];bg[gc][0]+=v[0];bg[gc][1]+=v[1];}return `${c.k30}/${c.n}`;});return [label,...per.map(x=>x??'not run'),N?`${K}/${N} (${Math.round(100*K/N)} %)`:'—',Object.entries(bg).map(([k,v])=>`${k} ${v[0]}/${v[1]}`).join(' · ')||'—',S];}
+// ladder
+const lad=[['A · library selector, 2.3 combination (reference, 30 trials)','ref'],['B · oracle on the same 24 proposals @300','eval30','oracleB24_a300'],['B600 · oracle, same proposals @600','eval30','oracleB24_a600'],['C · oracle on the richer proposal space (48) @300, 5 starts','eval','oracleC48_a300']];
+const lrows=[];for(const l of lad){if(l[1]==='ref'){const R=M.ref23.lib_fp_match_a300;lrows.push([l[0],'15/30','23/30','13/30','21/30',`${R.k}/${R.n} (60 %)`,`flip90 ${R.flip}/40`,'3']);}else lrows.push(row(l[0],l[1],l[2],EFFS));}
+$('#ladder-table').append(tbl(['arm',...EFFS.map(short),'total','by goal','safety stops'],lrows));$('#ladder-cap').textContent='Reference row from Phase 2.3 (sugar box, apple, fork, marker order follows the column headers). A→B = ranking headroom; B→B600 = time headroom; B→C = proposal-space headroom.';
+// sweeps: every eval/ cell group except oracle ones
+const sw=Object.keys(groups.eval||{}).filter(p=>!p.startsWith('oracle')).sort();const srows=sw.map(p=>row(p.replace(/_a300$/,''),'eval',p,EFFS));
+srows.unshift(['2.3 reference: library (30 trials)','15/30','23/30','13/30','21/30','72/120 (60 %)','flip90 11/40','3'],['2.3 reference: hybrid (30 trials)','16/30','25/30','10/30','22/30','73/120 (61 %)','flip90 11/40','0']);
+$('#sweep-table').append(tbl(['variant (lib = library only, hyb = hybrid with the G1+G2 model)',...EFFS.map(short),'total','by goal','safety stops'],srows));$('#sweep-cap').textContent='Each variant changes one planner setting from the 2.3 combination (contact-matched retrieval, ≤ 2 records per effect bin). 60 trials per variant: differences below ~12 points are within noise.';
+const wm=M.models||{};const wrows=Object.entries(wm).map(([k,m])=>{const h=(m.heldout||{}).overall||{};return [k,m.status,m.n_train_transitions??'—',h.rot_deg_h1?fmt(h.rot_deg_h1.mean,2)+'°':'—',h.rot_deg_h5?fmt(h.rot_deg_h5.mean,2)+'°':'—',h.rot_deg_h15?fmt(h.rot_deg_h15.mean,2)+'°':'—',m.wall_s?fmt(m.wall_s/60,0)+' min':'—'];});
+$('#wm-table').append(tbl(['model','status','train transitions','held-out 1-step','5-step','15-step','train time'],wrows.length?wrows:[['—','pending','—','—','—','—','—']]));$('#wm-cap').textContent='Reference g2wide (7 × 512, unroll 8): 0.37° / 1.91° / 6.13°. Control cells with each model follow once trained.';
+const fin=Object.keys(groups.eval30||{}).filter(p=>!p.startsWith('oracle')).sort();const frows=fin.map(p=>row(p.replace(/_a300$/,''),'eval30',p,EFFS));
+const fo=Object.keys(groups.eval_ood30||{}).sort().map(p=>row('held-out · '+p.replace(/_a300$/,''),'eval_ood30',p,UNS));
+if(frows.length||fo.length){$('#final-table').append(tbl(['cell',...EFFS.map(short),'total','by goal','safety'],frows));if(fo.length)$('#final-table').append(tbl(['cell',...UNS.map(short),'total','by goal','safety'],fo));}else $('#final-cap').textContent='final cells pending';
+for(const [k,clips] of Object.entries(MD.panel_videos||{})){clips.slice(0,1).forEach(c=>{const f=el('figure',{});const v=el('video',{controls:'',preload:'none',playsinline:'',muted:'',loop:''});if(c.poster)v.setAttribute('poster',c.poster);v.append(el('source',{src:c.src,type:'video/mp4'}));f.append(v,el('figcaption',{},`${k} · trial ${c.trial} ${c.goal} · ${c.success?'success at tick '+c.t_success:'failed'}`));$('#panel-videos').append(f);});}
+const V=$('#verdict-cards');V.append(el('div',{class:'card'},el('h4',{},'Reference (2.3, frozen)'),el('p',{class:'stat'},'library 60 % / 56 %, hybrid 61 % / 55 % @300; flip90 27 % / 35 %'),el('p',{class:'note'},'targets: ≥ 85 % in-domain, ≥ 65 % held-out')));
+const done=Object.values(ev).filter(c=>c.status==='done').length;V.append(el('div',{class:'card'},el('h4',{},'Progress'),el('p',{class:'stat'},`${done} of ${Object.keys(ev).length} cells finished`),el('p',{class:'note'},'see the ladder and ablation tables; the final row appears when the combination cells run')));
+$('#status').textContent=`Data from commit ${M.git_commit}; ${done}/${Object.keys(ev).length} cells finished; models ${Object.entries(wm).map(([k,m])=>k+' '+m.status).join(', ')||'training'}.`;$('#runs-list').textContent=`Commit ${M.git_commit}; docs/cross_effector_wm_2_4; results/oplay24.`;
+})();
+</script>

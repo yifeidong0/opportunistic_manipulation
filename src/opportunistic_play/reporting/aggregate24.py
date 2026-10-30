@@ -20,7 +20,7 @@ BASE22 = dict(g1=["results/oplay22/play/g1/%s/ds", 16000], g4=["results/oplay22/
 
 
 def aggregate24(do_video=True):
-    M = dict(git_commit=git_commit(), ref22=REF22, ref23=REF23, in_domain=IN_DOMAIN, unseen=UNSEEN, play={}, play_ref={}, evals={}, taxonomy=None)
+    M = dict(git_commit=git_commit(), ref22=REF22, ref23=REF23, models={}, in_domain=IN_DOMAIN, unseen=UNSEEN, play={}, play_ref={}, evals={}, taxonomy=None)
     cache = DATA / "fixture_metrics_cache.json"; fm = json.loads(cache.read_text()) if cache.exists() else {}
     def metrics_for(ds: Path):
         k = str(ds); idx = ds / "index.json"
@@ -53,6 +53,12 @@ def aggregate24(do_video=True):
             for ev in sorted(pol.glob("*")):
                 if ev.is_dir():
                     M["evals"][f"{grp.name}/{pol.name}/{ev.name}"] = _eval_dir(ev)
+    for md in sorted((RES / "wm").glob("*")) if (RES / "wm").exists() else []:
+        mj = md / "metrics.json"; ts = md / "train_state.json"
+        if mj.exists():
+            m = json.loads(mj.read_text()); M["models"][md.name] = dict(status="done", **{k: v for k, v in m.items() if not isinstance(v, (dict, list)) or k in ("heldout",)})
+        elif ts.exists():
+            M["models"][md.name] = dict(status="partial", **json.loads(ts.read_text()))
     tx = RES / "flip_taxonomy_gate0.txt"
     if tx.exists():
         M["taxonomy"] = tx.read_text()
