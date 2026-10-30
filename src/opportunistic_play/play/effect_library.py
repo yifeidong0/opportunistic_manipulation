@@ -118,17 +118,23 @@ class EffectLibrary:
         w = np.array([1.0 / np.sqrt(1.0 + self.bins[r["bin"]]) for r in pool]); w /= w.sum()
         return [pool[i] for i in rng.choice(len(pool), size=min(n, len(pool)), replace=False, p=w)]
 
-    def retrieve_for_goal(self, Rc: R, R_goal: R, g_b, effector: str | None, n: int, rng, same_eff_bonus=0.8, min_cos_g=0.8, exclude=(), env_now=None) -> list:
+    def retrieve_for_goal(self, Rc: R, R_goal: R, g_b, effector: str | None, n: int, rng, same_eff_bonus=0.8, min_cos_g=0.8, exclude=(), env_now=None, flip_boost=False, down_now=None) -> list:
         """Records whose measured effect, applied at the current pose, brings the object closest to the goal (soft top-n).
         exclude: record indices already tried without effect in this episode."""
         from opportunistic_play.common import geodesic_deg
         g_b = np.asarray(g_b, float); th_now = geodesic_deg(Rc, R_goal); cands = []; exclude = set(exclude)
+        # does the goal need a resting-face change? (required rotation has a large horizontal-axis component)
+        dr = (R_goal * Rc.inv()).as_rotvec(); need_flip = bool(flip_boost and np.linalg.norm(dr) > np.radians(45) and np.linalg.norm(dr[:2]) > 0.6 * np.linalg.norm(dr))
         for ri, r in enumerate(self.records):
             e = r["effect"]; r["_id"] = ri
             if ri in exclude or e["ang"] < ANG_EDGES[0] or float(np.asarray(r["g_b"]) @ g_b) < min_cos_g:
                 continue
             Re = R.from_rotvec(Rc.apply(np.asarray(e["axis_b"])) * e["ang"]) * Rc
             err = geodesic_deg(Re, R_goal) - (same_eff_bonus * 10.0 if r["eff"] == effector else 0.0)
+            if need_flip:                                             # prefer measured face changes recorded from the same resting face
+                err -= 15.0 if e["flip"] else 0.0
+                if down_now is not None and r.get("graph", {}).get("down0") is not None and int(r["graph"]["down0"]) != int(down_now):
+                    err += 10.0
             if env_now is not None and r.get("graph", {}).get("env0") is not None and bool(r["graph"]["env0"]) != bool(env_now):
                 err += 10.0                                           # recorded from a different object-environment contact state
             cands.append((err, r))

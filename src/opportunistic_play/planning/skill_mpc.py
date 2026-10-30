@@ -245,7 +245,7 @@ class SkillMPC:
         self.gen.mpc_mode = True
         if getattr(self.gen, "FAMILY", None) == "screw":                                   # Phase 2.2 generic proposals: retrieval + random theta
             env_now = bool(agg["active"][PAIR_IDX["step"]]); self.gen.env_contact_normal = agg["n_w"][PAIR_IDX["step"]].copy() if env_now else None
-            cands = self.gen.propose_goal(m, agg, self.gen.lib, self.c["candidates"], R_goal, self.c.get("frac_retrieval", 0.5), self.c.get("frac_random", 0.3), exclude=self.failed, env_now=env_now, frac_opt=self.c.get("frac_opt", 0.0))
+            cands = self.gen.propose_goal(m, agg, self.gen.lib, self.c["candidates"], R_goal, self.c.get("frac_retrieval", 0.5), self.c.get("frac_random", 0.3), exclude=self.failed, env_now=env_now, frac_opt=self.c.get("frac_opt", 0.0), flip_boost=bool(self.c.get("flip_boost", False)))
         else:
             cands = self.gen.propose(m, agg, self.archive, self.c["candidates"], FAMILY_PROBS_MPC)
             cands = [c for c in cands if c["expected"].get("kind") != "press"] or cands    # a top press cannot rotate the object

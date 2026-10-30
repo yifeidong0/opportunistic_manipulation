@@ -195,12 +195,12 @@ class GenericContactGenerator(CandidateGenerator):
                 out.append(c)
         return out
 
-    def propose_goal(self, m, agg, lib, K: int, R_goal: R, frac_retrieval=0.5, frac_random=0.3, exclude=(), env_now=None, frac_opt=0.0, n_pool=300) -> list:
+    def propose_goal(self, m, agg, lib, K: int, R_goal: R, frac_retrieval=0.5, frac_random=0.3, exclude=(), env_now=None, frac_opt=0.0, n_pool=300, flip_boost=False) -> list:
         """Planning proposals: goal-directed retrieval from the effect library (re-instantiated at the current pose, lightly perturbed
         copies), plus random theta for exploration. Every candidate carries the kNN-predicted effect as its expected outcome."""
         Rc = wxyz_to_R(m["q"]); g_b = self._g_b(m); out = []
         n_ret = int(round(K * frac_retrieval)); n_rand = int(round(K * frac_random)); n_pert = max(0, K - n_ret - n_rand - (int(round(K * frac_opt)) if (lib is not None and lib.model is not None) else 0))
-        recs = lib.retrieve_for_goal(Rc, R_goal, g_b, self.effector, n_ret, self.rng, exclude=exclude, env_now=env_now) if (lib is not None and len(lib)) else []
+        recs = lib.retrieve_for_goal(Rc, R_goal, g_b, self.effector, n_ret, self.rng, exclude=exclude, env_now=env_now, flip_boost=flip_boost, down_now=int(self.obj.pose_bin(Rc)[0])) if (lib is not None and len(lib)) else []
         for r in recs:
             th = self._theta_from_record(r); c = self.instantiate(m, th, source="retrieval", pred=lib.predict(th, g_b, self.shape, self.effector), meta_extra=dict(rec_gain=r.get("gain"), rec_id=r.get("_id")))
             if c is not None:

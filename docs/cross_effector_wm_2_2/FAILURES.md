@@ -30,3 +30,8 @@ The v2 rule (TCP moved < 3 mm in 6 ticks while not in contact) fires while the c
 (proportional slow-down near the target, rotation lag). In the v2 cells 50–80 % of intentions ended as "stalled" with ≈ 0° gain
 (hybrid marker: 18 of 23; library apple: 11 of 17), and the oracle re-run dropped (apple 9/14 vs 13/15). Fix (v3): an intention is stuck
 only when the residual to its current waypoint (position + 0.1 × rotation) stops decreasing over 6 ticks. v2 cells are kept as measured.
+
+## F6 · "model only" cells were hybrids (found 12:40)
+With the generic generator the planner applied the library prior whenever `w_library > 0` (config default 1.0), so `skill_model`
+and `skill_hybrid` ran the same selector; the model-only cells (model_g1wide, model_bigft) duplicate the hybrids. Fixed: model-only
+sets `w_library = 0`. The duplicated cells were moved to `results/oplay22/eval_dup/` and model-only is re-run.

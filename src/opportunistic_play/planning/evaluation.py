@@ -113,6 +113,8 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
             hyb = mode == "hybrid"; mode = "model" if hyb else mode
             if hyb:
                 planner_cfg = dict(planner_cfg or {}, w_template=1.0)
+            elif mode == "model":
+                planner_cfg = dict(planner_cfg or {}, w_template=0.0, w_library=0.0)    # model only: no hand-template and no library prior
             model = SimOracleModel(env, obj) if mode == "oracle" else wm
             pl = SkillMPC(model, g, gen, archive, obj, u.step_geometry(), cfg=dict(planner_cfg or {}, **({"candidates": 8} if mode == "oracle" else {})), rng=np.random.default_rng(seed * 1000 + ti),
                           mask_jaw=mask, mode=mode, env=env, record=ti < record_candidates_trials)
