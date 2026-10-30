@@ -19,7 +19,7 @@ from opportunistic_play.planning.cem_mpc import goal_error_deg, stage_cost
 FAMILY_PROBS_MPC = dict(approach=0.40, press_drag=0.34, step_climb=0.05, env_push=0.03, sweep=0.10, twist=0.02, tangential=0.03, radial=0.03)
 INTENT_TIMEOUT = dict(approach=36, press_drag=70, env_push=50, step_climb=55, sweep=50, tangential=16, radial=12, twist=12, screw=60)
 DEFAULT = dict(candidates=24, horizon=30, execute=2, w_R=1.0, w_p=2.0, w_risk=3.0, w_U=0.15, w_prox=0.5, hold_penalty=0.3, cvar_frac=0.4, risk_mode="cvar",
-               abort_deg=25.0, abort_after=8, stall_ticks=6, done_deg=12.0, w_noprog=1.0, noprog_deg=3.0, w_template=0.0, w_library=1.0, frac_retrieval=0.5, frac_random=0.3, frac_opt=0.0, progress_abort_ticks=0, progress_abort_deg=3.0)
+               abort_deg=25.0, abort_after=8, stall_ticks=6, done_deg=12.0, w_noprog=1.0, noprog_deg=3.0, w_template=0.0, w_library=1.0, frac_retrieval=0.5, frac_random=0.3, frac_opt=0.0, progress_abort_ticks=0, progress_abort_deg=3.0, refine_top=0, refine_n=4, refine_scale=0.15, recovery_ticks=0)
 # w_template > 0 ("hybrid" policy): the geometric expected outcome of each primitive is added as a prior to the model cost
 # w_noprog: penalty for candidates predicted NOT to reduce the goal error (otherwise a zero-risk do-nothing primitive wins every decision)
 
@@ -28,12 +28,12 @@ class SkillMPC:
     def __init__(self, wm, geometry, generator, archive, obj, step_geom, cfg=None, rng=None, mask_jaw=False, mode="model", env=None, record=False):
         self.wm, self.g, self.gen, self.archive, self.obj, self.step_geom = wm, geometry, generator, archive, obj, step_geom
         self.c = dict(DEFAULT, **(cfg or {})); self.rng = rng or np.random.default_rng(0); self.mask_jaw = mask_jaw; self.mode = mode
-        self.env = env; self.record = record; self.trace = []; self.intent = None; self.n_decisions = 0; self.n_aborts = 0; self.t = 0; self.failed = set()
+        self.env = env; self.record = record; self.trace = []; self.intent = None; self.n_decisions = 0; self.n_aborts = 0; self.t = 0; self.failed = set(); self.th_log = []
         if mode == "model" and wm is not None and hasattr(wm, "tcp_mode"):
             wm.tcp_mode = self.c.get("tcp_mode", "projected")
 
     def reset(self):
-        self.intent = None; self.trace = []; self.n_decisions = 0; self.n_aborts = 0; self.t = 0; self.failed = set()
+        self.intent = None; self.trace = []; self.n_decisions = 0; self.n_aborts = 0; self.t = 0; self.failed = set(); self.th_log = []
 
     # ------------------------------------------------------------------ candidate scoring
     def _expected_R(self, c, Rc):
@@ -243,19 +243,41 @@ class SkillMPC:
             return np.zeros((E, 7), np.float32), dict(J=0.0, th_pred=None, disagreement=0.0)
         self.gen.H = self.c["horizon"] if self.mode != "oracle" else self.c["horizon"] + 20
         self.gen.mpc_mode = True
+        self.th_log.append((self.t, float(th_now)))
+        stagnant = False
+        if self.c.get("recovery_ticks", 0):
+            past = [th for (t, th) in self.th_log if t <= self.t - int(self.c["recovery_ticks"])]
+            stagnant = bool(past) and (min(past) - th_now) < 3.0
+        n_cand = int(self.c["candidates"]) * (2 if stagnant else 1)
         if getattr(self.gen, "FAMILY", None) == "screw":                                   # Phase 2.2 generic proposals: retrieval + random theta
             env_now = bool(agg["active"][PAIR_IDX["step"]]); self.gen.env_contact_normal = agg["n_w"][PAIR_IDX["step"]].copy() if env_now else None
             fix_rel = None
             if self.c.get("contact_match", False) and self.step_geom is not None:
                 c0, h0 = np.asarray(self.step_geom["center"], float), np.asarray(self.step_geom["half"], float); pq = np.clip(m["p"], c0 - h0, c0 + h0); v = pq - np.asarray(m["p"], float)
                 fix_rel = dict(dir_b=Rc.inv().apply(v / max(np.linalg.norm(v), 1e-9)), dist=max(float(np.linalg.norm(v)) - 0.5 * self.obj.size, 0.0), tilt=int(self.obj.pose_bin(Rc)[2]))
-            cands = self.gen.propose_goal(m, agg, self.gen.lib, self.c["candidates"], R_goal, self.c.get("frac_retrieval", 0.5), self.c.get("frac_random", 0.3), exclude=self.failed, env_now=env_now, frac_opt=self.c.get("frac_opt", 0.0), flip_boost=bool(self.c.get("flip_boost", False)), frac_moment=float(self.c.get("frac_moment", 0.0)), per_bin=int(self.c.get("per_bin", 0)), fix_rel=fix_rel)
+            fr_ret = self.c.get("frac_retrieval", 0.5) * (0.5 if stagnant else 1.0); fr_rnd = min(0.8, self.c.get("frac_random", 0.3) + (0.3 if stagnant else 0.0))
+            cands = self.gen.propose_goal(m, agg, self.gen.lib, n_cand, R_goal, fr_ret, fr_rnd, exclude=self.failed, env_now=env_now, frac_opt=self.c.get("frac_opt", 0.0), flip_boost=bool(self.c.get("flip_boost", False)), frac_moment=float(self.c.get("frac_moment", 0.0)), per_bin=int(self.c.get("per_bin", 0)), fix_rel=fix_rel)
         else:
             cands = self.gen.propose(m, agg, self.archive, self.c["candidates"], FAMILY_PROBS_MPC)
             cands = [c for c in cands if c["expected"].get("kind") != "press"] or cands    # a top press cannot rotate the object
         if not cands:
             return np.zeros((E, 7), np.float32), dict(J=np.nan, th_pred=None, disagreement=np.nan)
         J, A, info = self._score(cands, m, agg, modes, R_goal, eff_index)
+        if int(self.c.get("refine_top", 0)) > 0 and getattr(self.gen, "FAMILY", None) == "screw":
+            # retrieve-and-refine (Phase 2.4 R3): perturb the parameters of the best-scored candidates and re-score; keep the global best set
+            top = np.argsort(J)[: int(self.c["refine_top"])]; extra = []
+            for i in top:
+                th0 = cands[i]["meta"].get("theta")
+                if th0 is None:
+                    continue
+                for _ in range(int(self.c.get("refine_n", 4))):
+                    th = self.gen.perturb_theta(self.gen._theta_from_record(dict(theta=th0, face=th0.get("face"))), float(self.c.get("refine_scale", 0.15)))
+                    cc = self.gen.instantiate(m, th, source="refined", pred=(self.gen.lib.predict(th, self.gen._g_b(m), self.gen.shape, self.gen.effector) if self.gen.lib is not None and len(self.gen.lib) else None))
+                    if cc is not None:
+                        extra.append(cc)
+            if extra:
+                J2, A2, info2 = self._score(extra, m, agg, modes, R_goal, eff_index)
+                cands = cands + extra; J = np.concatenate([J, J2]); A = np.concatenate([A, A2]); info = dict(th_pred=list(info["th_pred"]) + list(info2["th_pred"]), dis=np.concatenate([np.asarray(info["dis"]), np.asarray(info2["dis"])]))
         k = int(np.argmin(J)); c = cands[k]; self.n_decisions += 1
         it = dict(wps=c["wps"], until=c["until"], jaw=c["jaw"], family=c["family"], expected=c["expected"], target_patch=c["target_patch"], meta=c["meta"],
                   ticks=0, k=0, trail=[], actions=A[k], th_pred=info["th_pred"][k], dis=float(info["dis"][k]), J=float(J[k]), th_start=float(th_now))
