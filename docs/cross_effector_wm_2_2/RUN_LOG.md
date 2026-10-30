@@ -31,3 +31,4 @@
 | 14:21 | page v9 (pruned superseded clips, 600-action clips). Library-growth test launched: G3 pass (seeded with G1+G2, seed 34) -> lib123 / hybrid+lib123 cells @300 (30 trials in-domain, OOD library) |
 | 15:05 | library growth (G3, 24 k records): library-only @300 in-domain 66/120 (55 %, was 43 %), zero-shot 50/75 (67 %, was 52 %), hybrid+lib123 68/120 (57 %); flip90 8/40 and 10/25. Showcase cells for the 11 remaining training effectors running |
 | 15:05 | G4 pass + lib1234 cells chained (library growth step 2) |
+| 15:14 | showcase video: 20 effectors (15 training + 5 unseen), one successful trial each (14 flip90, 6 yaw180), page v10 |
