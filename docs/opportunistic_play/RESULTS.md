@@ -1,6 +1,6 @@
 # Results — Opportunistic Manipulation feasibility study (simulation)
 
-Status: **runs in progress** — v2 play collections done (2026-10-29 20:40), world models training, evaluations and transfer queued.
+Status: **Phase 1 complete (2026-10-30 01:30)**; Phase 2 continues on branch `oct_30_cross_effector_wm`.
 Tables are regenerated from `artifacts/opportunistic-play/data/metrics.json` by `python -m opportunistic_play.reporting.results_md`
 (`RESULTS_TABLES.md`). Page: https://claude.ai/artifact/RuLBMdA5pAvrGJ2vEiGUCg.
 
@@ -15,10 +15,10 @@ Tables are regenerated from `artifacts/opportunistic-play/data/metrics.json` by 
 - **World models (held-out, open-loop)**: jaw 3.3° at 5 ticks / 12.9° at 15 vs persistence 5.1° / 15.4°; shared 3-effector model 2.6° / 8.8°
   vs 3.7° / 11.2°; apple 3.5° / 12.7° vs 4.6° / 13.2°; box 1.1° vs 0.9° (not better: the box rarely moves the cube). The first (v1) models were
   not better than persistence; the motion gate and the richer v2 data changed that.
-- **MPC, closed loop in the real simulator (measured, 2026-10-29 23:20)**: no-model controls 0/30 each (random candidates, static,
+- **MPC, closed loop in the real simulator (measured, final 2026-10-30 01:30)**: no-model controls 0/30 each (random candidates, static,
   persistence-model CEM). Learned-model CEM: jaw 1/30 at 30° (yaw-90 1/10, yaw-180 0/10, flip-90 0/10; median best error 90° = start),
   jaw with the teacher-trained model 0/30, box with the shared 3-effector model 2/30, apple with the shared model 2/15 (both yaw-90),
-  zero-shot jaw-model on the apple 3/30, apple fine-tuned with 2 500 apple ticks + jaw replay 1/15. **Gate G2 fails**: the planner reaches
+  zero-shot jaw-model on the apple 3/30, apple fine-tuned with 2 500 apple ticks + jaw replay 1/15; play-proposal MPC (PlayPolicy style): jaw 0/15, apple 2/15; generality demo on the YCB foam brick (same code, object from config): jaw 0/15, apple + step 0/15. **Oracle-simulator MPC: 13/15** with the same proposals — the search and primitives suffice, the learned model does not. **Gate G2 fails**: the planner reaches
   and touches the cube (safety stops 1–6 per cell from over-pressing) but does not reorient it reliably.
 - **Why (diagnosed, not guessed)**: the oracle-simulator MPC (real physics as the model, 16 candidates × 2 iterations) reached 13° on flip-90
   and 33° on yaw-180 within 40 actions, so the proposal families and the search are sufficient; the predicted-vs-real traces show the
@@ -54,7 +54,7 @@ Tables are regenerated from `artifacts/opportunistic-play/data/metrics.json` by 
 | both (jaw archive bins + jaw model, fine-tuned with jaw replay) | 2 500 | 12 500 | 1/15 | |
 | wm_only (jaw model, empty archive) | 2 500 | 12 500 | 2/15 | |
 | archive_only (jaw bins, model from scratch) | 2 500 | 12 500 | 1/15 | |
-| scratch | 2 500 | 2 500 | running | |
+| scratch | 2 500 | 2 500 | 1/15 | |
 With success rates of 0–3 per cell the transfer curve is **censored**: no arm reaches the prespecified threshold q = 40 % SR@30°, and the
 differences (1–3 successes) are within the Wilson intervals. Transfer is **not established** at this model quality (Gate G4 inconclusive).
 World-model error and coverage per arm are in RESULTS_TABLES.md (the model, not the data, is the bottleneck, see §6).
@@ -65,8 +65,8 @@ downstream success (0/30 vs 1/30), while it costs demonstration data and a cube-
 
 ## 6. Failure analysis and credibility threats
 Distinguishing the five failure classes of the specification with measured evidence:
-1. *Mechanically unreachable*: no — the oracle-simulator MPC reached 13° on flip-90 and 33° on yaw-180 within 40 actions (3-trial probe;
-   15-trial cell in RESULTS_TABLES.md once finished), and play itself flipped the cube 93 times.
+1. *Mechanically unreachable*: no — the **oracle-simulator MPC** (real physics as the model, 16 candidates × 2 iterations, same proposal families)
+   succeeded in **13/15** trials at 30° (12/15 at 15°; yaw-90 5/5, yaw-180 4/5, flip-90 4/5; median time to success 3.4 s), and play itself flipped the cube 93 times.
 2. *Contact acquisition fails*: no — planners reach and touch the cube within ~20 replans (after the approach-shaping fix, FAILURES F8).
 3. *Model inaccurate / exploited*: **yes** — predicted-vs-real traces (page, `assets/figures/pred_vs_real.png`) show predicted minimum errors of
    50–70° where the real cube moves little or the wrong way; the held-out one-step error is good (0.5–0.8°) but 15-step open-loop error is

@@ -1,4 +1,4 @@
-Generated from `artifacts/opportunistic-play/data/metrics.json` (commit c3fdfc0).
+Generated from `artifacts/opportunistic-play/data/metrics.json` (commit dc38556).
 
 ### Play (goal-free) per condition
 
@@ -51,7 +51,7 @@ Generated from `artifacts/opportunistic-play/data/metrics.json` (commit c3fdfc0)
 | s1 / jaw_no_step_cem | 1/30 = 3 % [1 %, 17 %] | 0/30 | 1/10 | 0/10 | 0/10 | 90 → 106 → 90 | 3.8 s | 6 |
 | s1 / jaw_no_step_cem_h30 | 0/30 = 0 % [-0 %, 11 %] | 0/30 | 0/10 | 0/10 | 0/10 | 90 → 91 → 90 | — | 4 |
 | s1 / jaw_no_step_cem_teacher | 0/30 = 0 % [-0 %, 11 %] | 0/30 | 0/10 | 0/10 | 0/10 | 90 → 96 → 89 | — | 2 |
-| s1 / jaw_no_step_oracle | not run | | | | | | | |
+| s1 / jaw_no_step_oracle | 13/15 = 87 % [62 %, 96 %] | 12/15 | 5/5 | 4/5 | 4/5 | 90 → 5 → 1 | 3.4 s | 1 |
 | s1 / jaw_no_step_persistence | 0/30 = 0 % [-0 %, 11 %] | 0/30 | 0/10 | 0/10 | 0/10 | 90 → 90 → 90 | — | 1 |
 | s1 / jaw_no_step_plaympc | 0/15 = 0 % [-0 %, 20 %] | 0/15 | 0/5 | 0/5 | 0/5 | 90 → 97 → 90 | — | 0 |
 | s1 / jaw_no_step_random | 0/30 = 0 % [-0 %, 11 %] | 0/30 | 0/10 | 0/10 | 0/10 | 90 → 90 → 90 | — | 0 |
