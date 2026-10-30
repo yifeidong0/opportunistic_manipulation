@@ -17,7 +17,7 @@ from opportunistic_play.contacts.archive import ContactArchive
 from opportunistic_play.contacts.extract import aggregate_pairs, label_modes
 from opportunistic_play.envs.cube_scene import make_env
 from opportunistic_play.envs.effectors import EFFECTOR_IDS, EffectorGeometry, effector_index
-from opportunistic_play.envs.robot_controller import DT, SafetyMonitor
+from opportunistic_play.envs.robot_controller import DT, SafetyMonitor, force_reflex
 from opportunistic_play.play.candidate_generator import CandidateGenerator
 from opportunistic_play.play.collector import rest_quats
 from opportunistic_play.planning.cem_mpc import CEMPlanner, RandomCandidatePolicy, SimOracleModel, StaticPolicy
@@ -80,9 +80,14 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
         from opportunistic_play.play.generic_primitives import GenericContactGenerator
         gen = GenericContactGenerator(g, obj, horizon=15, step=None, rng=rng, lib=library if library is not None else EffectLibrary(obj))
         gen.lib.obj = obj
+        if cfg.get("effect_library", {}).get("model", False) and len(gen.lib) >= 40:
+            t_fit = time.time(); gen.lib.fit_model(steps=int(cfg["effect_library"].get("model_steps", 800)), seed=seed)
+            if verbose:
+                print(f"[eval] skill-effect model fitted on {len(gen.lib)} records in {time.time() - t_fit:.0f} s", flush=True)
     else:
         gen = CandidateGenerator(g, obj, horizon=15, step=None, rng=rng)
     mask = g.fixed_aperture is not None
+    reflex = bool((cfg or {}).get("force_reflex", False))
     if policy.startswith("skill_"):
         planner_cfg = {k: v for k, v in (planner_cfg or {}).items() if k not in ("candidates", "iterations", "elites", "horizon", "execute", "sigma0", "frac_snippets", "frac_geometric")} | dict(cfg.get("skill_mpc", {}) if cfg else {})
     trials = goal_set(n_starts, seed=1234, classes={"standard": None, "long": GOAL_CLASSES_LONG, "all": {**GOAL_CLASSES, **GOAL_CLASSES_LONG}}[goals])
@@ -126,6 +131,8 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
             for k, a in enumerate(acts):
                 if mask:
                     a = np.array(a, np.float32); a[6] = 0.0
+                if reflex:
+                    a = force_reflex(a, m)
                 env.step(torch.as_tensor(np.asarray(a, np.float32))[None]); n_act += 1
                 m = u.measure(); agg = aggregate_pairs(m); modes, conf = label_modes(prev, agg, m["w"], DT); prev = agg
                 th = geodesic_deg(wxyz_to_R(m["q"]), R_goal); th_hist.append(th)

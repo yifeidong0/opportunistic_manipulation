@@ -106,6 +106,24 @@ class SafetyMonitor:
         return self.reason
 
 
+F_SOFT = 45.0                                                              # N: above this the execution reflex backs the tool off (generic, reads contacts only)
+
+
+def force_reflex(a, m: dict, f_soft: float = F_SOFT, retreat: float = 0.25) -> np.ndarray:
+    """Generic execution-level safety reflex: when the measured robot force on the object exceeds f_soft, replace the commanded
+    translation by a small retreat away from the object (TCP -> object direction) and keep the rotation / jaw command. Prevents the
+    80 N safety stop without any task or effector knowledge."""
+    F = robot_force(m)
+    if F <= f_soft:
+        return a
+    a = np.array(a, np.float32); d = np.asarray(m["tcp_p"], float) - np.asarray(m["p"], float); n = np.linalg.norm(d)
+    if n > 1e-6:
+        a[:3] = np.clip(d / n * retreat * min(2.0, F / f_soft), -1, 1)
+    else:
+        a[:3] = 0.0
+    return a
+
+
 def robot_force(m: dict) -> float:
     """Robot normal force on the cube (N) estimated from the per-substep normal impulses reported at the control tick."""
     return sum(c["J"] for c in m["contacts"] if c["pair"] == "robot") * 500.0

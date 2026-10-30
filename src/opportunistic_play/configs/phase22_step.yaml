@@ -16,3 +16,4 @@ effect_library: {k_nn: 8, w_effect: 2.0, p_elite: 0.25, p_transfer: 0.25, pertur
 wm: {n_members: 7, width: 384, depth: 3, steps: 4000, batch: 512, unroll_k: 8}
 mpc: {horizon: 15, execute: 2, candidates: 128, elites: 16, iterations: 1, max_episode_actions: 200, risk_mode: cvar, cvar_frac: 0.4}
 skill_mpc: {candidates: 24, horizon: 30, execute: 2, risk_mode: cvar, cvar_frac: 0.4, w_U: 0.15, tcp_mode: projected, abort_deg: 25.0, abort_after: 8, w_template: 0.0, w_library: 1.0, frac_retrieval: 0.5, frac_random: 0.3}
+force_reflex: true

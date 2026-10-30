@@ -20,7 +20,7 @@ from opportunistic_play.contacts.extract import MODE_IDX, PAIR_IDX, aggregate_pa
 from opportunistic_play.contacts.teacher_prior import TeacherPrior, teacher_weight
 from opportunistic_play.envs.cube_scene import make_env
 from opportunistic_play.envs.effectors import EffectorGeometry
-from opportunistic_play.envs.robot_controller import DT, SafetyMonitor, robot_force
+from opportunistic_play.envs.robot_controller import DT, SafetyMonitor, force_reflex, robot_force
 from opportunistic_play.play.candidate_generator import CandidateGenerator
 from opportunistic_play.play.curriculum import FAMILY_PROBS, RANDOM_WALK_PROBS, WEIGHTS, phase_for
 
@@ -87,6 +87,7 @@ class PlayCollector:
         self.archive.effector = effector                      # cross-effector bookkeeping; transfer term active when other effectors are in the archive
         self.w_transfer = float(cfg.get("w_transfer", 1.0)); self.archive.transfer_mode = str(cfg.get("transfer_mode", "v1"))
         self.generic = str(cfg.get("generator", "families")) == "generic"
+        self.reflex = bool(cfg.get("force_reflex", False))
         self.lib = None
         if self.generic:                                              # Phase 2.2: one generic contact-screw primitive + effect-indexed library
             from opportunistic_play.play.effect_library import EffectLibrary
@@ -267,6 +268,8 @@ class PlayCollector:
                 a = c["actions"][e]
                 if self.g.fixed_aperture is not None:
                     a = a.copy(); a[6] = 0.0
+                if self.reflex:
+                    a = force_reflex(a, m)
                 self.env.step(torch.as_tensor(a)[None])
                 m = self.u.measure(); agg = aggregate_pairs(m)
                 modes, conf = label_modes(prev_agg, agg, m["w"], DT)
@@ -349,6 +352,9 @@ class PlayCollector:
             graph = dict(robot0=g0.get("robot"), env0=g0.get("env"), down0=g0.get("down"), robot1=bool(agg_now["active"][PAIR_IDX["robot"]]), env1=bool(agg_now["active"][PAIR_IDX["step"]]),
                          down1=int(self.obj.pose_bin(wxyz_to_R(m["q"]))[0]), env_any=bool(intent["env"]))
             b = self.lib.add(intent["meta"]["theta"], self.effector, g_b, self.gen.shape, eff, graph=graph)
+            ev = int(self.cfg.get("effect_library", {}).get("model_refit_every", 0))
+            if ev and len(self.lib) >= 40 and len(self.lib) - self.lib.model_n >= ev:
+                self.lib.fit_model(steps=int(self.cfg.get("effect_library", {}).get("model_steps", 500)), seed=self.seed)
             self.stats.setdefault("effects", {}); src = intent["meta"].get("source", "random")
             self.stats["effects"].setdefault(src, [0, 0, 0]); self.stats["effects"][src][0] += 1; self.stats["effects"][src][1] += int(b[1] > 0 or b[2] > 0); self.stats["effects"][src][2] += int(eff["flip"])
 

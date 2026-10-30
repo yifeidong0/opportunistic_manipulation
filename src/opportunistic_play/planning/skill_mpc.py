@@ -19,7 +19,7 @@ from opportunistic_play.planning.cem_mpc import goal_error_deg, stage_cost
 FAMILY_PROBS_MPC = dict(approach=0.40, press_drag=0.34, step_climb=0.05, env_push=0.03, sweep=0.10, twist=0.02, tangential=0.03, radial=0.03)
 INTENT_TIMEOUT = dict(approach=36, press_drag=70, env_push=50, step_climb=55, sweep=50, tangential=16, radial=12, twist=12, screw=60)
 DEFAULT = dict(candidates=24, horizon=30, execute=2, w_R=1.0, w_p=2.0, w_risk=3.0, w_U=0.15, w_prox=0.5, hold_penalty=0.3, cvar_frac=0.4, risk_mode="cvar",
-               abort_deg=25.0, abort_after=8, stall_ticks=6, done_deg=12.0, w_noprog=1.0, noprog_deg=3.0, w_template=0.0, w_library=1.0, frac_retrieval=0.5, frac_random=0.3)
+               abort_deg=25.0, abort_after=8, stall_ticks=6, done_deg=12.0, w_noprog=1.0, noprog_deg=3.0, w_template=0.0, w_library=1.0, frac_retrieval=0.5, frac_random=0.3, frac_opt=0.0)
 # w_template > 0 ("hybrid" policy): the geometric expected outcome of each primitive is added as a prior to the model cost
 # w_noprog: penalty for candidates predicted NOT to reduce the goal error (otherwise a zero-risk do-nothing primitive wins every decision)
 
@@ -84,6 +84,7 @@ class SkillMPC:
                     if c["expected"]["kind"] == "effect":                      # weight the promised gain by the predicted probability of moving at all
                         J[i] = (c["expected"]["p_move"] * J[i] + (1 - c["expected"]["p_move"]) * th_now / 30.0)
                         J[i] += self.c.get("w_force", 1.0) * max(0.0, c["expected"].get("force", 0.0) - 50.0) / 30.0   # library neighbours ended near the 80 N safety limit
+                        J[i] += self.c.get("w_unsafe", 1.5) * c["expected"].get("p_unsafe", 0.0)                      # learned effect model: probability of an unsafe-force stop
                 J[i] += 0.02 * self.rng.random() + self.c["w_noprog"] * (J[i] * 30.0 > th_now - self.c["noprog_deg"])
             return J
         if self.mode == "template":
@@ -234,7 +235,7 @@ class SkillMPC:
         self.gen.mpc_mode = True
         if getattr(self.gen, "FAMILY", None) == "screw":                                   # Phase 2.2 generic proposals: retrieval + random theta
             env_now = bool(agg["active"][PAIR_IDX["step"]]); self.gen.env_contact_normal = agg["n_w"][PAIR_IDX["step"]].copy() if env_now else None
-            cands = self.gen.propose_goal(m, agg, self.gen.lib, self.c["candidates"], R_goal, self.c.get("frac_retrieval", 0.5), self.c.get("frac_random", 0.3), exclude=self.failed, env_now=env_now)
+            cands = self.gen.propose_goal(m, agg, self.gen.lib, self.c["candidates"], R_goal, self.c.get("frac_retrieval", 0.5), self.c.get("frac_random", 0.3), exclude=self.failed, env_now=env_now, frac_opt=self.c.get("frac_opt", 0.0))
         else:
             cands = self.gen.propose(m, agg, self.archive, self.c["candidates"], FAMILY_PROBS_MPC)
             cands = [c for c in cands if c["expected"].get("kind") != "press"] or cands    # a top press cannot rotate the object

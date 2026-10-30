@@ -1,0 +1,2 @@
+# Phase 2.2 GPU model: wider ensemble, longer training (GPU makes this cheap)
+wm: {n_members: 7, width: 512, depth: 3, steps: 6000, batch: 512, unroll_k: 8}

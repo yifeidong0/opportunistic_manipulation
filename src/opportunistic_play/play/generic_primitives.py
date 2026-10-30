@@ -105,8 +105,8 @@ class GenericContactGenerator(CandidateGenerator):
         for f in faces:
             for psi in (th["psi"], th["psi"] + np.pi / 2, th["psi"] - np.pi / 2, th["psi"] + np.pi):
                 p0, R0 = self.g.tcp_from_face(f, s_w - STANDOFF * a_w, a_w, psi)
-                if R0.apply([0, 0, 1.0])[2] > -0.5:
-                    continue                                              # the held tool points downward within ~60 deg: orientations the arm reaches (Phase 2.1 used -0.6)
+                if R0.apply([0, 0, 1.0])[2] > -0.7:
+                    continue                                              # the held tool points downward within ~45 deg: orientations the arm reaches (diagnostic: side faces at 55-60 deg tilt never reached)
                 zf = self._z_floor(R0)
                 if p0[2] < zf - 0.004 or not in_workspace(p0):
                     continue
@@ -155,7 +155,7 @@ class GenericContactGenerator(CandidateGenerator):
         th = dict(th, face=face["name"], psi=float(psi))
         expected = dict(kind="none")
         if pred is not None:
-            expected = dict(kind="effect", rotvec_b=np.asarray(pred["rotvec_b"]).tolist(), p_env=float(pred["p_env"]), p_flip=float(pred["p_flip"]), p_move=float(pred["p_move"]), novelty=float(pred["novelty"]), force=float(pred.get("force", 0.0)))
+            expected = dict(kind="effect", rotvec_b=np.asarray(pred["rotvec_b"]).tolist(), p_env=float(pred["p_env"]), p_flip=float(pred["p_flip"]), p_move=float(pred["p_move"]), novelty=float(pred["novelty"]), force=float(pred.get("force", 0.0)), p_unsafe=float(pred.get("p_unsafe", 0.0)))
         patch = self.obj.patch_index(np.asarray(th["s"], float))
         meta = dict(theta=th, source=source, navigation=n_nav > 0, n_nav=n_nav, touch_k=n_nav + 1, dist=float(np.linalg.norm(pre_p - tcp_p)), leg2=leg2, **(meta_extra or {}))
         return self._finish(acts, self.FAMILY, tcp_p, tcp_R, target_patch=patch, wps=wps, until="done", expected=expected, meta=meta, tol=0.004)
@@ -195,11 +195,11 @@ class GenericContactGenerator(CandidateGenerator):
                 out.append(c)
         return out
 
-    def propose_goal(self, m, agg, lib, K: int, R_goal: R, frac_retrieval=0.5, frac_random=0.3, exclude=(), env_now=None) -> list:
+    def propose_goal(self, m, agg, lib, K: int, R_goal: R, frac_retrieval=0.5, frac_random=0.3, exclude=(), env_now=None, frac_opt=0.0, n_pool=300) -> list:
         """Planning proposals: goal-directed retrieval from the effect library (re-instantiated at the current pose, lightly perturbed
         copies), plus random theta for exploration. Every candidate carries the kNN-predicted effect as its expected outcome."""
         Rc = wxyz_to_R(m["q"]); g_b = self._g_b(m); out = []
-        n_ret = int(round(K * frac_retrieval)); n_rand = int(round(K * frac_random)); n_pert = max(0, K - n_ret - n_rand)
+        n_ret = int(round(K * frac_retrieval)); n_rand = int(round(K * frac_random)); n_pert = max(0, K - n_ret - n_rand - (int(round(K * frac_opt)) if (lib is not None and lib.model is not None) else 0))
         recs = lib.retrieve_for_goal(Rc, R_goal, g_b, self.effector, n_ret, self.rng, exclude=exclude, env_now=env_now) if (lib is not None and len(lib)) else []
         for r in recs:
             th = self._theta_from_record(r); c = self.instantiate(m, th, source="retrieval", pred=lib.predict(th, g_b, self.shape, self.effector), meta_extra=dict(rec_gain=r.get("gain"), rec_id=r.get("_id")))
@@ -209,6 +209,21 @@ class GenericContactGenerator(CandidateGenerator):
             th = self.perturb_theta(self._theta_from_record(r), 0.2); c = self.instantiate(m, th, source="retrieval_perturbed", pred=lib.predict(th, g_b, self.shape, self.effector), meta_extra=dict(rec_id=r.get("_id")))
             if c is not None:
                 out.append(c)
+        # optimised: sample many parameter sets, score them with the learned effect model (predicted goal error, unsafe force, no-motion), keep the best
+        n_opt = int(round(K * frac_opt)) if (lib is not None and lib.model is not None and frac_opt > 0) else 0
+        if n_opt > 0:
+            from opportunistic_play.common import geodesic_deg
+            pool = [self.sample_theta(m) for _ in range(n_pool)]; preds = lib.predict_many(pool, g_b, self.shape, self.effector)
+            sc = []
+            for th, pr in zip(pool, preds):
+                Re = lib.expected_R(pr, Rc); err = pr["p_move"] * geodesic_deg(Re, R_goal) + (1 - pr["p_move"]) * geodesic_deg(Rc, R_goal)
+                sc.append(err + 40.0 * pr.get("p_unsafe", 0.0))
+            for i in np.argsort(sc):
+                if n_opt <= 0:
+                    break
+                c = self.instantiate(m, pool[i], source="optimised", pred=preds[i], meta_extra=dict(pred_err=float(sc[i])))
+                if c is not None:
+                    out.append(c); n_opt -= 1
         tries = 0
         while len(out) < K and tries < 4 * K:
             tries += 1; th = self.sample_theta(m)

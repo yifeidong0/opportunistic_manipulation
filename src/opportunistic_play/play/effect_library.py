@@ -19,6 +19,7 @@ from scipy.spatial.transform import Rotation as R
 ANG_EDGES = np.radians([5.0, 20.0, 45.0, 100.0])
 TRANS_EDGES = np.array([0.01, 0.04])
 THETA_KEYS = ("s", "a", "v", "L", "delta", "ms", "w", "phi", "v2", "L2", "psi", "leg2", "s2")
+UNSAFE_FORCE = 60.0
 
 
 def theta_features(theta: dict, g_b, shape, size: float) -> np.ndarray:
@@ -43,6 +44,25 @@ class EffectLibrary:
     def __init__(self, obj, k_nn: int = 8):
         self.obj = obj; self.size = float(obj.size); self.k = int(k_nn)
         self.records = []; self.bins = Counter(); self.bins_by_eff = {}; self._F = None; self.shapes = {}
+        self.model = None; self.model_n = 0                 # learned skill-effect model (fit_model); None -> kNN prediction
+
+    def fit_model(self, steps: int = 800, seed: int = 0, min_records: int = 40, verbose=False):
+        """Fit the skill-effect ensemble on all records (pooled over effectors). Cheap (seconds); call periodically during play."""
+        if len(self.records) < min_records:
+            return None
+        from opportunistic_play.models.effect_model import EffectModel
+        X = self._feats(); Y, F = EffectModel.targets(self.records)
+        self.model = EffectModel(X.shape[1], seed=seed).fit(X, Y, F, steps=steps, seed=seed, verbose=verbose); self.model_n = len(self.records)
+        return self.model
+
+    def predict_many(self, thetas, g_b, shape, effector=None) -> list:
+        """Batch prediction for goal-directed parameter optimisation (learned model only; kNN fallback per item)."""
+        if self.model is None:
+            return [self.predict(t, g_b, shape, effector) for t in thetas]
+        X = np.stack([theta_features(t, g_b, shape, self.size) for t in thetas]); o = self.model.predict(X)
+        return [dict(rotvec_b=o["rotvec_b"][i], dp_b=o["dp_b"][i], p_env=float(o["p_env"][i]), p_flip=float(o["p_flip"][i]), p_move=float(o["p_move"][i]),
+                     p_unsafe=float(o["p_unsafe"][i]), p_complete=float(o["p_complete"][i]), novelty=float(min(o["disagreement"][i] / 0.3, 2.0)), force=float(UNSAFE_FORCE * o["p_unsafe"][i] + 20.0), dist=0.0, learned=True)
+                for i in range(len(thetas))]
 
     # ------------------------------------------------------------------ records
     def add(self, theta: dict, effector: str, g_b, shape, effect: dict, graph: dict | None = None):
@@ -68,6 +88,8 @@ class EffectLibrary:
 
     # ------------------------------------------------------------------ prediction (pooled kNN; same-effector neighbours count double)
     def predict(self, theta: dict, g_b, shape, effector: str | None = None) -> dict | None:
+        if self.model is not None:
+            return self.predict_many([theta], g_b, shape, effector)[0]
         if len(self.records) < 8:
             return None
         F = self._feats(); f = theta_features(theta, g_b, shape, self.size)
@@ -121,7 +143,7 @@ class EffectLibrary:
     def summary(self) -> dict:
         moved = [r for r in self.records if r["bin"][1] > 0 or r["bin"][2] > 0]
         gt = Counter((bool(r.get("graph", {}).get("env0", False)), bool(r.get("graph", {}).get("env1", False)), bool(r["effect"]["flip"])) for r in self.records)
-        return dict(n_records=len(self.records), n_bins=len(self.bins), n_moved=len(moved), n_flips=sum(r["effect"]["flip"] for r in self.records),
+        return dict(n_records=len(self.records), n_bins=len(self.bins), n_moved=len(moved), n_flips=sum(r["effect"]["flip"] for r in self.records), model_records=self.model_n,
                     graph_transitions={f"env{int(a)}->env{int(b)}{'+face' if c else ''}": v for (a, b, c), v in gt.items()},
                     n_rot45=sum(r["effect"]["ang"] > np.radians(45) for r in self.records), n_env=sum(r["effect"]["env"] for r in self.records),
                     bins_by_eff={e: len(c) for e, c in self.bins_by_eff.items()}, effectors=sorted(self.bins_by_eff),

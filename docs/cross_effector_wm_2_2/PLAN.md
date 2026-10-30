@@ -39,3 +39,10 @@ unseen: gelatin box, racquetball, phillips screwdriver, tuna fish can, scissors.
 · 11:45 generic-oracle / library / random cells · 12:30 pooled model (all Phase 2–2.1 data + G1) · 13:00 model / hybrid cells ·
 13:30 iterate (G2 seeded with the G1 library, few-shot OOD passes, planner settings) · 15:30 final 30-trial and OOD cells ·
 17:00 docs, page, commit · 17:45 end. Page refresh every 30 min; unfinished cells show "not run".
+
+## Literature-informed additions (10:50, see RELATED_WORK_CROSS_EMBODIMENT.md)
+- **H5 (skill-effect model).** A learned ensemble regressor from (primitive parameters, gravity in the object frame, effector shape) to the
+  terminal effect (rotation, translation), success / fixture / face-change / unsafe-force probabilities generalises better than kNN
+  retrieval to unseen parameters and effectors, and allows goal-directed *optimisation* of parameters (sampled θ scored by the model)
+  instead of retrieval only. Control: kNN library prior (lib2 / hyb_bigft cells). Metric: success @200 in-domain and zero-shot.
+- Deferred with reasons: particle-effector world model (8–16 h), per-effector latent few-shot adaptation (6–10 h), contact GNN.
