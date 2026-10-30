@@ -1,0 +1,102 @@
+<title>Contact-Phase Play and Control</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#f7f8f7;--bg2:#eef0ee;--ink:#1b1f23;--ink2:#4a5157;--muted:#7a8288;--line:#d9dddb;--accent:#2a6f97;--good:#2e8b57;--bad:#b7472a;--warn:#c9881b;--teal:#1f8a8a;--orange:#d35400;--purple:#7d4ea3;--grey:#9aa0a6;
+--display:"Source Serif 4",Georgia,serif;--body:"Source Sans 3","Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",Menlo,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15181b;--bg2:#1e2226;--ink:#e8eaec;--ink2:#b9bfc4;--muted:#8a9197;--line:#333a40;--accent:#6aa9cf;--good:#58b47e;--bad:#e0785a;--warn:#e0a84a;--teal:#4fb3b3;--orange:#e4934a;--purple:#b08ad6;--grey:#6f767c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15181b;--bg2:#1e2226;--ink:#e8eaec;--ink2:#b9bfc4;--muted:#8a9197;--line:#333a40;--accent:#6aa9cf;--good:#58b47e;--bad:#e0785a;--warn:#e0a84a;--teal:#4fb3b3;--orange:#e4934a;--purple:#b08ad6;--grey:#6f767c;color-scheme:dark}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;margin:0}a{color:var(--accent)}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0 0 .4em;line-height:1.15}h1{font-size:clamp(32px,5vw,50px);font-weight:600}h2{font-size:clamp(22px,3vw,30px);font-weight:600}h3{font-size:19px;font-weight:600}h4{font-size:15px;font-family:var(--body);font-weight:600;margin:0 0 .3em}
+p,li{max-width:76ch}code,.mono{font-family:var(--mono);font-size:.88em}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--muted);font-weight:600}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+nav.top .in{display:flex;gap:4px 16px;align-items:center;flex-wrap:wrap;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+nav.top .brand{font-family:var(--display);font-weight:600;font-size:17px;margin-right:auto}nav.top a{color:var(--ink2);text-decoration:none;font-size:14px}
+.shell{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 60px}
+section{padding-block:36px 8px;border-top:1px solid var(--line)}section:first-of-type{border-top:0}
+.lead{font-size:16px;max-width:80ch;margin:0 0 10px}.note{font-size:13px;color:var(--muted);max-width:90ch}
+figure{margin:0;min-width:0}figcaption{font-size:13px;color:var(--ink2);margin-top:5px}video,img{max-width:100%;display:block;border-radius:4px;background:var(--bg2)}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.media-grid.wide{grid-template-columns:repeat(auto-fill,minmax(440px,1fr))}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;border:1px solid var(--line);color:var(--ink2);background:var(--bg2)}.pill.ok{background:var(--good);color:#fff;border-color:var(--good)}.pill.fail{background:var(--bad);color:#fff;border-color:var(--bad)}.pill.notrun{border-style:dashed}.pill.real{border-color:var(--good);color:var(--good)}
+.card{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--bg);min-width:0}.three{display:grid;grid-template-columns:1fr;gap:14px}@media (min-width:860px){.three{grid-template-columns:repeat(3,1fr)}}.two{display:grid;grid-template-columns:1fr;gap:20px}@media (min-width:860px){.two{grid-template-columns:1fr 1fr}}
+.stat{font-family:var(--mono);font-size:13px;color:var(--ink2);margin:0}.stat b{color:var(--ink);font-weight:500}table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}.tbl{overflow-x:auto;min-width:0}th,td{text-align:left;padding:5px 9px;border-bottom:1px solid var(--line)}th{color:var(--ink2);font-size:12.5px}td.num,th.num{text-align:right}
+.chart svg{display:block;max-width:100%;height:auto}.chart text{fill:var(--ink2);font-size:11px}.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2);margin:6px 0}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+.stages{display:grid;grid-template-columns:1fr;gap:10px}@media (min-width:900px){.stages{grid-template-columns:repeat(4,1fr)}}.stage{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--bg2);font-size:14px}.stage .n{font-family:var(--mono);color:var(--accent);font-size:12px}
+details.more{border-left:2px solid var(--line);padding:4px 12px;margin:8px 0;color:var(--ink2);font-size:14px}details.more summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
+</style>
+<nav class="top"><div class="in"><span class="brand">Contact-Phase Play and Control</span><a href="#verdict">Verdict</a><a href="#gates">Gates</a><a href="#gate1">Fixture play</a><a href="#gate2">Executor</a><a href="#control">Control</a><a href="#runs">Runs</a></div></nav>
+<div class="shell"><main>
+<section id="top" style="padding-block:36px 20px">
+  <div class="eyebrow">Phase 2.3 · branch oct_30_cross_effector_wm_2_3 · simulation · all numbers measured · pending cells labelled</div><h1>Contact-Phase Play and Control</h1>
+  <p class="lead" style="font-family:var(--display);font-size:19px;font-style:italic;color:var(--ink2)">Does the robot actually use the step? Fixture-aware goal-free play, an event-guarded contact executor, contact-conditioned retrieval and new-effector exploration curves, tested one factor at a time against the frozen Phase 2.2 reference (library-only 63 % in-domain / 57 % held-out at 300 control steps; flip90 12/40).</p>
+  <p class="note" id="status">Loading measured data…</p>
+</section>
+<section id="verdict"><div class="eyebrow">Executive verdict (measured)</div><h2>Where Phase 2.3 stands</h2>
+  <div class="three" id="verdict-cards" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"></div>
+</section>
+<section id="gates"><div class="eyebrow">Sequential gates</div><h2>One factor at a time</h2>
+  <div class="tbl" id="gates-table"></div>
+  <details class="more"><summary>Gate 0 · failure taxonomy of the 130 Phase 2.2 flip90 trials at 300 steps</summary><pre class="mono" id="taxonomy" style="white-space:pre-wrap;font-size:12px"></pre></details>
+</section>
+<section id="gate1"><div class="eyebrow">Gate 1 · fixture-aware play</div><h2>Does changing the start distribution make the fixture useful?</h2>
+  <p class="lead">Equal play budget (8 000 ticks), same seed library, same seeds; uniform table starts vs a 40/40/20 mixture of table / fixture-near / tilted-on-fixture starts with ±3 cm fixture jitter. Metrics come from logged contacts only: fixture-contact ticks, fixture spans followed by ≥ 20° rotation or a face change ("useful"), edge-pivot ticks, resting-face changes per 1 000 ticks.</p>
+  <div class="two"><div><div class="chart" id="g1-chart"></div><p class="note" id="g1-cap"></p></div><div class="tbl" id="g1-table"></div></div>
+</section>
+<section id="gate2"><div class="eyebrow">Gate 2 · contact-phase executor</div><h2>Frozen proposals, different execution</h2>
+  <p class="lead" id="g2-lead">Same candidates and library; only the low-level execution changes (open-loop waypoints vs event-guarded phases). Flip-only cells first, then the full protocol.</p>
+  <div class="tbl" id="g2-table"></div><p class="note" id="g2-cap"></p>
+</section>
+<section id="control"><div class="eyebrow">Control</div><h2>Fixed protocol cells (300 control steps primary)</h2>
+  <div class="tbl" id="ctl-table"></div><p class="note" id="ctl-cap"></p>
+  <div class="media-grid wide" id="panel-videos" style="margin-top:12px"></div>
+</section>
+<section id="runs"><div class="eyebrow">Runs</div><h2>Provenance</h2><div id="runs-list" class="note"></div></section>
+</main></div>
+<script type="module">
+(async()=>{
+const $=s=>document.querySelector(s);const el=(t,a={},...c)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);for(const x of c)e.append(x);return e;};
+const fmt=(v,d=1)=>v==null||Number.isNaN(v)?'—':Number(v).toFixed(d);const pct=v=>v==null?'—':(100*v).toFixed(0)+' %';
+async function getJ(p){try{const r=await fetch(p);if(!r.ok)return null;return await r.json();}catch(e){return null;}}
+const M=await getJ('data/metrics.json');const MD=await getJ('data/media.json')||{};
+if(!M){$('#status').textContent='data/metrics.json missing: nothing measured is shown.';return;}
+function svg(w,h){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox',`0 0 ${w} ${h}`);return s;}function S(t,a,tx){const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);if(tx!=null)e.textContent=tx;return e;}
+function bars(host,labels,series,yl,ymaxFixed){const W=560,H=270,x0=46,y0=12,x1=W-10,y1=H-56;const s=svg(W,H);const ymax=ymaxFixed||Math.max(1,...series.flatMap(se=>se.vals.filter(v=>v!=null)))*1.1;const Y=v=>y1-(y1-y0)*v/ymax;s.append(S('line',{x1:x0,y1:y1,x2:x1,y2:y1,stroke:'var(--line)'}));s.append(S('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));for(let i=0;i<=4;i++){const v=ymax*i/4;s.append(S('line',{x1:x0,y1:Y(v),x2:x1,y2:Y(v),stroke:'var(--line)','stroke-dasharray':'2 3'}));s.append(S('text',{x:x0-5,y:Y(v)+4,'text-anchor':'end'},v.toFixed(1)));}
+  const n=labels.length,m=series.length,gw=(x1-x0)/n,bw=Math.min(26,(gw-10)/m);labels.forEach((lb,i)=>{s.append(S('text',{x:x0+gw*(i+.5),y:y1+16,'text-anchor':'middle'},lb));series.forEach((se,j)=>{const v=se.vals[i];const x=x0+gw*i+(gw-bw*m)/2+j*bw;if(v==null){s.append(S('text',{x:x+bw/2,y:y1-4,'text-anchor':'middle',fill:'var(--muted)','font-size':'9'},'n/r'));return;}s.append(S('rect',{x:x+1,y:Y(v),width:bw-2,height:y1-Y(v),fill:se.color,rx:2}));s.append(S('text',{x:x+bw/2,y:Y(v)-3,'text-anchor':'middle','font-size':'9'},v.toFixed(1)));});});
+  s.append(S('text',{x:x0,y:y1+40},yl));host.append(s);const lg=el('div',{class:'legend'});series.forEach(se=>lg.append(el('span',{},el('i',{style:`background:${se.color}`}),se.name)));host.append(lg);}
+const short=e=>e.replace(/^\d+_|-a/g,'').replace(/_/g,' ');const EFFS=M.in_domain,UNS=M.unseen;const ev=M.evals||{};
+const tbl=(head,rows)=>{const t=el('table',{});t.append(el('tr',{},...head.map((h,i)=>el('th',{class:i>0?'num':''},h))));rows.forEach(r=>t.append(el('tr',{},...r.map((c,i)=>el('td',{class:i>0?'num':''},c==null?el('span',{class:'pill notrun'},'not run'):String(c))))));return t;};
+// gates table (status derived from data)
+const g1arms=Object.keys(M.play||{}).filter(a=>a.startsWith('gate1'));const g1done=g1arms.length?Object.values(M.play.gate1_fix||{}).reduce((s,v)=>s+Object.values(v).filter(r=>r.final).length,0):0;
+$('#gates-table').append(tbl(['gate','factor changed','status','decision'],[
+ ['0 · baseline','instrumentation only',M.taxonomy?'done':'running','smoke reproduction of a 300-step cell matches the archive exactly; contact channels verified; flip-failure taxonomy below'],
+ ['1 · fixture-aware play','start distribution + fixture jitter',g1done>=12?'done':(g1done?`partial (${g1done}/12 cells)`:'running'),g1done>=12?'see Gate 1':'pending'],
+ ['2 · contact-phase executor','execution only, frozen proposals',Object.keys(ev).some(k=>k.includes('exec'))?'running':'pending','pending'],
+ ['3 · contact-conditioned library','retrieval + reachability','pending','pending'],['4 · new-effector exploration','acquisition mixture','pending','pending'],['5 · world-model contact heads','conditional','pending','pending'],['6 · combination','validated parts only','pending','pending']]));
+if(M.taxonomy)$('#taxonomy').textContent=M.taxonomy;
+// gate 1 chart: per effector, mean over seeds, per arm
+const g1=M.play||{};const arms=['gate1_uni','gate1_fix'];const names={gate1_uni:'uniform table starts',gate1_fix:'fixture-aware starts (40/40/20)'};const cols={gate1_uni:'var(--muted)',gate1_fix:'var(--accent)'};
+const mean=(arm,e,k)=>{const vals=Object.values(g1[arm]||{}).map(s=>s[e]).filter(r=>r&&r.final&&r[k]!=null).map(r=>r[k]);return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;};
+if(arms.some(a=>g1[a])){bars($('#g1-chart'),EFFS.map(short),arms.flatMap(a=>[{name:`${names[a]} · useful fixture spans /1k ticks`,color:cols[a],vals:EFFS.map(e=>mean(a,e,'useful_spans_per_k'))}]),'per 1 000 play ticks (mean over seeds)');
+  const refs=M.play_ref||{};const rows=[];for(const a of arms){for(const e of EFFS){const n=Object.values(g1[a]||{}).filter(s=>s[e]&&s[e].final).length;if(!n)continue;rows.push([names[a],short(e),n,fmt(mean(a,e,'F_frac')*100,1)+' %',fmt(mean(a,e,'F_spans_per_k'),1),fmt(mean(a,e,'useful_spans_per_k'),1),fmt(mean(a,e,'pivot_ticks_per_k'),1),fmt(mean(a,e,'flips_per_k'),2),fmt(mean(a,e,'flips_with_fixture_per_k'),2),fmt(mean(a,e,'safe_episode_frac')*100,0)+' %']);}}
+  for(const [rn,lab] of [['g1','Phase 2.2 G1 (16 000 ticks, generic uniform)'],['g4','Phase 2.2 G4 (seeded)'],['c24_p21','Phase 2.1 hand-designed families (4 000 ticks)']]){for(const e of EFFS){const r=(refs[rn]||{})[e];if(!r)continue;rows.push([lab,short(e),1,fmt(r.F_frac*100,1)+' %',fmt(r.F_spans_per_k,1),fmt(r.useful_spans_per_k,1),fmt(r.pivot_ticks_per_k,1),fmt(r.flips_per_k,2),fmt(r.flips_with_fixture_per_k,2),fmt(r.safe_episode_frac*100,0)+' %']);}}
+  $('#g1-table').append(tbl(['arm','effector','seeds','fixture-contact ticks','fixture spans /1k','useful spans /1k','pivot ticks /1k','flips /1k','flips with fixture /1k','episodes without safety stop'],rows));
+  $('#g1-cap').textContent='"Useful" = a fixture-contact span during or within 15 ticks after which the object rotates ≥ 20° or changes resting face. Three seeds per arm; 8 000 ticks each.';}
+else{$('#g1-cap').textContent='gate 1 running';}
+// gate 2 / control tables: group by eval group
+const groups={};for(const k in ev){const [g,p,e]=k.split('/');(groups[g]=groups[g]||{});(groups[g][p]=groups[g][p]||{})[e]=ev[k];}
+function groupRows(g,effs){const rows=[];for(const p of Object.keys(groups[g]||{}).sort()){let K=0,N=0,S=0;const bg={};const per=effs.map(e=>{const c=groups[g][p][e];if(!c||c.status!=='done')return null;K+=c.k30;N+=c.n;S+=c.safety||0;for(const [gc,v] of Object.entries(c.by_goal)){bg[gc]=bg[gc]||[0,0];bg[gc][0]+=v[0];bg[gc][1]+=v[1];}return `${c.k30}/${c.n}`;});rows.push([p,...per.map(x=>x??'not run'),N?`${K}/${N} (${Math.round(100*K/N)} %)`:'—',Object.entries(bg).map(([k,v])=>`${k} ${v[0]}/${v[1]}`).join(' · ')||'—',S]);}return rows;}
+const g2=[...Object.keys(groups).filter(g=>g.includes('flip')||g.includes('exec'))];
+if(g2.length){for(const g of g2){$('#g2-table').append(el('h4',{},g));$('#g2-table').append(tbl(['cell',...EFFS.map(short),...UNS.map(short),'total','by goal','safety stops'],groupRows(g,[...EFFS,...UNS])));}}else{$('#g2-cap').textContent='gate 2 pending';}
+const ctl=[...Object.keys(groups).filter(g=>!g.includes('flip')&&!g.includes('exec'))];
+if(ctl.length){for(const g of ctl){$('#ctl-table').append(el('h4',{},g));$('#ctl-table').append(tbl(['cell',...EFFS.map(short),...UNS.map(short),'total','by goal','safety stops'],groupRows(g,[...EFFS,...UNS])));}
+  const R=M.ref22;$('#ctl-cap').textContent=`Frozen Phase 2.2 references @300: library G1–G4 ${R.lib1234_a300.k}/${R.lib1234_a300.n} in-domain, ${R.lib1234_a300.ood_k}/${R.lib1234_a300.ood_n} held-out; hybrid ${R.hyb_g2wide_a300.k}/${R.hyb_g2wide_a300.n}, ${R.hyb_g2wide_a300.ood_k}/${R.hyb_g2wide_a300.ood_n}; oracle ${R.oracle12_a300.k}/${R.oracle12_a300.n}.`;}
+else{$('#ctl-cap').textContent='no fixed-protocol cell finished yet';}
+for(const [k,clips] of Object.entries(MD.panel_videos||{})){clips.slice(0,1).forEach(c=>{const f=el('figure',{});const v=el('video',{controls:'',preload:'none',playsinline:'',muted:'',loop:''});if(c.poster)v.setAttribute('poster',c.poster);v.append(el('source',{src:c.src,type:'video/mp4'}));f.append(v,el('figcaption',{},`${k} · trial ${c.trial} ${c.goal} · ${c.success?'success at tick '+c.t_success:'failed'}`));$('#panel-videos').append(f);});}
+const V=$('#verdict-cards');V.append(el('div',{class:'card'},el('h4',{},'Reference (Phase 2.2, frozen)'),el('p',{class:'stat'},'library-only @300: 63 % in-domain, 57 % held-out; flip90 12/40'),el('p',{class:'note'},'Targets for 2.3 (hypotheses): ≥ 80 % / ≥ 70 %; flip90 ≥ 60 % / ≥ 50 %.')));
+V.append(el('div',{class:'card'},el('h4',{},'Gate 1 · fixture use'),el('p',{class:'stat'},g1done?`${g1done}/12 fixture-aware cells done`:'running'),el('p',{class:'note'},'decision criterion: more useful fixture-mediated events per tick across seeds, not more contacts')));
+V.append(el('div',{class:'card'},el('h4',{},'Gate 2 · executor'),el('p',{class:'stat'},g2.length?'running':'pending'),el('p',{class:'note'},'flip90 on frozen proposals; matched oracle')));
+$('#status').textContent=`Data from commit ${M.git_commit}. Play arms: ${Object.keys(g1).join(', ')||'none yet'}. Evaluation cells finished: ${Object.values(ev).filter(c=>c.status==='done').length} of ${Object.keys(ev).length}.`;
+$('#runs-list').textContent=`Commit ${M.git_commit}; docs/cross_effector_wm_2_3; results/oplay23.`;
+})();
+</script>

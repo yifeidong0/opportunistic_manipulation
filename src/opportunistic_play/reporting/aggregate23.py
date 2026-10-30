@@ -1,0 +1,80 @@
+"""Phase 2.3 aggregation -> artifacts/cross-effector-wm-2-3/data/{metrics,media}.json. Play passes: results/oplay23/play/<arm>/<seed>/<eff>/ds
+with fixture-use metrics (reporting/fixture_metrics.py); evaluation cells: results/oplay23/eval*/<policy>/<eff>; frozen Phase 2.2 references."""
+from __future__ import annotations
+
+import json, sys
+from pathlib import Path
+
+from opportunistic_play.common import REPO, dump_json, git_commit
+from opportunistic_play.reporting.aggregate22 import _eval_dir
+from opportunistic_play.reporting.build_site import poster, render_panels, web_video
+from opportunistic_play.reporting.fixture_metrics import dataset_metrics
+
+RES = REPO / "results" / "oplay23"; SITE = REPO / "artifacts" / "cross-effector-wm-2-3"; DATA = SITE / "data"; VID = SITE / "assets" / "videos"
+IN_DOMAIN = ["004_sugar_box", "013_apple", "040_large_marker", "030_fork"]
+UNSEEN = ["009_gelatin_box", "057_racquetball", "043_phillips_screwdriver", "007_tuna_fish_can", "037_scissors"]
+REF22 = dict(lib1234_a300=dict(k=76, n=120, ood_k=43, ood_n=75, flip=12), lib123_a300=dict(k=66, n=120, ood_k=50, ood_n=75, flip=8),
+             hyb_g2wide_a300=dict(k=62, n=120, ood_k=42, ood_n=75, flip=6), hyb_g2wide_a600=dict(k=78, n=120, ood_k=54, ood_n=75, flip=10), oracle12_a300=dict(k=83, n=120, flip=11))
+BASE22 = dict(g1=["results/oplay22/play/g1/%s/ds", 16000], g4=["results/oplay22/play/g4/%s/ds", 16000], c24_p21=["results/oplay21/play/c24/%s/ds", 4000])
+
+
+def aggregate23(do_video=True):
+    M = dict(git_commit=git_commit(), ref22=REF22, in_domain=IN_DOMAIN, unseen=UNSEEN, play={}, play_ref={}, evals={}, taxonomy=None)
+    cache = DATA / "fixture_metrics_cache.json"; fm = json.loads(cache.read_text()) if cache.exists() else {}
+    def metrics_for(ds: Path):
+        k = str(ds); idx = ds / "index.json"
+        if not idx.exists():
+            return None
+        stamp = idx.stat().st_mtime
+        if k not in fm or fm[k].get("_stamp") != stamp:
+            try:
+                r = dataset_metrics(ds); r["_stamp"] = stamp; r["final"] = json.loads(idx.read_text()).get("final", True); fm[k] = r
+            except Exception as ex:
+                fm[k] = dict(error=repr(ex)[:200], _stamp=stamp)
+        return fm[k]
+    if (RES / "play").exists():
+        for arm in sorted((RES / "play").glob("*")):
+            for seed in sorted(arm.glob("*")):
+                for eff in sorted(seed.glob("*")):
+                    r = metrics_for(eff / "ds")
+                    if r:
+                        M["play"].setdefault(arm.name, {}).setdefault(seed.name, {})[eff.name] = r
+    for name, (pat, ticks) in BASE22.items():
+        for e in IN_DOMAIN:
+            r = metrics_for(REPO / (pat % e))
+            if r:
+                M["play_ref"].setdefault(name, {})[e] = r
+    dump_json(fm, cache)
+    for grp in sorted(g for g in RES.glob("eval*") if g.is_dir()):
+        for pol in sorted(grp.glob("*")):
+            for ev in sorted(pol.glob("*")):
+                if ev.is_dir():
+                    M["evals"][f"{grp.name}/{pol.name}/{ev.name}"] = _eval_dir(ev)
+    tx = RES / "flip_taxonomy_gate0.txt"
+    if tx.exists():
+        M["taxonomy"] = tx.read_text()
+    DATA.mkdir(parents=True, exist_ok=True); dump_json(M, DATA / "metrics.json")
+    mp = DATA / "media.json"; media = json.loads(mp.read_text()) if mp.exists() else dict(panel_videos={})
+    if do_video:
+        VID.mkdir(parents=True, exist_ok=True)
+        for key, cell in M["evals"].items():
+            if cell.get("status") != "done":
+                continue
+            ev = RES / key; render_panels(ev, max_per_cell=2); ej = json.loads((ev / "eval.json").read_text()); clips = []
+            for t in sorted(ej["trials"], key=lambda t: (not t["success30"], t["trial"]))[:6]:
+                pvf = ev / "video" / f"trial{t['trial']:02d}_{t['goal_class']}_panel.mp4"
+                if pvf.exists():
+                    w = web_video(pvf, VID / f"panel23_{key.replace('/', '_')}_t{t['trial']:02d}.mp4", max_w=960)
+                    if w:
+                        pj = poster(w, w.with_suffix(".jpg")); clips.append(dict(src=f"assets/videos/{w.name}", poster=f"assets/videos/{pj.name}" if pj else None, trial=t["trial"], goal=t["goal_class"], success=bool(t["success30"]), t_success=t.get("t_success30"), best=t["th_best_deg"]))
+                if len(clips) >= 2:
+                    break
+            if clips:
+                media["panel_videos"][key] = clips
+        dump_json(media, mp)
+    print("aggregated play arms", {a: sum(len(s) for s in v.values()) for a, v in M["play"].items()}, "evals", sum(1 for c in M["evals"].values() if c["status"] == "done"), "/", len(M["evals"]))
+    return M
+
+
+if __name__ == "__main__":
+    aggregate23(do_video="--no-video" not in sys.argv)
