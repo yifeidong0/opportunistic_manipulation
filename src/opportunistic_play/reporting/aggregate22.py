@@ -68,7 +68,7 @@ def aggregate22(do_video=True):
     M = dict(git_commit=git_commit(), baselines=BASELINES, in_domain=IN_DOMAIN, unseen=UNSEEN, play={}, evals={}, models={}, flip_recall={})
     for pas in sorted((RES / "play").glob("*")) if (RES / "play").exists() else []:
         M["play"][pas.name] = {e.name: _play_dir(e / "ds") for e in sorted(pas.glob("*"))}
-    for grp in sorted(RES.glob("eval*")):
+    for grp in sorted(g for g in RES.glob("eval*") if g.name != "eval_dup"):
         for pol in sorted(grp.glob("*")):
             for ev in sorted(pol.glob("*")):
                 if ev.is_dir():
