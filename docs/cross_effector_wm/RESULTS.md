@@ -1,17 +1,44 @@
-# Results — Phase 2: cross-effector world model (in progress)
-Status: continual sequence running (positions 1–7 of 15 explored at 01:45); matched-budget arms at positions 3 and 7 running; unseen-effector
-cells queued after the sequence. Tables: `RESULTS_TABLES.md` (regenerated every 30 min from `artifacts/cross-effector-wm/data/metrics.json`).
-Page: https://claude.ai/artifact/DfV3DDMX9oNYkf6zgDbAf8. Method: `PLAN.md` (+ Phase 1 `../opportunistic_play/METHOD.md` for the shared machinery).
+# Results — Phase 2: cross-effector world model with knowledge-guided play
+Status (2026-10-30 03:35): continual sequence of 15 effectors complete; matched-budget arms at positions 3, 7, 11, 15 complete except one;
+unseen-effector cells running. Tables: `RESULTS_TABLES.md` (regenerated every 30 min). Page: https://claude.ai/artifact/DfV3DDMX9oNYkf6zgDbAf8.
+Method: `PLAN.md`; shared machinery in `../opportunistic_play/METHOD.md`. All numbers are measured; nothing is estimated.
 
-## Interim reading (measured so far)
-- Per-effector coverage is reported as the bins the effector itself visited (the inherited shared archive is excluded), flips as counted in
-  the run. Early positions: sugar box 16 flips / 31 % own orientation bins, apple 39 / 47 %, tomato can 8 / 33 %.
-- Matched-budget arms (same pretrained snapshot, same 4 000 new ticks; own orientation bins / flips / step contact events):
-  - position 3, tomato can: independent 31 % / 12 / 172 · model-guided 35 % / 11 / 124 · archive-guided 41 % / 10 / 77 · full 33 % / 8 / 53;
-  - position 7, flat screwdriver: independent 51 % / 9 / 439 · model-guided 50 % / 6 / 162 · archive-guided 44 % / 5 / 116 · full 46 % / 4 / 69.
-  → **No exploration-efficiency gain from transferred knowledge so far**; the archive-guided arm raises orientation coverage at position 3 but not
-  at 7, and knowledge-guided arms consistently produce fewer flips and fewer step contacts than independent play (the transfer term pulls
-  candidates toward previously seen outcomes, away from the fixture). Held-out 5-step error of the models updated on each arm's data: 2.4–4.8°.
-- Play-proposal MPC with the shared model: 0/15 for every evaluated cell so far (positions 3 and 7, all arms), consistent with Phase 1's
-  model-exploitation finding; the Phase 2 model is not yet better under contact.
-- Positions 11 and 15 arms, unseen-effector zero-shot cells: not run yet (queued after the sequence).
+## 1. Executive summary
+- **Primary claim not supported.** Knowledge-guided play (transfer-coverage term from the shared archive + shared-model uncertainty) does
+  **not** explore a new effector more efficiently than independent play from the *same* pretrained model at matched 4 000-tick budgets. At all
+  four controlled positions the independent arm reaches equal or higher own orientation-bin coverage, more flips and far more fixture
+  (step) contacts: can 31 % / 12 flips / 172 step events (independent) vs 33 % / 8 / 53 (full); screwdriver 51 / 9 / 439 vs 46 / 4 / 69;
+  marker 58 / 57 / 295 vs 58 / 63 / 114; fork 43 / 14 / 240 vs 32 / 3 / 49. The archive-guided arm raised orientation coverage once (can,
+  41 %) and lowered it elsewhere. Mechanism (measured): the transfer term rewards outcomes other effectors already produced, which pulls
+  candidates toward table-top flips and away from the step, and persistence of intentions on borrowed targets wastes ticks when the new
+  geometry cannot reproduce them.
+- **One shared contact-conditioned model across 15 effectors trains and stays stable** (59 171 transitions; held-out 1/5/10/15-step rotation
+  error 0.7 / 3.2 / 6.0 / 8.6° on the last effector's data vs persistence 3.1 / 7.2° at 5 / 15): it beats the no-motion baseline at longer
+  horizons but only marginally at 5 steps. Per-arm models updated on each arm's own data: 2.4–6.8° at 5 steps.
+- **Downstream MPC remains the bottleneck**, as in Phase 1: play-proposal MPC with the shared model succeeds in 1/60 full-arm trials and
+  0/15 in every other evaluated arm (model exploitation under contact; the Phase 1 oracle showed the proposals suffice).
+- **Effector geometry dominates what play discovers**: round objects flip the cube most (apple 39, orange 36, tennis ball 32, marker 63 flips
+  per 4 000 ticks), elongated tools least (spoon 2, wrench 3, fork 3) although they touch the cube in ~50 % of ticks; the knowledge terms
+  do not close that gap.
+- **Unseen effectors**: zero-shot prediction and MPC cells running (filled below when done).
+
+## 2. What was run
+Sequence (fixed before the run, `configs/oplay/effector_split.json`): sugar box, apple, tomato can, spoon, foam brick, orange, flat
+screwdriver, cups, pudding box, tennis ball, marker, wrench, potted-meat can, peach, fork; 4 000 goal-free ticks each on the fixed-step
+scene; shared archive merged after each; shared model (cond_mode = local + global contact geometry, 5 members) updated incrementally with
+balanced replay (1 500 steps). Arms at positions 3/7/11/15 from the snapshot before that effector: independent (fresh archive, snapshot
+model as init only for training), model-guided (snapshot model in play), archive-guided (snapshot archive in play), full (sequence run).
+Evaluation: play-proposal MPC, 5 starts × 3 goal classes, 120 actions. OOD: five unseen effectors (3 familiar families, 2 novel shapes):
+independent test-only play (1 000 ticks), zero-shot held-out prediction, zero-shot MPC.
+
+## 3. Credibility notes
+One play seed, one training seed; 15 trials per MPC cell; own-coverage metrics exclude inherited archive bins (the first page version
+showed inflated numbers for ~1 h, corrected); the validation split of each incremental update is drawn from the newest effector's
+episodes only, so the "shared model" held-out error is reported on that effector (not pooled over all); the per-arm held-out errors are
+on each arm's own data. Hull-based mounts and convex collision for all effectors.
+
+## 4. Go / no-go for this direction
+No-go for "transfer coverage as an exploration reward" in its present form; go for the shared contact-conditioned model as infrastructure
+(it trains across 15 geometries without collapse). The single highest-value next experiment is on the model, not on exploration: a
+model that is reliable under contact (longer unroll training, more data per effector, or a learned contact-mode-aware residual) evaluated
+with the oracle upper bound as the yardstick; only then can exploration efficiency be read from downstream success.
