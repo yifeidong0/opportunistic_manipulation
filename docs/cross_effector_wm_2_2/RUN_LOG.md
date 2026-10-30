@@ -33,3 +33,4 @@
 | 15:05 | G4 pass + lib1234 cells chained (library growth step 2) |
 | 15:14 | showcase video: 20 effectors (15 training + 5 unseen), one successful trial each (14 flip90, 6 yaw180), page v10 |
 | 16:03 | G4 library (37 k records): library-only @300 in-domain 76/120 (63 %), hybrid 71/120 (59 %); zero-shot library 43/75 (57 %), hybrid 42/75 (56 %). G5 chained |
+| 16:51 | G5 library (50 k records): library-only @300 in-domain 76/120 (63 %, flat vs G4), zero-shot 43/75 (57 %). Library-growth curve flattens at four passes. Phase 2.2 window closed; page v12 |
