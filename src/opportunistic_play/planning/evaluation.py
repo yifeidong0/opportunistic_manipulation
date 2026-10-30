@@ -88,6 +88,11 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
         gen = CandidateGenerator(g, obj, horizon=15, step=None, rng=rng)
     mask = g.fixed_aperture is not None
     reflex = bool((cfg or {}).get("force_reflex", False))
+    ex_cfg = dict((cfg or {}).get("executor", {}) or {}); ex_mode = str(ex_cfg.pop("mode", "off"))
+    executor = None
+    if ex_mode != "off":                                              # Phase 2.3 gate 2: event-guarded contact-phase executor below the primitive
+        from opportunistic_play.planning.contact_executor import ContactPhaseExecutor
+        executor = ContactPhaseExecutor(obj, mode=ex_mode, cfg=ex_cfg)
     if policy.startswith("skill_"):
         planner_cfg = {k: v for k, v in (planner_cfg or {}).items() if k not in ("candidates", "iterations", "elites", "horizon", "execute", "sigma0", "frac_snippets", "frac_geometric")} | dict(cfg.get("skill_mpc", {}) if cfg else {})
     trials = goal_set(n_starts, seed=1234, classes={"standard": None, "long": GOAL_CLASSES_LONG, "all": {**GOAL_CLASSES, **GOAL_CLASSES_LONG}, "flip": {"flip90": GOAL_CLASSES["flip90"]}}[goals])
@@ -123,6 +128,8 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
         else:
             pl = StaticPolicy()
         pl.reset(); safety = SafetyMonitor(); safety.reset()
+        if executor is not None:
+            executor.reset()
         m = u.measure(); agg = aggregate_pairs(m); modes, conf = label_modes(None, agg, m["w"], DT); prev = agg
         th0 = geodesic_deg(wxyz_to_R(m["q"]), R_goal)
         th_hist = [th0]; pred_hist = []; dis_hist = []; frames = []; hold = 0; t_succ30 = None; t_succ15 = None; hold15 = 0; reason = None
@@ -133,6 +140,8 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
             for k, a in enumerate(acts):
                 if mask:
                     a = np.array(a, np.float32); a[6] = 0.0
+                if executor is not None:
+                    a = executor.filter(a, m, agg)
                 if reflex:
                     a = force_reflex(a, m)
                 env.step(torch.as_tensor(np.asarray(a, np.float32))[None]); n_act += 1
@@ -173,6 +182,8 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
             traces.append(dict(trial=ti, goal_class=tr["goal_class"], steps=pl.trace, th_hist=th_hist))
         if policy.startswith("skill_"):
             res["n_decisions"] = pl.n_decisions; res["n_aborts"] = pl.n_aborts
+        if executor is not None:
+            res["executor_phases"] = dict(executor.counts); res["executor_mode"] = ex_mode
             if pl.record and pl.trace:
                 traces.append(dict(trial=ti, goal_class=tr["goal_class"], decisions=pl.trace, th_hist=th_hist))
         if verbose:

@@ -88,6 +88,10 @@ class PlayCollector:
         self.w_transfer = float(cfg.get("w_transfer", 1.0)); self.archive.transfer_mode = str(cfg.get("transfer_mode", "v1"))
         self.generic = str(cfg.get("generator", "families")) == "generic"
         self.reflex = bool(cfg.get("force_reflex", False))
+        ex = dict(cfg.get("executor", {}) or {}); ex_mode = str(ex.pop("mode", "off")); self.executor = None
+        if ex_mode != "off":
+            from opportunistic_play.planning.contact_executor import ContactPhaseExecutor
+            self.executor = ContactPhaseExecutor(self.obj, mode=ex_mode, cfg=ex)
         self.lib = None
         if self.generic:                                              # Phase 2.2: one generic contact-screw primitive + effect-indexed library
             from opportunistic_play.play.effect_library import EffectLibrary
@@ -232,7 +236,10 @@ class PlayCollector:
         self.u.set_start(p0, q0, step_dy, step_dx); self.env.reset(seed=int(self.rng.integers(1 << 31)))
         self.stats.setdefault("start_kinds", {}); self.stats["start_kinds"][start_meta.get("kind", "table")] = self.stats["start_kinds"].get(start_meta.get("kind", "table"), 0) + 1
         self.gen.step = self.u.step_geometry()
-        self.safety.reset(); log = EpisodeLog(self.obj); self.recent = None; self.gen.recent_normal = None; self.archive.reset_pose_tracking()
+        self.safety.reset(); log = EpisodeLog(self.obj); self.recent = None
+        if self.executor is not None:
+            self.executor.reset()
+        _ = None; self.gen.recent_normal = None; self.archive.reset_pose_tracking()
         m = self.u.measure(); agg = aggregate_pairs(m); modes, conf = label_modes(None, agg, m["w"], DT)
         self.last_modes = modes; prev_agg = agg
         log.add_state(m, agg, modes, conf, 0); self.archive.update_pose(wxyz_to_R(m["q"]))
@@ -281,6 +288,8 @@ class PlayCollector:
                 a = c["actions"][e]
                 if self.g.fixed_aperture is not None:
                     a = a.copy(); a[6] = 0.0
+                if self.executor is not None:
+                    a = self.executor.filter(a, m, agg)
                 if self.reflex:
                     a = force_reflex(a, m)
                 self.env.step(torch.as_tensor(a)[None])
