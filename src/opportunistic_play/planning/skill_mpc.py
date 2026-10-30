@@ -28,12 +28,12 @@ class SkillMPC:
     def __init__(self, wm, geometry, generator, archive, obj, step_geom, cfg=None, rng=None, mask_jaw=False, mode="model", env=None, record=False):
         self.wm, self.g, self.gen, self.archive, self.obj, self.step_geom = wm, geometry, generator, archive, obj, step_geom
         self.c = dict(DEFAULT, **(cfg or {})); self.rng = rng or np.random.default_rng(0); self.mask_jaw = mask_jaw; self.mode = mode
-        self.env = env; self.record = record; self.trace = []; self.intent = None; self.n_decisions = 0; self.n_aborts = 0; self.t = 0
+        self.env = env; self.record = record; self.trace = []; self.intent = None; self.n_decisions = 0; self.n_aborts = 0; self.t = 0; self.failed = set()
         if mode == "model" and wm is not None and hasattr(wm, "tcp_mode"):
             wm.tcp_mode = self.c.get("tcp_mode", "projected")
 
     def reset(self):
-        self.intent = None; self.trace = []; self.n_decisions = 0; self.n_aborts = 0; self.t = 0
+        self.intent = None; self.trace = []; self.n_decisions = 0; self.n_aborts = 0; self.t = 0; self.failed = set()
 
     # ------------------------------------------------------------------ candidate scoring
     def _expected_R(self, c, Rc):
@@ -200,7 +200,8 @@ class SkillMPC:
             self._progress(it, m, in_c)
             cc = self.gen.from_waypoints(m, it["wps"][it["k"]:], it["jaw"], it["family"], it["expected"], it["until"], it["target_patch"], it["meta"]) if it["wps"] is not None else None
             it["trail"].append(m["tcp_p"].copy()); nb = max(1, self.c["stall_ticks"] // E)
-            stalled = len(it["trail"]) > nb and np.linalg.norm(it["trail"][-1] - it["trail"][-1 - nb]) < 0.003 and (it["wps"] is None or it["k"] == len(it["wps"]) - 1)
+            stalled = len(it["trail"]) > nb and np.linalg.norm(it["trail"][-1] - it["trail"][-1 - nb]) < 0.003 and (it["wps"] is None or it["k"] == len(it["wps"]) - 1 or
+                                                                                                                   (self.c.get("stall_any", True) and not in_c and it["ticks"] > 2 * nb * E))   # TCP not moving toward an unreached waypoint (unreachable pose)
             end = None
             if it["wps"] is None:
                 end = "done" if it["ticks"] >= len(it["actions"]) else None
@@ -221,6 +222,8 @@ class SkillMPC:
             if end is not None:
                 if self.record:
                     self.trace[-1]["end"] = end; self.trace[-1]["ticks"] = it["ticks"]; self.trace[-1]["th_end"] = float(th_now); self.trace[-1]["tick_end"] = int(self.t); self.trace[-1]["core_ticks"] = int(it.get("core_ticks", 0))
+                if it["meta"].get("rec_id") is not None and abs(th_now - it.get("th_start", th_now)) < 3.0:
+                    self.failed.add(int(it["meta"]["rec_id"]))                        # this library record did nothing from here: do not retrieve it again in this episode
                 self.intent = it = None
             else:
                 acts = cc["actions"][:E] if cc is not None else it["actions"][it["ticks"] - E: it["ticks"]]
@@ -230,7 +233,8 @@ class SkillMPC:
         self.gen.H = self.c["horizon"] if self.mode != "oracle" else self.c["horizon"] + 20
         self.gen.mpc_mode = True
         if getattr(self.gen, "FAMILY", None) == "screw":                                   # Phase 2.2 generic proposals: retrieval + random theta
-            cands = self.gen.propose_goal(m, agg, self.gen.lib, self.c["candidates"], R_goal, self.c.get("frac_retrieval", 0.5), self.c.get("frac_random", 0.3))
+            env_now = bool(agg["active"][PAIR_IDX["step"]]); self.gen.env_contact_normal = agg["n_w"][PAIR_IDX["step"]].copy() if env_now else None
+            cands = self.gen.propose_goal(m, agg, self.gen.lib, self.c["candidates"], R_goal, self.c.get("frac_retrieval", 0.5), self.c.get("frac_random", 0.3), exclude=self.failed, env_now=env_now)
         else:
             cands = self.gen.propose(m, agg, self.archive, self.c["candidates"], FAMILY_PROBS_MPC)
             cands = [c for c in cands if c["expected"].get("kind") != "press"] or cands    # a top press cannot rotate the object
@@ -239,7 +243,7 @@ class SkillMPC:
         J, A, info = self._score(cands, m, agg, modes, R_goal, eff_index)
         k = int(np.argmin(J)); c = cands[k]; self.n_decisions += 1
         it = dict(wps=c["wps"], until=c["until"], jaw=c["jaw"], family=c["family"], expected=c["expected"], target_patch=c["target_patch"], meta=c["meta"],
-                  ticks=0, k=0, trail=[], actions=A[k], th_pred=info["th_pred"][k], dis=float(info["dis"][k]), J=float(J[k]))
+                  ticks=0, k=0, trail=[], actions=A[k], th_pred=info["th_pred"][k], dis=float(info["dis"][k]), J=float(J[k]), th_start=float(th_now))
         self.intent = it
         if self.record:
             def _curve(x):

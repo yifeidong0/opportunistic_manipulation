@@ -34,26 +34,26 @@ def targets(ts: TransitionSet, i):
 def fit_normalizers(wm: EnsembleWorldModel, ts: TransitionSet, rng, n=4096):
     i = ts.sample(min(n, len(ts.t_idx)), rng, rare_frac=0.3)
     s0, _, y = targets(ts, i)
-    scal, _, _ = features(s0, ts.action[i], wm.desc[s0["eff"]], wm.obj)
+    scal, _, _ = features(s0, ts.action[ts.ix(i)], wm.desc[s0["eff"]], wm.obj)
     wm.in_mu = scal.mean(0); wm.in_sd = scal.std(0).clamp_min(1e-3)
     from opportunistic_play.models.features import N_OUT
-    wm.out_mu = torch.zeros(N_OUT); wm.out_sd = torch.ones(N_OUT)
+    wm.out_mu = torch.zeros(N_OUT, device=y.device); wm.out_sd = torch.ones(N_OUT, device=y.device)
     wm.out_mu[:19] = y.mean(0); wm.out_sd[:19] = y.std(0).clamp_min(1e-4)
 
 
 def loss_one_step(wm, ts, i, member=None):
     """i: transition indices; with member=None, i has M*B entries (member-major) and all members are evaluated jointly."""
     s0, s1, y = targets(ts, i)
-    pred, _ = wm.predict_members(s0, ts.action[i]) if member is None else wm.predict_raw(s0, ts.action[i], member)
+    j = ts.ix(i); pred, _ = wm.predict_members(s0, ts.action[j]) if member is None else wm.predict_raw(s0, ts.action[j], member)
     yn = (y - wm.out_mu[:19]) / wm.out_sd[:19]; pn = (pred[:, :19] - wm.out_mu[:19]) / wm.out_sd[:19]
     l1 = (pn - yn).abs()
     L = (LAMBDA["p"] * l1[:, 0:3].mean() + LAMBDA["R"] * l1[:, 3:6].mean() + LAMBDA["v"] * l1[:, 6:9].mean() + LAMBDA["w"] * l1[:, 9:12].mean()
          + LAMBDA["tcp"] * l1[:, 12:18].mean() + LAMBDA["gap"] * l1[:, 18:19].mean())
     logits = pred[:, OUT_SLICES["modes"]].reshape(-1, 3, 8)
-    ce = torch.nn.functional.cross_entropy(logits.reshape(-1, 8), ts.modes_next[i].reshape(-1), reduction="none").reshape(-1, 3)
-    L = L + LAMBDA["mode"] * (ce * ts.conf_next[i].clamp_min(0.2)).mean()
-    act = (ts.J_next[i] > 0.3).float()
-    L = L + LAMBDA["J"] * ((pred[:, OUT_SLICES["logJ"]] - torch.log1p(ts.J_next[i])).abs() * act).sum() / act.sum().clamp_min(1)
+    ce = torch.nn.functional.cross_entropy(logits.reshape(-1, 8), ts.modes_next[j].reshape(-1), reduction="none").reshape(-1, 3)
+    L = L + LAMBDA["mode"] * (ce * ts.conf_next[j].clamp_min(0.2)).mean()
+    act = (ts.J_next[j] > 0.3).float()
+    L = L + LAMBDA["J"] * ((pred[:, OUT_SLICES["logJ"]] - torch.log1p(ts.J_next[j])).abs() * act).sum() / act.sum().clamp_min(1)
     moved = ((y[:, 3:6].norm(dim=-1) > np.radians(0.5)) | (y[:, 0:3].norm(dim=-1) > 0.001)).float()
     L = L + LAMBDA["gate"] * torch.nn.functional.binary_cross_entropy_with_logits(pred[:, OUT_SLICES["gate"]].squeeze(-1), moved)
     return L, dict(rot_deg=float(torch.rad2deg((pred[:, 3:6] - y[:, 3:6]).norm(dim=-1).mean())), pos_cm=float(100 * (pred[:, 0:3] - y[:, 0:3]).norm(dim=-1).mean()))
@@ -65,7 +65,7 @@ def loss_unroll(wm, ts, starts, K, member=None):
     st = ts.gather_state(ts.t_idx[starts])
     L = 0.0
     for k in range(K):
-        a = ts.action[starts + k]
+        a = ts.action[ts.ix(starts + k)]
         st, _, _ = wm.step_members(st, a, hard_modes=False) if member is None else wm.step(st, a, member, hard_modes=False)
         s_true = ts.gather_state(ts.t_idx[starts + k] + 1)
         L = L + (st["cp"] - s_true["cp"]).abs().sum(-1).mean() / 0.02 + so3.geodesic(st["cR"], s_true["cR"]).mean() / 0.1
@@ -89,6 +89,14 @@ def train(dataset_dirs, out_dir, geometry=None, steps=3000, batch=512, unroll_k=
     missing = {e["effector"] for e in tr + va} - set(eff_map)
     assert not missing, f"effectors not in the model's table: {missing}"
     ts = TransitionSet(tr, eff_map=eff_map); vs = TransitionSet(va, eff_map=eff_map) if va else None
+    import os
+    dev = os.environ.get("OPLAY_DEVICE", "cpu")                                           # GPU training: OPLAY_DEVICE=cuda (checkpoints stay CPU-loadable)
+    if dev != "cpu":
+        wm.to(dev); ts.to(dev)
+        if vs is not None:
+            vs.to(dev)
+        if verbose:
+            print(f"training on {dev}: {torch.cuda.get_device_name(0) if dev.startswith('cuda') else dev}", flush=True)
     if init is None:
         fit_normalizers(wm, ts, rng)
     opt = torch.optim.Adam(wm.parameters(), lr=lr)
@@ -99,7 +107,7 @@ def train(dataset_dirs, out_dir, geometry=None, steps=3000, batch=512, unroll_k=
     if ck is not None and ck.exists() and (Path(out_dir) / "ensemble.pt").exists():          # resume after a timeout / interruption
         state = json.loads(ck.read_text())
         if state.get("steps") == steps and state.get("it", 0) < steps - 1:
-            wm = EnsembleWorldModel.load(out_dir); wm.train_mode(True)
+            wm = EnsembleWorldModel.load(out_dir).to(dev); wm.train_mode(True)
             opt = torch.optim.Adam(wm.parameters(), lr=lr); sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps)
             opt.load_state_dict(torch.load(Path(out_dir) / "optimizer.pt", weights_only=False)) if (Path(out_dir) / "optimizer.pt").exists() else None
             for _ in range(state["it"] + 1):
@@ -154,13 +162,13 @@ def rollout_errors(wm, ts: TransitionSet, horizons=(1, 5, 10, 15), n=512, rng=No
     for mi in range(M):
         st = ts.gather_state(ts.t_idx[starts])
         for k in range(H):
-            st, _, _ = wm.step(st, ts.action[starts + k], mi)
+            st, _, _ = wm.step(st, ts.action[ts.ix(starts + k)], mi)
             s_true = ts.gather_state(ts.t_idx[starts + k] + 1)
-            errs_R[mi, :, k] = torch.rad2deg(so3.geodesic(st["cR"], s_true["cR"])).numpy()
-            errs_p[mi, :, k] = 100 * (st["cp"] - s_true["cp"]).norm(dim=-1).numpy()
+            errs_R[mi, :, k] = torch.rad2deg(so3.geodesic(st["cR"], s_true["cR"])).cpu().numpy()
+            errs_p[mi, :, k] = 100 * (st["cp"] - s_true["cp"]).norm(dim=-1).cpu().numpy()
     eR = errs_R.mean(0); ep = errs_p.mean(0)
     dis = errs_R.std(0)
-    cond = ts.cond[starts]; mode0 = ts.state["tok"][ts.t_idx[starts]][:, 0, 7:15].argmax(-1).numpy()
+    cond = ts.cond[starts]; mode0 = ts.state["tok"][ts.ix(ts.t_idx[starts])][:, 0, 7:15].argmax(-1).cpu().numpy()
     for h in horizons:
         out["overall"][f"rot_deg_h{h}"] = dict(mean=float(eR[:, h - 1].mean()), median=float(np.median(eR[:, h - 1])))
         out["overall"][f"pos_cm_h{h}"] = dict(mean=float(ep[:, h - 1].mean()), median=float(np.median(ep[:, h - 1])))

@@ -34,13 +34,21 @@ EVAL_STARTS = [(5, 12.0, (0.01, -0.02)), (1, -33.0, (-0.02, 0.015)), (3, 58.0, (
                (5, 166.0, (-0.025, 0.01)), (1, 41.0, (0.01, 0.01)), (3, -8.0, (-0.01, -0.025)), (4, 125.0, (0.025, -0.01))]
 
 
-def goal_set(n_starts: int, seed: int = 0):
+# long-horizon goal classes (Phase 2.2): two consecutive face changes (object upside down) and a face change followed by a quarter yaw.
+# "x+z" = a rotation about x by the angle, then +90 deg about world z. 360 deg about one axis is the identity and 270 = -90, so they are not goals.
+GOAL_CLASSES_LONG = {
+    "flip180": [("x", 180.0), ("y", 180.0)],
+    "flip90_yaw90": [("x+z", 90.0), ("y+z", 90.0), ("x+z", -90.0), ("y+z", -90.0)],
+}
+
+
+def goal_set(n_starts: int, seed: int = 0, classes: dict | None = None):
     """Deterministic list of (start_name, yaw_deg, xy, goal_class, axis, angle) trials: every goal class per start."""
     rng = np.random.default_rng(seed); trials = []
     for si in range(n_starts):
         s = EVAL_STARTS[si % len(EVAL_STARTS)]
         yaw = s[1] + (0 if si < len(EVAL_STARTS) else float(rng.uniform(-180, 180)))
-        for gc, opts in GOAL_CLASSES.items():
+        for gc, opts in (classes or GOAL_CLASSES).items():
             ax, ang = opts[int(rng.integers(len(opts)))]
             trials.append(dict(start=s[0], yaw_deg=float(yaw), xy=list(s[2]), goal_class=gc, axis=ax, angle_deg=float(ang)))
     return trials
@@ -53,11 +61,15 @@ def start_pose(trial, obj):
 
 
 def goal_rotation_for(trial, Rs: R) -> R:
-    return R.from_euler(trial["axis"], trial["angle_deg"], degrees=True) * Rs
+    ax = trial["axis"]
+    if "+" in ax:                                                    # composite: flip about the first axis, then +90 deg yaw about world z
+        a1, a2 = ax.split("+")
+        return R.from_euler(a2, 90.0, degrees=True) * R.from_euler(a1, trial["angle_deg"], degrees=True) * Rs
+    return R.from_euler(ax, trial["angle_deg"], degrees=True) * Rs
 
 
 def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_starts=10, max_actions=150, cfg=None, seed=0, video_every=0,
-             record_candidates_trials=2, step_spec=None, planner_cfg=None, verbose=True, label=None, object_spec=None, fixtures=None, library=None):
+             record_candidates_trials=2, step_spec=None, planner_cfg=None, verbose=True, label=None, object_spec=None, fixtures=None, library=None, goals="standard"):
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(seed)
     env = make_env(effector, step=fixture == "step", render=video_every > 0, step_spec=step_spec, object_spec=object_spec, fixtures=fixtures); u = env.unwrapped
@@ -73,7 +85,7 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
     mask = g.fixed_aperture is not None
     if policy.startswith("skill_"):
         planner_cfg = {k: v for k, v in (planner_cfg or {}).items() if k not in ("candidates", "iterations", "elites", "horizon", "execute", "sigma0", "frac_snippets", "frac_geometric")} | dict(cfg.get("skill_mpc", {}) if cfg else {})
-    trials = goal_set(n_starts, seed=1234)
+    trials = goal_set(n_starts, seed=1234, classes={"standard": None, "long": GOAL_CLASSES_LONG, "all": {**GOAL_CLASSES, **GOAL_CLASSES_LONG}}[goals])
     if generic and verbose:
         print(f"[eval] generic generator; effect library {len(gen.lib)} records, effectors {gen.lib.summary()['effectors']}", flush=True)
     results = []; vids = []; traces = []

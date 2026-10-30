@@ -114,7 +114,7 @@ def cmd_eval(a):
         library = EffectLibrary.load_many(a.library, ObjectModel.from_spec(cfg.get("object")))
     run_eval(a.effector, a.fixture, a.out, wm=wm, archive=archive, policy=a.policy, n_starts=a.eval_seeds, max_actions=a.max_actions or cfg.get("mpc", {}).get("max_episode_actions", 150),
              cfg=cfg, seed=a.seed, video_every=a.video_every, step_spec=cfg.get("step_spec"), planner_cfg=pc, label=a.label, record_candidates_trials=a.record_trials,
-             object_spec=cfg.get("object"), fixtures=cfg.get("fixture_boxes"), library=library)
+             object_spec=cfg.get("object"), fixtures=cfg.get("fixture_boxes"), library=library, goals=a.goals)
 
 
 def cmd_smoke(a):
@@ -185,7 +185,8 @@ def main(argv=None):
     p.add_argument("--max-actions", type=int, default=None); p.add_argument("--video-every", type=int, default=0); p.add_argument("--horizon", type=int, default=None)
     p.add_argument("--candidates", type=int, default=None); p.add_argument("--label", default=None); p.add_argument("--record-trials", type=int, default=2)
     p.add_argument("--object", default=None); p.add_argument("--fixtures", default=None); p.add_argument("--planner-json", default=None)
-    p.add_argument("--library", nargs="*", default=None, help="effect_library.json files (Phase 2.2 generic planner)"); p.set_defaults(fn=cmd_eval)
+    p.add_argument("--library", nargs="*", default=None, help="effect_library.json files (Phase 2.2 generic planner)")
+    p.add_argument("--goals", default="standard", choices=["standard", "long", "all"], help="long = flip180 and flip90+yaw90 (Phase 2.2 long-horizon cells)"); p.set_defaults(fn=cmd_eval)
     for n, s in (("stage2", 2), ("stage3", 3)):
         p = sub.add_parser(n); p.add_argument("--config", required=True); p.add_argument("--smoke", action="store_true"); p.set_defaults(fn=lambda a, s=s: cmd_jobs(a, s))
     p = sub.add_parser("transfer"); p.add_argument("--source", default="jaw"); p.add_argument("--target", default="apple"); p.add_argument("--fixture", default="no_step")

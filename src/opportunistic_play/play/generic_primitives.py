@@ -37,6 +37,7 @@ class GenericContactGenerator(CandidateGenerator):
         self.effector = geometry.eid
         self.shape = (float(geometry.protrusion), float(np.linalg.norm(geometry.body[:, :2], axis=1).max()) if len(geometry.body) else 0.02)
         self.goal_mode = False
+        self.env_contact_normal = None                      # measured object->environment contact normal (set by the collector / planner each tick)
 
     # ------------------------------------------------------------------ theta sampling
     def sample_theta(self, m, rng=None) -> dict:
@@ -62,10 +63,15 @@ class GenericContactGenerator(CandidateGenerator):
             w_b = Rc.inv().apply([0, 0, 1.0]) if rng.random() < 0.5 else _perp(a_b, rng); phi = float(rng.uniform(0.15, 0.6) * rng.choice([-1, 1]))
         else:
             w_b = np.array([0, 0, 1.0]); phi = 0.0
-        v2 = None; L2 = 0.0
-        if rng.random() < 0.3:
-            t2 = _perp(a_b, rng); v2 = (0.5 * v_b + 0.5 * t2); v2 /= np.linalg.norm(v2); L2 = float(rng.uniform(0.02, 0.08))
-        return dict(s=s_b, a=a_b, v=v_b, L=L, delta=delta, ms=ms, w=w_b, phi=phi, v2=v2, L2=L2, psi=float(rng.uniform(-np.pi, np.pi)), face=None)
+        v2 = None; L2 = 0.0; leg2 = "none"
+        r2 = rng.random()
+        if r2 < 0.2:                                                  # continue with a bent direction
+            t2 = _perp(a_b, rng); v2 = (0.5 * v_b + 0.5 * t2); v2 /= np.linalg.norm(v2); L2 = float(rng.uniform(0.02, 0.08)); leg2 = "continue"
+        elif r2 < 0.35:                                               # maintain: keep moving along the environment-contact normal measured at planning time (filled in instantiate)
+            leg2 = "maintain"; L2 = float(rng.uniform(0.02, 0.06))
+        elif r2 < 0.5:                                                # release and re-contact at another surface point (filled in instantiate)
+            leg2 = "recontact"; L2 = float(rng.uniform(0.02, 0.08))
+        return dict(s=s_b, a=a_b, v=v_b, L=L, delta=delta, ms=ms, w=w_b, phi=phi, v2=v2, L2=L2, leg2=leg2, s2=None, psi=float(rng.uniform(-np.pi, np.pi)), face=None)
 
     def perturb_theta(self, th: dict, scale: float, rng=None) -> dict:
         rng = rng or self.rng; out = dict(th)
@@ -99,8 +105,8 @@ class GenericContactGenerator(CandidateGenerator):
         for f in faces:
             for psi in (th["psi"], th["psi"] + np.pi / 2, th["psi"] - np.pi / 2, th["psi"] + np.pi):
                 p0, R0 = self.g.tcp_from_face(f, s_w - STANDOFF * a_w, a_w, psi)
-                if R0.apply([0, 0, 1.0])[2] > -0.15:
-                    continue                                              # the held tool must point somewhat downward (arm reach)
+                if R0.apply([0, 0, 1.0])[2] > -0.5:
+                    continue                                              # the held tool points downward within ~60 deg: orientations the arm reaches (Phase 2.1 used -0.6)
                 zf = self._z_floor(R0)
                 if p0[2] < zf - 0.004 or not in_workspace(p0):
                     continue
@@ -118,20 +124,40 @@ class GenericContactGenerator(CandidateGenerator):
         R1 = R.from_rotvec(th["phi"] * Rc.apply(np.asarray(th["w"], float))) * Rt if th["phi"] else Rt
         end1 = con_p + th["L"] * v_w; end1[2] = max(end1[2], self._z_floor(R1))
         wps = self._navigate(tcp_p, tcp_R, pre_p, Rt) + [(pre_p, Rt), (con_p, Rt, (0.5, 0.5, 0.25)), (end1, R1, th["ms"])]
-        if th.get("v2") is not None and th.get("L2", 0) > 0:
+        leg2 = th.get("leg2", "continue" if th.get("v2") is not None else "none"); n_core = 3
+        if leg2 == "continue" and th.get("v2") is not None and th.get("L2", 0) > 0:
             v2_w = Rc.apply(np.asarray(th["v2"], float)); end2 = end1 + th["L2"] * v2_w; end2[2] = max(end2[2], self._z_floor(R1))
-            wps.append((end2, R1, th["ms"]))
+            wps.append((end2, R1, th["ms"])); n_core = 4
+        elif leg2 == "maintain" and th.get("L2", 0) > 0:
+            # keep the object pressed against whatever environment it touches: push along the measured object->environment contact normal
+            # (from the current contact measurement if available, else along the first leg); reads contacts, never fixture geometry
+            n_env = self.env_contact_normal
+            d2 = -np.asarray(n_env, float) if n_env is not None else v_w
+            d2 = d2 - np.array([0, 0, min(0.0, d2[2])]) * 0.5; d2 /= max(np.linalg.norm(d2), 1e-9)
+            end2 = end1 + th["L2"] * d2; end2[2] = max(end2[2], self._z_floor(R1)); wps.append((end2, R1, min(th["ms"], 0.5))); n_core = 4
+            th = dict(th, v2=Rc.inv().apply(d2))
+        elif leg2 == "recontact" and th.get("L2", 0) > 0:
+            # release and re-establish contact at another surface point, then push along the first leg's direction
+            P, N = self.obj.surface_p, self.obj.surface_n
+            if th.get("s2") is None:
+                ok = np.where((Rc.apply(N))[:, 2] > -0.5)[0]; j = int(self.rng.choice(ok)) if len(ok) else 0; th = dict(th, s2=P[j])
+            s2_w = Rc.apply(np.asarray(th["s2"], float)) + p_c; n2_w = Rc.apply(N[int(np.argmin(np.linalg.norm(P - np.asarray(th["s2"], float), axis=1)))])
+            lift = end1.copy(); lift[2] = max(lift[2], s2_w[2]) + 0.04
+            pre2 = s2_w + STANDOFF * n2_w; pre2[2] = max(pre2[2], self._z_floor(R1)); con2 = s2_w - min(th["delta"], 0.012) * n2_w; con2[2] = max(con2[2], self._z_floor(R1))
+            end2 = con2 + th["L2"] * v_w; end2[2] = max(end2[2], self._z_floor(R1))
+            above2 = pre2.copy(); above2[2] = lift[2]
+            wps += [(lift, R1), (above2, R1), (pre2, R1), (con2, R1, (0.5, 0.5, 0.25)), (end2, R1, th["ms"])]; n_core = 8
         for wp in wps:
             if not in_workspace(wp[0]):
                 return None
-        n_nav = len(wps) - (4 if th.get("v2") is not None and th.get("L2", 0) > 0 else 3)
+        n_nav = len(wps) - n_core
         acts = waypoint_actions(tcp_p, tcp_R, wps, self.H, self._jaw(), gain=1.0)
         th = dict(th, face=face["name"], psi=float(psi))
         expected = dict(kind="none")
         if pred is not None:
             expected = dict(kind="effect", rotvec_b=np.asarray(pred["rotvec_b"]).tolist(), p_env=float(pred["p_env"]), p_flip=float(pred["p_flip"]), p_move=float(pred["p_move"]), novelty=float(pred["novelty"]), force=float(pred.get("force", 0.0)))
         patch = self.obj.patch_index(np.asarray(th["s"], float))
-        meta = dict(theta=th, source=source, navigation=n_nav > 0, n_nav=n_nav, touch_k=n_nav + 1, dist=float(np.linalg.norm(pre_p - tcp_p)), **(meta_extra or {}))
+        meta = dict(theta=th, source=source, navigation=n_nav > 0, n_nav=n_nav, touch_k=n_nav + 1, dist=float(np.linalg.norm(pre_p - tcp_p)), leg2=leg2, **(meta_extra or {}))
         return self._finish(acts, self.FAMILY, tcp_p, tcp_R, target_patch=patch, wps=wps, until="done", expected=expected, meta=meta, tol=0.004)
 
     # ------------------------------------------------------------------ batches
@@ -169,18 +195,18 @@ class GenericContactGenerator(CandidateGenerator):
                 out.append(c)
         return out
 
-    def propose_goal(self, m, agg, lib, K: int, R_goal: R, frac_retrieval=0.5, frac_random=0.3) -> list:
+    def propose_goal(self, m, agg, lib, K: int, R_goal: R, frac_retrieval=0.5, frac_random=0.3, exclude=(), env_now=None) -> list:
         """Planning proposals: goal-directed retrieval from the effect library (re-instantiated at the current pose, lightly perturbed
         copies), plus random theta for exploration. Every candidate carries the kNN-predicted effect as its expected outcome."""
         Rc = wxyz_to_R(m["q"]); g_b = self._g_b(m); out = []
         n_ret = int(round(K * frac_retrieval)); n_rand = int(round(K * frac_random)); n_pert = max(0, K - n_ret - n_rand)
-        recs = lib.retrieve_for_goal(Rc, R_goal, g_b, self.effector, n_ret, self.rng) if (lib is not None and len(lib)) else []
+        recs = lib.retrieve_for_goal(Rc, R_goal, g_b, self.effector, n_ret, self.rng, exclude=exclude, env_now=env_now) if (lib is not None and len(lib)) else []
         for r in recs:
-            th = self._theta_from_record(r); c = self.instantiate(m, th, source="retrieval", pred=lib.predict(th, g_b, self.shape, self.effector), meta_extra=dict(rec_gain=r.get("gain")))
+            th = self._theta_from_record(r); c = self.instantiate(m, th, source="retrieval", pred=lib.predict(th, g_b, self.shape, self.effector), meta_extra=dict(rec_gain=r.get("gain"), rec_id=r.get("_id")))
             if c is not None:
                 out.append(c)
         for r in (recs[:n_pert] if recs else []):
-            th = self.perturb_theta(self._theta_from_record(r), 0.2); c = self.instantiate(m, th, source="retrieval_perturbed", pred=lib.predict(th, g_b, self.shape, self.effector))
+            th = self.perturb_theta(self._theta_from_record(r), 0.2); c = self.instantiate(m, th, source="retrieval_perturbed", pred=lib.predict(th, g_b, self.shape, self.effector), meta_extra=dict(rec_id=r.get("_id")))
             if c is not None:
                 out.append(c)
         tries = 0

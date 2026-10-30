@@ -108,5 +108,15 @@ class TransitionSet:
             starts.append(int(np.flatnonzero(self.t_idx == self.offsets[i] + s)[0]))
         return np.array(starts)
 
+    def to(self, device):
+        """Move all tensors to a device (GPU training); index arrays stay numpy and are converted in ix()."""
+        self.state = {k: v.to(device) for k, v in self.state.items()}
+        self.action = self.action.to(device); self.modes_next = self.modes_next.to(device); self.conf_next = self.conf_next.to(device); self.J_next = self.J_next.to(device)
+        return self
+
+    def ix(self, i):
+        return torch.as_tensor(np.asarray(i), dtype=torch.long, device=self.action.device)
+
     def gather_state(self, s_idx):
-        return {k: v[s_idx] for k, v in self.state.items()}
+        j = self.ix(s_idx)
+        return {k: v[j] for k, v in self.state.items()}

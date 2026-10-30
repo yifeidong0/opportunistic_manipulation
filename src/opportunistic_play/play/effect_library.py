@@ -18,15 +18,16 @@ from scipy.spatial.transform import Rotation as R
 
 ANG_EDGES = np.radians([5.0, 20.0, 45.0, 100.0])
 TRANS_EDGES = np.array([0.01, 0.04])
-THETA_KEYS = ("s", "a", "v", "L", "delta", "ms", "w", "phi", "v2", "L2", "psi")
+THETA_KEYS = ("s", "a", "v", "L", "delta", "ms", "w", "phi", "v2", "L2", "psi", "leg2", "s2")
 
 
 def theta_features(theta: dict, g_b, shape, size: float) -> np.ndarray:
     """Normalised feature vector of a primitive (object-centric) + gravity in the body frame + effector shape (protrusion, lateral radius)."""
     v2 = np.asarray(theta["v2"] if theta.get("v2") is not None else [0, 0, 0], float); L2 = float(theta.get("L2") or 0.0)
+    leg = theta.get("leg2", "continue" if theta.get("v2") is not None else "none"); oh = [float(leg == k) for k in ("continue", "maintain", "recontact")]
     return np.concatenate([np.asarray(theta["s"], float) / max(size, 1e-6), np.asarray(theta["a"], float), np.asarray(theta["v"], float),
                            [theta["L"] / 0.1, theta["delta"] / 0.03, theta["ms"]], np.asarray(theta["w"], float) * theta["phi"] / 0.6,
-                           v2 * (L2 > 0), [L2 / 0.1], np.asarray(g_b, float), np.asarray(shape, float) / np.array([0.1, 0.05])]).astype(np.float32)
+                           v2 * (L2 > 0), [L2 / 0.1], oh, np.asarray(g_b, float), np.asarray(shape, float) / np.array([0.1, 0.05])]).astype(np.float32)
 
 
 def effect_bin(eff: dict) -> tuple:
@@ -44,12 +45,14 @@ class EffectLibrary:
         self.records = []; self.bins = Counter(); self.bins_by_eff = {}; self._F = None; self.shapes = {}
 
     # ------------------------------------------------------------------ records
-    def add(self, theta: dict, effector: str, g_b, shape, effect: dict):
+    def add(self, theta: dict, effector: str, g_b, shape, effect: dict, graph: dict | None = None):
+        """graph: contact-graph transition of the primitive: edges (robot-object, object-fixture, object-support face) before / after."""
         rec = dict(theta={k: (np.asarray(theta[k]).tolist() if isinstance(theta.get(k), (list, tuple, np.ndarray)) else theta.get(k)) for k in THETA_KEYS if k in theta},
                    face=theta.get("face"), eff=effector, g_b=np.asarray(g_b, float).tolist(), shape=list(map(float, shape)),
                    effect=dict(axis_b=np.asarray(effect["axis_b"], float).tolist(), ang=float(effect["ang"]), dp_b=np.asarray(effect["dp_b"], float).tolist(),
                                env=bool(effect["env"]), flip=bool(effect["flip"]), force=float(effect.get("force", 0.0)), ticks=int(effect.get("ticks", 0)),
                                status=str(effect.get("status", "")), contact=int(effect.get("contact", 0))))
+        rec["graph"] = graph or {}
         b = effect_bin(rec["effect"]); rec["bin"] = b
         self.records.append(rec); self.bins[b] += 1; self.bins_by_eff.setdefault(effector, Counter())[b] += 1; self.shapes[effector] = list(map(float, shape))
         self._F = None
@@ -93,16 +96,19 @@ class EffectLibrary:
         w = np.array([1.0 / np.sqrt(1.0 + self.bins[r["bin"]]) for r in pool]); w /= w.sum()
         return [pool[i] for i in rng.choice(len(pool), size=min(n, len(pool)), replace=False, p=w)]
 
-    def retrieve_for_goal(self, Rc: R, R_goal: R, g_b, effector: str | None, n: int, rng, same_eff_bonus=0.8, min_cos_g=0.8) -> list:
-        """Records whose measured effect, applied at the current pose, brings the object closest to the goal (soft top-n)."""
+    def retrieve_for_goal(self, Rc: R, R_goal: R, g_b, effector: str | None, n: int, rng, same_eff_bonus=0.8, min_cos_g=0.8, exclude=(), env_now=None) -> list:
+        """Records whose measured effect, applied at the current pose, brings the object closest to the goal (soft top-n).
+        exclude: record indices already tried without effect in this episode."""
         from opportunistic_play.common import geodesic_deg
-        g_b = np.asarray(g_b, float); th_now = geodesic_deg(Rc, R_goal); cands = []
-        for r in self.records:
-            e = r["effect"]
-            if e["ang"] < ANG_EDGES[0] or float(np.asarray(r["g_b"]) @ g_b) < min_cos_g:
+        g_b = np.asarray(g_b, float); th_now = geodesic_deg(Rc, R_goal); cands = []; exclude = set(exclude)
+        for ri, r in enumerate(self.records):
+            e = r["effect"]; r["_id"] = ri
+            if ri in exclude or e["ang"] < ANG_EDGES[0] or float(np.asarray(r["g_b"]) @ g_b) < min_cos_g:
                 continue
             Re = R.from_rotvec(Rc.apply(np.asarray(e["axis_b"])) * e["ang"]) * Rc
             err = geodesic_deg(Re, R_goal) - (same_eff_bonus * 10.0 if r["eff"] == effector else 0.0)
+            if env_now is not None and r.get("graph", {}).get("env0") is not None and bool(r["graph"]["env0"]) != bool(env_now):
+                err += 10.0                                           # recorded from a different object-environment contact state
             cands.append((err, r))
         if not cands:
             return []
@@ -114,7 +120,9 @@ class EffectLibrary:
     # ------------------------------------------------------------------ io
     def summary(self) -> dict:
         moved = [r for r in self.records if r["bin"][1] > 0 or r["bin"][2] > 0]
+        gt = Counter((bool(r.get("graph", {}).get("env0", False)), bool(r.get("graph", {}).get("env1", False)), bool(r["effect"]["flip"])) for r in self.records)
         return dict(n_records=len(self.records), n_bins=len(self.bins), n_moved=len(moved), n_flips=sum(r["effect"]["flip"] for r in self.records),
+                    graph_transitions={f"env{int(a)}->env{int(b)}{'+face' if c else ''}": v for (a, b, c), v in gt.items()},
                     n_rot45=sum(r["effect"]["ang"] > np.radians(45) for r in self.records), n_env=sum(r["effect"]["env"] for r in self.records),
                     bins_by_eff={e: len(c) for e, c in self.bins_by_eff.items()}, effectors=sorted(self.bins_by_eff),
                     completion=float(np.mean([r["effect"]["status"] == "completed" for r in self.records])) if self.records else 0.0,

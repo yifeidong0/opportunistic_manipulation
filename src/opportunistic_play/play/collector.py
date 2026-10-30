@@ -240,13 +240,15 @@ class PlayCollector:
                 cc = self.gen.from_waypoints(m, intent["wps"][intent["k"]:], intent["jaw"], intent["family"], intent["expected"], intent["until"], intent["target_patch"], intent["meta"])
                 intent["ticks"] += self.E
                 intent["trail"].append(m["tcp_p"].copy()); nb = STALL_TICKS // self.E
-                stalled = len(intent["trail"]) > nb and np.linalg.norm(intent["trail"][-1] - intent["trail"][-1 - nb]) < 0.003 and intent["k"] == len(intent["wps"]) - 1
+                stalled = len(intent["trail"]) > nb and np.linalg.norm(intent["trail"][-1] - intent["trail"][-1 - nb]) < 0.003 and (intent["k"] == len(intent["wps"]) - 1 or (not bool(agg["active"][PAIR_IDX["robot"]]) and intent["ticks"] > 2 * STALL_TICKS))
                 if cc is None or intent["ticks"] > INTENT_TIMEOUT.get(intent["family"], 40) or stalled:
                     kind = "infeasible" if cc is None else ("stalled" if stalled else "timeout")
                     self.stats["intents"][kind] += 1; self.intent_log.append((intent["family"], kind, intent["ticks"], intent["flips"])); self._note_attempt(intent, kind); intent = None
                 else:
                     cands = [cc]
             if intent is None:
+                if self.generic:
+                    self.gen.env_contact_normal = agg["n_w"][PAIR_IDX["step"]].copy() if bool(agg["active"][PAIR_IDX["step"]]) else None
                 cands = self.gen.propose(m, agg, self.archive, self.K, probs)
                 if not cands:
                     cands = [c for c in [self.gen.random(m)] if c is not None] or [dict(actions=np.zeros((self.gen.H, 7), np.float32), family="idle", target_patch=None, meta={}, wps=None, until="done", expected=dict(kind="none"), jaw=1.0)]
@@ -258,7 +260,8 @@ class PlayCollector:
             c = cands[k]; made_contact = False; moved = 0.0
             if intent is None and c["wps"] is not None and c["family"] not in ("retract", "snippet", "random", "idle"):
                 intent = dict(wps=c["wps"], until=c["until"], jaw=c["jaw"], family=c["family"], expected=c["expected"], target_patch=c["target_patch"], meta=c["meta"], ticks=0, k=0, trail=[], flips=0,
-                              R0=wxyz_to_R(m["q"]), p0=m["p"].copy(), env=False, force=0.0, contact=0)
+                              R0=wxyz_to_R(m["q"]), p0=m["p"].copy(), env=False, force=0.0, contact=0,
+                              graph0=dict(robot=bool(agg["active"][PAIR_IDX["robot"]]), env=bool(agg["active"][PAIR_IDX["step"]]), down=int(self.obj.pose_bin(wxyz_to_R(m["q"]))[0])))
                 self.stats["intents"]["started"] += 1
             for e in range(min(self.E, len(c["actions"]))):
                 a = c["actions"][e]
@@ -342,7 +345,10 @@ class PlayCollector:
             m = self.u.measure()
             eff = measure_effect(intent["R0"], intent["p0"], wxyz_to_R(m["q"]), m["p"], intent["env"], intent["flips"] > 0, intent["force"], intent["ticks"], status, intent["contact"])
             g_b = intent["R0"].inv().apply([0, 0, -1.0])
-            b = self.lib.add(intent["meta"]["theta"], self.effector, g_b, self.gen.shape, eff)
+            agg_now = aggregate_pairs(m); g0 = intent.get("graph0", {})
+            graph = dict(robot0=g0.get("robot"), env0=g0.get("env"), down0=g0.get("down"), robot1=bool(agg_now["active"][PAIR_IDX["robot"]]), env1=bool(agg_now["active"][PAIR_IDX["step"]]),
+                         down1=int(self.obj.pose_bin(wxyz_to_R(m["q"]))[0]), env_any=bool(intent["env"]))
+            b = self.lib.add(intent["meta"]["theta"], self.effector, g_b, self.gen.shape, eff, graph=graph)
             self.stats.setdefault("effects", {}); src = intent["meta"].get("source", "random")
             self.stats["effects"].setdefault(src, [0, 0, 0]); self.stats["effects"][src][0] += 1; self.stats["effects"][src][1] += int(b[1] > 0 or b[2] > 0); self.stats["effects"][src][2] += int(eff["flip"])
 

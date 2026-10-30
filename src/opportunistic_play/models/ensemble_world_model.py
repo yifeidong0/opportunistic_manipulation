@@ -106,6 +106,17 @@ class EnsembleWorldModel:
     def parameters(self):
         return list(self.net.parameters())
 
+    @property
+    def device(self):
+        return self.in_mu.device
+
+    def to(self, device):
+        """Move the model (network, normalisers, descriptor tables) to a device; checkpoints are always written on the CPU."""
+        self.net.to(device)
+        for k in ("in_mu", "in_sd", "out_mu", "out_sd", "desc", "curv"):
+            setattr(self, k, getattr(self, k).to(device))
+        return self
+
     def train_mode(self, flag=True):
         self.net.train(flag)
 
@@ -130,7 +141,7 @@ class EnsembleWorldModel:
 
     def _denorm(self, y, hard=False):
         reg = y[..., :19] * self.out_sd[:19] + self.out_mu[:19]
-        reg = torch.maximum(torch.minimum(reg, OUT_BOUND), -OUT_BOUND)                    # physical bounds per 0.1 s tick
+        ob = OUT_BOUND.to(y.device); reg = torch.maximum(torch.minimum(reg, ob), -ob)     # physical bounds per 0.1 s tick
         # motion gate: a resting cube with no contact must stay exactly at rest (persistence), so the cube increments and twists
         # (dims 0:12) are scaled by sigmoid(gate logit); the TCP / jaw dims are not gated
         g = torch.sigmoid(y[..., 46:47])
@@ -148,7 +159,7 @@ class EnsembleWorldModel:
 
     def predict_raw(self, st, a, member: int, hard=False):
         scal, pts, desc, ex = self._prep(st, a)
-        y = self.net(scal[None], pts[None], st["eff"][None], idx=torch.tensor([member]), local=(ex["local"][None] if "local" in ex else None), glob=(ex["glob"][None] if "glob" in ex else None))[0]
+        y = self.net(scal[None], pts[None], st["eff"][None], idx=torch.tensor([member], device=scal.device), local=(ex["local"][None] if "local" in ex else None), glob=(ex["glob"][None] if "glob" in ex else None))[0]
         return self._denorm(y, hard), desc
 
     def step(self, st, a, member: int, hard_modes=True):
@@ -166,10 +177,11 @@ class EnsembleWorldModel:
         """Numpy API: state from features.state_from_measure, actions (K, H, 7). All members in one batch. Returns the member-mean
         cube trajectory, per-step ensemble disagreement (rad), robot-contact probability and predicted modes."""
         self.net.eval()
-        A = torch.as_tensor(np.asarray(actions), dtype=torch.float32); K, H, _ = A.shape; M = self.n_members
-        st = expand(to_torch(state), M * K)
+        dev = self.device
+        A = torch.as_tensor(np.asarray(actions), dtype=torch.float32, device=dev); K, H, _ = A.shape; M = self.n_members
+        st = expand(to_torch(state, dev), M * K)
         A_mb = A.repeat(M, 1, 1)                                                          # (M*K, H, 7) member-major
-        cR = torch.zeros(M, K, H, 3, 3); cp = torch.zeros(M, K, H, 3); tp = torch.zeros(M, K, H, 3); pr = torch.zeros(M, K, H, 3, 8)
+        cR = torch.zeros(M, K, H, 3, 3, device=dev); cp = torch.zeros(M, K, H, 3, device=dev); tp = torch.zeros(M, K, H, 3, device=dev); pr = torch.zeros(M, K, H, 3, 8, device=dev)
         for h in range(H):
             st, probs, _ = self.step_members(st, A_mb[:, h])
             cR[:, :, h] = st["cR"].reshape(M, K, 3, 3); cp[:, :, h] = st["cp"].reshape(M, K, 3); tp[:, :, h] = st["tp"].reshape(M, K, 3); pr[:, :, h] = probs.reshape(M, K, 3, 8)
@@ -178,14 +190,16 @@ class EnsembleWorldModel:
         dis_p = (cp - cp.mean(0, keepdim=True)).norm(dim=-1).mean(0)
         pm = pr.mean(0)
         contact_prob = 1 - pm[..., 0, 0] - pm[..., 0, 6]
-        return dict(cube_R=Rm.numpy(), cube_p=cp.mean(0).numpy(), tcp_p=tp.mean(0).numpy(), disagreement=dis.numpy(), disagreement_p=dis_p.numpy(),
-                    contact_prob=contact_prob.numpy(), modes=pm.argmax(-1).numpy(), cube_R_members=cR.numpy(), cube_p_members=cp.numpy())
+        n = lambda t: t.detach().cpu().numpy()
+        return dict(cube_R=n(Rm), cube_p=n(cp.mean(0)), tcp_p=n(tp.mean(0)), disagreement=n(dis), disagreement_p=n(dis_p),
+                    contact_prob=n(contact_prob), modes=n(pm.argmax(-1)), cube_R_members=n(cR), cube_p_members=n(cp))
 
     # ------------------------------------------------------------------ io
     def save(self, path):
         path = Path(path); path.mkdir(parents=True, exist_ok=True)
-        torch.save(dict(cfg=self.cfg, net=self.net.state_dict(), in_mu=self.in_mu, in_sd=self.in_sd, out_mu=self.out_mu, out_sd=self.out_sd, desc=self.desc,
-                        curv=self.curv, train_log=self.train_log), path / "ensemble.pt")
+        c = lambda t: t.detach().cpu()
+        torch.save(dict(cfg=self.cfg, net={k: c(v) for k, v in self.net.state_dict().items()}, in_mu=c(self.in_mu), in_sd=c(self.in_sd), out_mu=c(self.out_mu), out_sd=c(self.out_sd),
+                        desc=c(self.desc), curv=c(self.curv), train_log=self.train_log), path / "ensemble.pt")
         (path / "config.json").write_text(json.dumps(self.cfg, indent=1))
 
     @classmethod
