@@ -168,9 +168,9 @@ class OPlayCubeEnv(BaseEnv):
                 self._q_start = [float(x) for x in np.asarray(sol)[:7]] if ok else list(START_QPOS)
         return self._q_start
 
-    def set_start(self, p, q, step_dy: float = 0.0):
-        """Cube start pose (p xyz, q wxyz); the cube is rested on the table from this orientation. step_dy: step jitter."""
-        self.start_pose = (np.asarray(p, float), np.asarray(q, float)); self.step_dy = float(step_dy)
+    def set_start(self, p, q, step_dy: float = 0.0, step_dx: float = 0.0):
+        """Cube start pose (p xyz, q wxyz); the cube is rested on the table from this orientation. step_dy / step_dx: fixture pose jitter."""
+        self.start_pose = (np.asarray(p, float), np.asarray(q, float)); self.step_dy = float(step_dy); self.step_dx = float(step_dx)
 
     def _initialize_episode(self, env_idx, options):
         with torch.device(self.device):
@@ -179,7 +179,7 @@ class OPlayCubeEnv(BaseEnv):
             self.cube.set_pose(Pose.create_from_pq(torch.tensor([[p[0], p[1], z]], dtype=torch.float32), torch.tensor([q / np.linalg.norm(q)], dtype=torch.float32)))
             self.cube.set_linear_velocity(torch.zeros(1, 3)); self.cube.set_angular_velocity(torch.zeros(1, 3))
             for f, a in zip(self.fixture_specs, self.fixture_actors):
-                c = list(f["center"]); c[1] += self.step_dy if f.get("jitter_y", 0) else 0.0
+                c = list(f["center"]); c[1] += self.step_dy if (f.get("jitter_y", 0) or self.step_dy) else 0.0; c[0] += getattr(self, "step_dx", 0.0)
                 a.set_pose(Pose.create_from_pq(torch.tensor([c], dtype=torch.float32)))
             jaw = grip_qpos(EFFECTORS[self.effector]["grip_width"]) if self.effector != "jaw" else 0.85
             qpos = torch.tensor([self._start_qpos() + [jaw] * 6], dtype=torch.float32)
@@ -202,7 +202,7 @@ class OPlayCubeEnv(BaseEnv):
         """List of fixture boxes (center xyz, half extents) in the world at their current (jittered) pose."""
         out = []
         for f in self.fixture_specs:
-            c = np.array(f["center"], float); c[1] += self.step_dy if f.get("jitter_y", 0) else 0.0
+            c = np.array(f["center"], float); c[1] += self.step_dy if (f.get("jitter_y", 0) or getattr(self, "step_dy", 0.0)) else 0.0; c[0] += getattr(self, "step_dx", 0.0)
             out.append(dict(center=c, half=np.array(f["half"], float)))
         return out
 

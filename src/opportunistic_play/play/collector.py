@@ -222,9 +222,15 @@ class PlayCollector:
         return intent["k"] == len(intent["wps"]) - 1 and np.linalg.norm(m["tcp_p"] - intent["wps"][-1][0]) < 0.012
 
     def _episode(self, ep_idx):
-        p0, q0, start_meta = random_flat_start(self.rng, self.obj)
-        step_dy = float(self.rng.uniform(-1, 1) * self.u.step_spec.get("jitter_y", 0.01)) if self.u.has_step else 0.0
-        self.u.set_start(p0, q0, step_dy); self.env.reset(seed=int(self.rng.integers(1 << 31)))
+        mix = self.cfg.get("reset_mix"); step_dx = 0.0
+        if mix and self.u.has_step:                                   # Phase 2.3 gate 1: fixture-aware start distribution (reset only)
+            from opportunistic_play.play.starts import sample_start
+            p0, q0, start_meta, (step_dx, step_dy) = sample_start(self.rng, self.obj, self.u.step_geometry(), mix, self.cfg.get("fixture_jitter"))
+        else:
+            p0, q0, start_meta = random_flat_start(self.rng, self.obj); start_meta["kind"] = "table"
+            step_dy = float(self.rng.uniform(-1, 1) * self.u.step_spec.get("jitter_y", 0.01)) if self.u.has_step else 0.0
+        self.u.set_start(p0, q0, step_dy, step_dx); self.env.reset(seed=int(self.rng.integers(1 << 31)))
+        self.stats.setdefault("start_kinds", {}); self.stats["start_kinds"][start_meta.get("kind", "table")] = self.stats["start_kinds"].get(start_meta.get("kind", "table"), 0) + 1
         self.gen.step = self.u.step_geometry()
         self.safety.reset(); log = EpisodeLog(self.obj); self.recent = None; self.gen.recent_normal = None; self.archive.reset_pose_tracking()
         m = self.u.measure(); agg = aggregate_pairs(m); modes, conf = label_modes(None, agg, m["w"], DT)
@@ -332,7 +338,7 @@ class PlayCollector:
         path = self.out / f"ep_{ep_idx:04d}.npz"; np.savez_compressed(path, **arrs)
         meta = dict(episode_id=f"{self.out.name}/ep_{ep_idx:04d}", seed=self.seed, substage=int(self.cfg.get("substage", 1)), effector_id=self.effector,
                     fixture=self.fixture, teacher_mode=self.teacher_mode, controller_frequency_hz=10, initial_state_id=f"{start_meta['face_up']}@{start_meta['yaw']:.3f}",
-                    start_p=p0.tolist(), start_q=np.asarray(q0).tolist(), step_dy=step_dy, reset_reason=reason, n_ticks=int(len(arrs["action"])), file=path.name,
+                    start_p=p0.tolist(), start_q=np.asarray(q0).tolist(), step_dy=step_dy, step_dx=step_dx, start_kind=start_meta.get("kind", "table"), reset_reason=reason, n_ticks=int(len(arrs["action"])), file=path.name,
                     tick_end=self.tick, flips=ep_flips, step_geometry=({k: v.tolist() for k, v in self.u.step_geometry().items()} if self.u.has_step else None))
         self.episodes.append(meta)
         if frames:                                   # write now and free the frames (holding them for the whole run exhausted 3 GB)

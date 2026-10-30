@@ -1,0 +1,6 @@
+# Phase 2.3 run log (2026-10-30)
+| time | event |
+|---|---|
+| 18:42 | branch created from b8909ba; PLAN.md; gate 0 started (contact audit, smoke reproduction) |
+| 18:44 | gate 0 done. Smoke reproduction of lib1234 @300 apple (3 trials) matches the archived cell exactly (deterministic). Contact channels: per-tick cube contacts with pair {robot, table, step}, world point, normal, normal impulse, separation, other-body velocity; friction forces and effector-fixture contacts NOT available. Fixture-use baseline (reporting/fixture_metrics.py): G1 apple fixture contact 7 % of ticks, useful fixture spans 2.4 /1000 ticks, flips 1.75 /1000 (0.19 with fixture); G4 apple 5.1 useful /1000, flips 3.4 /1000; Phase 2.1 hand-designed play (c24) 18 % fixture ticks, 9.5 flips /1000. Flip taxonomy on 130 flip90 trials @300 (protrusion-aware): tilted-but-stuck 27 %, no tilt 21 %, success 27 %, wrong face 13 %, fell back 12 %; hard effectors: stuck 48 %, no tilt 28 % |
+| 18:47 | gate 1 launched: 4 effectors x 3 seeds x {uniform, fixture-aware} starts, 8000 ticks, same seed library (jobs/p23_gate1.txt). Smoke (1200 ticks, apple): fixture contact 13 % of ticks (uniform 7 %), useful fixture spans 10 /1000 (2.4), flips with fixture 1.7 /1000 (0.19); tilted starts verified physically admissible (tilt class 1, step contact at tick 0) |
