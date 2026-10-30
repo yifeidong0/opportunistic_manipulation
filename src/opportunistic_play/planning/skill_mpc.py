@@ -29,6 +29,9 @@ class SkillMPC:
         self.wm, self.g, self.gen, self.archive, self.obj, self.step_geom = wm, geometry, generator, archive, obj, step_geom
         self.c = dict(DEFAULT, **(cfg or {})); self.rng = rng or np.random.default_rng(0); self.mask_jaw = mask_jaw; self.mode = mode
         self.env = env; self.record = record; self.trace = []; self.intent = None; self.n_decisions = 0; self.n_aborts = 0; self.t = 0; self.failed = set(); self.th_log = []
+        for k in ("speed_scale", "delta_scale", "p_fixture"):                 # generic execution knobs passed to the generator (Phase 2.4 sweeps)
+            if k in self.c and hasattr(gen, "cfg"):
+                gen.cfg[k] = self.c[k]
         if mode == "model" and wm is not None and hasattr(wm, "tcp_mode"):
             wm.tcp_mode = self.c.get("tcp_mode", "projected")
 

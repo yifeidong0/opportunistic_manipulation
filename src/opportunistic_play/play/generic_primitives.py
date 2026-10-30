@@ -132,11 +132,12 @@ class GenericContactGenerator(CandidateGenerator):
             return None
         pre_p, Rt, face, psi = pre
         zf = self._z_floor(Rt)
-        delta = min(th["delta"], 0.008) if a_w[2] < -0.7 else th["delta"]       # pressing down into a supported object only loads the arm
+        delta = (min(th["delta"], 0.008) if a_w[2] < -0.7 else th["delta"]) * float(self.cfg.get("delta_scale", 1.0))   # pressing down into a supported object only loads the arm
+        ms_scale = float(self.cfg.get("speed_scale", 1.0))
         con_p = pre_p + (STANDOFF + delta) * a_w; con_p[2] = max(con_p[2], zf)
         R1 = R.from_rotvec(th["phi"] * Rc.apply(np.asarray(th["w"], float))) * Rt if th["phi"] else Rt
         end1 = con_p + th["L"] * v_w; end1[2] = max(end1[2], self._z_floor(R1))
-        wps = self._navigate(tcp_p, tcp_R, pre_p, Rt) + [(pre_p, Rt), (con_p, Rt, (0.5, 0.5, 0.25)), (end1, R1, th["ms"])]
+        wps = self._navigate(tcp_p, tcp_R, pre_p, Rt) + [(pre_p, Rt), (con_p, Rt, (0.5, 0.5, 0.25)), (end1, R1, min(1.0, th["ms"] * ms_scale))]
         leg2 = th.get("leg2", "continue" if th.get("v2") is not None else "none"); n_core = 3
         if leg2 == "continue" and th.get("v2") is not None and th.get("L2", 0) > 0:
             v2_w = Rc.apply(np.asarray(th["v2"], float)); end2 = end1 + th["L2"] * v2_w; end2[2] = max(end2[2], self._z_floor(R1))
