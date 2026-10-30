@@ -9,6 +9,7 @@ from opportunistic_play.common import REPO, dump_json, git_commit
 from opportunistic_play.reporting.aggregate22 import _eval_dir
 from opportunistic_play.reporting.build_site import poster, render_panels, web_video
 from opportunistic_play.reporting.fixture_metrics import dataset_metrics
+from opportunistic_play.reporting.ranking_accuracy import analyse as ranking_analyse
 
 RES = REPO / "results" / "oplay24"; SITE = REPO / "artifacts" / "cross-effector-wm-2-4"; DATA = SITE / "data"; VID = SITE / "assets" / "videos"
 IN_DOMAIN = ["004_sugar_box", "013_apple", "040_large_marker", "030_fork"]
@@ -53,10 +54,23 @@ def aggregate24(do_video=True):
             for ev in sorted(pol.glob("*")):
                 if ev.is_dir():
                     M["evals"][f"{grp.name}/{pol.name}/{ev.name}"] = _eval_dir(ev)
+    # world-model selection quality (eval_rank cells: model-only planner, every decision oracle-scored on the same candidates)
+    M["ranking"] = {}
+    for pol in sorted((RES / "eval_rank").glob("*")) if (RES / "eval_rank").exists() else []:
+        cells = [c for c in sorted(pol.glob("*")) if (c / "candidate_traces.json").exists()]
+        if cells:
+            r = ranking_analyse(cells)
+            r["in_domain"] = ranking_analyse([c for c in cells if c.name in IN_DOMAIN]).get("all"); r["held_out"] = ranking_analyse([c for c in cells if c.name in UNSEEN]).get("all")
+            M["ranking"][pol.name] = dict(cells=[c.name for c in cells], n_cells_total=len(list(pol.glob("*"))), metrics=r)
+    fr = RES / "wm_flip_recall"
+    M["flip_recall"] = {f.stem: json.loads(f.read_text()) for f in sorted(fr.glob("*.json"))} if fr.exists() else {}
+    ref = REPO / "results" / "oplay22" / "wm" / "g2wide" / "metrics.json"
+    if ref.exists():
+        m = json.loads(ref.read_text()); M["models"]["g2wide (2.2 reference)"] = dict(status="done", **{k: v for k, v in m.items() if not isinstance(v, (dict, list)) or k in ("heldout", "persistence")})
     for md in sorted((RES / "wm").glob("*")) if (RES / "wm").exists() else []:
         mj = md / "metrics.json"; ts = md / "train_state.json"
         if mj.exists():
-            m = json.loads(mj.read_text()); M["models"][md.name] = dict(status="done", **{k: v for k, v in m.items() if not isinstance(v, (dict, list)) or k in ("heldout",)})
+            m = json.loads(mj.read_text()); M["models"][md.name] = dict(status="done", **{k: v for k, v in m.items() if not isinstance(v, (dict, list)) or k in ("heldout", "persistence")})
         elif ts.exists():
             M["models"][md.name] = dict(status="partial", **json.loads(ts.read_text()))
     tx = RES / "flip_taxonomy_gate0.txt"

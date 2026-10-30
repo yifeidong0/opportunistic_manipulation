@@ -184,8 +184,8 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
             res["n_decisions"] = pl.n_decisions; res["n_aborts"] = pl.n_aborts
         if executor is not None:
             res["executor_phases"] = dict(executor.counts); res["executor_mode"] = ex_mode
-            if pl.record and pl.trace:
-                traces.append(dict(trial=ti, goal_class=tr["goal_class"], decisions=pl.trace, th_hist=th_hist))
+        if policy.startswith("skill_") and getattr(pl, "record", False) and pl.trace:
+            traces.append(dict(trial=ti, goal_class=tr["goal_class"], decisions=pl.trace, th_hist=th_hist))
         if verbose:
             print(f"[eval {effector}/{fixture}/{policy}] trial {ti} {tr['goal_class']} th0={th0:.0f} final={th_hist[-1]:.0f} best={min(th_hist):.0f} "
                   f"succ30={res['success30']} t={t_succ30} reason={reason} plan {res['plan_time_s']*1000:.0f} ms", flush=True)

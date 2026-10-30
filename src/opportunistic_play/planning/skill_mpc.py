@@ -281,6 +281,12 @@ class SkillMPC:
             if extra:
                 J2, A2, info2 = self._score(extra, m, agg, modes, R_goal, eff_index)
                 cands = cands + extra; J = np.concatenate([J, J2]); A = np.concatenate([A, A2]); info = dict(th_pred=list(info["th_pred"]) + list(info2["th_pred"]), dis=np.concatenate([np.asarray(info["dis"]), np.asarray(info2["dis"])]))
+        if self.c.get("log_oracle", False) and self.env is not None and self.mode != "oracle" and self.record:
+            Jo, th_o = self._oracle_closed_loop(cands, R_goal)                       # DIAGNOSTIC ONLY: never used for the choice
+            self._dual = dict(J_model=[float(x) for x in J], th_model_end=[(float(np.asarray(t)[-1]) if t is not None else None) for t in info["th_pred"]],
+                              th_oracle_end=[(float(np.asarray(t)[-1]) if t is not None else None) for t in th_o], J_oracle=[float(x) for x in Jo])
+        else:
+            self._dual = None
         k = int(np.argmin(J)); c = cands[k]; self.n_decisions += 1
         it = dict(wps=c["wps"], until=c["until"], jaw=c["jaw"], family=c["family"], expected=c["expected"], target_patch=c["target_patch"], meta=c["meta"],
                   ticks=0, k=0, trail=[], actions=A[k], th_pred=info["th_pred"][k], dis=float(info["dis"][k]), J=float(J[k]), th_start=float(th_now))
@@ -288,7 +294,7 @@ class SkillMPC:
         if self.record:
             def _curve(x):
                 return None if x is None else [round(float(v), 2) for v in np.asarray(x).ravel()]
-            self.trace.append(dict(tick=int(self.t), th_now=float(th_now), k=k, chosen=dict(family=c["family"], expected=c["expected"].get("kind"), J=it["J"], th_pred=_curve(it["th_pred"]), dis=it["dis"]),
+            self.trace.append(dict(tick=int(self.t), th_now=float(th_now), k=k, dual=getattr(self, "_dual", None), chosen=dict(family=c["family"], expected=c["expected"].get("kind"), J=it["J"], th_pred=_curve(it["th_pred"]), dis=it["dis"]),
                                    candidates=[dict(family=cc["family"], expected=cc["expected"].get("kind"), source=cc["meta"].get("source"), J=float(J[i]), n_nav=int(cc["meta"].get("n_nav", 0)) if cc["wps"] is not None else 0,
                                                     th_end=(float(info["th_pred"][i][-1]) if info["th_pred"][i] is not None else None), th_pred=_curve(info["th_pred"][i]),
                                                     dis=float(info["dis"][i])) for i, cc in enumerate(cands)]))

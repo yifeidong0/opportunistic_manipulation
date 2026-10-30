@@ -61,7 +61,7 @@ def classify(t: dict, eff: str = "") -> str:
 def main(groups):
     out = defaultdict(Counter)
     for g in groups:
-        for ev in sorted(glob.glob(f"results/oplay22/{g}/*/eval.json")):
+        for ev in sorted(glob.glob(f"{g}/*/eval.json" if g.startswith("results/") else f"results/oplay22/{g}/*/eval.json")):
             e = json.loads(Path(ev).read_text()); eff = ev.split("/")[-2]
             grp = "easy" if eff in EASY else ("hard" if eff in HARD else "held-out")
             for t in e["trials"]:
