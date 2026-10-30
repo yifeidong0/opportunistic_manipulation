@@ -46,3 +46,31 @@ in-domain / 17/50 held-out; deployable 5/40 / 11/50; constrained-only variant 15
 (off on the same four: 17/40). Matched oracle (same proposals): off 12/30, v1 4/30, constrained-only 7/20 (marker 5/10 → 1/10).
 H2 is rejected for these designs: re-shaping the commanded motion from contact events interferes with the primitive more than it
 stabilises the pivot. Not adopted; FAILURES F1.
+
+## Gate 3 (done 20:46) — contact-conditioned retrieval: helps on held-out effectors, neutral in-domain
+Library = G1–G4 + gate-1b fixture-aware records (with object–fixture preconditions); library-only selector, 300 steps, 5 starts × 3 goals.
+
+| retrieval | in-domain (60) | yaw90 · yaw180 · flip90 | held-out (75) | yaw90 · yaw180 · flip90 |
+|---|---|---|---|---|
+| plain (effect only) | 36/60 = 60 % | 17 · 12 · 7 (of 20) | 36/75 = 48 % | 18 · 10 · 8 (of 25) |
+| contact-matched (fixture relation + ≤ 2 per effect bin) | 36/60 = 60 % | 17 · 13 · 6 | **44/75 = 59 %** | 21 · 12 · **11** |
+
+Matching the stored fixture relation at retrieval time does not change in-domain success and raises held-out success by 11 points
+(within the ±11-point interval of a 75-trial cell; gelatin box 4 → 8, phillips 3 → 5, scissors 7 → 9), with held-out flip90 at 44 %.
+Decision: adopted (no cost, consistent direction on 4 of 5 held-out effectors); confirmed on 30-trial cells in gate 6.
+
+## Gate 4 (play done 20:46; downstream cells running) — a new effector arrives
+Four never-tuned effectors, 16 000 own ticks, 2 seeds; per 1 000 own ticks, mean over seeds:
+
+| arm | banana useful / flips | knife | lemon | mustard bottle | episodes without safety stop |
+|---|---|---|---|---|---|
+| random feasible play (no prior) | 1.0 / 0.72 | 1.7 / 3.1 | 2.1 / 1.5 | 0.8 / 0.6 | 41–79 % |
+| effect-QD, no prior (2.2 default) | 1.3 / 0.16 | 1.0 / 0.03 | 4.0 / 0.72 | 1.7 / 0.19 | 99–100 % |
+| seeded with the G1–G4 library | 4.7 / 1.25 | 1.0 / 0.09 | 4.2 / 3.3 | 3.8 / 0.66 | 97–100 % |
+| active (seeded + fixture-aware starts + executor) | 4.4 / 0.44 | 1.2 / 0.16 | 6.0 / 2.2 | 5.7 / 0.59 | 95–100 % |
+
+Random play produces face changes mostly through unsafe collisions (21–59 % of its episodes end on the force rule) and is not a
+usable baseline for safe flips. Among safe arms, seeding a new effector with the pooled library raises useful fixture-mediated events
+3–4× on three of four tools (not on the thin knife) and flips on banana / lemon / mustard bottle; the active mixture adds fixture-
+mediated events but not flips. H4 is supported for fixture-mediated coverage, not yet for flips; downstream success after 0 / 3 000 /
+16 000 own ticks is being measured.
