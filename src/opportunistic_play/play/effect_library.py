@@ -161,19 +161,24 @@ class EffectLibrary:
             lib.records.append(r); lib.bins[r["bin"]] += 1; lib.bins_by_eff.setdefault(r["eff"], Counter())[r["bin"]] += 1
         return lib
 
+    @staticmethod
+    def _key(r: dict) -> tuple:
+        th = r["theta"]; e = r["effect"]
+        return (r["eff"], tuple(np.round(np.asarray(th["s"], float), 4)), tuple(np.round(np.asarray(th["v"], float), 3)), round(float(th["L"]), 4), round(float(e["ang"]), 4), int(e.get("ticks", 0)))
+
     @classmethod
     def load_many(cls, paths, obj) -> "EffectLibrary":
-        lib = None
+        """Union of several libraries; records are de-duplicated (a seeded pass saves its initial library together with its own records)."""
+        lib = cls(obj); seen = set()
         for p in paths:
-            d = json.loads(Path(p).read_text())
-            if lib is None:
-                lib = cls.from_dict(d, obj)
-            else:
-                for r in d["records"]:
-                    r = dict(r); r["bin"] = tuple(r["bin"]) if "bin" in r else effect_bin(r["effect"])
-                    lib.records.append(r); lib.bins[r["bin"]] += 1; lib.bins_by_eff.setdefault(r["eff"], Counter())[r["bin"]] += 1
-                lib.shapes.update(d.get("shapes", {}))
-        return lib if lib is not None else cls(obj)
+            d = json.loads(Path(p).read_text()); lib.k = d.get("k_nn", lib.k); lib.shapes.update(d.get("shapes", {}))
+            for r in d["records"]:
+                k = cls._key(r)
+                if k in seen:
+                    continue
+                seen.add(k); r = dict(r); r["bin"] = tuple(r["bin"]) if "bin" in r else effect_bin(r["effect"])
+                lib.records.append(r); lib.bins[r["bin"]] += 1; lib.bins_by_eff.setdefault(r["eff"], Counter())[r["bin"]] += 1
+        return lib
 
 
 def measure_effect(R0: R, p0, R1: R, p1, env: bool, flip: bool, force: float, ticks: int, status: str, contact: int) -> dict:
