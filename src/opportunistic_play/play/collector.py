@@ -241,7 +241,14 @@ class PlayCollector:
                 cc = self.gen.from_waypoints(m, intent["wps"][intent["k"]:], intent["jaw"], intent["family"], intent["expected"], intent["until"], intent["target_patch"], intent["meta"])
                 intent["ticks"] += self.E
                 intent["trail"].append(m["tcp_p"].copy()); nb = STALL_TICKS // self.E
-                stalled = len(intent["trail"]) > nb and np.linalg.norm(intent["trail"][-1] - intent["trail"][-1 - nb]) < 0.003 and (intent["k"] == len(intent["wps"]) - 1 or (not bool(agg["active"][PAIR_IDX["robot"]]) and intent["ticks"] > 2 * STALL_TICKS))
+                stalled = len(intent["trail"]) > nb and np.linalg.norm(intent["trail"][-1] - intent["trail"][-1 - nb]) < 0.003 and intent["k"] == len(intent["wps"]) - 1
+                if intent["k"] < len(intent["wps"]) - 1 and not bool(agg["active"][PAIR_IDX["robot"]]):
+                    wp = intent["wps"][intent["k"]]; res = float(np.linalg.norm(wp[0] - m["tcp_p"]) + 0.1 * (wp[1] * wxyz_to_R(m["tcp_q"]).inv()).magnitude())
+                    if intent.get("k_prev") != intent["k"]:
+                        intent["k_prev"] = intent["k"]; intent["res_hist"] = []
+                    intent["res_hist"].append(res)
+                    if len(intent["res_hist"]) > nb + 1 and intent["res_hist"][-1 - nb] - intent["res_hist"][-1] < 0.002:
+                        stalled = True                                   # stuck before an unreached waypoint (unreachable pose), not merely slow
                 if cc is None or intent["ticks"] > INTENT_TIMEOUT.get(intent["family"], 40) or stalled:
                     kind = "infeasible" if cc is None else ("stalled" if stalled else "timeout")
                     self.stats["intents"][kind] += 1; self.intent_log.append((intent["family"], kind, intent["ticks"], intent["flips"])); self._note_attempt(intent, kind); intent = None

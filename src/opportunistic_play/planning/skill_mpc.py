@@ -201,8 +201,15 @@ class SkillMPC:
             self._progress(it, m, in_c)
             cc = self.gen.from_waypoints(m, it["wps"][it["k"]:], it["jaw"], it["family"], it["expected"], it["until"], it["target_patch"], it["meta"]) if it["wps"] is not None else None
             it["trail"].append(m["tcp_p"].copy()); nb = max(1, self.c["stall_ticks"] // E)
-            stalled = len(it["trail"]) > nb and np.linalg.norm(it["trail"][-1] - it["trail"][-1 - nb]) < 0.003 and (it["wps"] is None or it["k"] == len(it["wps"]) - 1 or
-                                                                                                                   (self.c.get("stall_any", True) and not in_c and it["ticks"] > 2 * nb * E))   # TCP not moving toward an unreached waypoint (unreachable pose)
+            stalled = len(it["trail"]) > nb and np.linalg.norm(it["trail"][-1] - it["trail"][-1 - nb]) < 0.003 and (it["wps"] is None or it["k"] == len(it["wps"]) - 1)
+            if it["wps"] is not None and it["k"] < len(it["wps"]) - 1 and self.c.get("stall_any", True) and not in_c:
+                # genuinely stuck before an unreached waypoint: the residual (position + 0.1 * rotation) to the CURRENT waypoint stops decreasing
+                wp = it["wps"][it["k"]]; res = float(np.linalg.norm(wp[0] - m["tcp_p"]) + 0.1 * (wp[1] * wxyz_to_R(m["tcp_q"]).inv()).magnitude())
+                if it.get("k_prev") != it["k"]:
+                    it["k_prev"] = it["k"]; it["res_hist"] = []
+                it["res_hist"].append(res)
+                if len(it["res_hist"]) > nb + 1 and it["res_hist"][-1 - nb] - it["res_hist"][-1] < 0.002:
+                    stalled = True
             end = None
             if it["wps"] is None:
                 end = "done" if it["ticks"] >= len(it["actions"]) else None

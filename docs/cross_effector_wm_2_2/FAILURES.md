@@ -24,3 +24,9 @@ unsafe-force flag carries signal (p 0.33–0.43 on unsafe vs 0.14–0.21 on safe
 Conclusion: with ~270 records per effector the terminal effect of a generic contact primitive is not a smooth function of its parameters
 (contact timing and geometry decide it); the effect library is useful as a *retrieval* and *exploration* index, not as a predictor.
 The tick-level world model therefore stays the selector; the effect model is kept out of the planner (effect_library.model: false).
+
+## F5 · planner v2's "stall at any waypoint" rule ended good intentions after ~17 ticks (found 11:20)
+The v2 rule (TCP moved < 3 mm in 6 ticks while not in contact) fires while the controller converges slowly onto a waypoint
+(proportional slow-down near the target, rotation lag). In the v2 cells 50–80 % of intentions ended as "stalled" with ≈ 0° gain
+(hybrid marker: 18 of 23; library apple: 11 of 17), and the oracle re-run dropped (apple 9/14 vs 13/15). Fix (v3): an intention is stuck
+only when the residual to its current waypoint (position + 0.1 × rotation) stops decreasing over 6 ticks. v2 cells are kept as measured.
