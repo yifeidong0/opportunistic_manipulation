@@ -19,7 +19,7 @@ from opportunistic_play.planning.cem_mpc import goal_error_deg, stage_cost
 FAMILY_PROBS_MPC = dict(approach=0.40, press_drag=0.34, step_climb=0.05, env_push=0.03, sweep=0.10, twist=0.02, tangential=0.03, radial=0.03)
 INTENT_TIMEOUT = dict(approach=36, press_drag=70, env_push=50, step_climb=55, sweep=50, tangential=16, radial=12, twist=12, screw=60)
 DEFAULT = dict(candidates=24, horizon=30, execute=2, w_R=1.0, w_p=2.0, w_risk=3.0, w_U=0.15, w_prox=0.5, hold_penalty=0.3, cvar_frac=0.4, risk_mode="cvar",
-               abort_deg=25.0, abort_after=8, stall_ticks=6, done_deg=12.0, w_noprog=1.0, noprog_deg=3.0, w_template=0.0, w_library=1.0, frac_retrieval=0.5, frac_random=0.3, frac_opt=0.0)
+               abort_deg=25.0, abort_after=8, stall_ticks=6, done_deg=12.0, w_noprog=1.0, noprog_deg=3.0, w_template=0.0, w_library=1.0, frac_retrieval=0.5, frac_random=0.3, frac_opt=0.0, progress_abort_ticks=0, progress_abort_deg=3.0)
 # w_template > 0 ("hybrid" policy): the geometric expected outcome of each primitive is added as a prior to the model cost
 # w_noprog: penalty for candidates predicted NOT to reduce the goal error (otherwise a zero-risk do-nothing primitive wins every decision)
 
@@ -227,6 +227,9 @@ class SkillMPC:
                     end = "abort"; self.n_aborts += 1
             if end is None and th_now <= self.c["done_deg"] and at_rest and it["family"] not in ("approach",):
                 end = "goal"
+            if end is None and self.c.get("progress_abort_ticks", 0) and it["core_ticks"] >= self.c["progress_abort_ticks"] and at_rest and \
+               (it.get("th_start", th_now) - th_now) < self.c.get("progress_abort_deg", 3.0):
+                end = "noprog"; self.n_aborts += 1                     # contact phase ran long enough and the object is at rest without progress: replan
             if end is not None:
                 if self.record:
                     self.trace[-1]["end"] = end; self.trace[-1]["ticks"] = it["ticks"]; self.trace[-1]["th_end"] = float(th_now); self.trace[-1]["tick_end"] = int(self.t); self.trace[-1]["core_ticks"] = int(it.get("core_ticks", 0))

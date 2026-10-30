@@ -16,3 +16,6 @@
 | 11:06 | sugar-box reachability diagnostic: 7/30 random primitives pass the kinematic screen and 5 of those never reach their pre-contact pose (tool tilt 55-60 deg unreachable) -> cone tightened to 45 deg; generic force reflex (back off above 45 N) added to play and evaluation execution; eval C (planner v3 + GPU model g1wide) chained; chain 2's bigft long-horizon cells cancelled in favour of eval C |
 | 11:06 | F4: learned skill-effect model not predictive on held-out records (≈ predict-zero), kNN likewise -> effect prior kept only for retrieval; selection rests on the world model (H5 negative) |
 | 11:20 | F5: v2 stall rule killed intentions (0° gain after ~17 ticks) -> replaced by a residual-based stuck test in planner and play; v3 cells (eval C) start after the fix |
+| 11:44 | GPU wide model g1wide done; eval C (planner v3) running |
+| 11:44 | housekeeping: duplicate re-runs of finished oracle cells (second queue instance race) stopped; CPU from-scratch model 'big' stopped at 2000/4000 steps (superseded by the GPU models bigft / g1wide; checkpoint kept) |
+| 11:47 | v3 library cells: apple 6/15, marker 4/15, fork 2/15, sugar box 0/15, no safety stops (reflex works) but no gain; intentions still spend 35-60 ticks for small gains -> planner v4 adds a no-progress abort; v4 cells (lib4 / hyb4_g1wide / oracle4) queued, eval D (g2wide) will use v4 |
