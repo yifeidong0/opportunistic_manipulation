@@ -1,0 +1,1 @@
+wm: {n_members: 7, width: 768, depth: 3, steps: 6000, batch: 512, unroll_k: 8}
