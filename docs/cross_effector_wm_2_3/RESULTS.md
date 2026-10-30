@@ -31,3 +31,18 @@ Starting episodes beside or leaning on the fixture raises fixture contact only f
 start state, decides whether the fixture is used: with the same generator the tool simply pushes the object away from the fixture
 as often as into it. Gate-1 decision: not adopted alone; a fixture-aware *proposal* bias (motion into / along the measured
 constraint normal, contact points on the face facing away from the fixture) is tested next (gate 1b) at the same budget.
+
+## Gate 1b (done 20:04) — fixture-aware proposals: more fixture-mediated events, no more flips
+Same protocol as gate 1; proposals bias half of the samples (when a fixture is within 12 cm) to contact points on the object side
+facing away from the fixture or on the top, with motion into or along the constraint direction (scene geometry only). Mean over 3 seeds,
+per 1 000 ticks (uniform → fixture-aware proposals): useful fixture spans sugar box 3.9 → 6.5, fork 1.6 → 4.0, marker 5.9 → 6.8, apple
+6.4 → 6.6; pivot ticks sugar box 11.5 → 20.9, fork 3.8 → 10.2; flips/k apple 4.5 → 3.9, marker 1.2 → 1.1, sugar box 1.1 → 1.0, fork
+0.21 → 0.25. Decision: adopted for play (H1 supported on fixture-mediated events, +30–150 % on the hard effectors; no safety cost), but
+the step contact does not convert into face changes at this stage; the flip rate is decided downstream (gate 3 retrieval, execution).
+
+## Gate 2 (done 20:04) — contact-phase executor: negative in both variants
+Frozen library proposals, flip90 only, 10 starts, 300 steps. Library selector: off 24/80 over 8 effectors; v1 privileged 6/40
+in-domain / 17/50 held-out; deployable 5/40 / 11/50; constrained-only variant 15/40 on apple, marker, gelatin box, racquetball
+(off on the same four: 17/40). Matched oracle (same proposals): off 12/30, v1 4/30, constrained-only 7/20 (marker 5/10 → 1/10).
+H2 is rejected for these designs: re-shaping the commanded motion from contact events interferes with the primitive more than it
+stabilises the pivot. Not adopted; FAILURES F1.
