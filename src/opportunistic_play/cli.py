@@ -100,6 +100,8 @@ def cmd_eval(a):
         pc["horizon"] = a.horizon
     if a.candidates:
         pc["candidates"] = a.candidates
+    if getattr(a, "planner_json", None):
+        cfg["skill_mpc"] = dict(cfg.get("skill_mpc", {}), **json.loads(a.planner_json))      # Phase 2.1 planner ablations
     run_eval(a.effector, a.fixture, a.out, wm=wm, archive=archive, policy=a.policy, n_starts=a.eval_seeds, max_actions=a.max_actions or cfg.get("mpc", {}).get("max_episode_actions", 150),
              cfg=cfg, seed=a.seed, video_every=a.video_every, step_spec=cfg.get("step_spec"), planner_cfg=pc, label=a.label, record_candidates_trials=a.record_trials,
              object_spec=cfg.get("object"), fixtures=cfg.get("fixture_boxes"))
@@ -171,7 +173,7 @@ def main(argv=None):
     p.add_argument("--policy", default="cem", choices=["cem", "play_mpc", "random", "static", "oracle", "skill_model", "skill_template", "skill_random", "skill_oracle", "skill_hybrid"]); p.add_argument("--persistence", action="store_true"); p.add_argument("--seed", type=int, default=0)
     p.add_argument("--max-actions", type=int, default=None); p.add_argument("--video-every", type=int, default=0); p.add_argument("--horizon", type=int, default=None)
     p.add_argument("--candidates", type=int, default=None); p.add_argument("--label", default=None); p.add_argument("--record-trials", type=int, default=2)
-    p.add_argument("--object", default=None); p.add_argument("--fixtures", default=None); p.set_defaults(fn=cmd_eval)
+    p.add_argument("--object", default=None); p.add_argument("--fixtures", default=None); p.add_argument("--planner-json", default=None); p.set_defaults(fn=cmd_eval)
     for n, s in (("stage2", 2), ("stage3", 3)):
         p = sub.add_parser(n); p.add_argument("--config", required=True); p.add_argument("--smoke", action="store_true"); p.set_defaults(fn=lambda a, s=s: cmd_jobs(a, s))
     p = sub.add_parser("transfer"); p.add_argument("--source", default="jaw"); p.add_argument("--target", default="apple"); p.add_argument("--fixture", default="no_step")

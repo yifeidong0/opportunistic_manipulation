@@ -18,3 +18,12 @@ All times CET, 2026-10-30. Every job is a guarded systemd unit (`scripts/guard/l
 | 05:33 | position-7 arms done: generator v3 lifts flips 9 → 31 (independent) / 33 (guided_v2); knowledge term still no gain (step events 60 vs 113); skill-MPC 3/15 vs 2/15 |
 | 05:40 | hybrid policy (model + geometric template prior) added; mid-model tests/evals split into their own chain |
 | 05:48 | planner primitive mix tuned for yaw goals (approach 0.40 with off-centre deeper pushes, twist 0.02, approach timeout 36); v1c queue (20 cells) re-runs all controls, Phase 2 model and hybrid; big model 1400/4000 |
+| 05:48 | mid model done (44 min, 151 k transitions): held-out 3.3° @5 vs persistence 4.2°; sliding mode 5.7° vs 6.9° |
+| 06:02 | v1c cells done: oracle 22/60, hybrid-mid 14/60, template 11/60, mid 6/60, hybrid-P2 6/60, P2 4/60, random 3/60; position-15 arms done; mid test pass: flip recall 66 % |
+| 06:05 | planner ablations with the mid model launched (cvar vs mean, no uncertainty penalty, template weight 0.5 / 2); big model 3000/4000 |
+| 06:11 | big model done (67 min, 7×384, 151 k transitions): held-out 2.8° @5 (mid 3.3, persistence 4.2) |
+| 06:19 | big-model cells done: model-only 10/60, hybrid 13/60; test pass flip recall P2 53 % → mid 66 % → big 70 %; zero-shot big best on 4 of 5 unseen effectors; planner ablations: pessimism no gain; pass-C fine-tune 800/1500 |
+| 06:22 | final 30-trial cells (10 starts) for oracle / template / random / big / hybrid-big launched; step-assisted flip clips extracted from play logs (41 episodes with video) |
+| 06:33 | pass-C fine-tune done (204 k transitions): test flip recall 75 %; hybrid 16/60 (best learned); 200-action ceiling cells running; zero-shot CONTROL cells on the five unseen effectors launched (hybrid big+C, model-only, template, oracle) |
+| 06:46 | 30-trial cells done: big 23/120, hybrid 21/120, template 19/120, random 6/120, oracle 36/120; 200 actions: oracle 31/60, hybrid 19/60, template 14/60 |
+| 06:52 | zero-shot control on the five unseen effectors done: hybrid big+C 20/75, model-only 19/75, template 17/75, oracle 15/75 (Phase 2: 2/75); final aggregation and page v5 |

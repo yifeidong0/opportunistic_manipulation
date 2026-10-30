@@ -1,20 +1,53 @@
-# Phase 2.1 result tables (generated, commit 7756156)
+# Phase 2.1 result tables (generated, commit 1c63920)
 
 ## Closed-loop success (SR@30°, 15 trials per cell: yaw90 / yaw180 / flip90)
 
 | policy | 004_sugar_box | 013_apple | 040_large_marker | 030_fork |
 |---|---|---|---|---|
-| skill_random | not run | not run | not run | not run |
-| skill_template | not run | not run | not run | not run |
-| skill_oracle | not run | not run | not run | not run |
-| skill_p2wm | not run | not run | not run | not run |
-| skill_mid | not run | not run | not run | not run |
-| skill_big | not run | not run | not run | not run |
-| skill_bigc | not run | not run | not run | not run |
-| hyb_p2wm | not run | not run | not run | not run |
-| hyb_mid | not run | not run | not run | not run |
-| hyb_big | not run | not run | not run | not run |
+| skill_random | 2/15 (0/0/2) | 0/15 (0/0/0) | 0/15 (0/0/0) | 1/15 (0/0/1) |
+| skill_template | 3/15 (0/0/3) | 2/15 (1/0/1) | 4/15 (1/0/3) | 2/15 (0/0/2) |
+| skill_oracle | 5/15 (0/1/4) | 6/15 (3/0/3) | 5/15 (0/1/4) | 6/15 (1/1/4) |
+| skill_p2wm | 0/15 (0/0/0) | 2/15 (0/0/2) | 1/15 (0/0/1) | 1/15 (0/0/1) |
+| skill_mid | 1/15 (0/0/1) | 2/15 (0/0/2) | 2/15 (0/0/2) | 1/15 (1/0/0) |
+| skill_big | 1/15 (0/0/1) | 2/15 (1/0/1) | 4/15 (2/0/2) | 3/15 (1/0/2) |
+| skill_bigc | 0/15 (0/0/0) | 2/15 (1/0/1) | 3/15 (0/0/3) | 5/15 (2/1/2) |
+| hyb_p2wm | 3/15 (1/0/2) | 1/15 (1/0/0) | 1/15 (0/0/1) | 1/15 (0/0/1) |
+| hyb_mid | 2/15 (0/0/2) | 4/15 (1/0/3) | 4/15 (0/0/4) | 4/15 (2/0/2) |
+| hyb_big | 2/15 (1/0/1) | 3/15 (2/0/1) | 3/15 (0/0/3) | 5/15 (1/2/2) |
+| hyb_bigc | 2/15 (0/0/2) | 4/15 (2/0/2) | 5/15 (2/1/2) | 5/15 (3/0/2) |
+| pa_mean | 1/15 (0/0/1) | 3/15 (1/0/2) | 3/15 (2/0/1) | 3/15 (1/0/2) |
+| pa_nopess_noU | 2/15 (0/0/2) | 2/15 (1/0/1) | 3/15 (1/0/2) | 3/15 (1/0/2) |
+| pa_hyb_w05 | 2/15 (0/0/2) | 4/15 (1/0/3) | 4/15 (0/0/4) | 4/15 (2/0/2) |
+| pa_hyb_w2 | 2/15 (0/0/2) | 4/15 (1/0/3) | 4/15 (0/0/4) | 4/15 (2/0/2) |
+| pa_hyb_mean | 3/15 (0/0/3) | 3/15 (1/0/2) | 2/15 (1/0/1) | 4/15 (1/1/2) |
 | phase2_play_mpc | not run | not run | 1/15 (0/0/1) | 0/15 (0/0/0) |
+
+## FINAL 30-trial cells (10 held-out starts × 3 goals, 120 actions)
+
+| policy | 004_sugar_box | 013_apple | 040_large_marker | 030_fork | total |
+|---|---|---|---|---|---|
+| skill_random | 2/30 (0/0/2) | 1/30 (0/0/1) | 1/30 (1/0/0) | 2/30 (0/1/1) | 6/120 |
+| skill_template | 5/30 (0/0/5) | 4/30 (2/0/2) | 6/30 (1/0/5) | 4/30 (1/0/3) | 19/120 |
+| skill_big | 2/30 (0/0/2) | 5/30 (3/0/2) | 10/30 (4/0/6) | 6/30 (3/0/3) | 23/120 |
+| hyb_big | 4/30 (2/0/2) | 5/30 (3/0/2) | 6/30 (1/0/5) | 6/30 (1/2/3) | 21/120 |
+| skill_oracle | 7/30 (0/1/6) | 11/30 (5/1/5) | 9/30 (1/1/7) | 9/30 (3/1/5) | 36/120 |
+
+## action-budget ceiling: 200 actions (5 starts × 3 goals)
+
+| policy | 004_sugar_box | 013_apple | 040_large_marker | 030_fork | total |
+|---|---|---|---|---|---|
+| skill_template | 3/15 (1/0/2) | 4/15 (2/0/2) | 4/15 (1/0/3) | 3/15 (1/0/2) | 14/60 |
+| hyb_big | 1/15 (0/0/1) | 8/15 (4/0/4) | 5/15 (2/0/3) | 5/15 (2/1/2) | 19/60 |
+| skill_oracle | 6/15 (1/0/5) | 7/15 (4/0/3) | 9/15 (2/2/5) | 9/15 (3/3/3) | 31/60 |
+
+## Zero-shot CONTROL on unseen effectors (15 trials per cell, 120 actions)
+
+| policy | 009_gelatin_box | 057_racquetball | 043_phillips_screwdriver | 007_tuna_fish_can | 037_scissors | total |
+|---|---|---|---|---|---|---|
+| skill_template | 3/15 | 5/15 | 4/15 | 3/15 | 2/15 | 17/75 |
+| skill_bigc | 2/15 | 5/15 | 4/15 | 4/15 | 4/15 | 19/75 |
+| hyb_bigc | 3/15 | 4/15 | 6/15 | 4/15 | 3/15 | 20/75 |
+| skill_oracle | 1/15 | 3/15 | 5/15 | 1/15 | 5/15 | 15/75 |
 
 ### Earlier evaluation versions — v1 planner (before the yaw-oriented primitive mix; generator v3)
 
@@ -40,18 +73,18 @@
 | model | transitions | members × width | steps | held-out rot° @1/5/10/15 | persistence @5/15 |
 |---|---|---|---|---|---|
 | p2 | 59171 | 5 × 256 | 1500 | 0.7 / 3.2 / 6.0 / 8.6 | 3.1 / 7.2 |
-| big | partial | | | | |
-| mid | partial | | | | |
-| bigc | not_run | | | | |
+| big | 150755 | 7 × 384 | 4000 | 0.5 / 2.8 / 5.8 / 9.3 | 4.2 / 12.5 |
+| mid | 150755 | 5 × 256 | 4000 | 0.6 / 3.3 / 6.5 / 10.4 | 4.2 / 12.5 |
+| bigc | 203744 | 7 × 384 | 1500 | 0.7 / 3.2 / 5.8 / 9.4 | 5.5 / 13.9 |
 
 ## Flip recall on the held-out test pass B23 (16-step open-loop, contact-constrained TCP)
 
 | model | windows (flip / no flip) | recall mean traj. | recall majority | any member | FPR | error at flips ° | error no flip ° | persistence at flips ° |
 |---|---|---|---|---|---|---|---|---|
-| p2 | not run | | | | | | | |
-| big | not run | | | | | | | |
-| mid | not run | | | | | | | |
-| bigc | not run | | | | | | | |
+| p2 | 145 / 605 | 53 % | 57 % | 82 % | 6 % | 39 | 15 | 59 |
+| big | 145 / 605 | 70 % | 68 % | 85 % | 6 % | 33 | 14 | 59 |
+| mid | 145 / 605 | 66 % | 64 % | 79 % | 6 % | 35 | 16 | 59 |
+| bigc | 145 / 605 | 75 % | 74 % | 88 % | 6 % | 32 | 14 | 59 |
 
 ## Play passes (flips per 4 000 ticks; press-drag started / completed / flips)
 
@@ -83,8 +116,8 @@
 | 7 044_flat_screwdriver | P2 wm_guided | 6 | None | 50 % | 419 | 162 | 4.8 | 0/15 |
 | 7 044_flat_screwdriver | P2 archive_guided | 5 | None | 44 % | 405 | 116 | 3.1 | 0/15 |
 | 7 044_flat_screwdriver | P2 full (sequence) | 4 | None | 46 % | 405 | 69 | — | 0/15 |
-| 15 030_fork | 2.1 independent | 25 | 0 | 34 % | 368 | 41 | — | not run |
-| 15 030_fork | 2.1 guided_v2 | 19 | 0 | 40 % | 385 | 64 | — | not run |
+| 15 030_fork | 2.1 independent | 25 | 0 | 34 % | 368 | 41 | 2.8 | 0/15 |
+| 15 030_fork | 2.1 guided_v2 | 19 | 0 | 40 % | 385 | 64 | 2.7 | 1/15 |
 | 15 030_fork | P2 independent | 14 | None | 43 % | 503 | 240 | 4.5 | 0/15 |
 | 15 030_fork | P2 wm_guided | 10 | None | 44 % | 447 | 190 | 3.8 | 0/15 |
 | 15 030_fork | P2 archive_guided | 3 | None | 33 % | 368 | 45 | 3.6 | 0/15 |

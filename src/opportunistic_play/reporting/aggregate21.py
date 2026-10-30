@@ -14,7 +14,7 @@ from opportunistic_play.reporting.build_site import poster, render_panels, web_v
 
 OUT = REPO / "results" / "oplay21"; P2 = REPO / "results" / "oplay2"; SITE = REPO / "artifacts" / "cross-effector-wm-2-1"
 EVAL_EFFS = ["004_sugar_box", "013_apple", "040_large_marker", "030_fork"]
-POLICIES = ["skill_random", "skill_template", "skill_oracle", "skill_p2wm", "skill_mid", "skill_big", "skill_bigc", "hyb_p2wm", "hyb_mid", "hyb_big"]
+POLICIES = ["skill_random", "skill_template", "skill_oracle", "skill_p2wm", "skill_mid", "skill_big", "skill_bigc", "hyb_p2wm", "hyb_mid", "hyb_big", "hyb_bigc", "pa_mean", "pa_nopess_noU", "pa_hyb_w05", "pa_hyb_w2", "pa_hyb_mean"]
 
 
 def _load(p: Path):
@@ -86,6 +86,10 @@ def aggregate21(do_video=True):
     ev["phase2_play_mpc"] = base
     M["evals"] = ev
     M["evals_v0"] = {pol: {e: eval_brief(OUT / "eval_v0" / pol / e) for e in EVAL_EFFS} for pol in ("skill_random", "skill_template", "skill_p2wm", "skill_oracle")}
+    M["evals10"] = {pol: {e: eval_brief(OUT / "eval10" / pol / e) for e in EVAL_EFFS} for pol in ("skill_random", "skill_template", "skill_big", "hyb_big", "skill_oracle")}
+    M["evals200"] = {pol: {e: eval_brief(OUT / "eval200" / pol / e) for e in EVAL_EFFS} for pol in ("skill_template", "hyb_big", "skill_oracle")}
+    OODE = split["ood_familiar"] + split["ood_novel"]
+    M["evals_ood"] = {pol: {e: eval_brief(OUT / "eval_ood" / pol / e) for e in OODE} for pol in ("skill_template", "skill_bigc", "hyb_bigc", "skill_oracle")}
     M["evals_v1"] = {pol: {e: eval_brief(OUT / "eval_v1" / pol / e) for e in EVAL_EFFS} for pol in ("skill_random", "skill_template", "skill_p2wm", "skill_oracle", "hyb_p2wm")}
     # ---- transfer arms (2.1) and Phase 2 arms at the same positions
     tr = {}
@@ -121,12 +125,30 @@ def aggregate21(do_video=True):
                     p = poster(w, w.with_suffix(".jpg"))
                     media["play_videos"].append(dict(effector=e, src=f"assets/videos/{w.name}", poster=f"assets/videos/{p.name}" if p else None, flips=best[0],
                                                      caption=f"{e}: goal-free play (Phase 2.1 generator, pass {best[2]}), {best[0]} flips in this episode, real physics"))
+        # step-assisted flips: clips cut around measured flips that happened while the object touched the step (found by scanning the logs)
+        import subprocess
+        saf = _load(OUT / "diag" / "step_assisted_flips.json") or []
+        media["step_flip_videos"] = []; seen = set()
+        for rec in saf:
+            if rec["effector"] in seen or len(media["step_flip_videos"]) >= 8:
+                continue
+            t = rec["ticks"][0]; src = Path(rec["video"]); dst = VID / f"stepflip_{rec['effector']}.mp4"
+            if not dst.exists():
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(0, t - 45) / 10:.1f}", "-i", str(src), "-t", "7", "-vf", "scale='min(640,iw)':-2", "-c:v", "libx264", "-crf", "30", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", str(dst)], check=False)
+            if dst.exists():
+                seen.add(rec["effector"]); media["step_flip_videos"].append(dict(src=f"assets/videos/{dst.name}", caption=f"{rec['effector']}: flip while the cube touches the step (goal-free play, pass {rec['pass_']}, tick {t}), real physics"))
+        M["step_assisted_flips"] = dict(n_episodes_with_video=len(saf), by_pass={tag: int(sum(v.get("step_flips") or 0 for v in d.values())) for tag, d in data.items()}, total_flips_by_pass={tag: int(sum(v.get("flips") or 0 for v in d.values())) for tag, d in data.items()})
         for pv in sorted((OUT / "diag").glob("prim_*.mp4")):
             w = web_video(pv, VID / pv.name)
             if w:
                 media["primitive_videos"].append(dict(src=f"assets/videos/{w.name}", caption=f"primitive unit test {pv.stem.replace('prim_', '').replace('_', ' ')}: closed-loop execution from starts near the step, real physics"))
-        for pol in POLICIES + ["transfer"]:
-            cells = [(e, (OUT / "eval" / pol / e) if (OUT / "eval" / pol / e / "eval.json").exists() else (OUT / "eval_v1" / pol / e)) for e in EVAL_EFFS] if pol != "transfer" else [(f"{k}/{a}", OUT / "abl" / k / a.split(" ", 1)[1] / "eval") for k, v in tr.items() for a in v["arms"] if a.startswith("2.1")]
+        for pol in POLICIES + ["transfer"] + [f"f10:{p}" for p in ("skill_random", "skill_template", "skill_big", "hyb_big", "skill_oracle")] + [f"ood:{p}" for p in ("hyb_bigc", "skill_bigc", "skill_template", "skill_oracle")]:
+            if pol.startswith("ood:"):
+                cells = [(e, OUT / "eval_ood" / pol[4:] / e) for e in split["ood_familiar"] + split["ood_novel"]]
+            elif pol.startswith("f10:"):
+                cells = [(e, OUT / "eval10" / pol[4:] / e) for e in EVAL_EFFS]
+            else:
+                cells = [(e, (OUT / "eval" / pol / e) if (OUT / "eval" / pol / e / "eval.json").exists() else (OUT / "eval_v1" / pol / e)) for e in EVAL_EFFS] if pol != "transfer" else [(f"{k}/{a}", OUT / "abl" / k / a.split(" ", 1)[1] / "eval") for k, v in tr.items() for a in v["arms"] if a.startswith("2.1")]
             for e, evd in cells:
                 if not (evd / "eval.json").exists():
                     continue
@@ -134,10 +156,10 @@ def aggregate21(do_video=True):
                 for t in ej["trials"]:
                     pvf = evd / "video" / f"trial{t['trial']:02d}_{t['goal_class']}_panel.mp4"
                     if pvf.exists():
-                        w = web_video(pvf, VID / f"panel21_{pol}_{e.replace('/', '_').replace(' ', '_')}_t{t['trial']:02d}.mp4")
+                        w = web_video(pvf, VID / f"panel21_{pol.replace(':', '_')}_{e.replace('/', '_').replace(' ', '_')}_t{t['trial']:02d}.mp4")
                         if w:
                             clips.append(dict(src=f"assets/videos/{w.name}", success=t["success30"], goal=t["goal_class"], th0=t["th0_deg"], th_final=t["th_final_deg"],
-                                              caption=f"{pol} · {e}: {t['goal_class']}, {t['th0_deg']:.0f} -> {t['th_final_deg']:.0f} deg ({'success' if t['success30'] else 'failure'}), real physics"))
+                                              caption=f"{('UNSEEN effector, zero-shot · ' + pol[4:]) if pol.startswith('ood:') else ('30-trial cell · ' + pol[4:]) if pol.startswith('f10:') else pol} · {e}: {t['goal_class']}, {t['th0_deg']:.0f} -> {t['th_final_deg']:.0f} deg ({'success' if t['success30'] else 'failure'}), real physics"))
                 media["panel_videos"][f"{pol}/{e}"] = clips
     (SITE / "data").mkdir(parents=True, exist_ok=True)
     dump_json(M, SITE / "data" / "metrics.json")

@@ -36,7 +36,7 @@ details.more{border-left:2px solid var(--line);padding:4px 12px;margin:8px 0;col
   </div>
 </section>
 <section id="verdict"><div class="eyebrow">Executive verdict (measured, updates every 30 min)</div><h2>What changed and what it bought</h2>
-  <div class="three" id="verdict-cards"></div>
+  <div class="three" id="verdict-cards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"></div>
   <p class="note" id="verdict-note"></p>
 </section>
 <section id="diagnosis"><div class="eyebrow">Diagnosis of the Phase 2 failure (1 success in 60 learned-model trials)</div><h2>Where the loss was</h2>
@@ -58,6 +58,8 @@ details.more{border-left:2px solid var(--line);padding:4px 12px;margin:8px 0;col
 <section id="control"><div class="eyebrow">Control</div><h2>Closed-loop success with primitive-level MPC</h2>
   <p class="lead">Success = goal orientation error ≤ 30° held for 3 ticks, 5 held-out starts × 3 goal classes = 15 trials per cell, 120 actions, real physics. Bars are measured cells; missing cells say so.</p>
   <div class="two"><div><div class="chart" id="sr-chart"></div><p class="note" id="sr-cap"></p></div><div class="tbl" id="sr-table"></div></div>
+  <h3 style="margin-top:22px">Final 30-trial cells (10 held-out starts × 3 goals) and the action-budget ceiling</h3>
+  <div class="two"><div><div class="chart" id="sr10-chart"></div><p class="note" id="sr10-cap"></p></div><div class="tbl" id="sr10-table"></div></div>
   <h3 style="margin-top:22px">Trials (PlayPolicy-style panels: scene, goal vs current cube, error curve)</h3>
   <div class="media-grid wide" id="panel-videos"></div>
 </section>
@@ -65,12 +67,17 @@ details.more{border-left:2px solid var(--line);padding:4px 12px;margin:8px 0;col
   <div class="two"><div><div class="chart" id="fr-chart"></div><p class="note" id="fr-cap"></p></div><div class="tbl" id="model-table"></div></div>
   <h3 style="margin-top:22px">Unseen effectors (zero-shot prediction on test-only play)</h3>
   <div class="tbl" id="ood-table"></div>
+  <h3 style="margin-top:22px">Unseen effectors: zero-shot CONTROL (15 trials per cell; Phase 2 zero-shot MPC was 1 / 1 / 0 / 0 / 0 of 15)</h3>
+  <div class="tbl" id="oodc-table"></div>
 </section>
 <section id="play"><div class="eyebrow">Play</div><h2>Data volume, flips and fixture use per effector</h2>
   <div class="two"><div><div class="chart" id="play-chart"></div><p class="note" id="play-cap"></p></div><div class="tbl" id="play-table"></div></div>
   <h3 style="margin-top:22px">Primitive unit tests (closed-loop, starts near the step)</h3>
   <div class="tbl" id="prim-table"></div>
   <div class="media-grid" id="prim-videos" style="margin-top:12px"></div>
+  <h3 style="margin-top:22px">Step-assisted flips in play (measured: flip while the cube touches the step)</h3>
+  <p class="note" id="stepflip-cap"></p>
+  <div class="media-grid" id="stepflip-videos"></div>
   <h3 style="margin-top:22px">Play clips (episode with the most flips per effector)</h3>
   <div class="media-grid" id="play-videos"></div>
 </section>
@@ -97,7 +104,7 @@ function bars(host,labels,series,yl,ymaxFixed){const W=560,H=270,x0=46,y0=12,x1=
  const gw=(x1-x0)/labels.length;labels.forEach((l,i)=>{s.append(S('text',{x:x0+gw*(i+.5),y:y1+14,'text-anchor':'middle','font-size':'10'},l));series.forEach((se,j)=>{const bw=(gw-8)/series.length;const v=se.vals[i];if(v==null){s.append(S('text',{x:x0+gw*i+4+j*bw+bw/2,y:y1-4,'text-anchor':'middle','font-size':'8',fill:'var(--muted)'},'n/r'));return;}const r=S('rect',{x:x0+gw*i+4+j*bw,y:Y(v),width:Math.max(1,bw-2),height:y1-Y(v),fill:se.color,rx:2});r.append(S('title',{},`${l} · ${se.name}: ${v}`));s.append(r);});});
  s.append(S('text',{x:12,y:(y0+y1)/2,'text-anchor':'middle',transform:`rotate(-90 12 ${(y0+y1)/2})`},yl));host.innerHTML='';host.append(s);const lg=el('div',{class:'legend'});series.forEach(se=>lg.append(el('span',{},el('i',{style:'background:'+se.color}),se.name)));host.append(lg);}
 const EFFS=['004_sugar_box','013_apple','040_large_marker','030_fork'];const short=e=>e.replace(/^\d+_|-a/g,'').replace(/_/g,' ');
-const POL=[['skill_random','random primitive (no model)','var(--grey)'],['skill_template','template only (no model)','var(--warn)'],['skill_p2wm','skill-MPC · Phase 2 model','var(--purple)'],['skill_mid','skill-MPC · mid model (pooled data)','var(--teal)'],['skill_big','skill-MPC · big model (pooled data)','var(--accent)'],['skill_bigc','skill-MPC · big model + pass C fine-tune','var(--teal)'],['hyb_p2wm','hybrid (model + template prior) · Phase 2 model','var(--purple)'],['hyb_mid','hybrid · mid model','var(--teal)'],['hyb_big','hybrid · big model','var(--accent)'],['skill_oracle','oracle (simulator selects)','var(--good)'],['phase2_play_mpc','Phase 2 play-proposal MPC','var(--orange)']];
+const POL=[['skill_random','random primitive (no model)','var(--grey)'],['skill_template','template only (no model)','var(--warn)'],['skill_p2wm','skill-MPC · Phase 2 model','var(--purple)'],['skill_mid','skill-MPC · mid model (pooled data)','var(--teal)'],['skill_big','skill-MPC · big model (pooled data)','var(--accent)'],['skill_bigc','skill-MPC · big model + pass C fine-tune','var(--teal)'],['hyb_p2wm','hybrid (model + template prior) · Phase 2 model','var(--purple)'],['hyb_mid','hybrid · mid model','var(--teal)'],['hyb_big','hybrid · big model','var(--accent)'],['hyb_bigc','hybrid · big + pass C','var(--teal)'],['skill_oracle','oracle (simulator selects)','var(--good)'],['phase2_play_mpc','Phase 2 play-proposal MPC','var(--orange)']];
 // ---- control
 const ev=M.evals||{};const srSeries=POL.map(([k,n,c])=>({name:n,color:c,vals:EFFS.map(e=>{const x=(ev[k]||{})[e];return x&&x.status==='done'?Math.round(100*x.summary.overall.sr30):null;})}));
 bars($('#sr-chart'),EFFS.map(short),srSeries,'success rate @30° (%)',100);
@@ -105,6 +112,15 @@ $('#sr-cap').textContent='Per effector and policy; 15 trials per cell (Wilson 95
 const st=el('table',{});st.append(el('tr',{},...['policy','effector','SR@30°','yaw90','yaw180','flip90','median best °','aborts','primitives chosen'].map((h,i)=>el('th',{class:i>1?'num':''},h))));
 for(const[k,n]of POL){for(const e of EFFS){const x=(ev[k]||{})[e];if(!x||x.status!=='done'){st.append(el('tr',{},el('td',{},n),el('td',{},short(e)),el('td',{class:'num',colspan:'7'},el('span',{class:'pill notrun'},'not run'))));continue;}const o=x.summary.overall,g=x.summary.by_goal;st.append(el('tr',{},el('td',{},n),el('td',{},short(e)),el('td',{class:'num'},`${o.k30}/${o.n}`),el('td',{class:'num'},`${g.yaw90.k30}/${g.yaw90.n}`),el('td',{class:'num'},`${g.yaw180.k30}/${g.yaw180.n}`),el('td',{class:'num'},`${g.flip90.k30}/${g.flip90.n}`),el('td',{class:'num'},fmt(o.median_best_deg,0)),el('td',{class:'num'},x.n_aborts!=null?x.n_aborts:'—'),el('td',{class:'num'},Object.entries(x.families||{}).map(([f,c])=>`${f} ${c}`).join(', ')||'—')));}}
 $('#sr-table').append(st);
+// ---- 30-trial cells + 200-action ceiling
+const E10=M.evals10||{};const E200=M.evals200||{};const P10=[['skill_random','random primitive','var(--grey)'],['skill_template','template only','var(--warn)'],['skill_big','skill-MPC · big model','var(--accent)'],['hyb_big','hybrid · big model','var(--teal)'],['skill_oracle','oracle','var(--good)']];
+const tot=(E,k)=>{let a=0,n=0;for(const e of EFFS){const x=(E[k]||{})[e];if(x&&x.status==='done'){a+=x.summary.overall.k30;n+=x.summary.overall.n;}}return n?[a,n]:null;};
+bars($('#sr10-chart'),P10.map(p=>p[1]),[{name:'120 actions, 30 trials per effector (4 effectors)',color:'var(--accent)',vals:P10.map(([k])=>{const t=tot(E10,k);return t?Math.round(100*t[0]/t[1]):null;})},{name:'200 actions, 15 trials per effector',color:'var(--orange)',vals:P10.map(([k])=>{const t=tot(E200,k);return t?Math.round(100*t[0]/t[1]):null;})}],'success rate @30° (%)',100);
+$('#sr10-cap').textContent='Pooled over four effectors. The 30-trial cells use all ten held-out starts; the 200-action cells test whether the ceiling is set by the action budget.';
+const t10=el('table',{});t10.append(el('tr',{},...['policy','budget','pooled SR@30°','yaw90','yaw180','flip90',...EFFS.map(short)].map((h,i)=>el('th',{class:i>1?'num':''},h))));
+for(const[E,b]of[[E10,'120 × 30 trials'],[E200,'200 × 15 trials']]){for(const[k,n]of P10){const cells=E[k];if(!cells)continue;let a=0,nn=0,y=0,y2=0,f=0;const per=[];for(const e of EFFS){const x=cells[e];if(x&&x.status==='done'){a+=x.summary.overall.k30;nn+=x.summary.overall.n;y+=x.summary.by_goal.yaw90.k30;y2+=x.summary.by_goal.yaw180.k30;f+=x.summary.by_goal.flip90.k30;per.push(`${x.summary.overall.k30}/${x.summary.overall.n}`);}else per.push('not run');}
+ t10.append(el('tr',{},el('td',{},n),el('td',{},b),el('td',{class:'num'},nn?`${a}/${nn} (${Math.round(100*a/nn)} %)`:'not run'),el('td',{class:'num'},String(y)),el('td',{class:'num'},String(y2)),el('td',{class:'num'},String(f)),...per.map(v=>el('td',{class:'num'},v))));}}
+$('#sr10-table').append(t10);
 // ---- model
 const FR=M.flip_recall||{};const tests=FR.test||{};const names={p2:'Phase 2 model (59 k)',mid:'mid · pooled data',big:'big · pooled data',bigc:'big + pass C fine-tune'};
 const frLabels=['flip recall (mean traj.)','flip recall (majority)','false-positive rate','error at flips (°/10)','error no flip (°/10)'];
@@ -118,6 +134,9 @@ const ot=el('table',{});ot.append(el('tr',{},...['unseen effector','group','Phas
 for(const[o,v]of Object.entries(M.ood||{})){const grp=M.split.ood_novel.includes(o)?'novel shape':'familiar family';const r=k=>{const t=v[k]&&v[k].wm_test;return t?fmt(t.model.overall.rot_deg_h5.mean):'n/r';};const pers=v.p2&&v.p2.wm_test?fmt(v.p2.wm_test.persistence.rot_deg_h5):(v.p2_phase2?fmt(v.p2_phase2.persistence.rot_deg_h5):'—');const fr=k=>{const t=v[k]&&v[k].flip_recall&&v[k].flip_recall.projected;return t&&t.overall.n_flip?`${Math.round(100*t.overall.recall_mean)} % (${t.overall.n_flip})`:'—';};
  ot.append(el('tr',{},el('td',{},o),el('td',{},grp),el('td',{class:'num'},`${v.p2&&v.p2.wm_test?r('p2'):(v.p2_phase2?fmt(v.p2_phase2.model.overall.rot_deg_h5.mean):'n/r')} / ${pers}`),el('td',{class:'num'},r('mid')),el('td',{class:'num'},r('big')),el('td',{class:'num'},`${fr('p2')} / ${fr('mid')} / ${fr('big')}`)));}
 $('#ood-table').append(ot);
+const EO=M.evals_ood||{};const OODE=M.split.ood_familiar.concat(M.split.ood_novel);const oc=el('table',{});oc.append(el('tr',{},...['policy',...OODE,'total'].map((h,i)=>el('th',{class:i>0?'num':''},h))));
+for(const[k,n]of[['skill_template','template only'],['skill_bigc','skill-MPC · big + pass C'],['hyb_bigc','hybrid · big + pass C'],['skill_oracle','oracle']]){const cells=EO[k]||{};let a=0,nn=0;const per=OODE.map(e=>{const x=cells[e];if(x&&x.status==='done'){a+=x.summary.overall.k30;nn+=x.summary.overall.n;return `${x.summary.overall.k30}/${x.summary.overall.n}`;}return 'not run';});oc.append(el('tr',{},el('td',{},n),...per.map(v=>el('td',{class:'num'},v)),el('td',{class:'num'},nn?`${a}/${nn}`:'—')));}
+$('#oodc-table').append(oc);
 // ---- play
 const D=M.data||{};const seq=M.split.sequence;const passes=[['phase2','Phase 2 play','var(--purple)'],['a','pass A','var(--grey)'],['b22','pass B22','var(--teal)'],['c24','pass C24','var(--accent)']];
 bars($('#play-chart'),seq.map(short),passes.map(([k,n,c])=>({name:n+' flips / 4k ticks',color:c,vals:seq.map(e=>{const x=(D[k]||{})[e];return x&&x.status&&x.status!=='not_run'?x.flips:null;})})),'flips per 4 000 ticks');
@@ -128,6 +147,8 @@ $('#play-table').append(pt);
 const prt=el('table',{});prt.append(el('tr',{},...['primitive','effector','flips / attempts','mean max tilt °','mean step-contact ticks','max force N'].map((h,i)=>el('th',{class:i>1?'num':''},h))));
 for(const[k,rows]of Object.entries(M.primitive_tests||{})){if(!rows||!rows.length)continue;const parts=k.replace('prim_','').split('_ycb_');const fl=rows.filter(r=>r.flip).length;prt.append(el('tr',{},el('td',{},parts[0].replace('_',' ')),el('td',{},parts[1]),el('td',{class:'num'},`${fl} / ${rows.length}`),el('td',{class:'num'},fmt(rows.reduce((a,r)=>a+(r.tilt_max||0),0)/rows.length,0)),el('td',{class:'num'},fmt(rows.reduce((a,r)=>a+(r.step_ticks||0),0)/rows.length,0)),el('td',{class:'num'},fmt(Math.max(...rows.map(r=>r.fmax||0)),0))));}
 $('#prim-table').append(prt);
+const SF=M.step_assisted_flips;if(SF){$('#stepflip-cap').textContent=`Flips with step contact per pass (all 15 effectors, 4 000 ticks each): ${Object.entries(SF.by_pass).filter(([k])=>k!=='phase2').map(([k,v])=>`${k}: ${v} of ${SF.total_flips_by_pass[k]} flips`).join(' · ')} (Phase 2 did not log this statistic).`;}
+for(const v of MD.step_flip_videos||[])$('#stepflip-videos').append(el('figure',{},el('video',{src:v.src,controls:'',muted:'',loop:'',playsinline:'',preload:'metadata'}),el('figcaption',{},el('span',{class:'pill real'},'real physics'),' ',v.caption)));
 for(const v of MD.primitive_videos||[])$('#prim-videos').append(el('figure',{},el('video',{src:v.src,controls:'',muted:'',loop:'',playsinline:'',preload:'metadata'}),el('figcaption',{},el('span',{class:'pill real'},'real physics'),' ',v.caption)));
 for(const v of MD.play_videos||[])$('#play-videos').append(el('figure',{},el('video',{src:v.src,poster:v.poster||'',controls:'',muted:'',loop:'',playsinline:'',preload:'metadata'}),el('figcaption',{},el('span',{class:'pill real'},'real physics'),' ',v.caption)));
 // ---- panels
@@ -141,12 +162,15 @@ for(const[k,v]of Object.entries(M.transfer||{})){for(const[arm,a]of Object.entri
 $('#tr-table').append(tt);
 // ---- verdict cards (measured only)
 const V=$('#verdict-cards');const best=(k)=>EFFS.map(e=>{const x=(ev[k]||{})[e];return x&&x.status==='done'?`${short(e)} ${x.summary.overall.k30}/${x.summary.overall.n}`:null;}).filter(Boolean).join(', ')||'not run';
-V.append(el('div',{class:'card'},el('h4',{},'Control: skill-level MPC vs controls'),el('p',{class:'stat'},`big model: ${best('skill_big')} · mid: ${best('skill_mid')} · Phase 2 model: ${best('skill_p2wm')} · template: ${best('skill_template')} · random: ${best('skill_random')} · oracle: ${best('skill_oracle')} · Phase 2 play-proposal MPC: ${best('phase2_play_mpc')}`)));
+const T10=k=>{const t=tot(E10,k);return t?`${t[0]}/${t[1]}`:'not run';};const T200=k=>{const t=tot(E200,k);return t?`${t[0]}/${t[1]}`:'not run';};
+V.append(el('div',{class:'card'},el('h4',{},'Control (final 30-trial cells × 4 effectors, 120 actions)'),el('p',{class:'stat'},`skill-MPC big model ${T10('skill_big')} · hybrid (model + template prior) ${T10('hyb_big')} · template only ${T10('skill_template')} · random primitive ${T10('skill_random')} · oracle ${T10('skill_oracle')} · Phase 2 learned-model MPC was 1/60. With 200 actions: oracle ${T200('skill_oracle')}, hybrid ${T200('hyb_big')}, template ${T200('skill_template')}.`)));
+const TO=k=>{let a=0,n=0;for(const e of OODE){const x=(EO[k]||{})[e];if(x&&x.status==='done'){a+=x.summary.overall.k30;n+=x.summary.overall.n;}}return n?`${a}/${n}`:'not run';};
+V.append(el('div',{class:'card'},el('h4',{},'Zero-shot control on five unseen effectors'),el('p',{class:'stat'},`hybrid big+C ${TO('hyb_bigc')} · model-only ${TO('skill_bigc')} · template ${TO('skill_template')} · oracle ${TO('skill_oracle')} · Phase 2 zero-shot MPC: 2/75. 60-trial development cells (4 training effectors): big ${best('skill_big')}; big+C hybrid ${best('hyb_bigc')}; Phase 2 model ${best('skill_p2wm')}.`)));
 const tb=tests.big&&tests.big.projected?tests.big.projected.overall:null,tp=tests.p2&&tests.p2.projected?tests.p2.projected.overall:null,tm=tests.mid&&tests.mid.projected?tests.mid.projected.overall:null;
 V.append(el('div',{class:'card'},el('h4',{},'Model: flip recall on the held-out test pass'),el('p',{class:'stat'},tp?`Phase 2 model ${Math.round(100*tp.recall_mean)} % (error at flips ${fmt(tp.err_flip_deg,0)}°)${tm?` · mid ${Math.round(100*tm.recall_mean)} % (${fmt(tm.err_flip_deg,0)}°)`:''}${tb?` · big ${Math.round(100*tb.recall_mean)} % (${fmt(tb.err_flip_deg,0)}°)`:' · big/mid: training'} · persistence ${fmt(tp.persist_err_flip_deg,0)}°`:'test diagnostics not run yet')));
 const trs=Object.values(M.transfer||{}).flatMap(v=>Object.entries(v.arms).filter(([a])=>a.startsWith('2.1')).map(([a,x])=>x.play.status&&x.play.status!=='not_run'?`${short(v.effector)} ${a.slice(4)}: ${x.play.flips} flips, ${(x.play.own||{}).step_events_eff||0} step events${x.eval&&x.eval.status==='done'?`, MPC ${x.eval.summary.overall.k30}/${x.eval.summary.overall.n}`:''}`:null).filter(Boolean));
 V.append(el('div',{class:'card'},el('h4',{},'Transfer: matched-budget arms'),el('p',{class:'stat'},trs.length?trs.join(' · '):'arms not finished yet')));
-$('#verdict-note').textContent='Negative results kept: pushing the cube against the 15 mm step makes it climb rather than tip (0/6 flips in the unit test), so the step-assisted flip is a press-drag toward the fixture, not a push.';
+$('#verdict-note').textContent='What produced the gain, in order: primitive set + execution reliability and primitive-level planning (oracle ceiling 30–52 %), pooled play data and model capacity (test flip recall 53 → 75 %, model-only success 4 → 10 of 60 and 23 of 120), the contact-constrained rollout TCP. Pessimistic scoring did not help. Negative results kept: the knowledge-guided transfer term still gives no exploration gain over independent play; pushing the cube against the 15 mm step makes it climb rather than tip (0/6), so the step-assisted flip is a press-drag toward the fixture; yaw-180 goals stay mostly out of reach for every selector.';
 $('#runs-list').textContent=`Commit ${M.git_commit}. Evaluation cells: ${Object.entries(ev).map(([k,c])=>`${k} ${Object.values(c).filter(x=>x.status==='done').length}/4`).join(', ')}.`;
 })();
 </script>

@@ -15,6 +15,18 @@ for pol, cells in M["evals"].items():
         x = cells.get(e, {})
         row.append(f"{x['summary']['overall']['k30']}/{x['summary']['overall']['n']} ({x['summary']['by_goal']['yaw90']['k30']}/{x['summary']['by_goal']['yaw180']['k30']}/{x['summary']['by_goal']['flip90']['k30']})" if x.get("status") == "done" else "not run")
     print(f"| {pol} | " + " | ".join(row) + " |")
+for tag, title in (("evals10", "FINAL 30-trial cells (10 held-out starts × 3 goals, 120 actions)"), ("evals200", "action-budget ceiling: 200 actions (5 starts × 3 goals)")):
+    if M.get(tag):
+        print(f"\n## {title}\n\n| policy | " + " | ".join(EFFS) + " | total |\n|---|" + "---|" * (len(EFFS) + 1))
+        for pol, cells in M[tag].items():
+            k = sum(x["summary"]["overall"]["k30"] for x in cells.values() if x.get("status") == "done"); n = sum(x["summary"]["overall"]["n"] for x in cells.values() if x.get("status") == "done")
+            print(f"| {pol} | " + " | ".join((f"{x['summary']['overall']['k30']}/{x['summary']['overall']['n']} ({x['summary']['by_goal']['yaw90']['k30']}/{x['summary']['by_goal']['yaw180']['k30']}/{x['summary']['by_goal']['flip90']['k30']})" if x.get("status") == "done" else "not run") for x in (cells.get(e, {}) for e in EFFS)) + f" | {k}/{n} |")
+if M.get("evals_ood"):
+    OODE = M["split"]["ood_familiar"] + M["split"]["ood_novel"]
+    print("\n## Zero-shot CONTROL on unseen effectors (15 trials per cell, 120 actions)\n\n| policy | " + " | ".join(OODE) + " | total |\n|---|" + "---|" * (len(OODE) + 1))
+    for pol, cells in M["evals_ood"].items():
+        k = sum(x["summary"]["overall"]["k30"] for x in cells.values() if x.get("status") == "done"); n = sum(x["summary"]["overall"]["n"] for x in cells.values() if x.get("status") == "done")
+        print(f"| {pol} | " + " | ".join((f"{x['summary']['overall']['k30']}/{x['summary']['overall']['n']}" if x.get("status") == "done" else "not run") for x in (cells.get(e, {}) for e in OODE)) + f" | {k}/{n} |")
 for tag, title in (("evals_v1", "v1 planner (before the yaw-oriented primitive mix; generator v3)"), ("evals_v0", "v0 (generator before the edge-press fix)")):
     if M.get(tag):
         print(f"\n### Earlier evaluation versions — {title}\n\n| policy | " + " | ".join(EFFS) + " |\n|---|" + "---|" * len(EFFS))
