@@ -64,14 +64,14 @@ details.more{border-left:2px solid var(--line);padding:4px 12px;margin:8px 0;col
   <div class="media-grid wide" id="panel-videos"></div>
 </section>
 <section id="planning"><div class="eyebrow">Planning</div><h2>What the planner sees at each decision</h2>
-  <p class="lead">At every decision the skill-level MPC draws proposals (whole primitives from the play generator), predicts the error-to-goal curve of each one with the shared world model over its 30-tick contact phase, scores them (pessimistic member cost, uncertainty, no-progress and proximity terms), and executes the lowest-cost proposal as a persistent intention until it completes, stalls, times out or its prediction is violated by more than 25°. The panels below are exactly that record for recorded trials (5 held-out starts × 3 goals per cell, 120 actions): no number is estimated.</p>
+  <p class="lead">At every decision the skill-level MPC draws proposals (whole primitives from the play generator), predicts the error-to-goal curve of each one with the shared world model over its 30-tick contact phase, scores them (pessimistic member cost, uncertainty, no-progress and proximity terms), and executes the lowest-cost proposal as a persistent intention until it completes, stalls, times out or its prediction is violated by more than 25°. The videos below replay exactly that record for recorded trials (5 held-out starts × 3 goals per cell, 120 actions): left the simulator, then the goal and current cube, right the planning plot, which pauses at every replan to show the proposals being scored. No number is estimated.</p>
   <div class="legend"><span><i style="background:var(--ink)"></i>realised error so far</span><span><i style="background:var(--ink);opacity:.5"></i>realised after the decision (dotted)</span><span><i style="background:#c9871f"></i>proposals, predicted error (dark = low cost, light = high cost)</span><span><i style="background:var(--accent)"></i>picked proposal and its executed window (shaded)</span><span><i style="background:var(--good)"></i>success band ≤ 30°</span></div>
-  <p class="note">Predicted curves cover the contact phase of a primitive; the free-space navigation that precedes it is not modelled and is shown by drawing the curves from the tick at which the picked primitive actually reached its pre-contact pose. For the oracle selector the "predictions" are closed-loop outcomes of each proposal in a copy of the simulator, so they are what really happens, not a model estimate. The bars on the right are the costs of all proposals, sorted; the picked one is blue.</p>
+  <p class="note">Predicted curves cover the contact phase of a primitive; the free-space navigation that precedes it is not modelled and is shown by drawing the curves from the tick at which the picked primitive actually reached its pre-contact pose. For the oracle selector the "predictions" are closed-loop outcomes of each proposal in a copy of the simulator, so they are what really happens, not a model estimate. The bars on the right of each plot are the costs of all proposals, sorted; the picked one is blue. Playback is 8 frames per second for 10 simulated ticks per second, slightly slower than real time.</p>
   <h3 style="margin-top:18px">Highlights</h3>
-  <div class="media-grid wide" id="plan-highlights"></div>
-  <h3 style="margin-top:22px">Browse every recorded decision</h3>
+  <div id="plan-highlights" style="display:grid;gap:18px;max-width:1100px"></div>
+  <h3 style="margin-top:22px">Browse every recorded trial</h3>
   <div class="legend" style="gap:10px"><label>cell <select id="plan-cell"></select></label><label>trial <select id="plan-trial"></select></label><span class="note" id="plan-status"></span></div>
-  <div class="media-grid wide" id="plan-grid"></div>
+  <div id="plan-grid" style="max-width:1100px"></div>
   <h3 style="margin-top:22px">Can the picked proposal be trusted?</h3>
   <div class="two"><div><div class="chart" id="plan-scatter"></div><p class="note" id="plan-scatter-cap"></p></div><div class="tbl" id="plan-table"></div></div>
 </section>
@@ -190,53 +190,32 @@ if(PD&&PD.cells&&PD.cells.length){
   const DT=PD.dt_s||0.1;
   const ramp=t=>{const a=[0xa8,0x55,0x0a],b=[0xf5,0xd2,0x8a];return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`;};
   const polyline=(pts,attrs)=>S('polyline',Object.assign({points:pts.map(p=>`${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' '),fill:'none'},attrs));
-  function decisionPanel(cell,tr,d,di){
-    const W=560,H=260,x0=40,y0=24,x1=W-124,y1=H-36,sx0=x1+22,sx1=W-8;
-    const T=Math.max(tr.th.length-1,120)+(cell.horizon||30);const X=t=>x0+(x1-x0)*t/T,Y=v=>y1-(y1-y0)*Math.min(180,Math.max(0,v))/180;
-    const s=svg(W,H);
-    for(const v of [0,60,120,180]){s.append(S('line',{x1:x0,y1:Y(v),x2:x1,y2:Y(v),stroke:'var(--line)'}));s.append(S('text',{x:x0-5,y:Y(v)+4,'text-anchor':'end'},v+'°'));}
-    s.append(S('line',{x1:x0,y1:Y(30),x2:x1,y2:Y(30),stroke:'var(--good)','stroke-dasharray':'3 3'}));
-    for(let t=0;t<=T;t+=30)s.append(S('text',{x:X(t),y:y1+15,'text-anchor':'middle'},(t*DT).toFixed(0)+' s'));
-    s.append(S('text',{x:x1,y:y1+28,'text-anchor':'end'},'simulated time'));
-    const te=d.tick_end!=null?d.tick_end:(tr.th.length-1);
-    s.append(S('rect',{x:X(d.tick),y:y0,width:Math.max(1,X(te)-X(d.tick)),height:y1-y0,fill:'var(--accent)',opacity:.09}));
-    const shift=(d.ticks!=null&&d.core_ticks!=null)?Math.max(0,d.ticks-d.core_ticks):0;
-    const Js=d.cands.map(c=>c.J);const order=[...d.cands.keys()].sort((a,b)=>Js[a]-Js[b]);const rank={};order.forEach((i,r)=>rank[i]=r);const n=d.cands.length;
-    d.cands.forEach((c,i)=>{if(!c.th||i===d.k)return;s.append(polyline(c.th.map((v,j)=>[X(d.tick+shift+j),Y(v)]),{stroke:ramp(n>1?rank[i]/(n-1):0),'stroke-width':1,opacity:.85}));});
-    s.append(polyline(tr.th.slice(d.tick).map((v,j)=>[X(d.tick+j),Y(v)]),{stroke:'var(--ink)','stroke-width':1.4,'stroke-dasharray':'2 3',opacity:.55}));
-    s.append(polyline(tr.th.slice(0,d.tick+1).map((v,j)=>[X(j),Y(v)]),{stroke:'var(--ink)','stroke-width':2}));
-    const ch=d.cands[d.k];
-    if(ch.th)s.append(polyline(ch.th.map((v,j)=>[X(d.tick+shift+j),Y(v)]),{stroke:'var(--accent)','stroke-width':2.4}));
-    s.append(S('circle',{cx:X(d.tick),cy:Y(d.th_now),r:4,fill:'var(--ink)'}));
-    s.append(S('text',{x:x0,y:13,fill:'var(--ink)','font-weight':'600'},`decision ${di+1} · t = ${(d.tick*DT).toFixed(1)} s · ${n} proposals → ${ch.fam.replace('_',' ')} (J ${ch.J.toFixed(2)})`));
-    const lx=Math.min(X(d.tick)+4,x1-150);
-    s.append(S('text',{x:lx,y:y1-6,fill:'var(--accent)'},`executed ${((te-d.tick)*DT).toFixed(1)} s · ${d.end||'running at cut-off'}`));
-    const Jmax=Math.max(...Js),Jmin=Math.min(...Js),bw=(sx1-sx0)/n;const BY=j=>y1-(y1-y0)*j/(Jmax*1.05||1);
-    order.forEach((i,r)=>{const c=d.cands[i];s.append(S('rect',{x:sx0+r*bw,y:BY(c.J),width:Math.max(1,bw-1),height:y1-BY(c.J),fill:i===d.k?'var(--accent)':ramp(n>1?r/(n-1):0)}));});
-    s.append(S('text',{x:sx0,y:13},`cost J ${Jmin.toFixed(1)}–${Jmax.toFixed(1)}`));
-    s.append(S('text',{x:(sx0+sx1)/2,y:y1+15,'text-anchor':'middle'},'proposals, sorted'));
-    return s;
+  const famName=f=>f.replace('_',' ');
+  function trialCaption(cell,tr){
+    const ds=tr.decisions;let seq;
+    if(ds.length<=8){seq=ds.map(d=>{const c=d.cands[d.k];const te=d.tick_end;return `${famName(c.fam)}${te!=null?` (${((te-d.tick)*DT).toFixed(1)} s, ${d.end})`:' (running at cut-off)'}`;}).join(' → ');}
+    else{const f={};ds.forEach(d=>{const k=famName(d.cands[d.k].fam);f[k]=(f[k]||0)+1;});seq=Object.entries(f).map(([k,v])=>`${v}× ${k}`).join(', ');}
+    return `${cell.label} · ${short(cell.effector)} · trial ${tr.trial} · ${tr.goal} · ${tr.success?'success at tick '+tr.t_success:'failed'+(tr.reason?' · '+tr.reason:'')}. ${ds.length} decisions: ${seq}.`;
   }
-  function panelCaption(cell,tr,d,di){
-    const ch=d.cands[d.k];const te=d.tick_end;let pr='';
-    if(te!=null&&d.core_ticks&&ch.th&&d.th_end!=null){const p=ch.th[Math.min(d.core_ticks,ch.th.length)-1];pr=` ${cell.oracle?'Simulated':'Predicted'} error at the end of the executed window ${p.toFixed(0)}°, realised ${d.th_end.toFixed(0)}° (started at ${d.th_now.toFixed(0)}°).`;}
-    const fams={};d.cands.forEach(c=>fams[c.fam]=(fams[c.fam]||0)+1);
-    return `${cell.label} · ${short(cell.effector)} · trial ${tr.trial} (${tr.goal}${tr.success?', success at tick '+tr.t_success:', failed'+(tr.reason?' · '+tr.reason:'')}). Proposals: ${Object.entries(fams).map(([k,v])=>`${v} ${k.replace('_',' ')}`).join(', ')}.${pr}`;
+  function vidFig(cell,tr,extra){
+    const f=el('figure',{});
+    if(!tr.video){f.append(el('div',{class:'card'},'video not rendered yet for this trial'),el('figcaption',{},trialCaption(cell,tr)));return f;}
+    const v=el('video',{controls:'',preload:'none',playsinline:'',muted:'',loop:''});if(tr.poster)v.setAttribute('poster',tr.poster);v.append(el('source',{src:tr.video,type:'video/mp4'}));
+    f.append(v,el('figcaption',{},(extra?extra+' ':'')+trialCaption(cell,tr)));return f;
   }
-  function panelFig(cell,tr,d,di){const f=el('figure',{});const c=el('div',{class:'chart'});c.append(decisionPanel(cell,tr,d,di));f.append(c,el('figcaption',{},panelCaption(cell,tr,d,di)));return f;}
   const findCell=(pol,eff)=>PD.cells.find(c=>c.policy===pol&&c.effector===eff);
-  // highlights: successes of each selector, one informative failure (the first decision whose prediction was wrong by > 25° and aborted)
-  const HL=[['skill_big','013_apple',11,0],['skill_big','013_apple',12,4],['hyb_big','030_fork',2,2],['skill_oracle','013_apple',null,0],['skill_big','004_sugar_box',null,null]];
+  // highlights: a flip and a yaw success of the learned selector, a hybrid success, an oracle success, and the learned selector's worst mis-prediction
+  const HL=[['skill_big','013_apple',11,'Flip goal, learned model.'],['skill_big','013_apple',12,'Yaw goal, learned model.'],['hyb_big','030_fork',2,'Flip goal, hybrid selector.'],['skill_oracle','013_apple',null,'Oracle selector: proposal curves are simulated outcomes, so the picked curve is what happens.'],['skill_big','004_sugar_box','worst','Largest mis-prediction of an executed proposal (aborted when the prediction was violated by > 25°).']];
   const hh=$('#plan-highlights');
-  for(const [pol,eff,ti,di] of HL){const cell=findCell(pol,eff);if(!cell)continue;let tr=ti!=null?cell.trials.find(t=>t.trial===ti):cell.trials.find(t=>t.success);if(!tr)continue;
-    let dIdx=di;if(dIdx==null){dIdx=tr.decisions.findIndex(d=>d.end==='abort');if(dIdx<0)dIdx=0;}
-    if(pol==='skill_big'&&eff==='004_sugar_box'){let best=null;for(const t of cell.trials)for(const [j,d] of t.decisions.entries())if(d.end==='abort'&&(!best||Math.abs(d.th_end-d.th_now)>Math.abs(best[1].th_end-best[1].th_now)))best=[t,d,j];if(best){tr=best[0];dIdx=best[2];}}
-    const d=tr.decisions[dIdx];if(d)hh.append(panelFig(cell,tr,d,dIdx));}
-  // browser
+  for(const [pol,eff,ti,note] of HL){const cell=findCell(pol,eff);if(!cell)continue;let tr=null;
+    if(ti==='worst'){let best=null;for(const t of cell.trials)for(const d of t.decisions)if(d.end==='abort'&&d.th_end!=null&&(!best||Math.abs(d.th_end-d.th_now)>Math.abs(best[1].th_end-best[1].th_now)))best=[t,d];if(best)tr=best[0];}
+    else tr=ti!=null?cell.trials.find(t=>t.trial===ti):cell.trials.find(t=>t.success);
+    if(tr)hh.append(vidFig(cell,tr,note));}
+  // browser: one video per selected trial
   const sc=$('#plan-cell'),st=$('#plan-trial'),grid=$('#plan-grid');
   PD.cells.forEach((c,i)=>sc.append(el('option',{value:String(i)},`${c.label} · ${short(c.effector)} (${c.k30}/${c.n} success)`)));
   function fillTrials(){const c=PD.cells[+sc.value];st.innerHTML='';c.trials.forEach((t,i)=>st.append(el('option',{value:String(i)},`trial ${t.trial} · ${t.goal} · ${t.success?'success t='+t.t_success:'fail'+(t.reason?' ('+t.reason+')':'')} · ${t.decisions.length} decisions`)));const si=c.trials.findIndex(t=>t.success);st.value=String(si>=0?si:0);draw();}
-  function draw(){const c=PD.cells[+sc.value],t=c.trials[+st.value];grid.innerHTML='';const MAXP=8;t.decisions.slice(0,MAXP).forEach((d,i)=>grid.append(panelFig(c,t,d,i)));$('#plan-status').textContent=t.decisions.length>MAXP?`first ${MAXP} of ${t.decisions.length} decisions shown`:`${t.decisions.length} decisions`;}
+  function draw(){const c=PD.cells[+sc.value],t=c.trials[+st.value];grid.innerHTML='';grid.append(vidFig(c,t));$('#plan-status').textContent=`${c.trials.filter(t=>t.video).length} of ${c.trials.length} trials have a video`;}
   sc.onchange=fillTrials;st.onchange=draw;fillTrials();
   // scatter: chosen proposal, predicted vs realised error at the end of its executed window
   {const W=560,H=330,x0=46,y0=14,x1=W-12,y1=H-40;const s=svg(W,H);const X=v=>x0+(x1-x0)*v/180,Y=v=>y1-(y1-y0)*v/180;

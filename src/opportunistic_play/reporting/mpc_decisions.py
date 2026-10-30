@@ -8,12 +8,13 @@ import json, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-SRC = ROOT / "results/oplay21/mpc_plots"
+SRC = ROOT / "results/oplay21/mpc_plots_v"
+VID = ROOT / "artifacts/cross-effector-wm-2-1/assets/videos"
 OUT = ROOT / "artifacts/cross-effector-wm-2-1/data/mpc_decisions.json"
 LABEL = dict(skill_big="skill-MPC, big model", hyb_big="hybrid (model + template), big model", skill_oracle="oracle selector (closed-loop simulation)")
 
 
-def main(out=OUT):
+def main(out=OUT, video=True):
     cells = []
     for pol_dir in sorted(SRC.glob("*")):
         for eff_dir in sorted(pol_dir.glob("*")):
@@ -33,8 +34,18 @@ def main(out=OUT):
                     decs.append(dict(tick=d["tick"], tick_end=d.get("tick_end"), end=d.get("end"), k=d["k"], th_now=round(d["th_now"], 1), th_end=(round(d["th_end"], 1) if d.get("th_end") is not None else None),
                                      ticks=d.get("ticks"), core_ticks=d.get("core_ticks"), cands=cands))
                 if decs:
-                    trials.append(dict(trial=tr["trial"], goal=tr["goal_class"], th=[round(v, 1) for v in tr["th_hist"]], success=bool(e.get("success30")),
-                                       t_success=e.get("t_success30"), reason=e.get("reason"), n_aborts=e.get("n_aborts", 0), decisions=decs))
+                    rec = dict(trial=tr["trial"], goal=tr["goal_class"], th=[round(v, 1) for v in tr["th_hist"]], success=bool(e.get("success30")),
+                               t_success=e.get("t_success30"), reason=e.get("reason"), n_aborts=e.get("n_aborts", 0), decisions=decs)
+                    if video and e.get("video") and Path(e["video"]).exists():
+                        from opportunistic_play.reporting.build_site import poster, web_video
+                        from opportunistic_play.reporting.mpc_video import render
+                        src = eff_dir / "video" / f"trial{tr['trial']:02d}_{tr['goal_class']}_mpc.mp4"
+                        if not src.exists():
+                            render(eff_dir, tr["trial"], src, policy=pol_dir.name)
+                        w = web_video(src, VID / f"mpc_{pol_dir.name}_{eff_dir.name}_t{tr['trial']:02d}.mp4", max_w=1408)
+                        if w:
+                            rec["video"] = f"assets/videos/{w.name}"; pj = poster(w, w.with_suffix(".jpg"), t=0.4); rec["poster"] = f"assets/videos/{pj.name}" if pj else None
+                    trials.append(rec)
             if trials:
                 cells.append(dict(policy=pol_dir.name, label=LABEL.get(pol_dir.name, pol_dir.name), effector=eff_dir.name, n=len(by_trial),
                                   k30=sum(1 for t in by_trial.values() if t.get("success30")), trials=trials,
@@ -63,4 +74,4 @@ def main(out=OUT):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]) if len(sys.argv) > 1 else OUT)
+    main(OUT, video="--no-video" not in sys.argv)

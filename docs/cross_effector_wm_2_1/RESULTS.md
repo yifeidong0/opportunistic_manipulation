@@ -60,12 +60,14 @@ All numbers are measured; cells not finished are marked not run. Phase 1 / 2 res
   independent 25 / 34 % / 41, skill-MPC 1/15 vs 0/15. Generator v3 raised flips over the Phase 2 arms at both positions (9 → 31–33,
   14 → 19–25); the knowledge term itself still shows no consistent exploration gain (second negative result, kept).
 
-### 1.x Planner decision plots (recorded 2026-10-30 09:1x, `results/oplay21/mpc_plots`)
+### 1.x Planner decision videos (recorded 2026-10-30 09:1x–09:3x, `results/oplay21/mpc_plots_v`)
 Four cells were re-run with every decision recorded (5 held-out starts × 3 goals, 120 actions, no video): skill-MPC big on apple and
 sugar box, hybrid big on fork, oracle on apple. Per decision the record holds all proposals' predicted error-to-goal curves (member
 mean over the 30-tick contact phase; closed-loop simulated outcome for the oracle), their costs, the picked index and the executed
-window. The page section "Planning" draws them PlayPolicy-style (realised error, fan of proposals coloured by cost, picked proposal,
-executed window, sorted cost bars) with a browser over all 318 recorded decisions. Success counts of these re-runs: apple big 2/15,
+window. The page section "Planning" shows them as side-by-side videos (`reporting/mpc_video.py`: simulator clip of the executed
+actions, goal and current cube, animated planning plot that pauses at each replan with the fan of proposals coloured by cost, the
+picked proposal, its executed window and the sorted cost bars), 60 clips, one per recorded trial, plus a browser. The cells were
+re-run with per-tick frames and reproduced the earlier decision-only run exactly (same 318 decisions and summary numbers). Success counts of these re-runs: apple big 2/15,
 sugar box big 1/15, fork hybrid 5/15, apple oracle 6/15 (same protocol as the dev cells; they are extra samples, not replacements).
 
 Reliability of the picked proposal, measured at the end of the window it actually ran (decisions with contact only):
