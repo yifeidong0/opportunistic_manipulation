@@ -28,12 +28,12 @@ class SkillMPC:
     def __init__(self, wm, geometry, generator, archive, obj, step_geom, cfg=None, rng=None, mask_jaw=False, mode="model", env=None, record=False):
         self.wm, self.g, self.gen, self.archive, self.obj, self.step_geom = wm, geometry, generator, archive, obj, step_geom
         self.c = dict(DEFAULT, **(cfg or {})); self.rng = rng or np.random.default_rng(0); self.mask_jaw = mask_jaw; self.mode = mode
-        self.env = env; self.record = record; self.trace = []; self.intent = None; self.n_decisions = 0; self.n_aborts = 0
+        self.env = env; self.record = record; self.trace = []; self.intent = None; self.n_decisions = 0; self.n_aborts = 0; self.t = 0
         if mode == "model" and wm is not None and hasattr(wm, "tcp_mode"):
             wm.tcp_mode = self.c.get("tcp_mode", "projected")
 
     def reset(self):
-        self.intent = None; self.trace = []; self.n_decisions = 0; self.n_aborts = 0
+        self.intent = None; self.trace = []; self.n_decisions = 0; self.n_aborts = 0; self.t = 0
 
     # ------------------------------------------------------------------ candidate scoring
     def _expected_R(self, c, Rc):
@@ -169,6 +169,11 @@ class SkillMPC:
         return it["k"] == len(it["wps"]) - 1 and np.linalg.norm(m["tcp_p"] - it["wps"][-1][0]) < 0.012
 
     def plan(self, m, agg, modes, R_goal: R, eff_index=0):
+        acts, info = self._plan(m, agg, modes, R_goal, eff_index)
+        self.t += len(acts)                                   # env ticks issued so far (for recorded decision times)
+        return acts, info
+
+    def _plan(self, m, agg, modes, R_goal: R, eff_index=0):
         from opportunistic_play.contacts.extract import PAIR_IDX
         E = self.c["execute"]; Rc = wxyz_to_R(m["q"]); th_now = geodesic_deg(Rc, R_goal)
         in_c = bool(agg["active"][PAIR_IDX["robot"]])
@@ -199,7 +204,7 @@ class SkillMPC:
                 end = "goal"
             if end is not None:
                 if self.record:
-                    self.trace[-1]["end"] = end; self.trace[-1]["ticks"] = it["ticks"]; self.trace[-1]["th_end"] = float(th_now)
+                    self.trace[-1]["end"] = end; self.trace[-1]["ticks"] = it["ticks"]; self.trace[-1]["th_end"] = float(th_now); self.trace[-1]["tick_end"] = int(self.t); self.trace[-1]["core_ticks"] = int(it.get("core_ticks", 0))
                 self.intent = it = None
             else:
                 acts = cc["actions"][:E] if cc is not None else it["actions"][it["ticks"] - E: it["ticks"]]
@@ -218,8 +223,12 @@ class SkillMPC:
                   ticks=0, k=0, trail=[], actions=A[k], th_pred=info["th_pred"][k], dis=float(info["dis"][k]), J=float(J[k]))
         self.intent = it
         if self.record:
-            self.trace.append(dict(th_now=float(th_now), chosen=dict(family=c["family"], expected=c["expected"].get("kind"), J=it["J"], th_pred=(np.asarray(it["th_pred"]).tolist() if it["th_pred"] is not None else None), dis=it["dis"]),
-                                   candidates=[dict(family=cc["family"], expected=cc["expected"].get("kind"), J=float(J[i]), th_end=(float(info["th_pred"][i][-1]) if info["th_pred"][i] is not None else None)) for i, cc in enumerate(cands)]))
+            def _curve(x):
+                return None if x is None else [round(float(v), 2) for v in np.asarray(x).ravel()]
+            self.trace.append(dict(tick=int(self.t), th_now=float(th_now), k=k, chosen=dict(family=c["family"], expected=c["expected"].get("kind"), J=it["J"], th_pred=_curve(it["th_pred"]), dis=it["dis"]),
+                                   candidates=[dict(family=cc["family"], expected=cc["expected"].get("kind"), J=float(J[i]), n_nav=int(cc["meta"].get("n_nav", 0)) if cc["wps"] is not None else 0,
+                                                    th_end=(float(info["th_pred"][i][-1]) if info["th_pred"][i] is not None else None), th_pred=_curve(info["th_pred"][i]),
+                                                    dis=float(info["dis"][i])) for i, cc in enumerate(cands)]))
         it["ticks"] = 0
         acts = A[k][:E]
         return self._out(acts, it)

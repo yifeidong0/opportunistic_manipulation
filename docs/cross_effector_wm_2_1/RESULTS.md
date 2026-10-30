@@ -60,6 +60,28 @@ All numbers are measured; cells not finished are marked not run. Phase 1 / 2 res
   independent 25 / 34 % / 41, skill-MPC 1/15 vs 0/15. Generator v3 raised flips over the Phase 2 arms at both positions (9 → 31–33,
   14 → 19–25); the knowledge term itself still shows no consistent exploration gain (second negative result, kept).
 
+### 1.x Planner decision plots (recorded 2026-10-30 09:1x, `results/oplay21/mpc_plots`)
+Four cells were re-run with every decision recorded (5 held-out starts × 3 goals, 120 actions, no video): skill-MPC big on apple and
+sugar box, hybrid big on fork, oracle on apple. Per decision the record holds all proposals' predicted error-to-goal curves (member
+mean over the 30-tick contact phase; closed-loop simulated outcome for the oracle), their costs, the picked index and the executed
+window. The page section "Planning" draws them PlayPolicy-style (realised error, fan of proposals coloured by cost, picked proposal,
+executed window, sorted cost bars) with a browser over all 318 recorded decisions. Success counts of these re-runs: apple big 2/15,
+sugar box big 1/15, fork hybrid 5/15, apple oracle 6/15 (same protocol as the dev cells; they are extra samples, not replacements).
+
+Reliability of the picked proposal, measured at the end of the window it actually ran (decisions with contact only):
+
+| cell | decisions | median \|predicted − realised\| | decisions predicting ≥ 3° gain | of which realised ≥ 3° gain |
+|---|---|---|---|---|
+| hybrid big · fork | 156 | 2.1° | 45 | 53 % |
+| skill-MPC big · sugar box | 47 | 10.6° | 33 | 39 % |
+| skill-MPC big · apple | 64 | 5.9° | 51 | 63 % |
+| oracle · apple | 51 | 4.9° | 24 | 92 % |
+
+Reading: the fork cell's low error is mostly 2-tick "twist" decisions that predict and realise no change (the paralysis pattern from
+F4 is still visible in hybrid mode on the fork); where the model promises progress it delivers it in 39–63 % of cases, against 92 %
+for the oracle (whose residual is only planning-copy vs live-run drift). This is the selector reliability that bounds learned-model
+success below the oracle; the plots make the failure cases concrete (predicted drop that never materialises → abort after 8 core ticks).
+
 ## 2. What was run
 See `RUN_LOG.md`. Evaluation protocol unchanged from Phase 2 (5 fixed held-out starts × yaw90 / yaw180 / flip90, success ≤ 30° held
 3 ticks, 120 actions). Policies: skill_random, skill_template, skill_oracle (closed-loop simulator selection, diagnostic), skill_model

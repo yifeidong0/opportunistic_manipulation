@@ -137,3 +137,5 @@ against new-effector ticks and against total (jaw 10 000 + n) ticks.
   effectors are rewarded for effectors that have not touched the fixture.
 - **Event-level model diagnostic** (`reporting/flip_recall.py`): recall / false-positive rate of predicted resting-face changes in
   16-step open-loop rollouts with the real executed actions, on held-out or test-only play.
+
+- **Decision recording (added for the planner plots).** `SkillMPC(record=True)` keeps, per decision, the env tick, every proposal's predicted error curve, cost, family and expected outcome, the picked index, and at the end of the intention the end reason, tick and realised error. `--record-trials N` records the first N trials; `reporting/mpc_decisions.py` compacts the traces for the page.

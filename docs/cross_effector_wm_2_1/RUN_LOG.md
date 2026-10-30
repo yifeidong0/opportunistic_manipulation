@@ -27,3 +27,4 @@ All times CET, 2026-10-30. Every job is a guarded systemd unit (`scripts/guard/l
 | 06:33 | pass-C fine-tune done (204 k transitions): test flip recall 75 %; hybrid 16/60 (best learned); 200-action ceiling cells running; zero-shot CONTROL cells on the five unseen effectors launched (hybrid big+C, model-only, template, oracle) |
 | 06:46 | 30-trial cells done: big 23/120, hybrid 21/120, template 19/120, random 6/120, oracle 36/120; 200 actions: oracle 31/60, hybrid 19/60, template 14/60 |
 | 06:52 | zero-shot control on the five unseen effectors done: hybrid big+C 20/75, model-only 19/75, template 17/75, oracle 15/75 (Phase 2: 2/75); final aggregation and page v5 |
+| 09:10 | planner decision plots: 4 cells re-run with full per-proposal predicted curves recorded (`jobs/p21_mpc_plots.txt`, 318 decisions); `reporting/mpc_decisions.py` → `data/mpc_decisions.json`; page v6 adds the Planning section (highlights, browser, predicted-vs-realised scatter) |
