@@ -17,9 +17,9 @@ from opportunistic_play.models.features import state_from_measure
 from opportunistic_play.planning.cem_mpc import goal_error_deg, stage_cost
 
 FAMILY_PROBS_MPC = dict(approach=0.40, press_drag=0.34, step_climb=0.05, env_push=0.03, sweep=0.10, twist=0.02, tangential=0.03, radial=0.03)
-INTENT_TIMEOUT = dict(approach=36, press_drag=70, env_push=50, step_climb=55, sweep=50, tangential=16, radial=12, twist=12)
+INTENT_TIMEOUT = dict(approach=36, press_drag=70, env_push=50, step_climb=55, sweep=50, tangential=16, radial=12, twist=12, screw=60)
 DEFAULT = dict(candidates=24, horizon=30, execute=2, w_R=1.0, w_p=2.0, w_risk=3.0, w_U=0.15, w_prox=0.5, hold_penalty=0.3, cvar_frac=0.4, risk_mode="cvar",
-               abort_deg=25.0, abort_after=8, stall_ticks=6, done_deg=12.0, w_noprog=1.0, noprog_deg=3.0, w_template=0.0)
+               abort_deg=25.0, abort_after=8, stall_ticks=6, done_deg=12.0, w_noprog=1.0, noprog_deg=3.0, w_template=0.0, w_library=1.0, frac_retrieval=0.5, frac_random=0.3)
 # w_template > 0 ("hybrid" policy): the geometric expected outcome of each primitive is added as a prior to the model cost
 # w_noprog: penalty for candidates predicted NOT to reduce the goal error (otherwise a zero-risk do-nothing primitive wins every decision)
 
@@ -38,6 +38,11 @@ class SkillMPC:
     # ------------------------------------------------------------------ candidate scoring
     def _expected_R(self, c, Rc):
         e = c["expected"]
+        if e["kind"] == "effect":                      # generic primitive: kNN-predicted effect from the library (empirical prior)
+            rv = np.asarray(e["rotvec_b"], float); ang = float(np.linalg.norm(rv))
+            return R.from_rotvec(Rc.apply(rv / ang) * ang) * Rc if ang > 1e-6 else Rc
+        if e["kind"] == "none" and c["family"] == "screw":
+            return None
         if e["kind"] == "flip" and "edge" in e:
             return self.obj.roll_rotation(Rc, dict(dir=np.asarray(e["edge"]["dir"]), new_down=e["edge"]["new_down"]))
         if e["kind"] == "yaw":
@@ -70,10 +75,14 @@ class SkillMPC:
             J = np.zeros(K)
             for i, c in enumerate(cands):
                 Re = self._expected_R(c, Rc)
-                if Re is None:
+                if Re is None and c["family"] == "screw":
+                    J[i] = th_now / 30.0 + 0.5                                  # unknown effect: no promised progress
+                elif Re is None:
                     J[i] = min(geodesic_deg(R.from_euler("z", s * 30, degrees=True) * Rc, R_goal) for s in (-1, 1)) / 30.0
                 else:
                     J[i] = geodesic_deg(Re, R_goal) / 30.0
+                    if c["expected"]["kind"] == "effect":                      # weight the promised gain by the predicted probability of moving at all
+                        J[i] = (c["expected"]["p_move"] * J[i] + (1 - c["expected"]["p_move"]) * th_now / 30.0)
                 J[i] += 0.02 * self.rng.random() + self.c["w_noprog"] * (J[i] * 30.0 > th_now - self.c["noprog_deg"])
             return J
         if self.mode == "template":
@@ -92,8 +101,9 @@ class SkillMPC:
             J = stage_cost(th, ro["cube_p"], self.c)
         J = J + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1 + self.c["w_prox"] * np.linalg.norm(ro["tcp_p"][:, -1] - ro["cube_p"][:, -1], axis=1)
         J = J + self.c["w_noprog"] * (th.min(1) > th_now - self.c["noprog_deg"])
-        if self.c.get("w_template", 0.0) > 0:
-            J = J + self.c["w_template"] * template_cost()
+        w_prior = self.c.get("w_library", 0.0) if getattr(self.gen, "FAMILY", None) == "screw" else self.c.get("w_template", 0.0)
+        if w_prior > 0:
+            J = J + w_prior * template_cost()
         info["th_pred"] = [th[i] for i in range(K)]; info["dis"] = ro["disagreement"].mean(1)
         return J, A, info
 
@@ -213,8 +223,11 @@ class SkillMPC:
             return np.zeros((E, 7), np.float32), dict(J=0.0, th_pred=None, disagreement=0.0)
         self.gen.H = self.c["horizon"] if self.mode != "oracle" else self.c["horizon"] + 20
         self.gen.mpc_mode = True
-        cands = self.gen.propose(m, agg, self.archive, self.c["candidates"], FAMILY_PROBS_MPC)
-        cands = [c for c in cands if c["expected"].get("kind") != "press"] or cands        # a top press cannot rotate the object
+        if getattr(self.gen, "FAMILY", None) == "screw":                                   # Phase 2.2 generic proposals: retrieval + random theta
+            cands = self.gen.propose_goal(m, agg, self.gen.lib, self.c["candidates"], R_goal, self.c.get("frac_retrieval", 0.5), self.c.get("frac_random", 0.3))
+        else:
+            cands = self.gen.propose(m, agg, self.archive, self.c["candidates"], FAMILY_PROBS_MPC)
+            cands = [c for c in cands if c["expected"].get("kind") != "press"] or cands    # a top press cannot rotate the object
         if not cands:
             return np.zeros((E, 7), np.float32), dict(J=np.nan, th_pred=None, disagreement=np.nan)
         J, A, info = self._score(cands, m, agg, modes, R_goal, eff_index)
@@ -226,7 +239,7 @@ class SkillMPC:
             def _curve(x):
                 return None if x is None else [round(float(v), 2) for v in np.asarray(x).ravel()]
             self.trace.append(dict(tick=int(self.t), th_now=float(th_now), k=k, chosen=dict(family=c["family"], expected=c["expected"].get("kind"), J=it["J"], th_pred=_curve(it["th_pred"]), dis=it["dis"]),
-                                   candidates=[dict(family=cc["family"], expected=cc["expected"].get("kind"), J=float(J[i]), n_nav=int(cc["meta"].get("n_nav", 0)) if cc["wps"] is not None else 0,
+                                   candidates=[dict(family=cc["family"], expected=cc["expected"].get("kind"), source=cc["meta"].get("source"), J=float(J[i]), n_nav=int(cc["meta"].get("n_nav", 0)) if cc["wps"] is not None else 0,
                                                     th_end=(float(info["th_pred"][i][-1]) if info["th_pred"][i] is not None else None), th_pred=_curve(info["th_pred"][i]),
                                                     dis=float(info["dis"][i])) for i, cc in enumerate(cands)]))
         it["ticks"] = 0

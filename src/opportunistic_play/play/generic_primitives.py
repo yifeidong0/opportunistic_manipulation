@@ -1,0 +1,199 @@
+"""Generic contact-screw primitive (Phase 2.2): ONE parametrised primitive instead of named families.
+
+theta (all in the object body frame, so a record transfers across object poses and effectors):
+  s      contact point on the object surface (any hull sample: top, sides, near edges)
+  a      approach direction into the object (surface inward normal tilted by up to ~45 deg)
+  v      post-contact linear motion direction (mix of "into the object" and a tangential direction, may have a vertical part)
+  L      motion length (m), delta: contact depth along a (m), ms: speed cap (normalised command per tick)
+  w, phi angular motion axis (body frame) and angle (rad) applied to the effector during the motion (0 = none)
+  v2, L2 optional second leg (direction, length)   psi: effector roll about the approach axis   face: effector face name (hint only)
+Pushes, presses, drags over edges, pivots, sweeps and fixture pushes are all points of this space; their EFFECT is measured, never
+declared. Kinematic screening (workspace, table / fixture clearance) is the only filter. Expected outcomes for scoring come from the
+effect library's kNN prediction (play) or from retrieved records (planning), not from hand templates."""
+from __future__ import annotations
+
+import numpy as np
+from scipy.spatial.transform import Rotation as R
+
+from opportunistic_play.common import wxyz_to_R
+from opportunistic_play.envs.robot_controller import body_clearance, in_workspace, waypoint_actions
+from opportunistic_play.play.candidate_generator import CandidateGenerator
+
+STANDOFF = 0.025
+TABLE_MARGIN = 0.003
+
+
+def _perp(a, rng):
+    t = np.cross(a, rng.normal(size=3)); n = np.linalg.norm(t)
+    return t / n if n > 1e-9 else np.cross(a, [1.0, 0, 0]) / np.linalg.norm(np.cross(a, [1.0, 0, 0]))
+
+
+class GenericContactGenerator(CandidateGenerator):
+    FAMILY = "screw"
+
+    def __init__(self, geometry, obj, horizon=6, step=None, rng=None, lib=None, cfg=None):
+        super().__init__(geometry, obj, horizon=horizon, step=step, rng=rng)
+        self.lib = lib; self.cfg = dict(dict(p_elite=0.25, p_transfer=0.25, perturb=0.25), **(cfg or {}))
+        self.effector = geometry.eid
+        self.shape = (float(geometry.protrusion), float(np.linalg.norm(geometry.body[:, :2], axis=1).max()) if len(geometry.body) else 0.02)
+        self.goal_mode = False
+
+    # ------------------------------------------------------------------ theta sampling
+    def sample_theta(self, m, rng=None) -> dict:
+        rng = rng or self.rng; Rc = wxyz_to_R(m["q"])
+        P, N = self.obj.surface_p, self.obj.surface_n
+        up = (Rc.apply(N))[:, 2]
+        ok = np.where(up > -0.5)[0]                                   # faces reachable from above / the sides
+        i = int(rng.choice(ok)) if len(ok) else int(rng.integers(len(P)))
+        s_b, n_b = P[i], N[i]
+        beta = float(rng.uniform(0.0, 0.8)) if rng.random() < 0.7 else 0.0
+        a_b = R.from_rotvec(beta * _perp(n_b, rng)).apply(-n_b)
+        alpha = float(rng.uniform(0.0, 1.0)); t_b = _perp(a_b, rng)
+        u = rng.random()
+        if u < 0.4:                                                   # lateral motion (world-horizontal) -> pushes, sweeps, pivots
+            t_w = Rc.apply(t_b); t_w[2] = 0.0
+            if np.linalg.norm(t_w) > 1e-6:
+                t_b = Rc.inv().apply(t_w / np.linalg.norm(t_w))
+        elif u < 0.7:                                                 # downward component -> drags over an edge, presses that tip
+            t_w = Rc.apply(t_b); t_w[2] = -abs(t_w[2]) - float(rng.uniform(0.3, 1.0)); t_b = Rc.inv().apply(t_w / np.linalg.norm(t_w))
+        v_b = alpha * a_b + (1.0 - alpha) * t_b; v_b /= max(np.linalg.norm(v_b), 1e-9)
+        L = float(rng.uniform(0.02, 0.12)); delta = float(rng.uniform(0.003, 0.03)); ms = float(rng.choice([0.3, 0.6, 1.0]))
+        if rng.random() < 0.4:
+            w_b = Rc.inv().apply([0, 0, 1.0]) if rng.random() < 0.5 else _perp(a_b, rng); phi = float(rng.uniform(0.15, 0.6) * rng.choice([-1, 1]))
+        else:
+            w_b = np.array([0, 0, 1.0]); phi = 0.0
+        v2 = None; L2 = 0.0
+        if rng.random() < 0.3:
+            t2 = _perp(a_b, rng); v2 = (0.5 * v_b + 0.5 * t2); v2 /= np.linalg.norm(v2); L2 = float(rng.uniform(0.02, 0.08))
+        return dict(s=s_b, a=a_b, v=v_b, L=L, delta=delta, ms=ms, w=w_b, phi=phi, v2=v2, L2=L2, psi=float(rng.uniform(-np.pi, np.pi)), face=None)
+
+    def perturb_theta(self, th: dict, scale: float, rng=None) -> dict:
+        rng = rng or self.rng; out = dict(th)
+        def unit(x):
+            x = np.asarray(x, float); return x / max(np.linalg.norm(x), 1e-9)
+        out["s"] = np.asarray(th["s"], float) + rng.normal(0, 0.15 * scale * self.obj.size, 3)
+        # snap back onto the surface
+        j = int(np.argmin(np.linalg.norm(self.obj.surface_p - out["s"], axis=1))); out["s"] = self.obj.surface_p[j]
+        out["a"] = unit(np.asarray(th["a"], float) + rng.normal(0, 0.5 * scale, 3)); out["v"] = unit(np.asarray(th["v"], float) + rng.normal(0, 0.5 * scale, 3))
+        out["L"] = float(np.clip(th["L"] * np.exp(rng.normal(0, 0.4 * scale)), 0.01, 0.15)); out["delta"] = float(np.clip(th["delta"] * np.exp(rng.normal(0, 0.4 * scale)), 0.002, 0.04))
+        out["phi"] = float(np.clip(th["phi"] + rng.normal(0, 0.3 * scale), -0.8, 0.8)); out["w"] = unit(np.asarray(th["w"], float) + rng.normal(0, 0.3 * scale, 3))
+        out["psi"] = float(th.get("psi", 0.0) + rng.normal(0, 0.6 * scale))
+        if th.get("v2") is not None:
+            out["v2"] = unit(np.asarray(th["v2"], float) + rng.normal(0, 0.5 * scale, 3)); out["L2"] = float(np.clip(th["L2"] * np.exp(rng.normal(0, 0.4 * scale)), 0.01, 0.12))
+        return out
+
+    # ------------------------------------------------------------------ instantiation at the current pose with this effector
+    def _z_floor(self, Rt):
+        return TABLE_MARGIN - float(Rt.apply(self.g.body)[:, 2].min()) + 0.0
+
+    def instantiate(self, m, th: dict, source: str = "random", pred=None, meta_extra=None):
+        Rc = wxyz_to_R(m["q"]); p_c = np.asarray(m["p"], float)
+        s_w = Rc.apply(np.asarray(th["s"], float)) + p_c; a_w = Rc.apply(np.asarray(th["a"], float)); v_w = Rc.apply(np.asarray(th["v"], float))
+        if a_w[2] > 0.45:
+            return None                                                   # approaching upward from below the object is not reachable
+        tcp_p, tcp_R = m["tcp_p"], wxyz_to_R(m["tcp_q"])
+        faces = list(self.g.faces); self.rng.shuffle(faces)
+        if th.get("face"):
+            faces.sort(key=lambda f: f["name"] != th["face"])
+        pre = None
+        for f in faces:
+            for psi in (th["psi"], th["psi"] + np.pi / 2, th["psi"] - np.pi / 2, th["psi"] + np.pi):
+                p0, R0 = self.g.tcp_from_face(f, s_w - STANDOFF * a_w, a_w, psi)
+                if R0.apply([0, 0, 1.0])[2] > -0.15:
+                    continue                                              # the held tool must point somewhat downward (arm reach)
+                zf = self._z_floor(R0)
+                if p0[2] < zf - 0.004 or not in_workspace(p0):
+                    continue
+                if body_clearance(self.g.body, p0, R0, self.step) < -0.002:
+                    continue
+                pre = (p0, R0, f, psi); break
+            if pre is not None:
+                break
+        if pre is None:
+            return None
+        pre_p, Rt, face, psi = pre
+        zf = self._z_floor(Rt)
+        con_p = pre_p + (STANDOFF + th["delta"]) * a_w; con_p[2] = max(con_p[2], zf)
+        R1 = R.from_rotvec(th["phi"] * Rc.apply(np.asarray(th["w"], float))) * Rt if th["phi"] else Rt
+        end1 = con_p + th["L"] * v_w; end1[2] = max(end1[2], self._z_floor(R1))
+        wps = self._navigate(tcp_p, tcp_R, pre_p, Rt) + [(pre_p, Rt), (con_p, Rt, (0.5, 0.5, 0.25)), (end1, R1, th["ms"])]
+        if th.get("v2") is not None and th.get("L2", 0) > 0:
+            v2_w = Rc.apply(np.asarray(th["v2"], float)); end2 = end1 + th["L2"] * v2_w; end2[2] = max(end2[2], self._z_floor(R1))
+            wps.append((end2, R1, th["ms"]))
+        for wp in wps:
+            if not in_workspace(wp[0]):
+                return None
+        n_nav = len(wps) - (4 if th.get("v2") is not None and th.get("L2", 0) > 0 else 3)
+        acts = waypoint_actions(tcp_p, tcp_R, wps, self.H, self._jaw(), gain=1.0)
+        th = dict(th, face=face["name"], psi=float(psi))
+        expected = dict(kind="none")
+        if pred is not None:
+            expected = dict(kind="effect", rotvec_b=np.asarray(pred["rotvec_b"]).tolist(), p_env=float(pred["p_env"]), p_flip=float(pred["p_flip"]), p_move=float(pred["p_move"]), novelty=float(pred["novelty"]))
+        patch = self.obj.patch_index(np.asarray(th["s"], float))
+        meta = dict(theta=th, source=source, navigation=n_nav > 0, n_nav=n_nav, touch_k=n_nav + 1, dist=float(np.linalg.norm(pre_p - tcp_p)), **(meta_extra or {}))
+        return self._finish(acts, self.FAMILY, tcp_p, tcp_R, target_patch=patch, wps=wps, until="done", expected=expected, meta=meta, tol=0.004)
+
+    # ------------------------------------------------------------------ batches
+    def _g_b(self, m):
+        return wxyz_to_R(m["q"]).inv().apply([0, 0, -1.0])
+
+    def propose(self, m, agg, archive, K: int, family_probs: dict | None = None) -> list:
+        """Play proposals: random theta, perturbed rare-effect records of this effector, records transferred from other effectors;
+        a few retract / random-action candidates keep the mixture generic. family_probs is ignored (no families)."""
+        out = []; tries = 0; lib = self.lib; g_b = self._g_b(m)
+        pe, pt, pert = self.cfg["p_elite"], self.cfg["p_transfer"], self.cfg["perturb"]
+        while len(out) < K and tries < 4 * K:
+            tries += 1; u = self.rng.random(); c = None
+            if u < 0.04:
+                c = self.retract(m)
+            elif u < 0.07:
+                c = self.random(m)
+            else:
+                src = "random"; th = None
+                if lib is not None and len(lib) >= 8:
+                    r = self.rng.random()
+                    if r < pe:
+                        recs = lib.rare_records(self.effector, 1, self.rng, same_eff=True)
+                        if recs:
+                            th = self.perturb_theta(self._theta_from_record(recs[0]), pert); src = "elite"
+                    elif r < pe + pt:
+                        recs = lib.rare_records(self.effector, 1, self.rng, same_eff=False)
+                        if recs:
+                            th = self.perturb_theta(self._theta_from_record(recs[0]), pert); src = "transfer"
+                if th is None:
+                    th = self.sample_theta(m)
+                pred = lib.predict(th, g_b, self.shape, self.effector) if lib is not None else None
+                c = self.instantiate(m, th, source=src, pred=pred)
+            if c is not None:
+                out.append(c)
+        return out
+
+    def propose_goal(self, m, agg, lib, K: int, R_goal: R, frac_retrieval=0.5, frac_random=0.3) -> list:
+        """Planning proposals: goal-directed retrieval from the effect library (re-instantiated at the current pose, lightly perturbed
+        copies), plus random theta for exploration. Every candidate carries the kNN-predicted effect as its expected outcome."""
+        Rc = wxyz_to_R(m["q"]); g_b = self._g_b(m); out = []
+        n_ret = int(round(K * frac_retrieval)); n_rand = int(round(K * frac_random)); n_pert = max(0, K - n_ret - n_rand)
+        recs = lib.retrieve_for_goal(Rc, R_goal, g_b, self.effector, n_ret, self.rng) if (lib is not None and len(lib)) else []
+        for r in recs:
+            th = self._theta_from_record(r); c = self.instantiate(m, th, source="retrieval", pred=lib.predict(th, g_b, self.shape, self.effector), meta_extra=dict(rec_gain=r.get("gain")))
+            if c is not None:
+                out.append(c)
+        for r in (recs[:n_pert] if recs else []):
+            th = self.perturb_theta(self._theta_from_record(r), 0.2); c = self.instantiate(m, th, source="retrieval_perturbed", pred=lib.predict(th, g_b, self.shape, self.effector))
+            if c is not None:
+                out.append(c)
+        tries = 0
+        while len(out) < K and tries < 4 * K:
+            tries += 1; th = self.sample_theta(m)
+            c = self.instantiate(m, th, source="random", pred=(lib.predict(th, g_b, self.shape, self.effector) if lib is not None else None))
+            if c is not None:
+                out.append(c)
+        return out
+
+    @staticmethod
+    def _theta_from_record(r: dict) -> dict:
+        th = dict(r["theta"]); th["face"] = r.get("face")
+        for k in ("s", "a", "v", "w", "v2"):
+            if th.get(k) is not None:
+                th[k] = np.asarray(th[k], float)
+        return th

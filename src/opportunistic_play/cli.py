@@ -61,8 +61,13 @@ def cmd_collect(a):
     if a.init_wm:
         from opportunistic_play.models.ensemble_world_model import EnsembleWorldModel
         init_wm = EnsembleWorldModel.load(a.init_wm)
+    init_library = None
+    if getattr(a, "init_library", None):
+        from opportunistic_play.objects import ObjectModel
+        from opportunistic_play.play.effect_library import EffectLibrary
+        init_library = EffectLibrary.load_many(a.init_library, ObjectModel.from_spec(cfg.get("object")))
     c = PlayCollector(cfg, a.effector, a.fixture, a.teacher, a.seed, out, a.steps, policy=a.policy, init_archive=init_archive, init_wm=init_wm,
-                      render_every=a.video_every, video_episodes=a.video_episodes, wm_refit_every=a.wm_refit_every, wm_refit_steps=a.wm_refit_steps)
+                      render_every=a.video_every, video_episodes=a.video_episodes, wm_refit_every=a.wm_refit_every, wm_refit_steps=a.wm_refit_steps, init_library=init_library)
     c.run()
     print("dataset:", out)
 
@@ -102,9 +107,14 @@ def cmd_eval(a):
         pc["candidates"] = a.candidates
     if getattr(a, "planner_json", None):
         cfg["skill_mpc"] = dict(cfg.get("skill_mpc", {}), **json.loads(a.planner_json))      # Phase 2.1 planner ablations
+    library = None
+    if getattr(a, "library", None):
+        from opportunistic_play.objects import ObjectModel
+        from opportunistic_play.play.effect_library import EffectLibrary
+        library = EffectLibrary.load_many(a.library, ObjectModel.from_spec(cfg.get("object")))
     run_eval(a.effector, a.fixture, a.out, wm=wm, archive=archive, policy=a.policy, n_starts=a.eval_seeds, max_actions=a.max_actions or cfg.get("mpc", {}).get("max_episode_actions", 150),
              cfg=cfg, seed=a.seed, video_every=a.video_every, step_spec=cfg.get("step_spec"), planner_cfg=pc, label=a.label, record_candidates_trials=a.record_trials,
-             object_spec=cfg.get("object"), fixtures=cfg.get("fixture_boxes"))
+             object_spec=cfg.get("object"), fixtures=cfg.get("fixture_boxes"), library=library)
 
 
 def cmd_smoke(a):
@@ -162,7 +172,8 @@ def main(argv=None):
     p.add_argument("--seed", type=int, default=0); p.add_argument("--steps", type=int, required=True); p.add_argument("--out", default=None)
     p.add_argument("--policy", default="contact_play", choices=["contact_play", "random_walk"]); p.add_argument("--init-archive", default=None); p.add_argument("--init-wm", default=None)
     p.add_argument("--video-every", type=int, default=0); p.add_argument("--video-episodes", type=int, default=4); p.add_argument("--wm-refit-every", type=int, default=2500); p.add_argument("--wm-refit-steps", type=int, default=300)
-    p.add_argument("--object", default=None, help="box:0.057 | box:sx,sy,sz | mesh:<ycb id>"); p.add_argument("--fixtures", default=None, help="JSON list of box fixtures"); p.set_defaults(fn=cmd_collect)
+    p.add_argument("--object", default=None, help="box:0.057 | box:sx,sy,sz | mesh:<ycb id>"); p.add_argument("--fixtures", default=None, help="JSON list of box fixtures")
+    p.add_argument("--init-library", nargs="*", default=None, help="effect_library.json files of earlier play (Phase 2.2 experience reuse)"); p.set_defaults(fn=cmd_collect)
     p = sub.add_parser("train-wm"); p.add_argument("--dataset", nargs="+", required=True); p.add_argument("--out", required=True); p.add_argument("--seed", type=int, default=0)
     p.add_argument("--steps", type=int, default=None); p.add_argument("--unroll-k", type=int, default=None); p.add_argument("--config", default=None); p.add_argument("--no-contact", action="store_true")
     p.add_argument("--id-onehot", action="store_true"); p.add_argument("--replay", nargs="*", default=[]); p.add_argument("--init", default=None)
@@ -173,7 +184,8 @@ def main(argv=None):
     p.add_argument("--policy", default="cem", choices=["cem", "play_mpc", "random", "static", "oracle", "skill_model", "skill_template", "skill_random", "skill_oracle", "skill_hybrid"]); p.add_argument("--persistence", action="store_true"); p.add_argument("--seed", type=int, default=0)
     p.add_argument("--max-actions", type=int, default=None); p.add_argument("--video-every", type=int, default=0); p.add_argument("--horizon", type=int, default=None)
     p.add_argument("--candidates", type=int, default=None); p.add_argument("--label", default=None); p.add_argument("--record-trials", type=int, default=2)
-    p.add_argument("--object", default=None); p.add_argument("--fixtures", default=None); p.add_argument("--planner-json", default=None); p.set_defaults(fn=cmd_eval)
+    p.add_argument("--object", default=None); p.add_argument("--fixtures", default=None); p.add_argument("--planner-json", default=None)
+    p.add_argument("--library", nargs="*", default=None, help="effect_library.json files (Phase 2.2 generic planner)"); p.set_defaults(fn=cmd_eval)
     for n, s in (("stage2", 2), ("stage3", 3)):
         p = sub.add_parser(n); p.add_argument("--config", required=True); p.add_argument("--smoke", action="store_true"); p.set_defaults(fn=lambda a, s=s: cmd_jobs(a, s))
     p = sub.add_parser("transfer"); p.add_argument("--source", default="jaw"); p.add_argument("--target", default="apple"); p.add_argument("--fixture", default="no_step")

@@ -30,7 +30,7 @@ def rest_quats(obj) -> dict:
 
 
 SCORE_TERMS = ("s_c", "s_p", "s_x", "s_d", "s_u", "s_T", "s_s", "w_T", "s_tr")
-INTENT_TIMEOUT = dict(approach=60, press_drag=60, env_push=50, step_climb=55, sweep=50, tangential=16, radial=12, twist=12)
+INTENT_TIMEOUT = dict(approach=60, press_drag=60, env_push=50, step_climb=55, sweep=50, tangential=16, radial=12, twist=12, screw=60)
 STALL_TICKS = 6
 
 
@@ -73,7 +73,7 @@ class EpisodeLog:
 class PlayCollector:
     def __init__(self, cfg: dict, effector: str, fixture: str, teacher: str, seed: int, out_dir: Path, budget: int,
                  policy: str = "contact_play", init_archive: ContactArchive | None = None, init_wm=None, render_every: int = 0, video_episodes: int = 4,
-                 wm_refit_every: int = 2500, wm_refit_steps: int = 300, verbose: bool = True):
+                 wm_refit_every: int = 2500, wm_refit_steps: int = 300, verbose: bool = True, init_library=None):
         self.cfg, self.effector, self.fixture, self.teacher_mode, self.seed = cfg, effector, fixture, teacher, int(seed)
         self.out = Path(out_dir); self.out.mkdir(parents=True, exist_ok=True)
         self.budget = int(budget); self.policy = policy
@@ -86,7 +86,19 @@ class PlayCollector:
         self.archive = init_archive if init_archive is not None else ContactArchive(self.obj)
         self.archive.effector = effector                      # cross-effector bookkeeping; transfer term active when other effectors are in the archive
         self.w_transfer = float(cfg.get("w_transfer", 1.0)); self.archive.transfer_mode = str(cfg.get("transfer_mode", "v1"))
-        self.gen = CandidateGenerator(self.g, self.obj, horizon=int(cfg.get("play_horizon", 6)), step=None, rng=self.rng)
+        self.generic = str(cfg.get("generator", "families")) == "generic"
+        self.lib = None
+        if self.generic:                                              # Phase 2.2: one generic contact-screw primitive + effect-indexed library
+            from opportunistic_play.play.effect_library import EffectLibrary
+            from opportunistic_play.play.generic_primitives import GenericContactGenerator
+            lc = dict(cfg.get("effect_library", {}))
+            self.lib = init_library if init_library is not None else EffectLibrary(self.obj, k_nn=int(lc.get("k_nn", 8)))
+            self.lib.obj = self.obj
+            self.w_effect = float(lc.get("w_effect", 2.0))
+            self.gen = GenericContactGenerator(self.g, self.obj, horizon=int(cfg.get("play_horizon", 6)), step=None, rng=self.rng, lib=self.lib,
+                                               cfg={k: lc[k] for k in ("p_elite", "p_transfer", "perturb") if k in lc})
+        else:
+            self.gen = CandidateGenerator(self.g, self.obj, horizon=int(cfg.get("play_horizon", 6)), step=None, rng=self.rng)
         self.K = int(cfg.get("play_candidates", 48)); self.E = int(cfg.get("play_execute", 2))
         self.episode_len = int(cfg.get("play_episode_ticks", 200))
         self.wm = init_wm; self.wm_refit_every, self.wm_refit_steps = wm_refit_every, wm_refit_steps
@@ -113,6 +125,9 @@ class PlayCollector:
             return self.obj.roll_rotation(Rc, dict(dir=np.asarray(e["edge"]["dir"]), new_down=e["edge"]["new_down"]))
         if e["kind"] == "yaw":
             return R.from_euler("z", e.get("sign", float(self.rng.choice([-1, 1]))) * np.radians(e.get("deg", 30.0))) * Rc
+        if e["kind"] == "effect":
+            rv = np.asarray(e["rotvec_b"], float); ang = float(np.linalg.norm(rv))
+            return R.from_rotvec(Rc.apply(rv / ang) * ang) * Rc if ang > 1e-6 else Rc
         return Rc
 
     def _score(self, cands, m, agg, phase, tick):
@@ -142,6 +157,11 @@ class PlayCollector:
                 S["s_p"][i] = self.archive.novelty_pose(self._expected_pose(c, Rc, m["p"]))
             elif e["kind"] == "env_contact":                       # make the object touch the fixture: new contact pair, tilted / raised poses
                 S["s_p"][i] = self.archive.novelty_env("step"); S["s_tr"][i] = self.archive.novelty_transfer_env("step")
+            elif e["kind"] == "effect":                            # generic primitive with a kNN-predicted effect (library): pose novelty of the predicted pose + effect-bin novelty
+                R_exp = self._expected_pose(c, Rc, m["p"]); d_end = self.obj.pose_bin(R_exp)[0]
+                S["s_p"][i] = e["p_move"] * (self.archive.novelty_pose(R_exp) + (self.archive.novelty_flip(down, d_end) if d_end != down else 0.0)) + e["p_env"] * self.archive.novelty_env("step") + self.w_effect * e["novelty"]
+            elif e["kind"] == "none" and c["family"] == "screw":   # no library knowledge yet: unexplored parameters are worth a try
+                S["s_p"][i] = 0.5
             # joint configuration novelty: expected object pose x targeted patch x effector approach direction x env contact
             if c["target_patch"] is not None and c.get("wps"):
                 R_exp = self._expected_pose(c, Rc, m["p"]); appr = c["wps"][-1][1].apply([0, 0, 1.0])
@@ -223,7 +243,7 @@ class PlayCollector:
                 stalled = len(intent["trail"]) > nb and np.linalg.norm(intent["trail"][-1] - intent["trail"][-1 - nb]) < 0.003 and intent["k"] == len(intent["wps"]) - 1
                 if cc is None or intent["ticks"] > INTENT_TIMEOUT.get(intent["family"], 40) or stalled:
                     kind = "infeasible" if cc is None else ("stalled" if stalled else "timeout")
-                    self.stats["intents"][kind] += 1; self.intent_log.append((intent["family"], kind, intent["ticks"], intent["flips"])); self._note_attempt(intent); intent = None
+                    self.stats["intents"][kind] += 1; self.intent_log.append((intent["family"], kind, intent["ticks"], intent["flips"])); self._note_attempt(intent, kind); intent = None
                 else:
                     cands = [cc]
             if intent is None:
@@ -236,8 +256,9 @@ class PlayCollector:
             else:
                 k = int(self.rng.integers(len(cands))); terms = np.zeros((len(cands), len(SCORE_TERMS)), np.float32)
             c = cands[k]; made_contact = False; moved = 0.0
-            if intent is None and c["wps"] is not None and c["family"] in ("approach", "press_drag", "env_push", "step_climb", "sweep", "tangential", "radial", "twist"):
-                intent = dict(wps=c["wps"], until=c["until"], jaw=c["jaw"], family=c["family"], expected=c["expected"], target_patch=c["target_patch"], meta=c["meta"], ticks=0, k=0, trail=[], flips=0)
+            if intent is None and c["wps"] is not None and c["family"] not in ("retract", "snippet", "random", "idle"):
+                intent = dict(wps=c["wps"], until=c["until"], jaw=c["jaw"], family=c["family"], expected=c["expected"], target_patch=c["target_patch"], meta=c["meta"], ticks=0, k=0, trail=[], flips=0,
+                              R0=wxyz_to_R(m["q"]), p0=m["p"].copy(), env=False, force=0.0, contact=0)
                 self.stats["intents"]["started"] += 1
             for e in range(min(self.E, len(c["actions"]))):
                 a = c["actions"][e]
@@ -254,6 +275,8 @@ class PlayCollector:
                     if intent is not None:
                         intent["flips"] += 1
                 in_c = bool(agg["active"][PAIR_IDX["robot"]])
+                if intent is not None:
+                    intent["env"] |= bool(agg["active"][PAIR_IDX["step"]]); intent["contact"] += int(in_c); intent["force"] = max(intent["force"], robot_force(m))
                 if in_c:
                     self.recent = (self.tick, agg["n_w"][PAIR_IDX["robot"]].copy(), self.obj.patch_index(agg["x_c"][PAIR_IDX["robot"]]))
                     self.archive.update_config(wxyz_to_R(m["q"]), self.recent[2], wxyz_to_R(m["tcp_q"]).apply([0, 0, 1.0]), bool(agg["active"][PAIR_IDX["step"]]))
@@ -275,7 +298,7 @@ class PlayCollector:
                     intent["touch_n"] = intent.get("touch_n", 0) + 1 if in_c else 0      # consecutive contact ticks (press -> drag trigger)
                     self._intent_progress(intent, m, in_c)
                     if self._intent_done(intent, m, in_c):
-                        self.stats["intents"]["completed"] += 1; self.intent_log.append((intent["family"], "completed", intent["ticks"], intent["flips"])); self._note_attempt(intent); intent = None
+                        self.stats["intents"]["completed"] += 1; self.intent_log.append((intent["family"], "completed", intent["ticks"], intent["flips"])); self._note_attempt(intent, "completed"); intent = None
             if made_contact and c["family"] not in ("snippet", "idle"):
                 snip = dict(expected=c["expected"]["kind"])
                 self.archive.add_snippet(c["actions"], c["family"], float(moved), self.rng)
@@ -287,6 +310,11 @@ class PlayCollector:
             if reason:
                 break
         self.stats["resets"].append(reason or "episode_end")
+        if self.lib is not None:                                     # effect coverage over play time (experience-reuse comparisons)
+            ls = self.lib.summary(); own = self.lib.bins_by_eff.get(self.effector, {})
+            self.stats.setdefault("lib_history", []).append(dict(tick=self.tick, n_records=sum(1 for r in self.lib.records if r["eff"] == self.effector), n_bins_own=len(own),
+                                                                 n_rot45_own=sum(1 for r in self.lib.records if r["eff"] == self.effector and r["effect"]["ang"] > 0.7854),
+                                                                 n_flips_own=sum(1 for r in self.lib.records if r["eff"] == self.effector and r["effect"]["flip"]), flips=self.stats["flips"]))
         arrs = log.arrays()
         path = self.out / f"ep_{ep_idx:04d}.npz"; np.savez_compressed(path, **arrs)
         meta = dict(episode_id=f"{self.out.name}/ep_{ep_idx:04d}", seed=self.seed, substage=int(self.cfg.get("substage", 1)), effector_id=self.effector,
@@ -303,12 +331,20 @@ class PlayCollector:
             s = self.archive.summary()
             print(f"[play {self.effector}/{self.fixture}/{self.teacher_mode}] ep {ep_idx} ticks {self.tick}/{self.budget} reset={reason} flips={ep_flips} (total {self.stats['flips']}) "
                   f"pose_bins={s['n_pose_bins']} so3={s['so3_coverage_flat']:.2f} rest={s['n_rest_states']}/24 faces_down={s['faces_down_visited']} cov={s['n_cov_bins']} "
-                  f"contact_frac={self.stats['contact_ticks']/max(1,self.tick):.2f}", flush=True)
+                  f"contact_frac={self.stats['contact_ticks']/max(1,self.tick):.2f}" + (f" lib={self.lib.summary()['n_records']}rec/{self.lib.summary()['n_bins']}bins/{self.lib.summary()['n_rot45']}rot45" if self.lib is not None else ""), flush=True)
 
-    def _note_attempt(self, intent):
+    def _note_attempt(self, intent, status="completed"):
         e = intent.get("expected") or {}
         if e.get("kind") == "flip" and "down_to" in e:
             self.archive.note_attempt((int(e["down_from"]), int(e["down_to"])), intent["flips"] > 0)
+        if self.lib is not None and intent["family"] == "screw" and "R0" in intent:
+            from opportunistic_play.play.effect_library import measure_effect
+            m = self.u.measure()
+            eff = measure_effect(intent["R0"], intent["p0"], wxyz_to_R(m["q"]), m["p"], intent["env"], intent["flips"] > 0, intent["force"], intent["ticks"], status, intent["contact"])
+            g_b = intent["R0"].inv().apply([0, 0, -1.0])
+            b = self.lib.add(intent["meta"]["theta"], self.effector, g_b, self.gen.shape, eff)
+            self.stats.setdefault("effects", {}); src = intent["meta"].get("source", "random")
+            self.stats["effects"].setdefault(src, [0, 0, 0]); self.stats["effects"][src][0] += 1; self.stats["effects"][src][1] += int(b[1] > 0 or b[2] > 0); self.stats["effects"][src][2] += int(eff["flip"])
 
     def _frame(self):
         im = self.env.render(); im = im[0].cpu().numpy() if torch.is_tensor(im) else np.asarray(im)
@@ -334,5 +370,9 @@ class PlayCollector:
                                      effector_geometry=self.g.summary(), step_spec=self.u.step_spec if self.u.has_step else None, score_terms=list(SCORE_TERMS)),
                    episodes=self.episodes, archive_summary=self.archive.summary(), stats=dict(self.stats, ticks=self.tick, wall_s=wall), intent_log=self.intent_log,
                    teacher_demos=(self.teacher.demos if self.teacher else None), final=final)
+        if self.lib is not None:
+            idx["effect_library"] = self.lib.summary()
         dump_json(idx, self.out / "index.json")
         dump_json(self.archive.to_dict(), self.out / "archive.json")
+        if self.lib is not None:
+            dump_json(self.lib.to_dict(), self.out / "effect_library.json")

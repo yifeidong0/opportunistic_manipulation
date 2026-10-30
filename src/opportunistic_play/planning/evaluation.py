@@ -57,16 +57,25 @@ def goal_rotation_for(trial, Rs: R) -> R:
 
 
 def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_starts=10, max_actions=150, cfg=None, seed=0, video_every=0,
-             record_candidates_trials=2, step_spec=None, planner_cfg=None, verbose=True, label=None, object_spec=None, fixtures=None):
+             record_candidates_trials=2, step_spec=None, planner_cfg=None, verbose=True, label=None, object_spec=None, fixtures=None, library=None):
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(seed)
     env = make_env(effector, step=fixture == "step", render=video_every > 0, step_spec=step_spec, object_spec=object_spec, fixtures=fixtures); u = env.unwrapped
     g = EffectorGeometry(effector); edge = u.cube_edge; obj = u.obj
-    gen = CandidateGenerator(g, obj, horizon=15, step=None, rng=rng)
+    generic = bool(cfg) and str(cfg.get("generator", "families")) == "generic"
+    if generic:                                                   # Phase 2.2: generic contact-screw proposals + effect library (empirical prior, retrieval)
+        from opportunistic_play.play.effect_library import EffectLibrary
+        from opportunistic_play.play.generic_primitives import GenericContactGenerator
+        gen = GenericContactGenerator(g, obj, horizon=15, step=None, rng=rng, lib=library if library is not None else EffectLibrary(obj))
+        gen.lib.obj = obj
+    else:
+        gen = CandidateGenerator(g, obj, horizon=15, step=None, rng=rng)
     mask = g.fixed_aperture is not None
     if policy.startswith("skill_"):
         planner_cfg = {k: v for k, v in (planner_cfg or {}).items() if k not in ("candidates", "iterations", "elites", "horizon", "execute", "sigma0", "frac_snippets", "frac_geometric")} | dict(cfg.get("skill_mpc", {}) if cfg else {})
     trials = goal_set(n_starts, seed=1234)
+    if generic and verbose:
+        print(f"[eval] generic generator; effect library {len(gen.lib)} records, effectors {gen.lib.summary()['effectors']}", flush=True)
     results = []; vids = []; traces = []
     t_wall = time.time()
     for ti, tr in enumerate(trials):
