@@ -28,7 +28,9 @@ def aggregate23(do_video=True):
         stamp = idx.stat().st_mtime
         if k not in fm or fm[k].get("_stamp") != stamp:
             try:
-                r = dataset_metrics(ds); r["_stamp"] = stamp; r["final"] = json.loads(idx.read_text()).get("final", True); fm[k] = r
+                r = dataset_metrics(ds); r["_stamp"] = stamp; d = json.loads(idx.read_text()); r["final"] = d.get("final", True)
+                r["lib_history"] = [dict(tick=h["tick"], own=h.get("n_records"), bins=h.get("n_bins_own"), rot45=h.get("n_rot45_own"), flips=h.get("n_flips_own")) for h in d.get("stats", {}).get("lib_history", [])]
+                r["start_kinds"] = d.get("stats", {}).get("start_kinds"); fm[k] = r
             except Exception as ex:
                 fm[k] = dict(error=repr(ex)[:200], _stamp=stamp)
         return fm[k]
