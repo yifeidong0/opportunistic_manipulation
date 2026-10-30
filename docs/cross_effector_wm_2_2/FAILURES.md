@@ -35,3 +35,11 @@ only when the residual to its current waypoint (position + 0.1 × rotation) stop
 With the generic generator the planner applied the library prior whenever `w_library > 0` (config default 1.0), so `skill_model`
 and `skill_hybrid` ran the same selector; the model-only cells (model_g1wide, model_bigft) duplicate the hybrids. Fixed: model-only
 sets `w_library = 0`. The duplicated cells were moved to `results/oplay22/eval_dup/` and model-only is re-run.
+
+## F7 · geometry-derived flip proposals did not raise flip success (13:05)
+Moment-directed candidates (tipping direction and pivot edge from the required rotation; high back-side pushes and top press-drags
+with a lever arm about the pivot; fixture used as a pivot block when it lies ahead) plus effect-stratified retrieval: flip-only cells
+oracle 2/20 (v5) vs 4/15 (v3), hybrid 3/20. Flips in play happen (apple 23 of 271 primitives) but re-instantiating them at the
+evaluation poses rarely tips the object; in 30-trial cells flip90 is 2/40 for every selector, including the oracle. The flip goal is
+the unsolved third of the protocol; the mechanism needed is force-controlled edge pressing (contact-phase feedback), not a better
+proposal distribution or a better selector.
