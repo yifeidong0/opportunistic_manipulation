@@ -139,3 +139,28 @@ against new-effector ticks and against total (jaw 10 000 + n) ticks.
   16-step open-loop rollouts with the real executed actions, on held-out or test-only play.
 
 - **Decision recording (added for the planner plots).** `SkillMPC(record=True)` keeps, per decision, the env tick, every proposal's predicted error curve, cost, family and expected outcome, the picked index, and at the end of the intention the end reason, tick and realised error. `--record-trials N` records the first N trials; `reporting/mpc_decisions.py` compacts the traces for the page.
+
+## Phase 2.2 additions (2026-10-30, branch `oct_30_cross_effector_wm_2_2`)
+- **Generic contact-screw primitive** (`play/generic_primitives.py`). One parametrised primitive replaces the named families: object-surface
+  point s, approach direction a (inward normal tilted ≤ 0.8 rad), effector face chosen for a reachable TCP pose (tool axis within 45° of
+  vertical), standoff 25 mm, contact depth δ (3–30 mm, ≤ 8 mm for downward presses), post-contact linear motion v (mix of into-object and
+  tangential, horizontal or descending), length L, speed cap, optional angular motion (axis w, angle φ), and a second leg of three generic
+  kinds: continue (bent direction), maintain (push along the measured object–environment contact normal), re-contact (lift, re-approach at
+  another surface point, push). All parameters live in the object body frame. Candidates are screened kinematically only. No outcome is
+  declared; the expected effect, when any, comes from the effect library.
+- **Effect library** (`play/effect_library.py`). Every executed primitive is a record: parameters, effector, gravity in the body frame,
+  effector shape (protrusion, lateral radius), the measured effect (rotation axis in the start body frame, angle, body-frame translation,
+  fixture contact, resting-face change, peak robot force, status) and the contact-graph transition (robot–object, object–fixture,
+  support face before / after). Effect bins: rotation axis (6) × angle (5) × translation (3) × fixture (2). kNN over (parameters, gravity,
+  shape) predicts effects for play scoring; goal-directed retrieval returns records whose measured effect applied at the current pose
+  minimises the goal error, matched on the start contact state and excluding records that failed earlier in the episode.
+- **Play**: candidates = random parameters, perturbed rare-bin records of this effector, records transferred from other effectors;
+  intrinsic score adds the kNN effect novelty and predicted pose novelty. `--init-library` seeds a new effector with earlier libraries.
+- **Planner**: `propose_goal` = retrieval + perturbed retrieval + random parameters; scoring = ensemble world model (unchanged) +
+  empirical effect prior (expected error of the retrieved effect, weighted by predicted motion probability, force penalty). Library-only
+  selector = prior without the model. Execution: hold at goal (≤ 12°), residual-based stuck test for unreachable waypoints, generic
+  force reflex (back the tool off when the measured robot force exceeds 45 N; evaluation and play).
+- **Skill-effect model** (`models/effect_model.py`, tested, not used): ensemble regressor from parameters to terminal effects; not predictive
+  on held-out records (FAILURES F4).
+- **GPU training**: `OPLAY_DEVICE=cuda` in the trainer (model, dataset and loop device-aware; checkpoints CPU-loadable); env `opman_gpu`.
+- **Long-horizon goals**: `--goals long` = flip180 and flip90+yaw90 at 400 actions, a separate evaluation group.

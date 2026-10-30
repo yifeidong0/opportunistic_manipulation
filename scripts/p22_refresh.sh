@@ -3,6 +3,7 @@
 cd "$(dirname "$0")/.."
 while true; do
   OMP_NUM_THREADS=2 python -m opportunistic_play.reporting.aggregate22 >> results/logs/p22_refresh.log 2>&1
+  python -m opportunistic_play.reporting.results22_md > docs/cross_effector_wm_2_2/RESULTS_TABLES.md 2>>results/logs/p22_refresh.log
   echo "$(date +%H:%M) refreshed" >> results/logs/p22_refresh.log
   sleep 1800
 done
