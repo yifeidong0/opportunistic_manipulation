@@ -61,6 +61,17 @@ def aggregate2(do_video=True):
     for d in sorted((OUT / "ood").glob("*")) if (OUT / "ood").exists() else []:
         M["ood"][d.name] = dict(play=play_metrics(d / "ds") if (d / "ds" / "index.json").exists() else dict(status="not_run"), eval=eval_metrics(d / "eval") if (d / "eval" / "eval.json").exists() else dict(status="not_run"),
                                  wm_test=json.loads((d / "wm_test.json").read_text()) if (d / "wm_test.json").exists() else dict(status="not_run"))
+        if (d / "eval" / "eval.json").exists() and do_video:
+            render_panels(d / "eval"); ej = json.loads((d / "eval" / "eval.json").read_text()); clips = []
+            for t in ej["trials"]:
+                pv = d / "eval" / "video" / f"trial{t['trial']:02d}_{t['goal_class']}_panel.mp4"
+                if pv.exists():
+                    w = web_video(pv, VID / f"panel_ood_{d.name}_t{t['trial']:02d}.mp4")
+                    if w:
+                        clips.append(dict(src=f"assets/videos/{w.name}", success=t["success30"], goal=t["goal_class"], th0=t["th0_deg"], th_final=t["th_final_deg"], caption=f"UNSEEN effector {d.name} (zero-shot, never in training): {t['goal_class']}, {t['th0_deg']:.0f} -> {t['th_final_deg']:.0f} deg ({'success' if t['success30'] else 'failure'}), play-proposal MPC over the shared model, real physics"))
+            media["panel_videos"][f"unseen {d.name}"] = clips
+    for d in sorted((OUT / "idref").glob("*")) if (OUT / "idref").exists() else []:
+        M.setdefault("idref", {})[d.name] = json.loads((d / "wm_test.json").read_text()) if (d / "wm_test.json").exists() else dict(status="not_run")
     for f in sorted((OUT / "g0").glob("*.png")):
         (SITE / "assets" / "renders").mkdir(parents=True, exist_ok=True); shutil.copy(f, SITE / "assets" / "renders" / f.name); media["renders"][f.stem] = f"assets/renders/{f.name}"
     M["status"] = "running" if any(c["play"].get("status") != "not_run" for c in M["sequence"]) else "not_run"

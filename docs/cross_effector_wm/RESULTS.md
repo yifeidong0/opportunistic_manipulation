@@ -1,6 +1,6 @@
 # Results — Phase 2: cross-effector world model with knowledge-guided play
-Status (2026-10-30 03:35): continual sequence of 15 effectors complete; matched-budget arms at positions 3, 7, 11, 15 complete except one;
-unseen-effector cells running. Tables: `RESULTS_TABLES.md` (regenerated every 30 min). Page: https://claude.ai/artifact/DfV3DDMX9oNYkf6zgDbAf8.
+Status (2026-10-30 04:10): **Phase 2 complete** — sequence of 15 effectors, matched-budget arms at positions 3/7/11/15, five unseen-effector
+zero-shot cells and two in-domain reference cells. Tables: `RESULTS_TABLES.md` (regenerated every 30 min). Page: https://claude.ai/artifact/DfV3DDMX9oNYkf6zgDbAf8.
 Method: `PLAN.md`; shared machinery in `../opportunistic_play/METHOD.md`. All numbers are measured; nothing is estimated.
 
 ## 1. Executive summary
@@ -20,7 +20,13 @@ Method: `PLAN.md`; shared machinery in `../opportunistic_play/METHOD.md`. All nu
 - **Effector geometry dominates what play discovers**: round objects flip the cube most (apple 39, orange 36, tennis ball 32, marker 63 flips
   per 4 000 ticks), elongated tools least (spoon 2, wrench 3, fork 3) although they touch the cube in ~50 % of ticks; the knowledge terms
   do not close that gap.
-- **Unseen effectors**: zero-shot prediction and MPC cells running (filled below when done).
+- **Zero-shot generalization of the shared model to unseen effectors: positive for prediction, not for control.** On test-only play data of
+  effectors never seen in training, the model's 5- / 15-step rotation error vs the no-motion baseline: gelatin box (unseen instance of a
+  familiar family) 4.0 / 12.8° vs 6.0 / 18.3°; racquetball (familiar) 3.3 / 11.7° vs 6.0 / 18.0°; tuna can (novel shape) 3.8 / 10.9° vs
+  5.9 / 15.8° — clear gains, comparable to the in-domain reference on held-out play of training effectors (sugar box 3.9 / 12.5° vs 4.3 /
+  11.7°, apple 5.7 / 15.7° vs 7.4 / 18.3°). For the two elongated unseen tools the model is worse than persistence (phillips screwdriver
+  3.7 / 12.0° vs 3.3 / 9.4°; scissors 2.4 / 6.4° vs 1.6 / 3.7°): with those tools the cube barely moves, so predicting motion where
+  there is none costs accuracy. Zero-shot play-proposal MPC: tuna can 1/15, racquetball 1/15, others 0/15 (same ceiling as in-domain).
 
 ## 2. What was run
 Sequence (fixed before the run, `configs/oplay/effector_split.json`): sugar box, apple, tomato can, spoon, foam brick, orange, flat
