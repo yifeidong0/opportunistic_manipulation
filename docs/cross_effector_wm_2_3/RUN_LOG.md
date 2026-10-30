@@ -12,3 +12,4 @@
 | 20:05 | gate-2 'off' marker cell had crashed on a mid-run code change (import race); re-run launched |
 | 20:47 | object-generality check launched: identical pipeline on an 80x50x40 mm prism (play 4 effectors x 16k, then library-only @300), no code or parameter change (jobs/p23_object.txt) |
 | 20:48 | gate 3: contact-matched retrieval 36/60 in-domain (= plain), 44/75 held-out vs 36/75 plain -> adopted. Gate 4 play: seeded arms 3-4x more useful fixture events than QD-without-prior on 3/4 new effectors; random play unsafe (41-79 % safe episodes). Gate 6 (combination, 30-trial) launched |
+| 21:25 | FINAL gate 6 @300: library 72/120 in-domain, 84/150 held-out; hybrid 73/120, 82/150; flip90 11/40, 17-18/50 (2.2: 76/120, 43/75). Gate 4 downstream: zero-shot 34/60 on 4 new effectors, no gain from 3k-16k own ticks. Prism check 22/60, 0 flips. Phase 2.3 closed; page v4 |

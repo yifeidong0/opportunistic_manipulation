@@ -74,3 +74,42 @@ usable baseline for safe flips. Among safe arms, seeding a new effector with the
 3–4× on three of four tools (not on the thin knife) and flips on banana / lemon / mustard bottle; the active mixture adds fixture-
 mediated events but not flips. H4 is supported for fixture-mediated coverage, not yet for flips; downstream success after 0 / 3 000 /
 16 000 own ticks is being measured.
+
+## Gate 4 downstream (done 21:24) — own-effector play does not raise success at these budgets
+Library-only @300 on the four never-tuned effectors (banana, knife, lemon, mustard bottle; 15 trials each), library = G1–G4 + the new
+effector's own records up to N own ticks (seed 51): zero-shot (0 own ticks) 34/60 = 57 %; active arm after 3 000 / 16 000 own ticks
+33/60 = 55 % / 34/60 = 57 %; random arm 34/60 / 32/60. Flip90 9/20 zero-shot vs 5/20 after 16 000 active ticks. Coverage gains from
+seeded play (gate 4) do not convert into downstream success within 16 000 own ticks; the pooled library already carries what retrieval
+can use. H4 supported for coverage, not for control (FAILURES F2).
+
+## Gate 6 (done 21:24) — combination on the fixed protocol (10 starts × 3 goals, 300 steps)
+| selector (G1–G4 + fixture-aware records, contact-matched retrieval) | in-domain (120) | yaw90 · yaw180 · flip90 (of 40) | held-out (150) | yaw90 · yaw180 · flip90 (of 50) | safety stops |
+|---|---|---|---|---|---|
+| **library-only** | 72/120 = 60 % | 34 · 27 · 11 | 84/150 = **56 %** | 43 · 23 · 18 | 3 / 13 |
+| **hybrid** (G1+G2 model) | 73/120 = **61 %** | 35 · 27 · 11 | 82/150 = 55 % | 43 · 22 · 17 | 0 / 1 |
+| Phase 2.2 reference, library G1–G4 | 76/120 = 63 % | 36 · 28 · 12 | 43/75 = 57 % | 19 · 12 · 12 (of 25) | 0 / 7 |
+
+The Phase 2.3 components that survived their gates (fixture-aware proposals in play, contact-matched retrieval) leave the fixed-protocol
+success where Phase 2.2 left it: 60–61 % in-domain, 55–56 % held-out (now on 150 held-out trials), flip90 27 % in-domain and 35 %
+held-out. None of the Phase 2.3 targets (≥ 80 % / ≥ 70 %, flip90 ≥ 60 % / ≥ 50 %) is met.
+
+## Object-generality check (done 21:24) — same pipeline, different manipulated object
+An 80 × 50 × 40 mm prism replaces the cube with no code or parameter change: 4 training effectors × 16 000 ticks of fixture-aware
+play, then library-only @300 on the same goal classes: 22/60 = 37 % (yaw90 12/20, yaw180 10/20, flip90 0/20). The pipeline runs
+end-to-end on a new object; its face changes are not found by 16 000 ticks of play per effector (FAILURES F3).
+
+## Verdict and handoff
+- What improved: fixture-mediated events per tick on the hard effectors (gate 1b, +30–150 %), held-out retrieval quality (gate 3,
+  +11 points on 75 trials, confirmed at 56 % on 150), new-effector coverage from seeding (gate 4), and the instrumentation itself
+  (contact-graph metrics, flip taxonomy, deterministic reproduction).
+- What did not: the contact-phase executor in both variants (gate 2), the start distribution alone (gate 1), own-effector play for
+  downstream success (gate 4), and the fixed-protocol numbers (gate 6). Flip90 remains the unsolved goal (27 % / 35 %); the taxonomy
+  says why: on the hard effectors 76 % of flip failures are "tilted but stuck" or "never tilted", i.e. the pivot is formed but not
+  completed, or no lever contact is reached.
+- Remaining assumptions: box fixtures (axis-aligned), a single manipulated object per library (records are in the object frame and
+  do not transfer across objects), simulated force thresholds, no IK reachability model (kinematic screen only).
+- Phase 3 recommendation (decision-backed): keep the generic primitive, effect library and matched retrieval as the baseline; do not
+  spend more on executors that re-shape commanded motion from events or on more play of the same kind. The two levers with measured
+  headroom are (i) completing pivots, which needs a controller acting on the object's tilt rate with the fixture as support
+  (gate-2 data say the current design slows the primitive instead), and (ii) reachability-aware proposal generation for long tools
+  (fork, knife, screwdrivers: 3–13/30 everywhere). Object transfer of the library (prism 37 %, 0 flips) is the first Phase 3 problem.
