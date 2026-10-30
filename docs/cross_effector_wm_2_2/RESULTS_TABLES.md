@@ -8,18 +8,52 @@
 | hyb_bigft_a120 | 0/15 | 6/15 | 0/15 | 3/15 | 9/60 (15 %) | yaw90 8/20, yaw180 0/20, flip90 1/20 | 0 |
 | hyb_bigft_a200 | 1/15 | 8/15 | 0/15 | 4/15 | 13/60 (22 %) | yaw90 6/20, yaw180 3/20, flip90 4/20 | 9 |
 | hyb_g1wide_a200 | 2/15 | 10/15 | 3/15 | 7/15 | 22/60 (37 %) | yaw90 15/20, yaw180 5/20, flip90 2/20 | 0 |
+| hyb_g1wide_a300 | 4/15 | 10/15 | 4/15 | 9/15 | 27/60 (45 %) | yaw90 16/20, yaw180 10/20, flip90 1/20 | 0 |
+| hyb_g2wide_a200 | 4/15 | 6/15 | 4/15 | 7/15 | 21/60 (35 %) | yaw90 12/20, yaw180 6/20, flip90 3/20 | 0 |
+| lib12_a200 | 7/15 | 7/15 | 4/15 | 9/15 | 27/60 (45 %) | yaw90 13/20, yaw180 10/20, flip90 4/20 | 0 |
 | lib2_a200 | 1/15 | 9/15 | 0/15 | 5/15 | 15/60 (25 %) | yaw90 8/20, yaw180 5/20, flip90 2/20 | 6 |
 | lib3_a200 | 0/15 | 6/15 | 2/15 | 4/15 | 12/60 (20 %) | yaw90 8/20, yaw180 3/20, flip90 1/20 | 1 |
 | lib4_a200 | 2/15 | 8/15 | 1/15 | 5/15 | 16/60 (27 %) | yaw90 9/20, yaw180 5/20, flip90 2/20 | 0 |
 | lib_a120 | 0/15 | 2/15 | 0/15 | 2/15 | 4/60 (7 %) | yaw90 2/20, yaw180 1/20, flip90 1/20 | 7 |
 | lib_a200 | 2/15 | 6/15 | 2/15 | 5/15 | 15/60 (25 %) | yaw90 10/20, yaw180 2/20, flip90 3/20 | 9 |
-| model_bigft_a120 | 0/15 | 6/15 | 0/15 | 3/15 | 9/60 (15 %) | yaw90 8/20, yaw180 0/20, flip90 1/20 | 0 |
-| model_bigft_a200 | 1/15 | 8/15 | 1/15 | 3/15 | 13/60 (22 %) | yaw90 6/20, yaw180 4/20, flip90 3/20 | 3 |
+| model_g1wide_a200 | 3/15 | 7/15 | 2/15 | 6/15 | 18/60 (30 %) | yaw90 13/20, yaw180 4/20, flip90 1/20 | 0 |
 | oracle2_a200 | 3/15 | 10/15 | 2/15 | 6/15 | 21/60 (35 %) | yaw90 12/20, yaw180 3/20, flip90 6/20 | 9 |
-| oracle4_a200 | 5/15 | 11/15 | not run | not run | 16/30 (53 %) | yaw90 8/10, yaw180 6/10, flip90 2/10 | 0 |
+| oracle3_a200 | 4/15 | 10/15 | 4/15 | 8/15 | 26/60 (43 %) | yaw90 16/20, yaw180 9/20, flip90 1/20 | 0 |
+| oracle4_a200 | 5/15 | 11/15 | 5/15 | 9/15 | 30/60 (50 %) | yaw90 17/20, yaw180 10/20, flip90 3/20 | 0 |
 | oracle_a120 | 2/15 | 6/15 | 1/15 | 1/15 | 10/60 (17 %) | yaw90 6/20, yaw180 1/20, flip90 3/20 | 3 |
 | oracle_a200 | 4/15 | 10/15 | 6/15 | 10/15 | 30/60 (50 %) | yaw90 16/20, yaw180 10/20, flip90 4/20 | 10 |
 | random_a200 | 0/15 | 2/15 | 0/15 | 3/15 | 5/60 (8 %) | yaw90 3/20, yaw180 0/20, flip90 2/20 | 11 |
+
+## eval30
+
+| selector @actions | 004_sugar_box | 013_apple | 030_fork | 040_large_marker | total | by goal | safety stops |
+|---|---|---|---|---|---|---|---|
+| hyb_g1wide_a200 | 6/30 | 15/30 | 6/30 | 14/30 | 41/120 (34 %) | yaw90 29/40, yaw180 10/40, flip90 2/40 | 0 |
+| lib3_a200 | 3/30 | 15/30 | 3/30 | 9/30 | 30/120 (25 %) | yaw90 18/40, yaw180 10/40, flip90 2/40 | 1 |
+| oracle3_a200 | 8/30 | 21/30 | 7/30 | 16/30 | 52/120 (43 %) | yaw90 32/40, yaw180 18/40, flip90 2/40 | 0 |
+
+## eval_abl
+
+| selector @actions | 004_sugar_box | 013_apple | 030_fork | 040_large_marker | total | by goal | safety stops |
+|---|---|---|---|---|---|---|---|
+| hyb_g1wide_flipboost_a200 | 0/15 | 8/15 | 2/15 | 7/15 | 17/60 (28 %) | yaw90 11/20, yaw180 5/20, flip90 1/20 | 0 |
+| hyb_g1wide_k48_a200 | not run | 8/15 | not run | 7/15 | 15/30 (50 %) | yaw90 10/10, yaw180 4/10, flip90 1/10 | 0 |
+| hyb_g1wide_k8_a200 | not run | 8/15 | not run | 5/15 | 13/30 (43 %) | yaw90 9/10, yaw180 4/10, flip90 0/10 | 0 |
+
+## eval_flip
+
+| selector @actions | 004_sugar_box | 013_apple | 030_fork | 040_large_marker | total | by goal | safety stops |
+|---|---|---|---|---|---|---|---|
+| hyb5_g2wide_a200 | 1/5 | 1/5 | 0/5 | 1/5 | 3/20 (15 %) | yaw90 0/0, yaw180 0/0, flip90 3/20 | 1 |
+| oracle3_a200 | 0/5 | 4/5 | not run | 0/5 | 4/15 (27 %) | yaw90 0/0, yaw180 0/0, flip90 4/15 | 0 |
+| oracle5_a200 | 1/5 | 1/5 | 0/5 | 0/5 | 2/20 (10 %) | yaw90 0/0, yaw180 0/0, flip90 2/20 | 0 |
+
+## eval_long
+
+| selector @actions | 004_sugar_box | 013_apple | 040_large_marker | total | by goal | safety stops |
+|---|---|---|---|---|---|---|
+| hyb_g1wide_a400 | 1/10 | 4/10 | 0/10 | 5/30 (17 %) | yaw90 0/0, yaw180 0/0, flip90 0/0 | 1 |
+| oracle3_a400 | 0/10 | 2/10 | 1/10 | 3/30 (10 %) | yaw90 0/0, yaw180 0/0, flip90 0/0 | 0 |
 
 ## eval_ood
 
@@ -27,6 +61,11 @@
 |---|---|---|---|---|---|---|---|---|
 | hyb_bigft_a200 | 7/15 | 4/15 | 3/15 | 1/15 | 10/15 | 25/75 (33 %) | yaw90 15/25, yaw180 7/25, flip90 3/25 | 2 |
 | hyb_bigft_few_a200 | 9/15 | 5/15 | 3/15 | 2/15 | 9/15 | 28/75 (37 %) | yaw90 16/25, yaw180 8/25, flip90 4/25 | 2 |
+| hyb_g1wide_a200 | 8/15 | 7/15 | 2/15 | 3/15 | 9/15 | 29/75 (39 %) | yaw90 16/25, yaw180 10/25, flip90 3/25 | 0 |
+| hyb_g1wide_few_a200 | 9/15 | 5/15 | 0/15 | 3/15 | 8/15 | 25/75 (33 %) | yaw90 14/25, yaw180 10/25, flip90 1/25 | 0 |
+| hyb_g2wide_a200 | 8/15 | 8/15 | 4/15 | 4/15 | 7/15 | 31/75 (41 %) | yaw90 20/25, yaw180 9/25, flip90 2/25 | 0 |
+| hyb_g2wide_few_a200 | 6/15 | 7/15 | 3/15 | 4/15 | 8/15 | 28/75 (37 %) | yaw90 18/25, yaw180 7/25, flip90 3/25 | 0 |
+| lib3_a200 | 10/15 | 8/15 | 1/15 | 1/15 | 10/15 | 30/75 (40 %) | yaw90 15/25, yaw180 13/25, flip90 2/25 | 0 |
 | lib_a200 | 10/15 | 3/15 | 1/15 | 0/15 | 7/15 | 21/75 (28 %) | yaw90 10/25, yaw180 6/25, flip90 5/25 | 3 |
 | lib_few_a200 | 6/15 | 4/15 | 0/15 | 2/15 | 7/15 | 19/75 (25 %) | yaw90 12/25, yaw180 5/25, flip90 2/25 | 1 |
 
@@ -81,4 +120,4 @@
 - **big**: partial; train transitions —; held-out rotation error 1/5/15 steps: 
 - **bigft**: done; train transitions 396634; held-out rotation error 1/5/15 steps: 0.35°, 1.64°, 5.60°; wall 25 min
 - **g1wide**: done; train transitions 396634; held-out rotation error 1/5/15 steps: 0.42°, 2.19°, 6.51°; wall 40 min
-- **g2wide**: partial; train transitions —; held-out rotation error 1/5/15 steps: 
+- **g2wide**: done; train transitions 592133; held-out rotation error 1/5/15 steps: 0.37°, 1.91°, 6.13°; wall 39 min

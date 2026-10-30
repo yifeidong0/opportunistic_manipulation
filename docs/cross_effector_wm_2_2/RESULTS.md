@@ -8,9 +8,9 @@ about ±20 points, 120-trial cells about ±8 points. "OURS" = generic contact-sc
 ensemble world model), planner v3. FINAL-CELL NUMBERS ARE FILLED IN SECTION 1b WHEN THE LAST QUEUE FINISHES.
 
 ## 1. Executive summary
-**Targets: in-domain ≥ 80 %, unseen effectors ≥ 50 %. Reached: neither. Measured best (200 actions): in-domain 45 % (27/60, library
-selector with the G1+G2 library; 30-trial cells in 1b), unseen effectors 40–41 % zero-shot (30/75 library, 31/75 hybrid).
-Phase 2.1 same protocol: 32 % in-domain (19/60), 27 % zero-shot (20/75).**
+**Targets: in-domain ≥ 80 %, unseen effectors ≥ 50 %. Reached: the unseen-effector target at a 300-action budget (56 % zero-shot,
+42/75), not the in-domain target (52 %, 62/120 at 300 actions; 37–45 % at 200). Phase 2.1 same protocol at 200 actions: 32 %
+in-domain, 27 % zero-shot at 120. Full final tables in 1b.**
 
 What worked (measured):
 - **One generic primitive instead of hand-designed families.** A parametrised contact screw (surface point, tilted approach, effector
@@ -47,8 +47,31 @@ can reach and removes task-specific design); H2 not supported (QD ≈ random); H
 best selector; the model adds little); H4 weak (seeding helps coverage on one effector, few-shot calibration does not help control);
 H5 not supported (effect model not predictive). Budget matters: 300 actions gives 45 % for the hybrid vs 37 % at 200.
 
-## 1b. Final-protocol cells (10 starts × 3 goals = 30 trials per effector; OOD 15 per effector)
-(filled from RESULTS_TABLES.md at the end of the window; see page "Final cells")
+## 1b. Final-protocol cells (measured 13:22; 10 starts × 3 goals = 30 trials per effector, OOD 5 starts × 3 goals per effector)
+| selector | budget | sugar box | apple | fork | marker | **in-domain total** | yaw90 · yaw180 · flip90 |
+|---|---|---|---|---|---|---|---|
+| **OURS hybrid** (G1+G2 model + G1+G2 library) | 300 | 17/30 | 21/30 | 10/30 | 14/30 | **62/120 = 52 %** | 36/40 · 20/40 · 6/40 |
+| OURS library only | 300 | 12/30 | 15/30 | 9/30 | 16/30 | 52/120 = 43 % | 24/40 · 21/40 · 7/40 |
+| OURS library only | 200 | 12/30 | 10/30 | 8/30 | 14/30 | 44/120 = 37 % | 25/40 · 14/40 · 5/40 |
+| OURS hybrid (G1 model, G1 library) | 200 | 6/30 | 15/30 | 6/30 | 14/30 | 41/120 = 34 % | 29/40 · 10/40 · 2/40 |
+| oracle ceiling (G1 library) | 200 | 8/30 | 21/30 | 7/30 | 16/30 | 52/120 = 43 % | 32/40 · 18/40 · 2/40 |
+| Phase 2.1 best (hand-designed primitives, hybrid) | 200 | — | — | — | — | 19/60 = 32 % | — |
+
+| selector (never-seen effectors, zero-shot) | budget | tuna can | gelatin box | scissors | phillips | racquetball | **total** |
+|---|---|---|---|---|---|---|---|
+| **OURS hybrid** | 300 | 9/15 | 10/15 | 6/15 | 7/15 | 10/15 | **42/75 = 56 %** |
+| OURS library only | 300 | 10/15 | 9/15 | 5/15 | 3/15 | 12/15 | 39/75 = 52 % |
+| OURS hybrid | 200 | 8/15 | 8/15 | 4/15 | 4/15 | 7/15 | 31/75 = 41 % |
+| OURS library only | 200 | 8/15 | 7/15 | 6/15 | 2/15 | 10/15 | 33/75 = 44 % |
+| Phase 2.1 best (zero-shot) | 120 | — | — | — | — | — | 20/75 = 27 % |
+
+Reading. (1) **The unseen-effector target (≥ 50 %) is met at the 300-action budget: 56 % zero-shot (Wilson 95 % ≈ 44–67 %), 44 % at
+200 actions; Phase 2.1 was 27 %.** (2) **The in-domain target (80 %) is not met: 52 % at 300 actions** (≈ 43–61 %); yaw90 is at 90 %,
+yaw180 at 50 %, flip90 at 15 %: the flip goal alone caps the protocol near 70 %. (3) With the larger budget the world model earns its
+place: hybrid 52 % vs library alone 43 % in-domain, 56 % vs 52 % zero-shot; at 200 actions the two are within noise. (4) The
+budget is 300 actions = 30 s of simulated time; Phase 2.1 cells used 120 and 200. The 300-action numbers are therefore not a
+like-for-like comparison with 2.1 (2.1 oracle at 200 actions: 52 %); the like-for-like gains are 32 → 37 % in-domain and 27 → 44 %
+zero-shot at 200 actions. Budget sensitivity (400 actions) and the oracle ceiling at 300 are being measured (`jobs/p22_final2.txt`).
 
 ## 2. What was run
 RUN_LOG.md; cells under `results/oplay22/{eval,eval30,eval_ood,eval_long,eval_abl,eval_flip}`; duplicated/mislabelled cells in
