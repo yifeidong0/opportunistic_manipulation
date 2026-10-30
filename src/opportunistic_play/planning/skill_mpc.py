@@ -245,7 +245,11 @@ class SkillMPC:
         self.gen.mpc_mode = True
         if getattr(self.gen, "FAMILY", None) == "screw":                                   # Phase 2.2 generic proposals: retrieval + random theta
             env_now = bool(agg["active"][PAIR_IDX["step"]]); self.gen.env_contact_normal = agg["n_w"][PAIR_IDX["step"]].copy() if env_now else None
-            cands = self.gen.propose_goal(m, agg, self.gen.lib, self.c["candidates"], R_goal, self.c.get("frac_retrieval", 0.5), self.c.get("frac_random", 0.3), exclude=self.failed, env_now=env_now, frac_opt=self.c.get("frac_opt", 0.0), flip_boost=bool(self.c.get("flip_boost", False)), frac_moment=float(self.c.get("frac_moment", 0.0)), per_bin=int(self.c.get("per_bin", 0)))
+            fix_rel = None
+            if self.c.get("contact_match", False) and self.step_geom is not None:
+                c0, h0 = np.asarray(self.step_geom["center"], float), np.asarray(self.step_geom["half"], float); pq = np.clip(m["p"], c0 - h0, c0 + h0); v = pq - np.asarray(m["p"], float)
+                fix_rel = dict(dir_b=Rc.inv().apply(v / max(np.linalg.norm(v), 1e-9)), dist=max(float(np.linalg.norm(v)) - 0.5 * self.obj.size, 0.0), tilt=int(self.obj.pose_bin(Rc)[2]))
+            cands = self.gen.propose_goal(m, agg, self.gen.lib, self.c["candidates"], R_goal, self.c.get("frac_retrieval", 0.5), self.c.get("frac_random", 0.3), exclude=self.failed, env_now=env_now, frac_opt=self.c.get("frac_opt", 0.0), flip_boost=bool(self.c.get("flip_boost", False)), frac_moment=float(self.c.get("frac_moment", 0.0)), per_bin=int(self.c.get("per_bin", 0)), fix_rel=fix_rel)
         else:
             cands = self.gen.propose(m, agg, self.archive, self.c["candidates"], FAMILY_PROBS_MPC)
             cands = [c for c in cands if c["expected"].get("kind") != "press"] or cands    # a top press cannot rotate the object

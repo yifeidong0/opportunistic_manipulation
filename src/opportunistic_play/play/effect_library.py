@@ -118,7 +118,7 @@ class EffectLibrary:
         w = np.array([1.0 / np.sqrt(1.0 + self.bins[r["bin"]]) for r in pool]); w /= w.sum()
         return [pool[i] for i in rng.choice(len(pool), size=min(n, len(pool)), replace=False, p=w)]
 
-    def retrieve_for_goal(self, Rc: R, R_goal: R, g_b, effector: str | None, n: int, rng, same_eff_bonus=0.8, min_cos_g=0.8, exclude=(), env_now=None, flip_boost=False, down_now=None, per_bin=0) -> list:
+    def retrieve_for_goal(self, Rc: R, R_goal: R, g_b, effector: str | None, n: int, rng, same_eff_bonus=0.8, min_cos_g=0.8, exclude=(), env_now=None, flip_boost=False, down_now=None, per_bin=0, fix_rel=None) -> list:
         """Records whose measured effect, applied at the current pose, brings the object closest to the goal (soft top-n).
         exclude: record indices already tried without effect in this episode."""
         from opportunistic_play.common import geodesic_deg
@@ -137,6 +137,13 @@ class EffectLibrary:
                     err += 10.0
             if env_now is not None and r.get("graph", {}).get("env0") is not None and bool(r["graph"]["env0"]) != bool(env_now):
                 err += 10.0                                           # recorded from a different object-environment contact state
+            if fix_rel is not None and r.get("graph", {}).get("fix_dir_b") is not None and r["graph"].get("env_any"):
+                # contact precondition match for fixture-mediated records: the fixture must lie in a similar body-frame direction at a similar distance
+                cosd = float(np.asarray(r["graph"]["fix_dir_b"]) @ np.asarray(fix_rel["dir_b"])); dd = abs(float(r["graph"]["fix_dist"]) - float(fix_rel["dist"]))
+                if cosd < 0.7 or dd > 0.03:
+                    err += 20.0
+                elif r["graph"].get("tilt0") is not None and int(r["graph"]["tilt0"]) != int(fix_rel.get("tilt", 0)):
+                    err += 8.0
             cands.append((err, r))
         if not cands:
             return []

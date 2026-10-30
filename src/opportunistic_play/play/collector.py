@@ -282,7 +282,8 @@ class PlayCollector:
             if intent is None and c["wps"] is not None and c["family"] not in ("retract", "snippet", "random", "idle"):
                 intent = dict(wps=c["wps"], until=c["until"], jaw=c["jaw"], family=c["family"], expected=c["expected"], target_patch=c["target_patch"], meta=c["meta"], ticks=0, k=0, trail=[], flips=0,
                               R0=wxyz_to_R(m["q"]), p0=m["p"].copy(), env=False, force=0.0, contact=0,
-                              graph0=dict(robot=bool(agg["active"][PAIR_IDX["robot"]]), env=bool(agg["active"][PAIR_IDX["step"]]), down=int(self.obj.pose_bin(wxyz_to_R(m["q"]))[0])))
+                              graph0=dict(robot=bool(agg["active"][PAIR_IDX["robot"]]), env=bool(agg["active"][PAIR_IDX["step"]]), down=int(self.obj.pose_bin(wxyz_to_R(m["q"]))[0]),
+                                          **self._fixture_relation(m)))
                 self.stats["intents"]["started"] += 1
             for e in range(min(self.E, len(c["actions"]))):
                 a = c["actions"][e]
@@ -361,6 +362,16 @@ class PlayCollector:
                   f"pose_bins={s['n_pose_bins']} so3={s['so3_coverage_flat']:.2f} rest={s['n_rest_states']}/24 faces_down={s['faces_down_visited']} cov={s['n_cov_bins']} "
                   f"contact_frac={self.stats['contact_ticks']/max(1,self.tick):.2f}" + (f" lib={self.lib.summary()['n_records']}rec/{self.lib.summary()['n_bins']}bins/{self.lib.summary()['n_rot45']}rot45" if self.lib is not None else ""), flush=True)
 
+    def _fixture_relation(self, m) -> dict:
+        """Object -> nearest fixture relation (body-frame direction, surface distance, tilt class) from the fixture box geometry only."""
+        sg = self.u.step_geometry() if self.u.has_step else None
+        Rc = wxyz_to_R(m["q"]); tilt = int(self.obj.pose_bin(Rc)[2])
+        if sg is None:
+            return dict(fix_dir_b=None, fix_dist=None, tilt0=tilt)
+        c, h = np.asarray(sg["center"], float), np.asarray(sg["half"], float); p = np.asarray(m["p"], float)
+        q = np.clip(p, c - h, c + h); v = q - p; d = float(np.linalg.norm(v)) - 0.5 * self.obj.size
+        return dict(fix_dir_b=(Rc.inv().apply(v / max(np.linalg.norm(v), 1e-9))).tolist(), fix_dist=round(max(d, 0.0), 4), tilt0=tilt)
+
     def _note_attempt(self, intent, status="completed"):
         e = intent.get("expected") or {}
         if e.get("kind") == "flip" and "down_to" in e:
@@ -372,7 +383,7 @@ class PlayCollector:
             g_b = intent["R0"].inv().apply([0, 0, -1.0])
             agg_now = aggregate_pairs(m); g0 = intent.get("graph0", {})
             graph = dict(robot0=g0.get("robot"), env0=g0.get("env"), down0=g0.get("down"), robot1=bool(agg_now["active"][PAIR_IDX["robot"]]), env1=bool(agg_now["active"][PAIR_IDX["step"]]),
-                         down1=int(self.obj.pose_bin(wxyz_to_R(m["q"]))[0]), env_any=bool(intent["env"]))
+                         down1=int(self.obj.pose_bin(wxyz_to_R(m["q"]))[0]), env_any=bool(intent["env"]), fix_dir_b=g0.get("fix_dir_b"), fix_dist=g0.get("fix_dist"), tilt0=g0.get("tilt0"))
             b = self.lib.add(intent["meta"]["theta"], self.effector, g_b, self.gen.shape, eff, graph=graph)
             ev = int(self.cfg.get("effect_library", {}).get("model_refit_every", 0))
             if ev and len(self.lib) >= 40 and len(self.lib) - self.lib.model_n >= ev:
