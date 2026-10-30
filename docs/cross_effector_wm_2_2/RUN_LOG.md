@@ -29,3 +29,4 @@
 | 13:50 | budget curve: hybrid g2wide @400 in-domain 74/120 (62 %), zero-shot 49/75 (65 %); oracle @300 with the G1+G2 library 83/120 (69 %). 600-action cells launched |
 | 14:16 | 600-action cells: in-domain 78/120 (65 %), zero-shot 54/75 (72 %); budget curve flattens 400->600. Page v8 |
 | 14:21 | page v9 (pruned superseded clips, 600-action clips). Library-growth test launched: G3 pass (seeded with G1+G2, seed 34) -> lib123 / hybrid+lib123 cells @300 (30 trials in-domain, OOD library) |
+| 15:05 | library growth (G3, 24 k records): library-only @300 in-domain 66/120 (55 %, was 43 %), zero-shot 50/75 (67 %, was 52 %), hybrid+lib123 68/120 (57 %); flip90 8/40 and 10/25. Showcase cells for the 11 remaining training effectors running |

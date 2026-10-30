@@ -54,6 +54,8 @@ H5 not supported (effect model not predictive). Budget matters: 300 actions give
 | **OURS hybrid** (G1+G2 model + G1+G2 library) | 400 | 17/30 | 25/30 | 12/30 | 20/30 | **74/120 = 62 %** | 35/40 · 29/40 · 10/40 |
 | oracle ceiling (G1+G2 library) | 300 | 20/30 | 23/30 | 18/30 | 22/30 | 83/120 = 69 % | 38/40 · 34/40 · 11/40 |
 | **OURS hybrid** (G1+G2 model + G1+G2 library) | 300 | 17/30 | 21/30 | 10/30 | 14/30 | **62/120 = 52 %** | 36/40 · 20/40 · 6/40 |
+| **OURS hybrid, G1+G2+G3 library** (24 k records) | 300 | 15/30 | 26/30 | 13/30 | 14/30 | **68/120 = 57 %** | 33/40 · 27/40 · 8/40 |
+| OURS library only, G1+G2+G3 library | 300 | 14/30 | 20/30 | 12/30 | 20/30 | 66/120 = 55 % | 31/40 · 27/40 · 8/40 |
 | OURS library only | 300 | 12/30 | 15/30 | 9/30 | 16/30 | 52/120 = 43 % | 24/40 · 21/40 · 7/40 |
 | OURS library only | 200 | 12/30 | 10/30 | 8/30 | 14/30 | 44/120 = 37 % | 25/40 · 14/40 · 5/40 |
 | OURS hybrid (G1 model, G1 library) | 200 | 6/30 | 15/30 | 6/30 | 14/30 | 41/120 = 34 % | 29/40 · 10/40 · 2/40 |
@@ -66,6 +68,7 @@ H5 not supported (effect model not predictive). Budget matters: 300 actions give
 | **OURS hybrid** | 400 | 13/15 | 12/15 | 7/15 | 6/15 | 11/15 | **49/75 = 65 %** |
 | **OURS hybrid** | 300 | 9/15 | 10/15 | 6/15 | 7/15 | 10/15 | **42/75 = 56 %** |
 | OURS library only | 300 | 10/15 | 9/15 | 5/15 | 3/15 | 12/15 | 39/75 = 52 % |
+| **OURS library only, G1+G2+G3 library** | 300 | 10/15 | 14/15 | 7/15 | 6/15 | 13/15 | **50/75 = 67 %** (flip90 10/25) |
 | OURS hybrid | 200 | 8/15 | 8/15 | 4/15 | 4/15 | 7/15 | 31/75 = 41 % |
 | OURS library only | 200 | 8/15 | 7/15 | 6/15 | 2/15 | 10/15 | 33/75 = 44 % |
 | Phase 2.1 best (zero-shot) | 120 | — | — | — | — | — | 20/75 = 27 % |
@@ -74,7 +77,10 @@ Reading. (1) **The unseen-effector target (≥ 50 %) is met from the 300-action 
 65 % at 400, 72 % at 600 (≈ 61–81 %); 44 % at 200; Phase 2.1 was 27 %.** (2) **The in-domain target (80 %) is not met: 52 / 62 / 65 %
 at 300 / 400 / 600 actions** (65 % ≈ 56–73 %), against an oracle ceiling of 69 % at 300; yaw90 is at 85–90 %, yaw180 reaches 85 % at
 600 actions, flip90 stays at 25 %: the flip goal alone caps the protocol near 75 %. Success rises with budget (37 → 52 → 62 → 65 %) and
-flattens between 400 and 600, so the remaining gap is capability (flips, hard effectors), not attempts. (3) With the larger budget the world model earns its
+flattens between 400 and 600, so the remaining gap is capability (flips, hard effectors), not attempts. (5) **Library growth is the
+strongest single lever measured**: adding a third generic play pass (G3, 15 × 16 000 ticks, 3–10 min each; 24 k records in all) raised
+the library-only selector at 300 actions from 43 % to 55 % in-domain and from 52 % to 67 % zero-shot, and the hybrid from 52 % to 57 %;
+flip90 doubled (3/40 → 8/40 in-domain, 10/25 zero-shot). Each pass costs under an hour of CPU; the curve has not flattened. (3) With the larger budget the world model earns its
 place: hybrid 52 % vs library alone 43 % in-domain, 56 % vs 52 % zero-shot; at 200 actions the two are within noise. (4) The
 budget is 300 actions = 30 s of simulated time; Phase 2.1 cells used 120 and 200. The 300-action numbers are therefore not a
 like-for-like comparison with 2.1 (2.1 oracle at 200 actions: 52 %); the like-for-like gains are 32 → 37 % in-domain and 27 → 44 %
@@ -95,7 +101,8 @@ reported separately; no statistical-significance claim is made for differences b
 - **Go** on the generic primitive + effect library as the proposal mechanism (replaces hand-designed families; zero-shot 40 %).
 - **No-go** on "more world-model capacity" as the path to 80 %: the selector is not the bottleneck on the reachable effectors; the
   proposal set and flip execution are.
-- Next (in order): (1) contact-phase feedback for face changes: close the loop on the measured contact force / object tilt during
+- Next (in order): (0) keep growing the library (G4–G6, seeded, ≈ 1 h per pass) and re-measure at 300 actions — the only lever
+  that moved flip90 today; (1) contact-phase feedback for face changes: close the loop on the measured contact force / object tilt during
   the press-drag so the pivot edge stays blocked (force-controlled edge press), evaluated on flip90 alone first (metric: oracle flip90
   ≥ 60 % on apple and marker); (2) tool-orientation reachability model from the arm (IK feasibility of the TCP pose set) used in the
   kinematic screen, measured on sugar box / fork instantiation rate (7/30 → > 20/30) and oracle success; (3) library growth: G3/G4
