@@ -65,14 +65,14 @@ class EffectLibrary:
                 for i in range(len(thetas))]
 
     # ------------------------------------------------------------------ records
-    def add(self, theta: dict, effector: str, g_b, shape, effect: dict, graph: dict | None = None):
+    def add(self, theta: dict, effector: str, g_b, shape, effect: dict, graph: dict | None = None, tick: int | None = None):
         """graph: contact-graph transition of the primitive: edges (robot-object, object-fixture, object-support face) before / after."""
         rec = dict(theta={k: (np.asarray(theta[k]).tolist() if isinstance(theta.get(k), (list, tuple, np.ndarray)) else theta.get(k)) for k in THETA_KEYS if k in theta},
                    face=theta.get("face"), eff=effector, g_b=np.asarray(g_b, float).tolist(), shape=list(map(float, shape)),
                    effect=dict(axis_b=np.asarray(effect["axis_b"], float).tolist(), ang=float(effect["ang"]), dp_b=np.asarray(effect["dp_b"], float).tolist(),
                                env=bool(effect["env"]), flip=bool(effect["flip"]), force=float(effect.get("force", 0.0)), ticks=int(effect.get("ticks", 0)),
                                status=str(effect.get("status", "")), contact=int(effect.get("contact", 0))))
-        rec["graph"] = graph or {}
+        rec["graph"] = graph or {}; rec["tick"] = tick
         b = effect_bin(rec["effect"]); rec["bin"] = b
         self.records.append(rec); self.bins[b] += 1; self.bins_by_eff.setdefault(effector, Counter())[b] += 1; self.shapes[effector] = list(map(float, shape))
         self._F = None

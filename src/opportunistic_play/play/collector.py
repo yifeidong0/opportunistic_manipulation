@@ -384,7 +384,7 @@ class PlayCollector:
             agg_now = aggregate_pairs(m); g0 = intent.get("graph0", {})
             graph = dict(robot0=g0.get("robot"), env0=g0.get("env"), down0=g0.get("down"), robot1=bool(agg_now["active"][PAIR_IDX["robot"]]), env1=bool(agg_now["active"][PAIR_IDX["step"]]),
                          down1=int(self.obj.pose_bin(wxyz_to_R(m["q"]))[0]), env_any=bool(intent["env"]), fix_dir_b=g0.get("fix_dir_b"), fix_dist=g0.get("fix_dist"), tilt0=g0.get("tilt0"))
-            b = self.lib.add(intent["meta"]["theta"], self.effector, g_b, self.gen.shape, eff, graph=graph)
+            b = self.lib.add(intent["meta"]["theta"], self.effector, g_b, self.gen.shape, eff, graph=graph, tick=int(self.tick))
             ev = int(self.cfg.get("effect_library", {}).get("model_refit_every", 0))
             if ev and len(self.lib) >= 40 and len(self.lib) - self.lib.model_n >= ev:
                 self.lib.fit_model(steps=int(self.cfg.get("effect_library", {}).get("model_steps", 500)), seed=self.seed)
