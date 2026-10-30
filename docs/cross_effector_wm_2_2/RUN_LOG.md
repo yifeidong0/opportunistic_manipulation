@@ -32,3 +32,4 @@
 | 15:05 | library growth (G3, 24 k records): library-only @300 in-domain 66/120 (55 %, was 43 %), zero-shot 50/75 (67 %, was 52 %), hybrid+lib123 68/120 (57 %); flip90 8/40 and 10/25. Showcase cells for the 11 remaining training effectors running |
 | 15:05 | G4 pass + lib1234 cells chained (library growth step 2) |
 | 15:14 | showcase video: 20 effectors (15 training + 5 unseen), one successful trial each (14 flip90, 6 yaw180), page v10 |
+| 16:03 | G4 library (37 k records): library-only @300 in-domain 76/120 (63 %), hybrid 71/120 (59 %); zero-shot library 43/75 (57 %), hybrid 42/75 (56 %). G5 chained |
