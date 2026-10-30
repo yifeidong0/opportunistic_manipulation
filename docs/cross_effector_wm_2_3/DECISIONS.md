@@ -3,3 +3,4 @@
 | time | decision | evidence |
 |---|---|---|
 | 18:44 | Gate 1 goes first (fixture-aware start distribution), gate 2 (contact-phase executor) second | generic play touches the fixture in 7 % of ticks vs 18 % for the 2.1 hand-designed play and produces 5x fewer flips per tick; on hard effectors 76 % of flip failures are "tilted but stuck" or "never tilted" (taxonomy, 40 trials) |
+| 19:32 | contact-phase executor v1 not adopted | gate 2 flip cells: no gain for the library selector, oracle drops 40 -> 13 % with the executor (same proposals) |

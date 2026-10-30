@@ -17,7 +17,7 @@ from opportunistic_play.common import wxyz_to_R
 from opportunistic_play.contacts.extract import PAIR_IDX
 from opportunistic_play.envs.robot_controller import POS_STEP, robot_force
 
-DEFAULT = dict(acquire_ticks=3, acquire_scale=0.5, tilt_on_deg=8.0, w_on=0.5, tangential_scale=0.6, press=0.2, reacquire_gain=0.8, lost_ticks=2,
+DEFAULT = dict(reacquire=True, acquire_ticks=3, acquire_scale=0.5, tilt_on_deg=8.0, w_on=0.5, tangential_scale=0.6, press=0.2, reacquire_gain=0.8, lost_ticks=2,
                flat_deg=5.0, slip_v=0.06, slip_scale=0.5)
 
 
@@ -61,7 +61,7 @@ class ContactPhaseExecutor:
                 a[:3] = np.clip(a[:3], -1, 1)
         else:
             self.lost += 1
-            if self.last is not None and tilt > self.c["tilt_on_deg"] and self.lost >= self.c["lost_ticks"] and tilt > self.c["flat_deg"]:
+            if self.c["reacquire"] and self.last is not None and tilt > self.c["tilt_on_deg"] and self.lost >= self.c["lost_ticks"] and tilt > self.c["flat_deg"]:
                 self.phase = "reacquire"
                 x_now = Rc.apply(self.last["x_b"]) + p; desired = x_now + self.last["off"]
                 a[:3] = np.clip((desired - np.asarray(m["tcp_p"], float)) / POS_STEP * self.c["reacquire_gain"], -1, 1)
