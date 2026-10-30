@@ -87,9 +87,14 @@ def _surface_point_normal(obj, near):
     return near - d * n_out, n_out
 
 
-def compose(st: dict, a: torch.Tensor, y: torch.Tensor, desc: torch.Tensor, obj, hard_modes: bool = True):
+PEN_CAP = 0.004          # metres the predicted effector may penetrate the predicted object (arm compliance during a press)
+
+
+def compose(st: dict, a: torch.Tensor, y: torch.Tensor, desc: torch.Tensor, obj, hard_modes: bool = True, tcp_mode: str = "kinematic"):
     """Next world state from the model output y (B, N_OUT) in the object frame of the current state. Contact tokens of the next
-    state are derived from PREDICTED geometry and predicted modes (no simulator query)."""
+    state are derived from PREDICTED geometry and predicted modes (no simulator query).
+    tcp_mode: "kinematic" (Phase 1/2: the TCP realizes REALIZE of the command, may pass through the object) or "projected" (Phase 2.1:
+    the same, then pushed out of the predicted object beyond PEN_CAP along the nearest surface normal and kept above the table)."""
     B = y.shape[0]
     cR, cp = st["cR"], st["cp"]
     dp, dth = y[:, OUT_SLICES["dp"]], y[:, OUT_SLICES["dth"]]
@@ -113,6 +118,15 @@ def compose(st: dict, a: torch.Tensor, y: torch.Tensor, desc: torch.Tensor, obj,
     P_c = (desc[..., :3] @ tR_c.transpose(-1, -2)) + tp_c[:, None]
     sdf = obj.sdf(P_c); imin = sdf.argmin(-1); near = P_c[torch.arange(B), imin]
     x_robot, outward = _surface_point_normal(obj, near); n_robot = -outward                       # normal INTO the object
+    if tcp_mode == "projected":
+        pen = (-PEN_CAP - sdf.min(-1).values).clamp_min(0.0)                                      # penetration beyond the cap (B,)
+        shift_w = (cR2 @ (outward * pen[:, None])[..., None])[..., 0]
+        P_w = (desc[..., :3] @ tR2.transpose(-1, -2)) + tp2[:, None]                               # effector points in the world
+        lift = (0.0 - P_w[..., 2].min(-1).values).clamp_min(0.0)                                   # keep the effector above the table
+        tp2 = tp2 + shift_w; tp2 = torch.cat([tp2[:, :2], tp2[:, 2:3] + lift[:, None]], -1)
+        tp_c = (cRt2 @ (tp2 - cp2)[..., None])[..., 0]; P_c = (desc[..., :3] @ tR_c.transpose(-1, -2)) + tp_c[:, None]
+        sdf = obj.sdf(P_c); imin = sdf.argmin(-1); near = P_c[torch.arange(B), imin]
+        x_robot, outward = _surface_point_normal(obj, near); n_robot = -outward
     g_c2 = (cRt2 @ torch.tensor([0, 0, -1.0], dtype=y.dtype, device=y.device))
     V = _extremes(obj, y)
     vz = (V @ cRt2)[..., 2]

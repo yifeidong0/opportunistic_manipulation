@@ -84,7 +84,7 @@ def cmd_eval(a):
     from opportunistic_play.planning.evaluation import run_eval
     cfg = _object_override(load_config(a.config) if a.config else {}, a)
     wm = None
-    if a.policy in ("cem", "play_mpc"):
+    if a.policy in ("cem", "play_mpc", "skill_model", "skill_hybrid"):
         if a.persistence:
             from opportunistic_play.models.ensemble_world_model import PersistenceModel
             wm = PersistenceModel()
@@ -168,7 +168,7 @@ def main(argv=None):
     p.set_defaults(fn=cmd_train)
     p = sub.add_parser("eval-mpc"); p.add_argument("--checkpoint", default=None); p.add_argument("--effector", required=True); p.add_argument("--fixture", default="no_step")
     p.add_argument("--archive", default=None); p.add_argument("--eval-seeds", type=int, default=10); p.add_argument("--out", required=True); p.add_argument("--config", default=None)
-    p.add_argument("--policy", default="cem", choices=["cem", "play_mpc", "random", "static", "oracle"]); p.add_argument("--persistence", action="store_true"); p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--policy", default="cem", choices=["cem", "play_mpc", "random", "static", "oracle", "skill_model", "skill_template", "skill_random", "skill_oracle", "skill_hybrid"]); p.add_argument("--persistence", action="store_true"); p.add_argument("--seed", type=int, default=0)
     p.add_argument("--max-actions", type=int, default=None); p.add_argument("--video-every", type=int, default=0); p.add_argument("--horizon", type=int, default=None)
     p.add_argument("--candidates", type=int, default=None); p.add_argument("--label", default=None); p.add_argument("--record-trials", type=int, default=2)
     p.add_argument("--object", default=None); p.add_argument("--fixtures", default=None); p.set_defaults(fn=cmd_eval)

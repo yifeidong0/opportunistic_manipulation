@@ -1,0 +1,234 @@
+"""Skill-level model-predictive control (Phase 2.1). Candidates are whole contact primitives from the play generator (approach-push,
+press-drag over an edge, step-assisted flip, sweep, twist ...), each carrying its waypoints and a declared expected outcome. The chosen
+primitive is executed as a persistent intention (waypoints re-targeted from the current pose every tick, like in play) until its
+completion rule, a stall, a timeout or a prediction-violation abort; then the planner chooses again. Selection modes:
+  model    : ensemble rollout over the primitive's full duration, contact-constrained TCP, pessimistic (worst members) reach-and-hold cost
+  template : the primitive's geometric expected outcome only (no learned model) -- control for "does the model add anything?"
+  random   : uniform choice among feasible primitives (no model, no template) -- control for the primitive set itself
+  oracle   : the real simulator rolls each primitive out (diagnostic upper bound)
+The goal enters only through the cost; nothing here reads tool names or object identities."""
+from __future__ import annotations
+
+import numpy as np
+from scipy.spatial.transform import Rotation as R
+
+from opportunistic_play.common import geodesic_deg, wxyz_to_R
+from opportunistic_play.models.features import state_from_measure
+from opportunistic_play.planning.cem_mpc import goal_error_deg, stage_cost
+
+FAMILY_PROBS_MPC = dict(approach=0.40, press_drag=0.34, step_climb=0.05, env_push=0.03, sweep=0.10, twist=0.02, tangential=0.03, radial=0.03)
+INTENT_TIMEOUT = dict(approach=36, press_drag=70, env_push=50, step_climb=55, sweep=50, tangential=16, radial=12, twist=12)
+DEFAULT = dict(candidates=24, horizon=30, execute=2, w_R=1.0, w_p=2.0, w_risk=3.0, w_U=0.15, w_prox=0.5, hold_penalty=0.3, cvar_frac=0.4, risk_mode="cvar",
+               abort_deg=25.0, abort_after=8, stall_ticks=6, done_deg=12.0, w_noprog=1.0, noprog_deg=3.0, w_template=0.0)
+# w_template > 0 ("hybrid" policy): the geometric expected outcome of each primitive is added as a prior to the model cost
+# w_noprog: penalty for candidates predicted NOT to reduce the goal error (otherwise a zero-risk do-nothing primitive wins every decision)
+
+
+class SkillMPC:
+    def __init__(self, wm, geometry, generator, archive, obj, step_geom, cfg=None, rng=None, mask_jaw=False, mode="model", env=None, record=False):
+        self.wm, self.g, self.gen, self.archive, self.obj, self.step_geom = wm, geometry, generator, archive, obj, step_geom
+        self.c = dict(DEFAULT, **(cfg or {})); self.rng = rng or np.random.default_rng(0); self.mask_jaw = mask_jaw; self.mode = mode
+        self.env = env; self.record = record; self.trace = []; self.intent = None; self.n_decisions = 0; self.n_aborts = 0
+        if mode == "model" and wm is not None and hasattr(wm, "tcp_mode"):
+            wm.tcp_mode = self.c.get("tcp_mode", "projected")
+
+    def reset(self):
+        self.intent = None; self.trace = []; self.n_decisions = 0; self.n_aborts = 0
+
+    # ------------------------------------------------------------------ candidate scoring
+    def _expected_R(self, c, Rc):
+        e = c["expected"]
+        if e["kind"] == "flip" and "edge" in e:
+            return self.obj.roll_rotation(Rc, dict(dir=np.asarray(e["edge"]["dir"]), new_down=e["edge"]["new_down"]))
+        if e["kind"] == "yaw":
+            if "sign" in e:
+                return R.from_euler("z", e["sign"] * e.get("deg", 30.0), degrees=True) * Rc
+            return None                     # sign unknown from geometry (twist): template mode scores the better of the two 30-deg yaws
+        return Rc
+
+    def _score(self, cands, m, agg, modes, R_goal, eff_index):
+        K = len(cands); Rc = wxyz_to_R(m["q"]); Rg = R_goal.as_matrix(); th_now = geodesic_deg(Rc, R_goal)
+        A = np.stack([c["actions"] for c in cands]).astype(np.float32)
+        if self.mask_jaw:
+            A[..., 6] = 0.0
+        info = dict(th_pred=[None] * K, dis=np.zeros(K))
+        # model rollouts start AFTER free-space navigation (which cannot move the object): TCP at the first post-navigation waypoint
+        from opportunistic_play.envs.robot_controller import waypoint_actions
+        core = np.zeros_like(A); tp0 = np.zeros((K, 3), np.float32); tR0 = np.zeros((K, 3, 3), np.float32)
+        for i, c in enumerate(cands):
+            nn = int(c["meta"].get("n_nav", 0)) if c["wps"] is not None else 0
+            if nn > 0 and self.mode != "oracle":
+                p0, R0 = c["wps"][nn][0], c["wps"][nn][1]
+                core[i] = waypoint_actions(p0, R0, c["wps"][nn:], A.shape[1], c["jaw"], gain=1.0); tp0[i] = p0; tR0[i] = R0.as_matrix()
+            else:
+                core[i] = A[i]; tp0[i] = m["tcp_p"]; tR0[i] = wxyz_to_R(m["tcp_q"]).as_matrix()
+        if self.mask_jaw:
+            core[..., 6] = 0.0
+        if self.mode == "random":
+            return self.rng.random(K), A, info
+        def template_cost():
+            J = np.zeros(K)
+            for i, c in enumerate(cands):
+                Re = self._expected_R(c, Rc)
+                if Re is None:
+                    J[i] = min(geodesic_deg(R.from_euler("z", s * 30, degrees=True) * Rc, R_goal) for s in (-1, 1)) / 30.0
+                else:
+                    J[i] = geodesic_deg(Re, R_goal) / 30.0
+                J[i] += 0.02 * self.rng.random() + self.c["w_noprog"] * (J[i] * 30.0 > th_now - self.c["noprog_deg"])
+            return J
+        if self.mode == "template":
+            return template_cost(), A, info
+        st = state_from_measure(m, agg, modes, self.g, self.step_geom, eff_index)
+        if self.mode == "oracle":
+            J, th_list = self._oracle_closed_loop(cands, R_goal)
+            info["th_pred"] = th_list
+            return J, A, info
+        ro = self._rollout_core(st, core, tp0, tR0)
+        th = goal_error_deg(ro["cube_R"], Rg)                                                 # (K,H) member-mean / oracle
+        if self.mode == "model" and self.c["risk_mode"] == "cvar" and "cube_R_members" in ro:
+            thm = goal_error_deg(ro["cube_R_members"], Rg); Jm = stage_cost(thm, ro["cube_p_members"], self.c)
+            n_w = max(1, int(round(self.c["cvar_frac"] * Jm.shape[0]))); J = np.sort(Jm, 0)[-n_w:].mean(0)
+        else:
+            J = stage_cost(th, ro["cube_p"], self.c)
+        J = J + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1 + self.c["w_prox"] * np.linalg.norm(ro["tcp_p"][:, -1] - ro["cube_p"][:, -1], axis=1)
+        J = J + self.c["w_noprog"] * (th.min(1) > th_now - self.c["noprog_deg"])
+        if self.c.get("w_template", 0.0) > 0:
+            J = J + self.c["w_template"] * template_cost()
+        info["th_pred"] = [th[i] for i in range(K)]; info["dis"] = ro["disagreement"].mean(1)
+        return J, A, info
+
+    def _oracle_closed_loop(self, cands, R_goal):
+        """DIAGNOSTIC upper bound: execute every candidate as a closed-loop intention in the live simulator from the saved state (same rules
+        as the real execution), score the realised reach-and-hold cost, restore the state. Returns per-candidate cost and error traces."""
+        import torch
+        from opportunistic_play.contacts.extract import PAIR_IDX, aggregate_pairs
+        env = self.env; u = env.unwrapped; saved = u.get_state_dict(); Rg = R_goal.as_matrix()
+        J = np.zeros(len(cands)); traces = []
+        for i, c in enumerate(cands):
+            u.set_state_dict(saved); m = u.measure(); agg = aggregate_pairs(m)
+            it = dict(wps=c["wps"], until=c["until"], jaw=c["jaw"], family=c["family"], expected=c["expected"], target_patch=c["target_patch"], meta=c["meta"], ticks=0, k=0, trail=[], actions=np.asarray(c["actions"]))
+            th = []; ps = []; T = INTENT_TIMEOUT.get(c["family"], 40)
+            while it["ticks"] < T:
+                in_c = bool(agg["active"][PAIR_IDX["robot"]])
+                if it["wps"] is not None:
+                    self._progress(it, m, in_c)
+                    cc = self.gen.from_waypoints(m, it["wps"][it["k"]:], it["jaw"], it["family"], it["expected"], it["until"], it["target_patch"], it["meta"])
+                    if cc is None or self._done(it, m):
+                        break
+                    acts = cc["actions"][:2]
+                else:
+                    if it["ticks"] >= len(it["actions"]):
+                        break
+                    acts = it["actions"][it["ticks"]: it["ticks"] + 2]
+                for a in acts:
+                    a = np.asarray(a, np.float32).copy()
+                    if self.mask_jaw:
+                        a[6] = 0.0
+                    env.step(torch.as_tensor(a)[None]); m = u.measure(); agg = aggregate_pairs(m); it["ticks"] += 1
+                    it["touch_n"] = it.get("touch_n", 0) + 1 if bool(agg["active"][PAIR_IDX["robot"]]) else 0
+                    th.append(float(geodesic_deg(wxyz_to_R(m["q"]), R_goal))); ps.append(np.asarray(m["p"], float))
+                it["trail"].append(np.asarray(m["tcp_p"]).copy()); nb = max(1, self.c["stall_ticks"] // 2)
+                if len(it["trail"]) > nb and np.linalg.norm(it["trail"][-1] - it["trail"][-1 - nb]) < 0.003 and (it["wps"] is None or it["k"] == len(it["wps"]) - 1):
+                    break
+            if not th:
+                th = [float(geodesic_deg(wxyz_to_R(m["q"]), R_goal))]; ps = [np.asarray(m["p"], float)]
+            tha = np.asarray(th)[None]; pa = np.asarray(ps)[None]
+            J[i] = float(stage_cost(tha, pa, self.c)[0]) + self.c["w_noprog"] * (tha.min() > th[0] - self.c["noprog_deg"] if False else 0.0)
+            traces.append(np.asarray(th))
+        u.set_state_dict(saved)
+        return J, traces
+
+    def _rollout_core(self, st, core, tp0, tR0):
+        """Ensemble rollout of K core sequences, each from its own post-navigation TCP pose (object state shared)."""
+        import torch
+        from opportunistic_play.models import so3
+        from opportunistic_play.models.features import expand, to_torch
+        wm = self.wm; wm.net.eval(); K, H, _ = core.shape; M = wm.n_members
+        s = expand(to_torch(st), M * K)
+        s["tp"] = torch.as_tensor(np.tile(tp0, (M, 1))); s["tR"] = torch.as_tensor(np.tile(tR0, (M, 1, 1)))
+        s["tv"] = torch.zeros_like(s["tv"]); s["tw"] = torch.zeros_like(s["tw"])
+        A_mb = torch.as_tensor(core).repeat(M, 1, 1)
+        cR = torch.zeros(M, K, H, 3, 3); cp = torch.zeros(M, K, H, 3); tp = torch.zeros(M, K, H, 3); pr = torch.zeros(M, K, H, 3, 8)
+        with torch.no_grad():
+            for h in range(H):
+                s, probs, _ = wm.step_members(s, A_mb[:, h])
+                cR[:, :, h] = s["cR"].reshape(M, K, 3, 3); cp[:, :, h] = s["cp"].reshape(M, K, 3); tp[:, :, h] = s["tp"].reshape(M, K, 3); pr[:, :, h] = probs.reshape(M, K, 3, 8)
+        Rm = so3.mean_rotation(cR, 0); dis = so3.geodesic(cR, Rm[None].expand_as(cR)).mean(0)
+        pm = pr.mean(0)
+        return dict(cube_R=Rm.numpy(), cube_p=cp.mean(0).numpy(), tcp_p=tp.mean(0).numpy(), disagreement=dis.numpy(), contact_prob=(1 - pm[..., 0, 0] - pm[..., 0, 6]).numpy(),
+                    cube_R_members=cR.numpy(), cube_p_members=cp.numpy())
+
+    # ------------------------------------------------------------------ intention handling (same rules as play)
+    def _progress(self, it, m, in_contact):
+        wps = it["wps"]; tcp_R = wxyz_to_R(m["tcp_q"]); tk = it["meta"].get("touch_k")
+        while it["k"] < len(wps) - 1 and ((np.linalg.norm(wps[it["k"]][0] - m["tcp_p"]) < (0.006 if it["k"] == tk else 0.012) and (wps[it["k"]][1] * tcp_R.inv()).magnitude() < 0.15)
+                                          or (it.get("touch_n", 0) >= 3 and tk is not None and it["k"] == tk)):
+            it["k"] += 1
+
+    def _done(self, it, m):
+        return it["k"] == len(it["wps"]) - 1 and np.linalg.norm(m["tcp_p"] - it["wps"][-1][0]) < 0.012
+
+    def plan(self, m, agg, modes, R_goal: R, eff_index=0):
+        from opportunistic_play.contacts.extract import PAIR_IDX
+        E = self.c["execute"]; Rc = wxyz_to_R(m["q"]); th_now = geodesic_deg(Rc, R_goal)
+        in_c = bool(agg["active"][PAIR_IDX["robot"]])
+        at_rest = np.linalg.norm(m["w"]) < 0.3 and np.linalg.norm(m["v"]) < 0.02
+        it = self.intent
+        if it is not None:                                       # continue, or end the intention
+            it["ticks"] += E; it["touch_n"] = it.get("touch_n", 0) + E if in_c else 0
+            self._progress(it, m, in_c)
+            cc = self.gen.from_waypoints(m, it["wps"][it["k"]:], it["jaw"], it["family"], it["expected"], it["until"], it["target_patch"], it["meta"]) if it["wps"] is not None else None
+            it["trail"].append(m["tcp_p"].copy()); nb = max(1, self.c["stall_ticks"] // E)
+            stalled = len(it["trail"]) > nb and np.linalg.norm(it["trail"][-1] - it["trail"][-1 - nb]) < 0.003 and (it["wps"] is None or it["k"] == len(it["wps"]) - 1)
+            end = None
+            if it["wps"] is None:
+                end = "done" if it["ticks"] >= len(it["actions"]) else None
+            elif cc is None:
+                end = "infeasible"
+            elif self._done(it, m):
+                end = "done"
+            if end is None and (it["ticks"] > INTENT_TIMEOUT.get(it["family"], 40) or stalled):
+                end = "stalled" if stalled else "timeout"
+            nn = int(it["meta"].get("n_nav", 0)) if it["wps"] is not None else 0
+            it["core_ticks"] = it.get("core_ticks", 0) + (E if it["k"] >= nn else 0)
+            if end is None and self.mode == "model" and it.get("th_pred") is not None and it["core_ticks"] >= self.c["abort_after"]:
+                k = min(it["core_ticks"] - 1, len(it["th_pred"]) - 1)
+                if abs(float(it["th_pred"][k]) - th_now) > self.c["abort_deg"]:
+                    end = "abort"; self.n_aborts += 1
+            if end is None and th_now <= self.c["done_deg"] and at_rest and it["family"] not in ("approach",):
+                end = "goal"
+            if end is not None:
+                if self.record:
+                    self.trace[-1]["end"] = end; self.trace[-1]["ticks"] = it["ticks"]; self.trace[-1]["th_end"] = float(th_now)
+                self.intent = it = None
+            else:
+                acts = cc["actions"][:E] if cc is not None else it["actions"][it["ticks"] - E: it["ticks"]]
+                return self._out(acts, it)
+        if th_now <= self.c["done_deg"] and at_rest:              # at the goal: hold still (the goal is known to the controller)
+            return np.zeros((E, 7), np.float32), dict(J=0.0, th_pred=None, disagreement=0.0)
+        self.gen.H = self.c["horizon"] if self.mode != "oracle" else self.c["horizon"] + 20
+        self.gen.mpc_mode = True
+        cands = self.gen.propose(m, agg, self.archive, self.c["candidates"], FAMILY_PROBS_MPC)
+        cands = [c for c in cands if c["expected"].get("kind") != "press"] or cands        # a top press cannot rotate the object
+        if not cands:
+            return np.zeros((E, 7), np.float32), dict(J=np.nan, th_pred=None, disagreement=np.nan)
+        J, A, info = self._score(cands, m, agg, modes, R_goal, eff_index)
+        k = int(np.argmin(J)); c = cands[k]; self.n_decisions += 1
+        it = dict(wps=c["wps"], until=c["until"], jaw=c["jaw"], family=c["family"], expected=c["expected"], target_patch=c["target_patch"], meta=c["meta"],
+                  ticks=0, k=0, trail=[], actions=A[k], th_pred=info["th_pred"][k], dis=float(info["dis"][k]), J=float(J[k]))
+        self.intent = it
+        if self.record:
+            self.trace.append(dict(th_now=float(th_now), chosen=dict(family=c["family"], expected=c["expected"].get("kind"), J=it["J"], th_pred=(np.asarray(it["th_pred"]).tolist() if it["th_pred"] is not None else None), dis=it["dis"]),
+                                   candidates=[dict(family=cc["family"], expected=cc["expected"].get("kind"), J=float(J[i]), th_end=(float(info["th_pred"][i][-1]) if info["th_pred"][i] is not None else None)) for i, cc in enumerate(cands)]))
+        it["ticks"] = 0
+        acts = A[k][:E]
+        return self._out(acts, it)
+
+    def _out(self, acts, it):
+        acts = np.asarray(acts, np.float32).reshape(-1, 7)
+        if self.mask_jaw:
+            acts[:, 6] = 0.0
+        tp = None
+        if it.get("th_pred") is not None:
+            t0 = it.get("core_ticks", 0); tp = np.asarray(it["th_pred"])[t0: t0 + len(acts)]
+        return acts, dict(J=it["J"], th_pred=tp, disagreement=it["dis"], family=it["family"])

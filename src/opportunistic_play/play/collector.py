@@ -30,7 +30,7 @@ def rest_quats(obj) -> dict:
 
 
 SCORE_TERMS = ("s_c", "s_p", "s_x", "s_d", "s_u", "s_T", "s_s", "w_T", "s_tr")
-INTENT_TIMEOUT = dict(approach=60, press_drag=40, env_push=50, sweep=50, tangential=16, radial=12, twist=12)
+INTENT_TIMEOUT = dict(approach=60, press_drag=60, env_push=50, step_climb=55, sweep=50, tangential=16, radial=12, twist=12)
 STALL_TICKS = 6
 
 
@@ -85,7 +85,7 @@ class PlayCollector:
         self.obj = self.u.obj; self.edge = self.obj.size
         self.archive = init_archive if init_archive is not None else ContactArchive(self.obj)
         self.archive.effector = effector                      # cross-effector bookkeeping; transfer term active when other effectors are in the archive
-        self.w_transfer = float(cfg.get("w_transfer", 1.0))
+        self.w_transfer = float(cfg.get("w_transfer", 1.0)); self.archive.transfer_mode = str(cfg.get("transfer_mode", "v1"))
         self.gen = CandidateGenerator(self.g, self.obj, horizon=int(cfg.get("play_horizon", 6)), step=None, rng=self.rng)
         self.K = int(cfg.get("play_candidates", 48)); self.E = int(cfg.get("play_execute", 2))
         self.episode_len = int(cfg.get("play_episode_ticks", 200))
@@ -101,7 +101,7 @@ class PlayCollector:
         self.norm = dict(u=[])
         self.verbose = verbose
         self.episodes = []; self.tick = 0
-        self.stats = dict(free_space_ticks=0, contact_ticks=0, resets=[], wm_refits=0, flips=0, flips_by_family={}, intents=dict(started=0, completed=0, timeout=0, stalled=0, infeasible=0))
+        self.stats = dict(free_space_ticks=0, contact_ticks=0, resets=[], wm_refits=0, flips=0, step_flips=0, flips_by_family={}, intents=dict(started=0, completed=0, timeout=0, stalled=0, infeasible=0))
         self.intent_log = []
         self.recent = None
 
@@ -112,7 +112,7 @@ class PlayCollector:
         if e["kind"] == "flip" and "edge" in e:
             return self.obj.roll_rotation(Rc, dict(dir=np.asarray(e["edge"]["dir"]), new_down=e["edge"]["new_down"]))
         if e["kind"] == "yaw":
-            return R.from_euler("z", float(self.rng.choice([-1, 1])) * np.radians(30)) * Rc
+            return R.from_euler("z", e.get("sign", float(self.rng.choice([-1, 1]))) * np.radians(e.get("deg", 30.0))) * Rc
         return Rc
 
     def _score(self, cands, m, agg, phase, tick):
@@ -132,8 +132,8 @@ class PlayCollector:
             # object-pose novelty from the declared expected outcome (geometry prior; replaced by the model prediction below when available)
             e = c["expected"]
             if e["kind"] == "flip" and "down_to" in e:
-                S["s_p"][i] = self.archive.novelty_flip(down, e["down_to"]) + self.archive.novelty_pose(self._expected_pose(c, Rc, m["p"]))
-                S["s_tr"][i] = self.archive.novelty_transfer_flip(down, e["down_to"]) + self.archive.novelty_transfer_pose(self._expected_pose(c, Rc, m["p"]))
+                S["s_p"][i] = self.archive.novelty_flip(down, e["down_to"]) + self.archive.novelty_pose(self._expected_pose(c, Rc, m["p"])) + (self.archive.novelty_env("step") if e.get("env") else 0.0)
+                S["s_tr"][i] = self.archive.novelty_transfer_flip(down, e["down_to"]) + self.archive.novelty_transfer_pose(self._expected_pose(c, Rc, m["p"])) + (self.archive.novelty_transfer_env("step") if e.get("env") else 0.0)
             elif e["kind"] == "yaw":
                 S["s_tr"][i] = self.archive.novelty_transfer_pose(self._expected_pose(c, Rc, m["p"]))
             elif e["kind"] == "flip":                              # replayed snippet of a flipping motion: outcome edge unknown
@@ -141,7 +141,7 @@ class PlayCollector:
             elif e["kind"] == "yaw":
                 S["s_p"][i] = self.archive.novelty_pose(self._expected_pose(c, Rc, m["p"]))
             elif e["kind"] == "env_contact":                       # make the object touch the fixture: new contact pair, tilted / raised poses
-                S["s_p"][i] = self.archive.novelty_env("step")
+                S["s_p"][i] = self.archive.novelty_env("step"); S["s_tr"][i] = self.archive.novelty_transfer_env("step")
             # joint configuration novelty: expected object pose x targeted patch x effector approach direction x env contact
             if c["target_patch"] is not None and c.get("wps"):
                 R_exp = self._expected_pose(c, Rc, m["p"]); appr = c["wps"][-1][1].apply([0, 0, 1.0])
@@ -223,7 +223,7 @@ class PlayCollector:
                 stalled = len(intent["trail"]) > nb and np.linalg.norm(intent["trail"][-1] - intent["trail"][-1 - nb]) < 0.003 and intent["k"] == len(intent["wps"]) - 1
                 if cc is None or intent["ticks"] > INTENT_TIMEOUT.get(intent["family"], 40) or stalled:
                     kind = "infeasible" if cc is None else ("stalled" if stalled else "timeout")
-                    self.stats["intents"][kind] += 1; self.intent_log.append((intent["family"], kind, intent["ticks"], intent["flips"])); intent = None
+                    self.stats["intents"][kind] += 1; self.intent_log.append((intent["family"], kind, intent["ticks"], intent["flips"])); self._note_attempt(intent); intent = None
                 else:
                     cands = [cc]
             if intent is None:
@@ -236,7 +236,7 @@ class PlayCollector:
             else:
                 k = int(self.rng.integers(len(cands))); terms = np.zeros((len(cands), len(SCORE_TERMS)), np.float32)
             c = cands[k]; made_contact = False; moved = 0.0
-            if intent is None and c["wps"] is not None and c["family"] in ("approach", "press_drag", "env_push", "sweep", "tangential", "radial", "twist"):
+            if intent is None and c["wps"] is not None and c["family"] in ("approach", "press_drag", "env_push", "step_climb", "sweep", "tangential", "radial", "twist"):
                 intent = dict(wps=c["wps"], until=c["until"], jaw=c["jaw"], family=c["family"], expected=c["expected"], target_patch=c["target_patch"], meta=c["meta"], ticks=0, k=0, trail=[], flips=0)
                 self.stats["intents"]["started"] += 1
             for e in range(min(self.E, len(c["actions"]))):
@@ -250,7 +250,7 @@ class PlayCollector:
                 bonus, events = self.archive.update_contacts(agg, modes, self.last_modes)
                 pbonus, pinfo = self.archive.update_pose(wxyz_to_R(m["q"]))
                 if pinfo["flip"]:
-                    ep_flips += 1; self.stats["flips"] += 1; self.stats["flips_by_family"][c["family"]] = self.stats["flips_by_family"].get(c["family"], 0) + 1
+                    ep_flips += 1; self.stats["flips"] += 1; self.stats["step_flips"] += int(bool(agg["active"][PAIR_IDX["step"]]) or bool(prev_agg["active"][PAIR_IDX["step"]])); self.stats["flips_by_family"][c["family"]] = self.stats["flips_by_family"].get(c["family"], 0) + 1
                     if intent is not None:
                         intent["flips"] += 1
                 in_c = bool(agg["active"][PAIR_IDX["robot"]])
@@ -275,7 +275,7 @@ class PlayCollector:
                     intent["touch_n"] = intent.get("touch_n", 0) + 1 if in_c else 0      # consecutive contact ticks (press -> drag trigger)
                     self._intent_progress(intent, m, in_c)
                     if self._intent_done(intent, m, in_c):
-                        self.stats["intents"]["completed"] += 1; self.intent_log.append((intent["family"], "completed", intent["ticks"], intent["flips"])); intent = None
+                        self.stats["intents"]["completed"] += 1; self.intent_log.append((intent["family"], "completed", intent["ticks"], intent["flips"])); self._note_attempt(intent); intent = None
             if made_contact and c["family"] not in ("snippet", "idle"):
                 snip = dict(expected=c["expected"]["kind"])
                 self.archive.add_snippet(c["actions"], c["family"], float(moved), self.rng)
@@ -304,6 +304,11 @@ class PlayCollector:
             print(f"[play {self.effector}/{self.fixture}/{self.teacher_mode}] ep {ep_idx} ticks {self.tick}/{self.budget} reset={reason} flips={ep_flips} (total {self.stats['flips']}) "
                   f"pose_bins={s['n_pose_bins']} so3={s['so3_coverage_flat']:.2f} rest={s['n_rest_states']}/24 faces_down={s['faces_down_visited']} cov={s['n_cov_bins']} "
                   f"contact_frac={self.stats['contact_ticks']/max(1,self.tick):.2f}", flush=True)
+
+    def _note_attempt(self, intent):
+        e = intent.get("expected") or {}
+        if e.get("kind") == "flip" and "down_to" in e:
+            self.archive.note_attempt((int(e["down_from"]), int(e["down_to"])), intent["flips"] > 0)
 
     def _frame(self):
         im = self.env.render(); im = im[0].cpu().numpy() if torch.is_tensor(im) else np.asarray(im)

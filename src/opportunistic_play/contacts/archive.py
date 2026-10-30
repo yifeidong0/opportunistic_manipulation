@@ -49,6 +49,8 @@ class ContactArchive:
         self.configs = Counter()       # joint (object pose, patch, approach direction, env contact) configurations
         # cross-effector bookkeeping (Phase 2): which effector produced which object-centric bin; the current effector id
         self.effector = None; self.cov_by_eff = {}; self.flips_by_eff = {}; self.pose_by_eff = {}
+        # Phase 2.1: per-effector attempt bookkeeping (feasibility-aware transfer): (down_from, down_to) -> [attempts, successes]
+        self.attempts_by_eff = {}; self.transfer_mode = "v1"      # "v1" (Phase 2) | "v2" (feasibility- and fixture-aware)
 
     # ------------------------------------------------------------------ updates
     def update_contacts(self, agg: dict, modes: np.ndarray, prev_modes: np.ndarray | None) -> tuple[float, list]:
@@ -139,7 +141,25 @@ class ContactArchive:
             return 0.0
         key = (down_from, down_to); known = self.flips.get(key, 0) - self.flips_by_eff.get(self.effector, Counter()).get(key, 0)
         mine = self.flips_by_eff.get(self.effector, Counter()).get(key, 0)
-        return float(1.0 / np.sqrt(1.0 + mine)) if known > 0 else 0.0
+        base = float(1.0 / np.sqrt(1.0 + mine)) if known > 0 else 0.0
+        if self.transfer_mode == "v2" and base > 0:
+            att, succ = self.attempts_by_eff.get(self.effector, {}).get(key, [0, 0])
+            base *= 1.0 / (1.0 + max(0, att - succ) / 3.0)        # outcomes this tool keeps failing to reproduce lose their bonus
+        return base
+
+    def note_attempt(self, key: tuple, success: bool):
+        """An intention whose expected outcome was the flip `key` ended (completed / timed out / stalled) with or without the flip."""
+        if self.effector is None:
+            return
+        d = self.attempts_by_eff.setdefault(self.effector, {}); a = d.setdefault(key, [0, 0]); a[0] += 1; a[1] += int(success)
+
+    def novelty_transfer_env(self, pair: str = "step") -> float:
+        """v2 only: other effectors made the object touch the fixture while this one has not (fixture-aware transfer)."""
+        if self.transfer_mode != "v2" or self.effector is None:
+            return 0.0
+        mine = sum(v for (p, pr, m), v in self.cov_by_eff.get(self.effector, Counter()).items() if pr == pair)
+        others = sum(sum(v for (p, pr, m), v in c.items() if pr == pair) for e, c in self.cov_by_eff.items() if e != self.effector)
+        return float(1.0 / np.sqrt(1.0 + mine)) if others > 0 else 0.0
 
     def novelty_transfer_pose(self, Rc) -> float:
         if self.effector is None:
@@ -206,7 +226,8 @@ class ContactArchive:
                     n_flip_events=self.n_flip_events, n_configs=len(self.configs), object=self.obj.summary(),
                     cov_by_eff={e: {"|".join(map(str, k)): v for k, v in c.items()} for e, c in self.cov_by_eff.items()},
                     flips_by_eff={e: {"|".join(map(str, k)): v for k, v in c.items()} for e, c in self.flips_by_eff.items()},
-                    pose_by_eff={e: {"|".join(map(str, k)): v for k, v in c.items()} for e, c in self.pose_by_eff.items()})
+                    pose_by_eff={e: {"|".join(map(str, k)): v for k, v in c.items()} for e, c in self.pose_by_eff.items()},
+                    attempts_by_eff={e: {"|".join(map(str, k)): v for k, v in c.items()} for e, c in self.attempts_by_eff.items()}, transfer_mode=self.transfer_mode)
 
     @classmethod
     def from_dict(cls, d: dict, semantic_only: bool = False, obj=None) -> "ContactArchive":
@@ -235,6 +256,9 @@ class ContactArchive:
             a.flips_by_eff[e] = Counter({tuple(int(x) for x in k.split("|")): v for k, v in c.items()})
         for e, c in d.get("pose_by_eff", {}).items():
             a.pose_by_eff[e] = Counter({tuple(int(x) for x in k.split("|")): v for k, v in c.items()})
+        for e, c in d.get("attempts_by_eff", {}).items():
+            a.attempts_by_eff[e] = {tuple(int(x) for x in k.split("|")): list(v) for k, v in c.items()}
+        a.transfer_mode = d.get("transfer_mode", "v1")
         if not semantic_only:
             a.snippets = [dict(actions=np.asarray(s["actions"], np.float32), family=s["family"], score=s["score"]) for s in d["snippets"]]
         return a

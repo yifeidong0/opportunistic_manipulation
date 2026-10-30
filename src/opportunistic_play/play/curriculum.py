@@ -11,9 +11,9 @@ PHASES = ("acquisition", "diversity", "dynamics")
 PHASE_FRACTION = dict(acquisition=0.20, diversity=0.35, dynamics=0.45)
 
 FAMILY_PROBS = dict(
-    acquisition=dict(approach=0.40, press_drag=0.15, env_push=0.10, sweep=0.08, radial=0.04, tangential=0.04, retract=0.04, snippet=0.05, random=0.10),
-    diversity=dict(approach=0.22, press_drag=0.20, env_push=0.12, tangential=0.10, radial=0.06, twist=0.09, sweep=0.06, retract=0.03, snippet=0.07, random=0.05),
-    dynamics=dict(approach=0.14, press_drag=0.24, env_push=0.12, tangential=0.12, radial=0.08, twist=0.10, sweep=0.06, retract=0.03, snippet=0.06, random=0.05),
+    acquisition=dict(approach=0.36, press_drag=0.14, env_push=0.08, step_climb=0.08, sweep=0.07, radial=0.04, tangential=0.04, retract=0.04, snippet=0.05, random=0.10),
+    diversity=dict(approach=0.20, press_drag=0.18, env_push=0.08, step_climb=0.10, tangential=0.09, radial=0.06, twist=0.08, sweep=0.06, retract=0.03, snippet=0.07, random=0.05),
+    dynamics=dict(approach=0.12, press_drag=0.22, env_push=0.08, step_climb=0.12, tangential=0.11, radial=0.07, twist=0.09, sweep=0.06, retract=0.03, snippet=0.05, random=0.05),
 )
 WEIGHTS = dict(
     acquisition=dict(w_c=1.0, w_p=1.0, w_d=0.0, w_u=0.0, w_s=2.0),

@@ -10,7 +10,28 @@ from opportunistic_play.common import wxyz_to_R
 from opportunistic_play.models.features import state_from_measure
 
 DEFAULT = dict(horizon=15, execute=2, candidates=64, elites=12, iterations=3, w_R=1.0, w_p=2.0, w_a=0.02, w_risk=3.0, w_U=0.5, w_prox=2.0, sigma0=0.5,
-               frac_snippets=0.25, frac_geometric=0.25, hold_penalty=0.3)
+               frac_snippets=0.25, frac_geometric=0.25, hold_penalty=0.3, risk_mode="mean", cvar_frac=0.4)
+# risk_mode: "mean" (Phase 1/2: cost of the member-MEAN trajectory) | "cvar" (Phase 2.1: per-member costs, mean of the worst cvar_frac members)
+
+
+def goal_error_deg(cube_R, Rg):
+    """Geodesic error (deg) of rotations (..., 3, 3) to the goal matrix."""
+    M = np.einsum("...ji,jl->...il", cube_R, Rg)
+    tr = np.clip((M[..., 0, 0] + M[..., 1, 1] + M[..., 2, 2] - 1) / 2, -1, 1)
+    return np.degrees(np.arccos(tr))
+
+
+def stage_cost(th, cube_p, c):
+    """Reach-and-hold orientation cost of trajectories th (..., H) deg and positions (..., H, 3): min over the horizon + tail + risk."""
+    H = th.shape[-1]
+    oob = (np.abs(cube_p[..., 0]) > 0.35) | (np.abs(cube_p[..., 1]) > 0.35)
+    stage = c["w_R"] * th / 30.0 + c["w_p"] * oob
+    k_best = stage.argmin(-1)
+    J = np.take_along_axis(stage, k_best[..., None], -1)[..., 0]
+    mask = np.arange(H) >= k_best[..., None]
+    tail = (th * mask).sum(-1) / mask.sum(-1) / 30.0
+    risk = (cube_p[..., 2] > 0.12).any(-1) | (cube_p[..., 2] < -0.02).any(-1)
+    return J + c["hold_penalty"] * tail + c["w_risk"] * risk
 
 
 class CEMPlanner:
@@ -40,6 +61,14 @@ class CEMPlanner:
     def cost(self, ro, R_goal, A):
         K, H = ro["disagreement"].shape
         Rg = R_goal.as_matrix()
+        if self.c.get("risk_mode", "mean") == "cvar" and "cube_R_members" in ro:
+            thm = goal_error_deg(ro["cube_R_members"], Rg)                                          # (M,K,H)
+            Jm = stage_cost(thm, ro["cube_p_members"], self.c)                                       # (M,K)
+            n_w = max(1, int(round(self.c["cvar_frac"] * Jm.shape[0])))
+            J = np.sort(Jm, 0)[-n_w:].mean(0)
+            J = J + self.c["w_a"] * (A ** 2).sum((1, 2)) / H + self.c["w_prox"] * np.linalg.norm(ro["tcp_p"][:, -1] - ro["cube_p"][:, -1], axis=1)
+            J = J + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1
+            return J, goal_error_deg(ro["cube_R"], Rg)
         M = np.einsum("khij,ik->khjk", ro["cube_R"], Rg) if False else np.einsum("khji,jl->khil", ro["cube_R"], Rg)   # R^T R_goal
         tr = np.clip((M[..., 0, 0] + M[..., 1, 1] + M[..., 2, 2] - 1) / 2, -1, 1)
         th = np.degrees(np.arccos(tr))

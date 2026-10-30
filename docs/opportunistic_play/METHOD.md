@@ -117,3 +117,23 @@ iterations; separately labelled upper bound on what the proposals and search can
 Source jaw → target apple (box optional): arms `both` (jaw archive semantic bins + jaw WM init, apple fine-tuning with balanced jaw
 replay), `wm_only`, `archive_only`, `scratch`, at matched apple budgets n ∈ {0 (zero-shot, OOD), 1000, 2500, 5000} ticks. Reported
 against new-effector ticks and against total (jaw 10 000 + n) ticks.
+
+
+## Phase 2.1 additions (2026-10-30, branch `oct_30_cross_effector_wm_2_1`)
+- **Contact-constrained rollout TCP** (`models/features.py: compose(tcp_mode="projected")`): the kinematically advanced effector is pushed
+  out of the predicted object beyond a 4 mm penetration cap along the nearest surface normal and kept above the table. Training is
+  unaffected (teacher-forced one-step and short unroll); only rollouts use it.
+- **Pessimistic scoring** (`planning/cem_mpc.py: risk_mode=cvar`): per-member reach-and-hold costs, mean of the worst 40 % of members,
+  plus a no-progress penalty (`skill_mpc.py`) so that a zero-risk no-motion primitive cannot win by default.
+- **Skill-level MPC** (`planning/skill_mpc.py`): candidates are whole primitives from the play generator with their waypoints and
+  expected outcomes; the model rolls out the post-navigation core from the pre-contact pose (navigation is free-space motion that
+  cannot move the object); the chosen primitive runs as a persistent intention with the play rules (completion, stall, timeout) and a
+  prediction-violation abort. Modes: model / template (geometric expected outcome only) / random / oracle (closed-loop simulator).
+- **Generator v3** (`play/candidate_generator.py`): tilted edge press for press-drag (the lowest effector point is placed on the press
+  point, so large flat tools press locally), `step_climb` (push onto the fixture; honest expected outcome = fixture contact), stronger
+  preference for drags toward an adjacent fixture, continuation screen tolerant of already-realised penetration, longer press timeouts.
+- **Feasibility- and fixture-aware transfer** (`contacts/archive.py: transfer_mode=v2`): the transfer bonus for an outcome decays with
+  this effector's failed attempts at it (intentions whose expected flip did not happen), and fixture-contact outcomes achieved by other
+  effectors are rewarded for effectors that have not touched the fixture.
+- **Event-level model diagnostic** (`reporting/flip_recall.py`): recall / false-positive rate of predicted resting-face changes in
+  16-step open-loop rollouts with the real executed actions, on held-out or test-only play.

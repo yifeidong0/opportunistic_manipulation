@@ -17,7 +17,7 @@ from opportunistic_play.contacts.extract import PAIR_IDX
 from opportunistic_play.envs.robot_controller import body_clearance, in_workspace, predict_sequence, waypoint_actions
 
 DRAG_STEP = 0.33                 # normalized command limit along the drag path (1 cm/tick commanded: flips without exceeding ~70 N)
-FAMILIES = ("approach", "press_drag", "env_push", "tangential", "radial", "twist", "sweep", "retract", "snippet", "random")
+FAMILIES = ("approach", "press_drag", "env_push", "step_climb", "tangential", "radial", "twist", "sweep", "retract", "snippet", "random")
 
 
 class CandidateGenerator:
@@ -29,6 +29,7 @@ class CandidateGenerator:
         self.rng = rng or np.random.default_rng(0)
         self.jaw_fixed = geometry.fixed_aperture is not None
         self.recent_normal = None                     # last robot-contact normal (set by the collector, valid a few ticks)
+        self.mpc_mode = False                         # planner use: side patches only (off-centre pushes that yaw), deeper pushes
 
     # ------------------------------------------------------------------ helpers
     def _jaw(self, prefer_closed=True):
@@ -36,18 +37,18 @@ class CandidateGenerator:
             return 0.0                                   # masked: the controller holds the fixed aperture
         return 1.0 if prefer_closed else float(self.rng.choice([1.0, -1.0], p=[0.8, 0.2]))
 
-    def _screen(self, tcp_p, tcp_R, actions):
+    def _screen(self, tcp_p, tcp_R, actions, tol=0.0):
         traj = predict_sequence(tcp_p, tcp_R, actions)
         for p, Rr in traj:
-            if not in_workspace(p) or body_clearance(self.g.body, p, Rr, self.step) < 0.0:
+            if not in_workspace(p) or body_clearance(self.g.body, p, Rr, self.step) < -tol:
                 return False, traj
         return True, traj
 
-    def _finish(self, actions, family, tcp_p, tcp_R, target_patch=None, meta=None, wps=None, until="contact", expected=None):
+    def _finish(self, actions, family, tcp_p, tcp_R, target_patch=None, meta=None, wps=None, until="contact", expected=None, tol=0.0):
         actions = np.asarray(actions, np.float32).reshape(self.H, 7)
         if self.jaw_fixed:
             actions[:, 6] = 0.0
-        ok, traj = self._screen(tcp_p, tcp_R, actions)
+        ok, traj = self._screen(tcp_p, tcp_R, actions, tol)
         if not ok:
             return None
         return dict(actions=actions, family=family, target_patch=target_patch, tcp_end=traj[-1][0], meta=meta or {}, wps=wps, until=until,
@@ -74,7 +75,8 @@ class CandidateGenerator:
         """Continue an intention: actions toward the remaining world waypoints from the current TCP pose."""
         tcp_p, tcp_R = m["tcp_p"], wxyz_to_R(m["tcp_q"])
         acts = waypoint_actions(tcp_p, tcp_R, wps, self.H, jaw, gain=1.0)
-        return self._finish(acts, family, tcp_p, tcp_R, target_patch=target_patch, meta=meta, wps=wps, until=until, expected=expected)
+        cur = body_clearance(self.g.body, tcp_p, tcp_R, self.step)                   # an intention already pressing may sit a few mm "inside" the table
+        return self._finish(acts, family, tcp_p, tcp_R, target_patch=target_patch, meta=meta, wps=wps, until=until, expected=expected, tol=max(0.0, -cur) + 0.004)
 
     # ------------------------------------------------------------------ families
     def approach(self, m, archive=None, patch=None, face=None, standoff=0.025, push_depth=None, psi=None):
@@ -82,8 +84,12 @@ class CandidateGenerator:
         Rc = wxyz_to_R(m["q"]); p_c = m["p"]
         n_p = self.obj.n_patches
         if patch is None:
-            w = archive.rare_patch_weights(n_p) if archive is not None else np.ones(n_p) / n_p
+            w = archive.rare_patch_weights(n_p) if (archive is not None and not self.mpc_mode) else np.ones(n_p) / n_p
             ok = np.array([Rc.apply(self.obj.patch_center_normal(i)[1])[2] > -0.5 for i in range(n_p)], float)
+            if self.mpc_mode:                            # side patches off the face centre: pushes that rotate the object about z
+                side = np.array([abs(Rc.apply(self.obj.patch_center_normal(i)[1])[2]) < 0.5 for i in range(n_p)], float)
+                offc = np.array([np.linalg.norm(np.cross(self.obj.patch_center_normal(i)[0], self.obj.patch_center_normal(i)[1])) > 0.01 for i in range(n_p)], float)
+                ok = ok * np.where(side * offc > 0, 1.0, 0.15)
             w = w * ok; w = w / w.sum()
             patch = int(self.rng.choice(n_p, p=w))
         c_b, n_b = self.obj.patch_center_normal(patch)
@@ -99,7 +105,7 @@ class CandidateGenerator:
             return None
         valid.sort(key=lambda t: t[0])
         _, face, pre_p, Rt = valid[0] if (face is not None or self.rng.random() < 0.7) else valid[int(self.rng.integers(len(valid)))]
-        push_depth = float(self.rng.uniform(0.015, 0.045)) if push_depth is None else push_depth
+        push_depth = float(self.rng.uniform(0.025, 0.065) if self.mpc_mode else self.rng.uniform(0.015, 0.045)) if push_depth is None else push_depth
         if n_w[2] > 0.7:                                 # a top-face press: shallow (a deep press only loads the arm)
             push_depth = min(push_depth, 0.006)
         con_p, _ = self.g.tcp_from_face(face, x_w - push_depth * n_w, d_w, psi)
@@ -107,15 +113,16 @@ class CandidateGenerator:
         far = len(wps) > 2 or np.linalg.norm(pre_p - tcp_p) > 0.06
         # expected outcome: a side push through the patch yaws the cube when off-centre, otherwise translates it
         off = float(np.linalg.norm(np.cross(x_w - p_c, d_w))) if n_w[2] < 0.7 else 0.0
-        expected = dict(kind="yaw" if off > 0.012 else ("press" if n_w[2] > 0.7 else "push"))
+        yaw_sign = float(np.sign(np.cross(x_w - p_c, d_w)[2])) or 1.0                      # torque direction of the off-centre push about z
+        expected = dict(kind="yaw", sign=yaw_sign, deg=float(np.clip(1500 * off, 15, 45))) if off > 0.012 else dict(kind="press" if n_w[2] > 0.7 else "push")
         sd, sdist = self._step_dir(p_c)
         if sd is not None and n_w[2] < 0.7 and float(d_w[:2] @ sd[:2]) > 0.8 and sdist < push_depth + 0.03:
             expected = dict(kind="env_contact")
         acts = waypoint_actions(tcp_p, tcp_R, wps, self.H, self._jaw(), gain=1.0)
         return self._finish(acts, "approach", tcp_p, tcp_R, target_patch=patch, wps=wps, until="contact", expected=expected,
-                            meta=dict(face=face["name"], psi=psi, navigation=bool(far), dist=float(np.linalg.norm(pre_p - tcp_p))))
+                            meta=dict(face=face["name"], psi=psi, navigation=bool(far), n_nav=len(wps) - 2, dist=float(np.linalg.norm(pre_p - tcp_p))))
 
-    def press_drag(self, m, archive=None, edge=None, face=None, press=None, descent=None, drag=None):
+    def press_drag(self, m, archive=None, edge=None, face=None, press=None, descent=None, drag=None, tilt_beta=None):
         """Press the effector's end face onto the object's top face near one of its edges and drag outward over that edge while
         descending: the object rolls over the bottom edge under the drag direction. Edges and the expected new resting face come from
         the object's hull (ObjectModel.top_edges), so this works for any convex object with a flat top."""
@@ -130,8 +137,8 @@ class CandidateGenerator:
         if edge is None:
             w = np.array([(archive.novelty_flip(down, e["new_down"]) if archive is not None else 1.0) + 0.2 for e in edges])
             sd, sdist = self._step_dir(p_c)
-            if sd is not None and sdist < 0.03:            # adjacent to a fixture: rolling onto it creates new tilted / raised poses
-                w = w + 2.0 * np.array([max(0.0, float(Rc.apply(e["dir"])[:2] @ sd[:2])) for e in edges])
+            if sd is not None and sdist < 0.03:            # adjacent to a fixture: the riser blocks the bottom edge, so a drag toward it rolls the object
+                w = w + (4.0 if sdist < 0.012 else 2.0) * np.array([max(0.0, float(Rc.apply(e["dir"])[:2] @ sd[:2])) for e in edges])
             w /= w.sum(); edge = edges[int(self.rng.choice(len(edges), p=w))]
         d_w = Rc.apply(edge["dir"]); d_w[2] = 0.0; d_w /= max(np.linalg.norm(d_w), 1e-9)
         x_w = Rc.apply(edge["press"]) + p_c                # press point on the top face, `inset` inside the edge
@@ -140,28 +147,35 @@ class CandidateGenerator:
         drag = float(self.rng.uniform(0.9, 1.3)) * self.obj.size if drag is None else drag
         tcp_p, tcp_R = m["tcp_p"], wxyz_to_R(m["tcp_q"])
         faces = [face] if face is not None else [f for f in self.g.faces if f["n"][2] > 0.9] or self.g.faces[:1]   # end / tip faces
+        # tilt: a large flat end face would also rest on the table; tilting the effector so that its LEADING edge (toward the drag) is the
+        # lowest point makes the press local (an edge / corner press) for any effector size. beta = 0 keeps the flat press.
+        beta = float(self.rng.choice([0.0, 0.35, 0.6], p=[0.4, 0.3, 0.3])) if tilt_beta is None else tilt_beta
+        d_press = np.array([0, 0, -1.0]) + np.tan(beta) * d_w; d_press /= np.linalg.norm(d_press)
         r = None
         for f in faces:
             for psi in (0.0, np.pi / 2, -np.pi / 2, np.pi):
-                r = self._pose_tcp(f, x_w + 0.03 * np.array([0, 0, 1.0]), np.array([0, 0, -1.0]), psi, tcp_R)
-                if r is not None:
-                    face = f; break
+                p0, R0 = self.g.tcp_from_face(f, x_w, d_press, psi)
+                Pw = R0.apply(self.g.body) + p0; low = int(np.argmin(Pw[:, 2]))
+                p0 = p0 + (x_w - Pw[low])                              # the lowest effector point sits on the press point
+                pre = p0 + np.array([0, 0, 0.03])
+                if body_clearance(self.g.body, pre, R0, self.step) >= 0.0 and in_workspace(pre) and (beta > 0 or R0.apply([0, 0, 1.0])[2] < -0.6):
+                    r = (pre, R0); face = f; break
             if r is not None:
                 break
         if r is None:
             return None
         pre_p, Rt = r
-        con_p, _ = self.g.tcp_from_face(face, x_w - np.array([0, 0, press]), np.array([0, 0, -1.0]), psi)
+        con_p = pre_p - np.array([0, 0, 0.03 + press])
         end_p = con_p + drag * d_w - np.array([0, 0, descent * drag])
         end_p[2] = max(end_p[2], 0.010 + self.g.protrusion)
         nav = self._navigate(tcp_p, tcp_R, pre_p, Rt)
-        wps = nav + [(pre_p, Rt), (con_p, Rt, (0.5, 0.5, 0.12)), (end_p, Rt, DRAG_STEP)]     # gentle press, slow drag; the press waypoint
+        wps = nav + [(pre_p, Rt), (con_p, Rt, (0.5, 0.5, 0.2)), (end_p, Rt, DRAG_STEP)]     # gentle press, slow drag; the press waypoint
         touch_k = len(nav) + 1                                                                  # counts as reached when touching (collector)
         acts = waypoint_actions(tcp_p, tcp_R, wps, self.H, self._jaw(), gain=1.0)
         patch = self.obj.patch_index(Rc.inv().apply(x_w - p_c))
         return self._finish(acts, "press_drag", tcp_p, tcp_R, target_patch=patch, wps=wps, until="done",
                             expected=dict(kind="flip", down_from=down, down_to=edge["new_down"], edge=dict(dir=edge["dir"].tolist(), new_down=edge["new_down"])),
-                            meta=dict(face=face["name"], psi=psi, press=press, descent=descent, drag=drag, navigation=len(nav) > 0, touch_k=touch_k))
+                            meta=dict(face=face["name"], psi=psi, press=press, descent=descent, drag=drag, tilt=beta, navigation=len(nav) > 0, n_nav=len(nav), touch_k=touch_k))
 
     def _step_dir(self, p_c):
         """Horizontal unit vector from the cube centre to the nearest point of the step box and the distance (None without a step)."""
@@ -182,7 +196,38 @@ class CandidateGenerator:
         goal = m["p"] + d * (dist + 0.02); goal[2] = z
         wps = self._navigate(tcp_p, tcp_R, start, tcp_R) + [(start, tcp_R), (goal, tcp_R, 0.5)]
         acts = waypoint_actions(tcp_p, tcp_R, wps, self.H, self._jaw(), gain=1.0)
-        return self._finish(acts, "env_push", tcp_p, tcp_R, wps=wps, until="done", expected=dict(kind="env_contact"), meta=dict(navigation=len(wps) > 2, dist_step=dist))
+        return self._finish(acts, "env_push", tcp_p, tcp_R, wps=wps, until="done", expected=dict(kind="env_contact"), meta=dict(navigation=len(wps) > 2, n_nav=len(wps) - 2, dist_step=dist))
+
+    def step_climb(self, m, archive=None, tip_height=None, overshoot=None, descent=None):
+        """Push the object onto the fixture in two legs with the effector upright: (1) push toward the fixture until the leading bottom
+        edge meets the riser, (2) keep pushing forward (and slightly down) so the object climbs onto the fixture. Measured outcome with
+        the 15 mm step (Phase 2.1 primitive test): the cube CLIMBS (raised pose, step contact), it does not tip over -- the riser blocks the
+        edge only until ~15 deg of tilt. Expected outcome is therefore declared as environment contact, not a flip; the step-assisted
+        flip is press_drag toward the fixture (the riser stops the bottom edge from sliding during the drag)."""
+        d, dist = self._step_dir(m["p"])
+        if d is None or dist > 0.16:
+            return None
+        Rc = wxyz_to_R(m["q"]); down, _, tilt = self.obj.pose_bin(Rc)
+        if tilt != 0:
+            return None
+        lead = int(np.argmax(self.obj.face_normals @ Rc.inv().apply(d)))                   # face that leads the push
+        tip_height = float(self.rng.uniform(0.05, 0.35)) if tip_height is None else tip_height
+        overshoot = float(self.rng.uniform(0.5, 0.8)) if overshoot is None else overshoot
+        descent = float(self.rng.uniform(0.0, 0.25)) if descent is None else descent
+        tcp_p, tcp_R = m["tcp_p"], wxyz_to_R(m["tcp_q"])
+        r_lat = float(np.linalg.norm(self.g.body[:, :2], axis=1).max()) if len(self.g.body) else 0.02   # lateral radius of the effector body
+        z = self.edge * tip_height + self.g.protrusion
+        start = m["p"] - d * (self.edge / 2 + r_lat + 0.025); start[2] = z
+        at_step = start + d * (dist - self.edge / 2 + 0.01 + 0.0)                          # leading face at the riser (centre moved by dist - e/2)
+        at_step = m["p"] - d * (self.edge / 2 + r_lat) + d * max(0.0, dist - self.edge / 2 + 0.005); at_step[2] = z
+        end = at_step + d * (overshoot * self.edge); end[2] = max(z - descent * self.edge, 0.004 + self.g.protrusion)
+        nav = self._navigate(tcp_p, tcp_R, start, tcp_R)
+        wps = nav + [(start, tcp_R), (at_step, tcp_R, 0.6), (end, tcp_R, 0.7)]
+        acts = waypoint_actions(tcp_p, tcp_R, wps, self.H, self._jaw(), gain=1.0)
+        patch = self.obj.patch_index(Rc.inv().apply(-d * self.edge / 2 + np.array([0, 0, self.edge * (0.5 + tip_height) / 2 - self.edge / 2])))
+        return self._finish(acts, "step_climb", tcp_p, tcp_R, target_patch=patch, wps=wps, until="done",
+                            expected=dict(kind="env_contact", lead=lead, env=True),
+                            meta=dict(tip_height=tip_height, overshoot=overshoot, descent=descent, navigation=len(nav) > 0, n_nav=len(nav), dist_step=dist))
 
     def _contact_normal(self, agg):
         if agg is not None and agg["active"][PAIR_IDX["robot"]]:
@@ -229,7 +274,7 @@ class CandidateGenerator:
         wps = self._navigate(tcp_p, tcp_R, start, tcp_R) + [(start, tcp_R), (goal, tcp_R)]
         acts = waypoint_actions(tcp_p, tcp_R, wps, self.H, self._jaw(), gain=1.0)
         sd, sdist = self._step_dir(m["p"]); exp = dict(kind="env_contact") if (sd is not None and float(d[:2] @ sd[:2]) > 0.8 and sdist < 0.10) else dict(kind="push")
-        return self._finish(acts, "sweep", tcp_p, tcp_R, wps=wps, until="done", expected=exp, meta=dict(navigation=len(wps) > 2, ang=ang, z=z))
+        return self._finish(acts, "sweep", tcp_p, tcp_R, wps=wps, until="done", expected=exp, meta=dict(navigation=len(wps) > 2, n_nav=len(wps) - 2, ang=ang, z=z))
 
     def retract(self, m):
         tcp_p, tcp_R = m["tcp_p"], wxyz_to_R(m["tcp_q"])
@@ -266,6 +311,8 @@ class CandidateGenerator:
                 c = self.press_drag(m, archive)
             elif f == "env_push":
                 c = self.env_push(m, archive)
+            elif f == "step_climb":
+                c = self.step_climb(m, archive)
             elif f == "tangential":
                 c = self.tangential(m, agg)
             elif f == "radial":

@@ -64,6 +64,8 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
     g = EffectorGeometry(effector); edge = u.cube_edge; obj = u.obj
     gen = CandidateGenerator(g, obj, horizon=15, step=None, rng=rng)
     mask = g.fixed_aperture is not None
+    if policy.startswith("skill_"):
+        planner_cfg = {k: v for k, v in (planner_cfg or {}).items() if k not in ("candidates", "iterations", "elites", "horizon", "execute", "sigma0", "frac_snippets", "frac_geometric")} | dict(cfg.get("skill_mpc", {}) if cfg else {})
     trials = goal_set(n_starts, seed=1234)
     results = []; vids = []; traces = []
     t_wall = time.time()
@@ -79,6 +81,15 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
         elif policy == "oracle":        # diagnostic upper bound: real simulator as the model, small CEM budget
             pl = CEMPlanner(SimOracleModel(env, obj), g, gen, archive, edge, u.step_geometry(), cfg=dict(planner_cfg or {}, candidates=16, iterations=2, w_U=0.0),
                             rng=np.random.default_rng(seed * 1000 + ti), mask_jaw=mask, record_candidates=False)
+        elif policy.startswith("skill_"):   # Phase 2.1 primitive-level MPC: skill_model | skill_template | skill_random | skill_oracle
+            from opportunistic_play.planning.skill_mpc import SkillMPC
+            mode = policy.split("_", 1)[1]
+            hyb = mode == "hybrid"; mode = "model" if hyb else mode
+            if hyb:
+                planner_cfg = dict(planner_cfg or {}, w_template=1.0)
+            model = SimOracleModel(env, obj) if mode == "oracle" else wm
+            pl = SkillMPC(model, g, gen, archive, obj, u.step_geometry(), cfg=dict(planner_cfg or {}, **({"candidates": 8} if mode == "oracle" else {})), rng=np.random.default_rng(seed * 1000 + ti),
+                          mask_jaw=mask, mode=mode, env=env, record=ti < record_candidates_trials)
         elif policy == "random":
             pl = RandomCandidatePolicy(gen, archive, np.random.default_rng(seed * 1000 + ti), mask_jaw=mask)
         else:
@@ -130,6 +141,10 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
             res["video"] = str(fn)
         if policy in ("cem", "play_mpc") and pl.record and pl.trace:
             traces.append(dict(trial=ti, goal_class=tr["goal_class"], steps=pl.trace, th_hist=th_hist))
+        if policy.startswith("skill_"):
+            res["n_decisions"] = pl.n_decisions; res["n_aborts"] = pl.n_aborts
+            if pl.record and pl.trace:
+                traces.append(dict(trial=ti, goal_class=tr["goal_class"], decisions=pl.trace, th_hist=th_hist))
         if verbose:
             print(f"[eval {effector}/{fixture}/{policy}] trial {ti} {tr['goal_class']} th0={th0:.0f} final={th_hist[-1]:.0f} best={min(th_hist):.0f} "
                   f"succ30={res['success30']} t={t_succ30} reason={reason} plan {res['plan_time_s']*1000:.0f} ms", flush=True)

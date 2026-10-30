@@ -1,0 +1,17 @@
+# Phase 2.1: same scene / split / evaluation as Phase 2; play adds the step_flip primitive and the feasibility-aware transfer term (v2);
+# the shared model is larger and trained longer with longer unrolls; MPC is primitive-level with pessimistic scoring.
+substage: 4
+fixtures: [step]
+teacher: none
+step_spec: {height: 0.015, half_x: 0.08, half_y: 0.03, center_xy: [-0.10, 0.11], mu: 0.6, jitter_y: 0.0}
+play_budget_ticks: 4000
+play_candidates: 48
+play_horizon: 6
+play_execute: 2
+play_episode_ticks: 200
+play_uniform_frac: 0.2
+w_transfer: 1.0
+transfer_mode: v2
+wm: {n_members: 7, width: 384, depth: 3, steps: 4000, batch: 512, unroll_k: 8}
+mpc: {horizon: 15, execute: 2, candidates: 128, elites: 16, iterations: 1, max_episode_actions: 120, risk_mode: cvar, cvar_frac: 0.4}
+skill_mpc: {candidates: 24, horizon: 30, execute: 2, risk_mode: cvar, cvar_frac: 0.4, w_U: 0.5, tcp_mode: projected, abort_deg: 25.0, abort_after: 8}

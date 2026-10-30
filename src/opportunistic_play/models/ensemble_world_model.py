@@ -100,6 +100,7 @@ class EnsembleWorldModel:
         self.desc = torch.as_tensor(np.asarray(descriptors), dtype=torch.float32)     # (E, N, 6) effector surface descriptors, TCP frame
         self.curv = torch.as_tensor(np.asarray(curvatures), dtype=torch.float32) if curvatures is not None else torch.zeros(self.desc.shape[:2])
         self.train_log = []
+        self.tcp_mode = "kinematic"            # rollouts: "projected" = contact-constrained TCP (Phase 2.1); training path is unaffected
 
     # ------------------------------------------------------------------ core
     def parameters(self):
@@ -153,12 +154,12 @@ class EnsembleWorldModel:
     def step(self, st, a, member: int, hard_modes=True):
         """hard_modes=True is the rollout / evaluation path (hard motion gate, argmax modes); False is the differentiable training path."""
         y, desc = self.predict_raw(st, a, member, hard=hard_modes)
-        return compose(st, a, y, desc, self.obj, hard_modes=hard_modes) + (y,)
+        return compose(st, a, y, desc, self.obj, hard_modes=hard_modes, tcp_mode=self.tcp_mode if hard_modes else "kinematic") + (y,)
 
     def step_members(self, st, a, hard_modes=True):
         """One step for a member-major flat batch (M*B)."""
         y, desc = self.predict_members(st, a, hard=hard_modes)
-        return compose(st, a, y, desc, self.obj, hard_modes=hard_modes) + (y,)
+        return compose(st, a, y, desc, self.obj, hard_modes=hard_modes, tcp_mode=self.tcp_mode if hard_modes else "kinematic") + (y,)
 
     @torch.no_grad()
     def rollout(self, state: dict, actions: np.ndarray) -> dict:
