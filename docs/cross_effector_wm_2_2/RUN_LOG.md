@@ -30,3 +30,4 @@
 | 14:16 | 600-action cells: in-domain 78/120 (65 %), zero-shot 54/75 (72 %); budget curve flattens 400->600. Page v8 |
 | 14:21 | page v9 (pruned superseded clips, 600-action clips). Library-growth test launched: G3 pass (seeded with G1+G2, seed 34) -> lib123 / hybrid+lib123 cells @300 (30 trials in-domain, OOD library) |
 | 15:05 | library growth (G3, 24 k records): library-only @300 in-domain 66/120 (55 %, was 43 %), zero-shot 50/75 (67 %, was 52 %), hybrid+lib123 68/120 (57 %); flip90 8/40 and 10/25. Showcase cells for the 11 remaining training effectors running |
+| 15:05 | G4 pass + lib1234 cells chained (library growth step 2) |
