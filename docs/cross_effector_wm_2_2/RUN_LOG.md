@@ -27,3 +27,4 @@
 | 13:02 | all queued cells done (158 cells). G1+G2 library alone: in-domain 27/60 (45 %), OOD 40-41 %; hybrid with the same library 21/60; true model-only 18/60; 300 actions: hybrid 27/60 (45 %). Flip proposals from geometry: no gain (F7). Final protocol cells launched: 30-trial lib12 @200/@300, hybrid g2wide @300, OOD lib12 / hybrid @300 |
 | 13:23 | FINAL cells: in-domain 30-trial hybrid g2wide @300 62/120 (52 %), library @300 52/120, @200 44/120; zero-shot unseen effectors hybrid @300 42/75 (56 %, target met at this budget), library @300 39/75, hybrid @200 31/75. Budget-sensitivity (400) and oracle @300 cells launched |
 | 13:50 | budget curve: hybrid g2wide @400 in-domain 74/120 (62 %), zero-shot 49/75 (65 %); oracle @300 with the G1+G2 library 83/120 (69 %). 600-action cells launched |
+| 14:16 | 600-action cells: in-domain 78/120 (65 %), zero-shot 54/75 (72 %); budget curve flattens 400->600. Page v8 |

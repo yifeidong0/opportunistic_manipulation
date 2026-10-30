@@ -9,7 +9,7 @@ ensemble world model), planner v3. FINAL-CELL NUMBERS ARE FILLED IN SECTION 1b W
 
 ## 1. Executive summary
 **Targets: in-domain ≥ 80 %, unseen effectors ≥ 50 %. Reached: the unseen-effector target from a 300-action budget on (56 % zero-shot
-at 300, 65 % at 400); not the in-domain target (52 % at 300, 62 % at 400; oracle ceiling 69 % at 300). Like-for-like with Phase 2.1
+at 300, 65 % at 400, 72 % at 600); not the in-domain target (52 / 62 / 65 % at 300 / 400 / 600; oracle ceiling 69 % at 300). Like-for-like with Phase 2.1
 at 200 actions: in-domain 32 → 37 %, zero-shot 27 → 44 %. Full final tables in 1b.**
 
 What worked (measured):
@@ -50,6 +50,7 @@ H5 not supported (effect model not predictive). Budget matters: 300 actions give
 ## 1b. Final-protocol cells (measured 13:22; 10 starts × 3 goals = 30 trials per effector, OOD 5 starts × 3 goals per effector)
 | selector | budget | sugar box | apple | fork | marker | **in-domain total** | yaw90 · yaw180 · flip90 |
 |---|---|---|---|---|---|---|---|
+| **OURS hybrid** (G1+G2 model + G1+G2 library) | 600 | 18/30 | 26/30 | 14/30 | 20/30 | **78/120 = 65 %** | 34/40 · 34/40 · 10/40 |
 | **OURS hybrid** (G1+G2 model + G1+G2 library) | 400 | 17/30 | 25/30 | 12/30 | 20/30 | **74/120 = 62 %** | 35/40 · 29/40 · 10/40 |
 | oracle ceiling (G1+G2 library) | 300 | 20/30 | 23/30 | 18/30 | 22/30 | 83/120 = 69 % | 38/40 · 34/40 · 11/40 |
 | **OURS hybrid** (G1+G2 model + G1+G2 library) | 300 | 17/30 | 21/30 | 10/30 | 14/30 | **62/120 = 52 %** | 36/40 · 20/40 · 6/40 |
@@ -61,6 +62,7 @@ H5 not supported (effect model not predictive). Budget matters: 300 actions give
 
 | selector (never-seen effectors, zero-shot) | budget | tuna can | gelatin box | scissors | phillips | racquetball | **total** |
 |---|---|---|---|---|---|---|---|
+| **OURS hybrid** | 600 | 12/15 | 13/15 | 9/15 | 8/15 | 12/15 | **54/75 = 72 %** |
 | **OURS hybrid** | 400 | 13/15 | 12/15 | 7/15 | 6/15 | 11/15 | **49/75 = 65 %** |
 | **OURS hybrid** | 300 | 9/15 | 10/15 | 6/15 | 7/15 | 10/15 | **42/75 = 56 %** |
 | OURS library only | 300 | 10/15 | 9/15 | 5/15 | 3/15 | 12/15 | 39/75 = 52 % |
@@ -69,14 +71,14 @@ H5 not supported (effect model not predictive). Budget matters: 300 actions give
 | Phase 2.1 best (zero-shot) | 120 | — | — | — | — | — | 20/75 = 27 % |
 
 Reading. (1) **The unseen-effector target (≥ 50 %) is met from the 300-action budget on: 56 % zero-shot at 300 (Wilson 95 % ≈ 44–67 %),
-65 % at 400 (≈ 54–75 %); 44 % at 200; Phase 2.1 was 27 %.** (2) **The in-domain target (80 %) is not met: 52 % at 300 actions, 62 %
-at 400 (≈ 53–70 %)**, against an oracle ceiling of 69 % at 300; yaw90 is at 88–90 %, yaw180 at 50–73 %, flip90 at 15–25 %: the flip
-goal alone caps the protocol near 70 %. Success keeps rising with budget (37 → 52 → 62 % at 200 / 300 / 400 for the hybrid; a
-600-action cell is running), so part of the gap is attempts per episode, not capability. (3) With the larger budget the world model earns its
+65 % at 400, 72 % at 600 (≈ 61–81 %); 44 % at 200; Phase 2.1 was 27 %.** (2) **The in-domain target (80 %) is not met: 52 / 62 / 65 %
+at 300 / 400 / 600 actions** (65 % ≈ 56–73 %), against an oracle ceiling of 69 % at 300; yaw90 is at 85–90 %, yaw180 reaches 85 % at
+600 actions, flip90 stays at 25 %: the flip goal alone caps the protocol near 75 %. Success rises with budget (37 → 52 → 62 → 65 %) and
+flattens between 400 and 600, so the remaining gap is capability (flips, hard effectors), not attempts. (3) With the larger budget the world model earns its
 place: hybrid 52 % vs library alone 43 % in-domain, 56 % vs 52 % zero-shot; at 200 actions the two are within noise. (4) The
 budget is 300 actions = 30 s of simulated time; Phase 2.1 cells used 120 and 200. The 300-action numbers are therefore not a
 like-for-like comparison with 2.1 (2.1 oracle at 200 actions: 52 %); the like-for-like gains are 32 → 37 % in-domain and 27 → 44 %
-zero-shot at 200 actions. A 600-action budget curve point is being measured (`jobs/p22_final3.txt`).
+zero-shot at 200 actions. Budget curve points: 200 / 300 / 400 / 600 actions (= 20–60 s of simulated time per trial).
 
 ## 2. What was run
 RUN_LOG.md; cells under `results/oplay22/{eval,eval30,eval_ood,eval_long,eval_abl,eval_flip}`; duplicated/mislabelled cells in
