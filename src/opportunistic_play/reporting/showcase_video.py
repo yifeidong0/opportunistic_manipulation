@@ -1,7 +1,7 @@
 """One composite showcase video: a grid of successful closed-loop trials, one per effector (training effectors first, then the five
 unseen ones), each cell = simulator view + goal / current cube panel. Trials are chosen from measured evaluation cells only
 (success = goal error <= 30 deg held 3 ticks); flips are preferred, then yaw180, then yaw90. Clips end 1 s after success.
-  python -m opportunistic_play.reporting.showcase_video out.mp4"""
+  python -m opportunistic_play.reporting.showcase_video out.mp4 [--res results/oplay24] [--groups g1,g2,...] [--extra eff1,eff2]  (Phase 2.4: --extra adds new effectors as a third group)"""
 from __future__ import annotations
 
 import glob, json, sys
@@ -23,9 +23,9 @@ PRI = dict(flip90=0, yaw180=1, yaw90=2)
 CELL_W, CELL_H, COLS = 440, 240, 4
 
 
-def pick(effector):
+def pick(effector, groups=None):
     best = None
-    for g in GROUPS:
+    for g in groups or GROUPS:
         ej = RES / g / effector / "eval.json"
         if not ej.exists():
             continue
@@ -64,21 +64,21 @@ def clip_frames(t, label, tag):
         pan = panel(Rg, wxyz_to_R(q[k]).as_matrix(), h)
         cell = np.concatenate([fr, pan], 1)
         im = Image.fromarray(cell).resize((CELL_W, CELL_H)); d = ImageDraw.Draw(im)
-        txt = f"{label}{' (unseen)' if tag else ''} · {t['goal_class']}" + (f" · success t={t['t_success30']}" if k >= t["t_success30"] else "")
+        txt = f"{label}{' (new effector)' if tag == 'new' else (' (unseen)' if tag else '')} · {t['goal_class']}" + (f" · success t={t['t_success30']}" if k >= t["t_success30"] else "")
         d.rectangle([0, 0, CELL_W, 16], fill=(255, 255, 255)); d.text((4, 2), txt, fill=(20, 20, 20))
         out.append(np.asarray(im))
     return out
 
 
-def main(out: Path):
+def main(out: Path, groups=None, extra=()):
     import imageio
     cells = []
-    for e in TRAIN + UNSEEN:
-        b = pick(e)
+    for e in TRAIN + UNSEEN + list(extra):
+        b = pick(e, groups)
         if b is None:
             print("no success with video for", e); cells.append(None); continue
         _, t, g = b; print(e, g, t["goal_class"], "t_success", t["t_success30"])
-        cells.append(clip_frames(t, e.split("_", 1)[1].replace("_", " ").replace("-a", ""), e in UNSEEN))
+        cells.append(clip_frames(t, e.split("_", 1)[1].replace("_", " ").replace("-a", ""), "new" if e in extra else (e in UNSEEN)))
     n_frames = max(len(c) for c in cells if c) + 5
     rows = int(np.ceil(len(cells) / COLS)); W, H = COLS * CELL_W, rows * CELL_H
     out.parent.mkdir(parents=True, exist_ok=True); wr = imageio.get_writer(out, fps=5, codec="libx264", quality=7)
@@ -93,4 +93,9 @@ def main(out: Path):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]) if len(sys.argv) > 1 else RES / "showcase" / "showcase_20.mp4")
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument("out", nargs="?", default=str(RES / "showcase" / "showcase_20.mp4")); ap.add_argument("--res", default=None); ap.add_argument("--groups", default=None); ap.add_argument("--extra", default="")
+    a = ap.parse_args()
+    if a.res:
+        RES = REPO / a.res
+    main(Path(a.out), groups=a.groups.split(",") if a.groups else None, extra=[e for e in a.extra.split(",") if e])
