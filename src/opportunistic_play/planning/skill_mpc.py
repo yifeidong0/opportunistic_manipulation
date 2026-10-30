@@ -83,6 +83,7 @@ class SkillMPC:
                     J[i] = geodesic_deg(Re, R_goal) / 30.0
                     if c["expected"]["kind"] == "effect":                      # weight the promised gain by the predicted probability of moving at all
                         J[i] = (c["expected"]["p_move"] * J[i] + (1 - c["expected"]["p_move"]) * th_now / 30.0)
+                        J[i] += self.c.get("w_force", 1.0) * max(0.0, c["expected"].get("force", 0.0) - 50.0) / 30.0   # library neighbours ended near the 80 N safety limit
                 J[i] += 0.02 * self.rng.random() + self.c["w_noprog"] * (J[i] * 30.0 > th_now - self.c["noprog_deg"])
             return J
         if self.mode == "template":
@@ -189,6 +190,11 @@ class SkillMPC:
         in_c = bool(agg["active"][PAIR_IDX["robot"]])
         at_rest = np.linalg.norm(m["w"]) < 0.3 and np.linalg.norm(m["v"]) < 0.02
         it = self.intent
+        if th_now <= self.c["done_deg"] and self.c.get("hold_at_goal", True):      # at the goal: stop the running intention and hold still
+            if it is not None and self.record and self.trace:
+                self.trace[-1]["end"] = "goal"; self.trace[-1]["ticks"] = it["ticks"]; self.trace[-1]["th_end"] = float(th_now); self.trace[-1]["tick_end"] = int(self.t)
+            self.intent = it = None
+            return np.zeros((E, 7), np.float32), dict(J=0.0, th_pred=None, disagreement=0.0)
         if it is not None:                                       # continue, or end the intention
             it["ticks"] += E; it["touch_n"] = it.get("touch_n", 0) + E if in_c else 0
             self._progress(it, m, in_c)

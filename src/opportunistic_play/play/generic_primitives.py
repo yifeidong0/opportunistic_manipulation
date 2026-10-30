@@ -113,7 +113,8 @@ class GenericContactGenerator(CandidateGenerator):
             return None
         pre_p, Rt, face, psi = pre
         zf = self._z_floor(Rt)
-        con_p = pre_p + (STANDOFF + th["delta"]) * a_w; con_p[2] = max(con_p[2], zf)
+        delta = min(th["delta"], 0.008) if a_w[2] < -0.7 else th["delta"]       # pressing down into a supported object only loads the arm
+        con_p = pre_p + (STANDOFF + delta) * a_w; con_p[2] = max(con_p[2], zf)
         R1 = R.from_rotvec(th["phi"] * Rc.apply(np.asarray(th["w"], float))) * Rt if th["phi"] else Rt
         end1 = con_p + th["L"] * v_w; end1[2] = max(end1[2], self._z_floor(R1))
         wps = self._navigate(tcp_p, tcp_R, pre_p, Rt) + [(pre_p, Rt), (con_p, Rt, (0.5, 0.5, 0.25)), (end1, R1, th["ms"])]
@@ -128,7 +129,7 @@ class GenericContactGenerator(CandidateGenerator):
         th = dict(th, face=face["name"], psi=float(psi))
         expected = dict(kind="none")
         if pred is not None:
-            expected = dict(kind="effect", rotvec_b=np.asarray(pred["rotvec_b"]).tolist(), p_env=float(pred["p_env"]), p_flip=float(pred["p_flip"]), p_move=float(pred["p_move"]), novelty=float(pred["novelty"]))
+            expected = dict(kind="effect", rotvec_b=np.asarray(pred["rotvec_b"]).tolist(), p_env=float(pred["p_env"]), p_flip=float(pred["p_flip"]), p_move=float(pred["p_move"]), novelty=float(pred["novelty"]), force=float(pred.get("force", 0.0)))
         patch = self.obj.patch_index(np.asarray(th["s"], float))
         meta = dict(theta=th, source=source, navigation=n_nav > 0, n_nav=n_nav, touch_k=n_nav + 1, dist=float(np.linalg.norm(pre_p - tcp_p)), **(meta_extra or {}))
         return self._finish(acts, self.FAMILY, tcp_p, tcp_R, target_patch=patch, wps=wps, until="done", expected=expected, meta=meta, tol=0.004)
