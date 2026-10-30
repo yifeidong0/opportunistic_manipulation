@@ -11,3 +11,23 @@ Frozen Phase 2.2 reference @300 control steps: library-only G1–G4 76/120 (63 %
 
 ## Gate 1 (running)
 (filled when the 24 play cells finish)
+
+## Gate 1 (done 19:34) — fixture-aware start distribution: not supported as the only change
+Equal budget (8 000 ticks), same seed library (G1–G4), seeds 41–43, mean ± sd over seeds, per 1 000 ticks:
+
+| effector | arm | fixture-contact ticks | useful fixture spans | pivot ticks | flips | flips with fixture |
+|---|---|---|---|---|---|---|
+| apple | uniform | 8 % | 6.4 ± 0.6 | 16.1 | 4.5 ± 0.5 | 1.3 |
+| apple | fixture-aware | 10 % | 6.4 ± 2.2 | 15.0 | 3.7 ± 0.7 | 1.1 |
+| marker | uniform | 10 % | 5.9 ± 1.5 | 10.5 | 1.2 | 0.6 |
+| marker | fixture-aware | 9 % | 4.1 ± 0.8 | 9.2 | 1.2 | 0.5 |
+| sugar box | uniform | 10 % | 3.9 ± 0.7 | 11.5 | 1.1 | 0.7 |
+| sugar box | fixture-aware | 12 % | 4.8 ± 1.2 | 11.6 | 0.8 | 0.5 |
+| fork | uniform | 4 % | 1.6 ± 0.7 | 3.8 | 0.21 | 0.04 |
+| fork | fixture-aware | 13 % | 4.1 ± 1.9 | 9.4 | 0.12 | 0.12 |
+
+Starting episodes beside or leaning on the fixture raises fixture contact only for the fork (4 → 13 % of ticks, useful spans
+1.6 → 4.1 /k) and changes nothing for the other three; flips per tick do not increase anywhere. The proposal distribution, not the
+start state, decides whether the fixture is used: with the same generator the tool simply pushes the object away from the fixture
+as often as into it. Gate-1 decision: not adopted alone; a fixture-aware *proposal* bias (motion into / along the measured
+constraint normal, contact points on the face facing away from the fixture) is tested next (gate 1b) at the same budget.

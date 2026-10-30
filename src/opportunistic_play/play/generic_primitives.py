@@ -33,7 +33,7 @@ class GenericContactGenerator(CandidateGenerator):
 
     def __init__(self, geometry, obj, horizon=6, step=None, rng=None, lib=None, cfg=None):
         super().__init__(geometry, obj, horizon=horizon, step=step, rng=rng)
-        self.lib = lib; self.cfg = dict(dict(p_elite=0.25, p_transfer=0.25, perturb=0.25), **(cfg or {}))
+        self.lib = lib; self.cfg = dict(dict(p_elite=0.25, p_transfer=0.25, perturb=0.25, p_fixture=0.0), **(cfg or {})); self._fix_bias = None
         self.effector = geometry.eid
         self.shape = (float(geometry.protrusion), float(np.linalg.norm(geometry.body[:, :2], axis=1).max()) if len(geometry.body) else 0.02)
         self.goal_mode = False
@@ -46,11 +46,24 @@ class GenericContactGenerator(CandidateGenerator):
         up = (Rc.apply(N))[:, 2]
         ok = np.where(up > -0.5)[0]                                   # faces reachable from above / the sides
         i = int(rng.choice(ok)) if len(ok) else int(rng.integers(len(P)))
+        # fixture-aware proposal bias (Phase 2.3 gate 1b): when a fixture is within reach, part of the samples use the measured
+        # constraint direction: contact points on the side of the object facing AWAY from the fixture or on the top, with the
+        # post-contact motion into / along the fixture direction (pushes the object against or along the constraint). Reads scene geometry only.
+        fix_d, fix_dist = self._step_dir(np.asarray(m["p"], float)) if self.step is not None else (None, None)
+        self._fix_bias = None
+        if fix_d is not None and fix_dist is not None and fix_dist < 0.12 and rng.random() < self.cfg.get("p_fixture", 0.0):
+            Nw = Rc.apply(N); away = (Nw @ fix_d) < -0.6; top = Nw[:, 2] > 0.7
+            cand = np.where((away | top) & (up > -0.5))[0]
+            if len(cand):
+                i = int(rng.choice(cand)); self._fix_bias = fix_d
         s_b, n_b = P[i], N[i]
         beta = float(rng.uniform(0.0, 0.8)) if rng.random() < 0.7 else 0.0
         a_b = R.from_rotvec(beta * _perp(n_b, rng)).apply(-n_b)
         alpha = float(rng.uniform(0.0, 1.0)); t_b = _perp(a_b, rng)
         u = rng.random()
+        if self._fix_bias is not None:                                # motion toward the fixture (into the constraint) or along its face
+            d = np.asarray(self._fix_bias, float); side = np.cross(d, [0, 0, 1.0]) * rng.choice([-1, 1])
+            t_w = d if rng.random() < 0.7 else side; t_w = t_w + np.array([0, 0, float(rng.uniform(-0.6, 0.0))]) * (rng.random() < 0.5); t_b = Rc.inv().apply(t_w / np.linalg.norm(t_w)); u = 2.0
         if u < 0.4:                                                   # lateral motion (world-horizontal) -> pushes, sweeps, pivots
             t_w = Rc.apply(t_b); t_w[2] = 0.0
             if np.linalg.norm(t_w) > 1e-6:

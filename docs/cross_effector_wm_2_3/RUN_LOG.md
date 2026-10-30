@@ -7,3 +7,4 @@
 | 18:52 | gate 2 launched: flip-only cells (10 starts, 300 steps, frozen library proposals) with executor off / privileged / deployable on 9 effectors + matched oracle on 3 (jobs/p23_gate2.txt); executor smoke trial flipped (apple, success t=102) |
 | 18:54 | gate 4 launched: 4 never-tuned effectors (banana, knife, lemon, mustard bottle) x 4 arms x 2 seeds, 16000 own ticks (jobs/p23_gate4.txt); records now carry the play tick for budget-truncated curves |
 | 19:32 | gate 2 result: executor off 6/30 in-domain flips, privileged 6/40, deployable 5/40; held-out 18/50 vs 17/50 vs 11/50; oracle 12/30 -> 4/30 with the executor: negative (F1). Variant 'constrained only' launched (jobs/p23_gate2b.txt) |
+| 19:35 | gate 1 result: fixture-aware starts raise fixture contact only for the fork (4->13 %), no change in flips per tick for any effector -> not adopted alone; gate 1b (fixture-aware proposal bias) next |
