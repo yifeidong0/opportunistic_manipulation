@@ -28,7 +28,7 @@ figure{margin:0}figcaption{font-size:13px;color:var(--ink2);margin-top:6px}video
 .effgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}.eff{border:1px solid var(--line);border-radius:6px;padding:8px;font-size:12px;background:var(--bg2)}.eff b{display:block;font-family:var(--mono);font-size:11px;word-break:break-all}.eff.ood{border-color:var(--orange)}.eff.novel{border-color:var(--purple)}
 .faq details{border-top:1px solid var(--line);padding:10px 0}.faq summary{cursor:pointer;font-weight:600}
 </style>
-<nav class="top"><div class="in"><span class="brand">Cross-Effector World Model</span><a href="#method">Method</a><a href="#effectors">Effectors</a><a href="#planning">Planning</a><a href="#results">Results</a><a href="#analysis">Analysis</a><a href="#runs">Runs</a><a href="#faq">FAQ</a></div></nav>
+<nav class="top"><div class="in"><span class="brand">Cross-Effector World Model</span><a href="#verdict">Verdict</a><a href="#method">Method</a><a href="#effectors">Effectors</a><a href="#planning">Planning</a><a href="#results">Results</a><a href="#analysis">Analysis</a><a href="#runs">Runs</a><a href="#faq">FAQ</a></div></nav>
 <div class="shell"><main>
 <section id="top" style="padding-block:40px 24px">
   <div class="two" style="align-items:center">
@@ -38,6 +38,14 @@ figure{margin:0}figcaption{font-size:13px;color:var(--ink2);margin-top:6px}video
       <p class="note" id="status">Loading measured data…</p></div>
     <figure id="hero"><div class="card">Representative clip loads from the measured runs.</div></figure>
   </div>
+</section>
+<section id="verdict"><div class="eyebrow">Executive verdict (measured)</div><h2>What this phase found</h2>
+  <div class="three">
+    <div class="card"><h4>Exploration transfer: not supported</h4><p class="stat">At all four controlled positions (same pretrained model, same 4 000 new ticks) independent play reached equal or higher own orientation coverage, more flips and far more step contacts than knowledge-guided play: can 31 % / 12 flips / 172 step events vs 33 % / 8 / 53 (full); screwdriver 51 / 9 / 439 vs 46 / 4 / 69; marker 58 / 57 / 295 vs 58 / 63 / 114; fork 43 / 14 / 240 vs 32 / 3 / 49.</p></div>
+    <div class="card"><h4>Shared model: trains, stays stable, barely beats persistence</h4><p class="stat">One contact-conditioned ensemble over 15 effectors (59 k transitions): held-out rotation error 0.7 / 3.2 / 6.0 / 8.6° at 1 / 5 / 10 / 15 steps vs no-motion 3.1 / 7.2° at 5 / 15.</p></div>
+    <div class="card"><h4>Planning: the model is still the bottleneck</h4><p class="stat">Play-proposal MPC with the shared model: 1 success in 60 full-arm trials, 0/15 in every other arm; unseen-effector zero-shot cells below as they finish.</p></div>
+  </div>
+  <p class="note">Measured on 2026-10-30; the transfer term rewards outcomes earlier effectors already produced (table-top flips), which pulled play away from the step and onto targets the new geometry could not realise. Details: docs/cross_effector_wm/RESULTS.md.</p>
 </section>
 <section id="method"><div class="eyebrow">Method</div><h2>The five stages, repeated for every new effector</h2>
   <div class="stages">
