@@ -29,7 +29,7 @@ for pas, effs in M["play"].items():
         if p.get("status") == "not_run":
             continue
         l = p.get("lib", {})
-        out.append(f"| {pas} | {e} | {p.get('ticks')} | {l.get('n_records')} | {l.get('n_bins')} | {l.get('n_rot45')} | {l.get('n_flips')} | {l.get('n_env')} | {100 * l.get('completion', 0):.0f} % | {p.get('wall_s', 0):.0f} |")
+        out.append(f"| {pas} | {e} | {p.get('ticks')} | {l.get('n_records')}{' (own; seeded)' if l.get('pooled') else ''} | {l.get('n_bins')} | {l.get('n_rot45')} | {l.get('n_flips')} | {l.get('n_env') if l.get('n_env') is not None else '—'} | {100 * (l.get('completion') or 0):.0f} % | {p.get('wall_s', 0):.0f} |")
 out += ["", "## Models", ""]
 for k, m in M["models"].items():
     h = m.get("heldout", {}).get("overall", {}) if isinstance(m.get("heldout"), dict) else {}

@@ -25,9 +25,15 @@ def _play_dir(ds: Path) -> dict:
     if not idx.exists():
         return dict(status="not_run")
     d = json.loads(idx.read_text()); st = d.get("stats", {}); lib = d.get("effect_library") or {}
+    hist = st.get("lib_history", [])
+    if hist and lib:                                             # seeded passes: report THIS effector's own records, not the pooled library
+        h = hist[-1]; own_total = h.get("n_records", 0)
+        if own_total and own_total < lib.get("n_records", 0):
+            lib = dict(lib, n_records=own_total, n_bins=h.get("n_bins_own"), n_rot45=h.get("n_rot45_own"), n_flips=h.get("n_flips_own"), pooled=True,
+                       n_moved=None, n_env=None)
     out = dict(status="done" if d.get("final", True) else "partial", ticks=st.get("ticks", 0), wall_s=st.get("wall_s", 0), flips=st.get("flips", 0), step_flips=st.get("step_flips", 0),
                intents=st.get("intents", {}), effects_by_source=st.get("effects", {}), contact_frac=(st.get("contact_ticks", 0) / max(1, st.get("ticks", 1))),
-               lib=lib, lib_history=st.get("lib_history", []), n_episodes=len(d.get("episodes", [])), resets={})
+               lib=lib, lib_history=hist, n_episodes=len(d.get("episodes", [])), resets={})
     for r in st.get("resets", []):
         out["resets"][r] = out["resets"].get(r, 0) + 1
     return out

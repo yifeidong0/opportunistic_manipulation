@@ -4,34 +4,41 @@
 
 | selector @actions | 004_sugar_box | 013_apple | 030_fork | 040_large_marker | total | by goal | safety stops |
 |---|---|---|---|---|---|---|---|
+| hyb4_g1wide_a200 | 1/15 | 8/15 | 3/15 | 4/15 | 16/60 (27 %) | yaw90 12/20, yaw180 3/20, flip90 1/20 | 1 |
+| hyb_bigft_a120 | 0/15 | 6/15 | 0/15 | 3/15 | 9/60 (15 %) | yaw90 8/20, yaw180 0/20, flip90 1/20 | 0 |
 | hyb_bigft_a200 | 1/15 | 8/15 | 0/15 | 4/15 | 13/60 (22 %) | yaw90 6/20, yaw180 3/20, flip90 4/20 | 9 |
+| hyb_g1wide_a200 | 2/15 | 10/15 | 3/15 | 7/15 | 22/60 (37 %) | yaw90 15/20, yaw180 5/20, flip90 2/20 | 0 |
 | lib2_a200 | 1/15 | 9/15 | 0/15 | 5/15 | 15/60 (25 %) | yaw90 8/20, yaw180 5/20, flip90 2/20 | 6 |
+| lib3_a200 | 0/15 | 6/15 | 2/15 | 4/15 | 12/60 (20 %) | yaw90 8/20, yaw180 3/20, flip90 1/20 | 1 |
+| lib4_a200 | 2/15 | 8/15 | 1/15 | 5/15 | 16/60 (27 %) | yaw90 9/20, yaw180 5/20, flip90 2/20 | 0 |
 | lib_a120 | 0/15 | 2/15 | 0/15 | 2/15 | 4/60 (7 %) | yaw90 2/20, yaw180 1/20, flip90 1/20 | 7 |
 | lib_a200 | 2/15 | 6/15 | 2/15 | 5/15 | 15/60 (25 %) | yaw90 10/20, yaw180 2/20, flip90 3/20 | 9 |
-| model_bigft_a200 | 1/15 | 8/15 | not run | 3/15 | 12/45 (27 %) | yaw90 6/15, yaw180 3/15, flip90 3/15 | 3 |
-| oracle2_a200 | not run | 10/15 | not run | not run | 10/15 (67 %) | yaw90 5/5, yaw180 3/5, flip90 2/5 | 2 |
+| model_bigft_a120 | 0/15 | 6/15 | 0/15 | 3/15 | 9/60 (15 %) | yaw90 8/20, yaw180 0/20, flip90 1/20 | 0 |
+| model_bigft_a200 | 1/15 | 8/15 | 1/15 | 3/15 | 13/60 (22 %) | yaw90 6/20, yaw180 4/20, flip90 3/20 | 3 |
+| oracle2_a200 | 3/15 | 10/15 | 2/15 | 6/15 | 21/60 (35 %) | yaw90 12/20, yaw180 3/20, flip90 6/20 | 9 |
+| oracle4_a200 | 5/15 | 11/15 | not run | not run | 16/30 (53 %) | yaw90 8/10, yaw180 6/10, flip90 2/10 | 0 |
 | oracle_a120 | 2/15 | 6/15 | 1/15 | 1/15 | 10/60 (17 %) | yaw90 6/20, yaw180 1/20, flip90 3/20 | 3 |
-| oracle_a200 | 4/15 | 13/15 | 6/15 | 10/15 | 33/60 (55 %) | yaw90 16/20, yaw180 9/20, flip90 8/20 | 11 |
+| oracle_a200 | 4/15 | 10/15 | 6/15 | 10/15 | 30/60 (50 %) | yaw90 16/20, yaw180 10/20, flip90 4/20 | 10 |
 | random_a200 | 0/15 | 2/15 | 0/15 | 3/15 | 5/60 (8 %) | yaw90 3/20, yaw180 0/20, flip90 2/20 | 11 |
 
 ## eval_ood
 
-| selector @actions | 009_gelatin_box | 043_phillips_screwdriver | 057_racquetball | total | by goal | safety stops |
-|---|---|---|---|---|---|---|
-| hyb_bigft_a200 | 4/15 | not run | 10/15 | 14/30 (47 %) | yaw90 8/10, yaw180 4/10, flip90 2/10 | 2 |
-| hyb_bigft_few_a200 | 5/15 | not run | not run | 5/15 (33 %) | yaw90 4/5, yaw180 0/5, flip90 1/5 | 2 |
-| lib_a200 | 3/15 | 0/15 | 7/15 | 10/45 (22 %) | yaw90 4/15, yaw180 2/15, flip90 4/15 | 3 |
-| lib_few_a200 | 4/15 | not run | 7/15 | 11/30 (37 %) | yaw90 7/10, yaw180 2/10, flip90 2/10 | 1 |
+| selector @actions | 007_tuna_fish_can | 009_gelatin_box | 037_scissors | 043_phillips_screwdriver | 057_racquetball | total | by goal | safety stops |
+|---|---|---|---|---|---|---|---|---|
+| hyb_bigft_a200 | 7/15 | 4/15 | 3/15 | 1/15 | 10/15 | 25/75 (33 %) | yaw90 15/25, yaw180 7/25, flip90 3/25 | 2 |
+| hyb_bigft_few_a200 | 9/15 | 5/15 | 3/15 | 2/15 | 9/15 | 28/75 (37 %) | yaw90 16/25, yaw180 8/25, flip90 4/25 | 2 |
+| lib_a200 | 10/15 | 3/15 | 1/15 | 0/15 | 7/15 | 21/75 (28 %) | yaw90 10/25, yaw180 6/25, flip90 5/25 | 3 |
+| lib_few_a200 | 6/15 | 4/15 | 0/15 | 2/15 | 7/15 | 19/75 (25 %) | yaw90 12/25, yaw180 5/25, flip90 2/25 | 1 |
 
 ## Play passes
 
 | pass | effector | ticks | primitives | effect bins | rot ≥ 45° | flips | fixture | completed | wall s |
 |---|---|---|---|---|---|---|---|---|---|
-| few | 007_tuna_fish_can | 3000 | 4035 | 114 | 496 | 177 | 436 | 40 % | 121 |
-| few | 009_gelatin_box | 3001 | 4037 | 114 | 501 | 179 | 446 | 40 % | 181 |
-| few | 037_scissors | 3001 | 4028 | 114 | 497 | 177 | 443 | 40 % | 200 |
-| few | 043_phillips_screwdriver | 3001 | 4036 | 114 | 495 | 178 | 437 | 40 % | 290 |
-| few | 057_racquetball | 3001 | 4023 | 114 | 502 | 180 | 443 | 40 % | 96 |
+| few | 007_tuna_fish_can | 3000 | 130 (own; seeded) | 18 | 3 | 1 | — | 40 % | 121 |
+| few | 009_gelatin_box | 3001 | 132 (own; seeded) | 31 | 8 | 3 | — | 40 % | 181 |
+| few | 037_scissors | 3001 | 123 (own; seeded) | 26 | 4 | 1 | — | 40 % | 200 |
+| few | 043_phillips_screwdriver | 3001 | 131 (own; seeded) | 18 | 2 | 2 | — | 40 % | 290 |
+| few | 057_racquetball | 3001 | 118 (own; seeded) | 31 | 9 | 4 | — | 40 % | 96 |
 | g1 | 004_sugar_box | 16000 | 244 | 53 | 19 | 12 | 11 | 23 % | 199 |
 | g1 | 005_tomato_soup_can | 16000 | 256 | 65 | 32 | 14 | 27 | 39 % | 205 |
 | g1 | 008_pudding_box | 16001 | 254 | 66 | 25 | 7 | 36 | 33 % | 213 |
@@ -47,20 +54,31 @@
 | g1 | 056_tennis_ball | 16001 | 262 | 73 | 43 | 16 | 46 | 47 % | 195 |
 | g1 | 061_foam_brick | 16000 | 268 | 66 | 32 | 10 | 38 | 49 % | 252 |
 | g1 | 065-a_cups | 16000 | 286 | 70 | 55 | 22 | 31 | 52 % | 206 |
-| g2 | 004_sugar_box | 16001 | 4571 | 116 | 509 | 183 | 447 | 36 % | 1539 |
-| g2 | 005_tomato_soup_can | 16001 | 4576 | 117 | 544 | 193 | 494 | 37 % | 1406 |
-| g2 | 013_apple | 16000 | 4622 | 116 | 533 | 195 | 467 | 37 % | 1002 |
-| g2 | 031_spoon | 16000 | 4568 | 114 | 509 | 183 | 454 | 36 % | 1257 |
-| g2 | 061_foam_brick | 16000 | 4596 | 115 | 525 | 186 | 467 | 37 % | 1292 |
+| g2 | 004_sugar_box | 16001 | 910 (own; seeded) | 65 | 35 | 19 | — | 36 % | 1539 |
+| g2 | 005_tomato_soup_can | 16001 | 927 (own; seeded) | 87 | 83 | 31 | — | 37 % | 1406 |
+| g2 | 008_pudding_box | 16000 | 641 (own; seeded) | 85 | 68 | 14 | — | 41 % | 1315 |
+| g2 | 010_potted_meat_can | 16000 | 653 (own; seeded) | 81 | 71 | 33 | — | 40 % | 520 |
+| g2 | 013_apple | 16000 | 988 (own; seeded) | 81 | 103 | 42 | — | 37 % | 1002 |
+| g2 | 015_peach | 16001 | 646 (own; seeded) | 82 | 123 | 25 | — | 41 % | 414 |
+| g2 | 017_orange | 16000 | 942 (own; seeded) | 80 | 88 | 39 | — | 37 % | 1348 |
+| g2 | 030_fork | 16000 | 654 (own; seeded) | 69 | 38 | 7 | — | 41 % | 614 |
+| g2 | 031_spoon | 16000 | 913 (own; seeded) | 61 | 39 | 18 | — | 36 % | 1257 |
+| g2 | 040_large_marker | 16000 | 656 (own; seeded) | 80 | 66 | 17 | — | 41 % | 1021 |
+| g2 | 042_adjustable_wrench | 16000 | 711 (own; seeded) | 68 | 39 | 9 | — | 40 % | 689 |
+| g2 | 044_flat_screwdriver | 16000 | 905 (own; seeded) | 69 | 26 | 4 | — | 37 % | 2271 |
+| g2 | 056_tennis_ball | 16000 | 634 (own; seeded) | 88 | 91 | 31 | — | 40 % | 932 |
+| g2 | 061_foam_brick | 16000 | 959 (own; seeded) | 81 | 64 | 20 | — | 37 % | 1292 |
+| g2 | 065-a_cups | 16000 | 970 (own; seeded) | 87 | 100 | 43 | — | 37 % | 1108 |
 | indep32 | 013_apple | 8001 | 140 | 48 | 21 | 9 | 13 | 47 % | 250 |
 | indep32 | 030_fork | 8000 | 126 | 33 | 7 | 1 | 5 | 35 % | 236 |
 | randexp32 | 013_apple | 8001 | 143 | 50 | 23 | 7 | 17 | 57 % | 267 |
 | randexp32 | 030_fork | 8001 | 121 | 32 | 16 | 1 | 9 | 36 % | 261 |
-| seeded | 013_apple | 8001 | 3760 | 115 | 460 | 166 | 421 | 41 % | 245 |
-| seeded | 030_fork | 8000 | 3772 | 114 | 476 | 171 | 424 | 41 % | 238 |
+| seeded | 013_apple | 8001 | 126 (own; seeded) | 56 | 30 | 13 | — | 41 % | 245 |
+| seeded | 030_fork | 8000 | 121 (own; seeded) | 28 | 5 | 1 | — | 41 % | 238 |
 
 ## Models
 
 - **big**: partial; train transitions —; held-out rotation error 1/5/15 steps: 
 - **bigft**: done; train transitions 396634; held-out rotation error 1/5/15 steps: 0.35°, 1.64°, 5.60°; wall 25 min
-- **g1wide**: partial; train transitions —; held-out rotation error 1/5/15 steps: 
+- **g1wide**: done; train transitions 396634; held-out rotation error 1/5/15 steps: 0.42°, 2.19°, 6.51°; wall 40 min
+- **g2wide**: partial; train transitions —; held-out rotation error 1/5/15 steps: 

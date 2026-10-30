@@ -19,3 +19,5 @@
 | 11:44 | GPU wide model g1wide done; eval C (planner v3) running |
 | 11:44 | housekeeping: duplicate re-runs of finished oracle cells (second queue instance race) stopped; CPU from-scratch model 'big' stopped at 2000/4000 steps (superseded by the GPU models bigft / g1wide; checkpoint kept) |
 | 11:47 | v3 library cells: apple 6/15, marker 4/15, fork 2/15, sugar box 0/15, no safety stops (reflex works) but no gain; intentions still spend 35-60 ticks for small gains -> planner v4 adds a no-progress abort; v4 cells (lib4 / hyb4_g1wide / oracle4) queued, eval D (g2wide) will use v4 |
+| 11:59 | queue restart re-launched three finished v3 hybrid cells; stopped before they could overwrite (eval.json intact: 2/10/7/3 of 15). v4 vs v3: hybrid 16/60 vs 22/60, library 16/60 vs 12/60, oracle4 so far 27/50 -> no-progress abort not adopted for the model selector; final protocol = v3 (eval D config reverted) |
+| 12:00 | final 30-trial cells (10 starts) launched for hybrid-g1wide, library and oracle, planner v3 |
