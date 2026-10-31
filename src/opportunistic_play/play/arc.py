@@ -13,15 +13,22 @@ def verts(obj, n=96):
     return V[np.linspace(0, len(V) - 1, n).astype(int)] if len(V) > n else V
 
 
-def pivot_for(obj, Rc, p, u_w, probe=np.radians(10.0)):
-    """Point on the axis (world) for a rotation about unit vector u_w. Returns q_w."""
+def pivot_for(obj, Rc, p, u_w, probe=np.radians(10.0), step=None):
+    """Point on the axis (world) for a rotation about unit vector u_w. Candidates: the centre-of-mass projection, the current support points and, with a fixture in the scene,
+    the fixture points the object is close to. Cost: penetration of the table and the fixture after a small rotation, then centre-of-mass travel. Returns q_w."""
     com_b = np.asarray(obj.hull.center_mass, float); W = Rc.apply(verts(obj)) + np.asarray(p, float); com = Rc.apply(com_b) + np.asarray(p, float); z0 = W[:, 2].min()
     S = W[W[:, 2] < z0 + 0.004]
     if len(S) > 16:
         S = S[np.linspace(0, len(S) - 1, 16).astype(int)]
-    cand = np.concatenate([[np.array([com[0], com[1], z0])], S]); Rp = R.from_rotvec(np.asarray(u_w) * probe); best = None
+    cand = [np.array([com[0], com[1], z0])] + list(S); bc = bh = None
+    if step is not None:
+        bc = np.asarray(step["center"], float); bh = np.asarray(step["half"], float); q_ = np.clip(W, bc - bh, bc + bh); d = np.linalg.norm(q_ - W, axis=1)
+        cand += list(q_[np.argsort(d)[:6]][d[np.argsort(d)[:6]] < 0.02])
+    Rp = R.from_rotvec(np.asarray(u_w) * probe); best = None
     for q in cand:
         Wr = Rp.apply(W - q) + q; low = z0 - Wr[:, 2].min(); comr = Rp.apply(com - q) + q; move = float(np.linalg.norm(comr - com)); cost = 50.0 * max(0.0, low - 0.0015) + move
+        if bc is not None:
+            ins = np.abs(Wr - bc) - bh; pen = float(np.clip(-ins.max(1), 0, None).max()); cost += 50.0 * max(0.0, pen - 0.0015)
         if best is None or cost < best[0]:
             best = (cost, q)
     return best[1]

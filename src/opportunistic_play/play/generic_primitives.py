@@ -216,13 +216,25 @@ class GenericContactGenerator(CandidateGenerator):
                         recs = lib.rare_records(self.effector, 1, self.rng, same_eff=False)
                         if recs:
                             th = self.perturb_theta(self._theta_from_record(recs[0]), pert); src = "transfer"
+                if self.rng.random() < self.cfg.get("p_arc", 0.0):
+                    th_a = self.arc_theta(m)
+                    if th_a is not None:
+                        th = th_a; src = "arc"
                 if th is None:
                     th = self.sample_theta(m)
-                pred = lib.predict(th, g_b, self.shape, self.effector) if lib is not None else None
+                pred = lib.predict(th, g_b, self.shape, self.effector) if lib is not None and "arc" not in th else None
                 c = self.instantiate(m, th, source=src, pred=pred)
             if c is not None:
                 out.append(c)
         return out
+
+    def arc_theta(self, m, rng=None):
+        """A rotation-following contact for a random rotation (goal-free): half about the vertical, half about a random horizontal axis."""
+        from opportunistic_play.play.arc import arc_theta, contacts, pivot_for
+        rng = rng or self.rng; Rc = wxyz_to_R(m["q"]); p = np.asarray(m["p"], float); az = rng.uniform(-np.pi, np.pi)
+        u = np.array([0, 0, rng.choice([-1.0, 1.0])]) if rng.random() < 0.5 else np.array([np.cos(az), np.sin(az), 0.0]); q = pivot_for(self.obj, Rc, p, u, step=self.step)
+        idx, Vh = contacts(self.obj, Rc, p, q, u, rng, n=1)
+        return arc_theta(self.obj, Rc, p, q, u, float(np.radians(rng.uniform(20, 110))), idx[0], Vh, rng) if idx else None
 
     def propose_goal(self, m, agg, lib, K: int, R_goal: R, frac_retrieval=0.5, frac_random=0.3, exclude=(), env_now=None, frac_opt=0.0, n_pool=300, flip_boost=False, frac_moment=0.0, per_bin=0, fix_rel=None, brace_dir=None, frac_brace=0.0) -> list:
         """Planning proposals: goal-directed retrieval from the effect library (re-instantiated at the current pose, lightly perturbed

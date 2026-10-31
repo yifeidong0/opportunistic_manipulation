@@ -49,7 +49,7 @@ class MPC28(SkillMPC):
     def _arc_thetas(self, m, Rc, rv_w, n, rng):
         """Rotation-following contacts toward the required rotation: pivot from hull feasibility, several step sizes, several contacts. Goal enters only as the rotation."""
         from opportunistic_play.play.arc import arc_theta, contacts, pivot_for
-        p = np.asarray(m["p"], float); ang = float(np.linalg.norm(rv_w)); u = rv_w / max(ang, 1e-9); out = []; q = pivot_for(self.obj, Rc, p, u)
+        p = np.asarray(m["p"], float); ang = float(np.linalg.norm(rv_w)); u = rv_w / max(ang, 1e-9); out = []; q = pivot_for(self.obj, Rc, p, u, step=self.step_geom)
         for frac in rng.permutation([0.35, 0.6, 1.0]):
             Phi = float(np.clip(frac * ang, np.radians(15), np.radians(110))); idx, Vh = contacts(self.obj, Rc, p, q, u, rng, n=max(1, n // 3))
             out += [arc_theta(self.obj, Rc, p, q, u, Phi, i, Vh, rng) for i in idx]

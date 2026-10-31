@@ -18,7 +18,7 @@ from scipy.spatial.transform import Rotation as R
 
 ANG_EDGES = np.radians([5.0, 20.0, 45.0, 100.0])
 TRANS_EDGES = np.array([0.01, 0.04])
-THETA_KEYS = ("s", "a", "v", "L", "delta", "ms", "w", "phi", "v2", "L2", "psi", "leg2", "s2")
+THETA_KEYS = ("s", "a", "v", "L", "delta", "ms", "w", "phi", "v2", "L2", "psi", "leg2", "s2", "arc")
 UNSAFE_FORCE = 60.0
 
 
