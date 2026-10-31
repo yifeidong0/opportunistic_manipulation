@@ -39,6 +39,32 @@ class SkillMPC:
         self.intent = None; self.trace = []; self.n_decisions = 0; self.n_aborts = 0; self.t = 0; self.failed = set(); self.th_log = []
 
     # ------------------------------------------------------------------ candidate scoring
+    def _fix_dist(self, p):
+        """Surface distance object -> first fixture box (m), from scene geometry only; None without a fixture."""
+        sg = self.step_geom
+        if sg is None:
+            return None
+        c, h = np.asarray(sg["center"], float), np.asarray(sg["half"], float); p = np.asarray(p, float)
+        q = np.clip(p, c - h, c + h); return np.maximum(np.linalg.norm(q - p, axis=-1) - 0.5 * self.obj.size, 0.0)
+
+    def _brace_cost(self, cands, Rc, R_goal, p_now, p_end=None):
+        """Generic multi-stage prior (Phase 2.4 R8): a rotation about a horizontal axis needs an external brace, so while the object is
+        away from every fixture, candidates whose predicted end position stays far from the fixture pay w_brace * clipped distance.
+        Reads only fixture geometry and the candidates' predicted translation (model rollout or library dp_b); no object or tool names."""
+        w = float(self.c.get("w_brace", 0.0))
+        if w <= 0 or self.step_geom is None:
+            return 0.0
+        rv = (R_goal * Rc.inv()).as_rotvec()
+        if np.degrees(np.linalg.norm(rv[:2])) < float(self.c.get("brace_deg", 30.0)):
+            return 0.0
+        d_now = float(self._fix_dist(p_now))
+        if d_now < 0.01:
+            return 0.0
+        if p_end is None:
+            p_end = np.stack([p_now + Rc.apply(np.asarray(c["expected"].get("dp_b", [0, 0, 0]), float)) if c["expected"].get("kind") == "effect" else p_now for c in cands])
+        d_end = self._fix_dist(p_end); scale = float(self.c.get("brace_scale", 0.08))
+        return w * np.clip(d_end, 0.0, scale) / scale
+
     def _expected_R(self, c, Rc):
         e = c["expected"]
         if e["kind"] == "effect":                      # generic primitive: kNN-predicted effect from the library (empirical prior)
@@ -89,7 +115,7 @@ class SkillMPC:
                         J[i] += self.c.get("w_force", 1.0) * max(0.0, c["expected"].get("force", 0.0) - 50.0) / 30.0   # library neighbours ended near the 80 N safety limit
                         J[i] += self.c.get("w_unsafe", 1.5) * c["expected"].get("p_unsafe", 0.0)                      # learned effect model: probability of an unsafe-force stop
                 J[i] += 0.02 * self.rng.random() + self.c["w_noprog"] * (J[i] * 30.0 > th_now - self.c["noprog_deg"])
-            return J
+            return J + self._brace_cost(cands, Rc, R_goal, np.asarray(m["p"], float))
         if self.mode == "template":
             return template_cost(), A, info
         st = state_from_measure(m, agg, modes, self.g, self.step_geom, eff_index)
@@ -106,6 +132,7 @@ class SkillMPC:
             J = stage_cost(th, ro["cube_p"], self.c)
         J = J + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1 + self.c["w_prox"] * np.linalg.norm(ro["tcp_p"][:, -1] - ro["cube_p"][:, -1], axis=1)
         J = J + self.c["w_noprog"] * (th.min(1) > th_now - self.c["noprog_deg"])
+        J = J + self._brace_cost(cands, Rc, R_goal, np.asarray(m["p"], float), p_end=np.asarray(ro["cube_p"])[:, -1])
         w_prior = self.c.get("w_library", 0.0) if getattr(self.gen, "FAMILY", None) == "screw" else self.c.get("w_template", 0.0)
         if w_prior > 0:
             J = J + w_prior * template_cost()

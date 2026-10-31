@@ -169,7 +169,7 @@ class GenericContactGenerator(CandidateGenerator):
         th = dict(th, face=face["name"], psi=float(psi))
         expected = dict(kind="none")
         if pred is not None:
-            expected = dict(kind="effect", rotvec_b=np.asarray(pred["rotvec_b"]).tolist(), p_env=float(pred["p_env"]), p_flip=float(pred["p_flip"]), p_move=float(pred["p_move"]), novelty=float(pred["novelty"]), force=float(pred.get("force", 0.0)), p_unsafe=float(pred.get("p_unsafe", 0.0)))
+            expected = dict(kind="effect", rotvec_b=np.asarray(pred["rotvec_b"]).tolist(), dp_b=np.asarray(pred.get("dp_b", np.zeros(3))).tolist(), p_env=float(pred["p_env"]), p_flip=float(pred["p_flip"]), p_move=float(pred["p_move"]), novelty=float(pred["novelty"]), force=float(pred.get("force", 0.0)), p_unsafe=float(pred.get("p_unsafe", 0.0)))
         patch = self.obj.patch_index(np.asarray(th["s"], float))
         meta = dict(theta=th, source=source, navigation=n_nav > 0, n_nav=n_nav, touch_k=n_nav + 1, dist=float(np.linalg.norm(pre_p - tcp_p)), leg2=leg2, **(meta_extra or {}))
         return self._finish(acts, self.FAMILY, tcp_p, tcp_R, target_patch=patch, wps=wps, until="done", expected=expected, meta=meta, tol=0.004)
