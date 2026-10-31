@@ -13,7 +13,7 @@ PRI = dict(flip90=0, yaw180=1, yaw90=2)
 
 def pick_trials(trials, n_success=2, n_fail=1):
     """Diverse trials of one cell: successes (flips first, earliest success) and failures (flips first, largest residual error)."""
-    ok = sorted([t for t in trials if t.get("success30") and "video" in t and "q_hist" in t], key=lambda t: (PRI.get(t["goal_class"], 9), t.get("t_success30") or 999))
+    ok = sorted([t for t in trials if t.get("success30") and "video" in t and "q_hist" in t and (t.get("t_success30") or 0) >= 16], key=lambda t: (PRI.get(t["goal_class"], 9), t.get("t_success30") or 999))   # < 16 ticks = settling
     bad = sorted([t for t in trials if not t.get("success30") and "video" in t and "q_hist" in t], key=lambda t: (PRI.get(t["goal_class"], 9), -float(t.get("th_final_deg", 0))))
     out, seen = [], set()
     for pool, n in ((ok, n_success), (bad, n_fail)):

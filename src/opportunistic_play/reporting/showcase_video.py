@@ -20,6 +20,7 @@ UNSEEN = ["009_gelatin_box", "057_racquetball", "043_phillips_screwdriver", "007
 GROUPS = ["eval30/hyb_g2wide_a600", "eval30/hyb_g2wide_a400", "eval30/hyb_g2wide_a300", "eval_ood/hyb_g2wide_a600", "eval_ood/hyb_g2wide_a400", "eval_ood/hyb_g2wide_a300",
           "eval_show/hyb_g2wide_a400"]
 PRI = dict(flip90=0, yaw180=1, yaw90=2)
+MIN_T_SUCCESS = 16          # successes within the first 15 ticks are start-state settling (no contact is possible yet): never shown as a success
 CELL_W, CELL_H, COLS = 440, 240, 4
 
 
@@ -77,7 +78,7 @@ def pick_dir(ev_dir: Path):
         return None
     best = None
     for t in json.loads(ej.read_text())["trials"]:
-        if not t.get("success30") or "video" not in t or not Path(t["video"]).exists():
+        if not t.get("success30") or "video" not in t or not Path(t["video"]).exists() or (t.get("t_success30") or 0) < MIN_T_SUCCESS:
             continue
         key = (PRI[t["goal_class"]], t["t_success30"])
         if best is None or key < best[0]:
