@@ -10,7 +10,7 @@ Question: the pipeline conditions on the tool's TCP-frame geometry (surface desc
 | mid | gripped at the hull centre | both ends protrude, shortest lever |
 | flip | the other end is gripped | the thick end (bowl, head) is the working end |
 | side | grasp axis = second-smallest extent (if ≤ 80 mm) | different faces along the closing axis; different protrusion face |
-Roll variants (tool rotated about the closing axis) exist in code but intersect the finger bodies in simulation and are excluded.
+Roll variants (tool rotated about the closing axis) exist in code but were not evaluated. Correction 2026-10-31: an earlier version of this line said they intersect the finger bodies in simulation; that was never tested.
 
 ## Protocol
 1. Tools: 2 per hull family from the Phase 2.5 training split (seeded) → 10 tools × up to 4 variants, hybrid final planner (two-stage + brace), L40 + W40, 5 starts × 3 goals, zero-shot (no variant play). Cells `results/oplay26/eval_var/hyb_w40_a300/<asset>@<variant>`; reference = the same tools' default-grasp cells of Phase 2.5.

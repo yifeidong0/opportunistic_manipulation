@@ -1,5 +1,7 @@
 # Phase 2.5 results — 40 training / 10 test YCB effectors (2026-10-31)
 
+**Correction 2026-10-31 19:55 (read first).** Two test tools leaked into the library. L40 contains records of potted meat can and peach (153 000 raw records, in 73 of the 84 files) because seeded play libraries save their seed records; the claim below and on the page that their earlier play was excluded holds for the world model W40, not for the library. On the 8 clean test tools the numbers are: hybrid 98/120 (82 %, flip 26/40), library-only 81/120 (68 %, flip 19/40), sim-MPC 103/120 (86 %, flip 30/40). The headline barely moves (83 % -> 82 %), but 125/150 must not be quoted as zero-shot. Also: the "12 of the oracle's 19 flip failures" in the 2.5 run log and page is 10 of 19 by the printed table.
+
 Page: https://claude.ai/artifact/3CSbNfbv5j2AenJAcbDrts · branch `oct_31_scale_effectors_2_5` · 300 control steps · 5 starts × 3 goals per effector (15 trials) · counts with every rate.
 Planner: Phase 2.4 final + two-stage proposals (`contact_match, per_bin 2, abort_deg 90, w_library 0.3, horizon 45, w_brace 1.0, frac_brace 0.3`), library L40 (G1–G6 play of the 40 training effectors, 84 files), model W40 (7 × 768 ensemble, cond_mode both, 139 datasets, 6704 episodes, 35 min GPU; held-out rollout 0.59° / 2.32° / 6.36° at 1 / 5 / 15 steps).
 
