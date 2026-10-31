@@ -118,6 +118,23 @@ class EffectLibrary:
         w = np.array([1.0 / np.sqrt(1.0 + self.bins[r["bin"]]) for r in pool]); w /= w.sum()
         return [pool[i] for i in rng.choice(len(pool), size=min(n, len(pool)), replace=False, p=w)]
 
+    def retrieve_for_translation(self, Rc: R, g_b, effector: str | None, n: int, dir_w, exclude=(), min_cos_g=0.8, same_eff_bonus=0.8, max_ang=None) -> list:
+        """Sub-goal retrieval (Phase 2.5 two-stage proposals): records whose measured translation, applied at the current pose, moves the
+        object along world direction dir_w (e.g. toward a fixture to brace) with little rotation. Generic: reads effects only."""
+        import numpy as _np
+        g_b = _np.asarray(g_b, float); dir_w = _np.asarray(dir_w, float); dir_w = dir_w / max(_np.linalg.norm(dir_w), 1e-9); exclude = set(exclude)
+        max_ang = ANG_EDGES[1] if max_ang is None else max_ang; cands = []
+        for ri, r in enumerate(self.records):
+            e = r["effect"]; r["_id"] = ri
+            if ri in exclude or e["ang"] > max_ang or float(_np.asarray(r["g_b"]) @ g_b) < min_cos_g:
+                continue
+            dp_w = Rc.apply(_np.asarray(e["dp_b"], float)); adv = float(dp_w @ dir_w)
+            if adv < TRANS_EDGES[0]:
+                continue
+            cands.append((-(adv + (same_eff_bonus * 0.01 if r["eff"] == effector else 0.0)), r))
+        cands.sort(key=lambda t: t[0])
+        return [r for _, r in cands[:n]]
+
     def retrieve_for_goal(self, Rc: R, R_goal: R, g_b, effector: str | None, n: int, rng, same_eff_bonus=0.8, min_cos_g=0.8, exclude=(), env_now=None, flip_boost=False, down_now=None, per_bin=0, fix_rel=None) -> list:
         """Records whose measured effect, applied at the current pose, brings the object closest to the goal (soft top-n).
         exclude: record indices already tried without effect in this episode."""

@@ -286,7 +286,13 @@ class SkillMPC:
                 c0, h0 = np.asarray(self.step_geom["center"], float), np.asarray(self.step_geom["half"], float); pq = np.clip(m["p"], c0 - h0, c0 + h0); v = pq - np.asarray(m["p"], float)
                 fix_rel = dict(dir_b=Rc.inv().apply(v / max(np.linalg.norm(v), 1e-9)), dist=max(float(np.linalg.norm(v)) - 0.5 * self.obj.size, 0.0), tilt=int(self.obj.pose_bin(Rc)[2]))
             fr_ret = self.c.get("frac_retrieval", 0.5) * (0.5 if stagnant else 1.0); fr_rnd = min(0.8, self.c.get("frac_random", 0.3) + (0.3 if stagnant else 0.0))
-            cands = self.gen.propose_goal(m, agg, self.gen.lib, n_cand, R_goal, fr_ret, fr_rnd, exclude=self.failed, env_now=env_now, frac_opt=self.c.get("frac_opt", 0.0), flip_boost=bool(self.c.get("flip_boost", False)), frac_moment=float(self.c.get("frac_moment", 0.0)), per_bin=int(self.c.get("per_bin", 0)), fix_rel=fix_rel)
+            brace_dir = None
+            if float(self.c.get("frac_brace", 0.0)) > 0 and self.step_geom is not None:
+                rv = (R_goal * Rc.inv()).as_rotvec(); d_now = float(self._fix_dist(np.asarray(m["p"], float)))
+                if np.degrees(np.linalg.norm(rv[:2])) >= float(self.c.get("brace_deg", 30.0)) and d_now > 0.01:
+                    c0, h0 = np.asarray(self.step_geom["center"], float), np.asarray(self.step_geom["half"], float); v = np.clip(m["p"], c0 - h0, c0 + h0) - np.asarray(m["p"], float); v[2] = 0.0
+                    brace_dir = v / max(np.linalg.norm(v), 1e-9)
+            cands = self.gen.propose_goal(m, agg, self.gen.lib, n_cand, R_goal, fr_ret, fr_rnd, exclude=self.failed, env_now=env_now, frac_opt=self.c.get("frac_opt", 0.0), flip_boost=bool(self.c.get("flip_boost", False)), frac_moment=float(self.c.get("frac_moment", 0.0)), per_bin=int(self.c.get("per_bin", 0)), fix_rel=fix_rel, brace_dir=brace_dir, frac_brace=float(self.c.get("frac_brace", 0.0)))
         else:
             cands = self.gen.propose(m, agg, self.archive, self.c["candidates"], FAMILY_PROBS_MPC)
             cands = [c for c in cands if c["expected"].get("kind") != "press"] or cands    # a top press cannot rotate the object
