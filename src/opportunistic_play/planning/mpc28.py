@@ -178,7 +178,10 @@ class MPC28(SkillMPC):
             J, th_list = self._oracle_closed_loop(cands, R_goal); info["th_pred"] = th_list
             return J + float(self.c.get("oracle_noise", 0.0)) * self.rng.random(K), A, info
         if self.mode == "pom":
-            return self._score_pom(cands, m, R_goal, th_now, Jl, Jv, A, info)
+            out = self._score_pom(cands, m, R_goal, th_now, Jl, Jv, A, info)
+            if self.c.get("shadow"):                                           # diagnostic: every candidate also runs in the simulator, the learned choice is still the one executed
+                J_o, tr = self._oracle_closed_loop(cands, R_goal); self.stats.setdefault("shadow", []).append(dict(th=th_now, src=[c["meta"].get("source") for c in cands], J=np.round(out[0], 3).tolist(), J_o=np.round(J_o, 3).tolist(), end=[round(float(t[-1]), 1) for t in tr], best=[round(float(t.min()), 1) for t in tr], pm=np.round(out[2]["pm"], 2).tolist()))
+            return out
         if self.mode == "sim":
             ro = self.wm.rollout(None, A); ro["cube_p"] = ro["cube_p"]
         else:
@@ -222,15 +225,12 @@ class MPC28(SkillMPC):
                 err[mi] = np.degrees(((Rg * Re.inv()).magnitude()))
             else:
                 ti, ya, _ = tilt_yaw(Re, Rg); err[mi] = np.hypot(ti, wy * ya)
-        if self.c.get("score_mix", False):                                     # a rotation-following contact either completes or leaves the object: expected error of the two outcomes, not the error of the mean
-            for i, th in enumerate(thetas):
-                if th.get("arc"):
-                    a_ = th["arc"]; e_full = np.degrees((Rg * (R.from_rotvec(Rc.apply(np.asarray(a_["u"], float)) * float(a_["Phi"])) * Rc).inv()).magnitude()); err[:, i] = pf[:, i] * e_full + (1 - pf[:, i]) * th_now
+        err = pm * err + (1 - pm) * th_now                                     # expected error: either the predicted motion happens or the object stays
         n_w = max(1, int(round(self.c["cvar_frac"] * M))); cv = np.sort(err, 0)[-n_w:].mean(0); J = cv / 30.0 + self.c["w_U"] * np.degrees(np.linalg.norm(rv - rv.mean(0), axis=2)).mean(0) / 10.0
         J = J + max(0.0, 1.0) * np.maximum(0.0, force - 60.0) / 60.0 * float(self.c.get("w_force", 0.5))
         end = com + dp.mean(0); lost = (np.abs(end[:, 0]) > 0.33) | (np.abs(end[:, 1]) > 0.33); J = J + 3.0 * lost + self.c["w_noprog"] * (cv > th_now - self.c["noprog_deg"]) * (Jv > th_now / 30.0 - 0.05)
         J = J + self.c["w_library"] * Jl + self.c["w_chain"] * np.minimum(Jv, cv / 30.0 + 0.2) + self._tabu_cost(cands) + 0.01 * self.rng.random(K)
-        return J, A, dict(th_pred=[None] * K, dis=np.degrees(np.linalg.norm(rv - rv.mean(0), axis=2)).mean(0))
+        return J, A, dict(th_pred=[None] * K, dis=np.degrees(np.linalg.norm(rv - rv.mean(0), axis=2)).mean(0), pm=pm.mean(0))
 
 
 LEGACY_27 = dict(candidates=24, horizon=45, execute=2, risk_mode="cvar", cvar_frac=0.4, w_U=0.15, tcp_mode="projected", abort_deg=90.0, abort_after=8, w_template=1.0, w_library=0.3, frac_retrieval=0.5, frac_random=0.3, progress_abort_ticks=0, progress_abort_deg=3.0, contact_match=True, per_bin=2, w_brace=1.0, frac_brace=0.3)
