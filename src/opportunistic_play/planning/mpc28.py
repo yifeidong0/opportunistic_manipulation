@@ -12,7 +12,7 @@ from opportunistic_play.common import geodesic_deg, wxyz_to_R
 from opportunistic_play.planning.cem_mpc import SimOracleModel, goal_error_deg, stage_cost
 from opportunistic_play.planning.skill_mpc import SkillMPC
 
-BASE = dict(candidates=24, horizon=40, execute=2, frac_chain=0.25, frac_direct=0.4, n_geo=96, w_library=0.3, w_chain=0.5, w_U=0.15, w_prox=0.0, abort_deg=90.0, cvar_frac=0.4, risk_mode="cvar", contact_match=False, w_brace=0.0, frac_brace=0.0, done_deg=12.0, beam=32, intent_timeout=90)
+BASE = dict(candidates=24, horizon=40, execute=2, frac_chain=0.25, frac_direct=0.4, n_geo=96, w_library=0.3, w_chain=0.5, w_U=0.15, w_prox=0.0, abort_deg=90.0, cvar_frac=0.4, risk_mode="cvar", contact_match=False, w_brace=0.0, frac_brace=0.0, done_deg=12.0, beam=32, intent_timeout=90, frac_arc=0.0)
 
 
 class MPC28(SkillMPC):
@@ -45,6 +45,15 @@ class MPC28(SkillMPC):
             near = (np.linalg.norm(S - np.asarray(th["s"], float), axis=1) < 0.025) & ((V @ np.asarray(th["v"], float)) > 0.6)
             J[i] = float(self.c.get("w_tabu", 0.7)) * min(int(near.sum()), 3)
         return J
+
+    def _arc_thetas(self, m, Rc, rv_w, n, rng):
+        """Rotation-following contacts toward the required rotation: pivot from hull feasibility, several step sizes, several contacts. Goal enters only as the rotation."""
+        from opportunistic_play.play.arc import arc_theta, contacts, pivot_for
+        p = np.asarray(m["p"], float); ang = float(np.linalg.norm(rv_w)); u = rv_w / max(ang, 1e-9); out = []; q = pivot_for(self.obj, Rc, p, u)
+        for frac in rng.permutation([0.35, 0.6, 1.0]):
+            Phi = float(np.clip(frac * ang, np.radians(15), np.radians(110))); idx, Vh = contacts(self.obj, Rc, p, q, u, rng, n=max(1, n // 3))
+            out += [arc_theta(self.obj, Rc, p, q, u, Phi, i, Vh, rng) for i in idx]
+        return out
 
     # ------------------------------------------------------------------ proposals
     def _geo_thetas(self, m, Rc, rv_w, n, rng):
@@ -89,6 +98,12 @@ class MPC28(SkillMPC):
                     continue
                 if add(th, "chain", self.lib.predicted(b["n"], b["j"], Rc, miss), dict(rec_id=b["n"], v=b["v2"], second=b["second"])):
                     used.add((b["n"], b["j"] // 2)); n += 1
+        if float(self.c.get("frac_arc", 0.0)) > 0:
+            n = 0; lim = int(round(K * float(self.c["frac_arc"])))
+            for th in self._arc_thetas(m, Rc, rv_w, 3 * lim, rng):
+                if n >= lim:
+                    break
+                n += int(add(th, "arc", None))
         tries = 0
         for th in self._geo_thetas(m, Rc, rv_w, int(self.c["n_geo"]), rng):               # fill with torque-aligned geometric samples
             if len(out) >= K or tries > 3 * K:
@@ -99,7 +114,7 @@ class MPC28(SkillMPC):
     # ------------------------------------------------------------------ scoring
     def _score28(self, cands, m, agg, modes, R_goal, eff_index):
         from opportunistic_play.envs.robot_controller import waypoint_actions
-        K = len(cands); Rc = wxyz_to_R(m["q"]); Rg = R_goal.as_matrix(); th_now = geodesic_deg(Rc, R_goal); p = np.asarray(m["p"], float); c_ = dict(self.c, z_hi=float(self.z_rest or p[2]) + 0.06)
+        K = len(cands); Rc = wxyz_to_R(m["q"]); Rg = R_goal.as_matrix(); th_now = geodesic_deg(Rc, R_goal); p = np.asarray(m["p"], float); c_ = dict(self.c, z_hi=float(self.z_rest or p[2]) + 0.06, xy_lim=0.3)
         A = np.stack([c["actions"] for c in cands]).astype(np.float32); info = dict(th_pred=[None] * K, dis=np.zeros(K))
         if self.mask_jaw:
             A[..., 6] = 0.0

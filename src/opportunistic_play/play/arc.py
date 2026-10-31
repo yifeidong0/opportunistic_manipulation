@@ -1,0 +1,49 @@
+"""Rotation-following contact (Phase 2.8): the tool moves along the arc its contact point would trace if the object rotated rigidly about a feasible pivot.
+The pivot is found by geometry only: among the centre-of-mass projection and the current support points, the axis position that keeps the rotated hull above the
+table with the least centre-of-mass motion. A vertical axis therefore lands at the centre of mass and a horizontal axis at the support boundary, with no threshold,
+no goal class and no object knowledge. Contact points are surface points whose normal opposes the arc velocity, so the tool pushes instead of pulling."""
+from __future__ import annotations
+
+import numpy as np
+from scipy.spatial.transform import Rotation as R
+
+
+def verts(obj, n=96):
+    V = np.asarray(obj.hull.vertices, float)
+    return V[np.linspace(0, len(V) - 1, n).astype(int)] if len(V) > n else V
+
+
+def pivot_for(obj, Rc, p, u_w, probe=np.radians(10.0)):
+    """Point on the axis (world) for a rotation about unit vector u_w. Returns q_w."""
+    com_b = np.asarray(obj.hull.center_mass, float); W = Rc.apply(verts(obj)) + np.asarray(p, float); com = Rc.apply(com_b) + np.asarray(p, float); z0 = W[:, 2].min()
+    S = W[W[:, 2] < z0 + 0.004]
+    if len(S) > 16:
+        S = S[np.linspace(0, len(S) - 1, 16).astype(int)]
+    cand = np.concatenate([[np.array([com[0], com[1], z0])], S]); Rp = R.from_rotvec(np.asarray(u_w) * probe); best = None
+    for q in cand:
+        Wr = Rp.apply(W - q) + q; low = z0 - Wr[:, 2].min(); comr = Rp.apply(com - q) + q; move = float(np.linalg.norm(comr - com)); cost = 50.0 * max(0.0, low - 0.0015) + move
+        if best is None or cost < best[0]:
+            best = (cost, q)
+    return best[1]
+
+
+def contacts(obj, Rc, p, q_w, u_w, rng, n=1, min_push=0.2):
+    """Surface samples the tool can push on: normal against the arc velocity, reachable from above / the side, chance proportional to squared lever arm. Returns indices."""
+    P = Rc.apply(obj.surface_p) + np.asarray(p, float); N = Rc.apply(obj.surface_n); V = np.cross(u_w, P - q_w); sp = np.linalg.norm(V, axis=1); Vh = V / np.maximum(sp[:, None], 1e-9)
+    ok = ((N * Vh).sum(1) < -min_push) & (N[:, 2] > -0.5) & (sp > 0.25 * float(np.median(sp)))
+    if not ok.any():
+        return [], Vh
+    w = (sp ** 2) * ok; w = w / w.sum(); return list(rng.choice(len(P), size=min(n, int(ok.sum())), replace=False, p=w)), Vh
+
+
+def arc_theta(obj, Rc, p, q_w, u_w, Phi, i, Vh, rng, ms=None, delta=None):
+    """Theta for surface sample i, rotation angle Phi (rad, signed by u_w) about (q_w, u_w). All vectors in the body frame, arc stored with the pivot in the body frame."""
+    Rb = Rc.inv(); n_w = Rc.apply(obj.surface_n[i]); s_b = obj.surface_p[i]; s_w = Rc.apply(s_b) + np.asarray(p, float); v_w = Vh[i]
+    a_w = -n_w + 0.3 * v_w + rng.normal(0, 0.12, 3); a_w = a_w / np.linalg.norm(a_w); L = float(np.linalg.norm(np.cross(u_w, s_w - q_w)) * abs(Phi))
+    return dict(s=s_b.copy(), a=Rb.apply(a_w), v=Rb.apply(v_w), L=L, delta=float(rng.uniform(0.004, 0.018) if delta is None else delta), ms=float(rng.choice([0.4, 0.6, 0.9]) if ms is None else ms), w=np.array([0, 0, 1.0]), phi=0.0, v2=None, L2=0.0, leg2="none", s2=None, psi=float(rng.uniform(-np.pi, np.pi)), face=None,
+                arc=dict(q=Rb.apply(np.asarray(q_w) - np.asarray(p, float)).tolist(), u=Rb.apply(u_w).tolist(), Phi=float(abs(Phi))))
+
+
+def arc_points(con_p, q_w, u_w, Phi, n=6):
+    """Waypoints of the rigid rotation of the contact point, from the contact position."""
+    return [q_w + R.from_rotvec(u_w * Phi * (k + 1) / n).apply(con_p - q_w) for k in range(n)]

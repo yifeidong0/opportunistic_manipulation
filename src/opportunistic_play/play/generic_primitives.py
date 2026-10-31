@@ -147,6 +147,13 @@ class GenericContactGenerator(CandidateGenerator):
         end1 = con_p + th["L"] * v_w; end1[2] = max(end1[2], self._z_floor(R1))
         wps = self._navigate(tcp_p, tcp_R, pre_p, Rt) + [(pre_p, Rt), (con_p, Rt, (0.5, 0.5, 0.25)), (end1, R1, min(1.0, th["ms"] * ms_scale))]
         leg2 = th.get("leg2", "continue" if th.get("v2") is not None else "none"); n_core = 3
+        if th.get("arc"):                                                     # rotation-following contact: replace the straight leg by the rigid arc of the contact point
+            from opportunistic_play.play.arc import arc_points
+            q_w = Rc.apply(np.asarray(th["arc"]["q"], float)) + p_c; u_w = Rc.apply(np.asarray(th["arc"]["u"], float)); Phi = float(th["arc"]["Phi"])
+            wps = wps[:-1]; pts = arc_points(con_p, q_w, u_w, Phi)
+            for pt in pts:
+                pt = np.array(pt, float); pt[2] = max(pt[2], zf); wps.append((pt, Rt, min(1.0, th["ms"] * ms_scale)))
+            n_core = 2 + len(pts); leg2 = "none"
         if leg2 == "continue" and th.get("v2") is not None and th.get("L2", 0) > 0:
             v2_w = Rc.apply(np.asarray(th["v2"], float)); end2 = end1 + th["L2"] * v2_w; end2[2] = max(end2[2], self._z_floor(R1))
             wps.append((end2, R1, th["ms"])); n_core = 4

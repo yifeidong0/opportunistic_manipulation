@@ -24,7 +24,7 @@ def goal_error_deg(cube_R, Rg):
 def stage_cost(th, cube_p, c):
     """Reach-and-hold orientation cost of trajectories th (..., H) deg and positions (..., H, 3): min over the horizon + tail + risk."""
     H = th.shape[-1]
-    oob = (np.abs(cube_p[..., 0]) > 0.35) | (np.abs(cube_p[..., 1]) > 0.35)
+    oob = (np.abs(cube_p[..., 0]) > c.get("xy_lim", 0.35)) | (np.abs(cube_p[..., 1]) > c.get("xy_lim", 0.35))
     stage = c["w_R"] * th / 30.0 + c["w_p"] * oob
     k_best = stage.argmin(-1)
     J = np.take_along_axis(stage, k_best[..., None], -1)[..., 0]
