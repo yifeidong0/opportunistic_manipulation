@@ -180,7 +180,12 @@ class MPC28(SkillMPC):
         if self.mode == "pom":
             out = self._score_pom(cands, m, R_goal, th_now, Jl, Jv, A, info)
             if self.c.get("shadow"):                                           # diagnostic: every candidate also runs in the simulator, the learned choice is still the one executed
-                J_o, tr = self._oracle_closed_loop(cands, R_goal); self.stats.setdefault("shadow", []).append(dict(th=th_now, src=[c["meta"].get("source") for c in cands], J=np.round(out[0], 3).tolist(), J_o=np.round(J_o, 3).tolist(), end=[round(float(t[-1]), 1) for t in tr], best=[round(float(t.min()), 1) for t in tr], pm=np.round(out[2]["pm"], 2).tolist()))
+                J_o, tr = self._oracle_closed_loop(cands, R_goal); e2 = None
+                if self.c.get("shadow") == 2:                                  # same candidates with a 1.5 mm offset of the tool path: how far a tiny execution difference changes the outcome
+                    def jit(c):
+                        d = self.rng.normal(0, 0.0015, 3); return dict(c, wps=[(w[0] + d, *w[1:]) for w in c["wps"]])
+                    _, tr2 = self._oracle_closed_loop([jit(c) if c["wps"] is not None else c for c in cands], R_goal); e2 = [round(float(t[-1]), 1) for t in tr2]
+                self.stats.setdefault("shadow", []).append(dict(th=th_now, src=[c["meta"].get("source") for c in cands], J=np.round(out[0], 3).tolist(), J_o=np.round(J_o, 3).tolist(), end=[round(float(t[-1]), 1) for t in tr], best=[round(float(t.min()), 1) for t in tr], pm=np.round(out[2]["pm"], 2).tolist(), end2=e2))
             return out
         if self.mode == "sim":
             ro = self.wm.rollout(None, A); ro["cube_p"] = ro["cube_p"]
