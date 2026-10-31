@@ -81,4 +81,4 @@ Oracle B8 failures: sugar box "no tilt" 3/10 (none of ~200 proposals per trial t
 Do not build yet: larger world models, more library growth of the same kind, executor variants, longer budgets.
 
 ## 8. Addendum (Phase 2.5 flip thread, 2026-10-31 07:29)
-Two-stage proposals (sub-goal translation toward the brace while a horizontal-axis rotation is needed and the object is free; `frac_brace` 0.3) raise the hybrid final configuration to **94/120 (78 %) in-domain, flip90 19/40** on the same 10-start protocol (library-only unchanged). Measured in `results/oplay25/eval30/hyb_brace2_a300`; see `docs/cross_effector_wm_2_5`.
+Two-stage proposals (sub-goal translation toward the brace while a horizontal-axis rotation is needed and the object is free; `frac_brace` 0.3) raise the hybrid final configuration to **94/120 (78 %) in-domain, flip90 19/40** on the same 10-start protocol (library-only unchanged); on the five held-out effectors 51/75, flip90 11/25 vs 52/75, 14/25 — no zero-shot gain. Measured in `results/oplay25/eval30/hyb_brace2_a300`; see `docs/cross_effector_wm_2_5`.
