@@ -7,8 +7,8 @@ Baseline to beat (Phase 2.4 final, 300 steps): 72 % in-domain (4 effectors), 69 
 57 usable effectors → near-duplicates by hull family/extents/volume dropped → 50; test = 10, family-stratified (box 2, irregular 2, elongated 2, round 3, cylinder 1), containing the five previous held-out effectors. Three former training effectors (potted meat can, lemon, peach) land in the test set: their earlier play data are excluded from every 2.5 library and model.
 
 ## Stages
-1. **Play G6** (running): 27 training effectors without a fixture-aware pass × 16 000 ticks, seeded with the libraries of the 13 training effectors that have one. Parallel 5, ~3 h.
-2. **Library L40** = G1–G4 + G5 (13 effectors) + G6 (27). **World model W40**: w768 architecture, cond_mode both, all training datasets (GPU, ~2 h).
+1. **Play G6** (running): 29 training effectors without a fixture-aware pass × 16 000 ticks, seeded with the libraries of the 11 training effectors that have one. Parallel 5, ~3 h.
+2. **Library L40** = G1–G4 + G5 (11 effectors) + G6 (29). **World model W40**: w768 architecture, cond_mode both, all training datasets (GPU, ~2 h).
 3. **Evaluation**: final 2.4 planner json on 40 training (5 starts × 3 goals) and 10 test effectors (5 starts × 3 goals), library-only and hybrid; model-only + ranking diagnostic on the 10 test effectors. Report by family, by protrusion, by hull volume.
 4. **Boundary analysis**: which families / sizes fail (flip taxonomy per effector); compare 15-effector library vs 40-effector library on the same 10 test effectors (does more effector diversity help zero-shot?).
 5. **Adaptation if results are poor**: candidates are (a) library retrieval keyed by effector-geometry descriptor similarity (down-weight dissimilar effectors), (b) per-family flip-record boost, (c) two-stage approach-then-tilt proposals for flips (also the Phase 2.4 recommendation).

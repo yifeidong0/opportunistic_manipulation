@@ -1,0 +1,210 @@
+{
+ "objects": [
+  {
+   "asset": "065-g_cups",
+   "extents": [
+    0.07466316223144531,
+    0.08904431760311127,
+    0.08904431760311127
+   ],
+   "mass": 0.11939685737334037,
+   "n_stable_faces": 20,
+   "family": "irregular",
+   "goals": [
+    "yaw90",
+    "yaw180",
+    "flip90"
+   ],
+   "hull_volume_cm3": 397.98952457780126
+  },
+  {
+   "asset": "050_medium_clamp",
+   "extents": [
+    0.0273195905610919,
+    0.07886858284473419,
+    0.08620758354663849
+   ],
+   "mass": 0.025368235862634574,
+   "n_stable_faces": 6,
+   "family": "elongated",
+   "goals": [
+    "yaw90",
+    "yaw180",
+    "flip90"
+   ],
+   "hull_volume_cm3": 84.56078620878192
+  },
+  {
+   "asset": "073-c_lego_duplo",
+   "extents": [
+    0.024380959570407867,
+    0.03362882137298584,
+    0.06561270356178284
+   ],
+   "mass": 0.015136324927159916,
+   "n_stable_faces": 8,
+   "family": "box",
+   "goals": [
+    "yaw90",
+    "yaw180",
+    "flip90"
+   ],
+   "hull_volume_cm3": 50.454416423866384
+  },
+  {
+   "asset": "025_mug",
+   "extents": [
+    0.08145561814308167,
+    0.09490840137004852,
+    0.10697539895772934
+   ],
+   "mass": 0.16584399789840135,
+   "n_stable_faces": 14,
+   "family": "unfit",
+   "goals": [
+    "yaw90",
+    "yaw180",
+    "flip90"
+   ],
+   "hull_volume_cm3": 552.8133263280046
+  },
+  {
+   "asset": "016_pear",
+   "extents": [
+    0.06590364128351212,
+    0.06844756007194519,
+    0.09613057971000671
+   ],
+   "mass": 0.06609775069026805,
+   "n_stable_faces": 28,
+   "family": "irregular",
+   "goals": [
+    "yaw90",
+    "yaw180",
+    "flip90"
+   ],
+   "hull_volume_cm3": 220.32583563422682
+  },
+  {
+   "asset": "008_pudding_box",
+   "extents": [
+    0.041249241679906845,
+    0.09225308150053024,
+    0.11504203826189041
+   ],
+   "mass": 0.11834561882149347,
+   "n_stable_faces": 3,
+   "family": "box",
+   "goals": [
+    "yaw90",
+    "yaw180",
+    "flip90"
+   ],
+   "hull_volume_cm3": 394.4853960716449
+  },
+  {
+   "asset": "026_sponge",
+   "extents": [
+    0.02036149986088276,
+    0.0810394212603569,
+    0.11222591996192932
+   ],
+   "mass": 0.044671337009784366,
+   "n_stable_faces": 3,
+   "family": "irregular",
+   "goals": [
+    "yaw90",
+    "yaw180",
+    "flip90"
+   ],
+   "hull_volume_cm3": 148.9044566992812
+  },
+  {
+   "asset": "005_tomato_soup_can",
+   "extents": [
+    0.06914529949426651,
+    0.06914559751749039,
+    0.10251746326684952
+   ],
+   "mass": 0.1142043572796533,
+   "n_stable_faces": 20,
+   "family": "cylinder",
+   "goals": [
+    "yaw90",
+    "yaw180",
+    "flip90"
+   ],
+   "hull_volume_cm3": 380.6811909321777
+  },
+  {
+   "asset": "054_softball",
+   "extents": [
+    0.09492237865924835,
+    0.09718240052461624,
+    0.09718240052461624
+   ],
+   "mass": 0.14830444320985914,
+   "n_stable_faces": 162,
+   "family": "unfit",
+   "goals": [
+    "yaw90",
+    "yaw180",
+    "flip90"
+   ],
+   "hull_volume_cm3": 494.3481440328638
+  },
+  {
+   "asset": "040_large_marker",
+   "extents": [
+    0.01961716078221798,
+    0.01972321979701519,
+    0.12204889953136444
+   ],
+   "mass": 0.010951459257799525,
+   "n_stable_faces": 21,
+   "family": "cylinder",
+   "goals": [
+    "yaw90",
+    "yaw180",
+    "flip90"
+   ],
+   "hull_volume_cm3": 36.50486419266508
+  },
+  {
+   "asset": "009_gelatin_box",
+   "extents": [
+    0.03077780082821846,
+    0.07499115914106369,
+    0.09085705876350403
+   ],
+   "mass": 0.0589015661450421,
+   "n_stable_faces": 3,
+   "family": "box",
+   "goals": [
+    "yaw90",
+    "yaw180",
+    "flip90"
+   ],
+   "hull_volume_cm3": 196.338553816807
+  },
+  {
+   "asset": "053_mini_soccer_ball",
+   "extents": [
+    0.1244531199336052,
+    0.12783780694007874,
+    0.12884296476840973
+   ],
+   "mass": 0.3360794321529456,
+   "n_stable_faces": 109,
+   "family": "unfit",
+   "goals": [
+    "yaw90",
+    "yaw180",
+    "flip90"
+   ],
+   "hull_volume_cm3": 1120.264773843152
+  }
+ ],
+ "candidates": 33,
+ "rule": "Phase 2.7 target-object set: 12 YCB objects beyond the cube, chosen by hull statistics only: largest extent 40-130 mm, at least 2 stable\nresting faces (so yaw and flip goals are defined) OR round (yaw goals only), mass <= 1 kg; near-duplicates dropped like the effector split.\nWrites configs/oplay/objects_2_7.json with per-object hull stats and the goal classes that are defined for it."
+}
