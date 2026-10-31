@@ -42,6 +42,26 @@ class MPC28(SkillMPC):
         if self.lib is not None:
             self.lib.excl[:] = False
 
+    def _servo(self, it, m):
+        """Closed loop on a rotation-following contact: from the measured object pose, the remaining waypoints are the rigid arc of the same material point about the same body-fixed pivot,
+        for the part of the rotation not yet done. A slide of the object moves the arc with it. With contact gone for several ticks the intention ends and the planner decides again."""
+        from opportunistic_play.play.arc import arc_points
+        th = it["meta"]["theta"]; nn = int(it["meta"].get("n_nav", 0)); first = nn + 2; wps = it["wps"]
+        if it["k"] < first:
+            return
+        touch = any(c["pair"] == "robot" for c in m["contacts"]); sv = it.get("sv"); Rc = wxyz_to_R(m["q"]); p = np.asarray(m["p"], float); s_w = Rc.apply(np.asarray(th["s"], float)) + p
+        if sv is None:
+            if not touch:
+                return
+            sv = it["sv"] = dict(off=np.asarray(m["tcp_p"], float) - s_w, R0=Rc, gone=0, ms=wps[-1][2] if len(wps[-1]) > 2 else 0.5, Rt=wps[-1][1])
+        sv["gone"] = 0 if touch else sv["gone"] + 1; a = th["arc"]; u_w = Rc.apply(np.asarray(a["u"], float)); q_w = Rc.apply(np.asarray(a["q"], float)) + p; done = float((Rc * sv["R0"].inv()).as_rotvec() @ u_w); rem = float(a["Phi"]) - done
+        if sv["gone"] > 8 or rem < np.radians(4.0):
+            it["wps"] = wps[:first] + [(np.asarray(m["tcp_p"], float).copy(), sv["Rt"], sv["ms"])]; it["k"] = first; it["meta"]["theta"] = dict(th, arc=None); return
+        zf = self.gen._z_floor(sv["Rt"]); pts = []
+        for pt in arc_points(s_w, q_w, u_w, rem, n=4):
+            t = np.asarray(pt, float) + sv["off"]; t[2] = max(t[2], zf); pts.append((t, sv["Rt"], sv["ms"]))
+        it["wps"] = wps[:first] + pts; it["k"] = first
+
     def _note_end(self, it, m, th_now):
         """A primitive that left the orientation unchanged is remembered: the same contact and push direction are penalised in this episode (no name, no task knowledge)."""
         th = it["meta"].get("theta")

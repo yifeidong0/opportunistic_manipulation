@@ -221,6 +221,8 @@ class SkillMPC:
 
     # ------------------------------------------------------------------ intention handling (same rules as play)
     def _progress(self, it, m, in_contact):
+        if getattr(self, "is28", False) and self.c.get("servo", False) and (it["meta"].get("theta") or {}).get("arc"):
+            self._servo(it, m)
         wps = it["wps"]; tcp_R = wxyz_to_R(m["tcp_q"]); tk = it["meta"].get("touch_k")
         while it["k"] < len(wps) - 1 and ((np.linalg.norm(wps[it["k"]][0] - m["tcp_p"]) < (0.006 if it["k"] == tk else 0.012) and (wps[it["k"]][1] * tcp_R.inv()).magnitude() < 0.15)
                                           or (it.get("touch_n", 0) >= 3 and tk is not None and it["k"] == tk)):
