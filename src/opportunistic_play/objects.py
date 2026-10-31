@@ -254,15 +254,17 @@ class MeshObject(ObjectModel):
 
 
 def _point_in_convex_2d(q, P2, margin=0.0) -> bool:
-    order = _convex_order(P2); P2 = P2[order]
-    for i in range(len(P2)):
-        a, b = P2[i], P2[(i + 1) % len(P2)]; e = b - a; n = np.array([e[1], -e[0]]); n /= max(np.linalg.norm(n), 1e-9)
-        if (q - a) @ n > -margin and len(P2) > 2:
-            # orientation-agnostic: compare with the centroid side
-            cen = P2.mean(0)
-            if np.sign((q - a) @ n) != np.sign((cen - a) @ n) and abs((q - a) @ n) > margin:
-                return False
-    return True
+    """Is q inside the 2-D convex hull of the points P2 (within margin)? Uses the true hull: the earlier angular ordering of all face
+    vertices produced a non-convex polygon for faces with many collinear or interior vertices (mesh boxes lost half their stable faces)."""
+    from scipy.spatial import ConvexHull
+    P2 = np.asarray(P2, float)
+    if len(P2) < 3:
+        return False
+    try:
+        hull = ConvexHull(P2)
+    except Exception:
+        return False
+    return bool(np.all(hull.equations[:, :2] @ np.asarray(q, float) + hull.equations[:, 2] <= margin))
 
 
 def _convex_order(P2):

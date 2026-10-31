@@ -26,7 +26,7 @@
     0.08620758354663849
    ],
    "mass": 0.025368235862634574,
-   "n_stable_faces": 6,
+   "n_stable_faces": 10,
    "family": "elongated",
    "sphericity": 0.7626422727948089,
    "goals": [
@@ -62,7 +62,7 @@
     0.10697539895772934
    ],
    "mass": 0.16584399789840135,
-   "n_stable_faces": 14,
+   "n_stable_faces": 19,
    "family": "irregular",
    "sphericity": 0.8883681415991798,
    "goals": [
@@ -80,7 +80,7 @@
     0.09613057971000671
    ],
    "mass": 0.06609775069026805,
-   "n_stable_faces": 28,
+   "n_stable_faces": 84,
    "family": "irregular",
    "sphericity": 0.9476367705839182,
    "goals": [
@@ -98,7 +98,7 @@
     0.11504203826189041
    ],
    "mass": 0.11834561882149347,
-   "n_stable_faces": 3,
+   "n_stable_faces": 6,
    "family": "box",
    "sphericity": 0.7693313168794839,
    "goals": [
@@ -116,7 +116,7 @@
     0.10251746326684952
    ],
    "mass": 0.1142043572796533,
-   "n_stable_faces": 20,
+   "n_stable_faces": 22,
    "family": "cylinder",
    "sphericity": 0.8707218135139262,
    "goals": [
@@ -152,7 +152,7 @@
     0.09085705876350403
    ],
    "mass": 0.0589015661450421,
-   "n_stable_faces": 3,
+   "n_stable_faces": 6,
    "family": "box",
    "sphericity": 0.7591609375746465,
    "goals": [
@@ -205,7 +205,7 @@
     0.09718240052461624
    ],
    "mass": 0.14830444320985914,
-   "n_stable_faces": 162,
+   "n_stable_faces": 163,
    "family": "round",
    "sphericity": 0.9967350258983263,
    "goals": [
