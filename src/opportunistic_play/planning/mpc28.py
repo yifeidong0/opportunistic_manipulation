@@ -67,6 +67,8 @@ class MPC28(SkillMPC):
         th = it["meta"].get("theta")
         if th is not None and abs(th_now - it.get("th_start", th_now)) < 4.0:
             self.tabu.append((np.asarray(th["s"], float), np.asarray(th["v"], float)))
+        if th is not None and it["meta"].get("source") == "mem" and it.get("th_start", th_now) - th_now < 3.0:     # a remembered contact that stopped working is forgotten
+            self.mem = [e for e in self.mem if not np.allclose(e["th"]["s"], th["s"])]
         if th is not None and it.get("R_start") is not None and it.get("th_start", th_now) - th_now >= float(self.c.get("mem_min", 8.0)):      # episodic memory: what worked on this object, in its body frame
             self.mem.append(dict(th=th, rv_b=(it["R_start"].inv() * wxyz_to_R(m["q"])).as_rotvec(), gain=float(it["th_start"] - th_now)))
 
