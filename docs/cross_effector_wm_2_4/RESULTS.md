@@ -6,7 +6,7 @@ Targets set for this phase: ≥ 85 % in-domain, ≥ 65 % held-out.
 
 ## 1. Executive verdict
 
-**Targets not met; the ceiling was located.** The best deployable configuration (hybrid planner, w768 world model, no early abort, library weight 0.3, horizon 45, brace prior) reaches **86/120 (72 %) in-domain** and **64 % held-out (48/75 without the brace prior; brace-prior run see §6)**, up from 61 % / 55 % in Phase 2.3. A simulator oracle that ranks the *same 24 proposals* perfectly reaches 100/120 (83 %), so the remaining in-domain gap splits into ~11 points of ranking error and ~17 points that no selector can recover with the present proposal space. Both are concentrated on flip90 (oracle 21/40, ours 14/40); yaw goals are solved (ours 72/80, oracle 79/80).
+**Held-out target met, in-domain target not met; the ceiling was located.** The best deployable configuration (hybrid planner, w768 world model, no early abort, library weight 0.3, horizon 45, brace prior) reaches **86/120 (72 %) in-domain** and **52/75 (69 %) held-out**, up from 61 % / 55 % in Phase 2.3. The held-out target (65 %) is met; the in-domain target (85 %) is not. A simulator oracle that ranks the *same 24 proposals* perfectly reaches 100/120 (83 %), so the remaining in-domain gap splits into ~11 points of ranking error and ~17 points that no selector can recover with the present proposal space. Both are concentrated on flip90 (oracle 21/40, ours 14/40); yaw goals are solved (ours 72/80, oracle 79/80).
 
 Biggest novelty threat: none of the mechanisms is new in isolation (library priors, CVaR MPC, geometric brace heuristics); the contribution is the measured decomposition of failure (proposal space vs ranking vs time) with a paired oracle on identical proposals, and the finding that ranking quality is identical on unseen effectors.
 
@@ -69,8 +69,8 @@ Oracle B8 failures: sugar box "no tilt" 3/10 (none of ~200 proposals per trial t
 
 ## 6. Final protocol cells
 - In-domain (10 starts × 3 goals): hybrid+w768+combination 83/120, +brace **86/120**.
-- Held-out (5 starts × 3 goals × 5 effectors): no brace 48/75 (64 %): tuna can 12, gelatin box 11, racquetball 12, scissors 8, phillips screwdriver 5 (of 15). Brace-prior run: see RUN_LOG (pending at the time of writing).
-- Other training effectors (11) and new effectors with no play data (mustard bottle, banana, lemon, knife): 142/225 (63 %) without brace; new effectors 27/60 (banana 10, mustard 8, lemon 6, knife 3).
+- Held-out (5 starts × 3 goals × 5 effectors): **with brace 52/75 (69 %)**: tuna can 13, gelatin box 12, racquetball 12, scissors 8, phillips screwdriver 7 (of 15); flip90 14/25. Without brace 48/75 (64 %): 12, 11, 12, 8, 5.
+- Other training effectors (11) and new effectors with no play data (mustard bottle, banana, lemon, knife): **with brace 155/225 (69 %)**, flip90 36/75; new effectors 35/60 (banana 11, mustard 9, lemon 9, knife 6). Without brace 142/225 (63 %); new effectors 27/60.
 - Showcase video: one measured success per effector for all 24 effectors (22 flips, 2 yaw180), `results/oplay24/showcase/showcase_24_combo768.mp4`, on the page.
 
 ## 7. Next experiments (go / no-go)
