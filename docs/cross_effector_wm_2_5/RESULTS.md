@@ -28,6 +28,17 @@ By protrusion (hybrid, all 50): 100–140 mm 37/45 (82 %); 60–100 mm 120/150 (
 
 Reference rows: 2.4 final (15/5 tools): in-domain 86/120 (72 %), held-out 52/75 (69 %); with two-stage proposals 94/120 in-domain, 51/75 held-out.
 
+### Simulator-dynamics MPC baseline (added 2026-10-31 15:25)
+Same 24 proposals, same cost terms (library prior, brace prior, two-stage proposals); the learned ensemble replaced by open-loop SAPIEN rollouts from the privileged simulator state (`skill_sim`). Same tools and starts as the other rows.
+
+| tools | hybrid (ours) | library-only | sim-MPC |
+|---|---|---|---|
+| 10 test tools | 125/150 (83 %), flip 34/50 | 101/150 (67 %), flip 24/50 | 130/150 (87 %), flip 38/50 |
+| 10 training tools | 119/150 (79 %), flip 31/50 | 96/150 (64 %), flip 25/50 | 123/150 (82 %), flip 34/50 |
+| mean planner time per control step (CPU) | 60–63 ms | 42 ms | 259–340 ms |
+
+Reading: with exact physics the same planner gains only 3–4 points (5 trials of 150; within noise at this sample size), so the learned cross-effector model is close to a physics oracle *for scoring these proposals*, on unseen tools as well as training tools, while being 4–5× cheaper per step on CPU. The remaining gap to 100 % is therefore in the proposal set and execution, not in the dynamics model — consistent with the Phase 2.4 oracle ladder. Caveat: sim-MPC needs the simulator state of the scene and exact tool / object physics; it is a ceiling, not a deployable alternative.
+
 ## 4. Where it breaks (author inference from the tables and clips)
 - **Protrusion > 140 mm** (cracker box 2/15, power drill 6/15, clamps 6–10/15, knife 7/15, spoon 9/15, phillips screwdriver 7/15 zero-shot): the lever arm is long, the TCP far from the contact, and the reachable cone small; retrieved records from shorter tools do not realise the predicted effect. Elongated tools also lose flips (18/40 train, 3/10 test).
 - **Box tools** are the second weak family (72 % / 80 %): wide faces make the contact patch ambiguous for retrieval keyed on local geometry.

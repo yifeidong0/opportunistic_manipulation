@@ -1,6 +1,6 @@
 """Sim-MPC baseline vs hybrid vs library-only on the same tools -> docs/cross_effector_wm_2_5/AUTO_SIM_SUMMARY.md (run by scripts/p25_finish_sim.sh)."""
 import json, glob
-rows = ["# Auto summary: simulator-dynamics MPC baseline (same tools, same proposals and cost terms)\n", "| split | selector | success | flip90 | mean plan time / decision |", "|---|---|---|---|---|"]
+rows = ["# Auto summary: simulator-dynamics MPC baseline (same tools, same proposals and cost terms)\n", "| split | selector | success | flip90 | mean planner time per control step (CPU) |", "|---|---|---|---|---|"]
 for grp in ("eval_test", "eval_train"):
     effs = {f.split("/")[4] for f in glob.glob(f"results/oplay25/{grp}/sim_a300/*/eval.json")}
     for pol, lab in (("hyb_w40_a300", "hybrid (ours)"), ("lib_l40_a300", "library-only"), ("sim_a300", "sim-MPC")):
