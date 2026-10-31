@@ -81,6 +81,8 @@ class SkillMPC:
         return Rc
 
     def _score(self, cands, m, agg, modes, R_goal, eff_index):
+        if getattr(self, "is28", False):                                          # Phase 2.8 scoring (planning/mpc28.py)
+            return self._score28(cands, m, agg, modes, R_goal, eff_index)
         K = len(cands); Rc = wxyz_to_R(m["q"]); Rg = R_goal.as_matrix(); th_now = geodesic_deg(Rc, R_goal)
         A = np.stack([c["actions"] for c in cands]).astype(np.float32)
         if self.mask_jaw:
@@ -270,6 +272,8 @@ class SkillMPC:
                     self.trace[-1]["end"] = end; self.trace[-1]["ticks"] = it["ticks"]; self.trace[-1]["th_end"] = float(th_now); self.trace[-1]["tick_end"] = int(self.t); self.trace[-1]["core_ticks"] = int(it.get("core_ticks", 0))
                 if it["meta"].get("rec_id") is not None and abs(th_now - it.get("th_start", th_now)) < 3.0:
                     self.failed.add(int(it["meta"]["rec_id"]))                        # this library record did nothing from here: do not retrieve it again in this episode
+                    if getattr(self, "is28", False) and self.lib is not None:
+                        self.lib.excl[int(it["meta"]["rec_id"])] = True
                 self.intent = it = None
             else:
                 acts = cc["actions"][:E] if cc is not None else it["actions"][it["ticks"] - E: it["ticks"]]
@@ -284,7 +288,10 @@ class SkillMPC:
             past = [th for (t, th) in self.th_log if t <= self.t - int(self.c["recovery_ticks"])]
             stagnant = bool(past) and (min(past) - th_now) < 3.0
         n_cand = int(self.c["candidates"]) * (2 if stagnant else 1)
-        if getattr(self.gen, "FAMILY", None) == "screw":                                   # Phase 2.2 generic proposals: retrieval + random theta
+        if getattr(self, "is28", False):
+            self.gen.env_contact_normal = agg["n_w"][PAIR_IDX["step"]].copy() if bool(agg["active"][PAIR_IDX["step"]]) else None
+            cands = self._propose28(m, agg, R_goal, Rc, n_cand)
+        elif getattr(self.gen, "FAMILY", None) == "screw":                                   # Phase 2.2 generic proposals: retrieval + random theta
             env_now = bool(agg["active"][PAIR_IDX["step"]]); self.gen.env_contact_normal = agg["n_w"][PAIR_IDX["step"]].copy() if env_now else None
             fix_rel = None
             if self.c.get("contact_match", False) and self.step_geom is not None:

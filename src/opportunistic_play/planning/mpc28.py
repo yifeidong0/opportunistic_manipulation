@@ -1,0 +1,143 @@
+"""Phase 2.8 goal-agnostic contact-sequence MPC. Same closed-loop intention execution as the skill-level MPC, new proposals and scoring:
+  * proposals: retargeted library records (direct), first links of depth-2 record chains, and torque-aligned geometric samples; no flip rule, no brace prior,
+    no first-fixture direction; the only fixture knowledge is the geometry the library's precondition matching reads;
+  * scoring: learned model rollout (or the library prediction, or the simulator) + value of the best follow-up record from the predicted end state;
+  * height limits relative to the object's resting height. Planner inputs: measured state, goal rotation, scene geometry, tool and object geometry."""
+from __future__ import annotations
+
+import numpy as np
+from scipy.spatial.transform import Rotation as R
+
+from opportunistic_play.common import geodesic_deg, wxyz_to_R
+from opportunistic_play.planning.cem_mpc import SimOracleModel, goal_error_deg, stage_cost
+from opportunistic_play.planning.skill_mpc import SkillMPC
+
+BASE = dict(candidates=24, horizon=40, execute=2, frac_chain=0.25, frac_direct=0.4, n_geo=96, w_library=0.3, w_chain=0.5, w_U=0.15, w_prox=0.0, abort_deg=90.0, cvar_frac=0.4, risk_mode="cvar", contact_match=False, w_brace=0.0, frac_brace=0.0, done_deg=12.0, beam=32)
+
+
+class MPC28(SkillMPC):
+    is28 = True
+
+    def __init__(self, wm, geometry, generator, archive, obj, step_geom, lib=None, cfg=None, **kw):
+        super().__init__(wm, geometry, generator, archive, obj, step_geom, cfg=dict(BASE, **(cfg or {})), **kw)
+        self.lib = lib; self.z_rest = None; self.stats = dict(direct=0, chain=0, geo=0, picked_direct=0, picked_chain=0, picked_geo=0, miss=[])
+
+    def reset(self):
+        super().reset(); self.z_rest = None
+        if self.lib is not None:
+            self.lib.excl[:] = False
+
+    # ------------------------------------------------------------------ proposals
+    def _geo_thetas(self, m, Rc, rv_w, n, rng):
+        """Fresh geometric samples ranked by how well the push torque about the centre of mass aligns with the required rotation."""
+        com_b = np.asarray(self.obj.hull.center_mass, float); ax = rv_w / max(np.linalg.norm(rv_w), 1e-9); out = []; pool = [self.gen.sample_theta(m, rng) for _ in range(n)]
+        s = np.stack([p["s"] for p in pool]) - com_b; v = np.stack([p["v"] for p in pool]); a = np.stack([p["a"] for p in pool]); r_w = Rc.apply(s); f_w = Rc.apply(0.5 * v + 0.5 * a); tq = np.cross(r_w, f_w) @ ax
+        sc = tq / max(float(self.obj.size), 1e-3) + rng.normal(0, 0.05, n)
+        return [pool[i] for i in np.argsort(-sc)]
+
+    def _propose28(self, m, agg, R_goal, Rc, n_cand):
+        p = np.asarray(m["p"], float); K = int(n_cand); out = []; rng = self.rng; rv_w = (R_goal * Rc.inv()).as_rotvec(); miss_lim = float(self.c.get("miss_lim", 0.03))
+        if self.z_rest is None:
+            self.z_rest = float(p[2])
+        def add(th, src, pred=None, meta=None):
+            c = self.gen.instantiate(m, th, source=src, pred=pred, meta_extra=meta)
+            if c is not None:
+                out.append(c); self.stats[src] = self.stats.get(src, 0) + 1
+            return c is not None
+        self._chain = None
+        if self.lib is not None and len(self.lib):
+            ch = self.lib.chain(self.obj, Rc, p, R_goal, self.step_geom, beam=int(self.c["beam"])); self._chain = ch
+            used = set(); nd = int(round(K * self.c["frac_direct"])); nc = int(round(K * self.c["frac_chain"])); n = 0; order = np.argsort(ch["score1"], axis=None)[:600]
+            for f in order:                                                               # direct: best remaining error after the record, retargeted to this object
+                i, j = np.unravel_index(f, ch["score1"].shape)
+                if n >= nd or ch["score1"][i, j] >= ch["th_now"] - 2.0:
+                    break
+                if (int(i), int(j) // 2) in used:
+                    continue
+                th, miss = self.lib.retarget(int(i), int(j), self.obj, Rc, p)
+                if th is None or miss > miss_lim:
+                    continue
+                if add(th, "direct", self.lib.predicted(int(i), int(j), Rc, miss), dict(rec_id=int(i), v=float(ch["score1"][i, j]))):
+                    used.add((int(i), int(j) // 2)); n += 1
+            n = 0
+            for b in ch["beam"]:                                                          # chains: first links whose pair value beats their own direct value
+                if n >= nc:
+                    break
+                if b["v2"] >= b["direct"] - 1.0 or (b["n"], b["j"] // 2) in used:
+                    continue
+                th, miss = self.lib.retarget(b["n"], b["j"], self.obj, Rc, p)
+                if th is None or miss > miss_lim:
+                    continue
+                if add(th, "chain", self.lib.predicted(b["n"], b["j"], Rc, miss), dict(rec_id=b["n"], v=b["v2"], second=b["second"])):
+                    used.add((b["n"], b["j"] // 2)); n += 1
+        tries = 0
+        for th in self._geo_thetas(m, Rc, rv_w, int(self.c["n_geo"]), rng):               # fill with torque-aligned geometric samples
+            if len(out) >= K or tries > 3 * K:
+                break
+            tries += 1; add(th, "geo", None)
+        return out
+
+    # ------------------------------------------------------------------ scoring
+    def _score28(self, cands, m, agg, modes, R_goal, eff_index):
+        from opportunistic_play.envs.robot_controller import waypoint_actions
+        K = len(cands); Rc = wxyz_to_R(m["q"]); Rg = R_goal.as_matrix(); th_now = geodesic_deg(Rc, R_goal); p = np.asarray(m["p"], float); c_ = dict(self.c, z_hi=float(self.z_rest or p[2]) + 0.06)
+        A = np.stack([c["actions"] for c in cands]).astype(np.float32); info = dict(th_pred=[None] * K, dis=np.zeros(K))
+        if self.mask_jaw:
+            A[..., 6] = 0.0
+        # library prior from the candidates' expected effects
+        Jl = np.zeros(K)
+        for i, c in enumerate(cands):
+            e = c["expected"]
+            if e.get("kind") == "effect":
+                rv = np.asarray(e["rotvec_b"], float); ang = float(np.linalg.norm(rv)); Re = R.from_rotvec(Rc.apply(rv)) * Rc if ang > 1e-6 else Rc
+                Jl[i] = (e["p_move"] * geodesic_deg(Re, R_goal) + (1 - e["p_move"]) * th_now) / 30.0 + max(0.0, e.get("force", 0.0) - 60.0) / 60.0
+            else:
+                Jl[i] = th_now / 30.0 + 0.25
+        Jv = np.array([float(c["meta"].get("v", th_now)) / 30.0 for c in cands])
+        if self.mode == "template":
+            return Jl * 0.6 + 0.4 * Jv + 0.02 * self.rng.random(K), A, info
+        if self.mode == "random":
+            return self.rng.random(K), A, info
+        if self.mode == "oracle":
+            J, th_list = self._oracle_closed_loop(cands, R_goal); info["th_pred"] = th_list
+            return J, A, info
+        if self.mode == "sim":
+            ro = self.wm.rollout(None, A); ro["cube_p"] = ro["cube_p"]
+        else:
+            core = np.zeros_like(A); tp0 = np.zeros((K, 3), np.float32); tR0 = np.zeros((K, 3, 3), np.float32)
+            for i, c in enumerate(cands):
+                nn = int(c["meta"].get("n_nav", 0)) if c["wps"] is not None else 0
+                if nn > 0:
+                    p0, R0 = c["wps"][nn][0], c["wps"][nn][1]
+                    core[i] = waypoint_actions(p0, R0, c["wps"][nn:], A.shape[1], c["jaw"], gain=1.0); tp0[i] = p0; tR0[i] = R0.as_matrix()
+                else:
+                    core[i] = A[i]; tp0[i] = m["tcp_p"]; tR0[i] = wxyz_to_R(m["tcp_q"]).as_matrix()
+            if self.mask_jaw:
+                core[..., 6] = 0.0
+            if getattr(self.wm, "is_wm28", False):
+                ro = self.wm.rollout_core(self.wm.state_from_measure(m, self.step_geom), core, tp0, tR0)
+            else:
+                from opportunistic_play.models.features import state_from_measure
+                ro = self._rollout_core(state_from_measure(m, agg, modes, self.g, self.step_geom, eff_index), core, tp0, tR0)
+        th = goal_error_deg(ro["cube_R"], Rg)
+        if self.mode == "model" and self.c["risk_mode"] == "cvar" and "cube_R_members" in ro:
+            thm = goal_error_deg(ro["cube_R_members"], Rg); Jm = stage_cost(thm, ro["cube_p_members"], c_); n_w = max(1, int(round(self.c["cvar_frac"] * Jm.shape[0]))); J = np.sort(Jm, 0)[-n_w:].mean(0)
+        else:
+            J = stage_cost(th, ro["cube_p"], c_)
+        J = J + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1 + self.c["w_noprog"] * (th.min(1) > th_now - self.c["noprog_deg"]) * (Jv > th_now / 30.0 - 0.05)
+        J = J + self.c["w_library"] * Jl + self.c["w_chain"] * np.minimum(Jv, th.min(1) / 30.0 + 0.2)
+        info["th_pred"] = [th[i] for i in range(K)]; info["dis"] = ro["disagreement"].mean(1)
+        return J, A, info
+
+
+def make_planner(policy, env, u, g, obj, tool, wm, library, planner, rng, mask, record=False):
+    from opportunistic_play.contacts.archive import ContactArchive
+    from opportunistic_play.play.generic_primitives import GenericContactGenerator
+    from opportunistic_play.play.effect_library import EffectLibrary
+    gen = GenericContactGenerator(g, obj, horizon=int(planner.get("horizon", BASE["horizon"])), step=u.step_geometry(), rng=rng, lib=EffectLibrary(obj), cfg=dict(ms_choices=planner.get("ms_choices", [0.3, 0.5, 0.8]), p_fixture=planner.get("p_fixture", 0.5)))
+    mode = dict(sim="sim", oracle="oracle", hyb="model", model="model", lib="template", random="random")[policy]
+    cfg = dict(planner)
+    if policy == "model":
+        cfg["w_library"] = 0.0; cfg["w_chain"] = 0.0
+    model = SimOracleModel(env, obj) if mode in ("sim", "oracle") else wm
+    return MPC28(model, g, gen, ContactArchive(obj), obj, u.step_geometry(), lib=library, cfg=cfg, rng=rng, mask_jaw=mask, mode=mode, env=env, record=record)

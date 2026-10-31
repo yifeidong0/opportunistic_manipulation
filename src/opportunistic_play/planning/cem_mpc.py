@@ -30,7 +30,7 @@ def stage_cost(th, cube_p, c):
     J = np.take_along_axis(stage, k_best[..., None], -1)[..., 0]
     mask = np.arange(H) >= k_best[..., None]
     tail = (th * mask).sum(-1) / mask.sum(-1) / 30.0
-    risk = (cube_p[..., 2] > 0.12).any(-1) | (cube_p[..., 2] < -0.02).any(-1)
+    risk = (cube_p[..., 2] > c.get("z_hi", 0.12)).any(-1) | (cube_p[..., 2] < -0.02).any(-1)
     return J + c["hold_penalty"] * tail + c["w_risk"] * risk
 
 

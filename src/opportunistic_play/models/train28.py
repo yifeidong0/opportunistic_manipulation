@@ -1,0 +1,146 @@
+"""Training of the Phase 2.8 world model: mixed-object batches, balanced windows, one-step + free-running 4/8/16-step rollout losses, resume, held-out metrics.
+  python -m opportunistic_play.models.train28 --roots results/oplay28/play/w1 --out results/oplay28/wm/s1 --steps 6000 [--objects a,b,c] [--width 768]
+Validation = 20 % of the episodes by hash; open-loop metrics reported for all windows and for contact windows, with the persistence baseline."""
+from __future__ import annotations
+
+import argparse, hashlib, json, os, time
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn.functional as Fn
+
+from opportunistic_play.common import dump_json, wxyz_to_R
+from opportunistic_play.models import so3
+from opportunistic_play.models.wm28 import GeomWM, OUT, SCALE
+
+KEYS = ("com", "cR", "cv", "cw", "tp", "tR", "tv", "tw", "fix")
+
+
+class Data:
+    def __init__(self, wm, dirs, device, val_frac=0.2, seed=0, max_eps=None):
+        from opportunistic_play.objects import ObjectModel
+        arr = {k: [] for k in KEYS}; A = []; act = []; F = []; oid = []; tid = []; left = []; ep = []; val = []; pair = []; pairs = {}; n_ep = 0; objs = {}
+        for d in map(Path, dirs):
+            idx = json.loads((d / "index.json").read_text()); spec = idx["manifest"]["object_spec"]; key = spec.get("asset", spec.get("name"))
+            if key not in objs:
+                objs[key] = ObjectModel.from_spec(spec)
+            o = wm.add_object(key, objs[key]); com_b = np.asarray(wm.O["com"][o], float)
+            for e in idx["episodes"]:
+                if e["n_ticks"] < 8:
+                    continue
+                t = wm.add_tool(e["effector_id"]); z = np.load(d / e["file"], allow_pickle=True); T = len(z["action"]); q = z["cube_q"]
+                from scipy.spatial.transform import Rotation as R
+                Rm = R.from_quat(q[:, [1, 2, 3, 0]]).as_matrix().astype(np.float32); Rt = R.from_quat(z["tcp_q"][:, [1, 2, 3, 0]]).as_matrix().astype(np.float32)
+                arr["com"].append((z["cube_p"] + (Rm @ com_b.astype(np.float32))).astype(np.float32)); arr["cR"].append(Rm); arr["cv"].append(z["cube_v"].astype(np.float32)); arr["cw"].append(z["cube_w"].astype(np.float32))
+                arr["tp"].append(z["tcp_p"].astype(np.float32)); arr["tR"].append(Rt); arr["tv"].append(z["tcp_v"].astype(np.float32)); arr["tw"].append(z["tcp_w"].astype(np.float32))
+                sg = e.get("step_geometry"); f = np.zeros(7, np.float32)
+                if sg:
+                    f[0] = 1.0; f[1:4] = sg["center"]; f[4:7] = sg["half"]
+                arr["fix"].append(np.tile(f, (T + 1, 1)))
+                A.append(np.concatenate([z["action"].astype(np.float32), np.zeros((1, 7), np.float32)])); act.append(z["tokens"][:, :, 0].astype(np.float32)); F.append(z["agg_J"][:, 0].astype(np.float32))
+                oid.append(np.full(T + 1, o)); tid.append(np.full(T + 1, t)); left.append(T - np.arange(T + 1)); ep.append(np.full(T + 1, n_ep))
+                h = int(hashlib.sha256((str(d) + e["file"] + str(seed)).encode()).hexdigest(), 16) % 1000; val.append(np.full(T + 1, h < val_frac * 1000))
+                pk = (o, t); pairs.setdefault(pk, len(pairs)); pair.append(np.full(T + 1, pairs[pk])); n_ep += 1
+        self.dev = device; self.n_ep = n_ep
+        self.s = {k: torch.as_tensor(np.concatenate(v), device=device) for k, v in arr.items()}
+        self.a = torch.as_tensor(np.concatenate(A), device=device); self.active = torch.as_tensor(np.concatenate(act), device=device); self.F = torch.as_tensor(np.concatenate(F), device=device)
+        self.oid = torch.as_tensor(np.concatenate(oid), device=device); self.tid = torch.as_tensor(np.concatenate(tid), device=device)
+        left = np.concatenate(left); val = np.concatenate(val); pair = np.concatenate(pair); self.left = torch.as_tensor(left, device=device)
+        com = np.concatenate(arr["com"]); R_ = np.concatenate(arr["cR"]); act_ = np.concatenate(act)
+        # per-tick regime labels from the next tick
+        nxt = np.minimum(np.arange(len(com)) + 1, len(com) - 1); dp = np.linalg.norm(com[nxt] - com, axis=1); tr = np.einsum("ijk,ijk->i", R_, R_[nxt]); dth = np.arccos(np.clip((tr - 1) / 2, -1, 1))
+        moved = ((dp > 5e-4) | (dth > np.radians(0.3))) & (left > 0); self.moved = torch.as_tensor(moved, device=device, dtype=torch.float32)
+        change = (np.abs(act_[nxt] - act_).sum(1) > 0) & (left > 0)
+        w = 1.0 + 6.0 * (act_[:, 0] > 0) + 10.0 * (dth > np.radians(1.0)) + 10.0 * change
+        ker = np.ones(8) / 8.0; w = np.convolve(w, ker, mode="same")                          # windows that contain the event, not only their first tick
+        tot = np.bincount(pair, weights=w, minlength=len(pairs)); w = w / tot[pair]; w[val | (left < 1)] = 0.0
+        self.w = w; self.val = val; self.left_np = left; self.contact = np.convolve(act_[:, 0], np.ones(5)[::-1] / 5, mode="same") > 0
+        print(f"data: {len(com)} ticks, {n_ep} episodes, {len(pairs)} pairs, {len(objs)} objects, moved {moved.mean():.3f}, robot contact {(act_[:, 0] > 0).mean():.3f}, val {val.mean():.3f}", flush=True)
+
+    def sample(self, n, K, rng):
+        w = self.w * (self.left_np >= K); w = w / w.sum(); return torch.as_tensor(rng.choice(len(w), n, p=w), device=self.dev)
+
+    def state(self, i):
+        d = {k: self.s[k][i] for k in KEYS}; d["oid"] = self.oid[i]; d["tid"] = self.tid[i]; return d
+
+
+def losses(wm, D, i0, K):
+    M = wm.n_members; s = D.state(i0); L = 0.0; log = {}
+    for k in range(K):
+        i = i0 + k; a = D.a[i]; y, RF, aux = wm.predict(s, a); s2 = wm.compose(s, a, y, RF, aux, hard=False); t = D.state(i + 1)
+        rot = so3.geodesic(s2["cR"], t["cR"]); pos = (s2["com"] - t["com"]).norm(dim=-1)
+        L_pose = Fn.smooth_l1_loss(pos / 0.01, torch.zeros_like(pos)) + Fn.smooth_l1_loss(rot / 0.08, torch.zeros_like(rot))
+        g = lambda n: y[:, OUT[n][0]:OUT[n][1]]
+        L_gate = Fn.binary_cross_entropy_with_logits(g("gate")[:, 0], D.moved[i]); L_c = Fn.binary_cross_entropy_with_logits(g("contact"), (D.active[i + 1] > 0).float(), pos_weight=torch.tensor([2.0, 1.0, 2.0], device=y.device))
+        L_f = Fn.smooth_l1_loss(g("force")[:, 0], torch.log1p(D.F[i + 1]))
+        L_tw = Fn.smooth_l1_loss((s2["cv"] - t["cv"]) / 0.15, 0 * t["cv"]) + Fn.smooth_l1_loss((s2["cw"] - t["cw"]) / 1.5, 0 * t["cw"]); L_tcp = Fn.smooth_l1_loss((s2["tp"] - t["tp"]) / 0.005, 0 * t["tp"])
+        if k == 0:                                                                     # teacher-forced one-step targets in the interaction frame
+            toF = lambda v: (v[:, None] @ RF)[:, 0]
+            dp_t = toF(t["com"] - s["com"]) / SCALE["dp"]; dth_t = toF(so3.log(t["cR"] @ s["cR"].transpose(1, 2))) / SCALE["dth"]; m = D.moved[i][:, None]
+            L_inc = (Fn.smooth_l1_loss(g("dp"), dp_t, reduction="none") * m).mean() + (Fn.smooth_l1_loss(g("dth"), dth_t, reduction="none") * m).mean()
+            L = L + L_inc; log["inc"] = float(L_inc)
+        L = L + (L_pose + 0.3 * L_tw + 0.2 * L_tcp + 0.3 * L_gate + 0.3 * L_c + 0.1 * L_f) / K
+        log["rot"] = float(torch.rad2deg(rot).mean()); log["pos_cm"] = float(100 * pos.mean())
+        s = s2
+    return L, log
+
+
+@torch.no_grad()
+def open_loop(wm, D, horizons=(1, 5, 15), n=768, seed=1, regime="all"):
+    wm.net.eval(); H = max(horizons); M = wm.n_members; rng = np.random.default_rng(seed); ok = D.val & (D.left_np >= H)
+    if regime == "contact":
+        ok = ok & D.contact
+    idx = np.where(ok)[0]
+    if len(idx) == 0:
+        return {}
+    idx = rng.choice(idx, min(n, len(idx)), replace=False); i0 = torch.as_tensor(np.tile(idx, M), device=D.dev); s = D.state(i0); s0 = dict(s); out = {}
+    for k in range(H):
+        a = D.a[i0 + k]; y, RF, aux = wm.predict(s, a); s = wm.compose(s, a, y, RF, aux, hard=True)
+        if k + 1 in horizons:
+            t = D.state(i0 + k + 1); r = torch.rad2deg(so3.geodesic(s["cR"], t["cR"])).reshape(M, -1); p = 100 * (s["com"] - t["com"]).norm(dim=-1).reshape(M, -1)
+            rm = so3.mean_rotation(s["cR"].reshape(M, -1, 3, 3), 0); e = torch.rad2deg(so3.geodesic(rm, t["cR"].reshape(M, -1, 3, 3)[0])); p0 = torch.rad2deg(so3.geodesic(s0["cR"], t["cR"])).reshape(M, -1)[0]
+            out[f"rot_h{k + 1}"] = dict(mean=float(e.mean()), median=float(e.median()), p90=float(e.quantile(0.9)), member_mean=float(r.mean()), persist=float(p0.mean())); out[f"pos_h{k + 1}"] = dict(mean=float(p.mean()), median=float(p.median()))
+    return out
+
+
+def schedule(it, steps):
+    f = it / steps
+    if f < 0.08:
+        return 1
+    return int(np.random.choice([4, 8, 16], p=[0.5, 0.3, 0.2] if f < 0.5 else [0.3, 0.35, 0.35]))
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--objects", default=None); ap.add_argument("--width", type=int, default=768); ap.add_argument("--members", type=int, default=7); ap.add_argument("--batch", type=int, default=192); ap.add_argument("--lr", type=float, default=7e-4); ap.add_argument("--seed", type=int, default=0)
+    a = ap.parse_args(); dev = os.environ.get("OPLAY_DEVICE", "cpu"); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed); rng = np.random.default_rng(a.seed)
+    allowed = set(a.objects.split(",")) if a.objects else None
+    sealed = set(json.loads(Path("docs/cross_object_2_8/SPLIT.json").read_text())["test"])
+    dirs = sorted(p.parent for r in a.roots for p in Path(r).glob("*/*/ds/index.json")); dirs = [d for d in dirs if d.parent.parent.name not in sealed and (allowed is None or d.parent.parent.name in allowed)]
+    assert not any(d.parent.parent.name in sealed for d in dirs); print(len(dirs), "datasets", flush=True)
+    ck = out / "train_state.json"; t0 = time.time(); start = 0
+    if ck.exists() and (out / "ensemble.pt").exists():
+        wm = GeomWM.load(out); st = json.loads(ck.read_text()); start = int(st["it"]) + 1
+    else:
+        wm = GeomWM(a.members, a.width, 3)
+    wm.to(dev); D = Data(wm, dirs, dev, seed=a.seed); wm._stack(); opt = torch.optim.Adam(wm.parameters(), lr=a.lr); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, a.steps, eta_min=a.lr * 0.05)
+    if start and (out / "optimizer.pt").exists():
+        opt.load_state_dict(torch.load(out / "optimizer.pt", map_location=dev))
+        for _ in range(start):
+            sch.step()
+    M = wm.n_members
+    for it in range(start, a.steps):
+        wm.net.train(); K = schedule(it, a.steps); B = {1: a.batch * 2, 4: a.batch, 8: a.batch // 2 + 32, 16: a.batch // 3 + 16}[K]; i0 = D.sample(M * B, K, rng); opt.zero_grad(set_to_none=True)
+        L, log = losses(wm, D, i0, K); L.backward(); torch.nn.utils.clip_grad_norm_(wm.parameters(), 5.0); opt.step(); sch.step()
+        if it % 250 == 0 or it == a.steps - 1:
+            v = open_loop(wm, D, n=384, regime="contact"); rec = dict(it=it, K=K, loss=float(L), **log, t=time.time() - t0, val_contact={k: round(x["mean"], 2) for k, x in v.items()})
+            wm.train_log.append(rec); print(json.dumps(rec), flush=True)
+        if it and it % 500 == 0:
+            wm.save(out); torch.save(opt.state_dict(), out / "optimizer.pt"); dump_json(dict(it=it, steps=a.steps), ck)
+    wm.save(out); torch.save(opt.state_dict(), out / "optimizer.pt"); dump_json(dict(it=a.steps - 1, steps=a.steps, finished=True), ck)
+    m = dict(all=open_loop(wm, D, n=1024, regime="all"), contact=open_loop(wm, D, n=1024, regime="contact"), wall_s=time.time() - t0, datasets=[str(d) for d in dirs], ticks=int(len(D.w)), objects=list(wm.obj_ids), tools=list(wm.tool_ids), args=vars(a))
+    dump_json(m, out / "metrics.json"); print(json.dumps({k: m[k] for k in ("all", "contact")}), flush=True)
+
+
+if __name__ == "__main__":
+    main()
