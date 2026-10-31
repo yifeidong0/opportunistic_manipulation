@@ -67,7 +67,8 @@ class CandidateGenerator:
         """Lift / travel / descend waypoints to reach a pre-contact pose from far away (empty list when already close)."""
         if np.linalg.norm(pre_p[:2] - tcp_p[:2]) <= 0.02:
             return []
-        z_safe = max(float(pre_p[2]) + 0.03, self.edge + 0.025 + self.g.protrusion)
+        top = self._z_top if getattr(self, "_z_top", None) is not None else self.edge        # object top in the current pose (set per decision), else its largest extent
+        z_safe = max(float(pre_p[2]) + 0.03, top + 0.025 + self.g.protrusion)
         up = tcp_p.copy(); up[2] = max(z_safe, min(float(tcp_p[2]), z_safe + 0.05)); above = pre_p.copy(); above[2] = z_safe
         return [(up, tcp_R), (above, Rt)]
 

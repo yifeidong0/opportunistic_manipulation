@@ -58,6 +58,16 @@ def sample_start(rng, obj, step=None, mix=None, fixture_jitter=None, size=None):
                 p = f["point"] + f["n"] * (half_along_n + gap) + f["t"] * u; p = np.array([p[0], p[1], 0.03])
                 if _in_ws(p):
                     return p, R_to_wxyz(Rq), dict(face_up=name, yaw=yaw, kind="near", gap=gap), (dx, dy)
+            elif getattr(obj, "_rest", None):                                  # generic leaning start: a stable pose tilted about the fixture edge until it clears the fixture top
+                yaw = float(rng.uniform(-np.pi, np.pi)); Rflat = R.from_euler("z", yaw) * R0; V = np.asarray(obj.hull.vertices, float)
+                for deg in (6, 10, 14, 18, 24, 30):
+                    Rt = R.from_rotvec(np.radians(deg) * np.cross(np.array([0, 0, 1.0]), -f["n"])) * Rflat; W = Rt.apply(V); W = W - np.array([0, 0, W[:, 2].min()])
+                    along = W @ f["n"]; lo = along.min()                       # lowest-along-n point goes to the fixture face + small gap
+                    over = W[along < lo + 0.012, 2].min()
+                    if over >= f["height"] + 0.001:
+                        p = f["point"] + f["n"] * (0.002 - lo + 0.008) + f["t"] * u; p = np.array([p[0], p[1], 0.03])
+                        if _in_ws(p):
+                            return p, R_to_wxyz(Rt), dict(face_up=name, yaw=yaw, kind="tilted", tilt_deg=float(deg)), (dx, dy)
             else:
                 h = f["height"]; e = size
                 if h < e * 0.95:

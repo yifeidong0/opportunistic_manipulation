@@ -41,6 +41,9 @@ def _object_override(cfg, a):
         if kind == "box":
             sz = [float(x) for x in arg.split(",")] if arg else [0.057]; sz = sz * 3 if len(sz) == 1 else sz
             cfg["object"] = dict(kind="box", size=sz, mass=cfg.get("object", {}).get("mass", 0.1), name="box_%dx%dx%d" % tuple(int(round(1000 * v)) for v in sz))
+        elif kind == "split":                                                # Phase 2.8: frozen object with its physically screened stable poses
+            sp = json.loads((Path(__file__).resolve().parents[2] / "docs" / "cross_object_2_8" / "SPLIT.json").read_text())
+            cfg["object"] = dict(kind="mesh", asset=arg, name=arg, stable=sp["objects"][arg]["poses"])
         else:
             cfg["object"] = dict(kind="mesh", asset=arg, name=arg)
     if getattr(a, "fixtures", None):

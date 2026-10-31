@@ -42,6 +42,15 @@ def random_flat_start(rng, obj, xy_center=(-0.10, 0.0), xy_range=0.05):
     return p, q, dict(face_up=name, yaw=yaw)
 
 
+def clear_of_box(obj, p, q, center, half, margin=0.006):
+    """Move a table start along -y until the footprint clears a box fixture (a start inside a fixture is a depenetration kick, not play)."""
+    from opportunistic_play.common import wxyz_to_R as _w
+    Rq = _w(q); V = np.asarray(obj.hull.vertices, float); W = Rq.apply(V) + np.array([p[0], p[1], 0.0]); c = np.asarray(center, float); h = np.asarray(half, float)
+    if W[:, 0].max() < c[0] - h[0] - margin or W[:, 0].min() > c[0] + h[0] + margin or W[:, 1].min() > c[1] + h[1] + margin or W[:, 1].max() < c[1] - h[1] - margin:
+        return p
+    p = np.array(p, float); p[1] -= float(W[:, 1].max() - (c[1] - h[1] - margin)); return p
+
+
 class EpisodeLog:
     KEYS = ("cube_p", "cube_q", "cube_v", "cube_w", "tcp_p", "tcp_q", "tcp_v", "tcp_w", "gap", "qpos", "tokens", "modes", "conf", "agg_J", "pose_bin")
 
@@ -101,7 +110,7 @@ class PlayCollector:
             self.lib.obj = self.obj
             self.w_effect = float(lc.get("w_effect", 2.0))
             self.gen = GenericContactGenerator(self.g, self.obj, horizon=int(cfg.get("play_horizon", 6)), step=None, rng=self.rng, lib=self.lib,
-                                               cfg={k: lc[k] for k in ("p_elite", "p_transfer", "perturb", "p_fixture") if k in lc})
+                                               cfg={k: lc[k] for k in ("p_elite", "p_transfer", "perturb", "p_fixture", "ms_choices") if k in lc})
         else:
             self.gen = CandidateGenerator(self.g, self.obj, horizon=int(cfg.get("play_horizon", 6)), step=None, rng=self.rng)
         self.K = int(cfg.get("play_candidates", 48)); self.E = int(cfg.get("play_execute", 2))
@@ -192,7 +201,8 @@ class PlayCollector:
             S["s_u"] = np.clip(S["s_u"] / max(q, 1e-3), 0, 2.0)
         w_T = teacher_weight(tick, self.budget, self.w_T0) if self.teacher is not None else 0.0
         S["w_T"][:] = w_T
-        total = (w["w_c"] * S["s_c"] + w["w_p"] * S["s_p"] + w.get("w_x", 0.8) * S["s_x"] + w["w_d"] * S["s_d"] + w["w_u"] * S["s_u"] + w_T * S["s_T"] - w["w_s"] * S["s_s"]
+        nav = float(self.cfg.get("w_nav", 0.0)) * np.array([float(c.get("meta", {}).get("dist", 0.0) or 0.0) for c in cands])   # Phase 2.8: travel is not experience
+        total = (-nav + w["w_c"] * S["s_c"] + w["w_p"] * S["s_p"] + w.get("w_x", 0.8) * S["s_x"] + w["w_d"] * S["s_d"] + w["w_u"] * S["s_u"] + w_T * S["s_T"] - w["w_s"] * S["s_s"]
                  + self.w_transfer * S["s_tr"])
         return total, np.stack([S[k] for k in SCORE_TERMS], 1)
 
@@ -233,7 +243,15 @@ class PlayCollector:
         else:
             p0, q0, start_meta = random_flat_start(self.rng, self.obj); start_meta["kind"] = "table"
             step_dy = float(self.rng.uniform(-1, 1) * self.u.step_spec.get("jitter_y", 0.01)) if self.u.has_step else 0.0
+        if self.cfg.get("settle_ticks", 0) and self.u.has_step and start_meta.get("kind") == "table":
+            sg_ = self.u.step_geometry(); p0 = clear_of_box(self.obj, p0, q0, np.asarray(sg_["center"]) + np.array([step_dx, step_dy, 0.0]), sg_["half"])
         self.u.set_start(p0, q0, step_dy, step_dx); self.env.reset(seed=int(self.rng.integers(1 << 31)))
+        if self.cfg.get("settle_ticks", 0):                           # Phase 2.8: the object rests before the episode is logged (physical starts only)
+            for _k in range(int(self.cfg["settle_ticks"])):
+                _m = self.u.measure()
+                if np.linalg.norm(_m["v"]) < 0.01 and np.linalg.norm(_m["w"]) < 0.05 and _k > 0:
+                    break
+                self.env.step(torch.zeros(1, 7))
         self.stats.setdefault("start_kinds", {}); self.stats["start_kinds"][start_meta.get("kind", "table")] = self.stats["start_kinds"].get(start_meta.get("kind", "table"), 0) + 1
         self.gen.step = self.u.step_geometry()
         self.safety.reset(); log = EpisodeLog(self.obj); self.recent = None
@@ -369,6 +387,9 @@ class PlayCollector:
         if sg is None:
             return dict(fix_dir_b=None, fix_dist=None, tilt0=tilt)
         c, h = np.asarray(sg["center"], float), np.asarray(sg["half"], float); p = np.asarray(m["p"], float)
+        if hasattr(self.obj, "box_gap") and self.cfg.get("settle_ticks", 0):        # Phase 2.8: true hull-to-box gap, direction from the centre of mass
+            d, v = self.obj.box_gap(Rc, p, c, h)
+            return dict(fix_dir_b=Rc.inv().apply(v).tolist(), fix_dist=round(d, 4), tilt0=tilt)
         q = np.clip(p, c - h, c + h); v = q - p; d = float(np.linalg.norm(v)) - 0.5 * self.obj.size
         return dict(fix_dir_b=(Rc.inv().apply(v / max(np.linalg.norm(v), 1e-9))).tolist(), fix_dist=round(max(d, 0.0), 4), tilt0=tilt)
 
