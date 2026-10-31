@@ -116,7 +116,7 @@ class Library28:
                 continue
             ang = self.ang[n]; rv = RZ[j] @ self.d["rv"][n]; Ra = R.from_rotvec(rv); R1 = Ra * Rc; dp = self.dpw[n, j]; com_b = np.asarray(obj.hull.center_mass, float)
             p1 = np.asarray(p, float) + dp + Rc.apply(com_b) - R1.apply(com_b); st1 = self.query_state(obj, R1, p1, step_geom); e2 = self.residual(R_goal * R1.inv()) + self.penalties(st1); e2[self.excl] = 1e3
-            k = np.unravel_index(int(np.argmin(e2)), e2.shape); v = float(e2[k]) + 0.15 * float(P1[n, j]) + 4.0                    # a second link costs time: 4 deg-equivalent
+            k = np.unravel_index(int(np.argmin(e2)), e2.shape); v = float(e2[k]) + float(P1[n, j]) + 4.0                    # the first link must itself be valid; a second link costs time (4 deg-equivalent)
             out.append(dict(n=n, j=j, v=min(v, float(score1[n, j])), direct=float(score1[n, j]), e1=float(e1[n, j]), second=(int(k[0]), int(k[1])), v2=v))
         return dict(th_now=th_now, st=st, e1=e1, P1=P1, score1=score1, beam=sorted(out, key=lambda r: r["v"]))
 
