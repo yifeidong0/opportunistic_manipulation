@@ -165,7 +165,7 @@ class MPC28(SkillMPC):
             for th in self._arc_pool(m, Rc, R_goal, rv_w, lim, rng):
                 if n >= lim:
                     break
-                n += int(add(th, "arc", None))
+                n += int(add(th, "arc" if th.get("arc") else "rise", None))
         tries = 0
         for th in self._geo_thetas(m, Rc, rv_w, int(self.c["n_geo"]), rng):               # fill with torque-aligned geometric samples
             if len(out) >= K or tries > 3 * K:
