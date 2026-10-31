@@ -233,6 +233,32 @@ class MPC28(SkillMPC):
         return J, A, info
 
 
+    def _chain_pom(self, cands, m, Rc, com, R_goal, rv, dp, pm, cv, J, th_now):
+        """Depth-2 search over the outcome model. Every first move that probably moves the object is rolled to its predicted end pose; rotation-following follow-ups are proposed from there, with the fixture
+        as a pivot when the predicted pose touches it, and scored by the same model. A move with no gain of its own gets the value of its best follow-up, at a small cost for the extra step."""
+        from opportunistic_play.common import R_to_wxyz
+        rvm = rv.mean(0); dpm = dp.mean(0); pmm = pm.mean(0); com_b = np.asarray(self.obj.hull.center_mass, float); order = np.argsort(J)[:int(self.c.get("d2_first", 12))]; order = [int(i) for i in order if pmm[i] > 0.4]; sg = self.step_geom; J2 = J.copy(); rng = self.rng; n2 = int(self.c.get("d2_second", 8)); self.stats["d2"] = self.stats.get("d2", 0) + len(order)
+        for i in order:
+            R1 = R.from_rotvec(rvm[i]) * Rc; com1 = com + dpm[i]; p1 = com1 - R1.apply(com_b); wl = cands[i]["wps"][-1]; m2 = dict(m, q=np.asarray(R_to_wxyz(R1), float), p=p1, tcp_p=np.asarray(wl[0], float), tcp_q=np.asarray(R_to_wxyz(wl[1]), float)); rv2 = (R_goal * R1.inv()).as_rotvec(); th1 = float(np.degrees(np.linalg.norm(rv2)))
+            ths = [t for t in self._arc_pool(m2, R1, R_goal, rv2, n2, rng)][:3 * n2]; C = []
+            for t in ths:
+                c = self.gen.instantiate(m2, t, source="arc")
+                if c is not None:
+                    C.append(c)
+                if len(C) >= n2:
+                    break
+            if not C:
+                continue
+            th2 = [c["meta"]["theta"] for c in C]; pr2 = [(c["wps"][min(int(c["meta"].get("n_nav", 0)), len(c["wps"]) - 1)][0], c["wps"][min(int(c["meta"].get("n_nav", 0)), len(c["wps"]) - 1)][1]) for c in C]
+            r2, _, pm2, _, f2, _ = self.pom.predict(self.obj, self.g.eid, R1, com1, th2, pr2, (sg["center"] if sg is not None else None), (sg["half"] if sg is not None else None)); e2 = np.zeros(r2.shape[:2])
+            for mi in range(r2.shape[0]):
+                e2[mi] = np.degrees((R_goal * (R.from_rotvec(r2[mi]) * R1).inv()).magnitude())
+            e2 = (pm2 * e2 + (1 - pm2) * th1).mean(0) + float(self.c.get("w_force", 0.5)) * 30.0 * np.maximum(0.0, f2 - 60.0) / 60.0; v = float(pmm[i]) * float(e2.min()) + (1 - float(pmm[i])) * th_now
+            J2[i] = min(J[i], v / 30.0 + float(self.c.get("d2_cost", 0.25)))
+            if J2[i] < J[i] - 1e-6:
+                self.stats["d2_used"] = self.stats.get("d2_used", 0) + 1
+        return J2
+
     def _score_pom(self, cands, m, R_goal, th_now, Jl, Jv, A, info):
         """Primitive outcome model: end orientation of every candidate per ensemble member, risk-averse goal error, disagreement, library follow-up value."""
         Rc = wxyz_to_R(m["q"]); com = np.asarray(m["p"], float) + Rc.apply(np.asarray(self.obj.hull.center_mass, float)); K = len(cands); sg = self.step_geom
@@ -255,6 +281,8 @@ class MPC28(SkillMPC):
         J = J + max(0.0, 1.0) * np.maximum(0.0, force - 60.0) / 60.0 * float(self.c.get("w_force", 0.5))
         end = com + dp.mean(0); lost = (np.abs(end[:, 0]) > 0.33) | (np.abs(end[:, 1]) > 0.33); J = J + 3.0 * lost + self.c["w_noprog"] * (cv > th_now - self.c["noprog_deg"]) * (Jv > th_now / 30.0 - 0.05)
         J = J + self.c["w_library"] * Jl + self.c["w_chain"] * np.minimum(Jv, cv / 30.0 + 0.2) + self._tabu_cost(cands) + 0.01 * self.rng.random(K)
+        if self.c.get("depth2", False):                                        # general chaining: what could follow each first move, scored by the same model from its predicted end state
+            J = self._chain_pom(cands, m, Rc, com, R_goal, rv, dp, pm, cv, J, th_now)
         return J, A, dict(th_pred=[None] * K, dis=np.degrees(np.linalg.norm(rv - rv.mean(0), axis=2)).mean(0), pm=pm.mean(0))
 
 
