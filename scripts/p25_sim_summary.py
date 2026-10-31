@@ -8,7 +8,7 @@ for grp in ("eval_test", "eval_train"):
         for f in glob.glob(f"results/oplay25/{grp}/{pol}/*/eval.json"):
             if f.split("/")[4] not in effs:
                 continue
-            d = json.load(open(f)); pm.append(d["summary"]["mean_plan_ms"])
+            d = json.load(open(f)); pm.append((d["summary"].get("overall") or d["summary"]).get("mean_plan_ms") or 0.0)
             for t in d["trials"]:
                 s = bool(t["success30"]); K += s; N += 1
                 if t["goal_class"] == "flip90":
