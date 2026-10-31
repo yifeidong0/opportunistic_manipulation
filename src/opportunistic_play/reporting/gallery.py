@@ -78,14 +78,15 @@ def build_gallery(cells: dict, vid_dir: Path, media_path: Path, n_success=2, n_f
     vid_dir.mkdir(parents=True, exist_ok=True)
     media = json.loads(media_path.read_text()) if media_path.exists() else {}
     gal = media.get("gallery", {})
+    media["gallery"] = gal
+    if extra:
+        media.update(extra)
+    media_path.parent.mkdir(parents=True, exist_ok=True); media_path.write_text(json.dumps(media))
     for key, ev in cells.items():
         if key in gal and gal[key]:
             continue
         clips = cell_clips(Path(ev), vid_dir, "g_" + key.replace("/", "_").replace("@", "__"), n_success, n_fail)
         if clips:
-            gal[key] = clips
-    media["gallery"] = gal
-    if extra:
-        media.update(extra)
-    media_path.parent.mkdir(parents=True, exist_ok=True); media_path.write_text(json.dumps(media))
+            gal[key] = clips; media["gallery"] = gal
+            media_path.write_text(json.dumps(media))                              # incremental: a killed run keeps what it rendered
     return media
