@@ -14,6 +14,8 @@ from opportunistic_play.reporting.ranking_accuracy import analyse as ranking_ana
 RES = REPO / "results" / "oplay24"; SITE = REPO / "artifacts" / "cross-effector-wm-2-4"; DATA = SITE / "data"; VID = SITE / "assets" / "videos"
 IN_DOMAIN = ["004_sugar_box", "013_apple", "040_large_marker", "030_fork"]
 UNSEEN = ["009_gelatin_box", "057_racquetball", "043_phillips_screwdriver", "007_tuna_fish_can", "037_scissors"]
+SHOW = ["005_tomato_soup_can", "031_spoon", "061_foam_brick", "017_orange", "044_flat_screwdriver", "065-a_cups", "008_pudding_box", "056_tennis_ball", "042_adjustable_wrench", "010_potted_meat_can", "015_peach"]
+NEW = ["006_mustard_bottle", "011_banana", "014_lemon", "032_knife"]
 REF23 = dict(lib_fp_match_a300=dict(k=72, n=120, ood_k=84, ood_n=150, flip=11), hyb_fp_match_a300=dict(k=73, n=120, ood_k=82, ood_n=150, flip=11))
 REF22 = dict(lib1234_a300=dict(k=76, n=120, ood_k=43, ood_n=75, flip=12), lib123_a300=dict(k=66, n=120, ood_k=50, ood_n=75, flip=8),
              hyb_g2wide_a300=dict(k=62, n=120, ood_k=42, ood_n=75, flip=6), hyb_g2wide_a600=dict(k=78, n=120, ood_k=54, ood_n=75, flip=10), oracle12_a300=dict(k=83, n=120, flip=11))
@@ -21,7 +23,7 @@ BASE22 = dict(g1=["results/oplay22/play/g1/%s/ds", 16000], g4=["results/oplay22/
 
 
 def aggregate24(do_video=True):
-    M = dict(git_commit=git_commit(), ref22=REF22, ref23=REF23, models={}, in_domain=IN_DOMAIN, unseen=UNSEEN, play={}, play_ref={}, evals={}, taxonomy=None)
+    M = dict(git_commit=git_commit(), ref22=REF22, ref23=REF23, models={}, in_domain=IN_DOMAIN, unseen=UNSEEN, show=SHOW, new=NEW, play={}, play_ref={}, evals={}, taxonomy=None)
     cache = DATA / "fixture_metrics_cache.json"; fm = json.loads(cache.read_text()) if cache.exists() else {}
     def metrics_for(ds: Path):
         k = str(ds); idx = ds / "index.json"
@@ -80,6 +82,11 @@ def aggregate24(do_video=True):
     mp = DATA / "media.json"; media = json.loads(mp.read_text()) if mp.exists() else dict(panel_videos={})
     if do_video:
         VID.mkdir(parents=True, exist_ok=True)
+        media["showcase"] = {}
+        for mp4 in sorted((RES / "showcase").glob("*.mp4")) if (RES / "showcase").exists() else []:
+            w = web_video(mp4, VID / mp4.name, max_w=1760)
+            if w:
+                pj = poster(w, w.with_suffix(".jpg")); media["showcase"][mp4.stem] = dict(src=f"assets/videos/{w.name}", poster=f"assets/videos/{pj.name}" if pj else None)
         for key, cell in M["evals"].items():
             if cell.get("status") != "done":
                 continue
