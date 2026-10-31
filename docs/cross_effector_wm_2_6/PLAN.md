@@ -22,3 +22,6 @@ Go / no-go for (b): run it if the zero-shot drop is ≥ 15 points on any variant
 Same as Phase 2.5; branch `oct_31_grasp_variants_2_6` and its own page once the 2.5 evaluation is frozen.
 
 Page: https://claude.ai/artifact/4djFyTGLcb3W7Hwus8Czmk (v1 skeleton, 2026-10-31 08:35). Cells chained after the 2.5 evaluation (unit p26_chain).
+
+## Run log
+| 10:52 | 39 variant cells done (3 parallel, 45 min). Totals vs default 124/150: side 112/135 (83 %), mid 120/150, flip 120/150 (80 %), deep 107/150 (71 %). Go/no-go for variant play not met (largest drop 12 points). RESULTS.md written; branch for 2.7 cut. |
