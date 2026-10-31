@@ -91,3 +91,15 @@ def test_no_fixture_scene_penalises_a_fixture_record():
 def test_retarget_refuses_a_contact_that_does_not_exist():
     lib = make_lib(); lib.d["a"][0] = [0, 0, 1.0]; lib.d["s"][0] = [0, 0, -0.03]                               # approach from below a resting object's underside only
     obj = BoxObject([0.06, 0.06, 0.06]); th, miss = lib.retarget(0, 0, obj, R.identity(), np.array([0.0, 0.0, 0.03])); assert th is None or miss >= 0.0
+
+
+def test_pom_mirror_is_consistent():
+    """Mirroring the interaction frame twice is the identity, and the arc rotation mirrors like the target."""
+    import torch
+    from opportunistic_play.models.pom28 import N_PRIM, N_Y, decode_rv, mirror
+    P = torch.randn(4, N_PRIM); SO = torch.randn(4, 96, 8); ST = torch.randn(4, 64, 7); SF = torch.randn(4, 8, 10); Y = torch.randn(4, N_Y)
+    a = mirror(*mirror(P, SO, ST, SF, Y))
+    for x, y in zip(a, (P, SO, ST, SF, Y)):
+        assert torch.allclose(x, y)
+    P2, *_ , Y2 = mirror(P, SO, ST, SF, Y); y0 = torch.zeros(4, N_Y); r = decode_rv(y0, P); r2 = decode_rv(y0, P2)
+    assert torch.allclose(r2[..., 0], -r[..., 0]) and torch.allclose(r2[..., 1], r[..., 1]) and torch.allclose(r2[..., 2], -r[..., 2])

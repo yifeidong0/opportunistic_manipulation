@@ -17,8 +17,8 @@ from opportunistic_play.common import dump_json, wxyz_to_R
 from opportunistic_play.models.ensemble_world_model import BLinear
 from opportunistic_play.models.wm28 import PointEnc, K_FIX, object_tables, tool_tables
 
-N_PRIM = 26
-N_Y = 9                                                                  # rv (3), dp (3), moved logit, fixture-contact logit, log force
+N_PRIM = 34
+N_Y = 10                                                                 # rv (3), dp (3), moved logit, fixture-contact logit, log force, follow logit (rotation-following contacts)
 LEG = {"none": 0, "continue": 1, "maintain": 2, "recontact": 3}
 Y_SCALE = np.array([0.6, 0.6, 0.6, 0.06, 0.06, 0.06], np.float32)
 
@@ -38,12 +38,28 @@ def features(T_o, T_t, Rc: R, com, th, pre_p, pre_R: R, fix_c, fix_h, table_z=0.
     so = np.concatenate([O_F / 0.1, N_F, T_o["curv"][:, None] * 5, z[:, None] / 0.1], 1)
     T_w = pre_R.apply(T_t["pts"]) + np.asarray(pre_p) - com; TN = pre_R.apply(T_t["nor"]); st = np.concatenate([(T_w @ Rf.T) / 0.1, TN @ Rf.T, T_t["curv"][:, None] * 5], 1)
     w_w = Rc.apply(np.asarray(th["w"], float)) * float(th["phi"]); v2 = Rc.apply(np.asarray(th["v2"], float)) if th.get("v2") is not None else np.zeros(3); leg = np.zeros(4); leg[LEG.get(th.get("leg2", "none"), 0)] = 1.0
-    prim = np.concatenate([Rf @ s_w / 0.1, Rf @ a_w, Rf @ v_w, [th["L"] / 0.1, th["delta"] / 0.02, th["ms"], th["phi"]], Rf @ w_w, leg, [th.get("L2", 0.0) / 0.1], Rf @ v2, [com[2] / 0.1, T_o["mass"] / 0.2]])
+    arc = th.get("arc"); q_F = np.zeros(3); u_F = np.zeros(3); Phi = 0.0
+    if arc:
+        q_F = Rf @ Rc.apply(np.asarray(arc["q"], float) - com_b); u_F = Rf @ Rc.apply(np.asarray(arc["u"], float)); Phi = float(arc["Phi"])
+    prim = np.concatenate([Rf @ s_w / 0.1, Rf @ a_w, Rf @ v_w, [th["L"] / 0.1, th["delta"] / 0.02, th["ms"], th["phi"]], Rf @ w_w, leg, [th.get("L2", 0.0) / 0.1], Rf @ v2, [com[2] / 0.1, T_o["mass"] / 0.2], [float(bool(arc))], q_F / 0.1, u_F, [Phi]])
     sf = np.zeros((K_FIX, 10))
     if fix_c is not None:
         P = O_w + com; q = np.clip(P, np.asarray(fix_c) - np.asarray(fix_h), np.asarray(fix_c) + np.asarray(fix_h)); dv = q - P; d = np.linalg.norm(dv, axis=1); i = np.argsort(d)[:K_FIX]
         sf = np.concatenate([O_F[i] / 0.1, N_F[i], (dv[i] @ Rf.T) / 0.05, np.minimum(d[i], 0.15)[:, None] / 0.05], 1)
     return prim.astype(np.float32), so.astype(np.float32), st.astype(np.float32), sf.astype(np.float32), az
+
+
+def mirror(P, SO, ST, SF, Y):
+    """Reflection y -> -y of the interaction frame: a mirrored object and tool obey the same physics. Polar vectors flip y, axial vectors (rotations) flip x and z."""
+    P = P.clone(); SO = SO.clone(); ST = ST.clone(); SF = SF.clone(); Y = Y.clone()
+    P[..., [1, 4, 7, 22, 28]] *= -1; P[..., [13, 15, 30, 32]] *= -1; SO[..., [1, 4]] *= -1; ST[..., [1, 4]] *= -1; SF[..., [1, 4, 7]] *= -1; Y[..., [0, 2, 4]] *= -1
+    return P, SO, ST, SF, Y
+
+
+def decode_rv(y, prim):
+    """Rotation over the primitive (F frame, radians): the follow probability scales the commanded arc, the regression head adds the residual."""
+    rv_arc = prim[..., 30:33] * prim[..., 33:34]
+    return y[..., :3] * torch.as_tensor(Y_SCALE[:3], device=y.device) + torch.sigmoid(y[..., 9:10]) * rv_arc
 
 
 class POMNet(nn.Module):
@@ -77,10 +93,10 @@ class POM:
     def predict(self, obj, tool, Rc: R, com, thetas, pres, fix_c, fix_h):
         """thetas: list of theta dicts; pres: list of (p, R). Returns world rotvec (M,K,3), world dp (M,K,3), p_moved (K), p_env (K), force (K)."""
         To, Tt = self.tables(obj, tool); F = [features(To, Tt, Rc, com, th, p, Rp, fix_c, fix_h) for th, (p, Rp) in zip(thetas, pres)]; self.net.eval(); M = self.net.M
-        t = lambda i: torch.as_tensor(np.stack([f[i] for f in F]))[None].repeat(M, *([1] * (2 if i == 0 else 3))); y = self.net(t(0), t(1), t(2), t(3)).numpy(); az = np.array([f[4] for f in F]); c, s = np.cos(az), np.sin(az)
+        t = lambda i: torch.as_tensor(np.stack([f[i] for f in F]))[None].repeat(M, *([1] * (2 if i == 0 else 3))); yt = self.net(t(0), t(1), t(2), t(3)); rv_F = decode_rv(yt, t(0)).numpy(); y = yt.numpy(); az = np.array([f[4] for f in F]); c, s = np.cos(az), np.sin(az)
         def toW(v):
             return np.stack([c * v[..., 0] - s * v[..., 1], s * v[..., 0] + c * v[..., 1], v[..., 2]], -1)
-        return toW(y[..., :3] * Y_SCALE[:3]), toW(y[..., 3:6] * Y_SCALE[3:6]), 1 / (1 + np.exp(-y[..., 6].mean(0))), 1 / (1 + np.exp(-y[..., 7].mean(0))), np.expm1(np.clip(y[..., 8].mean(0), 0, 6))
+        return toW(rv_F), toW(y[..., 3:6] * Y_SCALE[3:6]), 1 / (1 + np.exp(-y[..., 6].mean(0))), 1 / (1 + np.exp(-y[..., 7].mean(0))), np.expm1(np.clip(y[..., 8].mean(0), 0, 6))
 
     def save(self, path):
         path = Path(path); path.mkdir(parents=True, exist_ok=True); torch.save(dict(cfg=self.cfg, net={k: v.cpu() for k, v in self.net.state_dict().items()}), path / "pom.pt"); (path / "config.json").write_text(json.dumps(self.cfg))
@@ -93,7 +109,7 @@ class POM:
 def load_records(roots, objects=None, holdout=()):
     """Own records of every play dataset that has full poses; sealed objects refused. Returns feature arrays."""
     from opportunistic_play.objects import ObjectModel
-    sp = json.loads(Path("docs/cross_object_2_8/SPLIT.json").read_text()); sealed = set(sp["test"]); P = []; SO = []; ST = []; SF = []; Y = []; meta = []; To = {}; Tt = {}; seen = set(); n = 0
+    sp = json.loads(Path("docs/cross_object_2_8/SPLIT.json").read_text()); sealed = set(sp["test"]); P = []; SO = []; ST = []; SF = []; Y = []; meta = []; To = {}; Tt = {}; seen = set(); n = 0; n_arc = 0
     for f in sorted(p for r in roots for p in Path(r).glob("*/*/ds/effect_library.json")):
         d = f.parent; a = d.parent.parent.name; e = "ycb:" + d.parent.name
         if a in sealed or (objects and a not in objects):
@@ -115,16 +131,20 @@ def load_records(roots, objects=None, holdout=()):
             rv = (R1 * Rc.inv()).as_rotvec(); dp = com1 - com0; c, s = np.cos(az), np.sin(az); Rf = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1.0]]); rvF = Rf @ rv; dpF = Rf @ dp
             mv = float(np.linalg.norm(rv) > np.radians(3) or np.linalg.norm(dp) > 0.005)
             P.append(pr); SO.append(so); ST.append(st); SF.append(sf); Y.append(np.concatenate([rvF, dpF, [mv, float(r["effect"]["env"]), np.log1p(r["effect"]["force"])]]).astype(np.float32)); meta.append((a, e)); n += 1
-    print(n, "primitives", len(To), "objects", flush=True)
+            n_arc += int(bool(th.get("arc")))
+    print(n, "primitives", n_arc, "rotation-following", len(To), "objects", flush=True)
     return dict(P=np.stack(P), SO=np.stack(SO), ST=np.stack(ST), SF=np.stack(SF), Y=np.stack(Y)), meta
 
 
 def train(data, meta, out, holdout=(), steps=6000, M=5, width=512, batch=256, lr=1e-3, device="cuda", seed=0):
     torch.manual_seed(seed); rng = np.random.default_rng(seed); n = len(meta); obj = np.array([m[0] for m in meta]); val_o = np.isin(obj, list(holdout)); h = rng.random(n) < 0.1; tr = ~val_o & ~h; va = ~val_o & h
-    T = {k: torch.as_tensor(v, device=device) for k, v in data.items()}; pom = POM(M, width); pom.net.to(device); opt = torch.optim.Adam(pom.net.parameters(), lr=lr, weight_decay=1e-5); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps); ys = torch.as_tensor(Y_SCALE, device=device); idx = np.where(tr)[0]
+    T = {k: torch.as_tensor(v, device=device) for k, v in data.items()}; pom = POM(M, width); pom.net.to(device); opt = torch.optim.Adam(pom.net.parameters(), lr=lr, weight_decay=1e-4); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps); ys = torch.as_tensor(Y_SCALE, device=device); idx = np.where(tr)[0]
     big = np.linalg.norm(data["Y"][:, :3], axis=1) > 0.35; w = np.ones(n); w[big] = 4.0; w[data["Y"][:, 6] > 0.5] *= 2.0; p = w[idx] / w[idx].sum()
-    def loss(y, Yt):
-        reg = Fn.smooth_l1_loss(y[..., :6], Yt[..., :6] / ys, beta=0.2); return reg + 0.2 * Fn.binary_cross_entropy_with_logits(y[..., 6:8], Yt[..., 6:8]) + 0.05 * Fn.smooth_l1_loss(y[..., 8], Yt[..., 8])
+    def loss(y, Yt, Pt):
+        rv = decode_rv(y, Pt); reg = Fn.smooth_l1_loss(rv / ys[:3], Yt[..., :3] / ys[:3], beta=0.2) + Fn.smooth_l1_loss(y[..., 3:6], Yt[..., 3:6] / ys[3:6], beta=0.2); is_arc = Pt[..., 26] > 0.5; L = reg + 0.2 * Fn.binary_cross_entropy_with_logits(y[..., 6:8], Yt[..., 6:8]) + 0.05 * Fn.smooth_l1_loss(y[..., 8], Yt[..., 8])
+        if is_arc.any():
+            prog = (Yt[..., :3] * Pt[..., 30:33]).sum(-1) / Pt[..., 33].clamp(min=1e-3); L = L + 0.3 * Fn.binary_cross_entropy_with_logits(y[..., 9][is_arc], (prog[is_arc] > 0.5).float())
+        return L
     @torch.no_grad()
     def ev(mask):
         i = np.where(mask)[0]
@@ -132,16 +152,21 @@ def train(data, meta, out, holdout=(), steps=6000, M=5, width=512, batch=256, lr
             return {}
         pom.net.eval(); ys_ = []
         for b in np.array_split(i, max(1, len(i) // 512)):
-            t = lambda k: T[k][b][None].repeat(M, *([1] * T[k][b].dim())); ys_.append(pom.net(t("P"), t("SO"), t("ST"), t("SF")).mean(0).cpu().numpy())
-        Y = np.concatenate(ys_); Yt = data["Y"][i]; pr = Y[:, :3] * Y_SCALE[:3]; tr_ = Yt[:, :3]; e = np.degrees(np.linalg.norm(pr - tr_, axis=1)); e0 = np.degrees(np.linalg.norm(tr_, axis=1)); mv = Yt[:, 6] > 0.5; bigm = np.linalg.norm(tr_, axis=1) > 0.35
+            t = lambda k: T[k][b][None].repeat(M, *([1] * T[k][b].dim())); o = pom.net(t("P"), t("SO"), t("ST"), t("SF")); ys_.append(torch.cat([decode_rv(o, t("P")), o[..., 3:6]], -1).mean(0).cpu().numpy())
+        Y = np.concatenate(ys_); Yt = data["Y"][i]; pr = Y[:, :3]; tr_ = Yt[:, :3]; e = np.degrees(np.linalg.norm(pr - tr_, axis=1)); e0 = np.degrees(np.linalg.norm(tr_, axis=1)); mv = Yt[:, 6] > 0.5; bigm = np.linalg.norm(tr_, axis=1) > 0.35
         rho = np.corrcoef(np.linalg.norm(pr, axis=1), np.linalg.norm(tr_, axis=1))[0, 1]; cosv = (pr * tr_).sum(1) / np.maximum(np.linalg.norm(pr, axis=1) * np.linalg.norm(tr_, axis=1), 1e-6)
         return dict(n=len(i), rot_err=float(e.mean()), baseline=float(e0.mean()), rot_err_big=float(e[bigm].mean()) if bigm.any() else None, baseline_big=float(e0[bigm].mean()) if bigm.any() else None, mag_corr=float(rho), dir_cos_big=float(cosv[bigm].mean()) if bigm.any() else None, pos_err_cm=float(100 * np.linalg.norm(Y[:, 3:6] * Y_SCALE[3:6] - Yt[:, 3:6], axis=1).mean()), pos_base_cm=float(100 * np.linalg.norm(Yt[:, 3:6], axis=1).mean()))
-    t0 = time.time(); log = []
+    t0 = time.time(); log = []; best = (1e9, None, 0)
     for it in range(steps):
-        pom.net.train(); b = rng.choice(idx, (M, batch), p=p); bt = torch.as_tensor(b, device=device); y = pom.net(T["P"][bt], T["SO"][bt], T["ST"][bt], T["SF"][bt]); L = loss(y, T["Y"][bt]); opt.zero_grad(set_to_none=True); L.backward(); opt.step(); sch.step()
+        pom.net.train(); b = rng.choice(idx, (M, batch), p=p); bt = torch.as_tensor(b, device=device); Pb, SOb, STb, SFb, Yb = T["P"][bt], T["SO"][bt], T["ST"][bt], T["SF"][bt], T["Y"][bt]
+        if it % 2:
+            Pb, SOb, STb, SFb, Yb = mirror(Pb, SOb, STb, SFb, Yb)
+        y = pom.net(Pb, SOb, STb, SFb); L = loss(y, Yb, Pb); opt.zero_grad(set_to_none=True); L.backward(); opt.step(); sch.step()
         if it % 1000 == 0 or it == steps - 1:
             rec = dict(it=it, loss=float(L), t=round(time.time() - t0), val=ev(va), held_objects=ev(val_o)); log.append(rec); print(json.dumps(rec), flush=True)
-    pom.net.cpu(); pom.save(out); dump_json(dict(log=log, n=n, holdout=list(holdout), steps=steps, width=width), Path(out) / "metrics.json"); return pom
+            if rec["val"].get("rot_err", 1e9) < best[0]:                       # the validation fit decides which weights are kept
+                best = (rec["val"]["rot_err"], {k: v.detach().cpu().clone() for k, v in pom.net.state_dict().items()}, it)
+    pom.net.load_state_dict(best[1]); pom.net.cpu(); pom.save(out); dump_json(dict(log=log, n=n, holdout=list(holdout), steps=steps, width=width, best_it=best[2]), Path(out) / "metrics.json"); return pom
 
 
 if __name__ == "__main__":
