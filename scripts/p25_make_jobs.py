@@ -13,8 +13,15 @@ open("jobs/p25_wm.txt", "w").write("# Phase 2.5 W40: w768 ensemble on all traini
 PJ = '{"contact_match": true, "per_bin": 2, "abort_deg": 90.0, "w_library": 0.3, "horizon": 45, "w_brace": 1.0, "frac_brace": 0.3}'
 PJL = '{"contact_match": true, "per_bin": 2, "abort_deg": 90.0, "w_brace": 1.0}'
 L = " ".join(libs); lines = [f"# Phase 2.5 evaluation: L40 library ({len(libs)} files), W40 model; hybrid two-stage (final) and library-only; 5 starts x 3 goals per effector"]
+import numpy as _np
+_rng = _np.random.default_rng(25); _fam = S["families"]; lib_train = []
+for f in sorted(set(_fam.values())):                                        # library-only control on the 10 test effectors + 2 training effectors per family
+    m = sorted(e for e in train if _fam[e] == f); _rng.shuffle(m); lib_train += m[:2]
 for grp, effs_ in (("eval_test", test), ("eval_train", train)):
     for e in effs_:
+        if grp == "eval_train" and e not in lib_train:
+            lines.append(f"p25_ev_hyb_{e} 3G -- python -m opportunistic_play.cli eval-mpc --config src/opportunistic_play/configs/phase22_step.yaml --policy skill_hybrid --checkpoint results/oplay25/wm/w40 --effector ycb:{e} --fixture step --library {L} --eval-seeds 5 --max-actions 300 --planner-json '{PJ}' --out results/oplay25/{grp}/hyb_w40_a300/{e} --video-every 2 --label p25_hyb_w40")
+            continue
         lines.append(f"p25_ev_hyb_{e} 3G -- python -m opportunistic_play.cli eval-mpc --config src/opportunistic_play/configs/phase22_step.yaml --policy skill_hybrid --checkpoint results/oplay25/wm/w40 --effector ycb:{e} --fixture step --library {L} --eval-seeds 5 --max-actions 300 --planner-json '{PJ}' --out results/oplay25/{grp}/hyb_w40_a300/{e} --video-every 2 --label p25_hyb_w40")
         lines.append(f"p25_ev_lib_{e} 3G -- python -m opportunistic_play.cli eval-mpc --config src/opportunistic_play/configs/phase22_step.yaml --policy skill_template --effector ycb:{e} --fixture step --library {L} --eval-seeds 5 --max-actions 300 --planner-json '{PJL}' --out results/oplay25/{grp}/lib_l40_a300/{e} --video-every 2 --label p25_lib_l40")
 open("jobs/p25_eval.txt", "w").write("\n".join(lines) + "\n")
