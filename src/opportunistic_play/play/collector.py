@@ -110,7 +110,7 @@ class PlayCollector:
             self.lib.obj = self.obj
             self.w_effect = float(lc.get("w_effect", 2.0))
             self.gen = GenericContactGenerator(self.g, self.obj, horizon=int(cfg.get("play_horizon", 6)), step=None, rng=self.rng, lib=self.lib,
-                                               cfg={k: lc[k] for k in ("p_elite", "p_transfer", "perturb", "p_fixture", "ms_choices") if k in lc})
+                                               cfg={k: lc[k] for k in ("p_elite", "p_transfer", "perturb", "p_fixture", "ms_choices", "L_rel", "direct_nav") if k in lc})
         else:
             self.gen = CandidateGenerator(self.g, self.obj, horizon=int(cfg.get("play_horizon", 6)), step=None, rng=self.rng)
         self.K = int(cfg.get("play_candidates", 48)); self.E = int(cfg.get("play_execute", 2))
@@ -280,7 +280,7 @@ class PlayCollector:
                     intent["res_hist"].append(res)
                     if len(intent["res_hist"]) > nb + 1 and intent["res_hist"][-1 - nb] - intent["res_hist"][-1] < 0.002:
                         stalled = True                                   # stuck before an unreached waypoint (unreachable pose), not merely slow
-                if cc is None or intent["ticks"] > INTENT_TIMEOUT.get(intent["family"], 40) or stalled:
+                if cc is None or intent["ticks"] > int(self.cfg.get("intent_timeout", INTENT_TIMEOUT.get(intent["family"], 40))) or stalled:
                     kind = "infeasible" if cc is None else ("stalled" if stalled else "timeout")
                     self.stats["intents"][kind] += 1; self.intent_log.append((intent["family"], kind, intent["ticks"], intent["flips"])); self._note_attempt(intent, kind); intent = None
                 else:

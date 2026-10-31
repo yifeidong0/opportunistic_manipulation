@@ -1,0 +1,149 @@
+"""Primitive outcome model (POM): a jumpy, geometry-conditioned world model. One forward pass predicts the object's rigid motion over a whole contact primitive,
+from the object's shape and support at the start, the tool's pose at contact, the primitive's parameters and the fixture relation. No rollout, so no compounding.
+Everything is in the interaction frame F of the primitive (origin centre of mass, z up, x along the horizontal push direction). Trained on realised play outcomes.
+  python -m opportunistic_play.models.pom28 --roots results/oplay28/play/w2 --out results/oplay28/pom/p1 [--holdout a,b,c]"""
+from __future__ import annotations
+
+import argparse, json, os, time
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.nn.functional as Fn
+from scipy.spatial.transform import Rotation as R
+
+from opportunistic_play.common import dump_json, wxyz_to_R
+from opportunistic_play.models.ensemble_world_model import BLinear
+from opportunistic_play.models.wm28 import PointEnc, K_FIX, object_tables, tool_tables
+
+N_PRIM = 26
+N_Y = 9                                                                  # rv (3), dp (3), moved logit, fixture-contact logit, log force
+LEG = {"none": 0, "continue": 1, "maintain": 2, "recontact": 3}
+Y_SCALE = np.array([0.6, 0.6, 0.6, 0.06, 0.06, 0.06], np.float32)
+
+
+def frame_az(v_w, a_w, s_w):
+    for d in (v_w, a_w, s_w):
+        if np.linalg.norm(d[:2]) > 0.2:
+            return float(np.arctan2(d[1], d[0]))
+    return 0.0
+
+
+def features(T_o, T_t, Rc: R, com, th, pre_p, pre_R: R, fix_c, fix_h, table_z=0.0):
+    """One primitive -> (prim vector, object set (96,8), tool set (64,7), fixture set (K,10), azimuth). T_o / T_t: object_tables / tool_tables entries (numpy)."""
+    com_b = T_o["com"]; s_w = Rc.apply(np.asarray(th["s"], float) - com_b); a_w = Rc.apply(np.asarray(th["a"], float)); v_w = Rc.apply(np.asarray(th["v"], float)); az = frame_az(v_w, a_w, s_w)
+    c, s = np.cos(az), np.sin(az); Rf = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1.0]])                        # world -> F
+    O_w = Rc.apply(T_o["pts"]); N_w = Rc.apply(T_o["nor"]); O_F = O_w @ Rf.T; N_F = N_w @ Rf.T; z = O_w[:, 2] + com[2] - table_z
+    so = np.concatenate([O_F / 0.1, N_F, T_o["curv"][:, None] * 5, z[:, None] / 0.1], 1)
+    T_w = pre_R.apply(T_t["pts"]) + np.asarray(pre_p) - com; TN = pre_R.apply(T_t["nor"]); st = np.concatenate([(T_w @ Rf.T) / 0.1, TN @ Rf.T, T_t["curv"][:, None] * 5], 1)
+    w_w = Rc.apply(np.asarray(th["w"], float)) * float(th["phi"]); v2 = Rc.apply(np.asarray(th["v2"], float)) if th.get("v2") is not None else np.zeros(3); leg = np.zeros(4); leg[LEG.get(th.get("leg2", "none"), 0)] = 1.0
+    prim = np.concatenate([Rf @ s_w / 0.1, Rf @ a_w, Rf @ v_w, [th["L"] / 0.1, th["delta"] / 0.02, th["ms"], th["phi"]], Rf @ w_w, leg, [th.get("L2", 0.0) / 0.1], Rf @ v2, [com[2] / 0.1, T_o["mass"] / 0.2]])
+    sf = np.zeros((K_FIX, 10))
+    if fix_c is not None:
+        P = O_w + com; q = np.clip(P, np.asarray(fix_c) - np.asarray(fix_h), np.asarray(fix_c) + np.asarray(fix_h)); dv = q - P; d = np.linalg.norm(dv, axis=1); i = np.argsort(d)[:K_FIX]
+        sf = np.concatenate([O_F[i] / 0.1, N_F[i], (dv[i] @ Rf.T) / 0.05, np.minimum(d[i], 0.15)[:, None] / 0.05], 1)
+    return prim.astype(np.float32), so.astype(np.float32), st.astype(np.float32), sf.astype(np.float32), az
+
+
+class POMNet(nn.Module):
+    def __init__(self, M=5, width=512, depth=3, pw=64):
+        super().__init__()
+        self.obj = PointEnc(M, 8, pw); self.tool = PointEnc(M, 7, pw); self.fix = PointEnc(M, 10, pw); self.M = M
+        dims = [N_PRIM + 6 * pw] + [width] * depth + [N_Y]; self.layers = nn.ModuleList([BLinear(M, a, b) for a, b in zip(dims[:-1], dims[1:])])
+
+    def forward(self, prim, so, st, sf):
+        x = torch.cat([prim, self.obj(so), self.tool(st), self.fix(sf)], -1)
+        for i, l in enumerate(self.layers):
+            x = l(x)
+            if i < len(self.layers) - 1:
+                x = Fn.silu(x)
+        return x
+
+
+class POM:
+    def __init__(self, M=5, width=512, depth=3, pw=64):
+        self.cfg = dict(kind="pom28", M=M, width=width, depth=depth, pw=pw); self.net = POMNet(M, width, depth, pw); self.Tobj = {}; self.Ttool = {}
+
+    def tables(self, obj, tool):
+        k = getattr(obj, "name", "o")
+        if k not in self.Tobj:
+            self.Tobj[k] = object_tables(obj)
+        if tool not in self.Ttool:
+            self.Ttool[tool] = tool_tables(tool)
+        return self.Tobj[k], self.Ttool[tool]
+
+    @torch.no_grad()
+    def predict(self, obj, tool, Rc: R, com, thetas, pres, fix_c, fix_h):
+        """thetas: list of theta dicts; pres: list of (p, R). Returns world rotvec (M,K,3), world dp (M,K,3), p_moved (K), p_env (K), force (K)."""
+        To, Tt = self.tables(obj, tool); F = [features(To, Tt, Rc, com, th, p, Rp, fix_c, fix_h) for th, (p, Rp) in zip(thetas, pres)]; self.net.eval(); M = self.net.M
+        t = lambda i: torch.as_tensor(np.stack([f[i] for f in F]))[None].repeat(M, *([1] * (2 if i == 0 else 3))); y = self.net(t(0), t(1), t(2), t(3)).numpy(); az = np.array([f[4] for f in F]); c, s = np.cos(az), np.sin(az)
+        def toW(v):
+            return np.stack([c * v[..., 0] - s * v[..., 1], s * v[..., 0] + c * v[..., 1], v[..., 2]], -1)
+        return toW(y[..., :3] * Y_SCALE[:3]), toW(y[..., 3:6] * Y_SCALE[3:6]), 1 / (1 + np.exp(-y[..., 6].mean(0))), 1 / (1 + np.exp(-y[..., 7].mean(0))), np.expm1(np.clip(y[..., 8].mean(0), 0, 6))
+
+    def save(self, path):
+        path = Path(path); path.mkdir(parents=True, exist_ok=True); torch.save(dict(cfg=self.cfg, net={k: v.cpu() for k, v in self.net.state_dict().items()}), path / "pom.pt"); (path / "config.json").write_text(json.dumps(self.cfg))
+
+    @classmethod
+    def load(cls, path):
+        d = torch.load(Path(path) / "pom.pt", map_location="cpu", weights_only=False); c = d["cfg"]; p = cls(c["M"], c["width"], c["depth"], c["pw"]); p.net.load_state_dict(d["net"]); return p
+
+
+def load_records(roots, objects=None, holdout=()):
+    """Own records of every play dataset that has full poses; sealed objects refused. Returns feature arrays."""
+    from opportunistic_play.objects import ObjectModel
+    sp = json.loads(Path("docs/cross_object_2_8/SPLIT.json").read_text()); sealed = set(sp["test"]); P = []; SO = []; ST = []; SF = []; Y = []; meta = []; To = {}; Tt = {}; seen = set(); n = 0
+    for f in sorted(p for r in roots for p in Path(r).glob("*/*/ds/effect_library.json")):
+        d = f.parent; a = d.parent.parent.name; e = "ycb:" + d.parent.name
+        if a in sealed or (objects and a not in objects):
+            continue
+        if a not in To:
+            idx = json.loads((d / "index.json").read_text()); To[a] = object_tables(ObjectModel.from_spec(idx["manifest"]["object_spec"]))
+        if e not in Tt:
+            Tt[e] = tool_tables(e)
+        L = json.loads(f.read_text()); recs = L["records"] if isinstance(L, dict) else L
+        for r in recs:
+            g = r.get("graph") or {}
+            if r["eff"] != e or "q0" not in g or r["effect"].get("contact", 0) < 1:
+                continue
+            k = (a, e, g["q0"][0], r["theta"]["L"])
+            if k in seen:
+                continue
+            seen.add(k); Rc = wxyz_to_R(g["q0"]); R1 = wxyz_to_R(g["q1"]); com0 = np.asarray(g["p0"]) + Rc.apply(To[a]["com"]); com1 = np.asarray(g["p1"]) + R1.apply(To[a]["com"]); th = {k2: (np.asarray(v) if isinstance(v, list) else v) for k2, v in r["theta"].items()}
+            pr, so, st, sf, az = features(To[a], Tt[e], Rc, com0, th, g["pre_p"], wxyz_to_R(g["pre_q"]), g.get("fix_c"), g.get("fix_h"))
+            rv = (R1 * Rc.inv()).as_rotvec(); dp = com1 - com0; c, s = np.cos(az), np.sin(az); Rf = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1.0]]); rvF = Rf @ rv; dpF = Rf @ dp
+            mv = float(np.linalg.norm(rv) > np.radians(3) or np.linalg.norm(dp) > 0.005)
+            P.append(pr); SO.append(so); ST.append(st); SF.append(sf); Y.append(np.concatenate([rvF, dpF, [mv, float(r["effect"]["env"]), np.log1p(r["effect"]["force"])]]).astype(np.float32)); meta.append((a, e)); n += 1
+    print(n, "primitives", len(To), "objects", flush=True)
+    return dict(P=np.stack(P), SO=np.stack(SO), ST=np.stack(ST), SF=np.stack(SF), Y=np.stack(Y)), meta
+
+
+def train(data, meta, out, holdout=(), steps=6000, M=5, width=512, batch=256, lr=1e-3, device="cuda", seed=0):
+    torch.manual_seed(seed); rng = np.random.default_rng(seed); n = len(meta); obj = np.array([m[0] for m in meta]); val_o = np.isin(obj, list(holdout)); h = rng.random(n) < 0.1; tr = ~val_o & ~h; va = ~val_o & h
+    T = {k: torch.as_tensor(v, device=device) for k, v in data.items()}; pom = POM(M, width); pom.net.to(device); opt = torch.optim.Adam(pom.net.parameters(), lr=lr, weight_decay=1e-5); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps); ys = torch.as_tensor(Y_SCALE, device=device); idx = np.where(tr)[0]
+    big = np.linalg.norm(data["Y"][:, :3], axis=1) > 0.35; w = np.ones(n); w[big] = 4.0; w[data["Y"][:, 6] > 0.5] *= 2.0; p = w[idx] / w[idx].sum()
+    def loss(y, Yt):
+        reg = Fn.smooth_l1_loss(y[..., :6], Yt[..., :6] / ys, beta=0.2); return reg + 0.2 * Fn.binary_cross_entropy_with_logits(y[..., 6:8], Yt[..., 6:8]) + 0.05 * Fn.smooth_l1_loss(y[..., 8], Yt[..., 8])
+    @torch.no_grad()
+    def ev(mask):
+        i = np.where(mask)[0]
+        if len(i) == 0:
+            return {}
+        pom.net.eval(); ys_ = []
+        for b in np.array_split(i, max(1, len(i) // 512)):
+            t = lambda k: T[k][b][None].repeat(M, *([1] * T[k][b].dim())); ys_.append(pom.net(t("P"), t("SO"), t("ST"), t("SF")).mean(0).cpu().numpy())
+        Y = np.concatenate(ys_); Yt = data["Y"][i]; pr = Y[:, :3] * Y_SCALE[:3]; tr_ = Yt[:, :3]; e = np.degrees(np.linalg.norm(pr - tr_, axis=1)); e0 = np.degrees(np.linalg.norm(tr_, axis=1)); mv = Yt[:, 6] > 0.5; bigm = np.linalg.norm(tr_, axis=1) > 0.35
+        rho = np.corrcoef(np.linalg.norm(pr, axis=1), np.linalg.norm(tr_, axis=1))[0, 1]; cosv = (pr * tr_).sum(1) / np.maximum(np.linalg.norm(pr, axis=1) * np.linalg.norm(tr_, axis=1), 1e-6)
+        return dict(n=len(i), rot_err=float(e.mean()), baseline=float(e0.mean()), rot_err_big=float(e[bigm].mean()) if bigm.any() else None, baseline_big=float(e0[bigm].mean()) if bigm.any() else None, mag_corr=float(rho), dir_cos_big=float(cosv[bigm].mean()) if bigm.any() else None, pos_err_cm=float(100 * np.linalg.norm(Y[:, 3:6] * Y_SCALE[3:6] - Yt[:, 3:6], axis=1).mean()), pos_base_cm=float(100 * np.linalg.norm(Yt[:, 3:6], axis=1).mean()))
+    t0 = time.time(); log = []
+    for it in range(steps):
+        pom.net.train(); b = rng.choice(idx, (M, batch), p=p); bt = torch.as_tensor(b, device=device); y = pom.net(T["P"][bt], T["SO"][bt], T["ST"][bt], T["SF"][bt]); L = loss(y, T["Y"][bt]); opt.zero_grad(set_to_none=True); L.backward(); opt.step(); sch.step()
+        if it % 1000 == 0 or it == steps - 1:
+            rec = dict(it=it, loss=float(L), t=round(time.time() - t0), val=ev(va), held_objects=ev(val_o)); log.append(rec); print(json.dumps(rec), flush=True)
+    pom.net.cpu(); pom.save(out); dump_json(dict(log=log, n=n, holdout=list(holdout), steps=steps, width=width), Path(out) / "metrics.json"); return pom
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--holdout", default=""); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--width", type=int, default=512); ap.add_argument("--members", type=int, default=5)
+    a = ap.parse_args(); hold = [x for x in a.holdout.split(",") if x]; data, meta = load_records(a.roots); train(data, meta, a.out, hold, a.steps, a.members, a.width, device=os.environ.get("OPLAY_DEVICE", "cpu"))

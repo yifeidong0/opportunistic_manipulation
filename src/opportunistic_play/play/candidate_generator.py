@@ -20,6 +20,9 @@ DRAG_STEP = 0.33                 # normalized command limit along the drag path 
 FAMILIES = ("approach", "press_drag", "env_push", "step_climb", "tangential", "radial", "twist", "sweep", "retract", "snippet", "random")
 
 
+TABLE_CLEARANCE_NAV = 0.002
+
+
 class CandidateGenerator:
     def __init__(self, geometry, obj, horizon: int = 6, step=None, rng=None):
         """geometry: EffectorGeometry; obj: ObjectModel (or a cuboid edge length for older call sites); step: first box fixture or None."""
@@ -63,10 +66,34 @@ class CandidateGenerator:
             return None
         return p, Rt
 
+    def _path_clear(self, tcp_p, tcp_R, pre_p, Rt, margin=0.012):
+        """Tool and finger points along the straight TCP path stay outside the object's convex hull (k-DOP of its support planes) and above the table / fixture."""
+        Rc, p = self._obj_pose; o = self.obj
+        if not hasattr(o, "_dop"):
+            i = np.arange(64) + 0.5; phi = np.arccos(1 - 2 * i / 64); th = np.pi * (1 + 5 ** 0.5) * i; A = np.stack([np.cos(th) * np.sin(phi), np.sin(th) * np.sin(phi), np.cos(phi)], 1); V = np.asarray(o.hull.vertices, float); o._dop = (A, (V @ A.T).max(0))
+        A, b = o._dop; B = self.g.body
+        if len(B) > 80:
+            B = B[np.linspace(0, len(B) - 1, 80).astype(int)]
+        Rel = Rt * tcp_R.inv(); ang = Rel.as_rotvec()
+        for f in (0.15, 0.4, 0.65, 0.9):
+            Rf = R.from_rotvec(ang * f) * tcp_R; Pw = Rf.apply(B) + (tcp_p + f * (pre_p - tcp_p))
+            if Pw[:, 2].min() < TABLE_CLEARANCE_NAV:
+                return False
+            if self.step is not None:
+                d = np.abs(Pw - self.step["center"]) - np.asarray(self.step["half"]) - margin
+                if (d < 0).all(1).any():
+                    return False
+            Pb = Rc.inv().apply(Pw - p)
+            if ((Pb @ A.T - b).max(1) < margin).any():
+                return False
+        return True
+
     def _navigate(self, tcp_p, tcp_R, pre_p, Rt):
         """Lift / travel / descend waypoints to reach a pre-contact pose from far away (empty list when already close)."""
         if np.linalg.norm(pre_p[:2] - tcp_p[:2]) <= 0.02:
             return []
+        if getattr(self, "_obj_pose", None) is not None and self._path_clear(tcp_p, tcp_R, pre_p, Rt):
+            return []                                                   # Phase 2.8: straight travel when the tool stays clear of the object (hull check), no climb over it
         top = self._z_top if getattr(self, "_z_top", None) is not None else self.edge        # object top in the current pose (set per decision), else its largest extent
         z_safe = max(float(pre_p[2]) + 0.03, top + 0.025 + self.g.protrusion)
         up = tcp_p.copy(); up[2] = max(z_safe, min(float(tcp_p[2]), z_safe + 0.05)); above = pre_p.copy(); above[2] = z_safe

@@ -156,7 +156,7 @@ class SkillMPC:
         for i, c in enumerate(cands):
             u.set_state_dict(saved); m = u.measure(); agg = aggregate_pairs(m)
             it = dict(wps=c["wps"], until=c["until"], jaw=c["jaw"], family=c["family"], expected=c["expected"], target_patch=c["target_patch"], meta=c["meta"], ticks=0, k=0, trail=[], actions=np.asarray(c["actions"]))
-            th = []; ps = []; T = INTENT_TIMEOUT.get(c["family"], 40)
+            th = []; ps = []; T = int(self.c.get("intent_timeout", INTENT_TIMEOUT.get(c["family"], 40)))
             while it["ticks"] < T:
                 in_c = bool(agg["active"][PAIR_IDX["robot"]])
                 if it["wps"] is not None:
@@ -254,7 +254,7 @@ class SkillMPC:
                 end = "infeasible"
             elif self._done(it, m):
                 end = "done"
-            if end is None and (it["ticks"] > INTENT_TIMEOUT.get(it["family"], 40) or stalled):
+            if end is None and (it["ticks"] > int(self.c.get("intent_timeout", INTENT_TIMEOUT.get(it["family"], 40))) or stalled):
                 end = "stalled" if stalled else "timeout"
             nn = int(it["meta"].get("n_nav", 0)) if it["wps"] is not None else 0
             it["core_ticks"] = it.get("core_ticks", 0) + (E if it["k"] >= nn else 0)

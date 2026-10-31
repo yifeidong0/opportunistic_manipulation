@@ -71,7 +71,7 @@ class GenericContactGenerator(CandidateGenerator):
         elif u < 0.7:                                                 # downward component -> drags over an edge, presses that tip
             t_w = Rc.apply(t_b); t_w[2] = -abs(t_w[2]) - float(rng.uniform(0.3, 1.0)); t_b = Rc.inv().apply(t_w / np.linalg.norm(t_w))
         v_b = alpha * a_b + (1.0 - alpha) * t_b; v_b /= max(np.linalg.norm(v_b), 1e-9)
-        L = float(rng.uniform(0.02, 0.12)); delta = float(rng.uniform(0.003, 0.03)); ms = float(rng.choice(self.cfg.get("ms_choices", [0.3, 0.6, 1.0])))
+        L = float(rng.uniform(0.02, self._L_max())); delta = float(rng.uniform(0.003, 0.03)); ms = float(rng.choice(self.cfg.get("ms_choices", [0.3, 0.6, 1.0])))
         if rng.random() < 0.4:
             w_b = Rc.inv().apply([0, 0, 1.0]) if rng.random() < 0.5 else _perp(a_b, rng); phi = float(rng.uniform(0.15, 0.6) * rng.choice([-1, 1]))
         else:
@@ -86,6 +86,10 @@ class GenericContactGenerator(CandidateGenerator):
             leg2 = "recontact"; L2 = float(rng.uniform(0.02, 0.08))
         return dict(s=s_b, a=a_b, v=v_b, L=L, delta=delta, ms=ms, w=w_b, phi=phi, v2=v2, L2=L2, leg2=leg2, s2=None, psi=float(rng.uniform(-np.pi, np.pi)), face=None)
 
+    def _L_max(self):
+        """Push length range follows the object's size (a long lever needs a long push to pass its tipping point); the cube-sized default stays 12 cm."""
+        return float(np.clip(self.cfg["L_rel"] * self.obj.size, 0.12, 0.26)) if self.cfg.get("L_rel") else 0.12
+
     def perturb_theta(self, th: dict, scale: float, rng=None) -> dict:
         rng = rng or self.rng; out = dict(th)
         def unit(x):
@@ -94,7 +98,7 @@ class GenericContactGenerator(CandidateGenerator):
         # snap back onto the surface
         j = int(np.argmin(np.linalg.norm(self.obj.surface_p - out["s"], axis=1))); out["s"] = self.obj.surface_p[j]
         out["a"] = unit(np.asarray(th["a"], float) + rng.normal(0, 0.5 * scale, 3)); out["v"] = unit(np.asarray(th["v"], float) + rng.normal(0, 0.5 * scale, 3))
-        out["L"] = float(np.clip(th["L"] * np.exp(rng.normal(0, 0.4 * scale)), 0.01, 0.15)); out["delta"] = float(np.clip(th["delta"] * np.exp(rng.normal(0, 0.4 * scale)), 0.002, 0.04))
+        out["L"] = float(np.clip(th["L"] * np.exp(rng.normal(0, 0.4 * scale)), 0.01, max(0.15, self._L_max()))); out["delta"] = float(np.clip(th["delta"] * np.exp(rng.normal(0, 0.4 * scale)), 0.002, 0.04))
         out["phi"] = float(np.clip(th["phi"] + rng.normal(0, 0.3 * scale), -0.8, 0.8)); out["w"] = unit(np.asarray(th["w"], float) + rng.normal(0, 0.3 * scale, 3))
         out["psi"] = float(th.get("psi", 0.0) + rng.normal(0, 0.6 * scale))
         if th.get("v2") is not None:
@@ -109,6 +113,8 @@ class GenericContactGenerator(CandidateGenerator):
         Rc = wxyz_to_R(m["q"]); p_c = np.asarray(m["p"], float)
         if hasattr(self.obj, "world_vertices"):
             self._z_top = float(self.obj.world_vertices(Rc, p_c)[:, 2].max())
+            if self.cfg.get("direct_nav", False):
+                self._obj_pose = (Rc, p_c)
         s_w = Rc.apply(np.asarray(th["s"], float)) + p_c; a_w = Rc.apply(np.asarray(th["a"], float)); v_w = Rc.apply(np.asarray(th["v"], float))
         if a_w[2] > 0.45:
             return None                                                   # approaching upward from below the object is not reachable

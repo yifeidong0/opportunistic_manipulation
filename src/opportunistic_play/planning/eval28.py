@@ -67,8 +67,8 @@ def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", 
                 m = u.measure(); agg = aggregate_pairs(m); modes, _ = label_modes(prev, agg, m["w"], DT); prev = agg
                 th = geodesic_deg(wxyz_to_R(m["q"]), R_goal); th_hist.append(th); q_hist.append(m["q"].tolist()); p_hist.append(m["p"].tolist()); tcp_hist.append(m["tcp_p"].tolist())
                 rc = bool(agg["active"][PAIR_IDX["robot"]]); contact_ticks += int(rc); env_ticks += int(bool(agg["active"][PAIR_IDX["step"]])); peak_f = max(peak_f, robot_force(m))
-                if rc and first_contact is None:
-                    first_contact = n_act
+                if first_contact is None and any(c["pair"] == "robot" for c in m["contacts"]):
+                    first_contact = n_act                                        # any measured robot-object contact, however light
                 supported = any(c["pair"] in ("table", "step") for c in m["contacts"]) and abs(m["p"][0]) < 0.4 and abs(m["p"][1]) < 0.4
                 hold = hold + 1 if (th <= 30.0 and supported) else 0; hold15 = hold15 + 1 if (th <= 15.0 and supported) else 0
                 if hold >= 3 and t30 is None:

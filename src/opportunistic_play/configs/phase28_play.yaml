@@ -12,7 +12,7 @@ play_episode_ticks: 200
 play_uniform_frac: 0.15
 w_transfer: 0.0
 transfer_mode: v2
-effect_library: {k_nn: 8, w_effect: 2.0, p_elite: 0.25, p_transfer: 0.25, perturb: 0.25, p_fixture: 0.5, ms_choices: [0.25, 0.4, 0.6]}
+effect_library: {k_nn: 8, w_effect: 2.0, p_elite: 0.25, p_transfer: 0.25, perturb: 0.25, p_fixture: 0.5, ms_choices: [0.3, 0.5, 0.7], L_rel: 1.3, direct_nav: true}
 wm: {n_members: 7, width: 384, depth: 3, steps: 4000, batch: 512, unroll_k: 8}
 mpc: {horizon: 15, execute: 2, candidates: 128, elites: 16, iterations: 1, max_episode_actions: 200, risk_mode: cvar, cvar_frac: 0.4}
 skill_mpc: {candidates: 24, horizon: 30, execute: 2, risk_mode: cvar, cvar_frac: 0.4, w_U: 0.15, tcp_mode: projected, abort_deg: 25.0, abort_after: 8, w_template: 0.0, w_library: 1.0, frac_retrieval: 0.5, frac_random: 0.3, progress_abort_ticks: 0, progress_abort_deg: 3.0}
@@ -21,3 +21,4 @@ reset_mix: {table: 0.4, near: 0.4, tilted: 0.2}
 fixture_jitter: {dx: 0.03, dy: 0.03}
 settle_ticks: 15
 w_nav: 2.5
+intent_timeout: 90

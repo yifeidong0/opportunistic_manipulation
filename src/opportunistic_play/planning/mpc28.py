@@ -12,7 +12,7 @@ from opportunistic_play.common import geodesic_deg, wxyz_to_R
 from opportunistic_play.planning.cem_mpc import SimOracleModel, goal_error_deg, stage_cost
 from opportunistic_play.planning.skill_mpc import SkillMPC
 
-BASE = dict(candidates=24, horizon=40, execute=2, frac_chain=0.25, frac_direct=0.4, n_geo=96, w_library=0.3, w_chain=0.5, w_U=0.15, w_prox=0.0, abort_deg=90.0, cvar_frac=0.4, risk_mode="cvar", contact_match=False, w_brace=0.0, frac_brace=0.0, done_deg=12.0, beam=32)
+BASE = dict(candidates=24, horizon=40, execute=2, frac_chain=0.25, frac_direct=0.4, n_geo=96, w_library=0.3, w_chain=0.5, w_U=0.15, w_prox=0.0, abort_deg=90.0, cvar_frac=0.4, risk_mode="cvar", contact_match=False, w_brace=0.0, frac_brace=0.0, done_deg=12.0, beam=32, intent_timeout=90)
 
 
 class MPC28(SkillMPC):
@@ -153,7 +153,7 @@ def make_planner(policy, env, u, g, obj, tool, wm, library, planner, rng, mask, 
     from opportunistic_play.contacts.archive import ContactArchive
     from opportunistic_play.play.generic_primitives import GenericContactGenerator
     from opportunistic_play.play.effect_library import EffectLibrary
-    gen = GenericContactGenerator(g, obj, horizon=int(planner.get("horizon", BASE["horizon"])), step=u.step_geometry(), rng=rng, lib=EffectLibrary(obj), cfg=dict(ms_choices=planner.get("ms_choices", [0.3, 0.5, 0.8]), p_fixture=planner.get("p_fixture", 0.5)))
+    gen = GenericContactGenerator(g, obj, horizon=int(planner.get("horizon", BASE["horizon"])), step=u.step_geometry(), rng=rng, lib=EffectLibrary(obj), cfg=dict(ms_choices=planner.get("ms_choices", [0.4, 0.6, 0.9]), p_fixture=planner.get("p_fixture", 0.5), L_rel=1.3, direct_nav=True))
     mode = dict(sim="sim", oracle="oracle", hyb="model", model="model", lib="template", random="random")[policy]
     cfg = dict(planner)
     if policy == "model":
