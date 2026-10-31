@@ -1,0 +1,94 @@
+<title>Fifty Effectors</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#f7f8f7;--bg2:#eef0ee;--ink:#1b1f23;--ink2:#4a5157;--muted:#7a8288;--line:#d9dddb;--accent:#2a6f97;--good:#2e8b57;--bad:#b7472a;--warn:#c9881b;--teal:#1f8a8a;--orange:#d35400;--purple:#7d4ea3;--grey:#9aa0a6;
+--display:"Source Serif 4",Georgia,serif;--body:"Source Sans 3","Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",Menlo,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15181b;--bg2:#1e2226;--ink:#e8eaec;--ink2:#b9bfc4;--muted:#8a9197;--line:#333a40;--accent:#6aa9cf;--good:#58b47e;--bad:#e0785a;--warn:#e0a84a;--teal:#4fb3b3;--orange:#e4934a;--purple:#b08ad6;--grey:#6f767c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15181b;--bg2:#1e2226;--ink:#e8eaec;--ink2:#b9bfc4;--muted:#8a9197;--line:#333a40;--accent:#6aa9cf;--good:#58b47e;--bad:#e0785a;--warn:#e0a84a;--teal:#4fb3b3;--orange:#e4934a;--purple:#b08ad6;--grey:#6f767c;color-scheme:dark}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;margin:0}a{color:var(--accent)}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0 0 .4em;line-height:1.15}h1{font-size:clamp(32px,5vw,50px);font-weight:600}h2{font-size:clamp(22px,3vw,30px);font-weight:600}h3{font-size:19px;font-weight:600}h4{font-size:15px;font-family:var(--body);font-weight:600;margin:0 0 .3em}
+p,li{max-width:76ch}code,.mono{font-family:var(--mono);font-size:.88em}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--muted);font-weight:600}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+nav.top .in{display:flex;gap:4px 16px;align-items:center;flex-wrap:wrap;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+nav.top .brand{font-family:var(--display);font-weight:600;font-size:17px;margin-right:auto}nav.top a{color:var(--ink2);text-decoration:none;font-size:14px}
+.shell{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 60px}
+section{padding-block:36px 8px;border-top:1px solid var(--line)}section:first-of-type{border-top:0}
+.lead{font-size:16px;max-width:80ch;margin:0 0 10px}.note{font-size:13px;color:var(--muted);max-width:90ch}
+figure{margin:0;min-width:0}figcaption{font-size:13px;color:var(--ink2);margin-top:5px}video,img{max-width:100%;display:block;border-radius:4px;background:var(--bg2)}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.media-grid.wide{grid-template-columns:repeat(auto-fill,minmax(440px,1fr))}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;border:1px solid var(--line);color:var(--ink2);background:var(--bg2)}.pill.notrun{border-style:dashed}
+.card{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--bg);min-width:0}.three{display:grid;grid-template-columns:1fr;gap:14px}@media (min-width:860px){.three{grid-template-columns:repeat(3,1fr)}}
+.stat{font-family:var(--mono);font-size:13px;color:var(--ink2);margin:0}.stat b{color:var(--ink);font-weight:500}table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}.tbl{overflow-x:auto;min-width:0}th,td{text-align:left;padding:5px 9px;border-bottom:1px solid var(--line)}th{color:var(--ink2);font-size:12.5px}td.num,th.num{text-align:right}
+.bar{display:inline-block;height:9px;background:var(--accent);vertical-align:middle;border-radius:2px;margin-right:6px}.bar.ood{background:var(--orange)}
+details.more{border-left:2px solid var(--line);padding:4px 12px;margin:8px 0;color:var(--ink2);font-size:14px}details.more summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
+</style>
+<nav class="top"><div class="in"><span class="brand">Fifty Effectors</span><a href="#verdict">Verdict</a><a href="#split">Split</a><a href="#flip">Flip thread</a><a href="#scale">40 / 10 evaluation</a><a href="#wm">World model</a><a href="#runs">Runs</a></div></nav>
+<div class="shell"><main>
+<section id="top" style="padding-block:36px 20px"><div class="eyebrow">Phase 2.5 · branch oct_31_scale_effectors_2_5 · simulation · all numbers measured · pending cells labelled</div><h1>Fifty Effectors</h1>
+  <p class="lead" style="font-family:var(--display);font-size:19px;font-style:italic;color:var(--ink2)">Does goal-free play → effect library + cross-effector world model → skill-level MPC hold when the held-tool set grows from 15 training / 5 test YCB objects to 40 / 10, and where does it break? Plus the flip thread continued from Phase 2.4.</p>
+  <p class="note" id="status">Loading measured data…</p></section>
+<section id="verdict"><div class="eyebrow">Executive verdict (measured)</div><h2>Where Phase 2.5 stands</h2><div class="three" id="verdict-cards" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"></div></section>
+<section id="split"><div class="eyebrow">Effector set</div><h2>50 held tools chosen by hull statistics, 40 train / 10 test</h2>
+  <p class="lead">From the 57 usable entries of the generic YCB effector library (a tool is usable when one hull extent fits the 80 mm jaw, protrusion ≤ 220 mm, mass ≤ 1.5 kg, volume ≥ 20 cm³), near-duplicates (same hull family, extents within 5 %, volume within 7.5 %) are dropped keeping the larger one, then the smallest members of the largest family until 50 remain. The test set is family-stratified and keeps the five Phase 2.2–2.4 held-out effectors; three former training effectors (potted meat can, lemon, peach) fall into the test set and their earlier play data are excluded from every Phase 2.5 library and model. Families come from hull shape statistics, never from names.</p>
+  <div class="tbl" id="split-table"></div><p class="note" id="split-cap"></p></section>
+<section id="flip"><div class="eyebrow">Flip thread</div><h2>Two-stage proposals: move to the brace, then tilt</h2>
+  <p class="lead">Phase 2.4 ended with flips as the limit: the oracle on the same 24 proposals flipped 21/40, the planner 14/40. In 12 of the oracle's 19 flip failures the cube never tilted and never reached the step: the proposal set had nothing that moves the object to a brace first. The two-stage mechanism retrieves library records whose measured translation moves the object toward the fixture with little rotation and gives them 30 % of the proposals whenever a horizontal-axis rotation is still needed and the object is free. It reads effects and fixture geometry only.</p>
+  <div class="tbl" id="flip-table"></div><p class="note" id="flip-cap"></p></section>
+<section id="scale"><div class="eyebrow">40 / 10 evaluation</div><h2>Final planner on 40 training and 10 unseen effectors</h2>
+  <p class="lead">Library L40 (all training-effector play) and world model W40 (w768 ensemble on the same data). 5 starts × 3 goals (yaw90, yaw180, flip90) per effector at 300 control steps. Hybrid = model + library prior + brace prior + two-stage proposals (the Phase 2.4 final configuration); library = library selector alone.</p>
+  <h3>By hull family</h3><div class="tbl" id="fam-table"></div><p class="note" id="fam-cap"></p>
+  <h3 style="margin-top:18px">By effector</h3><div class="tbl" id="eff-table"></div><p class="note" id="eff-cap"></p>
+  <h3 style="margin-top:18px">By tool geometry (hybrid)</h3><div class="tbl" id="geo-table"></div><p class="note">Bins of protrusion (how far the tool sticks out of the jaw) and hull volume; each cell lists successes / trials. Correlations are observational: geometry co-varies with family.</p></section>
+<section id="wm"><div class="eyebrow">World model</div><h2>W40 against the 15-effector reference</h2><div class="tbl" id="wm-table"></div><p class="note" id="wm-cap"></p></section>
+<section id="runs"><div class="eyebrow">Runs</div><h2>Provenance</h2><div id="runs-list" class="note"></div></section>
+</main></div>
+<script type="module">
+(async()=>{
+const $=s=>document.querySelector(s);const el=(t,a={},...c)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);for(const x of c)e.append(x);return e;};
+const fmt=(v,d=1)=>v==null||Number.isNaN(v)?'—':Number(v).toFixed(d);
+async function getJ(p){try{const r=await fetch(p);if(!r.ok)return null;return await r.json();}catch(e){return null;}}
+const M=await getJ('data/metrics.json');const MD=await getJ('data/media.json')||{};
+if(!M){$('#status').textContent='data/metrics.json missing.';return;}
+const short=e=>e.replace(/^\d+_|-a/g,'').replace(/_/g,' ');const TR=M.in_domain,TE=M.unseen,FAM=M.families||{},EL=M.effector_lib||{};const ev=M.evals||{};
+const tbl=(head,rows)=>{const t=el('table',{});t.append(el('tr',{},...head.map((h,i)=>el('th',{class:i>0?'num':''},h))));rows.forEach(r=>t.append(el('tr',{},...r.map((c,i)=>el('td',{class:i>0?'num':''},c==null?el('span',{class:'pill notrun'},'not run'):(c instanceof Node?c:String(c)))))));return t;};
+const groups={};for(const k in ev){const [g,p,e]=k.split('/');(groups[g]=groups[g]||{});(groups[g][p]=groups[g][p]||{})[e]=ev[k];}
+const cell=(g,p,e)=>{const c=((groups[g]||{})[p]||{})[e];return c&&c.status==='done'?c:null;};
+const sum=(g,p,effs)=>{let K=0,N=0;const bg={};for(const e of effs){const c=cell(g,p,e);if(!c)continue;K+=c.k30;N+=c.n;for(const [gc,v] of Object.entries(c.by_goal||{})){bg[gc]=bg[gc]||[0,0];bg[gc][0]+=v[0];bg[gc][1]+=v[1];}}return {K,N,bg};};
+const pct=r=>r.N?`${r.K}/${r.N} (${Math.round(100*r.K/r.N)} %)`:null;const bgs=r=>Object.entries(r.bg).sort().map(([g,v])=>`${g} ${v[0]}/${v[1]}`).join(' · ')||null;
+// split table
+const fams=[...new Set(Object.values(FAM))].sort();const srows=fams.map(f=>{const tr=TR.filter(e=>FAM[e]===f),te=TE.filter(e=>FAM[e]===f);return [f,tr.length,te.length,tr.map(short).join(', '),te.map(short).join(', ')];});
+$('#split-table').append(tbl(['hull family','train','test','training effectors','test effectors'],srows));$('#split-cap').textContent=`Dropped as near-duplicates or by the family cap: ${(M.split&&M.split.dropped||[]).map(d=>short(d[0])+' (→ '+(d[1].includes('_')?short(d[1]):d[1])+')').join(', ')}.`;
+// flip thread
+const E4=['004_sugar_box','013_apple','030_fork','040_large_marker'],O5=['007_tuna_fish_can','009_gelatin_box','037_scissors','043_phillips_screwdriver','057_racquetball'];
+const frows=[['2.4 final (brace prior), hybrid, 10 starts','86/120 (72 %)','flip90 14/40','52/75 (69 %)','flip90 14/25'],['oracle on the same 24 proposals (2.4), 10 starts','100/120 (83 %)','flip90 21/40','—','—']];
+const h2=sum('eval30','hyb_brace2_a300',E4),l2=sum('eval30','lib_brace2_a300',E4),h2o=sum('eval_ood30','hyb_brace2_a300',O5);
+frows.push(['+ two-stage proposals, hybrid, 10 starts',pct(h2),h2.bg.flip90?`flip90 ${h2.bg.flip90[0]}/${h2.bg.flip90[1]}`:null,pct(h2o),h2o.bg.flip90?`flip90 ${h2o.bg.flip90[0]}/${h2o.bg.flip90[1]}`:null]);
+frows.push(['+ two-stage proposals, library only, 10 starts',pct(l2),l2.bg.flip90?`flip90 ${l2.bg.flip90[0]}/${l2.bg.flip90[1]}`:null,'—','—']);
+$('#flip-table').append(tbl(['configuration','in-domain (4 effectors)','','held-out (5 effectors, 5 starts)',''],frows));$('#flip-cap').textContent='Same starts and goals as Phase 2.4. The library-only selector does not gain: it cannot exploit the approach candidates because its prior scores rotation progress only, while the model rollout values the brace position through the brace prior.';
+// 40/10 by family
+const polH='hyb_w40_a300',polL='lib_l40_a300';const famrows=[];for(const f of fams){const tr=TR.filter(e=>FAM[e]===f),te=TE.filter(e=>FAM[e]===f);const a=sum('eval_train',polH,tr),b=sum('eval_train',polL,tr),c=sum('eval_test',polH,te),d=sum('eval_test',polL,te);famrows.push([f,pct(a),bgs(a),pct(b),pct(c),bgs(c),pct(d)]);}
+const at=sum('eval_train',polH,TR),bt=sum('eval_train',polL,TR),ct=sum('eval_test',polH,TE),dt=sum('eval_test',polL,TE);famrows.push(['all',pct(at),bgs(at),pct(bt),pct(ct),bgs(ct),pct(dt)]);
+$('#fam-table').append(tbl(['family','train · hybrid','by goal','train · library','test · hybrid','by goal','test · library'],famrows));
+const nd=Object.values(ev).filter(c=>c.status==='done'&&true).length;$('#fam-cap').textContent=`Trials: 5 starts × 3 goals = 15 per effector. Cells finished: ${Object.keys(ev).filter(k=>k.startsWith('eval_t')&&ev[k].status==='done').length} of ${2*(TR.length+TE.length)} in the 40/10 protocol.`;
+// by effector
+const erows=[];for(const [lab,effs,g] of [['train',TR,'eval_train'],['test',TE,'eval_test']]){for(const e of effs){const h=cell(g,polH,e),l=cell(g,polL,e),x=EL[e]||{};const bar=v=>{const s=el('span',{});if(v==null)return s;s.append(el('i',{class:'bar'+(lab==='test'?' ood':''),style:`width:${Math.round(60*v)}px`}),document.createTextNode(Math.round(100*v)+' %'));return s;};
+erows.push([`${short(e)}${lab==='test'?' (test)':''}`,FAM[e]||'—',x.protrusion!=null?Math.round(1000*x.protrusion)+' mm':'—',x.hull_volume_cm3!=null?Math.round(x.hull_volume_cm3)+' cm³':'—',h?bar(h.k30/h.n):null,h?`${h.k30}/${h.n}`:null,h&&h.by_goal.flip90?`${h.by_goal.flip90[0]}/${h.by_goal.flip90[1]}`:null,l?`${l.k30}/${l.n}`:null]);}}
+$('#eff-table').append(tbl(['effector','family','protrusion','hull volume','hybrid','hybrid k/n','flip90','library k/n'],erows));$('#eff-cap').textContent='Orange bars: test effectors (no play data, zero-shot). Protrusion and volume from the convex hull used for the mount.';
+// geometry bins
+const bins=(vals,edges,lab)=>vals.map(v=>{let i=0;while(i<edges.length&&v>edges[i])i++;return i;});
+const PE=[0.06,0.10,0.14],VE=[100,250,500];const geo={};for(const [effs,g,lab] of [[TR,'eval_train','train'],[TE,'eval_test','test']]){for(const e of effs){const h=cell(g,polH,e),x=EL[e];if(!h||!x)continue;const pi=bins([x.protrusion],PE)[0],vi=bins([x.hull_volume_cm3],VE)[0];const k=`${lab}|${pi}|${vi}`;geo[k]=geo[k]||[0,0];geo[k][0]+=h.k30;geo[k][1]+=h.n;}}
+const plab=['≤ 60 mm','60–100 mm','100–140 mm','> 140 mm'],vlab=['≤ 100 cm³','100–250','250–500','> 500 cm³'];const grows=[];for(const lab of ['train','test'])for(let pi=0;pi<4;pi++){const r=[`${lab} · protrusion ${plab[pi]}`];let any=false;for(let vi=0;vi<4;vi++){const v=geo[`${lab}|${pi}|${vi}`];r.push(v?`${v[0]}/${v[1]}`:'—');any=any||!!v;}if(any)grows.push(r);}
+$('#geo-table').append(tbl(['hybrid successes / trials','hull volume '+vlab[0],vlab[1],vlab[2],vlab[3]],grows.length?grows:[['pending','—','—','—','—']]));
+// world model
+const wm=M.models||{};const wrows=Object.entries(wm).map(([k,m])=>{const h=(m.heldout||{}).overall||{};return [k,m.status,m.n_train_transitions??'—',h.rot_deg_h1?fmt(h.rot_deg_h1.mean,2)+'°':'—',h.rot_deg_h5?fmt(h.rot_deg_h5.mean,2)+'°':'—',h.rot_deg_h15?fmt(h.rot_deg_h15.mean,2)+'°':'—',m.wall_s?fmt(m.wall_s/60,0)+' min':'—'];});
+$('#wm-table').append(tbl(['model','status','train transitions','held-out 1-step','5-step','15-step','train time'],wrows.length?wrows:[['W40','pending','—','—','—','—','—']]));$('#wm-cap').textContent='Held-out = validation split of the training-effector play (episode-id hash); test effectors never enter training.';
+// verdict
+const V=$('#verdict-cards');V.append(el('div',{class:'card'},el('h4',{},'Reference (2.4 final, frozen)'),el('p',{class:'stat'},'15 train / 5 test effectors: 72 % in-domain, 69 % held-out, flip90 14/40'),el('p',{class:'note'},'same planner, 300 steps, 57 mm cube next to a 15 mm step')));
+V.append(el('div',{class:'card'},el('h4',{},'Flip thread (measured)'),el('p',{class:'stat'},`two-stage hybrid: in-domain ${pct(h2)||'running'}, flip90 ${h2.bg.flip90?h2.bg.flip90[0]+'/'+h2.bg.flip90[1]:'—'}; held-out ${pct(h2o)||'running'}`),el('p',{class:'note'},'vs 86/120 and 14/40 with the brace prior alone; oracle ceiling 100/120, 21/40')));
+V.append(el('div',{class:'card'},el('h4',{},'40 / 10 scale (measured)'),el('p',{class:'stat'},`train ${pct(at)||'not run'} · test ${pct(ct)||'not run'}`),el('p',{class:'note'},`library-only: train ${pct(bt)||'not run'} · test ${pct(dt)||'not run'}. Pending cells show "not run".`)));
+const done=Object.values(ev).filter(c=>c.status==='done').length;$('#status').textContent=`Data from commit ${M.git_commit}; ${done}/${Object.keys(ev).length} evaluation cells finished; play arms ${Object.entries(M.play||{}).map(([a,v])=>a+' '+Object.values(v).reduce((s,x)=>s+Object.keys(x).length,0)).join(', ')||'—'}; models ${Object.entries(wm).map(([k,m])=>k+' '+m.status).join(', ')}.`;
+$('#runs-list').textContent=`Commit ${M.git_commit}; docs/cross_effector_wm_2_5; results/oplay25; split configs/oplay/split_2_5.json.`;
+})();
+</script>
