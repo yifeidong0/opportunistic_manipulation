@@ -120,6 +120,20 @@ class EnsembleWorldModel:
     def train_mode(self, flag=True):
         self.net.train(flag)
 
+    def ensure_effector(self, eid: str) -> int:
+        """Index of effector `eid` in the descriptor table, appending its TCP-frame geometry descriptor when the checkpoint has never seen
+        the id (grasp variants, new tools). Only valid without id one-hot inputs (cond_mode local / both / legacy)."""
+        if eid in self.effector_ids:
+            return self.effector_ids.index(eid)
+        if self.id_onehot if hasattr(self, "id_onehot") else self.cfg.get("id_onehot", False) or self.cond_mode == "id":
+            raise ValueError(f"effector {eid} unknown to an id-conditioned model")
+        from opportunistic_play.envs.effectors import EffectorGeometry
+        g = EffectorGeometry(eid); dev = self.desc.device
+        self.desc = torch.cat([self.desc, torch.as_tensor(g.descriptor(), dtype=torch.float32, device=dev)[None]], 0)
+        self.curv = torch.cat([self.curv, torch.as_tensor(g.curvature(), dtype=torch.float32, device=dev)[None]], 0)
+        self.effector_ids = list(self.effector_ids) + [eid]
+        return len(self.effector_ids) - 1
+
     def _prep(self, st, a):
         desc = self.desc[st["eff"]]; curv = self.curv[st["eff"]]
         scal, pts, aux = features(st, a, desc, self.obj)

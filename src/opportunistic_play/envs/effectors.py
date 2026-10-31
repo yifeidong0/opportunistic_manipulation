@@ -39,10 +39,20 @@ EFFECTORS = {
 EFFECTOR_IDS = ("jaw", "box", "apple")
 
 
+def _safe(eid: str) -> str:
+    return eid.replace(":", "_").replace("@", "__")
+
+
+def base_effector(eid: str) -> str:
+    """`ycbg:<asset>@<variant>` -> `ycb:<asset>`; other ids unchanged."""
+    return "ycb:" + eid[len("ycbg:"):].split("@")[0] if eid.startswith("ycbg:") else eid
+
+
 def effector_index(eid: str) -> int:
     """Index of an effector in the model's descriptor table (Phase 1 ids 0-2; library effectors appended in sorted order)."""
     if eid in EFFECTOR_IDS:
         return EFFECTOR_IDS.index(eid)
+    eid = base_effector(eid)                                                   # grasp variants share the base tool's slot
     ensure_registered(eid)
     lib = sorted(k for k in EFFECTORS if k.startswith("ycb:"))
     return len(EFFECTOR_IDS) + lib.index(eid)
@@ -65,12 +75,15 @@ def ensure_registered(eid: str):
     if eid not in EFFECTORS and eid.startswith("ycb:"):
         from opportunistic_play.envs.effector_library import register_ycb_effectors
         register_ycb_effectors()
+    if eid not in EFFECTORS and eid.startswith("ycbg:"):
+        from opportunistic_play.envs.effector_library import register_grasp_variant
+        register_grasp_variant(eid)
     if eid not in EFFECTORS:
         raise KeyError(f"unknown effector {eid}")
 
 
 def _tool_dir(eid: str) -> Path:
-    return ROBOT_DIR / f"oplay_{eid.replace(':', '_')}"
+    return ROBOT_DIR / f"oplay_{_safe(eid)}"
 
 
 def tool_meshes(eid: str):
@@ -104,28 +117,28 @@ def effector_agent_uid(eid: str) -> str:
     ensure_registered(eid)
     if eid == "jaw":
         return "xarm7_cr"
-    uid = f"xarm7_oplay_{eid.replace(':', '_')}"
+    uid = f"xarm7_oplay_{_safe(eid)}"
     if uid in REGISTERED_AGENTS:
         return uid
     col, _, meta = tool_meshes(eid)
     m = float(meta["mass"]); e = np.ptp(col.vertices, 0); com = col.center_mass
     I = [m / 12 * (e[1] ** 2 + e[2] ** 2), m / 12 * (e[0] ** 2 + e[2] ** 2), m / 12 * (e[0] ** 2 + e[1] ** 2)]
-    sub = f"oplay_{eid.replace(':', '_')}"
+    sub = f"oplay_{_safe(eid)}"
     link = (f'<link name="tool"><inertial><origin xyz="{com[0]:.4f} {com[1]:.4f} {com[2]:.4f}"/><mass value="{m:.4f}"/>'
             f'<inertia ixx="{I[0]:.2e}" ixy="0" ixz="0" iyy="{I[1]:.2e}" iyz="0" izz="{I[2]:.2e}"/></inertial>'
             f'<collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="{sub}/collision.obj"/></geometry></collision>'
             f'<visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="{sub}/visual.obj"/></geometry></visual></link>'
             '<joint name="tool_fix" type="fixed"><parent link="tcp"/><child link="tool"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>')
     base = (ROBOT_DIR / "xarm7_xarm_gripper.urdf").read_text()
-    path = ROBOT_DIR / f"xarm7_oplay_{eid.replace(':', '_')}.urdf"
+    path = ROBOT_DIR / f"xarm7_oplay_{_safe(eid)}.urdf"
     tmp = path.with_suffix(".urdf.tmp"); tmp.write_text(base.replace("</robot>", link + "</robot>")); tmp.replace(path)
     srdf = ROBOT_DIR / "xarm7_xarm_gripper.srdf"
     if srdf.exists():
-        shutil.copy(srdf, ROBOT_DIR / f"xarm7_oplay_{eid.replace(':', '_')}.srdf")
+        shutil.copy(srdf, ROBOT_DIR / f"xarm7_oplay_{_safe(eid)}.srdf")
     cfg = dict(XArm7CR.urdf_config)
     cfg = dict(_materials=dict(cfg["_materials"], tool=dict(static_friction=0.6, dynamic_friction=0.6, restitution=0.0)),
                link=dict(cfg["link"], tool=dict(material="tool")))
-    cls = type(f"XArm7OPlay_{eid.replace(':', '_').replace('-', '_')}", (XArm7CR,), dict(uid=uid, urdf_path=str(path), urdf_config=cfg, disable_self_collisions=True))
+    cls = type(f"XArm7OPlay_{_safe(eid).replace('-', '_')}", (XArm7CR,), dict(uid=uid, urdf_path=str(path), urdf_config=cfg, disable_self_collisions=True))
     register_agent()(cls)
     return uid
 

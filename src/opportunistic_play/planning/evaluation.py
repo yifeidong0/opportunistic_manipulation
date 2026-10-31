@@ -136,7 +136,7 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
         q_hist = [m["q"].tolist()]; p_hist = [m["p"].tolist()]; tcp_hist = [m["tcp_p"].tolist()]
         n_act = 0; plan_time = []
         while n_act < max_actions:
-            t0 = time.time(); acts, info = pl.plan(m, agg, modes, R_goal, (wm.effector_ids.index(effector) if (wm is not None and hasattr(wm, 'effector_ids') and effector in wm.effector_ids) else 0)); plan_time.append(time.time() - t0)
+            t0 = time.time(); acts, info = pl.plan(m, agg, modes, R_goal, (wm.ensure_effector(effector) if (wm is not None and hasattr(wm, 'ensure_effector')) else 0)); plan_time.append(time.time() - t0)
             for k, a in enumerate(acts):
                 if mask:
                     a = np.array(a, np.float32); a[6] = 0.0

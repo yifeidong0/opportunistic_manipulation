@@ -25,8 +25,16 @@ def ycb_ids():
     return sorted(p.name for p in YCB_MODELS.iterdir() if (p / "collision.ply").exists() and p.name not in EXCLUDE)
 
 
-def mount_from_hull(asset: str, grip_depth=0.03, max_width=0.080):
-    """Returns dict(R_tcp_tool, t_tcp_tool, grip_width, protrusion, family, usable, reason, mass, extents)."""
+GRASP_VARIANTS = ("deep", "mid", "flip", "side", "roll45", "roll90")
+
+
+def mount_from_hull(asset: str, grip_depth=0.03, max_width=0.080, variant: str | None = None):
+    """Returns dict(R_tcp_tool, t_tcp_tool, grip_width, protrusion, family, usable, reason, mass, extents).
+    variant (Phase 2.6 grasp poses, all derived from the hull alone): deep = 70 mm of the tool inside the jaw; mid = gripped at the hull
+    centre (both ends protrude); flip = the other end is gripped; side = grasp axis is the second-smallest extent (if it fits the jaw);
+    roll45 / roll90 = the tool is rotated about the closing axis so a different face points along the approach direction."""
+    if variant == "deep":
+        grip_depth = 0.07
     import trimesh
     d = YCB_MODELS / asset
     m = trimesh.load(d / "collision.ply", force="mesh"); hull = m.convex_hull
@@ -36,11 +44,13 @@ def mount_from_hull(asset: str, grip_depth=0.03, max_width=0.080):
     order = np.argsort(ext)                                                     # smallest first
     info = json.loads((YCB_MODELS / "info_pick_v0.json").read_text()) if (YCB_MODELS / "info_pick_v0.json").exists() else {}
     dens = float(info.get(asset, {}).get("density", 300.0)); mass = dens * float(hull.volume)
-    grasp_i = None
-    for i in order:                                                            # smallest extent that fits the jaw
-        if ext[i] <= max_width:
-            grasp_i = i; break
     out = dict(asset=asset, extents=sorted(ext.tolist()), hull_volume_cm3=float(hull.volume * 1e6), mass=mass)
+    grasp_i = None
+    fits = [i for i in order if ext[i] <= max_width]                          # extents that fit the jaw, smallest first
+    if variant == "side" and len(fits) < 2:
+        return dict(out, usable=False, reason="no second extent fits the jaw")
+    if fits:
+        grasp_i = fits[1] if variant == "side" else fits[0]
     if grasp_i is None:
         return dict(out, usable=False, reason=f"no extent fits the jaw ({ext.min() * 1000:.0f} mm > {max_width * 1000:.0f} mm)")
     rest = [i for i in range(3) if i != grasp_i]; prot_i = max(rest, key=lambda i: ext[i]); third = [i for i in rest if i != prot_i][0]
@@ -54,8 +64,16 @@ def mount_from_hull(asset: str, grip_depth=0.03, max_width=0.080):
         P = (V[mask] - c); P = P - np.outer(P @ z_ax, z_ax); return float(np.linalg.norm(P, axis=1).mean()) if mask.sum() > 3 else 1.0
     if section(t_prot < near + 0.25 * ext[prot_i]) > section(t_prot > t_prot.max() - 0.25 * ext[prot_i]):
         z_ax = -z_ax; x_ax = -x_ax; Rm = np.stack([x_ax, y_ax, z_ax]); t_prot = (V - c) @ z_ax; near = t_prot.min()
+    if variant == "flip":                                                      # grip the far (thicker) end instead
+        z_ax = -z_ax; x_ax = -x_ax; Rm = np.stack([x_ax, y_ax, z_ax]); t_prot = (V - c) @ z_ax; near = t_prot.min()
+    if variant == "mid":
+        grip_depth = 0.5 * (t_prot.max() - near)
     g = c + z_ax * (near + grip_depth)
     protrusion = float(t_prot.max() - (near + grip_depth))
+    if variant in ("roll45", "roll90"):                                        # rotate the tool about the closing axis (TCP y)
+        from scipy.spatial.transform import Rotation as _R
+        Rr = _R.from_euler("y", 45 if variant == "roll45" else 90, degrees=True).as_matrix(); Rm = Rr @ Rm
+        Vt = (V - g) @ Rm.T; protrusion = float(Vt[:, 2].max())
     usable = out["hull_volume_cm3"] >= 20 and protrusion <= 0.22 and mass <= 1.5
     reason = "" if usable else ("too small" if out["hull_volume_cm3"] < 20 else ("protrusion > 220 mm" if protrusion > 0.22 else "mass > 1.5 kg"))
     # geometry family from hull statistics (fill = hull volume / oriented-box volume; cylinders ~0.78, boxes > 0.85, spheres ~0.52)
@@ -72,7 +90,19 @@ def mount_from_hull(asset: str, grip_depth=0.03, max_width=0.080):
     else:
         family = "irregular"
     return dict(out, usable=bool(usable), reason=reason, R_tcp_tool=Rm.tolist(), t_tcp_tool=(-Rm @ g).tolist(), grip_width=float(ext[grasp_i]),
-                protrusion=protrusion, family=family, sphericity=spher, aspect=float(aspect), fill=fill)
+                protrusion=protrusion, family=family, sphericity=spher, aspect=float(aspect), fill=fill, variant=variant)
+
+
+def register_grasp_variant(eid: str):
+    """`ycbg:<asset>@<variant>` -> EFFECTORS entry with the variant mount (Phase 2.6)."""
+    asset, variant = eid[len("ycbg:"):].split("@")
+    if variant not in GRASP_VARIANTS:
+        raise KeyError(f"unknown grasp variant {variant}; choose from {GRASP_VARIANTS}")
+    e = mount_from_hull(asset, variant=variant)
+    if not e.get("usable"):
+        raise ValueError(f"{eid} not usable: {e.get('reason')}")
+    EFFECTORS[eid] = dict(label=f"YCB {asset} held in the jaw, grasp {variant}", asset=asset, mass=e["mass"], R_tcp_tool=e["R_tcp_tool"], t_tcp_tool=e["t_tcp_tool"], grip_width=e["grip_width"], variant=variant)
+    return e
 
 
 def build_library(force=False) -> dict:
