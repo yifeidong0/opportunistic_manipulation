@@ -63,3 +63,16 @@ def arc_theta(obj, Rc, p, q_w, u_w, Phi, i, Vh, rng, ms=None, delta=None):
 def arc_points(con_p, q_w, u_w, Phi, n=6):
     """Waypoints of the rigid rotation of the contact point, from the contact position."""
     return [q_w + R.from_rotvec(u_w * Phi * (k + 1) / n).apply(con_p - q_w) for k in range(n)]
+
+
+def rising_push(obj, Rc, p, d_w, rng, n=4, zmin=0.45):
+    """Straight push along the horizontal direction d_w with a rising slope, on a trailing face, in the upper part of the object. With nothing in the way it tips a tall object; against a blocker the
+    object turns about the blocker, the tool rides under the rising edge and carries it past balance (measured: a flat can against the 15 mm step, 95 deg, settled). The blocker needs no special case."""
+    P = Rc.apply(obj.surface_p) + np.asarray(p, float); N = Rc.apply(obj.surface_n); z0 = float(P[:, 2].min()); H = float(P[:, 2].max()) - z0; ok = ((N @ d_w) < -0.5) & (N[:, 2] > -0.3) & (N[:, 2] < 0.6) & (P[:, 2] > z0 + zmin * H)
+    if not ok.any():
+        return []
+    Rb = Rc.inv(); out = []
+    for i in rng.choice(np.where(ok)[0], size=min(n, int(ok.sum())), replace=False):
+        slope = float(rng.choice([0.0, 0.2, 0.35])); v = d_w + np.array([0, 0, slope]); v = v / np.linalg.norm(v); a = d_w + np.array([0, 0, -0.1]); a = a / np.linalg.norm(a)
+        out.append(dict(s=obj.surface_p[i].copy(), a=Rb.apply(a), v=Rb.apply(v), L=float(rng.uniform(0.08, 0.16)), delta=float(rng.uniform(0.004, 0.012)), ms=float(rng.choice([0.3, 0.4])), w=np.array([0, 0, 1.0]), phi=0.0, v2=None, L2=0.0, leg2="none", s2=None, psi=float(rng.uniform(-np.pi, np.pi)), face=None))
+    return out
