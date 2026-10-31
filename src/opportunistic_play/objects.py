@@ -246,8 +246,25 @@ class MeshObject(ObjectModel):
                 continue
             n = self.surface_n[msk].mean(0); n /= max(np.linalg.norm(n), 1e-9); P.append(self.surface_p[msk].mean(0)); Nn.append(n)
         self.patch_p, self.patch_n = np.array(P), np.array(Nn)
-        self._plane_n = np.asarray(self.hull.face_normals); self._plane_d = np.einsum("ij,ij->i", self._plane_n, self.hull.triangles[:, 0])
+        # hull half-space planes, de-duplicated (facets with normals within ~2 deg and offsets within 1 mm are one plane): a mesh hull has
+        # hundreds of facets, and the signed distance below is a (B, N, F) product — the full facet set ran the GPU out of memory (Phase 2.7)
+        N_all = np.asarray(self.hull.face_normals, float); d_all = np.einsum("ij,ij->i", N_all, self.hull.triangles[:, 0])
+        keep = []
+        for i in np.argsort(-np.asarray(self.hull.area_faces)):
+            if not any(N_all[i] @ N_all[j] > 0.9994 and abs(d_all[i] - d_all[j]) < 1e-3 for j in keep):
+                keep.append(i)
+        self._plane_n = N_all[keep]; self._plane_d = d_all[keep]
         self._finish()
+
+    def sdf(self, P):
+        """Signed distance to the hull (max over half-space planes), evaluated in chunks of planes to bound memory."""
+        import torch
+        A = torch.as_tensor(self._plane_n, dtype=P.dtype, device=P.device); b = torch.as_tensor(self._plane_d, dtype=P.dtype, device=P.device)
+        out = None
+        for k in range(0, A.shape[0], 48):
+            m = (P @ A[k:k + 48].T - b[k:k + 48]).max(-1).values
+            out = m if out is None else torch.maximum(out, m)
+        return out
 
     def size_guess(self):
         return float(np.ptp(np.asarray(self.hull.vertices), 0).max())
