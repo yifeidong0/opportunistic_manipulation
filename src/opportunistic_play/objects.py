@@ -38,7 +38,10 @@ class ObjectModel:
         if kind == "box":
             return BoxObject(spec.get("size", [0.057, 0.057, 0.057]), mass=spec.get("mass", 0.1), mu=spec.get("mu", 0.6), colors=spec.get("colors"), name=spec.get("name", "cube"))
         if kind == "mesh":
-            return MeshObject(spec["asset"], mass=spec.get("mass"), mu=spec.get("mu", 0.6), scale=spec.get("scale", 1.0), name=spec.get("name"))
+            o = MeshObject(spec["asset"], mass=spec.get("mass"), mu=spec.get("mu", 0.6), scale=spec.get("scale", 1.0), name=spec.get("name"))
+            if spec.get("stable"):
+                o.set_stable(spec["stable"])
+            return o
         raise ValueError(kind)
 
     def _finish(self):
@@ -102,8 +105,19 @@ class ObjectModel:
     def face_name(self, i: int) -> str:
         return getattr(self, "face_names", [f"f{k}" for k in range(self.n_faces)])[i]
 
+    def set_stable(self, stable: list):
+        """Phase 2.8: physically computed stable poses replace the merged-facet heuristic. stable: [dict(q_xyzw, down_b, ...)]; a resting
+        "face" is then simply a stable support direction with the hull vertices near that support plane."""
+        V = np.asarray(self.hull.vertices, float); faces = []; self._rest = {}
+        for i, st in enumerate(stable):
+            n = np.asarray(st["down_b"], float); n = n / np.linalg.norm(n); d = V @ n; P = V[d > d.max() - 0.002]
+            faces.append(dict(n=n, c=P.mean(0), verts=P, area=1.0, stable=True)); self._rest[f"f{i}_down"] = R.from_quat(st["q_xyzw"])
+        self.faces = faces; self.face_normals = np.stack([f["n"] for f in faces]); self.n_faces = len(faces)
+
     def rest_rotations(self) -> dict:
         """One resting orientation per stable face (that face down, yaw reference axis along world +x)."""
+        if getattr(self, "_rest", None):
+            return dict(self._rest)
         out = {}
         for i, f in enumerate(self.faces):
             n = f["n"]; a = self._yaw_axis(i)
@@ -166,6 +180,20 @@ class ObjectModel:
         import torch
         A = torch.as_tensor(self._plane_n, dtype=P.dtype, device=P.device); b = torch.as_tensor(self._plane_d, dtype=P.dtype, device=P.device)
         return (P @ A.T - b).max(-1).values
+
+    def world_vertices(self, Rc, p):
+        """Decimated hull vertices in the world (footprint and clearance queries, at most 96 points)."""
+        V = np.asarray(self.hull.vertices, float)
+        if len(V) > 96:
+            V = V[np.linspace(0, len(V) - 1, 96).astype(int)]
+        return Rc.apply(V) + np.asarray(p, float)
+
+    def box_gap(self, Rc, p, center, half):
+        """Surface gap (m) between the object's hull and an axis-aligned box, and the horizontal unit direction object -> box."""
+        P = self.world_vertices(Rc, p); c = np.asarray(center, float); h = np.asarray(half, float)
+        d = np.maximum(np.abs(P - c) - h, 0.0); k = int(np.argmin((d ** 2).sum(1))); gap = float(np.linalg.norm(d[k]))
+        q = np.clip(P[k], c - h, c + h); com = Rc.apply(np.asarray(self.hull.center_mass, float)) + np.asarray(p, float); v = q - com; v[2] = 0.0
+        return gap, v / max(np.linalg.norm(v), 1e-9)
 
     def summary(self) -> dict:
         return dict(kind=self.kind, name=self.name, mass_kg=self.mass, mu=self.mu, size_m=self.size, half_extents=self.half.tolist(), n_faces=self.n_faces,
