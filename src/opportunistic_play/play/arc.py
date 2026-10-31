@@ -34,11 +34,19 @@ def pivot_for(obj, Rc, p, u_w, probe=np.radians(10.0), step=None):
     return best[1]
 
 
-def contacts(obj, Rc, p, q_w, u_w, rng, n=1, min_push=0.2, w_drive=0.7):
+def balance(obj, Rc, p, q_w, u_w):
+    """For a rotation about a non-vertical axis: horizontal distance of the centre of mass from the axis, its height above the axis, and the angle at which it stands over the axis."""
+    com = Rc.apply(np.asarray(obj.hull.center_mass, float)) + np.asarray(p, float); r = com - q_w; r = r - (r @ u_w) * u_w; wg = float(np.linalg.norm(r[:2])); hc = float(max(r[2], 1e-4)); return wg, hc, float(np.arctan2(wg, hc))
+
+
+def contacts(obj, Rc, p, q_w, u_w, rng, n=1, min_push=0.2, w_drive=0.7, mu=0.6):
     """Surface samples the tool can move the object through, reachable from above / the side, chance proportional to squared lever arm. Two mechanisms: pushing (normal against the arc
-    velocity) and friction drive (an upward-facing surface moving tangentially: the tool presses and drags, which also raises the friction at the support). Returns indices."""
+    velocity) and friction drive (an upward-facing surface moving tangentially: the tool presses and drags, which also raises the friction at the support).
+    For a tip the object must turn before it slides: a side push at height h can do that when mu h exceeds the distance from the centre of mass to the axis, so such contacts are preferred. Returns indices."""
     P = Rc.apply(obj.surface_p) + np.asarray(p, float); N = Rc.apply(obj.surface_n); V = np.cross(u_w, P - q_w); sp = np.linalg.norm(V, axis=1); Vh = V / np.maximum(sp[:, None], 1e-9); nv = (N * Vh).sum(1); far = sp > 0.25 * float(np.median(sp))
     push = (nv < -min_push) & (N[:, 2] > -0.5) & far; drive = (N[:, 2] > 0.5) & (np.abs(nv) < 0.5) & far; w = (sp ** 2) * (push + w_drive * (drive & ~push))
+    if abs(u_w[2]) < 0.7:
+        wg, _, _ = balance(obj, Rc, p, q_w, u_w); w = w * (0.1 + (mu * (P[:, 2] - q_w[2]) > wg))
     if w.sum() <= 0:
         return [], Vh
     w = w / w.sum(); return list(rng.choice(len(P), size=min(n, int((w > 0).sum())), replace=False, p=w)), Vh
