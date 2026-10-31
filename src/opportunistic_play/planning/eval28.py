@@ -40,7 +40,7 @@ def settle(env, u, max_ticks=30):
     return bool(np.linalg.norm(m["v"]) < 0.005 and np.linalg.norm(m["w"]) < 0.02), max_ticks
 
 
-def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", "yaw180", "reorient"), planner=None, wm=None, library=None, max_actions=300, video_every=0, seed=0, record=0, verbose=True, split=None, cam=None):
+def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", "yaw180", "reorient"), planner=None, wm=None, library=None, max_actions=300, video_every=0, seed=0, record=0, verbose=True, split=None, cam=None, pom=None):
     from opportunistic_play.planning.mpc28 import make_planner
     split = split or json.loads(SPLIT.read_text()); out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     env = make_env(tool, step=True, render=video_every > 0, step_spec=STEP_SPEC, object_spec=object_spec(split, asset)); u = env.unwrapped
@@ -53,7 +53,7 @@ def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", 
         q0 = R.from_quat(tr["q_start_xyzw"]); u.set_start(np.array([*tr["origin_xy"], 0.03]), R_to_wxyz(q0), 0.0); env.reset(seed=1000 + int(tr["k"]))
         settled, n_settle = settle(env, u); m = u.measure(); Rs = wxyz_to_R(m["q"])
         R_goal = R.from_rotvec(tr["rotvec_goal_w"]) * Rs; th0 = geodesic_deg(Rs, R_goal)
-        pl = make_planner(policy, env, u, g, obj, tool, wm, library, planner or {}, rng=np.random.default_rng(seed * 1000 + 7 * ti + int(tr["k"])), mask=mask, record=ti < record)
+        pl = make_planner(policy, env, u, g, obj, tool, wm, library, planner or {}, rng=np.random.default_rng(seed * 1000 + 7 * ti + int(tr["k"])), mask=mask, record=ti < record, pom=pom)
         pl.reset(); safety = SafetyMonitor(); safety.reset(); agg = aggregate_pairs(m); modes, _ = label_modes(None, agg, m["w"], DT); prev = agg
         th_hist = [th0]; hold = hold15 = 0; t30 = t15 = None; reason = None; frames = []; n_act = 0; plan_time = []; first_contact = None; peak_f = 0.0
         q_hist = [m["q"].tolist()]; p_hist = [m["p"].tolist()]; tcp_hist = [m["tcp_p"].tolist()]; no_contact_success = False; contact_ticks = 0; env_ticks = 0
@@ -111,15 +111,18 @@ def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--asset", required=True); ap.add_argument("--tool", required=True); ap.add_argument("--policy", default="sim"); ap.add_argument("--starts", type=int, nargs="+", default=[0, 1]); ap.add_argument("--goals", nargs="+", default=["yaw90", "yaw180", "reorient"])
-    ap.add_argument("--planner-json", default="{}"); ap.add_argument("--checkpoint", default=None); ap.add_argument("--library", default=None); ap.add_argument("--out", required=True); ap.add_argument("--max-actions", type=int, default=300); ap.add_argument("--video-every", type=int, default=0); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--record", type=int, default=0)
-    a = ap.parse_args(); wm = None; lib = None
+    ap.add_argument("--planner-json", default="{}"); ap.add_argument("--checkpoint", default=None); ap.add_argument("--library", default=None); ap.add_argument("--pom", default=None); ap.add_argument("--out", required=True); ap.add_argument("--max-actions", type=int, default=300); ap.add_argument("--video-every", type=int, default=0); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--record", type=int, default=0)
+    a = ap.parse_args(); wm = None; lib = None; pom = None
+    if a.pom:
+        from opportunistic_play.models.pom28 import POM
+        pom = POM.load(a.pom)
     if a.checkpoint:
         from opportunistic_play.models.wm28 import load_any
         wm = load_any(a.checkpoint)
     if a.library:
         from opportunistic_play.play.library28 import Library28
         lib = Library28.load(a.library)
-    run_cell(a.asset, a.tool, a.out, policy=a.policy, starts=tuple(a.starts), goals=tuple(a.goals), planner=json.loads(a.planner_json), wm=wm, library=lib, max_actions=a.max_actions, video_every=a.video_every, seed=a.seed, record=a.record)
+    run_cell(a.asset, a.tool, a.out, policy=a.policy, starts=tuple(a.starts), goals=tuple(a.goals), planner=json.loads(a.planner_json), wm=wm, library=lib, max_actions=a.max_actions, video_every=a.video_every, seed=a.seed, record=a.record, pom=pom)
 
 
 if __name__ == "__main__":

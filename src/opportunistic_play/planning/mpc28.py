@@ -18,9 +18,9 @@ BASE = dict(candidates=24, horizon=40, execute=2, frac_chain=0.25, frac_direct=0
 class MPC28(SkillMPC):
     is28 = True
 
-    def __init__(self, wm, geometry, generator, archive, obj, step_geom, lib=None, cfg=None, **kw):
+    def __init__(self, wm, geometry, generator, archive, obj, step_geom, lib=None, cfg=None, pom=None, **kw):
         super().__init__(wm, geometry, generator, archive, obj, step_geom, cfg=dict(BASE, **(cfg or {})), **kw)
-        self.lib = lib; self.z_rest = None; self.stats = dict(direct=0, chain=0, geo=0, picked_direct=0, picked_chain=0, picked_geo=0, miss=[])
+        self.lib = lib; self.pom = pom; self.z_rest = None; self.stats = dict(direct=0, chain=0, geo=0, picked_direct=0, picked_chain=0, picked_geo=0, miss=[])
 
     def reset(self):
         super().reset(); self.z_rest = None; self.tabu = []
@@ -120,6 +120,8 @@ class MPC28(SkillMPC):
         if self.mode == "oracle":
             J, th_list = self._oracle_closed_loop(cands, R_goal); info["th_pred"] = th_list
             return J, A, info
+        if self.mode == "pom":
+            return self._score_pom(cands, m, R_goal, th_now, Jl, Jv, A, info)
         if self.mode == "sim":
             ro = self.wm.rollout(None, A); ro["cube_p"] = ro["cube_p"]
         else:
@@ -149,14 +151,31 @@ class MPC28(SkillMPC):
         return J, A, info
 
 
-def make_planner(policy, env, u, g, obj, tool, wm, library, planner, rng, mask, record=False):
+    def _score_pom(self, cands, m, R_goal, th_now, Jl, Jv, A, info):
+        """Primitive outcome model: end orientation of every candidate per ensemble member, risk-averse goal error, disagreement, library follow-up value."""
+        Rc = wxyz_to_R(m["q"]); com = np.asarray(m["p"], float) + Rc.apply(np.asarray(self.obj.hull.center_mass, float)); K = len(cands); sg = self.step_geom
+        thetas = [c["meta"]["theta"] for c in cands]; pres = []
+        for c in cands:
+            nn = int(c["meta"].get("n_nav", 0)); wp = c["wps"][min(nn, len(c["wps"]) - 1)]; pres.append((wp[0], wp[1]))
+        rv, dp, pm, pe, force = self.pom.predict(self.obj, self.g.eid, Rc, com, thetas, pres, (sg["center"] if sg is not None else None), (sg["half"] if sg is not None else None))
+        M = rv.shape[0]; Rg = R_goal; err = np.zeros((M, K))
+        for mi in range(M):
+            err[mi] = np.degrees(((Rg * (R.from_rotvec(rv[mi]) * Rc).inv()).magnitude()))
+        n_w = max(1, int(round(self.c["cvar_frac"] * M))); cv = np.sort(err, 0)[-n_w:].mean(0); J = cv / 30.0 + self.c["w_U"] * np.degrees(np.linalg.norm(rv - rv.mean(0), axis=2)).mean(0) / 10.0
+        J = J + max(0.0, 1.0) * np.maximum(0.0, force - 60.0) / 60.0 * float(self.c.get("w_force", 0.5))
+        end = com + dp.mean(0); lost = (np.abs(end[:, 0]) > 0.33) | (np.abs(end[:, 1]) > 0.33); J = J + 3.0 * lost + self.c["w_noprog"] * (cv > th_now - self.c["noprog_deg"]) * (Jv > th_now / 30.0 - 0.05)
+        J = J + self.c["w_library"] * Jl + self.c["w_chain"] * np.minimum(Jv, cv / 30.0 + 0.2) + self._tabu_cost(cands) + 0.01 * self.rng.random(K)
+        return J, A, dict(th_pred=[None] * K, dis=np.degrees(np.linalg.norm(rv - rv.mean(0), axis=2)).mean(0))
+
+
+def make_planner(policy, env, u, g, obj, tool, wm, library, planner, rng, mask, record=False, pom=None):
     from opportunistic_play.contacts.archive import ContactArchive
     from opportunistic_play.play.generic_primitives import GenericContactGenerator
     from opportunistic_play.play.effect_library import EffectLibrary
     gen = GenericContactGenerator(g, obj, horizon=int(planner.get("horizon", BASE["horizon"])), step=u.step_geometry(), rng=rng, lib=EffectLibrary(obj), cfg=dict(ms_choices=planner.get("ms_choices", [0.4, 0.6, 0.9]), p_fixture=planner.get("p_fixture", 0.5), L_rel=1.3, direct_nav=True))
-    mode = dict(sim="sim", oracle="oracle", hyb="model", model="model", lib="template", random="random")[policy]
+    mode = dict(sim="sim", oracle="oracle", hyb="model", model="model", lib="template", random="random", pom="pom")[policy]
     cfg = dict(planner)
     if policy == "model":
         cfg["w_library"] = 0.0; cfg["w_chain"] = 0.0
     model = SimOracleModel(env, obj) if mode in ("sim", "oracle") else wm
-    return MPC28(model, g, gen, ContactArchive(obj), obj, u.step_geometry(), lib=library, cfg=cfg, rng=rng, mask_jaw=mask, mode=mode, env=env, record=record)
+    return MPC28(model, g, gen, ContactArchive(obj), obj, u.step_geometry(), lib=library, cfg=cfg, pom=pom, rng=rng, mask_jaw=mask, mode=mode, env=env, record=record)
