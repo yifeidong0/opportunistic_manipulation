@@ -123,7 +123,12 @@ class SkillMPC:
             J, th_list = self._oracle_closed_loop(cands, R_goal)
             info["th_pred"] = th_list
             return J, A, info
-        ro = self._rollout_core(st, core, tp0, tR0)
+        if self.mode == "sim":
+            # Simulator-dynamics MPC baseline (Phase 2.5): identical proposals and identical cost terms, the learned ensemble replaced by
+            # open-loop SAPIEN rollouts of the full action sequences from the saved state (single "member": no CVaR, no disagreement)
+            ro = self.wm.rollout(st, A)
+        else:
+            ro = self._rollout_core(st, core, tp0, tR0)
         th = goal_error_deg(ro["cube_R"], Rg)                                                 # (K,H) member-mean / oracle
         if self.mode == "model" and self.c["risk_mode"] == "cvar" and "cube_R_members" in ro:
             thm = goal_error_deg(ro["cube_R_members"], Rg); Jm = stage_cost(thm, ro["cube_p_members"], self.c)
