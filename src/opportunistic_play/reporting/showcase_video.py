@@ -11,7 +11,7 @@ import numpy as np
 
 from opportunistic_play.common import REPO, wxyz_to_R
 from opportunistic_play.objects import BoxObject
-from opportunistic_play.reporting.eval_video import _cube_poly
+from opportunistic_play.reporting.eval_video import _cube_poly, _obj_poly, object_for_eval
 
 RES = REPO / "results" / "oplay22"
 TRAIN = ["013_apple", "040_large_marker", "004_sugar_box", "030_fork", "005_tomato_soup_can", "031_spoon", "061_foam_brick", "017_orange", "044_flat_screwdriver",
@@ -39,19 +39,19 @@ def pick(effector, groups=None):
     return best
 
 
-def panel(Rg, Rc, h, w=240):
+def panel(Rg, Rc, h, w=240, obj=None):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-    obj = BoxObject([0.057] * 3)
+    obj = obj if obj is not None else BoxObject([0.057] * 3)
     fig = plt.figure(figsize=(w / 100, h / 100), dpi=100); fig.patch.set_facecolor("#ffffff")
     for pos, Rm, lab in ((0.52, Rg, "goal"), (0.04, Rc, "current")):
         ax = fig.add_axes([0.0, pos, 1.0, 0.38], projection="3d"); ax.set_axis_off(); ax.set_facecolor("#ffffff")
-        _cube_poly(ax, Rm, obj); ax.set_xlim(-0.04, 0.04); ax.set_ylim(-0.04, 0.04); ax.set_zlim(-0.04, 0.04); ax.view_init(elev=28, azim=-55)
+        _obj_poly(ax, Rm, obj); ax.view_init(elev=28, azim=-55)
         fig.text(0.5, pos + 0.40, lab, color="#444444", ha="center", fontsize=10)
     fig.canvas.draw(); im = np.asarray(fig.canvas.buffer_rgba())[..., :3].copy(); plt.close(fig)
     return im
 
 
-def clip_frames(t, label, tag):
+def clip_frames(t, label, tag, obj=None):
     import imageio, PIL.Image as Image, PIL.ImageDraw as ImageDraw
     frames = imageio.mimread(t["video"], memtest=False); ve = int(t.get("video_every", 2)); q = np.array(t["q_hist"]); Rg = wxyz_to_R(t["q_goal"]).as_matrix()
     T = len(t["th_hist"]) - 1; stop = min(T, int(t["t_success30"]) + 10)
@@ -61,7 +61,7 @@ def clip_frames(t, label, tag):
         if k > stop + 2:
             break
         fr = np.asarray(frames[i])[..., :3]; h = fr.shape[0]
-        pan = panel(Rg, wxyz_to_R(q[k]).as_matrix(), h)
+        pan = panel(Rg, wxyz_to_R(q[k]).as_matrix(), h, obj=obj)
         cell = np.concatenate([fr, pan], 1)
         im = Image.fromarray(cell).resize((CELL_W, CELL_H)); d = ImageDraw.Draw(im)
         txt = f"{label}{' (new effector)' if tag == 'new' else ((' (' + tag + ')') if isinstance(tag, str) else (' (unseen)' if tag else ''))} · {t['goal_class']}" + (f" · success t={t['t_success30']}" if k >= t["t_success30"] else "")
@@ -98,7 +98,7 @@ def main(out: Path, groups=None, extra=(), cells_spec=None, cols=None):
             if b is None:
                 print("no success with video for", c["label"]); cells.append(None); continue
             _, t, g = b; print(c["label"], g, t["goal_class"], "t_success", t["t_success30"])
-            cells.append(clip_frames(t, c["label"], c.get("tag", False)))
+            cells.append(clip_frames(t, c["label"], c.get("tag", False), obj=object_for_eval(Path(c["dir"]))))
     for e in ([] if cells_spec else TRAIN + UNSEEN + list(extra)):
         b = pick(e, groups)
         if b is None:

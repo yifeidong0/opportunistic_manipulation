@@ -193,7 +193,7 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
                   f"succ30={res['success30']} t={t_succ30} reason={reason} plan {res['plan_time_s']*1000:.0f} ms", flush=True)
     env.close()
     summ = summarize(results)
-    dump_json(dict(manifest=manifest(cfg or {}, effector=effector, fixture=fixture, policy=policy, seed=seed, n_trials=len(results), max_actions=max_actions, label=label),
+    dump_json(dict(manifest=manifest(cfg or {}, effector=effector, fixture=fixture, policy=policy, seed=seed, n_trials=len(results), max_actions=max_actions, label=label, object_spec=(object_spec if object_spec is not None else (cfg or {}).get("object"))),
                    summary=summ, trials=results, videos=vids, wall_s=time.time() - t_wall), out / "eval.json")
     if traces:
         dump_json(traces, out / "candidate_traces.json")

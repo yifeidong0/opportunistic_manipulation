@@ -28,6 +28,38 @@ def _cube_poly(ax, Rm, obj, alpha=1.0, scale=1.0):
         pc = Poly3DCollection([V], facecolor=(*rgb, alpha), edgecolor=(0.05, 0.05, 0.05, alpha), linewidth=0.8); ax.add_collection3d(pc)
 
 
+_HULL_RGB = [(0.85, 0.15, 0.15), (0.95, 0.55, 0.1), (0.15, 0.55, 0.2), (0.15, 0.35, 0.8), (0.95, 0.95, 0.95), (0.95, 0.85, 0.1)]
+
+
+def object_for_eval(eval_dir: Path, e: dict | None = None):
+    """The object an evaluation cell manipulated: the manifest's object_spec (recorded from 2026-10-31 15:40 on), else the Phase 2.7 directory
+    layout <grp>/<policy>/<object>/<effector> when <object> is a YCB model id, else the default 57 mm cube."""
+    from opportunistic_play.objects import ObjectModel, MeshObject
+    e = e if e is not None else (json.loads((Path(eval_dir) / "eval.json").read_text()) if (Path(eval_dir) / "eval.json").exists() else {})
+    spec = (e.get("manifest") or {}).get("object_spec")
+    if spec:
+        return ObjectModel.from_spec(spec)
+    from opportunistic_play.envs.effectors import YCB_MODELS
+    cand = Path(eval_dir).parent.name
+    if (YCB_MODELS / cand / "collision.ply").exists():
+        return MeshObject(cand)
+    return BoxObject([0.057] * 3)
+
+
+def _obj_poly(ax, Rm, obj, alpha=1.0):
+    """Draw the object at orientation Rm and set axis limits to its size: the colored cube for boxes, otherwise the convex hull with each
+    facet colored by the dominant body axis of its normal (so orientation changes are visible on any shape)."""
+    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+    half = 0.6 * float(getattr(obj, "size", 0.057))
+    if isinstance(obj, BoxObject) or not hasattr(obj, "hull"):
+        _cube_poly(ax, Rm, obj, alpha=alpha)
+    else:
+        H = obj.hull; c = np.asarray(H.vertices).mean(0); tris = (np.asarray(H.triangles) - c) @ Rm.T; N = np.asarray(H.face_normals)
+        k = np.abs(N).argmax(1); sgn = (N[np.arange(len(N)), k] > 0).astype(int); cols = [(*_HULL_RGB[2 * kk + ss], alpha) for kk, ss in zip(k, sgn)]
+        ax.add_collection3d(Poly3DCollection(list(tris), facecolors=cols, edgecolor=(0.1, 0.1, 0.1, 0.25 * alpha), linewidth=0.2))
+    ax.set_xlim(-half, half); ax.set_ylim(-half, half); ax.set_zlim(-half, half)
+
+
 def _order(P, n):
     c = P.mean(0); u = np.cross(n, [1, 0, 0] if abs(n[0]) < 0.9 else [0, 1, 0]); u /= np.linalg.norm(u); v = np.cross(n, u)
     return np.argsort(np.arctan2((P - c) @ v, (P - c) @ u))
@@ -39,7 +71,7 @@ def render(eval_dir: Path, trial: int, out: Path | None = None, fps: int = 5):
     e = json.loads((eval_dir / "eval.json").read_text()); t = next(x for x in e["trials"] if x["trial"] == trial)
     if "q_hist" not in t or "video" not in t:
         raise SystemExit("trial has no q_hist / video (older eval) ")
-    obj = BoxObject([0.057] * 3)
+    obj = object_for_eval(eval_dir, e)
     frames = imageio.mimread(t["video"], memtest=False); ve = int(t.get("video_every", 2)); q = np.array(t["q_hist"]); th = np.array(t["th_hist"])
     Rg = wxyz_to_R(t["q_goal"]).as_matrix(); n = len(frames); T = len(th) - 1
     out = out or eval_dir / "video" / f"trial{trial:02d}_{t['goal_class']}_panel.mp4"
@@ -51,7 +83,7 @@ def render(eval_dir: Path, trial: int, out: Path | None = None, fps: int = 5):
         fig = plt.figure(figsize=(4.2, h / 100), dpi=100); fig.patch.set_facecolor("#6b6f74")
         for pos, Rm, lab in ((0.05, Rg, "goal"), (0.52, wxyz_to_R(q[k]).as_matrix(), "current")):
             ax = fig.add_axes([pos, 0.68, 0.43, 0.28], projection="3d"); ax.set_axis_off(); ax.set_facecolor("#6b6f74")
-            _cube_poly(ax, Rm, obj, scale=1.0); ax.set_xlim(-0.04, 0.04); ax.set_ylim(-0.04, 0.04); ax.set_zlim(-0.04, 0.04); ax.view_init(elev=28, azim=-55)
+            _obj_poly(ax, Rm, obj); ax.view_init(elev=28, azim=-55)
             ax.set_title(lab, color="white", fontsize=11, pad=0)
         fig.text(0.27, 0.655, f"{th[0]:.0f}° at start", color="white", ha="center", fontsize=9); fig.text(0.74, 0.655, f"{th[k]:.0f}° to goal", color="white", ha="center", fontsize=9)
         ax2 = fig.add_axes([0.16, 0.44, 0.78, 0.19]); ax2.set_facecolor("#6b6f74")
