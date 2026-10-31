@@ -1,7 +1,7 @@
 """Phase 2.8 closed-loop evaluation on the frozen benchmark (docs/cross_object_2_8/SPLIT.json).
 One cell = (target object, held tool, start indices). Differences to planning/evaluation.py, all geometry-generic:
   * start and goal come from the frozen trial table; the object is SETTLED before the goal is fixed (at most 60 ticks; rest = |v| < 5 mm/s and
-    |w| < 0.02 rad/s for 3 consecutive control ticks = 150 physics substeps). A start that does not settle is recorded as invalid, scored separately and replaced by the next frozen start of the same goal;
+    |w| < 0.02 rad/s for 3 consecutive control ticks = 150 physics substeps). A start that does not settle, or that drifts more than 15 mm or 8 deg before the first robot contact, is recorded as invalid, scored separately and replaced by the next frozen start of the same goal;
   * goal = frozen relative world rotation applied to the settled orientation; the initial error must exceed 45 deg;
   * success = geodesic error <= 30 deg (15 deg secondary) for 3 consecutive ticks while the object touches table or step (no height constant);
   * a success before the first robot-object contact is a no_contact_success: counted as failure and reported;
@@ -58,7 +58,7 @@ def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", 
         pl = make_planner(policy, env, u, g, obj, tool, wm, library, planner or {}, rng=np.random.default_rng(seed * 1000 + 7 * ti + int(tr["k"])), mask=mask, record=ti < record, pom=pom)
         pl.cf = cf; pl.reset(); safety = SafetyMonitor(); safety.reset(); agg = aggregate_pairs(m); modes, _ = label_modes(None, agg, m["w"], DT); prev = agg
         th_hist = [th0]; hold = hold15 = 0; t30 = t15 = None; reason = None; frames = []; n_act = 0; plan_time = []; first_contact = None; peak_f = 0.0
-        q_hist = [m["q"].tolist()]; p_hist = [m["p"].tolist()]; tcp_hist = [m["tcp_p"].tolist()]; no_contact_success = False; contact_ticks = 0; env_ticks = 0
+        drifted = False; p_start = np.asarray(m["p"], float).copy(); q_hist = [m["q"].tolist()]; p_hist = [m["p"].tolist()]; tcp_hist = [m["tcp_p"].tolist()]; no_contact_success = False; contact_ticks = 0; env_ticks = 0
         while n_act < max_actions and settled:
             t0 = time.time(); acts, info = pl.plan(m, agg, modes, R_goal, (wm.ensure_effector(tool) if (wm is not None and hasattr(wm, "ensure_effector")) else 0)); plan_time.append(time.time() - t0)
             for a in acts:
@@ -68,6 +68,8 @@ def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", 
                 env.step(torch.as_tensor(np.asarray(a, np.float32))[None]); n_act += 1
                 m = u.measure(); agg = aggregate_pairs(m); modes, _ = label_modes(prev, agg, m["w"], DT); prev = agg
                 th = geodesic_deg(wxyz_to_R(m["q"]), R_goal); th_hist.append(th); q_hist.append(m["q"].tolist()); p_hist.append(m["p"].tolist()); tcp_hist.append(m["tcp_p"].tolist())
+                if first_contact is None and not any(c["pair"] == "robot" for c in m["contacts"]) and (np.linalg.norm(np.asarray(m["p"]) - p_start) > 0.015 or geodesic_deg(wxyz_to_R(m["q"]), Rs) > 8.0):
+                    drifted = True                                               # the object left its start with nothing touching it: the start did not hold
                 rc = bool(agg["active"][PAIR_IDX["robot"]]); contact_ticks += int(rc); env_ticks += int(bool(agg["active"][PAIR_IDX["step"]])); peak_f = max(peak_f, robot_force(m))
                 if first_contact is None and any(c["pair"] == "robot" for c in m["contacts"]):
                     first_contact = n_act                                        # any measured robot-object contact, however light
@@ -87,7 +89,7 @@ def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", 
                     break
             if reason or (t30 is not None and n_act - t30 >= 12):
                 break                                                            # keep a short hold after success, then stop (saves evaluation time)
-        res = dict(trial=ti, **{k: tr[k] for k in ("k", "goal", "pose", "yaw_deg")}, target_pose=tr.get("target_pose"), tilt_deg=tr.get("tilt_deg"), asset=asset, tool=tool, settled=bool(settled), n_settle=n_settle, invalid_start=(not settled) or th0 < 45.0, th0_deg=th0, th_final_deg=th_hist[-1], th_best_deg=float(min(th_hist)),
+        res = dict(trial=ti, **{k: tr[k] for k in ("k", "goal", "pose", "yaw_deg")}, target_pose=tr.get("target_pose"), tilt_deg=tr.get("tilt_deg"), asset=asset, tool=tool, settled=bool(settled), n_settle=n_settle, drifted=drifted, invalid_start=(not settled) or th0 < 45.0 or drifted, th0_deg=th0, th_final_deg=th_hist[-1], th_best_deg=float(min(th_hist)),
                    success30=t30 is not None, success15=t15 is not None, t_success30=t30, t_success15=t15, n_actions=n_act, reason=reason, no_contact_success=no_contact_success, first_contact=first_contact, contact_ticks=contact_ticks, env_ticks=env_ticks, peak_force=peak_f,
                    plan_time_s=float(np.mean(plan_time)) if plan_time else 0.0, n_decisions=getattr(pl, "n_decisions", None), stats=getattr(pl, "stats", None), th_hist=th_hist, q_hist=q_hist, p_hist=p_hist, tcp_hist=tcp_hist, q_goal=R_to_wxyz(R_goal).tolist(), video_every=video_every)
         res["replaces"] = tr.get("replaces"); results.append(res)
