@@ -285,7 +285,8 @@ class SkillMPC:
                 if self.record:
                     self.trace[-1]["end"] = end; self.trace[-1]["ticks"] = it["ticks"]; self.trace[-1]["th_end"] = float(th_now); self.trace[-1]["tick_end"] = int(self.t); self.trace[-1]["core_ticks"] = int(it.get("core_ticks", 0))
                 if getattr(self, "is28", False):
-                    self._note_end(it, m, th_now)
+                    self._note_end(it, m, th_now); e_ = self.stats.setdefault("ends", {}); k_ = f"{it['meta'].get('source')}:{end}"; e_[k_] = e_.get(k_, 0) + 1
+                    self.stats.setdefault("log", []).append((it["meta"].get("source"), end, int(it["ticks"]), int(it["k"]), len(it["wps"]) if it["wps"] is not None else 0, int(it["meta"].get("n_nav", 0)), round(float(it.get("th_start", th_now)), 1), round(float(th_now), 1)))
                 if it["meta"].get("rec_id") is not None and abs(th_now - it.get("th_start", th_now)) < 3.0:
                     self.failed.add(int(it["meta"]["rec_id"]))                        # this library record did nothing from here: do not retrieve it again in this episode
                     if getattr(self, "is28", False) and self.lib is not None:
