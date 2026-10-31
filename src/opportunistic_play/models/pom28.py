@@ -15,10 +15,11 @@ from scipy.spatial.transform import Rotation as R
 
 from opportunistic_play.common import dump_json, wxyz_to_R
 from opportunistic_play.models.ensemble_world_model import BLinear
+from opportunistic_play.models.qs28 import simulate
 from opportunistic_play.models.wm28 import PointEnc, K_FIX, object_tables, tool_tables
 
-N_PRIM = 52
-N_Y = 10                                                                 # rv (3), dp (3), moved logit, fixture-contact logit, log force, follow logit (rotation-following contacts)
+N_PRIM = 62
+N_Y = 11                                                                 # rv (3), dp (3), moved logit, fixture-contact logit, log force, follow logit (rotation-following contacts), trust in the quasi-static prediction
 LEG = {"none": 0, "continue": 1, "maintain": 2, "recontact": 3}
 Y_SCALE = np.array([0.6, 0.6, 0.6, 0.06, 0.06, 0.06], np.float32)
 
@@ -51,10 +52,11 @@ def features(T_o, T_t, Rc: R, com, th, pre_p, pre_R: R, fix_c, fix_h, table_z=0.
     so = np.concatenate([O_F / 0.1, N_F, T_o["curv"][:, None] * 5, z[:, None] / 0.1], 1)
     T_w = pre_R.apply(T_t["pts"]) + np.asarray(pre_p) - com; TN = pre_R.apply(T_t["nor"]); st = np.concatenate([(T_w @ Rf.T) / 0.1, TN @ Rf.T, T_t["curv"][:, None] * 5], 1)
     w_w = Rc.apply(np.asarray(th["w"], float)) * float(th["phi"]); v2 = Rc.apply(np.asarray(th["v2"], float)) if th.get("v2") is not None else np.zeros(3); leg = np.zeros(4); leg[LEG.get(th.get("leg2", "none"), 0)] = 1.0
+    rv_q, dx_q, tou, tip, blk, jam = simulate(T_o, T_t, Rc.as_matrix(), com, th, pre_p, pre_R.as_matrix(), (fix_c, fix_h) if fix_c is not None else None); qs = np.concatenate([Rf @ rv_q, Rf @ dx_q / 0.06, [float(tou), float(tip), float(blk), float(jam)]])
     arc = th.get("arc"); q_F = np.zeros(3); u_F = np.zeros(3); Phi = 0.0
     if arc:
         q_F = Rf @ Rc.apply(np.asarray(arc["q"], float) - com_b); u_F = Rf @ Rc.apply(np.asarray(arc["u"], float)); Phi = float(arc["Phi"])
-    prim = np.concatenate([Rf @ s_w / 0.1, Rf @ a_w, Rf @ v_w, [th["L"] / 0.1, th["delta"] / 0.02, th["ms"], th["phi"]], Rf @ w_w, leg, [th.get("L2", 0.0) / 0.1], Rf @ v2, [com[2] / 0.1, T_o["mass"] / 0.2], [float(bool(arc))], q_F / 0.1, u_F, [Phi], sweep(T_o, T_t, Rc, com, th, pre_p, pre_R, Rf)])
+    prim = np.concatenate([Rf @ s_w / 0.1, Rf @ a_w, Rf @ v_w, [th["L"] / 0.1, th["delta"] / 0.02, th["ms"], th["phi"]], Rf @ w_w, leg, [th.get("L2", 0.0) / 0.1], Rf @ v2, [com[2] / 0.1, T_o["mass"] / 0.2], [float(bool(arc))], q_F / 0.1, u_F, [Phi], sweep(T_o, T_t, Rc, com, th, pre_p, pre_R, Rf), qs])
     sf = np.zeros((K_FIX, 10))
     if fix_c is not None:
         P = O_w + com; q = np.clip(P, np.asarray(fix_c) - np.asarray(fix_h), np.asarray(fix_c) + np.asarray(fix_h)); dv = q - P; d = np.linalg.norm(dv, axis=1); i = np.argsort(d)[:K_FIX]
@@ -65,14 +67,14 @@ def features(T_o, T_t, Rc: R, com, th, pre_p, pre_R: R, fix_c, fix_h, table_z=0.
 def mirror(P, SO, ST, SF, Y):
     """Reflection y -> -y of the interaction frame: a mirrored object and tool obey the same physics. Polar vectors flip y, axial vectors (rotations) flip x and z."""
     P = P.clone(); SO = SO.clone(); ST = ST.clone(); SF = SF.clone(); Y = Y.clone()
-    P[..., [1, 4, 7, 22, 28, 41, 44, 47]] *= -1; P[..., [13, 15, 30, 32, 49, 51]] *= -1; SO[..., [1, 4]] *= -1; ST[..., [1, 4]] *= -1; SF[..., [1, 4, 7]] *= -1; Y[..., [0, 2, 4]] *= -1
+    P[..., [1, 4, 7, 22, 28, 41, 44, 47, 56]] *= -1; P[..., [13, 15, 30, 32, 49, 51, 52, 54]] *= -1; SO[..., [1, 4]] *= -1; ST[..., [1, 4]] *= -1; SF[..., [1, 4, 7]] *= -1; Y[..., [0, 2, 4]] *= -1
     return P, SO, ST, SF, Y
 
 
 def decode_rv(y, prim):
     """Rotation over the primitive (F frame, radians): the follow probability scales the commanded arc, the regression head adds the residual."""
     rv_arc = prim[..., 30:33] * prim[..., 33:34]
-    return y[..., :3] * torch.as_tensor(Y_SCALE[:3], device=y.device) + torch.sigmoid(y[..., 9:10]) * rv_arc
+    return y[..., :3] * torch.as_tensor(Y_SCALE[:3], device=y.device) + torch.sigmoid(y[..., 9:10]) * rv_arc + torch.sigmoid(y[..., 10:11]) * prim[..., 52:55]
 
 
 class POMNet(nn.Module):

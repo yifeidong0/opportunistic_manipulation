@@ -57,7 +57,7 @@ def object_tables(obj, np_obj=NP_OBJ, n_planes=N_PLANES):
     if len(A) < n_planes:
         A = np.concatenate([A, np.repeat(A[:1], n_planes - len(A), 0)]); B = np.concatenate([B, np.repeat(B[:1], n_planes - len(B))])
     return dict(pts=(pts - com).astype(np.float32), nor=nor.astype(np.float32), curv=curv.astype(np.float32), A=A[:n_planes].astype(np.float32), B=B[:n_planes].astype(np.float32),
-                com=com.astype(np.float32), mass=float(obj.mass), half=(0.5 * np.ptp(V, 0)).astype(np.float32))
+                com=com.astype(np.float32), mass=float(obj.mass), half=(0.5 * np.ptp(V, 0)).astype(np.float32), V=V[np.linspace(0, len(V) - 1, min(len(V), 160)).astype(int)].astype(np.float32))
 
 
 def tool_tables(eid, np_tool=NP_TOOL):
