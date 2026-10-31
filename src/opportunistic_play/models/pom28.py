@@ -109,7 +109,7 @@ class POM:
 def load_records(roots, objects=None, holdout=()):
     """Own records of every play dataset that has full poses; sealed objects refused. Returns feature arrays."""
     from opportunistic_play.objects import ObjectModel
-    sp = json.loads(Path("docs/cross_object_2_8/SPLIT.json").read_text()); sealed = set(sp["test"]); P = []; SO = []; ST = []; SF = []; Y = []; meta = []; To = {}; Tt = {}; seen = set(); n = 0; n_arc = 0
+    sp = json.loads(Path("docs/cross_object_2_8/SPLIT.json").read_text()); sealed = set(sp["test"]); P = []; SO = []; ST = []; SF = []; Y = []; meta = []; To = {}; Tt = {}; seen = set(); n = 0; n_arc = 0; GR = []; grp = {}; AZ = []; Q0 = []; QG = []
     for f in sorted(p for r in roots for p in Path(r).glob("*/*/ds/effect_library.json")):
         d = f.parent; a = d.parent.parent.name; e = "ycb:" + d.parent.name
         if a in sealed or (objects and a not in objects):
@@ -131,13 +131,16 @@ def load_records(roots, objects=None, holdout=()):
             rv = (R1 * Rc.inv()).as_rotvec(); dp = com1 - com0; c, s = np.cos(az), np.sin(az); Rf = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1.0]]); rvF = Rf @ rv; dpF = Rf @ dp
             mv = float(np.linalg.norm(rv) > np.radians(3) or np.linalg.norm(dp) > 0.005)
             P.append(pr); SO.append(so); ST.append(st); SF.append(sf); Y.append(np.concatenate([rvF, dpF, [mv, float(r["effect"]["env"]), np.log1p(r["effect"]["force"])]]).astype(np.float32)); meta.append((a, e)); n += 1
-            n_arc += int(bool(th.get("arc")))
+            n_arc += int(bool(th.get("arc"))); AZ.append(az); Q0.append(g["q0"]); QG.append(g.get("q_goal") or [0, 0, 0, 0]); GR.append(grp.setdefault((a, e, tuple(g["q0"])), len(grp)) if g.get("q_goal") else -1)
     print(n, "primitives", n_arc, "rotation-following", len(To), "objects", flush=True)
-    return dict(P=np.stack(P), SO=np.stack(SO), ST=np.stack(ST), SF=np.stack(SF), Y=np.stack(Y)), meta
+    return dict(P=np.stack(P), SO=np.stack(SO), ST=np.stack(ST), SF=np.stack(SF), Y=np.stack(Y)), [(a_, e_, g_, az_, q_, qg_) for (a_, e_), g_, az_, q_, qg_ in zip(meta, GR, AZ, Q0, QG)]
 
 
 def train(data, meta, out, holdout=(), steps=6000, M=5, width=512, batch=256, lr=1e-3, device="cuda", seed=0):
-    torch.manual_seed(seed); rng = np.random.default_rng(seed); n = len(meta); obj = np.array([m[0] for m in meta]); val_o = np.isin(obj, list(holdout)); h = rng.random(n) < 0.1; tr = ~val_o & ~h; va = ~val_o & h
+    torch.manual_seed(seed); rng = np.random.default_rng(seed); n = len(meta); obj = np.array([m[0] for m in meta]); gid = np.array([m[2] for m in meta]); val_o = np.isin(obj, list(holdout)); h = rng.random(n) < 0.1
+    if (gid >= 0).any():                                                      # whole decision states stay on one side of the validation split
+        u_g, inv = np.unique(gid[gid >= 0], return_inverse=True); hg = rng.random(len(u_g)) < 0.1; h[gid >= 0] = hg[inv]
+    tr = ~val_o & ~h; va = ~val_o & h
     T = {k: torch.as_tensor(v, device=device) for k, v in data.items()}; pom = POM(M, width); pom.net.to(device); opt = torch.optim.Adam(pom.net.parameters(), lr=lr, weight_decay=1e-4); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps); ys = torch.as_tensor(Y_SCALE, device=device); idx = np.where(tr)[0]
     big = np.linalg.norm(data["Y"][:, :3], axis=1) > 0.35; w = np.ones(n); w[big] = 4.0; w[data["Y"][:, 6] > 0.5] *= 2.0; p = w[idx] / w[idx].sum()
     def loss(y, Yt, Pt):
@@ -155,7 +158,25 @@ def train(data, meta, out, holdout=(), steps=6000, M=5, width=512, batch=256, lr
             t = lambda k: T[k][b][None].repeat(M, *([1] * T[k][b].dim())); o = pom.net(t("P"), t("SO"), t("ST"), t("SF")); ys_.append(torch.cat([decode_rv(o, t("P")), o[..., 3:6]], -1).mean(0).cpu().numpy())
         Y = np.concatenate(ys_); Yt = data["Y"][i]; pr = Y[:, :3]; tr_ = Yt[:, :3]; e = np.degrees(np.linalg.norm(pr - tr_, axis=1)); e0 = np.degrees(np.linalg.norm(tr_, axis=1)); mv = Yt[:, 6] > 0.5; bigm = np.linalg.norm(tr_, axis=1) > 0.35
         rho = np.corrcoef(np.linalg.norm(pr, axis=1), np.linalg.norm(tr_, axis=1))[0, 1]; cosv = (pr * tr_).sum(1) / np.maximum(np.linalg.norm(pr, axis=1) * np.linalg.norm(tr_, axis=1), 1e-6)
-        return dict(n=len(i), rot_err=float(e.mean()), baseline=float(e0.mean()), rot_err_big=float(e[bigm].mean()) if bigm.any() else None, baseline_big=float(e0[bigm].mean()) if bigm.any() else None, mag_corr=float(rho), dir_cos_big=float(cosv[bigm].mean()) if bigm.any() else None, pos_err_cm=float(100 * np.linalg.norm(Y[:, 3:6] * Y_SCALE[3:6] - Yt[:, 3:6], axis=1).mean()), pos_base_cm=float(100 * np.linalg.norm(Yt[:, 3:6], axis=1).mean()))
+        rk = {}
+        G_ = gid[i]; ok = G_ >= 0
+        if ok.any():                                                          # decision metric: proposals of one state, end error of the predicted best against the true best
+            from opportunistic_play.planning.mpc28 import tilt_yaw
+            az_ = np.array([m[3] for m in meta])[i]; c_, s_ = np.cos(az_), np.sin(az_); toW = lambda v: np.stack([c_ * v[:, 0] - s_ * v[:, 1], s_ * v[:, 0] + c_ * v[:, 1], v[:, 2]], -1); Rq = R.from_quat(np.array([m[4] for m in meta])[i][:, [1, 2, 3, 0]]); Qg = np.array([m[5] for m in meta])[i][:, [1, 2, 3, 0]]; Qg[~ok] = [0, 0, 0, 1.0]; ep = np.zeros(len(i)); et = np.zeros(len(i))
+            for j, rv_ in ((0, toW(pr)), (1, toW(tr_))):
+                Rg_ = R.from_quat(Qg); err = np.degrees((Rg_ * (R.from_rotvec(rv_) * Rq).inv()).magnitude())
+                if j == 0:
+                    ep = err
+                else:
+                    et = err
+            rg = []; rn = []; top3 = []
+            for g in np.unique(G_[ok]):
+                b = np.where(G_ == g)[0]
+                if len(b) < 4:
+                    continue
+                pick = b[np.argmin(ep[b])]; rg.append(et[pick] - et[b].min()); rn.append(et[b].mean() - et[b].min()); top3.append(et[pick] <= np.sort(et[b])[2])
+            rk = dict(states=len(rg), regret=float(np.mean(rg)) if rg else None, regret_random=float(np.mean(rn)) if rn else None, top3=float(np.mean(top3)) if top3 else None)
+        return dict(n=len(i), **rk, rot_err=float(e.mean()), baseline=float(e0.mean()), rot_err_big=float(e[bigm].mean()) if bigm.any() else None, baseline_big=float(e0[bigm].mean()) if bigm.any() else None, mag_corr=float(rho), dir_cos_big=float(cosv[bigm].mean()) if bigm.any() else None, pos_err_cm=float(100 * np.linalg.norm(Y[:, 3:6] * Y_SCALE[3:6] - Yt[:, 3:6], axis=1).mean()), pos_base_cm=float(100 * np.linalg.norm(Yt[:, 3:6], axis=1).mean()))
     t0 = time.time(); log = []; best = (1e9, None, 0)
     for it in range(steps):
         pom.net.train(); b = rng.choice(idx, (M, batch), p=p); bt = torch.as_tensor(b, device=device); Pb, SOb, STb, SFb, Yb = T["P"][bt], T["SO"][bt], T["ST"][bt], T["SF"][bt], T["Y"][bt]

@@ -193,7 +193,7 @@ class SkillMPC:
                 t_ = c["meta"]["theta"]; nn = int(c["meta"].get("n_nav", 0)); wp = c["wps"][min(nn, len(c["wps"]) - 1)]; sg = self.step_geom
                 self.cf.append(dict(eff=self.g.eid, source=c["meta"].get("source"), theta={k: (np.asarray(t_[k]).tolist() if isinstance(t_.get(k), (list, tuple, np.ndarray)) else t_.get(k)) for k in THETA_KEYS if k in t_},
                                     effect=dict(contact=n_rc, env=env_c, force=fmax, ticks=int(it["ticks"]), status="practice"),
-                                    graph=dict(q0=q0_c.tolist(), p0=p0_c.tolist(), q1=np.asarray(m["q"], float).tolist(), p1=np.asarray(m["p"], float).tolist(), pre_p=np.asarray(wp[0], float).tolist(), pre_q=np.asarray(R_to_wxyz(wp[1]), float).tolist(), fix_c=(np.asarray(sg["center"], float).tolist() if sg is not None else None), fix_h=(np.asarray(sg["half"], float).tolist() if sg is not None else None))))
+                                    graph=dict(q0=q0_c.tolist(), p0=p0_c.tolist(), q1=np.asarray(m["q"], float).tolist(), p1=np.asarray(m["p"], float).tolist(), pre_p=np.asarray(wp[0], float).tolist(), pre_q=np.asarray(R_to_wxyz(wp[1]), float).tolist(), fix_c=(np.asarray(sg["center"], float).tolist() if sg is not None else None), fix_h=(np.asarray(sg["half"], float).tolist() if sg is not None else None), q_goal=np.asarray(R_to_wxyz(R_goal), float).tolist())))
             J[i] = float(stage_cost(tha, pa, self.c)[0]) + self.c["w_noprog"] * (tha.min() > th[0] - self.c["noprog_deg"] if False else 0.0)
             traces.append(np.asarray(th))
         u.set_state_dict(saved)
