@@ -44,7 +44,7 @@ def sweep(T_o, T_t, Rc: R, com, th, pre_p, pre_R: R, Rf, n_app=6, n_move=12):
     return np.concatenate([[float(hit.any()), j / (len(path) - 1), float(j < n_app), min(float(max(-dj.min(), 0.0)) / 0.05, 3.0), min(float(max(dj.min(), 0.0)) / 0.05, 3.0), float(n @ vj)], Rf @ x / 0.1, Rf @ n, Rf @ vj, Rf @ np.cross(x, vj) / 0.1])
 
 
-def features(T_o, T_t, Rc: R, com, th, pre_p, pre_R: R, fix_c, fix_h, table_z=0.0):
+def features(T_o, T_t, Rc: R, com, th, pre_p, pre_R: R, fix_c, fix_h, table_z=0.0, use_qs=True):
     """One primitive -> (prim vector, object set (96,8), tool set (64,7), fixture set (K,10), azimuth). T_o / T_t: object_tables / tool_tables entries (numpy)."""
     com_b = T_o["com"]; s_w = Rc.apply(np.asarray(th["s"], float) - com_b); a_w = Rc.apply(np.asarray(th["a"], float)); v_w = Rc.apply(np.asarray(th["v"], float)); az = frame_az(v_w, a_w, s_w)
     c, s = np.cos(az), np.sin(az); Rf = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1.0]])                        # world -> F
@@ -52,7 +52,9 @@ def features(T_o, T_t, Rc: R, com, th, pre_p, pre_R: R, fix_c, fix_h, table_z=0.
     so = np.concatenate([O_F / 0.1, N_F, T_o["curv"][:, None] * 5, z[:, None] / 0.1], 1)
     T_w = pre_R.apply(T_t["pts"]) + np.asarray(pre_p) - com; TN = pre_R.apply(T_t["nor"]); st = np.concatenate([(T_w @ Rf.T) / 0.1, TN @ Rf.T, T_t["curv"][:, None] * 5], 1)
     w_w = Rc.apply(np.asarray(th["w"], float)) * float(th["phi"]); v2 = Rc.apply(np.asarray(th["v2"], float)) if th.get("v2") is not None else np.zeros(3); leg = np.zeros(4); leg[LEG.get(th.get("leg2", "none"), 0)] = 1.0
-    rv_q, dx_q, tou, tip, blk, jam = simulate(T_o, T_t, Rc.as_matrix(), com, th, pre_p, pre_R.as_matrix(), (fix_c, fix_h) if fix_c is not None else None); qs = np.concatenate([Rf @ rv_q, Rf @ dx_q / 0.06, [float(tou), float(tip), float(blk), float(jam)]])
+    qs = np.zeros(10)
+    if use_qs:
+        rv_q, dx_q, tou, tip, blk, jam = simulate(T_o, T_t, Rc.as_matrix(), com, th, pre_p, pre_R.as_matrix(), (fix_c, fix_h) if fix_c is not None else None); qs = np.concatenate([Rf @ rv_q, Rf @ dx_q / 0.06, [float(tou), float(tip), float(blk), float(jam)]])
     arc = th.get("arc"); q_F = np.zeros(3); u_F = np.zeros(3); Phi = 0.0
     if arc:
         q_F = Rf @ Rc.apply(np.asarray(arc["q"], float) - com_b); u_F = Rf @ Rc.apply(np.asarray(arc["u"], float)); Phi = float(arc["Phi"])
@@ -74,17 +76,18 @@ def mirror(P, SO, ST, SF, Y):
 def decode_rv(y, prim):
     """Rotation over the primitive (F frame, radians): the follow probability scales the commanded arc, the regression head adds the residual."""
     rv_arc = prim[..., 30:33] * prim[..., 33:34]
-    return y[..., :3] * torch.as_tensor(Y_SCALE[:3], device=y.device) + torch.sigmoid(y[..., 9:10]) * rv_arc + torch.sigmoid(y[..., 10:11]) * prim[..., 52:55]
+    out = y[..., :3] * torch.as_tensor(Y_SCALE[:3], device=y.device) + torch.sigmoid(y[..., 9:10]) * rv_arc
+    return out + torch.sigmoid(y[..., 10:11]) * prim[..., 52:55] if y.shape[-1] > 10 else out
 
 
 class POMNet(nn.Module):
-    def __init__(self, M=5, width=512, depth=3, pw=64):
+    def __init__(self, M=5, width=512, depth=3, pw=64, n_prim=N_PRIM, n_y=N_Y):
         super().__init__()
-        self.obj = PointEnc(M, 8, pw); self.tool = PointEnc(M, 7, pw); self.fix = PointEnc(M, 10, pw); self.M = M
-        dims = [N_PRIM + 6 * pw] + [width] * depth + [N_Y]; self.layers = nn.ModuleList([BLinear(M, a, b) for a, b in zip(dims[:-1], dims[1:])])
+        self.obj = PointEnc(M, 8, pw); self.tool = PointEnc(M, 7, pw); self.fix = PointEnc(M, 10, pw); self.M = M; self.n_prim = n_prim
+        dims = [n_prim + 6 * pw] + [width] * depth + [n_y]; self.layers = nn.ModuleList([BLinear(M, a, b) for a, b in zip(dims[:-1], dims[1:])])
 
     def forward(self, prim, so, st, sf):
-        x = torch.cat([prim, self.obj(so), self.tool(st), self.fix(sf)], -1)
+        x = torch.cat([prim[..., :self.n_prim], self.obj(so), self.tool(st), self.fix(sf)], -1)
         for i, l in enumerate(self.layers):
             x = l(x)
             if i < len(self.layers) - 1:
@@ -93,8 +96,8 @@ class POMNet(nn.Module):
 
 
 class POM:
-    def __init__(self, M=5, width=512, depth=3, pw=64):
-        self.cfg = dict(kind="pom28", M=M, width=width, depth=depth, pw=pw); self.net = POMNet(M, width, depth, pw); self.Tobj = {}; self.Ttool = {}
+    def __init__(self, M=5, width=512, depth=3, pw=64, n_prim=N_PRIM, n_y=N_Y):
+        self.cfg = dict(kind="pom28", M=M, width=width, depth=depth, pw=pw, n_prim=n_prim, n_y=n_y); self.net = POMNet(M, width, depth, pw, n_prim, n_y); self.Tobj = {}; self.Ttool = {}
 
     def tables(self, obj, tool):
         k = getattr(obj, "name", "o")
@@ -107,7 +110,7 @@ class POM:
     @torch.no_grad()
     def predict(self, obj, tool, Rc: R, com, thetas, pres, fix_c, fix_h):
         """thetas: list of theta dicts; pres: list of (p, R). Returns world rotvec (M,K,3), world dp (M,K,3), p_moved (M,K), p_env (K), force (K), p_follow (M,K)."""
-        To, Tt = self.tables(obj, tool); F = [features(To, Tt, Rc, com, th, p, Rp, fix_c, fix_h) for th, (p, Rp) in zip(thetas, pres)]; self.net.eval(); M = self.net.M
+        To, Tt = self.tables(obj, tool); F = [features(To, Tt, Rc, com, th, p, Rp, fix_c, fix_h, use_qs=self.net.n_prim > 52) for th, (p, Rp) in zip(thetas, pres)]; self.net.eval(); M = self.net.M
         t = lambda i: torch.as_tensor(np.stack([f[i] for f in F]))[None].repeat(M, *([1] * (2 if i == 0 else 3))); yt = self.net(t(0), t(1), t(2), t(3)); rv_F = decode_rv(yt, t(0)).numpy(); y = yt.numpy(); az = np.array([f[4] for f in F]); c, s = np.cos(az), np.sin(az)
         def toW(v):
             return np.stack([c * v[..., 0] - s * v[..., 1], s * v[..., 0] + c * v[..., 1], v[..., 2]], -1)
@@ -118,7 +121,7 @@ class POM:
 
     @classmethod
     def load(cls, path):
-        d = torch.load(Path(path) / "pom.pt", map_location="cpu", weights_only=False); c = d["cfg"]; p = cls(c["M"], c["width"], c["depth"], c["pw"]); p.net.load_state_dict(d["net"]); return p
+        d = torch.load(Path(path) / "pom.pt", map_location="cpu", weights_only=False); c = d["cfg"]; n_p = d["net"]["layers.0.W"].shape[1] - 6 * c["pw"]; n_y = d["net"][f"layers.{c['depth']}.W"].shape[2]; p = cls(c["M"], c["width"], c["depth"], c["pw"], n_p, n_y); p.net.load_state_dict(d["net"]); return p
 
 
 def load_records(roots, objects=None, holdout=()):
