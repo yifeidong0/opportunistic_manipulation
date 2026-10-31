@@ -67,6 +67,7 @@ def aggregate():
         c = cells(d)
         if c:
             M["final"][d.name] = dict(train=table(c, set(sp["train"])), test=table(c, set(sp["test"])), cells=len(c), plan_ms=sum(v["plan_ms"] for v in c.values()) / len(c))
+    rl = REPO / "docs" / "cross_object_2_8" / "RUN_LOG.md"; M["log"] = [[c.strip() for c in ln.strip().strip("|").split("|", 1)] for ln in rl.read_text().splitlines() if ln.startswith("| ") and ln[2:4].isdigit()]
     DATA.mkdir(parents=True, exist_ok=True); dump_json(M, DATA / "metrics.json"); print("aggregated: dev", list(M["dev"]), "final", list(M["final"]), "models", list(M["models"]), "pom", list(M["pom"]))
     return M
 

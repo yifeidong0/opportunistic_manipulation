@@ -1,7 +1,7 @@
 """Phase 2.8 closed-loop evaluation on the frozen benchmark (docs/cross_object_2_8/SPLIT.json).
 One cell = (target object, held tool, start indices). Differences to planning/evaluation.py, all geometry-generic:
-  * start and goal come from the frozen trial table; the object is SETTLED before the goal is fixed (at most 30 ticks; rest = |v| < 5 mm/s and
-    |w| < 0.02 rad/s for one control tick = 50 physics substeps). A start that does not settle is recorded as invalid and scored separately;
+  * start and goal come from the frozen trial table; the object is SETTLED before the goal is fixed (at most 60 ticks; rest = |v| < 5 mm/s and
+    |w| < 0.02 rad/s for 3 consecutive control ticks = 150 physics substeps). A start that does not settle is recorded as invalid, scored separately and replaced by the next frozen start of the same goal;
   * goal = frozen relative world rotation applied to the settled orientation; the initial error must exceed 45 deg;
   * success = geodesic error <= 30 deg (15 deg secondary) for 3 consecutive ticks while the object touches table or step (no height constant);
   * a success before the first robot-object contact is a no_contact_success: counted as failure and reported;
@@ -30,14 +30,14 @@ def object_spec(split, asset):
     return dict(kind="mesh", asset=asset, name=asset, stable=split["objects"][asset]["poses"])
 
 
-def settle(env, u, max_ticks=30):
+def settle(env, u, max_ticks=60, need=3):
+    """Rest = three consecutive control ticks (150 substeps) below tolerance: a marginally stable object that is still accelerating from zero velocity does not pass."""
+    run = 0
     for k in range(max_ticks):
-        m = u.measure()
-        if np.linalg.norm(m["v"]) < 0.005 and np.linalg.norm(m["w"]) < 0.02 and k > 0:
-            return True, k
-        env.step(torch.zeros(1, 7))
-    m = u.measure()
-    return bool(np.linalg.norm(m["v"]) < 0.005 and np.linalg.norm(m["w"]) < 0.02), max_ticks
+        env.step(torch.zeros(1, 7)); m = u.measure(); run = run + 1 if np.linalg.norm(m["v"]) < 0.005 and np.linalg.norm(m["w"]) < 0.02 else 0
+        if run >= need:
+            return True, k + 1
+    return False, max_ticks
 
 
 def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", "yaw180", "reorient"), planner=None, wm=None, library=None, max_actions=300, video_every=0, seed=0, record=0, verbose=True, split=None, cam=None, pom=None):
@@ -88,7 +88,11 @@ def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", 
         res = dict(trial=ti, **{k: tr[k] for k in ("k", "goal", "pose", "yaw_deg")}, target_pose=tr.get("target_pose"), tilt_deg=tr.get("tilt_deg"), asset=asset, tool=tool, settled=bool(settled), n_settle=n_settle, invalid_start=(not settled) or th0 < 45.0, th0_deg=th0, th_final_deg=th_hist[-1], th_best_deg=float(min(th_hist)),
                    success30=t30 is not None, success15=t15 is not None, t_success30=t30, t_success15=t15, n_actions=n_act, reason=reason, no_contact_success=no_contact_success, first_contact=first_contact, contact_ticks=contact_ticks, env_ticks=env_ticks, peak_force=peak_f,
                    plan_time_s=float(np.mean(plan_time)) if plan_time else 0.0, n_decisions=getattr(pl, "n_decisions", None), stats=getattr(pl, "stats", None), th_hist=th_hist, q_hist=q_hist, p_hist=p_hist, tcp_hist=tcp_hist, q_goal=R_to_wxyz(R_goal).tolist(), video_every=video_every)
-        results.append(res)
+        res["replaces"] = tr.get("replaces"); results.append(res)
+        if res["invalid_start"]:                                               # pre-registered rule: the next frozen start of the same goal replaces an invalid start
+            used = {(t["k"], t["goal"]) for t in trials}; nxt = [t for t in split["objects"][asset]["trials"] if t["goal"] == tr["goal"] and t["k"] > tr["k"] and (t["k"], t["goal"]) not in used]
+            if nxt:
+                trials.append(dict(nxt[0], replaces=int(tr["k"])))
         if frames:
             import imageio
             vd = out / "video"; vd.mkdir(exist_ok=True); fn = vd / f"trial{ti:02d}_{tr['goal']}_{'ok' if res['success30'] else 'fail'}.mp4"
