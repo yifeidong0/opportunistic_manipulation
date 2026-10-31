@@ -15,6 +15,7 @@ from opportunistic_play.models import so3
 from opportunistic_play.models.wm28 import GeomWM, OUT, SCALE
 
 KEYS = ("com", "cR", "cv", "cw", "tp", "tR", "tv", "tw", "fix")
+LEGACY_SPLIT = False
 
 
 class Data:
@@ -40,7 +41,8 @@ class Data:
                 arr["fix"].append(np.tile(f, (T + 1, 1)))
                 A.append(np.concatenate([z["action"].astype(np.float32), np.zeros((1, 7), np.float32)])); act.append(z["tokens"][:, :, 0].astype(np.float32)); F.append(z["agg_J"][:, 0].astype(np.float32))
                 oid.append(np.full(T + 1, o)); tid.append(np.full(T + 1, t)); left.append(T - np.arange(T + 1)); ep.append(np.full(T + 1, n_ep))
-                h = int(hashlib.sha256((str(d) + e["file"] + str(seed)).encode()).hexdigest(), 16) % 1000; val.append(np.full(T + 1, h < val_frac * 1000))
+                key = (e["episode_id"] + str(seed)) if LEGACY_SPLIT else (str(d) + e["file"] + str(seed))                 # legacy = the exact Phase 2.7 episode split, for same-split comparisons
+                h = int(hashlib.sha256(key.encode()).hexdigest(), 16) % 1000; val.append(np.full(T + 1, h < val_frac * 1000))
                 pk = (o, t); pairs.setdefault(pk, len(pairs)); pair.append(np.full(T + 1, pairs[pk])); n_ep += 1
         self.dev = device; self.n_ep = n_ep
         self.s = {k: torch.as_tensor(np.concatenate(v), device=device) for k, v in arr.items()}
@@ -112,8 +114,8 @@ def schedule(it, steps):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--objects", default=None); ap.add_argument("--width", type=int, default=768); ap.add_argument("--members", type=int, default=7); ap.add_argument("--batch", type=int, default=192); ap.add_argument("--lr", type=float, default=7e-4); ap.add_argument("--seed", type=int, default=0)
-    a = ap.parse_args(); dev = os.environ.get("OPLAY_DEVICE", "cpu"); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed); rng = np.random.default_rng(a.seed)
+    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--objects", default=None); ap.add_argument("--width", type=int, default=768); ap.add_argument("--members", type=int, default=7); ap.add_argument("--batch", type=int, default=192); ap.add_argument("--lr", type=float, default=7e-4); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--legacy-split", action="store_true")
+    a = ap.parse_args(); globals()["LEGACY_SPLIT"] = a.legacy_split; dev = os.environ.get("OPLAY_DEVICE", "cpu"); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed); rng = np.random.default_rng(a.seed)
     allowed = set(a.objects.split(",")) if a.objects else None
     sealed = set(json.loads(Path("docs/cross_object_2_8/SPLIT.json").read_text())["test"])
     dirs = sorted(p.parent for r in a.roots for p in Path(r).glob("*/*/ds/index.json")); dirs = [d for d in dirs if d.parent.parent.name not in sealed and (allowed is None or d.parent.parent.name in allowed)]
