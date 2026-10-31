@@ -1,4 +1,4 @@
-# Phase 2.4 results — pushing skill-level MPC goal reaching
+# Phase 2.4 results — pushing skill-level MPC goal reaching (final, 2026-10-31 05:45)
 
 Page: https://claude.ai/artifact/Qg7KU6NX7Bh4Ln4PzJMMjk · branch `oct_30_cross_effector_wm_2_4` · all numbers measured in simulation at 300 control steps unless stated; counts with every rate.
 Reference (Phase 2.3 combination @300): library 72/120 in-domain, 84/150 held-out; hybrid 73/120, 82/150; flip90 11/40.
@@ -43,11 +43,12 @@ Range 32–43/60. Above the reference band: hybrid without abort 43/60, hybrid l
 | library-only, no abort | 72 (60 %) | 11/40 |
 | library-only + brace prior | 79 (66 %) | 14/40 |
 | grown library (G5 fixture-aware pass, 15 effectors), hybrid / library | 76 (63 %) / 70 (58 %) | 14/40 / 13/40 |
+| final + w768 retrained with the flip-rich G5 and fixprop play (w768g5) | 86 (72 %) | 16/40 |
 
 Library growth (R6) is a **negative result**: 26 k records per effector instead of 16 k did not raise success. The brace prior (R8) is the only new mechanism with a consistent sign in both planners (+3 and +6 points), still within noise individually.
 
 ### 3.4 World-model capacity sweep (held-out rollout error, 1 / 5 / 15 steps)
-g2wide (7×512, unroll 8): 0.37° / 1.91° / 6.13°; w768: 0.53° / 2.08° / 5.78°; u16: 0.58° / 2.18° / 5.70°; w256: 0.60° / 2.20° / 6.50°. Capacity changes move the 15-step error by < 0.5°, and the control effect (w768 vs g2wide: 83 vs 81/120) is within noise.
+g2wide (7×512, unroll 8): 0.37° / 1.91° / 6.13°; w768: 0.53° / 2.08° / 5.78°; u16: 0.58° / 2.18° / 5.70°; w256: 0.60° / 2.20° / 6.50°. w768g5 (same architecture, G5 + fixprop play added): 0.58° / 2.18° / 5.89°. Capacity and data changes move the 15-step error by < 0.5°, and the control effects (w768 vs g2wide 83 vs 81/120; w768g5 vs w768 86 vs 86/120, flips 16 vs 14/40) are within noise.
 
 ### 3.5 World-model accuracy measured three ways
 1. Open-loop rollout error (above).
