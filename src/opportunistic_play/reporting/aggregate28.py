@@ -18,20 +18,20 @@ def wilson(k, n, z=1.96):
 def cells(root):
     out = {}
     for f in sorted(glob.glob(str(root / "*" / "*" / "eval.json"))):
-        d = json.loads(Path(f).read_text()); o, e = f.split("/")[-3:-1]; tr = [dict(goal=t["goal"], ok=bool(t["success30"]), ok15=bool(t["success15"]), inv=bool(t["invalid_start"]), nc=bool(t["no_contact_success"]), reason=t.get("reason"), best=t["th_best_deg"], k=t["k"], tilt=t.get("tilt_deg")) for t in d["trials"]]
+        d = json.loads(Path(f).read_text()); o, e = f.split("/")[-3:-1]; tr = [dict(goal=t["goal"], ok=bool(t["success30"]), held=bool(t["success30"]) and t["th_final_deg"] <= 30.0, ok15=bool(t["success15"]), inv=bool(t["invalid_start"]), nc=bool(t["no_contact_success"]), reason=t.get("reason"), best=t["th_best_deg"], k=t["k"], tilt=t.get("tilt_deg")) for t in d["trials"]]
         out[f"{o}/{e}"] = dict(obj=o, tool=e, plan_ms=d["summary"]["mean_plan_ms"], trials=tr)
     return out
 
 
 def table(cs, objs=None):
-    A = dict(n=0, k=0, k15=0, inv=0, nc=0, unsafe=0, by_goal=collections.defaultdict(lambda: [0, 0]), by_obj=collections.defaultdict(lambda: [0, 0]), by_tool=collections.defaultdict(lambda: [0, 0]))
+    A = dict(n=0, k=0, k15=0, held=0, inv=0, nc=0, unsafe=0, by_goal=collections.defaultdict(lambda: [0, 0]), by_obj=collections.defaultdict(lambda: [0, 0]), by_tool=collections.defaultdict(lambda: [0, 0]))
     for c in cs.values():
         if objs is not None and c["obj"] not in objs:
             continue
         for t in c["trials"]:
             if t["inv"]:
                 A["inv"] += 1; continue
-            A["n"] += 1; A["k"] += t["ok"]; A["k15"] += t["ok15"]; A["nc"] += t["nc"]; A["unsafe"] += bool(t["reason"])
+            A["n"] += 1; A["k"] += t["ok"]; A["k15"] += t["ok15"]; A["held"] += t["held"]; A["nc"] += t["nc"]; A["unsafe"] += bool(t["reason"])
             for key, name in (("by_goal", t["goal"]), ("by_obj", c["obj"]), ("by_tool", c["tool"])):
                 A[key][name][0] += t["ok"]; A[key][name][1] += 1
     A["ci"] = wilson(A["k"], A["n"])
