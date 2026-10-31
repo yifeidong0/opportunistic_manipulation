@@ -91,12 +91,12 @@ class POM:
 
     @torch.no_grad()
     def predict(self, obj, tool, Rc: R, com, thetas, pres, fix_c, fix_h):
-        """thetas: list of theta dicts; pres: list of (p, R). Returns world rotvec (M,K,3), world dp (M,K,3), p_moved (K), p_env (K), force (K)."""
+        """thetas: list of theta dicts; pres: list of (p, R). Returns world rotvec (M,K,3), world dp (M,K,3), p_moved (K), p_env (K), force (K), p_follow (M,K)."""
         To, Tt = self.tables(obj, tool); F = [features(To, Tt, Rc, com, th, p, Rp, fix_c, fix_h) for th, (p, Rp) in zip(thetas, pres)]; self.net.eval(); M = self.net.M
         t = lambda i: torch.as_tensor(np.stack([f[i] for f in F]))[None].repeat(M, *([1] * (2 if i == 0 else 3))); yt = self.net(t(0), t(1), t(2), t(3)); rv_F = decode_rv(yt, t(0)).numpy(); y = yt.numpy(); az = np.array([f[4] for f in F]); c, s = np.cos(az), np.sin(az)
         def toW(v):
             return np.stack([c * v[..., 0] - s * v[..., 1], s * v[..., 0] + c * v[..., 1], v[..., 2]], -1)
-        return toW(rv_F), toW(y[..., 3:6] * Y_SCALE[3:6]), 1 / (1 + np.exp(-y[..., 6].mean(0))), 1 / (1 + np.exp(-y[..., 7].mean(0))), np.expm1(np.clip(y[..., 8].mean(0), 0, 6))
+        return toW(rv_F), toW(y[..., 3:6] * Y_SCALE[3:6]), 1 / (1 + np.exp(-y[..., 6].mean(0))), 1 / (1 + np.exp(-y[..., 7].mean(0))), np.expm1(np.clip(y[..., 8].mean(0), 0, 6)), 1 / (1 + np.exp(-y[..., 9]))
 
     def save(self, path):
         path = Path(path); path.mkdir(parents=True, exist_ok=True); torch.save(dict(cfg=self.cfg, net={k: v.cpu() for k, v in self.net.state_dict().items()}), path / "pom.pt"); (path / "config.json").write_text(json.dumps(self.cfg))

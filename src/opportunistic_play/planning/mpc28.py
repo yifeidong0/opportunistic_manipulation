@@ -194,7 +194,7 @@ class MPC28(SkillMPC):
         thetas = [c["meta"]["theta"] for c in cands]; pres = []
         for c in cands:
             nn = int(c["meta"].get("n_nav", 0)); wp = c["wps"][min(nn, len(c["wps"]) - 1)]; pres.append((wp[0], wp[1]))
-        rv, dp, pm, pe, force = self.pom.predict(self.obj, self.g.eid, Rc, com, thetas, pres, (sg["center"] if sg is not None else None), (sg["half"] if sg is not None else None))
+        rv, dp, pm, pe, force, pf = self.pom.predict(self.obj, self.g.eid, Rc, com, thetas, pres, (sg["center"] if sg is not None else None), (sg["half"] if sg is not None else None))
         M = rv.shape[0]; Rg = R_goal; err = np.zeros((M, K)); wy = float(self.c.get("w_yaw", 1.0))
         for mi in range(M):
             Re = R.from_rotvec(rv[mi]) * Rc
@@ -202,6 +202,10 @@ class MPC28(SkillMPC):
                 err[mi] = np.degrees(((Rg * Re.inv()).magnitude()))
             else:
                 ti, ya, _ = tilt_yaw(Re, Rg); err[mi] = np.hypot(ti, wy * ya)
+        if self.c.get("score_mix", False):                                     # a rotation-following contact either completes or leaves the object: expected error of the two outcomes, not the error of the mean
+            for i, th in enumerate(thetas):
+                if th.get("arc"):
+                    a_ = th["arc"]; e_full = np.degrees((Rg * (R.from_rotvec(Rc.apply(np.asarray(a_["u"], float)) * float(a_["Phi"])) * Rc).inv()).magnitude()); err[:, i] = pf[:, i] * e_full + (1 - pf[:, i]) * th_now
         n_w = max(1, int(round(self.c["cvar_frac"] * M))); cv = np.sort(err, 0)[-n_w:].mean(0); J = cv / 30.0 + self.c["w_U"] * np.degrees(np.linalg.norm(rv - rv.mean(0), axis=2)).mean(0) / 10.0
         J = J + max(0.0, 1.0) * np.maximum(0.0, force - 60.0) / 60.0 * float(self.c.get("w_force", 0.5))
         end = com + dp.mean(0); lost = (np.abs(end[:, 0]) > 0.33) | (np.abs(end[:, 1]) > 0.33); J = J + 3.0 * lost + self.c["w_noprog"] * (cv > th_now - self.c["noprog_deg"]) * (Jv > th_now / 30.0 - 0.05)
