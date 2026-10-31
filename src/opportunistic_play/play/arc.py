@@ -34,13 +34,14 @@ def pivot_for(obj, Rc, p, u_w, probe=np.radians(10.0), step=None):
     return best[1]
 
 
-def contacts(obj, Rc, p, q_w, u_w, rng, n=1, min_push=0.2):
-    """Surface samples the tool can push on: normal against the arc velocity, reachable from above / the side, chance proportional to squared lever arm. Returns indices."""
-    P = Rc.apply(obj.surface_p) + np.asarray(p, float); N = Rc.apply(obj.surface_n); V = np.cross(u_w, P - q_w); sp = np.linalg.norm(V, axis=1); Vh = V / np.maximum(sp[:, None], 1e-9)
-    ok = ((N * Vh).sum(1) < -min_push) & (N[:, 2] > -0.5) & (sp > 0.25 * float(np.median(sp)))
-    if not ok.any():
+def contacts(obj, Rc, p, q_w, u_w, rng, n=1, min_push=0.2, w_drive=0.7):
+    """Surface samples the tool can move the object through, reachable from above / the side, chance proportional to squared lever arm. Two mechanisms: pushing (normal against the arc
+    velocity) and friction drive (an upward-facing surface moving tangentially: the tool presses and drags, which also raises the friction at the support). Returns indices."""
+    P = Rc.apply(obj.surface_p) + np.asarray(p, float); N = Rc.apply(obj.surface_n); V = np.cross(u_w, P - q_w); sp = np.linalg.norm(V, axis=1); Vh = V / np.maximum(sp[:, None], 1e-9); nv = (N * Vh).sum(1); far = sp > 0.25 * float(np.median(sp))
+    push = (nv < -min_push) & (N[:, 2] > -0.5) & far; drive = (N[:, 2] > 0.5) & (np.abs(nv) < 0.5) & far; w = (sp ** 2) * (push + w_drive * (drive & ~push))
+    if w.sum() <= 0:
         return [], Vh
-    w = (sp ** 2) * ok; w = w / w.sum(); return list(rng.choice(len(P), size=min(n, int(ok.sum())), replace=False, p=w)), Vh
+    w = w / w.sum(); return list(rng.choice(len(P), size=min(n, int((w > 0).sum())), replace=False, p=w)), Vh
 
 
 def arc_theta(obj, Rc, p, q_w, u_w, Phi, i, Vh, rng, ms=None, delta=None):
