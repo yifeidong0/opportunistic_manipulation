@@ -1,0 +1,19 @@
+{
+ "train": [
+  "065-g_cups",
+  "050_medium_clamp",
+  "073-c_lego_duplo",
+  "016_pear",
+  "005_tomato_soup_can",
+  "009_gelatin_box",
+  "072-c_toy_airplane",
+  "058_golf_ball"
+ ],
+ "test": [
+  "008_pudding_box",
+  "040_large_marker",
+  "025_mug",
+  "054_softball"
+ ],
+ "rule": "one unseen object per hull family (seed 27), max 4"
+}
