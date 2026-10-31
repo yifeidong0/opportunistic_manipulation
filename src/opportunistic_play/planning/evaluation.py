@@ -97,7 +97,7 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
         executor = ContactPhaseExecutor(obj, mode=ex_mode, cfg=ex_cfg)
     if policy.startswith("skill_"):
         planner_cfg = {k: v for k, v in (planner_cfg or {}).items() if k not in ("candidates", "iterations", "elites", "horizon", "execute", "sigma0", "frac_snippets", "frac_geometric")} | dict(cfg.get("skill_mpc", {}) if cfg else {})
-    trials = goal_set(n_starts, seed=1234, classes={"standard": None, "long": GOAL_CLASSES_LONG, "all": {**GOAL_CLASSES, **GOAL_CLASSES_LONG}, "flip": {"flip90": GOAL_CLASSES["flip90"]}}[goals])
+    trials = goal_set(n_starts, seed=1234, classes={"standard": None, "long": GOAL_CLASSES_LONG, "all": {**GOAL_CLASSES, **GOAL_CLASSES_LONG}, "flip": {"flip90": GOAL_CLASSES["flip90"]}, "yaw": {"yaw90": GOAL_CLASSES["yaw90"], "yaw180": GOAL_CLASSES["yaw180"]}}[goals])
     if generic and verbose:
         print(f"[eval] generic generator; effect library {len(gen.lib)} records, effectors {gen.lib.summary()['effectors']}", flush=True)
     results = []; vids = []; traces = []

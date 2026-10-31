@@ -187,7 +187,7 @@ def main(argv=None):
     p.add_argument("--candidates", type=int, default=None); p.add_argument("--label", default=None); p.add_argument("--record-trials", type=int, default=2)
     p.add_argument("--object", default=None); p.add_argument("--fixtures", default=None); p.add_argument("--planner-json", default=None)
     p.add_argument("--library", nargs="*", default=None, help="effect_library.json files (Phase 2.2 generic planner)")
-    p.add_argument("--goals", default="standard", choices=["standard", "long", "all", "flip"], help="long = flip180 and flip90+yaw90 (Phase 2.2 long-horizon cells)"); p.set_defaults(fn=cmd_eval)
+    p.add_argument("--goals", default="standard", choices=["standard", "long", "all", "flip", "yaw"], help="long = flip180 and flip90+yaw90 (Phase 2.2 long-horizon cells)"); p.set_defaults(fn=cmd_eval)
     for n, s in (("stage2", 2), ("stage3", 3)):
         p = sub.add_parser(n); p.add_argument("--config", required=True); p.add_argument("--smoke", action="store_true"); p.set_defaults(fn=lambda a, s=s: cmd_jobs(a, s))
     p = sub.add_parser("transfer"); p.add_argument("--source", default="jaw"); p.add_argument("--target", default="apple"); p.add_argument("--fixture", default="no_step")
