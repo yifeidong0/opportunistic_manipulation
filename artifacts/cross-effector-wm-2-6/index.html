@@ -1,0 +1,57 @@
+<title>Grasp Variants</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#f7f8f7;--bg2:#eef0ee;--ink:#1b1f23;--ink2:#4a5157;--muted:#7a8288;--line:#d9dddb;--accent:#2a6f97;--good:#2e8b57;--bad:#b7472a;--warn:#c9881b;--orange:#d35400;--grey:#9aa0a6;
+--display:"Source Serif 4",Georgia,serif;--body:"Source Sans 3","Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",Menlo,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15181b;--bg2:#1e2226;--ink:#e8eaec;--ink2:#b9bfc4;--muted:#8a9197;--line:#333a40;--accent:#6aa9cf;--good:#58b47e;--bad:#e0785a;--warn:#e0a84a;--orange:#e4934a;--grey:#6f767c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15181b;--bg2:#1e2226;--ink:#e8eaec;--ink2:#b9bfc4;--muted:#8a9197;--line:#333a40;--accent:#6aa9cf;--good:#58b47e;--bad:#e0785a;--warn:#e0a84a;--orange:#e4934a;--grey:#6f767c;color-scheme:dark}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;margin:0}a{color:var(--accent)}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0 0 .4em;line-height:1.15}h1{font-size:clamp(32px,5vw,50px);font-weight:600}h2{font-size:clamp(22px,3vw,30px);font-weight:600}h3{font-size:19px;font-weight:600}h4{font-size:15px;font-family:var(--body);font-weight:600;margin:0 0 .3em}
+p,li{max-width:76ch}.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--muted);font-weight:600}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+nav.top .in{display:flex;gap:4px 16px;align-items:center;flex-wrap:wrap;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+nav.top .brand{font-family:var(--display);font-weight:600;font-size:17px;margin-right:auto}nav.top a{color:var(--ink2);text-decoration:none;font-size:14px}
+.shell{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 60px}
+section{padding-block:36px 8px;border-top:1px solid var(--line)}section:first-of-type{border-top:0}
+.lead{font-size:16px;max-width:80ch;margin:0 0 10px}.note{font-size:13px;color:var(--muted);max-width:90ch}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;border:1px solid var(--line);color:var(--ink2);background:var(--bg2)}.pill.notrun{border-style:dashed}
+.card{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--bg);min-width:0}.three{display:grid;grid-template-columns:1fr;gap:14px}@media (min-width:860px){.three{grid-template-columns:repeat(3,1fr)}}
+.stat{font-family:var(--mono);font-size:13px;color:var(--ink2);margin:0}table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}.tbl{overflow-x:auto;min-width:0}th,td{text-align:left;padding:5px 9px;border-bottom:1px solid var(--line)}th{color:var(--ink2);font-size:12.5px}td.num,th.num{text-align:right}
+.bar{display:inline-block;height:9px;background:var(--accent);vertical-align:middle;border-radius:2px;margin-right:6px}
+</style>
+<nav class="top"><div class="in"><span class="brand">Grasp Variants</span><a href="#verdict">Verdict</a><a href="#variants">Variants</a><a href="#results">Results</a><a href="#runs">Runs</a></div></nav>
+<div class="shell"><main>
+<section id="top" style="padding-block:36px 20px"><div class="eyebrow">Phase 2.6 · branch oct_31_grasp_variants_2_6 · simulation · all numbers measured · pending cells labelled</div><h1>Grasp Variants</h1>
+  <p class="lead" style="font-family:var(--display);font-size:19px;font-style:italic;color:var(--ink2)">The same tool held differently exposes different affordances. Does the Phase 2.5 pipeline (effect library L40, world model W40, hybrid skill-MPC with brace prior and two-stage proposals) survive a grasp change zero-shot, and which grasps break it?</p>
+  <p class="note" id="status">Loading measured data…</p></section>
+<section id="verdict"><div class="eyebrow">Executive verdict (measured)</div><h2>Where Phase 2.6 stands</h2><div class="three" id="verdict-cards" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"></div></section>
+<section id="variants"><div class="eyebrow">Variants</div><h2>Four grasp poses derived from the tool's hull</h2>
+  <p class="lead">default: smallest fitting extent in the jaw, longest extent out, 30 mm inside. deep: 70 mm inside (shorter lever). mid: gripped at the hull centre (both ends protrude). flip: the other end is gripped (the thick end becomes the working end). side: the second-smallest extent is the grasp axis when it fits the 80 mm jaw. Roll variants exist in code but intersect the finger bodies in simulation and are excluded. The world model receives each variant's TCP-frame surface descriptor; the library records are retrieved by contact geometry, so a changed grasp changes what is retrievable.</p>
+  <div class="tbl" id="mount-table"></div><p class="note">Protrusion = how far the tool reaches beyond the finger tips along the approach axis, from the convex hull.</p></section>
+<section id="results"><div class="eyebrow">Results</div><h2>Zero-shot success per tool and grasp (5 starts × 3 goals, 300 steps)</h2>
+  <div class="tbl" id="res-table"></div><p class="note" id="res-cap"></p>
+  <h3 style="margin-top:18px">By variant</h3><div class="tbl" id="var-table"></div><p class="note">Reference column: the same tools with the default grasp in the Phase 2.5 training evaluation (same planner, library and model).</p></section>
+<section id="runs"><div class="eyebrow">Runs</div><h2>Provenance</h2><div id="runs-list" class="note"></div></section>
+</main></div>
+<script type="module">
+(async()=>{
+const $=s=>document.querySelector(s);const el=(t,a={},...c)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);for(const x of c)e.append(x);return e;};
+async function getJ(p){try{const r=await fetch(p);if(!r.ok)return null;return await r.json();}catch(e){return null;}}
+const M=await getJ('data/metrics.json');if(!M){$('#status').textContent='data/metrics.json missing.';return;}
+const short=e=>e.replace(/^\d+_|-a/g,'').replace(/_/g,' ');const tbl=(head,rows)=>{const t=el('table',{});t.append(el('tr',{},...head.map((h,i)=>el('th',{class:i>0?'num':''},h))));rows.forEach(r=>t.append(el('tr',{},...r.map((c,i)=>el('td',{class:i>0?'num':''},c==null?el('span',{class:'pill notrun'},'not run'):(c instanceof Node?c:String(c)))))));return t;};
+const V=M.variants,T=M.tools,FAM=M.families||{},MT=M.mounts||{},ev=M.evals||{},REF=M.ref||{};
+const cell=(a,v)=>{const c=ev[`eval_var/hyb_w40_a300/${a}@${v}`];return c&&c.status==='done'?c:null;};const refc=a=>{const c=REF[a];return c&&c.status==='done'?c:null;};
+const kn=c=>c?`${c.k30}/${c.n}`:null;const fl=c=>c&&c.by_goal&&c.by_goal.flip90?`${c.by_goal.flip90[0]}/${c.by_goal.flip90[1]}`:null;
+$('#mount-table').append(tbl(['tool','family',...['default',...V].map(v=>v+' protrusion')],T.map(a=>[short(a),FAM[a]||'—',...['default',...V].map(v=>{const m=(MT[a]||{})[v];return m?(m.usable?Math.round(1000*m.protrusion)+' mm':'n/a: '+m.reason):'—';})])));
+const rows=T.map(a=>{const r=refc(a);return [short(a),FAM[a]||'—',kn(r),...V.flatMap(v=>{const m=(MT[a]||{})[v];if(m&&!m.usable)return ['n/a','—'];const c=cell(a,v);return [kn(c),fl(c)];})];});
+$('#res-table').append(tbl(['tool','family','default (2.5)',...V.flatMap(v=>[v,v+' flip90'])],rows));
+const sumv=v=>{let K=0,N=0,F=[0,0],R=[0,0];for(const a of T){const c=v==='default'?refc(a):cell(a,v);const m=(MT[a]||{})[v];if(v!=='default'&&m&&!m.usable)continue;if(!c)continue;K+=c.k30;N+=c.n;const f=c.by_goal&&c.by_goal.flip90;if(f){F[0]+=f[0];F[1]+=f[1];}const r=refc(a);if(r&&c!==r){R[0]+=r.k30;R[1]+=r.n;}}return {K,N,F,R};};
+const vrows=['default',...V].map(v=>{const s=sumv(v);return [v,s.N?`${s.K}/${s.N} (${Math.round(100*s.K/s.N)} %)`:null,s.F[1]?`${s.F[0]}/${s.F[1]}`:null,v==='default'?'—':(s.R[1]?`${s.R[0]}/${s.R[1]} (${Math.round(100*s.R[0]/s.R[1])} %)`:'—'),v==='default'?'—':(s.N&&s.R[1]?`${(100*(s.K/s.N-s.R[0]/s.R[1])).toFixed(0)} pts`:'—')];});
+$('#var-table').append(tbl(['grasp','success','flip90','same tools, default grasp (2.5)','change'],vrows));
+const done=Object.values(ev).filter(c=>c.status==='done').length,total=Object.keys(ev).length;$('#res-cap').textContent=`${done}/${total||39} variant cells finished. 15 trials per cell; differences below ~20 points per cell are within noise, the by-variant totals (up to 150 trials) are the comparison that counts.`;
+const Vc=$('#verdict-cards');Vc.append(el('div',{class:'card'},el('h4',{},'Reference (2.5, default grasp)'),el('p',{class:'stat'},(()=>{const s=sumv('default');return s.N?`same 10 tools: ${s.K}/${s.N} (${Math.round(100*s.K/s.N)} %), flip90 ${s.F[0]}/${s.F[1]}`:'2.5 cells pending';})()),el('p',{class:'note'},'L40 + W40, hybrid, brace prior, two-stage proposals')));
+for(const v of V){const s=sumv(v);Vc.append(el('div',{class:'card'},el('h4',{},'grasp '+v),el('p',{class:'stat'},s.N?`${s.K}/${s.N} (${Math.round(100*s.K/s.N)} %), flip90 ${s.F[0]}/${s.F[1]}`:'not run'),el('p',{class:'note'},s.N&&s.R[1]?`${(100*(s.K/s.N-s.R[0]/s.R[1])).toFixed(0)} points vs the default grasp of the same tools`:'zero-shot: no play with this grasp')));}
+$('#status').textContent=`Data from commit ${M.git_commit}; ${done}/${total||39} cells finished.`;$('#runs-list').textContent=`Commit ${M.git_commit}; docs/cross_effector_wm_2_6; results/oplay26; jobs/p26_eval.txt.`;
+})();
+</script>

@@ -17,3 +17,5 @@ Question: play knowledge was collected on one object (57 mm cube). Does the effe
 
 ## Rules
 Same as Phase 2.5; branch `oct_31_target_objects_2_7` and its own page once 2.6 is launched. Test objects' play data never enter W-obj or L-obj.
+
+Page: https://claude.ai/artifact/9LWbLHTfhvnVXuPLubAJwM (v1 skeleton, 2026-10-31 08:35). Zero-shot cells chained after the 2.6 cells (unit p27_chain_zs); object play half B chained after the 2.5 evaluation.

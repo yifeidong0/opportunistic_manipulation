@@ -1,0 +1,65 @@
+<title>Twelve Objects</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#f7f8f7;--bg2:#eef0ee;--ink:#1b1f23;--ink2:#4a5157;--muted:#7a8288;--line:#d9dddb;--accent:#2a6f97;--good:#2e8b57;--bad:#b7472a;--warn:#c9881b;--orange:#d35400;--grey:#9aa0a6;
+--display:"Source Serif 4",Georgia,serif;--body:"Source Sans 3","Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",Menlo,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15181b;--bg2:#1e2226;--ink:#e8eaec;--ink2:#b9bfc4;--muted:#8a9197;--line:#333a40;--accent:#6aa9cf;--good:#58b47e;--bad:#e0785a;--warn:#e0a84a;--orange:#e4934a;--grey:#6f767c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15181b;--bg2:#1e2226;--ink:#e8eaec;--ink2:#b9bfc4;--muted:#8a9197;--line:#333a40;--accent:#6aa9cf;--good:#58b47e;--bad:#e0785a;--warn:#e0a84a;--orange:#e4934a;--grey:#6f767c;color-scheme:dark}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;margin:0}a{color:var(--accent)}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0 0 .4em;line-height:1.15}h1{font-size:clamp(32px,5vw,50px);font-weight:600}h2{font-size:clamp(22px,3vw,30px);font-weight:600}h3{font-size:19px;font-weight:600}h4{font-size:15px;font-family:var(--body);font-weight:600;margin:0 0 .3em}
+p,li{max-width:76ch}.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--muted);font-weight:600}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+nav.top .in{display:flex;gap:4px 16px;align-items:center;flex-wrap:wrap;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+nav.top .brand{font-family:var(--display);font-weight:600;font-size:17px;margin-right:auto}nav.top a{color:var(--ink2);text-decoration:none;font-size:14px}
+.shell{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 60px}
+section{padding-block:36px 8px;border-top:1px solid var(--line)}section:first-of-type{border-top:0}
+.lead{font-size:16px;max-width:80ch;margin:0 0 10px}.note{font-size:13px;color:var(--muted);max-width:90ch}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;border:1px solid var(--line);color:var(--ink2);background:var(--bg2)}.pill.notrun{border-style:dashed}
+.card{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--bg);min-width:0}.three{display:grid;grid-template-columns:1fr;gap:14px}@media (min-width:860px){.three{grid-template-columns:repeat(3,1fr)}}
+.stat{font-family:var(--mono);font-size:13px;color:var(--ink2);margin:0}table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}.tbl{overflow-x:auto;min-width:0}th,td{text-align:left;padding:5px 9px;border-bottom:1px solid var(--line)}th{color:var(--ink2);font-size:12.5px}td.num,th.num{text-align:right}
+</style>
+<nav class="top"><div class="in"><span class="brand">Twelve Objects</span><a href="#verdict">Verdict</a><a href="#objects">Objects</a><a href="#play">Play</a><a href="#zs">Zero-shot from the cube</a><a href="#xobj">Cross-object model</a><a href="#runs">Runs</a></div></nav>
+<div class="shell"><main>
+<section id="top" style="padding-block:36px 20px"><div class="eyebrow">Phase 2.7 · branch oct_31_target_objects_2_7 · simulation · all numbers measured · pending cells labelled</div><h1>Twelve Objects</h1>
+  <p class="lead" style="font-family:var(--display);font-size:19px;font-style:italic;color:var(--ink2)">Everything so far manipulated one 57 mm cube. Does play knowledge transfer to other target objects, and can a cross-object world model trained on several objects generalise to ones it never saw?</p>
+  <p class="note" id="status">Loading measured data…</p></section>
+<section id="verdict"><div class="eyebrow">Executive verdict (measured)</div><h2>Where Phase 2.7 stands</h2><div class="three" id="verdict-cards" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"></div></section>
+<section id="objects"><div class="eyebrow">Objects</div><h2>12 YCB targets chosen by hull statistics</h2>
+  <p class="lead">Largest extent 40–130 mm, mass ≤ 1 kg, near-duplicates dropped, at most 3 per hull family; 10 objects have at least two stable resting faces (yaw and flip goals), 2 are round (yaw goals only). The goal classes are relative rotations of the start pose, so they are defined for any object; success is measured on the object's state exactly as for the cube.</p>
+  <div class="tbl" id="obj-table"></div></section>
+<section id="play"><div class="eyebrow">Play</div><h2>Object play: 4 training effectors × 8 000 ticks per object</h2><div class="tbl" id="play-table"></div><p class="note">Fixture-aware goal-free play, no seeding from cube libraries, so cross-object transfer is measured rather than assumed. Flips = measured resting-face changes during play.</p></section>
+<section id="zs"><div class="eyebrow">Zero-shot</div><h2>Cube knowledge on other objects</h2>
+  <p class="lead">Phase 2.5 final planner with the cube library L40 and the cube model W40, 5 starts per goal, 4 effectors. The model's object-frame features follow the evaluated object (support extremes, signed distance); the library retrieves by body-frame effect, so records from the cube are re-used as if the object were a cube.</p>
+  <div class="tbl" id="zs-table"></div><p class="note" id="zs-cap"></p></section>
+<section id="xobj"><div class="eyebrow">Cross-object model</div><h2>Library and world model trained on 8 objects, tested on 4 unseen</h2>
+  <div class="tbl" id="wm-table"></div><div class="tbl" id="xobj-table" style="margin-top:12px"></div><p class="note" id="xobj-cap"></p></section>
+<section id="runs"><div class="eyebrow">Runs</div><h2>Provenance</h2><div id="runs-list" class="note"></div></section>
+</main></div>
+<script type="module">
+(async()=>{
+const $=s=>document.querySelector(s);const el=(t,a={},...c)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);for(const x of c)e.append(x);return e;};
+const fmt=(v,d=1)=>v==null||Number.isNaN(v)?'—':Number(v).toFixed(d);
+async function getJ(p){try{const r=await fetch(p);if(!r.ok)return null;return await r.json();}catch(e){return null;}}
+const M=await getJ('data/metrics.json');if(!M){$('#status').textContent='data/metrics.json missing.';return;}
+const short=e=>e.replace(/^\d+_|-a/g,'').replace(/_/g,' ');const tbl=(head,rows)=>{const t=el('table',{});t.append(el('tr',{},...head.map((h,i)=>el('th',{class:i>0?'num':''},h))));rows.forEach(r=>t.append(el('tr',{},...r.map((c,i)=>el('td',{class:i>0?'num':''},c==null?el('span',{class:'pill notrun'},'not run'):(c instanceof Node?c:String(c)))))));return t;};
+const O=M.objects,E=M.effectors,ev=M.evals||{},SP=M.split;const isTest=o=>SP&&SP.test&&SP.test.includes(o);
+$('#obj-table').append(tbl(['object','family','largest extent','mass','stable faces','goals','2.7 split'],O.map(o=>[short(o.asset),o.family,Math.round(1000*Math.max(...o.extents))+' mm',Math.round(1000*o.mass)+' g',o.n_stable_faces,o.goals.join(', '),SP?(isTest(o.asset)?'test (unseen)':'train'):'pending'])));
+const P=(M.play||{}).o1||{};$('#play-table').append(tbl(['object',...E.map(short)],O.map(o=>[short(o.asset),...E.map(e=>{const p=(P[o.asset]||{})[e];return p?`${p.final?'':'partial · '}${p.ticks??'?'} ticks · ${p.flips??'?'} flips · ${p.n_records??'?'} records`:null;})])));
+const cell=(g,pol,o,e)=>{const c=ev[`${g}/${pol}/${o}/${e}`];return c&&c.status==='done'?c:null;};const kn=c=>c?`${c.k30}/${c.n}`:null;const fl=c=>c&&c.by_goal&&c.by_goal.flip90?`${c.by_goal.flip90[0]}/${c.by_goal.flip90[1]}`:'—';
+const sumrow=(g,pol,o)=>{let K=0,N=0,F=[0,0];for(const e of E){const c=cell(g,pol,o,e);if(!c)continue;K+=c.k30;N+=c.n;const f=c.by_goal&&c.by_goal.flip90;if(f){F[0]+=f[0];F[1]+=f[1];}}return {K,N,F};};
+const zrows=O.map(o=>{const s=sumrow('eval_zs','hyb_w40_cube_a300',o.asset);return [short(o.asset),o.family,...E.map(e=>kn(cell('eval_zs','hyb_w40_cube_a300',o.asset,e))),s.N?`${s.K}/${s.N} (${Math.round(100*s.K/s.N)} %)`:null,s.F[1]?`${s.F[0]}/${s.F[1]}`:'—'];});
+let ZK=0,ZN=0,ZF=[0,0];for(const o of O){const s=sumrow('eval_zs','hyb_w40_cube_a300',o.asset);ZK+=s.K;ZN+=s.N;ZF[0]+=s.F[0];ZF[1]+=s.F[1];}
+zrows.push(['all objects','',...E.map(e=>{let K=0,N=0;for(const o of O){const c=cell('eval_zs','hyb_w40_cube_a300',o.asset,e);if(c){K+=c.k30;N+=c.n;}}return N?`${K}/${N}`:null;}),ZN?`${ZK}/${ZN} (${Math.round(100*ZK/ZN)} %)`:null,ZF[1]?`${ZF[0]}/${ZF[1]}`:'—']);
+$('#zs-table').append(tbl(['object','family',...E.map(short),'total','flip90'],zrows));$('#zs-cap').textContent='Cube reference with the same planner, library and model (Phase 2.5, 4 in-domain effectors): see the 2.5 page. Round objects: yaw goals only (10 trials per cell), others 15.';
+const wm=M.models||{};const wrows=Object.entries(wm).map(([k,m])=>{const h=(m.heldout||{}).overall||{};return [k,m.status,m.n_train_transitions??'—',m.n_objects??'—',h.rot_deg_h1?fmt(h.rot_deg_h1.mean,2)+'°':'—',h.rot_deg_h5?fmt(h.rot_deg_h5.mean,2)+'°':'—',h.rot_deg_h15?fmt(h.rot_deg_h15.mean,2)+'°':'—'];});
+$('#wm-table').append(tbl(['model','status','train transitions','objects','held-out 1-step','5-step','15-step'],wrows.length?wrows:[['W-obj (cross-object, 8 training objects)','pending','—','—','—','—','—']]));
+const pols=[...new Set(Object.keys(ev).filter(k=>k.startsWith('eval_xobj/')).map(k=>k.split('/')[1]))].sort();
+if(pols.length){const xr=[];for(const pol of pols){for(const grp of ['train','test']){let K=0,N=0,F=[0,0];for(const o of O){if((isTest(o.asset)?'test':'train')!==grp)continue;const s=sumrow('eval_xobj',pol,o.asset);K+=s.K;N+=s.N;F[0]+=s.F[0];F[1]+=s.F[1];}xr.push([pol+' · '+grp+' objects',N?`${K}/${N} (${Math.round(100*K/N)} %)`:null,F[1]?`${F[0]}/${F[1]}`:'—']);}}
+$('#xobj-table').append(tbl(['configuration · object group','success','flip90'],xr));}else $('#xobj-cap').textContent='cross-object cells pending (after object play and W-obj training)';
+const Vc=$('#verdict-cards');Vc.append(el('div',{class:'card'},el('h4',{},'Zero-shot from the cube (measured)'),el('p',{class:'stat'},ZN?`${ZK}/${ZN} (${Math.round(100*ZK/ZN)} %), flip90 ${ZF[0]}/${ZF[1]}`:'not run'),el('p',{class:'note'},'cube library L40 + cube model W40 on 12 objects × 4 effectors')));
+const np=Object.values(P).reduce((s,x)=>s+Object.values(x).filter(p=>p.final).length,0);Vc.append(el('div',{class:'card'},el('h4',{},'Object play'),el('p',{class:'stat'},`${np}/48 play runs finished`),el('p',{class:'note'},'12 objects × 4 effectors × 8 000 ticks')));
+Vc.append(el('div',{class:'card'},el('h4',{},'Cross-object model'),el('p',{class:'stat'},Object.keys(wm).length?Object.entries(wm).map(([k,m])=>k+' '+m.status).join(', '):'not trained yet'),el('p',{class:'note'},'per-object batches, 29-d hull descriptor input; test objects never in training')));
+const done=Object.values(ev).filter(c=>c.status==='done').length;$('#status').textContent=`Data from commit ${M.git_commit}; ${done}/${Object.keys(ev).length} evaluation cells finished; ${np}/48 play runs.`;$('#runs-list').textContent=`Commit ${M.git_commit}; docs/cross_effector_wm_2_7; results/oplay27; configs/oplay/objects_2_7.json.`;
+})();
+</script>
