@@ -12,8 +12,10 @@ for c in (m.get("showcase") or {}).values(): add(head, c)
 for cl in (m.get("play_clips") or {}).values():
     for c in cl: add(head, c)
 rest = {}
+mpc = int(sys.argv[sys.argv.index("--max-per-cell") + 1]) if "--max-per-cell" in sys.argv else 2
 for cl in (m.get("gallery") or {}).values():
-    for c in cl: add(rest, c)
+    sel_c = cl if len(cl) <= mpc else ([cl[0]] + cl[-(mpc - 1):] if mpc > 1 else [cl[0]])     # first success + last (failure) per cell: 511 files per artifact version
+    for c in sel_c: add(rest, c)
 items = list(rest.items()); budget1 = per - len(head)
 parts = [dict(head, **dict(items[:budget1]))] + [dict(items[i:i + per]) for i in range(budget1, len(items), per)]
 sel = parts[part - 1] if part - 1 < len(parts) else {}
