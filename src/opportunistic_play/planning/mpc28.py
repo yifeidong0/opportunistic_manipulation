@@ -15,11 +15,26 @@ from opportunistic_play.planning.skill_mpc import SkillMPC
 BASE = dict(candidates=24, horizon=40, execute=2, frac_chain=0.25, frac_direct=0.4, n_geo=96, w_library=0.3, w_chain=0.5, w_U=0.15, w_prox=0.0, abort_deg=90.0, cvar_frac=0.4, risk_mode="cvar", contact_match=False, w_brace=0.0, frac_brace=0.0, done_deg=12.0, beam=32, intent_timeout=90, frac_arc=0.0)
 
 
+def tilt_yaw(Rc: R, R_goal: R):
+    """Split the orientation error at gravity: tilt = angle between the body-frame gravity directions, yaw = what remains after the shortest correction of the tilt (deg).
+    Also returns the world rotation vector of that shortest correction. Rc may hold many rotations."""
+    g = np.array([0, 0, -1.0]); dc = np.atleast_2d(Rc.inv().apply(g)); dg = R_goal.inv().apply(g); cr = np.cross(dc, dg); n = np.linalg.norm(cr, axis=1); ang = np.arctan2(n, dc @ dg)
+    ax = cr / np.maximum(n[:, None], 1e-9); ax[n < 1e-9] = 0.0; Ral = R.from_rotvec(ax * ang[:, None]); Rt = Rc * Ral.inv(); yaw = (R_goal.inv() * Rt).magnitude()
+    return np.degrees(ang), np.degrees(np.atleast_1d(yaw)), -np.atleast_2d(Rc.apply(ax * ang[:, None]))
+
+
 class MPC28(SkillMPC):
     is28 = True
 
+    def _err(self, Rc, R_goal):
+        """Planner error: the rotation about gravity weighs less than the tilt. Goal-agnostic: the same formula for every goal and object; w_yaw = 1 is close to the plain geodesic."""
+        wy = float(self.c.get("w_yaw", 1.0))
+        if wy >= 1.0:
+            return float(geodesic_deg(Rc, R_goal))
+        ti, ya, _ = tilt_yaw(Rc, R_goal); return float(np.hypot(ti[0], wy * ya[0]))
+
     def __init__(self, wm, geometry, generator, archive, obj, step_geom, lib=None, cfg=None, pom=None, **kw):
-        super().__init__(wm, geometry, generator, archive, obj, step_geom, cfg=dict(BASE, **(cfg or {})), **kw)
+        super().__init__(wm, geometry, generator, archive, obj, step_geom, cfg=dict(BASE, **(cfg or {})), **kw); self.c["xy_lim"] = 0.3
         self.lib = lib; self.pom = pom; self.z_rest = None; self.stats = dict(direct=0, chain=0, geo=0, picked_direct=0, picked_chain=0, picked_geo=0, miss=[])
 
     def reset(self):
@@ -63,6 +78,13 @@ class MPC28(SkillMPC):
         sc = tq / max(float(self.obj.size), 1e-3) + rng.normal(0, 0.05, n)
         return [pool[i] for i in np.argsort(-sc)]
 
+    def _arc_pool(self, m, Rc, R_goal, rv_w, lim, rng):
+        """Rotation-following candidates for the full rotation and, when the gravity direction is off, for its shortest correction alone."""
+        pool = self._arc_thetas(m, Rc, rv_w, 3 * lim, rng); ti, _, rv_t = tilt_yaw(Rc, R_goal)
+        if ti[0] > 15.0:
+            A = self._arc_thetas(m, Rc, rv_t[0], 3 * lim, rng); pool = [x for pair in zip(A, pool) for x in pair] + A[len(pool):] + pool[len(A):]
+        return pool
+
     def _propose28(self, m, agg, R_goal, Rc, n_cand):
         p = np.asarray(m["p"], float); K = int(n_cand); out = []; rng = self.rng; rv_w = (R_goal * Rc.inv()).as_rotvec(); miss_lim = float(self.c.get("miss_lim", 0.03))
         if self.z_rest is None:
@@ -100,7 +122,7 @@ class MPC28(SkillMPC):
                     used.add((b["n"], b["j"] // 2)); n += 1
         if float(self.c.get("frac_arc", 0.0)) > 0:
             n = 0; lim = int(round(K * float(self.c["frac_arc"])))
-            for th in self._arc_thetas(m, Rc, rv_w, 3 * lim, rng):
+            for th in self._arc_pool(m, Rc, R_goal, rv_w, lim, rng):
                 if n >= lim:
                     break
                 n += int(add(th, "arc", None))
@@ -173,9 +195,13 @@ class MPC28(SkillMPC):
         for c in cands:
             nn = int(c["meta"].get("n_nav", 0)); wp = c["wps"][min(nn, len(c["wps"]) - 1)]; pres.append((wp[0], wp[1]))
         rv, dp, pm, pe, force = self.pom.predict(self.obj, self.g.eid, Rc, com, thetas, pres, (sg["center"] if sg is not None else None), (sg["half"] if sg is not None else None))
-        M = rv.shape[0]; Rg = R_goal; err = np.zeros((M, K))
+        M = rv.shape[0]; Rg = R_goal; err = np.zeros((M, K)); wy = float(self.c.get("w_yaw", 1.0))
         for mi in range(M):
-            err[mi] = np.degrees(((Rg * (R.from_rotvec(rv[mi]) * Rc).inv()).magnitude()))
+            Re = R.from_rotvec(rv[mi]) * Rc
+            if wy >= 1.0:
+                err[mi] = np.degrees(((Rg * Re.inv()).magnitude()))
+            else:
+                ti, ya, _ = tilt_yaw(Re, Rg); err[mi] = np.hypot(ti, wy * ya)
         n_w = max(1, int(round(self.c["cvar_frac"] * M))); cv = np.sort(err, 0)[-n_w:].mean(0); J = cv / 30.0 + self.c["w_U"] * np.degrees(np.linalg.norm(rv - rv.mean(0), axis=2)).mean(0) / 10.0
         J = J + max(0.0, 1.0) * np.maximum(0.0, force - 60.0) / 60.0 * float(self.c.get("w_force", 0.5))
         end = com + dp.mean(0); lost = (np.abs(end[:, 0]) > 0.33) | (np.abs(end[:, 1]) > 0.33); J = J + 3.0 * lost + self.c["w_noprog"] * (cv > th_now - self.c["noprog_deg"]) * (Jv > th_now / 30.0 - 0.05)

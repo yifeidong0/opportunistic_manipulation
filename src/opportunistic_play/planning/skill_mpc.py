@@ -146,6 +146,9 @@ class SkillMPC:
         info["th_pred"] = [th[i] for i in range(K)]; info["dis"] = ro["disagreement"].mean(1)
         return J, A, info
 
+    def _err(self, Rc, R_goal):
+        return float(geodesic_deg(Rc, R_goal))
+
     def _oracle_closed_loop(self, cands, R_goal):
         """DIAGNOSTIC upper bound: execute every candidate as a closed-loop intention in the live simulator from the saved state (same rules
         as the real execution), score the realised reach-and-hold cost, restore the state. Returns per-candidate cost and error traces."""
@@ -175,12 +178,12 @@ class SkillMPC:
                         a[6] = 0.0
                     env.step(torch.as_tensor(a)[None]); m = u.measure(); agg = aggregate_pairs(m); it["ticks"] += 1
                     it["touch_n"] = it.get("touch_n", 0) + 1 if bool(agg["active"][PAIR_IDX["robot"]]) else 0
-                    th.append(float(geodesic_deg(wxyz_to_R(m["q"]), R_goal))); ps.append(np.asarray(m["p"], float))
+                    th.append(float(self._err(wxyz_to_R(m["q"]), R_goal))); ps.append(np.asarray(m["p"], float))
                 it["trail"].append(np.asarray(m["tcp_p"]).copy()); nb = max(1, self.c["stall_ticks"] // 2)
                 if len(it["trail"]) > nb and np.linalg.norm(it["trail"][-1] - it["trail"][-1 - nb]) < 0.003 and (it["wps"] is None or it["k"] == len(it["wps"]) - 1):
                     break
             if not th:
-                th = [float(geodesic_deg(wxyz_to_R(m["q"]), R_goal))]; ps = [np.asarray(m["p"], float)]
+                th = [float(self._err(wxyz_to_R(m["q"]), R_goal))]; ps = [np.asarray(m["p"], float)]
             tha = np.asarray(th)[None]; pa = np.asarray(ps)[None]
             J[i] = float(stage_cost(tha, pa, self.c)[0]) + self.c["w_noprog"] * (tha.min() > th[0] - self.c["noprog_deg"] if False else 0.0)
             traces.append(np.asarray(th))

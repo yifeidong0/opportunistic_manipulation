@@ -93,6 +93,14 @@ def test_retarget_refuses_a_contact_that_does_not_exist():
     obj = BoxObject([0.06, 0.06, 0.06]); th, miss = lib.retarget(0, 0, obj, R.identity(), np.array([0.0, 0.0, 0.03])); assert th is None or miss >= 0.0
 
 
+def test_tilt_yaw_split():
+    """A pure yaw has no tilt, a pure tip has no yaw remainder, and the correction is the tip itself."""
+    from opportunistic_play.planning.mpc28 import tilt_yaw
+    Rc = R.from_euler("xyz", [0.3, -0.2, 1.0]); yaw = R.from_euler("z", 1.2) * Rc; tip = R.from_euler("x", 0.9) * Rc
+    ti, ya, _ = tilt_yaw(Rc, yaw); assert ti[0] < 1e-6 and abs(ya[0] - np.degrees(1.2)) < 1e-6
+    ti, ya, rv = tilt_yaw(Rc, tip); assert abs(ti[0] - np.degrees(0.9)) < 1e-6 and ya[0] < 1e-6; assert np.allclose(R.from_rotvec(rv[0]).apply(Rc.apply([1, 0, 0])), tip.apply([1, 0, 0]), atol=1e-6)
+
+
 def test_pom_mirror_is_consistent():
     """Mirroring the interaction frame twice is the identity, and the arc rotation mirrors like the target."""
     import torch
