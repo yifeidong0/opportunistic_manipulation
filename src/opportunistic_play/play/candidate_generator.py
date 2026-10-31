@@ -97,7 +97,7 @@ class CandidateGenerator:
         top = self._z_top if getattr(self, "_z_top", None) is not None else self.edge        # object top in the current pose (set per decision), else its largest extent
         z_safe = max(float(pre_p[2]) + 0.03, top + 0.025 + self.g.protrusion)
         up = tcp_p.copy(); up[2] = max(z_safe, min(float(tcp_p[2]), z_safe + 0.05)); above = pre_p.copy(); above[2] = z_safe
-        return [(up, tcp_R), (above, Rt)]
+        return [(up, Rt if getattr(self, "cfg", {}).get("nav_turn", False) else tcp_R), (above, Rt)]        # turning toward the target orientation while lifting keeps the arm out of poses where a straight lift has no IK solution
 
     def from_waypoints(self, m, wps, jaw, family, expected, until, target_patch=None, meta=None):
         """Continue an intention: actions toward the remaining world waypoints from the current TCP pose."""

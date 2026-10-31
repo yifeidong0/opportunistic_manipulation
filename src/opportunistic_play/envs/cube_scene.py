@@ -259,6 +259,28 @@ class OPlayCubeEnv(BaseEnv):
 def make_env(effector="jaw", step=False, render=False, render_size=(640, 480), cam=None, step_spec=None, object_spec=None, fixtures=None, **kw):
     """Single CPU env, `pd_ee_delta_pose` control. render=True enables the rgb_array camera (needs Vulkan)."""
     import gymnasium as gym
-    return gym.make("OPlayCube-v0", effector=effector, step=step, step_spec=step_spec, object_spec=object_spec, fixtures=fixtures, num_envs=1, obs_mode="state",
-                    control_mode="pd_ee_delta_pose", sim_backend="physx_cpu", render_mode="rgb_array" if render else None,
-                    render_backend="sapien_cpu" if render else "none", render_size=render_size, cam=cam, **kw)
+    env = gym.make("OPlayCube-v0", effector=effector, step=step, step_spec=step_spec, object_spec=object_spec, fixtures=fixtures, num_envs=1, obs_mode="state",
+                   control_mode="pd_ee_delta_pose", sim_backend="physx_cpu", render_mode="rgb_array" if render else None,
+                   render_backend="sapien_cpu" if render else "none", render_size=render_size, cam=cam, **kw)
+    robust_ik(env)
+    return env
+
+
+def robust_ik(env):
+    """Phase 2.8 audit: the stock solver reports failure on a full 30 mm step at some tilted tool poses and the controller then holds still, although a 12 mm step from the same state solves.
+    The arm froze with no contact and no force, and every intention ended as stalled. A failed step is retried at a fraction of its length, so a command never silently vanishes."""
+    import torch
+    from mani_skill.utils.structs.pose import Pose
+    k = env.unwrapped.agent.controller.controllers["arm"].kinematics; base = k.compute_ik; stats = dict(calls=0, retries=0, failed=0); env.unwrapped.ik_stats = stats
+
+    def compute_ik(pose, q0, is_delta_pose=False, current_pose=None, **kw2):
+        stats["calls"] += 1; r = base(pose, q0, is_delta_pose=is_delta_pose, current_pose=current_pose, **kw2)
+        if r is not None or current_pose is None or not isinstance(pose, Pose):
+            return r
+        q_a, q_b = current_pose.q, pose.q; q_b = q_b * torch.sign((q_a * q_b).sum(-1, keepdim=True) + 1e-9)
+        for f in (0.5, 0.25, 0.12):
+            q = (1 - f) * q_a + f * q_b; P = Pose.create_from_pq((1 - f) * current_pose.p + f * pose.p, q / q.norm(dim=-1, keepdim=True)); r = base(P, q0, is_delta_pose=is_delta_pose, current_pose=current_pose, **kw2)
+            if r is not None:
+                stats["retries"] += 1; return r
+        stats["failed"] += 1; return None
+    k.compute_ik = compute_ik
