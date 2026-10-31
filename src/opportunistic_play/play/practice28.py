@@ -36,7 +36,7 @@ def sample_trials(o, rng, n=400, near=0.0, verts=None, step=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--asset", required=True); ap.add_argument("--tool", required=True); ap.add_argument("--seconds", type=float, default=300); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--out", required=True); ap.add_argument("--planner-json", default='{"candidates": 12, "frac_arc": 0.6, "frac_direct": 0.1, "frac_chain": 0.1, "oracle_noise": 0.6}'); ap.add_argument("--library", default=None); ap.add_argument("--max-actions", type=int, default=120); ap.add_argument("--near", type=float, default=0.0)
+    ap = argparse.ArgumentParser(); ap.add_argument("--asset", required=True); ap.add_argument("--tool", required=True); ap.add_argument("--seconds", type=float, default=300); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--out", required=True); ap.add_argument("--planner-json", default='{"candidates": 12, "frac_arc": 0.7, "frac_direct": 0.05, "frac_chain": 0.05, "oracle_noise": 0.6, "rising": true}'); ap.add_argument("--library", default=None); ap.add_argument("--max-actions", type=int, default=120); ap.add_argument("--near", type=float, default=0.0)
     a = ap.parse_args(); split = json.loads(SPLIT.read_text()); assert a.asset in split["train"], "practice runs on training objects only"; rng = np.random.default_rng(a.seed); lib = None
     if a.library:
         from opportunistic_play.play.library28 import Library28
