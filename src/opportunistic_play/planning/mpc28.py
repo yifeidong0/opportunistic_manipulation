@@ -23,9 +23,28 @@ class MPC28(SkillMPC):
         self.lib = lib; self.z_rest = None; self.stats = dict(direct=0, chain=0, geo=0, picked_direct=0, picked_chain=0, picked_geo=0, miss=[])
 
     def reset(self):
-        super().reset(); self.z_rest = None
+        super().reset(); self.z_rest = None; self.tabu = []
         if self.lib is not None:
             self.lib.excl[:] = False
+
+    def _note_end(self, it, m, th_now):
+        """A primitive that left the orientation unchanged is remembered: the same contact and push direction are penalised in this episode (no name, no task knowledge)."""
+        th = it["meta"].get("theta")
+        if th is not None and abs(th_now - it.get("th_start", th_now)) < 4.0:
+            self.tabu.append((np.asarray(th["s"], float), np.asarray(th["v"], float)))
+
+    def _tabu_cost(self, cands):
+        J = np.zeros(len(cands))
+        if not self.tabu:
+            return J
+        S = np.stack([t[0] for t in self.tabu]); V = np.stack([t[1] for t in self.tabu])
+        for i, c in enumerate(cands):
+            th = c["meta"].get("theta")
+            if th is None:
+                continue
+            near = (np.linalg.norm(S - np.asarray(th["s"], float), axis=1) < 0.025) & ((V @ np.asarray(th["v"], float)) > 0.6)
+            J[i] = float(self.c.get("w_tabu", 0.7)) * min(int(near.sum()), 3)
+        return J
 
     # ------------------------------------------------------------------ proposals
     def _geo_thetas(self, m, Rc, rv_w, n, rng):
@@ -95,7 +114,7 @@ class MPC28(SkillMPC):
                 Jl[i] = th_now / 30.0 + 0.25
         Jv = np.array([float(c["meta"].get("v", th_now)) / 30.0 for c in cands])
         if self.mode == "template":
-            return Jl * 0.6 + 0.4 * Jv + 0.02 * self.rng.random(K), A, info
+            return Jl * 0.6 + 0.4 * Jv + 0.02 * self.rng.random(K) + self._tabu_cost(cands), A, info
         if self.mode == "random":
             return self.rng.random(K), A, info
         if self.mode == "oracle":
@@ -125,7 +144,7 @@ class MPC28(SkillMPC):
         else:
             J = stage_cost(th, ro["cube_p"], c_)
         J = J + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1 + self.c["w_noprog"] * (th.min(1) > th_now - self.c["noprog_deg"]) * (Jv > th_now / 30.0 - 0.05)
-        J = J + self.c["w_library"] * Jl + self.c["w_chain"] * np.minimum(Jv, th.min(1) / 30.0 + 0.2)
+        J = J + self.c["w_library"] * Jl + self.c["w_chain"] * np.minimum(Jv, th.min(1) / 30.0 + 0.2) + self._tabu_cost(cands)
         info["th_pred"] = [th[i] for i in range(K)]; info["dis"] = ro["disagreement"].mean(1)
         return J, A, info
 

@@ -405,6 +405,10 @@ class PlayCollector:
             agg_now = aggregate_pairs(m); g0 = intent.get("graph0", {})
             graph = dict(robot0=g0.get("robot"), env0=g0.get("env"), down0=g0.get("down"), robot1=bool(agg_now["active"][PAIR_IDX["robot"]]), env1=bool(agg_now["active"][PAIR_IDX["step"]]),
                          down1=int(self.obj.pose_bin(wxyz_to_R(m["q"]))[0]), env_any=bool(intent["env"]), fix_dir_b=g0.get("fix_dir_b"), fix_dist=g0.get("fix_dist"), tilt0=g0.get("tilt0"))
+            if self.cfg.get("settle_ticks", 0):                                   # Phase 2.8: full start / end poses, for primitive-level outcome models and portable records
+                nn = int(intent["meta"].get("n_nav", 0)); wp = intent["wps"][min(nn, len(intent["wps"]) - 1)]; sg = self.u.step_geometry() if self.u.has_step else None
+                graph.update(q0=R_to_wxyz(intent["R0"]).tolist(), p0=np.asarray(intent["p0"], float).tolist(), q1=np.asarray(m["q"], float).tolist(), p1=np.asarray(m["p"], float).tolist(), pre_p=np.asarray(wp[0], float).tolist(), pre_q=R_to_wxyz(wp[1]).tolist(),
+                             fix_c=(np.asarray(sg["center"], float).tolist() if sg is not None else None), fix_h=(np.asarray(sg["half"], float).tolist() if sg is not None else None), tcp1=np.asarray(m["tcp_p"], float).tolist())
             b = self.lib.add(intent["meta"]["theta"], self.effector, g_b, self.gen.shape, eff, graph=graph, tick=int(self.tick))
             ev = int(self.cfg.get("effect_library", {}).get("model_refit_every", 0))
             if ev and len(self.lib) >= 40 and len(self.lib) - self.lib.model_n >= ev:
