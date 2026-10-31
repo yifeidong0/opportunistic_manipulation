@@ -55,7 +55,7 @@ def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", 
         q0 = R.from_quat(tr["q_start_xyzw"]); u.set_start(np.array([*tr["origin_xy"], 0.03]), R_to_wxyz(q0), 0.0); env.reset(seed=1000 + int(tr["k"]))
         settled, n_settle = settle(env, u); m = u.measure(); Rs = wxyz_to_R(m["q"])
         R_goal = R.from_rotvec(tr["rotvec_goal_w"]) * Rs; th0 = geodesic_deg(Rs, R_goal)
-        pl = make_planner(policy, env, u, g, obj, tool, wm, library, planner or {}, rng=np.random.default_rng(seed * 1000 + 7 * ti + int(tr["k"])), mask=mask, record=ti < record, pom=pom)
+        pl = make_planner(policy, env, u, g, obj, tool, wm, library, planner or {}, rng=np.random.default_rng(seed * 1000 + 7 * dict(yaw90=0, yaw180=1, reorient=2).get(tr["goal"], 3) + int(tr["k"])), mask=mask, record=ti < record, pom=pom)
         pl.cf = cf; pl.reset(); safety = SafetyMonitor(); safety.reset(); agg = aggregate_pairs(m); modes, _ = label_modes(None, agg, m["w"], DT); prev = agg
         th_hist = [th0]; hold = hold15 = 0; t30 = t15 = None; reason = None; frames = []; n_act = 0; plan_time = []; first_contact = None; peak_f = 0.0
         drifted = False; p_start = np.asarray(m["p"], float).copy(); q_hist = [m["q"].tolist()]; p_hist = [m["p"].tolist()]; tcp_hist = [m["tcp_p"].tolist()]; no_contact_success = False; contact_ticks = 0; env_ticks = 0
