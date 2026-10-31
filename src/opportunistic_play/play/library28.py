@@ -144,7 +144,7 @@ class Library28:
 
 def build(roots, out, objects=None, split_path="docs/cross_object_2_8/SPLIT.json", extra_dirs=()):
     from opportunistic_play.objects import ObjectModel
-    sp = json.loads(Path(split_path).read_text()); sealed = set(sp["test"]); rows = {k: [] for k in KEYS}; objs = {}; tools = {}; names = []; n_in = 0; n_bad = 0
+    sp = json.loads(Path(split_path).read_text()); sealed = set(sp["test"]); rows = {k: [] for k in KEYS}; objs = {}; tools = {}; names = []; n_in = 0; n_bad = 0; seen = set()
     dirs = sorted(p.parent for r in roots for p in Path(r).glob("*/*/ds/effect_library.json")) + [Path(d) for d in extra_dirs]
     for dd in dirs:
         a = dd.parent.parent.name
@@ -157,6 +157,10 @@ def build(roots, out, objects=None, split_path="docs/cross_object_2_8/SPLIT.json
         L = json.loads((dd / "effect_library.json").read_text()); recs = L["records"] if isinstance(L, dict) else L
         for r in recs:
             n_in += 1; th = r["theta"]; e = r["effect"]
+            key = (a, r["eff"], round(float(th["L"]), 6), round(float(th["psi"]), 6), round(float(e["ang"]), 6))
+            if key in seen:                                                           # seeded play files repeat their seed records
+                continue
+            seen.add(key)
             if r["eff"] not in tools:
                 tools[r["eff"]] = len(tools)
             if e.get("contact", 0) < 1:
