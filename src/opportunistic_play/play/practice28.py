@@ -10,14 +10,22 @@ import numpy as np
 from scipy.spatial.transform import Rotation as R
 
 from opportunistic_play.common import dump_json
-from opportunistic_play.planning.eval28 import SPLIT, object_spec, run_cell
+from opportunistic_play.planning.eval28 import SPLIT, STEP_SPEC, object_spec, run_cell
 
 
-def sample_trials(o, rng, n=400):
-    """Starts and goals from the object's stable poses, drawn afresh: continuous yaw and position, so a frozen trial is never repeated."""
+def sample_trials(o, rng, n=400, near=0.0, verts=None, step=None):
+    """Starts and goals from the object's stable poses, drawn afresh: continuous yaw and position, so a frozen trial is never repeated. With probability `near` the object starts a few mm to 3 cm from the fixture."""
     P = o["poses"]; pairs = o.get("valid_pairs") or []; ok = sorted(set(o.get("valid_yaw") or []) | {x["i"] for x in pairs}); pr = np.array([P[i]["prob"] for i in ok]); pr = pr / pr.sum(); out = []
     for k in range(n):
         i = int(rng.choice(ok, p=pr)); yaw = float(rng.uniform(-180, 180)); Rs = R.from_euler("z", yaw, degrees=True) * R.from_quat(P[i]["q_xyzw"]); xy = [float(rng.uniform(-0.14, -0.06)), float(rng.uniform(-0.10, 0.03))]; tgt = None
+        if verts is not None and rng.random() < near:
+            Vw = Rs.apply(verts); c = np.asarray(step["center_xy"], float); h = np.array([step["half_x"], step["half_y"]]); gap = float(rng.uniform(0.004, 0.03)); side = int(rng.integers(3))
+            if side == 0:
+                xy = [float(rng.uniform(c[0] - h[0], c[0] + h[0])), float(c[1] - h[1] - gap - Vw[:, 1].max())]
+            elif side == 1:
+                xy = [float(c[0] + h[0] + gap - Vw[:, 0].min()), float(rng.uniform(c[1] - h[1], c[1] + h[1]))]
+            else:
+                xy = [float(c[0] - h[0] - gap - Vw[:, 0].max()), float(rng.uniform(c[1] - h[1], c[1] + h[1]))]
         opts = [x["j"] for x in pairs if x["i"] == i]
         if opts and rng.random() < 0.5:
             tgt = int(rng.choice(opts)); Rg = R.from_euler("z", float(rng.uniform(-180, 180)), degrees=True) * R.from_quat(P[tgt]["q_xyzw"]); rv = (Rg * Rs.inv()).as_rotvec(); goal = "reorient"
@@ -28,12 +36,16 @@ def sample_trials(o, rng, n=400):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--asset", required=True); ap.add_argument("--tool", required=True); ap.add_argument("--seconds", type=float, default=300); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--out", required=True); ap.add_argument("--planner-json", default='{"candidates": 12, "frac_arc": 0.6, "frac_direct": 0.1, "frac_chain": 0.1, "oracle_noise": 0.6}'); ap.add_argument("--library", default=None); ap.add_argument("--max-actions", type=int, default=120)
+    ap = argparse.ArgumentParser(); ap.add_argument("--asset", required=True); ap.add_argument("--tool", required=True); ap.add_argument("--seconds", type=float, default=300); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--out", required=True); ap.add_argument("--planner-json", default='{"candidates": 12, "frac_arc": 0.6, "frac_direct": 0.1, "frac_chain": 0.1, "oracle_noise": 0.6}'); ap.add_argument("--library", default=None); ap.add_argument("--max-actions", type=int, default=120); ap.add_argument("--near", type=float, default=0.0)
     a = ap.parse_args(); split = json.loads(SPLIT.read_text()); assert a.asset in split["train"], "practice runs on training objects only"; rng = np.random.default_rng(a.seed); lib = None
     if a.library:
         from opportunistic_play.play.library28 import Library28
         lib = Library28.load(a.library)
-    out = Path(a.out); out.mkdir(parents=True, exist_ok=True); cf = []; tr = sample_trials(split["objects"][a.asset], rng); t0 = time.time()
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True); cf = []; V = None
+    if a.near > 0:
+        from opportunistic_play.objects import ObjectModel
+        V = np.asarray(ObjectModel.from_spec(object_spec(split, a.asset)).hull.vertices, float)
+    tr = sample_trials(split["objects"][a.asset], rng, near=a.near, verts=V, step=STEP_SPEC); t0 = time.time()
     run_cell(a.asset, a.tool, out / "cells", policy="oracle", planner=json.loads(a.planner_json), library=lib, max_actions=a.max_actions, seed=a.seed, split=split, trials=tr, cf=cf, deadline=t0 + a.seconds, verbose=False)
     dump_json(dict(records=cf), out / "effect_library.json"); dump_json(dict(manifest=dict(object_spec=object_spec(split, a.asset))), out / "index.json"); print(len(cf), "records in", round(time.time() - t0), "s", flush=True)
 
