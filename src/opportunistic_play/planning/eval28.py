@@ -125,7 +125,11 @@ def main():
     if a.checkpoint:
         from opportunistic_play.models.wm28 import load_any
         wm = load_any(a.checkpoint)
-    if a.library:
+    if a.library and a.policy == "legacy":                                     # plain text file of effect_library.json paths (the Phase 2.7 global library)
+        from opportunistic_play.objects import ObjectModel
+        from opportunistic_play.play.effect_library import EffectLibrary
+        split = json.loads(SPLIT.read_text()); lib = EffectLibrary.load_many(Path(a.library).read_text().split(), ObjectModel.from_spec(object_spec(split, a.asset)))
+    elif a.library:
         from opportunistic_play.play.library28 import Library28
         lib = Library28.load(a.library)
     run_cell(a.asset, a.tool, a.out, policy=a.policy, starts=tuple(a.starts), goals=tuple(a.goals), planner=json.loads(a.planner_json), wm=wm, library=lib, max_actions=a.max_actions, video_every=a.video_every, seed=a.seed, record=a.record, pom=pom)
