@@ -19,6 +19,7 @@ from opportunistic_play.envs.effectors import EFFECTOR_IDS, EffectorGeometry
 from opportunistic_play.models import so3
 from opportunistic_play.models.features import N_OUT, N_SCALAR, compose, expand, features, to_torch
 
+OBJ_DESC_DIM = 29                                          # Phase 2.7 object descriptor: 8 support extremes (24) + half extents (3) + mass + hull volume
 TOK_SLICE = slice(N_SCALAR - 7 - 51, N_SCALAR - 7)        # position of the flattened contact tokens inside the scalar features
 OUT_BOUND = torch.tensor([0.08] * 3 + [0.7] * 3 + [1.5] * 3 + [15.0] * 3 + [0.05] * 3 + [0.25] * 3 + [0.03])
 
@@ -42,11 +43,11 @@ class EnsembleNet(nn.Module):
     points nearest to the object, relative to the nearest object surface point, with normals, curvature and signed distance), 'global'
     (pose-invariant PointNet over all effector points in the TCP frame), 'both' (local + global), 'id' (one-hot only, no geometry)."""
 
-    def __init__(self, M=5, width=256, depth=3, pt_width=64, n_eff=3, id_onehot=False, cond_mode="legacy", k_local=16):
+    def __init__(self, M=5, width=256, depth=3, pt_width=64, n_eff=3, id_onehot=False, cond_mode="legacy", k_local=16, n_obj=0):
         super().__init__()
         self.M, self.id_onehot, self.n_eff, self.cond_mode, self.k_local = M, id_onehot, n_eff, cond_mode, k_local
         self.pt1 = BLinear(M, 7, pt_width); self.pt2 = BLinear(M, pt_width, pt_width)            # legacy / local branch (7 or 8 inputs)
-        n_in = N_SCALAR + (n_eff if (id_onehot or cond_mode == "id") else 0)
+        n_in = N_SCALAR + (n_eff if (id_onehot or cond_mode == "id") else 0) + n_obj
         if cond_mode in ("legacy", "local", "both"):
             n_in += pt_width
         if cond_mode == "local" or cond_mode == "both":
@@ -82,17 +83,18 @@ class EnsembleNet(nn.Module):
 
 class EnsembleWorldModel:
     def __init__(self, n_members=5, width=256, depth=3, no_contact=False, id_onehot=False, cube_edge=0.057, seed=0, descriptors=None, object_spec=None,
-                 cond_mode="legacy", effector_ids=None, k_local=16, curvatures=None):
+                 cond_mode="legacy", effector_ids=None, k_local=16, curvatures=None, cond_object=False):
         from opportunistic_play.objects import ObjectModel
         torch.manual_seed(seed)
         object_spec = object_spec or dict(kind="box", size=[cube_edge] * 3)
         effector_ids = list(effector_ids) if effector_ids is not None else list(EFFECTOR_IDS)
         self.cfg = dict(n_members=n_members, width=width, depth=depth, no_contact=no_contact, id_onehot=id_onehot, cube_edge=cube_edge, seed=seed, object_spec=object_spec,
-                        cond_mode=cond_mode, effector_ids=effector_ids, k_local=k_local)
-        self.n_members = n_members; self.cond_mode = cond_mode; self.k_local = k_local; self.effector_ids = effector_ids
-        self.net = EnsembleNet(n_members, width, depth, id_onehot=id_onehot, cond_mode=cond_mode, n_eff=len(effector_ids), k_local=k_local)
-        self.obj = ObjectModel.from_spec(object_spec); self.edge = self.obj.size; self.no_contact = no_contact
+                        cond_mode=cond_mode, effector_ids=effector_ids, k_local=k_local, cond_object=bool(cond_object))
+        self.n_members = n_members; self.cond_mode = cond_mode; self.k_local = k_local; self.effector_ids = effector_ids; self.cond_object = bool(cond_object)
+        self.net = EnsembleNet(n_members, width, depth, id_onehot=id_onehot, cond_mode=cond_mode, n_eff=len(effector_ids), k_local=k_local, n_obj=OBJ_DESC_DIM if cond_object else 0)
+        self.obj = ObjectModel.from_spec(object_spec); self.edge = self.obj.size; self.no_contact = no_contact; self._obj_desc = None
         self.in_mu = torch.zeros(N_SCALAR); self.in_sd = torch.ones(N_SCALAR)
+        self.set_object(self.obj)
         self.out_mu = torch.zeros(N_OUT); self.out_sd = torch.ones(N_OUT)
         if descriptors is None:
             geos = [EffectorGeometry(e) for e in effector_ids]
@@ -101,6 +103,22 @@ class EnsembleWorldModel:
         self.curv = torch.as_tensor(np.asarray(curvatures), dtype=torch.float32) if curvatures is not None else torch.zeros(self.desc.shape[:2])
         self.train_log = []
         self.tcp_mode = "kinematic"            # rollouts: "projected" = contact-constrained TCP (Phase 2.1); training path is unaffected
+
+    # ------------------------------------------------------------------ object (Phase 2.7 cross-object conditioning)
+    @staticmethod
+    def object_descriptor(obj) -> torch.Tensor:
+        """Fixed-size hull descriptor of the manipulated object (body frame): 8 support extremes / 0.1 m, half extents / 0.1 m, mass (kg),
+        hull volume (litres). Read from the ObjectModel only; nothing names the object."""
+        import numpy as _np
+        ext = _np.asarray(obj.extremes, float).reshape(-1) / 0.1; half = _np.asarray(obj.half, float) / 0.1
+        vol = float(obj.hull.volume) * 1e3 if hasattr(obj, "hull") else float(_np.prod(2 * _np.asarray(obj.half)))
+        return torch.as_tensor(_np.concatenate([ext, half, [float(obj.mass), vol]]), dtype=torch.float32)
+
+    def set_object(self, obj):
+        """Use `obj` (ObjectModel) for the object-frame features, the signed distance and, when cond_object, the descriptor input."""
+        self.obj = obj; self.edge = obj.size
+        self._obj_desc = self.object_descriptor(obj).to(self.in_mu.device) if getattr(self, "cond_object", False) else None
+        return self
 
     # ------------------------------------------------------------------ core
     def parameters(self):
@@ -115,6 +133,8 @@ class EnsembleWorldModel:
         self.net.to(device)
         for k in ("in_mu", "in_sd", "out_mu", "out_sd", "desc", "curv"):
             setattr(self, k, getattr(self, k).to(device))
+        if self._obj_desc is not None:
+            self._obj_desc = self._obj_desc.to(device)
         return self
 
     def train_mode(self, flag=True):
@@ -151,7 +171,10 @@ class EnsembleWorldModel:
             extra["local"] = torch.cat([(P - sp) / 0.02, Nn, on, cv[..., None], sd[..., None] / 0.02], -1)                        # (B,K,11)
         if self.cond_mode in ("global", "both"):
             extra["glob"] = torch.cat([desc, curv[..., None]], -1)                                                              # (B,N,7) TCP frame
-        return ((scal - self.in_mu) / self.in_sd).clamp(-6.0, 6.0), pts, desc, extra
+        scal_n = ((scal - self.in_mu) / self.in_sd).clamp(-6.0, 6.0)
+        if self._obj_desc is not None:
+            scal_n = torch.cat([scal_n, self._obj_desc.to(scal_n.device)[None].expand(scal_n.shape[0], -1)], -1)
+        return scal_n, pts, desc, extra
 
     def _denorm(self, y, hard=False):
         reg = y[..., :19] * self.out_sd[:19] + self.out_mu[:19]

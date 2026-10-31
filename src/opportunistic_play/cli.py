@@ -80,7 +80,7 @@ def cmd_train(a):
     train([Path(d) for d in a.dataset], Path(a.out), steps=a.steps or w.get("steps", 3000), batch=w.get("batch", 512), unroll_k=a.unroll_k if a.unroll_k is not None else w.get("unroll_k", 5),
           seed=a.seed, n_members=w.get("n_members", 5), no_contact=a.no_contact, id_onehot=a.id_onehot, extra_replay_dirs=[Path(d) for d in a.replay],
           width=w.get("width", 256), depth=w.get("depth", 3), init=(None if not a.init else __import__("opportunistic_play.models.ensemble_world_model", fromlist=["EnsembleWorldModel"]).EnsembleWorldModel.load(a.init)),
-          cond_mode=a.cond_mode, effector_ids=eff_ids)
+          cond_mode=a.cond_mode, effector_ids=eff_ids, cond_object=bool(getattr(a, "cond_object", False)))
     print("model:", a.out)
 
 
@@ -177,6 +177,7 @@ def main(argv=None):
     p = sub.add_parser("train-wm"); p.add_argument("--dataset", nargs="+", required=True); p.add_argument("--out", required=True); p.add_argument("--seed", type=int, default=0)
     p.add_argument("--steps", type=int, default=None); p.add_argument("--unroll-k", type=int, default=None); p.add_argument("--config", default=None); p.add_argument("--no-contact", action="store_true")
     p.add_argument("--id-onehot", action="store_true"); p.add_argument("--replay", nargs="*", default=[]); p.add_argument("--init", default=None)
+    p.add_argument("--cond-object", action="store_true", help="Phase 2.7: cross-object model (per-object batches, hull descriptor input)")
     p.add_argument("--cond-mode", default="legacy", choices=["legacy", "local", "global", "both", "id"]); p.add_argument("--effectors", default=None, help="comma list of effector ids the model is indexed over (Phase 2)")
     p.set_defaults(fn=cmd_train)
     p = sub.add_parser("eval-mpc"); p.add_argument("--checkpoint", default=None); p.add_argument("--effector", required=True); p.add_argument("--fixture", default="no_step")

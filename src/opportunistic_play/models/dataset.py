@@ -17,14 +17,17 @@ FIXTURE_IDX = {"no_step": 0, "step": 1}
 def load_episodes(dirs, min_ticks: int = 8) -> list[dict]:
     eps = []
     for d in map(Path, dirs):
-        idx = json.loads((d / "index.json").read_text())
+        idx = json.loads((d / "index.json").read_text()); man = idx.get("manifest", {})
+        ospec = man.get("object_spec") or dict(kind="box", size=[float(man.get("cube", {}).get("edge", 0.057))] * 3)
+        okey = json.dumps(ospec, sort_keys=True)
         for e in idx["episodes"]:
             if e["n_ticks"] < min_ticks:
                 continue
             z = np.load(d / e["file"], allow_pickle=True)
             ep = {k: z[k] for k in z.files}
             ep.update(meta=e, effector=e["effector_id"], fixture=e["fixture"], eff_index=effector_index(e["effector_id"]),
-                      step=step_vector({k: np.asarray(v) for k, v in e["step_geometry"].items()} if e.get("step_geometry") else None), dataset=d.name)
+                      step=step_vector({k: np.asarray(v) for k, v in e["step_geometry"].items()} if e.get("step_geometry") else None), dataset=d.name,
+                      object_spec=ospec, object_key=okey)
             eps.append(ep)
     return eps
 

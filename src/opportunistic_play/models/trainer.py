@@ -31,10 +31,13 @@ def targets(ts: TransitionSet, i):
     return s0, s1, torch.cat([dp, dth, v, w, tdp, tdth, dgap], -1)
 
 
-def fit_normalizers(wm: EnsembleWorldModel, ts: TransitionSet, rng, n=4096):
-    i = ts.sample(min(n, len(ts.t_idx)), rng, rare_frac=0.3)
-    s0, _, y = targets(ts, i)
-    scal, _, _ = features(s0, ts.action[ts.ix(i)], wm.desc[s0["eff"]], wm.obj)
+def fit_normalizers(wm: EnsembleWorldModel, ts: TransitionSet, rng, n=4096, groups=None):
+    """Input / output normalisers from a sample of transitions; with object groups [(obj, ts, vs), ...] the sample spans all objects."""
+    S, Y = [], []
+    for obj, ts_g, _ in (groups or [(wm.obj, ts, None)]):
+        wm.set_object(obj); i = ts_g.sample(min(n // max(1, len(groups or [0])), len(ts_g.t_idx)), rng, rare_frac=0.3)
+        s0, _, y = targets(ts_g, i); scal, _, _ = features(s0, ts_g.action[ts_g.ix(i)], wm.desc[s0["eff"]], wm.obj); S.append(scal); Y.append(y)
+    scal = torch.cat(S); y = torch.cat(Y)
     wm.in_mu = scal.mean(0); wm.in_sd = scal.std(0).clamp_min(1e-3)
     from opportunistic_play.models.features import N_OUT
     wm.out_mu = torch.zeros(N_OUT, device=y.device); wm.out_sd = torch.ones(N_OUT, device=y.device)
@@ -74,9 +77,11 @@ def loss_unroll(wm, ts, starts, K, member=None):
 
 def train(dataset_dirs, out_dir, geometry=None, steps=3000, batch=512, unroll_k=5, unroll_every=2, lr=1e-3, seed=0, n_members=5,
           no_contact=False, id_onehot=False, val_frac=0.2, log_every=200, init=None, extra_replay_dirs=(), verbose=True, width=256, depth=3,
-          cond_mode="legacy", effector_ids=None):
+          cond_mode="legacy", effector_ids=None, cond_object=False):
     """Train an ensemble on the episodes of `dataset_dirs` (train/val split by episode). extra_replay_dirs: source-effector data
-    mixed in with per-condition balancing (transfer). Saves the model, train log and held-out metrics in out_dir."""
+    mixed in with per-condition balancing (transfer). Saves the model, train log and held-out metrics in out_dir.
+    cond_object (Phase 2.7): episodes are grouped by manipulated object (dataset manifest object_spec); each training step uses one
+    object's transitions with the model's object features and descriptor switched to it (cross-object world model)."""
     t0 = time.time(); rng = np.random.default_rng(seed); torch.manual_seed(seed)
     eps = load_episodes(dataset_dirs); tr, va = split_episodes(eps, val_frac, seed)
     if extra_replay_dirs:
@@ -84,21 +89,37 @@ def train(dataset_dirs, out_dir, geometry=None, steps=3000, batch=512, unroll_k=
     man = json.loads((Path(dataset_dirs[0]) / "index.json").read_text())["manifest"]
     edge = float(man["cube"]["edge"]); obj_spec = man.get("object_spec") or dict(kind="box", size=[edge] * 3)
     wm = init if init is not None else EnsembleWorldModel(n_members=n_members, no_contact=no_contact, id_onehot=id_onehot, cube_edge=edge, seed=seed, width=width, depth=depth, object_spec=obj_spec,
-                                                           cond_mode=cond_mode, effector_ids=effector_ids)
+                                                           cond_mode=cond_mode, effector_ids=effector_ids, cond_object=cond_object)
     eff_map = {e: i for i, e in enumerate(getattr(wm, "effector_ids", []))}
     missing = {e["effector"] for e in tr + va} - set(eff_map)
     assert not missing, f"effectors not in the model's table: {missing}"
-    ts = TransitionSet(tr, eff_map=eff_map); vs = TransitionSet(va, eff_map=eff_map) if va else None
+    from opportunistic_play.objects import ObjectModel
+    groups = []                                                                           # [(ObjectModel, train TransitionSet, val TransitionSet or None)]
+    if cond_object:
+        keys = sorted({e["object_key"] for e in tr + va})
+        for k in keys:
+            trk = [e for e in tr if e["object_key"] == k]; vak = [e for e in va if e["object_key"] == k]
+            if not trk:
+                continue
+            groups.append((ObjectModel.from_spec(trk[0]["object_spec"]), TransitionSet(trk, eff_map=eff_map), TransitionSet(vak, eff_map=eff_map) if vak else None))
+        ts, vs = groups[0][1], groups[0][2]
+        if verbose:
+            print(f"cross-object training: {len(groups)} objects, transitions per object {[len(g[1].t_idx) for g in groups]}", flush=True)
+    else:
+        ts = TransitionSet(tr, eff_map=eff_map); vs = TransitionSet(va, eff_map=eff_map) if va else None
+        groups = [(wm.obj, ts, vs)]
     import os
     dev = os.environ.get("OPLAY_DEVICE", "cpu")                                           # GPU training: OPLAY_DEVICE=cuda (checkpoints stay CPU-loadable)
     if dev != "cpu":
-        wm.to(dev); ts.to(dev)
-        if vs is not None:
-            vs.to(dev)
+        wm.to(dev)
+        for _, ts_g, vs_g in groups:
+            ts_g.to(dev)
+            if vs_g is not None:
+                vs_g.to(dev)
         if verbose:
             print(f"training on {dev}: {torch.cuda.get_device_name(0) if dev.startswith('cuda') else dev}", flush=True)
     if init is None:
-        fit_normalizers(wm, ts, rng)
+        fit_normalizers(wm, ts, rng, groups=groups)
     opt = torch.optim.Adam(wm.parameters(), lr=lr)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps)
     wm.train_mode(True)
@@ -115,7 +136,12 @@ def train(dataset_dirs, out_dir, geometry=None, steps=3000, batch=512, unroll_k=
             start_it = state["it"] + 1; log = wm.train_log; rng = np.random.default_rng(seed + start_it)
             if verbose:
                 print(f"resumed from step {start_it}", flush=True)
+    def val_overall(n=256):
+        vals = [rollout_errors(wm.set_object(o), v, horizons=(1, 5), n=n, rng=np.random.default_rng(1))["overall"] for o, _, v in groups if v is not None]
+        vals = [v for v in vals if v]
+        return {k: dict(mean=float(np.mean([v[k]["mean"] for v in vals])), median=float(np.mean([v[k]["median"] for v in vals]))) for k in vals[0]} if vals else {}
     for it in range(start_it, steps):
+        obj_g, ts, vs = groups[it % len(groups)]; wm.set_object(obj_g)                  # one object per step (cycled); single group otherwise
         opt.zero_grad(); info = {}
         i = np.concatenate([ts.sample(batch, rng) for _ in range(M)])                 # independent bootstrap batch per member
         L, info = loss_one_step(wm, ts, i)
@@ -127,8 +153,8 @@ def train(dataset_dirs, out_dir, geometry=None, steps=3000, batch=512, unroll_k=
         torch.nn.utils.clip_grad_norm_(wm.parameters(), 5.0); opt.step(); sched.step()
         if it % log_every == 0 or it == steps - 1:
             rec = dict(it=it, loss=tot, **info, t=time.time() - t0)
-            if vs is not None:
-                rec["val"] = rollout_errors(wm, vs, horizons=(1, 5), n=256, rng=np.random.default_rng(1))["overall"]
+            if any(v is not None for _, _, v in groups):
+                rec["val"] = val_overall(); wm.set_object(obj_g)
             log.append(rec)
             if verbose:
                 print(json.dumps(rec), flush=True)
@@ -138,11 +164,21 @@ def train(dataset_dirs, out_dir, geometry=None, steps=3000, batch=512, unroll_k=
     wm.train_log = log
     if out_dir is not None:
         out_dir = Path(out_dir); wm.save(out_dir)
-        metrics = dict(n_train_eps=len(tr), n_val_eps=len(va), n_train_transitions=int(len(ts.t_idx)), steps=steps, batch=batch, unroll_k=unroll_k, seed=seed,
-                       datasets=[str(d) for d in dataset_dirs], extra_replay=[str(d) for d in extra_replay_dirs], wall_s=time.time() - t0, cfg=wm.cfg)
-        if vs is not None:
+        metrics = dict(n_train_eps=len(tr), n_val_eps=len(va), n_train_transitions=int(sum(len(g[1].t_idx) for g in groups)), steps=steps, batch=batch, unroll_k=unroll_k, seed=seed,
+                       datasets=[str(d) for d in dataset_dirs], extra_replay=[str(d) for d in extra_replay_dirs], wall_s=time.time() - t0, cfg=wm.cfg, n_objects=len(groups))
+        if len(groups) == 1 and groups[0][2] is not None:
+            vs = groups[0][2]; wm.set_object(groups[0][0])
             metrics["heldout"] = rollout_errors(wm, vs, horizons=(1, 5, 10, 15), n=512, rng=np.random.default_rng(2))
             metrics["persistence"] = persistence_errors(vs, horizons=(1, 5, 10, 15), n=512, rng=np.random.default_rng(2))
+        elif len(groups) > 1:
+            metrics["heldout_by_object"] = {}; ov = []
+            for o, _, v in groups:
+                if v is None:
+                    continue
+                r = rollout_errors(wm.set_object(o), v, horizons=(1, 5, 10, 15), n=256, rng=np.random.default_rng(2), by_condition=False)
+                metrics["heldout_by_object"][getattr(o, "name", "object")] = dict(overall=r["overall"], persistence=persistence_errors(v, horizons=(1, 5, 10, 15), n=256, rng=np.random.default_rng(2))); ov.append(r["overall"])
+            if ov:
+                metrics["heldout"] = dict(overall={k: dict(mean=float(np.mean([x[k]["mean"] for x in ov])), median=float(np.mean([x[k]["median"] for x in ov]))) for k in ov[0]})
         dump_json(metrics, out_dir / "metrics.json"); dump_json(dict(it=steps - 1, steps=steps, seed=seed, finished=True), out_dir / "train_state.json")
     return wm
 

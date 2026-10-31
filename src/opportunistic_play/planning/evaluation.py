@@ -74,6 +74,8 @@ def run_eval(effector, fixture, out_dir, wm=None, archive=None, policy="cem", n_
     rng = np.random.default_rng(seed)
     env = make_env(effector, step=fixture == "step", render=video_every > 0, step_spec=step_spec, object_spec=object_spec, fixtures=fixtures); u = env.unwrapped
     g = EffectorGeometry(effector); edge = u.cube_edge; obj = u.obj
+    if wm is not None and hasattr(wm, "set_object"):
+        wm.set_object(obj)                                                     # the model's object-frame features follow the evaluated object (Phase 2.7)
     generic = bool(cfg) and str(cfg.get("generator", "families")) == "generic"
     if generic:                                                   # Phase 2.2: generic contact-screw proposals + effect library (empirical prior, retrieval)
         from opportunistic_play.play.effect_library import EffectLibrary
