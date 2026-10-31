@@ -351,7 +351,7 @@ class SkillMPC:
             self._dual = None
         k = int(np.argmin(J)); c = cands[k]; self.n_decisions += 1
         it = dict(wps=c["wps"], until=c["until"], jaw=c["jaw"], family=c["family"], expected=c["expected"], target_patch=c["target_patch"], meta=c["meta"],
-                  ticks=0, k=0, trail=[], actions=A[k], th_pred=info["th_pred"][k], dis=float(info["dis"][k]), J=float(J[k]), th_start=float(th_now))
+                  ticks=0, k=0, trail=[], actions=A[k], th_pred=info["th_pred"][k], dis=float(info["dis"][k]), J=float(J[k]), th_start=float(th_now), R_start=Rc)
         self.intent = it
         if self.record:
             def _curve(x):

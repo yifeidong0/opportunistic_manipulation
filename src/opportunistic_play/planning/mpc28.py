@@ -38,7 +38,7 @@ class MPC28(SkillMPC):
         self.lib = lib; self.pom = pom; self.z_rest = None; self.stats = dict(direct=0, chain=0, geo=0, picked_direct=0, picked_chain=0, picked_geo=0, miss=[])
 
     def reset(self):
-        super().reset(); self.z_rest = None; self.tabu = []
+        super().reset(); self.z_rest = None; self.tabu = []; self.mem = []
         if self.lib is not None:
             self.lib.excl[:] = False
 
@@ -67,6 +67,8 @@ class MPC28(SkillMPC):
         th = it["meta"].get("theta")
         if th is not None and abs(th_now - it.get("th_start", th_now)) < 4.0:
             self.tabu.append((np.asarray(th["s"], float), np.asarray(th["v"], float)))
+        if th is not None and it.get("R_start") is not None and it.get("th_start", th_now) - th_now >= float(self.c.get("mem_min", 8.0)):      # episodic memory: what worked on this object, in its body frame
+            self.mem.append(dict(th=th, rv_b=(it["R_start"].inv() * wxyz_to_R(m["q"])).as_rotvec(), gain=float(it["th_start"] - th_now)))
 
     def _tabu_cost(self, cands):
         J = np.zeros(len(cands))
@@ -140,6 +142,19 @@ class MPC28(SkillMPC):
                     continue
                 if add(th, "chain", self.lib.predicted(b["n"], b["j"], Rc, miss), dict(rec_id=b["n"], v=b["v2"], second=b["second"])):
                     used.add((b["n"], b["j"] // 2)); n += 1
+        if self.c.get("mem", False):                                           # repeat what worked in this episode: the same body-frame contact, shortened when the full effect would overshoot
+            th_now = float(geodesic_deg(Rc, R_goal))
+            for e in sorted(self.mem, key=lambda x: -x["gain"])[:int(self.c.get("mem_k", 3))]:
+                best = None
+                for s_ in (1.0, 0.7, 0.45):
+                    er = float(geodesic_deg(Rc * R.from_rotvec(e["rv_b"] * s_), R_goal))
+                    if best is None or er < best[0]:
+                        best = (er, s_)
+                th = dict(e["th"], L=float(e["th"]["L"]) * best[1])
+                if th.get("arc"):
+                    th["arc"] = dict(th["arc"], Phi=float(th["arc"]["Phi"]) * best[1])
+                if best[0] < th_now - 3.0:
+                    add(th, "mem", None, dict(mem_err=best[0], v=best[0]))
         if float(self.c.get("frac_arc", 0.0)) > 0:
             n = 0; lim = int(round(K * float(self.c["frac_arc"])))
             for th in self._arc_pool(m, Rc, R_goal, rv_w, lim, rng):
@@ -231,6 +246,9 @@ class MPC28(SkillMPC):
             else:
                 ti, ya, _ = tilt_yaw(Re, Rg); err[mi] = np.hypot(ti, wy * ya)
         err = pm * err + (1 - pm) * th_now                                     # expected error: either the predicted motion happens or the object stays
+        for i, c in enumerate(cands):
+            if "mem_err" in c["meta"]:
+                err[:, i] = np.minimum(err[:, i], float(c["meta"]["mem_err"]) + float(self.c.get("mem_margin", 8.0)))      # an effect measured on this object minutes ago outweighs the prediction
         n_w = max(1, int(round(self.c["cvar_frac"] * M))); cv = np.sort(err, 0)[-n_w:].mean(0); J = cv / 30.0 + self.c["w_U"] * np.degrees(np.linalg.norm(rv - rv.mean(0), axis=2)).mean(0) / 10.0
         J = J + max(0.0, 1.0) * np.maximum(0.0, force - 60.0) / 60.0 * float(self.c.get("w_force", 0.5))
         end = com + dp.mean(0); lost = (np.abs(end[:, 0]) > 0.33) | (np.abs(end[:, 1]) > 0.33); J = J + 3.0 * lost + self.c["w_noprog"] * (cv > th_now - self.c["noprog_deg"]) * (Jv > th_now / 30.0 - 0.05)

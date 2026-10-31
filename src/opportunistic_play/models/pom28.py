@@ -122,7 +122,7 @@ class POM:
 def load_records(roots, objects=None, holdout=()):
     """Own records of every play dataset that has full poses; sealed objects refused. Returns feature arrays."""
     from opportunistic_play.objects import ObjectModel
-    sp = json.loads(Path("docs/cross_object_2_8/SPLIT.json").read_text()); sealed = set(sp["test"]); P = []; SO = []; ST = []; SF = []; Y = []; meta = []; To = {}; Tt = {}; seen = set(); n = 0; n_arc = 0; GR = []; grp = {}; AZ = []; Q0 = []; QG = []
+    sp = json.loads(Path("docs/cross_object_2_8/SPLIT.json").read_text()); sealed = set(sp["test"]); P = []; SO = []; ST = []; SF = []; Y = []; meta = []; To = {}; Tt = {}; seen = set(); n = 0; n_arc = 0; GR = []; grp = {}; AZ = []; Q0 = []; QG = []; GV = []
     for f in sorted(p for r in roots for p in Path(r).glob("*/*/ds/effect_library.json")):
         d = f.parent; a = d.parent.parent.name; e = "ycb:" + d.parent.name
         if a in sealed or (objects and a not in objects):
@@ -145,11 +145,15 @@ def load_records(roots, objects=None, holdout=()):
             mv = float(np.linalg.norm(rv) > np.radians(3) or np.linalg.norm(dp) > 0.005)
             P.append(pr); SO.append(so); ST.append(st); SF.append(sf); Y.append(np.concatenate([rvF, dpF, [mv, float(r["effect"]["env"]), np.log1p(r["effect"]["force"])]]).astype(np.float32)); meta.append((a, e)); n += 1
             n_arc += int(bool(th.get("arc"))); AZ.append(az); Q0.append(g["q0"]); QG.append(g.get("q_goal") or [0, 0, 0, 0]); GR.append(grp.setdefault((a, e, tuple(g["q0"])), len(grp)) if g.get("q_goal") else -1)
+            if g.get("q_goal"):
+                Rg = wxyz_to_R(g["q_goal"]); GV.append(np.concatenate([Rf @ (Rg * Rc.inv()).as_rotvec(), [(Rg * R1.inv()).magnitude()]]).astype(np.float32))
+            else:
+                GV.append(np.zeros(4, np.float32))
     print(n, "primitives", n_arc, "rotation-following", len(To), "objects", flush=True)
-    return dict(P=np.stack(P), SO=np.stack(SO), ST=np.stack(ST), SF=np.stack(SF), Y=np.stack(Y)), [(a_, e_, g_, az_, q_, qg_) for (a_, e_), g_, az_, q_, qg_ in zip(meta, GR, AZ, Q0, QG)]
+    return dict(P=np.stack(P), SO=np.stack(SO), ST=np.stack(ST), SF=np.stack(SF), Y=np.stack(Y), GV=np.stack(GV)), [(a_, e_, g_, az_, q_, qg_) for (a_, e_), g_, az_, q_, qg_ in zip(meta, GR, AZ, Q0, QG)]
 
 
-def train(data, meta, out, holdout=(), steps=6000, M=5, width=512, batch=256, lr=1e-3, device="cuda", seed=0):
+def train(data, meta, out, holdout=(), steps=6000, M=5, width=512, batch=256, lr=1e-3, device="cuda", seed=0, w_rank=0.5, tau=0.2):
     torch.manual_seed(seed); rng = np.random.default_rng(seed); n = len(meta); obj = np.array([m[0] for m in meta]); gid = np.array([m[2] for m in meta]); val_o = np.isin(obj, list(holdout)); h = rng.random(n) < 0.1
     if (gid >= 0).any():                                                      # whole decision states stay on one side of the validation split
         u_g, inv = np.unique(gid[gid >= 0], return_inverse=True); hg = rng.random(len(u_g)) < 0.1; h[gid >= 0] = hg[inv]
@@ -194,17 +198,21 @@ def train(data, meta, out, holdout=(), steps=6000, M=5, width=512, batch=256, lr
                 pick = b[np.argmin(ep[b])]; rg.append(et[pick] - et[b].min()); rn.append(et[b].mean() - et[b].min()); top3.append(et[pick] <= np.sort(et[b])[2])
             rk = dict(states=len(rg), regret=float(np.mean(rg)) if rg else None, regret_random=float(np.mean(rn)) if rn else None, top3=float(np.mean(top3)) if top3 else None)
         return dict(n=len(i), **rk, moved_acc=acc, rot_err=float(e.mean()), baseline=float(e0.mean()), rot_err_big=float(e[bigm].mean()) if bigm.any() else None, baseline_big=float(e0[bigm].mean()) if bigm.any() else None, mag_corr=float(rho), dir_cos_big=float(cosv[bigm].mean()) if bigm.any() else None, pos_err_cm=float(100 * np.linalg.norm(Y[:, 3:6] * Y_SCALE[3:6] - Yt[:, 3:6], axis=1).mean()), pos_base_cm=float(100 * np.linalg.norm(Yt[:, 3:6], axis=1).mean()))
-    t0 = time.time(); log = []
+    t0 = time.time(); log = []; gt = gid.copy(); gt[~tr] = -1; groups = [np.where(gt == g)[0] for g in np.unique(gt[gt >= 0])]; groups = [g for g in groups if len(g) >= 6]
     for it in range(steps):
         pom.net.train(); b = rng.choice(idx, (M, batch), p=p); bt = torch.as_tensor(b, device=device); Pb, SOb, STb, SFb, Yb = T["P"][bt], T["SO"][bt], T["ST"][bt], T["SF"][bt], T["Y"][bt]
         if it % 2:
             Pb, SOb, STb, SFb, Yb = mirror(Pb, SOb, STb, SFb, Yb)
-        y = pom.net(Pb, SOb, STb, SFb); L = loss(y, Yb, Pb); opt.zero_grad(set_to_none=True); L.backward(); opt.step(); sch.step()
+        y = pom.net(Pb, SOb, STb, SFb); L = loss(y, Yb, Pb)
+        if w_rank > 0 and groups:                                             # proposals of one decision state: the expected end errors must rank like the true ones
+            gs = rng.choice(len(groups), 24); b = np.stack([rng.choice(groups[g], 12) for g in gs]).reshape(-1); bt = torch.as_tensor(np.tile(b, (M, 1)), device=device); yg = pom.net(T["P"][bt], T["SO"][bt], T["ST"][bt], T["SF"][bt]); rv = decode_rv(yg, T["P"][bt]); pm = torch.sigmoid(yg[..., 6]); gv = T["GV"][bt]; req = gv[..., :3]
+            eh = pm * (req - rv).norm(dim=-1) + (1 - pm) * req.norm(dim=-1); et = gv[..., 3]; eh = eh.reshape(M, 24, 12); et = et.reshape(M, 24, 12); L = L + w_rank * -(Fn.softmax(-et / tau, -1) * Fn.log_softmax(-eh / tau, -1)).sum(-1).mean()
+        opt.zero_grad(set_to_none=True); L.backward(); opt.step(); sch.step()
         if it % 1000 == 0 or it == steps - 1:
             rec = dict(it=it, loss=float(L), t=round(time.time() - t0), val=ev(va), held_objects=ev(val_o)); log.append(rec); print(json.dumps(rec), flush=True)
     pom.net.cpu(); pom.save(out); dump_json(dict(log=log, n=n, holdout=list(holdout), steps=steps, width=width), Path(out) / "metrics.json"); return pom
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--holdout", default=""); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--width", type=int, default=512); ap.add_argument("--members", type=int, default=5)
-    a = ap.parse_args(); hold = [x for x in a.holdout.split(",") if x]; data, meta = load_records(a.roots); train(data, meta, a.out, hold, a.steps, a.members, a.width, device=os.environ.get("OPLAY_DEVICE", "cpu"))
+    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--holdout", default=""); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--width", type=int, default=512); ap.add_argument("--members", type=int, default=5); ap.add_argument("--w-rank", type=float, default=0.5)
+    a = ap.parse_args(); hold = [x for x in a.holdout.split(",") if x]; data, meta = load_records(a.roots); train(data, meta, a.out, hold, a.steps, a.members, a.width, device=os.environ.get("OPLAY_DEVICE", "cpu"), w_rank=a.w_rank)
