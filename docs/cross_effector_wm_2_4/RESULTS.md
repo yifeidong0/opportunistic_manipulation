@@ -79,3 +79,6 @@ Oracle B8 failures: sugar box "no tilt" 3/10 (none of ~200 proposals per trial t
 2. Face-change head in the world model, trained on the same data; go if ranking regret on switch decisions drops from 28° to ≤ 15° median and realised flip90 rises ≥ 8/40 over 86/120 baseline.
 3. Two-stage proposal composition (approach-to-brace then tilt) as a generic primitive; go if oracle "no tilt" failures disappear on sugar box and fork.
 Do not build yet: larger world models, more library growth of the same kind, executor variants, longer budgets.
+
+## 8. Addendum (Phase 2.5 flip thread, 2026-10-31 07:29)
+Two-stage proposals (sub-goal translation toward the brace while a horizontal-axis rotation is needed and the object is free; `frac_brace` 0.3) raise the hybrid final configuration to **94/120 (78 %) in-domain, flip90 19/40** on the same 10-start protocol (library-only unchanged). Measured in `results/oplay25/eval30/hyb_brace2_a300`; see `docs/cross_effector_wm_2_5`.
