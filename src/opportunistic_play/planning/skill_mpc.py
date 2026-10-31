@@ -13,6 +13,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation as R
 
 from opportunistic_play.common import geodesic_deg, wxyz_to_R
+from opportunistic_play.envs.robot_controller import robot_force
 from opportunistic_play.models.features import state_from_measure
 from opportunistic_play.planning.cem_mpc import goal_error_deg, stage_cost
 
@@ -159,7 +160,7 @@ class SkillMPC:
         for i, c in enumerate(cands):
             u.set_state_dict(saved); m = u.measure(); agg = aggregate_pairs(m)
             it = dict(wps=c["wps"], until=c["until"], jaw=c["jaw"], family=c["family"], expected=c["expected"], target_patch=c["target_patch"], meta=c["meta"], ticks=0, k=0, trail=[], actions=np.asarray(c["actions"]))
-            th = []; ps = []; T = int(self.c.get("intent_timeout", INTENT_TIMEOUT.get(c["family"], 40)))
+            th = []; ps = []; T = int(self.c.get("intent_timeout", INTENT_TIMEOUT.get(c["family"], 40))); q0_c = np.asarray(m["q"], float).copy(); p0_c = np.asarray(m["p"], float).copy(); n_rc = 0; env_c = False; fmax = 0.0
             while it["ticks"] < T:
                 in_c = bool(agg["active"][PAIR_IDX["robot"]])
                 if it["wps"] is not None:
@@ -179,12 +180,20 @@ class SkillMPC:
                     env.step(torch.as_tensor(a)[None]); m = u.measure(); agg = aggregate_pairs(m); it["ticks"] += 1
                     it["touch_n"] = it.get("touch_n", 0) + 1 if bool(agg["active"][PAIR_IDX["robot"]]) else 0
                     th.append(float(self._err(wxyz_to_R(m["q"]), R_goal))); ps.append(np.asarray(m["p"], float))
+                    n_rc += int(bool(agg["active"][PAIR_IDX["robot"]])); env_c = env_c or bool(agg["active"][PAIR_IDX["step"]]); fmax = max(fmax, float(robot_force(m)))
                 it["trail"].append(np.asarray(m["tcp_p"]).copy()); nb = max(1, self.c["stall_ticks"] // 2)
                 if len(it["trail"]) > nb and np.linalg.norm(it["trail"][-1] - it["trail"][-1 - nb]) < 0.003 and (it["wps"] is None or it["k"] == len(it["wps"]) - 1):
                     break
             if not th:
                 th = [float(self._err(wxyz_to_R(m["q"]), R_goal))]; ps = [np.asarray(m["p"], float)]
             tha = np.asarray(th)[None]; pa = np.asarray(ps)[None]
+            if getattr(self, "cf", None) is not None and c["meta"].get("theta") is not None:                  # practice: every simulated candidate becomes a record of the proposal distribution
+                from opportunistic_play.play.effect_library import THETA_KEYS
+                from opportunistic_play.common import R_to_wxyz
+                t_ = c["meta"]["theta"]; nn = int(c["meta"].get("n_nav", 0)); wp = c["wps"][min(nn, len(c["wps"]) - 1)]; sg = self.step_geom
+                self.cf.append(dict(eff=self.g.eid, source=c["meta"].get("source"), theta={k: (np.asarray(t_[k]).tolist() if isinstance(t_.get(k), (list, tuple, np.ndarray)) else t_.get(k)) for k in THETA_KEYS if k in t_},
+                                    effect=dict(contact=n_rc, env=env_c, force=fmax, ticks=int(it["ticks"]), status="practice"),
+                                    graph=dict(q0=q0_c.tolist(), p0=p0_c.tolist(), q1=np.asarray(m["q"], float).tolist(), p1=np.asarray(m["p"], float).tolist(), pre_p=np.asarray(wp[0], float).tolist(), pre_q=np.asarray(R_to_wxyz(wp[1]), float).tolist(), fix_c=(np.asarray(sg["center"], float).tolist() if sg is not None else None), fix_h=(np.asarray(sg["half"], float).tolist() if sg is not None else None))))
             J[i] = float(stage_cost(tha, pa, self.c)[0]) + self.c["w_noprog"] * (tha.min() > th[0] - self.c["noprog_deg"] if False else 0.0)
             traces.append(np.asarray(th))
         u.set_state_dict(saved)

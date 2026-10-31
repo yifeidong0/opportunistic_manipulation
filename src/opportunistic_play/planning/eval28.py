@@ -40,21 +40,23 @@ def settle(env, u, max_ticks=60, need=3):
     return False, max_ticks
 
 
-def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", "yaw180", "reorient"), planner=None, wm=None, library=None, max_actions=300, video_every=0, seed=0, record=0, verbose=True, split=None, cam=None, pom=None):
+def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", "yaw180", "reorient"), planner=None, wm=None, library=None, max_actions=300, video_every=0, seed=0, record=0, verbose=True, split=None, cam=None, pom=None, trials=None, cf=None, deadline=None):
     from opportunistic_play.planning.mpc28 import make_planner
     split = split or json.loads(SPLIT.read_text()); out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     env = make_env(tool, step=True, render=video_every > 0, step_spec=STEP_SPEC, object_spec=object_spec(split, asset)); u = env.unwrapped
     g = EffectorGeometry(tool); obj = u.obj; mask = g.fixed_aperture is not None
     if wm is not None and hasattr(wm, "set_object"):
         wm.set_object(obj)
-    trials = [t for t in split["objects"][asset]["trials"] if t["k"] in starts and t["goal"] in goals]
+    frozen = trials is None; trials = [t for t in split["objects"][asset]["trials"] if t["k"] in starts and t["goal"] in goals] if frozen else trials
     results = []; vids = []; traces = []; t_wall = time.time()
     for ti, tr in enumerate(trials):
+        if deadline is not None and time.time() > deadline:
+            break
         q0 = R.from_quat(tr["q_start_xyzw"]); u.set_start(np.array([*tr["origin_xy"], 0.03]), R_to_wxyz(q0), 0.0); env.reset(seed=1000 + int(tr["k"]))
         settled, n_settle = settle(env, u); m = u.measure(); Rs = wxyz_to_R(m["q"])
         R_goal = R.from_rotvec(tr["rotvec_goal_w"]) * Rs; th0 = geodesic_deg(Rs, R_goal)
         pl = make_planner(policy, env, u, g, obj, tool, wm, library, planner or {}, rng=np.random.default_rng(seed * 1000 + 7 * ti + int(tr["k"])), mask=mask, record=ti < record, pom=pom)
-        pl.reset(); safety = SafetyMonitor(); safety.reset(); agg = aggregate_pairs(m); modes, _ = label_modes(None, agg, m["w"], DT); prev = agg
+        pl.cf = cf; pl.reset(); safety = SafetyMonitor(); safety.reset(); agg = aggregate_pairs(m); modes, _ = label_modes(None, agg, m["w"], DT); prev = agg
         th_hist = [th0]; hold = hold15 = 0; t30 = t15 = None; reason = None; frames = []; n_act = 0; plan_time = []; first_contact = None; peak_f = 0.0
         q_hist = [m["q"].tolist()]; p_hist = [m["p"].tolist()]; tcp_hist = [m["tcp_p"].tolist()]; no_contact_success = False; contact_ticks = 0; env_ticks = 0
         while n_act < max_actions and settled:
@@ -89,7 +91,7 @@ def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", 
                    success30=t30 is not None, success15=t15 is not None, t_success30=t30, t_success15=t15, n_actions=n_act, reason=reason, no_contact_success=no_contact_success, first_contact=first_contact, contact_ticks=contact_ticks, env_ticks=env_ticks, peak_force=peak_f,
                    plan_time_s=float(np.mean(plan_time)) if plan_time else 0.0, n_decisions=getattr(pl, "n_decisions", None), stats=getattr(pl, "stats", None), th_hist=th_hist, q_hist=q_hist, p_hist=p_hist, tcp_hist=tcp_hist, q_goal=R_to_wxyz(R_goal).tolist(), video_every=video_every)
         res["replaces"] = tr.get("replaces"); results.append(res)
-        if res["invalid_start"]:                                               # pre-registered rule: the next frozen start of the same goal replaces an invalid start
+        if res["invalid_start"] and frozen:                                    # pre-registered rule: the next frozen start of the same goal replaces an invalid start
             used = {(t["k"], t["goal"]) for t in trials}; nxt = [t for t in split["objects"][asset]["trials"] if t["goal"] == tr["goal"] and t["k"] > tr["k"] and (t["k"], t["goal"]) not in used]
             if nxt:
                 trials.append(dict(nxt[0], replaces=int(tr["k"])))

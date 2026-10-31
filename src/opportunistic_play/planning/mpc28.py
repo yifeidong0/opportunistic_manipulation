@@ -156,7 +156,7 @@ class MPC28(SkillMPC):
             return self.rng.random(K), A, info
         if self.mode == "oracle":
             J, th_list = self._oracle_closed_loop(cands, R_goal); info["th_pred"] = th_list
-            return J, A, info
+            return J + float(self.c.get("oracle_noise", 0.0)) * self.rng.random(K), A, info
         if self.mode == "pom":
             return self._score_pom(cands, m, R_goal, th_now, Jl, Jv, A, info)
         if self.mode == "sim":
