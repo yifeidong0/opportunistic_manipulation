@@ -19,8 +19,9 @@ section{padding-block:36px 8px;border-top:1px solid var(--line)}section:first-of
 .card{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--bg);min-width:0}.three{display:grid;grid-template-columns:1fr;gap:14px}@media (min-width:860px){.three{grid-template-columns:repeat(3,1fr)}}
 .stat{font-family:var(--mono);font-size:13px;color:var(--ink2);margin:0}table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}.tbl{overflow-x:auto;min-width:0}th,td{text-align:left;padding:5px 9px;border-bottom:1px solid var(--line)}th{color:var(--ink2);font-size:12.5px}td.num,th.num{text-align:right}
 .bar{display:inline-block;height:9px;background:var(--accent);vertical-align:middle;border-radius:2px;margin-right:6px}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.media-grid.wide{grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}figure{margin:0;min-width:0}figcaption{font-size:13px;color:var(--ink2);margin-top:5px}video,img{max-width:100%;display:block;border-radius:4px;background:var(--bg2)}
 </style>
-<nav class="top"><div class="in"><span class="brand">Grasp Variants</span><a href="#verdict">Verdict</a><a href="#variants">Variants</a><a href="#results">Results</a><a href="#runs">Runs</a></div></nav>
+<nav class="top"><div class="in"><span class="brand">Grasp Variants</span><a href="#verdict">Verdict</a><a href="#variants">Variants</a><a href="#results">Results</a><a href="#videos">Videos</a><a href="#runs">Runs</a></div></nav>
 <div class="shell"><main>
 <section id="top" style="padding-block:36px 20px"><div class="eyebrow">Phase 2.6 · branch oct_31_grasp_variants_2_6 · simulation · all numbers measured · pending cells labelled</div><h1>Grasp Variants</h1>
   <p class="lead" style="font-family:var(--display);font-size:19px;font-style:italic;color:var(--ink2)">The same tool held differently exposes different affordances. Does the Phase 2.5 pipeline (effect library L40, world model W40, hybrid skill-MPC with brace prior and two-stage proposals) survive a grasp change zero-shot, and which grasps break it?</p>
@@ -32,6 +33,9 @@ section{padding-block:36px 8px;border-top:1px solid var(--line)}section:first-of
 <section id="results"><div class="eyebrow">Results</div><h2>Zero-shot success per tool and grasp (5 starts × 3 goals, 300 steps)</h2>
   <div class="tbl" id="res-table"></div><p class="note" id="res-cap"></p>
   <h3 style="margin-top:18px">By variant</h3><div class="tbl" id="var-table"></div><p class="note">Reference column: the same tools with the default grasp in the Phase 2.5 training evaluation (same planner, library and model).</p></section>
+<section id="videos"><div class="eyebrow">Videos</div><h2>Qualitative: the same tool, four grasps</h2>
+  <p class="lead">Grid: one measured success per tool and grasp (rows = tools). Below: two successes and one failure per cell, grouped by tool, so the effect of the grasp on the contact strategy is visible.</p>
+  <div id="showcase26"></div><h3 style="margin-top:18px">Clips by tool</h3><div id="gallery26"></div></section>
 <section id="runs"><div class="eyebrow">Runs</div><h2>Provenance</h2><div id="runs-list" class="note"></div></section>
 </main></div>
 <script type="module">
@@ -52,6 +56,18 @@ $('#var-table').append(tbl(['grasp','success','flip90','same tools, default gras
 const done=Object.values(ev).filter(c=>c.status==='done').length,total=Object.keys(ev).length;$('#res-cap').textContent=`${done}/${total||39} variant cells finished. 15 trials per cell; differences below ~20 points per cell are within noise, the by-variant totals (up to 150 trials) are the comparison that counts.`;
 const Vc=$('#verdict-cards');Vc.append(el('div',{class:'card'},el('h4',{},'Reference (2.5, default grasp)'),el('p',{class:'stat'},(()=>{const s=sumv('default');return s.N?`same 10 tools: ${s.K}/${s.N} (${Math.round(100*s.K/s.N)} %), flip90 ${s.F[0]}/${s.F[1]}`:'2.5 cells pending';})()),el('p',{class:'note'},'L40 + W40, hybrid, brace prior, two-stage proposals')));
 for(const v of V){const s=sumv(v);Vc.append(el('div',{class:'card'},el('h4',{},'grasp '+v),el('p',{class:'stat'},s.N?`${s.K}/${s.N} (${Math.round(100*s.K/s.N)} %), flip90 ${s.F[0]}/${s.F[1]}`:'not run'),el('p',{class:'note'},s.N&&s.R[1]?`${(100*(s.K/s.N-s.R[0]/s.R[1])).toFixed(0)} points vs the default grasp of the same tools`:'zero-shot: no play with this grasp')));}
-$('#status').textContent=`Data from commit ${M.git_commit}; ${done}/${total||39} cells finished.`;$('#runs-list').textContent=`Commit ${M.git_commit}; docs/cross_effector_wm_2_6; results/oplay26; jobs/p26_eval.txt.`;
+$('#status').textContent=`Data from commit ${M.git_commit}; ${done}/${total||39} cells finished.`;
+// ---- videos (shared gallery renderer)
+const MD2=await getJ('data/media.json')||{};const GAL=MD2.gallery||{},SC2=MD2.showcase||{},PC=MD2.play_clips||{};
+const vid=(c,cap)=>{const f=el('figure',{});const v=el('video',{controls:'',preload:'none',playsinline:'',muted:'',loop:''});if(c.poster)v.setAttribute('poster',c.poster);v.append(el('source',{src:c.src,type:'video/mp4'}));f.append(v,el('figcaption',{},cap));return f;};
+const clipcap=(k,c)=>`${k} · trial ${c.trial} ${c.goal} · ${c.success?'success at tick '+c.t_success:'failure, final '+c.final+'°'+(c.reason?' ('+c.reason+')':'')}`;
+function gallerySection(container,groupsOf,labelOf){const keys=Object.keys(GAL).sort();if(!keys.length){container.append(el('p',{class:'note'},'clips appear as cells finish (every 30 min)'));return;}
+ const byg={};for(const k of keys){const g=groupsOf(k);if(g==null)continue;(byg[g]=byg[g]||[]).push(k);}
+ for(const g of Object.keys(byg).sort()){container.append(el('h4',{style:'margin-top:14px'},g));const grid=el('div',{class:'media-grid wide'});for(const k of byg[g])for(const c of GAL[k])grid.append(vid(c,clipcap(labelOf(k),c)));container.append(grid);}}
+function showcaseBlock(container,caption){const keys=Object.keys(SC2).sort();if(!keys.length)return;const c=SC2[keys[keys.length-1]];const f=vid(c,caption);f.style.margin='12px 0';container.append(f);}
+function playBlock(container,labelOf){const keys=Object.keys(PC).sort();if(!keys.length){container.append(el('p',{class:'note'},'play demo clips pending'));return;}const grid=el('div',{class:'media-grid'});for(const k of keys)for(const c of PC[k])grid.append(vid(c,'play · '+labelOf(k)));container.append(grid);}
+
+showcaseBlock($('#showcase26'),'Showcase: tools (rows) × grasps default, deep, mid, flip, side (columns); an empty cell means no measured success for that grasp.');gallerySection($('#gallery26'),k=>short(k.split('/')[2].split('@')[0]),k=>{const [g,p,e]=k.split('/');const [a,v]=e.split('@');return `${short(a)} · grasp ${v}`;});
+$('#runs-list').textContent=`Commit ${M.git_commit}; docs/cross_effector_wm_2_6; results/oplay26; jobs/p26_eval.txt.`;
 })();
 </script>

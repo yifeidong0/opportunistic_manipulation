@@ -81,27 +81,21 @@ def aggregate24(do_video=True):
     DATA.mkdir(parents=True, exist_ok=True); dump_json(M, DATA / "metrics.json")
     mp = DATA / "media.json"; media = json.loads(mp.read_text()) if mp.exists() else dict(panel_videos={})
     if do_video:
+        from opportunistic_play.reporting.gallery import build_gallery, play_clips
         VID.mkdir(parents=True, exist_ok=True)
-        media["showcase"] = {}
+        cells = {k: RES / k for k, c in M["evals"].items() if c.get("status") == "done"}
+        extra = dict(showcase={})
         for mp4 in sorted((RES / "showcase").glob("*.mp4")) if (RES / "showcase").exists() else []:
             w = web_video(mp4, VID / mp4.name, max_w=1760)
             if w:
-                pj = poster(w, w.with_suffix(".jpg")); media["showcase"][mp4.stem] = dict(src=f"assets/videos/{w.name}", poster=f"assets/videos/{pj.name}" if pj else None)
-        for key, cell in M["evals"].items():
-            if cell.get("status") != "done":
-                continue
-            ev = RES / key; render_panels(ev, max_per_cell=2); ej = json.loads((ev / "eval.json").read_text()); clips = []
-            for t in sorted(ej["trials"], key=lambda t: (not t["success30"], t["trial"]))[:6]:
-                pvf = ev / "video" / f"trial{t['trial']:02d}_{t['goal_class']}_panel.mp4"
-                if pvf.exists():
-                    w = web_video(pvf, VID / f"panel24_{key.replace('/', '_')}_t{t['trial']:02d}.mp4", max_w=960)
-                    if w:
-                        pj = poster(w, w.with_suffix(".jpg")); clips.append(dict(src=f"assets/videos/{w.name}", poster=f"assets/videos/{pj.name}" if pj else None, trial=t["trial"], goal=t["goal_class"], success=bool(t["success30"]), t_success=t.get("t_success30"), best=t["th_best_deg"]))
-                if len(clips) >= 2:
-                    break
-            if clips:
-                media["panel_videos"][key] = clips
-        dump_json(media, mp)
+                pj = poster(w, w.with_suffix(".jpg")); extra["showcase"][mp4.stem] = dict(src=f"assets/videos/{w.name}", poster=f"assets/videos/{pj.name}" if pj else None)
+        pc = {}
+        for ds in sorted((RES / "play_demo").glob("*/ds")) if (RES / "play_demo").exists() else []:
+            cl = play_clips(ds, VID, "play_" + ds.parent.name)
+            if cl:
+                pc[ds.parent.name] = cl
+        extra["play_clips"] = pc
+        media = build_gallery(cells, VID, mp, n_success=2, n_fail=1, extra=extra)
     print("aggregated play arms", {a: sum(len(s) for s in v.values()) for a, v in M["play"].items()}, "evals", sum(1 for c in M["evals"].values() if c["status"] == "done"), "/", len(M["evals"]))
     return M
 

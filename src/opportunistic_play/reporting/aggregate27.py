@@ -7,11 +7,12 @@ from pathlib import Path
 
 from opportunistic_play.common import REPO, dump_json, git_commit
 from opportunistic_play.reporting.aggregate22 import _eval_dir
+from opportunistic_play.reporting.build_site import poster, web_video
 
 RES = REPO / "results" / "oplay27"; SITE = REPO / "artifacts" / "cross-effector-wm-2-7"; DATA = SITE / "data"
 
 
-def aggregate27():
+def aggregate27(do_video=True):
     objs = json.loads((REPO / "configs" / "oplay" / "objects_2_7.json").read_text())["objects"]
     M = dict(git_commit=git_commit(), objects=objs, effectors=["013_apple", "004_sugar_box", "040_large_marker", "030_fork"], play={}, evals={}, models={}, split=None)
     sp = REPO / "configs" / "oplay" / "objects_split_2_7.json"
@@ -38,9 +39,25 @@ def aggregate27():
         elif ts.exists():
             M["models"][md.name] = dict(status="partial", **json.loads(ts.read_text()))
     DATA.mkdir(parents=True, exist_ok=True); dump_json(M, DATA / "metrics.json")
+    if do_video:
+        from opportunistic_play.reporting.gallery import build_gallery, play_clips
+        VID = SITE / "assets" / "videos"; VID.mkdir(parents=True, exist_ok=True)
+        cells = {k: RES / k for k, c in M["evals"].items() if c.get("status") == "done"}
+        extra = dict(showcase={})
+        for mp4 in sorted((RES / "showcase").glob("*.mp4")) if (RES / "showcase").exists() else []:
+            w = web_video(mp4, VID / mp4.name, max_w=1760)
+            if w:
+                pj = poster(w, w.with_suffix(".jpg")); extra["showcase"][mp4.stem] = dict(src=f"assets/videos/{w.name}", poster=f"assets/videos/{pj.name}" if pj else None)
+        pc = {}
+        for ds in sorted((RES / "play_demo").glob("*/ds")) if (RES / "play_demo").exists() else []:
+            cl = play_clips(ds, VID, "play_" + ds.parent.name)
+            if cl:
+                pc[ds.parent.name] = cl
+        extra["play_clips"] = pc
+        build_gallery(cells, VID, DATA / "media.json", n_success=2, n_fail=1, extra=extra)
     print("aggregated 2.7: play", {a: sum(len(v) for v in d.values()) for a, d in M["play"].items()}, "evals", sum(1 for c in M["evals"].values() if c["status"] == "done"), "/", len(M["evals"]), "models", list(M["models"]))
     return M
 
 
 if __name__ == "__main__":
-    aggregate27()
+    aggregate27(do_video="--no-video" not in sys.argv)

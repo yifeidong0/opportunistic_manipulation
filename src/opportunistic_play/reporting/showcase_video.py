@@ -64,21 +64,49 @@ def clip_frames(t, label, tag):
         pan = panel(Rg, wxyz_to_R(q[k]).as_matrix(), h)
         cell = np.concatenate([fr, pan], 1)
         im = Image.fromarray(cell).resize((CELL_W, CELL_H)); d = ImageDraw.Draw(im)
-        txt = f"{label}{' (new effector)' if tag == 'new' else (' (unseen)' if tag else '')} · {t['goal_class']}" + (f" · success t={t['t_success30']}" if k >= t["t_success30"] else "")
+        txt = f"{label}{' (new effector)' if tag == 'new' else ((' (' + tag + ')') if isinstance(tag, str) else (' (unseen)' if tag else ''))} · {t['goal_class']}" + (f" · success t={t['t_success30']}" if k >= t["t_success30"] else "")
         d.rectangle([0, 0, CELL_W, 16], fill=(255, 255, 255)); d.text((4, 2), txt, fill=(20, 20, 20))
         out.append(np.asarray(im))
     return out
 
 
-def main(out: Path, groups=None, extra=()):
+def pick_dir(ev_dir: Path):
+    """Best success (flips first, earliest) of one evaluation cell directory."""
+    ej = Path(ev_dir) / "eval.json"
+    if not ej.exists():
+        return None
+    best = None
+    for t in json.loads(ej.read_text())["trials"]:
+        if not t.get("success30") or "video" not in t or not Path(t["video"]).exists():
+            continue
+        key = (PRI[t["goal_class"]], t["t_success30"])
+        if best is None or key < best[0]:
+            best = (key, t, str(ev_dir))
+    return best
+
+
+def main(out: Path, groups=None, extra=(), cells_spec=None, cols=None):
+    """cells_spec: list of dict(label, dir, tag) -> one grid cell per entry (Phase 2.5–2.7 grids); otherwise the effector lists."""
     import imageio
+    global COLS
+    if cols:
+        COLS = cols
     cells = []
-    for e in TRAIN + UNSEEN + list(extra):
+    if cells_spec:
+        for c in cells_spec:
+            b = pick_dir(Path(c["dir"]))
+            if b is None:
+                print("no success with video for", c["label"]); cells.append(None); continue
+            _, t, g = b; print(c["label"], g, t["goal_class"], "t_success", t["t_success30"])
+            cells.append(clip_frames(t, c["label"], c.get("tag", False)))
+    for e in ([] if cells_spec else TRAIN + UNSEEN + list(extra)):
         b = pick(e, groups)
         if b is None:
             print("no success with video for", e); cells.append(None); continue
         _, t, g = b; print(e, g, t["goal_class"], "t_success", t["t_success30"])
         cells.append(clip_frames(t, e.split("_", 1)[1].replace("_", " ").replace("-a", ""), "new" if e in extra else (e in UNSEEN)))
+    if not any(cells):
+        print("nothing to render"); return
     n_frames = max(len(c) for c in cells if c) + 5
     rows = int(np.ceil(len(cells) / COLS)); W, H = COLS * CELL_W, rows * CELL_H
     out.parent.mkdir(parents=True, exist_ok=True); wr = imageio.get_writer(out, fps=5, codec="libx264", quality=7)
@@ -95,7 +123,8 @@ def main(out: Path, groups=None, extra=()):
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser(); ap.add_argument("out", nargs="?", default=str(RES / "showcase" / "showcase_20.mp4")); ap.add_argument("--res", default=None); ap.add_argument("--groups", default=None); ap.add_argument("--extra", default="")
+    ap.add_argument("--cells", default=None, help="JSON file: list of {label, dir, tag} grid cells"); ap.add_argument("--cols", type=int, default=None)
     a = ap.parse_args()
     if a.res:
         RES = REPO / a.res
-    main(Path(a.out), groups=a.groups.split(",") if a.groups else None, extra=[e for e in a.extra.split(",") if e])
+    main(Path(a.out), groups=a.groups.split(",") if a.groups else None, extra=[e for e in a.extra.split(",") if e], cells_spec=json.loads(Path(a.cells).read_text()) if a.cells else None, cols=a.cols)

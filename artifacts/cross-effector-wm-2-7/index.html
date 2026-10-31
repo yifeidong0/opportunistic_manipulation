@@ -18,8 +18,9 @@ section{padding-block:36px 8px;border-top:1px solid var(--line)}section:first-of
 .pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;border:1px solid var(--line);color:var(--ink2);background:var(--bg2)}.pill.notrun{border-style:dashed}
 .card{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--bg);min-width:0}.three{display:grid;grid-template-columns:1fr;gap:14px}@media (min-width:860px){.three{grid-template-columns:repeat(3,1fr)}}
 .stat{font-family:var(--mono);font-size:13px;color:var(--ink2);margin:0}table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}.tbl{overflow-x:auto;min-width:0}th,td{text-align:left;padding:5px 9px;border-bottom:1px solid var(--line)}th{color:var(--ink2);font-size:12.5px}td.num,th.num{text-align:right}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.media-grid.wide{grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}figure{margin:0;min-width:0}figcaption{font-size:13px;color:var(--ink2);margin-top:5px}video,img{max-width:100%;display:block;border-radius:4px;background:var(--bg2)}
 </style>
-<nav class="top"><div class="in"><span class="brand">Twelve Objects</span><a href="#verdict">Verdict</a><a href="#objects">Objects</a><a href="#play">Play</a><a href="#zs">Zero-shot from the cube</a><a href="#xobj">Cross-object model</a><a href="#runs">Runs</a></div></nav>
+<nav class="top"><div class="in"><span class="brand">Twelve Objects</span><a href="#verdict">Verdict</a><a href="#objects">Objects</a><a href="#play">Play</a><a href="#zs">Zero-shot from the cube</a><a href="#xobj">Cross-object model</a><a href="#videos">Videos</a><a href="#runs">Runs</a></div></nav>
 <div class="shell"><main>
 <section id="top" style="padding-block:36px 20px"><div class="eyebrow">Phase 2.7 · branch oct_31_target_objects_2_7 · simulation · all numbers measured · pending cells labelled</div><h1>Twelve Objects</h1>
   <p class="lead" style="font-family:var(--display);font-size:19px;font-style:italic;color:var(--ink2)">Everything so far manipulated one 57 mm cube. Does play knowledge transfer to other target objects, and can a cross-object world model trained on several objects generalise to ones it never saw?</p>
@@ -34,6 +35,9 @@ section{padding-block:36px 8px;border-top:1px solid var(--line)}section:first-of
   <div class="tbl" id="zs-table"></div><p class="note" id="zs-cap"></p></section>
 <section id="xobj"><div class="eyebrow">Cross-object model</div><h2>Library and world model trained on 8 objects, tested on 4 unseen</h2>
   <div class="tbl" id="wm-table"></div><div class="tbl" id="xobj-table" style="margin-top:12px"></div><p class="note" id="xobj-cap"></p></section>
+<section id="videos"><div class="eyebrow">Videos</div><h2>Qualitative: twelve objects</h2>
+  <p class="lead">Play demos show goal-free exploration on each object (apple as the tool, 600 ticks). The grid shows one measured success per object and effector; the clips below show two successes and one failure per cell, grouped by object.</p>
+  <h3>Play demos</h3><div id="play27"></div><div id="showcase27"></div><h3 style="margin-top:18px">Evaluation clips by object</h3><div id="gallery27"></div></section>
 <section id="runs"><div class="eyebrow">Runs</div><h2>Provenance</h2><div id="runs-list" class="note"></div></section>
 </main></div>
 <script type="module">
@@ -60,6 +64,18 @@ $('#xobj-table').append(tbl(['configuration · object group','success','flip90']
 const Vc=$('#verdict-cards');Vc.append(el('div',{class:'card'},el('h4',{},'Zero-shot from the cube (measured)'),el('p',{class:'stat'},ZN?`${ZK}/${ZN} (${Math.round(100*ZK/ZN)} %), flip90 ${ZF[0]}/${ZF[1]}`:'not run'),el('p',{class:'note'},'cube library L40 + cube model W40 on 12 objects × 4 effectors')));
 const np=Object.values(P).reduce((s,x)=>s+Object.values(x).filter(p=>p.final).length,0);Vc.append(el('div',{class:'card'},el('h4',{},'Object play'),el('p',{class:'stat'},`${np}/48 play runs finished`),el('p',{class:'note'},'12 objects × 4 effectors × 8 000 ticks')));
 Vc.append(el('div',{class:'card'},el('h4',{},'Cross-object model'),el('p',{class:'stat'},Object.keys(wm).length?Object.entries(wm).map(([k,m])=>k+' '+m.status).join(', '):'not trained yet'),el('p',{class:'note'},'per-object batches, 29-d hull descriptor input; test objects never in training')));
-const done=Object.values(ev).filter(c=>c.status==='done').length;$('#status').textContent=`Data from commit ${M.git_commit}; ${done}/${Object.keys(ev).length} evaluation cells finished; ${np}/48 play runs.`;$('#runs-list').textContent=`Commit ${M.git_commit}; docs/cross_effector_wm_2_7; results/oplay27; configs/oplay/objects_2_7.json.`;
+const done=Object.values(ev).filter(c=>c.status==='done').length;$('#status').textContent=`Data from commit ${M.git_commit}; ${done}/${Object.keys(ev).length} evaluation cells finished; ${np}/48 play runs.`;
+// ---- videos (shared gallery renderer)
+const MD2=await getJ('data/media.json')||{};const GAL=MD2.gallery||{},SC2=MD2.showcase||{},PC=MD2.play_clips||{};
+const vid=(c,cap)=>{const f=el('figure',{});const v=el('video',{controls:'',preload:'none',playsinline:'',muted:'',loop:''});if(c.poster)v.setAttribute('poster',c.poster);v.append(el('source',{src:c.src,type:'video/mp4'}));f.append(v,el('figcaption',{},cap));return f;};
+const clipcap=(k,c)=>`${k} · trial ${c.trial} ${c.goal} · ${c.success?'success at tick '+c.t_success:'failure, final '+c.final+'°'+(c.reason?' ('+c.reason+')':'')}`;
+function gallerySection(container,groupsOf,labelOf){const keys=Object.keys(GAL).sort();if(!keys.length){container.append(el('p',{class:'note'},'clips appear as cells finish (every 30 min)'));return;}
+ const byg={};for(const k of keys){const g=groupsOf(k);if(g==null)continue;(byg[g]=byg[g]||[]).push(k);}
+ for(const g of Object.keys(byg).sort()){container.append(el('h4',{style:'margin-top:14px'},g));const grid=el('div',{class:'media-grid wide'});for(const k of byg[g])for(const c of GAL[k])grid.append(vid(c,clipcap(labelOf(k),c)));container.append(grid);}}
+function showcaseBlock(container,caption){const keys=Object.keys(SC2).sort();if(!keys.length)return;const c=SC2[keys[keys.length-1]];const f=vid(c,caption);f.style.margin='12px 0';container.append(f);}
+function playBlock(container,labelOf){const keys=Object.keys(PC).sort();if(!keys.length){container.append(el('p',{class:'note'},'play demo clips pending'));return;}const grid=el('div',{class:'media-grid'});for(const k of keys)for(const c of PC[k])grid.append(vid(c,'play · '+labelOf(k)));container.append(grid);}
+
+playBlock($('#play27'),k=>short(k));showcaseBlock($('#showcase27'),'Showcase: objects (rows) × effectors apple, sugar box, marker, fork (columns), one measured success each; an empty cell means no success for that pair.');gallerySection($('#gallery27'),k=>short(k.split('/')[2]),k=>{const [g,p,o,e]=k.split('/');return `${short(o)} with ${short(e)} · ${p.replace(/_a300$/,'')}`;});
+$('#runs-list').textContent=`Commit ${M.git_commit}; docs/cross_effector_wm_2_7; results/oplay27; configs/oplay/objects_2_7.json.`;
 })();
 </script>

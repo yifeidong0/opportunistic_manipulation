@@ -23,8 +23,9 @@ figure{margin:0;min-width:0}figcaption{font-size:13px;color:var(--ink2);margin-t
 .stat{font-family:var(--mono);font-size:13px;color:var(--ink2);margin:0}.stat b{color:var(--ink);font-weight:500}table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}.tbl{overflow-x:auto;min-width:0}th,td{text-align:left;padding:5px 9px;border-bottom:1px solid var(--line)}th{color:var(--ink2);font-size:12.5px}td.num,th.num{text-align:right}
 .bar{display:inline-block;height:9px;background:var(--accent);vertical-align:middle;border-radius:2px;margin-right:6px}.bar.ood{background:var(--orange)}
 details.more{border-left:2px solid var(--line);padding:4px 12px;margin:8px 0;color:var(--ink2);font-size:14px}details.more summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.media-grid.wide{grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}figure{margin:0;min-width:0}figcaption{font-size:13px;color:var(--ink2);margin-top:5px}video,img{max-width:100%;display:block;border-radius:4px;background:var(--bg2)}
 </style>
-<nav class="top"><div class="in"><span class="brand">Fifty Effectors</span><a href="#verdict">Verdict</a><a href="#split">Split</a><a href="#flip">Flip thread</a><a href="#scale">40 / 10 evaluation</a><a href="#wm">World model</a><a href="#runs">Runs</a></div></nav>
+<nav class="top"><div class="in"><span class="brand">Fifty Effectors</span><a href="#verdict">Verdict</a><a href="#split">Split</a><a href="#flip">Flip thread</a><a href="#scale">40 / 10 evaluation</a><a href="#wm">World model</a><a href="#videos">Videos</a><a href="#runs">Runs</a></div></nav>
 <div class="shell"><main>
 <section id="top" style="padding-block:36px 20px"><div class="eyebrow">Phase 2.5 · branch oct_31_scale_effectors_2_5 · simulation · all numbers measured · pending cells labelled</div><h1>Fifty Effectors</h1>
   <p class="lead" style="font-family:var(--display);font-size:19px;font-style:italic;color:var(--ink2)">Does goal-free play → effect library + cross-effector world model → skill-level MPC hold when the held-tool set grows from 15 training / 5 test YCB objects to 40 / 10, and where does it break? Plus the flip thread continued from Phase 2.4.</p>
@@ -42,6 +43,10 @@ details.more{border-left:2px solid var(--line);padding:4px 12px;margin:8px 0;col
   <h3 style="margin-top:18px">By effector</h3><div class="tbl" id="eff-table"></div><p class="note" id="eff-cap"></p>
   <h3 style="margin-top:18px">By tool geometry (hybrid)</h3><div class="tbl" id="geo-table"></div><p class="note">Bins of protrusion (how far the tool sticks out of the jaw) and hull volume; each cell lists successes / trials. Correlations are observational: geometry co-varies with family.</p></section>
 <section id="wm"><div class="eyebrow">World model</div><h2>W40 against the 15-effector reference</h2><div class="tbl" id="wm-table"></div><p class="note" id="wm-cap"></p></section>
+<section id="videos"><div class="eyebrow">Videos</div><h2>Qualitative: what the planner does on 50 tools</h2>
+  <p class="lead">Every clip is a measured trial of the final planner (simulator view left, goal / current cube right). Per finished cell: two successes (flips first) and one failure, so the failure modes are visible next to the successes. Test effectors are zero-shot.</p>
+  <div id="showcase25"></div><h3>Play demos: new tools exploring the cube and the step (600 ticks, goal-free)</h3><div id="play25"></div>
+  <h3 style="margin-top:18px">Evaluation clips by hull family</h3><div id="gallery25"></div></section>
 <section id="runs"><div class="eyebrow">Runs</div><h2>Provenance</h2><div id="runs-list" class="note"></div></section>
 </main></div>
 <script type="module">
@@ -89,6 +94,18 @@ const V=$('#verdict-cards');V.append(el('div',{class:'card'},el('h4',{},'Referen
 V.append(el('div',{class:'card'},el('h4',{},'Flip thread (measured)'),el('p',{class:'stat'},`two-stage hybrid: in-domain ${pct(h2)||'running'}, flip90 ${h2.bg.flip90?h2.bg.flip90[0]+'/'+h2.bg.flip90[1]:'—'}; held-out ${pct(h2o)||'running'}`),el('p',{class:'note'},'vs 86/120 and 14/40 with the brace prior alone; oracle ceiling 100/120, 21/40')));
 V.append(el('div',{class:'card'},el('h4',{},'40 / 10 scale (measured)'),el('p',{class:'stat'},`train ${pct(at)||'not run'} · test ${pct(ct)||'not run'}`),el('p',{class:'note'},`library-only: train ${pct(bt)||'not run'} · test ${pct(dt)||'not run'}. Pending cells show "not run".`)));
 const done=Object.values(ev).filter(c=>c.status==='done').length;$('#status').textContent=`Data from commit ${M.git_commit}; ${done}/${Object.keys(ev).length} evaluation cells finished; play arms ${Object.entries(M.play||{}).map(([a,v])=>a+' '+Object.values(v).reduce((s,x)=>s+Object.keys(x).length,0)).join(', ')||'—'}; models ${Object.entries(wm).map(([k,m])=>k+' '+m.status).join(', ')}.`;
+
+// ---- videos (shared gallery renderer)
+const MD2=await getJ('data/media.json')||{};const GAL=MD2.gallery||{},SC2=MD2.showcase||{},PC=MD2.play_clips||{};
+const vid=(c,cap)=>{const f=el('figure',{});const v=el('video',{controls:'',preload:'none',playsinline:'',muted:'',loop:''});if(c.poster)v.setAttribute('poster',c.poster);v.append(el('source',{src:c.src,type:'video/mp4'}));f.append(v,el('figcaption',{},cap));return f;};
+const clipcap=(k,c)=>`${k} · trial ${c.trial} ${c.goal} · ${c.success?'success at tick '+c.t_success:'failure, final '+c.final+'°'+(c.reason?' ('+c.reason+')':'')}`;
+function gallerySection(container,groupsOf,labelOf){const keys=Object.keys(GAL).sort();if(!keys.length){container.append(el('p',{class:'note'},'clips appear as cells finish (every 30 min)'));return;}
+ const byg={};for(const k of keys){const g=groupsOf(k);if(g==null)continue;(byg[g]=byg[g]||[]).push(k);}
+ for(const g of Object.keys(byg).sort()){container.append(el('h4',{style:'margin-top:14px'},g));const grid=el('div',{class:'media-grid wide'});for(const k of byg[g])for(const c of GAL[k])grid.append(vid(c,clipcap(labelOf(k),c)));container.append(grid);}}
+function showcaseBlock(container,caption){const keys=Object.keys(SC2).sort();if(!keys.length)return;const c=SC2[keys[keys.length-1]];const f=vid(c,caption);f.style.margin='12px 0';container.append(f);}
+function playBlock(container,labelOf){const keys=Object.keys(PC).sort();if(!keys.length){container.append(el('p',{class:'note'},'play demo clips pending'));return;}const grid=el('div',{class:'media-grid'});for(const k of keys)for(const c of PC[k])grid.append(vid(c,'play · '+labelOf(k)));container.append(grid);}
+
+showcaseBlock($('#showcase25'),'Showcase: one measured success per effector (training effectors, then the 10 test effectors), flips preferred.');playBlock($('#play25'),k=>short(k));gallerySection($('#gallery25'),k=>{const e=k.split('/')[2];const f=FAM[e];return f?`${f} · ${TE.includes(e)?'test':'train'}`:'other';},k=>{const [g,p,e]=k.split('/');return `${short(e)}${TE.includes(e)?' (test)':''} · ${p.replace(/_a300$/,'')}`;});
 $('#runs-list').textContent=`Commit ${M.git_commit}; docs/cross_effector_wm_2_5; results/oplay25; split configs/oplay/split_2_5.json.`;
 })();
 </script>
