@@ -124,7 +124,7 @@ class POM:
         d = torch.load(Path(path) / "pom.pt", map_location="cpu", weights_only=False); c = d["cfg"]; n_p = d["net"]["layers.0.W"].shape[1] - 6 * c["pw"]; n_y = d["net"][f"layers.{c['depth']}.W"].shape[2]; p = cls(c["M"], c["width"], c["depth"], c["pw"], n_p, n_y); p.net.load_state_dict(d["net"]); return p
 
 
-def load_records(roots, objects=None, holdout=()):
+def load_records(roots, objects=None, holdout=(), use_qs=True):
     """Own records of every play dataset that has full poses; sealed objects refused. Returns feature arrays."""
     from opportunistic_play.objects import ObjectModel
     sp = json.loads(Path("docs/cross_object_2_8/SPLIT.json").read_text()); sealed = set(sp["test"]); P = []; SO = []; ST = []; SF = []; Y = []; meta = []; To = {}; Tt = {}; seen = set(); n = 0; n_arc = 0; GR = []; grp = {}; AZ = []; Q0 = []; QG = []; GV = []
@@ -145,7 +145,7 @@ def load_records(roots, objects=None, holdout=()):
             if k in seen:
                 continue
             seen.add(k); Rc = wxyz_to_R(g["q0"]); R1 = wxyz_to_R(g["q1"]); com0 = np.asarray(g["p0"]) + Rc.apply(To[a]["com"]); com1 = np.asarray(g["p1"]) + R1.apply(To[a]["com"]); th = {k2: (np.asarray(v) if isinstance(v, list) else v) for k2, v in r["theta"].items()}
-            pr, so, st, sf, az = features(To[a], Tt[e], Rc, com0, th, g["pre_p"], wxyz_to_R(g["pre_q"]), g.get("fix_c"), g.get("fix_h"))
+            pr, so, st, sf, az = features(To[a], Tt[e], Rc, com0, th, g["pre_p"], wxyz_to_R(g["pre_q"]), g.get("fix_c"), g.get("fix_h"), use_qs=use_qs)
             rv = (R1 * Rc.inv()).as_rotvec(); dp = com1 - com0; c, s = np.cos(az), np.sin(az); Rf = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1.0]]); rvF = Rf @ rv; dpF = Rf @ dp
             mv = float(np.linalg.norm(rv) > np.radians(3) or np.linalg.norm(dp) > 0.005)
             P.append(pr); SO.append(so); ST.append(st); SF.append(sf); Y.append(np.concatenate([rvF, dpF, [mv, float(r["effect"]["env"]), np.log1p(r["effect"]["force"])]]).astype(np.float32)); meta.append((a, e)); n += 1
@@ -158,12 +158,12 @@ def load_records(roots, objects=None, holdout=()):
     return dict(P=np.stack(P), SO=np.stack(SO), ST=np.stack(ST), SF=np.stack(SF), Y=np.stack(Y), GV=np.stack(GV)), [(a_, e_, g_, az_, q_, qg_) for (a_, e_), g_, az_, q_, qg_ in zip(meta, GR, AZ, Q0, QG)]
 
 
-def train(data, meta, out, holdout=(), steps=6000, M=5, width=512, batch=256, lr=1e-3, device="cuda", seed=0, w_rank=0.5, tau=0.2):
+def train(data, meta, out, holdout=(), steps=6000, M=5, width=512, batch=256, lr=1e-3, device="cuda", seed=0, w_rank=0.5, tau=0.2, n_prim=N_PRIM, n_y=N_Y):
     torch.manual_seed(seed); rng = np.random.default_rng(seed); n = len(meta); obj = np.array([m[0] for m in meta]); gid = np.array([m[2] for m in meta]); val_o = np.isin(obj, list(holdout)); h = rng.random(n) < 0.1
     if (gid >= 0).any():                                                      # whole decision states stay on one side of the validation split
         u_g, inv = np.unique(gid[gid >= 0], return_inverse=True); hg = rng.random(len(u_g)) < 0.1; h[gid >= 0] = hg[inv]
     tr = ~val_o & ~h; va = ~val_o & h
-    T = {k: torch.as_tensor(v, device=device) for k, v in data.items()}; pom = POM(M, width); pom.net.to(device); opt = torch.optim.Adam(pom.net.parameters(), lr=lr, weight_decay=1e-4); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps); ys = torch.as_tensor(Y_SCALE, device=device); idx = np.where(tr)[0]
+    T = {k: torch.as_tensor(v, device=device) for k, v in data.items()}; pom = POM(M, width, n_prim=n_prim, n_y=n_y); pom.net.to(device); opt = torch.optim.Adam(pom.net.parameters(), lr=lr, weight_decay=1e-4); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps); ys = torch.as_tensor(Y_SCALE, device=device); idx = np.where(tr)[0]
     big = np.linalg.norm(data["Y"][:, :3], axis=1) > 0.35; w = np.ones(n); w[big] = 3.0; p = w[idx] / w[idx].sum()
     def loss(y, Yt, Pt):
         rv = decode_rv(y, Pt); mv = Yt[..., 6] > 0.5; is_arc = (Pt[..., 26] > 0.5) & mv                  # rigid motion is regressed on primitives that moved the object; whether it moves is a separate classification
@@ -219,5 +219,5 @@ def train(data, meta, out, holdout=(), steps=6000, M=5, width=512, batch=256, lr
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--holdout", default=""); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--width", type=int, default=512); ap.add_argument("--members", type=int, default=5); ap.add_argument("--w-rank", type=float, default=0.5)
-    a = ap.parse_args(); hold = [x for x in a.holdout.split(",") if x]; data, meta = load_records(a.roots); train(data, meta, a.out, hold, a.steps, a.members, a.width, device=os.environ.get("OPLAY_DEVICE", "cpu"), w_rank=a.w_rank)
+    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--holdout", default=""); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--width", type=int, default=512); ap.add_argument("--members", type=int, default=5); ap.add_argument("--w-rank", type=float, default=0.5); ap.add_argument("--no-qs", action="store_true")
+    a = ap.parse_args(); hold = [x for x in a.holdout.split(",") if x]; data, meta = load_records(a.roots, use_qs=not a.no_qs); train(data, meta, a.out, hold, a.steps, a.members, a.width, device=os.environ.get("OPLAY_DEVICE", "cpu"), w_rank=a.w_rank, n_prim=52 if a.no_qs else N_PRIM, n_y=10 if a.no_qs else N_Y)
