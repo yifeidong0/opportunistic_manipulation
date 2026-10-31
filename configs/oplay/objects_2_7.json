@@ -10,6 +10,7 @@
    "mass": 0.11939685737334037,
    "n_stable_faces": 20,
    "family": "irregular",
+   "sphericity": 0.8955664400641538,
    "goals": [
     "yaw90",
     "yaw180",
@@ -27,6 +28,7 @@
    "mass": 0.025368235862634574,
    "n_stable_faces": 6,
    "family": "elongated",
+   "sphericity": 0.7626422727948089,
    "goals": [
     "yaw90",
     "yaw180",
@@ -44,6 +46,7 @@
    "mass": 0.015136324927159916,
    "n_stable_faces": 8,
    "family": "box",
+   "sphericity": 0.7976689639649333,
    "goals": [
     "yaw90",
     "yaw180",
@@ -60,7 +63,8 @@
    ],
    "mass": 0.16584399789840135,
    "n_stable_faces": 14,
-   "family": "unfit",
+   "family": "irregular",
+   "sphericity": 0.8883681415991798,
    "goals": [
     "yaw90",
     "yaw180",
@@ -78,6 +82,7 @@
    "mass": 0.06609775069026805,
    "n_stable_faces": 28,
    "family": "irregular",
+   "sphericity": 0.9476367705839182,
    "goals": [
     "yaw90",
     "yaw180",
@@ -95,29 +100,13 @@
    "mass": 0.11834561882149347,
    "n_stable_faces": 3,
    "family": "box",
+   "sphericity": 0.7693313168794839,
    "goals": [
     "yaw90",
     "yaw180",
     "flip90"
    ],
    "hull_volume_cm3": 394.4853960716449
-  },
-  {
-   "asset": "026_sponge",
-   "extents": [
-    0.02036149986088276,
-    0.0810394212603569,
-    0.11222591996192932
-   ],
-   "mass": 0.044671337009784366,
-   "n_stable_faces": 3,
-   "family": "irregular",
-   "goals": [
-    "yaw90",
-    "yaw180",
-    "flip90"
-   ],
-   "hull_volume_cm3": 148.9044566992812
   },
   {
    "asset": "005_tomato_soup_can",
@@ -129,29 +118,13 @@
    "mass": 0.1142043572796533,
    "n_stable_faces": 20,
    "family": "cylinder",
+   "sphericity": 0.8707218135139262,
    "goals": [
     "yaw90",
     "yaw180",
     "flip90"
    ],
    "hull_volume_cm3": 380.6811909321777
-  },
-  {
-   "asset": "054_softball",
-   "extents": [
-    0.09492237865924835,
-    0.09718240052461624,
-    0.09718240052461624
-   ],
-   "mass": 0.14830444320985914,
-   "n_stable_faces": 162,
-   "family": "unfit",
-   "goals": [
-    "yaw90",
-    "yaw180",
-    "flip90"
-   ],
-   "hull_volume_cm3": 494.3481440328638
   },
   {
    "asset": "040_large_marker",
@@ -163,6 +136,7 @@
    "mass": 0.010951459257799525,
    "n_stable_faces": 21,
    "family": "cylinder",
+   "sphericity": 0.6755933161398181,
    "goals": [
     "yaw90",
     "yaw180",
@@ -180,6 +154,7 @@
    "mass": 0.0589015661450421,
    "n_stable_faces": 3,
    "family": "box",
+   "sphericity": 0.7591609375746465,
    "goals": [
     "yaw90",
     "yaw180",
@@ -188,21 +163,56 @@
    "hull_volume_cm3": 196.338553816807
   },
   {
-   "asset": "053_mini_soccer_ball",
+   "asset": "072-c_toy_airplane",
    "extents": [
-    0.1244531199336052,
-    0.12783780694007874,
-    0.12884296476840973
+    0.030700000002980232,
+    0.030700000002980232,
+    0.0678633600473404
    ],
-   "mass": 0.3360794321529456,
-   "n_stable_faces": 109,
-   "family": "unfit",
+   "mass": 0.014621159501431396,
+   "n_stable_faces": 30,
+   "family": "cylinder",
+   "sphericity": 0.8348305765646418,
    "goals": [
     "yaw90",
     "yaw180",
     "flip90"
    ],
-   "hull_volume_cm3": 1120.264773843152
+   "hull_volume_cm3": 48.737198338104655
+  },
+  {
+   "asset": "058_golf_ball",
+   "extents": [
+    0.042540159076452255,
+    0.043412938714027405,
+    0.043412961065769196
+   ],
+   "mass": 0.01297186255972755,
+   "n_stable_faces": 171,
+   "family": "round",
+   "sphericity": 0.9981806264495208,
+   "goals": [
+    "yaw90",
+    "yaw180"
+   ],
+   "hull_volume_cm3": 43.2395418657585
+  },
+  {
+   "asset": "054_softball",
+   "extents": [
+    0.09492237865924835,
+    0.09718240052461624,
+    0.09718240052461624
+   ],
+   "mass": 0.14830444320985914,
+   "n_stable_faces": 162,
+   "family": "round",
+   "sphericity": 0.9967350258983263,
+   "goals": [
+    "yaw90",
+    "yaw180"
+   ],
+   "hull_volume_cm3": 494.3481440328638
   }
  ],
  "candidates": 33,

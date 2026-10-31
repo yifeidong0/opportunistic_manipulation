@@ -4,7 +4,7 @@ Writes configs/oplay/objects_2_7.json with per-object hull stats and the goal cl
 import json, numpy as np, sys
 sys.path.insert(0, "src")
 from opportunistic_play.objects import MeshObject
-from opportunistic_play.envs.effector_library import ycb_ids, mount_from_hull
+from opportunistic_play.envs.effector_library import ycb_ids, hull_family
 rows = {}
 for a in ycb_ids():
     try:
@@ -14,9 +14,9 @@ for a in ycb_ids():
     ext = np.ptp(np.asarray(o.hull.vertices), 0); big = float(ext.max())
     if not (0.04 <= big <= 0.13) or o.mass > 1.0:
         continue
-    fam = mount_from_hull(a).get("family", "unfit"); nf = int(o.n_faces)
+    fam, spher, aspect, fill = hull_family(o.hull); nf = int(o.n_faces)
     goals = ["yaw90", "yaw180"] + (["flip90"] if nf >= 2 and fam != "round" else [])
-    rows[a] = dict(asset=a, extents=sorted(ext.tolist()), mass=o.mass, n_stable_faces=nf, family=fam, goals=goals, hull_volume_cm3=float(o.hull.volume * 1e6))
+    rows[a] = dict(asset=a, extents=sorted(ext.tolist()), mass=o.mass, n_stable_faces=nf, family=fam, sphericity=spher, goals=goals, hull_volume_cm3=float(o.hull.volume * 1e6))
 keep = []
 for a, r in sorted(rows.items(), key=lambda kv: -kv[1]["hull_volume_cm3"]):
     ext = np.array(r["extents"])
@@ -26,8 +26,9 @@ for a, r in sorted(rows.items(), key=lambda kv: -kv[1]["hull_volume_cm3"]):
 # 12 objects: at most 3 per family, prefer those with flip goals, deterministic
 import collections
 rng = np.random.default_rng(27); sel = []; per = collections.Counter()
-for a in sorted(keep, key=lambda k: (-(len(rows[k]["goals"])), rng.random())):
-    if per[rows[a]["family"]] >= 3 or len(sel) >= 12:
+for a in sorted(keep, key=lambda k: (-(len(rows[k]["goals"])), rng.random())):      # flip-capable objects first, at most 3 per family, 2 round (yaw-only) at the end
+    cap = 2 if rows[a]["family"] == "round" else 3
+    if per[rows[a]["family"]] >= cap or len(sel) >= 12:
         continue
     sel.append(a); per[rows[a]["family"]] += 1
 out = dict(objects=[rows[a] for a in sel], candidates=len(keep), rule=__doc__)

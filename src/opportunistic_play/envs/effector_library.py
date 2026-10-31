@@ -76,8 +76,17 @@ def mount_from_hull(asset: str, grip_depth=0.03, max_width=0.080, variant: str |
         Vt = (V - g) @ Rm.T; protrusion = float(Vt[:, 2].max())
     usable = out["hull_volume_cm3"] >= 20 and protrusion <= 0.22 and mass <= 1.5
     reason = "" if usable else ("too small" if out["hull_volume_cm3"] < 20 else ("protrusion > 220 mm" if protrusion > 0.22 else "mass > 1.5 kg"))
-    # geometry family from hull statistics (fill = hull volume / oriented-box volume; cylinders ~0.78, boxes > 0.85, spheres ~0.52)
-    e = np.sort(ext); aspect = e[2] / max(e[0], 1e-6); mid = e[1] / max(e[0], 1e-6); fill = float(hull.volume / np.prod(e))
+    family, spher, aspect, fill = hull_family(hull, ext)
+    return dict(out, usable=bool(usable), reason=reason, R_tcp_tool=Rm.tolist(), t_tcp_tool=(-Rm @ g).tolist(), grip_width=float(ext[grasp_i]),
+                protrusion=protrusion, family=family, sphericity=spher, aspect=float(aspect), fill=fill, variant=variant)
+
+
+def hull_family(hull, ext=None):
+    """Geometry family from hull statistics only (fill = hull volume / oriented-box volume; cylinders ~0.78, boxes > 0.85, spheres ~0.52).
+    Returns (family, sphericity, aspect, fill). Used for effectors and for Phase 2.7 target objects."""
+    if ext is None:
+        ext = np.asarray(hull.bounding_box_oriented.primitive.extents, float)
+    e = np.sort(np.asarray(ext, float)); aspect = e[2] / max(e[0], 1e-6); mid = e[1] / max(e[0], 1e-6); fill = float(hull.volume / np.prod(e))
     spher = float((np.pi ** (1 / 3) * (6 * hull.volume) ** (2 / 3)) / hull.area)
     if spher > 0.9 and aspect < 1.4:
         family = "round"
@@ -89,8 +98,7 @@ def mount_from_hull(asset: str, grip_depth=0.03, max_width=0.080, variant: str |
         family = "elongated"
     else:
         family = "irregular"
-    return dict(out, usable=bool(usable), reason=reason, R_tcp_tool=Rm.tolist(), t_tcp_tool=(-Rm @ g).tolist(), grip_width=float(ext[grasp_i]),
-                protrusion=protrusion, family=family, sphericity=spher, aspect=float(aspect), fill=fill, variant=variant)
+    return family, spher, float(aspect), fill
 
 
 def register_grasp_variant(eid: str):
