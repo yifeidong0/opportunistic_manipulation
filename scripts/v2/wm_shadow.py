@@ -11,7 +11,7 @@ from opportunistic_play.models.wm28 import load_any
 from opportunistic_play.objects import ObjectModel
 from opportunistic_play.planning.cem_mpc import goal_error_deg, stage_cost
 from opportunistic_play.play.arc import arc_points
-ap = argparse.ArgumentParser(); ap.add_argument("--ckpt", required=True); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--states", type=int, default=300); ap.add_argument("--out", default=None); ap.add_argument("--H", type=int, default=40); ap.add_argument("--objects", nargs="*"); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--soft", action="store_true"); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--ckpt", required=True); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--states", type=int, default=300); ap.add_argument("--out", default=None); ap.add_argument("--H", type=int, default=40); ap.add_argument("--objects", nargs="*"); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--soft", action="store_true"); ap.add_argument("--tilt", choices=["any", "tilt", "yaw"], default="any", help="tilt: states whose goal needs a gravity-direction change above 30 deg"); a = ap.parse_args()
 wm = load_any(a.ckpt); wm.cfg["soft_gate"] = a.soft; wm.to(torch.device("cuda") if torch.cuda.is_available() and False else "cpu"); torch.set_num_threads(3); G = collections.OrderedDict(); Objs = {}
 for f in sorted(p for r in a.roots for p in Path(r).glob("*/*/ds/effect_library.json")):
     d = f.parent; o = d.parent.parent.name; e = "ycb:" + d.parent.name
@@ -22,7 +22,8 @@ for f in sorted(p for r in a.roots for p in Path(r).glob("*/*/ds/effect_library.
         g = r.get("graph") or {}
         if g.get("q_goal"):
             G.setdefault((o, e, tuple(g["q0"])), []).append(r)
-keys = [k for k, v in G.items() if len(v) >= 6]; keys.sort(key=lambda k: hashlib.sha256(str((k, a.seed)).encode()).hexdigest()); keys = keys[:a.states]; print(len(G), "states,", len(keys), "used", flush=True); P = {o: ObjectModel.from_spec(s) for o, s in Objs.items()}; rg = []; rn = []; top3 = []; rows = []
+from opportunistic_play.planning.mpc28 import tilt_yaw
+keys = [k for k, v in G.items() if len(v) >= 6 and (a.tilt == "any" or (float(tilt_yaw(wxyz_to_R(v[0]["graph"]["q0"]), wxyz_to_R(v[0]["graph"]["q_goal"]))[0][0]) > 30) == (a.tilt == "tilt"))]; keys.sort(key=lambda k: hashlib.sha256(str((k, a.seed)).encode()).hexdigest()); keys = keys[:a.states]; print(len(G), "states,", len(keys), "used", flush=True); P = {o: ObjectModel.from_spec(s) for o, s in Objs.items()}; rg = []; rn = []; top3 = []; rows = []
 goal_c = dict(w_R=1.0, w_p=2.0, w_risk=3.0, hold_penalty=0.3, xy_lim=0.3, z_hi=0.2)
 for o, e, q0 in keys:
     obj = P[o]; RS = G[(o, e, q0)]; wm.set_object(obj); wm.ensure_effector(e); g0 = RS[0]["graph"]; Rc = wxyz_to_R(g0["q0"]); pc = np.asarray(g0["p0"], float); Rg = wxyz_to_R(g0["q_goal"]); m = dict(q=np.asarray(g0["q0"]), p=pc, v=np.zeros(3), w=np.zeros(3), tcp_p=np.zeros(3), tcp_q=np.array([1.0, 0, 0, 0]), tcp_v=np.zeros(3), tcp_w=np.zeros(3)); sg = dict(center=g0["fix_c"], half=g0["fix_h"]) if g0.get("fix_c") else None
