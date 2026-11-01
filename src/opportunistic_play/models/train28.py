@@ -19,7 +19,7 @@ LEGACY_SPLIT = False
 
 
 class Data:
-    def __init__(self, wm, dirs, device, val_frac=0.2, seed=0, max_eps=None):
+    def __init__(self, wm, dirs, device, val_frac=0.2, seed=0, max_eps=None, event_weight=0.0):
         from opportunistic_play.objects import ObjectModel
         arr = {k: [] for k in KEYS}; A = []; act = []; F = []; MD = []; oid = []; tid = []; left = []; ep = []; val = []; pair = []; pairs = {}; n_ep = 0; objs = {}
         for d in map(Path, dirs):
@@ -55,6 +55,8 @@ class Data:
         moved = ((dp > 5e-4) | (dth > np.radians(0.3))) & (left > 0); self.moved = torch.as_tensor(moved, device=device, dtype=torch.float32)
         change = (np.abs(act_[nxt] - act_).sum(1) > 0) & (left > 0)
         w = 1.0 + 6.0 * (act_[:, 0] > 0) + 10.0 * (dth > np.radians(1.0)) + 10.0 * change
+        if event_weight > 0:                                                                  # support-changing events are rare and decide tilts: windows where the body-frame gravity direction turns by more than 30 deg within 15 ticks count extra
+            dn = R_[:, 2, :]; j = np.minimum(np.arange(len(com)) + 15, len(com) - 1); same = np.concatenate(ep)[j] == np.concatenate(ep); ev = same & ((dn * dn[j]).sum(1) < np.cos(np.radians(30.0))); w = w + event_weight * np.convolve(ev.astype(float), np.ones(15), mode="same"); print("support-change ticks", round(float(ev.mean()), 4), flush=True)
         ker = np.ones(8) / 8.0; w = np.convolve(w, ker, mode="same")                          # windows that contain the event, not only their first tick
         tot = np.bincount(pair, weights=w, minlength=len(pairs)); w = w / tot[pair]; w[val | (left < 1)] = 0.0
         self.w = w; self.val = val; self.left_np = left; self.contact = np.convolve(act_[:, 0], np.ones(5)[::-1] / 5, mode="same") > 0
@@ -118,7 +120,7 @@ def schedule(it, steps, kmax=16):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--objects", default=None); ap.add_argument("--width", type=int, default=768); ap.add_argument("--members", type=int, default=7); ap.add_argument("--batch", type=int, default=192); ap.add_argument("--lr", type=float, default=7e-4); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--legacy-split", action="store_true"); ap.add_argument("--local", action="store_true"); ap.add_argument("--events", action="store_true"); ap.add_argument("--film", action="store_true"); ap.add_argument("--kmax", type=int, default=16)
+    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--objects", default=None); ap.add_argument("--width", type=int, default=768); ap.add_argument("--members", type=int, default=7); ap.add_argument("--batch", type=int, default=192); ap.add_argument("--lr", type=float, default=7e-4); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--legacy-split", action="store_true"); ap.add_argument("--local", action="store_true"); ap.add_argument("--events", action="store_true"); ap.add_argument("--film", action="store_true"); ap.add_argument("--event-weight", type=float, default=0.0); ap.add_argument("--kmax", type=int, default=16)
     a = ap.parse_args(); globals()["LEGACY_SPLIT"] = a.legacy_split; dev = os.environ.get("OPLAY_DEVICE", "cpu"); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed); rng = np.random.default_rng(a.seed)
     allowed = set(a.objects.split(",")) if a.objects else None
     sp_ = json.loads(split_file().read_text()); sealed = set(sp_["test"]) | set(sp_.get("dev_exposed", []))
@@ -129,7 +131,7 @@ def main():
         wm = GeomWM.load(out); st = json.loads(ck.read_text()); start = int(st["it"]) + 1
     else:
         wm = GeomWM(a.members, a.width, 3, cfg_extra=dict(local=a.local, events=a.events, film=a.film))
-    wm.to(dev); D = Data(wm, dirs, dev, seed=a.seed); wm._stack(); opt = torch.optim.Adam(wm.parameters(), lr=a.lr); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, a.steps, eta_min=a.lr * 0.05)
+    wm.to(dev); D = Data(wm, dirs, dev, seed=a.seed, event_weight=a.event_weight); wm._stack(); opt = torch.optim.Adam(wm.parameters(), lr=a.lr); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, a.steps, eta_min=a.lr * 0.05)
     if start and (out / "optimizer.pt").exists():
         opt.load_state_dict(torch.load(out / "optimizer.pt", map_location=dev))
         for _ in range(start):
