@@ -222,7 +222,7 @@ class GenericContactGenerator(CandidateGenerator):
                         th = th_a; src = "arc"
                 if th is None:
                     th = self.sample_theta(m)
-                pred = lib.predict(th, g_b, self.shape, self.effector) if lib is not None and "arc" not in th else None
+                pred = lib.predict(th, g_b, self.shape, self.effector) if lib is not None and src != "arc" else None
                 c = self.instantiate(m, th, source=src, pred=pred)
             if c is not None:
                 out.append(c)
@@ -230,8 +230,12 @@ class GenericContactGenerator(CandidateGenerator):
 
     def arc_theta(self, m, rng=None):
         """A rotation-following contact for a random rotation (goal-free): half about the vertical, half about a random horizontal axis."""
-        from opportunistic_play.play.arc import arc_theta, contacts, pivot_for
+        from opportunistic_play.play.arc import arc_theta, contacts, pivot_for, rising_push
         rng = rng or self.rng; Rc = wxyz_to_R(m["q"]); p = np.asarray(m["p"], float); az = rng.uniform(-np.pi, np.pi)
+        if rng.random() < self.cfg.get("p_rise", 0.0):                         # goal-free rising push along a random horizontal direction
+            T = rising_push(self.obj, Rc, p, np.array([np.cos(az), np.sin(az), 0.0]), rng, n=1)
+            if T:
+                return T[0]
         u = np.array([0, 0, rng.choice([-1.0, 1.0])]) if rng.random() < 0.5 else np.array([np.cos(az), np.sin(az), 0.0]); q = pivot_for(self.obj, Rc, p, u, step=self.step)
         idx, Vh = contacts(self.obj, Rc, p, q, u, rng, n=1)
         return arc_theta(self.obj, Rc, p, q, u, float(np.radians(rng.uniform(20, 110))), idx[0], Vh, rng) if idx else None

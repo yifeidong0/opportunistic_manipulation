@@ -26,6 +26,47 @@ def tilt_yaw(Rc: R, R_goal: R):
 class MPC28(SkillMPC):
     is28 = True
 
+    def _plan(self, m, agg, modes, R_goal, eff_index=0):
+        return super()._plan(m, agg, modes, self._subgoal(m, R_goal) if self.c.get("tilt_plan", False) else R_goal, eff_index)
+
+    def _subgoal(self, m, R_goal):
+        """LABELLED VARIANT, handwritten, not part of the frozen method. An object that side pushes cannot tip needs a blocker: turn it until the required tilt direction points at a fixture face, push it there, then tip it with a rising push.
+        Stateless: recomputed at every decision from the measured pose. Returns the orientation to aim for; self.forced holds the pushes to use when the object is already aligned."""
+        from opportunistic_play.play.arc import balance, pivot_for
+        self.forced = None; Rc = wxyz_to_R(m["q"]); p = np.asarray(m["p"], float); ti, _, rv_t = tilt_yaw(Rc, R_goal); sg = self.step_geom
+        if ti[0] < 30.0 or sg is None:
+            return R_goal
+        ax = rv_t[0] / max(np.linalg.norm(rv_t[0]), 1e-9); d = np.cross(ax, [0, 0, 1.0]); d = d / max(np.linalg.norm(d), 1e-9); q = pivot_for(self.obj, Rc, p, ax, step=None); wg = balance(self.obj, Rc, p, q, ax)[0]; V = self.obj.world_vertices(Rc, p); H = float(np.ptp(V[:, 2]))
+        if 0.6 * H > wg:                                                      # friction lets a high side push tip it in place
+            self.sub = R_goal; return R_goal
+        c = np.asarray(sg["center"], float); h = np.asarray(sg["half"], float); P = p + Rc.apply(np.asarray(self.obj.hull.center_mass, float)); best = None
+        for n_f, axis in ((np.array([0, -1.0, 0]), 0), (np.array([0, 1.0, 0]), 0), (np.array([-1.0, 0, 0]), 1), (np.array([1.0, 0, 0]), 1)):     # fixture side faces reachable by a straight push of the object
+            if abs(P[axis] - c[axis]) > h[axis] + 0.01 or (P - c) @ n_f < 0:
+                continue
+            df = -n_f; psi = float(np.arctan2(d[0] * df[1] - d[1] * df[0], d @ df)); gap = float(((c + n_f * h) - P) @ df)
+            if best is None or abs(psi) + gap < best[0]:
+                best = (abs(psi) + gap, psi, df)
+        if best is None:
+            self.sub = R_goal; return R_goal
+        _, psi, df = best
+        if abs(psi) > np.radians(15.0):
+            self.sub = R.from_euler("z", psi) * Rc; return self.sub
+        self.forced = df; self.sub = R_goal; return R_goal
+
+    def _forced_thetas(self, m, Rc, df, rng):
+        """Aligned with the fixture: a straight push up to it, or a rising push into it."""
+        from opportunistic_play.play.arc import rising_push
+        p = np.asarray(m["p"], float); V = self.obj.world_vertices(Rc, p); sg = self.step_geom; f_c = np.asarray(sg["center"], float); f_h = np.asarray(sg["half"], float); face = float(((f_c - np.abs(df) * f_h * np.sign(df)) @ df)); gap = face - float((V @ df).max())
+        if gap < 0.008:
+            T = rising_push(self.obj, Rc, p, df, rng, n=12, zmin=0.6)
+            for t in T:
+                t["L"] = float(rng.uniform(0.12, 0.16)); t["ms"] = 0.3
+            return T
+        T = rising_push(self.obj, Rc, p, df, rng, n=12, zmin=0.3)
+        for t in T:
+            t["v"] = Rc.inv().apply(df); t["L"] = float(gap + 0.006); t["ms"] = 0.4
+        return T
+
     def _err(self, Rc, R_goal):
         """Planner error: the rotation about gravity weighs less than the tilt. Goal-agnostic: the same formula for every goal and object; w_yaw = 1 is close to the plain geodesic."""
         wy = float(self.c.get("w_yaw", 1.0))
@@ -121,6 +162,11 @@ class MPC28(SkillMPC):
             if c is not None:
                 out.append(c); self.stats[src] = self.stats.get(src, 0) + 1
             return c is not None
+        if getattr(self, "forced", None) is not None:
+            for th in self._forced_thetas(m, Rc, self.forced, rng):
+                add(th, "plan")
+            if out:
+                return out
         self._chain = None
         if self.lib is not None and len(self.lib):
             ch = self.lib.chain(self.obj, Rc, p, R_goal, self.step_geom, beam=int(self.c["beam"])); self._chain = ch

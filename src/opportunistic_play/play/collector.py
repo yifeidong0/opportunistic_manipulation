@@ -110,7 +110,7 @@ class PlayCollector:
             self.lib.obj = self.obj
             self.w_effect = float(lc.get("w_effect", 2.0))
             self.gen = GenericContactGenerator(self.g, self.obj, horizon=int(cfg.get("play_horizon", 6)), step=None, rng=self.rng, lib=self.lib,
-                                               cfg={k: lc[k] for k in ("p_elite", "p_transfer", "perturb", "p_fixture", "ms_choices", "L_rel", "direct_nav", "p_arc", "nav_turn") if k in lc})
+                                               cfg={k: lc[k] for k in ("p_elite", "p_transfer", "perturb", "p_fixture", "ms_choices", "L_rel", "direct_nav", "p_arc", "p_rise", "nav_turn") if k in lc})
         else:
             self.gen = CandidateGenerator(self.g, self.obj, horizon=int(cfg.get("play_horizon", 6)), step=None, rng=self.rng)
         self.K = int(cfg.get("play_candidates", 48)); self.E = int(cfg.get("play_execute", 2))
