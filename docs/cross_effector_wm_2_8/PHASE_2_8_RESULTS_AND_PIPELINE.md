@@ -250,7 +250,7 @@ Individually these gains are within noise; the pattern across rows and the stall
 
 | Type | Evidence | Status |
 |---|---|---|
-| Rolling objects | Tomato and three cups make up 65 of the 150 failures | Unsolved. Slow contact did not help |
+| Rolling objects | Tomato and three cups make up 63 of the 150 failures | Unsolved. Slow contact did not help |
 | Hard reorient goals | Each object has one goal per start, repeated over 8 tools. Six flat objects: 2/48 at start 0, 12/24 on starts 2 and 3 with time fixes on | Earlier "flat objects cannot tilt" was too broad and is corrected |
 | Yaw 180 out of time | 54 failures, median best error 83 deg | Partly improved by memory |
 | Light irregular objects | Airplane C: 12/24; short hits spin it | Open |
