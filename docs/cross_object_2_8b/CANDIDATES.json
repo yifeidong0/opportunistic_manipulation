@@ -1,0 +1,2 @@
+{"w_a0": {"policy": "wm", "checkpoint": "results/oplay28b/wm/a0", "pom": null},
+ "h2_a0": {"policy": "pom", "checkpoint": "results/oplay28b/wm/a0", "pom": "results/oplay28b/pom/p1"}}
