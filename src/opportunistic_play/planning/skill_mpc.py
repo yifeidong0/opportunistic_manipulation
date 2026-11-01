@@ -268,6 +268,7 @@ class SkillMPC:
             it["ticks"] += E; it["touch_n"] = it.get("touch_n", 0) + E if in_c else 0
             self._progress(it, m, in_c)
             cc = self.gen.from_waypoints(m, it["wps"][it["k"]:], it["jaw"], it["family"], it["expected"], it["until"], it["target_patch"], it["meta"]) if it["wps"] is not None else None
+            it.setdefault("th_tr", []).append(float(th_now))
             it["trail"].append(m["tcp_p"].copy()); nb = max(1, self.c["stall_ticks"] // E)
             stalled = len(it["trail"]) > nb and np.linalg.norm(it["trail"][-1] - it["trail"][-1 - nb]) < 0.003 and (it["wps"] is None or it["k"] == len(it["wps"]) - 1)
             if it["wps"] is not None and it["k"] < len(it["wps"]) - 1 and self.c.get("stall_any", True) and not in_c:
@@ -284,7 +285,7 @@ class SkillMPC:
             elif cc is None:
                 end = "infeasible"
             elif self._done(it, m):
-                end = "done"
+                end = None if (getattr(self, "is28", False) and self._follow_through(it, m, Rc, th_now, in_c)) else "done"
             if end is None and (it["ticks"] > int(self.c.get("intent_timeout", INTENT_TIMEOUT.get(it["family"], 40))) or stalled):
                 end = "stalled" if stalled else "timeout"
             nn = int(it["meta"].get("n_nav", 0)) if it["wps"] is not None else 0

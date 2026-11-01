@@ -102,6 +102,26 @@ class MPC28(SkillMPC):
             t = np.asarray(pt, float) + sv["off"]; t[2] = max(t[2], zf); pts.append((t, sv["Rt"], sv["ms"]))
         it["wps"] = wps[:first] + pts; it["k"] = first
 
+    def _follow_through(self, it, m, Rc, th_now, in_c):
+        """Keep going while it works: when a contact leg ends with the tool still touching and the goal error still falling, extend the same motion from the measured pose instead of leaving and coming back. A partial tilt falls back when released, and re-approaching costs a third of a primitive."""
+        n = int(self.c.get("extend", 0)); tr = it.get("th_tr", [])
+        if n <= 0 or it.get("n_ext", 0) >= n or not in_c or len(tr) < 4 or tr[-4] - th_now < float(self.c.get("extend_deg", 2.0)) or it["meta"].get("theta") is None:
+            return False
+        from opportunistic_play.play.arc import arc_points
+        from opportunistic_play.envs.robot_controller import in_workspace
+        th = it["meta"]["theta"]; p = np.asarray(m["p"], float); tcp = np.asarray(m["tcp_p"], float); Rl = it["wps"][-1][1]; ms = float(th["ms"]); floor = float(self.gen._z_floor(Rl))
+        if th.get("arc"):
+            pts = arc_points(tcp, Rc.apply(np.asarray(th["arc"]["q"], float)) + p, Rc.apply(np.asarray(th["arc"]["u"], float)), 0.5 * float(th["arc"]["Phi"]), n=3)
+        else:
+            pts = [tcp + 0.5 * float(th["L"]) * Rc.apply(np.asarray(th["v"], float))]
+        new = []
+        for q in pts:
+            q = np.array(q, float); q[2] = max(q[2], floor)
+            if not in_workspace(q):
+                return False
+            new.append((q, Rl, min(1.0, ms)))
+        it["wps"] = list(it["wps"]) + new; it["k"] = len(it["wps"]) - len(new); it["n_ext"] = it.get("n_ext", 0) + 1; self.stats["ext"] = self.stats.get("ext", 0) + 1; return True
+
     def _note_end(self, it, m, th_now):
         """A primitive that left the orientation unchanged is remembered: the same contact and push direction are penalised in this episode (no name, no task knowledge)."""
         th = it["meta"].get("theta")
