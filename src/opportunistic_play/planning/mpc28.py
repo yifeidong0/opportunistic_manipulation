@@ -149,7 +149,7 @@ class MPC28(SkillMPC):
             A = self._arc_thetas(m, Rc, rv_t[0], 3 * lim, rng); pool = [x for pair in zip(A, pool) for x in pair] + A[len(pool):] + pool[len(A):]
             if self.c.get("rising", False):                                    # the same tilt as a rising straight push; a fixture in that direction acts as the pivot on its own
                 from opportunistic_play.play.arc import rising_push
-                ax = rv_t[0] / max(np.linalg.norm(rv_t[0]), 1e-9); d = np.cross(ax, [0, 0, 1.0]); d = d / max(np.linalg.norm(d), 1e-9); B = rising_push(self.obj, Rc, np.asarray(m["p"], float), d, rng, n=max(2, lim // 2)); pool = [x for pair in zip(B, pool) for x in pair] + pool[len(B):]
+                ax = rv_t[0] / max(np.linalg.norm(rv_t[0]), 1e-9); d = np.cross(ax, [0, 0, 1.0]); d = d / max(np.linalg.norm(d), 1e-9); B = rising_push(self.obj, Rc, np.asarray(m["p"], float), d, rng, n=max(2, int(lim * float(self.c.get("rise_frac", 0.5))))); pool = [x for pair in zip(B, pool) for x in pair] + pool[len(B):]
         return pool
 
     def _propose28(self, m, agg, R_goal, Rc, n_cand):
