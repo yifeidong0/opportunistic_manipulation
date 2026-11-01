@@ -118,7 +118,7 @@ def schedule(it, steps, kmax=16):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--objects", default=None); ap.add_argument("--width", type=int, default=768); ap.add_argument("--members", type=int, default=7); ap.add_argument("--batch", type=int, default=192); ap.add_argument("--lr", type=float, default=7e-4); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--legacy-split", action="store_true"); ap.add_argument("--local", action="store_true"); ap.add_argument("--events", action="store_true"); ap.add_argument("--kmax", type=int, default=16)
+    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--objects", default=None); ap.add_argument("--width", type=int, default=768); ap.add_argument("--members", type=int, default=7); ap.add_argument("--batch", type=int, default=192); ap.add_argument("--lr", type=float, default=7e-4); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--legacy-split", action="store_true"); ap.add_argument("--local", action="store_true"); ap.add_argument("--events", action="store_true"); ap.add_argument("--film", action="store_true"); ap.add_argument("--kmax", type=int, default=16)
     a = ap.parse_args(); globals()["LEGACY_SPLIT"] = a.legacy_split; dev = os.environ.get("OPLAY_DEVICE", "cpu"); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed); rng = np.random.default_rng(a.seed)
     allowed = set(a.objects.split(",")) if a.objects else None
     sp_ = json.loads(split_file().read_text()); sealed = set(sp_["test"]) | set(sp_.get("dev_exposed", []))
@@ -128,7 +128,7 @@ def main():
     if ck.exists() and (out / "ensemble.pt").exists():
         wm = GeomWM.load(out); st = json.loads(ck.read_text()); start = int(st["it"]) + 1
     else:
-        wm = GeomWM(a.members, a.width, 3, cfg_extra=dict(local=a.local, events=a.events))
+        wm = GeomWM(a.members, a.width, 3, cfg_extra=dict(local=a.local, events=a.events, film=a.film))
     wm.to(dev); D = Data(wm, dirs, dev, seed=a.seed); wm._stack(); opt = torch.optim.Adam(wm.parameters(), lr=a.lr); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, a.steps, eta_min=a.lr * 0.05)
     if start and (out / "optimizer.pt").exists():
         opt.load_state_dict(torch.load(out / "optimizer.pt", map_location=dev))

@@ -80,19 +80,23 @@ class PointEnc(nn.Module):
 
 
 class GeomNet(nn.Module):
-    def __init__(self, M=7, width=768, depth=3, pw=64, n_pair=13, n_scal=N_SCAL, n_out=N_OUT):
+    def __init__(self, M=7, width=768, depth=3, pw=64, n_pair=13, n_scal=N_SCAL, n_out=N_OUT, film=False):
         super().__init__()
-        self.M = M
+        self.M = M; self.film = film
         self.obj = PointEnc(M, 8, pw); self.tool = PointEnc(M, 8, pw); self.pair = PointEnc(M, n_pair, pw); self.sup = PointEnc(M, 7, pw); self.fix = PointEnc(M, 10, pw)
         dims = [n_scal + 10 * pw] + [width] * depth + [n_out]
         self.layers = nn.ModuleList([BLinear(M, a, b) for a, b in zip(dims[:-1], dims[1:])])
+        if film:                                                              # shape and tool codes scale and shift the hidden layers
+            self.fm = nn.ModuleList([BLinear(M, 4 * pw, 2 * width) for _ in range(depth)])
 
     def forward(self, scal, sets, idx=None):
-        x = torch.cat([scal, self.obj(sets["obj"], idx), self.tool(sets["tool"], idx), self.pair(sets["pair"], idx), self.sup(sets["sup"], idx), self.fix(sets["fix"], idx)], -1)
-        m, B, D = x.shape; x = x.reshape(m, B, D)
+        zo = self.obj(sets["obj"], idx); zt = self.tool(sets["tool"], idx); x = torch.cat([scal, zo, zt, self.pair(sets["pair"], idx), self.sup(sets["sup"], idx), self.fix(sets["fix"], idx)], -1)
+        m, B, D = x.shape; x = x.reshape(m, B, D); z = torch.cat([zo, zt], -1)
         for i, l in enumerate(self.layers):
             x = l(x, idx)
             if i < len(self.layers) - 1:
+                if self.film:
+                    g, b = self.fm[i](z, idx).chunk(2, -1); x = x * (1 + 0.5 * torch.tanh(g)) + b
                 x = Fn.silu(x)
         return x
 
@@ -109,7 +113,7 @@ class GeomWM:
 
     def __init__(self, n_members=7, width=768, depth=3, pw=64, cfg_extra=None):
         self.cfg = dict(kind="wm28", n_members=n_members, width=width, depth=depth, pw=pw, **(cfg_extra or {})); loc = bool(self.cfg.get("local", False)); ev = bool(self.cfg.get("events", False))
-        self.n_members = n_members; self.net = GeomNet(n_members, width, depth, pw, 13 + N_PAIR_LOCAL * loc, N_SCAL + N_SCAL_LOCAL * loc, N_OUT + N_EVENT * ev); self.dev = "cpu"
+        self.n_members = n_members; self.net = GeomNet(n_members, width, depth, pw, 13 + N_PAIR_LOCAL * loc, N_SCAL + N_SCAL_LOCAL * loc, N_OUT + N_EVENT * ev, film=bool(self.cfg.get("film", False))); self.dev = "cpu"
         self.obj_ids = {}; self.tool_ids = {}; self.O = {k: [] for k in ("pts", "nor", "curv", "A", "B", "com", "mass", "half")}; self.T = {k: [] for k in ("pts", "nor", "curv")}
         self.Ot = None; self.Tt = None; self.cur_obj = 0; self.cur_tool = 0; self.tcp_mode = "projected"; self.train_log = []
 
@@ -252,7 +256,7 @@ class GeomWM:
     @classmethod
     def load(cls, path):
         d = torch.load(Path(path) / "ensemble.pt", map_location="cpu", weights_only=False); c = d["cfg"]
-        wm = cls(c["n_members"], c["width"], c["depth"], c["pw"], {k: c[k] for k in ("local", "events") if k in c}); wm.cfg = c; wm.net.load_state_dict(d["net"]); wm.O, wm.T, wm.obj_ids, wm.tool_ids = d["O"], d["T"], d["obj_ids"], d["tool_ids"]; wm.train_log = d.get("train_log", []); wm._stack(); return wm
+        wm = cls(c["n_members"], c["width"], c["depth"], c["pw"], {k: c[k] for k in ("local", "events", "film") if k in c}); wm.cfg = c; wm.net.load_state_dict(d["net"]); wm.O, wm.T, wm.obj_ids, wm.tool_ids = d["O"], d["T"], d["obj_ids"], d["tool_ids"]; wm.train_log = d.get("train_log", []); wm._stack(); return wm
 
 
 def load_any(path):
