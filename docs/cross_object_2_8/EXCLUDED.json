@@ -1,0 +1,5 @@
+{"objects": ["005_tomato_soup_can", "002_master_chef_can"],
+ "decided": "2026-11-01, by the user",
+ "reason": "Round cans lying on their side roll away after a short touch; the simulator has no rolling resistance, and success ignores rotation about the can's own axis. Sliding friction does not resist rolling, and the 0.6 in use is already at the upper end of plausible values for a metal can on a table, so friction was not raised.",
+ "kept": "010_potted_meat_can is box-shaped and does not roll; the tuna can is a held tool, not a target.",
+ "effect": "Models and bars from now on use 14 training objects. Earlier results on the full set stay on record and are reported beside the new rows."}

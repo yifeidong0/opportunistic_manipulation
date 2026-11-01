@@ -117,6 +117,7 @@ def aggregate():
         c = {f"{d.name}/{k}": v for d in ds for k, v in cells(d).items()}
         if c:
             M["final"][name] = dict(train=table(c, set(sp["train"])), test=table(c, set(sp["test"])), cells=len(c), plan_ms=sum(v["plan_ms"] for v in c.values()) / len(c), view=view(ds))
+            X_ = set(json.loads(Path("docs/cross_object_2_8/EXCLUDED.json").read_text())["objects"]); M["final"][name + ", no round cans"] = dict(train=table(c, set(sp["train"]) - X_), test=table(c, set(sp["test"]) - X_), cells=len(c), plan_ms=M["final"][name]["plan_ms"], view=None)
     M["shadow"] = shadow(); pr = collections.Counter()
     for f in glob.glob(str(RES / "practice" / "*" / "*" / "*" / "ds" / "effect_library.json")):
         for r in json.loads(Path(f).read_text())["records"]:

@@ -2,6 +2,19 @@
 
 Snapshot of 2026-11-01, 11:46, branch `oct_31_general_objects_2_8`. All numbers are measured in simulation (ManiSkill 3, PhysX CPU, xArm7 with gripper). Jobs are still running, so unfinished rows are marked. Results page: https://claude.ai/artifact/QTjhE68M2VAEtU4GG177EQ (private; version 12 predates the kinematic filter results below).
 
+## Update 2026-11-01: round cans removed
+
+By the user's decision, tomato soup can and master chef can leave training and evaluation (`docs/cross_object_2_8/EXCLUDED.json`). Bars now read **70 % on 14 training objects, 60 % on unseen objects**. Full-set numbers below stay as recorded.
+
+| Run, start 0 | 14 training objects | 4 unseen objects |
+|---|---|---|
+| OURS, frozen | 209/336 (62 %, CI 57-67), held 170 | 67/96 (70 %, CI 60-78), held 62 |
+| Phase 2.7 hybrid | 141/336 (42 %, CI 37-47), held 111 | 43/96 (45 %, CI 35-55), held 41 |
+
+Dev suite 2 without the tomato can, 84 trials: frozen 38 (45 %), kinematic filter 42 (50 %), all four changes 47 (56 %), simulator ranking 64 (76 %). OURS start 1 so far without cans: 186/312 (60 %), unfinished.
+
+The frozen models s1 and f1 were trained with tomato can data. New models exclude it. The second unseen set contains no can. Cups roll for the same reason and stay in the benchmark.
+
 ## 1. Executive verdict
 
 **The direction is promising, and the training bar is not met yet.** On final start 0, OURS reaches 210/360 (58 %, 95 % CI 53-63) on training objects and 72/120 (60 %, CI 51-68) on unseen objects. The bars are 70 % and 60 %. The Phase 2.7 hybrid scores 144/360 (40 %) and 43/120 (36 %) on the same frozen benchmark.

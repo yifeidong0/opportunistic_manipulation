@@ -17,3 +17,7 @@ Deviations from the source plan, all declared before seeing Phase 2.8 scores:
 | Practice data with self-sampled goals on training objects | The outcome model needs data from the planner's proposal distribution; a decision state yields a dozen labelled proposals | This data is goal-directed, not goal-free. Frozen starts and goals are never used; sealed objects are refused by the script. Reported as a separate data source |
 | Settle needs 3 consecutive ticks below tolerance, up to 60 ticks; invalid start replaced by the next frozen start of the same goal | One-tick check passed marginally stable cups at their zero-velocity reset frame | Applies to every method on the frozen benchmark; invalid starts stay in the tables |
 | Held rate reported beside the plan's success metric | 4 of 25 oracle successes passed through the goal and left it within the 12-tick hold | The stop rule stays on the plan's metric, the held rate is shown next to it everywhere |
+
+## Deviation added 2026-11-01, by the user
+
+Round cans (tomato soup, master chef) leave the benchmark for training and evaluation; see `EXCLUDED.json`. This overrides the plan's rule against dropping hard cells. Bars now read 70 % on 14 training objects and 60 % on unseen objects. Results on the full set stay on record beside the new rows, and models that were trained with the tomato can are labelled as such.

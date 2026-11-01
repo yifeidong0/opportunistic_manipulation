@@ -127,7 +127,7 @@ class POM:
 def load_records(roots, objects=None, holdout=(), use_qs=True):
     """Own records of every play dataset that has full poses; sealed objects refused. Returns feature arrays."""
     from opportunistic_play.objects import ObjectModel
-    sp = json.loads(Path("docs/cross_object_2_8/SPLIT.json").read_text()); sealed = set(sp["test"]); P = []; SO = []; ST = []; SF = []; Y = []; meta = []; To = {}; Tt = {}; seen = set(); n = 0; n_arc = 0; GR = []; grp = {}; AZ = []; Q0 = []; QG = []; GV = []
+    sp = json.loads(Path("docs/cross_object_2_8/SPLIT.json").read_text()); sealed = set(sp["test"]) | set(json.loads(Path("docs/cross_object_2_8/EXCLUDED.json").read_text())["objects"]); P = []; SO = []; ST = []; SF = []; Y = []; meta = []; To = {}; Tt = {}; seen = set(); n = 0; n_arc = 0; GR = []; grp = {}; AZ = []; Q0 = []; QG = []; GV = []
     for f in sorted(p for r in roots for p in Path(r).glob("*/*/ds/effect_library.json")):
         d = f.parent; a = d.parent.parent.name; e = "ycb:" + d.parent.name
         if a in sealed or (objects and a not in objects):
