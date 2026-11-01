@@ -253,7 +253,7 @@ class MPC28(SkillMPC):
                     _, tr2 = self._oracle_closed_loop([jit(c) if c["wps"] is not None else c for c in cands], R_goal); e2 = [round(float(t[-1]), 1) for t in tr2]
                 self.stats.setdefault("shadow", []).append(dict(th=th_now, src=[c["meta"].get("source") for c in cands], J=np.round(out[0], 3).tolist(), J_o=np.round(J_o, 3).tolist(), end=[round(float(t[-1]), 1) for t in tr], best=[round(float(t.min()), 1) for t in tr], pm=np.round(out[2]["pm"], 2).tolist(), end2=e2))
             if float(self.c.get("w_wm", 0.0)) > 0 and self.wm is not None:     # two learned views of the same proposals: whole-primitive outcome and tick-level rollout, normalised and averaged
-                Jw = self._wm_cost(cands, m, A, Rg, th_now, c_); z = lambda x: (x - x.mean()) / max(float(x.std()), 1e-6); w = float(self.c["w_wm"]); return (1 - w) * z(out[0]) + w * z(Jw), out[1], out[2]
+                Jw = self._wm_cost(cands, m, A, Rg, th_now, c_); z = lambda x: (x - x.mean()) / max(float(x.std()), 1e-6); w = float(self.c["w_wm"]); return (1 - w) * z(out[0]) + w * z(Jw) + self._time_cost(cands, m), out[1], out[2]
             return out
         if self.mode == "sim":
             ro = self.wm.rollout(None, A); ro["cube_p"] = ro["cube_p"]
@@ -283,6 +283,14 @@ class MPC28(SkillMPC):
         info["th_pred"] = [th[i] for i in range(K)]; info["dis"] = ro["disagreement"].mean(1)
         return J, A, info
 
+
+    def _time_cost(self, cands, m):
+        """Expected time to the goal is the tool path of this primitive plus what remains: of two moves with the same predicted outcome the shorter one leaves more of the budget. Off when w_time = 0."""
+        w = float(self.c.get("w_time", 0.0))
+        if w <= 0:
+            return 0.0
+        L = np.array([float(np.linalg.norm(np.diff(np.stack([np.asarray(m["tcp_p"], float)] + [np.asarray(x[0], float) for x in c["wps"]]), axis=0), axis=1).sum()) if c["wps"] is not None else 0.0 for c in cands])
+        return w * (L - L.mean()) / max(float(L.std()), 1e-6)
 
     def _wm_cost(self, cands, m, A, Rg, th_now, c_):
         """Tick-level model cost of the proposals, from each proposal's pre-contact pose."""
