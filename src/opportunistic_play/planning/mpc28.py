@@ -206,6 +206,8 @@ class MPC28(SkillMPC):
                         d = self.rng.normal(0, 0.0015, 3); return dict(c, wps=[(w[0] + d, *w[1:]) for w in c["wps"]])
                     _, tr2 = self._oracle_closed_loop([jit(c) if c["wps"] is not None else c for c in cands], R_goal); e2 = [round(float(t[-1]), 1) for t in tr2]
                 self.stats.setdefault("shadow", []).append(dict(th=th_now, src=[c["meta"].get("source") for c in cands], J=np.round(out[0], 3).tolist(), J_o=np.round(J_o, 3).tolist(), end=[round(float(t[-1]), 1) for t in tr], best=[round(float(t.min()), 1) for t in tr], pm=np.round(out[2]["pm"], 2).tolist(), end2=e2))
+            if float(self.c.get("w_wm", 0.0)) > 0 and self.wm is not None:     # two learned views of the same proposals: whole-primitive outcome and tick-level rollout, normalised and averaged
+                Jw = self._wm_cost(cands, m, A, Rg, th_now, c_); z = lambda x: (x - x.mean()) / max(float(x.std()), 1e-6); w = float(self.c["w_wm"]); return (1 - w) * z(out[0]) + w * z(Jw), out[1], out[2]
             return out
         if self.mode == "sim":
             ro = self.wm.rollout(None, A); ro["cube_p"] = ro["cube_p"]
@@ -235,6 +237,21 @@ class MPC28(SkillMPC):
         info["th_pred"] = [th[i] for i in range(K)]; info["dis"] = ro["disagreement"].mean(1)
         return J, A, info
 
+
+    def _wm_cost(self, cands, m, A, Rg, th_now, c_):
+        """Tick-level model cost of the proposals, from each proposal's pre-contact pose."""
+        from opportunistic_play.envs.robot_controller import waypoint_actions
+        K = len(cands); core = np.zeros_like(A); tp0 = np.zeros((K, 3), np.float32); tR0 = np.zeros((K, 3, 3), np.float32)
+        for i, c in enumerate(cands):
+            nn = int(c["meta"].get("n_nav", 0)) if c["wps"] is not None else 0
+            if nn > 0:
+                p0, R0 = c["wps"][nn][0], c["wps"][nn][1]; core[i] = waypoint_actions(p0, R0, c["wps"][nn:], A.shape[1], c["jaw"], gain=1.0); tp0[i] = p0; tR0[i] = R0.as_matrix()
+            else:
+                core[i] = A[i]; tp0[i] = m["tcp_p"]; tR0[i] = wxyz_to_R(m["tcp_q"]).as_matrix()
+        if self.mask_jaw:
+            core[..., 6] = 0.0
+        ro = self.wm.rollout_core(self.wm.state_from_measure(m, self.step_geom), core, tp0, tR0); thm = goal_error_deg(ro["cube_R_members"], Rg); Jm = stage_cost(thm, ro["cube_p_members"], c_); n_w = max(1, int(round(self.c["cvar_frac"] * Jm.shape[0])))
+        return np.sort(Jm, 0)[-n_w:].mean(0) + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1
 
     def _chain_pom(self, cands, m, Rc, com, R_goal, rv, dp, pm, cv, J, th_now):
         """Depth-2 search over the outcome model. Every first move that probably moves the object is rolled to its predicted end pose; rotation-following follow-ups are proposed from there, with the fixture

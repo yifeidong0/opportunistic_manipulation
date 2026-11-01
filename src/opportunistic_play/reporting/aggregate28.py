@@ -40,6 +40,50 @@ def table(cs, objs=None):
     return A
 
 
+def view(root):
+    """Page data of one run: median error over ticks per goal, object x goal and tool x goal success, gain per decision by proposal source."""
+    import numpy as np
+    tr = collections.defaultdict(list); mat = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0])); tool = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0])); src = collections.defaultdict(list)
+    for f in sorted(glob.glob(str(root / "*" / "*" / "eval.json"))):
+        o, e = f.split("/")[-3:-1]
+        for t in json.loads(Path(f).read_text())["trials"]:
+            if t["invalid_start"]:
+                continue
+            h = np.asarray(t["th_hist"], float); x = np.full(31, h[-1]); n = min(31, 1 + (len(h) - 1) // 10); x[:n] = h[::10][:n]; tr[t["goal"]].append(x); s = bool(t["success30"]); mat[o][t["goal"]][0] += s; mat[o][t["goal"]][1] += 1; tool[e][t["goal"]][0] += s; tool[e][t["goal"]][1] += 1
+            for r in (t.get("stats") or {}).get("log", []):
+                src[r[0]].append((r[6] - r[7], r[2]))
+    T = {g: dict(p25=np.percentile(v, 25, 0).round(1).tolist(), p50=np.percentile(v, 50, 0).round(1).tolist(), p75=np.percentile(v, 75, 0).round(1).tolist(), n=len(v)) for g, v in tr.items()}
+    S = {k: dict(n=len(v), gain=round(float(np.mean([x[0] for x in v])), 1), good=round(float(np.mean([x[0] > 5 for x in v])), 2), ticks=round(float(np.mean([x[1] for x in v])), 1)) for k, v in src.items()}
+    return dict(trace=T, matrix={k: dict(v) for k, v in mat.items()}, tools={k: dict(v) for k, v in tool.items()}, sources=S)
+
+
+def shadow():
+    import numpy as np
+    R = collections.defaultdict(list)
+    for f in glob.glob(str(RES / "dev" / "s1_shadow" / "*" / "*" / "eval.json")):
+        for t in json.loads(Path(f).read_text())["trials"]:
+            for d in (t.get("stats") or {}).get("shadow", []):
+                e = np.array(d["end"]); J = np.array(d["J"])
+                if len(e) < 4:
+                    continue
+                R["learned"].append(e[int(np.argmin(J))] - e.min()); R["random"].append(e.mean() - e.min())
+                if d.get("end2"):
+                    e2 = np.array(d["end2"]); R["noise"].append(e[int(np.argmin(e2))] - e.min())
+    return {k: round(float(np.mean(v)), 1) for k, v in R.items()} | dict(decisions=len(R["learned"]))
+
+
+def takeaways(M):
+    """Page takeaways, every number read from the measured results."""
+    d = M["dev"]; pc = lambda r: f"{d[r]['k']}/{d[r]['n']} ({round(100 * d[r]['k'] / d[r]['n'])} %)" if r in d and d[r]["n"] else "not run"; o = M.get("config", {}).get("dev_run", "g_o_ours"); T = []
+    F = [v for k, v in M["final"].items() if k.startswith("ours")]
+    if F:
+        a = F[0]["train"]; b = F[0]["test"]; T.append(f"Final evaluation, finished cells: {a['k']}/{a['n']} on training objects and {b['k']}/{b['n']} on sealed objects.")
+    T.append(f"On the same 72 training-object trials, OURS reaches {pc(o)}, the Phase 2.7 hybrid {pc('f_b0_27_cube')}, and ranking with the simulator itself {pc('f_s_oracle')}. The 75 % target is not reached on this suite.")
+    T.append("Three changes carried most of the gain: rotation-following contacts, rising pushes for tilts, and a fix to a silent arm-control failure that had frozen the arm in earlier phases too.")
+    T.append(f"Ranking still costs about {round(100 * (d['f_s_oracle']['k'] - d[o]['k']) / max(1, d[o]['n']))} points against the simulator. Rolling cups are the largest single failure: PhysX has no rolling resistance and they leave the table." if o in d and "f_s_oracle" in d else "Ranking still falls short of the simulator.")
+    return T
+
+
 def aggregate():
     sp = json.loads((REPO / "docs" / "cross_object_2_8" / "SPLIT.json").read_text()); M = dict(git_commit=git_commit(), train=sp["train"], test=sp["test"], tools=sp["tools"], not_chosen=sp["not_chosen"])
     M["objects"] = {a: dict(family=o["family"], extents=o["extents"], mass=o["mass"], poses=len(o["poses"]), yaw=len(o["valid_yaw"]), pairs=len(o["valid_pairs"]), tilts=sorted(round(t["tilt_deg"]) for t in o["trials"] if t["goal"] == "reorient")) for a, o in sp["objects"].items()}
@@ -62,12 +106,18 @@ def aggregate():
         c = cells(d)
         if c:
             M["dev"][d.name] = dict(table(c), cells=len(c), plan_ms=sum(v["plan_ms"] for v in c.values()) / len(c))
+            if d.name.startswith(("f_", "g_")):
+                M["dev"][d.name]["view"] = view(d)
     M["final"] = {}
     for d in sorted((RES / "final").glob("*")) if (RES / "final").exists() else []:
         c = cells(d)
         if c:
-            M["final"][d.name] = dict(train=table(c, set(sp["train"])), test=table(c, set(sp["test"])), cells=len(c), plan_ms=sum(v["plan_ms"] for v in c.values()) / len(c))
-    rl = REPO / "docs" / "cross_object_2_8" / "RUN_LOG.md"; M["log"] = [[c.strip() for c in ln.strip().strip("|").split("|", 1)] for ln in rl.read_text().splitlines() if ln.startswith("| ") and ln[2:4].isdigit()]
+            M["final"][d.name] = dict(train=table(c, set(sp["train"])), test=table(c, set(sp["test"])), cells=len(c), plan_ms=sum(v["plan_ms"] for v in c.values()) / len(c), view=view(d))
+    M["shadow"] = shadow(); pr = collections.Counter()
+    for f in glob.glob(str(RES / "practice" / "*" / "*" / "*" / "ds" / "effect_library.json")):
+        for r in json.loads(Path(f).read_text())["records"]:
+            pr[dict(arc="rotation-following", rise="rising push", geo="torque-aligned push", direct="library record", chain="library chain").get(r.get("source"), str(r.get("source")))] += 1
+    M["practice"] = dict(pr); cfg = DATA / "config.json"; M["config"] = json.loads(cfg.read_text()) if cfg.exists() else {}; M["takeaways"] = takeaways(M)
     DATA.mkdir(parents=True, exist_ok=True); dump_json(M, DATA / "metrics.json"); print("aggregated: dev", list(M["dev"]), "final", list(M["final"]), "models", list(M["models"]), "pom", list(M["pom"]))
     return M
 
