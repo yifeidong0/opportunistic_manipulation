@@ -7,8 +7,7 @@ from __future__ import annotations
 
 import numpy as np
 from scipy.spatial.transform import Rotation as R
-
-from opportunistic_play.common import geodesic_deg, wxyz_to_R
+from opportunistic_play.common import R_to_wxyz, geodesic_deg, wxyz_to_R
 from opportunistic_play.planning.cem_mpc import SimOracleModel, goal_error_deg, stage_cost
 from opportunistic_play.planning.skill_mpc import SkillMPC
 
@@ -284,6 +283,37 @@ class MPC28(SkillMPC):
         return J, A, info
 
 
+    def _kin_ok(self, c, ctrl, q0, lim, p0, R0):
+        """Walk the tool path with the arm's own inverse kinematics in controller-sized steps, seeded from the current joints. False when a step has no solution, needs a joint jump or ends at a joint limit: the arm would stop there, whatever the object does."""
+        import torch
+        from mani_skill.utils.structs.pose import Pose
+        k = ctrl.kinematics; root = ctrl.root_link.pose.inv(); q = q0.clone(); p, Rr = p0, R0
+        for x in c["wps"]:
+            pw = np.asarray(x[0], float); rv = (x[1] * Rr.inv()).as_rotvec(); n = int(np.ceil(max(np.linalg.norm(pw - p) / 0.03, np.linalg.norm(rv) / 0.15, 1.0)))
+            for i in range(1, n + 1):
+                pi = p + (pw - p) * i / n; Ri = R.from_rotvec(rv * i / n) * Rr; sol = k.compute_ik(root * Pose.create_from_pq(torch.as_tensor(pi, dtype=torch.float32)[None], torch.as_tensor(R_to_wxyz(Ri), dtype=torch.float32)[None]), q)
+                if sol is None:
+                    return False
+                a = sol[0, :7].cpu().numpy()
+                if np.minimum(a - lim[:, 0], lim[:, 1] - a).min() < 0.03 or np.abs(a - q[0, :7].cpu().numpy()).max() > 0.6:
+                    return False
+                q[0, :7] = sol[0, :7]
+            p, Rr = pw, x[1]
+        return True
+
+    def _kin_filter(self, cands, m, K):
+        """Proposals the arm can carry out, in proposal order, at most K; the outcome models know nothing about the arm. Falls back to all proposals when none passes."""
+        if not cands:
+            return cands
+        u = self.env.unwrapped; ctrl = u.agent.controller.controllers["arm"]; rob = u.agent.robot; q0 = rob.get_qpos().clone(); lim = rob.get_qlimits()[0, :7].cpu().numpy(); p0 = np.asarray(m["tcp_p"], float); R0 = wxyz_to_R(m["tcp_q"]); out = []
+        for c in cands:
+            if len(out) >= K:
+                break
+            if c["wps"] is None or self._kin_ok(c, ctrl, q0, lim, p0, R0):
+                out.append(c)
+        self.stats["kin_seen"] = self.stats.get("kin_seen", 0) + len(cands); self.stats["kin_kept"] = self.stats.get("kin_kept", 0) + len(out)
+        return out or cands[:K]
+
     def _time_cost(self, cands, m):
         """Expected time to the goal is the ticks of this primitive plus what remains: of two moves with the same predicted outcome the quicker one leaves more of the budget. Ticks per leg = the larger of travel and turning at the arm's measured rates. Off when w_time = 0."""
         w = float(self.c.get("w_time", 0.0))
@@ -374,7 +404,7 @@ def make_planner(policy, env, u, g, obj, tool, wm, library, planner, rng, mask, 
     if policy == "legacy":                                                 # labelled baseline: the Phase 2.7 hybrid planner with its brace prior and first-fixture branch, unchanged
         library.obj = obj; gen = GenericContactGenerator(g, obj, horizon=15, step=u.step_geometry(), rng=rng, lib=library)
         return SkillMPC(wm, g, gen, ContactArchive(obj), obj, u.step_geometry(), cfg=dict(LEGACY_27, **planner), rng=rng, mask_jaw=mask, mode="model", env=env, record=record)
-    gen = GenericContactGenerator(g, obj, horizon=int(planner.get("horizon", BASE["horizon"])), step=u.step_geometry(), rng=rng, lib=EffectLibrary(obj), cfg=dict(ms_choices=planner.get("ms_choices", [0.4, 0.6, 0.9]), p_fixture=planner.get("p_fixture", 0.5), L_rel=1.3, direct_nav=True, nav_turn=planner.get("nav_turn", True), min_turn=planner.get("min_turn", False)))
+    gen = GenericContactGenerator(g, obj, horizon=int(planner.get("horizon", BASE["horizon"])), step=u.step_geometry(), rng=rng, lib=EffectLibrary(obj), cfg=dict(ms_choices=planner.get("ms_choices", [0.4, 0.6, 0.9]), p_fixture=planner.get("p_fixture", 0.5), L_rel=1.3, direct_nav=True, nav_turn=planner.get("nav_turn", True), min_turn=planner.get("min_turn", False), gentle=planner.get("gentle", 1.0)))
     mode = dict(sim="sim", oracle="oracle", hyb="model", model="model", lib="template", random="random", pom="pom")[policy]
     cfg = dict(planner)
     if policy == "model":

@@ -30,3 +30,7 @@
 - 2026-11-01 08:53 post-freeze, training objects only: dev runs h_ens_s2 (frozen method with the world model retrained on the third play pass) and abl_no_memory, abl_no_rising, abl_no_arcs share the four evaluation slots with the final queue. OOD objects are not touched.
 
 | 09:35 | Correction: the flat-object reorient failure at final start 0 (2/48) is mostly one hard pose pair per object repeated over 8 tools, not a general inability. On starts 2 and 3 the same six objects reach 12/24, many within 50 ticks. Retrained world model s2 on the third play pass: 47/72 on the first dev suite against 52/72 for s1, no gain, s1 stays. Handwritten tilt subgoal changes almost no trial. |
+
+| 10:51 | Dev suite 2 (final-like), 46 shared trials: frozen 21, turning during travel 21, plus least-turn 21, plus time cost 23, simulator ranking of the same proposals 34 (74 %, held 26). Earlier partial reading that ranking could not reach 70 % was wrong: on objects outside the first dev suite the ranking gap is large. Gentle contact: no gain (rolling test 6, 4, 4 of 23; simulator 6 vs 3 of 11), dropped. |
+
+| 11:25 | Why simulator ranking wins: 28-30 % of the primitives our ranker picks stall before reaching the object (no gain), against 10 % for simulator ranking; the outcome model has no arm information. Capacity is not the limit: 1024 wide, 30k steps gives the same regret. |

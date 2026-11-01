@@ -214,7 +214,7 @@ def train(data, meta, out, holdout=(), steps=6000, M=5, width=512, batch=256, lr
             eh = pm * (req - rv).norm(dim=-1) + (1 - pm) * req.norm(dim=-1); et = gv[..., 3]; eh = eh.reshape(M, 24, 12); et = et.reshape(M, 24, 12); L = L + w_rank * -(Fn.softmax(-et / tau, -1) * Fn.log_softmax(-eh / tau, -1)).sum(-1).mean()
         opt.zero_grad(set_to_none=True); L.backward(); opt.step(); sch.step()
         if it % 1000 == 0 or it == steps - 1:
-            rec = dict(it=it, loss=float(L), t=round(time.time() - t0), val=ev(va), held_objects=ev(val_o)); log.append(rec); print(json.dumps(rec), flush=True)
+            s_ = np.zeros(n, bool); s_[rng.choice(idx, min(4000, len(idx)), replace=False)] = True; rec = dict(it=it, loss=float(L), t=round(time.time() - t0), val=ev(va), held_objects=ev(val_o), train=ev(s_ & (gid < 0)) if it == steps - 1 else {}); log.append(rec); print(json.dumps(rec), flush=True)
     pom.net.cpu(); pom.save(out); dump_json(dict(log=log, n=n, holdout=list(holdout), steps=steps, width=width), Path(out) / "metrics.json"); return pom
 
 

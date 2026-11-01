@@ -1,0 +1,2 @@
+p28_fi_st1 3G -- python scripts/p28_stuck_audit.py 072-c_toy_airplane ycb:043_phillips_screwdriver results/oplay28/diag/stuck1.json
+p28_fi_st2 3G -- python scripts/p28_stuck_audit.py 008_pudding_box ycb:004_sugar_box results/oplay28/diag/stuck2.json

@@ -180,6 +180,9 @@ class GenericContactGenerator(CandidateGenerator):
             end2 = con2 + th["L2"] * v_w; end2[2] = max(end2[2], self._z_floor(R1))
             above2 = pre2.copy(); above2[2] = lift[2]
             wps += [(lift, R1), (above2, R1), (pre2, R1), (con2, R1, (0.5, 0.5, 0.25)), (end2, R1, th["ms"])]; n_core = 8
+        g_ = self._gentle(Rc, p_c)
+        if g_ < 1.0:
+            wps = [(w[0], w[1], (tuple(x * g_ for x in w[2]) if isinstance(w[2], tuple) else w[2] * g_)) if len(w) > 2 else w for w in wps]
         for wp in wps:
             if not in_workspace(wp[0]):
                 return None
@@ -192,6 +195,17 @@ class GenericContactGenerator(CandidateGenerator):
         patch = self.obj.patch_index(np.asarray(th["s"], float))
         meta = dict(theta=th, source=source, navigation=n_nav > 0, n_nav=n_nav, touch_k=n_nav + 1, dist=float(np.linalg.norm(pre_p - tcp_p)), leg2=leg2, **(meta_extra or {}))
         return self._finish(acts, self.FAMILY, tcp_p, tcp_R, target_patch=patch, wps=wps, until="done", expected=expected, meta=meta, tol=0.004)
+
+    def _gentle(self, Rc, p_c):
+        """Speed factor for the contact legs. A body that can roll keeps the tool's speed after a touch, so it is touched slowly. Rolling test from the hull in the measured pose: tilt it 20 deg in eight directions; if the COM rises less than 15 % of the half height in some direction, little holds it there. 1 when every direction resists."""
+        g = float(self.cfg.get("gentle", 1.0))
+        if g >= 1.0:
+            return 1.0
+        key = tuple(np.round(Rc.as_quat(), 2))
+        if getattr(self, "_roll_key", None) != key:
+            W = self.obj.world_vertices(Rc, np.zeros(3)) - Rc.apply(np.asarray(self.obj.hull.center_mass, float)); h0 = -W[:, 2].min(); self._roll_key = key
+            self._roll = min(-R.from_rotvec(np.radians(20.0) * np.array([np.cos(a), np.sin(a), 0.0])).apply(W)[:, 2].min() - h0 for a in np.arange(8) * np.pi / 4) / max(0.5 * float(np.ptp(W[:, 2])), 1e-6)
+        return g if self._roll < 0.15 else 1.0
 
     # ------------------------------------------------------------------ batches
     def _g_b(self, m):

@@ -307,7 +307,7 @@ class SkillMPC:
         n_cand = int(self.c["candidates"]) * (2 if stagnant else 1)
         if getattr(self, "is28", False):
             self.gen.env_contact_normal = agg["n_w"][PAIR_IDX["step"]].copy() if bool(agg["active"][PAIR_IDX["step"]]) else None
-            cands = self._propose28(m, agg, R_goal, Rc, n_cand)
+            cands = self._kin_filter(self._propose28(m, agg, R_goal, Rc, n_cand + int(self.c.get("kin_extra", 12))), m, n_cand) if self.c.get("kin", False) else self._propose28(m, agg, R_goal, Rc, n_cand)
         elif getattr(self.gen, "FAMILY", None) == "screw":                                   # Phase 2.2 generic proposals: retrieval + random theta
             env_now = bool(agg["active"][PAIR_IDX["step"]]); self.gen.env_contact_normal = agg["n_w"][PAIR_IDX["step"]].copy() if env_now else None
             fix_rel = None
