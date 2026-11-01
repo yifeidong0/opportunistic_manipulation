@@ -37,7 +37,7 @@ def sample_trials(o, rng, n=400, near=0.0, verts=None, step=None, p_tilt=0.5):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--asset", required=True); ap.add_argument("--tool", required=True); ap.add_argument("--seconds", type=float, default=300); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--out", required=True); ap.add_argument("--planner-json", default='{"candidates": 12, "frac_arc": 0.7, "frac_direct": 0.05, "frac_chain": 0.05, "oracle_noise": 0.6, "rising": true}'); ap.add_argument("--library", default=None); ap.add_argument("--max-actions", type=int, default=120); ap.add_argument("--near", type=float, default=0.0); ap.add_argument("--p-tilt", type=float, default=0.5)
-    ap.add_argument("--policy", default="oracle"); ap.add_argument("--checkpoint"); ap.add_argument("--pom")
+    ap.add_argument("--policy", default="oracle"); ap.add_argument("--trajectories", action="store_true"); ap.add_argument("--checkpoint"); ap.add_argument("--pom")
     a = ap.parse_args(); split = json.loads(SPLIT.read_text()); assert a.asset in split["train"], "practice runs on training objects only"; rng = np.random.default_rng(a.seed); lib = None
     if a.library:
         from opportunistic_play.play.library28 import Library28
@@ -47,13 +47,16 @@ def main():
         from opportunistic_play.objects import ObjectModel
         V = np.asarray(ObjectModel.from_spec(object_spec(split, a.asset)).hull.vertices, float)
     tr = sample_trials(split["objects"][a.asset], rng, near=a.near, verts=V, step=STEP_SPEC, p_tilt=a.p_tilt); t0 = time.time()
-    wm = pom = None
+    wm = pom = None; traj = []
     if a.policy == "pom":                                                      # the learned planner drives, so the states are the ones it reaches itself; every proposal is still labelled in simulation (shadow in the planner JSON)
         from opportunistic_play.models.pom28 import POM
         from opportunistic_play.models.wm28 import load_any
         wm = load_any(a.checkpoint); pom = POM.load(a.pom)
-    run_cell(a.asset, a.tool, out / "cells", policy=a.policy, planner=json.loads(a.planner_json), library=lib, wm=wm, pom=pom, max_actions=a.max_actions, seed=a.seed, split=split, trials=tr, cf=cf, deadline=t0 + a.seconds, verbose=False)
-    dump_json(dict(records=cf), out / "effect_library.json"); dump_json(dict(manifest=dict(object_spec=object_spec(split, a.asset))), out / "index.json"); print(len(cf), "records in", round(time.time() - t0), "s", flush=True)
+    run_cell(a.asset, a.tool, out / "cells", policy=a.policy, planner=json.loads(a.planner_json), library=lib, wm=wm, pom=pom, traj=(traj if a.trajectories else None), max_actions=a.max_actions, seed=a.seed, split=split, trials=tr, cf=cf, deadline=t0 + a.seconds, verbose=False)
+    eps = []
+    for i, z in enumerate(traj):
+        np.savez_compressed(out / f"tr_{i:05d}.npz", **z); eps.append(dict(episode_id=f"{out.parent.name}/tr_{i:05d}", effector_id=a.tool, n_ticks=int(len(z["action"])), file=f"tr_{i:05d}.npz", step_geometry=dict(center=[STEP_SPEC["center_xy"][0], STEP_SPEC["center_xy"][1], STEP_SPEC["height"] / 2], half=[STEP_SPEC["half_x"], STEP_SPEC["half_y"], STEP_SPEC["height"] / 2])))
+    dump_json(dict(records=cf), out / "effect_library.json"); dump_json(dict(manifest=dict(object_spec=object_spec(split, a.asset)), episodes=eps), out / "index.json"); print(len(cf), "records in", round(time.time() - t0), "s", flush=True)
 
 
 if __name__ == "__main__":

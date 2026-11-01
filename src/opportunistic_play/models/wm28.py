@@ -29,6 +29,8 @@ K_CONTACT, K_SUPPORT, K_FIX = 16, 12, 8
 N_SCAL = 40
 OUT = dict(dp=(0, 3), dth=(3, 6), v=(6, 9), w=(9, 12), tres=(12, 15), gate=(15, 16), contact=(16, 19), force=(19, 20))
 N_OUT = 20
+N_PAIR_LOCAL, N_SCAL_LOCAL = 11, 10                                       # contact-local inputs (config flag `local`)
+N_EVENT = 18                                                              # impact, sticking, sliding, pivoting, rolling, release for robot, table, fixture pairs (config flag `events`)
 SCALE = dict(dp=0.01, dth=0.04, v=0.15, w=1.5, tres=0.004)
 PEN_CAP = 0.004
 
@@ -78,11 +80,11 @@ class PointEnc(nn.Module):
 
 
 class GeomNet(nn.Module):
-    def __init__(self, M=7, width=768, depth=3, pw=64):
+    def __init__(self, M=7, width=768, depth=3, pw=64, n_pair=13, n_scal=N_SCAL, n_out=N_OUT):
         super().__init__()
         self.M = M
-        self.obj = PointEnc(M, 8, pw); self.tool = PointEnc(M, 8, pw); self.pair = PointEnc(M, 13, pw); self.sup = PointEnc(M, 7, pw); self.fix = PointEnc(M, 10, pw)
-        dims = [N_SCAL + 10 * pw] + [width] * depth + [N_OUT]
+        self.obj = PointEnc(M, 8, pw); self.tool = PointEnc(M, 8, pw); self.pair = PointEnc(M, n_pair, pw); self.sup = PointEnc(M, 7, pw); self.fix = PointEnc(M, 10, pw)
+        dims = [n_scal + 10 * pw] + [width] * depth + [n_out]
         self.layers = nn.ModuleList([BLinear(M, a, b) for a, b in zip(dims[:-1], dims[1:])])
 
     def forward(self, scal, sets, idx=None):
@@ -106,8 +108,8 @@ class GeomWM:
     is_wm28 = True
 
     def __init__(self, n_members=7, width=768, depth=3, pw=64, cfg_extra=None):
-        self.cfg = dict(kind="wm28", n_members=n_members, width=width, depth=depth, pw=pw, **(cfg_extra or {}))
-        self.n_members = n_members; self.net = GeomNet(n_members, width, depth, pw); self.dev = "cpu"
+        self.cfg = dict(kind="wm28", n_members=n_members, width=width, depth=depth, pw=pw, **(cfg_extra or {})); loc = bool(self.cfg.get("local", False)); ev = bool(self.cfg.get("events", False))
+        self.n_members = n_members; self.net = GeomNet(n_members, width, depth, pw, 13 + N_PAIR_LOCAL * loc, N_SCAL + N_SCAL_LOCAL * loc, N_OUT + N_EVENT * ev); self.dev = "cpu"
         self.obj_ids = {}; self.tool_ids = {}; self.O = {k: [] for k in ("pts", "nor", "curv", "A", "B", "com", "mass", "half")}; self.T = {k: [] for k in ("pts", "nor", "curv")}
         self.Ot = None; self.Tt = None; self.cur_obj = 0; self.cur_tool = 0; self.tcp_mode = "projected"; self.train_log = []
 
@@ -167,6 +169,13 @@ class GeomWM:
         A = O["A"][oid]; on_b = torch.gather(A, 1, ppl[..., None].expand(-1, -1, 3)); surf_b = pP - pd[..., None] * on_b                   # nearest surface point and object normal
         off_w = (pP - surf_b) @ cRt; on_w = on_b @ cRt; surf_w = surf_b @ cRt; s_pair = torch.cat([W(surf_w) / 0.1, W(off_w) / 0.02, W(pN_w), W(on_w), pd[..., None].clamp(-0.05, 0.1) / 0.02], -1)
         sup = (-oz).topk(K_SUPPORT, 1).indices; i3 = sup[..., None].expand(-1, -1, 3); s_sup = torch.cat([torch.gather(oP_F, 1, i3) / 0.1, torch.gather(oN_F, 1, i3), torch.gather(oz, 1, sup)[..., None] / 0.02], -1)
+        loc = bool(self.cfg.get("local", False))
+        if loc:                                                                                            # what each near pair does next: command along and across the contact normal, relative velocity, lever arms about the centre of mass and the support
+            tdp = a[:, :3].clamp(-1, 1) * (POS_STEP * REALIZE); pc_ = tdp[:, None].expand_as(on_w); vn = (pc_ * on_w).sum(-1, keepdim=True); vt = (pc_ - vn * on_w).norm(dim=-1, keepdim=True)
+            v_o = st["cv"][:, None] + torch.linalg.cross(st["cw"][:, None].expand_as(surf_w), surf_w, dim=-1); s_c = torch.gather(oP_w, 1, i3).mean(1, keepdim=True)
+            s_pair = torch.cat([s_pair, vn / 0.02, vt / 0.02, W(st["tv"][:, None] - v_o) / 0.2, W(torch.linalg.cross(surf_w, on_w, dim=-1)) / 0.1, W(torch.linalg.cross(surf_w - s_c, on_w, dim=-1)) / 0.1], -1)
+            sw = [self.sdf(oid, ((tP_w + k * tdp[:, None]) - com[:, None]) @ cR)[0].min(1, keepdim=True).values.clamp(-0.05, 0.2) / 0.05 for k in (1, 3, 6)]; lo = torch.gather(oz, 1, sup); nl = (lo < lo[:, :1] + 0.004).float().mean(1, keepdim=True); cos_ = (tdp[:, None] * on_w[:, :1]).sum(-1) / tdp.norm(dim=1, keepdim=True).clamp_min(1e-5)
+            x_loc = torch.cat([*sw, (-W(s_c[:, 0]))[:, :2] / 0.05, nl, lo[:, :1] / 0.01, st["cv"].norm(dim=1, keepdim=True) / 0.1, st["cw"].norm(dim=1, keepdim=True), cos_], -1)
         fx = st["fix"]; present = fx[:, :1]; c = fx[:, 1:4]; hb = fx[:, 4:7]; Pw = oP_w + com[:, None]
         q = torch.maximum(torch.minimum(Pw, (c + hb)[:, None]), (c - hb)[:, None]); dv = q - Pw; dist = dv.norm(dim=-1)
         ifx = (-dist).topk(K_FIX, 1).indices; i3 = ifx[..., None].expand(-1, -1, 3)
@@ -175,6 +184,8 @@ class GeomWM:
         scal = torch.cat([h / 0.1, W(st["cv"]) / 0.1, W(st["cw"]), W(st["tp"] - com) / 0.1, so3.rot6d((st["tR"].transpose(1, 2) @ RF).transpose(1, 2)), W(st["tv"]) / 0.2, W(st["tw"]), W(a[:, :3]), W(a[:, 3:6]),
                           sd.min(1, keepdim=True).values.clamp(-0.05, 0.2) / 0.05, (sd < 0.01).float().mean(1, keepdim=True), W(n0 - com) / 0.1, O["mass"][oid][:, None] / 0.2, torch.log(O["half"][oid] / 0.05),
                           present, top / 0.02 * present, gapf / 0.05 * present], -1)
+        if loc:
+            scal = torch.cat([scal, x_loc], -1)
         return RF, scal, dict(obj=s_obj, tool=s_tool, pair=s_pair, sup=s_sup, fix=s_fix), dict(tP_b=tP_b, oP_b=oP_b, tN_w=tN_w)
 
     def predict(self, st, a):
@@ -237,7 +248,7 @@ class GeomWM:
     @classmethod
     def load(cls, path):
         d = torch.load(Path(path) / "ensemble.pt", map_location="cpu", weights_only=False); c = d["cfg"]
-        wm = cls(c["n_members"], c["width"], c["depth"], c["pw"]); wm.cfg = c; wm.net.load_state_dict(d["net"]); wm.O, wm.T, wm.obj_ids, wm.tool_ids = d["O"], d["T"], d["obj_ids"], d["tool_ids"]; wm.train_log = d.get("train_log", []); wm._stack(); return wm
+        wm = cls(c["n_members"], c["width"], c["depth"], c["pw"], {k: c[k] for k in ("local", "events") if k in c}); wm.cfg = c; wm.net.load_state_dict(d["net"]); wm.O, wm.T, wm.obj_ids, wm.tool_ids = d["O"], d["T"], d["obj_ids"], d["tool_ids"]; wm.train_log = d.get("train_log", []); wm._stack(); return wm
 
 
 def load_any(path):

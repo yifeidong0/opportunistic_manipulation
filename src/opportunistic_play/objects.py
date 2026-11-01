@@ -19,6 +19,7 @@ from scipy.spatial.transform import Rotation as R
 from opportunistic_play.common import REPO, FACE_AXES, FACE_RGB
 
 YCB_MODELS = Path.home() / ".maniskill/data/assets/mani_skill2_ycb/models"
+GSO_MODELS = Path.home() / "datasets/gso_models"                        # Google Scanned Objects, CC-BY 4.0
 CORNER_DIRS = np.array([[sx, sy, sz] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)], float)   # 8 support directions
 N_YAW_BINS = 24
 TILT_FLAT, TILT_EDGE = np.radians(12.0), np.radians(60.0)
@@ -251,6 +252,8 @@ class MeshObject(ObjectModel):
     def __init__(self, asset: str, mass=None, mu=0.6, scale=1.0, name=None, n_patches=54, n_surface=256):
         import trimesh
         self.asset = asset; d = YCB_MODELS / asset if not Path(asset).exists() else Path(asset)
+        if not d.exists() and (GSO_MODELS / asset).exists():
+            d = GSO_MODELS / asset
         src = d / "collision.ply" if (d / "collision.ply").exists() else d / "textured.obj"
         m = trimesh.load(src, force="mesh"); m.apply_scale(scale)
         self.visual_path = str(d / "textured.obj") if (d / "textured.obj").exists() else None

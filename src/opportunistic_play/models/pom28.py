@@ -13,7 +13,7 @@ import torch.nn as nn
 import torch.nn.functional as Fn
 from scipy.spatial.transform import Rotation as R
 
-from opportunistic_play.common import dump_json, wxyz_to_R
+from opportunistic_play.common import dump_json, split_file, wxyz_to_R
 from opportunistic_play.models.ensemble_world_model import BLinear
 from opportunistic_play.models.qs28 import simulate
 from opportunistic_play.models.wm28 import PointEnc, K_FIX, object_tables, tool_tables
@@ -127,7 +127,7 @@ class POM:
 def load_records(roots, objects=None, holdout=(), use_qs=True):
     """Own records of every play dataset that has full poses; sealed objects refused. Returns feature arrays."""
     from opportunistic_play.objects import ObjectModel
-    sp = json.loads(Path("docs/cross_object_2_8/SPLIT.json").read_text()); sealed = set(sp["test"]) | set(json.loads(Path("docs/cross_object_2_8/EXCLUDED.json").read_text())["objects"]); P = []; SO = []; ST = []; SF = []; Y = []; meta = []; To = {}; Tt = {}; seen = set(); n = 0; n_arc = 0; GR = []; grp = {}; AZ = []; Q0 = []; QG = []; GV = []
+    sp = json.loads(split_file().read_text()); sealed = set(sp["test"]) | set(sp.get("dev_exposed", [])) | set(json.loads(Path("docs/cross_object_2_8/EXCLUDED.json").read_text())["objects"]); P = []; SO = []; ST = []; SF = []; Y = []; meta = []; To = {}; Tt = {}; seen = set(); n = 0; n_arc = 0; GR = []; grp = {}; AZ = []; Q0 = []; QG = []; GV = []
     for f in sorted(p for r in roots for p in Path(r).glob("*/*/ds/effect_library.json")):
         d = f.parent; a = d.parent.parent.name; e = "ycb:" + d.parent.name
         if a in sealed or (objects and a not in objects):

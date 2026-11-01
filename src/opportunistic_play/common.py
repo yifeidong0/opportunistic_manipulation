@@ -13,6 +13,12 @@ import numpy as np
 from scipy.spatial.transform import Rotation as R
 
 REPO = Path(__file__).resolve().parents[2]
+
+
+def split_file() -> Path:
+    """Benchmark file in use: docs/cross_object_2_8/SPLIT.json unless OPLAY_SPLIT names another version."""
+    import os
+    return Path(os.environ.get("OPLAY_SPLIT", REPO / "docs" / "cross_object_2_8" / "SPLIT.json"))
 RESULTS = REPO / "results" / "oplay"
 SITE = REPO / "artifacts" / "opportunistic-play"
 CONFIGS = Path(__file__).resolve().parent / "configs"

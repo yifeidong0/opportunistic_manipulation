@@ -10,7 +10,7 @@ import numpy as np
 import torch
 import torch.nn.functional as Fn
 
-from opportunistic_play.common import dump_json, wxyz_to_R
+from opportunistic_play.common import dump_json, split_file, wxyz_to_R
 from opportunistic_play.models import so3
 from opportunistic_play.models.wm28 import GeomWM, OUT, SCALE
 
@@ -21,7 +21,7 @@ LEGACY_SPLIT = False
 class Data:
     def __init__(self, wm, dirs, device, val_frac=0.2, seed=0, max_eps=None):
         from opportunistic_play.objects import ObjectModel
-        arr = {k: [] for k in KEYS}; A = []; act = []; F = []; oid = []; tid = []; left = []; ep = []; val = []; pair = []; pairs = {}; n_ep = 0; objs = {}
+        arr = {k: [] for k in KEYS}; A = []; act = []; F = []; MD = []; oid = []; tid = []; left = []; ep = []; val = []; pair = []; pairs = {}; n_ep = 0; objs = {}
         for d in map(Path, dirs):
             idx = json.loads((d / "index.json").read_text()); spec = idx["manifest"]["object_spec"]; key = spec.get("asset", spec.get("name"))
             if key not in objs:
@@ -39,14 +39,14 @@ class Data:
                 if sg:
                     f[0] = 1.0; f[1:4] = sg["center"]; f[4:7] = sg["half"]
                 arr["fix"].append(np.tile(f, (T + 1, 1)))
-                A.append(np.concatenate([z["action"].astype(np.float32), np.zeros((1, 7), np.float32)])); act.append(z["tokens"][:, :, 0].astype(np.float32)); F.append(z["agg_J"][:, 0].astype(np.float32))
+                A.append(np.concatenate([z["action"].astype(np.float32), np.zeros((1, 7), np.float32)])); act.append(z["tokens"][:, :, 0].astype(np.float32)); F.append(z["agg_J"][:, 0].astype(np.float32)); MD.append(z["modes"].astype(np.int8))
                 oid.append(np.full(T + 1, o)); tid.append(np.full(T + 1, t)); left.append(T - np.arange(T + 1)); ep.append(np.full(T + 1, n_ep))
                 key = (e["episode_id"] + str(seed)) if LEGACY_SPLIT else (str(d) + e["file"] + str(seed))                 # legacy = the exact Phase 2.7 episode split, for same-split comparisons
                 h = int(hashlib.sha256(key.encode()).hexdigest(), 16) % 1000; val.append(np.full(T + 1, h < val_frac * 1000))
                 pk = (o, t); pairs.setdefault(pk, len(pairs)); pair.append(np.full(T + 1, pairs[pk])); n_ep += 1
         self.dev = device; self.n_ep = n_ep
         self.s = {k: torch.as_tensor(np.concatenate(v), device=device) for k, v in arr.items()}
-        self.a = torch.as_tensor(np.concatenate(A), device=device); self.active = torch.as_tensor(np.concatenate(act), device=device); self.F = torch.as_tensor(np.concatenate(F), device=device)
+        self.a = torch.as_tensor(np.concatenate(A), device=device); self.active = torch.as_tensor(np.concatenate(act), device=device); self.F = torch.as_tensor(np.concatenate(F), device=device); self.modes = torch.as_tensor(np.concatenate(MD).astype(np.int64), device=device)
         self.oid = torch.as_tensor(np.concatenate(oid), device=device); self.tid = torch.as_tensor(np.concatenate(tid), device=device)
         left = np.concatenate(left); val = np.concatenate(val); pair = np.concatenate(pair); self.left = torch.as_tensor(left, device=device)
         com = np.concatenate(arr["com"]); R_ = np.concatenate(arr["cR"]); act_ = np.concatenate(act)
@@ -83,6 +83,8 @@ def losses(wm, D, i0, K):
             L_inc = (Fn.smooth_l1_loss(g("dp"), dp_t, reduction="none") * m).mean() + (Fn.smooth_l1_loss(g("dth"), dth_t, reduction="none") * m).mean()
             L = L + L_inc; log["inc"] = float(L_inc)
         L = L + (L_pose + 0.3 * L_tw + 0.2 * L_tcp + 0.3 * L_gate + 0.3 * L_c + 0.1 * L_f) / K
+        if wm.cfg.get("events"):                                                       # contact modes of the next tick, one label per pair and mode, overlapping allowed
+            ym = y[:, 20:38]; tm = Fn.one_hot(D.modes[i + 1], 8)[..., 1:7].reshape(ym.shape).float(); L = L + 0.3 * Fn.binary_cross_entropy_with_logits(ym, tm, pos_weight=torch.full_like(ym[0], 4.0)) / K
         log["rot"] = float(torch.rad2deg(rot).mean()); log["pos_cm"] = float(100 * pos.mean())
         s = s2
     return L, log
@@ -106,25 +108,27 @@ def open_loop(wm, D, horizons=(1, 5, 15), n=768, seed=1, regime="all"):
     return out
 
 
-def schedule(it, steps):
+def schedule(it, steps, kmax=16):
     f = it / steps
     if f < 0.08:
         return 1
+    if kmax > 16:
+        return int(np.random.choice([4, 8, 16, kmax], p=[0.45, 0.3, 0.2, 0.05] if f < 0.5 else [0.25, 0.3, 0.3, 0.15]))
     return int(np.random.choice([4, 8, 16], p=[0.5, 0.3, 0.2] if f < 0.5 else [0.3, 0.35, 0.35]))
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--objects", default=None); ap.add_argument("--width", type=int, default=768); ap.add_argument("--members", type=int, default=7); ap.add_argument("--batch", type=int, default=192); ap.add_argument("--lr", type=float, default=7e-4); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--legacy-split", action="store_true")
+    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--objects", default=None); ap.add_argument("--width", type=int, default=768); ap.add_argument("--members", type=int, default=7); ap.add_argument("--batch", type=int, default=192); ap.add_argument("--lr", type=float, default=7e-4); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--legacy-split", action="store_true"); ap.add_argument("--local", action="store_true"); ap.add_argument("--events", action="store_true"); ap.add_argument("--kmax", type=int, default=16)
     a = ap.parse_args(); globals()["LEGACY_SPLIT"] = a.legacy_split; dev = os.environ.get("OPLAY_DEVICE", "cpu"); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed); rng = np.random.default_rng(a.seed)
     allowed = set(a.objects.split(",")) if a.objects else None
-    sealed = set(json.loads(Path("docs/cross_object_2_8/SPLIT.json").read_text())["test"])
+    sp_ = json.loads(split_file().read_text()); sealed = set(sp_["test"]) | set(sp_.get("dev_exposed", []))
     dirs = sorted(p.parent for r in a.roots for p in Path(r).glob("*/*/ds/index.json")); dirs = [d for d in dirs if d.parent.parent.name not in sealed and (allowed is None or d.parent.parent.name in allowed)]
     assert not any(d.parent.parent.name in sealed for d in dirs); print(len(dirs), "datasets", flush=True)
     ck = out / "train_state.json"; t0 = time.time(); start = 0
     if ck.exists() and (out / "ensemble.pt").exists():
         wm = GeomWM.load(out); st = json.loads(ck.read_text()); start = int(st["it"]) + 1
     else:
-        wm = GeomWM(a.members, a.width, 3)
+        wm = GeomWM(a.members, a.width, 3, cfg_extra=dict(local=a.local, events=a.events))
     wm.to(dev); D = Data(wm, dirs, dev, seed=a.seed); wm._stack(); opt = torch.optim.Adam(wm.parameters(), lr=a.lr); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, a.steps, eta_min=a.lr * 0.05)
     if start and (out / "optimizer.pt").exists():
         opt.load_state_dict(torch.load(out / "optimizer.pt", map_location=dev))
@@ -132,7 +136,7 @@ def main():
             sch.step()
     M = wm.n_members
     for it in range(start, a.steps):
-        wm.net.train(); K = schedule(it, a.steps); B = {1: a.batch * 2, 4: a.batch, 8: a.batch // 2 + 32, 16: a.batch // 3 + 16}[K]; i0 = D.sample(M * B, K, rng); opt.zero_grad(set_to_none=True)
+        wm.net.train(); K = schedule(it, a.steps, a.kmax); B = {1: a.batch * 2, 4: a.batch, 8: a.batch // 2 + 32, a.kmax: a.batch // 5 + 8, 16: a.batch // 3 + 16}[K]; i0 = D.sample(M * B, K, rng); opt.zero_grad(set_to_none=True)
         L, log = losses(wm, D, i0, K); L.backward(); torch.nn.utils.clip_grad_norm_(wm.parameters(), 5.0); opt.step(); sch.step()
         if it % 250 == 0 or it == a.steps - 1:
             v = open_loop(wm, D, n=384, regime="contact"); rec = dict(it=it, K=K, loss=float(L), **log, t=time.time() - t0, val_contact={k: round(x["mean"], 2) for k, x in v.items()})

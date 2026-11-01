@@ -161,6 +161,12 @@ class SkillMPC:
             u.set_state_dict(saved); m = u.measure(); agg = aggregate_pairs(m)
             it = dict(wps=c["wps"], until=c["until"], jaw=c["jaw"], family=c["family"], expected=c["expected"], target_patch=c["target_patch"], meta=c["meta"], ticks=0, k=0, trail=[], actions=np.asarray(c["actions"]))
             th = []; ps = []; T = int(self.c.get("intent_timeout", INTENT_TIMEOUT.get(c["family"], 40))); q0_c = np.asarray(m["q"], float).copy(); p0_c = np.asarray(m["p"], float).copy(); n_rc = 0; env_c = False; fmax = 0.0
+            tl = None
+            if getattr(self, "traj", None) is not None:                           # practice: keep the tick-level trajectory of every labelled proposal for the world model
+                from opportunistic_play.contacts.extract import label_modes
+                from opportunistic_play.play.collector import EpisodeLog
+                from opportunistic_play.envs.robot_controller import DT
+                tl = EpisodeLog(self.obj); pv_ = agg; md_, cf_ = label_modes(None, agg, m["w"], DT); tl.add_state(m, agg, md_, cf_, 0)
             while it["ticks"] < T:
                 in_c = bool(agg["active"][PAIR_IDX["robot"]])
                 if it["wps"] is not None:
@@ -178,6 +184,8 @@ class SkillMPC:
                     if self.mask_jaw:
                         a[6] = 0.0
                     env.step(torch.as_tensor(a)[None]); m = u.measure(); agg = aggregate_pairs(m); it["ticks"] += 1
+                    if tl is not None:
+                        md_, cf_ = label_modes(pv_, agg, m["w"], DT); pv_ = agg; tl.add_action(a, "practice", "contact", 0.0); tl.add_state(m, agg, md_, cf_, it["ticks"])
                     it["touch_n"] = it.get("touch_n", 0) + 1 if bool(agg["active"][PAIR_IDX["robot"]]) else 0
                     th.append(float(self._err(wxyz_to_R(m["q"]), R_goal))); ps.append(np.asarray(m["p"], float))
                     n_rc += int(bool(agg["active"][PAIR_IDX["robot"]])); env_c = env_c or bool(agg["active"][PAIR_IDX["step"]]); fmax = max(fmax, float(robot_force(m)))
@@ -187,6 +195,8 @@ class SkillMPC:
             if not th:
                 th = [float(self._err(wxyz_to_R(m["q"]), R_goal))]; ps = [np.asarray(m["p"], float)]
             tha = np.asarray(th)[None]; pa = np.asarray(ps)[None]
+            if tl is not None and len(tl.actions) >= 8:
+                self.traj.append(dict(tl.arrays()))
             if getattr(self, "cf", None) is not None and c["meta"].get("theta") is not None:                  # practice: every simulated candidate becomes a record of the proposal distribution
                 from opportunistic_play.play.effect_library import THETA_KEYS
                 from opportunistic_play.common import R_to_wxyz
