@@ -112,7 +112,7 @@ def aggregate():
     M["final"] = {}
     groups = collections.defaultdict(list)                                     # final runs are stored per start (ours_s0, ours_s1): one row per method
     for d in sorted(x for x in (RES / "final").glob("*") if x.is_dir()) if (RES / "final").exists() else []:
-        groups[d.name.split("_s")[0]].append(d)
+        m_, s_ = d.name.split("_s"); groups[m_ if len(list(d.glob("*/*/eval.json"))) >= 160 else f"{m_}, start {s_} (unfinished)"].append(d)    # a partial start is its own row: pooled rows must compare the same trials
     for name, ds in groups.items():
         c = {f"{d.name}/{k}": v for d in ds for k, v in cells(d).items()}
         if c:
