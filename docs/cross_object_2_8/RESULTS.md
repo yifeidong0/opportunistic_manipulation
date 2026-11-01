@@ -23,7 +23,7 @@ The broader vision (translating dexterous demonstrations into contact strategies
 | run | success | 95 % CI | held | yaw 90 | yaw 180 | reorient | invalid | lost |
 |---|---|---|---|---|---|---|---|---|
 | final b0 train | 144/360 (40 %) | 35-45 % | 112 | 72/120 | 39/120 | 33/120 | 51 | 49 |
-| final b0 sealed | 26/60 (43 %) | 32-56 % | 25 | 10/20 | 6/20 | 10/20 | 2 | 11 |
+| final b0 sealed | 41/114 (36 %) | 28-45 % | 39 | 17/38 | 10/38 | 14/38 | 11 | 23 |
 | final ours train | 210/360 (58 %) | 53-63 % | 170 | 94/120 | 66/120 | 50/120 | 30 | 34 |
 | final ours sealed | 72/120 (60 %) | 51-68 % | 67 | 28/40 | 23/40 | 21/40 | 8 | 15 |
 | dev f_a_wm_old_proposals | 38/72 (53 %) | 41-64 % | 32 | 20/24 | 8/24 | 10/24 | 8 | 9 |

@@ -8,7 +8,7 @@ Written for a robotics PhD student deciding what to fix next. Numbers are from t
 |---|---|---|
 | Rolling objects leave the table | Cups in lying poses: PhysX has no rolling resistance, so a light touch sends them to the +-0.42 m limit. Even simulator ranking gets 0/4 on one cups yaw 180 cell | Not solved. Physics was not changed after the freeze. Sealed set has no cups, but it has a large can |
 | Thin tools | Fork 18/36 against apple 27/36 with the outcome model; simulator ranking 23/36 against 33/36 | Partly a proposal problem: small contact patch, pressing forces up to 250 N |
-| Flat objects that need a tilt | Side pushes cannot tip them, friction lets the object slide first. Rising pushes against the step work when the object is near the step and the tip direction points at it | Not solved in general: needs a yaw, then a push to the step, then a tip, which depth-2 chaining did not find |
+| Flat objects that need a tilt (corrected 2026-11-01: 2/48 at start 0 is one goal per object repeated over 8 tools; the same six objects reach 12/24 on starts 2 and 3, with the time fixes on) | Side pushes cannot tip them, friction lets the object slide first. Rising pushes against the step work when the object is near the step and the tip direction points at it | Not solved in general: needs a yaw, then a push to the step, then a tip, which depth-2 chaining did not find |
 | Yaw 180 out of time | Steady progress of 10-20 deg per decision, 8 decisions in 300 ticks | Improved by episodic memory |
 | Tips that pass through the goal | Oracle reorient 18 successes, part of them not held | Reported as the held rate |
 

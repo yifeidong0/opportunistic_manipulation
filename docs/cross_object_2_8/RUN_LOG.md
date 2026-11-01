@@ -28,3 +28,5 @@
 | 06:52 | Final start 0, frozen configuration: training objects 210/360 (58 %, CI 53-63), held 170; sealed objects 72/120 (60 %, CI 51-68), held 67; 38 invalid starts replaced, reported. Yaw 90 122/160, yaw 180 89/160, reorient 71/160. Flat objects needing a tilt fail almost always (mustard, pudding, foam brick, lego-a: 0/32 reorient); rolling cans and cups are lost (tomato soup 1/24). Dev rate 72 % was optimistic: selection effect plus a set without the hardest objects. |
 
 - 2026-11-01 08:53 post-freeze, training objects only: dev runs h_ens_s2 (frozen method with the world model retrained on the third play pass) and abl_no_memory, abl_no_rising, abl_no_arcs share the four evaluation slots with the final queue. OOD objects are not touched.
+
+| 09:35 | Correction: the flat-object reorient failure at final start 0 (2/48) is mostly one hard pose pair per object repeated over 8 tools, not a general inability. On starts 2 and 3 the same six objects reach 12/24, many within 50 ticks. Retrained world model s2 on the third play pass: 47/72 on the first dev suite against 52/72 for s1, no gain, s1 stays. Handwritten tilt subgoal changes almost no trial. |

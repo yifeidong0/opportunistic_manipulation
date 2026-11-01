@@ -223,8 +223,8 @@ class SkillMPC:
     def _progress(self, it, m, in_contact):
         if getattr(self, "is28", False) and self.c.get("servo", False) and (it["meta"].get("theta") or {}).get("arc"):
             self._servo(it, m)
-        wps = it["wps"]; tcp_R = wxyz_to_R(m["tcp_q"]); tk = it["meta"].get("touch_k")
-        while it["k"] < len(wps) - 1 and ((np.linalg.norm(wps[it["k"]][0] - m["tcp_p"]) < (0.006 if it["k"] == tk else 0.012) and (wps[it["k"]][1] * tcp_R.inv()).magnitude() < 0.15)
+        wps = it["wps"]; tcp_R = wxyz_to_R(m["tcp_q"]); tk = it["meta"].get("touch_k"); nn = int(it["meta"].get("n_nav", 0)) if self.c.get("fly_turn", False) else 0   # fly_turn: the tool keeps turning during free travel instead of waiting at a travel waypoint
+        while it["k"] < len(wps) - 1 and ((np.linalg.norm(wps[it["k"]][0] - m["tcp_p"]) < (0.006 if it["k"] == tk else 0.012) and (it["k"] < nn or (wps[it["k"]][1] * tcp_R.inv()).magnitude() < 0.15))
                                           or (it.get("touch_n", 0) >= 3 and tk is not None and it["k"] == tk)):
             it["k"] += 1
 

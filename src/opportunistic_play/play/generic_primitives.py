@@ -123,8 +123,10 @@ class GenericContactGenerator(CandidateGenerator):
         if th.get("face"):
             faces.sort(key=lambda f: f["name"] != th["face"])
         pre = None
+        least = bool(self.cfg.get("min_turn", False)) and not th.get("face")   # the roll about the approach axis does not change the contact point: take the one the tool reaches with the least turning
         for f in faces:
-            for psi in (th["psi"], th["psi"] + np.pi / 2, th["psi"] - np.pi / 2, th["psi"] + np.pi):
+            opts = []
+            for psi in ([th["psi"] + 2 * np.pi * i / 12 for i in range(12)] if least else (th["psi"], th["psi"] + np.pi / 2, th["psi"] - np.pi / 2, th["psi"] + np.pi)):
                 p0, R0 = self.g.tcp_from_face(f, s_w - STANDOFF * a_w, a_w, psi)
                 if R0.apply([0, 0, 1.0])[2] > -0.7:
                     continue                                              # the held tool points downward within ~45 deg: orientations the arm reaches (diagnostic: side faces at 55-60 deg tilt never reached)
@@ -133,9 +135,11 @@ class GenericContactGenerator(CandidateGenerator):
                     continue
                 if body_clearance(self.g.body, p0, R0, self.step) < -0.002:
                     continue
-                pre = (p0, R0, f, psi); break
-            if pre is not None:
-                break
+                opts.append((p0, R0, f, psi))
+                if not least:
+                    break
+            if opts:
+                pre = min(opts, key=lambda o: (o[1] * tcp_R.inv()).magnitude()); break
         if pre is None:
             return None
         pre_p, Rt, face, psi = pre

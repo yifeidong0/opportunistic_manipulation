@@ -285,12 +285,16 @@ class MPC28(SkillMPC):
 
 
     def _time_cost(self, cands, m):
-        """Expected time to the goal is the tool path of this primitive plus what remains: of two moves with the same predicted outcome the shorter one leaves more of the budget. Off when w_time = 0."""
+        """Expected time to the goal is the ticks of this primitive plus what remains: of two moves with the same predicted outcome the quicker one leaves more of the budget. Ticks per leg = the larger of travel and turning at the arm's measured rates. Off when w_time = 0."""
         w = float(self.c.get("w_time", 0.0))
         if w <= 0:
             return 0.0
-        L = np.array([float(np.linalg.norm(np.diff(np.stack([np.asarray(m["tcp_p"], float)] + [np.asarray(x[0], float) for x in c["wps"]]), axis=0), axis=1).sum()) if c["wps"] is not None else 0.0 for c in cands])
-        return w * (L - L.mean()) / max(float(L.std()), 1e-6)
+        T = np.zeros(len(cands)); p0 = np.asarray(m["tcp_p"], float); R0 = wxyz_to_R(m["tcp_q"])
+        for i, c in enumerate(cands):
+            p, Rr = p0, R0
+            for x in (c["wps"] or []):
+                T[i] += max(np.linalg.norm(np.asarray(x[0], float) - p) / 0.019, (x[1] * Rr.inv()).magnitude() / 0.095); p, Rr = np.asarray(x[0], float), x[1]
+        return w * (T - T.mean()) / max(float(T.std()), 1e-6)
 
     def _wm_cost(self, cands, m, A, Rg, th_now, c_):
         """Tick-level model cost of the proposals, from each proposal's pre-contact pose."""
@@ -370,7 +374,7 @@ def make_planner(policy, env, u, g, obj, tool, wm, library, planner, rng, mask, 
     if policy == "legacy":                                                 # labelled baseline: the Phase 2.7 hybrid planner with its brace prior and first-fixture branch, unchanged
         library.obj = obj; gen = GenericContactGenerator(g, obj, horizon=15, step=u.step_geometry(), rng=rng, lib=library)
         return SkillMPC(wm, g, gen, ContactArchive(obj), obj, u.step_geometry(), cfg=dict(LEGACY_27, **planner), rng=rng, mask_jaw=mask, mode="model", env=env, record=record)
-    gen = GenericContactGenerator(g, obj, horizon=int(planner.get("horizon", BASE["horizon"])), step=u.step_geometry(), rng=rng, lib=EffectLibrary(obj), cfg=dict(ms_choices=planner.get("ms_choices", [0.4, 0.6, 0.9]), p_fixture=planner.get("p_fixture", 0.5), L_rel=1.3, direct_nav=True, nav_turn=planner.get("nav_turn", True)))
+    gen = GenericContactGenerator(g, obj, horizon=int(planner.get("horizon", BASE["horizon"])), step=u.step_geometry(), rng=rng, lib=EffectLibrary(obj), cfg=dict(ms_choices=planner.get("ms_choices", [0.4, 0.6, 0.9]), p_fixture=planner.get("p_fixture", 0.5), L_rel=1.3, direct_nav=True, nav_turn=planner.get("nav_turn", True), min_turn=planner.get("min_turn", False)))
     mode = dict(sim="sim", oracle="oracle", hyb="model", model="model", lib="template", random="random", pom="pom")[policy]
     cfg = dict(planner)
     if policy == "model":

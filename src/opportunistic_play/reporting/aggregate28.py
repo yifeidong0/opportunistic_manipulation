@@ -81,7 +81,7 @@ def takeaways(M):
             T.append(f"Phase 2.7 hybrid, cells finished so far: {pc(B['train'])} on training objects, {pc(B['test'])} on OOD objects.")
         ob = a["by_obj"] | b["by_obj"]; hard = sorted(ob.items(), key=lambda x: x[1][0] / max(1, x[1][1]))[:3]; good = sorted(ob.items(), key=lambda x: -x[1][0] / max(1, x[1][1]))[:3]; nm = lambda s: s.split("_", 1)[1].replace("_", " "); T.append("Easiest objects: " + ", ".join(f"{nm(k)} {v[0]}/{v[1]}" for k, v in good) + ". Hardest: " + ", ".join(f"{nm(k)} {v[0]}/{v[1]}" for k, v in hard) + ".")
     T.append(f"On the same 72 dev trials, OURS reaches {pc(d.get(o))}, the Phase 2.7 hybrid {pc(d.get('f_b0_27_cube'))}, simulator ranking {pc(d.get('f_s_oracle'))}. The final rate is lower because the final set adds objects and tools that were not in the dev suite, and the dev winner is optimistically selected.")
-    T.append("Two failure classes dominate: flat objects that need a tilt, which side pushes cannot tip, and rolling cans and cups, which leave the table because the simulator has no rolling resistance.")
+    T.append("Two failure classes dominate: rolling cans and cups, which leave the table because the simulator has no rolling resistance, and hard reorientation goals. Each object has one reorientation goal per start, repeated over the 8 tools, so the six flat objects scored 2/48 on start 0 while the same objects reach 12/24 on starts 2 and 3.")
     return T
 
 
