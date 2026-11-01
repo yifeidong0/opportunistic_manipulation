@@ -1,0 +1,30 @@
+[
+ {
+  "name": "ours_s0",
+  "job": "jobs/p28_final_ours_s0.txt",
+  "parallel": 4,
+  "prefix": "p28_fi",
+  "min_free_gb": 7
+ },
+ {
+  "name": "b0_s0",
+  "job": "jobs/p28_final_b0_s0.txt",
+  "parallel": 4,
+  "prefix": "p28_fi",
+  "min_free_gb": 7
+ },
+ {
+  "name": "ours_s1",
+  "job": "jobs/p28_final_ours_s1.txt",
+  "parallel": 4,
+  "prefix": "p28_fi",
+  "min_free_gb": 7
+ },
+ {
+  "name": "b0_s1",
+  "job": "jobs/p28_final_b0_s1.txt",
+  "parallel": 4,
+  "prefix": "p28_fi",
+  "min_free_gb": 7
+ }
+]

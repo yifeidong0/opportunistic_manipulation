@@ -1,0 +1,49 @@
+{
+ "frozen": true,
+ "selected_from": {
+  "g_ens_pom_wm": [
+   0.7222222222222222,
+   0.6111111111111112,
+   72
+  ],
+  "g5_ens_h60": [
+   0.6527777777777778,
+   0.5555555555555556,
+   72
+  ],
+  "g3_h60": [
+   0.625,
+   0.5555555555555556,
+   72
+  ],
+  "g_d_wm_mem": [
+   0.6805555555555556,
+   0.5833333333333334,
+   72
+  ],
+  "g_o_ours": [
+   0.625,
+   0.5694444444444444,
+   72
+  ]
+ },
+ "dev_run": "g_ens_pom_wm",
+ "policy": "pom",
+ "planner": {
+  "candidates": 24,
+  "frac_arc": 0.7,
+  "frac_chain": 0.0,
+  "frac_direct": 0.0,
+  "w_library": 0.0,
+  "w_chain": 0.0,
+  "mem": true,
+  "rising": true,
+  "w_wm": 0.5
+ },
+ "checkpoint": "results/oplay28/wm/s1",
+ "library": null,
+ "pom": "results/oplay28/pom/f1",
+ "starts": [
+  "0"
+ ]
+}

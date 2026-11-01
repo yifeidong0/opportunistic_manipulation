@@ -1,0 +1,12 @@
+{
+ "frozen": true,
+ "baseline": true,
+ "label": "Phase 2.7 hybrid, cube library and model",
+ "policy": "legacy",
+ "planner": {},
+ "checkpoint": "results/oplay25/wm/w40",
+ "library": "results/oplay28/lib/l40_paths.txt",
+ "starts": [
+  "0"
+ ]
+}
