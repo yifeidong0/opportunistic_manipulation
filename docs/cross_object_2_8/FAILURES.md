@@ -25,3 +25,7 @@ Written for a robotics PhD student deciding what to fix next. Numbers are from t
 | Quasi-static contact model as input | Accurate on gentle side pushes, no gain in decision regret |
 | Tree boosting, listwise ranking loss | Same regret as the plain outcome model |
 | Risk-neutral scoring, stronger memory trust | 38/72 and 40/72 vs 42/72 |
+
+## Post-freeze exploration on training objects
+
+Handwritten yaw, push to the step, rising push (`tilt_plan`, labelled variant, off in the frozen method): tried on two trials of flat objects, both failed. Yaw contacts shift the object by several centimetres, so it leaves the span of the step, and the approach push turns it again; the 300-tick budget runs out. Two trials are a smoke test, not a measurement.
