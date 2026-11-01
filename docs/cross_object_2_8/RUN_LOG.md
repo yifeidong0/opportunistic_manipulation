@@ -34,3 +34,5 @@
 | 10:51 | Dev suite 2 (final-like), 46 shared trials: frozen 21, turning during travel 21, plus least-turn 21, plus time cost 23, simulator ranking of the same proposals 34 (74 %, held 26). Earlier partial reading that ranking could not reach 70 % was wrong: on objects outside the first dev suite the ranking gap is large. Gentle contact: no gain (rolling test 6, 4, 4 of 23; simulator 6 vs 3 of 11), dropped. |
 
 | 11:25 | Why simulator ranking wins: 28-30 % of the primitives our ranker picks stall before reaching the object (no gain), against 10 % for simulator ranking; the outcome model has no arm information. Capacity is not the limit: 1024 wide, 30k steps gives the same regret. |
+
+| 11:50 | Dev suite 2, 90 trials: frozen 38, speed fixes 41, kinematic filter 44, both 47, simulator ranking 66. Stalls before contact fall from 28-30 % to 7-11 %. Practice round p5 started: the learned planner drives and every proposal is labelled in simulation. |
