@@ -1,0 +1,4 @@
+p2b_rung_a0 8G -- bash scripts/v2/wm_rung.sh a0 --steps 8000
+p2b_rung_a1 8G -- bash scripts/v2/wm_rung.sh a1 --steps 8000 --local
+p2b_rung_a2 8G -- bash scripts/v2/wm_rung.sh a2 --steps 8000 --local --events
+p2b_rung_a3 8G -- bash scripts/v2/wm_rung.sh a3 --steps 8000 --local --events --kmax 30

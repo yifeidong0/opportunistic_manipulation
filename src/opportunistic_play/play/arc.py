@@ -21,8 +21,8 @@ def pivot_for(obj, Rc, p, u_w, probe=np.radians(10.0), step=None):
     if len(S) > 16:
         S = S[np.linspace(0, len(S) - 1, 16).astype(int)]
     cand = [np.array([com[0], com[1], z0])] + list(S); bc = bh = None
-    if step is not None:
-        bc = np.asarray(step["center"], float); bh = np.asarray(step["half"], float); q_ = np.clip(W, bc - bh, bc + bh); d = np.linalg.norm(q_ - W, axis=1)
+    for box in ([] if step is None else step if isinstance(step, (list, tuple)) else [step]):
+        bc = np.asarray(box["center"], float); bh = np.asarray(box["half"], float); q_ = np.clip(W, bc - bh, bc + bh); d = np.linalg.norm(q_ - W, axis=1)
         cand += list(q_[np.argsort(d)[:6]][d[np.argsort(d)[:6]] < 0.02])
     Rp = R.from_rotvec(np.asarray(u_w) * probe); best = None
     for q in cand:

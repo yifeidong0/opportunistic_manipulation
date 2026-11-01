@@ -205,6 +205,12 @@ class MPC28(SkillMPC):
                     th["arc"] = dict(th["arc"], Phi=float(th["arc"]["Phi"]) * best[1])
                 if best[0] < th_now - 3.0:
                     add(th, "mem", None, dict(mem_err=best[0], v=best[0]))
+        if getattr(self, "p_goal", None) is not None:                          # a position target: straight pushes along the required displacement, from the same contact sampler
+            from opportunistic_play.play.arc import rising_push
+            com = p + Rc.apply(np.asarray(self.obj.hull.center_mass, float)); d = (np.asarray(self.p_goal, float) - com[:len(self.p_goal)])[:2]; n_ = float(np.linalg.norm(d))
+            if n_ > 0.02:
+                for t in rising_push(self.obj, Rc, p, np.array([d[0] / n_, d[1] / n_, 0.0]), rng, n=max(2, K // 3), zmin=0.2):
+                    add(dict(t, L=float(min(0.16, n_ + 0.02))), "push")
         if float(self.c.get("frac_arc", 0.0)) > 0:
             n = 0; lim = int(round(K * float(self.c["frac_arc"])))
             for th in self._arc_pool(m, Rc, R_goal, rv_w, lim, rng):
@@ -281,7 +287,10 @@ class MPC28(SkillMPC):
                 ro = self._rollout_core(state_from_measure(m, agg, modes, self.g, self.step_geom, eff_index), core, tp0, tR0)
         th = goal_error_deg(ro["cube_R"], Rg)
         if self.mode == "model" and self.c["risk_mode"] == "cvar" and "cube_R_members" in ro:
-            thm = goal_error_deg(ro["cube_R_members"], Rg); Jm = stage_cost(thm, ro["cube_p_members"], c_); n_w = max(1, int(round(self.c["cvar_frac"] * Jm.shape[0]))); J = np.sort(Jm, 0)[-n_w:].mean(0)
+            thm = goal_error_deg(ro["cube_R_members"], Rg)
+        if getattr(self, "p_goal", None) is not None:
+            g = np.asarray(self.p_goal, float); thm = thm + 600.0 * np.linalg.norm(ro["cube_p_members"][..., :len(g)] - g, axis=-1)
+        Jm = stage_cost(thm, ro["cube_p_members"], c_); n_w = max(1, int(round(self.c["cvar_frac"] * Jm.shape[0]))); J = np.sort(Jm, 0)[-n_w:].mean(0)
         else:
             J = stage_cost(th, ro["cube_p"], c_)
         J = J + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1 + self.c["w_noprog"] * (th.min(1) > th_now - self.c["noprog_deg"]) * (Jv > th_now / 30.0 - 0.05)
@@ -345,7 +354,10 @@ class MPC28(SkillMPC):
                 core[i] = A[i]; tp0[i] = m["tcp_p"]; tR0[i] = wxyz_to_R(m["tcp_q"]).as_matrix()
         if self.mask_jaw:
             core[..., 6] = 0.0
-        ro = self.wm.rollout_core(self.wm.state_from_measure(m, self.step_geom), core, tp0, tR0); thm = goal_error_deg(ro["cube_R_members"], Rg); Jm = stage_cost(thm, ro["cube_p_members"], c_); n_w = max(1, int(round(self.c["cvar_frac"] * Jm.shape[0])))
+        ro = self.wm.rollout_core(self.wm.state_from_measure(m, self.step_geom), core, tp0, tR0); thm = goal_error_deg(ro["cube_R_members"], Rg)
+        if getattr(self, "p_goal", None) is not None:
+            g = np.asarray(self.p_goal, float); thm = thm + 600.0 * np.linalg.norm(ro["cube_p_members"][..., :len(g)] - g, axis=-1)
+        Jm = stage_cost(thm, ro["cube_p_members"], c_); n_w = max(1, int(round(self.c["cvar_frac"] * Jm.shape[0])))
         return np.sort(Jm, 0)[-n_w:].mean(0) + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1
 
     def _chain_pom(self, cands, m, Rc, com, R_goal, rv, dp, pm, cv, J, th_now):
@@ -411,10 +423,11 @@ def make_planner(policy, env, u, g, obj, tool, wm, library, planner, rng, mask, 
     if policy == "legacy":                                                 # labelled baseline: the Phase 2.7 hybrid planner with its brace prior and first-fixture branch, unchanged
         library.obj = obj; gen = GenericContactGenerator(g, obj, horizon=15, step=u.step_geometry(), rng=rng, lib=library)
         return SkillMPC(wm, g, gen, ContactArchive(obj), obj, u.step_geometry(), cfg=dict(LEGACY_27, **planner), rng=rng, mask_jaw=mask, mode="model", env=env, record=record)
-    gen = GenericContactGenerator(g, obj, horizon=int(planner.get("horizon", BASE["horizon"])), step=u.step_geometry(), rng=rng, lib=EffectLibrary(obj), cfg=dict(ms_choices=planner.get("ms_choices", [0.4, 0.6, 0.9]), p_fixture=planner.get("p_fixture", 0.5), L_rel=1.3, direct_nav=True, nav_turn=planner.get("nav_turn", True), min_turn=planner.get("min_turn", False), gentle=planner.get("gentle", 1.0)))
+    sg = (u.fixture_geometry() if planner.get("fixture_set") else u.step_geometry()) if u.fixture_specs else None
+    gen = GenericContactGenerator(g, obj, horizon=int(planner.get("horizon", BASE["horizon"])), step=sg, rng=rng, lib=EffectLibrary(obj), cfg=dict(ms_choices=planner.get("ms_choices", [0.4, 0.6, 0.9]), p_fixture=planner.get("p_fixture", 0.5), L_rel=1.3, direct_nav=True, nav_turn=planner.get("nav_turn", True), min_turn=planner.get("min_turn", False), gentle=planner.get("gentle", 1.0)))
     mode = dict(sim="sim", oracle="oracle", hyb="model", model="model", lib="template", random="random", pom="pom", wm="wm")[policy]
     cfg = dict(planner)
     if policy == "model":
         cfg["w_library"] = 0.0; cfg["w_chain"] = 0.0
     model = SimOracleModel(env, obj) if mode in ("sim", "oracle") else wm
-    return MPC28(model, g, gen, ContactArchive(obj), obj, u.step_geometry(), lib=library, cfg=cfg, pom=pom, rng=rng, mask_jaw=mask, mode=mode, env=env, record=record)
+    return MPC28(model, g, gen, ContactArchive(obj), obj, sg, lib=library, cfg=cfg, pom=pom, rng=rng, mask_jaw=mask, mode=mode, env=env, record=record)

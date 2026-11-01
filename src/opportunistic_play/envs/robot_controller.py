@@ -73,8 +73,8 @@ def body_clearance(body_tcp: np.ndarray, tcp_p, tcp_R: R, step=None) -> float:
     """Minimum signed clearance of effector body points above the table (and outside the step box if present)."""
     P = tcp_R.apply(body_tcp) + np.asarray(tcp_p)
     clr = float(P[:, 2].min())
-    if step is not None:
-        d = np.abs(P - step["center"]) - step["half"]
+    for box in ([] if step is None else step if isinstance(step, (list, tuple)) else [step]):
+        d = np.abs(P - box["center"]) - box["half"]
         inside = (d < 0).all(1)
         if inside.any():
             clr = min(clr, float(-np.min(np.abs(d[inside]).min(1))))

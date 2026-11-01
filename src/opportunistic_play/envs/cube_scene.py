@@ -229,7 +229,7 @@ class OPlayCubeEnv(BaseEnv):
             else:
                 continue
             other = names[oi]; other = other.split("_", 1)[1] if other.startswith("scene-") else other
-            pair = "table" if other == "table" else ("step" if other == "step" else "robot")
+            pair = "table" if other == "table" else ("step" if other == "step" or other.startswith("fx_") else "robot")
             ob = ct.bodies[oi]
             try:
                 ov = np.asarray(ob.linear_velocity, float); ow = np.asarray(ob.angular_velocity, float); op = np.asarray(ob.pose.p, float)

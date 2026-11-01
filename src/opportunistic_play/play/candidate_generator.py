@@ -79,8 +79,8 @@ class CandidateGenerator:
             Rf = R.from_rotvec(ang * f) * tcp_R; Pw = Rf.apply(B) + (tcp_p + f * (pre_p - tcp_p))
             if Pw[:, 2].min() < TABLE_CLEARANCE_NAV:
                 return False
-            if self.step is not None:
-                d = np.abs(Pw - self.step["center"]) - np.asarray(self.step["half"]) - margin
+            for box in ([] if self.step is None else self.step if isinstance(self.step, (list, tuple)) else [self.step]):
+                d = np.abs(Pw - box["center"]) - np.asarray(box["half"]) - margin
                 if (d < 0).all(1).any():
                     return False
             Pb = Rc.inv().apply(Pw - p)
@@ -207,11 +207,14 @@ class CandidateGenerator:
 
     def _step_dir(self, p_c):
         """Horizontal unit vector from the cube centre to the nearest point of the step box and the distance (None without a step)."""
-        if self.step is None:
+        if not self.step:
             return None, None
-        c, hf = np.asarray(self.step["center"]), np.asarray(self.step["half"])
-        q = np.clip(p_c, c - hf, c + hf); v = q - p_c; v[2] = 0.0; d = float(np.linalg.norm(v))
-        return (v / d if d > 1e-6 else None), d
+        best = None
+        for box in (self.step if isinstance(self.step, (list, tuple)) else [self.step]):
+            c, hf = np.asarray(box["center"]), np.asarray(box["half"]); q = np.clip(p_c, c - hf, c + hf); v = q - p_c; v[2] = 0.0; d = float(np.linalg.norm(v))
+            if best is None or d < best[1]:
+                best = ((v / d if d > 1e-6 else None), d)
+        return best
 
     def env_push(self, m, archive=None):
         """Push the cube toward the step so that it touches / climbs the fixture (expected: environment contact, tilted poses)."""

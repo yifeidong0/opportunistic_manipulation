@@ -40,10 +40,10 @@ def settle(env, u, max_ticks=60, need=3):
     return False, max_ticks
 
 
-def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", "yaw180", "reorient"), planner=None, wm=None, library=None, max_actions=300, video_every=0, seed=0, record=0, verbose=True, split=None, cam=None, pom=None, trials=None, cf=None, deadline=None, traj=None):
+def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", "yaw180", "reorient"), planner=None, wm=None, library=None, max_actions=300, video_every=0, seed=0, record=0, verbose=True, split=None, cam=None, pom=None, trials=None, cf=None, deadline=None, traj=None, fixtures=None, no_fixture=False):
     from opportunistic_play.planning.mpc28 import make_planner
     split = split or json.loads(SPLIT.read_text()); out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
-    env = make_env(tool, step=True, render=video_every > 0, step_spec=STEP_SPEC, object_spec=object_spec(split, asset)); u = env.unwrapped
+    env = make_env(tool, step=not no_fixture, render=video_every > 0, step_spec=STEP_SPEC, object_spec=object_spec(split, asset), fixtures=fixtures); u = env.unwrapped
     g = EffectorGeometry(tool); obj = u.obj; mask = g.fixed_aperture is not None
     if wm is not None and hasattr(wm, "set_object"):
         wm.set_object(obj)
@@ -56,7 +56,7 @@ def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", 
         settled, n_settle = settle(env, u); m = u.measure(); Rs = wxyz_to_R(m["q"])
         R_goal = R.from_rotvec(tr["rotvec_goal_w"]) * Rs; th0 = geodesic_deg(Rs, R_goal)
         pl = make_planner(policy, env, u, g, obj, tool, wm, library, planner or {}, rng=np.random.default_rng(seed * 1000 + 7 * dict(yaw90=0, yaw180=1, reorient=2).get(tr["goal"], 3) + int(tr["k"])), mask=mask, record=ti < record, pom=pom)
-        pl.cf = cf; pl.traj = traj; pl.reset(); safety = SafetyMonitor(); safety.reset(); agg = aggregate_pairs(m); modes, _ = label_modes(None, agg, m["w"], DT); prev = agg
+        pl.cf = cf; pl.traj = traj; pl.p_goal = tr.get("p_goal"); pl.reset(); safety = SafetyMonitor(); safety.reset(); agg = aggregate_pairs(m); modes, _ = label_modes(None, agg, m["w"], DT); prev = agg
         th_hist = [th0]; hold = hold15 = 0; t30 = t15 = None; reason = None; frames = []; n_act = 0; plan_time = []; first_contact = None; peak_f = 0.0
         drifted = False; p_start = np.asarray(m["p"], float).copy(); q_hist = [m["q"].tolist()]; p_hist = [m["p"].tolist()]; tcp_hist = [m["tcp_p"].tolist()]; no_contact_success = False; contact_ticks = 0; env_ticks = 0
         while n_act < max_actions and settled:
@@ -74,6 +74,8 @@ def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", 
                 if first_contact is None and any(c["pair"] == "robot" for c in m["contacts"]):
                     first_contact = n_act                                        # any measured robot-object contact, however light
                 supported = any(c["pair"] in ("table", "step") for c in m["contacts"]) and abs(m["p"][0]) < 0.4 and abs(m["p"][1]) < 0.4
+                if tr.get("p_goal") is not None:                                 # a goal with a position: the centre of mass must also be within 3 cm
+                    com_ = np.asarray(m["p"], float) + wxyz_to_R(m["q"]).apply(np.asarray(obj.hull.center_mass, float)); supported = supported and float(np.linalg.norm(com_[:len(tr["p_goal"])] - np.asarray(tr["p_goal"], float))) <= 0.03
                 hold = hold + 1 if (th <= 30.0 and supported) else 0; hold15 = hold15 + 1 if (th <= 15.0 and supported) else 0
                 if hold >= 3 and t30 is None:
                     if first_contact is None:

@@ -150,6 +150,13 @@ class SkillMPC:
     def _err(self, Rc, R_goal):
         return float(geodesic_deg(Rc, R_goal))
 
+    def _goal_err(self, m, Rc, R_goal):
+        """Distance to the goal in degrees; a position target, when the goal has one, adds through GoalSpec.deg_per_m."""
+        e = float(geodesic_deg(Rc, R_goal)); g = getattr(self, "p_goal", None)
+        if g is not None:
+            com = np.asarray(m["p"], float) + Rc.apply(np.asarray(self.obj.hull.center_mass, float)); e += 600.0 * float(np.linalg.norm(com[:len(g)] - np.asarray(g, float)))
+        return e
+
     def _oracle_closed_loop(self, cands, R_goal):
         """DIAGNOSTIC upper bound: execute every candidate as a closed-loop intention in the live simulator from the saved state (same rules
         as the real execution), score the realised reach-and-hold cost, restore the state. Returns per-candidate cost and error traces."""
@@ -248,7 +255,7 @@ class SkillMPC:
 
     def _plan(self, m, agg, modes, R_goal: R, eff_index=0):
         from opportunistic_play.contacts.extract import PAIR_IDX
-        E = self.c["execute"]; Rc = wxyz_to_R(m["q"]); th_now = geodesic_deg(Rc, R_goal)
+        E = self.c["execute"]; Rc = wxyz_to_R(m["q"]); th_now = self._goal_err(m, Rc, R_goal)
         in_c = bool(agg["active"][PAIR_IDX["robot"]])
         at_rest = np.linalg.norm(m["w"]) < 0.3 and np.linalg.norm(m["v"]) < 0.02
         it = self.intent
