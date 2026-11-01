@@ -76,9 +76,9 @@ def takeaways(M):
     """Page takeaways, every number read from the measured results."""
     d = M["dev"]; pc = lambda t: f"{t['k']}/{t['n']} ({round(100 * t['k'] / t['n'])} %)" if t and t["n"] else "not run"; o = M.get("config", {}).get("dev_run", "g_ens_pom_wm"); T = []; F = M["final"].get("ours"); B = M["final"].get("b0")
     if F:
-        a, b = F["train"], F["test"]; T.append(f"Final evaluation, finished cells: {pc(a)} on the 15 training objects and {pc(b)} on the 5 sealed objects. Plan targets: 70 % and 60 %; the 75 % stop target is not reached.")
+        a, b = F["train"], F["test"]; T.append(f"Final evaluation, finished cells: {pc(a)} on the 15 training objects and {pc(b)} on the 5 unseen (OOD) objects. Plan targets: 70 % and 60 %; the 75 % stop target is not reached.")
         if B and B["train"]["n"]:
-            T.append(f"Phase 2.7 hybrid on the same finished trials: {pc(B['train'])} on training objects, {pc(B['test'])} on sealed objects.")
+            T.append(f"Phase 2.7 hybrid, cells finished so far: {pc(B['train'])} on training objects, {pc(B['test'])} on OOD objects.")
         ob = a["by_obj"] | b["by_obj"]; hard = sorted(ob.items(), key=lambda x: x[1][0] / max(1, x[1][1]))[:3]; good = sorted(ob.items(), key=lambda x: -x[1][0] / max(1, x[1][1]))[:3]; nm = lambda s: s.split("_", 1)[1].replace("_", " "); T.append("Easiest objects: " + ", ".join(f"{nm(k)} {v[0]}/{v[1]}" for k, v in good) + ". Hardest: " + ", ".join(f"{nm(k)} {v[0]}/{v[1]}" for k, v in hard) + ".")
     T.append(f"On the same 72 dev trials, OURS reaches {pc(d.get(o))}, the Phase 2.7 hybrid {pc(d.get('f_b0_27_cube'))}, simulator ranking {pc(d.get('f_s_oracle'))}. The final rate is lower because the final set adds objects and tools that were not in the dev suite, and the dev winner is optimistically selected.")
     T.append("Two failure classes dominate: flat objects that need a tilt, which side pushes cannot tip, and rolling cans and cups, which leave the table because the simulator has no rolling resistance.")

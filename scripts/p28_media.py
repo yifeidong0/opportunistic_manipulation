@@ -33,7 +33,7 @@ def clip(x, tag):
     w = web_video(pv, out / f"{name}.mp4", max_w=860)
     if not w:
         return None
-    p = poster(w, out / f"{name}.jpg", t=1.0); g = dict(yaw90="yaw 90", yaw180="yaw 180", reorient="reorient")[x["goal"]]; st = f"success at tick {x['t']}" if x["ok"] else (x["reason"] or "out of time").replace("cube_lost", "object lost"); return dict(src=f"assets/videos/{w.name}", poster=f"assets/videos/{p.name}" if p else None, tag=tag, cap=f"{'sealed: ' if x['sealed'] else ''}{short(x['obj'])}, {short(x['tool'])}, {g}: {st}" + (f", fixture contact {x['env']} ticks" if x["env"] else "") + ("" if x["ok"] else f", best {x['best']:.0f} deg"))
+    p = poster(w, out / f"{name}.jpg", t=1.0); g = dict(yaw90="yaw 90", yaw180="yaw 180", reorient="reorient")[x["goal"]]; st = f"success at tick {x['t']}" if x["ok"] else (x["reason"] or "out of time").replace("cube_lost", "object lost"); return dict(src=f"assets/videos/{w.name}", poster=f"assets/videos/{p.name}" if p else None, tag=tag, cap=f"{'OOD: ' if x['sealed'] else ''}{short(x['obj'])}, {short(x['tool'])}, {g}: {st}" + (f", fixture contact {x['env']} ticks" if x["env"] else "") + ("" if x["ok"] else f", best {x['best']:.0f} deg"))
 
 
 Ok = [x for x in T if x["ok"] and x["held"] and (x["t"] or 0) >= 16 and not x["nc"]]; Bad = [x for x in T if not x["ok"]]; Pass = [x for x in T if x["ok"] and not x["held"]]; M = json.load(open(site / "data" / "media.json")) if (site / "data" / "media.json").exists() else {}

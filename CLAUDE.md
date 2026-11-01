@@ -114,3 +114,14 @@ Revise the report if any answer is no.
 - Research milestones are isolated by branch: before starting a new phase, commit all results, docs and methods of the previous phase,
   then `git checkout -b <month>_<day>_<topic>` (e.g. `oct_30_cross_effector_wm`) and continue there. Running jobs of the previous phase
   keep working from their already-imported code; new code must stay backward compatible with their checkpoints and logs until they finish.
+
+## Every stage: goal bar, self-improvement, general pipeline (added 2026-11-01, standing rule)
+- Each stage states a measurable goal bar before it starts (for example success on training objects and on unseen objects, with the
+  evaluation set). Keep working until the bar is met or the stage deadline passes; then report honestly which bar was missed and by how much.
+- Self-improve: after each evaluation, read the failures, form a cause, change the method, re-measure on dev data, keep what wins, record
+  what lost. Repeat without waiting to be asked.
+- General pipeline only: every change must work in principle for other objects, tasks, tools and environment fixtures. No object, tool, task
+  or fixture names or special cases in selection or planning code. A fix earns its place by a physical or statistical reason that holds beyond
+  the current benchmark, not by raising one cell.
+- Unseen-object bars count only on objects that never influenced the method. Once an unseen set has been evaluated, a changed method needs a
+  new unseen set for a new claim; the old set's number stays on record as it was.

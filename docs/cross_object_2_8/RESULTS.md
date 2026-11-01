@@ -4,7 +4,7 @@ Written for a robotics PhD student deciding what to implement, what to stop and 
 
 ## 1. Executive verdict
 
-**The direction is promising, and the 75 % stop target is not reached on the frozen evaluation so far.** Final evaluation, finished cells: training objects 210/360 (58 %, 95 % CI 53-63 %), sealed objects 72/120 (60 %, 95 % CI 51-68 %). Plan targets: 70 % on training objects (not met), 60 % on sealed objects (met). Same trials, Phase 2.7 hybrid on training objects: 16/30 (53 %, 95 % CI 36-70 %); difference +5 points.
+**The direction is promising, and the 75 % stop target is not reached on the frozen evaluation so far.** Final evaluation, finished cells: training objects 210/360 (58 %, 95 % CI 53-63 %), OOD objects 72/120 (60 %, 95 % CI 51-68 %). Plan targets: 70 % on training objects (not met), 60 % on OOD objects (met). Same trials, Phase 2.7 hybrid on training objects: 144/360 (40 %, 95 % CI 35-45 %); difference +18 points.
 
 - **Biggest novelty threat:** contact-mode planners (HiDex, CMGMP) and large point-flow world models (PointWorld) already cover contact-rich planning and cross-embodiment prediction. What this phase adds is held-object tools across unseen target objects from play data, and that claim rests on the sealed row above.
 - **Main implementation risk:** ranking. Simulator ranking on the dev suite gives 56/72 (78 %, 95 % CI 67-86 %), the combined learned ranker 52/72 (72 %, 95 % CI 61-81 %). The remaining gap is model quality, since a 1.5 mm path offset changes the outcome by only about 4 deg.
@@ -12,7 +12,7 @@ Written for a robotics PhD student deciding what to implement, what to stop and 
 
 ## 2. Research question
 
-Hypothesis: a planner that ranks generic contact primitives with models trained from play on 15 objects reaches at least 60 % success on 5 sealed objects and at least 70 % on training objects, with no object, tool or goal-class rule. It fails if the sealed rate stays within noise of the Phase 2.7 hybrid.
+Hypothesis: a planner that ranks generic contact primitives with models trained from play on 15 objects reaches at least 60 % success on 5 unseen (OOD) objects and at least 70 % on training objects, with no object, tool or goal-class rule. It fails if the sealed rate stays within noise of the Phase 2.7 hybrid.
 
 The broader vision (translating dexterous demonstrations into contact strategies a simple robot can execute) is not tested here.
 
@@ -22,7 +22,8 @@ The broader vision (translating dexterous demonstrations into contact strategies
 
 | run | success | 95 % CI | held | yaw 90 | yaw 180 | reorient | invalid | lost |
 |---|---|---|---|---|---|---|---|---|
-| final b0 train | 16/30 (53 %) | 36-70 % | 16 | 8/10 | 7/10 | 1/10 | 1 | 2 |
+| final b0 train | 144/360 (40 %) | 35-45 % | 112 | 72/120 | 39/120 | 33/120 | 51 | 49 |
+| final b0 sealed | 26/60 (43 %) | 32-56 % | 25 | 10/20 | 6/20 | 10/20 | 2 | 11 |
 | final ours train | 210/360 (58 %) | 53-63 % | 170 | 94/120 | 66/120 | 50/120 | 30 | 34 |
 | final ours sealed | 72/120 (60 %) | 51-68 % | 67 | 28/40 | 23/40 | 21/40 | 8 | 15 |
 | dev f_a_wm_old_proposals | 38/72 (53 %) | 41-64 % | 32 | 20/24 | 8/24 | 10/24 | 8 | 9 |
@@ -95,7 +96,7 @@ Citations are carried over from the verified surveys in `docs/oct29/related_work
 3. Treat flat-object tilts as the next research problem: compare learned chaining with a labelled pose-graph variant.
 4. Decide what rolling objects mean for the benchmark before tuning further. Reasons: they are the largest failure class and they depend on a simulator property.
 
-Success criteria: 75 % on training objects and 60 % on sealed-style objects, on a new sealed set.
+Success criteria: 75 % on training objects and 60 % on OOD objects, on a new unseen set.
 
 ## 7. Decisive experiments
 
@@ -103,12 +104,12 @@ Success criteria: 75 % on training objects and 60 % on sealed-style objects, on 
 |---|---|---|---|---|
 | Retrain W28-S on play with rising pushes | Frozen 2.8 | Same dev trials | Reorient success, held rate | Go if at least 15 points on reorient at n = 72 |
 | Pose-graph subgoals, labelled variant | Frozen 2.8 | Without subgoals | Flat-object reorient | Go if flat objects exceed 50 % |
-| Rolling resistance in the simulator | Frozen physics | Same trials | Cups success | Only if declared before a new sealed run |
+| Rolling resistance in the simulator | Frozen physics | Same trials | Cups success | Only if declared before a new OOD run |
 | Thin-tool contact sampling | Frozen 2.8 | Apple row | Fork success | Go if the fork gap falls below 10 points |
 
 ## 8. Action plan
 
-Do next: the first two experiments, then a new sealed object set. Sealed objects of this phase are used.
+Do next: the first two experiments, then a new unseen object set. The OOD objects of this phase have had their one evaluation.
 
 Do not build yet: larger candidate pools, deeper chaining over the current models, closed-loop arc servo, or more outcome-model capacity. Each was measured without gain.
 
