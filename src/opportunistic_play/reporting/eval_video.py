@@ -74,7 +74,7 @@ def render(eval_dir: Path, trial: int, out: Path | None = None, fps: int = 5):
     obj = object_for_eval(eval_dir, e)
     frames = imageio.mimread(t["video"], memtest=False); ve = int(t.get("video_every", 2)); q = np.array(t["q_hist"]); th = np.array(t["th_hist"])
     Rg = wxyz_to_R(t["q_goal"]).as_matrix(); n = len(frames); T = len(th) - 1
-    out = out or eval_dir / "video" / f"trial{trial:02d}_{t['goal_class']}_panel.mp4"
+    out = out or eval_dir / "video" / f"trial{trial:02d}_{t.get('goal_class', t.get('goal'))}_panel.mp4"
     writer = imageio.get_writer(out, fps=fps, codec="libx264", quality=7); h = frames[0].shape[0]
     zs = np.array([wxyz_to_R(qq).as_matrix()[:, 2] for qq in q])          # body +z axis in world over time
     xs = np.array([wxyz_to_R(qq).as_matrix()[:, 0] for qq in q])          # body +x axis (shows yaw)
