@@ -43,8 +43,8 @@ def _object_override(cfg, a):
             cfg["object"] = dict(kind="box", size=sz, mass=cfg.get("object", {}).get("mass", 0.1), name="box_%dx%dx%d" % tuple(int(round(1000 * v)) for v in sz))
         elif kind == "split":                                                # Phase 2.8: frozen object with its physically screened stable poses
             from opportunistic_play.common import split_file
-            sp = json.loads(split_file().read_text())
-            cfg["object"] = dict(kind="mesh", asset=arg, name=arg, stable=sp["objects"][arg]["poses"])
+            sp = json.loads(split_file().read_text()); base, _, sc = arg.partition("@")
+            cfg["object"] = dict(kind="mesh", asset=base, name=arg, stable=sp["objects"][base]["poses"]) if not sc else dict(kind="mesh", asset=base, name=arg, scale=[float(v) for v in sc.split(",")])    # a stretched training object: new geometry for the world model, never a benchmark target
         else:
             cfg["object"] = dict(kind="mesh", asset=arg, name=arg)
     if getattr(a, "fixtures", None):

@@ -23,7 +23,7 @@ class Data:
         from opportunistic_play.objects import ObjectModel
         arr = {k: [] for k in KEYS}; A = []; act = []; F = []; MD = []; oid = []; tid = []; left = []; ep = []; val = []; pair = []; pairs = {}; n_ep = 0; objs = {}
         for d in map(Path, dirs):
-            idx = json.loads((d / "index.json").read_text()); spec = idx["manifest"]["object_spec"]; key = spec.get("asset", spec.get("name"))
+            idx = json.loads((d / "index.json").read_text()); spec = idx["manifest"]["object_spec"]; key = spec.get("name") if spec.get("scale") else spec.get("asset", spec.get("name"))
             if key not in objs:
                 objs[key] = ObjectModel.from_spec(spec)
             o = wm.add_object(key, objs[key]); com_b = np.asarray(wm.O["com"][o], float)
