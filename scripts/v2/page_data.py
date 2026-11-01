@@ -14,7 +14,7 @@ def load(r):
         for x in json.load(open(f))["trials"]:
             D[(p[-4], p[-3], p[-2], x["goal"], x["k"])] = x
     return D
-RUNS = [("o1", "Baseline: simulator dynamics + MPC (privileged upper bound)"), ("w_a0", "Ours: world model + MPC"), ("f_hyb_old", "Baseline: previous hybrid, old models"), ("f_rand", "Baseline: random proposal choice")]; dev = {}; T = {r: load(r) for r, _ in RUNS}
+RUNS = [("o1", "Baseline: simulator dynamics + MPC (privileged upper bound)"), ("w_a0", "Ours: world model + MPC"), ("h2_a0", "Ours: world model 75 % + outcome model 25 %"), ("f_hyb_old", "Baseline: previous hybrid, old models"), ("f_rand", "Baseline: random proposal choice")]; dev = {}; T = {r: load(r) for r, _ in RUNS}
 for r, lab in RUNS:
     D = T[r]; V = {k: x for k, x in D.items() if not x["invalid_start"]}; row = dict(label=lab, invalid=len(D) - len(V), lost=sum(x["reason"] == "cube_lost" for x in V.values()))
     for g in ("train", "exposed"):
@@ -26,7 +26,7 @@ for r, _ in RUNS[:3]:
     for k, x in T[r].items():
         if not x["invalid_start"]:
             e = O[k[1]].setdefault(r, [0, 0]); e[0] += bool(x["success30"]); e[1] += 1
-lad = {}; names = dict(a0="Baseline architecture", a1="+ contact-local inputs", a2="+ contact-mode heads", a3="+ 30-tick rollout training", b0="Baseline architecture, play + practice data")
+lad = {}; names = dict(a0="Baseline architecture", a1="+ contact-local inputs", a2="+ contact-mode heads", a3="+ 30-tick rollout training", b0="Baseline architecture, play + practice data", c0="+ support-change windows weighted 20 times", b1="Baseline architecture, play + both practice rounds")
 for n, lab in names.items():
     rw = dict(label=lab)
     for s in ("train", "exposed"):

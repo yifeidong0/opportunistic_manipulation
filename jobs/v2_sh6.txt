@@ -1,0 +1,2 @@
+p2b_vd_sh_c0 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V2.json python scripts/v2/wm_shadow.py --ckpt results/oplay28b/wm/c0 --roots results/oplay28b/practice/r1 --states 400 --out results/oplay28b/wm/shadow/c0.json
+p2b_vd_sh_ct 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V2.json python scripts/v2/wm_shadow.py --ckpt results/oplay28b/wm/c0 --roots results/oplay28b/practice/r1 --states 400 --tilt tilt --dump results/oplay28b/wm/dump_tilt_c0.npy --out results/oplay28b/wm/shadow_risk_tilt_c0.json

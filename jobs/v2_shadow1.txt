@@ -1,0 +1,1 @@
+p28_fi_sh1 3G -- python scripts/v2/wm_shadow.py --ckpt results/oplay28/wm/s1 --roots results/oplay28/practice/p4 --states 250 --out results/oplay28/diag/shadow_s1.json

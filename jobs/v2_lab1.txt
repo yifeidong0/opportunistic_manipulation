@@ -1,0 +1,4 @@
+v2_lab_base 7G -- bash scripts/v2/gpu.sh scripts/v2/pom_lab.py base
+v2_lab_film 7G -- bash scripts/v2/gpu.sh scripts/v2/pom_lab.py film --film
+v2_lab_attn 7G -- bash scripts/v2/gpu.sh scripts/v2/pom_lab.py attn --attn
+v2_lab_fa 7G -- bash scripts/v2/gpu.sh scripts/v2/pom_lab.py fa --film --attn
