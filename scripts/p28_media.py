@@ -5,7 +5,7 @@ from pathlib import Path
 from opportunistic_play.reporting.build_site import poster, web_video
 from opportunistic_play.reporting.eval_video import render
 ap = argparse.ArgumentParser(); ap.add_argument("root"); ap.add_argument("--show", type=int, default=30); ap.add_argument("--fail", type=int, default=12); ap.add_argument("--contacts", type=int, default=8); a = ap.parse_args(); site = Path("artifacts/cross-object-2-8"); out = site / "assets" / "videos"; out.mkdir(parents=True, exist_ok=True); S = json.load(open("docs/cross_object_2_8/SPLIT.json"))
-short = lambda s: s.split("_", 1)[1].replace("_", " ") if "_" in s else s; T = []
+short = lambda s: s.replace("ycb_", "").split("_", 1)[1].replace("_", " "); T = []
 for f in sorted(glob.glob(f"{a.root}/*/*/eval.json")):
     o, e = f.split("/")[-3:-1]
     for t in json.load(open(f))["trials"]:
