@@ -257,6 +257,11 @@ class MPC28(SkillMPC):
                     J[i] = min(J[i], (float(c["meta"]["mem_err"]) + float(self.c.get("mem_margin", 8.0))) / 30.0)
             sd = max(float(J.std()), 1e-6); J = J + self._tabu_cost(cands) + sd * self._time_cost(cands, m) + 0.01 * self.rng.random(K)
             return J, A, info
+        if self.mode == "comb":                                                # learned combiner over world-model rollouts and outcome-model predictions; memory, tabu and time as measured terms
+            J = self._score_comb(cands, m, R_goal, th_now, A, Rg, c_)
+            if self.c.get("shadow"):
+                self._oracle_closed_loop(cands, R_goal)
+            sd = max(float(J.std()), 1e-6); return J + self._tabu_cost(cands) * sd + sd * self._time_cost(cands, m) + 0.01 * sd * self.rng.random(K), A, info
         if self.mode == "pom":
             out = self._score_pom(cands, m, R_goal, th_now, Jl, Jv, A, info)
             if self.c.get("shadow"):                                           # diagnostic: every candidate also runs in the simulator, the learned choice is still the one executed
@@ -329,6 +334,25 @@ class MPC28(SkillMPC):
         self.stats["kin_seen"] = self.stats.get("kin_seen", 0) + len(cands); self.stats["kin_kept"] = self.stats.get("kin_kept", 0) + len(out)
         return out or cands[:K]
 
+    def _score_comb(self, cands, m, R_goal, th_now, A, Rg, c_):
+        """Predicted end error of every proposal: features as in scripts/v2/wm_shadow.py --features, then the combiner network."""
+        import torch
+        self._wm_cost(cands, m, A, Rg, th_now, c_); ro, thm, Jm = self._ro; Rc = wxyz_to_R(m["q"]); com = np.asarray(m["p"], float) + Rc.apply(np.asarray(self.obj.hull.center_mass, float)); K = len(cands); sg = self.step_geom; th = [c["meta"]["theta"] for c in cands]; pres = []
+        for c in cands:
+            nn = int(c["meta"].get("n_nav", 0)); w = c["wps"][min(nn, len(c["wps"]) - 1)]; pres.append((w[0], w[1]))
+        rv, dp, pm, pe, force, pf = self.pom.predict(self.obj, self.g.eid, Rc, com, th, pres, (sg["center"] if sg is not None else None), (sg["half"] if sg is not None else None))
+        ep = np.stack([np.degrees((R_goal * (R.from_rotvec(rv[i]) * Rc).inv()).magnitude()) for i in range(rv.shape[0])]); pm2 = pm.mean(0); ep2 = pm2 * ep.mean(0) + (1 - pm2) * th_now; n_w = max(1, int(round(self.c["cvar_frac"] * Jm.shape[0]))); J0 = np.sort(Jm, 0)[-n_w:].mean(0); tm = thm.mean(0); ti0, ya0, _ = tilt_yaw(Rc, R_goal); ti1, ya1, _ = tilt_yaw(R.from_matrix(ro["cube_R"][:, -1]), R_goal)
+        X = np.stack([np.full(K, th_now), tm.min(-1), tm[..., -1], tm[..., -5:].mean(-1), J0, Jm.std(0), ro["disagreement"].mean(1), ro["contact_prob"].mean(1), ep2, pm2, ep.std(0), pe, np.log1p(force), np.full(K, ti0[0]), np.full(K, ya0[0]), ti1, ya1, np.array([float(t["ms"]) for t in th]), np.array([float(t["L"]) for t in th]), np.array([float(bool(t.get("arc"))) for t in th]), np.array([float(c["meta"].get("source") == "rise") for c in cands]), np.array([float(c["meta"].get("source") == "mem") for c in cands])], 1)
+        if getattr(self, "comb", None) is None:
+            from opportunistic_play.models.combiner import load
+            self.comb = load(self.c["combiner"])
+        with torch.no_grad():
+            J = self.comb(torch.as_tensor(X, dtype=torch.float32)).numpy() + th_now
+        for i, c in enumerate(cands):
+            if "mem_err" in c["meta"]:
+                J[i] = min(J[i], float(c["meta"]["mem_err"]) + float(self.c.get("mem_margin", 8.0)))
+        return J
+
     def _time_cost(self, cands, m):
         """Expected time to the goal is the ticks of this primitive plus what remains: of two moves with the same predicted outcome the quicker one leaves more of the budget. Ticks per leg = the larger of travel and turning at the arm's measured rates. Off when w_time = 0."""
         w = float(self.c.get("w_time", 0.0))
@@ -359,7 +383,7 @@ class MPC28(SkillMPC):
         ro = self.wm.rollout_core(self.wm.state_from_measure(m, self.step_geom), core, tp0, tR0); thm = goal_error_deg(ro["cube_R_members"], Rg)
         if getattr(self, "p_goal", None) is not None:
             g = np.asarray(self.p_goal, float); thm = thm + 600.0 * np.linalg.norm(ro["cube_p_members"][..., :len(g)] - g, axis=-1)
-        Jm = stage_cost(thm, ro["cube_p_members"], c_)
+        Jm = stage_cost(thm, ro["cube_p_members"], c_); self._ro = (ro, thm, Jm)
         if self.c.get("terminal", False):
             Jm = thm[..., -5:].mean(-1) / 30.0 + stage_cost(thm * 0.0, ro["cube_p_members"], c_)
         n_w = max(1, int(round(self.c["cvar_frac"] * Jm.shape[0])))
@@ -430,7 +454,7 @@ def make_planner(policy, env, u, g, obj, tool, wm, library, planner, rng, mask, 
         return SkillMPC(wm, g, gen, ContactArchive(obj), obj, u.step_geometry(), cfg=dict(LEGACY_27, **planner), rng=rng, mask_jaw=mask, mode="model", env=env, record=record)
     sg = (u.fixture_geometry() if planner.get("fixture_set") else u.step_geometry()) if u.fixture_specs else None
     gen = GenericContactGenerator(g, obj, horizon=int(planner.get("horizon", BASE["horizon"])), step=sg, rng=rng, lib=EffectLibrary(obj), cfg=dict(ms_choices=planner.get("ms_choices", [0.4, 0.6, 0.9]), p_fixture=planner.get("p_fixture", 0.5), L_rel=1.3, direct_nav=True, nav_turn=planner.get("nav_turn", True), min_turn=planner.get("min_turn", False), gentle=planner.get("gentle", 1.0)))
-    mode = dict(sim="sim", oracle="oracle", hyb="model", model="model", lib="template", random="random", pom="pom", wm="wm")[policy]
+    mode = dict(sim="sim", oracle="oracle", hyb="model", model="model", lib="template", random="random", pom="pom", wm="wm", comb="comb")[policy]
     cfg = dict(planner)
     if policy == "model":
         cfg["w_library"] = 0.0; cfg["w_chain"] = 0.0
