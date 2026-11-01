@@ -62,3 +62,5 @@
 | 00:07 | Follow-through: 94/123 against 93/123 for the hybrid, about one extension per trial, no gain. World model b1 on play plus both practice rounds: moved windows 16.5 deg on training windows and 28.1 on exposed objects, against 17.2 and 27.1 for a0. Started geometry augmentation: training objects stretched along body axes, 200 pairs, to test generalisation to unseen shapes. Started a 24,000-step run to test undertraining. The locked evaluation will run from its own worktree. |
 
 | 00:26 | Full dev suite, training objects: follow-through with hybrid 109/150, follow-through with world model 106/150, same as without it. Learned methods remain at 71-73 %. |
+
+| 00:30 | Reorient failures are tips that never start: 26 of 28 failed hybrid trials never get the tilt error under 30 deg (median minimum 80 deg); only 2 tilted and were then off in yaw. Falling back after a tip is not the problem. Testing ensemble sampling when no progress for 60 ticks: the rare working move is one the models disagree on, so draw one member instead of averaging cautiously. |

@@ -373,6 +373,14 @@ class MPC28(SkillMPC):
                 J[i] = min(J[i], float(c["meta"]["mem_err"]) + float(self.c.get("mem_margin", 8.0)))
         return J
 
+    def _stuck(self, ticks=60, deg=5.0):
+        """True when the goal error has not improved by `deg` over the last `ticks` control ticks."""
+        L = self.th_log
+        if len(L) < 2 or L[-1][0] - L[0][0] < ticks:
+            return False
+        old_ = min(th for t, th in L if t <= L[-1][0] - ticks) if any(t <= L[-1][0] - ticks for t, th in L) else None
+        return old_ is not None and old_ - L[-1][1] < deg
+
     def _time_cost(self, cands, m):
         """Expected time to the goal is the ticks of this primitive plus what remains: of two moves with the same predicted outcome the quicker one leaves more of the budget. Ticks per leg = the larger of travel and turning at the arm's measured rates. Off when w_time = 0."""
         w = float(self.c.get("w_time", 0.0))
@@ -407,6 +415,8 @@ class MPC28(SkillMPC):
         if self.c.get("terminal", False):
             Jm = thm[..., -5:].mean(-1) / 30.0 + stage_cost(thm * 0.0, ro["cube_p_members"], c_)
         n_w = max(1, int(round(self.c["cvar_frac"] * Jm.shape[0])))
+        if self.c.get("thompson", False) and self._stuck():                    # no progress for a while: the rare move that works is one the models disagree on, so follow one randomly drawn ensemble member instead of the cautious average
+            self.stats["ts"] = self.stats.get("ts", 0) + 1; return Jm[int(self.rng.integers(Jm.shape[0]))]
         return np.sort(Jm, 0)[-n_w:].mean(0) + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1
 
     def _chain_pom(self, cands, m, Rc, com, R_goal, rv, dp, pm, cv, J, th_now):
