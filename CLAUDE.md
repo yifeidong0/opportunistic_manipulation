@@ -1,127 +1,85 @@
-# CLAUDE.md — borrowed-dexterity branch (sequential object-as-effector manipulation)
+# CLAUDE.md — Robotics Manipulation Research Repository
 
-<!-- This is an orphan branch (no shared history with `ccom-dev`). Research plan: `docs/RESEARCH_PLAN_SEQUENTIAL_EFFECTORS.md`.
-Decisions with evidence: `docs/decisions.md`. Results (numbers, paths, analysis, next steps): `docs/RESULTS.md`. -->
+## Mission and scope
+Develop scientifically defensible, generalizable robotic manipulation methods in which robot embodiment, held tools, environmental contacts, and learned interaction dynamics enable robust manipulation. The long-term goal is **task-general opportunistic manipulation**, not optimizing a particular cube, tool, fixture, grasp, or success-rate leaderboard. A stage may study narrower questions; state those limitations explicitly.
 
-## Environment
-- conda env `opman` (Python 3.11), ManiSkill 3.0.1 / SAPIEN 3.0.3, PhysX CPU. Run with `PYTHONPATH=src` (clear any other PYTHONPATH).
-- Robot: xArm7 + UFACTORY xArm Gripper (G1), agent `xarm7_xarm_gripper` (`src/bdex/robots/`, assets in `assets/robots/xarm7_xarm_gripper/`, ported from ccom-dev).
+This file is **repository-wide guidance across branches and phases**. Do not assume any branch name, fixed source layout, dataset size, machine configuration, experiment status, or specific algorithm from a previous phase. At the start of a session, inspect the current branch, repository structure, README, relevant phase plan, experiment configs, and active jobs before editing or launching work. Current code and measured artifacts take precedence over historical examples in this file. Do not silently assume that a path or command shown as an example exists.
 
-## Layout
-- `src/bdex/geometry.py` box geometry; `assets/tools.py` procedural tools + grasps; `envs/` scene + tasks;
-  `affordances/candidates.py` joint tool/patch/grasp/contact/corridor generation and geometric screen;
-  `execution/` IK executor, tool changer, stage rollout.
-- `scripts/` experiments; `results/` outputs (git-ignored except small summaries).
+## Project orientation and source of truth
+- Maintain an index or clear links to the current research question, method specification, phase plan, decisions, experimental results, failures, and reproducibility instructions. Use existing repository documents; do not create duplicate competing sources of truth.
+- **Code/configuration** defines what was actually executed; **immutable run manifests and raw logs** define what was measured; **Markdown reports** interpret the evidence; **web artifacts** present it. Resolve discrepancies by auditing runs, not choosing the more favorable number.
+- Every experiment/result must identify its branch or commit, configuration, dataset/split, seeds, checkpoints, robot/simulator version, baseline, run identifier, and timestamp. Document incomplete or missing metadata rather than inferring it.
+- State the central hypothesis, novelty relative to closest work, main unknowns, and decisive experiments in each phase plan. Keep a short, current handoff document for continuation after context loss.
 
-## Running jobs (machine safety — mandatory)
-The workstation has 31 GB RAM and 2 GB swap. Unguarded parallel jobs and a CUDA JIT compile (gsplat: ~20 parallel `cicc`
-at ~3 GB each) triggered the kernel OOM killer, which killed VS Code / Chrome first (oom_score_adj 300) and crashed the
-desktop session three times on 2026-10-17/18 (`journalctl -b -1 -k | grep oom`).
-- Never start long or parallel jobs with `&`, `nohup` or `setsid` directly. Use `scripts/guard/launch.sh <name> <mem> -- cmd`
-  (systemd user unit in `bdex.slice`: per-job MemoryMax, OOMScoreAdjust=1000, survives session restarts) or a job file
-  run by `scripts/guard/queue.py` (≤ N parallel, starts only while MemAvailable > 8 GB).
-- `bdex.slice` (~/.config/systemd/user/bdex.slice): MemoryHigh 14G, MemoryMax 18G for all jobs together.
-- CUDA extension builds (gsplat, torch extensions) only through the guard, alone, with MAX_JOBS=2 (set by launch.sh).
-- Inspect: `systemctl --user list-units 'bdex-*'`, logs in `results/logs/<name>.log`; stop: `systemctl --user stop 'bdex-*'`.
+## Research principles and physical integrity
+- Preserve coordinate-frame conventions and units explicitly (e.g., quaternion order, `T_XY` definition); check these in the current code instead of assuming historical defaults.
+- A manipulated object's motion must result from the modeled physical interaction; never teleport or overwrite its state to manufacture success, except for clearly identified environment resets and diagnostic oracle tests.
+- General-method planning and selection must not branch on object/tool/fixture names, family labels, benchmark IDs, or target success outcomes. Semantic/category-conditioned baselines are permitted only when clearly named and separated from the general method.
+- A success claim must be computed from measured task state against a declared criterion, including any dwell/hold requirements, force limits, and validity rules. Never infer success from planner confidence or an attractive video frame.
+- Model environment contacts and physical quantities plausibly. Distinguish measured coefficients from estimates; do not manipulate friction, dynamics, geometry, resets, collision models, or validity filters simply to improve metrics. Record simulator limitations (e.g., missing rolling resistance) and test sensitivity when materially relevant.
+- Distinguish train-seen instances, unseen instances of familiar categories, unseen categories, unseen effectors, and unseen fixtures. Do not call all of these “OOD” interchangeably.
 
-## Hard rules
-- Quaternions wxyz; `T_XY` = pose of Y in X.
-- B is only ever moved by contact. No teleports of B, no joints, no progress-conditioned state changes.
-- Selection code never reads tool names/families (`Tool.family`, `display_name` are for reports and the semantic baseline only).
-- Success comes from measured B state (`envs/tasks.py: eval_*`), never from the chosen tool.
+## Code architecture and maintainability
+- Keep separate, inspectable interfaces for **scene/geometry**, **contact/action representation**, **data collection**, **learned dynamics/outcomes**, **candidate generation**, **feasibility checks**, **planning/scoring**, **execution**, **evaluation**, and **reporting**. Prefer geometry/state-conditioned interfaces over task-specific scripts.
+- Keep goals and fixtures abstract (`GoalSpec`, `FixtureSet`, or equivalent), supporting future position, orientation, placement, and contact-mode goals. A current rotation-only implementation must be honestly identified as such; do not prematurely claim support for unimplemented goals.
+- Put tunables in versioned config files rather than scattering constants across code. Validate schemas and checkpoint compatibility; preserve old working pipelines. Migrations need explicit tests.
+- Avoid adding a new heuristic before checking whether the failure arises from **proposal coverage, dynamics prediction, model ranking, robot reachability, execution, or metric definition**. Do not fix one problematic object with a name-specific rule.
+- Write concise unit tests for coordinate transforms, geometry/contacts, action parameterization, IK/limits, collision checks, observation consistency, success accounting, and data leakage; add regression tests for each verified bug. Use small end-to-end smoke tests before expensive experiments.
+- Keep implementations deterministic where possible. Avoid hidden global state, silent fallbacks, broad exception swallowing, and untracked changes to baseline behavior. Log rejected actions and failure reasons.
+- Do not leave half-integrated variants as the default method. Use clearly named feature flags and remove or archive dead experimental code only after protecting reproducibility.
 
+## World-model and planning research standards
+- Keep the roles of **world model (stepwise future-state prediction)**, **primitive outcome model (whole-action outcome, if used)**, **candidate generator**, and **MPC** explicit. Do not describe an outcome model as a world-model rollout or claim a component's contribution without ablation.
+- When a phase claims *world-model-based* planning, future-state evaluation should demonstrably depend on the learned WM. Compare WM-only, outcome-only, combined/hybrid, random-proposal, and privileged simulator-dynamics/oracle methods when applicable. Label privileged simulation access unmistakably; it is an upper-bound diagnostic, not a deployable baseline.
+- Diagnose WM quality beyond average one-step loss: evaluate free-running multi-step error, contact-conditioned and motion-conditioned errors, displacement/rotation magnitude, contact-event prediction, calibration, and decision/ranking regret on held-out states. Always compare against simple no-motion and other meaningful baselines.
+- Evaluate the **same frozen candidate sets** under different predictors to separate proposal limitations from ranking limitations. Conversely, test proposal coverage under a common oracle ranker. Do not credit improvements in action generation to a model architecture change.
+- For contact-rich dynamics, prioritize local swept-contact geometry and tool–object–environment relations; test these as hypotheses with matched data/model-capacity ablations before adding complex networks. Contact-mode transitions are an evaluation priority, not a claim of learned reasoning until demonstrated.
+- Treat exploration as a data-efficiency problem. Compare random play, coverage-driven play, uncertainty-guided play, and knowledge-guided play at matched interaction budgets when relevant. Include non-motion samples; guard against overfitting to repetitive easy contacts.
+- For hybrid planners, report exactly which component supplies future predictions, safety screening, proposal priors, and selection scores. Hybrid assistance must not obscure whether the central learned model is accurate or necessary.
 
-# Research Goal
-Dexterous robotic manipulation is often pursued through increasingly articulated hands capable of coordinating multiple active contacts. Yet the physical effects required by many manipulation tasks—support, rotation, stabilization, and constrained motion—need not be generated exclusively by independently actuated fingers. A simple gripper may obtain complementary capabilities by exploiting contact with surrounding surfaces or by grasping objects that temporarily serve as alternative end-effectors. This motivates a central question: can successful dexterous manipulation demonstrations be translated into physically different contact strategies that a simpler robot can execute?
+## Experiments, splits, and evidence discipline
+- Before running, write the falsifiable hypothesis, primary metric, baseline/control, evaluation split, sample size, decision threshold, and expected failure modes. Freeze benchmark definitions and identity-disjoint splits before tuning.
+- Partition at the appropriate **object/effector/episode/trajectory/start-state** level to prevent leakage. Keep train, development, and genuinely untouched test sets separate. Never normalize on test data or use held-out labels for selection.
+- When a test set informs a design change, relabel it as *previously evaluated*, not pristine OOD. A new generalization claim requires untouched data. Retain original full-set results and transparently report post-hoc exclusions alongside them.
+- Compare methods on matched starts, goals, tools, and validity rules when possible. Report counts and denominators, per-object/tool/task breakdowns, uncertainty intervals where appropriate, and both success and sustained/held success if relevant. Distinguish final, partial, pending, failed, and invalid runs; do not pool overlapping or incomplete trials deceptively.
+- Measure negative results as carefully as positive ones. Keep a failure taxonomy (e.g., no contact, unreachable, stalled IK, no progress, predicted-but-wrong, lost object, rolling/unstable, time budget), with counts, logs, representative clips, and an owner hypothesis for next experiments.
+- Treat numerical target bars as **decision criteria, not permission for benchmark gaming**. Iteratively improve on development data, keep the best verified variants, and continue while experiments are informative and resources safe. If a target remains unmet, report the shortfall; do not tune on the untouched test set or claim an unachieved bar.
+- Change one major mechanism at a time where practicable. Use paired ablations and checkpointed baselines to identify causes. Stop unproductive directions when controlled evidence repeatedly shows no gain; reconsider the hypothesis rather than expanding searches indefinitely.
 
-# Research Report and Webpage Standards
+## Autonomous execution, compute safety, and reproducibility
+- Inspect machine resources and active workloads before launching. Use the repository's supported guarded job/queue mechanism and memory limits; **never** start uncontrolled parallel jobs. Historical CPU/GPU limits and script paths are not universal—read the active guard configuration.
+- Maintain a job ledger with command, run ID, commit, seed, resource budget, status, elapsed time, checkpoint, and output paths. Resume interrupted jobs instead of restarting expensive completed work. Never run costly experiments on a login node or outside allowed resource policies.
+- Save model and optimizer checkpoints regularly with data/config hashes and training state. Check for NaNs, invalid physics, hung IK, disk pressure, OOM, silent worker exits, and duplicate runs; recover safely and document corrections.
+- Keep results append-only/immutable once validated. Archive superseded configs and checkpoints with descriptive names; do not overwrite prior baselines. Preserve backward compatibility for still-running jobs or isolate them in distinct worktrees/environments.
+- Make experimental milestones traceable by commits/branches or equivalent versioned snapshots; ensure active jobs do not accidentally import changing source code.
+- Update an existing report/site after completed cells and periodically during substantial runs (aim for roughly every 30 minutes where supported). Report verified progress only. Do not fabricate an ETA, success rate, or completion status.
+- For lengthy autonomous work, use a loop: inspect evidence → choose highest-value experiment → state expected observable improvement → execute with safeguards → diagnose → record keep/revert decision → update results and handoff. Do not silently spend resources retrying near-identical failed configurations.
 
-When writing a research review, literature survey, experiment analysis, or research roadmap:
+## Research reports: content and writing
+- Write for a robotics researcher unfamiliar with internal phase names. Optimize for **scientific clarity, reproducibility, and next decisions**, not maximum text or visual decoration.
+- Every substantial report should make clear: **(1) question/hypothesis, (2) method in plain language, (3) key result against a fair baseline, (4) what failed/limits, (5) what to do next and why**. Add related-work comparisons, alternatives, and a full action plan when the task warrants them.
+- Start major sections with a concrete conclusion. Define jargon at first use, describe algorithms with inputs/outputs and one intuitive running example, and distinguish implemented, tested, proposed, and speculative steps.
+- Cite verifiable related work with title/year/link; compare actual assumptions and novelty, not straw-man descriptions. Keep measured results separate from interpretation. Never claim statistical significance without supporting analysis.
+- Maintain an authoritative Markdown report and generate the public-facing webpage from verified records. The report, code, tables, plots, and videos must agree.
 
-## Audience and objective
+## Research artifact and website design (standing standard)
+- Take https://play-policy.github.io/ as a **reference for legible, visual, paper-style robotics communication**, not as a template to copy literally. Every phase/subphase page must be understandable without knowledge of internal labels.
+- Recommended narrative: **Research question → Method at a glance → Key quantitative comparison → Overall qualitative results → Experiment-specific results with videos → Generalization/ablations → Failures and limitations → Reproduction**. The first screen should communicate what the method does and the main grounded finding.
+- Use **human-readable method names consistently** in plots, captions, tables, legends, and video overlays. For example, *Ours — Geometry-Conditioned World Model + Goal-Conditioned MPC*; *Baseline — Simulator Dynamics + MPC (privileged)*; *Baseline — Primitive Outcome Model + MPC*; *Ablation — Ours without Contact Features*. These are examples only; names must match the actual implementation. Put internal tags (`s1`, `f1`, `Phase 2.x`, etc.) in parentheses, never as the only label.
+- Each compared method needs a **one-sentence operational description**: what it observes, what it predicts, how it generates/ranks actions, and whether it uses privileged information. Explain grasp/fixture/tool variants before showing numbers, ideally with an annotated frame and relevant geometric quantities.
+- Show **qualitative evidence next to each important experiment**, including representative success and failure clips and short, causal captions. Label object, held tool, fixture, goal, method, trial identity, and measured outcome. Never present a handpicked video as evidence of an overall success rate.
+- Provide an **overall qualitative video section for major manipulation subphases**, in addition to per-experiment clips. When enough verified rollouts exist, use the established **3×3 mosaic convention**: six training panels and three genuinely unseen-test panels, with 20 distinct real episodes per panel (15 curated successes, then 5 failures), diversified across object–tool pairs and relevant fixtures. Show a large simulation scene on the left, a small labeled **Goal** 3D object view at upper right, and a time-updated **Current** 3D view at lower right; also show method, object/tool, task, episode index, and status. Separate episodes with 0.4 seconds of fully white frames. Supply individual high-resolution panel videos as well as the composite. If a phase lacks enough examples or has no train/OOD distinction, adapt the presentation honestly and label the shortfall; do **not** duplicate or fabricate episodes. The 15/5 mosaic is **curated qualitative evidence**, never an unbiased metric.
+- Use clear typographic hierarchy, succinct headings, generous whitespace, responsive grids, accessible contrast, readable tables, and playable video previews. Avoid dense dashboards, grids of tiny cards, unexplained abbreviations, giant logs above the results, decorative motion, and tiny 3D goal thumbnails. Provide a plain-language caption beneath every central figure.
+- Ensure video alignment and scientific accuracy: goal/current renderings correspond to the same object and frame convention as the simulation; status reflects measured criteria; all overlays update across episodes. Inspect representative beginning/middle/end frames, separators, labels, and mobile/desktop layouts before publishing. Stream video rendering per episode rather than accumulating full frames in RAM.
+- Keep live-progress pages clearly labeled as partial. Include an honest provenance/footer section with run IDs, dataset split, commit, timestamps, controls, and links to complete tables and failure logs.
 
-Write for a robotics PhD student deciding what to implement, what to stop, and what can become a publishable contribution.
-
-Optimize for scientific clarity and decision usefulness, not visual impressiveness.
-
-## Required information architecture
-
-1. **Executive verdict** — Is the research direction promising? What is the biggest novelty threat? What is the main implementation risk?
-2. **Research question** — One falsifiable hypothesis, clearly distinguished from the broader vision.
-3. **Current evidence** — What has been demonstrated, what failed, and what remains uncertain.
-4. **Related work** — A comparison matrix of papers, methods, overlap, limitations, and links.
-5. **Alternative methods** — Compare 3–5 credible approaches, including implementation cost and expected value.
-6. **Recommended direction** — Rank alternatives and select a primary research strategy.
-7. **Decisive experiments** — Specify baselines, controls, metrics, expected outcomes, and go/no-go criteria.
-8. **Action plan** — Prioritized tasks, with explicit instructions on what not to build yet.
-
-## Evidence discipline
-
-- Separate established literature, measured project results, and author inference.
-- Never treat a planning success as equivalent to robust held-out execution.
-- Do not claim statistical significance without evidence.
-- Every cited paper must have a verifiable title, year, and source URL.
-- Preserve negative results; do not bury them.
-- State when a claim is uncertain or a comparison is unfair.
-
-## Writing style
-
-- Start every major section with its conclusion.
-- Explain specialized terms on first use.
-- Use short paragraphs and descriptive headings.
-- Prefer comparison tables for alternatives and baselines.
-- Avoid repeated background explanations.
-- Avoid generic motivational language.
-- Highlight important disagreements and unresolved questions.
-
-## Webpage requirements
-
-Generate the Markdown report first. Treat it as the authoritative source.
-
-Then generate a responsive HTML webpage from that report:
-
-- Use a left-hand table of contents on desktop.
-- Provide an executive summary visible without scrolling through the literature.
-- Use comparison tables with readable column widths.
-- Make paper details expandable while keeping key conclusions visible.
-- Display citations as clickable links.
-- Use restrained academic styling, readable typography, and accessible contrast.
-- Do not use decorative animations, oversized hero sections, or excessive cards.
-- Ensure the webpage and Markdown make the same scientific claims.
-
-## Final quality check
-
-Before delivery, answer:
-
-1. Can a reader understand the research decision in two minutes?
-2. Can a reviewer identify the novelty relative to the closest papers?
-3. Can a student identify the next three experiments?
-4. Are all important failures and caveats visible?
-5. Does every recommendation have a reason and a measurable success criterion?
-
-Revise the report if any answer is no.
-## Autonomous experiment runs (added 2026-10-29, opportunistic_play stage)
-- Every finished experiment cell, and at least every 30 minutes, re-aggregate the logs (`python -m opportunistic_play.reporting.build_site`)
-  and republish the artifact page; cells that have not finished must show "not run" / "partial", never estimated numbers.
-- Model training saves checkpoints (`ensemble.pt` + `train_state.json` every 500 steps) and resumes from them; a timeout or interruption
-  must never lose finished results.
-- Respect the memory-capped slice: limit parallel jobs (≤ 4 planner evaluations, ≤ 6 play collections) and per-process memory; never hold
-  several PhysX scenes or large point clouds in one process; videos are written per episode, never accumulated in RAM.
-- Deterministic train / validation / test splits by episode id and start seed (hash split in `models/dataset.py`); evaluation starts and
-  goals are a fixed set never used in play. No object, trajectory segment or start state may appear in two splits.
-- Never delete, overwrite or retrain validated results of an earlier stage; superseded runs are moved to a labelled folder
-  (e.g. `results/oplay/v1_contactbins/`) and kept as baselines.
-- Research milestones are isolated by branch: before starting a new phase, commit all results, docs and methods of the previous phase,
-  then `git checkout -b <month>_<day>_<topic>` (e.g. `oct_30_cross_effector_wm`) and continue there. Running jobs of the previous phase
-  keep working from their already-imported code; new code must stay backward compatible with their checkpoints and logs until they finish.
-
-## Every stage: goal bar, self-improvement, general pipeline (added 2026-11-01, standing rule)
-- Each stage states a measurable goal bar before it starts (for example success on training objects and on unseen objects, with the
-  evaluation set). Keep working until the bar is met or the stage deadline passes; then report honestly which bar was missed and by how much.
-- Self-improve: after each evaluation, read the failures, form a cause, change the method, re-measure on dev data, keep what wins, record
-  what lost. Repeat without waiting to be asked.
-- General pipeline only: every change must work in principle for other objects, tasks, tools and environment fixtures. No object, tool, task
-  or fixture names or special cases in selection or planning code. A fix earns its place by a physical or statistical reason that holds beyond
-  the current benchmark, not by raising one cell.
-- Unseen-object bars count only on objects that never influenced the method. Once an unseen set has been evaluated, a changed method needs a
-  new unseen set for a new claim; the old set's number stays on record as it was.
+## Final delivery checklist
+Before declaring a stage or artifact complete, verify:
+1. Can an unfamiliar robotics researcher understand the method and main result in two minutes?
+2. Are the novelty, nearest competing approaches, and limitations accurately stated?
+3. Do quantitative results map to immutable trial records with correct denominators and untouched tests?
+4. Are failures and unsuccessful variants visible, with plausible next hypotheses?
+5. Have the important code paths and physics invariants been tested, and are runs reproducible?
+6. Do videos, text, and plots depict the same real evaluated method and correctly labeled outcomes?
+7. Are the next experiments prioritized by expected information value, not simply by convenience?
+8. Is the current phase's status and handoff documented so another session can resume without guessing?
