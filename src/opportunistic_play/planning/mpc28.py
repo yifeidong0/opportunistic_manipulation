@@ -250,6 +250,8 @@ class MPC28(SkillMPC):
             return J + float(self.c.get("oracle_noise", 0.0)) * self.rng.random(K), A, info
         if self.mode == "wm":                                                  # world model only: every future-state term comes from its rollouts; memory, tabu and time are measured, not predicted
             J = self._wm_cost(cands, m, A, Rg, th_now, c_)
+            if self.c.get("shadow"):                                           # practice: the learned choice is executed, every proposal is labelled in the simulator from the saved state
+                self._oracle_closed_loop(cands, R_goal)
             for i, c in enumerate(cands):
                 if "mem_err" in c["meta"]:
                     J[i] = min(J[i], (float(c["meta"]["mem_err"]) + float(self.c.get("mem_margin", 8.0))) / 30.0)
