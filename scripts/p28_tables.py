@@ -25,13 +25,14 @@ def row(name, T):
 
 
 R = []
-for d in sorted((RES / "final").glob("*")) if (RES / "final").exists() else []:
-    if d.is_dir():
-        T = trials(d)
-        for name, objs in (("train", S["train"]), ("sealed", S["test"])):
-            X = [t for t in T if t["obj"] in objs]
-            if X:
-                R.append(row(f"final {d.name} {name}", X))
+G = {}
+for d in sorted(x for x in (RES / "final").glob("*") if x.is_dir()) if (RES / "final").exists() else []:
+    G.setdefault(d.name.split("_s")[0], []).extend(trials(d))
+for g, T in G.items():
+    for name, objs in (("train", S["train"]), ("sealed", S["test"])):
+        X = [t for t in T if t["obj"] in objs]
+        if X:
+            R.append(row(f"final {g} {name}", X))
 for d in sorted((RES / "dev").glob("f_*")):
     T = trials(d)
     if T:

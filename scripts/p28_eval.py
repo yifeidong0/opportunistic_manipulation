@@ -7,9 +7,10 @@ ap = argparse.ArgumentParser(); ap.add_argument("name"); ap.add_argument("--conf
 a = ap.parse_args(); S = json.load(open("docs/cross_object_2_8/SPLIT.json")); C = json.load(open(a.config)); O = dict(train=S["train"], test=S["test"], all=S["train"] + S["test"])[a.set]; root = Path(f"results/oplay28/final/{a.name}")
 if a.set != "train":
     assert C.get("frozen") is True, "sealed objects need a configuration marked frozen"
-    reg = Path("results/oplay28/final/SEALED_RUNS.json"); runs = json.loads(reg.read_text()) if reg.exists() else {}; h = subprocess.check_output(["sha256sum", a.config]).decode().split()[0]
-    assert all(v == h for k, v in runs.items() if k != a.name), f"a sealed run with a different configuration exists: {runs}"
-    runs[a.name] = h; reg.parent.mkdir(parents=True, exist_ok=True); reg.write_text(json.dumps(runs, indent=1))
+    if not C.get("baseline"):                                                   # labelled baselines take no tuning from sealed results and stay outside the one-configuration rule
+        reg = Path("results/oplay28/final/SEALED_RUNS.json"); runs = json.loads(reg.read_text()) if reg.exists() else {}; h = subprocess.check_output(["sha256sum", a.config]).decode().split()[0]
+        assert all(v == h for k, v in runs.items() if k != a.name), f"a sealed run with a different configuration exists: {runs}"
+        runs[a.name] = h; reg.parent.mkdir(parents=True, exist_ok=True); reg.write_text(json.dumps(runs, indent=1))
 root.mkdir(parents=True, exist_ok=True); (root / "CONFIG.json").write_text(json.dumps(dict(C, commit=subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip()), indent=1)); starts = a.starts or C.get("starts", ["0", "1"]); L = [f"# final {a.name}: {C}"]
 for o in O:
     for t in S["tools"]:

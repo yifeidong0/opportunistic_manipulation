@@ -40,11 +40,11 @@ def table(cs, objs=None):
     return A
 
 
-def view(root):
+def view(roots):
     """Page data of one run: median error over ticks per goal, object x goal and tool x goal success, gain per decision by proposal source."""
     import numpy as np
     tr = collections.defaultdict(list); mat = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0])); tool = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0])); src = collections.defaultdict(list)
-    for f in sorted(glob.glob(str(root / "*" / "*" / "eval.json"))):
+    for f in sorted(x for root in (roots if isinstance(roots, list) else [roots]) for x in glob.glob(str(root / "*" / "*" / "eval.json"))):
         o, e = f.split("/")[-3:-1]
         for t in json.loads(Path(f).read_text())["trials"]:
             if t["invalid_start"]:
@@ -109,10 +109,13 @@ def aggregate():
             if d.name.startswith(("f_", "g_")):
                 M["dev"][d.name]["view"] = view(d)
     M["final"] = {}
-    for d in sorted((RES / "final").glob("*")) if (RES / "final").exists() else []:
-        c = cells(d)
+    groups = collections.defaultdict(list)                                     # final runs are stored per start (ours_s0, ours_s1): one row per method
+    for d in sorted(x for x in (RES / "final").glob("*") if x.is_dir()) if (RES / "final").exists() else []:
+        groups[d.name.split("_s")[0]].append(d)
+    for name, ds in groups.items():
+        c = {f"{d.name}/{k}": v for d in ds for k, v in cells(d).items()}
         if c:
-            M["final"][d.name] = dict(train=table(c, set(sp["train"])), test=table(c, set(sp["test"])), cells=len(c), plan_ms=sum(v["plan_ms"] for v in c.values()) / len(c), view=view(d))
+            M["final"][name] = dict(train=table(c, set(sp["train"])), test=table(c, set(sp["test"])), cells=len(c), plan_ms=sum(v["plan_ms"] for v in c.values()) / len(c), view=view(ds))
     M["shadow"] = shadow(); pr = collections.Counter()
     for f in glob.glob(str(RES / "practice" / "*" / "*" / "*" / "ds" / "effect_library.json")):
         for r in json.loads(Path(f).read_text())["records"]:
