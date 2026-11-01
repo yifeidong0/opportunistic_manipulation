@@ -8,12 +8,12 @@ from opportunistic_play.common import dump_json
 from opportunistic_play.models import so3
 from opportunistic_play.models.train28 import Data
 from opportunistic_play.models.wm28 import load_any
-ap = argparse.ArgumentParser(); ap.add_argument("--ckpt", required=True); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--objects", default=None); ap.add_argument("--held-out", action="store_true", help="every window of these objects counts"); ap.add_argument("--n", type=int, default=2000); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--out", default=None); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--ckpt", required=True); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--objects", default=None); ap.add_argument("--held-out", action="store_true", help="every window of these objects counts"); ap.add_argument("--n", type=int, default=2000); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--out", default=None); ap.add_argument("--soft", action="store_true", help="expected motion instead of a hard gate in rollouts"); a = ap.parse_args()
 dev = os.environ.get("OPLAY_DEVICE", "cpu"); wm = load_any(a.ckpt); wm.to(dev); allowed = set(a.objects.split(",")) if a.objects else None; dirs = sorted(p.parent for r in a.roots for p in Path(r).glob("*/*/ds/index.json")); dirs = [d for d in dirs if allowed is None or d.parent.parent.name in allowed]
 D = Data(wm, dirs, dev, val_frac=1.0 if a.held_out else 0.2, seed=0); wm._stack(); wm.net.eval(); H = (1, 5, 15, 30); Hm = max(H); M = wm.n_members; rng = np.random.default_rng(a.seed); idx = np.where(D.val & (D.left_np >= Hm))[0]; idx = rng.choice(idx, min(a.n, len(idx)), replace=False); i0 = torch.as_tensor(np.tile(idx, M), device=dev); s = D.state(i0); s0 = dict(s); act = D.active[:, 0].cpu().numpy(); res = {}; N = len(idx); P = {}; R0 = {}
 with torch.no_grad():
     for k in range(Hm):
-        q = D.a[i0 + k]; y, RF, aux = wm.predict(s, q); s = wm.compose(s, q, y, RF, aux, hard=True)
+        q = D.a[i0 + k]; y, RF, aux = wm.predict(s, q); s = wm.compose(s, q, y, RF, aux, hard=not a.soft)
         if k + 1 in H:
             t = D.state(i0 + k + 1); rm = so3.mean_rotation(s["cR"].reshape(M, -1, 3, 3), 0); tR = t["cR"].reshape(M, -1, 3, 3)[0]; e = torch.rad2deg(so3.geodesic(rm, tR)).cpu().numpy(); cm = s["com"].reshape(M, -1, 3).mean(0); tc = t["com"].reshape(M, -1, 3)[0]; p = 100 * (cm - tc).norm(dim=-1).cpu().numpy()
             R0_ = s0["cR"].reshape(M, -1, 3, 3)[0]; c0 = s0["com"].reshape(M, -1, 3)[0]; e0 = torch.rad2deg(so3.geodesic(R0_, tR)).cpu().numpy(); p0 = 100 * (c0 - tc).norm(dim=-1).cpu().numpy(); dt = 0.1 * (k + 1); w0 = s0["cw"].reshape(M, -1, 3)[0]; v0 = s0["cv"].reshape(M, -1, 3)[0]; Rv = so3.exp(w0 * dt) @ R0_; ev = torch.rad2deg(so3.geodesic(Rv, tR)).cpu().numpy(); pv = 100 * (c0 + v0 * dt - tc).norm(dim=-1).cpu().numpy()

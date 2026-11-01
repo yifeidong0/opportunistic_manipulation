@@ -11,8 +11,8 @@ from opportunistic_play.models.wm28 import load_any
 from opportunistic_play.objects import ObjectModel
 from opportunistic_play.planning.cem_mpc import goal_error_deg, stage_cost
 from opportunistic_play.play.arc import arc_points
-ap = argparse.ArgumentParser(); ap.add_argument("--ckpt", required=True); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--states", type=int, default=300); ap.add_argument("--out", default=None); ap.add_argument("--H", type=int, default=40); ap.add_argument("--objects", nargs="*"); ap.add_argument("--seed", type=int, default=0); a = ap.parse_args()
-wm = load_any(a.ckpt); wm.to(torch.device("cuda") if torch.cuda.is_available() and False else "cpu"); torch.set_num_threads(3); G = collections.OrderedDict(); Objs = {}
+ap = argparse.ArgumentParser(); ap.add_argument("--ckpt", required=True); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--states", type=int, default=300); ap.add_argument("--out", default=None); ap.add_argument("--H", type=int, default=40); ap.add_argument("--objects", nargs="*"); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--soft", action="store_true"); a = ap.parse_args()
+wm = load_any(a.ckpt); wm.cfg["soft_gate"] = a.soft; wm.to(torch.device("cuda") if torch.cuda.is_available() and False else "cpu"); torch.set_num_threads(3); G = collections.OrderedDict(); Objs = {}
 for f in sorted(p for r in a.roots for p in Path(r).glob("*/*/ds/effect_library.json")):
     d = f.parent; o = d.parent.parent.name; e = "ycb:" + d.parent.name
     if a.objects and o not in a.objects:

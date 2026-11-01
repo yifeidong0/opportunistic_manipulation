@@ -176,8 +176,8 @@ class GeomWM:
             s_pair = torch.cat([s_pair, vn / 0.02, vt / 0.02, W(st["tv"][:, None] - v_o) / 0.2, W(torch.linalg.cross(surf_w, on_w, dim=-1)) / 0.1, W(torch.linalg.cross(surf_w - s_c, on_w, dim=-1)) / 0.1], -1)
             sw = [self.sdf(oid, ((tP_w + k * tdp[:, None]) - com[:, None]) @ cR)[0].min(1, keepdim=True).values.clamp(-0.05, 0.2) / 0.05 for k in (1, 3, 6)]; lo = torch.gather(oz, 1, sup); nl = (lo < lo[:, :1] + 0.004).float().mean(1, keepdim=True); cos_ = (tdp[:, None] * on_w[:, :1]).sum(-1) / tdp.norm(dim=1, keepdim=True).clamp_min(1e-5)
             x_loc = torch.cat([*sw, (-W(s_c[:, 0]))[:, :2] / 0.05, nl, lo[:, :1] / 0.01, st["cv"].norm(dim=1, keepdim=True) / 0.1, st["cw"].norm(dim=1, keepdim=True), cos_], -1)
-        fx = st["fix"]; present = fx[:, :1]; c = fx[:, 1:4]; hb = fx[:, 4:7]; Pw = oP_w + com[:, None]
-        q = torch.maximum(torch.minimum(Pw, (c + hb)[:, None]), (c - hb)[:, None]); dv = q - Pw; dist = dv.norm(dim=-1)
+        fx = st["fix"]; fx = fx[:, None] if fx.dim() == 2 else fx; Pw = oP_w + com[:, None]; pr_ = fx[..., 0]; c_ = fx[..., 1:4]; h_ = fx[..., 4:7]         # (B,F,7): any number of boxes; each object point keeps its nearest fixture point
+        q_ = torch.maximum(torch.minimum(Pw[:, None], (c_ + h_)[:, :, None]), (c_ - h_)[:, :, None]); dv_ = q_ - Pw[:, None]; d_ = dv_.norm(dim=-1) + 1e3 * (1 - pr_)[..., None]; dist, bi = d_.min(1); dv = torch.gather(dv_, 1, bi[:, None, :, None].expand(-1, 1, -1, 3))[:, 0]; near_b = dist.argmin(1); bb = torch.gather(bi, 1, near_b[:, None])[:, 0]; ar = torch.arange(len(bb), device=bb.device); c = c_[ar, bb]; hb = h_[ar, bb]; present = pr_.max(1, keepdim=True).values; dist = dist.clamp_max(1e2)
         ifx = (-dist).topk(K_FIX, 1).indices; i3 = ifx[..., None].expand(-1, -1, 3)
         s_fix = torch.cat([torch.gather(oP_F, 1, i3) / 0.1, torch.gather(oN_F, 1, i3), W(torch.gather(dv, 1, i3)) / 0.05, torch.gather(dist, 1, ifx)[..., None].clamp_max(0.15) / 0.05], -1) * present[:, None]
         top = (c[:, 2:3] + hb[:, 2:3]); gapf = dist.min(1, keepdim=True).values.clamp_max(0.15)
@@ -212,14 +212,18 @@ class GeomWM:
 
     def step_members(self, st, a, hard=True):
         y, RF, aux = self.predict(st, a)
-        return self.compose(st, a, y, RF, aux, hard=hard), y
+        return self.compose(st, a, y, RF, aux, hard=hard and not self.cfg.get("soft_gate", False)), y
 
     # ---------------------------------------------------------------- planning
     def state_from_measure(self, m, step_geom, tid=None, oid=None):
         from opportunistic_play.common import wxyz_to_R
         oid = self.cur_obj if oid is None else oid; tid = self.cur_tool if tid is None else tid; d = self.dev
         Rm = wxyz_to_R(m["q"]).as_matrix(); com = np.asarray(m["p"]) + Rm @ self.O["com"][oid]; f = np.zeros(7, np.float32)
-        if step_geom is not None:
+        if isinstance(step_geom, (list, tuple)):                                                            # a fixture set
+            f = np.zeros((max(1, len(step_geom)), 7), np.float32)
+            for i_, b_ in enumerate(step_geom):
+                f[i_, 0] = 1.0; f[i_, 1:4] = b_["center"]; f[i_, 4:7] = b_["half"]
+        elif step_geom is not None:
             f[0] = 1.0; f[1:4] = step_geom["center"]; f[4:7] = step_geom["half"]
         tt = lambda x: torch.as_tensor(np.asarray(x, np.float32), device=d)
         return dict(com=tt(com), cR=tt(Rm), cv=tt(m["v"]), cw=tt(m["w"]), tp=tt(m["tcp_p"]), tR=tt(wxyz_to_R(m["tcp_q"]).as_matrix()), tv=tt(m["tcp_v"]), tw=tt(m["tcp_w"]), oid=torch.tensor(oid, device=d), tid=torch.tensor(tid, device=d), fix=tt(f))

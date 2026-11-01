@@ -38,3 +38,7 @@
 | 11:50 | Dev suite 2, 90 trials: frozen 38, speed fixes 41, kinematic filter 44, both 47, simulator ranking 66. Stalls before contact fall from 28-30 % to 7-11 %. Practice round p5 started: the learned planner drives and every proposal is labelled in simulation. |
 
 | 12:00 | Round cans removed from benchmark, models and bars by the user's decision (EXCLUDED.json). Start 0 without them: OURS 209/336 (62 %), 67/96 (70 %); 2.7 hybrid 141/336 (42 %), 43/96 (45 %). Dev suite 2 without tomato: frozen 38/84, kin 42/84, all four 47/84 (56 %), simulator ranking 64/84 (76 %). Full-set rows kept. |
+
+| 13:15 | Second half of 2.8 started from docs/cross_effector_wm_2_8/PHASE_2_8_NEXT_EXECUTION_PROMPT.md on branch nov_1_wm_first_2_8b. Legacy benchmark frozen as history. Frozen method start 1 finished: 260/480. World-model chain s3/k4 cancelled as superseded by the new split; practice p5, f3 and k3 continue as a test of on-policy data. Google Scanned Objects (CC-BY 4.0) fetched as new candidate targets, because YCB has too few untouched non-rolling objects. |
+
+| 14:21 | Legacy dev suite 2: on-policy round p5 with outcome model f3 44/90, against 47/90 before it: no gain, on-policy labels alone do not close the gap. World-model-only 46/90. Soft motion gate no gain. Contact-local inputs no gain on the fixed prediction test (33.4 against 34.1 deg at 15 ticks on moving windows). Single-object outcome models reach regret 13.0, 21.1, 9.7 deg on wood block, foam brick, power drill on small validation sets. |

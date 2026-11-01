@@ -80,24 +80,43 @@ def decode_rv(y, prim):
     return out + torch.sigmoid(y[..., 10:11]) * prim[..., 52:55] if y.shape[-1] > 10 else out
 
 
-class POMNet(nn.Module):
-    def __init__(self, M=5, width=512, depth=3, pw=64, n_prim=N_PRIM, n_y=N_Y):
+class AttnEnc(nn.Module):
+    """Points read through H queries that depend on the primitive, so the code describes the geometry that matters for this contact rather than the whole shape. Ensemble form: one query set per member."""
+    def __init__(self, M, d_in, d_q, w, H=4):
         super().__init__()
-        self.obj = PointEnc(M, 8, pw); self.tool = PointEnc(M, 7, pw); self.fix = PointEnc(M, 10, pw); self.M = M; self.n_prim = n_prim
-        dims = [n_prim + 6 * pw] + [width] * depth + [n_y]; self.layers = nn.ModuleList([BLinear(M, a, b) for a, b in zip(dims[:-1], dims[1:])])
+        self.l1 = BLinear(M, d_in, w); self.l2 = BLinear(M, w, w); self.q = BLinear(M, d_q, H * w); self.H = H; self.w = w
+
+    def forward(self, x, q):
+        m, B, N, D = x.shape; z = Fn.silu(self.l2(Fn.silu(self.l1(x.reshape(m, B * N, D))))).reshape(m, B, N, -1); Q = self.q(q).reshape(m, B, self.H, self.w); A = torch.softmax(z @ Q.transpose(-1, -2) / self.w ** 0.5, 2)
+        return torch.cat([(A.transpose(-1, -2) @ z).reshape(m, B, -1), z.max(2).values], -1)
+
+
+class POMNet(nn.Module):
+    def __init__(self, M=5, width=512, depth=3, pw=64, n_prim=N_PRIM, n_y=N_Y, film=False, attn=False):
+        super().__init__()
+        self.M = M; self.n_prim = n_prim; self.film = film; self.attn = attn
+        if attn:
+            self.obj = AttnEnc(M, 8, n_prim, pw); self.tool = AttnEnc(M, 7, n_prim, pw); self.fix = AttnEnc(M, 10, n_prim, pw); nz = 3 * 5 * pw
+        else:
+            self.obj = PointEnc(M, 8, pw); self.tool = PointEnc(M, 7, pw); self.fix = PointEnc(M, 10, pw); nz = 6 * pw
+        dims = [n_prim + nz] + [width] * depth + [n_y]; self.layers = nn.ModuleList([BLinear(M, a, b) for a, b in zip(dims[:-1], dims[1:])])
+        if film:                                                              # shape and tool code scale and shift every hidden layer, so different bodies can use different functions of the contact
+            self.fm = nn.ModuleList([BLinear(M, nz, 2 * width) for _ in range(depth)])
 
     def forward(self, prim, so, st, sf):
-        x = torch.cat([prim[..., :self.n_prim], self.obj(so), self.tool(st), self.fix(sf)], -1)
+        p_ = prim[..., :self.n_prim]; z = torch.cat([self.obj(so, p_), self.tool(st, p_), self.fix(sf, p_)], -1) if self.attn else torch.cat([self.obj(so), self.tool(st), self.fix(sf)], -1); x = torch.cat([p_, z], -1)
         for i, l in enumerate(self.layers):
             x = l(x)
             if i < len(self.layers) - 1:
+                if self.film:
+                    g, b = self.fm[i](z).chunk(2, -1); x = x * (1 + 0.5 * torch.tanh(g)) + b
                 x = Fn.silu(x)
         return x
 
 
 class POM:
-    def __init__(self, M=5, width=512, depth=3, pw=64, n_prim=N_PRIM, n_y=N_Y):
-        self.cfg = dict(kind="pom28", M=M, width=width, depth=depth, pw=pw, n_prim=n_prim, n_y=n_y); self.net = POMNet(M, width, depth, pw, n_prim, n_y); self.Tobj = {}; self.Ttool = {}
+    def __init__(self, M=5, width=512, depth=3, pw=64, n_prim=N_PRIM, n_y=N_Y, film=False, attn=False):
+        self.cfg = dict(kind="pom28", M=M, width=width, depth=depth, pw=pw, n_prim=n_prim, n_y=n_y, film=film, attn=attn); self.net = POMNet(M, width, depth, pw, n_prim, n_y, film, attn); self.Tobj = {}; self.Ttool = {}
 
     def tables(self, obj, tool):
         k = getattr(obj, "name", "o")
@@ -121,7 +140,7 @@ class POM:
 
     @classmethod
     def load(cls, path):
-        d = torch.load(Path(path) / "pom.pt", map_location="cpu", weights_only=False); c = d["cfg"]; n_p = d["net"]["layers.0.W"].shape[1] - 6 * c["pw"]; n_y = d["net"][f"layers.{c['depth']}.W"].shape[2]; p = cls(c["M"], c["width"], c["depth"], c["pw"], n_p, n_y); p.net.load_state_dict(d["net"]); return p
+        d = torch.load(Path(path) / "pom.pt", map_location="cpu", weights_only=False); c = d["cfg"]; n_p = d["net"]["layers.0.W"].shape[1] - 6 * c["pw"]; n_y = d["net"][f"layers.{c['depth']}.W"].shape[2]; n_p = c.get("n_prim", n_p) if c.get("attn") else n_p; p = cls(c["M"], c["width"], c["depth"], c["pw"], n_p, n_y, c.get("film", False), c.get("attn", False)); p.net.load_state_dict(d["net"]); return p
 
 
 def load_records(roots, objects=None, holdout=(), use_qs=True):
@@ -158,12 +177,12 @@ def load_records(roots, objects=None, holdout=(), use_qs=True):
     return dict(P=np.stack(P), SO=np.stack(SO), ST=np.stack(ST), SF=np.stack(SF), Y=np.stack(Y), GV=np.stack(GV)), [(a_, e_, g_, az_, q_, qg_) for (a_, e_), g_, az_, q_, qg_ in zip(meta, GR, AZ, Q0, QG)]
 
 
-def train(data, meta, out, holdout=(), steps=6000, M=5, width=512, batch=256, lr=1e-3, device="cuda", seed=0, w_rank=0.5, tau=0.2, n_prim=N_PRIM, n_y=N_Y):
+def train(data, meta, out, holdout=(), steps=6000, M=5, width=512, batch=256, lr=1e-3, device="cuda", seed=0, w_rank=0.5, tau=0.2, n_prim=N_PRIM, n_y=N_Y, film=False, attn=False):
     torch.manual_seed(seed); rng = np.random.default_rng(seed); n = len(meta); obj = np.array([m[0] for m in meta]); gid = np.array([m[2] for m in meta]); val_o = np.isin(obj, list(holdout)); h = rng.random(n) < 0.1
     if (gid >= 0).any():                                                      # whole decision states stay on one side of the validation split
         u_g, inv = np.unique(gid[gid >= 0], return_inverse=True); hg = rng.random(len(u_g)) < 0.1; h[gid >= 0] = hg[inv]
     tr = ~val_o & ~h; va = ~val_o & h
-    T = {k: torch.as_tensor(v, device=device) for k, v in data.items()}; pom = POM(M, width, n_prim=n_prim, n_y=n_y); pom.net.to(device); opt = torch.optim.Adam(pom.net.parameters(), lr=lr, weight_decay=1e-4); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps); ys = torch.as_tensor(Y_SCALE, device=device); idx = np.where(tr)[0]
+    T = {k: torch.as_tensor(v, device=device) for k, v in data.items()}; pom = POM(M, width, n_prim=n_prim, n_y=n_y, film=film, attn=attn); pom.net.to(device); opt = torch.optim.Adam(pom.net.parameters(), lr=lr, weight_decay=1e-4); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps); ys = torch.as_tensor(Y_SCALE, device=device); idx = np.where(tr)[0]
     big = np.linalg.norm(data["Y"][:, :3], axis=1) > 0.35; w = np.ones(n); w[big] = 3.0; p = w[idx] / w[idx].sum()
     def loss(y, Yt, Pt):
         rv = decode_rv(y, Pt); mv = Yt[..., 6] > 0.5; is_arc = (Pt[..., 26] > 0.5) & mv                  # rigid motion is regressed on primitives that moved the object; whether it moves is a separate classification
