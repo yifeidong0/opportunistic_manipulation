@@ -1,4 +1,5 @@
 run,n,success,rate,ci_lo,ci_hi,held,within15,invalid,no_contact,lost,yaw90,yaw180,reorient
+final b0 train,30,16,0.533,0.361,0.698,16,9,1,0,2,8/10,7/10,1/10
 final ours train,360,210,0.583,0.532,0.633,170,113,30,12,34,94/120,66/120,50/120
 final ours sealed,120,72,0.6,0.511,0.683,67,35,8,3,15,28/40,23/40,21/40
 dev f_a_wm_old_proposals,72,38,0.528,0.414,0.639,32,18,8,3,9,20/24,8/24,10/24

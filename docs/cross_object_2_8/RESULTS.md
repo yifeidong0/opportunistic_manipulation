@@ -4,7 +4,7 @@ Written for a robotics PhD student deciding what to implement, what to stop and 
 
 ## 1. Executive verdict
 
-**The direction is promising, and the 75 % stop target is not reached on the frozen evaluation so far.** Final evaluation, finished cells: training objects 210/360 (58 %, 95 % CI 53-63 %), sealed objects 72/120 (60 %, 95 % CI 51-68 %). Plan targets: 70 % on training objects (not met), 60 % on sealed objects (met). Same trials, Phase 2.7 hybrid on training objects: not run; difference baseline not finished.
+**The direction is promising, and the 75 % stop target is not reached on the frozen evaluation so far.** Final evaluation, finished cells: training objects 210/360 (58 %, 95 % CI 53-63 %), sealed objects 72/120 (60 %, 95 % CI 51-68 %). Plan targets: 70 % on training objects (not met), 60 % on sealed objects (met). Same trials, Phase 2.7 hybrid on training objects: 16/30 (53 %, 95 % CI 36-70 %); difference +5 points.
 
 - **Biggest novelty threat:** contact-mode planners (HiDex, CMGMP) and large point-flow world models (PointWorld) already cover contact-rich planning and cross-embodiment prediction. What this phase adds is held-object tools across unseen target objects from play data, and that claim rests on the sealed row above.
 - **Main implementation risk:** ranking. Simulator ranking on the dev suite gives 56/72 (78 %, 95 % CI 67-86 %), the combined learned ranker 52/72 (72 %, 95 % CI 61-81 %). The remaining gap is model quality, since a 1.5 mm path offset changes the outcome by only about 4 deg.
@@ -22,6 +22,7 @@ The broader vision (translating dexterous demonstrations into contact strategies
 
 | run | success | 95 % CI | held | yaw 90 | yaw 180 | reorient | invalid | lost |
 |---|---|---|---|---|---|---|---|---|
+| final b0 train | 16/30 (53 %) | 36-70 % | 16 | 8/10 | 7/10 | 1/10 | 1 | 2 |
 | final ours train | 210/360 (58 %) | 53-63 % | 170 | 94/120 | 66/120 | 50/120 | 30 | 34 |
 | final ours sealed | 72/120 (60 %) | 51-68 % | 67 | 28/40 | 23/40 | 21/40 | 8 | 15 |
 | dev f_a_wm_old_proposals | 38/72 (53 %) | 41-64 % | 32 | 20/24 | 8/24 | 10/24 | 8 | 9 |
