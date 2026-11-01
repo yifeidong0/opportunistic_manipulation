@@ -242,6 +242,13 @@ class MPC28(SkillMPC):
         if self.mode == "oracle":
             J, th_list = self._oracle_closed_loop(cands, R_goal); info["th_pred"] = th_list
             return J + float(self.c.get("oracle_noise", 0.0)) * self.rng.random(K), A, info
+        if self.mode == "wm":                                                  # world model only: every future-state term comes from its rollouts; memory, tabu and time are measured, not predicted
+            J = self._wm_cost(cands, m, A, Rg, th_now, c_)
+            for i, c in enumerate(cands):
+                if "mem_err" in c["meta"]:
+                    J[i] = min(J[i], (float(c["meta"]["mem_err"]) + float(self.c.get("mem_margin", 8.0))) / 30.0)
+            sd = max(float(J.std()), 1e-6); J = J + self._tabu_cost(cands) + sd * self._time_cost(cands, m) + 0.01 * self.rng.random(K)
+            return J, A, info
         if self.mode == "pom":
             out = self._score_pom(cands, m, R_goal, th_now, Jl, Jv, A, info)
             if self.c.get("shadow"):                                           # diagnostic: every candidate also runs in the simulator, the learned choice is still the one executed
@@ -405,7 +412,7 @@ def make_planner(policy, env, u, g, obj, tool, wm, library, planner, rng, mask, 
         library.obj = obj; gen = GenericContactGenerator(g, obj, horizon=15, step=u.step_geometry(), rng=rng, lib=library)
         return SkillMPC(wm, g, gen, ContactArchive(obj), obj, u.step_geometry(), cfg=dict(LEGACY_27, **planner), rng=rng, mask_jaw=mask, mode="model", env=env, record=record)
     gen = GenericContactGenerator(g, obj, horizon=int(planner.get("horizon", BASE["horizon"])), step=u.step_geometry(), rng=rng, lib=EffectLibrary(obj), cfg=dict(ms_choices=planner.get("ms_choices", [0.4, 0.6, 0.9]), p_fixture=planner.get("p_fixture", 0.5), L_rel=1.3, direct_nav=True, nav_turn=planner.get("nav_turn", True), min_turn=planner.get("min_turn", False), gentle=planner.get("gentle", 1.0)))
-    mode = dict(sim="sim", oracle="oracle", hyb="model", model="model", lib="template", random="random", pom="pom")[policy]
+    mode = dict(sim="sim", oracle="oracle", hyb="model", model="model", lib="template", random="random", pom="pom", wm="wm")[policy]
     cfg = dict(planner)
     if policy == "model":
         cfg["w_library"] = 0.0; cfg["w_chain"] = 0.0

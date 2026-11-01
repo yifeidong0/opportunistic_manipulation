@@ -94,7 +94,7 @@ def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", 
                    plan_time_s=float(np.mean(plan_time)) if plan_time else 0.0, n_decisions=getattr(pl, "n_decisions", None), stats=getattr(pl, "stats", None), th_hist=th_hist, q_hist=q_hist, p_hist=p_hist, tcp_hist=tcp_hist, q_goal=R_to_wxyz(R_goal).tolist(), video_every=video_every)
         res["replaces"] = tr.get("replaces"); results.append(res)
         if res["invalid_start"] and frozen:                                    # pre-registered rule: the next frozen start of the same goal replaces an invalid start
-            used = {(t["k"], t["goal"]) for t in trials}; nxt = [t for t in split["objects"][asset]["trials"] if t["goal"] == tr["goal"] and t["k"] > tr["k"] and (t["k"], t["goal"]) not in used]
+            used = {(t["k"], t["goal"]) for t in trials}; nxt = [t for t in split["objects"][asset]["trials"] if t["goal"] == tr["goal"] and t["k"] > max(tr["k"], split.get("reserve_from", 0) - 1) and (t["k"], t["goal"]) not in used]
             if nxt:
                 trials.append(dict(nxt[0], replaces=int(tr["k"])))
         if frames:

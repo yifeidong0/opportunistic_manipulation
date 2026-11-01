@@ -3,6 +3,8 @@ Excluded as targets (held tools may stay effectors):
   named types     cans, cups, mugs, bottles, jars, balls, bowls, fruit, pens and markers, read from name and description (a screen, never the only test)
   held tools      the eight held tools are not targets
   roll index      in each stable pose, for eight horizontal axes through the centre of mass, relative variation of the support function around the axis; its minimum is 0 for a body that rolls like a solid of revolution and 0.34 for a cube on a face. Excluded when poses with index below 0.20 hold more than a quarter of the stable-pose probability
+  axis index      over 300 axes through the centre of mass, the smallest relative variation of the support function around the axis: near 0 for a body of revolution such as a pot, urn or tape roll even when it stands stably. Below 0.10: excluded. Cube 0.14 (body diagonal)
+  rod             largest extent at least three times the middle one and axis index below 0.25: a handle or pen shape that rolls when it lies down
   size            largest extent 60-240 mm, smallest extent >= 18 mm, hull volume >= 30 cm3, mass <= 0.8 kg at the benchmark density of 300 kg/m3
   poses           stable poses of the hull with probability >= 3 %, COM margin >= 6 mm; at least one yaw-valid pose and one reorientation pair with tilt 45-135 deg and tipping rise <= 50 mm
   physics         every used pose settles in the real scene with the robot parked
@@ -28,6 +30,16 @@ def roll_index(V, com, Rm):
     return best
 
 
+FIB = np.array([[np.cos(t) * np.sin(p), np.sin(t) * np.sin(p), np.cos(p)] for p, t in zip(np.arccos(1 - np.arange(300) / 300), np.pi * (1 + 5 ** 0.5) * np.arange(300))])
+
+
+def axis_index(V, com):
+    W = V - com; best = 9.0; ph = np.linspace(0, 2 * np.pi, 48, endpoint=False)
+    for u in FIB:
+        e1 = np.cross(u, [0.3, 0.5, 0.81]); e1 /= np.linalg.norm(e1); e2 = np.cross(u, e1); D = np.outer(np.cos(ph), e1) + np.outer(np.sin(ph), e2); h = (W @ D.T).max(0); best = min(best, float((h.max() - h.min()) / h.mean()))
+    return best
+
+
 rows = {}; S = json.load(open("docs/cross_object_2_8/SPLIT.json")); S2 = json.load(open("docs/cross_object_2_8/SPLIT_OOD2.json"))
 srcs = [("ycb", d, d.name, d.name) for d in sorted(YCB_MODELS.iterdir()) if (d / "collision.ply").exists()]
 for d in sorted(Path(a.gso).iterdir()):
@@ -42,6 +54,9 @@ for src, d, name, text in srcs:
         N = hull.face_normals; A = hull.area_faces; flat = float(A[(N @ N[np.argmax(A)]) > 0.98].sum() / A.sum())
         r.update(family=fam, sphericity=spher, aspect=aspect, fill=fill, extents=ext.tolist(), volume_cm3=float(hull.volume * 1e6), mass=mass, flat_frac=flat)
         if BAD.search(text.replace("_", " ")): r["reasons"].append("excluded type by name or description")
+        ai = axis_index(V, com); r["axis_index"] = ai
+        if ai < 0.10: r["reasons"].append(f"body of revolution, axis index {ai:.2f}")
+        if ext[2] >= 3 * ext[1] and ai < 0.25: r["reasons"].append(f"rod, axis index {ai:.2f}")
         if name in TOOLS: r["reasons"].append("held tool")
         if name == "077_rubiks_cube": r["reasons"].append("task object of phases 2.1-2.6")
         if ext[2] > 0.24 or ext[2] < 0.06: r["reasons"].append(f"largest extent {ext[2] * 1000:.0f} mm")
