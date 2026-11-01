@@ -30,3 +30,8 @@ def test_fixture_set_equals_single_box():
 
 def test_split_v2_audit():
     spec = importlib.util.spec_from_file_location("check_split", "scripts/v2/check_split.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+
+
+def test_planner_modules_import():
+    """A broken planner module fails whole job queues silently: catch it before launching."""
+    import opportunistic_play.planning.mpc28, opportunistic_play.planning.eval28, opportunistic_play.play.practice28, opportunistic_play.models.train28

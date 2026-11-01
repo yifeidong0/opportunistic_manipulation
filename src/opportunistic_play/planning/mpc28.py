@@ -287,10 +287,7 @@ class MPC28(SkillMPC):
                 ro = self._rollout_core(state_from_measure(m, agg, modes, self.g, self.step_geom, eff_index), core, tp0, tR0)
         th = goal_error_deg(ro["cube_R"], Rg)
         if self.mode == "model" and self.c["risk_mode"] == "cvar" and "cube_R_members" in ro:
-            thm = goal_error_deg(ro["cube_R_members"], Rg)
-        if getattr(self, "p_goal", None) is not None:
-            g = np.asarray(self.p_goal, float); thm = thm + 600.0 * np.linalg.norm(ro["cube_p_members"][..., :len(g)] - g, axis=-1)
-        Jm = stage_cost(thm, ro["cube_p_members"], c_); n_w = max(1, int(round(self.c["cvar_frac"] * Jm.shape[0]))); J = np.sort(Jm, 0)[-n_w:].mean(0)
+            thm = goal_error_deg(ro["cube_R_members"], Rg); Jm = stage_cost(thm, ro["cube_p_members"], c_); n_w = max(1, int(round(self.c["cvar_frac"] * Jm.shape[0]))); J = np.sort(Jm, 0)[-n_w:].mean(0)
         else:
             J = stage_cost(th, ro["cube_p"], c_)
         J = J + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1 + self.c["w_noprog"] * (th.min(1) > th_now - self.c["noprog_deg"]) * (Jv > th_now / 30.0 - 0.05)
