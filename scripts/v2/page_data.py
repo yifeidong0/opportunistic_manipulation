@@ -72,7 +72,7 @@ if a.media:
     from scipy.spatial.transform import Rotation as R
     Sz = 170; L = S["train"] + S["test"] + S["dev_exposed"]; W = 7; H = int(np.ceil(len(L) / W)); Sh = Image.new("RGB", (W * Sz, H * (Sz + 22)), (250, 250, 248)); d_ = ImageDraw.Draw(Sh); fn = ImageFont.truetype(FONT, 12)
     for i, n in enumerate(L):
-        p = (YCB_MODELS if (YCB_MODELS / n).exists() else GSO_MODELS) / n; h = trimesh.load(p / "collision.ply", force="mesh").convex_hull; im = Thumb(h, Sz - 8).draw(R.from_quat(S["objects"][n]["poses"][0]["q_xyzw"]).as_matrix(), bg=(250, 250, 248)); x, y = (i % W) * Sz, (i // W) * (Sz + 22); Sh.paste(im, (x + 4, y)); g = "train" if n in S["train"] else "test" if n in S["test"] else "dev"; d_.text((x + 6, y + Sz - 6), f"{g}: {short(n)[:19]}", font=fn, fill=(40, 45, 50))
+        p = (YCB_MODELS if (YCB_MODELS / n).exists() else GSO_MODELS) / n; h = trimesh.load(p / "collision.ply", force="mesh").convex_hull; im = Thumb(h, Sz - 8).draw(R.from_quat(S["objects"][n]["poses"][0]["q_xyzw"]).as_matrix(), bg=(250, 250, 248)); x, y = (i % W) * Sz, (i // W) * (Sz + 22); Sh.paste(im, (x + 4, y)); g = "train" if n in S["train"] else "test" if n in S["test"] else "dev"; d_.text((x + 6, y + Sz - 6), f"{g}: {short(n)[:16]}", font=fn, fill=(40, 45, 50))
     (ROOT / "assets/figures").mkdir(parents=True, exist_ok=True); Sh.save(ROOT / "assets/figures/objects_v2.jpg", quality=88)
     P = eligible("results/oplay28b/dev/v_a0", "dev"); ok = [x for x in P if x["ok"]]; bad = [x for x in P if not x["ok"]]; clips = []; (ROOT / "assets/videos").mkdir(parents=True, exist_ok=True)
     pick = []; seen = collections.Counter()

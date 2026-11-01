@@ -342,21 +342,27 @@ class MPC28(SkillMPC):
         return w * (T - T.mean()) / max(float(T.std()), 1e-6)
 
     def _wm_cost(self, cands, m, A, Rg, th_now, c_):
-        """Tick-level model cost of the proposals, from each proposal's pre-contact pose."""
+        """Tick-level model cost of the proposals, from each proposal's pre-contact pose. With wm_settle > 0 the rollout continues after the primitive: the tool backs off and the object is left alone, so a tilt that would fall back when released is not counted as progress. With terminal, the cost is the error at the end of that rollout."""
         from opportunistic_play.envs.robot_controller import waypoint_actions
-        K = len(cands); core = np.zeros_like(A); tp0 = np.zeros((K, 3), np.float32); tR0 = np.zeros((K, 3, 3), np.float32)
+        K = len(cands); s_ = int(self.c.get("wm_settle", 0)); H = A.shape[1] + s_; core = np.zeros((K, H, A.shape[2]), np.float32); tp0 = np.zeros((K, 3), np.float32); tR0 = np.zeros((K, 3, 3), np.float32); Rc_ = wxyz_to_R(m["q"])
         for i, c in enumerate(cands):
             nn = int(c["meta"].get("n_nav", 0)) if c["wps"] is not None else 0
-            if nn > 0:
-                p0, R0 = c["wps"][nn][0], c["wps"][nn][1]; core[i] = waypoint_actions(p0, R0, c["wps"][nn:], A.shape[1], c["jaw"], gain=1.0); tp0[i] = p0; tR0[i] = R0.as_matrix()
+            if nn > 0 or s_:
+                p0, R0 = (c["wps"][nn][0], c["wps"][nn][1]) if nn > 0 else (np.asarray(m["tcp_p"], float), wxyz_to_R(m["tcp_q"])); W = list(c["wps"][nn:])
+                if s_ and W:
+                    rp = np.array(W[-1][0], float) - 0.05 * Rc_.apply(np.asarray(c["meta"]["theta"]["a"], float)); rp[2] += 0.03; W.append((rp, W[-1][1]))
+                core[i] = waypoint_actions(p0, R0, W, H, c["jaw"], gain=1.0); tp0[i] = p0; tR0[i] = R0.as_matrix()
             else:
-                core[i] = A[i]; tp0[i] = m["tcp_p"]; tR0[i] = wxyz_to_R(m["tcp_q"]).as_matrix()
+                core[i, :A.shape[1]] = A[i]; tp0[i] = m["tcp_p"]; tR0[i] = wxyz_to_R(m["tcp_q"]).as_matrix()
         if self.mask_jaw:
             core[..., 6] = 0.0
         ro = self.wm.rollout_core(self.wm.state_from_measure(m, self.step_geom), core, tp0, tR0); thm = goal_error_deg(ro["cube_R_members"], Rg)
         if getattr(self, "p_goal", None) is not None:
             g = np.asarray(self.p_goal, float); thm = thm + 600.0 * np.linalg.norm(ro["cube_p_members"][..., :len(g)] - g, axis=-1)
-        Jm = stage_cost(thm, ro["cube_p_members"], c_); n_w = max(1, int(round(self.c["cvar_frac"] * Jm.shape[0])))
+        Jm = stage_cost(thm, ro["cube_p_members"], c_)
+        if self.c.get("terminal", False):
+            Jm = thm[..., -5:].mean(-1) / 30.0 + stage_cost(thm * 0.0, ro["cube_p_members"], c_)
+        n_w = max(1, int(round(self.c["cvar_frac"] * Jm.shape[0])))
         return np.sort(Jm, 0)[-n_w:].mean(0) + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1
 
     def _chain_pom(self, cands, m, Rc, com, R_goal, rv, dp, pm, cv, J, th_now):
