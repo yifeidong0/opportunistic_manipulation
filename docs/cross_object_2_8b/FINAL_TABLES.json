@@ -727,201 +727,462 @@
  },
  "b0": {
   "train": {
-   "cells": 9,
+   "cells": 41,
    "planned_cells": 200,
-   "k": 32,
-   "n": 54,
-   "rate": 59.3,
+   "k": 91,
+   "n": 246,
+   "rate": 37.0,
    "ci": [
-    46.0,
-    71.3
+    31.2,
+    43.2
    ],
-   "held": 32,
-   "held_rate": 59.3,
-   "lost": 2,
-   "invalid": 8,
-   "high_force": 23,
-   "no_contact": 0,
+   "held": 85,
+   "held_rate": 34.6,
+   "lost": 9,
+   "invalid": 27,
+   "high_force": 145,
+   "no_contact": 1,
    "reasons": {
-    "None": 52,
-    "cube_lost": 2
+    "None": 233,
+    "cube_lost": 9,
+    "tcp_out_of_workspace": 4
    },
    "by_goal": {
     "yaw90": [
-     13,
-     18
+     40,
+     82
     ],
     "yaw180": [
-     9,
-     18
+     19,
+     82
     ],
     "reorient": [
-     10,
-     18
+     32,
+     82
     ]
    },
    "by_object": {
-    "008_pudding_box": [
-     3,
-     6
+    "Wrigley_Orbit_Mint_Variety_18_Count": [
+     1,
+     12
     ],
-    "035_power_drill": [
-     3,
-     6
-    ],
-    "Perricone_MD_The_Power_Treatments": [
-     3,
-     6
-    ],
-    "071_nine_hole_peg_test": [
-     3,
-     6
-    ],
-    "BATHROOM_FURNITURE_SET_1": [
+    "Thomas_Friends_Woodan_Railway_Henry": [
      2,
-     6
+     12
     ],
-    "061_foam_brick": [
-     5,
-     6
-    ],
-    "073-a_lego_duplo": [
+    "Schleich_African_Black_Rhino": [
      6,
      6
     ],
-    "073-e_lego_duplo": [
+    "Fruity_Friends": [
      3,
+     6
+    ],
+    "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure": [
+     4,
+     6
+    ],
+    "008_pudding_box": [
+     3,
+     12
+    ],
+    "035_power_drill": [
+     3,
+     12
+    ],
+    "Perricone_MD_The_Power_Treatments": [
+     6,
+     12
+    ],
+    "071_nine_hole_peg_test": [
+     5,
+     12
+    ],
+    "BlackBlack_Nintendo_3DSXL": [
+     3,
+     6
+    ],
+    "Ecoforms_Plant_Container_QP_Turquoise": [
+     2,
+     12
+    ],
+    "BATHROOM_FURNITURE_SET_1": [
+     3,
+     12
+    ],
+    "061_foam_brick": [
+     7,
+     12
+    ],
+    "3D_Dollhouse_Swing": [
+     4,
+     12
+    ],
+    "COAST_GUARD_BOAT": [
+     4,
+     12
+    ],
+    "073-a_lego_duplo": [
+     8,
+     12
+    ],
+    "Perricone_MD_Cold_Plasma_Body": [
+     2,
+     6
+    ],
+    "073-e_lego_duplo": [
+     6,
+     12
+    ],
+    "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor": [
+     3,
+     12
+    ],
+    "Great_Dinos_Triceratops_Toy": [
+     3,
+     6
+    ],
+    "Circo_Fish_Toothbrush_Holder_14995988": [
+     2,
+     6
+    ],
+    "003_cracker_box": [
+     2,
+     6
+    ],
+    "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count": [
+     4,
      6
     ],
     "036_wood_block": [
      4,
-     6
+     12
+    ],
+    "Lego_Friends_Mia": [
+     1,
+     12
     ]
    },
    "by_tool": {
+    "004_sugar_box": [
+     19,
+     96
+    ],
     "013_apple": [
-     32,
-     54
+     72,
+     150
     ]
    },
    "by_object_goal": {
-    "008_pudding_box|yaw90": [
+    "Wrigley_Orbit_Mint_Variety_18_Count|yaw90": [
+     0,
+     4
+    ],
+    "Wrigley_Orbit_Mint_Variety_18_Count|yaw180": [
+     0,
+     4
+    ],
+    "Wrigley_Orbit_Mint_Variety_18_Count|reorient": [
+     1,
+     4
+    ],
+    "Thomas_Friends_Woodan_Railway_Henry|yaw90": [
+     1,
+     4
+    ],
+    "Thomas_Friends_Woodan_Railway_Henry|yaw180": [
+     0,
+     4
+    ],
+    "Thomas_Friends_Woodan_Railway_Henry|reorient": [
+     1,
+     4
+    ],
+    "Schleich_African_Black_Rhino|yaw90": [
      2,
      2
+    ],
+    "Schleich_African_Black_Rhino|yaw180": [
+     2,
+     2
+    ],
+    "Schleich_African_Black_Rhino|reorient": [
+     2,
+     2
+    ],
+    "Fruity_Friends|yaw90": [
+     1,
+     2
+    ],
+    "Fruity_Friends|yaw180": [
+     1,
+     2
+    ],
+    "Fruity_Friends|reorient": [
+     1,
+     2
+    ],
+    "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure|yaw90": [
+     2,
+     2
+    ],
+    "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure|yaw180": [
+     0,
+     2
+    ],
+    "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure|reorient": [
+     2,
+     2
+    ],
+    "008_pudding_box|yaw90": [
+     2,
+     4
     ],
     "008_pudding_box|yaw180": [
      1,
-     2
+     4
     ],
     "008_pudding_box|reorient": [
      0,
-     2
+     4
     ],
     "035_power_drill|yaw90": [
      2,
-     2
-    ],
-    "035_power_drill|reorient": [
-     0,
-     2
+     4
     ],
     "035_power_drill|yaw180": [
      1,
-     2
+     4
     ],
-    "Perricone_MD_The_Power_Treatments|yaw90": [
-     1,
-     2
+    "035_power_drill|reorient": [
+     0,
+     4
     ],
     "Perricone_MD_The_Power_Treatments|yaw180": [
      0,
-     2
+     4
     ],
     "Perricone_MD_The_Power_Treatments|reorient": [
+     4,
+     4
+    ],
+    "Perricone_MD_The_Power_Treatments|yaw90": [
      2,
-     2
+     4
     ],
     "071_nine_hole_peg_test|yaw90": [
      0,
-     2
+     4
     ],
     "071_nine_hole_peg_test|yaw180": [
      1,
-     2
+     4
     ],
     "071_nine_hole_peg_test|reorient": [
-     2,
-     2
+     4,
+     4
     ],
-    "BATHROOM_FURNITURE_SET_1|yaw90": [
+    "BlackBlack_Nintendo_3DSXL|yaw90": [
      1,
      2
     ],
-    "BATHROOM_FURNITURE_SET_1|yaw180": [
-     1,
-     2
-    ],
-    "BATHROOM_FURNITURE_SET_1|reorient": [
+    "BlackBlack_Nintendo_3DSXL|yaw180": [
      0,
      2
     ],
-    "061_foam_brick|yaw90": [
+    "BlackBlack_Nintendo_3DSXL|reorient": [
      2,
      2
+    ],
+    "Ecoforms_Plant_Container_QP_Turquoise|yaw90": [
+     0,
+     4
+    ],
+    "Ecoforms_Plant_Container_QP_Turquoise|yaw180": [
+     2,
+     4
+    ],
+    "Ecoforms_Plant_Container_QP_Turquoise|reorient": [
+     0,
+     4
+    ],
+    "BATHROOM_FURNITURE_SET_1|yaw90": [
+     2,
+     4
+    ],
+    "BATHROOM_FURNITURE_SET_1|yaw180": [
+     1,
+     4
+    ],
+    "BATHROOM_FURNITURE_SET_1|reorient": [
+     0,
+     4
+    ],
+    "061_foam_brick|yaw90": [
+     4,
+     4
     ],
     "061_foam_brick|yaw180": [
      2,
-     2
+     4
     ],
     "061_foam_brick|reorient": [
      1,
-     2
+     4
+    ],
+    "3D_Dollhouse_Swing|yaw90": [
+     2,
+     4
+    ],
+    "3D_Dollhouse_Swing|yaw180": [
+     1,
+     4
+    ],
+    "3D_Dollhouse_Swing|reorient": [
+     1,
+     4
+    ],
+    "COAST_GUARD_BOAT|yaw90": [
+     2,
+     4
+    ],
+    "COAST_GUARD_BOAT|yaw180": [
+     2,
+     4
+    ],
+    "COAST_GUARD_BOAT|reorient": [
+     0,
+     4
     ],
     "073-a_lego_duplo|yaw90": [
-     2,
-     2
+     3,
+     4
     ],
     "073-a_lego_duplo|yaw180": [
      2,
-     2
+     4
     ],
     "073-a_lego_duplo|reorient": [
-     2,
+     3,
+     4
+    ],
+    "Perricone_MD_Cold_Plasma_Body|yaw90": [
+     1,
      2
     ],
-    "073-e_lego_duplo|yaw90": [
+    "Perricone_MD_Cold_Plasma_Body|yaw180": [
+     0,
+     2
+    ],
+    "Perricone_MD_Cold_Plasma_Body|reorient": [
      1,
      2
     ],
     "073-e_lego_duplo|yaw180": [
-     0,
-     2
+     1,
+     4
     ],
     "073-e_lego_duplo|reorient": [
      2,
+     4
+    ],
+    "073-e_lego_duplo|yaw90": [
+     3,
+     4
+    ],
+    "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor|yaw180": [
+     0,
+     4
+    ],
+    "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor|reorient": [
+     1,
+     4
+    ],
+    "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor|yaw90": [
+     2,
+     4
+    ],
+    "Great_Dinos_Triceratops_Toy|yaw90": [
+     1,
+     2
+    ],
+    "Great_Dinos_Triceratops_Toy|yaw180": [
+     0,
+     2
+    ],
+    "Great_Dinos_Triceratops_Toy|reorient": [
+     2,
+     2
+    ],
+    "Circo_Fish_Toothbrush_Holder_14995988|reorient": [
+     0,
+     2
+    ],
+    "Circo_Fish_Toothbrush_Holder_14995988|yaw180": [
+     0,
+     2
+    ],
+    "Circo_Fish_Toothbrush_Holder_14995988|yaw90": [
+     2,
+     2
+    ],
+    "003_cracker_box|yaw90": [
+     0,
+     2
+    ],
+    "003_cracker_box|yaw180": [
+     0,
+     2
+    ],
+    "003_cracker_box|reorient": [
+     2,
+     2
+    ],
+    "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count|yaw90": [
+     2,
+     2
+    ],
+    "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count|yaw180": [
+     1,
+     2
+    ],
+    "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count|reorient": [
+     1,
      2
     ],
     "036_wood_block|yaw90": [
      2,
-     2
+     4
     ],
     "036_wood_block|yaw180": [
      1,
-     2
+     4
     ],
     "036_wood_block|reorient": [
      1,
-     2
+     4
+    ],
+    "Lego_Friends_Mia|yaw90": [
+     1,
+     4
+    ],
+    "Lego_Friends_Mia|yaw180": [
+     0,
+     4
+    ],
+    "Lego_Friends_Mia|reorient": [
+     0,
+     4
     ]
    },
    "worst_object": [
-    "BATHROOM_FURNITURE_SET_1",
+    "Wrigley_Orbit_Mint_Variety_18_Count",
     [
-     2,
-     6
+     1,
+     12
     ]
    ],
-   "plan_ms": 469
+   "plan_ms": 615
   },
   "test": {
    "cells": 80,

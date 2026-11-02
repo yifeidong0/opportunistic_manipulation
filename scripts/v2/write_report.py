@@ -24,6 +24,16 @@ for f in glob.glob("results/oplay28b/stress/frozen/*/*/*/eval.json"):
 sn = dict(base="standard 15 mm step", low="8 mm step", high="30 mm step", moved="step moved", rotated="step rotated 30 deg", none="no fixture", two="two fixtures", other_side="object starts behind the step", position="yaw 90 plus an 8 cm position goal", new_tool="tool outside the eight (adjustable wrench)")
 Sr = "\n".join(f"| {sn[k]} | {St[k][0]}/{St[k][1]} ({round(100 * St[k][0] / St[k][1])} %) |" for k in sn if k in St)
 wo = lambda t: "" if not t["worst_object"] else f"{t['worst_object'][0].replace('_', ' ')[:32]}, {t['worst_object'][1][0]}/{t['worst_object'][1][1]}"
+def paired(a, b):
+    A = {}; B = {}
+    for r, D in ((a, A), (b, B)):
+        for f in glob.glob(f"results/oplay28b/dev/{r}/train/*/*/eval.json"):
+            p = f.split("/")
+            for x in json.load(open(f))["trials"]:
+                if not x["invalid_start"]:
+                    D[(p[-3], p[-2], x["k"])] = bool(x["success30"])
+    K = set(A) & set(B); return len(K), sum(A[k] for k in K), sum(B[k] for k in K)
+rp = paired("R0", "R3")
 T = f"""# Phase 2.8, second half: world-model-first manipulation on a clean benchmark
 
 Written for a robotics researcher who has not followed the internal phases. All numbers are measured in simulation (ManiSkill 3, PhysX CPU, xArm7 with a parallel gripper). Results page: https://claude.ai/artifact/QTjhE68M2VAEtU4GG177EQ
@@ -79,6 +89,7 @@ These are development numbers on 150 training-object and 36 development-object t
 | Hybrid + ensemble sampling when stuck | {d('t1')} | {d('t1', 'exposed')} |
 | Newest models (on-policy data) | {d('h4')} | {d('h4', 'exposed')} |
 | Hybrid with stretched-object world model | {d('h5_e0')} | {d('h5_e0', 'exposed')} |
+| Hybrid with finer-geometry world model | {d('h6_g0')} | {d('h6_g0', 'exposed')} |
 | Learned combiner | {d('c2')} | {d('c2', 'exposed')} |
 | Hybrid + larger rising-push share | {d('h3_rise')} | {d('h3_rise', 'exposed')} |
 | Old hybrid, old models | {d('f_hyb_old')} | {d('f_hyb_old', 'exposed')} |
@@ -98,8 +109,16 @@ Mean rotation error on moving windows, 15 ticks ahead, free-running. No motion: 
 | c0, support-change windows weighted 20 times | {wm('c0', 'train')} | {wm('c0', 'exposed')} | {reg('c0')} |
 | b1, + on-policy trajectories | {wm('b1', 'train')} | {wm('b1', 'exposed')} | {reg('b1')} |
 | e0, + stretched training objects | {wm('e0', 'train')} | {wm('e0', 'exposed')} | {reg('e0')} |
+| g0, finer geometry (192 object points, 128 tool points, 32 contact pairs) on a0's data | {wm('g0', 'train')} | {wm('g0', 'exposed')} | {reg('g0')} |
 
-Training-window columns from b0 on include other data, so they are not directly comparable with a0. Random choice has regret 26.9 deg on the same labelled states. The plain architecture stayed best on regret. This is the plan's explicit go/no-go: richer architecture did not earn its place.
+Training-window columns from b0 to e0 include other data, so they are not directly comparable with a0; g0 uses a0's data. Random choice has regret 26.9 deg on the same labelled states. Added inputs and heads did not earn their place. Finer geometry is the only change that improved prediction on unseen objects at the same data and budget (contact windows {wm('g0', 'exposed', g_='contact')} against {wm('a0', 'exposed', g_='contact')} deg), but it did not improve regret or closed-loop success.
+
+Large one-goal comparisons on training objects (paired trials, enough to see about 5 points):
+
+| Reorient, paired | Trials | Success |
+|---|---|---|
+| Simulator ranking (privileged) | {rp[0]} | {rp[2]} ({round(100 * rp[2] / rp[0])} %) |
+| Ours, frozen | {rp[0]} | {rp[1]} ({round(100 * rp[1] / rp[0])} %) |
 
 ## Generality probes
 

@@ -36,7 +36,7 @@ The robot holds a tool and looks at the object's pose. It samples about 36 conta
 | **Ours, test objects** | **327/480 (68.1 %)** | 63.8-72.1 | 80/80 | 315 | 134/160 | 111/160 | 82/160 | 5 | 30 |
 | Ours, training objects | 858/1200 (71.5 %) | 68.9-74.0 | 200/200 | 831 | 340/400 | 295/400 | 223/400 | 13 | 69 |
 | Phase 2.7 hybrid, test objects | 96/480 (20.0 %) | 16.7-23.8 | 80/80 | 88 | 45/160 | 10/160 | 41/160 | 8 | 31 |
-| Phase 2.7 hybrid, training objects | 32/54 (59.3 %) | 46.0-71.3 | 9/200 | 32 | 13/18 | 9/18 | 10/18 | 2 | 8 |
+| Phase 2.7 hybrid, training objects | 91/246 (37.0 %) | 31.2-43.2 | 41/200 | 85 | 40/82 | 19/82 | 32/82 | 9 | 27 |
 
 Worst test object: Seagate 1TB Wireless Plus mobile, 25/48. Worst training object: 035 power drill, 24/48. Baseline rows cover finished cells only. Per-object, per-tool and per-goal tables: `FINAL_TABLES.json`.
 
@@ -53,6 +53,7 @@ These are development numbers on 150 training-object and 36 development-object t
 | Hybrid + ensemble sampling when stuck | 109/150 (73 %) | 22/36 (61 %) |
 | Newest models (on-policy data) | 108/150 (72 %) | 20/36 (56 %) |
 | Hybrid with stretched-object world model | 107/150 (71 %) | 21/36 (58 %) |
+| Hybrid with finer-geometry world model | 111/150 (74 %) | 23/36 (64 %) |
 | Learned combiner | 101/150 (67 %) | 20/36 (56 %) |
 | Hybrid + larger rising-push share | 99/150 (66 %) | 18/36 (50 %) |
 | Old hybrid, old models | 104/149 (70 %) | 23/36 (64 %) |
@@ -72,8 +73,16 @@ Mean rotation error on moving windows, 15 ticks ahead, free-running. No motion: 
 | c0, support-change windows weighted 20 times | 19.21 | 26.06 | 15.4 |
 | b1, + on-policy trajectories | 16.53 | 28.12 | None |
 | e0, + stretched training objects | 15.21 | 26.74 | None |
+| g0, finer geometry (192 object points, 128 tool points, 32 contact pairs) on a0's data | 16.14 | 26.59 | 14.8 |
 
-Training-window columns from b0 on include other data, so they are not directly comparable with a0. Random choice has regret 26.9 deg on the same labelled states. The plain architecture stayed best on regret. This is the plan's explicit go/no-go: richer architecture did not earn its place.
+Training-window columns from b0 to e0 include other data, so they are not directly comparable with a0; g0 uses a0's data. Random choice has regret 26.9 deg on the same labelled states. Added inputs and heads did not earn their place. Finer geometry is the only change that improved prediction on unseen objects at the same data and budget (contact windows 14.29 against 14.97 deg), but it did not improve regret or closed-loop success.
+
+Large one-goal comparisons on training objects (paired trials, enough to see about 5 points):
+
+| Reorient, paired | Trials | Success |
+|---|---|---|
+| Simulator ranking (privileged) | 165 | 126 (76 %) |
+| Ours, frozen | 165 | 98 (59 %) |
 
 ## Generality probes
 
