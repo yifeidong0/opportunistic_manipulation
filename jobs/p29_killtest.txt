@@ -1,0 +1,1 @@
+p29p_f1_004 3G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json python -m opportunistic_play.play.play29 --asset 003_cracker_box --tool ycb:050_medium_clamp --seconds 240 --seed 2900 --scenes single --select active --reflex 2 --mix '{}' --out results/oplay29/play/f1/003_cracker_box/050_medium_clamp/ds

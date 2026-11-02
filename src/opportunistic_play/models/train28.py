@@ -22,7 +22,7 @@ LEGACY_SPLIT = False
 class Data:
     def __init__(self, wm, dirs, device, val_frac=0.2, seed=0, max_eps=None, event_weight=0.0, n_fix=0, tick_limit=None):
         from opportunistic_play.objects import ObjectModel
-        self.n_fix = n_fix; shard = (None, None)
+        self.n_fix = n_fix; shard = (None, None); self.cum = {}
         arr = {k: [] for k in KEYS}; A = []; act = []; F = []; MD = []; oid = []; tid = []; left = []; ep = []; val = []; pair = []; pairs = {}; n_ep = 0; objs = {}
         for d in map(Path, dirs):
             idx = json.loads((d / "index.json").read_text()); spec = idx["manifest"]["object_spec"]; key = spec.get("name") if spec.get("scale") else spec.get("asset", spec.get("name"))
@@ -75,7 +75,9 @@ class Data:
         print(f"data: {len(com)} ticks, {n_ep} episodes, {len(pairs)} pairs, {len(objs)} objects, moved {moved.mean():.3f}, robot contact {(act_[:, 0] > 0).mean():.3f}, val {val.mean():.3f}", flush=True)
 
     def sample(self, n, K, rng):
-        w = self.w * (self.left_np >= K); w = w / w.sum(); return torch.as_tensor(rng.choice(len(w), n, p=w), device=self.dev)
+        if K not in self.cum:                                                                 # inverse-CDF table per window length: rng.choice with p costs a full cumsum per batch, too slow at millions of ticks
+            w = self.w * (self.left_np >= K); c = np.cumsum(w); self.cum[K] = c / c[-1]
+        return torch.as_tensor(np.searchsorted(self.cum[K], rng.random(n)), device=self.dev)
 
     def state(self, i):
         d = {k: self.s[k][i] for k in KEYS}; d["oid"] = self.oid[i]; d["tid"] = self.tid[i]; return d
