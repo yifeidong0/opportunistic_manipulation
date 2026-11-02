@@ -30,7 +30,10 @@ class MPC29(MPC28):
         return o["p_tip"] * et + (1 - o["p_tip"]) * (o["p_move"] * es + (1 - o["p_move"]) * th_now), es, et
 
     def _propose28(self, m, agg, R_goal, Rc, n_cand):
-        K = int(n_cand); ff = float(self.c.get("frac_fix", 0.0)); out = []
+        lim = int(self.c.get("wait_settle", 0))                               # decide on a resting object: an object still falling is about to be somewhere else. No proposal means hold still for two ticks
+        if lim and getattr(self, "_waited", 0) < lim and (np.linalg.norm(m["w"]) > 0.25 or np.linalg.norm(m["v"]) > 0.015):
+            self._waited = getattr(self, "_waited", 0) + 2; self.stats["waits"] = self.stats.get("waits", 0) + 1; return []
+        self._waited = 0; K = int(n_cand); ff = float(self.c.get("frac_fix", 0.0)); out = []
         if ff > 0 and self.step_geom is not None:
             for t in fixture_thetas(self.obj, Rc, np.asarray(m["p"], float), self.step_geom, self.rng, n=2 * int(round(ff * K))):
                 src = t.pop("src"); c = self.gen.instantiate(m, t, source=src)

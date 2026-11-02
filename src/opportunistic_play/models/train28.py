@@ -30,7 +30,7 @@ class Data:
                 objs[key] = ObjectModel.from_spec(spec)
             o = wm.add_object(key, objs[key]); com_b = np.asarray(wm.O["com"][o], float)
             for e in idx["episodes"]:
-                if e["n_ticks"] < 8:
+                if e["n_ticks"] < 8 or (tick_limit is not None and int(hashlib.sha256(f"{d}{e['file']}{e.get('key', '')}".encode()).hexdigest(), 16) % 1000 >= 1000 * tick_limit):
                     continue
                 t = wm.add_tool(e["effector_id"])
                 if "key" in e:                                                                    # Phase 2.9 shard: many rollouts in one file, keys "<rollout>/<array>"
@@ -134,7 +134,7 @@ def schedule(it, steps, kmax=16):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--objects", default=None); ap.add_argument("--width", type=int, default=768); ap.add_argument("--members", type=int, default=7); ap.add_argument("--batch", type=int, default=192); ap.add_argument("--lr", type=float, default=7e-4); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--legacy-split", action="store_true"); ap.add_argument("--local", action="store_true"); ap.add_argument("--events", action="store_true"); ap.add_argument("--film", action="store_true"); ap.add_argument("--event-weight", type=float, default=0.0); ap.add_argument("--kmax", type=int, default=16); ap.add_argument("--n-fix", dest="n_fix", type=int, default=0, help="fixture slots per state; 0 = the Phase 2.8 single box"); ap.add_argument("--max-ticks", dest="max_ticks", type=int, default=None, help="matched-data ablations: keep this many ticks, episodes in hashed order")
+    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--objects", default=None); ap.add_argument("--width", type=int, default=768); ap.add_argument("--members", type=int, default=7); ap.add_argument("--batch", type=int, default=192); ap.add_argument("--lr", type=float, default=7e-4); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--legacy-split", action="store_true"); ap.add_argument("--local", action="store_true"); ap.add_argument("--events", action="store_true"); ap.add_argument("--film", action="store_true"); ap.add_argument("--event-weight", type=float, default=0.0); ap.add_argument("--kmax", type=int, default=16); ap.add_argument("--n-fix", dest="n_fix", type=int, default=0, help="fixture slots per state; 0 = the Phase 2.8 single box"); ap.add_argument("--keep-frac", dest="max_ticks", type=float, default=None, help="matched-data ablations: keep this share of the episodes, by hash")
     a = ap.parse_args(); globals()["LEGACY_SPLIT"] = a.legacy_split; dev = os.environ.get("OPLAY_DEVICE", "cpu"); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed); rng = np.random.default_rng(a.seed)
     allowed = set(a.objects.split(",")) if a.objects else None
     sp_ = json.loads(split_file().read_text()); sealed = set(sp_["test"]) | set(sp_.get("dev_exposed", []))
