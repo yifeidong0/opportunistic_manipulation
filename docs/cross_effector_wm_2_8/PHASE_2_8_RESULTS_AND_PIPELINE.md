@@ -2,6 +2,12 @@
 
 Snapshot of 2026-11-01, 11:46, branch `oct_31_general_objects_2_8`. All numbers are measured in simulation (ManiSkill 3, PhysX CPU, xArm7 with gripper). Jobs are still running, so unfinished rows are marked. Results page: https://claude.ai/artifact/QTjhE68M2VAEtU4GG177EQ (private; version 12 predates the kinematic filter results below).
 
+## Update 2026-11-02: second half
+
+The sections below describe the first half. The second half moved to a new benchmark (25 training and 10 untouched test objects, no rolling bodies), a world-model-first planner and a locked evaluation: `docs/cross_object_2_8b/RESULTS.md` is the authoritative report, regenerated from finished runs. Frozen method on test objects: 327/480 (68.1 %, CI 63.8-72.1); on training objects: 858/1200 (71.5 %, CI 68.9-74.0). The 80 % bar is not met.
+
+Changes to the pipeline in section 4: the frozen method is now world model a0 at 75 % plus outcome model p1 at 25 %, with the kinematic filter, turning during travel, least-turn roll and the time cost marked [F]. Fixtures are sets of boxes with yaw, goals can carry a position, both exercised by the generality probes.
+
 ## Update 2026-11-01: round cans removed
 
 By the user's decision, tomato soup can and master chef can leave training and evaluation (`docs/cross_object_2_8/EXCLUDED.json`). Bars now read **70 % on 14 training objects, 60 % on unseen objects**. Full-set numbers below stay as recorded.
