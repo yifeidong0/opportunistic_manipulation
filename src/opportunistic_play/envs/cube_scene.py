@@ -100,7 +100,7 @@ class OPlayCubeEnv(BaseEnv):
             b = self.scene.create_actor_builder()
             b.add_box_collision(half_size=f["half"], material=mat(f.get("mu", 0.6)))
             b.add_box_visual(half_size=f["half"], material=sapien.render.RenderMaterial(base_color=f.get("color", [0.45, 0.47, 0.52, 1])))
-            b.initial_pose = sapien.Pose(p=list(f["center"]))
+            y_ = float(f.get("yaw", 0.0)); b.initial_pose = sapien.Pose(p=list(f["center"]), q=[float(np.cos(y_ / 2)), 0.0, 0.0, float(np.sin(y_ / 2))])
             a = b.build_kinematic(name="step" if i == 0 else f"fx_{i}")   # kinematic: fixed in the episode, re-placed (jitter) at reset
             self.fixture_actors.append(a)
         self.step_actor = self.fixture_actors[0] if self.fixture_actors else None
@@ -180,7 +180,7 @@ class OPlayCubeEnv(BaseEnv):
             self.cube.set_linear_velocity(torch.zeros(1, 3)); self.cube.set_angular_velocity(torch.zeros(1, 3))
             for f, a in zip(self.fixture_specs, self.fixture_actors):
                 c = list(f["center"]); c[1] += self.step_dy if (f.get("jitter_y", 0) or self.step_dy) else 0.0; c[0] += getattr(self, "step_dx", 0.0)
-                a.set_pose(Pose.create_from_pq(torch.tensor([c], dtype=torch.float32)))
+                y_ = float(f.get("yaw", 0.0)); a.set_pose(Pose.create_from_pq(torch.tensor([c], dtype=torch.float32), torch.tensor([[float(np.cos(y_ / 2)), 0.0, 0.0, float(np.sin(y_ / 2))]], dtype=torch.float32)))
             jaw = grip_qpos(EFFECTORS[self.effector]["grip_width"]) if self.effector != "jaw" else 0.85
             qpos = torch.tensor([self._start_qpos() + [jaw] * 6], dtype=torch.float32)
             self.agent.reset(qpos); self.agent.robot.set_qvel(torch.zeros_like(qpos))
@@ -203,7 +203,7 @@ class OPlayCubeEnv(BaseEnv):
         out = []
         for f in self.fixture_specs:
             c = np.array(f["center"], float); c[1] += self.step_dy if (f.get("jitter_y", 0) or getattr(self, "step_dy", 0.0)) else 0.0; c[0] += getattr(self, "step_dx", 0.0)
-            out.append(dict(center=c, half=np.array(f["half"], float)))
+            out.append(dict(center=c, half=np.array(f["half"], float), yaw=float(f.get("yaw", 0.0))))
         return out
 
     def step_geometry(self):

@@ -20,15 +20,15 @@ def pivot_for(obj, Rc, p, u_w, probe=np.radians(10.0), step=None):
     S = W[W[:, 2] < z0 + 0.004]
     if len(S) > 16:
         S = S[np.linspace(0, len(S) - 1, 16).astype(int)]
-    cand = [np.array([com[0], com[1], z0])] + list(S); bc = bh = None
-    for box in ([] if step is None else step if isinstance(step, (list, tuple)) else [step]):
-        bc = np.asarray(box["center"], float); bh = np.asarray(box["half"], float); q_ = np.clip(W, bc - bh, bc + bh); d = np.linalg.norm(q_ - W, axis=1)
-        cand += list(q_[np.argsort(d)[:6]][d[np.argsort(d)[:6]] < 0.02])
+    cand = [np.array([com[0], com[1], z0])] + list(S)
+    if step is not None:
+        from opportunistic_play.envs.fixtures import depth, nearest_point
+        q_, d = nearest_point(W, step); cand += list(q_[np.argsort(d)[:6]][d[np.argsort(d)[:6]] < 0.02])
     Rp = R.from_rotvec(np.asarray(u_w) * probe); best = None
     for q in cand:
         Wr = Rp.apply(W - q) + q; low = z0 - Wr[:, 2].min(); comr = Rp.apply(com - q) + q; move = float(np.linalg.norm(comr - com)); cost = 50.0 * max(0.0, low - 0.0015) + move
-        if bc is not None:
-            ins = np.abs(Wr - bc) - bh; pen = float(np.clip(-ins.max(1), 0, None).max()); cost += 50.0 * max(0.0, pen - 0.0015)
+        if step is not None:
+            cost += 50.0 * max(0.0, float(depth(Wr, step).max()) - 0.0015)
         if best is None or cost < best[0]:
             best = (cost, q)
     return best[1]

@@ -79,9 +79,9 @@ class CandidateGenerator:
             Rf = R.from_rotvec(ang * f) * tcp_R; Pw = Rf.apply(B) + (tcp_p + f * (pre_p - tcp_p))
             if Pw[:, 2].min() < TABLE_CLEARANCE_NAV:
                 return False
-            for box in ([] if self.step is None else self.step if isinstance(self.step, (list, tuple)) else [self.step]):
-                d = np.abs(Pw - box["center"]) - np.asarray(box["half"]) - margin
-                if (d < 0).all(1).any():
+            if self.step is not None:
+                from opportunistic_play.envs.fixtures import inside
+                if inside(Pw, self.step, margin).any():
                     return False
             Pb = Rc.inv().apply(Pw - p)
             if ((Pb @ A.T - b).max(1) < margin).any():
@@ -209,12 +209,8 @@ class CandidateGenerator:
         """Horizontal unit vector from the cube centre to the nearest point of the step box and the distance (None without a step)."""
         if not self.step:
             return None, None
-        best = None
-        for box in (self.step if isinstance(self.step, (list, tuple)) else [self.step]):
-            c, hf = np.asarray(box["center"]), np.asarray(box["half"]); q = np.clip(p_c, c - hf, c + hf); v = q - p_c; v[2] = 0.0; d = float(np.linalg.norm(v))
-            if best is None or d < best[1]:
-                best = ((v / d if d > 1e-6 else None), d)
-        return best
+        from opportunistic_play.envs.fixtures import nearest_point
+        q, _ = nearest_point(np.asarray(p_c, float)[None], self.step); v = q[0] - np.asarray(p_c, float); v[2] = 0.0; d = float(np.linalg.norm(v)); return (v / d if d > 1e-6 else None), d
 
     def env_push(self, m, archive=None):
         """Push the cube toward the step so that it touches / climbs the fixture (expected: environment contact, tilted poses)."""
