@@ -1,0 +1,85 @@
+"""Phase 2.9 planner: Phase 2.8's closed-loop primitive MPC with three additions, each behind a flag so ablations stay one config away.
+  * proposals: fixture affordances (planning/affordances29.py) join the pool, frac_fix of the candidates; a larger pool goes through the outcome model, which is cheap, before the world model sees the best (pool_keep);
+  * outcome scoring: settled expected error from the two-sided outcome model (models/om29.py): tip with probability p_tip and its rotation, otherwise stay. A goal that needs a tip gains from it, a goal that keeps the support pays for it, with one formula;
+  * second stage (depth2): from each promising first move, roll to its predicted settled pose, propose there, score there. A first move with no gain of its own gets the value of its best continuation at a small cost.
+Stage count and pool sizes are config. Planner inputs: measured state, goal rotation, scene boxes, tool and object geometry. No name, no goal class, no simulator state."""
+from __future__ import annotations
+
+import numpy as np
+from scipy.spatial.transform import Rotation as R
+
+from opportunistic_play.common import R_to_wxyz, geodesic_deg, wxyz_to_R
+from opportunistic_play.planning.affordances29 import fixture_thetas
+from opportunistic_play.planning.mpc28 import MPC28
+
+
+class MPC29(MPC28):
+    def _pres(self, cands):
+        def pre(c):
+            w = c["wps"][min(int(c["meta"].get("n_nav", 0)), len(c["wps"]) - 1)]; return (w[0], w[1])
+        return [pre(c) for c in cands]
+
+    def _om(self, m, Rc, thetas, pres):
+        com = np.asarray(m["p"], float) + Rc.apply(np.asarray(self.obj.hull.center_mass, float)); return self.pom.predict(self.obj, self.g.eid, Rc, com, thetas, pres, self.step_geom), com
+
+    def _settled_err(self, o, Rc, R_goal, th_now):
+        """Expected settled goal error per member and candidate (deg): tip, or stay and move, or stay still."""
+        M, K = o["p_tip"].shape; es = np.zeros((M, K)); et = np.zeros((M, K))
+        for i in range(M):
+            es[i] = np.degrees((R_goal * (R.from_rotvec(o["rv_stay"][i]) * Rc).inv()).magnitude()); et[i] = np.degrees((R_goal * (R.from_rotvec(o["rv_tip"][i]) * Rc).inv()).magnitude())
+        return o["p_tip"] * et + (1 - o["p_tip"]) * (o["p_move"] * es + (1 - o["p_move"]) * th_now), es, et
+
+    def _propose28(self, m, agg, R_goal, Rc, n_cand):
+        K = int(n_cand); ff = float(self.c.get("frac_fix", 0.0)); out = []
+        if ff > 0 and self.step_geom is not None:
+            for t in fixture_thetas(self.obj, Rc, np.asarray(m["p"], float), self.step_geom, self.rng, n=2 * int(round(ff * K))):
+                src = t.pop("src"); c = self.gen.instantiate(m, t, source=src)
+                if c is not None:
+                    out.append(c); self.stats[src] = self.stats.get(src, 0) + 1
+                if len(out) >= int(round(ff * K)):
+                    break
+        return out + super()._propose28(m, agg, R_goal, Rc, K - len(out))
+
+    def _filters(self, cands, m, R_goal, K):
+        pk = int(self.c.get("pool_keep", 0))
+        if pk <= K or not getattr(self.pom, "is_om29", False):
+            return super()._filters(cands, m, R_goal, K)
+        C = super()._filters(cands, m, R_goal, pk)
+        if len(C) <= K:
+            return C
+        Rc = wxyz_to_R(m["q"]); o, _ = self._om(m, Rc, [c["meta"]["theta"] for c in C], self._pres(C)); th_now = float(geodesic_deg(Rc, R_goal)); e, _, _ = self._settled_err(o, Rc, R_goal, th_now); s = e.mean(0); keep = list(np.argsort(s)[:K - 4]); rest = [i for i in range(len(C)) if i not in keep]; self.rng.shuffle(rest); return [C[int(i)] for i in keep + rest[:4]]
+
+    def _score_pom(self, cands, m, R_goal, th_now, Jl, Jv, A, info):
+        if not getattr(self.pom, "is_om29", False):
+            return super()._score_pom(cands, m, R_goal, th_now, Jl, Jv, A, info)
+        Rc = wxyz_to_R(m["q"]); K = len(cands); o, com = self._om(m, Rc, [c["meta"]["theta"] for c in cands], self._pres(cands)); err, es, et = self._settled_err(o, Rc, R_goal, th_now); M = err.shape[0]
+        for i, c in enumerate(cands):
+            if "mem_err" in c["meta"]:
+                err[:, i] = np.minimum(err[:, i], float(c["meta"]["mem_err"]) + float(self.c.get("mem_margin", 8.0)))
+        n_w = max(1, int(round(self.c["cvar_frac"] * M))); cv = np.sort(err, 0)[-n_w:].mean(0); J = cv / 30.0 + float(self.c.get("w_lost", 1.0)) * o["p_lost"].mean(0) + np.maximum(0.0, o["force"] - 60.0) / 60.0 * float(self.c.get("w_force", 0.5))
+        pt = o["p_tip"].mean(0); end = com + (pt[:, None] * o["dp_tip"].mean(0) + (1 - pt[:, None]) * o["dp_stay"].mean(0)); lost = (np.abs(end[:, 0]) > 0.33) | (np.abs(end[:, 1]) > 0.33); J = J + 3.0 * lost + self.c["w_noprog"] * (cv > th_now - self.c["noprog_deg"]) * (Jv > th_now / 30.0 - 0.05) + self._tabu_cost(cands) + 0.01 * self.rng.random(K)
+        if self.c.get("depth2", False):
+            J = self._chain29(cands, m, Rc, com, R_goal, o, J, th_now)
+        return J, A, dict(th_pred=[None] * K, dis=err.std(0), pm=o["p_move"].mean(0))
+
+    def _chain29(self, cands, m, Rc, com, R_goal, o, J, th_now):
+        """Second stage over the outcome model. Each first move is rolled to the settled pose of its likelier branch; a fresh proposal set is drawn there, with the fixture affordances, and scored by the same model."""
+        com_b = np.asarray(self.obj.hull.center_mass, float); order = [int(i) for i in np.argsort(J)[:int(self.c.get("d2_first", 8))] if o["p_move"].mean(0)[int(i)] > 0.3]; n2 = int(self.c.get("d2_second", 6)); J2 = J.copy(); ptm = o["p_tip"].mean(0); pmm = o["p_move"].mean(0); rng = self.rng; self.stats["d2"] = self.stats.get("d2", 0) + len(order)
+        for i in order:
+            tip = ptm[i] > 0.5; rv = (o["rv_tip"] if tip else o["rv_stay"]).mean(0)[i]; dp = (o["dp_tip"] if tip else o["dp_stay"]).mean(0)[i]; R1 = R.from_rotvec(rv) * Rc; com1 = com + dp; p1 = com1 - R1.apply(com_b); wl = cands[i]["wps"][-1]; pb = ptm[i] if tip else (1 - ptm[i]) * pmm[i]
+            m2 = dict(m, q=np.asarray(R_to_wxyz(R1), float), p=p1, tcp_p=np.asarray(wl[0], float), tcp_q=np.asarray(R_to_wxyz(wl[1]), float)); rv2 = (R_goal * R1.inv()).as_rotvec(); th1 = float(np.degrees(np.linalg.norm(rv2))); Ths = list(self._arc_pool(m2, R1, R_goal, rv2, n2, rng))[:3 * n2]
+            if self.step_geom is not None:
+                Ths = fixture_thetas(self.obj, R1, p1, self.step_geom, rng, n=n2) + Ths
+            C = []
+            for t in Ths:
+                t.pop("src", None); c = self.gen.instantiate(m2, t, source="d2")
+                if c is not None:
+                    C.append(c)
+                if len(C) >= 2 * n2:
+                    break
+            if not C:
+                continue
+            o2, _ = self._om(m2, R1, [c["meta"]["theta"] for c in C], self._pres(C)); e2, _, _ = self._settled_err(o2, R1, R_goal, th1); best = float(e2.mean(0).min()); v = float(pb) * best + (1 - float(pb)) * th_now; J2[i] = min(J[i], v / 30.0 + float(self.c.get("d2_cost", 0.25)))
+            if J2[i] < J[i] - 1e-6:
+                self.stats["d2_used"] = self.stats.get("d2_used", 0) + 1
+        return J2

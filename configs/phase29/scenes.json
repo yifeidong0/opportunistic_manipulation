@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "note": "Ranges of the Phase 2.9 fixture-scene generator. Multipliers scale with the object in its start pose: D = largest horizontal extent, H = height. Absolute limits keep fixtures inside the arm's workspace. Calibration in docs/cross_effector_wm_2_9/CONFIG.md.",
+ "start": {"x": [-0.22, -0.02], "y": [-0.16, 0.14]},
+ "fixture_region": {"x": [-0.42, 0.20], "y": [-0.36, 0.36]},
+ "mu": [0.45, 0.75],
+ "types": {
+  "wall":  {"weight": 0.35, "length_D": [1.5, 5.0], "length_abs": [0.08, 0.30], "height_H": [0.6, 1.5], "height_abs": [0.03, 0.10],  "thick_D": null, "thick_abs": [0.012, 0.03]},
+  "step":  {"weight": 0.35, "length_D": [1.5, 5.0], "length_abs": [0.10, 0.30], "height_H": [0.2, 0.7], "height_abs": [0.008, 0.035], "thick_D": null, "thick_abs": [0.04, 0.10]},
+  "block": {"weight": 0.20, "length_D": [0.6, 1.6], "length_abs": [0.03, 0.10], "height_H": [0.4, 1.2], "height_abs": [0.015, 0.07], "thick_D": [0.6, 1.6], "thick_abs": [0.03, 0.10]},
+  "rail":  {"weight": 0.10, "length_D": [1.5, 5.0], "length_abs": [0.10, 0.30], "height_H": [0.1, 0.35], "height_abs": [0.005, 0.015], "thick_D": null, "thick_abs": [0.006, 0.02]}
+ },
+ "gap_mix": [[0.30, 0.003, 0.012], [0.40, 0.012, 0.04], [0.30, 0.04, 0.12]],
+ "oblique_deg": 45.0,
+ "p_aligned": 0.5,
+ "arrangements": {"2": ["aligned", "opposing", "perpendicular", "oblique"], "3": ["enclosing", "corner_block", "oblique"]},
+ "count_weights": {"0": 0.25, "1": 0.25, "2": 0.25, "3": 0.25},
+ "max_tries": 2000,
+ "holdout": {
+  "note": "Bins never produced for play or for Panel B; Panel C samples only inside them. Declared before any data was collected.",
+  "wall_height_H_above": 1.3,
+  "step_height_H_above": 0.6,
+  "oblique_deg_above": 35.0,
+  "start_x_below": -0.19,
+  "start_y_above": 0.11
+ }
+}

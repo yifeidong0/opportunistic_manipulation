@@ -537,4 +537,8 @@ def make_planner(policy, env, u, g, obj, tool, wm, library, planner, rng, mask, 
     if policy == "model":
         cfg["w_library"] = 0.0; cfg["w_chain"] = 0.0
     model = SimOracleModel(env, obj) if mode in ("sim", "oracle") else wm
-    return MPC28(model, g, gen, ContactArchive(obj), obj, sg, lib=library, cfg=cfg, pom=pom, rng=rng, mask_jaw=mask, mode=mode, env=env, record=record)
+    if planner.get("mpc29"):
+        from opportunistic_play.planning.mpc29 import MPC29 as cls
+    else:
+        cls = MPC28
+    return cls(model, g, gen, ContactArchive(obj), obj, sg, lib=library, cfg=cfg, pom=pom, rng=rng, mask_jaw=mask, mode=mode, env=env, record=record)

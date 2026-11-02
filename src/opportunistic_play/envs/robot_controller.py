@@ -106,6 +106,24 @@ class SafetyMonitor:
         return self.reason
 
 
+class MedianReflex:
+    """Force reflex on the median of the last n control ticks. Phase 2.9 audit: the measured force is the impulse of the last physics substep, stiff contact makes it spike well above the sustained push, and the plain reflex then backs the tool off from pushes that would have tipped the object. A sustained force still triggers it, and the safety stop is unchanged."""
+
+    def __init__(self, n=3, f_soft=None):
+        self.n = n; self.f_soft = F_SOFT if f_soft is None else f_soft; self.h = []
+
+    def reset(self):
+        self.h = []
+
+    def __call__(self, a, m):
+        self.h = (self.h + [robot_force(m)])[-self.n:]
+        F = float(np.median(self.h))
+        if F <= self.f_soft:
+            return a
+        a = np.array(a, np.float32); d = np.asarray(m["tcp_p"], float) - np.asarray(m["p"], float); n = np.linalg.norm(d); a[:3] = np.clip(d / n * 0.25 * min(2.0, F / self.f_soft), -1, 1) if n > 1e-6 else 0.0
+        return a
+
+
 F_SOFT = 45.0                                                              # N: above this the execution reflex backs the tool off (generic, reads contacts only)
 
 

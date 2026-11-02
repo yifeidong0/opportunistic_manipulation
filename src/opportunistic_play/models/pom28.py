@@ -92,13 +92,13 @@ class AttnEnc(nn.Module):
 
 
 class POMNet(nn.Module):
-    def __init__(self, M=5, width=512, depth=3, pw=64, n_prim=N_PRIM, n_y=N_Y, film=False, attn=False):
+    def __init__(self, M=5, width=512, depth=3, pw=64, n_prim=N_PRIM, n_y=N_Y, film=False, attn=False, d_fix=10):
         super().__init__()
         self.M = M; self.n_prim = n_prim; self.film = film; self.attn = attn
         if attn:
             self.obj = AttnEnc(M, 8, n_prim, pw); self.tool = AttnEnc(M, 7, n_prim, pw); self.fix = AttnEnc(M, 10, n_prim, pw); nz = 3 * 5 * pw
         else:
-            self.obj = PointEnc(M, 8, pw); self.tool = PointEnc(M, 7, pw); self.fix = PointEnc(M, 10, pw); nz = 6 * pw
+            self.obj = PointEnc(M, 8, pw); self.tool = PointEnc(M, 7, pw); self.fix = PointEnc(M, d_fix, pw); nz = 6 * pw
         dims = [n_prim + nz] + [width] * depth + [n_y]; self.layers = nn.ModuleList([BLinear(M, a, b) for a, b in zip(dims[:-1], dims[1:])])
         if film:                                                              # shape and tool code scale and shift every hidden layer, so different bodies can use different functions of the contact
             self.fm = nn.ModuleList([BLinear(M, nz, 2 * width) for _ in range(depth)])

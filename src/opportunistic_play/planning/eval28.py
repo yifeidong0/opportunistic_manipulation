@@ -20,7 +20,7 @@ from opportunistic_play.common import R_to_wxyz, REPO, dump_json, split_file, ge
 from opportunistic_play.contacts.extract import aggregate_pairs, label_modes, PAIR_IDX
 from opportunistic_play.envs.cube_scene import make_env
 from opportunistic_play.envs.effectors import EffectorGeometry
-from opportunistic_play.envs.robot_controller import DT, SafetyMonitor, force_reflex, robot_force
+from opportunistic_play.envs.robot_controller import DT, MedianReflex, SafetyMonitor, force_reflex, robot_force
 
 SPLIT = split_file()
 STEP_SPEC = dict(height=0.015, half_x=0.08, half_y=0.03, center_xy=[-0.10, 0.11], mu=0.6, jitter_y=0.0)
@@ -68,6 +68,7 @@ def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", 
         R_goal = R.from_rotvec(tr["rotvec_goal_w"]) * Rs; th0 = geodesic_deg(Rs, R_goal)
         pl = make_planner(policy, env, u, g, obj, tool, wm, library, planner or {}, rng=np.random.default_rng(seed * 1000 + 7 * dict(yaw90=0, yaw180=1, reorient=2).get(tr["goal"], 3) + int(tr["k"])), mask=mask, record=ti < record, pom=pom)
         pl.cf = cf; pl.traj = traj; pl.p_goal = tr.get("p_goal"); pl.reset(); safety = SafetyMonitor(); safety.reset(); agg = aggregate_pairs(m); modes, _ = label_modes(None, agg, m["w"], DT); prev = agg
+        reflex = MedianReflex() if (planner or {}).get("reflex") == "median" else force_reflex
         clog = [None]; th_hist = [th0]; hold = hold15 = 0; t30 = t15 = None; reason = None; frames = []; n_act = 0; plan_time = []; first_contact = None; peak_f = 0.0
         drifted = False; p_start = np.asarray(m["p"], float).copy(); q_hist = [m["q"].tolist()]; p_hist = [m["p"].tolist()]; tcp_hist = [m["tcp_p"].tolist()]; no_contact_success = False; contact_ticks = 0; env_ticks = 0
         while n_act < max_actions and settled:
@@ -75,7 +76,7 @@ def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", 
             for a in acts:
                 if mask:
                     a = np.array(a, np.float32); a[6] = 0.0
-                a = force_reflex(a, m)
+                a = reflex(a, m)
                 env.step(torch.as_tensor(np.asarray(a, np.float32))[None]); n_act += 1
                 m = u.measure(); agg = aggregate_pairs(m); modes, _ = label_modes(prev, agg, m["w"], DT); prev = agg; clog.append(contact_log(m))
                 th = geodesic_deg(wxyz_to_R(m["q"]), R_goal); th_hist.append(th); q_hist.append(m["q"].tolist()); p_hist.append(m["p"].tolist()); tcp_hist.append(m["tcp_p"].tolist())
@@ -136,7 +137,11 @@ def main():
     a = ap.parse_args(); wm = None; lib = None; pom = None
     if a.pom:
         from opportunistic_play.models.pom28 import POM
-        pom = POM.load(a.pom)
+        if (Path(a.pom) / "om.pt").exists():
+            from opportunistic_play.models.om29 import OM29
+            pom = OM29.load(a.pom)
+        else:
+            pom = POM.load(a.pom)
     if a.checkpoint:
         from opportunistic_play.models.wm28 import load_any
         wm = load_any(a.checkpoint)

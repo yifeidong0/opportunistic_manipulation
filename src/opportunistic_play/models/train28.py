@@ -15,12 +15,14 @@ from opportunistic_play.models import so3
 from opportunistic_play.models.wm28 import GeomWM, OUT, SCALE
 
 KEYS = ("com", "cR", "cv", "cw", "tp", "tR", "tv", "tw", "fix")
+SHARD_KEYS = ("action", "cube_q", "cube_p", "cube_v", "cube_w", "tcp_p", "tcp_q", "tcp_v", "tcp_w", "tokens", "agg_J", "modes")
 LEGACY_SPLIT = False
 
 
 class Data:
-    def __init__(self, wm, dirs, device, val_frac=0.2, seed=0, max_eps=None, event_weight=0.0):
+    def __init__(self, wm, dirs, device, val_frac=0.2, seed=0, max_eps=None, event_weight=0.0, n_fix=0, tick_limit=None):
         from opportunistic_play.objects import ObjectModel
+        self.n_fix = n_fix; shard = (None, None)
         arr = {k: [] for k in KEYS}; A = []; act = []; F = []; MD = []; oid = []; tid = []; left = []; ep = []; val = []; pair = []; pairs = {}; n_ep = 0; objs = {}
         for d in map(Path, dirs):
             idx = json.loads((d / "index.json").read_text()); spec = idx["manifest"]["object_spec"]; key = spec.get("name") if spec.get("scale") else spec.get("asset", spec.get("name"))
@@ -30,15 +32,25 @@ class Data:
             for e in idx["episodes"]:
                 if e["n_ticks"] < 8:
                     continue
-                t = wm.add_tool(e["effector_id"]); z = np.load(d / e["file"], allow_pickle=True); T = len(z["action"]); q = z["cube_q"]
+                t = wm.add_tool(e["effector_id"])
+                if "key" in e:                                                                    # Phase 2.9 shard: many rollouts in one file, keys "<rollout>/<array>"
+                    if shard[0] != d / e["file"]:
+                        shard = (d / e["file"], dict(np.load(d / e["file"], allow_pickle=True)))
+                    z = {k.split("/", 1)[1]: v for k, v in ((f"{e['key']}/{n}", shard[1][f"{e['key']}/{n}"]) for n in SHARD_KEYS)}
+                else:
+                    z = np.load(d / e["file"], allow_pickle=True)
+                T = len(z["action"]); q = z["cube_q"]
                 from scipy.spatial.transform import Rotation as R
                 Rm = R.from_quat(q[:, [1, 2, 3, 0]]).as_matrix().astype(np.float32); Rt = R.from_quat(z["tcp_q"][:, [1, 2, 3, 0]]).as_matrix().astype(np.float32)
                 arr["com"].append((z["cube_p"] + (Rm @ com_b.astype(np.float32))).astype(np.float32)); arr["cR"].append(Rm); arr["cv"].append(z["cube_v"].astype(np.float32)); arr["cw"].append(z["cube_w"].astype(np.float32))
                 arr["tp"].append(z["tcp_p"].astype(np.float32)); arr["tR"].append(Rt); arr["tv"].append(z["tcp_v"].astype(np.float32)); arr["tw"].append(z["tcp_w"].astype(np.float32))
-                sg = e.get("step_geometry"); f = np.zeros(7, np.float32)
-                if sg:
-                    f[0] = 1.0; f[1:4] = sg["center"]; f[4:7] = sg["half"]
-                arr["fix"].append(np.tile(f, (T + 1, 1)))
+                sg = e.get("step_geometry"); fl = e.get("fixtures"); f = np.zeros(7, np.float32) if self.n_fix == 0 else np.zeros((self.n_fix, 8), np.float32); bx = fl if fl is not None else ([sg] if sg else [])
+                for i_, b_ in enumerate(bx):
+                    if self.n_fix:
+                        f[i_, 0] = 1.0; f[i_, 1:4] = b_["center"]; f[i_, 4:7] = b_["half"]; f[i_, 7] = b_.get("yaw", 0.0)
+                    else:
+                        f[0] = 1.0; f[1:4] = b_["center"]; f[4:7] = b_["half"]
+                arr["fix"].append(np.tile(f, (T + 1, *([1] * f.ndim))))
                 A.append(np.concatenate([z["action"].astype(np.float32), np.zeros((1, 7), np.float32)])); act.append(z["tokens"][:, :, 0].astype(np.float32)); F.append(z["agg_J"][:, 0].astype(np.float32)); MD.append(z["modes"].astype(np.int8))
                 oid.append(np.full(T + 1, o)); tid.append(np.full(T + 1, t)); left.append(T - np.arange(T + 1)); ep.append(np.full(T + 1, n_ep))
                 key = (e["episode_id"] + str(seed)) if LEGACY_SPLIT else (str(d) + e["file"] + str(seed))                 # legacy = the exact Phase 2.7 episode split, for same-split comparisons
@@ -120,7 +132,7 @@ def schedule(it, steps, kmax=16):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--objects", default=None); ap.add_argument("--width", type=int, default=768); ap.add_argument("--members", type=int, default=7); ap.add_argument("--batch", type=int, default=192); ap.add_argument("--lr", type=float, default=7e-4); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--legacy-split", action="store_true"); ap.add_argument("--local", action="store_true"); ap.add_argument("--events", action="store_true"); ap.add_argument("--film", action="store_true"); ap.add_argument("--event-weight", type=float, default=0.0); ap.add_argument("--kmax", type=int, default=16)
+    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--objects", default=None); ap.add_argument("--width", type=int, default=768); ap.add_argument("--members", type=int, default=7); ap.add_argument("--batch", type=int, default=192); ap.add_argument("--lr", type=float, default=7e-4); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--legacy-split", action="store_true"); ap.add_argument("--local", action="store_true"); ap.add_argument("--events", action="store_true"); ap.add_argument("--film", action="store_true"); ap.add_argument("--event-weight", type=float, default=0.0); ap.add_argument("--kmax", type=int, default=16); ap.add_argument("--n-fix", dest="n_fix", type=int, default=0, help="fixture slots per state; 0 = the Phase 2.8 single box"); ap.add_argument("--max-ticks", dest="max_ticks", type=int, default=None, help="matched-data ablations: keep this many ticks, episodes in hashed order")
     a = ap.parse_args(); globals()["LEGACY_SPLIT"] = a.legacy_split; dev = os.environ.get("OPLAY_DEVICE", "cpu"); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed); rng = np.random.default_rng(a.seed)
     allowed = set(a.objects.split(",")) if a.objects else None
     sp_ = json.loads(split_file().read_text()); sealed = set(sp_["test"]) | set(sp_.get("dev_exposed", []))
@@ -131,7 +143,7 @@ def main():
         wm = GeomWM.load(out); st = json.loads(ck.read_text()); start = int(st["it"]) + 1
     else:
         wm = GeomWM(a.members, a.width, 3, cfg_extra=dict(local=a.local, events=a.events, film=a.film))
-    wm.to(dev); D = Data(wm, dirs, dev, seed=a.seed, event_weight=a.event_weight); wm._stack(); opt = torch.optim.Adam(wm.parameters(), lr=a.lr); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, a.steps, eta_min=a.lr * 0.05)
+    wm.to(dev); D = Data(wm, dirs, dev, seed=a.seed, event_weight=a.event_weight, n_fix=a.n_fix, tick_limit=a.max_ticks); wm._stack(); opt = torch.optim.Adam(wm.parameters(), lr=a.lr); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, a.steps, eta_min=a.lr * 0.05)
     if start and (out / "optimizer.pt").exists():
         opt.load_state_dict(torch.load(out / "optimizer.pt", map_location=dev))
         for _ in range(start):
