@@ -357,7 +357,7 @@ class MPC28(SkillMPC):
     def _score_comb(self, cands, m, R_goal, th_now, A, Rg, c_):
         """Predicted end error of every proposal: features as in scripts/v2/wm_shadow.py --features, then the combiner network."""
         import torch
-        self._wm_cost(cands, m, A, Rg, th_now, c_); ro, thm, Jm = self._ro; Rc = wxyz_to_R(m["q"]); com = np.asarray(m["p"], float) + Rc.apply(np.asarray(self.obj.hull.center_mass, float)); K = len(cands); sg = self.step_geom; th = [c["meta"]["theta"] for c in cands]; pres = []
+        self._wm_cost(cands, m, A, Rg, th_now, c_); ro, thm, Jm = self._ro; Rc = wxyz_to_R(m["q"]); com = np.asarray(m["p"], float) + Rc.apply(np.asarray(self.obj.hull.center_mass, float)); K = len(cands); sg = self._near_box(com); th = [c["meta"]["theta"] for c in cands]; pres = []
         for c in cands:
             nn = int(c["meta"].get("n_nav", 0)); w = c["wps"][min(nn, len(c["wps"]) - 1)]; pres.append((w[0], w[1]))
         rv, dp, pm, pe, force, pf = self.pom.predict(self.obj, self.g.eid, Rc, com, th, pres, (sg["center"] if sg is not None else None), (sg["half"] if sg is not None else None))
@@ -372,6 +372,13 @@ class MPC28(SkillMPC):
             if "mem_err" in c["meta"]:
                 J[i] = min(J[i], float(c["meta"]["mem_err"]) + float(self.c.get("mem_margin", 8.0)))
         return J
+
+    def _near_box(self, com):
+        """The outcome model reads one fixture box: the nearest of a fixture set."""
+        sg = self.step_geom
+        if not isinstance(sg, (list, tuple)):
+            return sg
+        return min(sg, key=lambda b: float(np.linalg.norm(np.asarray(b["center"], float) - com))) if sg else None
 
     def _stuck(self, ticks=60, deg=5.0):
         """True when the goal error has not improved by `deg` over the last `ticks` control ticks."""
@@ -447,7 +454,7 @@ class MPC28(SkillMPC):
 
     def _score_pom(self, cands, m, R_goal, th_now, Jl, Jv, A, info):
         """Primitive outcome model: end orientation of every candidate per ensemble member, risk-averse goal error, disagreement, library follow-up value."""
-        Rc = wxyz_to_R(m["q"]); com = np.asarray(m["p"], float) + Rc.apply(np.asarray(self.obj.hull.center_mass, float)); K = len(cands); sg = self.step_geom
+        Rc = wxyz_to_R(m["q"]); com = np.asarray(m["p"], float) + Rc.apply(np.asarray(self.obj.hull.center_mass, float)); K = len(cands); sg = self._near_box(com)
         thetas = [c["meta"]["theta"] for c in cands]; pres = []
         for c in cands:
             nn = int(c["meta"].get("n_nav", 0)); wp = c["wps"][min(nn, len(c["wps"]) - 1)]; pres.append((wp[0], wp[1]))
