@@ -64,3 +64,7 @@
 | 00:26 | Full dev suite, training objects: follow-through with hybrid 109/150, follow-through with world model 106/150, same as without it. Learned methods remain at 71-73 %. |
 
 | 00:30 | Reorient failures are tips that never start: 26 of 28 failed hybrid trials never get the tilt error under 30 deg (median minimum 80 deg); only 2 tilted and were then off in yaw. Falling back after a tip is not the problem. Testing ensemble sampling when no progress for 60 ticks: the rare working move is one the models disagree on, so draw one member instead of averaging cautiously. |
+
+| 01:52 | Long training snapshot d0 at 16,000 of 24,000 steps: regret 15.2 against 14.4 for a0 and 14.1 for b0, no sign of undertraining, stopped to give the GPU to e0 (learning rate not fully annealed, so this is a partial test). Unseen shapes with all tools, 63 paired trials so far: hybrid 42, world model 39, ensemble sampling 38. |
+
+| 02:08 | Unseen shapes, 72 paired trials, all tools: hybrid 48 (67 %), world model 45, ensemble sampling 45. By goal for the hybrid: yaw 90 22/24, yaw 180 23/24, reorient 3/24 (one reorient goal per object on this start, repeated over 8 tools). Yaw on unseen shapes is close to done; reorient is the whole gap. |
