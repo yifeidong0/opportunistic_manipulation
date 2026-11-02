@@ -70,3 +70,5 @@
 | 02:08 | Unseen shapes, 72 paired trials, all tools: hybrid 48 (67 %), world model 45, ensemble sampling 45. By goal for the hybrid: yaw 90 22/24, yaw 180 23/24, reorient 3/24 (one reorient goal per object on this start, repeated over 8 tools). Yaw on unseen shapes is close to done; reorient is the whole gap. |
 
 | 02:48 | Stretched-object world model e0 in the hybrid: 107/150 and 21/36 on the dev suite, 44/72 on unseen shapes, against 109/150, 21/36 and 48/72 for a0: no closed-loop gain. Early abort: 28 against 27 of 50 on reorient. Freezing the hybrid: world model a0 (75 %) plus outcome model p1 (25 %), kinematic filter, turn during travel, least-turn roll, time cost, memory. Follow-through, ensemble sampling, combiner and larger rising share stay off: none beat it. |
+
+| 03:35 | Locked evaluation, 10 test objects, all 80 cells: 327/480 (68.1 %, CI 63.8-72.1), held 315, yaw 90 134/160, yaw 180 111/160, reorient 82/160. The first test set is now spent: nothing is tuned on it. A second untouched set is declared in SPLIT_V2B.json before any further method change. |
