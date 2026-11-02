@@ -117,7 +117,7 @@ class MedianReflex:
 
     def __call__(self, a, m):
         self.h = (self.h + [robot_force(m)])[-self.n:]
-        F = float(np.median(self.h))
+        F = float(sorted(self.h)[(len(self.h) - 1) // 2])
         if F <= self.f_soft:
             return a
         a = np.array(a, np.float32); d = np.asarray(m["tcp_p"], float) - np.asarray(m["p"], float); n = np.linalg.norm(d); a[:3] = np.clip(d / n * 0.25 * min(2.0, F / self.f_soft), -1, 1) if n > 1e-6 else 0.0

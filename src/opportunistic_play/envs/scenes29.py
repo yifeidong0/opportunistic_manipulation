@@ -113,14 +113,14 @@ def world_hull(verts, Rs, xy):
     V = Rs.apply(np.asarray(verts, float)); V = V - np.array([0, 0, V[:, 2].min()]); return V + np.array([xy[0], xy[1], 0.0])
 
 
-def sample_scene(seed, verts, entry, n=None, cfg=None, holdout=False, start=None, kinds=None):
-    """A valid scene for an object, or raises after max_tries. `start` = (pose index, yaw deg, xy, Rotation) fixes the object's start; otherwise it is drawn too. Scene seed -> identical scene. Returns the scene and the count of rejected draws by reason."""
+def sample_scene(seed, verts, entry, n=None, cfg=None, holdout=False, start=None, kinds=None, also=()):
+    """A valid scene for an object, or raises after max_tries. `start` = (pose index, yaw deg, xy, Rotation) fixes the object's start; otherwise it is drawn too; `also`: more orientations at the same xy the layout must clear. Scene seed -> identical scene. Returns the scene and the count of rejected draws by reason."""
     cfg = cfg or load_cfg(); rng = np.random.default_rng(seed); rej = {}
     if n is None:
         w = cfg["count_weights"]; n = int(rng.choice([int(k) for k in w], p=list(w.values())))
     for _ in range(int(cfg["max_tries"])):
         i, yaw, xy, Rs = start if start is not None else start_pose(rng, entry, cfg, holdout)
-        V = world_hull(verts, Rs, xy); bx, why = sample_fixtures(rng, V, n, cfg, holdout, kinds)
+        V = np.concatenate([world_hull(verts, r_, xy) for r_ in (Rs, *also)]); bx, why = sample_fixtures(rng, V, n, cfg, holdout, kinds)
         if bx is None:
             rej[why] = rej.get(why, 0) + 1; continue
         return dict(seed=int(seed), n=int(n), arrangement=why, holdout=bool(holdout), fixtures=bx, pose=int(i), yaw_deg=float(yaw), xy=[float(x) for x in xy], q_start_xyzw=Rs.as_quat().tolist(), rejected=rej)
