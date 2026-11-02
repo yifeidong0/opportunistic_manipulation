@@ -4,7 +4,7 @@ Written for a robotics researcher who has not followed the internal phases. All 
 
 ## Verdict
 
-**The 80 % bar is not met, and the gap is now well understood.** The frozen method reaches 327/480 (68.1 %) on 10 untouched test objects (95 % interval 63.8-72.1) and 858/1200 (71.5 %) on 25 training objects (68.9-74.0). The Phase 2.7 hybrid on finished test cells reaches 56/294 (19.0 %) (49 of 80 cells).
+**The 80 % bar is not met, and the gap is now well understood.** The frozen method reaches 327/480 (68.1 %) on 10 untouched test objects (95 % interval 63.8-72.1) and 858/1200 (71.5 %) on 25 training objects (68.9-74.0). The Phase 2.7 hybrid on finished test cells reaches 96/480 (20.0 %) (80 of 80 cells).
 
 - **What works:** the method transfers to objects it has never seen, with only about 3 points between training and test objects. It also works unchanged across fixture heights, poses and counts.
 - **What limits it:** reorientation (82/160 on test objects), where the object must be tipped, and toppling during yaw on objects standing on a thin edge.
@@ -35,8 +35,8 @@ The robot holds a tool and looks at the object's pose. It samples about 36 conta
 |---|---|---|---|---|---|---|---|---|---|
 | **Ours, test objects** | **327/480 (68.1 %)** | 63.8-72.1 | 80/80 | 315 | 134/160 | 111/160 | 82/160 | 5 | 30 |
 | Ours, training objects | 858/1200 (71.5 %) | 68.9-74.0 | 200/200 | 831 | 340/400 | 295/400 | 223/400 | 13 | 69 |
-| Phase 2.7 hybrid, test objects | 56/294 (19.0 %) | 15.0-23.9 | 49/80 | 51 | 24/98 | 6/98 | 26/98 | 4 | 22 |
-| Phase 2.7 hybrid, training objects | not run | - | 0/200 | 0 | not run | not run | not run | 0 | 0 |
+| Phase 2.7 hybrid, test objects | 96/480 (20.0 %) | 16.7-23.8 | 80/80 | 88 | 45/160 | 10/160 | 41/160 | 8 | 31 |
+| Phase 2.7 hybrid, training objects | 32/54 (59.3 %) | 46.0-71.3 | 9/200 | 32 | 13/18 | 9/18 | 10/18 | 2 | 8 |
 
 Worst test object: Seagate 1TB Wireless Plus mobile, 25/48. Worst training object: 035 power drill, 24/48. Baseline rows cover finished cells only. Per-object, per-tool and per-goal tables: `FINAL_TABLES.json`.
 
