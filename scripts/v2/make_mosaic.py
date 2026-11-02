@@ -23,3 +23,11 @@ for i, p in enumerate(SEL):
 (O / "qualitative_manifest.json").write_text(json.dumps(dict(fps=FPS, clip_seconds=CLIP_S, separator_frames=WHITE_F, warning="Curated qualitative examples, not an estimate of success rate", panels=M), indent=1, default=str))
 if len(files) == 9:
     combine(files, O / "mosaic_4k.mp4"); combine(files, O / "mosaic_1080.mp4", scale="1920:1080")
+    from opportunistic_play.envs.cube_scene import DEFAULT_CAM
+    ff = []; st = []                                                          # same episodes, with the measured contact forces drawn
+    for i, p in enumerate(SEL):
+        f = O / f"panel_force_{i}.mp4"; render_panel(p, str(f), forces=DEFAULT_CAM); ff.append(f); n = [0, 0, 0, 0.0, 0.0]
+        for c in p["clips"]:
+            L = next(x for x in json.load(open(c["file"]))["trials"] if x["trial"] == c["trial"])["contact_log"][1:]; n[0] += len(L); n[1] += sum(1 for x in L if x and x[0]); n[2] += sum(1 for x in L if x and x[1]); n[3] = max([n[3]] + [float(np.linalg.norm(x[0][:3])) for x in L if x and x[0]]); n[4] = max([n[4]] + [float(np.linalg.norm(x[1][:3])) for x in L if x and x[1]])
+        st.append(dict(panel=p["name"], ticks=n[0], robot_ticks=n[1], step_ticks=n[2], robot_peak_N=round(n[3], 1), step_peak_N=round(n[4], 1)))
+    combine(ff, O / "mosaic_forces_1080.mp4", scale="1920:1080"); (O / "force_stats.json").write_text(json.dumps(st, indent=1))

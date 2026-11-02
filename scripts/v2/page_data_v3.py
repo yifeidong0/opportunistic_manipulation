@@ -1,5 +1,5 @@
 """Page data of the final Phase 2.8 page: artifacts/cross-object-2-8/data/v3.json, from finished runs of split v3 only. --media also copies the mosaic and renders clips of locked test trials.  python scripts/v2/page_data_v3.py [--media]"""
-import argparse, collections, glob, json, math, os, shutil
+import argparse, collections, glob, json, math, os, shutil, subprocess
 from pathlib import Path
 ap = argparse.ArgumentParser(); ap.add_argument("--media", action="store_true"); a = ap.parse_args(); ROOT = Path("artifacts/cross-object-2-8"); S = json.load(open("docs/cross_object_2_8b/SPLIT_V3.json")); Fz = json.load(open("docs/cross_object_2_8b/FROZEN_V3.json")); FT = json.load(open("docs/cross_object_2_8b/FINAL_TABLES.json")); PH = json.load(open(ROOT / "data/photos.json")); KEEP = set(S["train"] + S["dev_exposed"])
 def wilson(k, n, z=1.96):
@@ -49,15 +49,18 @@ TL = [dict(t, test=FT["ours"]["test"]["by_tool"].get(t["name"]), train=FT["ours"
 pr = dict(ticks=0, pairs=0)
 for f in glob.glob("results/oplay28c/play/a/*/*/ds/index.json"):
     pr["ticks"] += sum(e["n_ticks"] for e in json.load(open(f))["episodes"]); pr["pairs"] += 1
-mm = J("results/oplay28c/mosaic/qualitative_manifest.json"); mos = mm and dict(warning=mm["warning"], fps=mm["fps"], panels=[dict(name=p_["panel"], kind=p_["kind"], clips=len(p_["clips"]), short=p_["short"], frames=p_["frames"], file=f"assets/mosaic/panel_{i}.mp4") for i, p_ in enumerate(mm["panels"])])
+fs = J("results/oplay28c/mosaic/force_stats.json"); mm = J("results/oplay28c/mosaic/qualitative_manifest.json"); mos = mm and dict(warning=mm["warning"], fps=mm["fps"], panels=[dict(name=p_["panel"], kind=p_["kind"], clips=len(p_["clips"]), short=p_["short"], frames=p_["frames"], file=f"assets/mosaic/panel_{i}.mp4") for i, p_ in enumerate(mm["panels"])])
 prev = J("docs/cross_object_2_8b/FINAL_TABLES_V2.json")
-out = dict(final=FT, origin=origin, dev=dev, taxonomy={f"{k[0]}|{k[1]}": v for k, v in tax.items()}, stress=dict(st), wm=wm, regret=sh, objects=OB, removed=RM, tools=TL, data=dict(play=pr), mosaic=mos, counts=dict(train=len(S["train"]), test=len(S["test"]), development=len(S["dev_exposed"]), first=len(first), second=len(second)), provenance=dict(split="docs/cross_object_2_8b/SPLIT_V3.json", frozen="docs/cross_object_2_8b/FROZEN_V3.json", source_commit="f3ed1ac", checkpoint=Fz["checkpoint"], pom=Fz["pom"]), previous=prev and dict(test={k: prev["ours"]["test"][k] for k in ("k", "n", "rate")}, train={k: prev["ours"]["train"][k] for k in ("k", "n", "rate")}))
+out = dict(final=FT, origin=origin, dev=dev, taxonomy={f"{k[0]}|{k[1]}": v for k, v in tax.items()}, stress=dict(st), wm=wm, regret=sh, objects=OB, removed=RM, tools=TL, data=dict(play=pr), mosaic=mos, force_stats=fs, counts=dict(train=len(S["train"]), test=len(S["test"]), development=len(S["dev_exposed"]), first=len(first), second=len(second)), provenance=dict(split="docs/cross_object_2_8b/SPLIT_V3.json", frozen="docs/cross_object_2_8b/FROZEN_V3.json", source_commit="f3ed1ac", checkpoint=Fz["checkpoint"], pom=Fz["pom"]), previous=prev and dict(test={k: prev["ours"]["test"][k] for k in ("k", "n", "rate")}, train={k: prev["ours"]["train"][k] for k in ("k", "n", "rate")}))
 if a.media:
     from opportunistic_play.reporting.mosaic import eligible, render_panel
     (ROOT / "assets/mosaic").mkdir(parents=True, exist_ok=True); (ROOT / "assets/videos").mkdir(parents=True, exist_ok=True)
     for i in range(9):
         shutil.copy(f"results/oplay28c/mosaic/web/panel_{i}.mp4", ROOT / f"assets/mosaic/panel_{i}.mp4")
-    shutil.copy("results/oplay28c/mosaic/mosaic_1080.mp4", ROOT / "assets/mosaic/overall_3x3.mp4")
+    for src, dst in (("mosaic_1080", "overall_3x3"), ("mosaic_forces_1080", "overall_3x3_forces")):
+        shutil.copy(f"results/oplay28c/mosaic/{src}.mp4", ROOT / f"assets/mosaic/{dst}.mp4")
+        if os.path.getsize(ROOT / f"assets/mosaic/{dst}.mp4") > 14e6:          # one published file may hold 15 MB
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"results/oplay28c/mosaic/{src}.mp4", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "30", "-preset", "veryfast", str(ROOT / f"assets/mosaic/{dst}.mp4")], check=True)
     P = eligible("results/oplay28c/final/ours/test", "test"); clips = []; used = set(); i = 0
     for g in ("yaw90", "yaw180", "reorient"):
         for want, q in ((True, 2), (False, 1)):

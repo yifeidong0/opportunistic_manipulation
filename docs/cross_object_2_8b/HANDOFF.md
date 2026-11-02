@@ -8,6 +8,8 @@ The user removed nine objects from photos, merged the two test sets and asked fo
 - Evaluation runs from worktree `../om_locked_v2` (source commit f3ed1ac, same as the earlier locked runs) so source edits cannot reach cells.
 - Methods: ours, world model only (`w`), outcome model only (`p`), random (`rand`), simulator (`sim`), Phase 2.7 (`b0`) on all 120 test cells; ours and `b0` on 168 training cells; `h`, `w`, `p` on the development suite; stress probes; regret. `b0` test cells of the 8 old objects are reused by symlink.
 
+- The user asked for two overall videos: clean, and one with measured contact forces (robot on object, step on object, value in N). `eval28.contact_log` records them per tick; finished cells of a first pass without it sit in `final/ours_firstpass` (39 cells, identical outcomes checked on the first two) and are not counted.
+
 ## After any stop, crash or reboot
 
     bash scripts/v2/resume_v3.sh          # rebuilds the queue from eval.json files on disk, starts it
@@ -20,7 +22,7 @@ Queue `.done` files also list killed cells, so never trust them. `pending_v3.py`
 1. `scripts/guard/launch.sh p3_finish 8G -- bash scripts/v2/finish_v3.sh`: tables, mosaic, check, page data, clips.
 2. Write `artifacts/cross-object-2-8/data/text.json` (`lists`: takes, fails, limits, next; `neg`: text) from measured results only.
 3. Rewrite `docs/cross_object_2_8b/RESULTS.md` from the new tables. Old 10-object and 25-object numbers stay in `FINAL_TABLES_V2.json` and one footer line of the page.
-4. Publish `artifacts/cross-object-2-8/index.html` to https://claude.ai/artifact/QTjhE68M2VAEtU4GG177EQ with `capabilities: {}` (the removal marks are gone) and the `files` map: data/v3.json, data/text.json, assets/mosaic/overall_3x3.mp4, panel_0..8.mp4, assets/videos/v3_*.mp4. The page in the repo is the new one; the published page is still the old one.
+4. Publish `artifacts/cross-object-2-8/index.html` to https://claude.ai/artifact/QTjhE68M2VAEtU4GG177EQ with `capabilities: {}` (the removal marks are gone) and the `files` map: data/v3.json, data/text.json, assets/mosaic/overall_3x3.mp4, overall_3x3_forces.mp4, panel_0..8.mp4, assets/videos/v3_*.mp4. The page in the repo is the new one; the published page is still the old one.
 5. Report in Chinese. Mark Phase 2.8 closed in this file and in memory.
 
 Label in reports: the 8 first-set objects are previously evaluated, the 7 second-set objects were never run before; report both. The nine removals were manual, and per-object results were visible elsewhere on the page.

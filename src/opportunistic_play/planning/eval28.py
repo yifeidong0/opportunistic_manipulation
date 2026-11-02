@@ -40,6 +40,17 @@ def settle(env, u, max_ticks=60, need=3):
     return False, max_ticks
 
 
+def contact_log(m):
+    """Normal force on the object per control tick, for drawing only: [fx, fy, fz, x, y, z] (N, m) of the robot and of the fixture, None without contact. Same impulse-to-force estimate as robot_force."""
+    out = []
+    for pair in ("robot", "step"):
+        C = [c for c in m["contacts"] if c["pair"] == pair]
+        if not C:
+            out.append(None); continue
+        J = np.array([c["J"] for c in C]); f = sum(c["n"] * c["J"] for c in C) * 500.0; x = (np.array([c["x"] for c in C]) * J[:, None]).sum(0) / J.sum(); out.append([round(float(v), 2) for v in f] + [round(float(v), 4) for v in x])
+    return out
+
+
 def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", "yaw180", "reorient"), planner=None, wm=None, library=None, max_actions=300, video_every=0, seed=0, record=0, verbose=True, split=None, cam=None, pom=None, trials=None, cf=None, deadline=None, traj=None, fixtures=None, no_fixture=False):
     from opportunistic_play.planning.mpc28 import make_planner
     split = split or json.loads(SPLIT.read_text()); out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
@@ -57,7 +68,7 @@ def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", 
         R_goal = R.from_rotvec(tr["rotvec_goal_w"]) * Rs; th0 = geodesic_deg(Rs, R_goal)
         pl = make_planner(policy, env, u, g, obj, tool, wm, library, planner or {}, rng=np.random.default_rng(seed * 1000 + 7 * dict(yaw90=0, yaw180=1, reorient=2).get(tr["goal"], 3) + int(tr["k"])), mask=mask, record=ti < record, pom=pom)
         pl.cf = cf; pl.traj = traj; pl.p_goal = tr.get("p_goal"); pl.reset(); safety = SafetyMonitor(); safety.reset(); agg = aggregate_pairs(m); modes, _ = label_modes(None, agg, m["w"], DT); prev = agg
-        th_hist = [th0]; hold = hold15 = 0; t30 = t15 = None; reason = None; frames = []; n_act = 0; plan_time = []; first_contact = None; peak_f = 0.0
+        clog = [None]; th_hist = [th0]; hold = hold15 = 0; t30 = t15 = None; reason = None; frames = []; n_act = 0; plan_time = []; first_contact = None; peak_f = 0.0
         drifted = False; p_start = np.asarray(m["p"], float).copy(); q_hist = [m["q"].tolist()]; p_hist = [m["p"].tolist()]; tcp_hist = [m["tcp_p"].tolist()]; no_contact_success = False; contact_ticks = 0; env_ticks = 0
         while n_act < max_actions and settled:
             t0 = time.time(); acts, info = pl.plan(m, agg, modes, R_goal, (wm.ensure_effector(tool) if (wm is not None and hasattr(wm, "ensure_effector")) else 0)); plan_time.append(time.time() - t0)
@@ -66,7 +77,7 @@ def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", 
                     a = np.array(a, np.float32); a[6] = 0.0
                 a = force_reflex(a, m)
                 env.step(torch.as_tensor(np.asarray(a, np.float32))[None]); n_act += 1
-                m = u.measure(); agg = aggregate_pairs(m); modes, _ = label_modes(prev, agg, m["w"], DT); prev = agg
+                m = u.measure(); agg = aggregate_pairs(m); modes, _ = label_modes(prev, agg, m["w"], DT); prev = agg; clog.append(contact_log(m))
                 th = geodesic_deg(wxyz_to_R(m["q"]), R_goal); th_hist.append(th); q_hist.append(m["q"].tolist()); p_hist.append(m["p"].tolist()); tcp_hist.append(m["tcp_p"].tolist())
                 if first_contact is None and not any(c["pair"] == "robot" for c in m["contacts"]) and (np.linalg.norm(np.asarray(m["p"]) - p_start) > 0.015 or geodesic_deg(wxyz_to_R(m["q"]), Rs) > 8.0):
                     drifted = True                                               # the object left its start with nothing touching it: the start did not hold
@@ -93,7 +104,7 @@ def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", 
                 break                                                            # keep a short hold after success, then stop (saves evaluation time)
         res = dict(trial=ti, **{k: tr[k] for k in ("k", "goal", "pose", "yaw_deg")}, target_pose=tr.get("target_pose"), tilt_deg=tr.get("tilt_deg"), asset=asset, tool=tool, settled=bool(settled), n_settle=n_settle, drifted=drifted, invalid_start=(not settled) or th0 < 45.0 or drifted, th0_deg=th0, th_final_deg=th_hist[-1], th_best_deg=float(min(th_hist)),
                    success30=t30 is not None, success15=t15 is not None, t_success30=t30, t_success15=t15, n_actions=n_act, reason=reason, no_contact_success=no_contact_success, first_contact=first_contact, contact_ticks=contact_ticks, env_ticks=env_ticks, peak_force=peak_f,
-                   plan_time_s=float(np.mean(plan_time)) if plan_time else 0.0, n_decisions=getattr(pl, "n_decisions", None), stats=getattr(pl, "stats", None), th_hist=th_hist, q_hist=q_hist, p_hist=p_hist, tcp_hist=tcp_hist, q_goal=R_to_wxyz(R_goal).tolist(), video_every=video_every)
+                   plan_time_s=float(np.mean(plan_time)) if plan_time else 0.0, n_decisions=getattr(pl, "n_decisions", None), stats=getattr(pl, "stats", None), th_hist=th_hist, q_hist=q_hist, p_hist=p_hist, tcp_hist=tcp_hist, q_goal=R_to_wxyz(R_goal).tolist(), video_every=video_every, contact_log=clog)
         res["replaces"] = tr.get("replaces"); results.append(res)
         if res["invalid_start"] and frozen:                                    # pre-registered rule: the next frozen start of the same goal replaces an invalid start
             used = {(t["k"], t["goal"]) for t in trials}; nxt = [t for t in split["objects"][asset]["trials"] if t["goal"] == tr["goal"] and t["k"] > max(tr["k"], split.get("reserve_from", 0) - 1) and (t["k"], t["goal"]) not in used]
