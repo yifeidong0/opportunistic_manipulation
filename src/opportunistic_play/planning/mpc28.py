@@ -341,6 +341,12 @@ class MPC28(SkillMPC):
             p, Rr = pw, x[1]
         return True
 
+    def _filters(self, cands, m, R_goal, K):
+        Rc = wxyz_to_R(m["q"])
+        if self.c.get("keep_support", False):
+            cands = self._keep_support(cands, m, Rc, R_goal)
+        return self._kin_filter(cands, m, K)
+
     def _kin_filter(self, cands, m, K):
         """Proposals the arm can carry out, in proposal order, at most K; the outcome models know nothing about the arm. Falls back to all proposals when none passes."""
         if not cands:
@@ -372,6 +378,23 @@ class MPC28(SkillMPC):
             if "mem_err" in c["meta"]:
                 J[i] = min(J[i], float(c["meta"]["mem_err"]) + float(self.c.get("mem_margin", 8.0)))
         return J
+
+    def _keep_support(self, cands, m, Rc, R_goal):
+        """A goal that keeps the present support must not tip the object on the way. A push at height h tips the object before it slides when mu h exceeds the distance from the centre of mass to the support edge in the push direction, the same test that picks tilting contacts, read the other way. Such proposals are dropped when no tilt is needed; at least 8 remain."""
+        if float(tilt_yaw(Rc, R_goal)[0][0]) > 15.0 or len(cands) <= 8:
+            return cands
+        p = np.asarray(m["p"], float); V = self.obj.world_vertices(Rc, p); z0 = float(V[:, 2].min()); S = V[V[:, 2] < z0 + 0.004]; com = p + Rc.apply(np.asarray(self.obj.hull.center_mass, float)); mu = float(self.c.get("mu_support", 0.6)); margin = float(self.c.get("support_margin", 0.8)); keep = []; risk = []
+        for c in cands:
+            th = c["meta"].get("theta")
+            if th is None:
+                keep.append(c); continue
+            s_w = Rc.apply(np.asarray(th["s"], float)) + p; v = Rc.apply(np.asarray(th["v"], float)); h = float(np.linalg.norm(v[:2]))
+            if h < 1e-3:
+                keep.append(c); continue
+            d = v[:2] / h; w = float(((S[:, :2] - com[:2]) @ d).max()) if len(S) else 0.0
+            (risk if mu * (s_w[2] - z0) > margin * max(w, 1e-3) else keep).append(c)
+        self.stats["tip_drop"] = self.stats.get("tip_drop", 0) + len(risk)
+        return keep if len(keep) >= 8 else keep + risk[:8 - len(keep)]
 
     def _near_box(self, com):
         """The outcome model reads one fixture box: the nearest of a fixture set."""
