@@ -36,14 +36,22 @@ img.sheet{width:100%;height:auto;display:block;border-radius:4px;border:1px soli
 details{margin-block:8px;font-size:14px}summary{cursor:pointer;color:var(--ink2)}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-block:10px}.vgrid figcaption b{color:var(--ink);font-weight:600}.tag{font-family:var(--mono);font-size:11px;padding:0 5px;border-radius:3px;border:1px solid var(--line);margin-right:4px}
 .mos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.mos video{width:100%;display:block;background:#000}@media (max-width:640px){.mos{grid-template-columns:1fr}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.curbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--bg);border-block:1px solid var(--line);padding-block:8px;margin-block:12px 4px}.curbar b{font-weight:600}.curbar .s{font-size:13px;color:var(--muted)}.curbar button{margin-left:auto}
+.curbar button{font:inherit;font-size:13.5px;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:3px 11px;cursor:pointer}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:14px;margin-block:8px 18px}
+.pc{display:block;width:100%;min-width:0;padding:0;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer}
+.pc:hover{border-color:var(--accent)}.pc:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pc img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.pc .m{display:block;padding:7px 10px 9px;font-size:12.5px;color:var(--ink2)}.pc .m>*{display:block}.pc .m b{font-size:14px;line-height:1.25;font-weight:600;color:var(--ink);margin-bottom:2px}.pc .m .w{color:var(--warn);font-weight:600}.pc .m .x{display:none;color:var(--bad);font-weight:600}
+.pc[aria-pressed="true"]{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}.pc[aria-pressed="true"] img{opacity:.35;filter:grayscale(1)}.pc[aria-pressed="true"] .m .x{display:block}
 ul.take{margin:8px 0 12px;padding-left:20px}ul.take li{margin-block:3px}
 </style>
 <div class="wrap">
-<nav class="toc" aria-label="Contents"><strong style="font-family:var(--display)">General Objects</strong><a href="#now">Current results</a><a href="#verdict">First half: goal and takeaways</a><a href="#showcase">Showcase</a><a href="#benchmark">Benchmark</a><a href="#contacts">Contact primitives</a><a href="#play">Play data</a><a href="#model">Models</a><a href="#planner">Method comparison</a><a href="#perobject">Objects and tools</a><a href="#final">Final evaluation</a><a href="#failures">Failures</a></nav>
+<nav class="toc" aria-label="Contents"><strong style="font-family:var(--display)">General Objects</strong><a href="#now">Current results</a><a href="#photos">Photos: objects and tools</a><a href="#verdict">First half: goal and takeaways</a><a href="#showcase">Showcase</a><a href="#benchmark">Benchmark</a><a href="#contacts">Contact primitives</a><a href="#play">Play data</a><a href="#model">Models</a><a href="#planner">Method comparison</a><a href="#perobject">Objects and tools</a><a href="#final">Final evaluation</a><a href="#failures">Failures</a></nav>
 <main class="viz">
 <section id="now"><div class="eyebrow">Second half of Phase 2.8 · new benchmark · locked evaluation of a method frozen from development data</div><h1>Current results</h1>
 <p class="lead">Question: can a planner that predicts futures with a learned world model reorient objects it has not seen, from play on 25 non-rolling objects with 8 held tools, at 80 % success or better? The new benchmark removes cans, cups, bottles and other rolling bodies by geometric rules.</p>
-<ul class="take" id="v2takes"></ul><div class="kpis" id="v2kpis"></div><p class="note" id="v2note"></p>
+<p class="note"><a href="#photos">Photos of every object and tool, with removal marks</a></p><ul class="take" id="v2takes"></ul><div class="kpis" id="v2kpis"></div><p class="note" id="v2note"></p>
 <h3>Locked evaluation</h3><p class="lead" id="v2locklead"></p><div class="tbl" id="v2lock"></div><div class="charts"><div class="chart" id="v2lockgoal"></div><div class="chart" id="v2stress"></div></div><div class="charts"><div class="chart" id="v2heattr"></div><div class="chart" id="v2heatte"></div></div>
 <h3>Overall qualitative results</h3><p class="lead" id="v2moslead"></p><div class="mos" id="v2mos"></div><p><button id="v2play" type="button">Play all nine panels</button></p>
 <h3>Development suite</h3><div class="charts"><div class="chart" id="v2dev"></div><div class="chart" id="v2goal"></div></div><div class="tbl" id="v2tab"></div>
@@ -53,6 +61,11 @@ ul.take{margin:8px 0 12px;padding-left:20px}ul.take li{margin-block:3px}
 <h3>Benchmark v2</h3><p class="lead" id="v2bench"></p><figure><img class="sheet" src="assets/figures/objects_v2.jpg" alt="Collision shapes of the 25 training, 10 test and 3 development objects" loading="lazy"><figcaption>Collision shapes in a resting pose. Colours mark body axes, as in the video thumbnails.</figcaption></figure>
 <details><summary>All 38 objects</summary><div class="tbl" id="v2obj"></div></details>
 <h3>What did not help</h3><ul class="take" id="v2neg"></ul></section>
+<section id="photos"><div class="eyebrow">Benchmark v2 · simulator renders · no results shown here</div><h2>Every object and tool</h2>
+<p class="lead">Each photo is a simulator render with the item's own texture: objects in a start pose beside the 15 mm step, tools in the gripper. Click a card to mark it for removal. Marks are saved with this page, and the next benchmark split is built from them.</p>
+<p class="note">Success rates are left off the cards so the choice rests on what the item is, not on how the method did with it. A label such as "3 separate pieces" means the mesh has disconnected parts covering at least 3 % of its surface. The simulator treats these as one rigid body, so the pieces stay locked together, which no real set of loose parts does. Objects come from the YCB set and Google Scanned Objects (CC BY 4.0).</p>
+<div class="curbar"><span><b id="curn">Nothing marked</b></span><span class="s" id="curst"></span><button id="curcopy" type="button">Copy list</button></div><p class="note" id="curlist"></p>
+<div id="pgroups"></div></section>
 <section id="verdict"><div class="eyebrow">Phase 2.8 · simulation · measured numbers only · unfinished work shows "not run"</div><h1>General Objects</h1>
 <p class="lead">Goal: a single pipeline that reorients unseen everyday objects with a gripper holding another object as a tool, trained from play on 15 objects and tested on 5 unseen objects (OOD, out of distribution). This page shows the benchmark, the contact primitives, the data, the models, a method comparison on training objects and the final evaluation.</p>
 <ul class="take" id="takes"></ul><div class="kpis" id="kpis"></div><p class="note" id="status">Loading data.</p></section>
@@ -140,3 +153,26 @@ $('#v2obj').append(tbl(['object','group','source','shape family','extents mm','m
 ['Contact-local inputs, contact-mode heads and 30-tick training: no gain in prediction or regret.','More practice data (play + first practice round): regret 14.1 against 14.4 deg.','Weighting support-change windows 20 times: recall of big tilts up, precision down, regret 15.4 against 14.4 deg.','Scoring proposals after the tool backs off: 27/52 and 24/51 against 26/52 and 25/51.','Risk-averse, mean or optimistic ensemble scoring: no difference on tilts or yaw.','Outcome model retrained on on-policy labels: 44/90 against 47/90 on the earlier dev suite.','Soft motion gate: regret 23.2 against 21.7 deg.','Slow contact for rolling bodies: 4/23 against 6/23.','More proposals (64 under the simulator, 48 for the world model) and a 60-tick rollout: no significant change on reorient.'].forEach(x=>$('#v2neg').append(el('li',{},x)));}
 })();
 </script>
+<script type="module">
+/* gallery with removal marks: the marks live in the shared store at curation/selection, read back when the next split is built */
+(async()=>{
+const $=s=>document.querySelector(s);let P=null;try{const r=await fetch('data/photos.json');if(r.ok)P=await r.json();}catch(e){}if(!P)return;
+const GR=[['train','Training objects','Played with and used to train the models.'],['development','Development objects','Used to choose between methods. Never used to train the models.'],['test','Test objects','First held-out set. Evaluated once, on the frozen method.'],['reserve','Second held-out set','Not run yet. Reserved for the next frozen method.'],['tool','Held tools','Gripped by the robot and used to push or tilt the object. Paired with objects in every group above.']];
+const items=[...P.objects,...P.tools.map(t=>({...t,group:'tool'}))],label=Object.fromEntries(GR.map(g=>[g[0],g[1]])),marked=new Set(),cards=new Map();
+const pretty=n=>{const m=n.match(/^\d+(?:-([a-z]))?_(.*)$/);const s=(m?m[2]+(m[1]?' '+m[1]:''):n).replace(/_/g,' ').replace(/ (?=[A-Za-z0-9]*\d)(?=[A-Za-z0-9]*[A-Z])[A-Za-z0-9]{11}$/,'').replace(/ \d{8}$/,'').trim();return s[0].toUpperCase()+s.slice(1);};
+const sp=(c,t)=>{const e=document.createElement('span');e.className=c;e.textContent=t;return e;};
+const card=o=>{const b=document.createElement('button');b.type='button';b.className='pc';b.setAttribute('aria-pressed','false');const i=document.createElement('img');i.src=o.src;i.alt=pretty(o.name);i.loading='lazy';i.width=640;i.height=480;const m=sp('m','');const t=document.createElement('b');t.textContent=pretty(o.name);m.append(t);if(o.extents)m.append(sp('',o.extents.join(' × ')+' mm · '+o.mass+' g'));if(o.pieces>1)m.append(sp('w',o.pieces+' separate pieces'));m.append(sp('x','Marked for removal'));b.append(i,m);b.addEventListener('click',()=>{marked.has(o.name)?marked.delete(o.name):marked.add(o.name);paint();save();});cards.set(o.name,b);return b;};
+for(const[g,h,d]of GR){const L=items.filter(o=>o.group===g),w=document.createElement('div'),a=document.createElement('h3'),p=document.createElement('p'),c=document.createElement('div');a.textContent=`${h} (${L.length})`;p.className='note';p.textContent=d;c.className='pgrid';L.forEach(o=>c.append(card(o)));w.append(a,p,c);$('#pgroups').append(w);}
+const st=t=>$('#curst').textContent=t;const list=()=>items.filter(o=>marked.has(o.name));
+const paint=()=>{for(const[k,b]of cards)b.setAttribute('aria-pressed',marked.has(k)?'true':'false');const L=list(),c={};L.forEach(o=>c[o.group]=(c[o.group]||0)+1);$('#curn').textContent=L.length?`${L.length} of ${items.length} marked: `+GR.filter(g=>c[g[0]]).map(g=>`${c[g[0]]} ${g[1].toLowerCase()}`).join(', '):'Nothing marked';$('#curlist').textContent=L.map(o=>pretty(o.name)).join(' · ');};
+let ref=null,timer=0,dirty=false,busy=false;
+const save=()=>{dirty=true;if(!ref)return;clearTimeout(timer);timer=setTimeout(flush,400);};
+const flush=async()=>{if(busy){timer=setTimeout(flush,300);return;}busy=true;dirty=false;st('Saving');try{await ref.set({removed:list().map(o=>o.name),updated:new Date().toISOString()});st(dirty?'Saving':'Saved');}catch(e){dirty=true;st('Not saved. Use Copy list and paste it into the chat.');}busy=false;};
+$('#curcopy').addEventListener('click',async()=>{const t=list().map(o=>o.name).join('\n');try{await navigator.clipboard.writeText(t);st('List copied');}catch(e){const s=getSelection(),r=document.createRange();r.selectNodeContents($('#curlist'));s.removeAllRanges();s.addRange(r);st('Press copy to take the selected list');}});
+paint();st('Connecting');let db=null;try{db=await window.claude?.use('db');}catch(e){}
+if(!db){st('Marks cannot be saved in this view. Use Copy list and paste it into the chat.');return;}
+ref=db.doc('curation/selection');const wait=setTimeout(()=>st('Saved marks did not load'),10000);
+ref.onSnapshot(s=>{clearTimeout(wait);if(dirty||busy)return;marked.clear();((s.exists&&s.data().removed)||[]).forEach(k=>marked.add(k));paint();st(s.exists?'Saved':'');},()=>{clearTimeout(wait);st('Saved marks did not load');});
+})();
+</script>
+
