@@ -460,6 +460,9 @@ class MPC28(SkillMPC):
         if self.c.get("terminal", False):
             Jm = thm[..., -5:].mean(-1) / 30.0 + stage_cost(thm * 0.0, ro["cube_p_members"], c_)
         n_w = max(1, int(round(self.c["cvar_frac"] * Jm.shape[0])))
+        w_g = float(self.c.get("w_tilt_guard", 0.0))
+        if w_g > 0 and float(tilt_yaw(Rc_, R_goal_ := R.from_matrix(Rg))[0][0]) <= 15.0:      # the goal keeps the support: any ensemble member that predicts a tilt counts against the proposal, because a toppled object rarely recovers
+            dn = ro["cube_R_members"][..., 2, :]; d0 = Rc_.as_matrix()[2]; tl = np.degrees(np.arccos(np.clip((dn @ d0), -1.0, 1.0))).max(-1); Jm = Jm + w_g * np.clip(np.sort(tl, 0)[-2:].mean(0) - 10.0, 0.0, None)[None] / 30.0
         if self.c.get("thompson", False) and self._stuck():                    # no progress for a while: the rare move that works is one the models disagree on, so follow one randomly drawn ensemble member instead of the cautious average
             self.stats["ts"] = self.stats.get("ts", 0) + 1; return Jm[int(self.rng.integers(Jm.shape[0]))]
         return np.sort(Jm, 0)[-n_w:].mean(0) + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1
