@@ -1,0 +1,1 @@
+p2b_vd_sh_d0 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V2.json python scripts/v2/wm_shadow.py --ckpt results/oplay28b/wm/d0_snap --roots results/oplay28b/practice/r1 --states 400 --out results/oplay28b/wm/shadow/d0.json
