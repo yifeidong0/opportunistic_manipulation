@@ -1,14 +1,14 @@
 """3 x 3 mosaic from the locked evaluation of benchmark v2: six training panels and three test panels, each anchored to a geometry group, 15 successes then 5 failures, 0.4 s full-panel white between episodes. Selection rule in reporting/mosaic.select: deterministic, diversity first, success flags never changed.
-Writes results/oplay28b/mosaic/: panel_<i>.mp4 (1280 x 720), web/panel_<i>.mp4, mosaic_4k.mp4, mosaic_1080.mp4, qualitative_manifest.json, stills. A panel short of its quota stays short and is reported.  python scripts/v2/make_mosaic.py [--run ours] [--panels 0 1 ...]"""
+Writes results/oplay28c/mosaic/: panel_<i>.mp4 (1280 x 720), web/panel_<i>.mp4, mosaic_4k.mp4, mosaic_1080.mp4, qualitative_manifest.json, stills. A panel short of its quota stays short and is reported.  python scripts/v2/make_mosaic.py [--run ours] [--panels 0 1 ...]"""
 import argparse, hashlib, json, subprocess
 from pathlib import Path
 import imageio, numpy as np
 from PIL import Image
 from opportunistic_play.reporting.mosaic import CLIP_S, FPS, WHITE_F, combine, eligible, render_panel, select
-ap = argparse.ArgumentParser(); ap.add_argument("--run", default="ours"); ap.add_argument("--out", default="results/oplay28b/mosaic"); ap.add_argument("--panels", type=int, nargs="*"); a = ap.parse_args(); O = Path(a.out); (O / "web").mkdir(parents=True, exist_ok=True); (O / "stills").mkdir(exist_ok=True)
-S = json.load(open("docs/cross_object_2_8b/SPLIT_V2.json")); st = lambda L, q: [n for n in L if S["objects"][n]["stratum"] in q]
-P = eligible(f"results/oplay28b/final/{a.run}/train", "train") + eligible(f"results/oplay28b/final/{a.run}/test", "test")
-PN = [dict(name="large irregular", kind="train", objects=st(S["train"], [0])), dict(name="small irregular", kind="train", objects=st(S["train"], [1])), dict(name="small blocks and bricks", kind="train", objects=st(S["train"], [2])), dict(name="flat packages and housings", kind="train", objects=st(S["train"], [3])), dict(name="boxes", kind="train", objects=st(S["train"], [5])), dict(name="all training objects", kind="train", objects=None), dict(name="flat and thin", kind="test", objects=st(S["test"], [2, 3, 4])), dict(name="irregular", kind="test", objects=st(S["test"], [0, 1])), dict(name="boxes and all others", kind="test", objects=None)]
+ap = argparse.ArgumentParser(); ap.add_argument("--run", default="ours"); ap.add_argument("--out", default="results/oplay28c/mosaic"); ap.add_argument("--panels", type=int, nargs="*"); a = ap.parse_args(); O = Path(a.out); (O / "web").mkdir(parents=True, exist_ok=True); (O / "stills").mkdir(exist_ok=True)
+S = json.load(open("docs/cross_object_2_8b/SPLIT_V3.json")); st = lambda L, q: [n for n in L if S["objects"][n]["stratum"] in q]
+P = eligible(f"results/oplay28c/final/{a.run}/train", "train") + eligible(f"results/oplay28c/final/{a.run}/test", "test")
+PN = [dict(name="large irregular", kind="train", objects=st(S["train"], [0])), dict(name="small irregular", kind="train", objects=st(S["train"], [1])), dict(name="small blocks and bricks", kind="train", objects=st(S["train"], [2])), dict(name="flat packages and housings", kind="train", objects=st(S["train"], [3])), dict(name="boxes", kind="train", objects=st(S["train"], [5])), dict(name="all training objects", kind="train", objects=None), dict(name="boxes and blocks", kind="test", objects=[n for n in S["test"] if S["objects"][n]["family"] == "box"]), dict(name="irregular", kind="test", objects=[n for n in S["test"] if S["objects"][n]["family"] != "box"]), dict(name="all test objects", kind="test", objects=None)]
 SEL = select(P, PN); M = []; files = []
 for i, p in enumerate(SEL):
     f = O / f"panel_{i}.mp4"; w = O / "web" / f"panel_{i}.mp4"

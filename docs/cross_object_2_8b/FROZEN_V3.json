@@ -1,0 +1,39 @@
+{
+ "frozen": true,
+ "dev_run": "h2_a0",
+ "policy": "pom",
+ "planner": {
+  "candidates": 24,
+  "frac_arc": 0.7,
+  "frac_chain": 0.0,
+  "frac_direct": 0.0,
+  "w_library": 0.0,
+  "w_chain": 0.0,
+  "mem": true,
+  "rising": true,
+  "fly_turn": true,
+  "min_turn": true,
+  "w_time": 0.3,
+  "kin": true,
+  "w_wm": 0.75
+ },
+ "checkpoint": "results/oplay28c/wm/a",
+ "pom": "results/oplay28c/pom/p",
+ "selected_from": {
+  "w_a0": [
+   106,
+   99,
+   150
+  ],
+  "h2_a0": [
+   109,
+   108,
+   150
+  ]
+ },
+ "retrained_from": {
+  "wm": "results/oplay28b/wm/a0 config",
+  "pom": "results/oplay28b/pom/p1 config"
+ },
+ "note": "Same planner and model settings as FROZEN_V2; only the training objects changed."
+}

@@ -2,7 +2,7 @@
 import json, sys
 from pathlib import Path
 import imageio, numpy as np
-O = Path(sys.argv[1] if len(sys.argv) > 1 else "results/oplay28b/mosaic"); M = json.load(open(O / "qualitative_manifest.json")); P = M["panels"]; err = []
+O = Path(sys.argv[1] if len(sys.argv) > 1 else "results/oplay28c/mosaic"); M = json.load(open(O / "qualitative_manifest.json")); P = M["panels"]; err = []
 if len(P) != 9: err.append(f"{len(P)} panels")
 if sum(p["kind"] == "train" for p in P) != 6: err.append("not 6 training panels")
 for i, p in enumerate(P):
