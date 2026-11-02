@@ -24,8 +24,9 @@ from opportunistic_play.models import so3
 from opportunistic_play.models.ensemble_world_model import BLinear
 
 DT = 0.1
-NP_OBJ, NP_TOOL, N_PLANES = 96, 64, 96
-K_CONTACT, K_SUPPORT, K_FIX = 16, 12, 8
+import os
+NP_OBJ, NP_TOOL, N_PLANES = int(os.environ.get("OPLAY_NP_OBJ", 96)), int(os.environ.get("OPLAY_NP_TOOL", 64)), 96           # finer geometry sets for a resolution test; the default is the frozen model's
+K_CONTACT, K_SUPPORT, K_FIX = int(os.environ.get("OPLAY_K_CONTACT", 16)), 12, 8
 N_SCAL = 40
 OUT = dict(dp=(0, 3), dth=(3, 6), v=(6, 9), w=(9, 12), tres=(12, 15), gate=(15, 16), contact=(16, 19), force=(19, 20))
 N_OUT = 20

@@ -748,48 +748,48 @@
    "plan_ms": 0
   },
   "test": {
-   "cells": 49,
+   "cells": 57,
    "planned_cells": 80,
-   "k": 56,
-   "n": 294,
-   "rate": 19.0,
+   "k": 68,
+   "n": 342,
+   "rate": 19.9,
    "ci": [
-    15.0,
-    23.9
+    16.0,
+    24.4
    ],
-   "held": 51,
-   "held_rate": 17.3,
+   "held": 63,
+   "held_rate": 18.4,
    "lost": 4,
-   "invalid": 22,
-   "high_force": 170,
-   "no_contact": 2,
+   "invalid": 24,
+   "high_force": 192,
+   "no_contact": 3,
    "reasons": {
-    "None": 286,
+    "None": 334,
     "cube_lost": 4,
     "tcp_out_of_workspace": 4
    },
    "by_goal": {
     "yaw90": [
-     24,
-     98
+     30,
+     114
     ],
     "yaw180": [
-     6,
-     98
+     7,
+     114
     ],
     "reorient": [
-     26,
-     98
+     31,
+     114
     ]
    },
    "by_object": {
     "Vtech_Roll_Learn_Turtle": [
-     9,
-     30
+     11,
+     36
     ],
     "SCHOOL_BUS": [
-     5,
-     24
+     7,
+     30
     ],
     "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI": [
      7,
@@ -800,28 +800,28 @@
      30
     ],
     "Seagate_1TB_Wireless_Plus_mobile_device_storage": [
-     7,
-     30
+     8,
+     36
     ],
     "BUNNY_RATTLE": [
-     3,
-     30
+     4,
+     36
     ],
     "Whey_Protein_Chocolate_12_Packets": [
-     3,
-     30
+     5,
+     36
     ],
     "Markings_Letter_Holder": [
-     4,
-     30
+     5,
+     36
     ],
     "Crayola_Crayons_Washable_24_crayons": [
-     9,
-     30
+     10,
+     36
     ],
     "Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book": [
-     6,
-     30
+     8,
+     36
     ]
    },
    "by_tool": {
@@ -838,38 +838,42 @@
      60
     ],
     "007_tuna_fish_can": [
-     13,
-     54
+     15,
+     60
     ],
     "013_apple": [
      14,
      60
+    ],
+    "031_spoon": [
+     10,
+     42
     ]
    },
    "by_object_goal": {
     "Vtech_Roll_Learn_Turtle|yaw90": [
-     4,
-     10
+     5,
+     12
     ],
     "Vtech_Roll_Learn_Turtle|yaw180": [
      2,
-     10
+     12
     ],
     "Vtech_Roll_Learn_Turtle|reorient": [
+     4,
+     12
+    ],
+    "SCHOOL_BUS|yaw90": [
      3,
      10
     ],
-    "SCHOOL_BUS|yaw90": [
-     2,
-     8
-    ],
     "SCHOOL_BUS|yaw180": [
-     1,
-     8
+     2,
+     10
     ],
     "SCHOOL_BUS|reorient": [
      2,
-     8
+     10
     ],
     "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI|yaw90": [
      3,
@@ -897,75 +901,75 @@
     ],
     "Seagate_1TB_Wireless_Plus_mobile_device_storage|yaw90": [
      3,
-     10
+     12
     ],
     "Seagate_1TB_Wireless_Plus_mobile_device_storage|yaw180": [
      0,
-     10
+     12
     ],
     "Seagate_1TB_Wireless_Plus_mobile_device_storage|reorient": [
-     4,
-     10
+     5,
+     12
     ],
     "BUNNY_RATTLE|yaw90": [
-     2,
-     10
+     3,
+     12
     ],
     "BUNNY_RATTLE|yaw180": [
      1,
-     10
+     12
     ],
     "BUNNY_RATTLE|reorient": [
      0,
-     10
+     12
     ],
     "Whey_Protein_Chocolate_12_Packets|yaw90": [
-     3,
-     10
+     5,
+     12
     ],
     "Whey_Protein_Chocolate_12_Packets|yaw180": [
      0,
-     10
+     12
     ],
     "Whey_Protein_Chocolate_12_Packets|reorient": [
      0,
-     10
+     12
     ],
     "Markings_Letter_Holder|yaw90": [
-     3,
-     10
+     4,
+     12
     ],
     "Markings_Letter_Holder|yaw180": [
      0,
-     10
+     12
     ],
     "Markings_Letter_Holder|reorient": [
      1,
-     10
+     12
     ],
     "Crayola_Crayons_Washable_24_crayons|yaw90": [
      2,
-     10
+     12
     ],
     "Crayola_Crayons_Washable_24_crayons|yaw180": [
      1,
-     10
+     12
     ],
     "Crayola_Crayons_Washable_24_crayons|reorient": [
-     6,
-     10
+     7,
+     12
     ],
     "Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book|yaw90": [
      0,
-     10
+     12
     ],
     "Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book|yaw180": [
      0,
-     10
+     12
     ],
     "Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book|reorient": [
-     6,
-     10
+     8,
+     12
     ]
    },
    "worst_object": [
@@ -975,7 +979,7 @@
      30
     ]
    ],
-   "plan_ms": 489
+   "plan_ms": 510
   }
  }
 }
