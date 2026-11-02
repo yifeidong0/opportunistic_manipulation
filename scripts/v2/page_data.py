@@ -63,7 +63,17 @@ for n in ("r1", "r2"):
     for f in glob.glob(f"results/oplay28b/practice/{n}/*/*/ds/index.json"):
         d = json.load(open(f)); t += sum(e["n_ticks"] for e in d["episodes"]); e_ += len(d["episodes"]); c += 1
     pr[n] = dict(ticks=t, pairs=c, trajectories=e_)
-out = dict(dev=dev, paired=dict(n=len(com), counts=paired), objects=objs, ladder=lad, regret_by_goal=reg, taxonomy={f"{k[0]}|{k[1]}": v for k, v in tax.items()}, data=pr, counts=dict(train=len(S["train"]), test=len(S["test"]), development=len(S["dev_exposed"])), test_status="not run")
+fin = json.load(open("docs/cross_object_2_8b/FINAL_TABLES.json")) if os.path.exists("docs/cross_object_2_8b/FINAL_TABLES.json") else {}
+st = collections.defaultdict(lambda: [0, 0, 0])
+for f in glob.glob("results/oplay28b/stress/frozen/*/*/*/eval.json"):
+    sc = f.split("/")[-4]
+    for x in json.load(open(f))["trials"]:
+        if not x["invalid_start"]:
+            ok_ = bool(x["success30"]); st[sc][0] += ok_; st[sc][1] += 1; st[sc][2] += ok_ and x["th_final_deg"] <= 30
+mos = None
+if os.path.exists("results/oplay28b/mosaic/qualitative_manifest.json"):
+    mm = json.load(open("results/oplay28b/mosaic/qualitative_manifest.json")); mos = dict(warning=mm["warning"], fps=mm["fps"], panels=[dict(name=p_["panel"], kind=p_["kind"], clips=len(p_["clips"]), short=p_["short"], frames=p_["frames"], file=f"assets/mosaic/panel_{i}.mp4", still=f"assets/mosaic/panel_{i}_first_success.jpg") for i, p_ in enumerate(mm["panels"])])
+out = dict(final=fin, stress=dict(st), mosaic=mos, dev=dev, paired=dict(n=len(com), counts=paired), objects=objs, ladder=lad, regret_by_goal=reg, taxonomy={f"{k[0]}|{k[1]}": v for k, v in tax.items()}, data=pr, counts=dict(train=len(S["train"]), test=len(S["test"]), development=len(S["dev_exposed"])), test_status="not run")
 if a.media:
     from PIL import Image, ImageDraw, ImageFont
     import trimesh

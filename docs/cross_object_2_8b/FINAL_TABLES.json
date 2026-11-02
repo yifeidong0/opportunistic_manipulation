@@ -1,466 +1,486 @@
 {
  "ours": {
   "train": {
-   "cells": 51,
+   "cells": 200,
    "planned_cells": 200,
-   "k": 233,
-   "n": 306,
-   "rate": 76.1,
+   "k": 858,
+   "n": 1200,
+   "rate": 71.5,
    "ci": [
-    71.1,
-    80.6
+    68.9,
+    74.0
    ],
-   "held": 223,
-   "held_rate": 72.9,
-   "lost": 4,
-   "invalid": 18,
-   "high_force": 117,
-   "no_contact": 6,
+   "held": 831,
+   "held_rate": 69.2,
+   "lost": 13,
+   "invalid": 69,
+   "high_force": 435,
+   "no_contact": 19,
    "reasons": {
-    "cube_lost": 4,
-    "None": 299,
-    "tcp_out_of_workspace": 3
+    "None": 1178,
+    "cube_lost": 13,
+    "tcp_out_of_workspace": 9
    },
    "by_goal": {
     "yaw90": [
-     90,
-     102
+     340,
+     400
     ],
     "yaw180": [
-     78,
-     102
+     295,
+     400
     ],
     "reorient": [
-     65,
-     102
+     223,
+     400
     ]
    },
    "by_object": {
     "Wrigley_Orbit_Mint_Variety_18_Count": [
-     8,
-     12
+     30,
+     48
     ],
     "Thomas_Friends_Woodan_Railway_Henry": [
-     9,
-     12
+     33,
+     48
     ],
     "Schleich_African_Black_Rhino": [
-     11,
-     12
+     38,
+     48
     ],
     "Fruity_Friends": [
-     6,
-     6
+     26,
+     48
     ],
     "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure": [
-     9,
-     12
+     37,
+     48
     ],
     "008_pudding_box": [
-     11,
-     18
+     32,
+     48
     ],
     "035_power_drill": [
-     7,
-     12
+     24,
+     48
     ],
     "Perricone_MD_The_Power_Treatments": [
-     9,
-     12
+     37,
+     48
     ],
     "071_nine_hole_peg_test": [
-     14,
-     18
+     36,
+     48
     ],
     "BlackBlack_Nintendo_3DSXL": [
-     9,
-     12
+     40,
+     48
     ],
     "Ecoforms_Plant_Container_QP_Turquoise": [
-     9,
-     12
+     33,
+     48
     ],
     "BATHROOM_FURNITURE_SET_1": [
-     8,
-     12
+     25,
+     48
     ],
     "061_foam_brick": [
-     9,
-     12
+     34,
+     48
     ],
     "3D_Dollhouse_Swing": [
-     11,
-     12
+     42,
+     48
     ],
     "COAST_GUARD_BOAT": [
-     8,
-     12
+     33,
+     48
     ],
     "073-a_lego_duplo": [
-     9,
-     12
+     30,
+     48
     ],
     "Perricone_MD_Cold_Plasma_Body": [
-     11,
-     12
+     41,
+     48
     ],
     "073-e_lego_duplo": [
-     9,
-     12
+     30,
+     48
     ],
     "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor": [
-     9,
-     12
+     32,
+     48
     ],
     "Great_Dinos_Triceratops_Toy": [
-     12,
-     12
+     47,
+     48
     ],
     "Circo_Fish_Toothbrush_Holder_14995988": [
-     7,
-     12
+     29,
+     48
     ],
     "003_cracker_box": [
-     9,
-     12
+     37,
+     48
     ],
     "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count": [
-     10,
-     12
+     37,
+     48
     ],
     "036_wood_block": [
-     11,
-     12
+     40,
+     48
     ],
     "Lego_Friends_Mia": [
-     8,
-     12
+     35,
+     48
     ]
    },
    "by_tool": {
+    "040_large_marker": [
+     109,
+     150
+    ],
+    "030_fork": [
+     93,
+     150
+    ],
+    "050_medium_clamp": [
+     128,
+     150
+    ],
     "004_sugar_box": [
-     89,
-     144
+     92,
+     150
+    ],
+    "007_tuna_fish_can": [
+     115,
+     150
+    ],
+    "043_phillips_screwdriver": [
+     92,
+     150
     ],
     "013_apple": [
      134,
      150
     ],
-    "040_large_marker": [
-     10,
-     12
+    "031_spoon": [
+     95,
+     150
     ]
    },
    "by_object_goal": {
     "Wrigley_Orbit_Mint_Variety_18_Count|yaw90": [
-     2,
-     4
+     9,
+     16
     ],
     "Wrigley_Orbit_Mint_Variety_18_Count|yaw180": [
-     2,
-     4
+     5,
+     16
     ],
     "Wrigley_Orbit_Mint_Variety_18_Count|reorient": [
-     4,
-     4
+     16,
+     16
     ],
     "Thomas_Friends_Woodan_Railway_Henry|yaw90": [
-     4,
-     4
+     16,
+     16
     ],
     "Thomas_Friends_Woodan_Railway_Henry|yaw180": [
-     3,
-     4
+     13,
+     16
     ],
     "Thomas_Friends_Woodan_Railway_Henry|reorient": [
-     2,
-     4
+     4,
+     16
     ],
     "Schleich_African_Black_Rhino|yaw90": [
-     4,
-     4
-    ],
-    "Schleich_African_Black_Rhino|reorient": [
-     3,
-     4
+     16,
+     16
     ],
     "Schleich_African_Black_Rhino|yaw180": [
-     4,
-     4
+     13,
+     16
+    ],
+    "Schleich_African_Black_Rhino|reorient": [
+     9,
+     16
     ],
     "Fruity_Friends|yaw90": [
-     2,
-     2
+     13,
+     16
     ],
     "Fruity_Friends|yaw180": [
-     2,
-     2
+     11,
+     16
     ],
     "Fruity_Friends|reorient": [
      2,
-     2
+     16
     ],
     "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure|yaw90": [
-     4,
-     4
-    ],
-    "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure|yaw180": [
-     2,
-     4
+     12,
+     16
     ],
     "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure|reorient": [
-     3,
-     4
+     13,
+     16
+    ],
+    "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure|yaw180": [
+     12,
+     16
     ],
     "008_pudding_box|yaw90": [
-     5,
-     6
+     14,
+     16
     ],
     "008_pudding_box|yaw180": [
-     4,
-     6
+     10,
+     16
     ],
     "008_pudding_box|reorient": [
-     2,
-     6
+     8,
+     16
     ],
     "035_power_drill|yaw90": [
-     3,
-     4
+     9,
+     16
     ],
     "035_power_drill|yaw180": [
-     2,
-     4
+     6,
+     16
     ],
     "035_power_drill|reorient": [
-     2,
-     4
+     9,
+     16
     ],
     "Perricone_MD_The_Power_Treatments|yaw90": [
-     3,
-     4
+     12,
+     16
     ],
     "Perricone_MD_The_Power_Treatments|yaw180": [
-     2,
-     4
+     9,
+     16
     ],
     "Perricone_MD_The_Power_Treatments|reorient": [
-     4,
-     4
+     16,
+     16
     ],
     "071_nine_hole_peg_test|yaw90": [
-     4,
-     6
+     11,
+     16
     ],
     "071_nine_hole_peg_test|yaw180": [
-     4,
-     6
+     9,
+     16
     ],
     "071_nine_hole_peg_test|reorient": [
-     6,
-     6
+     16,
+     16
     ],
     "BlackBlack_Nintendo_3DSXL|yaw90": [
-     3,
-     4
+     13,
+     16
     ],
     "BlackBlack_Nintendo_3DSXL|yaw180": [
-     2,
-     4
+     11,
+     16
     ],
     "BlackBlack_Nintendo_3DSXL|reorient": [
-     4,
-     4
+     16,
+     16
     ],
     "Ecoforms_Plant_Container_QP_Turquoise|yaw90": [
-     4,
-     4
+     16,
+     16
     ],
     "Ecoforms_Plant_Container_QP_Turquoise|yaw180": [
-     3,
-     4
+     13,
+     16
     ],
     "Ecoforms_Plant_Container_QP_Turquoise|reorient": [
-     2,
-     4
+     4,
+     16
     ],
     "BATHROOM_FURNITURE_SET_1|yaw90": [
-     4,
-     4
+     13,
+     16
     ],
     "BATHROOM_FURNITURE_SET_1|yaw180": [
-     4,
-     4
+     11,
+     16
     ],
     "BATHROOM_FURNITURE_SET_1|reorient": [
-     0,
-     4
+     1,
+     16
     ],
     "061_foam_brick|yaw90": [
-     4,
-     4
+     15,
+     16
     ],
     "061_foam_brick|yaw180": [
-     3,
-     4
+     13,
+     16
     ],
     "061_foam_brick|reorient": [
-     2,
-     4
+     6,
+     16
     ],
     "3D_Dollhouse_Swing|yaw90": [
-     4,
-     4
+     15,
+     16
     ],
     "3D_Dollhouse_Swing|yaw180": [
-     3,
-     4
+     14,
+     16
     ],
     "3D_Dollhouse_Swing|reorient": [
-     4,
-     4
+     13,
+     16
     ],
     "COAST_GUARD_BOAT|yaw90": [
-     3,
-     4
+     15,
+     16
     ],
     "COAST_GUARD_BOAT|yaw180": [
-     4,
-     4
+     14,
+     16
     ],
     "COAST_GUARD_BOAT|reorient": [
-     1,
-     4
+     4,
+     16
     ],
     "073-a_lego_duplo|yaw90": [
-     3,
-     4
+     11,
+     16
     ],
     "073-a_lego_duplo|yaw180": [
-     2,
-     4
+     11,
+     16
     ],
     "073-a_lego_duplo|reorient": [
-     4,
-     4
+     8,
+     16
     ],
     "Perricone_MD_Cold_Plasma_Body|yaw90": [
-     4,
-     4
+     16,
+     16
     ],
     "Perricone_MD_Cold_Plasma_Body|yaw180": [
-     4,
-     4
+     15,
+     16
     ],
     "Perricone_MD_Cold_Plasma_Body|reorient": [
-     3,
-     4
+     10,
+     16
     ],
     "073-e_lego_duplo|yaw90": [
-     3,
-     4
+     10,
+     16
     ],
     "073-e_lego_duplo|yaw180": [
-     4,
-     4
+     13,
+     16
     ],
     "073-e_lego_duplo|reorient": [
-     2,
-     4
+     7,
+     16
     ],
     "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor|yaw90": [
-     3,
-     4
+     15,
+     16
     ],
     "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor|yaw180": [
-     3,
-     4
+     11,
+     16
     ],
     "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor|reorient": [
-     3,
-     4
+     6,
+     16
     ],
     "Great_Dinos_Triceratops_Toy|yaw90": [
-     4,
-     4
+     16,
+     16
     ],
     "Great_Dinos_Triceratops_Toy|yaw180": [
-     4,
-     4
+     15,
+     16
     ],
     "Great_Dinos_Triceratops_Toy|reorient": [
-     4,
-     4
+     16,
+     16
     ],
     "Circo_Fish_Toothbrush_Holder_14995988|yaw90": [
-     4,
-     4
+     16,
+     16
     ],
     "Circo_Fish_Toothbrush_Holder_14995988|yaw180": [
-     3,
-     4
+     10,
+     16
     ],
     "Circo_Fish_Toothbrush_Holder_14995988|reorient": [
-     0,
-     4
+     3,
+     16
     ],
     "003_cracker_box|yaw90": [
-     4,
-     4
+     12,
+     16
     ],
     "003_cracker_box|yaw180": [
-     2,
-     4
+     10,
+     16
     ],
     "003_cracker_box|reorient": [
-     3,
-     4
+     15,
+     16
     ],
     "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count|yaw90": [
-     4,
-     4
+     15,
+     16
     ],
     "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count|yaw180": [
-     4,
-     4
+     16,
+     16
     ],
     "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count|reorient": [
-     2,
-     4
+     6,
+     16
     ],
     "036_wood_block|yaw90": [
-     4,
-     4
+     15,
+     16
     ],
     "036_wood_block|yaw180": [
-     4,
-     4
+     15,
+     16
     ],
     "036_wood_block|reorient": [
-     3,
-     4
+     10,
+     16
     ],
     "Lego_Friends_Mia|yaw90": [
-     4,
-     4
+     15,
+     16
     ],
     "Lego_Friends_Mia|yaw180": [
-     4,
-     4
+     15,
+     16
     ],
     "Lego_Friends_Mia|reorient": [
-     0,
-     4
+     5,
+     16
     ]
    },
    "worst_object": [
     "035_power_drill",
     [
-     7,
-     12
+     24,
+     48
     ]
    ],
-   "plan_ms": 219
+   "plan_ms": 250
   },
   "test": {
    "cells": 80,
@@ -728,25 +748,222 @@
    "plan_ms": 0
   },
   "test": {
-   "cells": 0,
+   "cells": 13,
    "planned_cells": 80,
-   "k": 0,
-   "n": 0,
-   "rate": 0.0,
-   "ci": null,
-   "held": 0,
-   "held_rate": 0.0,
-   "lost": 0,
-   "invalid": 0,
-   "high_force": 0,
-   "no_contact": 0,
-   "reasons": {},
-   "by_goal": {},
-   "by_object": {},
-   "by_tool": {},
-   "by_object_goal": {},
-   "worst_object": null,
-   "plan_ms": 0
+   "k": 18,
+   "n": 78,
+   "rate": 23.1,
+   "ci": [
+    15.1,
+    33.6
+   ],
+   "held": 16,
+   "held_rate": 20.5,
+   "lost": 1,
+   "invalid": 4,
+   "high_force": 47,
+   "no_contact": 1,
+   "reasons": {
+    "None": 76,
+    "cube_lost": 1,
+    "tcp_out_of_workspace": 1
+   },
+   "by_goal": {
+    "yaw90": [
+     7,
+     26
+    ],
+    "yaw180": [
+     2,
+     26
+    ],
+    "reorient": [
+     9,
+     26
+    ]
+   },
+   "by_object": {
+    "Vtech_Roll_Learn_Turtle": [
+     1,
+     6
+    ],
+    "SCHOOL_BUS": [
+     1,
+     6
+    ],
+    "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI": [
+     1,
+     6
+    ],
+    "3D_Dollhouse_Sink": [
+     0,
+     6
+    ],
+    "Seagate_1TB_Wireless_Plus_mobile_device_storage": [
+     3,
+     12
+    ],
+    "BUNNY_RATTLE": [
+     1,
+     6
+    ],
+    "Whey_Protein_Chocolate_12_Packets": [
+     2,
+     6
+    ],
+    "Markings_Letter_Holder": [
+     2,
+     12
+    ],
+    "Crayola_Crayons_Washable_24_crayons": [
+     6,
+     12
+    ],
+    "Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book": [
+     1,
+     6
+    ]
+   },
+   "by_tool": {
+    "013_apple": [
+     14,
+     60
+    ],
+    "004_sugar_box": [
+     4,
+     18
+    ]
+   },
+   "by_object_goal": {
+    "Vtech_Roll_Learn_Turtle|yaw90": [
+     0,
+     2
+    ],
+    "Vtech_Roll_Learn_Turtle|yaw180": [
+     0,
+     2
+    ],
+    "Vtech_Roll_Learn_Turtle|reorient": [
+     1,
+     2
+    ],
+    "SCHOOL_BUS|yaw90": [
+     0,
+     2
+    ],
+    "SCHOOL_BUS|yaw180": [
+     1,
+     2
+    ],
+    "SCHOOL_BUS|reorient": [
+     0,
+     2
+    ],
+    "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI|yaw90": [
+     0,
+     2
+    ],
+    "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI|yaw180": [
+     0,
+     2
+    ],
+    "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI|reorient": [
+     1,
+     2
+    ],
+    "3D_Dollhouse_Sink|yaw90": [
+     0,
+     2
+    ],
+    "3D_Dollhouse_Sink|yaw180": [
+     0,
+     2
+    ],
+    "3D_Dollhouse_Sink|reorient": [
+     0,
+     2
+    ],
+    "Seagate_1TB_Wireless_Plus_mobile_device_storage|reorient": [
+     2,
+     4
+    ],
+    "Seagate_1TB_Wireless_Plus_mobile_device_storage|yaw90": [
+     1,
+     4
+    ],
+    "Seagate_1TB_Wireless_Plus_mobile_device_storage|yaw180": [
+     0,
+     4
+    ],
+    "BUNNY_RATTLE|yaw90": [
+     1,
+     2
+    ],
+    "BUNNY_RATTLE|yaw180": [
+     0,
+     2
+    ],
+    "BUNNY_RATTLE|reorient": [
+     0,
+     2
+    ],
+    "Whey_Protein_Chocolate_12_Packets|yaw90": [
+     2,
+     2
+    ],
+    "Whey_Protein_Chocolate_12_Packets|yaw180": [
+     0,
+     2
+    ],
+    "Whey_Protein_Chocolate_12_Packets|reorient": [
+     0,
+     2
+    ],
+    "Markings_Letter_Holder|yaw90": [
+     1,
+     4
+    ],
+    "Markings_Letter_Holder|yaw180": [
+     0,
+     4
+    ],
+    "Markings_Letter_Holder|reorient": [
+     1,
+     4
+    ],
+    "Crayola_Crayons_Washable_24_crayons|yaw90": [
+     2,
+     4
+    ],
+    "Crayola_Crayons_Washable_24_crayons|yaw180": [
+     1,
+     4
+    ],
+    "Crayola_Crayons_Washable_24_crayons|reorient": [
+     3,
+     4
+    ],
+    "Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book|yaw180": [
+     0,
+     2
+    ],
+    "Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book|reorient": [
+     1,
+     2
+    ],
+    "Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book|yaw90": [
+     0,
+     2
+    ]
+   },
+   "worst_object": [
+    "3D_Dollhouse_Sink",
+    [
+     0,
+     6
+    ]
+   ],
+   "plan_ms": 391
   }
  }
 }
