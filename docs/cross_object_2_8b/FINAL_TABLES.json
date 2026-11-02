@@ -748,222 +748,234 @@
    "plan_ms": 0
   },
   "test": {
-   "cells": 13,
+   "cells": 49,
    "planned_cells": 80,
-   "k": 18,
-   "n": 78,
-   "rate": 23.1,
+   "k": 56,
+   "n": 294,
+   "rate": 19.0,
    "ci": [
-    15.1,
-    33.6
+    15.0,
+    23.9
    ],
-   "held": 16,
-   "held_rate": 20.5,
-   "lost": 1,
-   "invalid": 4,
-   "high_force": 47,
-   "no_contact": 1,
+   "held": 51,
+   "held_rate": 17.3,
+   "lost": 4,
+   "invalid": 22,
+   "high_force": 170,
+   "no_contact": 2,
    "reasons": {
-    "None": 76,
-    "cube_lost": 1,
-    "tcp_out_of_workspace": 1
+    "None": 286,
+    "cube_lost": 4,
+    "tcp_out_of_workspace": 4
    },
    "by_goal": {
     "yaw90": [
-     7,
-     26
+     24,
+     98
     ],
     "yaw180": [
-     2,
-     26
+     6,
+     98
     ],
     "reorient": [
-     9,
-     26
+     26,
+     98
     ]
    },
    "by_object": {
     "Vtech_Roll_Learn_Turtle": [
-     1,
-     6
+     9,
+     30
     ],
     "SCHOOL_BUS": [
-     1,
-     6
+     5,
+     24
     ],
     "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI": [
-     1,
-     6
+     7,
+     30
     ],
     "3D_Dollhouse_Sink": [
-     0,
-     6
+     3,
+     30
     ],
     "Seagate_1TB_Wireless_Plus_mobile_device_storage": [
-     3,
-     12
+     7,
+     30
     ],
     "BUNNY_RATTLE": [
-     1,
-     6
+     3,
+     30
     ],
     "Whey_Protein_Chocolate_12_Packets": [
-     2,
-     6
+     3,
+     30
     ],
     "Markings_Letter_Holder": [
-     2,
-     12
+     4,
+     30
     ],
     "Crayola_Crayons_Washable_24_crayons": [
-     6,
-     12
+     9,
+     30
     ],
     "Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book": [
-     1,
-     6
+     6,
+     30
     ]
    },
    "by_tool": {
-    "013_apple": [
-     14,
+    "040_large_marker": [
+     11,
+     60
+    ],
+    "030_fork": [
+     6,
      60
     ],
     "004_sugar_box": [
-     4,
-     18
+     12,
+     60
+    ],
+    "007_tuna_fish_can": [
+     13,
+     54
+    ],
+    "013_apple": [
+     14,
+     60
     ]
    },
    "by_object_goal": {
     "Vtech_Roll_Learn_Turtle|yaw90": [
-     0,
-     2
+     4,
+     10
     ],
     "Vtech_Roll_Learn_Turtle|yaw180": [
-     0,
-     2
+     2,
+     10
     ],
     "Vtech_Roll_Learn_Turtle|reorient": [
-     1,
-     2
+     3,
+     10
     ],
     "SCHOOL_BUS|yaw90": [
-     0,
-     2
+     2,
+     8
     ],
     "SCHOOL_BUS|yaw180": [
      1,
-     2
+     8
     ],
     "SCHOOL_BUS|reorient": [
-     0,
-     2
+     2,
+     8
     ],
     "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI|yaw90": [
-     0,
-     2
+     3,
+     10
     ],
     "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI|yaw180": [
-     0,
-     2
+     1,
+     10
     ],
     "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI|reorient": [
-     1,
-     2
+     3,
+     10
     ],
     "3D_Dollhouse_Sink|yaw90": [
-     0,
-     2
+     2,
+     10
     ],
     "3D_Dollhouse_Sink|yaw180": [
      0,
-     2
+     10
     ],
     "3D_Dollhouse_Sink|reorient": [
-     0,
-     2
-    ],
-    "Seagate_1TB_Wireless_Plus_mobile_device_storage|reorient": [
-     2,
-     4
+     1,
+     10
     ],
     "Seagate_1TB_Wireless_Plus_mobile_device_storage|yaw90": [
-     1,
-     4
+     3,
+     10
     ],
     "Seagate_1TB_Wireless_Plus_mobile_device_storage|yaw180": [
      0,
-     4
+     10
+    ],
+    "Seagate_1TB_Wireless_Plus_mobile_device_storage|reorient": [
+     4,
+     10
     ],
     "BUNNY_RATTLE|yaw90": [
-     1,
-     2
+     2,
+     10
     ],
     "BUNNY_RATTLE|yaw180": [
-     0,
-     2
+     1,
+     10
     ],
     "BUNNY_RATTLE|reorient": [
      0,
-     2
+     10
     ],
     "Whey_Protein_Chocolate_12_Packets|yaw90": [
-     2,
-     2
+     3,
+     10
     ],
     "Whey_Protein_Chocolate_12_Packets|yaw180": [
      0,
-     2
+     10
     ],
     "Whey_Protein_Chocolate_12_Packets|reorient": [
      0,
-     2
+     10
     ],
     "Markings_Letter_Holder|yaw90": [
-     1,
-     4
+     3,
+     10
     ],
     "Markings_Letter_Holder|yaw180": [
      0,
-     4
+     10
     ],
     "Markings_Letter_Holder|reorient": [
      1,
-     4
+     10
     ],
     "Crayola_Crayons_Washable_24_crayons|yaw90": [
      2,
-     4
+     10
     ],
     "Crayola_Crayons_Washable_24_crayons|yaw180": [
      1,
-     4
+     10
     ],
     "Crayola_Crayons_Washable_24_crayons|reorient": [
-     3,
-     4
-    ],
-    "Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book|yaw180": [
-     0,
-     2
-    ],
-    "Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book|reorient": [
-     1,
-     2
+     6,
+     10
     ],
     "Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book|yaw90": [
      0,
-     2
+     10
+    ],
+    "Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book|yaw180": [
+     0,
+     10
+    ],
+    "Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book|reorient": [
+     6,
+     10
     ]
    },
    "worst_object": [
     "3D_Dollhouse_Sink",
     [
-     0,
-     6
+     3,
+     30
     ]
    ],
-   "plan_ms": 391
+   "plan_ms": 489
   }
  }
 }
