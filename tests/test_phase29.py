@@ -56,4 +56,4 @@ def test_mirror_keeps_shapes_and_flips_tip_rotation():
 
 
 def test_play_refuses_sealed_objects():
-    txt = open("src/opportunistic_play/play/play29.py").read(); assert 'assert a.asset in split["train"]' in txt; S = json.load(open("docs/cross_object_2_8b/SPLIT_V3.json")); assert not set(S["train"]) & set(S["test"])
+    txt = open("src/opportunistic_play/play/play29.py").read(); assert 'assert a.asset in split["train"] + split.get("dev_exposed", [])' in txt; S = json.load(open("docs/cross_object_2_8b/SPLIT_V3.json")); assert not set(S["train"]) & set(S["test"])

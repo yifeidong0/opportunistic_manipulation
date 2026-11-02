@@ -1,0 +1,10 @@
+# Phase 2.9 decisions
+
+Each entry: what changed, why, evidence. Newest last.
+
+1. **Median force reflex, 2026-11-03 00:00.** The reflex backed the tool off whenever the impulse of the last physics substep exceeded 45 N. That reading spikes in stiff contact. Measured on 12 object-tool jobs of labelled proposals: settled tilt above 30 deg in 3.9 % with the old reflex (535 proposals), 6.8 % with a 3-tick median (219), 9.1 % with no reflex (627, but 115 proposals ended in safety stops or losses against 5). Peak tilt above 30 deg: 6.5 %, 15.1 %, 13.7 %. The median keeps the stop rate of the old reflex and most of the tips. Safety stop unchanged (80 N for 5 ticks). On the development suite with Phase 2.8 models: 120/158 paired against 116/158 (+10, -6), within noise, no harm. Kept for all 2.9 data and for the 2.9 controller. Phase 2.8 reference runs keep the old reflex.
+2. **Physics, 2026-11-03 00:00.** Labelled rollouts were the first to use the reflex; Phase 2.8's simulator-ranking baseline scores candidates without it and executes with it. Kept as it was for the baseline, noted here because ranking and execution differ there.
+3. **Labels come with settling.** After each rollout the tool backs off and the object settles, about 6 ticks on average, so the label says whether a tip completed. Phase 2.8 labels stopped at the end of the primitive with the tool still on the object.
+4. **Two-sided outcome model.** A single rotation regression lands between stay and tip. The new model has a head for each and a tip probability. Expected settled error is one formula for all goals.
+5. **Arm reset in labelling.** Physics of a free tick costs 4 ms, labelling about 40 ms per tick with planning code. A rollout in free space starts with the arm placed at pre-contact, after inverse kinematics has walked the free path. Only the arm moves. Tagged `arm_reset`.
+6. **Not implemented from the instruction so far:** world-model ensemble disagreement in play sampling; disagreement of the Phase 2.8 outcome model stands in for it.
