@@ -1,3 +1,32 @@
+# Read this first: closing Phase 2.8 (written 2026-11-02 10:40)
+
+The user removed nine objects from photos, merged the two test sets and asked for everything to be rerun, then Phase 2.8 closed.
+
+- Split: `SPLIT_V3.json`: 21 training, 15 test (8 first set, 7 second held-out set), 3 development. Removed list inside it.
+- Models: `results/oplay28c/wm/a` (settings of a0) and `results/oplay28c/pom/p` (settings of p1), retrained on retained objects only. Planner unchanged: `FROZEN_V3.json`.
+- Filtered data: `results/oplay28c/play/a`, `results/oplay28c/practice/r1` (symlinks; raw data untouched).
+- Evaluation runs from worktree `../om_locked_v2` (source commit f3ed1ac, same as the earlier locked runs) so source edits cannot reach cells.
+- Methods: ours, world model only (`w`), outcome model only (`p`), random (`rand`), simulator (`sim`), Phase 2.7 (`b0`) on all 120 test cells; ours and `b0` on 168 training cells; `h`, `w`, `p` on the development suite; stress probes; regret. `b0` test cells of the 8 old objects are reused by symlink.
+
+## After any stop, crash or reboot
+
+    bash scripts/v2/resume_v3.sh          # rebuilds the queue from eval.json files on disk, starts it
+    cd ../om_locked_v2 && python scripts/v2/pending_v3.py   # progress per group
+
+Queue `.done` files also list killed cells, so never trust them. `pending_v3.py` checks the files. To stop on purpose: `bash scripts/v2/pause_v3.sh`.
+
+## When pending is 0
+
+1. `scripts/guard/launch.sh p3_finish 8G -- bash scripts/v2/finish_v3.sh`: tables, mosaic, check, page data, clips.
+2. Write `artifacts/cross-object-2-8/data/text.json` (`lists`: takes, fails, limits, next; `neg`: text) from measured results only.
+3. Rewrite `docs/cross_object_2_8b/RESULTS.md` from the new tables. Old 10-object and 25-object numbers stay in `FINAL_TABLES_V2.json` and one footer line of the page.
+4. Publish `artifacts/cross-object-2-8/index.html` to https://claude.ai/artifact/QTjhE68M2VAEtU4GG177EQ with `capabilities: {}` (the removal marks are gone) and the `files` map: data/v3.json, data/text.json, assets/mosaic/overall_3x3.mp4, panel_0..8.mp4, assets/videos/v3_*.mp4. The page in the repo is the new one; the published page is still the old one.
+5. Report in Chinese. Mark Phase 2.8 closed in this file and in memory.
+
+Label in reports: the 8 first-set objects are previously evaluated, the 7 second-set objects were never run before; report both. The nine removals were manual, and per-object results were visible elsewhere on the page.
+
+---
+
 # Handoff: Phase 2.8 second half
 
 Read `RESULTS.md` first; `../cross_object_2_8/RUN_LOG.md` has the full timeline.

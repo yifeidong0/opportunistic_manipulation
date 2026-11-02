@@ -5,7 +5,7 @@ def final(name, pol, split, *extra):
     subprocess.run(["python3", "scripts/v2/final.py", name, pol, "--split", split, *extra], check=True); return [l for l in open(f"jobs/p3_final_{name}_{split}.txt").read().splitlines() if not l.startswith("#")]
 L += final("ours", F["policy"], "test") + final("ours", F["policy"], "train")
 for name, pol, pl in (("w", "wm", Po), ("p", "pom", Po), ("rand", "random", Po), ("sim", "oracle", Ps)):
-    L += final(name, pol, "test", "--planner", pl, "--video-every", "0")
+    L += [] if name == "sim" and os.path.exists("jobs/p3_sim.txt") else final(name, pol, "test", "--planner", pl, "--video-every", "0")
 C = [(o, T[i % 8], 20 + i % 6, "train") for i, o in enumerate(A["train"])] + [(o, T[(i + 3) % 8], 20 + (i + 3) % 6, "train") for i, o in enumerate(A["train"])] + [(o, T[j], 20 + j // 2, "exposed") for o in A["dev_exposed"] for j in (0, 2, 4, 6)]
 C = [c for c in C if c[0] in S["train"] + S["dev_exposed"]]
 for name, pol, pl, extra in (("h", "pom", P, f" --checkpoint {WM} --pom {POM}"), ("w", "wm", Po, f" --checkpoint {WM}"), ("p", "pom", Po, f" --checkpoint {WM} --pom {POM}")):
