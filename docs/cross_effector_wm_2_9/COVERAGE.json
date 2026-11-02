@@ -1,0 +1,276 @@
+{
+ "f1": {
+  "seconds": 17928,
+  "ticks": 401237,
+  "records": 8756,
+  "scenes": 313,
+  "invalid_scenes": 2,
+  "decisions": 1176,
+  "tips_settled_gt25": 900,
+  "tip_rate": 0.1028,
+  "peak_gt30": 1356,
+  "multi_contact_tips": 367,
+  "multi_contact_tips_per_1000_ticks": 0.915,
+  "tips_per_core_hour": 181,
+  "lost": 71,
+  "arm_reset_share": 0.906,
+  "distinct_support_changes": 287,
+  "consecutive_chosen_tips": 73,
+  "rotation_hist_deg": {
+   "0": 5001,
+   "15": 1582,
+   "30": 875,
+   "45": 525,
+   "60": 279,
+   "75": 206,
+   "90": 168,
+   "105": 41,
+   "120": 79
+  },
+  "tilt_settled": {
+   ">=90": 146,
+   "<30": 7912,
+   ">=60": 248,
+   ">=30": 450
+  },
+  "by_fixture_count": {
+   "1": {
+    "n": 8756,
+    "tip": 0.1028
+   }
+  },
+  "by_source": {
+   "arc": {
+    "n": 3591,
+    "tip": 0.1072
+   },
+   "brace": {
+    "n": 260,
+    "tip": 0.1346
+   },
+   "cov": {
+    "n": 2598,
+    "tip": 0.1024
+   },
+   "drive": {
+    "n": 474,
+    "tip": 0.0696
+   },
+   "pivot": {
+    "n": 1028,
+    "tip": 0.0642
+   },
+   "rise": {
+    "n": 510,
+    "tip": 0.1451
+   },
+   "slide": {
+    "n": 295,
+    "tip": 0.139
+   }
+  },
+  "top_transitions": [
+   [
+    "T>RT",
+    25421
+   ],
+   [
+    "RT>T",
+    25048
+   ],
+   [
+    "FRT>T",
+    6313
+   ],
+   [
+    "T>FRT",
+    5332
+   ],
+   [
+    "FRT>FT",
+    3500
+   ],
+   [
+    "FT>FRT",
+    3325
+   ],
+   [
+    "RT>FRT",
+    2908
+   ],
+   [
+    "FRT>RT",
+    1654
+   ],
+   [
+    "FRT>FR",
+    874
+   ],
+   [
+    "FR>FRT",
+    671
+   ],
+   [
+    "T>FT",
+    646
+   ],
+   [
+    "FT>RT",
+    568
+   ],
+   [
+    "FT>T",
+    526
+   ],
+   [
+    "RT>FT",
+    476
+   ]
+  ],
+  "force_p50": 28.101081328076496,
+  "force_p95": 194.9919553984671
+ },
+ "dv": {
+  "seconds": 4380,
+  "ticks": 71905,
+  "records": 2468,
+  "scenes": 92,
+  "invalid_scenes": 0,
+  "decisions": 343,
+  "tips_settled_gt25": 205,
+  "tip_rate": 0.0831,
+  "peak_gt30": 263,
+  "multi_contact_tips": 39,
+  "multi_contact_tips_per_1000_ticks": 0.542,
+  "tips_per_core_hour": 169,
+  "lost": 8,
+  "arm_reset_share": 0.927,
+  "distinct_support_changes": 72,
+  "consecutive_chosen_tips": 2,
+  "rotation_hist_deg": {
+   "0": 1548,
+   "15": 373,
+   "30": 180,
+   "45": 113,
+   "60": 64,
+   "75": 92,
+   "90": 74,
+   "105": 11,
+   "120": 13
+  },
+  "tilt_settled": {
+   ">=60": 114,
+   ">=30": 30,
+   "<30": 2276,
+   ">=90": 48
+  },
+  "by_fixture_count": {
+   "0": {
+    "n": 1204,
+    "tip": 0.0498
+   },
+   "1": {
+    "n": 327,
+    "tip": 0.159
+   },
+   "2": {
+    "n": 496,
+    "tip": 0.127
+   },
+   "3": {
+    "n": 441,
+    "tip": 0.068
+   }
+  },
+  "by_source": {
+   "arc": {
+    "n": 1686,
+    "tip": 0.0718
+   },
+   "brace": {
+    "n": 4,
+    "tip": 0.25
+   },
+   "cov": {
+    "n": 663,
+    "tip": 0.0935
+   },
+   "drive": {
+    "n": 8,
+    "tip": 0.5
+   },
+   "pivot": {
+    "n": 87,
+    "tip": 0.069
+   },
+   "rise": {
+    "n": 14,
+    "tip": 0.4286
+   },
+   "slide": {
+    "n": 6,
+    "tip": 0.8333
+   }
+  },
+  "top_transitions": [
+   [
+    "RT>T",
+    5737
+   ],
+   [
+    "T>RT",
+    5571
+   ],
+   [
+    "FRT>T",
+    493
+   ],
+   [
+    "T>FRT",
+    383
+   ],
+   [
+    "RT>FRT",
+    247
+   ],
+   [
+    "FT>FRT",
+    149
+   ],
+   [
+    "FRT>RT",
+    143
+   ],
+   [
+    "FRT>FT",
+    141
+   ],
+   [
+    "RT>",
+    93
+   ],
+   [
+    "FRT>FR",
+    49
+   ],
+   [
+    "->T",
+    44
+   ],
+   [
+    "T>FT",
+    40
+   ],
+   [
+    "FR>FRT",
+    40
+   ],
+   [
+    "FT>RT",
+    37
+   ]
+  ],
+  "force_p50": 0.7369925182978079,
+  "force_p95": 96.51450041170845
+ }
+}

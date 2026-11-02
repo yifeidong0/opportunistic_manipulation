@@ -34,7 +34,7 @@ for root in a.roots:
                     States.append((obj, sc, rs, d / f"sc_{i:05d}.npz"))
 rng.shuffle(States); States = States[:a.max_states]; print(len(States), "states", flush=True)
 geo = lambda Rg, Rx: np.degrees((Rg * Rx.inv()).magnitude())
-M = {}
+M = {}; Z_ = {}
 def add(name, kind, pick, et):
     v = M.setdefault(name, {}).setdefault(kind, [[], []]); v[0].append(float(et[pick] - et.min()))
     if et.min() <= 30:
@@ -54,25 +54,28 @@ for si, (obj, sc, rs, zf) in enumerate(States):
         Pp = PO.predict(obj, tool, Rc, com, ths, pres, fc, fh)
     W = {}
     if WMS and zf.exists():
-        z = np.load(zf, allow_pickle=True); keys = [j for j in range(10000) if f"{j}/action" in z.files]
-        # trajectories of this decision: match by start tool pose and object pose
-        for p, wm in WMS.items():
-            wm.set_object(obj); tid = wm.ensure_effector(tool); W[p] = np.full((len(rs), 7), np.nan)
-    if W:
-        idx = {}
-        for j in keys:
-            c0 = z[f"{j}/cube_q"][0]; t0 = z[f"{j}/tcp_p"][0]; idx.setdefault(tuple(np.round(c0, 4)), []).append(j)
+        if zf not in Z_:
+            Z_.clear(); z = dict(np.load(zf, allow_pickle=True)); ix = {}
+            for k_ in z:
+                if k_.endswith("/cube_q"):
+                    j = k_.split("/")[0]; ix.setdefault(tuple(np.round(z[k_][0], 4)), []).append(j)
+            Z_[zf] = (z, ix)
+        z, ix = Z_[zf]; cand = ix.get(tuple(np.round(np.asarray(rs[0]["graph"]["q0"], np.float32), 4)), []); L = {}
+        for j in cand:
+            L.setdefault(len(z[f"{j}/action"]), []).append(j)
+        pick = {}
         for ri, r in enumerate(rs):
-            cand = idx.get(tuple(np.round(np.asarray(r["graph"]["q0"], np.float32), 4)), [])
-            hit = [j for j in cand if int(len(z[f"{j}/action"])) == r["effect"]["ticks"] + r["effect"]["settle_ticks"] + (0)]
-            if not hit:
-                continue
-            j = hit[0]
-            if "used" in r:
-                continue
+            n_ = r["effect"]["ticks"] + r["effect"]["settle_ticks"]
+            for d_ in (0, 1):                                                 # an arm reset adds one idle tick before the log starts or not
+                if L.get(n_ + d_):
+                    pick[ri] = L[n_ + d_].pop(); break
+        if len(pick) >= 4:
+            H = max(len(z[f"{j}/action"]) for j in pick.values()); I_ = sorted(pick); A = np.zeros((len(I_), H, 7), np.float32); tp = np.zeros((len(I_), 3), np.float32); tR = np.zeros((len(I_), 3, 3), np.float32)
+            for n_, ri in enumerate(I_):
+                j = pick[ri]; x = z[f"{j}/action"]; A[n_, :len(x)] = x; tp[n_] = z[f"{j}/tcp_p"][0]; tR[n_] = wxyz_to_R(z[f"{j}/tcp_q"][0]).as_matrix()
+            j = pick[I_[0]]; m = dict(p=z[f"{j}/cube_p"][0], q=z[f"{j}/cube_q"][0], v=z[f"{j}/cube_v"][0], w=z[f"{j}/cube_w"][0], tcp_p=z[f"{j}/tcp_p"][0], tcp_q=z[f"{j}/tcp_q"][0], tcp_v=z[f"{j}/tcp_v"][0], tcp_w=z[f"{j}/tcp_w"][0])
             for p, wm in WMS.items():
-                m = dict(p=z[f"{j}/cube_p"][0], q=z[f"{j}/cube_q"][0], v=z[f"{j}/cube_v"][0], w=z[f"{j}/cube_w"][0], tcp_p=z[f"{j}/tcp_p"][0], tcp_q=z[f"{j}/tcp_q"][0], tcp_v=z[f"{j}/tcp_v"][0], tcp_w=z[f"{j}/tcp_w"][0]); st = wm.state_from_measure(m, fx or None); A = z[f"{j}/action"][None]; ro = wm.rollout_core(st, A.astype(np.float32), m["tcp_p"][None], wxyz_to_R(m["tcp_q"]).as_matrix()[None]); W[p][ri] = R.from_matrix(ro["cube_R_members"][:, 0, -1]).as_quat()[:, 3] * 0  # placeholder keeps shape
-                W[p + "#R"] = W.get(p + "#R", {}); W[p + "#R"][ri] = ro["cube_R"][0, -1]
+                wm.set_object(obj); wm.ensure_effector(tool); wm.to(dev); ro = wm.rollout_core(wm.state_from_measure(m, fx or None), A, tp, tR); W[p + "#R"] = {ri: ro["cube_R"][n_, -1] for n_, ri in enumerate(I_)}
     for gi, Rg in enumerate(th_goals):
         et = geo(Rg, R2); th_now = float(geo(Rg, Rc)); g_ = np.array([0, 0, -1.0]); a_ = Rc.inv().apply(g_); b_ = Rg.inv().apply(g_); need = np.degrees(np.arctan2(np.linalg.norm(np.cross(a_, b_)), a_ @ b_)); kind = "tilt" if need > 25 else "yaw"; add("random", kind, int(rng.integers(len(rs))), et); add("oracle", kind, int(np.argmin(et)), et)
         for p, o in O.items():
