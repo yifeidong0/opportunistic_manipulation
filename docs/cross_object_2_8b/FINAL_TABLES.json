@@ -743,402 +743,422 @@
  },
  "b0": {
   "train": {
-   "cells": 47,
+   "cells": 168,
    "planned_cells": 168,
-   "k": 103,
-   "n": 282,
-   "rate": 36.5,
+   "k": 324,
+   "n": 1008,
+   "rate": 32.1,
    "ci": [
-    31.1,
-    42.3
+    29.3,
+    35.1
    ],
-   "held": 94,
-   "held_rate": 33.3,
-   "lost": 11,
-   "invalid": 22,
-   "high_force": 162,
-   "no_contact": 2,
+   "held": 304,
+   "held_rate": 30.2,
+   "lost": 26,
+   "invalid": 70,
+   "high_force": 548,
+   "no_contact": 5,
    "reasons": {
-    "None": 269,
-    "cube_lost": 11,
-    "tcp_out_of_workspace": 2
+    "None": 971,
+    "cube_lost": 26,
+    "tcp_out_of_workspace": 11
    },
    "by_goal": {
     "yaw90": [
-     47,
-     94
+     149,
+     336
     ],
     "yaw180": [
-     18,
-     94
+     60,
+     336
     ],
     "reorient": [
-     38,
-     94
+     115,
+     336
     ]
    },
    "by_object": {
     "Wrigley_Orbit_Mint_Variety_18_Count": [
-     1,
-     12
+     10,
+     48
     ],
     "Thomas_Friends_Woodan_Railway_Henry": [
-     2,
-     12
+     8,
+     48
     ],
     "Schleich_African_Black_Rhino": [
-     7,
-     12
+     20,
+     48
     ],
     "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure": [
-     5,
-     12
+     17,
+     48
     ],
     "008_pudding_box": [
-     6,
-     18
+     14,
+     48
     ],
     "071_nine_hole_peg_test": [
-     9,
-     18
+     19,
+     48
     ],
     "BlackBlack_Nintendo_3DSXL": [
-     5,
-     12
+     11,
+     48
     ],
     "Ecoforms_Plant_Container_QP_Turquoise": [
-     2,
-     12
+     4,
+     48
     ],
     "061_foam_brick": [
-     10,
-     18
+     31,
+     48
     ],
     "3D_Dollhouse_Swing": [
-     4,
-     12
+     15,
+     48
     ],
     "COAST_GUARD_BOAT": [
-     4,
-     12
+     20,
+     48
     ],
     "073-a_lego_duplo": [
-     10,
-     18
+     23,
+     48
     ],
     "Perricone_MD_Cold_Plasma_Body": [
-     5,
-     12
+     10,
+     48
     ],
     "073-e_lego_duplo": [
-     8,
-     18
+     23,
+     48
     ],
     "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor": [
-     3,
-     12
+     12,
+     48
     ],
     "Great_Dinos_Triceratops_Toy": [
-     4,
-     12
+     16,
+     48
     ],
     "Circo_Fish_Toothbrush_Holder_14995988": [
-     4,
-     12
+     12,
+     48
     ],
     "003_cracker_box": [
-     3,
-     12
+     17,
+     48
     ],
     "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count": [
-     4,
-     6
+     13,
+     48
     ],
     "036_wood_block": [
-     6,
-     18
+     17,
+     48
     ],
     "Lego_Friends_Mia": [
-     1,
-     12
+     12,
+     48
     ]
    },
    "by_tool": {
+    "040_large_marker": [
+     40,
+     126
+    ],
+    "030_fork": [
+     32,
+     126
+    ],
+    "050_medium_clamp": [
+     50,
+     126
+    ],
     "004_sugar_box": [
      26,
-     120
+     126
+    ],
+    "007_tuna_fish_can": [
+     49,
+     126
+    ],
+    "043_phillips_screwdriver": [
+     30,
+     126
     ],
     "013_apple": [
      61,
      126
     ],
-    "040_large_marker": [
-     16,
-     36
+    "031_spoon": [
+     36,
+     126
     ]
    },
    "by_object_goal": {
     "Wrigley_Orbit_Mint_Variety_18_Count|yaw90": [
-     0,
-     4
+     1,
+     16
     ],
     "Wrigley_Orbit_Mint_Variety_18_Count|yaw180": [
      0,
-     4
+     16
     ],
     "Wrigley_Orbit_Mint_Variety_18_Count|reorient": [
-     1,
-     4
+     9,
+     16
     ],
     "Thomas_Friends_Woodan_Railway_Henry|yaw90": [
-     1,
-     4
+     5,
+     16
     ],
     "Thomas_Friends_Woodan_Railway_Henry|yaw180": [
      0,
-     4
+     16
     ],
     "Thomas_Friends_Woodan_Railway_Henry|reorient": [
-     1,
-     4
+     3,
+     16
     ],
     "Schleich_African_Black_Rhino|yaw90": [
-     2,
-     4
+     7,
+     16
     ],
     "Schleich_African_Black_Rhino|yaw180": [
-     3,
-     4
+     8,
+     16
     ],
     "Schleich_African_Black_Rhino|reorient": [
-     2,
-     4
+     5,
+     16
     ],
     "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure|yaw90": [
-     3,
-     4
+     9,
+     16
     ],
     "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure|yaw180": [
-     0,
-     4
+     3,
+     16
     ],
     "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure|reorient": [
-     2,
-     4
+     5,
+     16
     ],
     "008_pudding_box|yaw90": [
-     3,
-     6
+     5,
+     16
     ],
     "008_pudding_box|reorient": [
-     2,
-     6
+     8,
+     16
     ],
     "008_pudding_box|yaw180": [
      1,
-     6
+     16
     ],
     "071_nine_hole_peg_test|yaw90": [
-     2,
-     6
+     6,
+     16
     ],
     "071_nine_hole_peg_test|yaw180": [
      1,
-     6
+     16
     ],
     "071_nine_hole_peg_test|reorient": [
-     6,
-     6
+     12,
+     16
     ],
     "BlackBlack_Nintendo_3DSXL|yaw90": [
-     1,
-     4
+     3,
+     16
     ],
     "BlackBlack_Nintendo_3DSXL|yaw180": [
      0,
-     4
+     16
     ],
     "BlackBlack_Nintendo_3DSXL|reorient": [
-     4,
-     4
+     8,
+     16
     ],
     "Ecoforms_Plant_Container_QP_Turquoise|yaw90": [
-     0,
-     4
+     2,
+     16
     ],
     "Ecoforms_Plant_Container_QP_Turquoise|yaw180": [
      2,
-     4
+     16
     ],
     "Ecoforms_Plant_Container_QP_Turquoise|reorient": [
      0,
-     4
+     16
     ],
     "061_foam_brick|yaw90": [
-     6,
-     6
+     16,
+     16
     ],
     "061_foam_brick|reorient": [
-     2,
-     6
+     7,
+     16
     ],
     "061_foam_brick|yaw180": [
-     2,
-     6
+     8,
+     16
     ],
     "3D_Dollhouse_Swing|yaw90": [
-     2,
-     4
+     7,
+     16
     ],
     "3D_Dollhouse_Swing|yaw180": [
-     1,
-     4
+     2,
+     16
     ],
     "3D_Dollhouse_Swing|reorient": [
-     1,
-     4
+     6,
+     16
     ],
     "COAST_GUARD_BOAT|yaw90": [
-     2,
-     4
+     11,
+     16
     ],
     "COAST_GUARD_BOAT|yaw180": [
-     2,
-     4
+     9,
+     16
     ],
     "COAST_GUARD_BOAT|reorient": [
      0,
-     4
+     16
     ],
     "073-a_lego_duplo|yaw90": [
-     5,
-     6
+     10,
+     16
     ],
     "073-a_lego_duplo|yaw180": [
-     2,
-     6
+     5,
+     16
     ],
     "073-a_lego_duplo|reorient": [
-     3,
-     6
+     8,
+     16
     ],
     "Perricone_MD_Cold_Plasma_Body|yaw90": [
-     2,
-     4
+     4,
+     16
     ],
     "Perricone_MD_Cold_Plasma_Body|yaw180": [
-     1,
-     4
+     2,
+     16
     ],
     "Perricone_MD_Cold_Plasma_Body|reorient": [
-     2,
-     4
+     4,
+     16
     ],
     "073-e_lego_duplo|yaw90": [
-     4,
-     6
+     10,
+     16
     ],
     "073-e_lego_duplo|yaw180": [
-     1,
-     6
+     6,
+     16
     ],
     "073-e_lego_duplo|reorient": [
-     3,
-     6
-    ],
-    "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor|yaw180": [
-     0,
-     4
-    ],
-    "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor|reorient": [
-     1,
-     4
+     7,
+     16
     ],
     "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor|yaw90": [
+     6,
+     16
+    ],
+    "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor|yaw180": [
+     4,
+     16
+    ],
+    "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor|reorient": [
      2,
-     4
+     16
     ],
     "Great_Dinos_Triceratops_Toy|yaw90": [
-     2,
-     4
+     10,
+     16
     ],
     "Great_Dinos_Triceratops_Toy|yaw180": [
      0,
-     4
+     16
     ],
     "Great_Dinos_Triceratops_Toy|reorient": [
-     2,
-     4
+     6,
+     16
     ],
     "Circo_Fish_Toothbrush_Holder_14995988|yaw90": [
-     4,
-     4
+     9,
+     16
     ],
     "Circo_Fish_Toothbrush_Holder_14995988|yaw180": [
-     0,
-     4
+     2,
+     16
     ],
     "Circo_Fish_Toothbrush_Holder_14995988|reorient": [
-     0,
-     4
-    ],
-    "003_cracker_box|yaw90": [
-     0,
-     4
+     1,
+     16
     ],
     "003_cracker_box|yaw180": [
      0,
-     4
+     16
     ],
     "003_cracker_box|reorient": [
+     14,
+     16
+    ],
+    "003_cracker_box|yaw90": [
      3,
-     4
+     16
     ],
     "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count|yaw90": [
-     2,
-     2
+     9,
+     16
     ],
     "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count|yaw180": [
-     1,
-     2
+     3,
+     16
     ],
     "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count|reorient": [
      1,
-     2
+     16
     ],
     "036_wood_block|yaw90": [
-     3,
-     6
+     8,
+     16
     ],
     "036_wood_block|yaw180": [
-     1,
-     6
+     3,
+     16
     ],
     "036_wood_block|reorient": [
-     2,
-     6
+     6,
+     16
     ],
     "Lego_Friends_Mia|yaw90": [
-     1,
-     4
+     8,
+     16
     ],
     "Lego_Friends_Mia|yaw180": [
-     0,
-     4
+     1,
+     16
     ],
     "Lego_Friends_Mia|reorient": [
-     0,
-     4
+     3,
+     16
     ]
    },
    "worst_object": [
-    "Wrigley_Orbit_Mint_Variety_18_Count",
+    "Ecoforms_Plant_Container_QP_Turquoise",
     [
-     1,
-     12
+     4,
+     48
     ]
    ],
-   "plan_ms": 686
+   "plan_ms": 651
   },
   "test": {
    "cells": 120,
@@ -1486,25 +1506,326 @@
    "plan_ms": 0
   },
   "test": {
-   "cells": 0,
+   "cells": 120,
    "planned_cells": 120,
-   "k": 0,
-   "n": 0,
-   "rate": 0.0,
-   "ci": null,
-   "held": 0,
-   "held_rate": 0.0,
-   "lost": 0,
-   "invalid": 0,
-   "high_force": 0,
-   "no_contact": 0,
-   "reasons": {},
-   "by_goal": {},
-   "by_object": {},
-   "by_tool": {},
-   "by_object_goal": {},
-   "worst_object": null,
-   "plan_ms": 0
+   "k": 476,
+   "n": 720,
+   "rate": 66.1,
+   "ci": [
+    62.6,
+    69.5
+   ],
+   "held": 454,
+   "held_rate": 63.1,
+   "lost": 14,
+   "invalid": 22,
+   "high_force": 290,
+   "no_contact": 2,
+   "reasons": {
+    "None": 705,
+    "cube_lost": 14,
+    "tcp_out_of_workspace": 1
+   },
+   "by_goal": {
+    "yaw90": [
+     206,
+     240
+    ],
+    "yaw180": [
+     160,
+     240
+    ],
+    "reorient": [
+     110,
+     240
+    ]
+   },
+   "by_object": {
+    "Vtech_Roll_Learn_Turtle": [
+     37,
+     48
+    ],
+    "Wooden_ABC_123_Blocks_50_pack": [
+     33,
+     48
+    ],
+    "SCHOOL_BUS": [
+     32,
+     48
+    ],
+    "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI": [
+     31,
+     48
+    ],
+    "3D_Dollhouse_Sink": [
+     37,
+     48
+    ],
+    "Perricone_MD_No_Bronzer_Bronzer": [
+     32,
+     48
+    ],
+    "Perricone_MD_Chia_Serum": [
+     31,
+     48
+    ],
+    "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S": [
+     27,
+     48
+    ],
+    "BUNNY_RATTLE": [
+     25,
+     48
+    ],
+    "Whey_Protein_Chocolate_12_Packets": [
+     37,
+     48
+    ],
+    "Markings_Letter_Holder": [
+     33,
+     48
+    ],
+    "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3": [
+     23,
+     48
+    ],
+    "Crayola_Crayons_Washable_24_crayons": [
+     27,
+     48
+    ],
+    "Little_Big_Planet_3_Plush_Edition": [
+     40,
+     48
+    ],
+    "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure": [
+     31,
+     48
+    ]
+   },
+   "by_tool": {
+    "040_large_marker": [
+     64,
+     90
+    ],
+    "030_fork": [
+     52,
+     90
+    ],
+    "050_medium_clamp": [
+     68,
+     90
+    ],
+    "004_sugar_box": [
+     53,
+     90
+    ],
+    "007_tuna_fish_can": [
+     66,
+     90
+    ],
+    "043_phillips_screwdriver": [
+     49,
+     90
+    ],
+    "013_apple": [
+     77,
+     90
+    ],
+    "031_spoon": [
+     47,
+     90
+    ]
+   },
+   "by_object_goal": {
+    "Vtech_Roll_Learn_Turtle|yaw90": [
+     16,
+     16
+    ],
+    "Vtech_Roll_Learn_Turtle|yaw180": [
+     12,
+     16
+    ],
+    "Vtech_Roll_Learn_Turtle|reorient": [
+     9,
+     16
+    ],
+    "Wooden_ABC_123_Blocks_50_pack|yaw90": [
+     14,
+     16
+    ],
+    "Wooden_ABC_123_Blocks_50_pack|yaw180": [
+     9,
+     16
+    ],
+    "Wooden_ABC_123_Blocks_50_pack|reorient": [
+     10,
+     16
+    ],
+    "SCHOOL_BUS|yaw90": [
+     13,
+     16
+    ],
+    "SCHOOL_BUS|yaw180": [
+     11,
+     16
+    ],
+    "SCHOOL_BUS|reorient": [
+     8,
+     16
+    ],
+    "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI|yaw90": [
+     12,
+     16
+    ],
+    "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI|yaw180": [
+     12,
+     16
+    ],
+    "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI|reorient": [
+     7,
+     16
+    ],
+    "3D_Dollhouse_Sink|yaw90": [
+     16,
+     16
+    ],
+    "3D_Dollhouse_Sink|yaw180": [
+     15,
+     16
+    ],
+    "3D_Dollhouse_Sink|reorient": [
+     6,
+     16
+    ],
+    "Perricone_MD_No_Bronzer_Bronzer|yaw90": [
+     13,
+     16
+    ],
+    "Perricone_MD_No_Bronzer_Bronzer|yaw180": [
+     13,
+     16
+    ],
+    "Perricone_MD_No_Bronzer_Bronzer|reorient": [
+     6,
+     16
+    ],
+    "Perricone_MD_Chia_Serum|yaw90": [
+     13,
+     16
+    ],
+    "Perricone_MD_Chia_Serum|yaw180": [
+     9,
+     16
+    ],
+    "Perricone_MD_Chia_Serum|reorient": [
+     9,
+     16
+    ],
+    "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S|yaw90": [
+     9,
+     16
+    ],
+    "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S|yaw180": [
+     8,
+     16
+    ],
+    "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S|reorient": [
+     10,
+     16
+    ],
+    "BUNNY_RATTLE|yaw90": [
+     14,
+     16
+    ],
+    "BUNNY_RATTLE|yaw180": [
+     7,
+     16
+    ],
+    "BUNNY_RATTLE|reorient": [
+     4,
+     16
+    ],
+    "Whey_Protein_Chocolate_12_Packets|yaw90": [
+     16,
+     16
+    ],
+    "Whey_Protein_Chocolate_12_Packets|yaw180": [
+     14,
+     16
+    ],
+    "Whey_Protein_Chocolate_12_Packets|reorient": [
+     7,
+     16
+    ],
+    "Markings_Letter_Holder|yaw90": [
+     16,
+     16
+    ],
+    "Markings_Letter_Holder|yaw180": [
+     13,
+     16
+    ],
+    "Markings_Letter_Holder|reorient": [
+     4,
+     16
+    ],
+    "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3|yaw90": [
+     11,
+     16
+    ],
+    "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3|yaw180": [
+     5,
+     16
+    ],
+    "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3|reorient": [
+     7,
+     16
+    ],
+    "Crayola_Crayons_Washable_24_crayons|yaw90": [
+     12,
+     16
+    ],
+    "Crayola_Crayons_Washable_24_crayons|yaw180": [
+     6,
+     16
+    ],
+    "Crayola_Crayons_Washable_24_crayons|reorient": [
+     9,
+     16
+    ],
+    "Little_Big_Planet_3_Plush_Edition|yaw90": [
+     15,
+     16
+    ],
+    "Little_Big_Planet_3_Plush_Edition|yaw180": [
+     14,
+     16
+    ],
+    "Little_Big_Planet_3_Plush_Edition|reorient": [
+     11,
+     16
+    ],
+    "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure|yaw90": [
+     16,
+     16
+    ],
+    "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure|yaw180": [
+     12,
+     16
+    ],
+    "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure|reorient": [
+     3,
+     16
+    ]
+   },
+   "worst_object": [
+    "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3",
+    [
+     23,
+     48
+    ]
+   ],
+   "plan_ms": 530
   }
  },
  "p": {
@@ -1530,25 +1851,326 @@
    "plan_ms": 0
   },
   "test": {
-   "cells": 0,
+   "cells": 120,
    "planned_cells": 120,
-   "k": 0,
-   "n": 0,
-   "rate": 0.0,
-   "ci": null,
-   "held": 0,
-   "held_rate": 0.0,
-   "lost": 0,
-   "invalid": 0,
-   "high_force": 0,
-   "no_contact": 0,
-   "reasons": {},
-   "by_goal": {},
-   "by_object": {},
-   "by_tool": {},
-   "by_object_goal": {},
-   "worst_object": null,
-   "plan_ms": 0
+   "k": 454,
+   "n": 720,
+   "rate": 63.1,
+   "ci": [
+    59.5,
+    66.5
+   ],
+   "held": 430,
+   "held_rate": 59.7,
+   "lost": 12,
+   "invalid": 19,
+   "high_force": 272,
+   "no_contact": 1,
+   "reasons": {
+    "None": 707,
+    "cube_lost": 12,
+    "tcp_out_of_workspace": 1
+   },
+   "by_goal": {
+    "yaw90": [
+     197,
+     240
+    ],
+    "yaw180": [
+     146,
+     240
+    ],
+    "reorient": [
+     111,
+     240
+    ]
+   },
+   "by_object": {
+    "Vtech_Roll_Learn_Turtle": [
+     32,
+     48
+    ],
+    "Wooden_ABC_123_Blocks_50_pack": [
+     37,
+     48
+    ],
+    "SCHOOL_BUS": [
+     28,
+     48
+    ],
+    "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI": [
+     29,
+     48
+    ],
+    "3D_Dollhouse_Sink": [
+     34,
+     48
+    ],
+    "Perricone_MD_No_Bronzer_Bronzer": [
+     32,
+     48
+    ],
+    "Perricone_MD_Chia_Serum": [
+     32,
+     48
+    ],
+    "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S": [
+     30,
+     48
+    ],
+    "BUNNY_RATTLE": [
+     21,
+     48
+    ],
+    "Whey_Protein_Chocolate_12_Packets": [
+     35,
+     48
+    ],
+    "Markings_Letter_Holder": [
+     34,
+     48
+    ],
+    "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3": [
+     23,
+     48
+    ],
+    "Crayola_Crayons_Washable_24_crayons": [
+     22,
+     48
+    ],
+    "Little_Big_Planet_3_Plush_Edition": [
+     37,
+     48
+    ],
+    "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure": [
+     28,
+     48
+    ]
+   },
+   "by_tool": {
+    "040_large_marker": [
+     69,
+     90
+    ],
+    "030_fork": [
+     44,
+     90
+    ],
+    "050_medium_clamp": [
+     63,
+     90
+    ],
+    "004_sugar_box": [
+     45,
+     90
+    ],
+    "007_tuna_fish_can": [
+     68,
+     90
+    ],
+    "043_phillips_screwdriver": [
+     40,
+     90
+    ],
+    "013_apple": [
+     76,
+     90
+    ],
+    "031_spoon": [
+     49,
+     90
+    ]
+   },
+   "by_object_goal": {
+    "Vtech_Roll_Learn_Turtle|yaw90": [
+     15,
+     16
+    ],
+    "Vtech_Roll_Learn_Turtle|yaw180": [
+     9,
+     16
+    ],
+    "Vtech_Roll_Learn_Turtle|reorient": [
+     8,
+     16
+    ],
+    "Wooden_ABC_123_Blocks_50_pack|yaw90": [
+     14,
+     16
+    ],
+    "Wooden_ABC_123_Blocks_50_pack|yaw180": [
+     12,
+     16
+    ],
+    "Wooden_ABC_123_Blocks_50_pack|reorient": [
+     11,
+     16
+    ],
+    "SCHOOL_BUS|yaw90": [
+     11,
+     16
+    ],
+    "SCHOOL_BUS|yaw180": [
+     8,
+     16
+    ],
+    "SCHOOL_BUS|reorient": [
+     9,
+     16
+    ],
+    "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI|yaw90": [
+     11,
+     16
+    ],
+    "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI|yaw180": [
+     12,
+     16
+    ],
+    "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI|reorient": [
+     6,
+     16
+    ],
+    "3D_Dollhouse_Sink|yaw90": [
+     16,
+     16
+    ],
+    "3D_Dollhouse_Sink|yaw180": [
+     12,
+     16
+    ],
+    "3D_Dollhouse_Sink|reorient": [
+     6,
+     16
+    ],
+    "Perricone_MD_No_Bronzer_Bronzer|yaw90": [
+     14,
+     16
+    ],
+    "Perricone_MD_No_Bronzer_Bronzer|yaw180": [
+     12,
+     16
+    ],
+    "Perricone_MD_No_Bronzer_Bronzer|reorient": [
+     6,
+     16
+    ],
+    "Perricone_MD_Chia_Serum|yaw90": [
+     13,
+     16
+    ],
+    "Perricone_MD_Chia_Serum|yaw180": [
+     10,
+     16
+    ],
+    "Perricone_MD_Chia_Serum|reorient": [
+     9,
+     16
+    ],
+    "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S|yaw90": [
+     11,
+     16
+    ],
+    "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S|yaw180": [
+     9,
+     16
+    ],
+    "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S|reorient": [
+     10,
+     16
+    ],
+    "BUNNY_RATTLE|yaw90": [
+     11,
+     16
+    ],
+    "BUNNY_RATTLE|yaw180": [
+     9,
+     16
+    ],
+    "BUNNY_RATTLE|reorient": [
+     1,
+     16
+    ],
+    "Whey_Protein_Chocolate_12_Packets|yaw90": [
+     16,
+     16
+    ],
+    "Whey_Protein_Chocolate_12_Packets|yaw180": [
+     10,
+     16
+    ],
+    "Whey_Protein_Chocolate_12_Packets|reorient": [
+     9,
+     16
+    ],
+    "Markings_Letter_Holder|yaw90": [
+     16,
+     16
+    ],
+    "Markings_Letter_Holder|yaw180": [
+     10,
+     16
+    ],
+    "Markings_Letter_Holder|reorient": [
+     8,
+     16
+    ],
+    "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3|yaw90": [
+     12,
+     16
+    ],
+    "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3|yaw180": [
+     4,
+     16
+    ],
+    "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3|reorient": [
+     7,
+     16
+    ],
+    "Crayola_Crayons_Washable_24_crayons|yaw90": [
+     7,
+     16
+    ],
+    "Crayola_Crayons_Washable_24_crayons|yaw180": [
+     6,
+     16
+    ],
+    "Crayola_Crayons_Washable_24_crayons|reorient": [
+     9,
+     16
+    ],
+    "Little_Big_Planet_3_Plush_Edition|yaw90": [
+     16,
+     16
+    ],
+    "Little_Big_Planet_3_Plush_Edition|yaw180": [
+     12,
+     16
+    ],
+    "Little_Big_Planet_3_Plush_Edition|reorient": [
+     9,
+     16
+    ],
+    "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure|yaw90": [
+     14,
+     16
+    ],
+    "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure|yaw180": [
+     11,
+     16
+    ],
+    "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure|reorient": [
+     3,
+     16
+    ]
+   },
+   "worst_object": [
+    "BUNNY_RATTLE",
+    [
+     21,
+     48
+    ]
+   ],
+   "plan_ms": 267
   }
  },
  "rand": {
@@ -1574,25 +2196,326 @@
    "plan_ms": 0
   },
   "test": {
-   "cells": 0,
+   "cells": 120,
    "planned_cells": 120,
-   "k": 0,
-   "n": 0,
-   "rate": 0.0,
-   "ci": null,
-   "held": 0,
-   "held_rate": 0.0,
-   "lost": 0,
-   "invalid": 0,
-   "high_force": 0,
-   "no_contact": 0,
-   "reasons": {},
-   "by_goal": {},
-   "by_object": {},
-   "by_tool": {},
-   "by_object_goal": {},
-   "worst_object": null,
-   "plan_ms": 0
+   "k": 237,
+   "n": 720,
+   "rate": 32.9,
+   "ci": [
+    29.6,
+    36.4
+   ],
+   "held": 228,
+   "held_rate": 31.7,
+   "lost": 6,
+   "invalid": 20,
+   "high_force": 501,
+   "no_contact": 2,
+   "reasons": {
+    "None": 710,
+    "tcp_out_of_workspace": 4,
+    "cube_lost": 6
+   },
+   "by_goal": {
+    "yaw90": [
+     114,
+     240
+    ],
+    "yaw180": [
+     39,
+     240
+    ],
+    "reorient": [
+     84,
+     240
+    ]
+   },
+   "by_object": {
+    "Vtech_Roll_Learn_Turtle": [
+     22,
+     48
+    ],
+    "Wooden_ABC_123_Blocks_50_pack": [
+     16,
+     48
+    ],
+    "SCHOOL_BUS": [
+     13,
+     48
+    ],
+    "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI": [
+     18,
+     48
+    ],
+    "3D_Dollhouse_Sink": [
+     16,
+     48
+    ],
+    "Perricone_MD_No_Bronzer_Bronzer": [
+     11,
+     48
+    ],
+    "Perricone_MD_Chia_Serum": [
+     13,
+     48
+    ],
+    "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S": [
+     16,
+     48
+    ],
+    "BUNNY_RATTLE": [
+     13,
+     48
+    ],
+    "Whey_Protein_Chocolate_12_Packets": [
+     27,
+     48
+    ],
+    "Markings_Letter_Holder": [
+     21,
+     48
+    ],
+    "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3": [
+     12,
+     48
+    ],
+    "Crayola_Crayons_Washable_24_crayons": [
+     10,
+     48
+    ],
+    "Little_Big_Planet_3_Plush_Edition": [
+     19,
+     48
+    ],
+    "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure": [
+     10,
+     48
+    ]
+   },
+   "by_tool": {
+    "040_large_marker": [
+     28,
+     90
+    ],
+    "030_fork": [
+     18,
+     90
+    ],
+    "050_medium_clamp": [
+     44,
+     90
+    ],
+    "004_sugar_box": [
+     24,
+     90
+    ],
+    "007_tuna_fish_can": [
+     42,
+     90
+    ],
+    "043_phillips_screwdriver": [
+     16,
+     90
+    ],
+    "013_apple": [
+     46,
+     90
+    ],
+    "031_spoon": [
+     19,
+     90
+    ]
+   },
+   "by_object_goal": {
+    "Vtech_Roll_Learn_Turtle|yaw90": [
+     12,
+     16
+    ],
+    "Vtech_Roll_Learn_Turtle|yaw180": [
+     3,
+     16
+    ],
+    "Vtech_Roll_Learn_Turtle|reorient": [
+     7,
+     16
+    ],
+    "Wooden_ABC_123_Blocks_50_pack|yaw90": [
+     8,
+     16
+    ],
+    "Wooden_ABC_123_Blocks_50_pack|yaw180": [
+     2,
+     16
+    ],
+    "Wooden_ABC_123_Blocks_50_pack|reorient": [
+     6,
+     16
+    ],
+    "SCHOOL_BUS|yaw90": [
+     5,
+     16
+    ],
+    "SCHOOL_BUS|yaw180": [
+     1,
+     16
+    ],
+    "SCHOOL_BUS|reorient": [
+     7,
+     16
+    ],
+    "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI|yaw90": [
+     10,
+     16
+    ],
+    "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI|yaw180": [
+     6,
+     16
+    ],
+    "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI|reorient": [
+     2,
+     16
+    ],
+    "3D_Dollhouse_Sink|yaw90": [
+     10,
+     16
+    ],
+    "3D_Dollhouse_Sink|yaw180": [
+     3,
+     16
+    ],
+    "3D_Dollhouse_Sink|reorient": [
+     3,
+     16
+    ],
+    "Perricone_MD_No_Bronzer_Bronzer|yaw90": [
+     5,
+     16
+    ],
+    "Perricone_MD_No_Bronzer_Bronzer|yaw180": [
+     3,
+     16
+    ],
+    "Perricone_MD_No_Bronzer_Bronzer|reorient": [
+     3,
+     16
+    ],
+    "Perricone_MD_Chia_Serum|yaw90": [
+     7,
+     16
+    ],
+    "Perricone_MD_Chia_Serum|yaw180": [
+     0,
+     16
+    ],
+    "Perricone_MD_Chia_Serum|reorient": [
+     6,
+     16
+    ],
+    "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S|yaw90": [
+     5,
+     16
+    ],
+    "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S|yaw180": [
+     1,
+     16
+    ],
+    "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S|reorient": [
+     10,
+     16
+    ],
+    "BUNNY_RATTLE|yaw90": [
+     7,
+     16
+    ],
+    "BUNNY_RATTLE|yaw180": [
+     4,
+     16
+    ],
+    "BUNNY_RATTLE|reorient": [
+     2,
+     16
+    ],
+    "Whey_Protein_Chocolate_12_Packets|yaw90": [
+     13,
+     16
+    ],
+    "Whey_Protein_Chocolate_12_Packets|yaw180": [
+     5,
+     16
+    ],
+    "Whey_Protein_Chocolate_12_Packets|reorient": [
+     9,
+     16
+    ],
+    "Markings_Letter_Holder|yaw90": [
+     12,
+     16
+    ],
+    "Markings_Letter_Holder|yaw180": [
+     4,
+     16
+    ],
+    "Markings_Letter_Holder|reorient": [
+     5,
+     16
+    ],
+    "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3|yaw90": [
+     5,
+     16
+    ],
+    "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3|yaw180": [
+     0,
+     16
+    ],
+    "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3|reorient": [
+     7,
+     16
+    ],
+    "Crayola_Crayons_Washable_24_crayons|yaw90": [
+     2,
+     16
+    ],
+    "Crayola_Crayons_Washable_24_crayons|yaw180": [
+     0,
+     16
+    ],
+    "Crayola_Crayons_Washable_24_crayons|reorient": [
+     8,
+     16
+    ],
+    "Little_Big_Planet_3_Plush_Edition|yaw90": [
+     8,
+     16
+    ],
+    "Little_Big_Planet_3_Plush_Edition|yaw180": [
+     3,
+     16
+    ],
+    "Little_Big_Planet_3_Plush_Edition|reorient": [
+     8,
+     16
+    ],
+    "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure|yaw90": [
+     5,
+     16
+    ],
+    "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure|yaw180": [
+     4,
+     16
+    ],
+    "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure|reorient": [
+     1,
+     16
+    ]
+   },
+   "worst_object": [
+    "Crayola_Crayons_Washable_24_crayons",
+    [
+     10,
+     48
+    ]
+   ],
+   "plan_ms": 171
   }
  },
  "sim": {
@@ -1618,100 +2541,100 @@
    "plan_ms": 0
   },
   "test": {
-   "cells": 86,
+   "cells": 120,
    "planned_cells": 120,
-   "k": 443,
-   "n": 516,
-   "rate": 85.9,
+   "k": 602,
+   "n": 720,
+   "rate": 83.6,
    "ci": [
-    82.6,
-    88.6
+    80.7,
+    86.1
    ],
-   "held": 426,
-   "held_rate": 82.6,
-   "lost": 1,
-   "invalid": 12,
-   "high_force": 174,
-   "no_contact": 4,
+   "held": 578,
+   "held_rate": 80.3,
+   "lost": 4,
+   "invalid": 22,
+   "high_force": 242,
+   "no_contact": 5,
    "reasons": {
-    "None": 512,
-    "tcp_out_of_workspace": 3,
-    "cube_lost": 1
+    "None": 713,
+    "cube_lost": 4,
+    "tcp_out_of_workspace": 3
    },
    "by_goal": {
     "yaw90": [
-     165,
-     172
+     229,
+     240
     ],
     "yaw180": [
-     154,
-     172
+     213,
+     240
     ],
     "reorient": [
-     124,
-     172
+     160,
+     240
     ]
    },
    "by_object": {
     "Vtech_Roll_Learn_Turtle": [
-     40,
-     42
+     46,
+     48
     ],
     "Wooden_ABC_123_Blocks_50_pack": [
-     29,
-     30
+     41,
+     48
     ],
     "SCHOOL_BUS": [
-     34,
-     36
+     44,
+     48
     ],
     "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI": [
-     32,
-     36
+     39,
+     48
     ],
     "3D_Dollhouse_Sink": [
-     31,
-     36
+     41,
+     48
     ],
     "Perricone_MD_No_Bronzer_Bronzer": [
-     27,
-     36
+     37,
+     48
     ],
     "Perricone_MD_Chia_Serum": [
-     26,
-     30
+     41,
+     48
     ],
     "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S": [
-     23,
-     30
+     36,
+     48
     ],
     "BUNNY_RATTLE": [
-     26,
-     30
+     40,
+     48
     ],
     "Whey_Protein_Chocolate_12_Packets": [
-     31,
-     36
+     42,
+     48
     ],
     "Markings_Letter_Holder": [
-     31,
-     36
+     40,
+     48
     ],
     "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3": [
-     19,
-     30
+     33,
+     48
     ],
     "Crayola_Crayons_Washable_24_crayons": [
-     30,
-     36
+     38,
+     48
     ],
     "Little_Big_Planet_3_Plush_Edition": [
-     32,
-     36
+     41,
+     48
     ],
     "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure": [
-     32,
-     36
+     43,
+     48
     ]
    },
    "by_tool": {
@@ -1724,8 +2647,8 @@
      90
     ],
     "050_medium_clamp": [
-     18,
-     18
+     81,
+     90
     ],
     "004_sugar_box": [
      69,
@@ -1735,205 +2658,209 @@
      83,
      90
     ],
+    "043_phillips_screwdriver": [
+     67,
+     90
+    ],
     "013_apple": [
      84,
      90
     ],
     "031_spoon": [
-     43,
-     48
+     72,
+     90
     ]
    },
    "by_object_goal": {
     "Vtech_Roll_Learn_Turtle|yaw90": [
-     14,
-     14
+     16,
+     16
     ],
     "Vtech_Roll_Learn_Turtle|yaw180": [
-     14,
-     14
+     16,
+     16
     ],
     "Vtech_Roll_Learn_Turtle|reorient": [
-     12,
-     14
+     14,
+     16
     ],
     "Wooden_ABC_123_Blocks_50_pack|yaw90": [
-     10,
-     10
+     15,
+     16
     ],
     "Wooden_ABC_123_Blocks_50_pack|yaw180": [
-     10,
-     10
+     15,
+     16
     ],
     "Wooden_ABC_123_Blocks_50_pack|reorient": [
-     9,
-     10
+     11,
+     16
     ],
     "SCHOOL_BUS|yaw90": [
-     12,
-     12
+     15,
+     16
     ],
     "SCHOOL_BUS|yaw180": [
-     11,
-     12
+     15,
+     16
     ],
     "SCHOOL_BUS|reorient": [
-     11,
-     12
+     14,
+     16
     ],
     "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI|yaw90": [
-     12,
-     12
+     14,
+     16
     ],
     "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI|yaw180": [
-     10,
-     12
+     13,
+     16
     ],
     "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI|reorient": [
-     10,
-     12
+     12,
+     16
     ],
     "3D_Dollhouse_Sink|yaw90": [
-     12,
-     12
+     16,
+     16
     ],
     "3D_Dollhouse_Sink|yaw180": [
-     11,
-     12
+     15,
+     16
     ],
     "3D_Dollhouse_Sink|reorient": [
-     8,
-     12
+     10,
+     16
     ],
     "Perricone_MD_No_Bronzer_Bronzer|yaw90": [
-     12,
-     12
+     16,
+     16
     ],
     "Perricone_MD_No_Bronzer_Bronzer|yaw180": [
-     10,
-     12
+     12,
+     16
     ],
     "Perricone_MD_No_Bronzer_Bronzer|reorient": [
-     5,
-     12
+     9,
+     16
     ],
     "Perricone_MD_Chia_Serum|yaw90": [
-     9,
-     10
+     15,
+     16
     ],
     "Perricone_MD_Chia_Serum|yaw180": [
-     8,
-     10
+     13,
+     16
     ],
     "Perricone_MD_Chia_Serum|reorient": [
-     9,
-     10
+     13,
+     16
     ],
     "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S|yaw90": [
-     9,
-     10
+     15,
+     16
     ],
     "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S|yaw180": [
-     7,
-     10
+     11,
+     16
     ],
     "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S|reorient": [
-     7,
-     10
+     10,
+     16
     ],
     "BUNNY_RATTLE|yaw90": [
-     10,
-     10
+     16,
+     16
     ],
     "BUNNY_RATTLE|yaw180": [
-     9,
-     10
+     15,
+     16
     ],
     "BUNNY_RATTLE|reorient": [
-     7,
-     10
+     9,
+     16
     ],
     "Whey_Protein_Chocolate_12_Packets|yaw90": [
-     12,
-     12
+     16,
+     16
     ],
     "Whey_Protein_Chocolate_12_Packets|yaw180": [
-     12,
-     12
+     16,
+     16
     ],
     "Whey_Protein_Chocolate_12_Packets|reorient": [
-     7,
-     12
+     10,
+     16
     ],
     "Markings_Letter_Holder|yaw90": [
-     11,
-     12
+     15,
+     16
     ],
     "Markings_Letter_Holder|yaw180": [
-     12,
-     12
+     16,
+     16
     ],
     "Markings_Letter_Holder|reorient": [
-     8,
-     12
+     9,
+     16
     ],
     "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3|yaw90": [
-     9,
-     10
+     15,
+     16
     ],
     "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3|yaw180": [
-     6,
-     10
+     11,
+     16
     ],
     "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3|reorient": [
-     4,
-     10
+     7,
+     16
     ],
     "Crayola_Crayons_Washable_24_crayons|yaw90": [
-     10,
-     12
+     14,
+     16
     ],
     "Crayola_Crayons_Washable_24_crayons|yaw180": [
-     10,
-     12
+     13,
+     16
     ],
     "Crayola_Crayons_Washable_24_crayons|reorient": [
-     10,
-     12
+     11,
+     16
     ],
     "Little_Big_Planet_3_Plush_Edition|yaw90": [
-     11,
-     12
+     15,
+     16
     ],
     "Little_Big_Planet_3_Plush_Edition|yaw180": [
-     12,
-     12
+     16,
+     16
     ],
     "Little_Big_Planet_3_Plush_Edition|reorient": [
-     9,
-     12
+     10,
+     16
     ],
     "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure|yaw90": [
-     12,
-     12
+     16,
+     16
     ],
     "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure|yaw180": [
-     12,
-     12
+     16,
+     16
     ],
     "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure|reorient": [
-     8,
-     12
+     11,
+     16
     ]
    },
    "worst_object": [
     "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3",
     [
-     19,
-     30
+     33,
+     48
     ]
    ],
-   "plan_ms": 2734
+   "plan_ms": 2871
   }
  }
 }

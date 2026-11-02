@@ -1,3 +1,7 @@
+# Phase 2.8 is closed (2026-11-02)
+
+All evaluations finished. Final report: `RESULTS.md`. Page: https://claude.ai/artifact/QTjhE68M2VAEtU4GG177EQ. Test 501/720 (69.6 %), training 757/1008 (75.1 %), bar 80 % missed. Next ideas are in the report. The sections below are history.
+
 # Read this first: closing Phase 2.8 (written 2026-11-02 10:40)
 
 The user removed nine objects from photos, merged the two test sets and asked for everything to be rerun, then Phase 2.8 closed.
