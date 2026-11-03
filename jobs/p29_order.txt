@@ -1,6 +1,6 @@
 jobs/p29_play_f1.txt
 jobs/p29_play_c1.txt
-jobs/p29_play_f2.txt
+jobs/p29_play_f2g.txt
 jobs/p29_play_u1.txt
-jobs/p29_play_c2.txt
 jobs/p29_play_dv.txt
+jobs/p29_play_d2.txt
