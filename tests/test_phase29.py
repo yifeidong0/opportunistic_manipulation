@@ -57,3 +57,9 @@ def test_mirror_keeps_shapes_and_flips_tip_rotation():
 
 def test_play_refuses_sealed_objects():
     txt = open("src/opportunistic_play/play/play29.py").read(); assert 'assert a.asset in split["train"] + split.get("dev_exposed", [])' in txt; S = json.load(open("docs/cross_object_2_8b/SPLIT_V3.json")); assert not set(S["train"]) & set(S["test"])
+
+
+def test_tip_lever_feature():
+    from opportunistic_play.models.om29 import qinput
+    SO = torch.zeros(1, 4, 8); SO[0, :, 0] = torch.tensor([-0.5, 0.5, 0.2, 0.3]); SO[0, :, 7] = torch.tensor([0.0, 0.0, 1.0, 1.0]); P = torch.zeros(1, 62); P[0, 42] = 0.5; P[0, 24] = 0.5; g = torch.tensor([[0.0, 1.0, 0.0, 1.0]]); x = qinput(P, SO, g)[0, 62 + 4:]
+    assert abs(float(x[0]) * 3 - 0.6 * 0.1 / 0.05) < 1e-5 and abs(float(x[1]) - 1.0) < 1e-5 and abs(float(x[3]) - 1.0) < 1e-5
