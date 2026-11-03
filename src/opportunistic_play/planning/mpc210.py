@@ -49,9 +49,16 @@ class MPC210(MPC29):
             return 0.0 * np.asarray(com_xy)[..., 0]
         return DEG_PER_M * np.linalg.norm(np.asarray(com_xy)[..., :2] - np.asarray(self.p_goal, float), axis=-1)
 
+    def _comb(self, eR, ep):
+        """Joint error of the two normalised parts (deg). joint = sum (default): eR + ep. joint = max: the worse part plus a quarter of the other, so
+        progress on one part cannot hide a loss on the other; identical to sum when the goal has only one part (the other is zero)."""
+        if self.c.get("joint", "sum") == "max":
+            return np.maximum(eR, ep) + 0.25 * np.minimum(eR, ep)
+        return eR + ep
+
     def _goal_err(self, m, Rc, R_goal):
         e = float(geodesic_deg(Rc, R_goal)) if getattr(self, "mask_R", True) else 0.0
-        return e + float(self._pos_err_deg(self._com(m, Rc)[:2]))
+        return float(self._comb(e, float(self._pos_err_deg(self._com(m, Rc)[:2]))))
 
     def _err(self, Rc, R_goal):
         return float(geodesic_deg(Rc, R_goal)) if getattr(self, "mask_R", True) else 0.0
@@ -127,7 +134,7 @@ class MPC210(MPC29):
         if self.mask_jaw:
             core[..., 6] = 0.0
         ro = self.wm.rollout_core(self.wm.state_from_measure(m, self.step_geom), core, tp0, tR0)
-        thm = goal_error_deg(ro["cube_R_members"], Rg) * float(getattr(self, "mask_R", True)) + self._pos_err_deg(ro["cube_p_members"][..., :2])
+        thm = self._comb(goal_error_deg(ro["cube_R_members"], Rg) * float(getattr(self, "mask_R", True)), self._pos_err_deg(ro["cube_p_members"][..., :2]))
         Jm = stage_cost(thm, ro["cube_p_members"], c_); self._ro = (ro, thm, Jm)
         return self._agg(Jm) + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1
 
@@ -143,7 +150,7 @@ class MPC210(MPC29):
         rv, dp, pm, pe, force, pf = self.pom.predict(self.obj, self.g.eid, Rc, com, thetas, self._pres(cands), (sg["center"] if sg is not None else None), (sg["half"] if sg is not None else None))
         M = rv.shape[0]; err = np.zeros((M, K)); mR = float(getattr(self, "mask_R", True))
         for mi in range(M):
-            err[mi] = mR * np.degrees((R_goal * (R.from_rotvec(rv[mi]) * Rc).inv()).magnitude()) + self._pos_err_deg(com[None, :2] + dp[mi][:, :2])
+            err[mi] = self._comb(mR * np.degrees((R_goal * (R.from_rotvec(rv[mi]) * Rc).inv()).magnitude()), self._pos_err_deg(com[None, :2] + dp[mi][:, :2]))
         err = pm * err + (1 - pm) * th_now
         for i, c in enumerate(cands):
             if "mem_err" in c["meta"]:
