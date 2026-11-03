@@ -1,7 +1,8 @@
 """Free-running world-model error on saved labelled rollouts, by what really happened, with the no-motion baseline (Phase 2.10; extends
 scripts/v2/wm_err29.py). Same rollouts for every model. Classes (first match): tipped (settled tilt of the gravity direction > 25 deg), fell back
 (tilt peaked > 20 deg, ended below 25), slid (COM moved > 2 cm, no tip), stayed. Each rollout is also tagged fixture-contact if the object touched a
-fixture. Reported at 10 / 30 / 60 ticks: mean, median, 90th percentile of rotation error (deg) and COM error (cm); for tipped rollouts the tip onset
+fixture. Reported at 10 / 30 / 60 ticks: mean, median, 90th percentile of rotation error (deg), COM position error (cm) and their combination
+normalised by the task tolerances (rot / 30 deg + pos / 5 cm), the gate quantity; for tipped rollouts the tip onset
 (first tick above 25 deg) predicted vs real: detected share and median absolute onset error (ticks).
   python scripts/v210/wm_err210.py --roots results/oplay210/play/val7 --wm a=results/oplay28c/wm/a r0=results/oplay210/wm/r0 --out results/oplay210/wm_err/val7.json"""
 import argparse, glob, json, os
@@ -58,8 +59,15 @@ for f, i, sc, spec, tool in G:
                 t_true = int(np.argmax(ti > 25))
                 for m in W:
                     tp_ = np.array([tilt(R.from_matrix(RO[m][0][n, k]), Rt[0]) for k in range(min(H, len(Q) - 1))]); hit = bool((tp_ > 25).any()); ON.setdefault(m, []).append((hit, abs(int(np.argmax(tp_ > 25)) + 1 - t_true) if hit else None))
-st = lambda v: dict(n=len(v), rot_mean=round(float(np.mean([e[0] for e in v])), 1), rot_median=round(float(np.median([e[0] for e in v])), 1), rot_p90=round(float(np.percentile([e[0] for e in v], 90)), 1), pos_cm_mean=round(float(np.mean([e[1] for e in v])), 2), pos_cm_median=round(float(np.median([e[1] for e in v])), 2))
+def st(v):
+    """Rotation (deg) and COM position (cm) errors side by side, and the combined error normalised by the task tolerances: rot / 30 deg + pos / 5 cm
+    (the same weighting as the planner's masked goal error). A model is preferred only if the combined error falls and neither part rises materially."""
+    r = np.array([e[0] for e in v]); p = np.array([e[1] for e in v]); c = r / 30.0 + p / 5.0
+    return dict(n=len(v), rot_mean=round(float(r.mean()), 1), rot_median=round(float(np.median(r)), 1), rot_p90=round(float(np.percentile(r, 90)), 1), pos_cm_mean=round(float(p.mean()), 2), pos_cm_median=round(float(np.median(p)), 2), pos_cm_p90=round(float(np.percentile(p, 90)), 2), comb_mean=round(float(c.mean()), 3), comb_median=round(float(np.median(c)), 3), comb_p90=round(float(np.percentile(c, 90)), 3))
 T = {m: {c: {str(t): st(v) for t, v in sorted(d.items()) if len(v) >= 10} for c, d in x.items()} for m, x in E.items()}
 O = {m: dict(n=len(v), detected=round(float(np.mean([h for h, _ in v])), 3), onset_err_median=(float(np.median([e for h, e in v if h])) if any(h for h, _ in v) else None)) for m, v in ON.items()}
-print(n_r, "rollouts", json.dumps({m: {c: (d.get("30") or {}).get("rot_mean") for c, d in x.items()} for m, x in T.items()}), json.dumps(O), flush=True)
+print(n_r, "rollouts; at 30 ticks: rotation deg / position cm / combined (rot/30 + pos/5)", flush=True)
+for m, x in T.items():
+    print(f"  {m:10s} " + "  ".join(f"{c}: {d['30']['rot_mean']}/{d['30']['pos_cm_mean']}/{d['30']['comb_mean']}" for c, d in x.items() if "30" in d), flush=True)
+print("tip onset", json.dumps(O), flush=True)
 Path(a.out).parent.mkdir(parents=True, exist_ok=True); t_ = a.out + ".tmp"; json.dump(dict(rollouts=n_r, roots=a.roots, models=a.wm, table=T, tip_onset=O), open(t_, "w"), indent=1); os.replace(t_, a.out)
