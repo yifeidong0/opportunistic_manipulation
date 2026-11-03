@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture-Diverse Reorientation</title>
+<style>
+:root{--bg:#f7f6f2;--fg:#1f2326;--mut:#5d6468;--line:#d9d7cf;--acc:#9a4a1c;--warn:#fbeed9;--card:#fffdf8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17191b;--fg:#e8e6e0;--mut:#a3a8ab;--line:#33373a;--acc:#e8a06a;--warn:#3a2c17;--card:#1f2224;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17191b;--fg:#e8e6e0;--mut:#a3a8ab;--line:#33373a;--acc:#e8a06a;--warn:#3a2c17;--card:#1f2224;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);margin:0;font:16px/1.6 Georgia,'Iowan Old Style',serif}
+main{max-width:900px;margin:auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:2rem;line-height:1.2;margin:.2em 0;text-wrap:balance}h2{font-size:1.3rem;margin-top:2.2em;text-wrap:balance}
+.eye{font:600 .75rem/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.live{background:var(--warn);padding:12px 16px;border-radius:6px;font-family:system-ui,sans-serif;font-size:.92rem}
+.verdict{background:var(--card);border-left:4px solid var(--acc);padding:12px 16px;border-radius:4px}
+.tbl{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;width:100%;font:.9rem/1.45 system-ui,sans-serif}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+video{width:100%;border-radius:6px;background:#000}
+.note{color:var(--mut);font-size:.9rem}li{margin:.3em 0}code{font-size:.88em}
+</style></head><body><main>
+<div class="eye">Simulation · Phase 2.9 · results with the locked evaluation</div>
+<h1>Fixture-Diverse Reorientation</h1>
+<p>Can a robot arm holding a tool learn to tip and reorient objects it has never seen, from interaction in scenes full of walls, steps and blocks, with no scripted solution? The bar was above 80 % on 21 training objects and 15 test objects of the previous stage's benchmark.</p>
+<p class="live">{{STATUS}}</p>
+<div class="verdict"><b>Verdict.</b> The bar is missed, and the new phase does not improve on the previous one. Five times more interaction data made the world model better at predicting tips, but no model trained on it beat the previous models in closed loop on development objects. The frozen Phase 2.9 controller therefore keeps the previous models and changes only how pushes are executed. On the step benchmark it is level with the previous controller within noise; in the new fixture scenes it is level as well. More fixtures make both controllers worse.</div>
+
+<h2>The controllers compared</h2>
+<ul>
+<li><b>Phase 2.8 controller:</b> observes object pose, tool pose and scene boxes; a learned world model (tick-by-tick prediction, 75 %) and a learned outcome model (whole-push prediction, 25 %) rank 24 contact proposals; the best is executed, then it replans. No privileged information.</li>
+<li><b>Phase 2.9 controller (frozen):</b> the same models and proposals, plus two execution changes: the tool backs off on the median force over 3 control ticks instead of on each force spike, and a push that tilted the object toward the goal and fell back is tried again further. No privileged information.</li>
+<li><b>Simulator dynamics + MPC (privileged):</b> the same 24 proposals ranked by simulating each in the simulator. An upper-bound diagnostic, not a deployable method; run in the previous phase on the step benchmark only.</li></ul>
+
+<h2>Step benchmark (the previous phase's 1,728 trials)</h2>
+<p>Same objects, tools, starts, goals and success rule as Phase 2.8: within 30° of the goal for 3 ticks, within 300 control ticks, after robot contact. Interval: 95 % bootstrap over objects and cells.</p>
+<div class="tbl"><table><tr><th>Test objects (15)</th><th>Success</th><th>Interval</th><th>Yaw 90</th><th>Yaw 180</th><th>Reorient</th></tr>{{A_ROWS}}</table></div>
+<p class="note">Paired over the same trials: {{PA}}. Bar: 577/720.</p>
+<div class="tbl"><table><tr><th>Training objects (21)</th><th>Success</th><th>Interval</th><th>Yaw 90</th><th>Yaw 180</th><th>Reorient</th></tr>{{TR_ROWS}}</table></div>
+<p class="note">Paired: {{PR}}. Bar: 807/1008.</p>
+
+<h2>New fixture scenes</h2>
+<p>Each scene has 0 to 3 passive walls, steps, blocks or rails of random size and pose, around a new start position of the object. Both controllers ran on identical scenes, frozen before any training. Test objects, start 0, two tools per object, 3 goals.</p>
+<div class="tbl"><table><tr><th>Scene</th><th>Phase 2.9</th><th>Phase 2.8</th><th>Only 2.9 / only 2.8</th><th>Difference, points (interval)</th></tr>{{B_ROWS}}</table></div>
+<p>Success falls from 73 % with no fixture to 38 % with three for the Phase 2.9 controller (62/85 and 33/88), and the Phase 2.8 controller follows the same curve. In this setup fixtures get in the way more often than they help: neither controller has learned to use them deliberately.</p>
+{{BTRAIN}}
+<p>Reserved fixture sizes and angles never used in play (test objects, one tool):</p>
+<div class="tbl"><table><tr><th>Scene</th><th>Phase 2.9</th><th>Phase 2.8</th><th>Only 2.9 / only 2.8</th></tr>{{C_ROWS}}</table></div>
+
+<h2>The same scene under both controllers</h2>
+<video controls preload="metadata" playsinline poster="assets/same.jpg" src="assets/same_scene.mp4"></video>
+<p class="note">Left Phase 2.8, right Phase 2.9. Five counted test trials picked by fixed rules from the panel above, in this order:</p><ul class="note">{{SS}}</ul>
+<p class="note">Each clip is a rendered re-run of the counted trial and is shown only when both re-runs reproduce the counted outcome and action count. {{NOTREP}} chosen trial did not reproduce (rendering adds visual-only actors, and a three-fixture scene diverged); it was replaced by the next trial of the same rule. Captions state measured facts, not causes.</p>
+
+<h2>What the interaction data looks like</h2>
+<p>88,081 labelled pushes, 8,586 tips and 3.9 million ticks, against 18,774 pushes and 0.84 million ticks in the previous phase. Rounds: one random fixture; the previous step; 0 to 3 fixtures; stretched copies of training objects with 8 more held tools; a uniform-sampling control. About 2.5 minutes of real rollouts, tips over-represented on purpose:</p>
+<video controls preload="metadata" playsinline poster="assets/play.jpg" src="assets/play.mp4"></video>
+<p class="note">Replay of logged states: the object at its recorded pose, the arm at joint angles solved for the recorded tool pose. These clips come from single-fixture rounds.</p>
+
+<h2>How accurate is the world model?</h2>
+<p>Free-running prediction from the first logged state under the logged actions, 2,320 rollouts on the 3 development objects no model trained on, split by what really happened. Mean rotation error in degrees, then centre-of-mass error in centimetres.</p>
+<div class="tbl"><table><tr><th>World model</th><th>Stayed, 10 ticks</th><th>Stayed, 30 ticks</th><th>Fell back, 30 ticks</th><th>Tipped, 10 ticks</th><th>Tipped, 30 ticks</th></tr>{{WM_ROWS}}</table></div>
+<p class="note">Rollouts: stayed 1,835 at 10 ticks and 870 at 30; fell back 140 at 30; tipped 192 at 10 and 105 at 30. Weighting tips and five times more data cut tip error at 30 ticks from 53° to 45°, but rotation of objects that do not tip stays near the no-motion baseline after 30 ticks. Forcing the tool to its logged pose lowers the error only slightly (12.0 to 10.2° at 30 ticks, small sample), so most error is the object's contact dynamics.</p>
+<video controls preload="metadata" playsinline poster="assets/wmf.jpg" src="assets/wm_wf.mp4"></video>
+<p class="note">Fine-tuned model <code>wf</code>. Left: logged simulation with the prediction's outline in orange; right: the object at the predicted pose with the simulator's outline in blue; bottom: rotation error. 16 clips, 4 per outcome, fixed rule. The earlier model <code>w1</code> on the same clips: <a href="assets/wm_vs_sim.mp4">video</a>.</p>
+
+<h2>What was tried on development objects</h2>
+<p>Development suite: training objects at reserve starts and 3 development objects, never test objects. Paired with the Phase 2.8 controller, or with the frozen choice <code>m1</code> where named.</p>
+<div class="tbl"><table><tr><th>Variant</th><th>Variant success</th><th>Comparison</th><th>Only variant / only comparison</th></tr>{{DEV_ROWS}}</table></div>
+<p class="note">Every planner with models trained on Phase 2.9 data lost. A better tip predictor did not make better choices: tips still happen through one proposal in twenty, and the models do not single it out.</p>
+
+<h2>Why it fails</h2>
+<div class="tbl"><table><tr><th>Outcome of each trial</th><th>Step test 2.9</th><th>Step test 2.8</th><th>Step train 2.9</th><th>Step train 2.8</th><th>Fixture test 2.9</th><th>Fixture test 2.8</th></tr>{{F_ROWS}}</table></div>
+<p>The two changes trade failures: the retry and the steadier reflex turn some reorient trials that never tipped into tips, but more of those tips land in the wrong pose, and more yaw trials knock the object over. Reorientation fails mostly where an object only just tips before it slides; there one proposal in twenty works and learned ranking does not find it, while simulator ranking does (69 % against 28 % in the previous phase's development runs).</p>
+
+<h2>Limits</h2>
+<ul><li>Simulation only: convex-hull collision, mass from hull volume, friction an estimate (0.45-0.75 for fixtures, 0.6 elsewhere).</li>
+<li>The test set is reused: 8 of its 15 objects were evaluated in earlier phases, and all 15 in Phase 2.8. This is not a new generalization claim.</li>
+<li>Fixture-scene panels are a subset declared before any result: test objects at start 0 with two tools; training objects at start 0 with one tool.</li>
+<li>Not run for lack of time: world-model-only, outcome-model-only and random baselines with the Phase 2.9 controller, and simulator ranking in the fixture scenes. The Phase 2.8 versions on the step benchmark are in that phase's report.</li></ul>
+
+<h2>Next experiments</h2>
+<ol><li><b>Goal-conditioned tip ranking at the decision level.</b> The goal head picked tips better offline (53 % against 40 % of reachable tilt goals) but lost in closed loop; test it on the planner's own decision states with simulator labels, the 150-trial way, before trusting it.</li>
+<li><b>Use fixtures deliberately.</b> Success halves from 0 to 3 fixtures. Measure where fixtures block the tool or the object, then score proposals by fixture-induced failure before adding fixture-using proposals.</li>
+<li><b>World-model accuracy without averaging tips away.</b> Rotation after 30 ticks is no better than no motion; try predicting the support change as a discrete event and the motion given it, with matched data, before more data.</li></ol>
+
+<h2>Provenance</h2>
+<p class="note">Branch <code>nov_3_fixture_play_2_9</code>; frozen controller <code>docs/cross_effector_wm_2_9/FROZEN_29.json</code>, run from worktree <code>../om_locked_29</code> (commit 6ec4945); models <code>results/oplay28c/wm/a</code> and <code>results/oplay28c/pom/p</code>. Scenes <code>PANELS.json</code>; tables <code>TABLES.json</code> from <code>scripts/v2/tables29.py</code>; failures <code>FAILURES.json</code>; trial records <code>results/oplay29/final</code>; Phase 2.8 records <code>results/oplay28c/final</code>. Report <code>docs/cross_effector_wm_2_9/PHASE_2_9_RESULTS.md</code>.</p>
+</main></body></html>

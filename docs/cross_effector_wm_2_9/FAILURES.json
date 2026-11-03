@@ -1,0 +1,241 @@
+{
+ "A test ours29": {
+  "all": {
+   "success": 489,
+   "yaw goal knocked over": 83,
+   "reorient never tipped": 69,
+   "tipped, wrong pose or not held": 52,
+   "invalid start": 21,
+   "no progress": 14,
+   "lost": 5,
+   "close but not held": 4,
+   "safety stop": 4
+  },
+  "by_goal": {
+   "yaw90": {
+    "success": 207,
+    "yaw goal knocked over": 30,
+    "invalid start": 7,
+    "no progress": 2,
+    "close but not held": 1
+   },
+   "yaw180": {
+    "success": 168,
+    "yaw goal knocked over": 53,
+    "no progress": 12,
+    "invalid start": 6,
+    "close but not held": 3,
+    "safety stop": 3,
+    "lost": 1
+   },
+   "reorient": {
+    "success": 114,
+    "reorient never tipped": 69,
+    "tipped, wrong pose or not held": 52,
+    "invalid start": 8,
+    "lost": 4,
+    "safety stop": 1
+   }
+  }
+ },
+ "A test ours28": {
+  "all": {
+   "success": 501,
+   "reorient never tipped": 78,
+   "yaw goal knocked over": 74,
+   "tipped, wrong pose or not held": 42,
+   "invalid start": 22,
+   "no progress": 10,
+   "lost": 8,
+   "close but not held": 4,
+   "safety stop": 3
+  },
+  "by_goal": {
+   "yaw90": {
+    "success": 213,
+    "yaw goal knocked over": 25,
+    "invalid start": 7,
+    "safety stop": 1,
+    "close but not held": 1
+   },
+   "yaw180": {
+    "success": 175,
+    "yaw goal knocked over": 49,
+    "no progress": 10,
+    "invalid start": 6,
+    "close but not held": 3,
+    "lost": 2,
+    "safety stop": 1
+   },
+   "reorient": {
+    "success": 113,
+    "reorient never tipped": 78,
+    "tipped, wrong pose or not held": 42,
+    "invalid start": 9,
+    "lost": 6,
+    "safety stop": 1
+   }
+  }
+ },
+ "A train ours29": {
+  "all": {
+   "success": 735,
+   "yaw goal knocked over": 100,
+   "reorient never tipped": 66,
+   "tipped, wrong pose or not held": 63,
+   "invalid start": 48,
+   "lost": 15,
+   "no progress": 15,
+   "safety stop": 8,
+   "close but not held": 5,
+   "no robot contact": 1
+  },
+  "by_goal": {
+   "yaw90": {
+    "success": 283,
+    "yaw goal knocked over": 46,
+    "invalid start": 10,
+    "lost": 3,
+    "safety stop": 2,
+    "close but not held": 1,
+    "no progress": 1
+   },
+   "yaw180": {
+    "success": 256,
+    "yaw goal knocked over": 54,
+    "invalid start": 18,
+    "no progress": 14,
+    "lost": 6,
+    "close but not held": 4,
+    "safety stop": 2
+   },
+   "reorient": {
+    "success": 196,
+    "reorient never tipped": 66,
+    "tipped, wrong pose or not held": 63,
+    "invalid start": 20,
+    "lost": 6,
+    "safety stop": 4,
+    "no robot contact": 1
+   }
+  }
+ },
+ "A train ours28": {
+  "all": {
+   "success": 757,
+   "yaw goal knocked over": 100,
+   "reorient never tipped": 82,
+   "invalid start": 50,
+   "tipped, wrong pose or not held": 34,
+   "lost": 12,
+   "safety stop": 9,
+   "no progress": 8,
+   "close but not held": 5,
+   "no robot contact": 1
+  },
+  "by_goal": {
+   "yaw90": {
+    "success": 286,
+    "yaw goal knocked over": 47,
+    "invalid start": 10,
+    "no progress": 2,
+    "close but not held": 1
+   },
+   "yaw180": {
+    "success": 265,
+    "yaw goal knocked over": 53,
+    "invalid start": 18,
+    "no progress": 6,
+    "lost": 4,
+    "safety stop": 4,
+    "close but not held": 4
+   },
+   "reorient": {
+    "success": 206,
+    "reorient never tipped": 82,
+    "tipped, wrong pose or not held": 34,
+    "invalid start": 22,
+    "lost": 8,
+    "safety stop": 5,
+    "no robot contact": 1
+   }
+  }
+ },
+ "B test ours29": {
+  "all": {
+   "success": 204,
+   "reorient never tipped": 45,
+   "no progress": 31,
+   "yaw goal knocked over": 27,
+   "tipped, wrong pose or not held": 21,
+   "invalid start": 14,
+   "close but not held": 10,
+   "lost": 6,
+   "safety stop": 2
+  },
+  "by_goal": {
+   "yaw90": {
+    "success": 91,
+    "no progress": 9,
+    "yaw goal knocked over": 8,
+    "invalid start": 7,
+    "close but not held": 5
+   },
+   "yaw180": {
+    "success": 62,
+    "no progress": 22,
+    "yaw goal knocked over": 19,
+    "invalid start": 6,
+    "close but not held": 5,
+    "lost": 4,
+    "safety stop": 2
+   },
+   "reorient": {
+    "success": 51,
+    "reorient never tipped": 45,
+    "tipped, wrong pose or not held": 21,
+    "lost": 2,
+    "invalid start": 1
+   }
+  }
+ },
+ "B test ours28": {
+  "all": {
+   "success": 197,
+   "reorient never tipped": 51,
+   "no progress": 36,
+   "yaw goal knocked over": 30,
+   "tipped, wrong pose or not held": 18,
+   "invalid start": 14,
+   "lost": 6,
+   "close but not held": 6,
+   "safety stop": 2
+  },
+  "by_goal": {
+   "yaw90": {
+    "success": 91,
+    "yaw goal knocked over": 8,
+    "no progress": 8,
+    "invalid start": 7,
+    "close but not held": 5,
+    "safety stop": 1
+   },
+   "yaw180": {
+    "success": 58,
+    "no progress": 28,
+    "yaw goal knocked over": 22,
+    "invalid start": 6,
+    "lost": 4,
+    "safety stop": 1,
+    "close but not held": 1
+   },
+   "reorient": {
+    "reorient never tipped": 51,
+    "success": 48,
+    "tipped, wrong pose or not held": 18,
+    "lost": 2,
+    "invalid start": 1
+   }
+  }
+ }
+}
