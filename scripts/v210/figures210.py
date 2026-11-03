@@ -68,16 +68,16 @@ def fig_wm():
 
 def fig_shadow():
     S = {}
-    for f in ("results/oplay210/shadow/s1_score_a.json", "results/oplay210/shadow/s1_score_b.json"):
+    for f in (("results/oplay210/shadow/s1_full.json",) if Path("results/oplay210/shadow/s1_full.json").exists() else ("results/oplay210/shadow/s1_score_a.json", "results/oplay210/shadow/s1_score_b.json")):
         if Path(f).exists():
             S.update(json.loads(Path(f).read_text())["summary"])
     if not S:
         skipped.append("shadow"); return
     names = list(S); fig, ax = plt.subplots(figsize=(7.5, 3.2)); x = np.arange(len(names)); a = S[names[0]]["flip"]
-    top = [S[c]["flip"]["top1_ok"] / max(S[c]["flip"]["winnable"], 1) for c in names]; ax.bar(x, top, 0.6, color=SLOTS[0], edgecolor=SURF); ax.axhline(a["base_rate"], color=INK2, lw=1, ls=(0, (4, 3))); ax.text(-0.45, a["base_rate"] - 0.07, f"random choice {a['base_rate']:.2f}", ha="left", fontsize=8, color=INK2)
+    top = [S[c]["all"]["top1_ok"] / max(S[c]["all"]["winnable"], 1) for c in names]; a = S[names[0]]["all"]; ax.bar(x, top, 0.6, color=SLOTS[0], edgecolor=SURF); ax.axhline(a["base_rate"], color=INK2, lw=1, ls=(0, (4, 3))); ax.text(-0.45, a["base_rate"] - 0.07, f"random choice {a['base_rate']:.2f}", ha="left", fontsize=8, color=INK2)
     for i, c in enumerate(names):
-        ax.text(i, top[i] + 0.02, f"{S[c]['flip']['top1_ok']}/{S[c]['flip']['winnable']}", ha="center", fontsize=8, color=INK)
-    ax.set_xticks(x); ax.set_xticklabels([{"base29": "base29\n(worst 40 %)", "opt": "best 40 %\nof members", "mean": "mean of\nmembers", "wmonly": "world model\nonly", "omonly": "outcome model\nonly", "c3": "world model\nc3", "c3mean": "c3 +\nmean", "e3": "world model\ne3"}.get(c, c) for c in names], fontsize=8); ax.set_ylim(0, 1); ax.set_ylabel("top-1 within tolerance\n(flip sets with a winner)"); ax.set_title(f"Same frozen candidate sets, different scorers ({a['winnable']} of {a['n']} flip sets contain a winner)", fontsize=9, color=INK)
+        ax.text(i, top[i] + 0.02, f"{S[c]['all']['top1_ok']}/{S[c]['all']['winnable']}\nregret {S[c]['all']['regret']:.1f}", ha="center", fontsize=7.5, color=INK)
+    ax.set_xticks(x); ax.set_xticklabels([{"base29": "base29\n(worst 40 %)", "opt": "best 40 %\nof members", "mean": "mean of\nmembers", "wmonly": "world model\nonly", "omonly": "outcome model\nonly", "c3": "world model\nc3", "c3mean": "c3 +\nmean", "e3": "world model\ne3"}.get(c, c) for c in names], fontsize=8); ax.set_ylim(0, 1); ax.set_ylabel("top-1 within tolerance\n(sets with a winner)"); ax.set_title(f"Same frozen candidate sets, different scorers ({a['winnable']} of {a['n']} sets contain a candidate that succeeds)", fontsize=9, color=INK)
     save(fig, "shadow", S)
 
 

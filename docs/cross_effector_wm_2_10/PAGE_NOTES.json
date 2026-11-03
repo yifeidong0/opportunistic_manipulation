@@ -42,10 +42,10 @@
  "limits_html": "<ul><li>Simulation only (ManiSkill 3, CPU PhysX, convex-hull collisions, estimated friction).</li><li>The 15 test objects were evaluated in Phases 2.8 and 2.9; the new held-out axes are tools, fixture layouts and the two new task families.</li><li>OOD fixture layouts are parametric holdouts (angles and heights), not new composition types.</li></ul>",
  "fig_captions": {
   "family_sr": "Development panel, success rate by task family on trials finished by every controller shown (paired, identical starts, goals, tools and fixtures). Bars: share of valid trials; whiskers: 95 % Wilson intervals; dashed: the 80 % target. Partial while runs continue.",
-  "shadow": "Ranking on frozen decision sets: base29's own candidate sets at flip decisions, every candidate executed in the simulator from the saved state (offline diagnostic). Bars: how often each scorer's top choice ends within tolerance, among sets that contain at least one such candidate.",
+  "shadow": "Ranking on frozen decision sets: base29's first three decisions on 119 development trials (319 sets), every candidate executed in the simulator from the saved state and settled (offline diagnostic). Bars: how often each scorer's top choice ends within tolerance, among the 83 sets where some candidate does; labels also give the mean regret (deg-equivalent, all sets). Only 26 % of sets contain a winner: coverage limits single-step progress, especially for repose.",
   "failures": "Failure classes on the same paired development trials (first matching class; scripts/v210/failures210.py).",
   "fixtures": "Success rate by number of fixtures on the paired development trials.",
   "wm_error": "World-model error after 30 free-running ticks on objects no model trained on, by what really happened: rotation (deg), centre-of-mass position (cm), and their combination normalised by the task tolerances (rot/30\u00b0 + pos/5 cm), the selection criterion.",
-  "rq2": "Data efficiency: world-model error on a fixed wrench validation set against added wrench play, for four exploration strategies with equal simulated-tick budgets."
+  "rq2": "Data efficiency (RQ2): world-model error after 30 ticks on a fixed uniform wrench validation set, against added wrench play, for four exploration strategies with equal simulated-tick budgets. 0 = zero-budget control (same fine-tuning steps on base data only). Adding play helps; the strategies are indistinguishable (validation set is uniform play, which favours A)."
  }
 }

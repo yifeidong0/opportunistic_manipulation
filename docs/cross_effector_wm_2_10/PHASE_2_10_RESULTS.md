@@ -1,6 +1,6 @@
 # Phase 2.10 results (live)
 
-Updated 2026-11-03 20:45 CET. **Status: running, partial.** No official result yet: the official matrix runs only after the controller is frozen (`FROZEN_210.json`, planned by about 05:00). Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Written for a robotics researcher who has not followed the internal phases; everything is simulation (ManiSkill 3, CPU PhysX, xArm7 holding a rigid object as a tool).
+Updated 2026-11-03 22:35 CET. **Status: running, partial.** No official result yet: the official matrix runs only after the controller is frozen (`FROZEN_210.json`, planned by about 05:00). Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Written for a robotics researcher who has not followed the internal phases; everything is simulation (ManiSkill 3, CPU PhysX, xArm7 holding a rigid object as a tool).
 
 ## Question
 
@@ -34,11 +34,11 @@ Failure classes (`failures210.py`): yaw turn knocked over 36, other 24, tipped t
 
 | Variant | Paired trials | Variant / base29 successes | Only variant / only base29 | Difference, points [95 % cluster bootstrap] |
 |---|---|---|---|---|
-| c3: world model fine-tuned on 4.6M ticks of 10-tool play | 229 | 187 / 177 | 25 / 15 | +4.4 [-1, +10] |
-| e3: c3 + event auxiliary heads | 210 | 166 / 167 | 17 / 18 | -0.5 [-6, +5] |
-| twmf: twist-ranked proposals + goal-geometry mix + fixture sweep | 224 | 170 / 173 | 21 / 24 | -1.3 [-8, +5] |
-| mean: risk-neutral member aggregation | 231 | 172 / 176 | 11 / 15 | -1.7 [-5, +2] |
-| c3mean: c3 + mean | 199 | 163 / 161 | 20 / 18 | +1.0 [-5, +7] |
+| c3: world model fine-tuned on 4.6M ticks of 10-tool play | 313 | 211 / 203 | 30 / 22 | +2.6 [-2, +7] |
+| e3: c3 + event auxiliary heads (RQ3) | 295 | 190 / 194 | 24 / 28 | -1.4 [-7, +4] |
+| twmf: twist-ranked proposals + goal-geometry mix + fixture sweep | 309 | 209 / 201 | 36 / 28 | +2.6 [-3, +8] |
+| mean: risk-neutral member aggregation | 318 | 200 / 204 | 14 / 18 | -1.3 [-4, +2] |
+| c3mean: c3 + mean | 280 | 194 / 187 | 31 / 24 | +2.5 [-3, +8] |
 | hold: stop inside 0.8 × tolerance (stopped, not adopted) | 192 | 130 / 129 | 1 / 0 | +0.5 |
 
 - c3 is the only variant with a consistent gain so far, mostly on flips. The offline gain of risk-neutral aggregation on frozen flip decision sets (23 → 28 of 42 within tolerance) has not appeared in closed loop (-0.9 points on 118 trials): the Phase 2.9 pattern of offline gains that do not reach closed loop.
@@ -46,10 +46,28 @@ Failure classes (`failures210.py`): yaw turn knocked over 36, other 24, tipped t
 - RQ2: all 12 exploration fine-tunes are training or done (8 of 12 at 20:45); closed-loop wrench panel running (about 40 of 144 trials per model so far, too few to read).
 - The 2 × 3 video pipeline (selection rules declared in `scripts/v210/videos210.py` before any official result) was tested end to end on development records.
 
+### World models: offline gate (position and orientation together)
+
+Free-running error after 30 ticks on 3 development objects no model trained on (421 rollouts), rotation deg / COM cm / combined (rot/30° + pos/5 cm): Phase 2.8 `a` 21.5 / 1.99 / 1.113; Phase 2.9 `wf` 20.2 / 1.78 / 1.027; **c3** 19.8 / 1.65 / 0.991; **e3** 19.6 / 1.67 / 0.988; **c4** 19.8 / 1.63 / 0.984; no motion 25.8 / 2.69 / 1.397. On tipped rollouts (71): a 2.41, wf 1.94, c3 2.12, e3 2.08, c4 2.14. c3, e3 and c4 pass the gate. **RQ3:** the event heads (e3) make no material difference against their matched continuous twin (c3), offline (0.988 vs 0.991) or in closed loop (table above).
+
+### RQ2: exploration strategies at equal interaction budgets
+
+World-model error on a uniform wrench validation set (combined, 30 ticks): zero-budget control 0.850; at 27.5k / 82.5k / 165k added ticks, A uniform 0.764 / 0.764 / 0.751, B disagreement 0.781 / 0.779 / 0.748, C + novelty 0.786 / 0.766 / 0.757, D + transfer library 0.782 / 0.768 / 0.754. Closed loop on the wrench panel (144 trials, paired with base29, partial):
+
+| Model | Paired trials | Model / base29 successes | Difference, points [95 % CI] |
+|---|---|---|---|
+| rq2_r0 | 134 | 79 / 77 | +1.5 [-4, +6] |
+| rq2_A150 | 135 | 83 / 79 | +3.0 [-3, +8] |
+| rq2_B150 | 133 | 81 / 78 | +2.3 [-4, +8] |
+| rq2_C150 | 131 | 82 / 77 | +3.8 [-1, +9] |
+| rq2_D150 | 130 | 78 / 77 | +0.8 [-5, +6] |
+
+Adding play with the new tool lowers world-model error by about 10 %, mostly within the first 27.5k ticks; no exploration strategy beats uniform play, and no difference reaches closed loop.
+
 ### Fixtures and decisions
 
 - Paired fixture removal (same trials without boxes, base29, 38 reorientation pairs): fixtures helped 1, obstructed 6, -13 points [-26, -2].
-- Shadow decision suite, first check (base29's own candidate sets for flips, every candidate simulated from the saved state; 43 decisions): 53 % contain a candidate that ends within tolerance; when one exists base29 picks one 58 % of the time (random 34 %). Rising pushes succeed in 30 % of their proposals against 16 % for rotation-following arcs, but make up 9 % of the pool and are rarely chosen.
+- Shadow decision suite (319 decision sets of base29 on 119 development trials, every candidate simulated from the saved state): only 83 sets (26 %) contain a candidate that ends within tolerance after one primitive (repose 18 of 179). Top-1 within tolerance on those / mean regret: base29 45/83 / 23.5, c3 49/83 / 20.5, c4 50/83 / 19.7, c3mean 53/83 / 20.5, mean 50/83 / 22.1, e3 49/83 / 21.4. Coverage limits single-step progress as much as ranking.
 
 ## Run status
 
