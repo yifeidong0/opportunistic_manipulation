@@ -31,3 +31,7 @@ Tips remain rare in the data; the arm or the force reflex stops tips; fixtures j
 ## Rules kept
 
 The 21/15/3 split, 8 tools, goals and criterion are unchanged. No test object enters training, tuning or fixture choice. Test evaluations run after freezing, from a separate worktree. `results/oplay28*` and `../om_locked_v2` are not touched. No name-specific logic. All jobs through `scripts/guard`.
+
+## Resolved ranges and code paths (filled in during the run)
+
+Numeric scene ranges and their justification: `CONFIG.md` and `configs/phase29/scenes.json`. Code: scenes `envs/scenes29.py`; play `play/play29.py`; fixture affordances `planning/affordances29.py`; outcome model `models/om29.py`; world-model training `models/train28.py` (fixture sets, shards); planner `planning/mpc29.py`; panel driver `planning/eval29.py`; tables `scripts/v2/tables29.py`. The evaluation subset actually run is declared in `FROZEN_29.json`.
