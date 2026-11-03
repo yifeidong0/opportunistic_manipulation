@@ -34,13 +34,13 @@ for f, i, sc, spec, tool in G:
             x = z[f"{j}/action"]; A[n, :len(x)] = x; tp[n] = z[f"{j}/tcp_p"][0]; tR[n] = wxyz_to_R(z[f"{j}/tcp_q"][0]).as_matrix()
         j = J[0]; m0 = dict(p=z[f"{j}/cube_p"][0], q=z[f"{j}/cube_q"][0], v=z[f"{j}/cube_v"][0], w=z[f"{j}/cube_w"][0], tcp_p=z[f"{j}/tcp_p"][0], tcp_q=z[f"{j}/tcp_q"][0], tcp_v=z[f"{j}/tcp_v"][0], tcp_w=z[f"{j}/tcp_w"][0]); RO = {}
         for m, w in W.items():
-            w.set_object(obj); w.ensure_effector(tool); w.to(dev); RO[m] = w.rollout_core(w.state_from_measure(m0, fx), A, tp, tR)["cube_R"]
+            w.set_object(obj); w.ensure_effector(tool); w.to(dev); ro = w.rollout_core(w.state_from_measure(m0, fx), A, tp, tR); RO[m] = (ro["cube_R"], ro["cube_p"])
         for n, j in enumerate(J):
-            Q = z[f"{j}/cube_q"]; Rt = R.from_quat(Q[:, [1, 2, 3, 0]]); g = np.array([0, 0, -1.0]); d = Rt.inv().apply(g); ti = np.degrees(np.arccos(np.clip(d @ d[0], -1, 1))); c = "tipped" if ti[-1] > 25 else "fell back" if ti.max() > 20 else "stayed"; n_r += 1
+            Q = z[f"{j}/cube_q"]; Rt = R.from_quat(Q[:, [1, 2, 3, 0]]); Ct = z[f"{j}/cube_p"] + Rt.apply(np.asarray(obj.hull.center_mass, float)); g = np.array([0, 0, -1.0]); d = Rt.inv().apply(g); ti = np.degrees(np.arccos(np.clip(d @ d[0], -1, 1))); c = "tipped" if ti[-1] > 25 else "fell back" if ti.max() > 20 else "stayed"; n_r += 1
             for t in TK:
                 if t < len(Q):
-                    key("no motion", c, t).append(float(np.degrees((Rt[t] * Rt[0].inv()).magnitude())))
+                    key("no motion", c, t).append((float(np.degrees((Rt[t] * Rt[0].inv()).magnitude())), 100 * float(np.linalg.norm(Ct[t] - Ct[0]))))
                     for m in W:
-                        key(m, c, t).append(float(np.degrees((R.from_matrix(RO[m][n, t - 1]) * Rt[t].inv()).magnitude())))
-T = {m: {c: {str(t): dict(n=len(v), mean=round(float(np.mean(v)), 1), median=round(float(np.median(v)), 1)) for t, v in sorted(d.items()) if len(v) >= 10} for c, d in x.items()} for m, x in E.items()}
+                        key(m, c, t).append((float(np.degrees((R.from_matrix(RO[m][0][n, t - 1]) * Rt[t].inv()).magnitude())), 100 * float(np.linalg.norm(RO[m][1][n, t - 1] - Ct[t]))))
+T = {m: {c: {str(t): dict(n=len(v), rot_mean=round(float(np.mean([e[0] for e in v])), 1), rot_median=round(float(np.median([e[0] for e in v])), 1), pos_cm_mean=round(float(np.mean([e[1] for e in v])), 2), pos_cm_median=round(float(np.median([e[1] for e in v])), 2)) for t, v in sorted(d.items()) if len(v) >= 10} for c, d in x.items()} for m, x in E.items()}
 print(n_r, "rollouts", json.dumps({m: {c: d.get("30") for c, d in x.items()} for m, x in T.items()}), flush=True); t_ = a.out + ".tmp"; json.dump(dict(rollouts=n_r, roots=a.roots, models=a.wm, table=T), open(t_, "w"), indent=1); os.replace(t_, a.out)
