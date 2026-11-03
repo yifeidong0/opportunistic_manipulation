@@ -1,6 +1,6 @@
 # Phase 2.10 results (live)
 
-Updated 2026-11-03 22:35 CET. **Status: running, partial.** No official result yet: the official matrix runs only after the controller is frozen (`FROZEN_210.json`, planned by about 05:00). Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Written for a robotics researcher who has not followed the internal phases; everything is simulation (ManiSkill 3, CPU PhysX, xArm7 holding a rigid object as a tool).
+Updated 2026-11-03 23:55 CET. **Status: running, partial.** No official result yet: the official matrix runs only after the controller is frozen (`FROZEN_210.json`, planned by about 05:00). Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Written for a robotics researcher who has not followed the internal phases; everything is simulation (ManiSkill 3, CPU PhysX, xArm7 holding a rigid object as a tool).
 
 ## Question
 
@@ -32,16 +32,23 @@ Failure classes (`failures210.py`): yaw turn knocked over 36, other 24, tipped t
 
 ### Variants, paired with base29 on the same trials (partial; mostly reorientation and reposition so far, repose cells run last)
 
-| Variant | Paired trials | Variant / base29 successes | Only variant / only base29 | Difference, points [95 % cluster bootstrap] |
-|---|---|---|---|---|
-| c3: world model fine-tuned on 4.6M ticks of 10-tool play | 313 | 211 / 203 | 30 / 22 | +2.6 [-2, +7] |
-| e3: c3 + event auxiliary heads (RQ3) | 295 | 190 / 194 | 24 / 28 | -1.4 [-7, +4] |
-| twmf: twist-ranked proposals + goal-geometry mix + fixture sweep | 309 | 209 / 201 | 36 / 28 | +2.6 [-3, +8] |
-| mean: risk-neutral member aggregation | 318 | 200 / 204 | 14 / 18 | -1.3 [-4, +2] |
-| c3mean: c3 + mean | 280 | 194 / 187 | 31 / 24 | +2.5 [-3, +8] |
+| Variant | Paired trials | Variant / base29 successes | Only variant / only base29 | Difference, points [95 % cluster bootstrap] | Only var / only base: reorientation | reposition | repose |
+|---|---|---|---|---|---|---|---|
+| c3: world model fine-tuned on 4.6M ticks of 10-tool play | 322 | 211 / 205 | 30 / 24 | +1.9 [-3, +6] | 14/7 | 9/5 | 7/12 |
+| c4: c3 + Phase 2.10 play | 326 | 212 / 206 | 33 / 27 | +1.8 [-4, +7] | 13/6 | 7/9 | 13/12 |
+| e3: c3 + event auxiliary heads (RQ3) | 307 | 192 / 197 | 25 / 30 | -1.6 [-7, +3] | 12/10 | 4/5 | 9/15 |
+| twmf: twist-ranked proposals + goal-geometry mix + fixture sweep | 318 | 211 / 203 | 37 / 29 | +2.5 [-3, +8] | 13/14 | 8/7 | 16/8 |
+| mean: risk-neutral member aggregation | 327 | 202 / 206 | 14 / 18 | -1.2 [-4, +2] | 7/8 | 2/5 | 5/5 |
+| c3mean: c3 + mean | 289 | 195 / 190 | 31 / 26 | +1.7 [-4, +7] | 11/8 | 6/8 | 14/10 |
+| c3cem: c3 + CEM refinement (partial) | 88 | 67 / 61 | 12 / 6 | +6.8 [-1, +16] | 12/6 | - | - |
+| c3k48: c3 + 48 proposals (partial) | 88 | 64 / 62 | 10 / 8 | +2.3 [-6, +12] | 10/8 | - | - |
+| c3tw: c3 + twmf (partial) | 199 | 153 / 152 | 21 / 20 | +0.5 [-4, +5] | 15/12 | 6/8 | - |
+| c3twc: c3tw + CEM (partial) | 190 | 147 / 145 | 17 / 15 | +1.1 [-4, +6] | 13/10 | 4/5 | - |
+| c3seq: rotation first for repose (stopped) | 74 | 16 / 27 | 4 / 15 | -14.9 [-27, -3] | - | - | 4/15 |
 | hold: stop inside 0.8 × tolerance (stopped, not adopted) | 192 | 130 / 129 | 1 / 0 | +0.5 |
 
-- c3 is the only variant with a consistent gain so far, mostly on flips. The offline gain of risk-neutral aggregation on frozen flip decision sets (23 → 28 of 42 within tolerance) has not appeared in closed loop (-0.9 points on 118 trials): the Phase 2.9 pattern of offline gains that do not reach closed loop.
+- No variant has a clear overall gain yet: c3 gains on reorientation and loses on repose; the planner change twmf gains on repose (+7.9 points, 16/8) and not elsewhere; their combinations c3tw / c3twc are running. Rotation-first for repose (c3seq) is strongly negative (2/13) and was stopped. Legacy guard: c3 85/111 = base29 85/111, c4 83/111.
+- c3 was earlier the only variant with a consistent gain, mostly on flips. The offline gain of risk-neutral aggregation on frozen flip decision sets (23 → 28 of 42 within tolerance) has not appeared in closed loop (-0.9 points on 118 trials): the Phase 2.9 pattern of offline gains that do not reach closed loop.
 - Next round on top of c3 (queued 19:40, running after the rows above): 48 proposals (c3k48), CEM refinement (c3cem), joint-goal max for repose (c3jmax), and world model c4 = c3 further trained with the Phase 2.10 play of arms A-D (trained 19:48-20:09, 5.2M ticks).
 - RQ2: all 12 exploration fine-tunes are training or done (8 of 12 at 20:45); closed-loop wrench panel running (about 40 of 144 trials per model so far, too few to read).
 - The 2 × 3 video pipeline (selection rules declared in `scripts/v210/videos210.py` before any official result) was tested end to end on development records.
