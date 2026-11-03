@@ -61,7 +61,7 @@ class MPC29(MPC28):
         if "w_wm_tilt" in self.c:                                              # scoring weight from the geometry of the goal: when the gravity direction must change, prediction of a tip matters most
             from opportunistic_play.planning.mpc28 import tilt_yaw
             self.c["w_wm"] = float(self.c["w_wm_tilt"]) if float(tilt_yaw(Rc, R_goal)[0][0]) > 15.0 else float(self.c["w_wm_flat"])
- o, com = self._om(m, Rc, [c["meta"]["theta"] for c in cands], self._pres(cands), R_goal); err, es, et = self._settled_err(o, Rc, R_goal, th_now); M = err.shape[0]
+        o, com = self._om(m, Rc, [c["meta"]["theta"] for c in cands], self._pres(cands), R_goal); err, es, et = self._settled_err(o, Rc, R_goal, th_now); M = err.shape[0]
         for i, c in enumerate(cands):
             if "mem_err" in c["meta"]:
                 err[:, i] = np.minimum(err[:, i], float(c["meta"]["mem_err"]) + float(self.c.get("mem_margin", 8.0)))
