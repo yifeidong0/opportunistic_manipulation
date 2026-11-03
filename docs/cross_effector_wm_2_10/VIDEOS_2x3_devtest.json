@@ -1,0 +1,29 @@
+{
+ "ctrl": "c3",
+ "manifest": "dev",
+ "rules": "see scripts/v210/videos210.py docstring",
+ "picks": {
+  "reorientation": {
+   "id": "dev_rot_n1_02",
+   "rule": "success",
+   "success": true,
+   "cell": "dev_rot_n1",
+   "asset": "003_cracker_box",
+   "tool": "ycb:004_sugar_box",
+   "n_fix": 1,
+   "rot_kind": "flip",
+   "rec": "results/oplay210/eval/c3/dev/dev_rot_n1_02.json"
+  },
+  "reposition": {
+   "id": "dev_pos_n1_00",
+   "rule": "success",
+   "success": true,
+   "cell": "dev_pos_n1",
+   "asset": "008_pudding_box",
+   "tool": "ycb:050_medium_clamp",
+   "n_fix": 1,
+   "rot_kind": null,
+   "rec": "results/oplay210/eval/c3/dev/dev_pos_n1_00.json"
+  }
+ }
+}

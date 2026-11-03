@@ -17,11 +17,13 @@ import numpy as np
 sys.path.insert(0, "scripts/v210")
 from summary import load  # noqa: E402
 
-D = Path("docs/cross_effector_wm_2_10"); O = Path("results/oplay210/clips/2x3"); O.mkdir(parents=True, exist_ok=True)
+import os
+TAG = os.environ.get("V210_TAG", "")                                           # test runs on development records use a tag so official outputs are never overwritten
+D = Path("docs/cross_effector_wm_2_10"); O = Path(f"results/oplay210/clips/2x3{TAG}"); O.mkdir(parents=True, exist_ok=True); VJ = D / f"VIDEOS_2x3{TAG}.json"
 FAM = ("reorientation", "reposition", "repose")
 
 
-def select(ctrl, man="official"):
+def select(ctrl, man=os.environ.get("V210_MAN", "official")):
     M = json.loads((D / f"MANIFEST_{man}.json").read_text()); cell = {t["id"]: c for c in M["cells"].values() for t in c["trials"]}; R = load("results/oplay210/eval", ctrl, man); out = {}
     ood = lambda r: cell[r["id"]]["target"] == "test" or cell[r["id"]]["tool"] == "test" or cell[r["id"]]["fixtures"] == "ood"
     fxs = lambda r: float(np.mean([x.get("step") is not None for x in r["log"]["F"]]))
@@ -37,11 +39,11 @@ def select(ctrl, man="official"):
             r = min(V, key=lambda r: r["best"]); pick = ("closest failure", r)
         if pick:
             r = pick[1]; out[fam] = dict(id=r["id"], rule=pick[0], success=r["success"], cell=[k for k, c in M["cells"].items() if any(t["id"] == r["id"] for t in c["trials"])][0], asset=r["asset"], tool=r["tool"], n_fix=r["n_fix"], rot_kind=r.get("rot_kind"), rec=f"results/oplay210/eval/{ctrl}/{man}/{r['id']}.json")
-    (D / "VIDEOS_2x3.json").write_text(json.dumps(dict(ctrl=ctrl, manifest=man, rules="see scripts/v210/videos210.py docstring", picks=out), indent=1)); print(json.dumps(out, indent=1))
+    VJ.write_text(json.dumps(dict(ctrl=ctrl, manifest=man, rules="see scripts/v210/videos210.py docstring", picks=out), indent=1)); print(json.dumps(out, indent=1))
 
 
 def render():
-    V = json.loads((D / "VIDEOS_2x3.json").read_text())
+    V = json.loads(VJ.read_text())
     for fam, p in V["picks"].items():
         for st in ("clean", "force"):
             f = O / f"{fam}_{st}.mp4"
@@ -50,7 +52,7 @@ def render():
 
 
 def assemble():
-    V = json.loads((D / "VIDEOS_2x3.json").read_text()); fams = [f for f in FAM if f in V["picks"]]; ins = []
+    V = json.loads(VJ.read_text()); fams = [f for f in FAM if f in V["picks"]]; ins = []
     for st in ("clean", "force"):
         for fam in fams:
             ins += ["-i", str(O / f"{fam}_{st}.mp4")]
