@@ -17,8 +17,8 @@ running = set()                                                                #
 act = {l.split()[0].replace("bdex-", "").replace(".service", "") for l in _sp.run(["systemctl", "--user", "list-units", "bdex-p210*", "--no-legend", "--state=active"], capture_output=True, text=True).stdout.splitlines() if l.strip()}
 for jf_ in Path("jobs").glob("p210_*.txt"):
     for l in jf_.read_text().splitlines():
-        if l.split() and l.split()[0] in act and "--ids" in l:
-            running |= set(l.split("--ids")[1].split())
+        if l.split() and l.split()[0] in act and "--ids" in l and "--out" in l:
+            o_ = l.split("--out")[1].split()[0]; running |= {(o_, i_) for i_ in l.split("--ids")[1].split()}
 L = []; n_done = n_todo = 0
 MANS = a.manifests or [a.manifest]
 pending = []
@@ -29,20 +29,11 @@ for man in MANS:
     for ci, (cn, c) in enumerate(M["cells"].items()):
         if a.cells and not any(cn.startswith(x) for x in a.cells):
             continue
-        todo = [t["id"] for t in c["trials"] if not (out / f"{t['id']}.json").exists() and t["id"] not in running]; n_done += len(c["trials"]) - len(todo); n_todo += len(todo)
+        todo = [t["id"] for t in c["trials"] if not (out / f"{t['id']}.json").exists() and (str(out), t["id"]) not in running]; n_done += len(c["trials"]) - len(todo); n_todo += len(todo)
         for i in range(0, len(todo), a.chunk):
             ids = todo[i:i + a.chunk]
             pending.append(((ci, i) if a.interleave else (0, 0), f"p210_{a.name}_{ctrl}_{ids[0]} {a.mem} -- env PYTHONPATH=results/oplay210/snap/{snap}/src OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json python -m opportunistic_play.bench210.eval210 --manifest docs/cross_effector_wm_2_10/MANIFEST_{man}.json --ctrl {ctrl} --seed {a.seed} --out {out} --ids {' '.join(ids)}"))
 L = [x[1] for x in sorted(pending, key=lambda x: x[0])] if a.interleave else [x[1] for x in pending]
-for ctrl in []:
-    out = Path(a.root) / ctrl / (a.manifest + ("" if a.seed == 0 else f"_s{a.seed}"))
-    for cn, c in M["cells"].items():
-        if a.cells and not any(cn.startswith(x) for x in a.cells):
-            continue
-        todo = [t["id"] for t in c["trials"] if not (out / f"{t['id']}.json").exists()]; n_done += len(c["trials"]) - len(todo); n_todo += len(todo)
-        for i in range(0, len(todo), a.chunk):
-            ids = todo[i:i + a.chunk]
-            L.append(f"p210_{a.name}_{ctrl}_{ids[0]} {a.mem} -- env PYTHONPATH=results/oplay210/snap/{snap}/src OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json python -m opportunistic_play.bench210.eval210 --manifest docs/cross_effector_wm_2_10/MANIFEST_{a.manifest}.json --ctrl {ctrl} --seed {a.seed} --out {out} --ids {' '.join(ids)}")
 jf = Path(f"jobs/p210_{a.name}.txt"); jf.write_text("\n".join(L) + "\n"); done_f = Path(str(jf) + ".done")
 if done_f.exists():
     done_f.unlink()

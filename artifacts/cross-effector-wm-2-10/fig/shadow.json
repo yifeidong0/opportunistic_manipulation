@@ -1,0 +1,466 @@
+{
+ "base29": {
+  "all": {
+   "n": 103,
+   "winnable": 51,
+   "top1_ok": 30,
+   "regret": 19.52,
+   "base_rate": 0.307
+  },
+  "reorientation": {
+   "n": 89,
+   "winnable": 42,
+   "top1_ok": 23,
+   "regret": 20.85,
+   "base_rate": 0.342
+  },
+  "reposition": {
+   "n": 14,
+   "winnable": 9,
+   "top1_ok": 7,
+   "regret": 11.01,
+   "base_rate": 0.146
+  },
+  "repose": {
+   "n": 0,
+   "winnable": 0,
+   "top1_ok": 0,
+   "regret": null,
+   "base_rate": null
+  },
+  "n0": {
+   "n": 25,
+   "winnable": 15,
+   "top1_ok": 10,
+   "regret": 13.87,
+   "base_rate": 0.369
+  },
+  "n1": {
+   "n": 30,
+   "winnable": 17,
+   "top1_ok": 8,
+   "regret": 27.58,
+   "base_rate": 0.344
+  },
+  "n2": {
+   "n": 48,
+   "winnable": 19,
+   "top1_ok": 12,
+   "regret": 17.42,
+   "base_rate": 0.226
+  },
+  "flip": {
+   "n": 89,
+   "winnable": 42,
+   "top1_ok": 23,
+   "regret": 20.85,
+   "base_rate": 0.342
+  }
+ },
+ "opt": {
+  "all": {
+   "n": 103,
+   "winnable": 51,
+   "top1_ok": 33,
+   "regret": 16.83,
+   "base_rate": 0.307
+  },
+  "reorientation": {
+   "n": 89,
+   "winnable": 42,
+   "top1_ok": 28,
+   "regret": 17.46,
+   "base_rate": 0.342
+  },
+  "reposition": {
+   "n": 14,
+   "winnable": 9,
+   "top1_ok": 5,
+   "regret": 12.85,
+   "base_rate": 0.146
+  },
+  "repose": {
+   "n": 0,
+   "winnable": 0,
+   "top1_ok": 0,
+   "regret": null,
+   "base_rate": null
+  },
+  "n0": {
+   "n": 25,
+   "winnable": 15,
+   "top1_ok": 12,
+   "regret": 9.92,
+   "base_rate": 0.369
+  },
+  "n1": {
+   "n": 30,
+   "winnable": 17,
+   "top1_ok": 11,
+   "regret": 22.73,
+   "base_rate": 0.344
+  },
+  "n2": {
+   "n": 48,
+   "winnable": 19,
+   "top1_ok": 10,
+   "regret": 16.75,
+   "base_rate": 0.226
+  },
+  "flip": {
+   "n": 89,
+   "winnable": 42,
+   "top1_ok": 28,
+   "regret": 17.46,
+   "base_rate": 0.342
+  }
+ },
+ "mean": {
+  "all": {
+   "n": 103,
+   "winnable": 51,
+   "top1_ok": 35,
+   "regret": 16.26,
+   "base_rate": 0.307
+  },
+  "reorientation": {
+   "n": 89,
+   "winnable": 42,
+   "top1_ok": 28,
+   "regret": 16.96,
+   "base_rate": 0.342
+  },
+  "reposition": {
+   "n": 14,
+   "winnable": 9,
+   "top1_ok": 7,
+   "regret": 11.85,
+   "base_rate": 0.146
+  },
+  "repose": {
+   "n": 0,
+   "winnable": 0,
+   "top1_ok": 0,
+   "regret": null,
+   "base_rate": null
+  },
+  "n0": {
+   "n": 25,
+   "winnable": 15,
+   "top1_ok": 12,
+   "regret": 8.38,
+   "base_rate": 0.369
+  },
+  "n1": {
+   "n": 30,
+   "winnable": 17,
+   "top1_ok": 11,
+   "regret": 22.45,
+   "base_rate": 0.344
+  },
+  "n2": {
+   "n": 48,
+   "winnable": 19,
+   "top1_ok": 12,
+   "regret": 16.5,
+   "base_rate": 0.226
+  },
+  "flip": {
+   "n": 89,
+   "winnable": 42,
+   "top1_ok": 28,
+   "regret": 16.96,
+   "base_rate": 0.342
+  }
+ },
+ "wmonly": {
+  "all": {
+   "n": 103,
+   "winnable": 51,
+   "top1_ok": 28,
+   "regret": 20.47,
+   "base_rate": 0.307
+  },
+  "reorientation": {
+   "n": 89,
+   "winnable": 42,
+   "top1_ok": 22,
+   "regret": 21.64,
+   "base_rate": 0.342
+  },
+  "reposition": {
+   "n": 14,
+   "winnable": 9,
+   "top1_ok": 6,
+   "regret": 13.03,
+   "base_rate": 0.146
+  },
+  "repose": {
+   "n": 0,
+   "winnable": 0,
+   "top1_ok": 0,
+   "regret": null,
+   "base_rate": null
+  },
+  "n0": {
+   "n": 25,
+   "winnable": 15,
+   "top1_ok": 10,
+   "regret": 13.56,
+   "base_rate": 0.369
+  },
+  "n1": {
+   "n": 30,
+   "winnable": 17,
+   "top1_ok": 7,
+   "regret": 30.62,
+   "base_rate": 0.344
+  },
+  "n2": {
+   "n": 48,
+   "winnable": 19,
+   "top1_ok": 11,
+   "regret": 17.72,
+   "base_rate": 0.226
+  },
+  "flip": {
+   "n": 89,
+   "winnable": 42,
+   "top1_ok": 22,
+   "regret": 21.64,
+   "base_rate": 0.342
+  }
+ },
+ "omonly": {
+  "all": {
+   "n": 103,
+   "winnable": 51,
+   "top1_ok": 29,
+   "regret": 21.35,
+   "base_rate": 0.307
+  },
+  "reorientation": {
+   "n": 89,
+   "winnable": 42,
+   "top1_ok": 23,
+   "regret": 22.95,
+   "base_rate": 0.342
+  },
+  "reposition": {
+   "n": 14,
+   "winnable": 9,
+   "top1_ok": 6,
+   "regret": 11.12,
+   "base_rate": 0.146
+  },
+  "repose": {
+   "n": 0,
+   "winnable": 0,
+   "top1_ok": 0,
+   "regret": null,
+   "base_rate": null
+  },
+  "n0": {
+   "n": 25,
+   "winnable": 15,
+   "top1_ok": 8,
+   "regret": 27.94,
+   "base_rate": 0.369
+  },
+  "n1": {
+   "n": 30,
+   "winnable": 17,
+   "top1_ok": 10,
+   "regret": 24.58,
+   "base_rate": 0.344
+  },
+  "n2": {
+   "n": 48,
+   "winnable": 19,
+   "top1_ok": 11,
+   "regret": 15.89,
+   "base_rate": 0.226
+  },
+  "flip": {
+   "n": 89,
+   "winnable": 42,
+   "top1_ok": 23,
+   "regret": 22.95,
+   "base_rate": 0.342
+  }
+ },
+ "c3": {
+  "all": {
+   "n": 103,
+   "winnable": 51,
+   "top1_ok": 32,
+   "regret": 16.27,
+   "base_rate": 0.307
+  },
+  "reorientation": {
+   "n": 89,
+   "winnable": 42,
+   "top1_ok": 25,
+   "regret": 17.1,
+   "base_rate": 0.342
+  },
+  "reposition": {
+   "n": 14,
+   "winnable": 9,
+   "top1_ok": 7,
+   "regret": 11.01,
+   "base_rate": 0.146
+  },
+  "repose": {
+   "n": 0,
+   "winnable": 0,
+   "top1_ok": 0,
+   "regret": null,
+   "base_rate": null
+  },
+  "n0": {
+   "n": 25,
+   "winnable": 15,
+   "top1_ok": 10,
+   "regret": 11.17,
+   "base_rate": 0.369
+  },
+  "n1": {
+   "n": 30,
+   "winnable": 17,
+   "top1_ok": 11,
+   "regret": 21.4,
+   "base_rate": 0.344
+  },
+  "n2": {
+   "n": 48,
+   "winnable": 19,
+   "top1_ok": 11,
+   "regret": 15.73,
+   "base_rate": 0.226
+  },
+  "flip": {
+   "n": 89,
+   "winnable": 42,
+   "top1_ok": 25,
+   "regret": 17.1,
+   "base_rate": 0.342
+  }
+ },
+ "c3mean": {
+  "all": {
+   "n": 155,
+   "winnable": 68,
+   "top1_ok": 45,
+   "regret": 15.52,
+   "base_rate": 0.288
+  },
+  "reorientation": {
+   "n": 89,
+   "winnable": 42,
+   "top1_ok": 28,
+   "regret": 16.31,
+   "base_rate": 0.342
+  },
+  "reposition": {
+   "n": 51,
+   "winnable": 23,
+   "top1_ok": 15,
+   "regret": 11.92,
+   "base_rate": 0.183
+  },
+  "repose": {
+   "n": 15,
+   "winnable": 3,
+   "top1_ok": 2,
+   "regret": 23.09,
+   "base_rate": 0.333
+  },
+  "n0": {
+   "n": 40,
+   "winnable": 18,
+   "top1_ok": 13,
+   "regret": 15.43,
+   "base_rate": 0.363
+  },
+  "n1": {
+   "n": 30,
+   "winnable": 17,
+   "top1_ok": 12,
+   "regret": 19.51,
+   "base_rate": 0.344
+  },
+  "n2": {
+   "n": 85,
+   "winnable": 33,
+   "top1_ok": 20,
+   "regret": 14.16,
+   "base_rate": 0.218
+  },
+  "flip": {
+   "n": 95,
+   "winnable": 42,
+   "top1_ok": 28,
+   "regret": 17.31,
+   "base_rate": 0.342
+  }
+ },
+ "e3": {
+  "all": {
+   "n": 155,
+   "winnable": 68,
+   "top1_ok": 43,
+   "regret": 16.61,
+   "base_rate": 0.288
+  },
+  "reorientation": {
+   "n": 89,
+   "winnable": 42,
+   "top1_ok": 26,
+   "regret": 18.29,
+   "base_rate": 0.342
+  },
+  "reposition": {
+   "n": 51,
+   "winnable": 23,
+   "top1_ok": 16,
+   "regret": 10.69,
+   "base_rate": 0.183
+  },
+  "repose": {
+   "n": 15,
+   "winnable": 3,
+   "top1_ok": 1,
+   "regret": 26.68,
+   "base_rate": 0.333
+  },
+  "n0": {
+   "n": 40,
+   "winnable": 18,
+   "top1_ok": 12,
+   "regret": 16.63,
+   "base_rate": 0.363
+  },
+  "n1": {
+   "n": 30,
+   "winnable": 17,
+   "top1_ok": 11,
+   "regret": 18.21,
+   "base_rate": 0.344
+  },
+  "n2": {
+   "n": 85,
+   "winnable": 33,
+   "top1_ok": 20,
+   "regret": 16.03,
+   "base_rate": 0.218
+  },
+  "flip": {
+   "n": 95,
+   "winnable": 42,
+   "top1_ok": 26,
+   "regret": 19.53,
+   "base_rate": 0.342
+  }
+ }
+}

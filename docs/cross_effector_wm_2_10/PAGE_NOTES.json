@@ -12,7 +12,12 @@
   "c3": "World model c3: Phase 2.8 model fine-tuned on 4.6M ticks of 10-tool play (c3)",
   "e3": "World model e3: c3 + event auxiliary heads (e3)",
   "hold": "Hold at 0.8 \u00d7 tolerance (hold)",
-  "jmax": "Joint-goal error max(eR, ep) (jmax)"
+  "jmax": "Joint-goal error max(eR, ep) (jmax)",
+  "mean": "Risk-neutral member aggregation (mean)",
+  "c3mean": "c3 + risk-neutral aggregation (c3mean)",
+  "c3k48": "c3 + 48 proposals (c3k48)",
+  "c3cem": "c3 + CEM refinement (c3cem)",
+  "c3jmax": "c3 + joint-goal max (c3jmax)"
  },
  "arms": {
   "A1": "A: uniform feasible contacts",
@@ -23,16 +28,24 @@
  },
  "dev_ctrls": [
   "base29",
-  "twmf",
   "c3",
-  "hold",
   "e3",
-  "cemx",
-  "cemb",
-  "k48",
-  "jmax"
+  "twmf",
+  "mean",
+  "c3mean",
+  "c3k48",
+  "c3cem",
+  "c3jmax"
  ],
- "current_html": "<p><b>Partial, development data only (18:45).</b> No official result exists; the official matrix runs after the controller is frozen. Baseline base29 on the full development panel: 208/335 (62 %) \u2014 reposition 100/111, reorientation 72/113 (flips 16/35), repose 36/111 (repose with a flip 6/36). Paired fixture removal: fixtures helped 1 and obstructed 6 of 38 reorientation trials. First variant comparisons (partial, reorientation only) are within noise: combined planner change \u22124.6 points, world model c3 +5.3 points.</p>",
+ "current_html": "<p><b>Partial, development data only (19:45).</b> No official result exists; the official matrix runs after the controller is frozen. Baseline base29 on the full development panel: 208/335 (62 %) \u2014 reposition 100/111, reorientation 72/113 (flips 16/35), repose 36/111. Among the variants run so far, only the world model c3 (fine-tuned on 4.6M ticks of 10-tool play) gains consistently: 115 vs 107 successes on 147 paired trials (+5.4 points, interval -2 to +13). Fixtures obstruct more than they help for base29 (paired removal).</p>",
  "play_caption": "Adaptation to a held tool the base world model never saw (adjustable wrench, a training tool): four exploration strategies with the same simulated-tick budget, 11 training objects \u00d7 15k ticks each (165k per arm). World models are then fine-tuned from the same base model with 0, 27.5k, 82.5k and 165k added ticks.",
- "limits_html": "<ul><li>Simulation only (ManiSkill 3, CPU PhysX, convex-hull collisions, estimated friction).</li><li>The 15 test objects were evaluated in Phases 2.8 and 2.9; the new held-out axes are tools, fixture layouts and the two new task families.</li><li>OOD fixture layouts are parametric holdouts (angles and heights), not new composition types.</li></ul>"
+ "limits_html": "<ul><li>Simulation only (ManiSkill 3, CPU PhysX, convex-hull collisions, estimated friction).</li><li>The 15 test objects were evaluated in Phases 2.8 and 2.9; the new held-out axes are tools, fixture layouts and the two new task families.</li><li>OOD fixture layouts are parametric holdouts (angles and heights), not new composition types.</li></ul>",
+ "fig_captions": {
+  "family_sr": "Development panel, success rate by task family on trials finished by every controller shown (paired, identical starts, goals, tools and fixtures). Bars: share of valid trials; whiskers: 95 % Wilson intervals; dashed: the 80 % target. Partial while runs continue.",
+  "shadow": "Ranking on frozen decision sets: base29's own candidate sets at flip decisions, every candidate executed in the simulator from the saved state (offline diagnostic). Bars: how often each scorer's top choice ends within tolerance, among sets that contain at least one such candidate.",
+  "failures": "Failure classes on the same paired development trials (first matching class; scripts/v210/failures210.py).",
+  "fixtures": "Success rate by number of fixtures on the paired development trials.",
+  "wm_error": "World-model error after 30 free-running ticks on objects no model trained on, by what really happened: rotation (deg), centre-of-mass position (cm), and their combination normalised by the task tolerances (rot/30\u00b0 + pos/5 cm), the selection criterion.",
+  "rq2": "Data efficiency: world-model error on a fixed wrench validation set against added wrench play, for four exploration strategies with equal simulated-tick budgets."
+ }
 }

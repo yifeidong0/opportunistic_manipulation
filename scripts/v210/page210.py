@@ -62,6 +62,16 @@ def bins_text():
     F = SP["fixtures"]; return f"{len(F['train'])} training layouts ({sum(r['n'] == 1 for r in F['train'])} single, {sum(r['n'] == 2 for r in F['train'])} double), {len(F['val'])} in-domain validation layouts, {len(F['ood'])} OOD layouts ({sum(r['n'] == 1 for r in F['ood'])} single, {sum(r['n'] == 2 for r in F['ood'])} double)"
 
 
+def figs_html():
+    """Figures written by figures210.py, inlined as SVG with the caption from PAGE_NOTES.json fig_captions; a figure without a caption is not shown."""
+    caps = N.get("fig_captions", {}); out = []
+    for name, cap in caps.items():
+        f = Path("artifacts/cross-effector-wm-2-10/fig") / f"{name}.svg"
+        if f.exists():
+            svg = f.read_text(); svg = svg[svg.index("<svg"):]; out.append(f'<figure class="fig">{svg}<figcaption>{cap}</figcaption></figure>')
+    return ('<section><h2>Figures</h2>' + "".join(out) + "</section>") if out else ""
+
+
 tools = lambda k: ", ".join(t.split(":")[1].split("_", 1)[1].replace("_", " ") for t in SP["tools"][k])
 body = f"""
 <header class="hero">
@@ -88,6 +98,7 @@ body = f"""
 <p>{e(N.get("dev_caption", "360 trials on training objects at held-out starts and 3 development objects. Numbers are successes over valid trials with 95 % Wilson intervals; invalid starts are excluded."))}</p>
 {table_dev(N.get("dev_ctrls", ["base29"]))}
 </section>
+{figs_html()}
 <section><h2>Exploration arms (data-efficiency study)</h2>
 <p>{e(N.get("play_caption", ""))}</p>
 {play_stats()}
@@ -119,6 +130,7 @@ th.m{min-width:220px}.sub{font-weight:400;color:var(--muted);font-size:.78rem;ma
 .pct{color:var(--muted)}.ci{color:var(--muted);font-size:.75rem}.na{color:var(--muted)}
 code{font-size:.85em}
 footer{color:var(--muted);font-size:.9rem}
+.fig{margin:0 0 22px;background:#fcfcfb;border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto}.fig svg{max-width:100%;height:auto}.fig figcaption{color:#52514e;font-size:.88rem;margin-top:6px;max-width:80ch}
 .big{display:flex;flex-wrap:wrap;gap:14px}.big div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:180px}.big b{font-size:1.5rem;display:block}
 """
 page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Phase 2.10 cross-object, cross-tool, cross-fixture manipulation</title>

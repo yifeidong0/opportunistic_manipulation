@@ -1,6 +1,6 @@
 # Phase 2.10 results (live)
 
-Updated 2026-11-03 18:45 CET. **Status: running, partial.** No official result yet: the official matrix runs only after the controller is frozen (`FROZEN_210.json`, planned by about 05:00). Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Written for a robotics researcher who has not followed the internal phases; everything is simulation (ManiSkill 3, CPU PhysX, xArm7 holding a rigid object as a tool).
+Updated 2026-11-03 19:45 CET. **Status: running, partial.** No official result yet: the official matrix runs only after the controller is frozen (`FROZEN_210.json`, planned by about 05:00). Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Written for a robotics researcher who has not followed the internal phases; everything is simulation (ManiSkill 3, CPU PhysX, xArm7 holding a rigid object as a tool).
 
 ## Question
 
@@ -30,20 +30,24 @@ All numbers below are **partial** development results (training objects at reser
 
 Failure classes (`failures210.py`): yaw turn knocked over 36, other 24, tipped to the wrong pose 22, flip never tipped 18, close but not held 10, position not reached 8, lost 4, safety stop 2, no progress 2, no contact 1. Almost all failures end at the 300-tick limit while still making partial progress.
 
-### Variants, paired with base29 on the same trials (partial, reorientation trials only so far)
+### Variants, paired with base29 on the same trials (partial; mostly reorientation and reposition so far, repose cells run last)
 
-| Variant | Trials | Variant / base29 successes | Only variant / only base29 | Difference, points [95 % cluster bootstrap] |
+| Variant | Paired trials | Variant / base29 successes | Only variant / only base29 | Difference, points [95 % cluster bootstrap] |
 |---|---|---|---|---|
-| twmf (twist-ranked proposals + goal-geometry mix + fixture sweep) | 66 | 48 / 51 | 6 / 9 | -4.6 [-16, +6] |
-| c3 (world model fine-tuned on 4.6M ticks of 10-tool play) | 77 | 59 / 55 | 9 / 5 | +5.3 [-5, +15] |
-| hold (stop inside 0.8 × tolerance) | 100 | 68 / 67 | 1 / 0 | +1.0 [0, +3] |
+| c3: world model fine-tuned on 4.6M ticks of 10-tool play | 147 | 115 / 107 | 16 / 8 | +5.4 [-2, +13] |
+| e3: c3 + event auxiliary heads | 106 | 76 / 75 | 12 / 11 | +0.9 [-8, +11] |
+| twmf: twist-ranked proposals + goal-geometry mix + fixture sweep | 140 | 100 / 100 | 15 / 15 | +0.0 [-8, +9] |
+| mean: risk-neutral member aggregation | 125 | 83 / 84 | 7 / 8 | -0.8 [-8, +6] |
+| c3mean: c3 + mean | 92 | 72 / 70 | 11 / 9 | +2.2 [-8, +13] |
+| hold: stop inside 0.8 × tolerance (stopped, not adopted) | 192 | 130 / 129 | 1 / 0 | +0.5 |
 
-Too early for any decision; each comparison needs the full 360 trials.
+- c3 is the only variant with a consistent gain so far, mostly on flips. The offline gain of risk-neutral aggregation on frozen flip decision sets (23 → 28 of 42 within tolerance) has not appeared in closed loop (-0.9 points on 118 trials): the Phase 2.9 pattern of offline gains that do not reach closed loop.
+- Next round on top of c3 (queued 19:40): 48 proposals (c3k48), CEM refinement (c3cem), joint-goal max for repose (c3jmax); world model c4 = c3 + Phase 2.10 play (training next on the GPU).
 
 ### Fixtures and decisions
 
 - Paired fixture removal (same trials without boxes, base29, 38 reorientation pairs): fixtures helped 1, obstructed 6, -13 points [-26, -2].
-- Shadow decision suite (base29's own candidate sets for flips, every candidate simulated from the saved state; 43 decisions): 53 % contain a candidate that ends within tolerance; when one exists base29 picks one 58 % of the time (random 34 %). Rising pushes succeed in 30 % of their proposals against 16 % for rotation-following arcs, but make up 9 % of the pool and are rarely chosen.
+- Shadow decision suite, first check (base29's own candidate sets for flips, every candidate simulated from the saved state; 43 decisions): 53 % contain a candidate that ends within tolerance; when one exists base29 picks one 58 % of the time (random 34 %). Rising pushes succeed in 30 % of their proposals against 16 % for rotation-following arcs, but make up 9 % of the pool and are rarely chosen.
 
 ## Run status
 

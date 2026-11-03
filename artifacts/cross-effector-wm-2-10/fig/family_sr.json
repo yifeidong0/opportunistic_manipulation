@@ -1,0 +1,42 @@
+{
+ "base29": {
+  "reorientation": [
+   63,
+   95
+  ],
+  "reposition": [
+   13,
+   13
+  ]
+ },
+ "c3": {
+  "reorientation": [
+   69,
+   95
+  ],
+  "reposition": [
+   12,
+   13
+  ]
+ },
+ "e3": {
+  "reorientation": [
+   65,
+   94
+  ],
+  "reposition": [
+   12,
+   13
+  ]
+ },
+ "twmf": {
+  "reorientation": [
+   62,
+   93
+  ],
+  "reposition": [
+   13,
+   13
+  ]
+ }
+}
