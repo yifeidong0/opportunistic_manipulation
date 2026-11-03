@@ -95,6 +95,48 @@ def panel(a):
     wr.close(); os.replace(tmp, O / f"panel_{a.i}.mp4"); print(O / f"panel_{a.i}.mp4", n)
 
 
+def pairs(a):
+    """Same trial, two controllers side by side (exact replays of both counted records), episodes separated by white. Selection by sorted trial id,
+    per family in turn: 8 trials where only --ctrl succeeded, 4 where only --ref succeeded, 4 where both did (fewer if the pool is short)."""
+    from opportunistic_play.common import wxyz_to_R
+    from opportunistic_play.envs.cube_scene import make_env
+    from opportunistic_play.planning.eval28 import object_spec
+    from mani_skill.utils.structs.pose import Pose
+    from render210 import cam_for, disc
+    M = json.loads(Path(f"docs/cross_effector_wm_2_10/MANIFEST_{a.manifest}.json").read_text()); T = {t["id"]: t for c in M["cells"].values() for t in c["trials"]}
+    A = load("results/oplay210/eval", a.ctrl, a.manifest); B = load("results/oplay210/eval", a.ref, a.manifest); ids = sorted(i for i in A if i in B and not A[i]["invalid_start"] and not B[i]["invalid_start"] and (a.family is None or A[i]["family"] == a.family))
+    pick = []
+    for want, q in (((1, 0), 8), ((0, 1), 4), ((1, 1), 4)):
+        c = [i for i in ids if (int(A[i]["success"]), int(B[i]["success"])) == want]; fams = {}
+        for i in c:
+            fams.setdefault(A[i]["family"], []).append(i)
+        order = [x for grp in zip(*[v for v in fams.values()]) for x in grp] if len(fams) > 1 else c; order += [i for i in c if i not in order]
+        pick += order[:q]
+    O = Path(a.out); O.mkdir(parents=True, exist_ok=True); (O / "pairs.json").write_text(json.dumps(dict(ctrl=a.ctrl, ref=a.ref, manifest=a.manifest, trials=[dict(id=i, ctrl_success=A[i]["success"], ref_success=B[i]["success"]) for i in pick]), indent=1))
+    split = json.load(open("docs/cross_object_2_8b/SPLIT_V3.json")); f1 = ImageFont.truetype(FONT, 17); f2 = ImageFont.truetype(FONT, 14); tmp = O / "pairs.tmp.mp4"; wr = imageio.get_writer(tmp, fps=10, codec="libx264", pixelformat="yuv420p", quality=7, macro_block_size=2); white = np.full((H + 60, 2 * W + 10, 3), 255, np.uint8)
+    names = {a.ctrl: a.method or a.ctrl, a.ref: a.ref_name or a.ref}
+    for k, i in enumerate(pick):
+        t = T[i]; boxes = t.get("boxes") or None; fx = [dict(name=f"fx{j}", center=b["center"], half=b["half"], yaw=b["yaw"], mu=b["mu"]) for j, b in enumerate(boxes)] if boxes else None; cam = cam_for(t)
+        env = make_env(t["tool"], step=fx is not None, render=True, render_size=(W, H), cam=cam, object_spec=object_spec(split, t["asset"]), fixtures=fx); u = env.unwrapped; q0 = R.from_quat(t["q_start_xyzw"]); u.set_start(np.array([*t["origin_xy"], 0.03]), np.r_[q0.as_quat()[3], q0.as_quat()[:3]], 0.0); env.reset(seed=1)
+        recs = [A[i], B[i]]; n = max(len(r["log"]["q"]) for r in recs); kind = (t.get("rot_kind") or "").replace("yaw90", "turn 90°").replace("yaw180", "turn 180°")
+        for j in list(range(0, n, 2)) + [n - 1]:
+            can = Image.new("RGB", (2 * W + 10, H + 60), (18, 20, 24)); dc = ImageDraw.Draw(can); dc.text((8, 4), f"Same trial, two controllers · {FAM_LABEL[t['family']]}{(' (' + kind + ')') if kind else ''} · {short(t['asset'])} · tool: {short(t['tool'])} · fixtures {t['n_fix']} · pair {k + 1}/{len(pick)}", font=f1, fill=(240, 240, 236))
+            for side, r in enumerate(recs):
+                L = r["log"]; jj = min(j, len(L["q"]) - 1); u.agent.robot.set_qpos(torch.as_tensor(np.asarray(L["qpos"][jj], np.float32))[None]); u.cube.set_pose(Pose.create_from_pq(torch.as_tensor(np.asarray(L["p"][jj], np.float32))[None], torch.as_tensor(np.asarray(L["q"][jj], np.float32))[None]))
+                im = env.render(); im = im[0].cpu().numpy() if torch.is_tensor(im) else np.asarray(im); fr = Image.fromarray(np.asarray(im)[..., :3].astype(np.uint8)); d = ImageDraw.Draw(fr)
+                if r["p_goal"]:
+                    disc(d, r["p_goal"], 0.05, cam, (W, H), (60, 140, 255))
+                ok = r["success"]; d.rectangle([0, 0, W, 26], fill=(18, 20, 24)); d.text((6, 4), f"{names[r['ctrl'] if r.get('ctrl') in names else (a.ctrl if side == 0 else a.ref)]}: {'SUCCESS' if ok else 'FAILURE'}" + (" (ended)" if j >= len(L["q"]) - 1 else ""), font=f2, fill=(120, 225, 150) if ok else (255, 160, 140)); can.paste(fr, (side * (W + 10), 60))
+            wr.append_data(np.asarray(can))
+        for _ in range(4):
+            wr.append_data(np.asarray(can))
+        if k < len(pick) - 1:
+            for _ in range(4):
+                wr.append_data(white)
+        env.close()
+    wr.close(); os.replace(tmp, O / "pairs.mp4"); print(O / "pairs.mp4", len(pick))
+
+
 def mosaic(a):
     O = Path(a.out); paths = [O / f"panel_{i}.mp4" for i in range(9)]; ins = sum([["-i", str(p)] for p in paths], [])
     dur = max(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)], capture_output=True, text=True).stdout or 0) for p in paths)
@@ -103,5 +145,5 @@ def mosaic(a):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("mode"); ap.add_argument("--ctrl"); ap.add_argument("--manifest", default="official"); ap.add_argument("--layout", default="official"); ap.add_argument("--out", required=True); ap.add_argument("--i", type=int); ap.add_argument("--method", default=None)
-    a = ap.parse_args(); dict(select=select, panel=panel, mosaic=mosaic)[a.mode](a)
+    ap = argparse.ArgumentParser(); ap.add_argument("mode"); ap.add_argument("--ctrl"); ap.add_argument("--manifest", default="official"); ap.add_argument("--layout", default="official"); ap.add_argument("--out", required=True); ap.add_argument("--i", type=int); ap.add_argument("--method", default=None); ap.add_argument("--ref", default="base29"); ap.add_argument("--ref-name", dest="ref_name", default=None); ap.add_argument("--family", default=None)
+    a = ap.parse_args(); dict(select=select, panel=panel, mosaic=mosaic, pairs=pairs)[a.mode](a)
