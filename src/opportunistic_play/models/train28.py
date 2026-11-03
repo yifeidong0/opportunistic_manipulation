@@ -135,7 +135,10 @@ def schedule(it, steps, kmax=16):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--objects", default=None); ap.add_argument("--width", type=int, default=768); ap.add_argument("--members", type=int, default=7); ap.add_argument("--batch", type=int, default=192); ap.add_argument("--lr", type=float, default=7e-4); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--legacy-split", action="store_true"); ap.add_argument("--local", action="store_true"); ap.add_argument("--events", action="store_true"); ap.add_argument("--film", action="store_true"); ap.add_argument("--event-weight", type=float, default=0.0); ap.add_argument("--kmax", type=int, default=16); ap.add_argument("--n-fix", dest="n_fix", type=int, default=0, help="fixture slots per state; 0 = the Phase 2.8 single box"); ap.add_argument("--keep-frac", dest="max_ticks", type=float, default=None, help="matched-data ablations: keep this share of the episodes, by hash")
-    a = ap.parse_args(); globals()["LEGACY_SPLIT"] = a.legacy_split; dev = os.environ.get("OPLAY_DEVICE", "cpu"); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed); rng = np.random.default_rng(a.seed)
+    a = ap.parse_args(); globals()["LEGACY_SPLIT"] = a.legacy_split; dev = os.environ.get("OPLAY_DEVICE", "cpu"); out = Path(a.out)
+    if str(os.environ.get("OPLAY_DEVICE", "cpu")).startswith("cuda") and torch.cuda.is_available():                    # leave GPU memory to the desktop: a full GPU stalls other programs
+        torch.cuda.set_per_process_memory_fraction(float(os.environ.get("OPLAY_GPU_FRACTION", "0.55")))
+    out.mkdir(parents=True, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed); rng = np.random.default_rng(a.seed)
     allowed = set(a.objects.split(",")) if a.objects else None
     sp_ = json.loads(split_file().read_text()); sealed = set(sp_["test"]) | set(sp_.get("dev_exposed", []))
     dirs = sorted(p.parent for r in a.roots for p in Path(r).glob("*/*/ds/index.json")); dirs = [d for d in dirs if d.parent.parent.name not in sealed and (allowed is None or d.parent.parent.name in allowed)]

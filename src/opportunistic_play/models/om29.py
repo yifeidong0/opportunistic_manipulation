@@ -263,6 +263,8 @@ def train_q(data, G, obj, out, steps=20000, M=5, width=768, device="cuda", seed=
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--q-steps", dest="q_steps", type=int, default=20000); ap.add_argument("--q-only", dest="q_only", action="store_true"); ap.add_argument("--steps", type=int, default=20000); ap.add_argument("--width", type=int, default=768); ap.add_argument("--members", type=int, default=5); ap.add_argument("--w-rank", type=float, default=0.5); ap.add_argument("--cache", default="results/oplay29/om/cache"); ap.add_argument("--procs", type=int, default=6); ap.add_argument("--max-rows", type=int, default=None)
     a = ap.parse_args(); data, G, obj = load_all(a.roots, a.cache, a.procs); dv = os.environ.get("OPLAY_DEVICE", "cpu")
+    if str(os.environ.get("OPLAY_DEVICE", "cpu")).startswith("cuda") and torch.cuda.is_available():                    # leave GPU memory to the desktop: a full GPU stalls other programs
+        torch.cuda.set_per_process_memory_fraction(float(os.environ.get("OPLAY_GPU_FRACTION", "0.55")))
     if not a.q_only:
         train(data, G, obj, a.out, a.steps, a.members, a.width, device=dv, w_rank=a.w_rank, max_rows=a.max_rows)
     if a.q_steps > 0:
