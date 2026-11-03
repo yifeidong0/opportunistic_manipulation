@@ -77,7 +77,20 @@ class MPC210(MPC29):
         return float(self._comb(e, float(self._pos_err_deg(self._com(m, Rc)[:2]))))
 
     def _err(self, Rc, R_goal):
+        """Orientation part only, unless the simulator oracle is labelling (then the masked error at the last measured state, position included)."""
+        m = getattr(self, "_oracle_m", None)
+        if m is not None:
+            return float(self._goal_err(m(), Rc, R_goal))
         return float(geodesic_deg(Rc, R_goal)) if getattr(self, "mask_R", True) else 0.0
+
+    def _oracle_closed_loop(self, cands, R_goal):
+        """PRIVILEGED DIAGNOSTIC (simulator ranking, never a deployable method): the parent's closed-loop execution of every candidate from the saved
+        state, with the masked goal error (position included) read from the live simulator."""
+        u = self.env.unwrapped; self._oracle_m = u.measure
+        try:
+            return super()._oracle_closed_loop(cands, R_goal)
+        finally:
+            self._oracle_m = None
 
     # ------------------------------------------------------------------ proposals
     def _need(self, m, Rc, R_goal):

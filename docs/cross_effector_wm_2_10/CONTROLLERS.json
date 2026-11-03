@@ -1112,5 +1112,30 @@
   "checkpoint": "results/oplay210/wm/c5w",
   "om": "results/oplay28c/pom/p",
   "desc": "c5w world model + twist-ranked proposals + goal-geometry mix + fixture sweep"
+ },
+ "oracle_tw": {
+  "policy": "oracle",
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "kin": true,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true
+  },
+  "checkpoint": null,
+  "om": null,
+  "desc": "PRIVILEGED UPPER BOUND, not deployable: the c3tw proposal set ranked by executing every proposal in the simulator from the saved state (masked goal error)"
  }
 }
