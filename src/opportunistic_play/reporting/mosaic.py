@@ -90,7 +90,7 @@ def project(X, cam, size, fov=0.85):
     return np.array([w / 2 - k * (d @ l) / z, h / 2 - k * (d @ u) / z])
 
 
-def force_overlay(frame, forces, cam, font, s=2):
+def force_overlay(frame, forces, cam, font, s=2, env_label="step on object"):
     """Measured normal force on the object: arrow ending at the contact point, pointing into the object, labelled in newtons. Robot in orange, fixture in green, nothing without contact. Arrow length grows with the square root of force so light contacts stay visible."""
     im = Image.fromarray(frame); size = im.size; im = im.resize((size[0] * s, size[1] * s), Image.BILINEAR); d = ImageDraw.Draw(im)
     for rec, col, lab in zip(forces or [None, None], (ROBOT_C, STEP_C), ("robot", "step")):
@@ -101,7 +101,7 @@ def force_overlay(frame, forces, cam, font, s=2):
             continue
         L = min(0.14, 0.03 + 0.012 * np.sqrt(F)); a = s * project(x - v / F * L, cam, size); b = s * project(x, cam, size); u = (b - a) / max(np.linalg.norm(b - a), 1e-6); n = np.array([-u[1], u[0]]); d.line([tuple(a), tuple(b - 12 * u)], fill=col, width=7); d.polygon([tuple(b), tuple(b - 24 * u + 12 * n), tuple(b - 24 * u - 12 * n)], fill=col)
         t = f"{F:.0f} N"; p = np.clip(a - np.array([0, 18]) - 26 * u, [10, 10], [im.width - 120, im.height - 100]); bb = d.textbbox(tuple(p), t, font=font); d.rectangle([bb[0] - 4, bb[1] - 3, bb[2] + 4, bb[3] + 3], fill=(18, 20, 24)); d.text(tuple(p), t, font=font, fill=col)
-    x0 = 12; y0 = im.height - 44; d.rectangle([0, y0 - 8, 590, im.height], fill=(18, 20, 24)); d.text((x0, y0), "robot on object", font=font, fill=ROBOT_C); d.text((x0 + 300, y0), "step on object", font=font, fill=STEP_C)
+    x0 = 12; y0 = im.height - 44; d.rectangle([0, y0 - 8, 590, im.height], fill=(18, 20, 24)); d.text((x0, y0), "robot on object", font=font, fill=ROBOT_C); d.text((x0 + 300, y0), env_label, font=font, fill=STEP_C)
     return np.asarray(im)
 
 
@@ -112,7 +112,7 @@ def render_panel(panel, out, W=1280, H=720, forces=None):
     for i, c in enumerate(panel["clips"]):
         e = json.loads(Path(c["file"]).read_text()); t = next(x for x in e["trials"] if x["trial"] == c["trial"]); d = (YCB_MODELS if (YCB_MODELS / c["obj"]).exists() else GSO_MODELS) / c["obj"]; hull = trimesh.load(d / "collision.ply", force="mesh").convex_hull; TH = Thumb(hull, 300); gim = TH.draw(wxyz_to_R(t["q_goal"]).as_matrix()); q = np.array(t["q_hist"]); ve = int(t.get("video_every", 2)); fr = imageio.get_reader(c["video"]); F = [x for x in fr]; fr.close(); L = t.get("contact_log") if forces else None; ff = ImageFont.truetype(FONT, 30); idx = np.linspace(0, len(F) - 1, n_f).round().astype(int); ok = c["ok"]; cap = f"{panel['kind'].upper()} · {short(c['obj'])} · held: {short(c['tool'])}"; st0 = f"{goal_label(c['goal'])} · ep {i + 1:02d}/{max(N, 20)} · {'SUCCESS' if ok else 'FAILURE'}"
         for j in idx:
-            tick = min(len(q) - 1, int(j) * ve); w.append_data(panel_frame(force_overlay(F[j], L[min(len(L) - 1, (int(j) + 1) * ve)], forces, ff) if L else F[j], cap, f"{st0} · tick {tick}", 0, tick, gim, TH.draw(wxyz_to_R(q[tick]).as_matrix()), W, H, font, small, ok)); written += 1
+            tick = min(len(q) - 1, int(j) * ve); w.append_data(panel_frame(force_overlay(F[j], L[min(len(L) - 1, (int(j) + 1) * ve)], c.get("cam", forces), ff, env_label=panel.get("env_label", "step on object")) if L else F[j], cap, f"{st0} · tick {tick}", 0, tick, gim, TH.draw(wxyz_to_R(q[tick]).as_matrix()), W, H, font, small, ok)); written += 1
         rows.append(dict(c, display_frames=n_f, source_frames=len(F), start_frame=written - n_f)); del F
         if i < N - 1:
             for _ in range(WHITE_F):
