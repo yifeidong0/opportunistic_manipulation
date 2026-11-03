@@ -29,8 +29,17 @@ for r in a.roots:
 rng.shuffle(G); G = G[:a.max_groups]; E = {}; ON = {}; n_r = 0
 key = lambda m, c, t: E.setdefault(m, {}).setdefault(c, {}).setdefault(t, [])
 tilt = lambda Rs, R0: np.degrees(np.arccos(np.clip(Rs.inv().apply([0, 0, -1.0]) @ R0.inv().apply([0, 0, -1.0]), -1, 1)))
-for f, i, sc, spec, tool in G:
-    z = dict(np.load(Path(f).parent / f"sc_{i:05d}.npz", allow_pickle=True)); obj = ObjectModel.from_spec(spec); fx = [dict(center=b["center"], half=b["half"], yaw=b["yaw"]) for b in sc["fixtures"]] or None; By = {}
+OBJ = {}
+def geo(A, B):
+    """Geodesic angle (deg) between stacks of rotation matrices."""
+    tr = np.einsum("...ij,...ij->...", A, B); return np.degrees(np.arccos(np.clip((tr - 1) / 2, -1, 1)))
+for gi, (f, i, sc, spec, tool) in enumerate(G):
+    if gi % 50 == 0:
+        print(gi, "of", len(G), "groups", flush=True)
+    key_ = json.dumps(spec, sort_keys=True)
+    if key_ not in OBJ:
+        OBJ[key_] = ObjectModel.from_spec(spec)
+    z = dict(np.load(Path(f).parent / f"sc_{i:05d}.npz", allow_pickle=True)); obj = OBJ[key_]; fx = [dict(center=b["center"], half=b["half"], yaw=b["yaw"]) for b in sc["fixtures"]] or None; By = {}
     for k in z:
         if k.endswith("/cube_q"):
             By.setdefault(tuple(np.round(z[k][0], 3)), []).append(k.split("/")[0])
@@ -38,27 +47,27 @@ for f, i, sc, spec, tool in G:
         J = [j for j in J if len(z[f"{j}/action"]) >= 12][:8]
         if not J:
             continue
-        H = max(len(z[f"{j}/action"]) for j in J); A = np.zeros((len(J), H, 7), np.float32); tp = np.zeros((len(J), 3), np.float32); tR = np.zeros((len(J), 3, 3), np.float32)
+        H = min(max(TK) + 1, max(len(z[f"{j}/action"]) for j in J)); A = np.zeros((len(J), H, 7), np.float32)                # rollouts only as long as the longest reported horizon; tp = np.zeros((len(J), 3), np.float32); tR = np.zeros((len(J), 3, 3), np.float32)
         for n, j in enumerate(J):
-            x = z[f"{j}/action"]; A[n, :len(x)] = x; tp[n] = z[f"{j}/tcp_p"][0]; tR[n] = wxyz_to_R(z[f"{j}/tcp_q"][0]).as_matrix()
+            x = z[f"{j}/action"][:H]; A[n, :len(x)] = x; tp[n] = z[f"{j}/tcp_p"][0]; tR[n] = wxyz_to_R(z[f"{j}/tcp_q"][0]).as_matrix()
         j = J[0]; m0 = dict(p=z[f"{j}/cube_p"][0], q=z[f"{j}/cube_q"][0], v=z[f"{j}/cube_v"][0], w=z[f"{j}/cube_w"][0], tcp_p=z[f"{j}/tcp_p"][0], tcp_q=z[f"{j}/tcp_q"][0], tcp_v=z[f"{j}/tcp_v"][0], tcp_w=z[f"{j}/tcp_w"][0]); RO = {}
         for m, w in W.items():
             w.set_object(obj); w.ensure_effector(tool); ro = w.rollout_core(w.state_from_measure(m0, fx), A, tp, tR); RO[m] = (ro["cube_R"], ro["cube_p"])
         for n, j in enumerate(J):
-            Q = z[f"{j}/cube_q"]; Rt = R.from_quat(Q[:, [1, 2, 3, 0]]); Ct = z[f"{j}/cube_p"] + Rt.apply(np.asarray(obj.hull.center_mass, float)); ti = np.array([tilt(Rt[k], Rt[0]) for k in range(len(Q))])
+            Q = z[f"{j}/cube_q"]; Rt = R.from_quat(Q[:, [1, 2, 3, 0]]); Ct = z[f"{j}/cube_p"] + Rt.apply(np.asarray(obj.hull.center_mass, float)); Mt = Rt.as_matrix(); ti = np.degrees(np.arccos(np.clip(Mt[:, 2, :] @ Mt[0, 2, :], -1, 1)))
             c = "tipped" if ti[-1] > 25 else "fell back" if ti.max() > 20 else ("slid" if np.linalg.norm(Ct[-1, :2] - Ct[0, :2]) > 0.02 else "stayed"); fxc = bool((z[f"{j}/tokens"][:, 2, 0] > 0).any()) if f"{j}/tokens" in z else False; n_r += 1
             for cls in (c, "fixture contact" if fxc else None, "all"):
                 if cls is None:
                     continue
                 for t in TK:
                     if t < len(Q):
-                        key("no motion", cls, t).append((float(np.degrees((Rt[t] * Rt[0].inv()).magnitude())), 100 * float(np.linalg.norm(Ct[t] - Ct[0]))))
+                        key("no motion", cls, t).append((float(geo(Mt[t], Mt[0])), 100 * float(np.linalg.norm(Ct[t] - Ct[0]))))
                         for m in W:
-                            key(m, cls, t).append((float(np.degrees((R.from_matrix(RO[m][0][n, t - 1]) * Rt[t].inv()).magnitude())), 100 * float(np.linalg.norm(RO[m][1][n, t - 1] - Ct[t]))))
+                            key(m, cls, t).append((float(geo(RO[m][0][n, t - 1], Mt[t])), 100 * float(np.linalg.norm(RO[m][1][n, t - 1] - Ct[t]))))
             if c == "tipped":
                 t_true = int(np.argmax(ti > 25))
                 for m in W:
-                    tp_ = np.array([tilt(R.from_matrix(RO[m][0][n, k]), Rt[0]) for k in range(min(H, len(Q) - 1))]); hit = bool((tp_ > 25).any()); ON.setdefault(m, []).append((hit, abs(int(np.argmax(tp_ > 25)) + 1 - t_true) if hit else None))
+                    Pm = RO[m][0][n, :min(H, len(Q) - 1)]; tp_ = np.degrees(np.arccos(np.clip(Pm[:, 2, :] @ Mt[0, 2, :], -1, 1))); hit = bool((tp_ > 25).any()); ON.setdefault(m, []).append((hit, abs(int(np.argmax(tp_ > 25)) + 1 - t_true) if hit else None))
 def st(v):
     """Rotation (deg) and COM position (cm) errors side by side, and the combined error normalised by the task tolerances: rot / 30 deg + pos / 5 cm
     (the same weighting as the planner's masked goal error). A model is preferred only if the combined error falls and neither part rises materially."""
