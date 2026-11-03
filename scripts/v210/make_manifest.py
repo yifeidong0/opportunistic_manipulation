@@ -93,6 +93,10 @@ if __name__ == "__main__":
             name = f"dev_{SHORT[fam]}_{fs}"; tr = cell_trials(name, A, SP["tools"]["train"], fam, fix_pool(fs, "train"), 30, range(16, 26), 0)
             tr += cell_trials(name + "_d", Ad, SP["tools"]["train"], fam, fix_pool(fs, "train"), 10, range(0, 26), 0)
             cells[name] = dict(family=fam, fixtures=fs, target="train+dev", tool="train", trials=tr)
+    elif what == "wrench":                                                     # RQ2 downstream panel: the adaptation tool only, training objects at reserve starts + development objects
+        A = SP["targets"]["train"] + SP["targets"]["dev"]
+        for fam, fs in product(FAM, ("none", "n1", "n2")):
+            name = f"wr_{SHORT[fam]}_{fs}"; cells[name] = dict(family=fam, fixtures=fs, target="train+dev", tool="ycb:042_adjustable_wrench", trials=cell_trials(name, A, ["ycb:042_adjustable_wrench"], fam, fix_pool(fs, "train"), 16, range(16, 26), 0))
     else:
         for ts, ls, fs, fam in product(("train", "test"), ("train", "test"), ("none", "id", "ood"), FAM):
             name = f"o_{ts[:2]}{ls[:2]}_{fs}_{SHORT[fam]}"; pool = None if fs == "none" else SP["fixtures"]["val" if fs == "id" else "ood"]

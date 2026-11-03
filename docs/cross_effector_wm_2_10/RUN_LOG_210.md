@@ -19,3 +19,9 @@ Machine at start: 20 CPU threads, 31 GB RAM (23 GB available), RTX 3080 Laptop 8
 |---|---|---|---|---|
 | `jobs/p210_dev1.txt` | dev panel, 5 controllers, 450 jobs of 4 trials | s1 (7dd9af6) | 17:16 | running |
 | `jobs/p210_play_s1.txt` | RQ2 play A-D seed 1 + validation | s2 (7dd9af6 + play210, train28 edits) | 17:30 | running |
+- 17:28 The user is working in Chrome and asked to mind memory: queues restarted with at most 12-15 simulation jobs and a 9 GB free-memory floor; per-queue caps (play ≤ 6, shadow ≤ 3).
+- 17:30 Shadow decision suite queued (`jobs/p210_shadow_s1.txt`, 119 development trials, 3 decisions each, snapshot s3). GPU: `g210_r0` (RQ2 zero-budget control) finished 17:39; chain `jobs/p210_gpu.txt` (c3, e3, then 12 RQ2 fine-tunes that wait for the play budgets on disk).
+- 17:35 Live page published: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx.
+- 17:37 Paired no-fixture dev manifest (240 trials) queued for base29 and twmf (`jobs/p210_nf1.txt`).
+- 17:42 eval210 now logs joint positions per tick (snapshot s6 onward): videos are exact kinematic replays of counted trials (`scripts/v210/render210.py`), tested on a development trial.
+- 17:45 CEM variants cemx, cemb queued on the dev panel (`jobs/p210_dev2.txt`, snapshot s6).

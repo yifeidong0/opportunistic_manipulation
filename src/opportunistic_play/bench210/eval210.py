@@ -79,7 +79,7 @@ def run_trial(t, C, wm, pom, out_dir, max_actions=300, video_every=0, record=Fal
     pl.set_goal(goal); pl.cf = None; pl.traj = None; pl.reset(); safety = SafetyMonitor(); safety.reset(); agg = aggregate_pairs(m); modes, _ = label_modes(None, agg, m["w"], DT); prev = agg
     reflex = MedianReflex() if C["planner"].get("reflex") == "median" else force_reflex; gate = Gate(goal)
     R_plan = R_goal if R_goal is not None else Rs                                                    # MPC210 replaces it by the measured orientation when the goal has none
-    log = dict(q=[m["q"].round(5).tolist()], p=[m["p"].round(5).tolist()], com=[c0.round(5).tolist()], tcp=[m["tcp_p"].round(5).tolist()], tcpq=[m["tcp_q"].round(5).tolist()], eR=[round(eR0, 2)], ep=[round(ep0, 4)], F=[forces(m)], dec=[], reflex=[])
+    log = dict(q=[m["q"].round(5).tolist()], p=[m["p"].round(5).tolist()], com=[c0.round(5).tolist()], tcp=[m["tcp_p"].round(5).tolist()], tcpq=[m["tcp_q"].round(5).tolist()], eR=[round(eR0, 2)], ep=[round(ep0, 4)], F=[forces(m)], dec=[], reflex=[], qpos=[np.round(m["qpos"], 4).tolist()])
     n_act = 0; first_contact = None; drifted = False; p_start = np.asarray(m["p"], float).copy(); reason = None; frames = []; peak_f = 0.0; plan_time = []; contact_ticks = env_ticks = 0
     while n_act < max_actions and settled:
         t0 = time.time(); acts, info = pl.plan(m, agg, modes, R_plan, (wm.ensure_effector(t["tool"]) if (wm is not None and hasattr(wm, "ensure_effector")) else 0)); plan_time.append(time.time() - t0)
@@ -93,7 +93,7 @@ def run_trial(t, C, wm, pom, out_dir, max_actions=300, video_every=0, record=Fal
                 log["reflex"].append(n_act)
             env.step(torch.as_tensor(np.asarray(a2, np.float32))[None]); n_act += 1
             m = u.measure(); agg = aggregate_pairs(m); modes, _ = label_modes(prev, agg, m["w"], DT); prev = agg; Rc = wxyz_to_R(m["q"]); cc = com(m); eR, ep = goal.errors(cc, Rc)
-            log["q"].append(m["q"].round(5).tolist()); log["p"].append(m["p"].round(5).tolist()); log["com"].append(cc.round(5).tolist()); log["tcp"].append(m["tcp_p"].round(5).tolist()); log["tcpq"].append(m["tcp_q"].round(5).tolist()); log["eR"].append(round(eR, 2)); log["ep"].append(round(ep, 4)); log["F"].append(forces(m))
+            log["q"].append(m["q"].round(5).tolist()); log["p"].append(m["p"].round(5).tolist()); log["com"].append(cc.round(5).tolist()); log["tcp"].append(m["tcp_p"].round(5).tolist()); log["tcpq"].append(m["tcp_q"].round(5).tolist()); log["eR"].append(round(eR, 2)); log["ep"].append(round(ep, 4)); log["F"].append(forces(m)); log["qpos"].append(np.round(m["qpos"], 4).tolist())
             touch = any(c["pair"] == "robot" for c in m["contacts"])
             if first_contact is None and not touch and (np.linalg.norm(np.asarray(m["p"]) - p_start) > 0.015 or geodesic_deg(Rc, Rs) > 8.0):
                 drifted = True
