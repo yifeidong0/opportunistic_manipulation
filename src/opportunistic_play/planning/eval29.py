@@ -10,7 +10,7 @@ from opportunistic_play.planning.eval28 import run_cell
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--cell", required=True); ap.add_argument("--policy", default="pom"); ap.add_argument("--planner-json", default="{}"); ap.add_argument("--checkpoint"); ap.add_argument("--pom"); ap.add_argument("--out", required=True); ap.add_argument("--panels", default="docs/cross_effector_wm_2_9/PANELS.json"); ap.add_argument("--video-every", type=int, default=0); ap.add_argument("--max-actions", type=int, default=300); ap.add_argument("--only", nargs=2, default=None, help="video re-runs: one trial, start number and goal"); ap.add_argument("--render-size", type=int, nargs=2, default=None)
+    ap = argparse.ArgumentParser(); ap.add_argument("--cell", required=True); ap.add_argument("--policy", default="pom"); ap.add_argument("--planner-json", default="{}"); ap.add_argument("--checkpoint"); ap.add_argument("--pom"); ap.add_argument("--out", required=True); ap.add_argument("--panels", default="docs/cross_effector_wm_2_9/PANELS.json"); ap.add_argument("--video-every", type=int, default=0); ap.add_argument("--max-actions", type=int, default=300); ap.add_argument("--only", nargs=2, default=None, help="video re-runs: one trial, start number and goal"); ap.add_argument("--render-size", type=int, nargs=2, default=None); ap.add_argument("--record", type=int, default=0)
     a = ap.parse_args(); c = json.loads(Path(a.panels).read_text())["cells"][a.cell]; wm = pom = None
     if a.pom:
         if (Path(a.pom) / "om.pt").exists():
@@ -27,7 +27,7 @@ def main():
         tr = [t for t in tr if str(t["k"]) == a.only[0] and t["goal"] == a.only[1]]
     if a.video_every:                                                      # rendering only: camera aimed at the start position
         x, y = tr[0]["origin_xy"]; cam = ([x + 0.24, y - 0.42, 0.34], [x, y, 0.03])
-    run_cell(c["asset"], c["tool"], a.out, policy=a.policy, planner=pl, wm=wm, pom=pom, trials=tr, fixtures=fx, no_fixture=fx is None, max_actions=a.max_actions, video_every=a.video_every, verbose=False, cam=cam)
+    run_cell(c["asset"], c["tool"], a.out, policy=a.policy, planner=pl, wm=wm, pom=pom, trials=tr, fixtures=fx, no_fixture=fx is None, max_actions=a.max_actions, video_every=a.video_every, verbose=False, cam=cam, record=a.record)
 
 
 if __name__ == "__main__":

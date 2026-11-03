@@ -1,0 +1,52 @@
+[
+ {
+  "name": "reorient, tipped with a fixture, success",
+  "panel": "B",
+  "cell": "B_test_05_1_2_0",
+  "k": 14,
+  "goal": "reorient",
+  "asset": "SCHOOL_BUS",
+  "tool": "ycb:043_phillips_screwdriver",
+  "n": 2,
+  "ok": true,
+  "n_actions": 122,
+  "candidates": 14
+ },
+ {
+  "name": "yaw 180 with 2-3 fixtures, success",
+  "panel": "B",
+  "cell": "B_test_05_1_2_0",
+  "k": 14,
+  "goal": "yaw180",
+  "asset": "SCHOOL_BUS",
+  "tool": "ycb:043_phillips_screwdriver",
+  "n": 2,
+  "ok": true,
+  "n_actions": 232,
+  "candidates": 21
+ },
+ {
+  "name": "reorient failure, never tips",
+  "panel": "B",
+  "cell": "B_test_07_0_1_0",
+  "k": 14,
+  "goal": "reorient",
+  "asset": "3D_Dollhouse_Sink",
+  "tool": "ycb:043_phillips_screwdriver",
+  "n": 1,
+  "ok": false,
+  "n_actions": 300,
+  "candidates": 36
+ },
+ {
+  "name": "step scene, reorient, success",
+  "panel": "A",
+  "asset": "Little_Big_Planet_3_Plush_Edition",
+  "tool": "ycb:007_tuna_fish_can",
+  "k": 8,
+  "goal": "reorient",
+  "ok": true,
+  "n_actions": 44,
+  "candidates": 114
+ }
+]

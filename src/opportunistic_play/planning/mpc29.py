@@ -43,8 +43,21 @@ class MPC29(MPC28):
             if gain >= float(self.c.get("retry_min", 10.0)) and th_now - best >= float(self.c.get("retry_back", 5.0)):
                 self.retry.append(dict(th=th, gain=gain, n=0)); self.stats["retry_seen"] = self.stats.get("retry_seen", 0) + 1
 
+    def _plan(self, m, agg, modes, R_goal, eff_index=0):
+        n0 = len(self.trace) if self.record else 0
+        out = super()._plan(m, agg, modes, R_goal, eff_index)
+        if self.record and len(self.trace) > n0 and getattr(self, "_viz", None) is not None:      # logging only: what each proposal looked like to the planner at this decision
+            self.trace[-1]["viz"] = self._viz
+        self._viz = None
+        return out
+
     def _score28(self, cands, m, agg, modes, R_goal, eff_index):
         J, A, info = super()._score28(cands, m, agg, modes, R_goal, eff_index)
+        if self.record:
+            ro = getattr(self, "_ro", None); K = len(cands); v = dict(J=[float(x) for x in J], source=[c["meta"].get("source") for c in cands], paths=[[[round(float(u), 4) for u in w[0]] for w in (c["wps"] or [])] for c in cands], n_nav=[int(c["meta"].get("n_nav", 0)) for c in cands])
+            if ro is not None and ro[1].shape[1] == K:                         # world-model rollouts of this decision: goal error per tick (member mean) and predicted end pose
+                v["th_pred"] = [[round(float(x), 1) for x in r] for r in ro[1].mean(0)]; v["end_R"] = [np.round(r, 4).tolist() for r in ro[0]["cube_R"][:, -1]]; v["end_com"] = [np.round(p, 4).tolist() for p in ro[0]["cube_p"][:, -1]]
+            self._viz = v
         R_ = [i for i, c in enumerate(cands) if c["meta"].get("source") == "retry"]
         if R_:                                                                 # measured response outranks prediction, for a bounded number of tries
             lo = float(np.min(J)); J = np.array(J, float); J[R_[int(self.rng.integers(len(R_)))]] = lo - 1.0
