@@ -1,0 +1,35 @@
+{
+ "frozen": true,
+ "frozen_at": "2026-11-03 06:50 CET",
+ "dev_run": "m1",
+ "policy": "pom",
+ "planner": {
+  "candidates": 24,
+  "frac_arc": 0.7,
+  "frac_chain": 0.0,
+  "frac_direct": 0.0,
+  "w_library": 0.0,
+  "w_chain": 0.0,
+  "mem": true,
+  "rising": true,
+  "fly_turn": true,
+  "min_turn": true,
+  "w_time": 0.3,
+  "kin": true,
+  "w_wm": 0.75,
+  "mpc29": true,
+  "reflex": "median",
+  "retry": true
+ },
+ "checkpoint": "results/oplay28c/wm/a",
+ "om": "results/oplay28c/pom/p",
+ "source_commit": "6ec4945 (worktree ../om_locked_29)",
+ "changes_vs_phase28": [
+  "force reflex on the median of 3 control ticks (planner key reflex=median)",
+  "retry: a contact that gained at least 10 deg toward the goal and fell back by 5 deg is tried again with 1.4x and 1.9x the push length or arc, at most 2 tries each, ahead of model scores (planner key retry)",
+  "planner class MPC29 (mpc29=true); with the Phase 2.8 outcome model and no new options it scores like MPC28"
+ ],
+ "models": "Phase 2.8 world model and outcome model, unchanged. Models trained on Phase 2.9 data did not beat them on the development suite: s1 110/157 vs 113/157, s2 111/157 vs 114/157 against Phase 2.8; m1w3 90/122 vs m1 97/122.",
+ "selection": "Best development-suite variant: m1 123/161 against Phase 2.8 117/161 paired (13 wins, 7 losses), not significant. Variants tried on top of m1 (m2, m3, m4, m1w3) all lost to it on paired trials.",
+ "evaluation_subset": "Declared 2026-11-03 06:50 before any panel result was inspected: Panel A complete (288 cells). Panel B test objects start 0 with the first two tools of each object (120 cells), Panel C first tool (45 cells), for both controllers; Panel B training objects start 0 first tool (84 cells) last, if time allows."
+}
