@@ -7,9 +7,24 @@ from scipy.spatial.transform import Rotation as R
 from opportunistic_play.common import wxyz_to_R
 from opportunistic_play.models.wm28 import load_any
 from opportunistic_play.objects import ObjectModel
-ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+"); ap.add_argument("--wm", nargs="+"); ap.add_argument("--out"); ap.add_argument("--max-groups", type=int, default=500); a = ap.parse_args(); dev = os.environ.get("OPLAY_DEVICE", "cpu"); W = {k.split("=")[0]: load_any(k.split("=")[1]).to(dev) for k in a.wm}; rng = np.random.default_rng(29); TK = (5, 10, 15, 20, 30, 45, 60)
+ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+"); ap.add_argument("--wm", nargs="+"); ap.add_argument("--out"); ap.add_argument("--max-groups", type=int, default=500); ap.add_argument("--force-tool", action="store_true", help="diagnostic: the tool follows its logged pose instead of the model's prediction, so only the object is predicted"); a = ap.parse_args(); dev = os.environ.get("OPLAY_DEVICE", "cpu"); W = {k.split("=")[0]: load_any(k.split("=")[1]).to(dev) for k in a.wm}; rng = np.random.default_rng(29); TK = (5, 10, 15, 20, 30, 45, 60)
 for w in W.values():
     w.tcp_mode = "projected"
+import torch
+@torch.no_grad()
+def forced(wm, st0, A, J, z):
+    """Ensemble rollout where the tool state is reset to the logged one after every step (zero after the log ends)."""
+    wm.net.eval(); d = wm.dev; K, H, _ = A.shape; M = wm.n_members; s = {k: v[None].expand(M * K, *v.shape).clone() for k, v in st0.items()}; TP = np.zeros((K, H + 1, 3), np.float32); TR = np.zeros((K, H + 1, 3, 3), np.float32); TV = np.zeros((K, H + 1, 3), np.float32); TW = np.zeros((K, H + 1, 3), np.float32)
+    for n, j in enumerate(J):
+        L = len(z[f"{j}/tcp_p"]); TP[n, :L] = z[f"{j}/tcp_p"]; TP[n, L:] = z[f"{j}/tcp_p"][-1]; Rq = wxyz_to_R(z[f"{j}/tcp_q"]).as_matrix(); TR[n, :L] = Rq; TR[n, L:] = Rq[-1]; TV[n, :L] = z[f"{j}/tcp_v"]; TW[n, :L] = z[f"{j}/tcp_w"]
+    T = lambda x, h: torch.as_tensor(np.tile(x[:, h], (M,) + (1,) * (x.ndim - 2)), device=d)
+    s["tp"], s["tR"], s["tv"], s["tw"] = T(TP, 0), T(TR, 0), T(TV, 0), T(TW, 0); At = torch.as_tensor(A, device=d).repeat(M, 1, 1); cR = []; cp = []
+    for h in range(H):
+        s, _ = wm.step_members(s, At[:, h], hard=True); s["tp"], s["tR"], s["tv"], s["tw"] = T(TP, h + 1), T(TR, h + 1), T(TV, h + 1), T(TW, h + 1); cR.append(s["cR"].reshape(M, K, 3, 3).cpu()); cp.append(s["com"].reshape(M, K, 3).cpu())
+    from opportunistic_play.models import so3
+    cR = torch.stack(cR, 2); cp = torch.stack(cp, 2); return dict(cube_R=so3.mean_rotation(cR, 0).numpy(), cube_p=cp.mean(0).numpy())
+
+
 G = []
 for r in a.roots:
     for f in sorted(glob.glob(f"results/oplay29/play/{r}/*/*/ds/index.json")):
