@@ -1,6 +1,6 @@
 # Phase 2.9 results (live)
 
-Updated 2026-11-03 00:42 CET. Status: data collection running, no closed-loop evaluation of the new method yet. Numbers below are partial and verified from files on disk. Elapsed 1.0 h of 12 h. Nothing changed in the method since the previous update; the decision test below is new.
+Updated 2026-11-03 01:40 CET. Status: data collection running at reduced concurrency, first closed-loop development runs in progress. Elapsed 2.0 h of 12 h. All numbers partial, from files on disk, development data only.
 
 ## Question
 
@@ -13,7 +13,7 @@ Can interaction in diverse passive fixture scenes let a robot with a held tool r
 | Scenes | 0-3 passive boxes, continuous size and pose, `envs/scenes29.py` | One 15 mm step |
 | Interaction data | At each decision 8 proposals simulated from one saved state, the object continues from one outcome, `play/play29.py` | Goal-free play plus 18,774 labelled proposals |
 | Labels | Pose at primitive end and after the tool leaves and the object settles | Primitive end |
-| Outcome model | Stay or tip heads, tip probability, any number of boxes, `models/om29.py`, not trained yet | One rotation head, one box |
+| Outcome model | Stay or tip heads, tip probability, any number of boxes, plus a goal head that scores a proposal for a required rotation, trained on hindsight goals, `models/om29.py` | One rotation head, one box |
 | Planner | Fixture affordances in the pool, cheap outcome filter, second stage over the outcome model, `planning/mpc29.py`, not tuned yet | 24 one-stage candidates |
 | Execution | Force reflex on a 3-tick median | Reflex on each tick |
 
@@ -33,6 +33,10 @@ Proposals simulated from one saved state, on the 3 development objects no model 
 | Random | 30/99 | 34.4 | 118/161 | 22.2 |
 
 The Phase 2.8 world model is no better than random at choosing a tilt in this test. That is the target of the new data.
+
+Goal head trained on the first 8,756 labelled proposals (`results/oplay29/om/oq`), 300 states of the same test: tilt reach 68/129 against Phase 2.8 outcome model 57/129 and random 40/129; yaw reach 197/237 against 200/237 and 181/237. The stay-or-tip heads alone reach 51/129. They predict that a tip happens well (precision 58 % at the base-rate cut, base rate 11 %) and its direction poorly (56 deg error, no-prediction 67 deg), which is why the goal head exists: the goal selects the mode.
+
+Closed loop disagrees so far. Development suite, outcome model with goal head, no world model: 89/148 paired against 110/148 for the Phase 2.8 hybrid, yaw 180 worst at 23/50. That head was trained on goals near reached poses, so it cannot rank progress toward a far goal. A version with far goals is training; hybrids with the world model are running.
 
 ## Results
 

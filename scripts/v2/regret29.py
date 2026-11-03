@@ -80,6 +80,12 @@ for si, (obj, sc, rs, zf) in enumerate(States):
         et = geo(Rg, R2); th_now = float(geo(Rg, Rc)); g_ = np.array([0, 0, -1.0]); a_ = Rc.inv().apply(g_); b_ = Rg.inv().apply(g_); need = np.degrees(np.arctan2(np.linalg.norm(np.cross(a_, b_)), a_ @ b_)); kind = "tilt" if need > 25 else "yaw"; add("random", kind, int(rng.integers(len(rs))), et); add("oracle", kind, int(np.argmin(et)), et)
         for p, o in O.items():
             es = np.stack([geo(Rg, R.from_rotvec(o["rv_stay"][m]) * Rc) for m in range(o["p_tip"].shape[0])]); e2 = np.stack([geo(Rg, R.from_rotvec(o["rv_tip"][m]) * Rc) for m in range(o["p_tip"].shape[0])]); e = (o["p_tip"] * e2 + (1 - o["p_tip"]) * (o["p_move"] * es + (1 - o["p_move"]) * th_now)); add(f"om:{p}", kind, int(np.argmin(e.mean(0))), et); O_e = e.mean(0)
+            if OMS[p].q is not None:
+                oq = OMS[p].predict(obj, tool, Rc, com, ths, pres, fx, R_goal=Rg); eq = oq["e_q"].mean(0); add(f"q:{p}", kind, int(np.argmin(eq)), et); add(f"q+om:{p}", kind, int(np.argmin(eq + 0.5 * e.mean(0))), et)
+                if f"{a.wm[0] if a.wm else ''}#R" in W and len(W[f"{a.wm[0]}#R"]) >= 4:
+                    I_ = sorted(W[f"{a.wm[0]}#R"]); Ew = np.array([geo(Rg, R.from_matrix(W[f"{a.wm[0]}#R"][i])) for i in I_]); z_ = lambda x: (x - x.mean()) / max(x.std(), 1e-6)
+                    for wt in (0.25, 0.5):
+                        add(f"q+wm{wt}:{p}", kind, I_[int(np.argmin(wt * z_(Ew) + (1 - wt) * z_(eq[I_])))], et)
             for bl in a.blend:
                 pm, pw, wt = bl.split("=")[0], bl.split("=")[1], float(bl.split("=")[2])
                 if pm == p and f"{pw}#R" in W and len(W[f"{pw}#R"]) >= 4:

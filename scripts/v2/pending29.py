@@ -18,7 +18,7 @@ def done(l):
     if "train28" in l:
         f = o / "train_state.json"; return f.exists() and '"finished": true' in f.read_text()
     if "om29" in l:
-        f = o / "metrics.json"; return f.exists() and '"finished": true' in f.read_text()
+        f = o / "metrics_final.json"; return f.exists()
     return (o / "eval.json").exists()
 A = sys.argv[1:]; w = None
 if A and A[0] == "--write":
