@@ -43,6 +43,13 @@ class MPC29(MPC28):
             if gain >= float(self.c.get("retry_min", 10.0)) and th_now - best >= float(self.c.get("retry_back", 5.0)):
                 self.retry.append(dict(th=th, gain=gain, n=0)); self.stats["retry_seen"] = self.stats.get("retry_seen", 0) + 1
 
+    def _score28(self, cands, m, agg, modes, R_goal, eff_index):
+        J, A, info = super()._score28(cands, m, agg, modes, R_goal, eff_index)
+        R_ = [i for i, c in enumerate(cands) if c["meta"].get("source") == "retry"]
+        if R_:                                                                 # measured response outranks prediction, for a bounded number of tries
+            lo = float(np.min(J)); J = np.array(J, float); J[R_[int(self.rng.integers(len(R_)))]] = lo - 1.0
+        return J, A, info
+
     def _retry_cands(self, m, Rc, th_now):
         out = []
         for e in sorted(self.retry, key=lambda x: -x["gain"])[:2]:
