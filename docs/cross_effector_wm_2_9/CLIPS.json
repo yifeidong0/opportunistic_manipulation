@@ -1,0 +1,127 @@
+[
+ {
+  "kind": "one fixture helps",
+  "cell": "B_test_07_0_1_0",
+  "k": 14,
+  "goal": "yaw180",
+  "asset": "3D_Dollhouse_Sink",
+  "tool": "ycb:043_phillips_screwdriver",
+  "n_fixtures": 1,
+  "arrangement": "single",
+  "ours29": {
+   "success": true,
+   "t": 207,
+   "th_best": 5.7,
+   "env_ticks": 3,
+   "n_actions": 220
+  },
+  "ours28": {
+   "success": false,
+   "t": null,
+   "th_best": 140.0,
+   "env_ticks": 54,
+   "n_actions": 300
+  },
+  "candidates": 4
+ },
+ {
+  "kind": "several fixtures help",
+  "cell": "B_test_00_1_3_0",
+  "k": 4,
+  "goal": "yaw180",
+  "asset": "Crayola_Crayons_Washable_24_crayons",
+  "tool": "ycb:040_large_marker",
+  "n_fixtures": 3,
+  "arrangement": "corner_block",
+  "ours29": {
+   "success": true,
+   "t": 89,
+   "th_best": 24.8,
+   "env_ticks": 6,
+   "n_actions": 102
+  },
+  "ours28": {
+   "success": false,
+   "t": null,
+   "th_best": 89.4,
+   "env_ticks": 0,
+   "n_actions": 300
+  },
+  "candidates": 14
+ },
+ {
+  "kind": "no fixture, failure",
+  "cell": "B_test_00_1_0_0",
+  "k": 4,
+  "goal": "reorient",
+  "asset": "Crayola_Crayons_Washable_24_crayons",
+  "tool": "ycb:040_large_marker",
+  "n_fixtures": 0,
+  "arrangement": "none",
+  "ours29": {
+   "success": false,
+   "t": null,
+   "th_best": 81.2,
+   "env_ticks": 0,
+   "n_actions": 300
+  },
+  "ours28": {
+   "success": false,
+   "t": null,
+   "th_best": 80.9,
+   "env_ticks": 0,
+   "n_actions": 300
+  },
+  "candidates": 23
+ },
+ {
+  "kind": "fixtures hurt",
+  "cell": "B_test_13_0_2_0",
+  "k": 10,
+  "goal": "yaw180",
+  "asset": "Wooden_ABC_123_Blocks_50_pack",
+  "tool": "ycb:031_spoon",
+  "n_fixtures": 2,
+  "arrangement": "oblique",
+  "ours29": {
+   "success": false,
+   "t": null,
+   "th_best": 105.6,
+   "env_ticks": 250,
+   "n_actions": 300
+  },
+  "ours28": {
+   "success": false,
+   "t": null,
+   "th_best": 105.6,
+   "env_ticks": 250,
+   "n_actions": 300
+  },
+  "candidates": 35
+ },
+ {
+  "kind": "reorient never tips",
+  "cell": "B_test_00_1_1_0",
+  "k": 4,
+  "goal": "reorient",
+  "asset": "Crayola_Crayons_Washable_24_crayons",
+  "tool": "ycb:040_large_marker",
+  "n_fixtures": 1,
+  "arrangement": "single",
+  "ours29": {
+   "success": false,
+   "t": null,
+   "th_best": 89.6,
+   "env_ticks": 0,
+   "n_actions": 300
+  },
+  "ours28": {
+   "success": false,
+   "t": null,
+   "th_best": 48.1,
+   "env_ticks": 2,
+   "n_actions": 300
+  },
+  "candidates": 44
+ }
+]

@@ -54,7 +54,7 @@ def contact_log(m):
 def run_cell(asset, tool, out_dir, policy="sim", starts=(0, 1), goals=("yaw90", "yaw180", "reorient"), planner=None, wm=None, library=None, max_actions=300, video_every=0, seed=0, record=0, verbose=True, split=None, cam=None, pom=None, trials=None, cf=None, deadline=None, traj=None, fixtures=None, no_fixture=False):
     from opportunistic_play.planning.mpc28 import make_planner
     split = split or json.loads(SPLIT.read_text()); out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
-    env = make_env(tool, step=not no_fixture, render=video_every > 0, step_spec=STEP_SPEC, object_spec=object_spec(split, asset), fixtures=fixtures); u = env.unwrapped
+    env = make_env(tool, step=not no_fixture, render=video_every > 0, step_spec=STEP_SPEC, object_spec=object_spec(split, asset), fixtures=fixtures, **({"cam": cam} if cam is not None else {})); u = env.unwrapped
     g = EffectorGeometry(tool); obj = u.obj; mask = g.fixed_aperture is not None
     if wm is not None and hasattr(wm, "set_object"):
         wm.set_object(obj)
