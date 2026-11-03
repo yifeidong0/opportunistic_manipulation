@@ -1,0 +1,140 @@
+{
+ "no motion": {
+  "rot_mean": {
+   "stayed": 5.8,
+   "slid": 20.2,
+   "fell back": 28.3,
+   "tipped": 81.4,
+   "fixture contact": 42.5
+  },
+  "pos_cm_mean": {
+   "stayed": 0.61,
+   "slid": 3.3,
+   "fell back": 2.43,
+   "tipped": 6.49,
+   "fixture contact": 4.06
+  },
+  "comb_mean": {
+   "stayed": 0.316,
+   "slid": 1.333,
+   "fell back": 1.43,
+   "tipped": 4.009,
+   "fixture contact": 2.23
+  }
+ },
+ "a": {
+  "rot_mean": {
+   "stayed": 8.9,
+   "slid": 17.6,
+   "fell back": 29.4,
+   "tipped": 52.8,
+   "fixture contact": 31.3
+  },
+  "pos_cm_mean": {
+   "stayed": 1.24,
+   "slid": 2.33,
+   "fell back": 1.74,
+   "tipped": 3.24,
+   "fixture contact": 2.34
+  },
+  "comb_mean": {
+   "stayed": 0.544,
+   "slid": 1.052,
+   "fell back": 1.33,
+   "tipped": 2.407,
+   "fixture contact": 1.512
+  }
+ },
+ "wf": {
+  "rot_mean": {
+   "stayed": 9.6,
+   "slid": 18.5,
+   "fell back": 31.9,
+   "tipped": 39.9,
+   "fixture contact": 28.3
+  },
+  "pos_cm_mean": {
+   "stayed": 1.0,
+   "slid": 2.11,
+   "fell back": 1.65,
+   "tipped": 3.03,
+   "fixture contact": 2.09
+  },
+  "comb_mean": {
+   "stayed": 0.52,
+   "slid": 1.038,
+   "fell back": 1.393,
+   "tipped": 1.937,
+   "fixture contact": 1.36
+  }
+ },
+ "c3": {
+  "rot_mean": {
+   "stayed": 7.4,
+   "slid": 17.3,
+   "fell back": 29.9,
+   "tipped": 46.9,
+   "fixture contact": 29.7
+  },
+  "pos_cm_mean": {
+   "stayed": 0.93,
+   "slid": 1.94,
+   "fell back": 1.63,
+   "tipped": 2.76,
+   "fixture contact": 1.89
+  },
+  "comb_mean": {
+   "stayed": 0.433,
+   "slid": 0.965,
+   "fell back": 1.322,
+   "tipped": 2.117,
+   "fixture contact": 1.368
+  }
+ },
+ "e3": {
+  "rot_mean": {
+   "stayed": 7.5,
+   "slid": 17.0,
+   "fell back": 29.9,
+   "tipped": 45.9,
+   "fixture contact": 29.3
+  },
+  "pos_cm_mean": {
+   "stayed": 0.97,
+   "slid": 1.96,
+   "fell back": 1.65,
+   "tipped": 2.74,
+   "fixture contact": 1.97
+  },
+  "comb_mean": {
+   "stayed": 0.445,
+   "slid": 0.959,
+   "fell back": 1.328,
+   "tipped": 2.077,
+   "fixture contact": 1.369
+  }
+ },
+ "c4": {
+  "rot_mean": {
+   "stayed": 7.2,
+   "slid": 16.8,
+   "fell back": 29.4,
+   "tipped": 48.1,
+   "fixture contact": 29.0
+  },
+  "pos_cm_mean": {
+   "stayed": 0.9,
+   "slid": 1.94,
+   "fell back": 1.63,
+   "tipped": 2.7,
+   "fixture contact": 1.87
+  },
+  "comb_mean": {
+   "stayed": 0.421,
+   "slid": 0.947,
+   "fell back": 1.305,
+   "tipped": 2.143,
+   "fixture contact": 1.342
+  }
+ }
+}

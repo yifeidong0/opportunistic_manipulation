@@ -56,13 +56,13 @@ def fig_wm():
     f = Path("results/oplay210/wm_err/dev_objects.json")
     if not f.exists():
         skipped.append("wm_error"); return
-    D = json.loads(f.read_text())["table"]; models = [m for m in ("no motion", "a", "wf", "c3", "e3") if m in D]; classes = [c for c in ("stayed", "slid", "fell back", "tipped", "fixture contact") if c in D.get("a", {})]
+    D = json.loads(f.read_text())["table"]; models = [m for m in ("no motion", "a", "wf", "c3", "e3", "c4") if m in D]; classes = [c for c in ("stayed", "slid", "fell back", "tipped", "fixture contact") if c in D.get("a", {})]
     fig, axs = plt.subplots(1, 3, figsize=(11, 3.3)); data = {}
     for ax, (key, lab) in zip(axs, (("rot_mean", "rotation error (deg)"), ("pos_cm_mean", "COM position error (cm)"), ("comb_mean", "combined: rot/30° + pos/5 cm"))):
         w = 0.8 / len(models)
         for j, m in enumerate(models):
-            ys = [D[m].get(c, {}).get("30", {}).get(key, np.nan) for c in classes]; ax.bar(np.arange(len(classes)) - 0.4 + w * (j + 0.5), ys, w * 0.9, color=SLOTS[j] if m != "no motion" else "#b5b3ad", edgecolor=SURF, label={"no motion": "no motion (baseline)", "a": "Phase 2.8 model a (deployed)", "wf": "Phase 2.9 wf", "c3": "c3 (2.10, continuous)", "e3": "e3 (2.10, event heads)"}[m]); data.setdefault(m, {})[key] = dict(zip(classes, ys))
-        ax.set_xticks(range(len(classes))); ax.set_xticklabels(classes, fontsize=8); ax.set_title(lab + ", 30 ticks", fontsize=9, color=INK)
+            ys = [D[m].get(c, {}).get("30", {}).get(key, np.nan) for c in classes]; ax.bar(np.arange(len(classes)) - 0.4 + w * (j + 0.5), ys, w * 0.9, color=SLOTS[j] if m != "no motion" else "#b5b3ad", edgecolor=SURF, label={"no motion": "no motion (baseline)", "a": "Phase 2.8 model a (deployed)", "wf": "Phase 2.9 wf", "c3": "c3 (2.10, continuous)", "e3": "e3 (2.10, event heads)", "c4": "c4 (2.10, + 2.10 play)"}[m]); data.setdefault(m, {})[key] = dict(zip(classes, ys))
+        ax.set_xticks(range(len(classes))); ax.set_xticklabels([c.replace(" ", "\n") for c in classes], fontsize=8); ax.set_title(lab + ", 30 ticks", fontsize=9, color=INK)
     axs[0].legend(frameon=False, fontsize=7.5, loc="upper left"); save(fig, "wm_error", data)
 
 
@@ -99,9 +99,9 @@ def fig_rq2():
     if not f.exists():
         skipped.append("rq2"); return
     D = json.loads(f.read_text())["table"]; B = {"0": 0, "25": 27.5, "75": 82.5, "150": 165}; fig, axs = plt.subplots(1, 2, figsize=(9.5, 3.2)); data = {}
-    for ax, cls in zip(axs, ("all", "tipped")):
+    for ax, cls in zip(axs, ("all", "stayed")):
         for j, arm in enumerate("ABCD"):
-            xs, ys = [0], [D.get("r0", {}).get(cls, {}).get("30", {}).get("comb_mean", np.nan)]
+            xs, ys = [0], [D.get("r0", {}).get(cls, {}).get("30", {}).get("comb_mean", np.nan)]                 # 0 added ticks = the zero-budget control r0 (same fine-tuning steps, base data only)
             for b in ("25", "75", "150"):
                 xs.append(B[b]); ys.append(D.get(f"{arm}{b}", {}).get(cls, {}).get("30", {}).get("comb_mean", np.nan))
             ax.plot(xs, ys, "-o", color=SLOTS[j], lw=2, ms=5, label={"A": "A uniform", "B": "B disagreement", "C": "C + effect/transition novelty", "D": "D + transfer library"}[arm]); data.setdefault(cls, {})[arm] = dict(x=xs, y=ys)
