@@ -29,7 +29,7 @@ class MPC29(MPC28):
             es[i] = np.degrees((R_goal * (R.from_rotvec(o["rv_stay"][i]) * Rc).inv()).magnitude()); et[i] = np.degrees((R_goal * (R.from_rotvec(o["rv_tip"][i]) * Rc).inv()).magnitude())
         e = o["p_tip"] * et + (1 - o["p_tip"]) * (o["p_move"] * es + (1 - o["p_move"]) * th_now)
         if "e_q" in o:                                                        # goal head: the outcome of a push has separate modes, the goal picks one
-            w = float(self.c.get("w_q", 1.0)); e = (1 - w) * e + w * o["e_q"]
+            w = float(self.c.get("w_q", 1.0)); eq = (1 - o["p_reach"]) * o["e_q"] if self.c.get("q_reach", False) else o["e_q"]; e = (1 - w) * e + w * eq
         return e, es, et
 
     def _propose28(self, m, agg, R_goal, Rc, n_cand):
