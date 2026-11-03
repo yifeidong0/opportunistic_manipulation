@@ -58,7 +58,7 @@ class OM29:
     is_om29 = True
 
     def __init__(self, M=5, width=768, depth=3, pw=64):
-        self.cfg = dict(kind="om29", M=M, width=width, depth=depth, pw=pw); self.net = POMNet(M, width, depth, pw, N_PRIM, N_Y, d_fix=D_FIX); self.Tobj = {}; self.Ttool = {}
+        self.cfg = dict(kind="om29", M=M, width=width, depth=depth, pw=pw); self.net = POMNet(M, width, depth, pw, N_PRIM, N_Y, d_fix=D_FIX); self.Tobj = {}; self.Ttool = {}; self.q = None
 
     def tables(self, obj, tool):
         k = getattr(obj, "name", "o")
@@ -69,19 +69,25 @@ class OM29:
         return self.Tobj[k], self.Ttool[tool]
 
     @torch.no_grad()
-    def predict(self, obj, tool, Rc, com, thetas, pres, fx):
-        """World-frame outcome per member: dict of rv_stay, dp_stay, rv_tip, dp_tip (M,K,3), p_move, p_tip, p_lost (M,K), force (K)."""
+    def predict(self, obj, tool, Rc, com, thetas, pres, fx, R_goal=None):
+        """World-frame outcome per member: dict of rv_stay, dp_stay, rv_tip, dp_tip (M,K,3), p_move, p_tip, p_lost (M,K), force (K). With R_goal and a trained goal head also e_q (M,K, deg) and p_reach (M,K)."""
         To, Tt = self.tables(obj, tool); F = [features29(To, Tt, Rc, com, th, p, Rp, fx) for th, (p, Rp) in zip(thetas, pres)]; self.net.eval(); M = self.net.M
         t = lambda i: torch.as_tensor(np.stack([f[i] for f in F]))[None].repeat(M, *([1] * (2 if i == 0 else 3))); Pt = t(0); yt = self.net(Pt, t(1), t(2), t(3)); rv_F = decode_rv(yt[..., :11], Pt).numpy(); y = yt.numpy(); az = np.array([f[4] for f in F]); c, s = np.cos(az), np.sin(az)
         toW = lambda v: np.stack([c * v[..., 0] - s * v[..., 1], s * v[..., 0] + c * v[..., 1], v[..., 2]], -1); sg = lambda x: 1 / (1 + np.exp(-x))
-        return dict(rv_stay=toW(rv_F), dp_stay=toW(y[..., 3:6] * Y_SCALE[3:6]), rv_tip=toW(y[..., 11:14] * 2.0), dp_tip=toW(y[..., 14:17] * 0.1), p_move=sg(y[..., 6]), p_tip=sg(y[..., 17]), p_lost=sg(y[..., 18]), p_env=sg(y[..., 7].mean(0)), force=np.expm1(np.clip(y[..., 8].mean(0), 0, 6)))
+        out = dict(rv_stay=toW(rv_F), dp_stay=toW(y[..., 3:6] * Y_SCALE[3:6]), rv_tip=toW(y[..., 11:14] * 2.0), dp_tip=toW(y[..., 14:17] * 0.1), p_move=sg(y[..., 6]), p_tip=sg(y[..., 17]), p_lost=sg(y[..., 18]), p_env=sg(y[..., 7].mean(0)), force=np.expm1(np.clip(y[..., 8].mean(0), 0, 6)))
+        if R_goal is not None and self.q is not None:
+            rq = (R_goal * Rc.inv()).as_rotvec(); g = torch.as_tensor(np.stack([c * rq[0] + s * rq[1], -s * rq[0] + c * rq[1], np.full(len(c), rq[2]), np.full(len(c), np.linalg.norm(rq))], 1), dtype=torch.float32)[None].repeat(M, 1, 1); self.q.eval(); yq = self.q(torch.cat([Pt, g], -1), t(1), t(2), t(3)).numpy(); out["e_q"] = np.maximum(yq[..., 0], 0.0) * 60.0; out["p_reach"] = sg(yq[..., 1])
+        return out
 
     def save(self, path):
-        path = Path(path); path.mkdir(parents=True, exist_ok=True); tmp = path / "om.pt.tmp"; torch.save(dict(cfg=self.cfg, net={k: v.cpu() for k, v in self.net.state_dict().items()}), tmp); tmp.replace(path / "om.pt"); (path / "config.json").write_text(json.dumps(self.cfg))
+        path = Path(path); path.mkdir(parents=True, exist_ok=True); tmp = path / "om.pt.tmp"; torch.save(dict(cfg=self.cfg, net={k: v.cpu() for k, v in self.net.state_dict().items()}, q=({k: v.cpu() for k, v in self.q.state_dict().items()} if self.q is not None else None)), tmp); tmp.replace(path / "om.pt"); (path / "config.json").write_text(json.dumps(self.cfg))
 
     @classmethod
     def load(cls, path):
-        d = torch.load(Path(path) / "om.pt", map_location="cpu", weights_only=False); c = d["cfg"]; o = cls(c["M"], c["width"], c["depth"], c["pw"]); o.net.load_state_dict(d["net"]); return o
+        d = torch.load(Path(path) / "om.pt", map_location="cpu", weights_only=False); c = d["cfg"]; o = cls(c["M"], c["width"], c["depth"], c["pw"]); o.net.load_state_dict(d["net"])
+        if d.get("q") is not None:
+            o.q = POMNet(c["M"], c.get("q_width", c["width"]), c["depth"], c["pw"], N_PRIM + 4, 2, d_fix=D_FIX); o.q.load_state_dict(d["q"])
+        return o
 
 
 # ---------------------------------------------------------------------- data
@@ -191,6 +197,68 @@ def train(data, G, obj, out, steps=20000, M=5, width=768, batch=256, lr=1e-3, de
     om.net.cpu(); om.save(out); dump_json(dict(log=log, n=n, steps=steps, finished=True), Path(out) / "metrics.json"); return om
 
 
+def train_q(data, G, obj, out, steps=20000, M=5, width=768, device="cuda", seed=0, tau=0.2, lr=1e-3, base=None, max_rows=None):
+    """Goal head: for a proposal and a required rotation, the settled error and the chance of ending within 30 deg. Hindsight goals (settled poses really reached from the same state, with a small yaw shift) give every state tilt goals; one regression cannot do this, since the outcome of a push is several separate modes and the goal picks one of them."""
+    import hashlib
+    from opportunistic_play.models import so3
+    torch.manual_seed(seed); rng = np.random.default_rng(seed); u_, inv = np.unique(G, return_inverse=True); h = np.array([int(hashlib.sha256(g.encode()).hexdigest(), 16) % 10 == 0 for g in u_]); val = h[inv]
+    M_ = {}
+    for i, g in enumerate(inv):
+        M_.setdefault(int(g), []).append(i)
+    Gr = [np.asarray(v) for v in M_.values() if len(v) >= 4]; GT = [g for g in Gr if not val[g[0]]]; GV = [g for g in Gr if val[g[0]]]
+    if max_rows is not None:
+        o_ = np.argsort([hashlib.sha256(str(int(g[0])).encode()).hexdigest() for g in GT]); c_ = np.cumsum([len(GT[i]) for i in o_]); GT = [GT[i] for i in o_[c_ <= max_rows]]
+    print("q states", len(GT), len(GV), flush=True); T = {k: torch.as_tensor(data[k], device=device) for k in ("P", "SO", "ST", "SF")}; R2 = torch.as_tensor(R.from_quat(data["RS"][:, [1, 2, 3, 0]]).as_matrix(), dtype=torch.float32, device=device); R0 = torch.as_tensor(R.from_quat(data["Q0"][:, [1, 2, 3, 0]]).as_matrix(), dtype=torch.float32, device=device); Az = torch.as_tensor(data["AZ"], device=device); RI = torch.as_tensor(R.from_quat(data["QG"][:, [1, 2, 3, 0]]).as_matrix(), dtype=torch.float32, device=device); Tip = data["Y"][:, 17] > 0.5
+    q = POMNet(M, width, 3, 64, N_PRIM + 4, 2, d_fix=D_FIX); q.to(device); opt = torch.optim.Adam(q.parameters(), lr=lr, weight_decay=1e-4); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps); NG, NM = 32, 8
+    def goal_rows(gs):
+        """For each group: NM members and one goal. Returns rows (NG*NM), goal input, true error rad."""
+        rows = []; Rg = []
+        for g in gs:
+            mem = g[rng.integers(0, len(g), NM)]; ti = g[Tip[g]]; u = rng.random(); j = -1
+            if u < 0.3 and len(ti):                                           # a tip that really happened from here
+                j = int(rng.choice(ti))
+            elif u < 0.45:                                                    # any pose reached from here
+                j = int(rng.choice(g))
+            if j >= 0:
+                G_ = R2[j]; d = float(rng.normal(0, 0.35))
+            elif u < 0.8:                                                     # far yaw goal: no proposal reaches it, the ranking is about progress
+                G_ = R0[int(g[0])]; d = float(rng.choice([-1.0, 1.0]) * rng.uniform(0.5, np.pi))
+            else:                                                             # sampling intention, mostly a far tilt
+                G_ = RI[int(g[0])]; d = 0.0
+            c, s = float(np.cos(d)), float(np.sin(d)); Rz = torch.tensor([[c, -s, 0], [s, c, 0], [0, 0, 1.0]], device=device, dtype=torch.float32); rows.append(mem); Rg.append(Rz @ G_)
+            if j >= 0 and j not in mem:
+                rows[-1] = rows[-1].copy(); rows[-1][0] = j
+        rows = np.concatenate(rows); Rg = torch.stack(Rg).repeat_interleave(NM, 0); bt = torch.as_tensor(rows, device=device); rq = so3.log(Rg @ R0[bt].transpose(1, 2)); c, s = torch.cos(Az[bt]), torch.sin(Az[bt]); gi = torch.stack([c * rq[:, 0] + s * rq[:, 1], -s * rq[:, 0] + c * rq[:, 1], rq[:, 2], rq.norm(dim=-1)], 1); et = so3.geodesic(Rg, R2[bt]); return bt, gi, et
+    @torch.no_grad()
+    def ev():
+        q.eval(); res = dict(yaw=[[], []], tilt=[[], []]); rng2 = np.random.default_rng(1); st = rng.bit_generator.state; rng.bit_generator.state = rng2.bit_generator.state
+        for b in np.array_split(np.arange(min(len(GV), 1600)), 20):
+            gs = [GV[i] for i in b]
+            if not gs:
+                continue
+            bt, gi, et = goal_rows(gs); Pq = torch.cat([T["P"][bt], gi], -1)[None].repeat(M, 1, 1); y = q(Pq, T["SO"][bt][None].repeat(M, 1, 1, 1), T["ST"][bt][None].repeat(M, 1, 1, 1), T["SF"][bt][None].repeat(M, 1, 1, 1)).mean(0); e = y[:, 0].reshape(len(gs), NM); et_ = et.reshape(len(gs), NM); pick = e.argmin(1); ar = torch.arange(len(gs), device=device); rg = (et_[ar, pick] - et_.min(1).values); tilt_ = gi[::NM, :2].norm(dim=-1) > 0.45
+            for i in range(len(gs)):
+                k = "tilt" if bool(tilt_[i]) else "yaw"; res[k][0].append(float(rg[i]))
+                if float(et_[i].min()) < 0.5236:
+                    res[k][1].append(float(et_[i, pick[i]]) < 0.5236)
+        rng.bit_generator.state = st; return {k: dict(n=len(v[0]), regret=round(float(np.degrees(np.mean(v[0]))), 1) if v[0] else None, reach=round(float(np.mean(v[1])), 3) if v[1] else None) for k, v in res.items()}
+    t0 = time.time(); log = []
+    for it in range(steps):
+        q.train(); bts = []; L = 0.0; gs = [GT[int(i)] for i in rng.integers(0, len(GT), NG * M)]; bt, gi, et = goal_rows(gs); B = NG * NM; bt = bt.reshape(M, B); gi = gi.reshape(M, B, 4); et = et.reshape(M, B); Pb = torch.cat([T["P"][bt], gi], -1); SOb, STb, SFb = T["SO"][bt], T["ST"][bt], T["SF"][bt]
+        if it % 2:
+            Yd = torch.zeros(M, B, N_Y, device=device); Pb_, SOb, STb, SFb, _ = mirror29(Pb[..., :N_PRIM], SOb, STb, SFb, Yd); gm = gi.clone(); gm[..., [0, 2]] *= -1; Pb = torch.cat([Pb_, gm], -1)
+        y = q(Pb, SOb, STb, SFb); e = y[..., 0] * 1.0; tgt = et / np.radians(60.0); L = Fn.smooth_l1_loss(e, tgt, beta=0.25) + 0.5 * Fn.binary_cross_entropy_with_logits(y[..., 1], (et < 0.5236).float()); eh = e.reshape(M, NG, NM); et2 = et.reshape(M, NG, NM); L = L + 0.5 * -(Fn.softmax(-et2 / tau, -1) * Fn.log_softmax(-eh / (tau / 1.05), -1)).sum(-1).mean()
+        opt.zero_grad(set_to_none=True); L.backward(); torch.nn.utils.clip_grad_norm_(q.parameters(), 5.0); opt.step(); sch.step()
+        if it % 2000 == 0 or it == steps - 1:
+            rec = dict(it=it, loss=float(L), t=round(time.time() - t0), val=ev()); log.append(rec); print(json.dumps(rec), flush=True)
+    om = base or OM29.load(out); om.q = q.cpu(); om.cfg["q_width"] = width; om.save(out); dump_json(dict(log=log, steps=steps), Path(out) / "q_metrics.json"); return om
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=20000); ap.add_argument("--width", type=int, default=768); ap.add_argument("--members", type=int, default=5); ap.add_argument("--w-rank", type=float, default=0.5); ap.add_argument("--cache", default="results/oplay29/om/cache"); ap.add_argument("--procs", type=int, default=6); ap.add_argument("--max-rows", type=int, default=None)
-    a = ap.parse_args(); data, G, obj = load_all(a.roots, a.cache, a.procs); train(data, G, obj, a.out, a.steps, a.members, a.width, device=os.environ.get("OPLAY_DEVICE", "cpu"), w_rank=a.w_rank, max_rows=a.max_rows)
+    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--q-steps", dest="q_steps", type=int, default=20000); ap.add_argument("--q-only", dest="q_only", action="store_true"); ap.add_argument("--steps", type=int, default=20000); ap.add_argument("--width", type=int, default=768); ap.add_argument("--members", type=int, default=5); ap.add_argument("--w-rank", type=float, default=0.5); ap.add_argument("--cache", default="results/oplay29/om/cache"); ap.add_argument("--procs", type=int, default=6); ap.add_argument("--max-rows", type=int, default=None)
+    a = ap.parse_args(); data, G, obj = load_all(a.roots, a.cache, a.procs); dv = os.environ.get("OPLAY_DEVICE", "cpu")
+    if not a.q_only:
+        train(data, G, obj, a.out, a.steps, a.members, a.width, device=dv, w_rank=a.w_rank, max_rows=a.max_rows)
+    if a.q_steps > 0:
+        train_q(data, G, obj, a.out, a.q_steps, a.members, a.width, device=dv, max_rows=a.max_rows)
+    dump_json(dict(finished=True, roots=a.roots), Path(a.out) / "metrics_final.json")

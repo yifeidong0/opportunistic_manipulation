@@ -19,15 +19,18 @@ class MPC29(MPC28):
             w = c["wps"][min(int(c["meta"].get("n_nav", 0)), len(c["wps"]) - 1)]; return (w[0], w[1])
         return [pre(c) for c in cands]
 
-    def _om(self, m, Rc, thetas, pres):
-        com = np.asarray(m["p"], float) + Rc.apply(np.asarray(self.obj.hull.center_mass, float)); return self.pom.predict(self.obj, self.g.eid, Rc, com, thetas, pres, self.step_geom), com
+    def _om(self, m, Rc, thetas, pres, R_goal=None):
+        com = np.asarray(m["p"], float) + Rc.apply(np.asarray(self.obj.hull.center_mass, float)); return self.pom.predict(self.obj, self.g.eid, Rc, com, thetas, pres, self.step_geom, R_goal=R_goal), com
 
     def _settled_err(self, o, Rc, R_goal, th_now):
         """Expected settled goal error per member and candidate (deg): tip, or stay and move, or stay still."""
         M, K = o["p_tip"].shape; es = np.zeros((M, K)); et = np.zeros((M, K))
         for i in range(M):
             es[i] = np.degrees((R_goal * (R.from_rotvec(o["rv_stay"][i]) * Rc).inv()).magnitude()); et[i] = np.degrees((R_goal * (R.from_rotvec(o["rv_tip"][i]) * Rc).inv()).magnitude())
-        return o["p_tip"] * et + (1 - o["p_tip"]) * (o["p_move"] * es + (1 - o["p_move"]) * th_now), es, et
+        e = o["p_tip"] * et + (1 - o["p_tip"]) * (o["p_move"] * es + (1 - o["p_move"]) * th_now)
+        if "e_q" in o:                                                        # goal head: the outcome of a push has separate modes, the goal picks one
+            w = float(self.c.get("w_q", 1.0)); e = (1 - w) * e + w * o["e_q"]
+        return e, es, et
 
     def _propose28(self, m, agg, R_goal, Rc, n_cand):
         lim = int(self.c.get("wait_settle", 0))                               # decide on a resting object: an object still falling is about to be somewhere else. No proposal means hold still for two ticks
@@ -44,18 +47,21 @@ class MPC29(MPC28):
         return out + super()._propose28(m, agg, R_goal, Rc, K - len(out))
 
     def _filters(self, cands, m, R_goal, K):
+        """With a large pool (kin_extra) and pool_keep set: rank by the outcome model first, which is cheap, then let the arm's inverse kinematics take the best that it can carry out. pool_keep random proposals stay in the order, so the model cannot close the search on itself."""
         pk = int(self.c.get("pool_keep", 0))
-        if pk <= K or not getattr(self.pom, "is_om29", False):
+        if pk <= 0 or len(cands) <= K or not getattr(self.pom, "is_om29", False):
             return super()._filters(cands, m, R_goal, K)
-        C = super()._filters(cands, m, R_goal, pk)
-        if len(C) <= K:
-            return C
-        Rc = wxyz_to_R(m["q"]); o, _ = self._om(m, Rc, [c["meta"]["theta"] for c in C], self._pres(C)); th_now = float(geodesic_deg(Rc, R_goal)); e, _, _ = self._settled_err(o, Rc, R_goal, th_now); s = e.mean(0); keep = list(np.argsort(s)[:K - 4]); rest = [i for i in range(len(C)) if i not in keep]; self.rng.shuffle(rest); return [C[int(i)] for i in keep + rest[:4]]
+        Rc = wxyz_to_R(m["q"]); o, _ = self._om(m, Rc, [c["meta"]["theta"] for c in cands], self._pres(cands), R_goal); e, _, _ = self._settled_err(o, Rc, R_goal, float(geodesic_deg(Rc, R_goal))); order = list(np.argsort(e.mean(0))); head = order[:2 * K]; rest = order[2 * K:]; self.rng.shuffle(rest); mix = [int(i) for i in head[:K - pk]] + [int(i) for i in rest[:pk]] + [int(i) for i in head[K - pk:]]
+        return super()._filters([cands[i] for i in mix], m, R_goal, K)
 
     def _score_pom(self, cands, m, R_goal, th_now, Jl, Jv, A, info):
         if not getattr(self.pom, "is_om29", False):
             return super()._score_pom(cands, m, R_goal, th_now, Jl, Jv, A, info)
-        Rc = wxyz_to_R(m["q"]); K = len(cands); o, com = self._om(m, Rc, [c["meta"]["theta"] for c in cands], self._pres(cands)); err, es, et = self._settled_err(o, Rc, R_goal, th_now); M = err.shape[0]
+        Rc = wxyz_to_R(m["q"]); K = len(cands)
+        if "w_wm_tilt" in self.c:                                              # scoring weight from the geometry of the goal: when the gravity direction must change, prediction of a tip matters most
+            from opportunistic_play.planning.mpc28 import tilt_yaw
+            self.c["w_wm"] = float(self.c["w_wm_tilt"]) if float(tilt_yaw(Rc, R_goal)[0][0]) > 15.0 else float(self.c["w_wm_flat"])
+ o, com = self._om(m, Rc, [c["meta"]["theta"] for c in cands], self._pres(cands), R_goal); err, es, et = self._settled_err(o, Rc, R_goal, th_now); M = err.shape[0]
         for i, c in enumerate(cands):
             if "mem_err" in c["meta"]:
                 err[:, i] = np.minimum(err[:, i], float(c["meta"]["mem_err"]) + float(self.c.get("mem_margin", 8.0)))
@@ -82,7 +88,7 @@ class MPC29(MPC28):
                     break
             if not C:
                 continue
-            o2, _ = self._om(m2, R1, [c["meta"]["theta"] for c in C], self._pres(C)); e2, _, _ = self._settled_err(o2, R1, R_goal, th1); best = float(e2.mean(0).min()); v = float(pb) * best + (1 - float(pb)) * th_now; J2[i] = min(J[i], v / 30.0 + float(self.c.get("d2_cost", 0.25)))
+            o2, _ = self._om(m2, R1, [c["meta"]["theta"] for c in C], self._pres(C), R_goal); e2, _, _ = self._settled_err(o2, R1, R_goal, th1); best = float(e2.mean(0).min()); v = float(pb) * best + (1 - float(pb)) * th_now; J2[i] = min(J[i], v / 30.0 + float(self.c.get("d2_cost", 0.25)))
             if J2[i] < J[i] - 1e-6:
                 self.stats["d2_used"] = self.stats.get("d2_used", 0) + 1
         return J2
