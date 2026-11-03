@@ -1,0 +1,1550 @@
+{
+ "A": {
+  "test": {
+   "ours28": {
+    "method": "ours28",
+    "n": 720,
+    "k": 501,
+    "rate": 69.6,
+    "wilson": [
+     66.1,
+     72.8
+    ],
+    "held15": 310,
+    "invalid": 22,
+    "lost": 9,
+    "unsafe": 0,
+    "peak_force_p95": 195.0,
+    "wall_steps": 171.3,
+    "plan_ms": 352.0,
+    "decisions": 5.1,
+    "yaw90": [
+     213,
+     240
+    ],
+    "yaw180": [
+     175,
+     240
+    ],
+    "reorient": [
+     113,
+     240
+    ],
+    "cluster95": [
+     63.5,
+     75.1
+    ]
+   },
+   "sim28": {
+    "method": "sim28",
+    "n": 720,
+    "k": 602,
+    "rate": 83.6,
+    "wilson": [
+     80.7,
+     86.1
+    ],
+    "held15": 398,
+    "invalid": 22,
+    "lost": 4,
+    "unsafe": 0,
+    "peak_force_p95": 202.0,
+    "wall_steps": 137.6,
+    "plan_ms": 2888.0,
+    "decisions": 3.7,
+    "yaw90": [
+     229,
+     240
+    ],
+    "yaw180": [
+     213,
+     240
+    ],
+    "reorient": [
+     160,
+     240
+    ],
+    "cluster95": [
+     79.4,
+     87.6
+    ]
+   },
+   "ours29": {
+    "method": "ours29",
+    "n": 720,
+    "k": 489,
+    "rate": 67.9,
+    "wilson": [
+     64.4,
+     71.2
+    ],
+    "held15": 310,
+    "invalid": 21,
+    "lost": 7,
+    "unsafe": 0,
+    "peak_force_p95": 240.0,
+    "wall_steps": 174.7,
+    "plan_ms": 380.0,
+    "decisions": 5.1,
+    "yaw90": [
+     207,
+     240
+    ],
+    "yaw180": [
+     168,
+     240
+    ],
+    "reorient": [
+     114,
+     240
+    ],
+    "cluster95": [
+     61.7,
+     73.5
+    ],
+    "cells": 120
+   },
+   "ours29_vs_28": {
+    "compare": "ours29 - ours28",
+    "n": 719,
+    "a": 489,
+    "b": 501,
+    "only_a": 31,
+    "only_b": 43,
+    "diff_points": -1.7,
+    "cluster95": [
+     -4.6,
+     1.0
+    ],
+    "yaw90": [
+     207,
+     213,
+     240
+    ],
+    "yaw180": [
+     168,
+     175,
+     240
+    ],
+    "reorient": [
+     114,
+     113,
+     239
+    ]
+   },
+   "per_object": {
+    "3D_Dollhouse_Sink": [
+     39,
+     48,
+     38
+    ],
+    "BUNNY_RATTLE": [
+     26,
+     48,
+     26
+    ],
+    "Crayola_Crayons_Washable_24_crayons": [
+     23,
+     48,
+     25
+    ],
+    "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S": [
+     27,
+     48,
+     26
+    ],
+    "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI": [
+     32,
+     48,
+     35
+    ],
+    "Little_Big_Planet_3_Plush_Edition": [
+     39,
+     48,
+     39
+    ],
+    "Markings_Letter_Holder": [
+     36,
+     48,
+     36
+    ],
+    "Perricone_MD_Chia_Serum": [
+     35,
+     48,
+     34
+    ],
+    "Perricone_MD_No_Bronzer_Bronzer": [
+     31,
+     48,
+     35
+    ],
+    "SCHOOL_BUS": [
+     34,
+     48,
+     35
+    ],
+    "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure": [
+     33,
+     48,
+     31
+    ],
+    "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3": [
+     27,
+     48,
+     29
+    ],
+    "Vtech_Roll_Learn_Turtle": [
+     35,
+     48,
+     37
+    ],
+    "Whey_Protein_Chocolate_12_Packets": [
+     37,
+     48,
+     40
+    ],
+    "Wooden_ABC_123_Blocks_50_pack": [
+     35,
+     48,
+     35
+    ]
+   },
+   "per_tool": {
+    "004_sugar_box": [
+     52,
+     90,
+     55
+    ],
+    "007_tuna_fish_can": [
+     65,
+     90,
+     69
+    ],
+    "013_apple": [
+     75,
+     90,
+     74
+    ],
+    "030_fork": [
+     54,
+     90,
+     58
+    ],
+    "031_spoon": [
+     50,
+     90,
+     54
+    ],
+    "040_large_marker": [
+     67,
+     90,
+     70
+    ],
+    "043_phillips_screwdriver": [
+     53,
+     90,
+     52
+    ],
+    "050_medium_clamp": [
+     73,
+     90,
+     69
+    ]
+   }
+  },
+  "train": {
+   "ours28": {
+    "method": "ours28",
+    "n": 1008,
+    "k": 757,
+    "rate": 75.1,
+    "wilson": [
+     72.3,
+     77.7
+    ],
+    "held15": 480,
+    "invalid": 50,
+    "lost": 12,
+    "unsafe": 0,
+    "peak_force_p95": 215.0,
+    "wall_steps": 155.3,
+    "plan_ms": 475.0,
+    "decisions": 4.7,
+    "yaw90": [
+     286,
+     336
+    ],
+    "yaw180": [
+     265,
+     336
+    ],
+    "reorient": [
+     206,
+     336
+    ],
+    "cluster95": [
+     69.8,
+     80.4
+    ]
+   },
+   "ours29": {
+    "method": "ours29",
+    "n": 1008,
+    "k": 735,
+    "rate": 72.9,
+    "wilson": [
+     70.1,
+     75.6
+    ],
+    "held15": 469,
+    "invalid": 48,
+    "lost": 15,
+    "unsafe": 0,
+    "peak_force_p95": 210.0,
+    "wall_steps": 156.8,
+    "plan_ms": 357.0,
+    "decisions": 4.7,
+    "yaw90": [
+     283,
+     336
+    ],
+    "yaw180": [
+     256,
+     336
+    ],
+    "reorient": [
+     196,
+     336
+    ],
+    "cluster95": [
+     67.2,
+     78.2
+    ],
+    "cells": 168
+   },
+   "ours29_vs_28": {
+    "compare": "ours29 - ours28",
+    "n": 1006,
+    "a": 733,
+    "b": 755,
+    "only_a": 41,
+    "only_b": 63,
+    "diff_points": -2.2,
+    "cluster95": [
+     -4.8,
+     0.3
+    ],
+    "yaw90": [
+     283,
+     286,
+     336
+    ],
+    "yaw180": [
+     256,
+     265,
+     336
+    ],
+    "reorient": [
+     194,
+     204,
+     334
+    ]
+   },
+   "per_object": {
+    "003_cracker_box": [
+     38,
+     48,
+     36
+    ],
+    "008_pudding_box": [
+     28,
+     48,
+     30
+    ],
+    "036_wood_block": [
+     40,
+     48,
+     41
+    ],
+    "061_foam_brick": [
+     35,
+     48,
+     40
+    ],
+    "071_nine_hole_peg_test": [
+     35,
+     48,
+     35
+    ],
+    "073-a_lego_duplo": [
+     32,
+     48,
+     33
+    ],
+    "073-e_lego_duplo": [
+     32,
+     48,
+     34
+    ],
+    "3D_Dollhouse_Swing": [
+     45,
+     48,
+     46
+    ],
+    "BlackBlack_Nintendo_3DSXL": [
+     40,
+     48,
+     39
+    ],
+    "COAST_GUARD_BOAT": [
+     28,
+     48,
+     29
+    ],
+    "Circo_Fish_Toothbrush_Holder_14995988": [
+     32,
+     48,
+     32
+    ],
+    "Ecoforms_Plant_Container_QP_Turquoise": [
+     35,
+     48,
+     35
+    ],
+    "Great_Dinos_Triceratops_Toy": [
+     43,
+     48,
+     45
+    ],
+    "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure": [
+     35,
+     48,
+     37
+    ],
+    "Lego_Friends_Mia": [
+     35,
+     48,
+     34
+    ],
+    "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor": [
+     27,
+     48,
+     33
+    ],
+    "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count": [
+     36,
+     48,
+     39
+    ],
+    "Perricone_MD_Cold_Plasma_Body": [
+     42,
+     48,
+     39
+    ],
+    "Schleich_African_Black_Rhino": [
+     41,
+     48,
+     41
+    ],
+    "Thomas_Friends_Woodan_Railway_Henry": [
+     29,
+     48,
+     31
+    ],
+    "Wrigley_Orbit_Mint_Variety_18_Count": [
+     27,
+     48,
+     28
+    ]
+   },
+   "per_tool": {
+    "004_sugar_box": [
+     74,
+     126,
+     77
+    ],
+    "007_tuna_fish_can": [
+     98,
+     126,
+     100
+    ],
+    "013_apple": [
+     111,
+     126,
+     114
+    ],
+    "030_fork": [
+     84,
+     126,
+     82
+    ],
+    "031_spoon": [
+     87,
+     126,
+     87
+    ],
+    "040_large_marker": [
+     97,
+     126,
+     102
+    ],
+    "043_phillips_screwdriver": [
+     76,
+     126,
+     83
+    ],
+    "050_medium_clamp": [
+     108,
+     126,
+     112
+    ]
+   }
+  }
+ },
+ "B": {
+  "test": {
+   "ours29_nall": {
+    "method": "ours29",
+    "n": 346,
+    "k": 204,
+    "rate": 59.0,
+    "wilson": [
+     53.7,
+     64.0
+    ],
+    "held15": 116,
+    "invalid": 14,
+    "lost": 6,
+    "unsafe": 0,
+    "peak_force_p95": 285.0,
+    "wall_steps": 192.4,
+    "plan_ms": 387.0,
+    "decisions": 5.8,
+    "yaw90": [
+     91,
+     113
+    ],
+    "yaw180": [
+     62,
+     114
+    ],
+    "reorient": [
+     51,
+     119
+    ],
+    "cluster95": [
+     50.3,
+     67.0
+    ]
+   },
+   "ours29_n0": {
+    "method": "ours29",
+    "n": 85,
+    "k": 62,
+    "rate": 72.9,
+    "wilson": [
+     62.7,
+     81.2
+    ],
+    "held15": 39,
+    "invalid": 5,
+    "lost": 1,
+    "unsafe": 0,
+    "peak_force_p95": 230.0,
+    "wall_steps": 157.6,
+    "plan_ms": 336.0,
+    "decisions": 4.8,
+    "yaw90": [
+     25,
+     27
+    ],
+    "yaw180": [
+     21,
+     28
+    ],
+    "reorient": [
+     16,
+     30
+    ],
+    "cluster95": [
+     59.8,
+     85.2
+    ]
+   },
+   "ours29_n1": {
+    "method": "ours29",
+    "n": 86,
+    "k": 60,
+    "rate": 69.8,
+    "wilson": [
+     59.4,
+     78.5
+    ],
+    "held15": 41,
+    "invalid": 4,
+    "lost": 2,
+    "unsafe": 0,
+    "peak_force_p95": 250.0,
+    "wall_steps": 170.0,
+    "plan_ms": 352.0,
+    "decisions": 4.9,
+    "yaw90": [
+     25,
+     28
+    ],
+    "yaw180": [
+     20,
+     28
+    ],
+    "reorient": [
+     15,
+     30
+    ],
+    "cluster95": [
+     54.9,
+     83.7
+    ]
+   },
+   "ours29_n2": {
+    "method": "ours29",
+    "n": 87,
+    "k": 49,
+    "rate": 56.3,
+    "wilson": [
+     45.9,
+     66.3
+    ],
+    "held15": 27,
+    "invalid": 3,
+    "lost": 2,
+    "unsafe": 0,
+    "peak_force_p95": 285.0,
+    "wall_steps": 202.1,
+    "plan_ms": 422.0,
+    "decisions": 6.0,
+    "yaw90": [
+     24,
+     29
+    ],
+    "yaw180": [
+     14,
+     28
+    ],
+    "reorient": [
+     11,
+     30
+    ],
+    "cluster95": [
+     43.9,
+     68.2
+    ]
+   },
+   "ours29_n3": {
+    "method": "ours29",
+    "n": 88,
+    "k": 33,
+    "rate": 37.5,
+    "wilson": [
+     28.1,
+     47.9
+    ],
+    "held15": 9,
+    "invalid": 2,
+    "lost": 1,
+    "unsafe": 0,
+    "peak_force_p95": 321.0,
+    "wall_steps": 238.4,
+    "plan_ms": 437.0,
+    "decisions": 7.3,
+    "yaw90": [
+     17,
+     29
+    ],
+    "yaw180": [
+     7,
+     30
+    ],
+    "reorient": [
+     9,
+     29
+    ],
+    "cluster95": [
+     25.3,
+     50.0
+    ]
+   },
+   "ours28_nall": {
+    "method": "ours28",
+    "n": 573,
+    "k": 316,
+    "rate": 55.1,
+    "wilson": [
+     51.1,
+     59.2
+    ],
+    "held15": 168,
+    "invalid": 21,
+    "lost": 7,
+    "unsafe": 1,
+    "peak_force_p95": 284.0,
+    "wall_steps": 198.3,
+    "plan_ms": 481.0,
+    "decisions": 5.9,
+    "yaw90": [
+     146,
+     188
+    ],
+    "yaw180": [
+     88,
+     189
+    ],
+    "reorient": [
+     82,
+     196
+    ],
+    "cluster95": [
+     46.9,
+     62.7
+    ]
+   },
+   "ours28_n0": {
+    "method": "ours28",
+    "n": 147,
+    "k": 101,
+    "rate": 68.7,
+    "wilson": [
+     60.8,
+     75.6
+    ],
+    "held15": 60,
+    "invalid": 6,
+    "lost": 2,
+    "unsafe": 0,
+    "peak_force_p95": 204.0,
+    "wall_steps": 164.1,
+    "plan_ms": 430.0,
+    "decisions": 5.2,
+    "yaw90": [
+     40,
+     47
+    ],
+    "yaw180": [
+     36,
+     49
+    ],
+    "reorient": [
+     25,
+     51
+    ],
+    "cluster95": [
+     57.1,
+     80.0
+    ]
+   },
+   "ours28_n1": {
+    "method": "ours28",
+    "n": 142,
+    "k": 92,
+    "rate": 64.8,
+    "wilson": [
+     56.6,
+     72.2
+    ],
+    "held15": 57,
+    "invalid": 8,
+    "lost": 2,
+    "unsafe": 0,
+    "peak_force_p95": 213.0,
+    "wall_steps": 177.2,
+    "plan_ms": 441.0,
+    "decisions": 5.0,
+    "yaw90": [
+     41,
+     46
+    ],
+    "yaw180": [
+     27,
+     46
+    ],
+    "reorient": [
+     24,
+     50
+    ],
+    "cluster95": [
+     54.2,
+     75.2
+    ]
+   },
+   "ours28_n2": {
+    "method": "ours28",
+    "n": 142,
+    "k": 69,
+    "rate": 48.6,
+    "wilson": [
+     40.5,
+     56.7
+    ],
+    "held15": 33,
+    "invalid": 5,
+    "lost": 2,
+    "unsafe": 1,
+    "peak_force_p95": 335.0,
+    "wall_steps": 210.5,
+    "plan_ms": 485.0,
+    "decisions": 6.0,
+    "yaw90": [
+     34,
+     48
+    ],
+    "yaw180": [
+     18,
+     46
+    ],
+    "reorient": [
+     17,
+     48
+    ],
+    "cluster95": [
+     38.0,
+     60.5
+    ]
+   },
+   "ours28_n3": {
+    "method": "ours28",
+    "n": 142,
+    "k": 54,
+    "rate": 38.0,
+    "wilson": [
+     30.5,
+     46.2
+    ],
+    "held15": 18,
+    "invalid": 2,
+    "lost": 1,
+    "unsafe": 0,
+    "peak_force_p95": 331.0,
+    "wall_steps": 242.7,
+    "plan_ms": 568.0,
+    "decisions": 7.6,
+    "yaw90": [
+     31,
+     47
+    ],
+    "yaw180": [
+     7,
+     48
+    ],
+    "reorient": [
+     16,
+     47
+    ],
+    "cluster95": [
+     28.0,
+     48.4
+    ]
+   },
+   "pair_nall": {
+    "compare": "ours29 - ours28",
+    "n": 345,
+    "a": 204,
+    "b": 196,
+    "only_a": 24,
+    "only_b": 16,
+    "diff_points": 2.3,
+    "cluster95": [
+     -0.9,
+     5.5
+    ],
+    "yaw90": [
+     91,
+     91,
+     113
+    ],
+    "yaw180": [
+     62,
+     57,
+     113
+    ],
+    "reorient": [
+     51,
+     48,
+     119
+    ]
+   },
+   "pair_n0": {
+    "compare": "ours29 - ours28",
+    "n": 85,
+    "a": 62,
+    "b": 61,
+    "only_a": 3,
+    "only_b": 2,
+    "diff_points": 1.2,
+    "cluster95": [
+     -7.9,
+     8.2
+    ],
+    "yaw90": [
+     25,
+     24,
+     27
+    ],
+    "yaw180": [
+     21,
+     22,
+     28
+    ],
+    "reorient": [
+     16,
+     15,
+     30
+    ]
+   },
+   "pair_n1": {
+    "compare": "ours29 - ours28",
+    "n": 86,
+    "a": 60,
+    "b": 58,
+    "only_a": 4,
+    "only_b": 2,
+    "diff_points": 2.3,
+    "cluster95": [
+     -3.6,
+     9.1
+    ],
+    "yaw90": [
+     25,
+     25,
+     28
+    ],
+    "yaw180": [
+     20,
+     19,
+     28
+    ],
+    "reorient": [
+     15,
+     14,
+     30
+    ]
+   },
+   "pair_n2": {
+    "compare": "ours29 - ours28",
+    "n": 86,
+    "a": 49,
+    "b": 44,
+    "only_a": 10,
+    "only_b": 5,
+    "diff_points": 5.8,
+    "cluster95": [
+     -6.2,
+     18.8
+    ],
+    "yaw90": [
+     24,
+     22,
+     29
+    ],
+    "yaw180": [
+     14,
+     12,
+     27
+    ],
+    "reorient": [
+     11,
+     10,
+     30
+    ]
+   },
+   "pair_n3": {
+    "compare": "ours29 - ours28",
+    "n": 88,
+    "a": 33,
+    "b": 33,
+    "only_a": 7,
+    "only_b": 7,
+    "diff_points": 0.0,
+    "cluster95": [
+     -9.3,
+     10.6
+    ],
+    "yaw90": [
+     17,
+     20,
+     29
+    ],
+    "yaw180": [
+     7,
+     4,
+     30
+    ],
+    "reorient": [
+     9,
+     9,
+     29
+    ]
+   },
+   "ours29_equal_weight": 59.1
+  },
+  "train": {
+   "ours29_nall": {
+    "method": "ours29",
+    "n": 107,
+    "k": 65,
+    "rate": 60.7,
+    "wilson": [
+     51.3,
+     69.5
+    ],
+    "held15": 37,
+    "invalid": 1,
+    "lost": 2,
+    "unsafe": 0,
+    "peak_force_p95": 235.0,
+    "wall_steps": 184.6,
+    "plan_ms": 329.0,
+    "decisions": 5.4,
+    "yaw90": [
+     33,
+     36
+    ],
+    "yaw180": [
+     22,
+     35
+    ],
+    "reorient": [
+     10,
+     36
+    ],
+    "cluster95": [
+     54.0,
+     66.7
+    ]
+   },
+   "ours29_n0": {
+    "method": "ours29",
+    "n": 36,
+    "k": 22,
+    "rate": 61.1,
+    "wilson": [
+     44.9,
+     75.2
+    ],
+    "held15": 15,
+    "invalid": 0,
+    "lost": 1,
+    "unsafe": 0,
+    "peak_force_p95": 223.0,
+    "wall_steps": 167.3,
+    "plan_ms": 287.0,
+    "decisions": 5.2,
+    "yaw90": [
+     11,
+     12
+    ],
+    "yaw180": [
+     8,
+     12
+    ],
+    "reorient": [
+     3,
+     12
+    ],
+    "cluster95": [
+     52.8,
+     66.7
+    ]
+   },
+   "ours29_n1": {
+    "method": "ours29",
+    "n": 26,
+    "k": 18,
+    "rate": 69.2,
+    "wilson": [
+     50.0,
+     83.5
+    ],
+    "held15": 12,
+    "invalid": 1,
+    "lost": 0,
+    "unsafe": 0,
+    "peak_force_p95": 196.0,
+    "wall_steps": 174.2,
+    "plan_ms": 278.0,
+    "decisions": 4.8,
+    "yaw90": [
+     9,
+     9
+    ],
+    "yaw180": [
+     6,
+     8
+    ],
+    "reorient": [
+     3,
+     9
+    ],
+    "cluster95": [
+     56.5,
+     81.5
+    ]
+   },
+   "ours29_n2": {
+    "method": "ours29",
+    "n": 27,
+    "k": 13,
+    "rate": 48.1,
+    "wilson": [
+     30.7,
+     66.0
+    ],
+    "held15": 5,
+    "invalid": 0,
+    "lost": 1,
+    "unsafe": 0,
+    "peak_force_p95": 273.0,
+    "wall_steps": 207.1,
+    "plan_ms": 335.0,
+    "decisions": 5.5,
+    "yaw90": [
+     7,
+     9
+    ],
+    "yaw180": [
+     3,
+     9
+    ],
+    "reorient": [
+     3,
+     9
+    ],
+    "cluster95": [
+     29.6,
+     66.7
+    ]
+   },
+   "ours29_n3": {
+    "method": "ours29",
+    "n": 18,
+    "k": 12,
+    "rate": 66.7,
+    "wilson": [
+     43.7,
+     83.7
+    ],
+    "held15": 5,
+    "invalid": 0,
+    "lost": 0,
+    "unsafe": 0,
+    "peak_force_p95": 197.0,
+    "wall_steps": 200.6,
+    "plan_ms": 478.0,
+    "decisions": 6.2,
+    "yaw90": [
+     6,
+     6
+    ],
+    "yaw180": [
+     5,
+     6
+    ],
+    "reorient": [
+     1,
+     6
+    ],
+    "cluster95": [
+     50.0,
+     83.3
+    ]
+   },
+   "ours29_equal_weight": 61.3
+  }
+ },
+ "C": {
+  "test": {
+   "ours29_nall": {
+    "method": "ours29",
+    "n": 129,
+    "k": 81,
+    "rate": 62.8,
+    "wilson": [
+     54.2,
+     70.6
+    ],
+    "held15": 51,
+    "invalid": 6,
+    "lost": 3,
+    "unsafe": 0,
+    "peak_force_p95": 285.0,
+    "wall_steps": 184.6,
+    "plan_ms": 408.0,
+    "decisions": 5.6,
+    "yaw90": [
+     39,
+     44
+    ],
+    "yaw180": [
+     24,
+     41
+    ],
+    "reorient": [
+     18,
+     44
+    ],
+    "cluster95": [
+     49.2,
+     75.8
+    ]
+   },
+   "ours29_n1": {
+    "method": "ours29",
+    "n": 43,
+    "k": 31,
+    "rate": 72.1,
+    "wilson": [
+     57.3,
+     83.3
+    ],
+    "held15": 20,
+    "invalid": 2,
+    "lost": 1,
+    "unsafe": 0,
+    "peak_force_p95": 203.0,
+    "wall_steps": 154.2,
+    "plan_ms": 399.0,
+    "decisions": 4.7,
+    "yaw90": [
+     14,
+     15
+    ],
+    "yaw180": [
+     10,
+     13
+    ],
+    "reorient": [
+     7,
+     15
+    ],
+    "cluster95": [
+     55.6,
+     86.0
+    ]
+   },
+   "ours29_n2": {
+    "method": "ours29",
+    "n": 43,
+    "k": 28,
+    "rate": 65.1,
+    "wilson": [
+     50.2,
+     77.6
+    ],
+    "held15": 16,
+    "invalid": 2,
+    "lost": 1,
+    "unsafe": 0,
+    "peak_force_p95": 260.0,
+    "wall_steps": 177.7,
+    "plan_ms": 362.0,
+    "decisions": 5.3,
+    "yaw90": [
+     14,
+     15
+    ],
+    "yaw180": [
+     8,
+     14
+    ],
+    "reorient": [
+     6,
+     14
+    ],
+    "cluster95": [
+     51.2,
+     79.5
+    ]
+   },
+   "ours29_n3": {
+    "method": "ours29",
+    "n": 43,
+    "k": 22,
+    "rate": 51.2,
+    "wilson": [
+     36.8,
+     65.4
+    ],
+    "held15": 15,
+    "invalid": 2,
+    "lost": 1,
+    "unsafe": 0,
+    "peak_force_p95": 366.0,
+    "wall_steps": 221.9,
+    "plan_ms": 462.0,
+    "decisions": 6.8,
+    "yaw90": [
+     11,
+     14
+    ],
+    "yaw180": [
+     6,
+     14
+    ],
+    "reorient": [
+     5,
+     15
+    ],
+    "cluster95": [
+     32.6,
+     69.0
+    ]
+   },
+   "ours28_nall": {
+    "method": "ours28",
+    "n": 129,
+    "k": 79,
+    "rate": 61.2,
+    "wilson": [
+     52.6,
+     69.2
+    ],
+    "held15": 50,
+    "invalid": 6,
+    "lost": 5,
+    "unsafe": 0,
+    "peak_force_p95": 289.0,
+    "wall_steps": 186.2,
+    "plan_ms": 374.0,
+    "decisions": 5.8,
+    "yaw90": [
+     38,
+     44
+    ],
+    "yaw180": [
+     24,
+     41
+    ],
+    "reorient": [
+     17,
+     44
+    ],
+    "cluster95": [
+     47.3,
+     74.0
+    ]
+   },
+   "ours28_n1": {
+    "method": "ours28",
+    "n": 43,
+    "k": 30,
+    "rate": 69.8,
+    "wilson": [
+     54.9,
+     81.4
+    ],
+    "held15": 23,
+    "invalid": 2,
+    "lost": 2,
+    "unsafe": 0,
+    "peak_force_p95": 291.0,
+    "wall_steps": 156.0,
+    "plan_ms": 345.0,
+    "decisions": 4.7,
+    "yaw90": [
+     14,
+     15
+    ],
+    "yaw180": [
+     9,
+     13
+    ],
+    "reorient": [
+     7,
+     15
+    ],
+    "cluster95": [
+     54.8,
+     82.2
+    ]
+   },
+   "ours28_n2": {
+    "method": "ours28",
+    "n": 43,
+    "k": 28,
+    "rate": 65.1,
+    "wilson": [
+     50.2,
+     77.6
+    ],
+    "held15": 14,
+    "invalid": 2,
+    "lost": 2,
+    "unsafe": 0,
+    "peak_force_p95": 242.0,
+    "wall_steps": 181.6,
+    "plan_ms": 365.0,
+    "decisions": 5.6,
+    "yaw90": [
+     14,
+     15
+    ],
+    "yaw180": [
+     8,
+     14
+    ],
+    "reorient": [
+     6,
+     14
+    ],
+    "cluster95": [
+     51.2,
+     78.6
+    ]
+   },
+   "ours28_n3": {
+    "method": "ours28",
+    "n": 43,
+    "k": 21,
+    "rate": 48.8,
+    "wilson": [
+     34.6,
+     63.2
+    ],
+    "held15": 13,
+    "invalid": 2,
+    "lost": 1,
+    "unsafe": 0,
+    "peak_force_p95": 323.0,
+    "wall_steps": 220.9,
+    "plan_ms": 414.0,
+    "decisions": 7.2,
+    "yaw90": [
+     10,
+     14
+    ],
+    "yaw180": [
+     7,
+     14
+    ],
+    "reorient": [
+     4,
+     15
+    ],
+    "cluster95": [
+     31.0,
+     66.7
+    ]
+   },
+   "pair_nall": {
+    "compare": "ours29 - ours28",
+    "n": 129,
+    "a": 81,
+    "b": 79,
+    "only_a": 4,
+    "only_b": 2,
+    "diff_points": 1.6,
+    "cluster95": [
+     -2.3,
+     6.2
+    ],
+    "yaw90": [
+     39,
+     38,
+     44
+    ],
+    "yaw180": [
+     24,
+     24,
+     41
+    ],
+    "reorient": [
+     18,
+     17,
+     44
+    ]
+   },
+   "pair_n1": {
+    "compare": "ours29 - ours28",
+    "n": 43,
+    "a": 31,
+    "b": 30,
+    "only_a": 2,
+    "only_b": 1,
+    "diff_points": 2.3,
+    "cluster95": [
+     -4.8,
+     11.1
+    ],
+    "yaw90": [
+     14,
+     14,
+     15
+    ],
+    "yaw180": [
+     10,
+     9,
+     13
+    ],
+    "reorient": [
+     7,
+     7,
+     15
+    ]
+   },
+   "pair_n2": {
+    "compare": "ours29 - ours28",
+    "n": 43,
+    "a": 28,
+    "b": 28,
+    "only_a": 0,
+    "only_b": 0,
+    "diff_points": 0.0,
+    "cluster95": [
+     0.0,
+     0.0
+    ],
+    "yaw90": [
+     14,
+     14,
+     15
+    ],
+    "yaw180": [
+     8,
+     8,
+     14
+    ],
+    "reorient": [
+     6,
+     6,
+     14
+    ]
+   },
+   "pair_n3": {
+    "compare": "ours29 - ours28",
+    "n": 43,
+    "a": 22,
+    "b": 21,
+    "only_a": 2,
+    "only_b": 1,
+    "diff_points": 2.3,
+    "cluster95": [
+     -4.8,
+     9.5
+    ],
+    "yaw90": [
+     11,
+     10,
+     14
+    ],
+    "yaw180": [
+     6,
+     7,
+     14
+    ],
+    "reorient": [
+     5,
+     4,
+     15
+    ]
+   }
+  }
+ }
+}

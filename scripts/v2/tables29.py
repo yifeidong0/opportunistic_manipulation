@@ -51,7 +51,7 @@ for s in ("test", "train"):
     R["A"].setdefault(s, {})["ours28"] = summ(R28[s], "ours28", clA)
     if s == "test":
         R["A"][s]["sim28"] = summ(S28[s], "sim28", clA)
-    for m in ("ours29", "w29", "o29", "rand29", "sim29"):
+    for m in ("ours29", "rm29", "w29", "o29", "rand29", "sim29"):
         T = trials(f"results/oplay29/final/A/{m}/{s}/*/*/eval.json")
         if T:
             R["A"][s][m] = summ(T, m, clA); R["A"][s][m]["cells"] = len(glob.glob(f"results/oplay29/final/A/{m}/{s}/*/*/eval.json")); R["A"][s][f"{m}_vs_28"] = pair(T, R28[s], f"{m} - ours28", clA)
