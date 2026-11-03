@@ -16,19 +16,31 @@ h1{font-size:2rem;line-height:1.2;margin:.2em 0;text-wrap:balance}h2{font-size:1
 <div class="eye">Simulation · live progress, partial results</div>
 <h1>Fixture-Diverse Reorientation</h1>
 <p>Can a robot arm holding a tool learn to tip and reorient objects it has never seen, using walls, steps and blocks around them, with no scripted solution? The bar is above 80 % on 21 training objects and 15 test objects, in the benchmark of the previous stage.</p>
-<p class="live"><b>Status 2026-11-03 03:05 CET, 3.3 h of 12 h.</b> Collecting data and testing variants on development objects. The test objects have not been run. No new method beats the previous stage yet. Every number here is partial and may change.</p>
+<p class="live"><b>Status 2026-11-03 03:37 CET, 3.9 h of 12 h.</b> Collecting data and testing variants on development objects. The test objects have not been run. No new method beats the previous stage yet. Every number here is partial and may change.</p>
 
 <h2>The bar</h2>
 <div class="tbl"><table><tr><th>Split</th><th>Previous stage (2.8)</th><th>Needed</th><th>Reorient, previous stage</th><th>Reorient target</th></tr>
 <tr><td>Training, 21 objects</td><td class="n">757/1008 (75.1 %)</td><td class="n">807/1008</td><td class="n">206/336 (61.3 %)</td><td class="n">75 %</td></tr>
 <tr><td>Test, 15 objects</td><td class="n">501/720 (69.6 %)</td><td class="n">577/720</td><td class="n">113/240 (47.1 %)</td><td class="n">65 %</td></tr></table></div>
 
+
+<h2>What the interaction data looks like</h2>
+<p>About two and a half minutes of real rollouts from the dataset, one after another: 16 training objects, 7 tools, 24 rollouts. Selection takes, per outcome, a fixed share: 8 tips with a fixture touched, 8 tips without, 4 tilts that fell back, 4 pushes with no tip. So tips are over-represented here; in the data about one proposal in ten tips.</p>
+<video controls preload="metadata" playsinline poster="assets/play.jpg" style="width:100%;border-radius:6px;background:#000" src="assets/play.mp4"></video>
+<p class="note">Replay of logged states, not a new simulation: each frame puts the object at its recorded pose and the arm at the joint angles that reach the recorded tool pose. All clips so far come from single-fixture scenes; the round with 0 to 3 fixtures is still running. Caption: object, held tool, fixtures, proposal kind, tilt since the start, outcome.</p>
+
+<h2>World model against the simulator</h2>
+<p>The world model must predict the object tick by tick from the first state and the actions alone. On objects it never trained on it follows pushes that slide or turn the object, and it misses tips. Mean error at the end of the clip: 12 deg where the object stayed, 17 deg where it tilted and fell back, 67 and 69 deg where it tipped (4 clips each).</p>
+<video controls preload="metadata" playsinline poster="assets/wm.jpg" style="width:100%;border-radius:6px;background:#000" src="assets/wm_vs_sim.mp4"></video>
+<p class="note">Left: logged simulation, with the prediction's outline in orange. Right: the same scene with the object at the predicted pose, the simulator's outline in blue. Bottom: rotation error over the clip. Model: retrained on the first data round (<code>w1</code>). Objects: the 3 development objects, never used for training. 16 clips, 4 per outcome, chosen by a fixed rule, so this is not an error estimate; the table of all rollouts follows when computed.</p>
 <h2>Variants so far: none clearly beats the previous stage</h2>
 <p>Development suite, same trials for both methods. Only trials valid for both count. A change of about 5 points needs at least 150 paired trials.</p>
 <div class="tbl"><table><tr><th>Method</th><th>What it changes</th><th>Variant</th><th>Previous stage</th><th>State</th></tr>
 <tr><td>Previous models + steadier force reflex (<code>rm</code>)</td><td>The tool backs off on a 3-tick median of force, not on each spike</td><td class="n">121/161</td><td class="n">117/161</td><td>Complete, within noise</td></tr>
 <tr><td>Goal head + retrained world model (<code>s1</code>)</td><td>An outcome model scores each push for the required rotation; early model, part of the data</td><td class="n">110/157</td><td class="n">113/157</td><td>Complete, no gain</td></tr>
-<tr><td>Previous models + retry (<code>m1</code>)</td><td>A contact that gained and fell back is tried again, pushing further</td><td class="n">49/54</td><td class="n">45/54</td><td>Partial, 18 of 54 cells; 5 wins, 1 loss</td></tr></table></div>
+<tr><td>Previous models + retry (<code>m1</code>)</td><td>A contact that gained and fell back is tried again, pushing further</td><td class="n">123/161</td><td class="n">117/161</td><td>Complete; 13 wins, 7 losses; reorient 35/53. Best so far, not yet significant</td></tr>
+<tr><td>Retry + following the contact (<code>m2</code>)</td><td>Also re-plans the arc from the measured pose and extends pushes that work</td><td class="n">35/54</td><td class="n">41/54</td><td>Stopped at 18 of 54 cells: worse, 9 safety stops</td></tr>
+<tr><td>Goal head + previous world model (<code>s2</code>)</td><td>As <code>s1</code>, with the Phase 2.8 world model</td><td class="n">109/151</td><td class="n">112/151</td><td>Nearly complete, no gain</td></tr></table></div>
 
 <h2>Reorient fails where an object only just tips</h2>
 <p>A side push at the top tips an object before it slides only if friction times height exceeds the distance from the centre of mass to the support edge. The ratio of the two predicts failure. In the middle band a working proposal usually exists, about one in twenty, and learned ranking misses it.</p>
@@ -41,7 +53,7 @@ h1{font-size:2rem;line-height:1.2;margin:.2em 0;text-wrap:balance}h2{font-size:1
 <h2>Method, as far as it is built</h2>
 <ul>
 <li><b>Scenes:</b> 0 to 3 passive walls, steps, blocks or rails with continuous size and pose. 906 evaluation scenes were frozen before any training.</li>
-<li><b>Data:</b> at each decision about 8 contact proposals are simulated from one saved state, and the object continues from one outcome. So far 42,001 labelled proposals with 4,476 tips; the previous stage had 18,774 proposals.</li>
+<li><b>Data:</b> at each decision about 8 contact proposals are simulated from one saved state, and the object continues from one outcome. So far about 46,000 labelled proposals in three rounds; the first two, 41,703 proposals, hold 4,409 tips; the previous stage had 18,774 proposals.</li>
 <li><b>Outcome model:</b> not a world model. One forward pass from geometry and proposal to the settled result, with heads for staying and for tipping, and a goal head.</li>
 <li><b>World model:</b> the same tick-by-tick geometry-conditioned predictor, retrained on old and new data.</li>
 <li><b>Planner:</b> closed-loop choice among 24 proposals, with optional fixture-based proposals and a second stage. Neither has been evaluated yet.</li></ul>
