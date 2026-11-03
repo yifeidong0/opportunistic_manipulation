@@ -31,7 +31,7 @@ from opportunistic_play.play.collector import EpisodeLog
 from opportunistic_play.play.effect_library import THETA_KEYS
 
 SAVE = ("cube_p", "cube_q", "cube_v", "cube_w", "tcp_p", "tcp_q", "tcp_v", "tcp_w", "tokens", "modes", "agg_J", "action")
-MIX = dict(coverage=0.25, contact=0.40, transition=0.35)
+MIX = dict(coverage=0.2, contact=0.5, transition=0.3)
 
 
 def atomic_savez(path, **arrs):
@@ -82,20 +82,23 @@ class Collector:
         return sample_scene(s, self.V, self.entry, n=1 if self.a.scenes == "single" else None, cfg=self.cfg)
 
     def intention(self, rng, Rc):
-        """A rotation to aim the sampler at: about the vertical, or a tilt about a random horizontal axis. Free of the benchmark's goals."""
-        if rng.random() < 0.3:
+        """A rotation to aim the sampler at, drawn here, not a benchmark trial: about the vertical, toward a neighbouring stable pose of this hull, or a tilt about a random horizontal axis. Aiming at neighbouring poses gives labelled sets like the ones the planner meets on a tilt."""
+        u = rng.random()
+        if u < 0.25:
             return R.from_euler("z", float(rng.choice([-1, 1]) * rng.uniform(50, 180)), degrees=True) * Rc
+        P = self.entry["poses"]; D = np.array(P[0]["down_b"], float) * 0 + np.array([x["down_b"] for x in P]); i = int(np.argmax(D @ Rc.inv().apply([0, 0, -1.0]))); opts = [x for x in (self.entry.get("valid_pairs") or []) if x["i"] == i]
+        if u < 0.85 and opts:
+            x = opts[int(rng.integers(len(opts)))]; Rp = R.from_quat(P[i]["q_xyzw"]); dz = (Rc * Rp.inv()).as_rotvec()[2]; rv = R.from_euler("z", dz).apply(np.asarray(x["rotvec_w"], float)); return R.from_rotvec(rv) * Rc
         ph = float(rng.uniform(-np.pi, np.pi)); ax = np.array([np.cos(ph), np.sin(ph), 0.0]); return R.from_rotvec(ax * np.radians(rng.uniform(60, 120))) * Rc
 
     def pool(self, pl, m, Rc, R_goal, fx, rng):
         kind = str(rng.choice(list(self.mix), p=np.array(list(self.mix.values())) / sum(self.mix.values()))); n = int(self.a.pool); out = []; rv = (R_goal * Rc.inv()).as_rotvec(); p = np.asarray(m["p"], float); Th = []
         if kind == "transition" and fx:
             Th = [(t, t.pop("src")) for t in fixture_thetas(pl.obj, Rc, p, fx, rng, n=n)]
-        if kind == "contact" or (kind == "transition" and len(Th) < n // 3):
+        if kind == "contact":                                                 # the planner's own proposal distribution for this intention
+            return pl._propose28(m, None, R_goal, Rc, n), kind
+        if kind == "transition" and len(Th) < n // 3:
             Th += [(t, "arc" if t.get("arc") else "rise") for t in pl._arc_pool(m, Rc, R_goal, rv, n, rng)]
-            ti_ax = np.cross(rv / max(np.linalg.norm(rv), 1e-9), [0, 0, 1.0]); nn = float(np.linalg.norm(ti_ax))
-            if nn > 0.3:
-                Th += [(t, "rise") for t in rising_push(pl.obj, Rc, p, ti_ax / nn, rng, n=n // 4, zmin=0.4)]
         if kind == "coverage" or len(Th) < n // 2:
             Th += [(pl.gen.sample_theta(m, rng), "cov") for _ in range(n)]
         for th, src in Th:
@@ -209,7 +212,7 @@ class Collector:
             sc["start_valid"] = start_valid
             if not start_valid:
                 stat["invalid"] = 1; return sc, out_r, out_t, stat
-            pl = make_planner("oracle", env, u, self.g, u.obj, a.tool, None, None, dict(candidates=a.k, frac_arc=0.7, frac_chain=0.0, frac_direct=0.0, w_library=0.0, w_chain=0.0, rising=True, fixture_set=True, min_turn=True, fly_turn=True), rng=rng, mask=mask); pl.reset(); pl.gen.H = 60; pl.gen.mpc_mode = True; bx = u.fixture_geometry() if fx else None
+            pl = make_planner("oracle", env, u, self.g, u.obj, a.tool, None, None, dict(candidates=a.k, frac_arc=0.7, frac_chain=0.0, frac_direct=0.0, w_library=0.0, w_chain=0.0, rising=True, fixture_set=True, min_turn=True, fly_turn=True, mem=False), rng=rng, mask=mask); pl.reset(); pl.gen.H = 60; pl.gen.mpc_mode = True; bx = u.fixture_geometry() if fx else None
             for d in range(int(a.decisions)):
                 if time.time() - t0 > float(a.scene_limit):
                     break
@@ -254,7 +257,7 @@ def main():
         if arrs:
             atomic_savez(out / fn, **arrs)
         atomic_json(recs, out / fr); F = [dict(center=b["center"], half=b["half"], yaw=b["yaw"]) for b in sc["fixtures"]]
-        I["episodes"] += [dict(file=fn, key=j, effector_id=a.tool, n_ticks=int(len(z["action"])), fixtures=F, scene=i) for j, z in enumerate(trajs)]; I["scenes"].append(dict(sc, n_rec=len(recs), stat=stat, wall=round(time.time() - t0, 1))); budget_used = base + time.time() - t_job; I["seconds"] = budget_used; I["counts"] = C.counts; atomic_json(I, f); i += 1
+        I["episodes"] += [dict(file=fn, key=j, effector_id=a.tool, n_ticks=int(len(z["action"])), fixtures=F, scene=i) for j, z in enumerate(trajs)]; I["scenes"].append(dict(sc, n_rec=len(recs), stat=stat, wall=round(time.time() - t0, 1), play_version=2)); budget_used = base + time.time() - t_job; I["seconds"] = budget_used; I["counts"] = C.counts; atomic_json(I, f); i += 1
     print("done", len(I["scenes"]), "scenes", sum(s["n_rec"] for s in I["scenes"]), "records", sum(e["n_ticks"] for e in I["episodes"]), "ticks", round(budget_used), "s", flush=True)
 
 
