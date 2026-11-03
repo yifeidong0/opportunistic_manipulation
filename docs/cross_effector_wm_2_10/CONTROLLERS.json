@@ -692,5 +692,30 @@
   "checkpoint": "results/oplay210/wm/rq2_D25",
   "om": "results/oplay28c/pom/p",
   "desc": "base29 with WM a fine-tuned 1,500 steps on base data + arm D wrench play, 27.5k simulated ticks (RQ2)"
+ },
+ "hold": {
+  "policy": "pom",
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "kin": true,
+   "w_wm": 0.75,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "hold_tol": 0.8
+  },
+  "checkpoint": "results/oplay28c/wm/a",
+  "om": "results/oplay28c/pom/p",
+  "desc": "base29 + hold: stop acting and let the object settle once every goal part is within 0.8 x the task tolerance (24 deg, 4 cm)"
  }
 }

@@ -37,6 +37,13 @@ class MPC210(MPC29):
 
     # ------------------------------------------------------------------ goal plumbing
     def _plan(self, m, agg, modes, R_goal, eff_index=0):
+        ht = float(self.c.get("hold_tol", 0.0))
+        if ht > 0 and getattr(self, "goal", None) is not None:                 # inside hold_tol x the task tolerance in every masked part: stop and let the object come to rest
+            Rc = wxyz_to_R(m["q"]); eR, ep = self.goal.errors(self._com(m, Rc), Rc)
+            if eR <= ht * 30.0 and ep <= ht * 0.05:
+                if self.intent is not None:
+                    self.stats["holds"] = self.stats.get("holds", 0) + 1
+                self.intent = None; E = int(self.c["execute"]); return np.zeros((E, 7), np.float32), dict(J=0.0, th_pred=None, disagreement=0.0)
         if not getattr(self, "mask_R", True):
             R_goal = wxyz_to_R(m["q"])                                          # no orientation target: the parent's rotation plumbing sees no rotation to do
         return super()._plan(m, agg, modes, R_goal, eff_index)
