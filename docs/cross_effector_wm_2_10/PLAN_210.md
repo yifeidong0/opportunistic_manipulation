@@ -26,7 +26,7 @@ Updated 2026-11-03 17:15 CET. Instruction: `PHASE_2_10_CLAUDE.md`. Run 16:54 →
 2. (19:45 →) Play arms for RQ2 on the adaptation tool (a training tool withheld from the base world model): A uniform, B ensemble disagreement, C + effect/transition novelty, D + contact-effect transfer library; equal tick budgets; then fine-tunes at 0 / small / medium / full budget. Runs on CPU in the background.
 3. Planner 2.10: masked goal score in both model paths, goal-agnostic translation + rotation proposals (force/torque alignment with the required twist), fixture-sweep feasibility on the whole tool path, bounded CEM refinement. Gate: paired development-panel gain over the 2.9 controller with the goal interface, ≥ 150 paired trials per comparison.
 4. Shadow decision suite: frozen candidate sets from development states labelled by simulation (offline only): coverage vs top-1 reach vs regret for each model. Gate for any new model.
-5. World models (GPU, one at a time): continuous vs event-auxiliary (support transition, pivot, slide, impact, settle, no contact) on identical data from the same warm start. Gate: 30-tick tip error and decision regret, then closed loop.
+5. World models (GPU, one at a time): continuous vs event-auxiliary (support transition, pivot, slide, impact, settle, no contact) on identical data from the same warm start. Gate: tolerance-normalised combined error (rot / 30 deg + pos / 5 cm, with neither part rising > 10 %) at 30 ticks, overall and on tipped rollouts, then decision regret, then closed loop (DECISIONS 15).
 6. (by ~05:00) Freeze `FROZEN_210.json`; official matrix for ours and the 2.9 baseline, legacy Panel A for ours.
 7. (09:24 →) Final tables, 2×3 videos, page, reports, handoff.
 
