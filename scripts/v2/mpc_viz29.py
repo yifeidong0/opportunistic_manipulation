@@ -29,6 +29,8 @@ def goal_outline(dr, k):
 def outline(dr, Rm, com, col, w=3):
     p = np.asarray(com) - Rm.apply(com_b); V = obj.world_vertices(Rm, p); P = np.array([project(v, cam, (W, H)) for v in V]); h = ConvexHull(P); L = [tuple(P[i]) for i in h.vertices]; dr.line(L + [L[0]], fill=col, width=w)
 dec = [x for x in TR if "viz" in x]; out_frames = []; chosen_curves = []
+from opportunistic_play.reporting.mosaic import Thumb
+TW, TS = 230, 196; TH = Thumb(obj.hull, TS); GOAL_IM = TH.draw(wxyz_to_R(t["q_goal"]).as_matrix())        # same flat-shaded views as the overview mosaic: facets coloured by body axis
 def plot(k, cur):
     im = Image.new("RGB", (PW, H), (250, 250, 247)); dr = ImageDraw.Draw(im); x0, y0, x1, y1 = 52, 30, PW - 16, H - 46; X = lambda tt: x0 + (x1 - x0) * tt / 300.0; Y = lambda e: y1 - (y1 - y0) * min(e, 180) / 180.0
     dr.rectangle([x0, y0, x1, y1], outline=(200, 200, 195)); [dr.text((8, Y(v) - 7), f"{v}", font=F2, fill=(90, 90, 90)) for v in (0, 30, 90, 180)]; dr.line([(x0, Y(30)), (x1, Y(30))], fill=(120, 190, 120), width=1); dr.text((x0 + 4, Y(30) - 16), "success band, 30 deg", font=F2, fill=(80, 150, 80)); dr.text((x0, y1 + 8), "control ticks (0 to 300)", font=F2, fill=(90, 90, 90)); dr.text((x0, 8), "goal error, deg: measured (black) and predicted by the world model", font=F2, fill=(60, 60, 60))
@@ -38,19 +40,23 @@ def plot(k, cur):
         Jv = np.asarray(cur["viz"]["J"]); order = np.argsort(np.argsort(Jv)); n = len(Jv)
         for i in np.argsort(-order):
             cv = cur["viz"]["th_pred"][i]; dr.line([(X(cur["tick"] + j), Y(v)) for j, v in enumerate(cv)], fill=rank_col(order[i], n) if i != cur["k"] else (30, 90, 200), width=1 if i != cur["k"] else 4)
-    dr.line([(X(i), Y(v)) for i, v in enumerate(th[:k + 1])], fill=(20, 20, 20), width=3)
+    dr.line([(X(i), Y(v)) for i, v in enumerate(th[:k + 1])], fill=(20, 20, 20), width=3); dr.ellipse([X(k) - 4, Y(th[k]) - 4, X(k) + 4, Y(th[k]) + 4], fill=(20, 20, 20))
     for x in dec:
-        if x["tick"] <= k:
+        if x["tick"] < k:
             dr.line([(X(x["tick"]), y1), (X(x["tick"]), y1 - 8)], fill=(30, 90, 200), width=2)
     return im
 cur = None; nd = 0
+shown = set()
 for k in range(T):
-    new = [x for x in dec if x["tick"] == k]
+    j = min(k + 1, len(th) - 1)                                            # frame k shows the state after control tick k + 1; plot, thumbnails and text use the same tick
+    new = [x for x in dec if x["tick"] < j and id(x) not in shown]          # a decision made after d ticks drives tick d + 1 onward
+    for x in new:
+        shown.add(id(x))
     if new:
         cur = new[-1]; nd += 1
         if "th_pred" in cur["viz"]:
             chosen_curves.append((cur["tick"], cur["viz"]["th_pred"][cur["k"]]))
-    fr = Image.fromarray(np.asarray(frames[k])[..., :3]); dr = ImageDraw.Draw(fr); goal_outline(dr, k)
+    fr = Image.fromarray(np.asarray(frames[k])[..., :3]); dr = ImageDraw.Draw(fr)
     if cur is not None:
         Jv = np.asarray(cur["viz"]["J"]); order = np.argsort(np.argsort(Jv)); n = len(Jv)
         for i in np.argsort(-order):
@@ -62,9 +68,11 @@ for k in range(T):
             dr.line([tuple(project(p, cam, (W, H))) for p in P], fill=(30, 90, 200), width=5)
         if "end_R" in cur["viz"]:
             outline(dr, R.from_matrix(np.asarray(cur["viz"]["end_R"][cur["k"]])), cur["viz"]["end_com"][cur["k"]], (30, 90, 200), 3)
-    im = Image.new("RGB", (W + PW, H + 58), (20, 22, 26)); im.paste(fr, (0, 58)); im.paste(plot(k, cur), (W, 58)); dd = ImageDraw.Draw(im)
+    im = Image.new("RGB", (W + PW + TW, H + 58), (20, 22, 26)); im.paste(fr, (0, 58)); im.paste(plot(j, cur), (W, 58)); dd = ImageDraw.Draw(im)
+    cx = W + PW + (TW - TS) // 2; dd.text((cx, 64), "goal", font=F1, fill=(225, 225, 225)); im.paste(GOAL_IM, (cx, 86)); y2 = 86 + TS + 10; dd.text((cx, y2), "current", font=F1, fill=(225, 225, 225)); im.paste(TH.draw(wxyz_to_R(t["q_hist"][j]).as_matrix()), (cx, y2 + 22))
+    e = th[j]; dd.text((cx, y2 + 30 + TS), f"error {e:.0f} deg", font=F1, fill=(120, 210, 120) if e <= 30 else (240, 240, 236))
     src = cur["viz"]["source"][cur["k"]] if cur is not None else "-"; nn = len(cur["viz"]["J"]) if cur is not None else 0
-    dd.text((10, 6), title, font=F1, fill=(240, 240, 236)); dd.text((10, 32), f"decision {nd}: {nn} proposals (green best ... grey worst by planner cost), chosen in blue: {src}  |  blue outline: predicted end pose  |  magenta outline: goal pose  |  tick {k}  |  goal error {th[min(k, len(th) - 1)]:.0f} deg", font=F2, fill=(210, 210, 205))
+    dd.text((10, 6), title, font=F1, fill=(240, 240, 236)); dd.text((10, 32), f"decision {nd}: {nn} proposals (green best ... grey worst by planner cost), chosen in blue: {src}  |  blue outline: predicted end pose  |  tick {j}  |  goal error {th[j]:.0f} deg", font=F2, fill=(210, 210, 205))
     out_frames.append(np.asarray(im))
 res = f"measured: {'success at tick ' + str(t['t_success30']) if t['success30'] else 'failure, best error ' + format(t['th_best_deg'], '.0f') + ' deg'}"
 for _ in range(15):
