@@ -1,6 +1,6 @@
 # Phase 2.10 results (live)
 
-Updated 2026-11-03 17:50 CET. **Status: running, partial.** No official result yet: the official matrix runs only after the controller is frozen (`FROZEN_210.json`, planned by about 05:00). Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Written for a robotics researcher who has not followed the internal phases; everything is simulation (ManiSkill 3, CPU PhysX, xArm7 holding a rigid object as a tool).
+Updated 2026-11-03 18:45 CET. **Status: running, partial.** No official result yet: the official matrix runs only after the controller is frozen (`FROZEN_210.json`, planned by about 05:00). Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Written for a robotics researcher who has not followed the internal phases; everything is simulation (ManiSkill 3, CPU PhysX, xArm7 holding a rigid object as a tool).
 
 ## Question
 
@@ -16,19 +16,34 @@ Can one geometry-conditioned world model (WM) plus goal-conditioned MPC, trained
 
 ## Results so far
 
-All numbers below are **partial** development results (training objects at reserve starts + 3 development objects; training tools; training fixture layouts); no test object, test tool or OOD layout has been run.
+All numbers below are **partial** development results (training objects at reserve starts + 3 development objects; training tools; training fixture layouts); no test object, test tool or OOD layout has been run. Validity rule corrected at 18:12 (DECISIONS 12); all records re-scored.
 
-| Baseline base29, dev panel, 17:47 | Success / valid trials |
+### Baseline base29 on the full development panel (360 trials, finished 18:30)
+
+| Family | Success / valid trials |
 |---|---|
 | Reorientation (yaw 90 / yaw 180 / flip) | 72/113 (33/41, 23/37, 16/35) |
-| Reposition | 99/110 |
-| Repose | 2/3 (just started) |
-| 0 / 1 / 2 fixtures | 65/78, 60/78, 48/70 |
+| Reposition | 100/111 |
+| Repose (with yaw 90 / yaw 180 / flip) | 36/111 (flip 6/36) |
+| All | 208/335 (62 %), 25 invalid starts |
+| 0 / 1 / 2 fixtures | 80/113, 71/114, 57/108 |
 
-- Reposition is nearly solved by the baseline's straight pushes; flips (16/35) and turns with fixtures are the weak points so far.
-- Failure classes of the 226 base29 trials so far (`scripts/v210/failures210.py`): yaw turn knocked over 10, flip never tipped 9, tipped to the wrong pose 8, close but not held 5, other 13, invalid start 11.
-- Paired fixture removal (same trials without boxes, base29, 23 reorientation pairs so far): fixtures helped 0, obstructed 4 (`scripts/v210/fixture_pairs210.py`).
-- Shadow decision suite, first 36 flip decisions (base29's own candidate sets, every candidate simulated from the saved state): 53 % of decision sets contain at least one candidate that ends within tolerance; when one exists, base29's top choice is one 58 % of the time against 34 % for a random choice. Both coverage and ranking limit flips.
+Failure classes (`failures210.py`): yaw turn knocked over 36, other 24, tipped to the wrong pose 22, flip never tipped 18, close but not held 10, position not reached 8, lost 4, safety stop 2, no progress 2, no contact 1. Almost all failures end at the 300-tick limit while still making partial progress.
+
+### Variants, paired with base29 on the same trials (partial, reorientation trials only so far)
+
+| Variant | Trials | Variant / base29 successes | Only variant / only base29 | Difference, points [95 % cluster bootstrap] |
+|---|---|---|---|---|
+| twmf (twist-ranked proposals + goal-geometry mix + fixture sweep) | 66 | 48 / 51 | 6 / 9 | -4.6 [-16, +6] |
+| c3 (world model fine-tuned on 4.6M ticks of 10-tool play) | 77 | 59 / 55 | 9 / 5 | +5.3 [-5, +15] |
+| hold (stop inside 0.8 × tolerance) | 100 | 68 / 67 | 1 / 0 | +1.0 [0, +3] |
+
+Too early for any decision; each comparison needs the full 360 trials.
+
+### Fixtures and decisions
+
+- Paired fixture removal (same trials without boxes, base29, 38 reorientation pairs): fixtures helped 1, obstructed 6, -13 points [-26, -2].
+- Shadow decision suite (base29's own candidate sets for flips, every candidate simulated from the saved state; 43 decisions): 53 % contain a candidate that ends within tolerance; when one exists base29 picks one 58 % of the time (random 34 %). Rising pushes succeed in 30 % of their proposals against 16 % for rotation-following arcs, but make up 9 % of the pool and are rarely chosen.
 
 ## Run status
 

@@ -8,7 +8,11 @@
   "twmf": "Twist + mix + fixture sweep (twmf)",
   "cemx": "twmf + CEM refinement, +8 scored proposals (cemx)",
   "cemb": "twmf + CEM refinement, equal budget (cemb)",
-  "k48": "48 scored proposals (k48)"
+  "k48": "48 scored proposals (k48)",
+  "c3": "World model c3: Phase 2.8 model fine-tuned on 4.6M ticks of 10-tool play (c3)",
+  "e3": "World model e3: c3 + event auxiliary heads (e3)",
+  "hold": "Hold at 0.8 \u00d7 tolerance (hold)",
+  "jmax": "Joint-goal error max(eR, ep) (jmax)"
  },
  "arms": {
   "A1": "A: uniform feasible contacts",
@@ -19,15 +23,16 @@
  },
  "dev_ctrls": [
   "base29",
-  "tw",
-  "twm",
-  "fs",
   "twmf",
+  "c3",
+  "hold",
+  "e3",
   "cemx",
   "cemb",
-  "k48"
+  "k48",
+  "jmax"
  ],
- "current_html": "<p><b>Partial, development data only (17:50).</b> No official result exists: the official matrix runs after the controller is frozen. On the development panel the Phase 2.9 controller with the masked goal interface (base29) solves reposition 99/110 and reorientation 72/113, with flips at 16/35. Fixtures have so far obstructed rather than helped (paired removal: helped 0, obstructed 4 of 23). In base29's own decision sets for flips, 53 % contain a candidate that would succeed and base29 picks one of them 58 % of the time.</p>",
+ "current_html": "<p><b>Partial, development data only (18:45).</b> No official result exists; the official matrix runs after the controller is frozen. Baseline base29 on the full development panel: 208/335 (62 %) \u2014 reposition 100/111, reorientation 72/113 (flips 16/35), repose 36/111 (repose with a flip 6/36). Paired fixture removal: fixtures helped 1 and obstructed 6 of 38 reorientation trials. First variant comparisons (partial, reorientation only) are within noise: combined planner change \u22124.6 points, world model c3 +5.3 points.</p>",
  "play_caption": "Adaptation to a held tool the base world model never saw (adjustable wrench, a training tool): four exploration strategies with the same simulated-tick budget, 11 training objects \u00d7 15k ticks each (165k per arm). World models are then fine-tuned from the same base model with 0, 27.5k, 82.5k and 165k added ticks.",
  "limits_html": "<ul><li>Simulation only (ManiSkill 3, CPU PhysX, convex-hull collisions, estimated friction).</li><li>The 15 test objects were evaluated in Phases 2.8 and 2.9; the new held-out axes are tools, fixture layouts and the two new task families.</li><li>OOD fixture layouts are parametric holdouts (angles and heights), not new composition types.</li></ul>"
 }
