@@ -89,7 +89,7 @@ class OM29:
 
     @classmethod
     def load(cls, path):
-        d = torch.load(Path(path) / "om.pt", map_location="cpu", weights_only=False); c = d["cfg"]; o = cls(c["M"], c["width"], c["depth"], c["pw"]); o.net.load_state_dict(d["net"])
+        d = torch.load(Path(path) / "om.pt", map_location="cpu", weights_only=False); c = d["cfg"]; o = cls(c["M"], c["width"], c["depth"], c["pw"]); o.cfg = c; o.net.load_state_dict(d["net"])
         if d.get("q") is not None:
             o.q = POMNet(c["M"], c.get("q_width", c["width"]), c["depth"], c["pw"], N_PRIM + (9 if c.get("q_phys") else 4), 2, d_fix=D_FIX); o.q.load_state_dict(d["q"])
         return o
