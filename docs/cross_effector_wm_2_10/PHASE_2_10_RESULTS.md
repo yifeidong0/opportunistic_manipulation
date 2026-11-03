@@ -1,6 +1,6 @@
 # Phase 2.10 results (live)
 
-Updated 2026-11-03 17:40 CET. **Status: running, partial.** No official result yet: the official matrix runs only after the controller is frozen (`FROZEN_210.json`, planned by about 05:00). Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Written for a robotics researcher who has not followed the internal phases; everything is simulation (ManiSkill 3, CPU PhysX, xArm7 holding a rigid object as a tool).
+Updated 2026-11-03 17:50 CET. **Status: running, partial.** No official result yet: the official matrix runs only after the controller is frozen (`FROZEN_210.json`, planned by about 05:00). Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Written for a robotics researcher who has not followed the internal phases; everything is simulation (ManiSkill 3, CPU PhysX, xArm7 holding a rigid object as a tool).
 
 ## Question
 
@@ -16,7 +16,19 @@ Can one geometry-conditioned world model (WM) plus goal-conditioned MPC, trained
 
 ## Results so far
 
-Development panel (training objects at reserve starts + 3 development objects; training tools; training fixture layouts), partial, see the page and `scripts/v210/summary.py --manifest dev --ctrl base29 tw twm fs twmf`. Numbers will be filled here when each comparison completes.
+All numbers below are **partial** development results (training objects at reserve starts + 3 development objects; training tools; training fixture layouts); no test object, test tool or OOD layout has been run.
+
+| Baseline base29, dev panel, 17:47 | Success / valid trials |
+|---|---|
+| Reorientation (yaw 90 / yaw 180 / flip) | 72/113 (33/41, 23/37, 16/35) |
+| Reposition | 99/110 |
+| Repose | 2/3 (just started) |
+| 0 / 1 / 2 fixtures | 65/78, 60/78, 48/70 |
+
+- Reposition is nearly solved by the baseline's straight pushes; flips (16/35) and turns with fixtures are the weak points so far.
+- Failure classes of the 226 base29 trials so far (`scripts/v210/failures210.py`): yaw turn knocked over 10, flip never tipped 9, tipped to the wrong pose 8, close but not held 5, other 13, invalid start 11.
+- Paired fixture removal (same trials without boxes, base29, 23 reorientation pairs so far): fixtures helped 0, obstructed 4 (`scripts/v210/fixture_pairs210.py`).
+- Shadow decision suite, first 36 flip decisions (base29's own candidate sets, every candidate simulated from the saved state): 53 % of decision sets contain at least one candidate that ends within tolerance; when one exists, base29's top choice is one 58 % of the time against 34 % for a random choice. Both coverage and ranking limit flips.
 
 ## Run status
 
