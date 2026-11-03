@@ -4,7 +4,7 @@ Per trial: build the scene (object, held tool, 0-2 fixture boxes), place the sta
 state (rotation applied to the settled orientation, position = settled COM xy + d), run the controller for at most 300 control ticks with the
 Phase 2.9 force reflex (median of 3 ticks, 45 N) and the unchanged 80 N safety stop. Success gate: bench210/goals210.py. A start is invalid when it
 does not settle, drifts before the first robot contact (15 mm / 8 deg), or begins already within 1.5 tolerances of an orientation goal (45 deg) or
-2 tolerances of a position goal (10 cm); invalid starts are recorded, scored separately and not replaced (same manifest for every controller).
+1.5 tolerances of a position goal (7.5 cm); invalid starts are recorded, scored separately and not replaced (same manifest for every controller).
 Each trial is written atomically to <out>/<trial id>.json; a finished trial is skipped on resume.
   python -m opportunistic_play.bench210.eval210 --manifest docs/cross_effector_wm_2_10/MANIFEST_dev.json --ids dev_rot_none_00 dev_rot_none_01 --ctrl base29 --out results/oplay210/eval/base29/dev"""
 from __future__ import annotations
@@ -26,6 +26,13 @@ from opportunistic_play.planning.eval28 import object_spec, settle
 
 CTRL = Path(__file__).resolve().parents[3] / "docs" / "cross_effector_wm_2_10" / "CONTROLLERS.json"
 TB = Path(__file__).resolve().parents[3] / "docs" / "cross_object_2_8b" / "SPLIT_V3.json"
+
+
+def invalid_start(settled, drifted, mask_R, eR0, mask_p, ep0):
+    """Pre-registered validity: settled, no drift before the first contact, and at least 1.5 tolerances from the goal in every masked part (45 deg, 7.5 cm).
+    The position threshold was 2 tolerances (10 cm) until 18:12 on 2026-11-03, which contradicted the manifest's 8-15 cm repose moves; records are re-scored
+    from their stored initial errors (DECISIONS_210 12)."""
+    return bool((not settled) or drifted or (mask_R and eR0 < 45.0) or (mask_p and ep0 < 0.075))
 
 
 def atomic_json(obj, path):
@@ -108,7 +115,7 @@ def run_trial(t, C, wm, pom, out_dir, max_actions=300, video_every=0, record=Fal
                 break
         if reason or (gate.t1 is not None and n_act - gate.t1 >= 12):
             break
-    invalid = (not settled) or drifted or (goal.mask_R and eR0 < 45.0) or (goal.mask_p and ep0 < 0.10)
+    invalid = invalid_start(settled, drifted, goal.mask_R, eR0, goal.mask_p, ep0)
     eRa, epa = np.array(log["eR"]), np.array(log["ep"])
     res = dict(id=t["id"], asset=t["asset"], tool=t["tool"], family=t["family"], rot_kind=t.get("rot_kind"), direction=t.get("direction"), n_fix=t["n_fix"], recipe=t.get("recipe"), ctrl=C.get("name"),
                settled=bool(settled), n_settle=n_settle, drifted=drifted, invalid_start=bool(invalid), eR0=eR0, ep0=ep0, success=gate.t1 is not None, success_strict=gate.t2 is not None, success_free=gate.t1_free is not None,

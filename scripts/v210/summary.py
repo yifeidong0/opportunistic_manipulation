@@ -16,6 +16,7 @@ def load(root, ctrl, man):
             r = json.loads(f.read_text())
         except Exception:
             continue
+        r["invalid_start"] = bool((not r["settled"]) or r["drifted"] or (r.get("q_goal") is not None and r["eR0"] < 45.0) or (r.get("p_goal") is not None and r["ep0"] < 0.075))   # current rule (eval210.invalid_start), re-scored for records made before 18:12
         out[r["id"]] = r
     return out
 

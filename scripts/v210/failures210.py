@@ -20,6 +20,7 @@ def tilt_series(q):
 
 
 def classify(r):
+    r["invalid_start"] = bool((not r["settled"]) or r["drifted"] or (r.get("q_goal") is not None and r["eR0"] < 45.0) or (r.get("p_goal") is not None and r["ep0"] < 0.075))
     if r["invalid_start"]:
         return "invalid start"
     if r["success"]:
