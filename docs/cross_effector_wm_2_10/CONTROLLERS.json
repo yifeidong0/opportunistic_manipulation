@@ -867,5 +867,30 @@
   "checkpoint": "results/oplay210/wm/c3",
   "om": "results/oplay28c/pom/p",
   "desc": "c3 with the joint-goal error max(eR, ep) + 0.25 min (repose only differs)"
+ },
+ "c3seq": {
+  "policy": "pom",
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "kin": true,
+   "w_wm": 0.75,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "w_seq": 0.15
+  },
+  "checkpoint": "results/oplay210/wm/c3",
+  "om": "results/oplay28c/pom/p",
+  "desc": "c3 + rotation first for joint goals: position part weighted 0.15 while the orientation error exceeds 24 deg (repose only differs)"
  }
 }

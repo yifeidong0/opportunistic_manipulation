@@ -51,10 +51,19 @@ class MPC210(MPC29):
     def _com(self, m, Rc):
         return np.asarray(m["p"], float) + Rc.apply(np.asarray(self.obj.hull.center_mass, float))
 
-    def _pos_err_deg(self, com_xy):
+    def _pos_err_deg(self, com_xy, w=1.0):
         if self.p_goal is None:
             return 0.0 * np.asarray(com_xy)[..., 0]
-        return DEG_PER_M * np.linalg.norm(np.asarray(com_xy)[..., :2] - np.asarray(self.p_goal, float), axis=-1)
+        return w * DEG_PER_M * np.linalg.norm(np.asarray(com_xy)[..., :2] - np.asarray(self.p_goal, float), axis=-1)
+
+    def _pw(self, m=None):
+        """Weight of the position part in the scores. seq_rot (joint goals only): while the measured orientation error is above 0.8 x tolerance the
+        position part counts w_seq (pushes through the centre of mass keep an orientation, turns and tips move the object, so the part that is hard to
+        keep is done first); 1 otherwise and for one-part goals."""
+        ws = float(self.c.get("w_seq", 0.0))
+        if ws <= 0 or not getattr(self, "mask_R", True) or self.p_goal is None or m is None or getattr(self, "goal", None) is None:
+            return 1.0
+        Rc = wxyz_to_R(m["q"]); eR, _ = self.goal.errors(self._com(m, Rc), Rc); return ws if eR > 24.0 else 1.0
 
     def _comb(self, eR, ep):
         """Joint error of the two normalised parts (deg). joint = sum (default): eR + ep. joint = max: the worse part plus a quarter of the other, so
@@ -141,7 +150,7 @@ class MPC210(MPC29):
         if self.mask_jaw:
             core[..., 6] = 0.0
         ro = self.wm.rollout_core(self.wm.state_from_measure(m, self.step_geom), core, tp0, tR0)
-        thm = self._comb(goal_error_deg(ro["cube_R_members"], Rg) * float(getattr(self, "mask_R", True)), self._pos_err_deg(ro["cube_p_members"][..., :2]))
+        thm = self._comb(goal_error_deg(ro["cube_R_members"], Rg) * float(getattr(self, "mask_R", True)), self._pos_err_deg(ro["cube_p_members"][..., :2], self._pw(m)))
         Jm = stage_cost(thm, ro["cube_p_members"], c_); self._ro = (ro, thm, Jm)
         return self._agg(Jm) + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1
 
@@ -155,16 +164,17 @@ class MPC210(MPC29):
         """MPC28._score_pom with the masked error: per member the predicted end pose, expected over move / stay, risk-averse over members."""
         com = self._com(m, Rc); K = len(cands); sg = self._near_box(com); thetas = [c["meta"]["theta"] for c in cands]
         rv, dp, pm, pe, force, pf = self.pom.predict(self.obj, self.g.eid, Rc, com, thetas, self._pres(cands), (sg["center"] if sg is not None else None), (sg["half"] if sg is not None else None))
-        M = rv.shape[0]; err = np.zeros((M, K)); mR = float(getattr(self, "mask_R", True))
+        M = rv.shape[0]; err = np.zeros((M, K)); mR = float(getattr(self, "mask_R", True)); pw = self._pw(m)
         for mi in range(M):
-            err[mi] = self._comb(mR * np.degrees((R_goal * (R.from_rotvec(rv[mi]) * Rc).inv()).magnitude()), self._pos_err_deg(com[None, :2] + dp[mi][:, :2]))
-        err = pm * err + (1 - pm) * th_now
+            err[mi] = self._comb(mR * np.degrees((R_goal * (R.from_rotvec(rv[mi]) * Rc).inv()).magnitude()), self._pos_err_deg(com[None, :2] + dp[mi][:, :2], pw))
+        th_now_s = th_now if pw == 1.0 else float(self._comb(mR * float(geodesic_deg(Rc, R_goal)), float(self._pos_err_deg(com[:2], pw))))
+        err = pm * err + (1 - pm) * th_now_s
         for i, c in enumerate(cands):
             if "mem_err" in c["meta"]:
                 err[:, i] = np.minimum(err[:, i], float(c["meta"]["mem_err"]) + float(self.c.get("mem_margin", 8.0)))
         cv = self._agg(err); J = cv / 30.0 + self.c["w_U"] * np.degrees(np.linalg.norm(rv - rv.mean(0), axis=2)).mean(0) / 10.0
         J = J + np.maximum(0.0, force - 60.0) / 60.0 * float(self.c.get("w_force", 0.5))
-        end = com + dp.mean(0); lost = (np.abs(end[:, 0]) > 0.33) | (np.abs(end[:, 1]) > 0.33); J = J + 3.0 * lost + self.c["w_noprog"] * (cv > th_now - self.c["noprog_deg"]) * (Jv > th_now / 30.0 - 0.05)
+        end = com + dp.mean(0); lost = (np.abs(end[:, 0]) > 0.33) | (np.abs(end[:, 1]) > 0.33); J = J + 3.0 * lost + self.c["w_noprog"] * (cv > th_now_s - self.c["noprog_deg"]) * (Jv > th_now / 30.0 - 0.05)
         return J + self._tabu_cost(cands) + 0.01 * self.rng.random(K), pm
 
     def _time_raw(self, cands, m):
