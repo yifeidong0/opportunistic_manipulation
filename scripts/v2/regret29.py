@@ -12,7 +12,7 @@ from opportunistic_play.models.om29 import OM29, aabb
 from opportunistic_play.models.pom28 import POM
 from opportunistic_play.objects import ObjectModel
 ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--om", nargs="*", default=[]); ap.add_argument("--wm", nargs="*", default=[]); ap.add_argument("--pom"); ap.add_argument("--blend", nargs="*", default=[], help="om:wm:weight"); ap.add_argument("--out"); ap.add_argument("--max-states", type=int, default=1500); ap.add_argument("--seed", type=int, default=0); a = ap.parse_args()
-dev = os.environ.get("OPLAY_DEVICE", "cpu"); rng = np.random.default_rng(a.seed); OMS = {p: OM29.load(p) for p in a.om}; PO = POM.load(a.pom) if a.pom else None; from opportunistic_play.models.wm28 import load_any
+SP = json.loads(Path(os.environ["OPLAY_SPLIT"]).read_text()); dev = os.environ.get("OPLAY_DEVICE", "cpu"); rng = np.random.default_rng(a.seed); OMS = {p: OM29.load(p) for p in a.om}; PO = POM.load(a.pom) if a.pom else None; from opportunistic_play.models.wm28 import load_any
 WMS = {p: load_any(p).to(dev) for p in a.wm}
 for w in WMS.values():
     w.tcp_mode = "projected"
@@ -77,7 +77,10 @@ for si, (obj, sc, rs, zf) in enumerate(States):
             for p, wm in WMS.items():
                 wm.set_object(obj); wm.ensure_effector(tool); wm.to(dev); ro = wm.rollout_core(wm.state_from_measure(m, fx or None), A, tp, tR); W[p + "#R"] = {ri: ro["cube_R"][n_, -1] for n_, ri in enumerate(I_)}
     for gi, Rg in enumerate(th_goals):
-        et = geo(Rg, R2); th_now = float(geo(Rg, Rc)); g_ = np.array([0, 0, -1.0]); a_ = Rc.inv().apply(g_); b_ = Rg.inv().apply(g_); need = np.degrees(np.arctan2(np.linalg.norm(np.cross(a_, b_)), a_ @ b_)); kind = "tilt" if need > 25 else "yaw"; add("random", kind, int(rng.integers(len(rs))), et); add("oracle", kind, int(np.argmin(et)), et)
+        et = geo(Rg, R2); th_now = float(geo(Rg, Rc)); g_ = np.array([0, 0, -1.0]); a_ = Rc.inv().apply(g_); b_ = Rg.inv().apply(g_); need = np.degrees(np.arctan2(np.linalg.norm(np.cross(a_, b_)), a_ @ b_)); kind = "tilt" if need > 25 else "yaw"
+        if kind == "tilt":
+            E_ = SP["objects"][obj.name]; dn = Rc.inv().apply([0, 0, -1.0]); pz = E_["poses"][int(np.argmax(np.array([x["down_b"] for x in E_["poses"]]) @ dn))]; rt = 0.6 * pz["height"] / max(pz["margin_m"], 1e-3); kind = ("I" if gi == 0 else "H") + ("<1.2" if rt < 1.2 else "1.2-2" if rt < 2 else ">2")
+        add("random", kind, int(rng.integers(len(rs))), et); add("oracle", kind, int(np.argmin(et)), et)
         for p, o in O.items():
             es = np.stack([geo(Rg, R.from_rotvec(o["rv_stay"][m]) * Rc) for m in range(o["p_tip"].shape[0])]); e2 = np.stack([geo(Rg, R.from_rotvec(o["rv_tip"][m]) * Rc) for m in range(o["p_tip"].shape[0])]); e = (o["p_tip"] * e2 + (1 - o["p_tip"]) * (o["p_move"] * es + (1 - o["p_move"]) * th_now)); add(f"om:{p}", kind, int(np.argmin(e.mean(0))), et); O_e = e.mean(0)
             if OMS[p].q is not None:

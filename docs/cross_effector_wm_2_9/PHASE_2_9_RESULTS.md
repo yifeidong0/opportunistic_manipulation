@@ -1,6 +1,6 @@
 # Phase 2.9 results (live)
 
-Updated 2026-11-03 01:40 CET. Status: data collection running at reduced concurrency, first closed-loop development runs in progress. Elapsed 2.0 h of 12 h. All numbers partial, from files on disk, development data only.
+Updated 2026-11-03 02:40 CET. Status: data round 2 running, closed-loop hybrids running. Elapsed 3.0 h of 12 h. All numbers partial, from files on disk, development data only. Changed this hour: failure analysis by tipping ratio (see `PHASE_2_9_FAILURES.md`), play now aims at neighbouring stable poses with the planner's proposals, goal head takes a physics-derived lever input. One bug cost time: a config not restored on model load crashed a batch of runs; fixed, rerun.
 
 ## Question
 
@@ -38,6 +38,12 @@ Goal head trained on the first 8,756 labelled proposals (`results/oplay29/om/oq`
 
 Closed loop disagrees so far. Development suite, outcome model with goal head, no world model: 89/148 paired against 110/148 for the Phase 2.8 hybrid, yaw 180 worst at 23/50. That head was trained on goals near reached poses, so it cannot rank progress toward a far goal. A version with far goals is training; hybrids with the world model are running.
 
+## Oracle gap on real planner decisions
+
+Phase 2.8 hybrid with every proposal also simulated, reorient goals on the development suite, 54 trials (`scripts/v2/shadow29.py`, partial while running). In failed trials with tipping ratio 1.2-2, 15 of 95 decisions had a proposal ending at the goal, and the outcome model's pick hit 1 of those 15; a random pick would hit about 5 %. Where the ratio is above 2, 48 of 61 decisions in successful trials had one, and the pick hit 31. So the marginal band is a needle problem: a viable proposal exists, one in twenty proposals, and ranking misses it.
+
+Proposal hit rates per tilt proposal, planner distribution, 3,392 proposals: ratio below 1.2 0.8 %, 1.2-2 3.3 %, above 2 15 %.
+
 ## Results
 
-No new method evaluated yet. Reference: Phase 2.8 test 501/720, training 757/1008. Reflex change alone on the development suite: 120/158 against 116/158.
+No new method beats the reference on the development suite yet. Closed loop, paired against the Phase 2.8 hybrid: outcome model with early goal head alone 89/148 against 110/148; 75 % goal head, 25 % world model 58/80 against 63/80. Reference: Phase 2.8 test 501/720, training 757/1008. Reflex change alone on the development suite: 120/158 against 116/158.
