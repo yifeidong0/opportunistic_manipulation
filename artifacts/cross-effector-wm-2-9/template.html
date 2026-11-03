@@ -21,6 +21,10 @@ video{width:100%;border-radius:6px;background:#000}
 <p class="live">{{STATUS}}</p>
 <div class="verdict"><b>Verdict.</b> The bar is missed, and the new phase does not improve on the previous one. Five times more interaction data made the world model better at predicting tips, but no model trained on it beat the previous models in closed loop on development objects. The frozen Phase 2.9 controller therefore keeps the previous models and changes only how pushes are executed. On the step benchmark it is level with the previous controller within noise; in the new fixture scenes it is level as well. More fixtures make both controllers worse.</div>
 
+<h2>Overall qualitative results</h2>
+<video controls preload="metadata" playsinline poster="assets/mosaic.jpg" src="assets/mosaic_1080.mp4"></video>
+<p class="note">{{MOSAIC_NOTE}}</p>
+
 <h2>The controllers compared</h2>
 <ul>
 <li><b>Phase 2.8 controller:</b> observes object pose, tool pose and scene boxes; a learned world model (tick-by-tick prediction, 75 %) and a learned outcome model (whole-push prediction, 25 %) rank 24 contact proposals; the best is executed, then it replans. No privileged information.</li>
@@ -47,6 +51,10 @@ video{width:100%;border-radius:6px;background:#000}
 <p class="note">Left Phase 2.8, right Phase 2.9. Five counted test trials picked by fixed rules from the panel above, in this order:</p><ul class="note">{{SS}}</ul>
 <p class="note">Each clip is a rendered re-run of the counted trial and is shown only when both re-runs reproduce the counted outcome and action count. {{NOTREP}} chosen trial did not reproduce (rendering adds visual-only actors, and a three-fixture scene diverged); it was replaced by the next trial of the same rule. Captions state measured facts, not causes.</p>
 
+<h2>The planner at work: every proposal and the chosen push, over time</h2>
+<p>At each decision the planner draws 24 contact proposals, scores them with the world model (75 %) and the outcome model (25 %), executes the best, and decides again when that push ends. Left: the simulation with each proposal's tool path, coloured from dark green (best score) to light grey (worst), the chosen path thick blue, and the world model's predicted end pose of the chosen proposal as a blue outline. Right: the measured goal error (black) and, from the current decision on, the world model's predicted goal error of every proposal; earlier choices fade to light blue.</p>
+{{MPCVIZ}}
+
 <h2>What the interaction data looks like</h2>
 <p>88,081 labelled pushes, 8,586 tips and 3.9 million ticks, against 18,774 pushes and 0.84 million ticks in the previous phase. Rounds: one random fixture; the previous step; 0 to 3 fixtures; stretched copies of training objects with 8 more held tools; a uniform-sampling control. About 2.5 minutes of real rollouts, tips over-represented on purpose:</p>
 <video controls preload="metadata" playsinline poster="assets/play.jpg" src="assets/play.mp4"></video>
@@ -56,8 +64,8 @@ video{width:100%;border-radius:6px;background:#000}
 <p>Free-running prediction from the first logged state under the logged actions, 2,320 rollouts on the 3 development objects no model trained on, split by what really happened. Mean rotation error in degrees, then centre-of-mass error in centimetres.</p>
 <div class="tbl"><table><tr><th>World model</th><th>Stayed, 10 ticks</th><th>Stayed, 30 ticks</th><th>Fell back, 30 ticks</th><th>Tipped, 10 ticks</th><th>Tipped, 30 ticks</th></tr>{{WM_ROWS}}</table></div>
 <p class="note">Rollouts: stayed 1,835 at 10 ticks and 870 at 30; fell back 140 at 30; tipped 192 at 10 and 105 at 30. Weighting tips and five times more data cut tip error at 30 ticks from 53° to 45°, but rotation of objects that do not tip stays near the no-motion baseline after 30 ticks. Forcing the tool to its logged pose lowers the error only slightly (12.0 to 10.2° at 30 ticks, small sample), so most error is the object's contact dynamics.</p>
-<video controls preload="metadata" playsinline poster="assets/wmf.jpg" src="assets/wm_wf.mp4"></video>
-<p class="note">Fine-tuned model <code>wf</code>. Left: logged simulation with the prediction's outline in orange; right: the object at the predicted pose with the simulator's outline in blue; bottom: rotation error. 16 clips, 4 per outcome, fixed rule. The earlier model <code>w1</code> on the same clips: <a href="assets/wm_vs_sim.mp4">video</a>.</p>
+<video controls preload="metadata" playsinline poster="assets/wm5.jpg" src="assets/wm5.mp4"></video>
+<p class="note">{{WM5_NOTE}}</p>
 
 <h2>What was tried on development objects</h2>
 <p>Development suite: training objects at reserve starts and 3 development objects, never test objects. Paired with the Phase 2.8 controller, or with the frozen choice <code>m1</code> where named.</p>
