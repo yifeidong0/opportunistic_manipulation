@@ -12,15 +12,34 @@ import torch.nn.functional as Fn
 
 from opportunistic_play.common import dump_json, split_file, wxyz_to_R
 from opportunistic_play.models import so3
-from opportunistic_play.models.wm28 import GeomWM, OUT, SCALE
+from opportunistic_play.models.wm28 import GeomWM, OUT, SCALE, N_OUT as N_OUT_BASE
 
 KEYS = ("com", "cR", "cv", "cw", "tp", "tR", "tv", "tw", "fix")
 SHARD_KEYS = ("action", "cube_q", "cube_p", "cube_v", "cube_w", "tcp_p", "tcp_q", "tcp_v", "tcp_w", "tokens", "agg_J", "modes")
 LEGACY_SPLIT = False
 
 
+def ev210_labels(com, R_, v, w, act, left, ep):
+    """Phase 2.10 generic object events of the NEXT tick (multi-label, from kinematics and contact flags only; training labels, never planner inputs):
+    slide = touching the table or a fixture, planar speed > 1 cm/s, angular speed < 0.3 rad/s; pivot = touching, angular speed about a horizontal axis
+    > 0.3 rad/s; tip_soon = the body-frame gravity direction turns by > 30 deg within the next 15 ticks of the episode (change of the load-bearing face);
+    impact = linear velocity changes by > 0.15 m/s in one tick; settle = moving now (> 1 cm/s or > 0.2 rad/s) and at rest within 5 ticks with no robot
+    contact; rest = |v| < 5 mm/s and |w| < 0.05 rad/s."""
+    n = len(com); nx = np.minimum(np.arange(n) + 1, n - 1); same = (ep[nx] == ep) & (left > 0); sup = (act[:, 1] > 0) | (act[:, 2] > 0); sp = np.linalg.norm(v[:, :2], axis=1); wn = np.linalg.norm(w, axis=1); wh = np.linalg.norm(w[:, :2], axis=1)
+    rest = (np.linalg.norm(v, axis=1) < 0.005) & (wn < 0.05); slide = sup & (sp > 0.01) & (wn < 0.3); pivot = sup & (wh > 0.3)
+    dn = R_[:, 2, :]; j = np.minimum(np.arange(n) + 15, n - 1); tip = np.zeros(n, bool)
+    for k in (5, 10, 15):
+        jj = np.minimum(np.arange(n) + k, n - 1); tip |= (ep[jj] == ep) & ((dn * dn[jj]).sum(1) < np.cos(np.radians(30.0)))
+    imp = np.zeros(n, bool); imp[:-1] = np.linalg.norm(v[1:] - v[:-1], axis=1) > 0.15; moving = (np.linalg.norm(v, axis=1) > 0.01) | (wn > 0.2); settle = np.zeros(n, bool)
+    for k in range(1, 6):
+        jj = np.minimum(np.arange(n) + k, n - 1); settle |= moving & (ep[jj] == ep) & rest[jj] & (act[jj, 0] == 0)
+    L = np.stack([slide, pivot, tip, imp, settle, rest], 1)[nx] & same[:, None]
+    print("ev210 label rates", dict(zip(("slide", "pivot", "tip_soon", "impact", "settle", "rest"), np.round(L.mean(0), 4).tolist())), flush=True)
+    return L.astype(np.float32)
+
+
 class Data:
-    def __init__(self, wm, dirs, device, val_frac=0.2, seed=0, max_eps=None, event_weight=0.0, n_fix=0, tick_limit=None):
+    def __init__(self, wm, dirs, device, val_frac=0.2, seed=0, max_eps=None, event_weight=0.0, n_fix=0, tick_limit=None, cap=None):
         from opportunistic_play.objects import ObjectModel
         self.n_fix = n_fix; shard = (None, None); self.cum = {}
         arr = {k: [] for k in KEYS}; A = []; act = []; F = []; MD = []; oid = []; tid = []; left = []; ep = []; val = []; pair = []; pairs = {}; n_ep = 0; objs = {}
@@ -29,7 +48,12 @@ class Data:
             if key not in objs:
                 objs[key] = ObjectModel.from_spec(spec)
             o = wm.add_object(key, objs[key]); com_b = np.asarray(wm.O["com"][o], float)
+            keep_sc = None
+            if cap is not None and idx["scenes"] and "ticks" in idx["scenes"][0]:                # play budget (Phase 2.10 play): scenes in collection order while their simulated ticks fit in `cap`
+                cs = np.cumsum([s_["ticks"] for s_ in idx["scenes"]]); keep_sc = set(int(k) for k in np.flatnonzero(cs <= cap))
             for e in idx["episodes"]:
+                if keep_sc is not None and int(e.get("scene", -1)) not in keep_sc:
+                    continue
                 if e["n_ticks"] < 8 or (tick_limit is not None and int(hashlib.sha256(f"{d}{e['file']}{e.get('key', '')}".encode()).hexdigest(), 16) % 1000 >= 1000 * tick_limit):
                     continue
                 t = wm.add_tool(e["effector_id"])
@@ -72,6 +96,7 @@ class Data:
         ker = np.ones(8) / 8.0; w = np.convolve(w, ker, mode="same")                          # windows that contain the event, not only their first tick
         tot = np.bincount(pair, weights=w, minlength=len(pairs)); w = w / tot[pair]; w[val | (left < 1)] = 0.0
         self.w = w; self.val = val; self.left_np = left; self.contact = np.convolve(act_[:, 0], np.ones(5)[::-1] / 5, mode="same") > 0
+        self.ev = torch.as_tensor(ev210_labels(com, R_, np.concatenate(arr["cv"]), np.concatenate(arr["cw"]), act_, left, np.concatenate(ep)), device=device)
         print(f"data: {len(com)} ticks, {n_ep} episodes, {len(pairs)} pairs, {len(objs)} objects, moved {moved.mean():.3f}, robot contact {(act_[:, 0] > 0).mean():.3f}, val {val.mean():.3f}", flush=True)
 
     def sample(self, n, K, rng):
@@ -99,6 +124,9 @@ def losses(wm, D, i0, K):
             L_inc = (Fn.smooth_l1_loss(g("dp"), dp_t, reduction="none") * m).mean() + (Fn.smooth_l1_loss(g("dth"), dth_t, reduction="none") * m).mean()
             L = L + L_inc; log["inc"] = float(L_inc)
         L = L + (L_pose + 0.3 * L_tw + 0.2 * L_tcp + 0.3 * L_gate + 0.3 * L_c + 0.1 * L_f) / K
+        if wm.cfg.get("ev210"):                                                        # Phase 2.10 auxiliary event heads, class-balanced
+            o = N_OUT_BASE + (18 if wm.cfg.get("events") else 0); ye = y[:, o:o + 6]; te = D.ev[i]; pw = D.ev_pw
+            L_ev = Fn.binary_cross_entropy_with_logits(ye, te, pos_weight=pw); L = L + float(wm.cfg.get("ev_w", 0.3)) * L_ev / K; log["ev"] = float(L_ev)
         if wm.cfg.get("events"):                                                       # contact modes of the next tick, one label per pair and mode, overlapping allowed
             ym = y[:, 20:38]; tm = Fn.one_hot(D.modes[i + 1], 8)[..., 1:7].reshape(ym.shape).float(); L = L + 0.3 * Fn.binary_cross_entropy_with_logits(ym, tm, pos_weight=torch.full_like(ym[0], 4.0)) / K
         log["rot"] = float(torch.rad2deg(rot).mean()); log["pos_cm"] = float(100 * pos.mean())
@@ -134,7 +162,7 @@ def schedule(it, steps, kmax=16):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--objects", default=None); ap.add_argument("--width", type=int, default=768); ap.add_argument("--members", type=int, default=7); ap.add_argument("--batch", type=int, default=192); ap.add_argument("--lr", type=float, default=7e-4); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--legacy-split", action="store_true"); ap.add_argument("--local", action="store_true"); ap.add_argument("--events", action="store_true"); ap.add_argument("--film", action="store_true"); ap.add_argument("--event-weight", type=float, default=0.0); ap.add_argument("--kmax", type=int, default=16); ap.add_argument("--n-fix", dest="n_fix", type=int, default=0, help="fixture slots per state; 0 = the Phase 2.8 single box"); ap.add_argument("--keep-frac", dest="max_ticks", type=float, default=None, help="matched-data ablations: keep this share of the episodes, by hash")
+    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=6000); ap.add_argument("--objects", default=None); ap.add_argument("--width", type=int, default=768); ap.add_argument("--members", type=int, default=7); ap.add_argument("--batch", type=int, default=192); ap.add_argument("--lr", type=float, default=7e-4); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--legacy-split", action="store_true"); ap.add_argument("--local", action="store_true"); ap.add_argument("--events", action="store_true"); ap.add_argument("--film", action="store_true"); ap.add_argument("--event-weight", type=float, default=0.0); ap.add_argument("--kmax", type=int, default=16); ap.add_argument("--n-fix", dest="n_fix", type=int, default=0, help="fixture slots per state; 0 = the Phase 2.8 single box"); ap.add_argument("--keep-frac", dest="max_ticks", type=float, default=None, help="matched-data ablations: keep this share of the episodes, by hash"); ap.add_argument("--init", default=None, help="warm start from this checkpoint (extra output rows start at zero)"); ap.add_argument("--tools", default=None, help="comma list: only these held tools"); ap.add_argument("--ev210", action="store_true"); ap.add_argument("--ev-w", dest="ev_w", type=float, default=0.3); ap.add_argument("--max-ticks-per", dest="cap", type=int, default=None, help="only the first N simulated ticks of each dataset (play budgets)")
     a = ap.parse_args(); globals()["LEGACY_SPLIT"] = a.legacy_split; dev = os.environ.get("OPLAY_DEVICE", "cpu"); out = Path(a.out)
     if str(os.environ.get("OPLAY_DEVICE", "cpu")).startswith("cuda") and torch.cuda.is_available():                    # leave GPU memory to the desktop: a full GPU stalls other programs
         torch.cuda.set_per_process_memory_fraction(float(os.environ.get("OPLAY_GPU_FRACTION", "0.55")))
@@ -142,13 +170,24 @@ def main():
     allowed = set(a.objects.split(",")) if a.objects else None
     sp_ = json.loads(split_file().read_text()); sealed = set(sp_["test"]) | set(sp_.get("dev_exposed", []))
     dirs = sorted(p.parent for r in a.roots for p in Path(r).glob("*/*/ds/index.json")); dirs = [d for d in dirs if d.parent.parent.name not in sealed and (allowed is None or d.parent.parent.name in allowed)]
+    if a.tools:
+        tl = {t.split(":")[-1] for t in a.tools.split(",")}; dirs = [d for d in dirs if d.parent.name in tl]
     assert not any(d.parent.parent.name in sealed for d in dirs); print(len(dirs), "datasets", flush=True)
     ck = out / "train_state.json"; t0 = time.time(); start = 0
     if ck.exists() and (out / "ensemble.pt").exists():
         wm = GeomWM.load(out); st = json.loads(ck.read_text()); start = int(st["it"]) + 1
+    elif a.init:
+        wm = GeomWM.load(a.init); w0 = {k: v.clone() for k, v in wm.net.state_dict().items()}; c = dict(wm.cfg, ev210=a.ev210, ev_w=a.ev_w, init=a.init)
+        wm = GeomWM(c["n_members"], c["width"], c["depth"], c["pw"], {k: c[k] for k in ("local", "events", "film", "ev210") if k in c}); wm.cfg = c; sd = wm.net.state_dict()
+        for k, v in w0.items():
+            if sd[k].shape == v.shape:
+                sd[k] = v
+            else:                                                             # last layer with extra event rows: copy the old rows, new rows start at zero
+                sd[k] = torch.zeros_like(sd[k]); sl = tuple(slice(0, n) for n in v.shape); sd[k][sl] = v
+        wm.net.load_state_dict(sd); old = GeomWM.load(a.init); wm.O, wm.T, wm.obj_ids, wm.tool_ids = old.O, old.T, old.obj_ids, old.tool_ids; wm._stack(); print("warm start from", a.init, flush=True)
     else:
-        wm = GeomWM(a.members, a.width, 3, cfg_extra=dict(local=a.local, events=a.events, film=a.film))
-    wm.to(dev); D = Data(wm, dirs, dev, seed=a.seed, event_weight=a.event_weight, n_fix=a.n_fix, tick_limit=a.max_ticks); wm._stack(); opt = torch.optim.Adam(wm.parameters(), lr=a.lr); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, a.steps, eta_min=a.lr * 0.05)
+        wm = GeomWM(a.members, a.width, 3, cfg_extra=dict(local=a.local, events=a.events, film=a.film, ev210=a.ev210)); wm.cfg["ev_w"] = a.ev_w
+    wm.to(dev); D = Data(wm, dirs, dev, seed=a.seed, event_weight=a.event_weight, n_fix=a.n_fix, tick_limit=a.max_ticks, cap=a.cap); wm._stack(); fr = D.ev[torch.as_tensor(~D.val, device=D.ev.device)].mean(0).clamp(1e-4, 0.5); D.ev_pw = ((1 - fr) / fr).clamp(1.0, 50.0); opt = torch.optim.Adam(wm.parameters(), lr=a.lr); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, a.steps, eta_min=a.lr * 0.05)
     if start and (out / "optimizer.pt").exists():
         opt.load_state_dict(torch.load(out / "optimizer.pt", map_location=dev))
         for _ in range(start):

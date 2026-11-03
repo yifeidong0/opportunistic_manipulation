@@ -32,6 +32,7 @@ OUT = dict(dp=(0, 3), dth=(3, 6), v=(6, 9), w=(9, 12), tres=(12, 15), gate=(15, 
 N_OUT = 20
 N_PAIR_LOCAL, N_SCAL_LOCAL = 11, 10                                       # contact-local inputs (config flag `local`)
 N_EVENT = 18                                                              # impact, sticking, sliding, pivoting, rolling, release for robot, table, fixture pairs (config flag `events`)
+EV210 = ("slide", "pivot", "tip_soon", "impact", "settle", "rest")         # Phase 2.10 generic object events from kinematics (config flag `ev210`, models/train28.py ev210_labels); auxiliary outputs after the others
 SCALE = dict(dp=0.01, dth=0.04, v=0.15, w=1.5, tres=0.004)
 PEN_CAP = 0.004
 
@@ -114,7 +115,7 @@ class GeomWM:
 
     def __init__(self, n_members=7, width=768, depth=3, pw=64, cfg_extra=None):
         self.cfg = dict(kind="wm28", n_members=n_members, width=width, depth=depth, pw=pw, **(cfg_extra or {})); loc = bool(self.cfg.get("local", False)); ev = bool(self.cfg.get("events", False))
-        self.n_members = n_members; self.net = GeomNet(n_members, width, depth, pw, 13 + N_PAIR_LOCAL * loc, N_SCAL + N_SCAL_LOCAL * loc, N_OUT + N_EVENT * ev, film=bool(self.cfg.get("film", False))); self.dev = "cpu"
+        self.n_members = n_members; self.net = GeomNet(n_members, width, depth, pw, 13 + N_PAIR_LOCAL * loc, N_SCAL + N_SCAL_LOCAL * loc, N_OUT + N_EVENT * ev + len(EV210) * bool(self.cfg.get("ev210", False)), film=bool(self.cfg.get("film", False))); self.dev = "cpu"
         self.obj_ids = {}; self.tool_ids = {}; self.O = {k: [] for k in ("pts", "nor", "curv", "A", "B", "com", "mass", "half")}; self.T = {k: [] for k in ("pts", "nor", "curv")}
         self.Ot = None; self.Tt = None; self.cur_obj = 0; self.cur_tool = 0; self.tcp_mode = "projected"; self.train_log = []
 
@@ -261,7 +262,7 @@ class GeomWM:
     @classmethod
     def load(cls, path):
         d = torch.load(Path(path) / "ensemble.pt", map_location="cpu", weights_only=False); c = d["cfg"]
-        wm = cls(c["n_members"], c["width"], c["depth"], c["pw"], {k: c[k] for k in ("local", "events", "film") if k in c}); wm.cfg = c; wm.net.load_state_dict(d["net"]); wm.O, wm.T, wm.obj_ids, wm.tool_ids = d["O"], d["T"], d["obj_ids"], d["tool_ids"]; wm.train_log = d.get("train_log", []); wm._stack(); return wm
+        wm = cls(c["n_members"], c["width"], c["depth"], c["pw"], {k: c[k] for k in ("local", "events", "film", "ev210") if k in c}); wm.cfg = c; wm.net.load_state_dict(d["net"]); wm.O, wm.T, wm.obj_ids, wm.tool_ids = d["O"], d["T"], d["obj_ids"], d["tool_ids"]; wm.train_log = d.get("train_log", []); wm._stack(); return wm
 
 
 def load_any(path):
