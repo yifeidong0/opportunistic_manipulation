@@ -94,6 +94,8 @@ def score(a):
     from opportunistic_play.planning.eval28 import object_spec
     from opportunistic_play.planning.mpc28 import make_planner
     split = json.loads(TB.read_text()); files = sorted((Path("results/oplay210/shadow") / a.suite).glob("*.pkl")); res = {}
+    if a.part:
+        k, n = map(int, a.part.split("/")); files = files[k::n]
     models = {c: load_ctrl(c) for c in a.ctrl}
     for f in files:
         B = pickle.load(open(f, "rb")); t = B["trial"]
@@ -125,7 +127,7 @@ def score(a):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("mode"); ap.add_argument("--manifest", default="dev"); ap.add_argument("--ids", nargs="*"); ap.add_argument("--ctrl", nargs="+", default=["base29"]); ap.add_argument("--suite", default="s1"); ap.add_argument("--decisions", type=int, default=3); ap.add_argument("--out")
+    ap = argparse.ArgumentParser(); ap.add_argument("mode"); ap.add_argument("--manifest", default="dev"); ap.add_argument("--ids", nargs="*"); ap.add_argument("--ctrl", nargs="+", default=["base29"]); ap.add_argument("--suite", default="s1"); ap.add_argument("--decisions", type=int, default=3); ap.add_argument("--out"); ap.add_argument("--part", default=None, help="k/n: score every n-th file starting at k")
     a = ap.parse_args()
     if a.mode == "collect":
         a.ctrl = a.ctrl[0]; collect(a)
