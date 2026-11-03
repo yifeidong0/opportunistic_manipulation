@@ -1,0 +1,214 @@
+"""Phase 2.10 planner: the Phase 2.9 primitive MPC with one masked goal for reorientation, reposition and repose, plus options behind flags.
+
+Goal: GoalSpec (bench210/goals210.py), p = planar COM target or None, R = orientation or None. Every score uses the same normalised error
+e = mask_R * geodesic(R, R*) + 600 deg/m * mask_p * |com_xy - p*|  (5 cm weighs as 30 deg). Without an orientation target the rotation plumbing of the
+parent planner gets the measured orientation as its "goal", and no rotation term enters any score (strict mask).
+
+Flags (all off = "Phase 2.9 frozen controller with the 2.10 goal interface", the baseline):
+  twist_geo   geometric samples ranked by how well the quasi-static planar twist of a push (force along the push, yaw from its lever arm about the
+              centre of mass) matches the required twist, translation and rotation together; replaces the torque-only ranking.
+  mix210      proposal mixture from the goal's geometry instead of a fixed 70 % rotation-following share: full share when the gravity direction must
+              change, half for a turn about the vertical, none without an orientation target; the rest go to twist-ranked samples.
+  fix_sweep   the held tool's body is swept along the whole waypoint path (travel and contact legs) and a proposal whose tool would sink more than
+              3 mm into a fixture box is dropped; logged as rejected.
+  cem         bounded local refinement: the n_elite best proposals are perturbed (contact point on the surface, approach, push direction and length,
+              depth, arc angle) for cem_rounds rounds of cem_n samples each, filtered like proposals, and scored with the same normalisation as the
+              first batch. cem_budget=True takes the refined samples out of the first batch so the number of scored proposals stays equal.
+Inputs: measured state, goal, scene boxes, tool and object geometry. No name, no task class, no simulator state."""
+from __future__ import annotations
+
+import numpy as np
+from scipy.spatial.transform import Rotation as R
+
+from opportunistic_play.common import geodesic_deg, wxyz_to_R
+from opportunistic_play.planning.cem_mpc import goal_error_deg, stage_cost
+from opportunistic_play.planning.mpc28 import tilt_yaw
+from opportunistic_play.planning.mpc29 import MPC29
+
+DEG_PER_M = 600.0
+
+
+class MPC210(MPC29):
+    def set_goal(self, goal):
+        self.goal = goal; self.p_goal = None if goal.p is None else [float(goal.p[0]), float(goal.p[1])]; self.mask_R = goal.R is not None
+
+    def reset(self):
+        super().reset(); self.rej = dict(sweep=0, seen=0)
+
+    # ------------------------------------------------------------------ goal plumbing
+    def _plan(self, m, agg, modes, R_goal, eff_index=0):
+        if not getattr(self, "mask_R", True):
+            R_goal = wxyz_to_R(m["q"])                                          # no orientation target: the parent's rotation plumbing sees no rotation to do
+        return super()._plan(m, agg, modes, R_goal, eff_index)
+
+    def _com(self, m, Rc):
+        return np.asarray(m["p"], float) + Rc.apply(np.asarray(self.obj.hull.center_mass, float))
+
+    def _pos_err_deg(self, com_xy):
+        if self.p_goal is None:
+            return 0.0 * np.asarray(com_xy)[..., 0]
+        return DEG_PER_M * np.linalg.norm(np.asarray(com_xy)[..., :2] - np.asarray(self.p_goal, float), axis=-1)
+
+    def _goal_err(self, m, Rc, R_goal):
+        e = float(geodesic_deg(Rc, R_goal)) if getattr(self, "mask_R", True) else 0.0
+        return e + float(self._pos_err_deg(self._com(m, Rc)[:2]))
+
+    def _err(self, Rc, R_goal):
+        return float(geodesic_deg(Rc, R_goal)) if getattr(self, "mask_R", True) else 0.0
+
+    # ------------------------------------------------------------------ proposals
+    def _need(self, m, Rc, R_goal):
+        """Required planar displacement (m, world xy) and rotation vector (world); zero where the goal has no target."""
+        d = np.zeros(2) if self.p_goal is None else np.asarray(self.p_goal, float) - self._com(m, Rc)[:2]
+        rv = (R_goal * Rc.inv()).as_rotvec() if getattr(self, "mask_R", True) else np.zeros(3)
+        return d, rv
+
+    def _geo_thetas(self, m, Rc, rv_w, n, rng):
+        if not self.c.get("twist_geo", False):
+            return super()._geo_thetas(m, Rc, rv_w, n, rng)
+        com_b = np.asarray(self.obj.hull.center_mass, float); pool = [self.gen.sample_theta(m, rng) for _ in range(n)]; d, rv = self._need(m, Rc, getattr(self, "_Rg", Rc))
+        s = np.stack([p["s"] for p in pool]) - com_b; v = np.stack([p["v"] for p in pool]); a = np.stack([p["a"] for p in pool]); r_w = Rc.apply(s); f_w = Rc.apply(0.5 * v + 0.5 * a)
+        rho = max(0.5 * float(self.obj.size), 0.02)
+        tw = np.concatenate([f_w, np.cross(r_w, f_w) / rho], 1)                                    # quasi-static twist direction of each push: (force, moment / radius of gyration)
+        ang = float(np.linalg.norm(rv)); dn = float(np.linalg.norm(d))
+        want = np.concatenate([np.r_[d / max(dn, 1e-9), 0.0] * min(1.0, DEG_PER_M * dn / 30.0), rv / max(ang, 1e-9) * min(1.0, np.degrees(ang) / 30.0)])
+        if np.linalg.norm(want) < 1e-6:
+            return pool
+        sc = (tw @ want) / (np.linalg.norm(tw, axis=1) * np.linalg.norm(want) + 1e-9) + rng.normal(0, 0.05, n)
+        return [pool[i] for i in np.argsort(-sc)]
+
+    def _propose28(self, m, agg, R_goal, Rc, n_cand):
+        self._Rg = R_goal; fa = self.c.get("frac_arc", 0.0); changed = False
+        if not getattr(self, "mask_R", True):
+            self.c["frac_arc"] = 0.0; changed = True                            # a rotation-following contact needs a rotation to follow
+        elif self.c.get("mix210", False):
+            ti = float(tilt_yaw(Rc, R_goal)[0][0]); self.c["frac_arc"] = fa if ti > 15.0 else 0.5 * fa; changed = True
+        try:
+            return super()._propose28(m, agg, R_goal, Rc, n_cand)
+        finally:
+            if changed:
+                self.c["frac_arc"] = fa
+
+    def _sweep_ok(self, c, m):
+        """Tool body along the whole path (5 samples per leg) stays outside every fixture box grown by -3 mm."""
+        from opportunistic_play.envs.fixtures import inside
+        if c["wps"] is None or not self.step_geom:
+            return True
+        B = self.g.body
+        if len(B) > 60:
+            B = B[np.linspace(0, len(B) - 1, 60).astype(int)]
+        p = np.asarray(m["tcp_p"], float); Rr = wxyz_to_R(m["tcp_q"])
+        for w in c["wps"]:
+            pw = np.asarray(w[0], float); rv = (w[1] * Rr.inv()).as_rotvec()
+            for f in (0.2, 0.4, 0.6, 0.8, 1.0):
+                P = (R.from_rotvec(rv * f) * Rr).apply(B) + p + f * (pw - p)
+                if inside(P, self.step_geom, -0.003).any():
+                    return False
+            p, Rr = pw, w[1]
+        return True
+
+    def _filters(self, cands, m, R_goal, K):
+        K = self._filters_budget(K)
+        if self.c.get("fix_sweep", False) and self.step_geom:
+            keep = [c for c in cands if self._sweep_ok(c, m)]; self.rej["seen"] += len(cands); self.rej["sweep"] += len(cands) - len(keep); self.stats["sweep_rej"] = self.rej["sweep"]
+            cands = keep or cands
+        return super()._filters(cands, m, R_goal, K)
+
+    # ------------------------------------------------------------------ scoring with the masked goal
+    def _wm_cost(self, cands, m, A, Rg, th_now, c_):
+        from opportunistic_play.envs.robot_controller import waypoint_actions
+        K = len(cands); H = A.shape[1]; core = np.zeros((K, H, A.shape[2]), np.float32); tp0 = np.zeros((K, 3), np.float32); tR0 = np.zeros((K, 3, 3), np.float32)
+        for i, c in enumerate(cands):
+            nn = int(c["meta"].get("n_nav", 0)) if c["wps"] is not None else 0
+            if nn > 0:
+                p0, R0 = c["wps"][nn][0], c["wps"][nn][1]; core[i] = waypoint_actions(p0, R0, list(c["wps"][nn:]), H, c["jaw"], gain=1.0); tp0[i] = p0; tR0[i] = R0.as_matrix()
+            else:
+                core[i] = A[i]; tp0[i] = m["tcp_p"]; tR0[i] = wxyz_to_R(m["tcp_q"]).as_matrix()
+        if self.mask_jaw:
+            core[..., 6] = 0.0
+        ro = self.wm.rollout_core(self.wm.state_from_measure(m, self.step_geom), core, tp0, tR0)
+        thm = goal_error_deg(ro["cube_R_members"], Rg) * float(getattr(self, "mask_R", True)) + self._pos_err_deg(ro["cube_p_members"][..., :2])
+        Jm = stage_cost(thm, ro["cube_p_members"], c_); self._ro = (ro, thm, Jm); n_w = max(1, int(round(self.c["cvar_frac"] * Jm.shape[0])))
+        return np.sort(Jm, 0)[-n_w:].mean(0) + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1
+
+    def _pom_cost(self, cands, m, Rc, R_goal, th_now, Jv):
+        """MPC28._score_pom with the masked error: per member the predicted end pose, expected over move / stay, risk-averse over members."""
+        com = self._com(m, Rc); K = len(cands); sg = self._near_box(com); thetas = [c["meta"]["theta"] for c in cands]
+        rv, dp, pm, pe, force, pf = self.pom.predict(self.obj, self.g.eid, Rc, com, thetas, self._pres(cands), (sg["center"] if sg is not None else None), (sg["half"] if sg is not None else None))
+        M = rv.shape[0]; err = np.zeros((M, K)); mR = float(getattr(self, "mask_R", True))
+        for mi in range(M):
+            err[mi] = mR * np.degrees((R_goal * (R.from_rotvec(rv[mi]) * Rc).inv()).magnitude()) + self._pos_err_deg(com[None, :2] + dp[mi][:, :2])
+        err = pm * err + (1 - pm) * th_now
+        for i, c in enumerate(cands):
+            if "mem_err" in c["meta"]:
+                err[:, i] = np.minimum(err[:, i], float(c["meta"]["mem_err"]) + float(self.c.get("mem_margin", 8.0)))
+        n_w = max(1, int(round(self.c["cvar_frac"] * M))); cv = np.sort(err, 0)[-n_w:].mean(0); J = cv / 30.0 + self.c["w_U"] * np.degrees(np.linalg.norm(rv - rv.mean(0), axis=2)).mean(0) / 10.0
+        J = J + np.maximum(0.0, force - 60.0) / 60.0 * float(self.c.get("w_force", 0.5))
+        end = com + dp.mean(0); lost = (np.abs(end[:, 0]) > 0.33) | (np.abs(end[:, 1]) > 0.33); J = J + 3.0 * lost + self.c["w_noprog"] * (cv > th_now - self.c["noprog_deg"]) * (Jv > th_now / 30.0 - 0.05)
+        return J + self._tabu_cost(cands) + 0.01 * self.rng.random(K), pm
+
+    def _time_raw(self, cands, m):
+        T = np.zeros(len(cands)); p0 = np.asarray(m["tcp_p"], float); R0 = wxyz_to_R(m["tcp_q"])
+        for i, c in enumerate(cands):
+            p, Rr = p0, R0
+            for x in (c["wps"] or []):
+                T[i] += max(np.linalg.norm(np.asarray(x[0], float) - p) / 0.019, (x[1] * Rr.inv()).magnitude() / 0.095); p, Rr = np.asarray(x[0], float), x[1]
+        return T
+
+    def _score210(self, cands, m, R_goal, zs=None):
+        """Outcome model and world model blended after normalisation, plus time. zs: normalisation of an earlier batch of the same decision (refinement)."""
+        Rc = wxyz_to_R(m["q"]); p = np.asarray(m["p"], float); th_now = self._goal_err(m, Rc, R_goal); K = len(cands)
+        A = np.stack([c["actions"] for c in cands]).astype(np.float32)
+        if self.mask_jaw:
+            A[..., 6] = 0.0
+        if self.z_rest is None:
+            self.z_rest = float(p[2])
+        c_ = dict(self.c, z_hi=float(self.z_rest or p[2]) + 0.06, xy_lim=0.3)
+        Jv = np.array([float(c["meta"].get("v", th_now)) / 30.0 for c in cands]); Jp, pm = self._pom_cost(cands, m, Rc, R_goal, th_now, Jv); w = float(self.c.get("w_wm", 0.0)); T = self._time_raw(cands, m)
+        Jw = self._wm_cost(cands, m, A, R_goal.as_matrix(), th_now, c_) if (w > 0 and self.wm is not None) else np.zeros(K)
+        if zs is None:
+            zs = dict(p=(Jp.mean(), max(float(Jp.std()), 1e-6)), w=(Jw.mean(), max(float(Jw.std()), 1e-6)), t=(T.mean(), max(float(T.std()), 1e-6)))
+        z = lambda x, k: (x - zs[k][0]) / zs[k][1]
+        J = (1 - w) * z(Jp, "p") + w * z(Jw, "w") + float(self.c.get("w_time", 0.0)) * z(T, "t")
+        return J, A, dict(th_pred=[None] * K, dis=np.zeros(K), pm=pm.mean(0)), zs
+
+    def _refine(self, cands, J, m, R_goal, n_new):
+        """Perturbations of the best proposals, instantiated and filtered like proposals; returns new candidates (at most n_new)."""
+        out = []; rng = self.rng; ne = int(self.c.get("cem_elite", 4)); order = [int(i) for i in np.argsort(J)[:ne] if cands[int(i)]["meta"].get("theta") is not None]; sc = float(self.c.get("cem_scale", 0.2))
+        if not order:
+            return out
+        tries = 0
+        while len(out) < n_new and tries < 4 * n_new:
+            tries += 1; c0 = cands[order[tries % len(order)]]; th = self.gen.perturb_theta(dict(c0["meta"]["theta"]), sc, rng)
+            if th.get("arc"):
+                th["arc"] = dict(th["arc"], Phi=float(np.clip(float(th["arc"]["Phi"]) * np.exp(rng.normal(0, 0.25 * sc / 0.2)), np.radians(10), np.radians(120))))
+            th["face"] = c0["meta"]["theta"].get("face"); c = self.gen.instantiate(m, th, source="cem", meta_extra=dict(parent=c0["meta"].get("source")))
+            if c is not None and (not self.c.get("fix_sweep", False) or self._sweep_ok(c, m)):
+                out.append(c)
+        return self._kin_filter(out, m, n_new) if (out and self.c.get("kin", False)) else out
+
+    def _score28(self, cands, m, agg, modes, R_goal, eff_index):
+        if self.mode != "pom" or getattr(self.pom, "is_om29", False):
+            return super()._score28(cands, m, agg, modes, R_goal, eff_index)
+        J, A, info, zs = self._score210(cands, m, R_goal)
+        n_cem = int(self.c.get("cem_n", 0)) * int(self.c.get("cem_rounds", 0))
+        if n_cem > 0:
+            for r in range(int(self.c["cem_rounds"])):
+                ext = self._refine(cands, J, m, R_goal, int(self.c["cem_n"]))
+                if not ext:
+                    break
+                J2, A2, info2, _ = self._score210(ext, m, R_goal, zs); cands.extend(ext); J = np.concatenate([J, J2]); A = np.concatenate([A, A2]); info = dict(th_pred=info["th_pred"] + info2["th_pred"], dis=np.concatenate([info["dis"], info2["dis"]]), pm=np.concatenate([info["pm"], info2["pm"]]))
+                self.stats["cem"] = self.stats.get("cem", 0) + len(ext)
+            self.stats["cem_win"] = self.stats.get("cem_win", 0) + int(cands[int(np.argmin(J))]["meta"].get("source") == "cem")
+        R_ = [i for i, c in enumerate(cands) if c["meta"].get("source") == "retry"]
+        if R_:                                                                 # measured response outranks prediction, for a bounded number of tries (as Phase 2.9)
+            J = np.array(J, float); J[R_[int(self.rng.integers(len(R_)))]] = float(np.min(J)) - 1.0
+        if self.record:
+            ro = getattr(self, "_ro", None); v = dict(J=[float(x) for x in J], source=[c["meta"].get("source") for c in cands], paths=[[[round(float(u), 4) for u in w[0]] for w in (c["wps"] or [])] for c in cands], n_nav=[int(c["meta"].get("n_nav", 0)) for c in cands])
+            if ro is not None and ro[1].shape[1] == len(cands):
+                v["th_pred"] = [[round(float(x), 1) for x in r] for r in ro[1].mean(0)]; v["end_R"] = [np.round(r, 4).tolist() for r in ro[0]["cube_R"][:, -1]]; v["end_com"] = [np.round(p, 4).tolist() for p in ro[0]["cube_p"][:, -1]]
+            self._viz = v
+        return J, A, info
+
+    def _filters_budget(self, K):
+        return K - (int(self.c.get("cem_n", 0)) * int(self.c.get("cem_rounds", 0)) if self.c.get("cem_budget", False) else 0)
