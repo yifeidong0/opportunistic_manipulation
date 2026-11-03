@@ -49,7 +49,7 @@ class Data:
                 objs[key] = ObjectModel.from_spec(spec)
             o = wm.add_object(key, objs[key]); com_b = np.asarray(wm.O["com"][o], float)
             keep_sc = None
-            if cap is not None and idx["scenes"] and "ticks" in idx["scenes"][0]:                # play budget (Phase 2.10 play): scenes in collection order while their simulated ticks fit in `cap`
+            if cap is not None and idx.get("scenes") and "ticks" in idx["scenes"][0]:                # play budget (Phase 2.10 play): scenes in collection order while their simulated ticks fit in `cap`
                 cs = np.cumsum([s_["ticks"] for s_ in idx["scenes"]]); keep_sc = set(int(k) for k in np.flatnonzero(cs <= cap))
             for e in idx["episodes"]:
                 if keep_sc is not None and int(e.get("scene", -1)) not in keep_sc:

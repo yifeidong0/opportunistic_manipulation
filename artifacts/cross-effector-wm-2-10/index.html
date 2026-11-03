@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Phase 2.10 cross-object, cross-tool, cross-fixture manipulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet"><style>
+:root{--bg:#f6f7f9;--ink:#15191f;--muted:#5b6573;--line:#d9dee5;--accent:#1f5fae;--card:#ffffff;--good:#1d7a46;--display:"Source Serif 4",Georgia,serif;--body:"IBM Plex Sans",system-ui,sans-serif;}
+/* layout: one reading column, tables allowed wider and scrollable */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#11151a;--ink:#e6eaf0;--muted:#9aa5b3;--line:#2a313b;--accent:#7fb0ef;--card:#181d24;--good:#5fc48b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11151a;--ink:#e6eaf0;--muted:#9aa5b3;--line:#2a313b;--accent:#7fb0ef;--card:#181d24;--good:#5fc48b;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);}
+main{max-width:1060px;margin:0 auto;padding:24px 20px 60px;display:flex;flex-direction:column;gap:34px}
+h1{font:600 2rem/1.2 var(--display);text-wrap:balance;margin:.2rem 0 .6rem}
+h2{font:600 1.35rem/1.3 var(--display);margin:0 0 .6rem;text-wrap:balance}
+h3{margin:.2rem 0;font-size:1rem}
+p{max-width:72ch;margin:.4rem 0}
+.eyebrow{color:var(--accent);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.78rem}
+.lede{font-size:1.06rem;color:var(--muted)}
+.steps,.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
+.steps>div,.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.steps span{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--bg);text-align:center;font-weight:700;font-size:.85rem;line-height:24px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.92rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-size:.8rem;color:var(--muted);font-weight:600}
+th.m{min-width:220px}.sub{font-weight:400;color:var(--muted);font-size:.78rem;max-width:36ch}
+.pct{color:var(--muted)}.ci{color:var(--muted);font-size:.75rem}.na{color:var(--muted)}
+code{font-size:.85em}
+footer{color:var(--muted);font-size:.9rem}
+.big{display:flex;flex-wrap:wrap;gap:14px}.big div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:180px}.big b{font-size:1.5rem;display:block}
+</style></head><body><main>
+<header class="hero">
+  <p class="eyebrow">Phase 2.10 · simulation · live, partial — development runs</p>
+  <h1>One world model and planner for reorienting, moving and posing unseen objects with unseen held tools among passive fixtures</h1>
+  <p class="lede">Can a single geometry-conditioned world model with goal-conditioned MPC, trained only from goal-free play, reorient, move and pose objects it has never seen, using held tools it has never seen, next to fixtures in layouts it has never seen, without any task-, object- or fixture-specific script? Phase 2.10 adds two task families to the Phase 2.9 reorientation benchmark, holds out tools and fixture layouts, and studies which exploration data and which planner changes help.</p>
+  <div class="steps">
+    <div><span>1</span><h3>Goal-free play</h3><p>A robot arm holds a rigid object as a tool and pushes, tips and slides target objects in scenes with 0–2 passive fixtures (walls, steps, blocks, rails). No task goal is used.</p></div>
+    <div><span>2</span><h3>Shared models</h3><p>A geometry-conditioned world model predicts the object's motion tick by tick from point samples of object, tool and fixtures; an outcome model predicts each push's end pose.</p></div>
+    <div><span>3</span><h3>Goal-conditioned MPC</h3><p>Contact primitives are proposed, filtered by the arm's kinematics, scored by both models against one masked goal (orientation, position or both) and executed closed loop.</p></div>
+  </div>
+</header>
+<section><h2>Current result</h2><p>Development runs in progress (started 17:16). No official (frozen, test-split) result exists yet; the official matrix runs only after the controller is frozen.</p></section>
+<section><h2>Benchmark</h2>
+<div class="grid3">
+ <div class="card"><h3>Reorientation</h3><p>Reach a target orientation (turn 90° or 180° about the vertical, or flip onto another stable face). Success: within 30°, at rest and supported for 3 ticks.</p></div>
+ <div class="card"><h3>Reposition</h3><p>Move the centre of mass 10–18 cm (towards, away from or across the robot). Orientation is free. Success: within 5 cm, at rest, 3 ticks.</p></div>
+ <div class="card"><h3>Repose</h3><p>Both at once: a turn or flip plus a 8–15 cm move. Success needs both tolerances in the same 3 ticks.</p></div>
+</div>
+<p><b>Generalisation axes.</b> Targets: 21 training and 15 test objects (the Phase 2.8/2.9 split; the test objects were evaluated in earlier phases). Held tools: 10 training (apple, sugar box, large marker, fork, tuna fish can, spoon, medium clamp, phillips screwdriver, adjustable wrench, tomato soup can) and 4 held out (large clamp, knife, scissors, toy airplane). Fixtures: 600 training layouts (300 single, 300 double), 100 in-domain validation layouts, 200 OOD layouts (100 single, 100 double). OOD layouts come only from reserved bins no play ever produced: every fixture turned 35–45° from facing the object, walls 1.3–1.5× and steps 0.6–0.7× the object's height.</p>
+<p>Official matrix: target (train/test) × tool (train/test) × fixtures (none / in-domain / OOD) × task = 36 cells × 40 trials, frozen before any experiment. Every controller runs the same trials; 300 control ticks (30 s); force reflex at 45 N, safety stop at 80 N.</p>
+</section>
+<section><h2>Development panel (training objects and tools, training fixture layouts)</h2>
+<p>360 trials on training objects at held-out starts and 3 development objects. Numbers are successes over valid trials with 95 % Wilson intervals; invalid starts are excluded.</p>
+<div class="tw"><table><thead><tr><th>Controller</th><th>All</th><th>Reorientation</th><th>Flip only</th><th>Reposition</th><th>Repose</th><th>0 fixtures</th><th>1 fixture</th><th>2 fixtures</th></tr></thead><tbody><tr><th class="m">Baseline: Phase 2.9 frozen controller + masked goal interface (base29)<div class="sub">Phase 2.9 frozen controller (Phase 2.8 world model 75 % + outcome model 25 %, median reflex, retry) with the Phase 2.10 masked goal interface; no 2.10 option</div></th><td><b>149/197</b> <span class="pct">76 %</span><div class="ci">69–81</div></td><td><b>72/113</b> <span class="pct">64 %</span><div class="ci">55–72</div></td><td><b>16/35</b> <span class="pct">46 %</span><div class="ci">30–62</div></td><td><b>77/84</b> <span class="pct">92 %</span><div class="ci">84–96</div></td><td class="na">–</td><td><b>63/75</b> <span class="pct">84 %</span><div class="ci">74–91</div></td><td><b>60/78</b> <span class="pct">77 %</span><div class="ci">66–85</div></td><td><b>26/44</b> <span class="pct">59 %</span><div class="ci">44–72</div></td></tr></tbody></table></div>
+</section>
+<section><h2>Exploration arms (data-efficiency study)</h2>
+<p>Adaptation to a held tool the base world model never saw (adjustable wrench, a training tool): four exploration strategies with the same simulated-tick budget, 10 training objects, 15k ticks each. World models are then fine-tuned from the same base model at 0, 25k, 75k and 150k added ticks.</p>
+<div class="tw"><table><thead><tr><th>Exploration arm</th><th>Datasets</th><th>Simulated ticks / budget</th><th>Labelled pushes</th><th>Distinct effect bins</th><th>Settled tilt &gt; 30°</th><th>Fixture contact</th></tr></thead><tbody><tr><th>A: uniform feasible contacts</th><td>11</td><td>144,292 / 165,000</td><td>2,905</td><td>88</td><td>143</td><td>411</td></tr><tr><th>B: world-model ensemble disagreement</th><td>5</td><td>48,954 / 75,000</td><td>928</td><td>59</td><td>60</td><td>195</td></tr></tbody></table></div>
+</section>
+<section><h2>What failed or is not done</h2><ul><li>Simulation only (ManiSkill 3, CPU PhysX, convex-hull collisions, estimated friction).</li><li>The 15 test objects were evaluated in Phases 2.8 and 2.9; the new held-out axes are tools, fixture layouts and the two new task families.</li><li>OOD fixture layouts are parametric holdouts (angles and heights), not new composition types.</li></ul></section>
+<footer><h2>Provenance</h2><p>Branch <code>nov_3_cross_fixture_2_10</code>. Splits sha d013dab7c8ad. Records: <code>results/oplay210/eval/&lt;controller&gt;/&lt;manifest&gt;/</code>; report <code>docs/cross_effector_wm_2_10/PHASE_2_10_RESULTS.md</code>. Page built 2026-11-03 17:35 CET by <code>scripts/v210/page210.py</code>.</p></footer>
+</main></body></html>

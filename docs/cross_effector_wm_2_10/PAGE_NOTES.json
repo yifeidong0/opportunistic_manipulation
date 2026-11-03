@@ -1,0 +1,17 @@
+{
+ "lede": "Can a single geometry-conditioned world model with goal-conditioned MPC, trained only from goal-free play, reorient, move and pose objects it has never seen, using held tools it has never seen, next to fixtures in layouts it has never seen, without any task-, object- or fixture-specific script? Phase 2.10 adds two task families to the Phase 2.9 reorientation benchmark, holds out tools and fixture layouts, and studies which exploration data and which planner changes help.",
+ "names": {
+  "base29": "Baseline: Phase 2.9 frozen controller + masked goal interface (base29)",
+  "tw": "Twist-ranked proposals (tw)",
+  "twm": "Twist-ranked proposals + goal-geometry proposal mix (twm)",
+  "fs": "Fixture-sweep feasibility (fs)",
+  "twmf": "Twist + mix + fixture sweep (twmf)",
+  "cemx": "twmf + CEM refinement, +8 scored proposals (cemx)",
+  "cemb": "twmf + CEM refinement, equal budget (cemb)"
+ },
+ "arms": {"A1": "A: uniform feasible contacts", "B1": "B: world-model ensemble disagreement", "C1": "C: B + effect and contact-transition novelty", "D1": "D: C + cross-tool contact-effect transfer library", "val7": "Validation set (uniform, other 11 objects)"},
+ "dev_ctrls": ["base29", "tw", "twm", "fs", "twmf"],
+ "current_html": "<p>Development runs in progress (started 17:16). No official (frozen, test-split) result exists yet; the official matrix runs only after the controller is frozen.</p>",
+ "play_caption": "Adaptation to a held tool the base world model never saw (adjustable wrench, a training tool): four exploration strategies with the same simulated-tick budget, 10 training objects, 15k ticks each. World models are then fine-tuned from the same base model at 0, 25k, 75k and 150k added ticks.",
+ "limits_html": "<ul><li>Simulation only (ManiSkill 3, CPU PhysX, convex-hull collisions, estimated friction).</li><li>The 15 test objects were evaluated in Phases 2.8 and 2.9; the new held-out axes are tools, fixture layouts and the two new task families.</li><li>OOD fixture layouts are parametric holdouts (angles and heights), not new composition types.</li></ul>"
+}

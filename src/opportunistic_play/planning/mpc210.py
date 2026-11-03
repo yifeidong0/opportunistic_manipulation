@@ -128,8 +128,14 @@ class MPC210(MPC29):
             core[..., 6] = 0.0
         ro = self.wm.rollout_core(self.wm.state_from_measure(m, self.step_geom), core, tp0, tR0)
         thm = goal_error_deg(ro["cube_R_members"], Rg) * float(getattr(self, "mask_R", True)) + self._pos_err_deg(ro["cube_p_members"][..., :2])
-        Jm = stage_cost(thm, ro["cube_p_members"], c_); self._ro = (ro, thm, Jm); n_w = max(1, int(round(self.c["cvar_frac"] * Jm.shape[0])))
-        return np.sort(Jm, 0)[-n_w:].mean(0) + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1
+        Jm = stage_cost(thm, ro["cube_p_members"], c_); self._ro = (ro, thm, Jm)
+        return self._agg(Jm) + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1
+
+    def _agg(self, X):
+        """Aggregate over ensemble members (axis 0). risk = cvar (Phase 2.9: mean of the worst cvar_frac), mean, or opt (mean of the best cvar_frac:
+        a proposal that some members expect to work is tried, which matters when failure is cheap and the needed event is rare)."""
+        r = self.c.get("risk", "cvar"); n_w = max(1, int(round(self.c["cvar_frac"] * X.shape[0]))); S = np.sort(X, 0)
+        return S[-n_w:].mean(0) if r == "cvar" else (X.mean(0) if r == "mean" else S[:n_w].mean(0))
 
     def _pom_cost(self, cands, m, Rc, R_goal, th_now, Jv):
         """MPC28._score_pom with the masked error: per member the predicted end pose, expected over move / stay, risk-averse over members."""
@@ -142,7 +148,7 @@ class MPC210(MPC29):
         for i, c in enumerate(cands):
             if "mem_err" in c["meta"]:
                 err[:, i] = np.minimum(err[:, i], float(c["meta"]["mem_err"]) + float(self.c.get("mem_margin", 8.0)))
-        n_w = max(1, int(round(self.c["cvar_frac"] * M))); cv = np.sort(err, 0)[-n_w:].mean(0); J = cv / 30.0 + self.c["w_U"] * np.degrees(np.linalg.norm(rv - rv.mean(0), axis=2)).mean(0) / 10.0
+        cv = self._agg(err); J = cv / 30.0 + self.c["w_U"] * np.degrees(np.linalg.norm(rv - rv.mean(0), axis=2)).mean(0) / 10.0
         J = J + np.maximum(0.0, force - 60.0) / 60.0 * float(self.c.get("w_force", 0.5))
         end = com + dp.mean(0); lost = (np.abs(end[:, 0]) > 0.33) | (np.abs(end[:, 1]) > 0.33); J = J + 3.0 * lost + self.c["w_noprog"] * (cv > th_now - self.c["noprog_deg"]) * (Jv > th_now / 30.0 - 0.05)
         return J + self._tabu_cost(cands) + 0.01 * self.rng.random(K), pm
