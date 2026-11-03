@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture-Diverse Reorientation</title>
+<style>
+:root{--bg:#f7f6f2;--fg:#1f2326;--mut:#5d6468;--line:#d9d7cf;--acc:#9a4a1c;--warn:#fbeed9;--card:#fffdf8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17191b;--fg:#e8e6e0;--mut:#a3a8ab;--line:#33373a;--acc:#e8a06a;--warn:#3a2c17;--card:#1f2224;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17191b;--fg:#e8e6e0;--mut:#a3a8ab;--line:#33373a;--acc:#e8a06a;--warn:#3a2c17;--card:#1f2224;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);margin:0;font:16px/1.6 Georgia,'Iowan Old Style',serif}
+main{max-width:860px;margin:auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:2rem;line-height:1.2;margin:.2em 0;text-wrap:balance}h2{font-size:1.3rem;margin-top:2.2em;text-wrap:balance}
+.eye{font:600 .75rem/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.live{background:var(--warn);padding:12px 16px;border-radius:6px;font-family:system-ui,sans-serif;font-size:.92rem}
+.tbl{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;width:100%;font:.92rem/1.45 system-ui,sans-serif}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{color:var(--mut);font-size:.9rem}li{margin:.3em 0}code{font-size:.88em}
+</style></head><body><main>
+<div class="eye">Simulation · live progress, partial results</div>
+<h1>Fixture-Diverse Reorientation</h1>
+<p>Can a robot arm holding a tool learn to tip and reorient objects it has never seen, using walls, steps and blocks around them, with no scripted solution? The bar is above 80 % on 21 training objects and 15 test objects, in the benchmark of the previous stage.</p>
+<p class="live"><b>Status 2026-11-03 03:05 CET, 3.3 h of 12 h.</b> Collecting data and testing variants on development objects. The test objects have not been run. No new method beats the previous stage yet. Every number here is partial and may change.</p>
+
+<h2>The bar</h2>
+<div class="tbl"><table><tr><th>Split</th><th>Previous stage (2.8)</th><th>Needed</th><th>Reorient, previous stage</th><th>Reorient target</th></tr>
+<tr><td>Training, 21 objects</td><td class="n">757/1008 (75.1 %)</td><td class="n">807/1008</td><td class="n">206/336 (61.3 %)</td><td class="n">75 %</td></tr>
+<tr><td>Test, 15 objects</td><td class="n">501/720 (69.6 %)</td><td class="n">577/720</td><td class="n">113/240 (47.1 %)</td><td class="n">65 %</td></tr></table></div>
+
+<h2>Variants so far: none clearly beats the previous stage</h2>
+<p>Development suite, same trials for both methods. Only trials valid for both count. A change of about 5 points needs at least 150 paired trials.</p>
+<div class="tbl"><table><tr><th>Method</th><th>What it changes</th><th>Variant</th><th>Previous stage</th><th>State</th></tr>
+<tr><td>Previous models + steadier force reflex (<code>rm</code>)</td><td>The tool backs off on a 3-tick median of force, not on each spike</td><td class="n">121/161</td><td class="n">117/161</td><td>Complete, within noise</td></tr>
+<tr><td>Goal head + retrained world model (<code>s1</code>)</td><td>An outcome model scores each push for the required rotation; early model, part of the data</td><td class="n">110/157</td><td class="n">113/157</td><td>Complete, no gain</td></tr>
+<tr><td>Previous models + retry (<code>m1</code>)</td><td>A contact that gained and fell back is tried again, pushing further</td><td class="n">49/54</td><td class="n">45/54</td><td>Partial, 18 of 54 cells; 5 wins, 1 loss</td></tr></table></div>
+
+<h2>Reorient fails where an object only just tips</h2>
+<p>A side push at the top tips an object before it slides only if friction times height exceeds the distance from the centre of mass to the support edge. The ratio of the two predicts failure. In the middle band a working proposal usually exists, about one in twenty, and learned ranking misses it.</p>
+<div class="tbl"><table><tr><th>Tipping ratio</th><th>Trials</th><th>Learned ranking</th><th>Simulator ranking (privileged)</th></tr>
+<tr><td>Below 1.2</td><td class="n">12</td><td class="n">8 %</td><td class="n">7 %</td></tr>
+<tr><td>1.2 to 2</td><td class="n">50</td><td class="n">28 %</td><td class="n">69 %</td></tr>
+<tr><td>Above 2</td><td class="n">106</td><td class="n">82 %</td><td class="n">92 %</td></tr></table></div>
+<p class="note">Reorient goals on training objects, earlier development runs of the previous stage (R0 learned, R3 simulator).</p>
+
+<h2>Method, as far as it is built</h2>
+<ul>
+<li><b>Scenes:</b> 0 to 3 passive walls, steps, blocks or rails with continuous size and pose. 906 evaluation scenes were frozen before any training.</li>
+<li><b>Data:</b> at each decision about 8 contact proposals are simulated from one saved state, and the object continues from one outcome. So far 42,001 labelled proposals with 4,476 tips; the previous stage had 18,774 proposals.</li>
+<li><b>Outcome model:</b> not a world model. One forward pass from geometry and proposal to the settled result, with heads for staying and for tipping, and a goal head.</li>
+<li><b>World model:</b> the same tick-by-tick geometry-conditioned predictor, retrained on old and new data.</li>
+<li><b>Planner:</b> closed-loop choice among 24 proposals, with optional fixture-based proposals and a second stage. Neither has been evaluated yet.</li></ul>
+
+<h2>Negative results and limits</h2>
+<ul>
+<li>Pressing on top and dragging: 0 of 100 proposals reached a tilt goal. Removed.</li>
+<li>An outcome model alone lost clearly on yaw 180 (23/50) and needs the world model.</li>
+<li>Two of my bugs crashed development runs, which were restarted. A clean reboot at 02:55 lost only work in progress.</li>
+<li>Simulation only: convex-hull collision, mass from hull volume, friction is an estimate.</li></ul>
+
+<h2>Next</h2>
+<p>Finish the data rounds, retrain on all data, keep only variants that gain on at least 150 paired trials, and freeze by about 07:15. Then run the locked evaluation on the original scenes and on the new fixture scenes, paired against the previous stage.</p>
+<p class="note">Branch <code>nov_3_fixture_play_2_9</code>. Live report: <code>docs/cross_effector_wm_2_9/PHASE_2_9_RESULTS.md</code>. Records: <code>results/oplay29/dev</code>. Previous stage reference: <code>docs/cross_object_2_8b/FINAL_TABLES.json</code>.</p>
+</main></body></html>
