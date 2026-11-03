@@ -47,7 +47,8 @@ for gi, (f, i, sc, spec, tool) in enumerate(G):
         J = [j for j in J if len(z[f"{j}/action"]) >= 12][:8]
         if not J:
             continue
-        H = min(max(TK) + 1, max(len(z[f"{j}/action"]) for j in J)); A = np.zeros((len(J), H, 7), np.float32)                # rollouts only as long as the longest reported horizon; tp = np.zeros((len(J), 3), np.float32); tR = np.zeros((len(J), 3, 3), np.float32)
+        # rollouts only as long as the longest reported horizon
+        H = min(max(TK) + 1, max(len(z[f"{j}/action"]) for j in J)); A = np.zeros((len(J), H, 7), np.float32); tp = np.zeros((len(J), 3), np.float32); tR = np.zeros((len(J), 3, 3), np.float32)
         for n, j in enumerate(J):
             x = z[f"{j}/action"][:H]; A[n, :len(x)] = x; tp[n] = z[f"{j}/tcp_p"][0]; tR[n] = wxyz_to_R(z[f"{j}/tcp_q"][0]).as_matrix()
         j = J[0]; m0 = dict(p=z[f"{j}/cube_p"][0], q=z[f"{j}/cube_q"][0], v=z[f"{j}/cube_v"][0], w=z[f"{j}/cube_w"][0], tcp_p=z[f"{j}/tcp_p"][0], tcp_q=z[f"{j}/tcp_q"][0], tcp_v=z[f"{j}/tcp_v"][0], tcp_w=z[f"{j}/tcp_w"][0]); RO = {}
