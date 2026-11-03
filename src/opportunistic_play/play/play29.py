@@ -63,7 +63,10 @@ def contact_key(m, n_fx):
 class Collector:
     def __init__(self, a, split):
         from opportunistic_play.objects import ObjectModel
-        self.a = a; self.split = split; self.entry = split["objects"][a.asset]; self.spec = object_spec(split, a.asset); self.V = np.asarray(ObjectModel.from_spec(self.spec).hull.vertices, float); self.g = EffectorGeometry(a.tool); self.cfg = load_cfg(); self.pom = None; self.counts = {}; self.mix = dict(MIX, **json.loads(a.mix)); self.t_used = 0.0
+        self.a = a; self.split = split; self.entry = split["objects"][a.asset]; self.spec = object_spec(split, a.asset)
+        if a.scale:                                                           # geometry augmentation: a training object stretched along its body axes; stable poses of the original are only starts, physics settles them
+            sc = [float(x) for x in a.scale.split(",")]; self.spec = dict(self.spec, scale=sc, name=f"{a.asset}@{a.scale}")
+        self.V = np.asarray(ObjectModel.from_spec(self.spec).hull.vertices, float); self.g = EffectorGeometry(a.tool); self.cfg = load_cfg(); self.pom = None; self.counts = {}; self.mix = dict(MIX, **json.loads(a.mix)); self.t_used = 0.0
         if a.select == "active" and a.pom:
             from opportunistic_play.models.pom28 import POM
             self.pom = POM.load(a.pom)
@@ -248,8 +251,8 @@ class Collector:
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--asset", required=True); ap.add_argument("--tool", required=True); ap.add_argument("--seconds", type=float, default=300); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--out", required=True); ap.add_argument("--scenes", default="mixed", choices=["mixed", "single", "canonical"]); ap.add_argument("--select", default="active", choices=["active", "uniform"]); ap.add_argument("--pom", default="results/oplay28c/pom/p"); ap.add_argument("--k", type=int, default=8); ap.add_argument("--pool", type=int, default=30); ap.add_argument("--decisions", type=int, default=6); ap.add_argument("--settle", type=int, default=14); ap.add_argument("--p-hold", dest="p_hold", type=float, default=0.25); ap.add_argument("--mix", default="{}"); ap.add_argument("--reflex", type=int, default=1); ap.add_argument("--scene-limit", dest="scene_limit", type=float, default=120.0)
-    a = ap.parse_args(); split = json.loads(split_file().read_text()); assert a.asset in split["train"] + split.get("dev_exposed", []), "play runs on training and development objects only"; out = Path(a.out); out.mkdir(parents=True, exist_ok=True); f = out / "index.json"; C = Collector(a, split); I = json.loads(f.read_text()) if f.exists() else dict(manifest=dict(object_spec=object_spec(split, a.asset), args=vars(a), split=str(split_file())), episodes=[], scenes=[], seconds=0.0, counts={})
+    ap = argparse.ArgumentParser(); ap.add_argument("--asset", required=True); ap.add_argument("--tool", required=True); ap.add_argument("--seconds", type=float, default=300); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--out", required=True); ap.add_argument("--scenes", default="mixed", choices=["mixed", "single", "canonical"]); ap.add_argument("--select", default="active", choices=["active", "uniform"]); ap.add_argument("--pom", default="results/oplay28c/pom/p"); ap.add_argument("--k", type=int, default=8); ap.add_argument("--pool", type=int, default=30); ap.add_argument("--decisions", type=int, default=6); ap.add_argument("--settle", type=int, default=14); ap.add_argument("--p-hold", dest="p_hold", type=float, default=0.25); ap.add_argument("--mix", default="{}"); ap.add_argument("--reflex", type=int, default=1); ap.add_argument("--scale", default=""); ap.add_argument("--scene-limit", dest="scene_limit", type=float, default=120.0)
+    a = ap.parse_args(); split = json.loads(split_file().read_text()); assert a.asset in split["train"] + split.get("dev_exposed", []), "play runs on training and development objects only"; out = Path(a.out); out.mkdir(parents=True, exist_ok=True); f = out / "index.json"; C = Collector(a, split); I = json.loads(f.read_text()) if f.exists() else dict(manifest=dict(object_spec=C.spec, args=vars(a), split=str(split_file())), episodes=[], scenes=[], seconds=0.0, counts={})
     C.counts = dict(I.get("counts", {})); budget_used = float(I["seconds"]); i = len(I["scenes"]); t_job = time.time(); base = budget_used
     while budget_used < a.seconds:
         t0 = time.time(); sc, recs, trajs, stat = C.run_scene(i); fn = f"sc_{i:05d}.npz"; fr = f"rec_{i:05d}.json"

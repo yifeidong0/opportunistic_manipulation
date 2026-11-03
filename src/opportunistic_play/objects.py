@@ -256,7 +256,7 @@ class MeshObject(ObjectModel):
             d = GSO_MODELS / asset
         src = d / "collision.ply" if (d / "collision.ply").exists() else d / "textured.obj"
         m = trimesh.load(src, force="mesh"); m.apply_scale(scale)
-        self.visual_path = str(d / "textured.obj") if (d / "textured.obj").exists() else None
+        self.visual_path = str(d / "textured.obj") if (d / "textured.obj").exists() and np.allclose(scale, 1.0) else None      # a stretched copy shows its hull
         self.hull = m.convex_hull; self.mesh = m; self.name = name or asset
         info = YCB_MODELS / "info_pick_v0.json"
         if mass is None:
