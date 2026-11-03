@@ -18,7 +18,7 @@ video{width:100%;border-radius:6px;background:#000}
 <div class="eye">Simulation · Phase 2.9 · results with the locked evaluation</div>
 <h1>Fixture-Diverse Reorientation</h1>
 <p>Can a robot arm holding a tool learn to tip and reorient objects it has never seen, from interaction in scenes full of walls, steps and blocks, with no scripted solution? The bar was above 80 % on 21 training objects and 15 test objects of the previous stage's benchmark.</p>
-<p class="live">Final, 2026-11-03 10:05 CET. All locked evaluation is complete (step benchmark 1,728 trials per controller; fixture-scene subsets declared before any result). Run time 10.1 h of 12 h.</p>
+<p class="live">Final, 2026-11-03 09:51 CET. All locked evaluation is complete (step benchmark 1,728 trials per controller; fixture-scene subsets declared before any result). Run time 10.1 h of 12 h.</p>
 <div class="verdict"><b>Verdict.</b> The bar is missed, and the new phase does not improve on the previous one. Five times more interaction data made the world model better at predicting tips, but no model trained on it beat the previous models in closed loop on development objects. The frozen Phase 2.9 controller therefore keeps the previous models and changes only how pushes are executed. On the step benchmark it is level with the previous controller within noise; in the new fixture scenes it is level as well. More fixtures make both controllers worse.</div>
 
 <h2>The controllers compared</h2>

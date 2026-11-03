@@ -1,6 +1,6 @@
 # Phase 2.9 results: fixture-diverse play and reorientation of unseen objects
 
-Updated 2026-11-03 10:00 CET. **Status: final.** Run started 2026-11-02 23:43, all evaluation finished 09:48 (10.1 h of the 12 h budget). Page: https://claude.ai/artifact/T8imnudU74FsyyXvoWq1PR. Instruction: `PHASE_2_9_CLAUDE.md`. Written for a robotics researcher who has not followed the internal phases; all numbers are measured in simulation (ManiSkill 3, CPU PhysX, xArm7 holding one of 8 tools).
+Updated 2026-11-03 09:51 CET. **Status: final.** Run started 2026-11-02 23:43, all evaluation finished 09:48 (10.1 h of the 12 h budget). Page: https://claude.ai/artifact/T8imnudU74FsyyXvoWq1PR. Instruction: `PHASE_2_9_CLAUDE.md`. Written for a robotics researcher who has not followed the internal phases; all numbers are measured in simulation (ManiSkill 3, CPU PhysX, xArm7 holding one of 8 tools).
 
 ## Verdict
 

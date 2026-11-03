@@ -1,6 +1,6 @@
 # Phase 2.9 handoff
 
-Updated 2026-11-03 10:05 CET. **Status: closed.** All evaluation finished at 09:48; nothing is running. Read `PHASE_2_9_RESULTS.md` first (final report); the page is https://claude.ai/artifact/T8imnudU74FsyyXvoWq1PR.
+Updated 2026-11-03 09:51 CET. **Status: closed.** All evaluation finished at 09:48; nothing is running. Read `PHASE_2_9_RESULTS.md` first (final report); the page is https://claude.ai/artifact/T8imnudU74FsyyXvoWq1PR.
 
 Outcome in one line: bars missed (test 489/720, training 735/1008); level with Phase 2.8 within noise on the step benchmark and in fixture scenes; models trained on the new data predicted tips better but lost in closed loop, so the frozen controller keeps the Phase 2.8 models.
 
