@@ -16,7 +16,7 @@ h1{font-size:2rem;line-height:1.2;margin:.2em 0;text-wrap:balance}h2{font-size:1
 <div class="eye">Simulation · live progress, partial results</div>
 <h1>Fixture-Diverse Reorientation</h1>
 <p>Can a robot arm holding a tool learn to tip and reorient objects it has never seen, using walls, steps and blocks around them, with no scripted solution? The bar is above 80 % on 21 training objects and 15 test objects, in the benchmark of the previous stage.</p>
-<p class="live"><b>Status 2026-11-03 03:37 CET, 3.9 h of 12 h.</b> Collecting data and testing variants on development objects. The test objects have not been run. No new method beats the previous stage yet. Every number here is partial and may change.</p>
+<p class="live"><b>Status 2026-11-03 06:27 CET, 6.7 h of 12 h.</b> All interaction data is collected. The world model is being fine-tuned on all of it. The previous controller is running on the new fixture scenes for the paired comparison. The test objects have not been run with the new method. Every number here is partial and may change.</p>
 
 <h2>The bar</h2>
 <div class="tbl"><table><tr><th>Split</th><th>Previous stage (2.8)</th><th>Needed</th><th>Reorient, previous stage</th><th>Reorient target</th></tr>
@@ -28,6 +28,16 @@ h1{font-size:2rem;line-height:1.2;margin:.2em 0;text-wrap:balance}h2{font-size:1
 <p>About two and a half minutes of real rollouts from the dataset, one after another: 16 training objects, 7 tools, 24 rollouts. Selection takes, per outcome, a fixed share: 8 tips with a fixture touched, 8 tips without, 4 tilts that fell back, 4 pushes with no tip. So tips are over-represented here; in the data about one proposal in ten tips.</p>
 <video controls preload="metadata" playsinline poster="assets/play.jpg" style="width:100%;border-radius:6px;background:#000" src="assets/play.mp4"></video>
 <p class="note">Replay of logged states, not a new simulation: each frame puts the object at its recorded pose and the arm at the joint angles that reach the recorded tool pose. All clips so far come from single-fixture scenes; the round with 0 to 3 fixtures is still running. Caption: object, held tool, fixtures, proposal kind, tilt since the start, outcome.</p>
+
+<h2>How accurate is the world model?</h2>
+<p>Not accurate enough over long horizons. Free-running prediction from the first logged state under the logged actions, on 2,320 rollouts of the 3 development objects no model trained on, split by what really happened. Mean rotation error in degrees, then centre-of-mass error in centimetres.</p>
+<div class="tbl"><table><tr><th>World model</th><th>Stayed, 10 ticks</th><th>Stayed, 30 ticks</th><th>Fell back, 30 ticks</th><th>Tipped, 10 ticks</th><th>Tipped, 30 ticks</th></tr>
+<tr><td>No motion (baseline)</td><td class="n">10.9 / 1.46</td><td class="n">11.5 / 1.72</td><td class="n">22.9 / 2.14</td><td class="n">49.8 / 2.73</td><td class="n">69.5 / 4.34</td></tr>
+<tr><td>Previous stage (<code>a</code>)</td><td class="n">7.5 / 0.75</td><td class="n">11.7 / 1.62</td><td class="n">21.3 / 1.91</td><td class="n">39.9 / 1.49</td><td class="n">53.1 / 2.63</td></tr>
+<tr><td>+ first new data round (<code>w1</code>)</td><td class="n">7.8 / 0.73</td><td class="n">11.0 / 1.43</td><td class="n">20.7 / 1.80</td><td class="n">40.6 / 1.47</td><td class="n">54.8 / 2.55</td></tr>
+<tr><td>+ two rounds (<code>w2</code>)</td><td class="n">7.6 / 0.70</td><td class="n">10.6 / 1.33</td><td class="n">20.4 / 1.77</td><td class="n">41.0 / 1.46</td><td class="n">55.8 / 2.53</td></tr>
+<tr><td>+ two rounds, tips weighted 10×, 30-tick training rollouts (<code>w3</code>)</td><td class="n">8.9 / 0.77</td><td class="n">13.0 / 1.46</td><td class="n">21.9 / 1.78</td><td class="n">33.6 / 1.38</td><td class="n">44.6 / 2.49</td></tr></table></div>
+<p class="note">Rollouts: stayed 1,835 at 10 ticks and 870 at 30; fell back 140 at 30; tipped 192 at 10 and 105 at 30. After 10 ticks every model beats no motion. By 30 ticks rotation of objects that do not tip is no better than no motion, while position stays better. Weighting tips cuts tip error by 11° but makes the model predict motion where there is none. With the tool forced to its logged pose the error falls only slightly (12.0 to 10.2° at 30 ticks on a small sample), so most error comes from the object's contact dynamics, not from the tool. Next: <code>w3</code> fine-tuned on all 3.9 million new ticks with a milder tip weight.</p>
 
 <h2>World model against the simulator</h2>
 <p>The world model must predict the object tick by tick from the first state and the actions alone. On objects it never trained on it follows pushes that slide or turn the object, and it misses tips. Mean error at the end of the clip: 12 deg where the object stayed, 17 deg where it tilted and fell back, 67 and 69 deg where it tipped (4 clips each).</p>
@@ -53,7 +63,7 @@ h1{font-size:2rem;line-height:1.2;margin:.2em 0;text-wrap:balance}h2{font-size:1
 <h2>Method, as far as it is built</h2>
 <ul>
 <li><b>Scenes:</b> 0 to 3 passive walls, steps, blocks or rails with continuous size and pose. 906 evaluation scenes were frozen before any training.</li>
-<li><b>Data:</b> at each decision about 8 contact proposals are simulated from one saved state, and the object continues from one outcome. So far about 46,000 labelled proposals in three rounds; the first two, 41,703 proposals, hold 4,409 tips; the previous stage had 18,774 proposals.</li>
+<li><b>Data:</b> at each decision about 8 contact proposals are simulated from one saved state, and the object continues from one outcome. So far 88,081 labelled proposals, 8,586 of them tips, and 3.9 million ticks, in rounds with one fixture, the previous step, 0 to 3 fixtures, stretched training objects with 8 more tools, and a uniform-sampling control. The previous stage had 18,774 proposals and 0.84 million ticks; the previous stage had 18,774 proposals.</li>
 <li><b>Outcome model:</b> not a world model. One forward pass from geometry and proposal to the settled result, with heads for staying and for tipping, and a goal head.</li>
 <li><b>World model:</b> the same tick-by-tick geometry-conditioned predictor, retrained on old and new data.</li>
 <li><b>Planner:</b> closed-loop choice among 24 proposals, with optional fixture-based proposals and a second stage. Neither has been evaluated yet.</li></ul>
