@@ -1,6 +1,6 @@
 # Phase 2.9 results (live)
 
-Updated 2026-11-03 02:40 CET. Status: data round 2 running, closed-loop hybrids running. Elapsed 3.0 h of 12 h. All numbers partial, from files on disk, development data only. Changed this hour: failure analysis by tipping ratio (see `PHASE_2_9_FAILURES.md`), play now aims at neighbouring stable poses with the planner's proposals, goal head takes a physics-derived lever input. One bug cost time: a config not restored on model load crashed a batch of runs; fixed, rerun.
+Updated 2026-11-03 03:50 CET. Status: data round f2 (0-3 fixtures) running, world model w2 retraining on all data so far, two planner variants on the development suite. Elapsed 4.1 h of 12 h. All numbers from files on disk, development data only; no test object has been run. Live page: https://claude.ai/artifact/T8imnudU74FsyyXvoWq1PR. Changed this hour: machine rebooted cleanly at 02:55 and every queue resumed from disk; development runs s1, s2, m1, m2 finished or stopped; videos of the data and of world-model prediction against the simulator are on the page.
 
 ## Question
 
@@ -46,4 +46,19 @@ Proposal hit rates per tilt proposal, planner distribution, 3,392 proposals: rat
 
 ## Results
 
-No new method beats the reference on the development suite yet. Closed loop, paired against the Phase 2.8 hybrid: outcome model with early goal head alone 89/148 against 110/148; 75 % goal head, 25 % world model 58/80 against 63/80. Reference: Phase 2.8 test 501/720, training 757/1008. Reflex change alone on the development suite: 120/158 against 116/158.
+Development suite, paired with the Phase 2.8 hybrid on the same trials (base 117/161). Records `results/oplay29/dev/<run>`, summary `scripts/v2/devsum29.py`.
+
+| Run | Change | Paired | Base | Wins / losses | Reorient | State |
+|---|---|---|---|---|---|---|
+| rm | Phase 2.8 models, median force reflex | 121/161 | 117/161 | 10 / 6 | 33/53 | final |
+| m1 | rm + retry of a contact that gained and fell back | 123/161 | 117/161 | 13 / 7 | 35/53 | final, best so far, not significant |
+| m2 | m1 + arc servo + follow-through | 35/54 | 41/54 | 3 / 9 | 9/18 | stopped, worse, 9 safety stops |
+| s1 | goal head (o1) + world model w1, scoring 75/25 by goal geometry | 110/157 | 113/157 | 14 / 17 | 27/49 | final, no gain |
+| s2 | as s1 with the Phase 2.8 world model | 111/157 | 114/157 | 8 / 11 | 29/49 | final, no gain |
+| q0 | goal head alone, early model | 89/148 | 110/148 | 10 / 31 | 25/47 | final, worse |
+| m3 | m1 + fixture affordances in the pool (20 %) | | | | | running |
+| m4 | m1 + wait for the object to rest before deciding | | | | | queued |
+
+World model against the simulator on development objects (video on the page, 16 clips, 4 per outcome): final rotation error 12 deg when the object stayed, 17 deg when it fell back, 67-69 deg when it tipped. A table over all saved rollouts is being computed (`WM_ERROR.json`).
+
+Next: finish f2, retrain the outcome model on all data, test the best scorer with retry; freeze by about 07:15; then Panels A, B, C.
