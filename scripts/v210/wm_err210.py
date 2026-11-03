@@ -15,7 +15,7 @@ from opportunistic_play.common import wxyz_to_R
 from opportunistic_play.models.wm28 import load_any
 from opportunistic_play.objects import ObjectModel
 
-ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+"); ap.add_argument("--wm", nargs="+"); ap.add_argument("--out"); ap.add_argument("--max-groups", type=int, default=400); ap.add_argument("--seed", type=int, default=210)
+ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+"); ap.add_argument("--wm", nargs="+"); ap.add_argument("--out"); ap.add_argument("--max-groups", type=int, default=400); ap.add_argument("--seed", type=int, default=210); ap.add_argument("--groups-per-scene", type=int, default=2, help="decision states per scene (each holds up to 8 labelled rollouts from one saved state)")
 a = ap.parse_args(); dev = os.environ.get("OPLAY_DEVICE", "cpu"); W = {k.split("=")[0]: load_any(k.split("=")[1]).to(dev) for k in a.wm}; rng = np.random.default_rng(a.seed); TK = (10, 30, 60)
 for w in W.values():
     w.tcp_mode = "projected"
@@ -43,7 +43,7 @@ for gi, (f, i, sc, spec, tool) in enumerate(G):
     for k in z:
         if k.endswith("/cube_q"):
             By.setdefault(tuple(np.round(z[k][0], 3)), []).append(k.split("/")[0])
-    for J in By.values():
+    for J in list(By.values())[:a.groups_per_scene]:
         J = [j for j in J if len(z[f"{j}/action"]) >= 12][:8]
         if not J:
             continue
