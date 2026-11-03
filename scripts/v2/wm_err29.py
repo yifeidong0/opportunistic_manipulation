@@ -16,7 +16,7 @@ def forced(wm, st0, A, J, z):
     """Ensemble rollout where the tool state is reset to the logged one after every step (zero after the log ends)."""
     wm.net.eval(); d = wm.dev; K, H, _ = A.shape; M = wm.n_members; s = {k: v[None].expand(M * K, *v.shape).clone() for k, v in st0.items()}; TP = np.zeros((K, H + 1, 3), np.float32); TR = np.zeros((K, H + 1, 3, 3), np.float32); TV = np.zeros((K, H + 1, 3), np.float32); TW = np.zeros((K, H + 1, 3), np.float32)
     for n, j in enumerate(J):
-        L = len(z[f"{j}/tcp_p"]); TP[n, :L] = z[f"{j}/tcp_p"]; TP[n, L:] = z[f"{j}/tcp_p"][-1]; Rq = wxyz_to_R(z[f"{j}/tcp_q"]).as_matrix(); TR[n, :L] = Rq; TR[n, L:] = Rq[-1]; TV[n, :L] = z[f"{j}/tcp_v"]; TW[n, :L] = z[f"{j}/tcp_w"]
+        L = len(z[f"{j}/tcp_p"]); TP[n, :L] = z[f"{j}/tcp_p"]; TP[n, L:] = z[f"{j}/tcp_p"][-1]; Rq = R.from_quat(z[f"{j}/tcp_q"][:, [1, 2, 3, 0]]).as_matrix(); TR[n, :L] = Rq; TR[n, L:] = Rq[-1]; TV[n, :L] = z[f"{j}/tcp_v"]; TW[n, :L] = z[f"{j}/tcp_w"]
     T = lambda x, h: torch.as_tensor(np.tile(x[:, h], (M,) + (1,) * (x.ndim - 2)), device=d)
     s["tp"], s["tR"], s["tv"], s["tw"] = T(TP, 0), T(TR, 0), T(TV, 0), T(TW, 0); At = torch.as_tensor(A, device=d).repeat(M, 1, 1); cR = []; cp = []
     for h in range(H):
@@ -49,7 +49,7 @@ for f, i, sc, spec, tool in G:
             x = z[f"{j}/action"]; A[n, :len(x)] = x; tp[n] = z[f"{j}/tcp_p"][0]; tR[n] = wxyz_to_R(z[f"{j}/tcp_q"][0]).as_matrix()
         j = J[0]; m0 = dict(p=z[f"{j}/cube_p"][0], q=z[f"{j}/cube_q"][0], v=z[f"{j}/cube_v"][0], w=z[f"{j}/cube_w"][0], tcp_p=z[f"{j}/tcp_p"][0], tcp_q=z[f"{j}/tcp_q"][0], tcp_v=z[f"{j}/tcp_v"][0], tcp_w=z[f"{j}/tcp_w"][0]); RO = {}
         for m, w in W.items():
-            w.set_object(obj); w.ensure_effector(tool); w.to(dev); ro = w.rollout_core(w.state_from_measure(m0, fx), A, tp, tR); RO[m] = (ro["cube_R"], ro["cube_p"])
+            w.set_object(obj); w.ensure_effector(tool); w.to(dev); ro = forced(w, w.state_from_measure(m0, fx), A, J, z) if a.force_tool else w.rollout_core(w.state_from_measure(m0, fx), A, tp, tR); RO[m] = (ro["cube_R"], ro["cube_p"])
         for n, j in enumerate(J):
             Q = z[f"{j}/cube_q"]; Rt = R.from_quat(Q[:, [1, 2, 3, 0]]); Ct = z[f"{j}/cube_p"] + Rt.apply(np.asarray(obj.hull.center_mass, float)); g = np.array([0, 0, -1.0]); d = Rt.inv().apply(g); ti = np.degrees(np.arccos(np.clip(d @ d[0], -1, 1))); c = "tipped" if ti[-1] > 25 else "fell back" if ti.max() > 20 else "stayed"; n_r += 1
             for t in TK:
