@@ -1,6 +1,6 @@
 # Phase 2.9 results (live)
 
-Updated 2026-11-03 03:50 CET. Status: data round f2 (0-3 fixtures) running, world model w2 retraining on all data so far, two planner variants on the development suite. Elapsed 4.1 h of 12 h. All numbers from files on disk, development data only; no test object has been run. Live page: https://claude.ai/artifact/T8imnudU74FsyyXvoWq1PR. Changed this hour: machine rebooted cleanly at 02:55 and every queue resumed from disk; development runs s1, s2, m1, m2 finished or stopped; videos of the data and of world-model prediction against the simulator are on the page.
+Updated 2026-11-03 06:25 CET. Elapsed 6.7 h of 12 h. Status: all play data collected; world model wf (tip-weighted, all data) fine-tuning; the Phase 2.8 controller running on the fixture-scene panels B and C from the locked worktree `../om_locked_29` (commit 6ec4945); development run m1w3. No 2.9 test-object result exists yet; results of the 2.8 controller on new scenes are not inspected before the 2.9 freeze. Missed hourly updates at 04:50 and 05:50 are folded in here: data rounds f2, g, u1 finished; 64 jobs lost to a full GPU and rerun or dropped (DECISIONS 15); world-model accuracy measured.
 
 ## Question
 
@@ -17,9 +17,34 @@ Can interaction in diverse passive fixture scenes let a robot with a held tool r
 | Planner | Fixture affordances in the pool, cheap outcome filter, second stage over the outcome model, `planning/mpc29.py`, not tuned yet | 24 one-stage candidates |
 | Execution | Force reflex on a 3-tick median | Reflex on each tick |
 
-## Data so far
+## Data
 
-See `COVERAGE.json` when written. First round, single fixture: about 11 % of labelled proposals tip (settled tilt above 25 deg).
+| Round | Scenes | Selection | Ticks | Labelled proposals | Tips (settled tilt above 25 deg) |
+|---|---|---|---|---|---|
+| f1 | 1 random fixture | active | 944,724 | 21,039 | 1,913 |
+| c1 | Phase 2.8 step | active | 1,161,716 | 26,014 | 3,048 |
+| f2 | 0-3 random fixtures | active | 984,977 | 21,965 | 1,938 |
+| g | 0-3 fixtures, stretched training objects, 8 more tools | active | 471,194 | 10,008 | 1,038 |
+| u1 | 0-3 fixtures | uniform (control) | 381,717 | 9,055 | 649 |
+| total | | | 3,944,328 | 88,081 | 8,586 |
+
+Phase 2.8 had 840,039 play ticks and 18,774 labelled proposals. Development objects (dv, dc, d2) were collected separately for tests and never used in training. Coverage details: `COVERAGE.json`.
+
+## World-model accuracy
+
+Free-running prediction from the first logged state under the logged actions, 2,320 rollouts on the 3 development objects no model trained on, 100 scenes, split by what really happened. Mean rotation error (deg) / centre-of-mass error (cm). `WM_ERROR_free.json`, `WM_ERROR_free_w3.json`, script `scripts/v2/wm_err29.py`.
+
+| Model | Stayed, 10 ticks (n=1835) | Stayed, 30 ticks (n=870) | Fell back, 30 ticks (n=140) | Tipped, 10 ticks (n=192) | Tipped, 30 ticks (n=105) |
+|---|---|---|---|---|---|
+| No motion | 10.9 / 1.46 | 11.5 / 1.72 | 22.9 / 2.14 | 49.8 / 2.73 | 69.5 / 4.34 |
+| a (Phase 2.8) | 7.5 / 0.75 | 11.7 / 1.62 | 21.3 / 1.91 | 39.9 / 1.49 | 53.1 / 2.63 |
+| w1 (+ round f1) | 7.8 / 0.73 | 11.0 / 1.43 | 20.7 / 1.80 | 40.6 / 1.47 | 54.8 / 2.55 |
+| w2 (+ f1, c1) | 7.6 / 0.70 | 10.6 / 1.33 | 20.4 / 1.77 | 41.0 / 1.46 | 55.8 / 2.53 |
+| w3 (+ f1, c1, tips weighted 10x, 30-tick rollouts) | 8.9 / 0.77 | 13.0 / 1.46 | 21.9 / 1.78 | 33.6 / 1.38 | 44.6 / 2.49 |
+
+Reading: after 10 ticks every model clearly beats no motion; by 30 ticks only position stays better, rotation of objects that do not tip is no better than no motion, and at 60 ticks slightly worse. More data (w1, w2) helps position a little and rotation hardly. Weighting tips (w3) cuts tip error by 11 deg at 30 ticks but over-predicts motion when the object stays (13.0 against 10.6), as event weighting did in Phase 2.8. Forcing the tool to its logged pose (diagnostic, 83 rollouts so far) lowers rotation error at 30 ticks from 12.0 to 10.2 deg: tool drift is a minor share; most error is the object's own contact dynamics.
+
+Next model: wf = w3 fine-tuned on all data (2,500 more steps, tip weight 4 instead of 10), to keep the tip gain and lose less on objects that stay.
 
 ## Decision test on frozen candidate sets
 
@@ -46,19 +71,18 @@ Proposal hit rates per tilt proposal, planner distribution, 3,392 proposals: rat
 
 ## Results
 
-Development suite, paired with the Phase 2.8 hybrid on the same trials (base 117/161). Records `results/oplay29/dev/<run>`, summary `scripts/v2/devsum29.py`.
+Development suite, paired with the Phase 2.8 hybrid on the same trials (base 117/161). Records `results/oplay29/dev/<run>`, summary `scripts/v2/devsum29.py`. Variants after m1 are also compared with m1 on its trials.
 
 | Run | Change | Paired | Base | Wins / losses | Reorient | State |
 |---|---|---|---|---|---|---|
 | rm | Phase 2.8 models, median force reflex | 121/161 | 117/161 | 10 / 6 | 33/53 | final |
 | m1 | rm + retry of a contact that gained and fell back | 123/161 | 117/161 | 13 / 7 | 35/53 | final, best so far, not significant |
 | m2 | m1 + arc servo + follow-through | 35/54 | 41/54 | 3 / 9 | 9/18 | stopped, worse, 9 safety stops |
+| m3 | m1 + fixture affordances in the pool (20 %) | 106/146 | m1: 110/146 | 11 / 15 | 26/46 | final, worse than m1 |
+| m4 | m1 + wait for rest before deciding | 89/123 | m1: 93/123 | 4 / 8 | 27/41 | stopped (13 cells lost to the GPU incident not rerun), worse than m1 |
 | s1 | goal head (o1) + world model w1, scoring 75/25 by goal geometry | 110/157 | 113/157 | 14 / 17 | 27/49 | final, no gain |
 | s2 | as s1 with the Phase 2.8 world model | 111/157 | 114/157 | 8 / 11 | 29/49 | final, no gain |
 | q0 | goal head alone, early model | 89/148 | 110/148 | 10 / 31 | 25/47 | final, worse |
-| m3 | m1 + fixture affordances in the pool (20 %) | | | | | running |
-| m4 | m1 + wait for the object to rest before deciding | | | | | queued |
+| m1w3 | m1 with world model w3 | | | | | running |
 
-World model against the simulator on development objects (video on the page, 16 clips, 4 per outcome): final rotation error 12 deg when the object stayed, 17 deg when it fell back, 67-69 deg when it tipped. A table over all saved rollouts is being computed (`WM_ERROR.json`).
-
-Next: finish f2, retrain the outcome model on all data, test the best scorer with retry; freeze by about 07:15; then Panels A, B, C.
+Plan to the end: freeze at about 07:30 the better of m1 with the Phase 2.8 world model and m1 with wf; Panel A (288 cells), Panels B and C from the locked worktree, paired with the Phase 2.8 controller (already running on B and C: test objects, training objects start 0 only, all of C; subset declared before any result); ablations as time allows; tables, page, report by 11:43.
