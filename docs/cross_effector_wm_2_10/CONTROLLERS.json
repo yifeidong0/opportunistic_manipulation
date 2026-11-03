@@ -996,5 +996,39 @@
   "checkpoint": "results/oplay210/wm/c3",
   "om": "results/oplay28c/pom/p",
   "desc": "c3tw + CEM refinement (4 best perturbed, 1 round of 8 extra scored proposals)"
+ },
+ "c3twcf": {
+  "policy": "pom",
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.6,
+   "kin": true,
+   "w_wm": 0.75,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "cem_n": 8,
+   "cem_rounds": 1,
+   "ms_choices": [
+    0.6,
+    0.9,
+    1.0
+   ]
+  },
+  "checkpoint": "results/oplay210/wm/c3",
+  "om": "results/oplay28c/pom/p",
+  "desc": "c3twc with faster contact legs (speed choices 0.6/0.9/1.0 of the arm's limit instead of 0.4/0.6/0.9) and time weight 0.6 instead of 0.3"
  }
 }
