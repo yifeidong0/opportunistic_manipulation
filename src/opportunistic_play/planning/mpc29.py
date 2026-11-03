@@ -32,11 +32,37 @@ class MPC29(MPC28):
             w = float(self.c.get("w_q", 1.0)); eq = (1 - o["p_reach"]) * o["e_q"] if self.c.get("q_reach", False) else o["e_q"]; e = (1 - w) * e + w * eq
         return e, es, et
 
+    def reset(self):
+        super().reset(); self.retry = []
+
+    def _note_end(self, it, m, th_now):
+        """A contact that moved the object toward the goal and then lost the gain when the tool left found something the models did not: this object responds there. Remember it, measured, to push further next time. Reads the measured goal error only."""
+        super()._note_end(it, m, th_now); tr = it.get("th_tr", []); th = it["meta"].get("theta")
+        if self.c.get("retry", False) and th is not None and tr:
+            best = float(min(tr)); gain = float(it.get("th_start", th_now)) - best
+            if gain >= float(self.c.get("retry_min", 10.0)) and th_now - best >= float(self.c.get("retry_back", 5.0)):
+                self.retry.append(dict(th=th, gain=gain, n=0)); self.stats["retry_seen"] = self.stats.get("retry_seen", 0) + 1
+
+    def _retry_cands(self, m, Rc, th_now):
+        out = []
+        for e in sorted(self.retry, key=lambda x: -x["gain"])[:2]:
+            if e["n"] >= int(self.c.get("retry_max", 2)):
+                continue
+            e["n"] += 1
+            for sc in (1.4, 1.9):
+                t = dict(e["th"], L=float(e["th"]["L"]) * sc)
+                if t.get("arc"):
+                    t["arc"] = dict(t["arc"], Phi=min(float(t["arc"]["Phi"]) * sc, float(np.radians(120.0))))
+                c = self.gen.instantiate(m, t, source="retry", meta_extra=dict(mem_err=max(th_now - 1.5 * e["gain"], 5.0), v=th_now))
+                if c is not None:
+                    out.append(c); self.stats["retry"] = self.stats.get("retry", 0) + 1
+        return out
+
     def _propose28(self, m, agg, R_goal, Rc, n_cand):
         lim = int(self.c.get("wait_settle", 0))                               # decide on a resting object: an object still falling is about to be somewhere else. No proposal means hold still for two ticks
         if lim and getattr(self, "_waited", 0) < lim and (np.linalg.norm(m["w"]) > 0.25 or np.linalg.norm(m["v"]) > 0.015):
             self._waited = getattr(self, "_waited", 0) + 2; self.stats["waits"] = self.stats.get("waits", 0) + 1; return []
-        self._waited = 0; K = int(n_cand); ff = float(self.c.get("frac_fix", 0.0)); out = []
+        self._waited = 0; K = int(n_cand); ff = float(self.c.get("frac_fix", 0.0)); out = self._retry_cands(m, Rc, float(geodesic_deg(Rc, R_goal))) if self.c.get("retry", False) else []
         if ff > 0 and self.step_geom is not None:
             for t in fixture_thetas(self.obj, Rc, np.asarray(m["p"], float), self.step_geom, self.rng, n=2 * int(round(ff * K))):
                 src = t.pop("src"); c = self.gen.instantiate(m, t, source=src)
