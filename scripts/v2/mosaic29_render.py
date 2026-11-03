@@ -27,7 +27,10 @@ for i, p in enumerate(SEL):
     panel = dict(name=p["name"], kind=f"Phase 2.9 · {p['label']}", clips=clips, short=20 - len(clips)); info = dict(panel=i, name=p["name"], successes=ok_n, failures=fail_n, short=20 - len(clips), not_used=miss, clips=[dict(seed_id=c["seed_id"], obj=c["obj"], tool=c["tool"], goal=c["goal"], ok=c["ok"]) for c in clips])
     if only and i not in only:
         M.append(info); continue
-    f = O / f"panel_{i}.mp4"; t_ = str(f) + ".tmp.mp4"; render_panel(panel, t_); os.replace(t_, f); w = O / "web" / f"panel_{i}.mp4"
+    f = O / f"panel_{i}.mp4"; w = O / "web" / f"panel_{i}.mp4"
+    if f.exists() and w.exists() and not only:                              # already rendered by an earlier per-panel call
+        M.append(info); continue
+    t_ = str(f) + ".tmp.mp4"; render_panel(panel, t_); os.replace(t_, f)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(f), "-vf", "scale=960:540", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "30", "-preset", "veryfast", str(w)], check=True); M.append(info); print(i, p["name"], ok_n, fail_n, len(miss), flush=True)
 json.dump(dict(warning="Curated qualitative examples, 15 successes then 5 failures per panel; not an estimate of success rate", fps=15, clip_seconds=6, separator_s=0.4, panels=M), open(O / "manifest.json", "w"), indent=1)
 P = [O / f"panel_{i}.mp4" for i in range(9)]

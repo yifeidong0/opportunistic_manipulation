@@ -141,9 +141,17 @@ Counted trials by outcome (`FAILURES.json`, `failures29.py`; first matching clas
 
 The execution changes trade failures: fewer reorient trials that never tip (69 against 78), more tips that land wrong (52 against 42) and more yaw trials knocked over (83 against 74). Reorient failures concentrate where an object only just tips before it slides (tipping ratio 0.6 H / margin between 1.2 and 2): one proposal in twenty works there; Phase 2.8 development runs show learned ranking at 28 % against simulator ranking at 69 % in that band. Details and earlier diagnostics: `PHASE_2_9_FAILURES.md`.
 
+## Videos (on the page)
+
+- **3x3 overview** (`results/oplay29/clips/mosaic`, script `scripts/v2/mosaic29_select.py`, `mosaic29_render.py`, manifest `manifest.json`): six training panels (step yaw, step reorient, 0, 1, 2, 3 random fixtures) and three test panels (step, 0-1 fixtures, 2-3 fixtures with reserved sizes), 15 successes then 5 failures each from counted locked trials of the frozen controller; two panels are one success short (14 + 5). Each episode is a rendered re-run, shown only if it reproduced the counted outcome and action count.
+- **Planner at work** (`scripts/v2/mpc_viz29.py`, runs `results/oplay29/clips/mpcviz`): all 24 proposals' tool paths per decision coloured by cost, the chosen one, the world model's predicted end pose and the goal pose, beside the measured and predicted goal error. In the reorient failure the world model predicted no tipping proposal at any of 9 decisions (best predicted error 79-90 deg).
+- **Same scene under both controllers** (`scripts/v2/same_scene29.py`), with the goal pose outlined.
+- **World model against the simulator, 5.7 min** (`results/oplay29/clips/wm5.mp4`): model wf, 26 rollouts on development objects and 26 on training objects and stretched copies.
+- **Interaction data, 2.5 min** (`results/oplay29/clips/play`).
+
 ## Limits
 
-- Simulation only. Convex-hull collision; mass 300 kg/m3 of hull volume; friction 0.6 (fixtures 0.45-0.75) is an estimate. Rendering changed the outcome of 1 of 16 re-run trials, in a three-fixture scene: outcomes there are sensitive to small numerical differences.
+- Simulation only. Convex-hull collision; mass 300 kg/m3 of hull volume; friction 0.6 (fixtures 0.45-0.75) is an estimate. Turning rendering on (it adds visual-only actors) changed the outcome or action count of 29 of 234 mosaic re-runs and 1 of 16 same-scene re-runs, mostly in scenes with fixtures: contact-rich outcomes are sensitive to small numerical differences. Counted results come from runs without rendering.
 - The test set is reused; 8 objects were evaluated before Phase 2.8 and all 15 in Phase 2.8. Panel C bins are new for fixtures, not for objects. No new generalization claim.
 - Panels B and C cover a declared subset (start 0, one or two tools).
 - Not run: world-model-only, outcome-model-only, random and simulator ranking with the Phase 2.9 controller; the Phase 2.8 runs of those on the step benchmark are the reference. The matched-data comparison of fixture-diverse against canonical-only play was not run as a closed-loop test because no model trained on Phase 2.9 data entered the frozen controller.

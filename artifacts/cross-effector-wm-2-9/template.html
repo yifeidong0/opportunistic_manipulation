@@ -48,11 +48,11 @@ video{width:100%;border-radius:6px;background:#000}
 
 <h2>The same scene under both controllers</h2>
 <video controls preload="metadata" playsinline poster="assets/same.jpg" src="assets/same_scene.mp4"></video>
-<p class="note">Left Phase 2.8, right Phase 2.9. Five counted test trials picked by fixed rules from the panel above, in this order:</p><ul class="note">{{SS}}</ul>
+<p class="note">Left Phase 2.8, right Phase 2.9; magenta outline: the goal pose, drawn at the object's current position (the goal fixes orientation only). Five counted test trials picked by fixed rules from the panel above, in this order:</p><ul class="note">{{SS}}</ul>
 <p class="note">Each clip is a rendered re-run of the counted trial and is shown only when both re-runs reproduce the counted outcome and action count. {{NOTREP}} chosen trial did not reproduce (rendering adds visual-only actors, and a three-fixture scene diverged); it was replaced by the next trial of the same rule. Captions state measured facts, not causes.</p>
 
 <h2>The planner at work: every proposal and the chosen push, over time</h2>
-<p>At each decision the planner draws 24 contact proposals, scores them with the world model (75 %) and the outcome model (25 %), executes the best, and decides again when that push ends. Left: the simulation with each proposal's tool path, coloured from dark green (best score) to light grey (worst), the chosen path thick blue, and the world model's predicted end pose of the chosen proposal as a blue outline. Right: the measured goal error (black) and, from the current decision on, the world model's predicted goal error of every proposal; earlier choices fade to light blue.</p>
+<p>At each decision the planner draws 24 contact proposals, scores them with the world model (75 %) and the outcome model (25 %), executes the best, and decides again when that push ends. Left: the simulation with each proposal's tool path, coloured from dark green (best score) to light grey (worst), the chosen path thick blue, the world model's predicted end pose of the chosen proposal as a blue outline, and the goal pose as a magenta outline (the goal fixes orientation only, so it is drawn at the object's current position). Right: the measured goal error (black) and, from the current decision on, the world model's predicted goal error of every proposal; earlier choices fade to light blue.</p>
 {{MPCVIZ}}
 
 <h2>What the interaction data looks like</h2>
@@ -80,6 +80,7 @@ video{width:100%;border-radius:6px;background:#000}
 <ul><li>Simulation only: convex-hull collision, mass from hull volume, friction an estimate (0.45-0.75 for fixtures, 0.6 elsewhere).</li>
 <li>The test set is reused: 8 of its 15 objects were evaluated in earlier phases, and all 15 in Phase 2.8. This is not a new generalization claim.</li>
 <li>Fixture-scene panels are a subset declared before any result: test objects at start 0 with two tools; training objects at start 0 with one tool.</li>
+<li>Physics is sensitive to small numerical differences: turning rendering on (which adds visual-only actors) changed the outcome or the action count of 29 of 234 mosaic re-runs and of 1 of 16 same-scene re-runs, mostly in scenes with fixtures. Videos show only re-runs that reproduced the counted trial, except where a caption says otherwise.</li>
 <li>Not run for lack of time: world-model-only, outcome-model-only and random baselines with the Phase 2.9 controller, and simulator ranking in the fixture scenes. The Phase 2.8 versions on the step benchmark are in that phase's report.</li></ul>
 
 <h2>Next experiments</h2>

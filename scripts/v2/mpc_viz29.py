@@ -22,6 +22,10 @@ obj = ObjectModel.from_spec(object_spec(S, t["asset"])); com_b = np.asarray(obj.
 F1 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 16); F2 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13); th = np.asarray(t["th_hist"]); T = len(frames)
 def rank_col(r, n):
     a = np.array([30, 120, 60]); b = np.array([215, 215, 210]); f = r / max(n - 1, 1); return tuple(int(v) for v in a + (b - a) * f)
+GOAL_C = (220, 40, 170)
+def goal_outline(dr, k):
+    """Goal pose: the goal orientation drawn at the object's measured position of this tick (the goal fixes orientation only)."""
+    j = min(k + 1, len(t["q_hist"]) - 1); Rn = wxyz_to_R(t["q_hist"][j]); com = np.asarray(t["p_hist"][j], float) + Rn.apply(com_b); outline(dr, wxyz_to_R(t["q_goal"]), com, GOAL_C, 3)
 def outline(dr, Rm, com, col, w=3):
     p = np.asarray(com) - Rm.apply(com_b); V = obj.world_vertices(Rm, p); P = np.array([project(v, cam, (W, H)) for v in V]); h = ConvexHull(P); L = [tuple(P[i]) for i in h.vertices]; dr.line(L + [L[0]], fill=col, width=w)
 dec = [x for x in TR if "viz" in x]; out_frames = []; chosen_curves = []
@@ -46,7 +50,7 @@ for k in range(T):
         cur = new[-1]; nd += 1
         if "th_pred" in cur["viz"]:
             chosen_curves.append((cur["tick"], cur["viz"]["th_pred"][cur["k"]]))
-    fr = Image.fromarray(np.asarray(frames[k])[..., :3]); dr = ImageDraw.Draw(fr)
+    fr = Image.fromarray(np.asarray(frames[k])[..., :3]); dr = ImageDraw.Draw(fr); goal_outline(dr, k)
     if cur is not None:
         Jv = np.asarray(cur["viz"]["J"]); order = np.argsort(np.argsort(Jv)); n = len(Jv)
         for i in np.argsort(-order):
@@ -60,7 +64,7 @@ for k in range(T):
             outline(dr, R.from_matrix(np.asarray(cur["viz"]["end_R"][cur["k"]])), cur["viz"]["end_com"][cur["k"]], (30, 90, 200), 3)
     im = Image.new("RGB", (W + PW, H + 58), (20, 22, 26)); im.paste(fr, (0, 58)); im.paste(plot(k, cur), (W, 58)); dd = ImageDraw.Draw(im)
     src = cur["viz"]["source"][cur["k"]] if cur is not None else "-"; nn = len(cur["viz"]["J"]) if cur is not None else 0
-    dd.text((10, 6), title, font=F1, fill=(240, 240, 236)); dd.text((10, 32), f"decision {nd}: {nn} proposals (green best ... grey worst by planner cost), chosen in blue: {src}  |  blue outline: predicted end pose  |  tick {k}  |  goal error {th[min(k, len(th) - 1)]:.0f} deg", font=F2, fill=(210, 210, 205))
+    dd.text((10, 6), title, font=F1, fill=(240, 240, 236)); dd.text((10, 32), f"decision {nd}: {nn} proposals (green best ... grey worst by planner cost), chosen in blue: {src}  |  blue outline: predicted end pose  |  magenta outline: goal pose  |  tick {k}  |  goal error {th[min(k, len(th) - 1)]:.0f} deg", font=F2, fill=(210, 210, 205))
     out_frames.append(np.asarray(im))
 res = f"measured: {'success at tick ' + str(t['t_success30']) if t['success30'] else 'failure, best error ' + format(t['th_best_deg'], '.0f') + ' deg'}"
 for _ in range(15):
