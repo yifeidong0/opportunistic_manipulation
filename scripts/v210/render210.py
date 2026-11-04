@@ -4,7 +4,7 @@ Styles: clean (simulation view, goal panel: goal orientation thumbnail and/or ta
 status) and force (same frames plus simulated normal-force arrows of robot and fixtures on the object and a force timeline with the 45 N reflex and
 80 N stop levels, primitive starts and reflex events). Forces are simulator contact impulses converted to newtons, not a sensor.
   python scripts/v210/render210.py --rec results/oplay210/eval/<ctrl>/<man>/<id>.json --manifest official --style clean --out x.mp4"""
-import argparse, json
+import argparse, json, os
 from pathlib import Path
 
 import imageio
@@ -59,7 +59,7 @@ def main():
     L = r["log"]; n = len(L["q"]); TH = Thumb(u.obj.hull, 260); g_im = TH.draw(wxyz_to_R(r["q_goal"]).as_matrix()) if r["q_goal"] else None; W, H = a.size; font = ImageFont.truetype(FONT, 22); small = ImageFont.truetype(FONT, 17)
     ok = r["success"]; fam = dict(reorientation="Reorientation", reposition="Reposition", repose="Repose")[r["family"]]; kind = (r.get("rot_kind") or "").replace("yaw90", "turn 90°").replace("yaw180", "turn 180°")
     cap = f"{fam}{(' · ' + kind) if kind else ''} · object: {short(r['asset'])} · held tool: {short(r['tool'])} · fixtures: {r['n_fix']}"; st = f"{a.label} · {'SUCCESS' if ok else 'FAILURE'}" + (f" at tick {r['t_success']}" if ok else "") + f" · trial {r['id']}"
-    w = imageio.get_writer(a.out, fps=FPS, codec="libx264", pixelformat="yuv420p", quality=8, macro_block_size=2); com_b = np.asarray(u.obj.hull.center_mass, float)
+    tmp = str(Path(a.out).with_suffix(".tmp.mp4")); w = imageio.get_writer(tmp, fps=FPS, codec="libx264", pixelformat="yuv420p", quality=8, macro_block_size=2); com_b = np.asarray(u.obj.hull.center_mass, float)
     from mani_skill.utils.structs.pose import Pose
     for k in range(n):
         qp = torch.as_tensor(np.asarray(L["qpos"][k], np.float32))[None]; u.agent.robot.set_qpos(qp); p = np.asarray(L["p"][k], float); q = np.asarray(L["q"][k], float); u.cube.set_pose(Pose.create_from_pq(torch.as_tensor(p, dtype=torch.float32)[None], torch.as_tensor(q, dtype=torch.float32)[None]))
@@ -81,7 +81,7 @@ def main():
         w.append_data(np.asarray(canvas))
     for _ in range(6):
         w.append_data(np.asarray(canvas))
-    w.close(); env.close(); print(a.out, n, "frames")
+    w.close(); env.close(); os.replace(tmp, a.out); print(a.out, n, "frames")   # atomic: a cut render never looks finished
 
 
 if __name__ == "__main__":

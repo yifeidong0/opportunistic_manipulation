@@ -3,7 +3,7 @@ current decision drawn as its tool path (colour by cost rank, best dark green, w
 end pose of the chosen proposal as a blue outline and, for orientation goals, the goal orientation outlined in magenta at the measured position; right, the
 measured masked goal error over time (black) with the world model's predicted error curves of the current decision (chosen thick blue).
   python scripts/v210/render_mpc210.py --rec results/oplay210/clips/mpc/<ctrl>/<id>.json --manifest dev --out x.mp4 --title "..." """
-import argparse, json
+import argparse, json, os
 from pathlib import Path
 
 import imageio
@@ -38,7 +38,7 @@ def main():
     dec = [x for x in r.get("trace", []) if "viz" in x]; f1 = ImageFont.truetype(FONT, 20); f2 = ImageFont.truetype(FONT, 15); PW = 560
     def outline(dr, Rm, com, col, w=3):
         p = np.asarray(com) - Rm.apply(com_b); P = np.array([project(v, cam, (W, H)) for v in obj.world_vertices(Rm, p)]); h = ConvexHull(P); Lh = [tuple(P[i]) for i in h.vertices]; dr.line(Lh + [Lh[0]], fill=col, width=w)
-    wr = imageio.get_writer(a.out, fps=10, codec="libx264", pixelformat="yuv420p", quality=8, macro_block_size=2); cur = None; curves = []
+    tmp = str(Path(a.out).with_suffix(".tmp.mp4")); wr = imageio.get_writer(tmp, fps=10, codec="libx264", pixelformat="yuv420p", quality=8, macro_block_size=2); cur = None; curves = []
     for k in range(n):
         new = [x for x in dec if x["tick"] <= k and (cur is None or x["tick"] > cur["tick"])]
         if new:
@@ -69,7 +69,7 @@ def main():
         can = Image.new("RGB", (W + PW, H + 56), (18, 20, 24)); can.paste(fr, (0, 56)); can.paste(pl, (W, 56)); dc = ImageDraw.Draw(can)
         dc.text((12, 6), a.title, font=f1, fill=(245, 245, 245)); dc.text((12, 32), f"{short(r['asset'])} · held {short(r['tool'])} · {r['family']} · fixtures {r['n_fix']} · tick {k} · {'SUCCESS' if r['success'] else 'FAILURE'} (measured) · paths: proposals by predicted cost, blue = chosen, magenta = goal", font=f2, fill=(200, 200, 200))
         wr.append_data(np.asarray(can))
-    wr.close(); env.close(); print(a.out, n)
+    wr.close(); env.close(); os.replace(tmp, a.out); print(a.out, n)
 
 
 if __name__ == "__main__":
