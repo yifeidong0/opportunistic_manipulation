@@ -43,8 +43,9 @@ class OPlayCubeEnv(BaseEnv):
 
     def __init__(self, *args, effector="jaw", step=False, step_spec=None, object_spec=None, fixtures=None, cube_edge=CUBE_EDGE, cube_mass=CUBE_MASS,
                  cube_mu=CUBE_MU, table_mu=TABLE_MU, render_size=(640, 480), cam=None, stiffness=2000.0, damping=200.0,
-                 robot_uids=None, markers=None, **kw):
+                 robot_uids=None, markers=None, ghosts=None, **kw):
         self.marker_specs = [dict(m) for m in (markers or [])]                   # render-only goal markers on the table: dict(xy, radius, color); no collision, built only with rendering on
+        self.ghost_specs = [dict(g) for g in (ghosts or [])]                     # render-only goal ghosts of the target object: dict(q_xyzw, p (object origin), color with alpha); no collision
         from opportunistic_play.envs.effectors import ensure_registered
         ensure_registered(effector)
         self.effector = effector
@@ -119,6 +120,23 @@ class OPlayCubeEnv(BaseEnv):
                 b.add_cylinder_visual(sapien.Pose(p=[0, 0, 0.0009], q=qv), radius=r - w, half_length=0.0005, material=sapien.render.RenderMaterial(base_color=[0.82, 0.82, 0.80, 1]))
                 b.add_cylinder_visual(sapien.Pose(p=[0, 0, 0.0012], q=qv), radius=0.006, half_length=0.0005, material=sapien.render.RenderMaterial(base_color=col))
                 b.initial_pose = sapien.Pose(p=[float(x), float(y), 0.0]); b.build_static(name=f"goal_marker_{len(self.scene.actors)}")
+        if self.render_mode is not None and getattr(self, "ghost_specs", []) and getattr(self.obj, "hull", None) is not None:
+            import tempfile, os
+            o = self.obj; hp = os.path.join(tempfile.gettempdir(), f"oplay_hull_{o.name}.obj")
+            if not os.path.exists(hp):
+                o.hull.export(hp)
+            from scipy.spatial.transform import Rotation as _R
+            H = o.hull; ang = np.asarray(H.face_adjacency_angles); E = np.asarray(H.face_adjacency_edges)[ang > np.radians(12.0)]   # feature edges of the hull
+            Vh = np.asarray(H.vertices, float); E = E[np.argsort(-np.linalg.norm(Vh[E[:, 0]] - Vh[E[:, 1]], axis=1))][:240]
+            for gs in self.ghost_specs:                                         # the object at the goal pose as a wireframe of its hull's feature edges: depth-tested, never hides the live object
+                b = self.scene.create_actor_builder(); q = gs["q_xyzw"]; mtl = sapien.render.RenderMaterial(base_color=list(gs.get("color", [0.1, 0.85, 0.35, 1.0])), emission=list(gs.get("emission", [0.05, 0.4, 0.15, 1.0])))
+                for i, j in E:
+                    a_, b_ = Vh[i], Vh[j]; d = b_ - a_; L = float(np.linalg.norm(d))
+                    if L < 1e-4:
+                        continue
+                    rot = _R.align_vectors([d / L], [[1.0, 0.0, 0.0]])[0].as_quat()
+                    b.add_capsule_visual(sapien.Pose(p=((a_ + b_) / 2).tolist(), q=[float(rot[3]), float(rot[0]), float(rot[1]), float(rot[2])]), radius=float(gs.get("radius", 0.0012)), half_length=L / 2, material=mtl)
+                b.initial_pose = sapien.Pose(p=[float(x) for x in gs["p"]], q=[float(q[3]), float(q[0]), float(q[1]), float(q[2])]); b.build_static(name=f"goal_ghost_{len(self.scene.actors)}")
         self._build_object(mat(self.cube_mu))
 
     def _build_object(self, material):

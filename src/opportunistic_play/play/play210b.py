@@ -34,7 +34,8 @@ class Collector210b(Collector210):
     def __init__(self, a, split):
         arm = a.arm; a.arm = {"E": "C", "F": "C"}.get(arm, arm)                    # parent set-up (world model for B-F, library for D)
         super().__init__(a, split); a.arm = arm
-        S = json.loads(Path(a.splits).read_text()); self.recipes = [dict(r, n=1) for r in S["fixtures"]["train"]]; self.atlas = None
+        S = json.loads(Path(a.splits).read_text()); fs = getattr(a, "fixtures", "mixed"); self.recipes = [dict(r, n=1) for r in S["fixtures"]["train" if fs == "mixed" else ("train" if fs == "none" else fs)]]; self.atlas = None
+        self.p_fix = {"mixed": 0.5, "none": 0.0}.get(fs, 1.0)                     # held-out WM test pool: fixture-free, or always one box of the given set
         if arm in "EF":
             self.atlas = Atlas.load(a.atlas, shuffle=(arm == "F"), seed=a.seed)
         self.geo = (np.asarray(self.V, float), None)
@@ -43,7 +44,7 @@ class Collector210b(Collector210):
         s = int(hashlib.sha256(f"{self.a.seed}:{self.a.asset}:{self.a.tool}:{self.a.arm}:{i}:210b".encode()).hexdigest(), 16) % (2 ** 31); rng = np.random.default_rng(s)
         for _ in range(200):
             ip, yaw, xy, Rs = start_pose(rng, self.entry, self.cfg); V = world_hull(self.V, Rs, xy)
-            if rng.random() < 0.5:
+            if rng.random() >= self.p_fix:
                 bx, rec = [], None
             else:
                 rec = self.recipes[int(rng.integers(len(self.recipes)))]; bx, _ = realize(rec, V)
@@ -129,8 +130,10 @@ def main():
     ap.add_argument("--seed", type=int, default=0); ap.add_argument("--out", required=True); ap.add_argument("--wm", default="results/oplay210/wm/c5w"); ap.add_argument("--library", default="results/oplay210/lib/archive.npz")
     ap.add_argument("--atlas", default="results/oplay210b/atlas/atlas.npz"); ap.add_argument("--splits", default=str(SPLITS)); ap.add_argument("--k", type=int, default=8); ap.add_argument("--pool", type=int, default=30)
     ap.add_argument("--decisions", type=int, default=6); ap.add_argument("--settle", type=int, default=14); ap.add_argument("--p-hold", dest="p_hold", type=float, default=0.25); ap.add_argument("--mix", default="{}"); ap.add_argument("--reflex", type=int, default=2); ap.add_argument("--scale", default=""); ap.add_argument("--scene-limit", dest="scene_limit", type=float, default=150.0)
+    ap.add_argument("--fixtures", default="mixed", choices=["mixed", "none", "train", "id", "ood"]); ap.add_argument("--eval-pool", dest="eval_pool", action="store_true", help="held-out WM test pool: any target and tool (never a training root)")
     a = ap.parse_args(); a.select = "active" if a.arm != "A" else "uniform"; a.pom = None; a.scenes = "mixed"
-    split = json.loads(split_file().read_text()); S = json.loads(Path(a.splits).read_text()); assert a.tool in S["tools"]["train"] and a.asset in S["targets"]["train"] + S["targets"]["dev"]
+    split = json.loads(split_file().read_text()); S = json.loads(Path(a.splits).read_text()); assert a.eval_pool or (a.tool in S["tools"]["train"] and a.asset in S["targets"]["train"] + S["targets"]["dev"])
+    assert not a.eval_pool or "wmtest" in a.out, "the held-out WM test pool lives under results/oplay210b/wmtest only"
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True); f = out / "index.json"; C = Collector210b(a, split)
     I = json.loads(f.read_text()) if f.exists() else dict(manifest=dict(object_spec=C.spec, args=vars(a), split=str(split_file())), episodes=[], scenes=[], seconds=0.0, counts={}, ecount={}, tcount={}, ticks=0)
     C.counts = dict(I.get("counts", {})); C.ecount = dict(I.get("ecount", {})); C.tcount = dict(I.get("tcount", {})); i = len(I["scenes"]); t_job = time.time(); base = float(I["seconds"])
