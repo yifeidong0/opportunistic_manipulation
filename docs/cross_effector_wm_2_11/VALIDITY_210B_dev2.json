@@ -1,0 +1,1452 @@
+{
+"manifest": "dev2",
+"manifest_sha": "b0edf22f438d895626f81e80a3247d02793dcaa29cc4abfcc3b50c0ba238adb6",
+"n": 180,
+"done": 180,
+"missing": [],
+"valid": 180,
+"reasons": {},
+"rule": "start settled and still (1 cm / 5 deg over 20 ticks), goal pose stable (1 cm / 5 deg), start >= 1.5 tolerances from every scored goal part",
+"trials": {
+"e_id_none_rot_00": {
+"valid": true,
+"reasons": [],
+"eR0": 146.42032826685818,
+"ep0": null,
+"goal_offset_deg": 1.78,
+"goal_offset_cm": 0.0
+},
+"e_id_none_rot_01": {
+"valid": true,
+"reasons": [],
+"eR0": 179.99997847070955,
+"ep0": null,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_id_none_rot_02": {
+"valid": true,
+"reasons": [],
+"eR0": 120.24603364055896,
+"ep0": null,
+"goal_offset_deg": 0.19,
+"goal_offset_cm": 0.0
+},
+"e_id_none_rot_03": {
+"valid": true,
+"reasons": [],
+"eR0": 158.8875865968722,
+"ep0": null,
+"goal_offset_deg": 0.32,
+"goal_offset_cm": 0.0
+},
+"e_id_none_rot_04": {
+"valid": true,
+"reasons": [],
+"eR0": 81.2101871341872,
+"ep0": null,
+"goal_offset_deg": 0.38,
+"goal_offset_cm": 0.0
+},
+"e_id_none_rot_05": {
+"valid": true,
+"reasons": [],
+"eR0": 106.74468883053599,
+"ep0": null,
+"goal_offset_deg": 0.62,
+"goal_offset_cm": 0.0
+},
+"e_id_none_rot_06": {
+"valid": true,
+"reasons": [],
+"eR0": 77.03328720101449,
+"ep0": null,
+"goal_offset_deg": 0.2,
+"goal_offset_cm": 0.0
+},
+"e_id_none_rot_07": {
+"valid": true,
+"reasons": [],
+"eR0": 179.14684700670338,
+"ep0": null,
+"goal_offset_deg": 0.18,
+"goal_offset_cm": 0.0
+},
+"e_id_none_rot_08": {
+"valid": true,
+"reasons": [],
+"eR0": 62.6191187778012,
+"ep0": null,
+"goal_offset_deg": 0.26,
+"goal_offset_cm": 0.0
+},
+"e_id_none_rot_09": {
+"valid": true,
+"reasons": [],
+"eR0": 146.29134261097667,
+"ep0": null,
+"goal_offset_deg": 0.55,
+"goal_offset_cm": 0.0
+},
+"e_id_none_rot_10": {
+"valid": true,
+"reasons": [],
+"eR0": 146.9622404432438,
+"ep0": null,
+"goal_offset_deg": 0.23,
+"goal_offset_cm": 0.0
+},
+"e_id_none_rot_11": {
+"valid": true,
+"reasons": [],
+"eR0": 158.1271542407926,
+"ep0": null,
+"goal_offset_deg": 0.13,
+"goal_offset_cm": 0.0
+},
+"e_id_none_rot_12": {
+"valid": true,
+"reasons": [],
+"eR0": 166.4038348080782,
+"ep0": null,
+"goal_offset_deg": 1.07,
+"goal_offset_cm": 0.0
+},
+"e_id_none_rot_13": {
+"valid": true,
+"reasons": [],
+"eR0": 159.43432509256536,
+"ep0": null,
+"goal_offset_deg": 0.16,
+"goal_offset_cm": 0.0
+},
+"e_id_none_rot_14": {
+"valid": true,
+"reasons": [],
+"eR0": 141.4588004896114,
+"ep0": null,
+"goal_offset_deg": 1.07,
+"goal_offset_cm": 0.0
+},
+"e_id_none_rot_15": {
+"valid": true,
+"reasons": [],
+"eR0": 179.3923117227689,
+"ep0": null,
+"goal_offset_deg": 0.66,
+"goal_offset_cm": 0.0
+},
+"e_id_none_rot_16": {
+"valid": true,
+"reasons": [],
+"eR0": 92.84901391102544,
+"ep0": null,
+"goal_offset_deg": 0.6,
+"goal_offset_cm": 0.0
+},
+"e_id_none_rot_17": {
+"valid": true,
+"reasons": [],
+"eR0": 118.65488495220161,
+"ep0": null,
+"goal_offset_deg": 0.64,
+"goal_offset_cm": 0.0
+},
+"e_id_none_pos_00": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.06677310280963378,
+"goal_offset_deg": 0.09,
+"goal_offset_cm": 0.01
+},
+"e_id_none_pos_01": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1116454281537015,
+"goal_offset_deg": 0.23,
+"goal_offset_cm": 0.02
+},
+"e_id_none_pos_02": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1548184138891788,
+"goal_offset_deg": 0.24,
+"goal_offset_cm": 0.02
+},
+"e_id_none_pos_03": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.08475831723195472,
+"goal_offset_deg": 1.79,
+"goal_offset_cm": 0.07
+},
+"e_id_none_pos_04": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.11976719027036314,
+"goal_offset_deg": 0.55,
+"goal_offset_cm": 0.04
+},
+"e_id_none_pos_05": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1585361758779677,
+"goal_offset_deg": 1.12,
+"goal_offset_cm": 0.08
+},
+"e_id_none_pos_06": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.0913538656534505,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_id_none_pos_07": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1293706167471294,
+"goal_offset_deg": 0.73,
+"goal_offset_cm": 0.03
+},
+"e_id_none_pos_08": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.16325294514502636,
+"goal_offset_deg": 0.6,
+"goal_offset_cm": 0.02
+},
+"e_id_none_pose_00": {
+"valid": true,
+"reasons": [],
+"eR0": 113.0306233564222,
+"ep0": 0.08910817094007331,
+"goal_offset_deg": 0.67,
+"goal_offset_cm": 0.02
+},
+"e_id_none_pose_01": {
+"valid": true,
+"reasons": [],
+"eR0": 176.5366711127417,
+"ep0": 0.13487241229249458,
+"goal_offset_deg": 0.78,
+"goal_offset_cm": 0.03
+},
+"e_id_none_pose_02": {
+"valid": true,
+"reasons": [],
+"eR0": 145.01972282146752,
+"ep0": 0.15373438406895842,
+"goal_offset_deg": 0.32,
+"goal_offset_cm": 0.03
+},
+"e_id_none_pose_03": {
+"valid": true,
+"reasons": [],
+"eR0": 166.2846071286611,
+"ep0": 0.09151609826846462,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_id_none_pose_04": {
+"valid": true,
+"reasons": [],
+"eR0": 112.9626151482763,
+"ep0": 0.12838197630124298,
+"goal_offset_deg": 0.09,
+"goal_offset_cm": 0.0
+},
+"e_id_none_pose_05": {
+"valid": true,
+"reasons": [],
+"eR0": 175.81015798866423,
+"ep0": 0.15047353392565505,
+"goal_offset_deg": 1.13,
+"goal_offset_cm": 0.04
+},
+"e_id_none_pose_06": {
+"valid": true,
+"reasons": [],
+"eR0": 78.60980424459655,
+"ep0": 0.06775933392767919,
+"goal_offset_deg": 0.66,
+"goal_offset_cm": 0.03
+},
+"e_id_none_pose_07": {
+"valid": true,
+"reasons": [],
+"eR0": 106.71554421078153,
+"ep0": 0.13095177407225192,
+"goal_offset_deg": 0.38,
+"goal_offset_cm": 0.05
+},
+"e_id_none_pose_08": {
+"valid": true,
+"reasons": [],
+"eR0": 139.26970576057437,
+"ep0": 0.16000927833998757,
+"goal_offset_deg": 0.26,
+"goal_offset_cm": 0.02
+},
+"e_id_none_pose_09": {
+"valid": true,
+"reasons": [],
+"eR0": 93.82192049060458,
+"ep0": 0.09593867864321289,
+"goal_offset_deg": 0.18,
+"goal_offset_cm": 0.01
+},
+"e_id_none_pose_10": {
+"valid": true,
+"reasons": [],
+"eR0": 118.96373931426913,
+"ep0": 0.12330028706882828,
+"goal_offset_deg": 1.78,
+"goal_offset_cm": 0.06
+},
+"e_id_none_pose_11": {
+"valid": true,
+"reasons": [],
+"eR0": 176.4083781642887,
+"ep0": 0.1452892210057722,
+"goal_offset_deg": 0.29,
+"goal_offset_cm": 0.01
+},
+"e_id_none_pose_12": {
+"valid": true,
+"reasons": [],
+"eR0": 121.17491178624311,
+"ep0": 0.06047574343715959,
+"goal_offset_deg": 0.81,
+"goal_offset_cm": 0.04
+},
+"e_id_none_pose_13": {
+"valid": true,
+"reasons": [],
+"eR0": 94.6337811580387,
+"ep0": 0.12794895133790007,
+"goal_offset_deg": 1.55,
+"goal_offset_cm": 0.07
+},
+"e_id_none_pose_14": {
+"valid": true,
+"reasons": [],
+"eR0": 93.80665162110763,
+"ep0": 0.15676640931554986,
+"goal_offset_deg": 0.13,
+"goal_offset_cm": 0.01
+},
+"e_id_none_pose_15": {
+"valid": true,
+"reasons": [],
+"eR0": 155.0992831575922,
+"ep0": 0.07583978253673397,
+"goal_offset_deg": 1.74,
+"goal_offset_cm": 0.12
+},
+"e_id_none_pose_16": {
+"valid": true,
+"reasons": [],
+"eR0": 85.70494679969386,
+"ep0": 0.11245927793342073,
+"goal_offset_deg": 0.3,
+"goal_offset_cm": 0.01
+},
+"e_id_none_pose_17": {
+"valid": true,
+"reasons": [],
+"eR0": 179.99997861116103,
+"ep0": 0.1718905550928873,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_rot_00": {
+"valid": true,
+"reasons": [],
+"eR0": 126.07753655082958,
+"ep0": null,
+"goal_offset_deg": 0.3,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_rot_01": {
+"valid": true,
+"reasons": [],
+"eR0": 174.52464794613704,
+"ep0": null,
+"goal_offset_deg": 3.39,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_rot_02": {
+"valid": true,
+"reasons": [],
+"eR0": 67.9484524721893,
+"ep0": null,
+"goal_offset_deg": 0.13,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_rot_03": {
+"valid": true,
+"reasons": [],
+"eR0": 179.99999894541213,
+"ep0": null,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_rot_04": {
+"valid": true,
+"reasons": [],
+"eR0": 133.02703386890718,
+"ep0": null,
+"goal_offset_deg": 0.11,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_rot_05": {
+"valid": true,
+"reasons": [],
+"eR0": 92.20758744824128,
+"ep0": null,
+"goal_offset_deg": 0.23,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_rot_06": {
+"valid": true,
+"reasons": [],
+"eR0": 104.31126804103799,
+"ep0": null,
+"goal_offset_deg": 1.13,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_rot_07": {
+"valid": true,
+"reasons": [],
+"eR0": 176.43958699248236,
+"ep0": null,
+"goal_offset_deg": 1.19,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_rot_08": {
+"valid": true,
+"reasons": [],
+"eR0": 98.50243583137986,
+"ep0": null,
+"goal_offset_deg": 0.19,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_rot_09": {
+"valid": true,
+"reasons": [],
+"eR0": 154.2476008388154,
+"ep0": null,
+"goal_offset_deg": 1.07,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_rot_10": {
+"valid": true,
+"reasons": [],
+"eR0": 107.88921022747793,
+"ep0": null,
+"goal_offset_deg": 0.4,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_rot_11": {
+"valid": true,
+"reasons": [],
+"eR0": 165.28650901638696,
+"ep0": null,
+"goal_offset_deg": 0.03,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_rot_12": {
+"valid": true,
+"reasons": [],
+"eR0": 111.21682710739192,
+"ep0": null,
+"goal_offset_deg": 0.44,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_rot_13": {
+"valid": true,
+"reasons": [],
+"eR0": 179.28623410424788,
+"ep0": null,
+"goal_offset_deg": 1.08,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_rot_14": {
+"valid": true,
+"reasons": [],
+"eR0": 108.57656853261659,
+"ep0": null,
+"goal_offset_deg": 1.2,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_rot_15": {
+"valid": true,
+"reasons": [],
+"eR0": 69.56455349725921,
+"ep0": null,
+"goal_offset_deg": 0.55,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_rot_16": {
+"valid": true,
+"reasons": [],
+"eR0": 71.41611522427277,
+"ep0": null,
+"goal_offset_deg": 0.6,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_rot_17": {
+"valid": true,
+"reasons": [],
+"eR0": 92.2223081147494,
+"ep0": null,
+"goal_offset_deg": 0.8,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_pos_00": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.06185342459624556,
+"goal_offset_deg": 1.12,
+"goal_offset_cm": 0.08
+},
+"e_id_fix_pos_01": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1373726640534906,
+"goal_offset_deg": 1.07,
+"goal_offset_cm": 0.02
+},
+"e_id_fix_pos_02": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.17436134045683177,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_pos_03": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.09822055234828647,
+"goal_offset_deg": 0.47,
+"goal_offset_cm": 0.04
+},
+"e_id_fix_pos_04": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.10596308119925973,
+"goal_offset_deg": 0.13,
+"goal_offset_cm": 0.01
+},
+"e_id_fix_pos_05": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.17527779637824856,
+"goal_offset_deg": 0.7,
+"goal_offset_cm": 0.03
+},
+"e_id_fix_pos_06": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.08589337345280035,
+"goal_offset_deg": 0.78,
+"goal_offset_cm": 0.03
+},
+"e_id_fix_pos_07": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1244182431743696,
+"goal_offset_deg": 0.47,
+"goal_offset_cm": 0.04
+},
+"e_id_fix_pos_08": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.16288748599720448,
+"goal_offset_deg": 0.4,
+"goal_offset_cm": 0.03
+},
+"e_id_fix_pose_00": {
+"valid": true,
+"reasons": [],
+"eR0": 126.85346681145994,
+"ep0": 0.07195601374295661,
+"goal_offset_deg": 0.67,
+"goal_offset_cm": 0.02
+},
+"e_id_fix_pose_01": {
+"valid": true,
+"reasons": [],
+"eR0": 179.56417839782517,
+"ep0": 0.12877364776610248,
+"goal_offset_deg": 0.11,
+"goal_offset_cm": 0.01
+},
+"e_id_fix_pose_02": {
+"valid": true,
+"reasons": [],
+"eR0": 64.68648298531885,
+"ep0": 0.1655874127392717,
+"goal_offset_deg": 0.92,
+"goal_offset_cm": 0.1
+},
+"e_id_fix_pose_03": {
+"valid": true,
+"reasons": [],
+"eR0": 179.73394588484487,
+"ep0": 0.09719968155466818,
+"goal_offset_deg": 0.15,
+"goal_offset_cm": 0.01
+},
+"e_id_fix_pose_04": {
+"valid": true,
+"reasons": [],
+"eR0": 131.14110580838548,
+"ep0": 0.13838495629978717,
+"goal_offset_deg": 0.03,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_pose_05": {
+"valid": true,
+"reasons": [],
+"eR0": 148.38805981535677,
+"ep0": 0.1463500903571771,
+"goal_offset_deg": 0.29,
+"goal_offset_cm": 0.01
+},
+"e_id_fix_pose_06": {
+"valid": true,
+"reasons": [],
+"eR0": 101.90993121035065,
+"ep0": 0.09868913528138208,
+"goal_offset_deg": 1.19,
+"goal_offset_cm": 0.06
+},
+"e_id_fix_pose_07": {
+"valid": true,
+"reasons": [],
+"eR0": 169.8788741248017,
+"ep0": 0.13609447663837404,
+"goal_offset_deg": 0.66,
+"goal_offset_cm": 0.03
+},
+"e_id_fix_pose_08": {
+"valid": true,
+"reasons": [],
+"eR0": 95.42895507685742,
+"ep0": 0.17016599416319286,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_pose_09": {
+"valid": true,
+"reasons": [],
+"eR0": 149.83983218361564,
+"ep0": 0.061733557659309594,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_id_fix_pose_10": {
+"valid": true,
+"reasons": [],
+"eR0": 74.49168082120137,
+"ep0": 0.10773209560495028,
+"goal_offset_deg": 0.55,
+"goal_offset_cm": 0.02
+},
+"e_id_fix_pose_11": {
+"valid": true,
+"reasons": [],
+"eR0": 148.00716843961285,
+"ep0": 0.15459480092531053,
+"goal_offset_deg": 1.45,
+"goal_offset_cm": 0.06
+},
+"e_id_fix_pose_12": {
+"valid": true,
+"reasons": [],
+"eR0": 76.14524846937115,
+"ep0": 0.06845400826484681,
+"goal_offset_deg": 1.18,
+"goal_offset_cm": 0.07
+},
+"e_id_fix_pose_13": {
+"valid": true,
+"reasons": [],
+"eR0": 141.26610792307315,
+"ep0": 0.1266784030992608,
+"goal_offset_deg": 0.21,
+"goal_offset_cm": 0.01
+},
+"e_id_fix_pose_14": {
+"valid": true,
+"reasons": [],
+"eR0": 115.90864671033789,
+"ep0": 0.16078211967062336,
+"goal_offset_deg": 1.07,
+"goal_offset_cm": 0.08
+},
+"e_id_fix_pose_15": {
+"valid": true,
+"reasons": [],
+"eR0": 171.87573301926545,
+"ep0": 0.09441377266309263,
+"goal_offset_deg": 0.32,
+"goal_offset_cm": 0.02
+},
+"e_id_fix_pose_16": {
+"valid": true,
+"reasons": [],
+"eR0": 86.97361471042917,
+"ep0": 0.10174593604009499,
+"goal_offset_deg": 0.76,
+"goal_offset_cm": 0.13
+},
+"e_id_fix_pose_17": {
+"valid": true,
+"reasons": [],
+"eR0": 178.15030815252868,
+"ep0": 0.16556407315556784,
+"goal_offset_deg": 1.78,
+"goal_offset_cm": 0.06
+},
+"e_ood_none_rot_00": {
+"valid": true,
+"reasons": [],
+"eR0": 179.88037468698508,
+"ep0": null,
+"goal_offset_deg": 0.98,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_rot_01": {
+"valid": true,
+"reasons": [],
+"eR0": 179.04480559280572,
+"ep0": null,
+"goal_offset_deg": 0.61,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_rot_02": {
+"valid": true,
+"reasons": [],
+"eR0": 108.80212275586189,
+"ep0": null,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_rot_03": {
+"valid": true,
+"reasons": [],
+"eR0": 177.85713655729955,
+"ep0": null,
+"goal_offset_deg": 0.98,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_rot_04": {
+"valid": true,
+"reasons": [],
+"eR0": 88.57311394643882,
+"ep0": null,
+"goal_offset_deg": 0.75,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_rot_05": {
+"valid": true,
+"reasons": [],
+"eR0": 178.952365190334,
+"ep0": null,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_rot_06": {
+"valid": true,
+"reasons": [],
+"eR0": 87.22226610151328,
+"ep0": null,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_rot_07": {
+"valid": true,
+"reasons": [],
+"eR0": 179.17956106311925,
+"ep0": null,
+"goal_offset_deg": 0.45,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_rot_08": {
+"valid": true,
+"reasons": [],
+"eR0": 141.09463054551796,
+"ep0": null,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_rot_09": {
+"valid": true,
+"reasons": [],
+"eR0": 88.44357081401883,
+"ep0": null,
+"goal_offset_deg": 0.98,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_rot_10": {
+"valid": true,
+"reasons": [],
+"eR0": 152.2171617055436,
+"ep0": null,
+"goal_offset_deg": 0.75,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_rot_11": {
+"valid": true,
+"reasons": [],
+"eR0": 179.56432442428377,
+"ep0": null,
+"goal_offset_deg": 0.07,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_rot_12": {
+"valid": true,
+"reasons": [],
+"eR0": 72.47329574643592,
+"ep0": null,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_rot_13": {
+"valid": true,
+"reasons": [],
+"eR0": 110.55847890163363,
+"ep0": null,
+"goal_offset_deg": 0.45,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_rot_14": {
+"valid": true,
+"reasons": [],
+"eR0": 89.47271680397202,
+"ep0": null,
+"goal_offset_deg": 0.07,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_rot_15": {
+"valid": true,
+"reasons": [],
+"eR0": 152.24777170399713,
+"ep0": null,
+"goal_offset_deg": 1.53,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_rot_16": {
+"valid": true,
+"reasons": [],
+"eR0": 141.8639448964229,
+"ep0": null,
+"goal_offset_deg": 0.61,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_rot_17": {
+"valid": true,
+"reasons": [],
+"eR0": 109.62245112452445,
+"ep0": null,
+"goal_offset_deg": 0.21,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_pos_00": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.07930596180190767,
+"goal_offset_deg": 1.53,
+"goal_offset_cm": 0.07
+},
+"e_ood_none_pos_01": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1162837800608869,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_pos_02": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.17798573527366424,
+"goal_offset_deg": 0.47,
+"goal_offset_cm": 0.01
+},
+"e_ood_none_pos_03": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.07025016849593052,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_pos_04": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.12656384442307198,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_pos_05": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.17393388004598848,
+"goal_offset_deg": 0.45,
+"goal_offset_cm": 0.01
+},
+"e_ood_none_pos_06": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.07535050979925839,
+"goal_offset_deg": 1.53,
+"goal_offset_cm": 0.07
+},
+"e_ood_none_pos_07": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1375569528506478,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_pos_08": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1562761232763852,
+"goal_offset_deg": 0.61,
+"goal_offset_cm": 0.01
+},
+"e_ood_none_pose_00": {
+"valid": true,
+"reasons": [],
+"eR0": 97.06447618689928,
+"ep0": 0.08910598970388812,
+"goal_offset_deg": 0.6,
+"goal_offset_cm": 0.01
+},
+"e_ood_none_pose_01": {
+"valid": true,
+"reasons": [],
+"eR0": 107.43805945636659,
+"ep0": 0.12061902153868963,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_pose_02": {
+"valid": true,
+"reasons": [],
+"eR0": 67.73505379839982,
+"ep0": 0.16001539002290624,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_pose_03": {
+"valid": true,
+"reasons": [],
+"eR0": 179.15636461001517,
+"ep0": 0.09488036754787547,
+"goal_offset_deg": 0.75,
+"goal_offset_cm": 0.02
+},
+"e_ood_none_pose_04": {
+"valid": true,
+"reasons": [],
+"eR0": 154.0208604654359,
+"ep0": 0.1371437195061137,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_pose_05": {
+"valid": true,
+"reasons": [],
+"eR0": 179.5048600797361,
+"ep0": 0.17234931464940598,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_pose_06": {
+"valid": true,
+"reasons": [],
+"eR0": 88.67841188590704,
+"ep0": 0.08220330148630688,
+"goal_offset_deg": 0.45,
+"goal_offset_cm": 0.01
+},
+"e_ood_none_pose_07": {
+"valid": true,
+"reasons": [],
+"eR0": 170.6254127343608,
+"ep0": 0.12219455551354119,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_pose_08": {
+"valid": true,
+"reasons": [],
+"eR0": 102.20917559718282,
+"ep0": 0.14056814796099146,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_pose_09": {
+"valid": true,
+"reasons": [],
+"eR0": 179.23029363920602,
+"ep0": 0.062362734750342284,
+"goal_offset_deg": 0.61,
+"goal_offset_cm": 0.01
+},
+"e_ood_none_pose_10": {
+"valid": true,
+"reasons": [],
+"eR0": 103.72843957846158,
+"ep0": 0.1206164790525629,
+"goal_offset_deg": 1.53,
+"goal_offset_cm": 0.07
+},
+"e_ood_none_pose_11": {
+"valid": true,
+"reasons": [],
+"eR0": 178.85990194976793,
+"ep0": 0.16912264748792616,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_pose_12": {
+"valid": true,
+"reasons": [],
+"eR0": 68.09451555249336,
+"ep0": 0.08146993703639849,
+"goal_offset_deg": 0.45,
+"goal_offset_cm": 0.01
+},
+"e_ood_none_pose_13": {
+"valid": true,
+"reasons": [],
+"eR0": 114.45500544736844,
+"ep0": 0.1244545438227148,
+"goal_offset_deg": 0.98,
+"goal_offset_cm": 0.05
+},
+"e_ood_none_pose_14": {
+"valid": true,
+"reasons": [],
+"eR0": 78.22663265442588,
+"ep0": 0.14078017149213617,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_pose_15": {
+"valid": true,
+"reasons": [],
+"eR0": 162.03855338428,
+"ep0": 0.0836692268617249,
+"goal_offset_deg": 0.61,
+"goal_offset_cm": 0.02
+},
+"e_ood_none_pose_16": {
+"valid": true,
+"reasons": [],
+"eR0": 66.1224175551948,
+"ep0": 0.10200477803092992,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_none_pose_17": {
+"valid": true,
+"reasons": [],
+"eR0": 179.671983964749,
+"ep0": 0.16670372589632867,
+"goal_offset_deg": 0.07,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_rot_00": {
+"valid": true,
+"reasons": [],
+"eR0": 169.0416751795913,
+"ep0": null,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_rot_01": {
+"valid": true,
+"reasons": [],
+"eR0": 163.09311023354655,
+"ep0": null,
+"goal_offset_deg": 0.45,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_rot_02": {
+"valid": true,
+"reasons": [],
+"eR0": 89.24595024476339,
+"ep0": null,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_rot_03": {
+"valid": true,
+"reasons": [],
+"eR0": 127.59087406505384,
+"ep0": null,
+"goal_offset_deg": 0.07,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_rot_04": {
+"valid": true,
+"reasons": [],
+"eR0": 108.48019868150368,
+"ep0": null,
+"goal_offset_deg": 0.75,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_rot_05": {
+"valid": true,
+"reasons": [],
+"eR0": 146.55199427350829,
+"ep0": null,
+"goal_offset_deg": 0.98,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_rot_06": {
+"valid": true,
+"reasons": [],
+"eR0": 130.88796547391183,
+"ep0": null,
+"goal_offset_deg": 0.21,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_rot_07": {
+"valid": true,
+"reasons": [],
+"eR0": 174.16371278542567,
+"ep0": null,
+"goal_offset_deg": 0.45,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_rot_08": {
+"valid": true,
+"reasons": [],
+"eR0": 162.73576855641147,
+"ep0": null,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_rot_09": {
+"valid": true,
+"reasons": [],
+"eR0": 96.40819241044946,
+"ep0": null,
+"goal_offset_deg": 0.21,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_rot_10": {
+"valid": true,
+"reasons": [],
+"eR0": 71.86590077537878,
+"ep0": null,
+"goal_offset_deg": 0.47,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_rot_11": {
+"valid": true,
+"reasons": [],
+"eR0": 105.67774834681013,
+"ep0": null,
+"goal_offset_deg": 1.53,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_rot_12": {
+"valid": true,
+"reasons": [],
+"eR0": 67.72138563486092,
+"ep0": null,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_rot_13": {
+"valid": true,
+"reasons": [],
+"eR0": 179.4927360657408,
+"ep0": null,
+"goal_offset_deg": 0.61,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_rot_14": {
+"valid": true,
+"reasons": [],
+"eR0": 92.00776938089209,
+"ep0": null,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_rot_15": {
+"valid": true,
+"reasons": [],
+"eR0": 98.87296041782541,
+"ep0": null,
+"goal_offset_deg": 0.22,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_rot_16": {
+"valid": true,
+"reasons": [],
+"eR0": 69.80620020883886,
+"ep0": null,
+"goal_offset_deg": 0.75,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_rot_17": {
+"valid": true,
+"reasons": [],
+"eR0": 107.6547909447827,
+"ep0": null,
+"goal_offset_deg": 0.98,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_pos_00": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.06598481865040964,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_pos_01": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.12448902978874814,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_pos_02": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1741906204524803,
+"goal_offset_deg": 0.61,
+"goal_offset_cm": 0.02
+},
+"e_ood_fix_pos_03": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.09160423588723532,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_pos_04": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1183491252653843,
+"goal_offset_deg": 0.07,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_pos_05": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.15769021469125294,
+"goal_offset_deg": 0.61,
+"goal_offset_cm": 0.01
+},
+"e_ood_fix_pos_06": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.09985560442322175,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_pos_07": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.12721029778555695,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_pos_08": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.16217350991971077,
+"goal_offset_deg": 0.61,
+"goal_offset_cm": 0.01
+},
+"e_ood_fix_pose_00": {
+"valid": true,
+"reasons": [],
+"eR0": 147.59234123326726,
+"ep0": 0.07856825939689291,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_pose_01": {
+"valid": true,
+"reasons": [],
+"eR0": 140.1864905212482,
+"ep0": 0.10958426067629634,
+"goal_offset_deg": 0.99,
+"goal_offset_cm": 0.05
+},
+"e_ood_fix_pose_02": {
+"valid": true,
+"reasons": [],
+"eR0": 70.99370794655403,
+"ep0": 0.1786774938618326,
+"goal_offset_deg": 0.75,
+"goal_offset_cm": 0.02
+},
+"e_ood_fix_pose_03": {
+"valid": true,
+"reasons": [],
+"eR0": 154.2451558864251,
+"ep0": 0.07053824922775663,
+"goal_offset_deg": 0.21,
+"goal_offset_cm": 0.01
+},
+"e_ood_fix_pose_04": {
+"valid": true,
+"reasons": [],
+"eR0": 107.52215321223136,
+"ep0": 0.11428751282412378,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_pose_05": {
+"valid": true,
+"reasons": [],
+"eR0": 179.9773241145097,
+"ep0": 0.1600639004723358,
+"goal_offset_deg": 0.61,
+"goal_offset_cm": 0.01
+},
+"e_ood_fix_pose_06": {
+"valid": true,
+"reasons": [],
+"eR0": 124.96491069912061,
+"ep0": 0.09055314832303807,
+"goal_offset_deg": 0.07,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_pose_07": {
+"valid": true,
+"reasons": [],
+"eR0": 160.49864200272359,
+"ep0": 0.10542902830250404,
+"goal_offset_deg": 1.53,
+"goal_offset_cm": 0.07
+},
+"e_ood_fix_pose_08": {
+"valid": true,
+"reasons": [],
+"eR0": 105.08805965306682,
+"ep0": 0.17972124535425235,
+"goal_offset_deg": 0.61,
+"goal_offset_cm": 0.02
+},
+"e_ood_fix_pose_09": {
+"valid": true,
+"reasons": [],
+"eR0": 155.93374386767462,
+"ep0": 0.06661707640782406,
+"goal_offset_deg": 0.21,
+"goal_offset_cm": 0.01
+},
+"e_ood_fix_pose_10": {
+"valid": true,
+"reasons": [],
+"eR0": 64.46842197164206,
+"ep0": 0.12139476112599801,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_pose_11": {
+"valid": true,
+"reasons": [],
+"eR0": 178.94450369054007,
+"ep0": 0.17333541482265913,
+"goal_offset_deg": 0.61,
+"goal_offset_cm": 0.01
+},
+"e_ood_fix_pose_12": {
+"valid": true,
+"reasons": [],
+"eR0": 105.11297772155602,
+"ep0": 0.0986377959535379,
+"goal_offset_deg": 0.07,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_pose_13": {
+"valid": true,
+"reasons": [],
+"eR0": 127.14906493811432,
+"ep0": 0.12595781773332765,
+"goal_offset_deg": 0.99,
+"goal_offset_cm": 0.05
+},
+"e_ood_fix_pose_14": {
+"valid": true,
+"reasons": [],
+"eR0": 117.26099904966544,
+"ep0": 0.15174004372895014,
+"goal_offset_deg": 0.6,
+"goal_offset_cm": 0.01
+},
+"e_ood_fix_pose_15": {
+"valid": true,
+"reasons": [],
+"eR0": 119.84211565475567,
+"ep0": 0.06374571278467414,
+"goal_offset_deg": 0.21,
+"goal_offset_cm": 0.01
+},
+"e_ood_fix_pose_16": {
+"valid": true,
+"reasons": [],
+"eR0": 166.16070109973583,
+"ep0": 0.13024540292180625,
+"goal_offset_deg": 0.0,
+"goal_offset_cm": 0.0
+},
+"e_ood_fix_pose_17": {
+"valid": true,
+"reasons": [],
+"eR0": 179.525665511681,
+"ep0": 0.1427960305161842,
+"goal_offset_deg": 0.75,
+"goal_offset_cm": 0.02
+}
+}
+}
