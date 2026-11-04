@@ -20,3 +20,4 @@
 - 15:41 Page republished (version 1793803279-dd8f): coverage diagnostic + partial early ablations.
 - 16:58 c10b training (16:00) had crashed with CUDA OOM at the 0.5 memory fraction; the WM-test job waited on it. Re-queued c10b first at fraction 0.85 (jobs/g210b_gpu2.txt), then WM test, then the equal-budget H1 fine-tunes. ~55 min of GPU time lost.
 - 16:59 Page v4 (1793807973-b536): early ablations ~70 % (K 48/96/192: -2.0/+3.0/+5.1 points paired, intervals include 0, 1.8-4.3x planning time), H2 dev partial (M3 V pre-rank +9.4 [-1.6, 20.3] on 64 trials).
+- 17:56 c10b trained (17:21; first attempt 16:00 crashed with CUDA OOM at fraction 0.5, ~55 min lost). The equal-budget H1 fine-tunes then all failed at start (my cap code reused the trainer's variable name 'left'), fixed (b_left, snapshot s10); the held-out WM test found 0 rollouts (roots must be the 12 group folders). Re-queued: jobs/g210b_gpu3.txt.

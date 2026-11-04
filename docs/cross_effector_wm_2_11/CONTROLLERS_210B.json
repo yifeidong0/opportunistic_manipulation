@@ -1312,5 +1312,35 @@
   "checkpoint": "results/oplay210b/wm/h1b_H5",
   "om": "results/oplay28c/pom/p",
   "desc": "H1 (equal budgets): c5w fine-tuned 600 steps on base replay + exactly 5k simulated B ticks (H2-play-geometry: E + distance-guided goals), both B tools; planner = ours210"
+ },
+ "c10b_m3": {
+  "policy": "pom",
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "kin": true,
+   "w_wm": 0.75,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "prerank": "value",
+   "value_path": "results/oplay210b/value/v1"
+  },
+  "checkpoint": "results/oplay210b/wm/c10b",
+  "om": "results/oplay28c/pom/p",
+  "desc": "Candidate 2.10b controller: c10b world model (15 training tools) + M3 planner (256 cheap proposals pre-ranked by V of the outcome-model successor, 24 scored)"
  }
 }

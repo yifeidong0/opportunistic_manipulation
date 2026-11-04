@@ -53,7 +53,7 @@ class Data:
                 cs = np.cumsum([s_["ticks"] for s_ in idx["scenes"]]); keep_sc = set(int(k) for k in np.flatnonzero(cs <= cap))
                 part = None
                 if os.environ.get("OPLAY_CAP_MODE") == "frac" and len(keep_sc) < len(cs):        # Phase 2.10b: the next scene counts in part, its first episodes in proportion to the budget left (equal budgets across arms)
-                    j = len(keep_sc); left = cap - (cs[j - 1] if j else 0); ne = sum(1 for e_ in idx["episodes"] if int(e_.get("scene", -1)) == j); part = (j, int(np.floor(ne * left / max(idx["scenes"][j]["ticks"], 1))))
+                    j = len(keep_sc); b_left = cap - (cs[j - 1] if j else 0); ne = sum(1 for e_ in idx["episodes"] if int(e_.get("scene", -1)) == j); part = (j, int(np.floor(ne * b_left / max(idx["scenes"][j]["ticks"], 1))))
                     keep_sc.add(j); seen_part = [0]
             for e in idx["episodes"]:
                 if keep_sc is not None and int(e.get("scene", -1)) not in keep_sc:
