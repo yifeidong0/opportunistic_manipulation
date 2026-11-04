@@ -1,6 +1,6 @@
 # Phase 2.10b results (research iteration 2.11)
 
-Updated 2026-11-04 18:52 CET. **Status: running; early ablations complete; development results partial.** Run 2026-11-04 13:47 to 2026-11-05 09:47 CET. Page: https://claude.ai/artifact/BpqkyYjw62bPefqKMDDkNC. Method: `PHASE_2_10B_METHOD.md`; plan and gates: `PLAN_210B.md`; decisions: `DECISIONS_210B.md`. Simulation only. Development-panel numbers are not official results; the official matrix is run once, after the freeze.
+Updated 2026-11-04 20:01 CET. **Status: frozen 20:00 (c10b_m0); official evaluation running.** Run 2026-11-04 13:47 to 2026-11-05 09:47 CET. Page: https://claude.ai/artifact/BpqkyYjw62bPefqKMDDkNC. Method: `PHASE_2_10B_METHOD.md`; plan and gates: `PLAN_210B.md`; decisions: `DECISIONS_210B.md`. Simulation only. Development-panel numbers are not official results; the official matrix is run once, after the freeze.
 
 ## Verdict
 
@@ -8,11 +8,11 @@ Pending: no official result yet. Development results below.
 
 ## Early ablations (development panel, Phase 2.10 frozen controller under the 2.10b protocol)
 
-Details: `EARLY_ABLATIONS_210B.md`. Episode cap, 140 valid trials: 300 ticks 64/140 (45.7 %), 400 67/140 (47.9 %), 600 76/140 (54.3 %), 800 78/140 (55.7 %); repose 300 -> 800: 14/52 (26.9 %) -> 22/52 (42.3 %). Median success tick 101.5.
-- K = 24: 76/140 (54.3 %) on 140 trials; paired vs K = 24: 0.0 points [0.0, 0.0] (0 only K / 0 only 24); planning 374.0 ms per call.
-- K = 48: 73/140 (52.1 %) on 140 trials; paired vs K = 24: -2.1 points [-8.6, 4.3] (9 only K / 12 only 24); planning 699.0 ms per call.
-- K = 96: 82/140 (58.6 %) on 140 trials; paired vs K = 24: 4.3 points [-2.1, 11.4] (16 only K / 10 only 24); planning 1187.0 ms per call.
-- K = 192: 83/140 (59.3 %) on 140 trials; paired vs K = 24: 5.0 points [-2.1, 11.4] (15 only K / 8 only 24); planning 1801.0 ms per call.
+Details: `EARLY_ABLATIONS_210B.md`. Episode cap, 144 valid trials: 300 ticks 65/144 (45.1 %), 400 68/144 (47.2 %), 600 79/144 (54.9 %), 800 82/144 (56.9 %); repose 300 -> 800: 15/56 (26.8 %) -> 26/56 (46.4 %). Median success tick 104.0.
+- K = 24: 79/144 (54.9 %) on 144 trials; paired vs K = 24: 0.0 points [0.0, 0.0] (0 only K / 0 only 24); planning 376.0 ms per call.
+- K = 48: 77/144 (53.5 %) on 144 trials; paired vs K = 24: -1.4 points [-7.6, 4.9] (10 only K / 12 only 24); planning 714.0 ms per call.
+- K = 96: 85/144 (59.0 %) on 144 trials; paired vs K = 24: 4.2 points [-3.5, 11.1] (17 only K / 11 only 24); planning 1199.0 ms per call.
+- K = 192: 86/144 (59.7 %) on 144 trials; paired vs K = 24: 4.9 points [-2.1, 11.1] (16 only K / 9 only 24); planning 1847.0 ms per call.
 
 ## H2: reachability V from play (held-out objects)
 
@@ -28,12 +28,12 @@ Details: `EARLY_ABLATIONS_210B.md`. Episode cap, 140 valid trials: 300 ticks 64/
 
 | planner | trials | success | ID | OOD | repose | fixture | paired vs M0 (points [CI], only/only) | planning ms |
 |---|---|---|---|---|---|---|---|---|
-| M0 · Phase 2.10 controller (24 scored, original order) | 140 | 76/140 (54.3 %) | 51.4 % | 57.4 % | 40.4 % | 45.6 % | - | 374 |
-| M1 · 48 scored proposals | 144 | 77/144 (53.5 %) | 48.6 % | 58.3 % | 37.5 % | 48.6 % | -2.1 [-8.6, 4.3], 9/12 | 714 |
-| M2 · 256 cheap → distance pre-rank → 24 | 112 | 61/112 (54.5 %) | 51.4 % | 60.0 % | 40.5 % | 45.0 % | -0.9 [-8.0, 6.2], 8/9 | 783 |
-| M3 · 256 cheap → V pre-rank → 24 | 115 | 68/115 (59.1 %) | 58.3 % | 60.5 % | 47.6 % | 48.8 % | 4.3 [-2.6, 11.3], 11/6 | 862 |
-| M4 · original + terminal V | 113 | 59/113 (52.2 %) | 51.4 % | 53.7 % | 45.2 % | 36.6 % | -2.7 [-8.0, 2.7], 3/6 | 481 |
-| M5 · V pre-rank + terminal V | 110 | 65/110 (59.1 %) | 55.6 % | 65.8 % | 42.9 % | 50.0 % | 2.7 [-4.5, 9.1], 10/7 | 918 |
+| M0 · Phase 2.10 controller (24 scored, original order) | 144 | 79/144 (54.9 %) | 51.4 % | 58.3 % | 42.9 % | 47.2 % | - | 376 |
+| M1 · 48 scored proposals | 144 | 77/144 (53.5 %) | 48.6 % | 58.3 % | 37.5 % | 48.6 % | -1.4 [-7.6, 4.9], 10/12 | 714 |
+| M2 · 256 cheap → distance pre-rank → 24 | 144 | 80/144 (55.6 %) | 51.4 % | 59.7 % | 41.1 % | 51.4 % | 0.7 [-5.6, 6.2], 10/9 | 888 |
+| M3 · 256 cheap → V pre-rank → 24 | 144 | 84/144 (58.3 %) | 58.3 % | 58.3 % | 44.6 % | 51.4 % | 3.5 [-2.8, 9.7], 13/8 | 931 |
+| M4 · original + terminal V | 144 | 77/144 (53.5 %) | 51.4 % | 55.6 % | 44.6 % | 45.8 % | -1.4 [-5.6, 2.8], 4/6 | 514 |
+| M5 · V pre-rank + terminal V | 142 | 82/142 (57.7 %) | 55.6 % | 60.0 % | 42.6 % | 51.4 % | 2.1 [-4.2, 8.5], 11/8 | 1036 |
 
 ## H2 proposal coverage (offline, simulator-labelled)
 
@@ -48,14 +48,72 @@ First decision of 137 development trials; the same frozen pool of up to 256 chea
 
 ## H1: transfer-guided play for new held tools
 
+World-model error on the fixed validation panel (uniform B play on 3 other training objects; 113 rollouts; combined error rot/30 deg + pos/3 cm, free-running; 'mode-balanced' = mean over realised motion classes):
+
+| model | B data | all @10 | all @30 | mode-balanced @30 | tipped @30 | fixture contact @30 | all @60 |
+|---|---|---|---|---|---|---|---|
+| c5w | c5w, no adaptation | 0.58 | 1.22 | 1.323 | None | 2.148 | 1.556 |
+| r0 | base replay only | 0.576 | 1.316 | 1.42 | None | 2.253 | 1.779 |
+| A40 | P0 uniform, 40k ticks | 0.577 | 1.238 | 1.332 | None | 2.121 | 1.56 |
+| B40 | P1 disagreement, 40k ticks | 0.584 | 1.303 | 1.4 | None | 2.242 | 1.678 |
+| C40 | P2 disagreement + novelty, 40k ticks | 0.579 | 1.3 | 1.363 | None | 2.198 | 1.543 |
+| D40 | P3 Phase 2.10 library, 40k ticks | 0.577 | 1.293 | 1.38 | None | 2.165 | 1.719 |
+| E40 | P4 atlas transfer (new), 40k ticks | 0.573 | 1.299 | 1.367 | None | 2.188 | 1.681 |
+| F40 | P5 shuffled atlas (control), 40k ticks | 0.575 | 1.327 | 1.409 | None | 2.275 | 1.773 |
+| G40 | H2-play: E + V-guided goals, 40k ticks | 0.573 | 1.281 | 1.388 | None | 2.232 | 1.723 |
+| H40 | H2-play: E + distance-guided goals, 40k ticks | 0.579 | 1.326 | 1.436 | None | 2.279 | 1.665 |
+| A20 | P0 uniform, 20k ticks | 0.581 | 1.275 | 1.386 | None | 2.218 | 1.756 |
+| E20 | P4 atlas transfer (new), 20k ticks | 0.582 | 1.295 | 1.435 | None | 2.374 | 1.675 |
+| D20 | P3 Phase 2.10 library, 20k ticks | 0.568 | 1.289 | 1.41 | None | 2.292 | 1.591 |
+| F20 | P5 shuffled atlas (control), 20k ticks | 0.582 | 1.318 | 1.43 | None | 2.333 | 1.686 |
+| A5 | P0 uniform, 5k ticks | 0.576 | 1.264 | 1.366 | None | 2.234 | 1.736 |
+| E5 | P4 atlas transfer (new), 5k ticks | 0.576 | 1.296 | 1.414 | None | 2.296 | 1.693 |
+| A40_s2 | P0 uniform, 40k ticks, 2nd optimisation seed | 0.569 | 1.268 | 1.369 | None | 2.195 | 1.684 |
+| E40_s2 | P4 atlas transfer (new), 40k ticks, 2nd optimisation seed | 0.573 | 1.297 | 1.356 | None | 2.158 | 1.693 |
+| D40_s2 | P3 Phase 2.10 library, 40k ticks, 2nd optimisation seed | 0.569 | 1.243 | 1.338 | None | 2.196 | 1.634 |
+| F40_s2 | P5 shuffled atlas (control), 40k ticks, 2nd optimisation seed | 0.572 | 1.31 | 1.369 | None | 2.135 | 1.668 |
+
 Downstream success on the B panel (banana and sponge on training objects, 96 trials, same planner):
 
 | model | success | paired vs P0 uniform 40k | paired vs P3 library 40k |
 |---|---|---|---|
-| c5w (no adaptation) | 59/96 (61.5 %) | - | - |
-| r0 | 18/27 (66.7 %) | - | - |
-| E40 | 3/6 (50.0 %) | - | - |
+| c5w (no adaptation) | 59/96 (61.5 %) | -1.3 [-7.7, 5.1] (3/4) | - |
+| r0 | 18/27 (66.7 %) | 0.0 [-11.1, 11.1] (1/1) | - |
+| A40 | 50/78 (64.1 %) | - | - |
+| E40 | 60/96 (62.5 %) | 1.3 [-3.8, 6.4] (3/2) | - |
+
+## Held-out world-model prediction (ID / OOD)
+
+Held-out prediction pool (never trained on): uniform play in 12 groups = object ID/OOD x tool ID/OOD x fixture none/ID/OOD, 3 object-tool pairs each, 381 free-running rollouts from saved states. Combined error rot/30 deg + pos/3 cm (lower is better); rows = model, columns = subgroup, at 10 / 30 / 60 ticks.
+
+At 10 ticks:
+
+| model | all | obj:id | obj:ood | tool:id | tool:ood | fix:none | fix:id | fix:ood | tipped | fixture contact |
+|---|---|---|---|---|---|---|---|---|---|---|
+| no-motion baseline | 1.113 | 1.071 | 1.151 | 1.116 | 1.109 | 1.066 | 1.236 | 1.045 | 2.851 | 0.927 |
+| Phase 2.8 model a | 0.549 | 0.504 | 0.591 | 0.554 | 0.544 | 0.604 | 0.591 | 0.43 | 1.555 | 0.485 |
+| c5w (Phase 2.10) | 0.509 | 0.512 | 0.505 | 0.523 | 0.492 | 0.544 | 0.564 | 0.4 | 1.138 | 0.437 |
+| c10b (2.10b, 15 tools) | 0.499 | 0.496 | 0.502 | 0.508 | 0.489 | 0.535 | 0.545 | 0.399 | 1.147 | 0.421 |
+
+At 30 ticks:
+
+| model | all | obj:id | obj:ood | tool:id | tool:ood | fix:none | fix:id | fix:ood | tipped | fixture contact |
+|---|---|---|---|---|---|---|---|---|---|---|
+| no-motion baseline | 1.859 | 1.829 | 1.883 | 1.953 | 1.728 | 1.828 | 1.97 | 1.753 | 4.555 | 1.827 |
+| Phase 2.8 model a | 1.263 | 1.262 | 1.263 | 1.458 | 0.988 | 1.279 | 1.431 | 0.988 | 2.406 | 1.26 |
+| c5w (Phase 2.10) | 1.12 | 1.022 | 1.198 | 1.275 | 0.902 | 1.13 | 1.3 | 0.84 | 2.303 | 1.024 |
+| c10b (2.10b, 15 tools) | 1.119 | 1.02 | 1.198 | 1.273 | 0.903 | 1.103 | 1.337 | 0.83 | 2.328 | 1.08 |
+
+At 60 ticks:
+
+| model | all | obj:id | obj:ood | tool:id | tool:ood | fix:none | fix:id | fix:ood | tipped | fixture contact |
+|---|---|---|---|---|---|---|---|---|---|---|
+| no-motion baseline | 1.356 | 1.177 | 1.501 | 1.349 | 1.365 | 1.334 | 1.515 | 1.216 | - | 2.02 |
+| Phase 2.8 model a | 1.659 | 1.592 | 1.713 | 1.864 | 1.442 | 1.926 | 1.931 | 0.939 | - | 1.811 |
+| c5w (Phase 2.10) | 1.243 | 1.062 | 1.389 | 1.291 | 1.193 | 1.204 | 1.525 | 0.991 | - | 1.405 |
+| c10b (2.10b, 15 tools) | 1.213 | 1.032 | 1.36 | 1.302 | 1.119 | 1.152 | 1.541 | 0.947 | - | 1.464 |
+
 
 ## Failure taxonomy (Phase 2.10 controller, development panel, 600 ticks)
 
-64 failed valid trials: face change missed 37, safety stop (tcp_out_of_workspace) 8, object lost 8, support lost (tipped over) 7, partial progress 2, close, not held 1, no progress 1. By family: reorientation: face change missed 17, safety stop (tcp_out_of_workspace) 5, support lost (tipped over) 4, object lost 3; reposition: safety stop (tcp_out_of_workspace) 1, close, not held 1, object lost 1, partial progress 1; repose: face change missed 20, object lost 4, support lost (tipped over) 3, safety stop (tcp_out_of_workspace) 2, partial progress 1, no progress 1.
+65 failed valid trials: face change missed 37, safety stop (tcp_out_of_workspace) 8, object lost 8, support lost (tipped over) 7, partial progress 3, close, not held 1, no progress 1. By family: reorientation: face change missed 17, safety stop (tcp_out_of_workspace) 5, support lost (tipped over) 4, object lost 3; reposition: safety stop (tcp_out_of_workspace) 1, close, not held 1, object lost 1, partial progress 1; repose: face change missed 20, object lost 4, support lost (tipped over) 3, safety stop (tcp_out_of_workspace) 2, partial progress 2, no progress 1.

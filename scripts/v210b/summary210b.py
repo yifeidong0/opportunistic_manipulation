@@ -137,6 +137,17 @@ def main():
                          + "".join(f"<tr><td>{n}</td><td>{v['within_tol']}/{v['n']}</td><td>{v['progress20']}/{v['n']}</td><td>{v['best_err_median']}</td></tr>" for n, v in rows)
                          + f"</table></div><p class='cap'>Same pool, four orders, first decision of each development trial; every proposal in the heads executed in the simulator from the saved state (a privileged diagnostic, not available to the controller). Any ranker's head reaches tolerance in at most {c['_union_within_tol']} of {c['gen']['n']} decisions: one-step success is rare and most goals need several contacts.</p>")
     S["h1"] = h1(); S["h1_md"] = h1_md(S["h1"])
+    wf = Path("results/oplay210b/wm_err/wmtest_all.json")
+    if wf.exists():
+        W = json.loads(wf.read_text()); T = W["table"]; cols = ["all", "obj:id", "obj:ood", "tool:id", "tool:ood", "fix:none", "fix:id", "fix:ood", "tipped", "fixture contact"]
+        ms = [m for m in ("no motion", "a", "c5w", "c10b") if m in T]; nm = {"no motion": "no-motion baseline", "a": "Phase 2.8 model a", "c5w": "c5w (Phase 2.10)", "c10b": "c10b (2.10b, 15 tools)"}
+        L = [f"Held-out prediction pool (never trained on): uniform play in 12 groups = object ID/OOD x tool ID/OOD x fixture none/ID/OOD, 3 object-tool pairs each, {W['rollouts']} free-running rollouts from saved states. Combined error rot/30 deg + pos/3 cm (lower is better); rows = model, columns = subgroup, at 10 / 30 / 60 ticks.", ""]
+        for t in ("10", "30", "60"):
+            L += [f"At {t} ticks:", "", "| model | " + " | ".join(cols) + " |", "|" + "---|" * (len(cols) + 1)]
+            for m in ms:
+                L.append(f"| {nm[m]} | " + " | ".join(str(T[m].get(c, {}).get(t, {}).get("comb_mean", "-")) for c in cols) + " |")
+            L.append("")
+        S["wm_md"] = "\n".join(L)
     tmp = OUT.with_suffix(".tmp"); tmp.write_text(json.dumps(S, indent=1)); tmp.replace(OUT)
     for c, v in S["h2_dev"].items():
         print(c, v["n"], v["sr"]["all"]["pct"], v["vs_m0"], v["plan_ms"])
