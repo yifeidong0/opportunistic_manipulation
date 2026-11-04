@@ -26,3 +26,5 @@
 - 19:38 Official validity had stalled at 800/1080 (queue lost); relaunched for the remaining 280. Official run of the baseline (ours210, Phase 2.10 frozen controller; fixed before 2.10b, independent of the 2.10b freeze) started: jobs/p210b_offb.txt, snapshot s10.
 - 20:00 FROZEN_210B.json written (c10b_m0, snapshot frozen). Official run of the frozen controller started: jobs/p210b_offo.txt (1,080 trials, 600 ticks).
 - 20:01 Page republished (1793818877-6422): frozen status, H1 equal-budget WM error, held-out WM prediction.
+- 20:58 Official: frozen 624/1080, baseline 162/1080 (interim not reported as a result). Chained: x210b_after_off (official fixture twin, then H1 seed-2 play), GPU queue q210b_gpu4 (seed-2 fine-tunes + WM error).
+- 21:55 Frozen controller official run complete (1,080). Baseline 273/1,080: H1 B-panel queue paused so the baseline gets the slots (resume: rebuild jobs/p210b_h1n.txt from disk).

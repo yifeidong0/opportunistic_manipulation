@@ -2,292 +2,11 @@
 "manifest": "official",
 "manifest_sha": "c72ead5204cf1160bbb37b50fb6b15e92f48b8cf1a8cd77db579d9bd2109977b",
 "n": 1080,
-"done": 800,
-"missing": [
-"o_tetr_ood_pose_20",
-"o_tetr_ood_pose_21",
-"o_tetr_ood_pose_22",
-"o_tetr_ood_pose_23",
-"o_tetr_ood_pose_24",
-"o_tetr_ood_pose_25",
-"o_tetr_ood_pose_26",
-"o_tetr_ood_pose_27",
-"o_tetr_ood_pose_28",
-"o_tetr_ood_pose_29",
-"o_tete_none_rot_00",
-"o_tete_none_rot_01",
-"o_tete_none_rot_02",
-"o_tete_none_rot_03",
-"o_tete_none_rot_04",
-"o_tete_none_rot_05",
-"o_tete_none_rot_06",
-"o_tete_none_rot_07",
-"o_tete_none_rot_08",
-"o_tete_none_rot_09",
-"o_tete_none_rot_10",
-"o_tete_none_rot_11",
-"o_tete_none_rot_12",
-"o_tete_none_rot_13",
-"o_tete_none_rot_14",
-"o_tete_none_rot_15",
-"o_tete_none_rot_16",
-"o_tete_none_rot_17",
-"o_tete_none_rot_18",
-"o_tete_none_rot_19",
-"o_tete_none_rot_20",
-"o_tete_none_rot_21",
-"o_tete_none_rot_22",
-"o_tete_none_rot_23",
-"o_tete_none_rot_24",
-"o_tete_none_rot_25",
-"o_tete_none_rot_26",
-"o_tete_none_rot_27",
-"o_tete_none_rot_28",
-"o_tete_none_rot_29",
-"o_tete_none_pos_00",
-"o_tete_none_pos_01",
-"o_tete_none_pos_02",
-"o_tete_none_pos_03",
-"o_tete_none_pos_04",
-"o_tete_none_pos_05",
-"o_tete_none_pos_06",
-"o_tete_none_pos_07",
-"o_tete_none_pos_08",
-"o_tete_none_pos_09",
-"o_tete_none_pos_10",
-"o_tete_none_pos_11",
-"o_tete_none_pos_12",
-"o_tete_none_pos_13",
-"o_tete_none_pos_14",
-"o_tete_none_pos_15",
-"o_tete_none_pos_16",
-"o_tete_none_pos_17",
-"o_tete_none_pos_18",
-"o_tete_none_pos_19",
-"o_tete_none_pos_20",
-"o_tete_none_pos_21",
-"o_tete_none_pos_22",
-"o_tete_none_pos_23",
-"o_tete_none_pos_24",
-"o_tete_none_pos_25",
-"o_tete_none_pos_26",
-"o_tete_none_pos_27",
-"o_tete_none_pos_28",
-"o_tete_none_pos_29",
-"o_tete_none_pose_00",
-"o_tete_none_pose_01",
-"o_tete_none_pose_02",
-"o_tete_none_pose_03",
-"o_tete_none_pose_04",
-"o_tete_none_pose_05",
-"o_tete_none_pose_06",
-"o_tete_none_pose_07",
-"o_tete_none_pose_08",
-"o_tete_none_pose_09",
-"o_tete_none_pose_10",
-"o_tete_none_pose_11",
-"o_tete_none_pose_12",
-"o_tete_none_pose_13",
-"o_tete_none_pose_14",
-"o_tete_none_pose_15",
-"o_tete_none_pose_16",
-"o_tete_none_pose_17",
-"o_tete_none_pose_18",
-"o_tete_none_pose_19",
-"o_tete_none_pose_20",
-"o_tete_none_pose_21",
-"o_tete_none_pose_22",
-"o_tete_none_pose_23",
-"o_tete_none_pose_24",
-"o_tete_none_pose_25",
-"o_tete_none_pose_26",
-"o_tete_none_pose_27",
-"o_tete_none_pose_28",
-"o_tete_none_pose_29",
-"o_tete_id_rot_00",
-"o_tete_id_rot_01",
-"o_tete_id_rot_02",
-"o_tete_id_rot_03",
-"o_tete_id_rot_04",
-"o_tete_id_rot_05",
-"o_tete_id_rot_06",
-"o_tete_id_rot_07",
-"o_tete_id_rot_08",
-"o_tete_id_rot_09",
-"o_tete_id_rot_10",
-"o_tete_id_rot_11",
-"o_tete_id_rot_12",
-"o_tete_id_rot_13",
-"o_tete_id_rot_14",
-"o_tete_id_rot_15",
-"o_tete_id_rot_16",
-"o_tete_id_rot_17",
-"o_tete_id_rot_18",
-"o_tete_id_rot_19",
-"o_tete_id_rot_20",
-"o_tete_id_rot_21",
-"o_tete_id_rot_22",
-"o_tete_id_rot_23",
-"o_tete_id_rot_24",
-"o_tete_id_rot_25",
-"o_tete_id_rot_26",
-"o_tete_id_rot_27",
-"o_tete_id_rot_28",
-"o_tete_id_rot_29",
-"o_tete_id_pos_00",
-"o_tete_id_pos_01",
-"o_tete_id_pos_02",
-"o_tete_id_pos_03",
-"o_tete_id_pos_04",
-"o_tete_id_pos_05",
-"o_tete_id_pos_06",
-"o_tete_id_pos_07",
-"o_tete_id_pos_08",
-"o_tete_id_pos_09",
-"o_tete_id_pos_10",
-"o_tete_id_pos_11",
-"o_tete_id_pos_12",
-"o_tete_id_pos_13",
-"o_tete_id_pos_14",
-"o_tete_id_pos_15",
-"o_tete_id_pos_16",
-"o_tete_id_pos_17",
-"o_tete_id_pos_18",
-"o_tete_id_pos_19",
-"o_tete_id_pos_20",
-"o_tete_id_pos_21",
-"o_tete_id_pos_22",
-"o_tete_id_pos_23",
-"o_tete_id_pos_24",
-"o_tete_id_pos_25",
-"o_tete_id_pos_26",
-"o_tete_id_pos_27",
-"o_tete_id_pos_28",
-"o_tete_id_pos_29",
-"o_tete_id_pose_00",
-"o_tete_id_pose_01",
-"o_tete_id_pose_02",
-"o_tete_id_pose_03",
-"o_tete_id_pose_04",
-"o_tete_id_pose_05",
-"o_tete_id_pose_06",
-"o_tete_id_pose_07",
-"o_tete_id_pose_08",
-"o_tete_id_pose_09",
-"o_tete_id_pose_10",
-"o_tete_id_pose_11",
-"o_tete_id_pose_12",
-"o_tete_id_pose_13",
-"o_tete_id_pose_14",
-"o_tete_id_pose_15",
-"o_tete_id_pose_16",
-"o_tete_id_pose_17",
-"o_tete_id_pose_18",
-"o_tete_id_pose_19",
-"o_tete_id_pose_20",
-"o_tete_id_pose_21",
-"o_tete_id_pose_22",
-"o_tete_id_pose_23",
-"o_tete_id_pose_24",
-"o_tete_id_pose_25",
-"o_tete_id_pose_26",
-"o_tete_id_pose_27",
-"o_tete_id_pose_28",
-"o_tete_id_pose_29",
-"o_tete_ood_rot_00",
-"o_tete_ood_rot_01",
-"o_tete_ood_rot_02",
-"o_tete_ood_rot_03",
-"o_tete_ood_rot_04",
-"o_tete_ood_rot_05",
-"o_tete_ood_rot_06",
-"o_tete_ood_rot_07",
-"o_tete_ood_rot_08",
-"o_tete_ood_rot_09",
-"o_tete_ood_rot_10",
-"o_tete_ood_rot_11",
-"o_tete_ood_rot_12",
-"o_tete_ood_rot_13",
-"o_tete_ood_rot_14",
-"o_tete_ood_rot_15",
-"o_tete_ood_rot_16",
-"o_tete_ood_rot_17",
-"o_tete_ood_rot_18",
-"o_tete_ood_rot_19",
-"o_tete_ood_rot_20",
-"o_tete_ood_rot_21",
-"o_tete_ood_rot_22",
-"o_tete_ood_rot_23",
-"o_tete_ood_rot_24",
-"o_tete_ood_rot_25",
-"o_tete_ood_rot_26",
-"o_tete_ood_rot_27",
-"o_tete_ood_rot_28",
-"o_tete_ood_rot_29",
-"o_tete_ood_pos_00",
-"o_tete_ood_pos_01",
-"o_tete_ood_pos_02",
-"o_tete_ood_pos_03",
-"o_tete_ood_pos_04",
-"o_tete_ood_pos_05",
-"o_tete_ood_pos_06",
-"o_tete_ood_pos_07",
-"o_tete_ood_pos_08",
-"o_tete_ood_pos_09",
-"o_tete_ood_pos_10",
-"o_tete_ood_pos_11",
-"o_tete_ood_pos_12",
-"o_tete_ood_pos_13",
-"o_tete_ood_pos_14",
-"o_tete_ood_pos_15",
-"o_tete_ood_pos_16",
-"o_tete_ood_pos_17",
-"o_tete_ood_pos_18",
-"o_tete_ood_pos_19",
-"o_tete_ood_pos_20",
-"o_tete_ood_pos_21",
-"o_tete_ood_pos_22",
-"o_tete_ood_pos_23",
-"o_tete_ood_pos_24",
-"o_tete_ood_pos_25",
-"o_tete_ood_pos_26",
-"o_tete_ood_pos_27",
-"o_tete_ood_pos_28",
-"o_tete_ood_pos_29",
-"o_tete_ood_pose_00",
-"o_tete_ood_pose_01",
-"o_tete_ood_pose_02",
-"o_tete_ood_pose_03",
-"o_tete_ood_pose_04",
-"o_tete_ood_pose_05",
-"o_tete_ood_pose_06",
-"o_tete_ood_pose_07",
-"o_tete_ood_pose_08",
-"o_tete_ood_pose_09",
-"o_tete_ood_pose_10",
-"o_tete_ood_pose_11",
-"o_tete_ood_pose_12",
-"o_tete_ood_pose_13",
-"o_tete_ood_pose_14",
-"o_tete_ood_pose_15",
-"o_tete_ood_pose_16",
-"o_tete_ood_pose_17",
-"o_tete_ood_pose_18",
-"o_tete_ood_pose_19",
-"o_tete_ood_pose_20",
-"o_tete_ood_pose_21",
-"o_tete_ood_pose_22",
-"o_tete_ood_pose_23",
-"o_tete_ood_pose_24",
-"o_tete_ood_pose_25",
-"o_tete_ood_pose_26",
-"o_tete_ood_pose_27",
-"o_tete_ood_pose_28",
-"o_tete_ood_pose_29"
-],
-"valid": 796,
+"done": 1080,
+"missing": [],
+"valid": 1075,
 "reasons": {
-"start_not_settled": 3,
+"start_not_settled": 4,
 "goal_unstable": 1
 },
 "rule": "start settled and still (1 cm / 5 deg over 20 ticks), goal pose stable (1 cm / 5 deg), start >= 1.5 tolerances from every scored goal part",
@@ -6699,6 +6418,2248 @@
 "ep0": 0.12869314367841636,
 "goal_offset_deg": 0.04,
 "goal_offset_cm": 0.0
+},
+"o_tetr_ood_pose_20": {
+"valid": true,
+"reasons": [],
+"eR0": 127.85309032277227,
+"ep0": 0.1545671410479435,
+"goal_offset_deg": 0.65,
+"goal_offset_cm": 0.02
+},
+"o_tetr_ood_pose_21": {
+"valid": true,
+"reasons": [],
+"eR0": 179.66528316655433,
+"ep0": 0.07826443738751751,
+"goal_offset_deg": 1.1,
+"goal_offset_cm": 0.03
+},
+"o_tetr_ood_pose_22": {
+"valid": true,
+"reasons": [],
+"eR0": 95.75293728372195,
+"ep0": 0.10656319570454514,
+"goal_offset_deg": 0.52,
+"goal_offset_cm": 0.02
+},
+"o_tetr_ood_pose_23": {
+"valid": true,
+"reasons": [],
+"eR0": 91.79389396900577,
+"ep0": 0.13995607135388505,
+"goal_offset_deg": 0.17,
+"goal_offset_cm": 0.01
+},
+"o_tetr_ood_pose_24": {
+"valid": true,
+"reasons": [],
+"eR0": 137.56033990271615,
+"ep0": 0.07518099012387953,
+"goal_offset_deg": 0.19,
+"goal_offset_cm": 0.01
+},
+"o_tetr_ood_pose_25": {
+"valid": true,
+"reasons": [],
+"eR0": 112.66771847367855,
+"ep0": 0.10618905640338026,
+"goal_offset_deg": 0.6,
+"goal_offset_cm": 0.04
+},
+"o_tetr_ood_pose_26": {
+"valid": true,
+"reasons": [],
+"eR0": 107.41294847540671,
+"ep0": 0.179754969533438,
+"goal_offset_deg": 0.05,
+"goal_offset_cm": 0.0
+},
+"o_tetr_ood_pose_27": {
+"valid": true,
+"reasons": [],
+"eR0": 149.51563511816582,
+"ep0": 0.06174499131321656,
+"goal_offset_deg": 0.75,
+"goal_offset_cm": 0.03
+},
+"o_tetr_ood_pose_28": {
+"valid": true,
+"reasons": [],
+"eR0": 60.914911569177924,
+"ep0": 0.10063309607552033,
+"goal_offset_deg": 1.9,
+"goal_offset_cm": 0.08
+},
+"o_tetr_ood_pose_29": {
+"valid": true,
+"reasons": [],
+"eR0": 115.20151701841742,
+"ep0": 0.1604529368804865,
+"goal_offset_deg": 0.31,
+"goal_offset_cm": 0.02
+},
+"o_tete_none_rot_00": {
+"valid": true,
+"reasons": [],
+"eR0": 139.20174878808447,
+"ep0": null,
+"goal_offset_deg": 0.64,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_01": {
+"valid": true,
+"reasons": [],
+"eR0": 107.15062438109194,
+"ep0": null,
+"goal_offset_deg": 0.41,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_02": {
+"valid": true,
+"reasons": [],
+"eR0": 77.66962422865477,
+"ep0": null,
+"goal_offset_deg": 0.31,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_03": {
+"valid": true,
+"reasons": [],
+"eR0": 107.25080677149055,
+"ep0": null,
+"goal_offset_deg": 0.49,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_04": {
+"valid": true,
+"reasons": [],
+"eR0": 94.308668703435,
+"ep0": null,
+"goal_offset_deg": 0.16,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_05": {
+"valid": true,
+"reasons": [],
+"eR0": 95.67927381532952,
+"ep0": null,
+"goal_offset_deg": 0.59,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_06": {
+"valid": true,
+"reasons": [],
+"eR0": 179.20395953567365,
+"ep0": null,
+"goal_offset_deg": 0.45,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_07": {
+"valid": true,
+"reasons": [],
+"eR0": 127.96141812760776,
+"ep0": null,
+"goal_offset_deg": 0.32,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_08": {
+"valid": true,
+"reasons": [],
+"eR0": 173.93155639756992,
+"ep0": null,
+"goal_offset_deg": 0.34,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_09": {
+"valid": true,
+"reasons": [],
+"eR0": 179.36867996579335,
+"ep0": null,
+"goal_offset_deg": 0.6,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_10": {
+"valid": true,
+"reasons": [],
+"eR0": 138.52618725589184,
+"ep0": null,
+"goal_offset_deg": 0.26,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_11": {
+"valid": true,
+"reasons": [],
+"eR0": 90.74919693433651,
+"ep0": null,
+"goal_offset_deg": 0.88,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_12": {
+"valid": true,
+"reasons": [],
+"eR0": 152.35101301108168,
+"ep0": null,
+"goal_offset_deg": 0.35,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_13": {
+"valid": true,
+"reasons": [],
+"eR0": 119.03532393690496,
+"ep0": null,
+"goal_offset_deg": 0.6,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_14": {
+"valid": true,
+"reasons": [],
+"eR0": 123.43351819885731,
+"ep0": null,
+"goal_offset_deg": 0.56,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_15": {
+"valid": true,
+"reasons": [],
+"eR0": 96.83463706889538,
+"ep0": null,
+"goal_offset_deg": 0.37,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_16": {
+"valid": true,
+"reasons": [],
+"eR0": 147.62681478727777,
+"ep0": null,
+"goal_offset_deg": 0.13,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_17": {
+"valid": true,
+"reasons": [],
+"eR0": 118.03461500195033,
+"ep0": null,
+"goal_offset_deg": 0.31,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_18": {
+"valid": true,
+"reasons": [],
+"eR0": 121.89887242711978,
+"ep0": null,
+"goal_offset_deg": 1.17,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_19": {
+"valid": true,
+"reasons": [],
+"eR0": 179.8551578064986,
+"ep0": null,
+"goal_offset_deg": 0.28,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_20": {
+"valid": true,
+"reasons": [],
+"eR0": 117.50273180416642,
+"ep0": null,
+"goal_offset_deg": 0.32,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_21": {
+"valid": true,
+"reasons": [],
+"eR0": 144.42490826958368,
+"ep0": null,
+"goal_offset_deg": 0.12,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_22": {
+"valid": true,
+"reasons": [],
+"eR0": 145.30259730764308,
+"ep0": null,
+"goal_offset_deg": 0.52,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_23": {
+"valid": true,
+"reasons": [],
+"eR0": 118.42430962549061,
+"ep0": null,
+"goal_offset_deg": 0.13,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_24": {
+"valid": true,
+"reasons": [],
+"eR0": 159.52410935727673,
+"ep0": null,
+"goal_offset_deg": 0.36,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_25": {
+"valid": true,
+"reasons": [],
+"eR0": 162.31946252287688,
+"ep0": null,
+"goal_offset_deg": 0.06,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_26": {
+"valid": true,
+"reasons": [],
+"eR0": 69.8495434365606,
+"ep0": null,
+"goal_offset_deg": 0.14,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_27": {
+"valid": true,
+"reasons": [],
+"eR0": 178.2618529188785,
+"ep0": null,
+"goal_offset_deg": 0.3,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_28": {
+"valid": true,
+"reasons": [],
+"eR0": 144.17597458325113,
+"ep0": null,
+"goal_offset_deg": 0.6,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_rot_29": {
+"valid": true,
+"reasons": [],
+"eR0": 152.26724288823416,
+"ep0": null,
+"goal_offset_deg": 0.75,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_pos_00": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.07026515804573384,
+"goal_offset_deg": 1.08,
+"goal_offset_cm": 0.04
+},
+"o_tete_none_pos_01": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.13058298968355564,
+"goal_offset_deg": 0.5,
+"goal_offset_cm": 0.04
+},
+"o_tete_none_pos_02": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1540349564786409,
+"goal_offset_deg": 0.52,
+"goal_offset_cm": 0.03
+},
+"o_tete_none_pos_03": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.08725341898913638,
+"goal_offset_deg": 0.56,
+"goal_offset_cm": 0.02
+},
+"o_tete_none_pos_04": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.12046740509338391,
+"goal_offset_deg": 0.64,
+"goal_offset_cm": 0.06
+},
+"o_tete_none_pos_05": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.16979233017767098,
+"goal_offset_deg": 0.65,
+"goal_offset_cm": 0.02
+},
+"o_tete_none_pos_06": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.08928491165881,
+"goal_offset_deg": 0.08,
+"goal_offset_cm": 0.01
+},
+"o_tete_none_pos_07": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.13353250261409907,
+"goal_offset_deg": 0.28,
+"goal_offset_cm": 0.02
+},
+"o_tete_none_pos_08": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.17737497373546182,
+"goal_offset_deg": 0.16,
+"goal_offset_cm": 0.02
+},
+"o_tete_none_pos_09": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.08728108590108972,
+"goal_offset_deg": 0.17,
+"goal_offset_cm": 0.01
+},
+"o_tete_none_pos_10": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.13967837313194806,
+"goal_offset_deg": 0.26,
+"goal_offset_cm": 0.03
+},
+"o_tete_none_pos_11": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1610768273916056,
+"goal_offset_deg": 0.3,
+"goal_offset_cm": 0.01
+},
+"o_tete_none_pos_12": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.07098963513140724,
+"goal_offset_deg": 0.4,
+"goal_offset_cm": 0.04
+},
+"o_tete_none_pos_13": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1345635328835845,
+"goal_offset_deg": 0.13,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_pos_14": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1460041600553964,
+"goal_offset_deg": 0.32,
+"goal_offset_cm": 0.02
+},
+"o_tete_none_pos_15": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.08083428617668478,
+"goal_offset_deg": 1.08,
+"goal_offset_cm": 0.04
+},
+"o_tete_none_pos_16": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.13827286808428976,
+"goal_offset_deg": 0.6,
+"goal_offset_cm": 0.04
+},
+"o_tete_none_pos_17": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1481443094691362,
+"goal_offset_deg": 0.52,
+"goal_offset_cm": 0.03
+},
+"o_tete_none_pos_18": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.07333946604237868,
+"goal_offset_deg": 0.57,
+"goal_offset_cm": 0.02
+},
+"o_tete_none_pos_19": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.13253814052483776,
+"goal_offset_deg": 0.37,
+"goal_offset_cm": 0.03
+},
+"o_tete_none_pos_20": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.16262066184403126,
+"goal_offset_deg": 0.65,
+"goal_offset_cm": 0.02
+},
+"o_tete_none_pos_21": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.0670350680261238,
+"goal_offset_deg": 0.52,
+"goal_offset_cm": 0.02
+},
+"o_tete_none_pos_22": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.11312075483836626,
+"goal_offset_deg": 0.28,
+"goal_offset_cm": 0.02
+},
+"o_tete_none_pos_23": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1774838844277884,
+"goal_offset_deg": 1.43,
+"goal_offset_cm": 0.3
+},
+"o_tete_none_pos_24": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.07118707434378202,
+"goal_offset_deg": 0.6,
+"goal_offset_cm": 0.02
+},
+"o_tete_none_pos_25": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.12320807919984497,
+"goal_offset_deg": 0.08,
+"goal_offset_cm": 0.01
+},
+"o_tete_none_pos_26": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1782323283045751,
+"goal_offset_deg": 0.3,
+"goal_offset_cm": 0.01
+},
+"o_tete_none_pos_27": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.0895497812933027,
+"goal_offset_deg": 0.31,
+"goal_offset_cm": 0.03
+},
+"o_tete_none_pos_28": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.11402320710685111,
+"goal_offset_deg": 0.13,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_pos_29": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.17841864163560425,
+"goal_offset_deg": 0.32,
+"goal_offset_cm": 0.02
+},
+"o_tete_none_pose_00": {
+"valid": true,
+"reasons": [],
+"eR0": 65.12526142866228,
+"ep0": 0.07181530623560332,
+"goal_offset_deg": 0.35,
+"goal_offset_cm": 0.01
+},
+"o_tete_none_pose_01": {
+"valid": true,
+"reasons": [],
+"eR0": 111.85305872797925,
+"ep0": 0.13257136838954936,
+"goal_offset_deg": 0.59,
+"goal_offset_cm": 0.03
+},
+"o_tete_none_pose_02": {
+"valid": true,
+"reasons": [],
+"eR0": 107.67864085045609,
+"ep0": 0.16123895231798824,
+"goal_offset_deg": 0.46,
+"goal_offset_cm": 0.02
+},
+"o_tete_none_pose_03": {
+"valid": true,
+"reasons": [],
+"eR0": 108.36014105977549,
+"ep0": 0.07971510257283008,
+"goal_offset_deg": 0.14,
+"goal_offset_cm": 0.01
+},
+"o_tete_none_pose_04": {
+"valid": true,
+"reasons": [],
+"eR0": 85.65769315742827,
+"ep0": 0.12170442502698135,
+"goal_offset_deg": 0.1,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_pose_05": {
+"valid": true,
+"reasons": [],
+"eR0": 98.4384040476224,
+"ep0": 0.157187700948423,
+"goal_offset_deg": 0.36,
+"goal_offset_cm": 0.06
+},
+"o_tete_none_pose_06": {
+"valid": true,
+"reasons": [],
+"eR0": 157.828918614624,
+"ep0": 0.06081952182470448,
+"goal_offset_deg": 0.08,
+"goal_offset_cm": 0.01
+},
+"o_tete_none_pose_07": {
+"valid": true,
+"reasons": [],
+"eR0": 91.20480514474872,
+"ep0": 0.11081286583444867,
+"goal_offset_deg": 0.08,
+"goal_offset_cm": 0.01
+},
+"o_tete_none_pose_08": {
+"valid": true,
+"reasons": [],
+"eR0": 85.73282591974821,
+"ep0": 0.15451503776652314,
+"goal_offset_deg": 0.56,
+"goal_offset_cm": 0.02
+},
+"o_tete_none_pose_09": {
+"valid": true,
+"reasons": [],
+"eR0": 179.43642426857716,
+"ep0": 0.09710842485221952,
+"goal_offset_deg": 0.1,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_pose_10": {
+"valid": true,
+"reasons": [],
+"eR0": 68.82497630050814,
+"ep0": 0.12416414637246732,
+"goal_offset_deg": 0.31,
+"goal_offset_cm": 0.01
+},
+"o_tete_none_pose_11": {
+"valid": true,
+"reasons": [],
+"eR0": 109.88353604994582,
+"ep0": 0.1639589844869132,
+"goal_offset_deg": 0.6,
+"goal_offset_cm": 0.04
+},
+"o_tete_none_pose_12": {
+"valid": true,
+"reasons": [],
+"eR0": 69.24935279478079,
+"ep0": 0.06289972035711992,
+"goal_offset_deg": 0.64,
+"goal_offset_cm": 0.06
+},
+"o_tete_none_pose_13": {
+"valid": true,
+"reasons": [],
+"eR0": 93.27162356346042,
+"ep0": 0.12170090807530044,
+"goal_offset_deg": 0.13,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_pose_14": {
+"valid": true,
+"reasons": [],
+"eR0": 127.7716696067183,
+"ep0": 0.1706049698616727,
+"goal_offset_deg": 0.19,
+"goal_offset_cm": 0.02
+},
+"o_tete_none_pose_15": {
+"valid": true,
+"reasons": [],
+"eR0": 165.7531927110238,
+"ep0": 0.0807078397029841,
+"goal_offset_deg": 0.28,
+"goal_offset_cm": 0.01
+},
+"o_tete_none_pose_16": {
+"valid": true,
+"reasons": [],
+"eR0": 132.95003179442523,
+"ep0": 0.10961436500577809,
+"goal_offset_deg": 0.59,
+"goal_offset_cm": 0.03
+},
+"o_tete_none_pose_17": {
+"valid": true,
+"reasons": [],
+"eR0": 107.12360749291962,
+"ep0": 0.1732710485206851,
+"goal_offset_deg": 0.36,
+"goal_offset_cm": 0.02
+},
+"o_tete_none_pose_18": {
+"valid": true,
+"reasons": [],
+"eR0": 136.88375334698918,
+"ep0": 0.07201023953748001,
+"goal_offset_deg": 0.14,
+"goal_offset_cm": 0.01
+},
+"o_tete_none_pose_19": {
+"valid": true,
+"reasons": [],
+"eR0": 101.97402066014129,
+"ep0": 0.13476451546559048,
+"goal_offset_deg": 0.04,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_pose_20": {
+"valid": true,
+"reasons": [],
+"eR0": 79.9914943234639,
+"ep0": 0.1553526523473051,
+"goal_offset_deg": 0.34,
+"goal_offset_cm": 0.03
+},
+"o_tete_none_pose_21": {
+"valid": true,
+"reasons": [],
+"eR0": 162.05979331647777,
+"ep0": 0.09283032179268523,
+"goal_offset_deg": 0.06,
+"goal_offset_cm": 0.01
+},
+"o_tete_none_pose_22": {
+"valid": true,
+"reasons": [],
+"eR0": 131.0132015660287,
+"ep0": 0.13222754887969063,
+"goal_offset_deg": 0.4,
+"goal_offset_cm": 0.04
+},
+"o_tete_none_pose_23": {
+"valid": true,
+"reasons": [],
+"eR0": 160.44333828459182,
+"ep0": 0.175589625128069,
+"goal_offset_deg": 0.75,
+"goal_offset_cm": 0.03
+},
+"o_tete_none_pose_24": {
+"valid": true,
+"reasons": [],
+"eR0": 87.32856830343727,
+"ep0": 0.09011519262279563,
+"goal_offset_deg": 0.52,
+"goal_offset_cm": 0.02
+},
+"o_tete_none_pose_25": {
+"valid": true,
+"reasons": [],
+"eR0": 158.88196284386933,
+"ep0": 0.11349941172476795,
+"goal_offset_deg": 0.31,
+"goal_offset_cm": 0.01
+},
+"o_tete_none_pose_26": {
+"valid": true,
+"reasons": [],
+"eR0": 99.24285598976147,
+"ep0": 0.14238568055922288,
+"goal_offset_deg": 0.6,
+"goal_offset_cm": 0.04
+},
+"o_tete_none_pose_27": {
+"valid": true,
+"reasons": [],
+"eR0": 154.24769196709838,
+"ep0": 0.07021655357223423,
+"goal_offset_deg": 0.19,
+"goal_offset_cm": 0.01
+},
+"o_tete_none_pose_28": {
+"valid": true,
+"reasons": [],
+"eR0": 93.64651636406121,
+"ep0": 0.10835905866881226,
+"goal_offset_deg": 0.13,
+"goal_offset_cm": 0.0
+},
+"o_tete_none_pose_29": {
+"valid": true,
+"reasons": [],
+"eR0": 95.18342307995991,
+"ep0": 0.14107592921375703,
+"goal_offset_deg": 0.06,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_rot_00": {
+"valid": true,
+"reasons": [],
+"eR0": 174.75454705809184,
+"ep0": null,
+"goal_offset_deg": 0.01,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_01": {
+"valid": true,
+"reasons": [],
+"eR0": 128.05912688298366,
+"ep0": null,
+"goal_offset_deg": 1.61,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_02": {
+"valid": true,
+"reasons": [],
+"eR0": 126.46687114633,
+"ep0": null,
+"goal_offset_deg": 0.81,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_03": {
+"valid": true,
+"reasons": [],
+"eR0": 106.772953091994,
+"ep0": null,
+"goal_offset_deg": 0.31,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_04": {
+"valid": true,
+"reasons": [],
+"eR0": 103.82785160188445,
+"ep0": null,
+"goal_offset_deg": 0.49,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_05": {
+"valid": true,
+"reasons": [],
+"eR0": 165.40247201225193,
+"ep0": null,
+"goal_offset_deg": 0.06,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_06": {
+"valid": true,
+"reasons": [],
+"eR0": 177.68437299281294,
+"ep0": null,
+"goal_offset_deg": 0.1,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_07": {
+"valid": true,
+"reasons": [],
+"eR0": 129.62464259156403,
+"ep0": null,
+"goal_offset_deg": 0.37,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_08": {
+"valid": true,
+"reasons": [],
+"eR0": 174.7840556470887,
+"ep0": null,
+"goal_offset_deg": 0.6,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_09": {
+"valid": true,
+"reasons": [],
+"eR0": 146.63558551598555,
+"ep0": null,
+"goal_offset_deg": 0.56,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_10": {
+"valid": true,
+"reasons": [],
+"eR0": 167.86728600677142,
+"ep0": null,
+"goal_offset_deg": 0.17,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_11": {
+"valid": true,
+"reasons": [],
+"eR0": 148.3768523243252,
+"ep0": null,
+"goal_offset_deg": 0.59,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_12": {
+"valid": true,
+"reasons": [],
+"eR0": 142.90812736864802,
+"ep0": null,
+"goal_offset_deg": 0.13,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_13": {
+"valid": true,
+"reasons": [],
+"eR0": 179.7901495360105,
+"ep0": null,
+"goal_offset_deg": 0.28,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_14": {
+"valid": true,
+"reasons": [],
+"eR0": 151.65715056956938,
+"ep0": null,
+"goal_offset_deg": 0.29,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_15": {
+"valid": true,
+"reasons": [],
+"eR0": 105.54111878920098,
+"ep0": null,
+"goal_offset_deg": 0.26,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_16": {
+"valid": true,
+"reasons": [],
+"eR0": 113.83591772610657,
+"ep0": null,
+"goal_offset_deg": 0.14,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_17": {
+"valid": true,
+"reasons": [],
+"eR0": 177.51386913941576,
+"ep0": null,
+"goal_offset_deg": 0.46,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_18": {
+"valid": true,
+"reasons": [],
+"eR0": 131.92675592187885,
+"ep0": null,
+"goal_offset_deg": 0.3,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_19": {
+"valid": true,
+"reasons": [],
+"eR0": 179.9671020388609,
+"ep0": null,
+"goal_offset_deg": 0.4,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_20": {
+"valid": true,
+"reasons": [],
+"eR0": 89.65909478370776,
+"ep0": null,
+"goal_offset_deg": 0.19,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_21": {
+"valid": true,
+"reasons": [],
+"eR0": 179.28558573396035,
+"ep0": null,
+"goal_offset_deg": 1.5,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_22": {
+"valid": true,
+"reasons": [],
+"eR0": 67.37039339384545,
+"ep0": null,
+"goal_offset_deg": 0.1,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_23": {
+"valid": true,
+"reasons": [],
+"eR0": 98.53376424156069,
+"ep0": null,
+"goal_offset_deg": 0.6,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_24": {
+"valid": true,
+"reasons": [],
+"eR0": 169.692949174571,
+"ep0": null,
+"goal_offset_deg": 0.75,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_25": {
+"valid": true,
+"reasons": [],
+"eR0": 96.97202555056388,
+"ep0": null,
+"goal_offset_deg": 0.55,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_26": {
+"valid": true,
+"reasons": [],
+"eR0": 172.46584708064862,
+"ep0": null,
+"goal_offset_deg": 1.08,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_27": {
+"valid": true,
+"reasons": [],
+"eR0": 179.7761111156373,
+"ep0": null,
+"goal_offset_deg": 0.12,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_28": {
+"valid": true,
+"reasons": [],
+"eR0": 174.77506442603652,
+"ep0": null,
+"goal_offset_deg": 0.28,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_rot_29": {
+"valid": true,
+"reasons": [],
+"eR0": 179.57469605715752,
+"ep0": null,
+"goal_offset_deg": 0.46,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_pos_00": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.07761201919329308,
+"goal_offset_deg": 1.89,
+"goal_offset_cm": 0.08
+},
+"o_tete_id_pos_01": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1310371863866948,
+"goal_offset_deg": 0.64,
+"goal_offset_cm": 0.06
+},
+"o_tete_id_pos_02": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.17769252046839876,
+"goal_offset_deg": 0.29,
+"goal_offset_cm": 0.03
+},
+"o_tete_id_pos_03": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.086896604106862,
+"goal_offset_deg": 0.1,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_pos_04": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1371067638222971,
+"goal_offset_deg": 0.16,
+"goal_offset_cm": 0.02
+},
+"o_tete_id_pos_05": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1491702909897338,
+"goal_offset_deg": 0.31,
+"goal_offset_cm": 0.02
+},
+"o_tete_id_pos_06": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.07063357831279168,
+"goal_offset_deg": 0.57,
+"goal_offset_cm": 0.02
+},
+"o_tete_id_pos_07": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.12445439585290051,
+"goal_offset_deg": 0.37,
+"goal_offset_cm": 0.04
+},
+"o_tete_id_pos_08": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.14466621137750701,
+"goal_offset_deg": 0.35,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_pos_09": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.074446118661574,
+"goal_offset_deg": 0.36,
+"goal_offset_cm": 0.02
+},
+"o_tete_id_pos_10": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.12998687195962885,
+"goal_offset_deg": 0.31,
+"goal_offset_cm": 0.03
+},
+"o_tete_id_pos_11": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.16072223786672454,
+"goal_offset_deg": 0.25,
+"goal_offset_cm": 0.02
+},
+"o_tete_id_pos_12": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.0822443930043934,
+"goal_offset_deg": 0.06,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_pos_13": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.12827143015845902,
+"goal_offset_deg": 0.81,
+"goal_offset_cm": 0.02
+},
+"o_tete_id_pos_14": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.16013374872330197,
+"goal_offset_deg": 0.5,
+"goal_offset_cm": 0.04
+},
+"o_tete_id_pos_15": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.0791105600640608,
+"goal_offset_deg": 0.14,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_pos_16": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1185129954029753,
+"goal_offset_deg": 0.1,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_pos_17": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.15294490755209303,
+"goal_offset_deg": 0.52,
+"goal_offset_cm": 0.02
+},
+"o_tete_id_pos_18": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.061604461200818306,
+"goal_offset_deg": 0.32,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_pos_19": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.10192781829564485,
+"goal_offset_deg": 0.34,
+"goal_offset_cm": 0.03
+},
+"o_tete_id_pos_20": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.15127093146113788,
+"goal_offset_deg": 0.31,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_pos_21": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.0960126348269323,
+"goal_offset_deg": 0.56,
+"goal_offset_cm": 0.02
+},
+"o_tete_id_pos_22": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.11177764943860787,
+"goal_offset_deg": 0.37,
+"goal_offset_cm": 0.04
+},
+"o_tete_id_pos_23": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1462130855981679,
+"goal_offset_deg": 0.3,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_pos_24": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.08155759544301242,
+"goal_offset_deg": 0.17,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_pos_25": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.11242978179472532,
+"goal_offset_deg": 0.4,
+"goal_offset_cm": 0.04
+},
+"o_tete_id_pos_26": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.16255829604769492,
+"goal_offset_deg": 0.06,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_pos_27": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.07908958730269461,
+"goal_offset_deg": 0.19,
+"goal_offset_cm": 0.02
+},
+"o_tete_id_pos_28": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1116799312336315,
+"goal_offset_deg": 0.81,
+"goal_offset_cm": 0.02
+},
+"o_tete_id_pos_29": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.14560734156937039,
+"goal_offset_deg": 0.6,
+"goal_offset_cm": 0.04
+},
+"o_tete_id_pose_00": {
+"valid": true,
+"reasons": [],
+"eR0": 147.71761064637778,
+"ep0": 0.07254987303716987,
+"goal_offset_deg": 0.36,
+"goal_offset_cm": 0.02
+},
+"o_tete_id_pose_01": {
+"valid": true,
+"reasons": [],
+"eR0": 135.8790814392088,
+"ep0": 0.12810734591371226,
+"goal_offset_deg": 1.08,
+"goal_offset_cm": 0.04
+},
+"o_tete_id_pose_02": {
+"valid": true,
+"reasons": [],
+"eR0": 136.3335794042368,
+"ep0": 0.1665386338555119,
+"goal_offset_deg": 0.32,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_pose_03": {
+"valid": true,
+"reasons": [],
+"eR0": 179.8939764106031,
+"ep0": 0.09758513689621066,
+"goal_offset_deg": 0.19,
+"goal_offset_cm": 0.02
+},
+"o_tete_id_pose_04": {
+"valid": true,
+"reasons": [],
+"eR0": 79.92580541039206,
+"ep0": 0.10824418190410498,
+"goal_offset_deg": 0.52,
+"goal_offset_cm": 0.02
+},
+"o_tete_id_pose_05": {
+"valid": true,
+"reasons": [],
+"eR0": 169.89067212875997,
+"ep0": 0.16121869340382666,
+"goal_offset_deg": 0.57,
+"goal_offset_cm": 0.02
+},
+"o_tete_id_pose_06": {
+"valid": true,
+"reasons": [],
+"eR0": 144.1462498373037,
+"ep0": 0.0766147552131421,
+"goal_offset_deg": 0.13,
+"goal_offset_cm": 0.0
+},
+"o_tete_id_pose_07": {
+"valid": true,
+"reasons": [],
+"eR0": 175.97284887940538,
+"ep0": 0.1036053880012378,
+"goal_offset_deg": 0.1,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_pose_08": {
+"valid": true,
+"reasons": [],
+"eR0": 146.94560788873352,
+"ep0": 0.16565853878003542,
+"goal_offset_deg": 0.13,
+"goal_offset_cm": 0.02
+},
+"o_tete_id_pose_09": {
+"valid": true,
+"reasons": [],
+"eR0": 179.9411134207373,
+"ep0": 0.06593249045701344,
+"goal_offset_deg": 0.08,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_pose_10": {
+"valid": true,
+"reasons": [],
+"eR0": 109.25653703580738,
+"ep0": 0.10830303129199591,
+"goal_offset_deg": 1.08,
+"goal_offset_cm": 0.07
+},
+"o_tete_id_pose_11": {
+"valid": true,
+"reasons": [],
+"eR0": 146.2733251750273,
+"ep0": 0.1474836783342176,
+"goal_offset_deg": 0.35,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_pose_12": {
+"valid": true,
+"reasons": [],
+"eR0": 93.22712416421574,
+"ep0": 0.06536091608076396,
+"goal_offset_deg": 0.31,
+"goal_offset_cm": 0.02
+},
+"o_tete_id_pose_13": {
+"valid": true,
+"reasons": [],
+"eR0": 92.07410778998984,
+"ep0": 0.112801934836789,
+"goal_offset_deg": 0.06,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_pose_14": {
+"valid": true,
+"reasons": [],
+"eR0": 178.28867370487367,
+"ep0": 0.1655823120881183,
+"goal_offset_deg": 0.5,
+"goal_offset_cm": 0.04
+},
+"o_tete_id_pose_15": {
+"valid": true,
+"reasons": [],
+"eR0": 164.6558499383898,
+"ep0": 0.07495682420538786,
+"goal_offset_deg": 0.17,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_pose_16": {
+"valid": true,
+"reasons": [],
+"eR0": 167.70385350915438,
+"ep0": 0.10596989669357502,
+"goal_offset_deg": 1.61,
+"goal_offset_cm": 0.06
+},
+"o_tete_id_pose_17": {
+"valid": true,
+"reasons": [],
+"eR0": 179.8851292348756,
+"ep0": 0.17771680640099705,
+"goal_offset_deg": 0.32,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_pose_18": {
+"valid": true,
+"reasons": [],
+"eR0": 177.520773712895,
+"ep0": 0.09748379883072318,
+"goal_offset_deg": 0.19,
+"goal_offset_cm": 0.02
+},
+"o_tete_id_pose_19": {
+"valid": true,
+"reasons": [],
+"eR0": 95.70124601638875,
+"ep0": 0.13408018155540344,
+"goal_offset_deg": 0.12,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_pose_20": {
+"valid": true,
+"reasons": [],
+"eR0": 109.51949853007822,
+"ep0": 0.1427010004551056,
+"goal_offset_deg": 0.75,
+"goal_offset_cm": 0.03
+},
+"o_tete_id_pose_21": {
+"valid": true,
+"reasons": [],
+"eR0": 154.86147467699377,
+"ep0": 0.0762171613527945,
+"goal_offset_deg": 0.46,
+"goal_offset_cm": 0.04
+},
+"o_tete_id_pose_22": {
+"valid": true,
+"reasons": [],
+"eR0": 112.0973268641916,
+"ep0": 0.10328611649982447,
+"goal_offset_deg": 0.1,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_pose_23": {
+"valid": true,
+"reasons": [],
+"eR0": 90.91563446321412,
+"ep0": 0.16504854698153454,
+"goal_offset_deg": 1.44,
+"goal_offset_cm": 0.24
+},
+"o_tete_id_pose_24": {
+"valid": true,
+"reasons": [],
+"eR0": 75.33688468405983,
+"ep0": 0.08589022725684547,
+"goal_offset_deg": 1.17,
+"goal_offset_cm": 0.16
+},
+"o_tete_id_pose_25": {
+"valid": true,
+"reasons": [],
+"eR0": 91.09522413470505,
+"ep0": 0.12348745182078956,
+"goal_offset_deg": 0.32,
+"goal_offset_cm": 0.03
+},
+"o_tete_id_pose_26": {
+"valid": true,
+"reasons": [],
+"eR0": 93.21268728318364,
+"ep0": 0.15926010923941952,
+"goal_offset_deg": 0.28,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_pose_27": {
+"valid": true,
+"reasons": [],
+"eR0": 159.1725558615008,
+"ep0": 0.08683858428008494,
+"goal_offset_deg": 0.31,
+"goal_offset_cm": 0.02
+},
+"o_tete_id_pose_28": {
+"valid": true,
+"reasons": [],
+"eR0": 117.34670159144909,
+"ep0": 0.13958567550050838,
+"goal_offset_deg": 0.06,
+"goal_offset_cm": 0.01
+},
+"o_tete_id_pose_29": {
+"valid": true,
+"reasons": [],
+"eR0": 149.06592053221306,
+"ep0": 0.1476508239421347,
+"goal_offset_deg": 0.5,
+"goal_offset_cm": 0.04
+},
+"o_tete_ood_rot_00": {
+"valid": true,
+"reasons": [],
+"eR0": 65.22772973698143,
+"ep0": null,
+"goal_offset_deg": 0.81,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_01": {
+"valid": true,
+"reasons": [],
+"eR0": 140.49739195166984,
+"ep0": null,
+"goal_offset_deg": 0.37,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_02": {
+"valid": true,
+"reasons": [],
+"eR0": 105.84773587153619,
+"ep0": null,
+"goal_offset_deg": 0.5,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_03": {
+"valid": true,
+"reasons": [],
+"eR0": 133.5595866936688,
+"ep0": null,
+"goal_offset_deg": 0.31,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_04": {
+"valid": true,
+"reasons": [],
+"eR0": 114.60212139678563,
+"ep0": null,
+"goal_offset_deg": 1.24,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_05": {
+"valid": true,
+"reasons": [],
+"eR0": 179.6596676347944,
+"ep0": null,
+"goal_offset_deg": 0.34,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_06": {
+"valid": true,
+"reasons": [],
+"eR0": 84.90419646266055,
+"ep0": null,
+"goal_offset_deg": 0.31,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_07": {
+"valid": true,
+"reasons": [],
+"eR0": 167.91773458637215,
+"ep0": null,
+"goal_offset_deg": 0.75,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_08": {
+"valid": true,
+"reasons": [],
+"eR0": 125.94982325884455,
+"ep0": null,
+"goal_offset_deg": 0.17,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_09": {
+"valid": true,
+"reasons": [],
+"eR0": 179.78278674423987,
+"ep0": null,
+"goal_offset_deg": 0.28,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_10": {
+"valid": true,
+"reasons": [],
+"eR0": 145.8635095513039,
+"ep0": null,
+"goal_offset_deg": 0.1,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_11": {
+"valid": true,
+"reasons": [],
+"eR0": 170.46719264267008,
+"ep0": null,
+"goal_offset_deg": 0.26,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_12": {
+"valid": true,
+"reasons": [],
+"eR0": 72.33006079833358,
+"ep0": null,
+"goal_offset_deg": 0.1,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_13": {
+"valid": true,
+"reasons": [],
+"eR0": 178.9324580473815,
+"ep0": null,
+"goal_offset_deg": 0.49,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_14": {
+"valid": true,
+"reasons": [],
+"eR0": 144.5433997072232,
+"ep0": null,
+"goal_offset_deg": 0.32,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_15": {
+"valid": true,
+"reasons": [],
+"eR0": 179.86941340674028,
+"ep0": null,
+"goal_offset_deg": 0.41,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_16": {
+"valid": true,
+"reasons": [],
+"eR0": 64.73724184843263,
+"ep0": null,
+"goal_offset_deg": 0.19,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_17": {
+"valid": true,
+"reasons": [],
+"eR0": 145.85647974254837,
+"ep0": null,
+"goal_offset_deg": 0.6,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_18": {
+"valid": true,
+"reasons": [],
+"eR0": 75.04144993774965,
+"ep0": null,
+"goal_offset_deg": 0.3,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_19": {
+"valid": true,
+"reasons": [],
+"eR0": 133.4808306240165,
+"ep0": null,
+"goal_offset_deg": 1.61,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_20": {
+"valid": true,
+"reasons": [],
+"eR0": 110.08394977351244,
+"ep0": null,
+"goal_offset_deg": 0.13,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_21": {
+"valid": true,
+"reasons": [],
+"eR0": 177.9285142977616,
+"ep0": null,
+"goal_offset_deg": 0.3,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_22": {
+"valid": true,
+"reasons": [],
+"eR0": 75.21087458637544,
+"ep0": null,
+"goal_offset_deg": 0.56,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_23": {
+"valid": true,
+"reasons": [],
+"eR0": 142.93265889576864,
+"ep0": null,
+"goal_offset_deg": 0.55,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_24": {
+"valid": true,
+"reasons": [],
+"eR0": 156.23367593185242,
+"ep0": null,
+"goal_offset_deg": 0.32,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_25": {
+"valid": true,
+"reasons": [],
+"eR0": 179.96866289586754,
+"ep0": null,
+"goal_offset_deg": 0.1,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_26": {
+"valid": true,
+"reasons": [],
+"eR0": 167.59515265229157,
+"ep0": null,
+"goal_offset_deg": 0.01,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_27": {
+"valid": true,
+"reasons": [],
+"eR0": 179.81236903761,
+"ep0": null,
+"goal_offset_deg": 0.1,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_28": {
+"valid": true,
+"reasons": [],
+"eR0": 166.7527269238477,
+"ep0": null,
+"goal_offset_deg": 0.4,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_rot_29": {
+"valid": true,
+"reasons": [],
+"eR0": 176.36811363249143,
+"ep0": null,
+"goal_offset_deg": 0.59,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_pos_00": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.07304048489670675,
+"goal_offset_deg": 0.36,
+"goal_offset_cm": 0.02
+},
+"o_tete_ood_pos_01": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.12954875509274102,
+"goal_offset_deg": 0.08,
+"goal_offset_cm": 0.01
+},
+"o_tete_ood_pos_02": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.16896436203842027,
+"goal_offset_deg": 1.61,
+"goal_offset_cm": 0.06
+},
+"o_tete_ood_pos_03": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.07609908936520743,
+"goal_offset_deg": 0.31,
+"goal_offset_cm": 0.01
+},
+"o_tete_ood_pos_04": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.100810437844023,
+"goal_offset_deg": 0.41,
+"goal_offset_cm": 0.03
+},
+"o_tete_ood_pos_05": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.14366368655485448,
+"goal_offset_deg": 0.52,
+"goal_offset_cm": 0.07
+},
+"o_tete_ood_pos_06": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.0973765156182252,
+"goal_offset_deg": 0.16,
+"goal_offset_cm": 0.02
+},
+"o_tete_ood_pos_07": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.13187560401323417,
+"goal_offset_deg": 0.28,
+"goal_offset_cm": 0.02
+},
+"o_tete_ood_pos_08": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.15654016006658059,
+"goal_offset_deg": 1.09,
+"goal_offset_cm": 0.09
+},
+"o_tete_ood_pos_09": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.09781794955914318,
+"goal_offset_deg": 0.5,
+"goal_offset_cm": 0.04
+},
+"o_tete_ood_pos_10": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.11410755167365576,
+"goal_offset_deg": 0.56,
+"goal_offset_cm": 0.02
+},
+"o_tete_ood_pos_11": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.15140336608402374,
+"goal_offset_deg": 0.52,
+"goal_offset_cm": 0.02
+},
+"o_tete_ood_pos_12": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.0603931710033081,
+"goal_offset_deg": 0.1,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_pos_13": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.13084354993852515,
+"goal_offset_deg": 0.1,
+"goal_offset_cm": 0.01
+},
+"o_tete_ood_pos_14": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.14750147733967817,
+"goal_offset_deg": 0.35,
+"goal_offset_cm": 0.01
+},
+"o_tete_ood_pos_15": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.09395434211463644,
+"goal_offset_deg": 0.17,
+"goal_offset_cm": 0.01
+},
+"o_tete_ood_pos_16": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.1288004044339877,
+"goal_offset_deg": 0.25,
+"goal_offset_cm": 0.02
+},
+"o_tete_ood_pos_17": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.14988323967415923,
+"goal_offset_deg": 1.61,
+"goal_offset_cm": 0.06
+},
+"o_tete_ood_pos_18": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.09491573673849485,
+"goal_offset_deg": 0.31,
+"goal_offset_cm": 0.01
+},
+"o_tete_ood_pos_19": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.10797841732338563,
+"goal_offset_deg": 0.13,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_pos_20": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.15410340773536046,
+"goal_offset_deg": 0.08,
+"goal_offset_cm": 0.01
+},
+"o_tete_ood_pos_21": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.08476473313731428,
+"goal_offset_deg": 1.5,
+"goal_offset_cm": 0.3
+},
+"o_tete_ood_pos_22": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.10669372243021413,
+"goal_offset_deg": 0.19,
+"goal_offset_cm": 0.02
+},
+"o_tete_ood_pos_23": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.17351146526029196,
+"goal_offset_deg": 1.08,
+"goal_offset_cm": 0.08
+},
+"o_tete_ood_pos_24": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.08677236189779781,
+"goal_offset_deg": 0.5,
+"goal_offset_cm": 0.04
+},
+"o_tete_ood_pos_25": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.12854049005403026,
+"goal_offset_deg": 0.57,
+"goal_offset_cm": 0.02
+},
+"o_tete_ood_pos_26": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.16463661114099248,
+"goal_offset_deg": 0.52,
+"goal_offset_cm": 0.02
+},
+"o_tete_ood_pos_27": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.07442698719010185,
+"goal_offset_deg": 0.52,
+"goal_offset_cm": 0.03
+},
+"o_tete_ood_pos_28": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.11338055371829002,
+"goal_offset_deg": 0.64,
+"goal_offset_cm": 0.06
+},
+"o_tete_ood_pos_29": {
+"valid": true,
+"reasons": [],
+"eR0": null,
+"ep0": 0.15689356004417768,
+"goal_offset_deg": 0.3,
+"goal_offset_cm": 0.01
+},
+"o_tete_ood_pose_00": {
+"valid": true,
+"reasons": [],
+"eR0": 147.97360752264987,
+"ep0": 0.060416611977553165,
+"goal_offset_deg": 0.81,
+"goal_offset_cm": 0.03
+},
+"o_tete_ood_pose_01": {
+"valid": true,
+"reasons": [],
+"eR0": 98.79021148398236,
+"ep0": 0.1307597715944824,
+"goal_offset_deg": 0.59,
+"goal_offset_cm": 0.03
+},
+"o_tete_ood_pose_02": {
+"valid": true,
+"reasons": [],
+"eR0": 108.13644645393511,
+"ep0": 0.1691532149661227,
+"goal_offset_deg": 0.1,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_pose_03": {
+"valid": true,
+"reasons": [],
+"eR0": 149.86172753768693,
+"ep0": 0.06430224711954281,
+"goal_offset_deg": 0.64,
+"goal_offset_cm": 0.06
+},
+"o_tete_ood_pose_04": {
+"valid": true,
+"reasons": [],
+"eR0": 151.7580971204867,
+"ep0": 0.11046157228183684,
+"goal_offset_deg": 0.12,
+"goal_offset_cm": 0.01
+},
+"o_tete_ood_pose_05": {
+"valid": true,
+"reasons": [],
+"eR0": 121.87198671521608,
+"ep0": 0.15848319748786519,
+"goal_offset_deg": 0.13,
+"goal_offset_cm": 0.02
+},
+"o_tete_ood_pose_06": {
+"valid": true,
+"reasons": [],
+"eR0": 129.35718498910543,
+"ep0": 0.06728736397674882,
+"goal_offset_deg": 0.75,
+"goal_offset_cm": 0.03
+},
+"o_tete_ood_pose_07": {
+"valid": true,
+"reasons": [],
+"eR0": 70.45931128930431,
+"ep0": 0.10002076057608096,
+"goal_offset_deg": 0.26,
+"goal_offset_cm": 0.03
+},
+"o_tete_ood_pose_08": {
+"valid": true,
+"reasons": [],
+"eR0": 147.22352547478144,
+"ep0": 0.16014168343574312,
+"goal_offset_deg": 0.19,
+"goal_offset_cm": 0.02
+},
+"o_tete_ood_pose_09": {
+"valid": true,
+"reasons": [],
+"eR0": 116.94093733844987,
+"ep0": 0.08529177835089985,
+"goal_offset_deg": 0.31,
+"goal_offset_cm": 0.02
+},
+"o_tete_ood_pose_10": {
+"valid": true,
+"reasons": [],
+"eR0": 62.884371466256745,
+"ep0": 0.10883585482545813,
+"goal_offset_deg": 0.5,
+"goal_offset_cm": 0.04
+},
+"o_tete_ood_pose_11": {
+"valid": true,
+"reasons": [],
+"eR0": 179.13991128699587,
+"ep0": 0.1548938656198823,
+"goal_offset_deg": 0.46,
+"goal_offset_cm": 0.02
+},
+"o_tete_ood_pose_12": {
+"valid": true,
+"reasons": [],
+"eR0": 116.70289220027742,
+"ep0": 0.0713608064542183,
+"goal_offset_deg": 0.4,
+"goal_offset_cm": 0.04
+},
+"o_tete_ood_pose_13": {
+"valid": true,
+"reasons": [],
+"eR0": 178.31942962359642,
+"ep0": 0.10874616433880831,
+"goal_offset_deg": 0.28,
+"goal_offset_cm": 0.02
+},
+"o_tete_ood_pose_14": {
+"valid": true,
+"reasons": [],
+"eR0": 168.90067393070714,
+"ep0": 0.1649048485193135,
+"goal_offset_deg": 0.14,
+"goal_offset_cm": 0.01
+},
+"o_tete_ood_pose_15": {
+"valid": true,
+"reasons": [],
+"eR0": 133.86403897096685,
+"ep0": 0.0650272965352444,
+"goal_offset_deg": 0.41,
+"goal_offset_cm": 0.03
+},
+"o_tete_ood_pose_16": {
+"valid": true,
+"reasons": [],
+"eR0": 162.31789376459733,
+"ep0": 0.1149714120888702,
+"goal_offset_deg": 0.59,
+"goal_offset_cm": 0.03
+},
+"o_tete_ood_pose_17": {
+"valid": true,
+"reasons": [],
+"eR0": 179.9496050247464,
+"ep0": 0.1639085903038357,
+"goal_offset_deg": 0.32,
+"goal_offset_cm": 0.01
+},
+"o_tete_ood_pose_18": {
+"valid": true,
+"reasons": [],
+"eR0": 119.88203590816404,
+"ep0": 0.06800262011881157,
+"goal_offset_deg": 0.1,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_pose_19": {
+"valid": true,
+"reasons": [],
+"eR0": 179.52332206922486,
+"ep0": 0.10554864300992975,
+"goal_offset_deg": 0.1,
+"goal_offset_cm": 0.0
+},
+"o_tete_ood_pose_20": {
+"valid": true,
+"reasons": [],
+"eR0": 132.0453349041064,
+"ep0": 0.17909864637320422,
+"goal_offset_deg": 0.13,
+"goal_offset_cm": 0.02
+},
+"o_tete_ood_pose_21": {
+"valid": true,
+"reasons": [],
+"eR0": 147.2349854554363,
+"ep0": 0.07896531315171511,
+"goal_offset_deg": 0.57,
+"goal_offset_cm": 0.02
+},
+"o_tete_ood_pose_22": {
+"valid": true,
+"reasons": [],
+"eR0": 93.91806000486038,
+"ep0": 0.1333715256688333,
+"goal_offset_deg": 0.06,
+"goal_offset_cm": 0.01
+},
+"o_tete_ood_pose_23": {
+"valid": true,
+"reasons": [],
+"eR0": 136.76261193974946,
+"ep0": 0.16019417451280332,
+"goal_offset_deg": 0.06,
+"goal_offset_cm": 0.01
+},
+"o_tete_ood_pose_24": {
+"valid": true,
+"reasons": [],
+"eR0": 61.62922991209755,
+"ep0": 0.07902472143083493,
+"goal_offset_deg": 0.32,
+"goal_offset_cm": 0.01
+},
+"o_tete_ood_pose_25": {
+"valid": true,
+"reasons": [],
+"eR0": 112.96536719869208,
+"ep0": 0.10042113374805023,
+"goal_offset_deg": 0.6,
+"goal_offset_cm": 0.04
+},
+"o_tete_ood_pose_26": {
+"valid": true,
+"reasons": [],
+"eR0": 98.18883950199307,
+"ep0": 0.14260981410289522,
+"goal_offset_deg": 0.46,
+"goal_offset_cm": 0.02
+},
+"o_tete_ood_pose_27": {
+"valid": false,
+"reasons": [
+"start_not_settled"
+],
+"eR0": 106.9853669692765,
+"ep0": 0.08199146725019031,
+"goal_offset_deg": 0.4,
+"goal_offset_cm": 0.04
+},
+"o_tete_ood_pose_28": {
+"valid": true,
+"reasons": [],
+"eR0": 64.7328563938142,
+"ep0": 0.13723458580690476,
+"goal_offset_deg": 0.65,
+"goal_offset_cm": 0.02
+},
+"o_tete_ood_pose_29": {
+"valid": true,
+"reasons": [],
+"eR0": 178.35247529100852,
+"ep0": 0.17612621286424718,
+"goal_offset_deg": 0.14,
+"goal_offset_cm": 0.01
 }
 }
 }

@@ -123,8 +123,61 @@ def h1_md(H):
     return "\n".join(L)
 
 
+def cell_of(i):
+    return i.rsplit("_", 1)[0]
+
+
+def official():
+    """Official matrix: ID = training object and tool with no or in-domain fixture; OOD = any held-out axis. Macro = mean over the three families."""
+    A = load("c10b_m0", "official_t600"); B = load("ours210", "official_t600")
+    if not A:
+        return None
+    def split(R):
+        G = {"ID": [], "OOD": []}
+        for i, r in R.items():
+            c = cell_of(i).split("_"); idd = c[1] == "trtr" and c[2] in ("none", "id"); G["ID" if idd else "OOD"].append(r)
+        return G
+    def summ(R):
+        out = {}
+        for k, rows in split(R).items():
+            fam = {f: rate([r for r in rows if r["fam"] == f]) for f in ("reorientation", "reposition", "repose")}
+            out[k] = dict(micro=rate(rows), fam=fam, macro=round(float(np.mean([v["pct"] for v in fam.values() if v["pct"] is not None])), 1) if rows else None)
+        axes = {}
+        for name, test in (("object held out", lambda c: c[1][:2] == "te"), ("tool held out", lambda c: c[1][2:] == "te"), ("fixture OOD", lambda c: c[2] == "ood"), ("no fixture", lambda c: c[2] == "none"), ("in-domain fixture", lambda c: c[2] == "id"),
+                           ("all three held out", lambda c: c[1] == "tete" and c[2] == "ood")):
+            axes[name] = rate([r for i, r in R.items() if test(cell_of(i).split("_"))])
+        cells = {}
+        for i, r in R.items():
+            cells.setdefault(cell_of(i), []).append(r)
+        out["axes"] = axes; out["cells"] = {k: rate(v) for k, v in sorted(cells.items())}; out["all"] = rate(list(R.values()))
+        return out
+    res = dict(ours=summ(A), base=summ(B) if B else None, n_ours=len(A), n_base=len(B), paired=paired(A, B) if B else None)
+    if B:
+        sp = split({i: A[i] for i in A if i in B}); res["paired_split"] = {k: paired({r["id"]: A[r["id"]] for r in v}, B) for k, v in sp.items()}
+    return res
+
+
+def official_md(O):
+    if not O:
+        return None
+    f = lambda r: f"{r['k']}/{r['n']} ({r['pct']} %)" if r and r.get("n") else "-"
+    o, b = O["ours"], O["base"] or {}; L = [f"Frozen 2.10b controller (c10b world model + Phase 2.10 planner) on {O['n_ours']} valid trials{' (partial)' if O['n_ours'] < 1075 else ''}; baseline (Phase 2.10 frozen controller, same protocol) on {O['n_base']}{' (partial)' if O['n_base'] < 1075 else ''}. Success within 30 deg / 3 cm, 600 ticks.", "",
+                                         "| | ours | baseline |", "|---|---|---|"]
+    for k in ("ID", "OOD"):
+        L.append(f"| {k} (micro) | {f(o[k]['micro'])} | {f(b.get(k, {}).get('micro'))} |"); L.append(f"| {k} macro over families (target 80 %) | {o[k]['macro']} % | {b.get(k, {}).get('macro', '-')} % |")
+        for fam in ("reorientation", "reposition", "repose"):
+            L.append(f"| {k} · {fam} | {f(o[k]['fam'][fam])} | {f(b.get(k, {}).get('fam', {}).get(fam))} |")
+    for ax, r in o["axes"].items():
+        L.append(f"| {ax} | {f(r)} | {f(b.get('axes', {}).get(ax))} |")
+    p = O.get("paired")
+    if p:
+        L += ["", f"Paired on {p['n']} trials both finished: {p['pts']} points [{p['ci'][0]}, {p['ci'][1]}], {p['only_a']} only ours / {p['only_b']} only baseline." + " By split: " + "; ".join(f"{k} {v['pts']} [{v['ci'][0]}, {v['ci'][1]}] ({v['n']} trials)" for k, v in O.get("paired_split", {}).items() if v)]
+    return "\n".join(L)
+
+
 def main():
     S = json.loads(OUT.read_text()) if OUT.exists() else {}
+    S["official"] = official(); S["official_md"] = official_md(S["official"])
     S["h2_dev"] = h2_dev(); S["h2_html"] = h2_html(S["h2_dev"])
     cv = Path("results/oplay210b/cov/c1_score.json")
     if cv.exists():

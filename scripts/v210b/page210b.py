@@ -119,8 +119,8 @@ def main():
     h1 = S.get("h1_html") or (md2html(S["h1_md"]) if S.get("h1_md") else None); h.append(h1 if h1 else "<p class='pend'>Play, fine-tuning and evaluation running.</p>")
     if S.get("wm_md"):
         h.append("<h2>World-model prediction on held-out objects, tools and fixtures</h2>" + md2html(S["wm_md"]))
-    if S.get("official_html"):
-        h.append(S["official_html"])
+    if S.get("official_md"):
+        h.append("<h2>Official evaluation (frozen controller vs the Phase 2.10 controller)</h2>" + md2html(S["official_md"]))
     # ---------------------------------------------------------------- repro
     h.append("<h2>Reproduction and provenance</h2><div class='box note'>Branch <code>nov_4_cross_effector_2_10b</code>. Instruction <code>docs/cross_effector_wm_2_11/PHASE_2_10B_CLAUDE.md</code>; plan, decisions, run log and handoff in the same folder. Splits <code>SPLITS_210B.json</code>, manifests <code>MANIFEST_210B_*.json</code>, validity <code>VALIDITY_210B_*.json</code>, controllers <code>CONTROLLERS_210B.json</code> (append-only). Trial records <code>results/oplay210b/eval/&lt;controller&gt;/&lt;manifest&gt;_t&lt;cap&gt;/&lt;trial&gt;.json</code>; early ablations <code>results/oplay210b/early.json</code>; V calibration <code>results/oplay210b/value/v1/value_eval.json</code>; atlas <code>results/oplay210b/atlas/</code>. Resume commands: <code>PHASE_2_10B_HANDOFF.md</code>.</div>")
     h.append("</main></body></html>")
