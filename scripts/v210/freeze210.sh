@@ -23,8 +23,9 @@ EOF
 git add $F docs/cross_effector_wm_2_10/CONTROLLERS.json && git commit -qm "Phase 2.10: controller frozen ($C)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+for q in q210_devall9 q210_oracle q210_oracle2 q210_legdev3; do systemctl --user stop bdex-$q 2>/dev/null || true; done     # development queues stop; their running jobs finish
 scripts/v210/snap.sh frozen >/dev/null
-python scripts/v210/jobs.py --ctrl ours base29 --manifest official --name official --snap frozen
+python scripts/v210/jobs.py --ctrl ours base29 --manifest official --name official --snap frozen --interleave
 python scripts/v210/jobs_legacy.py --ctrl ours --snap frozen
 scripts/guard/launch.sh q210_official 1G -- python scripts/guard/queue.py jobs/p210_official.txt --parallel 15 --global-prefix p210 --min-free-gb 9
 scripts/guard/launch.sh q210_legacy 1G -- python scripts/guard/queue.py jobs/p210_legacy_ours.txt --parallel 15 --global-prefix p210 --min-free-gb 9
