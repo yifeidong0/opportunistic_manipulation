@@ -35,7 +35,7 @@ def layouts(layout, M):
 
 
 def select(a):
-    M = json.loads(Path(f"docs/cross_effector_wm_2_10/MANIFEST_{a.manifest}.json").read_text()); cell = {t["id"]: c for c in M["cells"].values() for t in c["trials"]}; R_ = load("results/oplay210/eval", a.ctrl, a.manifest); out = []
+    M = json.loads(Path(f"docs/cross_effector_wm_2_10/MANIFEST_{a.manifest}.json").read_text()); cell = {t["id"]: c for c in M["cells"].values() for t in c["trials"]}; R_ = load("results/oplay210/eval", a.ctrl, a.manifest, light=True); out = []
     for title, pred in layouts(a.layout, M):
         V = sorted([r for r in R_.values() if not r["invalid_start"] and pred(cell[r["id"]])], key=lambda r: r["id"]); chosen = []
         for want, q in ((True, 15), (False, 5)):
@@ -104,7 +104,7 @@ def pairs(a):
     from mani_skill.utils.structs.pose import Pose
     from render210 import cam_for, disc
     M = json.loads(Path(f"docs/cross_effector_wm_2_10/MANIFEST_{a.manifest}.json").read_text()); T = {t["id"]: t for c in M["cells"].values() for t in c["trials"]}
-    A = load("results/oplay210/eval", a.ctrl, a.manifest); B = load("results/oplay210/eval", a.ref, a.manifest); ids = sorted(i for i in A if i in B and not A[i]["invalid_start"] and not B[i]["invalid_start"] and (a.family is None or A[i]["family"] == a.family))
+    A = load("results/oplay210/eval", a.ctrl, a.manifest, light=True); B = load("results/oplay210/eval", a.ref, a.manifest, light=True); ids = sorted(i for i in A if i in B and not A[i]["invalid_start"] and not B[i]["invalid_start"] and (a.family is None or A[i]["family"] == a.family))
     pick = []
     for want, q in (((1, 0), 8), ((0, 1), 4), ((1, 1), 4)):
         c = [i for i in ids if (int(A[i]["success"]), int(B[i]["success"])) == want]; fams = {}
@@ -118,7 +118,7 @@ def pairs(a):
     for k, i in enumerate(pick):
         t = T[i]; boxes = t.get("boxes") or None; fx = [dict(name=f"fx{j}", center=b["center"], half=b["half"], yaw=b["yaw"], mu=b["mu"]) for j, b in enumerate(boxes)] if boxes else None; cam = cam_for(t)
         env = make_env(t["tool"], step=fx is not None, render=True, render_size=(W, H), cam=cam, object_spec=object_spec(split, t["asset"]), fixtures=fx); u = env.unwrapped; q0 = R.from_quat(t["q_start_xyzw"]); u.set_start(np.array([*t["origin_xy"], 0.03]), np.r_[q0.as_quat()[3], q0.as_quat()[:3]], 0.0); env.reset(seed=1)
-        recs = [A[i], B[i]]; n = max(len(r["log"]["q"]) for r in recs); kind = (t.get("rot_kind") or "").replace("yaw90", "turn 90°").replace("yaw180", "turn 180°")
+        recs = [json.loads((Path("results/oplay210/eval") / c_ / a.manifest / f"{i}.json").read_text()) for c_ in (a.ctrl, a.ref)]; n = max(len(r["log"]["q"]) for r in recs); kind = (t.get("rot_kind") or "").replace("yaw90", "turn 90°").replace("yaw180", "turn 180°")
         for j in list(range(0, n, 2)) + [n - 1]:
             can = Image.new("RGB", (2 * W + 10, H + 60), (18, 20, 24)); dc = ImageDraw.Draw(can); dc.text((8, 4), f"Same trial, two controllers · {FAM_LABEL[t['family']]}{(' (' + kind + ')') if kind else ''} · {short(t['asset'])} · tool: {short(t['tool'])} · fixtures {t['n_fix']} · pair {k + 1}/{len(pick)}", font=f1, fill=(240, 240, 236))
             for side, r in enumerate(recs):

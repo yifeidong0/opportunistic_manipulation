@@ -24,9 +24,9 @@ FAM = ("reorientation", "reposition", "repose")
 
 
 def select(ctrl, man=os.environ.get("V210_MAN", "official")):
-    M = json.loads((D / f"MANIFEST_{man}.json").read_text()); cell = {t["id"]: c for c in M["cells"].values() for t in c["trials"]}; R = load("results/oplay210/eval", ctrl, man); out = {}
+    M = json.loads((D / f"MANIFEST_{man}.json").read_text()); cell = {t["id"]: c for c in M["cells"].values() for t in c["trials"]}; R = load("results/oplay210/eval", ctrl, man, light=True); out = {}
     ood = lambda r: cell[r["id"]]["target"] == "test" or cell[r["id"]]["tool"] == "test" or cell[r["id"]]["fixtures"] == "ood"
-    fxs = lambda r: float(np.mean([x.get("step") is not None for x in r["log"]["F"]]))
+    fxs = lambda r: float(np.mean([x.get("step") is not None for x in json.loads(Path(f"results/oplay210/eval/{ctrl}/{man}/{r['id']}.json").read_text())["log"]["F"]]))   # force log read on demand (memory)
     for fam in FAM:
         V = sorted([r for r in R.values() if r["family"] == fam and not r["invalid_start"]], key=lambda r: r["id"]); flip = (lambda r: r.get("rot_kind") == "flip") if fam == "reorientation" else (lambda r: True)
         rules = [("success with fixture contact, OOD cell", lambda r: r["success"] and r["n_fix"] > 0 and fxs(r) >= 0.05 and ood(r) and flip(r)), ("success, OOD cell", lambda r: r["success"] and ood(r) and flip(r)), ("success", lambda r: r["success"] and flip(r)), ("success", lambda r: r["success"])]

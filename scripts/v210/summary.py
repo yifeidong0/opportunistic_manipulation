@@ -9,7 +9,8 @@ from pathlib import Path
 import numpy as np
 
 
-def load(root, ctrl, man):
+def load(root, ctrl, man, light=False):
+    """Trial records of one controller and manifest; light=True drops the per-tick log and planner trace (memory: a full official set is several GB)."""
     d = Path(root) / ctrl / man; out = {}
     for f in d.glob("*.json"):
         try:
@@ -17,6 +18,8 @@ def load(root, ctrl, man):
         except Exception:
             continue
         r["invalid_start"] = bool((not r["settled"]) or r["drifted"] or (r.get("q_goal") is not None and r["eR0"] < 45.0) or (r.get("p_goal") is not None and r["ep0"] < 0.075))   # current rule (eval210.invalid_start), re-scored for records made before 18:12
+        if light:
+            r.pop("log", None); r.pop("trace", None)
         out[r["id"]] = r
     return out
 
