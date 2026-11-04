@@ -3,7 +3,7 @@
 Each job imports the source snapshot results/oplay210/snap/<TAG>/src (made with --snap, or the newest), never the working tree."""
 import argparse, json, shutil, subprocess, time
 from pathlib import Path
-ap = argparse.ArgumentParser(); ap.add_argument("--ctrl", nargs="+", required=True); ap.add_argument("--manifest", default="dev"); ap.add_argument("--cells", nargs="*"); ap.add_argument("--chunk", type=int, default=4); ap.add_argument("--snap"); ap.add_argument("--name", required=True); ap.add_argument("--root", default="results/oplay210/eval"); ap.add_argument("--mem", default="3G"); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--interleave", action="store_true", help="order jobs cell by cell across controllers so paired comparisons advance together"); ap.add_argument("--manifests", nargs="*", default=None, help="several manifests in one list")
+ap = argparse.ArgumentParser(); ap.add_argument("--ctrl", nargs="+", required=True); ap.add_argument("--manifest", default="dev"); ap.add_argument("--cells", nargs="*"); ap.add_argument("--chunk", type=int, default=4); ap.add_argument("--snap"); ap.add_argument("--name", required=True); ap.add_argument("--root", default="results/oplay210/eval"); ap.add_argument("--mem", default="3G"); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--interleave", action="store_true", help="order jobs cell by cell across controllers so paired comparisons advance together"); ap.add_argument("--manifests", nargs="*", default=None, help="several manifests in one list"); ap.add_argument("--max-actions", dest="max_actions", type=int, default=300, help="sensitivity runs only; output folder gets a _t<N> suffix")
 a = ap.parse_args(); M = json.loads(Path(f"docs/cross_effector_wm_2_10/MANIFEST_{a.manifest}.json").read_text())
 snaps = Path("results/oplay210/snap")
 if a.snap and not (snaps / a.snap).exists():
@@ -25,14 +25,14 @@ pending = []
 for man in MANS:
   M = json.loads(Path(f"docs/cross_effector_wm_2_10/MANIFEST_{man}.json").read_text())
   for ctrl in a.ctrl:
-    out = Path(a.root) / ctrl / (man + ("" if a.seed == 0 else f"_s{a.seed}"))
+    out = Path(a.root) / ctrl / (man + ("" if a.seed == 0 else f"_s{a.seed}") + ("" if a.max_actions == 300 else f"_t{a.max_actions}"))
     for ci, (cn, c) in enumerate(M["cells"].items()):
         if a.cells and not any(cn.startswith(x) for x in a.cells):
             continue
         todo = [t["id"] for t in c["trials"] if not (out / f"{t['id']}.json").exists() and (str(out), t["id"]) not in running]; n_done += len(c["trials"]) - len(todo); n_todo += len(todo)
         for i in range(0, len(todo), a.chunk):
             ids = todo[i:i + a.chunk]
-            pending.append(((ci, i) if a.interleave else (0, 0), f"p210_{a.name}_{ctrl}_{ids[0]} {a.mem} -- env PYTHONPATH=results/oplay210/snap/{snap}/src OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json python -m opportunistic_play.bench210.eval210 --manifest docs/cross_effector_wm_2_10/MANIFEST_{man}.json --ctrl {ctrl} --seed {a.seed} --out {out} --ids {' '.join(ids)}"))
+            pending.append(((ci, i) if a.interleave else (0, 0), f"p210_{a.name}_{ctrl}_{ids[0]} {a.mem} -- env PYTHONPATH=results/oplay210/snap/{snap}/src OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json python -m opportunistic_play.bench210.eval210 --manifest docs/cross_effector_wm_2_10/MANIFEST_{man}.json --ctrl {ctrl} --seed {a.seed} --max-actions {a.max_actions} --out {out} --ids {' '.join(ids)}"))
 L = [x[1] for x in sorted(pending, key=lambda x: x[0])] if a.interleave else [x[1] for x in pending]
 jf = Path(f"jobs/p210_{a.name}.txt"); jf.write_text("\n".join(L) + "\n"); done_f = Path(str(jf) + ".done")
 if done_f.exists():
