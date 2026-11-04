@@ -16,3 +16,5 @@
 - 14:41 H2 dev queue paused (running jobs continue) so the H1 play gets CPU slots; play queue at 16. Kill test passed: a killed eval job's unfinished trial is re-listed by the rebuild, its finished trial kept.
 - 14:45 H2-play arms G (V-guided goal selection on top of E) and H (distance heuristic) added: jobs/p210b_play_gh.txt (banana + sponge, 5 objects x 5k, snapshot s7); fine-tunes appended to the GPU chain.
 - 14:49 H2 coverage suite c1 queued (jobs/p210b_cov.txt, 144 dev trials, first decision, 4 rankers' heads of 12 labelled by simulation; snapshot s8).
+- 15:40 All H1/H2 play and the WM test pool complete. Coverage suite c1 scored (137 decisions). B-panel zero-budget queue paused; H2 dev queue resumed with m6_fixaff (dev fixture cells) and ours210 on the fixture-removed twin appended.
+- 15:41 Page republished (version 1793803279-dd8f): coverage diagnostic + partial early ablations.

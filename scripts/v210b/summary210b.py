@@ -74,6 +74,16 @@ def h2_html(T):
 def main():
     S = json.loads(OUT.read_text()) if OUT.exists() else {}
     S["h2_dev"] = h2_dev(); S["h2_html"] = h2_html(S["h2_dev"])
+    cv = Path("results/oplay210b/cov/c1_score.json")
+    if cv.exists():
+        c = json.loads(cv.read_text()); nm = dict(gen="generator order (what M0 sees)", geo="outcome-model successor distance (M2)", val="V of the outcome-model successor (M3)", rand="random order")
+        rows = [(nm[k], c[k]) for k in ("gen", "geo", "val", "rand")]
+        S["cov_md"] = (f"First decision of {c['gen']['n']} development trials; the same frozen pool of up to 256 cheap proposals ordered by four rankers; each ranker's first 12 feasible proposals (fixture sweep + IK) executed in the simulator from the saved state (privileged diagnostic). "
+                       f"Union of all heads within tolerance after one primitive: {c['_union_within_tol']} of {c['gen']['n']} decisions; median initial error {c['_e0_median']} deg-equivalent.\n\n| ranker | head within tolerance | head with >= 20 deg-eq. progress | median best error in head |\n|---|---|---|---|\n"
+                       + "\n".join(f"| {n} | {v['within_tol']}/{v['n']} | {v['progress20']}/{v['n']} | {v['best_err_median']} |" for n, v in rows))
+        S["cov_html"] = ("<h3>Proposal coverage on frozen pools (offline, simulator-labelled)</h3><div class='tw'><table><tr><th>Order of the 256-proposal pool</th><th>first 12 feasible contain a one-step success</th><th>contain ≥ 20° progress</th><th>median best error (deg-eq.)</th></tr>"
+                         + "".join(f"<tr><td>{n}</td><td>{v['within_tol']}/{v['n']}</td><td>{v['progress20']}/{v['n']}</td><td>{v['best_err_median']}</td></tr>" for n, v in rows)
+                         + f"</table></div><p class='cap'>Same pool, four orders, first decision of each development trial; every proposal in the heads executed in the simulator from the saved state (a privileged diagnostic, not available to the controller). Any ranker's head reaches tolerance in at most {c['_union_within_tol']} of {c['gen']['n']} decisions: one-step success is rare and most goals need several contacts.</p>")
     tmp = OUT.with_suffix(".tmp"); tmp.write_text(json.dumps(S, indent=1)); tmp.replace(OUT)
     for c, v in S["h2_dev"].items():
         print(c, v["n"], v["sr"]["all"]["pct"], v["vs_m0"], v["plan_ms"])

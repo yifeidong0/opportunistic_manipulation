@@ -1,6 +1,6 @@
 # Phase 2.10b handoff
 
-Updated 2026-11-04 14:40 CET. **Status: running** (started 13:47, deadline 2026-11-05 09:47). New artifact page: https://claude.ai/artifact/BpqkyYjw62bPefqKMDDkNC (slug 57a96460-19f0-436b-923b-5ba4ceaa8979; build `python scripts/v210b/page210b.py "<status>"`, publish artifacts/cross-effector-wm-2-10b/index.html + assets). Read `PLAN_210B.md` (plan and gates), `DECISIONS_210B.md`, `RUN_LOG_210B.md`.
+Updated 2026-11-04 15:50 CET. **Status: running** (started 13:47, deadline 2026-11-05 09:47). New artifact page: https://claude.ai/artifact/BpqkyYjw62bPefqKMDDkNC (slug 57a96460-19f0-436b-923b-5ba4ceaa8979; build `python scripts/v210b/page210b.py "<status>"`, publish artifacts/cross-effector-wm-2-10b/index.html + assets). Read `PLAN_210B.md` (plan and gates), `DECISIONS_210B.md`, `RUN_LOG_210B.md`.
 
 ## Resume after a crash (everything is rebuilt from files on disk)
 
