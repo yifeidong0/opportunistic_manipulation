@@ -17,6 +17,7 @@ for f in reorientation reposition repose; do put $C/pairs_$f/pairs.mp4 pairs_$f 
 put $C/wm_a/all.mp4 wm_a 960 28
 put $C/wm_c5w/all.mp4 wm_c5w 960 28
 put $C/play/all.mp4 play 960 28
+put $C/fixpairs/fixpairs.mp4 fixpairs 1100 29
 put $C/mpc/ours_rec.mp4 mpc_ours 1200 28
 put $C/mpc/base29_rec.mp4 mpc_base29 1200 28
 du -sh $A
