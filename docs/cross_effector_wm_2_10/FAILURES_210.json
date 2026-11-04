@@ -1,0 +1,441 @@
+{
+ "ours": {
+  "all": {
+   "success": 194,
+   "flip never tipped": 19,
+   "turn knocked over": 29,
+   "other": 14,
+   "invalid start": 10,
+   "position not reached": 8,
+   "close but not held": 10,
+   "object lost": 4,
+   "tipped to the wrong pose": 13,
+   "safety stop": 3,
+   "no progress": 1
+  },
+  "family=reorientation": {
+   "success": 77,
+   "flip never tipped": 13,
+   "turn knocked over": 10,
+   "close but not held": 4,
+   "tipped to the wrong pose": 6,
+   "object lost": 2,
+   "invalid start": 5,
+   "other": 3
+  },
+  "target=train": {
+   "success": 194,
+   "flip never tipped": 19,
+   "turn knocked over": 29,
+   "other": 14,
+   "invalid start": 10,
+   "position not reached": 8,
+   "close but not held": 10,
+   "object lost": 4,
+   "tipped to the wrong pose": 13,
+   "safety stop": 3,
+   "no progress": 1
+  },
+  "tool=train": {
+   "success": 194,
+   "flip never tipped": 19,
+   "turn knocked over": 29,
+   "other": 14,
+   "invalid start": 10,
+   "position not reached": 8,
+   "close but not held": 10,
+   "object lost": 4,
+   "tipped to the wrong pose": 13,
+   "safety stop": 3,
+   "no progress": 1
+  },
+  "fixtures=id": {
+   "success": 70,
+   "turn knocked over": 12,
+   "invalid start": 5,
+   "position not reached": 5,
+   "object lost": 2,
+   "tipped to the wrong pose": 7,
+   "other": 9,
+   "close but not held": 5,
+   "flip never tipped": 4,
+   "no progress": 1
+  },
+  "reorientation|yaw180": {
+   "success": 25,
+   "turn knocked over": 8,
+   "invalid start": 3,
+   "other": 2,
+   "close but not held": 1
+  },
+  "reorientation|fixtures=id": {
+   "success": 27,
+   "turn knocked over": 3,
+   "object lost": 2,
+   "close but not held": 2,
+   "invalid start": 3,
+   "tipped to the wrong pose": 1,
+   "flip never tipped": 1,
+   "other": 1
+  },
+  "reorientation|yaw90": {
+   "success": 35,
+   "turn knocked over": 2,
+   "close but not held": 2,
+   "invalid start": 1,
+   "other": 1,
+   "object lost": 1
+  },
+  "fixtures=none": {
+   "flip never tipped": 8,
+   "other": 3,
+   "success": 77,
+   "turn knocked over": 13,
+   "close but not held": 4,
+   "object lost": 2,
+   "invalid start": 4,
+   "tipped to the wrong pose": 4,
+   "safety stop": 2,
+   "position not reached": 3
+  },
+  "reorientation|flip": {
+   "flip never tipped": 13,
+   "success": 17,
+   "tipped to the wrong pose": 6,
+   "object lost": 1,
+   "close but not held": 1,
+   "invalid start": 1
+  },
+  "reorientation|fixtures=none": {
+   "flip never tipped": 5,
+   "success": 26,
+   "close but not held": 1,
+   "invalid start": 1,
+   "turn knocked over": 3,
+   "tipped to the wrong pose": 3,
+   "other": 1
+  },
+  "fixtures=ood": {
+   "success": 47,
+   "turn knocked over": 4,
+   "tipped to the wrong pose": 2,
+   "invalid start": 1,
+   "flip never tipped": 7,
+   "other": 2,
+   "safety stop": 1,
+   "close but not held": 1
+  },
+  "reorientation|fixtures=ood": {
+   "success": 24,
+   "turn knocked over": 4,
+   "tipped to the wrong pose": 2,
+   "invalid start": 1,
+   "flip never tipped": 7,
+   "other": 1,
+   "close but not held": 1
+  },
+  "family=repose": {
+   "other": 5,
+   "invalid start": 2,
+   "turn knocked over": 19,
+   "success": 28,
+   "position not reached": 8,
+   "close but not held": 2,
+   "flip never tipped": 6,
+   "tipped to the wrong pose": 7,
+   "safety stop": 2,
+   "object lost": 1
+  },
+  "repose|yaw180": {
+   "other": 5,
+   "turn knocked over": 11,
+   "close but not held": 1,
+   "success": 6,
+   "position not reached": 2,
+   "safety stop": 1
+  },
+  "repose|fixtures=none": {
+   "other": 2,
+   "turn knocked over": 10,
+   "success": 15,
+   "close but not held": 2,
+   "flip never tipped": 3,
+   "safety stop": 2,
+   "position not reached": 3,
+   "tipped to the wrong pose": 1,
+   "object lost": 1,
+   "invalid start": 1
+  },
+  "repose|yaw90": {
+   "invalid start": 1,
+   "success": 14,
+   "position not reached": 4,
+   "turn knocked over": 8,
+   "close but not held": 1
+  },
+  "repose|fixtures=id": {
+   "invalid start": 1,
+   "position not reached": 5,
+   "success": 13,
+   "turn knocked over": 9,
+   "tipped to the wrong pose": 6,
+   "other": 3,
+   "flip never tipped": 3
+  },
+  "family=reposition": {
+   "success": 89,
+   "close but not held": 4,
+   "object lost": 1,
+   "other": 6,
+   "invalid start": 3,
+   "safety stop": 1,
+   "no progress": 1
+  },
+  "reposition|fixtures=none": {
+   "success": 36,
+   "close but not held": 1,
+   "object lost": 1,
+   "invalid start": 2
+  },
+  "repose|flip": {
+   "success": 8,
+   "flip never tipped": 6,
+   "tipped to the wrong pose": 7,
+   "position not reached": 2,
+   "safety stop": 1,
+   "object lost": 1,
+   "invalid start": 1
+  },
+  "reposition|fixtures=id": {
+   "success": 30,
+   "other": 5,
+   "invalid start": 1,
+   "close but not held": 3,
+   "no progress": 1
+  },
+  "reposition|fixtures=ood": {
+   "success": 23,
+   "other": 1,
+   "safety stop": 1
+  }
+ },
+ "base29": {
+  "all": {
+   "success": 189,
+   "tipped to the wrong pose": 14,
+   "invalid start": 11,
+   "turn knocked over": 30,
+   "object lost": 4,
+   "other": 14,
+   "safety stop": 3,
+   "flip never tipped": 25,
+   "close but not held": 3,
+   "position not reached": 4,
+   "no progress": 3,
+   "no contact": 1
+  },
+  "family=reorientation": {
+   "success": 76,
+   "tipped to the wrong pose": 6,
+   "turn knocked over": 13,
+   "flip never tipped": 15,
+   "invalid start": 5,
+   "object lost": 1,
+   "close but not held": 1,
+   "other": 3
+  },
+  "target=train": {
+   "success": 189,
+   "tipped to the wrong pose": 14,
+   "invalid start": 11,
+   "turn knocked over": 30,
+   "object lost": 4,
+   "other": 14,
+   "safety stop": 3,
+   "flip never tipped": 25,
+   "close but not held": 3,
+   "position not reached": 4,
+   "no progress": 3,
+   "no contact": 1
+  },
+  "tool=train": {
+   "success": 189,
+   "tipped to the wrong pose": 14,
+   "invalid start": 11,
+   "turn knocked over": 30,
+   "object lost": 4,
+   "other": 14,
+   "safety stop": 3,
+   "flip never tipped": 25,
+   "close but not held": 3,
+   "position not reached": 4,
+   "no progress": 3,
+   "no contact": 1
+  },
+  "fixtures=id": {
+   "success": 68,
+   "turn knocked over": 12,
+   "object lost": 1,
+   "other": 9,
+   "safety stop": 2,
+   "flip never tipped": 10,
+   "tipped to the wrong pose": 6,
+   "invalid start": 6,
+   "no progress": 3,
+   "close but not held": 1,
+   "no contact": 1,
+   "position not reached": 1
+  },
+  "reorientation|yaw180": {
+   "success": 26,
+   "turn knocked over": 7,
+   "invalid start": 2,
+   "close but not held": 1,
+   "other": 3
+  },
+  "reorientation|fixtures=id": {
+   "success": 27,
+   "turn knocked over": 3,
+   "flip never tipped": 4,
+   "invalid start": 4,
+   "other": 2
+  },
+  "reorientation|yaw90": {
+   "success": 34,
+   "turn knocked over": 6,
+   "invalid start": 2
+  },
+  "fixtures=none": {
+   "tipped to the wrong pose": 6,
+   "invalid start": 5,
+   "success": 78,
+   "turn knocked over": 12,
+   "flip never tipped": 8,
+   "close but not held": 1,
+   "position not reached": 3,
+   "object lost": 3,
+   "other": 3,
+   "safety stop": 1
+  },
+  "reorientation|flip": {
+   "tipped to the wrong pose": 6,
+   "success": 16,
+   "flip never tipped": 15,
+   "object lost": 1,
+   "invalid start": 1
+  },
+  "reorientation|fixtures=none": {
+   "tipped to the wrong pose": 4,
+   "success": 26,
+   "turn knocked over": 4,
+   "flip never tipped": 4,
+   "object lost": 1,
+   "invalid start": 1
+  },
+  "fixtures=ood": {
+   "success": 43,
+   "turn knocked over": 6,
+   "flip never tipped": 7,
+   "tipped to the wrong pose": 2,
+   "other": 2,
+   "close but not held": 1
+  },
+  "reorientation|fixtures=ood": {
+   "success": 23,
+   "turn knocked over": 6,
+   "flip never tipped": 7,
+   "tipped to the wrong pose": 2,
+   "close but not held": 1,
+   "other": 1
+  },
+  "family=repose": {
+   "invalid start": 4,
+   "turn knocked over": 17,
+   "success": 24,
+   "object lost": 3,
+   "safety stop": 3,
+   "flip never tipped": 10,
+   "tipped to the wrong pose": 8,
+   "close but not held": 1,
+   "other": 4,
+   "position not reached": 4,
+   "no progress": 1,
+   "no contact": 1
+  },
+  "repose|yaw180": {
+   "invalid start": 2,
+   "turn knocked over": 11,
+   "safety stop": 1,
+   "success": 7,
+   "other": 3,
+   "position not reached": 1,
+   "object lost": 1
+  },
+  "repose|fixtures=none": {
+   "invalid start": 3,
+   "turn knocked over": 8,
+   "success": 14,
+   "flip never tipped": 4,
+   "close but not held": 1,
+   "position not reached": 3,
+   "tipped to the wrong pose": 2,
+   "object lost": 2,
+   "other": 2,
+   "safety stop": 1
+  },
+  "repose|yaw90": {
+   "turn knocked over": 6,
+   "success": 10,
+   "object lost": 1,
+   "invalid start": 2,
+   "close but not held": 1,
+   "other": 1,
+   "position not reached": 3,
+   "no progress": 1,
+   "safety stop": 2,
+   "no contact": 1
+  },
+  "repose|fixtures=id": {
+   "turn knocked over": 9,
+   "object lost": 1,
+   "success": 10,
+   "safety stop": 2,
+   "tipped to the wrong pose": 6,
+   "flip never tipped": 6,
+   "other": 2,
+   "no progress": 1,
+   "invalid start": 1,
+   "no contact": 1,
+   "position not reached": 1
+  },
+  "family=reposition": {
+   "success": 89,
+   "other": 7,
+   "invalid start": 2,
+   "close but not held": 1,
+   "no progress": 2
+  },
+  "reposition|fixtures=none": {
+   "success": 38,
+   "invalid start": 1,
+   "other": 1
+  },
+  "repose|flip": {
+   "success": 7,
+   "flip never tipped": 10,
+   "tipped to the wrong pose": 8,
+   "object lost": 1
+  },
+  "reposition|fixtures=id": {
+   "success": 31,
+   "other": 5,
+   "invalid start": 1,
+   "close but not held": 1,
+   "no progress": 2
+  },
+  "reposition|fixtures=ood": {
+   "success": 20,
+   "other": 1
+  }
+ }
+}
