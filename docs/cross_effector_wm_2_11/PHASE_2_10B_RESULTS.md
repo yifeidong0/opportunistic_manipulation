@@ -1,6 +1,6 @@
 # Phase 2.10b results (research iteration 2.11)
 
-Updated 2026-11-04 15:41 CET. **Status: running; development results partial.** Run 2026-11-04 13:47 to 2026-11-05 09:47 CET. Page: https://claude.ai/artifact/BpqkyYjw62bPefqKMDDkNC. Method: `PHASE_2_10B_METHOD.md`; plan and gates: `PLAN_210B.md`; decisions: `DECISIONS_210B.md`. Simulation only. Development-panel numbers are not official results; the official matrix is run once, after the freeze.
+Updated 2026-11-04 16:59 CET. **Status: running; development results partial.** Run 2026-11-04 13:47 to 2026-11-05 09:47 CET. Page: https://claude.ai/artifact/BpqkyYjw62bPefqKMDDkNC. Method: `PHASE_2_10B_METHOD.md`; plan and gates: `PLAN_210B.md`; decisions: `DECISIONS_210B.md`. Simulation only. Development-panel numbers are not official results; the official matrix is run once, after the freeze.
 
 ## Verdict
 
@@ -10,9 +10,9 @@ Pending: no official result yet. Development results below.
 
 Details: `EARLY_ABLATIONS_210B.md`. Episode cap, 140 valid trials: 300 ticks 64/140 (45.7 %), 400 67/140 (47.9 %), 600 76/140 (54.3 %), 800 78/140 (55.7 %); repose 300 -> 800: 14/52 (26.9 %) -> 22/52 (42.3 %). Median success tick 101.5.
 - K = 24: 76/140 (54.3 %) on 140 trials; paired vs K = 24: 0.0 points [0.0, 0.0] (0 only K / 0 only 24); planning 374.0 ms per call.
-- K = 48: 18/34 (52.9 %) on 34 trials; paired vs K = 24: -8.8 points [-23.5, 5.9] (2 only K / 5 only 24); planning 666.0 ms per call.
-- K = 96: 18/32 (56.2 %) on 32 trials; paired vs K = 24: -9.4 points [-25.0, 6.2] (2 only K / 5 only 24); planning 1018.0 ms per call.
-- K = 192: 19/28 (67.9 %) on 28 trials; paired vs K = 24: 3.6 points [-7.1, 14.4] (2 only K / 1 only 24); planning 1498.0 ms per call.
+- K = 48: 56/103 (54.4 %) on 103 trials; paired vs K = 24: -1.9 points [-9.7, 5.8] (8 only K / 10 only 24); planning 682.0 ms per call.
+- K = 96: 61/101 (60.4 %) on 101 trials; paired vs K = 24: 3.0 points [-5.9, 11.9] (12 only K / 9 only 24); planning 1098.0 ms per call.
+- K = 192: 61/99 (61.6 %) on 99 trials; paired vs K = 24: 5.1 points [-3.0, 14.1] (12 only K / 7 only 24); planning 1592.0 ms per call.
 
 ## H2: reachability V from play (held-out objects)
 
@@ -29,11 +29,11 @@ Details: `EARLY_ABLATIONS_210B.md`. Episode cap, 140 valid trials: 300 ticks 64/
 | planner | trials | success | ID | OOD | repose | fixture | paired vs M0 (points [CI], only/only) | planning ms |
 |---|---|---|---|---|---|---|---|---|
 | M0 · Phase 2.10 controller (24 scored, original order) | 140 | 76/140 (54.3 %) | 51.4 % | 57.4 % | 40.4 % | 45.6 % | - | 374 |
-| M1 · 48 scored proposals | 34 | 18/34 (52.9 %) | 52.9 % | None % | 50.0 % | None % | -8.8 [-23.5, 5.9], 2/5 | 666 |
-| M2 · 256 cheap → distance pre-rank → 24 | 6 | 3/6 (50.0 %) | 50.0 % | None % | None % | None % | -16.7 [-50.0, 0.0], 0/1 | 517 |
-| M3 · 256 cheap → V pre-rank → 24 | 8 | 5/8 (62.5 %) | 62.5 % | None % | None % | None % | 0.0 [-37.5, 37.5], 1/1 | 848 |
-| M4 · original + terminal V | 5 | 4/5 (80.0 %) | 80.0 % | None % | None % | None % | 0.0 [0.0, 0.0], 0/0 | 403 |
-| M5 · V pre-rank + terminal V | 6 | 4/6 (66.7 %) | 66.7 % | None % | None % | None % | 0.0 [0.0, 0.0], 0/0 | 614 |
+| M1 · 48 scored proposals | 103 | 56/103 (54.4 %) | 48.6 % | 67.7 % | 35.1 % | 47.2 % | -1.9 [-9.7, 5.8], 8/10 | 682 |
+| M2 · 256 cheap → distance pre-rank → 24 | 60 | 34/60 (56.7 %) | 56.7 % | None % | 37.5 % | 58.3 % | 1.7 [-8.3, 11.7], 5/4 | 630 |
+| M3 · 256 cheap → V pre-rank → 24 | 64 | 40/64 (62.5 %) | 62.5 % | None % | 55.0 % | 60.7 % | 9.4 [-1.6, 20.3], 9/3 | 716 |
+| M4 · original + terminal V | 61 | 34/61 (55.7 %) | 55.7 % | None % | 52.9 % | 44.0 % | 1.6 [-4.9, 8.2], 3/2 | 415 |
+| M5 · V pre-rank + terminal V | 58 | 36/58 (62.1 %) | 62.1 % | None % | 46.7 % | 59.1 % | 6.9 [-3.4, 17.2], 7/3 | 692 |
 
 ## H2 proposal coverage (offline, simulator-labelled)
 
@@ -45,6 +45,15 @@ First decision of 137 development trials; the same frozen pool of up to 256 chea
 | outcome-model successor distance (M2) | 25/137 | 119/137 | 106.2 |
 | V of the outcome-model successor (M3) | 22/137 | 113/137 | 109.5 |
 | random order | 10/137 | 100/137 | 115.9 |
+
+## H1: transfer-guided play for new held tools
+
+Downstream success on the B panel (banana and sponge on training objects, 96 trials, same planner):
+
+| model | success | paired vs P0 uniform 40k | paired vs P3 library 40k |
+|---|---|---|---|
+| c5w (no adaptation) | 59/96 (61.5 %) | - | - |
+| r0 | 18/27 (66.7 %) | - | - |
 
 ## Failure taxonomy (Phase 2.10 controller, development panel, 600 ticks)
 

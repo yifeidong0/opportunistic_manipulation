@@ -91,14 +91,18 @@ def wm_rows(f, models, ticks=("10", "30", "60")):
 
 
 def h1():
-    names = ["c5w", "r0"] + [f"{a}{b}" for a in "ABCDEFGH" for b in (5, 25)]; W = wm_rows("results/oplay210b/wm_err/h1_val.json", names)
+    bud = [f"{a}40" for a in "ABCDEFGH"] + [f"{a}20" for a in "AEDF"] + ["A5", "E5"] + [f"{a}40_s2" for a in "AEDF"]
+    W = wm_rows("results/oplay210b/wm_err/h1b_val.json", ["c5w", "r0"] + bud)             # equal-budget models only (the scene-capped first round is invalid, DECISIONS 13)
     base = load("ours210", "bpanel_t600"); M = {"c5w (no adaptation)": base}
-    for n in ["r0"] + [f"{a}{b}" for a in "ABCDEFGH" for b in (25, 5)]:
-        x = load(f"h1_{n}", "bpanel_t600")
+    r0 = load("h1_r0", "bpanel_t600")
+    if r0:
+        M["r0"] = r0
+    for n in bud:
+        x = load(f"h1b_{n}", "bpanel_t600")
         if x:
             M[n] = x
-    A25 = M.get("A25", {}); D25 = M.get("D25", {})
-    sr = {k: dict(sr=rate(list(v.values())), vs_uniform=(paired(v, A25) if A25 and k != "A25" else None), vs_lib=(paired(v, D25) if D25 and k != "D25" else None)) for k, v in M.items()}
+    A25 = M.get("A40", {}); D25 = M.get("D40", {})
+    sr = {k: dict(sr=rate(list(v.values())), vs_uniform=(paired(v, A25) if A25 and k != "A40" else None), vs_lib=(paired(v, D25) if D25 and k != "D40" else None)) for k, v in M.items()}
     return dict(wm=W, sr=sr)
 
 
@@ -108,11 +112,11 @@ def h1_md(H):
         L += [f"World-model error on the fixed validation panel (uniform B play on 3 other training objects; {H['wm']['rollouts']} rollouts; combined error rot/30 deg + pos/3 cm, free-running; 'mode-balanced' = mean over realised motion classes):", "",
               "| model | B data | all @10 | all @30 | mode-balanced @30 | tipped @30 | fixture contact @30 | all @60 |", "|---|---|---|---|---|---|---|---|"]
         for m, r in H["wm"]["rows"].items():
-            lab = "c5w, no adaptation" if m == "c5w" else ("base replay only" if m == "r0" else f"{ARM[m[0]]}, {m[1:]}k ticks")
+            lab = "c5w, no adaptation" if m == "c5w" else ("base replay only" if m == "r0" else f"{ARM[m[0]]}, {m[1:].replace('_s2', 'k ticks, 2nd optimisation seed') if '_s2' in m else m[1:] + 'k ticks'}")
             L.append(f"| {m} | {lab} | {r['10']['all']} | {r['30']['all']} | {r['30']['modes']} | {r['30']['tipped']} | {r['30']['fixture contact']} | {r['60']['all']} |")
         L.append("")
     if H["sr"]:
-        L += ["Downstream success on the B panel (banana and sponge on training objects, 96 trials, same planner):", "", "| model | success | paired vs P0 uniform 25k | paired vs P3 library 25k |", "|---|---|---|---|"]
+        L += ["Downstream success on the B panel (banana and sponge on training objects, 96 trials, same planner):", "", "| model | success | paired vs P0 uniform 40k | paired vs P3 library 40k |", "|---|---|---|---|"]
         for k, v in H["sr"].items():
             f = lambda p: f"{p['pts']} [{p['ci'][0]}, {p['ci'][1]}] ({p['only_a']}/{p['only_b']})" if p else "-"
             L.append(f"| {k} | {v['sr']['k']}/{v['sr']['n']} ({v['sr']['pct']} %) | {f(v['vs_uniform'])} | {f(v['vs_lib'])} |")

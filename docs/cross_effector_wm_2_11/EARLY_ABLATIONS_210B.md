@@ -1,6 +1,6 @@
 # Phase 2.10b early ablations: episode cap and scored proposals
 
-Updated 2026-11-04 15:41 CET. Development panel `MANIFEST_210B_dev.json` (144 trials: in-domain = training objects x 2.10 training tools x none / training-recipe fixture; development OOD = 3 development objects x 3 tools unseen by the 2.10 world model x none / development-OOD fixture; reorientation and repose 14 per cell, reposition 8). All trials valid by the controller-free check. Controller: the Phase 2.10 frozen controller (`ours210`: c5w world model + 2.10 planner, 24 scored proposals) under the 2.10b protocol (random stable goals, 30 deg / 3 cm, stop at the validated success). Counts are successes / trials (95 % Wilson interval).
+Updated 2026-11-04 16:59 CET. Development panel `MANIFEST_210B_dev.json` (144 trials: in-domain = training objects x 2.10 training tools x none / training-recipe fixture; development OOD = 3 development objects x 3 tools unseen by the 2.10 world model x none / development-OOD fixture; reorientation and repose 14 per cell, reposition 8). All trials valid by the controller-free check. Controller: the Phase 2.10 frozen controller (`ours210`: c5w world model + 2.10 planner, 24 scored proposals) under the 2.10b protocol (random stable goals, 30 deg / 3 cm, stop at the validated success). Counts are successes / trials (95 % Wilson interval).
 
 ## Episode cap 300 / 400 / 600 / 800 control ticks
 
@@ -26,8 +26,8 @@ Same generator, world model, outcome model, horizon and execution; the cheap poo
 | K | trials | success | ID | OOD | reorientation | reposition | repose | paired vs K=24 (points, 95 % CI) | only K / only 24 | planning ms per call | wall s per trial | successes per wall hour |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 24 | 140 (partial) | 76/140 (54.3 %, 46.0-62.3) | 37/72 (51.4 %, 40.1-62.6) | 39/68 (57.4 %, 45.5-68.4) | 27/56 (48.2 %, 35.7-61.0) | 28/32 (87.5 %, 71.9-95.0) | 21/52 (40.4 %, 28.2-53.9) | 0.0 [0.0, 0.0] | 0 / 0 | 374.0 | 94.8 | 20.62 |
-| 48 | 34 (partial) | 18/34 (52.9 %, 36.7-68.5) | 18/34 (52.9 %, 36.7-68.5) | - | 6/14 (42.9 %, 21.4-67.4) | 6/8 (75.0 %, 40.9-92.9) | 6/12 (50.0 %, 25.4-74.6) | -8.8 [-23.5, 5.9] | 2 / 5 | 666.0 | 130.3 | 14.63 |
-| 96 | 32 (partial) | 18/32 (56.2 %, 39.3-71.8) | 18/32 (56.2 %, 39.3-71.8) | - | 6/14 (42.9 %, 21.4-67.4) | 6/8 (75.0 %, 40.9-92.9) | 6/10 (60.0 %, 31.3-83.2) | -9.4 [-25.0, 6.2] | 2 / 5 | 1018.0 | 185.7 | 10.91 |
-| 192 | 28 (partial) | 19/28 (67.9 %, 49.3-82.1) | 19/28 (67.9 %, 49.3-82.1) | - | 8/14 (57.1 %, 32.6-78.6) | 8/8 (100.0 %, 67.6-100.0) | 3/6 (50.0 %, 18.8-81.2) | 3.6 [-7.1, 14.4] | 2 / 1 | 1498.0 | 211.9 | 11.53 |
+| 48 | 103 (partial) | 56/103 (54.4 %, 44.8-63.7) | 35/72 (48.6 %, 37.4-59.9) | 21/31 (67.7 %, 50.1-81.4) | 22/42 (52.4 %, 37.7-66.6) | 21/24 (87.5 %, 69.0-95.7) | 13/37 (35.1 %, 21.8-51.2) | -1.9 [-9.7, 5.8] | 8 / 10 | 682.0 | 120.8 | 16.2 |
+| 96 | 101 (partial) | 61/101 (60.4 %, 50.6-69.4) | 38/72 (52.8 %, 41.4-63.9) | 23/29 (79.3 %, 61.6-90.2) | 24/42 (57.1 %, 42.2-70.9) | 22/24 (91.7 %, 74.2-97.7) | 15/35 (42.9 %, 28.0-59.1) | 3.0 [-5.9, 11.9] | 12 / 9 | 1098.0 | 193.0 | 11.27 |
+| 192 | 99 (partial) | 61/99 (61.6 %, 51.8-70.6) | 42/72 (58.3 %, 46.8-69.0) | 19/27 (70.4 %, 51.5-84.1) | 26/42 (61.9 %, 46.8-75.0) | 22/24 (91.7 %, 74.2-97.7) | 13/33 (39.4 %, 24.7-56.3) | 5.1 [-3.0, 14.1] | 12 / 7 | 1592.0 | 277.2 | 8.0 |
 
 Large-scale default stays 600 ticks unless the user changes it. A K is adopted only if it beats K = 24 on paired trials beyond noise at acceptable compute; otherwise the smaller K is kept with this table as the reason.
