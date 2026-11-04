@@ -27,6 +27,6 @@ for q in q210_devall9 q210_oracle q210_oracle2 q210_legdev3; do systemctl --user
 scripts/v210/snap.sh frozen >/dev/null
 python scripts/v210/jobs.py --ctrl ours base29 --manifest official --name official --snap frozen --interleave
 python scripts/v210/jobs_legacy.py --ctrl ours --snap frozen
-scripts/guard/launch.sh q210_official 1G -- python scripts/guard/queue.py jobs/p210_official.txt --parallel 15 --global-prefix p210 --min-free-gb 9
-scripts/guard/launch.sh q210_legacy 1G -- python scripts/guard/queue.py jobs/p210_legacy_ours.txt --parallel 15 --global-prefix p210 --min-free-gb 9
+scripts/guard/launch.sh q210_official 1G -- python scripts/guard/queue.py jobs/p210_official.txt --parallel 16 --global-prefix p210 --min-free-gb 6
+scripts/guard/launch.sh q210_legacy 1G -- python scripts/guard/queue.py jobs/p210_legacy_ours.txt --parallel 16 --global-prefix p210 --min-free-gb 6
 echo "frozen $C; official and legacy queues started"
