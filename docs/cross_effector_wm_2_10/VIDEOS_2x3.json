@@ -1,0 +1,40 @@
+{
+ "ctrl": "ours",
+ "manifest": "official",
+ "rules": "see scripts/v210/videos210.py docstring",
+ "picks": {
+  "reorientation": {
+   "id": "o_tete_id_rot_23",
+   "rule": "success with fixture contact, OOD cell",
+   "success": true,
+   "cell": "o_tete_id_rot",
+   "asset": "BUNNY_RATTLE",
+   "tool": "ycb:051_large_clamp",
+   "n_fix": 2,
+   "rot_kind": "flip",
+   "rec": "results/oplay210/eval/ours/official/o_tete_id_rot_23.json"
+  },
+  "reposition": {
+   "id": "o_tete_id_pos_00",
+   "rule": "success with fixture contact, OOD cell",
+   "success": true,
+   "cell": "o_tete_id_pos",
+   "asset": "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S",
+   "tool": "ycb:051_large_clamp",
+   "n_fix": 1,
+   "rot_kind": null,
+   "rec": "results/oplay210/eval/ours/official/o_tete_id_pos_00.json"
+  },
+  "repose": {
+   "id": "o_tete_id_pose_02",
+   "rule": "success with fixture contact, OOD cell",
+   "success": true,
+   "cell": "o_tete_id_pose",
+   "asset": "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3",
+   "tool": "ycb:072-b_toy_airplane",
+   "n_fix": 1,
+   "rot_kind": "flip",
+   "rec": "results/oplay210/eval/ours/official/o_tete_id_pose_02.json"
+  }
+ }
+}

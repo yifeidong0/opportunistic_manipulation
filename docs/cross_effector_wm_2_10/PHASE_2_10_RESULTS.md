@@ -1,85 +1,189 @@
-# Phase 2.10 results (live)
+# Phase 2.10 results: one world model and planner for reorientation, reposition and repose across objects, held tools and fixtures
 
-Updated 2026-11-04 03:30 CET. **Status: controller frozen at 01:54 (`FROZEN_210.json`: c5wtw); official matrix and legacy Panel A running, expected done about 04:50.** Development results below are final for the variants listed. Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Written for a robotics researcher who has not followed the internal phases; everything is simulation (ManiSkill 3, CPU PhysX, xArm7 holding a rigid object as a tool).
+Updated 2026-11-04 05:20 CET. **Status: official evaluation final (controller frozen 01:54, all 2 × 1,440 official trials and 1,728 legacy trials done 05:02).** Post-hoc runs (paired no-fixture trials, a second planner seed, a 400-tick budget, 48 proposals) are running and are reported separately below when done. Run started 2026-11-03 16:54, deadline 10:54. Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Instruction: `PHASE_2_10_CLAUDE.md`. Written for a robotics researcher who has not followed the internal phases. Everything is simulation (ManiSkill 3, CPU PhysX, an xArm7 holding a rigid object as a tool). All numbers come from `results/oplay210/report_numbers.json` (`scripts/v210/report210.py`), `TABLES_210.json`, `FAILURES_210.json` and the run folders named below.
 
-## Question
+## Verdict
 
-Can one geometry-conditioned world model (WM) plus goal-conditioned MPC, trained only from goal-free play, reorient, move and pose target objects it has never seen, with held tools it has never seen, among 0-2 passive fixtures in layouts it has never seen, without task-, object- or fixture-specific scripts? Targets: ≥ 80 % on the in-domain and on the OOD aggregate of the frozen matrix (`PLAN_210.md`).
+**Both 80 % targets are missed by a wide margin, and the frozen controller is level with the baseline.** On the frozen official matrix the frozen controller ("ours") succeeds in 147/231 in-domain trials (63.6 %) and 688/1,147 out-of-domain trials (60.0 %); the baseline (the Phase 2.9 frozen controller with the same goal interface) reaches 146/229 (63.8 %) and 676/1,160 (58.3 %). Paired on identical trials ours is +1.6 points (95 % cluster bootstrap −1 to +4; 149 trials only ours solves, 128 only the baseline). By task: reposition 406/459 (88.5 %), reorientation 277/456 (60.7 %; turns of 90° 85 %, of 180° 57 %, flips 38 %), repose 152/463 (32.8 %, baseline 29.5 %). The clearest gain is repose with a flip (34/150 against 23/148, +8.2 points [+1, +15]); everything else is within noise. Generalisation costs little: 63.6 % in-domain, 62.8 % with one held-out axis, 57.6 % with two, 55.8 % with an unseen object, unseen tool and unseen fixture layout together. On the unchanged Phase 2.8/2.9 step benchmark ours equals the Phase 2.9 controller (test 493/720 against 489/720; training 730/1,008 against 735/1,008).
 
-## Method at this point (what is implemented and tested)
+The development gain that selected this controller (+6.2 points [+2, +10] on 321 paired trials) did not replicate: picking the best of about 15 variants on a 360-trial panel overstated it. The world models trained on more and more diverse play predict both position and orientation better (combined error 0.951 against 1.113 for the Phase 2.8 model, tip onsets detected 66 % against 45 %), and a privileged planner that ranks the same proposals by simulation is only about one trial better on 48 development trials. So the remaining gap to 80 % lies in the proposals, their execution and the 300-tick budget, not in prediction or ranking. Event-structured world models, ensemble-aggregation changes, rotation-first planning, CEM refinement, more proposals and uncertainty-, novelty- or transfer-guided play did not help.
 
-- **Benchmark** (`SPLITS_210.json`, `MANIFEST_*.json`, `bench210/`): three task families with one masked goal (orientation, planar COM position, or both), success = within 30 deg and/or 5 cm, at rest and supported for 3 ticks after first robot contact, 300 ticks; tools 10/4; targets 21/15; fixture recipes 600 / 100 / 200 (training / in-domain validation / OOD reserved bins); official matrix 36 cells × 40 trials.
-- **Baseline `base29`**: the frozen Phase 2.9 controller (Phase 2.8 WM `a` 75 % + outcome model `p` 25 %, 24 kinematically feasible contact primitives with 70 % rotation-following arcs, median force reflex, retry) with the masked goal added to its scores. Exactly equal to Phase 2.9 on rotation-only goals (unit test).
-- **Planner options under test** (`planning/mpc210.py`): twist-ranked geometric proposals (tw), goal-geometry proposal mix (twm), fixture-sweep feasibility (fs), CEM refinement (cemx extra budget, cemb equal budget), member aggregation (risk = cvar / mean / opt).
-- **Exploration arms** (`play/play210.py`, RQ2): A uniform, B ensemble disagreement, C + effect/transition novelty, D + cross-tool transfer library (`bench210/transfer210.py`), equal simulated-tick budgets with the adaptation tool.
-- **World models** (RQ3): continuous `c3` vs event-auxiliary `e3` (slide, pivot, tip within 15 ticks, impact, settle, rest), same warm start (`a`), data and steps.
+## Question and hypotheses
 
-## Results so far
+Can one geometry-conditioned world model (WM) with goal-conditioned model-predictive control (MPC), trained only from goal-free play, reorient, move and pose objects it has never seen, with held tools it has never seen, next to 0–2 passive fixtures in layouts it has never seen, without task-, object-, tool- or fixture-specific scripts? Sub-questions: **RQ1** generalisation along each held-out axis and jointly; **RQ2** whether uncertainty-, novelty- or transfer-guided play is more data-efficient than uniform play; **RQ3** whether an event-structured WM predicts tips and settling better and ranks actions better; **RQ4** whether goal-agnostic contact proposals and refinement beat the inherited arc-biased proposals; **RQ5** whether fixtures can be told apart as help or obstruction.
 
-All numbers below are **partial** development results (training objects at reserve starts + 3 development objects; training tools; training fixture layouts); no test object, test tool or OOD layout has been run. Validity rule corrected at 18:12 (DECISIONS 12); all records re-scored.
+## Method
 
-### Baseline base29 on the full development panel (360 trials, finished 18:30)
+### Frozen controller (`FROZEN_210.json`) and baseline
 
-| Family | Success / valid trials |
-|---|---|
-| Reorientation (yaw 90 / yaw 180 / flip) | 72/113 (33/41, 23/37, 16/35) |
-| Reposition | 100/111 |
-| Repose (with yaw 90 / yaw 180 / flip) | 36/111 (flip 6/36) |
-| All | 208/335 (62 %), 25 invalid starts |
-| 0 / 1 / 2 fixtures | 80/113, 71/114, 57/108 |
+| Part | Ours (frozen Phase 2.10) | Baseline: Phase 2.9 frozen + goal interface |
+|---|---|---|
+| Observation | object pose and twist, tool pose and twist, joint positions (kinematic feasibility only), object and tool convex hulls, fixture boxes, goal | same |
+| Goal | one masked goal: orientation, planar centre-of-mass position, or both; error = rotation (deg) + 600 deg/m × position (5 cm ≙ 30°) | same, added to both of its scores |
+| World model (tick by tick, 7-member ensemble) | **c5w**: the Phase 2.8 model fine-tuned in three stages on 5.2M ticks of play with the 10 training tools in scenes with 0–3 fixtures (Phase 2.8, 2.9 and 2.10 play), last stage with support-change windows weighted 2× | Phase 2.8 model `a` (0.84M ticks, 8 tools, one step) |
+| Outcome model (whole push) | Phase 2.8 `p`, 25 % of the score | same |
+| Proposals (24 scored) | geometric samples ranked by how well the push's quasi-static planar twist (force, and moment about the centre of mass) matches the required translation and rotation; rotation-following arcs at full share when the gravity direction must change, half for turns about the vertical, none for position-only goals; straight pushes along the required displacement | 70 % arcs and rising pushes, torque-ranked samples, straight pushes for position |
+| Feasibility | arm inverse kinematics along the path; the held tool's body swept along the whole path must stay out of every fixture box | inverse kinematics; pre-contact pose and free travel only |
+| Execution | closed-loop intention, median force reflex at 45 N, safety stop at 80 N, retry, 300 control ticks | same |
 
-Failure classes (`failures210.py`): yaw turn knocked over 36, other 24, tipped to the wrong pose 22, flip never tipped 18, close but not held 10, position not reached 8, lost 4, safety stop 2, no progress 2, no contact 1. Almost all failures end at the 300-tick limit while still making partial progress.
+No input carries an object or tool name, a task class or simulator contact impulses.
 
-### Variants, paired with base29 on the same trials (partial; mostly reorientation and reposition so far, repose cells run last)
+### Benchmark (frozen before any experiment: `SPLITS_210.json`, `MANIFEST_official.json`)
 
-| Variant | Paired trials | Variant / base29 successes | Only variant / only base29 | Difference, points [95 % cluster bootstrap] | Only var / only base: reorientation | reposition | repose |
-|---|---|---|---|---|---|---|---|
-| c5w: world model c4 + 2,000 steps, tip windows 2× | 327 | 215 / 205 | 32 / 22 | +3.1 [-1, +7] | 12/6 | 9/5 | 11/11 |
-| c3: world model fine-tuned on 4.6M ticks of 10-tool play | 322 | 211 / 205 | 30 / 24 | +1.9 [-3, +6] | 14/7 | 9/5 | 7/12 |
-| c4: c3 + Phase 2.10 play | 326 | 212 / 206 | 33 / 27 | +1.8 [-4, +7] | 13/6 | 7/9 | 13/12 |
-| e3: c3 + event auxiliary heads (RQ3) | 307 | 192 / 197 | 25 / 30 | -1.6 [-7, +3] | 12/10 | 4/5 | 9/15 |
-| twmf: twist-ranked proposals + goal-geometry mix + fixture sweep | 318 | 211 / 203 | 37 / 29 | +2.5 [-3, +8] | 13/14 | 8/7 | 16/8 |
-| mean: risk-neutral member aggregation | 327 | 202 / 206 | 14 / 18 | -1.2 [-4, +2] | 7/8 | 2/5 | 5/5 |
-| c3mean: c3 + mean | 289 | 195 / 190 | 31 / 26 | +1.7 [-4, +7] | 11/8 | 6/8 | 14/10 |
-| c3tw: c3 + twmf | 325 | 213 / 203 | 41 / 31 | +3.1 [-2, +8] | 15/12 | 10/10 | 16/9 |
-| c3twc: c3tw + CEM | 324 | 212 / 202 | 35 / 25 | +3.1 [-1, +7] | 13/10 | 8/8 | 14/7 |
-| c5wtwc: c5w + twmf + CEM | 319 | 207 / 199 | 35 / 27 | +2.5 [-3, +8] | 13/11 | 8/3 | 14/13 |
-| c3seq: rotation first for repose (stopped) | 74 | 16 / 27 | 4 / 15 | -14.9 [-27, -3] | - | - | 4/15 |
-| hold: stop inside 0.8 × tolerance (stopped, not adopted) | 192 | 130 / 129 | 1 / 0 | +0.5 |
+- Tasks: **reorientation** (turn 90° or 180° about the vertical, or flip onto another stable face; ≤ 30°), **reposition** (move the centre of mass 10–18 cm; ≤ 5 cm), **repose** (a turn or flip plus an 8–15 cm move). Success: every masked part within tolerance, supported and at rest (|v| < 2 cm/s, |ω| < 0.3 rad/s) for 3 consecutive ticks after the first robot contact, within 300 ticks.
+- Held-out axes: 21 training / 15 test objects (Phase 2.8 split; the test objects were evaluated in earlier phases), 10 training / 4 never-seen held tools (large clamp and knife: unseen instances of training families; scissors and toy airplane: unseen categories), fixture layouts 600 training / 100 in-domain validation / 200 OOD from reserved bins no play ever produced (every box turned 35–45° from facing the object, walls 1.3–1.5× and steps 0.6–0.7× the object's height).
+- Matrix: target × tool × fixtures (none / in-domain / OOD) × task = 36 cells × 40 trials. In-domain aggregate: training object and tool with no or in-domain fixtures; OOD aggregate: every cell with a held-out axis. One validity rule was corrected before any official trial (DECISIONS 12).
 
-- No variant has a clear overall gain yet: c3 gains on reorientation and loses on repose; the planner change twmf gains on repose (+7.9 points, 16/8) and not elsewhere; their combinations c3tw / c3twc are running. Rotation-first for repose (c3seq) is strongly negative (2/13) and was stopped. Legacy guard: c3 85/111 = base29 85/111, c4 83/111.
-- c3 was earlier the only variant with a consistent gain, mostly on flips. The offline gain of risk-neutral aggregation on frozen flip decision sets (23 → 28 of 42 within tolerance) has not appeared in closed loop (-0.9 points on 118 trials): the Phase 2.9 pattern of offline gains that do not reach closed loop.
-- Next round on top of c3 (queued 19:40, running after the rows above): 48 proposals (c3k48), CEM refinement (c3cem), joint-goal max for repose (c3jmax), and world model c4 = c3 further trained with the Phase 2.10 play of arms A-D (trained 19:48-20:09, 5.2M ticks).
-- RQ2: all 12 exploration fine-tunes are training or done (8 of 12 at 20:45); closed-loop wrench panel running (about 40 of 144 trials per model so far, too few to read).
-- The 2 × 3 video pipeline (selection rules declared in `scripts/v210/videos210.py` before any official result) was tested end to end on development records.
+## Official results (locked)
 
-### Privileged upper bound (simulator ranking of the same proposals; not deployable)
-
-On 30 dev trials (every 12th trial id per family) the simulator-ranked planner `oracle_tw` solves 22/30 (reorientation 7/10, reposition 10/10, repose 5/10). On the same valid trials: oracle 20/28, c5wtwc 19/27, c5w 18/26, c3tw 17/27, base29 16/27. The learned controllers are within one or two trials of simulator ranking, so the remaining gap to 80 % lies mostly in the proposals, their execution and the 300-tick budget rather than in ranking (small sample; being extended to 50 trials).
-
-### World models: offline gate (position and orientation together)
-
-Free-running error after 30 ticks on 3 development objects no model trained on (421 rollouts), rotation deg / COM cm / combined (rot/30° + pos/5 cm): Phase 2.8 `a` 21.5 / 1.99 / 1.113; Phase 2.9 `wf` 20.2 / 1.78 / 1.027; **c3** 19.8 / 1.65 / 0.991; **e3** 19.6 / 1.67 / 0.988; **c4** 19.8 / 1.63 / 0.984; no motion 25.8 / 2.69 / 1.397. On tipped rollouts (71): a 2.41, wf 1.94, c3 2.12, e3 2.08, c4 2.14. c3, e3 and c4 pass the gate. **RQ3:** the event heads (e3) make no material difference against their matched continuous twin (c3), offline (0.988 vs 0.991) or in closed loop (table above).
-
-### RQ2: exploration strategies at equal interaction budgets
-
-World-model error on a uniform wrench validation set (combined, 30 ticks): zero-budget control 0.850; at 27.5k / 82.5k / 165k added ticks, A uniform 0.764 / 0.764 / 0.751, B disagreement 0.781 / 0.779 / 0.748, C + novelty 0.786 / 0.766 / 0.757, D + transfer library 0.782 / 0.768 / 0.754. Closed loop on the wrench panel (144 trials, paired with base29, partial):
-
-| Model | Paired trials | Model / base29 successes | Difference, points [95 % CI] |
+| | Ours | Baseline | Paired difference, points [95 % CI] (only ours / only baseline) |
 |---|---|---|---|
-| rq2_r0 | 134 | 79 / 77 | +1.5 [-4, +6] |
-| rq2_A150 | 135 | 83 / 79 | +3.0 [-3, +8] |
-| rq2_B150 | 133 | 81 / 78 | +2.3 [-4, +8] |
-| rq2_C150 | 131 | 82 / 77 | +3.8 [-1, +9] |
-| rq2_D150 | 130 | 78 / 77 | +0.8 [-5, +6] |
+| All 1,440 trials | 835/1,378 (60.6 %) | 822/1,389 (59.2 %) | +1.6 [−1, +4] (149 / 128) |
+| In-domain | 147/231 (63.6 %) | 146/229 (63.8 %) | +0.9 [−3, +5] (17 / 15) |
+| Out-of-domain | 688/1,147 (60.0 %) | 676/1,160 (58.3 %) | +1.7 [−1, +5] (132 / 113) |
+| One held-out axis | 359/572 (62.8 %) | 339/581 (58.4 %) | +5.0 [+1, +9] (76 / 48) |
+| Two held-out axes | 266/462 (57.6 %) | 273/463 (59.0 %) | −2.0 [−5, +1] (43 / 52) |
+| Unseen object + tool + fixture layout | 63/113 (55.8 %) | 64/116 (55.2 %) | 0.0 [−11, +10] (13 / 13) |
+| Test objects | 402/695 (57.8 %) | 399/696 (57.3 %) | +0.6 [−3, +4] |
+| Test tools | 403/681 (59.2 %) | 403/694 (58.1 %) | +0.6 [−3, +4] |
+| No fixture / in-domain / OOD fixture layouts | 295/460, 265/459, 275/459 | 295/465, 252/459, 275/465 | +0.7, +3.6, +0.4 |
 
-Adding play with the new tool lowers world-model error by about 10 %, mostly within the first 27.5k ticks; no exploration strategy beats uniform play, and no difference reaches closed loop.
+By task (valid trials; invalid starts are excluded from both sides and reported in `report_numbers.json`, 62 for ours and 51 for the baseline of 1,440 — the drift test before first contact depends on the controller's approach time):
 
-### Fixtures and decisions
+| Task | In-domain ours / baseline | OOD ours / baseline | Triple OOD ours / baseline |
+|---|---|---|---|
+| Reorientation | 53/76 / 53/75 | 224/380 / 230/389 | 23/38 / 27/40 |
+| Reposition | 66/77 / 69/78 | 340/382 / 334/386 | 33/39 / 30/39 |
+| Repose | 28/78 / 24/76 | 124/385 / 112/385 | 7/36 / 7/37 |
 
-- Paired fixture removal (same trials without boxes, base29, 38 reorientation pairs): fixtures helped 1, obstructed 6, -13 points [-26, -2].
-- Shadow decision suite (319 decision sets of base29 on 119 development trials, every candidate simulated from the saved state): only 83 sets (26 %) contain a candidate that ends within tolerance after one primitive (repose 18 of 179). Top-1 within tolerance on those / mean regret: base29 45/83 / 23.5, c3 49/83 / 20.5, c4 50/83 / 19.7, c3mean 53/83 / 20.5, mean 50/83 / 22.1, e3 49/83 / 21.4. Coverage limits single-step progress as much as ranking.
+| Goal kind (all cells) | Ours | Baseline | Paired, points [CI] (only ours / only baseline) |
+|---|---|---|---|
+| Reorientation, turn 90° | 137/161 | 139/164 | −1.3 [−7, +4] (11 / 13) |
+| Reorientation, turn 180° | 85/149 | 88/149 | −2.8 [−12, +6] (21 / 25) |
+| Reorientation, flip | 55/146 | 56/151 | +2.1 [−5, +8] (13 / 10) |
+| Repose, turn 90° | 85/160 | 78/163 | +5.1 [−4, +15] (31 / 23) |
+| Repose, turn 180° | 33/153 | 35/150 | −3.4 [−11, +5] (18 / 23) |
+| Repose, flip | 34/150 | 23/148 | **+8.2 [+1, +15]** (18 / 6) |
 
-## Run status
+Secondary gates (ours): 434 trials also within 15° / 3 cm; 740 held success with the tool off the object.
 
-See `RUN_LOG_210.md` (job ledger) and `PHASE_2_10_HANDOFF.md` (resume commands).
+## Phase 2.8/2.9 step benchmark (Panel A, unchanged cells and gate)
+
+| | Test objects (15) | Training objects (21) | Paired with the Phase 2.9 frozen controller |
+|---|---|---|---|
+| Ours (frozen 2.10) | 493/720 (68.5 %): yaw 90 201/240, yaw 180 168/240, reorient 124/240 | 730/1,008 (72.4 %) | test −0.1 [−4, +3] (68 / 69); training −0.2 [−3, +3] (85 / 87) |
+| Phase 2.9 frozen (= baseline on rotation goals) | 489/720 | 735/1,008 | |
+| Phase 2.8 | 501/720 | 757/1,008 | |
+| Privileged: simulator dynamics + MPC (Phase 2.8 run) | 602/720 | – | |
+
+The Phase 2.9 test reorient subset (114/240) becomes 124/240; within noise.
+
+## How the frozen controller was chosen (development panel only)
+
+360 trials on training objects at held-out starts and 3 development objects, training tools and training fixture layouts; every variant paired with the baseline on identical trials (`results/oplay210/dev_summary.json`; decisions 9–32).
+
+| Variant | Paired trials | Variant / baseline successes | Only variant / only baseline | Points [95 % CI] |
+|---|---|---|---|---|
+| **c5wtw = frozen**: world model c5w + twist proposals + goal-geometry mix + fixture sweep | 321 | 222 / 202 | 42 / 22 | **+6.2 [+2, +10]** |
+| c3tw: world model c3 + the same planner change | 325 | 213 / 203 | 41 / 31 | +3.1 [−2, +8] |
+| c3twc: c3tw + CEM refinement | 324 | 212 / 202 | 35 / 25 | +3.1 [−1, +7] |
+| c5w alone (planner of the baseline) | 328 | 216 / 206 | 32 / 22 | +3.0 [−1, +7] |
+| twmf: planner change on the baseline's models | 318 | 211 / 203 | 37 / 29 | +2.5 [−3, +8] |
+| c5wtwc: c5wtw + CEM | 319 | 207 / 199 | 35 / 27 | +2.5 [−3, +8] |
+| c3: world model fine-tuned on 4.6M ticks | 322 | 211 / 205 | 30 / 24 | +1.9 [−3, +6] |
+| c4: c3 + Phase 2.10 play | 326 | 212 / 206 | 33 / 27 | +1.8 [−4, +7] |
+| c3mean: c3 + risk-neutral ensemble aggregation | 289 | 195 / 190 | 31 / 26 | +1.7 [−4, +7] |
+| c3tf: c3 + twist proposals + sweep, no goal-geometry mix | 330 | 207 / 204 | 35 / 32 | +0.9 [−4, +6] |
+| mean: risk-neutral aggregation | 327 | 202 / 206 | 14 / 18 | −1.2 [−4, +2] |
+| e3: c3 + event auxiliary heads | 307 | 192 / 197 | 25 / 30 | −1.6 [−7, +3] |
+| c3seq: rotation first for joint goals (stopped) | 74 | 16 / 27 | 4 / 15 | −14.9 [−27, −3] |
+| hold: stop inside 0.8 × tolerance (stopped) | 192 | 130 / 129 | 1 / 0 | +0.5 |
+| c3cem, c3k48 (partial, reorientation only) | 114 | 85 / 77, 80 / 79 | | +7.0, +0.9 |
+
+Every candidate also had to pass a legacy guard (112 step-benchmark trials of training objects at held-out starts): c5wtw 83/111 = baseline 83/111. **Lesson:** on a 360-trial panel the confidence interval of a paired difference is about ±5 points, and the best of 15 candidates is expected to look 4–6 points better than it is. The frozen controller's development gain shrank from +6.2 to +1.6 points on the official matrix. A development panel several times larger, or a second untouched selection panel, is needed before claiming a gain of this size.
+
+## World models (RQ3), judged on position and orientation together
+
+Free-running error after 30 ticks on 3 development objects no model trained on (878 rollouts, 421 reach 30 ticks; `results/oplay210/wm_err/dev_objects*.json`). Rotation deg / COM position cm / combined rot/30° + pos/5 cm for all rollouts; combined error by what really happened:
+
+| Model | All | Stayed (165) | Slid (137) | Fell back (48) | Tipped (71) | Fixture contact (65) | Tip onsets detected |
+|---|---|---|---|---|---|---|---|
+| no motion | 25.8 / 2.69 / 1.397 | 0.316 | 1.333 | 1.430 | 4.009 | 2.230 | – |
+| Phase 2.8 `a` (baseline) | 21.5 / 1.99 / 1.113 | 0.544 | 1.052 | 1.330 | 2.407 | 1.512 | 45 % |
+| Phase 2.9 `wf` | 20.2 / 1.78 / 1.027 | 0.520 | 1.038 | 1.393 | 1.937 | 1.360 | 82 % |
+| c3 (continuous) | 19.8 / 1.65 / 0.991 | 0.433 | 0.965 | 1.322 | 2.117 | 1.368 | 48 % |
+| e3 (c3 + event heads) | 19.6 / 1.67 / 0.988 | 0.445 | 0.959 | 1.328 | 2.077 | 1.369 | 48 % |
+| c4 | 19.8 / 1.63 / 0.984 | 0.421 | 0.947 | 1.305 | 2.143 | 1.342 | 50 % |
+| **c5w (frozen)** | 18.6 / 1.65 / 0.951 | 0.436 | 0.959 | 1.348 | 1.866 | 1.313 | 66 % |
+| c6w (more tip weight) | 18.7 / 1.66 / 0.957 | 0.462 | 0.959 | 1.370 | 1.824 | 1.329 | 70 % |
+
+**RQ3 answer: no.** Event auxiliary heads (slide, pivot, tip within 15 ticks, impact, settle, rest; multi-label, from kinematics) changed nothing against their matched continuous twin, offline (0.988 against 0.991) or in closed loop (−1.6 points). The 2.10 models predict better because of more and more diverse play and a moderate tip weighting (2×); heavier weighting (3×, Phase 2.9's 4–10×) trades non-tip accuracy. Better prediction lifted closed-loop success by at most about 2–3 points on development trials and not measurably on the official matrix.
+
+## Planner: coverage, ranking and a privileged bound (RQ4)
+
+- Shadow suite (319 decision sets of the baseline on 119 development trials, every candidate executed in the simulator from the saved state; `results/oplay210/shadow/s1_full.json`): only 26 % of sets contain a candidate that ends within tolerance after one primitive (repose 18 of 179). Top-1 within tolerance on those / mean regret (deg-equivalent): baseline 45/83 / 23.5; c3 49/83 / 20.5; c4 50/83 / 19.7; c3 + risk-neutral 53/83 / 20.5; risk-neutral alone 50/83 / 22.1; e3 49/83 / 21.4. The offline gain of risk-neutral aggregation did not appear in closed loop.
+- Privileged bound (PRIVILEGED, not deployable): a planner that ranks the c3tw proposal set by executing every proposal in the simulator solves 28 of 48 valid development trials; on the same trials c3tw and c5wtwc solve 27, the baseline 21.
+- **RQ4 answer:** twist-ranked, goal-geometry-mixed proposals with the fixture sweep help joint goals (development repose +7.9; official repose with a flip +8.2) and remove "no progress" failures in fixture scenes (4 against 20 official), but add near misses and losses; CEM refinement and 48 proposals were within noise. With learned ranking about one trial below simulator ranking, better ranking alone cannot reach 80 %: almost every failure ends at the 300-tick limit with partial progress.
+
+## Exploration at equal interaction budgets (RQ2)
+
+Adaptation tool: the adjustable wrench (a training tool the base world model never saw). Four strategies — A uniform, B ensemble disagreement, C + novelty of predicted effects and contact transitions, D + a cross-tool contact-effect transfer library (61,481 events of 8 other tools) — on 11 training objects × 15k simulated ticks each (all labelled counterfactual rollouts counted); fine-tunes from the same base for the same number of steps at 0 / 27.5k / 82.5k / 165k ticks. World-model error on a fixed uniform wrench validation set (combined, 30 ticks; 74 rollouts): zero-budget control 0.850; A 0.764 / 0.764 / 0.751; B 0.781 / 0.779 / 0.748; C 0.786 / 0.766 / 0.757; D 0.782 / 0.768 / 0.754. Closed loop on 144 wrench trials, paired with the baseline: control +0.8, A +3.2, B +1.6, C +3.2, D 0.0 points (intervals about ±6).
+
+**RQ2 answer: no measurable advantage.** Play with the new tool lowers prediction error by about 10 %, most of it within the first 27.5k ticks; no strategy beat uniform play, the transfer library added nothing, and none of it changed closed-loop success. Caveats: one collection seed, a uniform validation set (favours A), 13 tipped validation rollouts.
+
+## Fixtures (RQ5)
+
+Official success by fixture count (ours / baseline): 0 boxes 295/460 / 295/465; 1 box 270/454 / 274/460; 2 boxes 270/464 / 253/464 (+3.6 points [−1, +8]). On development trials with the boxes removed (same objects, tools, starts and goals), fixtures obstructed the baseline more often than they helped (DECISIONS 30; 38 pairs: helped 1, obstructed 6). The fixture sweep removes the stuck cases (no progress 4 against 20). Paired no-fixture runs of ours on the official fixture cells: PENDING_NOFIX. **RQ5 answer so far:** the planner avoids fixture collisions better but does not use fixtures as pivots or supports deliberately; fixtures are mostly neutral to obstructive.
+
+## Failures (official, first matching class; `FAILURES_210.json`, `PHASE_2_10_FAILURES.md`)
+
+| Class | Ours | Baseline |
+|---|---|---|
+| Success | 835 | 822 |
+| Turn knocked over (support had to stay, object tipped) | 146 | 146 |
+| Flip never tipped | 98 | 115 |
+| Tipped to the wrong pose | 75 | 82 |
+| Close but not held (within tolerance at some point, never 3 ticks at rest) | 50 | 29 |
+| Position not reached (orientation fine) | 35 | 38 |
+| Object lost / safety stop | 34 / 21 | 22 / 24 |
+| No progress | 4 | 20 |
+| Other | 79 | 88 |
+| Invalid start | 62 | 51 |
+
+Owner hypotheses: (1) turns about the vertical that tip the object (146, both) — the planner's proposals for turns are lever pushes high on tall objects; a support-preserving proposal filter was tried in Phase 2.8 without gain; (2) flips that never tip or tip wrong (173) — coverage: one-step flip proposals rarely exist (shadow suite); (3) time: nearly every failure ends at 300 ticks with partial progress.
+
+## Stability and post-hoc runs (labelled post hoc, not official)
+
+PENDING_POSTHOC
+
+## Videos (on the page)
+
+- Overall: 3 × 3 mosaics of counted official trials for ours and for the baseline (rows: task; columns: training objects and tools / an unseen object or tool / unseen object, tool and fixture layout; 15 successes then 5 failures per panel by a fixed rule, white between episodes, 2× speed).
+- The 2 × 3 panel: one counted official trial per task, clean and with simulated contact forces and a force timeline (selection rules fixed before the official run).
+- Same-trial reels per task: ours left, baseline right (trials only ours solved, only the baseline solved, both).
+- Planner at work for ours and the baseline on one official trial, shown only because the recorded re-runs reproduced the counted outcomes and action counts.
+- World model against the simulator: Phase 2.8 `a` and the frozen c5w on the same rollouts (Phase 2.9 style); play of the exploration arms.
+
+All closed-loop videos replay the logged joint and object states of counted trials exactly; nothing is re-simulated.
+
+## Limits
+
+- Simulation only; convex-hull collisions; estimated friction and mass; forces are simulator contact impulses converted to newtons, not a sensor.
+- The 15 test objects were evaluated in Phases 2.8 and 2.9. Genuinely new held-out axes: the 4 tools and the OOD fixture layouts (parametric: angles and heights, not new compositions).
+- The development panel (360 trials) is too small for selecting among many variants (see the lesson above).
+- RQ2: one data-collection seed, uniform validation set.
+- Novelty against recent literature was not re-checked in this phase.
+
+## Next steps, by expected information
+
+1. **Time and proposal budget, not ranking.** The privileged bound shows ranking is nearly saturated on these proposals. Measure how success scales with the tick budget (post-hoc 400-tick run) and design multi-contact primitives for the dominant failures (turns that tip tall objects; flips that never tip), judged on the shadow suite's coverage first.
+2. **Larger selection panels.** Use at least 1,000 paired development trials (or two independent panels) before freezing a variant with a 3–6 point effect.
+3. **Fixtures as affordances.** The planner now avoids fixtures; using them (pivot against a wall, slide along a rail) needs proposals that target fixture contact and a world model trained on outcomes where fixtures help — the RQ5 pairs show where that would pay.
+
+## Reproduction
+
+`PHASE_2_10_HANDOFF.md` (resume, evaluation, tables, videos). Tests: `python -m pytest tests/test_phase210.py` (6 pass). Numbers: `python scripts/v210/report210.py`, `scripts/v210/tables210.py`, `scripts/v210/failures_report.py`; page `scripts/v210/page210.py` + `scripts/v210/assets210.sh`.
+
+## Delivery checklist
+
+1. Two-minute read: Verdict. 2. Novelty and limits: Method and Limits (pipeline shape not new; literature not re-checked). 3. Records: every number from `report_numbers.json`, `TABLES_210.json`, `FAILURES_210.json`, run folders; denominators shown; test set reused for objects, new for tools and fixture layouts. 4. Failures and unsuccessful variants: Failures, development table, `DECISIONS_210.md`. 5. Tests: `tests/test_phase210.py`; resumable jobs, rebuilt from disk. 6. Videos: exact replays of counted trials, rules fixed before the official run. 7. Next experiments ranked above. 8. Handoff: `PHASE_2_10_HANDOFF.md`.

@@ -1164,5 +1164,33 @@
   "checkpoint": "results/oplay210/wm/c5w",
   "om": "results/oplay28c/pom/p",
   "desc": "FROZEN Phase 2.10 controller = c5wtw: c5w world model + twist-ranked proposals + goal-geometry mix + fixture sweep"
+ },
+ "ours_k48": {
+  "policy": "pom",
+  "planner": {
+   "candidates": 48,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "kin": true,
+   "w_wm": 0.75,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 24
+  },
+  "checkpoint": "results/oplay210/wm/c5w",
+  "om": "results/oplay28c/pom/p",
+  "desc": "POST HOC: frozen controller with 48 scored proposals"
  }
 }
