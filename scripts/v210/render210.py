@@ -54,7 +54,7 @@ def main():
     from opportunistic_play.envs.cube_scene import make_env
     from opportunistic_play.planning.eval28 import object_spec
     split = json.load(open("docs/cross_object_2_8b/SPLIT_V3.json")); boxes = t.get("boxes") or None; fx = [dict(name=f"fx{i}", center=b["center"], half=b["half"], yaw=b["yaw"], mu=b["mu"]) for i, b in enumerate(boxes)] if boxes else None; cam = cam_for(t)
-    env = make_env(t["tool"], step=fx is not None, render=True, render_size=tuple(a.size), cam=cam, object_spec=object_spec(split, t["asset"]), fixtures=fx); u = env.unwrapped
+    env = make_env(t["tool"], step=fx is not None, render=True, render_size=tuple(a.size), cam=cam, object_spec=object_spec(split, t["asset"]), fixtures=fx, markers=([dict(xy=r["p_goal"])] if r["p_goal"] else None)); u = env.unwrapped
     q0 = R.from_quat(t["q_start_xyzw"]); u.set_start(np.array([*t["origin_xy"], 0.03]), np.r_[q0.as_quat()[3], q0.as_quat()[:3]], 0.0); env.reset(seed=1000 + int(t["entry_k"]))
     L = r["log"]; n = len(L["q"]); TH = Thumb(u.obj.hull, 260); g_im = TH.draw(wxyz_to_R(r["q_goal"]).as_matrix()) if r["q_goal"] else None; W, H = a.size; font = ImageFont.truetype(FONT, 22); small = ImageFont.truetype(FONT, 17)
     ok = r["success"]; fam = dict(reorientation="Reorientation", reposition="Reposition", repose="Repose")[r["family"]]; kind = (r.get("rot_kind") or "").replace("yaw90", "turn 90°").replace("yaw180", "turn 180°")
@@ -67,8 +67,7 @@ def main():
         if a.style == "force":
             Fk = L["F"][k] or {}; fr = force_overlay(fr, [(Fk.get("robot") or [None])[1:] if Fk.get("robot") else None, (Fk.get("step") or [None])[1:] if Fk.get("step") else None], cam, ImageFont.truetype(FONT, 30), env_label="fixture on object"); fr = np.asarray(Image.fromarray(fr).resize(tuple(a.size)))
         sim = Image.fromarray(fr); d = ImageDraw.Draw(sim)
-        if r["p_goal"]:
-            disc(d, r["p_goal"], 0.05, cam, sim.size, (90, 170, 255)); c_now = L["com"][k]; cp = project([c_now[0], c_now[1], 0.002], cam, sim.size); d.ellipse([cp[0] - 5, cp[1] - 5, cp[0] + 5, cp[1] + 5], fill=(255, 255, 255))
+        pass                                                                    # the goal position is a ring in the scene (make_env markers), occluded by objects like any surface marking
         bar = 64; col = 300; extra = 170 if a.style == "force" else 0; canvas = Image.new("RGB", (W + col, H + bar + extra), (18, 20, 24)); canvas.paste(sim, (0, bar)); dc = ImageDraw.Draw(canvas)
         dc.text((12, 8), cap, font=font, fill=(245, 245, 245)); eR, ep = L["eR"][k], L["ep"][k]; err = (f"orientation error {eR:.0f}°" if r["q_goal"] else "") + ("  ·  " if r["q_goal"] and r["p_goal"] else "") + (f"position error {100 * ep:.1f} cm" if r["p_goal"] else "")
         dc.text((12, 36), f"{st} · tick {k}/{n - 1} · {err}", font=small, fill=(120, 225, 150) if ok else (255, 160, 140)); y = bar + 6
@@ -76,7 +75,7 @@ def main():
             dc.text((W + 14, y), "Goal orientation", font=small, fill=(230, 230, 230)); canvas.paste(g_im, (W + 20, y + 22)); y += 290
         dc.text((W + 14, y), "Current", font=small, fill=(230, 230, 230)); canvas.paste(TH.draw(wxyz_to_R(q).as_matrix()), (W + 20, y + 22)); y += 290
         if r["p_goal"]:
-            dc.text((W + 14, y), "Blue circle: target (5 cm)", font=small, fill=(90, 170, 255))
+            dc.text((W + 14, y), "Blue ring: target (5 cm)", font=small, fill=(90, 170, 255))
         if a.style == "force":
             canvas.paste(timeline(W + col, extra, L["F"], k, L.get("dec", []), L.get("reflex", []), small), (0, H + bar))
         w.append_data(np.asarray(canvas))

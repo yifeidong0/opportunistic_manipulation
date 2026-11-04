@@ -1,6 +1,6 @@
 # Phase 2.10 results: one world model and planner for reorientation, reposition and repose across objects, held tools and fixtures
 
-Updated 2026-11-04 08:50 CET. **Status: final.** Controller frozen 01:54; official evaluation (2 × 1,440 trials, legacy 1,728) done 05:02; post-hoc runs (paired no-fixture trials, second planner seed, 400-tick budget, improvement round, one iterative official re-run) done 08:44. Run started 2026-11-03 16:54, deadline 10:54. Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Instruction: `PHASE_2_10_CLAUDE.md`. Written for a robotics researcher who has not followed the internal phases. Everything is simulation (ManiSkill 3, CPU PhysX, an xArm7 holding a rigid object as a tool). All numbers come from `results/oplay210/report_numbers.json` (`scripts/v210/report210.py`), `TABLES_210.json`, `FAILURES_210.json` and the run folders named below.
+Updated 2026-11-04 10:35 CET. **Status: final** (post-hoc 400-tick result and benchmark audit added 10:35). Controller frozen 01:54; official evaluation (2 × 1,440 trials, legacy 1,728) done 05:02; post-hoc runs (paired no-fixture trials, second planner seed, 400-tick budget, improvement round, one iterative official re-run) done 08:44. Run started 2026-11-03 16:54, deadline 10:54. Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Instruction: `PHASE_2_10_CLAUDE.md`. Written for a robotics researcher who has not followed the internal phases. Everything is simulation (ManiSkill 3, CPU PhysX, an xArm7 holding a rigid object as a tool). All numbers come from `results/oplay210/report_numbers.json` (`scripts/v210/report210.py`), `TABLES_210.json`, `FAILURES_210.json` and the run folders named below.
 
 ## Verdict
 
@@ -185,6 +185,10 @@ On the user's request to improve with the remaining time, the one candidate that
 | Reorientation / reposition / repose | 282/456, 415/459, 163/463 | 277/456, 406/459, 152/463 | 283/464, 403/464, 136/461 |
 
 Paired with the frozen controller on all 1,378 valid trials: +1.8 points [+1.2, +2.5], 25 trials only hold solves and none only the frozen controller (hold changes a trial only once the goal is nearly reached). Paired with the baseline: +3.3 points [+1, +6] (160 / 115). The gain is real but small and still 15–18 points short of the 80 % targets.
+
+**Time budget on the official matrix (post hoc, 10:14; DECISIONS 41).** The same ours + hold with 400 instead of 300 control ticks: **923/1,378 (67.0 %, 95 % 64.5–69.4)**, 63 trials gained and none lost; reorientation 301/456, reposition 428/459, repose 194/463. Every trial's first 300 ticks reproduced the 300-tick run exactly. Success by tick: 100 → 35.1 %, 200 → 53.8 %, 300 → 62.4 %, 350 → 65.1 %, 400 → 67.0 %, still rising. A sensitivity result on a seen matrix; the benchmark keeps 300 ticks.
+
+**Benchmark audit (10:30; DECISIONS 42).** Of the 640 official position goals with fixtures, the goal footprint overlaps a box in 10 (the v1 clearance test checked only hull vertices), the straight path from start to goal cuts into a box in 85 (ours 37/85, 44 %), and the goal lies close to a box in 134 (82/134, 61 %); the 384 clear ones give 236/384 (61 %). The numbers above are on this v1 matrix as frozen. A corrected matrix (`MANIFEST_official_v2.json`: goals on free table, clear of every box by max(4 cm, 0.25 × object extent), with an unobstructed straight path) is generated; it has not been evaluated.
 
 ## Videos (on the page)
 

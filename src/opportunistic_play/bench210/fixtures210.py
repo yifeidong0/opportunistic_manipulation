@@ -91,10 +91,40 @@ def _box(f, V_w, phi, cfg, sep_shift=None):
     return dict(type=f["kind"], center=[float(x) for x in c], half=[0.5 * L, 0.5 * Th, 0.5 * Hf], yaw=float(np.arctan2(np.sin(yaw), np.cos(yaw))), mu=float(f["mu"]))
 
 
-def realize(rec, V_w, cfg=None, keep_clear=()):
+def footprint(V_w):
+    """Convex outline (xy, counter-clockwise) of an object's footprint on the table from its world hull vertices."""
+    from scipy.spatial import ConvexHull
+    P = np.asarray(V_w, float)[:, :2]; return P[ConvexHull(P).vertices]
+
+
+def box_outline(b):
+    """Corners (xy) of a fixture box seen from above; yaw turns the box's x axis toward +y."""
+    hx, hy = float(b["half"][0]), float(b["half"][1]); c, s = np.cos(b["yaw"]), np.sin(b["yaw"]); P = np.array([[-hx, -hy], [hx, -hy], [hx, hy], [-hx, hy]])
+    return P @ np.array([[c, s], [-s, c]]) + np.asarray(b["center"][:2], float)
+
+
+def _seg_dist(P, a, b):
+    ab = b - a; t = np.clip((P - a) @ ab / (ab @ ab + 1e-12), 0.0, 1.0); return np.linalg.norm(P - (a + t[:, None] * ab), axis=1)
+
+
+def poly_gap(A, B):
+    """Signed gap between two convex polygons (xy rows): the distance when apart, minus the smallest separating-axis overlap when they intersect.
+    Phase 2.10 audit: the vertex-in-box test of `realize` let a thin box cross an object's footprint between two hull vertices (10 of 640 official
+    position goals with fixtures lay partly inside a box); this test sees every edge."""
+    A = np.asarray(A, float); B = np.asarray(B, float); ov = np.inf
+    for P in (A, B):
+        E = np.roll(P, -1, axis=0) - P; N = np.stack([-E[:, 1], E[:, 0]], 1); N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-12
+        a, b = A @ N.T, B @ N.T; ov = min(ov, float((np.minimum(a.max(0), b.max(0)) - np.maximum(a.min(0), b.min(0))).min()))
+    if ov > 0:
+        return -ov
+    return float(min(min(_seg_dist(P, Q[i], Q[(i + 1) % len(Q)]).min() for i in range(len(Q))) for P, Q in ((A, B), (B, A))))
+
+
+def realize(rec, V_w, cfg=None, keep_clear=(), check=None):
     """Boxes of a recipe around hull vertices V_w (world, start pose). The whole layout may be turned about the object by k * 45 deg, k = 0..7 in that
     order, when the unturned layout leaves the fixture region or touches the object (a rigid turn keeps every relative quantity of the recipe).
-    keep_clear: more vertex sets (e.g. the object at its goal) every box must clear by 5 mm. Returns (boxes, k) or (None, reasons)."""
+    keep_clear: more vertex sets (e.g. the object at its goal) every box must clear by 5 mm. check: optional callable(boxes) -> reason or None,
+    applied to each complete layout (benchmark v2 goal clearance). Returns (boxes, k) or (None, reasons)."""
     cfg = cfg or load_cfg(); why = []
     from opportunistic_play.envs.fixtures import depth
     for k in range(8):
@@ -108,6 +138,8 @@ def realize(rec, V_w, cfg=None, keep_clear=()):
             if bad:
                 break
             out.append(b)
+        if bad is None and check is not None:
+            bad = check(out)
         if bad is None:
             return out, k
         why.append(bad)

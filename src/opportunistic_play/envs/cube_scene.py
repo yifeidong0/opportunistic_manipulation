@@ -43,7 +43,8 @@ class OPlayCubeEnv(BaseEnv):
 
     def __init__(self, *args, effector="jaw", step=False, step_spec=None, object_spec=None, fixtures=None, cube_edge=CUBE_EDGE, cube_mass=CUBE_MASS,
                  cube_mu=CUBE_MU, table_mu=TABLE_MU, render_size=(640, 480), cam=None, stiffness=2000.0, damping=200.0,
-                 robot_uids=None, **kw):
+                 robot_uids=None, markers=None, **kw):
+        self.marker_specs = [dict(m) for m in (markers or [])]                   # render-only goal markers on the table: dict(xy, radius, color); no collision, built only with rendering on
         from opportunistic_play.envs.effectors import ensure_registered
         ensure_registered(effector)
         self.effector = effector
@@ -109,6 +110,15 @@ class OPlayCubeEnv(BaseEnv):
                 b = self.scene.create_actor_builder()
                 b.add_box_visual(half_size=half, material=sapien.render.RenderMaterial(base_color=[0.95, 0.95, 0.96, 1], emission=[0.45, 0.45, 0.47, 1]))
                 b.initial_pose = sapien.Pose(p=p); b.build_static(name=f"backdrop_{len(self.scene.actors)}")
+        if self.render_mode is not None:
+            for mk in getattr(self, "marker_specs", []):                        # goal position: a flat ring on the table surface, drawn by the renderer so objects occlude it
+                r = float(mk.get("radius", 0.05)); w = float(mk.get("width", 0.005)); col = list(mk.get("color", [0.15, 0.45, 0.95, 1.0])); x, y = mk["xy"]
+                qv = [0.7071068, 0.0, -0.7071068, 0.0]                         # cylinder axis (x) turned to the vertical
+                b = self.scene.create_actor_builder()
+                b.add_cylinder_visual(sapien.Pose(p=[0, 0, 0.0006], q=qv), radius=r, half_length=0.0005, material=sapien.render.RenderMaterial(base_color=col))
+                b.add_cylinder_visual(sapien.Pose(p=[0, 0, 0.0009], q=qv), radius=r - w, half_length=0.0005, material=sapien.render.RenderMaterial(base_color=[0.82, 0.82, 0.80, 1]))
+                b.add_cylinder_visual(sapien.Pose(p=[0, 0, 0.0012], q=qv), radius=0.006, half_length=0.0005, material=sapien.render.RenderMaterial(base_color=col))
+                b.initial_pose = sapien.Pose(p=[float(x), float(y), 0.0]); b.build_static(name=f"goal_marker_{len(self.scene.actors)}")
         self._build_object(mat(self.cube_mu))
 
     def _build_object(self, material):

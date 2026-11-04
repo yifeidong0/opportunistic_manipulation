@@ -141,7 +141,7 @@ def main():
         f = out / f"{i}.json"
         if f.exists():
             continue
-        t = dict(T[i], seed=a.seed); r = run_trial(t, C, wm, pom, out, a.max_actions, a.video_every, a.record); r["manifest_sha"] = M["sha256"]; r["ctrl_cfg"] = C; atomic_json(r, f)
+        t = dict(T[i], seed=a.seed); r = run_trial(t, C, wm, pom, out, a.max_actions, a.video_every, a.record); r["manifest_sha"] = M["sha256"]; r["max_actions"] = a.max_actions; r["ctrl_cfg"] = C; atomic_json(r, f)
         print(f"[eval210 {a.ctrl}] {i} {t['family']} {t.get('rot_kind')} nfix={t['n_fix']} ok={r['success']} inv={r['invalid_start']} eR={r['eR_final']:.0f} ep={100*r['ep_final']:.1f}cm n={r['n_actions']} reason={r['reason']} {r['wall_s']:.0f}s", flush=True)
 
 

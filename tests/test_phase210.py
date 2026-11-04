@@ -46,17 +46,19 @@ def test_fixture_recipes_bins_and_disjoint():
 
 def test_manifests_respect_firewall():
     S = splits()
-    dev = json.loads((D / "MANIFEST_dev.json").read_text()); ood_h = {r["hash"] for r in S["fixtures"]["ood"]}; val_h = {r["hash"] for r in S["fixtures"]["val"]}
-    for c in dev["cells"].values():
-        for t in c["trials"]:
-            assert t["asset"] not in S["targets"]["test"] and t["tool"] in S["tools"]["train"] and t["recipe"] not in ood_h and t["recipe"] not in val_h and t["n_fix"] <= 2
-            if t["asset"] in S["targets"]["train"]:
-                assert t["entry_k"] >= 16
-    off = json.loads((D / "MANIFEST_official.json").read_text())
-    for c in off["cells"].values():
-        for t in c["trials"]:
-            assert t["n_fix"] <= 2 and t["entry_k"] < 16
-            assert (t["recipe"] in ood_h) == (c["fixtures"] == "ood") and (t["recipe"] in val_h) == (c["fixtures"] == "id")
+    ood_h = {r["hash"] for r in S["fixtures"]["ood"]}; val_h = {r["hash"] for r in S["fixtures"]["val"]}
+    for v in ("", "_v2"):
+        dev = json.loads((D / f"MANIFEST_dev{v}.json").read_text())
+        for c in dev["cells"].values():
+            for t in c["trials"]:
+                assert t["asset"] not in S["targets"]["test"] and t["tool"] in S["tools"]["train"] and t["recipe"] not in ood_h and t["recipe"] not in val_h and t["n_fix"] <= 2
+                if t["asset"] in S["targets"]["train"]:
+                    assert t["entry_k"] >= 16
+        off = json.loads((D / f"MANIFEST_official{v}.json").read_text())
+        for c in off["cells"].values():
+            for t in c["trials"]:
+                assert t["n_fix"] <= 2 and t["entry_k"] < 16
+                assert (t["recipe"] in ood_h) == (c["fixtures"] == "ood") and (t["recipe"] in val_h) == (c["fixtures"] == "id")
 
 
 def test_goal_gate():
@@ -100,3 +102,42 @@ def test_masked_planner_equals_phase29_on_rotation_goals():
         cands = pl._filters(pl._propose28(m, agg, Rg, wxyz_to_R(m["q"]), 24 + 12), m, Rg, 24); J, _, _ = pl._score28(cands, m, agg, modes, Rg, 0); out.append((len(cands), np.asarray(J))); u.set_state_dict(st)
     env.close()
     assert out[0][0] == out[1][0] and np.allclose(out[0][1], out[1][1], atol=1e-6)
+
+
+def test_poly_gap_sees_thin_box_between_hull_vertices():
+    """Regression (2026-11-04 audit): a 2 cm rail across the middle of a 20 x 10 cm footprint has no footprint vertex inside it, so the v1
+    vertex-in-box test passed it; the polygon gap must report the overlap."""
+    from opportunistic_play.bench210.fixtures210 import box_outline, footprint, poly_gap
+    from opportunistic_play.envs.fixtures import depth
+    V = np.array([[x, y, z] for x in (-0.10, 0.10) for y in (-0.05, 0.05) for z in (0.0, 0.05)]); rail = dict(center=[0.0, 0.0, 0.02], half=[0.01, 0.20, 0.02], yaw=0.0)
+    assert depth(V, dict(rail, half=np.asarray(rail["half"]) + 0.005)).max() == 0                       # the v1 check misses it
+    assert poly_gap(footprint(V), box_outline(rail)) < -0.005
+    far = dict(rail, center=[0.16, 0.0, 0.02]); assert abs(poly_gap(footprint(V), box_outline(far)) - 0.05) < 1e-9
+    turned = dict(center=[0.0, 0.12, 0.02], half=[0.05, 0.01, 0.02], yaw=np.pi / 2)                       # 2 cm x 10 cm box turned upright, 7 cm above the footprint
+    assert abs(poly_gap(footprint(V), box_outline(turned)) - 0.02) < 1e-9
+
+
+def test_manifest_v2_goals_clear_fixtures():
+    """Benchmark v2: every position goal with fixtures has its footprint clear of every box by max(4 cm, 0.25 x extent), a free 5 cm success disc
+    and a straight start-to-goal sweep that cuts into no box; no start or goal footprint overlaps a box."""
+    from opportunistic_play.bench210.fixtures210 import box_outline, footprint, poly_gap
+    from opportunistic_play.envs.scenes29 import world_hull
+    import sys
+    sys.path.insert(0, "scripts/v210"); from make_manifest import V2, hull
+    for name in ("official_v2", "dev_v2"):
+        M = json.loads((D / f"MANIFEST_{name}.json").read_text()); n = 0
+        for c in M["cells"].values():
+            for t in c["trials"]:
+                if not t.get("boxes"):
+                    continue
+                V, com_b = hull(t["asset"]); Rs = R.from_quat(t["q_start_xyzw"]); xy = np.array(t["origin_xy"]); d = np.array(t["d_goal"] or [0.0, 0.0])
+                Rg = R.from_rotvec(t["rotvec_goal_w"]) * Rs if t["rotvec_goal_w"] else Rs; Fs = footprint(world_hull(V, Rs, xy)); Fg = footprint(world_hull(V, Rg, xy + d))
+                O = [box_outline(b) for b in t["boxes"]]; assert min(min(poly_gap(Fs, o), poly_gap(Fg, o)) for o in O) >= V2["start_gap"] - 1e-9, t["id"]
+                if t["family"] == "reorientation":
+                    continue
+                g = (Rs.apply(com_b) + np.r_[xy, 0])[:2] + d; a = np.linspace(0, 2 * np.pi, 24, endpoint=False); disc = g + 0.05 * np.stack([np.cos(a), np.sin(a)], 1)
+                gap = max(V2["goal_gap"], V2["goal_gap_ext"] * float(np.ptp(Fs, axis=0).max())); sweep = footprint(np.r_[Fs, Fs + d, Fg])
+                for o in O:
+                    assert poly_gap(Fg, o) >= gap - 1e-9 and poly_gap(disc, o) >= 0 and poly_gap(sweep, o) >= V2["corridor_gap"] - 1e-9, t["id"]
+                n += 1
+        assert n > 0

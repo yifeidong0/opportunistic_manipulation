@@ -1,6 +1,12 @@
 # Phase 2.10 handoff
 
-Updated 2026-11-04 08:55 CET. **Status: final.** Official result locked 05:02 (frozen controller 835/1,378, 60.6 %); iterative re-run with hold 860/1,378 (62.4 %); all videos and the page published. A last post-hoc development candidate (ours_hpa, progress abort) may still be running (started 16:54, deadline 2026-11-04 10:54). Read `PLAN_210.md`, then `PHASE_2_10_RESULTS.md` (live), `DECISIONS_210.md`, `RUN_LOG_210.md`.
+Updated 2026-11-04 10:35 CET. **Status: final; follow-up awaiting user approval.** Official result locked 05:02 (frozen controller 835/1,378, 60.6 %); iterative re-run with hold 860/1,378 (62.4 %); post-hoc 400-tick run of hold 923/1,378 (67.0 %). Follow-up from the user's 10:00 review (DECISIONS 42): the goal position is now a ring rendered in the scene and the same-trial reels carry the orientation sidebar (code done, single-episode tests checked, page videos not yet re-rendered); benchmark v2 manifests with goals clear of fixtures are generated (`MANIFEST_official_v2.json`, `MANIFEST_dev_v2.json`). **Do not start the v2 re-run without the user's approval.** If approved:
+
+    bash scripts/v210/snap.sh v2                                                      # source snapshot for the jobs
+    python scripts/v210/jobs.py --ctrl ours_hold base29 --manifest official_v2 --max-actions 500 --name v2 --snap v2 --interleave
+    scripts/guard/launch.sh q210_v2 1G -- python scripts/guard/queue.py jobs/p210_v2.txt --parallel 16 --global-prefix p210 --min-free-gb 6
+    # resume after a crash: re-run the same jobs.py line (lists only trials missing on disk), then the same queue line
+    # records: results/oplay210/eval/<ctrl>/official_v2_t500/<id>.json
 
 ## Where things are
 
@@ -15,7 +21,7 @@ Updated 2026-11-04 08:55 CET. **Status: final.** Official result locked 05:02 (f
 | Trial records | `results/oplay210/eval/<controller>/<manifest>/<trial id>.json` (one atomic file per trial) |
 | Play data (RQ2) | `results/oplay210/play/{A1,B1,C1,D1}/<object>/042_adjustable_wrench/ds`, validation `results/oplay210/play/val7` |
 | Transfer archive | `results/oplay210/lib/archive.npz` (`scripts/v210/build_archive.py`) |
-| Tests | `python -m pytest tests/test_phase210.py` (6 pass) |
+| Tests | `python -m pytest tests/test_phase210.py` (8 pass) |
 
 ## Resume after a crash or reboot (everything is rebuilt from files on disk)
 
