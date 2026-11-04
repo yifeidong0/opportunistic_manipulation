@@ -31,6 +31,7 @@ DEG_PER_M = 600.0
 class MPC210(MPC29):
     def set_goal(self, goal):
         self.goal = goal; self.p_goal = None if goal.p is None else [float(goal.p[0]), float(goal.p[1])]; self.mask_R = goal.R is not None
+        self.dpm = float(getattr(goal, "deg_per_m", DEG_PER_M))                # deg per metre of position error: 600 (5 cm) in 2.10, 1000 (3 cm) in 2.10b
 
     def reset(self):
         super().reset(); self.rej = dict(sweep=0, seen=0)
@@ -40,7 +41,7 @@ class MPC210(MPC29):
         ht = float(self.c.get("hold_tol", 0.0))
         if ht > 0 and getattr(self, "goal", None) is not None:                 # inside hold_tol x the task tolerance in every masked part: stop and let the object come to rest
             Rc = wxyz_to_R(m["q"]); eR, ep = self.goal.errors(self._com(m, Rc), Rc)
-            if eR <= ht * 30.0 and ep <= ht * 0.05:
+            if eR <= ht * float(getattr(self.goal, "tol_deg", 30.0)) and ep <= ht * float(getattr(self.goal, "tol_m", 0.05)):
                 if self.intent is not None:
                     self.stats["holds"] = self.stats.get("holds", 0) + 1
                 self.intent = None; E = int(self.c["execute"]); return np.zeros((E, 7), np.float32), dict(J=0.0, th_pred=None, disagreement=0.0)
@@ -54,7 +55,7 @@ class MPC210(MPC29):
     def _pos_err_deg(self, com_xy, w=1.0):
         if self.p_goal is None:
             return 0.0 * np.asarray(com_xy)[..., 0]
-        return w * DEG_PER_M * np.linalg.norm(np.asarray(com_xy)[..., :2] - np.asarray(self.p_goal, float), axis=-1)
+        return w * getattr(self, "dpm", DEG_PER_M) * np.linalg.norm(np.asarray(com_xy)[..., :2] - np.asarray(self.p_goal, float), axis=-1)
 
     def _pw(self, m=None):
         """Weight of the position part in the scores. seq_rot (joint goals only): while the measured orientation error is above 0.8 x tolerance the
@@ -107,7 +108,7 @@ class MPC210(MPC29):
         rho = max(0.5 * float(self.obj.size), 0.02)
         tw = np.concatenate([f_w, np.cross(r_w, f_w) / rho], 1)                                    # quasi-static twist direction of each push: (force, moment / radius of gyration)
         ang = float(np.linalg.norm(rv)); dn = float(np.linalg.norm(d))
-        want = np.concatenate([np.r_[d / max(dn, 1e-9), 0.0] * min(1.0, DEG_PER_M * dn / 30.0), rv / max(ang, 1e-9) * min(1.0, np.degrees(ang) / 30.0)])
+        want = np.concatenate([np.r_[d / max(dn, 1e-9), 0.0] * min(1.0, getattr(self, "dpm", DEG_PER_M) * dn / 30.0), rv / max(ang, 1e-9) * min(1.0, np.degrees(ang) / 30.0)])
         if np.linalg.norm(want) < 1e-6:
             return pool
         sc = (tw @ want) / (np.linalg.norm(tw, axis=1) * np.linalg.norm(want) + 1e-9) + rng.normal(0, 0.05, n)

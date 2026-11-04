@@ -26,6 +26,14 @@ DEG_PER_M = TOL_DEG / TOL_M                    # 600: one tolerance of position 
 class GoalSpec:
     p: np.ndarray | None = None
     R: R | None = None
+    tol_deg: float = TOL_DEG                     # Phase 2.10b (2026-11-04): tolerances travel with the goal (2.10b: 30 deg / 3 cm); defaults = Phase 2.10
+    tol_m: float = TOL_M
+    tol2_deg: float = TOL2_DEG
+    tol2_m: float = TOL2_M
+
+    @property
+    def deg_per_m(self):
+        return self.tol_deg / self.tol_m
 
     @property
     def mask_p(self):
@@ -42,10 +50,10 @@ class GoalSpec:
         return eR, ep
 
     def scalar(self, com, Rc):
-        eR, ep = self.errors(com, Rc); return eR + DEG_PER_M * ep
+        eR, ep = self.errors(com, Rc); return eR + self.deg_per_m * ep
 
-    def within(self, com, Rc, tol_deg=TOL_DEG, tol_m=TOL_M):
-        eR, ep = self.errors(com, Rc); return (eR <= tol_deg) and (ep <= tol_m)
+    def within(self, com, Rc, tol_deg=None, tol_m=None):
+        eR, ep = self.errors(com, Rc); return (eR <= (self.tol_deg if tol_deg is None else tol_deg)) and (ep <= (self.tol_m if tol_m is None else tol_m))
 
 
 def at_rest(m):
@@ -65,7 +73,7 @@ class Gate:
     def update(self, n_act, com, Rc, m, contacted):
         ok_state = supported(m) and at_rest(m) and contacted
         self.h1 = self.h1 + 1 if (ok_state and self.g.within(com, Rc)) else 0
-        self.h2 = self.h2 + 1 if (ok_state and self.g.within(com, Rc, TOL2_DEG, TOL2_M)) else 0
+        self.h2 = self.h2 + 1 if (ok_state and self.g.within(com, Rc, self.g.tol2_deg, self.g.tol2_m)) else 0
         free = ok_state and not any(c["pair"] == "robot" for c in m["contacts"])            # secondary: holds with the tool off the object
         self.h1_free = self.h1_free + 1 if (free and self.g.within(com, Rc)) else 0
         if self.h1 >= HOLD and self.t1 is None:

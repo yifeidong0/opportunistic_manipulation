@@ -25,6 +25,7 @@ from opportunistic_play.envs.robot_controller import DT, MedianReflex, SafetyMon
 from opportunistic_play.planning.eval28 import object_spec, settle
 
 CTRL = Path(__file__).resolve().parents[3] / "docs" / "cross_effector_wm_2_10" / "CONTROLLERS.json"
+CTRL_210B = Path(__file__).resolve().parents[3] / "docs" / "cross_effector_wm_2_11" / "CONTROLLERS_210B.json"   # Phase 2.10b registry, looked up first
 TB = Path(__file__).resolve().parents[3] / "docs" / "cross_object_2_8b" / "SPLIT_V3.json"
 
 
@@ -53,7 +54,8 @@ def forces(m):
 
 
 def load_ctrl(name):
-    C = json.loads(CTRL.read_text())[name]; wm = pom = None
+    reg = json.loads(CTRL_210B.read_text()) if CTRL_210B.exists() else {}
+    C = dict(reg[name]) if name in reg else json.loads(CTRL.read_text())[name]; wm = pom = None
     if C.get("om"):
         from opportunistic_play.models.pom28 import POM
         if (Path(C["om"]) / "om.pt").exists():
@@ -67,7 +69,10 @@ def load_ctrl(name):
     return C, wm, pom
 
 
-def run_trial(t, C, wm, pom, out_dir, max_actions=300, video_every=0, record=False, cam=None, render_size=None):
+def run_trial(t, C, wm, pom, out_dir, max_actions=300, video_every=0, record=False, cam=None, render_size=None, post_success=12):
+    """post_success: control ticks run after the validated success before stopping; 12 in Phase 2.10, 0 (stop at once) in Phase 2.10b. A trial may
+    give an absolute goal (q_goal_xyzw, p_goal_xy; Phase 2.10b stable random goals) instead of one relative to the settled start, and its own
+    tolerances (tol_deg, tol_m, tol2_deg, tol2_m)."""
     from opportunistic_play.planning.mpc28 import make_planner
     split = json.loads(TB.read_text()); boxes = t.get("boxes") or None; fx = [dict(name=f"fx{i}", center=b["center"], half=b["half"], yaw=b["yaw"], mu=b["mu"]) for i, b in enumerate(boxes)] if boxes else None
     kw = {"cam": cam} if cam is not None else {}
@@ -80,7 +85,12 @@ def run_trial(t, C, wm, pom, out_dir, max_actions=300, video_every=0, record=Fal
     q0 = R.from_quat(t["q_start_xyzw"]); u.set_start(np.array([*t["origin_xy"], 0.03]), R_to_wxyz(q0), 0.0); env.reset(seed=1000 + int(t["entry_k"]))
     settled, n_settle = settle(env, u); m = u.measure(); Rs = wxyz_to_R(m["q"]); com_b = np.asarray(obj.hull.center_mass, float); com = lambda m_: np.asarray(m_["p"], float) + wxyz_to_R(m_["q"]).apply(com_b)
     c0 = com(m); R_goal = (R.from_rotvec(t["rotvec_goal_w"]) * Rs) if t.get("rotvec_goal_w") is not None else None; p_goal = (c0[:2] + np.asarray(t["d_goal"], float)) if t.get("d_goal") is not None else None
-    goal = GoalSpec(p=p_goal, R=R_goal); eR0, ep0 = goal.errors(c0, Rs)
+    if t.get("q_goal_xyzw") is not None:
+        R_goal = R.from_quat(t["q_goal_xyzw"])
+    if t.get("p_goal_xy") is not None:
+        p_goal = np.asarray(t["p_goal_xy"], float)
+    tol = {k: float(t[k]) for k in ("tol_deg", "tol_m", "tol2_deg", "tol2_m") if t.get(k) is not None}
+    goal = GoalSpec(p=p_goal, R=R_goal, **tol); eR0, ep0 = goal.errors(c0, Rs)
     plcfg = dict(C["planner"], mpc210=True, fixture_set=True); seed = int(t.get("seed", 0))
     pl = make_planner(C["policy"], env, u, g, obj, t["tool"], wm, None, plcfg, rng=np.random.default_rng(int.from_bytes(t["id"].encode(), "little") % (2 ** 31) + seed), mask=mask, record=record, pom=pom)
     pl.set_goal(goal); pl.cf = None; pl.traj = None; pl.reset(); safety = SafetyMonitor(); safety.reset(); agg = aggregate_pairs(m); modes, _ = label_modes(None, agg, m["w"], DT); prev = agg
@@ -111,15 +121,15 @@ def run_trial(t, C, wm, pom, out_dir, max_actions=300, video_every=0, record=Fal
             if video_every and n_act % video_every == 0:
                 im = env.render(); im = im[0].cpu().numpy() if torch.is_tensor(im) else np.asarray(im); frames.append(np.asarray(im)[..., :3].copy())
             reason = safety.check(m)
-            if reason or n_act >= max_actions:
+            if reason or n_act >= max_actions or (post_success == 0 and gate.t1 is not None):
                 break
-        if reason or (gate.t1 is not None and n_act - gate.t1 >= 12):
+        if reason or (gate.t1 is not None and n_act - gate.t1 >= post_success):
             break
     invalid = invalid_start(settled, drifted, goal.mask_R, eR0, goal.mask_p, ep0)
     eRa, epa = np.array(log["eR"]), np.array(log["ep"])
     res = dict(id=t["id"], asset=t["asset"], tool=t["tool"], family=t["family"], rot_kind=t.get("rot_kind"), direction=t.get("direction"), n_fix=t["n_fix"], recipe=t.get("recipe"), ctrl=C.get("name"),
                settled=bool(settled), n_settle=n_settle, drifted=drifted, invalid_start=bool(invalid), eR0=eR0, ep0=ep0, success=gate.t1 is not None, success_strict=gate.t2 is not None, success_free=gate.t1_free is not None,
-               t_success=gate.t1, eR_final=float(eRa[-1]), ep_final=float(epa[-1]), best=float((eRa * goal.mask_R + DEG_PER_M * epa * goal.mask_p).min()), n_actions=n_act, reason=reason, first_contact=first_contact,
+               t_success=gate.t1, eR_final=float(eRa[-1]), ep_final=float(epa[-1]), best=float((eRa * goal.mask_R + goal.deg_per_m * epa * goal.mask_p).min()), n_actions=n_act, reason=reason, first_contact=first_contact,
                contact_ticks=contact_ticks, env_ticks=env_ticks, peak_force=peak_f, n_reflex=len(log["reflex"]), plan_ms=float(1000 * np.mean(plan_time)) if plan_time else 0.0, n_decisions=getattr(pl, "n_decisions", None),
                stats={k: v for k, v in (getattr(pl, "stats", None) or {}).items() if k not in ("log", "miss", "shadow")}, q_goal=(R_to_wxyz(R_goal).tolist() if R_goal is not None else None), p_goal=(p_goal.tolist() if p_goal is not None else None),
                wall_s=time.time() - t_wall, log=log, video_every=video_every)
