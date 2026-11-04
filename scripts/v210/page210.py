@@ -142,6 +142,7 @@ body = f"""
 {section("Exploration at equal interaction budgets (RQ2)", "<p>" + e(N.get("play_caption", "")) + "</p>" + fig("rq2") + video("play", V.get("play", "")))}
 {section("Fixtures: help or obstruction (RQ5)", "<p>" + e(N.get("fixture_caption", "")) + "</p>" + fig("fixtures") + video("fixpairs", V.get("fixpairs", "")))}
 {section("Phase 2.8/2.9 benchmark, unchanged", legacy())}
+{section("Stability and attempts after the official run (development data, post hoc)", N.get("posthoc_html", ""))}
 <section><h2>Limits and next steps</h2>{N.get("limits_html", "")}</section>
 <footer><h2>Provenance</h2><p>Branch <code>nov_3_cross_fixture_2_10</code>; frozen controller <code>docs/cross_effector_wm_2_10/FROZEN_210.json</code>; splits sha {SP['sha256'][:12]}; official manifest sha {M['sha256'][:12]}. Trial records <code>results/oplay210/eval/&lt;controller&gt;/&lt;manifest&gt;/</code>, legacy <code>results/oplay210/legacyA/</code>. Videos are exact replays of logged joint and object states of counted trials (<code>scripts/v210/render210.py</code>, <code>reel210.py</code>, <code>videos210.py</code>); selection rules in those scripts, fixed before the official run. Report <code>docs/cross_effector_wm_2_10/PHASE_2_10_RESULTS.md</code>. Built {time.strftime('%Y-%m-%d %H:%M %Z')} by <code>scripts/v210/page210.py</code>.</p></footer>
 """
