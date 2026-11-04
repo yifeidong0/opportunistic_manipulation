@@ -3,7 +3,7 @@
 # orientation sidebar on the same-trial reels (same counted records, same selection files), assemble the mosaics, compress the page assets; then start
 # the approved benchmark v2 re-run (ours_hold + base29 on official_v2, 500 control ticks, frozen controller code). Safe to re-run after a crash:
 # finished videos are skipped (atomic writes), and the evaluation job list is rebuilt from the trial files on disk.
-#   scripts/guard/launch.sh x210_redo 1G -- bash scripts/v210/redo_videos.sh
+#   scripts/guard/launch.sh x210_redo 4G -- bash scripts/v210/redo_videos.sh   (4G: the 9-panel ffmpeg mosaic was OOM-killed under 1G)
 cd "$(dirname "$0")/../.."; source $HOME/miniconda3/etc/profile.d/conda.sh; conda activate opman
 export OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json; S=results/oplay210/snap/v2/src; E="env PYTHONPATH=$S OPLAY_SPLIT=$OPLAY_SPLIT"; C=results/oplay210/clips
 [ -d $S ] || { echo "missing snapshot $S"; exit 1; }
@@ -23,7 +23,7 @@ done
 echo "$(date +%T) $(wc -l < $J) render jobs"
 rm -f $J.done; [ -s $J ] && python scripts/guard/queue.py $J --parallel 6 --global-prefix x210v --min-free-gb 6
 for c in ours base29; do
-  [ $(ls $C/mosaic_$c/panel_[0-8].mp4 2>/dev/null | wc -l) -ge 9 ] && { [ -f $C/mosaic_$c/mosaic.mp4 ] || python scripts/v210/reel210.py mosaic --out $C/mosaic_$c; }
+  [ $(ls $C/mosaic_$c/panel_[0-8].mp4 2>/dev/null | wc -l) -ge 9 ] && { [ -s $C/mosaic_$c/mosaic.mp4 ] && [ $(stat -c %s $C/mosaic_$c/mosaic.mp4) -gt 100000 ] || python scripts/v210/reel210.py mosaic --out $C/mosaic_$c; }
 done
 bash scripts/v210/assets210.sh
 echo "$(date +%T) videos done"

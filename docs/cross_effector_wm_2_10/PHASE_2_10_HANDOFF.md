@@ -2,7 +2,7 @@
 
 Updated 2026-11-04 10:55 CET. **Status: final; approved follow-up running (video re-render, then benchmark v2 re-run).** Official result locked 05:02 (frozen controller 835/1,378, 60.6 %); iterative re-run with hold 860/1,378 (62.4 %); post-hoc 400-tick run of hold 923/1,378 (67.0 %). Follow-up from the user's 10:00 review (DECISIONS 42): the goal position is now a ring rendered in the scene and the same-trial reels carry the orientation sidebar (code done, single-episode tests checked, page videos not yet re-rendered); benchmark v2 manifests with goals clear of fixtures are generated (`MANIFEST_official_v2.json`, `MANIFEST_dev_v2.json`). **Approved 10:50 (DECISIONS 43): videos first, then the v2 re-run (ours_hold + base29, 500 ticks), chained in one resumable script.** Resume after a crash (re-renders only missing videos, then rebuilds the evaluation job list from trial files on disk):
 
-    scripts/guard/launch.sh x210_redo 1G -- bash scripts/v210/redo_videos.sh
+    scripts/guard/launch.sh x210_redo 4G -- bash scripts/v210/redo_videos.sh
     # if the videos are done and only the evaluation needs resuming:
     python scripts/v210/jobs.py --ctrl ours_hold base29 --manifest official_v2 --max-actions 500 --name v2 --snap frozen --interleave
     rm -f jobs/p210_v2.txt.done; scripts/guard/launch.sh q210_v2 1G -- python scripts/guard/queue.py jobs/p210_v2.txt --parallel 18 --global-prefix p210 --min-free-gb 6
