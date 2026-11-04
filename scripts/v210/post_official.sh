@@ -21,16 +21,18 @@ python scripts/v210/jobs.py --ctrl ours base29 --manifest dev --name devseed1 --
 scripts/guard/launch.sh q210_offnf 1G -- python scripts/guard/queue.py jobs/p210_offnf.txt --parallel 12 --global-prefix p210 --min-free-gb 6
 scripts/guard/launch.sh q210_devseed1 1G -- python scripts/guard/queue.py jobs/p210_devseed1.txt --parallel 12 --global-prefix p210 --min-free-gb 6
 E="env PYTHONPATH=results/oplay210/snap/frozen/src OPLAY_SPLIT=$OPLAY_SPLIT"
+J=jobs/p210_render.txt; : > $J                                                   # every render through one queue, at most 6 at a time (memory)
 for c in ours base29; do
   O=results/oplay210/clips/mosaic_$c; python scripts/v210/reel210.py select --ctrl $c --manifest official --layout official --out $O
   M=$([ $c = ours ] && echo "Ours (frozen Phase 2.10)" || echo "Baseline: Phase 2.9 controller + goal interface")
-  for i in 0 1 2 3 4 5 6 7 8; do [ -f $O/panel_$i.mp4 ] || scripts/guard/launch.sh x210_mos_${c}_$i 3G -- $E python scripts/v210/reel210.py panel --out $O --i $i --method "$M"; done
+  for i in 0 1 2 3 4 5 6 7 8; do [ -f $O/panel_$i.mp4 ] || echo "x210r_mos_${c}_$i 3G -- $E python scripts/v210/reel210.py panel --out $O --i $i --method '$M'" >> $J; done
 done
 for f in reorientation reposition repose; do
-  O=results/oplay210/clips/pairs_$f; [ -f $O/pairs.mp4 ] || scripts/guard/launch.sh x210_pairs_$f 3G -- $E python scripts/v210/reel210.py pairs --ctrl ours --ref base29 --manifest official --family $f --out $O --method "Ours (frozen Phase 2.10)" --ref-name "Baseline (Phase 2.9 + goal interface)"
+  O=results/oplay210/clips/pairs_$f; [ -f $O/pairs.mp4 ] || echo "x210r_pairs_$f 3G -- $E python scripts/v210/reel210.py pairs --ctrl ours --ref base29 --manifest official --family $f --out $O --method 'Ours (frozen Phase 2.10)' --ref-name 'Baseline (Phase 2.9 + goal interface)'" >> $J
 done
 python scripts/v210/videos210.py select --ctrl ours
-scripts/guard/launch.sh x210_2x3 4G -- bash -c "$E python scripts/v210/videos210.py render && python scripts/v210/videos210.py assemble"
+echo "x210r_2x3 4G -- bash -c '$E python scripts/v210/videos210.py render && python scripts/v210/videos210.py assemble'" >> $J
+rm -f $J.done; scripts/guard/launch.sh q210_render 1G -- python scripts/guard/queue.py $J --parallel 6 --global-prefix x210r --min-free-gb 6
 # mosaics when their panels exist
 for c in ours base29; do
   O=results/oplay210/clips/mosaic_$c
