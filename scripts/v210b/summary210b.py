@@ -1,0 +1,83 @@
+"""Phase 2.10b result tables from trial records -> results/oplay210b/summary.json (+ HTML snippets for the page). Counts over trials valid by the
+controller-free check; partial runs are labelled with their denominators; paired comparisons use only trials both runs finished.
+  python scripts/v210b/summary210b.py"""
+import json
+from pathlib import Path
+
+import numpy as np
+
+E = Path("results/oplay210b/eval"); D = Path("docs/cross_effector_wm_2_11"); OUT = Path("results/oplay210b/summary.json")
+NAMES = {"ours210": "M0 · Phase 2.10 controller (24 scored, original order)", "ours210_k48": "M1 · 48 scored proposals", "m2_geo": "M2 · 256 cheap → distance pre-rank → 24",
+         "m2r_rand": "control · 256 cheap → random order → 24", "m3_val": "M3 · 256 cheap → V pre-rank → 24", "m4_term": "M4 · original + terminal V", "m5_both": "M5 · V pre-rank + terminal V"}
+
+
+def validity(man):
+    f = D / f"VALIDITY_210B_{man}.json"; return json.loads(f.read_text())["trials"] if f.exists() else {}
+
+
+def load(ctrl, sub, cap=None):
+    man = sub.split("_t")[0]; V = validity(man); out = {}
+    for f in sorted((E / ctrl / sub).glob("*.json")):
+        r = json.loads(f.read_text())
+        if V and not V.get(r["id"], {}).get("valid", True):
+            continue
+        ok = bool(r["success"]) and (cap is None or (r["t_success"] or 10 ** 9) <= cap)
+        out[r["id"]] = dict(ok=ok, fam=r["family"], fix=r["n_fix"] > 0, id=r["id"], wall=r["wall_s"], plan=r["plan_ms"], n=min(r["n_actions"], cap or 10 ** 9), t=r["t_success"] if ok else None, reason=r["reason"])
+    return out
+
+
+def wilson(k, n, z=1.96):
+    if not n:
+        return [None, None]
+    p = k / n; d = 1 + z * z / n; c = (p + z * z / (2 * n)) / d; h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d; return [round(100 * (c - h), 1), round(100 * (c + h), 1)]
+
+
+def rate(rows):
+    k = sum(r["ok"] for r in rows); n = len(rows); return dict(k=int(k), n=n, pct=round(100 * k / n, 1) if n else None, ci=wilson(k, n))
+
+
+def paired(A, B, seed=0):
+    ids = sorted(set(A) & set(B)); d = np.array([float(A[i]["ok"]) - float(B[i]["ok"]) for i in ids])
+    if not len(d):
+        return None
+    bs = [np.mean(np.random.default_rng(seed + b).choice(d, len(d))) for b in range(2000)]
+    return dict(n=len(ids), pts=round(100 * float(d.mean()), 1), ci=[round(100 * float(np.percentile(bs, 2.5)), 1), round(100 * float(np.percentile(bs, 97.5)), 1)], only_a=int((d > 0).sum()), only_b=int((d < 0).sum()))
+
+
+def groups_dev(rows):
+    G = dict(all=rows, ID=[r for r in rows if r["id"].split("_")[1] == "id"], OOD=[r for r in rows if r["id"].split("_")[1] == "ood"], fixture=[r for r in rows if r["fix"]], no_fixture=[r for r in rows if not r["fix"]])
+    for f in ("reorientation", "reposition", "repose"):
+        G[f] = [r for r in rows if r["fam"] == f]
+    return G
+
+
+def h2_dev():
+    m0 = load("ours210", "dev_t800", cap=600); out = {}
+    for c in ("ours210", "ours210_k48", "m2r_rand", "m2_geo", "m3_val", "m4_term", "m5_both"):
+        R_ = m0 if c == "ours210" else load(c, "dev_t600")
+        if not R_:
+            continue
+        rows = list(R_.values()); out[c] = dict(name=NAMES[c], n=len(rows), sr={g: rate(v) for g, v in groups_dev(rows).items()}, vs_m0=(paired(R_, m0) if c != "ours210" else None),
+                                               vs_m2=(paired(R_, load("m2_geo", "dev_t600")) if c in ("m3_val", "m5_both") else None), plan_ms=round(float(np.mean([r["plan"] for r in rows])), 0), wall_s=round(float(np.mean([r["wall"] for r in rows])), 1))
+    return out
+
+
+def h2_html(T):
+    if len(T) < 2:
+        return None
+    rows = "".join(f"<tr><td>{v['name']}</td><td>{v['n']}{' (partial)' if v['n'] < 144 else ''}</td><td>{v['sr']['all']['k']}/{v['sr']['all']['n']} ({v['sr']['all']['pct']} %)</td><td>{v['sr']['ID']['pct']} %</td><td>{v['sr']['OOD']['pct']} %</td><td>{v['sr']['repose']['pct']} %</td><td>{v['sr']['fixture']['pct']} %</td>"
+                   f"<td>{(str(v['vs_m0']['pts']) + ' [' + str(v['vs_m0']['ci'][0]) + ', ' + str(v['vs_m0']['ci'][1]) + '] (' + str(v['vs_m0']['only_a']) + '/' + str(v['vs_m0']['only_b']) + ')') if v['vs_m0'] else '–'}</td><td>{v['plan_ms']:.0f}</td></tr>" for v in T.values())
+    return ("<h3>Closed-loop comparison of proposal rankers (development panel, 600 ticks, 24 scored proposals unless stated)</h3><div class='tw'><table><tr><th>Planner</th><th>trials</th><th>success</th><th>ID</th><th>OOD</th><th>repose</th><th>with fixture</th><th>paired points vs M0 [95 % CI] (only this / only M0)</th><th>planning ms / call</th></tr>"
+            + rows + "</table></div><p class='cap'>Every planner uses the same world model (c5w), outcome model and execution; M2, M3 and the random control draw a pool of 256 cheap proposals and differ only in the order in which proposals reach the inverse-kinematics filter that keeps 24. Paired differences are over trials both runs finished. Development panel only; nothing here is an official result.</p>")
+
+
+def main():
+    S = json.loads(OUT.read_text()) if OUT.exists() else {}
+    S["h2_dev"] = h2_dev(); S["h2_html"] = h2_html(S["h2_dev"])
+    tmp = OUT.with_suffix(".tmp"); tmp.write_text(json.dumps(S, indent=1)); tmp.replace(OUT)
+    for c, v in S["h2_dev"].items():
+        print(c, v["n"], v["sr"]["all"]["pct"], v["vs_m0"], v["plan_ms"])
+
+
+if __name__ == "__main__":
+    main()

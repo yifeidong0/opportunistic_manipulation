@@ -58,7 +58,9 @@ for gi, (f, i, sc, spec, tool) in enumerate(G):
         for n, j in enumerate(J):
             Q = z[f"{j}/cube_q"]; Rt = R.from_quat(Q[:, [1, 2, 3, 0]]); Ct = z[f"{j}/cube_p"] + Rt.apply(np.asarray(obj.hull.center_mass, float)); Mt = Rt.as_matrix(); ti = np.degrees(np.arccos(np.clip(Mt[:, 2, :] @ Mt[0, 2, :], -1, 1)))
             c = "tipped" if ti[-1] > 25 else "fell back" if ti.max() > 20 else ("slid" if np.linalg.norm(Ct[-1, :2] - Ct[0, :2]) > 0.02 else "stayed"); fxc = bool((z[f"{j}/tokens"][:, 2, 0] > 0).any()) if f"{j}/tokens" in z else False; n_r += 1
-            for cls in (c, "fixture contact" if fxc else None, "all"):
+            gp = f.split("wmtest/")[1].split("/")[0] if "wmtest/" in f else None          # Phase 2.10b held-out pool: group o<obj>_t<tool>_f<fixture>
+            extra = (f"grp:{gp}", "obj:" + gp.split("_")[0][1:], "tool:" + gp.split("_")[1][1:], "fix:" + gp.split("_")[2][1:]) if gp else ()
+            for cls in (c, "fixture contact" if fxc else None, "all", *extra):
                 if cls is None:
                     continue
                 for t in TK:
