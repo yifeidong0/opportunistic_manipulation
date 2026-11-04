@@ -19,3 +19,4 @@
 - 15:40 All H1/H2 play and the WM test pool complete. Coverage suite c1 scored (137 decisions). B-panel zero-budget queue paused; H2 dev queue resumed with m6_fixaff (dev fixture cells) and ours210 on the fixture-removed twin appended.
 - 15:41 Page republished (version 1793803279-dd8f): coverage diagnostic + partial early ablations.
 - 16:58 c10b training (16:00) had crashed with CUDA OOM at the 0.5 memory fraction; the WM-test job waited on it. Re-queued c10b first at fraction 0.85 (jobs/g210b_gpu2.txt), then WM test, then the equal-budget H1 fine-tunes. ~55 min of GPU time lost.
+- 16:59 Page v4 (1793807973-b536): early ablations ~70 % (K 48/96/192: -2.0/+3.0/+5.1 points paired, intervals include 0, 1.8-4.3x planning time), H2 dev partial (M3 V pre-rank +9.4 [-1.6, 20.3] on 64 trials).
