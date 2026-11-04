@@ -44,3 +44,4 @@ Machine at start: 20 CPU threads, 31 GB RAM (23 GB available), RTX 3080 Laptop 8
 - 10:35 Video fixes (in-scene goal ring, orientation sidebar on same-trial reels) tested on single episodes; goal-fixture audit and benchmark v2 manifests (`official_v2`, `dev_v2`) generated, not evaluated; re-run awaits user approval (DECISIONS 42).
 - 11:30 Videos re-rendered (in-scene goal ring, orientation sidebars; mosaic step OOM-killed under 1G, rerun with 4G) and page republished. v2 re-run (ours_hold + base29, official_v2, 500 ticks) queued 11:28.
 - 11:48 Chrome open: v2 queue restarted at 12 parallel, min free 8 GB, job slice capped at 15 GB (runtime).
+- 13:44 v2 re-run paused by the user to start Phase 2.11: ours_hold 1,127/1,440, base29 1,120/1,440 on disk; no partial files; job slice cap back to 18 GB.
