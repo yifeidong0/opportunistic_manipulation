@@ -31,3 +31,16 @@ Updated 2026-11-03 17:15 CET. Instruction: `PHASE_2_10_CLAUDE.md`. Run 16:54 →
 7. (09:24 →) Final tables, 2×3 videos, page, reports, handoff.
 
 If compute runs short: (1) locked benchmark + videos, (2) proposal/feasibility, (3) one matched exploration comparison, (4) event-WM comparison.
+
+## Outcome against the plan (2026-11-04 08:00)
+
+| Step | Planned | Done |
+|---|---|---|
+| 1 Benchmark | splits, recipes, goals, manifests, tests by 19:45 | done 17:15 (one validity-rule fix at 18:12, before any official run) |
+| 2 Play arms (RQ2) | A-D, matched budgets, fine-tunes 0-165k | done; no strategy beat uniform play; no closed-loop effect |
+| 3 Planner 2.10 | masked goal, twist proposals, sweep, CEM | done; planner change helps repose; CEM, 48 proposals no gain |
+| 4 Shadow suite | coverage vs ranking | done; coverage limits; learned ranking within about one trial of simulator ranking |
+| 5 World models (RQ3) | continuous vs event heads | done; event heads no gain; more data + 2× tip weight best offline (c5w) |
+| 6 Freeze and official | by about 05:00 | frozen 01:54; official 2 × 1,440 and legacy 1,728 done 05:02 |
+| 7 Report, videos, page | from 09:24 | report from 05:20; mosaics, 2x3, pairs, planner, WM, play, fixture and ablation reels published by 07:50 |
+| Post hoc | not planned | no-fixture pairs (RQ5), second seed, 400 ticks, improvement round, iterative official run of hold |
