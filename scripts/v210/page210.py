@@ -136,7 +136,7 @@ body = f"""
 </section>
 {section("Generalisation matrix", matrix() + "<p class=note>" + e(N.get("matrix_note", "")) + "</p>")}
 {section("Ours and the baseline on the same trials", "".join(video(f"pairs_{f}", V.get(f"pairs_{f}", ""), False) for f in FAMS))}
-{section("What changed and what helped (development panel)", "<p>" + e(N.get("dev_caption", "")) + "</p>" + dev_table() + fig("family_sr") + fig("failures"))}
+{section("What changed and what helped (development panel)", "<p>" + e(N.get("dev_caption", "")) + "</p>" + dev_table() + "<div class=grid2>" + video("abl_planner", V.get("abl_planner", "")) + video("abl_wm", V.get("abl_wm", "")) + "</div>" + fig("family_sr") + fig("failures"))}
 {section("World model: prediction against the simulator", "<p>" + e(N.get("wm_caption", "")) + "</p>" + fig("wm_error") + "<div class=grid2>" + video("wm_a", V.get("wm_a", "")) + video("wm_c5w", V.get("wm_c5w", "")) + "</div>")}
 {section("Planner: ranking, coverage and the privileged bound", "<p>" + e(N.get("planner_caption", "")) + "</p>" + fig("shadow") + "<div class=grid2>" + video("mpc_ours", V.get("mpc_ours", "")) + video("mpc_base29", V.get("mpc_base29", "")) + "</div>")}
 {section("Exploration at equal interaction budgets (RQ2)", "<p>" + e(N.get("play_caption", "")) + "</p>" + fig("rq2") + video("play", V.get("play", "")))}
