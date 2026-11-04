@@ -1,58 +1,30 @@
 {
+ "ours": {
+  "reorientation": [
+   277,
+   456
+  ],
+  "reposition": [
+   406,
+   459
+  ],
+  "repose": [
+   152,
+   463
+  ]
+ },
  "base29": {
   "reorientation": [
-   72,
-   113
+   283,
+   464
   ],
   "reposition": [
-   100,
-   111
+   403,
+   464
   ],
   "repose": [
-   35,
-   109
-  ]
- },
- "c5w": {
-  "reorientation": [
-   79,
-   112
-  ],
-  "reposition": [
-   104,
-   111
-  ],
-  "repose": [
-   36,
-   109
-  ]
- },
- "c3tw": {
-  "reorientation": [
-   77,
-   114
-  ],
-  "reposition": [
-   103,
-   114
-  ],
-  "repose": [
-   44,
-   108
-  ]
- },
- "c5wtwc": {
-  "reorientation": [
-   74,
-   112
-  ],
-  "reposition": [
-   103,
-   108
-  ],
-  "repose": [
-   40,
-   108
+   136,
+   461
   ]
  }
 }

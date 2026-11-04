@@ -1,46 +1,24 @@
 {
+ "ours": {
+  "flip never tipped": 98,
+  "tipped to the wrong pose": 75,
+  "turn knocked over": 146,
+  "position not reached": 35,
+  "close but not held": 50,
+  "no progress": 4,
+  "object lost": 34,
+  "safety stop": 21,
+  "other": 79
+ },
  "base29": {
-  "flip never tipped": 17,
-  "tipped to the wrong pose": 22,
-  "turn knocked over": 36,
-  "position not reached": 8,
-  "close but not held": 10,
-  "no progress": 2,
-  "object lost": 4,
-  "safety stop": 2,
-  "other": 24
- },
- "c5w": {
-  "flip never tipped": 18,
-  "tipped to the wrong pose": 16,
-  "turn knocked over": 33,
-  "position not reached": 15,
-  "close but not held": 5,
-  "no progress": 1,
-  "object lost": 6,
-  "safety stop": 1,
-  "other": 16
- },
- "c3tw": {
-  "flip never tipped": 19,
-  "tipped to the wrong pose": 18,
-  "turn knocked over": 37,
-  "position not reached": 4,
-  "close but not held": 9,
-  "no progress": 1,
-  "object lost": 6,
-  "safety stop": 0,
-  "other": 18
- },
- "c5wtwc": {
-  "flip never tipped": 17,
-  "tipped to the wrong pose": 15,
-  "turn knocked over": 39,
-  "position not reached": 7,
-  "close but not held": 11,
-  "no progress": 1,
-  "object lost": 4,
-  "safety stop": 3,
-  "other": 14
+  "flip never tipped": 115,
+  "tipped to the wrong pose": 82,
+  "turn knocked over": 146,
+  "position not reached": 38,
+  "close but not held": 29,
+  "no progress": 20,
+  "object lost": 22,
+  "safety stop": 24,
+  "other": 88
  }
 }
