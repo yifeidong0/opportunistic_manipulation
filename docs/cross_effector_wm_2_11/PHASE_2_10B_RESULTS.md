@@ -1,6 +1,6 @@
 # Phase 2.10b results (research iteration 2.11)
 
-Updated 2026-11-04 20:01 CET. **Status: frozen 20:00 (c10b_m0); official evaluation running.** Run 2026-11-04 13:47 to 2026-11-05 09:47 CET. Page: https://claude.ai/artifact/BpqkyYjw62bPefqKMDDkNC. Method: `PHASE_2_10B_METHOD.md`; plan and gates: `PLAN_210B.md`; decisions: `DECISIONS_210B.md`. Simulation only. Development-panel numbers are not official results; the official matrix is run once, after the freeze.
+Updated 2026-11-04 23:10 CET. **Status: official complete (frozen controller and baseline); post-freeze improvement loop running.** Run 2026-11-04 13:47 to 2026-11-05 09:47 CET. Page: https://claude.ai/artifact/BpqkyYjw62bPefqKMDDkNC. Method: `PHASE_2_10B_METHOD.md`; plan and gates: `PLAN_210B.md`; decisions: `DECISIONS_210B.md`. Simulation only. Development-panel numbers are not official results; the official matrix is run once, after the freeze.
 
 ## Verdict
 
@@ -33,7 +33,7 @@ Details: `EARLY_ABLATIONS_210B.md`. Episode cap, 144 valid trials: 300 ticks 65/
 | M2 · 256 cheap → distance pre-rank → 24 | 144 | 80/144 (55.6 %) | 51.4 % | 59.7 % | 41.1 % | 51.4 % | 0.7 [-5.6, 6.2], 10/9 | 888 |
 | M3 · 256 cheap → V pre-rank → 24 | 144 | 84/144 (58.3 %) | 58.3 % | 58.3 % | 44.6 % | 51.4 % | 3.5 [-2.8, 9.7], 13/8 | 931 |
 | M4 · original + terminal V | 144 | 77/144 (53.5 %) | 51.4 % | 55.6 % | 44.6 % | 45.8 % | -1.4 [-5.6, 2.8], 4/6 | 514 |
-| M5 · V pre-rank + terminal V | 142 | 82/142 (57.7 %) | 55.6 % | 60.0 % | 42.6 % | 51.4 % | 2.1 [-4.2, 8.5], 11/8 | 1036 |
+| M5 · V pre-rank + terminal V | 144 | 82/144 (56.9 %) | 55.6 % | 58.3 % | 41.1 % | 50.0 % | 2.1 [-4.2, 7.6], 11/8 | 1036 |
 
 ## H2 proposal coverage (offline, simulator-labelled)
 
@@ -77,10 +77,41 @@ Downstream success on the B panel (banana and sponge on training objects, 96 tri
 
 | model | success | paired vs P0 uniform 40k | paired vs P3 library 40k |
 |---|---|---|---|
-| c5w (no adaptation) | 59/96 (61.5 %) | -1.3 [-7.7, 5.1] (3/4) | - |
-| r0 | 18/27 (66.7 %) | 0.0 [-11.1, 11.1] (1/1) | - |
-| A40 | 50/78 (64.1 %) | - | - |
-| E40 | 60/96 (62.5 %) | 1.3 [-3.8, 6.4] (3/2) | - |
+| c5w (no adaptation) | 59/96 (61.5 %) | -1.0 [-7.3, 5.2] (4/5) | -3.1 [-10.4, 4.2] (5/8) |
+| r0 | 24/36 (66.7 %) | 0.0 [-8.3, 8.3] (1/1) | -5.6 [-16.7, 5.6] (1/3) |
+| A40 | 60/96 (62.5 %) | - | -2.1 [-9.4, 5.2] (5/7) |
+| B40 | 7/12 (58.3 %) | 0.0 [0.0, 0.0] (0/0) | -8.3 [-25.0, 0.0] (0/1) |
+| C40 | 8/12 (66.7 %) | 8.3 [0.0, 25.0] (1/0) | 0.0 [0.0, 0.0] (0/0) |
+| D40 | 62/96 (64.6 %) | 2.1 [-5.2, 9.4] (7/5) | - |
+| E40 | 60/96 (62.5 %) | 0.0 [-5.2, 5.2] (3/3) | -2.1 [-8.3, 5.2] (5/7) |
+| F40 | 41/69 (59.4 %) | -2.9 [-11.6, 5.8] (3/5) | -5.8 [-13.0, 1.4] (1/5) |
+| G40 | 6/12 (50.0 %) | -8.3 [-25.0, 0.0] (0/1) | -16.7 [-41.7, 0.0] (0/2) |
+| H40 | 5/9 (55.6 %) | 11.1 [0.0, 33.3] (1/0) | 0.0 [0.0, 0.0] (0/0) |
+
+## Official evaluation
+
+Frozen 2.10b controller (c10b world model + Phase 2.10 planner) on 1075 valid trials; baseline (Phase 2.10 frozen controller, same protocol) on 1075. Success within 30 deg / 3 cm, 600 ticks.
+
+| | ours | baseline |
+|---|---|---|
+| ID (micro) | 112/179 (62.6 %) | 117/179 (65.4 %) |
+| ID macro over families (target 80 %) | 62.7 % | 65.5 % |
+| ID · reorientation | 39/60 (65.0 %) | 42/60 (70.0 %) |
+| ID · reposition | 53/59 (89.8 %) | 54/59 (91.5 %) |
+| ID · repose | 20/60 (33.3 %) | 21/60 (35.0 %) |
+| OOD (micro) | 524/896 (58.5 %) | 529/896 (59.0 %) |
+| OOD macro over families (target 80 %) | 58.4 % | 59.0 % |
+| OOD · reorientation | 167/298 (56.0 %) | 174/298 (58.4 %) |
+| OOD · reposition | 260/300 (86.7 %) | 266/300 (88.7 %) |
+| OOD · repose | 97/298 (32.6 %) | 89/298 (29.9 %) |
+| object held out | 314/539 (58.3 %) | 317/539 (58.8 %) |
+| tool held out | 312/536 (58.2 %) | 313/536 (58.4 %) |
+| fixture OOD | 212/358 (59.2 %) | 224/358 (62.6 %) |
+| no fixture | 217/358 (60.6 %) | 218/358 (60.9 %) |
+| in-domain fixture | 207/359 (57.7 %) | 204/359 (56.8 %) |
+| all three held out | 52/89 (58.4 %) | 55/89 (61.8 %) |
+
+Paired on 1075 trials both finished: -0.9 points [-2.6, 0.7], 38 only ours / 48 only baseline. By split: ID -2.8 [-6.7, 1.1] (179 trials); OOD -0.6 [-2.5, 1.3] (896 trials)
 
 ## Held-out world-model prediction (ID / OOD)
 
