@@ -22,3 +22,5 @@
 - 16:59 Page v4 (1793807973-b536): early ablations ~70 % (K 48/96/192: -2.0/+3.0/+5.1 points paired, intervals include 0, 1.8-4.3x planning time), H2 dev partial (M3 V pre-rank +9.4 [-1.6, 20.3] on 64 trials).
 - 17:56 c10b trained (17:21; first attempt 16:00 crashed with CUDA OOM at fraction 0.5, ~55 min lost). The equal-budget H1 fine-tunes then all failed at start (my cap code reused the trainer's variable name 'left'), fixed (b_left, snapshot s10); the held-out WM test found 0 rollouts (roots must be the 12 group folders). Re-queued: jobs/g210b_gpu3.txt.
 - 18:52 K ablation complete; EARLY_ABLATIONS_210B.md final for K and caps; page republished (1793814746-d328).
+- 18:53 Video selection rules fixed in scripts/v210b/make_videos210b.py (before the official run).
+- 19:38 Official validity had stalled at 800/1080 (queue lost); relaunched for the remaining 280. Official run of the baseline (ours210, Phase 2.10 frozen controller; fixed before 2.10b, independent of the 2.10b freeze) started: jobs/p210b_offb.txt, snapshot s10.

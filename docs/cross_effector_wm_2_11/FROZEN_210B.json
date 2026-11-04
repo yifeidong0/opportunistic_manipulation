@@ -1,0 +1,77 @@
+{
+ "frozen": "2026-11-04 20:00 CET",
+ "controller": "c10b_m0",
+ "config": {
+  "policy": "pom",
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "kin": true,
+   "w_wm": 0.75,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true
+  },
+  "checkpoint": "results/oplay210b/wm/c10b",
+  "om": "results/oplay28c/pom/p",
+  "desc": "c10b world model (c5w fine-tuned 2000 steps on the play of all 15 training tools incl. H1 play of banana and sponge) + the Phase 2.10 planner (M0)"
+ },
+ "baseline": "ours210",
+ "baseline_config": {
+  "policy": "pom",
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "kin": true,
+   "w_wm": 0.75,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true
+  },
+  "checkpoint": "results/oplay210/wm/c5w",
+  "om": "results/oplay28c/pom/p",
+  "desc": "Phase 2.10 frozen controller (c5w world model + twist-ranked proposals + goal-geometry mix + fixture sweep, 24 scored proposals), run under the 2.10b protocol (goal interface 30 deg / 3 cm)"
+ },
+ "reason": "Declared rule (DECISIONS 10, 17): no planner variant had a paired 95% lower bound above -2 points on the 144-trial dev panel; c10b passed the regression check (-0.7 [-5.6, 4.2]).",
+ "model_hashes": {
+  "checkpoint": "d17142a4f0c22a79",
+  "om": "a52166d7e74a4bf9"
+ },
+ "manifest": {
+  "name": "official",
+  "sha256": "c72ead5204cf1160bbb37b50fb6b15e92f48b8cf1a8cd77db579d9bd2109977b"
+ },
+ "validity_sha": "88235682d357b480",
+ "metric": {
+  "success": "30 deg geodesic and/or 3 cm planar COM (scored parts), supported, at rest (2 cm/s, 0.3 rad/s), 3 consecutive control ticks after first robot contact; stop at success",
+  "cap_ticks": 600,
+  "denominators": "trials valid by VALIDITY_210B_official.json (controller-free)",
+  "targets": "macro ID >= 80 % and macro OOD >= 80 %, separately"
+ },
+ "snapshot": "results/oplay210b/snap/frozen/src",
+ "commit": "1b55d7cfdd44d1aa5974b1fcebf2828ca5227e86"
+}
