@@ -1,6 +1,6 @@
 # Phase 2.10 results: one world model and planner for reorientation, reposition and repose across objects, held tools and fixtures
 
-Updated 2026-11-04 07:50 CET. **Status: official evaluation final (controller frozen 01:54, all 2 × 1,440 official trials and 1,728 legacy trials done 05:02).** Post-hoc runs (paired no-fixture trials, a second planner seed, a 400-tick budget, 48 proposals) are running and are reported separately below when done. Run started 2026-11-03 16:54, deadline 10:54. Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Instruction: `PHASE_2_10_CLAUDE.md`. Written for a robotics researcher who has not followed the internal phases. Everything is simulation (ManiSkill 3, CPU PhysX, an xArm7 holding a rigid object as a tool). All numbers come from `results/oplay210/report_numbers.json` (`scripts/v210/report210.py`), `TABLES_210.json`, `FAILURES_210.json` and the run folders named below.
+Updated 2026-11-04 08:00 CET. **Status: official evaluation final (controller frozen 01:54, all 2 × 1,440 official trials and 1,728 legacy trials done 05:02).** Post-hoc runs (paired no-fixture trials, a second planner seed, a 400-tick budget, 48 proposals) are running and are reported separately below when done. Run started 2026-11-03 16:54, deadline 10:54. Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Instruction: `PHASE_2_10_CLAUDE.md`. Written for a robotics researcher who has not followed the internal phases. Everything is simulation (ManiSkill 3, CPU PhysX, an xArm7 holding a rigid object as a tool). All numbers come from `results/oplay210/report_numbers.json` (`scripts/v210/report210.py`), `TABLES_210.json`, `FAILURES_210.json` and the run folders named below.
 
 ## Verdict
 
@@ -156,11 +156,23 @@ Owner hypotheses: (1) turns about the vertical that tip the object (146, both) �
 
 ## Stability and post-hoc runs (labelled post hoc, not official)
 
-Partial at 06:30; every row is development data, run after the official evaluation.
+All on the 360-trial development panel unless stated, run after the official evaluation, paired with the frozen controller's development runs (seed 0, 300 ticks).
 
-- **Stability (second planner seed, frozen controller):** on 240 dev trials both seeds finished, 187 successes with seed 0 and 175 with seed 1; **40 of 240 trials (17 %) change outcome** with the seed alone. Paired differences of a few points on panels of this size are within run-to-run noise; this, with selection among about 15 variants, explains why the +6.2-point development gain shrank to +1.6 on the official matrix.
-- **Time budget (400 instead of 300 ticks):** 154 vs 148 successes on 183 dev trials (6 only with 400, none only with 300), all on reorientation so far.
-- **Improvement round on top of the frozen controller (user request 06:00; DECISIONS 33-34):** faster contact legs lost 0/6 paired trials and were stopped; keep-support filter −4.9 points (6/11) and keep-support + hold −5.0 on reorientation so far; hold +1.9 (2/0). Reposition and repose cells still running.
+| Run | Paired trials | Run / frozen successes | Only run / only frozen | Points [95 % CI] | By task (run / frozen): reorientation, reposition, repose |
+|---|---|---|---|---|---|
+| **Second planner seed** (same controller) | 309 | 198 / 217 | 18 / 37 | **−6.1 [−10, −2]** | 66/75, 95/98, 37/44 |
+| **400-tick budget** (instead of 300) | 326 | 244 / 229 | 15 / 0 | **+4.6 [+3, +7]** | 87/81, 104/104, 53/44 |
+| Hold: stop inside 0.8 × tolerance | 331 | 236 / 231 | 5 / 0 | +1.5 [0, +3] | 83/81, 106/104, 47/46 |
+| Tilt guard in the world-model score | 329 | 229 / 230 | 8 / 9 | −0.3 [−3, +2] | 77/81, 104/103, 48/46 |
+| Keep-support filter (stopped) | 228 | – | 9 / 16 | −3.1 [−7, +1] | |
+| Keep support + hold (stopped) | 226 | – | 10 / 15 | −2.2 [−7, +2] | |
+| Faster contact legs (stopped) | 72 | – | 0 / 6 | −8.3 [−14, −3] | |
+
+- **Stability:** changing only the planner's random seed changes the outcome of 55 of 309 development trials (18 %) and moves the success count by 19. The frozen controller's selection-day result (seed 0) was on the lucky side: this run-to-run noise, plus choosing among about 15 variants, explains the official +1.6 against the development +6.2.
+- **Time budget:** 100 more ticks add 15 successes and lose none, most of them on repose (53 against 44 of 102): many failures are slow, not wrong. The official benchmark keeps 300 ticks (instruction); this is a sensitivity result.
+- **Targeted fixes** for the two largest failure classes (keep support and tilt guard against turns that knock the object over; faster legs against the tick limit) did not help; hold helps slightly and never hurt a paired trial.
+
+ITERATIVE_RESULT
 
 ## Videos (on the page)
 
