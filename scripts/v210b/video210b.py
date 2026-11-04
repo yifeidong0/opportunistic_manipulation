@@ -137,20 +137,37 @@ def render_slot(eps, ticks, out, cols, title, fonts):
             e.close()
 
 
-def grid(spec, out):
+class Blank:
+    """Panel without a qualifying episode (shortfall shown, never filled with a duplicate)."""
+    def __init__(self, label, ref):
+        self.label = label; self.n = 1; self.ref = ref
+
+    def open(self):
+        pass
+
+    def close(self):
+        pass
+
+    def frame(self, k, fonts):
+        im = Image.new("RGB", (VW + SB, VH), (40, 42, 46)); ImageDraw.Draw(im).text((30, VH // 2 - 10), self.label, font=fonts[0], fill=(200, 200, 200)); return im
+
+
+def grid(spec, out, only=None, concat_only=False):
     """spec rows of slots: spec['slots'] = [[panel, ...], ...] (each slot one row-major grid of panels), spec['cols'], spec['cap'] (display cap, ticks)."""
     f1 = ImageFont.truetype(FONT, 17); f2 = ImageFont.truetype(FONT, 13); fonts = (f1, f2); tmpd = Path(out).with_suffix(".parts"); tmpd.mkdir(parents=True, exist_ok=True); parts = []
     for si, slot in enumerate(spec["slots"]):
         part = tmpd / f"slot_{si:03d}.mp4"; parts.append(part)
-        if part.exists():
+        if part.exists() or concat_only or (only is not None and si != only):
             continue
-        eps = [Episode(p["rec"], p["manifest"], p.get("style", "clean"), p.get("label", ""), int(spec.get("cap", 200))) for p in slot]
+        eps = [Episode(p["rec"], p["manifest"], p.get("style", "clean"), p.get("label", ""), int(spec.get("cap", 200))) if p else Blank("no further qualifying episode", None) for p in slot]
         ticks = min(max(e.n for e in eps), int(spec.get("cap", 200)) + 1); tp = Path(str(part) + ".tmp.mp4"); render_slot(eps, ticks, str(tp), int(spec.get("cols", len(eps))), spec.get("title", "") + f" · slot {si + 1}/{len(spec['slots'])}", fonts); os.replace(tp, part)
         print("slot", si, ticks, flush=True)
+    if only is not None:
+        return
     lst = tmpd / "list.txt"; lst.write_text("".join(f"file '{p.name}'\n" for p in parts)); tmp = str(out) + ".tmp.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", tmp], check=True); os.replace(tmp, out); print(out)
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["grid"]); ap.add_argument("--spec", required=True); ap.add_argument("--out", required=True); a = ap.parse_args()
-    grid(json.loads(Path(a.spec).read_text()), a.out)
+    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["grid", "concat"]); ap.add_argument("--spec", required=True); ap.add_argument("--out", required=True); ap.add_argument("--only", type=int, default=None); a = ap.parse_args()
+    grid(json.loads(Path(a.spec).read_text()), a.out, a.only, a.mode == "concat")
