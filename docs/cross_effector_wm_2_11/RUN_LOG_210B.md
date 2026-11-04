@@ -28,3 +28,4 @@
 - 20:01 Page republished (1793818877-6422): frozen status, H1 equal-budget WM error, held-out WM prediction.
 - 20:58 Official: frozen 624/1080, baseline 162/1080 (interim not reported as a result). Chained: x210b_after_off (official fixture twin, then H1 seed-2 play), GPU queue q210b_gpu4 (seed-2 fine-tunes + WM error).
 - 21:55 Frozen controller official run complete (1,080). Baseline 273/1,080: H1 B-panel queue paused so the baseline gets the slots (resume: rebuild jobs/p210b_h1n.txt from disk).
+- 22:59 Improvement round 1 launched (q210b_r1: dev2 x {r1_all, c10b_m0, r1_ws, c10b_m3, r1_hold}, dev x {r1_all, r1_ws}; snapshot s11). Postponed: x210b_after_off chain (fixture twin, H1 seed 2), H1 B panel.

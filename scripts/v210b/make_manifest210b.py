@@ -39,10 +39,11 @@ def main():
         for ts, ls, fs, fam in product(("train", "test"), ("train", "test"), ("none", "id", "ood"), FAM):
             name = f"o_{ts[:2]}{ls[:2]}_{fs}_{SHORT[fam]}"; pool = None if fs == "none" else F[fs]
             cells[name] = dict(family=fam, fixtures=fs, target=ts, tool=ls, trials=cell(name, tr[ts], tl[ls], fam, pool, 30))
-    elif what == "dev":
+    elif what in ("dev", "dev2"):
         old = [t for t in tl["train"] if t not in tl["added_train"]]; new3 = [t for t in tl["added_train"] if t not in tl["b_effectors"]]
         for (st, objs, tools, fpool), fs, fam in product((("id", tr["train"], old, F["train"]), ("ood", tr["dev"], new3, F["dev_ood"])), ("none", "fix"), FAM):
-            name = f"d_{st}_{fs}_{SHORT[fam]}"; cells[name] = dict(family=fam, fixtures=fs, status=st, trials=cell(name, objs, tools, fam, None if fs == "none" else fpool, 8 if fam == "reposition" else 14))
+            name = f"{'d' if what == 'dev' else 'e'}_{st}_{fs}_{SHORT[fam]}"; n_ = (8 if fam == "reposition" else 14) if what == "dev" else (9 if fam == "reposition" else 18)   # dev2 (post-freeze improvement panel): new draws, more hard trials
+            cells[name] = dict(family=fam, fixtures=fs, status=st, trials=cell(name, objs, tools, fam, None if fs == "none" else fpool, n_))
     elif what == "bpanel":
         for b, fs, fam in product(tl["b_effectors"], ("none", "fix"), FAM):
             name = f"b_{b.split(':')[1].split('_')[1]}_{fs}_{SHORT[fam]}"; cells[name] = dict(family=fam, fixtures=fs, tool_b=b, trials=cell(name, tr["train"], [b], fam, None if fs == "none" else F["train"], 8))

@@ -189,6 +189,10 @@ class MPC210(MPC29):
 
     def _filters210(self, cands, m, R_goal, K):
         K = self._filters_budget(K)
+        if self.c.get("ws_guard", False):                                       # Phase 2.10b post-freeze option: keep every waypoint of the tool 3 cm inside the TCP workspace (the safety stop's box)
+            from opportunistic_play.envs.robot_controller import WORKSPACE
+            mg = 0.03; ok = lambda p: all(WORKSPACE[k][0] + mg <= p[i] <= WORKSPACE[k][1] - mg for i, k in enumerate("xy")) and p[2] <= WORKSPACE["z"][1] - mg
+            keep = [c for c in cands if c["wps"] is None or all(ok(np.asarray(w[0], float)) for w in c["wps"])]; self.stats["ws_rej"] = self.stats.get("ws_rej", 0) + len(cands) - len(keep); cands = keep or cands
         if self.c.get("fix_sweep", False) and self.step_geom:
             keep = [c for c in cands if self._sweep_ok(c, m)]; self.rej["seen"] += len(cands); self.rej["sweep"] += len(cands) - len(keep); self.stats["sweep_rej"] = self.rej["sweep"]
             cands = keep or cands
@@ -237,7 +241,9 @@ class MPC210(MPC29):
                 err[:, i] = np.minimum(err[:, i], float(c["meta"]["mem_err"]) + float(self.c.get("mem_margin", 8.0)))
         cv = self._agg(err); J = cv / 30.0 + self.c["w_U"] * np.degrees(np.linalg.norm(rv - rv.mean(0), axis=2)).mean(0) / 10.0
         J = J + np.maximum(0.0, force - 60.0) / 60.0 * float(self.c.get("w_force", 0.5))
-        end = com + dp.mean(0); lost = (np.abs(end[:, 0]) > 0.33) | (np.abs(end[:, 1]) > 0.33); J = J + 3.0 * lost + self.c["w_noprog"] * (cv > th_now_s - self.c["noprog_deg"]) * (Jv > th_now / 30.0 - 0.05)
+        end = com + dp.mean(0); lost = (np.abs(end[:, 0]) > 0.33) | (np.abs(end[:, 1]) > 0.33); J = J + 3.0 * lost
+        if self.c.get("ws_guard", False):                                       # post-freeze option: predicted end near the table edge costs (objects drifting off the table, 64 official failures)
+            J = J + float(self.c.get("w_edge", 1.0)) * (np.clip(np.abs(end[:, 0] + 0.10) - 0.20, 0, None) + np.clip(np.abs(end[:, 1]) - 0.24, 0, None)) / 0.05 + self.c["w_noprog"] * (cv > th_now_s - self.c["noprog_deg"]) * (Jv > th_now / 30.0 - 0.05)
         return J + self._tabu_cost(cands) + 0.01 * self.rng.random(K), pm
 
     def _time_raw(self, cands, m):
