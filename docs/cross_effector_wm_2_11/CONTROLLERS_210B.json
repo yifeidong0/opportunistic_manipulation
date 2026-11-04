@@ -1461,5 +1461,61 @@
   "checkpoint": "results/oplay210b/wm/c10b",
   "om": "results/oplay28c/pom/p",
   "desc": "POST-FREEZE improvement round: c10b_m3 + hold 0.8 + workspace guard"
+ },
+ "r2_opt": {
+  "policy": "pom",
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "kin": true,
+   "w_wm": 0.75,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "risk_face": "opt"
+  },
+  "checkpoint": "results/oplay210b/wm/c10b",
+  "om": "results/oplay28c/pom/p",
+  "desc": "POST-FREEZE round 2: c10b_m0, ensemble aggregation 'opt' (instead of worst-case CVaR) while the goal still needs a support-face change > 25 deg"
+ },
+ "r2_mean": {
+  "policy": "pom",
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "kin": true,
+   "w_wm": 0.75,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "risk_face": "mean"
+  },
+  "checkpoint": "results/oplay210b/wm/c10b",
+  "om": "results/oplay28c/pom/p",
+  "desc": "POST-FREEZE round 2: c10b_m0, ensemble aggregation 'mean' (instead of worst-case CVaR) while the goal still needs a support-face change > 25 deg"
  }
 }

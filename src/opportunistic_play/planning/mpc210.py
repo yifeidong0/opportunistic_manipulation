@@ -38,6 +38,10 @@ class MPC210(MPC29):
 
     # ------------------------------------------------------------------ goal plumbing
     def _plan(self, m, agg, modes, R_goal, eff_index=0):
+        if getattr(self, "goal", None) is not None and self.goal.R is not None:      # gravity-direction change still needed (deg), from the measured and goal orientations
+            Rc_ = wxyz_to_R(m["q"]); a_ = Rc_.inv().apply([0, 0, -1.0]); b_ = self.goal.R.inv().apply([0, 0, -1.0]); self._need_tilt = float(np.degrees(np.arccos(np.clip(a_ @ b_, -1.0, 1.0))))
+        else:
+            self._need_tilt = 0.0
         ht = float(self.c.get("hold_tol", 0.0))
         if ht > 0 and getattr(self, "goal", None) is not None:                 # inside hold_tol x the task tolerance in every masked part: stop and let the object come to rest
             Rc = wxyz_to_R(m["q"]); eR, ep = self.goal.errors(self._com(m, Rc), Rc)
@@ -225,6 +229,8 @@ class MPC210(MPC29):
         """Aggregate over ensemble members (axis 0). risk = cvar (Phase 2.9: mean of the worst cvar_frac), mean, or opt (mean of the best cvar_frac:
         a proposal that some members expect to work is tried, which matters when failure is cheap and the needed event is rare)."""
         r = self.c.get("risk", "cvar"); n_w = max(1, int(round(self.c["cvar_frac"] * X.shape[0]))); S = np.sort(X, 0)
+        if self.c.get("risk_face") and getattr(self, "_need_tilt", 0.0) > 25.0:  # post-freeze option: goals that need a support-face change use this aggregation (a tip is a rare event)
+            r = self.c["risk_face"]
         return S[-n_w:].mean(0) if r == "cvar" else (X.mean(0) if r == "mean" else S[:n_w].mean(0))
 
     def _pom_cost(self, cands, m, Rc, R_goal, th_now, Jv):
