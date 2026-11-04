@@ -1,6 +1,6 @@
 # Phase 2.10b results (research iteration 2.11)
 
-Updated 2026-11-04 17:56 CET. **Status: running; development results partial.** Run 2026-11-04 13:47 to 2026-11-05 09:47 CET. Page: https://claude.ai/artifact/BpqkyYjw62bPefqKMDDkNC. Method: `PHASE_2_10B_METHOD.md`; plan and gates: `PLAN_210B.md`; decisions: `DECISIONS_210B.md`. Simulation only. Development-panel numbers are not official results; the official matrix is run once, after the freeze.
+Updated 2026-11-04 18:52 CET. **Status: running; early ablations complete; development results partial.** Run 2026-11-04 13:47 to 2026-11-05 09:47 CET. Page: https://claude.ai/artifact/BpqkyYjw62bPefqKMDDkNC. Method: `PHASE_2_10B_METHOD.md`; plan and gates: `PLAN_210B.md`; decisions: `DECISIONS_210B.md`. Simulation only. Development-panel numbers are not official results; the official matrix is run once, after the freeze.
 
 ## Verdict
 
@@ -10,9 +10,9 @@ Pending: no official result yet. Development results below.
 
 Details: `EARLY_ABLATIONS_210B.md`. Episode cap, 140 valid trials: 300 ticks 64/140 (45.7 %), 400 67/140 (47.9 %), 600 76/140 (54.3 %), 800 78/140 (55.7 %); repose 300 -> 800: 14/52 (26.9 %) -> 22/52 (42.3 %). Median success tick 101.5.
 - K = 24: 76/140 (54.3 %) on 140 trials; paired vs K = 24: 0.0 points [0.0, 0.0] (0 only K / 0 only 24); planning 374.0 ms per call.
-- K = 48: 72/131 (55.0 %) on 131 trials; paired vs K = 24: -1.5 points [-7.6, 4.6] (9 only K / 11 only 24); planning 684.0 ms per call.
-- K = 96: 78/130 (60.0 %) on 130 trials; paired vs K = 24: 3.1 points [-3.9, 10.0] (14 only K / 10 only 24); planning 1140.0 ms per call.
-- K = 192: 81/130 (62.3 %) on 130 trials; paired vs K = 24: 5.4 points [-1.5, 13.1] (15 only K / 8 only 24); planning 1706.0 ms per call.
+- K = 48: 73/140 (52.1 %) on 140 trials; paired vs K = 24: -2.1 points [-8.6, 4.3] (9 only K / 12 only 24); planning 699.0 ms per call.
+- K = 96: 82/140 (58.6 %) on 140 trials; paired vs K = 24: 4.3 points [-2.1, 11.4] (16 only K / 10 only 24); planning 1187.0 ms per call.
+- K = 192: 83/140 (59.3 %) on 140 trials; paired vs K = 24: 5.0 points [-2.1, 11.4] (15 only K / 8 only 24); planning 1801.0 ms per call.
 
 ## H2: reachability V from play (held-out objects)
 
@@ -29,11 +29,11 @@ Details: `EARLY_ABLATIONS_210B.md`. Episode cap, 140 valid trials: 300 ticks 64/
 | planner | trials | success | ID | OOD | repose | fixture | paired vs M0 (points [CI], only/only) | planning ms |
 |---|---|---|---|---|---|---|---|---|
 | M0 · Phase 2.10 controller (24 scored, original order) | 140 | 76/140 (54.3 %) | 51.4 % | 57.4 % | 40.4 % | 45.6 % | - | 374 |
-| M1 · 48 scored proposals | 132 | 73/132 (55.3 %) | 48.6 % | 63.3 % | 38.6 % | 51.7 % | -1.5 [-7.6, 4.6], 9/11 | 688 |
-| M2 · 256 cheap → distance pre-rank → 24 | 93 | 52/93 (55.9 %) | 51.4 % | 71.4 % | 32.1 % | 47.2 % | 0.0 [-8.6, 7.5], 8/8 | 717 |
-| M3 · 256 cheap → V pre-rank → 24 | 96 | 61/96 (63.5 %) | 58.3 % | 79.2 % | 50.0 % | 52.8 % | 6.2 [-2.1, 14.6], 11/5 | 765 |
-| M4 · original + terminal V | 91 | 50/91 (54.9 %) | 51.4 % | 68.4 % | 42.9 % | 38.9 % | -1.1 [-6.6, 4.4], 3/4 | 431 |
-| M5 · V pre-rank + terminal V | 93 | 56/93 (60.2 %) | 55.6 % | 76.2 % | 39.3 % | 47.2 % | 4.3 [-3.2, 12.9], 9/5 | 849 |
+| M1 · 48 scored proposals | 144 | 77/144 (53.5 %) | 48.6 % | 58.3 % | 37.5 % | 48.6 % | -2.1 [-8.6, 4.3], 9/12 | 714 |
+| M2 · 256 cheap → distance pre-rank → 24 | 112 | 61/112 (54.5 %) | 51.4 % | 60.0 % | 40.5 % | 45.0 % | -0.9 [-8.0, 6.2], 8/9 | 783 |
+| M3 · 256 cheap → V pre-rank → 24 | 115 | 68/115 (59.1 %) | 58.3 % | 60.5 % | 47.6 % | 48.8 % | 4.3 [-2.6, 11.3], 11/6 | 862 |
+| M4 · original + terminal V | 113 | 59/113 (52.2 %) | 51.4 % | 53.7 % | 45.2 % | 36.6 % | -2.7 [-8.0, 2.7], 3/6 | 481 |
+| M5 · V pre-rank + terminal V | 110 | 65/110 (59.1 %) | 55.6 % | 65.8 % | 42.9 % | 50.0 % | 2.7 [-4.5, 9.1], 10/7 | 918 |
 
 ## H2 proposal coverage (offline, simulator-labelled)
 
@@ -54,6 +54,7 @@ Downstream success on the B panel (banana and sponge on training objects, 96 tri
 |---|---|---|---|
 | c5w (no adaptation) | 59/96 (61.5 %) | - | - |
 | r0 | 18/27 (66.7 %) | - | - |
+| E40 | 3/6 (50.0 %) | - | - |
 
 ## Failure taxonomy (Phase 2.10 controller, development panel, 600 ticks)
 
