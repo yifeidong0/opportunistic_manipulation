@@ -41,7 +41,7 @@
   "e3",
   "twmf"
  ],
- "current_html": "<p><b>Partial, development data only (01:15).</b> No official result yet; the controller is frozen at about 02:00 and then run once on the official matrix. Baseline base29 on the development panel: 208/335 (62 %). Every candidate that combines the new pieces lands about 3 points higher on paired trials (c5w +3.2, c3tw +3.1, c3twc +3.1), around 66-68 % \u2014 well short of the 80 % target. A privileged simulator-ranking upper bound on 30 trials reaches 22/30 (73 %), and on those trials the learned controllers are within one or two successes of it: the remaining gap is in the proposals, execution and the 300-tick budget, not mainly in ranking.</p>",
+ "current_html": "<p><b>Frozen at 01:54; official evaluation running (partial numbers below are labelled).</b> The frozen controller (ours) combines the world model c5w (fine-tuned on 5.2M ticks of play with 10 tools and 0-3 fixtures, tip windows weighted 2\u00d7) with the Phase 2.9 planner plus twist-ranked contact proposals, a goal-geometry proposal mix and a fixture-sweep feasibility check. On the development panel it beat the baseline by 6.6 points (231 vs 210 of 329 paired trials; 42 trials only ours, 21 only the baseline).</p>",
  "play_caption": "Adaptation to a held tool the base world model never saw (adjustable wrench, a training tool): four exploration strategies with the same simulated-tick budget, 11 training objects \u00d7 15k ticks each (165k per arm). World models are then fine-tuned from the same base model with 0, 27.5k, 82.5k and 165k added ticks.",
  "limits_html": "<ul><li>Simulation only (ManiSkill 3, CPU PhysX, convex-hull collisions, estimated friction).</li><li>The 15 test objects were evaluated in Phases 2.8 and 2.9; the new held-out axes are tools, fixture layouts and the two new task families.</li><li>OOD fixture layouts are parametric holdouts (angles and heights), not new composition types.</li></ul>",
  "fig_captions": {
@@ -51,5 +51,22 @@
   "fixtures": "Success rate by number of fixtures on the paired development trials.",
   "wm_error": "World-model error after 30 free-running ticks on objects no model trained on, by what really happened: rotation (deg), centre-of-mass position (cm), and their combination normalised by the task tolerances (rot/30\u00b0 + pos/5 cm), the selection criterion.",
   "rq2": "Data efficiency (RQ2): world-model error after 30 ticks on a fixed uniform wrench validation set, against added wrench play, for four exploration strategies with equal simulated-tick budgets. 0 = zero-budget control (same fine-tuning steps on base data only). Adding play helps; the strategies are indistinguishable (validation set is uniform play, which favours A)."
- }
+ },
+ "videos": {
+  "mosaic_ours": "Ours (frozen), counted official trials replayed exactly: rows = task (reorientation, reposition, repose), columns = training objects and tools / an unseen object or tool / unseen object, tool and fixture layout. Each panel: 15 successes then 5 failures chosen by a fixed rule, separated by white; 2\u00d7 speed.",
+  "mosaic_base29": "Baseline (Phase 2.9 controller with the goal interface), same layout and selection rule on its own counted official trials.",
+  "panel_2x3": "Top: one counted official trial per task, clean. Bottom: the same trial with the simulated contact forces on the object (robot orange, fixtures green) and a force timeline with the 45 N reflex and 80 N stop. Chosen by a rule fixed before the official run (scripts/v210/videos210.py).",
+  "pairs_reorientation": "Reorientation: the same official trials under ours (left) and the baseline (right): trials only ours solved, then only the baseline solved, then both.",
+  "pairs_reposition": "Reposition: same trials, ours left, baseline right.",
+  "pairs_repose": "Repose: same trials, ours left, baseline right.",
+  "wm_a": "Phase 2.8 world model a (used by the baseline): free-running prediction against the simulator on objects no model trained on.",
+  "wm_c5w": "World model c5w (ours) on the same rollouts.",
+  "play": "Goal-free play of the Phase 2.10 exploration arms with the wrench (labelled rollouts across objects, fixtures and outcomes).",
+  "mpc_ours": "Planner at work, ours: every scored proposal's tool path coloured by predicted cost, the chosen one in blue, its predicted end pose, measured and predicted goal error.",
+  "mpc_base29": "Planner at work, baseline, same trial."
+ },
+ "wm_caption": "Free-running error after 30 ticks on three development objects no model trained on (rotation, position and their tolerance-normalised combination, the selection criterion). The deployed model of the baseline (Phase 2.8 a) against the 2.10 models; videos show each model's prediction (right) beside the simulator (left) on the same logged actions.",
+ "planner_caption": "Frozen decision sets of the baseline on development trials, every candidate executed in the simulator from the saved state: only 26 % of sets contain a candidate that succeeds after one primitive, and the learned scorers pick it 54-64 % of the time. A privileged planner that ranks the same proposals by simulation solves 28 of 48 valid development trials where the learned controllers solve 27: ranking is no longer the main gap.",
+ "fixture_caption": "Success by number of fixtures, and the same trials with the boxes removed (paired). On development trials fixtures obstructed the baseline more often than they helped.",
+ "matrix_note": "Each cell pools the three task families (40 trials per family per cell). Colour depth follows ours' success rate."
 }

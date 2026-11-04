@@ -1,6 +1,6 @@
 # Phase 2.10 results (live)
 
-Updated 2026-11-04 01:15 CET. **Status: running, partial.** No official result yet: the official matrix runs only after the controller is frozen (`FROZEN_210.json`, planned by about 05:00). Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Written for a robotics researcher who has not followed the internal phases; everything is simulation (ManiSkill 3, CPU PhysX, xArm7 holding a rigid object as a tool).
+Updated 2026-11-04 02:40 CET. **Status: controller frozen at 01:54 (`FROZEN_210.json`: c5wtw); official matrix and legacy Panel A running, expected done about 04:50.** Development results below are final for the variants listed. Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Written for a robotics researcher who has not followed the internal phases; everything is simulation (ManiSkill 3, CPU PhysX, xArm7 holding a rigid object as a tool).
 
 ## Question
 

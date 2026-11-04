@@ -1,56 +1,48 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Phase 2.10 cross-object, cross-tool, cross-fixture manipulation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet"><style>
-:root{--bg:#f6f7f9;--ink:#15191f;--muted:#5b6573;--line:#d9dee5;--accent:#1f5fae;--card:#ffffff;--good:#1d7a46;--display:"Source Serif 4",Georgia,serif;--body:"IBM Plex Sans",system-ui,sans-serif;}
-/* layout: one reading column, tables allowed wider and scrollable */
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#11151a;--ink:#e6eaf0;--muted:#9aa5b3;--line:#2a313b;--accent:#7fb0ef;--card:#181d24;--good:#5fc48b;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#11151a;--ink:#e6eaf0;--muted:#9aa5b3;--line:#2a313b;--accent:#7fb0ef;--card:#181d24;--good:#5fc48b;color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);}
-main{max-width:1060px;margin:0 auto;padding:24px 20px 60px;display:flex;flex-direction:column;gap:34px}
-h1{font:600 2rem/1.2 var(--display);text-wrap:balance;margin:.2rem 0 .6rem}
-h2{font:600 1.35rem/1.3 var(--display);margin:0 0 .6rem;text-wrap:balance}
-h3{margin:.2rem 0;font-size:1rem}
-p{max-width:72ch;margin:.4rem 0}
-.eyebrow{color:var(--accent);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.78rem}
-.lede{font-size:1.06rem;color:var(--muted)}
-.steps,.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
+:root{--bg:#f6f7f9;--ink:#15191f;--muted:#5b6573;--line:#d9dee5;--accent:#1f5fae;--card:#ffffff;--display:"Source Serif 4",Georgia,serif;--body:"IBM Plex Sans",system-ui,sans-serif;}
+/* layout: one reading column; videos and tables may use the full width */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#11151a;--ink:#e6eaf0;--muted:#9aa5b3;--line:#2a313b;--accent:#7fb0ef;--card:#181d24;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11151a;--ink:#e6eaf0;--muted:#9aa5b3;--line:#2a313b;--accent:#7fb0ef;--card:#181d24;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px;display:flex;flex-direction:column;gap:34px}
+h1{font:600 2rem/1.2 var(--display);text-wrap:balance;margin:.2rem 0 .6rem} h2{font:600 1.35rem/1.3 var(--display);margin:0 0 .6rem;text-wrap:balance} h3{margin:.2rem 0;font-size:1rem}
+p{max-width:76ch;margin:.4rem 0} .note{color:var(--muted);font-size:.92rem}
+.eyebrow{color:var(--accent);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.78rem} .lede{font-size:1.06rem;color:var(--muted)}
+.steps,.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px} .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
 .steps>div,.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
 .steps span{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--bg);text-align:center;font-weight:700;font-size:.85rem;line-height:24px}
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.92rem}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-thead th{font-size:.8rem;color:var(--muted);font-weight:600}
-th.m{min-width:220px}.sub{font-weight:400;color:var(--muted);font-size:.78rem;max-width:36ch}
-.pct{color:var(--muted)}.ci{color:var(--muted);font-size:.75rem}.na{color:var(--muted)}
-code{font-size:.85em}
-footer{color:var(--muted);font-size:.9rem}
-.fig{margin:0 0 22px;background:#fcfcfb;border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto}.fig svg{max-width:100%;height:auto}.fig figcaption{color:#52514e;font-size:.88rem;margin-top:6px;max-width:80ch}
-.big{display:flex;flex-wrap:wrap;gap:14px}.big div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:180px}.big b{font-size:1.5rem;display:block}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.92rem} th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-size:.8rem;color:var(--muted);font-weight:600} th.m{min-width:220px} .sub{font-weight:400;color:var(--muted);font-size:.78rem;max-width:40ch} .pct{color:var(--muted)}
+.vid,.fig{margin:10px 0 18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px} .vid video{width:100%;border-radius:6px;background:#111} .vid figcaption,.fig figcaption{color:var(--muted);font-size:.88rem;margin-top:6px;max-width:90ch}
+.fig{background:#fcfcfb;overflow-x:auto} .fig svg{max-width:100%;height:auto}
+code{font-size:.85em} footer{color:var(--muted);font-size:.9rem}
 </style></head><body><main>
 <header class="hero">
-  <p class="eyebrow">Phase 2.10 · simulation · live, partial — development runs (updated 01:15)</p>
+  <p class="eyebrow">Phase 2.10 · simulation · frozen 01:54 · official evaluation running (partial)</p>
   <h1>One world model and planner for reorienting, moving and posing unseen objects with unseen held tools among passive fixtures</h1>
   <p class="lede">Can a single geometry-conditioned world model with goal-conditioned MPC, trained only from goal-free play, reorient, move and pose objects it has never seen, using held tools it has never seen, next to fixtures in layouts it has never seen, without any task-, object- or fixture-specific script? Phase 2.10 adds two task families to the Phase 2.9 reorientation benchmark, holds out tools and fixture layouts, and studies which exploration data and which planner changes help.</p>
   <div class="steps">
-    <div><span>1</span><h3>Goal-free play</h3><p>A robot arm holds a rigid object as a tool and pushes, tips and slides target objects in scenes with 0–2 passive fixtures (walls, steps, blocks, rails). No task goal is used.</p></div>
+    <div><span>1</span><h3>Goal-free play</h3><p>The arm holds a rigid object as a tool and pushes, tips and slides target objects next to 0–2 walls, steps, blocks or rails. No task goal is used.</p></div>
     <div><span>2</span><h3>Shared models</h3><p>A geometry-conditioned world model predicts the object's motion tick by tick from point samples of object, tool and fixtures; an outcome model predicts each push's end pose.</p></div>
-    <div><span>3</span><h3>Goal-conditioned MPC</h3><p>Contact primitives are proposed, filtered by the arm's kinematics, scored by both models against one masked goal (orientation, position or both) and executed closed loop.</p></div>
+    <div><span>3</span><h3>Goal-conditioned MPC</h3><p>Contact primitives are proposed, checked against the arm's kinematics and the fixtures, scored by both models against one masked goal (orientation, position or both) and executed closed loop.</p></div>
   </div>
 </header>
-<section><h2>Current result</h2><p><b>Partial, development data only (01:15).</b> No official result yet; the controller is frozen at about 02:00 and then run once on the official matrix. Baseline base29 on the development panel: 208/335 (62 %). Every candidate that combines the new pieces lands about 3 points higher on paired trials (c5w +3.2, c3tw +3.1, c3twc +3.1), around 66-68 % — well short of the 80 % target. A privileged simulator-ranking upper bound on 30 trials reaches 22/30 (73 %), and on those trials the learned controllers are within one or two successes of it: the remaining gap is in the proposals, execution and the 300-tick budget, not mainly in ranking.</p></section>
+<section><h2>Main result</h2><p><b>Frozen at 01:54; official evaluation running (partial numbers below are labelled).</b> The frozen controller (ours) combines the world model c5w (fine-tuned on 5.2M ticks of play with 10 tools and 0-3 fixtures, tip windows weighted 2×) with the Phase 2.9 planner plus twist-ranked contact proposals, a goal-geometry proposal mix and a fixture-sweep feasibility check. On the development panel it beat the baseline by 6.6 points (231 vs 210 of 329 paired trials; 42 trials only ours, 21 only the baseline).</p><div class="tw"><table><thead><tr><th>Official matrix (partial: 214/1440 trials of ours)</th><th>All</th><th>Reorientation</th><th>Reposition</th><th>Repose</th></tr></thead><tbody><tr><th>In-domain (training objects and tools; no or in-domain fixtures)</th><td><b>139/206 <span class=pct>(67 %)</span></b><div class=sub>baseline 137/201 <span class=pct>(68 %)</span></div></td><td><b>53/76 <span class=pct>(70 %)</span></b><div class=sub>baseline 53/75 <span class=pct>(71 %)</span></div></td><td><b>66/77 <span class=pct>(86 %)</span></b><div class=sub>baseline 69/78 <span class=pct>(88 %)</span></div></td><td><b>20/53 <span class=pct>(38 %)</span></b><div class=sub>baseline 15/48 <span class=pct>(31 %)</span></div></td></tr><tr><th>Out-of-domain (any held-out axis)</th><td><b>–</b><div class=sub>baseline –</div></td><td><b>–</b><div class=sub>baseline –</div></td><td><b>–</b><div class=sub>baseline –</div></td><td><b>–</b><div class=sub>baseline –</div></td></tr><tr><th>Triple OOD (unseen object + tool + fixture layout)</th><td><b>–</b><div class=sub>baseline –</div></td><td><b>–</b><div class=sub>baseline –</div></td><td><b>–</b><div class=sub>baseline –</div></td><td><b>–</b><div class=sub>baseline –</div></td></tr></tbody></table></div><p class=note>Ours vs baseline on the same 194 valid trials: 13 solved only by ours, 12 only by the baseline, difference +0.5 points (95 % bootstrap over objects -5 to +6). Target: 80 % in-domain and 80 % out-of-domain.</p></section>
+
 <section><h2>Benchmark</h2>
 <div class="grid3">
- <div class="card"><h3>Reorientation</h3><p>Reach a target orientation (turn 90° or 180° about the vertical, or flip onto another stable face). Success: within 30°, at rest and supported for 3 ticks.</p></div>
- <div class="card"><h3>Reposition</h3><p>Move the centre of mass 10–18 cm (towards, away from or across the robot). Orientation is free. Success: within 5 cm, at rest, 3 ticks.</p></div>
- <div class="card"><h3>Repose</h3><p>Both at once: a turn or flip plus a 8–15 cm move. Success needs both tolerances in the same 3 ticks.</p></div>
+ <div class="card"><h3>Reorientation</h3><p>Turn 90° or 180° about the vertical, or flip onto another stable face. Success: within 30°, at rest and supported for 3 ticks, after the first robot contact.</p></div>
+ <div class="card"><h3>Reposition</h3><p>Move the centre of mass 10–18 cm. Orientation free. Success: within 5 cm, at rest, 3 ticks.</p></div>
+ <div class="card"><h3>Repose</h3><p>A turn or flip and an 8–15 cm move at once; both tolerances in the same 3 ticks.</p></div>
 </div>
-<p><b>Generalisation axes.</b> Targets: 21 training and 15 test objects (the Phase 2.8/2.9 split; the test objects were evaluated in earlier phases). Held tools: 10 training (apple, sugar box, large marker, fork, tuna fish can, spoon, medium clamp, phillips screwdriver, adjustable wrench, tomato soup can) and 4 held out (large clamp, knife, scissors, toy airplane). Fixtures: 600 training layouts (300 single, 300 double), 100 in-domain validation layouts, 200 OOD layouts (100 single, 100 double). OOD layouts come only from reserved bins no play ever produced: every fixture turned 35–45° from facing the object, walls 1.3–1.5× and steps 0.6–0.7× the object's height.</p>
-<p>Official matrix: target (train/test) × tool (train/test) × fixtures (none / in-domain / OOD) × task = 36 cells × 40 trials, frozen before any experiment. Every controller runs the same trials; 300 control ticks (30 s); force reflex at 45 N, safety stop at 80 N.</p>
+<p><b>Held-out axes.</b> Objects: 21 training / 15 test (test objects were evaluated in Phases 2.8–2.9). Tools: 10 training (apple, sugar box, large marker, fork, tuna fish can, spoon, medium clamp, phillips screwdriver, adjustable wrench, tomato soup can) / 4 never-seen (large clamp, knife, scissors, toy airplane). Fixture layouts: 600 training, 100 in-domain validation, 200 out-of-domain from reserved bins (every box turned 35–45° from facing the object; walls 1.3–1.5×, steps 0.6–0.7× the object's height). Official matrix: 36 cells × 40 trials, frozen before any experiment; 300 control ticks; force reflex 45 N, stop 80 N.</p>
+
 </section>
-<section><h2>Development panel (training objects and tools, training fixture layouts)</h2>
-<p>360 trials on training objects at held-out starts and 3 development objects. Numbers are successes over valid trials with 95 % Wilson intervals; invalid starts are excluded.</p>
-<div class="tw"><table><thead><tr><th>Controller</th><th>All</th><th>Reorientation</th><th>Flip only</th><th>Reposition</th><th>Repose</th><th>0 fixtures</th><th>1 fixture</th><th>2 fixtures</th></tr></thead><tbody><tr><th class="m">Baseline: Phase 2.9 frozen controller + masked goal interface (base29)<div class="sub">Phase 2.9 frozen controller (Phase 2.8 world model 75 % + outcome model 25 %, median reflex, retry) with the Phase 2.10 masked goal interface; no 2.10 option</div></th><td><b>208/335</b> <span class="pct">62 %</span><div class="ci">57–67</div></td><td><b>72/113</b> <span class="pct">64 %</span><div class="ci">55–72</div></td><td><b>16/35</b> <span class="pct">46 %</span><div class="ci">30–62</div></td><td><b>100/111</b> <span class="pct">90 %</span><div class="ci">83–94</div></td><td><b>36/111</b> <span class="pct">32 %</span><div class="ci">24–42</div></td><td><b>80/113</b> <span class="pct">71 %</span><div class="ci">62–78</div></td><td><b>71/114</b> <span class="pct">62 %</span><div class="ci">53–71</div></td><td><b>57/108</b> <span class="pct">53 %</span><div class="ci">43–62</div></td></tr><tr><th class="m">World model c3: Phase 2.8 model fine-tuned on 4.6M ticks of 10-tool play (c3)<div class="sub">base29 with world model c3 (Phase 2.8 a fine-tuned 3000 steps on Phase 2.8 + 2.9 play of the 10 training tools; continuous)</div></th><td><b>215/328</b> <span class="pct">66 %</span><div class="ci">60–70</div></td><td><b>81/112</b> <span class="pct">72 %</span><div class="ci">63–80</div></td><td><b>21/37</b> <span class="pct">57 %</span><div class="ci">41–71</div></td><td><b>104/110</b> <span class="pct">95 %</span><div class="ci">89–97</div></td><td><b>30/106</b> <span class="pct">28 %</span><div class="ci">21–38</div></td><td><b>82/109</b> <span class="pct">75 %</span><div class="ci">66–82</div></td><td><b>74/113</b> <span class="pct">65 %</span><div class="ci">56–74</div></td><td><b>59/106</b> <span class="pct">56 %</span><div class="ci">46–65</div></td></tr><tr><th class="m">World model c5w (c4 + tip windows 2×)<div class="sub">base29 with world model c5w (c4 + 2,000 steps with support-change windows weighted 2x)</div></th><td><b>219/332</b> <span class="pct">66 %</span><div class="ci">61–71</div></td><td><b>79/112</b> <span class="pct">71 %</span><div class="ci">62–78</div></td><td><b>18/36</b> <span class="pct">50 %</span><div class="ci">34–66</div></td><td><b>104/111</b> <span class="pct">94 %</span><div class="ci">88–97</div></td><td><b>36/109</b> <span class="pct">33 %</span><div class="ci">25–42</div></td><td><b>80/114</b> <span class="pct">70 %</span><div class="ci">61–78</div></td><td><b>76/113</b> <span class="pct">67 %</span><div class="ci">58–75</div></td><td><b>63/105</b> <span class="pct">60 %</span><div class="ci">50–69</div></td></tr><tr><th class="m">c3 + planner change (c3tw)<div class="sub">c3 + twist-ranked proposals + goal-geometry mix + fixture sweep</div></th><td><b>225/338</b> <span class="pct">67 %</span><div class="ci">61–71</div></td><td><b>77/114</b> <span class="pct">68 %</span><div class="ci">58–75</div></td><td><b>21/38</b> <span class="pct">55 %</span><div class="ci">40–70</div></td><td><b>103/114</b> <span class="pct">90 %</span><div class="ci">84–95</div></td><td><b>45/110</b> <span class="pct">41 %</span><div class="ci">32–50</div></td><td><b>78/116</b> <span class="pct">67 %</span><div class="ci">58–75</div></td><td><b>74/113</b> <span class="pct">65 %</span><div class="ci">56–74</div></td><td><b>73/109</b> <span class="pct">67 %</span><div class="ci">58–75</div></td></tr><tr><th class="m">c3 + planner change + CEM (c3twc)<div class="sub">c3tw + CEM refinement (4 best perturbed, 1 round of 8 extra scored proposals)</div></th><td><b>222/338</b> <span class="pct">66 %</span><div class="ci">60–71</div></td><td><b>75/112</b> <span class="pct">67 %</span><div class="ci">58–75</div></td><td><b>19/35</b> <span class="pct">54 %</span><div class="ci">38–70</div></td><td><b>101/111</b> <span class="pct">91 %</span><div class="ci">84–95</div></td><td><b>46/115</b> <span class="pct">40 %</span><div class="ci">32–49</div></td><td><b>79/113</b> <span class="pct">70 %</span><div class="ci">61–78</div></td><td><b>74/114</b> <span class="pct">65 %</span><div class="ci">56–73</div></td><td><b>69/111</b> <span class="pct">62 %</span><div class="ci">53–71</div></td></tr><tr><th class="m">c5w + planner change + CEM (c5wtwc)<div class="sub">c5w world model + twist-ranked proposals + goal-geometry mix + fixture sweep + CEM refinement</div></th><td><b>218/330</b> <span class="pct">66 %</span><div class="ci">61–71</div></td><td><b>74/112</b> <span class="pct">66 %</span><div class="ci">57–74</div></td><td><b>18/36</b> <span class="pct">50 %</span><div class="ci">34–66</div></td><td><b>103/108</b> <span class="pct">95 %</span><div class="ci">90–98</div></td><td><b>41/110</b> <span class="pct">37 %</span><div class="ci">29–47</div></td><td><b>77/113</b> <span class="pct">68 %</span><div class="ci">59–76</div></td><td><b>73/109</b> <span class="pct">67 %</span><div class="ci">58–75</div></td><td><b>68/108</b> <span class="pct">63 %</span><div class="ci">54–71</div></td></tr><tr><th class="m">World model e3: c3 + event auxiliary heads (e3)<div class="sub">base29 with world model e3 (same as c3 plus event auxiliary heads: slide, pivot, tip within 15 ticks, impact, settle, rest)</div></th><td><b>195/312</b> <span class="pct">62 %</span><div class="ci">57–68</div></td><td><b>65/94</b> <span class="pct">69 %</span><div class="ci">59–78</div></td><td><b>16/29</b> <span class="pct">55 %</span><div class="ci">38–72</div></td><td><b>100/111</b> <span class="pct">90 %</span><div class="ci">83–94</div></td><td><b>30/107</b> <span class="pct">28 %</span><div class="ci">20–37</div></td><td><b>80/109</b> <span class="pct">73 %</span><div class="ci">64–81</div></td><td><b>68/114</b> <span class="pct">60 %</span><div class="ci">50–68</div></td><td><b>47/89</b> <span class="pct">53 %</span><div class="ci">43–63</div></td></tr><tr><th class="m">Twist + mix + fixture sweep (twmf)<div class="sub">base29 + twist + mix + fixture sweep</div></th><td><b>218/327</b> <span class="pct">67 %</span><div class="ci">61–72</div></td><td><b>72/111</b> <span class="pct">65 %</span><div class="ci">56–73</div></td><td><b>20/36</b> <span class="pct">56 %</span><div class="ci">40–70</div></td><td><b>102/112</b> <span class="pct">91 %</span><div class="ci">84–95</div></td><td><b>44/104</b> <span class="pct">42 %</span><div class="ci">33–52</div></td><td><b>79/107</b> <span class="pct">74 %</span><div class="ci">65–81</div></td><td><b>75/114</b> <span class="pct">66 %</span><div class="ci">57–74</div></td><td><b>64/106</b> <span class="pct">60 %</span><div class="ci">51–69</div></td></tr></tbody></table></div>
-</section>
-<section><h2>Figures</h2><figure class="fig"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="508.863906pt" height="257.365901pt" viewBox="0 0 508.863906 257.365901" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<section><h2>Generalisation matrix</h2><div class="tw"><table><thead><tr><th>Ours (all three tasks pooled)</th><th>No fixture</th><th>In-domain fixture layouts</th><th>OOD fixture layouts</th></tr></thead><tbody><tr><th>training objects × training tools</th><td style="background:rgba(31,95,174,0.41)"><b>77/116 <span class=pct>(66 %)</span></b><div class=sub>baseline 78/115 <span class=pct>(68 %)</span></div></td><td style="background:rgba(31,95,174,0.42)"><b>62/90 <span class=pct>(69 %)</span></b><div class=sub>baseline 59/86 <span class=pct>(69 %)</span></div></td><td style="background:rgba(31,95,174,0.08)"><b>–</b><div class=sub>baseline –</div></td></tr><tr><th>training objects × unseen tools</th><td style="background:rgba(31,95,174,0.08)"><b>–</b><div class=sub>baseline –</div></td><td style="background:rgba(31,95,174,0.08)"><b>–</b><div class=sub>baseline –</div></td><td style="background:rgba(31,95,174,0.08)"><b>–</b><div class=sub>baseline –</div></td></tr><tr><th>unseen objects × training tools</th><td style="background:rgba(31,95,174,0.08)"><b>–</b><div class=sub>baseline –</div></td><td style="background:rgba(31,95,174,0.08)"><b>–</b><div class=sub>baseline –</div></td><td style="background:rgba(31,95,174,0.08)"><b>–</b><div class=sub>baseline –</div></td></tr><tr><th>unseen objects × unseen tools</th><td style="background:rgba(31,95,174,0.08)"><b>–</b><div class=sub>baseline –</div></td><td style="background:rgba(31,95,174,0.08)"><b>–</b><div class=sub>baseline –</div></td><td style="background:rgba(31,95,174,0.08)"><b>–</b><div class=sub>baseline –</div></td></tr></tbody></table></div><p class=note>Each cell pools the three task families (40 trials per family per cell). Colour depth follows ours&#x27; success rate.</p></section>
+
+<section><h2>What changed and what helped (development panel)</h2><p></p><div class="tw"><table><thead><tr><th>Variant (development panel, paired with the baseline)</th><th>Trials</th><th>Points vs baseline</th><th>Only variant / only baseline</th><th>Reorientation</th><th>Reposition</th><th>Repose</th></tr></thead><tbody><tr><th class=m>World model c3: Phase 2.8 model fine-tuned on 4.6M ticks of 10-tool play (c3)<div class=sub>base29 with world model c3 (Phase 2.8 a fine-tuned 3000 steps on Phase 2.8 + 2.9 play of the 10 training tools; continuous)</div></th><td>322</td><td>+1.9<div class=sub>-3 to +6</div></td><td>30 / 24</td><td>14 / 7</td><td>9 / 5</td><td>7 / 12</td></tr><tr><th class=m>World model c5w (c4 + tip windows 2×)<div class=sub>base29 with world model c5w (c4 + 2,000 steps with support-change windows weighted 2x)</div></th><td>328</td><td>+3.0<div class=sub>-1 to +7</div></td><td>32 / 22</td><td>12 / 6</td><td>9 / 5</td><td>11 / 11</td></tr><tr><th class=m>c3 + planner change (c3tw)<div class=sub>c3 + twist-ranked proposals + goal-geometry mix + fixture sweep</div></th><td>325</td><td>+3.1<div class=sub>-2 to +8</div></td><td>41 / 31</td><td>15 / 12</td><td>10 / 10</td><td>16 / 9</td></tr><tr><th class=m>c3 + planner change + CEM (c3twc)<div class=sub>c3tw + CEM refinement (4 best perturbed, 1 round of 8 extra scored proposals)</div></th><td>324</td><td>+3.1<div class=sub>-1 to +7</div></td><td>35 / 25</td><td>13 / 10</td><td>8 / 8</td><td>14 / 7</td></tr><tr><th class=m>c5w + planner change + CEM (c5wtwc)<div class=sub>c5w world model + twist-ranked proposals + goal-geometry mix + fixture sweep + CEM refinement</div></th><td>319</td><td>+2.5<div class=sub>-3 to +8</div></td><td>35 / 27</td><td>13 / 11</td><td>8 / 3</td><td>14 / 13</td></tr></tbody></table></div><figure class="fig"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="508.863906pt" height="257.365901pt" viewBox="0 0 508.863906 257.365901" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -624,340 +616,7 @@ z
   </clipPath>
  </defs>
 </svg>
-<figcaption>Development panel, success rate by task family on trials finished by every controller shown (paired, identical starts, goals, tools and fixtures). Bars: share of valid trials; whiskers: 95 % Wilson intervals; dashed: the 80 % target. Partial while runs continue.</figcaption></figure><figure class="fig"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="493.0125pt" height="230.850969pt" viewBox="0 0 493.0125 230.850969" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-04T01:14:48.974407</dc:date>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
-  </rdf:RDF>
- </metadata>
- <defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
- </defs>
- <g id="figure_1">
-  <g id="patch_1">
-   <path d="M 0 230.850969 
-L 493.0125 230.850969 
-L 493.0125 0 
-L 0 0 
-z
-" style="fill: #fcfcfb"/>
-  </g>
-  <g id="axes_1">
-   <g id="patch_2">
-    <path d="M 58.108594 197.446594 
-L 476.608594 197.446594 
-L 476.608594 20.038594 
-L 58.108594 20.038594 
-z
-" style="fill: #fcfcfb"/>
-   </g>
-   <g id="patch_3">
-    <path d="M 77.131321 197.446594 
-L 111.718098 197.446594 
-L 111.718098 101.261534 
-L 77.131321 101.261534 
-z
-" clip-path="url(#pfc50a4a9f1)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_4">
-    <path d="M 134.775949 197.446594 
-L 169.362726 197.446594 
-L 169.362726 90.574305 
-L 134.775949 90.574305 
-z
-" clip-path="url(#pfc50a4a9f1)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_5">
-    <path d="M 192.420577 197.446594 
-L 227.007354 197.446594 
-L 227.007354 92.71175 
-L 192.420577 92.71175 
-z
-" clip-path="url(#pfc50a4a9f1)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_6">
-    <path d="M 250.065205 197.446594 
-L 284.651982 197.446594 
-L 284.651982 92.71175 
-L 250.065205 92.71175 
-z
-" clip-path="url(#pfc50a4a9f1)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_7">
-    <path d="M 307.709833 197.446594 
-L 342.29661 197.446594 
-L 342.29661 84.161967 
-L 307.709833 84.161967 
-z
-" clip-path="url(#pfc50a4a9f1)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_8">
-    <path d="M 365.354462 197.446594 
-L 399.941238 197.446594 
-L 399.941238 92.71175 
-L 365.354462 92.71175 
-z
-" clip-path="url(#pfc50a4a9f1)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_9">
-    <path d="M 422.99909 197.446594 
-L 457.585866 197.446594 
-L 457.585866 90.574305 
-L 422.99909 90.574305 
-z
-" clip-path="url(#pfc50a4a9f1)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-linejoin: miter"/>
-   </g>
-   <g id="matplotlib.axis_1">
-    <g id="xtick_1">
-     <g id="line2d_1">
-      <defs>
-       <path id="mc74611d2f2" d="M 0 0 
-L 0 3.5 
-" style="stroke: #52514e; stroke-width: 0.8"/>
-      </defs>
-      <g>
-       <use xlink:href="#mc74611d2f2" x="94.424709" y="197.446594" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_1">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(79.799084 211.326125)">base29</text>
-      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(68.855334 220.927688)">(worst 40 %)</text>
-     </g>
-    </g>
-    <g id="xtick_2">
-     <g id="line2d_2">
-      <g>
-       <use xlink:href="#mc74611d2f2" x="152.069338" y="197.446594" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_2">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(135.598713 211.326125)">mean of</text>
-      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(133.086838 220.928313)">members</text>
-     </g>
-    </g>
-    <g id="xtick_3">
-     <g id="line2d_3">
-      <g>
-       <use xlink:href="#mc74611d2f2" x="209.713966" y="197.446594" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_3">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(189.628341 211.326125)">best 40 %</text>
-      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(185.604591 220.928313)">of members</text>
-     </g>
-    </g>
-    <g id="xtick_4">
-     <g id="line2d_4">
-      <g>
-       <use xlink:href="#mc74611d2f2" x="267.358594" y="197.446594" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_4">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(242.617969 211.326125)">world model</text>
-      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(262.614219 220.927688)">c3</text>
-     </g>
-    </g>
-    <g id="xtick_5">
-     <g id="line2d_5">
-      <g>
-       <use xlink:href="#mc74611d2f2" x="325.003222" y="197.446594" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_5">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(315.635722 211.3255)">c3 +</text>
-      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(313.659472 220.927063)">mean</text>
-     </g>
-    </g>
-    <g id="xtick_6">
-     <g id="line2d_6">
-      <g>
-       <use xlink:href="#mc74611d2f2" x="382.64785" y="197.446594" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_6">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(357.907225 211.326125)">world model</text>
-      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(377.6416 220.927688)">e3</text>
-     </g>
-    </g>
-    <g id="xtick_7">
-     <g id="line2d_7">
-      <g>
-       <use xlink:href="#mc74611d2f2" x="440.292478" y="197.446594" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_7">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="440.292478" y="210.524719" transform="rotate(-0 440.292478 210.524719)">c4</text>
-     </g>
-    </g>
-   </g>
-   <g id="matplotlib.axis_2">
-    <g id="ytick_1">
-     <g id="line2d_8">
-      <path d="M 58.108594 197.446594 
-L 476.608594 197.446594 
-" clip-path="url(#pfc50a4a9f1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_9">
-      <defs>
-       <path id="mbedb6ffa9c" d="M 0 0 
-L -3.5 0 
-" style="stroke: #52514e; stroke-width: 0.8"/>
-      </defs>
-      <g>
-       <use xlink:href="#mbedb6ffa9c" x="58.108594" y="197.446594" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_8">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="51.108594" y="201.245422" transform="rotate(-0 51.108594 201.245422)">0.0</text>
-     </g>
-    </g>
-    <g id="ytick_2">
-     <g id="line2d_10">
-      <path d="M 58.108594 161.964994 
-L 476.608594 161.964994 
-" clip-path="url(#pfc50a4a9f1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_11">
-      <g>
-       <use xlink:href="#mbedb6ffa9c" x="58.108594" y="161.964994" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_9">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="51.108594" y="165.763822" transform="rotate(-0 51.108594 165.763822)">0.2</text>
-     </g>
-    </g>
-    <g id="ytick_3">
-     <g id="line2d_12">
-      <path d="M 58.108594 126.483394 
-L 476.608594 126.483394 
-" clip-path="url(#pfc50a4a9f1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_13">
-      <g>
-       <use xlink:href="#mbedb6ffa9c" x="58.108594" y="126.483394" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_10">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="51.108594" y="130.282222" transform="rotate(-0 51.108594 130.282222)">0.4</text>
-     </g>
-    </g>
-    <g id="ytick_4">
-     <g id="line2d_14">
-      <path d="M 58.108594 91.001794 
-L 476.608594 91.001794 
-" clip-path="url(#pfc50a4a9f1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_15">
-      <g>
-       <use xlink:href="#mbedb6ffa9c" x="58.108594" y="91.001794" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_11">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="51.108594" y="94.800622" transform="rotate(-0 51.108594 94.800622)">0.6</text>
-     </g>
-    </g>
-    <g id="ytick_5">
-     <g id="line2d_16">
-      <path d="M 58.108594 55.520194 
-L 476.608594 55.520194 
-" clip-path="url(#pfc50a4a9f1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_17">
-      <g>
-       <use xlink:href="#mbedb6ffa9c" x="58.108594" y="55.520194" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_12">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="51.108594" y="59.319022" transform="rotate(-0 51.108594 59.319022)">0.8</text>
-     </g>
-    </g>
-    <g id="ytick_6">
-     <g id="line2d_18">
-      <path d="M 58.108594 20.038594 
-L 476.608594 20.038594 
-" clip-path="url(#pfc50a4a9f1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_19">
-      <g>
-       <use xlink:href="#mbedb6ffa9c" x="58.108594" y="20.038594" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_13">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="51.108594" y="23.837422" transform="rotate(-0 51.108594 23.837422)">1.0</text>
-     </g>
-    </g>
-    <g id="text_14">
-     <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(15.799414 163.863688) rotate(-90)">top-1 within tolerance</text>
-     <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(27.802148 158.276188) rotate(-90)">(sets with a winner)</text>
-    </g>
-   </g>
-   <g id="line2d_20">
-    <path d="M 58.108594 147.772354 
-L 476.608594 147.772354 
-" clip-path="url(#pfc50a4a9f1)" style="fill: none; stroke-dasharray: 4,3; stroke-dashoffset: 0; stroke: #52514e"/>
-   </g>
-   <g id="patch_10">
-    <path d="M 58.108594 197.446594 
-L 58.108594 20.038594 
-" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_11">
-    <path d="M 58.108594 197.446594 
-L 476.608594 197.446594 
-" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="text_15">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52514e" x="68.484627" y="160.190914" transform="rotate(-0 68.484627 160.190914)">random choice 0.28</text>
-   </g>
-   <g id="text_16">
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(83.617678 88.711909)">45/83</text>
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(73.499709 97.713374)">regret 23.5</text>
-   </g>
-   <g id="text_17">
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(141.262306 78.02468)">50/83</text>
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(131.144338 87.026145)">regret 22.1</text>
-   </g>
-   <g id="text_18">
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(198.906934 80.162126)">49/83</text>
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(188.788966 89.16359)">regret 23.1</text>
-   </g>
-   <g id="text_19">
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(256.551562 80.162126)">49/83</text>
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(246.433594 89.16359)">regret 20.5</text>
-   </g>
-   <g id="text_20">
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(314.196191 71.612342)">53/83</text>
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(304.078222 80.613807)">regret 20.5</text>
-   </g>
-   <g id="text_21">
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(371.840819 80.162126)">49/83</text>
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(361.72285 89.16359)">regret 21.4</text>
-   </g>
-   <g id="text_22">
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(429.485447 78.02468)">50/83</text>
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(419.367478 87.026145)">regret 19.7</text>
-   </g>
-   <g id="text_23">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0b0b0b" x="267.358594" y="14.038594" transform="rotate(-0 267.358594 14.038594)">Same frozen candidate sets, different scorers (83 of 319 sets contain a candidate that succeeds)</text>
-   </g>
-  </g>
- </g>
- <defs>
-  <clipPath id="pfc50a4a9f1">
-   <rect x="58.108594" y="20.038594" width="418.5" height="177.408"/>
-  </clipPath>
- </defs>
-</svg>
-<figcaption>Ranking on frozen decision sets: base29's first three decisions on 119 development trials (319 sets), every candidate executed in the simulator from the saved state and settled (offline diagnostic). Bars: how often each scorer's top choice ends within tolerance, among the 83 sets where some candidate does; labels also give the mean regret (deg-equivalent, all sets). Only 26 % of sets contain a winner: coverage limits single-step progress, especially for repose.</figcaption></figure><figure class="fig"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="615.3925pt" height="246.096041pt" viewBox="0 0 615.3925 246.096041" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<figcaption>Development panel, success rate by task family on trials finished by every controller shown (paired, identical starts, goals, tools and fixtures). Bars: share of valid trials; whiskers: 95 % Wilson intervals; dashed: the 80 % target. Partial while runs continue.</figcaption></figure><figure class="fig"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="615.3925pt" height="246.096041pt" viewBox="0 0 615.3925 246.096041" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -1562,344 +1221,8 @@ z
   </clipPath>
  </defs>
 </svg>
-<figcaption>Failure classes on the same paired development trials (first matching class; scripts/v210/failures210.py).</figcaption></figure><figure class="fig"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="373.213864pt" height="212.607609pt" viewBox="0 0 373.213864 212.607609" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-04T01:14:52.675239</dc:date>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
-  </rdf:RDF>
- </metadata>
- <defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
- </defs>
- <g id="figure_1">
-  <g id="patch_1">
-   <path d="M 0 212.607609 
-L 373.213864 212.607609 
-L 373.213864 0 
-L 0 0 
-z
-" style="fill: #fcfcfb"/>
-  </g>
-  <g id="axes_1">
-   <g id="patch_2">
-    <path d="M 44.103125 188.406828 
-L 356.583125 188.406828 
-L 356.583125 10.998828 
-L 44.103125 10.998828 
-z
-" style="fill: #fcfcfb"/>
-   </g>
-   <g id="matplotlib.axis_1">
-    <g id="xtick_1">
-     <g id="line2d_1">
-      <defs>
-       <path id="mb225ac0992" d="M 0 0 
-L 0 3.5 
-" style="stroke: #52514e; stroke-width: 0.8"/>
-      </defs>
-      <g>
-       <use xlink:href="#mb225ac0992" x="58.306761" y="188.406828" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_1">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="58.306761" y="203.005266" transform="rotate(-0 58.306761 203.005266)">0 fixtures</text>
-     </g>
-    </g>
-    <g id="xtick_2">
-     <g id="line2d_2">
-      <g>
-       <use xlink:href="#mb225ac0992" x="200.343125" y="188.406828" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_2">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="200.343125" y="203.005266" transform="rotate(-0 200.343125 203.005266)">1 fixture</text>
-     </g>
-    </g>
-    <g id="xtick_3">
-     <g id="line2d_3">
-      <g>
-       <use xlink:href="#mb225ac0992" x="342.379489" y="188.406828" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_3">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="342.379489" y="203.005266" transform="rotate(-0 342.379489 203.005266)">2 fixtures</text>
-     </g>
-    </g>
-   </g>
-   <g id="matplotlib.axis_2">
-    <g id="ytick_1">
-     <g id="line2d_4">
-      <path d="M 44.103125 188.406828 
-L 356.583125 188.406828 
-" clip-path="url(#pb0cadba7b1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_5">
-      <defs>
-       <path id="m348d78a3fe" d="M 0 0 
-L -3.5 0 
-" style="stroke: #52514e; stroke-width: 0.8"/>
-      </defs>
-      <g>
-       <use xlink:href="#m348d78a3fe" x="44.103125" y="188.406828" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_4">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="37.103125" y="192.205656" transform="rotate(-0 37.103125 192.205656)">0.0</text>
-     </g>
-    </g>
-    <g id="ytick_2">
-     <g id="line2d_6">
-      <path d="M 44.103125 152.925228 
-L 356.583125 152.925228 
-" clip-path="url(#pb0cadba7b1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_7">
-      <g>
-       <use xlink:href="#m348d78a3fe" x="44.103125" y="152.925228" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_5">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="37.103125" y="156.724056" transform="rotate(-0 37.103125 156.724056)">0.2</text>
-     </g>
-    </g>
-    <g id="ytick_3">
-     <g id="line2d_8">
-      <path d="M 44.103125 117.443628 
-L 356.583125 117.443628 
-" clip-path="url(#pb0cadba7b1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_9">
-      <g>
-       <use xlink:href="#m348d78a3fe" x="44.103125" y="117.443628" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_6">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="37.103125" y="121.242456" transform="rotate(-0 37.103125 121.242456)">0.4</text>
-     </g>
-    </g>
-    <g id="ytick_4">
-     <g id="line2d_10">
-      <path d="M 44.103125 81.962028 
-L 356.583125 81.962028 
-" clip-path="url(#pb0cadba7b1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_11">
-      <g>
-       <use xlink:href="#m348d78a3fe" x="44.103125" y="81.962028" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_7">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="37.103125" y="85.760856" transform="rotate(-0 37.103125 85.760856)">0.6</text>
-     </g>
-    </g>
-    <g id="ytick_5">
-     <g id="line2d_12">
-      <path d="M 44.103125 46.480428 
-L 356.583125 46.480428 
-" clip-path="url(#pb0cadba7b1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_13">
-      <g>
-       <use xlink:href="#m348d78a3fe" x="44.103125" y="46.480428" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_8">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="37.103125" y="50.279256" transform="rotate(-0 37.103125 50.279256)">0.8</text>
-     </g>
-    </g>
-    <g id="ytick_6">
-     <g id="line2d_14">
-      <path d="M 44.103125 10.998828 
-L 356.583125 10.998828 
-" clip-path="url(#pb0cadba7b1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_15">
-      <g>
-       <use xlink:href="#m348d78a3fe" x="44.103125" y="10.998828" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_9">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="37.103125" y="14.797656" transform="rotate(-0 37.103125 14.797656)">1.0</text>
-     </g>
-    </g>
-    <g id="text_10">
-     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="14.797656" y="99.702828" transform="rotate(-90 14.797656 99.702828)">success rate</text>
-    </g>
-   </g>
-   <g id="line2d_16">
-    <path d="M 58.306761 62.808244 
-L 200.343125 77.915881 
-L 342.379489 94.681847 
-" clip-path="url(#pb0cadba7b1)" style="fill: none; stroke: #2a78d6; stroke-width: 2; stroke-linecap: square"/>
-    <defs>
-     <path id="m6a14c1ddbb" d="M 0 3 
-C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
-C 2.683901 1.55874 3 0.795609 3 0 
-C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
-C 1.55874 -2.683901 0.795609 -3 0 -3 
-C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
-C -2.683901 -1.55874 -3 -0.795609 -3 0 
-C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
-C -1.55874 2.683901 -0.795609 3 0 3 
-z
-" style="stroke: #2a78d6"/>
-    </defs>
-    <g clip-path="url(#pb0cadba7b1)">
-     <use xlink:href="#m6a14c1ddbb" x="58.306761" y="62.808244" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#m6a14c1ddbb" x="200.343125" y="77.915881" style="fill: #2a78d6; stroke: #2a78d6"/>
-     <use xlink:href="#m6a14c1ddbb" x="342.379489" y="94.681847" style="fill: #2a78d6; stroke: #2a78d6"/>
-    </g>
-   </g>
-   <g id="line2d_17">
-    <path d="M 58.306761 63.909986 
-L 200.343125 69.088173 
-L 342.379489 81.962028 
-" clip-path="url(#pb0cadba7b1)" style="fill: none; stroke: #eb6834; stroke-width: 2; stroke-linecap: square"/>
-    <defs>
-     <path id="m4bd3e3fd7e" d="M 0 3 
-C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
-C 2.683901 1.55874 3 0.795609 3 0 
-C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
-C 1.55874 -2.683901 0.795609 -3 0 -3 
-C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
-C -2.683901 -1.55874 -3 -0.795609 -3 0 
-C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
-C -1.55874 2.683901 -0.795609 3 0 3 
-z
-" style="stroke: #eb6834"/>
-    </defs>
-    <g clip-path="url(#pb0cadba7b1)">
-     <use xlink:href="#m4bd3e3fd7e" x="58.306761" y="63.909986" style="fill: #eb6834; stroke: #eb6834"/>
-     <use xlink:href="#m4bd3e3fd7e" x="200.343125" y="69.088173" style="fill: #eb6834; stroke: #eb6834"/>
-     <use xlink:href="#m4bd3e3fd7e" x="342.379489" y="81.962028" style="fill: #eb6834; stroke: #eb6834"/>
-    </g>
-   </g>
-   <g id="line2d_18">
-    <path d="M 58.306761 69.115242 
-L 200.343125 72.228138 
-L 342.379489 69.029482 
-" clip-path="url(#pb0cadba7b1)" style="fill: none; stroke: #1baf7a; stroke-width: 2; stroke-linecap: square"/>
-    <defs>
-     <path id="m121d89e7de" d="M 0 3 
-C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
-C 2.683901 1.55874 3 0.795609 3 0 
-C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
-C 1.55874 -2.683901 0.795609 -3 0 -3 
-C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
-C -2.683901 -1.55874 -3 -0.795609 -3 0 
-C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
-C -1.55874 2.683901 -0.795609 3 0 3 
-z
-" style="stroke: #1baf7a"/>
-    </defs>
-    <g clip-path="url(#pb0cadba7b1)">
-     <use xlink:href="#m121d89e7de" x="58.306761" y="69.115242" style="fill: #1baf7a; stroke: #1baf7a"/>
-     <use xlink:href="#m121d89e7de" x="200.343125" y="72.228138" style="fill: #1baf7a; stroke: #1baf7a"/>
-     <use xlink:href="#m121d89e7de" x="342.379489" y="69.029482" style="fill: #1baf7a; stroke: #1baf7a"/>
-    </g>
-   </g>
-   <g id="line2d_19">
-    <path d="M 58.306761 67.518191 
-L 200.343125 69.592296 
-L 342.379489 76.271583 
-" clip-path="url(#pb0cadba7b1)" style="fill: none; stroke: #eda100; stroke-width: 2; stroke-linecap: square"/>
-    <defs>
-     <path id="mb28293d8e2" d="M 0 3 
-C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
-C 2.683901 1.55874 3 0.795609 3 0 
-C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
-C 1.55874 -2.683901 0.795609 -3 0 -3 
-C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
-C -2.683901 -1.55874 -3 -0.795609 -3 0 
-C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
-C -1.55874 2.683901 -0.795609 3 0 3 
-z
-" style="stroke: #eda100"/>
-    </defs>
-    <g clip-path="url(#pb0cadba7b1)">
-     <use xlink:href="#mb28293d8e2" x="58.306761" y="67.518191" style="fill: #eda100; stroke: #eda100"/>
-     <use xlink:href="#mb28293d8e2" x="200.343125" y="69.592296" style="fill: #eda100; stroke: #eda100"/>
-     <use xlink:href="#mb28293d8e2" x="342.379489" y="76.271583" style="fill: #eda100; stroke: #eda100"/>
-    </g>
-   </g>
-   <g id="patch_3">
-    <path d="M 44.103125 188.406828 
-L 44.103125 10.998828 
-" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_4">
-    <path d="M 44.103125 188.406828 
-L 356.583125 188.406828 
-" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="legend_1">
-    <g id="line2d_20">
-     <path d="M 207.290625 21.477578 
-L 215.290625 21.477578 
-L 223.290625 21.477578 
-" style="fill: none; stroke: #2a78d6; stroke-width: 2; stroke-linecap: square"/>
-     <g>
-      <use xlink:href="#m6a14c1ddbb" x="215.290625" y="21.477578" style="fill: #2a78d6; stroke: #2a78d6"/>
-     </g>
-    </g>
-    <g id="text_11">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="229.690625" y="24.277578" transform="rotate(-0 229.690625 24.277578)">base29</text>
-    </g>
-    <g id="line2d_21">
-     <path d="M 207.290625 33.478203 
-L 215.290625 33.478203 
-L 223.290625 33.478203 
-" style="fill: none; stroke: #eb6834; stroke-width: 2; stroke-linecap: square"/>
-     <g>
-      <use xlink:href="#m4bd3e3fd7e" x="215.290625" y="33.478203" style="fill: #eb6834; stroke: #eb6834"/>
-     </g>
-    </g>
-    <g id="text_12">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="229.690625" y="36.278203" transform="rotate(-0 229.690625 36.278203)">World model c5w</text>
-    </g>
-    <g id="line2d_22">
-     <path d="M 207.290625 45.478828 
-L 215.290625 45.478828 
-L 223.290625 45.478828 
-" style="fill: none; stroke: #1baf7a; stroke-width: 2; stroke-linecap: square"/>
-     <g>
-      <use xlink:href="#m121d89e7de" x="215.290625" y="45.478828" style="fill: #1baf7a; stroke: #1baf7a"/>
-     </g>
-    </g>
-    <g id="text_13">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="229.690625" y="48.278828" transform="rotate(-0 229.690625 48.278828)">c3 + planner change</text>
-    </g>
-    <g id="line2d_23">
-     <path d="M 207.290625 57.479453 
-L 215.290625 57.479453 
-L 223.290625 57.479453 
-" style="fill: none; stroke: #eda100; stroke-width: 2; stroke-linecap: square"/>
-     <g>
-      <use xlink:href="#mb28293d8e2" x="215.290625" y="57.479453" style="fill: #eda100; stroke: #eda100"/>
-     </g>
-    </g>
-    <g id="text_14">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="229.690625" y="60.279453" transform="rotate(-0 229.690625 60.279453)">c5w + planner change + CEM</text>
-    </g>
-   </g>
-  </g>
- </g>
- <defs>
-  <clipPath id="pb0cadba7b1">
-   <rect x="44.103125" y="10.998828" width="312.48" height="177.408"/>
-  </clipPath>
- </defs>
-</svg>
-<figcaption>Success rate by number of fixtures on the paired development trials.</figcaption></figure><figure class="fig"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="647.925pt" height="236.394969pt" viewBox="0 0 647.925 236.394969" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<figcaption>Failure classes on the same paired development trials (first matching class; scripts/v210/failures210.py).</figcaption></figure></section>
+<section><h2>World model: prediction against the simulator</h2><p>Free-running error after 30 ticks on three development objects no model trained on (rotation, position and their tolerance-normalised combination, the selection criterion). The deployed model of the baseline (Phase 2.8 a) against the 2.10 models; videos show each model&#x27;s prediction (right) beside the simulator (left) on the same logged actions.</p><figure class="fig"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="647.925pt" height="236.394969pt" viewBox="0 0 647.925 236.394969" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -3349,7 +2672,342 @@ L 640.725 202.990594
   </clipPath>
  </defs>
 </svg>
-<figcaption>World-model error after 30 free-running ticks on objects no model trained on, by what really happened: rotation (deg), centre-of-mass position (cm), and their combination normalised by the task tolerances (rot/30° + pos/5 cm), the selection criterion.</figcaption></figure><figure class="fig"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="587.765625pt" height="235.647375pt" viewBox="0 0 587.765625 235.647375" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<figcaption>World-model error after 30 free-running ticks on objects no model trained on, by what really happened: rotation (deg), centre-of-mass position (cm), and their combination normalised by the task tolerances (rot/30° + pos/5 cm), the selection criterion.</figcaption></figure><div class=grid2><figure class="vid"><video src="assets/wm_a.mp4" poster="assets/wm_a.jpg" controls muted loop playsinline preload="metadata"></video><figcaption>Phase 2.8 world model a (used by the baseline): free-running prediction against the simulator on objects no model trained on.</figcaption></figure><figure class="vid"><video src="assets/wm_c5w.mp4" poster="assets/wm_c5w.jpg" controls muted loop playsinline preload="metadata"></video><figcaption>World model c5w (ours) on the same rollouts.</figcaption></figure></div></section>
+<section><h2>Planner: ranking, coverage and the privileged bound</h2><p>Frozen decision sets of the baseline on development trials, every candidate executed in the simulator from the saved state: only 26 % of sets contain a candidate that succeeds after one primitive, and the learned scorers pick it 54-64 % of the time. A privileged planner that ranks the same proposals by simulation solves 28 of 48 valid development trials where the learned controllers solve 27: ranking is no longer the main gap.</p><figure class="fig"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="493.0125pt" height="230.850969pt" viewBox="0 0 493.0125 230.850969" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-04T01:14:48.974407</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 230.850969 
+L 493.0125 230.850969 
+L 493.0125 0 
+L 0 0 
+z
+" style="fill: #fcfcfb"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 58.108594 197.446594 
+L 476.608594 197.446594 
+L 476.608594 20.038594 
+L 58.108594 20.038594 
+z
+" style="fill: #fcfcfb"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 77.131321 197.446594 
+L 111.718098 197.446594 
+L 111.718098 101.261534 
+L 77.131321 101.261534 
+z
+" clip-path="url(#pfc50a4a9f1)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 134.775949 197.446594 
+L 169.362726 197.446594 
+L 169.362726 90.574305 
+L 134.775949 90.574305 
+z
+" clip-path="url(#pfc50a4a9f1)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 192.420577 197.446594 
+L 227.007354 197.446594 
+L 227.007354 92.71175 
+L 192.420577 92.71175 
+z
+" clip-path="url(#pfc50a4a9f1)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 250.065205 197.446594 
+L 284.651982 197.446594 
+L 284.651982 92.71175 
+L 250.065205 92.71175 
+z
+" clip-path="url(#pfc50a4a9f1)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 307.709833 197.446594 
+L 342.29661 197.446594 
+L 342.29661 84.161967 
+L 307.709833 84.161967 
+z
+" clip-path="url(#pfc50a4a9f1)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 365.354462 197.446594 
+L 399.941238 197.446594 
+L 399.941238 92.71175 
+L 365.354462 92.71175 
+z
+" clip-path="url(#pfc50a4a9f1)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 422.99909 197.446594 
+L 457.585866 197.446594 
+L 457.585866 90.574305 
+L 422.99909 90.574305 
+z
+" clip-path="url(#pfc50a4a9f1)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mc74611d2f2" d="M 0 0 
+L 0 3.5 
+" style="stroke: #52514e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mc74611d2f2" x="94.424709" y="197.446594" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(79.799084 211.326125)">base29</text>
+      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(68.855334 220.927688)">(worst 40 %)</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mc74611d2f2" x="152.069338" y="197.446594" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(135.598713 211.326125)">mean of</text>
+      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(133.086838 220.928313)">members</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mc74611d2f2" x="209.713966" y="197.446594" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(189.628341 211.326125)">best 40 %</text>
+      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(185.604591 220.928313)">of members</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mc74611d2f2" x="267.358594" y="197.446594" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(242.617969 211.326125)">world model</text>
+      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(262.614219 220.927688)">c3</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mc74611d2f2" x="325.003222" y="197.446594" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(315.635722 211.3255)">c3 +</text>
+      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(313.659472 220.927063)">mean</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mc74611d2f2" x="382.64785" y="197.446594" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(357.907225 211.326125)">world model</text>
+      <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(377.6416 220.927688)">e3</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#mc74611d2f2" x="440.292478" y="197.446594" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="440.292478" y="210.524719" transform="rotate(-0 440.292478 210.524719)">c4</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_8">
+      <path d="M 58.108594 197.446594 
+L 476.608594 197.446594 
+" clip-path="url(#pfc50a4a9f1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9">
+      <defs>
+       <path id="mbedb6ffa9c" d="M 0 0 
+L -3.5 0 
+" style="stroke: #52514e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mbedb6ffa9c" x="58.108594" y="197.446594" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="51.108594" y="201.245422" transform="rotate(-0 51.108594 201.245422)">0.0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_10">
+      <path d="M 58.108594 161.964994 
+L 476.608594 161.964994 
+" clip-path="url(#pfc50a4a9f1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#mbedb6ffa9c" x="58.108594" y="161.964994" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="51.108594" y="165.763822" transform="rotate(-0 51.108594 165.763822)">0.2</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_12">
+      <path d="M 58.108594 126.483394 
+L 476.608594 126.483394 
+" clip-path="url(#pfc50a4a9f1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#mbedb6ffa9c" x="58.108594" y="126.483394" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="51.108594" y="130.282222" transform="rotate(-0 51.108594 130.282222)">0.4</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_14">
+      <path d="M 58.108594 91.001794 
+L 476.608594 91.001794 
+" clip-path="url(#pfc50a4a9f1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#mbedb6ffa9c" x="58.108594" y="91.001794" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="51.108594" y="94.800622" transform="rotate(-0 51.108594 94.800622)">0.6</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_16">
+      <path d="M 58.108594 55.520194 
+L 476.608594 55.520194 
+" clip-path="url(#pfc50a4a9f1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#mbedb6ffa9c" x="58.108594" y="55.520194" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="51.108594" y="59.319022" transform="rotate(-0 51.108594 59.319022)">0.8</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_18">
+      <path d="M 58.108594 20.038594 
+L 476.608594 20.038594 
+" clip-path="url(#pfc50a4a9f1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#mbedb6ffa9c" x="58.108594" y="20.038594" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="51.108594" y="23.837422" transform="rotate(-0 51.108594 23.837422)">1.0</text>
+     </g>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(15.799414 163.863688) rotate(-90)">top-1 within tolerance</text>
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(27.802148 158.276188) rotate(-90)">(sets with a winner)</text>
+    </g>
+   </g>
+   <g id="line2d_20">
+    <path d="M 58.108594 147.772354 
+L 476.608594 147.772354 
+" clip-path="url(#pfc50a4a9f1)" style="fill: none; stroke-dasharray: 4,3; stroke-dashoffset: 0; stroke: #52514e"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 58.108594 197.446594 
+L 58.108594 20.038594 
+" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 58.108594 197.446594 
+L 476.608594 197.446594 
+" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52514e" x="68.484627" y="160.190914" transform="rotate(-0 68.484627 160.190914)">random choice 0.28</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(83.617678 88.711909)">45/83</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(73.499709 97.713374)">regret 23.5</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(141.262306 78.02468)">50/83</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(131.144338 87.026145)">regret 22.1</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(198.906934 80.162126)">49/83</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(188.788966 89.16359)">regret 23.1</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(256.551562 80.162126)">49/83</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(246.433594 89.16359)">regret 20.5</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(314.196191 71.612342)">53/83</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(304.078222 80.613807)">regret 20.5</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(371.840819 80.162126)">49/83</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(361.72285 89.16359)">regret 21.4</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(429.485447 78.02468)">50/83</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(419.367478 87.026145)">regret 19.7</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0b0b0b" x="267.358594" y="14.038594" transform="rotate(-0 267.358594 14.038594)">Same frozen candidate sets, different scorers (83 of 319 sets contain a candidate that succeeds)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfc50a4a9f1">
+   <rect x="58.108594" y="20.038594" width="418.5" height="177.408"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Ranking on frozen decision sets: base29's first three decisions on 119 development trials (319 sets), every candidate executed in the simulator from the saved state and settled (offline diagnostic). Bars: how often each scorer's top choice ends within tolerance, among the 83 sets where some candidate does; labels also give the mean regret (deg-equivalent, all sets). Only 26 % of sets contain a winner: coverage limits single-step progress, especially for repose.</figcaption></figure><div class=grid2></div></section>
+<section><h2>Exploration at equal interaction budgets (RQ2)</h2><p>Adaptation to a held tool the base world model never saw (adjustable wrench, a training tool): four exploration strategies with the same simulated-tick budget, 11 training objects × 15k ticks each (165k per arm). World models are then fine-tuned from the same base model with 0, 27.5k, 82.5k and 165k added ticks.</p><figure class="fig"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="587.765625pt" height="235.647375pt" viewBox="0 0 587.765625 235.647375" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -3958,11 +3616,346 @@ L 580.565625 197.446594
   </clipPath>
  </defs>
 </svg>
-<figcaption>Data efficiency (RQ2): world-model error after 30 ticks on a fixed uniform wrench validation set, against added wrench play, for four exploration strategies with equal simulated-tick budgets. 0 = zero-budget control (same fine-tuning steps on base data only). Adding play helps; the strategies are indistinguishable (validation set is uniform play, which favours A).</figcaption></figure></section>
-<section><h2>Exploration arms (data-efficiency study)</h2>
-<p>Adaptation to a held tool the base world model never saw (adjustable wrench, a training tool): four exploration strategies with the same simulated-tick budget, 11 training objects × 15k ticks each (165k per arm). World models are then fine-tuned from the same base model with 0, 27.5k, 82.5k and 165k added ticks.</p>
-<div class="tw"><table><thead><tr><th>Exploration arm</th><th>Datasets</th><th>Simulated ticks / budget</th><th>Labelled pushes</th><th>Distinct effect bins</th><th>Settled tilt &gt; 30°</th><th>Fixture contact</th></tr></thead><tbody><tr><th>A: uniform feasible contacts</th><td>11</td><td>174,406 / 165,000</td><td>3,573</td><td>92</td><td>204</td><td>531</td></tr><tr><th>B: world-model ensemble disagreement</th><td>11</td><td>175,353 / 165,000</td><td>3,321</td><td>101</td><td>210</td><td>791</td></tr><tr><th>C: B + effect and contact-transition novelty</th><td>11</td><td>173,378 / 165,000</td><td>3,399</td><td>101</td><td>304</td><td>747</td></tr><tr><th>D: C + cross-tool contact-effect transfer library</th><td>11</td><td>175,982 / 165,000</td><td>3,398</td><td>103</td><td>226</td><td>764</td></tr><tr><th>Validation set (uniform, the other 10 training objects)</th><td>10</td><td>35,108 / 30,000</td><td>865</td><td>61</td><td>37</td><td>95</td></tr></tbody></table></div>
-</section>
-<section><h2>What failed or is not done</h2><ul><li>Simulation only (ManiSkill 3, CPU PhysX, convex-hull collisions, estimated friction).</li><li>The 15 test objects were evaluated in Phases 2.8 and 2.9; the new held-out axes are tools, fixture layouts and the two new task families.</li><li>OOD fixture layouts are parametric holdouts (angles and heights), not new composition types.</li></ul></section>
-<footer><h2>Provenance</h2><p>Branch <code>nov_3_cross_fixture_2_10</code>. Splits sha d013dab7c8ad. Records: <code>results/oplay210/eval/&lt;controller&gt;/&lt;manifest&gt;/</code>; report <code>docs/cross_effector_wm_2_10/PHASE_2_10_RESULTS.md</code>. Page built 2026-11-04 01:15 CET by <code>scripts/v210/page210.py</code>.</p></footer>
+<figcaption>Data efficiency (RQ2): world-model error after 30 ticks on a fixed uniform wrench validation set, against added wrench play, for four exploration strategies with equal simulated-tick budgets. 0 = zero-budget control (same fine-tuning steps on base data only). Adding play helps; the strategies are indistinguishable (validation set is uniform play, which favours A).</figcaption></figure><figure class="vid"><video src="assets/play.mp4" poster="assets/play.jpg" controls muted loop playsinline preload="metadata"></video><figcaption>Goal-free play of the Phase 2.10 exploration arms with the wrench (labelled rollouts across objects, fixtures and outcomes).</figcaption></figure></section>
+<section><h2>Fixtures: help or obstruction (RQ5)</h2><p>Success by number of fixtures, and the same trials with the boxes removed (paired). On development trials fixtures obstructed the baseline more often than they helped.</p><figure class="fig"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="373.213864pt" height="212.607609pt" viewBox="0 0 373.213864 212.607609" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-04T01:14:52.675239</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 212.607609 
+L 373.213864 212.607609 
+L 373.213864 0 
+L 0 0 
+z
+" style="fill: #fcfcfb"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 44.103125 188.406828 
+L 356.583125 188.406828 
+L 356.583125 10.998828 
+L 44.103125 10.998828 
+z
+" style="fill: #fcfcfb"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mb225ac0992" d="M 0 0 
+L 0 3.5 
+" style="stroke: #52514e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mb225ac0992" x="58.306761" y="188.406828" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="58.306761" y="203.005266" transform="rotate(-0 58.306761 203.005266)">0 fixtures</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mb225ac0992" x="200.343125" y="188.406828" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="200.343125" y="203.005266" transform="rotate(-0 200.343125 203.005266)">1 fixture</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mb225ac0992" x="342.379489" y="188.406828" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="342.379489" y="203.005266" transform="rotate(-0 342.379489 203.005266)">2 fixtures</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 44.103125 188.406828 
+L 356.583125 188.406828 
+" clip-path="url(#pb0cadba7b1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5">
+      <defs>
+       <path id="m348d78a3fe" d="M 0 0 
+L -3.5 0 
+" style="stroke: #52514e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m348d78a3fe" x="44.103125" y="188.406828" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="37.103125" y="192.205656" transform="rotate(-0 37.103125 192.205656)">0.0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 44.103125 152.925228 
+L 356.583125 152.925228 
+" clip-path="url(#pb0cadba7b1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m348d78a3fe" x="44.103125" y="152.925228" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="37.103125" y="156.724056" transform="rotate(-0 37.103125 156.724056)">0.2</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <path d="M 44.103125 117.443628 
+L 356.583125 117.443628 
+" clip-path="url(#pb0cadba7b1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m348d78a3fe" x="44.103125" y="117.443628" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="37.103125" y="121.242456" transform="rotate(-0 37.103125 121.242456)">0.4</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <path d="M 44.103125 81.962028 
+L 356.583125 81.962028 
+" clip-path="url(#pb0cadba7b1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m348d78a3fe" x="44.103125" y="81.962028" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="37.103125" y="85.760856" transform="rotate(-0 37.103125 85.760856)">0.6</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <path d="M 44.103125 46.480428 
+L 356.583125 46.480428 
+" clip-path="url(#pb0cadba7b1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m348d78a3fe" x="44.103125" y="46.480428" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="37.103125" y="50.279256" transform="rotate(-0 37.103125 50.279256)">0.8</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_14">
+      <path d="M 44.103125 10.998828 
+L 356.583125 10.998828 
+" clip-path="url(#pb0cadba7b1)" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m348d78a3fe" x="44.103125" y="10.998828" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="37.103125" y="14.797656" transform="rotate(-0 37.103125 14.797656)">1.0</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="14.797656" y="99.702828" transform="rotate(-90 14.797656 99.702828)">success rate</text>
+    </g>
+   </g>
+   <g id="line2d_16">
+    <path d="M 58.306761 62.808244 
+L 200.343125 77.915881 
+L 342.379489 94.681847 
+" clip-path="url(#pb0cadba7b1)" style="fill: none; stroke: #2a78d6; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="m6a14c1ddbb" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #2a78d6"/>
+    </defs>
+    <g clip-path="url(#pb0cadba7b1)">
+     <use xlink:href="#m6a14c1ddbb" x="58.306761" y="62.808244" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#m6a14c1ddbb" x="200.343125" y="77.915881" style="fill: #2a78d6; stroke: #2a78d6"/>
+     <use xlink:href="#m6a14c1ddbb" x="342.379489" y="94.681847" style="fill: #2a78d6; stroke: #2a78d6"/>
+    </g>
+   </g>
+   <g id="line2d_17">
+    <path d="M 58.306761 63.909986 
+L 200.343125 69.088173 
+L 342.379489 81.962028 
+" clip-path="url(#pb0cadba7b1)" style="fill: none; stroke: #eb6834; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="m4bd3e3fd7e" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #eb6834"/>
+    </defs>
+    <g clip-path="url(#pb0cadba7b1)">
+     <use xlink:href="#m4bd3e3fd7e" x="58.306761" y="63.909986" style="fill: #eb6834; stroke: #eb6834"/>
+     <use xlink:href="#m4bd3e3fd7e" x="200.343125" y="69.088173" style="fill: #eb6834; stroke: #eb6834"/>
+     <use xlink:href="#m4bd3e3fd7e" x="342.379489" y="81.962028" style="fill: #eb6834; stroke: #eb6834"/>
+    </g>
+   </g>
+   <g id="line2d_18">
+    <path d="M 58.306761 69.115242 
+L 200.343125 72.228138 
+L 342.379489 69.029482 
+" clip-path="url(#pb0cadba7b1)" style="fill: none; stroke: #1baf7a; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="m121d89e7de" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #1baf7a"/>
+    </defs>
+    <g clip-path="url(#pb0cadba7b1)">
+     <use xlink:href="#m121d89e7de" x="58.306761" y="69.115242" style="fill: #1baf7a; stroke: #1baf7a"/>
+     <use xlink:href="#m121d89e7de" x="200.343125" y="72.228138" style="fill: #1baf7a; stroke: #1baf7a"/>
+     <use xlink:href="#m121d89e7de" x="342.379489" y="69.029482" style="fill: #1baf7a; stroke: #1baf7a"/>
+    </g>
+   </g>
+   <g id="line2d_19">
+    <path d="M 58.306761 67.518191 
+L 200.343125 69.592296 
+L 342.379489 76.271583 
+" clip-path="url(#pb0cadba7b1)" style="fill: none; stroke: #eda100; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="mb28293d8e2" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #eda100"/>
+    </defs>
+    <g clip-path="url(#pb0cadba7b1)">
+     <use xlink:href="#mb28293d8e2" x="58.306761" y="67.518191" style="fill: #eda100; stroke: #eda100"/>
+     <use xlink:href="#mb28293d8e2" x="200.343125" y="69.592296" style="fill: #eda100; stroke: #eda100"/>
+     <use xlink:href="#mb28293d8e2" x="342.379489" y="76.271583" style="fill: #eda100; stroke: #eda100"/>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 44.103125 188.406828 
+L 44.103125 10.998828 
+" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 44.103125 188.406828 
+L 356.583125 188.406828 
+" style="fill: none; stroke: #e4e3df; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_20">
+     <path d="M 207.290625 21.477578 
+L 215.290625 21.477578 
+L 223.290625 21.477578 
+" style="fill: none; stroke: #2a78d6; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#m6a14c1ddbb" x="215.290625" y="21.477578" style="fill: #2a78d6; stroke: #2a78d6"/>
+     </g>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="229.690625" y="24.277578" transform="rotate(-0 229.690625 24.277578)">base29</text>
+    </g>
+    <g id="line2d_21">
+     <path d="M 207.290625 33.478203 
+L 215.290625 33.478203 
+L 223.290625 33.478203 
+" style="fill: none; stroke: #eb6834; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#m4bd3e3fd7e" x="215.290625" y="33.478203" style="fill: #eb6834; stroke: #eb6834"/>
+     </g>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="229.690625" y="36.278203" transform="rotate(-0 229.690625 36.278203)">World model c5w</text>
+    </g>
+    <g id="line2d_22">
+     <path d="M 207.290625 45.478828 
+L 215.290625 45.478828 
+L 223.290625 45.478828 
+" style="fill: none; stroke: #1baf7a; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#m121d89e7de" x="215.290625" y="45.478828" style="fill: #1baf7a; stroke: #1baf7a"/>
+     </g>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="229.690625" y="48.278828" transform="rotate(-0 229.690625 48.278828)">c3 + planner change</text>
+    </g>
+    <g id="line2d_23">
+     <path d="M 207.290625 57.479453 
+L 215.290625 57.479453 
+L 223.290625 57.479453 
+" style="fill: none; stroke: #eda100; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#mb28293d8e2" x="215.290625" y="57.479453" style="fill: #eda100; stroke: #eda100"/>
+     </g>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="229.690625" y="60.279453" transform="rotate(-0 229.690625 60.279453)">c5w + planner change + CEM</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb0cadba7b1">
+   <rect x="44.103125" y="10.998828" width="312.48" height="177.408"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Success rate by number of fixtures on the paired development trials.</figcaption></figure></section>
+<section><h2>Phase 2.8/2.9 benchmark, unchanged</h2><div class="tw"><table><thead><tr><th>Phase 2.8 step benchmark (rotation goals, unchanged cells)</th><th>Test objects (15)</th><th>Training objects (21)</th></tr></thead><tbody><tr><th>Ours (frozen 2.10)</th><td><b>336/468 <span class=pct>(72 %)</span></b></td><td><b>–</b></td></tr><tr><th>Phase 2.9 frozen controller (= baseline)</th><td>489/720 <span class=pct>(68 %)</span></td><td>735/1008 <span class=pct>(73 %)</span></td></tr><tr><th>Phase 2.8</th><td>501/720 <span class=pct>(70 %)</span></td><td>757/1008 <span class=pct>(75 %)</span></td></tr><tr><th>Privileged: simulator dynamics + MPC (Phase 2.8 run)</th><td>602/720 <span class=pct>(84 %)</span></td><td>–</td></tr></tbody></table></div></section>
+<section><h2>Limits and next steps</h2><ul><li>Simulation only (ManiSkill 3, CPU PhysX, convex-hull collisions, estimated friction).</li><li>The 15 test objects were evaluated in Phases 2.8 and 2.9; the new held-out axes are tools, fixture layouts and the two new task families.</li><li>OOD fixture layouts are parametric holdouts (angles and heights), not new composition types.</li></ul></section>
+<footer><h2>Provenance</h2><p>Branch <code>nov_3_cross_fixture_2_10</code>; frozen controller <code>docs/cross_effector_wm_2_10/FROZEN_210.json</code>; splits sha d013dab7c8ad; official manifest sha 24834b162314. Trial records <code>results/oplay210/eval/&lt;controller&gt;/&lt;manifest&gt;/</code>, legacy <code>results/oplay210/legacyA/</code>. Videos are exact replays of logged joint and object states of counted trials (<code>scripts/v210/render210.py</code>, <code>reel210.py</code>, <code>videos210.py</code>); selection rules in those scripts, fixed before the official run. Report <code>docs/cross_effector_wm_2_10/PHASE_2_10_RESULTS.md</code>. Built 2026-11-04 02:28 CET by <code>scripts/v210/page210.py</code>.</p></footer>
 </main></body></html>
