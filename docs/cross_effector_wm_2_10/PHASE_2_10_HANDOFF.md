@@ -1,6 +1,6 @@
 # Phase 2.10 handoff
 
-Updated 2026-11-03 17:35 CET. **Status: running** (started 16:54, deadline 2026-11-04 10:54). Read `PLAN_210.md`, then `PHASE_2_10_RESULTS.md` (live), `DECISIONS_210.md`, `RUN_LOG_210.md`.
+Updated 2026-11-04 02:00 CET. **Status: frozen 01:54, official evaluation running** (started 16:54, deadline 2026-11-04 10:54). Read `PLAN_210.md`, then `PHASE_2_10_RESULTS.md` (live), `DECISIONS_210.md`, `RUN_LOG_210.md`.
 
 ## Where things are
 
@@ -28,7 +28,17 @@ Updated 2026-11-03 17:35 CET. **Status: running** (started 16:54, deadline 2026-
 
 Queue `.done` files list killed jobs as done: `jobs.py` deletes the `.done` file and lists only trials without a file, so re-running it is always safe. A trial interrupted mid-run is simply run again.
 
-## Running now
+## Official evaluation (after the freeze)
+
+    # resume after a crash: lists only trials missing on disk
+    python scripts/v210/jobs.py --ctrl ours base29 --manifest official --name official --snap frozen --interleave
+    python scripts/v210/jobs_legacy.py --ctrl ours --snap frozen
+    scripts/guard/launch.sh q210_official 1G -- python scripts/guard/queue.py jobs/p210_official.txt --parallel 16 --global-prefix p210 --min-free-gb 6
+    scripts/guard/launch.sh q210_legacy 1G -- python scripts/guard/queue.py jobs/p210_legacy_ours.txt --parallel 16 --global-prefix p210 --min-free-gb 6
+    # tables
+    python scripts/v210/tables210.py --ctrl ours base29 --ref base29 --out docs/cross_effector_wm_2_10/TABLES_210.json
+
+## Running before the freeze (history)
 
 - Development panel, controllers base29, tw, twm, fs, twmf (`jobs/p210_dev1.txt`).
 - RQ2 play arms A-D seed 1 and validation set (`jobs/p210_play_s1.txt`).
