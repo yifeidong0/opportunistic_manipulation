@@ -1,0 +1,51 @@
+{
+ "frozen": true,
+ "frozen_at": "2026-11-04 01:54 CET",
+ "name": "ours",
+ "source_controller": "c5wtw",
+ "controller": {
+  "policy": "pom",
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "kin": true,
+   "w_wm": 0.75,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true
+  },
+  "checkpoint": "results/oplay210/wm/c5w",
+  "om": "results/oplay28c/pom/p",
+  "desc": "c5w world model + twist-ranked proposals + goal-geometry mix + fixture sweep"
+ },
+ "checkpoint_hashes": {
+  "checkpoint": {
+   "ensemble.pt": "6e8db2b0073ca9ef",
+   "config.json": "4e858f1a80cd8bbb"
+  },
+  "om": {
+   "pom.pt": "a346c5ee3d6e23bd",
+   "config.json": "6422cb9486c55b73"
+  }
+ },
+ "manifests": {
+  "official": "24834b162314cd96a7bb2d0d53464314662132d51578a450bb50b4f89fb76bdb",
+  "dev": "746906049769d4fe8816af7580bc9f949e7ba6c9a1d10e04aba7a817cf7145cf"
+ },
+ "splits_sha": "d013dab7c8addc2406df974c255affcf27d43bac0c78aa83f3cedb6d9a9e2671",
+ "commit": "5c312b37f76213439e8e7aa2b3752f33d126732a",
+ "selection": "Largest net paired gain over base29 on the full 360-trial dev panel (DECISIONS 31): 231/329 vs base29, +6.6 points [+3, +10], 42 only-ours vs 21 only-base29 (reorientation +8.2, reposition +2.8, repose +8.9); runners-up c3tw +10 net, c5w +10, c3twc +10, c5wtwc +8. Legacy guard 83/111 vs base29 83/111. World model c5w passed the offline gate (combined error 0.951 vs 1.113 for the Phase 2.8 model).",
+ "protocol": "Official matrix MANIFEST_official.json (36 cells x 40 trials) for ours and base29 from snapshot 'frozen'; legacy Panel A (Phase 2.8 cells, 720 test + 1008 train trials) for ours; base29 legacy = the Phase 2.9 frozen records (identical controller on rotation goals, unit test). No change after this file; any later run is labelled post hoc."
+}
