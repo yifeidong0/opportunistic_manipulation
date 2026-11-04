@@ -1,6 +1,6 @@
 # Phase 2.10 handoff
 
-Updated 2026-11-04 05:20 CET. **Status: official evaluation final (05:02); post-hoc runs and videos running** (started 16:54, deadline 2026-11-04 10:54). Read `PLAN_210.md`, then `PHASE_2_10_RESULTS.md` (live), `DECISIONS_210.md`, `RUN_LOG_210.md`.
+Updated 2026-11-04 08:55 CET. **Status: final.** Official result locked 05:02 (frozen controller 835/1,378, 60.6 %); iterative re-run with hold 860/1,378 (62.4 %); all videos and the page published. A last post-hoc development candidate (ours_hpa, progress abort) may still be running (started 16:54, deadline 2026-11-04 10:54). Read `PLAN_210.md`, then `PHASE_2_10_RESULTS.md` (live), `DECISIONS_210.md`, `RUN_LOG_210.md`.
 
 ## Where things are
 
