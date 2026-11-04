@@ -93,7 +93,7 @@ def run_trial(t, C, wm, pom, out_dir, max_actions=300, video_every=0, record=Fal
     goal = GoalSpec(p=p_goal, R=R_goal, **tol); eR0, ep0 = goal.errors(c0, Rs)
     plcfg = dict(C["planner"], mpc210=True, fixture_set=True); seed = int(t.get("seed", 0))
     pl = make_planner(C["policy"], env, u, g, obj, t["tool"], wm, None, plcfg, rng=np.random.default_rng(int.from_bytes(t["id"].encode(), "little") % (2 ** 31) + seed), mask=mask, record=record, pom=pom)
-    pl.set_goal(goal); pl.cf = None; pl.traj = None; pl.reset(); safety = SafetyMonitor(); safety.reset(); agg = aggregate_pairs(m); modes, _ = label_modes(None, agg, m["w"], DT); prev = agg
+    pl.tool_name = t["tool"]; pl.set_goal(goal); pl.cf = None; pl.traj = None; pl.reset(); safety = SafetyMonitor(); safety.reset(); agg = aggregate_pairs(m); modes, _ = label_modes(None, agg, m["w"], DT); prev = agg
     reflex = MedianReflex() if C["planner"].get("reflex") == "median" else force_reflex; gate = Gate(goal)
     R_plan = R_goal if R_goal is not None else Rs                                                    # MPC210 replaces it by the measured orientation when the goal has none
     log = dict(q=[m["q"].round(5).tolist()], p=[m["p"].round(5).tolist()], com=[c0.round(5).tolist()], tcp=[m["tcp_p"].round(5).tolist()], tcpq=[m["tcp_q"].round(5).tolist()], eR=[round(eR0, 2)], ep=[round(ep0, 4)], F=[forces(m)], dec=[], reflex=[], qpos=[np.round(m["qpos"], 4).tolist()])

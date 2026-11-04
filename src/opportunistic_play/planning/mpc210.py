@@ -144,7 +144,50 @@ class MPC210(MPC29):
             p, Rr = pw, w[1]
         return True
 
+    # ------------------------------------------------------------------ Phase 2.10b H2 options (off unless set): value-guided proposal pre-ranking and terminal value
+    def _vnet(self):
+        if getattr(self, "_vn", None) is None:
+            from opportunistic_play.bench210b.value210b import VNet, tool_extents
+            self._vn = VNet.load(self.c["value_path"]); self._te = tool_extents(getattr(self, "tool_name", None) or "ycb:004_sugar_box")
+        return self._vn
+
+    def _V(self, Rl, Cl, hi=1):
+        """Reachability V_h (h = value210b.HS[hi], default within 2 primitives) and ensemble std for states (lists of Rotation, COM) and the current goal."""
+        from opportunistic_play.bench210b.value210b import vfeat
+        vn = self._vnet(); sg = self._near_box(np.asarray(Cl[0], float)) if self.step_geom else None
+        fx = [dict(center=sg["center"], half=sg["half"], yaw=float(sg.get("yaw", 0.0)))] if sg is not None else []
+        Vb = np.asarray(self.obj.hull.vertices, float); cb = np.asarray(self.obj.hull.center_mass, float); g = self.goal
+        X = np.stack([vfeat(Vb, cb, float(self.obj.size), self._te, Rr, np.asarray(cc, float), g.R, g.p, fx) for Rr, cc in zip(Rl, Cl)]); P, S = vn.predict(X)
+        return P[:, hi], S[:, hi]
+
+    def _prerank(self, cands, m, R_goal, K):
+        """prerank = geo (M2: outcome-model successor, masked goal error), value (M3: outcome-model successor -> V, minus half its ensemble std) or
+        random (control). Expected over the outcome model's move probability. Proposals without contact parameters (memory, retry) keep their place
+        first; 80 % of the walk order by score, the rest random, then the inverse-kinematics filter keeps the first K feasible."""
+        mode = self.c["prerank"]; Rc = wxyz_to_R(m["q"]); com = self._com(m, Rc); it = [i for i, c in enumerate(cands) if c["meta"].get("theta") is not None]; fixed = [i for i in range(len(cands)) if i not in it]
+        score = np.full(len(cands), -np.inf)
+        if mode == "random" or not it:
+            score[it] = self.rng.random(len(it))
+        else:
+            sub = [cands[i] for i in it]; sg = self._near_box(com)
+            rv, dp, pm, pe, force, pf = self.pom.predict(self.obj, self.g.eid, Rc, com, [c["meta"]["theta"] for c in sub], self._pres(sub), (sg["center"] if sg is not None else None), (sg["half"] if sg is not None else None))
+            rvm, dpm, pmm = rv.mean(0), dp.mean(0), pm.mean(0); Rn = [R.from_rotvec(rvm[i]) * Rc for i in range(len(sub))]; cn = [com + dpm[i] for i in range(len(sub))]
+            if mode == "geo":
+                eR = np.array([float(geodesic_deg(x, R_goal)) for x in Rn]) * float(getattr(self, "mask_R", True))
+                e = self._comb(eR, self._pos_err_deg(np.stack(cn)[:, :2], self._pw(m))); s_ = -(pmm * e + (1 - pmm) * float(self._goal_err(m, Rc, R_goal)))
+            else:
+                v1, sd1 = self._V(Rn, cn); v0, _ = self._V([Rc], [com]); s_ = pmm * (v1 - 0.5 * sd1) + (1 - pmm) * float(v0[0])
+            score[it] = s_
+        order = fixed + [int(i) for i in np.argsort(-score) if int(i) not in fixed]; nh = len(fixed) + int(round(0.8 * K)); rest = order[nh:]; self.rng.shuffle(rest)
+        self.stats["prerank"] = self.stats.get("prerank", 0) + 1
+        return [cands[i] for i in (order[:nh] + rest)[:len(fixed) + int(2.5 * K)]]      # only the head of the order goes on to the fixture sweep and the IK walk (cost)
+
     def _filters(self, cands, m, R_goal, K):
+        if self.c.get("prerank") and len(cands) > K:
+            cands = self._prerank(cands, m, R_goal, K)
+        return self._filters210(cands, m, R_goal, K)
+
+    def _filters210(self, cands, m, R_goal, K):
         K = self._filters_budget(K)
         if self.c.get("fix_sweep", False) and self.step_geom:
             keep = [c for c in cands if self._sweep_ok(c, m)]; self.rej["seen"] += len(cands); self.rej["sweep"] += len(cands) - len(keep); self.stats["sweep_rej"] = self.rej["sweep"]
@@ -220,6 +263,13 @@ class MPC210(MPC29):
             zs = dict(p=(Jp.mean(), max(float(Jp.std()), 1e-6)), w=(Jw.mean(), max(float(Jw.std()), 1e-6)), t=(T.mean(), max(float(T.std()), 1e-6)))
         z = lambda x, k: (x - zs[k][0]) / zs[k][1]
         J = (1 - w) * z(Jp, "p") + w * z(Jw, "w") + float(self.c.get("w_time", 0.0)) * z(T, "t")
+        lam = float(self.c.get("term_v", 0.0))
+        if lam > 0 and w > 0 and self.wm is not None and getattr(self, "_ro", None) is not None:   # Phase 2.10b M4/M5: terminal reachability of each world-model member's end state
+            ro = self._ro[0]; Re = ro["cube_R_members"][:, :, -1]; Pe = ro["cube_p_members"][:, :, -1]; Mm, Kk = Pe.shape[:2]
+            v, _ = self._V([R.from_matrix(Re[a, b]) for a in range(Mm) for b in range(Kk)], [Pe[a, b] for a in range(Mm) for b in range(Kk)]); v = v.reshape(Mm, Kk); Jt = -(v.mean(0) - 0.5 * v.std(0))
+            if "v" not in zs:
+                zs["v"] = (Jt.mean(), max(float(Jt.std()), 1e-6))
+            J = J + lam * z(Jt, "v")
         return J, A, dict(th_pred=[None] * K, dis=np.zeros(K), pm=pm.mean(0)), zs
 
     def _refine(self, cands, J, m, R_goal, n_new):

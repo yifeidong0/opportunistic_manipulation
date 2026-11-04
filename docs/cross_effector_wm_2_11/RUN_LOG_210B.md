@@ -9,3 +9,6 @@
 - 14:05 Splits frozen (`SPLITS_210B.json`, sha 787af290). 14:10 manifests dev (144), official (1,080), bpanel (96) generated (`MANIFEST_210B_*.json`).
 - 14:12 Smoke test: reposition success stops at tick 27; reorientation with a fixture runs to 600 ticks (72 s); repose succeeds at tick 481.
 - 14:16 Early ablations queued (12 parallel, 6 GB floor).
+- 14:19 V trained (3 min, GPU) -> results/oplay210b/value/v1 (value_eval.json). 14:22-14:27 r0 fine-tune.
+- 14:31 Queues re-prioritised (ablations at 16 global slots, play at 13; queues re-read job files, lists rebuilt from disk). H2 dev queue `p210b_h2a` (M3, M2, M4, M5; 576 trials, snapshot s5) launched at 16. GPU chain `jobs/g210b_gpu.txt`: v1, r0, then H1 fine-tunes as each arm's play is complete, then WM error on the validation panel.
+- H1 downstream MPC job list `jobs/p210b_h1m.txt` (ours210, r0, E25, A25, D25, F25, B25, C25, E5, A5 on bpanel) written, launched after the fine-tunes.
