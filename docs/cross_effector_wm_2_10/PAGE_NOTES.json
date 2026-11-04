@@ -63,7 +63,10 @@
   "wm_c5w": "World model c5w (ours) on the same rollouts.",
   "play": "Goal-free play of the Phase 2.10 exploration arms with the wrench (labelled rollouts across objects, fixtures and outcomes).",
   "mpc_ours": "Planner at work, ours: every scored proposal's tool path coloured by predicted cost, the chosen one in blue, its predicted end pose, measured and predicted goal error.",
-  "mpc_base29": "Planner at work, baseline, same trial."
+  "mpc_base29": "Planner at work, baseline, same trial.",
+  "abl_planner": "Ablation (development trials): ours left, the same world model without the planner change right (c5w). Trials only ours solved, only the ablation solved, then both.",
+  "abl_wm": "Ablation (development trials): ours left, the same planner with the earlier world model c3 right (c3tw).",
+  "fixpairs": "Fixtures (official cells): the same trial and controller with its fixtures (left) and with the boxes removed (right): trials where the fixtures helped, where they obstructed, and where both succeeded (fixed rule)."
  },
  "wm_caption": "Free-running error after 30 ticks on three development objects no model trained on (rotation, position and their tolerance-normalised combination, the selection criterion). The deployed model of the baseline (Phase 2.8 a) against the 2.10 models; videos show each model's prediction (right) beside the simulator (left) on the same logged actions.",
  "planner_caption": "Frozen decision sets of the baseline on development trials, every candidate executed in the simulator from the saved state: only 26 % of sets contain a candidate that succeeds after one primitive, and the learned scorers pick it 54-64 % of the time. A privileged planner that ranks the same proposals by simulation solves 28 of 48 valid development trials where the learned controllers solve 27: ranking is no longer the main gap.",
