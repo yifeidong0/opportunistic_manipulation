@@ -1,12 +1,12 @@
 # Phase 2.10 results: one world model and planner for reorientation, reposition and repose across objects, held tools and fixtures
 
-Updated 2026-11-04 08:00 CET. **Status: official evaluation final (controller frozen 01:54, all 2 × 1,440 official trials and 1,728 legacy trials done 05:02).** Post-hoc runs (paired no-fixture trials, a second planner seed, a 400-tick budget, 48 proposals) are running and are reported separately below when done. Run started 2026-11-03 16:54, deadline 10:54. Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Instruction: `PHASE_2_10_CLAUDE.md`. Written for a robotics researcher who has not followed the internal phases. Everything is simulation (ManiSkill 3, CPU PhysX, an xArm7 holding a rigid object as a tool). All numbers come from `results/oplay210/report_numbers.json` (`scripts/v210/report210.py`), `TABLES_210.json`, `FAILURES_210.json` and the run folders named below.
+Updated 2026-11-04 08:50 CET. **Status: final.** Controller frozen 01:54; official evaluation (2 × 1,440 trials, legacy 1,728) done 05:02; post-hoc runs (paired no-fixture trials, second planner seed, 400-tick budget, improvement round, one iterative official re-run) done 08:44. Run started 2026-11-03 16:54, deadline 10:54. Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Instruction: `PHASE_2_10_CLAUDE.md`. Written for a robotics researcher who has not followed the internal phases. Everything is simulation (ManiSkill 3, CPU PhysX, an xArm7 holding a rigid object as a tool). All numbers come from `results/oplay210/report_numbers.json` (`scripts/v210/report210.py`), `TABLES_210.json`, `FAILURES_210.json` and the run folders named below.
 
 ## Verdict
 
 **Both 80 % targets are missed by a wide margin, and the frozen controller is level with the baseline.** On the frozen official matrix the frozen controller ("ours") succeeds in 147/231 in-domain trials (63.6 %) and 688/1,147 out-of-domain trials (60.0 %); the baseline (the Phase 2.9 frozen controller with the same goal interface) reaches 146/229 (63.8 %) and 676/1,160 (58.3 %). Paired on identical trials ours is +1.6 points (95 % cluster bootstrap −1 to +4; 149 trials only ours solves, 128 only the baseline). By task: reposition 406/459 (88.5 %), reorientation 277/456 (60.7 %; turns of 90° 85 %, of 180° 57 %, flips 38 %), repose 152/463 (32.8 %, baseline 29.5 %). The clearest gain is repose with a flip (34/150 against 23/148, +8.2 points [+1, +15]); everything else is within noise. Generalisation costs little: 63.6 % in-domain, 62.8 % with one held-out axis, 57.6 % with two, 55.8 % with an unseen object, unseen tool and unseen fixture layout together. On the unchanged Phase 2.8/2.9 step benchmark ours equals the Phase 2.9 controller (test 493/720 against 489/720; training 730/1,008 against 735/1,008).
 
-The development gain that selected this controller (+6.2 points [+2, +10] on 321 paired trials) did not replicate: picking the best of about 15 variants on a 360-trial panel overstated it. The world models trained on more and more diverse play predict both position and orientation better (combined error 0.951 against 1.113 for the Phase 2.8 model, tip onsets detected 66 % against 45 %), and a privileged planner that ranks the same proposals by simulation is only about one trial better on 48 development trials. So the remaining gap to 80 % lies in the proposals, their execution and the 300-tick budget, not in prediction or ranking. Event-structured world models, ensemble-aggregation changes, rotation-first planning, CEM refinement, more proposals and uncertainty-, novelty- or transfer-guided play did not help.
+After the official run, one post-hoc change (hold: let the object settle once it is within 0.8 × tolerance) raised the official matrix to 860/1,378 (62.4 %; in-domain 64.9 %, OOD 61.9 %) in an iterative re-run, +1.8 points over the frozen controller with no trial lost — a seen-test-set result, reported separately. The development gain that selected the frozen controller (+6.2 points [+2, +10] on 321 paired trials) did not replicate: picking the best of about 15 variants on a 360-trial panel overstated it. The world models trained on more and more diverse play predict both position and orientation better (combined error 0.951 against 1.113 for the Phase 2.8 model, tip onsets detected 66 % against 45 %), and a privileged planner that ranks the same proposals by simulation is only about one trial better on 48 development trials. So the remaining gap to 80 % lies in the proposals, their execution and the 300-tick budget, not in prediction or ranking. Event-structured world models, ensemble-aggregation changes, rotation-first planning, CEM refinement, more proposals and uncertainty-, novelty- or transfer-guided play did not help.
 
 ## Question and hypotheses
 
@@ -172,7 +172,19 @@ All on the 360-trial development panel unless stated, run after the official eva
 - **Time budget:** 100 more ticks add 15 successes and lose none, most of them on repose (53 against 44 of 102): many failures are slow, not wrong. The official benchmark keeps 300 ticks (instruction); this is a sensitivity result.
 - **Targeted fixes** for the two largest failure classes (keep support and tilt guard against turns that knock the object over; faster legs against the tick limit) did not help; hold helps slightly and never hurt a paired trial.
 
-ITERATIVE_RESULT
+### Iterative official re-run (post hoc, seen test matrix)
+
+On the user's request to improve with the remaining time, the one candidate that never lost a paired development trial — **hold** (stop acting once every goal part is within 0.8 × tolerance and let the object settle; DECISIONS 37) — was run once on the official matrix from the frozen snapshot (`results/oplay210/iterative_hold.json`). Because the official matrix had been seen, this is an **iterative result, not an independent test**; the frozen official result above stands.
+
+| | Ours + hold (iterative) | Ours (frozen, official) | Baseline |
+|---|---|---|---|
+| All | 860/1,378 (62.4 %) | 835/1,378 (60.6 %) | 822/1,389 (59.2 %) |
+| In-domain | 150/231 (64.9 %) | 147/231 (63.6 %) | 146/229 (63.8 %) |
+| Out-of-domain | 710/1,147 (61.9 %) | 688/1,147 (60.0 %) | 676/1,160 (58.3 %) |
+| Unseen object + tool + fixture layout | 65/113 (57.5 %) | 63/113 (55.8 %) | 64/116 (55.2 %) |
+| Reorientation / reposition / repose | 282/456, 415/459, 163/463 | 277/456, 406/459, 152/463 | 283/464, 403/464, 136/461 |
+
+Paired with the frozen controller on all 1,378 valid trials: +1.8 points [+1.2, +2.5], 25 trials only hold solves and none only the frozen controller (hold changes a trial only once the goal is nearly reached). Paired with the baseline: +3.3 points [+1, +6] (160 / 115). The gain is real but small and still 15–18 points short of the 80 % targets.
 
 ## Videos (on the page)
 
