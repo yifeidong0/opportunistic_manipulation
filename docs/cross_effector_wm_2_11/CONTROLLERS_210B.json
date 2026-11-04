@@ -609,5 +609,33 @@
   "checkpoint": "results/oplay210b/wm/h1_F5",
   "om": "results/oplay28c/pom/p",
   "desc": "H1: c5w fine-tuned 600 steps on base replay + 5k ticks of B play (P5 shuffled-atlas control), both B tools; planner = ours210"
+ },
+ "m6_fixaff": {
+  "policy": "pom",
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "kin": true,
+   "w_wm": 0.75,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "frac_fix": 0.25
+  },
+  "checkpoint": "results/oplay210/wm/c5w",
+  "om": "results/oplay28c/pom/p",
+  "desc": "Fixture-affordance proposals: ours210 + Phase 2.9 fixture affordances (drive into / brace against / slide along / pivot on the box, 2 x 25 % of K drawn from the scene's boxes) instead of collision avoidance only"
  }
 }

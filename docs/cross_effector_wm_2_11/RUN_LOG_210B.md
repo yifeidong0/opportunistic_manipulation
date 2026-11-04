@@ -13,3 +13,5 @@
 - 14:31 Queues re-prioritised (ablations at 16 global slots, play at 13; queues re-read job files, lists rebuilt from disk). H2 dev queue `p210b_h2a` (M3, M2, M4, M5; 576 trials, snapshot s5) launched at 16. GPU chain `jobs/g210b_gpu.txt`: v1, r0, then H1 fine-tunes as each arm's play is complete, then WM error on the validation panel.
 - H1 downstream MPC job list `jobs/p210b_h1m.txt` (ours210, r0, E25, A25, D25, F25, B25, C25, E5, A5 on bpanel) written, launched after the fine-tunes.
 - 14:36 New artifact page published (live status, early ablations partial): https://claude.ai/artifact/BpqkyYjw62bPefqKMDDkNC
+- 14:41 H2 dev queue paused (running jobs continue) so the H1 play gets CPU slots; play queue at 16. Kill test passed: a killed eval job's unfinished trial is re-listed by the rebuild, its finished trial kept.
+- 14:45 H2-play arms G (V-guided goal selection on top of E) and H (distance heuristic) added: jobs/p210b_play_gh.txt (banana + sponge, 5 objects x 5k, snapshot s7); fine-tunes appended to the GPU chain.

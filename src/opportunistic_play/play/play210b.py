@@ -11,6 +11,12 @@ Arms (equal simulated-tick budgets, counterfactual branches included; same propo
           pool, so the IK walk (which stops after 2/3 of the pool is feasible) sees them. Labelled set: 2 random, 2 disagreement, 2 by T over the
           whole pool, 2 by novelty, fixture floor; after each rollout the realised mode updates B's calibration and B-local atlas.
   F  (P5) E with the atlas mode labels shuffled across events (same marginals, no geometry-effect relation): causal control for transfer.
+  G  (H2-play-on) E + goal selection by the play-learned reachability V: each decision draws 24 candidate effect goals (random stable poses of the
+          object with random yaw, planar moves of 6-15 cm, or both) and aims the proposal sampler at the one on the reachability frontier
+          (score = ensemble std of V + 0.5 x (1 - 2 |V - 0.5|), V within 2 primitives from the measured state); proposals, labelled set and rollout
+          as in E. Reachable-but-not-mastered goals, not the easiest ones.
+  H  (H2-play-geometry) G with the goal chosen by a distance heuristic of equal budget: the candidate whose normalised distance
+          (rotation / 120 deg + move / 15 cm) is closest to 1.
 Scenes: half without a fixture, half with one training single-box recipe (SPLITS_210B.json). No benchmark goal is used.
   python -m opportunistic_play.play.play210b --asset A --tool ycb:011_banana --arm E --budget 5000 --seed 1 --out results/oplay210b/play/E/s1/A/011_banana/ds"""
 from __future__ import annotations
@@ -32,12 +38,18 @@ SPLITS = Path(__file__).resolve().parents[3] / "docs" / "cross_effector_wm_2_11"
 
 class Collector210b(Collector210):
     def __init__(self, a, split):
-        arm = a.arm; a.arm = {"E": "C", "F": "C"}.get(arm, arm)                    # parent set-up (world model for B-F, library for D)
+        arm = a.arm; a.arm = {"E": "C", "F": "C", "G": "C", "H": "C"}.get(arm, arm)                    # parent set-up (world model for B-F, library for D)
         super().__init__(a, split); a.arm = arm
         S = json.loads(Path(a.splits).read_text()); fs = getattr(a, "fixtures", "mixed"); self.recipes = [dict(r, n=1) for r in S["fixtures"]["train" if fs == "mixed" else ("train" if fs == "none" else fs)]]; self.atlas = None
         self.p_fix = {"mixed": 0.5, "none": 0.0}.get(fs, 1.0)                     # held-out WM test pool: fixture-free, or always one box of the given set
-        if arm in "EF":
+        if arm in "EFGH":
             self.atlas = Atlas.load(a.atlas, shuffle=(arm == "F"), seed=a.seed)
+        if arm in "GH":
+            from opportunistic_play.bench210b.goals210b import stable_table
+            TB = json.loads(split_file().read_text()); self.table = stable_table(TB["objects"][a.asset])[0]; self.vn = None
+            if arm == "G":
+                from opportunistic_play.bench210b.value210b import VNet, tool_extents
+                self.vn = VNet.load(a.value); self.te = tool_extents(a.tool)
         self.geo = (np.asarray(self.V, float), None)
 
     def scene(self, i):
@@ -56,8 +68,31 @@ class Collector210b(Collector210):
     def _feat(self, pl, th, m, Rc, fx):
         return features(th, Rc, m["p"], np.asarray(pl.obj.hull.vertices, float), np.asarray(pl.obj.hull.center_mass, float), float(pl.obj.size), [dict(center=b["center"], half=b["half"], yaw=b["yaw"]) for b in (fx or [])])
 
+    def _choose_goal(self, pl, m, Rc, fx, rng):
+        """H2-play: candidate effect goals and the chosen one (G: reachability frontier of V; H: distance heuristic)."""
+        from opportunistic_play.bench210.goals210 import GoalSpec
+        from scipy.spatial.transform import Rotation as Rr
+        com_b = np.asarray(pl.obj.hull.center_mass, float); com = np.asarray(m["p"], float) + Rc.apply(com_b); C = []
+        for _ in range(24):
+            u_ = rng.random(); j = self.table[int(rng.integers(len(self.table)))]; Rg = Rr.from_rotvec([0, 0, rng.uniform(-np.pi, np.pi)]) * j[1]; ang = rng.uniform(-np.pi, np.pi); pg = com[:2] + rng.uniform(0.06, 0.15) * np.array([np.cos(ang), np.sin(ang)])
+            C.append((Rg if u_ < 0.75 else None, pg if u_ >= 0.5 else None))
+        if self.a.arm == "G":
+            from opportunistic_play.bench210b.value210b import vfeat
+            fxl = [dict(center=b["center"], half=b["half"], yaw=b["yaw"]) for b in (fx or [])]
+            X = np.stack([vfeat(np.asarray(pl.obj.hull.vertices, float), com_b, float(pl.obj.size), self.te, Rc, com, g[0], g[1], fxl) for g in C]); P, S = self.vn.predict(X)
+            sc = S[:, 1] + 0.5 * (1 - 2 * np.abs(P[:, 1] - 0.5)); k = int(np.argmax(sc + 1e-6 * rng.random(len(C)))); info = dict(V=float(P[k, 1]), std=float(S[k, 1]))
+        else:
+            dist = np.array([(np.degrees((g[0] * Rc.inv()).magnitude()) / 120.0 if g[0] is not None else 0.0) + (np.linalg.norm(g[1] - com[:2]) / 0.15 if g[1] is not None else 0.0) for g in C])
+            k = int(np.argmin(np.abs(dist - 1.0) + 1e-6 * rng.random(len(C)))); info = dict(dist=float(dist[k]))
+        Rg, pg = C[k]; pl.set_goal(GoalSpec(R=Rg, p=pg)); self._vR = Rg if Rg is not None else Rc; self._vinfo = dict(info, mask_R=Rg is not None, mask_p=pg is not None)
+        return self._vR
+
     def pool(self, pl, m, Rc, R_goal, fx, rng):
-        out, kind = super().pool(pl, m, Rc, R_goal, fx, rng)
+        if self.a.arm in "GH":
+            from opportunistic_play.play.play29 import Collector
+            Rg = self._choose_goal(pl, m, Rc, fx, rng); out, kind = Collector.pool(self, pl, m, Rc, Rg, fx, rng)
+        else:
+            out, kind = super().pool(pl, m, Rc, R_goal, fx, rng)
         if self.atlas is None:
             return out, kind
         raw = [pl.gen.sample_theta(m, rng) for _ in range(150)]; F = np.stack([self._feat(pl, th, m, Rc, fx) for th in raw]); T, P = self.atlas.score(F)
@@ -109,7 +144,11 @@ class Collector210b(Collector210):
         return pick[:K]
 
     def rollout(self, pl, c, saved, R_goal, q_pre, sc, mask):
+        if self.a.arm in "GH":
+            R_goal = self._vR                                                    # the chosen effect goal, the one the proposals were aimed at
         rec, tl, e1, e2 = super().rollout(pl, c, saved, R_goal, q_pre, sc, mask)
+        if self.a.arm in "GH":
+            rec["vgoal"] = dict(self._vinfo)
         if self.atlas is not None and "atlas" in c["meta"]:
             at = c["meta"]["atlas"]; real = mode_of(rec["graph"], rec["effect"]) if rec["effect"]["contact"] > 0 else None
             rec["atlas"] = dict(T=at["T"], intended=at["mode"], realised=real, chosen_by_atlas=c["meta"].get("source") == "atlas")
@@ -126,9 +165,9 @@ class Collector210b(Collector210):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--asset", required=True); ap.add_argument("--tool", required=True); ap.add_argument("--arm", required=True, choices=list("ABCDEF")); ap.add_argument("--budget", type=int, required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument("--asset", required=True); ap.add_argument("--tool", required=True); ap.add_argument("--arm", required=True, choices=list("ABCDEFGH")); ap.add_argument("--budget", type=int, required=True)
     ap.add_argument("--seed", type=int, default=0); ap.add_argument("--out", required=True); ap.add_argument("--wm", default="results/oplay210/wm/c5w"); ap.add_argument("--library", default="results/oplay210/lib/archive.npz")
-    ap.add_argument("--atlas", default="results/oplay210b/atlas/atlas.npz"); ap.add_argument("--splits", default=str(SPLITS)); ap.add_argument("--k", type=int, default=8); ap.add_argument("--pool", type=int, default=30)
+    ap.add_argument("--atlas", default="results/oplay210b/atlas/atlas.npz"); ap.add_argument("--value", default="results/oplay210b/value/v1"); ap.add_argument("--splits", default=str(SPLITS)); ap.add_argument("--k", type=int, default=8); ap.add_argument("--pool", type=int, default=30)
     ap.add_argument("--decisions", type=int, default=6); ap.add_argument("--settle", type=int, default=14); ap.add_argument("--p-hold", dest="p_hold", type=float, default=0.25); ap.add_argument("--mix", default="{}"); ap.add_argument("--reflex", type=int, default=2); ap.add_argument("--scale", default=""); ap.add_argument("--scene-limit", dest="scene_limit", type=float, default=150.0)
     ap.add_argument("--fixtures", default="mixed", choices=["mixed", "none", "train", "id", "ood"]); ap.add_argument("--eval-pool", dest="eval_pool", action="store_true", help="held-out WM test pool: any target and tool (never a training root)")
     a = ap.parse_args(); a.select = "active" if a.arm != "A" else "uniform"; a.pom = None; a.scenes = "mixed"
