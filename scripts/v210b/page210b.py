@@ -23,6 +23,22 @@ svg text{font-family:inherit}video{width:100%;border-radius:8px;background:#000}
 """
 
 
+def md2html(md):
+    """Paragraphs and pipe tables (the summary's Markdown blocks) to HTML."""
+    out, tab = [], []
+    def flush():
+        if tab:
+            rows = [r.strip("|").split("|") for r in tab if not set(r.replace("|", "").strip()) <= set("-: ")]
+            out.append("<div class='tw'><table>" + "".join("<tr>" + "".join(f"<{'th' if i == 0 else 'td'}>{esc(c.strip())}</{'th' if i == 0 else 'td'}>" for c in r) + "</tr>" for i, r in enumerate(rows)) + "</table></div>"); tab.clear()
+    for line in md.split("\n"):
+        if line.startswith("|"):
+            tab.append(line); continue
+        flush()
+        if line.strip():
+            out.append(f"<p>{esc(line)}</p>")
+    flush(); return "".join(out)
+
+
 def pct(r):
     return f"{r['k']}/{r['n']} ({r['pct']} %)" if r and r.get("n") else "–"
 
@@ -100,7 +116,7 @@ def main():
     h.append("<h2>H1: transfer-guided play for a new held tool</h2>")
     if AS:
         m = AS["modes"]; h.append(f"<p>Source atlas: {AS['n']:,} contact events of {len(AS['tools'])} training tools on {AS['objects']} training objects (tip {m['tip']:,}, fixture-braced {m['fixture']:,}, pivot {m['pivot']:,}, slide {m['slide']:,}, no motion {m['none']:,}). New tools B: banana and sponge (no play data in any phase). Arms with equal simulated-tick budgets (counterfactual branches counted): P0 uniform, P1 world-model disagreement, P2 disagreement + novelty, P3 the Phase 2.10 cross-tool library, <b>P4 the new geometry-aware transfer</b>, P5 P4 with shuffled atlas labels (control).</p>")
-    h1 = S.get("h1_html"); h.append(h1 if h1 else "<p class='pend'>Play, fine-tuning and evaluation running.</p>")
+    h1 = S.get("h1_html") or (md2html(S["h1_md"]) if S.get("h1_md") else None); h.append(h1 if h1 else "<p class='pend'>Play, fine-tuning and evaluation running.</p>")
     # ---------------------------------------------------------------- repro
     h.append("<h2>Reproduction and provenance</h2><div class='box note'>Branch <code>nov_4_cross_effector_2_10b</code>. Instruction <code>docs/cross_effector_wm_2_11/PHASE_2_10B_CLAUDE.md</code>; plan, decisions, run log and handoff in the same folder. Splits <code>SPLITS_210B.json</code>, manifests <code>MANIFEST_210B_*.json</code>, validity <code>VALIDITY_210B_*.json</code>, controllers <code>CONTROLLERS_210B.json</code> (append-only). Trial records <code>results/oplay210b/eval/&lt;controller&gt;/&lt;manifest&gt;_t&lt;cap&gt;/&lt;trial&gt;.json</code>; early ablations <code>results/oplay210b/early.json</code>; V calibration <code>results/oplay210b/value/v1/value_eval.json</code>; atlas <code>results/oplay210b/atlas/</code>. Resume commands: <code>PHASE_2_10B_HANDOFF.md</code>.</div>")
     h.append("</main></body></html>")

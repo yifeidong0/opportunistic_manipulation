@@ -71,6 +71,54 @@ def h2_html(T):
             + rows + "</table></div><p class='cap'>Every planner uses the same world model (c5w), outcome model and execution; M2, M3 and the random control draw a pool of 256 cheap proposals and differ only in the order in which proposals reach the inverse-kinematics filter that keeps 24. Paired differences are over trials both runs finished. Development panel only; nothing here is an official result.</p>")
 
 
+ARM = dict(A="P0 uniform", B="P1 disagreement", C="P2 disagreement + novelty", D="P3 Phase 2.10 library", E="P4 atlas transfer (new)", F="P5 shuffled atlas (control)", G="H2-play: E + V-guided goals", H="H2-play: E + distance-guided goals")
+
+
+def wm_rows(f, models, ticks=("10", "30", "60")):
+    if not Path(f).exists():
+        return None
+    W = json.loads(Path(f).read_text()); T = W["table"]; out = {}
+    for m in models:
+        if m not in T:
+            continue
+        r = {}
+        for t in ticks:
+            r[t] = dict(all=T[m].get("all", {}).get(t, {}).get("comb_mean"), modes=(round(float(np.mean([T[m][c][t]["comb_mean"] for c in ("tipped", "fell back", "slid", "stayed", "fixture contact") if c in T[m] and t in T[m][c]])), 3) if T[m] else None))
+            for c in ("tipped", "fixture contact"):
+                r[t][c] = T[m].get(c, {}).get(t, {}).get("comb_mean")
+        out[m] = r
+    return dict(rollouts=W.get("rollouts"), rows=out, tip=W.get("tip_onset"))
+
+
+def h1():
+    names = ["c5w", "r0"] + [f"{a}{b}" for a in "ABCDEFGH" for b in (5, 25)]; W = wm_rows("results/oplay210b/wm_err/h1_val.json", names)
+    base = load("ours210", "bpanel_t600"); M = {"c5w (no adaptation)": base}
+    for n in ["r0"] + [f"{a}{b}" for a in "ABCDEFGH" for b in (25, 5)]:
+        x = load(f"h1_{n}", "bpanel_t600")
+        if x:
+            M[n] = x
+    A25 = M.get("A25", {}); D25 = M.get("D25", {})
+    sr = {k: dict(sr=rate(list(v.values())), vs_uniform=(paired(v, A25) if A25 and k != "A25" else None), vs_lib=(paired(v, D25) if D25 and k != "D25" else None)) for k, v in M.items()}
+    return dict(wm=W, sr=sr)
+
+
+def h1_md(H):
+    L = []
+    if H["wm"]:
+        L += [f"World-model error on the fixed validation panel (uniform B play on 3 other training objects; {H['wm']['rollouts']} rollouts; combined error rot/30 deg + pos/3 cm, free-running; 'mode-balanced' = mean over realised motion classes):", "",
+              "| model | B data | all @10 | all @30 | mode-balanced @30 | tipped @30 | fixture contact @30 | all @60 |", "|---|---|---|---|---|---|---|---|"]
+        for m, r in H["wm"]["rows"].items():
+            lab = "c5w, no adaptation" if m == "c5w" else ("base replay only" if m == "r0" else f"{ARM[m[0]]}, {m[1:]}k ticks")
+            L.append(f"| {m} | {lab} | {r['10']['all']} | {r['30']['all']} | {r['30']['modes']} | {r['30']['tipped']} | {r['30']['fixture contact']} | {r['60']['all']} |")
+        L.append("")
+    if H["sr"]:
+        L += ["Downstream success on the B panel (banana and sponge on training objects, 96 trials, same planner):", "", "| model | success | paired vs P0 uniform 25k | paired vs P3 library 25k |", "|---|---|---|---|"]
+        for k, v in H["sr"].items():
+            f = lambda p: f"{p['pts']} [{p['ci'][0]}, {p['ci'][1]}] ({p['only_a']}/{p['only_b']})" if p else "-"
+            L.append(f"| {k} | {v['sr']['k']}/{v['sr']['n']} ({v['sr']['pct']} %) | {f(v['vs_uniform'])} | {f(v['vs_lib'])} |")
+    return "\n".join(L)
+
+
 def main():
     S = json.loads(OUT.read_text()) if OUT.exists() else {}
     S["h2_dev"] = h2_dev(); S["h2_html"] = h2_html(S["h2_dev"])
@@ -84,6 +132,7 @@ def main():
         S["cov_html"] = ("<h3>Proposal coverage on frozen pools (offline, simulator-labelled)</h3><div class='tw'><table><tr><th>Order of the 256-proposal pool</th><th>first 12 feasible contain a one-step success</th><th>contain ≥ 20° progress</th><th>median best error (deg-eq.)</th></tr>"
                          + "".join(f"<tr><td>{n}</td><td>{v['within_tol']}/{v['n']}</td><td>{v['progress20']}/{v['n']}</td><td>{v['best_err_median']}</td></tr>" for n, v in rows)
                          + f"</table></div><p class='cap'>Same pool, four orders, first decision of each development trial; every proposal in the heads executed in the simulator from the saved state (a privileged diagnostic, not available to the controller). Any ranker's head reaches tolerance in at most {c['_union_within_tol']} of {c['gen']['n']} decisions: one-step success is rare and most goals need several contacts.</p>")
+    S["h1"] = h1(); S["h1_md"] = h1_md(S["h1"])
     tmp = OUT.with_suffix(".tmp"); tmp.write_text(json.dumps(S, indent=1)); tmp.replace(OUT)
     for c, v in S["h2_dev"].items():
         print(c, v["n"], v["sr"]["all"]["pct"], v["vs_m0"], v["plan_ms"])
