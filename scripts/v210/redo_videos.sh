@@ -29,5 +29,5 @@ bash scripts/v210/assets210.sh
 echo "$(date +%T) videos done"
 # benchmark v2 re-run (user approval 2026-11-04 ~10:50)
 python scripts/v210/jobs.py --ctrl ours_hold base29 --manifest official_v2 --max-actions 500 --name v2 --snap frozen --interleave
-rm -f jobs/p210_v2.txt.done; scripts/guard/launch.sh q210_v2 1G -- python scripts/guard/queue.py jobs/p210_v2.txt --parallel 18 --global-prefix p210 --min-free-gb 6
+rm -f jobs/p210_v2.txt.done; scripts/guard/launch.sh q210_v2 1G -- python scripts/guard/queue.py jobs/p210_v2.txt --parallel 12 --global-prefix p210 --min-free-gb 8
 echo "$(date +%T) v2 evaluation queued"

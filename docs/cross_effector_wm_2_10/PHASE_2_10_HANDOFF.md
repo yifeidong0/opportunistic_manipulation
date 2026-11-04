@@ -5,7 +5,7 @@ Updated 2026-11-04 10:55 CET. **Status: final; approved follow-up running (video
     scripts/guard/launch.sh x210_redo 4G -- bash scripts/v210/redo_videos.sh
     # if the videos are done and only the evaluation needs resuming:
     python scripts/v210/jobs.py --ctrl ours_hold base29 --manifest official_v2 --max-actions 500 --name v2 --snap frozen --interleave
-    rm -f jobs/p210_v2.txt.done; scripts/guard/launch.sh q210_v2 1G -- python scripts/guard/queue.py jobs/p210_v2.txt --parallel 18 --global-prefix p210 --min-free-gb 6
+    rm -f jobs/p210_v2.txt.done; scripts/guard/launch.sh q210_v2 1G -- python scripts/guard/queue.py jobs/p210_v2.txt --parallel 12 --global-prefix p210 --min-free-gb 8
     # records: results/oplay210/eval/<ctrl>/official_v2_t500/<id>.json; after it: tables, v2 videos, page update
 
 ## Where things are
