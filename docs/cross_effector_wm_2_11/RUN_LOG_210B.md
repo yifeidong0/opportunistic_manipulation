@@ -15,3 +15,4 @@
 - 14:36 New artifact page published (live status, early ablations partial): https://claude.ai/artifact/BpqkyYjw62bPefqKMDDkNC
 - 14:41 H2 dev queue paused (running jobs continue) so the H1 play gets CPU slots; play queue at 16. Kill test passed: a killed eval job's unfinished trial is re-listed by the rebuild, its finished trial kept.
 - 14:45 H2-play arms G (V-guided goal selection on top of E) and H (distance heuristic) added: jobs/p210b_play_gh.txt (banana + sponge, 5 objects x 5k, snapshot s7); fine-tunes appended to the GPU chain.
+- 14:49 H2 coverage suite c1 queued (jobs/p210b_cov.txt, 144 dev trials, first decision, 4 rankers' heads of 12 labelled by simulation; snapshot s8).
