@@ -1,6 +1,6 @@
 # Phase 2.10b handoff
 
-Updated 2026-11-04 15:50 CET. **Status: running** (started 13:47, deadline 2026-11-05 09:47). New artifact page: https://claude.ai/artifact/BpqkyYjw62bPefqKMDDkNC (slug 57a96460-19f0-436b-923b-5ba4ceaa8979; build `python scripts/v210b/page210b.py "<status>"`, publish artifacts/cross-effector-wm-2-10b/index.html + assets). Read `PLAN_210B.md` (plan and gates), `DECISIONS_210B.md`, `RUN_LOG_210B.md`.
+Updated 2026-11-04 20:05 CET. **Status: frozen (c10b_m0, FROZEN_210B.json, 20:00); official evaluation running** (started 13:47, deadline 2026-11-05 09:47). New artifact page: https://claude.ai/artifact/BpqkyYjw62bPefqKMDDkNC (slug 57a96460-19f0-436b-923b-5ba4ceaa8979; build `python scripts/v210b/page210b.py "<status>"`, publish artifacts/cross-effector-wm-2-10b/index.html + assets). Read `PLAN_210B.md` (plan and gates), `DECISIONS_210B.md`, `RUN_LOG_210B.md`.
 
 ## Resume after a crash (everything is rebuilt from files on disk)
 
@@ -29,3 +29,13 @@ Records: `results/oplay210b/eval/<controller>/<manifest>_t<cap>/<trial>.json` (a
     scripts/guard/launch.sh q210b_gpu 1G -- python scripts/guard/queue.py jobs/g210b_gpu.txt --parallel 1 --global-prefix g210b --min-free-gb 5
     # H1 downstream MPC (after the fine-tunes): jobs/p210b_h1m.txt
     scripts/guard/launch.sh q210b_h1m 1G -- python scripts/guard/queue.py jobs/p210b_h1m.txt --parallel 16 --global-prefix p210b --min-free-gb 6
+
+## Official evaluation (after the freeze, 20:00)
+
+    # frozen controller and baseline, rebuilt from trial files on disk (lists only missing trials)
+    python scripts/v210b/jobs210b.py eval --ctrl c10b_m0 --manifest official --max-actions 600 --name offo --snap frozen --chunk 3
+    python scripts/v210b/jobs210b.py eval --ctrl ours210 --manifest official --max-actions 600 --name offb --snap s10 --chunk 3
+    scripts/guard/launch.sh q210b_offo 1G -- python scripts/guard/queue.py jobs/p210b_offo.txt --parallel 17 --global-prefix p210b --min-free-gb 6
+    scripts/guard/launch.sh q210b_offb 1G -- python scripts/guard/queue.py jobs/p210b_offb.txt --parallel 16 --global-prefix p210b --min-free-gb 6
+    # records: results/oplay210b/eval/{c10b_m0,ours210}/official_t600/<trial>.json ; validity: VALIDITY_210B_official.json
+    # then: bash scripts/v210b/update210b.sh "<status>" "<status>"; videos: python scripts/v210b/make_videos210b.py --ours c10b_m0 --snap s10, queue jobs/p210b_vid.txt, then bash jobs/p210b_vid_concat.sh
