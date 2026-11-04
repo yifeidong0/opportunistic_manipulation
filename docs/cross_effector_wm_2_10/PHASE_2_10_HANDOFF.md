@@ -1,6 +1,6 @@
 # Phase 2.10 handoff
 
-Updated 2026-11-04 02:00 CET. **Status: frozen 01:54, official evaluation running** (started 16:54, deadline 2026-11-04 10:54). Read `PLAN_210.md`, then `PHASE_2_10_RESULTS.md` (live), `DECISIONS_210.md`, `RUN_LOG_210.md`.
+Updated 2026-11-04 05:20 CET. **Status: official evaluation final (05:02); post-hoc runs and videos running** (started 16:54, deadline 2026-11-04 10:54). Read `PLAN_210.md`, then `PHASE_2_10_RESULTS.md` (live), `DECISIONS_210.md`, `RUN_LOG_210.md`.
 
 ## Where things are
 
@@ -37,6 +37,16 @@ Queue `.done` files list killed jobs as done: `jobs.py` deletes the `.done` file
     scripts/guard/launch.sh q210_legacy 1G -- python scripts/guard/queue.py jobs/p210_legacy_ours.txt --parallel 16 --global-prefix p210 --min-free-gb 6
     # tables
     python scripts/v210/tables210.py --ctrl ours base29 --ref base29 --out docs/cross_effector_wm_2_10/TABLES_210.json
+
+## After the official run
+
+    bash scripts/v210/post_official.sh        # waits for the official run, queues no-fixture pairs and a second seed, renders all videos (re-run safe)
+    bash scripts/v210/posthoc.sh              # post-hoc dev runs: 400-tick budget, 48 proposals, re-run of the frozen controller (determinism check)
+    python scripts/v210/report210.py > results/oplay210/report_numbers.json   # every number of the report
+    python scripts/v210/failures_report.py    # FAILURES_210.json and tables
+    bash scripts/v210/assets210.sh && python scripts/v210/page210.py "<status>"   # page and compressed videos in artifacts/cross-effector-wm-2-10
+
+Memory: loading all official records with their per-tick logs takes several GB; use `summary.load(..., light=True)` unless the logs are needed (systemd-oomd killed three jobs at 05:04-05:07 before this was fixed).
 
 ## Running before the freeze (history)
 

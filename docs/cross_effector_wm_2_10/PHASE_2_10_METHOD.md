@@ -1,6 +1,6 @@
 # Phase 2.10 method
 
-Updated 2026-11-03 17:50 CET. Describes what is implemented; the frozen controller will be named in `FROZEN_210.json`. Simulation only.
+Updated 2026-11-04 05:20 CET. Describes what is implemented and, below, exactly what was frozen (`FROZEN_210.json`, 2026-11-04 01:54). Simulation only.
 
 ## Pipeline
 
@@ -32,6 +32,13 @@ Score = 0.25 · z(OM risk-averse expected error) + 0.75 · z(WM rollout reach-an
 ### Play (exploration arms, `play/play210.py`)
 
 Each decision: ~30 proposals (coverage samples, the planner's own proposals for a random rotation or translation intention, fixture affordances), arm IK walk, 8 labelled by simulation from the saved state (counterfactuals, counted in the budget), continuation from one of them. Arms: A uniform; B WM-ensemble disagreement; C + novelty of predicted effect bins and contact-transition keys; D + transfer score from a cross-tool nearest-neighbour archive (`bench210/transfer210.py`) and retrieved archive contacts.
+
+## Frozen controller (2026-11-04 01:54)
+
+- World model **c5w** (`results/oplay210/wm/c5w`): Phase 2.8 `a` → c3 (3,000 steps on 4.58M ticks of Phase 2.8 + 2.9 play, 10 training tools, fixture sets up to 3 boxes) → c4 (+2,000 steps adding the Phase 2.10 play arms, 5.2M ticks) → c5w (+2,000 steps, support-change windows weighted 2×). Offline: combined error 0.951 at 30 ticks against 1.113 for `a`; tip onsets detected 66 % against 45 %.
+- Outcome model Phase 2.8 `p` (25 %); world model 75 %; time 0.3.
+- Proposals: twist-ranked geometric samples, goal-geometry arc share (full when the gravity direction must change, half for turns about the vertical, none without an orientation target), straight pushes for a position target, episodic memory and retry; inverse-kinematics filter; fixture sweep (tool body along the whole path outside every box by more than 3 mm).
+- Not in the frozen controller (tested, not adopted): event auxiliary heads, risk-neutral or optimistic ensemble aggregation, hold at tolerance, rotation first, joint-goal max, CEM refinement, 48 proposals, faster primitives, the c4/c6w models.
 
 ## Novelty boundary
 
