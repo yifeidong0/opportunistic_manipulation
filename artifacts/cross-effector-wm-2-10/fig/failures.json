@@ -1,46 +1,46 @@
 {
  "base29": {
-  "flip never tipped": 15,
-  "tipped to the wrong pose": 14,
-  "turn knocked over": 29,
+  "flip never tipped": 17,
+  "tipped to the wrong pose": 22,
+  "turn knocked over": 36,
   "position not reached": 8,
   "close but not held": 10,
   "no progress": 2,
-  "object lost": 3,
+  "object lost": 4,
   "safety stop": 2,
-  "other": 19
+  "other": 24
  },
- "c3": {
-  "flip never tipped": 14,
+ "c5w": {
+  "flip never tipped": 18,
+  "tipped to the wrong pose": 16,
+  "turn knocked over": 33,
+  "position not reached": 15,
+  "close but not held": 5,
+  "no progress": 1,
+  "object lost": 6,
+  "safety stop": 1,
+  "other": 16
+ },
+ "c3tw": {
+  "flip never tipped": 19,
   "tipped to the wrong pose": 18,
-  "turn knocked over": 28,
-  "position not reached": 9,
-  "close but not held": 6,
-  "no progress": 0,
-  "object lost": 2,
-  "safety stop": 2,
-  "other": 17
- },
- "e3": {
-  "flip never tipped": 14,
-  "tipped to the wrong pose": 17,
-  "turn knocked over": 28,
-  "position not reached": 9,
-  "close but not held": 7,
-  "no progress": 4,
-  "object lost": 7,
-  "safety stop": 3,
+  "turn knocked over": 37,
+  "position not reached": 4,
+  "close but not held": 9,
+  "no progress": 1,
+  "object lost": 6,
+  "safety stop": 0,
   "other": 18
  },
- "twmf": {
-  "flip never tipped": 15,
-  "tipped to the wrong pose": 14,
-  "turn knocked over": 25,
-  "position not reached": 3,
-  "close but not held": 13,
-  "no progress": 3,
-  "object lost": 5,
-  "safety stop": 2,
-  "other": 13
+ "c5wtwc": {
+  "flip never tipped": 17,
+  "tipped to the wrong pose": 15,
+  "turn knocked over": 39,
+  "position not reached": 7,
+  "close but not held": 11,
+  "no progress": 1,
+  "object lost": 4,
+  "safety stop": 3,
+  "other": 14
  }
 }

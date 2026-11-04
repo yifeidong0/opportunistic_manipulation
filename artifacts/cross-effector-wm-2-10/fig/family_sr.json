@@ -1,58 +1,58 @@
 {
  "base29": {
   "reorientation": [
-   63,
-   95
+   72,
+   113
   ],
   "reposition": [
    100,
    111
   ],
   "repose": [
-   32,
-   92
+   35,
+   109
   ]
  },
- "c3": {
+ "c5w": {
   "reorientation": [
-   69,
-   95
+   79,
+   112
   ],
   "reposition": [
    104,
-   110
-  ],
-  "repose": [
-   29,
-   94
-  ]
- },
- "e3": {
-  "reorientation": [
-   65,
-   94
-  ],
-  "reposition": [
-   100,
    111
   ],
   "repose": [
-   28,
-   95
+   36,
+   109
   ]
  },
- "twmf": {
+ "c3tw": {
   "reorientation": [
-   62,
-   93
+   77,
+   114
   ],
   "reposition": [
-   102,
-   112
+   103,
+   114
   ],
   "repose": [
-   41,
-   93
+   44,
+   108
+  ]
+ },
+ "c5wtwc": {
+  "reorientation": [
+   74,
+   112
+  ],
+  "reposition": [
+   103,
+   108
+  ],
+  "repose": [
+   40,
+   108
   ]
  }
 }

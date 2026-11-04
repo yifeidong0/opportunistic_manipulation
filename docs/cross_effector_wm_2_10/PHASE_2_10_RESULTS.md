@@ -1,6 +1,6 @@
 # Phase 2.10 results (live)
 
-Updated 2026-11-03 23:55 CET. **Status: running, partial.** No official result yet: the official matrix runs only after the controller is frozen (`FROZEN_210.json`, planned by about 05:00). Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Written for a robotics researcher who has not followed the internal phases; everything is simulation (ManiSkill 3, CPU PhysX, xArm7 holding a rigid object as a tool).
+Updated 2026-11-04 01:15 CET. **Status: running, partial.** No official result yet: the official matrix runs only after the controller is frozen (`FROZEN_210.json`, planned by about 05:00). Page: https://claude.ai/artifact/6wGyfn5DYTpQwfpTbB7GXx. Written for a robotics researcher who has not followed the internal phases; everything is simulation (ManiSkill 3, CPU PhysX, xArm7 holding a rigid object as a tool).
 
 ## Question
 
@@ -34,16 +34,16 @@ Failure classes (`failures210.py`): yaw turn knocked over 36, other 24, tipped t
 
 | Variant | Paired trials | Variant / base29 successes | Only variant / only base29 | Difference, points [95 % cluster bootstrap] | Only var / only base: reorientation | reposition | repose |
 |---|---|---|---|---|---|---|---|
+| c5w: world model c4 + 2,000 steps, tip windows 2× | 327 | 215 / 205 | 32 / 22 | +3.1 [-1, +7] | 12/6 | 9/5 | 11/11 |
 | c3: world model fine-tuned on 4.6M ticks of 10-tool play | 322 | 211 / 205 | 30 / 24 | +1.9 [-3, +6] | 14/7 | 9/5 | 7/12 |
 | c4: c3 + Phase 2.10 play | 326 | 212 / 206 | 33 / 27 | +1.8 [-4, +7] | 13/6 | 7/9 | 13/12 |
 | e3: c3 + event auxiliary heads (RQ3) | 307 | 192 / 197 | 25 / 30 | -1.6 [-7, +3] | 12/10 | 4/5 | 9/15 |
 | twmf: twist-ranked proposals + goal-geometry mix + fixture sweep | 318 | 211 / 203 | 37 / 29 | +2.5 [-3, +8] | 13/14 | 8/7 | 16/8 |
 | mean: risk-neutral member aggregation | 327 | 202 / 206 | 14 / 18 | -1.2 [-4, +2] | 7/8 | 2/5 | 5/5 |
 | c3mean: c3 + mean | 289 | 195 / 190 | 31 / 26 | +1.7 [-4, +7] | 11/8 | 6/8 | 14/10 |
-| c3cem: c3 + CEM refinement (partial) | 88 | 67 / 61 | 12 / 6 | +6.8 [-1, +16] | 12/6 | - | - |
-| c3k48: c3 + 48 proposals (partial) | 88 | 64 / 62 | 10 / 8 | +2.3 [-6, +12] | 10/8 | - | - |
-| c3tw: c3 + twmf (partial) | 199 | 153 / 152 | 21 / 20 | +0.5 [-4, +5] | 15/12 | 6/8 | - |
-| c3twc: c3tw + CEM (partial) | 190 | 147 / 145 | 17 / 15 | +1.1 [-4, +6] | 13/10 | 4/5 | - |
+| c3tw: c3 + twmf | 325 | 213 / 203 | 41 / 31 | +3.1 [-2, +8] | 15/12 | 10/10 | 16/9 |
+| c3twc: c3tw + CEM | 324 | 212 / 202 | 35 / 25 | +3.1 [-1, +7] | 13/10 | 8/8 | 14/7 |
+| c5wtwc: c5w + twmf + CEM | 319 | 207 / 199 | 35 / 27 | +2.5 [-3, +8] | 13/11 | 8/3 | 14/13 |
 | c3seq: rotation first for repose (stopped) | 74 | 16 / 27 | 4 / 15 | -14.9 [-27, -3] | - | - | 4/15 |
 | hold: stop inside 0.8 × tolerance (stopped, not adopted) | 192 | 130 / 129 | 1 / 0 | +0.5 |
 
@@ -52,6 +52,10 @@ Failure classes (`failures210.py`): yaw turn knocked over 36, other 24, tipped t
 - Next round on top of c3 (queued 19:40, running after the rows above): 48 proposals (c3k48), CEM refinement (c3cem), joint-goal max for repose (c3jmax), and world model c4 = c3 further trained with the Phase 2.10 play of arms A-D (trained 19:48-20:09, 5.2M ticks).
 - RQ2: all 12 exploration fine-tunes are training or done (8 of 12 at 20:45); closed-loop wrench panel running (about 40 of 144 trials per model so far, too few to read).
 - The 2 × 3 video pipeline (selection rules declared in `scripts/v210/videos210.py` before any official result) was tested end to end on development records.
+
+### Privileged upper bound (simulator ranking of the same proposals; not deployable)
+
+On 30 dev trials (every 12th trial id per family) the simulator-ranked planner `oracle_tw` solves 22/30 (reorientation 7/10, reposition 10/10, repose 5/10). On the same valid trials: oracle 20/28, c5wtwc 19/27, c5w 18/26, c3tw 17/27, base29 16/27. The learned controllers are within one or two trials of simulator ranking, so the remaining gap to 80 % lies mostly in the proposals, their execution and the 300-tick budget rather than in ranking (small sample; being extended to 50 trials).
 
 ### World models: offline gate (position and orientation together)
 

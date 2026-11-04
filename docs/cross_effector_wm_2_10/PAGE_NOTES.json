@@ -17,7 +17,12 @@
   "c3mean": "c3 + risk-neutral aggregation (c3mean)",
   "c3k48": "c3 + 48 proposals (c3k48)",
   "c3cem": "c3 + CEM refinement (c3cem)",
-  "c3jmax": "c3 + joint-goal max (c3jmax)"
+  "c3jmax": "c3 + joint-goal max (c3jmax)",
+  "c5w": "World model c5w (c4 + tip windows 2\u00d7)",
+  "c3tw": "c3 + planner change (c3tw)",
+  "c3twc": "c3 + planner change + CEM (c3twc)",
+  "c5wtwc": "c5w + planner change + CEM (c5wtwc)",
+  "oracle_tw": "Privileged: simulator ranking (oracle_tw)"
  },
  "arms": {
   "A1": "A: uniform feasible contacts",
@@ -29,15 +34,14 @@
  "dev_ctrls": [
   "base29",
   "c3",
+  "c5w",
+  "c3tw",
+  "c3twc",
+  "c5wtwc",
   "e3",
-  "twmf",
-  "mean",
-  "c3mean",
-  "c3k48",
-  "c3cem",
-  "c3jmax"
+  "twmf"
  ],
- "current_html": "<p><b>Partial, development data only (19:45).</b> No official result exists; the official matrix runs after the controller is frozen. Baseline base29 on the full development panel: 208/335 (62 %) \u2014 reposition 100/111, reorientation 72/113 (flips 16/35), repose 36/111. Among the variants run so far, only the world model c3 (fine-tuned on 4.6M ticks of 10-tool play) gains consistently: 115 vs 107 successes on 147 paired trials (+5.4 points, interval -2 to +13). Fixtures obstruct more than they help for base29 (paired removal).</p>",
+ "current_html": "<p><b>Partial, development data only (01:15).</b> No official result yet; the controller is frozen at about 02:00 and then run once on the official matrix. Baseline base29 on the development panel: 208/335 (62 %). Every candidate that combines the new pieces lands about 3 points higher on paired trials (c5w +3.2, c3tw +3.1, c3twc +3.1), around 66-68 % \u2014 well short of the 80 % target. A privileged simulator-ranking upper bound on 30 trials reaches 22/30 (73 %), and on those trials the learned controllers are within one or two successes of it: the remaining gap is in the proposals, execution and the 300-tick budget, not mainly in ranking.</p>",
  "play_caption": "Adaptation to a held tool the base world model never saw (adjustable wrench, a training tool): four exploration strategies with the same simulated-tick budget, 11 training objects \u00d7 15k ticks each (165k per arm). World models are then fine-tuned from the same base model with 0, 27.5k, 82.5k and 165k added ticks.",
  "limits_html": "<ul><li>Simulation only (ManiSkill 3, CPU PhysX, convex-hull collisions, estimated friction).</li><li>The 15 test objects were evaluated in Phases 2.8 and 2.9; the new held-out axes are tools, fixture layouts and the two new task families.</li><li>OOD fixture layouts are parametric holdouts (angles and heights), not new composition types.</li></ul>",
  "fig_captions": {
