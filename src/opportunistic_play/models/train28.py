@@ -3,7 +3,7 @@
 Validation = 20 % of the episodes by hash; open-loop metrics reported for all windows and for contact windows, with the persistence baseline."""
 from __future__ import annotations
 
-import argparse, hashlib, json, os, time
+import argparse, os, hashlib, json, os, time
 from pathlib import Path
 
 import numpy as np
@@ -51,9 +51,17 @@ class Data:
             keep_sc = None
             if cap is not None and idx.get("scenes") and "ticks" in idx["scenes"][0]:                # play budget (Phase 2.10 play): scenes in collection order while their simulated ticks fit in `cap`
                 cs = np.cumsum([s_["ticks"] for s_ in idx["scenes"]]); keep_sc = set(int(k) for k in np.flatnonzero(cs <= cap))
+                part = None
+                if os.environ.get("OPLAY_CAP_MODE") == "frac" and len(keep_sc) < len(cs):        # Phase 2.10b: the next scene counts in part, its first episodes in proportion to the budget left (equal budgets across arms)
+                    j = len(keep_sc); left = cap - (cs[j - 1] if j else 0); ne = sum(1 for e_ in idx["episodes"] if int(e_.get("scene", -1)) == j); part = (j, int(np.floor(ne * left / max(idx["scenes"][j]["ticks"], 1))))
+                    keep_sc.add(j); seen_part = [0]
             for e in idx["episodes"]:
                 if keep_sc is not None and int(e.get("scene", -1)) not in keep_sc:
                     continue
+                if keep_sc is not None and part is not None and int(e.get("scene", -1)) == part[0]:
+                    seen_part[0] += 1
+                    if seen_part[0] > part[1]:
+                        continue
                 if e["n_ticks"] < 8 or (tick_limit is not None and int(hashlib.sha256(f"{d}{e['file']}{e.get('key', '')}".encode()).hexdigest(), 16) % 1000 >= 1000 * tick_limit):
                     continue
                 t = wm.add_tool(e["effector_id"])
