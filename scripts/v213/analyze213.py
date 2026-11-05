@@ -46,6 +46,29 @@ def session(arm, seed, ctx):
         M = [m for m in mp if m.get("align") == al]
         mapped["same" if al is None else al] = dict(retrieved=len(M), instantiated=sum(m["inst"] for m in M), ik=sum(bool(m.get("ik")) for m in M), executed=sum(m["executed"] for m in M), same_mode=sum(bool(m.get("same_mode")) for m in M), face_change=sum(bool(m.get("face_change")) for m in M))
     gm = [e for e in E if e["family"] == "gmap"]; go = [e for e in E if e["family"] == "gown"]
+    disp = {}                                                                # first-contact displacement: intended contact point (theta s, object frame) vs the first logged tool-object contact point (force > 0.5 N), cm
+    try:
+        from scipy.spatial.transform import Rotation as Rot
+        zs = {}
+        for e in E:
+            if not e["labels"]["contact"] or "theta" not in e:
+                continue
+            if e["scene"] not in zs:
+                tf = d / f"ticks_{e['scene']:05d}.npz"
+                if not tf.exists():
+                    continue
+                zs[e["scene"]] = np.load(tf)
+            z = zs[e["scene"]]; k = e["tick_key"]
+            if f"{k}/Fr" not in z.files:
+                continue
+            Fr = z[f"{k}/Fr"]; j = next((i for i in range(len(Fr)) if not np.isnan(Fr[i][0]) and Fr[i][0] > 0.5), None)
+            if j is None:
+                continue
+            q = z[f"{k}/q"][j]; pp = z[f"{k}/p"][j]; Rj = Rot.from_quat([q[1], q[2], q[3], q[0]]); x_b = Rj.inv().apply(np.asarray(Fr[j][4:7], float) - np.asarray(pp, float)); s_b = np.asarray(e["theta"]["s"], float)
+            disp.setdefault(e["family"], []).append(100 * float(np.linalg.norm(x_b - s_b)))
+    except Exception as ex:
+        disp = dict(error=str(ex))
+    first_contact_cm = {k: (round(float(np.median(v)), 2) if isinstance(v, list) else v) for k, v in disp.items()}; first_contact_n = {k: (len(v) if isinstance(v, list) else 0) for k, v in disp.items()}
     return dict(arm=arm, seed=seed, ctx=ctx, status=status, ticks=int(min(I["ticks"], B)), budget=B, edges=len(E), nodes=len(nodes), transitions=len(trans), path_nodes=len(path_nodes), modes=dict(modes),
                 tool_tips=sum(e["labels"]["face_change"] and e["labels"]["contact"] for e in E), fixture_tips=sum(e["labels"]["face_change"] and e["labels"]["contact"] and e["labels"]["env"] for e in E), onsets=sum(e["labels"]["tip_onset"] for e in E),
                 passive_tips=sum(e["labels"]["face_change"] and not e["labels"]["contact"] for e in E), fixture_contacts=sum(e["labels"]["env"] for e in E), first_tool_tip=first, first_fixture_tip=first_fix,
@@ -53,7 +76,7 @@ def session(arm, seed, ctx):
                 decisions=len(dec), tippable_decisions=sum(x["ease"] >= 1.0 for x in dec), touch_decisions=sum(x["gap"] == "touch" for x in dec), ease_mean=round(float(np.mean([x["ease"] for x in dec])), 3) if dec else None,
                 hi_force_per_1k=round(1000 * sum(e["hi_force_ticks"] for e in E) / max(B, 1), 1), funnel=fun, mapped=mapped, gmap_edges=len(gm), gmap_tips=sum(e["labels"]["face_change"] and e["labels"]["contact"] for e in gm), gown_edges=len(go),
                 cells=sorted({e["src"]["cell"] for e in E} | {e["dst"]["cell"] for e in E}), rss_peak_mb=I.get("rss_peak_mb"), seconds=round(I.get("seconds", 0)), library=I["manifest"].get("library", []),
-                nearest_dist=(min((x["dist"] for x in I["manifest"].get("library", [])), default=None)), mapped_total={k: sum(mapped[al][k] for al in mapped) for k in ("retrieved", "instantiated", "ik", "executed", "same_mode", "face_change")})
+                nearest_dist=(min((x["dist"] for x in I["manifest"].get("library", [])), default=None)), first_contact_cm=first_contact_cm, first_contact_n=first_contact_n, mapped_total={k: sum(mapped[al][k] for al in mapped) for k in ("retrieved", "instantiated", "ik", "executed", "same_mode", "face_change")})
 
 
 def boot(vals, n=2000, seed=0):
@@ -89,7 +112,7 @@ def main():
                          nodes_per_1k=round(float(np.mean([v["nodes_per_1k"] for v in V])), 3), trans_per_1k=round(float(np.mean([v["trans_per_1k"] for v in V])), 3), hi_force_per_1k=round(float(np.mean([v["hi_force_per_1k"] for v in V])), 1),
                          first_tool_tip=[v["first_tool_tip"] for v in V], sessions_with_tool_tip=sum(v["tool_tips"] > 0 for v in V), sessions_with_fixture_tip=sum(v["fixture_tips"] > 0 for v in V), mode_share={m: round(c / max(sum(modes.values()), 1), 3) for m, c in modes.items()},
                          funnel={k: sum(v["funnel"][k] for v in V) for k in V[0]["funnel"]}, mapped={al: {k: sum(v["mapped"][al][k] for v in V) for k in V[0]["mapped"][al]} for al in V[0]["mapped"]}, gmap_edges=sum(v["gmap_edges"] for v in V), gmap_tips=sum(v["gmap_tips"] for v in V), gown_edges=sum(v["gown_edges"] for v in V),
-                         rss_peak_mb=max((v["rss_peak_mb"] or 0) for v in V), curve_nodes=np.mean([v["curve_nodes"] for v in V], 0).round(2).tolist(), curve_trans=np.mean([v["curve_trans"] for v in V], 0).round(2).tolist())
+                         rss_peak_mb=max((v["rss_peak_mb"] or 0) for v in V), first_contact_cm={fam: round(float(np.median([v["first_contact_cm"][fam] for v in V if fam in v["first_contact_cm"] and isinstance(v["first_contact_cm"][fam], float)])), 2) for fam in sorted({f for v in V for f in v["first_contact_cm"] if f != "error"})}, curve_nodes=np.mean([v["curve_nodes"] for v in V], 0).round(2).tolist(), curve_trans=np.mean([v["curve_trans"] for v in V], 0).round(2).tolist())
     pairs = {}
     for a, b in (("G0", "U"), ("G1", "U"), ("S", "U"), ("G1", "G0"), ("G1", "G1s"), ("G1s", "G0"), ("G1s", "U")):
         ks = [k for k in S if k[0] == b and (a,) + k[1:] in S and S[k]["status"] == "COMPLETE" and S[(a,) + k[1:]]["status"] == "COMPLETE"]
