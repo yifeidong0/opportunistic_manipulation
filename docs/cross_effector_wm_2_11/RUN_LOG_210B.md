@@ -39,3 +39,4 @@
 - 08:48 Re-render after the ghost rule (q210b_vid7, snapshot s15, 3 at a time, 5 GB per job, slice 10 GB).
 - 08:52 Mosaics respecified (6 successes + 2 failures, no blanks); re-render queue q210b_vid8 (44 slot jobs, 3 at a time; finished slots skipped).
 - 08:55 Page (1793865321-339a): video section moved directly under the title; 2x3 overview (no outline for orientation-only goals) republished. Remaining renders continue (q210b_vid8).
+- 08:58 Force arrows enlarged and labelled; force clips re-rendering (q210b_vid9, snapshot s16): 2x3, force mosaic first.

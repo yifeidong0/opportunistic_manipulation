@@ -72,11 +72,14 @@ class Episode:
         im = self.env.render(); im = im[0].cpu().numpy() if torch.is_tensor(im) else np.asarray(im); sim = Image.fromarray(np.asarray(im)[..., :3].astype(np.uint8)); d = ImageDraw.Draw(sim)
         F = L["F"][k] if k < len(L["F"]) else {}
         if self.style == "force":
-            for key, col in (("robot", (255, 140, 30)), ("step", (40, 210, 90))):
+            for key, col, nm in (("robot", (255, 140, 30), "tool→object"), ("step", (40, 210, 90), "fixture→object")):     # simulated normal force ON the object at its contact point
                 f = F.get(key)
                 if f and f[0] > 0.5:
-                    x = np.asarray(f[4:7]); v = np.asarray(f[1:4]); v = v / max(np.linalg.norm(v), 1e-9) * min(0.0012 * f[0], 0.09); a, b = project(x, self.cam, (VW, VH)), project(x + v, self.cam, (VW, VH))
-                    d.line([tuple(a), tuple(b)], fill=col, width=4); d.ellipse([a[0] - 4, a[1] - 4, a[0] + 4, a[1] + 4], fill=col)
+                    x = np.asarray(f[4:7]); v = np.asarray(f[1:4]); v = v / max(np.linalg.norm(v), 1e-9) * min(0.03 + 0.0015 * f[0], 0.12); a, b = np.asarray(project(x, self.cam, (VW, VH)), float), np.asarray(project(x + v, self.cam, (VW, VH)), float)
+                    d.line([tuple(a), tuple(b)], fill=(0, 0, 0), width=9); d.line([tuple(a), tuple(b)], fill=col, width=6)
+                    u = (b - a) / max(np.linalg.norm(b - a), 1e-6); nrm = np.array([-u[1], u[0]]); hd = [tuple(b + 14 * u), tuple(b + 9 * nrm), tuple(b - 9 * nrm)]; d.polygon(hd, fill=col, outline=(0, 0, 0))
+                    d.ellipse([a[0] - 7, a[1] - 7, a[0] + 7, a[1] + 7], fill=col, outline=(0, 0, 0), width=2)
+                    lab = f"{nm} {f[0]:.0f} N"; tx, ty = b + 16 * u + np.array([4, -8]); w_ = d.textlength(lab, font=fonts[1]); d.rectangle([tx - 3, ty - 2, tx + w_ + 3, ty + 15], fill=(20, 20, 20)); d.text((tx, ty), lab, font=fonts[1], fill=col)
         H = VH + (TL if self.style == "force" else 0); can = Image.new("RGB", (VW + SB, H), (18, 20, 24)); can.paste(sim, (0, 0)); dc = ImageDraw.Draw(can); f1, f2 = fonts; x0 = VW + 10; y = 6
         t = self.t; r = self.r; ok_now = r["success"] and r["t_success"] is not None and k >= r["t_success"]
         dc.text((x0, y), self.label[:34], font=f1, fill=(240, 240, 240)); y += 22
