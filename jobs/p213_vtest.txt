@@ -1,0 +1,3 @@
+p213v_micro_test 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json python scripts/v213/video213.py microscope --arm G1 --seed 1 --ctx A-1-i --out results/phase_2_13/videos/test_microscope_G1_s1_A-1-i.mp4
+p213v_pair_test 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json python scripts/v213/video213.py pair --ctx A-1-i --seed 1 --scene 0 --out results/phase_2_13/videos/test_pair_A-1-i_s1_sc0.mp4
+p213v_hero_test 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json python scripts/v213/video213.py hero --arm G1 --seed 1 --out results/phase_2_13/videos/test_hero_G1_s1.mp4

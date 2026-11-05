@@ -46,7 +46,7 @@ def arr_of(z, k):
 
 # ---------------------------------------------------------------- graph pane in canonical coordinates
 FACE_XY = {"-c2": (0.0, 0.0), "+c0": (1.0, 0.0), "-c0": (-1.0, 0.0), "+c1": (0.0, -1.0), "-c1": (0.0, 1.0), "+c2": (2.0, 0.0)}      # unfolded cube: the resting face -c2 in the centre
-GAP_OFF = {"touch": -0.22, "near": 0.0, "far": 0.22, "none": 0.0}
+GAP_OFF = {"touch": -0.3, "near": 0.0, "far": 0.3, "none": 0.0}
 
 
 def cell_xy(cell):
@@ -54,22 +54,22 @@ def cell_xy(cell):
 
 
 def node_xy(key):
-    cell, gap, yaw = key.split("|"); c = cell_xy(cell); return np.array([c[0] + 0.075 * (int(yaw) - 1.5), c[1] + GAP_OFF.get(gap, 0.0)])
+    cell, gap, yaw = key.split("|"); c = cell_xy(cell); return np.array([c[0] + 0.14 * (int(yaw) - 1.5), c[1] + GAP_OFF.get(gap, 0.0)])
 
 
 class GraphPane:
     """Draws library edges (faded) and the current graph's edges (bold) up to a charged tick; the executing edge dashed; a new node pops."""
 
     def __init__(self, Wp, Hp, fonts):
-        self.W, self.H, self.f = Wp, Hp, fonts; self.sx = Wp / 4.2; self.cx, self.cy = Wp * 0.42, Hp * 0.5
+        self.W, self.H, self.f = Wp, Hp, fonts; self.sx = Wp / 3.7; self.cx, self.cy = Wp * 0.4, Hp * 0.47
 
     def xy(self, key):
-        p = node_xy(key); return (self.cx + p[0] * self.sx * 0.95, self.cy + p[1] * self.sx * 0.7)
+        p = node_xy(key); return (self.cx + p[0] * self.sx * 0.95, self.cy + p[1] * self.sx * 0.85)
 
     def draw(self, lib_edges, cur_edges, t, executing=None, pop=None, title="", legend=True):
         im = Image.new("RGB", (self.W, self.H), (26, 28, 34)); d = ImageDraw.Draw(im); f1, f2 = self.f
         for c, xy in FACE_XY.items():                                             # cell scaffold
-            x, y = self.cx + xy[0] * self.sx * 0.95, self.cy + xy[1] * self.sx * 0.7; d.rectangle([x - 0.42 * self.sx, y - 0.3 * self.sx, x + 0.42 * self.sx, y + 0.3 * self.sx], outline=(60, 64, 72)); d.text((x - 0.4 * self.sx + 3, y - 0.3 * self.sx + 2), f"rest {c}", font=f2, fill=(110, 115, 125))
+            x, y = self.cx + xy[0] * self.sx * 0.95, self.cy + xy[1] * self.sx * 0.85; d.rectangle([x - 0.45 * self.sx, y - 0.4 * self.sx, x + 0.45 * self.sx, y + 0.4 * self.sx], outline=(60, 64, 72)); d.text((x - 0.43 * self.sx + 3, y - 0.4 * self.sx + 2), f"rest {c}", font=f2, fill=(110, 115, 125))
         def arrow(a, b, col, w, dashed=False):
             a, b = np.array(a), np.array(b); v = b - a; n = np.linalg.norm(v)
             if n < 1:
@@ -99,10 +99,10 @@ class GraphPane:
             x, y = self.xy(pop); r = 11; d.ellipse([x - r, y - r, x + r, y + r], outline=(255, 230, 90), width=3)
         d.text((10, 8), title, font=f1, fill=(240, 240, 240))
         if legend:
-            lx = 10; ly = self.H - 24
+            lx = 10; ly = self.H - 42
             for m in ("tip", "fixture", "pivot", "slide", "none"):
                 d.rectangle([lx, ly + 4, lx + 12, ly + 14], fill=MCOL[m]); d.text((lx + 16, ly), m, font=f2, fill=(190, 190, 190)); lx += 24 + int(d.textlength(m, font=f2))
-            d.text((lx + 10, ly), "faded = earlier contexts (library) · bold = this context · dashed = executing · ring = new node", font=f2, fill=(150, 150, 150))
+            d.text((10, ly + 20), "faded = earlier contexts (library) · bold = this context · dashed = executing · ring = new node · rows in a cell: touch / near / far from the fixture", font=f2, fill=(150, 150, 150))
         return im
 
 
@@ -212,9 +212,9 @@ def microscope(arm, seed, ctx, out, n_edges=20):
         for phase, nf in (("pop", int(0.6 * FPS)), ("roll", n * PER_TICK), ("result", int(1.2 * FPS))):
             for i in range(nf):
                 j = min(n - 1, i // PER_TICK) if phase == "roll" else (0 if phase == "pop" else n - 1); s_im = sim.frame(arr, j, f2)
-                g_im = GP.draw([x for x in allE if x is not e], [], 10 ** 9, executing=(e if phase != "result" else None), pop=(e["dst"]["key"] if phase == "result" else None), title=f"all {len(allE)} verified edges of {ctx}; this edge highlighted")
+                g_im = GP.draw([x for x in allE if x is not e], [], 10 ** 9, executing=(e if phase != "result" else None), pop=(e["dst"]["key"] if phase == "result" else None), title=f"{len(allE)} verified edges of {ctx} · this one highlighted")
                 if phase == "result":
-                    g_im2 = GP.draw([x for x in allE if x is not e], [e], 10 ** 9, pop=e["dst"]["key"], title=f"all {len(allE)} verified edges of {ctx}; this edge highlighted"); g_im = g_im2
+                    g_im2 = GP.draw([x for x in allE if x is not e], [e], 10 ** 9, pop=e["dst"]["key"], title=f"{len(allE)} verified edges of {ctx} · this one highlighted"); g_im = g_im2
                 can = Image.new("RGB", (W, H), (18, 20, 24)); can.paste(s_im, (10, 50)); can.paste(g_im, (SIMW + 20, 50)); dd = ImageDraw.Draw(can); dd.text((10, 10), head, font=f1, fill=(245, 245, 245)); y = SIMH + 60
                 L = e["labels"]; seq = L["seq"].replace("R", "tool ").replace("T", "table ").replace("F", "fixture ")
                 dd.text((10, y), f"contact sequence (R tool, T table, F fixture): {L['seq']}", font=f2, fill=(210, 210, 210)); dd.text((10, y + 22), f"source node: tipping ease {e['src']['tip_ease']:.2f}, gap {e['src']['gap_bin']} · ticks {e['ticks']} · peak force {e['force']:.0f} N (simulated) · high-force ticks {e['hi_force_ticks']}", font=f2, fill=(180, 180, 180))
@@ -227,20 +227,51 @@ def microscope(arm, seed, ctx, out, n_edges=20):
 
 
 class Panel213(Track):
-    """2.12 track with the 2.13 sidebar: node, tipping ease, mode of each branch, proposal source, mapped origin."""
+    """2.12 track (same replay, forces and mode timeline) with the 2.13 sidebar: node and tipping ease, the graph's prediction or the mapped source, the realised mode and node, face-change label."""
 
     def frame(self, k, fonts, W_, H_):
-        im = super().frame(k, fonts, W_, H_); return im
+        from mani_skill.utils.structs.pose import Pose
+        f1, f2 = fonts; can = Image.new("RGB", (W_, H_), (18, 20, 24)); dc = ImageDraw.Draw(can)
+        if not self.segs:
+            dc.text((20, H_ // 2 - 30), self.title, font=f1, fill=(230, 230, 230)); return can
+        s, j = self.locate(k); arr, info = s["arr"], s["info"]
+        if self.cur != s["scene"]:
+            self.open(s["scene"])
+        u = self.u; u.agent.robot.set_qpos(torch.as_tensor(np.asarray(arr["qpos"][j], np.float32))[None]); u.cube.set_pose(Pose.create_from_pq(torch.as_tensor(np.asarray(arr["p"][j], np.float32))[None], torch.as_tensor(np.asarray(arr["q"][j], np.float32))[None]))
+        im = self.env.render(); im = im[0].cpu().numpy() if torch.is_tensor(im) else np.asarray(im); sim = Image.fromarray(np.asarray(im)[..., :3].astype(np.uint8)); d = ImageDraw.Draw(sim); hi = False
+        for key, col, nm in (("F_robot", (255, 140, 30), "tool"), ("F_step", (40, 210, 90), "fixture")):
+            f = arr[key][j]
+            if not np.isnan(f[0]) and f[0] > 0.5:
+                hi = hi or (key == "F_robot" and f[0] > 45); x = np.asarray(f[4:7]); v = np.asarray(f[1:4]); v = v / max(np.linalg.norm(v), 1e-9) * min(0.03 + 0.0015 * f[0], 0.12)
+                a, b = np.asarray(project(x, self.cam, (VW, VH)), float), np.asarray(project(x + v, self.cam, (VW, VH)), float); d.line([tuple(a), tuple(b)], fill=(0, 0, 0), width=8); d.line([tuple(a), tuple(b)], fill=col, width=5)
+                d.ellipse([a[0] - 6, a[1] - 6, a[0] + 6, a[1] + 6], fill=col, outline=(0, 0, 0)); lab = f"{nm}→object {f[0]:.0f} N"; tx, ty = b + np.array([6, -8]); w_ = d.textlength(lab, font=f2); d.rectangle([tx - 3, ty - 2, tx + w_ + 3, ty + 16], fill=(20, 20, 20)); d.text((tx, ty), lab, font=f2, fill=col)
+        d.text((8, VH - 22), "replay of logged states · simulated forces", font=f2, fill=(235, 235, 235), stroke_width=2, stroke_fill=(0, 0, 0)); can.paste(sim, (0, 0)); x0 = VW + 8; y = 6; dc.text((x0, y), self.title, font=f1, fill=(245, 245, 245)); y += 26
+        can.paste(self.TH.draw(R.from_quat([arr["q"][j][1], arr["q"][j][2], arr["q"][j][3], arr["q"][j][0]]).as_matrix()), (x0 + SB - 110, y)); dc.text((x0, y + 4), "object now", font=f2, fill=(170, 170, 170)); dc.text((x0, y + 24), f"support face {face_of(arr['q'][j])}", font=f2, fill=(210, 210, 210)); y += 102
+        real = info.get("mode"); L = [(f"tool: {short(self.tool)}", (210, 210, 210)), (f"object: {info.get('obj', '')}", (210, 210, 210)), (info.get("fixture", ""), (170, 170, 170)), (info.get("id", ""), (150, 150, 150)), (f"seed {self.seed} · tick {info.get('t0', 0) + j}", (150, 150, 150)),
+             (info.get("act", ""), (200, 200, 200)), (info.get("pred", "") or "", (200, 200, 200)), (info.get("rank", ""), (170, 170, 170)),
+             ("outcome: " + ("NO CONTACT" if real == "no contact" else str(real).upper()), (240, 110, 90) if real == "no contact" else ((90, 225, 120) if real in ("tip", "fixture", "pivot") else (235, 235, 235))),
+             (info.get("note", ""), (210, 210, 210)), (f"peak force {info.get('peak', 0):.0f} N" + ("  · now > 45 N" if hi else ""), (255, 160, 60) if hi else (170, 170, 170)), (info.get("note2", ""), (255, 220, 120))]
+        for t, col in L:
+            if t:
+                dc.text((x0, y), t[:34], font=f2, fill=col); y += 18
+        if self.timeline is not None:
+            import video212 as v2; y0 = VH + 6; x1, x2 = 10, W_ - 10; sc = (x2 - x1) / v2.BUD; tk = info.get("t0", 0) + j
+            for t0, ln, m in self.timeline:
+                dc.rectangle([x1 + t0 * sc, y0, x1 + (t0 + ln) * sc, y0 + 14], fill=MCOL.get(m, (120, 120, 120)))
+            dc.line([(x1 + tk * sc, y0 - 3), (x1 + tk * sc, y0 + 17)], fill=(255, 255, 255), width=3); dc.text((x1, y0 + 15), f"tick {tk:,} / {v2.BUD:,}", font=f2, fill=(170, 170, 170)); lx = x1 + 150
+            for m in ("tip", "fixture", "pivot", "slide", "none", "no contact"):
+                dc.rectangle([lx, y0 + 19, lx + 10, y0 + 29], fill=MCOL[m]); dc.text((lx + 13, y0 + 15), m, font=f2, fill=(170, 170, 170)); lx += 22 + int(dc.textlength(m, font=f2))
+        return can
 
 
 def pair(ctx, seed, scene, out):
-    arms = [("U", "U · uniform play"), ("S", "S · frozen atlas (state-blind)"), ("G0", "G0 · graph frontier"), ("G1", "G1 · graph frontier + mapped sources")]; tr = []; sel = {}; c = D["contexts"][ctx]
+    arms = [("U", "U · uniform play"), ("S", "S · frozen atlas"), ("G0", "G0 · graph frontier"), ("G1", "G1 · graph + sources")]; tr = []; sel = {}; c = D["contexts"][ctx]
     for arm, name in arms:
         X = load_ctx(arm, seed, ctx); I = X["I"]; segs = []; cum = 0; scenes = {}; tl = []; sc = I["scenes"][scene]; scenes[scene] = dict(boxes=sc["fixtures"], origin=sc["xy"], q_start=sc["q_start_xyzw"]); fx = FIXN[c["fixture"]]
         for r in X["recs"].get(scene, []):
             e = X["E"][r["eid"]]; k = r["tick_key"]; arr = arr_of(X["ticks"][scene], k); pred = r.get("pred213") or {}
-            segs.append(dict(arr=arr, info=dict(id=f"decision {r['decision']} · {'continued' if r.get('chosen') else 'branch'} · {e['eid']}", fixture=f"fixture: {fx}", t0=cum, act=f"from {e['src']['key']} (ease {e['src']['tip_ease']:.2f})", pred=(f"mapped from {e['mapped_from']}" if e.get("mapped_from") else (f"graph: novelty {pred.get('nov', 0):.2f}, ease {pred.get('ease', 0):.2f}" if pred else None)),
-                                                 rank=f"proposed by: {r.get('source')}", mode=e["mode"], peak=e["force"], note=f"settled tilt {e['tilt_settled']:.0f}° → {e['dst']['key']}", note2=(" · ".join(label_edge(e)))[:34]), scene=scene)); tl.append((cum, len(arr["qpos"]), e["mode"])); cum += len(arr["qpos"])
+            segs.append(dict(arr=arr, info=dict(id=f"dec {r['decision']} · {'continued' if r.get('chosen') else 'branch'} · {e['eid'].split(':')[1]}", obj=NAMES[c["object"]], fixture=f"fixture: {FIXN[c['fixture']]}", t0=cum, act=f"node {e['src']['key']} ease {e['src']['tip_ease']:.2f}", pred=(f"mapped from {e['mapped_from']}" if e.get("mapped_from") else (f"graph: nov {pred.get('nov', 0):.2f} ease {pred.get('ease', 0):.2f}" if pred else None)),
+                                                 rank=f"proposed by: {r.get('source')}", mode=e["mode"], peak=e["force"], note=f"tilt {e['tilt_settled']:.0f}° → {e['dst']['key']}", note2=(" · ".join(label_edge(e)))), scene=scene)); tl.append((cum, len(arr["qpos"]), e["mode"])); cum += len(arr["qpos"])
         sel[arm] = dict(branches=len(segs), ticks=cum, tool_tips=sum(1 for r in X["recs"].get(scene, []) if X["E"][r["eid"]]["labels"]["face_change"] and X["E"][r["eid"]]["labels"]["contact"]))
         tr.append(Panel213(asset=c["object"], tool=c["tool"], title=name, segs=segs, scenes=scenes, seed=seed, timeline=tl, n=max(cum, 1)))
     cam = frame_cam([p for t in tr for sg in t.segs for p in sg["arr"]["p"]], tr[0].scenes[scene]["origin"])

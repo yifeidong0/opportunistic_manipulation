@@ -70,7 +70,11 @@ def main():
                 r = session(arm, s, c)
                 if r is not None:
                     S[(arm, s, c)] = r
-    keys = ["nodes", "transitions", "tool_tips", "fixture_tips", "onsets", "auc_nodes", "auc_trans", "tippable_decisions", "fixture_contacts", "path_nodes"]
+    for k, v in S.items():                                                    # ticks to reach 80 % of uniform play's final distinct-node count on the same (seed, context); censored at the budget
+        ref = S.get(("U",) + k[1:]); v["ticks_to_ref"] = None
+        if ref is not None and ref["status"] == "COMPLETE" and v["status"] == "COMPLETE":
+            target = 0.8 * ref["nodes"]; grid = np.linspace(0, v["budget"], GRID + 1)[1:]; hit = [g for g, c in zip(grid, v["curve_nodes"]) if c >= target]; v["ticks_to_ref"] = int(hit[0]) if hit else int(v["budget"]); v["ref_reached"] = bool(hit)
+    keys = ["nodes", "transitions", "tool_tips", "fixture_tips", "onsets", "auc_nodes", "auc_trans", "tippable_decisions", "fixture_contacts", "path_nodes", "ticks_to_ref"]
     arms = {}
     for arm in ARMS:
         V = [v for k, v in S.items() if k[0] == arm and v["status"] == "COMPLETE"]

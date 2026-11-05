@@ -1,0 +1,1 @@
+p213w_test 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json OPLAY_DEVICE=cpu python -m opportunistic_play.models.train28 --roots results/phase_2_13/wmdata/U_s1 --out results/phase_2_13/wm/test --steps 3 --init results/oplay210/wm/c5w --lr 2e-4 --n-fix 1
