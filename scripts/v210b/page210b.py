@@ -84,6 +84,18 @@ def main():
     h.append("<h2>Current verdict</h2>")
     v = S.get("verdict_html")
     h.append(v if v else "<div class='box'><span class='pend'>Preliminary.</span> Official evaluation has not run yet; the numbers below are development-panel results and diagnostics. The 80 % in-domain and 80 % out-of-domain targets are judged only on the frozen official matrix.</div>")
+    # ---------------------------------------------------------------- videos (overall evidence first)
+    A = OUT / "assets"; vid = lambda n, cap: (f"<figure><video controls preload='none' poster='assets/{n}.jpg' src='assets/{n}.mp4'></video><figcaption class='cap'>{cap}</figcaption></figure>" if (A / f"{n}.mp4").exists() else "")
+    VC = {"mosaic_c10b_m0": "Frozen 2.10b controller on counted official trials, replayed exactly at 0.6x real time. Rows: reorientation, reposition, repose; columns: in-domain, one held-out axis (object, tool or OOD fixture), all three held out. Per panel 15 successes that finished within 200 ticks, then 5 failures (first 200 ticks shown), chosen by trial id under rules fixed before the official run; panels are time-synchronised, a finished episode holds its last frame, white separates episodes. Green wireframe: goal pose; blue ring: goal position (scored parts only). Curated qualitative evidence, not a success rate.",
+          "overview_2x3": "One counted official trial per task family (columns), clean (top) and with simulated normal forces of the held tool (orange) and of the fixture (green) on the object (bottom); same rollout.",
+          "pairs_reorientation": "Ours and the baseline on the same trials (reorientation): left the frozen 2.10b controller, right the Phase 2.10 controller; trials only ours solved, only the baseline solved, both (fewer than planned where too few qualified).",
+          "pairs_reposition": "Ours and the baseline on the same trials (reposition).", "pairs_repose": "Ours and the baseline on the same trials (repose).",
+          "mosaic_ours210": "Baseline (Phase 2.10 controller under the 2.10b protocol), same layout and selection rule on its own counted official trials.",
+          "fixture_pairs": "Same development trial with its fixture (left) and with the box removed (right): trials the fixture helped, then hindered.",
+          "h1_pairs": "New held tools (banana, sponge): world model adapted with transfer-guided play (left) vs uniform play (right), same 40k-tick budget, same trial."}
+    vids = "".join(vid(n, c) for n, c in VC.items())
+    if vids:
+        h.append("<h2>What the robot does: videos of counted trials</h2>" + vids)
     # ---------------------------------------------------------------- benchmark
     h.append("<h2>Benchmark: random stable goals, one fixture at most</h2>")
     h.append("<p>Three task families share one goal interface: <b>reorientation</b> (a stable orientation at least 60° away, position free), <b>reposition</b> (planar centre of mass moved 6–18 cm, orientation free) and <b>repose</b> (both). Goal orientations are random stable resting poses of the object (from a per-object stable-pose table; fragile poses such as a box standing on its small end are excluded), half of them a turn about the vertical and half a change of the face it rests on. Success: within 30° and/or 3 cm, resting on the table, for 3 consecutive control ticks after the robot touched it; the episode stops at once. Goals are placed on free table at least 2 cm plus 10 % of the object size from the fixture, with an unobstructed straight path. Every trial's validity (start settles, goal pose is stable) is decided once, without any controller.</p>")
