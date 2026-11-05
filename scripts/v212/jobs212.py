@@ -1,0 +1,25 @@
+"""Phase 2.12 job lists, rebuilt from files on disk (a finished unit has its output file; queue .done files are never trusted).
+  python scripts/v212/jobs212.py e1 --snap S   -> jobs/p212_e1.txt (pools first, then every unfinished (state, role) branch job)
+  python scripts/v212/jobs212.py e2 --snap S   -> jobs/p212_e2.txt (unfinished play sessions)"""
+import argparse, json, subprocess
+from pathlib import Path
+D = json.load(open("results/phase_2_12/DESIGN_212.json")); ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["e1", "e2"]); ap.add_argument("--snap", required=True); a = ap.parse_args()
+E = f"env PYTHONPATH=results/phase_2_12/snap/{a.snap}/src OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json"; run = subprocess.run(["systemctl", "--user", "list-units", "bdex-p212_*", "--no-legend", "--plain"], capture_output=True, text=True).stdout; L = []
+if a.what == "e1":
+    E1 = Path("results/phase_2_12/e1"); need = [s["sid"] for s in D["states"] if not (E1 / s["sid"] / "pool.json").exists()]
+    if need and "p212_e1_pools" not in run:
+        L.append(f"p212_e1_pools 3G -- {E} python scripts/v212/e1_run212.py --role pool --sid {' '.join(need)}")
+    for role in ("B", "S"):
+        for s in D["states"]:
+            f = E1 / s["sid"] / f"branches_{role}.json"
+            if (f.exists() and json.loads(f.read_text()).get("complete")) or f"p212_e1_{role}_{s['sid']}" in run:
+                continue
+            L.append(f"p212_e1_{role}_{s['sid']} 3G -- {E} python scripts/v212/e1_run212.py --role {role} --sid {s['sid']}")
+else:
+    for x in D["sessions"]:
+        out = Path(f"results/phase_2_12/e2/{x['arm']}/{x['tool'].split(':')[1]}/{x['scene']}/s{x['seed']}/ds"); name = f"p212_e2_{x['arm']}_{x['tool'].split('_')[1]}_{x['scene']}_s{x['seed']}"
+        f = out / "index.json"
+        if (f.exists() and json.loads(f.read_text())["ticks"] >= x["budget"]) or name in run:
+            continue
+        L.append(f"{name} 3G -- {E} python scripts/v212/e2_play212.py --arm {x['arm']} --tool {x['tool']} --asset {x['asset']} --scene {x['scene']} --seed {x['seed']} --budget {x['budget']} --out {out}")
+f = Path(f"jobs/p212_{a.what}.txt"); f.write_text("".join(x + "\n" for x in L)); Path(str(f) + ".done").unlink(missing_ok=True); print(f, len(L), "jobs")

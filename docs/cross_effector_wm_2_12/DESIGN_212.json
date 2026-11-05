@@ -1,0 +1,1079 @@
+{
+ "frozen": "2026-11-05 15:59 CET",
+ "objects": {
+  "flat": "Wrigley_Orbit_Mint_Variety_18_Count",
+  "pivot": "036_wood_block",
+  "extents_cm": {
+   "flat": [
+    5.0,
+    19.3,
+    22.8
+   ],
+   "pivot": [
+    9.3,
+    9.4,
+    21.0
+   ]
+  }
+ },
+ "sources": {
+  "ycb:011_banana": "ycb:040_large_marker",
+  "ycb:026_sponge": "ycb:004_sugar_box"
+ },
+ "states": [
+  {
+   "sid": "Wrigley_banana_none_p0",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "tool_b": "ycb:011_banana",
+   "tool_s": "ycb:040_large_marker",
+   "fixture": "none",
+   "pose": 0,
+   "pose_prob": 0.40940328355879596,
+   "q_start_xyzw": [
+    -0.6626640950861671,
+    -0.2321126259044471,
+    0.23251586755168216,
+    0.6730054957547241
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [],
+   "recipe": null,
+   "layout_turn": null,
+   "seed": 712535798
+  },
+  {
+   "sid": "Wrigley_banana_none_p1",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "tool_b": "ycb:011_banana",
+   "tool_s": "ycb:040_large_marker",
+   "fixture": "none",
+   "pose": 1,
+   "pose_prob": 0.40861470004148,
+   "q_start_xyzw": [
+    -0.6418562077753525,
+    0.3091939734432723,
+    0.3076797283611937,
+    -0.6306765257104364
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [],
+   "recipe": null,
+   "layout_turn": null,
+   "seed": 2116221513
+  },
+  {
+   "sid": "Wrigley_banana_none_p2",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "tool_b": "ycb:011_banana",
+   "tool_s": "ycb:040_large_marker",
+   "fixture": "none",
+   "pose": 2,
+   "pose_prob": 0.053630030387712566,
+   "q_start_xyzw": [
+    0.7066446246393824,
+    -0.06857910670639744,
+    0.7016012923768815,
+    0.06087616222059766
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [],
+   "recipe": null,
+   "layout_turn": null,
+   "seed": 1854064325
+  },
+  {
+   "sid": "Wrigley_banana_wall_p0",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "tool_b": "ycb:011_banana",
+   "tool_s": "ycb:040_large_marker",
+   "fixture": "wall",
+   "pose": 0,
+   "pose_prob": 0.40940328355879596,
+   "q_start_xyzw": [
+    -0.25087390711551427,
+    0.655791321038349,
+    -0.6661170608593894,
+    0.25157123685235167
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [
+    {
+     "type": "wall",
+     "center": [
+      0.05714866667566926,
+      0.09645060379704448,
+      0.027760914188486755
+     ],
+     "half": [
+      0.15,
+      0.01145972198190462,
+      0.027760914188486755
+     ],
+     "yaw": 2.431351988219583,
+     "mu": 0.6947560662364596
+    }
+   ],
+   "recipe": "705f663da9df5d28",
+   "layout_turn": 0,
+   "seed": 49669003
+  },
+  {
+   "sid": "Wrigley_banana_wall_p1",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "tool_b": "ycb:011_banana",
+   "tool_s": "ycb:040_large_marker",
+   "fixture": "wall",
+   "pose": 1,
+   "pose_prob": 0.40861470004148,
+   "q_start_xyzw": [
+    0.3957911465901243,
+    0.5923931742975016,
+    0.581534464537979,
+    0.3927306480033497
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [
+    {
+     "type": "wall",
+     "center": [
+      -0.08056844006040337,
+      0.23923323928930373,
+      0.027791650493088463
+     ],
+     "half": [
+      0.15,
+      0.01145972198190462,
+      0.027791650493088463
+     ],
+     "yaw": -3.0664351555625555,
+     "mu": 0.6947560662364596
+    }
+   ],
+   "recipe": "705f663da9df5d28",
+   "layout_turn": 1,
+   "seed": 726026947
+  },
+  {
+   "sid": "Wrigley_banana_wall_p2",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "tool_b": "ycb:011_banana",
+   "tool_s": "ycb:040_large_marker",
+   "fixture": "wall",
+   "pose": 2,
+   "pose_prob": 0.053630030387712566,
+   "q_start_xyzw": [
+    0.5015281389252255,
+    0.5025129304551085,
+    0.49237466979242583,
+    -0.5035051788595809
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [
+    {
+     "type": "wall",
+     "center": [
+      -0.19346211937085614,
+      0.2982898051181635,
+      0.05
+     ],
+     "half": [
+      0.15,
+      0.01145972198190462,
+      0.05
+     ],
+     "yaw": -3.0664351555625555,
+     "mu": 0.6947560662364596
+    }
+   ],
+   "recipe": "705f663da9df5d28",
+   "layout_turn": 1,
+   "seed": 233803221
+  },
+  {
+   "sid": "Wrigley_sponge_none_p0",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "tool_b": "ycb:026_sponge",
+   "tool_s": "ycb:004_sugar_box",
+   "fixture": "none",
+   "pose": 0,
+   "pose_prob": 0.40940328355879596,
+   "q_start_xyzw": [
+    -0.45434989746929183,
+    0.5353187318694075,
+    -0.5448274057147108,
+    0.45843551777927444
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [],
+   "recipe": null,
+   "layout_turn": null,
+   "seed": 1049123484
+  },
+  {
+   "sid": "Wrigley_sponge_none_p1",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "tool_b": "ycb:026_sponge",
+   "tool_s": "ycb:004_sugar_box",
+   "fixture": "none",
+   "pose": 1,
+   "pose_prob": 0.40861470004148,
+   "q_start_xyzw": [
+    -0.5726769328687854,
+    0.42381769103400563,
+    0.42023860748751246,
+    -0.5619779427197843
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [],
+   "recipe": null,
+   "layout_turn": null,
+   "seed": 875722636
+  },
+  {
+   "sid": "Wrigley_sponge_none_p2",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "tool_b": "ycb:026_sponge",
+   "tool_s": "ycb:004_sugar_box",
+   "fixture": "none",
+   "pose": 2,
+   "pose_prob": 0.053630030387712566,
+   "q_start_xyzw": [
+    0.7020614994255753,
+    -0.10563792137624702,
+    0.6974301451350325,
+    0.09768046503035561
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [],
+   "recipe": null,
+   "layout_turn": null,
+   "seed": 1101421143
+  },
+  {
+   "sid": "Wrigley_sponge_wall_p0",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "tool_b": "ycb:026_sponge",
+   "tool_s": "ycb:004_sugar_box",
+   "fixture": "wall",
+   "pose": 0,
+   "pose_prob": 0.40940328355879596,
+   "q_start_xyzw": [
+    -0.1275222813044697,
+    -0.6904621943245917,
+    0.699639175872065,
+    0.13230664973625167
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [
+    {
+     "type": "wall",
+     "center": [
+      -0.04451470640454529,
+      0.09821845066351378,
+      0.027760914188486755
+     ],
+     "half": [
+      0.15,
+      0.01145972198190462,
+      0.027760914188486755
+     ],
+     "yaw": 2.431351988219583,
+     "mu": 0.6947560662364596
+    }
+   ],
+   "recipe": "705f663da9df5d28",
+   "layout_turn": 0,
+   "seed": 434969709
+  },
+  {
+   "sid": "Wrigley_sponge_wall_p1",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "tool_b": "ycb:026_sponge",
+   "tool_s": "ycb:004_sugar_box",
+   "fixture": "wall",
+   "pose": 1,
+   "pose_prob": 0.40861470004148,
+   "q_start_xyzw": [
+    -0.6866964894402129,
+    0.1898110535871997,
+    0.19031417162804554,
+    -0.6754259481276506
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [
+    {
+     "type": "wall",
+     "center": [
+      -0.07374648262829524,
+      0.10357602379462731,
+      0.027791650493088457
+     ],
+     "half": [
+      0.15,
+      0.01145972198190462,
+      0.027791650493088457
+     ],
+     "yaw": 2.431351988219583,
+     "mu": 0.6947560662364596
+    }
+   ],
+   "recipe": "705f663da9df5d28",
+   "layout_turn": 0,
+   "seed": 2078698790
+  },
+  {
+   "sid": "Wrigley_sponge_wall_p2",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "tool_b": "ycb:026_sponge",
+   "tool_s": "ycb:004_sugar_box",
+   "fixture": "wall",
+   "pose": 2,
+   "pose_prob": 0.053630030387712566,
+   "q_start_xyzw": [
+    -0.22694662334711005,
+    0.6727146122686246,
+    -0.2319072266724554,
+    -0.6649581331247174
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [
+    {
+     "type": "wall",
+     "center": [
+      -0.11463204636894632,
+      0.12225938372529184,
+      0.05
+     ],
+     "half": [
+      0.15,
+      0.01145972198190462,
+      0.05
+     ],
+     "yaw": 2.431351988219583,
+     "mu": 0.6947560662364596
+    }
+   ],
+   "recipe": "705f663da9df5d28",
+   "layout_turn": 0,
+   "seed": 122065449
+  },
+  {
+   "sid": "036_banana_none_p0",
+   "asset": "036_wood_block",
+   "tool_b": "ycb:011_banana",
+   "tool_s": "ycb:040_large_marker",
+   "fixture": "none",
+   "pose": 0,
+   "pose_prob": 0.233989642359546,
+   "q_start_xyzw": [
+    0.41026911339606803,
+    0.5765028681974157,
+    0.42563961765104436,
+    -0.564051959875356
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [],
+   "recipe": null,
+   "layout_turn": null,
+   "seed": 1644388790
+  },
+  {
+   "sid": "036_banana_none_p1",
+   "asset": "036_wood_block",
+   "tool_b": "ycb:011_banana",
+   "tool_s": "ycb:040_large_marker",
+   "fixture": "none",
+   "pose": 1,
+   "pose_prob": 0.22560962157475625,
+   "q_start_xyzw": [
+    0.644616303627814,
+    -0.29109162079168177,
+    -0.6405780211140313,
+    -0.29899044845566136
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [],
+   "recipe": null,
+   "layout_turn": null,
+   "seed": 348414503
+  },
+  {
+   "sid": "036_banana_none_p2",
+   "asset": "036_wood_block",
+   "tool_b": "ycb:011_banana",
+   "tool_s": "ycb:040_large_marker",
+   "fixture": "none",
+   "pose": 2,
+   "pose_prob": 0.22348234664522887,
+   "q_start_xyzw": [
+    -0.6849357780513609,
+    0.17270260398836929,
+    -0.1709147040687426,
+    0.6868951553577209
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [],
+   "recipe": null,
+   "layout_turn": null,
+   "seed": 796686261
+  },
+  {
+   "sid": "036_banana_wall_p0",
+   "asset": "036_wood_block",
+   "tool_b": "ycb:011_banana",
+   "tool_s": "ycb:040_large_marker",
+   "fixture": "wall",
+   "pose": 0,
+   "pose_prob": 0.233989642359546,
+   "q_start_xyzw": [
+    0.18489570426279334,
+    0.6830006449424542,
+    0.2036300954165553,
+    -0.6766524084003559
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [
+    {
+     "type": "wall",
+     "center": [
+      -0.061413531004142236,
+      0.1538890127835562,
+      0.05
+     ],
+     "half": [
+      0.15,
+      0.01145972198190462,
+      0.05
+     ],
+     "yaw": 2.431351988219583,
+     "mu": 0.6947560662364596
+    }
+   ],
+   "recipe": "705f663da9df5d28",
+   "layout_turn": 0,
+   "seed": 1907703212
+  },
+  {
+   "sid": "036_banana_wall_p1",
+   "asset": "036_wood_block",
+   "tool_b": "ycb:011_banana",
+   "tool_s": "ycb:040_large_marker",
+   "fixture": "wall",
+   "pose": 1,
+   "pose_prob": 0.22560962157475625,
+   "q_start_xyzw": [
+    -0.4349053076080184,
+    -0.5577830079988895,
+    0.44162895115193224,
+    -0.5519957960949795
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [
+    {
+     "type": "wall",
+     "center": [
+      -0.030581494013282404,
+      0.17446506603911474,
+      0.05
+     ],
+     "half": [
+      0.15,
+      0.01145972198190462,
+      0.05
+     ],
+     "yaw": 2.431351988219583,
+     "mu": 0.6947560662364596
+    }
+   ],
+   "recipe": "705f663da9df5d28",
+   "layout_turn": 0,
+   "seed": 1910752108
+  },
+  {
+   "sid": "036_banana_wall_p2",
+   "asset": "036_wood_block",
+   "tool_b": "ycb:011_banana",
+   "tool_s": "ycb:040_large_marker",
+   "fixture": "wall",
+   "pose": 2,
+   "pose_prob": 0.22348234664522887,
+   "q_start_xyzw": [
+    -0.548016722525512,
+    -0.44569146425703815,
+    0.44833106441433856,
+    0.5477554629594484
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [
+    {
+     "type": "wall",
+     "center": [
+      -0.04158769850698378,
+      0.1749250835902012,
+      0.05
+     ],
+     "half": [
+      0.15,
+      0.01145972198190462,
+      0.05
+     ],
+     "yaw": 2.431351988219583,
+     "mu": 0.6947560662364596
+    }
+   ],
+   "recipe": "705f663da9df5d28",
+   "layout_turn": 0,
+   "seed": 1191342974
+  },
+  {
+   "sid": "036_sponge_none_p0",
+   "asset": "036_wood_block",
+   "tool_b": "ycb:026_sponge",
+   "tool_s": "ycb:004_sugar_box",
+   "fixture": "none",
+   "pose": 0,
+   "pose_prob": 0.233989642359546,
+   "q_start_xyzw": [
+    -0.4900171155616088,
+    0.5104503197210514,
+    -0.47492166998131846,
+    -0.5232333178759866
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [],
+   "recipe": null,
+   "layout_turn": null,
+   "seed": 1627171387
+  },
+  {
+   "sid": "036_sponge_none_p1",
+   "asset": "036_wood_block",
+   "tool_b": "ycb:026_sponge",
+   "tool_s": "ycb:004_sugar_box",
+   "fixture": "none",
+   "pose": 1,
+   "pose_prob": 0.22560962157475625,
+   "q_start_xyzw": [
+    -0.0553940796402867,
+    -0.7051212708029164,
+    0.06419406505604452,
+    -0.7039990137874244
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [],
+   "recipe": null,
+   "layout_turn": null,
+   "seed": 1749285978
+  },
+  {
+   "sid": "036_sponge_none_p2",
+   "asset": "036_wood_block",
+   "tool_b": "ycb:026_sponge",
+   "tool_s": "ycb:004_sugar_box",
+   "fixture": "none",
+   "pose": 2,
+   "pose_prob": 0.22348234664522887,
+   "q_start_xyzw": [
+    -0.013140995799970821,
+    0.7062510344831869,
+    -0.7076724031697094,
+    0.015380517313208369
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [],
+   "recipe": null,
+   "layout_turn": null,
+   "seed": 1727894326
+  },
+  {
+   "sid": "036_sponge_wall_p0",
+   "asset": "036_wood_block",
+   "tool_b": "ycb:026_sponge",
+   "tool_s": "ycb:004_sugar_box",
+   "fixture": "wall",
+   "pose": 0,
+   "pose_prob": 0.233989642359546,
+   "q_start_xyzw": [
+    -0.49439780104311887,
+    0.5062085704236657,
+    -0.4794130753727617,
+    -0.519121181146549
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [
+    {
+     "type": "wall",
+     "center": [
+      -0.022635013298902468,
+      0.18280091276834423,
+      0.05
+     ],
+     "half": [
+      0.15,
+      0.01145972198190462,
+      0.05
+     ],
+     "yaw": 2.431351988219583,
+     "mu": 0.6947560662364596
+    }
+   ],
+   "recipe": "705f663da9df5d28",
+   "layout_turn": 0,
+   "seed": 400421009
+  },
+  {
+   "sid": "036_sponge_wall_p1",
+   "asset": "036_wood_block",
+   "tool_b": "ycb:026_sponge",
+   "tool_s": "ycb:004_sugar_box",
+   "fixture": "wall",
+   "pose": 1,
+   "pose_prob": 0.22560962157475625,
+   "q_start_xyzw": [
+    0.6295886476771427,
+    -0.3223083078575248,
+    -0.6251684159390055,
+    -0.3299999107793829
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [
+    {
+     "type": "wall",
+     "center": [
+      -0.056831698837441574,
+      0.1588505476423713,
+      0.05
+     ],
+     "half": [
+      0.15,
+      0.01145972198190462,
+      0.05
+     ],
+     "yaw": 2.431351988219583,
+     "mu": 0.6947560662364596
+    }
+   ],
+   "recipe": "705f663da9df5d28",
+   "layout_turn": 0,
+   "seed": 766389700
+  },
+  {
+   "sid": "036_sponge_wall_p2",
+   "asset": "036_wood_block",
+   "tool_b": "ycb:026_sponge",
+   "tool_s": "ycb:004_sugar_box",
+   "fixture": "wall",
+   "pose": 2,
+   "pose_prob": 0.22348234664522887,
+   "q_start_xyzw": [
+    -0.16536008267906244,
+    0.6867454059078664,
+    -0.6876495601834801,
+    0.16785372471375176
+   ],
+   "origin_xy": [
+    -0.1,
+    -0.02
+   ],
+   "boxes": [
+    {
+     "type": "wall",
+     "center": [
+      -0.03941659029460044,
+      0.16095294234387386,
+      0.05
+     ],
+     "half": [
+      0.15,
+      0.01145972198190462,
+      0.05
+     ],
+     "yaw": 2.431351988219583,
+     "mu": 0.6947560662364596
+    }
+   ],
+   "recipe": "705f663da9df5d28",
+   "layout_turn": 0,
+   "seed": 975044607
+  }
+ ],
+ "sessions": [
+  {
+   "tool": "ycb:011_banana",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "A",
+   "seed": 1,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "A",
+   "seed": 2,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "D",
+   "seed": 1,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "D",
+   "seed": 2,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "E",
+   "seed": 1,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "E",
+   "seed": 2,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "F",
+   "seed": 1,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "F",
+   "seed": 2,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "A",
+   "seed": 1,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "A",
+   "seed": 2,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "D",
+   "seed": 1,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "D",
+   "seed": 2,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "E",
+   "seed": 1,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "E",
+   "seed": 2,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "F",
+   "seed": 1,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "F",
+   "seed": 2,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "A",
+   "seed": 1,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "A",
+   "seed": 2,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "D",
+   "seed": 1,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "D",
+   "seed": 2,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "E",
+   "seed": 1,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "E",
+   "seed": 2,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "F",
+   "seed": 1,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "F",
+   "seed": 2,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "A",
+   "seed": 1,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "A",
+   "seed": 2,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "D",
+   "seed": 1,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "D",
+   "seed": 2,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "E",
+   "seed": 1,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "E",
+   "seed": 2,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "F",
+   "seed": 1,
+   "budget": 4000
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "F",
+   "seed": 2,
+   "budget": 4000
+  }
+ ],
+ "pool": {
+  "n": 150,
+  "generator": "GenericContactGenerator.sample_theta on the B scene (tool-agnostic object-frame contact parameters), seeded per state"
+ },
+ "rankers": {
+  "atlas": "Phase 2.10b E rule at a fresh state: per target mode, p(mode | canonical features) x prior realisation 0.5 x rarity 1; top-2 per mode",
+  "shuffled": "same with atlas mode labels permuted (seed 1, as arm F)",
+  "library": "Phase 2.10 cross-tool library T(a) (arm D)",
+  "random": "seeded uniform order",
+  "oracle": "best simulated outcome in the executed pool (privileged, diagnostic only; its branch cost is reported separately)"
+ },
+ "modes": {
+  "definition": "atlas210b.mode_of: tip (settled tilt >= 25 deg) > fixture (moved while touching a fixture) > pivot (yaw >= 15 deg, < 3 cm) > slide (>= 1 cm or >= 5 deg) > none; no contact if the tool never touched; tip onset = peak tilt >= 25 deg during the branch"
+ },
+ "video_rules": {
+  "e1": "per state, in sid order: the source-tool branch with the highest settled tilt (else the largest motion), its B-mapped twin, the B atlas top-1 for mode tip (else slide), a seeded random B branch, the B oracle-best (largest settled tilt)",
+  "e2": "for each B tool x scene, seed 1: the four arms synchronised by charged tick",
+  "e3": "face-change states: oracle-best tip vs the B-mapped source tip vs atlas top tip, all failures included"
+ },
+ "sha256": "1d4d015e6592d8652e4897ac3cdfec2348ba06b5b7878b1bb37bf4c65e6d0b8c"
+}
