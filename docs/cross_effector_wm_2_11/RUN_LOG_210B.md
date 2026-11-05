@@ -35,3 +35,4 @@
 - 08:18 Session resumed. Iterative subset complete (540/540). Video queue had died again overnight (oomd); restarted with at most 3 renders and a 10 GB free floor (q210b_vid4), page videos first. Stale H1 seed-2 GPU wait stopped (seed-2 play never ran).
 - 08:19 Page republished with final numbers (1793863158-36a0); videos still rendering (q210b_vid4, 3 at a time).
 - 08:23 Chrome opened: experiment slice capped at 10 GB (runtime); only video renders run (at most 3, ~0.8 GB each).
+- 08:38 Videos built (QA: slots complete, 30 fps = 0.6x) and published with the page (1793864321-0f2b): overview 2x3 (clean + forces) first, overall mosaic, pairs x3, fixture pairs, H1 pairs. Copies in interesting_results/210b (+ README, slot files). Rendering: force-annotated overall mosaic, baseline mosaic slot 0 (5 GB jobs, 3 at a time, slice 10 GB).
