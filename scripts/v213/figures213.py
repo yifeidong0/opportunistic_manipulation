@@ -116,8 +116,28 @@ def ease():
     fig.tight_layout(); fig.savefig(OUT / "ease.png", dpi=130); plt.close(fig); out["ease"] = "ease.png"; out["probe_rows"] = rows
 
 
+def conf():
+    """Confirmation seeds 21-22 (and the development seeds 11-12): discovery curves and face changes for U / G0 / G2n / G2."""
+    for tag, path, seeds in (("conf", "results/phase_2_13/summary_conf.json", "21–22"), ("dev", "results/phase_2_13/summary_dev.json", "11–12")):
+        if not Path(path).exists():
+            continue
+        X = json.loads(Path(path).read_text()); CC = dict(COL, G2n="#8e44ad", G2="#16a085"); LL = dict(LAB, G2n="G2n · tip-targeted graph play, own graph only", G2="G2 · tip-targeted + mapped sources")
+        fig, ax = plt.subplots(1, 3, figsize=(16, 3.8)); groups = (("anchor A-1-i (12,000 ticks)", ["A-1-i"]), ("other contexts (4,000 ticks)", [c for c in D["curriculum"][1:]]))
+        for gi, (name, ctxs) in enumerate(groups):
+            for arm in X["arms"]:
+                ks = [k for k, v in X["sessions"].items() if k.split("|")[0] == arm and v["status"] == "COMPLETE" and k.split("|")[2] in ctxs]
+                if not ks:
+                    continue
+                B = D["contexts"][ctxs[0]]["budget"]; grid = np.linspace(0, B, 21)[1:]; cn = np.array([X["curves"][k]["nodes"] for k in ks]); m = cn.mean(0); se = cn.std(0) / np.sqrt(len(ks))
+                ax[gi].plot(grid, m, color=CC.get(arm, "#333"), label=f"{LL.get(arm, arm)} (n={len(ks)})"); ax[gi].fill_between(grid, m - se, m + se, color=CC.get(arm, "#333"), alpha=0.12); ax[gi].set_title(f"{name}\ndistinct reached nodes", fontsize=9); ax[gi].set_xlabel("charged simulator ticks"); ax[gi].grid(alpha=0.3)
+        ax[0].legend(fontsize=7); arms = list(X["arms"]); vals = [X["arms"][a]["tool_tips"] / max(X["arms"][a]["sessions"], 1) for a in arms]; vf = [X["arms"][a]["fixture_tips"] / max(X["arms"][a]["sessions"], 1) for a in arms]
+        ax[2].bar(np.arange(len(arms)) - 0.18, vals, 0.36, color=[CC.get(a, "#333") for a in arms], label="tool-induced settled face changes / session"); ax[2].bar(np.arange(len(arms)) + 0.18, vf, 0.36, color=[CC.get(a, "#333") for a in arms], alpha=0.5, label="… with fixture contact")
+        ax[2].set_xticks(range(len(arms))); ax[2].set_xticklabels(arms); ax[2].set_title(f"seeds {seeds}: face changes per session (all contexts)", fontsize=9); ax[2].legend(fontsize=7); ax[2].grid(axis="y", alpha=0.3)
+        fig.tight_layout(); fig.savefig(OUT / f"{tag}.png", dpi=130); plt.close(fig); out[tag] = f"{tag}.png"
+
+
 def main():
-    coverage(); tips(); funnel(); ease()
+    coverage(); tips(); funnel(); ease(); conf()
     try:
         dna()
     except Exception as ex:

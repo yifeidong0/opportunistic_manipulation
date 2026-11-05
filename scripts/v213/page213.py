@@ -160,6 +160,9 @@ After the pre-registered arms were seen (23:35), the logs were mined for what pr
 {extra_summary("results/phase_2_13/summary_dev.json", "Development trial (seeds 11–12, 7 contexts; used for the keep decision)", "Rule (DECISIONS 8): keep a variant if it beats U on tool-induced face changes or on distinct transitions on these seeds; both G2 and G2n were sent to confirmation.")}
 {extra_summary("results/phase_2_13/summary_conf.json", "Confirmation (untouched seeds 21–22, all 27 contexts)", "Seeds never used for any design or tuning decision; U and G0 re-run on the same seeds for a matched comparison.")}
 
+![dev](../../results/phase_2_13/figures/dev.png)
+![conf](../../results/phase_2_13/figures/conf.png)
+
 ## Transfer: mapped edges and aligned graphs
 {mapped_table()}
 
