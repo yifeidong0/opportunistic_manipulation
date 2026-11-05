@@ -178,6 +178,14 @@ def official_md(O):
 def main():
     S = json.loads(OUT.read_text()) if OUT.exists() else {}
     S["official"] = official(); S["official_md"] = official_md(S["official"])
+    W = load("ours210", "dev_t800", cap=600); N = load("ours210", "devnofix_t600"); ids = [i for i in W if i + "_nf" in N]
+    if ids:
+        A = {i: W[i] for i in ids}; Bn = {i: dict(N[i + "_nf"], id=i) for i in ids}; p = paired(A, Bn); Fa = load("m6_fixaff", "dev_t600"); pf = paired(Fa, W) if Fa else None
+        fam = "; ".join(f"{f}: {sum(W[i]['ok'] for i in ids if W[i]['fam'] == f)} with / {sum(N[i + '_nf']['ok'] for i in ids if W[i]['fam'] == f)} without of {sum(1 for i in ids if W[i]['fam'] == f)}" for f in ("reorientation", "reposition", "repose"))
+        S["fix_md"] = (f"Development trials with one fixture, run again with the box removed (same start and goal; Phase 2.10 controller): with the fixture {A and rate(list(A.values()))['k']}/{len(ids)}, without {rate(list(Bn.values()))['k']}/{len(ids)}; "
+                       f"paired {p['pts']} points [{p['ci'][0]}, {p['ci'][1]}]: the fixture helped in {p['only_a']} trials and hindered in {p['only_b']}. {fam}. "
+                       + (f"Fixture-affordance proposals (drive into / brace against / slide along / pivot on the box) instead of collision avoidance only: {rate(list(Fa.values()))['k']}/{len(Fa)}, paired {pf['pts']} [{pf['ci'][0]}, {pf['ci'][1]}] ({pf['only_a']}/{pf['only_b']})." if pf else "")
+                       + " A single passive fixture did not show positive utility; it obstructs slightly more often than it helps.")
     S["h2_dev"] = h2_dev(); S["h2_html"] = h2_html(S["h2_dev"])
     cv = Path("results/oplay210b/cov/c1_score.json")
     if cv.exists():

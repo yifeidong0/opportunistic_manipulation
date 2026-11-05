@@ -117,6 +117,8 @@ def main():
     if AS:
         m = AS["modes"]; h.append(f"<p>Source atlas: {AS['n']:,} contact events of {len(AS['tools'])} training tools on {AS['objects']} training objects (tip {m['tip']:,}, fixture-braced {m['fixture']:,}, pivot {m['pivot']:,}, slide {m['slide']:,}, no motion {m['none']:,}). New tools B: banana and sponge (no play data in any phase). Arms with equal simulated-tick budgets (counterfactual branches counted): P0 uniform, P1 world-model disagreement, P2 disagreement + novelty, P3 the Phase 2.10 cross-tool library, <b>P4 the new geometry-aware transfer</b>, P5 P4 with shuffled atlas labels (control).</p>")
     h1 = S.get("h1_html") or (md2html(S["h1_md"]) if S.get("h1_md") else None); h.append(h1 if h1 else "<p class='pend'>Play, fine-tuning and evaluation running.</p>")
+    if S.get("fix_md"):
+        h.append("<h2>Does one passive fixture help?</h2>" + md2html(S["fix_md"]))
     if S.get("wm_md"):
         h.append("<h2>World-model prediction on held-out objects, tools and fixtures</h2>" + md2html(S["wm_md"]))
     if S.get("official_md"):
