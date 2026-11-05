@@ -7,3 +7,4 @@
 
 - 15:56 Start. 15:58 design frozen. 16:00 pilot funnel. 16:01 E1 queued (10 parallel, 8 GB floor). 16:03 E2 queued (global cap 14).
 - 16:07 E1 relaunched (s3) after the state-restore fix; E2 continuing.
+- 16:10 Page v1 published (protocol, prior result): https://claude.ai/artifact/Tofb6DNBdeG2ci42Sfj3Xm
