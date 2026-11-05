@@ -6,13 +6,14 @@ set -euo pipefail
 ARM="$1"; SEED="$2"; ROOT="${3:-results/phase_2_13/play}"; OUT="$ROOT/$ARM/s$SEED"
 SNAP="${SNAP:-.}"; export OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json; export PYTHONPATH="$SNAP/src"
 mapfile -t CUR < <(python -c "import json; print('\n'.join(json.load(open('results/phase_2_13/DESIGN_213.json'))['curriculum']))")
+if [[ -n "${CTXS:-}" ]]; then IFS=',' read -r -a CUR <<< "$CTXS"; fi
 PREV=()
 for CTX in "${CUR[@]}"; do
   if [[ -f "$OUT/$CTX/index.json" ]] && python -c "import json,sys; sys.exit(0 if json.load(open('$OUT/$CTX/index.json')).get('status')=='COMPLETE' else 1)"; then
     echo "[$ARM s$SEED] $CTX complete, skipped"
   else
     EXTRA=()
-    if [[ "$ARM" == "G1" || "$ARM" == "G1s" ]] && [[ ${#PREV[@]} -gt 0 ]]; then EXTRA=(--library "$OUT" --sources "${PREV[@]}"); fi
+    if [[ "$ARM" == "G1" || "$ARM" == "G1s" || "$ARM" == "G2" ]] && [[ ${#PREV[@]} -gt 0 ]]; then EXTRA=(--library "$OUT" --sources "${PREV[@]}"); fi
     python "$SNAP/scripts/v213/play213.py" --arm "$ARM" --ctx "$CTX" --seed "$SEED" --out "$OUT/$CTX" "${EXTRA[@]}"
   fi
   PREV+=("$CTX")

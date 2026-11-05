@@ -30,7 +30,13 @@ from opportunistic_play.play.play210b import Collector210b
 from opportunistic_play.play.play29 import SAVE, atomic_savez
 
 D = json.load(open("results/phase_2_13/DESIGN_213.json")); SP = json.load(open("docs/cross_effector_wm_2_11/SPLITS_210B.json")); P = D["play"]
-PARENT = dict(U="A", S="E", G0="A", G1="A", G1s="A")
+PARENT = dict(U="A", S="E", G0="A", G1="A", G1s="A", G2="A", G2n="A")
+GRAPH_ARMS = ("G0", "G1", "G1s", "G2", "G2n"); TIP_ARMS = ("G2", "G2n")
+
+
+def tip_prior(ease):
+    """Calibrated from the seed 1-2 logs of the frozen arms (23:35, development data): P(tool-induced face change at a decision | tipping ease of the state)."""
+    e = float(ease); return 0.01 if e < 1.3 else (0.25 if e < 2.5 else 0.55)
 
 
 def flat_state(sd):
@@ -92,6 +98,16 @@ class Collector213(Collector210b):
         face-change probability; from edges of the same source cell. Unknown (no edges) -> novelty 1, ease = current, p_tip 0."""
         n = len(cands); node = self._node; E = self._edges_for(node["cell"]); fx = self._fx_now
         nov = np.ones(n); ease = np.full(n, node["tip_ease"]); ptip = np.zeros(n); known = np.zeros(n)
+        if self.arm213 in TIP_ARMS:                                                  # family prior P(tip | unsigned cell, proposal family) over own + library edges (Laplace 1 / 20), then the kernel
+            allE = list(self.graph.edges) + ([e for gi, c, e in self.glib._src] if self.glib is not None else []); uc = node["ucell"]; cnt = {}
+            for e in allE:
+                if e["src"]["ucell"] == uc:
+                    c_ = cnt.setdefault(e["family"], [0, 0]); c_[0] += int(e["labels"]["face_change"] and e["labels"]["contact"]); c_[1] += 1
+            base = tip_prior(node["tip_ease"])
+            for i, c in enumerate(cands):
+                fam = c["meta"].get("source"); a_, b_ = cnt.get(fam, [0, 0]); ptip[i] = (a_ + base) / (b_ + 1.0)
+                if fam == "gmap":
+                    ptip[i] = 0.5 if c["meta"].get("src_mode") == "tip" else ptip[i]
         if not E:
             return dict(nov=nov, ease=ease, ptip=ptip, known=known)
         F = np.asarray([e["f"] for e in E], np.float32); sd = F.std(0) + 1e-3; vis = np.array([1.0 / np.sqrt(1.0 + self.graph.visits.get(e["dst"]["key"], 0)) for e in E]); te = np.array([e["dst"]["tip_ease"] for e in E]); tp = np.array([float(e["labels"]["face_change"] and e["labels"]["contact"]) for e in E])
@@ -100,13 +116,14 @@ class Collector213(Collector210b):
             if th is None or th.get("s") is None:
                 continue
             f = self._feat(pl, th, m, Rc, fx); d = np.linalg.norm((F - f) / sd, axis=1); w = np.exp(-0.5 * d ** 2) + 1e-9; W = w.sum()
-            nov[i] = (w @ vis) / W * min(1.0, W) + (1 - min(1.0, W)); ease[i] = (w @ te) / W; ptip[i] = (w @ tp) / W; known[i] = W
+            nov[i] = (w @ vis) / W * min(1.0, W) + (1 - min(1.0, W)); ease[i] = (w @ te) / W; known[i] = W
+            ptip[i] = ((w @ tp) + 2.0 * ptip[i]) / (W + 2.0) if self.arm213 in TIP_ARMS else (w @ tp) / W
         return dict(nov=nov, ease=ease, ptip=ptip, known=known)
 
     # ------------------------------------------------------------------ proposals: parent's mixture (+ atlas picks for S), then graph candidates first
     def pool(self, pl, m, Rc, R_goal, fx, rng):
         out, kind = super().pool(pl, m, Rc, R_goal, fx, rng); extra = []; led = dict(kind=kind, scene=self._scene_i, decision=self._dec_i, node=self._node["key"], mapped=[], own=[])
-        if self.arm213 in ("G0", "G1", "G1s"):
+        if self.arm213 in GRAPH_ARMS:
             node = self._node; own = [e for e in self.graph.edges if e["src"]["cell"] == node["cell"] and e["labels"]["contact"]]
             own = sorted(own, key=lambda e: self.graph.visits.get(e["dst"]["key"], 0) - 3.0 * e["labels"]["face_change"] - 1.5 * e["labels"]["env"] + rng.random())[:int(P["n_own"])]
             for e in own:                                                        # retry (perturbed) an own edge that reached a rare node or a rare mode
@@ -115,8 +132,8 @@ class Collector213(Collector210b):
                 if c is not None:
                     c["meta"]["g_from"] = e["eid"]; extra.append(c)
             if self.glib is not None and len(self.glib):
-                pref = lambda e: bool(e["labels"]["face_change"] or e["labels"]["env"] or self.graph.visits.get(e["dst"]["key"], 0) == 0)
-                for e in self.glib.retrieve(node["cell"], node["gap_bin"], int(P["n_map"]), rng, prefer=pref):
+                tipa = self.arm213 in TIP_ARMS; pref = (lambda e: bool(e["labels"]["face_change"] and e["labels"]["contact"])) if tipa else (lambda e: bool(e["labels"]["face_change"] or e["labels"]["env"] or self.graph.visits.get(e["dst"]["key"], 0) == 0))
+                for e in self.glib.retrieve(node["cell"], node["gap_bin"], 4 if tipa else int(P["n_map"]), rng, prefer=pref):
                     fl = align_matrix(e["src"]["cell"], node["cell"]); th = theta_from_canon(e["theta_c"], pl.obj, self.perm, self.half_c, float(pl.obj.size), flip=fl); c = pl.gen.instantiate(m, th, source="gmap")
                     led["mapped"].append(dict(eid=e["eid"], src_cell=e["src"]["cell"], src_mode=e["mode"], align=(None if fl is None else ("flip" if np.allclose(fl, np.diag(np.diag(fl))) else "swap")), inst=c is not None, ik=None, executed=False))
                     if c is not None:
@@ -149,6 +166,13 @@ class Collector213(Collector210b):
                 if int(i) not in pick:
                     pick.append(int(i)); k -= 1
         mapped = [i for i, c in enumerate(cands) if c["meta"].get("source") == "gmap"]
+        if self.arm213 in TIP_ARMS:                                                  # G2: 3 by predicted face-change probability now, 2 by the tipping prior of the predicted reached state, the rest by novelty
+            nxt = np.array([tip_prior(x) for x in pr["ease"]]) + 0.5 * pr["ptip"]
+            take(np.argsort(-(pr["ptip"] + 0.02 * rng.random(n))), 3); take(np.argsort(-(nxt + 0.02 * rng.random(n))), 2); take(np.argsort(-(pr["nov"] + 0.02 * rng.random(n))), K - len(pick))
+            for i in range(n):
+                cands[i]["meta"]["pred213"] = dict(nov=round(float(pr["nov"][i]), 3), ease=round(float(pr["ease"][i]), 3), ptip=round(float(pr["ptip"][i]), 3), known=round(float(pr["known"][i]), 3), nxt=round(float(nxt[i]), 3))
+            self._led["selected"] = [cands[j]["meta"].get("_k213") for j in pick[:K]]; self._led["pred"] = dict(nov=pr["nov"].round(3).tolist(), ease=pr["ease"].round(3).tolist(), ptip=pr["ptip"].round(3).tolist())
+            return pick[:K]
         if mapped:
             take([mapped[int(rng.integers(len(mapped)))]], 1)
         src = [c["meta"].get("source") for c in cands]; far = node["gap_bin"] not in ("touch",)
@@ -224,7 +248,13 @@ class Collector213(Collector210b):
                 ends = self._ends; ok_e = [x for x in ends if x[2] is not None]
                 if not ok_e:
                     break
-                if self.arm213 in ("G0", "G1", "G1s") and rng.random() > 0.2:        # continue from the branch end with the highest frontier value (graph only, no oracle)
+                if self.arm213 in TIP_ARMS and rng.random() > 0.2:                   # G2: continue where a face change is most likely next (tipping prior of the reached state, library tip rate of its cell), novelty second
+                    def tval(x):
+                        uc = x[3]["ucell"]; allE = [e for e in self.graph.edges if e["src"]["ucell"] == uc] + ([e for gi, c, e in self.glib._src if e["src"]["ucell"] == uc] if self.glib is not None else [])
+                        emp = (sum(e["labels"]["face_change"] and e["labels"]["contact"] for e in allE) + tip_prior(x[3]["tip_ease"])) / (len(allE) + 1.0)
+                        return 2.0 * max(tip_prior(x[3]["tip_ease"]), emp) + 0.4 / np.sqrt(1.0 + self.graph.visits.get(x[3]["key"], 0)) + 0.2 * float(x[3]["gap_bin"] in ("touch", "near")) - 0.5 * float(not x[3]["settled"])
+                    r = max(ok_e, key=lambda x: tval(x) + 1e-3 * rng.random()); r[0]["continue_value"] = round(float(tval(r)), 3)
+                elif self.arm213 in ("G0", "G1", "G1s") and rng.random() > 0.2:      # continue from the branch end with the highest frontier value (graph only, no oracle)
                     val = lambda x: 1.0 / np.sqrt(1.0 + self.graph.visits.get(x[3]["key"], 0)) + 0.5 * min(x[3]["tip_ease"] / 3.0, 1.0) + 0.3 * float(x[3]["gap_bin"] in ("touch", "near")) - 0.5 * float(not x[3]["settled"])
                     r = max(ok_e, key=lambda x: val(x) + 1e-3 * rng.random()); r[0]["continue_value"] = round(float(val(r)), 3)
                 elif self.arm213 == "S" and rng.random() > 0.2:                        # Phase 2.10b active rule: rarest effect bin
@@ -257,7 +287,7 @@ def main():
     ap.add_argument("--library", default=None, help="directory with this arm's finished contexts (G1 / G1s)"); ap.add_argument("--sources", nargs="*", default=[]); ap.add_argument("--max-scenes", type=int, default=40); ap.add_argument("--lib-min-ticks", type=int, default=None, help="smoke tests only: accept source graphs below their budget"); x = ap.parse_args()
     ctx = D["contexts"][x.ctx]; budget = x.budget or ctx["budget"]; a = play_args(ctx["object"], ctx["tool"], "A", x.seed); a.select = "active" if x.arm == "S" else "uniform"; a.fixtures = "train"
     split = json.loads(split_file().read_text()); out = Path(x.out); out.mkdir(parents=True, exist_ok=True); f = out / "index.json"; tel = Telemetry(out / "resource_log.csv", f"{x.arm}/s{x.seed}/{x.ctx}")
-    lib, used = (load_library(x.library, x.sources, ctx, shuffle=(x.arm == "G1s"), seed=x.seed, min_ticks=x.lib_min_ticks) if (x.arm in ("G1", "G1s") and x.library) else (None, []))
+    lib, used = (load_library(x.library, x.sources, ctx, shuffle=(x.arm == "G1s"), seed=x.seed, min_ticks=x.lib_min_ticks) if (x.arm in ("G1", "G1s", "G2") and x.library) else (None, []))
     C = Collector213(a, split, ctx, lib=lib, arm213=x.arm)
     I = json.loads(f.read_text()) if f.exists() else dict(manifest=dict(object_spec=C.spec, args=vars(x), design_sha=D["sha256"], ctx=ctx, library=used, parent_arm=PARENT[x.arm]), episodes=[], scenes=[], seconds=0.0, counts={}, ecount={}, tcount={}, ticks=0, status="RUNNING")
     gf = out / "graph.json"

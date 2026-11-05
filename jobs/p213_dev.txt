@@ -1,0 +1,6 @@
+p213d_U_s11 3G -- env SNAP=results/phase_2_13/snap/s2 CTXS=A-1-i,B-1-i,C-1-i,A-2-i,A-3-i,A-1-ii,A-1-iii results/phase_2_13/snap/s2/scripts/v213/run_arm.sh U 11 results/phase_2_13/dev
+p213d_G2_s11 3G -- env SNAP=results/phase_2_13/snap/s2 CTXS=A-1-i,B-1-i,C-1-i,A-2-i,A-3-i,A-1-ii,A-1-iii results/phase_2_13/snap/s2/scripts/v213/run_arm.sh G2 11 results/phase_2_13/dev
+p213d_G2n_s11 3G -- env SNAP=results/phase_2_13/snap/s2 CTXS=A-1-i,B-1-i,C-1-i,A-2-i,A-3-i,A-1-ii,A-1-iii results/phase_2_13/snap/s2/scripts/v213/run_arm.sh G2n 11 results/phase_2_13/dev
+p213d_U_s12 3G -- env SNAP=results/phase_2_13/snap/s2 CTXS=A-1-i,B-1-i,C-1-i,A-2-i,A-3-i,A-1-ii,A-1-iii results/phase_2_13/snap/s2/scripts/v213/run_arm.sh U 12 results/phase_2_13/dev
+p213d_G2_s12 3G -- env SNAP=results/phase_2_13/snap/s2 CTXS=A-1-i,B-1-i,C-1-i,A-2-i,A-3-i,A-1-ii,A-1-iii results/phase_2_13/snap/s2/scripts/v213/run_arm.sh G2 12 results/phase_2_13/dev
+p213d_G2n_s12 3G -- env SNAP=results/phase_2_13/snap/s2 CTXS=A-1-i,B-1-i,C-1-i,A-2-i,A-3-i,A-1-ii,A-1-iii results/phase_2_13/snap/s2/scripts/v213/run_arm.sh G2n 12 results/phase_2_13/dev
