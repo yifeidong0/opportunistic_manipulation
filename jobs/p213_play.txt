@@ -1,0 +1,10 @@
+p213_U_s1 3G -- env SNAP=results/phase_2_13/snap/s1 results/phase_2_13/snap/s1/scripts/v213/run_arm.sh U 1
+p213_S_s1 4G -- env SNAP=results/phase_2_13/snap/s1 results/phase_2_13/snap/s1/scripts/v213/run_arm.sh S 1
+p213_G0_s1 3G -- env SNAP=results/phase_2_13/snap/s1 results/phase_2_13/snap/s1/scripts/v213/run_arm.sh G0 1
+p213_G1_s1 3G -- env SNAP=results/phase_2_13/snap/s1 results/phase_2_13/snap/s1/scripts/v213/run_arm.sh G1 1
+p213_G1s_s1 3G -- env SNAP=results/phase_2_13/snap/s1 results/phase_2_13/snap/s1/scripts/v213/run_arm.sh G1s 1
+p213_U_s2 3G -- env SNAP=results/phase_2_13/snap/s1 results/phase_2_13/snap/s1/scripts/v213/run_arm.sh U 2
+p213_S_s2 4G -- env SNAP=results/phase_2_13/snap/s1 results/phase_2_13/snap/s1/scripts/v213/run_arm.sh S 2
+p213_G0_s2 3G -- env SNAP=results/phase_2_13/snap/s1 results/phase_2_13/snap/s1/scripts/v213/run_arm.sh G0 2
+p213_G1_s2 3G -- env SNAP=results/phase_2_13/snap/s1 results/phase_2_13/snap/s1/scripts/v213/run_arm.sh G1 2
+p213_G1s_s2 3G -- env SNAP=results/phase_2_13/snap/s1 results/phase_2_13/snap/s1/scripts/v213/run_arm.sh G1s 2

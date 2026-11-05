@@ -1,0 +1,2 @@
+p213s_G1b 3G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json python scripts/v213/play213.py --arm G1 --ctx B-1-i --seed 1 --budget 800 --out results/phase_2_13/smoke/lib/B-1-i --library results/phase_2_13/smoke/lib --sources A-1-i --lib-min-ticks 1000
+p213s_G1o 3G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json python scripts/v213/play213.py --arm G1 --ctx A-2-i --seed 1 --budget 800 --out results/phase_2_13/smoke/lib/A-2-i --library results/phase_2_13/smoke/lib --sources A-1-i --lib-min-ticks 1000

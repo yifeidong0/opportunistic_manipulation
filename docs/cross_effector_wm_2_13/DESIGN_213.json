@@ -1,0 +1,1155 @@
+{
+ "frozen": "2026-11-05 22:10 CET",
+ "phase": "2.13",
+ "parent_branch": "nov_5_h1_diagnosis_2_12",
+ "tools": {
+  "A": "ycb:040_large_marker",
+  "B": "ycb:011_banana",
+  "C": "ycb:004_sugar_box"
+ },
+ "objects": {
+  "1": "036_wood_block",
+  "2": "003_cracker_box",
+  "3": "Wrigley_Orbit_Mint_Variety_18_Count"
+ },
+ "fixtures": {
+  "i": {
+   "hash": "cd821597ad68fa97",
+   "spec": {
+    "kind": "wall",
+    "L_D": 4.01364840255227,
+    "T_D": null,
+    "T_abs": 0.026057380471827294,
+    "H_H": 0.977089885255715,
+    "gap": 0.020726631699066973,
+    "phi": -0.5002747808138528,
+    "off": 0.2498098376334898,
+    "turn_deg": 0.0,
+    "mu": 0.7284226534558973
+   }
+  },
+  "ii": {
+   "hash": "7ec53cb8ed37b0f8",
+   "spec": {
+    "kind": "step",
+    "L_D": 2.841791082749314,
+    "T_D": null,
+    "T_abs": 0.06450839232519992,
+    "H_H": 0.21811007756097808,
+    "gap": 0.0034388193965445126,
+    "phi": 1.9163898891237885,
+    "off": 0.2995056690390428,
+    "turn_deg": 0.0,
+    "mu": 0.6457107334763963
+   }
+  },
+  "iii": {
+   "hash": "bff6c3b3207a7537",
+   "spec": {
+    "kind": "wall",
+    "L_D": 3.7023041835478674,
+    "T_D": null,
+    "T_abs": 0.025960291436536713,
+    "H_H": 0.9580104584722469,
+    "gap": 0.009736569467962532,
+    "phi": 2.5484868318297726,
+    "off": 0.2282948865637256,
+    "turn_deg": 30.381988580255495,
+    "mu": 0.5997439925492832
+   }
+  }
+ },
+ "contexts": {
+  "A-1-i": {
+   "id": "A-1-i",
+   "tool": "ycb:040_large_marker",
+   "object": "036_wood_block",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1051,
+     0.0472,
+     0.0464,
+     0.5309064521960102
+    ],
+    "tool": [
+     -0.0099,
+     -0.0098,
+     -0.03,
+     0.0099,
+     0.0098,
+     0.092,
+     0.09204889953136444,
+     0.010951459257799525
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.045390923364695725,
+     0.7284226534558973
+    ]
+   },
+   "k": 0,
+   "budget": 12000,
+   "nearest_prev": null
+  },
+  "A-1-ii": {
+   "id": "A-1-ii",
+   "tool": "ycb:040_large_marker",
+   "object": "036_wood_block",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1051,
+     0.0472,
+     0.0464,
+     0.5309064521960102
+    ],
+    "tool": [
+     -0.0099,
+     -0.0098,
+     -0.03,
+     0.0099,
+     0.0098,
+     0.092,
+     0.09204889953136444,
+     0.010951459257799525
+    ],
+    "fix": [
+     0.15,
+     0.03225419616259996,
+     0.010132351142952627,
+     0.6457107334763963
+    ]
+   },
+   "k": 5,
+   "budget": 4000,
+   "nearest_prev": "A-1-i"
+  },
+  "A-1-iii": {
+   "id": "A-1-iii",
+   "tool": "ycb:040_large_marker",
+   "object": "036_wood_block",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1051,
+     0.0472,
+     0.0464,
+     0.5309064521960102
+    ],
+    "tool": [
+     -0.0099,
+     -0.0098,
+     -0.03,
+     0.0099,
+     0.0098,
+     0.092,
+     0.09204889953136444,
+     0.010951459257799525
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.044472019133264505,
+     0.5997439925492832
+    ]
+   },
+   "k": 6,
+   "budget": 4000,
+   "nearest_prev": "A-1-ii"
+  },
+  "A-2-i": {
+   "id": "A-2-i",
+   "tool": "ycb:040_large_marker",
+   "object": "003_cracker_box",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1086,
+     0.082,
+     0.0362,
+     0.7400300834682199
+    ],
+    "tool": [
+     -0.0099,
+     -0.0098,
+     -0.03,
+     0.0099,
+     0.0098,
+     0.092,
+     0.09204889953136444,
+     0.010951459257799525
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.03535980860847965,
+     0.7284226534558973
+    ]
+   },
+   "k": 3,
+   "budget": 4000,
+   "nearest_prev": "A-1-i"
+  },
+  "A-2-ii": {
+   "id": "A-2-ii",
+   "tool": "ycb:040_large_marker",
+   "object": "003_cracker_box",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1086,
+     0.082,
+     0.0362,
+     0.7400300834682199
+    ],
+    "tool": [
+     -0.0099,
+     -0.0098,
+     -0.03,
+     0.0099,
+     0.0098,
+     0.092,
+     0.09204889953136444,
+     0.010951459257799525
+    ],
+    "fix": [
+     0.15,
+     0.03225419616259996,
+     0.007982092399197664,
+     0.6457107334763963
+    ]
+   },
+   "k": 7,
+   "budget": 4000,
+   "nearest_prev": "A-1-ii"
+  },
+  "A-2-iii": {
+   "id": "A-2-iii",
+   "tool": "ycb:040_large_marker",
+   "object": "003_cracker_box",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1086,
+     0.082,
+     0.0362,
+     0.7400300834682199
+    ],
+    "tool": [
+     -0.0099,
+     -0.0098,
+     -0.03,
+     0.0099,
+     0.0098,
+     0.092,
+     0.09204889953136444,
+     0.010951459257799525
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.05,
+     0.5997439925492832
+    ]
+   },
+   "k": 10,
+   "budget": 4000,
+   "nearest_prev": "A-1-iii"
+  },
+  "A-3-i": {
+   "id": "A-3-i",
+   "tool": "ycb:040_large_marker",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1145,
+     0.0973,
+     0.0255,
+     0.6336953154585683
+    ],
+    "tool": [
+     -0.0099,
+     -0.0098,
+     -0.03,
+     0.0099,
+     0.0098,
+     0.092,
+     0.09204889953136444,
+     0.010951459257799525
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.024422605908103398,
+     0.7284226534558973
+    ]
+   },
+   "k": 4,
+   "budget": 4000,
+   "nearest_prev": "A-2-i"
+  },
+  "A-3-ii": {
+   "id": "A-3-ii",
+   "tool": "ycb:040_large_marker",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1145,
+     0.0973,
+     0.0255,
+     0.6336953154585683
+    ],
+    "tool": [
+     -0.0099,
+     -0.0098,
+     -0.03,
+     0.0099,
+     0.0098,
+     0.092,
+     0.09204889953136444,
+     0.010951459257799525
+    ],
+    "fix": [
+     0.15,
+     0.03225419616259996,
+     0.0175,
+     0.6457107334763963
+    ]
+   },
+   "k": 8,
+   "budget": 4000,
+   "nearest_prev": "A-2-ii"
+  },
+  "A-3-iii": {
+   "id": "A-3-iii",
+   "tool": "ycb:040_large_marker",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1145,
+     0.0973,
+     0.0255,
+     0.6336953154585683
+    ],
+    "tool": [
+     -0.0099,
+     -0.0098,
+     -0.03,
+     0.0099,
+     0.0098,
+     0.092,
+     0.09204889953136444,
+     0.010951459257799525
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.02397222305783569,
+     0.5997439925492832
+    ]
+   },
+   "k": 14,
+   "budget": 4000,
+   "nearest_prev": "A-2-iii"
+  },
+  "B-1-i": {
+   "id": "B-1-i",
+   "tool": "ycb:011_banana",
+   "object": "036_wood_block",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1051,
+     0.0472,
+     0.0464,
+     0.5309064521960102
+    ],
+    "tool": [
+     -0.0352,
+     -0.0189,
+     -0.03,
+     0.0352,
+     0.0189,
+     0.1688,
+     0.1687837851047516,
+     0.08642323565562496
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.04539092336469571,
+     0.7284226534558973
+    ]
+   },
+   "k": 1,
+   "budget": 4000,
+   "nearest_prev": "A-1-i"
+  },
+  "B-1-ii": {
+   "id": "B-1-ii",
+   "tool": "ycb:011_banana",
+   "object": "036_wood_block",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1051,
+     0.0472,
+     0.0464,
+     0.5309064521960102
+    ],
+    "tool": [
+     -0.0352,
+     -0.0189,
+     -0.03,
+     0.0352,
+     0.0189,
+     0.1688,
+     0.1687837851047516,
+     0.08642323565562496
+    ],
+    "fix": [
+     0.15,
+     0.03225419616259996,
+     0.010124937005299534,
+     0.6457107334763963
+    ]
+   },
+   "k": 15,
+   "budget": 4000,
+   "nearest_prev": "A-1-ii"
+  },
+  "B-1-iii": {
+   "id": "B-1-iii",
+   "tool": "ycb:011_banana",
+   "object": "036_wood_block",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1051,
+     0.0472,
+     0.0464,
+     0.5309064521960102
+    ],
+    "tool": [
+     -0.0352,
+     -0.0189,
+     -0.03,
+     0.0352,
+     0.0189,
+     0.1688,
+     0.1687837851047516,
+     0.08642323565562496
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.045108679504747264,
+     0.5997439925492832
+    ]
+   },
+   "k": 20,
+   "budget": 4000,
+   "nearest_prev": "B-2-iii"
+  },
+  "B-2-i": {
+   "id": "B-2-i",
+   "tool": "ycb:011_banana",
+   "object": "003_cracker_box",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1086,
+     0.082,
+     0.0362,
+     0.7400300834682199
+    ],
+    "tool": [
+     -0.0352,
+     -0.0189,
+     -0.03,
+     0.0352,
+     0.0189,
+     0.1688,
+     0.1687837851047516,
+     0.08642323565562496
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.05,
+     0.7284226534558973
+    ]
+   },
+   "k": 9,
+   "budget": 4000,
+   "nearest_prev": "B-1-i"
+  },
+  "B-2-ii": {
+   "id": "B-2-ii",
+   "tool": "ycb:011_banana",
+   "object": "003_cracker_box",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1086,
+     0.082,
+     0.0362,
+     0.7400300834682199
+    ],
+    "tool": [
+     -0.0352,
+     -0.0189,
+     -0.03,
+     0.0352,
+     0.0189,
+     0.1688,
+     0.1687837851047516,
+     0.08642323565562496
+    ],
+    "fix": [
+     0.15,
+     0.03225419616259996,
+     0.007893163888518236,
+     0.6457107334763963
+    ]
+   },
+   "k": 16,
+   "budget": 4000,
+   "nearest_prev": "B-1-ii"
+  },
+  "B-2-iii": {
+   "id": "B-2-iii",
+   "tool": "ycb:011_banana",
+   "object": "003_cracker_box",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1086,
+     0.082,
+     0.0362,
+     0.7400300834682199
+    ],
+    "tool": [
+     -0.0352,
+     -0.0189,
+     -0.03,
+     0.0352,
+     0.0189,
+     0.1688,
+     0.1687837851047516,
+     0.08642323565562496
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.05,
+     0.5997439925492832
+    ]
+   },
+   "k": 19,
+   "budget": 4000,
+   "nearest_prev": "B-3-iii"
+  },
+  "B-3-i": {
+   "id": "B-3-i",
+   "tool": "ycb:011_banana",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1145,
+     0.0973,
+     0.0255,
+     0.6336953154585683
+    ],
+    "tool": [
+     -0.0352,
+     -0.0189,
+     -0.03,
+     0.0352,
+     0.0189,
+     0.1688,
+     0.1687837851047516,
+     0.08642323565562496
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.024422605908103405,
+     0.7284226534558973
+    ]
+   },
+   "k": 13,
+   "budget": 4000,
+   "nearest_prev": "B-2-i"
+  },
+  "B-3-ii": {
+   "id": "B-3-ii",
+   "tool": "ycb:011_banana",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1145,
+     0.0973,
+     0.0255,
+     0.6336953154585683
+    ],
+    "tool": [
+     -0.0352,
+     -0.0189,
+     -0.03,
+     0.0352,
+     0.0189,
+     0.1688,
+     0.1687837851047516,
+     0.08642323565562496
+    ],
+    "fix": [
+     0.15,
+     0.03225419616259996,
+     0.0175,
+     0.6457107334763963
+    ]
+   },
+   "k": 17,
+   "budget": 4000,
+   "nearest_prev": "B-2-ii"
+  },
+  "B-3-iii": {
+   "id": "B-3-iii",
+   "tool": "ycb:011_banana",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1145,
+     0.0973,
+     0.0255,
+     0.6336953154585683
+    ],
+    "tool": [
+     -0.0352,
+     -0.0189,
+     -0.03,
+     0.0352,
+     0.0189,
+     0.1688,
+     0.1687837851047516,
+     0.08642323565562496
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.023945710866698687,
+     0.5997439925492832
+    ]
+   },
+   "k": 18,
+   "budget": 4000,
+   "nearest_prev": "B-3-ii"
+  },
+  "C-1-i": {
+   "id": "C-1-i",
+   "tool": "ycb:004_sugar_box",
+   "object": "036_wood_block",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1051,
+     0.0472,
+     0.0464,
+     0.5309064521960102
+    ],
+    "tool": [
+     -0.0481,
+     -0.0245,
+     -0.03,
+     0.0481,
+     0.0245,
+     0.1477,
+     0.14774788021630048,
+     0.2219422260663447
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.0453577094986069,
+     0.7284226534558973
+    ]
+   },
+   "k": 2,
+   "budget": 4000,
+   "nearest_prev": "B-1-i"
+  },
+  "C-1-ii": {
+   "id": "C-1-ii",
+   "tool": "ycb:004_sugar_box",
+   "object": "036_wood_block",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1051,
+     0.0472,
+     0.0464,
+     0.5309064521960102
+    ],
+    "tool": [
+     -0.0481,
+     -0.0245,
+     -0.03,
+     0.0481,
+     0.0245,
+     0.1477,
+     0.14774788021630048,
+     0.2219422260663447
+    ],
+    "fix": [
+     0.15,
+     0.03225419616259996,
+     0.010269885363405713,
+     0.6457107334763963
+    ]
+   },
+   "k": 23,
+   "budget": 4000,
+   "nearest_prev": "C-2-ii"
+  },
+  "C-1-iii": {
+   "id": "C-1-iii",
+   "tool": "ycb:004_sugar_box",
+   "object": "036_wood_block",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1051,
+     0.0472,
+     0.0464,
+     0.5309064521960102
+    ],
+    "tool": [
+     -0.0481,
+     -0.0245,
+     -0.03,
+     0.0481,
+     0.0245,
+     0.1477,
+     0.14774788021630048,
+     0.2219422260663447
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.04447201913326452,
+     0.5997439925492832
+    ]
+   },
+   "k": 26,
+   "budget": 4000,
+   "nearest_prev": "C-2-iii"
+  },
+  "C-2-i": {
+   "id": "C-2-i",
+   "tool": "ycb:004_sugar_box",
+   "object": "003_cracker_box",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1086,
+     0.082,
+     0.0362,
+     0.7400300834682199
+    ],
+    "tool": [
+     -0.0481,
+     -0.0245,
+     -0.03,
+     0.0481,
+     0.0245,
+     0.1477,
+     0.14774788021630048,
+     0.2219422260663447
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.035359808608479634,
+     0.7284226534558973
+    ]
+   },
+   "k": 11,
+   "budget": 4000,
+   "nearest_prev": "C-1-i"
+  },
+  "C-2-ii": {
+   "id": "C-2-ii",
+   "tool": "ycb:004_sugar_box",
+   "object": "003_cracker_box",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1086,
+     0.082,
+     0.0362,
+     0.7400300834682199
+    ],
+    "tool": [
+     -0.0481,
+     -0.0245,
+     -0.03,
+     0.0481,
+     0.0245,
+     0.1477,
+     0.14774788021630048,
+     0.2219422260663447
+    ],
+    "fix": [
+     0.15,
+     0.03225419616259996,
+     0.007982092399197662,
+     0.6457107334763963
+    ]
+   },
+   "k": 21,
+   "budget": 4000,
+   "nearest_prev": "B-2-ii"
+  },
+  "C-2-iii": {
+   "id": "C-2-iii",
+   "tool": "ycb:004_sugar_box",
+   "object": "003_cracker_box",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1086,
+     0.082,
+     0.0362,
+     0.7400300834682199
+    ],
+    "tool": [
+     -0.0481,
+     -0.0245,
+     -0.03,
+     0.0481,
+     0.0245,
+     0.1477,
+     0.14774788021630048,
+     0.2219422260663447
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.03466934513157405,
+     0.5997439925492832
+    ]
+   },
+   "k": 24,
+   "budget": 4000,
+   "nearest_prev": "C-2-ii"
+  },
+  "C-3-i": {
+   "id": "C-3-i",
+   "tool": "ycb:004_sugar_box",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1145,
+     0.0973,
+     0.0255,
+     0.6336953154585683
+    ],
+    "tool": [
+     -0.0481,
+     -0.0245,
+     -0.03,
+     0.0481,
+     0.0245,
+     0.1477,
+     0.14774788021630048,
+     0.2219422260663447
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.024422605908103398,
+     0.7284226534558973
+    ]
+   },
+   "k": 12,
+   "budget": 4000,
+   "nearest_prev": "C-2-i"
+  },
+  "C-3-ii": {
+   "id": "C-3-ii",
+   "tool": "ycb:004_sugar_box",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1145,
+     0.0973,
+     0.0255,
+     0.6336953154585683
+    ],
+    "tool": [
+     -0.0481,
+     -0.0245,
+     -0.03,
+     0.0481,
+     0.0245,
+     0.1477,
+     0.14774788021630048,
+     0.2219422260663447
+    ],
+    "fix": [
+     0.15,
+     0.03225419616259996,
+     0.005451715905813054,
+     0.6457107334763963
+    ]
+   },
+   "k": 22,
+   "budget": 4000,
+   "nearest_prev": "C-2-ii"
+  },
+  "C-3-iii": {
+   "id": "C-3-iii",
+   "tool": "ycb:004_sugar_box",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "realise_rate": 1.0,
+   "desc": {
+    "obj": [
+     0.1145,
+     0.0973,
+     0.0255,
+     0.6336953154585683
+    ],
+    "tool": [
+     -0.0481,
+     -0.0245,
+     -0.03,
+     0.0481,
+     0.0245,
+     0.1477,
+     0.14774788021630048,
+     0.2219422260663447
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.05,
+     0.5997439925492832
+    ]
+   },
+   "k": 25,
+   "budget": 4000,
+   "nearest_prev": "C-2-iii"
+  }
+ },
+ "curriculum": [
+  "A-1-i",
+  "B-1-i",
+  "C-1-i",
+  "A-2-i",
+  "A-3-i",
+  "A-1-ii",
+  "A-1-iii",
+  "A-2-ii",
+  "A-3-ii",
+  "B-2-i",
+  "A-2-iii",
+  "C-2-i",
+  "C-3-i",
+  "B-3-i",
+  "A-3-iii",
+  "B-1-ii",
+  "B-2-ii",
+  "B-3-ii",
+  "B-3-iii",
+  "B-2-iii",
+  "B-1-iii",
+  "C-2-ii",
+  "C-3-ii",
+  "C-1-ii",
+  "C-2-iii",
+  "C-3-iii",
+  "C-1-iii"
+ ],
+ "seeds": [
+  1,
+  2
+ ],
+ "seeds_extension": [
+  3
+ ],
+ "budget_rule": "charged simulator ticks = every labelled branch (ticks + settle ticks), counterfactual branches included; identical per arm",
+ "arms": {
+  "U": "uniform feasible play (Phase 2.10b arm A, unchanged): random labelled set of K = 8 of up to 30 IK-feasible proposals, continue from a random settled branch",
+  "S": "state-blind frozen contact atlas (Phase 2.12 Ez: 2.10b arm E with the atlas frozen): atlas top-2 per target mode first in the pool, labelled set 2 random + 2 disagreement + 2 atlas + novelty, continue from the rarest effect bin",
+  "G0": "graph-frontier play, no source graph: own graph only; labelled set 3 uniform + 2 frontier (predicted new node, kernel over own edges from the same cell) + 2 bridge (predicted gain in tipping ease / fixture approach) + 1 retry of a rare own edge; continue from the branch end with the highest frontier value",
+  "G1": "G0 + frozen mapped source graphs: at context k the graphs of this arm's finished contexts < k (similarity-weighted), mapped by canonical object axes; 1-2 mapped edges per decision first in the pool and one labelled slot; the sources are never updated by destination outcomes within a context",
+  "G1s": "G1 with the source graphs' source cells shuffled across their edges (same edges, wrong states): transfer-specific negative control"
+ },
+ "play": {
+  "K": 8,
+  "pool": 30,
+  "decisions": 6,
+  "settle": 14,
+  "p_hold": 0.25,
+  "reflex": 2,
+  "scene_limit": 150.0,
+  "intent_timeout": 90,
+  "n_map": 2,
+  "n_own": 2,
+  "uniform_floor": 3,
+  "frontier_slots": 2,
+  "bridge_slots": 2,
+  "continue_score": "1/sqrt(1+visits(dst node)) + 0.5 min(tip_ease/3, 1) + 0.3 [gap bin in touch/near] - 0.5 [not at rest]; epsilon 0.2 random; U random; S rarest effect bin",
+  "kernel": "Gaussian on standardised 12-d canonical contact features (atlas210b.features) over edges from the same source cell (unsigned cell fallback), bandwidth 1.0"
+ },
+ "bins": {
+  "gravity_cell": "cube-map cell of the canonical body-frame gravity direction, component threshold 0.4 (faces, edges, corners)",
+  "gap_bins": "touch < 5 mm, near < 4 cm, far",
+  "yaw_bins": "object longest axis vs fixture face, folded to [0, 45] deg, 15 deg bins",
+  "pos_bin": "4 cm planar bins (position coverage only)",
+  "node_key": "cell | gap bin | yaw bin",
+  "tip_ease": "COM height / min distance from COM projection to a support edge (geometry only)"
+ },
+ "modes": {
+  "definition": "multi-label per executed branch: contact (tool touched), env (fixture touched), tip_onset (peak tilt >= 25 deg), face_change (settled tilt >= 25 deg), mode = atlas210b.mode_of (tip > fixture > pivot > slide > none; no contact); tool-induced settled face change = face_change and contact",
+  "coverage": "distinct node keys (cell | gap | yaw) and distinct transitions (src cell, mode, dst cell) vs charged ticks; AUC = mean distinct count over the budget, normalised by the budget"
+ },
+ "metrics": {
+  "primary": [
+   "distinct node keys per 1k charged ticks (AUC over the context budget)",
+   "distinct (src cell, mode, dst cell) transitions per 1k ticks",
+   "tool-induced settled face changes per context",
+   "tick of the first tool-induced settled face change (censored at the budget)",
+   "share of decision states with tip_ease >= 1.0 (tippable states reached)"
+  ],
+  "transfer": [
+   "mapped edges: retrieved -> instantiated -> IK-feasible -> executed -> same mode as the source edge -> settled face change",
+   "G1 - G0 and G1 - G1s paired by (context, seed) on the primary metrics",
+   "ticks to reach the anchor's distinct-node count (first 4,000 ticks of the anchor as reference)"
+  ],
+  "oracle": "post-hoc only: at 6 decision states per (arm, context) of the anchor and the first-step contexts (stratified by tip_ease tercile), 100 sampled contacts executed from the saved state; P(tip candidate exists | state); never used by any policy"
+ },
+ "gates": {
+  "g0": "one command replays start -> candidate -> IK -> executed branch -> settled node from a saved state with no leak across branches (scripts/v213/smoke213.py)",
+  "g1": "by 02:30 at least one real multi-edge path (continued branches) and one replayable edge, else reduced graph only",
+  "g2": "05:30 freeze graph data; WM fine-tune only if G0 or G1 shows a rare-mode/state-coverage gain over U (paired CI excluding 0 or >= +20 % mean) and a CPU fine-tune fits in 90 min",
+  "g3": "07:00-09:15 graph-MPC only with same WM / same K; freeze by 09:15",
+  "render_stop": "2026-11-06 09:44 CET",
+  "deadline": "2026-11-06 09:59 CET",
+  "t0": "2026-11-05 21:59:52 CET"
+ },
+ "memory": {
+  "slice": "bdex.slice MemoryMax 18G, MemoryHigh 14G",
+  "per_job": "3G cap (S: 4G), <= 10 simulator jobs at once, one render at a time",
+  "gate": "job polls its cgroup memory.current / memory.max between scenes: >= 0.85 stop after an atomic checkpoint, >= 0.75 flush tick logs"
+ },
+ "videos": {
+  "hero": "G1 seed 1, every context in curriculum order: executed branches replayed from tick logs (truth), graph pane from the edge ledger; scene-reset slate between contexts",
+  "microscope": "anchor graph (G1 seed 1 = G0 seed 1 for the anchor): 20 verified edges, deterministic seeded sample stratified by mode (all face changes first, then fixture, pivot, slide, none), rendered from tick logs",
+  "bridge": "first scene of each anchor seed where any arm reached a tip_ease >= 1.0 state within 3 decisions: U / S / G0 synchronised by charged tick",
+  "dna": "A-1-i vs B-1-i and A-1-i vs A-2-i: aligned node overlap, shared / source-only / target-only transitions, from the G1 graphs"
+ },
+ "e4_scope": "8/8/8 and 4/4/4 factor sets are declared in E4_FACTORS of this file but NOT run unless gates g1-g2 pass with time left; any omission is reported as such",
+ "E4_FACTORS": {
+  "tools_train": [
+   "ycb:013_apple",
+   "ycb:004_sugar_box",
+   "ycb:040_large_marker",
+   "ycb:030_fork",
+   "ycb:007_tuna_fish_can",
+   "ycb:031_spoon",
+   "ycb:050_medium_clamp",
+   "ycb:043_phillips_screwdriver"
+  ],
+  "tools_test": [
+   "ycb:051_large_clamp",
+   "ycb:032_knife",
+   "ycb:037_scissors",
+   "ycb:072-b_toy_airplane"
+  ],
+  "targets_train": [
+   "008_pudding_box",
+   "036_wood_block",
+   "061_foam_brick",
+   "071_nine_hole_peg_test",
+   "073-e_lego_duplo",
+   "Wrigley_Orbit_Mint_Variety_18_Count",
+   "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "003_cracker_box"
+  ],
+  "targets_test": [
+   "Crayola_Crayons_Washable_24_crayons",
+   "SCHOOL_BUS",
+   "Whey_Protein_Chocolate_12_Packets",
+   "Perricone_MD_No_Bronzer_Bronzer"
+  ],
+  "fixtures_train": "8 single-box training recipes (2 per kind) by seed order",
+  "fixtures_test": "4 OOD recipes (one per kind) by seed order"
+ },
+ "sha256": "4ee16605c2b356fa8063106e7d9e13d3e0a21433f932e16c64f1874f0235d791"
+}
