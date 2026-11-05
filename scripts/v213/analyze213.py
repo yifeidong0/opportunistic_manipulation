@@ -52,7 +52,8 @@ def session(arm, seed, ctx):
                 curve_nodes=cn, curve_trans=ct, auc_nodes=round(float(np.mean(cn)), 3), auc_trans=round(float(np.mean(ct)), 3), nodes_per_1k=round(1000 * len(nodes) / max(B, 1), 3), trans_per_1k=round(1000 * len(trans) / max(B, 1), 3),
                 decisions=len(dec), tippable_decisions=sum(x["ease"] >= 1.0 for x in dec), touch_decisions=sum(x["gap"] == "touch" for x in dec), ease_mean=round(float(np.mean([x["ease"] for x in dec])), 3) if dec else None,
                 hi_force_per_1k=round(1000 * sum(e["hi_force_ticks"] for e in E) / max(B, 1), 1), funnel=fun, mapped=mapped, gmap_edges=len(gm), gmap_tips=sum(e["labels"]["face_change"] and e["labels"]["contact"] for e in gm), gown_edges=len(go),
-                cells=sorted({e["src"]["cell"] for e in E} | {e["dst"]["cell"] for e in E}), rss_peak_mb=I.get("rss_peak_mb"), seconds=round(I.get("seconds", 0)), library=I["manifest"].get("library", []))
+                cells=sorted({e["src"]["cell"] for e in E} | {e["dst"]["cell"] for e in E}), rss_peak_mb=I.get("rss_peak_mb"), seconds=round(I.get("seconds", 0)), library=I["manifest"].get("library", []),
+                nearest_dist=(min((x["dist"] for x in I["manifest"].get("library", [])), default=None)), mapped_total={k: sum(mapped[al][k] for al in mapped) for k in ("retrieved", "instantiated", "ik", "executed", "same_mode", "face_change")})
 
 
 def boot(vals, n=2000, seed=0):
@@ -107,7 +108,11 @@ def main():
         v = [S.get((a, s, "A-1-i")) for a in ("G0", "G1", "G1s")]
         if all(x is not None for x in v):
             anchor_det[str(s)] = dict(edges=[x["edges"] for x in v], nodes=[x["nodes"] for x in v], tool_tips=[x["tool_tips"] for x in v], identical=len({(x["edges"], x["nodes"], x["tool_tips"], x["transitions"]) for x in v}) == 1)
-    out = dict(n_sessions=len(S), complete=sum(v["status"] == "COMPLETE" for v in S.values()), partial=sum(v["status"] != "COMPLETE" for v in S.values()), arms=arms, paired=pairs, axes=axes, anchor_determinism=anchor_det,
+    transfer = []                                                              # H5: per transferred G1 session, geometry distance of the nearest source vs what the mapped edges did
+    for k, v in S.items():
+        if k[0] in ("G1", "G1s") and k[2] != "A-1-i" and v["status"] == "COMPLETE":
+            mt = v["mapped_total"]; transfer.append(dict(arm=k[0], seed=k[1], ctx=k[2], nearest_dist=v["nearest_dist"], **mt, same_mode_rate=(round(mt["same_mode"] / mt["executed"], 3) if mt["executed"] else None), exec_rate=(round(mt["executed"] / mt["retrieved"], 3) if mt["retrieved"] else None), gmap_tips=v["gmap_tips"], tool_tips=v["tool_tips"]))
+    out = dict(n_sessions=len(S), transfer=transfer, complete=sum(v["status"] == "COMPLETE" for v in S.values()), partial=sum(v["status"] != "COMPLETE" for v in S.values()), arms=arms, paired=pairs, axes=axes, anchor_determinism=anchor_det,
                sessions={"|".join(map(str, k)): {kk: vv for kk, vv in v.items() if kk not in ("curve_nodes", "curve_trans")} for k, v in S.items()}, curves={"|".join(map(str, k)): dict(nodes=v["curve_nodes"], trans=v["curve_trans"]) for k, v in S.items()})
     Path("results/phase_2_13/summary.json").write_text(json.dumps(out, indent=1)); print(json.dumps(dict(n=len(S), complete=out["complete"], arms={a: {k: v for k, v in x.items() if k in ("sessions", "partial", "nodes", "transitions", "tool_tips", "fixture_tips", "onsets", "passive_tips", "auc_nodes", "tippable_decisions", "decisions", "gmap_edges", "gmap_tips")} for a, x in arms.items()}, paired={k: {m: v[m] for m in ("n", "nodes", "transitions", "tool_tips", "auc_nodes")} for k, v in pairs.items()}, anchor=anchor_det)))
 

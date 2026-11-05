@@ -4,8 +4,15 @@
 import argparse, json, subprocess
 from pathlib import Path
 
-D = json.load(open("results/phase_2_13/DESIGN_213.json")); ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["play", "probe", "mpc", "wm"]); ap.add_argument("--ctrl", nargs="+", default=["M0", "M1", "M2"]); ap.add_argument("--chunk", type=int, default=3); ap.add_argument("--seeds", nargs="+", type=int, default=[1, 2]); ap.add_argument("--arms", nargs="+", default=["U", "S", "G0", "G1", "G1s"]); ap.add_argument("--snap", default="s1"); a = ap.parse_args()
+D = json.load(open("results/phase_2_13/DESIGN_213.json")); ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["play", "probe", "mpc", "wm", "vid"]); ap.add_argument("--ctrl", nargs="+", default=["M0", "M1", "M2"]); ap.add_argument("--chunk", type=int, default=3); ap.add_argument("--seeds", nargs="+", type=int, default=[1, 2]); ap.add_argument("--arms", nargs="+", default=["U", "S", "G0", "G1", "G1s"]); ap.add_argument("--snap", default="s1"); a = ap.parse_args()
 run = subprocess.run(["systemctl", "--user", "list-units", "bdex-p213*", "--no-legend", "--plain"], capture_output=True, text=True).stdout; L = []
+if a.what == "vid":                                                          # final videos (rules in DESIGN_213.json videos); one render at a time
+    E = f"env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=results/phase_2_13/snap/{a.snap}/src"; V = "results/phase_2_13/videos"; vids = [
+        ("hero_G1_s1", f"hero --arm G1 --seed 1"), ("microscope_G1_s1_A-1-i", f"microscope --arm G1 --seed 1 --ctx A-1-i"), ("pair_A-1-i_s1_sc0", "pair --ctx A-1-i --seed 1 --scene 0"), ("pair_A-3-i_s1_sc0", "pair --ctx A-3-i --seed 1 --scene 0"), ("pair_B-1-ii_s1_sc0", "pair --ctx B-1-ii --seed 1 --scene 0"), ("bridge_s1", "bridge --seed 1")]
+    for name, args in vids:
+        if not Path(f"{V}/{name}.mp4").exists() and not Path(f"{V}/{name}.mp4.json").exists() and f"p213v_{name}" not in run:
+            L.append(f"p213v_{name} 4G -- {E} python results/phase_2_13/snap/{a.snap}/scripts/v213/video213.py {args} --out {V}/{name}.mp4")
+    f = Path("jobs/p213_vid.txt"); f.write_text("".join(x + "\n" for x in L)); Path(str(f) + ".done").unlink(missing_ok=True); print(f, len(L), "jobs"); raise SystemExit
 if a.what == "wm":                                                           # H4 / E5: two fine-tunes of c5w with identical settings on U vs G1 play (seeds 1-2), then free-running error on seed-3 sessions of every arm
     E = f"env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json OPLAY_DEVICE=cpu PYTHONPATH=results/phase_2_13/snap/{a.snap}/src"
     for arm in ("U", "G1"):

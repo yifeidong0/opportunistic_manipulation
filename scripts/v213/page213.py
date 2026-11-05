@@ -72,6 +72,13 @@ def mapped_table():
     return "\n".join(rows)
 
 
+def transfer_table():
+    rows = ["| arm | seed | context | nearest source distance | mapped: retrieved | instantiated | IK | executed | same mode (rate) | face change | tool-induced face changes in the session |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in sorted(S.get("transfer", []), key=lambda r: (r["arm"], r["seed"], D["curriculum"].index(r["ctx"]))):
+        rows.append(f"| {r['arm']} | {r['seed']} | {r['ctx']} | {r['nearest_dist']} | {r['retrieved']} | {r['instantiated']} | {r['ik']} | {r['executed']} | {r['same_mode']} ({r['same_mode_rate'] if r['same_mode_rate'] is not None else '—'}) | {r['face_change']} | {r['tool_tips']} |")
+    return "\n".join(rows) if len(rows) > 2 else "_No transferred session complete yet._"
+
+
 def probe_table():
     rows = ["| arm | tipping-ease tercile of the visited state | states probed | mean ease | executed of 100 | P(a tipping candidate exists) | tipping branches per state |", "|---|---|---|---|---|---|---|"]
     for r in F.get("probe_rows", []):
@@ -138,6 +145,9 @@ Anchor determinism (G0, G1, G1s share the code path without a source on A-1-i; m
 {mapped_table()}
 
 {dna_table()}
+
+### Mapped edges per transferred session (H5: geometry distance of the nearest source vs what the mapped edges did)
+{transfer_table()}
 
 ![dna](../../results/phase_2_13/figures/dna.png)
 ![funnel](../../results/phase_2_13/figures/funnel.png)
