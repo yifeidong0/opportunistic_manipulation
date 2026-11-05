@@ -93,6 +93,19 @@ def dna_table():
     return "\n".join(rows) if len(rows) > 2 else "_Not available (G1 seed 1 graphs of A-1-i / B-1-i / A-2-i incomplete)._"
 
 
+def extra_summary(path, title, note):
+    """Tables for a development or confirmation summary (summary_dev.json / summary_conf.json), clearly labelled."""
+    if not Path(path).exists():
+        return f"### {title}\n_Not available yet._\n"
+    X = json.loads(Path(path).read_text()); rows = ["| arm | sessions | charged ticks | executed branches | distinct nodes (mean) | transitions (mean) | tool-induced settled face changes (sessions with ≥ 1) | with fixture contact | decisions in tip-ease ≥ 1 states | mapped edges executed (face changes) |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for a, x in X["arms"].items():
+        rows.append(f"| {a} | {x['sessions']} | {x['ticks']:,} | {x['edges']:,} | {x['mean_nodes']} | {x['mean_trans']} | {x['tool_tips']} ({x['sessions_with_tool_tip']}/{x['sessions']}) | {x['fixture_tips']} | {x['tippable_decisions']}/{x['decisions']} | {x['gmap_edges']} ({x['gmap_tips']}) |")
+    pr = ["| contrast | n pairs | Δ tool-induced face changes | wins / ties / losses | Δ fixture-assisted | Δ distinct nodes | Δ transitions |", "|---|---|---|---|---|---|---|"]
+    for k, v in X["paired"].items():
+        pr.append(f"| {k} | {v['n']} | {ci(v['tool_tips'])} | {'/'.join(map(str, v['tool_tips_wins']))} | {ci(v['fixture_tips'])} | {ci(v['nodes'])} | {ci(v['transitions'])} |")
+    return f"### {title}\n{note}\n\n" + "\n".join(rows) + "\n\n" + "\n".join(pr) + "\n"
+
+
 def video_table(M):
     rows = ["| file | content | status | duration s | frames | codec | sha256 (16) | source records |", "|---|---|---|---|---|---|---|---|"]
     for k, m in M.items():
@@ -140,6 +153,12 @@ Anchor determinism (G0, G1, G1s share the code path without a source on A-1-i; m
 {axes_table()}
 
 ![tips](../../results/phase_2_13/figures/tips.png)
+
+## Method iteration (development, then confirmation on untouched seeds)
+After the pre-registered arms were seen (23:35), the logs were mined for what predicts a tool-induced face change (DECISIONS 8): from a flat rest 0.3 % of branches, from standing / edge states 30–60 %, and a continuation into a state with tipping ease ≥ 2 makes a face change at the next decision 70–100 % likely. **G2** (tip-targeted graph play: labelled set by the library's P(face change | aligned cell, family) and a tipping-ease prior, continuation by the predicted face-change chance of the reached state, 4 mapped face-change edges) and **G2n** (G2 without sources) were run on development seeds 11–12 over the anchor and the six first-step contexts against U; the kept variants were then run on untouched seeds 21–22 over all 27 contexts against U and G0. These are post-hoc iterations and are labelled as such; the pre-registered result above is unchanged.
+
+{extra_summary("results/phase_2_13/summary_dev.json", "Development trial (seeds 11–12, 7 contexts; used for the keep decision)", "Rule (DECISIONS 8): keep a variant if it beats U on tool-induced face changes or on distinct transitions on these seeds; both G2 and G2n were sent to confirmation.")}
+{extra_summary("results/phase_2_13/summary_conf.json", "Confirmation (untouched seeds 21–22, all 27 contexts)", "Seeds never used for any design or tuning decision; U and G0 re-run on the same seeds for a matched comparison.")}
 
 ## Transfer: mapped edges and aligned graphs
 {mapped_table()}

@@ -1,1 +1,993 @@
-{}
+{
+ "hero_long_G1_s1.mp4": {
+  "video": "hero_long_G1_s1.mp4",
+  "arm": "G1",
+  "seed": 1,
+  "contexts": [
+   {
+    "ctx": "A-1-i",
+    "eid": "A-1-i:00007",
+    "decision": 0,
+    "chosen": true,
+    "mode": "slide",
+    "mapped_from": null,
+    "ticks": 29
+   },
+   {
+    "ctx": "A-1-i",
+    "eid": "A-1-i:00011",
+    "decision": 1,
+    "chosen": true,
+    "mode": "slide",
+    "mapped_from": null,
+    "ticks": 35
+   },
+   {
+    "ctx": "A-1-i",
+    "eid": "A-1-i:00017",
+    "decision": 2,
+    "chosen": true,
+    "mode": "fixture",
+    "mapped_from": null,
+    "ticks": 101
+   },
+   {
+    "ctx": "A-1-i",
+    "eid": "A-1-i:00025",
+    "decision": 3,
+    "chosen": true,
+    "mode": "fixture",
+    "mapped_from": null,
+    "ticks": 31
+   },
+   {
+    "ctx": "A-1-i",
+    "eid": "A-1-i:00033",
+    "decision": 4,
+    "chosen": true,
+    "mode": "none",
+    "mapped_from": null,
+    "ticks": 32
+   },
+   {
+    "ctx": "A-1-i",
+    "eid": "A-1-i:00042",
+    "decision": 5,
+    "chosen": true,
+    "mode": "slide",
+    "mapped_from": null,
+    "ticks": 19
+   },
+   {
+    "ctx": "B-1-i",
+    "eid": "B-1-i:00010",
+    "decision": 1,
+    "chosen": false,
+    "mode": "fixture",
+    "mapped_from": "A-1-i:00227",
+    "ticks": 17
+   },
+   {
+    "ctx": "B-1-i",
+    "eid": "B-1-i:00007",
+    "decision": 0,
+    "chosen": true,
+    "mode": "slide",
+    "mapped_from": null,
+    "ticks": 57
+   },
+   {
+    "ctx": "C-1-i",
+    "eid": "C-1-i:00003",
+    "decision": 0,
+    "chosen": true,
+    "mode": "fixture",
+    "mapped_from": "B-1-i:00091",
+    "ticks": 99
+   },
+   {
+    "ctx": "C-1-i",
+    "eid": "C-1-i:00003",
+    "decision": 0,
+    "chosen": true,
+    "mode": "fixture",
+    "mapped_from": "B-1-i:00091",
+    "ticks": 99
+   },
+   {
+    "ctx": "A-2-i",
+    "eid": "A-2-i:00010",
+    "decision": 1,
+    "chosen": false,
+    "mode": "slide",
+    "mapped_from": "A-1-i:00139",
+    "ticks": 101
+   },
+   {
+    "ctx": "A-2-i",
+    "eid": "A-2-i:00000",
+    "decision": 0,
+    "chosen": true,
+    "mode": "none",
+    "mapped_from": null,
+    "ticks": 90
+   },
+   {
+    "ctx": "A-3-i",
+    "eid": "A-3-i:00003",
+    "decision": 0,
+    "chosen": false,
+    "mode": "slide",
+    "mapped_from": "A-1-i:00005",
+    "ticks": 17
+   },
+   {
+    "ctx": "A-3-i",
+    "eid": "A-3-i:00006",
+    "decision": 0,
+    "chosen": true,
+    "mode": "fixture",
+    "mapped_from": null,
+    "ticks": 101
+   },
+   {
+    "ctx": "A-1-ii",
+    "eid": "A-1-ii:00003",
+    "decision": 0,
+    "chosen": false,
+    "mode": "slide",
+    "mapped_from": "A-1-i:00093",
+    "ticks": 39
+   },
+   {
+    "ctx": "A-1-ii",
+    "eid": "A-1-ii:00006",
+    "decision": 0,
+    "chosen": true,
+    "mode": "slide",
+    "mapped_from": null,
+    "ticks": 75
+   },
+   {
+    "ctx": "A-1-iii",
+    "eid": "A-1-iii:00003",
+    "decision": 0,
+    "chosen": false,
+    "mode": "slide",
+    "mapped_from": "A-1-i:00024",
+    "ticks": 32
+   },
+   {
+    "ctx": "A-1-iii",
+    "eid": "A-1-iii:00006",
+    "decision": 0,
+    "chosen": true,
+    "mode": "slide",
+    "mapped_from": null,
+    "ticks": 29
+   },
+   {
+    "ctx": "A-2-ii",
+    "eid": "A-2-ii:00011",
+    "decision": 1,
+    "chosen": false,
+    "mode": "no contact",
+    "mapped_from": "A-1-iii:00024",
+    "ticks": 12
+   },
+   {
+    "ctx": "A-2-ii",
+    "eid": "A-2-ii:00005",
+    "decision": 0,
+    "chosen": true,
+    "mode": "fixture",
+    "mapped_from": null,
+    "ticks": 90
+   },
+   {
+    "ctx": "A-3-ii",
+    "eid": "A-3-ii:00001",
+    "decision": 0,
+    "chosen": false,
+    "mode": "slide",
+    "mapped_from": "A-3-i:00090",
+    "ticks": 35
+   },
+   {
+    "ctx": "A-3-ii",
+    "eid": "A-3-ii:00005",
+    "decision": 0,
+    "chosen": true,
+    "mode": "none",
+    "mapped_from": null,
+    "ticks": 32
+   },
+   {
+    "ctx": "B-2-i",
+    "eid": "B-2-i:00003",
+    "decision": 0,
+    "chosen": false,
+    "mode": "fixture",
+    "mapped_from": "C-1-i:00031",
+    "ticks": 101
+   },
+   {
+    "ctx": "B-2-i",
+    "eid": "B-2-i:00002",
+    "decision": 0,
+    "chosen": true,
+    "mode": "fixture",
+    "mapped_from": null,
+    "ticks": 90
+   },
+   {
+    "ctx": "A-2-iii",
+    "eid": "A-2-iii:00003",
+    "decision": 0,
+    "chosen": true,
+    "mode": "slide",
+    "mapped_from": "A-1-i:00055",
+    "ticks": 41
+   },
+   {
+    "ctx": "A-2-iii",
+    "eid": "A-2-iii:00003",
+    "decision": 0,
+    "chosen": true,
+    "mode": "slide",
+    "mapped_from": "A-1-i:00055",
+    "ticks": 41
+   },
+   {
+    "ctx": "C-2-i",
+    "eid": "C-2-i:00002",
+    "decision": 0,
+    "chosen": false,
+    "mode": "fixture",
+    "mapped_from": "A-3-i:00042",
+    "ticks": 90
+   },
+   {
+    "ctx": "C-2-i",
+    "eid": "C-2-i:00007",
+    "decision": 0,
+    "chosen": true,
+    "mode": "fixture",
+    "mapped_from": null,
+    "ticks": 90
+   },
+   {
+    "ctx": "C-3-i",
+    "eid": "C-3-i:00008",
+    "decision": 1,
+    "chosen": false,
+    "mode": "fixture",
+    "mapped_from": "A-3-i:00077",
+    "ticks": 57
+   },
+   {
+    "ctx": "C-3-i",
+    "eid": "C-3-i:00001",
+    "decision": 0,
+    "chosen": true,
+    "mode": "fixture",
+    "mapped_from": null,
+    "ticks": 101
+   },
+   {
+    "ctx": "B-3-i",
+    "eid": "B-3-i:00000",
+    "decision": 0,
+    "chosen": false,
+    "mode": "fixture",
+    "mapped_from": "C-2-i:00064",
+    "ticks": 90
+   },
+   {
+    "ctx": "B-3-i",
+    "eid": "B-3-i:00002",
+    "decision": 0,
+    "chosen": true,
+    "mode": "none",
+    "mapped_from": null,
+    "ticks": 90
+   },
+   {
+    "ctx": "A-3-iii",
+    "eid": "A-3-iii:00003",
+    "decision": 0,
+    "chosen": false,
+    "mode": "slide",
+    "mapped_from": "A-1-iii:00078",
+    "ticks": 39
+   },
+   {
+    "ctx": "A-3-iii",
+    "eid": "A-3-iii:00000",
+    "decision": 0,
+    "chosen": true,
+    "mode": "fixture",
+    "mapped_from": null,
+    "ticks": 90
+   },
+   {
+    "ctx": "B-1-ii",
+    "eid": "B-1-ii:00003",
+    "decision": 0,
+    "chosen": false,
+    "mode": "slide",
+    "mapped_from": "B-1-i:00028",
+    "ticks": 90
+   },
+   {
+    "ctx": "B-1-ii",
+    "eid": "B-1-ii:00000",
+    "decision": 0,
+    "chosen": true,
+    "mode": "slide",
+    "mapped_from": null,
+    "ticks": 68
+   },
+   {
+    "ctx": "B-2-ii",
+    "eid": "B-2-ii:00003",
+    "decision": 0,
+    "chosen": false,
+    "mode": "slide",
+    "mapped_from": "A-1-ii:00072",
+    "ticks": 70
+   },
+   {
+    "ctx": "B-2-ii",
+    "eid": "B-2-ii:00007",
+    "decision": 0,
+    "chosen": true,
+    "mode": "none",
+    "mapped_from": null,
+    "ticks": 32
+   },
+   {
+    "ctx": "B-3-ii",
+    "eid": "B-3-ii:00017",
+    "decision": 2,
+    "chosen": false,
+    "mode": "slide",
+    "mapped_from": "A-3-ii:00010",
+    "ticks": 50
+   },
+   {
+    "ctx": "B-3-ii",
+    "eid": "B-3-ii:00000",
+    "decision": 0,
+    "chosen": true,
+    "mode": "none",
+    "mapped_from": null,
+    "ticks": 20
+   },
+   {
+    "ctx": "B-3-iii",
+    "eid": "B-3-iii:00003",
+    "decision": 0,
+    "chosen": false,
+    "mode": "slide",
+    "mapped_from": "B-2-ii:00029",
+    "ticks": 61
+   },
+   {
+    "ctx": "B-3-iii",
+    "eid": "B-3-iii:00006",
+    "decision": 0,
+    "chosen": true,
+    "mode": "slide",
+    "mapped_from": null,
+    "ticks": 90
+   },
+   {
+    "ctx": "B-2-iii",
+    "eid": "B-2-iii:00003",
+    "decision": 0,
+    "chosen": false,
+    "mode": "none",
+    "mapped_from": "C-3-i:00005",
+    "ticks": 95
+   },
+   {
+    "ctx": "B-2-iii",
+    "eid": "B-2-iii:00005",
+    "decision": 0,
+    "chosen": true,
+    "mode": "tip",
+    "mapped_from": null,
+    "ticks": 61
+   },
+   {
+    "ctx": "B-1-iii",
+    "eid": "B-1-iii:00003",
+    "decision": 0,
+    "chosen": false,
+    "mode": "slide",
+    "mapped_from": "B-2-iii:00011",
+    "ticks": 21
+   },
+   {
+    "ctx": "B-1-iii",
+    "eid": "B-1-iii:00001",
+    "decision": 0,
+    "chosen": true,
+    "mode": "slide",
+    "mapped_from": null,
+    "ticks": 22
+   },
+   {
+    "ctx": "C-2-ii",
+    "eid": "C-2-ii:00003",
+    "decision": 0,
+    "chosen": false,
+    "mode": "slide",
+    "mapped_from": "C-3-i:00054",
+    "ticks": 90
+   },
+   {
+    "ctx": "C-2-ii",
+    "eid": "C-2-ii:00007",
+    "decision": 0,
+    "chosen": true,
+    "mode": "slide",
+    "mapped_from": null,
+    "ticks": 66
+   },
+   {
+    "ctx": "C-3-ii",
+    "eid": "C-3-ii:00003",
+    "decision": 0,
+    "chosen": false,
+    "mode": "fixture",
+    "mapped_from": "B-2-ii:00022",
+    "ticks": 101
+   },
+   {
+    "ctx": "C-3-ii",
+    "eid": "C-3-ii:00004",
+    "decision": 0,
+    "chosen": true,
+    "mode": "none",
+    "mapped_from": null,
+    "ticks": 101
+   },
+   {
+    "ctx": "C-1-ii",
+    "eid": "C-1-ii:00003",
+    "decision": 0,
+    "chosen": false,
+    "mode": "slide",
+    "mapped_from": "C-2-ii:00003",
+    "ticks": 101
+   },
+   {
+    "ctx": "C-1-ii",
+    "eid": "C-1-ii:00004",
+    "decision": 0,
+    "chosen": true,
+    "mode": "tip",
+    "mapped_from": null,
+    "ticks": 51
+   },
+   {
+    "ctx": "C-2-iii",
+    "eid": "C-2-iii:00000",
+    "decision": 0,
+    "chosen": true,
+    "mode": "no contact",
+    "mapped_from": "C-2-ii:00077",
+    "ticks": 24
+   },
+   {
+    "ctx": "C-2-iii",
+    "eid": "C-2-iii:00000",
+    "decision": 0,
+    "chosen": true,
+    "mode": "no contact",
+    "mapped_from": "C-2-ii:00077",
+    "ticks": 24
+   },
+   {
+    "ctx": "C-3-iii",
+    "eid": "C-3-iii:00002",
+    "decision": 0,
+    "chosen": false,
+    "mode": "slide",
+    "mapped_from": "A-3-ii:00002",
+    "ticks": 90
+   },
+   {
+    "ctx": "C-3-iii",
+    "eid": "C-3-iii:00006",
+    "decision": 0,
+    "chosen": true,
+    "mode": "slide",
+    "mapped_from": "C-3-i:00072",
+    "ticks": 90
+   },
+   {
+    "ctx": "C-1-iii",
+    "eid": "C-1-iii:00000",
+    "decision": 0,
+    "chosen": true,
+    "mode": "none",
+    "mapped_from": "A-3-i:00009",
+    "ticks": 90
+   },
+   {
+    "ctx": "C-1-iii",
+    "eid": "C-1-iii:00000",
+    "decision": 0,
+    "chosen": true,
+    "mode": "none",
+    "mapped_from": "A-3-i:00009",
+    "ticks": 90
+   }
+  ],
+  "fps": 30,
+  "per_tick": 5,
+  "playback": "0.6x",
+  "status": "complete",
+  "codec": "h264",
+  "frames": "20930",
+  "duration_s": 697.7,
+  "bytes": 34171984,
+  "sha256": "c31f195b230faedf"
+ },
+ "microscope_G1_s1_A-1-i.mp4": {
+  "video": "microscope_G1_s1_A-1-i.mp4",
+  "arm": "G1",
+  "seed": 1,
+  "ctx": "A-1-i",
+  "n_eligible": 224,
+  "n_shown": 20,
+  "rule": "stratified deterministic sample (seed 213): face changes, fixture, pivot, slide, none, then any",
+  "edges": [
+   {
+    "k": 1,
+    "eid": "A-1-i:00079",
+    "scene": 1,
+    "tick_key": 31,
+    "src": "+c2|touch|0",
+    "dst": "+c1|near|0",
+    "mode": "tip",
+    "labels": {
+     "contact": true,
+     "env": false,
+     "tip_onset": true,
+     "face_change": true,
+     "cell_change": true,
+     "reason": null
+    },
+    "seq": "RT>T>RT>T",
+    "ticks": 101,
+    "force": 47.3
+   },
+   {
+    "k": 2,
+    "eid": "A-1-i:00080",
+    "scene": 1,
+    "tick_key": 32,
+    "src": "+c1|near|0",
+    "dst": "+c1|touch|0",
+    "mode": "fixture",
+    "labels": {
+     "contact": true,
+     "env": true,
+     "tip_onset": false,
+     "face_change": false,
+     "cell_change": false,
+     "reason": null
+    },
+    "seq": "T>RT>FRT>FT",
+    "ticks": 8,
+    "force": 70.1
+   },
+   {
+    "k": 3,
+    "eid": "A-1-i:00183",
+    "scene": 3,
+    "tick_key": 39,
+    "src": "-c2|touch|2",
+    "dst": "-c2|touch|0",
+    "mode": "fixture",
+    "labels": {
+     "contact": true,
+     "env": true,
+     "tip_onset": false,
+     "face_change": false,
+     "cell_change": false,
+     "reason": null
+    },
+    "seq": "T>FRT>FT>FRT>T>FRT>FR>FRT>FT>FRT>FT>FRT>FT>FRT>FR>FT>FRT>FR>FT>FRT>FR>FT>FRT>FR>",
+    "ticks": 101,
+    "force": 177.3
+   },
+   {
+    "k": 4,
+    "eid": "A-1-i:00220",
+    "scene": 4,
+    "tick_key": 33,
+    "src": "-c1|near|1",
+    "dst": "-c1|touch|1",
+    "mode": "fixture",
+    "labels": {
+     "contact": true,
+     "env": true,
+     "tip_onset": false,
+     "face_change": false,
+     "cell_change": false,
+     "reason": null
+    },
+    "seq": "T>RT>FRT>T>FRT>T",
+    "ticks": 23,
+    "force": 97.1
+   },
+   {
+    "k": 5,
+    "eid": "A-1-i:00228",
+    "scene": 4,
+    "tick_key": 41,
+    "src": "-c1|near|2",
+    "dst": "-c1|touch|2",
+    "mode": "fixture",
+    "labels": {
+     "contact": true,
+     "env": true,
+     "tip_onset": false,
+     "face_change": false,
+     "cell_change": false,
+     "reason": null
+    },
+    "seq": "T>RT>FRT>FR>T",
+    "ticks": 29,
+    "force": 23.1
+   },
+   {
+    "k": 6,
+    "eid": "A-1-i:00233",
+    "scene": 4,
+    "tick_key": 46,
+    "src": "-c1|near|2",
+    "dst": "-c1|touch|1",
+    "mode": "fixture",
+    "labels": {
+     "contact": true,
+     "env": true,
+     "tip_onset": false,
+     "face_change": false,
+     "cell_change": false,
+     "reason": null
+    },
+    "seq": "T>RT>T>FRT>FT>FRT>FT",
+    "ticks": 23,
+    "force": 61.5
+   },
+   {
+    "k": 7,
+    "eid": "A-1-i:00014",
+    "scene": 0,
+    "tick_key": 14,
+    "src": "-c2|far|0",
+    "dst": "-c2|far|0",
+    "mode": "slide",
+    "labels": {
+     "contact": true,
+     "env": false,
+     "tip_onset": false,
+     "face_change": false,
+     "cell_change": false,
+     "reason": null
+    },
+    "seq": "T>RT>T>RT>T>RT>T",
+    "ticks": 29,
+    "force": 7.4
+   },
+   {
+    "k": 8,
+    "eid": "A-1-i:00047",
+    "scene": 0,
+    "tick_key": 47,
+    "src": "-c2|near|2",
+    "dst": "-c2|near|0",
+    "mode": "slide",
+    "labels": {
+     "contact": true,
+     "env": false,
+     "tip_onset": false,
+     "face_change": false,
+     "cell_change": false,
+     "reason": null
+    },
+    "seq": "RT>T",
+    "ticks": 23,
+    "force": 3.0
+   },
+   {
+    "k": 9,
+    "eid": "A-1-i:00082",
+    "scene": 1,
+    "tick_key": 34,
+    "src": "+c1|near|0",
+    "dst": "+c1|near|0",
+    "mode": "slide",
+    "labels": {
+     "contact": true,
+     "env": false,
+     "tip_onset": false,
+     "face_change": false,
+     "cell_change": false,
+     "reason": null
+    },
+    "seq": "RT>T>RT>->T>RT>T",
+    "ticks": 25,
+    "force": 3.4
+   },
+   {
+    "k": 10,
+    "eid": "A-1-i:00193",
+    "scene": 4,
+    "tick_key": 6,
+    "src": "-c1|near|2",
+    "dst": "-c1|near|1",
+    "mode": "slide",
+    "labels": {
+     "contact": true,
+     "env": false,
+     "tip_onset": false,
+     "face_change": false,
+     "cell_change": false,
+     "reason": null
+    },
+    "seq": "T>RT>T",
+    "ticks": 17,
+    "force": 3.1
+   },
+   {
+    "k": 11,
+    "eid": "A-1-i:00219",
+    "scene": 4,
+    "tick_key": 32,
+    "src": "-c1|near|1",
+    "dst": "-c1|far|2",
+    "mode": "slide",
+    "labels": {
+     "contact": true,
+     "env": false,
+     "tip_onset": false,
+     "face_change": false,
+     "cell_change": false,
+     "reason": null
+    },
+    "seq": "T>RT>T>RT>T",
+    "ticks": 31,
+    "force": 3.2
+   },
+   {
+    "k": 12,
+    "eid": "A-1-i:00066",
+    "scene": 1,
+    "tick_key": 18,
+    "src": "+c2|touch|0",
+    "dst": "+c2|touch|0",
+    "mode": "none",
+    "labels": {
+     "contact": true,
+     "env": true,
+     "tip_onset": false,
+     "face_change": false,
+     "cell_change": false,
+     "reason": null
+    },
+    "seq": "T>RT>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FT>FRT>T>FRT>RT>FRT>T",
+    "ticks": 90,
+    "force": 211.1
+   },
+   {
+    "k": 13,
+    "eid": "A-1-i:00213",
+    "scene": 4,
+    "tick_key": 26,
+    "src": "-c1|near|0",
+    "dst": "-c1|touch|0",
+    "mode": "none",
+    "labels": {
+     "contact": true,
+     "env": true,
+     "tip_onset": false,
+     "face_change": false,
+     "cell_change": false,
+     "reason": null
+    },
+    "seq": "RT>FRT>T>FRT>T>FRT>T",
+    "ticks": 34,
+    "force": 70.3
+   },
+   {
+    "k": 14,
+    "eid": "A-1-i:00007",
+    "scene": 0,
+    "tick_key": 7,
+    "src": "-c2|near|0",
+    "dst": "-c2|far|0",
+    "mode": "slide",
+    "labels": {
+     "contact": true,
+     "env": false,
+     "tip_onset": false,
+     "face_change": false,
+     "cell_change": false,
+     "reason": null
+    },
+    "seq": "T>RT>T>RT>T>RT>T>RT>T",
+    "ticks": 29,
+    "force": 3.7
+   },
+   {
+    "k": 15,
+    "eid": "A-1-i:00011",
+    "scene": 0,
+    "tick_key": 11,
+    "src": "-c2|far|0",
+    "dst": "-c2|touch|1",
+    "mode": "slide",
+    "labels": {
+     "contact": true,
+     "env": false,
+     "tip_onset": false,
+     "face_change": false,
+     "cell_change": false,
+     "reason": null
+    },
+    "seq": "RT>T",
+    "ticks": 35,
+    "force": 3.5
+   },
+   {
+    "k": 16,
+    "eid": "A-1-i:00051",
+    "scene": 1,
+    "tick_key": 3,
+    "src": "+c2|near|2",
+    "dst": "+c2|touch|2",
+    "mode": "none",
+    "labels": {
+     "contact": true,
+     "env": true,
+     "tip_onset": false,
+     "face_change": false,
+     "cell_change": false,
+     "reason": null
+    },
+    "seq": "T>RT>T>RT>T>RT>T>RT>FT>FRT>FT>FRT>T>FRT>T>FRT>FT>FRT>T>FRT>T>FRT>T>FRT>T",
+    "ticks": 63,
+    "force": 164.5
+   },
+   {
+    "k": 17,
+    "eid": "A-1-i:00058",
+    "scene": 1,
+    "tick_key": 10,
+    "src": "+c2|touch|1",
+    "dst": "+c2|touch|0",
+    "mode": "fixture",
+    "labels": {
+     "contact": true,
+     "env": true,
+     "tip_onset": false,
+     "face_change": false,
+     "cell_change": false,
+     "reason": null
+    },
+    "seq": "T>FRT>T>FRT>T>FRT>FT>FRT>T>FRT>FT>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>",
+    "ticks": 90,
+    "force": 721.0
+   },
+   {
+    "k": 18,
+    "eid": "A-1-i:00063",
+    "scene": 1,
+    "tick_key": 15,
+    "src": "+c2|touch|1",
+    "dst": "+c2|touch|1",
+    "mode": "none",
+    "labels": {
+     "contact": true,
+     "env": true,
+     "tip_onset": false,
+     "face_change": false,
+     "cell_change": false,
+     "reason": null
+    },
+    "seq": "T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>FRT>T>",
+    "ticks": 90,
+    "force": 349.6
+   },
+   {
+    "k": 19,
+    "eid": "A-1-i:00085",
+    "scene": 1,
+    "tick_key": 37,
+    "src": "+c1|near|0",
+    "dst": "+c1|near|1",
+    "mode": "slide",
+    "labels": {
+     "contact": true,
+     "env": false,
+     "tip_onset": false,
+     "face_change": false,
+     "cell_change": false,
+     "reason": null
+    },
+    "seq": "RT>T>RT>T>RT>T>RT>T",
+    "ticks": 27,
+    "force": 3.4
+   },
+   {
+    "k": 20,
+    "eid": "A-1-i:00156",
+    "scene": 3,
+    "tick_key": 12,
+    "src": "-c2|touch|2",
+    "dst": "-c2|touch|0",
+    "mode": "fixture",
+    "labels": {
+     "contact": true,
+     "env": true,
+     "tip_onset": false,
+     "face_change": false,
+     "cell_change": false,
+     "reason": null
+    },
+    "seq": "T>RT>FRT>T>RT>FRT>RT>FRT>RT>FRT>RT>FRT>RT>T",
+    "ticks": 35,
+    "force": 6.4
+   }
+  ],
+  "status": "complete",
+  "codec": "h264",
+  "frames": "5731",
+  "duration_s": 191.0,
+  "bytes": 6501278,
+  "sha256": "6cb6e32774070c9d"
+ },
+ "pair_A-1-i_s1_sc0.mp4": {
+  "video": "pair_A-1-i_s1_sc0.mp4",
+  "ctx": "A-1-i",
+  "seed": 1,
+  "scene": 0,
+  "arms": {
+   "U": {
+    "branches": 47,
+    "ticks": 1825,
+    "tool_tips": 1
+   },
+   "S": {
+    "branches": 48,
+    "ticks": 3027,
+    "tool_tips": 0
+   },
+   "G0": {
+    "branches": 48,
+    "ticks": 2207,
+    "tool_tips": 0
+   },
+   "G1": {
+    "branches": 48,
+    "ticks": 2207,
+    "tool_tips": 0
+   }
+  },
+  "playback": "4x (2 ticks per frame at 20 fps)",
+  "note": "identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included",
+  "status": "complete",
+  "codec": "h264",
+  "frames": "1544",
+  "duration_s": 77.2,
+  "bytes": 5266753,
+  "sha256": "4b050aa9fbfc920b"
+ }
+}

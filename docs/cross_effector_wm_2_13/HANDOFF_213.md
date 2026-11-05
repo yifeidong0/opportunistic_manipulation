@@ -1,6 +1,6 @@
 # Phase 2.13 handoff — transferable contact-transition graphs
 
-Updated 2026-11-06 00:16 CET. **Status: play running** (10 guarded units `bdex-p213_<arm>_s<seed>`, seeds 1–2, five arms, 27 contexts each). Started 21:59:52 CET; hard deadline 2026-11-06 09:59 CET; render stop 09:44.
+Updated 2026-11-06 00:42 CET. **Status: play running** (10 guarded units `bdex-p213_<arm>_s<seed>`, seeds 1–2, five arms, 27 contexts each). Started 21:59:52 CET; hard deadline 2026-11-06 09:59 CET; render stop 09:44.
 
 ## Resume after a kill / power loss (everything is rebuilt from files on disk)
 
