@@ -33,3 +33,4 @@
 - 01:43 Video queue had been killed at 00:56 (9 simulators per mosaic slot exceeded the slice memory; SIGKILL). Renderer now opens one simulator at a time and stacks panel segments with ffmpeg (tested: 2 min per 9-panel slot, low memory). Re-queued as q210b_vid2 (snapshot s13).
 - 02:42 Restarted after the oomd kill: q210b_iter2 (r1_m3h, declared 540-trial subset, jobs/p210b_iter2.txt), q210b_vid3 (videos, snapshot s14).
 - 08:18 Session resumed. Iterative subset complete (540/540). Video queue had died again overnight (oomd); restarted with at most 3 renders and a 10 GB free floor (q210b_vid4), page videos first. Stale H1 seed-2 GPU wait stopped (seed-2 play never ran).
+- 08:19 Page republished with final numbers (1793863158-36a0); videos still rendering (q210b_vid4, 3 at a time).
