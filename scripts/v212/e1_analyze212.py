@@ -13,6 +13,7 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
+from scipy.spatial.transform import Rotation as Rot
 from scipy.stats import rankdata
 
 E1 = Path("results/phase_2_12/e1"); D = json.load(open("results/phase_2_12/DESIGN_212.json")); MODES = ["no contact", "none", "slide", "pivot", "fixture", "tip"]; TARGETS = ["tip", "fixture", "pivot", "slide"]
@@ -24,6 +25,10 @@ def load(sid, role):
     if not f.exists():
         return None
     b = json.loads(f.read_text()); return b if b.get("complete") else None
+
+
+def face(th):
+    v = np.asarray(th.get("s", [0, 0, 0]), float); i = int(np.argmax(np.abs(v))); return f"{'+-'[int(v[i] < 0)]}{'xyz'[i]}"
 
 
 def ap_auc(y, s):
@@ -56,6 +61,8 @@ def boot(vals, n=2000, seed=0):
 def main():
     out = dict(states=[], n_states_B=0, n_states_pair=0); fun = {r: Counter() for r in ("B", "S")}; rank = {m: {r: dict(p1=[], p2=[], e2e2=[], ap=[], auc=[]) for r in RANKERS} for m in TARGETS}
     cover = {m: [] for m in TARGETS}; base = {m: [] for m in TARGETS}; conf = Counter(); cond = {m: [0, 0] for m in TARGETS}; flip = dict(B=Counter(), S=Counter()); force = dict(B=[], S=[])
+    calib = {r: [] for r in ("atlas", "shuffled")}; fail = {r: Counter() for r in RANKERS}; e2e_stage = {r: Counter() for r in RANKERS}
+    faces = {}; dist = dict(S=[], B=[], SB=[]); inst = {r: Counter() for r in ("S", "B")}
     for st in D["states"]:
         sid = st["sid"]; pf = E1 / sid / "pool.json"; Bb = load(sid, "B")
         if not pf.exists() or Bb is None:
@@ -80,6 +87,29 @@ def main():
                 rank[m][r]["p1"].append(float(y[o[:1]].mean()) if len(o) else None); rank[m][r]["p2"].append(float(y[o[:2]].mean()) if len(o) >= 2 else None)
                 top2 = np.argsort(-s_all)[:2]; real = {b["j"]: (b["stage"] == "executed" and b["mode"] == m) for b in Bb["branches"]}; rank[m][r]["e2e2"].append(float(np.mean([real.get(int(j), False) for j in top2])))
                 ap, auc = ap_auc(y, s) if len(y) else (None, None); rank[m][r]["ap"].append(ap); rank[m][r]["auc"].append(auc)
+                if m == "tip":                                                   # E3 failure typing: what the top-2 tip picks did, among executed and end to end
+                    fail[r].update(exB[int(i)]["mode"] for i in o[:2]); byj = {b["j"]: b for b in Bb["branches"]}
+                    e2e_stage[r].update((byj[int(j)]["stage"] if byj[int(j)]["stage"] != "executed" else byj[int(j)]["mode"]) for j in top2)
+                    if r in calib:
+                        calib[r] += [(float(s[i]), bool(y[i])) for i in range(len(y))]
+        pt = np.asarray(P["p_atlas"])[:, P["modes"].index("tip")]; th = P["thetas"]; first = {}
+        for b in exB:                                                            # contact-location table: object face of the intended contact, atlas p(tip), outcome
+            f = face(th[b["j"]]); c = faces.setdefault(f, dict(n=0, p_tip=0.0, tip=0, fixture=0, slide=0, none=0, no_contact=0)); c["n"] += 1; c["p_tip"] += float(pt[b["j"]]); c[b["mode"].replace(" ", "_") if b["mode"] in ("tip", "fixture", "slide", "none", "no contact") else "none"] += 1
+        for role, bb in (("B", Bb), ("S", Sb)):                                 # intended (sampled) contact point vs where the tool first touched, both in the object frame
+            if bb is None or not (E1 / sid / f"traj_{role}.npz").exists():
+                continue
+            z = np.load(E1 / sid / f"traj_{role}.npz"); first[role] = {}
+            for b in bb["branches"]:
+                if b["stage"] != "executed" or not b["contact"] or f"{b['j']}/F_robot" not in z.files:
+                    continue
+                F = z[f"{b['j']}/F_robot"]; k = np.flatnonzero(np.nan_to_num(F[:, 0]) > 0.5)
+                if not len(k):
+                    continue
+                k = int(k[0]); q = z[f"{b['j']}/q"][k]; x = Rot.from_quat([q[1], q[2], q[3], q[0]]).inv().apply(F[k, 4:7] - z[f"{b['j']}/p"][k]); first[role][b["j"]] = x
+                dist[role].append(float(np.linalg.norm(x - np.asarray(th[b["j"]]["s"], float))))
+            inst[role].update(proposed=len(bb["branches"]), instantiated=sum(b["stage"] != "instantiate" for b in bb["branches"]), feasible=sum(b["stage"] == "executed" for b in bb["branches"]))
+        if "S" in first and "B" in first:
+            dist["SB"] += [float(np.linalg.norm(first["S"][j] - first["B"][j])) for j in first["S"] if j in first["B"]]
         if Sb is not None:
             S = {b["j"]: b for b in Sb["branches"] if b["stage"] == "executed"}
             for b in exB:
@@ -94,7 +124,14 @@ def main():
     out["oracle_coverage"] = {m: boot(v) for m, v in cover.items()}; out["base_rate"] = {m: boot(v) for m, v in base.items()}
     out["confusion_S_by_B"] = {f"{a}|{b}": n for (a, b), n in sorted(conf.items())}; out["transfer_given_S"] = {m: dict(k=v[0], n=v[1]) for m, v in cond.items()}
     out["agreement"] = dict(k=sum(n for (a, b), n in conf.items() if a == b), n=sum(conf.values()))
-    out["flipping"] = {r: dict(c) for r, c in flip.items()}; out["peak_force_median"] = {r: (float(np.median(v)) if v else None) for r, v in force.items()}
+    def cal(v):
+        if not v:
+            return None
+        v = sorted(v); q = np.array_split(np.arange(len(v)), 5); return [dict(p_lo=round(v[i[0]][0], 3), p_hi=round(v[i[-1]][0], 3), n=len(i), tip=int(sum(v[k][1] for k in i))) for i in q if len(i)]
+    out["tip_calibration"] = {r: cal(v) for r, v in calib.items()}; out["tip_top2_realised"] = {r: dict(c) for r, c in fail.items()}; out["tip_top2_end_to_end"] = {r: dict(c) for r, c in e2e_stage.items()}
+    out["flipping"] = {r: dict(c) for r, c in flip.items()}
+    out["faces"] = {f: dict(c, p_tip=round(c["p_tip"] / max(c["n"], 1), 3)) for f, c in sorted(faces.items())}
+    out["contact_offset_m"] = {r: (dict(n=len(v), median=round(float(np.median(v)), 4), p75=round(float(np.percentile(v, 75)), 4)) if v else None) for r, v in dist.items()}; out["peak_force_median"] = {r: (float(np.median(v)) if v else None) for r, v in force.items()}
     f = Path("results/phase_2_12/e1_summary.json"); f.write_text(json.dumps(out, indent=1)); print(json.dumps({k: out[k] for k in ("n_states_B", "n_states_pair", "funnel", "oracle_coverage", "agreement", "transfer_given_S", "flipping")}))
     for m in TARGETS:
         print(m, {r: (out["ranking"][m][r]["p2"], out["ranking"][m][r]["auc"]) for r in RANKERS})

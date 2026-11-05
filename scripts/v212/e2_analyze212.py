@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-E2 = Path("results/phase_2_12/e2"); D = json.load(open("results/phase_2_12/DESIGN_212.json")); BUD = 4000
+E2 = Path("results/phase_2_12/e2"); D = json.load(open("results/phase_2_12/DESIGN_212.json")); D["sessions"] = D["sessions"] + (json.load(open("results/phase_2_12/DESIGN_212_ext1.json"))["sessions"] if __import__("os").path.exists("results/phase_2_12/DESIGN_212_ext1.json") else []); BUD = 4000
 import sys
 sys.path.insert(0, "src")
 from opportunistic_play.bench210b.atlas210b import mode_of
@@ -40,7 +40,7 @@ def session(d):
         if cum + t > BUD:
             break
         cum += t; e = r["effect"]; contact = e["contact"] > 0; m = mode_of(r["graph"], e) if contact else "no contact"
-        rows.append(dict(scene=i, tick=cum, mode=m, bin=gbin(r.get("theta") or {}), onset=e["tilt_peak"] >= 25.0, settled=e["tilt_settled"] >= 25.0, hf=hf, src=r.get("source"), atlas=r.get("atlas")))
+        rows.append(dict(scene=i, tick=cum, mode=m, bin=gbin(r.get("theta") or {}), onset=e["tilt_peak"] >= 25.0, settled=e["tilt_settled"] >= 25.0, hf=hf, src=r.get("source"), atlas=r.get("atlas"), dec=(i, r.get("decision_trace")), k=r.get("k212")))
     keys = [(x["mode"], x["bin"]) for x in rows if x["mode"] != "no contact"]; seen = set(); curve = []
     for x in rows:
         if x["mode"] != "no contact":
@@ -55,10 +55,28 @@ def session(d):
     at_walk = sum(sum(1 for k, v in t["walked"].items() if t["proposed"][int(k)]["src"] == "atlas") for t in tr); at_feas = sum(sum(1 for k, v in t["walked"].items() if v and t["proposed"][int(k)]["src"] == "atlas") for t in tr)
     at_sel = sum(sum(1 for k in (t["selected"] or []) if k is not None and t["proposed"][int(k)]["src"] == "atlas") for t in tr)
     at_ex = [x for x in rows if x["src"] == "atlas"]; at_real = sum(1 for x in at_ex if x["atlas"] and x["atlas"].get("intended") == x["mode"])
+    by_mode = {}                                                             # per target mode of the atlas quota: proposed -> IK-feasible -> selected -> executed -> realised
+    trs = [(i, t) for i, t in traces if i < nscenes]
+    for md in ("tip", "pivot", "fixture", "slide"):
+        P_ = [(i, t, int(k)) for i, t in trs for k, q in enumerate(t["proposed"]) if q["src"] == "atlas" and (q.get("atlas") or {}).get("mode") == md]
+        ex = [x for x in at_ex if (x["atlas"] or {}).get("intended") == md]
+        by_mode[md] = dict(proposed=len(P_), feasible=sum(1 for i, t, k in P_ if t["walked"].get(str(k))), selected=sum(1 for i, t, k in P_ if k in (t["selected"] or [])), executed=len(ex), realised=sum(1 for x in ex if x["mode"] == md))
+    src_all = Counter(x["src"] for x in rows); src_tip = Counter(x["src"] for x in rows if x["mode"] == "tip"); src_set = Counter(x["src"] for x in rows if x["settled"])
+    sc0 = [x for x in rows if x["scene"] == 0]; sc0_full = nscenes > 1
+    dec = {}                                                                 # decision level: a decision state offers a tip if any of its labelled branches tipped
+    for x, r in zip(rows, [r for i, r, hf in recs][:len(rows)]):
+        dec.setdefault((x["scene"], r.get("decision_trace")), dict(decision=r.get("decision"), br=[]))["br"].append((x["src"] + (":" + x["atlas"]["intended"] if x["src"] == "atlas" and x["atlas"] else ""), x["mode"]))
+    fam = {}
+    for k, v in dec.items():
+        av = any(m == "tip" for _, m in v["br"])
+        for src, m in v["br"]:
+            c = fam.setdefault(src, [0, 0, 0]); c[0] += av and m == "tip"; c[1] += av; c[2] += not av
+    d0 = {str(k[0]): [sum(m == "tip" for _, m in v["br"]), len(v["br"])] for k, v in dec.items() if v["decision"] == 0}
     return dict(ticks=cum, n=len(rows), modes=dict(Counter(x["mode"] for x in rows)), onset=sum(x["onset"] for x in rows), settled=sum(x["settled"] for x in rows), unique=len(seen), unique_per_1k=round(1000 * len(seen) / max(cum, 1), 2),
                 curve=curve, first_face_change=first, no_contact=round(sum(x["mode"] == "no contact" for x in rows) / max(len(rows), 1), 3), repeat=round(rep, 3), top_bin=round(float(p.max()) if len(p) else 0, 3),
                 entropy=round(float(-(p * np.log(p + 1e-12)).sum()), 3) if len(p) else 0.0, hf_per_1k=round(1000 * sum(x["hf"] for x in rows) / max(cum, 1), 1),
-                funnel=dict(proposed=prop, walked=walked, feasible=feas, selected=sel, executed=len(rows)), atlas=dict(proposed=at_prop, walked=at_walk, feasible=at_feas, selected=at_sel, executed=len(at_ex), realised_intended=at_real))
+                funnel=dict(proposed=prop, walked=walked, feasible=feas, selected=sel, executed=len(rows)), atlas=dict(proposed=at_prop, walked=at_walk, feasible=at_feas, selected=at_sel, executed=len(at_ex), realised_intended=at_real), atlas_by_mode=by_mode,
+                source_branches=dict(src_all), source_tip=dict(src_tip), source_settled=dict(src_set), decisions=len(dec), decisions_with_tip=sum(any(m == "tip" for _, m in v["br"]) for v in dec.values()), family_tip=fam, decision0=d0, scene0=dict(complete=sc0_full, ticks=(sc0[-1]["tick"] if sc0 else 0), tip=sum(x["mode"] == "tip" for x in sc0), settled=sum(x["settled"] for x in sc0), branches=len(sc0)))
 
 
 def main():
@@ -78,13 +96,25 @@ def main():
         n = sum(modes.values())
         arms[arm] = dict(sessions=len(V), unique_per_1k=agg("unique_per_1k"), no_contact=agg("no_contact"), repeat=agg("repeat"), top_bin=agg("top_bin"), entropy=agg("entropy"), hf_per_1k=agg("hf_per_1k"),
                          onset=sum(v["onset"] for v in V), settled=sum(v["settled"] for v in V), branches=n, mode_share={m: round(c / n, 3) for m, c in modes.items()},
-                         first_face_change=[v["first_face_change"] for v in V], funnel={k: sum(v["funnel"][k] for v in V) for k in V[0]["funnel"]}, atlas={k: sum(v["atlas"][k] for v in V) for k in V[0]["atlas"]})
+                         first_face_change=[v["first_face_change"] for v in V], funnel={k: sum(v["funnel"][k] for v in V) for k in V[0]["funnel"]}, atlas={k: sum(v["atlas"][k] for v in V) for k in V[0]["atlas"]},
+                         atlas_by_mode={md: {k: sum(v["atlas_by_mode"][md][k] for v in V) for k in V[0]["atlas_by_mode"][md]} for md in V[0]["atlas_by_mode"]},
+                         source_branches=dict(sum((Counter(v["source_branches"]) for v in V), Counter())), source_tip=dict(sum((Counter(v["source_tip"]) for v in V), Counter())), source_settled=dict(sum((Counter(v["source_settled"]) for v in V), Counter())),
+                         onset_per_session=round(sum(v["onset"] for v in V) / len(V), 2), settled_per_session=round(sum(v["settled"] for v in V) / len(V), 2),
+                         decisions=sum(v["decisions"] for v in V), decisions_with_tip=sum(v["decisions_with_tip"] for v in V),
+                         family_tip={f: [sum(v["family_tip"].get(f, [0, 0, 0])[i] for v in V) for i in range(3)] for f in sorted({f for v in V for f in v["family_tip"]})})
     pairs = {}
     for arm in "DEF":
         d = [S[(arm,) + k[1:]]["unique_per_1k"] - S[k]["unique_per_1k"] for k in S if k[0] == "A" and (arm,) + k[1:] in S]
         ds = [S[(arm,) + k[1:]]["settled"] - S[k]["settled"] for k in S if k[0] == "A" and (arm,) + k[1:] in S]
-        pairs[f"{arm}-A"] = dict(n=len(d), unique_per_1k=round(float(np.mean(d)), 2) if d else None, settled=round(float(np.mean(ds)), 2) if ds else None)
-    out = dict(budget=BUD, n_sessions=len(S), arms=arms, paired=pairs, sessions={"|".join(map(str, k)): v for k, v in S.items()})
+        dt = [S[(arm,) + k[1:]]["modes"].get("tip", 0) - S[k]["modes"].get("tip", 0) for k in S if k[0] == "A" and (arm,) + k[1:] in S]
+        bs = (lambda v: None if len(v) < 2 else [round(float(np.mean(v)), 2)] + [round(float(x), 2) for x in np.percentile([np.mean(np.random.default_rng(b).choice(v, len(v))) for b in range(2000)], [2.5, 97.5])] + [len(v)])
+        pairs[f"{arm}-A"] = dict(n=len(d), unique_per_1k=bs(d), settled=bs(ds), tip=bs(dt), wins_settled=[sum(x > 0 for x in ds), sum(x == 0 for x in ds), sum(x < 0 for x in ds)])
+    d0 = {}                                                                 # identical start states (arm-independent scene seeds): decision 0 of each scene reached by all four arms
+    for k, v in S.items():
+        for i, x in v["decision0"].items():
+            d0.setdefault("|".join(map(str, k[1:])) + f"|scene{i}", {})[k[0]] = x
+    d0 = {k: v for k, v in d0.items() if len(v) == 4}
+    out = dict(budget=BUD, n_sessions=len(S), arms=arms, paired=pairs, decision0=d0, decision0_total={a: [sum(v[a][0] for v in d0.values()), sum(v[a][0] > 0 for v in d0.values()), len(d0)] for a in "ADEF"} if d0 else {}, sessions={"|".join(map(str, k)): v for k, v in S.items()})
     Path("results/phase_2_12/e2_summary.json").write_text(json.dumps(out, indent=1)); print(json.dumps(dict(n=len(S), arms={a: {k: v for k, v in x.items() if k not in ("first_face_change",)} for a, x in arms.items()}, paired=pairs))[:3000])
 
 
