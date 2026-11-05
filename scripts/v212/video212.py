@@ -118,10 +118,10 @@ class Track:
         d.text((8, VH - 22), "simulated contact forces on the object", font=f2, fill=(235, 235, 235), stroke_width=2, stroke_fill=(0, 0, 0))
         can.paste(sim, (0, 0)); x0 = VW + 8; y = 6; dc.text((x0, y), self.title, font=f1, fill=(245, 245, 245)); y += 26
         can.paste(self.TH.draw(R.from_quat([arr["q"][j][1], arr["q"][j][2], arr["q"][j][3], arr["q"][j][0]]).as_matrix()), (x0 + SB - 110, y)); dc.text((x0, y + 4), "object now", font=f2, fill=(170, 170, 170)); dc.text((x0, y + 24), f"support face {face_of(arr['q'][j])}", font=f2, fill=(210, 210, 210))
-        y += 102; done = j >= len(arr["qpos"]) - 1; real = info.get("mode") if done else "…"
+        y += 102; acc = self.timeline is not None; done = acc or j >= len(arr["qpos"]) - 1; real = info.get("mode") if done else "…"     # accelerated play replays name each branch's outcome from its start
         L = [(f"tool: {short(self.tool)}", (210, 210, 210)), (f"object: {nice(self.asset)}", (210, 210, 210)), (info.get("fixture", ""), (170, 170, 170)), (info.get("id", ""), (150, 150, 150)), (f"seed {self.seed}", (150, 150, 150)), (f"original tick {info.get('t0', 0) + j}", (150, 150, 150)),
-             (info.get("act", ""), (200, 200, 200)), (f"atlas predicts: {info.get('pred') or '–'}", (200, 200, 200)), (info.get("rank", ""), (170, 170, 170)), (info.get("rank2", ""), (170, 170, 170))]
-        L += [("realised: NO CONTACT" if real == "no contact" else f"realised: {real}", (240, 110, 90) if done and real == "no contact" else ((90, 225, 120) if done and real in ("tip", "fixture", "pivot") else (235, 235, 235)))]
+             (info.get("act", ""), (200, 200, 200)), (f"atlas: {info.get('pred') or '–'}", (200, 200, 200)), (info.get("rank", ""), (170, 170, 170)), (info.get("rank2", ""), (170, 170, 170))]
+        L += [(("branch outcome: " if acc else "realised: ") + ("NO CONTACT" if real == "no contact" else real), (240, 110, 90) if done and real == "no contact" else ((90, 225, 120) if done and real in ("tip", "fixture", "pivot") else (235, 235, 235)))]
         L += [(f"peak force {info.get('peak', 0):.0f} N" + ("  · now > 45 N" if hi else ""), (255, 160, 60) if hi else (170, 170, 170)), (info.get("note", ""), (150, 150, 150)), (info.get("note2", ""), (150, 150, 150))]
         for t, col in L:
             if t:
@@ -146,14 +146,14 @@ def e1_tracks(sid):
 
     def seg(z, b, role, src):
         j = b["j"]; arr = dict(qpos=z[f"{j}/qpos"], p=z[f"{j}/p"], q=z[f"{j}/q"], F_robot=z[f"{j}/F_robot"], F_step=z[f"{j}/F_step"]); Ps.extend(arr["p"])
-        info = dict(id=f"candidate {j} of 150", fixture=fixture, act=act_of(th[j]), pred=(f"{modes[int(np.argmax(pa[j]))]} (p tip {pa[j][modes.index('tip')]:.2f})" if role == "B" else None), mode=b["mode"], peak=b["peak_force"],
-                    rank=src, rank2=(f"atlas {tgt} rank {rank[j]} of {len(exB)} executed" if role == "B" else ""), note=f"tilt settled {b['tilt_settled']:.0f}°, peak {b['tilt_peak']:.0f}°", note2=(f"ended: {b['reason']}"[:30] if b.get("reason") else ""))
+        info = dict(id=f"candidate {j} of 150", fixture=fixture, act=act_of(th[j]), pred=(f"{modes[int(np.argmax(pa[j]))]}, p(tip) {pa[j][modes.index('tip')]:.2f}" if role == "B" else None), mode=b["mode"], peak=b["peak_force"],
+                    rank=src, rank2=(f"{tgt} rank {rank[j]}/{len(exB)} executed" if role == "B" else ""), note=f"tilt settled {b['tilt_settled']:.0f}°, peak {b['tilt_peak']:.0f}°", note2=(f"ended: {b['reason']}"[:30] if b.get("reason") else ""))
         return [dict(arr=arr, info=info, scene=0)]
     js = max(exS, key=lambda j: (exS[j]["tilt_settled"], exS[j]["tilt_peak"])) if exS else None
     jr = sorted(exB)[int(np.random.default_rng(st["seed"]).integers(len(exB)))] if exB else None; jt = order[0] if order else None
     jo = max(exB, key=lambda j: (exB[j]["tilt_settled"], exB[j]["tilt_peak"])) if exB else None
     base = dict(asset=st["asset"], scenes=scenes, seed=st["seed"]); cnt = lambda ex, m: sum(b["mode"] == m for b in ex.values())
-    segs = dict(S=seg(Sz, exS[js], "S", "source tool, highest settled tilt") if js is not None else [], M=seg(Bz, exB[js], "B", "S's best, mapped to B") if js in exB else [],
+    segs = dict(S=seg(Sz, exS[js], "S", "best settled tilt of S") if js is not None else [], M=seg(Bz, exB[js], "B", "S's best, mapped to B") if js in exB else [],
                 T=seg(Bz, exB[jt], "B", f"atlas top-1 ({tgt})") if jt is not None else [], R=seg(Bz, exB[jr], "B", "seeded random") if jr is not None else [], O=seg(Bz, exB[jo], "B", "oracle best") if jo is not None else [])
     scenes[0]["cam"] = frame_cam(Ps, st["origin_xy"])
     card = Card([("Frozen state " + sid, True), (f"object {nice(st['asset'])}, resting pose {st['pose']}", False), (fixture, False), (f"new tool B: {short(st['tool_b'])} · source tool S: {short(st['tool_s'])}", False), ("", False),
@@ -213,6 +213,9 @@ def render(tracks, out, cols, step, fps, rep, H):
                     last = (kk, np.asarray(t.frame(kk, (f1, f2), W, H)))
                 for _ in range(rep):
                     wr.append_data(last[1])
+            last = np.asarray(t.frame(t.n - 1, (f1, f2), W, H))                   # hold every panel's final frame (outcome visible) for 1.5 s
+            for _ in range(int(1.5 * fps)):
+                wr.append_data(last)
             wr.close(); os.replace(seg + ".tmp.mp4", seg)
         finally:
             t.close()

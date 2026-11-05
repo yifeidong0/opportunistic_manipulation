@@ -100,7 +100,7 @@ def main():
         d.box(["**Pending.** Statements appear here only with their evidence."])
 
     d.h2("Videos", "videos")
-    d.p("Every video is an exact replay of logged simulator states (joint positions and object pose set tick by tick and rendered; nothing re-simulated). Clips were chosen by rules frozen before any outcome (`DESIGN_212.json`, video_rules). Orange arrow: simulated force of the held tool on the object; green: of the wall on the object, in newtons. The right sidebar gives tool, object, fixture, record id, seed, original tick, the candidate contact, the mode the atlas predicted and the realised mode (NO CONTACT is stated). Play has no goal, so no goal marker is drawn.")
+    d.p("Every video is an exact replay of logged simulator states (joint positions and object pose set tick by tick and rendered; nothing re-simulated). Clips were chosen by rules frozen before any outcome (`DESIGN_212.json`, video_rules). Orange arrow: simulated force of the held tool on the object; green: of the wall on the object, in newtons. The right sidebar gives tool, object, fixture, record id, seed, original tick, the candidate contact, the atlas's most likely mode and its tip probability, and the realised mode (NO CONTACT is stated): in the E1 clips it appears when the branch ends, in the accelerated E2 clips it is named from the start of each branch. Every panel's last frame is held for 1.5 s. Play has no goal, so no goal marker is drawn.")
     vids2 = [(f"e2_{t.split('_')[1]}_{sc}_s1", t, sc) for t in ("ycb:011_banana", "ycb:026_sponge") for sc in ("flat_nofix", "pivot_wall")]
     have2 = [(n, t, sc) for n, t, sc in vids2 if (A / f"{n}.mp4").exists()]
     d.h3("Full play: the four strategies on identical scenes (E2)")
@@ -194,6 +194,10 @@ def main():
                     rows.append([ARM[a], m, x["proposed"], x["feasible"], x["selected"], x["executed"], pc(x["realised"], x["executed"])])
             d.table(["arm", "atlas target mode", "proposed", "IK-feasible", "selected for labelling", "executed within budget", "realised the target"], rows,
                     "Arm E puts the atlas's top-2 contacts per target mode first in each decision's pool; the label set then takes 2 random, 2 by model disagreement, 2 by the atlas transfer score, the rest by novelty, plus a fixture floor.")
+            hv = {a: E2["arms"][a].get("atlas_halves") for a in ("E", "F") if E2["arms"].get(a, {}).get("atlas_halves")}
+            if hv:
+                d.table(["arm", "atlas target mode", "realised, first 2,000 ticks", "realised, last 2,000 ticks"], [[ARM[a], m, pc(v[0], v[1]), pc(v[2], v[3])] for a, x in hv.items() for m, v in x.items()],
+                        "Both play atlases are re-calibrated online on the new tool's own outcomes (each labelled branch is added to a B-local atlas with weight 3), so the shuffled control stops being a no-transfer control as play goes on. Early versus late targeted contacts show how fast that happens.")
             ft = {a: x.get("family_tip", {}) for a, x in E2["arms"].items()}
             d.h3("Tips are a property of the state: which decisions offered one")
             d.table(["arm", "decision states with at least one tipping branch"] + ["tip rate of each proposal family in those states (tips / branches)"],

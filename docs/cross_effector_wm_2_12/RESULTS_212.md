@@ -1,7 +1,7 @@
 # Phase 2.12 results: why transfer-guided play did not beat uniform play
 
-Updated 2026-11-05 16:27 CET. Status: Running — preliminary, E2 seeds 3–6 in progress. Page: https://claude.ai/artifact/Tofb6DNBdeG2ci42Sfj3Xm (built by `python scripts/v212/page212.py`; this file is written by the same script).
-A diagnostic study in simulation (ManiSkill 3, xArm7 holding an everyday object as a tool, pushing a box or block on a table, sometimes next to a wall). In Phase 2.10b, play guided by a geometry-aware contact atlas built from other tools (arm E) did not give a better world model or planner for a new tool than uniform play (arm A). Here we follow each candidate contact from what the atlas proposes, through what the new tool can execute, to what physically happens, and we compare the four play strategies on identical scenes. We are not trying to make H1 look better. Page built 2026-11-05 16:27 CET from result files.
+Updated 2026-11-05 16:37 CET. Status: Paused 16:36 — preliminary; E2 seeds 3–6 and videos incomplete. Page: https://claude.ai/artifact/Tofb6DNBdeG2ci42Sfj3Xm (built by `python scripts/v212/page212.py`; this file is written by the same script).
+A diagnostic study in simulation (ManiSkill 3, xArm7 holding an everyday object as a tool, pushing a box or block on a table, sometimes next to a wall). In Phase 2.10b, play guided by a geometry-aware contact atlas built from other tools (arm E) did not give a better world model or planner for a new tool than uniform play (arm A). Here we follow each candidate contact from what the atlas proposes, through what the new tool can execute, to what physically happens, and we compare the four play strategies on identical scenes. We are not trying to make H1 look better. Page built 2026-11-05 16:37 CET from result files.
 
 
 ## Answer so far
@@ -23,7 +23,7 @@ Unknown: whether more seeds show a consistent E − A difference; why real atlas
 
 
 ## Videos
-Every video is an exact replay of logged simulator states (joint positions and object pose set tick by tick and rendered; nothing re-simulated). Clips were chosen by rules frozen before any outcome (`DESIGN_212.json`, video_rules). Orange arrow: simulated force of the held tool on the object; green: of the wall on the object, in newtons. The right sidebar gives tool, object, fixture, record id, seed, original tick, the candidate contact, the mode the atlas predicted and the realised mode (NO CONTACT is stated). Play has no goal, so no goal marker is drawn.
+Every video is an exact replay of logged simulator states (joint positions and object pose set tick by tick and rendered; nothing re-simulated). Clips were chosen by rules frozen before any outcome (`DESIGN_212.json`, video_rules). Orange arrow: simulated force of the held tool on the object; green: of the wall on the object, in newtons. The right sidebar gives tool, object, fixture, record id, seed, original tick, the candidate contact, the atlas's most likely mode and its tip probability, and the realised mode (NO CONTACT is stated): in the E1 clips it appears when the branch ends, in the accelerated E2 clips it is named from the start of each branch. Every panel's last frame is held for 1.5 s. Play has no goal, so no goal marker is drawn.
 
 
 ### Full play: the four strategies on identical scenes (E2)
@@ -169,21 +169,21 @@ Rendering starts when both tools' branches of a state are complete.
 *States with at least one executed B candidate realising the mode (oracle coverage over the 150-candidate pool): tip 50 % [29 %, 71 %] (n=24), fixture 83 % [58 %, 100 %] (n=12), pivot 62 % [42 %, 79 %] (n=24).*
 
 ## E2: what each play strategy actually does
-32 of 96 sessions complete (seeds 1–2 as designed, seeds 3–6 added at 16:25 before any of their outcomes; 4,000 charged ticks each; every labelled branch counts, counterfactual branches included).
+52 of 96 sessions complete (seeds 1–2 as designed, seeds 3–6 added at 16:25 before any of their outcomes; 4,000 charged ticks each; every labelled branch counts, counterfactual branches included).
 
 
 | arm | sessions | branches | unique (mode × contact face × approach) per 1k ticks | no contact | same bin as previous branch | ticks above 45 N per 1k | tip onsets | settled face changes | realised modes |
 |---|---|---|---|---|---|---|---|---|---|
-| A — uniform feasible contacts | 8 | 550 | 4.74 | 5 % | 25 % | 197.863 | 36 | 30 | slide 64 %, none 18 %, fixture 7 %, no contact 5 %, tip 4 %, pivot 1 % |
-| D — Phase 2.10 cross-tool library | 8 | 512 | 4.78 | 3 % | 21 % | 194.05 | 28 | 22 | slide 55 %, none 23 %, fixture 14 %, tip 4 %, no contact 3 %, pivot 1 % |
-| E — geometry-aware contact atlas (H1) | 8 | 534 | 5.169 | 6 % | 19 % | 194.387 | 15 | 13 | slide 55 %, none 22 %, fixture 13 %, no contact 7 %, tip 2 %, pivot 1 % |
-| F — atlas with shuffled labels (control) | 8 | 556 | 5.405 | 4 % | 18 % | 198.05 | 24 | 18 | slide 53 %, none 24 %, fixture 14 %, no contact 4 %, tip 3 %, pivot 2 % |
+| A — uniform feasible contacts | 14 | 942 | 4.619 | 5 % | 22 % | 204.543 | 50 | 41 | slide 59 %, none 22 %, fixture 9 %, no contact 5 %, tip 4 %, pivot 1 % |
+| D — Phase 2.10 cross-tool library | 13 | 842 | 4.681 | 4 % | 20 % | 198.623 | 46 | 35 | slide 56 %, none 23 %, fixture 12 %, no contact 4 %, tip 4 %, pivot 1 % |
+| E — geometry-aware contact atlas (H1) | 13 | 885 | 5.198 | 6 % | 19 % | 197.931 | 41 | 33 | slide 59 %, none 20 %, fixture 11 %, no contact 6 %, tip 3 %, pivot 1 % |
+| F — atlas with shuffled labels (control) | 12 | 823 | 5.054 | 4 % | 20 % | 209.042 | 33 | 25 | slide 56 %, none 25 %, fixture 11 %, no contact 4 %, tip 2 %, pivot 2 % |
 
 | contrast (same tool, scene, seed) | Δ settled face changes per session | Δ tips per session | Δ unique bins per 1k ticks | sessions better / equal / worse (settled) |
 |---|---|---|---|---|
-| D − A | -1.00 [-4.00, +1.12] (n=8) | -0.50 [-2.50, +1.00] (n=8) | +0.04 [-0.46, +0.59] (n=8) | 3/2/3 |
-| E − A | -2.12 [-6.12, +0.13] (n=8) | -1.75 [-4.75, -0.12] (n=8) | +0.43 [-0.14, +1.03] (n=8) | 1/4/3 |
-| F − A | -1.50 [-4.75, +0.63] (n=8) | -1.25 [-3.25, +0.12] (n=8) | +0.66 [+0.23, +1.08] (n=8) | 3/2/3 |
+| D − A | -0.38 [-2.31, +1.08] (n=13) | -0.15 [-1.54, +1.00] (n=13) | +0.23 [-0.27, +0.77] (n=13) | 5/4/4 |
+| E − A | -0.54 [-3.69, +2.46] (n=13) | -0.38 [-2.85, +2.38] (n=13) | +0.75 [+0.25, +1.22] (n=13) | 3/5/5 |
+| F − A | -1.17 [-3.33, +0.33] (n=12) | -1.00 [-2.42, +0.00] (n=12) | +0.74 [+0.38, +1.09] (n=12) | 3/5/4 |
 
 *Paired by session; mean difference with a bootstrap 95 % interval over the paired sessions.*
 
@@ -191,28 +191,41 @@ Rendering starts when both tools' branches of a state are complete.
 
 | arm | atlas target mode | proposed | IK-feasible | selected for labelling | executed within budget | realised the target |
 |---|---|---|---|---|---|---|
-| E — geometry-aware contact atlas (H1) | tip | 188 | 137 | 59 | 43 | 0/43 (0 %) |
-| E — geometry-aware contact atlas (H1) | pivot | 186 | 131 | 63 | 47 | 2/47 (4 %) |
-| E — geometry-aware contact atlas (H1) | fixture | 94 | 72 | 43 | 34 | 15/34 (44 %) |
-| E — geometry-aware contact atlas (H1) | slide | 186 | 114 | 83 | 56 | 40/56 (71 %) |
-| F — atlas with shuffled labels (control) | tip | 188 | 120 | 67 | 55 | 0/55 (0 %) |
-| F — atlas with shuffled labels (control) | pivot | 183 | 121 | 62 | 50 | 2/50 (4 %) |
-| F — atlas with shuffled labels (control) | fixture | 91 | 58 | 36 | 31 | 18/31 (58 %) |
-| F — atlas with shuffled labels (control) | slide | 180 | 119 | 66 | 50 | 28/50 (56 %) |
+| E — geometry-aware contact atlas (H1) | tip | 308 | 228 | 98 | 74 | 2/74 (3 %) |
+| E — geometry-aware contact atlas (H1) | pivot | 306 | 215 | 106 | 78 | 3/78 (4 %) |
+| E — geometry-aware contact atlas (H1) | fixture | 144 | 100 | 63 | 46 | 21/46 (46 %) |
+| E — geometry-aware contact atlas (H1) | slide | 306 | 191 | 145 | 104 | 83/104 (80 %) |
+| F — atlas with shuffled labels (control) | tip | 284 | 182 | 102 | 80 | 0/80 (0 %) |
+| F — atlas with shuffled labels (control) | pivot | 279 | 186 | 97 | 77 | 2/77 (3 %) |
+| F — atlas with shuffled labels (control) | fixture | 115 | 74 | 43 | 37 | 20/37 (54 %) |
+| F — atlas with shuffled labels (control) | slide | 276 | 188 | 94 | 70 | 38/70 (54 %) |
 
 *Arm E puts the atlas's top-2 contacts per target mode first in each decision's pool; the label set then takes 2 random, 2 by model disagreement, 2 by the atlas transfer score, the rest by novelty, plus a fixture floor.*
+
+| arm | atlas target mode | realised, first 2,000 ticks | realised, last 2,000 ticks |
+|---|---|---|---|
+| E — geometry-aware contact atlas (H1) | tip | 2/39 (5 %) | 0/35 (0 %) |
+| E — geometry-aware contact atlas (H1) | pivot | 2/41 (5 %) | 1/37 (3 %) |
+| E — geometry-aware contact atlas (H1) | fixture | 11/25 (44 %) | 10/21 (48 %) |
+| E — geometry-aware contact atlas (H1) | slide | 46/55 (84 %) | 37/49 (76 %) |
+| F — atlas with shuffled labels (control) | tip | 0/39 (0 %) | 0/41 (0 %) |
+| F — atlas with shuffled labels (control) | pivot | 1/32 (3 %) | 1/45 (2 %) |
+| F — atlas with shuffled labels (control) | fixture | 5/14 (36 %) | 15/23 (65 %) |
+| F — atlas with shuffled labels (control) | slide | 19/38 (50 %) | 19/32 (59 %) |
+
+*Both play atlases are re-calibrated online on the new tool's own outcomes (each labelled branch is added to a B-local atlas with weight 3), so the shuffled control stops being a no-transfer control as play goes on. Early versus late targeted contacts show how fast that happens.*
 
 ### Tips are a property of the state: which decisions offered one
 
 | arm | decision states with at least one tipping branch | tip rate of each proposal family in those states (tips / branches) |
 |---|---|---|
-| A — uniform feasible contacts | 10/78 (13 %) | arc 10/24; cov 5/16; geo 10/21; rise 0/9 · atlas picks made in states where no labelled branch tipped:  |
-| D — Phase 2.10 cross-tool library | 7/71 (10 %) | arc 8/14; cov 4/15; geo 3/5; lib 6/13; rise 0/5 · atlas picks made in states where no labelled branch tipped:  |
-| E — geometry-aware contact atlas (H1) | 6/73 (8 %) | arc 3/13; atlas:fixture 0/3; atlas:pivot 1/4; atlas:slide 0/1; atlas:tip 0/1; geo 5/12; rise 2/12 · atlas picks made in states where no labelled branch tipped: atlas:fixture 31, atlas:pivot 43, atlas:slide 55, atlas:tip 42 |
-| F — atlas with shuffled labels (control) | 6/80 (8 %) | arc 7/17; atlas:fixture 0/1; atlas:pivot 1/2; atlas:slide 1/3; atlas:tip 0/3; cov 0/5; geo 6/11; rise 0/4 · atlas picks made in states where no labelled branch tipped: atlas:fixture 30, atlas:pivot 48, atlas:slide 47, atlas:tip 52 |
+| A — uniform feasible contacts | 14/131 (11 %) | arc 16/42; cov 5/16; geo 10/23; rise 3/19 · atlas picks made in states where no labelled branch tipped:  |
+| D — Phase 2.10 cross-tool library | 12/117 (10 %) | arc 11/22; cov 4/22; geo 4/11; lib 7/15; rise 5/22 · atlas picks made in states where no labelled branch tipped:  |
+| E — geometry-aware contact atlas (H1) | 12/120 (10 %) | arc 13/30; atlas:fixture 1/5; atlas:pivot 1/7; atlas:slide 1/7; atlas:tip 2/5; geo 6/18; rise 4/22 · atlas picks made in states where no labelled branch tipped: atlas:fixture 41, atlas:pivot 71, atlas:slide 97, atlas:tip 69 |
+| F — atlas with shuffled labels (control) | 8/116 (7 %) | arc 8/19; atlas:fixture 0/2; atlas:pivot 1/2; atlas:slide 2/5; atlas:tip 0/4; cov 0/5; geo 7/17; rise 2/8 · atlas picks made in states where no labelled branch tipped: atlas:fixture 35, atlas:pivot 75, atlas:slide 65, atlas:tip 76 |
 
 *A decision state offers a tip if any of its labelled branches tipped (a lower bound on availability). Proposal families: arc (rotation arcs), geo (geometric), cov (coverage), rise, lib (D library), atlas:<target mode>.*
-**Identical start states.** At decision 0 of a scene the state is identical for all four arms (arm-independent scene seeds). Over 16 such states, tips among the labelled branches: A 5 (in 2 states), D 12 (in 3 states), E 6 (in 3 states), F 6 (in 2 states).
+**Identical start states.** At decision 0 of a scene the state is identical for all four arms (arm-independent scene seeds). Over 24 such states, tips among the labelled branches: A 11 (in 3 states), D 17 (in 4 states), E 9 (in 4 states), F 10 (in 3 states).
 
 
 ### Discovery curves
@@ -225,10 +238,10 @@ Rendering starts when both tools' branches of a state are complete.
 |---|---|---|---|---|
 | E1 pools, new tool B | 1646 | 183 | 169 | 14 |
 | E1 pools, source tool S | 1616 | 154 | 142 | 12 |
-| E2 play, A — uniform feasible contacts | 550 | 36 | 30 | 6 |
-| E2 play, D — Phase 2.10 cross-tool library | 512 | 28 | 22 | 6 |
-| E2 play, E — geometry-aware contact atlas (H1) | 534 | 15 | 13 | 2 |
-| E2 play, F — atlas with shuffled labels (control) | 556 | 24 | 18 | 6 |
+| E2 play, A — uniform feasible contacts | 942 | 50 | 41 | 9 |
+| E2 play, D — Phase 2.10 cross-tool library | 842 | 46 | 35 | 11 |
+| E2 play, E — geometry-aware contact atlas (H1) | 885 | 41 | 33 | 8 |
+| E2 play, F — atlas with shuffled labels (control) | 823 | 33 | 25 | 8 |
 
 ## Reproduction and provenance
 Branch `nov_5_h1_diagnosis_2_12`. Design `results/phase_2_12/DESIGN_212.json` (frozen 15:58 before any outcome; copy in `docs/cross_effector_wm_2_12/`). Code `src/opportunistic_play/diag212/lab.py`, `scripts/v212/` (e1_run212, e2_play212, e1_analyze212, e2_analyze212, video212, page212). Records `results/phase_2_12/e1/<state>/` (pool.json, branches_B/S.json, traj_B/S.npz) and `results/phase_2_12/e2/<arm>/<tool>/<scene>/s<seed>/ds/` (rec, trace, ticks per scene). Summaries `results/phase_2_12/e1_summary.json`, `e2_summary.json`. Decisions, run log, failures and handoff in `docs/cross_effector_wm_2_12/`. Videos copied to `interesting_results/212/`. Simulator: ManiSkill 3 CPU physics; contact forces are simulated impulses converted to newtons.

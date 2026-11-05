@@ -61,6 +61,8 @@ def session(d):
         P_ = [(i, t, int(k)) for i, t in trs for k, q in enumerate(t["proposed"]) if q["src"] == "atlas" and (q.get("atlas") or {}).get("mode") == md]
         ex = [x for x in at_ex if (x["atlas"] or {}).get("intended") == md]
         by_mode[md] = dict(proposed=len(P_), feasible=sum(1 for i, t, k in P_ if t["walked"].get(str(k))), selected=sum(1 for i, t, k in P_ if k in (t["selected"] or [])), executed=len(ex), realised=sum(1 for x in ex if x["mode"] == md))
+    halves = {md: [sum(1 for x in at_ex if (x["atlas"] or {}).get("intended") == md and x["tick"] < BUD / 2 and x["mode"] == md), sum(1 for x in at_ex if (x["atlas"] or {}).get("intended") == md and x["tick"] < BUD / 2),
+                   sum(1 for x in at_ex if (x["atlas"] or {}).get("intended") == md and x["tick"] >= BUD / 2 and x["mode"] == md), sum(1 for x in at_ex if (x["atlas"] or {}).get("intended") == md and x["tick"] >= BUD / 2)] for md in ("tip", "pivot", "fixture", "slide")}
     src_all = Counter(x["src"] for x in rows); src_tip = Counter(x["src"] for x in rows if x["mode"] == "tip"); src_set = Counter(x["src"] for x in rows if x["settled"])
     sc0 = [x for x in rows if x["scene"] == 0]; sc0_full = nscenes > 1
     dec = {}                                                                 # decision level: a decision state offers a tip if any of its labelled branches tipped
@@ -75,7 +77,7 @@ def session(d):
     return dict(ticks=cum, n=len(rows), modes=dict(Counter(x["mode"] for x in rows)), onset=sum(x["onset"] for x in rows), settled=sum(x["settled"] for x in rows), unique=len(seen), unique_per_1k=round(1000 * len(seen) / max(cum, 1), 2),
                 curve=curve, first_face_change=first, no_contact=round(sum(x["mode"] == "no contact" for x in rows) / max(len(rows), 1), 3), repeat=round(rep, 3), top_bin=round(float(p.max()) if len(p) else 0, 3),
                 entropy=round(float(-(p * np.log(p + 1e-12)).sum()), 3) if len(p) else 0.0, hf_per_1k=round(1000 * sum(x["hf"] for x in rows) / max(cum, 1), 1),
-                funnel=dict(proposed=prop, walked=walked, feasible=feas, selected=sel, executed=len(rows)), atlas=dict(proposed=at_prop, walked=at_walk, feasible=at_feas, selected=at_sel, executed=len(at_ex), realised_intended=at_real), atlas_by_mode=by_mode,
+                funnel=dict(proposed=prop, walked=walked, feasible=feas, selected=sel, executed=len(rows)), atlas=dict(proposed=at_prop, walked=at_walk, feasible=at_feas, selected=at_sel, executed=len(at_ex), realised_intended=at_real), atlas_by_mode=by_mode, atlas_halves=halves,
                 source_branches=dict(src_all), source_tip=dict(src_tip), source_settled=dict(src_set), decisions=len(dec), decisions_with_tip=sum(any(m == "tip" for _, m in v["br"]) for v in dec.values()), family_tip=fam, decision0=d0, scene0=dict(complete=sc0_full, ticks=(sc0[-1]["tick"] if sc0 else 0), tip=sum(x["mode"] == "tip" for x in sc0), settled=sum(x["settled"] for x in sc0), branches=len(sc0)))
 
 
@@ -100,6 +102,7 @@ def main():
                          atlas_by_mode={md: {k: sum(v["atlas_by_mode"][md][k] for v in V) for k in V[0]["atlas_by_mode"][md]} for md in V[0]["atlas_by_mode"]},
                          source_branches=dict(sum((Counter(v["source_branches"]) for v in V), Counter())), source_tip=dict(sum((Counter(v["source_tip"]) for v in V), Counter())), source_settled=dict(sum((Counter(v["source_settled"]) for v in V), Counter())),
                          onset_per_session=round(sum(v["onset"] for v in V) / len(V), 2), settled_per_session=round(sum(v["settled"] for v in V) / len(V), 2),
+                         atlas_halves={md: [sum(v["atlas_halves"][md][i] for v in V) for i in range(4)] for md in V[0]["atlas_halves"]},
                          decisions=sum(v["decisions"] for v in V), decisions_with_tip=sum(v["decisions_with_tip"] for v in V),
                          family_tip={f: [sum(v["family_tip"].get(f, [0, 0, 0])[i] for v in V) for i in range(3)] for f in sorted({f for v in V for f in v["family_tip"]})})
     pairs = {}
