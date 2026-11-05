@@ -1,6 +1,6 @@
 # Phase 2.10b failures
 
-Updated 2026-11-05 01:44 CET. Classes (first match, `scripts/v210b/failures210b.py`): object lost (left the table area) | safety stop (tool out of workspace) | no contact | support lost on a goal that keeps the face | support-face change not achieved | close, not held (within 1.5 tolerances, never 3 settled ticks) | partial progress (best error <= half the initial) | no progress.
+Updated 2026-11-05 08:18 CET. Classes (first match, `scripts/v210b/failures210b.py`): object lost (left the table area) | safety stop (tool out of workspace) | no contact | support lost on a goal that keeps the face | support-face change not achieved | close, not held (within 1.5 tolerances, never 3 settled ticks) | partial progress (best error <= half the initial) | no progress.
 
 ## Official matrix, frozen 2.10b controller: 439 failed valid trials
 
@@ -25,6 +25,18 @@ Updated 2026-11-05 01:44 CET. Classes (first match, `scripts/v210b/failures210b.
 | support lost (tipped over) | 30 | 7 | 1 | 22 | 21 |
 | close, not held | 24 | 0 | 9 | 15 | 18 |
 | no progress | 13 | 2 | 4 | 7 | 8 |
+
+## Official matrix, post-hoc variant M3 + hold (seen test set; all 580 records incl. 43 outside the declared 540-trial subset): 194 failed valid trials
+
+| class | all | reorientation | reposition | repose | with a fixture |
+|---|---|---|---|---|---|
+| face change missed | 119 | 48 | 0 | 71 | 71 |
+| support lost (tipped over) | 27 | 8 | 4 | 15 | 18 |
+| object lost | 20 | 13 | 2 | 5 | 12 |
+| partial progress | 12 | 0 | 1 | 11 | 6 |
+| safety stop (tcp_out_of_workspace) | 10 | 2 | 3 | 5 | 8 |
+| no progress | 4 | 0 | 1 | 3 | 3 |
+| close, not held | 2 | 0 | 1 | 1 | 2 |
 
 ## Mechanisms and owner hypotheses
 

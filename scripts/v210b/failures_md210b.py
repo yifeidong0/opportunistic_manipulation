@@ -3,7 +3,7 @@ import json, time
 from pathlib import Path
 R = Path("results/oplay210b"); J = lambda p: json.loads(Path(p).read_text()) if Path(p).exists() else None
 L = ["# Phase 2.10b failures", "", f"Updated {time.strftime('%Y-%m-%d %H:%M')} CET. Classes (first match, `scripts/v210b/failures210b.py`): object lost (left the table area) | safety stop (tool out of workspace) | no contact | support lost on a goal that keeps the face | support-face change not achieved | close, not held (within 1.5 tolerances, never 3 settled ticks) | partial progress (best error <= half the initial) | no progress.", ""]
-for ctrl, name in (("c10b_m0", "frozen 2.10b controller"), ("ours210", "Phase 2.10 controller (baseline)"), ("r1_m3h", "post-hoc variant M3 + hold (seen test set)")):
+for ctrl, name in (("c10b_m0", "frozen 2.10b controller"), ("ours210", "Phase 2.10 controller (baseline)"), ("r1_m3h", "post-hoc variant M3 + hold (seen test set; all 580 records incl. 43 outside the declared 540-trial subset)")):
     F = J(R / f"failures_{ctrl}_official_t600.json")
     if F:
         L += [f"## Official matrix, {name}: {F['n_fail']} failed valid trials", "", "| class | all | reorientation | reposition | repose | with a fixture |", "|---|---|---|---|---|---|"]

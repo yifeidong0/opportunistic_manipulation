@@ -1,10 +1,10 @@
 # Phase 2.10b results (research iteration 2.11)
 
-Updated 2026-11-04 23:10 CET. **Status: official complete (frozen controller and baseline); post-freeze improvement loop running.** Run 2026-11-04 13:47 to 2026-11-05 09:47 CET. Page: https://claude.ai/artifact/BpqkyYjw62bPefqKMDDkNC. Method: `PHASE_2_10B_METHOD.md`; plan and gates: `PLAN_210B.md`; decisions: `DECISIONS_210B.md`. Simulation only. Development-panel numbers are not official results; the official matrix is run once, after the freeze.
+Updated 2026-11-05 08:18 CET. **Status: final for the frozen controller; post-hoc iterative subset complete; videos rendering.** Run 2026-11-04 13:47 to 2026-11-05 09:47 CET. Page: https://claude.ai/artifact/BpqkyYjw62bPefqKMDDkNC. Method: `PHASE_2_10B_METHOD.md`; plan and gates: `PLAN_210B.md`; decisions: `DECISIONS_210B.md`. Simulation only. Development-panel numbers are not official results; the official matrix is run once, after the freeze.
 
 ## Verdict
 
-Pending: no official result yet. Development results below.
+**Both 80 % targets are missed.** Frozen 2.10b controller on the official matrix (1,075 valid trials): in-domain 112/179 (62.6 %, macro 62.7 %), out-of-domain 524/896 (58.5 %, macro 58.4 %); level with the Phase 2.10 controller under the same protocol (65.4 / 59.0 %; paired -0.9 points [-2.6, 0.7]). Reposition is largely solved (about 87-90 %), repose is about 33 %; support-face changes are the bottleneck. **H1 (transfer-guided play) is not supported:** at equal budgets the geometry-aware transfer arm is not better than uniform play in world-model error on the new tools, only marginally better than its shuffled-atlas control. **H2 (play-learned reachability):** calibrated on held-out objects and better than goal distance at longer horizons; as an MPC proposal ranker it is +3.7 points [-0.7, +8.5] on 295 development trials and clearly better than distance ranking of the same pool, but it did not pass the pre-declared selection bar and is not in the frozen controller; as a play guide it is within seed noise. More scored proposals (48-192) and longer episodes (800) add at most a few points. After the freeze, on the user's request, development-guided improvement (value-guided proposal ranking + holding near the goal) was run once on the now-seen official matrix: 357/537 (66.5 %), ID 69.7 %, OOD 65.8 %, paired vs the frozen controller 9.7 points [5.8, 13.6] on 537 trials (declared subset: the first 15 trials of every cell); a seen-test-set result, reported separately.
 
 ## Early ablations (development panel, Phase 2.10 frozen controller under the 2.10b protocol)
 
@@ -87,6 +87,10 @@ Downstream success on the B panel (banana and sponge on training objects, 96 tri
 | F40 | 41/69 (59.4 %) | -2.9 [-11.6, 5.8] (3/5) | -5.8 [-13.0, 1.4] (1/5) |
 | G40 | 6/12 (50.0 %) | -8.3 [-25.0, 0.0] (0/1) | -16.7 [-41.7, 0.0] (0/2) |
 | H40 | 5/9 (55.6 %) | 11.1 [0.0, 33.3] (1/0) | 0.0 [0.0, 0.0] (0/0) |
+
+## Fixture utility (paired, same goals)
+
+Development trials with one fixture, run again with the box removed (same start and goal; Phase 2.10 controller): with the fixture 34/72, without 39/72; paired -6.9 points [-15.3, 1.4]: the fixture helped in 2 trials and hindered in 7. reorientation: 10 with / 14 without of 28; reposition: 14 with / 15 without of 16; repose: 10 with / 10 without of 28. Fixture-affordance proposals (drive into / brace against / slide along / pivot on the box) instead of collision avoidance only: 35/72, paired 1.4 [-6.9, 9.7] (5/4). A single passive fixture did not show positive utility; it obstructs slightly more often than it helps.
 
 ## Official evaluation
 

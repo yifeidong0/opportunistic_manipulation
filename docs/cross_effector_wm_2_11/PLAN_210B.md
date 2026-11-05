@@ -24,3 +24,7 @@ Machine: 20 CPU threads, 31 GB RAM (Chrome open: experiment slice capped, at mos
 | 7:00-11:00 | combine supported pieces; final WM with all 15 training tools; fixture paired subset; select controller on dev only | `FROZEN_210B.json` |
 | 11:00-16:30 | official: frozen 2.10b controller and the 2.10 frozen controller on 1,080 trials at 600 ticks; held-out WM prediction tests ID/OOD | locked results |
 | 16:30-20:00 | artifact (new page, video rules), reports, handoff | final |
+
+## Outcome against the plan (2026-11-05 08:30)
+
+Benchmark, validity, early ablations (K, caps), H1 (8 play arms, equal-budget fine-tunes, WM error, partial downstream), H2 (V calibration, coverage suite, M0-M5 closed loop, V-guided play), controller freeze, official evaluation of frozen and baseline controllers, held-out WM prediction, development fixture utility, post-hoc improvement loop and iterative official subset: done. Lost time: a GPU OOM of the 15-tool WM (55 min), an H1 budget-accounting bug (first fine-tunes invalid, redone), a variable clash in the fix (one more GPU round), four systemd-oomd kills of the whole slice overnight (about 2 h). Not done: official fixture-removed twin, H1 collection seed 2, explicit multi-stage effect-graph planning (M6), complete video set (rendering at the end).
