@@ -38,3 +38,4 @@
 - 08:38 Videos built (QA: slots complete, 30 fps = 0.6x) and published with the page (1793864321-0f2b): overview 2x3 (clean + forces) first, overall mosaic, pairs x3, fixture pairs, H1 pairs. Copies in interesting_results/210b (+ README, slot files). Rendering: force-annotated overall mosaic, baseline mosaic slot 0 (5 GB jobs, 3 at a time, slice 10 GB).
 - 08:48 Re-render after the ghost rule (q210b_vid7, snapshot s15, 3 at a time, 5 GB per job, slice 10 GB).
 - 08:52 Mosaics respecified (6 successes + 2 failures, no blanks); re-render queue q210b_vid8 (44 slot jobs, 3 at a time; finished slots skipped).
+- 08:55 Page (1793865321-339a): video section moved directly under the title; 2x3 overview (no outline for orientation-only goals) republished. Remaining renders continue (q210b_vid8).
