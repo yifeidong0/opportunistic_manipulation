@@ -115,32 +115,41 @@ class Episode:
 
 
 def render_slot(eps, ticks, out, cols, title, fonts):
-    """One synchronised slot: all panels for `ticks` ticks (shorter episodes hold their last frame), then 0.4 s white; streamed to `out`."""
-    for e in eps:
-        e.open()
-    try:
-        ims = None; W = H = None; wr = imageio.get_writer(out, fps=FPS, codec="libx264", pixelformat="yuv420p", quality=7, macro_block_size=2)
-        for k in range(ticks):
-            P = [e.frame(k, fonts) for e in eps]; w = max(p.size[0] for p in P); h = max(p.size[1] for p in P); rows = (len(P) + cols - 1) // cols; can = Image.new("RGB", (cols * w, rows * h + 34), (18, 20, 24)); ImageDraw.Draw(can).text((10, 7), title, font=fonts[0], fill=(245, 245, 245))
-            for i, p in enumerate(P):
-                can.paste(p, ((i % cols) * w, 34 + (i // cols) * h))
-            a = np.asarray(can)
-            for _ in range(REP):
-                wr.append_data(a)
-            W, H = can.size
-        white = np.full((H, W, 3), 255, np.uint8)
-        for _ in range(SEP):
-            wr.append_data(white)
-        wr.close()
-    finally:
-        for e in eps:
+    """One synchronised slot, one simulator at a time (memory): every panel is rendered to its own segment of exactly `ticks` ticks (an episode that
+    ends earlier holds its final frame) plus 0.4 s of white, all panels padded to the same size; ffmpeg stacks the segments into the grid."""
+    Hm = VH + (TL if any(getattr(e, "style", "clean") == "force" for e in eps) else 0); W = VW + SB; segs = []
+    for j, e in enumerate(eps):
+        seg = f"{out}.p{j}.mp4"; segs.append(seg); e.open()
+        try:
+            wr = imageio.get_writer(seg, fps=FPS, codec="libx264", pixelformat="yuv420p", quality=8, macro_block_size=2)
+            for k in range(ticks):
+                can = Image.new("RGB", (W, Hm), (18, 20, 24)); can.paste(e.frame(k, fonts), (0, 0)); a = np.asarray(can)
+                for _ in range(REP):
+                    wr.append_data(a)
+            white = np.full((Hm, W, 3), 255, np.uint8)
+            for _ in range(SEP):
+                wr.append_data(white)
+            wr.close()
+        finally:
             e.close()
+    n = len(segs); rows = (n + cols - 1) // cols
+    if n == 1:
+        os.replace(segs[0], out); return
+    lay = "|".join(f"{(i % cols) * W}_{(i // cols) * Hm}" for i in range(n)); ins = sum([["-i", x] for x in segs], [])
+    if n < rows * cols:                                                        # fill the grid with dark panels
+        ins += ["-f", "lavfi", "-i", f"color=c=0x121418:s={W}x{Hm}:r={FPS}"]; lay += "|" + "|".join(f"{(i % cols) * W}_{(i // cols) * Hm}" for i in range(n, rows * cols)); extra = rows * cols - n
+        flt = f"[{n}:v]split={extra}" + "".join(f"[d{i}]" for i in range(extra)) + ";" + "".join(f"[{i}:v]" for i in range(n)) + "".join(f"[d{i}]" for i in range(extra)) + f"xstack=inputs={rows * cols}:layout={lay}:shortest=1[v]"
+    else:
+        flt = "".join(f"[{i}:v]" for i in range(n)) + f"xstack=inputs={n}:layout={lay}[v]"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", flt, "-map", "[v]", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23", "-preset", "veryfast", out], check=True)
+    for x in segs:
+        os.remove(x)
 
 
 class Blank:
     """Panel without a qualifying episode (shortfall shown, never filled with a duplicate)."""
     def __init__(self, label, ref):
-        self.label = label; self.n = 1; self.ref = ref
+        self.label = label; self.n = 1; self.ref = ref; self.style = "clean"
 
     def open(self):
         pass
@@ -160,7 +169,7 @@ def grid(spec, out, only=None, concat_only=False):
         if part.exists() or concat_only or (only is not None and si != only):
             continue
         eps = [Episode(p["rec"], p["manifest"], p.get("style", "clean"), p.get("label", ""), int(spec.get("cap", 200))) if p else Blank("no further qualifying episode", None) for p in slot]
-        ticks = min(max(e.n for e in eps), int(spec.get("cap", 200)) + 1); tp = Path(str(part) + ".tmp.mp4"); render_slot(eps, ticks, str(tp), int(spec.get("cols", len(eps))), spec.get("title", "") + f" · slot {si + 1}/{len(spec['slots'])}", fonts); os.replace(tp, part)
+        ticks = min(max(e.n for e in eps), int(spec.get("cap", 200)) + 1); tp = Path(str(part) + ".tmp.mp4"); render_slot(eps, ticks, str(tp), int(spec.get("cols", len(eps))), "", fonts); os.replace(tp, part)
         print("slot", si, ticks, flush=True)
     if only is not None:
         return
