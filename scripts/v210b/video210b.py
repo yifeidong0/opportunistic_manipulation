@@ -54,7 +54,7 @@ class Episode:
         from opportunistic_play.planning.eval28 import object_spec
         t = self.t; spec = object_spec(TB, t["asset"]); o = ObjectModel.from_spec(spec); self.cam = cam_of(t); fx = [dict(name=f"fx{i}", center=b["center"], half=b["half"], yaw=b["yaw"], mu=b["mu"]) for i, b in enumerate(t.get("boxes") or [])] or None
         gh = []
-        if t.get("q_goal_xyzw"):
+        if t.get("q_goal_xyzw") and t.get("p_goal_xy"):                       # the in-scene goal pose only where the position is scored too (repose); an orientation-only goal has no place on the table: sidebar only (user, 2026-11-05)
             Rg = R.from_quat(t["q_goal_xyzw"]); z = -Rg.apply(np.asarray(o.hull.vertices))[:, 2].min() + 0.0006; gh = [dict(q_xyzw=t["q_goal_xyzw"], p=[*t["goal_origin_xy"], z], color=[0.15, 0.9, 0.4, 1.0], emission=[0.1, 0.6, 0.25, 1.0])]
         mk = [dict(xy=t["p_goal_xy"])] if t.get("p_goal_xy") else None
         self.env = make_env(t["tool"], step=fx is not None, render=True, render_size=(VW, VH), cam=self.cam, object_spec=spec, fixtures=fx, markers=mk, ghosts=gh); u = self.env.unwrapped

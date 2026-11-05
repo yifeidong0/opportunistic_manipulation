@@ -36,3 +36,4 @@
 - 08:19 Page republished with final numbers (1793863158-36a0); videos still rendering (q210b_vid4, 3 at a time).
 - 08:23 Chrome opened: experiment slice capped at 10 GB (runtime); only video renders run (at most 3, ~0.8 GB each).
 - 08:38 Videos built (QA: slots complete, 30 fps = 0.6x) and published with the page (1793864321-0f2b): overview 2x3 (clean + forces) first, overall mosaic, pairs x3, fixture pairs, H1 pairs. Copies in interesting_results/210b (+ README, slot files). Rendering: force-annotated overall mosaic, baseline mosaic slot 0 (5 GB jobs, 3 at a time, slice 10 GB).
+- 08:48 Re-render after the ghost rule (q210b_vid7, snapshot s15, 3 at a time, 5 GB per job, slice 10 GB).
