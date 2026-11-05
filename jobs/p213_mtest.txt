@@ -1,0 +1,2 @@
+p213mt_M1 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src python scripts/v213/eval213.py --ctrl M1 --ids m_A-1-i_rot_1 m_A-1-i_pose_0
+p213mt_M0 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src python scripts/v213/eval213.py --ctrl M0 --ids m_A-1-i_rot_1 m_A-1-i_pose_0
