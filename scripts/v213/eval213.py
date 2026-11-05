@@ -15,7 +15,7 @@ M = json.load(open("docs/cross_effector_wm_2_13/MANIFEST_213.json")); C213 = jso
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--ctrl", required=True, choices=["M0", "M1", "M2"]); ap.add_argument("--ids", nargs="+", required=True); ap.add_argument("--max-actions", type=int, default=600); ap.add_argument("--seed", type=int, default=0); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--ctrl", required=True, choices=["M0", "M1", "M2", "M3"]); ap.add_argument("--ids", nargs="+", required=True); ap.add_argument("--max-actions", type=int, default=600); ap.add_argument("--seed", type=int, default=0); a = ap.parse_args()
     T = {t["id"]: t for c in M["cells"].values() for t in c["trials"]}; spec = C213[a.ctrl]; C, wm, pom = load_ctrl(spec["base"]); C["name"] = a.ctrl; out = Path("results/phase_2_13/mpc") / a.ctrl; out.mkdir(parents=True, exist_ok=True); lib = None; used = []
     if spec["graph"]:
         from opportunistic_play.graph213.graph_mpc import load_library, wrap_planner
@@ -23,7 +23,7 @@ def main():
         if not getattr(M28.make_planner, "_g213", False):
             orig = M28.make_planner
             def mp(*args, **kw):
-                return wrap_planner(orig(*args, **kw), lib, k=int(spec["graph"]["k"]))
+                return wrap_planner(orig(*args, **kw), lib, k=int(spec["graph"]["k"]), trust=bool(spec["graph"].get("trust", False)))
             mp._g213 = True; M28.make_planner = mp
     for i in a.ids:
         f = out / f"{i}.json"

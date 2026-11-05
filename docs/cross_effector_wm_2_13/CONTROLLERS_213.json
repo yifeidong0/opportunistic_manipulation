@@ -2,5 +2,6 @@
  "_note": "Phase 2.13 MPC registry (append-only). M0 is the frozen Phase 2.10b/2.10 controller `ours210` (c5w world model, outcome model, 24 scored proposals, 2.10b protocol). M1 = M0 + up to 6 graph-mapped candidates at the head of the proposal list (graph213/graph_mpc.py; frozen library = G1 seed-1 play graphs of the 27 training contexts). M2 = M1 with the library's source cells shuffled (control). Same WM, same scored count, same budget, same trials.",
  "M0": {"base": "ours210", "graph": null, "desc": "baseline primitive MPC (ours210, unchanged)"},
  "M1": {"base": "ours210", "graph": {"root": "results/phase_2_13/play/G1/s1", "k": 6, "shuffle": false}, "desc": "graph-MPC: verified-edge candidates first"},
- "M2": {"base": "ours210", "graph": {"root": "results/phase_2_13/play/G1/s1", "k": 6, "shuffle": true}, "desc": "shuffled-graph MPC (control)"}
+ "M2": {"base": "ours210", "graph": {"root": "results/phase_2_13/play/G1/s1", "k": 6, "shuffle": true}, "desc": "shuffled-graph MPC (control)"},
+ "M3": {"base": "ours210", "graph": {"root": "results/phase_2_13/play/G1/s1", "k": 6, "shuffle": false, "trust": true}, "desc": "graph-MPC + trust: a verified face-change edge mapped onto the goal cell is executed over the world model's ranking (added 2026-11-06 00:00 as a development variant; two-step cell-transition prior in the ranking of M1/M2/M3 added at the same time, before any MPC batch ran)"}
 }
