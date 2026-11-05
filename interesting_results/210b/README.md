@@ -4,11 +4,13 @@ Copied 2026-11-05 from the page https://claude.ai/artifact/BpqkyYjw62bPefqKMDDkN
 
 | File (top level = full resolution; `page_assets/` = compressed page copies + posters) | Content |
 |---|---|
+| mosaic_force_c10b_m0.mp4 | Overall 3x3 of the frozen controller with simulated contact forces (bold labelled arrows: tool on object orange, fixture on object green; force timelines) — first on the page |
 | overview_2x3.mp4 | One official trial per family (reorientation / reposition / repose), clean (top) and with simulated contact forces (bottom: tool on object orange, fixture on object green, force timeline) |
-| mosaic_force_c10b_m0.mp4 (when rendered) | Overall 3x3 of the frozen controller with force annotation (same trials as the clean mosaic) |
-| mosaic_c10b_m0.mp4 | Overall 3x3 of the frozen controller on official trials: rows task family, columns in-domain / one held-out axis / all held out; 15 successes (within 200 ticks) then 5 failures per panel |
-| mosaic_ours210.mp4 (when rendered) | Same for the Phase 2.10 controller (baseline) |
+| mosaic_c10b_m0.mp4 | Overall 3x3 of the frozen controller on official trials: rows task family, columns in-domain / one held-out axis / all held out; 6 successes (finished by tick 400) then 2 failures (first 200 ticks) per panel, no blank panels |
+| mosaic_ours210.mp4 | Same for the Phase 2.10 controller (baseline) |
 | pairs_reorientation / pairs_reposition / pairs_repose.mp4 | Ours (left) and the baseline (right) on the same official trials |
 | fixture_pairs.mp4 | Same development trial with and without its fixture |
 | h1_pairs.mp4 | New held tool: transfer-guided vs uniform play, same trial |
 | *_slots/slot_NNN.mp4 | The synchronised slots (episodes) of each mosaic, one file each |
+
+Revisions 2026-11-05 (user review): no goal outline in the scene for position-free goals (reorientation; sidebar only); bold labelled force arrows; mosaics 6 + 2 per panel without blank panels. Earlier versions: `superseded_ghost_on_orientation_only/` and `results/oplay210b/videos_superseded_*`.

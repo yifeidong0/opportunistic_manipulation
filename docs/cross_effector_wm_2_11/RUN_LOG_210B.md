@@ -42,3 +42,4 @@
 - 08:58 Force arrows enlarged and labelled; force clips re-rendering (q210b_vid9, snapshot s16): 2x3, force mosaic first.
 - 09:05 PAUSED by the user: all units stopped (render queue q210b_vid9 and its jobs); partial slot files removed. Resume: see PHASE_2_10B_HANDOFF.md (video section).
 - 10:02 RESUMED by the user. Render queue q210b_vid10 (3 at a time, slice 10 GB). Force-annotated overall mosaic (8/8, QA pass) and 2x3 published (page 1793869369-2c65); copies in interesting_results/210b.
+- 10:17 All videos rendered (QA: every slot present, 30 fps = 0.6x); page published with all 9 videos (1793870241-4326); copies in interesting_results/210b. Slice cap back to 18 GB. Phase complete; no unit running.
