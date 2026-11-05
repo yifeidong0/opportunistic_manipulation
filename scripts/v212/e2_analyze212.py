@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-E2 = Path("results/phase_2_12/e2"); D = json.load(open("results/phase_2_12/DESIGN_212.json")); D["sessions"] = D["sessions"] + (json.load(open("results/phase_2_12/DESIGN_212_ext1.json"))["sessions"] if __import__("os").path.exists("results/phase_2_12/DESIGN_212_ext1.json") else []); BUD = 4000
+E2 = Path("results/phase_2_12/e2"); D = json.load(open("results/phase_2_12/DESIGN_212.json")); D["sessions"] = D["sessions"] + sum((json.load(open(f"results/phase_2_12/DESIGN_212_{e}.json"))["sessions"] for e in ("ext1", "ext2") if __import__("os").path.exists(f"results/phase_2_12/DESIGN_212_{e}.json")), []); BUD = 4000
 import sys
 sys.path.insert(0, "src")
 from opportunistic_play.bench210b.atlas210b import mode_of
@@ -84,11 +84,11 @@ def session(d):
 def main():
     S = {}
     for x in D["sessions"]:
-        d = E2 / x["arm"] / x["tool"].split(":")[1] / x["scene"] / f"s{x['seed']}" / "ds"; f = d / "index.json"
+        tag = x.get("tag", x["arm"]); d = E2 / tag / x["tool"].split(":")[1] / x["scene"] / f"s{x['seed']}" / "ds"; f = d / "index.json"
         if f.exists() and json.loads(f.read_text())["ticks"] >= x["budget"]:
-            S[(x["arm"], x["tool"], x["scene"], x["seed"])] = session(d)
+            S[(tag, x["tool"], x["scene"], x["seed"])] = session(d)
     arms = {}
-    for arm in "ADEF":
+    for arm in ("A", "D", "E", "F", "Ez", "Fz"):
         V = [v for k, v in S.items() if k[0] == arm]
         if not V:
             continue
@@ -106,16 +106,29 @@ def main():
                          decisions=sum(v["decisions"] for v in V), decisions_with_tip=sum(v["decisions_with_tip"] for v in V),
                          family_tip={f: [sum(v["family_tip"].get(f, [0, 0, 0])[i] for v in V) for i in range(3)] for f in sorted({f for v in V for f in v["family_tip"]})})
     pairs = {}
-    for arm in "DEF":
+    for arm in ("D", "E", "F"):
         d = [S[(arm,) + k[1:]]["unique_per_1k"] - S[k]["unique_per_1k"] for k in S if k[0] == "A" and (arm,) + k[1:] in S]
         ds = [S[(arm,) + k[1:]]["settled"] - S[k]["settled"] for k in S if k[0] == "A" and (arm,) + k[1:] in S]
         dt = [S[(arm,) + k[1:]]["modes"].get("tip", 0) - S[k]["modes"].get("tip", 0) for k in S if k[0] == "A" and (arm,) + k[1:] in S]
         bs = (lambda v: None if len(v) < 2 else [round(float(np.mean(v)), 2)] + [round(float(x), 2) for x in np.percentile([np.mean(np.random.default_rng(b).choice(v, len(v))) for b in range(2000)], [2.5, 97.5])] + [len(v)])
         pairs[f"{arm}-A"] = dict(n=len(d), unique_per_1k=bs(d), settled=bs(ds), tip=bs(dt), wins_settled=[sum(x > 0 for x in ds), sum(x == 0 for x in ds), sum(x < 0 for x in ds)])
+    for a, b in (("Ez", "Fz"), ("E", "F")):                                   # frozen-atlas mechanism test (DESIGN_212_ext2): wall-target realisation, paired sessions
+        ks = [k for k in S if k[0] == a and (b,) + k[1:] in S and (k[3] in (1, 2))]
+        def wall(arm, k):
+            x = S[(arm,) + k[1:]]["atlas_by_mode"]["fixture"]; return x["realised"], x["executed"]
+        ra = [wall(a, k) for k in ks]; rb = [wall(b, k) for k in ks]
+        if ks:
+            rng = np.random.default_rng(0); bt = []
+            for _ in range(2000):
+                ii = rng.integers(len(ks), size=len(ks)); na = sum(ra[i][1] for i in ii); nb = sum(rb[i][1] for i in ii)
+                if na and nb:
+                    bt.append(sum(ra[i][0] for i in ii) / na - sum(rb[i][0] for i in ii) / nb)
+            pairs[f"{a}-{b} wall targets"] = dict(n=len(ks), a=[sum(x[0] for x in ra), sum(x[1] for x in ra)], b=[sum(x[0] for x in rb), sum(x[1] for x in rb)], diff=[round(float(np.mean(bt)), 3)] + [round(float(v), 3) for v in np.percentile(bt, [2.5, 97.5])] if bt else None)
     d0 = {}                                                                 # identical start states (arm-independent scene seeds): decision 0 of each scene reached by all four arms
     for k, v in S.items():
         for i, x in v["decision0"].items():
-            d0.setdefault("|".join(map(str, k[1:])) + f"|scene{i}", {})[k[0]] = x
+            if k[0] in "ADEF":
+                d0.setdefault("|".join(map(str, k[1:])) + f"|scene{i}", {})[k[0]] = x
     d0 = {k: v for k, v in d0.items() if len(v) == 4}
     out = dict(budget=BUD, n_sessions=len(S), arms=arms, paired=pairs, decision0=d0, decision0_total={a: [sum(v[a][0] for v in d0.values()), sum(v[a][0] > 0 for v in d0.values()), len(d0)] for a in "ADEF"} if d0 else {}, sessions={"|".join(map(str, k)): v for k, v in S.items()})
     Path("results/phase_2_12/e2_summary.json").write_text(json.dumps(out, indent=1)); print(json.dumps(dict(n=len(S), arms={a: {k: v for k, v in x.items() if k not in ("first_face_change",)} for a, x in arms.items()}, paired=pairs))[:3000])

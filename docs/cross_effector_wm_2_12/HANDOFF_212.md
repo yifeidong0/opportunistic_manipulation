@@ -1,6 +1,6 @@
 # Phase 2.12 handoff
 
-Updated 2026-11-05 16:37 CET. **Status: PAUSED by the user at 16:36** — E1 done (24/24 states, both tools); E2 seeds 1-2 done (32/32), seeds 3-6 partly done (rest resumes from disk); the 28 videos must be re-rendered (render fix at 16:35); preliminary verdict in `RESULTS_212.md` (page not yet republished with it) (started 15:56, budget until about 03:56; pausable at any time). Page: https://claude.ai/artifact/Tofb6DNBdeG2ci42Sfj3Xm (slug d9119960-8f99-4916-8ea2-2b44fb978190; build `python scripts/v212/page212.py "<status>"`). Read `DECISIONS_212.md`, `RUN_LOG_212.md`, `DESIGN_212.json`.
+Updated 2026-11-05 17:48 CET. **Status: experiments complete, nothing running.** E1 (24 states, both tools), E2 (24 paired sessions per arm, seeds 1-6), the frozen-atlas mechanism test (Ez/Fz, 16 sessions) and 28 videos are done; E3 analysed from their records; E4 dropped by its rule. Verdict and recommendation in `RESULTS_212.md` (same builder as the page). Page version 1793897215-26f1. Remaining budget (until about 03:56) is free for the next experiment; see RESULTS_212.md, Decision.
 
 ## Pause / resume (everything is rebuilt from files on disk)
 

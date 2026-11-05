@@ -71,13 +71,16 @@ class Collector212(Collector210b):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--arm", required=True, choices=list("ADEF")); ap.add_argument("--tool", required=True); ap.add_argument("--asset", required=True); ap.add_argument("--scene", required=True)
-    ap.add_argument("--seed", type=int, required=True); ap.add_argument("--budget", type=int, default=4000); ap.add_argument("--out", required=True); x = ap.parse_args()
+    ap.add_argument("--seed", type=int, required=True); ap.add_argument("--budget", type=int, default=4000); ap.add_argument("--out", required=True)
+    ap.add_argument("--freeze-atlas", action="store_true", help="diagnostic (DESIGN_212_ext2): no online update of the atlas from the new tool's outcomes (B-local events and realisation calibration)"); x = ap.parse_args()
     a = play_args(x.asset, x.tool, x.arm, x.seed); a.select = "active" if x.arm != "A" else "uniform"; split = json.loads(split_file().read_text()); out = Path(x.out); out.mkdir(parents=True, exist_ok=True); f = out / "index.json"
     C = Collector212(a, split, x.scene)
     I = json.loads(f.read_text()) if f.exists() else dict(manifest=dict(object_spec=C.spec, args=vars(x), design_sha=D["sha256"]), episodes=[], scenes=[], seconds=0.0, counts={}, ecount={}, tcount={}, ticks=0)
     C.counts = dict(I.get("counts", {})); C.ecount = dict(I.get("ecount", {})); C.tcount = dict(I.get("tcount", {})); i = len(I["scenes"]); t_job = time.time(); base = float(I["seconds"])
     if C.atlas is not None:
         C.atlas.restore(I.get("atlas_b"))
+        if x.freeze_atlas:
+            C.atlas.update = lambda *args, **kw: None
     while int(I["ticks"]) < x.budget:
         C.trace = []; C.ticklog = {}; t0 = time.time(); sc, recs, trajs, stat = C.run_scene(i); note(C, recs)
         arr = {f"{k}/{n}": np.asarray(v, np.float32) for k, lg in C.ticklog.items() for n, v in lg.items()}

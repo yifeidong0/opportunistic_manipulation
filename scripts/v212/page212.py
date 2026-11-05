@@ -8,8 +8,8 @@ from pathlib import Path
 OUT = Path("artifacts/phase-2-12-h1-diagnosis"); R = Path("results/phase_2_12"); MD = Path("docs/cross_effector_wm_2_12/RESULTS_212.md"); esc = html.escape
 J = lambda p: json.loads(Path(p).read_text()) if Path(p).exists() else None
 D = json.load(open(R / "DESIGN_212.json"))
-ARM = {"A": "A — uniform feasible contacts", "D": "D — Phase 2.10 cross-tool library", "E": "E — geometry-aware contact atlas (H1)", "F": "F — atlas with shuffled labels (control)"}
-ACOL = {"A": "#1f5fa8", "D": "#b35a12", "E": "#2f7d4f", "F": "#8a6db1"}
+ARM = {"A": "A — uniform feasible contacts", "D": "D — Phase 2.10 cross-tool library", "E": "E — geometry-aware contact atlas (H1)", "F": "F — atlas with shuffled labels (control)", "Ez": "E, atlas frozen (no online update; diagnostic)", "Fz": "F, atlas frozen (no online update; diagnostic)"}
+ACOL = {"A": "#1f5fa8", "D": "#b35a12", "E": "#2f7d4f", "F": "#8a6db1", "Ez": "#7fbf95", "Fz": "#c3b3dc"}
 CSS = """:root{--ink:#1d2329;--mut:#5b6670;--line:#dde2e6;--bg:#fbfbfa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
 main{max-width:1180px;margin:0 auto;padding:26px 22px 80px}h1{font-size:28px;line-height:1.2;margin:8px 0 6px}h2{font-size:22px;margin:44px 0 10px;padding-top:8px;border-top:1px solid var(--line)}h3{font-size:17px;margin:24px 0 6px}
 .sub{color:var(--mut)}.status{display:inline-block;padding:3px 10px;border-radius:12px;background:#fff3d6;color:#6b4b00;font-size:13px;font-weight:600}.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
@@ -79,7 +79,10 @@ def curves_svg(E2):
         s.append(f'<text x="{X(xv)}" y="{H - b + 16}" font-size="11" text-anchor="middle" fill="#5b6670">{xv}</text>')
     s.append(f'<text x="{(W - r + l) / 2}" y="{H - 4}" font-size="12" text-anchor="middle" fill="#5b6670">charged simulator ticks (10 per simulated second)</text>')
     for k, v in E2["sessions"].items():
-        a = k.split("|")[0]; pts = " ".join(f"{X(x)},{Y(y)}" for x, y in [(0, 0)] + [tuple(c) for c in v["curve"]]); s.append(f'<polyline points="{pts}" fill="none" stroke="{ACOL[a]}" stroke-width="1.6" opacity="0.75"><title>{esc(k)}</title></polyline>')
+        a = k.split("|")[0]
+        if a not in "ADEF":
+            continue
+        pts = " ".join(f"{X(x)},{Y(y)}" for x, y in [(0, 0)] + [tuple(c) for c in v["curve"]]); s.append(f'<polyline points="{pts}" fill="none" stroke="{ACOL[a]}" stroke-width="1.6" opacity="0.75"><title>{esc(k)}</title></polyline>')
     for i, a in enumerate("ADEF"):
         s.append(f'<line x1="{W - r + 12}" x2="{W - r + 32}" y1="{t + 14 + 22 * i}" y2="{t + 14 + 22 * i}" stroke="{ACOL[a]}" stroke-width="3"/><text x="{W - r + 38}" y="{t + 18 + 22 * i}" font-size="12" fill="#1d2329">{esc(ARM[a].split(" — ")[0] + " " + ARM[a].split(" — ")[1][:16])}</text>')
     s.append("</svg>"); return "".join(s)
@@ -115,9 +118,17 @@ def main():
     sel = {s["sid"]: J(R / "videos" / f"e1_{s['sid']}.mp4.json") for s in D["states"]}; have1 = [s for s in D["states"] if (A / f"e1_{s['sid']}.mp4").exists() and sel.get(s["sid"])]
     if have1:
         d.p(f"{len(have1)} of 24 frozen states rendered. Each is a 2 × 3 at 0.6× real time: a card with the state and its whole pool's outcomes; the source tool's branch with the highest settled tilt; the **same candidate executed with the new tool**; the new tool's atlas top-1 for tip among executed candidates (slide where the atlas gives tip no mass); a seeded random executed candidate; and the new tool's best outcome in the pool (privileged oracle). Shorter panels hold their last frame.")
+        grp = None
         for s in have1:
+            g = (s["asset"], s["tool_b"])
+            if g != grp:
+                if grp is not None:
+                    d.raw("</details>", "")
+                n_g = sum(1 for z in have1 if (z["asset"], z["tool_b"]) == g); lab = f"{'Flat box (Wrigley)' if s['asset'].startswith('Wrigley') else 'Wood block (036)'}, {s['tool_b'].split('_')[1]} as the new tool: {n_g} states"
+                d.raw(f"<details{' open' if grp is None else ''}><summary>{esc(lab)}</summary>", f"\n**{lab}**\n\n"); grp = g
             x = sel[s["sid"]]; m = x.get("modes", {}); tag = lambda k: m.get(k, "not executable")
             d.video(f"e1_{s['sid']}", f"{s['sid']}: {s['asset'].split('_')[0]}, pose {s['pose']}, {'one wall' if s['boxes'] else 'no fixture'}, new tool {s['tool_b'].split('_')[1]} vs source {s['tool_s'].split('_', 1)[1]}. Realised: source best {tag('source')}; same candidate with the new tool {tag('mapped') if x.get('mapped') is not None else 'not executable by the new tool'}; atlas top {x.get('target')} pick {tag('atlas_top')}; random {tag('random')}; oracle {tag('oracle')}.")
+        d.raw("</details>", "")
     else:
         d.p("Rendering starts when both tools' branches of a state are complete.", "pend")
 
@@ -147,6 +158,10 @@ def main():
         d.h3("Ranking the new tool's executed candidates")
         d.table(["target mode", "ranker", "top-1 realises the mode", "top-2 precision", "top-2 of all 150 proposals, end to end", "AUC (states with both outcomes)"], rows,
                 f"Mean over states, cluster-bootstrap 95 % interval, n = states where defined. The first three columns are among the B candidates that executed (same feasible set for every ranker); the end-to-end column applies each ranker to all 150 proposals, and a pick the new tool cannot instantiate or reach counts as a miss. Base rates among executed candidates: tip {ci(E1['base_rate'].get('tip'))}, fixture {ci(E1['base_rate'].get('fixture'))}.")
+        rs = E1.get("ranking_supported")
+        if rs:
+            d.table(["target mode", "ranker", "top-1 realises the mode", "top-2 precision", "top-2 of all 150, end to end"], [[m, r, ci(rs[m][r]["p1"]), ci(rs[m][r]["p2"]), ci(rs[m][r]["e2e2"])] for m in ("tip", "fixture") for r in ("atlas", "shuffled", "library", "random")],
+                    "The same ranking restricted to states whose pool contains at least one executed new-tool candidate realising the mode (the simulator oracle says the mode is possible there).")
         ee = E1.get("tip_top2_end_to_end", {}); ft = E1.get("tip_top2_realised", {})
         d.h3("Where the top tip picks are lost")
         keys = ["instantiate", "ik", "tip", "fixture", "pivot", "slide", "none", "no contact"]
@@ -184,24 +199,30 @@ def main():
                 [[ARM[a], x["sessions"], x["branches"], x["unique_per_1k"], f"{100 * x['no_contact']:.0f} %", f"{100 * x['repeat']:.0f} %", x["hf_per_1k"], x["onset"], x["settled"], ", ".join(f"{k} {100 * v:.0f} %" for k, v in sorted(x["mode_share"].items(), key=lambda z: -z[1]))] for a, x in E2["arms"].items()])
         P = E2["paired"]
         d.table(["contrast (same tool, scene, seed)", "Δ settled face changes per session", "Δ tips per session", "Δ unique bins per 1k ticks", "sessions better / equal / worse (settled)"],
-                [[f"{k[0]} − A", dci(v["settled"]), dci(v["tip"]), dci(v["unique_per_1k"]), "/".join(map(str, v["wins_settled"]))] for k, v in P.items()],
+                [[f"{k[0]} − A", dci(v["settled"]), dci(v["tip"]), dci(v["unique_per_1k"]), "/".join(map(str, v["wins_settled"]))] for k, v in P.items() if k.endswith("-A")],
                 "Paired by session; mean difference with a bootstrap 95 % interval over the paired sessions.")
         if "E" in E2["arms"] and E2["arms"]["E"].get("atlas_by_mode"):
             d.h3("What happened to the atlas's targeted contacts during play")
             rows = []
-            for a in ("E", "F"):
+            for a in ("E", "F", "Ez", "Fz"):
                 for m, x in E2["arms"].get(a, {}).get("atlas_by_mode", {}).items():
                     rows.append([ARM[a], m, x["proposed"], x["feasible"], x["selected"], x["executed"], pc(x["realised"], x["executed"])])
             d.table(["arm", "atlas target mode", "proposed", "IK-feasible", "selected for labelling", "executed within budget", "realised the target"], rows,
                     "Arm E puts the atlas's top-2 contacts per target mode first in each decision's pool; the label set then takes 2 random, 2 by model disagreement, 2 by the atlas transfer score, the rest by novelty, plus a fixture floor.")
-            hv = {a: E2["arms"][a].get("atlas_halves") for a in ("E", "F") if E2["arms"].get(a, {}).get("atlas_halves")}
+            hv = {a: E2["arms"][a].get("atlas_halves") for a in ("E", "F", "Ez", "Fz") if E2["arms"].get(a, {}).get("atlas_halves")}
             if hv:
                 d.table(["arm", "atlas target mode", "realised, first 2,000 ticks", "realised, last 2,000 ticks"], [[ARM[a], m, pc(v[0], v[1]), pc(v[2], v[3])] for a, x in hv.items() for m, v in x.items()],
                         "Both play atlases are re-calibrated online on the new tool's own outcomes (each labelled branch is added to a B-local atlas with weight 3), so the shuffled control stops being a no-transfer control as play goes on. Early versus late targeted contacts show how fast that happens.")
-            ft = {a: x.get("family_tip", {}) for a, x in E2["arms"].items()}
+            fz = {k: v for k, v in P.items() if "wall targets" in k}
+            if fz:
+                d.h3("Mechanism test: freeze the atlas during play")
+                d.table(["comparison (same tool, scene, seed 1–2)", "sessions", "first arm: wall targets realised", "second arm: wall targets realised", "difference [95 % interval]"],
+                        [[k.replace(" wall targets", "").replace("-", " − "), v["n"], pc(*v["a"]), pc(*v["b"]), (f"{100 * v['diff'][0]:+.0f} points [{100 * v['diff'][1]:+.0f}, {100 * v['diff'][2]:+.0f}]" if v.get("diff") else "–")] for k, v in fz.items()],
+                        "Ez / Fz: arms E and F rerun with the atlas frozen (no B-local events, no realisation calibration), decided before any outcome (DESIGN_212_ext2.json). Session-cluster bootstrap.")
+            ft = {a: x.get("family_tip", {}) for a, x in E2["arms"].items() if a in "ADEF"}
             d.h3("Tips are a property of the state: which decisions offered one")
             d.table(["arm", "decision states with at least one tipping branch"] + ["tip rate of each proposal family in those states (tips / branches)"],
-                    [[ARM[a], pc(x["decisions_with_tip"], x["decisions"]), "; ".join(f"{f} {v[0]}/{v[1]}" for f, v in sorted(ft[a].items()) if v[1]) + " · atlas picks made in states where no labelled branch tipped: " + ", ".join(f"{f} {v[2]}" for f, v in sorted(ft[a].items()) if f.startswith("atlas"))] for a, x in E2["arms"].items()],
+                    [[ARM[a], pc(x["decisions_with_tip"], x["decisions"]), "; ".join(f"{f} {v[0]}/{v[1]}" for f, v in sorted(ft[a].items()) if v[1]) + " · atlas picks made in states where no labelled branch tipped: " + ", ".join(f"{f} {v[2]}" for f, v in sorted(ft[a].items()) if f.startswith("atlas"))] for a, x in E2["arms"].items() if a in ft],
                     "A decision state offers a tip if any of its labelled branches tipped (a lower bound on availability). Proposal families: arc (rotation arcs), geo (geometric), cov (coverage), rise, lib (D library), atlas:<target mode>.")
             if E2.get("decision0_total"):
                 t = E2["decision0_total"]

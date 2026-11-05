@@ -121,6 +121,7 @@ def main():
         out["states"].append(srec)
     out["funnel"] = {r: dict(c) for r, c in fun.items()}
     out["ranking"] = {m: {r: {k: boot(v) for k, v in d.items()} for r, d in rr.items()} for m, rr in rank.items()}
+    out["ranking_supported"] = {m: {r: {k: boot([x for x, c in zip(d[k], cover[m]) if c]) for k in ("p1", "p2", "e2e2")} for r, d in rr.items()} for m, rr in rank.items()}   # only states where the pool can realise the mode at all
     out["oracle_coverage"] = {m: boot(v) for m, v in cover.items()}; out["base_rate"] = {m: boot(v) for m, v in base.items()}
     out["confusion_S_by_B"] = {f"{a}|{b}": n for (a, b), n in sorted(conf.items())}; out["transfer_given_S"] = {m: dict(k=v[0], n=v[1]) for m, v in cond.items()}
     out["agreement"] = dict(k=sum(n for (a, b), n in conf.items() if a == b), n=sum(conf.values()))

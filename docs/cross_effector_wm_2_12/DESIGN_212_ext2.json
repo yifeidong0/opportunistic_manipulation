@@ -1,0 +1,189 @@
+{
+ "frozen": "2026-11-05 17:30",
+ "reason": "Mechanism test, decided before any frozen-atlas outcome: in play both atlases are re-calibrated online on the new tool's outcomes (B-local events, weight 3), which may erase the shuffled control's handicap. Arms E and F rerun with the atlas frozen (no online update), seeds 1-2, same scenes, snapshot s2 code + --freeze-atlas.",
+ "hypotheses": [
+  "Frozen E realises its wall-contact targets more often than frozen F (E1, wall-capable states: top-2 70 % vs 10 %); primary metric = realised / executed wall targets, Ez vs Fz, session-cluster bootstrap; supported if Ez - Fz >= 20 points with the interval above 0",
+  "Online F's rise of wall-target realisation from the first to the second half of a session (seeds 1-6) does not occur in frozen F",
+  "Tip targets realise ~0 in both (state-limited, E1/E2)"
+ ],
+ "base_sha": "1d4d015e6592d8652e4897ac3cdfec2348ba06b5b7878b1bb37bf4c65e6d0b8c",
+ "sessions": [
+  {
+   "tool": "ycb:011_banana",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "E",
+   "seed": 1,
+   "budget": 4000,
+   "tag": "Ez",
+   "freeze_atlas": true
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "E",
+   "seed": 2,
+   "budget": 4000,
+   "tag": "Ez",
+   "freeze_atlas": true
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "F",
+   "seed": 1,
+   "budget": 4000,
+   "tag": "Fz",
+   "freeze_atlas": true
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "F",
+   "seed": 2,
+   "budget": 4000,
+   "tag": "Fz",
+   "freeze_atlas": true
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "E",
+   "seed": 1,
+   "budget": 4000,
+   "tag": "Ez",
+   "freeze_atlas": true
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "E",
+   "seed": 2,
+   "budget": 4000,
+   "tag": "Ez",
+   "freeze_atlas": true
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "F",
+   "seed": 1,
+   "budget": 4000,
+   "tag": "Fz",
+   "freeze_atlas": true
+  },
+  {
+   "tool": "ycb:011_banana",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "F",
+   "seed": 2,
+   "budget": 4000,
+   "tag": "Fz",
+   "freeze_atlas": true
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "E",
+   "seed": 1,
+   "budget": 4000,
+   "tag": "Ez",
+   "freeze_atlas": true
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "E",
+   "seed": 2,
+   "budget": 4000,
+   "tag": "Ez",
+   "freeze_atlas": true
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "F",
+   "seed": 1,
+   "budget": 4000,
+   "tag": "Fz",
+   "freeze_atlas": true
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "flat_nofix",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "arm": "F",
+   "seed": 2,
+   "budget": 4000,
+   "tag": "Fz",
+   "freeze_atlas": true
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "E",
+   "seed": 1,
+   "budget": 4000,
+   "tag": "Ez",
+   "freeze_atlas": true
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "E",
+   "seed": 2,
+   "budget": 4000,
+   "tag": "Ez",
+   "freeze_atlas": true
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "F",
+   "seed": 1,
+   "budget": 4000,
+   "tag": "Fz",
+   "freeze_atlas": true
+  },
+  {
+   "tool": "ycb:026_sponge",
+   "scene": "pivot_wall",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "arm": "F",
+   "seed": 2,
+   "budget": 4000,
+   "tag": "Fz",
+   "freeze_atlas": true
+  }
+ ],
+ "sha256": "34d57e0d2416"
+}
