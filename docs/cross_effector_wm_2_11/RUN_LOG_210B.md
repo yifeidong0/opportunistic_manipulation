@@ -31,3 +31,4 @@
 - 22:59 Improvement round 1 launched (q210b_r1: dev2 x {r1_all, c10b_m0, r1_ws, c10b_m3, r1_hold}, dev x {r1_all, r1_ws}; snapshot s11). Postponed: x210b_after_off chain (fixture twin, H1 seed 2), H1 B panel.
 - 00:49 Iterative official run of r1_m3h launched (jobs/p210b_iter1.txt, snapshot s11). Video slot renders queued (jobs/p210b_vid.txt; concat: bash jobs/p210b_vid_concat.sh).
 - 01:43 Video queue had been killed at 00:56 (9 simulators per mosaic slot exceeded the slice memory; SIGKILL). Renderer now opens one simulator at a time and stacks panel segments with ffmpeg (tested: 2 min per 9-panel slot, low memory). Re-queued as q210b_vid2 (snapshot s13).
+- 02:42 Restarted after the oomd kill: q210b_iter2 (r1_m3h, declared 540-trial subset, jobs/p210b_iter2.txt), q210b_vid3 (videos, snapshot s14).

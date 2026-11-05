@@ -141,7 +141,7 @@ def render_slot(eps, ticks, out, cols, title, fonts):
         flt = f"[{n}:v]split={extra}" + "".join(f"[d{i}]" for i in range(extra)) + ";" + "".join(f"[{i}:v]" for i in range(n)) + "".join(f"[d{i}]" for i in range(extra)) + f"xstack=inputs={rows * cols}:layout={lay}:shortest=1[v]"
     else:
         flt = "".join(f"[{i}:v]" for i in range(n)) + f"xstack=inputs={n}:layout={lay}[v]"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", flt, "-map", "[v]", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23", "-preset", "veryfast", out], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-threads", "2", *ins, "-filter_complex", flt, "-map", "[v]", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23", "-preset", "veryfast", out], check=True)
     for x in segs:
         os.remove(x)
 
