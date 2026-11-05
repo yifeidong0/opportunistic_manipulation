@@ -168,8 +168,9 @@ def grid(spec, out, only=None, concat_only=False):
         part = tmpd / f"slot_{si:03d}.mp4"; parts.append(part)
         if part.exists() or concat_only or (only is not None and si != only):
             continue
-        eps = [Episode(p["rec"], p["manifest"], p.get("style", "clean"), p.get("label", ""), int(spec.get("cap", 200))) if p else Blank("no further qualifying episode", None) for p in slot]
-        ticks = min(max(e.n for e in eps), int(spec.get("cap", 200)) + 1); tp = Path(str(part) + ".tmp.mp4"); render_slot(eps, ticks, str(tp), int(spec.get("cols", len(eps))), "", fonts); os.replace(tp, part)
+        cap = int((spec.get("slot_caps") or [spec.get("cap", 200)] * len(spec["slots"]))[si])
+        eps = [Episode(p["rec"], p["manifest"], p.get("style", "clean"), p.get("label", ""), cap) if p else Blank("no further qualifying episode", None) for p in slot]
+        ticks = min(max(e.n for e in eps), cap + 1); tp = Path(str(part) + ".tmp.mp4"); render_slot(eps, ticks, str(tp), int(spec.get("cols", len(eps))), "", fonts); os.replace(tp, part)
         print("slot", si, ticks, flush=True)
     if only is not None:
         return

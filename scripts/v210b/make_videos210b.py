@@ -3,8 +3,8 @@ the render job list (one job per synchronised slot, then one concat job per vide
 eligible for a curated reel only if it finished by tick 200; a failure shows its first 200 ticks with its measured outcome. Curated reels are
 qualitative evidence, never a success rate.
   mosaic_<ctrl>   3 x 3 on the official matrix: rows reorientation / reposition / repose; columns in-domain (training object and tool, no or in-domain
-                  fixture) / one held-out axis (object, tool or OOD fixture) / all three held out (held-out object and tool, OOD fixture); per panel 15
-                  successes then 5 failures, by trial id; shortfalls stay blank and are labelled.
+                  fixture) / one held-out axis (object, tool or OOD fixture) / all three held out (held-out object and tool, OOD fixture); per panel 6
+                  successes (finished by tick 400) then 2 failures (first 200 ticks), by trial id (revised 2026-11-05: no blank panels).
   overview_2x3    one official trial per family: the first (by id) success of the frozen controller by tick 200 with a fixture in a held-out cell,
                   else any; top clean, bottom contact-annotated (same rollout).
   pairs_<family>  "Ours and the baseline on the same trials": official trials both ran, by id: 3 only ours solved, 2 only the baseline solved,
@@ -50,14 +50,17 @@ def main():
     a = ap.parse_args(); O.mkdir(parents=True, exist_ok=True); specs = {}
     for ctrl, name in ((a.ours, a.on), (a.base, a.bn)):
         R = recs(ctrl, "official_t600"); P = {}
+        # Revised 2026-11-05 08:55 on the user's request (no blank panels; shorter; successes first, failures the last quarter): every panel shows
+        # N_S successes that finished by tick 400, then N_F failures (first 200 ticks shown), by trial id; N_S = 6 and N_F = 2 are the most that every
+        # panel of both controllers can fill (the all-held-out columns hold about 30 trials per family).
+        N_S, N_F = 6, 2
         for fi, fam in enumerate(FAM):
             for c in range(3):
                 pool = [r for i, r in sorted(R.items()) if r["fam"] == fam and col_of(r["cell"]) == c]
-                P[(fi, c)] = [r for r in pool if good(r)][:15] + [r for r in pool if not r["ok"]][:5]
-        slots = []
-        for k in range(20):
-            slots.append([panel(P[(fi, c)][k], "official", f"{name} · {['in-domain', 'one held-out axis', 'all held out'][c]}") if k < len(P[(fi, c)]) else None for fi in range(3) for c in range(3)])
-        specs[f"mosaic_{ctrl}"] = dict(cols=3, cap=CAP, title=f"{name}: rows reorientation / reposition / repose; columns in-domain / one held-out axis / all held out", slots=slots)
+                P[(fi, c)] = [r for r in pool if r["ok"] and r["t"] is not None and r["t"] <= 400][:N_S] + [r for r in pool if not r["ok"]][:N_F]
+                assert len(P[(fi, c)]) == N_S + N_F, (ctrl, fam, c, len(P[(fi, c)]))
+        slots = [[panel(P[(fi, c)][k], "official", f"{name} · {['in-domain', 'one held-out axis', 'all held out'][c]}") for fi in range(3) for c in range(3)] for k in range(N_S + N_F)]
+        specs[f"mosaic_{ctrl}"] = dict(cols=3, cap=400, slot_caps=[400] * N_S + [CAP] * N_F, title=f"{name}: rows reorientation / reposition / repose; columns in-domain / one held-out axis / all held out", slots=slots)
     Ro, Rb = recs(a.ours, "official_t600"), recs(a.base, "official_t600")
     s2 = []
     for fam in FAM:
