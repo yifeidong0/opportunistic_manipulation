@@ -81,6 +81,7 @@ class Lab(Collector210b):
     def branch(self, th):
         """One candidate from the saved state through the funnel; returns (record, per-tick log or None)."""
         pl, m = self.pl, self.m; t0 = time.time()
+        self.u.set_state_dict(self.saved)                                       # every candidate starts from the identical saved state (robot included)
         c = pl.gen.instantiate(m, unjson(th), source="e1")
         if c is None:
             return dict(stage="instantiate"), None
