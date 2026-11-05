@@ -61,7 +61,7 @@ class GraphPane:
     """Draws library edges (faded) and the current graph's edges (bold) up to a charged tick; the executing edge dashed; a new node pops."""
 
     def __init__(self, Wp, Hp, fonts):
-        self.W, self.H, self.f = Wp, Hp, fonts; self.sx = Wp / 3.7; self.cx, self.cy = Wp * 0.4, Hp * 0.47
+        self.W, self.H, self.f = Wp, Hp, fonts; self.sx = Wp / 4.0; self.cx, self.cy = Wp * 0.38, Hp * 0.47
 
     def xy(self, key):
         p = node_xy(key); return (self.cx + p[0] * self.sx * 0.95, self.cy + p[1] * self.sx * 0.85)
@@ -82,15 +82,19 @@ class GraphPane:
             else:
                 d.line(pts, fill=col, width=w, joint="curve"); tip = b; back = m; uu = (tip - back) / max(np.linalg.norm(tip - back), 1e-6); pp = np.array([-uu[1], uu[0]])
                 d.polygon([tuple(tip), tuple(tip - 9 * uu + 5 * pp), tuple(tip - 9 * uu - 5 * pp)], fill=col)
-        nodes = {}
-        for E, bold in ((lib_edges, False), (cur_edges, True)):
-            for e in E:
-                if e["charged_after"] > t and bold:
-                    continue
-                col = MCOL.get(e["mode"], (120, 120, 120)); col = col if bold else tuple(int(0.35 * c + 0.65 * 30) for c in col)
-                arrow(self.xy(e["src"]["key"]), self.xy(e["dst"]["key"]), col, 3 if bold else 1)
-                for nd in (e["src"], e["dst"]):
-                    nodes[nd["key"]] = max(nodes.get(nd["key"], 0), 2 if bold else 1)
+        nodes = {}; agg = {}
+        for e in lib_edges:                                                      # the library is drawn aggregated: one faded line per (source node, destination node, mode), width by count
+            k = (e["src"]["key"], e["dst"]["key"], e["mode"]); agg[k] = agg.get(k, 0) + 1
+            for nd in (e["src"], e["dst"]):
+                nodes[nd["key"]] = max(nodes.get(nd["key"], 0), 1)
+        for (sk, dk, md), n in sorted(agg.items(), key=lambda kv: kv[1]):
+            col = tuple(int(0.45 * c + 0.55 * 34) for c in MCOL.get(md, (120, 120, 120))); arrow(self.xy(sk), self.xy(dk), col, 1 + min(3, int(np.log2(n))))
+        for e in cur_edges:
+            if e["charged_after"] > t:
+                continue
+            arrow(self.xy(e["src"]["key"]), self.xy(e["dst"]["key"]), MCOL.get(e["mode"], (120, 120, 120)), 3)
+            for nd in (e["src"], e["dst"]):
+                nodes[nd["key"]] = 2
         if executing is not None:
             arrow(self.xy(executing["src"]["key"]), self.xy(executing["dst"]["key"]), (255, 255, 255), 2, dashed=True)
         for k, lvl in nodes.items():
@@ -102,7 +106,7 @@ class GraphPane:
             lx = 10; ly = self.H - 42
             for m in ("tip", "fixture", "pivot", "slide", "none"):
                 d.rectangle([lx, ly + 4, lx + 12, ly + 14], fill=MCOL[m]); d.text((lx + 16, ly), m, font=f2, fill=(190, 190, 190)); lx += 24 + int(d.textlength(m, font=f2))
-            d.text((10, ly + 20), "faded = earlier contexts (library) · bold = this context · dashed = executing · ring = new node · rows in a cell: touch / near / far from the fixture", font=f2, fill=(150, 150, 150))
+            d.text((10, ly + 20), "faded = library (earlier contexts, aggregated) · bold = this context · dashed = executing · ring = new node", font=f2, fill=(150, 150, 150))
         return im
 
 
@@ -156,7 +160,7 @@ def label_edge(e):
     return tags
 
 
-def hero(arm, seed, out):
+def hero(arm, seed, out, short=False):
     f1 = ImageFont.truetype(FONT, 22); f2 = ImageFont.truetype(FONT, 15); f3 = ImageFont.truetype(FONT, 13); GP = GraphPane(W - SIMW - 30, SIMH, (f1, f2)); sim = Sim(); wr = imageio.get_writer(out + ".tmp.mp4", fps=FPS, codec="libx264", pixelformat="yuv420p", quality=7, macro_block_size=2)
     lib = []; cum = dict(ticks=0, edges=0, nodes=set(), tips=0, ftips=0); man = dict(video=os.path.basename(out), arm=arm, seed=seed, contexts=[], fps=FPS, per_tick=PER_TICK, playback="0.6x")
     for k, cid in enumerate(D["curriculum"]):
@@ -165,7 +169,7 @@ def hero(arm, seed, out):
             man["contexts"].append(dict(ctx=cid, status="omitted (session not complete)")); continue
         X = load_ctx(arm, seed, cid); c = X["ctx"]; E = X["G"]["edges"]; recs0 = X["recs"].get(0, [])
         chosen = [r for r in recs0 if r.get("chosen")]; mapped = [r for r in recs0 if r.get("source") == "gmap"]
-        show = chosen[:6] if k == 0 else ([mapped[0]] if mapped else []) + chosen[:1]
+        show = (chosen[:4] if short else chosen[:6]) if k == 0 else (([mapped[0]] if mapped else chosen[:1]) if short else ([mapped[0]] if mapped else []) + chosen[:1])
         src = X["I"]["manifest"].get("library", [])
         frames = slate([(f"SCENE RESET · context {k + 1}/27: {cid}", True), (f"held tool: {TOOLN[c['tool']]}   target: {NAMES[c['object']]}   fixture: {FIXN[c['fixture']]}", False),
                         (f"budget {c['budget']:,} charged ticks · seed {seed} · arm {arm}", False), ("source graphs mapped into this context: " + (", ".join(f"{s['ctx']} ({s['edges']} edges, w {s['w']})" for s in src) if src else "none (fresh graph)"), False),
@@ -176,7 +180,7 @@ def hero(arm, seed, out):
         for r in show:
             e = X["E"][r["eid"]]; arr = arr_of(X["ticks"][0], r["tick_key"]); n = len(arr["qpos"]); t_before = e["charged_before"]
             for j in range(n):
-                s_im = sim.frame(arr, j, f2); g_im = GP.draw(lib, cur_shown, 10 ** 9, executing=e, title=f"graph of {cid} over the library ({len(lib)} earlier edges)")
+                s_im = sim.frame(arr, j, f2); g_im = GP.draw(lib, cur_shown, 10 ** 9, executing=e, title=f"{cid} graph (bold) over the library ({len(lib)} edges)")
                 can = Image.new("RGB", (W, H), (18, 20, 24)); can.paste(s_im, (10, 50)); can.paste(g_im, (SIMW + 20, 50)); dd = ImageDraw.Draw(can)
                 dd.text((10, 10), f"{cid} · {TOOLN[c['tool']]} · {NAMES[c['object']]} · {FIXN[c['fixture']]} · decision {r['decision']} · {'continued' if r.get('chosen') else 'counterfactual branch'}" + (f" · mapped from {e['mapped_from']}" if e.get("mapped_from") and r.get("source") == "gmap" else ""), font=f1, fill=(245, 245, 245))
                 y = SIMH + 60; dd.text((10, y), f"from node {e['src']['key']} (tipping ease {e['src']['tip_ease']:.2f})  →  executing: {r.get('source')} contact, {e['ticks']} ticks", font=f2, fill=(220, 220, 220))
@@ -186,7 +190,7 @@ def hero(arm, seed, out):
                     wr.append_data(np.asarray(can))
             cur_shown.append(e); tags = label_edge(e)                                       # the edge is added only after its logged branch ended
             for _ in range(int(0.7 * FPS)):
-                g_im = GP.draw(lib, cur_shown, 10 ** 9, pop=e["dst"]["key"], title=f"graph of {cid} over the library ({len(lib)} earlier edges)"); can = Image.new("RGB", (W, H), (18, 20, 24)); can.paste(s_im, (10, 50)); can.paste(g_im, (SIMW + 20, 50)); dd = ImageDraw.Draw(can)
+                g_im = GP.draw(lib, cur_shown, 10 ** 9, pop=e["dst"]["key"], title=f"{cid} graph (bold) over the library ({len(lib)} edges)"); can = Image.new("RGB", (W, H), (18, 20, 24)); can.paste(s_im, (10, 50)); can.paste(g_im, (SIMW + 20, 50)); dd = ImageDraw.Draw(can)
                 dd.text((10, 10), f"{cid} · result: {e['mode'].upper()} → node {e['dst']['key']} (tipping ease {e['dst']['tip_ease']:.2f}) · settled tilt {e['tilt_settled']:.0f}° · peak force {e['force']:.0f} N", font=f1, fill=MCOL.get(e["mode"], (245, 245, 245)))
                 dd.text((10, SIMH + 60), " · ".join(tags) if tags else "no face change", font=f2, fill=(255, 220, 120) if tags else (170, 170, 170)); wr.append_data(np.asarray(can))
             man["contexts"].append(dict(ctx=cid, eid=e["eid"], decision=r["decision"], chosen=bool(r.get("chosen")), mode=e["mode"], mapped_from=e.get("mapped_from"), ticks=e["ticks"]))
@@ -327,11 +331,11 @@ def bridge(seed, out):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["hero", "microscope", "pair", "bridge"]); ap.add_argument("--arm", default="G1"); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--ctx", default="A-1-i"); ap.add_argument("--scene", type=int, default=0); ap.add_argument("--out", required=True); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["hero", "microscope", "pair", "bridge"]); ap.add_argument("--arm", default="G1"); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--ctx", default="A-1-i"); ap.add_argument("--scene", type=int, default=0); ap.add_argument("--out", required=True); ap.add_argument("--short", action="store_true"); a = ap.parse_args()
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     if Path(a.out).exists():
         print("exists", a.out); return
-    {"hero": lambda: hero(a.arm, a.seed, a.out), "microscope": lambda: microscope(a.arm, a.seed, a.ctx, a.out), "pair": lambda: pair(a.ctx, a.seed, a.scene, a.out), "bridge": lambda: bridge(a.seed, a.out)}[a.mode]()
+    {"hero": lambda: hero(a.arm, a.seed, a.out, short=a.short), "microscope": lambda: microscope(a.arm, a.seed, a.ctx, a.out), "pair": lambda: pair(a.ctx, a.seed, a.scene, a.out), "bridge": lambda: bridge(a.seed, a.out)}[a.mode]()
     if Path(a.out).exists():
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "3", "-i", a.out, "-frames:v", "1", "-vf", "scale=1100:-2", a.out[:-4] + ".jpg"], check=False); print("wrote", a.out)
 
