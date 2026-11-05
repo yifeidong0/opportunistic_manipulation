@@ -1,6 +1,6 @@
 # Phase 2.13 handoff — transferable contact-transition graphs
 
-Updated 2026-11-05 23:05 CET. **Status: play running** (10 guarded units `bdex-p213_<arm>_s<seed>`, seeds 1–2, five arms, 27 contexts each). Started 21:59:52 CET; hard deadline 2026-11-06 09:59 CET; render stop 09:44.
+Updated 2026-11-05 22:28 CET. **Status: play running** (10 guarded units `bdex-p213_<arm>_s<seed>`, seeds 1–2, five arms, 27 contexts each). Started 21:59:52 CET; hard deadline 2026-11-06 09:59 CET; render stop 09:44.
 
 ## Resume after a kill / power loss (everything is rebuilt from files on disk)
 
@@ -16,4 +16,4 @@ Updated 2026-11-05 23:05 CET. **Status: play running** (10 guarded units `bdex-p
 The code the jobs import is the snapshot `results/phase_2_13/snap/s1/` (src + scripts/v213), not the working tree.
 
 ## Where things are
-Design (frozen 22:30, before any outcome): `results/phase_2_13/DESIGN_213.json` (copy here). Code: `src/opportunistic_play/graph213/` (binning, graph_store, telemetry), `scripts/v213/` (freeze213, play213, run_arm.sh, jobs213, smoke213). Tests: `src/opportunistic_play/tests/test_graph213.py` (11). Play records: `results/phase_2_13/play/<arm>/s<seed>/<ctx>/` (index.json, rec_*.json, trace_*.json, ticks_*.npz per-tick replay logs, states_*.npz saved decision states, graph.json, resource_log.csv). Smoke/gate-0 records: `results/phase_2_13/smoke/`.
+Design (frozen 22:03, before any outcome): `results/phase_2_13/DESIGN_213.json` (copy here). Code: `src/opportunistic_play/graph213/` (binning, graph_store, telemetry), `scripts/v213/` (freeze213, play213, run_arm.sh, jobs213, smoke213). Tests: `src/opportunistic_play/tests/test_graph213.py` (11). Play records: `results/phase_2_13/play/<arm>/s<seed>/<ctx>/` (index.json, rec_*.json, trace_*.json, ticks_*.npz per-tick replay logs, states_*.npz saved decision states, graph.json, resource_log.csv). Smoke/gate-0 records: `results/phase_2_13/smoke/`.
