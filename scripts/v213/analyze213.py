@@ -12,7 +12,9 @@ from pathlib import Path
 
 import numpy as np
 
-D = json.load(open("results/phase_2_13/DESIGN_213.json")); ROOT = Path("results/phase_2_13/play"); ARMS = ["U", "S", "G0", "G1", "G1s"]; SEEDS = D["seeds"] + D.get("seeds_extension", [])
+import argparse, os
+_ap = argparse.ArgumentParser(); _ap.add_argument("--root", default="results/phase_2_13/play"); _ap.add_argument("--arms", nargs="+", default=["U", "S", "G0", "G1", "G1s"]); _ap.add_argument("--seeds", nargs="+", type=int, default=None); _ap.add_argument("--out", default="results/phase_2_13/summary.json"); _a = _ap.parse_args()
+D = json.load(open("results/phase_2_13/DESIGN_213.json")); ROOT = Path(_a.root); ARMS = _a.arms; SEEDS = _a.seeds or (D["seeds"] + D.get("seeds_extension", []))
 GRID = 20
 
 
@@ -114,7 +116,7 @@ def main():
                          funnel={k: sum(v["funnel"][k] for v in V) for k in V[0]["funnel"]}, mapped={al: {k: sum(v["mapped"][al][k] for v in V) for k in V[0]["mapped"][al]} for al in V[0]["mapped"]}, gmap_edges=sum(v["gmap_edges"] for v in V), gmap_tips=sum(v["gmap_tips"] for v in V), gown_edges=sum(v["gown_edges"] for v in V),
                          rss_peak_mb=max((v["rss_peak_mb"] or 0) for v in V), first_contact_cm={fam: round(float(np.median([v["first_contact_cm"][fam] for v in V if fam in v["first_contact_cm"] and isinstance(v["first_contact_cm"][fam], float)])), 2) for fam in sorted({f for v in V for f in v["first_contact_cm"] if f != "error"})}, curve_nodes=np.mean([v["curve_nodes"] for v in V], 0).round(2).tolist(), curve_trans=np.mean([v["curve_trans"] for v in V], 0).round(2).tolist())
     pairs = {}
-    for a, b in (("G0", "U"), ("G1", "U"), ("S", "U"), ("G1", "G0"), ("G1", "G1s"), ("G1s", "G0"), ("G1s", "U")):
+    for a, b in [(x, y) for x, y in (("G0", "U"), ("G1", "U"), ("S", "U"), ("G1", "G0"), ("G1", "G1s"), ("G1s", "G0"), ("G1s", "U"), ("G2", "U"), ("G2n", "U"), ("G2", "G2n"), ("G2", "G0")) if x in ARMS and y in ARMS]:
         ks = [k for k in S if k[0] == b and (a,) + k[1:] in S and S[k]["status"] == "COMPLETE" and S[(a,) + k[1:]]["status"] == "COMPLETE"]
         row = dict(n=len(ks), contexts=sorted({k[2] for k in ks}))
         for m in keys:
@@ -137,7 +139,7 @@ def main():
             mt = v["mapped_total"]; transfer.append(dict(arm=k[0], seed=k[1], ctx=k[2], nearest_dist=v["nearest_dist"], **mt, same_mode_rate=(round(mt["same_mode"] / mt["executed"], 3) if mt["executed"] else None), exec_rate=(round(mt["executed"] / mt["retrieved"], 3) if mt["retrieved"] else None), gmap_tips=v["gmap_tips"], tool_tips=v["tool_tips"]))
     out = dict(n_sessions=len(S), transfer=transfer, complete=sum(v["status"] == "COMPLETE" for v in S.values()), partial=sum(v["status"] != "COMPLETE" for v in S.values()), arms=arms, paired=pairs, axes=axes, anchor_determinism=anchor_det,
                sessions={"|".join(map(str, k)): {kk: vv for kk, vv in v.items() if kk not in ("curve_nodes", "curve_trans")} for k, v in S.items()}, curves={"|".join(map(str, k)): dict(nodes=v["curve_nodes"], trans=v["curve_trans"]) for k, v in S.items()})
-    Path("results/phase_2_13/summary.json").write_text(json.dumps(out, indent=1)); print(json.dumps(dict(n=len(S), complete=out["complete"], arms={a: {k: v for k, v in x.items() if k in ("sessions", "partial", "nodes", "transitions", "tool_tips", "fixture_tips", "onsets", "passive_tips", "auc_nodes", "tippable_decisions", "decisions", "gmap_edges", "gmap_tips")} for a, x in arms.items()}, paired={k: {m: v[m] for m in ("n", "nodes", "transitions", "tool_tips", "auc_nodes")} for k, v in pairs.items()}, anchor=anchor_det)))
+    Path(_a.out).write_text(json.dumps(out, indent=1)); print(json.dumps(dict(n=len(S), complete=out["complete"], arms={a: {k: v for k, v in x.items() if k in ("sessions", "partial", "nodes", "transitions", "tool_tips", "fixture_tips", "onsets", "passive_tips", "auc_nodes", "tippable_decisions", "decisions", "gmap_edges", "gmap_tips")} for a, x in arms.items()}, paired={k: {m: v[m] for m in ("n", "nodes", "transitions", "tool_tips", "auc_nodes")} for k, v in pairs.items()}, anchor=anchor_det)))
 
 
 if __name__ == "__main__":

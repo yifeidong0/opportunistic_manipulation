@@ -4,7 +4,7 @@
 import argparse, json, subprocess
 from pathlib import Path
 
-D = json.load(open("results/phase_2_13/DESIGN_213.json")); ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["play", "probe", "mpc", "wm", "vid"]); ap.add_argument("--ctrl", nargs="+", default=["M0", "M1", "M2"]); ap.add_argument("--chunk", type=int, default=3); ap.add_argument("--subset", default=None, help="mpc: only trial ids containing this substring (e.g. _1 for the face-change strata)"); ap.add_argument("--mem", default="4G"); ap.add_argument("--seeds", nargs="+", type=int, default=[1, 2]); ap.add_argument("--arms", nargs="+", default=["U", "S", "G0", "G1", "G1s"]); ap.add_argument("--snap", default="s1"); a = ap.parse_args()
+D = json.load(open("results/phase_2_13/DESIGN_213.json")); ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["play", "probe", "mpc", "wm", "vid"]); ap.add_argument("--ctrl", nargs="+", default=["M0", "M1", "M2"]); ap.add_argument("--chunk", type=int, default=3); ap.add_argument("--subset", default=None, help="mpc: only trial ids containing this substring (e.g. _1 for the face-change strata)"); ap.add_argument("--mem", default="4G"); ap.add_argument("--root", default="results/phase_2_13/play", help="play: output root (confirmation runs use results/phase_2_13/conf)"); ap.add_argument("--tag", default=""); ap.add_argument("--seeds", nargs="+", type=int, default=[1, 2]); ap.add_argument("--arms", nargs="+", default=["U", "S", "G0", "G1", "G1s"]); ap.add_argument("--snap", default="s1"); a = ap.parse_args()
 run = subprocess.run(["systemctl", "--user", "list-units", "bdex-p213*", "--no-legend", "--plain"], capture_output=True, text=True).stdout; L = []
 if a.what == "vid":                                                          # final videos (rules in DESIGN_213.json videos); one render at a time
     E = f"env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=results/phase_2_13/snap/{a.snap}/src"; V = "results/phase_2_13/videos"; vids = [
@@ -44,8 +44,8 @@ if a.what == "probe":                                                        # o
     f = Path("jobs/p213_probe.txt"); f.write_text("".join(x + "\n" for x in L)); Path(str(f) + ".done").unlink(missing_ok=True); print(f, len(L), "jobs"); raise SystemExit
 for s in a.seeds:
     for arm in a.arms:
-        out = Path(f"results/phase_2_13/play/{arm}/s{s}"); done = all((lambda f: f.exists() and json.loads(f.read_text()).get("status") == "COMPLETE")(out / c / "index.json") for c in D["curriculum"]); name = f"p213_{arm}_s{s}"
+        out = Path(f"{a.root}/{arm}/s{s}"); done = all((lambda f: f.exists() and json.loads(f.read_text()).get("status") == "COMPLETE")(out / c / "index.json") for c in D["curriculum"]); name = f"p213_{a.tag}{arm}_s{s}"
         if done or name in run:
             continue
-        L.append(f"{name} {'4G' if arm == 'S' else '3G'} -- env SNAP=results/phase_2_13/snap/{a.snap} results/phase_2_13/snap/{a.snap}/scripts/v213/run_arm.sh {arm} {s}")
+        L.append(f"{name} {'4G' if arm == 'S' else '3G'} -- env SNAP=results/phase_2_13/snap/{a.snap} results/phase_2_13/snap/{a.snap}/scripts/v213/run_arm.sh {arm} {s} {a.root}")
 f = Path("jobs/p213_play.txt"); f.write_text("".join(x + "\n" for x in L)); Path(str(f) + ".done").unlink(missing_ok=True); print(f, len(L), "jobs")
