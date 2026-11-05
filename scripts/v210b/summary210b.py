@@ -209,6 +209,21 @@ def main():
                 L.append(f"| {nm[m]} | " + " | ".join(str(T[m].get(c, {}).get(t, {}).get("comb_mean", "-")) for c in cols) + " |")
             L.append("")
         S["wm_md"] = "\n".join(L)
+    S["iter"] = None; It = load("r1_m3h", "official_t600"); Fz = load("c10b_m0", "official_t600")
+    if It:
+        ids = [i for i in It if i in Fz]; spl = lambda i: "ID" if (cell_of(i).split("_")[1] == "trtr" and cell_of(i).split("_")[2] in ("none", "id")) else "OOD"
+        S["iter"] = dict(n=len(It), all=rate(list(It.values())), ID=rate([r for i, r in It.items() if spl(i) == "ID"]), OOD=rate([r for i, r in It.items() if spl(i) == "OOD"]),
+                         fam={f: rate([r for r in It.values() if r["fam"] == f]) for f in ("reorientation", "reposition", "repose")}, vs_frozen=paired({i: It[i] for i in ids}, Fz))
+    O = S.get("official")
+    if O and O["n_ours"] >= 1075:
+        o, b, p = O["ours"], O["base"], O["paired"]; it = S["iter"]
+        it_txt = (f" After the freeze, on the user's request, development-guided improvement (value-guided proposal ranking + holding near the goal) was run once on the now-seen official matrix: {it['all']['k']}/{it['all']['n']} ({it['all']['pct']} %), ID {it['ID']['pct']} %, OOD {it['OOD']['pct']} %, paired vs the frozen controller {it['vs_frozen']['pts']} points [{it['vs_frozen']['ci'][0]}, {it['vs_frozen']['ci'][1]}] on {it['vs_frozen']['n']} trials{' (partial)' if it['n'] < 1075 else ''}; a seen-test-set result, reported separately." if it and it.get("vs_frozen") else "")
+        S["verdict_md"] = (f"**Both 80 % targets are missed.** Frozen 2.10b controller on the official matrix (1,075 valid trials): in-domain {o['ID']['micro']['k']}/{o['ID']['micro']['n']} ({o['ID']['micro']['pct']} %, macro {o['ID']['macro']} %), out-of-domain {o['OOD']['micro']['k']}/{o['OOD']['micro']['n']} ({o['OOD']['micro']['pct']} %, macro {o['OOD']['macro']} %); "
+                           f"level with the Phase 2.10 controller under the same protocol ({b['ID']['micro']['pct']} / {b['OOD']['micro']['pct']} %; paired {p['pts']} points [{p['ci'][0]}, {p['ci'][1]}]). Reposition is largely solved (about 87-90 %), repose is about 33 %; support-face changes are the bottleneck. "
+                           "**H1 (transfer-guided play) is not supported:** at equal budgets the geometry-aware transfer arm is not better than uniform play in world-model error on the new tools, only marginally better than its shuffled-atlas control. "
+                           "**H2 (play-learned reachability):** calibrated on held-out objects and better than goal distance at longer horizons; as an MPC proposal ranker it is +3.7 points [-0.7, +8.5] on 295 development trials and clearly better than distance ranking of the same pool, but it did not pass the pre-declared selection bar and is not in the frozen controller; as a play guide it is within seed noise. "
+                           "More scored proposals (48-192) and longer episodes (800) add at most a few points." + it_txt)
+        S["verdict_html"] = "<div class='box'>" + S["verdict_md"].replace("**", "") + "</div>"
     tmp = OUT.with_suffix(".tmp"); tmp.write_text(json.dumps(S, indent=1)); tmp.replace(OUT)
     for c, v in S["h2_dev"].items():
         print(c, v["n"], v["sr"]["all"]["pct"], v["vs_m0"], v["plan_ms"])
