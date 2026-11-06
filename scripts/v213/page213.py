@@ -126,6 +126,13 @@ def iteration_section():
     out.append("![iter](../../results/phase_2_13/figures/iter.png)\n")
     out.append(extra_summary("results/phase_2_13/summary_conf2.json", "Iteration confirmation (untouched seeds 31–33, all 27 contexts)", "Seeds never used for any decision; U, G0 and G0c on seeds 31–33, GS (not kept, reported as a null) on 31–32 only; same snapshot and 300-s cap as round 1."))
     out.append("![conf2](../../results/phase_2_13/figures/conf2.png)\n")
+    f = Path("results/phase_2_13/summary_pooled_iter.json")
+    if f.exists():
+        X = json.loads(f.read_text()); rows = ["| contrast | n pairs (seeds) | Δ distinct nodes | Δ tool-induced face changes | wins / ties / losses | Δ fixture-assisted | totals (variant vs baseline) |", "|---|---|---|---|---|---|---|"]
+        for k, v in X.items():
+            rows.append(f"| {k} | {v['n']} ({', '.join(v['seeds'])}) | {ci(v['nodes'])} | {ci(v['tool_tips'])} | {'/'.join(map(str, v['tool_tips_wins']))} | {ci(v['fixture_tips'])} | {v['totals']['tool_tips'][0]} vs {v['totals']['tool_tips'][1]} face changes; {v['totals']['nodes'][0]} vs {v['totals']['nodes'][1]} nodes |")
+        out.append("### Pooled over round 1 and the confirmation (post hoc, for precision only; the confirmation alone is the clean evidence)\n" + "\n".join(rows) + "\n")
+    out.append("### Verdict of the iteration\n**Exploration: yes, through one mechanism.** The state-aware choice of *which labelled branch to continue from* (novelty of the reached node, its geometric tipping ease, fixture proximity, settledness; ε = 0.2 random), on top of uniform proposals and a uniform labelled set (arm G0c), raises distinct reached states by about 14 % and tool-induced support-face changes by about 64 % at identical charged simulator ticks on untouched seeds (81 pairs, every interval excluding 0), on every seed. The graph-kernel labelled set, own-edge retries, mapped source edges and atlas proposals add nothing reliable on top of it. **Planning: no** — the face-change benchmark is physically capped (0 of 25 from flat starts for every controller). **Transfer: a small early-coverage effect only** (+0.33 nodes at 10 % of the budget), gone by half the budget. The pre-registered coverage null for G0 is most plausibly the 150-s scene-cap load confound (0 cut scenes in 1,405 here vs 5–13 % there) and is superseded for the coverage claim by these matched runs; the pre-registered face-change result stands.\n")
     return "\n".join(out)
 
 
@@ -323,9 +330,10 @@ CAP = {"hero": "The 27-context curriculum in order (G1, seed 1). Left: logged si
        "pair_A-3-i": "Same for the flat Wrigley box (object 3): no arm tips it from the flat rest.",
        "pair_B-1-ii": "Same for the banana tool on the low step (B-1-ii).",
        "pairconf": "Confirmation seeds: U, G0, G2n and G2 on the identical scene selected by the pre-declared rule (C-1-i, seed 21, scene 0: the first context where G2n had ≥ 3 more face changes than U in that session). A selected example, not a rate.",
+       "pairconf2": "Iteration confirmation (untouched seeds): U, G0, GS and G0c on the identical scene selected by the rule declared before the confirmation sessions were looked at (B-1-i, seed 31, scene 0: the first curriculum context where G0c had ≥ 2 more tool-induced face changes than U in that session). A selected example, not a rate.",
        "pairiter": "Iteration round 1 (development seeds 11–12): U, G0, GS and G0c on the identical scene selected by the pre-declared rule (first curriculum context of seed 11 in which GS reached ≥ 3 more distinct nodes than U in that session, scene 0). A selected example, not a rate.",
        "bridge": "Bridge-to-tip event selected by the frozen rule (first chosen continuation that raised the tipping ease by ≥ 0.5 or reached the fixture, followed by a tool-induced face change at the next decision), beside uniform play's branches from the same scene."}
-PLACE = {"## What is being tested": ["hero"], "## Play: coverage and rare events": ["pair_A-1-i", "pair_A-3-i", "pair_B-1-ii"], "## Method iteration": ["pairconf"], "## Post-hoc iteration round": ["pairiter"], "## Transfer: mapped edges": ["microscope"], "## Where the arms spend": ["bridge"]}
+PLACE = {"## What is being tested": ["hero"], "## Play: coverage and rare events": ["pair_A-1-i", "pair_A-3-i", "pair_B-1-ii"], "## Method iteration": ["pairconf"], "## Post-hoc iteration round": ["pairiter", "pairconf2"], "## Transfer: mapped edges": ["microscope"], "## Where the arms spend": ["bridge"]}
 
 
 def build_artifact(M):
