@@ -21,3 +21,4 @@
 - 15:09 Experiment 1 video selected by the DECISIONS-4 rule: T0-O2-iii 21 7 (seed 1, scene 0); render launched.
 - 15:13 Experiment 1 video rendered (T0-O2-iii seed 1 scene 0, 125 s, QA passed); page rebuilt.
 - 15:30 WM U and G0c fine-tunes complete (600 steps, ~56 min each); held-out WM error evaluation (c5w / U / G0c on the OOD U rollouts) launched; MPC smoke trial running.
+- 15:31 MPC smoke trial OK (M_G0c, library 4,571 edges, 54 s); MPC batch M_U + M_G0c on all 308 trials launched (queue bdex-q214_mpc, parallel 8, chunks of 3).
