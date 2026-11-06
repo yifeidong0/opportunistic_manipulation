@@ -28,3 +28,4 @@
 - 16:34 user: continue exploring the goal autonomously, wrap up by 23:59. Gn (novelty-only archive control, declared in the brief) launched on seeds 1–3 (DECISIONS 8).
 - 16:37 hourly: Gt 49/54, Gts 43/54 (four units crashed on a play-script edit, fixed and relaunched, see FAILURES); MPC M_U 262, M_Gg 106, M_G0c 1 of 308; Gn relaunched.
 - 17:07 Experiment 2 video selected by the DECISIONS-4 rule (scene 0 of seed 1 with >= 2 transferred candidates reaching a new node): T0-O0-i 4; render launched (panels G0c, Gt, Gts, U).
+- 17:08 Experiment 2 final (DECISIONS 9). MPC: M_U 308/308, M_Gg 254, M_G0c 91; ablation batch (M_none, M_G0c_shuf, M_cacheG0c_wmU, M_cacheGg_wmG0c, M_c5w on the 220 face + repose trials) queued behind the primaries (shared 8 units). Gn 9/54.
