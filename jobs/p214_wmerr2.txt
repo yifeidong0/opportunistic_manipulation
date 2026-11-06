@@ -1,0 +1,1 @@
+p214w_err2 6G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json OPLAY_DEVICE=cpu PYTHONPATH=src python scripts/v214/wm_err214.py --roots results/phase_2_14/wmdata/ood_U_s1 --wm c5w=results/oplay210/wm/c5w U=results/phase_2_14/wm/U G0c=results/phase_2_14/wm/G0c Gg=results/phase_2_14/wm/Gg --out results/phase_2_14/wm_err/ood.json --max-groups 600 --groups-per-scene 3
