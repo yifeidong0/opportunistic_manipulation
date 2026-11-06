@@ -41,3 +41,4 @@
 - 20:21 hourly: M_G0c seed 0 complete (308); ablations M_none 176/220, M_G0c_shuf 41; pilot-2 55/84; confirmation baselines G0c 10, U 8 of 54; load 23, slice 13.1 GB, 0 of 378 scenes wall-cut. Second planner seed relaunched for M_G0c / M_Gg with the same parallel limit as the ablations (no starvation).
 - 21:17 hourly: pilot-2 83/84; confirmation baselines G0c 26, U 25 of 54; ablations M_none 176/176, M_G0c_shuf 176/176, M_cacheG0c_wmU 19; second seed M_G0c_s1 308, M_Gg_s1 104; load 15, slice 9.7 GB.
 - 21:18 pilot-2 analysed (DECISIONS 15): Gv kept, Gf and Gt2 not; Gv / Gvs confirmation on seeds 21–23 launched (6 units).
+- 22:12 hourly: confirmation-2 G0c 41, U 42, Gv 13, Gvs 13 of 54 (expected ≈ 00:50); ablations M_cacheG0c_wmU 154/176, M_cacheGg_wmG0c and M_c5w pending (≈ 23:15); second seed M_Gg_s1 247/308; 19 units, load 20, slice 12.1 GB.
