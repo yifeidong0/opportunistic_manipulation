@@ -126,11 +126,11 @@ def wm_section():
         d = T[m].get(c, {}).get(str(t)) or T[m].get(c, {}).get(t)
         if not d:
             return "—"
-        comb = d.get("comb", d.get("combined", {})); return f"{comb.get('mean', float('nan')):.2f} (n={d.get('n', comb.get('n', '?'))})" if isinstance(comb, dict) else "—"
+        return f"{d['comb_mean']:.3f} (n={d['n']})" if "comb_mean" in d else "—"
     rows = ["| model | " + " | ".join(f"{c} @30" for c in cls) + " | all @10 | all @60 |", "|---|" + "---|" * (len(cls) + 2)]
     for m in models:
         rows.append(f"| {names[m]} | " + " | ".join(cell(m, c, 30) for c in cls) + f" | {cell(m, 'all', 10)} | {cell(m, 'all', 60)} |")
-    on = X.get("tip_onset", {}); on_rows = ["| model | tip onsets detected | median onset error (ticks) |", "|---|---|---|"] + [f"| {names.get(m, m)} | {v.get('detected', '—')} | {v.get('median_abs_err', v.get('median', '—'))} |" for m, v in on.items()] if on else []
+    on = X.get("tip_onset", {}); on_rows = ["| model | tip-onset record |", "|---|---|"] + [f"| {names.get(m, m)} | {json.dumps(v)[:160]} |" for m, v in on.items()] if isinstance(on, dict) and on else []
     return f"Free-running prediction error on {X['rollouts']} held-out labelled rollouts (seed-3 sessions of every arm; never in any training set), combined error = rotation / 30 deg + COM position / 3 cm (the task tolerances), mean over rollouts of each realised motion class (first match: tipped, fell back, slid, stayed) at 10 / 30 / 60 ticks; `arm:X` = rollouts produced by play arm X. Lower is better. Both fine-tunes used identical settings (c5w warm start, 600 steps, lr 2e-4, equal charged play budgets by design).\n\n" + "\n".join(rows) + ("\n\n" + "\n".join(on_rows) if on_rows else "") + "\n\n*Keys available in the record: " + ", ".join(sorted({c for m in models for c in T[m]})) + ".*"
 
 

@@ -30,3 +30,5 @@
 - 02:15 confirmation and MPC analysed → DECISIONS 11–12; pooled G0 − U over 134 pairs computed (`pooled213.py`); page regenerated.
 - 02:16 confirmation video (pairconf C-1-i seed 21) rendered; web copy of the short hero encoded (5.5 MB, crf 30) for the published page; artifact page mode added to `page213.py` (21 supporting files, 39 MB). Verdict drafted (`results/phase_2_13/verdict.json`), WM sentence pending.
 - 02:22 artifact published (version 1, before the WM table): https://claude.ai/artifact/5J7QZkaofaVn8X5FgbfDp9 — 21 supporting files (web hero 5.5 MB, microscope, three pairs, confirmation pair, bridge, 7 figures; 39 MB). QA gate on all 8 videos: 145 checks, 0 failures. Superseded test renders deleted.
+- 02:27 WM error evaluation written (`results/phase_2_13/wm_err/s3.json`, 1,895 rollouts, 303 groups); H4 not supported (FAILURES, DECISIONS 13). Last MPC queue empty.
+- 02:29 final RESULTS / page regenerated with the verdict and the WM table; artifact republished (version 2); all units stopped; phase closed 7 h 30 min before the deadline.

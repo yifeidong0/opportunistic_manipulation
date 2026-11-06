@@ -1,0 +1,7779 @@
+{
+ "n_sessions": 42,
+ "transfer": [],
+ "complete": 42,
+ "partial": 0,
+ "arms": {
+  "U": {
+   "sessions": 14,
+   "partial": 0,
+   "ticks": 72000,
+   "edges": 1193,
+   "nodes": 189,
+   "transitions": 119,
+   "tool_tips": 20,
+   "fixture_tips": 14,
+   "onsets": 38,
+   "passive_tips": 4,
+   "fixture_contacts": 571,
+   "decisions": 209,
+   "tippable_decisions": 164,
+   "touch_decisions": 84,
+   "mean_nodes": 13.5,
+   "mean_trans": 8.5,
+   "auc_nodes": 8.618,
+   "auc_trans": 5.486,
+   "nodes_per_1k": 2.827,
+   "trans_per_1k": 1.78,
+   "hi_force_per_1k": 207.5,
+   "first_tool_tip": [
+    null,
+    null,
+    3516,
+    null,
+    null,
+    null,
+    3141,
+    null,
+    3882,
+    null,
+    100,
+    null,
+    822,
+    2058
+   ],
+   "sessions_with_tool_tip": 6,
+   "sessions_with_fixture_tip": 3,
+   "mode_share": {
+    "no contact": 0.048,
+    "slide": 0.34,
+    "none": 0.312,
+    "fixture": 0.27,
+    "pivot": 0.013,
+    "tip": 0.017
+   },
+   "funnel": {
+    "proposed": 5128,
+    "walked": 4501,
+    "feasible": 3374,
+    "selected": 1577,
+    "executed": 1193
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 0,
+   "rss_peak_mb": 682,
+   "first_contact_cm": {
+    "arc": 4.39,
+    "brace": 4.72,
+    "cov": 2.92,
+    "drive": 4.77,
+    "geo": 4.17,
+    "pivot": 2.62,
+    "push": 4.71,
+    "rise": 4.73,
+    "slide": 4.7
+   },
+   "curve_nodes": [
+    3.07,
+    4.29,
+    5.0,
+    5.86,
+    6.57,
+    6.93,
+    7.36,
+    7.5,
+    8.0,
+    8.29,
+    8.86,
+    9.43,
+    9.5,
+    9.71,
+    10.29,
+    10.93,
+    11.93,
+    12.5,
+    12.86,
+    13.5
+   ],
+   "curve_trans": [
+    2.21,
+    3.0,
+    3.43,
+    3.86,
+    4.21,
+    4.57,
+    4.57,
+    4.64,
+    4.93,
+    5.21,
+    5.64,
+    5.86,
+    6.0,
+    6.14,
+    6.5,
+    6.86,
+    7.64,
+    7.86,
+    8.07,
+    8.5
+   ]
+  },
+  "G2": {
+   "sessions": 14,
+   "partial": 0,
+   "ticks": 72000,
+   "edges": 1152,
+   "nodes": 200,
+   "transitions": 135,
+   "tool_tips": 34,
+   "fixture_tips": 27,
+   "onsets": 60,
+   "passive_tips": 6,
+   "fixture_contacts": 608,
+   "decisions": 197,
+   "tippable_decisions": 156,
+   "touch_decisions": 85,
+   "mean_nodes": 14.29,
+   "mean_trans": 9.64,
+   "auc_nodes": 8.661,
+   "auc_trans": 5.807,
+   "nodes_per_1k": 2.964,
+   "trans_per_1k": 2.006,
+   "hi_force_per_1k": 206.6,
+   "first_tool_tip": [
+    8604,
+    null,
+    3575,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    45,
+    null,
+    2333,
+    null
+   ],
+   "sessions_with_tool_tip": 4,
+   "sessions_with_fixture_tip": 4,
+   "mode_share": {
+    "none": 0.32,
+    "slide": 0.272,
+    "fixture": 0.302,
+    "no contact": 0.07,
+    "tip": 0.03,
+    "pivot": 0.006
+   },
+   "funnel": {
+    "proposed": 5341,
+    "walked": 4478,
+    "feasible": 3301,
+    "selected": 1521,
+    "executed": 1152
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 56,
+     "instantiated": 38,
+     "ik": 29,
+     "executed": 16,
+     "same_mode": 7,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 12,
+     "instantiated": 11,
+     "ik": 9,
+     "executed": 3,
+     "same_mode": 1,
+     "face_change": 1
+    },
+    "same": {
+     "retrieved": 492,
+     "instantiated": 380,
+     "ik": 309,
+     "executed": 142,
+     "same_mode": 38,
+     "face_change": 3
+    }
+   },
+   "gmap_edges": 122,
+   "gmap_tips": 2,
+   "gown_edges": 87,
+   "rss_peak_mb": 579,
+   "first_contact_cm": {
+    "arc": 4.49,
+    "brace": 4.92,
+    "cov": 3.64,
+    "drive": 4.71,
+    "geo": 3.32,
+    "gmap": 2.65,
+    "gown": 4.83,
+    "pivot": 2.22,
+    "push": 4.8,
+    "rise": 4.71,
+    "slide": 4.72
+   },
+   "curve_nodes": [
+    3.29,
+    4.14,
+    4.43,
+    5.29,
+    6.0,
+    6.93,
+    7.21,
+    7.5,
+    7.71,
+    7.86,
+    8.43,
+    8.86,
+    9.43,
+    10.21,
+    11.14,
+    11.64,
+    12.21,
+    13.0,
+    13.64,
+    14.29
+   ],
+   "curve_trans": [
+    2.5,
+    3.14,
+    3.57,
+    3.79,
+    4.0,
+    4.5,
+    4.64,
+    4.79,
+    5.14,
+    5.21,
+    5.5,
+    6.07,
+    6.21,
+    6.79,
+    7.36,
+    7.71,
+    7.79,
+    8.5,
+    9.29,
+    9.64
+   ]
+  },
+  "G2n": {
+   "sessions": 14,
+   "partial": 0,
+   "ticks": 72000,
+   "edges": 1186,
+   "nodes": 218,
+   "transitions": 142,
+   "tool_tips": 36,
+   "fixture_tips": 30,
+   "onsets": 54,
+   "passive_tips": 3,
+   "fixture_contacts": 691,
+   "decisions": 209,
+   "tippable_decisions": 168,
+   "touch_decisions": 102,
+   "mean_nodes": 15.57,
+   "mean_trans": 10.14,
+   "auc_nodes": 9.507,
+   "auc_trans": 6.289,
+   "nodes_per_1k": 3.286,
+   "trans_per_1k": 2.131,
+   "hi_force_per_1k": 214.8,
+   "first_tool_tip": [
+    8604,
+    null,
+    2514,
+    null,
+    null,
+    1206,
+    null,
+    null,
+    null,
+    null,
+    38,
+    null,
+    null,
+    951
+   ],
+   "sessions_with_tool_tip": 5,
+   "sessions_with_fixture_tip": 4,
+   "mode_share": {
+    "none": 0.305,
+    "slide": 0.274,
+    "fixture": 0.332,
+    "no contact": 0.055,
+    "tip": 0.03,
+    "pivot": 0.003
+   },
+   "funnel": {
+    "proposed": 5415,
+    "walked": 4676,
+    "feasible": 3507,
+    "selected": 1617,
+    "executed": 1186
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 93,
+   "rss_peak_mb": 684,
+   "first_contact_cm": {
+    "arc": 4.39,
+    "brace": 4.85,
+    "cov": 4.54,
+    "drive": 4.79,
+    "geo": 2.96,
+    "gown": 4.52,
+    "pivot": 1.59,
+    "push": 5.05,
+    "rise": 4.79,
+    "slide": 4.72
+   },
+   "curve_nodes": [
+    3.5,
+    4.36,
+    5.21,
+    5.79,
+    6.21,
+    7.21,
+    7.86,
+    8.64,
+    8.71,
+    9.07,
+    9.79,
+    10.21,
+    10.43,
+    11.0,
+    11.71,
+    12.57,
+    13.36,
+    14.07,
+    14.86,
+    15.57
+   ],
+   "curve_trans": [
+    2.0,
+    2.93,
+    3.29,
+    3.57,
+    3.79,
+    4.71,
+    4.93,
+    5.5,
+    5.64,
+    6.0,
+    6.57,
+    7.07,
+    7.29,
+    7.5,
+    8.0,
+    8.71,
+    9.07,
+    9.29,
+    9.79,
+    10.14
+   ]
+  }
+ },
+ "paired": {
+  "G2-U": {
+   "n": 14,
+   "contexts": [
+    "A-1-i",
+    "A-1-ii",
+    "A-1-iii",
+    "A-2-i",
+    "A-3-i",
+    "B-1-i",
+    "C-1-i"
+   ],
+   "nodes": [
+    0.786,
+    -0.93,
+    2.5,
+    14
+   ],
+   "nodes_wins": [
+    8,
+    2,
+    4
+   ],
+   "transitions": [
+    1.143,
+    0.071,
+    2.357,
+    14
+   ],
+   "transitions_wins": [
+    8,
+    2,
+    4
+   ],
+   "tool_tips": [
+    1.0,
+    -0.357,
+    2.714,
+    14
+   ],
+   "tool_tips_wins": [
+    3,
+    7,
+    4
+   ],
+   "fixture_tips": [
+    0.929,
+    -0.071,
+    2.357,
+    14
+   ],
+   "fixture_tips_wins": [
+    3,
+    10,
+    1
+   ],
+   "onsets": [
+    1.571,
+    0.5,
+    2.929,
+    14
+   ],
+   "onsets_wins": [
+    8,
+    6,
+    0
+   ],
+   "auc_nodes": [
+    0.043,
+    -1.129,
+    1.182,
+    14
+   ],
+   "auc_nodes_wins": [
+    7,
+    0,
+    7
+   ],
+   "auc_trans": [
+    0.321,
+    -0.225,
+    0.939,
+    14
+   ],
+   "auc_trans_wins": [
+    7,
+    1,
+    6
+   ],
+   "tippable_decisions": [
+    -0.571,
+    -1.786,
+    0.357,
+    14
+   ],
+   "tippable_decisions_wins": [
+    4,
+    7,
+    3
+   ],
+   "fixture_contacts": [
+    2.643,
+    -3.643,
+    9.286,
+    14
+   ],
+   "fixture_contacts_wins": [
+    7,
+    0,
+    7
+   ],
+   "path_nodes": [
+    1.286,
+    0.0,
+    2.571,
+    14
+   ],
+   "path_nodes_wins": [
+    7,
+    3,
+    4
+   ],
+   "ticks_to_ref": [
+    142.857,
+    -542.857,
+    1043.571,
+    14
+   ],
+   "ticks_to_ref_wins": [
+    6,
+    1,
+    7
+   ],
+   "n_transfer": 12,
+   "nodes_transfer": [
+    0.5,
+    -1.5,
+    2.417,
+    12
+   ],
+   "transitions_transfer": [
+    0.917,
+    -0.333,
+    2.25,
+    12
+   ],
+   "tool_tips_transfer": [
+    0.5,
+    -0.5,
+    2.0,
+    12
+   ],
+   "auc_nodes_transfer": [
+    0.433,
+    -0.646,
+    1.508,
+    12
+   ]
+  },
+  "G2n-U": {
+   "n": 14,
+   "contexts": [
+    "A-1-i",
+    "A-1-ii",
+    "A-1-iii",
+    "A-2-i",
+    "A-3-i",
+    "B-1-i",
+    "C-1-i"
+   ],
+   "nodes": [
+    2.071,
+    0.5,
+    4.0,
+    14
+   ],
+   "nodes_wins": [
+    9,
+    3,
+    2
+   ],
+   "transitions": [
+    1.643,
+    0.429,
+    3.073,
+    14
+   ],
+   "transitions_wins": [
+    8,
+    3,
+    3
+   ],
+   "tool_tips": [
+    1.143,
+    -0.214,
+    2.929,
+    14
+   ],
+   "tool_tips_wins": [
+    5,
+    6,
+    3
+   ],
+   "fixture_tips": [
+    1.143,
+    -0.071,
+    2.714,
+    14
+   ],
+   "fixture_tips_wins": [
+    4,
+    8,
+    2
+   ],
+   "onsets": [
+    1.143,
+    -0.429,
+    2.786,
+    14
+   ],
+   "onsets_wins": [
+    8,
+    3,
+    3
+   ],
+   "auc_nodes": [
+    0.889,
+    -0.429,
+    2.379,
+    14
+   ],
+   "auc_nodes_wins": [
+    9,
+    0,
+    5
+   ],
+   "auc_trans": [
+    0.804,
+    0.025,
+    1.761,
+    14
+   ],
+   "auc_trans_wins": [
+    9,
+    0,
+    5
+   ],
+   "tippable_decisions": [
+    0.286,
+    -0.857,
+    1.429,
+    14
+   ],
+   "tippable_decisions_wins": [
+    4,
+    9,
+    1
+   ],
+   "fixture_contacts": [
+    8.571,
+    3.284,
+    13.786,
+    14
+   ],
+   "fixture_contacts_wins": [
+    10,
+    1,
+    3
+   ],
+   "path_nodes": [
+    2.429,
+    1.0,
+    3.93,
+    14
+   ],
+   "path_nodes_wins": [
+    10,
+    1,
+    3
+   ],
+   "ticks_to_ref": [
+    -285.714,
+    -1228.929,
+    828.571,
+    14
+   ],
+   "ticks_to_ref_wins": [
+    5,
+    0,
+    9
+   ],
+   "n_transfer": 12,
+   "nodes_transfer": [
+    2.0,
+    0.25,
+    4.333,
+    12
+   ],
+   "transitions_transfer": [
+    1.5,
+    0.083,
+    3.0,
+    12
+   ],
+   "tool_tips_transfer": [
+    0.667,
+    -0.5,
+    2.0,
+    12
+   ],
+   "auc_nodes_transfer": [
+    1.421,
+    0.246,
+    2.809,
+    12
+   ]
+  },
+  "G2-G2n": {
+   "n": 14,
+   "contexts": [
+    "A-1-i",
+    "A-1-ii",
+    "A-1-iii",
+    "A-2-i",
+    "A-3-i",
+    "B-1-i",
+    "C-1-i"
+   ],
+   "nodes": [
+    -1.286,
+    -3.859,
+    0.786,
+    14
+   ],
+   "nodes_wins": [
+    4,
+    5,
+    5
+   ],
+   "transitions": [
+    -0.5,
+    -1.929,
+    0.786,
+    14
+   ],
+   "transitions_wins": [
+    3,
+    7,
+    4
+   ],
+   "tool_tips": [
+    -0.143,
+    -1.571,
+    1.286,
+    14
+   ],
+   "tool_tips_wins": [
+    2,
+    10,
+    2
+   ],
+   "fixture_tips": [
+    -0.214,
+    -1.286,
+    0.643,
+    14
+   ],
+   "fixture_tips_wins": [
+    2,
+    10,
+    2
+   ],
+   "onsets": [
+    0.429,
+    -1.0,
+    1.786,
+    14
+   ],
+   "onsets_wins": [
+    5,
+    6,
+    3
+   ],
+   "auc_nodes": [
+    -0.846,
+    -2.314,
+    0.386,
+    14
+   ],
+   "auc_nodes_wins": [
+    4,
+    3,
+    7
+   ],
+   "auc_trans": [
+    -0.482,
+    -1.189,
+    0.132,
+    14
+   ],
+   "auc_trans_wins": [
+    4,
+    4,
+    6
+   ],
+   "tippable_decisions": [
+    -0.857,
+    -2.143,
+    0.071,
+    14
+   ],
+   "tippable_decisions_wins": [
+    1,
+    10,
+    3
+   ],
+   "fixture_contacts": [
+    -5.929,
+    -10.359,
+    -1.855,
+    14
+   ],
+   "fixture_contacts_wins": [
+    2,
+    2,
+    10
+   ],
+   "path_nodes": [
+    -1.143,
+    -2.286,
+    -0.214,
+    14
+   ],
+   "path_nodes_wins": [
+    2,
+    6,
+    6
+   ],
+   "ticks_to_ref": [
+    428.571,
+    -171.429,
+    985.714,
+    14
+   ],
+   "ticks_to_ref_wins": [
+    8,
+    2,
+    4
+   ],
+   "n_transfer": 12,
+   "nodes_transfer": [
+    -1.5,
+    -4.335,
+    0.833,
+    12
+   ],
+   "transitions_transfer": [
+    -0.583,
+    -2.25,
+    0.917,
+    12
+   ],
+   "tool_tips_transfer": [
+    -0.167,
+    -1.833,
+    1.417,
+    12
+   ],
+   "auc_nodes_transfer": [
+    -0.988,
+    -2.65,
+    0.383,
+    12
+   ]
+  }
+ },
+ "axes": {
+  "tool": {
+   "U": {
+    "n": 4,
+    "nodes": 11.5,
+    "transitions": 7.25,
+    "tool_tips": 0.5,
+    "fixture_tips": 0.25
+   },
+   "G2": {
+    "n": 4,
+    "nodes": 12.25,
+    "transitions": 7.75,
+    "tool_tips": 0.75,
+    "fixture_tips": 0.5
+   },
+   "G2n": {
+    "n": 4,
+    "nodes": 11.5,
+    "transitions": 7.5,
+    "tool_tips": 0.75,
+    "fixture_tips": 0.75
+   }
+  },
+  "object": {
+   "U": {
+    "n": 4,
+    "nodes": 11.0,
+    "transitions": 7.0,
+    "tool_tips": 3.25,
+    "fixture_tips": 3.0
+   },
+   "G2": {
+    "n": 4,
+    "nodes": 11.5,
+    "transitions": 8.0,
+    "tool_tips": 5.25,
+    "fixture_tips": 4.0
+   },
+   "G2n": {
+    "n": 4,
+    "nodes": 11.25,
+    "transitions": 8.25,
+    "tool_tips": 3.75,
+    "fixture_tips": 3.25
+   }
+  },
+  "fixture": {
+   "U": {
+    "n": 4,
+    "nodes": 13.25,
+    "transitions": 8.25,
+    "tool_tips": 1.25,
+    "fixture_tips": 0.25
+   },
+   "G2": {
+    "n": 4,
+    "nodes": 13.5,
+    "transitions": 9.5,
+    "tool_tips": 0.5,
+    "fixture_tips": 0.25
+   },
+   "G2n": {
+    "n": 4,
+    "nodes": 19.0,
+    "transitions": 11.25,
+    "tool_tips": 2.5,
+    "fixture_tips": 1.5
+   }
+  },
+  "anchor": {
+   "U": {
+    "n": 2,
+    "nodes": 23.0,
+    "transitions": 14.5,
+    "tool_tips": 0.0,
+    "fixture_tips": 0.0
+   },
+   "G2": {
+    "n": 2,
+    "nodes": 25.5,
+    "transitions": 17.0,
+    "tool_tips": 4.0,
+    "fixture_tips": 4.0
+   },
+   "G2n": {
+    "n": 2,
+    "nodes": 25.5,
+    "transitions": 17.0,
+    "tool_tips": 4.0,
+    "fixture_tips": 4.0
+   }
+  },
+  "later": {}
+ },
+ "anchor_determinism": {},
+ "sessions": {
+  "U|11|A-1-i": {
+   "arm": "U",
+   "seed": 11,
+   "ctx": "A-1-i",
+   "status": "COMPLETE",
+   "ticks": 12000,
+   "budget": 12000,
+   "edges": 195,
+   "nodes": 25,
+   "transitions": 17,
+   "path_nodes": 13,
+   "modes": {
+    "no contact": 20,
+    "slide": 37,
+    "none": 77,
+    "fixture": 60,
+    "pivot": 1
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 3,
+   "passive_tips": 2,
+   "fixture_contacts": 121,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 17.5,
+   "auc_trans": 11.3,
+   "nodes_per_1k": 2.083,
+   "trans_per_1k": 1.417,
+   "decisions": 30,
+   "tippable_decisions": 30,
+   "touch_decisions": 15,
+   "ease_mean": 1.459,
+   "hi_force_per_1k": 197.6,
+   "funnel": {
+    "proposed": 764,
+    "walked": 703,
+    "feasible": 512,
+    "selected": 240,
+    "executed": 195
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 0,
+   "cells": [
+    "+c1",
+    "+c2",
+    "-c0",
+    "-c1",
+    "-c2"
+   ],
+   "rss_peak_mb": 577,
+   "seconds": 728,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "drive": 4.96,
+    "slide": 4.61,
+    "cov": 2.03,
+    "geo": 2.03,
+    "rise": 4.7,
+    "arc": 4.24,
+    "pivot": 0.67,
+    "brace": 4.76
+   },
+   "first_contact_n": {
+    "drive": 12,
+    "slide": 3,
+    "cov": 35,
+    "geo": 45,
+    "rise": 21,
+    "arc": 35,
+    "pivot": 13,
+    "brace": 11
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 5400,
+   "ref_reached": true
+  },
+  "U|11|B-1-i": {
+   "arm": "U",
+   "seed": 11,
+   "ctx": "B-1-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 62,
+   "nodes": 15,
+   "transitions": 8,
+   "path_nodes": 7,
+   "modes": {
+    "slide": 19,
+    "fixture": 17,
+    "no contact": 2,
+    "none": 23,
+    "pivot": 1
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 0,
+   "passive_tips": 0,
+   "fixture_contacts": 37,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 9.05,
+   "auc_trans": 5.65,
+   "nodes_per_1k": 3.75,
+   "trans_per_1k": 2.0,
+   "decisions": 12,
+   "tippable_decisions": 12,
+   "touch_decisions": 8,
+   "ease_mean": 1.087,
+   "hi_force_per_1k": 285.2,
+   "funnel": {
+    "proposed": 324,
+    "walked": 298,
+    "feasible": 198,
+    "selected": 94,
+    "executed": 62
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 0,
+   "cells": [
+    "+c2",
+    "-c2"
+   ],
+   "rss_peak_mb": 682,
+   "seconds": 326,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "drive": 4.99,
+    "geo": 3.96,
+    "arc": 3.57,
+    "slide": 6.34,
+    "pivot": 2.97,
+    "brace": 3.07,
+    "cov": 3.44,
+    "rise": 6.6
+   },
+   "first_contact_n": {
+    "drive": 5,
+    "geo": 15,
+    "arc": 21,
+    "slide": 2,
+    "pivot": 5,
+    "brace": 1,
+    "cov": 8,
+    "rise": 3
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 3200,
+   "ref_reached": true
+  },
+  "U|11|C-1-i": {
+   "arm": "U",
+   "seed": 11,
+   "ctx": "C-1-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 57,
+   "nodes": 12,
+   "transitions": 9,
+   "path_nodes": 5,
+   "modes": {
+    "slide": 15,
+    "none": 24,
+    "fixture": 11,
+    "no contact": 1,
+    "pivot": 5,
+    "tip": 1
+   },
+   "tool_tips": 1,
+   "fixture_tips": 0,
+   "onsets": 1,
+   "passive_tips": 0,
+   "fixture_contacts": 21,
+   "first_tool_tip": 3516,
+   "first_fixture_tip": null,
+   "auc_nodes": 5.3,
+   "auc_trans": 4.3,
+   "nodes_per_1k": 3.0,
+   "trans_per_1k": 2.25,
+   "decisions": 11,
+   "tippable_decisions": 11,
+   "touch_decisions": 6,
+   "ease_mean": 1.493,
+   "hi_force_per_1k": 299.0,
+   "funnel": {
+    "proposed": 292,
+    "walked": 257,
+    "feasible": 193,
+    "selected": 82,
+    "executed": 57
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 0,
+   "cells": [
+    "+c1",
+    "-c0",
+    "-c2"
+   ],
+   "rss_peak_mb": 575,
+   "seconds": 326,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "arc": 4.43,
+    "geo": 4.58,
+    "pivot": 4.15,
+    "slide": 5.48,
+    "drive": 5.36,
+    "rise": 5.29
+   },
+   "first_contact_n": {
+    "arc": 26,
+    "geo": 13,
+    "pivot": 7,
+    "slide": 3,
+    "drive": 6,
+    "rise": 1
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 4000,
+   "ref_reached": true
+  },
+  "U|11|A-2-i": {
+   "arm": "U",
+   "seed": 11,
+   "ctx": "A-2-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 66,
+   "nodes": 8,
+   "transitions": 5,
+   "path_nodes": 7,
+   "modes": {
+    "slide": 26,
+    "none": 21,
+    "no contact": 8,
+    "pivot": 1,
+    "fixture": 10
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 0,
+   "passive_tips": 0,
+   "fixture_contacts": 18,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 5.8,
+   "auc_trans": 4.25,
+   "nodes_per_1k": 2.0,
+   "trans_per_1k": 1.25,
+   "decisions": 12,
+   "tippable_decisions": 0,
+   "touch_decisions": 5,
+   "ease_mean": 0.554,
+   "hi_force_per_1k": 210.8,
+   "funnel": {
+    "proposed": 310,
+    "walked": 253,
+    "feasible": 207,
+    "selected": 91,
+    "executed": 66
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 0,
+   "cells": [
+    "-c2"
+   ],
+   "rss_peak_mb": 574,
+   "seconds": 235,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "rise": 4.57,
+    "arc": 4.43,
+    "geo": 1.35,
+    "drive": 3.85,
+    "push": 4.78,
+    "cov": 0.97
+   },
+   "first_contact_n": {
+    "rise": 4,
+    "arc": 35,
+    "geo": 5,
+    "drive": 3,
+    "push": 4,
+    "cov": 7
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 2400,
+   "ref_reached": true
+  },
+  "U|11|A-3-i": {
+   "arm": "U",
+   "seed": 11,
+   "ctx": "A-3-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 59,
+   "nodes": 6,
+   "transitions": 7,
+   "path_nodes": 4,
+   "modes": {
+    "none": 40,
+    "fixture": 11,
+    "slide": 6,
+    "no contact": 2
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 0,
+   "passive_tips": 0,
+   "fixture_contacts": 39,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 3.65,
+   "auc_trans": 3.85,
+   "nodes_per_1k": 1.5,
+   "trans_per_1k": 1.75,
+   "decisions": 12,
+   "tippable_decisions": 0,
+   "touch_decisions": 8,
+   "ease_mean": 0.304,
+   "hi_force_per_1k": 251.8,
+   "funnel": {
+    "proposed": 263,
+    "walked": 230,
+    "feasible": 196,
+    "selected": 96,
+    "executed": 59
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 0,
+   "cells": [
+    "+c2",
+    "-c2"
+   ],
+   "rss_peak_mb": 575,
+   "seconds": 244,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "cov": 0.89,
+    "geo": 0.85,
+    "pivot": 0.94
+   },
+   "first_contact_n": {
+    "cov": 16,
+    "geo": 22,
+    "pivot": 19
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 3400,
+   "ref_reached": true
+  },
+  "U|11|A-1-ii": {
+   "arm": "U",
+   "seed": 11,
+   "ctx": "A-1-ii",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 68,
+   "nodes": 15,
+   "transitions": 9,
+   "path_nodes": 9,
+   "modes": {
+    "none": 13,
+    "slide": 27,
+    "pivot": 1,
+    "fixture": 25,
+    "no contact": 2
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 4,
+   "passive_tips": 0,
+   "fixture_contacts": 25,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 8.15,
+   "auc_trans": 5.4,
+   "nodes_per_1k": 3.75,
+   "trans_per_1k": 2.25,
+   "decisions": 12,
+   "tippable_decisions": 12,
+   "touch_decisions": 5,
+   "ease_mean": 1.176,
+   "hi_force_per_1k": 190.2,
+   "funnel": {
+    "proposed": 322,
+    "walked": 263,
+    "feasible": 207,
+    "selected": 94,
+    "executed": 68
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 0,
+   "cells": [
+    "+c2",
+    "-c1"
+   ],
+   "rss_peak_mb": 574,
+   "seconds": 216,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "arc": 4.47,
+    "geo": 4.52,
+    "drive": 4.35,
+    "push": 4.86,
+    "cov": 2.18,
+    "rise": 4.66,
+    "slide": 4.81,
+    "pivot": 0.92,
+    "brace": 4.38
+   },
+   "first_contact_n": {
+    "arc": 13,
+    "geo": 20,
+    "drive": 6,
+    "push": 6,
+    "cov": 7,
+    "rise": 6,
+    "slide": 3,
+    "pivot": 3,
+    "brace": 2
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 3600,
+   "ref_reached": true
+  },
+  "U|11|A-1-iii": {
+   "arm": "U",
+   "seed": 11,
+   "ctx": "A-1-iii",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 85,
+   "nodes": 12,
+   "transitions": 9,
+   "path_nodes": 5,
+   "modes": {
+    "slide": 61,
+    "none": 16,
+    "no contact": 2,
+    "pivot": 2,
+    "fixture": 3,
+    "tip": 1
+   },
+   "tool_tips": 1,
+   "fixture_tips": 0,
+   "onsets": 3,
+   "passive_tips": 0,
+   "fixture_contacts": 3,
+   "first_tool_tip": 3141,
+   "first_fixture_tip": null,
+   "auc_nodes": 6.75,
+   "auc_trans": 5.0,
+   "nodes_per_1k": 3.0,
+   "trans_per_1k": 2.25,
+   "decisions": 12,
+   "tippable_decisions": 12,
+   "touch_decisions": 0,
+   "ease_mean": 1.23,
+   "hi_force_per_1k": 107.0,
+   "funnel": {
+    "proposed": 315,
+    "walked": 292,
+    "feasible": 186,
+    "selected": 88,
+    "executed": 85
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 0,
+   "cells": [
+    "-c1",
+    "-c2"
+   ],
+   "rss_peak_mb": 574,
+   "seconds": 153,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "arc": 4.39,
+    "geo": 4.16,
+    "cov": 2.39,
+    "slide": 4.76,
+    "rise": 4.76
+   },
+   "first_contact_n": {
+    "arc": 36,
+    "geo": 13,
+    "cov": 15,
+    "slide": 8,
+    "rise": 11
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 3200,
+   "ref_reached": true
+  },
+  "U|12|A-1-i": {
+   "arm": "U",
+   "seed": 12,
+   "ctx": "A-1-i",
+   "status": "COMPLETE",
+   "ticks": 12000,
+   "budget": 12000,
+   "edges": 199,
+   "nodes": 21,
+   "transitions": 12,
+   "path_nodes": 14,
+   "modes": {
+    "none": 64,
+    "slide": 46,
+    "fixture": 79,
+    "no contact": 10
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 1,
+   "passive_tips": 1,
+   "fixture_contacts": 134,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 17.15,
+   "auc_trans": 9.25,
+   "nodes_per_1k": 1.75,
+   "trans_per_1k": 1.0,
+   "decisions": 29,
+   "tippable_decisions": 29,
+   "touch_decisions": 16,
+   "ease_mean": 1.106,
+   "hi_force_per_1k": 221.9,
+   "funnel": {
+    "proposed": 773,
+    "walked": 655,
+    "feasible": 508,
+    "selected": 232,
+    "executed": 199
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 0,
+   "cells": [
+    "+c1",
+    "+c2",
+    "-c2"
+   ],
+   "rss_peak_mb": 575,
+   "seconds": 699,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "cov": 4.53,
+    "arc": 4.37,
+    "rise": 4.67,
+    "slide": 4.63,
+    "drive": 4.51,
+    "geo": 4.6,
+    "pivot": 0.97,
+    "brace": 4.68,
+    "push": 4.78
+   },
+   "first_contact_n": {
+    "cov": 22,
+    "arc": 50,
+    "rise": 15,
+    "slide": 6,
+    "drive": 12,
+    "geo": 54,
+    "pivot": 11,
+    "brace": 11,
+    "push": 8
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 5400,
+   "ref_reached": true
+  },
+  "U|12|B-1-i": {
+   "arm": "U",
+   "seed": 12,
+   "ctx": "B-1-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 56,
+   "nodes": 14,
+   "transitions": 8,
+   "path_nodes": 6,
+   "modes": {
+    "slide": 19,
+    "fixture": 21,
+    "none": 13,
+    "no contact": 2,
+    "tip": 1
+   },
+   "tool_tips": 1,
+   "fixture_tips": 1,
+   "onsets": 1,
+   "passive_tips": 0,
+   "fixture_contacts": 30,
+   "first_tool_tip": 3882,
+   "first_fixture_tip": 3882,
+   "auc_nodes": 9.05,
+   "auc_trans": 4.25,
+   "nodes_per_1k": 3.5,
+   "trans_per_1k": 2.0,
+   "decisions": 11,
+   "tippable_decisions": 11,
+   "touch_decisions": 6,
+   "ease_mean": 1.18,
+   "hi_force_per_1k": 239.0,
+   "funnel": {
+    "proposed": 293,
+    "walked": 248,
+    "feasible": 213,
+    "selected": 88,
+    "executed": 56
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 0,
+   "cells": [
+    "-c1",
+    "-c2"
+   ],
+   "rss_peak_mb": 574,
+   "seconds": 319,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "arc": 5.22,
+    "geo": 5.27,
+    "pivot": 3.63,
+    "brace": 6.47,
+    "rise": 6.03,
+    "push": 3.19
+   },
+   "first_contact_n": {
+    "arc": 18,
+    "geo": 16,
+    "pivot": 10,
+    "brace": 5,
+    "rise": 3,
+    "push": 2
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 3600,
+   "ref_reached": true
+  },
+  "U|12|C-1-i": {
+   "arm": "U",
+   "seed": 12,
+   "ctx": "C-1-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 49,
+   "nodes": 5,
+   "transitions": 4,
+   "path_nodes": 4,
+   "modes": {
+    "fixture": 13,
+    "none": 31,
+    "no contact": 4,
+    "slide": 1
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 0,
+   "passive_tips": 0,
+   "fixture_contacts": 46,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 3.1,
+   "auc_trans": 2.8,
+   "nodes_per_1k": 1.25,
+   "trans_per_1k": 1.0,
+   "decisions": 11,
+   "tippable_decisions": 11,
+   "touch_decisions": 5,
+   "ease_mean": 1.133,
+   "hi_force_per_1k": 325.2,
+   "funnel": {
+    "proposed": 175,
+    "walked": 155,
+    "feasible": 140,
+    "selected": 79,
+    "executed": 49
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 0,
+   "cells": [
+    "+c2"
+   ],
+   "rss_peak_mb": 576,
+   "seconds": 229,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "arc": 4.06,
+    "geo": 4.36,
+    "rise": 7.41,
+    "pivot": 4.22,
+    "brace": 6.89,
+    "slide": 6.47,
+    "cov": 7.05
+   },
+   "first_contact_n": {
+    "arc": 4,
+    "geo": 9,
+    "rise": 3,
+    "pivot": 18,
+    "brace": 8,
+    "slide": 2,
+    "cov": 1
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 4000,
+   "ref_reached": true
+  },
+  "U|12|A-2-i": {
+   "arm": "U",
+   "seed": 12,
+   "ctx": "A-2-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 63,
+   "nodes": 21,
+   "transitions": 13,
+   "path_nodes": 5,
+   "modes": {
+    "none": 10,
+    "tip": 13,
+    "slide": 15,
+    "fixture": 24,
+    "no contact": 1
+   },
+   "tool_tips": 13,
+   "fixture_tips": 12,
+   "onsets": 13,
+   "passive_tips": 0,
+   "fixture_contacts": 40,
+   "first_tool_tip": 100,
+   "first_fixture_tip": 100,
+   "auc_nodes": 11.7,
+   "auc_trans": 8.4,
+   "nodes_per_1k": 5.25,
+   "trans_per_1k": 3.25,
+   "decisions": 12,
+   "tippable_decisions": 6,
+   "touch_decisions": 0,
+   "ease_mean": 16.785,
+   "hi_force_per_1k": 166.5,
+   "funnel": {
+    "proposed": 241,
+    "walked": 220,
+    "feasible": 168,
+    "selected": 83,
+    "executed": 63
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 0,
+   "cells": [
+    "+c0-c1+c2",
+    "+c1+c2",
+    "+c2",
+    "-c0",
+    "-c0+c2",
+    "-c2"
+   ],
+   "rss_peak_mb": 575,
+   "seconds": 190,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "arc": 4.69,
+    "rise": 4.69,
+    "brace": 4.67,
+    "pivot": 3.44,
+    "cov": 4.07,
+    "slide": 3.84,
+    "geo": 4.02,
+    "drive": 4.97
+   },
+   "first_contact_n": {
+    "arc": 4,
+    "rise": 6,
+    "brace": 6,
+    "pivot": 8,
+    "cov": 24,
+    "slide": 4,
+    "geo": 6,
+    "drive": 4
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 3400,
+   "ref_reached": true
+  },
+  "U|12|A-3-i": {
+   "arm": "U",
+   "seed": 12,
+   "ctx": "A-3-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 60,
+   "nodes": 9,
+   "transitions": 3,
+   "path_nodes": 6,
+   "modes": {
+    "slide": 30,
+    "fixture": 16,
+    "none": 14
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 0,
+   "passive_tips": 0,
+   "fixture_contacts": 20,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 7.75,
+   "auc_trans": 2.95,
+   "nodes_per_1k": 2.25,
+   "trans_per_1k": 0.75,
+   "decisions": 15,
+   "tippable_decisions": 0,
+   "touch_decisions": 4,
+   "ease_mean": 0.31,
+   "hi_force_per_1k": 243.0,
+   "funnel": {
+    "proposed": 350,
+    "walked": 308,
+    "feasible": 210,
+    "selected": 98,
+    "executed": 60
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 0,
+   "cells": [
+    "-c2"
+   ],
+   "rss_peak_mb": 574,
+   "seconds": 280,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "arc": 3.67,
+    "geo": 0.94,
+    "drive": 4.25
+   },
+   "first_contact_n": {
+    "arc": 21,
+    "geo": 37,
+    "drive": 2
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 1400,
+   "ref_reached": true
+  },
+  "U|12|A-1-ii": {
+   "arm": "U",
+   "seed": 12,
+   "ctx": "A-1-ii",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 72,
+   "nodes": 16,
+   "transitions": 9,
+   "path_nodes": 9,
+   "modes": {
+    "fixture": 25,
+    "none": 17,
+    "slide": 26,
+    "tip": 3,
+    "no contact": 1
+   },
+   "tool_tips": 3,
+   "fixture_tips": 1,
+   "onsets": 9,
+   "passive_tips": 0,
+   "fixture_contacts": 30,
+   "first_tool_tip": 822,
+   "first_fixture_tip": 822,
+   "auc_nodes": 10.3,
+   "auc_trans": 5.35,
+   "nodes_per_1k": 4.0,
+   "trans_per_1k": 2.25,
+   "decisions": 12,
+   "tippable_decisions": 12,
+   "touch_decisions": 4,
+   "ease_mean": 1.96,
+   "hi_force_per_1k": 84.8,
+   "funnel": {
+    "proposed": 317,
+    "walked": 272,
+    "feasible": 206,
+    "selected": 90,
+    "executed": 72
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 0,
+   "cells": [
+    "+c2",
+    "-c1",
+    "-c2"
+   ],
+   "rss_peak_mb": 573,
+   "seconds": 177,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "drive": 4.7,
+    "geo": 4.44,
+    "push": 4.63,
+    "arc": 3.28,
+    "rise": 4.79,
+    "slide": 4.61,
+    "brace": 5.12,
+    "pivot": 2.26
+   },
+   "first_contact_n": {
+    "drive": 8,
+    "geo": 14,
+    "push": 2,
+    "arc": 26,
+    "rise": 11,
+    "slide": 2,
+    "brace": 2,
+    "pivot": 6
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 2400,
+   "ref_reached": true
+  },
+  "U|12|A-1-iii": {
+   "arm": "U",
+   "seed": 12,
+   "ctx": "A-1-iii",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 102,
+   "nodes": 10,
+   "transitions": 6,
+   "path_nodes": 5,
+   "modes": {
+    "slide": 78,
+    "pivot": 5,
+    "none": 9,
+    "tip": 1,
+    "no contact": 2,
+    "fixture": 7
+   },
+   "tool_tips": 1,
+   "fixture_tips": 0,
+   "onsets": 3,
+   "passive_tips": 1,
+   "fixture_contacts": 7,
+   "first_tool_tip": 2058,
+   "first_fixture_tip": null,
+   "auc_nodes": 5.4,
+   "auc_trans": 4.05,
+   "nodes_per_1k": 2.5,
+   "trans_per_1k": 1.5,
+   "decisions": 18,
+   "tippable_decisions": 18,
+   "touch_decisions": 2,
+   "ease_mean": 1.169,
+   "hi_force_per_1k": 83.2,
+   "funnel": {
+    "proposed": 389,
+    "walked": 347,
+    "feasible": 230,
+    "selected": 122,
+    "executed": 102
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 0,
+   "cells": [
+    "+c1",
+    "-c2"
+   ],
+   "rss_peak_mb": 571,
+   "seconds": 239,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "slide": 4.63,
+    "drive": 4.83,
+    "rise": 4.65,
+    "arc": 4.47,
+    "geo": 4.17,
+    "cov": 3.47,
+    "push": 3.62
+   },
+   "first_contact_n": {
+    "slide": 15,
+    "drive": 15,
+    "rise": 11,
+    "arc": 24,
+    "geo": 18,
+    "cov": 15,
+    "push": 2
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 3400,
+   "ref_reached": true
+  },
+  "G2|11|A-1-i": {
+   "arm": "G2",
+   "seed": 11,
+   "ctx": "A-1-i",
+   "status": "COMPLETE",
+   "ticks": 12000,
+   "budget": 12000,
+   "edges": 201,
+   "nodes": 27,
+   "transitions": 21,
+   "path_nodes": 17,
+   "modes": {
+    "none": 69,
+    "slide": 34,
+    "fixture": 72,
+    "no contact": 17,
+    "tip": 8,
+    "pivot": 1
+   },
+   "tool_tips": 8,
+   "fixture_tips": 8,
+   "onsets": 8,
+   "passive_tips": 0,
+   "fixture_contacts": 147,
+   "first_tool_tip": 8604,
+   "first_fixture_tip": 8604,
+   "auc_nodes": 13.1,
+   "auc_trans": 10.4,
+   "nodes_per_1k": 2.25,
+   "trans_per_1k": 1.75,
+   "decisions": 30,
+   "tippable_decisions": 30,
+   "touch_decisions": 18,
+   "ease_mean": 2.956,
+   "hi_force_per_1k": 201.0,
+   "funnel": {
+    "proposed": 777,
+    "walked": 708,
+    "feasible": 491,
+    "selected": 236,
+    "executed": 201
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 17,
+   "cells": [
+    "+c1",
+    "-c0",
+    "-c0+c1",
+    "-c1",
+    "-c2"
+   ],
+   "rss_peak_mb": 576,
+   "seconds": 666,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "drive": 4.79,
+    "slide": 4.72,
+    "cov": 4.6,
+    "gown": 4.57,
+    "pivot": 1.11,
+    "brace": 4.74,
+    "rise": 4.81,
+    "geo": 1.13,
+    "arc": 4.82,
+    "push": 4.8
+   },
+   "first_contact_n": {
+    "drive": 20,
+    "slide": 16,
+    "cov": 30,
+    "gown": 14,
+    "pivot": 16,
+    "brace": 19,
+    "rise": 19,
+    "geo": 31,
+    "arc": 17,
+    "push": 2
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 10200,
+   "ref_reached": true
+  },
+  "G2|11|B-1-i": {
+   "arm": "G2",
+   "seed": 11,
+   "ctx": "B-1-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 56,
+   "nodes": 11,
+   "transitions": 7,
+   "path_nodes": 7,
+   "modes": {
+    "fixture": 18,
+    "none": 21,
+    "slide": 8,
+    "no contact": 9
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 0,
+   "passive_tips": 0,
+   "fixture_contacts": 33,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 6.65,
+   "auc_trans": 4.35,
+   "nodes_per_1k": 2.75,
+   "trans_per_1k": 1.75,
+   "decisions": 12,
+   "tippable_decisions": 12,
+   "touch_decisions": 8,
+   "ease_mean": 1.675,
+   "hi_force_per_1k": 252.0,
+   "funnel": {
+    "proposed": 331,
+    "walked": 281,
+    "feasible": 215,
+    "selected": 96,
+    "executed": 56
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 24,
+     "instantiated": 13,
+     "ik": 13,
+     "executed": 9,
+     "same_mode": 6,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 24,
+     "instantiated": 16,
+     "ik": 12,
+     "executed": 2,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 9,
+   "gmap_tips": 0,
+   "gown_edges": 1,
+   "cells": [
+    "+c2",
+    "-c2"
+   ],
+   "rss_peak_mb": 577,
+   "seconds": 317,
+   "library": [
+    {
+     "ctx": "A-1-i",
+     "edges": 236,
+     "dist": 1.376,
+     "w": 0.253
+    }
+   ],
+   "nearest_dist": 1.376,
+   "first_contact_cm": {
+    "gmap": 5.78,
+    "drive": 4.99,
+    "pivot": 2.5,
+    "brace": 6.58,
+    "gown": 8.05,
+    "arc": 4.49,
+    "geo": 3.59,
+    "cov": 2.97,
+    "rise": 7.15
+   },
+   "first_contact_n": {
+    "gmap": 9,
+    "drive": 5,
+    "pivot": 4,
+    "brace": 1,
+    "gown": 1,
+    "arc": 9,
+    "geo": 10,
+    "cov": 6,
+    "rise": 2
+   },
+   "mapped_total": {
+    "retrieved": 48,
+    "instantiated": 29,
+    "ik": 25,
+    "executed": 11,
+    "same_mode": 6,
+    "face_change": 0
+   },
+   "ticks_to_ref": 4000,
+   "ref_reached": false
+  },
+  "G2|11|C-1-i": {
+   "arm": "G2",
+   "seed": 11,
+   "ctx": "C-1-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 56,
+   "nodes": 16,
+   "transitions": 13,
+   "path_nodes": 10,
+   "modes": {
+    "slide": 11,
+    "none": 23,
+    "fixture": 13,
+    "no contact": 4,
+    "pivot": 2,
+    "tip": 3
+   },
+   "tool_tips": 3,
+   "fixture_tips": 2,
+   "onsets": 3,
+   "passive_tips": 0,
+   "fixture_contacts": 25,
+   "first_tool_tip": 3575,
+   "first_fixture_tip": 3634,
+   "auc_nodes": 6.05,
+   "auc_trans": 4.45,
+   "nodes_per_1k": 4.0,
+   "trans_per_1k": 3.25,
+   "decisions": 12,
+   "tippable_decisions": 12,
+   "touch_decisions": 4,
+   "ease_mean": 5.269,
+   "hi_force_per_1k": 247.2,
+   "funnel": {
+    "proposed": 325,
+    "walked": 276,
+    "feasible": 200,
+    "selected": 93,
+    "executed": 56
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 8,
+     "instantiated": 8,
+     "ik": 5,
+     "executed": 1,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 40,
+     "instantiated": 27,
+     "ik": 22,
+     "executed": 14,
+     "same_mode": 5,
+     "face_change": 1
+    }
+   },
+   "gmap_edges": 9,
+   "gmap_tips": 1,
+   "gown_edges": 5,
+   "cells": [
+    "+c1",
+    "+c2",
+    "-c0",
+    "-c0-c1",
+    "-c0-c1+c2",
+    "-c2"
+   ],
+   "rss_peak_mb": 577,
+   "seconds": 319,
+   "library": [
+    {
+     "ctx": "A-1-i",
+     "edges": 236,
+     "dist": 2.326,
+     "w": 0.098
+    },
+    {
+     "ctx": "B-1-i",
+     "edges": 96,
+     "dist": 1.402,
+     "w": 0.246
+    }
+   ],
+   "nearest_dist": 1.402,
+   "first_contact_cm": {
+    "arc": 4.94,
+    "gmap": 4.97,
+    "cov": 3.66,
+    "gown": 4.48,
+    "geo": 4.32,
+    "drive": 6.54
+   },
+   "first_contact_n": {
+    "arc": 18,
+    "gmap": 8,
+    "cov": 12,
+    "gown": 5,
+    "geo": 7,
+    "drive": 2
+   },
+   "mapped_total": {
+    "retrieved": 48,
+    "instantiated": 35,
+    "ik": 27,
+    "executed": 15,
+    "same_mode": 5,
+    "face_change": 1
+   },
+   "ticks_to_ref": 3600,
+   "ref_reached": true
+  },
+  "G2|11|A-2-i": {
+   "arm": "G2",
+   "seed": 11,
+   "ctx": "A-2-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 56,
+   "nodes": 7,
+   "transitions": 4,
+   "path_nodes": 5,
+   "modes": {
+    "no contact": 11,
+    "none": 22,
+    "slide": 10,
+    "fixture": 13
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 0,
+   "passive_tips": 0,
+   "fixture_contacts": 29,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 6.05,
+   "auc_trans": 3.75,
+   "nodes_per_1k": 1.75,
+   "trans_per_1k": 1.0,
+   "decisions": 11,
+   "tippable_decisions": 0,
+   "touch_decisions": 6,
+   "ease_mean": 0.554,
+   "hi_force_per_1k": 223.5,
+   "funnel": {
+    "proposed": 297,
+    "walked": 239,
+    "feasible": 203,
+    "selected": 88,
+    "executed": 56
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 44,
+     "instantiated": 38,
+     "ik": 33,
+     "executed": 12,
+     "same_mode": 2,
+     "face_change": 1
+    }
+   },
+   "gmap_edges": 7,
+   "gmap_tips": 0,
+   "gown_edges": 3,
+   "cells": [
+    "-c2"
+   ],
+   "rss_peak_mb": 578,
+   "seconds": 320,
+   "library": [
+    {
+     "ctx": "A-1-i",
+     "edges": 236,
+     "dist": 0.565,
+     "w": 0.568
+    },
+    {
+     "ctx": "B-1-i",
+     "edges": 96,
+     "dist": 1.941,
+     "w": 0.144
+    },
+    {
+     "ctx": "C-1-i",
+     "edges": 93,
+     "dist": 2.89,
+     "w": 0.056
+    }
+   ],
+   "nearest_dist": 0.565,
+   "first_contact_cm": {
+    "arc": 1.06,
+    "rise": 4.61,
+    "cov": 0.91,
+    "gmap": 1.91,
+    "pivot": 0.66,
+    "brace": 4.89,
+    "gown": 4.82,
+    "geo": 0.73
+   },
+   "first_contact_n": {
+    "arc": 12,
+    "rise": 2,
+    "cov": 16,
+    "gmap": 5,
+    "pivot": 2,
+    "brace": 4,
+    "gown": 3,
+    "geo": 1
+   },
+   "mapped_total": {
+    "retrieved": 44,
+    "instantiated": 38,
+    "ik": 33,
+    "executed": 12,
+    "same_mode": 2,
+    "face_change": 1
+   },
+   "ticks_to_ref": 1600,
+   "ref_reached": true
+  },
+  "G2|11|A-3-i": {
+   "arm": "G2",
+   "seed": 11,
+   "ctx": "A-3-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 57,
+   "nodes": 7,
+   "transitions": 7,
+   "path_nodes": 6,
+   "modes": {
+    "none": 28,
+    "fixture": 16,
+    "slide": 12,
+    "no contact": 1
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 0,
+   "passive_tips": 0,
+   "fixture_contacts": 32,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 4.25,
+   "auc_trans": 3.85,
+   "nodes_per_1k": 1.75,
+   "trans_per_1k": 1.75,
+   "decisions": 12,
+   "tippable_decisions": 0,
+   "touch_decisions": 8,
+   "ease_mean": 0.303,
+   "hi_force_per_1k": 285.2,
+   "funnel": {
+    "proposed": 286,
+    "walked": 236,
+    "feasible": 208,
+    "selected": 91,
+    "executed": 57
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 48,
+     "instantiated": 37,
+     "ik": 33,
+     "executed": 19,
+     "same_mode": 6,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 13,
+   "gmap_tips": 0,
+   "gown_edges": 3,
+   "cells": [
+    "+c2",
+    "-c2"
+   ],
+   "rss_peak_mb": 579,
+   "seconds": 265,
+   "library": [
+    {
+     "ctx": "A-1-i",
+     "edges": 236,
+     "dist": 0.97,
+     "w": 0.379
+    },
+    {
+     "ctx": "B-1-i",
+     "edges": 96,
+     "dist": 2.346,
+     "w": 0.096
+    },
+    {
+     "ctx": "C-1-i",
+     "edges": 93,
+     "dist": 3.295,
+     "w": 0.037
+    },
+    {
+     "ctx": "A-2-i",
+     "edges": 88,
+     "dist": 0.415,
+     "w": 0.66
+    }
+   ],
+   "nearest_dist": 0.415,
+   "first_contact_cm": {
+    "cov": 0.87,
+    "gmap": 2.87,
+    "pivot": 0.73,
+    "gown": 4.33,
+    "arc": 1.11,
+    "geo": 3.05
+   },
+   "first_contact_n": {
+    "cov": 8,
+    "gmap": 12,
+    "pivot": 16,
+    "gown": 3,
+    "arc": 11,
+    "geo": 6
+   },
+   "mapped_total": {
+    "retrieved": 48,
+    "instantiated": 37,
+    "ik": 33,
+    "executed": 19,
+    "same_mode": 6,
+    "face_change": 0
+   },
+   "ticks_to_ref": 2600,
+   "ref_reached": true
+  },
+  "G2|11|A-1-ii": {
+   "arm": "G2",
+   "seed": 11,
+   "ctx": "A-1-ii",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 66,
+   "nodes": 13,
+   "transitions": 9,
+   "path_nodes": 8,
+   "modes": {
+    "slide": 26,
+    "fixture": 24,
+    "pivot": 1,
+    "none": 13,
+    "no contact": 2
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 5,
+   "passive_tips": 1,
+   "fixture_contacts": 26,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 7.65,
+   "auc_trans": 5.65,
+   "nodes_per_1k": 3.25,
+   "trans_per_1k": 2.25,
+   "decisions": 12,
+   "tippable_decisions": 12,
+   "touch_decisions": 6,
+   "ease_mean": 1.51,
+   "hi_force_per_1k": 198.0,
+   "funnel": {
+    "proposed": 383,
+    "walked": 292,
+    "feasible": 227,
+    "selected": 96,
+    "executed": 66
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 48,
+     "instantiated": 47,
+     "ik": 45,
+     "executed": 17,
+     "same_mode": 5,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 14,
+   "gmap_tips": 0,
+   "gown_edges": 3,
+   "cells": [
+    "+c2",
+    "-c1",
+    "-c2"
+   ],
+   "rss_peak_mb": 579,
+   "seconds": 244,
+   "library": [
+    {
+     "ctx": "A-1-i",
+     "edges": 236,
+     "dist": 1.839,
+     "w": 0.159
+    },
+    {
+     "ctx": "B-1-i",
+     "edges": 96,
+     "dist": 3.215,
+     "w": 0.04
+    },
+    {
+     "ctx": "C-1-i",
+     "edges": 93,
+     "dist": 4.164,
+     "w": 0.016
+    },
+    {
+     "ctx": "A-2-i",
+     "edges": 88,
+     "dist": 2.136,
+     "w": 0.118
+    },
+    {
+     "ctx": "A-3-i",
+     "edges": 91,
+     "dist": 2.273,
+     "w": 0.103
+    }
+   ],
+   "nearest_dist": 1.839,
+   "first_contact_cm": {
+    "arc": 3.59,
+    "gmap": 1.71,
+    "cov": 3.64,
+    "rise": 4.69,
+    "slide": 4.84,
+    "drive": 4.65,
+    "pivot": 0.8,
+    "gown": 4.83,
+    "geo": 4.51
+   },
+   "first_contact_n": {
+    "arc": 16,
+    "gmap": 13,
+    "cov": 6,
+    "rise": 6,
+    "slide": 3,
+    "drive": 3,
+    "pivot": 4,
+    "gown": 3,
+    "geo": 10
+   },
+   "mapped_total": {
+    "retrieved": 48,
+    "instantiated": 47,
+    "ik": 45,
+    "executed": 17,
+    "same_mode": 5,
+    "face_change": 0
+   },
+   "ticks_to_ref": 3600,
+   "ref_reached": true
+  },
+  "G2|11|A-1-iii": {
+   "arm": "G2",
+   "seed": 11,
+   "ctx": "A-1-iii",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 72,
+   "nodes": 19,
+   "transitions": 11,
+   "path_nodes": 10,
+   "modes": {
+    "slide": 31,
+    "fixture": 22,
+    "none": 12,
+    "no contact": 7
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 5,
+   "passive_tips": 3,
+   "fixture_contacts": 27,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 10.1,
+   "auc_trans": 4.9,
+   "nodes_per_1k": 4.75,
+   "trans_per_1k": 2.75,
+   "decisions": 12,
+   "tippable_decisions": 12,
+   "touch_decisions": 6,
+   "ease_mean": 1.289,
+   "hi_force_per_1k": 152.2,
+   "funnel": {
+    "proposed": 375,
+    "walked": 286,
+    "feasible": 226,
+    "selected": 94,
+    "executed": 72
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 48,
+     "instantiated": 48,
+     "ik": 40,
+     "executed": 17,
+     "same_mode": 3,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 12,
+   "gmap_tips": 0,
+   "gown_edges": 9,
+   "cells": [
+    "+c1",
+    "+c2",
+    "-c1",
+    "-c2"
+   ],
+   "rss_peak_mb": 579,
+   "seconds": 142,
+   "library": [
+    {
+     "ctx": "A-1-i",
+     "edges": 236,
+     "dist": 2.574,
+     "w": 0.076
+    },
+    {
+     "ctx": "B-1-i",
+     "edges": 96,
+     "dist": 3.949,
+     "w": 0.019
+    },
+    {
+     "ctx": "C-1-i",
+     "edges": 93,
+     "dist": 4.899,
+     "w": 0.007
+    },
+    {
+     "ctx": "A-2-i",
+     "edges": 88,
+     "dist": 2.944,
+     "w": 0.053
+    },
+    {
+     "ctx": "A-3-i",
+     "edges": 91,
+     "dist": 3.156,
+     "w": 0.043
+    },
+    {
+     "ctx": "A-1-ii",
+     "edges": 96,
+     "dist": 1.211,
+     "w": 0.298
+    }
+   ],
+   "nearest_dist": 1.211,
+   "first_contact_cm": {
+    "arc": 4.49,
+    "gmap": 1.13,
+    "gown": 4.69,
+    "brace": 4.76,
+    "pivot": 2.22,
+    "slide": 4.73,
+    "rise": 4.71,
+    "drive": 4.78,
+    "geo": 3.8
+   },
+   "first_contact_n": {
+    "arc": 15,
+    "gmap": 11,
+    "gown": 9,
+    "brace": 2,
+    "pivot": 3,
+    "slide": 7,
+    "rise": 12,
+    "drive": 4,
+    "geo": 2
+   },
+   "mapped_total": {
+    "retrieved": 48,
+    "instantiated": 48,
+    "ik": 40,
+    "executed": 17,
+    "same_mode": 3,
+    "face_change": 0
+   },
+   "ticks_to_ref": 2800,
+   "ref_reached": true
+  },
+  "G2|12|A-1-i": {
+   "arm": "G2",
+   "seed": 12,
+   "ctx": "A-1-i",
+   "status": "COMPLETE",
+   "ticks": 12000,
+   "budget": 12000,
+   "edges": 184,
+   "nodes": 24,
+   "transitions": 13,
+   "path_nodes": 13,
+   "modes": {
+    "no contact": 6,
+    "slide": 33,
+    "none": 63,
+    "fixture": 82
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 2,
+   "passive_tips": 1,
+   "fixture_contacts": 130,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 16.95,
+   "auc_trans": 9.85,
+   "nodes_per_1k": 2.0,
+   "trans_per_1k": 1.083,
+   "decisions": 24,
+   "tippable_decisions": 24,
+   "touch_decisions": 11,
+   "ease_mean": 1.115,
+   "hi_force_per_1k": 237.2,
+   "funnel": {
+    "proposed": 639,
+    "walked": 546,
+    "feasible": 407,
+    "selected": 189,
+    "executed": 184
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 16,
+   "cells": [
+    "+c1",
+    "+c2",
+    "-c2"
+   ],
+   "rss_peak_mb": 576,
+   "seconds": 614,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "cov": 4.69,
+    "arc": 4.6,
+    "rise": 4.7,
+    "gown": 4.88,
+    "slide": 5.04,
+    "pivot": 0.82,
+    "brace": 4.96,
+    "drive": 4.5,
+    "geo": 2.75,
+    "push": 5.23
+   },
+   "first_contact_n": {
+    "cov": 20,
+    "arc": 41,
+    "rise": 26,
+    "gown": 16,
+    "slide": 7,
+    "pivot": 23,
+    "brace": 4,
+    "drive": 8,
+    "geo": 27,
+    "push": 6
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 6600,
+   "ref_reached": true
+  },
+  "G2|12|B-1-i": {
+   "arm": "G2",
+   "seed": 12,
+   "ctx": "B-1-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 58,
+   "nodes": 14,
+   "transitions": 6,
+   "path_nodes": 9,
+   "modes": {
+    "fixture": 9,
+    "slide": 18,
+    "none": 26,
+    "no contact": 5
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 1,
+   "passive_tips": 0,
+   "fixture_contacts": 23,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 7.75,
+   "auc_trans": 4.0,
+   "nodes_per_1k": 3.5,
+   "trans_per_1k": 1.5,
+   "decisions": 12,
+   "tippable_decisions": 12,
+   "touch_decisions": 5,
+   "ease_mean": 1.2,
+   "hi_force_per_1k": 260.2,
+   "funnel": {
+    "proposed": 356,
+    "walked": 298,
+    "feasible": 213,
+    "selected": 96,
+    "executed": 58
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 24,
+     "instantiated": 17,
+     "ik": 11,
+     "executed": 6,
+     "same_mode": 1,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 24,
+     "instantiated": 20,
+     "ik": 15,
+     "executed": 9,
+     "same_mode": 2,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 12,
+   "gmap_tips": 0,
+   "gown_edges": 5,
+   "cells": [
+    "-c1",
+    "-c2"
+   ],
+   "rss_peak_mb": 577,
+   "seconds": 321,
+   "library": [
+    {
+     "ctx": "A-1-i",
+     "edges": 189,
+     "dist": 1.376,
+     "w": 0.253
+    }
+   ],
+   "nearest_dist": 1.376,
+   "first_contact_cm": {
+    "gmap": 3.72,
+    "arc": 5.57,
+    "rise": 7.35,
+    "gown": 5.0,
+    "cov": 3.25,
+    "geo": 4.19,
+    "pivot": 3.42,
+    "brace": 6.32,
+    "slide": 4.03,
+    "push": 8.37
+   },
+   "first_contact_n": {
+    "gmap": 11,
+    "arc": 13,
+    "rise": 4,
+    "gown": 4,
+    "cov": 3,
+    "geo": 6,
+    "pivot": 7,
+    "brace": 3,
+    "slide": 1,
+    "push": 1
+   },
+   "mapped_total": {
+    "retrieved": 48,
+    "instantiated": 37,
+    "ik": 26,
+    "executed": 15,
+    "same_mode": 3,
+    "face_change": 0
+   },
+   "ticks_to_ref": 3800,
+   "ref_reached": true
+  },
+  "G2|12|C-1-i": {
+   "arm": "G2",
+   "seed": 12,
+   "ctx": "C-1-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 54,
+   "nodes": 8,
+   "transitions": 5,
+   "path_nodes": 5,
+   "modes": {
+    "fixture": 15,
+    "slide": 10,
+    "no contact": 6,
+    "none": 23
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 1,
+   "passive_tips": 1,
+   "fixture_contacts": 30,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 4.65,
+   "auc_trans": 4.1,
+   "nodes_per_1k": 2.0,
+   "trans_per_1k": 1.25,
+   "decisions": 12,
+   "tippable_decisions": 12,
+   "touch_decisions": 4,
+   "ease_mean": 1.182,
+   "hi_force_per_1k": 295.0,
+   "funnel": {
+    "proposed": 249,
+    "walked": 227,
+    "feasible": 164,
+    "selected": 85,
+    "executed": 54
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 48,
+     "instantiated": 15,
+     "ik": 12,
+     "executed": 9,
+     "same_mode": 4,
+     "face_change": 1
+    }
+   },
+   "gmap_edges": 7,
+   "gmap_tips": 0,
+   "gown_edges": 4,
+   "cells": [
+    "+c1",
+    "+c2"
+   ],
+   "rss_peak_mb": 577,
+   "seconds": 255,
+   "library": [
+    {
+     "ctx": "A-1-i",
+     "edges": 189,
+     "dist": 2.326,
+     "w": 0.098
+    },
+    {
+     "ctx": "B-1-i",
+     "edges": 96,
+     "dist": 1.402,
+     "w": 0.246
+    }
+   ],
+   "nearest_dist": 1.402,
+   "first_contact_cm": {
+    "geo": 4.97,
+    "gmap": 4.48,
+    "rise": 7.13,
+    "arc": 4.49,
+    "gown": 5.8,
+    "cov": 4.1,
+    "pivot": 4.23
+   },
+   "first_contact_n": {
+    "geo": 9,
+    "gmap": 6,
+    "rise": 3,
+    "arc": 8,
+    "gown": 4,
+    "cov": 14,
+    "pivot": 4
+   },
+   "mapped_total": {
+    "retrieved": 48,
+    "instantiated": 15,
+    "ik": 12,
+    "executed": 9,
+    "same_mode": 4,
+    "face_change": 1
+   },
+   "ticks_to_ref": 1800,
+   "ref_reached": true
+  },
+  "G2|12|A-2-i": {
+   "arm": "G2",
+   "seed": 12,
+   "ctx": "A-2-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 76,
+   "nodes": 23,
+   "transitions": 17,
+   "path_nodes": 9,
+   "modes": {
+    "tip": 21,
+    "slide": 13,
+    "none": 15,
+    "fixture": 25,
+    "no contact": 2
+   },
+   "tool_tips": 21,
+   "fixture_tips": 16,
+   "onsets": 22,
+   "passive_tips": 0,
+   "fixture_contacts": 50,
+   "first_tool_tip": 45,
+   "first_fixture_tip": 135,
+   "auc_nodes": 15.95,
+   "auc_trans": 11.55,
+   "nodes_per_1k": 5.75,
+   "trans_per_1k": 4.25,
+   "decisions": 12,
+   "tippable_decisions": 6,
+   "touch_decisions": 5,
+   "ease_mean": 2.463,
+   "hi_force_per_1k": 149.8,
+   "funnel": {
+    "proposed": 344,
+    "walked": 243,
+    "feasible": 218,
+    "selected": 96,
+    "executed": 76
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 12,
+     "instantiated": 11,
+     "ik": 9,
+     "executed": 3,
+     "same_mode": 1,
+     "face_change": 1
+    },
+    "same": {
+     "retrieved": 24,
+     "instantiated": 16,
+     "ik": 12,
+     "executed": 7,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 8,
+   "gmap_tips": 1,
+   "gown_edges": 4,
+   "cells": [
+    "+c1",
+    "+c1+c2",
+    "+c2",
+    "-c0",
+    "-c0+c2",
+    "-c1",
+    "-c1+c2"
+   ],
+   "rss_peak_mb": 576,
+   "seconds": 206,
+   "library": [
+    {
+     "ctx": "A-1-i",
+     "edges": 189,
+     "dist": 0.565,
+     "w": 0.568
+    },
+    {
+     "ctx": "B-1-i",
+     "edges": 96,
+     "dist": 1.941,
+     "w": 0.144
+    },
+    {
+     "ctx": "C-1-i",
+     "edges": 85,
+     "dist": 2.89,
+     "w": 0.056
+    }
+   ],
+   "nearest_dist": 0.565,
+   "first_contact_cm": {
+    "rise": 4.67,
+    "arc": 3.51,
+    "gmap": 1.64,
+    "gown": 5.25,
+    "geo": 4.68,
+    "brace": 5.0,
+    "pivot": 4.27,
+    "drive": 4.01,
+    "slide": 3.65,
+    "push": 4.71
+   },
+   "first_contact_n": {
+    "rise": 11,
+    "arc": 12,
+    "gmap": 7,
+    "gown": 4,
+    "geo": 9,
+    "brace": 6,
+    "pivot": 7,
+    "drive": 11,
+    "slide": 5,
+    "push": 2
+   },
+   "mapped_total": {
+    "retrieved": 36,
+    "instantiated": 27,
+    "ik": 21,
+    "executed": 10,
+    "same_mode": 1,
+    "face_change": 1
+   },
+   "ticks_to_ref": 2400,
+   "ref_reached": true
+  },
+  "G2|12|A-3-i": {
+   "arm": "G2",
+   "seed": 12,
+   "ctx": "A-3-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 62,
+   "nodes": 9,
+   "transitions": 4,
+   "path_nodes": 6,
+   "modes": {
+    "slide": 28,
+    "fixture": 8,
+    "none": 22,
+    "no contact": 4
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 1,
+   "passive_tips": 0,
+   "fixture_contacts": 13,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 7.6,
+   "auc_trans": 3.45,
+   "nodes_per_1k": 2.25,
+   "trans_per_1k": 1.0,
+   "decisions": 12,
+   "tippable_decisions": 1,
+   "touch_decisions": 1,
+   "ease_mean": 0.443,
+   "hi_force_per_1k": 174.2,
+   "funnel": {
+    "proposed": 317,
+    "walked": 250,
+    "feasible": 183,
+    "selected": 83,
+    "executed": 62
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 48,
+     "instantiated": 27,
+     "ik": 23,
+     "executed": 10,
+     "same_mode": 2,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 8,
+   "gmap_tips": 0,
+   "gown_edges": 6,
+   "cells": [
+    "-c2"
+   ],
+   "rss_peak_mb": 578,
+   "seconds": 215,
+   "library": [
+    {
+     "ctx": "A-1-i",
+     "edges": 189,
+     "dist": 0.97,
+     "w": 0.379
+    },
+    {
+     "ctx": "B-1-i",
+     "edges": 96,
+     "dist": 2.346,
+     "w": 0.096
+    },
+    {
+     "ctx": "C-1-i",
+     "edges": 85,
+     "dist": 3.295,
+     "w": 0.037
+    },
+    {
+     "ctx": "A-2-i",
+     "edges": 96,
+     "dist": 0.415,
+     "w": 0.66
+    }
+   ],
+   "nearest_dist": 0.415,
+   "first_contact_cm": {
+    "arc": 1.14,
+    "gmap": 2.43,
+    "geo": 1.08,
+    "gown": 3.3,
+    "rise": 1.91,
+    "drive": 3.07
+   },
+   "first_contact_n": {
+    "arc": 15,
+    "gmap": 7,
+    "geo": 27,
+    "gown": 6,
+    "rise": 2,
+    "drive": 1
+   },
+   "mapped_total": {
+    "retrieved": 48,
+    "instantiated": 27,
+    "ik": 23,
+    "executed": 10,
+    "same_mode": 2,
+    "face_change": 0
+   },
+   "ticks_to_ref": 1200,
+   "ref_reached": true
+  },
+  "G2|12|A-1-ii": {
+   "arm": "G2",
+   "seed": 12,
+   "ctx": "A-1-ii",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 76,
+   "nodes": 19,
+   "transitions": 14,
+   "path_nodes": 9,
+   "modes": {
+    "none": 15,
+    "slide": 24,
+    "fixture": 31,
+    "no contact": 3,
+    "tip": 2,
+    "pivot": 1
+   },
+   "tool_tips": 2,
+   "fixture_tips": 1,
+   "onsets": 9,
+   "passive_tips": 0,
+   "fixture_contacts": 43,
+   "first_tool_tip": 2333,
+   "first_fixture_tip": 2333,
+   "auc_nodes": 11.55,
+   "auc_trans": 7.5,
+   "nodes_per_1k": 4.75,
+   "trans_per_1k": 3.5,
+   "decisions": 12,
+   "tippable_decisions": 11,
+   "touch_decisions": 3,
+   "ease_mean": 1.143,
+   "hi_force_per_1k": 92.8,
+   "funnel": {
+    "proposed": 322,
+    "walked": 305,
+    "feasible": 163,
+    "selected": 86,
+    "executed": 76
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 48,
+     "instantiated": 43,
+     "ik": 26,
+     "executed": 10,
+     "same_mode": 3,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 10,
+   "gmap_tips": 0,
+   "gown_edges": 4,
+   "cells": [
+    "+c2",
+    "-c1",
+    "-c1+c2",
+    "-c2"
+   ],
+   "rss_peak_mb": 578,
+   "seconds": 201,
+   "library": [
+    {
+     "ctx": "A-1-i",
+     "edges": 189,
+     "dist": 1.839,
+     "w": 0.159
+    },
+    {
+     "ctx": "B-1-i",
+     "edges": 96,
+     "dist": 3.215,
+     "w": 0.04
+    },
+    {
+     "ctx": "C-1-i",
+     "edges": 85,
+     "dist": 4.164,
+     "w": 0.016
+    },
+    {
+     "ctx": "A-2-i",
+     "edges": 96,
+     "dist": 2.136,
+     "w": 0.118
+    },
+    {
+     "ctx": "A-3-i",
+     "edges": 83,
+     "dist": 2.273,
+     "w": 0.103
+    }
+   ],
+   "nearest_dist": 1.839,
+   "first_contact_cm": {
+    "drive": 4.81,
+    "gmap": 3.67,
+    "brace": 4.88,
+    "pivot": 2.79,
+    "gown": 4.98,
+    "slide": 4.44,
+    "push": 4.8,
+    "geo": 0.96,
+    "cov": 2.43,
+    "arc": 4.51,
+    "rise": 4.72
+   },
+   "first_contact_n": {
+    "drive": 9,
+    "gmap": 9,
+    "brace": 5,
+    "pivot": 10,
+    "gown": 4,
+    "slide": 9,
+    "push": 2,
+    "geo": 10,
+    "cov": 7,
+    "arc": 4,
+    "rise": 4
+   },
+   "mapped_total": {
+    "retrieved": 48,
+    "instantiated": 43,
+    "ik": 26,
+    "executed": 10,
+    "same_mode": 3,
+    "face_change": 0
+   },
+   "ticks_to_ref": 2600,
+   "ref_reached": true
+  },
+  "G2|12|A-1-iii": {
+   "arm": "G2",
+   "seed": 12,
+   "ctx": "A-1-iii",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 78,
+   "nodes": 3,
+   "transitions": 4,
+   "path_nodes": 3,
+   "modes": {
+    "slide": 55,
+    "none": 17,
+    "pivot": 2,
+    "no contact": 4
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 3,
+   "passive_tips": 0,
+   "fixture_contacts": 0,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 2.95,
+   "auc_trans": 3.5,
+   "nodes_per_1k": 0.75,
+   "trans_per_1k": 1.0,
+   "decisions": 12,
+   "tippable_decisions": 12,
+   "touch_decisions": 0,
+   "ease_mean": 1.171,
+   "hi_force_per_1k": 124.5,
+   "funnel": {
+    "proposed": 340,
+    "walked": 291,
+    "feasible": 183,
+    "selected": 92,
+    "executed": 78
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 48,
+     "instantiated": 46,
+     "ik": 36,
+     "executed": 16,
+     "same_mode": 6,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 13,
+   "gmap_tips": 0,
+   "gown_edges": 7,
+   "cells": [
+    "+c1"
+   ],
+   "rss_peak_mb": 579,
+   "seconds": 157,
+   "library": [
+    {
+     "ctx": "A-1-i",
+     "edges": 189,
+     "dist": 2.574,
+     "w": 0.076
+    },
+    {
+     "ctx": "B-1-i",
+     "edges": 96,
+     "dist": 3.949,
+     "w": 0.019
+    },
+    {
+     "ctx": "C-1-i",
+     "edges": 85,
+     "dist": 4.899,
+     "w": 0.007
+    },
+    {
+     "ctx": "A-2-i",
+     "edges": 96,
+     "dist": 2.944,
+     "w": 0.053
+    },
+    {
+     "ctx": "A-3-i",
+     "edges": 83,
+     "dist": 3.156,
+     "w": 0.043
+    },
+    {
+     "ctx": "A-1-ii",
+     "edges": 86,
+     "dist": 1.211,
+     "w": 0.298
+    }
+   ],
+   "nearest_dist": 1.211,
+   "first_contact_cm": {
+    "gmap": 2.33,
+    "slide": 4.81,
+    "drive": 2.38,
+    "rise": 4.55,
+    "gown": 2.31,
+    "arc": 3.54,
+    "geo": 2.05,
+    "cov": 4.73
+   },
+   "first_contact_n": {
+    "gmap": 13,
+    "slide": 7,
+    "drive": 2,
+    "rise": 6,
+    "gown": 6,
+    "arc": 26,
+    "geo": 9,
+    "cov": 5
+   },
+   "mapped_total": {
+    "retrieved": 48,
+    "instantiated": 46,
+    "ik": 36,
+    "executed": 16,
+    "same_mode": 6,
+    "face_change": 0
+   },
+   "ticks_to_ref": 4000,
+   "ref_reached": false
+  },
+  "G2n|11|A-1-i": {
+   "arm": "G2n",
+   "seed": 11,
+   "ctx": "A-1-i",
+   "status": "COMPLETE",
+   "ticks": 12000,
+   "budget": 12000,
+   "edges": 201,
+   "nodes": 27,
+   "transitions": 21,
+   "path_nodes": 17,
+   "modes": {
+    "none": 69,
+    "slide": 34,
+    "fixture": 72,
+    "no contact": 17,
+    "tip": 8,
+    "pivot": 1
+   },
+   "tool_tips": 8,
+   "fixture_tips": 8,
+   "onsets": 8,
+   "passive_tips": 0,
+   "fixture_contacts": 147,
+   "first_tool_tip": 8604,
+   "first_fixture_tip": 8604,
+   "auc_nodes": 13.1,
+   "auc_trans": 10.4,
+   "nodes_per_1k": 2.25,
+   "trans_per_1k": 1.75,
+   "decisions": 30,
+   "tippable_decisions": 30,
+   "touch_decisions": 18,
+   "ease_mean": 2.956,
+   "hi_force_per_1k": 201.0,
+   "funnel": {
+    "proposed": 777,
+    "walked": 708,
+    "feasible": 491,
+    "selected": 236,
+    "executed": 201
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 17,
+   "cells": [
+    "+c1",
+    "-c0",
+    "-c0+c1",
+    "-c1",
+    "-c2"
+   ],
+   "rss_peak_mb": 684,
+   "seconds": 649,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "drive": 4.79,
+    "slide": 4.72,
+    "cov": 4.6,
+    "gown": 4.57,
+    "pivot": 1.11,
+    "brace": 4.74,
+    "rise": 4.81,
+    "geo": 1.13,
+    "arc": 4.82,
+    "push": 4.8
+   },
+   "first_contact_n": {
+    "drive": 20,
+    "slide": 16,
+    "cov": 30,
+    "gown": 14,
+    "pivot": 16,
+    "brace": 19,
+    "rise": 19,
+    "geo": 31,
+    "arc": 17,
+    "push": 2
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 10200,
+   "ref_reached": true
+  },
+  "G2n|11|B-1-i": {
+   "arm": "G2n",
+   "seed": 11,
+   "ctx": "B-1-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 59,
+   "nodes": 13,
+   "transitions": 7,
+   "path_nodes": 9,
+   "modes": {
+    "slide": 11,
+    "fixture": 30,
+    "no contact": 2,
+    "none": 16
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 2,
+   "passive_tips": 0,
+   "fixture_contacts": 43,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 8.05,
+   "auc_trans": 4.35,
+   "nodes_per_1k": 3.25,
+   "trans_per_1k": 1.75,
+   "decisions": 12,
+   "tippable_decisions": 12,
+   "touch_decisions": 7,
+   "ease_mean": 1.203,
+   "hi_force_per_1k": 260.8,
+   "funnel": {
+    "proposed": 317,
+    "walked": 277,
+    "feasible": 208,
+    "selected": 94,
+    "executed": 59
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 2,
+   "cells": [
+    "+c2",
+    "-c2"
+   ],
+   "rss_peak_mb": 574,
+   "seconds": 337,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "drive": 4.99,
+    "rise": 6.25,
+    "arc": 5.16,
+    "geo": 6.11,
+    "pivot": 2.77,
+    "brace": 6.48,
+    "gown": 3.88,
+    "slide": 4.83,
+    "cov": 5.78
+   },
+   "first_contact_n": {
+    "drive": 5,
+    "rise": 4,
+    "arc": 12,
+    "geo": 6,
+    "pivot": 13,
+    "brace": 3,
+    "gown": 2,
+    "slide": 4,
+    "cov": 8
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 3600,
+   "ref_reached": true
+  },
+  "G2n|11|C-1-i": {
+   "arm": "G2n",
+   "seed": 11,
+   "ctx": "C-1-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 54,
+   "nodes": 14,
+   "transitions": 12,
+   "path_nodes": 10,
+   "modes": {
+    "fixture": 15,
+    "none": 27,
+    "slide": 6,
+    "no contact": 2,
+    "tip": 3,
+    "pivot": 1
+   },
+   "tool_tips": 3,
+   "fixture_tips": 3,
+   "onsets": 3,
+   "passive_tips": 0,
+   "fixture_contacts": 38,
+   "first_tool_tip": 2514,
+   "first_fixture_tip": 2514,
+   "auc_nodes": 5.7,
+   "auc_trans": 5.35,
+   "nodes_per_1k": 3.5,
+   "trans_per_1k": 3.0,
+   "decisions": 12,
+   "tippable_decisions": 12,
+   "touch_decisions": 6,
+   "ease_mean": 2.504,
+   "hi_force_per_1k": 307.8,
+   "funnel": {
+    "proposed": 316,
+    "walked": 285,
+    "feasible": 196,
+    "selected": 92,
+    "executed": 54
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 5,
+   "cells": [
+    "+c1",
+    "-c0",
+    "-c1",
+    "-c2"
+   ],
+   "rss_peak_mb": 575,
+   "seconds": 266,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "arc": 4.72,
+    "geo": 4.28,
+    "cov": 2.95,
+    "gown": 4.14
+   },
+   "first_contact_n": {
+    "arc": 17,
+    "geo": 19,
+    "cov": 11,
+    "gown": 5
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 3800,
+   "ref_reached": true
+  },
+  "G2n|11|A-2-i": {
+   "arm": "G2n",
+   "seed": 11,
+   "ctx": "A-2-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 57,
+   "nodes": 9,
+   "transitions": 4,
+   "path_nodes": 6,
+   "modes": {
+    "slide": 12,
+    "no contact": 6,
+    "none": 26,
+    "fixture": 13
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 0,
+   "passive_tips": 0,
+   "fixture_contacts": 33,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 7.65,
+   "auc_trans": 3.75,
+   "nodes_per_1k": 2.25,
+   "trans_per_1k": 1.0,
+   "decisions": 12,
+   "tippable_decisions": 0,
+   "touch_decisions": 8,
+   "ease_mean": 0.554,
+   "hi_force_per_1k": 235.2,
+   "funnel": {
+    "proposed": 314,
+    "walked": 274,
+    "feasible": 238,
+    "selected": 96,
+    "executed": 57
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 4,
+   "cells": [
+    "-c2"
+   ],
+   "rss_peak_mb": 574,
+   "seconds": 267,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "arc": 4.0,
+    "rise": 4.8,
+    "geo": 0.97,
+    "brace": 4.55,
+    "pivot": 1.02,
+    "gown": 4.87,
+    "cov": 1.86,
+    "slide": 2.8
+   },
+   "first_contact_n": {
+    "arc": 16,
+    "rise": 2,
+    "geo": 6,
+    "brace": 7,
+    "pivot": 7,
+    "gown": 4,
+    "cov": 8,
+    "slide": 1
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 800,
+   "ref_reached": true
+  },
+  "G2n|11|A-3-i": {
+   "arm": "G2n",
+   "seed": 11,
+   "ctx": "A-3-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 57,
+   "nodes": 7,
+   "transitions": 7,
+   "path_nodes": 8,
+   "modes": {
+    "none": 28,
+    "fixture": 18,
+    "slide": 9,
+    "no contact": 2
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 0,
+   "passive_tips": 0,
+   "fixture_contacts": 36,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 4.8,
+   "auc_trans": 4.2,
+   "nodes_per_1k": 1.75,
+   "trans_per_1k": 1.75,
+   "decisions": 12,
+   "tippable_decisions": 0,
+   "touch_decisions": 8,
+   "ease_mean": 0.322,
+   "hi_force_per_1k": 277.5,
+   "funnel": {
+    "proposed": 333,
+    "walked": 269,
+    "feasible": 228,
+    "selected": 96,
+    "executed": 57
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 6,
+   "cells": [
+    "+c2",
+    "-c2"
+   ],
+   "rss_peak_mb": 574,
+   "seconds": 319,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "cov": 0.84,
+    "arc": 1.07,
+    "gown": 2.66,
+    "geo": 1.02
+   },
+   "first_contact_n": {
+    "cov": 15,
+    "arc": 23,
+    "gown": 6,
+    "geo": 11
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 1600,
+   "ref_reached": true
+  },
+  "G2n|11|A-1-ii": {
+   "arm": "G2n",
+   "seed": 11,
+   "ctx": "A-1-ii",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 71,
+   "nodes": 26,
+   "transitions": 16,
+   "path_nodes": 8,
+   "modes": {
+    "slide": 20,
+    "fixture": 35,
+    "no contact": 2,
+    "tip": 7,
+    "none": 7
+   },
+   "tool_tips": 7,
+   "fixture_tips": 6,
+   "onsets": 11,
+   "passive_tips": 0,
+   "fixture_contacts": 43,
+   "first_tool_tip": 1206,
+   "first_fixture_tip": 1206,
+   "auc_nodes": 15.8,
+   "auc_trans": 9.4,
+   "nodes_per_1k": 6.5,
+   "trans_per_1k": 4.0,
+   "decisions": 12,
+   "tippable_decisions": 12,
+   "touch_decisions": 3,
+   "ease_mean": 2.087,
+   "hi_force_per_1k": 132.0,
+   "funnel": {
+    "proposed": 344,
+    "walked": 285,
+    "feasible": 216,
+    "selected": 95,
+    "executed": 71
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 3,
+   "cells": [
+    "+c1",
+    "+c1+c2",
+    "+c2",
+    "-c1"
+   ],
+   "rss_peak_mb": 574,
+   "seconds": 200,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "arc": 4.24,
+    "geo": 4.43,
+    "pivot": 1.1,
+    "slide": 3.17,
+    "cov": 2.4,
+    "rise": 4.55,
+    "push": 4.88,
+    "gown": 4.68,
+    "brace": 4.85
+   },
+   "first_contact_n": {
+    "arc": 16,
+    "geo": 16,
+    "pivot": 12,
+    "slide": 2,
+    "cov": 7,
+    "rise": 10,
+    "push": 3,
+    "gown": 2,
+    "brace": 1
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 1600,
+   "ref_reached": true
+  },
+  "G2n|11|A-1-iii": {
+   "arm": "G2n",
+   "seed": 11,
+   "ctx": "A-1-iii",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 93,
+   "nodes": 20,
+   "transitions": 12,
+   "path_nodes": 15,
+   "modes": {
+    "slide": 60,
+    "no contact": 7,
+    "none": 13,
+    "fixture": 13
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 2,
+   "passive_tips": 1,
+   "fixture_contacts": 16,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 10.8,
+   "auc_trans": 6.3,
+   "nodes_per_1k": 5.0,
+   "trans_per_1k": 3.0,
+   "decisions": 18,
+   "tippable_decisions": 18,
+   "touch_decisions": 5,
+   "ease_mean": 1.19,
+   "hi_force_per_1k": 86.2,
+   "funnel": {
+    "proposed": 415,
+    "walked": 382,
+    "feasible": 242,
+    "selected": 128,
+    "executed": 93
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 7,
+   "cells": [
+    "+c1",
+    "-c0+c1",
+    "-c1",
+    "-c2"
+   ],
+   "rss_peak_mb": 574,
+   "seconds": 241,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "arc": 3.9,
+    "gown": 2.03,
+    "drive": 4.78,
+    "slide": 4.81,
+    "cov": 4.48,
+    "geo": 3.06,
+    "rise": 4.39
+   },
+   "first_contact_n": {
+    "arc": 17,
+    "gown": 7,
+    "drive": 5,
+    "slide": 21,
+    "cov": 28,
+    "geo": 2,
+    "rise": 6
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 1600,
+   "ref_reached": true
+  },
+  "G2n|12|A-1-i": {
+   "arm": "G2n",
+   "seed": 12,
+   "ctx": "A-1-i",
+   "status": "COMPLETE",
+   "ticks": 12000,
+   "budget": 12000,
+   "edges": 184,
+   "nodes": 24,
+   "transitions": 13,
+   "path_nodes": 13,
+   "modes": {
+    "no contact": 6,
+    "slide": 33,
+    "none": 63,
+    "fixture": 82
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 2,
+   "passive_tips": 1,
+   "fixture_contacts": 130,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 16.95,
+   "auc_trans": 9.85,
+   "nodes_per_1k": 2.0,
+   "trans_per_1k": 1.083,
+   "decisions": 24,
+   "tippable_decisions": 24,
+   "touch_decisions": 11,
+   "ease_mean": 1.115,
+   "hi_force_per_1k": 237.2,
+   "funnel": {
+    "proposed": 639,
+    "walked": 546,
+    "feasible": 407,
+    "selected": 189,
+    "executed": 184
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 16,
+   "cells": [
+    "+c1",
+    "+c2",
+    "-c2"
+   ],
+   "rss_peak_mb": 576,
+   "seconds": 614,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "cov": 4.69,
+    "arc": 4.6,
+    "rise": 4.7,
+    "gown": 4.88,
+    "slide": 5.04,
+    "pivot": 0.82,
+    "brace": 4.96,
+    "drive": 4.5,
+    "geo": 2.75,
+    "push": 5.23
+   },
+   "first_contact_n": {
+    "cov": 20,
+    "arc": 41,
+    "rise": 26,
+    "gown": 16,
+    "slide": 7,
+    "pivot": 23,
+    "brace": 4,
+    "drive": 8,
+    "geo": 27,
+    "push": 6
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 6600,
+   "ref_reached": true
+  },
+  "G2n|12|B-1-i": {
+   "arm": "G2n",
+   "seed": 12,
+   "ctx": "B-1-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 57,
+   "nodes": 14,
+   "transitions": 6,
+   "path_nodes": 8,
+   "modes": {
+    "none": 32,
+    "slide": 13,
+    "fixture": 11,
+    "no contact": 1
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 0,
+   "passive_tips": 0,
+   "fixture_contacts": 30,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 7.75,
+   "auc_trans": 3.6,
+   "nodes_per_1k": 3.5,
+   "trans_per_1k": 1.5,
+   "decisions": 12,
+   "tippable_decisions": 12,
+   "touch_decisions": 8,
+   "ease_mean": 1.281,
+   "hi_force_per_1k": 310.8,
+   "funnel": {
+    "proposed": 311,
+    "walked": 270,
+    "feasible": 203,
+    "selected": 95,
+    "executed": 57
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 4,
+   "cells": [
+    "-c1",
+    "-c2"
+   ],
+   "rss_peak_mb": 575,
+   "seconds": 324,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "arc": 4.18,
+    "geo": 2.86,
+    "rise": 7.06,
+    "cov": 5.33,
+    "gown": 2.56,
+    "pivot": 2.77,
+    "brace": 7.78,
+    "slide": 4.35,
+    "push": 5.94
+   },
+   "first_contact_n": {
+    "arc": 7,
+    "geo": 11,
+    "rise": 5,
+    "cov": 13,
+    "gown": 4,
+    "pivot": 6,
+    "brace": 6,
+    "slide": 2,
+    "push": 2
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 4000,
+   "ref_reached": true
+  },
+  "G2n|12|C-1-i": {
+   "arm": "G2n",
+   "seed": 12,
+   "ctx": "C-1-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 48,
+   "nodes": 5,
+   "transitions": 5,
+   "path_nodes": 5,
+   "modes": {
+    "fixture": 14,
+    "none": 23,
+    "no contact": 10,
+    "slide": 1
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 1,
+   "passive_tips": 1,
+   "fixture_contacts": 37,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 4.05,
+   "auc_trans": 3.55,
+   "nodes_per_1k": 1.25,
+   "trans_per_1k": 1.25,
+   "decisions": 12,
+   "tippable_decisions": 12,
+   "touch_decisions": 7,
+   "ease_mean": 1.184,
+   "hi_force_per_1k": 269.2,
+   "funnel": {
+    "proposed": 290,
+    "walked": 249,
+    "feasible": 201,
+    "selected": 96,
+    "executed": 48
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 4,
+   "cells": [
+    "+c2",
+    "-c1"
+   ],
+   "rss_peak_mb": 576,
+   "seconds": 293,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "arc": 4.37,
+    "rise": 7.15,
+    "geo": 5.2,
+    "pivot": 3.8,
+    "brace": 5.23,
+    "slide": 6.03,
+    "push": 7.38,
+    "gown": 6.55
+   },
+   "first_contact_n": {
+    "arc": 15,
+    "rise": 5,
+    "geo": 10,
+    "pivot": 4,
+    "brace": 1,
+    "slide": 1,
+    "push": 1,
+    "gown": 1
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 600,
+   "ref_reached": true
+  },
+  "G2n|12|A-2-i": {
+   "arm": "G2n",
+   "seed": 12,
+   "ctx": "A-2-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 66,
+   "nodes": 20,
+   "transitions": 19,
+   "path_nodes": 8,
+   "modes": {
+    "tip": 15,
+    "none": 13,
+    "slide": 9,
+    "no contact": 3,
+    "fixture": 26
+   },
+   "tool_tips": 15,
+   "fixture_tips": 13,
+   "onsets": 18,
+   "passive_tips": 0,
+   "fixture_contacts": 49,
+   "first_tool_tip": 38,
+   "first_fixture_tip": 38,
+   "auc_nodes": 12.5,
+   "auc_trans": 13.3,
+   "nodes_per_1k": 5.0,
+   "trans_per_1k": 4.75,
+   "decisions": 12,
+   "tippable_decisions": 6,
+   "touch_decisions": 4,
+   "ease_mean": 11.725,
+   "hi_force_per_1k": 143.8,
+   "funnel": {
+    "proposed": 310,
+    "walked": 259,
+    "feasible": 207,
+    "selected": 88,
+    "executed": 66
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 5,
+   "cells": [
+    "+c1",
+    "+c1+c2",
+    "+c2",
+    "-c0",
+    "-c0+c2",
+    "-c2"
+   ],
+   "rss_peak_mb": 575,
+   "seconds": 212,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "rise": 4.78,
+    "arc": 4.69,
+    "brace": 4.88,
+    "pivot": 3.72,
+    "gown": 4.58,
+    "geo": 4.61,
+    "slide": 4.64,
+    "drive": 4.88
+   },
+   "first_contact_n": {
+    "rise": 7,
+    "arc": 7,
+    "brace": 13,
+    "pivot": 20,
+    "gown": 3,
+    "geo": 6,
+    "slide": 4,
+    "drive": 3
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 3200,
+   "ref_reached": true
+  },
+  "G2n|12|A-3-i": {
+   "arm": "G2n",
+   "seed": 12,
+   "ctx": "A-3-i",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 54,
+   "nodes": 9,
+   "transitions": 3,
+   "path_nodes": 6,
+   "modes": {
+    "fixture": 21,
+    "slide": 12,
+    "none": 21
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 0,
+   "passive_tips": 0,
+   "fixture_contacts": 35,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 6.65,
+   "auc_trans": 2.9,
+   "nodes_per_1k": 2.25,
+   "trans_per_1k": 0.75,
+   "decisions": 11,
+   "tippable_decisions": 0,
+   "touch_decisions": 6,
+   "ease_mean": 0.295,
+   "hi_force_per_1k": 316.5,
+   "funnel": {
+    "proposed": 319,
+    "walked": 261,
+    "feasible": 193,
+    "selected": 88,
+    "executed": 54
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 5,
+   "cells": [
+    "-c2"
+   ],
+   "rss_peak_mb": 575,
+   "seconds": 292,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "arc": 1.14,
+    "pivot": 0.95,
+    "gown": 3.32,
+    "brace": 2.38,
+    "geo": 0.9,
+    "cov": 0.78
+   },
+   "first_contact_n": {
+    "arc": 13,
+    "pivot": 5,
+    "gown": 5,
+    "brace": 1,
+    "geo": 15,
+    "cov": 15
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 3400,
+   "ref_reached": true
+  },
+  "G2n|12|A-1-ii": {
+   "arm": "G2n",
+   "seed": 12,
+   "ctx": "A-1-ii",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 86,
+   "nodes": 17,
+   "transitions": 9,
+   "path_nodes": 11,
+   "modes": {
+    "slide": 35,
+    "fixture": 35,
+    "none": 11,
+    "no contact": 4,
+    "pivot": 1
+   },
+   "tool_tips": 0,
+   "fixture_tips": 0,
+   "onsets": 3,
+   "passive_tips": 0,
+   "fixture_contacts": 44,
+   "first_tool_tip": null,
+   "first_fixture_tip": null,
+   "auc_nodes": 11.95,
+   "auc_trans": 6.2,
+   "nodes_per_1k": 4.25,
+   "trans_per_1k": 2.25,
+   "decisions": 12,
+   "tippable_decisions": 12,
+   "touch_decisions": 7,
+   "ease_mean": 1.195,
+   "hi_force_per_1k": 131.8,
+   "funnel": {
+    "proposed": 298,
+    "walked": 241,
+    "feasible": 209,
+    "selected": 96,
+    "executed": 86
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 6,
+   "cells": [
+    "+c2",
+    "-c1"
+   ],
+   "rss_peak_mb": 574,
+   "seconds": 205,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "drive": 4.7,
+    "rise": 4.79,
+    "arc": 4.53,
+    "gown": 4.46,
+    "cov": 4.68,
+    "slide": 4.65,
+    "brace": 4.77,
+    "pivot": 1.59,
+    "push": 4.68,
+    "geo": 1.05
+   },
+   "first_contact_n": {
+    "drive": 18,
+    "rise": 10,
+    "arc": 12,
+    "gown": 6,
+    "cov": 8,
+    "slide": 8,
+    "brace": 6,
+    "pivot": 9,
+    "push": 2,
+    "geo": 3
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 2200,
+   "ref_reached": true
+  },
+  "G2n|12|A-1-iii": {
+   "arm": "G2n",
+   "seed": 12,
+   "ctx": "A-1-iii",
+   "status": "COMPLETE",
+   "ticks": 4000,
+   "budget": 4000,
+   "edges": 99,
+   "nodes": 13,
+   "transitions": 8,
+   "path_nodes": 9,
+   "modes": {
+    "slide": 70,
+    "none": 13,
+    "tip": 3,
+    "pivot": 1,
+    "fixture": 9,
+    "no contact": 3
+   },
+   "tool_tips": 3,
+   "fixture_tips": 0,
+   "onsets": 4,
+   "passive_tips": 0,
+   "fixture_contacts": 10,
+   "first_tool_tip": 951,
+   "first_fixture_tip": null,
+   "auc_nodes": 7.35,
+   "auc_trans": 4.9,
+   "nodes_per_1k": 3.25,
+   "trans_per_1k": 2.0,
+   "decisions": 18,
+   "tippable_decisions": 18,
+   "touch_decisions": 4,
+   "ease_mean": 1.156,
+   "hi_force_per_1k": 98.0,
+   "funnel": {
+    "proposed": 432,
+    "walked": 370,
+    "feasible": 268,
+    "selected": 128,
+    "executed": 99
+   },
+   "mapped": {
+    "flip": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "swap": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    },
+    "same": {
+     "retrieved": 0,
+     "instantiated": 0,
+     "ik": 0,
+     "executed": 0,
+     "same_mode": 0,
+     "face_change": 0
+    }
+   },
+   "gmap_edges": 0,
+   "gmap_tips": 0,
+   "gown_edges": 9,
+   "cells": [
+    "+c1",
+    "-c1",
+    "-c2"
+   ],
+   "rss_peak_mb": 573,
+   "seconds": 188,
+   "library": [],
+   "nearest_dist": null,
+   "first_contact_cm": {
+    "slide": 4.74,
+    "drive": 4.96,
+    "rise": 4.73,
+    "arc": 4.41,
+    "gown": 4.6,
+    "geo": 4.46,
+    "cov": 4.61,
+    "pivot": 2.78,
+    "brace": 4.52
+   },
+   "first_contact_n": {
+    "slide": 16,
+    "drive": 6,
+    "rise": 13,
+    "arc": 26,
+    "gown": 8,
+    "geo": 14,
+    "cov": 5,
+    "pivot": 4,
+    "brace": 4
+   },
+   "mapped_total": {
+    "retrieved": 0,
+    "instantiated": 0,
+    "ik": 0,
+    "executed": 0,
+    "same_mode": 0,
+    "face_change": 0
+   },
+   "ticks_to_ref": 1600,
+   "ref_reached": true
+  }
+ },
+ "curves": {
+  "U|11|A-1-i": {
+   "nodes": [
+    5,
+    7,
+    7,
+    9,
+    14,
+    16,
+    17,
+    18,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    21,
+    22,
+    23,
+    23,
+    23,
+    25
+   ],
+   "trans": [
+    4,
+    5,
+    6,
+    6,
+    8,
+    10,
+    10,
+    10,
+    11,
+    13,
+    13,
+    13,
+    13,
+    13,
+    14,
+    15,
+    15,
+    15,
+    15,
+    17
+   ]
+  },
+  "U|11|B-1-i": {
+   "nodes": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    7,
+    7,
+    7,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    11,
+    13,
+    14,
+    14,
+    15,
+    15
+   ],
+   "trans": [
+    2,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    7,
+    7,
+    8,
+    8,
+    8,
+    8
+   ]
+  },
+  "U|11|C-1-i": {
+   "nodes": [
+    1,
+    2,
+    2,
+    3,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6,
+    6,
+    8,
+    9,
+    9,
+    12
+   ],
+   "trans": [
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    6,
+    7,
+    9,
+    9
+   ]
+  },
+  "U|11|A-2-i": {
+   "nodes": [
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    6,
+    6,
+    7,
+    7,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "trans": [
+    2,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  "U|11|A-3-i": {
+   "nodes": [
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    6,
+    6,
+    6,
+    6
+   ],
+   "trans": [
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    7,
+    7,
+    7,
+    7
+   ]
+  },
+  "U|11|A-1-ii": {
+   "nodes": [
+    4,
+    5,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15
+   ],
+   "trans": [
+    3,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6,
+    6,
+    7,
+    8,
+    8,
+    9
+   ]
+  },
+  "U|11|A-1-iii": {
+   "nodes": [
+    2,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    7,
+    8,
+    9,
+    9,
+    9,
+    10,
+    10,
+    11,
+    12,
+    12
+   ],
+   "trans": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    5,
+    7,
+    7,
+    7,
+    8,
+    9,
+    9,
+    9,
+    9,
+    9
+   ]
+  },
+  "U|12|A-1-i": {
+   "nodes": [
+    7,
+    9,
+    9,
+    15,
+    16,
+    16,
+    16,
+    16,
+    18,
+    19,
+    19,
+    19,
+    19,
+    20,
+    20,
+    21,
+    21,
+    21,
+    21,
+    21
+   ],
+   "trans": [
+    4,
+    4,
+    4,
+    6,
+    8,
+    8,
+    8,
+    8,
+    9,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+   ]
+  },
+  "U|12|B-1-i": {
+   "nodes": [
+    3,
+    5,
+    7,
+    7,
+    7,
+    8,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    10,
+    11,
+    14,
+    14,
+    14
+   ],
+   "trans": [
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    6,
+    6,
+    7,
+    7,
+    8
+   ]
+  },
+  "U|12|C-1-i": {
+   "nodes": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    5
+   ],
+   "trans": [
+    1,
+    1,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4
+   ]
+  },
+  "U|12|A-2-i": {
+   "nodes": [
+    2,
+    5,
+    6,
+    7,
+    8,
+    8,
+    9,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    13,
+    14,
+    16,
+    19,
+    20,
+    20,
+    21
+   ],
+   "trans": [
+    3,
+    4,
+    5,
+    7,
+    7,
+    7,
+    7,
+    7,
+    8,
+    8,
+    8,
+    8,
+    9,
+    9,
+    9,
+    10,
+    13,
+    13,
+    13,
+    13
+   ]
+  },
+  "U|12|A-3-i": {
+   "nodes": [
+    3,
+    4,
+    6,
+    6,
+    6,
+    7,
+    8,
+    8,
+    8,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "trans": [
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  "U|12|A-1-ii": {
+   "nodes": [
+    4,
+    4,
+    5,
+    5,
+    6,
+    7,
+    8,
+    8,
+    8,
+    8,
+    12,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    15,
+    16,
+    16
+   ],
+   "trans": [
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    8,
+    9
+   ]
+  },
+  "U|12|A-1-iii": {
+   "nodes": [
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    7,
+    7,
+    7,
+    7,
+    7,
+    10,
+    10,
+    10,
+    10
+   ],
+   "trans": [
+    1,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6
+   ]
+  },
+  "G2|11|A-1-i": {
+   "nodes": [
+    4,
+    4,
+    4,
+    5,
+    5,
+    11,
+    11,
+    11,
+    11,
+    11,
+    13,
+    14,
+    14,
+    14,
+    18,
+    19,
+    21,
+    22,
+    23,
+    27
+   ],
+   "trans": [
+    3,
+    4,
+    4,
+    4,
+    4,
+    8,
+    8,
+    8,
+    8,
+    8,
+    10,
+    11,
+    11,
+    11,
+    15,
+    17,
+    17,
+    17,
+    19,
+    21
+   ]
+  },
+  "G2|11|B-1-i": {
+   "nodes": [
+    2,
+    4,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    9,
+    10,
+    11
+   ],
+   "trans": [
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    6,
+    7,
+    7
+   ]
+  },
+  "G2|11|C-1-i": {
+   "nodes": [
+    1,
+    1,
+    2,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    11,
+    14,
+    16
+   ],
+   "trans": [
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    7,
+    11,
+    13
+   ]
+  },
+  "G2|11|A-2-i": {
+   "nodes": [
+    2,
+    3,
+    3,
+    4,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "trans": [
+    2,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "G2|11|A-3-i": {
+   "nodes": [
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    5,
+    5,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "trans": [
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    5,
+    6,
+    7,
+    7,
+    7
+   ]
+  },
+  "G2|11|A-1-ii": {
+   "nodes": [
+    3,
+    4,
+    4,
+    4,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    9,
+    10,
+    10,
+    11,
+    12,
+    13,
+    13
+   ],
+   "trans": [
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6,
+    7,
+    8,
+    8,
+    8,
+    9,
+    9
+   ]
+  },
+  "G2|11|A-1-iii": {
+   "nodes": [
+    4,
+    6,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    11,
+    13,
+    14,
+    17,
+    18,
+    18,
+    19
+   ],
+   "trans": [
+    1,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    6,
+    7,
+    7,
+    7,
+    9,
+    10,
+    11
+   ]
+  },
+  "G2|12|A-1-i": {
+   "nodes": [
+    8,
+    9,
+    9,
+    9,
+    9,
+    14,
+    15,
+    15,
+    15,
+    16,
+    18,
+    18,
+    18,
+    22,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24
+   ],
+   "trans": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    8,
+    8,
+    9,
+    9,
+    10,
+    11,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13
+   ]
+  },
+  "G2|12|B-1-i": {
+   "nodes": [
+    3,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6,
+    7,
+    7,
+    7,
+    8,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    11,
+    13,
+    14
+   ],
+   "trans": [
+    2,
+    2,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    6,
+    6
+   ]
+  },
+  "G2|12|C-1-i": {
+   "nodes": [
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "trans": [
+    2,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  "G2|12|A-2-i": {
+   "nodes": [
+    5,
+    6,
+    6,
+    10,
+    12,
+    12,
+    13,
+    14,
+    16,
+    16,
+    16,
+    17,
+    20,
+    21,
+    21,
+    22,
+    23,
+    23,
+    23,
+    23
+   ],
+   "trans": [
+    4,
+    5,
+    6,
+    7,
+    7,
+    7,
+    8,
+    9,
+    11,
+    11,
+    11,
+    13,
+    13,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17
+   ]
+  },
+  "G2|12|A-3-i": {
+   "nodes": [
+    4,
+    5,
+    5,
+    5,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "trans": [
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "G2|12|A-1-ii": {
+   "nodes": [
+    4,
+    4,
+    5,
+    7,
+    8,
+    9,
+    9,
+    9,
+    9,
+    9,
+    10,
+    11,
+    14,
+    15,
+    17,
+    17,
+    18,
+    18,
+    19,
+    19
+   ],
+   "trans": [
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    8,
+    10,
+    11,
+    12,
+    12,
+    12,
+    13,
+    14,
+    14
+   ]
+  },
+  "G2|12|A-1-iii": {
+   "nodes": [
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "trans": [
+    1,
+    1,
+    2,
+    2,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "G2n|11|A-1-i": {
+   "nodes": [
+    4,
+    4,
+    4,
+    5,
+    5,
+    11,
+    11,
+    11,
+    11,
+    11,
+    13,
+    14,
+    14,
+    14,
+    18,
+    19,
+    21,
+    22,
+    23,
+    27
+   ],
+   "trans": [
+    3,
+    4,
+    4,
+    4,
+    4,
+    8,
+    8,
+    8,
+    8,
+    8,
+    10,
+    11,
+    11,
+    11,
+    15,
+    17,
+    17,
+    17,
+    19,
+    21
+   ]
+  },
+  "G2n|11|B-1-i": {
+   "nodes": [
+    2,
+    4,
+    6,
+    6,
+    7,
+    7,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    10,
+    10,
+    12,
+    13,
+    13
+   ],
+   "trans": [
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    6,
+    6,
+    7,
+    7
+   ]
+  },
+  "G2n|11|C-1-i": {
+   "nodes": [
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    6,
+    6,
+    6,
+    6,
+    8,
+    9,
+    12,
+    14
+   ],
+   "trans": [
+    1,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    6,
+    7,
+    8,
+    8,
+    8,
+    8,
+    10,
+    12
+   ]
+  },
+  "G2n|11|A-2-i": {
+   "nodes": [
+    4,
+    4,
+    6,
+    7,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "trans": [
+    1,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "G2n|11|A-3-i": {
+   "nodes": [
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    7,
+    7,
+    7
+   ],
+   "trans": [
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    6,
+    6,
+    7
+   ]
+  },
+  "G2n|11|A-1-ii": {
+   "nodes": [
+    4,
+    6,
+    7,
+    7,
+    7,
+    8,
+    10,
+    12,
+    13,
+    15,
+    17,
+    19,
+    19,
+    22,
+    23,
+    24,
+    25,
+    26,
+    26,
+    26
+   ],
+   "trans": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    4,
+    7,
+    9,
+    10,
+    10,
+    12,
+    13,
+    15,
+    15,
+    16,
+    16,
+    16,
+    16,
+    16
+   ]
+  },
+  "G2n|11|A-1-iii": {
+   "nodes": [
+    3,
+    4,
+    4,
+    5,
+    5,
+    5,
+    7,
+    11,
+    11,
+    11,
+    11,
+    11,
+    12,
+    12,
+    14,
+    14,
+    17,
+    19,
+    20,
+    20
+   ],
+   "trans": [
+    1,
+    2,
+    2,
+    2,
+    3,
+    3,
+    4,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    8,
+    8,
+    11,
+    12,
+    12,
+    12
+   ]
+  },
+  "G2n|12|A-1-i": {
+   "nodes": [
+    8,
+    9,
+    9,
+    9,
+    9,
+    14,
+    15,
+    15,
+    15,
+    16,
+    18,
+    18,
+    18,
+    22,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24
+   ],
+   "trans": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    8,
+    8,
+    9,
+    9,
+    10,
+    11,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13
+   ]
+  },
+  "G2n|12|B-1-i": {
+   "nodes": [
+    2,
+    3,
+    6,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    10,
+    14
+   ],
+   "trans": [
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    6,
+    6
+   ]
+  },
+  "G2n|12|C-1-i": {
+   "nodes": [
+    2,
+    2,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "trans": [
+    1,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  "G2n|12|A-2-i": {
+   "nodes": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    9,
+    10,
+    11,
+    11,
+    12,
+    13,
+    14,
+    14,
+    14,
+    14,
+    19,
+    19,
+    19,
+    20,
+    20
+   ],
+   "trans": [
+    2,
+    5,
+    7,
+    7,
+    8,
+    10,
+    11,
+    13,
+    13,
+    15,
+    16,
+    16,
+    16,
+    16,
+    16,
+    19,
+    19,
+    19,
+    19,
+    19
+   ]
+  },
+  "G2n|12|A-3-i": {
+   "nodes": [
+    3,
+    4,
+    4,
+    4,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    9,
+    9,
+    9,
+    9
+   ],
+   "trans": [
+    1,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  "G2n|12|A-1-ii": {
+   "nodes": [
+    5,
+    6,
+    7,
+    8,
+    8,
+    8,
+    8,
+    9,
+    9,
+    10,
+    13,
+    15,
+    15,
+    16,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17
+   ],
+   "trans": [
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    7,
+    8,
+    8,
+    8,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ]
+  },
+  "G2n|12|A-1-iii": {
+   "nodes": [
+    2,
+    3,
+    3,
+    3,
+    4,
+    5,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    9,
+    10,
+    11,
+    13,
+    13
+   ],
+   "trans": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    7,
+    8,
+    8,
+    8,
+    8
+   ]
+  }
+ }
+}

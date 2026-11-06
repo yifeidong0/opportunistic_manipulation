@@ -1,6 +1,6 @@
 # Phase 2.13 handoff — transferable contact-transition graphs
 
-Updated 2026-11-06 02:24 CET. **Status: all experiments complete except the world-model error evaluation (running); page published at https://claude.ai/artifact/5J7QZkaofaVn8X5FgbfDp9 (republished when the WM table is in).** Started 2026-11-05 21:59:52 CET; hard deadline 2026-11-06 09:59.
+Updated 2026-11-06 02:29 CET. **Status: COMPLETE — every planned experiment finished or declared omitted; nothing running; page https://claude.ai/artifact/5J7QZkaofaVn8X5FgbfDp9 (version 2).** Started 2026-11-05 21:59:52 CET; closed 02:29 (deadline 09:59).
 
 ## Resume after a kill / power loss (everything is rebuilt from files on disk; a finished unit is skipped)
 
