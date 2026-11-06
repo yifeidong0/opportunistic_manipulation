@@ -24,3 +24,4 @@
 - 15:31 MPC smoke trial OK (M_G0c, library 4,571 edges, 54 s); MPC batch M_U + M_G0c on all 308 trials launched (queue bdex-q214_mpc, parallel 8, chunks of 3).
 - 15:41 hourly: Gt 32/54, Gts 28/54; MPC M_U 58/308 (54 valid, 22 successes), M_G0c starting; WM Gg at step 500/600; held-out WM error (c5w / U / G0c) written to wm_err/ood_UG0c.json; 15 units, load 17, slice 11.4 GB.
 - 15:51 Gg WM complete; held-out error with all four models launched (wm_err/ood.json); M_Gg MPC batch queued behind M_U/M_G0c (shared prefix, 8 units total).
+- 16:05 four-model held-out WM evaluation final (DECISIONS 7). Gt 41/54, Gts 35/54; MPC M_U 179, M_Gg 34, M_G0c 1 (queues interleave).

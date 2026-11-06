@@ -1,6 +1,6 @@
 # Phase 2.14 results — global frontier archive, cold-start transfer, matched play → world model → graph-MPC
 
-Updated 2026-11-06 15:41 CET. **Status: PARTIAL — Experiment 1 FINAL; Gt/Gts panel and MPC running (updated 15:41).** Built by `scripts/v214/page214.py` from `results/phase_2_14/summary_*.json`, `mpc_summary.json`, `wm_err/ood.json` (commit 5114c95, design sha 754e143554f9). Method: `METHOD_214.md`; decisions: `DECISIONS_214.md`; failures: `FAILURES_214.md`; handoff: `HANDOFF_214.md`.
+Updated 2026-11-06 16:05 CET. **Status: PARTIAL — Experiments 1 and 3a FINAL; Gt/Gts panel and MPC running (updated 16:05).** Built by `scripts/v214/page214.py` from `results/phase_2_14/summary_*.json`, `mpc_summary.json`, `wm_err/ood.json` (commit 843a349, design sha 754e143554f9). Method: `METHOD_214.md`; decisions: `DECISIONS_214.md`; failures: `FAILURES_214.md`; handoff: `HANDOFF_214.md`.
 
 ## Verdict
 _Written after every result of the phase is seen (pending)._
@@ -84,14 +84,14 @@ _Not available yet._
 
 Held-out set: U play of the 9 OOD contexts (seed 1), 499 rollouts; combined error = rotation / 30° + position / 3 cm (the task tolerances); 'no motion' = predicting that the object stays.
 
-| class (n rollouts @30) | no motion: combined error @10 / @30 / @60 | c5w: combined error @10 / @30 / @60 | U: combined error @10 / @30 / @60 | G0c: combined error @10 / @30 / @60 |
-|---|---|---|---|---|
-| tipped (25) | 2.718 / 6.945 / nan | 1.295 / 2.818 / nan | 1.423 / 2.918 / nan | 1.347 / 2.903 / nan |
-| fell back (15) | 1.070 / 1.675 / nan | 0.908 / 1.311 / nan | 0.883 / 1.289 / nan | 0.878 / 1.305 / nan |
-| slid (160) | 1.300 / 2.423 / 2.446 | 0.433 / 1.016 / 1.616 | 0.433 / 0.968 / 1.618 | 0.428 / 0.967 / 1.550 |
-| stayed (95) | 0.360 / 0.390 / 0.374 | 0.237 / 0.533 / 0.891 | 0.232 / 0.492 / 0.814 | 0.230 / 0.477 / 0.801 |
-| fixture contact (31) | 1.174 / 2.430 / 1.752 | 0.424 / 1.022 / 1.034 | 0.441 / 0.981 / 0.971 | 0.436 / 0.987 / 0.963 |
-| all (295) | 1.107 / 2.113 / 1.518 | 0.454 / 1.028 / 1.377 | 0.460 / 0.996 / 1.326 | 0.451 / 0.990 / 1.279 |
+| class (n rollouts @30) | no motion: combined error @10 / @30 / @60 | c5w: combined error @10 / @30 / @60 | U: combined error @10 / @30 / @60 | G0c: combined error @10 / @30 / @60 | Gg: combined error @10 / @30 / @60 |
+|---|---|---|---|---|---|
+| tipped (25) | 2.718 / 6.945 / nan | 1.295 / 2.818 / nan | 1.423 / 2.918 / nan | 1.347 / 2.903 / nan | 1.297 / 2.749 / nan |
+| fell back (15) | 1.070 / 1.675 / nan | 0.908 / 1.311 / nan | 0.883 / 1.289 / nan | 0.878 / 1.305 / nan | 0.906 / 1.212 / nan |
+| slid (160) | 1.300 / 2.423 / 2.446 | 0.433 / 1.016 / 1.616 | 0.433 / 0.968 / 1.618 | 0.428 / 0.967 / 1.550 | 0.429 / 0.980 / 1.588 |
+| stayed (95) | 0.360 / 0.390 / 0.374 | 0.237 / 0.533 / 0.891 | 0.232 / 0.492 / 0.814 | 0.230 / 0.477 / 0.801 | 0.236 / 0.536 / 0.850 |
+| fixture contact (31) | 1.174 / 2.430 / 1.752 | 0.424 / 1.022 / 1.034 | 0.441 / 0.981 / 0.971 | 0.436 / 0.987 / 0.963 | 0.424 / 0.989 / 1.017 |
+| all (295) | 1.107 / 2.113 / 1.518 | 0.454 / 1.028 / 1.377 | 0.460 / 0.996 / 1.326 | 0.451 / 0.990 / 1.279 | 0.451 / 0.999 / 1.327 |
 
 
 ### Closed-loop MPC (simulator-measured success, frozen manifest of 308 trials in 22 contexts)
