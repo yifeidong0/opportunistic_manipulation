@@ -9,12 +9,13 @@ SNAP="${SNAP:-.}"; export OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json; expo
 mapfile -t CUR < <(python -c "import json; D=json.load(open('results/phase_2_14/DESIGN_214.json')); print('\n'.join(D['primary']))")
 if [[ -n "${CTXS:-}" ]]; then IFS=',' read -r -a CUR <<< "$CTXS"; fi
 LIB="${LIB:-$ROOT/G0c/s$SEED}"
+if [[ -n "${SRCCTXS:-}" ]]; then IFS=',' read -r -a SRCS <<< "$SRCCTXS"; else SRCS=("${CUR[@]}"); fi   # SRCCTXS: source context list (default: the run list)
 for CTX in "${CUR[@]}"; do
   if [[ -f "$OUT/$CTX/index.json" ]] && python -c "import json,sys; sys.exit(0 if json.load(open('$OUT/$CTX/index.json')).get('status')=='COMPLETE' else 1)"; then
     echo "[$ARM s$SEED] $CTX complete, skipped"
   else
     ARGS=("${EXTRA[@]}")
-    if [[ "$ARM" == "Gt" || "$ARM" == "Gts" ]]; then SRC=(); for C in "${CUR[@]}"; do [[ "$C" != "$CTX" ]] && SRC+=("$C"); done; ARGS+=(--library "$LIB" --sources "${SRC[@]}"); fi
+    if [[ "$ARM" == Gt* || "$ARM" == Gv* || "$ARM" == Gf* ]]; then SRC=(); for C in "${SRCS[@]:-${CUR[@]}}"; do [[ "$C" != "$CTX" ]] && SRC+=("$C"); done; ARGS+=(--library "$LIB" --sources "${SRC[@]}"); fi
     python "$SNAP/scripts/v214/play214.py" --arm "$ARM" --ctx "$CTX" --seed "$SEED" --out "$OUT/$CTX" "${ARGS[@]}"
   fi
 done

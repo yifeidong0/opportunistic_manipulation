@@ -30,6 +30,7 @@ from opportunistic_play.graph213.binning import node_of
 from opportunistic_play.graph213.graph_store import Graph, Library, align_matrix, ctx_distance, theta_from_canon
 from opportunistic_play.graph213.telemetry import Telemetry, mem_ratio
 from opportunistic_play.graph214.archive import Archive
+from opportunistic_play.graph214.stats import load_stats
 from opportunistic_play.graph214.transfer import Predictor, features as tfeatures
 from opportunistic_play.planning.eval28 import settle
 from opportunistic_play.play.play210 import note
@@ -37,9 +38,10 @@ from opportunistic_play.play.play29 import SAVE, atomic_savez
 
 D = json.load(open("results/phase_2_14/DESIGN_214.json")); P = D["play"]; PR = D["priority"]; flat_state, nest_state = play213.flat_state, play213.nest_state
 # Gn (brief: novelty-only archive control) = Gg priority with the tipping and fixture terms zeroed
-ARMS = ("U", "G0c", "Ua", "Gg", "Gn", "Gh", "Gt", "Gts", "G0"); ARCHIVE_ARMS = ("Ua", "Gg", "Gn", "Gh"); TRANSFER_ARMS = ("Gt", "Gts"); CONT_ARMS = ("G0c", "Gt", "Gts", "G0")
+ARMS = ("U", "G0c", "Ua", "Gg", "Gn", "Gh", "Gt", "Gts", "Gt2", "Gt2s", "Gv", "Gvs", "Gf", "Gfs", "G0"); ARCHIVE_ARMS = ("Ua", "Gg", "Gn", "Gh"); TRANSFER_ARMS = ("Gt", "Gts", "Gt2", "Gt2s"); CONT_ARMS = ("G0c", "Gt", "Gts", "Gt2", "Gt2s", "Gf", "Gfs", "G0")
+STATS_ARMS = ("Gv", "Gvs", "Gf", "Gfs")                                            # second transfer study: statistics of source graphs (graph214.stats)
 # Gh (user variant 17:40): G0c local chaining while a decision still finds a new node; otherwise jump to the best never-expanded archive entry (repeat penalty); TRANSFER_ARMS = ("Gt", "Gts"); CONT_ARMS = ("G0c", "Gt", "Gts", "G0")
-PARENT213 = dict(U="U", G0c="G0c", Ua="U", Gg="U", Gn="U", Gh="U", Gt="G0c", Gts="G0c", G0="G0")                              # which Phase 2.13 arm supplies pool / labelled set / continuation rule
+PARENT213 = dict(U="U", G0c="G0c", Ua="U", Gg="U", Gn="U", Gh="U", Gt="G0c", Gts="G0c", Gt2="G0c", Gt2s="G0c", Gv="G0c", Gvs="G0c", Gf="G0c", Gfs="G0c", G0="G0")                              # which Phase 2.13 arm supplies pool / labelled set / continuation rule
 
 
 def cont_value(x, visits):
@@ -48,8 +50,8 @@ def cont_value(x, visits):
 
 
 class Collector214(play213.Collector213):
-    def __init__(self, a, split, ctx, arm214="U", lib=None, predictor=None, window=0, out=None):
-        super().__init__(a, split, ctx, lib=None, arm213=PARENT213[arm214]); self.arm214 = arm214; self.env = None; self.u = None; self.fx_boxes = None; self.out = out
+    def __init__(self, a, split, ctx, arm214="U", lib=None, predictor=None, window=0, out=None, stats=None):
+        super().__init__(a, split, ctx, lib=None, arm213=PARENT213[arm214]); self.arm214 = arm214; self.stats = stats; self.env = None; self.u = None; self.fx_boxes = None; self.out = out
         self.glib = None; self.tlib = lib; self.pred = predictor; self.window = int(window); self.restores = 0; self.known = set(); self.dlog = []; self._cur_entry = None; self.tfunnel = []
         W = dict(PR["w"], w_t=0.0, w_f=0.0) if arm214 == "Gn" else PR["w"]
         self.archive = Archive(W, temperature=PR["temperature"], epsilon=PR["epsilon"], reservoir=5, visits_of=lambda key: self.graph.visits.get(key, 0)) if arm214 in ARCHIVE_ARMS else None
@@ -75,7 +77,12 @@ class Collector214(play213.Collector213):
         from opportunistic_play.play.play210b import Collector210b
         if self.arm214 == "G0":                                                   # priority-4 arm: the Phase 2.13 G0 pool (own-edge retries) and labelled set
             return super().pool(pl, m, Rc, R_goal, fx, rng)
-        out, kind = Collector210b.pool(self, pl, m, Rc, R_goal, fx, rng); extra = []; led = dict(kind=kind, scene=self._scene_i, decision=self._dec_i, node=self._node["key"], mapped=[], own=[], window=bool(self.arm214 in TRANSFER_ARMS and self.charged < self.window))
+        out, kind = Collector210b.pool(self, pl, m, Rc, R_goal, fx, rng); extra = []
+        if self.arm214 in ("Gf", "Gfs") and self.stats is not None:               # Gf: walk the proposals whose family is useful in this state class first (weights logged)
+            w = [self.stats.f(self._node, c["meta"].get("source")) for c in out]; order = np.argsort(-(np.asarray(w) + 0.05 * rng.random(len(out)))); out = [out[int(i)] for i in order]
+            for c, wi in zip(out, [w[int(i)] for i in order]):
+                c["meta"]["f_stat"] = round(float(wi), 3)
+        led = dict(kind=kind, scene=self._scene_i, decision=self._dec_i, node=self._node["key"], mapped=[], own=[], window=bool(self.arm214 in TRANSFER_ARMS and self.charged < self.window))
         if led["window"] and self.tlib is not None and len(self.tlib):
             node = self._node; pref = lambda e: bool(e["labels"]["face_change"] or e["labels"]["env"] or e["labels"].get("cell_change", False)); scored = []
             for e in self.tlib.retrieve(node["cell"], node["gap_bin"], 12, rng, prefer=pref):
@@ -181,7 +188,10 @@ class Collector214(play213.Collector213):
                 continue
             if not ok_e:
                 break
-            if self.arm214 in CONT_ARMS and rng.random() > 0.2:
+            if self.arm214 in ("Gv", "Gvs") and rng.random() > 0.2:             # Gv: transferred state value + novelty, no hand-written tipping / fixture terms
+                gv = lambda x: 2.0 * self.stats.v(x[3]) + 0.3 / np.sqrt(1.0 + self.graph.visits.get(x[3]["key"], 0)) - 0.5 * float(not x[3]["settled"])
+                r = max(ok_e, key=lambda x: gv(x) + 1e-3 * rng.random()); r[0]["continue_value"] = round(float(gv(r)), 3); r[0]["stat_value"] = round(float(self.stats.v(r[3])), 3)
+            elif self.arm214 in CONT_ARMS and rng.random() > 0.2:
                 r = max(ok_e, key=lambda x: cont_value(x, self.graph.visits) + 1e-3 * rng.random()); r[0]["continue_value"] = round(float(cont_value(r, self.graph.visits)), 3)
             else:
                 r = ok_e[int(rng.integers(len(ok_e)))]
@@ -221,14 +231,17 @@ def load_library(lib_dir, sources, ctx, shuffle, seed):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--arm", required=True, choices=ARMS); ap.add_argument("--ctx", required=True); ap.add_argument("--seed", type=int, required=True); ap.add_argument("--budget", type=int, default=None); ap.add_argument("--out", required=True)
     ap.add_argument("--library", default=None); ap.add_argument("--sources", nargs="*", default=[]); ap.add_argument("--window", type=int, default=600, help="Gt/Gts: charged ticks of the cold-start window"); ap.add_argument("--rank", default="predictor", choices=["predictor", "descriptor"])
-    ap.add_argument("--predictor", default="results/phase_2_14/transfer/predictor.json"); ap.add_argument("--max-scenes", type=int, default=None); ap.add_argument("--decisions", type=int, default=None); ap.add_argument("--scene-limit", type=float, default=None); x = ap.parse_args()
+    ap.add_argument("--source-filter", default="all", choices=["all", "same_object", "same_tool"], help="Gt2: keep only sources sharing the destination's object (or tool)"); ap.add_argument("--predictor", default="results/phase_2_14/transfer/predictor.json"); ap.add_argument("--max-scenes", type=int, default=None); ap.add_argument("--decisions", type=int, default=None); ap.add_argument("--scene-limit", type=float, default=None); x = ap.parse_args()
     ctx = D["contexts"][x.ctx]; budget = x.budget or ctx["budget"]; a = play_args(ctx["object"], ctx["tool"], "A", x.seed); a.select = "uniform"; a.fixtures = "train"; a.decisions = int(x.decisions or P["decisions"]); a.scene_limit = float(x.scene_limit or P["scene_limit"]); max_scenes = int(x.max_scenes or P["max_scenes"])
     split = json.loads(play213.split_file().read_text()); out = Path(x.out); out.mkdir(parents=True, exist_ok=True); f = out / "index.json"; tel = Telemetry(out / "resource_log.csv", f"{x.arm}/s{x.seed}/{x.ctx}")
-    lib, used, pred = None, [], None
+    lib, used, pred, stats = None, [], None, None
+    srcs = [s_ for s_ in x.sources if s_ != x.ctx and (x.source_filter == "all" or (x.source_filter == "same_object" and D["contexts"][s_]["object"] == ctx["object"]) or (x.source_filter == "same_tool" and D["contexts"][s_]["tool"] == ctx["tool"]))]
     if x.arm in TRANSFER_ARMS:
-        lib, used = load_library(x.library, x.sources, ctx, shuffle=(x.arm == "Gts"), seed=x.seed); pred = Predictor(x.predictor if x.rank == "predictor" else None, mode=x.rank)
-    C = Collector214(a, split, ctx, arm214=x.arm, lib=lib, predictor=pred, window=x.window, out=out)
-    I = json.loads(f.read_text()) if f.exists() else dict(manifest=dict(object_spec=C.spec, args=vars(x), design_sha=D["sha256"], ctx=ctx, library=used, parent_arm=PARENT213[x.arm], decisions=a.decisions, scene_limit=a.scene_limit), episodes=[], scenes=[], seconds=0.0, counts={}, ecount={}, tcount={}, ticks=0, restores=0, status="RUNNING")
+        lib, used = load_library(x.library, srcs, ctx, shuffle=(x.arm in ("Gts", "Gt2s")), seed=x.seed); pred = Predictor(x.predictor if x.rank == "predictor" else None, mode=x.rank)
+    if x.arm in STATS_ARMS:
+        stats, used = load_stats(x.library, srcs, shuffle=(x.arm in ("Gvs", "Gfs")), seed=x.seed); print("stats", stats.describe(), flush=True)
+    C = Collector214(a, split, ctx, arm214=x.arm, lib=lib, predictor=pred, window=x.window, out=out, stats=stats)
+    I = json.loads(f.read_text()) if f.exists() else dict(manifest=dict(object_spec=C.spec, args=vars(x), design_sha=D["sha256"], ctx=ctx, library=used, stats=(stats.describe() if stats is not None else None), parent_arm=PARENT213[x.arm], decisions=a.decisions, scene_limit=a.scene_limit), episodes=[], scenes=[], seconds=0.0, counts={}, ecount={}, tcount={}, ticks=0, restores=0, status="RUNNING")
     gf = out / "graph.json"
     if gf.exists():
         C.graph = Graph.load(json.loads(gf.read_text())); C.known = {e["src"]["key"] for e in C.graph.edges} | {e["dst"]["key"] for e in C.graph.edges}
