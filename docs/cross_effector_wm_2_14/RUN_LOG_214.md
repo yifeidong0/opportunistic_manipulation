@@ -43,3 +43,4 @@
 - 21:18 pilot-2 analysed (DECISIONS 15): Gv kept, Gf and Gt2 not; Gv / Gvs confirmation on seeds 21–23 launched (6 units).
 - 22:12 hourly: confirmation-2 G0c 41, U 42, Gv 13, Gvs 13 of 54 (expected ≈ 00:50); ablations M_cacheG0c_wmU 154/176, M_cacheGg_wmG0c and M_c5w pending (≈ 23:15); second seed M_Gg_s1 247/308; 19 units, load 20, slice 12.1 GB.
 - 22:43 second planner seed complete (M_U_s1, M_G0c_s1, M_Gg_s1 308 each); pooled pipelines analysed (DECISIONS 17): all contrasts within ±1 pp over ~550 pairs.
+- 23:08 hourly: confirmation-2 G0c 44+, U 44+, Gv/Gvs ≈ 20 of 54; ablations M_cacheGg_wmG0c running, M_c5w pending; gallery renders in progress; pooled pipelines final (DECISIONS 17). Old-benchmark push started (DECISIONS 18): r1_m3h remainder of the official matrix launched (4 units until the 2.14 queues free the machine).
