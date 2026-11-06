@@ -1,0 +1,1 @@
+p214w_Gg 6G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json OPLAY_DEVICE=cpu PYTHONPATH=src python -m opportunistic_play.models.train28 --roots results/phase_2_14/wmdata/Gg_s1 results/phase_2_14/wmdata/Gg_s2 results/phase_2_14/wmdata/Gg_s3 --out results/phase_2_14/wm/Gg --steps 600 --init results/oplay210/wm/c5w --lr 2e-4 --n-fix 1 --seed 0
