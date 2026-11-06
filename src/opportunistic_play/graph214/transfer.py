@@ -30,7 +30,7 @@ class Predictor:
     def score(self, f, e=None, ctx_dist=0.0):
         if self.mode == "descriptor":
             useful = float(e["labels"].get("face_change", False) or e["labels"].get("cell_change", e["src"]["cell"] != e["dst"]["cell"])) if e is not None else 0.5
-            return 0.1 + 0.5 * useful * math.exp(-float(ctx_dist))
+            return useful * math.exp(-float(ctx_dist))                       # same 0..1 usefulness scale as the predictor (fixed 12:53 after the first pilot scene showed the earlier 0.1-0.6 scale never passed the local rate)
         z = float(np.dot(np.asarray(self.M["w"]), (np.asarray(f) - np.asarray(self.M["mean"])) / np.maximum(np.asarray(self.M["std"]), 1e-3)) + self.M["b"]); z = 0.0 if not math.isfinite(z) else max(-30.0, min(30.0, z)); return 1.0 / (1.0 + math.exp(-z))
 
 

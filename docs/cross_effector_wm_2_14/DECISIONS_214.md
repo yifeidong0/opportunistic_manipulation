@@ -5,3 +5,6 @@ Factors, contexts, budgets, arms, priority weights, transfer windows, metrics, s
 
 ## 2. Budget amended to 12,000 charged ticks per context (11:52, before any primary run)
 The smoke session (U, one scene) measured 5,931 charged ticks for 12 decisions × 8 branches, so the frozen 6,000 would have been a single scene and the archive arms could never restore across scenes. Budget set to 12,000 (≈ 2 scenes, ~24 decisions); transfer windows scale with it (1,200 / 2,400 ticks). Throughput estimate: ~65 s wall per scene unloaded, ~3–6 min per session under 11 parallel units → the 216-session panel fits the 13:34–15:50 window. DESIGN_214.json re-frozen (new sha in the file); no outcome of any arm comparison was seen.
+
+## 3. Descriptor-baseline score put on the predictor's scale (12:49)
+The first pilot scene showed the transfer funnel working for the predictor setting (36 retrieved → 27 instantiated → 9 IK-feasible → 9 selected and executed in the 3 window decisions) but the descriptor baseline selecting nothing (scores 0.10–0.15 against a local usefulness rate of 0.5), because its score formula (0.1 + 0.5·useful·e^−d) could not exceed the local rate. Changed to useful·e^−d (same 0–1 scale) before any pilot outcome was read; the two descriptor units were stopped, their partial outputs deleted and re-queued. Evidence used: funnel counts of one scene only.

@@ -10,3 +10,4 @@
 - 11:57 G0c development runs for the Gt pilot launched (seeds 11–12, 6 contexts of tools T0–T1; root results/phase_2_14/dev; queue bdex-q214_dev).
 - 12:01 corrected resume check passed: killed after 1 scene / 5,374 ticks, continued to 2 scenes / 9,668 ticks, no scene repeated, archive reloaded with 110 entries → smoke gate 22 checks, 0 failures (SMOKE_214.json).
 - 12:14 MPC manifest frozen (MANIFEST_214.json): 308 trials in 27 contexts (70 of 378 slots had no valid goal layout after 8 × 40 sampler attempts, mostly the pudding box and lego brick with the low step / turned wall; listed in the manifest); 132 support-face, 88 repose; starts flat 142 / tippable 118 / class unavailable 48; roles primary 210, OOD tool 42, OOD object 56.
+- 12:49 pilot launched 12:44 (8 units, parallel 4). Descriptor baseline score rescaled (DECISIONS 3); descriptor units restarted 12:49. Panel: U 14, G0c 15, Ua 14, Gg 9 of 54 contexts each at 12:36; 0 wall cuts; load 13; slice 8.4 GB.
