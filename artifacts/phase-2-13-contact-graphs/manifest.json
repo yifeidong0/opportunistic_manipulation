@@ -1368,6 +1368,43 @@
   "bytes": 3982145,
   "sha256": "105a1ba22f465599"
  },
+ "pairconf2_B-1-i_s31_sc0.mp4": {
+  "video": "pairconf2_B-1-i_s31_sc0.mp4",
+  "ctx": "B-1-i",
+  "seed": 31,
+  "scene": 0,
+  "arms": {
+   "U": {
+    "branches": 48,
+    "ticks": 3371,
+    "tool_tips": 0
+   },
+   "G0": {
+    "branches": 47,
+    "ticks": 2851,
+    "tool_tips": 0
+   },
+   "GS": {
+    "branches": 48,
+    "ticks": 3588,
+    "tool_tips": 0
+   },
+   "G0c": {
+    "branches": 47,
+    "ticks": 3374,
+    "tool_tips": 1
+   }
+  },
+  "root": "results/phase_2_13/conf2",
+  "playback": "4x (2 ticks per frame at 20 fps)",
+  "note": "identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included",
+  "status": "complete",
+  "codec": "h264",
+  "frames": "1824",
+  "duration_s": 91.2,
+  "bytes": 6545042,
+  "sha256": "667b8a37aabe7359"
+ },
  "pairconf_C-1-i_s21_sc0.mp4": {
   "video": "pairconf_C-1-i_s21_sc0.mp4",
   "ctx": "C-1-i",
@@ -1404,5 +1441,42 @@
   "duration_s": 81.8,
   "bytes": 6173198,
   "sha256": "b201d9bd522d08fa"
+ },
+ "pairiter_C-1-i_s11_sc0.mp4": {
+  "video": "pairiter_C-1-i_s11_sc0.mp4",
+  "ctx": "C-1-i",
+  "seed": 11,
+  "scene": 0,
+  "arms": {
+   "U": {
+    "branches": 48,
+    "ticks": 4100,
+    "tool_tips": 0
+   },
+   "G0": {
+    "branches": 44,
+    "ticks": 3361,
+    "tool_tips": 0
+   },
+   "GS": {
+    "branches": 43,
+    "ticks": 3395,
+    "tool_tips": 0
+   },
+   "G0c": {
+    "branches": 40,
+    "ticks": 2829,
+    "tool_tips": 0
+   }
+  },
+  "root": "results/phase_2_13/iter",
+  "playback": "4x (2 ticks per frame at 20 fps)",
+  "note": "identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included",
+  "status": "complete",
+  "codec": "h264",
+  "frames": "2080",
+  "duration_s": 104.0,
+  "bytes": 7094829,
+  "sha256": "e34ec12b19924361"
  }
 }
