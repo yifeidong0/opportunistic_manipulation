@@ -11,8 +11,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 D = json.load(open("results/phase_2_14/DESIGN_214.json")); OUT = Path("results/phase_2_14/figures"); OUT.mkdir(parents=True, exist_ok=True); GRID = D["metrics"]["grid"]
-COL = dict(U="#7a7f87", G0c="#27ae60", Ua="#8e44ad", Gg="#d35400", Gn="#c0392b", Gh="#16a085", Gt="#2a6fd1", Gts="#9fb8e0", G0="#2980b9")
-LAB = dict(U="U · uniform play", G0c="G0c · local continuation rule", Ua="Ua · random archive restore", Gg="Gg · global frontier archive", Gn="Gn · novelty-only archive", Gh="Gh · local chain + jump to best fresh state", Gt="Gt · cold-start transfer", Gts="Gts · shuffled transfer (control)", G0="G0 · full local graph policy")
+COL = dict(U="#7a7f87", G0c="#27ae60", Ua="#8e44ad", Gg="#d35400", Gn="#c0392b", Gh="#16a085", Gv="#2c3e50", Gvs="#95a5a6", Gt="#2a6fd1", Gts="#9fb8e0", G0="#2980b9")
+LAB = dict(U="U · uniform play", G0c="G0c · local continuation rule", Ua="Ua · random archive restore", Gg="Gg · global frontier archive", Gn="Gn · novelty-only archive", Gh="Gh · local chain + jump to best fresh state", Gv="Gv · state-value transfer", Gvs="Gvs · shuffled classes (control)", Gt="Gt · cold-start transfer", Gts="Gts · shuffled transfer (control)", G0="G0 · full local graph policy")
 
 
 def load(p):
@@ -96,6 +96,9 @@ def main():
     T = load("results/phase_2_14/summary_transfer.json")
     if T:
         coldstart(T)
+    C2 = load("results/phase_2_14/summary_conf2.json")
+    if C2:
+        curves(C2, "conf2", [a for a in ("U", "G0c", "Gv", "Gvs") if a in C2["arms"]], "statistics transfer: confirmation on untouched seeds 21–23")
     wm(); mpc(); print(sorted(p.name for p in OUT.glob("*.png")))
 
 

@@ -7,7 +7,7 @@ from pathlib import Path
 
 D = json.load(open("results/phase_2_14/DESIGN_214.json")); RES = Path("results/phase_2_14"); VD = RES / "videos"; OUT_MD = Path("docs/cross_effector_wm_2_14/RESULTS_214.md"); ART = RES / "artifact"
 STATUS = sys.argv[1] if len(sys.argv) > 1 else "PARTIAL"; NOW = time.strftime("%Y-%m-%d %H:%M CET"); COMMIT = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-LAB = dict(U="U · uniform play", G0c="G0c · local continuation rule (Phase 2.13 kept method)", Ua="Ua · random archive restore (control)", Gg="Gg · global frontier archive", Gn="Gn · novelty-only archive (control)", Gh="Gh · local chain + jump to the best fresh archived state (user variant, post hoc)", Gt="Gt · cold-start transfer", Gts="Gts · shuffled transfer (control)", G0="G0 · full local graph policy")
+LAB = dict(U="U · uniform play", G0c="G0c · local continuation rule (Phase 2.13 kept method)", Gv="Gv · state-value transfer in the continuation rule", Gvs="Gvs · Gv with shuffled classes (control)", Gf="Gf · family-prior transfer in the pool", Gfs="Gfs · shuffled (control)", Gt2="Gt2 · cold start, same-object sources", Gt2s="Gt2s · shuffled (control)", Ua="Ua · random archive restore (control)", Gg="Gg · global frontier archive", Gn="Gn · novelty-only archive (control)", Gh="Gh · local chain + jump to the best fresh archived state (user variant, post hoc)", Gt="Gt · cold-start transfer", Gts="Gts · shuffled transfer (control)", G0="G0 · full local graph policy")
 
 
 def load(p):
@@ -70,6 +70,16 @@ def pilot_table():
     for k, v in P["settings"].items():
         f = v["funnel"]; rows.append(f"| {k} | {v['n']} | {v['auc20']:+.2f} | {v['n@0.05']:+.2f} | {v['n@0.1']:+.2f} | {v['n@0.2']:+.2f} | {v['nodes']:+.2f} | {v['tips']:+.2f} | {f.get('retrieved', 0)} → {f.get('executed', 0)} → {f.get('new_node', 0)} |")
     return "\n".join(rows) + f"\n\n**Kept setting: `{P['keep']}`** (rule declared in DESIGN transfer.pilot; development seeds 11–12 only).\n"
+
+
+def pilot2_table():
+    P = load("results/phase_2_14/pilot2/summary_pilot2.json")
+    if not P:
+        return "_Pilot-2 not available yet._\n"
+    rows = ["| arm (vs G0c, development seeds 11–12, 6 contexts) | n pairs | Δ distinct nodes | Δ node AUC @20 % | Δ transitions | Δ face changes | funnel retrieved → IK → selected → executed → new node → face change |", "|---|---|---|---|---|---|---|"]
+    for a, v in P["settings"].items():
+        f = v["funnel"]; rows.append(f"| {LAB.get(a, a)} | {v['n']} | {ci(v['nodes'])} | {ci(v['auc20'])} | {ci(v['trans'])} | {ci(v['tips'])} | {f['retrieved']} → {f['ik']} → {f['selected']} → {f['executed']} → {f['new_node']} → {f['face_change']} |")
+    return "\n".join(rows) + f"\n\n**Kept by the rules of DECISIONS 12:** {', '.join(k for k, v in P['keep'].items() if v) or 'none'}; not kept: {', '.join(k for k, v in P['keep'].items() if not v) or 'none'}.\n"
 
 
 def wm_table():
@@ -143,6 +153,17 @@ Design: 18 primary contexts (6 tools × 6 objects × 3 fixtures, balanced sparse
 ![funnel](../../results/phase_2_14/figures/funnel.png)
 
 {funnel_table(T)}
+
+## Experiment 2b — transfer of statistics instead of actions (second study, user direction; DECISIONS 12–15)
+Three directions, each with a shuffled control: **Gv** replaces the hand-written tipping / fixture terms of the continuation rule by P_src(useful | state class) estimated from the other contexts' graphs; **Gf** orders the proposal pool by P_src(useful | state class, proposal family); **Gt2** restricts cold-start sources to same-object contexts. Pilot on development seeds, then the kept arm on untouched seeds 21–23 against freshly run G0c and U.
+
+### Pilot-2 (development seeds 11–12)
+{pilot2_table()}
+
+### Confirmation (untouched seeds 21–23, 18 primary contexts)
+![conf2](../../results/phase_2_14/figures/conf2.png)
+
+{play_tables(load("results/phase_2_14/summary_conf2.json"), ["U", "G0c", "Gv", "Gvs"], ["Gv-G0c", "Gv-Gvs", "Gvs-G0c", "G0c-U", "Gv-U"], "Confirmation of the kept statistics-transfer arm", "Seeds never used for any decision; G0c and U re-run on the same seeds under identical conditions.")}
 
 ## Experiment 3 — matched play data → world model → graph cache → MPC
 ### World models (identical recipe: c5w warm start, 600 steps, equal charged-tick data budgets)
