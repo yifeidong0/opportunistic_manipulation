@@ -32,3 +32,7 @@
 - 02:22 artifact published (version 1, before the WM table): https://claude.ai/artifact/5J7QZkaofaVn8X5FgbfDp9 — 21 supporting files (web hero 5.5 MB, microscope, three pairs, confirmation pair, bridge, 7 figures; 39 MB). QA gate on all 8 videos: 145 checks, 0 failures. Superseded test renders deleted.
 - 02:27 WM error evaluation written (`results/phase_2_13/wm_err/s3.json`, 1,895 rollouts, 303 groups); H4 not supported (FAILURES, DECISIONS 13). Last MPC queue empty.
 - 02:29 final RESULTS / page regenerated with the verdict and the WM table; artifact republished (version 2); all units stopped; phase closed 7 h 30 min before the deadline.
+- 05:28 user: iterate and ablate the method to make the performance better (time left). Machine idle, 65 GB disk free.
+- 05:33 arms GS (frozen-atlas proposals + G0 selection + G0 continuation), G0c (continuation-only ablation) and G0l (labelled-set-only ablation) added to `play213.py`; `--scene-limit` flag; snapshot s3 now imports its own `src` (a `docs` link was needed: the earlier snapshots resolved `src` to the working tree, which was byte-identical, so no run was affected). Smoke tests passed (05:34).
+- 05:35 round 1 launched: U G0 GS G0c G0l × seeds 11–12, all 27 contexts, scene cap 300 s, 10 units (`jobs/p213_iter.txt`, queue `bdex-q213_iter`).
+- 05:40 free analyses: graph-MPC by measured start state (`mpc_start213.py`: face goals from flat starts 0/25 for every controller) and cold-start transfer (`coldstart213.py`: G1 − G0 nodes +0.33 at 10 % of the budget, gone by 50 %). Written to ITERATION_213.md.
