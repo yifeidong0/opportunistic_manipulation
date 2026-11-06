@@ -38,3 +38,4 @@
 - 19:25 hourly: Gn 46/54, Gh 46/54, pilot-2 28/84 (parallel 4), MPC M_G0c 201/308, M_none 110/220, other ablations pending; load 21, slice 11.4 GB, 0 wall cuts. Confirmation baselines G0c + U on untouched seeds 21–23 launched (root results/phase_2_14/conf2, queue bdex-q214_conf2_base, parallel 3; raised when Gh / Gn finish).
 - 19:45 Gh final (DECISIONS 13): coverage = G0c, face changes +7.1 [+2.9, +12.0]; Gn: same coverage loss as Gg, fewer face changes. Gh video (T0-O2-iii 30 7) rendering.
 - 20:03 Gn complete (54/54); exploration summary final for U/G0c/Ua/Gg/Gn/Gh (324 sessions).
+- 20:21 hourly: M_G0c seed 0 complete (308); ablations M_none 176/220, M_G0c_shuf 41; pilot-2 55/84; confirmation baselines G0c 10, U 8 of 54; load 23, slice 13.1 GB, 0 of 378 scenes wall-cut. Second planner seed relaunched for M_G0c / M_Gg with the same parallel limit as the ablations (no starvation).
