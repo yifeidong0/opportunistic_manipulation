@@ -31,3 +31,4 @@
 - 17:08 Experiment 2 final (DECISIONS 9). MPC: M_U 308/308, M_Gg 254, M_G0c 91; ablation batch (M_none, M_G0c_shuf, M_cacheG0c_wmU, M_cacheGg_wmG0c, M_c5w on the 220 face + repose trials) queued behind the primaries (shared 8 units). Gn 9/54.
 - 17:09 second planner seed for M_U / M_G0c / M_Gg launched (queue bdex-q214_mpc_seed1, 3 extra units); memory watchdog started.
 - 17:33 hourly: MPC M_U 308, M_Gg 270, M_G0c 103, M_U_s1 193; ablations starting (M_none 9); Gn 19/54; slice 8.6 GB (watchdog log), load 14. Partial paired (not a result): M_Gg − M_U +0.8 pp [−3.4, +4.9] over 242 pairs (discordant 16 / 14); M_G0c − M_U +5.4 pp [−3.6, +16.5] over 92 pairs.
+- 17:42 Gh smoke OK (2 scenes, 24 decisions: 8 local chain steps, 16 jumps of which 12 restores; 17 nodes). Gh launched on seeds 1–3 (6 units, two context halves per seed; queue bdex-q214_gh).
