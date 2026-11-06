@@ -94,3 +94,14 @@ def test_align_matrix_swap_is_proper_and_carries_gravity():
     assert align_matrix("-c2", "+c0-c1") is None and np.allclose(align_matrix("-c2", "+c2"), np.diag(align_flip("-c2", "+c2")))
     o = _Obj(); th = theta_from_canon(dict(s=[0.5, -0.5, 1.0], a=[0, 0, -1.0], v=[1.0, 0, 0], L=0.4, delta=0.01, ms=0.5, phi=0.0, psi=0.0, leg2="none"), o, np.array([0, 1, 2]), np.array([0.05, 0.05, 0.1]), 0.2, flip=M)
     assert th["a"][1] < -0.99                                                                                       # the approach (along gravity) now points along -c1: from above the -c1 rest
+
+
+def test_iteration_arm_routing():
+    """Iteration round 1 (2026-11-06): GS = atlas parent + graph labelled set + graph continuation; G0c = continuation only; G0l = labelled set only."""
+    import importlib.util, sys
+    spec = importlib.util.spec_from_file_location("play213", Path(__file__).resolve().parents[3] / "scripts" / "v213" / "play213.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    assert m.PARENT["GS"] == "E" and m.PARENT["G0c"] == "A" and m.PARENT["G0l"] == "A"
+    assert "GS" in m.GRAPH_ARMS and "GS" in m.CONT_ARMS
+    assert "G0c" not in m.GRAPH_ARMS and "G0c" in m.CONT_ARMS
+    assert "G0l" in m.GRAPH_ARMS and "G0l" not in m.CONT_ARMS
+    assert "G0" in m.GRAPH_ARMS and "G0" in m.CONT_ARMS and "U" not in m.GRAPH_ARMS and "U" not in m.CONT_ARMS
