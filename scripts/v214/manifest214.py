@@ -35,9 +35,9 @@ def main():
         for fam, n in SLOTS:
             for i in range(n):
                 want = "flat" if (i // 2) % 2 == 0 else "tippable"; n_req[want] += 1; t = None
-                for attempt in range(60):
+                for attempt in range(8):
                     try:
-                        cand = sample_trial(f"{cid}_{SHORT[fam]}_{i}", i, c["object"], c["tool"], fam, V, com_b, size, table, [rec], rng)
+                        cand = sample_trial(f"{cid}_{SHORT[fam]}_{i}", i, c["object"], c["tool"], fam, V, com_b, size, table, [rec], rng, max_attempts=40)
                     except RuntimeError as ex:                                      # the sampler's own 120 attempts found no layout: count and draw again
                         unreal.append(dict(ctx=cid, slot=f"{SHORT[fam]}_{i}", attempt=attempt, why=str(ex)[:120])); continue
                     if cls[cand["pose_start"]][0] == want or want not in have:
@@ -49,7 +49,7 @@ def main():
                     rej[k] = rej.get(k, 0) + v
                 t.update(ctx=cid, role=c["role"], start_class=cls[t["pose_start"]][0], start_ease=cls[t["pose_start"]][1], start_class_requested=want, start_class_available=(want in have), attempts_class=attempt + 1); n_got[t["start_class"] if want in have else "unavailable"] += 1; trials.append(t)
         cells[cid] = dict(ctx=cid, tool=c["tool"], object=c["object"], fixture=c["fixture"], recipe=c["recipe"], role=c["role"], trials=trials)
-    body = dict(kind="214mpc", version="2.14", frozen=time.strftime("%Y-%m-%d %H:%M CET"), design_sha=D["sha256"], rules=dict(stable=STABLE, clear=CLEAR, tol=TOL, min_rot_deg=60, min_disp_m=0.06, cap_ticks=600, per_context="8 reorientation (yaw/face alternating), 2 reposition, 4 repose; start class alternating flat / tippable by rejection sampling where available"),
+    body = dict(kind="214mpc", version="2.14", frozen=time.strftime("%Y-%m-%d %H:%M CET"), design_sha=D["sha256"], rules=dict(stable=STABLE, clear=CLEAR, tol=TOL, min_rot_deg=60, min_disp_m=0.06, cap_ticks=600, per_context="8 reorientation (yaw/face alternating), 2 reposition, 4 repose; start class alternating flat / tippable by rejection sampling (up to 8 draws of 40 sampler attempts) where available; a slot with no valid layout is skipped and listed"),
                 cells=cells, n=sum(len(c["trials"]) for c in cells.values()), rejected=rej, start_classes=dict(requested=n_req, obtained=n_got), sampler_failures=len(unreal), skipped_slots=skipped)
     body["sha256"] = hashlib.sha256(json.dumps(body, sort_keys=True, default=float).encode()).hexdigest(); out = Path("docs/cross_effector_wm_2_14/MANIFEST_214.json"); tmp = out.with_suffix(".tmp"); tmp.write_text(json.dumps(body, default=float)); tmp.replace(out)
     T = [t for c in cells.values() for t in c["trials"]]; print(out, len(cells), "cells", body["n"], "trials; rejected", rej, "sampler failures", len(unreal), "skipped slots", skipped, body["sha256"][:12]); print("face-change trials:", sum(1 for t in T if t.get("rot") and t["rot"]["support_change"]), "repose:", sum(t["family"] == "repose" for t in T), "start classes", n_got, "by role", {r: sum(t["role"] == r for t in T) for r in ("primary", "ood_tool", "ood_object_instance", "ood_object_category")})
