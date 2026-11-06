@@ -91,7 +91,7 @@ class Archive:
         E = self.eligible(); ex = [e["expansions"] for e in self.entries]
         return dict(entries=len(self.entries), alive=sum(e["alive"] for e in self.entries), eligible=len(E), nodes=len(self.by_node), dropped=self.n_dropped, replaced=self.n_replaced, restores=sum(e["restores"] for e in self.entries),
                     expansions=sum(ex), repeated_expansions=sum(max(0, x - 1) for x in ex), dead_ends=sum(nd["dead_ends"] for nd in self.nodes.values()), new_nodes=sum(nd["new_nodes"] for nd in self.nodes.values()),
-                    selections=len(self.selections), mean_entropy=(float(np.mean([s["entropy"] for s in self.selections])) if self.selections else None))
+                    selections=len(self.selections), mean_entropy=(float(np.mean([s["entropy"] for s in self.selections if "entropy" in s])) if any("entropy" in s for s in self.selections) else None))
 
     def save(self, npz_path, json_path, atomic_savez, atomic_json, new_from=0):
         """Snapshots of entries >= new_from go to npz_path (one file per scene); the bookkeeping of every entry goes to json_path (rewritten)."""
