@@ -11,8 +11,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 D = json.load(open("results/phase_2_14/DESIGN_214.json")); OUT = Path("results/phase_2_14/figures"); OUT.mkdir(parents=True, exist_ok=True); GRID = D["metrics"]["grid"]
-COL = dict(U="#7a7f87", G0c="#27ae60", Ua="#8e44ad", Gg="#d35400", Gt="#2a6fd1", Gts="#9fb8e0", G0="#2980b9")
-LAB = dict(U="U · uniform play", G0c="G0c · local continuation rule", Ua="Ua · random archive restore", Gg="Gg · global frontier archive", Gt="Gt · cold-start transfer", Gts="Gts · shuffled transfer (control)", G0="G0 · full local graph policy")
+COL = dict(U="#7a7f87", G0c="#27ae60", Ua="#8e44ad", Gg="#d35400", Gn="#c0392b", Gt="#2a6fd1", Gts="#9fb8e0", G0="#2980b9")
+LAB = dict(U="U · uniform play", G0c="G0c · local continuation rule", Ua="Ua · random archive restore", Gg="Gg · global frontier archive", Gn="Gn · novelty-only archive", Gt="Gt · cold-start transfer", Gts="Gts · shuffled transfer (control)", G0="G0 · full local graph policy")
 
 
 def load(p):
@@ -38,7 +38,7 @@ def curves(S, name, arms, title):
 
 
 def archive(S):
-    A = {a: S["arms"][a]["archive"] for a in ("Ua", "Gg") if a in S["arms"]}
+    A = {a: S["arms"][a]["archive"] for a in ("Ua", "Gg", "Gn") if a in S["arms"]}
     if not A:
         return
     fig, ax = plt.subplots(1, 4, figsize=(16, 3.8)); names = list(A)
@@ -46,13 +46,13 @@ def archive(S):
         v = [A[a][m] if A[a][m] is not None else 0 for a in names]; n = [S["arms"][a]["sessions"] for a in names]; ax[j].bar(names, [x / max(k, 1) if m != "mean_entropy" else x for x, k in zip(v, n)], color=[COL[a] for a in names]); ax[j].set_title(lab + ("" if m == "mean_entropy" else " / session"), fontsize=9); ax[j].grid(axis="y", alpha=0.3)
     fig.suptitle("archive diagnostics (Ua = uniform restore, Gg = priority restore)", fontsize=10); fig.tight_layout(); fig.savefig(OUT / "archive.png", dpi=130); plt.close(fig)
     fig, ax = plt.subplots(1, 1, figsize=(8, 3.8)); B = 12000; grid = [g * B for g in GRID]
-    for arm in ("U", "G0c", "Ua", "Gg"):
+    for arm in ("U", "G0c", "Ua", "Gg", "Gn"):
         if arm not in S["arms"]:
             continue
         cc = S["arms"][arm]["curves_cost"]
         for c, ls in (("0", "-"), ("50", "--"), ("200", ":")):
             if c in cc:
-                ax.plot(grid, cc[c], ls, color=COL[arm], label=f"{arm} · {c} ticks per restore" if arm in ("Ua", "Gg") or c == "0" else None)
+                ax.plot(grid, cc[c], ls, color=COL[arm], label=f"{arm} · {c} ticks per restore" if arm in ("Ua", "Gg", "Gn") or c == "0" else None)
     ax.set_xlabel("charged ticks (+ restore equivalents)"); ax.set_ylabel("distinct nodes"); ax.set_title("restore-cost sensitivity: coverage when each archive restore is charged 0 / 50 / 200 equivalent ticks", fontsize=9); ax.legend(fontsize=7); ax.grid(alpha=0.3); fig.tight_layout(); fig.savefig(OUT / "restore_cost.png", dpi=130); plt.close(fig)
 
 
@@ -92,7 +92,7 @@ def mpc():
 def main():
     S = load("results/phase_2_14/summary_play.json")
     if S:
-        curves(S, "exploration", [a for a in ("U", "G0c", "Ua", "Gg", "G0") if a in S["arms"]], "exploration at equal charged ticks (18 primary contexts × seeds 1–3)"); archive(S)
+        curves(S, "exploration", [a for a in ("U", "G0c", "Ua", "Gg", "Gn", "G0") if a in S["arms"]], "exploration at equal charged ticks (18 primary contexts × seeds 1–3)"); archive(S)
     T = load("results/phase_2_14/summary_transfer.json")
     if T:
         coldstart(T)

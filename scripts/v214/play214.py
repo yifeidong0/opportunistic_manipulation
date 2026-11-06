@@ -36,8 +36,8 @@ from opportunistic_play.play.play210 import note
 from opportunistic_play.play.play29 import SAVE, atomic_savez
 
 D = json.load(open("results/phase_2_14/DESIGN_214.json")); P = D["play"]; PR = D["priority"]; flat_state, nest_state = play213.flat_state, play213.nest_state
-ARMS = ("U", "G0c", "Ua", "Gg", "Gt", "Gts", "G0"); ARCHIVE_ARMS = ("Ua", "Gg"); TRANSFER_ARMS = ("Gt", "Gts"); CONT_ARMS = ("G0c", "Gt", "Gts", "G0")
-PARENT213 = dict(U="U", G0c="G0c", Ua="U", Gg="U", Gt="G0c", Gts="G0c", G0="G0")                              # which Phase 2.13 arm supplies pool / labelled set / continuation rule
+ARMS = ("U", "G0c", "Ua", "Gg", "Gn", "Gt", "Gts", "G0"); ARCHIVE_ARMS = ("Ua", "Gg", "Gn")    # Gn (brief: novelty-only archive control) = Gg priority with the tipping and fixture terms zeroed; TRANSFER_ARMS = ("Gt", "Gts"); CONT_ARMS = ("G0c", "Gt", "Gts", "G0")
+PARENT213 = dict(U="U", G0c="G0c", Ua="U", Gg="U", Gn="U", Gt="G0c", Gts="G0c", G0="G0")                              # which Phase 2.13 arm supplies pool / labelled set / continuation rule
 
 
 def cont_value(x, visits):
@@ -49,7 +49,8 @@ class Collector214(play213.Collector213):
     def __init__(self, a, split, ctx, arm214="U", lib=None, predictor=None, window=0, out=None):
         super().__init__(a, split, ctx, lib=None, arm213=PARENT213[arm214]); self.arm214 = arm214; self.env = None; self.u = None; self.fx_boxes = None; self.out = out
         self.glib = None; self.tlib = lib; self.pred = predictor; self.window = int(window); self.restores = 0; self.known = set(); self.dlog = []; self._cur_entry = None; self.tfunnel = []
-        self.archive = Archive(PR["w"], temperature=PR["temperature"], epsilon=PR["epsilon"], reservoir=5, visits_of=lambda key: self.graph.visits.get(key, 0)) if arm214 in ARCHIVE_ARMS else None
+        W = dict(PR["w"], w_t=0.0, w_f=0.0) if arm214 == "Gn" else PR["w"]
+        self.archive = Archive(W, temperature=PR["temperature"], epsilon=PR["epsilon"], reservoir=5, visits_of=lambda key: self.graph.visits.get(key, 0)) if arm214 in ARCHIVE_ARMS else None
         self.obj_size = float(self.spec.get("size", 0.0) or 0.0); self.obj_mass = float(self.spec.get("mass", 0.0) or 0.0)
 
     # ------------------------------------------------------------------ scenes: fixed layout per session, new start pose per scene (seed-determined, arm-independent)
@@ -221,7 +222,7 @@ def main():
     if gf.exists():
         C.graph = Graph.load(json.loads(gf.read_text())); C.known = {e["src"]["key"] for e in C.graph.edges} | {e["dst"]["key"] for e in C.graph.edges}
     if C.archive is not None and (out / "archive.json").exists():
-        C.archive = Archive.load(out / "archive.json", out, w=PR["w"], temperature=PR["temperature"], epsilon=PR["epsilon"], reservoir=5, visits_of=lambda key: C.graph.visits.get(key, 0))
+        C.archive = Archive.load(out / "archive.json", out, w=(dict(PR["w"], w_t=0.0, w_f=0.0) if x.arm == "Gn" else PR["w"]), temperature=PR["temperature"], epsilon=PR["epsilon"], reservoir=5, visits_of=lambda key: C.graph.visits.get(key, 0))
     C.counts = dict(I.get("counts", {})); C.ecount = dict(I.get("ecount", {})); C.tcount = dict(I.get("tcount", {})); C.charged = int(I["ticks"]); C.restores = int(I.get("restores", 0)); i = len(I["scenes"]); t_job = time.time(); base = float(I["seconds"])
     if I["scenes"]:
         C.fx_boxes = I["scenes"][0]["fixtures"]; C.layout_turn = I["scenes"][0].get("layout_turn", 0)

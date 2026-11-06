@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 ap = argparse.ArgumentParser(); ap.add_argument("--root", default="results/phase_2_14/play"); ap.add_argument("--arms", nargs="+", default=["U", "G0c", "Ua", "Gg"]); ap.add_argument("--seeds", nargs="+", type=int, default=[1, 2, 3]); ap.add_argument("--ctxs", default="primary")
-ap.add_argument("--out", default="results/phase_2_14/summary_play.json"); ap.add_argument("--pairs", nargs="+", default=["Gg-G0c", "Gg-Ua", "G0c-U", "Ua-U", "Gg-U", "Gt-G0c", "Gt-Gts", "Gts-G0c", "G0-U", "G0-G0c"]); ap.add_argument("--restore-cost", nargs="+", type=int, default=[0, 50, 200]); a = ap.parse_args()
+ap.add_argument("--out", default="results/phase_2_14/summary_play.json"); ap.add_argument("--pairs", nargs="+", default=["Gg-G0c", "Gg-Ua", "G0c-U", "Ua-U", "Gg-U", "Gn-Gg", "Gn-Ua", "Gn-G0c", "Gn-U", "Gt-G0c", "Gt-Gts", "Gts-G0c", "G0-U", "G0-G0c"]); ap.add_argument("--restore-cost", nargs="+", type=int, default=[0, 50, 200]); a = ap.parse_args()
 D = json.load(open("results/phase_2_14/DESIGN_214.json")); ROOT = Path(a.root); GRID = D["metrics"]["grid"]; CTXS = D["primary"] if a.ctxs == "primary" else (D["ood"] if a.ctxs == "ood" else a.ctxs.split(","))
 
 
