@@ -1,6 +1,6 @@
 # Phase 2.13 results — transferable contact-transition graphs
 
-Updated 2026-11-06 02:28 CET. **Status: COMPLETE — 2026-11-06 02:29 CET: pre-registered play (seeds 1–3), confirmation (seeds 21–22), oracle probes, MPC (M0/M1 all trials, M2/M3 face strata), WM fine-tunes and error evaluation, 8 videos (QA 145 checks, 0 failures); 8/8/8 and 4/4/4 declared but not run.** Built by `scripts/v213/page213.py` from `results/phase_2_13/summary.json` (commit c4eae8a); design frozen 2026-11-05 22:10 CET (`DESIGN_213.json`, sha 4ee16605c2b3). Simulation only (ManiSkill 3 CPU PhysX, xArm7 holding a rigid everyday object as the tool). Phase 2.10b/2.12 numbers are context, never matched evidence.
+Updated 2026-11-06 07:01 CET. **Status: PARTIAL — post-hoc iteration: round 1 complete, confirmation on untouched seeds 31–33 running (updated 2026-11-06 07:01 CET).** Built by `scripts/v213/page213.py` from `results/phase_2_13/summary.json` (commit a5ce8fd); design frozen 2026-11-05 22:10 CET (`DESIGN_213.json`, sha 4ee16605c2b3). Simulation only (ManiSkill 3 CPU PhysX, xArm7 holding a rigid everyday object as the tool). Phase 2.10b/2.12 numbers are context, never matched evidence.
 
 ## What is being tested (four lines)
 1. Phase 2.12 found that transferred contact rankings are real but are spent in states that cannot tip: tipping is a property of the *state*. 2. Phase 2.13 builds, during goal-free play, a directed contact-transition graph (nodes = canonical gravity cell × fixture relation of the object configuration, edges = executed branches with their realised contact trace) and uses it to choose which branches to label and **which state to continue from** (G0), and to map frozen edges from earlier tool/object/fixture contexts (G1). 3. Controls at identical charged simulator ticks on identical scenes: uniform play (U), the frozen state-blind atlas of 2.12 (S) and shuffled sources (G1s). 4. 27 contexts = 3 tools × 3 objects × 3 fixtures in a frozen curriculum; anchor 12,000 ticks, every other context 4,000; seeds 1–2.
@@ -139,6 +139,72 @@ Seeds never used for any design or tuning decision; U and G0 re-run on the same 
 | G2n-G0 | 54 (21, 22) | -0.50 [-1.56, +0.48] (n=54) | 9/32/13 | -0.67 [-1.37, -0.02] (n=54) | +0.18 [-0.65, +0.96] (n=54) | -1.02 [-1.85, -0.28] (n=54) | {'G2n': 206, 'G0': 233} |
 
 *Seeds 1–3 are the pre-registered test (the primary evidence); seeds 21–22 were run as matched controls for the development variants with the G0 and U code unchanged, so they are an independent replication; the pooled line combines both and was computed after both were seen. Development seeds 11–12 are excluded.*
+
+## Post-hoc iteration round (2026-11-06, after the phase closed; ITERATION_213.md)
+### Graph-MPC by the measured start state (existing trials, no new runs)
+The start node of every MPC trial was computed from the first logged object pose with the play graphs' binning. **No controller changes a support face from a flat start (0 of 25 for all four)**: the play graphs hold almost no verified flat-to-standing edges (0.3 % of branches), so graph candidates cannot exist there; from tippable starts the baseline already succeeds in 18 % and the graph adds one trial. The planning question is bounded by the primitive set's physical capability, not by proposal ranking.
+
+| stratum · start state | n pairs | M0 baseline | M1 graph-MPC | M1 − M0 (95 % CI) | M2 shuffled | M3 trust |
+|---|---|---|---|---|---|---|
+| support-face goals · flat start (tip ease < 1) | 25 | 0/25 | 0/25 | +0.00 [+0.00, +0.00] (n=25) | 0/25 | 0/25 |
+| support-face goals · tippable start (≥ 1) | 28 | 5/28 | 6/28 | +0.04 [-0.11, +0.21] (n=28) | 5/28 | 5/28 |
+| all goals · flat | 57 | 19/57 | 22/57 | +0.05 [-0.05, +0.16] (n=57) | 0/25 | 0/25 |
+| all goals · tippable | 57 | 21/57 | 23/57 | +0.04 [-0.07, +0.14] (n=57) | 5/28 | 5/28 |
+| yaw goals | 44 | 24/44 | 26/44 | +0.05 [-0.09, +0.18] (n=44) | — | — |
+| reposition | 17 | 11/17 | 13/17 | +0.12 [-0.18, +0.41] (n=17) | — | — |
+| repose | 43 | 6/43 | 5/43 | -0.02 [-0.12, +0.07] (n=43) | 0/26 | 0/26 |
+
+### Cold-start transfer (existing play records)
+In a new context the own graph is empty, so mapped source edges can only matter early. Mapped edges (G1) give a small early coverage advantage over the own graph and over the shuffled control (about a third of a node at 10–20 % of the budget) that vanishes by half the budget; they do not bring the first face change earlier. The state-blind atlas's early advantage is twice as large and also fades. G0 reaches its *first* face change later than U while producing more in total: it chains into standing states rather than hitting them early.
+
+| contrast (78 pairs, non-anchor contexts, seeds 1–3) | Δ nodes @5 % of budget | @10 % | @20 % | @50 % | Δ ticks to first face change (censored) | sessions with a face change |
+|---|---|---|---|---|---|---|
+| G1-G0 | +0.00 [-0.27, +0.27] (n=78) | +0.33 [+0.08, +0.59] (n=78) | +0.28 [-0.05, +0.61] (n=78) | +0.08 [-0.44, +0.59] (n=78) | +124.19 [-106.48, +356.84] (n=78) | 0.385 vs 0.423 |
+| G1-G1s | +0.06 [-0.14, +0.28] (n=78) | +0.27 [+0.00, +0.55] (n=78) | +0.40 [+0.06, +0.74] (n=78) | +0.36 [-0.20, +0.95] (n=78) | +130.96 [-71.01, +344.87] (n=78) | 0.385 vs 0.436 |
+| G1s-G0 | -0.06 [-0.29, +0.17] (n=78) | +0.06 [-0.22, +0.33] (n=78) | -0.12 [-0.44, +0.22] (n=78) | -0.28 [-0.89, +0.31] (n=78) | -6.77 [-209.94, +202.53] (n=78) | 0.436 vs 0.423 |
+| G0-U | -0.05 [-0.28, +0.17] (n=78) | -0.09 [-0.36, +0.18] (n=78) | -0.14 [-0.47, +0.19] (n=78) | -0.29 [-0.91, +0.29] (n=78) | +234.28 [+22.56, +447.79] (n=78) | 0.423 vs 0.462 |
+| S-U | +0.00 [-0.26, +0.27] (n=78) | +0.54 [+0.23, +0.85] (n=78) | +0.73 [+0.36, +1.10] (n=78) | +0.53 [-0.09, +1.15] (n=78) | +140.35 [-124.61, +408.16] (n=78) | 0.462 vs 0.462 |
+
+### Round 1: hybrid and single-mechanism ablations (development seeds 11–12, all 27 contexts, matched conditions)
+| arm | proposals | labelled set | continuation |
+|---|---|---|---|
+| U | 2.10b mixture | uniform random | random settled branch |
+| G0 | mixture + 2 own-edge retries | 3 uniform + 2 bridge + 2 frontier + novelty | G0 value (novelty + tipping ease + fixture − not settled), ε = 0.2 |
+| **GS** | **frozen-atlas top-2 per target mode (Phase 2.12 pool) + mixture + own-edge retries** | G0 | G0 |
+| **G0c** | mixture | uniform random | G0 |
+| **G0l** | mixture + own-edge retries | G0 | random |
+
+All five arms were run anew under identical conditions (code snapshot s3, scene wall cap 300 s instead of the inherited 150 s, 10 units in parallel), so the frozen records of seeds 1–3 / 21–22 are not mixed in. Decision rule fixed before the data (DECISIONS 14): GS goes to a confirmation on untouched seeds 31–32 only if it gains ≥ 1.0 distinct nodes over U **and** loses < 0.5 face changes to G0 on these seeds; the ablations are reported, not confirmed.
+
+### Round 1 (development seeds 11–12, all 27 contexts; FINAL, 270 sessions, 0 scenes wall-cut)
+Outcome (DECISIONS 16): **GS fails the rule** (face changes vs G0 −0.70 [−2.22, +0.76]) and is not kept; **G0c (continuation rule only) equals G0** on every metric and beats U on nodes, transitions, face changes and curve AUC, so it is the variant carried forward; **G0l (labelled set only) loses the whole gain** (vs G0 −1.35 nodes, −0.94 face changes). On these seeds G0 also gains coverage over U (+1.63 nodes), which the frozen runs (150-s cap) did not show; the confirmation below tests whether that replicates on untouched seeds.
+
+| arm | sessions | charged ticks | executed branches | distinct nodes (mean) | transitions (mean) | tool-induced settled face changes (sessions with ≥ 1) | with fixture contact | decisions in tip-ease ≥ 1 states | mapped edges executed (face changes) |
+|---|---|---|---|---|---|---|---|---|---|
+| U | 54 | 232,000 | 3,626 | 12.3 | 9.11 | 229 (27/54) | 107 | 338/708 | 0 (0) |
+| G0 | 54 | 232,000 | 3,745 | 13.93 | 10.28 | 292 (28/54) | 141 | 373/712 | 0 (0) |
+| GS | 54 | 232,000 | 3,687 | 13.83 | 9.7 | 254 (25/54) | 157 | 363/682 | 0 (0) |
+| G0c | 54 | 232,000 | 3,619 | 13.65 | 10.06 | 298 (27/54) | 167 | 361/694 | 0 (0) |
+| G0l | 54 | 232,000 | 3,711 | 12.57 | 9.06 | 241 (26/54) | 109 | 350/735 | 0 (0) |
+
+| contrast | n pairs | Δ tool-induced face changes | wins / ties / losses | Δ fixture-assisted | Δ distinct nodes | Δ transitions |
+|---|---|---|---|---|---|---|
+| G0-U | 54 | +1.17 [+0.06, +2.28] (n=54) | 21/21/12 | +0.63 [-0.04, +1.35] (n=54) | +1.63 [+0.67, +2.65] (n=54) | +1.17 [+0.15, +2.26] (n=54) |
+| GS-U | 54 | +0.46 [-1.07, +2.04] (n=54) | 17/23/14 | +0.93 [+0.02, +2.15] (n=54) | +1.54 [+0.43, +2.59] (n=54) | +0.59 [-0.33, +1.54] (n=54) |
+| GS-G0 | 54 | -0.70 [-2.22, +0.76] (n=54) | 13/24/17 | +0.30 [-0.65, +1.43] (n=54) | -0.09 [-1.09, +0.81] (n=54) | -0.57 [-1.56, +0.43] (n=54) |
+| G0c-U | 54 | +1.28 [+0.02, +2.57] (n=54) | 18/25/11 | +1.11 [-0.04, +2.13] (n=54) | +1.35 [+0.18, +2.58] (n=54) | +0.94 [-0.15, +2.00] (n=54) |
+| G0l-U | 54 | +0.22 [-0.56, +0.98] (n=54) | 14/26/14 | +0.04 [-0.63, +0.70] (n=54) | +0.28 [-0.63, +1.30] (n=54) | -0.06 [-0.96, +0.83] (n=54) |
+| G0c-G0 | 54 | +0.11 [-0.91, +1.26] (n=54) | 16/21/17 | +0.48 [-0.41, +1.33] (n=54) | -0.28 [-1.44, +0.85] (n=54) | -0.22 [-1.28, +0.81] (n=54) |
+| G0l-G0 | 54 | -0.94 [-1.80, -0.17] (n=54) | 11/25/18 | -0.59 [-1.39, +0.20] (n=54) | -1.35 [-2.39, -0.33] (n=54) | -1.22 [-2.28, -0.22] (n=54) |
+| G0l-G0c | 54 | -1.06 [-2.24, +0.02] (n=54) | 8/27/19 | -1.07 [-2.19, +0.15] (n=54) | -1.07 [-2.26, +0.04] (n=54) | -1.00 [-2.04, +0.00] (n=54) |
+
+![iter](../../results/phase_2_13/figures/iter.png)
+
+### Iteration confirmation (untouched seeds 31–33, all 27 contexts)
+_Not available yet._
+
+![conf2](../../results/phase_2_13/figures/conf2.png)
+
 
 ## Transfer: mapped edges and aligned graphs
 | arm | alignment | retrieved | instantiated (tool approach exists) | IK-feasible | executed | same mode as source | settled face change |
@@ -377,4 +443,4 @@ Free-running prediction error on 1895 held-out labelled rollouts (seed-3 session
 - Every arm shares the generic instantiation loss of Phase 2.12 (about half of the sampled contacts admit no tool approach).
 
 ## Reproduction and provenance
-Branch `nov_5_contact_graph_2_13`, commit c4eae8a. Code snapshot used by the jobs: `results/phase_2_13/snap/s1/`. Records `results/phase_2_13/play/<arm>/s<seed>/<ctx>/` (index.json with the decision path, rec_*.json, trace_*.json proposal ledger with the mapped-edge funnel, ticks_*.npz per-tick replay logs, states_*.npz saved decision states, graph.json edge ledger, resource_log.csv). Probes `results/phase_2_13/probe/`. Summary `results/phase_2_13/summary.json`; figures `results/phase_2_13/figures/`; videos `results/phase_2_13/videos/` (copies in `interesting_results/213/`). Resume commands in `HANDOFF_213.md`.
+Branch `nov_5_contact_graph_2_13`, commit a5ce8fd. Code snapshot used by the jobs: `results/phase_2_13/snap/s1/`. Records `results/phase_2_13/play/<arm>/s<seed>/<ctx>/` (index.json with the decision path, rec_*.json, trace_*.json proposal ledger with the mapped-edge funnel, ticks_*.npz per-tick replay logs, states_*.npz saved decision states, graph.json edge ledger, resource_log.csv). Probes `results/phase_2_13/probe/`. Summary `results/phase_2_13/summary.json`; figures `results/phase_2_13/figures/`; videos `results/phase_2_13/videos/` (copies in `interesting_results/213/`). Resume commands in `HANDOFF_213.md`.
