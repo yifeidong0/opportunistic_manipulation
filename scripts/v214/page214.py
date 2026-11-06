@@ -7,7 +7,7 @@ from pathlib import Path
 
 D = json.load(open("results/phase_2_14/DESIGN_214.json")); RES = Path("results/phase_2_14"); VD = RES / "videos"; OUT_MD = Path("docs/cross_effector_wm_2_14/RESULTS_214.md"); ART = RES / "artifact"
 STATUS = sys.argv[1] if len(sys.argv) > 1 else "PARTIAL"; NOW = time.strftime("%Y-%m-%d %H:%M CET"); COMMIT = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-LAB = dict(U="U · uniform play", G0c="G0c · local continuation rule (Phase 2.13 kept method)", Ua="Ua · random archive restore (control)", Gg="Gg · global frontier archive", Gn="Gn · novelty-only archive (control)", Gt="Gt · cold-start transfer", Gts="Gts · shuffled transfer (control)", G0="G0 · full local graph policy")
+LAB = dict(U="U · uniform play", G0c="G0c · local continuation rule (Phase 2.13 kept method)", Ua="Ua · random archive restore (control)", Gg="Gg · global frontier archive", Gn="Gn · novelty-only archive (control)", Gh="Gh · local chain + jump to the best fresh archived state (user variant, post hoc)", Gt="Gt · cold-start transfer", Gts="Gts · shuffled transfer (control)", G0="G0 · full local graph policy")
 
 
 def load(p):
@@ -41,11 +41,11 @@ def archive_table(S):
     if not S or not any(a in S["arms"] for a in ("Ua", "Gg")):
         return "_Not available yet._\n"
     rows = ["| arm | archive entries (sum) | nodes | restores | expansions | repeated expansions | dead ends | new nodes found | yield (new nodes / expansion) | mean selection entropy | archive picks / local picks / no-pool |", "|---|---|---|---|---|---|---|---|---|---|---|"]
-    for a in ("Ua", "Gg", "Gn"):
+    for a in ("Ua", "Gg", "Gn", "Gh"):
         if a in S["arms"]:
             x = S["arms"][a]["archive"]; rows.append(f"| {a} | {x['entries']} | {x['nodes']} | {x['restores']} | {x['expansions']} | {x['repeated']} | {x['dead_ends']} | {x['new_nodes']} | {round(x['new_nodes'] / x['expansions'], 3) if x['expansions'] else '—'} | {x['mean_entropy']} | {x['archive_picks']} / {x['local_picks']} / {x['no_pool']} |")
     sens = ["| contrast | Δ nodes, restores free | Δ nodes at 50 ticks per restore | at 200 ticks per restore | Δ node AUC at 50 | at 200 |", "|---|---|---|---|---|---|"]
-    for k in ("Gg-G0c", "Gg-Ua", "Ua-U", "Gg-U", "Gn-Gg", "Gn-G0c"):
+    for k in ("Gg-G0c", "Gg-Ua", "Ua-U", "Gg-U", "Gn-Gg", "Gn-G0c", "Gh-G0c", "Gh-Gg"):
         v = S["paired"].get(k)
         if v and v["n"]:
             sens.append(f"| {k} | {ci(v['nodes'])} | {ci(v.get('nodes_cost50'))} | {ci(v.get('nodes_cost200'))} | {ci(v.get('auc_nodes_cost50'))} | {ci(v.get('auc_nodes_cost200'))} |")
@@ -122,7 +122,7 @@ Design: 18 primary contexts (6 tools × 6 objects × 3 fixtures, balanced sparse
 ## Experiment 1 — global frontier archive (primary contrasts Gg − G0c and Gg − Ua)
 ![exploration](../../results/phase_2_14/figures/exploration.png)
 
-{play_tables(S, ["U", "G0c", "Ua", "Gg", "Gn", "G0"], ["Gg-G0c", "Gg-Ua", "G0c-U", "Ua-U", "Gg-U", "Gn-Gg", "Gn-Ua", "Gn-G0c", "Gn-U", "G0-U", "G0-G0c"], "Exploration at equal charged ticks (18 primary contexts × seeds 1–3)", "Curves at 5 / 10 / 20 / 50 / 100 % of the budget; AUC = mean of the curve; a session is truncated at the budget.")}
+{play_tables(S, ["U", "G0c", "Ua", "Gg", "Gn", "Gh", "G0"], ["Gg-G0c", "Gg-Ua", "G0c-U", "Ua-U", "Gg-U", "Gn-Gg", "Gn-Ua", "Gn-G0c", "Gn-U", "Gh-G0c", "Gh-Gg", "Gh-Gn", "Gh-U", "G0-U", "G0-G0c"], "Exploration at equal charged ticks (18 primary contexts × seeds 1–3)", "Curves at 5 / 10 / 20 / 50 / 100 % of the budget; AUC = mean of the curve; a session is truncated at the budget.")}
 
 ### Archive diagnostics
 ![archive](../../results/phase_2_14/figures/archive.png)

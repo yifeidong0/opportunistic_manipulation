@@ -37,8 +37,9 @@ from opportunistic_play.play.play29 import SAVE, atomic_savez
 
 D = json.load(open("results/phase_2_14/DESIGN_214.json")); P = D["play"]; PR = D["priority"]; flat_state, nest_state = play213.flat_state, play213.nest_state
 # Gn (brief: novelty-only archive control) = Gg priority with the tipping and fixture terms zeroed
-ARMS = ("U", "G0c", "Ua", "Gg", "Gn", "Gt", "Gts", "G0"); ARCHIVE_ARMS = ("Ua", "Gg", "Gn"); TRANSFER_ARMS = ("Gt", "Gts"); CONT_ARMS = ("G0c", "Gt", "Gts", "G0"); TRANSFER_ARMS = ("Gt", "Gts"); CONT_ARMS = ("G0c", "Gt", "Gts", "G0")
-PARENT213 = dict(U="U", G0c="G0c", Ua="U", Gg="U", Gn="U", Gt="G0c", Gts="G0c", G0="G0")                              # which Phase 2.13 arm supplies pool / labelled set / continuation rule
+ARMS = ("U", "G0c", "Ua", "Gg", "Gn", "Gh", "Gt", "Gts", "G0"); ARCHIVE_ARMS = ("Ua", "Gg", "Gn", "Gh"); TRANSFER_ARMS = ("Gt", "Gts"); CONT_ARMS = ("G0c", "Gt", "Gts", "G0")
+# Gh (user variant 17:40): G0c local chaining while a decision still finds a new node; otherwise jump to the best never-expanded archive entry (repeat penalty); TRANSFER_ARMS = ("Gt", "Gts"); CONT_ARMS = ("G0c", "Gt", "Gts", "G0")
+PARENT213 = dict(U="U", G0c="G0c", Ua="U", Gg="U", Gn="U", Gh="U", Gt="G0c", Gts="G0c", G0="G0")                              # which Phase 2.13 arm supplies pool / labelled set / continuation rule
 
 
 def cont_value(x, visits):
@@ -142,7 +143,7 @@ class Collector214(play213.Collector213):
                     self.archive.note_expansion(self._cur_entry, 0, 0, True); stat["dead_ends"] += 1
                 if self.archive is None or not self.archive.eligible():
                     break
-                e, info = self.archive.select(rng, "uniform" if self.arm214 == "Ua" else "priority"); u.set_state_dict(nest_state(e["state"])); self.restores += int(info["restore"]); stat["restores"] += int(info["restore"]); self._cur_entry = e; self.dlog.append(dict(scene=i, decision=d, src=src_key, no_pool=True, pick=info)); continue
+                e, info = (self.archive.select_jump(rng) if self.arm214 == "Gh" else self.archive.select(rng, "uniform" if self.arm214 == "Ua" else "priority")); u.set_state_dict(nest_state(e["state"])); self.restores += int(info["restore"]); stat["restores"] += int(info["restore"]); self._cur_entry = e; self.dlog.append(dict(scene=i, decision=d, src=src_key, no_pool=True, pick=info)); continue
             sel = self.label_set(pl, [c for c, _ in ok_c], m, Rc, rng); self._ends = []; stat["decisions"] += 1
             for j in sel:
                 c, qp = ok_c[int(j)]; rec, tl, e1, e2 = self.rollout(pl, c, saved, R_goal, qp, sc, mask); rec.update(scene=i, decision=d, kind=kind, group=f"{i}:{d}"); rec["bin"] = self.bin_of(rec); out_r.append(rec)
@@ -162,7 +163,16 @@ class Collector214(play213.Collector213):
             if self.arm214 in ARCHIVE_ARMS:
                 if not self.archive.eligible():
                     break
-                e, info = self.archive.select(rng, "uniform" if self.arm214 == "Ua" else "priority"); cur = next((x for x in ok_e if x[0]["eid"] == e["prov"]["eid"]), None)
+                if self.arm214 == "Gh" and ok_e and new_keys:                     # productive step: keep chaining locally with the G0c rule
+                    r = max(ok_e, key=lambda x: cont_value(x, self.graph.visits) + 1e-3 * rng.random()); e = next((z for z in self.archive.entries if z["prov"]["eid"] == r[0]["eid"]), None); info = dict(mode="local", key=r[3]["key"], restore=False, current=True, id=(e["id"] if e else None), new=len(new_keys))
+                    if e is None:
+                        e = self.archive.entries[-1]
+                    self.archive.selections.append(dict(info))
+                elif self.arm214 == "Gh":
+                    e, info = self.archive.select_jump(rng)
+                else:
+                    e, info = self.archive.select(rng, "uniform" if self.arm214 == "Ua" else "priority")
+                cur = next((x for x in ok_e if x[0]["eid"] == e["prov"]["eid"]), None)
                 if cur is not None:
                     cur[0]["chosen"] = True; self.graph.edges[-len(ends) + ends.index(cur)]["chosen"] = True; stat["local_picks"] += 1; st = cur[1] if (cur[1] is not None and rng.random() < float(a.p_hold)) else cur[2]; u.set_state_dict(st)
                 else:

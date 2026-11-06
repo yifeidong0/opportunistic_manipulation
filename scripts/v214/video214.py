@@ -9,7 +9,7 @@ spec = importlib.util.spec_from_file_location("video213", HERE.parents[1] / "v21
 D = json.load(open("results/phase_2_14/DESIGN_214.json")); v.D = D
 v.NAMES.update({"008_pudding_box": "pudding box (O3)", "061_foam_brick": "foam brick (O4)", "073-e_lego_duplo": "lego brick (O5)", "Whey_Protein_Chocolate_12_Packets": "protein box (P, unseen instance)", "SCHOOL_BUS": "toy bus (Q, unseen category)", "036_wood_block": "wood block (O0)", "003_cracker_box": "cracker box (O1)", "Wrigley_Orbit_Mint_Variety_18_Count": "Wrigley box (O2)"})
 v.TOOLN.update({"ycb:040_large_marker": "large marker (T0)", "ycb:011_banana": "banana (T1)", "ycb:004_sugar_box": "sugar box (T2)", "ycb:013_apple": "apple (T3)", "ycb:030_fork": "fork (T4)", "ycb:007_tuna_fish_can": "tuna can (T5)", "ycb:037_scissors": "scissors (H, unseen category)"})
-v.ARMN.update({"U": "U · uniform play", "G0c": "G0c · local rule", "Ua": "Ua · random restore", "Gg": "Gg · global frontier", "Gn": "Gn · novelty-only archive", "Gt": "Gt · cold-start transfer", "Gts": "Gts · shuffled transfer"})
+v.ARMN.update({"U": "U · uniform play", "G0c": "G0c · local rule", "Ua": "Ua · random restore", "Gg": "Gg · global frontier", "Gn": "Gn · novelty-only archive", "Gh": "Gh · chain + jump", "Gt": "Gt · cold-start transfer", "Gts": "Gts · shuffled transfer"})
 
 
 def main():

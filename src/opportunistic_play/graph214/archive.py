@@ -65,6 +65,21 @@ class Archive:
         info.update(id=e["id"], key=e["key"], current=e["id"] in self.current, restore=e["id"] not in self.current); e["restores"] += int(e["id"] not in self.current); self.selections.append(dict(info, id=e["id"]))
         return e, info
 
+    def select_jump(self, rng, w_rep=1.0):
+        """Gh (user variant, 2026-11-06 17:40): the best *never-expanded* eligible entry by novelty + tipping ease + fixture term minus a repeat penalty
+        on its node (w_rep * log(1 + node expansions)) and the node's dead-end rate; argmax with random tie-break (no softmax, no epsilon). Falls back
+        to the least-expanded entry when every entry has been expanded."""
+        E = self.eligible()
+        if not E:
+            return None, dict(reason="empty")
+        fresh = [e for e in E if e["expansions"] == 0]; pool = fresh if fresh else sorted(E, key=lambda e: e["expansions"])[:max(1, len(E) // 4)]
+        def score(e):
+            nd = self._node(e["key"]); ex = nd["expansions"]; w = self.w
+            return (w["w_n"] / math.sqrt(1.0 + float(self.visits_of(e["key"]))) + w["w_t"] * min(e["tip_ease"] / 3.0, 1.0) + w["w_f"] * float(e["gap_bin"] in ("touch", "near")) - w_rep * math.log1p(ex) - w["w_d"] * (nd["dead_ends"] / ex if ex else 0.0) - w["w_q"] * float(not e["settled"]))
+        sc = np.array([score(e) for e in pool]); best = np.flatnonzero(sc >= sc.max() - 1e-9); e = pool[int(best[int(rng.integers(len(best)))])]
+        info = dict(mode="jump", score=float(sc.max()), n_fresh=len(fresh), n_eligible=len(E), id=e["id"], key=e["key"], current=e["id"] in self.current, restore=e["id"] not in self.current, entropy=float(math.log(max(len(pool), 1))))
+        e["restores"] += int(info["restore"]); self.selections.append(dict(info)); return e, info
+
     # ------------------------------------------------------------------ outcome bookkeeping of one expansion (the K branches executed from an entry)
     def note_expansion(self, e, n_settled, new_nodes, dead_end):
         nd = self._node(e["key"]); e["expansions"] += 1; nd["expansions"] += 1; nd["settled_ends"] += int(n_settled); nd["new_nodes"] += int(new_nodes)
