@@ -185,10 +185,12 @@ See `FAILURES_214.md` (five contexts have no valid MPC goal layouts; archive res
     return md
 
 
-CAP = {"pair_play": "Identical scene, four strategies synchronised by charged tick (4×): U, G0c, Ua, Gg. Selected by the rule declared in DECISIONS before looking; a selected example, not a rate.",
+CAP = {"gallery_play": "Overview: six same-scene comparisons (one per target object, selected by the rule of DECISIONS 16 so that Gh failures are included), U / G0c / Gg / Gh on identical scenes, replayed from logged simulator states at 4× with simulated contact forces; white frames separate the episodes. Curated examples, not rates.",
+       "pair_gv": "Identical scene on an untouched seed: U, G0c, Gv (state-value transfer) and Gvs (shuffled control). Selected by the rule of DECISIONS 16; an example, not a rate.",
+       "pair_play": "Identical scene, four strategies synchronised by charged tick (4×): U, G0c, Ua, Gg. Selected by the rule declared in DECISIONS before looking; a selected example, not a rate.",
        "pair_transfer": "Identical scene: G0c, Gt and Gts during the cold-start window. Selected by the declared rule; an example, not a rate.",
        "pair_gh": "Identical scene: U, G0c, Gg and the user variant Gh (local chaining, jump to the best never-expanded archived state). Selected by the rule of DECISIONS 13; an example, not a rate."}
-PLACE = {"## Experiment 1": ["pair_play", "pair_gh"], "## Experiment 2": ["pair_transfer"]}
+PLACE = {"## What is being tested": ["gallery_play"], "## Experiment 1": ["pair_play", "pair_gh"], "## Experiment 2b": ["pair_gv"], "## Experiment 2": ["pair_transfer"]}
 
 
 def build_artifact(md):
@@ -196,9 +198,16 @@ def build_artifact(md):
 
     def vid_block(key):
         cand = sorted((k for k in M if k.startswith(key + "_") and (VD / k).exists()), key=len); name = cand[0] if cand else None
+        if key == "pair_gh" and len(cand) > 1:
+            return "\n".join(vid_one(k, key) for k in cand)
         if name is None:
             return f'<p class="muted">Video {key}: not rendered.</p>'
+        return vid_one(name, key)
+
+    def vid_one(name, key):
         src = VD / name; files[f"assets/{src.name}"] = str(src); poster = VD / (name[:-4] + ".jpg"); pj = ""
+        if src.stat().st_size > 15e6:
+            return f'<p class="muted">{name} ({src.stat().st_size / 1e6:.0f} MB) is in interesting_results/214 (too large for this page).</p>'
         if poster.exists():
             files[f"assets/{poster.name}"] = str(poster); pj = f' poster="assets/{poster.name}"'
         return f'<figure class="video"><video controls preload="metadata" playsinline{pj} src="assets/{src.name}"></video><figcaption><b>{name}</b> · {CAP.get(key, "")}</figcaption></figure>'
