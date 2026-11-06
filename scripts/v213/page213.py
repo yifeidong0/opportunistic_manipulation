@@ -341,7 +341,7 @@ def build_artifact(M):
     import re
     md = build_md(M); files = {}
     def vid_block(key):
-        name = next((k for k in M if k.startswith(key) and M[k]["status"] == "complete"), None)
+        cand = sorted((k for k in M if k.startswith(key + "_") and M[k]["status"] == "complete"), key=len); name = cand[0] if cand else None   # exact prefix: "pairconf" must not pick pairconf2_*, "hero" picks hero_G1 over hero_long_G1
         if name is None:
             return f'<p class="muted">Video {key}: not rendered.</p>'
         web = VD / (name[:-4] + "_web.mp4"); src = web if web.exists() else VD / name
@@ -382,7 +382,14 @@ def build_artifact(M):
             out.append(f"<p>{line}</p>")
     if buf:
         out.append(table("\n".join(buf)))
-    body = "\n".join(out); body = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", body); body = re.sub(r"`(.+?)`", r"<code>\1</code>", body); body = re.sub(r"_([^_\n]{3,}?)_", r"<i>\1</i>", body)
+    body = "\n".join(out); body = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", body); body = re.sub(r"`(.+?)`", r"<code>\1</code>", body)
+    # Markdown italics only in text between tags, never inside attributes or <code>, and only at word boundaries: a file name such as
+    # hero_G1_s1_web.mp4 must never become hero</i>G1_s1<i>web.mp4 (that broke every video of artifact versions 1-3, found 2026-11-06 08:50).
+    parts = re.split(r"(<code>.*?</code>|<[^>]+>)", body); in_code = False
+    for j, t in enumerate(parts):
+        if j % 2 == 0 and t:
+            t = re.sub(r"(?<![\w/.])_([^_\n<>]{3,}?)_(?![\w])", r"<i>\1</i>", t); parts[j] = re.sub(r"(?<![\w*])\*([^*\n<>]{3,}?)\*(?![\w*])", r"<i>\1</i>", t)
+    body = "".join(parts)
     page = f"""<title>Contact-Transition Graphs</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>

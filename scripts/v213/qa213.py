@@ -60,4 +60,13 @@ for mf in sorted(V.glob("*.json")):
         for arm, a in m["arms"].items():
             d = root / arm / f"s{m['seed']}" / m["ctx"]; R = json.loads((d / f"rec_{m['scene']:05d}.json").read_text()); check(a["branches"] == len(R), f"{name}: {arm} branches {a['branches']} vs records {len(R)}")
         print(f"  pair branch counts match records")
+import re as _re                                                              # published page: every referenced file is in files.json, exists on disk, and the HTML references are not mangled
+AP = Path("results/phase_2_13/artifact/page.html"); AF = Path("results/phase_2_13/artifact/files.json")
+if AP.exists() and AF.exists():
+    html = AP.read_text(); FJ = json.loads(AF.read_text()); refs = _re.findall(r'(?:src|poster)="([^"]+)"', html)
+    for r in refs:
+        check(r in FJ and Path(FJ[r]).exists(), f"artifact page references {r!r}, which is not a published file")
+    check(not _re.search(r'(?:src|poster)="[^"]*<', html), "artifact page has markup inside a src/poster attribute")
+    nv = len(_re.findall(r"<video", html)); check(nv == len({r for r in refs if r.endswith(".mp4")}), f"artifact page: {nv} video tags but {len({r for r in refs if r.endswith('.mp4')})} distinct video files (a video is placed twice?)")
+    print(f"  artifact page: {len(refs)} file references, {nv} videos checked")
 print(f"QA: {checks} checks, {len(fails)} failures"); [print("  FAIL", f) for f in fails]; sys.exit(1 if fails else 0)
