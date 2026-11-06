@@ -73,15 +73,15 @@ def pilot_table():
 
 
 def wm_table():
-    W = load("results/phase_2_14/wm_err/ood.json")
+    W = load("results/phase_2_14/wm_err/ood.json") or load("results/phase_2_14/wm_err/ood_UG0c.json")
     if not W:
         return "_Not available yet._\n"
-    T = W["table"]; names = [m.split("=")[0] for m in W["models"]]; classes = [c for c in ("tipped", "fell back", "slid", "stayed", "fixture contact", "all") if c in T]
-    rows = ["| class (n rollouts) | " + " | ".join(f"{n}: combined error @10 / @30 / @60" for n in names) + " |", "|---|" + "---|" * len(names)]
+    T = W["table"]; models = [m for m in T]; classes = [c for c in ("tipped", "fell back", "slid", "stayed", "fixture contact", "all") if c in T[models[-1]]]
+    rows = ["| class (n rollouts @30) | " + " | ".join(f"{m}: combined error @10 / @30 / @60" for m in models) + " |", "|---|" + "---|" * len(models)]
     for c in classes:
-        n = T[c].get("n") or T[c].get(names[0], {}).get("n", "")
-        rows.append(f"| {c} ({n}) | " + " | ".join(" / ".join(f"{T[c].get(m, {}).get(str(t), {}).get('comb_mean', float('nan')):.3f}" for t in (10, 30, 60)) for m in names) + " |")
-    return f"Held-out set: U play of the 9 OOD contexts (seed 1), {W.get('rollouts')} rollouts; combined error = rotation / 30° + position / 3 cm (the task tolerances).\n\n" + "\n".join(rows) + "\n"
+        n = T[models[-1]][c].get("30", {}).get("n", "")
+        rows.append(f"| {c} ({n}) | " + " | ".join(" / ".join(f"{T[m].get(c, {}).get(str(t), {}).get('comb_mean', float('nan')):.3f}" for t in (10, 30, 60)) for m in models) + " |")
+    return f"Held-out set: U play of the 9 OOD contexts (seed 1), {W.get('rollouts')} rollouts; combined error = rotation / 30° + position / 3 cm (the task tolerances); 'no motion' = predicting that the object stays.\n\n" + "\n".join(rows) + "\n"
 
 
 def mpc_tables():

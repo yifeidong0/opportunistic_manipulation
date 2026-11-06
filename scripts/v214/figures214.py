@@ -68,13 +68,13 @@ def coldstart(S):
 
 
 def wm():
-    W = load("results/phase_2_14/wm_err/ood.json")
+    W = load("results/phase_2_14/wm_err/ood.json") or load("results/phase_2_14/wm_err/ood_UG0c.json")
     if not W:
         return
-    T = W["table"]; models = list(W["models"]) if isinstance(W["models"], list) else list(W["models"]); names = [m.split("=")[0] for m in models]; classes = [c for c in ("tipped", "fell back", "slid", "stayed", "fixture contact", "all") if c in T]
+    T = W["table"]; names = list(T); classes = [c for c in ("tipped", "fell back", "slid", "stayed", "fixture contact", "all") if c in T[names[-1]]]
     fig, ax = plt.subplots(figsize=(11, 3.8)); x = np.arange(len(classes)); w = 0.8 / max(len(names), 1)
     for j, n in enumerate(names):
-        ax.bar(x + (j - len(names) / 2 + 0.5) * w, [T[c].get(n, {}).get("30", {}).get("comb_mean", np.nan) if isinstance(T[c].get(n), dict) else np.nan for c in classes], w, label=n)
+        ax.bar(x + (j - len(names) / 2 + 0.5) * w, [T[n].get(c, {}).get("30", {}).get("comb_mean", np.nan) for c in classes], w, label=n)
     ax.set_xticks(x); ax.set_xticklabels(classes); ax.set_ylabel("combined error at 30 ticks (rot/30° + pos/3 cm)"); ax.set_title("world-model free-running error on untouched OOD-context rollouts, by realised motion class", fontsize=9); ax.legend(fontsize=8); ax.grid(axis="y", alpha=0.3); fig.tight_layout(); fig.savefig(OUT / "wm_err.png", dpi=130); plt.close(fig)
 
 
