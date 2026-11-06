@@ -106,6 +106,20 @@ def extra_summary(path, title, note):
     return f"### {title}\n{note}\n\n" + "\n".join(rows) + "\n\n" + "\n".join(pr) + "\n"
 
 
+def mpc_section():
+    f = Path("results/phase_2_13/mpc_summary.json")
+    if not f.exists():
+        return "_No MPC trial record yet._"
+    X = json.loads(f.read_text()); rows = ["| planner | records (valid / invalid / pending of 135) | successes / valid | face-change goals | turn-about-vertical goals | position goals | median ticks to success | planning ms per call | graph candidates: retrieved → instantiated → decisions executing one |", "|---|---|---|---|---|---|---|---|---|"]
+    names = dict(M0="M0 · baseline primitive MPC (ours210, c5w WM, 24 scored)", M1="M1 · graph-MPC (same WM, same scored count; verified-edge candidates first)", M2="M2 · shuffled-source graph-MPC (control)", M3="M3 · graph-MPC + trust (development variant)")
+    for c, x in X["controllers"].items():
+        fu = x["funnel"]; rows.append(f"| {names.get(c, c)} | {x['records']} ({x['valid']} / {x['invalid']} / {x['pending']}) | {x['success']}/{x['valid']} | {x['face-change'][0]}/{x['face-change'][1]} | {x['yaw'][0]}/{x['yaw'][1]} | {x['move'][0]}/{x['move'][1]} | {x['t_success_median']} | {x['plan_ms']} | {fu['graph_retrieved']} → {fu['graph']} → {fu['executed_graph']} of {fu['decisions']} |")
+    pr = ["| paired contrast (same trials, same WM) | n valid pairs | Δ success (points) | only the graph planner / only M0 | face-change goals: planner / M0 (n) | Δ points on face-change goals |", "|---|---|---|---|---|---|"]
+    for k, v in X["paired"].items():
+        fc = v["face-change"]; pr.append(f"| {k} | {v['n']} | {ci(v['delta_pp'])} | {v['only_c']} / {v['only_m0']} | {fc['c']} / {fc['m0']} ({fc['n']}) | {ci(fc['delta_pp'])} |")
+    return "\n".join(rows) + "\n\n" + "\n".join(pr) + "\n\n*Trials: `MANIFEST_213.json` (27 training contexts × 2 reorientation (one turn about the vertical, one support-face change), 1 reposition, 2 repose), 2.10b protocol (30 deg / 3 cm, stop at the validated success, 600-tick cap). The face-change strata (reorientation 'face' and repose 'face', 54 trials) were run first for every planner as the small-scale test; M0 and M1 then on all 135. Success is observed in the simulator; the world model never decides it.*"
+
+
 def video_table(M):
     rows = ["| file | content | status | duration s | frames | codec | sha256 (16) | source records |", "|---|---|---|---|---|---|---|---|"]
     for k, m in M.items():
@@ -175,6 +189,9 @@ After the pre-registered arms were seen (23:35), the logs were mined for what pr
 
 ![dna](../../results/phase_2_13/figures/dna.png)
 ![funnel](../../results/phase_2_13/figures/funnel.png)
+
+## Graph-informed MPC (H3): same world model, same scored count, same trials
+{mpc_section()}
 
 ## Where the arms spend their decisions, and what the oracle says about those states
 {probe_table()}

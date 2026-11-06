@@ -1330,5 +1330,42 @@
   "duration_s": 91.7,
   "bytes": 9522291,
   "sha256": "b6dfc477e760a45e"
+ },
+ "pair_B-1-ii_s1_sc0.mp4": {
+  "video": "pair_B-1-ii_s1_sc0.mp4",
+  "ctx": "B-1-ii",
+  "seed": 1,
+  "scene": 0,
+  "arms": {
+   "U": {
+    "branches": 26,
+    "ticks": 1176,
+    "tool_tips": 0
+   },
+   "S": {
+    "branches": 46,
+    "ticks": 2665,
+    "tool_tips": 1
+   },
+   "G0": {
+    "branches": 31,
+    "ticks": 1964,
+    "tool_tips": 0
+   },
+   "G1": {
+    "branches": 44,
+    "ticks": 2883,
+    "tool_tips": 0
+   }
+  },
+  "root": "results/phase_2_13/play",
+  "playback": "4x (2 ticks per frame at 20 fps)",
+  "note": "identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included",
+  "status": "complete",
+  "codec": "h264",
+  "frames": "1472",
+  "duration_s": 73.6,
+  "bytes": 3982145,
+  "sha256": "105a1ba22f465599"
  }
 }

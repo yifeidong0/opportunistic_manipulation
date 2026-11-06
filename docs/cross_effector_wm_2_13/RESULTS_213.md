@@ -1,6 +1,6 @@
 # Phase 2.13 results — transferable contact-transition graphs
 
-Updated 2026-11-06 01:07 CET. **Status: PARTIAL — 01:10: pre-registered arms complete on seeds 1–3 (81 pairs per contrast, final); confirmation runs, MPC trials and WM fine-tunes running; videos rendered.** Built by `scripts/v213/page213.py` from `results/phase_2_13/summary.json` (commit 1d66389); design frozen 2026-11-05 22:10 CET (`DESIGN_213.json`, sha 4ee16605c2b3). Simulation only (ManiSkill 3 CPU PhysX, xArm7 holding a rigid everyday object as the tool). Phase 2.10b/2.12 numbers are context, never matched evidence.
+Updated 2026-11-06 01:42 CET. **Status: PARTIAL — 01:48: pre-registered arms final (81 pairs); MPC face-change subset complete for M0/M1/M3 (M2 half); confirmation runs at 16–18 of 27 contexts; WM fine-tunes finishing.** Built by `scripts/v213/page213.py` from `results/phase_2_13/summary.json` (commit 967ba10); design frozen 2026-11-05 22:10 CET (`DESIGN_213.json`, sha 4ee16605c2b3). Simulation only (ManiSkill 3 CPU PhysX, xArm7 holding a rigid everyday object as the tool). Phase 2.10b/2.12 numbers are context, never matched evidence.
 
 ## What is being tested (four lines)
 1. Phase 2.12 found that transferred contact rankings are real but are spent in states that cannot tip: tipping is a property of the *state*. 2. Phase 2.13 builds, during goal-free play, a directed contact-transition graph (nodes = canonical gravity cell × fixture relation of the object configuration, edges = executed branches with their realised contact trace) and uses it to choose which branches to label and **which state to continue from** (G0), and to map frozen edges from earlier tool/object/fixture contexts (G1). 3. Controls at identical charged simulator ticks on identical scenes: uniform play (U), the frozen state-blind atlas of 2.12 (S) and shuffled sources (G1s). 4. 27 contexts = 3 tools × 3 objects × 3 fixtures in a frozen curriculum; anchor 12,000 ticks, every other context 4,000; seeds 1–2.
@@ -27,6 +27,7 @@ Every simulator image is a kinematic replay of logged states (joint positions an
 | `microscope_G1_s1_A-1-i.mp4` | stratified deterministic sample (seed 213): face changes, fixture, pivot, slide, none, then any | complete | 191.0 | 5731 | h264 | 6cb6e32774070c9d | A-1-i |
 | `pair_A-1-i_s1_sc0.mp4` | identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included | complete | 77.2 | 1544 | h264 | 4b050aa9fbfc920b | A-1-i |
 | `pair_A-3-i_s1_sc0.mp4` | identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included | complete | 91.7 | 1833 | h264 | b6dfc477e760a45e | A-3-i |
+| `pair_B-1-ii_s1_sc0.mp4` | identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included | complete | 73.6 | 1472 | h264 | 105a1ba22f465599 | B-1-ii |
 
 ## Play: coverage and rare events (all complete sessions)
 | arm | sessions (complete / partial) | charged ticks | executed branches | distinct nodes (mean / session) | distinct transitions (mean) | nodes per 1k ticks | AUC nodes | tool-induced settled face changes (sessions with ≥ 1) | … with fixture contact | passive face changes | tip onsets | decisions in tip-ease ≥ 1 states | ticks > 45 N per 1k | peak RSS MB |
@@ -288,6 +289,22 @@ _Not available yet._
 ![dna](../../results/phase_2_13/figures/dna.png)
 ![funnel](../../results/phase_2_13/figures/funnel.png)
 
+## Graph-informed MPC (H3): same world model, same scored count, same trials
+| planner | records (valid / invalid / pending of 135) | successes / valid | face-change goals | turn-about-vertical goals | position goals | median ticks to success | planning ms per call | graph candidates: retrieved → instantiated → decisions executing one |
+|---|---|---|---|---|---|---|---|---|
+| M0 · baseline primitive MPC (ours210, c5w WM, 24 scored) | 55 (55 / 0 / 80) | 6/55 | 5/54 | 1/1 | 0/0 | 208.0 | 362.4 | 0 → 0 → 0 of 751 |
+| M1 · graph-MPC (same WM, same scored count; verified-edge candidates first) | 55 (54 / 1 / 80) | 6/54 | 6/53 | 0/1 | 0/0 | 331.5 | 451.4 | 18682 → 4256 → 123 of 712 |
+| M2 · shuffled-source graph-MPC (control) | 27 (26 / 1 / 108) | 5/26 | 5/26 | 0/0 | 0/0 | 161.0 | 341.3 | 5832 → 1936 → 42 of 315 |
+| M3 · graph-MPC + trust (development variant) | 53 (52 / 1 / 82) | 5/52 | 5/52 | 0/0 | 0/0 | 320.0 | 397.6 | 16614 → 4134 → 146 of 696 |
+
+| paired contrast (same trials, same WM) | n valid pairs | Δ success (points) | only the graph planner / only M0 | face-change goals: planner / M0 (n) | Δ points on face-change goals |
+|---|---|---|---|---|---|
+| M1-M0 | 54 | +0.00 [-9.26, +9.26] (n=54) | 3 / 3 | 6 / 5 (53) | +1.89 [-5.66, +9.43] (n=53) |
+| M2-M0 | 26 | +0.00 [-15.38, +15.38] (n=26) | 2 / 2 | 5 / 5 (26) | +0.00 [-15.38, +15.38] (n=26) |
+| M3-M0 | 52 | +0.00 [-7.69, +7.69] (n=52) | 2 / 2 | 5 / 5 (52) | +0.00 [-7.69, +7.69] (n=52) |
+
+*Trials: `MANIFEST_213.json` (27 training contexts × 2 reorientation (one turn about the vertical, one support-face change), 1 reposition, 2 repose), 2.10b protocol (30 deg / 3 cm, stop at the validated success, 600-tick cap). The face-change strata (reorientation 'face' and repose 'face', 54 trials) were run first for every planner as the small-scale test; M0 and M1 then on all 135. Success is observed in the simulator; the world model never decides it.*
+
 ## Where the arms spend their decisions, and what the oracle says about those states
 | arm | tipping-ease tercile of the visited state | states probed | mean ease | executed of 100 | P(a tipping candidate exists) | tipping branches per state |
 |---|---|---|---|---|---|---|
@@ -313,4 +330,4 @@ _Not available yet._
 - Every arm shares the generic instantiation loss of Phase 2.12 (about half of the sampled contacts admit no tool approach).
 
 ## Reproduction and provenance
-Branch `nov_5_contact_graph_2_13`, commit 1d66389. Code snapshot used by the jobs: `results/phase_2_13/snap/s1/`. Records `results/phase_2_13/play/<arm>/s<seed>/<ctx>/` (index.json with the decision path, rec_*.json, trace_*.json proposal ledger with the mapped-edge funnel, ticks_*.npz per-tick replay logs, states_*.npz saved decision states, graph.json edge ledger, resource_log.csv). Probes `results/phase_2_13/probe/`. Summary `results/phase_2_13/summary.json`; figures `results/phase_2_13/figures/`; videos `results/phase_2_13/videos/` (copies in `interesting_results/213/`). Resume commands in `HANDOFF_213.md`.
+Branch `nov_5_contact_graph_2_13`, commit 967ba10. Code snapshot used by the jobs: `results/phase_2_13/snap/s1/`. Records `results/phase_2_13/play/<arm>/s<seed>/<ctx>/` (index.json with the decision path, rec_*.json, trace_*.json proposal ledger with the mapped-edge funnel, ticks_*.npz per-tick replay logs, states_*.npz saved decision states, graph.json edge ledger, resource_log.csv). Probes `results/phase_2_13/probe/`. Summary `results/phase_2_13/summary.json`; figures `results/phase_2_13/figures/`; videos `results/phase_2_13/videos/` (copies in `interesting_results/213/`). Resume commands in `HANDOFF_213.md`.
