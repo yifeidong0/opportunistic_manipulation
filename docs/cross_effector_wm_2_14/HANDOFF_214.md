@@ -1,6 +1,6 @@
 # Phase 2.14 handoff
 
-Updated 2026-11-06 12:50 CET. **Status: Experiment 1 FINAL (Gg not kept; G0c − U replicates); Gt/Gts panel RUNNING (queue `bdex-q214_gt`); WM U / G0c done, Gg finishing (queue `bdex-q214_wm_gg`); MPC RUNNING: seed-0 primaries (`bdex-q214_mpc`) and ablations (`bdex-q214_mpc_abl`); second seed paused (relaunch: jobs_mpc214 mpc --seed 1 --suffix _s1); play arms Gn, Gh (user variant) and pilot-2 (Gv/Gvs/Gf/Gfs/Gt2/Gt2s/Gt on seeds 11–12) RUNNING; deadline extended to ~04:00 by the user (up to 10 more hours from 17:50).** t0 11:34 CET, deadline 23:59 CET (extended by the user at 16:33). Branch `nov_5_contact_graph_2_13` (Phase 2.14 work in `scripts/v214/`, `src/opportunistic_play/graph214/`, `results/phase_2_14/`, `docs/cross_effector_wm_2_14/`).
+Updated 2026-11-07 00:35 CET. **Status: all planned experiments final except the Gv confirmation (seeds 21–23, running) and the old-benchmark push (r1_m3h full matrix, side-filter face batch, running).** Page https://claude.ai/artifact/U9Epd6KJiTvW7DgePmpWTi (version 1, partial; private until shared). t0 2026-11-06 11:34 CET; wrap-up by 09:00 CET 2026-11-07 (user extension).
 
 ## Resume after a kill / power loss
 Every stage is rebuilt from files on disk (index.json status COMPLETE per session; a finished unit is skipped). Commands are added here as each stage starts.

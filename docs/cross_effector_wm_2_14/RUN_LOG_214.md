@@ -47,3 +47,4 @@
 - 23:16 confirmation-2 baselines complete (G0c, U 54/54); Gv / Gvs ≈ 30/54; r1_m3h full matrix 583/1,080; side-filter smoke done (DECISIONS 19); face-stratum batch launched.
 - 00:04 hourly: Gv 41 / Gvs 42 of 54; side-filter face batch 29/360 (first 26 overlapping valid trials: side 9 vs r1_m3h 7 successes, discordant 2/0 — far too early); r1_m3h full matrix 631/1,080 (4 units, slow); ablation M_c5w 169/176; 22 units, load 23, slice 12.6 GB (watchdog 2 active).
 - 00:19 MPC ablations complete (DECISIONS 20: all null); r1_m3h full matrix raised to 8 units (421 trials left).
+- 00:35 artifact published (version 1, partial): https://claude.ai/artifact/U9Epd6KJiTvW7DgePmpWTi (27 supporting files in two publishes).
