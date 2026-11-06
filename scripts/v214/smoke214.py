@@ -55,13 +55,13 @@ for e in pick:
     worst = max(worst, float(np.max(np.abs(outs[0] - outs[1]))))
 env.close(); check(worst < 1e-6, f"restoration determinism on {len(pick)} entries: max |A - B| after 20 ticks = {worst:.2e}")
 # resume: kill a Ua session after its first scene and restart
-out = ROOT / "resume_Ua"; subprocess.run(["rm", "-rf", str(out)]); pr = subprocess.Popen([sys.executable, "scripts/v214/play214.py", "--arm", "Ua", "--ctx", a.ctx, "--seed", str(a.seed), "--budget", "800", "--max-scenes", "3", "--out", str(out)], env=E, stdout=open(ROOT / "resume_Ua.log", "w"), stderr=subprocess.STDOUT)
+out = ROOT / "resume_Ua"; subprocess.run(["rm", "-rf", str(out)]); pr = subprocess.Popen([sys.executable, "scripts/v214/play214.py", "--arm", "Ua", "--ctx", a.ctx, "--seed", str(a.seed), "--budget", "9000", "--max-scenes", "3", "--out", str(out)], env=E, stdout=open(ROOT / "resume_Ua.log", "w"), stderr=subprocess.STDOUT)
 while not (out / "index.json").exists() or len(json.loads((out / "index.json").read_text()).get("scenes", [])) < 1:
     time.sleep(2)
     if pr.poll() is not None:
         break
 pr.kill(); pr.wait(); n1 = len(json.loads((out / "index.json").read_text())["scenes"]); t1 = json.loads((out / "index.json").read_text())["ticks"]
-subprocess.run([sys.executable, "scripts/v214/play214.py", "--arm", "Ua", "--ctx", a.ctx, "--seed", str(a.seed), "--budget", "800", "--max-scenes", "3", "--out", str(out)], env=E, check=True, stdout=open(ROOT / "resume_Ua2.log", "w"), stderr=subprocess.STDOUT)
+subprocess.run([sys.executable, "scripts/v214/play214.py", "--arm", "Ua", "--ctx", a.ctx, "--seed", str(a.seed), "--budget", "9000", "--max-scenes", "3", "--out", str(out)], env=E, check=True, stdout=open(ROOT / "resume_Ua2.log", "w"), stderr=subprocess.STDOUT)
 J = json.loads((out / "index.json").read_text()); A2 = Archive.load(out / "archive.json", out, w=D["priority"]["w"])
 check(len(J["scenes"]) > n1 and J["ticks"] > t1 and len({s["seed"] for s in J["scenes"]}) == len(J["scenes"]), f"resume: killed after {n1} scene(s) / {t1} ticks, continued to {len(J['scenes'])} scenes / {J['ticks']} ticks, no scene repeated")
 check(len(A2.entries) == J["archive"]["entries"] and all(e["state"] for e in A2.entries), f"resume: archive reloaded with {len(A2.entries)} entries and their states")
