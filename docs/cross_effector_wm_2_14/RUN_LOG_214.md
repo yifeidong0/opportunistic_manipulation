@@ -20,3 +20,4 @@
 - 15:09 Experiment 1 final (DECISIONS 6): Gg − G0c nodes −1.9 [−4.1, +0.4], face changes +4.5 [−0.9, +10.8]; Gg − Ua nodes +4.1 [+2.5, +5.7], face changes +9.6 [+5.4, +14.4]; G0c − U nodes +2.2, face changes +5.5; Ua − U nodes −3.9. Figures and page rebuilt.
 - 15:09 Experiment 1 video selected by the DECISIONS-4 rule: T0-O2-iii 21 7 (seed 1, scene 0); render launched.
 - 15:13 Experiment 1 video rendered (T0-O2-iii seed 1 scene 0, 125 s, QA passed); page rebuilt.
+- 15:30 WM U and G0c fine-tunes complete (600 steps, ~56 min each); held-out WM error evaluation (c5w / U / G0c on the OOD U rollouts) launched; MPC smoke trial running.
