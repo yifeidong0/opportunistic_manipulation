@@ -120,8 +120,8 @@ def main():
     for a, b in [(x, y) for x, y in (("G0", "U"), ("G1", "U"), ("S", "U"), ("G1", "G0"), ("G1", "G1s"), ("G1s", "G0"), ("G1s", "U"), ("G2", "U"), ("G2n", "U"), ("G2", "G2n"), ("G2", "G0"), ("G2n", "G0"), ("GS", "U"), ("GS", "G0"), ("GS", "S"), ("G0c", "U"), ("G0l", "U"), ("G0c", "G0"), ("G0l", "G0"), ("G0l", "G0c"), ("S", "G0")) if x in ARMS and y in ARMS]:
         ks = [k for k in S if k[0] == b and (a,) + k[1:] in S and S[k]["status"] == "COMPLETE" and S[(a,) + k[1:]]["status"] == "COMPLETE"]
         row = dict(n=len(ks), contexts=sorted({k[2] for k in ks}))
-        for m in keys:
-            d = [S[(a,) + k[1:]][m] - S[k][m] for k in ks if S[(a,) + k[1:]][m] is not None and S[k][m] is not None]; row[m] = boot(d)   # ticks_to_ref is None while the U reference session is not complete (partial runs); row[m + "_wins"] = [sum(x > 0 for x in d), sum(x == 0 for x in d), sum(x < 0 for x in d)]
+        for m in keys:                                                        # ticks_to_ref is None while the U reference session is not complete (partial runs)
+            d = [S[(a,) + k[1:]][m] - S[k][m] for k in ks if S[(a,) + k[1:]][m] is not None and S[k][m] is not None]; row[m] = boot(d); row[m + "_wins"] = [sum(x > 0 for x in d), sum(x == 0 for x in d), sum(x < 0 for x in d)]
         ks_t = [k for k in ks if k[2] != "A-1-i"]; row["n_transfer"] = len(ks_t)                                     # contexts where G1 has a source (every context but the anchor)
         for m in ("nodes", "transitions", "tool_tips", "auc_nodes"):
             row[m + "_transfer"] = boot([S[(a,) + k[1:]][m] - S[k][m] for k in ks_t])

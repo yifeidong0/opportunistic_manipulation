@@ -1,6 +1,6 @@
 # Phase 2.13 — method iteration after the closed phase (post hoc, in place)
 
-Updated 2026-11-06 07:20 CET. **Status: round 1 COMPLETE (06:53); iteration confirmation on untouched seeds 31–33 RUNNING (121 of 297 sessions complete; 11 units; expected done ≈ 08:40); same-scene video of round 1 rendered and QA-passed.** The pre-registered result of the phase (RESULTS_213.md, VERDICT_213.json) is unchanged; everything on this page is post hoc and labelled as such.
+Updated 2026-11-06 08:10 CET. **Status: ITERATION COMPLETE — round 1 (06:53) and the confirmation on untouched seeds 31–33 (08:06) are final; same-scene videos rendered; page being rebuilt and republished.** The pre-registered result of the phase (RESULTS_213.md, VERDICT_213.json) is unchanged; everything on this page is post hoc and labelled as such.
 
 ## Why
 The user asked at 05:28 to keep iterating and ablating the method to make its performance better, with time left before the 09:59 deadline. The phase's evidence: the state-aware graph policy (G0) raises rare tool-induced support-face changes (+1.02 per session pooled, 134 pairs) but not state coverage; the state-blind frozen atlas (S) raises coverage (+1.82 nodes vs U) but not face changes; mapped source edges (G1) add nothing. The highest-value next steps are therefore (a) a hybrid that combines the atlas's proposals with the graph's state-aware selection, (b) an ablation of G0's two mechanisms, and (c) two free analyses of the existing records that locate where transfer and graph-MPC can act at all.
@@ -79,8 +79,53 @@ Sessions are compared at identical charged ticks (edges beyond the context budge
 
 **Same-scene video** (pre-declared rule: first curriculum context of seed 11 in which GS reached ≥ 3 more distinct nodes than U, scene 0 → **C-1-i, seed 11, scene 0**; GS 13 nodes / 2 face changes vs U 6 / 0): `results/phase_2_13/videos/pairiter_C-1-i_s11_sc0.mp4`, panels U, G0, GS, G0c, synchronised by charged tick. A selected example, not a rate.
 
-## Iteration confirmation (untouched seeds 31–33; PARTIAL at 2026-11-06 07:20 CET, 121 of 297 sessions; `results/phase_2_13/summary_conf2.json`)
-Not a result yet — the pairs are the early-curriculum contexts only (seed 31 ≈ 18 of 27 contexts, seeds 32–33 ≈ 7). 0 of 292 scenes wall-cut. Partial paired contrasts: G0 − U face changes +1.59 [+0.06, +3.28] (n = 32), nodes +0.44 [-0.75, +1.69] (n = 32); G0c − U face changes +1.40 [-0.70, +3.47] (n = 30), nodes +1.03 [-0.50, +2.73] (n = 30); G0c − G0 face changes -0.29 [-1.97, +1.52] (n = 31), nodes +0.39 [-0.74, +1.52] (n = 31); GS − G0 face changes -0.48 [-1.52, +0.44] (n = 25), nodes +1.40 [+0.04, +2.68] (n = 25). The face-change gain of the continuation rule is replicating; the coverage gain is not yet visible at this sample. Final table replaces this paragraph when the queues finish.
+## Iteration confirmation (untouched seeds 31–33; FINAL, 297 of 297 sessions, analysed 2026-11-06 08:10 CET; `results/phase_2_13/summary_conf2.json`, figure `figures/conf2.png`)
+Seeds 31–33 were never used for any design or tuning decision; U, G0 and G0c ran on all three seeds (81 pairs), GS on seeds 31–32 only (54 pairs; it had failed the round-1 rule, so its sessions are reported as a null check, not a kept variant). Same snapshot s3 and 300-s scene cap as round 1; **0 of 724 scenes wall-cut**; peak RSS per unit 0.74 GB.
+
+| arm | sessions | charged ticks | executed branches | distinct nodes (mean) | transitions (mean) | tool-induced settled face changes (sessions with ≥ 1) | with fixture contact | decisions in tip-ease ≥ 1 states | short scenes |
+|---|---|---|---|---|---|---|---|---|---|
+| U | 81 | 348,000 | 5,347 | 12.09 | 8.7 | 287 (42/81) | 134 | 476/1015 | 86/211 |
+| G0 | 81 | 348,000 | 5,252 | 13.06 | 9.17 | 389 (41/81) | 215 | 541/1019 | 35/186 |
+| GS | 54 | 232,000 | 3,721 | 13.85 | 9.33 | 266 (26/54) | 143 | 333/678 | 6/115 |
+| G0c | 81 | 348,000 | 5,365 | 13.77 | 9.89 | 470 (46/81) | 291 | 568/1036 | 76/212 |
+
+| contrast | n pairs | Δ distinct nodes | Δ transitions | Δ node-curve AUC | Δ tool-induced face changes | wins / ties / losses | Δ fixture-assisted | Δ tip onsets |
+|---|---|---|---|---|---|---|---|---|
+| G0-U | 81 | +0.97 [+0.16, +1.78] | +0.47 [-0.21, +1.27] | +0.33 [-0.14, +0.81] | +1.26 [+0.20, +2.43] | 25/42/14 | +1.00 [+0.09, +2.05] | +1.56 [+0.26, +2.86] |
+| G0c-U | 81 | +1.68 [+0.69, +2.59] | +1.19 [+0.37, +2.09] | +0.81 [+0.26, +1.30] | +2.26 [+0.89, +3.67] | 34/37/10 | +1.94 [+0.72, +3.19] | +2.69 [+1.14, +4.32] |
+| G0c-G0 | 81 | +0.70 [-0.18, +1.51] | +0.72 [-0.01, +1.42] | +0.48 [-0.00, +0.99] | +1.00 [-0.37, +2.31] | 25/39/17 | +0.94 [-0.18, +2.04] | +1.14 [-0.46, +2.69] |
+| GS-U | 54 | +1.83 [+0.72, +2.89] | +0.76 [-0.13, +1.69] | +1.02 [+0.41, +1.61] | +1.81 [+0.50, +3.17] | 19/23/12 | +1.20 [+0.00, +2.37] | +2.19 [+0.65, +3.83] |
+| GS-G0 | 54 | +1.26 [+0.35, +2.09] | +0.67 [-0.07, +1.46] | +0.80 [+0.17, +1.45] | +0.89 [-0.32, +2.02] | 16/27/11 | +0.80 [-0.04, +1.65] | +1.19 [-0.32, +2.65] |
+
+Per seed (mean paired difference over the 27 contexts):
+
+| contrast | seed | n | Δ nodes | Δ face changes |
+|---|---|---|---|---|
+| G0 − U | 31 | 27 | +0.93 | +1.81 |
+| G0 − U | 32 | 27 | +0.22 | +0.04 |
+| G0 − U | 33 | 27 | +1.78 | +1.93 |
+| G0c − U | 31 | 27 | +1.52 | +1.59 |
+| G0c − U | 32 | 27 | +0.63 | +1.74 |
+| G0c − U | 33 | 27 | +2.89 | +3.44 |
+
+**Reading (the result of the iteration).**
+1. **The continuation rule alone (G0c) is the best play policy of this series, and it replicates on untouched seeds on every metric**: vs uniform play +1.68 distinct nodes [+0.69, +2.59], +1.19 transitions [+0.37, +2.09], node-curve AUC +0.81 [+0.26, +1.30], +2.26 tool-induced settled face changes per session [+0.89, +3.67] (470 vs 287 in total, +64 %), +1.94 fixture-assisted [+0.72, +3.19], +2.69 tip onsets [+1.14, +4.32], and +1.14 decisions per session in tippable states; it is positive on every seed (face changes +1.59 / +1.74 / +3.44; nodes +1.52 / +0.63 / +2.89). It reaches 80 % of uniform play's final node count 183 ticks earlier on average [−388, +40].
+2. **G0 (the full graph policy) also gains coverage on untouched seeds under the 300-s cap** (+0.98 nodes [+0.16, +1.78]; face changes +1.26 [+0.20, +2.43]), which it did not in the frozen runs (+0.30 nodes with the 150-s cap). Together with 0 wall cuts here versus 5–13 % there, the frozen-run coverage null is most plausibly the load confound: a cut scene restarts from a fresh pose and breaks the chain the continuation rule builds. G0 is weaker than G0c (G0c − G0 +0.70 nodes [−0.19, +1.51], +1.00 face changes [−0.37, +2.31]; pooled over all 135 pairs +0.64 face changes [−0.28, +1.58], fixture-assisted +0.76 [+0.02, +1.52]) and inconsistent across seeds (seed 32: +0.04 face changes), so the graph-kernel labelled set and own-edge retries are at best neutral and may cost: they spend labelled slots on predicted-novel branches instead of random ones.
+3. **GS is inconsistent across seed sets**: on development seeds it equalled G0 (nodes −0.09) and failed the rule; on the untouched seeds it beats G0 on nodes (+1.26 [+0.35, +2.09], 54 pairs) and equals it on face changes (+0.89 [−0.32, +2.02]). Pooled over 108 pairs GS − G0 is +0.58 nodes [−0.11, +1.26] and +0.09 face changes. The atlas's proposals may add coverage, but the evidence is not stable enough to keep GS; a decisive test needs a further untouched seed set.
+
+### Pooled over every seed set run under identical conditions (round 1 + confirmation; post hoc, for precision only)
+| contrast | n pairs (seeds) | Δ distinct nodes | Δ tool-induced face changes | wins / ties / losses | Δ fixture-assisted | totals |
+|---|---|---|---|---|---|---|
+| G0c-U | 135 (11, 12, 31, 32, 33) | +1.55 [+0.82, +2.30] | +1.87 [+0.93, +2.88] | 52/62/21 | +1.61 [+0.73, +2.47] | 768 vs 516 face changes; 1852 vs 1643 nodes |
+| G0-U | 135 (11, 12, 31, 32, 33) | +1.24 [+0.61, +1.88] | +1.22 [+0.44, +2.05] | 46/63/26 | +0.85 [+0.23, +1.51] | 681 vs 516 face changes; 1810 vs 1643 nodes |
+| G0c-G0 | 135 (11, 12, 31, 32, 33) | +0.31 [-0.40, +0.98] | +0.64 [-0.28, +1.58] | 41/60/34 | +0.76 [+0.02, +1.52] | 768 vs 681 face changes; 1852 vs 1810 nodes |
+| GS-U | 108 (11, 12, 31, 32) | +1.69 [+0.89, +2.48] | +1.14 [+0.14, +2.19] | 36/46/26 | +1.06 [+0.32, +1.89] | 520 vs 397 face changes; 1495 vs 1313 nodes |
+| GS-G0 | 108 (11, 12, 31, 32) | +0.58 [-0.11, +1.26] | +0.09 [-0.87, +1.07] | 29/51/28 | +0.55 [-0.07, +1.24] | 520 vs 510 face changes; 1495 vs 1432 nodes |
+
+**Same-scene video** (rule declared before looking at the confirmation sessions: first curriculum context of seed 31 in which G0c had ≥ 2 more tool-induced face changes than U in that session, scene 0 → **B-1-i, seed 31, scene 0**; G0c 5 vs U 3 face changes, 16 vs 14 nodes in the session): `results/phase_2_13/videos/pairconf2_B-1-i_s31_sc0.mp4`, panels U, G0, GS, G0c synchronised by charged tick. A selected example, not a rate.
+
+## Verdict of the iteration (written 2026-11-06 08:10 CET, after every result was seen)
+The question of the user's request — "transferable graphs improve exploration or planning" — now has a sharper answer than at the phase close. **Exploration: yes, through one mechanism, and it is not the graph's transfer or its labelled-set ranking but the state-aware choice of which labelled branch to continue from** (novelty of the reached node, its geometric tipping ease, fixture proximity, settledness; ε = 0.2 random). That rule alone, on top of uniform proposals and a uniform labelled set, raises distinct reached states by about 14 % and tool-induced support-face changes by about 64 % at identical charged simulator ticks on untouched seeds (81 pairs, every interval excluding 0), and it does so on every seed. The graph-kernel labelled set, own-edge retries, mapped source edges (G1), and atlas proposals (GS) add nothing reliable on top of it. **Planning: no**; the start-state stratification shows the face-change benchmark is physically capped (0 of 25 from flat starts for every controller), and the graph can only re-rank what the primitives can do. **Transfer: a small early-coverage effect only** (+0.33 nodes at 10 % of the budget), gone by half the budget. The earlier coverage null for G0 (Phase 2.13 pre-registered result) is most plausibly the 150-s scene-cap load confound and is superseded by these matched runs for the coverage claim; the pre-registered face-change result stands.
 
 ## Decisions
 - 05:33 (DECISIONS 14): run round 1 as above; GS confirmation only under the stated rule; the ablations are informative either way.
@@ -90,3 +135,4 @@ Not a result yet — the pairs are the early-curriculum contexts only (seed 31 �
 
 Resume of the confirmation (seeds 31–32: U G0 GS G0c; seed 33: U G0 G0c): `python scripts/v213/jobs213.py play --seeds 31 32 --arms U G0 GS G0c --root results/phase_2_13/conf2 --snap s3 --tag c2 --scene-limit 300 && cp jobs/p213_play.txt jobs/p213_conf2.txt && scripts/guard/launch.sh q213_conf2 1G -- python scripts/guard/queue.py jobs/p213_conf2.txt --parallel 11 --global-prefix p213_c2 --min-free-gb 8` and the same with `--seeds 33 --arms U G0 G0c` (file `jobs/p213_conf2c.txt`); analysis `python scripts/v213/analyze213.py --root results/phase_2_13/conf2 --arms U G0 GS G0c --seeds 31 32 33 --out results/phase_2_13/summary_conf2.json`.
 - 06:55 (DECISIONS 16): on the full round-1 data GS fails the rule (−0.70 face changes vs G0) → **not kept**; **G0c is the variant carried forward** (simplest mechanism, equal to G0); the running confirmation on seeds 31–32 keeps all four arms (U, G0, GS, G0c) because the GS units were already running and a confirmed null is cheap. The confirmation's question is now: does the coverage gain of the continuation rule (G0 / G0c vs U) replicate on untouched seeds under the 300-s cap?
+- 08:06 (DECISIONS 17): confirmation final; **G0c (continuation rule only) is the kept play policy of the series**; G0's coverage null in the frozen runs is attributed to the scene-cap confound (matched evidence, not a re-analysis of the frozen records); GS not kept (inconsistent across seed sets).
