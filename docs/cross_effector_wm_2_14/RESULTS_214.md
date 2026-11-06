@@ -1,6 +1,6 @@
 # Phase 2.14 results — global frontier archive, cold-start transfer, matched play → world model → graph-MPC
 
-Updated 2026-11-06 19:45 CET. **Status: PARTIAL — Experiments 1, 2, 3a final; Gh (user variant) final; Gn, MPC ablations, pilot-2 and confirmation running (updated 19:45).** Built by `scripts/v214/page214.py` from `results/phase_2_14/summary_*.json`, `mpc_summary.json`, `wm_err/ood.json` (commit 93e4b39, design sha 754e143554f9). Method: `METHOD_214.md`; decisions: `DECISIONS_214.md`; failures: `FAILURES_214.md`; handoff: `HANDOFF_214.md`.
+Updated 2026-11-06 20:00 CET. **Status: PARTIAL — Experiments 1, 2, 3a and Gh final; Gn, MPC ablations, pilot-2 and confirmation running (updated 20:00).** Built by `scripts/v214/page214.py` from `results/phase_2_14/summary_*.json`, `mpc_summary.json`, `wm_err/ood.json` (commit 2f0a01b, design sha 754e143554f9). Method: `METHOD_214.md`; decisions: `DECISIONS_214.md`; failures: `FAILURES_214.md`; handoff: `HANDOFF_214.md`.
 
 ## Verdict
 _Written after every result of the phase is seen (pending)._

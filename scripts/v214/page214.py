@@ -165,8 +165,9 @@ See `FAILURES_214.md` (five contexts have no valid MPC goal layouts; archive res
 
 
 CAP = {"pair_play": "Identical scene, four strategies synchronised by charged tick (4×): U, G0c, Ua, Gg. Selected by the rule declared in DECISIONS before looking; a selected example, not a rate.",
-       "pair_transfer": "Identical scene: G0c, Gt and Gts during the cold-start window. Selected by the declared rule; an example, not a rate."}
-PLACE = {"## Experiment 1": ["pair_play"], "## Experiment 2": ["pair_transfer"]}
+       "pair_transfer": "Identical scene: G0c, Gt and Gts during the cold-start window. Selected by the declared rule; an example, not a rate.",
+       "pair_gh": "Identical scene: U, G0c, Gg and the user variant Gh (local chaining, jump to the best never-expanded archived state). Selected by the rule of DECISIONS 13; an example, not a rate."}
+PLACE = {"## Experiment 1": ["pair_play", "pair_gh"], "## Experiment 2": ["pair_transfer"]}
 
 
 def build_artifact(md):
