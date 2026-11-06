@@ -1,0 +1,4 @@
+p213_c2U_s31 3G -- env SNAP=results/phase_2_13/snap/s3 SCENE_LIMIT=300 results/phase_2_13/snap/s3/scripts/v213/run_arm.sh U 31 results/phase_2_13/conf2
+p213_c2G0_s31 3G -- env SNAP=results/phase_2_13/snap/s3 SCENE_LIMIT=300 results/phase_2_13/snap/s3/scripts/v213/run_arm.sh G0 31 results/phase_2_13/conf2
+p213_c2GS_s31 4G -- env SNAP=results/phase_2_13/snap/s3 SCENE_LIMIT=300 results/phase_2_13/snap/s3/scripts/v213/run_arm.sh GS 31 results/phase_2_13/conf2
+p213_c2G0c_s31 3G -- env SNAP=results/phase_2_13/snap/s3 SCENE_LIMIT=300 results/phase_2_13/snap/s3/scripts/v213/run_arm.sh G0c 31 results/phase_2_13/conf2

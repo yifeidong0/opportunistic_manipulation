@@ -1,6 +1,6 @@
 # Phase 2.13 — method iteration after the closed phase (post hoc, in place)
 
-Updated 2026-11-06 05:37 CET. **Status: round 1 RUNNING** (10 guarded units, queue `bdex-q213_iter`, launched 05:35, expected done ≈ 07:20). The pre-registered result of the phase (RESULTS_213.md, VERDICT_213.json) is unchanged; everything on this page is post hoc and labelled as such.
+Updated 2026-11-06 06:31 CET. **Status: round 1 RUNNING (203 of 270 sessions complete, queue `bdex-q213_iter`); iteration confirmation seed 31 RUNNING since 06:30 (queue `bdex-q213_conf2a`, 4 units); seed 32 follows when round 1 frees the machine.** The pre-registered result of the phase (RESULTS_213.md, VERDICT_213.json) is unchanged; everything on this page is post hoc and labelled as such.
 
 ## Why
 The user asked at 05:28 to keep iterating and ablating the method to make its performance better, with time left before the 09:59 deadline. The phase's evidence: the state-aware graph policy (G0) raises rare tool-induced support-face changes (+1.02 per session pooled, 134 pairs) but not state coverage; the state-blind frozen atlas (S) raises coverage (+1.82 nodes vs U) but not face changes; mapped source edges (G1) add nothing. The highest-value next steps are therefore (a) a hybrid that combines the atlas's proposals with the graph's state-aware selection, (b) an ablation of G0's two mechanisms, and (c) two free analyses of the existing records that locate where transfer and graph-MPC can act at all.
@@ -49,8 +49,32 @@ Resume (rebuilds the remaining work from index.json files; finished contexts are
     python scripts/v213/jobs213.py play --seeds 11 12 --arms U G0 GS G0c G0l --root results/phase_2_13/iter --snap s3 --tag i --scene-limit 300 && cp jobs/p213_play.txt jobs/p213_iter.txt && scripts/guard/launch.sh q213_iter 1G -- python scripts/guard/queue.py jobs/p213_iter.txt --parallel 10 --global-prefix p213_i --min-free-gb 8
     python scripts/v213/analyze213.py --root results/phase_2_13/iter --arms U G0 GS G0c G0l --seeds 11 12 --out results/phase_2_13/summary_iter.json
 
-## Results of round 1
-Pending (nothing to report yet; the first contexts complete at about 05:50).
+## Results of round 1 (PARTIAL, 203 of 270 sessions complete at 2026-11-06 06:31 CET; the table is regenerated from `results/phase_2_13/summary_iter.json`)
+Sessions are compared at identical charged ticks; a pair exists where both arms completed the same (context, seed). 0 of 508 scenes were cut by the 300-s wall cap (the confound of the frozen runs is gone in this round).
+
+| arm | sessions | charged ticks | distinct nodes (mean) | transitions (mean) | tool-induced settled face changes (sessions with ≥ 1) | with fixture contact | decisions in tip-ease ≥ 1 states |
+|---|---|---|---|---|---|---|---|
+| U | 43 | 188,000 | 12.72 | 9.42 | 188 (21/43) | 102 | 273/573 |
+| G0 | 41 | 180,000 | 14.63 | 10.93 | 234 (22/41) | 131 | 296/546 |
+| GS | 38 | 168,000 | 14.92 | 10.47 | 215 (19/38) | 128 | 279/491 |
+| G0c | 42 | 184,000 | 13.93 | 10.24 | 237 (21/42) | 140 | 284/546 |
+| G0l | 39 | 172,000 | 13.72 | 10.03 | 197 (21/39) | 106 | 260/532 |
+
+| contrast (paired by context × seed, cluster bootstrap) | Δ distinct nodes | Δ transitions | Δ tool-induced face changes | wins / ties / losses (face changes) |
+|---|---|---|---|---|
+| G0-U | +1.85 [+0.66, +3.07] (n = 41) | +1.34 [+0.10, +2.73] (n = 41) | +1.12 [-0.15, +2.54] (n = 41) | 17/15/9 |
+| GS-U | +1.90 [+0.55, +3.26] (n = 38) | +0.76 [-0.18, +1.76] (n = 38) | +1.16 [-0.40, +2.71] (n = 38) | 14/15/9 |
+| GS-G0 | +0.21 [-0.92, +1.40] (n = 38) | -0.60 [-1.82, +0.63] (n = 38) | -0.21 [-1.71, +1.45] (n = 38) | 10/16/12 |
+| G0c-U | +1.29 [-0.02, +2.66] (n = 41) | +0.81 [-0.39, +1.90] (n = 41) | +1.20 [-0.29, +2.68] (n = 41) | 13/19/9 |
+| G0l-U | +0.77 [-0.41, +2.00] (n = 39) | +0.26 [-0.92, +1.31] (n = 39) | +0.26 [-0.72, +1.23] (n = 39) | 11/18/10 |
+| G0c-G0 | -0.56 [-1.80, +0.71] (n = 41) | -0.54 [-1.73, +0.58] (n = 41) | +0.07 [-1.20, +1.42] (n = 41) | 13/16/12 |
+| G0l-G0 | -1.10 [-2.46, +0.23] (n = 39) | -1.15 [-2.59, +0.13] (n = 39) | -0.95 [-2.05, +0.08] (n = 39) | 10/16/13 |
+| G0l-G0c | -0.74 [-2.18, +0.61] (n = 39) | -0.67 [-1.90, +0.61] (n = 39) | -1.03 [-2.51, +0.39] (n = 39) | 7/18/14 |
+
+Reading so far (partial, will be replaced by the final table): (1) on these seeds and without the wall-cap confound, **G0 gains coverage as well as face changes** over U (+1.85 nodes, +1.34 transitions, +1.12 face changes), unlike the frozen runs (+0.30 nodes); whether the coverage gain is a property of the 300-s cap or of these seeds is what the untouched-seed confirmation will tell. (2) **GS adds nothing over G0** (nodes +0.21, face changes −0.21): the atlas's proposals do not add to the graph's state-aware selection; the GS − U gains mirror G0 − U. (3) **The continuation rule alone (G0c) carries the face-change gain** (G0c − G0 +0.07 face changes; G0c − U +1.20) and most of the coverage; **the labelled-set selection alone (G0l) does little** (G0l − U +0.26 face changes, G0l − G0 −0.95). The decision rule for GS (≥ +1.0 nodes vs U, > −0.5 face changes vs G0) is met on the partial data, but the informative confirmation is now whether G0 / G0c's coverage gain replicates on untouched seeds.
 
 ## Decisions
 - 05:33 (DECISIONS 14): run round 1 as above; GS confirmation only under the stated rule; the ablations are informative either way.
+- 06:30 (DECISIONS 15): with 203 of 270 round-1 sessions in and the rule met, the iteration confirmation was started on untouched seed 31 immediately (U, G0, GS, G0c; root `results/phase_2_13/conf2`, tag c2, same snapshot s3 and 300-s cap, 4 units so that round 1 is not slowed), seed 32 to follow when round 1 finishes. G0c is included because, if it replicates, the simplest mechanism (continuation rule only) is the one to carry forward. The rule will be re-checked on the full round-1 data; if it fails there, the GS confirmation is reported as not kept.
+
+Resume of the confirmation: `python scripts/v213/jobs213.py play --seeds 31 32 --arms U G0 GS G0c --root results/phase_2_13/conf2 --snap s3 --tag c2 --scene-limit 300 && cp jobs/p213_play.txt jobs/p213_conf2.txt && scripts/guard/launch.sh q213_conf2 1G -- python scripts/guard/queue.py jobs/p213_conf2.txt --parallel 8 --global-prefix p213_c2 --min-free-gb 8`; analysis `python scripts/v213/analyze213.py --root results/phase_2_13/conf2 --arms U G0 GS G0c --seeds 31 32 --out results/phase_2_13/summary_conf2.json`.

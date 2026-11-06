@@ -1,6 +1,6 @@
 # Phase 2.13 handoff — transferable contact-transition graphs
 
-Updated 2026-11-06 05:37 CET. **Status: phase CLOSED 02:29 (pre-registered result final); POST-HOC ITERATION ROUND 1 RUNNING since 05:35 — see ITERATION_213.md (arms GS / G0c / G0l vs U / G0 on seeds 11–12, queue `bdex-q213_iter`, resume command there).** Page https://claude.ai/artifact/5J7QZkaofaVn8X5FgbfDp9 (version 2; the iteration will be added as a labelled post-hoc section). Started 2026-11-05 21:59:52 CET; closed 02:29 (deadline 09:59).
+Updated 2026-11-06 06:31 CET. **Status: phase CLOSED 02:29 (pre-registered result final); POST-HOC ITERATION: round 1 RUNNING (203/270 sessions, queue `bdex-q213_iter`) and confirmation seed 31 RUNNING (queue `bdex-q213_conf2a`); seed 32 to launch when round 1 finishes — see ITERATION_213.md for the resume commands.** Page https://claude.ai/artifact/5J7QZkaofaVn8X5FgbfDp9 (version 2; the iteration will be added as a labelled post-hoc section). Started 2026-11-05 21:59:52 CET; closed 02:29 (deadline 09:59).
 
 ## Resume after a kill / power loss (everything is rebuilt from files on disk; a finished unit is skipped)
 
