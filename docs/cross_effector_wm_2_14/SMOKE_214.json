@@ -1,0 +1,94 @@
+{
+ "checks": [
+  [
+   true,
+   "identical fixture layout across the four arms"
+  ],
+  [
+   true,
+   "identical start pose across the four arms"
+  ],
+  [
+   true,
+   "U: charged ticks 5931 = sum over records 5931 = last edge charged_after 5931"
+  ],
+  [
+   true,
+   "U: 12 decisions in the scene (>= 6)"
+  ],
+  [
+   true,
+   "U: RSS peak 576 MB < 1500"
+  ],
+  [
+   true,
+   "G0c: charged ticks 5389 = sum over records 5389 = last edge charged_after 5389"
+  ],
+  [
+   true,
+   "G0c: 12 decisions in the scene (>= 6)"
+  ],
+  [
+   true,
+   "G0c: RSS peak 576 MB < 1500"
+  ],
+  [
+   true,
+   "Ua: charged ticks 5374 = sum over records 5374 = last edge charged_after 5374"
+  ],
+  [
+   true,
+   "Ua: 12 decisions in the scene (>= 6)"
+  ],
+  [
+   true,
+   "Ua: RSS peak 576 MB < 1500"
+  ],
+  [
+   true,
+   "Gg: charged ticks 4369 = sum over records 4369 = last edge charged_after 4369"
+  ],
+  [
+   true,
+   "Gg: 12 decisions in the scene (>= 6)"
+  ],
+  [
+   true,
+   "Gg: RSS peak 573 MB < 1500"
+  ],
+  [
+   true,
+   "Ua: archive holds 63 entries, 10 nodes, 8 restores, 0 dead ends"
+  ],
+  [
+   true,
+   "Ua: restore count consistent (8)"
+  ],
+  [
+   true,
+   "Gg: archive holds 48 entries, 14 nodes, 10 restores, 1 dead ends"
+  ],
+  [
+   true,
+   "Gg: restore count consistent (10)"
+  ],
+  [
+   true,
+   "Gg: priority terms and probabilities logged for 12 decisions; modes ['epsilon', 'softmax', 'softmax', 'softmax', 'softmax', 'softmax', 'softmax', 'softmax', 'softmax', 'softmax', 'softmax', 'softmax']"
+  ],
+  [
+   true,
+   "restoration determinism on 20 entries: max |A - B| after 20 ticks = 0.00e+00"
+  ],
+  [
+   true,
+   "resume: killed after 1 scene(s) / 5374 ticks, continued to 2 scenes / 9668 ticks, no scene repeated"
+  ],
+  [
+   true,
+   "resume: archive reloaded with 110 entries and their states"
+  ]
+ ],
+ "fails": [],
+ "when": "2026-11-06 12:01 CET"
+}
