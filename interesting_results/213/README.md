@@ -1,6 +1,6 @@
 # interesting_results/213 — Phase 2.13 artifact videos (copies)
 
-Written 2026-11-06 07:06 CET. Page: artifacts/phase-2-13-contact-graphs/index.html (offline) and the published artifact named in RESULTS_213.md. Sources: results/phase_2_13/videos/ (rendered by scripts/v213/video213.py from results/phase_2_13/play/ logs).
+Written 2026-11-06 08:11 CET. Page: artifacts/phase-2-13-contact-graphs/index.html (offline) and the published artifact named in RESULTS_213.md. Sources: results/phase_2_13/videos/ (rendered by scripts/v213/video213.py from results/phase_2_13/play/ logs).
 
 | file | page section | content | source records |
 |---|---|---|---|
@@ -12,5 +12,6 @@ Written 2026-11-06 07:06 CET. Page: artifacts/phase-2-13-contact-graphs/index.ht
 | pair_A-1-i_s1_sc0.mp4 | Same scene, four strategies | identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included | arm  seed 1 ctx A-1-i |
 | pair_A-3-i_s1_sc0.mp4 | Same scene, four strategies | identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included | arm  seed 1 ctx A-3-i |
 | pair_B-1-ii_s1_sc0.mp4 | Same scene, four strategies | identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included | arm  seed 1 ctx B-1-ii |
+| pairconf2_B-1-i_s31_sc0.mp4 | Same scene, four strategies | identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included | arm  seed 31 ctx B-1-i |
 | pairconf_C-1-i_s21_sc0.mp4 | Same scene, four strategies | identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included | arm  seed 21 ctx C-1-i |
 | pairiter_C-1-i_s11_sc0.mp4 | Same scene, four strategies | identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included | arm  seed 11 ctx C-1-i |

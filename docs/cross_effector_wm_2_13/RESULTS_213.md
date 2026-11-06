@@ -1,6 +1,6 @@
 # Phase 2.13 results — transferable contact-transition graphs
 
-Updated 2026-11-06 07:05 CET. **Status: PARTIAL — post-hoc iteration: round 1 complete, confirmation on untouched seeds 31–33 running (updated 2026-11-06 07:05 CET).** Built by `scripts/v213/page213.py` from `results/phase_2_13/summary.json` (commit 4608d55); design frozen 2026-11-05 22:10 CET (`DESIGN_213.json`, sha 4ee16605c2b3). Simulation only (ManiSkill 3 CPU PhysX, xArm7 holding a rigid everyday object as the tool). Phase 2.10b/2.12 numbers are context, never matched evidence.
+Updated 2026-11-06 08:10 CET. **Status: COMPLETE — pre-registered result (02:29) plus the post-hoc iteration (round 1 and untouched-seed confirmation, final 08:06; updated 2026-11-06 08:10 CET).** Built by `scripts/v213/page213.py` from `results/phase_2_13/summary.json` (commit 6a5065d); design frozen 2026-11-05 22:10 CET (`DESIGN_213.json`, sha 4ee16605c2b3). Simulation only (ManiSkill 3 CPU PhysX, xArm7 holding a rigid everyday object as the tool). Phase 2.10b/2.12 numbers are context, never matched evidence.
 
 ## What is being tested (four lines)
 1. Phase 2.12 found that transferred contact rankings are real but are spent in states that cannot tip: tipping is a property of the *state*. 2. Phase 2.13 builds, during goal-free play, a directed contact-transition graph (nodes = canonical gravity cell × fixture relation of the object configuration, edges = executed branches with their realised contact trace) and uses it to choose which branches to label and **which state to continue from** (G0), and to map frozen edges from earlier tool/object/fixture contexts (G1). 3. Controls at identical charged simulator ticks on identical scenes: uniform play (U), the frozen state-blind atlas of 2.12 (S) and shuffled sources (G1s). 4. 27 contexts = 3 tools × 3 objects × 3 fixtures in a frozen curriculum; anchor 12,000 ticks, every other context 4,000; seeds 1–2.
@@ -30,6 +30,7 @@ Every simulator image is a kinematic replay of logged states (joint positions an
 | `pair_A-1-i_s1_sc0.mp4` | identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included | complete | 77.2 | 1544 | h264 | 4b050aa9fbfc920b | A-1-i |
 | `pair_A-3-i_s1_sc0.mp4` | identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included | complete | 91.7 | 1833 | h264 | b6dfc477e760a45e | A-3-i |
 | `pair_B-1-ii_s1_sc0.mp4` | identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included | complete | 73.6 | 1472 | h264 | 105a1ba22f465599 | B-1-ii |
+| `pairconf2_B-1-i_s31_sc0.mp4` | identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included | complete | 91.2 | 1824 | h264 | 667b8a37aabe7359 | B-1-i |
 | `pairconf_C-1-i_s21_sc0.mp4` | identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included | complete | 81.8 | 1637 | h264 | b201d9bd522d08fa | C-1-i |
 | `pairiter_C-1-i_s11_sc0.mp4` | identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included | complete | 104.0 | 2080 | h264 | e34ec12b19924361 | C-1-i |
 
@@ -202,9 +203,36 @@ Outcome (DECISIONS 16): **GS fails the rule** (face changes vs G0 −0.70 [−2.
 ![iter](../../results/phase_2_13/figures/iter.png)
 
 ### Iteration confirmation (untouched seeds 31–33, all 27 contexts)
-_Not available yet._
+Seeds never used for any decision; U, G0 and G0c on seeds 31–33, GS (not kept, reported as a null) on 31–32 only; same snapshot and 300-s cap as round 1.
+
+| arm | sessions | charged ticks | executed branches | distinct nodes (mean) | transitions (mean) | tool-induced settled face changes (sessions with ≥ 1) | with fixture contact | decisions in tip-ease ≥ 1 states | mapped edges executed (face changes) |
+|---|---|---|---|---|---|---|---|---|---|
+| U | 81 | 348,000 | 5,347 | 12.09 | 8.7 | 287 (42/81) | 134 | 476/1015 | 0 (0) |
+| G0 | 81 | 348,000 | 5,252 | 13.06 | 9.17 | 389 (41/81) | 215 | 541/1019 | 0 (0) |
+| GS | 54 | 232,000 | 3,721 | 13.85 | 9.33 | 266 (26/54) | 143 | 333/678 | 0 (0) |
+| G0c | 81 | 348,000 | 5,365 | 13.77 | 9.89 | 470 (46/81) | 291 | 568/1036 | 0 (0) |
+
+| contrast | n pairs | Δ tool-induced face changes | wins / ties / losses | Δ fixture-assisted | Δ distinct nodes | Δ transitions |
+|---|---|---|---|---|---|---|
+| G0-U | 81 | +1.26 [+0.20, +2.43] (n=81) | 25/42/14 | +1.00 [+0.09, +2.05] (n=81) | +0.97 [+0.16, +1.78] (n=81) | +0.47 [-0.21, +1.27] (n=81) |
+| GS-U | 54 | +1.81 [+0.50, +3.17] (n=54) | 19/23/12 | +1.20 [+0.00, +2.37] (n=54) | +1.83 [+0.72, +2.89] (n=54) | +0.76 [-0.13, +1.69] (n=54) |
+| GS-G0 | 54 | +0.89 [-0.32, +2.02] (n=54) | 16/27/11 | +0.80 [-0.04, +1.65] (n=54) | +1.26 [+0.35, +2.09] (n=54) | +0.67 [-0.07, +1.46] (n=54) |
+| G0c-U | 81 | +2.26 [+0.89, +3.67] (n=81) | 34/37/10 | +1.94 [+0.72, +3.19] (n=81) | +1.68 [+0.69, +2.59] (n=81) | +1.19 [+0.37, +2.09] (n=81) |
+| G0c-G0 | 81 | +1.00 [-0.37, +2.31] (n=81) | 25/39/17 | +0.94 [-0.18, +2.04] (n=81) | +0.70 [-0.18, +1.51] (n=81) | +0.72 [-0.01, +1.42] (n=81) |
 
 ![conf2](../../results/phase_2_13/figures/conf2.png)
+
+### Pooled over round 1 and the confirmation (post hoc, for precision only; the confirmation alone is the clean evidence)
+| contrast | n pairs (seeds) | Δ distinct nodes | Δ tool-induced face changes | wins / ties / losses | Δ fixture-assisted | totals (variant vs baseline) |
+|---|---|---|---|---|---|---|
+| G0c-U | 135 (11, 12, 31, 32, 33) | +1.55 [+0.82, +2.30] (n=135) | +1.87 [+0.93, +2.88] (n=135) | 52/62/21 | +1.61 [+0.73, +2.47] (n=135) | 768 vs 516 face changes; 1852 vs 1643 nodes |
+| G0-U | 135 (11, 12, 31, 32, 33) | +1.24 [+0.61, +1.88] (n=135) | +1.22 [+0.44, +2.05] (n=135) | 46/63/26 | +0.85 [+0.23, +1.51] (n=135) | 681 vs 516 face changes; 1810 vs 1643 nodes |
+| G0c-G0 | 135 (11, 12, 31, 32, 33) | +0.31 [-0.40, +0.98] (n=135) | +0.64 [-0.28, +1.58] (n=135) | 41/60/34 | +0.76 [+0.02, +1.52] (n=135) | 768 vs 681 face changes; 1852 vs 1810 nodes |
+| GS-U | 108 (11, 12, 31, 32) | +1.69 [+0.89, +2.48] (n=108) | +1.14 [+0.14, +2.19] (n=108) | 36/46/26 | +1.06 [+0.32, +1.89] (n=108) | 520 vs 397 face changes; 1495 vs 1313 nodes |
+| GS-G0 | 108 (11, 12, 31, 32) | +0.58 [-0.11, +1.26] (n=108) | +0.09 [-0.87, +1.07] (n=108) | 29/51/28 | +0.55 [-0.07, +1.24] (n=108) | 520 vs 510 face changes; 1495 vs 1432 nodes |
+
+### Verdict of the iteration
+**Exploration: yes, through one mechanism.** The state-aware choice of *which labelled branch to continue from* (novelty of the reached node, its geometric tipping ease, fixture proximity, settledness; ε = 0.2 random), on top of uniform proposals and a uniform labelled set (arm G0c), raises distinct reached states by about 14 % and tool-induced support-face changes by about 64 % at identical charged simulator ticks on untouched seeds (81 pairs, every interval excluding 0), on every seed. The graph-kernel labelled set, own-edge retries, mapped source edges and atlas proposals add nothing reliable on top of it. **Planning: no** — the face-change benchmark is physically capped (0 of 25 from flat starts for every controller). **Transfer: a small early-coverage effect only** (+0.33 nodes at 10 % of the budget), gone by half the budget. The pre-registered coverage null for G0 is most plausibly the 150-s scene-cap load confound (0 cut scenes in 1,405 here vs 5–13 % there) and is superseded for the coverage claim by these matched runs; the pre-registered face-change result stands.
 
 
 ## Transfer: mapped edges and aligned graphs
@@ -444,4 +472,4 @@ Free-running prediction error on 1895 held-out labelled rollouts (seed-3 session
 - Every arm shares the generic instantiation loss of Phase 2.12 (about half of the sampled contacts admit no tool approach).
 
 ## Reproduction and provenance
-Branch `nov_5_contact_graph_2_13`, commit 4608d55. Code snapshot used by the jobs: `results/phase_2_13/snap/s1/`. Records `results/phase_2_13/play/<arm>/s<seed>/<ctx>/` (index.json with the decision path, rec_*.json, trace_*.json proposal ledger with the mapped-edge funnel, ticks_*.npz per-tick replay logs, states_*.npz saved decision states, graph.json edge ledger, resource_log.csv). Probes `results/phase_2_13/probe/`. Summary `results/phase_2_13/summary.json`; figures `results/phase_2_13/figures/`; videos `results/phase_2_13/videos/` (copies in `interesting_results/213/`). Resume commands in `HANDOFF_213.md`.
+Branch `nov_5_contact_graph_2_13`, commit 6a5065d. Code snapshot used by the jobs: `results/phase_2_13/snap/s1/`. Records `results/phase_2_13/play/<arm>/s<seed>/<ctx>/` (index.json with the decision path, rec_*.json, trace_*.json proposal ledger with the mapped-edge funnel, ticks_*.npz per-tick replay logs, states_*.npz saved decision states, graph.json edge ledger, resource_log.csv). Probes `results/phase_2_13/probe/`. Summary `results/phase_2_13/summary.json`; figures `results/phase_2_13/figures/`; videos `results/phase_2_13/videos/` (copies in `interesting_results/213/`). Resume commands in `HANDOFF_213.md`.
