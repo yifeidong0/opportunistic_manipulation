@@ -1,6 +1,6 @@
 # interesting_results/213 — Phase 2.13 artifact videos (copies)
 
-Written 2026-11-06 02:19 CET. Page: artifacts/phase-2-13-contact-graphs/index.html (offline) and the published artifact named in RESULTS_213.md. Sources: results/phase_2_13/videos/ (rendered by scripts/v213/video213.py from results/phase_2_13/play/ logs).
+Written 2026-11-06 02:19 CET. Page: artifacts/phase-2-13-contact-graphs/index.html (offline) and the published artifact https://claude.ai/artifact/5J7QZkaofaVn8X5FgbfDp9 (version 1 at 02:22; videos over 15 MB — hero_G1_s1.mp4 full resolution and hero_long_G1_s1.mp4 — are only here and in the offline page; the published page carries hero_G1_s1_web.mp4). Sources: results/phase_2_13/videos/ (rendered by scripts/v213/video213.py from results/phase_2_13/play/ logs).
 
 | file | page section | content | source records |
 |---|---|---|---|
