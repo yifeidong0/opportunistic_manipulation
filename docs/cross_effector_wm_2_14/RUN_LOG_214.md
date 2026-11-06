@@ -15,3 +15,4 @@
 - 13:50 hourly: panel 147/216 (U 40, G0c 40, Ua 40, Gg 27 of 54), pilot 26/48, load 16, slice 7.9 GB, 0 wall cuts. Partial contrasts (26–40 pairs, not results): Gg − Ua nodes +3.8 [+1.7, +6.0] and face changes +10.3 [+4.4, +17.5]; Gg − G0c nodes −1.0 [−4.0, +1.8], face changes +7.6 [−0.8, +17.0]; Ua − U nodes −3.5 [−5.5, −1.5]; G0c − U face changes +5.1 [+1.3, +9.0]. OOD U play (held-out WM set, 9 contexts, seed 1) launched (queue bdex-q214_ood).
 - 14:33 pilot complete (48/48); kept w1200_predictor (DECISIONS 5); Gt/Gts panel launched (6 units). Gg seed 3 (16 contexts left) split over 4 units (queue bdex-q214_gg3). U and G0c panels complete (54/54 each).
 - 14:33 WM fine-tunes U and G0c launched (queue bdex-q214_wm; Gg follows when its panel completes).
+- 14:45 hourly: Gg 43/54, Gt 3/54, Gts 2/54, OOD U 8/9 started; WM U and G0c training (first log line at iteration 0 after 12 min: data loading of 54 sessions each); load 14, slice 11.5 GB, 13 units.
