@@ -46,3 +46,4 @@
 - 23:08 hourly: confirmation-2 G0c 44+, U 44+, Gv/Gvs ≈ 20 of 54; ablations M_cacheGg_wmG0c running, M_c5w pending; gallery renders in progress; pooled pipelines final (DECISIONS 17). Old-benchmark push started (DECISIONS 18): r1_m3h remainder of the official matrix launched (4 units until the 2.14 queues free the machine).
 - 23:16 confirmation-2 baselines complete (G0c, U 54/54); Gv / Gvs ≈ 30/54; r1_m3h full matrix 583/1,080; side-filter smoke done (DECISIONS 19); face-stratum batch launched.
 - 00:04 hourly: Gv 41 / Gvs 42 of 54; side-filter face batch 29/360 (first 26 overlapping valid trials: side 9 vs r1_m3h 7 successes, discordant 2/0 — far too early); r1_m3h full matrix 631/1,080 (4 units, slow); ablation M_c5w 169/176; 22 units, load 23, slice 12.6 GB (watchdog 2 active).
+- 00:19 MPC ablations complete (DECISIONS 20: all null); r1_m3h full matrix raised to 8 units (421 trials left).
