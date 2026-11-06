@@ -1,0 +1,1 @@
+p214v_pair_play 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src python scripts/v214/video214.py pair --ctx T0-O2-iii --seed 1 --scene 0 --arms U G0c Ua Gg --root results/phase_2_14/play --out results/phase_2_14/videos/pair_play_T0-O2-iii_s1_sc0.mp4
