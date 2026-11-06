@@ -1,6 +1,6 @@
 # Phase 2.13 results — transferable contact-transition graphs
 
-Updated 2026-11-06 00:41 CET. **Status: PARTIAL — 00:42: pre-registered seeds 1–2 complete for all five arms (54 pairs per contrast); seed 3, the confirmation runs of the development variants, MPC trials, WM fine-tunes and renders are running.** Built by `scripts/v213/page213.py` from `results/phase_2_13/summary.json` (commit b2d81bb); design frozen 2026-11-05 22:10 CET (`DESIGN_213.json`, sha 4ee16605c2b3). Simulation only (ManiSkill 3 CPU PhysX, xArm7 holding a rigid everyday object as the tool). Phase 2.10b/2.12 numbers are context, never matched evidence.
+Updated 2026-11-06 01:07 CET. **Status: PARTIAL — 01:10: pre-registered arms complete on seeds 1–3 (81 pairs per contrast, final); confirmation runs, MPC trials and WM fine-tunes running; videos rendered.** Built by `scripts/v213/page213.py` from `results/phase_2_13/summary.json` (commit 1d66389); design frozen 2026-11-05 22:10 CET (`DESIGN_213.json`, sha 4ee16605c2b3). Simulation only (ManiSkill 3 CPU PhysX, xArm7 holding a rigid everyday object as the tool). Phase 2.10b/2.12 numbers are context, never matched evidence.
 
 ## What is being tested (four lines)
 1. Phase 2.12 found that transferred contact rankings are real but are spent in states that cannot tip: tipping is a property of the *state*. 2. Phase 2.13 builds, during goal-free play, a directed contact-transition graph (nodes = canonical gravity cell × fixture relation of the object configuration, edges = executed branches with their realised contact trace) and uses it to choose which branches to label and **which state to continue from** (G0), and to map frozen edges from earlier tool/object/fixture contexts (G1). 3. Controls at identical charged simulator ticks on identical scenes: uniform play (U), the frozen state-blind atlas of 2.12 (S) and shuffled sources (G1s). 4. 27 contexts = 3 tools × 3 objects × 3 fixtures in a frozen curriculum; anchor 12,000 ticks, every other context 4,000; seeds 1–2.
@@ -21,33 +21,38 @@ Every simulator image is a kinematic replay of logged states (joint positions an
 
 | file | content | status | duration s | frames | codec | sha256 (16) | source records |
 |---|---|---|---|---|---|---|---|
+| `bridge_s1.mp4` |  | complete | 26.7 | 801 | h264 | 052e4f4314313506 | A-2-i |
+| `hero_G1_s1.mp4` | 0.6x | complete | 366.6 | 10997 | h264 | 3c24c75cc392b35f | G1 s1 |
 | `hero_long_G1_s1.mp4` | 0.6x | complete | 697.7 | 20930 | h264 | c31f195b230faedf | G1 s1 |
 | `microscope_G1_s1_A-1-i.mp4` | stratified deterministic sample (seed 213): face changes, fixture, pivot, slide, none, then any | complete | 191.0 | 5731 | h264 | 6cb6e32774070c9d | A-1-i |
 | `pair_A-1-i_s1_sc0.mp4` | identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included | complete | 77.2 | 1544 | h264 | 4b050aa9fbfc920b | A-1-i |
+| `pair_A-3-i_s1_sc0.mp4` | identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included | complete | 91.7 | 1833 | h264 | b6dfc477e760a45e | A-3-i |
 
 ## Play: coverage and rare events (all complete sessions)
 | arm | sessions (complete / partial) | charged ticks | executed branches | distinct nodes (mean / session) | distinct transitions (mean) | nodes per 1k ticks | AUC nodes | tool-induced settled face changes (sessions with ≥ 1) | … with fixture contact | passive face changes | tip onsets | decisions in tip-ease ≥ 1 states | ticks > 45 N per 1k | peak RSS MB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | U · uniform play (Phase 2.10b arm A) | 81 / 0 | 348,000 | 5,422 | 11.98 | 8.35 | 2.825 | 7.653 | 190 (38/81) | 89 (22) | 37 | 297 | 479/1058 | 238.1 | 684 |
-| S · frozen state-blind contact atlas (Phase 2.12 Ez) | 75 / 1 | 324,000 | 5,471 | 13.92 | 9.19 | 3.284 | 8.528 | 165 (35/75) | 87 (23) | 42 | 271 | 432/987 | 206.0 | 747 |
-| G0 · graph-frontier play, no source | 79 / 1 | 340,000 | 5,278 | 12.44 | 8.44 | 2.944 | 7.606 | 258 (35/79) | 140 (25) | 50 | 365 | 484/1014 | 236.4 | 682 |
-| G1 · graph-frontier play + mapped frozen sources | 78 / 1 | 336,000 | 5,228 | 12.21 | 8.22 | 2.874 | 7.612 | 222 (32/78) | 110 (20) | 37 | 319 | 464/971 | 232.1 | 683 |
-| G1s · same with shuffled sources (control) | 80 / 0 | 344,000 | 5,330 | 12.16 | 8.85 | 2.872 | 7.336 | 227 (36/80) | 114 (25) | 55 | 331 | 456/1008 | 231.5 | 701 |
+| S · frozen state-blind contact atlas (Phase 2.12 Ez) | 81 / 0 | 348,000 | 5,839 | 13.79 | 9.11 | 3.266 | 8.494 | 171 (38/81) | 90 (25) | 44 | 280 | 456/1057 | 208.3 | 747 |
+| G0 · graph-frontier play, no source | 81 / 0 | 348,000 | 5,400 | 12.32 | 8.36 | 2.918 | 7.544 | 258 (35/81) | 140 (25) | 50 | 366 | 496/1039 | 237.3 | 682 |
+| G1 · graph-frontier play + mapped frozen sources | 81 / 0 | 348,000 | 5,415 | 12.05 | 8.17 | 2.842 | 7.545 | 224 (33/81) | 111 (21) | 39 | 323 | 485/1010 | 232.0 | 683 |
+| G1s · same with shuffled sources (control) | 81 / 0 | 348,000 | 5,400 | 12.07 | 8.79 | 2.852 | 7.293 | 227 (36/81) | 114 (25) | 55 | 332 | 468/1020 | 231.3 | 701 |
 
 Anchor determinism (G0, G1, G1s share the code path without a source on A-1-i; must coincide): {"1": {"edges": [225, 225, 225], "nodes": [30, 30, 30], "tool_tips": [1, 1, 1], "identical": true}, "2": {"edges": [187, 187, 187], "nodes": [27, 27, 27], "tool_tips": [8, 8, 8], "identical": true}, "3": {"edges": [191, 191, 191], "nodes": [22, 26, 24], "tool_tips": [0, 1, 0], "identical": false}}.
+
+**Scene wall-clock limit (load confound).** Every play scene inherits the Phase 2.10b 150-s wall-clock cap; under 15–25 parallel units some scenes stopped before their 6 decisions. Per arm (all seeds): U: 16 of 219 scenes cut by the wall limit, 106 with fewer than 6 decisions for any reason, mean scene wall 97.1 s; S: 24 of 183 scenes cut by the wall limit, 34 with fewer than 6 decisions for any reason, mean scene wall 131.1 s; G0: 12 of 189 scenes cut by the wall limit, 44 with fewer than 6 decisions for any reason, mean scene wall 109.3 s; G1: 13 of 173 scenes cut by the wall limit, 23 with fewer than 6 decisions for any reason, mean scene wall 119.2 s; G1s: 11 of 175 scenes cut by the wall limit, 22 with fewer than 6 decisions for any reason, mean scene wall 120.3 s. Charged ticks are unaffected (budgets are met by more scenes), but a cut scene means a fresh start pose, which is why the seed-3 anchors of G0 / G1 / G1s diverged (identical edges counts, different continuations after a cut).
 
 ![coverage](../../results/phase_2_13/figures/coverage.png)
 
 ### Paired contrasts (cluster bootstrap over (context, seed), 2,000 resamples, 95 % intervals)
 | contrast (paired by context × seed) | n pairs | Δ distinct nodes | Δ distinct transitions | Δ AUC nodes | Δ tool-induced face changes | Δ fixture-assisted | Δ tippable decisions | wins / ties / losses (nodes) | transferred contexts only: Δ nodes | Δ face changes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| G0-U | 79 | +0.41 [-0.38, +1.18] (n=79) | +0.05 [-0.82, +0.87] (n=79) | -0.10 [-0.57, +0.36] (n=79) | +0.86 [-0.20, +2.04] (n=79) | +0.65 [-0.10, +1.44] (n=79) | +0.23 [-0.30, +0.80] (n=79) | 39/9/31 | +0.46 [-0.30, +1.26] (n=76) | +0.96 [-0.09, +2.21] (n=76) |
-| G1-U | 78 | +0.17 [-0.69, +1.05] (n=78) | -0.05 [-0.89, +0.85] (n=78) | -0.08 [-0.55, +0.45] (n=78) | +0.53 [-0.53, +1.68] (n=78) | +0.35 [-0.44, +1.17] (n=78) | +0.05 [-0.58, +0.65] (n=78) | 30/14/34 | +0.16 [-0.68, +1.05] (n=75) | +0.60 [-0.45, +1.79] (n=75) |
-| S-U | 75 | +1.91 [+0.88, +2.96] (n=75) | +0.88 [-0.03, +1.72] (n=75) | +0.83 [+0.28, +1.39] (n=75) | -0.20 [-0.99, +0.56] (n=75) | +0.07 [-0.56, +0.67] (n=75) | -0.23 [-0.77, +0.32] (n=75) | 44/12/19 | +1.90 [+0.92, +2.92] (n=72) | -0.18 [-0.94, +0.60] (n=72) |
-| G1-G0 | 78 | -0.23 [-1.01, +0.53] (n=78) | -0.18 [-0.96, +0.59] (n=78) | +0.04 [-0.36, +0.45] (n=78) | -0.44 [-1.50, +0.67] (n=78) | -0.39 [-1.19, +0.45] (n=78) | -0.18 [-0.59, +0.22] (n=78) | 33/15/30 | -0.29 [-1.07, +0.51] (n=75) | -0.47 [-1.65, +0.67] (n=75) |
-| G1-G1s | 78 | -0.03 [-0.83, +0.76] (n=78) | -0.68 [-1.54, +0.10] (n=78) | +0.26 [-0.24, +0.73] (n=78) | +0.01 [-0.81, +0.80] (n=78) | -0.04 [-0.82, +0.72] (n=78) | +0.18 [-0.18, +0.53] (n=78) | 32/19/27 | -0.05 [-0.91, +0.80] (n=75) | +0.00 [-0.83, +0.81] (n=75) |
-| G1s-G0 | 79 | -0.20 [-1.01, +0.62] (n=79) | +0.46 [-0.38, +1.25] (n=79) | -0.22 [-0.71, +0.25] (n=79) | -0.39 [-1.48, +0.61] (n=79) | -0.33 [-1.10, +0.44] (n=79) | -0.35 [-0.79, +0.06] (n=79) | 30/17/32 | -0.24 [-1.07, +0.62] (n=76) | -0.41 [-1.54, +0.67] (n=76) |
-| G1s-U | 80 | +0.21 [-0.59, +1.02] (n=80) | +0.51 [-0.34, +1.39] (n=80) | -0.33 [-0.78, +0.08] (n=80) | +0.46 [-0.46, +1.43] (n=80) | +0.31 [-0.38, +1.05] (n=80) | -0.12 [-0.75, +0.50] (n=80) | 38/6/36 | +0.23 [-0.62, +1.05] (n=77) | +0.55 [-0.40, +1.53] (n=77) |
+| G0-U | 81 | +0.35 [-0.43, +1.09] (n=81) | +0.01 [-0.83, +0.85] (n=81) | -0.11 [-0.56, +0.35] (n=81) | +0.84 [-0.23, +1.95] (n=81) | +0.63 [-0.09, +1.42] (n=81) | +0.21 [-0.35, +0.77] (n=81) | 39/9/33 | +0.40 [-0.39, +1.13] (n=78) | +0.94 [-0.17, +2.08] (n=78) |
+| G1-U | 81 | +0.07 [-0.78, +0.93] (n=81) | -0.17 [-1.02, +0.74] (n=81) | -0.11 [-0.56, +0.38] (n=81) | +0.42 [-0.63, +1.47] (n=81) | +0.27 [-0.52, +1.10] (n=81) | +0.07 [-0.51, +0.63] (n=81) | 30/15/36 | +0.06 [-0.81, +0.94] (n=78) | +0.49 [-0.62, +1.60] (n=78) |
+| S-U | 81 | +1.81 [+0.93, +2.74] (n=81) | +0.77 [-0.10, +1.58] (n=81) | +0.84 [+0.34, +1.34] (n=81) | -0.23 [-1.02, +0.51] (n=81) | +0.01 [-0.54, +0.58] (n=81) | -0.28 [-0.81, +0.27] (n=81) | 47/13/21 | +1.81 [+0.85, +2.74] (n=78) | -0.22 [-1.00, +0.51] (n=78) |
+| G1-G0 | 81 | -0.27 [-1.05, +0.49] (n=81) | -0.18 [-0.91, +0.54] (n=81) | +0.00 [-0.41, +0.43] (n=81) | -0.42 [-1.47, +0.60] (n=81) | -0.36 [-1.20, +0.42] (n=81) | -0.14 [-0.53, +0.25] (n=81) | 34/15/32 | -0.33 [-1.10, +0.49] (n=78) | -0.45 [-1.54, +0.67] (n=78) |
+| G1-G1s | 81 | -0.03 [-0.79, +0.78] (n=81) | -0.62 [-1.43, +0.18] (n=81) | +0.25 [-0.20, +0.72] (n=81) | -0.04 [-0.83, +0.70] (n=81) | -0.04 [-0.78, +0.70] (n=81) | +0.21 [-0.16, +0.56] (n=81) | 33/19/29 | -0.05 [-0.89, +0.77] (n=78) | -0.05 [-0.83, +0.70] (n=78) |
+| G1s-G0 | 81 | -0.25 [-1.05, +0.59] (n=81) | +0.43 [-0.37, +1.24] (n=81) | -0.25 [-0.71, +0.22] (n=81) | -0.38 [-1.41, +0.63] (n=81) | -0.32 [-1.06, +0.43] (n=81) | -0.35 [-0.75, +0.05] (n=81) | 31/17/33 | -0.28 [-1.09, +0.59] (n=78) | -0.40 [-1.45, +0.67] (n=78) |
+| G1s-U | 81 | +0.10 [-0.75, +0.94] (n=81) | +0.44 [-0.47, +1.31] (n=81) | -0.36 [-0.79, +0.08] (n=81) | +0.46 [-0.46, +1.43] (n=81) | +0.31 [-0.37, +1.06] (n=81) | -0.14 [-0.74, +0.47] (n=81) | 38/6/37 | +0.12 [-0.73, +1.01] (n=78) | +0.54 [-0.39, +1.54] (n=78) |
 
 ### By factor axis (first-step contexts and the anchor)
 | contexts | arm | n | distinct nodes | transitions | tool-induced face changes | fixture-assisted |
@@ -73,10 +78,10 @@ Anchor determinism (G0, G1, G1s share the code path without a source on A-1-i; m
 | anchor | G1 | 3 | 27.67 | 17.0 | 3.33 | 2.0 |
 | anchor | G1s | 3 | 27.0 | 16.67 | 3.0 | 2.0 |
 | later | U | 60 | 11.28 | 8.25 | 2.52 | 1.2 |
-| later | S | 54 | 12.81 | 8.72 | 2.35 | 1.28 |
-| later | G0 | 58 | 11.74 | 8.29 | 4.0 | 2.19 |
-| later | G1 | 57 | 11.16 | 7.84 | 3.12 | 1.6 |
-| later | G1s | 59 | 11.34 | 8.41 | 3.14 | 1.46 |
+| later | S | 60 | 12.75 | 8.67 | 2.22 | 1.2 |
+| later | G0 | 60 | 11.6 | 8.18 | 3.87 | 2.12 |
+| later | G1 | 60 | 11.0 | 7.8 | 3.0 | 1.53 |
+| later | G1s | 60 | 11.23 | 8.33 | 3.08 | 1.43 |
 
 ![tips](../../results/phase_2_13/figures/tips.png)
 
@@ -102,15 +107,18 @@ Rule (DECISIONS 8): keep a variant if it beats U on tool-induced face changes or
 _Not available yet._
 
 
+![dev](../../results/phase_2_13/figures/dev.png)
+![conf](../../results/phase_2_13/figures/conf.png)
+
 ## Transfer: mapped edges and aligned graphs
 | arm | alignment | retrieved | instantiated (tool approach exists) | IK-feasible | executed | same mode as source | settled face change |
 |---|---|---|---|---|---|---|---|
 | G1 | flip | 72 | 55 | 44 | 37 | 13 | 10 |
 | G1 | swap | 36 | 29 | 22 | 17 | 8 | 3 |
-| G1 | same | 1656 | 1280 | 947 | 815 | 321 | 24 |
+| G1 | same | 1734 | 1344 | 990 | 851 | 340 | 25 |
 | G1s | flip | 462 | 348 | 262 | 221 | 93 | 6 |
-| G1s | swap | 433 | 330 | 219 | 197 | 65 | 21 |
-| G1s | same | 935 | 691 | 534 | 454 | 160 | 11 |
+| G1s | swap | 447 | 342 | 228 | 204 | 69 | 21 |
+| G1s | same | 945 | 701 | 541 | 459 | 163 | 11 |
 
 | source → destination (G1, seed 1) | nodes src / dst / shared (Jaccard) | transitions src / dst / shared (Jaccard) | source-only / target-only transitions | mapped edges: retrieved → instantiated → IK → executed → same mode → face change |
 |---|---|---|---|---|
@@ -195,6 +203,9 @@ _Not available yet._
 | G1 | 3 | C-2-ii | 1.404 | 24 | 21 | 17 | 14 | 7 (0.5) | 0 | 0 |
 | G1 | 3 | C-3-ii | 0.246 | 12 | 11 | 10 | 9 | 3 (0.333) | 0 | 0 |
 | G1 | 3 | C-1-ii | 0.41 | 24 | 17 | 15 | 12 | 3 (0.25) | 0 | 0 |
+| G1 | 3 | C-2-iii | 1.131 | 22 | 15 | 11 | 10 | 3 (0.3) | 1 | 2 |
+| G1 | 3 | C-3-iii | 0.502 | 24 | 20 | 15 | 11 | 5 (0.455) | 0 | 0 |
+| G1 | 3 | C-1-iii | 0.56 | 32 | 29 | 17 | 15 | 11 (0.733) | 0 | 0 |
 | G1s | 1 | B-1-i | 1.376 | 18 | 13 | 8 | 8 | 2 (0.25) | 0 | 0 |
 | G1s | 1 | C-1-i | 1.402 | 24 | 17 | 13 | 10 | 3 (0.3) | 0 | 0 |
 | G1s | 1 | A-2-i | 0.565 | 24 | 21 | 15 | 12 | 4 (0.333) | 1 | 3 |
@@ -272,6 +283,7 @@ _Not available yet._
 | G1s | 3 | C-1-ii | 0.41 | 24 | 20 | 14 | 14 | 3 (0.214) | 0 | 0 |
 | G1s | 3 | C-2-iii | 1.131 | 24 | 20 | 18 | 16 | 5 (0.312) | 1 | 6 |
 | G1s | 3 | C-3-iii | 0.502 | 24 | 21 | 14 | 14 | 4 (0.286) | 0 | 0 |
+| G1s | 3 | C-1-iii | 0.56 | 24 | 22 | 16 | 12 | 7 (0.583) | 0 | 0 |
 
 ![dna](../../results/phase_2_13/figures/dna.png)
 ![funnel](../../results/phase_2_13/figures/funnel.png)
@@ -283,8 +295,8 @@ _Not available yet._
 | U | middle | 14 | 1.0 | 44.2 | 0.21 | 1.43 |
 | U | high | 14 | 1.84 | 48.1 | 0.36 | 3.21 |
 | S | low | 14 | 0.92 | 44.2 | 0.21 | 0.21 |
-| S | middle | 12 | 0.93 | 45.5 | 0.17 | 0.17 |
-| S | high | 10 | 1.12 | 48.9 | 0.10 | 3.9 |
+| S | middle | 14 | 0.96 | 45.7 | 0.21 | 0.36 |
+| S | high | 14 | 1.19 | 49.8 | 0.14 | 2.86 |
 | G0 | low | 14 | 0.93 | 48.7 | 0.14 | 0.36 |
 | G0 | middle | 14 | 1.46 | 49.0 | 0.43 | 2.36 |
 | G0 | high | 14 | 8.54 | 47.6 | 0.50 | 5.43 |
@@ -301,4 +313,4 @@ _Not available yet._
 - Every arm shares the generic instantiation loss of Phase 2.12 (about half of the sampled contacts admit no tool approach).
 
 ## Reproduction and provenance
-Branch `nov_5_contact_graph_2_13`, commit b2d81bb. Code snapshot used by the jobs: `results/phase_2_13/snap/s1/`. Records `results/phase_2_13/play/<arm>/s<seed>/<ctx>/` (index.json with the decision path, rec_*.json, trace_*.json proposal ledger with the mapped-edge funnel, ticks_*.npz per-tick replay logs, states_*.npz saved decision states, graph.json edge ledger, resource_log.csv). Probes `results/phase_2_13/probe/`. Summary `results/phase_2_13/summary.json`; figures `results/phase_2_13/figures/`; videos `results/phase_2_13/videos/` (copies in `interesting_results/213/`). Resume commands in `HANDOFF_213.md`.
+Branch `nov_5_contact_graph_2_13`, commit 1d66389. Code snapshot used by the jobs: `results/phase_2_13/snap/s1/`. Records `results/phase_2_13/play/<arm>/s<seed>/<ctx>/` (index.json with the decision path, rec_*.json, trace_*.json proposal ledger with the mapped-edge funnel, ticks_*.npz per-tick replay logs, states_*.npz saved decision states, graph.json edge ledger, resource_log.csv). Probes `results/phase_2_13/probe/`. Summary `results/phase_2_13/summary.json`; figures `results/phase_2_13/figures/`; videos `results/phase_2_13/videos/` (copies in `interesting_results/213/`). Resume commands in `HANDOFF_213.md`.

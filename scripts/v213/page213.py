@@ -144,6 +144,8 @@ Every simulator image is a kinematic replay of logged states (joint positions an
 
 Anchor determinism (G0, G1, G1s share the code path without a source on A-1-i; must coincide): {json.dumps(det)}.
 
+**Scene wall-clock limit (load confound).** Every play scene inherits the Phase 2.10b 150-s wall-clock cap; under 15–25 parallel units some scenes stopped before their 6 decisions. Per arm (all seeds): {"; ".join(f"{a}: {x['scenes_wall_cut']} of {x['scenes']} scenes cut by the wall limit, {x['scenes_short']} with fewer than 6 decisions for any reason, mean scene wall {x['mean_scene_wall']} s" for a, x in S['arms'].items())}. Charged ticks are unaffected (budgets are met by more scenes), but a cut scene means a fresh start pose, which is why the seed-3 anchors of G0 / G1 / G1s diverged (identical edges counts, different continuations after a cut).
+
 ![coverage](../../results/phase_2_13/figures/coverage.png)
 
 ### Paired contrasts (cluster bootstrap over (context, seed), 2,000 resamples, 95 % intervals)

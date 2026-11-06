@@ -268,8 +268,14 @@ class Panel213(Track):
         return can
 
 
-def pair(ctx, seed, scene, out):
-    arms = [("U", "U · uniform play"), ("S", "S · frozen atlas"), ("G0", "G0 · graph frontier"), ("G1", "G1 · graph + sources")]; tr = []; sel = {}; c = D["contexts"][ctx]
+ARMN = {"U": "U · uniform play", "S": "S · frozen atlas", "G0": "G0 · graph frontier", "G1": "G1 · graph + sources", "G2n": "G2n · tip-targeted graph", "G2": "G2 · tip-targeted + sources"}
+
+
+def pair(ctx, seed, scene, out, arms=("U", "S", "G0", "G1"), root=None):
+    global ROOT
+    if root is not None:
+        ROOT = Path(root)
+    arms = [(a, ARMN.get(a, a)) for a in arms]; tr = []; sel = {}; c = D["contexts"][ctx]
     for arm, name in arms:
         X = load_ctx(arm, seed, ctx); I = X["I"]; segs = []; cum = 0; scenes = {}; tl = []; sc = I["scenes"][scene]; scenes[scene] = dict(boxes=sc["fixtures"], origin=sc["xy"], q_start=sc["q_start_xyzw"]); fx = FIXN[c["fixture"]]
         for r in X["recs"].get(scene, []):
@@ -282,7 +288,7 @@ def pair(ctx, seed, scene, out):
     for t in tr:
         t.scenes[scene]["cam"] = cam
     import video212; video212.BUD = max(t.n for t in tr)
-    render_grid(tr, out, 2, 2, 20, 1, VH + 34 + 8); man = dict(video=os.path.basename(out), ctx=ctx, seed=seed, scene=scene, arms=sel, playback="4x (2 ticks per frame at 20 fps)", note="identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included")
+    render_grid(tr, out, 2, 2, 20, 1, VH + 34 + 8); man = dict(video=os.path.basename(out), ctx=ctx, seed=seed, scene=scene, arms=sel, root=str(ROOT), playback="4x (2 ticks per frame at 20 fps)", note="identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included")
     Path(out + ".json").write_text(json.dumps(man, indent=1)); return man
 
 
@@ -331,11 +337,11 @@ def bridge(seed, out):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["hero", "microscope", "pair", "bridge"]); ap.add_argument("--arm", default="G1"); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--ctx", default="A-1-i"); ap.add_argument("--scene", type=int, default=0); ap.add_argument("--out", required=True); ap.add_argument("--short", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["hero", "microscope", "pair", "bridge"]); ap.add_argument("--arm", default="G1"); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--ctx", default="A-1-i"); ap.add_argument("--scene", type=int, default=0); ap.add_argument("--out", required=True); ap.add_argument("--short", action="store_true"); ap.add_argument("--arms", nargs="*", default=None); ap.add_argument("--root", default=None); a = ap.parse_args()
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     if Path(a.out).exists():
         print("exists", a.out); return
-    {"hero": lambda: hero(a.arm, a.seed, a.out, short=a.short), "microscope": lambda: microscope(a.arm, a.seed, a.ctx, a.out), "pair": lambda: pair(a.ctx, a.seed, a.scene, a.out), "bridge": lambda: bridge(a.seed, a.out)}[a.mode]()
+    {"hero": lambda: hero(a.arm, a.seed, a.out, short=a.short), "microscope": lambda: microscope(a.arm, a.seed, a.ctx, a.out), "pair": lambda: pair(a.ctx, a.seed, a.scene, a.out, arms=tuple(a.arms) if a.arms else ("U", "S", "G0", "G1"), root=a.root), "bridge": lambda: bridge(a.seed, a.out)}[a.mode]()
     if Path(a.out).exists():
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "3", "-i", a.out, "-frames:v", "1", "-vf", "scale=1100:-2", a.out[:-4] + ".jpg"], check=False); print("wrote", a.out)
 
