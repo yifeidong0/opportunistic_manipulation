@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-ap = argparse.ArgumentParser(); ap.add_argument("--pairs", nargs="+", default=["M_G0c-M_U", "M_Gg-M_U", "M_Gg-M_G0c", "M_G0c-M_none", "M_G0c-M_G0c_shuf", "M_cacheG0c_wmU-M_U", "M_cacheGg_wmG0c-M_G0c", "M_none-M_c5w", "M_cacheG0c_wmU-M_G0c"]); ap.add_argument("--out", default="results/phase_2_14/mpc_summary.json"); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--pairs", nargs="+", default=["M_G0c-M_U", "M_Gg-M_U", "M_Gg-M_G0c", "M_G0c-M_none", "M_G0c-M_G0c_shuf", "M_cacheG0c_wmU-M_U", "M_cacheGg_wmG0c-M_G0c", "M_none-M_c5w", "M_cacheG0c_wmU-M_G0c"]); ap.add_argument("--out", default="results/phase_2_14/mpc_summary.json"); ap.add_argument("--pool", action="store_true", help="pool planner seeds: records of <ctrl> and <ctrl>_s1 are joined under <ctrl>, keyed by trial@seed, clustered by context"); a = ap.parse_args()
 M = json.load(open("docs/cross_effector_wm_2_14/MANIFEST_214.json")); T = {t["id"]: t for c in M["cells"].values() for t in c["trials"]}; R = Path("results/phase_2_14/mpc")
 
 
@@ -36,10 +36,13 @@ def strata(t):
 
 
 def main():
-    recs = {}; ctrls = sorted(p.name for p in R.glob("M_*") if p.is_dir())
+    recs = {}; ctrls = sorted(p.name for p in R.glob("M_*") if p.is_dir() and (not a.pool or not p.name.endswith("_s1")))
     for c in ctrls:
         recs[c] = {Path(f).stem: json.loads(Path(f).read_text()) for f in glob.glob(str(R / c / "*.json"))}
-    out = dict(n_manifest=len(T), controllers={}, by_stratum={}, paired={}, timing={})
+        if a.pool and (R / (c + "_s1")).is_dir():
+            recs[c].update({Path(f).stem + "@s1": json.loads(Path(f).read_text()) for f in glob.glob(str(R / (c + "_s1") / "*.json"))})
+    T.update({k + "@s1": T[k] for k in list(T)})                            # pooled keys map to the same manifest trial
+    out = dict(n_manifest=len(M["cells"]) and sum(len(c["trials"]) for c in M["cells"].values()), pooled_seeds=bool(a.pool), controllers={}, by_stratum={}, paired={}, timing={})
     for c in ctrls:
         rr = recs[c]; valid = {i: r for i, r in rr.items() if not r["invalid_start"]}; reasons = {}
         for r in rr.values():
@@ -47,7 +50,7 @@ def main():
                 k = "invalid_start"; reasons[k] = reasons.get(k, 0) + 1
             elif r.get("reason"):
                 reasons[r["reason"]] = reasons.get(r["reason"], 0) + 1
-        out["controllers"][c] = dict(requested=len(T), recorded=len(rr), valid=len(valid), invalid=len(rr) - len(valid), success=sum(r["success"] for r in valid.values()), rate=round(sum(r["success"] for r in valid.values()) / max(len(valid), 1), 4), reasons=reasons,
+        out["controllers"][c] = dict(requested=out["n_manifest"] * (2 if a.pool else 1), recorded=len(rr), valid=len(valid), invalid=len(rr) - len(valid), success=sum(r["success"] for r in valid.values()), rate=round(sum(r["success"] for r in valid.values()) / max(len(valid), 1), 4), reasons=reasons,
                                      graph_exec=sum(r["funnel"]["executed_graph"] for r in rr.values()), decisions=sum(r["funnel"]["decisions"] for r in rr.values()), graph_replaced=sum((r["funnel"].get("graph_replaced") or 0) for r in rr.values()))
         out["timing"][c] = dict(plan_ms_mean=round(float(np.mean([r["plan_ms"] for r in rr.values()])), 1) if rr else None, wall_s_mean=round(float(np.mean([r["wall_s"] for r in rr.values()])), 1) if rr else None)
         for i, r in valid.items():
