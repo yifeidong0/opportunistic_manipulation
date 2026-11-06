@@ -39,3 +39,4 @@
 - 19:45 Gh final (DECISIONS 13): coverage = G0c, face changes +7.1 [+2.9, +12.0]; Gn: same coverage loss as Gg, fewer face changes. Gh video (T0-O2-iii 30 7) rendering.
 - 20:03 Gn complete (54/54); exploration summary final for U/G0c/Ua/Gg/Gn/Gh (324 sessions).
 - 20:21 hourly: M_G0c seed 0 complete (308); ablations M_none 176/220, M_G0c_shuf 41; pilot-2 55/84; confirmation baselines G0c 10, U 8 of 54; load 23, slice 13.1 GB, 0 of 378 scenes wall-cut. Second planner seed relaunched for M_G0c / M_Gg with the same parallel limit as the ablations (no starvation).
+- 21:17 hourly: pilot-2 83/84; confirmation baselines G0c 26, U 25 of 54; ablations M_none 176/176, M_G0c_shuf 176/176, M_cacheG0c_wmU 19; second seed M_G0c_s1 308, M_Gg_s1 104; load 15, slice 9.7 GB.
