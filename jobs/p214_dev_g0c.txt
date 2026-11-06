@@ -1,0 +1,2 @@
+p214_dG0c_s11 3G -- env SNAP=. CTXS=T0-O0-i,T0-O1-ii,T0-O2-iii,T1-O1-iii,T1-O2-i,T1-O3-ii ./scripts/v214/run_arm214.sh G0c 11 results/phase_2_14/dev
+p214_dG0c_s12 3G -- env SNAP=. CTXS=T0-O0-i,T0-O1-ii,T0-O2-iii,T1-O1-iii,T1-O2-i,T1-O3-ii ./scripts/v214/run_arm214.sh G0c 12 results/phase_2_14/dev
