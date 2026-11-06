@@ -1,0 +1,10 @@
+p213_iU_s11 3G -- env SNAP=results/phase_2_13/snap/s3 SCENE_LIMIT=300 results/phase_2_13/snap/s3/scripts/v213/run_arm.sh U 11 results/phase_2_13/iter
+p213_iG0_s11 3G -- env SNAP=results/phase_2_13/snap/s3 SCENE_LIMIT=300 results/phase_2_13/snap/s3/scripts/v213/run_arm.sh G0 11 results/phase_2_13/iter
+p213_iGS_s11 4G -- env SNAP=results/phase_2_13/snap/s3 SCENE_LIMIT=300 results/phase_2_13/snap/s3/scripts/v213/run_arm.sh GS 11 results/phase_2_13/iter
+p213_iG0c_s11 3G -- env SNAP=results/phase_2_13/snap/s3 SCENE_LIMIT=300 results/phase_2_13/snap/s3/scripts/v213/run_arm.sh G0c 11 results/phase_2_13/iter
+p213_iG0l_s11 3G -- env SNAP=results/phase_2_13/snap/s3 SCENE_LIMIT=300 results/phase_2_13/snap/s3/scripts/v213/run_arm.sh G0l 11 results/phase_2_13/iter
+p213_iU_s12 3G -- env SNAP=results/phase_2_13/snap/s3 SCENE_LIMIT=300 results/phase_2_13/snap/s3/scripts/v213/run_arm.sh U 12 results/phase_2_13/iter
+p213_iG0_s12 3G -- env SNAP=results/phase_2_13/snap/s3 SCENE_LIMIT=300 results/phase_2_13/snap/s3/scripts/v213/run_arm.sh G0 12 results/phase_2_13/iter
+p213_iGS_s12 4G -- env SNAP=results/phase_2_13/snap/s3 SCENE_LIMIT=300 results/phase_2_13/snap/s3/scripts/v213/run_arm.sh GS 12 results/phase_2_13/iter
+p213_iG0c_s12 3G -- env SNAP=results/phase_2_13/snap/s3 SCENE_LIMIT=300 results/phase_2_13/snap/s3/scripts/v213/run_arm.sh G0c 12 results/phase_2_13/iter
+p213_iG0l_s12 3G -- env SNAP=results/phase_2_13/snap/s3 SCENE_LIMIT=300 results/phase_2_13/snap/s3/scripts/v213/run_arm.sh G0l 12 results/phase_2_13/iter

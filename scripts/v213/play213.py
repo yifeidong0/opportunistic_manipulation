@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-sys.path.insert(0, "src")
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))   # the src next to this script (a snapshot imports its own copy, not the working tree)
 from opportunistic_play.bench210.fixtures210 import realize
 from opportunistic_play.bench210b.atlas210b import features, mode_of
 from opportunistic_play.common import split_file, wxyz_to_R
@@ -30,8 +30,11 @@ from opportunistic_play.play.play210b import Collector210b
 from opportunistic_play.play.play29 import SAVE, atomic_savez
 
 D = json.load(open("results/phase_2_13/DESIGN_213.json")); SP = json.load(open("docs/cross_effector_wm_2_11/SPLITS_210B.json")); P = D["play"]
-PARENT = dict(U="A", S="E", G0="A", G1="A", G1s="A", G2="A", G2n="A")
-GRAPH_ARMS = ("G0", "G1", "G1s", "G2", "G2n"); TIP_ARMS = ("G2", "G2n")
+PARENT = dict(U="A", S="E", G0="A", G1="A", G1s="A", G2="A", G2n="A", G0c="A", G0l="A", GS="E")
+GRAPH_ARMS = ("G0", "G1", "G1s", "G2", "G2n", "G0l", "GS"); TIP_ARMS = ("G2", "G2n")                 # GRAPH_ARMS: own-edge retries in the pool + graph labelled set
+CONT_ARMS = ("G0", "G1", "G1s", "G0c", "GS")                                                     # graph-frontier continuation rule (G0 value)
+# Iteration round (post hoc, 2026-11-06 05:40): G0c = G0 continuation rule with the uniform labelled set (continuation-only ablation); G0l = G0 pool + labelled set
+# with uniform random continuation (labelled-set-only ablation); GS = frozen atlas proposals (Phase 2.12 Ez pool, parent arm E) + G0 labelled set + G0 continuation.
 
 
 def tip_prior(ease):
@@ -65,7 +68,7 @@ class Collector213(Collector210b):
         a.arm = PARENT[arm213]; super().__init__(a, split); self.arm213 = arm213; self.ctx = ctx; self.rec = next(r for r in SP["fixtures"]["train"] if r["hash"] == ctx["recipe"]); self.glib = lib
         self.graph = Graph(ctx["id"], meta=dict(arm=arm213, seed=int(a.seed), tool=ctx["tool"], object=ctx["object"], fixture=ctx["fixture"])); self.trace = []; self.ticklog = {}; self._cur = None; self.states = {}; self.ledger = []
         self.perm, self.half_c = canon_perm(__import__("opportunistic_play.objects", fromlist=["ObjectModel"]).ObjectModel.from_spec(self.spec).hull); self.charged = 0
-        if arm213 == "S" and self.atlas is not None:
+        if arm213 in ("S", "GS") and self.atlas is not None:
             self.atlas.update = lambda *args, **kw: None                      # frozen atlas (Phase 2.12 Ez): no online update from this context's outcomes
 
     # ------------------------------------------------------------------ scenes: the context's recipe around a random start; seed independent of the arm
@@ -152,7 +155,7 @@ class Collector213(Collector210b):
 
     # ------------------------------------------------------------------ labelled set
     def label_set(self, pl, cands, m, Rc, rng):
-        if self.arm213 in ("U", "S"):
+        if self.arm213 in ("U", "S", "G0c"):
             sel = super().label_set(pl, cands, m, Rc, rng); self._led["selected"] = [cands[int(j)]["meta"].get("_k213") for j in sel]; return sel
         K = int(self.a.k); n = len(cands)
         if n <= K:
@@ -254,7 +257,7 @@ class Collector213(Collector210b):
                         emp = (sum(e["labels"]["face_change"] and e["labels"]["contact"] for e in allE) + tip_prior(x[3]["tip_ease"])) / (len(allE) + 1.0)
                         return 2.0 * max(tip_prior(x[3]["tip_ease"]), emp) + 0.4 / np.sqrt(1.0 + self.graph.visits.get(x[3]["key"], 0)) + 0.2 * float(x[3]["gap_bin"] in ("touch", "near")) - 0.5 * float(not x[3]["settled"])
                     r = max(ok_e, key=lambda x: tval(x) + 1e-3 * rng.random()); r[0]["continue_value"] = round(float(tval(r)), 3)
-                elif self.arm213 in ("G0", "G1", "G1s") and rng.random() > 0.2:      # continue from the branch end with the highest frontier value (graph only, no oracle)
+                elif self.arm213 in CONT_ARMS and rng.random() > 0.2:      # continue from the branch end with the highest frontier value (graph only, no oracle)
                     val = lambda x: 1.0 / np.sqrt(1.0 + self.graph.visits.get(x[3]["key"], 0)) + 0.5 * min(x[3]["tip_ease"] / 3.0, 1.0) + 0.3 * float(x[3]["gap_bin"] in ("touch", "near")) - 0.5 * float(not x[3]["settled"])
                     r = max(ok_e, key=lambda x: val(x) + 1e-3 * rng.random()); r[0]["continue_value"] = round(float(val(r)), 3)
                 elif self.arm213 == "S" and rng.random() > 0.2:                        # Phase 2.10b active rule: rarest effect bin
@@ -284,8 +287,10 @@ def load_library(lib_dir, sources, ctx, shuffle, seed, min_ticks=None):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--arm", required=True, choices=list(PARENT)); ap.add_argument("--ctx", required=True); ap.add_argument("--seed", type=int, required=True); ap.add_argument("--budget", type=int, default=None); ap.add_argument("--out", required=True)
-    ap.add_argument("--library", default=None, help="directory with this arm's finished contexts (G1 / G1s)"); ap.add_argument("--sources", nargs="*", default=[]); ap.add_argument("--max-scenes", type=int, default=40); ap.add_argument("--lib-min-ticks", type=int, default=None, help="smoke tests only: accept source graphs below their budget"); x = ap.parse_args()
+    ap.add_argument("--library", default=None, help="directory with this arm's finished contexts (G1 / G1s)"); ap.add_argument("--sources", nargs="*", default=[]); ap.add_argument("--max-scenes", type=int, default=40); ap.add_argument("--lib-min-ticks", type=int, default=None, help="smoke tests only: accept source graphs below their budget"); ap.add_argument("--scene-limit", type=float, default=None, help="per-scene wall-clock cap in s (default: the Phase 2.10b 150 s)"); x = ap.parse_args()
     ctx = D["contexts"][x.ctx]; budget = x.budget or ctx["budget"]; a = play_args(ctx["object"], ctx["tool"], "A", x.seed); a.select = "active" if x.arm == "S" else "uniform"; a.fixtures = "train"
+    if x.scene_limit is not None:
+        a.scene_limit = float(x.scene_limit)
     split = json.loads(split_file().read_text()); out = Path(x.out); out.mkdir(parents=True, exist_ok=True); f = out / "index.json"; tel = Telemetry(out / "resource_log.csv", f"{x.arm}/s{x.seed}/{x.ctx}")
     lib, used = (load_library(x.library, x.sources, ctx, shuffle=(x.arm == "G1s"), seed=x.seed, min_ticks=x.lib_min_ticks) if (x.arm in ("G1", "G1s", "G2") and x.library) else (None, []))
     C = Collector213(a, split, ctx, lib=lib, arm213=x.arm)

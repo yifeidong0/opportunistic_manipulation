@@ -13,6 +13,7 @@ for CTX in "${CUR[@]}"; do
     echo "[$ARM s$SEED] $CTX complete, skipped"
   else
     EXTRA=()
+    if [[ -n "${SCENE_LIMIT:-}" ]]; then EXTRA+=(--scene-limit "$SCENE_LIMIT"); fi
     if [[ "$ARM" == "G1" || "$ARM" == "G1s" || "$ARM" == "G2" ]] && [[ ${#PREV[@]} -gt 0 ]]; then EXTRA=(--library "$OUT" --sources "${PREV[@]}"); fi
     python "$SNAP/scripts/v213/play213.py" --arm "$ARM" --ctx "$CTX" --seed "$SEED" --out "$OUT/$CTX" "${EXTRA[@]}"
   fi
