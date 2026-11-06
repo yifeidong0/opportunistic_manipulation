@@ -1,6 +1,6 @@
 # Phase 2.14 handoff
 
-Updated 2026-11-06 12:50 CET. **Status: PRIMARY PLAY PANEL RUNNING (U / G0c / Ua / Gg × seeds 1–3, queue `bdex-q214_panel`, ≈ 25 % done, expected ≈ 15:30) and the Gt pilot RUNNING (queue `bdex-q214_pilot`, 4 settings × seeds 11–12).** t0 11:34 CET, deadline 23:34 CET. Branch `nov_5_contact_graph_2_13` (Phase 2.14 work in `scripts/v214/`, `src/opportunistic_play/graph214/`, `results/phase_2_14/`, `docs/cross_effector_wm_2_14/`).
+Updated 2026-11-06 12:50 CET. **Status: PRIMARY PLAY PANEL RUNNING (U / G0c / Ua / Gg × seeds 1–3, queue `bdex-q214_panel`, ≈ 68 % done at 13:50, expected ≈ 14:45) and the Gt pilot RUNNING (queue `bdex-q214_pilot`, 4 settings × seeds 11–12).** t0 11:34 CET, deadline 23:34 CET. Branch `nov_5_contact_graph_2_13` (Phase 2.14 work in `scripts/v214/`, `src/opportunistic_play/graph214/`, `results/phase_2_14/`, `docs/cross_effector_wm_2_14/`).
 
 ## Resume after a kill / power loss
 Every stage is rebuilt from files on disk (index.json status COMPLETE per session; a finished unit is skipped). Commands are added here as each stage starts.

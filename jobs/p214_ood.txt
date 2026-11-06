@@ -1,0 +1,1 @@
+p214_oU_s1 3G -- env SNAP=. CTXS=H-O0-i,H-O1-ii,H-O3-iii,T0-P-i,T1-P-ii,T3-P-iii,T2-Q-i,T4-Q-ii,T5-Q-iii ./scripts/v214/run_arm214.sh U 1 results/phase_2_14/play
