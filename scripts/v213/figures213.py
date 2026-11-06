@@ -118,7 +118,7 @@ def ease():
 
 def conf():
     """Confirmation seeds 21-22 (and the development seeds 11-12): discovery curves and face changes for U / G0 / G2n / G2."""
-    for tag, path, seeds in (("conf", "results/phase_2_13/summary_conf.json", "21–22"), ("dev", "results/phase_2_13/summary_dev.json", "11–12"), ("iter", "results/phase_2_13/summary_iter.json", "11–12, iteration round 1 (post hoc)"), ("conf2", "results/phase_2_13/summary_conf2.json", "31–32, iteration confirmation (untouched)")):
+    for tag, path, seeds in (("conf", "results/phase_2_13/summary_conf.json", "21–22"), ("dev", "results/phase_2_13/summary_dev.json", "11–12"), ("iter", "results/phase_2_13/summary_iter.json", "11–12, iteration round 1 (post hoc)"), ("conf2", "results/phase_2_13/summary_conf2.json", "31–33 (GS: 31–32), iteration confirmation (untouched)")):
         if not Path(path).exists():
             continue
         X = json.loads(Path(path).read_text()); CC = dict(COL, G2n="#8e44ad", G2="#16a085", GS="#d35400", G0c="#27ae60", G0l="#8e44ad"); LL = dict(LAB, G2n="G2n · tip-targeted graph play, own graph only", G2="G2 · tip-targeted + mapped sources", GS="GS · atlas proposals + graph selection + graph continuation", G0c="G0c · graph continuation only (uniform labelled set)", G0l="G0l · graph labelled set only (random continuation)")
