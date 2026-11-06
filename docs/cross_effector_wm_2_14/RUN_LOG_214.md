@@ -34,3 +34,4 @@
 - 17:42 Gh smoke OK (2 scenes, 24 decisions: 8 local chain steps, 16 jumps of which 12 restores; 17 nodes). Gh launched on seeds 1–3 (6 units, two context halves per seed; queue bdex-q214_gh).
 - 17:56 new arms smoke-tested (Gv uses 30 state classes from 4,331 source edges, pooled useful rate 0.60; Gf reorders the pool; Gt2 maps from the 2 same-object sources). Pilot-2 launched on development seeds 11–12 (14 units, parallel 4 while Gh / Gn / MPC occupy the machine; raised when they finish).
 - 18:28 hourly: Gn 32/54, Gh 18/54, pilot-2 8/84; MPC seed 0: M_U 308, M_Gg 270, M_G0c 103 (stalled since 17:32: the seed-1 queue, with a higher parallel limit under the shared prefix, took every slot) → seed-1 queue stopped (M_U_s1 308, M_G0c_s1 270 kept; resumed after the seed-0 primaries and ablations); 0 of 195 scenes wall-cut under load 24; slice 13.0 GB.
+- 19:01 M_Gg seed-0 batch complete (308); M_G0c 153/308; Gn 39, Gh 35, pilot-2 19/84.
