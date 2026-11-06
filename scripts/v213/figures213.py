@@ -118,10 +118,10 @@ def ease():
 
 def conf():
     """Confirmation seeds 21-22 (and the development seeds 11-12): discovery curves and face changes for U / G0 / G2n / G2."""
-    for tag, path, seeds in (("conf", "results/phase_2_13/summary_conf.json", "21–22"), ("dev", "results/phase_2_13/summary_dev.json", "11–12")):
+    for tag, path, seeds in (("conf", "results/phase_2_13/summary_conf.json", "21–22"), ("dev", "results/phase_2_13/summary_dev.json", "11–12"), ("iter", "results/phase_2_13/summary_iter.json", "11–12, iteration round 1 (post hoc)"), ("conf2", "results/phase_2_13/summary_conf2.json", "31–32, iteration confirmation (untouched)")):
         if not Path(path).exists():
             continue
-        X = json.loads(Path(path).read_text()); CC = dict(COL, G2n="#8e44ad", G2="#16a085"); LL = dict(LAB, G2n="G2n · tip-targeted graph play, own graph only", G2="G2 · tip-targeted + mapped sources")
+        X = json.loads(Path(path).read_text()); CC = dict(COL, G2n="#8e44ad", G2="#16a085", GS="#d35400", G0c="#7f8c8d", G0l="#2980b9"); LL = dict(LAB, G2n="G2n · tip-targeted graph play, own graph only", G2="G2 · tip-targeted + mapped sources", GS="GS · atlas proposals + graph selection + graph continuation", G0c="G0c · graph continuation only (uniform labelled set)", G0l="G0l · graph labelled set only (random continuation)")
         fig, ax = plt.subplots(1, 3, figsize=(16, 3.8)); groups = (("anchor A-1-i (12,000 ticks)", ["A-1-i"]), ("other contexts (4,000 ticks)", [c for c in D["curriculum"][1:]]))
         for gi, (name, ctxs) in enumerate(groups):
             for arm in X["arms"]:

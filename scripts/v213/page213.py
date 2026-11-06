@@ -106,6 +106,29 @@ def extra_summary(path, title, note):
     return f"### {title}\n{note}\n\n" + "\n".join(rows) + "\n\n" + "\n".join(pr) + "\n"
 
 
+def iteration_section():
+    """Post-hoc iteration after the phase closed (ITERATION_213.md): free analyses of the existing records, round-1 arms on development seeds, confirmation on untouched seeds."""
+    out = []
+    f = Path("results/phase_2_13/mpc_by_start.json")
+    if f.exists():
+        X = json.loads(f.read_text())["strata"]; rows = ["| stratum | start state | n pairs | M0 baseline | M1 graph-MPC | M1 − M0 (95 % CI) | M2 shuffled | M3 trust |", "|---|---|---|---|---|---|---|---|"]
+        for key, lab in (("face|flat", "support-face goals · flat start (tip ease < 1)"), ("face|tippable", "support-face goals · tippable start (≥ 1)"), ("all|flat", "all goals · flat"), ("all|tippable", "all goals · tippable"), ("yaw|any", "yaw goals"), ("reposition|any", "reposition"), ("repose|any", "repose")):
+            v = X.get(key, {}); m1 = v.get("M1-M0"); rows.append(f"| {lab} | {m1[3] if m1 else 0} | {v.get('M0_ok_vs_M1', '—')} | {v.get('M1_ok', '—')} | {ci(m1) if m1 else '—'} | {v.get('M2_ok', '—')} | {v.get('M3_ok', '—')} |")
+        out.append("### Graph-MPC by the measured start state (existing trials, no new runs)\nThe start node of every MPC trial was computed from the first logged object pose with the play graphs' binning. **No controller changes a support face from a flat start (0 of 25 for all four)**: the play graphs hold almost no verified flat-to-standing edges (0.3 % of branches), so graph candidates cannot exist there; from tippable starts the baseline already succeeds in 18 % and the graph adds one trial. The planning question is bounded by the primitive set's physical capability, not by proposal ranking.\n\n" + "\n".join(rows) + "\n")
+    f = Path("results/phase_2_13/coldstart.json")
+    if f.exists():
+        X = json.loads(f.read_text()); rows = ["| contrast (78 pairs, non-anchor contexts, seeds 1–3) | Δ nodes @5 % of budget | @10 % | @20 % | @50 % | Δ ticks to first face change (censored) | sessions with a face change |", "|---|---|---|---|---|---|---|"]
+        for k, v in X.items():
+            rows.append(f"| {k} | {ci(v['nodes@5%'])} | {ci(v['nodes@10%'])} | {ci(v['nodes@20%'])} | {ci(v['nodes@50%'])} | {ci(v['first_tip_ticks'])} | {v['any_tip_rate'][0]} vs {v['any_tip_rate'][1]} |")
+        out.append("### Cold-start transfer (existing play records)\nIn a new context the own graph is empty, so mapped source edges can only matter early. Mapped edges (G1) give a small early coverage advantage over the own graph and over the shuffled control (about a third of a node at 10–20 % of the budget) that vanishes by half the budget; they do not bring the first face change earlier. The state-blind atlas's early advantage is twice as large and also fades. G0 reaches its *first* face change later than U while producing more in total: it chains into standing states rather than hitting them early.\n\n" + "\n".join(rows) + "\n")
+    out.append("### Round 1: hybrid and single-mechanism ablations (development seeds 11–12, all 27 contexts, matched conditions)\n| arm | proposals | labelled set | continuation |\n|---|---|---|---|\n| U | 2.10b mixture | uniform random | random settled branch |\n| G0 | mixture + 2 own-edge retries | 3 uniform + 2 bridge + 2 frontier + novelty | G0 value (novelty + tipping ease + fixture − not settled), ε = 0.2 |\n| **GS** | **frozen-atlas top-2 per target mode (Phase 2.12 pool) + mixture + own-edge retries** | G0 | G0 |\n| **G0c** | mixture | uniform random | G0 |\n| **G0l** | mixture + own-edge retries | G0 | random |\n\nAll five arms were run anew under identical conditions (code snapshot s3, scene wall cap 300 s instead of the inherited 150 s, 10 units in parallel), so the frozen records of seeds 1–3 / 21–22 are not mixed in. Decision rule fixed before the data (DECISIONS 14): GS goes to a confirmation on untouched seeds 31–32 only if it gains ≥ 1.0 distinct nodes over U **and** loses < 0.5 face changes to G0 on these seeds; the ablations are reported, not confirmed.\n")
+    out.append(extra_summary("results/phase_2_13/summary_iter.json", "Round 1 (development seeds 11–12, all 27 contexts)", "Post hoc; used for the keep decision."))
+    out.append("![iter](../../results/phase_2_13/figures/iter.png)\n")
+    out.append(extra_summary("results/phase_2_13/summary_conf2.json", "Iteration confirmation (untouched seeds 31–32, all 27 contexts)", "Seeds never used for any decision; U and G0 re-run on the same seeds under the same conditions."))
+    out.append("![conf2](../../results/phase_2_13/figures/conf2.png)\n")
+    return "\n".join(out)
+
+
 def pooled_table():
     f = Path("results/phase_2_13/summary_pooled.json")
     if not f.exists():
@@ -210,6 +233,9 @@ After the pre-registered arms were seen (23:35), the logs were mined for what pr
 ### Pooled estimate over every seed in which G0 and U ran unchanged (post hoc, not pre-registered)
 {pooled_table()}
 
+## Post-hoc iteration round (2026-11-06, after the phase closed; ITERATION_213.md)
+{iteration_section()}
+
 ## Transfer: mapped edges and aligned graphs
 {mapped_table()}
 
@@ -297,8 +323,9 @@ CAP = {"hero": "The 27-context curriculum in order (G1, seed 1). Left: logged si
        "pair_A-3-i": "Same for the flat Wrigley box (object 3): no arm tips it from the flat rest.",
        "pair_B-1-ii": "Same for the banana tool on the low step (B-1-ii).",
        "pairconf": "Confirmation seeds: U, G0, G2n and G2 on the identical scene selected by the pre-declared rule (C-1-i, seed 21, scene 0: the first context where G2n had ≥ 3 more face changes than U in that session). A selected example, not a rate.",
+       "pairiter": "Iteration round 1 (development seeds 11–12): U, G0, GS and G0c on the identical scene selected by the pre-declared rule (first curriculum context of seed 11 in which GS reached ≥ 3 more distinct nodes than U in that session, scene 0). A selected example, not a rate.",
        "bridge": "Bridge-to-tip event selected by the frozen rule (first chosen continuation that raised the tipping ease by ≥ 0.5 or reached the fixture, followed by a tool-induced face change at the next decision), beside uniform play's branches from the same scene."}
-PLACE = {"## What is being tested": ["hero"], "## Play: coverage and rare events": ["pair_A-1-i", "pair_A-3-i", "pair_B-1-ii"], "## Method iteration": ["pairconf"], "## Transfer: mapped edges": ["microscope"], "## Where the arms spend": ["bridge"]}
+PLACE = {"## What is being tested": ["hero"], "## Play: coverage and rare events": ["pair_A-1-i", "pair_A-3-i", "pair_B-1-ii"], "## Method iteration": ["pairconf"], "## Post-hoc iteration round": ["pairiter"], "## Transfer: mapped edges": ["microscope"], "## Where the arms spend": ["bridge"]}
 
 
 def build_artifact(M):
