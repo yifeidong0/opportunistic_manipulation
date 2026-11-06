@@ -1,6 +1,6 @@
 # Phase 2.14 results — global frontier archive, cold-start transfer, matched play → world model → graph-MPC
 
-Updated 2026-11-06 16:05 CET. **Status: PARTIAL — Experiments 1 and 3a FINAL; Gt/Gts panel and MPC running (updated 16:05).** Built by `scripts/v214/page214.py` from `results/phase_2_14/summary_*.json`, `mpc_summary.json`, `wm_err/ood.json` (commit 843a349, design sha 754e143554f9). Method: `METHOD_214.md`; decisions: `DECISIONS_214.md`; failures: `FAILURES_214.md`; handoff: `HANDOFF_214.md`.
+Updated 2026-11-06 17:07 CET. **Status: PARTIAL — Experiments 1, 2 and 3a FINAL; MPC and the Gn control running (updated 17:07).** Built by `scripts/v214/page214.py` from `results/phase_2_14/summary_*.json`, `mpc_summary.json`, `wm_err/ood.json` (commit 873ec9d, design sha 754e143554f9). Method: `METHOD_214.md`; decisions: `DECISIONS_214.md`; failures: `FAILURES_214.md`; handoff: `HANDOFF_214.md`.
 
 ## Verdict
 _Written after every result of the phase is seen (pending)._
@@ -69,13 +69,28 @@ Curves at 5 / 10 / 20 / 50 / 100 % of the budget; AUC = mean of the curve; a ses
 ![coldstart](../../results/phase_2_14/figures/coldstart.png)
 
 ### Cold-start panel
-_Not available yet._
+Primary metrics are the early curves (5 / 10 / 20 %) and ticks to reference coverage; final metrics expose negative transfer.
+
+| arm | sessions (partial) | charged ticks | branches | distinct nodes (mean) | transitions (mean) | node-curve AUC | tool-induced settled face changes (sessions ≥ 1) | with fixture contact | flat → standing/edge | standing conversion | archive restores (in budget) | scenes wall-cut |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| G0c · local continuation rule (Phase 2.13 kept method) | 54 (0) | 648,000 | 11,463 | 25.15 | 21.39 | 12.333 | 837 (45/54) | 462 | 87 | 0.211 | 0 | 0/286 |
+| Gt · cold-start transfer | 54 (0) | 648,000 | 11,574 | 24.74 | 20.17 | 12.367 | 814 (47/54) | 438 | 77 | 0.241 | 0 | 0/271 |
+| Gts · shuffled transfer (control) | 54 (0) | 648,000 | 11,425 | 23.59 | 19.33 | 12.167 | 729 (43/54) | 376 | 63 | 0.22 | 0 | 0/296 |
+
+| contrast (paired by context × seed, cluster bootstrap, 95 %) | n | Δ distinct nodes | Δ transitions | Δ node AUC | Δ nodes @5 % | @10 % | @20 % | @50 % | Δ face changes | wins/ties/losses | Δ fixture-assisted | Δ flat→standing | Δ ticks to 80 % of U's nodes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Gt-G0c | 54 | -0.41 [-1.87, +1.19] (n = 54) | -1.22 [-3.17, +0.85] (n = 54) | +0.03 [-0.63, +0.78] (n = 54) | +0.02 [-0.43, +0.44] (n = 54) | -0.09 [-0.78, +0.57] (n = 54) | +0.41 [-0.50, +1.31] (n = 54) | +0.24 [-1.11, +1.72] (n = 54) | -0.43 [-3.09, +2.35] (n = 54) | 23/15/16 | -0.44 [-2.52, +1.74] (n = 54) | -0.18 [-1.02, +0.52] (n = 54) | -477.78 [-1411.11, +444.44] (n = 54) |
+| Gt-Gts | 54 | +1.15 [-0.26, +2.65] (n = 54) | +0.83 [-0.70, +2.57] (n = 54) | +0.20 [-0.52, +1.00] (n = 54) | +0.06 [-0.37, +0.48] (n = 54) | -0.18 [-0.80, +0.46] (n = 54) | +0.28 [-0.70, +1.26] (n = 54) | -0.30 [-1.76, +1.26] (n = 54) | +1.57 [-1.48, +4.50] (n = 54) | 26/11/17 | +1.15 [-1.17, +3.43] (n = 54) | +0.26 [-0.44, +1.02] (n = 54) | +411.11 [-544.44, +1266.67] (n = 54) |
+| Gts-G0c | 54 | -1.56 [-2.83, -0.32] (n = 54) | -2.06 [-3.76, -0.35] (n = 54) | -0.17 [-0.90, +0.56] (n = 54) | -0.04 [-0.61, +0.52] (n = 54) | +0.09 [-0.74, +0.93] (n = 54) | +0.13 [-0.89, +1.13] (n = 54) | +0.54 [-0.83, +1.93] (n = 54) | -2.00 [-5.04, +1.22] (n = 54) | 12/14/28 | -1.59 [-3.85, +0.89] (n = 54) | -0.44 [-1.35, +0.37] (n = 54) | -888.89 [-1977.78, +133.33] (n = 54) |
 
 
 ### Transfer funnel
 ![funnel](../../results/phase_2_14/figures/funnel.png)
 
-_Not available yet._
+| arm | retrieved | instantiated | ik | selected | displaced | executed | same_mode | new_node | flat_to_standing | face_change | window_decisions |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Gt | 2220 | 1791 | 610 | 361 | 360 | 454 | 140 | 247 | 3 | 19 | 185 |
+| Gts | 2304 | 1731 | 605 | 395 | 394 | 494 | 118 | 291 | 2 | 22 | 192 |
 
 
 ## Experiment 3 — matched play data → world model → graph cache → MPC
