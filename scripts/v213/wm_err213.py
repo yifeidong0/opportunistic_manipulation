@@ -1,3 +1,5 @@
+"""Phase 2.13 copy of scripts/v210b/wm_err210b.py: reads the held tool from the 2.13 index manifest (ctx) and groups the held-out rollouts by the
+play arm that produced them (arm:U / S / G0 / G1 / G1s). Otherwise unchanged (free-running error by realised motion class, no-motion baseline, 10/30/60 ticks)."""
 """Free-running world-model error on saved labelled rollouts, by what really happened, with the no-motion baseline (Phase 2.10; extends
 scripts/v2/wm_err29.py). Same rollouts for every model. Classes (first match): tipped (settled tilt of the gravity direction > 25 deg), fell back
 (tilt peaked > 20 deg, ended below 25), slid (COM moved > 2 cm, no tip), stayed. Each rollout is also tagged fixture-contact if the object touched a
