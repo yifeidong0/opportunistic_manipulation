@@ -36,7 +36,8 @@ from opportunistic_play.play.play210 import note
 from opportunistic_play.play.play29 import SAVE, atomic_savez
 
 D = json.load(open("results/phase_2_14/DESIGN_214.json")); P = D["play"]; PR = D["priority"]; flat_state, nest_state = play213.flat_state, play213.nest_state
-ARMS = ("U", "G0c", "Ua", "Gg", "Gn", "Gt", "Gts", "G0"); ARCHIVE_ARMS = ("Ua", "Gg", "Gn")    # Gn (brief: novelty-only archive control) = Gg priority with the tipping and fixture terms zeroed; TRANSFER_ARMS = ("Gt", "Gts"); CONT_ARMS = ("G0c", "Gt", "Gts", "G0")
+# Gn (brief: novelty-only archive control) = Gg priority with the tipping and fixture terms zeroed
+ARMS = ("U", "G0c", "Ua", "Gg", "Gn", "Gt", "Gts", "G0"); ARCHIVE_ARMS = ("Ua", "Gg", "Gn"); TRANSFER_ARMS = ("Gt", "Gts"); CONT_ARMS = ("G0c", "Gt", "Gts", "G0"); TRANSFER_ARMS = ("Gt", "Gts"); CONT_ARMS = ("G0c", "Gt", "Gts", "G0")
 PARENT213 = dict(U="U", G0c="G0c", Ua="U", Gg="U", Gn="U", Gt="G0c", Gts="G0c", G0="G0")                              # which Phase 2.13 arm supplies pool / labelled set / continuation rule
 
 
