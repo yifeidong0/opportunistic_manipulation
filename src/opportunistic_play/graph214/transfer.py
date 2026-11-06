@@ -31,12 +31,12 @@ class Predictor:
         if self.mode == "descriptor":
             useful = float(e["labels"].get("face_change", False) or e["labels"].get("cell_change", e["src"]["cell"] != e["dst"]["cell"])) if e is not None else 0.5
             return 0.1 + 0.5 * useful * math.exp(-float(ctx_dist))
-        z = float(np.dot(np.asarray(self.M["w"]), (np.asarray(f) - np.asarray(self.M["mean"])) / np.asarray(self.M["std"])) + self.M["b"]); return 1.0 / (1.0 + math.exp(-z))
+        z = float(np.dot(np.asarray(self.M["w"]), (np.asarray(f) - np.asarray(self.M["mean"])) / np.maximum(np.asarray(self.M["std"]), 1e-3)) + self.M["b"]); z = 0.0 if not math.isfinite(z) else max(-30.0, min(30.0, z)); return 1.0 / (1.0 + math.exp(-z))
 
 
 def fit_logistic(X, y, l2=1.0, iters=500, lr=0.1):
     """Plain-numpy L2-regularised logistic regression (no sklearn in the environment); standardised features. Returns the frozen model dict."""
-    X = np.asarray(X, float); y = np.asarray(y, float); mean = X.mean(0); std = X.std(0) + 1e-6; Z = (X - mean) / std; w = np.zeros(Z.shape[1]); b = 0.0; n = len(y)
+    X = np.asarray(X, float); y = np.asarray(y, float); mean = X.mean(0); std = np.maximum(X.std(0), 1e-3); Z = (X - mean) / std; w = np.zeros(Z.shape[1]); b = 0.0; n = len(y)   # std floor: a constant feature never divides by zero; w = np.zeros(Z.shape[1]); b = 0.0; n = len(y)
     for _ in range(iters):
         p = 1.0 / (1.0 + np.exp(-(Z @ w + b))); g = Z.T @ (p - y) / n + l2 * w / n; gb = float((p - y).mean()); w -= lr * g; b -= lr * gb
     p = 1.0 / (1.0 + np.exp(-(Z @ w + b))); ll = float(np.mean(y * np.log(p + 1e-9) + (1 - y) * np.log(1 - p + 1e-9))); base = float(y.mean())

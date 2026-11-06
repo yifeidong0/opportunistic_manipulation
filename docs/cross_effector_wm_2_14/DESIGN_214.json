@@ -1,5 +1,5 @@
 {
- "frozen": "2026-11-06 11:42 CET",
+ "frozen": "2026-11-06 11:51 CET",
  "phase": "2.14",
  "t0": "2026-11-06 11:34 CET",
  "deadline": "2026-11-06 23:34 CET",
@@ -80,7 +80,7 @@
    "recipe": "cd821597ad68fa97",
    "role": "primary",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.1051,
@@ -114,7 +114,7 @@
    "recipe": "7ec53cb8ed37b0f8",
    "role": "primary",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.1086,
@@ -148,7 +148,7 @@
    "recipe": "bff6c3b3207a7537",
    "role": "primary",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.1145,
@@ -182,7 +182,7 @@
    "recipe": "bff6c3b3207a7537",
    "role": "primary",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.1086,
@@ -216,7 +216,7 @@
    "recipe": "cd821597ad68fa97",
    "role": "primary",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.1145,
@@ -250,7 +250,7 @@
    "recipe": "7ec53cb8ed37b0f8",
    "role": "primary",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.0575,
@@ -284,7 +284,7 @@
    "recipe": "7ec53cb8ed37b0f8",
    "role": "primary",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.1145,
@@ -318,7 +318,7 @@
    "recipe": "bff6c3b3207a7537",
    "role": "primary",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.0575,
@@ -352,7 +352,7 @@
    "recipe": "cd821597ad68fa97",
    "role": "primary",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.0392,
@@ -386,7 +386,7 @@
    "recipe": "cd821597ad68fa97",
    "role": "primary",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.0575,
@@ -420,7 +420,7 @@
    "recipe": "7ec53cb8ed37b0f8",
    "role": "primary",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.0392,
@@ -454,7 +454,7 @@
    "recipe": "bff6c3b3207a7537",
    "role": "primary",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.0489,
@@ -488,7 +488,7 @@
    "recipe": "bff6c3b3207a7537",
    "role": "primary",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.0392,
@@ -522,7 +522,7 @@
    "recipe": "cd821597ad68fa97",
    "role": "primary",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.0489,
@@ -556,7 +556,7 @@
    "recipe": "7ec53cb8ed37b0f8",
    "role": "primary",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.1051,
@@ -590,7 +590,7 @@
    "recipe": "7ec53cb8ed37b0f8",
    "role": "primary",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.0489,
@@ -624,7 +624,7 @@
    "recipe": "bff6c3b3207a7537",
    "role": "primary",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.1051,
@@ -658,7 +658,7 @@
    "recipe": "cd821597ad68fa97",
    "role": "primary",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.1086,
@@ -692,7 +692,7 @@
    "recipe": "cd821597ad68fa97",
    "role": "ood_tool",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.1051,
@@ -726,7 +726,7 @@
    "recipe": "7ec53cb8ed37b0f8",
    "role": "ood_tool",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.1086,
@@ -760,7 +760,7 @@
    "recipe": "bff6c3b3207a7537",
    "role": "ood_tool",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.0575,
@@ -794,7 +794,7 @@
    "recipe": "cd821597ad68fa97",
    "role": "ood_object_instance",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.078,
@@ -828,7 +828,7 @@
    "recipe": "7ec53cb8ed37b0f8",
    "role": "ood_object_instance",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.078,
@@ -862,7 +862,7 @@
    "recipe": "bff6c3b3207a7537",
    "role": "ood_object_instance",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.078,
@@ -896,7 +896,7 @@
    "recipe": "cd821597ad68fa97",
    "role": "ood_object_category",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.0489,
@@ -930,7 +930,7 @@
    "recipe": "7ec53cb8ed37b0f8",
    "role": "ood_object_category",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.0489,
@@ -964,7 +964,7 @@
    "recipe": "bff6c3b3207a7537",
    "role": "ood_object_category",
    "realise_rate": 1.0,
-   "budget": 6000,
+   "budget": 12000,
    "desc": {
     "obj": [
      0.0489,
@@ -1035,7 +1035,7 @@
   "note": "primary seeds are never used for a tuning decision; development seeds only for the Gt pilot"
  },
  "hardware": "20 CPU threads, RTX 3080 Laptop 8 GB present but torch 2.14.1+cpu (no CUDA in env opman; not changed within the budget), cgroup bdex.slice MemoryMax 19 GB / MemoryHigh 15 GB, 63 GB disk free",
- "throughput_prior": "Phase 2.13: 4,000-tick session 190-250 s at 10-11 parallel units; MPC trial 72 s mean (M0) / 80 s (graph); WM fine-tune 600 steps ~1.5 h on CPU under load",
+ "throughput_prior": "Phase 2.13: 4,000-tick session 190-250 s at 10-11 parallel units; MPC trial 72 s mean (M0) / 80 s (graph); WM fine-tune 600 steps ~1.5 h on CPU under load. Phase 2.14 smoke (11:52, unloaded): one 12-decision scene = 5,931 charged ticks in 65 s wall, RSS 576 MB",
  "play": {
   "K": 8,
   "pool": 30,
@@ -1079,8 +1079,8 @@
  },
  "transfer": {
   "windows_declared": [
-   "10 % of the budget (600 ticks)",
-   "20 % (1,200 ticks)"
+   "10 % of the budget (1,200 ticks)",
+   "20 % (2,400 ticks)"
   ],
   "capacity": 4,
   "predictor": "logistic advantage predictor fitted on the Phase 2.13 G1 mapped-edge logs (development data) from source-edge labels, alignment kind, gap / size / mass / tipping-ease differences and descriptor distance; frozen as JSON before the pilot; descriptor-distance ranking as the baseline",
@@ -1126,7 +1126,7 @@
   "lr": 0.0002,
   "n_fix": 1,
   "seed": 0,
-  "data": "all COMPLETE primary-context sessions of the arm, seeds 1-3 (equal charged budget by construction: 18 x 3 x 6,000 ticks)",
+  "data": "all COMPLETE primary-context sessions of the arm, seeds 1-3 (equal charged budget by construction: 18 x 3 x 12,000 ticks)",
   "arms": [
    "U",
    "G0c",
@@ -1173,5 +1173,5 @@
   "mpc": "18:05-22:10",
   "final": "22:10-23:34"
  },
- "sha256": "eb3406d904765dd637673bc193629cffec63e834b122bd8ec217670a655249ee"
+ "sha256": "754e143554f9844439e34aa1a8535218ad7144525c352615d5f77cca95820d3f"
 }
