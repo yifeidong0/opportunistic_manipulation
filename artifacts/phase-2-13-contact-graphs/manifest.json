@@ -1367,5 +1367,42 @@
   "duration_s": 73.6,
   "bytes": 3982145,
   "sha256": "105a1ba22f465599"
+ },
+ "pairconf_C-1-i_s21_sc0.mp4": {
+  "video": "pairconf_C-1-i_s21_sc0.mp4",
+  "ctx": "C-1-i",
+  "seed": 21,
+  "scene": 0,
+  "arms": {
+   "U": {
+    "branches": 44,
+    "ticks": 2519,
+    "tool_tips": 5
+   },
+   "G0": {
+    "branches": 48,
+    "ticks": 3214,
+    "tool_tips": 13
+   },
+   "G2n": {
+    "branches": 48,
+    "ticks": 2457,
+    "tool_tips": 14
+   },
+   "G2": {
+    "branches": 48,
+    "ticks": 2452,
+    "tool_tips": 12
+   }
+  },
+  "root": "results/phase_2_13/conf",
+  "playback": "4x (2 ticks per frame at 20 fps)",
+  "note": "identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included",
+  "status": "complete",
+  "codec": "h264",
+  "frames": "1637",
+  "duration_s": 81.8,
+  "bytes": 6173198,
+  "sha256": "b201d9bd522d08fa"
  }
 }

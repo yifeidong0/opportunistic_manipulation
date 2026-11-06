@@ -117,7 +117,7 @@ def main():
                          funnel={k: sum(v["funnel"][k] for v in V) for k in V[0]["funnel"]}, mapped={al: {k: sum(v["mapped"][al][k] for v in V) for k in V[0]["mapped"][al]} for al in V[0]["mapped"]}, gmap_edges=sum(v["gmap_edges"] for v in V), gmap_tips=sum(v["gmap_tips"] for v in V), gown_edges=sum(v["gown_edges"] for v in V),
                          rss_peak_mb=max((v["rss_peak_mb"] or 0) for v in V), scenes=sum(v["scenes"] for v in V), scenes_wall_cut=sum(v["scenes_wall_cut"] for v in V), scenes_short=sum(v["scenes_short"] for v in V), mean_scene_wall=round(float(np.mean([v["mean_scene_wall"] for v in V if v["mean_scene_wall"]])), 1), first_contact_cm={fam: round(float(np.median([v["first_contact_cm"][fam] for v in V if fam in v["first_contact_cm"] and isinstance(v["first_contact_cm"][fam], float)])), 2) for fam in sorted({f for v in V for f in v["first_contact_cm"] if f != "error"})}, curve_nodes=np.mean([v["curve_nodes"] for v in V], 0).round(2).tolist(), curve_trans=np.mean([v["curve_trans"] for v in V], 0).round(2).tolist())
     pairs = {}
-    for a, b in [(x, y) for x, y in (("G0", "U"), ("G1", "U"), ("S", "U"), ("G1", "G0"), ("G1", "G1s"), ("G1s", "G0"), ("G1s", "U"), ("G2", "U"), ("G2n", "U"), ("G2", "G2n"), ("G2", "G0")) if x in ARMS and y in ARMS]:
+    for a, b in [(x, y) for x, y in (("G0", "U"), ("G1", "U"), ("S", "U"), ("G1", "G0"), ("G1", "G1s"), ("G1s", "G0"), ("G1s", "U"), ("G2", "U"), ("G2n", "U"), ("G2", "G2n"), ("G2", "G0"), ("G2n", "G0")) if x in ARMS and y in ARMS]:
         ks = [k for k in S if k[0] == b and (a,) + k[1:] in S and S[k]["status"] == "COMPLETE" and S[(a,) + k[1:]]["status"] == "COMPLETE"]
         row = dict(n=len(ks), contexts=sorted({k[2] for k in ks}))
         for m in keys:

@@ -30,3 +30,7 @@ M0 = the frozen Phase 2.10b controller `ours210` (c5w world model, outcome model
 
 ## 9. World-model fine-tune (H4, E5) — prepared, run only if gate g2 allows
 `train28` warm-started from c5w, 600 steps, lr 2e-4, identical settings, on U seeds 1–2 vs G1 seeds 1–2 (equal charged budgets by design); free-running error on seed-3 sessions of every arm with `wm_err210b.py` (by realised motion class, 10 / 30 / 60 ticks).
+
+## 10. Post-hoc variants (added 2026-11-06, after the pre-registered arms were seen; development seeds 11–12, confirmation seeds 21–22)
+**G2 / G2n (tip-targeted graph play).** Same machinery as G0 with: labelled set 3 uniform + 3 by the predicted probability of a tool-induced face change now (library + own empirical P(face change | unsigned cell, proposal family) with a Laplace prior from the tipping-ease prior, blended with the feature kernel) + 2 by the tipping prior of the predicted reached state + the rest by novelty; continuation value 2 × max(tipping prior of the reached state, empirical face-change rate of its cell) + 0.4 novelty + 0.2 fixture term − 0.5 not-at-rest; 4 mapped edges per decision preferring face-change sources (G2) or none (G2n). Tipping prior: P(face change | tipping ease) = 0.01 below 1.3, 0.25 below 2.5, 0.55 above (from the seed 1–2 logs). Result: not kept (DECISIONS 11).
+**M3 (graph-MPC + trust)** and the **two-step cell-transition prior** in M1 / M2 / M3 ranking: described in section 8; added before any MPC batch ran. Result: no gain (DECISIONS 12).

@@ -116,6 +116,24 @@ def pooled_table():
     return "\n".join(rows) + "\n\n*Seeds 1–3 are the pre-registered test (the primary evidence); seeds 21–22 were run as matched controls for the development variants with the G0 and U code unchanged, so they are an independent replication; the pooled line combines both and was computed after both were seen. Development seeds 11–12 are excluded.*"
 
 
+def wm_section():
+    f = Path("results/phase_2_13/wm_err/s3.json")
+    if not f.exists():
+        return "_WM error evaluation not finished (running on the seed-3 sessions of every arm)._"
+    X = json.loads(f.read_text()); T = X["table"]; models = [m for m in ("no motion", "c5w", "U", "G1") if m in T]; names = {"no motion": "no-motion baseline", "c5w": "c5w (Phase 2.10 WM, no fine-tune)", "U": "WM_U · c5w fine-tuned on U play (seeds 1–2)", "G1": "WM_G · c5w fine-tuned on G1 play (seeds 1–2)"}
+    cls = [c for c in ("all", "tipped", "fell back", "slid", "stayed", "fixture", "arm:U", "arm:S", "arm:G0", "arm:G1", "arm:G1s") if any(c in T[m] for m in models)]
+    def cell(m, c, t):
+        d = T[m].get(c, {}).get(str(t)) or T[m].get(c, {}).get(t)
+        if not d:
+            return "—"
+        comb = d.get("comb", d.get("combined", {})); return f"{comb.get('mean', float('nan')):.2f} (n={d.get('n', comb.get('n', '?'))})" if isinstance(comb, dict) else "—"
+    rows = ["| model | " + " | ".join(f"{c} @30" for c in cls) + " | all @10 | all @60 |", "|---|" + "---|" * (len(cls) + 2)]
+    for m in models:
+        rows.append(f"| {names[m]} | " + " | ".join(cell(m, c, 30) for c in cls) + f" | {cell(m, 'all', 10)} | {cell(m, 'all', 60)} |")
+    on = X.get("tip_onset", {}); on_rows = ["| model | tip onsets detected | median onset error (ticks) |", "|---|---|---|"] + [f"| {names.get(m, m)} | {v.get('detected', '—')} | {v.get('median_abs_err', v.get('median', '—'))} |" for m, v in on.items()] if on else []
+    return f"Free-running prediction error on {X['rollouts']} held-out labelled rollouts (seed-3 sessions of every arm; never in any training set), combined error = rotation / 30 deg + COM position / 3 cm (the task tolerances), mean over rollouts of each realised motion class (first match: tipped, fell back, slid, stayed) at 10 / 30 / 60 ticks; `arm:X` = rollouts produced by play arm X. Lower is better. Both fine-tunes used identical settings (c5w warm start, 600 steps, lr 2e-4, equal charged play budgets by design).\n\n" + "\n".join(rows) + ("\n\n" + "\n".join(on_rows) if on_rows else "") + "\n\n*Keys available in the record: " + ", ".join(sorted({c for m in models for c in T[m]})) + ".*"
+
+
 def mpc_section():
     f = Path("results/phase_2_13/mpc_summary.json")
     if not f.exists():
@@ -203,6 +221,9 @@ After the pre-registered arms were seen (23:35), the logs were mined for what pr
 ![dna](../../results/phase_2_13/figures/dna.png)
 ![funnel](../../results/phase_2_13/figures/funnel.png)
 
+## World model (H4 / E5): same architecture, same updates, U play vs G1 play
+{wm_section()}
+
 ## Graph-informed MPC (H3): same world model, same scored count, same trials
 {mpc_section()}
 
@@ -270,6 +291,109 @@ table{{border-collapse:collapse;width:100%;font-size:.84rem;margin:10px 0;overfl
     return page
 
 
+CAP = {"hero": "The 27-context curriculum in order (G1, seed 1). Left: logged simulator rollouts replayed at 0.6×, simulated contact forces in newtons; right: this context's graph (bold) over the persisting library (faded, aggregated); an edge is drawn only after its logged branch ended; SCENE RESET slates mark every context change. Web copy of the 6-minute cut; the full-resolution short and 12-minute long cuts are in interesting_results/213.",
+       "microscope": "Twenty verified edges of the anchor graph (A-1-i, G1 seed 1): the edge pops in the graph, its logged rollout replays at 0.6×, then the reached node and realised mode. Stratified deterministic sample; a tour, not a rate.",
+       "pair_A-1-i": "Identical scene, four strategies, synchronised by charged tick (4×): wood block, large marker, straight wall. The bar is the realised mode of every branch.",
+       "pair_A-3-i": "Same for the flat Wrigley box (object 3): no arm tips it from the flat rest.",
+       "pair_B-1-ii": "Same for the banana tool on the low step (B-1-ii).",
+       "pairconf": "Confirmation seeds: U, G0, G2n and G2 on the identical scene selected by the pre-declared rule (C-1-i, seed 21, scene 0: the first context where G2n had ≥ 3 more face changes than U in that session). A selected example, not a rate.",
+       "bridge": "Bridge-to-tip event selected by the frozen rule (first chosen continuation that raised the tipping ease by ≥ 0.5 or reached the fixture, followed by a tool-induced face change at the next decision), beside uniform play's branches from the same scene."}
+PLACE = {"## What is being tested": ["hero"], "## Play: coverage and rare events": ["pair_A-1-i", "pair_A-3-i", "pair_B-1-ii"], "## Method iteration": ["pairconf"], "## Transfer: mapped edges": ["microscope"], "## Where the arms spend": ["bridge"]}
+
+
+def build_artifact(M):
+    """Wrapper-free page for the Artifact tool: sections from the same Markdown, videos placed in their sections (web copies <= 15 MB), token-based theme, phone-safe gutters."""
+    import re
+    md = build_md(M); files = {}
+    def vid_block(key):
+        name = next((k for k in M if k.startswith(key) and M[k]["status"] == "complete"), None)
+        if name is None:
+            return f'<p class="muted">Video {key}: not rendered.</p>'
+        web = VD / (name[:-4] + "_web.mp4"); src = web if web.exists() else VD / name
+        if src.stat().st_size > 15e6:
+            return f'<p class="muted">{name} ({src.stat().st_size / 1e6:.0f} MB) is in interesting_results/213 (too large for this page).</p>'
+        files[f"assets/{src.name}"] = str(src); poster = VD / (name[:-4] + ".jpg")
+        if poster.exists():
+            files[f"assets/{poster.name}"] = str(poster)
+        return f'<figure class="video"><video controls preload="metadata" playsinline poster="assets/{poster.name}" src="assets/{src.name}"></video><figcaption><b>{name}</b> · {CAP.get(key.split("_")[0] if key.startswith("pair_") is False else key, CAP.get(key, ""))} {M[name].get("duration_s", "")} s · replay of logged simulator states.</figcaption></figure>'
+    def table(block):
+        L = [l for l in block.strip().splitlines() if l.startswith("|")]; cells = lambda l: [c.strip() for c in l.strip("|").split("|")]
+        h = '<div class="tw"><table><thead><tr>' + "".join(f"<th>{c}</th>" for c in cells(L[0])) + "</tr></thead><tbody>"
+        for l in L[2:]:
+            h += "<tr>" + "".join(f"<td>{c}</td>" for c in cells(l)) + "</tr>"
+        return h + "</tbody></table></div>"
+    out = []; buf = []; placed = set()
+    for line in md.splitlines():
+        if line.startswith("|"):
+            buf.append(line); continue
+        if buf:
+            out.append(table("\n".join(buf))); buf = []
+        if line.startswith("# "):
+            continue                                                            # the title block is written separately
+        if line.startswith("## "):
+            out.append(f"<h2>{line[3:]}</h2>")
+            for key, vids in PLACE.items():
+                if line.startswith(key) and key not in placed:
+                    placed.add(key); out += [vid_block(v) for v in vids]
+        elif line.startswith("### "):
+            out.append(f"<h3>{line[4:]}</h3>")
+        elif line.startswith("![") and "](" in line:
+            src = Path(line.split("](")[1][:-1].replace("../../", "")); files[f"assets/figures/{src.name}"] = str(src); out.append(f'<figure><img src="assets/figures/{src.name}" alt="{src.stem}"></figure>')
+        elif line.startswith("- "):
+            out.append(f"<li>{line[2:]}</li>")
+        elif line.startswith("Updated "):
+            out.append(f'<p class="muted">{line}</p>')
+        elif line.strip():
+            out.append(f"<p>{line}</p>")
+    if buf:
+        out.append(table("\n".join(buf)))
+    body = "\n".join(out); body = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", body); body = re.sub(r"`(.+?)`", r"<code>\1</code>", body); body = re.sub(r"_([^_\n]{3,}?)_", r"<i>\1</i>", body)
+    page = f"""<title>Contact-Transition Graphs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: one reading column (72ch) for prose and captions, full-width (max 1180px) for tables, figures and videos; neutrals biased toward the graph-arm blue; status pill at the top */
+:root {{ --bg:#f7f8fa; --paper:#ffffff; --fg:#1b2027; --mut:#5b6673; --line:#dbe0e7; --acc:#2f6fd1; --acc-soft:#e4edfb; --warn-bg:#fff4d6; --warn-fg:#5b4300; --font-body:"Source Sans 3", "Segoe UI", Roboto, system-ui, sans-serif; --font-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace; }}
+@media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ --bg:#14181d; --paper:#1b2026; --fg:#e6e9ee; --mut:#a5adb8; --line:#2d343c; --acc:#7fa9ea; --acc-soft:#1f2d42; --warn-bg:#4a3a0a; --warn-fg:#ffe6a3; color-scheme: dark }} }}
+:root[data-theme="dark"] {{ --bg:#14181d; --paper:#1b2026; --fg:#e6e9ee; --mut:#a5adb8; --line:#2d343c; --acc:#7fa9ea; --acc-soft:#1f2d42; --warn-bg:#4a3a0a; --warn-fg:#ffe6a3; color-scheme: dark }}
+body {{ background: var(--bg); color: var(--fg); font: 17px/1.55 var(--font-body); margin: 0; }}
+.wrap {{ max-width: 1180px; margin: 0 auto; padding-block: 28px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }}
+h1 {{ font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.15; margin: 0 0 6px; text-wrap: balance; }}
+h2 {{ font-size: 1.35rem; margin: 44px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); text-wrap: balance; }}
+h3 {{ font-size: 1.05rem; margin: 26px 0 8px; }}
+p, li {{ max-width: 72ch; }} li {{ margin: 4px 0 4px 1.2em; }}
+.lede {{ font-size: 1.08rem; color: var(--mut); max-width: 72ch; }}
+.pill {{ display: inline-block; background: var(--warn-bg); color: var(--warn-fg); border-radius: 999px; padding: 4px 12px; font-size: .92rem; font-weight: 600; margin: 8px 0 18px; }}
+.muted {{ color: var(--mut); font-size: .92rem; }}
+code {{ font: .88em var(--font-mono); background: var(--acc-soft); padding: 1px 5px; border-radius: 4px; }}
+.tw {{ overflow-x: auto; margin: 10px 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }}
+table {{ border-collapse: collapse; font-size: .86rem; min-width: 100%; font-variant-numeric: tabular-nums; }}
+th, td {{ border-bottom: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }} th {{ background: var(--acc-soft); position: sticky; top: 0; }}
+figure {{ margin: 16px 0; }} figure.video {{ background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }}
+img, video {{ max-width: 100%; height: auto; display: block; border-radius: 4px; }}
+figcaption {{ color: var(--mut); font-size: .9rem; margin-top: 8px; max-width: 100ch; }}
+.arms {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 12px 0; }}
+.arm {{ background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 6px; padding: 10px 12px; font-size: .92rem; min-width: 0; }}
+footer {{ margin-top: 48px; color: var(--mut); font-size: .88rem; border-top: 1px solid var(--line); padding-top: 12px; }}
+@media (prefers-reduced-motion: reduce) {{ * {{ scroll-behavior: auto; }} }}
+a:focus-visible, video:focus-visible {{ outline: 2px solid var(--acc); outline-offset: 2px; }}
+</style>
+<div class="wrap">
+<h1>Transferable contact-transition graphs for tool-mediated manipulation</h1>
+<p class="lede">Does a graph of physically verified object configurations and contact transitions, built during goal-free play and mapped across tools, objects and fixtures, make exploration or planning better? A 12-hour simulation study (ManiSkill 3, xArm7 holding an everyday object as the tool) with pre-registered arms, untouched confirmation seeds and every video a replay of logged simulator states.</p>
+<span class="pill">{status}</span>
+<div class="arms">
+<div class="arm" style="--c:#7a7f87"><b>U · uniform play</b><br>Phase 2.10b arm A: random labelled set, random continuation.</div>
+<div class="arm" style="--c:#c8962e"><b>S · frozen state-blind atlas</b><br>Phase 2.12 Ez: contact-mode ranking from other tools' geometry, no online update.</div>
+<div class="arm" style="--c:#2f6fd1"><b>G0 · graph-frontier play</b><br>Own graph: node novelty, tipping ease and fixture terms choose branches and the state to continue from.</div>
+<div class="arm" style="--c:#2a9d5c"><b>G1 · G0 + mapped frozen sources</b><br>Edges of earlier contexts aligned by canonical object axes and re-instantiated with the held tool.</div>
+<div class="arm" style="--c:#d9534f"><b>G1s · shuffled sources (control)</b><br>Same edges with the source states permuted.</div>
+</div>
+{body}
+<footer>Built {now} from immutable records · commit {commit} · design sha {D['sha256'][:12]} · page generated by scripts/v213/page213.py; videos rendered by scripts/v213/video213.py from per-tick logs; full-resolution copies and the long hero cut in interesting_results/213/. Simulation only: forces are simulated impulses, not sensor readings.</footer>
+</div>"""
+    return page, files
+
+
 def main():
     M = manifests(); md = build_md(M); Path("docs/cross_effector_wm_2_13/RESULTS_213.md").write_text(md); SITE.mkdir(parents=True, exist_ok=True); (SITE / "assets" / "figures").mkdir(parents=True, exist_ok=True)
     for f in Path("results/phase_2_13/figures").glob("*.png"):
@@ -280,7 +404,8 @@ def main():
                 src = VD / (k[:-4] + ext)
                 if src.exists():
                     subprocess.run(["cp", str(src), str(SITE / "assets" / src.name)])
-    (SITE / "index.html").write_text(build_html(M)); (SITE / "manifest.json").write_text(json.dumps(M, indent=1)); print("wrote RESULTS_213.md and", SITE / "index.html", len(M), "video manifests")
+    (SITE / "index.html").write_text(build_html(M)); (SITE / "manifest.json").write_text(json.dumps(M, indent=1))
+    page, files = build_artifact(M); A = Path("results/phase_2_13/artifact"); A.mkdir(parents=True, exist_ok=True); (A / "page.html").write_text(page); (A / "files.json").write_text(json.dumps(files, indent=1)); print("wrote RESULTS_213.md,", SITE / "index.html", "and", A / "page.html", len(M), "video manifests,", len(files), "artifact files")
 
 
 if __name__ == "__main__":
