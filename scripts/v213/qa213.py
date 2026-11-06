@@ -56,7 +56,8 @@ for mf in sorted(V.glob("*.json")):
                 G = {e["eid"]: e for e in json.loads((ROOT / m["arm"] / f"s{m['seed']}" / c["ctx"] / "graph.json").read_text())["edges"]}; check(c["eid"] in G and G[c["eid"]]["mode"] == c["mode"], f"{name}: {c['ctx']} edge {c['eid']} / mode mismatch")
         print(f"  hero covers {len(shown)} contexts; {len(done)} complete")
     if name.startswith("pair"):
+        root = Path(m.get("root", str(ROOT)))
         for arm, a in m["arms"].items():
-            d = ROOT / arm / f"s{m['seed']}" / m["ctx"]; R = json.loads((d / f"rec_{m['scene']:05d}.json").read_text()); check(a["branches"] == len(R), f"{name}: {arm} branches {a['branches']} vs records {len(R)}")
+            d = root / arm / f"s{m['seed']}" / m["ctx"]; R = json.loads((d / f"rec_{m['scene']:05d}.json").read_text()); check(a["branches"] == len(R), f"{name}: {arm} branches {a['branches']} vs records {len(R)}")
         print(f"  pair branch counts match records")
 print(f"QA: {checks} checks, {len(fails)} failures"); [print("  FAIL", f) for f in fails]; sys.exit(1 if fails else 0)
