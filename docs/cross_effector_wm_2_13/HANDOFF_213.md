@@ -1,6 +1,6 @@
 # Phase 2.13 handoff — transferable contact-transition graphs
 
-Updated 2026-11-06 08:10 CET. **Status: phase CLOSED 02:29 (pre-registered result final); POST-HOC ITERATION COMPLETE 08:06 — kept play policy = G0c (continuation rule only): on untouched seeds 31–33 +1.68 nodes and +2.26 tool-induced face changes per session vs uniform play (81 pairs, intervals exclude 0); GS not kept; see ITERATION_213.md (results, verdict, resume commands) and DECISIONS 14–17.** Page https://claude.ai/artifact/5J7QZkaofaVn8X5FgbfDp9 (version 3 with the iteration section). Started 2026-11-05 21:59:52 CET; closed 02:29 (deadline 09:59).
+Updated 2026-11-06 08:10 CET. **Status: phase CLOSED 02:29 (pre-registered result final); POST-HOC ITERATION COMPLETE 08:06 — kept play policy = G0c (continuation rule only): on untouched seeds 31–33 +1.68 nodes and +2.26 tool-induced face changes per session vs uniform play (81 pairs, intervals exclude 0); GS not kept; see ITERATION_213.md (results, verdict, resume commands) and DECISIONS 14–17.** Page https://claude.ai/artifact/5J7QZkaofaVn8X5FgbfDp9 (version 3, published 2026-11-06 08:12 CET, with the iteration section; private until shared). Started 2026-11-05 21:59:52 CET; closed 02:29 (deadline 09:59).
 
 ## Resume after a kill / power loss (everything is rebuilt from files on disk; a finished unit is skipped)
 
