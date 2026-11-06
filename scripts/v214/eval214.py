@@ -27,8 +27,8 @@ def wrap_replace(pl, lib, k, trust=False):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--ctrl", required=True, choices=[k for k in C214 if not k.startswith("_")]); ap.add_argument("--ids", nargs="+", required=True); ap.add_argument("--max-actions", type=int, default=600); ap.add_argument("--seed", type=int, default=0); a = ap.parse_args()
-    T = {t["id"]: t for c in M["cells"].values() for t in c["trials"]}; spec = C214[a.ctrl]; C, wm, pom = load_ctrl(spec["base"]); C["name"] = a.ctrl; out = Path("results/phase_2_14/mpc") / a.ctrl; out.mkdir(parents=True, exist_ok=True); lib = None; used = []
+    ap = argparse.ArgumentParser(); ap.add_argument("--ctrl", required=True, choices=[k for k in C214 if not k.startswith("_")]); ap.add_argument("--ids", nargs="+", required=True); ap.add_argument("--max-actions", type=int, default=600); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--out-suffix", default="", help="records go to mpc/<ctrl><suffix>/ (a second planner seed uses _s1)"); a = ap.parse_args()
+    T = {t["id"]: t for c in M["cells"].values() for t in c["trials"]}; spec = C214[a.ctrl]; C, wm, pom = load_ctrl(spec["base"]); C["name"] = a.ctrl; out = Path("results/phase_2_14/mpc") / (a.ctrl + a.out_suffix); out.mkdir(parents=True, exist_ok=True); lib = None; used = []
     if spec.get("wm"):
         from opportunistic_play.models.wm28 import load_any
         wm = load_any(spec["wm"]); C["checkpoint"] = spec["wm"]
