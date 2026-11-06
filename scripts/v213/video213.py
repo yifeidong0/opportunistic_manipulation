@@ -268,7 +268,7 @@ class Panel213(Track):
         return can
 
 
-ARMN = {"U": "U · uniform play", "S": "S · frozen atlas", "G0": "G0 · graph frontier", "G1": "G1 · graph + sources", "G2n": "G2n · tip-targeted graph", "G2": "G2 · tip-targeted + sources", "GS": "GS · atlas proposals + graph", "G0c": "G0c · graph continuation only", "G0l": "G0l · graph labelled set only"}
+ARMN = {"U": "U · uniform play", "S": "S · frozen atlas", "G0": "G0 · graph frontier", "G1": "G1 · graph + sources", "G2n": "G2n · tip-targeted graph", "G2": "G2 · tip-targeted + sources", "GS": "GS · atlas + graph", "G0c": "G0c · continuation rule", "G0l": "G0l · labelled set only"}
 
 
 def pair(ctx, seed, scene, out, arms=("U", "S", "G0", "G1"), root=None):
