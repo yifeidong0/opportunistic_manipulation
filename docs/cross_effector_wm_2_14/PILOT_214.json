@@ -1,0 +1,81 @@
+{
+ "settings": {
+  "w1200_predictor": {
+   "n": 12,
+   "auc20": -0.858,
+   "n@0.05": -0.75,
+   "n@0.1": -0.583,
+   "n@0.2": -1.25,
+   "nodes": -1.917,
+   "tips": -4.667,
+   "funnel": {
+    "retrieved": 456,
+    "inst": 366,
+    "ik": 112,
+    "selected": 75,
+    "executed": 87,
+    "displaced": 73,
+    "new_node": 44,
+    "face_change": 7
+   }
+  },
+  "w1200_descriptor": {
+   "n": 12,
+   "auc20": -1.0,
+   "n@0.05": -0.167,
+   "n@0.1": -0.667,
+   "n@0.2": -1.833,
+   "nodes": -1.167,
+   "tips": -1.5,
+   "funnel": {
+    "retrieved": 480,
+    "inst": 364,
+    "ik": 122,
+    "selected": 5,
+    "executed": 15,
+    "displaced": 0,
+    "new_node": 10,
+    "face_change": 5
+   }
+  },
+  "w2400_predictor": {
+   "n": 12,
+   "auc20": -1.05,
+   "n@0.05": -0.75,
+   "n@0.1": -0.583,
+   "n@0.2": -1.917,
+   "nodes": -1.667,
+   "tips": -1.083,
+   "funnel": {
+    "retrieved": 864,
+    "inst": 633,
+    "ik": 190,
+    "selected": 128,
+    "executed": 149,
+    "displaced": 123,
+    "new_node": 76,
+    "face_change": 8
+   }
+  },
+  "w2400_descriptor": {
+   "n": 12,
+   "auc20": -1.208,
+   "n@0.05": -0.167,
+   "n@0.1": -0.667,
+   "n@0.2": -2.417,
+   "nodes": -3.5,
+   "tips": -4.417,
+   "funnel": {
+    "retrieved": 864,
+    "inst": 645,
+    "ik": 209,
+    "selected": 5,
+    "executed": 27,
+    "displaced": 0,
+    "new_node": 17,
+    "face_change": 5
+   }
+  }
+ },
+ "keep": "w1200_predictor"
+}

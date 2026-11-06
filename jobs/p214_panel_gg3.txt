@@ -1,0 +1,4 @@
+p214_pGg_s3_g0 3G -- env SNAP=. CTXS=T0-O2-iii,T2-O2-ii,T3-O4-ii,T4-O0-ii ./scripts/v214/run_arm214.sh Gg 3 results/phase_2_14/play
+p214_pGg_s3_g1 3G -- env SNAP=. CTXS=T1-O1-iii,T2-O3-iii,T3-O5-iii,T5-O5-ii ./scripts/v214/run_arm214.sh Gg 3 results/phase_2_14/play
+p214_pGg_s3_g2 3G -- env SNAP=. CTXS=T1-O2-i,T2-O4-i,T4-O4-iii,T5-O0-iii ./scripts/v214/run_arm214.sh Gg 3 results/phase_2_14/play
+p214_pGg_s3_g3 3G -- env SNAP=. CTXS=T1-O3-ii,T3-O3-i,T4-O5-i,T5-O1-i ./scripts/v214/run_arm214.sh Gg 3 results/phase_2_14/play
