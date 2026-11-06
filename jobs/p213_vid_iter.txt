@@ -1,0 +1,1 @@
+p213v_pairiter_C-1-i_s11_sc0 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src python scripts/v213/video213.py pair --ctx C-1-i --seed 11 --scene 0 --arms U G0 GS G0c --root results/phase_2_13/iter --out results/phase_2_13/videos/pairiter_C-1-i_s11_sc0.mp4
