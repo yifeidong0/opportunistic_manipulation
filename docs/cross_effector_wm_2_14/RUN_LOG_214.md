@@ -48,3 +48,4 @@
 - 00:04 hourly: Gv 41 / Gvs 42 of 54; side-filter face batch 29/360 (first 26 overlapping valid trials: side 9 vs r1_m3h 7 successes, discordant 2/0 — far too early); r1_m3h full matrix 631/1,080 (4 units, slow); ablation M_c5w 169/176; 22 units, load 23, slice 12.6 GB (watchdog 2 active).
 - 00:19 MPC ablations complete (DECISIONS 20: all null); r1_m3h full matrix raised to 8 units (421 trials left).
 - 00:35 artifact published (version 1, partial): https://claude.ai/artifact/U9Epd6KJiTvW7DgePmpWTi (27 supporting files in two publishes).
+- 00:59 hourly: Gv 53 / Gvs 54 of 54; side-filter face batch 96/360 (86 overlapping valid pairs: 20 vs 20 successes, discordant 5 / 5 — no effect so far); r1_m3h full matrix 762/1,080; 17 units, load 17, slice 10.5 GB. Artifact v2 (partial) published.
