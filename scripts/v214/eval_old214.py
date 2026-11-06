@@ -29,7 +29,7 @@ def wrap_side(pl, stats):
         need = support_face(pl.obj, Rg) != support_face(pl.obj, Rc) if Rg is not None else False
         if not need:
             return orig(m, agg, R_goal, Rc, n_cand)
-        out = orig(m, agg, R_goal, Rc, int(n_cand * 2)); keep = []; dropped = 0
+        out = orig(m, agg, R_goal, Rc, int(n_cand * 4)); keep = []; dropped = 0   # the generator proposes mostly top-face contacts (smoke: 2,301 of 2,545 dropped), so oversample 4x
         for c in out:
             th = c["meta"].get("theta")
             if th is None or th.get("s") is None:
