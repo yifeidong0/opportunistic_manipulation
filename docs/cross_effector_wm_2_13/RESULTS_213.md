@@ -1,6 +1,6 @@
 # Phase 2.13 results — transferable contact-transition graphs
 
-Updated 2026-11-06 01:42 CET. **Status: PARTIAL — 01:48: pre-registered arms final (81 pairs); MPC face-change subset complete for M0/M1/M3 (M2 half); confirmation runs at 16–18 of 27 contexts; WM fine-tunes finishing.** Built by `scripts/v213/page213.py` from `results/phase_2_13/summary.json` (commit 967ba10); design frozen 2026-11-05 22:10 CET (`DESIGN_213.json`, sha 4ee16605c2b3). Simulation only (ManiSkill 3 CPU PhysX, xArm7 holding a rigid everyday object as the tool). Phase 2.10b/2.12 numbers are context, never matched evidence.
+Updated 2026-11-06 02:15 CET. **Status: PARTIAL — 02:18: pre-registered arms final (81 pairs), confirmation complete (seeds 21–22), MPC trials complete (M0/M1 all 135, M2/M3 face strata); WM error evaluation and one video rendering; verdict pending.** Built by `scripts/v213/page213.py` from `results/phase_2_13/summary.json` (commit ccec214); design frozen 2026-11-05 22:10 CET (`DESIGN_213.json`, sha 4ee16605c2b3). Simulation only (ManiSkill 3 CPU PhysX, xArm7 holding a rigid everyday object as the tool). Phase 2.10b/2.12 numbers are context, never matched evidence.
 
 ## What is being tested (four lines)
 1. Phase 2.12 found that transferred contact rankings are real but are spent in states that cannot tip: tipping is a property of the *state*. 2. Phase 2.13 builds, during goal-free play, a directed contact-transition graph (nodes = canonical gravity cell × fixture relation of the object configuration, edges = executed branches with their realised contact trace) and uses it to choose which branches to label and **which state to continue from** (G0), and to map frozen edges from earlier tool/object/fixture contexts (G1). 3. Controls at identical charged simulator ticks on identical scenes: uniform play (U), the frozen state-blind atlas of 2.12 (S) and shuffled sources (G1s). 4. 27 contexts = 3 tools × 3 objects × 3 fixtures in a frozen curriculum; anchor 12,000 ticks, every other context 4,000; seeds 1–2.
@@ -105,11 +105,37 @@ Rule (DECISIONS 8): keep a variant if it beats U on tool-induced face changes or
 | G2-G2n | 14 | -0.14 [-1.57, +1.29] (n=14) | 2/10/2 | -0.21 [-1.29, +0.64] (n=14) | -1.29 [-3.86, +0.79] (n=14) | -0.50 [-1.93, +0.79] (n=14) |
 
 ### Confirmation (untouched seeds 21–22, all 27 contexts)
-_Not available yet._
+Seeds never used for any design or tuning decision; U and G0 re-run on the same seeds for a matched comparison.
+
+| arm | sessions | charged ticks | executed branches | distinct nodes (mean) | transitions (mean) | tool-induced settled face changes (sessions with ≥ 1) | with fixture contact | decisions in tip-ease ≥ 1 states | mapped edges executed (face changes) |
+|---|---|---|---|---|---|---|---|---|---|
+| U | 54 | 232,000 | 3,598 | 11.98 | 8.24 | 164 (24/54) | 40 | 310/690 | 0 (0) |
+| G0 | 54 | 232,000 | 3,625 | 12.17 | 8.87 | 233 (26/54) | 106 | 300/680 | 0 (0) |
+| G2n | 54 | 232,000 | 3,596 | 12.35 | 7.85 | 206 (24/54) | 70 | 304/663 | 0 (0) |
+| G2 | 54 | 232,000 | 3,594 | 12.09 | 8.26 | 178 (18/54) | 101 | 306/660 | 568 (17) |
+
+| contrast | n pairs | Δ tool-induced face changes | wins / ties / losses | Δ fixture-assisted | Δ distinct nodes | Δ transitions |
+|---|---|---|---|---|---|---|
+| G0-U | 54 | +1.28 [+0.04, +2.80] (n=54) | 19/25/10 | +1.22 [+0.37, +2.20] (n=54) | +0.18 [-0.93, +1.31] (n=54) | +0.63 [-0.35, +1.69] (n=54) |
+| G2-U | 54 | +0.26 [-0.87, +1.44] (n=54) | 11/30/13 | +1.13 [+0.37, +2.00] (n=54) | +0.11 [-0.96, +1.17] (n=54) | +0.02 [-0.78, +0.89] (n=54) |
+| G2n-U | 54 | +0.78 [-0.54, +2.20] (n=54) | 16/27/11 | +0.56 [-0.11, +1.44] (n=54) | +0.37 [-0.63, +1.37] (n=54) | -0.39 [-1.22, +0.43] (n=54) |
+| G2-G2n | 54 | -0.52 [-1.61, +0.59] (n=54) | 8/30/16 | +0.57 [-0.28, +1.54] (n=54) | -0.26 [-1.06, +0.56] (n=54) | +0.41 [-0.35, +1.22] (n=54) |
+| G2-G0 | 54 | -1.02 [-2.24, +0.22] (n=54) | 8/28/18 | -0.09 [-1.07, +0.87] (n=54) | -0.07 [-1.07, +1.02] (n=54) | -0.61 [-1.57, +0.46] (n=54) |
 
 
 ![dev](../../results/phase_2_13/figures/dev.png)
 ![conf](../../results/phase_2_13/figures/conf.png)
+
+### Pooled estimate over every seed in which G0 and U ran unchanged (post hoc, not pre-registered)
+| contrast | n pairs (seeds) | Δ tool-induced face changes / session | wins / ties / losses | Δ fixture-assisted | Δ distinct nodes | Δ transitions | totals |
+|---|---|---|---|---|---|---|---|
+| G0-U | 135 (1, 2, 21, 22, 3) | +1.01 [+0.18, +1.88] (n=135) | 38/71/26 | +0.87 [+0.30, +1.49] (n=135) | +0.28 [-0.35, +0.90] (n=135) | +0.26 [-0.40, +0.92] (n=135) | {'G0': 491, 'U': 354} |
+| G2-U | 54 (21, 22) | +0.26 [-0.87, +1.48] (n=54) | 11/30/13 | +1.13 [+0.39, +2.02] (n=54) | +0.11 [-0.93, +1.17] (n=54) | +0.02 [-0.81, +0.91] (n=54) | {'G2': 178, 'U': 164} |
+| G2n-U | 54 (21, 22) | +0.78 [-0.54, +2.24] (n=54) | 16/27/11 | +0.56 [-0.11, +1.44] (n=54) | +0.37 [-0.61, +1.43] (n=54) | -0.39 [-1.22, +0.44] (n=54) | {'G2n': 206, 'U': 164} |
+| G2-G0 | 54 (21, 22) | -1.02 [-2.26, +0.18] (n=54) | 8/28/18 | -0.09 [-1.11, +0.91] (n=54) | -0.07 [-1.09, +1.00] (n=54) | -0.61 [-1.57, +0.44] (n=54) | {'G2': 178, 'G0': 233} |
+| G2n-G0 | 54 (21, 22) | -0.50 [-1.56, +0.48] (n=54) | 9/32/13 | -0.67 [-1.37, -0.02] (n=54) | +0.18 [-0.65, +0.96] (n=54) | -1.02 [-1.85, -0.28] (n=54) | {'G2n': 206, 'G0': 233} |
+
+*Seeds 1–3 are the pre-registered test (the primary evidence); seeds 21–22 were run as matched controls for the development variants with the G0 and U code unchanged, so they are an independent replication; the pooled line combines both and was computed after both were seen. Development seeds 11–12 are excluded.*
 
 ## Transfer: mapped edges and aligned graphs
 | arm | alignment | retrieved | instantiated (tool approach exists) | IK-feasible | executed | same mode as source | settled face change |
@@ -292,16 +318,16 @@ _Not available yet._
 ## Graph-informed MPC (H3): same world model, same scored count, same trials
 | planner | records (valid / invalid / pending of 135) | successes / valid | face-change goals | turn-about-vertical goals | position goals | median ticks to success | planning ms per call | graph candidates: retrieved → instantiated → decisions executing one |
 |---|---|---|---|---|---|---|---|---|
-| M0 · baseline primitive MPC (ours210, c5w WM, 24 scored) | 55 (55 / 0 / 80) | 6/55 | 5/54 | 1/1 | 0/0 | 208.0 | 362.4 | 0 → 0 → 0 of 751 |
-| M1 · graph-MPC (same WM, same scored count; verified-edge candidates first) | 55 (54 / 1 / 80) | 6/54 | 6/53 | 0/1 | 0/0 | 331.5 | 451.4 | 18682 → 4256 → 123 of 712 |
-| M2 · shuffled-source graph-MPC (control) | 27 (26 / 1 / 108) | 5/26 | 5/26 | 0/0 | 0/0 | 161.0 | 341.3 | 5832 → 1936 → 42 of 315 |
-| M3 · graph-MPC + trust (development variant) | 53 (52 / 1 / 82) | 5/52 | 5/52 | 0/0 | 0/0 | 320.0 | 397.6 | 16614 → 4134 → 146 of 696 |
+| M0 · baseline primitive MPC (ours210, c5w WM, 24 scored) | 135 (115 / 20 / 0) | 40/115 | 5/54 | 24/44 | 11/17 | 156.0 | 325.4 | 0 → 0 → 0 of 1175 |
+| M1 · graph-MPC (same WM, same scored count; verified-edge candidates first) | 135 (114 / 21 / 0) | 45/114 | 6/53 | 26/44 | 13/17 | 157.0 | 363.1 | 26620 → 6844 → 164 of 1143 |
+| M2 · shuffled-source graph-MPC (control) | 54 (53 / 1 / 81) | 5/53 | 5/53 | 0/0 | 0/0 | 161.0 | 351.1 | 12276 → 3992 → 108 of 664 |
+| M3 · graph-MPC + trust (development variant) | 54 (53 / 1 / 81) | 5/53 | 5/53 | 0/0 | 0/0 | 320.0 | 393.8 | 16830 → 4206 → 149 of 708 |
 
 | paired contrast (same trials, same WM) | n valid pairs | Δ success (points) | only the graph planner / only M0 | face-change goals: planner / M0 (n) | Δ points on face-change goals |
 |---|---|---|---|---|---|
-| M1-M0 | 54 | +0.00 [-9.26, +9.26] (n=54) | 3 / 3 | 6 / 5 (53) | +1.89 [-5.66, +9.43] (n=53) |
-| M2-M0 | 26 | +0.00 [-15.38, +15.38] (n=26) | 2 / 2 | 5 / 5 (26) | +0.00 [-15.38, +15.38] (n=26) |
-| M3-M0 | 52 | +0.00 [-7.69, +7.69] (n=52) | 2 / 2 | 5 / 5 (52) | +0.00 [-7.69, +7.69] (n=52) |
+| M1-M0 | 114 | +4.39 [-2.65, +11.40] (n=114) | 12 / 7 | 6 / 5 (53) | +1.89 [-5.66, +9.43] (n=53) |
+| M2-M0 | 53 | +0.00 [-7.55, +7.55] (n=53) | 2 / 2 | 5 / 5 (53) | +0.00 [-7.55, +7.55] (n=53) |
+| M3-M0 | 53 | +0.00 [-7.55, +7.55] (n=53) | 2 / 2 | 5 / 5 (53) | +0.00 [-7.55, +7.55] (n=53) |
 
 *Trials: `MANIFEST_213.json` (27 training contexts × 2 reorientation (one turn about the vertical, one support-face change), 1 reposition, 2 repose), 2.10b protocol (30 deg / 3 cm, stop at the validated success, 600-tick cap). The face-change strata (reorientation 'face' and repose 'face', 54 trials) were run first for every planner as the small-scale test; M0 and M1 then on all 135. Success is observed in the simulator; the world model never decides it.*
 
@@ -330,4 +356,4 @@ _Not available yet._
 - Every arm shares the generic instantiation loss of Phase 2.12 (about half of the sampled contacts admit no tool approach).
 
 ## Reproduction and provenance
-Branch `nov_5_contact_graph_2_13`, commit 967ba10. Code snapshot used by the jobs: `results/phase_2_13/snap/s1/`. Records `results/phase_2_13/play/<arm>/s<seed>/<ctx>/` (index.json with the decision path, rec_*.json, trace_*.json proposal ledger with the mapped-edge funnel, ticks_*.npz per-tick replay logs, states_*.npz saved decision states, graph.json edge ledger, resource_log.csv). Probes `results/phase_2_13/probe/`. Summary `results/phase_2_13/summary.json`; figures `results/phase_2_13/figures/`; videos `results/phase_2_13/videos/` (copies in `interesting_results/213/`). Resume commands in `HANDOFF_213.md`.
+Branch `nov_5_contact_graph_2_13`, commit ccec214. Code snapshot used by the jobs: `results/phase_2_13/snap/s1/`. Records `results/phase_2_13/play/<arm>/s<seed>/<ctx>/` (index.json with the decision path, rec_*.json, trace_*.json proposal ledger with the mapped-edge funnel, ticks_*.npz per-tick replay logs, states_*.npz saved decision states, graph.json edge ledger, resource_log.csv). Probes `results/phase_2_13/probe/`. Summary `results/phase_2_13/summary.json`; figures `results/phase_2_13/figures/`; videos `results/phase_2_13/videos/` (copies in `interesting_results/213/`). Resume commands in `HANDOFF_213.md`.

@@ -106,6 +106,16 @@ def extra_summary(path, title, note):
     return f"### {title}\n{note}\n\n" + "\n".join(rows) + "\n\n" + "\n".join(pr) + "\n"
 
 
+def pooled_table():
+    f = Path("results/phase_2_13/summary_pooled.json")
+    if not f.exists():
+        return "_Not available._"
+    X = json.loads(f.read_text()); rows = ["| contrast | n pairs (seeds) | Δ tool-induced face changes / session | wins / ties / losses | Δ fixture-assisted | Δ distinct nodes | Δ transitions | totals |", "|---|---|---|---|---|---|---|---|"]
+    for k, v in X.items():
+        rows.append(f"| {k} | {v['n']} ({', '.join(v['seeds'])}) | {ci(v['tool_tips'])} | {'/'.join(map(str, v['tool_tips_wins']))} | {ci(v['fixture_tips'])} | {ci(v['nodes'])} | {ci(v['transitions'])} | {v['totals']} |")
+    return "\n".join(rows) + "\n\n*Seeds 1–3 are the pre-registered test (the primary evidence); seeds 21–22 were run as matched controls for the development variants with the G0 and U code unchanged, so they are an independent replication; the pooled line combines both and was computed after both were seen. Development seeds 11–12 are excluded.*"
+
+
 def mpc_section():
     f = Path("results/phase_2_13/mpc_summary.json")
     if not f.exists():
@@ -178,6 +188,9 @@ After the pre-registered arms were seen (23:35), the logs were mined for what pr
 
 ![dev](../../results/phase_2_13/figures/dev.png)
 ![conf](../../results/phase_2_13/figures/conf.png)
+
+### Pooled estimate over every seed in which G0 and U ran unchanged (post hoc, not pre-registered)
+{pooled_table()}
 
 ## Transfer: mapped edges and aligned graphs
 {mapped_table()}
