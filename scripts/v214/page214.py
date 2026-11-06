@@ -205,7 +205,7 @@ def build_artifact(md):
         return vid_one(name, key)
 
     def vid_one(name, key):
-        src = VD / name; files[f"assets/{src.name}"] = str(src); poster = VD / (name[:-4] + ".jpg"); pj = ""
+        web = VD / (name[:-4] + "_web.mp4"); src = web if web.exists() else VD / name; files[f"assets/{src.name}"] = str(src); poster = VD / (name[:-4] + ".jpg"); pj = ""
         if src.stat().st_size > 15e6:
             return f'<p class="muted">{name} ({src.stat().st_size / 1e6:.0f} MB) is in interesting_results/214 (too large for this page).</p>'
         if poster.exists():

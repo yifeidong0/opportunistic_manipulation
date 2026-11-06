@@ -1,6 +1,6 @@
 # Phase 2.14 results — global frontier archive, cold-start transfer, matched play → world model → graph-MPC
 
-Updated 2026-11-06 21:18 CET. **Status: PARTIAL (updated 21:18).** Built by `scripts/v214/page214.py` from `results/phase_2_14/summary_*.json`, `mpc_summary.json`, `wm_err/ood.json` (commit 7277d7c, design sha 754e143554f9). Method: `METHOD_214.md`; decisions: `DECISIONS_214.md`; failures: `FAILURES_214.md`; handoff: `HANDOFF_214.md`.
+Updated 2026-11-06 23:46 CET. **Status: PARTIAL (updated 23:46).** Built by `scripts/v214/page214.py` from `results/phase_2_14/summary_*.json`, `mpc_summary.json`, `wm_err/ood.json` (commit 9a9a2a3, design sha 754e143554f9). Method: `METHOD_214.md`; decisions: `DECISIONS_214.md`; failures: `FAILURES_214.md`; handoff: `HANDOFF_214.md`.
 
 ## Verdict
 _Written after every result of the phase is seen (pending)._
@@ -121,7 +121,7 @@ Three directions, each with a shuffled control: **Gv** replaces the hand-written
 | Gfs · shuffled (control) | 12 | -0.67 [-5.33, +3.83] (n = 12) | -0.86 [-1.92, +0.06] (n = 12) | +0.83 [-5.17, +6.83] (n = 12) | +1.67 [-8.42, +11.92] (n = 12) | 0 → 0 → 0 → 0 → 0 → 0 |
 | Gt2 · cold start, same-object sources | 12 | -2.75 [-6.67, +0.83] (n = 12) | -1.12 [-2.48, +0.14] (n = 12) | -3.08 [-7.58, +0.92] (n = 12) | -2.08 [-9.58, +4.75] (n = 12) | 492 → 121 → 70 → 85 → 44 → 8 |
 | Gt2s · shuffled (control) | 12 | -0.08 [-4.00, +4.33] (n = 12) | -0.25 [-1.98, +1.33] (n = 12) | +0.83 [-3.75, +6.17] (n = 12) | -1.92 [-8.25, +4.83] (n = 12) | 458 → 127 → 97 → 97 → 58 → 8 |
-| Gt · cold-start transfer | 11 | -2.54 [-5.82, +0.46] (n = 11) | -0.45 [-1.95, +0.90] (n = 11) | -0.27 [-5.09, +6.00] (n = 11) | +1.64 [-7.09, +11.00] (n = 11) | 468 → 107 → 51 → 71 → 36 → 2 |
+| Gt · cold-start transfer | 12 | -2.50 [-5.33, +0.17] (n = 12) | -0.24 [-1.67, +1.07] (n = 12) | -0.75 [-5.08, +5.00] (n = 12) | +1.00 [-6.67, +9.67] (n = 12) | 504 → 118 → 61 → 81 → 43 → 3 |
 
 **Kept by the rules of DECISIONS 12:** Gv; not kept: Gf, Gt2.
 
