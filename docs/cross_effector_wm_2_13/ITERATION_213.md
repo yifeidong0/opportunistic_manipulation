@@ -1,6 +1,6 @@
 # Phase 2.13 — method iteration after the closed phase (post hoc, in place)
 
-Updated 2026-11-06 06:56 CET. **Status: round 1 COMPLETE (270/270 sessions, 06:53); iteration confirmation on untouched seeds 31–32 RUNNING (U, G0, GS, G0c; queues `bdex-q213_conf2a` / `bdex-q213_conf2b`, 8 units, expected done ≈ 08:30); same-scene video of round 1 rendering.** The pre-registered result of the phase (RESULTS_213.md, VERDICT_213.json) is unchanged; everything on this page is post hoc and labelled as such.
+Updated 2026-11-06 07:20 CET. **Status: round 1 COMPLETE (06:53); iteration confirmation on untouched seeds 31–33 RUNNING (121 of 297 sessions complete; 11 units; expected done ≈ 08:40); same-scene video of round 1 rendered and QA-passed.** The pre-registered result of the phase (RESULTS_213.md, VERDICT_213.json) is unchanged; everything on this page is post hoc and labelled as such.
 
 ## Why
 The user asked at 05:28 to keep iterating and ablating the method to make its performance better, with time left before the 09:59 deadline. The phase's evidence: the state-aware graph policy (G0) raises rare tool-induced support-face changes (+1.02 per session pooled, 134 pairs) but not state coverage; the state-blind frozen atlas (S) raises coverage (+1.82 nodes vs U) but not face changes; mapped source edges (G1) add nothing. The highest-value next steps are therefore (a) a hybrid that combines the atlas's proposals with the graph's state-aware selection, (b) an ablation of G0's two mechanisms, and (c) two free analyses of the existing records that locate where transfer and graph-MPC can act at all.
@@ -78,6 +78,9 @@ Sessions are compared at identical charged ticks (edges beyond the context budge
 4. Where the arms spend: G0, GS and G0c make more decisions in tippable states than U (361–373 of ~700 vs 338 of 708) and have far fewer short scenes (27–55 of ~140 vs 67 of 153 for U): the continuation rule keeps the object in states from which feasible, settled branches exist.
 
 **Same-scene video** (pre-declared rule: first curriculum context of seed 11 in which GS reached ≥ 3 more distinct nodes than U, scene 0 → **C-1-i, seed 11, scene 0**; GS 13 nodes / 2 face changes vs U 6 / 0): `results/phase_2_13/videos/pairiter_C-1-i_s11_sc0.mp4`, panels U, G0, GS, G0c, synchronised by charged tick. A selected example, not a rate.
+
+## Iteration confirmation (untouched seeds 31–33; PARTIAL at 2026-11-06 07:20 CET, 121 of 297 sessions; `results/phase_2_13/summary_conf2.json`)
+Not a result yet — the pairs are the early-curriculum contexts only (seed 31 ≈ 18 of 27 contexts, seeds 32–33 ≈ 7). 0 of 292 scenes wall-cut. Partial paired contrasts: G0 − U face changes +1.59 [+0.06, +3.28] (n = 32), nodes +0.44 [-0.75, +1.69] (n = 32); G0c − U face changes +1.40 [-0.70, +3.47] (n = 30), nodes +1.03 [-0.50, +2.73] (n = 30); G0c − G0 face changes -0.29 [-1.97, +1.52] (n = 31), nodes +0.39 [-0.74, +1.52] (n = 31); GS − G0 face changes -0.48 [-1.52, +0.44] (n = 25), nodes +1.40 [+0.04, +2.68] (n = 25). The face-change gain of the continuation rule is replicating; the coverage gain is not yet visible at this sample. Final table replaces this paragraph when the queues finish.
 
 ## Decisions
 - 05:33 (DECISIONS 14): run round 1 as above; GS confirmation only under the stated rule; the ablations are informative either way.
