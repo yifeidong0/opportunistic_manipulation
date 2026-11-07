@@ -56,3 +56,4 @@
 - 02:51 hourly: OOD test 87/108, the only running stage; everything else final and on the page (v2 published 00:35; final republish after the OOD result).
 - 03:08 OOD test final (DECISIONS 25: Gv's gain does not hold on unseen categories; G0c does). Verdict written; final figures, page, QA, assets, publish.
 - 03:09 artifact republished (version 3, final); all units stopped; phase closed.
+- 06:58 2.14 artifact version 4 published (world-model video 84 clips / 9.6 min; MPC same-task video 22 slots / 11.7 min vs r1_m3h).
