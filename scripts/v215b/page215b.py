@@ -119,7 +119,7 @@ Rows reorientation / reposition / repose; columns in-domain / one held-out axis 
     return md
 
 
-CAP = {"mosaic": "3×3 overall rollout mosaic on the official benchmark (slim style). Rows: reorientation / reposition / repose; columns: in-domain / one held-out axis / all held out. Each panel shows successes that finished by tick 400 and then failures (first 200 ticks), by trial id; every clip is an exact kinematic replay of a counted trial at 0.6×; panels are synchronised per slot and hold their last frame; 0.4 s white between slots. Curated by a declared rule, never a success rate.",
+CAP = {"mosaic": "3×3 overall rollout mosaic of the 2.15b controller (ours215c_pom215) on the official benchmark, slim style, real-time playback (1×), 14 synchronised slots (≈ 10 min). Rows: reorientation / reposition / repose; columns: in-domain / one held-out axis / all held out. Each panel shows all of its own successes (finished within 600 ticks, by trial id) and then its failures (first 200 ticks); the smallest panel (repose, all held out) has 7 successes and 16 failures, so it shows failures from slot 8 while larger panels still show successes. Every clip is an exact kinematic replay of a counted trial; panels hold their last frame until the slot ends; 0.4 s white between slots; thin arrows = simulated normal forces (tool orange, fixture green). Curated by a declared rule, never a success rate.",
        "test_slim": "Slim style test: one face-change trial with a fixture, this phase's controller clean and with thin simulated force arrows, and the previous controller."}
 PLACE = {"## Part C": ["mosaic"], "## Part A": ["test_slim"]}
 
@@ -132,7 +132,7 @@ def build_artifact(md):
         Mv.setdefault(p.name, {})
 
     def vid_block(key):
-        cand = sorted((k for k in Mv if k.startswith(key) and (VD / k).exists()), key=lambda k: (len(k), k))
+        cand = sorted((k for k in Mv if k.startswith(key) and (VD / k).exists() and not (key == "mosaic" and not k.endswith("_1x.mp4"))), key=lambda k: (len(k), k))
         if not cand:
             return f'<p class="muted">Video {key}: not rendered.</p>'
         return "\n".join(vid_one(k, key) for k in cand)
