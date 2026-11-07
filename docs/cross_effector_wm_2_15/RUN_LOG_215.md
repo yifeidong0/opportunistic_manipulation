@@ -24,3 +24,4 @@
 - 17:25 interim: pom215 − ours215c face-with-fixture +2.9 pp (208 pairs, p = 0.36), all +0.9 [−1.6, +3.4] (429); wedgeforce +3.2 (127); r1_wedge − r1_m3h −2.9 (205). pom215 full-matrix queue raised to 10 units (second queue, same prefix).
 - 18:21 r1_wedge finished its face-with-fixture list (330 face records); wedgeforce 243; pom215 891/1,080 (final cells).
 - 19:14 2.15b mosaic done (8 slots); page COMPLETE; interesting_results/215b written.
+- 19:19 ALL EVALUATIONS COMPLETE; final report builds; artifacts 2.15 v9 and 2.15b v7; memwatch stopped; no unit running.
