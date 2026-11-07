@@ -19,3 +19,4 @@
 - 13:47 memory pressure (oomd killed one wedgeforce unit at 13:45): wmonly variant stopped at 22 records (null so far: 0.0 pp on 21 pairs); 18 units remain.
 - 14:40 reports rebuilt (ours215c 966/1,080; pom215 93; wedgeforce 93; r1_wedge 189).
 - 15:26 main evaluation at 1,078/1,080: ablation queues relaunched on the freed units (pom215 7, wedgeforce 5 restricted to face-with-fixture, r1_wedge 4 restricted to face-with-fixture); lists regenerated from disk (re-queues the chunk lost to oomd).
+- 15:31 MAIN EVALUATION COMPLETE: ours215c 613/946 = 64.8 % (r1_m3h 64.9 %, +0.2 pp, p = 0.93); verdict written (DECISIONS 10).

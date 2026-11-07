@@ -1,9 +1,9 @@
 # Phase 2.15 results — environment-constraint tipping primitive and a from-scratch pipeline on the Phase 2.10b official benchmark
 
-Updated 2026-11-07 14:40 CET. **Status: PARTIAL — benchmark running: ours215c 966/1,080 main trials; face-strata variants r1_wedge 189, ours215c_wedgeforce 93 (Phase 2.15b: ours215c_pom215 93, ours215c_wmonly 22 stopped); interim numbers are not decisions.** Built by `scripts/v215/page215.py` from `results/phase_2_15/summary_play.json`, `wm_err/ood.json`, `bench.json` (commit d43e1df, design sha 5d587999c814). Plan: `PLAN_215.md`; decisions: `DECISIONS_215.md`; failures: `FAILURES_215.md`; handoff: `HANDOFF_215.md`. Benchmark progress: ours215c: 969/1080 trials recorded; ours215c_nowedge: 90/1080 trials recorded; r1_wedge: 189/1080 trials recorded; ours215c_wedgeforce: 93/1080 trials recorded; ours215c_pom215: 96/1080 trials recorded; ours215c_wmonly: 22/1080 trials recorded.
+Updated 2026-11-07 15:31 CET. **Status: MAIN EVALUATION COMPLETE (1,080/1,080) — face-strata variants and the Phase 2.15b diagnosis still running; final videos (same-trial pairs over the full set, 3×3 mosaic) rendering.** Built by `scripts/v215/page215.py` from `results/phase_2_15/summary_play.json`, `wm_err/ood.json`, `bench.json` (commit 8c82595, design sha 5d587999c814). Plan: `PLAN_215.md`; decisions: `DECISIONS_215.md`; failures: `FAILURES_215.md`; handoff: `HANDOFF_215.md`. Benchmark progress: ours215c: 1080/1080 trials recorded; ours215c_nowedge: 90/1080 trials recorded; r1_wedge: 217/1080 trials recorded; ours215c_wedgeforce: 126/1080 trials recorded; ours215c_pom215: 145/1080 trials recorded; ours215c_wmonly: 22/1080 trials recorded.
 
 ## Verdict
-_Written after every result of the phase is seen (pending)._
+**Main result (final, 1,080 trials recorded, 946 valid):** the pipeline rebuilt from scratch around the step/wall tipping primitive — wedge-biased play (105 sessions, 1.73 M ticks), world model trained from scratch (w215c), reachability model V, planner with V pre-rank, hold, graph cache and a 30 % wedge quota on support-face goals — succeeds on **613/946 = 64.8 %** of the Phase 2.10b official matrix, **level with the best previous controller** r1_m3h (621/957 = 64.9 %): paired on 927 trials +0.2 pp [-1.7, +2.2], discordant 71 / 69, McNemar p = 0.9327; and +5.3 pp [+3.3, +7.4] over the frozen Phase 2.10 controller (p = 0.0002). **H2 is not supported and the 80 % target is not reached:** on the support-face strata, where the primitive is meant to act, success is 25.7 % (reorientation) and 11.3 % (repose) against r1_m3h's 30.7 % / 9.2 %; paired on the face-with-fixture trials -3.4 pp (207 pairs, 10 / 17, p = 0.2478). **H1 is supported in play** (+12 fixture-assisted face changes per session, +7 total face changes, no coverage cost, step and turned wall gain, straight wall loses) but does not carry into closed-loop success: the planner proposes the family as designed and executes it in 2.6 % of face-goal decisions (never in a successful trial) — a ranking problem, diagnosed and partly explained in Phase 2.15b (a stale outcome model; and on flat objects no single-branch candidate reaches the goal at all). **What the from-scratch rebuild shows:** 1.7 M ticks of goal-free play on 15 tools × 21 objects are enough to reproduce the previous controller's success (world model 1.08 vs 1.03 held-out combined error, V AUC 0.96 vs 0.95), which was reached through a chain of fine-tuned models over six phases; it adds nothing on the strata that were already hard. Wave 2 (Gvw) was not run (schedule). Videos: same-scene play clips with and without the family, world model vs simulator (74 clips), same-trial MPC comparison (20 tools), 3×3 rollout mosaic (slim style).
 
 ## What is being tested
 **The primitive.** A held tool pushes the target object's side into a nearby fixture (a step or a wall) so that the constraint, not the tool, turns the object: the fixture blocks the object's far bottom edge, the push above the centre of mass produces a moment about that edge, and the push depth sets how far the object rotates. It is expressed in the generic contact-screw parameterisation of Phase 2.2 (`play/wedge215.py`): **wedge push** (object not yet against the fixture: a horizontal push on the face looking away from the fixture, in the upper half of the object, 4–16 cm past the constraint) and **wedge arc** (object against the fixture: a rotation-following contact about the fixture edge, 30–100°, sign chosen so that the centre of mass moves over the constrained edge). It is drawn only when a fixture is within 25 cm; it is one more family in the proposal mixture (play: 40 % of the pool when a fixture is in reach; planner: 30 % of the proposals when the goal needs a support-face change). Nothing branches on object, tool or fixture names.
@@ -86,11 +86,11 @@ Held-out set: uniform play of the nine Phase 2.14 unseen-category contexts (seed
 | c10b_m0 · frozen Phase 2.10b controller (previous models) | 955 | 566/955 (59.3 %) | 156/175 (89.1 %) | 48/177 (27.1 %) | 261/300 (87.0 %) | 93/153 (60.8 %) | 8/150 (5.3 %) | 374/640 (58.4 %) | 192/315 (61.0 %) |
 | ours210 · frozen Phase 2.10 controller (2.10b protocol) | 955 | 571/955 (59.8 %) | 166/177 (93.8 %) | 50/177 (28.2 %) | 262/298 (87.9 %) | 85/153 (55.6 %) | 8/150 (5.3 %) | 379/641 (59.1 %) | 192/314 (61.2 %) |
 | r1_m3h · previous models + value pre-rank + hold (best previous, 64.9 %) | 957 | 621/957 (64.9 %) | 160/176 (90.9 %) | 54/176 (30.7 %) | 287/300 (95.7 %) | 106/152 (69.7 %) | 14/153 (9.2 %) | 415/640 (64.8 %) | 206/317 (65.0 %) |
-| ours215c · from-scratch world model (w215c) + V + wedge family + graph cache (this phase, main) | 852 | 560/852 (65.7 %) | 143/160 (89.4 %) | 40/156 (25.6 %) | 264/276 (95.7 %) | 97/131 (74.1 %) | 16/129 (12.4 %) | 354/537 (65.9 %) | 206/315 (65.4 %) |
+| ours215c · from-scratch world model (w215c) + V + wedge family + graph cache (this phase, main) | 946 | 613/946 (64.8 %) | 154/173 (89.0 %) | 44/171 (25.7 %) | 287/301 (95.3 %) | 111/150 (74.0 %) | 17/151 (11.3 %) | 407/631 (64.5 %) | 206/315 (65.4 %) |
 | ablation · ours215c without the wedge family (face strata, partial: stopped at 12:15 for the diagnostic below) | 82 | 18/82 (21.9 %) | — | 13/43 (30.2 %) | — | — | 5/39 (12.8 %) | 9/54 (16.7 %) | 9/28 (32.1 %) |
-| ablation · previous models + wedge family only | 170 | 30/170 (17.6 %) | — | 24/96 (25.0 %) | — | — | 6/74 (8.1 %) | 17/108 (15.7 %) | 13/62 (21.0 %) |
-| diagnostic (post hoc) · ours215c with a wedge-dominated pool for support-face goals (80 %), no graph cache | 86 | 22/86 (25.6 %) | — | 17/46 (37.0 %) | — | — | 5/40 (12.5 %) | 13/53 (24.5 %) | 9/33 (27.3 %) |
-| Phase 2.15b A1 · ours215c with the outcome model retrained from scratch on the 2.15 play | 85 | 20/85 (23.5 %) | — | 16/47 (34.0 %) | — | — | 4/38 (10.5 %) | 20/85 (23.5 %) | — |
+| ablation · previous models + wedge family only | 195 | 34/195 (17.4 %) | — | 26/107 (24.3 %) | — | — | 8/88 (9.1 %) | 18/113 (15.9 %) | 16/82 (19.5 %) |
+| diagnostic (post hoc) · ours215c with a wedge-dominated pool for support-face goals (80 %), no graph cache | 117 | 28/117 (23.9 %) | — | 22/64 (34.4 %) | — | — | 6/53 (11.3 %) | 16/61 (26.2 %) | 12/56 (21.4 %) |
+| Phase 2.15b A1 · ours215c with the outcome model retrained from scratch on the 2.15 play | 130 | 28/130 (21.5 %) | — | 23/72 (31.9 %) | — | — | 5/58 (8.6 %) | 28/130 (21.5 %) | — |
 | Phase 2.15b A1 · ours215c scored by the world model alone | 22 | 4/22 (18.2 %) | — | 3/15 (20.0 %) | — | — | 1/7 (14.3 %) | 4/22 (18.2 %) | — |
 | archived · ours215 with the first world model w215 (252 trials before the switch of DECISIONS 8; not pooled) | 225 | 159/225 (70.7 %) | 40/45 (88.9 %) | 12/42 (28.6 %) | 71/72 (98.6 %) | 31/34 (91.2 %) | 5/32 (15.6 %) | 100/141 (70.9 %) | 59/84 (70.2 %) |
 | archived · no-wedge ablation with w215 (38 trials, not pooled) | 38 | 9/38 (23.7 %) | — | 8/25 (32.0 %) | — | — | 1/13 (7.7 %) | 3/10 (30.0 %) | 6/28 (21.4 %) |
@@ -100,17 +100,17 @@ Held-out set: uniform play of the nine Phase 2.14 unseen-category contexts (seed
 
 | contrast (same trials, valid for both) | n | Δ success (pp, cluster bootstrap by context) | discordant (A only / B only) | McNemar p | rates A / B | face strata Δ (n) | face strata with a fixture Δ (n) | repose Δ (n) | with fixture Δ (n) | without fixture Δ (n) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| ours215c-r1_m3h | 834 | -0.4 pp [-2.7, +2.1] | 60 / 63 | 0.857 | 66.0 / 66.3 | -0.7 (279) | -3.5 (171) | +0.4 (255) | -1.1 (525) | +1.0 (309) |
-| ours215c-ours210 | 834 | +5.2 pp [+2.9, +7.5] | 94 / 51 | 0.0004 | 65.7 / 60.6 | +2.5 (278) | +2.3 (172) | +11.4 (255) | +5.5 (528) | +4.6 (306) |
-| ours215c-c10b_m0 | 834 | +5.9 pp [+3.9, +8.0] | 101 / 52 | 0.0001 | 65.6 / 59.7 | +2.5 (278) | +3.5 (171) | +9.4 (255) | +6.5 (527) | +4.9 (307) |
+| ours215c-r1_m3h | 927 | +0.2 pp [-1.7, +2.2] | 71 / 69 | 0.9327 | 65.0 / 64.8 | -0.9 (315) | -3.4 (207) | +3.4 (295) | -0.2 (618) | +1.0 (309) |
+| ours215c-ours210 | 926 | +5.3 pp [+3.3, +7.4] | 107 / 58 | 0.0002 | 64.8 / 59.5 | +1.9 (314) | +1.4 (208) | +12.2 (294) | +5.7 (620) | +4.6 (306) |
+| ours215c-c10b_m0 | 926 | +5.8 pp [+3.9, +7.8] | 111 / 57 | 0.0 | 64.7 / 58.9 | +2.2 (314) | +2.9 (207) | +9.5 (294) | +6.3 (619) | +4.9 (307) |
 | ours215c-ours215c_nowedge | 82 | +1.2 pp [+0.0, +3.9] | 4 / 3 | 1.0 | 23.2 / 21.9 | +1.2 (82) | +1.9 (54) | +0.0 (39) | +1.9 (54) | +0.0 (28) |
-| r1_wedge-r1_m3h | 168 | -3.0 pp [-4.8, -1.1] | 5 / 10 | 0.3018 | 17.9 / 20.8 | -3.0 (168) | -4.7 (106) | -1.4 (73) | -4.7 (106) | +0.0 (62) |
+| r1_wedge-r1_m3h | 193 | -2.6 pp [-4.5, -0.7] | 5 / 10 | 0.3018 | 17.6 / 20.2 | -2.6 (193) | -4.5 (111) | -1.1 (87) | -4.5 (111) | +0.0 (82) |
 | ours215c_nowedge-r1_m3h | 80 | -2.5 pp [-11.5, +11.1] | 6 / 8 | 0.7905 | 21.2 / 23.8 | -2.5 (80) | -9.4 (53) | +0.0 (38) | -9.4 (53) | +11.1 (27) |
-| ours215c-r1_wedge | 165 | +1.8 pp [-2.8, +6.2] | 14 / 11 | 0.69 | 18.8 / 17.0 | +1.8 (165) | -1.0 (104) | +1.4 (73) | -1.0 (104) | +6.6 (61) |
-| ours215c_wedgeforce-ours215c | 85 | +4.7 pp [-0.9, +11.6] | 9 / 5 | 0.424 | 25.9 / 21.2 | +4.7 (85) | +7.7 (52) | +0.0 (39) | +7.7 (52) | +0.0 (33) |
-| ours215c_wedgeforce-r1_m3h | 83 | +2.4 pp [+0.0, +6.5] | 6 / 4 | 0.7539 | 24.1 / 21.7 | +2.4 (83) | +0.0 (52) | +0.0 (39) | +0.0 (52) | +6.5 (31) |
-| ours215c_pom215-ours215c | 82 | +6.1 pp [-3.6, +12.5] | 9 / 4 | 0.2668 | 23.2 / 17.1 | +6.1 (82) | +6.1 (82) | +2.7 (37) | +6.1 (82) | — |
-| ours215c_pom215-r1_m3h | 83 | +0.0 pp [-10.3, +6.2] | 8 / 8 | 1.0 | 22.9 / 22.9 | +0.0 (83) | +0.0 (83) | -5.4 (37) | +0.0 (83) | — |
+| ours215c-r1_wedge | 189 | +1.6 pp [-2.2, +5.9] | 16 / 13 | 0.7111 | 18.5 / 16.9 | +1.6 (189) | -0.9 (109) | +1.2 (86) | -0.9 (109) | +5.0 (80) |
+| ours215c_wedgeforce-ours215c | 115 | +2.6 pp [-3.4, +8.8] | 11 / 8 | 0.6476 | 23.5 / 20.9 | +2.6 (115) | +8.3 (60) | -1.9 (52) | +8.3 (60) | -3.6 (55) |
+| ours215c_wedgeforce-r1_m3h | 113 | +2.6 pp [+0.0, +5.4] | 8 / 5 | 0.5811 | 23.0 / 20.3 | +2.6 (113) | +1.7 (60) | +0.0 (52) | +1.7 (60) | +3.8 (53) |
+| ours215c_pom215-ours215c | 126 | +4.8 pp [-2.0, +10.9] | 11 / 5 | 0.2101 | 21.4 / 16.7 | +4.8 (126) | +4.8 (126) | +1.8 (56) | +4.8 (126) | — |
+| ours215c_pom215-r1_m3h | 128 | +0.0 pp [-7.2, +5.3] | 9 / 9 | 1.0 | 21.1 / 21.1 | +0.0 (128) | +0.0 (128) | -3.5 (57) | +0.0 (128) | — |
 | ours215c_wmonly-ours215c | 22 | +0.0 pp [+0.0, +0.0] | 2 / 2 | 1.0 | 18.2 / 18.2 | +0.0 (22) | +0.0 (22) | +0.0 (7) | +0.0 (22) | — |
 | ours215_w215a-r1_m3h | 221 | +2.3 pp [+0.0, +6.0] | 19 / 14 | 0.4869 | 71.0 / 68.8 | -1.4 (71) | -2.3 (44) | +9.4 (64) | +0.0 (138) | +6.0 (83) |
 
@@ -119,10 +119,10 @@ The planner draws 30 % of its proposals from the wedge family when the goal need
 
 | controller (face strata, valid trials so far) | trials | decisions | executed by family (top 6) | wedge proposed → executed (push / arc) | successful trials | executed families in successful trials |
 |---|---|---|---|---|---|---|
-| ours215c · from-scratch world model (w215c) + V + wedge family + graph cache (this phase, main) | 286 | 4,067 | arc 1926, geo 1211, graph 286, retry 272, push 133, wedge_push 101 | 58,344 / 2,108 → 101 / 4 | 56 | arc 185, geo 57, push 19, rise 16, graph 16 |
+| ours215c · from-scratch world model (w215c) + V + wedge family + graph cache (this phase, main) | 322 | 4,594 | arc 2162, geo 1386, graph 333, retry 306, push 140, wedge_push 110 | 69,186 / 2,767 → 110 / 7 | 61 | arc 212, geo 61, rise 21, push 20, graph 16 |
 | ablation · ours215c without the wedge family (face strata, partial: stopped at 12:15 for the diagnostic below) | 82 | 1,181 | arc 509, geo 421, retry 81, graph 79, push 51, rise 21 | 0 / 0 → 0 / 0 | 18 | arc 87, geo 22, retry 11, push 5, rise 3 |
-| ablation · previous models + wedge family only | 170 | 2,352 | arc 1130, geo 815, retry 198, wedge_push 69, push 67, mem 38 | 40,293 / 1,578 → 69 / 4 | 30 | arc 100, geo 19, retry 15, push 10, wedge_push 5 |
-| diagnostic (post hoc) · ours215c with a wedge-dominated pool for support-face goals (80 %), no graph cache | 86 | 1,122 | arc 563, geo 355, retry 76, wedge_push 45, push 44, rise 23 | 48,837 / 1,200 → 45 / 0 | 22 | arc 79, geo 19, rise 10, wedge_push 8, retry 8 |
+| ablation · previous models + wedge family only | 197 | 2,779 | arc 1332, geo 984, retry 213, push 87, wedge_push 75, mem 45 | 41,769 / 1,991 → 75 / 7 | 34 | arc 126, geo 29, retry 20, push 11, wedge_push 5 |
+| diagnostic (post hoc) · ours215c with a wedge-dominated pool for support-face goals (80 %), no graph cache | 117 | 1,552 | arc 777, geo 505, retry 113, push 51, wedge_push 50, rise 34 | 56,011 / 2,132 → 50 / 0 | 28 | arc 101, geo 22, retry 12, rise 12, wedge_push 8 |
 
 
 ## Failures and limitations
