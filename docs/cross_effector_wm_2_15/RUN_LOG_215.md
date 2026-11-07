@@ -8,3 +8,4 @@
 - 07:11 H1 control launched (7 units); analysis/page/video/QA scripts written; wave-2 list ready; decisions 3-5; handoff rewritten with resume commands.
 - 08:31 wave 1 60/60 and control 45/45 COMPLETE (88 min). Models (GPU) and H1 analysis launched; wave 2 deferred (DECISIONS 6).
 - 08:33 H1 analysis: G0cw − G0c (45 fixture pairs) face changes +7.0 [−0.2, +14.0], fixture-assisted +12.1 [+5.4, +18.6], transitions +4.1, nodes +1.4 n.s., flat→standing null; step +17.3, turned wall +10.1, straight wall −6.3 face changes. WM training 1.73 M ticks; pair clips rendering; benchmark auto-launch armed.
+- 09:08 artifact v1 published (14ErBsyFKnPTSrgAsWw1to); wm_err: w215 worse than c5w (1.21 vs 1.03 @30); nograph queue stopped, r1_wedge (face strata) launched; w215c continuation planned (DECISIONS 7).
