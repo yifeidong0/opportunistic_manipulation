@@ -14,7 +14,8 @@ from opportunistic_play.common import dump_json, split_file, wxyz_to_R
 from opportunistic_play.models import so3
 from opportunistic_play.models.wm28 import GeomWM, OUT, SCALE, N_OUT as N_OUT_BASE
 
-KEYS = ("com", "cR", "cv", "cw", "tp", "tR", "tv", "tw", "fix")
+KEYS = ("com", "cR", "cv", "cw", "tp", "tR", "tv", "tw", "fix", "gR", "gt")
+# Phase 3.1: gR / gt = the held tool's pose in the TCP frame (T_GT) per tick; identity / zero for rigid-tool data
 SHARD_KEYS = ("action", "cube_q", "cube_p", "cube_v", "cube_w", "tcp_p", "tcp_q", "tcp_v", "tcp_w", "tokens", "agg_J", "modes")
 LEGACY_SPLIT = False
 
@@ -68,7 +69,7 @@ class Data:
                 if "key" in e:                                                                    # Phase 2.9 shard: many rollouts in one file, keys "<rollout>/<array>"
                     if shard[0] != d / e["file"]:
                         shard = (d / e["file"], dict(np.load(d / e["file"], allow_pickle=True)))
-                    z = {k.split("/", 1)[1]: v for k, v in ((f"{e['key']}/{n}", shard[1][f"{e['key']}/{n}"]) for n in SHARD_KEYS)}
+                    z = {k.split("/", 1)[1]: v for k, v in ((f"{e['key']}/{n}", shard[1][f"{e['key']}/{n}"]) for n in SHARD_KEYS + (("T_GT",) if f"{e['key']}/T_GT" in shard[1] else ()))}
                 else:
                     z = np.load(d / e["file"], allow_pickle=True)
                 T = len(z["action"]); q = z["cube_q"]
@@ -76,6 +77,9 @@ class Data:
                 Rm = R.from_quat(q[:, [1, 2, 3, 0]]).as_matrix().astype(np.float32); Rt = R.from_quat(z["tcp_q"][:, [1, 2, 3, 0]]).as_matrix().astype(np.float32)
                 arr["com"].append((z["cube_p"] + (Rm @ com_b.astype(np.float32))).astype(np.float32)); arr["cR"].append(Rm); arr["cv"].append(z["cube_v"].astype(np.float32)); arr["cw"].append(z["cube_w"].astype(np.float32))
                 arr["tp"].append(z["tcp_p"].astype(np.float32)); arr["tR"].append(Rt); arr["tv"].append(z["tcp_v"].astype(np.float32)); arr["tw"].append(z["tcp_w"].astype(np.float32))
+                has_g = "T_GT" in (z.files if hasattr(z, "files") else z)
+                Tg = np.asarray(z["T_GT"], np.float32).reshape(-1, 4, 4) if has_g else np.tile(np.eye(4, dtype=np.float32), (T + 1, 1, 1))
+                arr["gR"].append(Tg[:, :3, :3].astype(np.float32)); arr["gt"].append(Tg[:, :3, 3].astype(np.float32))
                 sg = e.get("step_geometry"); fl = e.get("fixtures"); f = np.zeros(7, np.float32) if self.n_fix == 0 else np.zeros((self.n_fix, 8), np.float32); bx = fl if fl is not None else ([sg] if sg else [])
                 for i_, b_ in enumerate(bx):
                     if self.n_fix:

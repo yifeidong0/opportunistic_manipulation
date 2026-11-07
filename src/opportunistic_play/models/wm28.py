@@ -160,8 +160,11 @@ class GeomWM:
 
     def prep(self, st, a):
         """st: com, cR, cv, cw, tp, tR, tv, tw (B,...), oid, tid, fix (B,7): present, centre, half. a: (B,7)."""
+        T = self.Tt; tid = st["tid"]; return self._prep_core(st, a, T["pts"][tid], T["nor"][tid], T["curv"][tid])
+
+    def _prep_core(self, st, a, tP_b, tN_b, tC):
+        """Feature construction given the tool's points / normals / curvature in the TCP frame (static here; per-sample for a physically held tool, wm31)."""
         B = a.shape[0]; O, T = self.Ot, self.Tt; oid, tid = st["oid"], st["tid"]; cR, com = st["cR"], st["com"]; cRt = cR.transpose(1, 2)
-        tP_b = T["pts"][tid]; tN_b = T["nor"][tid]; tC = T["curv"][tid]                                   # TCP frame
         tP_w = tP_b @ st["tR"].transpose(1, 2) + st["tp"][:, None]; tN_w = tN_b @ st["tR"].transpose(1, 2)
         tP_c = (tP_w - com[:, None]) @ cR                                                                  # object body frame, COM origin
         sd, pl = self.sdf(oid, tP_c); K = K_CONTACT; near = sd.topk(K, 1, largest=False).indices; n0 = torch.gather(tP_w, 1, near[:, :1, None].expand(-1, -1, 3))[:, 0]
@@ -269,5 +272,8 @@ def load_any(path):
     cfg = json.loads((Path(path) / "config.json").read_text())
     if cfg.get("kind") == "wm28":
         return GeomWM.load(path)
+    if cfg.get("kind") == "wm31":
+        from opportunistic_play.models.wm31 import GeomWM31
+        return GeomWM31.load(path)
     from opportunistic_play.models.ensemble_world_model import EnsembleWorldModel
     return EnsembleWorldModel.load(path)
