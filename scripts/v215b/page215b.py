@@ -51,7 +51,7 @@ def audit_table():
         Tt = load(f)
         if not Tt:
             out.append(f"_{name}: not available yet._"); continue
-        rows = [f"**{name}** — regret in degrees of the top pick against the best realised branch of the same decision state; 'reach' = share of picks within 30° of the goal when some branch reaches it", "", "| predictor | goal kind | n states | regret (deg) | reach | n (reachable) |", "|---|---|---|---|---|---|"]
+        rows = [f"**{name}** — regret in degrees of the top pick against the best realised branch of the same decision state; 'reach' = share of picks within 30° of the goal among the states where some branch reaches it. Goal kinds: `yaw` = goal within 25° of the current gravity direction; otherwise `I` (the state's sampling goal) or `H` (hindsight: a pose some branch of the state really reached) followed by the tipping-ease bin of the current rest pose (0.6 × height / support margin: `<1.2` flat, `1.2-2`, `>2` easy to tip). The predictor row `pom28` is the outcome model named in the heading.", "", "| predictor | goal kind | n states | regret (deg) | reach | n (reachable) |", "|---|---|---|---|---|---|"]
         for pred, d in Tt.items():
             for kind, v in d.items():
                 rows.append(f"| {pred} | {kind} | {v['n']} | {v['regret']} | {v['reach']} | {v['n_reach']} |")
