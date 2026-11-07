@@ -1,0 +1,3 @@
+p31g_040_large_marker 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src python scripts/v31/grasps31_screen.py --tool ycb:040_large_marker --n 1200 --keep 48 --seed 0
+p31g_031_spoon 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src python scripts/v31/grasps31_screen.py --tool ycb:031_spoon --n 1200 --keep 48 --seed 0
+p31g_042_adjustable_wrench 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src python scripts/v31/grasps31_screen.py --tool ycb:042_adjustable_wrench --n 1200 --keep 48 --seed 0

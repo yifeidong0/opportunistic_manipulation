@@ -51,7 +51,10 @@ def tool_assets(asset: str, collision: str = "hull", coacd_threshold: float = 0.
         from sapien.wrapper.coacd import do_coacd
         col = do_coacd(str(d / "mesh.obj"), threshold=float(coacd_threshold), max_convex_hull=16, preprocess_mode="auto", resolution=2000, seed=0)
     hull = m.convex_hull; Vs = np.asarray(trimesh.sample.sample_surface(m, 20000, seed=0)[0], float)   # dense, uniform surface samples: the slab geometry must not depend on the mesh's vertex placement
-    return dict(collision=col, visual=str(d / "visual.obj"), hull=hull, V_mesh=np.concatenate([np.asarray(m.vertices, float), Vs], 0), com=np.asarray(hull.center_mass, float), extents=np.ptp(np.asarray(hull.vertices), 0), zmin=float(np.asarray(hull.vertices)[:, 2].min()))
+    V_mesh = np.concatenate([np.asarray(m.vertices, float), Vs], 0)
+    from opportunistic_play.grasps31.geometry import handle_axis
+    h_ax, _, _ = handle_axis(V_mesh)
+    return dict(collision=col, visual=str(d / "visual.obj"), hull=hull, V_mesh=V_mesh, handle_axis=h_ax, com=np.asarray(hull.center_mass, float), extents=np.ptp(np.asarray(hull.vertices), 0), zmin=float(np.asarray(hull.vertices)[:, 2].min()))
 
 
 def T_of(p, q_wxyz):
@@ -92,7 +95,9 @@ class OPlayPhysToolEnv(OPlayCubeEnv):
         b.add_box_visual(half_size=NEST_HALF.tolist(), material=sapien.render.RenderMaterial(base_color=[0.35, 0.35, 0.4, 1])); b.initial_pose = sapien.Pose(p=[0.5, 0.5, NEST_HALF[2]]); self.nest_actor = b.build_kinematic(name="nest")
 
     def nest_pose(self):
-        x, y = self.nest["xy"]; yaw = float(self.nest["yaw"]); return np.array([x, y]), yaw
+        """Nest position and the yaw that turns the tool's handle end toward the robot (world -x), so axial grasps approach from the robot side."""
+        x, y = self.nest["xy"]; h = self.tool_info["handle_axis"]; yaw = float(np.arctan2(-h[1], -h[0]) - np.arctan2(h[1], h[0]) + np.arctan2(h[1], h[0]))   # rotate h to (-1, 0)
+        yaw = float(np.arctan2(0.0, -1.0) - np.arctan2(h[1], h[0])); return np.array([x, y]), yaw
 
     def _initialize_episode(self, env_idx, options):
         super()._initialize_episode(env_idx, options)
@@ -188,8 +193,12 @@ class OPlayPhysToolEnv(OPlayCubeEnv):
         art = self.agent.robot._objs[0]; pin = art.create_pinocchio_model(); tcp_idx = [l for l in art.links].index(self.agent.tcp._objs[0])
         q0 = np.array((list(START_QPOS) if q_init is None else list(q_init)[:7]) + [0.0] * 6, np.float64); mask = np.array([1] * 7 + [0] * (len(q0) - 7), dtype=np.int32)
         rp = self.agent.robot.pose; T_WB = T_of(rp.p[0].cpu().numpy(), rp.q[0].cpu().numpy()); T_BG = np.linalg.inv(T_WB) @ np.asarray(T_WG, float)   # the kinematic model works in the robot base frame
-        sol, ok, err = pin.compute_inverse_kinematics(tcp_idx, pose_of(T_BG), initial_qpos=q0, active_qmask=mask, max_iterations=800)
-        return (np.asarray(sol)[:7].astype(float) if ok else None), bool(ok)
+        lim = np.asarray(art.get_qlimits())[:7]; rng = np.random.default_rng(0); inits = [q0] + [np.r_[rng.uniform(lim[:, 0] * 0.6, lim[:, 1] * 0.6), np.zeros(6)] for _ in range(6)]
+        for qi in inits:                                                          # the solver reports success for solutions outside the joint limits (clamped in the simulator): reject them and restart
+            sol, ok, err = pin.compute_inverse_kinematics(tcp_idx, pose_of(T_BG), initial_qpos=qi, active_qmask=mask, max_iterations=800); q = np.asarray(sol)[:7].astype(float)
+            if ok and np.all(q >= lim[:, 0] + 0.02) and np.all(q <= lim[:, 1] - 0.02):
+                return q, True
+        return None, False
 
     def set_arm(self, q_arm, jaw=0.0):
         """Reset-time write of the arm configuration (pregrasp initializer only; never after closure)."""
@@ -276,3 +285,51 @@ def make_phys_env(tool="ycb:040_large_marker", attachment="physical", tool_colli
     env = gym.make("OPlayPhysTool-v0", tool=tool, attachment=attachment, tool_collision=tool_collision, object_spec=object_spec, fixtures=fixtures, nest=nest, coacd_threshold=coacd_threshold, num_envs=1, obs_mode="state",
                    control_mode="pd_ee_delta_pose", sim_backend="physx_cpu", render_mode="rgb_array" if render else None, render_backend="sapien_cpu" if render else "none", render_size=render_size, cam=cam, **kw)
     robust_ik(env); return env
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+class PhysicalToolGeometry:
+    """Effector-geometry descriptor for a physically held tool: the bare gripper's finger geometry (EffectorGeometry('jaw')) plus the tool's surface
+    samples transformed by the CURRENT measured relative pose T_GT into the TCP frame. `update(T_GT)` refreshes the tool part; the finger part never
+    moves with the tool. Exposes the attributes the proposal generator and the world model read (surface_p/n, body, faces, protrusion, bbox, eid,
+    fixed_aperture=None, mass, spec, meta, descriptor(), curvature(), tcp_from_face()). Working faces come from the tool's working region
+    (geometric prior): 'tip' = the far end along the handle axis, 'side+'/'side-' = the working region's lateral extremes."""
+
+    def __init__(self, tool_id, tool_info, T_GT, n_surface=96, seed=0, working=(0.0, 0.3)):
+        from opportunistic_play.envs.effectors import EffectorGeometry, EFFECTORS
+        self.eid = tool_id; self.spec = dict(EFFECTORS[tool_id], label=f"{tool_id} physically held"); self.mass = float(EFFECTORS[tool_id]["mass"]); self.fixed_aperture = None; self.meta = dict(attachment="physical")
+        self.jaw = EffectorGeometry("jaw", n_surface=n_surface // 3, seed=seed); rng = np.random.default_rng(seed)
+        V = np.asarray(tool_info["V_mesh"], float); H = tool_info["hull"]; self.h_ax = np.asarray(tool_info["handle_axis"], float); c = V.mean(0); t = (V - c) @ self.h_ax; lo, hi = float(t.min()), float(t.max()); L = hi - lo
+        wlo, whi = lo + working[0] * L, lo + working[1] * L; self.working_mask = (t >= wlo) & (t <= whi)
+        self.P_body = V; self.N_body = self._normals(V, H); idx = rng.choice(len(V), size=n_surface - len(self.jaw.surface_p), replace=False); self.surf_idx = idx
+        self.body_idx = rng.choice(len(V), size=min(400, len(V)), replace=False)
+        self.tip_body = V[int(np.argmin(t))]; W = V[self.working_mask]; side = np.cross(self.h_ax, [0, 0, 1.0]); side /= max(np.linalg.norm(side), 1e-9)
+        self.side_body = [W[int(np.argmax(W @ side))], W[int(np.argmin(W @ side))]]; self.side_n = [side, -side]
+        self.update(T_GT)
+
+    @staticmethod
+    def _normals(V, H):
+        """Outward normals from the hull's nearest face (good enough for the planner's contact sampling on these tools)."""
+        import trimesh
+        _, _, fid = trimesh.proximity.closest_point(H, V); return np.asarray(H.face_normals)[fid]
+
+    def update(self, T_GT):
+        T = np.asarray(T_GT, float); Rm, t = T[:3, :3], T[:3, 3]; self.T_GT = T.copy()
+        Pt = (Rm @ self.P_body.T).T + t; Nt = (Rm @ self.N_body.T).T
+        self.surface_p = np.concatenate([self.jaw.surface_p, Pt[self.surf_idx]], 0); self.surface_n = np.concatenate([self.jaw.surface_n, Nt[self.surf_idx]], 0)
+        self.body = np.concatenate([self.jaw.body, Pt[self.body_idx]], 0); self.bbox = np.stack([self.body.min(0), self.body.max(0)]); self.protrusion = float(max(self.body[:, 2].max(), 0.0))
+        tip = Rm @ self.tip_body + t; n_tip = -(Rm @ self.h_ax)
+        self.faces = [dict(name="tip", p=tip, n=n_tip / max(np.linalg.norm(n_tip), 1e-9))] + [dict(name=f"side{'+-'[i]}", p=Rm @ self.side_body[i] + t, n=Rm @ self.side_n[i]) for i in range(2)]
+        self.tool_points_tcp = Pt
+
+    def descriptor(self):
+        return np.concatenate([self.surface_p, self.surface_n], 1).astype(np.float32)
+
+    def curvature(self, k=8):
+        P, N = self.surface_p, self.surface_n; d = np.linalg.norm(P[:, None] - P[None], axis=-1); idx = np.argsort(d, 1)[:, 1:k + 1]; cos = np.einsum("ij,ikj->ik", N, N[idx]); return np.clip(1.0 - cos.mean(1), 0, 2).astype(np.float32)
+
+    def tcp_from_face(self, face, p_w, d_w, psi=0.0, prefer=np.array([0, 0, -1.0])):
+        return self.jaw.tcp_from_face(face, p_w, d_w, psi, prefer)
+
+    def summary(self):
+        return dict(effector=self.eid, label=self.spec["label"], mass_kg=self.mass, bbox_tcp=self.bbox.tolist(), protrusion_m=self.protrusion, n_surface=len(self.surface_p), faces=[f["name"] for f in self.faces], fixed_aperture_qpos=None, attachment="physical", T_GT=self.T_GT.tolist())
