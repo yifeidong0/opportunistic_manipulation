@@ -1,6 +1,6 @@
 # Phase 2.15b handoff
 
-Updated 2026-11-07 13:44 CET. **Status: RUNNING — A1 ours215c_pom215 (5 units, bdex-q215b_pom215b) and ours215c_wmonly (2 units, bdex-q215b_wmonly), A3 ours215c_wedgeforce (3 units), r1_wedge (3 units); A2 audit DONE (DECISIONS 6); scoop family closed (DECISIONS 4–5); parent main evaluation 800/1,080 (7 units).** Plan `PLAN_215B.md`; decisions `DECISIONS_215B.md` (1–6); results `RESULTS_215B.md`. Parent: `../cross_effector_wm_2_15/HANDOFF_215.md`. Planned wrap-up ≈ 22:00 CET.
+Updated 2026-11-07 15:27 CET. **Status: RUNNING — face-with-fixture evaluations ours215c_pom215 (7 units, bdex-q215b_pom215c), ours215c_wedgeforce (5 units, bdex-q215_mpc_wforce3), r1_wedge (4 units, bdex-q215_mpc_r1wedge5); wmonly stopped at 22 (DECISIONS pending); A2 audit DONE (DECISIONS 6); scoop family closed (DECISIONS 4–5); parent main evaluation 1,078/1,080 (last unit running).** Plan `PLAN_215B.md`; decisions `DECISIONS_215B.md` (1–6); results `RESULTS_215B.md`. Parent: `../cross_effector_wm_2_15/HANDOFF_215.md`. Planned wrap-up ≈ 22:00 CET.
 
 Artifact (2.15b): https://claude.ai/artifact/PiftGSXPWAVSL3j3LULBS2 (v1 partial, 13:00). A1 secondary `ours215c_wmonly` launched 13:00 on 2 units (queue bdex-q215b_wmonly).
 
