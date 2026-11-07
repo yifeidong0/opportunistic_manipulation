@@ -1,7 +1,7 @@
 """Phase 2.15b MPC videos: the Phase 2.10b renderer (scripts/v210b/video210b.py: exact kinematic replay of counted trial records, 0.6x, goal ring in
 the scene, synchronised slots, white separators) with a *slim* sidebar (user, 2026-11-07: fewer words — category names, trial id with its in-domain /
 held-out tags, goal type, measured status, tick) and a slimmer force annotation (thin arrows with the magnitude only; no force timeline).
-Styles: "slim" (no forces) and "slimforce" (thin tool->object and fixture->object arrows, simulated normal forces).
+Styles: "slim" (no forces) and "slimforce" (thin tool->object and fixture->object arrows, simulated normal forces). spec["speed"] 0.6 (default) or 1.0 (real time); panel["cap"] overrides the slot cap per panel.
   PYTHONPATH=src python scripts/v215b/video215b.py grid --spec spec.json --out out.mp4 [--only i]   /   concat"""
 import argparse, importlib.util, json, sys
 from pathlib import Path
@@ -86,6 +86,27 @@ def open_(self):
 
 v.Episode.open = open_
 
+def grid(spec, out, only=None, concat_only=False):
+    """Copy of video210b.grid with two additions: a per-panel display cap (panel["cap"], e.g. failures shown for 200 ticks while successes run to
+    600) and the spec's playback speed (spec["speed"]: 0.6 -> 5 frames per tick at 30 fps, 1.0 -> 3 frames per tick = real time)."""
+    import os, subprocess
+    from PIL import ImageFont
+    v.REP = {0.6: 5, 1.0: 3}.get(float(spec.get("speed", 0.6)), 5)
+    f1 = ImageFont.truetype(v.FONT, 17); f2 = ImageFont.truetype(v.FONT, 13); fonts = (f1, f2); tmpd = Path(out).with_suffix(".parts"); tmpd.mkdir(parents=True, exist_ok=True); parts = []
+    for si, slot in enumerate(spec["slots"]):
+        part = tmpd / f"slot_{si:03d}.mp4"; parts.append(part)
+        if part.exists() or concat_only or (only is not None and si != only):
+            continue
+        cap = int((spec.get("slot_caps") or [spec.get("cap", 200)] * len(spec["slots"]))[si])
+        eps = [v.Episode(p["rec"], p["manifest"], p.get("style", "clean"), p.get("label", ""), int(p.get("cap", cap))) if p else v.Blank("no further qualifying episode", None) for p in slot]
+        ticks = min(max(min(e.n, e.cap + 1) for e in eps), cap + 1); tp = Path(str(part) + ".tmp.mp4"); v.render_slot(eps, ticks, str(tp), int(spec.get("cols", len(eps))), "", fonts); os.replace(tp, part)
+        print("slot", si, ticks, flush=True)
+    if only is not None:
+        return
+    lst = tmpd / "list.txt"; lst.write_text("".join(f"file '{p.name}'\n" for p in parts)); tmp = str(out) + ".tmp.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", tmp], check=True); os.replace(tmp, out); print(out)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["grid", "concat"]); ap.add_argument("--spec", required=True); ap.add_argument("--out", required=True); ap.add_argument("--only", type=int, default=None); a = ap.parse_args()
-    v.grid(json.loads(Path(a.spec).read_text()), a.out, a.only, a.mode == "concat")
+    grid(json.loads(Path(a.spec).read_text()), a.out, a.only, a.mode == "concat")
