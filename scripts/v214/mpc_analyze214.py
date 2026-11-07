@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-ap = argparse.ArgumentParser(); ap.add_argument("--pairs", nargs="+", default=["M_G0c-M_U", "M_Gg-M_U", "M_Gg-M_G0c", "M_G0c-M_none", "M_G0c-M_G0c_shuf", "M_cacheG0c_wmU-M_U", "M_cacheGg_wmG0c-M_G0c", "M_none-M_c5w", "M_cacheG0c_wmU-M_G0c"]); ap.add_argument("--out", default="results/phase_2_14/mpc_summary.json"); ap.add_argument("--pool", action="store_true", help="pool planner seeds: records of <ctrl> and <ctrl>_s1 are joined under <ctrl>, keyed by trial@seed, clustered by context"); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--pairs", nargs="+", default=["M_G0c-M_U", "M_Gg-M_U", "M_Gg-M_G0c", "M_G0c-M_none", "M_G0c-M_G0c_shuf", "M_cacheG0c_wmU-M_U", "M_cacheGg_wmG0c-M_G0c", "M_none-M_c5w", "M_cacheG0c_wmU-M_G0c", "M_Gg-M_r1m3h", "M_G0c-M_r1m3h", "M_U-M_r1m3h", "M_r1m3h-M_c5w"]); ap.add_argument("--out", default="results/phase_2_14/mpc_summary.json"); ap.add_argument("--pool", action="store_true", help="pool planner seeds: records of <ctrl> and <ctrl>_s1 are joined under <ctrl>, keyed by trial@seed, clustered by context"); a = ap.parse_args()
 M = json.load(open("docs/cross_effector_wm_2_14/MANIFEST_214.json")); T = {t["id"]: t for c in M["cells"].values() for t in c["trials"]}; R = Path("results/phase_2_14/mpc")
 
 
