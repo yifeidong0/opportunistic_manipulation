@@ -153,7 +153,7 @@ def funnel_table():
     from collections import Counter
     M = json.load(open("docs/cross_effector_wm_2_11/MANIFEST_210B_official.json")); T = {t["id"]: t for c in M["cells"].values() for t in c["trials"]}
     rows = ["| controller (face strata, valid trials so far) | trials | decisions | executed by family (top 6) | wedge proposed → executed (push / arc) | successful trials | executed families in successful trials |", "|---|---|---|---|---|---|---|"]
-    for ctrl in ("ours215c", "ours215c_nowedge", "r1_wedge", "ours215c_wedgeforce"):
+    for ctrl in ("ours215c", "ours215c_nowedge", "r1_wedge", "ours215c_wedgeforce", "ours215c_pom215", "ours215c_wmonly"):
         ex = Counter(); ok = Counter(); wk = Counter(); n = dec = ns = 0
         for f in glob.glob(f"results/phase_2_15/mpc/{ctrl}/official_t600/*.json"):
             r = json.loads(Path(f).read_text()); t = T.get(r["id"], {})
