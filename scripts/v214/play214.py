@@ -36,7 +36,8 @@ from opportunistic_play.planning.eval28 import settle
 from opportunistic_play.play.play210 import note
 from opportunistic_play.play.play29 import SAVE, atomic_savez
 
-D = json.load(open(os.environ.get("P214_DESIGN", "results/phase_2_14/DESIGN_214.json"))); P = D["play"]; PR = D["priority"]   # Phase 2.15 reuses this collector with its own design file; flat_state, nest_state = play213.flat_state, play213.nest_state
+# Phase 2.15 reuses this collector with its own design file (P214_DESIGN)
+D = json.load(open(os.environ.get("P214_DESIGN", "results/phase_2_14/DESIGN_214.json"))); P = D["play"]; PR = D["priority"]; flat_state, nest_state = play213.flat_state, play213.nest_state
 # Gn (brief: novelty-only archive control) = Gg priority with the tipping and fixture terms zeroed
 ARMS = ("U", "G0c", "Ua", "Gg", "Gn", "Gh", "Gt", "Gts", "Gt2", "Gt2s", "Gv", "Gvs", "Gf", "Gfs", "G0", "Uw", "Gvw", "G0cw"); ARCHIVE_ARMS = ("Ua", "Gg", "Gn", "Gh"); TRANSFER_ARMS = ("Gt", "Gts", "Gt2", "Gt2s"); CONT_ARMS = ("G0c", "Gt", "Gts", "Gt2", "Gt2s", "Gf", "Gfs", "G0", "G0cw")
 STATS_ARMS = ("Gv", "Gvs", "Gf", "Gfs", "Gvw")                                            # second transfer study: statistics of source graphs (graph214.stats)
@@ -81,6 +82,16 @@ class Collector214(play213.Collector213):
         if self.arm214 == "G0":                                                   # priority-4 arm: the Phase 2.13 G0 pool (own-edge retries) and labelled set
             return super().pool(pl, m, Rc, R_goal, fx, rng)
         out, kind = Collector210b.pool(self, pl, m, Rc, R_goal, fx, rng); extra = []
+        if self.arm214 in WEDGE_ARMS and pl.gen.step is not None and float(getattr(self.a, "p_wedge", 0.0)) > 0:   # Phase 2.15: pool-level wedge quota (the pool's families come from dedicated generators, not sample_theta)
+            from opportunistic_play.play.wedge215 import wedge_theta
+            nw = int(round(float(self.a.p_wedge) * int(self.a.pool))); wc = []; tries = 0
+            while len(wc) < nw and tries < 4 * nw:
+                tries += 1; th = wedge_theta(pl.gen, m, rng)
+                if th is not None:
+                    c = pl.gen.instantiate(m, th, source="wedge")
+                    if c is not None:
+                        wc.append(c)
+            out = wc + out
         if self.arm214 in ("Gf", "Gfs") and self.stats is not None:               # Gf: walk the proposals whose family is useful in this state class first (weights logged)
             w = [self.stats.f(self._node, c["meta"].get("source")) for c in out]; order = np.argsort(-(np.asarray(w) + 0.05 * rng.random(len(out)))); out = [out[int(i)] for i in order]
             for c, wi in zip(out, [w[int(i)] for i in order]):
