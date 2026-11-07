@@ -208,12 +208,14 @@ See `FAILURES_214.md` (five contexts have no valid MPC goal layouts; archive res
     return md
 
 
-CAP = {"gallery_play": "Overview: six same-scene comparisons (one per target object, selected by the rule of DECISIONS 16 so that Gh failures are included), U / G0c / Gg / Gh on identical scenes, replayed from logged simulator states at 4× with simulated contact forces; white frames separate the episodes. Curated examples, not rates.",
+CAP = {"wm_G0c": "The phase's best world model (fine-tuned on G0c play; lowest held-out error) against the simulator on held-out rollouts from the nine unseen contexts: left the logged rollout, right the model's free-running prediction from the same first state under the same actions, each panel outlined with the other, rotation error per tick. 54 rule-sampled clips (clips29 pipeline), about 10 minutes.",
+       "mpc_pairs": "Same trials, two controllers: left the Phase 2.14 pipeline (M_Gg: Gg-tuned world model + Gg graph cache), right the best previous controller (Phase 2.10b r1_m3h, 64.9 % on its own benchmark), on the 2.14 manifest; one trial per context by the rule of DECISIONS 26 (diverse tools, objects, fixtures, unseen categories; successes and failures of either side). Exact kinematic replays at 0.6×, goal ring and sidebar, synchronised per slot. Curated, not a rate — the paired numbers are in the table above.",
+       "gallery_play": "Overview: six same-scene comparisons (one per target object, selected by the rule of DECISIONS 16 so that Gh failures are included), U / G0c / Gg / Gh on identical scenes, replayed from logged simulator states at 4× with simulated contact forces; white frames separate the episodes. Curated examples, not rates.",
        "pair_gv": "Identical scene on an untouched seed: U, G0c, Gv (state-value transfer) and Gvs (shuffled control). Selected by the rule of DECISIONS 16; an example, not a rate.",
        "pair_play": "Identical scene, four strategies synchronised by charged tick (4×): U, G0c, Ua, Gg. Selected by the rule declared in DECISIONS before looking; a selected example, not a rate.",
        "pair_transfer": "Identical scene: G0c, Gt and Gts during the cold-start window. Selected by the declared rule; an example, not a rate.",
        "pair_gh": "Identical scene: U, G0c, Gg and the user variant Gh (local chaining, jump to the best never-expanded archived state). Selected by the rule of DECISIONS 13; an example, not a rate."}
-PLACE = {"## What is being tested": ["gallery_play"], "## Experiment 1": ["pair_play", "pair_gh"], "## Experiment 2b": ["pair_gv"], "## Experiment 2": ["pair_transfer"]}
+PLACE = {"## What is being tested": ["gallery_play"], "## Experiment 3 —": ["wm_G0c"], "## Extension — closed-loop": ["mpc_pairs"], "## Experiment 1": ["pair_play", "pair_gh"], "## Experiment 2b": ["pair_gv"], "## Experiment 2": ["pair_transfer"]}
 
 
 def build_artifact(md):
