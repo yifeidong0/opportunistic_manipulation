@@ -1,0 +1,1 @@
+p215v_slimtest 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src python scripts/v215b/video215b.py grid --spec results/phase_2_15b/videos/test_slim_spec.json --out results/phase_2_15b/videos/test_slim.mp4
