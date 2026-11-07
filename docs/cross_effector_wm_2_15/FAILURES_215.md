@@ -7,3 +7,6 @@ A substring replacement that appended a comment to a one-line statement commente
 
 ## World-model clip renderer killed by its memory cap (09:15)
 `scripts/v2/clips29.py wm` (unit p215v_wm, 8 GB cap) was killed by systemd-oomd at clip 74 of 84 (one simulator per clip; resident memory grows across clips). The 74 finished clips and their manifest entries are complete and valid (ffprobe); the page video `wm_w215_vs_sim.mp4` is their concatenation in manifest order (74 rule-sampled clips, not 84; outcomes tip 20 / fell back 18 / slid 18 / tip with fixture 18). No clip was re-rendered or hand-picked. Next time: a 12 GB cap or a per-clip subprocess.
+
+## Hourly report loop killed by systemd-oomd (13:46)
+`results/phase_2_15/logs/hourly.sh` (summary → report → commit every hour) was killed by systemd-oomd twice (10:09 under a 2 GB cap; 13:12 under 6 GB with the machine at ≈ 1 GB free memory and 20 evaluation units). The loop is replaced by manual report builds at every progress check (≤ 1 h apart; RUN_LOG); evaluation units were not affected (they write each trial atomically and the queues resume from disk).
