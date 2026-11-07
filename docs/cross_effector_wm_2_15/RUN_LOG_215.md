@@ -22,3 +22,4 @@
 - 15:31 MAIN EVALUATION COMPLETE: ours215c 613/946 = 64.8 % (r1_m3h 64.9 %, +0.2 pp, p = 0.93); verdict written (DECISIONS 10).
 - 16:46 2.15 videos complete: 3x3 slim mosaic (8 slots, 6.8 min), final same-trial pairs (20 tools, 11 min); artifact v8; interesting_results/215 refreshed.
 - 17:25 interim: pom215 − ours215c face-with-fixture +2.9 pp (208 pairs, p = 0.36), all +0.9 [−1.6, +3.4] (429); wedgeforce +3.2 (127); r1_wedge − r1_m3h −2.9 (205). pom215 full-matrix queue raised to 10 units (second queue, same prefix).
+- 18:21 r1_wedge finished its face-with-fixture list (330 face records); wedgeforce 243; pom215 891/1,080 (final cells).
