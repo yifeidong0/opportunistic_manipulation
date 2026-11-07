@@ -50,8 +50,8 @@ def tool_assets(asset: str, collision: str = "hull"):
     if collision == "coacd":
         from sapien.wrapper.coacd import do_coacd
         col = do_coacd(str(d / "mesh.obj"), threshold=0.04, max_convex_hull=16, preprocess_mode="auto", resolution=2000, seed=0)
-    hull = m.convex_hull
-    return dict(collision=col, visual=str(d / "visual.obj"), hull=hull, com=np.asarray(hull.center_mass, float), extents=np.ptp(np.asarray(hull.vertices), 0), zmin=float(np.asarray(hull.vertices)[:, 2].min()))
+    hull = m.convex_hull; Vs = np.asarray(trimesh.sample.sample_surface(m, 20000, seed=0)[0], float)   # dense, uniform surface samples: the slab geometry must not depend on the mesh's vertex placement
+    return dict(collision=col, visual=str(d / "visual.obj"), hull=hull, V_mesh=np.concatenate([np.asarray(m.vertices, float), Vs], 0), com=np.asarray(hull.center_mass, float), extents=np.ptp(np.asarray(hull.vertices), 0), zmin=float(np.asarray(hull.vertices)[:, 2].min()))
 
 
 def T_of(p, q_wxyz):

@@ -3,3 +3,7 @@
 t0 = 2026-11-08 00:19 CET; deadline = 2026-11-08 12:19 CET (12 h). Branch nov_5_contact_graph_2_13, commit 3d4e9c4. Executor: Claude (autonomous).
 
 - 00:19 t0 recorded; inspection of branch, jobs, machine, code paths named in the plan.
+- 00:40 physical_tool.py written (dynamic tool actor, nest, acquisition, contact accounting, frozen drive); smoke31.py.
+- 01:05 marker transverse grasp: acquisition ok (4 approach ticks, 0.13 mm TCP error, both pads, gap 0.06), transport 5 stages retained (slip ≤ 0.2 mm), 2 N tip load no slip, open → tool fell (z 0.29 → 0.01). IK frame bug (base vs world) fixed before.
+- 01:15 grasp geometry moved to grasps31/geometry.py (mesh slabs; sign bug fixed; dense surface samples; handle-end prior); spoon handle-end grasp (station 0.08) acquired but a 2 N load at the bowl (≈ 0.14 m arm) rotated the spoon out of the pinch — a real retention limit to be screened.
+- 00:34 coacd: preprocess 'on' collapses both tools to 1 piece; 'auto' at threshold 0.04 gave spoon 2 / wrench 5 pieces; finer thresholds under test.

@@ -14,18 +14,13 @@ sys.path.insert(0, "src")
 from opportunistic_play.envs.physical_tool import make_phys_env, T_of, NEST_HALF
 
 
-def grasp_T_GT(family, offset, roll=0.0, depth=0.03):
-    """Tool pose in the TCP frame for the given family (rod-like tool whose long axis is body y, rest face down = body -z)."""
-    if family == "transverse":                                                     # tool y -> TCP x; tool z (up when resting) -> TCP -z (approach from above); contact point at `offset` along the tool axis sits between the pads (TCP origin)
-        R_GT = np.array([[0, 1.0, 0], [0, 0, -1.0], [-1.0, 0, 0]]).T              # columns = tool axes in G: tool x -> ?, build from the mapping below
-        Rm = np.zeros((3, 3)); Rm[:, 1] = [1, 0, 0]; Rm[:, 2] = [0, 0, -1]; Rm[:, 0] = np.cross(Rm[:, 1], Rm[:, 2]); R_GT = Rm
-        Rroll = R.from_rotvec([0, roll, 0]).as_matrix(); R_GT = Rroll @ R_GT
-        t = -R_GT @ np.array([0, offset, 0]) + np.array([0, 0, -0.012])            # grasp point of the tool at TCP (0, 0, -12 mm): inside the pads, near the tips
-        T = np.eye(4); T[:3, :3] = R_GT; T[:3, 3] = t; return T
-    if family == "axial":                                                          # tool y -> TCP +z (the tool points out of the fingers); tool z -> TCP x
-        Rm = np.zeros((3, 3)); Rm[:, 1] = [0, 0, 1.0]; Rm[:, 2] = [1.0, 0, 0]; Rm[:, 0] = np.cross(Rm[:, 1], Rm[:, 2]); R_GT = R.from_rotvec([0, 0, roll]).as_matrix() @ Rm
-        t = -R_GT @ np.array([0, offset, 0]) + np.array([0, 0, -depth]); T = np.eye(4); T[:3, :3] = R_GT; T[:3, 3] = t; return T
-    raise ValueError(family)
+def grasp_T_GT(family, offset, roll=0.0, depth=0.03, V=None):
+    """Tool pose in the TCP frame from the mesh-slab geometry (grasps31.geometry.grasp_pose); V = tool collision-mesh vertices (body frame)."""
+    from opportunistic_play.grasps31.geometry import grasp_pose
+    T, info = grasp_pose(V, family, offset, roll=roll, depth=depth)
+    if T is None:
+        raise RuntimeError(info)
+    print("grasp", {k: (np.round(v, 3).tolist() if isinstance(v, (list, float)) else v) for k, v in info.items()}, flush=True); return T
 
 
 def rel(T_a, T_b):
@@ -42,7 +37,7 @@ def main():
         if a.render:
             im = env.render(); im = im[0].cpu().numpy() if torch.is_tensor(im) else np.asarray(im); frames.append((tag_, np.asarray(im)[..., :3].astype(np.uint8)))
     m0 = u.measure(); print("collision pieces", u.n_collision_pieces, "tool mass", u.tool_mass, "rest tool p", np.round(m0["tool_p"], 3), "contacts", sorted({c["role"] for c in m0["tool_contacts"]}), flush=True)
-    T_GT = grasp_T_GT(a.family, a.offset, a.roll, a.depth); t0 = time.time(); rec = u.acquire(T_GT, log=log); snap("after_lift"); print("acquire", {k: (np.round(v, 2).tolist() if isinstance(v, (float, np.floating)) else v) for k, v in rec.items() if k not in ("T_GT_requested", "T_GT_after_close", "T_GT_after_lift", "T_WG_at_close")}, "%.1fs" % (time.time() - t0), flush=True)
+    V = u.tool_info["V_mesh"]; T_GT = grasp_T_GT(a.family, a.offset, a.roll, a.depth, V=V); t0 = time.time(); rec = u.acquire(T_GT, log=log); snap("after_lift"); print("acquire", {k: (np.round(v, 2).tolist() if isinstance(v, (float, np.floating)) else v) for k, v in rec.items() if k not in ("T_GT_requested", "T_GT_after_close", "T_GT_after_lift", "T_WG_at_close")}, "%.1fs" % (time.time() - t0), flush=True)
     rep = dict(tag=tag, acquire=rec, transport=[], load=None, release=None, physics=dict(sim_freq=u._sim_freq, control_freq=u._control_freq, tool_mu=u.tool_mu, pad_mu=2.0, pad_patch_radius=0.015, gripper_force_limit_Nm=4.0, friction_combine="PhysX default (average)", mass_source="effector library density-derived estimate"))
     if rec["ok"]:
         if a.attachment == "frozen":
