@@ -1,6 +1,6 @@
 # Phase 2.15 results — environment-constraint tipping primitive and a from-scratch pipeline on the Phase 2.10b official benchmark
 
-Updated 2026-11-07 08:33 CET. **Status: PARTIAL — play done (H1 measured), models training, benchmark pending.** Built by `scripts/v215/page215.py` from `results/phase_2_15/summary_play.json`, `wm_err/ood.json`, `bench.json` (commit c0891ff, design sha 5d587999c814). Plan: `PLAN_215.md`; decisions: `DECISIONS_215.md`; failures: `FAILURES_215.md`; handoff: `HANDOFF_215.md`. Benchmark progress: no benchmark trial recorded yet.
+Updated 2026-11-07 08:36 CET. **Status: PARTIAL — play done (H1 measured), models training, benchmark pending.** Built by `scripts/v215/page215.py` from `results/phase_2_15/summary_play.json`, `wm_err/ood.json`, `bench.json` (commit 08c5cfa, design sha 5d587999c814). Plan: `PLAN_215.md`; decisions: `DECISIONS_215.md`; failures: `FAILURES_215.md`; handoff: `HANDOFF_215.md`. Benchmark progress: no benchmark trial recorded yet.
 
 ## Verdict
 _Written after every result of the phase is seen (pending)._
@@ -38,6 +38,19 @@ Reading: on a low step the family does what was asked (the step blocks the botto
 | straight wall (i) | 15 | 216 / 311 | -6.33 [-20.34, +4.80] (n = 15) | 1 / 8 | -0.47 [-1.13, +0.00] (n = 15) | -4.33 [-9.00, +0.14] (n = 15) | 1967 | 147 / 73 |
 | low step (ii) | 15 | 746 / 487 | +17.27 [+5.67, +28.07] (n = 15) | 71 / 67 | +0.27 [-1.73, +2.00] (n = 15) | +5.07 [+0.80, +10.07] (n = 15) | 2013 | 696 / 377 |
 | turned wall (iii) | 15 | 449 / 298 | +10.07 [+1.53, +19.53] (n = 15) | 15 / 11 | +0.27 [-0.73, +1.40] (n = 15) | +3.33 [+0.20, +6.33] (n = 15) | 1942 | 414 / 257 |
+
+### Scene starts without a feasible proposal
+Scene starts are identical for the two arms (same context seed → same fixture layout, object pose and tool); a scene ends at once when no proposal of the pool passes the feasibility filters (reach, collision, contact). Without the wedge family about a fifth of the fixture-context scenes end this way; with it almost none do — the family supplies feasible contacts (on the face away from the fixture) in starts where the other families find none. The charged-tick budget is the same, so the control spends it on more, shorter scenes.
+
+| fixture family | arm | contexts | scenes | abandoned at the first decision (empty pool) | decisions | mean charged ticks per scene |
+|---|---|---|---|---|---|---|
+| no fixture | G0cw | 15 | 74 | 0 (0 %) | 839 | 3243 |
+| straight wall (i) | G0cw | 15 | 65 | 3 (5 %) | 682 | 3692 |
+| straight wall (i) | G0c | 15 | 111 | 22 (20 %) | 733 | 2162 |
+| low step (ii) | G0cw | 15 | 69 | 1 (1 %) | 723 | 3478 |
+| low step (ii) | G0c | 15 | 106 | 17 (16 %) | 747 | 2264 |
+| turned wall (iii) | G0cw | 15 | 68 | 3 (4 %) | 655 | 3529 |
+| turned wall (iii) | G0c | 15 | 148 | 30 (20 %) | 742 | 1622 |
 
 
 ## Experiment 2 — models trained from scratch on the 2.15 play

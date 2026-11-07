@@ -70,6 +70,24 @@ def by_fixture(S, x="G0cw", y="G0c"):
     return "\n".join(rows) + "\n"
 
 
+def abandon_table():
+    """Scenes that ended at their first decision because the proposal pool was empty (no feasible candidate), per arm and fixture family, from index.json."""
+    ROOT = RES / "play"; rows = ["| fixture family | arm | contexts | scenes | abandoned at the first decision (empty pool) | decisions | mean charged ticks per scene |", "|---|---|---|---|---|---|---|"]
+    for fam in ("none", "i", "ii", "iii"):
+        for arm in ("G0cw", "G0c"):
+            n0 = ns = nd = ctxs = 0
+            for c in D["primary"]:
+                f = ROOT / arm / "s1" / c / "index.json"
+                if D["contexts"][c]["fixture"] != fam or not f.exists():
+                    continue
+                I = json.loads(f.read_text()); ctxs += 1
+                for sc in I["scenes"]:
+                    ns += 1; n0 += int(sc["stat"]["decisions"] == 0 and sc["stat"].get("no_pool", 0) > 0); nd += sc["stat"]["decisions"]
+            if ctxs:
+                rows.append(f"| {FIXL[fam]} | {arm} | {ctxs} | {ns} | {n0} ({100 * n0 / max(ns, 1):.0f} %) | {nd} | {16000 * ctxs / max(ns, 1):.0f} |")
+    return "\n".join(rows) + "\n"
+
+
 def smoke_table():
     return """| smoke scene (seed 97, 12 decisions, 1 scene) | arm | labelled branches | wedge branches | wedge tip onsets (≥ 25°) | settled face changes from flat by a wedge branch | peak tilt of wedge branches mean / max |
 |---|---|---|---|---|---|---|
@@ -148,6 +166,10 @@ Reading: on a low step the family does what was asked (the step blocks the botto
 {play_tables(S, ["G0c", "G0cw", "Gvw"], ["G0cw-G0c"])}
 ### By fixture family
 {by_fixture(S)}
+### Scene starts without a feasible proposal
+Scene starts are identical for the two arms (same context seed → same fixture layout, object pose and tool); a scene ends at once when no proposal of the pool passes the feasibility filters (reach, collision, contact). Without the wedge family about a fifth of the fixture-context scenes end this way; with it almost none do — the family supplies feasible contacts (on the face away from the fixture) in starts where the other families find none. The charged-tick budget is the same, so the control spends it on more, shorter scenes.
+
+{abandon_table()}
 
 ## Experiment 2 — models trained from scratch on the 2.15 play
 {wm_train_table()}
