@@ -13,3 +13,5 @@
 - 10:12 hourly report loop relaunched with a 6 GB cap (first launch at 2 GB was OOM-killed by the summary step); queues: ours215c 12 units, ours215c_nowedge 4, r1_wedge 4.
 - 11:53 user at the desktop (Chrome, sluggish): queue limits lowered 12/4/4 → 8/2/2 units and the launch gate raised to 8 GB free; running trials finish on their own (no unit killed).
 - 12:02 funnel diagnostic: wedge proposed 31k / executed 54 on 2,107 face decisions; nowedge ablation stopped (84 records kept), ours215c_wedgeforce launched on 2 units (DECISIONS 9).
+- 12:15 user away for the afternoon: queue limits raised 8/2/2 → 10/3/3 (gate 8 GB free kept); new directions received (tool-geometry primitives, play→MPC gap, 3x3 mosaics) → PLAN_215B.md
+- 12:33 pom215 done (6 min); ours215c_pom215 face-with-fixture launched (3 units); main lowered to 7 units.
