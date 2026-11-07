@@ -1,6 +1,6 @@
 # Phase 2.15 results — environment-constraint tipping primitive and a from-scratch pipeline on the Phase 2.10b official benchmark
 
-Updated 2026-11-07 11:11 CET. **Status: PARTIAL — benchmark running: ours215c 309/1,080 main trials, no-wedge ablation 53/360 and previous-models+wedge ablation 80/360 face-strata trials recorded (hourly automatic update).** Built by `scripts/v215/page215.py` from `results/phase_2_15/summary_play.json`, `wm_err/ood.json`, `bench.json` (commit f493aef, design sha 5d587999c814). Plan: `PLAN_215.md`; decisions: `DECISIONS_215.md`; failures: `FAILURES_215.md`; handoff: `HANDOFF_215.md`. Benchmark progress: ours215c: 313/1080 trials recorded; ours215c_nowedge: 53/1080 trials recorded; r1_wedge: 80/1080 trials recorded.
+Updated 2026-11-07 11:59 CET. **Status: PARTIAL — benchmark running since 10:05 (concurrency lowered at 11:30 for desktop use): ours215c 479/1,080 main trials, no-wedge ablation 84/360 and previous-models+wedge ablation 113/360 face-strata trials recorded; interim numbers are not decisions.** Built by `scripts/v215/page215.py` from `results/phase_2_15/summary_play.json`, `wm_err/ood.json`, `bench.json` (commit 1066146, design sha 5d587999c814). Plan: `PLAN_215.md`; decisions: `DECISIONS_215.md`; failures: `FAILURES_215.md`; handoff: `HANDOFF_215.md`. Benchmark progress: ours215c: 481/1080 trials recorded; ours215c_nowedge: 85/1080 trials recorded; r1_wedge: 114/1080 trials recorded.
 
 ## Verdict
 _Written after every result of the phase is seen (pending)._
@@ -86,9 +86,9 @@ Held-out set: uniform play of the nine Phase 2.14 unseen-category contexts (seed
 | c10b_m0 · frozen Phase 2.10b controller (previous models) | 955 | 566/955 (59.3 %) | 156/175 (89.1 %) | 48/177 (27.1 %) | 261/300 (87.0 %) | 93/153 (60.8 %) | 8/150 (5.3 %) | 374/640 (58.4 %) | 192/315 (61.0 %) |
 | ours210 · frozen Phase 2.10 controller (2.10b protocol) | 955 | 571/955 (59.8 %) | 166/177 (93.8 %) | 50/177 (28.2 %) | 262/298 (87.9 %) | 85/153 (55.6 %) | 8/150 (5.3 %) | 379/641 (59.1 %) | 192/314 (61.2 %) |
 | r1_m3h · previous models + value pre-rank + hold (best previous, 64.9 %) | 957 | 621/957 (64.9 %) | 160/176 (90.9 %) | 54/176 (30.7 %) | 287/300 (95.7 %) | 106/152 (69.7 %) | 14/153 (9.2 %) | 415/640 (64.8 %) | 206/317 (65.0 %) |
-| ours215c · from-scratch world model (w215c) + V + wedge family + graph cache (this phase, main) | 273 | 189/273 (69.2 %) | 50/54 (92.6 %) | 16/53 (30.2 %) | 85/89 (95.5 %) | 33/39 (84.6 %) | 5/38 (13.2 %) | 102/154 (66.2 %) | 87/119 (73.1 %) |
-| ablation · ours215c without the wedge family | 50 | 13/50 (26.0 %) | — | 9/29 (31.0 %) | — | — | 4/21 (19.1 %) | 4/22 (18.2 %) | 9/28 (32.1 %) |
-| ablation · previous models + wedge family only | 75 | 16/75 (21.3 %) | — | 13/44 (29.5 %) | — | — | 3/31 (9.7 %) | 10/48 (20.8 %) | 6/27 (22.2 %) |
+| ours215c · from-scratch world model (w215c) + V + wedge family + graph cache (this phase, main) | 421 | 273/421 (64.8 %) | 77/84 (91.7 %) | 21/82 (25.6 %) | 123/128 (96.1 %) | 45/65 (69.2 %) | 7/62 (11.3 %) | 166/261 (63.6 %) | 107/160 (66.9 %) |
+| ablation · ours215c without the wedge family | 77 | 18/77 (23.4 %) | — | 13/43 (30.2 %) | — | — | 5/34 (14.7 %) | 9/49 (18.4 %) | 9/28 (32.1 %) |
+| ablation · previous models + wedge family only | 102 | 17/102 (16.7 %) | — | 14/55 (25.4 %) | — | — | 3/47 (6.4 %) | 10/55 (18.2 %) | 7/47 (14.9 %) |
 | archived · ours215 with the first world model w215 (252 trials before the switch of DECISIONS 8; not pooled) | 225 | 159/225 (70.7 %) | 40/45 (88.9 %) | 12/42 (28.6 %) | 71/72 (98.6 %) | 31/34 (91.2 %) | 5/32 (15.6 %) | 100/141 (70.9 %) | 59/84 (70.2 %) |
 | archived · no-wedge ablation with w215 (38 trials, not pooled) | 38 | 9/38 (23.7 %) | — | 8/25 (32.0 %) | — | — | 1/13 (7.7 %) | 3/10 (30.0 %) | 6/28 (21.4 %) |
 | ablation · ours215 without the graph cache | 6 | 2/6 (33.3 %) | — | 2/6 (33.3 %) | — | — | — | — | 2/6 (33.3 %) |
@@ -97,13 +97,13 @@ Held-out set: uniform play of the nine Phase 2.14 unseen-category contexts (seed
 
 | contrast (same trials, valid for both) | n | Δ success (pp, cluster bootstrap by context) | discordant (A only / B only) | McNemar p | rates A / B | face strata Δ (n) | repose Δ (n) | with fixture Δ (n) | without fixture Δ (n) |
 |---|---|---|---|---|---|---|---|---|---|
-| ours215c-r1_m3h | 268 | +2.2 pp [-3.1, +8.6] | 22 / 16 | 0.4177 | 70.2 / 67.9 | +2.3 (87) | +2.7 (75) | -2.6 (152) | +8.6 (116) |
-| ours215c-ours210 | 265 | +6.4 pp [+2.9, +11.6] | 32 / 15 | 0.0186 | 68.7 / 62.3 | +1.1 (89) | +17.1 (76) | +6.7 (150) | +6.1 (115) |
-| ours215c-c10b_m0 | 265 | +7.2 pp [+4.7, +12.0] | 30 / 11 | 0.0043 | 68.7 / 61.5 | +3.4 (89) | +15.8 (76) | +6.6 (151) | +7.9 (114) |
-| ours215c-ours215c_nowedge | 50 | +0.0 pp [+0.0, +0.0] | 2 / 2 | 1.0 | 26.0 / 26.0 | +0.0 (50) | -4.8 (21) | +0.0 (22) | +0.0 (28) |
-| r1_wedge-r1_m3h | 74 | -4.0 pp [-7.1, +0.0] | 3 / 6 | 0.5078 | 21.6 / 25.7 | -4.0 (74) | -6.5 (31) | -6.4 (47) | +0.0 (27) |
-| ours215c_nowedge-r1_m3h | 48 | +0.0 pp [-14.3, +11.1] | 4 / 4 | 1.0 | 25.0 / 25.0 | +0.0 (48) | +5.0 (20) | -14.3 (21) | +11.1 (27) |
-| ours215c-r1_wedge | 74 | +5.4 pp [+0.0, +11.1] | 8 / 4 | 0.3877 | 25.7 / 20.3 | +5.4 (74) | +6.5 (31) | +2.1 (47) | +11.1 (27) |
+| ours215c-r1_m3h | 414 | +0.5 pp [-2.9, +4.1] | 32 / 30 | 0.8991 | 65.5 / 65.0 | +0.0 (139) | -3.2 (124) | -1.9 (257) | +4.5 (157) |
+| ours215c-ours210 | 410 | +4.4 pp [+2.6, +5.7] | 46 / 28 | 0.0474 | 64.9 / 60.5 | +0.0 (140) | +8.8 (125) | +5.1 (255) | +3.2 (155) |
+| ours215c-c10b_m0 | 410 | +5.1 pp [+4.2, +6.5] | 49 / 28 | 0.022 | 64.9 / 59.8 | +0.7 (140) | +7.2 (125) | +5.5 (256) | +4.5 (154) |
+| ours215c-ours215c_nowedge | 77 | +0.0 pp [+0.0, +0.0] | 3 / 3 | 1.0 | 23.4 / 23.4 | +0.0 (77) | -2.9 (34) | +0.0 (49) | +0.0 (28) |
+| r1_wedge-r1_m3h | 101 | -3.0 pp [-5.8, +0.0] | 3 / 6 | 0.5078 | 16.8 / 19.8 | -3.0 (101) | -4.3 (47) | -5.6 (54) | +0.0 (47) |
+| ours215c_nowedge-r1_m3h | 75 | -1.3 pp [-9.5, +11.1] | 6 / 7 | 1.0 | 22.7 / 24.0 | -1.3 (75) | +3.0 (33) | -8.3 (48) | +11.1 (27) |
+| ours215c-r1_wedge | 101 | +5.0 pp [-1.0, +10.9] | 10 / 5 | 0.3018 | 20.8 / 15.8 | +5.0 (101) | +6.4 (47) | +0.0 (55) | +10.9 (46) |
 | ours215_w215a-r1_m3h | 221 | +2.3 pp [+0.0, +6.0] | 19 / 14 | 0.4869 | 71.0 / 68.8 | -1.4 (71) | +9.4 (64) | +0.0 (138) | +6.0 (83) |
 
 
