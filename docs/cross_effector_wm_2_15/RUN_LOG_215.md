@@ -12,3 +12,4 @@
 - 10:06 w215c held-out 1.083 → switch (DECISIONS 8); main eval restarted as ours215c (12 units), ablations ours215c_nowedge / r1_wedge 4 units each; 252 + 38 w215 records archived.
 - 10:12 hourly report loop relaunched with a 6 GB cap (first launch at 2 GB was OOM-killed by the summary step); queues: ours215c 12 units, ours215c_nowedge 4, r1_wedge 4.
 - 11:53 user at the desktop (Chrome, sluggish): queue limits lowered 12/4/4 → 8/2/2 units and the launch gate raised to 8 GB free; running trials finish on their own (no unit killed).
+- 12:02 funnel diagnostic: wedge proposed 31k / executed 54 on 2,107 face decisions; nowedge ablation stopped (84 records kept), ours215c_wedgeforce launched on 2 units (DECISIONS 9).

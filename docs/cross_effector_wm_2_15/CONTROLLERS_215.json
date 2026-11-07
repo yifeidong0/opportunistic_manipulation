@@ -78,5 +78,17 @@
    "k": 6
   },
   "desc": "ablation: same pipeline (w215c) without the wedge family"
+ },
+ "_note3": "12:15 (DECISIONS 9, diagnostic, post hoc): on the face-strata trials recorded so far, ours215c proposed 31,424 wedge candidates over 2,107 decisions but executed 54 (none in a successful trial). ours215c_wedgeforce makes the pool wedge-dominated for support-face goals (frac_wedge 0.8, no graph replacement) to test whether executed wedge pushes achieve face changes in the benchmark at all (ranking vs primitive). It is a diagnostic variant, not the method.",
+ "ours215c_wedgeforce": {
+  "base": "r1_m3h",
+  "wm": "results/phase_2_15/wm/w215c",
+  "value_path": "results/phase_2_15/value/v215",
+  "planner": {
+   "frac_wedge": 0.8,
+   "p_wedge": 0.3
+  },
+  "graph": null,
+  "desc": "diagnostic: ours215c with a wedge-dominated pool (80 %) for support-face goals, no graph cache"
  }
 }
