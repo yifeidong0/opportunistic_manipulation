@@ -110,12 +110,26 @@ def wm_table():
 
 
 def wm_train_table():
-    rows = []
-    for name, p in (("w215 (from scratch, 2.15 play)", "results/phase_2_15/wm/w215"), ("V (reachability, 2.15 play)", "results/phase_2_15/value/v215")):
-        s = load(Path(p) / "summary.json") or load(Path(p) / "train.json") or load(Path(p) / "metrics.json")
-        if s:
-            rows.append(f"- **{name}**: `" + json.dumps({k: v for k, v in s.items() if not isinstance(v, (list, dict))})[:600] + "`")
-    return "\n".join(rows) + "\n" if rows else "_Training summaries not available yet._\n"
+    """Training-time metrics of the from-scratch models next to the previous models' own (each world model on its own validation split -> not a
+    matched comparison; the matched one is the held-out table below). V: held-out objects shared by both recipes."""
+    out = []
+    W = {"w215 (from scratch, 2.15 play, 6,000 steps)": "results/phase_2_15/wm/w215", "c10b (Phase 2.10b, previous controller's model)": "results/oplay210b/wm/c10b", "c5w (Phase 2.10, family of the best previous models)": "results/oplay210/wm/c5w"}
+    rows = ["| world model | own validation split: rotation error mean / median / p90 at 1 step (deg) | at 5 steps | at 15 steps | position error mean at 1 / 5 / 15 steps (cm) |", "|---|---|---|---|---|"]
+    for name, p in W.items():
+        m = load(Path(p) / "metrics.json")
+        if m and "all" in m:
+            A = m["all"]; g = lambda k: f"{A[k]['mean']:.2f} / {A[k]['median']:.2f} / {A[k].get('p90', float('nan')):.2f}"
+            rows.append(f"| {name} | {g('rot_h1')} | {g('rot_h5')} | {g('rot_h15')} | {A['pos_h1']['mean']:.2f} / {A['pos_h5']['mean']:.2f} / {A['pos_h15']['mean']:.2f} |")
+    out.append("\n".join(rows))
+    V = {"v215 (2.15 play)": "results/phase_2_15/value/v215", "v1 (Phase 2.10b)": "results/oplay210b/value/v1"}
+    vr = ["| reachability model V | training samples | held-out samples (objects) | AUC h1 / h2 / h4 | Brier h1 / h2 / h4 | ECE h1 |", "|---|---|---|---|---|---|"]
+    for name, p in V.items():
+        e = load(Path(p) / "value_eval.json")
+        if e and "value" in e:
+            a = e["value"]["all"]; g = lambda k: " / ".join(f"{a[h][k]:.3f}" for h in ("h1", "h2", "h4") if h in a)
+            vr.append(f"| {name} | {e['n_train']:,} | {e['n_heldout']:,} ({e['heldout_objects']}) | {g('auc')} | {g('brier')} | {a['h1']['ece']:.3f} |")
+    out.append("\n".join(vr))
+    return "Each world model is scored on its own validation split (different data), so this table shows that the from-scratch model trains to the same error range as the previous models, not which is better; the matched comparison is the held-out table below. V is scored on the same four held-out objects under both recipes.\n\n" + "\n\n".join(out) + "\n"
 
 
 def bench_table():

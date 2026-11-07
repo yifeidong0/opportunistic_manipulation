@@ -1,6 +1,6 @@
 # Phase 2.15 results — environment-constraint tipping primitive and a from-scratch pipeline on the Phase 2.10b official benchmark
 
-Updated 2026-11-07 08:36 CET. **Status: PARTIAL — play done (H1 measured), models training, benchmark pending.** Built by `scripts/v215/page215.py` from `results/phase_2_15/summary_play.json`, `wm_err/ood.json`, `bench.json` (commit 08c5cfa, design sha 5d587999c814). Plan: `PLAN_215.md`; decisions: `DECISIONS_215.md`; failures: `FAILURES_215.md`; handoff: `HANDOFF_215.md`. Benchmark progress: no benchmark trial recorded yet.
+Updated 2026-11-07 09:03 CET. **Status: PARTIAL — play done (H1 measured), models trained, benchmark running.** Built by `scripts/v215/page215.py` from `results/phase_2_15/summary_play.json`, `wm_err/ood.json`, `bench.json` (commit 387902c, design sha 5d587999c814). Plan: `PLAN_215.md`; decisions: `DECISIONS_215.md`; failures: `FAILURES_215.md`; handoff: `HANDOFF_215.md`. Benchmark progress: ours215: 57/1080 trials recorded; ours215_nowedge: 5/1080 trials recorded; ours215_nograph: 5/1080 trials recorded.
 
 ## Verdict
 _Written after every result of the phase is seen (pending)._
@@ -54,7 +54,18 @@ Scene starts are identical for the two arms (same context seed → same fixture 
 
 
 ## Experiment 2 — models trained from scratch on the 2.15 play
-_Training summaries not available yet._
+Each world model is scored on its own validation split (different data), so this table shows that the from-scratch model trains to the same error range as the previous models, not which is better; the matched comparison is the held-out table below. V is scored on the same four held-out objects under both recipes.
+
+| world model | own validation split: rotation error mean / median / p90 at 1 step (deg) | at 5 steps | at 15 steps | position error mean at 1 / 5 / 15 steps (cm) |
+|---|---|---|---|---|
+| w215 (from scratch, 2.15 play, 6,000 steps) | 1.13 / 0.41 / 2.69 | 3.13 / 1.40 / 7.70 | 7.05 / 3.00 / 18.35 | 0.12 / 0.37 / 0.91 |
+| c10b (Phase 2.10b, previous controller's model) | 1.05 / 0.31 / 2.72 | 2.95 / 1.12 / 7.09 | 6.19 / 2.45 / 15.04 | 0.11 / 0.33 / 0.76 |
+| c5w (Phase 2.10, family of the best previous models) | 1.04 / 0.24 / 2.59 | 3.04 / 1.22 / 7.57 | 6.29 / 2.50 / 14.81 | 0.10 / 0.33 / 0.78 |
+
+| reachability model V | training samples | held-out samples (objects) | AUC h1 / h2 / h4 | Brier h1 / h2 / h4 | ECE h1 |
+|---|---|---|---|---|---|
+| v215 (2.15 play) | 37,250 | 3,588 (pudding box, fish toothbrush holder, wood block, plant container) | 0.960 / 0.953 / 0.954 | 0.075 / 0.087 / 0.087 | 0.010 |
+| v1 (Phase 2.10b) | 82,223 | 18,742 (pudding box, fish toothbrush holder, wood block, plant container) | 0.948 / 0.943 / 0.944 | 0.088 / 0.095 / 0.095 | 0.005 |
 
 ### Held-out world-model error (free-running, by what really happened)
 _Not available yet._
