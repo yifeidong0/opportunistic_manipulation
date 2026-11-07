@@ -1,6 +1,6 @@
 # Phase 2.14 results — global frontier archive, cold-start transfer, matched play → world model → graph-MPC
 
-Updated 2026-11-07 01:43 CET. **Status: PARTIAL — every planned experiment final; old-benchmark push running (updated 01:43).** Built by `scripts/v214/page214.py` from `results/phase_2_14/summary_*.json`, `mpc_summary.json`, `wm_err/ood.json` (commit 03bced0, design sha 754e143554f9). Method: `METHOD_214.md`; decisions: `DECISIONS_214.md`; failures: `FAILURES_214.md`; handoff: `HANDOFF_214.md`.
+Updated 2026-11-07 02:47 CET. **Status: PARTIAL — every planned experiment and the old-benchmark push final; OOD test of the kept method running (updated 02:47).** Built by `scripts/v214/page214.py` from `results/phase_2_14/summary_*.json`, `mpc_summary.json`, `wm_err/ood.json` (commit 67e1911, design sha 754e143554f9). Method: `METHOD_214.md`; decisions: `DECISIONS_214.md`; failures: `FAILURES_214.md`; handoff: `HANDOFF_214.md`.
 
 ## Verdict
 _Written after every result of the phase is seen (pending)._
@@ -275,6 +275,19 @@ Held-out set: U play of the 9 OOD contexts (seed 1), 499 rollouts; combined erro
 | M_cacheG0c_wmU-M_G0c | tippable | 89 | +4.49 pp [-3.49, +12.50] (n = 89) | 9 / 5 | 0.424 | 32.6 / 28.1 |
 | M_cacheG0c_wmU-M_G0c | primary | 107 | +5.61 pp [-0.89, +11.82] (n = 107) | 9 / 3 | 0.146 | 29.9 / 24.3 |
 | M_cacheG0c_wmU-M_G0c | ood | 47 | +2.13 pp [+0.00, +6.82] (n = 47) | 4 / 3 | 1.0 | 21.3 / 19.1 |
+
+
+## Extension — closed-loop success on the Phase 2.10b official benchmark (user request, target 80 %; DECISIONS 18, 19, 23)
+The 80 % target is not reached and, with the current primitives, cannot be: face-change goals (support-face reorientation and repose) succeed in 5–33 % of trials for every controller, because the generated contacts press the top face and the objects do not tip; 119 of 194 failures of the best controller are 'face change missed'. The frozen controllers were evaluated in Phase 2.10b; r1_m3h was previously run on a declared subset and is completed on the full matrix here; the side-contact filter was a targeted attempt on the face strata.
+
+| controller | valid trials | all | reorientation yaw | reorientation face | reposition | repose yaw | repose face | with fixture | without |
+|---|---|---|---|---|---|---|---|---|---|
+| c10b_m0 · frozen Phase 2.10b controller | 955 | 566/955 (59.3 %) | 156/175 (89.1 %) | 48/177 (27.1 %) | 261/300 (87.0 %) | 93/153 (60.8 %) | 8/150 (5.3 %) | 374/640 (58.4 %) | 192/315 (61.0 %) |
+| ours210 · frozen Phase 2.10 controller (2.10b protocol) | 955 | 571/955 (59.8 %) | 166/177 (93.8 %) | 50/177 (28.2 %) | 262/298 (87.9 %) | 85/153 (55.6 %) | 8/150 (5.3 %) | 379/641 (59.1 %) | 192/314 (61.2 %) |
+| r1_m3h · value-ranked proposals + hold (best post-hoc, full matrix completed in this phase) | 957 | 621/957 (64.9 %) | 160/176 (90.9 %) | 54/176 (30.7 %) | 287/300 (95.7 %) | 106/152 (69.7 %) | 14/153 (9.2 %) | 415/640 (64.8 %) | 206/317 (65.0 %) |
+| r1_m3h + side-contact filter (face strata only, stopped for futility) | 142 | 30/142 (21.1 %) | — | 24/82 (29.3 %) | — | — | 6/60 (10.0 %) | 18/91 (19.8 %) | 12/51 (23.5 %) |
+
+Paired on the overlapping valid face-stratum trials (137): r1_m3h__side-r1_m3h -0.7 pp [-6.3, +4.8], discordant 9 / 10, McNemar p = 1.0; rates 21.2 / 21.9 %.
 
 
 ## Failures and limitations

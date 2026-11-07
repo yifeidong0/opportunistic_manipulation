@@ -1,0 +1,184 @@
+{
+ "controllers": {
+  "c10b_m0": {
+   "recorded": 1080,
+   "valid": 955,
+   "all": {
+    "k": 566,
+    "n": 955,
+    "rate": 0.5927
+   },
+   "repose face": {
+    "k": 8,
+    "n": 150,
+    "rate": 0.0533
+   },
+   "nfix 0": {
+    "k": 192,
+    "n": 315,
+    "rate": 0.6095
+   },
+   "reorientation yaw": {
+    "k": 156,
+    "n": 175,
+    "rate": 0.8914
+   },
+   "reposition": {
+    "k": 261,
+    "n": 300,
+    "rate": 0.87
+   },
+   "nfix 1": {
+    "k": 374,
+    "n": 640,
+    "rate": 0.5844
+   },
+   "reorientation face": {
+    "k": 48,
+    "n": 177,
+    "rate": 0.2712
+   },
+   "repose yaw": {
+    "k": 93,
+    "n": 153,
+    "rate": 0.6078
+   }
+  },
+  "ours210": {
+   "recorded": 1080,
+   "valid": 955,
+   "all": {
+    "k": 571,
+    "n": 955,
+    "rate": 0.5979
+   },
+   "repose face": {
+    "k": 8,
+    "n": 150,
+    "rate": 0.0533
+   },
+   "nfix 0": {
+    "k": 192,
+    "n": 314,
+    "rate": 0.6115
+   },
+   "reorientation yaw": {
+    "k": 166,
+    "n": 177,
+    "rate": 0.9379
+   },
+   "reposition": {
+    "k": 262,
+    "n": 298,
+    "rate": 0.8792
+   },
+   "nfix 1": {
+    "k": 379,
+    "n": 641,
+    "rate": 0.5913
+   },
+   "reorientation face": {
+    "k": 50,
+    "n": 177,
+    "rate": 0.2825
+   },
+   "repose yaw": {
+    "k": 85,
+    "n": 153,
+    "rate": 0.5556
+   }
+  },
+  "r1_m3h": {
+   "recorded": 1080,
+   "valid": 957,
+   "all": {
+    "k": 621,
+    "n": 957,
+    "rate": 0.6489
+   },
+   "repose face": {
+    "k": 14,
+    "n": 153,
+    "rate": 0.0915
+   },
+   "nfix 0": {
+    "k": 206,
+    "n": 317,
+    "rate": 0.6498
+   },
+   "reorientation yaw": {
+    "k": 160,
+    "n": 176,
+    "rate": 0.9091
+   },
+   "reposition": {
+    "k": 287,
+    "n": 300,
+    "rate": 0.9567
+   },
+   "nfix 1": {
+    "k": 415,
+    "n": 640,
+    "rate": 0.6484
+   },
+   "reorientation face": {
+    "k": 54,
+    "n": 176,
+    "rate": 0.3068
+   },
+   "repose yaw": {
+    "k": 106,
+    "n": 152,
+    "rate": 0.6974
+   }
+  },
+  "r1_m3h__side": {
+   "recorded": 155,
+   "valid": 142,
+   "all": {
+    "k": 30,
+    "n": 142,
+    "rate": 0.2113
+   },
+   "reorientation face": {
+    "k": 24,
+    "n": 82,
+    "rate": 0.2927
+   },
+   "nfix 0": {
+    "k": 12,
+    "n": 51,
+    "rate": 0.2353
+   },
+   "repose face": {
+    "k": 6,
+    "n": 60,
+    "rate": 0.1
+   },
+   "nfix 1": {
+    "k": 18,
+    "n": 91,
+    "rate": 0.1978
+   }
+  }
+ },
+ "paired": {
+  "r1_m3h__side-r1_m3h": {
+   "n": 137,
+   "delta_pp": [
+    -0.73,
+    -6.3,
+    4.76
+   ],
+   "discordant": [
+    9,
+    10
+   ],
+   "mcnemar_p": 1.0,
+   "rates": [
+    0.2117,
+    0.219
+   ]
+  }
+ }
+}

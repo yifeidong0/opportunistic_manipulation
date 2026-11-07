@@ -52,3 +52,4 @@
 - 01:02 Gv confirmation final (DECISIONS 21): Gv − G0c +1.56 nodes [+0.26, +2.89], +4.9 face changes [+1.8, +8.1]; Gv − Gvs +2.6 nodes; kept.
 - 01:03 OOD test of the kept statistic launched (DECISIONS 22; 12 units, parallel 6).
 - 01:55 side-filter batch stopped for futility at 155/360 (DECISIONS 23); r1_m3h full matrix 947/1,080; OOD test 21/108; load 22, slice 12.8 GB.
+- 02:47 r1_m3h full matrix complete (DECISIONS 24): 621/957 = 64.9 %; paired vs ours210 on 935 valid trials +5.6 pp [+2.9, +7.9], discordant 102/50, McNemar p = 0.0000. OOD test 79/108.
