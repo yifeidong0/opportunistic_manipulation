@@ -40,7 +40,7 @@ def wedge_theta(gen, m, rng, depth=None, stage=None, p_arc=0.5):
         if len(cand) == 0:
             return None
         depth = float(rng.uniform(0.0, 1.0)) if depth is None else float(depth)
-        i = int(rng.choice(cand)); n_b = N[i]; a_b = -n_b; v_b = Rc.inv().apply(d); L = float(np.clip(dist + 0.03 + 0.07 * depth, 0.03, 0.26))   # push on past the constraint: deeper = more rotation
+        i = int(rng.choice(cand)); n_b = N[i]; a_b = -n_b; v_b = Rc.inv().apply(d); L = float(np.clip(dist + 0.04 + 0.12 * depth, 0.04, 0.26))   # push on past the constraint: deeper = more rotation (smoke 2: 42 deg peak at ~8 cm, fell back)
         return dict(s=P[i].copy(), a=a_b, v=v_b, L=L, delta=float(rng.uniform(0.004, 0.02)), ms=float(rng.choice([0.4, 0.6, 0.9])), w=np.array([0, 0, 1.0]), phi=0.0, v2=None, L2=0.0, leg2="none", s2=None, psi=float(rng.uniform(-np.pi, np.pi)), face=None, wedge="push", wedge_h=u, wedge_depth=depth)
     from opportunistic_play.play.arc import arc_theta, contacts, pivot_for
     u_w = np.cross(d, [0, 0, 1.0]); u_w = u_w / max(np.linalg.norm(u_w), 1e-9)   # axis along the fixture edge, horizontal
@@ -49,7 +49,7 @@ def wedge_theta(gen, m, rng, depth=None, stage=None, p_arc=0.5):
         u_w = -u_w
     depth = float(rng.uniform(0.0, 1.0)) if depth is None else float(depth); Phi = np.radians(30.0 + 70.0 * depth)
     idx, Vh = contacts(obj, Rc, p, q_w, u_w, rng, n=8)
-    idx = [i for i in idx if away[i] and hfrac[i] > 0.45]                        # the far face, upper half: the tool stays clear of the constraint and has the lever arm
+    up = [i for i in idx if away[i] and hfrac[i] > 0.45]; idx = up or [i for i in idx if away[i] and hfrac[i] > 0.15]   # far face, upper half preferred (lever arm), any far-face height otherwise
     if not idx:
         return None
     i = int(idx[int(rng.integers(len(idx)))]); th = arc_theta(obj, Rc, p, q_w, u_w, Phi, i, Vh, rng); th.update(wedge="arc", wedge_depth=depth, L2=0.0, leg2="none", s2=None, psi=float(rng.uniform(-np.pi, np.pi)), face=None); return th
