@@ -19,9 +19,12 @@ for pub, src in FJ.items():
     sec = next((v for k, v in SEC.items() if src.name.startswith(k)), "—"); rows.append(f"| {full.name} | {sec} | {src} | {'web copy ' + src.name if src.name.endswith('_web.mp4') else 'as published'} |")
 for d in Path("results/phase_2_15/videos/wm_w215_84").glob("clip_*.mp4"):
     shutil.copy2(d, D / "mosaic_panels" / d.name)
+(D / "mosaic_slots").mkdir(exist_ok=True)
+for d in Path("results/phase_2_15/videos/mosaic_ours215c.parts").glob("slot_*.mp4"):
+    shutil.copy2(d, D / "mosaic_slots" / d.name)
 (D / "README.md").write_text(f"""# Phase 2.15 artifact videos (copied {time.strftime('%Y-%m-%d %H:%M CET')})
 
-Artifact: {URL} (version {VER}). Source directory: `results/phase_2_15/videos/`. Files are copies; the page is rebuilt by `scripts/v215/page215.py`. `mosaic_panels/` holds the 74 individual world-model-vs-simulator clips (full resolution) behind `wm_w215_vs_sim.mp4`.
+Artifact: {URL} (version {VER}). Source directory: `results/phase_2_15/videos/`. Files are copies; the page is rebuilt by `scripts/v215/page215.py`. `mosaic_panels/` holds the 74 individual world-model-vs-simulator clips (full resolution) behind `wm_w215_vs_sim.mp4`; `mosaic_slots/` the 8 synchronised 3×3 slots (full resolution, 2550×1440) behind `mosaic_ours215c.mp4` (slim style: category names, trial id with held-out tags, goal type, measured status, tick; thin simulated-force arrows).
 
 | file | page section | source path | note |
 |---|---|---|---|

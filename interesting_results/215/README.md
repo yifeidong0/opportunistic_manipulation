@@ -1,6 +1,6 @@
-# Phase 2.15 artifact videos (copied 2026-11-07 16:45 CET)
+# Phase 2.15 artifact videos (copied 2026-11-07 16:46 CET)
 
-Artifact: https://claude.ai/artifact/14ErBsyFKnPTSrgAsWw1to (version 8). Source directory: `results/phase_2_15/videos/`. Files are copies; the page is rebuilt by `scripts/v215/page215.py`. `mosaic_panels/` holds the 74 individual world-model-vs-simulator clips (full resolution) behind `wm_w215_vs_sim.mp4`.
+Artifact: https://claude.ai/artifact/14ErBsyFKnPTSrgAsWw1to (version 8). Source directory: `results/phase_2_15/videos/`. Files are copies; the page is rebuilt by `scripts/v215/page215.py`. `mosaic_panels/` holds the 74 individual world-model-vs-simulator clips (full resolution) behind `wm_w215_vs_sim.mp4`; `mosaic_slots/` the 8 synchronised 3×3 slots (full resolution, 2550×1440) behind `mosaic_ours215c.mp4` (slim style: category names, trial id with held-out tags, goal type, measured status, tick; thin simulated-force arrows).
 
 | file | page section | source path | note |
 |---|---|---|---|
