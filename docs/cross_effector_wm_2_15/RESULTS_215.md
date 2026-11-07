@@ -1,6 +1,6 @@
 # Phase 2.15 results — environment-constraint tipping primitive and a from-scratch pipeline on the Phase 2.10b official benchmark
 
-Updated 2026-11-07 12:11 CET. **Status: PARTIAL — benchmark running: ours215c 525/1,080 main trials, no-wedge ablation 90/360 and previous-models+wedge ablation 117/360 face-strata trials recorded (hourly automatic update).** Built by `scripts/v215/page215.py` from `results/phase_2_15/summary_play.json`, `wm_err/ood.json`, `bench.json` (commit 4b2ec59, design sha 5d587999c814). Plan: `PLAN_215.md`; decisions: `DECISIONS_215.md`; failures: `FAILURES_215.md`; handoff: `HANDOFF_215.md`. Benchmark progress: ours215c: 527/1080 trials recorded; ours215c_nowedge: 90/1080 trials recorded; r1_wedge: 117/1080 trials recorded; ours215c_wedgeforce: 9/1080 trials recorded.
+Updated 2026-11-07 12:27 CET. **Status: PARTIAL — benchmark running: ours215c 603/1,080 main trials; face-strata ablation r1_wedge and the post-hoc diagnostic ours215c_wedgeforce running; Phase 2.15b (play→MPC gap, tool-geometry primitives, mosaics) started 12:20; interim numbers are not decisions.** Built by `scripts/v215/page215.py` from `results/phase_2_15/summary_play.json`, `wm_err/ood.json`, `bench.json` (commit 24e0476, design sha 5d587999c814). Plan: `PLAN_215.md`; decisions: `DECISIONS_215.md`; failures: `FAILURES_215.md`; handoff: `HANDOFF_215.md`. Benchmark progress: ours215c: 603/1080 trials recorded; ours215c_nowedge: 90/1080 trials recorded; r1_wedge: 125/1080 trials recorded; ours215c_wedgeforce: 20/1080 trials recorded.
 
 ## Verdict
 _Written after every result of the phase is seen (pending)._
@@ -114,10 +114,10 @@ The planner draws 30 % of its proposals from the wedge family when the goal need
 
 | controller (face strata, valid trials so far) | trials | decisions | executed by family (top 6) | wedge proposed → executed (push / arc) | successful trials | executed families in successful trials |
 |---|---|---|---|---|---|---|
-| ours215c · from-scratch world model (w215c) + V + wedge family + graph cache (this phase, main) | 154 | 2,248 | arc 1034, geo 703, graph 170, retry 150, push 67, wedge_push 58 | 33,926 / 1,166 → 58 / 0 | 28 | arc 107, geo 29, graph 10, push 10, retry 9 |
+| ours215c · from-scratch world model (w215c) + V + wedge family + graph cache (this phase, main) | 175 | 2,531 | arc 1182, geo 763, graph 192, retry 177, push 79, wedge_push 64 | 39,066 / 1,178 → 64 / 0 | 32 | arc 113, geo 31, graph 10, push 10, rise 9 |
 | ablation · ours215c without the wedge family (face strata, partial: stopped at 12:15 for the diagnostic below) | 82 | 1,181 | arc 509, geo 421, retry 81, graph 79, push 51, rise 21 | 0 / 0 → 0 / 0 | 18 | arc 87, geo 22, retry 11, push 5, rise 3 |
-| ablation · previous models + wedge family only | 105 | 1,415 | arc 661, geo 499, retry 114, push 46, wedge_push 43, rise 25 | 19,298 / 760 → 43 / 3 | 18 | arc 52, geo 11, wedge_push 4, retry 3, push 3 |
-| diagnostic (post hoc) · ours215c with a wedge-dominated pool for support-face goals (80 %), no graph cache | 10 | 126 | geo 59, arc 58, retry 4, rise 3, mem 2 | 0 / 0 → 0 / 0 | 4 | arc 15, geo 3, rise 1, retry 1 |
+| ablation · previous models + wedge family only | 113 | 1,502 | arc 694, geo 538, retry 118, push 49, wedge_push 49, rise 26 | 21,529 / 887 → 49 / 3 | 20 | arc 53, geo 11, push 5, wedge_push 4, rise 4 |
+| diagnostic (post hoc) · ours215c with a wedge-dominated pool for support-face goals (80 %), no graph cache | 19 | 232 | arc 111, geo 88, retry 22, rise 6, mem 3, push 2 | 0 / 0 → 0 / 0 | 8 | arc 28, geo 10, retry 3, rise 2 |
 
 
 ## Failures and limitations
