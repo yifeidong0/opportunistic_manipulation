@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Copy every published Phase 2.14 page video (and the full-resolution gallery) to interesting_results/214/ with a README (user standard 2026-11-04).
+set -euo pipefail; cd "$(dirname "$0")/../.."; D=interesting_results/214; mkdir -p "$D"; n=0
+for f in results/phase_2_14/videos/*.mp4; do cp -n "$f" "$D/" && n=$((n+1)) || true; done
+{ echo "# interesting_results/214 — Phase 2.14 artifact videos (copies)"; echo; echo "Written $(date '+%Y-%m-%d %H:%M CET'). Page: https://claude.ai/artifact/U9Epd6KJiTvW7DgePmpWTi (offline copy results/phase_2_14/artifact/page.html). Sources: results/phase_2_14/videos/ (scripts/v214/video214.py replays of logged simulator states; gallery214.py concatenation). Every clip is a rule-selected example (DECISIONS 4, 13, 16), never a rate."; echo
+  echo "| file | page section | content |"; echo "|---|---|---|"
+  for f in "$D"/*.mp4; do b=$(basename "$f"); case "$b" in gallery*) s="Overview (top of page)";; pair_play*) s="Experiment 1";; pair_gh*) s="Experiment 1 (Gh, one per object)";; pair_transfer*) s="Experiment 2";; pair_gv*) s="Experiment 2b (confirmation seeds)";; *) s="—";; esac; echo "| $b | $s | $(python3 -c "import json,sys; m=json.load(open('results/phase_2_14/videos/$b.json')) if __import__('os').path.exists('results/phase_2_14/videos/$b.json') else {}; print(m.get('note') or ('ctx '+m.get('ctx','')+' seed '+str(m.get('seed',''))+' arms '+', '.join(m.get('arms',{}).keys())) if m else 'web copy')") |"; done; } > "$D/README.md"; echo "$(ls "$D"/*.mp4 | wc -l) videos listed"

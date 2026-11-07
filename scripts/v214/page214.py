@@ -180,6 +180,11 @@ Three directions, each with a shuffled control: **Gv** replaces the hand-written
 
 {play_tables(load("results/phase_2_14/summary_conf2.json"), ["U", "G0c", "Gv", "Gvs"], ["Gv-G0c", "Gv-Gvs", "Gvs-G0c", "G0c-U", "Gv-U"], "Confirmation of the kept statistics-transfer arm", "Seeds never used for any decision; G0c and U re-run on the same seeds under identical conditions.")}
 
+### Unseen categories (held-out tool category, held-out object instance and category; untouched seeds 21–23; DECISIONS 22)
+![ood2](../../results/phase_2_14/figures/ood2.png)
+
+{play_tables(load("results/phase_2_14/summary_ood2.json"), ["U", "G0c", "Gv", "Gvs"], ["Gv-G0c", "Gv-Gvs", "Gvs-G0c", "G0c-U", "Gv-U"], "Statistics transfer on unseen categories (9 OOD contexts × 3 seeds = 27 pairs)", "The statistic is estimated on the 18 primary contexts (seen tools and objects) and applied to contexts with a tool or object never seen by any source graph.")}
+
 ## Experiment 3 — matched play data → world model → graph cache → MPC
 ### World models (identical recipe: c5w warm start, 600 steps, equal charged-tick data budgets)
 ![wm_err](../../results/phase_2_14/figures/wm_err.png)

@@ -96,6 +96,9 @@ def main():
     T = load("results/phase_2_14/summary_transfer.json")
     if T:
         coldstart(T)
+    O2 = load("results/phase_2_14/summary_ood2.json")
+    if O2:
+        curves(O2, "ood2", [a for a in ("U", "G0c", "Gv", "Gvs") if a in O2["arms"]], "statistics transfer on unseen categories (9 OOD contexts, untouched seeds 21–23)")
     C2 = load("results/phase_2_14/summary_conf2.json")
     if C2:
         curves(C2, "conf2", [a for a in ("U", "G0c", "Gv", "Gvs") if a in C2["arms"]], "statistics transfer: confirmation on untouched seeds 21–23")
