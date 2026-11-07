@@ -1,6 +1,6 @@
 # Phase 2.15b results — why more diverse play does not raise closed-loop success; tool-geometry primitives; 3×3 rollout mosaics
 
-Updated 2026-11-07 16:29 CET. **Status: PARTIAL — A1 pom215 229 / 240 face-with-fixture trials, A3 wedgeforce 162 / 240, r1_wedge 270 / 360 face; parent main evaluation COMPLETE (64.8 %, level with r1_m3h); mosaics rendering.** Built by `scripts/v215b/page215b.py` (commit fd9bc76). Plan `PLAN_215B.md`; decisions `DECISIONS_215B.md`; parent phase `../cross_effector_wm_2_15/`. Records so far: ours215c 1080; ours215c_pom215 229; ours215c_wmonly 22; ours215c_wedgeforce 163; r1_wedge 272; ours215c_nowedge 90.
+Updated 2026-11-07 17:25 CET. **Status: PARTIAL — A1 pom215 on the full matrix 488 / 1,080 (face-with-fixture complete: 208 pairs); A3 wedgeforce 206 / 240, r1_wedge 319 / 360; parent phase closed (64.8 %, level with r1_m3h).** Built by `scripts/v215b/page215b.py` (commit 8548510). Plan `PLAN_215B.md`; decisions `DECISIONS_215B.md`; parent phase `../cross_effector_wm_2_15/`. Records so far: ours215c 1080; ours215c_pom215 497; ours215c_wmonly 22; ours215c_wedgeforce 206; r1_wedge 319; ours215c_nowedge 90.
 
 ## Verdict
 _Written after the decisive experiments are seen (pending)._
@@ -15,12 +15,12 @@ _Written after the decisive experiments are seen (pending)._
 | contrast (same trials, valid for both) | all: n, Δ pp [95 %] | face strata Δ (n) | face with fixture Δ (n), discordant A/B, McNemar p | rates A / B on face-with-fixture |
 |---|---|---|---|---|
 | ours215c-r1_m3h | 927, +0.2 [-1.7, +2.2] | -0.9 (315) | -3.4 (207), 10/17, p = 0.2478 | 16.9 / 20.3 % |
-| ours215c_pom215-ours215c | 197, +3.5 [-1.9, +8.9] | +3.5 (197) | +3.5 (197), 18/11, p = 0.2649 | 19.8 / 16.2 % |
-| ours215c_pom215-r1_m3h | 200, -2.0 [-6.6, +2.6] | -2.0 (200) | -2.0 (200), 12/16, p = 0.5716 | 19.0 / 21.0 % |
+| ours215c_pom215-ours215c | 429, +0.9 [-1.6, +3.4] | +1.6 (246) | +2.9 (208), 18/12, p = 0.3616 | 18.8 / 15.9 % |
+| ours215c_pom215-r1_m3h | 431, +0.5 [-3.8, +4.3] | -0.8 (247) | -1.9 (211), 12/16, p = 0.5716 | 18.0 / 19.9 % |
 | ours215c_wmonly-ours215c | 22, +0.0 [+0.0, +0.0] | +0.0 (22) | +0.0 (22), 2/2, p = 1.0 | 18.2 / 18.2 % |
-| ours215c_wedgeforce-ours215c | 146, +2.7 [-2.0, +7.6] | +2.7 (146) | +6.6 (91), 10/4, p = 0.1796 | 22.0 / 15.4 % |
-| ours215c_wedgeforce-r1_m3h | 146, +1.4 [-1.7, +4.3] | +1.4 (146) | +0.0 (93), 6/6, p = 1.0 | 21.5 / 21.5 % |
-| r1_wedge-r1_m3h | 245, -2.9 [-5.4, -0.5] | -2.9 (245) | -4.3 (163), 8/15, p = 0.21 | 17.2 / 21.5 % |
+| ours215c_wedgeforce-ours215c | 182, +1.1 [-4.9, +6.4] | +1.1 (182) | +3.1 (127), 12/8, p = 0.5034 | 19.7 / 16.5 % |
+| ours215c_wedgeforce-r1_m3h | 185, +0.0 [-3.3, +3.2] | +0.0 (185) | -1.5 (132), 9/11, p = 0.8238 | 19.7 / 21.2 % |
+| r1_wedge-r1_m3h | 287, -2.1 [-4.2, +0.0] | -2.1 (287) | -2.9 (205), 12/18, p = 0.3616 | 19.0 / 21.9 % |
 | ours215c-ours215c_nowedge | 82, +1.2 [+0.0, +3.9] | +1.2 (82) | +1.9 (54), 4/3, p = 1.0 | 18.5 / 16.7 % |
 
 
