@@ -16,3 +16,4 @@
 - 12:15 user away for the afternoon: queue limits raised 8/2/2 → 10/3/3 (gate 8 GB free kept); new directions received (tool-geometry primitives, play→MPC gap, 3x3 mosaics) → PLAN_215B.md
 - 12:33 pom215 done (6 min); ours215c_pom215 face-with-fixture launched (3 units); main lowered to 7 units.
 - 13:08 A2 audit done (DECISIONS_215B 6); pom215 evaluation raised to 5 units (audit units freed).
+- 13:47 memory pressure (oomd killed one wedgeforce unit at 13:45): wmonly variant stopped at 22 records (null so far: 0.0 pp on 21 pairs); 18 units remain.
