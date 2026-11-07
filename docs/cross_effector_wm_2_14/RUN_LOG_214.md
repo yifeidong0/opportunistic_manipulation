@@ -55,3 +55,4 @@
 - 02:47 r1_m3h full matrix complete (DECISIONS 24): 621/957 = 64.9 %; paired vs ours210 on 935 valid trials +5.6 pp [+2.9, +7.9], discordant 102/50, McNemar p = 0.0000. OOD test 79/108.
 - 02:51 hourly: OOD test 87/108, the only running stage; everything else final and on the page (v2 published 00:35; final republish after the OOD result).
 - 03:08 OOD test final (DECISIONS 25: Gv's gain does not hold on unseen categories; G0c does). Verdict written; final figures, page, QA, assets, publish.
+- 03:09 artifact republished (version 3, final); all units stopped; phase closed.
