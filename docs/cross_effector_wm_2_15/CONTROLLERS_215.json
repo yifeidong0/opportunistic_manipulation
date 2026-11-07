@@ -90,5 +90,36 @@
   },
   "graph": null,
   "desc": "diagnostic: ours215c with a wedge-dominated pool (80 %) for support-face goals, no graph cache"
+ },
+ "_note4": "12:45 (Phase 2.15b, DECISIONS_215B 2): A1 variants. ours215c_pom215 = ours215c with the primitive outcome model retrained from scratch on the 2.15 play (results/phase_2_15/pom/p215); ours215c_wmonly = ours215c scored by the world model alone (w_wm 1.0, the Phase 2.8c outcome model's score weight 0).",
+ "ours215c_pom215": {
+  "base": "r1_m3h",
+  "wm": "results/phase_2_15/wm/w215c",
+  "value_path": "results/phase_2_15/value/v215",
+  "planner": {
+   "frac_wedge": 0.3,
+   "p_wedge": 0.3
+  },
+  "graph": {
+   "root": "results/phase_2_15/play/G0cw/s1",
+   "k": 6
+  },
+  "desc": "A1: ours215c with the outcome model retrained from scratch on the 2.15 play",
+  "om": "results/phase_2_15/pom/p215"
+ },
+ "ours215c_wmonly": {
+  "base": "r1_m3h",
+  "wm": "results/phase_2_15/wm/w215c",
+  "value_path": "results/phase_2_15/value/v215",
+  "planner": {
+   "frac_wedge": 0.3,
+   "p_wedge": 0.3,
+   "w_wm": 1.0
+  },
+  "graph": {
+   "root": "results/phase_2_15/play/G0cw/s1",
+   "k": 6
+  },
+  "desc": "A1 secondary: ours215c scored by the world model alone (w_wm 1.0)"
  }
 }

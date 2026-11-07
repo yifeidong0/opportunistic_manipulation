@@ -8,7 +8,7 @@ from math import comb
 from pathlib import Path
 
 import numpy as np
-ap = argparse.ArgumentParser(); ap.add_argument("--ctrls", nargs="+", default=["c10b_m0", "ours210", "r1_m3h", "ours215c", "ours215c_nowedge", "r1_wedge", "ours215c_wedgeforce", "ours215_w215a", "ours215_nowedge_w215a", "ours215_nograph"]); ap.add_argument("--pairs", nargs="+", default=["ours215c-r1_m3h", "ours215c-ours210", "ours215c-c10b_m0", "ours215c-ours215c_nowedge", "r1_wedge-r1_m3h", "ours215c_nowedge-r1_m3h", "ours215c-r1_wedge", "ours215c_wedgeforce-ours215c", "ours215c_wedgeforce-r1_m3h", "ours215_w215a-r1_m3h"]); ap.add_argument("--out", default="results/phase_2_15/bench.json"); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--ctrls", nargs="+", default=["c10b_m0", "ours210", "r1_m3h", "ours215c", "ours215c_nowedge", "r1_wedge", "ours215c_wedgeforce", "ours215c_pom215", "ours215c_wmonly", "ours215_w215a", "ours215_nowedge_w215a", "ours215_nograph"]); ap.add_argument("--pairs", nargs="+", default=["ours215c-r1_m3h", "ours215c-ours210", "ours215c-c10b_m0", "ours215c-ours215c_nowedge", "r1_wedge-r1_m3h", "ours215c_nowedge-r1_m3h", "ours215c-r1_wedge", "ours215c_wedgeforce-ours215c", "ours215c_wedgeforce-r1_m3h", "ours215c_pom215-ours215c", "ours215c_pom215-r1_m3h", "ours215c_wmonly-ours215c", "ours215_w215a-r1_m3h"]); ap.add_argument("--out", default="results/phase_2_15/bench.json"); a = ap.parse_args()
 
 M = json.load(open("docs/cross_effector_wm_2_11/MANIFEST_210B_official.json")); T = {t["id"]: t for c in M["cells"].values() for t in c["trials"]}
 

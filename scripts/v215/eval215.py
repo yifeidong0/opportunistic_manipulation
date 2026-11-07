@@ -22,6 +22,9 @@ def main():
         wm = load_any(spec["wm"]); C["checkpoint"] = spec["wm"]
     if spec.get("value_path") is not None:
         C["planner"]["value_path"] = spec["value_path"]
+    if spec.get("om"):
+        from opportunistic_play.models.pom28 import POM
+        pom = POM.load(spec["om"]); C["om"] = spec["om"]
     out = Path("results/phase_2_15/mpc") / a.ctrl / f"{a.manifest}_t{a.max_actions}"; out.mkdir(parents=True, exist_ok=True); used = []
     if spec.get("graph"):
         sys.path.insert(0, "scripts/v214"); from eval214 import wrap_replace
