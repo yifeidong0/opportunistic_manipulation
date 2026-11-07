@@ -1,6 +1,6 @@
 # Phase 2.15 results — environment-constraint tipping primitive and a from-scratch pipeline on the Phase 2.10b official benchmark
 
-Updated 2026-11-07 09:03 CET. **Status: PARTIAL — play done (H1 measured), models trained, benchmark running.** Built by `scripts/v215/page215.py` from `results/phase_2_15/summary_play.json`, `wm_err/ood.json`, `bench.json` (commit 387902c, design sha 5d587999c814). Plan: `PLAN_215.md`; decisions: `DECISIONS_215.md`; failures: `FAILURES_215.md`; handoff: `HANDOFF_215.md`. Benchmark progress: ours215: 57/1080 trials recorded; ours215_nowedge: 5/1080 trials recorded; ours215_nograph: 5/1080 trials recorded.
+Updated 2026-11-07 09:06 CET. **Status: PARTIAL — play done (H1 measured), models trained, benchmark running (63/1,080 trials recorded).** Built by `scripts/v215/page215.py` from `results/phase_2_15/summary_play.json`, `wm_err/ood.json`, `bench.json` (commit 53bc8fa, design sha 5d587999c814). Plan: `PLAN_215.md`; decisions: `DECISIONS_215.md`; failures: `FAILURES_215.md`; handoff: `HANDOFF_215.md`. Benchmark progress: ours215: 63/1080 trials recorded; ours215_nowedge: 7/1080 trials recorded; ours215_nograph: 6/1080 trials recorded.
 
 ## Verdict
 _Written after every result of the phase is seen (pending)._
@@ -68,7 +68,16 @@ Each world model is scored on its own validation split (different data), so this
 | v1 (Phase 2.10b) | 82,223 | 18,742 (pudding box, fish toothbrush holder, wood block, plant container) | 0.948 / 0.943 / 0.944 | 0.088 / 0.095 / 0.095 | 0.005 |
 
 ### Held-out world-model error (free-running, by what really happened)
-_Not available yet._
+Held-out set: uniform play of the nine Phase 2.14 unseen-category contexts (seed 1; never used for training by any model), 499 rollouts; combined error = rotation / 30° + position / 3 cm (the task tolerances); 'no motion' = predicting that the object stays. c5w is the world model behind the previous best controller; w215 is trained from scratch on the 2.15 play only.
+
+| class (n rollouts @30) | no motion: combined error @10 / @30 / @60 | c5w: combined error @10 / @30 / @60 | G0c214: combined error @10 / @30 / @60 | w215: combined error @10 / @30 / @60 |
+|---|---|---|---|---|
+| tipped (25) | 2.718 / 6.945 / nan | 1.295 / 2.818 / nan | 1.347 / 2.903 / nan | 1.629 / 4.279 / nan |
+| fell back (15) | 1.070 / 1.675 / nan | 0.908 / 1.311 / nan | 0.878 / 1.305 / nan | 0.794 / 1.380 / nan |
+| slid (160) | 1.300 / 2.423 / 2.446 | 0.433 / 1.016 / 1.616 | 0.428 / 0.967 / 1.550 | 0.494 / 1.071 / 1.708 |
+| stayed (95) | 0.360 / 0.390 / 0.374 | 0.237 / 0.533 / 0.891 | 0.230 / 0.477 / 0.801 | 0.285 / 0.615 / 1.011 |
+| fixture contact (31) | 1.174 / 2.430 / 1.752 | 0.424 / 1.022 / 1.034 | 0.436 / 0.987 / 0.963 | 0.601 / 1.552 / 2.065 |
+| all (295) | 1.107 / 2.113 / 1.518 | 0.454 / 1.028 / 1.377 | 0.451 / 0.990 / 1.279 | 0.524 / 1.211 / 1.481 |
 
 
 ## Experiment 3 — closed-loop success on the Phase 2.10b official benchmark (H2)
