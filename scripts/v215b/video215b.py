@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve(); sys.path.insert(0, str(HERE.parents[2] / "src")); _argv = list(sys.argv); sys.argv = [sys.argv[0]]
 spec = importlib.util.spec_from_file_location("video210b", HERE.parents[1] / "v210b" / "video210b.py"); v = importlib.util.module_from_spec(spec); spec.loader.exec_module(v); sys.argv = _argv
 v.SB = 210                                                                      # slimmer sidebar (was 300)
-GOAL = dict(yaw="turn about vertical", face="support-face change")
+GOAL = dict(yaw="yaw turn", face="face change")
 
 
 def tags(man, cell):
@@ -52,7 +52,7 @@ def slim_frame(self, k, fonts):
     can.paste(self.TH.draw(wxyz_to_R(L["q"][k]).as_matrix()), (x0 + 100, y)); y += 98
     cut = self.n - 1 > self.cap
     stx = ("SUCCESS" if ok_now else ("FAILURE" if (k >= self.n - 1 or (cut and k >= self.cap)) else "running")); scol = (90, 220, 120) if stx == "SUCCESS" else ((240, 110, 90) if stx == "FAILURE" else (220, 220, 220))
-    goal = (t["family"] + " · " + (GOAL.get(t.get("stratum"), "") or "move")) if t["family"] != "reposition" else "reposition"
+    goal = (("reorient" if t["family"] == "reorientation" else t["family"]) + " · " + (GOAL.get(t.get("stratum"), "") or "move")) if t["family"] != "reposition" else "reposition"
     lines = [(stx, scol, f1), (goal, (220, 220, 220), f2), (f"object: {v.short(t['asset'])}", (205, 205, 205), f2), (f"tool: {v.short(t['tool'])}", (205, 205, 205), f2)]
     for s in tags(self.man, (None, v.trial_of(self.man, r["id"])[1][1])):
         lines.append((s, (150, 190, 255) if "held-out" in s or "OOD" in s else (160, 160, 160), f2))

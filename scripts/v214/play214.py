@@ -39,11 +39,13 @@ from opportunistic_play.play.play29 import SAVE, atomic_savez
 # Phase 2.15 reuses this collector with its own design file (P214_DESIGN)
 D = json.load(open(os.environ.get("P214_DESIGN", "results/phase_2_14/DESIGN_214.json"))); P = D["play"]; PR = D["priority"]; flat_state, nest_state = play213.flat_state, play213.nest_state
 # Gn (brief: novelty-only archive control) = Gg priority with the tipping and fixture terms zeroed
-ARMS = ("U", "G0c", "Ua", "Gg", "Gn", "Gh", "Gt", "Gts", "Gt2", "Gt2s", "Gv", "Gvs", "Gf", "Gfs", "G0", "Uw", "Gvw", "G0cw"); ARCHIVE_ARMS = ("Ua", "Gg", "Gn", "Gh"); TRANSFER_ARMS = ("Gt", "Gts", "Gt2", "Gt2s"); CONT_ARMS = ("G0c", "Gt", "Gts", "Gt2", "Gt2s", "Gf", "Gfs", "G0", "G0cw")
+ARMS = ("U", "G0c", "Ua", "Gg", "Gn", "Gh", "Gt", "Gts", "Gt2", "Gt2s", "Gv", "Gvs", "Gf", "Gfs", "G0", "Uw", "Gvw", "G0cw", "G0cws"); ARCHIVE_ARMS = ("Ua", "Gg", "Gn", "Gh"); TRANSFER_ARMS = ("Gt", "Gts", "Gt2", "Gt2s"); CONT_ARMS = ("G0c", "Gt", "Gts", "Gt2", "Gt2s", "Gf", "Gfs", "G0", "G0cw", "G0cws")
 STATS_ARMS = ("Gv", "Gvs", "Gf", "Gfs", "Gvw")                                            # second transfer study: statistics of source graphs (graph214.stats)
 # Gh (user variant 17:40): G0c local chaining while a decision still finds a new node; otherwise jump to the best never-expanded archive entry (repeat penalty); TRANSFER_ARMS = ("Gt", "Gts"); CONT_ARMS = ("G0c", "Gt", "Gts", "G0")
-PARENT213 = dict(U="U", G0c="G0c", Ua="U", Gg="U", Gn="U", Gh="U", Gt="G0c", Gts="G0c", Gt2="G0c", Gt2s="G0c", Gv="G0c", Gvs="G0c", Gf="G0c", Gfs="G0c", G0="G0", Uw="U", Gvw="G0c", G0cw="G0c")
-WEDGE_ARMS = ("Uw", "Gvw", "G0cw")                                                        # Phase 2.15: wedge family in the proposal mixture (p_wedge)                              # which Phase 2.13 arm supplies pool / labelled set / continuation rule
+PARENT213 = dict(U="U", G0c="G0c", Ua="U", Gg="U", Gn="U", Gh="U", Gt="G0c", Gts="G0c", Gt2="G0c", Gt2s="G0c", Gv="G0c", Gvs="G0c", Gf="G0c", Gfs="G0c", G0="G0", Uw="U", Gvw="G0c", G0cw="G0c", G0cws="G0c")
+WEDGE_ARMS = ("Uw", "Gvw", "G0cw", "G0cws")
+# Phase 2.15b: scoop / lever family for thin-end tools (p_scoop of the pool), arm G0cws
+SCOOP_ARMS = ("G0cws",)                                                        # Phase 2.15: wedge family in the proposal mixture (p_wedge)                              # which Phase 2.13 arm supplies pool / labelled set / continuation rule
 
 
 def cont_value(x, visits):
@@ -91,6 +93,16 @@ class Collector214(play213.Collector213):
                     c = pl.gen.instantiate(m, th, source="wedge")
                     if c is not None:
                         wc.append(c)
+            if self.arm214 in SCOOP_ARMS and float(getattr(self.a, "p_scoop", 0.0)) > 0:
+                from opportunistic_play.play.wedge215 import scoop_theta
+                ns = int(round(float(self.a.p_scoop) * int(self.a.pool))); tries = 0; n0 = len(wc); n_th = 0
+                while len(wc) - n0 < ns and tries < 4 * ns:
+                    tries += 1; th = scoop_theta(pl.gen, m, rng)
+                    if th is not None:
+                        n_th += 1; c = pl.gen.instantiate(m, th, source="scoop")
+                        if c is not None:
+                            wc.append(c)
+                print(f"[scoop] thin_end={pl.gen._thin_end} tries {tries} thetas {n_th} instantiated {len(wc) - n0}", flush=True)
             out = wc + out
         if self.arm214 in ("Gf", "Gfs") and self.stats is not None:               # Gf: walk the proposals whose family is useful in this state class first (weights logged)
             w = [self.stats.f(self._node, c["meta"].get("source")) for c in out]; order = np.argsort(-(np.asarray(w) + 0.05 * rng.random(len(out)))); out = [out[int(i)] for i in order]
@@ -245,8 +257,8 @@ def load_library(lib_dir, sources, ctx, shuffle, seed):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--arm", required=True, choices=ARMS); ap.add_argument("--ctx", required=True); ap.add_argument("--seed", type=int, required=True); ap.add_argument("--budget", type=int, default=None); ap.add_argument("--out", required=True)
     ap.add_argument("--library", default=None); ap.add_argument("--sources", nargs="*", default=[]); ap.add_argument("--window", type=int, default=600, help="Gt/Gts: charged ticks of the cold-start window"); ap.add_argument("--rank", default="predictor", choices=["predictor", "descriptor"])
-    ap.add_argument("--source-filter", default="all", choices=["all", "same_object", "same_tool"], help="Gt2: keep only sources sharing the destination's object (or tool)"); ap.add_argument("--predictor", default="results/phase_2_14/transfer/predictor.json"); ap.add_argument("--max-scenes", type=int, default=None); ap.add_argument("--decisions", type=int, default=None); ap.add_argument("--scene-limit", type=float, default=None); ap.add_argument("--p-wedge", type=float, default=0.4, help="Uw / Gvw: share of proposals drawn from the wedge family when a fixture is within reach"); x = ap.parse_args()
-    ctx = D["contexts"][x.ctx]; budget = x.budget or ctx["budget"]; a = play_args(ctx["object"], ctx["tool"], "A", x.seed); a.select = "uniform"; a.fixtures = "train"; a.p_wedge = float(x.p_wedge); a.decisions = int(x.decisions or P["decisions"]); a.scene_limit = float(x.scene_limit or P["scene_limit"]); max_scenes = int(x.max_scenes or P["max_scenes"])
+    ap.add_argument("--source-filter", default="all", choices=["all", "same_object", "same_tool"], help="Gt2: keep only sources sharing the destination's object (or tool)"); ap.add_argument("--predictor", default="results/phase_2_14/transfer/predictor.json"); ap.add_argument("--max-scenes", type=int, default=None); ap.add_argument("--decisions", type=int, default=None); ap.add_argument("--scene-limit", type=float, default=None); ap.add_argument("--p-wedge", type=float, default=0.4, help="Uw / Gvw: share of proposals drawn from the wedge family when a fixture is within reach"); ap.add_argument("--p-scoop", type=float, default=0.0, help="G0cws: share of the pool drawn from the scoop / lever family (thin-end tools, fixture within reach)"); x = ap.parse_args()
+    ctx = D["contexts"][x.ctx]; budget = x.budget or ctx["budget"]; a = play_args(ctx["object"], ctx["tool"], "A", x.seed); a.select = "uniform"; a.fixtures = "train"; a.p_wedge = float(x.p_wedge); a.p_scoop = float(x.p_scoop); a.decisions = int(x.decisions or P["decisions"]); a.scene_limit = float(x.scene_limit or P["scene_limit"]); max_scenes = int(x.max_scenes or P["max_scenes"])
     split = json.loads(play213.split_file().read_text()); out = Path(x.out); out.mkdir(parents=True, exist_ok=True); f = out / "index.json"; tel = Telemetry(out / "resource_log.csv", f"{x.arm}/s{x.seed}/{x.ctx}")
     lib, used, pred, stats = None, [], None, None
     srcs = [s_ for s_ in x.sources if s_ != x.ctx and (x.source_filter == "all" or (x.source_filter == "same_object" and D["contexts"][s_]["object"] == ctx["object"]) or (x.source_filter == "same_tool" and D["contexts"][s_]["tool"] == ctx["tool"]))]

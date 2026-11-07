@@ -1,0 +1,1 @@
+p215bs_G0cws_t05-008_pudding_bo-ii_b 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json P214_DESIGN=results/phase_2_15/DESIGN_215.json PYTHONPATH=src python scripts/v214/play214.py --arm G0cws --ctx t05-008_pudding_bo-ii --seed 98 --budget 2000 --max-scenes 2 --p-wedge 0.2 --p-scoop 0.5 --out results/phase_2_15b/smoke/G0cws/s98/t05-008_pudding_bo-ii

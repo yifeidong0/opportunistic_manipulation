@@ -67,3 +67,68 @@ def wedge_pool(gen, m, rng, n, R_goal=None):
         if th is not None:
             out.append(th)
     return out
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+# Phase 2.15b scoop / lever family (user direction 2026-11-07 12:10: "a spoon or a fork can scoop the object against the fixture"). Indicated from the
+# tool's geometry, never from its name: a thin end (tip cross-section min extent <= 2.0 cm over the last 3 cm, protrusion >= 6 cm; tooldesc215b.py)
+# can reach the lowest part of the object's side next to the table. With the object against a fixture (the fixture blocks its far bottom edge), the
+# tool contacts the near face LOW (height fraction 0.03-0.25) and follows an arc about the fixture-edge axis: the near bottom edge is lifted, the
+# object pivots over its far bottom edge (a lever with the fixture as fulcrum). Stage scoop_push closes the gap first (low push toward the fixture).
+SCOOP_TIP_CM = 2.0; SCOOP_PROTRUSION_CM = 6.0
+
+
+def thin_end(gen):
+    """Tool eligibility from collision geometry (cached on the generator)."""
+    if getattr(gen, "_thin_end", None) is None:
+        g = gen.g; B = np.asarray(g.body, float)
+        if len(B) == 0:
+            gen._thin_end = False
+        else:
+            z = B[:, 2]; tip = B[z > z.max() - 0.03]; ext = np.ptp(tip[:, :2], 0) if len(tip) else np.array([1.0, 1.0])
+            gen._thin_end = bool(ext.min() <= SCOOP_TIP_CM / 100 + 1e-4 and float(g.protrusion) >= SCOOP_PROTRUSION_CM / 100); gen._tip_half = 0.5 * float(ext.min())
+    return gen._thin_end
+
+
+def scoop_theta(gen, m, rng, depth=None, stage=None):
+    """One scoop theta (body frame) or None: thin-end tools only, fixture within 25 cm."""
+    if not thin_end(gen):
+        return None
+    d, dist = fixture_dir(gen, m["p"])
+    if d is None or dist > 0.25:
+        return None
+    Rc = wxyz_to_R(m["q"]); p = np.asarray(m["p"], float); obj = gen.obj; P, N = obj.surface_p, obj.surface_n; Nw = Rc.apply(N); Pw = Rc.apply(P) + p
+    z0 = Pw[:, 2].min(); H = float(np.ptp(Pw[:, 2])); hfrac = (Pw[:, 2] - z0) / max(H, 1e-6); away = (Nw @ d) < -0.3
+    tipf = next((f["name"] for f in gen.g.faces if f["name"] in ("tip", "end")), None)
+    stage = stage or ("arc" if dist < TOUCH else "push"); depth = float(rng.uniform(0.0, 1.0)) if depth is None else float(depth)
+    # lowest contact the tool can make without its body entering the table: the tip's half thickness plus a margin (collision hulls are convex, so a
+    # spoon's bowl is a 2 cm slab; the family then lifts by friction at the lowest feasible height rather than by hooking under the edge)
+    h_min = (gen._tip_half + 0.006) / max(H, 1e-6); low = np.where(away & (hfrac > h_min) & (hfrac < h_min + 0.2) & (np.abs(Nw[:, 2]) < 0.6))[0]
+    if len(low) == 0:
+        low = np.where(away & (hfrac > h_min) & (hfrac < h_min + 0.35) & (np.abs(Nw[:, 2]) < 0.8))[0]
+    if len(low) == 0:
+        return None
+    if stage == "push":
+        i = int(rng.choice(low)); n_b = N[i]; a_b = -n_b; v_b = Rc.inv().apply(d); L = float(np.clip(dist + 0.03, 0.03, 0.22))
+        return dict(s=P[i].copy(), a=a_b, v=v_b, L=L, delta=float(rng.uniform(0.004, 0.015)), ms=float(rng.choice([0.4, 0.6])), w=np.array([0, 0, 1.0]), phi=0.0, v2=None, L2=0.0, leg2="none", s2=None, psi=float(rng.uniform(-np.pi, np.pi)), face=tipf, wedge="scoop_push", wedge_h=float(hfrac[i]), wedge_depth=depth)
+    from opportunistic_play.play.arc import arc_theta, contacts, pivot_for
+    u_w = np.cross(d, [0, 0, 1.0]); u_w = u_w / max(np.linalg.norm(u_w), 1e-9); q_w = pivot_for(obj, Rc, p, u_w, step=gen.step); com = Rc.apply(np.asarray(obj.hull.center_mass, float)) + p
+    if float(np.dot(np.cross(u_w, com - q_w), d)) < 0:
+        u_w = -u_w
+    Phi = np.radians(30.0 + 70.0 * depth); idx, Vh = contacts(obj, Rc, p, q_w, u_w, rng, n=8); lowset = set(int(x) for x in low)
+    cand = [i for i in idx if int(i) in lowset] or [int(x) for x in rng.choice(low, size=min(4, len(low)), replace=False)]
+    i = int(cand[int(rng.integers(len(cand)))])
+    try:
+        th = arc_theta(obj, Rc, p, q_w, u_w, Phi, i, Vh, rng)
+    except Exception:
+        return None
+    th.update(wedge="scoop_arc", wedge_h=float(hfrac[i]), wedge_depth=depth, L2=0.0, leg2="none", s2=None, psi=float(rng.uniform(-np.pi, np.pi)), face=tipf); return th
+
+
+def scoop_pool(gen, m, rng, n):
+    out = []; tries = 0
+    while len(out) < n and tries < 4 * n:
+        tries += 1; th = scoop_theta(gen, m, rng)
+        if th is not None:
+            out.append(th)
+    return out
