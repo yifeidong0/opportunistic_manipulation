@@ -49,3 +49,4 @@
 - 00:19 MPC ablations complete (DECISIONS 20: all null); r1_m3h full matrix raised to 8 units (421 trials left).
 - 00:35 artifact published (version 1, partial): https://claude.ai/artifact/U9Epd6KJiTvW7DgePmpWTi (27 supporting files in two publishes).
 - 00:59 hourly: Gv 53 / Gvs 54 of 54; side-filter face batch 96/360 (86 overlapping valid pairs: 20 vs 20 successes, discordant 5 / 5 — no effect so far); r1_m3h full matrix 762/1,080; 17 units, load 17, slice 10.5 GB. Artifact v2 (partial) published.
+- 01:02 Gv confirmation final (DECISIONS 21): Gv − G0c +1.56 nodes [+0.26, +2.89], +4.9 face changes [+1.8, +8.1]; Gv − Gvs +2.6 nodes; kept.

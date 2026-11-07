@@ -1,6 +1,6 @@
 # Phase 2.14 results — global frontier archive, cold-start transfer, matched play → world model → graph-MPC
 
-Updated 2026-11-07 00:19 CET. **Status: PARTIAL — all planned experiments final except the Gv confirmation (≈ 01:00); old-benchmark push running (updated 00:19).** Built by `scripts/v214/page214.py` from `results/phase_2_14/summary_*.json`, `mpc_summary.json`, `wm_err/ood.json` (commit afae636, design sha 754e143554f9). Method: `METHOD_214.md`; decisions: `DECISIONS_214.md`; failures: `FAILURES_214.md`; handoff: `HANDOFF_214.md`.
+Updated 2026-11-07 01:02 CET. **Status: PARTIAL — every planned experiment final; old-benchmark push running (updated 01:02).** Built by `scripts/v214/page214.py` from `results/phase_2_14/summary_*.json`, `mpc_summary.json`, `wm_err/ood.json` (commit 4853d75, design sha 754e143554f9). Method: `METHOD_214.md`; decisions: `DECISIONS_214.md`; failures: `FAILURES_214.md`; handoff: `HANDOFF_214.md`.
 
 ## Verdict
 _Written after every result of the phase is seen (pending)._
@@ -130,7 +130,22 @@ Three directions, each with a shuffled control: **Gv** replaces the hand-written
 ![conf2](../../results/phase_2_14/figures/conf2.png)
 
 ### Confirmation of the kept statistics-transfer arm
-_Not available yet._
+Seeds never used for any decision; G0c and U re-run on the same seeds under identical conditions.
+
+| arm | sessions (partial) | charged ticks | branches | distinct nodes (mean) | transitions (mean) | node-curve AUC | tool-induced settled face changes (sessions ≥ 1) | with fixture contact | flat → standing/edge | standing conversion | archive restores (in budget) | scenes wall-cut |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| U · uniform play | 54 (0) | 648,000 | 12,136 | 20.96 | 16.54 | 11.089 | 447 (43/54) | 171 | 83 | 0.207 | 0 | 0/381 |
+| G0c · local continuation rule (Phase 2.13 kept method) | 54 (0) | 648,000 | 11,521 | 23.17 | 18.91 | 11.919 | 649 (43/54) | 321 | 66 | 0.181 | 0 | 0/312 |
+| Gv · state-value transfer in the continuation rule | 54 (0) | 648,000 | 12,153 | 24.72 | 19.69 | 12.37 | 914 (44/54) | 370 | 95 | 0.203 | 0 | 0/376 |
+| Gvs · Gv with shuffled classes (control) | 54 (0) | 648,000 | 12,283 | 22.13 | 18.02 | 11.607 | 583 (47/54) | 178 | 125 | 0.215 | 0 | 0/373 |
+
+| contrast (paired by context × seed, cluster bootstrap, 95 %) | n | Δ distinct nodes | Δ transitions | Δ node AUC | Δ nodes @5 % | @10 % | @20 % | @50 % | Δ face changes | wins/ties/losses | Δ fixture-assisted | Δ flat→standing | Δ ticks to 80 % of U's nodes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Gv-G0c | 54 | +1.56 [+0.26, +2.89] (n = 54) | +0.78 [-1.24, +2.93] (n = 54) | +0.45 [-0.07, +0.99] (n = 54) | -0.06 [-0.20, +0.09] (n = 54) | -0.06 [-0.57, +0.50] (n = 54) | +0.39 [-0.35, +1.22] (n = 54) | +0.43 [-0.80, +1.76] (n = 54) | +4.91 [+1.81, +8.09] (n = 54) | 30/10/14 | +0.91 [-1.07, +3.02] (n = 54) | +0.54 [-0.33, +1.57] (n = 54) | +177.78 [-644.44, +1000.00] (n = 54) |
+| Gv-Gvs | 54 | +2.59 [+1.02, +4.22] (n = 54) | +1.67 [+0.00, +3.33] (n = 54) | +0.76 [+0.06, +1.47] (n = 54) | -0.06 [-0.28, +0.15] (n = 54) | -0.04 [-0.33, +0.26] (n = 54) | +0.33 [-0.37, +1.04] (n = 54) | +0.98 [-0.63, +2.63] (n = 54) | +6.13 [+2.69, +9.43] (n = 54) | 31/10/13 | +3.56 [+1.48, +5.83] (n = 54) | -0.56 [-1.65, +0.44] (n = 54) | -555.56 [-1511.11, +422.22] (n = 54) |
+| Gvs-G0c | 54 | -1.04 [-2.67, +0.59] (n = 54) | -0.89 [-2.93, +1.06] (n = 54) | -0.31 [-1.00, +0.43] (n = 54) | +0.00 [-0.24, +0.28] (n = 54) | -0.02 [-0.59, +0.65] (n = 54) | +0.06 [-0.96, +1.19] (n = 54) | -0.56 [-2.02, +1.00] (n = 54) | -1.22 [-3.46, +1.09] (n = 54) | 19/10/25 | -2.65 [-4.17, -1.11] (n = 54) | +1.09 [-0.02, +2.35] (n = 54) | +733.33 [-155.56, +1577.78] (n = 54) |
+| G0c-U | 54 | +2.20 [+0.63, +3.78] (n = 54) | +2.37 [+0.61, +4.26] (n = 54) | +0.83 [+0.10, +1.57] (n = 54) | +0.02 [-0.46, +0.48] (n = 54) | +0.48 [-0.28, +1.22] (n = 54) | +0.57 [-0.44, +1.59] (n = 54) | +0.87 [-0.72, +2.33] (n = 54) | +3.74 [+1.31, +6.32] (n = 54) | 29/11/14 | +2.78 [+1.07, +4.57] (n = 54) | -0.32 [-1.13, +0.41] (n = 54) | -1311.11 [-2289.44, -355.56] (n = 54) |
+| Gv-U | 54 | +3.76 [+2.31, +5.26] (n = 54) | +3.15 [+1.50, +5.00] (n = 54) | +1.28 [+0.64, +1.94] (n = 54) | -0.04 [-0.43, +0.33] (n = 54) | +0.43 [-0.22, +1.04] (n = 54) | +0.96 [+0.09, +1.85] (n = 54) | +1.30 [-0.13, +2.74] (n = 54) | +8.65 [+5.30, +12.22] (n = 54) | 35/8/11 | +3.69 [+1.81, +5.87] (n = 54) | +0.22 [-0.70, +1.19] (n = 54) | -1133.33 [-2244.44, -88.89] (n = 54) |
 
 
 ## Experiment 3 — matched play data → world model → graph cache → MPC
