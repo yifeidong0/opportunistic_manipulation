@@ -1,6 +1,6 @@
 # Phase 2.15 results — environment-constraint tipping primitive and a from-scratch pipeline on the Phase 2.10b official benchmark
 
-Updated 2026-11-07 09:16 CET. **Status: PARTIAL — play done (H1), models trained, benchmark running (89/1,080 main trials recorded).** Built by `scripts/v215/page215.py` from `results/phase_2_15/summary_play.json`, `wm_err/ood.json`, `bench.json` (commit dd7affc, design sha 5d587999c814). Plan: `PLAN_215.md`; decisions: `DECISIONS_215.md`; failures: `FAILURES_215.md`; handoff: `HANDOFF_215.md`. Benchmark progress: ours215: 89/1080 trials recorded; ours215_nowedge: 15/1080 trials recorded; ours215_nograph: 7/1080 trials recorded; r1_wedge: 8/1080 trials recorded.
+Updated 2026-11-07 10:06 CET. **Status: PARTIAL — play done (H1), models trained (switched to w215c, DECISIONS 8), benchmark restarted 10:05.** Built by `scripts/v215/page215.py` from `results/phase_2_15/summary_play.json`, `wm_err/ood.json`, `bench.json` (commit 5f55ec0, design sha 5d587999c814). Plan: `PLAN_215.md`; decisions: `DECISIONS_215.md`; failures: `FAILURES_215.md`; handoff: `HANDOFF_215.md`. Benchmark progress: ours215c: 2/1080 trials recorded; ours215c_nowedge: 2/1080 trials recorded; r1_wedge: 33/1080 trials recorded.
 
 ## Verdict
 _Written after every result of the phase is seen (pending)._
@@ -68,16 +68,16 @@ Each world model is scored on its own validation split (different data), so this
 | v1 (Phase 2.10b) | 82,223 | 18,742 (pudding box, fish toothbrush holder, wood block, plant container) | 0.948 / 0.943 / 0.944 | 0.088 / 0.095 / 0.095 | 0.005 |
 
 ### Held-out world-model error (free-running, by what really happened)
-Held-out set: uniform play of the nine Phase 2.14 unseen-category contexts (seed 1; never used for training by any model), 499 rollouts; combined error = rotation / 30° + position / 3 cm (the task tolerances); 'no motion' = predicting that the object stays. c5w is the world model behind the previous best controller; w215 is trained from scratch on the 2.15 play only.
+Held-out set: uniform play of the nine Phase 2.14 unseen-category contexts (seed 1; never used for training by any model), 499 rollouts; combined error = rotation / 30° + position / 3 cm (the task tolerances); 'no motion' = predicting that the object stays. c5w is the world model behind the previous best controller's family (the controller itself uses c10b, a 2.10b fine-tune of it); w215 is trained from scratch on the 2.15 play only (6,000 steps) and w215c is the same run continued for 6,000 more steps (the model of the main controller after the switch of DECISIONS 8). G0c214 (Phase 2.14's fine-tune) is in `wm_err/ood.json`.
 
-| class (n rollouts @30) | no motion: combined error @10 / @30 / @60 | c5w: combined error @10 / @30 / @60 | G0c214: combined error @10 / @30 / @60 | w215: combined error @10 / @30 / @60 |
+| class (n rollouts @30) | no motion: combined error @10 / @30 / @60 | c5w: combined error @10 / @30 / @60 | w215: combined error @10 / @30 / @60 | w215c: combined error @10 / @30 / @60 |
 |---|---|---|---|---|
-| tipped (25) | 2.718 / 6.945 / nan | 1.295 / 2.818 / nan | 1.347 / 2.903 / nan | 1.629 / 4.279 / nan |
-| fell back (15) | 1.070 / 1.675 / nan | 0.908 / 1.311 / nan | 0.878 / 1.305 / nan | 0.794 / 1.380 / nan |
-| slid (160) | 1.300 / 2.423 / 2.446 | 0.433 / 1.016 / 1.616 | 0.428 / 0.967 / 1.550 | 0.494 / 1.071 / 1.708 |
-| stayed (95) | 0.360 / 0.390 / 0.374 | 0.237 / 0.533 / 0.891 | 0.230 / 0.477 / 0.801 | 0.285 / 0.615 / 1.011 |
-| fixture contact (31) | 1.174 / 2.430 / 1.752 | 0.424 / 1.022 / 1.034 | 0.436 / 0.987 / 0.963 | 0.601 / 1.552 / 2.065 |
-| all (295) | 1.107 / 2.113 / 1.518 | 0.454 / 1.028 / 1.377 | 0.451 / 0.990 / 1.279 | 0.524 / 1.211 / 1.481 |
+| tipped (25) | 2.718 / 6.945 / nan | 1.295 / 2.818 / nan | 1.629 / 4.279 / nan | 1.511 / 3.312 / nan |
+| fell back (15) | 1.070 / 1.675 / nan | 0.908 / 1.311 / nan | 0.794 / 1.380 / nan | 0.835 / 1.418 / nan |
+| slid (160) | 1.300 / 2.423 / 2.446 | 0.433 / 1.016 / 1.616 | 0.494 / 1.071 / 1.708 | 0.458 / 0.998 / 1.598 |
+| stayed (95) | 0.360 / 0.390 / 0.374 | 0.237 / 0.533 / 0.891 | 0.285 / 0.615 / 1.011 | 0.253 / 0.588 / 0.906 |
+| fixture contact (31) | 1.174 / 2.430 / 1.752 | 0.424 / 1.022 / 1.034 | 0.601 / 1.552 / 2.065 | 0.570 / 1.401 / 1.793 |
+| all (295) | 1.107 / 2.113 / 1.518 | 0.454 / 1.028 / 1.377 | 0.524 / 1.211 / 1.481 | 0.486 / 1.083 / 1.352 |
 
 
 ## Experiment 3 — closed-loop success on the Phase 2.10b official benchmark (H2)
@@ -86,21 +86,21 @@ Held-out set: uniform play of the nine Phase 2.14 unseen-category contexts (seed
 | c10b_m0 · frozen Phase 2.10b controller (previous models) | 955 | 566/955 (59.3 %) | 156/175 (89.1 %) | 48/177 (27.1 %) | 261/300 (87.0 %) | 93/153 (60.8 %) | 8/150 (5.3 %) | 374/640 (58.4 %) | 192/315 (61.0 %) |
 | ours210 · frozen Phase 2.10 controller (2.10b protocol) | 955 | 571/955 (59.8 %) | 166/177 (93.8 %) | 50/177 (28.2 %) | 262/298 (87.9 %) | 85/153 (55.6 %) | 8/150 (5.3 %) | 379/641 (59.1 %) | 192/314 (61.2 %) |
 | r1_m3h · previous models + value pre-rank + hold (best previous, 64.9 %) | 957 | 621/957 (64.9 %) | 160/176 (90.9 %) | 54/176 (30.7 %) | 287/300 (95.7 %) | 106/152 (69.7 %) | 14/153 (9.2 %) | 415/640 (64.8 %) | 206/317 (65.0 %) |
-| ours215 · from-scratch world model + V + wedge family + graph cache (this phase) | 72 | 55/72 (76.4 %) | 15/16 (93.8 %) | 5/14 (35.7 %) | 25/25 (100.0 %) | 9/9 (100.0 %) | 1/8 (12.5 %) | 1/1 (100.0 %) | 54/71 (76.1 %) |
-| ablation · ours215 without the wedge family | 11 | 3/11 (27.3 %) | — | 3/11 (27.3 %) | — | — | — | — | 3/11 (27.3 %) |
+| ours215 · from-scratch world model + V + wedge family + graph cache (this phase) | 146 | 105/146 (71.9 %) | 26/27 (96.3 %) | 7/29 (24.1 %) | 48/49 (98.0 %) | 21/23 (91.3 %) | 3/18 (16.7 %) | 48/64 (75.0 %) | 57/82 (69.5 %) |
+| ablation · ours215 without the wedge family | 24 | 6/24 (25.0 %) | — | 5/15 (33.3 %) | — | — | 1/9 (11.1 %) | — | 6/24 (25.0 %) |
 | ablation · ours215 without the graph cache | 6 | 2/6 (33.3 %) | — | 2/6 (33.3 %) | — | — | — | — | 2/6 (33.3 %) |
-| ablation · previous models + wedge family only | 5 | 4/5 (80.0 %) | — | 4/5 (80.0 %) | — | — | — | — | 4/5 (80.0 %) |
+| ablation · previous models + wedge family only | 19 | 6/19 (31.6 %) | — | 6/15 (40.0 %) | — | — | 0/4 (0.0 %) | — | 6/19 (31.6 %) |
 
 **Paired contrasts** (a trial counts when both controllers ran it validly; the previous controllers' records are the Phase 2.10b / 2.14 ones on the same manifest):
 
 | contrast (same trials, valid for both) | n | Δ success (pp, cluster bootstrap by context) | discordant (A only / B only) | McNemar p | rates A / B | face strata Δ (n) | repose Δ (n) | with fixture Δ (n) | without fixture Δ (n) |
 |---|---|---|---|---|---|---|---|---|---|
-| ours215-r1_m3h | 71 | +5.6 pp [+0.0, +5.7] | 7 / 3 | 0.3438 | 77.5 / 71.8 | +0.0 (21) | +6.2 (16) | — | +5.7 (70) |
-| ours215-ours210 | 70 | +0.0 pp [+0.0, +0.0] | 4 / 4 | 1.0 | 75.7 / 75.7 | -13.6 (22) | +11.8 (17) | — | +0.0 (69) |
-| ours215-ours215_nowedge | 10 | +0.0 pp [+0.0, +0.0] | 0 / 0 | 1.0 | 30.0 / 30.0 | +0.0 (10) | — | — | +0.0 (10) |
-| ours215-ours215_nograph | 5 | -20.0 pp [-20.0, -20.0] | 0 / 1 | 1.0 | 20.0 / 40.0 | -20.0 (5) | — | — | -20.0 (5) |
-| r1_wedge-r1_m3h | 5 | +0.0 pp [+0.0, +0.0] | 0 / 0 | 1.0 | 80.0 / 80.0 | +0.0 (5) | — | — | +0.0 (5) |
-| ours215_nowedge-r1_m3h | 11 | -18.2 pp [-18.2, -18.2] | 1 / 3 | 0.625 | 27.3 / 45.5 | -18.2 (11) | — | — | -18.2 (11) |
+| ours215-r1_m3h | 143 | +3.5 pp [+0.0, +6.2] | 12 / 7 | 0.3593 | 72.7 / 69.2 | -2.2 (45) | +10.3 (39) | +0.0 (62) | +6.2 (81) |
+| ours215-ours210 | 141 | +2.1 pp [+0.0, +3.3] | 11 / 8 | 0.6476 | 72.3 / 70.2 | -11.1 (45) | +15.0 (40) | +3.2 (62) | +1.3 (79) |
+| ours215-ours215_nowedge | 24 | +0.0 pp [+0.0, +0.0] | 0 / 0 | 1.0 | 25.0 / 25.0 | +0.0 (24) | +0.0 (9) | — | +0.0 (24) |
+| ours215-ours215_nograph | 6 | -16.7 pp [-16.7, -16.7] | 0 / 1 | 1.0 | 16.7 / 33.3 | -16.7 (6) | — | — | -16.7 (6) |
+| r1_wedge-r1_m3h | 19 | +0.0 pp [+0.0, +0.0] | 0 / 0 | 1.0 | 31.6 / 31.6 | +0.0 (19) | +0.0 (4) | — | +0.0 (19) |
+| ours215_nowedge-r1_m3h | 23 | +0.0 pp [+0.0, +0.0] | 3 / 3 | 1.0 | 26.1 / 26.1 | +0.0 (23) | +12.5 (8) | — | +0.0 (23) |
 
 
 ## Failures and limitations

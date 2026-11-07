@@ -98,7 +98,7 @@ def smoke_table():
 
 
 def wm_table():
-    W = load("results/phase_2_15/wm_err/ood.json")
+    W = load("results/phase_2_15/wm_err/ood_w215c.json") or load("results/phase_2_15/wm_err/ood.json")
     if not W:
         return "_Not available yet._\n"
     T = W["table"]; models = [m for m in T]; classes = [c for c in ("tipped", "fell back", "slid", "stayed", "fixture contact", "all") if c in T[models[-1]]]
@@ -106,7 +106,7 @@ def wm_table():
     for c in classes:
         n = T[models[-1]][c].get("30", {}).get("n", "")
         rows.append(f"| {c} ({n}) | " + " | ".join(" / ".join(f"{T[m].get(c, {}).get(str(t), {}).get('comb_mean', float('nan')):.3f}" for t in (10, 30, 60)) for m in models) + " |")
-    return f"Held-out set: uniform play of the nine Phase 2.14 unseen-category contexts (seed 1; never used for training by any model), {W.get('rollouts')} rollouts; combined error = rotation / 30° + position / 3 cm (the task tolerances); 'no motion' = predicting that the object stays. c5w is the world model behind the previous best controller; w215 is trained from scratch on the 2.15 play only.\n\n" + "\n".join(rows) + "\n"
+    return f"Held-out set: uniform play of the nine Phase 2.14 unseen-category contexts (seed 1; never used for training by any model), {W.get('rollouts')} rollouts; combined error = rotation / 30° + position / 3 cm (the task tolerances); 'no motion' = predicting that the object stays. c5w is the world model behind the previous best controller's family (the controller itself uses c10b, a 2.10b fine-tune of it); w215 is trained from scratch on the 2.15 play only (6,000 steps) and w215c is the same run continued for 6,000 more steps (the model of the main controller after the switch of DECISIONS 8). G0c214 (Phase 2.14's fine-tune) is in `wm_err/ood.json`.\n\n" + "\n".join(rows) + "\n"
 
 
 def wm_train_table():
