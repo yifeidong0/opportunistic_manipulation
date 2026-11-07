@@ -40,7 +40,8 @@ def a_table():
         if not v:
             continue
         d = v["delta_pp"]; ff = v.get("face_fixture"); fa = v.get("face")
-        rows.append(f"| {k} | {v['n']}, {d[0]:+.1f} [{d[1]:+.1f}, {d[2]:+.1f}] | {(f'{fa['delta_pp']:+.1f} ({fa['n']})' if fa else '—')} | {(f'{ff['delta_pp']:+.1f} ({ff['n']}), {ff['discordant'][0]}/{ff['discordant'][1]}, p = {ff['mcnemar_p']}' if ff else '—')} | {(f'{100 * ff['rates'][0]:.1f} / {100 * ff['rates'][1]:.1f} %' if ff else '—')} |")
+        s_fa = ("%+.1f (%d)" % (fa["delta_pp"], fa["n"])) if fa else "—"; s_ff = ("%+.1f (%d), %d/%d, p = %s" % (ff["delta_pp"], ff["n"], ff["discordant"][0], ff["discordant"][1], ff["mcnemar_p"])) if ff else "—"; s_r = ("%.1f / %.1f %%" % (100 * ff["rates"][0], 100 * ff["rates"][1])) if ff else "—"
+        rows.append(f"| {k} | {v['n']}, {d[0]:+.1f} [{d[1]:+.1f}, {d[2]:+.1f}] | {s_fa} | {s_ff} | {s_r} |")
     return "\n".join(rows) + "\n"
 
 
@@ -75,7 +76,7 @@ def smoke_table():
             continue
         I = json.loads(Path(f"{d}/index.json").read_text()); G = json.loads(Path(f"{d}/graph.json").read_text()) if Path(f"{d}/graph.json").exists() else dict(edges=[]); E = G["edges"]
         sc = [e for e in E if str(e["family"]).startswith("wedge_scoop")]; w = [e for e in E if str(e["family"]).startswith("wedge") and not str(e["family"]).startswith("wedge_scoop")]; f = lambda L, k: sum(bool(e["labels"][k]) for e in L)
-        rows.append(f"| {Path(d).name} | {I['status']} | {sum(s['stat']['decisions'] for s in I['scenes'])} | {', '.join(f'{k} {v}' for k, v in Counter(e['family'] for e in E).most_common(5))} | {len(sc)}: {f(sc, 'tip_onset')} / {f(sc, 'face_change')} / {f(sc, 'env')} | {', '.join(str(round(e.get('tilt_peak', 0))) for e in sc[:10])} | {len(w)}: {f(w, 'onsets') if False else f(w, 'tip_onset')} / {f(w, 'face_change')} |")
+        rows.append(f"| {Path(d).name} | {I['status']} | {sum(s['stat']['decisions'] for s in I['scenes'])} | {', '.join(f'{k} {v}' for k, v in Counter(e['family'] for e in E).most_common(5))} | {len(sc)}: {f(sc, 'tip_onset')} / {f(sc, 'face_change')} / {f(sc, 'env')} | {', '.join(str(round(e.get('tilt_peak', 0))) for e in sc[:10])} | {len(w)}: {f(w, 'tip_onset')} / {f(w, 'face_change')} |")
     return "\n".join(rows) + "\n" if len(rows) > 2 else "_Not available yet._\n"
 
 
