@@ -16,7 +16,7 @@ from scipy.spatial.transform import Rotation as R
 
 from opportunistic_play.common import wxyz_to_R
 
-TOUCH = 0.012                                                                  # m: below this gap the object is treated as against the fixture
+TOUCH = 0.04                                                                   # m: below this gap the arc stage is drawn (the first part of the arc closes the gap)
 
 
 def fixture_dir(gen, p):
@@ -24,7 +24,7 @@ def fixture_dir(gen, p):
     return (None, None) if d is None else (np.asarray(d, float), float(dist))
 
 
-def wedge_theta(gen, m, rng, depth=None, stage=None):
+def wedge_theta(gen, m, rng, depth=None, stage=None, p_arc=0.5):
     """One wedge theta (body frame) or None. depth in [0, 1] maps to the arc angle (20 -> 100 deg); stage forces 'push' or 'arc'."""
     d, dist = fixture_dir(gen, m["p"])
     if d is None or dist > 0.25:
@@ -32,22 +32,24 @@ def wedge_theta(gen, m, rng, depth=None, stage=None):
     Rc = wxyz_to_R(m["q"]); p = np.asarray(m["p"], float); obj = gen.obj; P, N = obj.surface_p, obj.surface_n; Nw = Rc.apply(N); Pw = Rc.apply(P) + p
     z0 = Pw[:, 2].min(); H = float(np.ptp(Pw[:, 2])); hfrac = (Pw[:, 2] - z0) / max(H, 1e-6)
     away = (Nw @ d) < -0.6                                                       # faces looking away from the fixture: the tool pushes toward it
-    stage = stage or ("arc" if dist < TOUCH else "push")
+    stage = stage or (("arc" if rng.random() < p_arc else "push") if dist < TOUCH else "push")
     if stage == "push":
-        u = float(rng.uniform(0.25, 0.9)); cand = np.where(away & (np.abs(hfrac - u) < 0.15) & (Nw[:, 2] > -0.5))[0]
+        u = float(rng.uniform(0.5, 0.95)); cand = np.where(away & (np.abs(hfrac - u) < 0.15) & (Nw[:, 2] > -0.5))[0]   # upper half of the far face: a blocked bottom edge then gives a tipping moment
         if len(cand) == 0:
-            cand = np.where(away & (Nw[:, 2] > -0.5))[0]
+            cand = np.where(away & (hfrac > 0.5) & (Nw[:, 2] > -0.5))[0]
         if len(cand) == 0:
             return None
-        i = int(rng.choice(cand)); n_b = N[i]; a_b = -n_b; v_b = Rc.inv().apply(d); L = float(np.clip(dist + rng.uniform(0.01, 0.04), 0.02, 0.26))
-        return dict(s=P[i].copy(), a=a_b, v=v_b, L=L, delta=float(rng.uniform(0.004, 0.02)), ms=float(rng.choice([0.4, 0.6, 0.9])), w=np.array([0, 0, 1.0]), phi=0.0, v2=None, L2=0.0, leg2="none", s2=None, psi=float(rng.uniform(-np.pi, np.pi)), face=None, wedge="push", wedge_h=u)
+        depth = float(rng.uniform(0.0, 1.0)) if depth is None else float(depth)
+        i = int(rng.choice(cand)); n_b = N[i]; a_b = -n_b; v_b = Rc.inv().apply(d); L = float(np.clip(dist + 0.03 + 0.07 * depth, 0.03, 0.26))   # push on past the constraint: deeper = more rotation
+        return dict(s=P[i].copy(), a=a_b, v=v_b, L=L, delta=float(rng.uniform(0.004, 0.02)), ms=float(rng.choice([0.4, 0.6, 0.9])), w=np.array([0, 0, 1.0]), phi=0.0, v2=None, L2=0.0, leg2="none", s2=None, psi=float(rng.uniform(-np.pi, np.pi)), face=None, wedge="push", wedge_h=u, wedge_depth=depth)
     from opportunistic_play.play.arc import arc_theta, contacts, pivot_for
     u_w = np.cross(d, [0, 0, 1.0]); u_w = u_w / max(np.linalg.norm(u_w), 1e-9)   # axis along the fixture edge, horizontal
-    if rng.random() < 0.5:
+    q_w = pivot_for(obj, Rc, p, u_w, step=gen.step); com = Rc.apply(np.asarray(obj.hull.center_mass, float)) + p
+    if float(np.dot(np.cross(u_w, com - q_w), d)) < 0:                            # sign: the centre of mass (above the pivot) moves TOWARD the fixture -> the object tips over the constrained edge
         u_w = -u_w
-    q_w = pivot_for(obj, Rc, p, u_w, step=gen.step); depth = float(rng.uniform(0.0, 1.0)) if depth is None else float(depth); Phi = np.radians(20.0 + 80.0 * depth)
-    idx, Vh = contacts(obj, Rc, p, q_w, u_w, rng, n=6)
-    idx = [i for i in idx if away[i]] or idx                                     # prefer the face away from the fixture (the tool stays clear of the constraint)
+    depth = float(rng.uniform(0.0, 1.0)) if depth is None else float(depth); Phi = np.radians(30.0 + 70.0 * depth)
+    idx, Vh = contacts(obj, Rc, p, q_w, u_w, rng, n=8)
+    idx = [i for i in idx if away[i] and hfrac[i] > 0.45]                        # the far face, upper half: the tool stays clear of the constraint and has the lever arm
     if not idx:
         return None
     i = int(idx[int(rng.integers(len(idx)))]); th = arc_theta(obj, Rc, p, q_w, u_w, Phi, i, Vh, rng); th.update(wedge="arc", wedge_depth=depth, L2=0.0, leg2="none", s2=None, psi=float(rng.uniform(-np.pi, np.pi)), face=None); return th
