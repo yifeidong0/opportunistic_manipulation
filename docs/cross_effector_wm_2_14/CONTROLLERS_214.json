@@ -1,11 +1,81 @@
 {
  "_note": "Phase 2.14 MPC registry (append-only; written 2026-11-06 12:00 before any MPC trial). Every controller is the frozen Phase 2.10b planner `ours210` (24 scored proposals, outcome model, 2.10b protocol, 600-tick cap) with the world-model checkpoint swapped for a Phase 2.14 fine-tune (identical training recipe per arm) and, where stated, a graph cache = the play graphs of one arm over the 18 primary contexts of seed 1 whose candidates replace the planner's own proposals (graph213/graph_mpc + replacement rule of eval214.wrap_replace, k = 6). M_c5w is the Phase 2.13 M0 reference (no fine-tune, no graph).",
- "M_U": {"base": "ours210", "wm": "results/phase_2_14/wm/U", "graph": {"root": "results/phase_2_14/play/U/s1", "k": 6, "shuffle": false}, "desc": "U pipeline: WM fine-tuned on U play + U graph cache"},
- "M_G0c": {"base": "ours210", "wm": "results/phase_2_14/wm/G0c", "graph": {"root": "results/phase_2_14/play/G0c/s1", "k": 6, "shuffle": false}, "desc": "G0c pipeline: WM fine-tuned on G0c play + G0c graph cache"},
- "M_Gg": {"base": "ours210", "wm": "results/phase_2_14/wm/Gg", "graph": {"root": "results/phase_2_14/play/Gg/s1", "k": 6, "shuffle": false}, "desc": "Gg pipeline: WM fine-tuned on Gg play + Gg graph cache"},
- "M_none": {"base": "ours210", "wm": "results/phase_2_14/wm/G0c", "graph": null, "desc": "ablation: G0c WM, no graph candidates"},
- "M_G0c_shuf": {"base": "ours210", "wm": "results/phase_2_14/wm/G0c", "graph": {"root": "results/phase_2_14/play/G0c/s1", "k": 6, "shuffle": true}, "desc": "ablation: G0c WM + shuffled-source G0c cache"},
- "M_cacheG0c_wmU": {"base": "ours210", "wm": "results/phase_2_14/wm/U", "graph": {"root": "results/phase_2_14/play/G0c/s1", "k": 6, "shuffle": false}, "desc": "ablation: U WM + G0c cache (cache-only claim under the weaker WM)"},
- "M_cacheGg_wmG0c": {"base": "ours210", "wm": "results/phase_2_14/wm/G0c", "graph": {"root": "results/phase_2_14/play/Gg/s1", "k": 6, "shuffle": false}, "desc": "ablation: G0c WM + Gg cache (same WM, different cache)"},
- "M_c5w": {"base": "ours210", "wm": null, "graph": null, "desc": "reference: no fine-tune (c5w), no graph (Phase 2.13 M0)"}
+ "M_U": {
+  "base": "ours210",
+  "wm": "results/phase_2_14/wm/U",
+  "graph": {
+   "root": "results/phase_2_14/play/U/s1",
+   "k": 6,
+   "shuffle": false
+  },
+  "desc": "U pipeline: WM fine-tuned on U play + U graph cache"
+ },
+ "M_G0c": {
+  "base": "ours210",
+  "wm": "results/phase_2_14/wm/G0c",
+  "graph": {
+   "root": "results/phase_2_14/play/G0c/s1",
+   "k": 6,
+   "shuffle": false
+  },
+  "desc": "G0c pipeline: WM fine-tuned on G0c play + G0c graph cache"
+ },
+ "M_Gg": {
+  "base": "ours210",
+  "wm": "results/phase_2_14/wm/Gg",
+  "graph": {
+   "root": "results/phase_2_14/play/Gg/s1",
+   "k": 6,
+   "shuffle": false
+  },
+  "desc": "Gg pipeline: WM fine-tuned on Gg play + Gg graph cache"
+ },
+ "M_none": {
+  "base": "ours210",
+  "wm": "results/phase_2_14/wm/G0c",
+  "graph": null,
+  "desc": "ablation: G0c WM, no graph candidates"
+ },
+ "M_G0c_shuf": {
+  "base": "ours210",
+  "wm": "results/phase_2_14/wm/G0c",
+  "graph": {
+   "root": "results/phase_2_14/play/G0c/s1",
+   "k": 6,
+   "shuffle": true
+  },
+  "desc": "ablation: G0c WM + shuffled-source G0c cache"
+ },
+ "M_cacheG0c_wmU": {
+  "base": "ours210",
+  "wm": "results/phase_2_14/wm/U",
+  "graph": {
+   "root": "results/phase_2_14/play/G0c/s1",
+   "k": 6,
+   "shuffle": false
+  },
+  "desc": "ablation: U WM + G0c cache (cache-only claim under the weaker WM)"
+ },
+ "M_cacheGg_wmG0c": {
+  "base": "ours210",
+  "wm": "results/phase_2_14/wm/G0c",
+  "graph": {
+   "root": "results/phase_2_14/play/Gg/s1",
+   "k": 6,
+   "shuffle": false
+  },
+  "desc": "ablation: G0c WM + Gg cache (same WM, different cache)"
+ },
+ "M_c5w": {
+  "base": "ours210",
+  "wm": null,
+  "graph": null,
+  "desc": "reference: no fine-tune (c5w), no graph (Phase 2.13 M0)"
+ },
+ "M_r1m3h": {
+  "base": "r1_m3h",
+  "wm": null,
+  "graph": null,
+  "desc": "Phase 2.10b best post-hoc controller (c10b WM + V pre-rank + hold) on the Phase 2.14 manifest, for the same-task comparison (added 2026-11-07 05:45)"
+ }
 }

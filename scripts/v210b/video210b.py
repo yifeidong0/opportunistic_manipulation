@@ -34,6 +34,9 @@ def statuses(man, cell):
     k, c = cell
     if man == "official":
         return dict(obj="training object" if c["target"] == "train" else "held-out object", tool="training tool" if c["tool"] == "train" else "held-out tool", fix={"none": "no fixture", "id": "fixture (in-domain)", "ood": "fixture (OOD)"}[c["fixtures"]])
+    if man == "p214":                                                            # Phase 2.14 manifest (cells carry role and fixture family)
+        role = c.get("role", "primary"); FX = {"i": "straight wall", "ii": "low step", "iii": "turned wall"}
+        return dict(obj=("training object" if role in ("primary", "ood_tool") else ("held-out object (unseen instance)" if role == "ood_object_instance" else "held-out object (unseen category)")), tool=("held-out tool (unseen category)" if role == "ood_tool" else "training tool"), fix=f"fixture ({FX.get(c.get('fixture'), c.get('fixture'))})")
     if man == "dev":
         o = c["status"] == "ood"; return dict(obj="development object" if o else "training object", tool="tool unseen by 2.10 WM" if o else "training tool", fix="no fixture" if c["fixtures"] == "none" else ("fixture (dev OOD)" if o else "fixture (training)"))
     return dict(obj="training object", tool="new tool B", fix="no fixture" if c["fixtures"] == "none" else "fixture (training)")
