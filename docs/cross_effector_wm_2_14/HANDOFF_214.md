@@ -1,6 +1,6 @@
 # Phase 2.14 handoff
 
-Updated 2026-11-07 00:35 CET. **Status: all planned experiments final except the Gv confirmation (seeds 21–23, running) and the old-benchmark push (r1_m3h full matrix, side-filter face batch, running).** Page https://claude.ai/artifact/U9Epd6KJiTvW7DgePmpWTi (version 1, partial; private until shared). t0 2026-11-06 11:34 CET; wrap-up by 09:00 CET 2026-11-07 (user extension).
+Updated 2026-11-07 03:08 CET. **Status: COMPLETE — every experiment final (DECISIONS 1–25, VERDICT_214.json); nothing running.** Page https://claude.ai/artifact/U9Epd6KJiTvW7DgePmpWTi (final version published at the wrap-up; private until shared). t0 2026-11-06 11:34 CET; closed 2026-11-07 03:08 CET.
 
 ## Resume after a kill / power loss
 Every stage is rebuilt from files on disk (index.json status COMPLETE per session; a finished unit is skipped). Commands are added here as each stage starts.

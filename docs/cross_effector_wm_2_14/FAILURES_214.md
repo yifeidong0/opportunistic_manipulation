@@ -10,3 +10,10 @@ Adding the Gn arm, a string replacement appended a trailing comment to the line 
 
 ## Queue starvation of the seed-0 MPC primaries (18:28)
 Three MPC queues shared the unit prefix used for the parallel limit; the second-seed queue had a higher limit (11) than the primary (8) and the ablation (8) queues, so once it filled 11 slots the other two never started a job: M_G0c (seed 0) stayed at 103 of 308 trials for an hour. The second-seed queue was stopped at 18:28; the primaries and ablations resume on their own; the second seed is relaunched afterwards (its 578 finished trials are kept). No trial was lost or duplicated.
+
+## Limitations of the phase (03:08)
+- Archive restoration (Ua / Gg / Gn / Gh) is a simulator privilege; sequential reachability of their states is not tested, and their results do not transfer to a real robot.
+- The kept statistic (Gv) was selected by a 12-pair pilot and confirmed on 54 untouched pairs, but it does not hold on unseen categories (27 pairs); its sources were graphs of the same six tools and six objects.
+- Five contexts have no valid MPC goal layouts (low step with small / flat objects); MPC intervals (±3.5 pp on ~550 pairs, ±7–9 pp on the hard strata) bound but do not exclude effects of a few points.
+- CPU-only training (an RTX 3080 was present but torch had no CUDA in this environment); world models trained for 600 steps each, as in Phase 2.13.
+- The old-benchmark push stopped the side-contact filter early (137 of 360 pairs) by a futility judgement made after seeing the interim numbers.
