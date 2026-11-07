@@ -1,6 +1,6 @@
 # Phase 2.15b results — why more diverse play does not raise closed-loop success; tool-geometry primitives; 3×3 rollout mosaics
 
-Updated 2026-11-07 12:52 CET. **Status: PARTIAL — A1/A3 evaluations, the ranking audit and the scoop smoke are running.** Built by `scripts/v215b/page215b.py` (commit 9c12a46). Plan `PLAN_215B.md`; decisions `DECISIONS_215B.md`; parent phase `../cross_effector_wm_2_15/`. Records so far: ours215c 657; ours215c_pom215 13; ours215c_wedgeforce 34; r1_wedge 133; ours215c_nowedge 90.
+Updated 2026-11-07 13:08 CET. **Status: PARTIAL — A2 audit done; A1 (pom215, wmonly) and A3 (wedgeforce) evaluations and the parent's main evaluation running.** Built by `scripts/v215b/page215b.py` (commit d7cd684). Plan `PLAN_215B.md`; decisions `DECISIONS_215B.md`; parent phase `../cross_effector_wm_2_15/`. Records so far: ours215c 707; ours215c_pom215 21; ours215c_wmonly 6; ours215c_wedgeforce 46; r1_wedge 142; ours215c_nowedge 90.
 
 ## Verdict
 _Written after the decisive experiments are seen (pending)._
@@ -14,17 +14,89 @@ _Written after the decisive experiments are seen (pending)._
 ### A1 / A3 — paired closed-loop contrasts on the official matrix (face-with-fixture stratum is where the family can act)
 | contrast (same trials, valid for both) | all: n, Δ pp [95 %] | face strata Δ (n) | face with fixture Δ (n), discordant A/B, McNemar p | rates A / B on face-with-fixture |
 |---|---|---|---|---|
-| ours215c-r1_m3h | 452, +0.9 [-2.2, +4.2] | +0.0 (149) | -5.2 (97), 5/10, p = 0.3018 | 15.5 / 20.6 % |
-| ours215c_wedgeforce-ours215c | 9, +0.0 [+0.0, +0.0] | +0.0 (9) | — | — |
-| ours215c_wedgeforce-r1_m3h | 9, +0.0 [+0.0, +0.0] | +0.0 (9) | — | — |
-| r1_wedge-r1_m3h | 104, -2.9 [-5.6, +0.0] | -2.9 (104) | -5.6 (54), 3/6, p = 0.5078 | 18.5 / 24.1 % |
+| ours215c-r1_m3h | 603, +0.5 [-2.0, +3.2] | -0.5 (203) | -4.1 (123), 6/11, p = 0.3323 | 18.7 / 22.8 % |
+| ours215c_pom215-ours215c | 21, +14.3 [+14.3, +14.3] | +14.3 (21) | +14.3 (21), 4/1, p = 0.375 | 33.3 / 19.1 % |
+| ours215c_pom215-r1_m3h | 20, +5.0 [+5.0, +5.0] | +5.0 (20) | +5.0 (20), 2/1, p = 1.0 | 30.0 / 25.0 % |
+| ours215c_wmonly-ours215c | 6, +0.0 [+0.0, +0.0] | +0.0 (6) | +0.0 (6), 1/1, p = 1.0 | 16.7 / 16.7 % |
+| ours215c_wedgeforce-ours215c | 42, +2.4 [-3.6, +14.3] | +2.4 (42) | +14.3 (14), 3/1, p = 0.625 | 35.7 / 21.4 % |
+| ours215c_wedgeforce-r1_m3h | 40, +7.5 [+7.4, +7.7] | +7.5 (40) | +7.7 (13), 1/0, p = 1.0 | 30.8 / 23.1 % |
+| r1_wedge-r1_m3h | 126, -4.0 [-7.5, -0.8] | -4.0 (126) | -6.8 (73), 3/8, p = 0.2266 | 15.1 / 21.9 % |
 | ours215c-ours215c_nowedge | 82, +1.2 [+0.0, +3.9] | +1.2 (82) | +1.9 (54), 4/3, p = 1.0 | 18.5 / 16.7 % |
 
 
 ### A2 — ranking regret on frozen candidate sets (held-out states)
-_Phase 2.8c outcome model (pom/p) + world models: not available yet._
+**Phase 2.8c outcome model (pom/p) + world models** — regret in degrees of the top pick against the best realised branch of the same decision state; 'reach' = share of picks within 30° of the goal among the states where some branch reaches it. Goal kinds: `yaw` = goal within 25° of the current gravity direction; otherwise `I` (the state's sampling goal) or `H` (hindsight: a pose some branch of the state really reached) followed by the tipping-ease bin of the current rest pose (0.6 × height / support margin: `<1.2` flat, `1.2-2`, `>2` easy to tip). The predictor row `pom28` is the outcome model named in the heading.
 
-_retrained outcome model (pom215) + w215c: not available yet._
+| predictor | goal kind | n states | regret (deg) | reach | n (reachable) |
+|---|---|---|---|---|---|
+| random | I1.2-2 | 166 | 5.45 | 0.286 | 7 |
+| random | H1.2-2 | 23 | 47.41 | 0.435 | 23 |
+| random | yaw | 461 | 21.22 | 0.73 | 371 |
+| random | H>2 | 63 | 71.53 | 0.27 | 63 |
+| random | I>2 | 25 | 36.52 | 0.375 | 8 |
+| random | I<1.2 | 128 | 2.8 | None | 0 |
+| random | H<1.2 | 3 | 176.53 | 0.0 | 3 |
+| oracle | I1.2-2 | 166 | 0.0 | 1.0 | 7 |
+| oracle | H1.2-2 | 23 | 0.0 | 1.0 | 23 |
+| oracle | yaw | 461 | 0.0 | 1.0 | 371 |
+| oracle | H>2 | 63 | 0.0 | 1.0 | 63 |
+| oracle | I>2 | 25 | 0.0 | 1.0 | 8 |
+| oracle | I<1.2 | 128 | 0.0 | None | 0 |
+| oracle | H<1.2 | 3 | 0.0 | 1.0 | 3 |
+| pom28 | I1.2-2 | 166 | 3.49 | 0.714 | 7 |
+| pom28 | H1.2-2 | 23 | 32.43 | 0.609 | 23 |
+| pom28 | yaw | 461 | 11.9 | 0.879 | 371 |
+| pom28 | H>2 | 63 | 63.83 | 0.349 | 63 |
+| pom28 | I>2 | 25 | 36.18 | 0.25 | 8 |
+| pom28 | I<1.2 | 128 | 1.59 | None | 0 |
+| pom28 | H<1.2 | 3 | 176.72 | 0.0 | 3 |
+| wm:results/phase_2_15/wm/w215c | I1.2-2 | 141 | 3.95 | 0.571 | 7 |
+| wm:results/phase_2_15/wm/w215c | H1.2-2 | 23 | 45.09 | 0.478 | 23 |
+| wm:results/phase_2_15/wm/w215c | yaw | 347 | 10.78 | 0.892 | 277 |
+| wm:results/phase_2_15/wm/w215c | H>2 | 50 | 51.54 | 0.5 | 50 |
+| wm:results/phase_2_15/wm/w215c | I<1.2 | 78 | 1.9 | None | 0 |
+| wm:results/phase_2_15/wm/w215c | I>2 | 19 | 29.28 | 0.6 | 5 |
+| wm:results/phase_2_15/wm/w215c | H<1.2 | 3 | 176.45 | 0.0 | 3 |
+| wm:results/oplay210/wm/c5w | I1.2-2 | 141 | 3.25 | 0.571 | 7 |
+| wm:results/oplay210/wm/c5w | H1.2-2 | 23 | 43.88 | 0.478 | 23 |
+| wm:results/oplay210/wm/c5w | yaw | 347 | 11.03 | 0.888 | 277 |
+| wm:results/oplay210/wm/c5w | H>2 | 50 | 53.07 | 0.5 | 50 |
+| wm:results/oplay210/wm/c5w | I<1.2 | 78 | 1.19 | None | 0 |
+| wm:results/oplay210/wm/c5w | I>2 | 19 | 26.59 | 0.4 | 5 |
+| wm:results/oplay210/wm/c5w | H<1.2 | 3 | 176.67 | 0.0 | 3 |
+
+**retrained outcome model (pom215) + w215c** — regret in degrees of the top pick against the best realised branch of the same decision state; 'reach' = share of picks within 30° of the goal among the states where some branch reaches it. Goal kinds: `yaw` = goal within 25° of the current gravity direction; otherwise `I` (the state's sampling goal) or `H` (hindsight: a pose some branch of the state really reached) followed by the tipping-ease bin of the current rest pose (0.6 × height / support margin: `<1.2` flat, `1.2-2`, `>2` easy to tip). The predictor row `pom28` is the outcome model named in the heading.
+
+| predictor | goal kind | n states | regret (deg) | reach | n (reachable) |
+|---|---|---|---|---|---|
+| random | I1.2-2 | 166 | 5.45 | 0.286 | 7 |
+| random | H1.2-2 | 23 | 47.41 | 0.435 | 23 |
+| random | yaw | 461 | 21.22 | 0.73 | 371 |
+| random | H>2 | 63 | 71.53 | 0.27 | 63 |
+| random | I>2 | 25 | 36.52 | 0.375 | 8 |
+| random | I<1.2 | 128 | 2.8 | None | 0 |
+| random | H<1.2 | 3 | 176.53 | 0.0 | 3 |
+| oracle | I1.2-2 | 166 | 0.0 | 1.0 | 7 |
+| oracle | H1.2-2 | 23 | 0.0 | 1.0 | 23 |
+| oracle | yaw | 461 | 0.0 | 1.0 | 371 |
+| oracle | H>2 | 63 | 0.0 | 1.0 | 63 |
+| oracle | I>2 | 25 | 0.0 | 1.0 | 8 |
+| oracle | I<1.2 | 128 | 0.0 | None | 0 |
+| oracle | H<1.2 | 3 | 0.0 | 1.0 | 3 |
+| pom28 | I1.2-2 | 166 | 3.6 | 0.714 | 7 |
+| pom28 | H1.2-2 | 23 | 36.49 | 0.652 | 23 |
+| pom28 | yaw | 461 | 11.61 | 0.865 | 371 |
+| pom28 | H>2 | 63 | 48.91 | 0.524 | 63 |
+| pom28 | I>2 | 25 | 21.99 | 0.625 | 8 |
+| pom28 | I<1.2 | 128 | 1.72 | None | 0 |
+| pom28 | H<1.2 | 3 | 177.19 | 0.0 | 3 |
+| wm:results/phase_2_15/wm/w215c | I1.2-2 | 141 | 3.95 | 0.571 | 7 |
+| wm:results/phase_2_15/wm/w215c | H1.2-2 | 23 | 45.09 | 0.478 | 23 |
+| wm:results/phase_2_15/wm/w215c | yaw | 347 | 10.78 | 0.892 | 277 |
+| wm:results/phase_2_15/wm/w215c | H>2 | 50 | 51.54 | 0.5 | 50 |
+| wm:results/phase_2_15/wm/w215c | I<1.2 | 78 | 1.9 | None | 0 |
+| wm:results/phase_2_15/wm/w215c | I>2 | 19 | 29.28 | 0.6 | 5 |
+| wm:results/phase_2_15/wm/w215c | H<1.2 | 3 | 176.45 | 0.0 | 3 |
 
 
 ## Part B — tool-geometry-indicated primitives (scoop / lever)
