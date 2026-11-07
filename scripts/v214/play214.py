@@ -36,13 +36,13 @@ from opportunistic_play.planning.eval28 import settle
 from opportunistic_play.play.play210 import note
 from opportunistic_play.play.play29 import SAVE, atomic_savez
 
-D = json.load(open("results/phase_2_14/DESIGN_214.json")); P = D["play"]; PR = D["priority"]; flat_state, nest_state = play213.flat_state, play213.nest_state
+D = json.load(open(os.environ.get("P214_DESIGN", "results/phase_2_14/DESIGN_214.json"))); P = D["play"]; PR = D["priority"]   # Phase 2.15 reuses this collector with its own design file; flat_state, nest_state = play213.flat_state, play213.nest_state
 # Gn (brief: novelty-only archive control) = Gg priority with the tipping and fixture terms zeroed
-ARMS = ("U", "G0c", "Ua", "Gg", "Gn", "Gh", "Gt", "Gts", "Gt2", "Gt2s", "Gv", "Gvs", "Gf", "Gfs", "G0", "Uw", "Gvw"); ARCHIVE_ARMS = ("Ua", "Gg", "Gn", "Gh"); TRANSFER_ARMS = ("Gt", "Gts", "Gt2", "Gt2s"); CONT_ARMS = ("G0c", "Gt", "Gts", "Gt2", "Gt2s", "Gf", "Gfs", "G0")
+ARMS = ("U", "G0c", "Ua", "Gg", "Gn", "Gh", "Gt", "Gts", "Gt2", "Gt2s", "Gv", "Gvs", "Gf", "Gfs", "G0", "Uw", "Gvw", "G0cw"); ARCHIVE_ARMS = ("Ua", "Gg", "Gn", "Gh"); TRANSFER_ARMS = ("Gt", "Gts", "Gt2", "Gt2s"); CONT_ARMS = ("G0c", "Gt", "Gts", "Gt2", "Gt2s", "Gf", "Gfs", "G0", "G0cw")
 STATS_ARMS = ("Gv", "Gvs", "Gf", "Gfs", "Gvw")                                            # second transfer study: statistics of source graphs (graph214.stats)
 # Gh (user variant 17:40): G0c local chaining while a decision still finds a new node; otherwise jump to the best never-expanded archive entry (repeat penalty); TRANSFER_ARMS = ("Gt", "Gts"); CONT_ARMS = ("G0c", "Gt", "Gts", "G0")
-PARENT213 = dict(U="U", G0c="G0c", Ua="U", Gg="U", Gn="U", Gh="U", Gt="G0c", Gts="G0c", Gt2="G0c", Gt2s="G0c", Gv="G0c", Gvs="G0c", Gf="G0c", Gfs="G0c", G0="G0", Uw="U", Gvw="G0c")
-WEDGE_ARMS = ("Uw", "Gvw")                                                        # Phase 2.15: wedge family in the proposal mixture (p_wedge)                              # which Phase 2.13 arm supplies pool / labelled set / continuation rule
+PARENT213 = dict(U="U", G0c="G0c", Ua="U", Gg="U", Gn="U", Gh="U", Gt="G0c", Gts="G0c", Gt2="G0c", Gt2s="G0c", Gv="G0c", Gvs="G0c", Gf="G0c", Gfs="G0c", G0="G0", Uw="U", Gvw="G0c", G0cw="G0c")
+WEDGE_ARMS = ("Uw", "Gvw", "G0cw")                                                        # Phase 2.15: wedge family in the proposal mixture (p_wedge)                              # which Phase 2.13 arm supplies pool / labelled set / continuation rule
 
 
 def cont_value(x, visits):
@@ -63,6 +63,8 @@ class Collector214(play213.Collector213):
         s = int(hashlib.sha256(f"214:{self.a.seed}:{self.ctx['id']}:{i}".encode()).hexdigest(), 16) % (2 ** 31); rng = np.random.default_rng(s)
         for _ in range(400):
             ip, yaw, xy, Rs = start_pose(rng, self.entry, self.cfg); V = world_hull(self.V, Rs, xy)
+            if self.ctx.get("fixture") == "none":                                  # Phase 2.15: fixture-free contexts (the recipe field is a placeholder)
+                return dict(seed=s, n=0, arrangement="single", recipe=None, holdout=False, fixtures=[], pose=ip, yaw_deg=yaw, xy=xy, q_start_xyzw=Rs.as_quat().tolist(), rejected={}, layout_turn=0, layout="none")
             if self.fx_boxes is None:
                 bx, turn = realize(self.rec, V)
                 if bx is None:
@@ -123,7 +125,7 @@ class Collector214(play213.Collector213):
         from opportunistic_play.planning.mpc28 import make_planner
         a = self.a; sc = self.scene(i)
         if self.env is None:
-            self.fx_boxes = sc["fixtures"]; self.layout_turn = sc.get("layout_turn", 0); self.env = make_env(a.tool, step=False, object_spec=self.spec, fixtures=env_fixtures(sc)); self.u = self.env.unwrapped
+            self.fx_boxes = sc["fixtures"]; self.layout_turn = sc.get("layout_turn", 0); self.env = make_env(a.tool, step=False, object_spec=self.spec, fixtures=env_fixtures(sc) if sc["fixtures"] else None); self.u = self.env.unwrapped
         env, u = self.env, self.u; self._fx_now = sc["fixtures"]; self._scene_i = i; rng = np.random.default_rng(sc["seed"]); q = sc["q_start_xyzw"]; mask = self.g.fixed_aperture is not None; out_r = []; out_t = []; t0 = time.time()
         stat = dict(decisions=0, invalid=0, restores=0, archive_picks=0, local_picks=0, dead_ends=0, no_pool=0); self.states = {}; path = []; n0 = len(self.archive.entries) if self.archive is not None else 0
         u.set_start(np.array([*sc["xy"], 0.03]), np.array([q[3], q[0], q[1], q[2]]), 0.0); env.reset(seed=int(rng.integers(1 << 31))); ok, _ = settle(env, u); m = u.measure(); start_valid = bool(ok) and abs(m["p"][0]) < 0.4 and abs(m["p"][1]) < 0.4

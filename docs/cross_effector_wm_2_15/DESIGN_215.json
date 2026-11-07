@@ -1,0 +1,2287 @@
+{
+ "frozen": "2026-11-07 06:43 CET",
+ "phase": "2.15",
+ "t0": "2026-11-07 06:15 CET",
+ "deadline": "2026-11-07 18:15 CET",
+ "parent_design": "754e143554f9",
+ "tools": [
+  "ycb:013_apple",
+  "ycb:004_sugar_box",
+  "ycb:040_large_marker",
+  "ycb:030_fork",
+  "ycb:007_tuna_fish_can",
+  "ycb:031_spoon",
+  "ycb:050_medium_clamp",
+  "ycb:043_phillips_screwdriver",
+  "ycb:042_adjustable_wrench",
+  "ycb:005_tomato_soup_can",
+  "ycb:056_tennis_ball",
+  "ycb:044_flat_screwdriver",
+  "ycb:065-a_cups",
+  "ycb:026_sponge",
+  "ycb:011_banana"
+ ],
+ "objects": [
+  "008_pudding_box",
+  "036_wood_block",
+  "061_foam_brick",
+  "071_nine_hole_peg_test",
+  "073-a_lego_duplo",
+  "073-e_lego_duplo",
+  "COAST_GUARD_BOAT",
+  "Wrigley_Orbit_Mint_Variety_18_Count",
+  "Lego_Friends_Mia",
+  "Thomas_Friends_Woodan_Railway_Henry",
+  "Ecoforms_Plant_Container_QP_Turquoise",
+  "Schleich_African_Black_Rhino",
+  "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+  "3D_Dollhouse_Swing",
+  "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+  "BlackBlack_Nintendo_3DSXL",
+  "Great_Dinos_Triceratops_Toy",
+  "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+  "003_cracker_box",
+  "Circo_Fish_Toothbrush_Holder_14995988",
+  "Perricone_MD_Cold_Plasma_Body"
+ ],
+ "fixtures": {
+  "i": {
+   "hash": "cd821597ad68fa97",
+   "spec": {
+    "kind": "wall",
+    "L_D": 4.01364840255227,
+    "T_D": null,
+    "T_abs": 0.026057380471827294,
+    "H_H": 0.977089885255715,
+    "gap": 0.020726631699066973,
+    "phi": -0.5002747808138528,
+    "off": 0.2498098376334898,
+    "turn_deg": 0.0,
+    "mu": 0.7284226534558973
+   }
+  },
+  "ii": {
+   "hash": "7ec53cb8ed37b0f8",
+   "spec": {
+    "kind": "step",
+    "L_D": 2.841791082749314,
+    "T_D": null,
+    "T_abs": 0.06450839232519992,
+    "H_H": 0.21811007756097808,
+    "gap": 0.0034388193965445126,
+    "phi": 1.9163898891237885,
+    "off": 0.2995056690390428,
+    "turn_deg": 0.0,
+    "mu": 0.6457107334763963
+   }
+  },
+  "iii": {
+   "hash": "bff6c3b3207a7537",
+   "spec": {
+    "kind": "wall",
+    "L_D": 3.7023041835478674,
+    "T_D": null,
+    "T_abs": 0.025960291436536713,
+    "H_H": 0.9580104584722469,
+    "gap": 0.009736569467962532,
+    "phi": 2.5484868318297726,
+    "off": 0.2282948865637256,
+    "turn_deg": 30.381988580255495,
+    "mu": 0.5997439925492832
+   }
+  }
+ },
+ "contexts": {
+  "t00-008_pudding_bo-none": {
+   "id": "t00-008_pudding_bo-none",
+   "tool": "ycb:013_apple",
+   "object": "008_pudding_box",
+   "fixture": "none",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0575,
+     0.0461,
+     0.0206,
+     0.11834561882149347
+    ],
+    "tool": [
+     -0.0379,
+     -0.0361,
+     -0.03,
+     0.0379,
+     0.0361,
+     0.0459,
+     0.045880400836467744,
+     0.08019359211787834
+    ],
+    "fix": [
+     0.0,
+     0.0,
+     0.0,
+     0.6
+    ]
+   }
+  },
+  "t00-036_wood_block-i": {
+   "id": "t00-036_wood_block-i",
+   "tool": "ycb:013_apple",
+   "object": "036_wood_block",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.1051,
+     0.0472,
+     0.0464,
+     0.5309064521960102
+    ],
+    "tool": [
+     -0.0379,
+     -0.0361,
+     -0.03,
+     0.0379,
+     0.0361,
+     0.0459,
+     0.045880400836467744,
+     0.08019359211787834
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.045878882778768545,
+     0.7284226534558973
+    ]
+   }
+  },
+  "t00-061_foam_brick-ii": {
+   "id": "t00-061_foam_brick-ii",
+   "tool": "ycb:013_apple",
+   "object": "061_foam_brick",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0392,
+     0.0265,
+     0.026,
+     0.06289741699856326
+    ],
+    "tool": [
+     -0.0379,
+     -0.0361,
+     -0.03,
+     0.0379,
+     0.0361,
+     0.0459,
+     0.045880400836467744,
+     0.08019359211787834
+    ],
+    "fix": [
+     0.13134188685024928,
+     0.03225419616259996,
+     0.00578547731113765,
+     0.6457107334763963
+    ]
+   }
+  },
+  "t00-071_nine_hole_-iii": {
+   "id": "t00-071_nine_hole_-iii",
+   "tool": "ycb:013_apple",
+   "object": "071_nine_hole_peg_test",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0781,
+     0.0674,
+     0.0217,
+     0.2366384562076696
+    ],
+    "tool": [
+     -0.0379,
+     -0.0361,
+     -0.03,
+     0.0379,
+     0.0361,
+     0.0459,
+     0.045880400836467744,
+     0.08019359211787834
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.020773614100937098,
+     0.5997439925492832
+    ]
+   }
+  },
+  "t01-073-a_lego_dup-i": {
+   "id": "t01-073-a_lego_dup-i",
+   "tool": "ycb:004_sugar_box",
+   "object": "073-a_lego_duplo",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0327,
+     0.0164,
+     0.0125,
+     0.01270999782959967
+    ],
+    "tool": [
+     -0.0481,
+     -0.0245,
+     -0.03,
+     0.0481,
+     0.0245,
+     0.1477,
+     0.14774788021630048,
+     0.2219422260663447
+    ],
+    "fix": [
+     0.11515149275775773,
+     0.013028690235913647,
+     0.015992987062717814,
+     0.7284226534558973
+    ]
+   }
+  },
+  "t01-073-e_lego_dup-ii": {
+   "id": "t01-073-e_lego_dup-ii",
+   "tool": "ycb:004_sugar_box",
+   "object": "073-e_lego_duplo",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0489,
+     0.0222,
+     0.0171,
+     0.03822883933715863
+    ],
+    "tool": [
+     -0.0481,
+     -0.0245,
+     -0.03,
+     0.0481,
+     0.0245,
+     0.1477,
+     0.14774788021630048,
+     0.2219422260663447
+    ],
+    "fix": [
+     0.13251640443928783,
+     0.03225419616259996,
+     0.0048476951279530405,
+     0.6457107334763963
+    ]
+   }
+  },
+  "t01-COAST_GUARD_BO-iii": {
+   "id": "t01-COAST_GUARD_BO-iii",
+   "tool": "ycb:004_sugar_box",
+   "object": "COAST_GUARD_BOAT",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0581,
+     0.038,
+     0.0379,
+     0.10347467553505761
+    ],
+    "tool": [
+     -0.0481,
+     -0.0245,
+     -0.03,
+     0.0481,
+     0.0245,
+     0.1477,
+     0.14774788021630048,
+     0.2219422260663447
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.034027822364655444,
+     0.5997439925492832
+    ]
+   }
+  },
+  "t01-Wrigley_Orbit_-none": {
+   "id": "t01-Wrigley_Orbit_-none",
+   "tool": "ycb:004_sugar_box",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.1145,
+     0.0973,
+     0.0255,
+     0.6336953154585683
+    ],
+    "tool": [
+     -0.0481,
+     -0.0245,
+     -0.03,
+     0.0481,
+     0.0245,
+     0.1477,
+     0.14774788021630048,
+     0.2219422260663447
+    ],
+    "fix": [
+     0.0,
+     0.0,
+     0.0,
+     0.6
+    ]
+   }
+  },
+  "t02-Lego_Friends_M-ii": {
+   "id": "t02-Lego_Friends_M-ii",
+   "tool": "ycb:040_large_marker",
+   "object": "Lego_Friends_Mia",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0994,
+     0.0457,
+     0.037,
+     0.18708422561182697
+    ],
+    "tool": [
+     -0.0099,
+     -0.0098,
+     -0.03,
+     0.0099,
+     0.0098,
+     0.092,
+     0.09204889953136444,
+     0.010951459257799525
+    ],
+    "fix": [
+     0.15,
+     0.03225419616259996,
+     0.008036682885419335,
+     0.6457107334763963
+    ]
+   }
+  },
+  "t02-Thomas_Friends-iii": {
+   "id": "t02-Thomas_Friends-iii",
+   "tool": "ycb:040_large_marker",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0895,
+     0.0252,
+     0.0187,
+     0.07220694173077546
+    ],
+    "tool": [
+     -0.0099,
+     -0.0098,
+     -0.03,
+     0.0099,
+     0.0098,
+     0.092,
+     0.09204889953136444,
+     0.010951459257799525
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.017882738515876077,
+     0.5997439925492832
+    ]
+   }
+  },
+  "t02-Ecoforms_Plant-none": {
+   "id": "t02-Ecoforms_Plant-none",
+   "tool": "ycb:040_large_marker",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "fixture": "none",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0449,
+     0.0441,
+     0.044,
+     0.15493468406348407
+    ],
+    "tool": [
+     -0.0099,
+     -0.0098,
+     -0.03,
+     0.0099,
+     0.0098,
+     0.092,
+     0.09204889953136444,
+     0.010951459257799525
+    ],
+    "fix": [
+     0.0,
+     0.0,
+     0.0,
+     0.6
+    ]
+   }
+  },
+  "t02-Schleich_Afric-i": {
+   "id": "t02-Schleich_Afric-i",
+   "tool": "ycb:040_large_marker",
+   "object": "Schleich_African_Black_Rhino",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0688,
+     0.0301,
+     0.0206,
+     0.06099408691386989
+    ],
+    "tool": [
+     -0.0099,
+     -0.0098,
+     -0.03,
+     0.0099,
+     0.0098,
+     0.092,
+     0.09204889953136444,
+     0.010951459257799525
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.02004168422670783,
+     0.7284226534558973
+    ]
+   }
+  },
+  "t03-Office_Depot_D-iii": {
+   "id": "t03-Office_Depot_D-iii",
+   "tool": "ycb:030_fork",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0739,
+     0.0433,
+     0.0249,
+     0.16034226997854742
+    ],
+    "tool": [
+     -0.0134,
+     -0.0081,
+     -0.03,
+     0.0134,
+     0.0081,
+     0.1683,
+     0.16833162426948547,
+     0.014265876265968206
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.023828935444733496,
+     0.5997439925492832
+    ]
+   }
+  },
+  "t03-3D_Dollhouse_S-none": {
+   "id": "t03-3D_Dollhouse_S-none",
+   "tool": "ycb:030_fork",
+   "object": "3D_Dollhouse_Swing",
+   "fixture": "none",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0524,
+     0.0476,
+     0.0461,
+     0.1321150958109951
+    ],
+    "tool": [
+     -0.0134,
+     -0.0081,
+     -0.03,
+     0.0134,
+     0.0081,
+     0.1683,
+     0.16833162426948547,
+     0.014265876265968206
+    ],
+    "fix": [
+     0.0,
+     0.0,
+     0.0,
+     0.6
+    ]
+   }
+  },
+  "t03-Guardians_of_t-i": {
+   "id": "t03-Guardians_of_t-i",
+   "tool": "ycb:030_fork",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0507,
+     0.0491,
+     0.0265,
+     0.06134041330402717
+    ],
+    "tool": [
+     -0.0134,
+     -0.0081,
+     -0.03,
+     0.0134,
+     0.0081,
+     0.1683,
+     0.16833162426948547,
+     0.014265876265968206
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.02651158694830427,
+     0.7284226534558973
+    ]
+   }
+  },
+  "t03-BlackBlack_Nin-ii": {
+   "id": "t03-BlackBlack_Nin-ii",
+   "tool": "ycb:030_fork",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0778,
+     0.0684,
+     0.0453,
+     0.23511081391534583
+    ],
+    "tool": [
+     -0.0134,
+     -0.0081,
+     -0.03,
+     0.0134,
+     0.0081,
+     0.1683,
+     0.16833162426948547,
+     0.014265876265968206
+    ],
+    "fix": [
+     0.15,
+     0.03225419616259996,
+     0.006066463715756958,
+     0.6457107334763963
+    ]
+   }
+  },
+  "t04-Great_Dinos_Tr-none": {
+   "id": "t04-Great_Dinos_Tr-none",
+   "tool": "ycb:007_tuna_fish_can",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "fixture": "none",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0396,
+     0.0347,
+     0.0229,
+     0.038591173348968257
+    ],
+    "tool": [
+     -0.0434,
+     -0.0172,
+     -0.03,
+     0.0434,
+     0.0172,
+     0.0569,
+     0.056923837661743165,
+     0.06006683626967821
+    ],
+    "fix": [
+     0.0,
+     0.0,
+     0.0,
+     0.6
+    ]
+   }
+  },
+  "t04-Office_Depot_H-i": {
+   "id": "t04-Office_Depot_H-i",
+   "tool": "ycb:007_tuna_fish_can",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0583,
+     0.0427,
+     0.0425,
+     0.24317389291922603
+    ],
+    "tool": [
+     -0.0434,
+     -0.0172,
+     -0.03,
+     0.0434,
+     0.0172,
+     0.0569,
+     0.056923837661743165,
+     0.06006683626967821
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.041566988767109625,
+     0.7284226534558973
+    ]
+   }
+  },
+  "t04-003_cracker_bo-ii": {
+   "id": "t04-003_cracker_bo-ii",
+   "tool": "ycb:007_tuna_fish_can",
+   "object": "003_cracker_box",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.1086,
+     0.082,
+     0.0362,
+     0.7400300834682199
+    ],
+    "tool": [
+     -0.0434,
+     -0.0172,
+     -0.03,
+     0.0434,
+     0.0172,
+     0.0569,
+     0.056923837661743165,
+     0.06006683626967821
+    ],
+    "fix": [
+     0.15,
+     0.03225419616259996,
+     0.007982092399197664,
+     0.6457107334763963
+    ]
+   }
+  },
+  "t04-Circo_Fish_Too-iii": {
+   "id": "t04-Circo_Fish_Too-iii",
+   "tool": "ycb:007_tuna_fish_can",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0773,
+     0.0529,
+     0.0509,
+     0.2701533400789319
+    ],
+    "tool": [
+     -0.0434,
+     -0.0172,
+     -0.03,
+     0.0434,
+     0.0172,
+     0.0569,
+     0.056923837661743165,
+     0.06006683626967821
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.05,
+     0.5997439925492832
+    ]
+   }
+  },
+  "t05-Perricone_MD_C-i": {
+   "id": "t05-Perricone_MD_C-i",
+   "tool": "ycb:031_spoon",
+   "object": "Perricone_MD_Cold_Plasma_Body",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0792,
+     0.0423,
+     0.0357,
+     0.23871713144211493
+    ],
+    "tool": [
+     -0.0211,
+     -0.0117,
+     -0.03,
+     0.0211,
+     0.0117,
+     0.1672,
+     0.16718570461899807,
+     0.026347051452047212
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.03993620281271936,
+     0.7284226534558973
+    ]
+   }
+  },
+  "t05-008_pudding_bo-ii": {
+   "id": "t05-008_pudding_bo-ii",
+   "tool": "ycb:031_spoon",
+   "object": "008_pudding_box",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0575,
+     0.0461,
+     0.0206,
+     0.11834561882149347
+    ],
+    "tool": [
+     -0.0211,
+     -0.0117,
+     -0.03,
+     0.0211,
+     0.0117,
+     0.1672,
+     0.16718570461899807,
+     0.026347051452047212
+    ],
+    "fix": [
+     0.15,
+     0.03225419616259996,
+     0.004513669974555915,
+     0.6457107334763963
+    ]
+   }
+  },
+  "t05-036_wood_block-iii": {
+   "id": "t05-036_wood_block-iii",
+   "tool": "ycb:031_spoon",
+   "object": "036_wood_block",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.1051,
+     0.0472,
+     0.0464,
+     0.5309064521960102
+    ],
+    "tool": [
+     -0.0211,
+     -0.0117,
+     -0.03,
+     0.0211,
+     0.0117,
+     0.1672,
+     0.16718570461899807,
+     0.026347051452047212
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.045108679504747236,
+     0.5997439925492832
+    ]
+   }
+  },
+  "t05-061_foam_brick-none": {
+   "id": "t05-061_foam_brick-none",
+   "tool": "ycb:031_spoon",
+   "object": "061_foam_brick",
+   "fixture": "none",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0392,
+     0.0265,
+     0.026,
+     0.06289741699856326
+    ],
+    "tool": [
+     -0.0211,
+     -0.0117,
+     -0.03,
+     0.0211,
+     0.0117,
+     0.1672,
+     0.16718570461899807,
+     0.026347051452047212
+    ],
+    "fix": [
+     0.0,
+     0.0,
+     0.0,
+     0.6
+    ]
+   }
+  },
+  "t06-071_nine_hole_-ii": {
+   "id": "t06-071_nine_hole_-ii",
+   "tool": "ycb:050_medium_clamp",
+   "object": "071_nine_hole_peg_test",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0781,
+     0.0674,
+     0.0217,
+     0.2366384562076696
+    ],
+    "tool": [
+     -0.0394,
+     -0.0137,
+     -0.03,
+     0.0394,
+     0.0137,
+     0.0562,
+     0.0562075835466385,
+     0.025368235862634574
+    ],
+    "fix": [
+     0.15,
+     0.03225419616259996,
+     0.004729525176606514,
+     0.6457107334763963
+    ]
+   }
+  },
+  "t06-073-a_lego_dup-iii": {
+   "id": "t06-073-a_lego_dup-iii",
+   "tool": "ycb:050_medium_clamp",
+   "object": "073-a_lego_duplo",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0327,
+     0.0164,
+     0.0125,
+     0.01270999782959967
+    ],
+    "tool": [
+     -0.0394,
+     -0.0137,
+     -0.03,
+     0.0394,
+     0.0137,
+     0.0562,
+     0.0562075835466385,
+     0.025368235862634574
+    ],
+    "fix": [
+     0.11878699172282521,
+     0.012980145718268356,
+     0.015680695399159943,
+     0.5997439925492832
+    ]
+   }
+  },
+  "t06-073-e_lego_dup-none": {
+   "id": "t06-073-e_lego_dup-none",
+   "tool": "ycb:050_medium_clamp",
+   "object": "073-e_lego_duplo",
+   "fixture": "none",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0489,
+     0.0222,
+     0.0171,
+     0.03822883933715863
+    ],
+    "tool": [
+     -0.0394,
+     -0.0137,
+     -0.03,
+     0.0394,
+     0.0137,
+     0.0562,
+     0.0562075835466385,
+     0.025368235862634574
+    ],
+    "fix": [
+     0.0,
+     0.0,
+     0.0,
+     0.6
+    ]
+   }
+  },
+  "t06-COAST_GUARD_BO-i": {
+   "id": "t06-COAST_GUARD_BO-i",
+   "tool": "ycb:050_medium_clamp",
+   "object": "COAST_GUARD_BOAT",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0581,
+     0.038,
+     0.0379,
+     0.10347467553505761
+    ],
+    "tool": [
+     -0.0394,
+     -0.0137,
+     -0.03,
+     0.0394,
+     0.0137,
+     0.0562,
+     0.0562075835466385,
+     0.025368235862634574
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.037015020347717593,
+     0.7284226534558973
+    ]
+   }
+  },
+  "t07-Wrigley_Orbit_-iii": {
+   "id": "t07-Wrigley_Orbit_-iii",
+   "tool": "ycb:043_phillips_screwdriver",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.1145,
+     0.0973,
+     0.0255,
+     0.6336953154585683
+    ],
+    "tool": [
+     -0.0179,
+     -0.0177,
+     -0.03,
+     0.0179,
+     0.0177,
+     0.1879,
+     0.18788272301913428,
+     0.038313057730230325
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.02397222305783569,
+     0.5997439925492832
+    ]
+   }
+  },
+  "t07-Lego_Friends_M-none": {
+   "id": "t07-Lego_Friends_M-none",
+   "tool": "ycb:043_phillips_screwdriver",
+   "object": "Lego_Friends_Mia",
+   "fixture": "none",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0994,
+     0.0457,
+     0.037,
+     0.18708422561182697
+    ],
+    "tool": [
+     -0.0179,
+     -0.0177,
+     -0.03,
+     0.0179,
+     0.0177,
+     0.1879,
+     0.18788272301913428,
+     0.038313057730230325
+    ],
+    "fix": [
+     0.0,
+     0.0,
+     0.0,
+     0.6
+    ]
+   }
+  },
+  "t07-Thomas_Friends-i": {
+   "id": "t07-Thomas_Friends-i",
+   "tool": "ycb:043_phillips_screwdriver",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0895,
+     0.0252,
+     0.0187,
+     0.07220694173077546
+    ],
+    "tool": [
+     -0.0179,
+     -0.0177,
+     -0.03,
+     0.0179,
+     0.0177,
+     0.1879,
+     0.18788272301913428,
+     0.038313057730230325
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.018238885358725435,
+     0.7284226534558973
+    ]
+   }
+  },
+  "t07-Ecoforms_Plant-ii": {
+   "id": "t07-Ecoforms_Plant-ii",
+   "tool": "ycb:043_phillips_screwdriver",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0449,
+     0.0441,
+     0.044,
+     0.15493468406348407
+    ],
+    "tool": [
+     -0.0179,
+     -0.0177,
+     -0.03,
+     0.0179,
+     0.0177,
+     0.1879,
+     0.18788272301913428,
+     0.038313057730230325
+    ],
+    "fix": [
+     0.15,
+     0.03225419616259996,
+     0.009658967708815918,
+     0.6457107334763963
+    ]
+   }
+  },
+  "t08-Schleich_Afric-none": {
+   "id": "t08-Schleich_Afric-none",
+   "tool": "ycb:042_adjustable_wrench",
+   "object": "Schleich_African_Black_Rhino",
+   "fixture": "none",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0688,
+     0.0301,
+     0.0206,
+     0.06099408691386989
+    ],
+    "tool": [
+     -0.0298,
+     -0.0077,
+     -0.03,
+     0.0298,
+     0.0077,
+     0.1742,
+     0.1741670416867116,
+     0.02724183265498645
+    ],
+    "fix": [
+     0.0,
+     0.0,
+     0.0,
+     0.6
+    ]
+   }
+  },
+  "t08-Office_Depot_D-i": {
+   "id": "t08-Office_Depot_D-i",
+   "tool": "ycb:042_adjustable_wrench",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0739,
+     0.0433,
+     0.0249,
+     0.16034226997854742
+    ],
+    "tool": [
+     -0.0298,
+     -0.0077,
+     -0.03,
+     0.0298,
+     0.0077,
+     0.1742,
+     0.1741670416867116,
+     0.02724183265498645
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.02430350482456136,
+     0.7284226534558973
+    ]
+   }
+  },
+  "t08-3D_Dollhouse_S-ii": {
+   "id": "t08-3D_Dollhouse_S-ii",
+   "tool": "ycb:042_adjustable_wrench",
+   "object": "3D_Dollhouse_Swing",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0524,
+     0.0476,
+     0.0461,
+     0.1321150958109951
+    ],
+    "tool": [
+     -0.0298,
+     -0.0077,
+     -0.03,
+     0.0298,
+     0.0077,
+     0.1742,
+     0.1741670416867116,
+     0.02724183265498645
+    ],
+    "fix": [
+     0.15,
+     0.03225419616259996,
+     0.0064305710423689716,
+     0.6457107334763963
+    ]
+   }
+  },
+  "t08-Guardians_of_t-iii": {
+   "id": "t08-Guardians_of_t-iii",
+   "tool": "ycb:042_adjustable_wrench",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0507,
+     0.0491,
+     0.0265,
+     0.06134041330402717
+    ],
+    "tool": [
+     -0.0298,
+     -0.0077,
+     -0.03,
+     0.0298,
+     0.0077,
+     0.1742,
+     0.1741670416867116,
+     0.02724183265498645
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.021836191095870695,
+     0.5997439925492832
+    ]
+   }
+  },
+  "t09-BlackBlack_Nin-i": {
+   "id": "t09-BlackBlack_Nin-i",
+   "tool": "ycb:005_tomato_soup_can",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0778,
+     0.0684,
+     0.0453,
+     0.23511081391534583
+    ],
+    "tool": [
+     -0.0346,
+     -0.0346,
+     -0.03,
+     0.0346,
+     0.0346,
+     0.0725,
+     0.07251746326684952,
+     0.1142043572796533
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.02717655416118841,
+     0.7284226534558973
+    ]
+   }
+  },
+  "t09-Great_Dinos_Tr-ii": {
+   "id": "t09-Great_Dinos_Tr-ii",
+   "tool": "ycb:005_tomato_soup_can",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0396,
+     0.0347,
+     0.0229,
+     0.038591173348968257
+    ],
+    "tool": [
+     -0.0346,
+     -0.0346,
+     -0.03,
+     0.0346,
+     0.0346,
+     0.0725,
+     0.07251746326684952,
+     0.1142043572796533
+    ],
+    "fix": [
+     0.11761261892768363,
+     0.03225419616259996,
+     0.005830147686956157,
+     0.6457107334763963
+    ]
+   }
+  },
+  "t09-Office_Depot_H-iii": {
+   "id": "t09-Office_Depot_H-iii",
+   "tool": "ycb:005_tomato_soup_can",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0583,
+     0.0427,
+     0.0425,
+     0.24317389291922603
+    ],
+    "tool": [
+     -0.0346,
+     -0.0346,
+     -0.03,
+     0.0346,
+     0.0346,
+     0.0725,
+     0.07251746326684952,
+     0.1142043572796533
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.05,
+     0.5997439925492832
+    ]
+   }
+  },
+  "t09-003_cracker_bo-none": {
+   "id": "t09-003_cracker_bo-none",
+   "tool": "ycb:005_tomato_soup_can",
+   "object": "003_cracker_box",
+   "fixture": "none",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.1086,
+     0.082,
+     0.0362,
+     0.7400300834682199
+    ],
+    "tool": [
+     -0.0346,
+     -0.0346,
+     -0.03,
+     0.0346,
+     0.0346,
+     0.0725,
+     0.07251746326684952,
+     0.1142043572796533
+    ],
+    "fix": [
+     0.0,
+     0.0,
+     0.0,
+     0.6
+    ]
+   }
+  },
+  "t10-Circo_Fish_Too-ii": {
+   "id": "t10-Circo_Fish_Too-ii",
+   "tool": "ycb:056_tennis_ball",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0773,
+     0.0529,
+     0.0509,
+     0.2701533400789319
+    ],
+    "tool": [
+     -0.0339,
+     -0.0333,
+     -0.03,
+     0.0339,
+     0.0333,
+     0.038,
+     0.03797999888658524,
+     0.05009232412652308
+    ],
+    "fix": [
+     0.15,
+     0.03225419616259996,
+     0.012005009877636282,
+     0.6457107334763963
+    ]
+   }
+  },
+  "t10-Perricone_MD_C-iii": {
+   "id": "t10-Perricone_MD_C-iii",
+   "tool": "ycb:056_tennis_ball",
+   "object": "Perricone_MD_Cold_Plasma_Body",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0792,
+     0.0423,
+     0.0357,
+     0.23871713144211493
+    ],
+    "tool": [
+     -0.0339,
+     -0.0333,
+     -0.03,
+     0.0339,
+     0.0333,
+     0.038,
+     0.03797999888658524,
+     0.05009232412652308
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.03199368897721877,
+     0.5997439925492832
+    ]
+   }
+  },
+  "t10-008_pudding_bo-none": {
+   "id": "t10-008_pudding_bo-none",
+   "tool": "ycb:056_tennis_ball",
+   "object": "008_pudding_box",
+   "fixture": "none",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0575,
+     0.0461,
+     0.0206,
+     0.11834561882149347
+    ],
+    "tool": [
+     -0.0339,
+     -0.0333,
+     -0.03,
+     0.0339,
+     0.0333,
+     0.038,
+     0.03797999888658524,
+     0.05009232412652308
+    ],
+    "fix": [
+     0.0,
+     0.0,
+     0.0,
+     0.6
+    ]
+   }
+  },
+  "t10-036_wood_block-i": {
+   "id": "t10-036_wood_block-i",
+   "tool": "ycb:056_tennis_ball",
+   "object": "036_wood_block",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.1051,
+     0.0472,
+     0.0464,
+     0.5309064521960102
+    ],
+    "tool": [
+     -0.0339,
+     -0.0333,
+     -0.03,
+     0.0339,
+     0.0333,
+     0.038,
+     0.03797999888658524,
+     0.05009232412652308
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.045390923364695725,
+     0.7284226534558973
+    ]
+   }
+  },
+  "t11-061_foam_brick-iii": {
+   "id": "t11-061_foam_brick-iii",
+   "tool": "ycb:044_flat_screwdriver",
+   "object": "061_foam_brick",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0392,
+     0.0265,
+     0.026,
+     0.06289741699856326
+    ],
+    "tool": [
+     -0.018,
+     -0.0176,
+     -0.03,
+     0.018,
+     0.0176,
+     0.1873,
+     0.18728828311823253,
+     0.03792926337909651
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.02530435567850198,
+     0.5997439925492832
+    ]
+   }
+  },
+  "t11-071_nine_hole_-none": {
+   "id": "t11-071_nine_hole_-none",
+   "tool": "ycb:044_flat_screwdriver",
+   "object": "071_nine_hole_peg_test",
+   "fixture": "none",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0781,
+     0.0674,
+     0.0217,
+     0.2366384562076696
+    ],
+    "tool": [
+     -0.018,
+     -0.0176,
+     -0.03,
+     0.018,
+     0.0176,
+     0.1873,
+     0.18728828311823253,
+     0.03792926337909651
+    ],
+    "fix": [
+     0.0,
+     0.0,
+     0.0,
+     0.6
+    ]
+   }
+  },
+  "t11-073-a_lego_dup-i": {
+   "id": "t11-073-a_lego_dup-i",
+   "tool": "ycb:044_flat_screwdriver",
+   "object": "073-a_lego_duplo",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0327,
+     0.0164,
+     0.0125,
+     0.01270999782959967
+    ],
+    "tool": [
+     -0.018,
+     -0.0176,
+     -0.03,
+     0.018,
+     0.0176,
+     0.1873,
+     0.18728828311823253,
+     0.03792926337909651
+    ],
+    "fix": [
+     0.10509464142213631,
+     0.013028690235913647,
+     0.015992987062717814,
+     0.7284226534558973
+    ]
+   }
+  },
+  "t11-073-e_lego_dup-ii": {
+   "id": "t11-073-e_lego_dup-ii",
+   "tool": "ycb:044_flat_screwdriver",
+   "object": "073-e_lego_duplo",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0489,
+     0.0222,
+     0.0171,
+     0.03822883933715863
+    ],
+    "tool": [
+     -0.018,
+     -0.0176,
+     -0.03,
+     0.018,
+     0.0176,
+     0.1873,
+     0.18728828311823253,
+     0.03792926337909651
+    ],
+    "fix": [
+     0.142179684100475,
+     0.03225419616259996,
+     0.00484769512795304,
+     0.6457107334763963
+    ]
+   }
+  },
+  "t12-COAST_GUARD_BO-none": {
+   "id": "t12-COAST_GUARD_BO-none",
+   "tool": "ycb:065-a_cups",
+   "object": "COAST_GUARD_BOAT",
+   "fixture": "none",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0581,
+     0.038,
+     0.0379,
+     0.10347467553505761
+    ],
+    "tool": [
+     -0.0297,
+     -0.0294,
+     -0.03,
+     0.0297,
+     0.0294,
+     0.0331,
+     0.033077956438064576,
+     0.041937003454788374
+    ],
+    "fix": [
+     0.0,
+     0.0,
+     0.0,
+     0.6
+    ]
+   }
+  },
+  "t12-Wrigley_Orbit_-i": {
+   "id": "t12-Wrigley_Orbit_-i",
+   "tool": "ycb:065-a_cups",
+   "object": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.1145,
+     0.0973,
+     0.0255,
+     0.6336953154585683
+    ],
+    "tool": [
+     -0.0297,
+     -0.0294,
+     -0.03,
+     0.0297,
+     0.0294,
+     0.0331,
+     0.033077956438064576,
+     0.041937003454788374
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.05,
+     0.7284226534558973
+    ]
+   }
+  },
+  "t12-Lego_Friends_M-ii": {
+   "id": "t12-Lego_Friends_M-ii",
+   "tool": "ycb:065-a_cups",
+   "object": "Lego_Friends_Mia",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0994,
+     0.0457,
+     0.037,
+     0.18708422561182697
+    ],
+    "tool": [
+     -0.0297,
+     -0.0294,
+     -0.03,
+     0.0297,
+     0.0294,
+     0.0331,
+     0.033077956438064576,
+     0.041937003454788374
+    ],
+    "fix": [
+     0.15,
+     0.03225419616259996,
+     0.008036682885419335,
+     0.6457107334763963
+    ]
+   }
+  },
+  "t12-Thomas_Friends-iii": {
+   "id": "t12-Thomas_Friends-iii",
+   "tool": "ycb:065-a_cups",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0895,
+     0.0252,
+     0.0187,
+     0.07220694173077546
+    ],
+    "tool": [
+     -0.0297,
+     -0.0294,
+     -0.03,
+     0.0297,
+     0.0294,
+     0.0331,
+     0.033077956438064576,
+     0.041937003454788374
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.017835647243800004,
+     0.5997439925492832
+    ]
+   }
+  },
+  "t13-Ecoforms_Plant-i": {
+   "id": "t13-Ecoforms_Plant-i",
+   "tool": "ycb:026_sponge",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0449,
+     0.0441,
+     0.044,
+     0.15493468406348407
+    ],
+    "tool": [
+     -0.0405,
+     -0.0101,
+     -0.03,
+     0.0405,
+     0.0101,
+     0.0822,
+     0.08222232930212098,
+     0.044671337009784366
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.043456795139402614,
+     0.7284226534558973
+    ]
+   }
+  },
+  "t13-Schleich_Afric-ii": {
+   "id": "t13-Schleich_Afric-ii",
+   "tool": "ycb:026_sponge",
+   "object": "Schleich_African_Black_Rhino",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0688,
+     0.0301,
+     0.0206,
+     0.06099408691386989
+    ],
+    "tool": [
+     -0.0405,
+     -0.0101,
+     -0.03,
+     0.0405,
+     0.0101,
+     0.0822,
+     0.08222232930212098,
+     0.044671337009784366
+    ],
+    "fix": [
+     0.15,
+     0.03225419616259996,
+     0.004473788304538493,
+     0.6457107334763963
+    ]
+   }
+  },
+  "t13-Office_Depot_D-iii": {
+   "id": "t13-Office_Depot_D-iii",
+   "tool": "ycb:026_sponge",
+   "object": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0739,
+     0.0433,
+     0.0249,
+     0.16034226997854742
+    ],
+    "tool": [
+     -0.0405,
+     -0.0101,
+     -0.03,
+     0.0405,
+     0.0101,
+     0.0822,
+     0.08222232930212098,
+     0.044671337009784366
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.0238289354447335,
+     0.5997439925492832
+    ]
+   }
+  },
+  "t13-3D_Dollhouse_S-none": {
+   "id": "t13-3D_Dollhouse_S-none",
+   "tool": "ycb:026_sponge",
+   "object": "3D_Dollhouse_Swing",
+   "fixture": "none",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0524,
+     0.0476,
+     0.0461,
+     0.1321150958109951
+    ],
+    "tool": [
+     -0.0405,
+     -0.0101,
+     -0.03,
+     0.0405,
+     0.0101,
+     0.0822,
+     0.08222232930212098,
+     0.044671337009784366
+    ],
+    "fix": [
+     0.0,
+     0.0,
+     0.0,
+     0.6
+    ]
+   }
+  },
+  "t14-Guardians_of_t-ii": {
+   "id": "t14-Guardians_of_t-ii",
+   "tool": "ycb:011_banana",
+   "object": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "fixture": "ii",
+   "recipe": "7ec53cb8ed37b0f8",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0507,
+     0.0491,
+     0.0265,
+     0.06134041330402717
+    ],
+    "tool": [
+     -0.0352,
+     -0.0189,
+     -0.03,
+     0.0352,
+     0.0189,
+     0.1688,
+     0.1687837851047516,
+     0.08642323565562496
+    ],
+    "fix": [
+     0.14171365310857625,
+     0.03225419616259996,
+     0.006943130357744255,
+     0.6457107334763963
+    ]
+   }
+  },
+  "t14-BlackBlack_Nin-iii": {
+   "id": "t14-BlackBlack_Nin-iii",
+   "tool": "ycb:011_banana",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "fixture": "iii",
+   "recipe": "bff6c3b3207a7537",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0778,
+     0.0684,
+     0.0453,
+     0.23511081391534583
+    ],
+    "tool": [
+     -0.0352,
+     -0.0189,
+     -0.03,
+     0.0352,
+     0.0189,
+     0.1688,
+     0.1687837851047516,
+     0.08642323565562496
+    ],
+    "fix": [
+     0.15,
+     0.012980145718268356,
+     0.026645883356823618,
+     0.5997439925492832
+    ]
+   }
+  },
+  "t14-Great_Dinos_Tr-none": {
+   "id": "t14-Great_Dinos_Tr-none",
+   "tool": "ycb:011_banana",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "fixture": "none",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0396,
+     0.0347,
+     0.0229,
+     0.038591173348968257
+    ],
+    "tool": [
+     -0.0352,
+     -0.0189,
+     -0.03,
+     0.0352,
+     0.0189,
+     0.1688,
+     0.1687837851047516,
+     0.08642323565562496
+    ],
+    "fix": [
+     0.0,
+     0.0,
+     0.0,
+     0.6
+    ]
+   }
+  },
+  "t14-Office_Depot_H-i": {
+   "id": "t14-Office_Depot_H-i",
+   "tool": "ycb:011_banana",
+   "object": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "fixture": "i",
+   "recipe": "cd821597ad68fa97",
+   "role": "train",
+   "realise_rate": 1.0,
+   "budget": 16000,
+   "desc": {
+    "obj": [
+     0.0583,
+     0.0427,
+     0.0425,
+     0.24317389291922603
+    ],
+    "tool": [
+     -0.0352,
+     -0.0189,
+     -0.03,
+     0.0352,
+     0.0189,
+     0.1688,
+     0.1687837851047516,
+     0.08642323565562496
+    ],
+    "fix": [
+     0.15,
+     0.013028690235913647,
+     0.05,
+     0.7284226534558973
+    ]
+   }
+  }
+ },
+ "primary": [
+  "t00-008_pudding_bo-none",
+  "t00-036_wood_block-i",
+  "t00-061_foam_brick-ii",
+  "t00-071_nine_hole_-iii",
+  "t01-073-a_lego_dup-i",
+  "t01-073-e_lego_dup-ii",
+  "t01-COAST_GUARD_BO-iii",
+  "t01-Wrigley_Orbit_-none",
+  "t02-Lego_Friends_M-ii",
+  "t02-Thomas_Friends-iii",
+  "t02-Ecoforms_Plant-none",
+  "t02-Schleich_Afric-i",
+  "t03-Office_Depot_D-iii",
+  "t03-3D_Dollhouse_S-none",
+  "t03-Guardians_of_t-i",
+  "t03-BlackBlack_Nin-ii",
+  "t04-Great_Dinos_Tr-none",
+  "t04-Office_Depot_H-i",
+  "t04-003_cracker_bo-ii",
+  "t04-Circo_Fish_Too-iii",
+  "t05-Perricone_MD_C-i",
+  "t05-008_pudding_bo-ii",
+  "t05-036_wood_block-iii",
+  "t05-061_foam_brick-none",
+  "t06-071_nine_hole_-ii",
+  "t06-073-a_lego_dup-iii",
+  "t06-073-e_lego_dup-none",
+  "t06-COAST_GUARD_BO-i",
+  "t07-Wrigley_Orbit_-iii",
+  "t07-Lego_Friends_M-none",
+  "t07-Thomas_Friends-i",
+  "t07-Ecoforms_Plant-ii",
+  "t08-Schleich_Afric-none",
+  "t08-Office_Depot_D-i",
+  "t08-3D_Dollhouse_S-ii",
+  "t08-Guardians_of_t-iii",
+  "t09-BlackBlack_Nin-i",
+  "t09-Great_Dinos_Tr-ii",
+  "t09-Office_Depot_H-iii",
+  "t09-003_cracker_bo-none",
+  "t10-Circo_Fish_Too-ii",
+  "t10-Perricone_MD_C-iii",
+  "t10-008_pudding_bo-none",
+  "t10-036_wood_block-i",
+  "t11-061_foam_brick-iii",
+  "t11-071_nine_hole_-none",
+  "t11-073-a_lego_dup-i",
+  "t11-073-e_lego_dup-ii",
+  "t12-COAST_GUARD_BO-none",
+  "t12-Wrigley_Orbit_-i",
+  "t12-Lego_Friends_M-ii",
+  "t12-Thomas_Friends-iii",
+  "t13-Ecoforms_Plant-i",
+  "t13-Schleich_Afric-ii",
+  "t13-Office_Depot_D-iii",
+  "t13-3D_Dollhouse_S-none",
+  "t14-Guardians_of_t-ii",
+  "t14-BlackBlack_Nin-iii",
+  "t14-Great_Dinos_Tr-none",
+  "t14-Office_Depot_H-i"
+ ],
+ "ood": [],
+ "seeds": {
+  "wave1": [
+   1
+  ],
+  "wave2": [
+   2
+  ]
+ },
+ "play": {
+  "K": 8,
+  "pool": 30,
+  "decisions": 12,
+  "settle": 14,
+  "p_hold": 0.25,
+  "reflex": 2,
+  "scene_limit": 600.0,
+  "intent_timeout": 90,
+  "max_scenes": 60,
+  "uniform_floor": 3,
+  "session": "one simulator per (arm, context, seed); fixture layout realised once around scene 0's start pose (seed-determined, identical across arms); each later scene re-draws the object start pose (rejecting poses that intersect a fixture or leave the start region) by set_start + reset in the same simulator",
+  "charged": "ticks + settle ticks of every labelled branch, counterfactuals included; identical across arms; archive restores are counted separately and reported with a sensitivity analysis at 0 / 50 / 200 equivalent ticks per restore",
+  "p_wedge": 0.4
+ },
+ "priority": {
+  "form": "w_n/sqrt(1+node_visits) + w_t*min(ease/3,1) + w_f*[gap touch/near] + w_i*new_node_yield(node; Laplace 0.5/1) + w_u/sqrt(1+node_expansions) - w_e*log(1+entry_expansions) - w_d*dead_end_rate(node) - w_r*[restore, not a current branch end] - w_q*[not settled]",
+  "w": {
+   "w_n": 1.0,
+   "w_t": 0.5,
+   "w_f": 0.3,
+   "w_i": 0.5,
+   "w_u": 0.3,
+   "w_e": 0.5,
+   "w_d": 0.5,
+   "w_r": 0.1,
+   "w_q": 0.5
+  },
+  "temperature": 0.3,
+  "epsilon": 0.2,
+  "dead_end": "an expansion whose 8 branches produced no settled end or no node different from the source",
+  "reservoir": "<= 5 snapshots per node; a new snapshot replaces the most-expanded one of its node only if its COM is > 3 cm or its yaw > 20 deg from every stored one; otherwise dropped",
+  "eligibility": "restores deterministically (checked on 20 random entries in the smoke test), settled, same session (context, seed, fixture layout), has a feasible pool at expansion (else counted as a dead end)"
+ },
+ "bins": {},
+ "arms": {
+  "G0cw": "Phase 2.13 local continuation rule + wedge family at p_wedge 0.4 of the proposals when a fixture is within 25 cm (wave 1, seed 1)",
+  "Gvw": "state-value transfer (P(useful | class) from the wave-1 graphs of the other contexts) + wedge family (wave 2, seed 2)"
+ },
+ "wedge": {
+  "push": "face away from the fixture, height fraction 0.25-0.9, horizontal push toward the nearest fixture point, length gap + 1-4 cm",
+  "arc": "rotation about the fixture edge axis with the pivot from pivot_for(fixture), angle 20 + 80 * depth deg, contact on the face away from the fixture chosen by arc.contacts",
+  "when": "arc when the gap < 1.2 cm, push otherwise; planner quota frac_wedge for support-face goals"
+ },
+ "wm": {
+  "init": null,
+  "steps": 6000,
+  "lr": "trainer default",
+  "data": "all COMPLETE wave-1 and wave-2 sessions",
+  "device": "cuda (opman_gpu)",
+  "heldout": "2.14 OOD U rollouts (wm_err214) and the trainer's own validation split"
+ },
+ "value": {
+  "builder": "scripts/v215/build_vdata215.py (per-ds 120, heldout 008_pudding_box, 036_wood_block)",
+  "trainer": "scripts/v210b/train_v210b.py"
+ },
+ "controller": {
+  "base": "r1_m3h planner config (candidates 24, frac_arc 0.7, mem, rising, fly_turn, min_turn, kin, w_wm 0.75, mpc29, reflex median, retry, twist_geo, mix210, fix_sweep, kin_extra 232, prerank value, hold_tol 0.8)",
+  "changes": "checkpoint = 2.15 world model; value_path = 2.15 V; frac_wedge 0.3; p_wedge 0.3; graph cache = all 2.15 play graphs (k 6, replacement)",
+  "om": "results/oplay28c/pom/p (Phase 2.8c outcome model, reused and declared)"
+ },
+ "evaluation": {
+  "manifest": "MANIFEST_210B_official (1,080 trials)",
+  "cap_ticks": 600,
+  "seed": 0,
+  "baselines": [
+   "c10b_m0",
+   "ours210",
+   "r1_m3h"
+  ],
+  "contrasts": "paired by trial, cluster bootstrap by cell, McNemar; strata as Phase 2.10b"
+ },
+ "schedule": {
+  "smoke": "07:00",
+  "play": "08:00-10:30",
+  "models": "10:30-11:45",
+  "matrix": "11:45-15:30",
+  "final": "15:30-18:15"
+ },
+ "sha256": "5d587999c814b5acbd3821503a1704b316b19d79886ced9989e612f79f1a57ba"
+}
