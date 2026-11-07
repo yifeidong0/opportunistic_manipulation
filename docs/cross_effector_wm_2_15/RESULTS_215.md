@@ -1,6 +1,6 @@
 # Phase 2.15 results — environment-constraint tipping primitive and a from-scratch pipeline on the Phase 2.10b official benchmark
 
-Updated 2026-11-07 07:09 CET. **Status: PARTIAL — play wave 1 and the H1 control running.** Built by `scripts/v215/page215.py` from `results/phase_2_15/summary_play.json`, `wm_err/ood.json`, `bench.json` (commit 2ebe28a, design sha 5d587999c814). Plan: `PLAN_215.md`; decisions: `DECISIONS_215.md`; failures: `FAILURES_215.md`; handoff: `HANDOFF_215.md`. Benchmark progress: no benchmark trial recorded yet.
+Updated 2026-11-07 08:33 CET. **Status: PARTIAL — play done (H1 measured), models training, benchmark pending.** Built by `scripts/v215/page215.py` from `results/phase_2_15/summary_play.json`, `wm_err/ood.json`, `bench.json` (commit c0891ff, design sha 5d587999c814). Plan: `PLAN_215.md`; decisions: `DECISIONS_215.md`; failures: `FAILURES_215.md`; handoff: `HANDOFF_215.md`. Benchmark progress: no benchmark trial recorded yet.
 
 ## Verdict
 _Written after every result of the phase is seen (pending)._
@@ -22,10 +22,22 @@ _Written after every result of the phase is seen (pending)._
 Reading: on a low step the family does what was asked (the step blocks the bottom edge, the push above the centre of mass turns the object to standing, deeper push = more rotation); against a wall of the object's own height there is no edge to pivot over, so pressing cannot tip it — walls remain the domain of the existing brace / pivot families; the turned-wall arc stage found no candidate under the strict contact filter (loosened afterwards to −0.3 on the face-normal test).
 
 ## Experiment 1 — the wedge family in goal-free play (H1; paired G0cw − G0c on the same scenes)
-_Not available yet._
+| arm | sessions (partial) | charged ticks | branches | distinct nodes (mean) | transitions (mean) | node-curve AUC | tool-induced settled face changes (sessions ≥ 1) | with fixture contact | flat → standing/edge | wedge branches | wedge: tip onsets / face changes / flat → standing |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| G0c · local continuation rule without the wedge family (control) | 45 (0) | 720,000 | 14,539 | 30.44 | 29.07 | 16.098 | 1096 (42/45) | 561 | 86 | 0 | 0 / 0 / 0 |
+| G0cw · local continuation rule + wedge family (ours, wave 1) | 60 (0) | 960,000 | 19,423 | 24.82 | 29.38 | 12.67 | 1672 (56/60) | 1105 | 119 | 5922 | 1257 / 707 / 38 |
+
+| contrast (paired by context, cluster bootstrap, 95 %) | n | Δ distinct nodes | Δ transitions | Δ node AUC | Δ face changes | wins/ties/losses | Δ fixture-assisted | Δ flat → standing | Δ tip onsets |
+|---|---|---|---|---|---|---|---|---|---|
+| G0cw-G0c | 45 | +1.36 [-1.27, +4.00] (n = 45) | +4.11 [+0.42, +8.09] (n = 45) | +0.02 [-1.04, +1.08] (n = 45) | +7.00 [-0.22, +13.96] (n = 45) | 25/3/17 | +12.09 [+5.38, +18.58] (n = 45) | +0.02 [-0.73, +0.73] (n = 45) | +9.64 [+0.29, +18.56] (n = 45) |
 
 ### By fixture family
-_Not available yet._
+| fixture family | n pairs | face changes: ours / control | Δ face changes | flat → standing: ours / control | Δ flat → standing | Δ distinct nodes | wedge branches (ours) | wedge onsets / face changes |
+|---|---|---|---|---|---|---|---|---|
+| no fixture | 0 | — | — | — | — | — | — | — |
+| straight wall (i) | 15 | 216 / 311 | -6.33 [-20.34, +4.80] (n = 15) | 1 / 8 | -0.47 [-1.13, +0.00] (n = 15) | -4.33 [-9.00, +0.14] (n = 15) | 1967 | 147 / 73 |
+| low step (ii) | 15 | 746 / 487 | +17.27 [+5.67, +28.07] (n = 15) | 71 / 67 | +0.27 [-1.73, +2.00] (n = 15) | +5.07 [+0.80, +10.07] (n = 15) | 2013 | 696 / 377 |
+| turned wall (iii) | 15 | 449 / 298 | +10.07 [+1.53, +19.53] (n = 15) | 15 / 11 | +0.27 [-0.73, +1.40] (n = 15) | +3.33 [+0.20, +6.33] (n = 15) | 1942 | 414 / 257 |
 
 
 ## Experiment 2 — models trained from scratch on the 2.15 play
