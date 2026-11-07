@@ -10,3 +10,4 @@
 - 08:33 H1 analysis: G0cw − G0c (45 fixture pairs) face changes +7.0 [−0.2, +14.0], fixture-assisted +12.1 [+5.4, +18.6], transitions +4.1, nodes +1.4 n.s., flat→standing null; step +17.3, turned wall +10.1, straight wall −6.3 face changes. WM training 1.73 M ticks; pair clips rendering; benchmark auto-launch armed.
 - 09:08 artifact v1 published (14ErBsyFKnPTSrgAsWw1to); wm_err: w215 worse than c5w (1.21 vs 1.03 @30); nograph queue stopped, r1_wedge (face strata) launched; w215c continuation planned (DECISIONS 7).
 - 10:06 w215c held-out 1.083 → switch (DECISIONS 8); main eval restarted as ours215c (12 units), ablations ours215c_nowedge / r1_wedge 4 units each; 252 + 38 w215 records archived.
+- 10:12 hourly report loop relaunched with a 6 GB cap (first launch at 2 GB was OOM-killed by the summary step); queues: ours215c 12 units, ours215c_nowedge 4, r1_wedge 4.
