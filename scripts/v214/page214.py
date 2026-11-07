@@ -82,6 +82,21 @@ def pilot2_table():
     return "\n".join(rows) + f"\n\n**Kept by the rules of DECISIONS 12:** {', '.join(k for k, v in P['keep'].items() if v) or 'none'}; not kept: {', '.join(k for k, v in P['keep'].items() if not v) or 'none'}.\n"
 
 
+def old_bench_table():
+    O = load("results/phase_2_14/old_bench.json")
+    if not O:
+        return "_Not available yet._\n"
+    rows = ["| controller | valid trials | all | reorientation yaw | reorientation face | reposition | repose yaw | repose face | with fixture | without |", "|---|---|---|---|---|---|---|---|---|---|"]
+    names = dict(c10b_m0="c10b_m0 · frozen Phase 2.10b controller", ours210="ours210 · frozen Phase 2.10 controller (2.10b protocol)", r1_m3h="r1_m3h · value-ranked proposals + hold (best post-hoc, full matrix completed in this phase)", r1_m3h__side="r1_m3h + side-contact filter (face strata only, stopped for futility)")
+    f = lambda s, k: (f"{s[k]['k']}/{s[k]['n']} ({100 * s[k]['rate']:.1f} %)" if k in s else "—")
+    for c, s in O["controllers"].items():
+        rows.append(f"| {names.get(c, c)} | {s['valid']} | {f(s, 'all')} | {f(s, 'reorientation yaw')} | {f(s, 'reorientation face')} | {f(s, 'reposition')} | {f(s, 'repose yaw')} | {f(s, 'repose face')} | {f(s, 'nfix 1')} | {f(s, 'nfix 0')} |")
+    pr = ""
+    for k, v in O["paired"].items():
+        pr += f"\nPaired on the overlapping valid face-stratum trials ({v['n']}): {k} {v['delta_pp'][0]:+.1f} pp [{v['delta_pp'][1]:+.1f}, {v['delta_pp'][2]:+.1f}], discordant {v['discordant'][0]} / {v['discordant'][1]}, McNemar p = {v['mcnemar_p']}; rates {100 * v['rates'][0]:.1f} / {100 * v['rates'][1]:.1f} %.\n"
+    return "The 80 % target is not reached and, with the current primitives, cannot be: face-change goals (support-face reorientation and repose) succeed in 5–33 % of trials for every controller, because the generated contacts press the top face and the objects do not tip; 119 of 194 failures of the best controller are 'face change missed'. The frozen controllers were evaluated in Phase 2.10b; r1_m3h was previously run on a declared subset and is completed on the full matrix here; the side-contact filter was a targeted attempt on the face strata.\n\n" + "\n".join(rows) + "\n" + pr
+
+
 def wm_table():
     W = load("results/phase_2_14/wm_err/ood.json") or load("results/phase_2_14/wm_err/ood_UG0c.json")
     if not W:
@@ -175,6 +190,9 @@ Three directions, each with a shuffled control: **Gv** replaces the hand-written
 ![mpc](../../results/phase_2_14/figures/mpc.png)
 
 {mpc_tables()}
+
+## Extension — closed-loop success on the Phase 2.10b official benchmark (user request, target 80 %; DECISIONS 18, 19, 23)
+{old_bench_table()}
 
 ## Failures and limitations
 See `FAILURES_214.md` (five contexts have no valid MPC goal layouts; archive restoration is not real-robot executable; CPU-only training).
