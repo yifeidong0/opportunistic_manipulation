@@ -231,6 +231,11 @@ class MPC28(SkillMPC):
             if n_ > 0.02:
                 for t in rising_push(self.obj, Rc, p, np.array([d[0] / n_, d[1] / n_, 0.0]), rng, n=max(2, K // 3), zmin=0.2):
                     add(dict(t, L=float(min(0.16, n_ + 0.02))), "push")
+        if float(self.c.get("frac_wedge", 0.0)) > 0 and self.gen.step is not None:    # Phase 2.15: environment-constraint tipping candidates for support-face goals (opt-in)
+            from opportunistic_play.play.wedge215 import goal_needs_face_change, wedge_pool
+            if goal_needs_face_change(self.obj, Rc, R_goal):
+                for th in wedge_pool(self.gen, m, rng, int(round(K * float(self.c["frac_wedge"]))), R_goal):
+                    add(th, "wedge_" + th.get("wedge", "push"), None)
         if float(self.c.get("frac_arc", 0.0)) > 0:
             n = 0; lim = int(round(K * float(self.c["frac_arc"])))
             for th in self._arc_pool(m, Rc, R_goal, rv_w, lim, rng):
@@ -531,7 +536,7 @@ def make_planner(policy, env, u, g, obj, tool, wm, library, planner, rng, mask, 
         library.obj = obj; gen = GenericContactGenerator(g, obj, horizon=15, step=u.step_geometry(), rng=rng, lib=library)
         return SkillMPC(wm, g, gen, ContactArchive(obj), obj, u.step_geometry(), cfg=dict(LEGACY_27, **planner), rng=rng, mask_jaw=mask, mode="model", env=env, record=record)
     sg = (u.fixture_geometry() if planner.get("fixture_set") else u.step_geometry()) if u.fixture_specs else None
-    gen = GenericContactGenerator(g, obj, horizon=int(planner.get("horizon", BASE["horizon"])), step=sg, rng=rng, lib=EffectLibrary(obj), cfg=dict(ms_choices=planner.get("ms_choices", [0.4, 0.6, 0.9]), p_fixture=planner.get("p_fixture", 0.5), L_rel=1.3, direct_nav=True, nav_turn=planner.get("nav_turn", True), min_turn=planner.get("min_turn", False), gentle=planner.get("gentle", 1.0)))
+    gen = GenericContactGenerator(g, obj, horizon=int(planner.get("horizon", BASE["horizon"])), step=sg, rng=rng, lib=EffectLibrary(obj), cfg=dict(ms_choices=planner.get("ms_choices", [0.4, 0.6, 0.9]), p_fixture=planner.get("p_fixture", 0.5), L_rel=1.3, direct_nav=True, nav_turn=planner.get("nav_turn", True), min_turn=planner.get("min_turn", False), gentle=planner.get("gentle", 1.0), p_wedge=planner.get("p_wedge", 0.0)))
     mode = dict(sim="sim", oracle="oracle", hyb="model", model="model", lib="template", random="random", pom="pom", wm="wm", comb="comb")[policy]
     cfg = dict(planner)
     if policy == "model":

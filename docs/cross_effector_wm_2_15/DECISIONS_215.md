@@ -1,0 +1,4 @@
+# Phase 2.15 decisions (append-only)
+
+## 1. Scope (2026-11-07 06:37 CET)
+User request: (a) a primitive that pushes the object's side into an environment constraint (step / wall) so that it tips over it, push depth controlling the angle, and a sampling / planning bias that favours tool + environment reorientation; smoke test first. (b) Integrate V pre-ranking, hold and the graph cache; collect play data and train the world model from scratch (no fine-tune, no frozen controller) and evaluate on the Phase 2.10b official matrix (1,080 trials). (c) 12 h; videos. Honest expectation stated now: the matrix's face strata (9–31 %) are the target; a from-scratch world model in 12 h on this machine depends on GPU training (opman_gpu env present); the baseline numbers for comparison are c10b_m0 59.3 %, ours210 59.8 % and r1_m3h 64.9 % on the same trials.

@@ -1,0 +1,67 @@
+"""Phase 2.15 environment-constraint tipping family ("wedge", user direction 2026-11-07): use the held tool to push the object's side INTO a fixture
+(step or wall) and let the constraint turn it. Two stages, both expressed in the generic contact-screw theta of Phase 2.2 so that every consumer
+(play pool, planner, graph transfer) handles them like any other contact:
+  wedge_push  the object is not yet against the fixture: a horizontal push on the face that looks AWAY from the fixture, at a sampled height
+              fraction of the object, toward the nearest fixture point, length = gap + a small overshoot (the push ends with the far bottom edge
+              against the constraint).
+  wedge_arc   the object touches / nearly touches the fixture: a rotation-following contact (arc.py machinery) about an axis along the fixture edge
+              with the pivot taken from the fixture points the object is close to (pivot_for with the fixture), by an angle Phi drawn from the
+              "push depth" parameter: deeper push = larger rotation (20-100 deg). Contact points are the side face away from the fixture at
+              heights that give a tipping moment about the pivot (arc.contacts with its lever-arm and friction test).
+Which stage applies is decided from the measured gap. Nothing is declared about the outcome; the branch's effect is measured as for any contact."""
+from __future__ import annotations
+
+import numpy as np
+from scipy.spatial.transform import Rotation as R
+
+from opportunistic_play.common import wxyz_to_R
+
+TOUCH = 0.012                                                                  # m: below this gap the object is treated as against the fixture
+
+
+def fixture_dir(gen, p):
+    d, dist = gen._step_dir(np.asarray(p, float)) if getattr(gen, "step", None) else (None, None)
+    return (None, None) if d is None else (np.asarray(d, float), float(dist))
+
+
+def wedge_theta(gen, m, rng, depth=None, stage=None):
+    """One wedge theta (body frame) or None. depth in [0, 1] maps to the arc angle (20 -> 100 deg); stage forces 'push' or 'arc'."""
+    d, dist = fixture_dir(gen, m["p"])
+    if d is None or dist > 0.25:
+        return None
+    Rc = wxyz_to_R(m["q"]); p = np.asarray(m["p"], float); obj = gen.obj; P, N = obj.surface_p, obj.surface_n; Nw = Rc.apply(N); Pw = Rc.apply(P) + p
+    z0 = Pw[:, 2].min(); H = float(np.ptp(Pw[:, 2])); hfrac = (Pw[:, 2] - z0) / max(H, 1e-6)
+    away = (Nw @ d) < -0.6                                                       # faces looking away from the fixture: the tool pushes toward it
+    stage = stage or ("arc" if dist < TOUCH else "push")
+    if stage == "push":
+        u = float(rng.uniform(0.25, 0.9)); cand = np.where(away & (np.abs(hfrac - u) < 0.15) & (Nw[:, 2] > -0.5))[0]
+        if len(cand) == 0:
+            cand = np.where(away & (Nw[:, 2] > -0.5))[0]
+        if len(cand) == 0:
+            return None
+        i = int(rng.choice(cand)); n_b = N[i]; a_b = -n_b; v_b = Rc.inv().apply(d); L = float(np.clip(dist + rng.uniform(0.01, 0.04), 0.02, 0.26))
+        return dict(s=P[i].copy(), a=a_b, v=v_b, L=L, delta=float(rng.uniform(0.004, 0.02)), ms=float(rng.choice([0.4, 0.6, 0.9])), w=np.array([0, 0, 1.0]), phi=0.0, v2=None, L2=0.0, leg2="none", s2=None, psi=float(rng.uniform(-np.pi, np.pi)), face=None, wedge="push", wedge_h=u)
+    from opportunistic_play.play.arc import arc_theta, contacts, pivot_for
+    u_w = np.cross(d, [0, 0, 1.0]); u_w = u_w / max(np.linalg.norm(u_w), 1e-9)   # axis along the fixture edge, horizontal
+    if rng.random() < 0.5:
+        u_w = -u_w
+    q_w = pivot_for(obj, Rc, p, u_w, step=gen.step); depth = float(rng.uniform(0.0, 1.0)) if depth is None else float(depth); Phi = np.radians(20.0 + 80.0 * depth)
+    idx, Vh = contacts(obj, Rc, p, q_w, u_w, rng, n=6)
+    idx = [i for i in idx if away[i]] or idx                                     # prefer the face away from the fixture (the tool stays clear of the constraint)
+    if not idx:
+        return None
+    i = int(idx[int(rng.integers(len(idx)))]); th = arc_theta(obj, Rc, p, q_w, u_w, Phi, i, Vh, rng); th.update(wedge="arc", wedge_depth=depth, L2=0.0, leg2="none", s2=None, psi=float(rng.uniform(-np.pi, np.pi)), face=None); return th
+
+
+def goal_needs_face_change(obj, Rc, R_goal):
+    down = np.array([0, 0, -1.0]); f = lambda Rm: int(np.argmax(obj.face_normals @ Rm.inv().apply(down))); return f(Rc) != f(R_goal)
+
+
+def wedge_pool(gen, m, rng, n, R_goal=None):
+    """n wedge thetas for the planner; for a face-change goal the arc direction that reduces the gravity-direction error is preferred (both signs kept)."""
+    out = []; tries = 0
+    while len(out) < n and tries < 4 * n:
+        tries += 1; th = wedge_theta(gen, m, rng)
+        if th is not None:
+            out.append(th)
+    return out

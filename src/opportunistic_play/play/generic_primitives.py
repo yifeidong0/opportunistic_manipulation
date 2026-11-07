@@ -42,6 +42,11 @@ class GenericContactGenerator(CandidateGenerator):
     # ------------------------------------------------------------------ theta sampling
     def sample_theta(self, m, rng=None) -> dict:
         rng = rng or self.rng; Rc = wxyz_to_R(m["q"])
+        if self.step is not None and float(self.cfg.get("p_wedge", 0.0)) > 0 and rng.random() < float(self.cfg["p_wedge"]):   # Phase 2.15: environment-constraint tipping family (opt-in)
+            from opportunistic_play.play.wedge215 import wedge_theta
+            th = wedge_theta(self, m, rng)
+            if th is not None:
+                return th
         P, N = self.obj.surface_p, self.obj.surface_n
         up = (Rc.apply(N))[:, 2]
         ok = np.where(up > -0.5)[0]                                   # faces reachable from above / the sides
@@ -111,6 +116,8 @@ class GenericContactGenerator(CandidateGenerator):
 
     def instantiate(self, m, th: dict, source: str = "random", pred=None, meta_extra=None):
         Rc = wxyz_to_R(m["q"]); p_c = np.asarray(m["p"], float)
+        if th.get("wedge"):
+            source = "wedge_" + str(th["wedge"])                               # Phase 2.15: the family label follows the theta, whoever drew it
         if hasattr(self.obj, "world_vertices"):
             self._z_top = float(self.obj.world_vertices(Rc, p_c)[:, 2].max())
             if self.cfg.get("direct_nav", False):

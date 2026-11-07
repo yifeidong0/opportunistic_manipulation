@@ -38,10 +38,11 @@ from opportunistic_play.play.play29 import SAVE, atomic_savez
 
 D = json.load(open("results/phase_2_14/DESIGN_214.json")); P = D["play"]; PR = D["priority"]; flat_state, nest_state = play213.flat_state, play213.nest_state
 # Gn (brief: novelty-only archive control) = Gg priority with the tipping and fixture terms zeroed
-ARMS = ("U", "G0c", "Ua", "Gg", "Gn", "Gh", "Gt", "Gts", "Gt2", "Gt2s", "Gv", "Gvs", "Gf", "Gfs", "G0"); ARCHIVE_ARMS = ("Ua", "Gg", "Gn", "Gh"); TRANSFER_ARMS = ("Gt", "Gts", "Gt2", "Gt2s"); CONT_ARMS = ("G0c", "Gt", "Gts", "Gt2", "Gt2s", "Gf", "Gfs", "G0")
-STATS_ARMS = ("Gv", "Gvs", "Gf", "Gfs")                                            # second transfer study: statistics of source graphs (graph214.stats)
+ARMS = ("U", "G0c", "Ua", "Gg", "Gn", "Gh", "Gt", "Gts", "Gt2", "Gt2s", "Gv", "Gvs", "Gf", "Gfs", "G0", "Uw", "Gvw"); ARCHIVE_ARMS = ("Ua", "Gg", "Gn", "Gh"); TRANSFER_ARMS = ("Gt", "Gts", "Gt2", "Gt2s"); CONT_ARMS = ("G0c", "Gt", "Gts", "Gt2", "Gt2s", "Gf", "Gfs", "G0")
+STATS_ARMS = ("Gv", "Gvs", "Gf", "Gfs", "Gvw")                                            # second transfer study: statistics of source graphs (graph214.stats)
 # Gh (user variant 17:40): G0c local chaining while a decision still finds a new node; otherwise jump to the best never-expanded archive entry (repeat penalty); TRANSFER_ARMS = ("Gt", "Gts"); CONT_ARMS = ("G0c", "Gt", "Gts", "G0")
-PARENT213 = dict(U="U", G0c="G0c", Ua="U", Gg="U", Gn="U", Gh="U", Gt="G0c", Gts="G0c", Gt2="G0c", Gt2s="G0c", Gv="G0c", Gvs="G0c", Gf="G0c", Gfs="G0c", G0="G0")                              # which Phase 2.13 arm supplies pool / labelled set / continuation rule
+PARENT213 = dict(U="U", G0c="G0c", Ua="U", Gg="U", Gn="U", Gh="U", Gt="G0c", Gts="G0c", Gt2="G0c", Gt2s="G0c", Gv="G0c", Gvs="G0c", Gf="G0c", Gfs="G0c", G0="G0", Uw="U", Gvw="G0c")
+WEDGE_ARMS = ("Uw", "Gvw")                                                        # Phase 2.15: wedge family in the proposal mixture (p_wedge)                              # which Phase 2.13 arm supplies pool / labelled set / continuation rule
 
 
 def cont_value(x, visits):
@@ -129,7 +130,7 @@ class Collector214(play213.Collector213):
         sc["start_valid"] = start_valid
         if not start_valid:
             stat["invalid"] = 1; return sc, out_r, out_t, stat
-        pl = make_planner("oracle", env, u, self.g, u.obj, a.tool, None, None, dict(candidates=a.k, frac_arc=0.7, frac_chain=0.0, frac_direct=0.0, w_library=0.0, w_chain=0.0, rising=True, fixture_set=True, min_turn=True, fly_turn=True, mem=False), rng=rng, mask=mask); pl.reset(); pl.gen.H = 60; pl.gen.mpc_mode = True; bx = u.fixture_geometry()
+        pl = make_planner("oracle", env, u, self.g, u.obj, a.tool, None, None, dict(candidates=a.k, frac_arc=0.7, frac_chain=0.0, frac_direct=0.0, w_library=0.0, w_chain=0.0, rising=True, fixture_set=True, min_turn=True, fly_turn=True, mem=False, p_wedge=(float(getattr(a, "p_wedge", 0.0)) if self.arm214 in WEDGE_ARMS else 0.0)), rng=rng, mask=mask); pl.reset(); pl.gen.H = 60; pl.gen.mpc_mode = True; bx = u.fixture_geometry()
         self._cur_entry = None
         for d in range(int(a.decisions)):
             if time.time() - t0 > float(a.scene_limit):
@@ -188,7 +189,7 @@ class Collector214(play213.Collector213):
                 continue
             if not ok_e:
                 break
-            if self.arm214 in ("Gv", "Gvs") and rng.random() > 0.2:             # Gv: transferred state value + novelty, no hand-written tipping / fixture terms
+            if self.arm214 in ("Gv", "Gvs", "Gvw") and rng.random() > 0.2:             # Gv: transferred state value + novelty, no hand-written tipping / fixture terms
                 gv = lambda x: 2.0 * self.stats.v(x[3]) + 0.3 / np.sqrt(1.0 + self.graph.visits.get(x[3]["key"], 0)) - 0.5 * float(not x[3]["settled"])
                 r = max(ok_e, key=lambda x: gv(x) + 1e-3 * rng.random()); r[0]["continue_value"] = round(float(gv(r)), 3); r[0]["stat_value"] = round(float(self.stats.v(r[3])), 3)
             elif self.arm214 in CONT_ARMS and rng.random() > 0.2:
@@ -231,8 +232,8 @@ def load_library(lib_dir, sources, ctx, shuffle, seed):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--arm", required=True, choices=ARMS); ap.add_argument("--ctx", required=True); ap.add_argument("--seed", type=int, required=True); ap.add_argument("--budget", type=int, default=None); ap.add_argument("--out", required=True)
     ap.add_argument("--library", default=None); ap.add_argument("--sources", nargs="*", default=[]); ap.add_argument("--window", type=int, default=600, help="Gt/Gts: charged ticks of the cold-start window"); ap.add_argument("--rank", default="predictor", choices=["predictor", "descriptor"])
-    ap.add_argument("--source-filter", default="all", choices=["all", "same_object", "same_tool"], help="Gt2: keep only sources sharing the destination's object (or tool)"); ap.add_argument("--predictor", default="results/phase_2_14/transfer/predictor.json"); ap.add_argument("--max-scenes", type=int, default=None); ap.add_argument("--decisions", type=int, default=None); ap.add_argument("--scene-limit", type=float, default=None); x = ap.parse_args()
-    ctx = D["contexts"][x.ctx]; budget = x.budget or ctx["budget"]; a = play_args(ctx["object"], ctx["tool"], "A", x.seed); a.select = "uniform"; a.fixtures = "train"; a.decisions = int(x.decisions or P["decisions"]); a.scene_limit = float(x.scene_limit or P["scene_limit"]); max_scenes = int(x.max_scenes or P["max_scenes"])
+    ap.add_argument("--source-filter", default="all", choices=["all", "same_object", "same_tool"], help="Gt2: keep only sources sharing the destination's object (or tool)"); ap.add_argument("--predictor", default="results/phase_2_14/transfer/predictor.json"); ap.add_argument("--max-scenes", type=int, default=None); ap.add_argument("--decisions", type=int, default=None); ap.add_argument("--scene-limit", type=float, default=None); ap.add_argument("--p-wedge", type=float, default=0.4, help="Uw / Gvw: share of proposals drawn from the wedge family when a fixture is within reach"); x = ap.parse_args()
+    ctx = D["contexts"][x.ctx]; budget = x.budget or ctx["budget"]; a = play_args(ctx["object"], ctx["tool"], "A", x.seed); a.select = "uniform"; a.fixtures = "train"; a.p_wedge = float(x.p_wedge); a.decisions = int(x.decisions or P["decisions"]); a.scene_limit = float(x.scene_limit or P["scene_limit"]); max_scenes = int(x.max_scenes or P["max_scenes"])
     split = json.loads(play213.split_file().read_text()); out = Path(x.out); out.mkdir(parents=True, exist_ok=True); f = out / "index.json"; tel = Telemetry(out / "resource_log.csv", f"{x.arm}/s{x.seed}/{x.ctx}")
     lib, used, pred, stats = None, [], None, None
     srcs = [s_ for s_ in x.sources if s_ != x.ctx and (x.source_filter == "all" or (x.source_filter == "same_object" and D["contexts"][s_]["object"] == ctx["object"]) or (x.source_filter == "same_tool" and D["contexts"][s_]["tool"] == ctx["tool"]))]
