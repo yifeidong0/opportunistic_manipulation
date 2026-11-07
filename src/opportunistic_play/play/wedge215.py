@@ -31,7 +31,7 @@ def wedge_theta(gen, m, rng, depth=None, stage=None, p_arc=0.5):
         return None
     Rc = wxyz_to_R(m["q"]); p = np.asarray(m["p"], float); obj = gen.obj; P, N = obj.surface_p, obj.surface_n; Nw = Rc.apply(N); Pw = Rc.apply(P) + p
     z0 = Pw[:, 2].min(); H = float(np.ptp(Pw[:, 2])); hfrac = (Pw[:, 2] - z0) / max(H, 1e-6)
-    away = (Nw @ d) < -0.6                                                       # faces looking away from the fixture: the tool pushes toward it
+    away = (Nw @ d) < -0.3                                                       # faces looking away from the fixture (loose for turned walls): the tool pushes toward it
     stage = stage or (("arc" if rng.random() < p_arc else "push") if dist < TOUCH else "push")
     if stage == "push":
         u = float(rng.uniform(0.5, 0.95)); cand = np.where(away & (np.abs(hfrac - u) < 0.15) & (Nw[:, 2] > -0.5))[0]   # upper half of the far face: a blocked bottom edge then gives a tipping moment
