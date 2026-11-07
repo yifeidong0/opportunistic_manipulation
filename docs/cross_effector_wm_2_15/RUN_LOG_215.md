@@ -15,3 +15,4 @@
 - 12:02 funnel diagnostic: wedge proposed 31k / executed 54 on 2,107 face decisions; nowedge ablation stopped (84 records kept), ours215c_wedgeforce launched on 2 units (DECISIONS 9).
 - 12:15 user away for the afternoon: queue limits raised 8/2/2 → 10/3/3 (gate 8 GB free kept); new directions received (tool-geometry primitives, play→MPC gap, 3x3 mosaics) → PLAN_215B.md
 - 12:33 pom215 done (6 min); ours215c_pom215 face-with-fixture launched (3 units); main lowered to 7 units.
+- 13:08 A2 audit done (DECISIONS_215B 6); pom215 evaluation raised to 5 units (audit units freed).
