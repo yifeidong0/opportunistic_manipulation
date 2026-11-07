@@ -1,6 +1,6 @@
 # Phase 2.14 results — global frontier archive, cold-start transfer, matched play → world model → graph-MPC
 
-Updated 2026-11-07 06:10 CET. **Status: COMPLETE (qualitative videos being added, updated 06:10).** Built by `scripts/v214/page214.py` from `results/phase_2_14/summary_*.json`, `mpc_summary.json`, `wm_err/ood.json` (commit aa3b537, design sha 754e143554f9). Method: `METHOD_214.md`; decisions: `DECISIONS_214.md`; failures: `FAILURES_214.md`; handoff: `HANDOFF_214.md`.
+Updated 2026-11-07 06:58 CET. **Status: COMPLETE (qualitative videos added 06:58).** Built by `scripts/v214/page214.py` from `results/phase_2_14/summary_*.json`, `mpc_summary.json`, `wm_err/ood.json` (commit 2d3efbd, design sha 754e143554f9). Method: `METHOD_214.md`; decisions: `DECISIONS_214.md`; failures: `FAILURES_214.md`; handoff: `HANDOFF_214.md`.
 
 ## Verdict
 **Verdict (written after every result was seen).** **Exploration (H1/H2):** restoring prioritised historical simulator states (Gg) does not beat the local continuation rule G0c: coverage −1.9 nodes [−4.1, +0.4] and face changes +4.5 [−0.9, +10.8] over 54 pairs; prioritisation beats random restoration (+4.1 nodes [+2.5, +5.7], +9.6 face changes [+5.4, +14.4]), and random restoration itself costs coverage (Ua − U −3.9 [−5.8, −1.9]); the novelty-only control Gn shows the loss comes from restoration, not from the tipping / fixture terms. The user's variant Gh (chain locally while a step finds a new node, else jump to the best never-expanded state) removes the loss (nodes −0.04 [−1.9, +1.8] vs G0c) and keeps the rare-event gain (+7.1 face changes [+2.9, +12.0]) with 30 % fewer restores, but does not raise coverage above G0c. Archive restoration is a simulator privilege. **Action transfer (H3):** cold-start transfer of verified source actions (Gt) gives no early or final advantage (node AUC +0.03 [−0.63, +0.78]; first flat-to-standing later by 1,056 ticks [+72, +2,116]); shuffled sources cost coverage; same-object sources and family priors are worse than the local rule. **Statistics transfer (user direction):** replacing the hand-written tipping / fixture terms of the continuation rule by P(useful | gravity cell, gap bin, tipping-ease bin) estimated from other contexts' graphs (Gv) is the first positive transfer result of this series: on untouched seeds 21–23, +1.56 distinct nodes [+0.26, +2.89] and +4.9 tool-induced face changes [+1.8, +8.1] over G0c (54 pairs), +2.6 nodes over its shuffled control, which is itself below G0c. It does not hold on unseen categories (27 pairs: −0.8 nodes [−2.9, +1.3]), so the claim is bounded to the tool and object set the statistic was estimated on; the local rule G0c holds out of category (+3.8 nodes [+1.4, +6.3] vs U, third and fourth replications of Phase 2.13). **World models (H4):** identically trained fine-tunes on U / G0c / Gg play differ by ≤ 1 % in held-out error (0.996 / 0.990 / 0.999; no fine-tune 1.028; 499 rollouts from unseen contexts). Not supported. **Pipelines and caches (H5):** on 308 frozen trials × 2 planner seeds (≈ 550 valid pairs) M_U 50.1 %, M_G0c 50.1 %, M_Gg 50.7 %, every contrast within ±1 pp with ±3.5 pp intervals; cache-only, WM-only, shuffled-cache and no-fine-tune ablations on the 176 hard trials are all within ±5 pp with ±7–9 pp intervals. Not supported, with narrow intervals. **Old benchmark (user target 80 %):** the best known controller r1_m3h, completed on the full Phase 2.10b official matrix, scores 621/957 = 64.9 % (+5.6 pp [+2.9, +7.9] over the frozen controller on 935 paired trials, discordant 102 / 50); face-change strata stay at 9–31 % for every controller, and a side-contact proposal filter on those strata was null (−0.7 pp [−6.3, +4.8], stopped for futility). 80 % is not reachable with the current primitive set: about 90 % of generated contacts press the top face and the remaining side contacts do not tip the objects. **Reachability limit:** every result of the phase points to the same bottleneck as Phases 2.12–2.13: flat objects do not tip under pushes; the next lever is a lifting or wall-braced edge-lift primitive, which is generator and physics work. **Operational:** 1,081 play sessions, 4,196 MPC trials, 3 world models, 13 videos; 0 of ≈ 2,300 scenes wall-cut; slice peak 15 GB of 19, no OOM; two self-inflicted stalls (edit error, queue starvation) recorded in FAILURES with no lost data.
@@ -202,24 +202,25 @@ Held-out set: U play of the 9 OOD contexts (seed 1), 499 rollouts; combined erro
 | M_cacheG0c_wmU | 176 / 308 | 155 | 42 (27.1 %) | 440 / 2129 | 439.3 | 109.8 |
 | M_cacheGg_wmG0c | 176 / 308 | 156 | 39 (25.0 %) | 461 / 2305 | 460.3 | 119.8 |
 | M_none | 176 / 308 | 155 | 37 (23.9 %) | 0 / 2266 | 482.5 | 122.9 |
+| M_r1m3h | 308 / 308 | 275 | 155 (56.4 %) | 0 / 2768 | 448.1 | 79.5 |
 
 **Success by stratum (k/n, valid trials):**
 
-| stratum | M_G0c | M_G0c_s1 | M_G0c_shuf | M_Gg | M_Gg_s1 | M_U | M_U_s1 | M_c5w | M_cacheG0c_wmU | M_cacheGg_wmG0c | M_none |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| all | 135/276 | 143/279 | 38/156 | 138/276 | 142/276 | 137/275 | 140/278 | 39/156 | 42/155 | 39/156 | 37/155 |
-| yaw | 72/87 | 71/87 | — | 68/87 | 72/86 | 68/86 | 73/86 | — | — | — | — |
-| face | 19/87 | 25/88 | 22/87 | 22/87 | 24/87 | 22/87 | 21/88 | 24/88 | 22/87 | 27/88 | 22/87 |
-| reposition | 27/34 | 30/34 | — | 30/34 | 29/34 | 29/34 | 26/34 | — | — | — | — |
-| repose | 17/68 | 17/70 | 16/69 | 18/68 | 17/69 | 18/68 | 20/70 | 15/68 | 20/68 | 12/68 | 15/68 |
-| face_repose | 36/155 | 42/158 | 38/156 | 40/155 | 41/156 | 40/155 | 41/158 | 39/156 | 42/155 | 39/156 | 37/155 |
-| flat | 67/126 | 63/127 | 10/66 | 67/126 | 61/125 | 69/126 | 66/127 | 12/66 | 13/65 | 11/65 | 10/65 |
-| tippable | 68/150 | 80/152 | 28/90 | 71/150 | 81/151 | 68/149 | 74/151 | 27/90 | 29/90 | 28/91 | 27/90 |
-| primary | 182/376 | 180/378 | 56/214 | 192/376 | 184/374 | 188/374 | 190/376 | 56/216 | 64/216 | 50/214 | 58/214 |
-| ood | 44/88 | 53/90 | 10/49 | 42/88 | 50/89 | 43/88 | 45/90 | 11/48 | 10/47 | 14/49 | 8/48 |
-| ood_tool | 16/38 | 22/38 | 2/20 | 17/38 | 18/38 | 18/38 | 17/38 | 2/20 | 3/20 | 3/20 | 1/20 |
-| ood_object_instance | 14/27 | 15/27 | 4/16 | 16/27 | 14/27 | 13/27 | 16/27 | 4/15 | 3/16 | 5/16 | 4/15 |
-| ood_object_category | 14/23 | 16/25 | 4/13 | 9/23 | 18/24 | 12/23 | 12/25 | 5/13 | 4/11 | 6/13 | 3/13 |
+| stratum | M_G0c | M_G0c_s1 | M_G0c_shuf | M_Gg | M_Gg_s1 | M_U | M_U_s1 | M_c5w | M_cacheG0c_wmU | M_cacheGg_wmG0c | M_none | M_r1m3h |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | 135/276 | 143/279 | 38/156 | 138/276 | 142/276 | 137/275 | 140/278 | 39/156 | 42/155 | 39/156 | 37/155 | 155/275 |
+| yaw | 72/87 | 71/87 | — | 68/87 | 72/86 | 68/86 | 73/86 | — | — | — | — | 74/88 |
+| face | 19/87 | 25/88 | 22/87 | 22/87 | 24/87 | 22/87 | 21/88 | 24/88 | 22/87 | 27/88 | 22/87 | 21/84 |
+| reposition | 27/34 | 30/34 | — | 30/34 | 29/34 | 29/34 | 26/34 | — | — | — | — | 34/34 |
+| repose | 17/68 | 17/70 | 16/69 | 18/68 | 17/69 | 18/68 | 20/70 | 15/68 | 20/68 | 12/68 | 15/68 | 26/69 |
+| face_repose | 36/155 | 42/158 | 38/156 | 40/155 | 41/156 | 40/155 | 41/158 | 39/156 | 42/155 | 39/156 | 37/155 | 47/153 |
+| flat | 67/126 | 63/127 | 10/66 | 67/126 | 61/125 | 69/126 | 66/127 | 12/66 | 13/65 | 11/65 | 10/65 | 73/126 |
+| tippable | 68/150 | 80/152 | 28/90 | 71/150 | 81/151 | 68/149 | 74/151 | 27/90 | 29/90 | 28/91 | 27/90 | 82/149 |
+| primary | 182/376 | 180/378 | 56/214 | 192/376 | 184/374 | 188/374 | 190/376 | 56/216 | 64/216 | 50/214 | 58/214 | 212/374 |
+| ood | 44/88 | 53/90 | 10/49 | 42/88 | 50/89 | 43/88 | 45/90 | 11/48 | 10/47 | 14/49 | 8/48 | 49/88 |
+| ood_tool | 16/38 | 22/38 | 2/20 | 17/38 | 18/38 | 18/38 | 17/38 | 2/20 | 3/20 | 3/20 | 1/20 | 20/37 |
+| ood_object_instance | 14/27 | 15/27 | 4/16 | 16/27 | 14/27 | 13/27 | 16/27 | 4/15 | 3/16 | 5/16 | 4/15 | 16/27 |
+| ood_object_category | 14/23 | 16/25 | 4/13 | 9/23 | 18/24 | 12/23 | 12/25 | 5/13 | 4/11 | 6/13 | 3/13 | 13/24 |
 
 **Paired contrasts:**
 
@@ -297,6 +298,38 @@ Held-out set: U play of the 9 OOD contexts (seed 1), 499 rollouts; combined erro
 | M_cacheG0c_wmU-M_G0c | tippable | 89 | +4.49 pp [-3.49, +12.50] (n = 89) | 9 / 5 | 0.424 | 32.6 / 28.1 |
 | M_cacheG0c_wmU-M_G0c | primary | 107 | +5.61 pp [-0.89, +11.82] (n = 107) | 9 / 3 | 0.146 | 29.9 / 24.3 |
 | M_cacheG0c_wmU-M_G0c | ood | 47 | +2.13 pp [+0.00, +6.82] (n = 47) | 4 / 3 | 1.0 | 21.3 / 19.1 |
+| M_Gg-M_r1m3h | all | 272 | -5.51 pp [-9.45, -2.19] (n = 272) | 9 / 24 | 0.0135 | 50.4 / 55.9 |
+| M_Gg-M_r1m3h | face_repose | 151 | -3.97 pp [-8.84, +1.34] (n = 151) | 5 / 11 | 0.2101 | 25.8 / 29.8 |
+| M_Gg-M_r1m3h | face | 83 | +1.20 pp [-3.80, +6.17] (n = 83) | 3 / 2 | 1.0 | 25.3 / 24.1 |
+| M_Gg-M_r1m3h | repose | 68 | -10.29 pp [-17.81, -1.61] (n = 68) | 2 / 9 | 0.0654 | 26.5 / 36.8 |
+| M_Gg-M_r1m3h | flat | 125 | -4.00 pp [-8.80, +0.79] (n = 125) | 3 / 8 | 0.2266 | 53.6 / 57.6 |
+| M_Gg-M_r1m3h | tippable | 147 | -6.80 pp [-13.92, +0.00] (n = 147) | 6 / 16 | 0.0525 | 47.6 / 54.4 |
+| M_Gg-M_r1m3h | primary | 185 | -4.32 pp [-7.98, -1.05] (n = 185) | 5 / 13 | 0.0963 | 51.9 / 56.2 |
+| M_Gg-M_r1m3h | ood | 87 | -8.05 pp [-16.87, +0.00] (n = 87) | 4 / 11 | 0.1185 | 47.1 / 55.2 |
+| M_G0c-M_r1m3h | all | 272 | -7.35 pp [-12.64, -2.23] (n = 272) | 13 / 33 | 0.0045 | 49.3 / 56.6 |
+| M_G0c-M_r1m3h | face_repose | 151 | -7.95 pp [-13.61, -2.05] (n = 151) | 7 / 19 | 0.029 | 23.2 / 31.1 |
+| M_G0c-M_r1m3h | face | 83 | -3.61 pp [-12.20, +4.71] (n = 83) | 4 / 7 | 0.5488 | 21.7 / 25.3 |
+| M_G0c-M_r1m3h | repose | 68 | -13.24 pp [-21.92, -4.48] (n = 68) | 3 / 12 | 0.0352 | 25.0 / 38.2 |
+| M_G0c-M_r1m3h | flat | 125 | -4.80 pp [-11.48, +1.81] (n = 125) | 5 / 11 | 0.2101 | 53.6 / 58.4 |
+| M_G0c-M_r1m3h | tippable | 147 | -9.52 pp [-16.76, -1.26] (n = 147) | 8 / 22 | 0.0161 | 45.6 / 55.1 |
+| M_G0c-M_r1m3h | primary | 185 | -7.57 pp [-14.29, -1.08] (n = 185) | 8 / 22 | 0.0161 | 49.2 / 56.8 |
+| M_G0c-M_r1m3h | ood | 87 | -6.90 pp [-15.12, +2.41] (n = 87) | 5 / 11 | 0.2101 | 49.4 / 56.3 |
+| M_U-M_r1m3h | all | 271 | -6.27 pp [-11.40, -1.46] (n = 271) | 13 / 30 | 0.0137 | 49.8 / 56.1 |
+| M_U-M_r1m3h | face_repose | 151 | -5.30 pp [-11.73, +2.63] (n = 151) | 8 / 16 | 0.1516 | 25.2 / 30.5 |
+| M_U-M_r1m3h | face | 83 | +0.00 pp [-7.41, +8.54] (n = 83) | 6 / 6 | 1.0 | 24.1 / 24.1 |
+| M_U-M_r1m3h | repose | 68 | -11.76 pp [-20.97, +0.00] (n = 68) | 2 / 10 | 0.0386 | 26.5 / 38.2 |
+| M_U-M_r1m3h | flat | 125 | -3.20 pp [-8.21, +2.40] (n = 125) | 6 / 10 | 0.4545 | 55.2 / 58.4 |
+| M_U-M_r1m3h | tippable | 146 | -8.90 pp [-16.20, -0.82] (n = 146) | 7 / 20 | 0.0192 | 45.2 / 54.1 |
+| M_U-M_r1m3h | primary | 184 | -5.98 pp [-11.58, +0.00] (n = 184) | 8 / 19 | 0.0522 | 50.5 / 56.5 |
+| M_U-M_r1m3h | ood | 87 | -6.90 pp [-17.44, +2.30] (n = 87) | 5 / 11 | 0.2101 | 48.3 / 55.2 |
+| M_r1m3h-M_c5w | all | 152 | +6.58 pp [+0.00, +12.66] (n = 152) | 18 / 8 | 0.0755 | 30.9 / 24.3 |
+| M_r1m3h-M_c5w | face_repose | 152 | +6.58 pp [+0.00, +12.66] (n = 152) | 18 / 8 | 0.0755 | 30.9 / 24.3 |
+| M_r1m3h-M_c5w | face | 84 | -1.19 pp [-8.05, +5.88] (n = 84) | 5 / 6 | 1.0 | 25.0 / 26.2 |
+| M_r1m3h-M_c5w | repose | 68 | +16.18 pp [+7.25, +24.66] (n = 68) | 13 / 2 | 0.0074 | 38.2 / 22.1 |
+| M_r1m3h-M_c5w | flat | 65 | +4.62 pp [-1.61, +11.11] (n = 65) | 5 / 2 | 0.4531 | 23.1 / 18.5 |
+| M_r1m3h-M_c5w | tippable | 87 | +8.05 pp [-1.37, +16.30] (n = 87) | 13 / 6 | 0.1671 | 36.8 / 28.7 |
+| M_r1m3h-M_c5w | primary | 105 | +7.62 pp [+1.83, +13.64] (n = 105) | 11 / 3 | 0.0574 | 33.3 / 25.7 |
+| M_r1m3h-M_c5w | ood | 47 | +4.26 pp [-11.63, +18.75] (n = 47) | 7 / 5 | 0.7744 | 25.5 / 21.3 |
 
 
 ## Extension — closed-loop success on the Phase 2.10b official benchmark (user request, target 80 %; DECISIONS 18, 19, 23)
