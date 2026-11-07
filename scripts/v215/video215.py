@@ -22,7 +22,7 @@ def setup(design):
     for c in D["contexts"].values():
         v.NAMES.setdefault(c["object"], pretty(c["object"])); v.TOOLN.setdefault(c["tool"], pretty(c["tool"].split(":")[-1]))
     v.FIXN.update({"none": "no fixture", "i": "straight wall (i)", "ii": "low step (ii)", "iii": "turned wall (iii)"})
-    v.ARMN.update({"U": "U · uniform play", "Uw": "Uw · uniform + wedge", "G0c": "G0c · without wedge", "G0cw": "G0cw · with wedge (ours)", "Gvw": "Gvw · transfer + wedge"})
+    v.ARMN.update({"U": "U · uniform play", "Uw": "Uw · uniform + wedge", "G0c": "G0c · no wedge family", "G0cw": "G0cw · wedge (ours)", "Gvw": "Gvw · transfer+wedge"})
 
 
 def main():
