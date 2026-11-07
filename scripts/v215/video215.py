@@ -1,6 +1,6 @@
 """Phase 2.15 same-scene play videos: the Phase 2.13 renderer (scripts/v213/video213.py: kinematic replay of logged simulator states, simulated
 contact forces, grid synchronised by charged tick) with the 2.15 design (60 contexts over 15 tools x 21 objects, fixture families none / i / ii / iii)
-and the 2.15 arm names. Two arms give a 1 x 2 grid, four arms the 2 x 2 grid of Phase 2.14.
+and the 2.15 arm names. Two arms give a 1 x 2 grid, four arms the 2 x 2 grid of Phase 2.14 (the renderer derives the rows from two columns).
   PYTHONPATH=src python scripts/v215/video215.py pair --ctx t00-008_pudding_bo-ii --seed 1 --scene 0 --arms G0c G0cw --root results/phase_2_15/play --out results/phase_2_15/videos/pair_wedge_<ctx>_s1_sc0.mp4"""
 import argparse, importlib.util, json, re, subprocess, sys
 from pathlib import Path
@@ -22,11 +22,7 @@ def setup(design):
     for c in D["contexts"].values():
         v.NAMES.setdefault(c["object"], pretty(c["object"])); v.TOOLN.setdefault(c["tool"], pretty(c["tool"].split(":")[-1]))
     v.FIXN.update({"none": "no fixture", "i": "straight wall (i)", "ii": "low step (ii)", "iii": "turned wall (iii)"})
-    v.ARMN.update({"U": "U · uniform play", "Uw": "Uw · uniform play + wedge family", "G0c": "G0c · local rule, no wedge family", "G0cw": "G0cw · local rule + wedge family (ours)", "Gvw": "Gvw · value transfer + wedge family (ours, wave 2)"})
-    orig = v.render_grid
-    def render(tr, out, rows, cols, *rest):
-        return orig(tr, out, (1 if len(tr) <= 2 else rows), cols, *rest)
-    v.render_grid = render
+    v.ARMN.update({"U": "U · uniform play", "Uw": "Uw · uniform + wedge", "G0c": "G0c · without wedge", "G0cw": "G0cw · with wedge (ours)", "Gvw": "Gvw · transfer + wedge"})
 
 
 def main():
