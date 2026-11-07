@@ -1,0 +1,2 @@
+p214_tw1200_descriptor_Gt_s11 3G -- env SNAP=. CTXS=T0-O0-i,T0-O1-ii,T0-O2-iii,T1-O1-iii,T1-O2-i,T1-O3-ii LIB=results/phase_2_14/dev/G0c/s11 ./scripts/v214/run_arm214.sh Gt 11 results/phase_2_14/pilot/w1200_descriptor --window 1200 --rank descriptor
+p214_tw1200_descriptor_Gt_s12 3G -- env SNAP=. CTXS=T0-O0-i,T0-O1-ii,T0-O2-iii,T1-O1-iii,T1-O2-i,T1-O3-ii LIB=results/phase_2_14/dev/G0c/s12 ./scripts/v214/run_arm214.sh Gt 12 results/phase_2_14/pilot/w1200_descriptor --window 1200 --rank descriptor

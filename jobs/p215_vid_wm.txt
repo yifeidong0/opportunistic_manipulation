@@ -1,0 +1,1 @@
+p215v_wm 8G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json OPLAY_DEVICE=cpu PYTHONPATH=src python scripts/v2/clips29.py wm --roots p214ood --wm results/phase_2_15/wm/w215 --out results/phase_2_15/videos/wm_w215_84 --n 84 --label "w215 (from scratch, Phase 2.15)"

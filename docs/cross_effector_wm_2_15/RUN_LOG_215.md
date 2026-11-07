@@ -18,3 +18,4 @@
 - 13:08 A2 audit done (DECISIONS_215B 6); pom215 evaluation raised to 5 units (audit units freed).
 - 13:47 memory pressure (oomd killed one wedgeforce unit at 13:45): wmonly variant stopped at 22 records (null so far: 0.0 pp on 21 pairs); 18 units remain.
 - 14:40 reports rebuilt (ours215c 966/1,080; pom215 93; wedgeforce 93; r1_wedge 189).
+- 15:26 main evaluation at 1,078/1,080: ablation queues relaunched on the freed units (pom215 7, wedgeforce 5 restricted to face-with-fixture, r1_wedge 4 restricted to face-with-fixture); lists regenerated from disk (re-queues the chunk lost to oomd).

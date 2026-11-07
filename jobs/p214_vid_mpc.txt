@@ -1,0 +1,1 @@
+p214v_mpc_pairs 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src python scripts/v210b/video210b.py grid --spec results/phase_2_14/videos/mpc_pairs_spec.json --out results/phase_2_14/videos/mpc_pairs_M_Gg_vs_r1m3h.mp4

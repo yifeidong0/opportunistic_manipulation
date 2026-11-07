@@ -1,0 +1,1 @@
+p213v_pair_B-1-ii_s1_sc0 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=results/phase_2_13/snap/s2/src python results/phase_2_13/snap/s2/scripts/v213/video213.py pair --ctx B-1-ii --seed 1 --scene 0 --out results/phase_2_13/videos/pair_B-1-ii_s1_sc0.mp4
