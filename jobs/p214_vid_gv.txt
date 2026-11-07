@@ -1,0 +1,2 @@
+p214v_pair_gv_T2-O4-i 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src python scripts/v214/video214.py pair --ctx T2-O4-i --seed 21 --scene 0 --arms U G0c Gv Gvs --root results/phase_2_14/conf2 --out results/phase_2_14/videos/pair_gv_T2-O4-i_s21_sc0.mp4
+p214v_pair_gv_T3-O5-iii 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src python scripts/v214/video214.py pair --ctx T3-O5-iii --seed 21 --scene 0 --arms U G0c Gv Gvs --root results/phase_2_14/conf2 --out results/phase_2_14/videos/pair_gv_T3-O5-iii_s21_sc0.mp4

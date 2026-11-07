@@ -198,7 +198,7 @@ def build_artifact(md):
 
     def vid_block(key):
         cand = sorted((k for k in M if k.startswith(key + "_") and (VD / k).exists()), key=len); name = cand[0] if cand else None
-        if key == "pair_gh" and len(cand) > 1:
+        if key in ("pair_gh", "pair_gv") and len(cand) > 1:
             return "\n".join(vid_one(k, key) for k in cand)
         if name is None:
             return f'<p class="muted">Video {key}: not rendered.</p>'
