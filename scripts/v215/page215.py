@@ -143,7 +143,7 @@ def bench_table():
     pr = ["| contrast (same trials, valid for both) | n | Δ success (pp, cluster bootstrap by context) | discordant (A only / B only) | McNemar p | rates A / B | face strata Δ (n) | repose Δ (n) | with fixture Δ (n) | without fixture Δ (n) |", "|---|---|---|---|---|---|---|---|---|---|"]
     for k, v in O["paired"].items():
         g = lambda s: (f"{v[s]['delta_pp']:+.1f} ({v[s]['n']})" if s in v else "—")
-        pr.append(f"| {k} | {v['n']} | {ci(v['delta_pp'], pct=True)} | {v['discordant'][0]} / {v['discordant'][1]} | {v['mcnemar_p']} | {100 * v['rates'][0]:.1f} / {100 * v['rates'][1]:.1f} | {g('face')} | {g('repose')} | {g('fixture')} | {g('nofixture')} |")
+        d = v['delta_pp']; pr.append(f"| {k} | {v['n']} | {d[0]:+.1f} pp [{d[1]:+.1f}, {d[2]:+.1f}] | {v['discordant'][0]} / {v['discordant'][1]} | {v['mcnemar_p']} | {100 * v['rates'][0]:.1f} / {100 * v['rates'][1]:.1f} | {g('face')} | {g('repose')} | {g('fixture')} | {g('nofixture')} |")
     return "\n".join(rows) + "\n\n**Paired contrasts** (a trial counts when both controllers ran it validly; the previous controllers' records are the Phase 2.10b / 2.14 ones on the same manifest):\n\n" + "\n".join(pr) + "\n"
 
 
@@ -205,7 +205,7 @@ See `FAILURES_215.md`. The wedge family needs a step-like edge: walls of the obj
 CAP = {"gallery_wedge": "Overview: same-scene comparisons, one per fixture family, of play with and without the wedge family (G0cw left, G0c right) on identical scenes, replayed from logged simulator states with simulated contact forces; white frames separate the episodes. Selected by the rule of DECISIONS 4; curated examples, not rates — the paired counts are in the tables.",
        "pair_wedge": "Identical scene, two strategies synchronised by charged tick: G0cw (local rule + wedge family) and G0c (same rule without it). The sidebar names the proposing family of every branch (wedge_push / wedge_arc for the new family). Selected by the declared rule; an example, not a rate.",
        "mpc_pairs": "Same trials of the official benchmark, two controllers: left this phase's from-scratch pipeline (ours215), right the best previous controller (r1_m3h). One trial per cell by the rule of DECISIONS 5 (diverse tools, objects, fixtures; successes and failures of either side). Exact kinematic replays at 0.6×, goal ring and sidebar, synchronised per slot. Curated, not a rate.",
-       "wm_w215": "The from-scratch world model against the simulator on held-out rollouts from the nine unseen contexts of Phase 2.14: left the logged rollout, right the model's free-running prediction from the same first state under the same actions, each panel outlined with the other, rotation error per tick. Rule-sampled clips (clips29 pipeline)."}
+       "wm_w215": "The from-scratch world model (w215) against the simulator on held-out rollouts from the nine unseen contexts of Phase 2.14: left the logged rollout, right the model's free-running prediction from the same first state under the same actions, each panel outlined with the other, rotation error per tick. 74 rule-sampled clips (clips29 pipeline; the renderer was stopped by its memory cap after 74 of 84, FAILURES_215), outcomes tip 20 / fell back 18 / slid 18 / tip with fixture contact 18; about 5 minutes."}
 PLACE = {"## What is being tested": ["gallery_wedge"], "## Experiment 1": ["pair_wedge"], "## Experiment 2": ["wm_w215"], "## Experiment 3": ["mpc_pairs"]}
 
 

@@ -1,6 +1,6 @@
 # Phase 2.15 results — environment-constraint tipping primitive and a from-scratch pipeline on the Phase 2.10b official benchmark
 
-Updated 2026-11-07 09:06 CET. **Status: PARTIAL — play done (H1 measured), models trained, benchmark running (63/1,080 trials recorded).** Built by `scripts/v215/page215.py` from `results/phase_2_15/summary_play.json`, `wm_err/ood.json`, `bench.json` (commit 53bc8fa, design sha 5d587999c814). Plan: `PLAN_215.md`; decisions: `DECISIONS_215.md`; failures: `FAILURES_215.md`; handoff: `HANDOFF_215.md`. Benchmark progress: ours215: 63/1080 trials recorded; ours215_nowedge: 7/1080 trials recorded; ours215_nograph: 6/1080 trials recorded.
+Updated 2026-11-07 09:16 CET. **Status: PARTIAL — play done (H1), models trained, benchmark running (89/1,080 main trials recorded).** Built by `scripts/v215/page215.py` from `results/phase_2_15/summary_play.json`, `wm_err/ood.json`, `bench.json` (commit dd7affc, design sha 5d587999c814). Plan: `PLAN_215.md`; decisions: `DECISIONS_215.md`; failures: `FAILURES_215.md`; handoff: `HANDOFF_215.md`. Benchmark progress: ours215: 89/1080 trials recorded; ours215_nowedge: 15/1080 trials recorded; ours215_nograph: 7/1080 trials recorded; r1_wedge: 8/1080 trials recorded.
 
 ## Verdict
 _Written after every result of the phase is seen (pending)._
@@ -81,7 +81,26 @@ Held-out set: uniform play of the nine Phase 2.14 unseen-category contexts (seed
 
 
 ## Experiment 3 — closed-loop success on the Phase 2.10b official benchmark (H2)
-_Not available yet._
+| controller | valid trials | all | reorientation yaw | reorientation face | reposition | repose yaw | repose face | with fixture | without |
+|---|---|---|---|---|---|---|---|---|---|
+| c10b_m0 · frozen Phase 2.10b controller (previous models) | 955 | 566/955 (59.3 %) | 156/175 (89.1 %) | 48/177 (27.1 %) | 261/300 (87.0 %) | 93/153 (60.8 %) | 8/150 (5.3 %) | 374/640 (58.4 %) | 192/315 (61.0 %) |
+| ours210 · frozen Phase 2.10 controller (2.10b protocol) | 955 | 571/955 (59.8 %) | 166/177 (93.8 %) | 50/177 (28.2 %) | 262/298 (87.9 %) | 85/153 (55.6 %) | 8/150 (5.3 %) | 379/641 (59.1 %) | 192/314 (61.2 %) |
+| r1_m3h · previous models + value pre-rank + hold (best previous, 64.9 %) | 957 | 621/957 (64.9 %) | 160/176 (90.9 %) | 54/176 (30.7 %) | 287/300 (95.7 %) | 106/152 (69.7 %) | 14/153 (9.2 %) | 415/640 (64.8 %) | 206/317 (65.0 %) |
+| ours215 · from-scratch world model + V + wedge family + graph cache (this phase) | 72 | 55/72 (76.4 %) | 15/16 (93.8 %) | 5/14 (35.7 %) | 25/25 (100.0 %) | 9/9 (100.0 %) | 1/8 (12.5 %) | 1/1 (100.0 %) | 54/71 (76.1 %) |
+| ablation · ours215 without the wedge family | 11 | 3/11 (27.3 %) | — | 3/11 (27.3 %) | — | — | — | — | 3/11 (27.3 %) |
+| ablation · ours215 without the graph cache | 6 | 2/6 (33.3 %) | — | 2/6 (33.3 %) | — | — | — | — | 2/6 (33.3 %) |
+| ablation · previous models + wedge family only | 5 | 4/5 (80.0 %) | — | 4/5 (80.0 %) | — | — | — | — | 4/5 (80.0 %) |
+
+**Paired contrasts** (a trial counts when both controllers ran it validly; the previous controllers' records are the Phase 2.10b / 2.14 ones on the same manifest):
+
+| contrast (same trials, valid for both) | n | Δ success (pp, cluster bootstrap by context) | discordant (A only / B only) | McNemar p | rates A / B | face strata Δ (n) | repose Δ (n) | with fixture Δ (n) | without fixture Δ (n) |
+|---|---|---|---|---|---|---|---|---|---|
+| ours215-r1_m3h | 71 | +5.6 pp [+0.0, +5.7] | 7 / 3 | 0.3438 | 77.5 / 71.8 | +0.0 (21) | +6.2 (16) | — | +5.7 (70) |
+| ours215-ours210 | 70 | +0.0 pp [+0.0, +0.0] | 4 / 4 | 1.0 | 75.7 / 75.7 | -13.6 (22) | +11.8 (17) | — | +0.0 (69) |
+| ours215-ours215_nowedge | 10 | +0.0 pp [+0.0, +0.0] | 0 / 0 | 1.0 | 30.0 / 30.0 | +0.0 (10) | — | — | +0.0 (10) |
+| ours215-ours215_nograph | 5 | -20.0 pp [-20.0, -20.0] | 0 / 1 | 1.0 | 20.0 / 40.0 | -20.0 (5) | — | — | -20.0 (5) |
+| r1_wedge-r1_m3h | 5 | +0.0 pp [+0.0, +0.0] | 0 / 0 | 1.0 | 80.0 / 80.0 | +0.0 (5) | — | — | +0.0 (5) |
+| ours215_nowedge-r1_m3h | 11 | -18.2 pp [-18.2, -18.2] | 1 / 3 | 0.625 | 27.3 / 45.5 | -18.2 (11) | — | — | -18.2 (11) |
 
 
 ## Failures and limitations
