@@ -47,6 +47,9 @@ def screen(V, T_GT, info, reg, region="working"):
     ok_w, _ = exposed_working(V, T_GT, reg, region)
     if ok_w < 0.5:
         reasons.append("working_part_covered" if region == "working" else "handle_covered")
+    z_G_in_T = np.linalg.inv(T_GT)[:3, 2]                                         # approach axis (out of the fingers) in the tool frame; at the nest the tool's +z is world up
+    if float(z_G_in_T @ np.array([0, 0, 1.0])) > 0.2:
+        reasons.append("approach_from_below")
     return len(reasons) == 0, reasons
 
 
