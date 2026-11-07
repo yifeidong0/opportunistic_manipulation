@@ -11,7 +11,7 @@ D = json.load(open("results/phase_2_15/DESIGN_215.json")); RES = Path("results/p
 STATUS = sys.argv[1] if len(sys.argv) > 1 else "PARTIAL"; NOW = time.strftime("%Y-%m-%d %H:%M CET"); COMMIT = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 LAB = dict(G0c="G0c · local continuation rule without the wedge family (control)", G0cw="G0cw · local continuation rule + wedge family (ours, wave 1)", Gvw="Gvw · state-value transfer + wedge family (ours, wave 2, seed 2)", U="U · uniform play", Uw="Uw · uniform play + wedge family")
 FIXL = dict(none="no fixture", i="straight wall (i)", ii="low step (ii)", iii="turned wall (iii)")
-CTRL = dict(c10b_m0="c10b_m0 · frozen Phase 2.10b controller (previous models)", ours210="ours210 · frozen Phase 2.10 controller (2.10b protocol)", r1_m3h="r1_m3h · previous models + value pre-rank + hold (best previous, 64.9 %)", ours215="ours215 · from-scratch world model + V + wedge family + graph cache (this phase)",
+CTRL = dict(c10b_m0="c10b_m0 · frozen Phase 2.10b controller (previous models)", ours210="ours210 · frozen Phase 2.10 controller (2.10b protocol)", r1_m3h="r1_m3h · previous models + value pre-rank + hold (best previous, 64.9 %)", ours215c="ours215c · from-scratch world model (w215c) + V + wedge family + graph cache (this phase, main)", ours215c_nowedge="ablation · ours215c without the wedge family", ours215_w215a="archived · ours215 with the first world model w215 (252 trials before the switch of DECISIONS 8; not pooled)", ours215_nowedge_w215a="archived · no-wedge ablation with w215 (38 trials, not pooled)", ours215="ours215 · from-scratch world model + V + wedge family + graph cache (this phase)",
             ours215_nowedge="ablation · ours215 without the wedge family", ours215_nograph="ablation · ours215 without the graph cache", r1_wedge="ablation · previous models + wedge family only")
 
 
@@ -149,7 +149,7 @@ def bench_table():
 
 def progress_line():
     M = json.load(open("docs/cross_effector_wm_2_11/MANIFEST_210B_official.json")); n = sum(len(c["trials"]) for c in M["cells"].values()); out = []
-    for c in ("ours215", "ours215_nowedge", "ours215_nograph", "r1_wedge"):
+    for c in ("ours215c", "ours215c_nowedge", "r1_wedge"):
         d = RES / "mpc" / c / "official_t600"; k = len(list(d.glob("*.json"))) if d.exists() else 0
         if k:
             out.append(f"{c}: {k}/{n} trials recorded")

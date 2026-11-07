@@ -6,7 +6,7 @@ exactly one controller succeeded (alternating which one), else both succeeded, e
 import argparse, json
 from pathlib import Path
 
-ap = argparse.ArgumentParser(); ap.add_argument("--left", default="ours215"); ap.add_argument("--right", default="r1_m3h"); ap.add_argument("--out", required=True); ap.add_argument("--per-tool", type=int, default=1); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--left", default="ours215c"); ap.add_argument("--right", default="r1_m3h"); ap.add_argument("--out", required=True); ap.add_argument("--per-tool", type=int, default=1); a = ap.parse_args()
 M = json.load(open("docs/cross_effector_wm_2_11/MANIFEST_210B_official.json")); FAM = ["face", "repose", "yaw", "reposition"]
 RL = Path(f"results/phase_2_15/mpc/{a.left}/official_t600"); RR = Path(f"results/oplay210b/eval/{a.right}/official_t600")
 if not RR.exists():
