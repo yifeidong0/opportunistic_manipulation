@@ -140,11 +140,31 @@ def bench_table():
     f = lambda s, k: (f"{s[k]['k']}/{s[k]['n']} ({100 * s[k]['rate']:.1f} %)" if k in s else "—")
     for c, s in O["controllers"].items():
         rows.append(f"| {CTRL.get(c, c)} | {s['valid']} | {f(s, 'all')} | {f(s, 'reorientation yaw')} | {f(s, 'reorientation face')} | {f(s, 'reposition')} | {f(s, 'repose yaw')} | {f(s, 'repose face')} | {f(s, 'nfix 1')} | {f(s, 'nfix 0')} |")
-    pr = ["| contrast (same trials, valid for both) | n | Δ success (pp, cluster bootstrap by context) | discordant (A only / B only) | McNemar p | rates A / B | face strata Δ (n) | repose Δ (n) | with fixture Δ (n) | without fixture Δ (n) |", "|---|---|---|---|---|---|---|---|---|---|"]
+    pr = ["| contrast (same trials, valid for both) | n | Δ success (pp, cluster bootstrap by context) | discordant (A only / B only) | McNemar p | rates A / B | face strata Δ (n) | face strata with a fixture Δ (n) | repose Δ (n) | with fixture Δ (n) | without fixture Δ (n) |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for k, v in O["paired"].items():
         g = lambda s: (f"{v[s]['delta_pp']:+.1f} ({v[s]['n']})" if s in v else "—")
-        d = v['delta_pp']; pr.append(f"| {k} | {v['n']} | {d[0]:+.1f} pp [{d[1]:+.1f}, {d[2]:+.1f}] | {v['discordant'][0]} / {v['discordant'][1]} | {v['mcnemar_p']} | {100 * v['rates'][0]:.1f} / {100 * v['rates'][1]:.1f} | {g('face')} | {g('repose')} | {g('fixture')} | {g('nofixture')} |")
+        d = v['delta_pp']; pr.append(f"| {k} | {v['n']} | {d[0]:+.1f} pp [{d[1]:+.1f}, {d[2]:+.1f}] | {v['discordant'][0]} / {v['discordant'][1]} | {v['mcnemar_p']} | {100 * v['rates'][0]:.1f} / {100 * v['rates'][1]:.1f} | {g('face')} | {g('face_fixture')} | {g('repose')} | {g('fixture')} | {g('nofixture')} |")
     return "\n".join(rows) + "\n\n**Paired contrasts** (a trial counts when both controllers ran it validly; the previous controllers' records are the Phase 2.10b / 2.14 ones on the same manifest):\n\n" + "\n".join(pr) + "\n"
+
+
+def funnel_table():
+    """Proposal funnel on the face-strata trials (records' funnel field): decisions, executed proposals by family, wedge proposed vs executed, families of the executed proposals in successful trials."""
+    import glob
+    from collections import Counter
+    M = json.load(open("docs/cross_effector_wm_2_11/MANIFEST_210B_official.json")); T = {t["id"]: t for c in M["cells"].values() for t in c["trials"]}
+    rows = ["| controller (face strata, valid trials so far) | trials | decisions | executed by family (top 6) | wedge proposed → executed (push / arc) | successful trials | executed families in successful trials |", "|---|---|---|---|---|---|---|"]
+    for ctrl in ("ours215c", "ours215c_nowedge", "r1_wedge", "ours215c_wedgeforce"):
+        ex = Counter(); ok = Counter(); wk = Counter(); n = dec = ns = 0
+        for f in glob.glob(f"results/phase_2_15/mpc/{ctrl}/official_t600/*.json"):
+            r = json.loads(Path(f).read_text()); t = T.get(r["id"], {})
+            if r.get("invalid_start") or t.get("stratum") != "face":
+                continue
+            n += 1; fu = r.get("funnel", {}); ex.update(fu.get("executed_by_source", {})); dec += fu.get("decisions", 0); wk["push"] += fu.get("wedge_push", 0); wk["arc"] += fu.get("wedge_arc", 0)
+            if r["success"]:
+                ns += 1; ok.update(fu.get("executed_by_source", {}))
+        if n:
+            rows.append(f"| {CTRL.get(ctrl, ctrl)} | {n} | {dec:,} | {', '.join(f'{k} {v}' for k, v in ex.most_common(6))} | {wk['push']:,} / {wk['arc']:,} → {ex.get('wedge_push', 0)} / {ex.get('wedge_arc', 0)} | {ns} | {', '.join(f'{k} {v}' for k, v in ok.most_common(5)) or '—'} |")
+    return "\n".join(rows) + "\n" if len(rows) > 2 else "_Not available yet._\n"
 
 
 def progress_line():
@@ -192,6 +212,10 @@ Scene starts are identical for the two arms (same context seed → same fixture 
 
 ## Experiment 3 — closed-loop success on the Phase 2.10b official benchmark (H2)
 {bench_table()}
+### Proposal funnel on the support-face strata (why the primitive does or does not act in MPC)
+The planner draws 30 % of its proposals from the wedge family when the goal needs a support-face change and a fixture is within 25 cm (120 of the 360 face-strata trials have no fixture, so the family cannot act there); whether one is executed depends on the ranking (V pre-rank, then outcome-model / world-model scoring). Proposed counts are summed over all decisions of the trial; executed counts are the proposals actually run.
+
+{funnel_table()}
 
 ## Failures and limitations
 See `FAILURES_215.md`. The wedge family needs a step-like edge: walls of the object's height block but do not tip it. The outcome model is the Phase 2.8c one (not retrained). One seed per wave; the H1 control covers the 45 fixture contexts of wave 1 only.

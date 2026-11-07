@@ -44,7 +44,7 @@ def paired(a, b):
     for _ in range(4000):
         pick = rng.choice(len(ug), len(ug)); bs.append(np.concatenate([d[idx[ug[j]]] for j in pick]).mean())
     bb = sum(a[i]["success"] and not b[i]["success"] for i in ids); cc = sum(b[i]["success"] and not a[i]["success"] for i in ids); row = dict(n=len(ids), delta_pp=[round(100 * float(d.mean()), 2), round(100 * float(np.percentile(bs, 2.5)), 2), round(100 * float(np.percentile(bs, 97.5)), 2)], discordant=[bb, cc], mcnemar_p=round(mcnemar(bb, cc), 4), rates=[round(float(np.mean([a[i]["success"] for i in ids])), 4), round(float(np.mean([b[i]["success"] for i in ids])), 4)])
-    for name, sel in (("face", lambda t: t.get("stratum") == "face"), ("repose", lambda t: t["family"] == "repose"), ("fixture", lambda t: t.get("n_fix", 0) > 0), ("nofixture", lambda t: t.get("n_fix", 0) == 0)):
+    for name, sel in (("face", lambda t: t.get("stratum") == "face"), ("face_fixture", lambda t: t.get("stratum") == "face" and t.get("n_fix", 0) > 0), ("repose", lambda t: t["family"] == "repose"), ("fixture", lambda t: t.get("n_fix", 0) > 0), ("nofixture", lambda t: t.get("n_fix", 0) == 0)):
         S = [i for i in ids if sel(T[i])]
         if len(S) > 1:
             ds = np.array([float(a[i]["success"]) - float(b[i]["success"]) for i in S]); b2 = sum(a[i]["success"] and not b[i]["success"] for i in S); c2 = sum(b[i]["success"] and not a[i]["success"] for i in S); row[name] = dict(n=len(S), delta_pp=round(100 * float(ds.mean()), 2), discordant=[b2, c2], mcnemar_p=round(mcnemar(b2, c2), 4), rates=[round(float(np.mean([a[i]["success"] for i in S])), 4), round(float(np.mean([b[i]["success"] for i in S])), 4)])
