@@ -3,7 +3,8 @@ import json, os
 from pathlib import Path
 
 D = json.load(open("results/phase_2_15/DESIGN_215.json")); n = 0
-for arm, s in (("G0cw", 1), ("Gvw", 2)):
+# the H1 control (G0c, seed 1, fixture contexts; DECISIONS 3) is training data too
+for arm, s in (("G0cw", 1), ("Gvw", 2), ("G0c", 1)):
     for c in D["primary"]:
         src = Path(f"results/phase_2_15/play/{arm}/s{s}/{c}"); f = src / "index.json"
         if not f.exists() or json.load(open(f)).get("status") != "COMPLETE":

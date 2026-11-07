@@ -6,7 +6,7 @@ below 1), standing/edge-to-face-change conversion, first rare event (censored), 
 expansions, dead ends, new-node yield per expansion), the transfer funnel (Gt / Gts), high-force ticks and RSS. Paired contrasts over (context, seed)
 with a cluster bootstrap (4,000 resamples). Restore sensitivity: curves recomputed with every archive restore charged 50 / 200 equivalent ticks.
   python scripts/v214/analyze214.py --root results/phase_2_14/play --arms U G0c Ua Gg --seeds 1 2 3 --out results/phase_2_14/summary_play.json"""
-import argparse, json
+import argparse, json, os
 from collections import Counter
 from pathlib import Path
 
@@ -14,7 +14,9 @@ import numpy as np
 
 ap = argparse.ArgumentParser(); ap.add_argument("--root", default="results/phase_2_14/play"); ap.add_argument("--arms", nargs="+", default=["U", "G0c", "Ua", "Gg"]); ap.add_argument("--seeds", nargs="+", type=int, default=[1, 2, 3]); ap.add_argument("--ctxs", default="primary")
 ap.add_argument("--out", default="results/phase_2_14/summary_play.json"); ap.add_argument("--pairs", nargs="+", default=["Gg-G0c", "Gg-Ua", "G0c-U", "Ua-U", "Gg-U", "Gn-Gg", "Gn-Ua", "Gn-G0c", "Gn-U", "Gh-G0c", "Gh-Gg", "Gh-Gn", "Gh-U", "Gh-Ua", "Gv-G0c", "Gv-Gvs", "Gvs-G0c", "Gv-U", "Gt-G0c", "Gt-Gts", "Gts-G0c", "G0-U", "G0-G0c"]); ap.add_argument("--restore-cost", nargs="+", type=int, default=[0, 50, 200]); a = ap.parse_args()
-D = json.load(open("results/phase_2_14/DESIGN_214.json")); ROOT = Path(a.root); GRID = D["metrics"]["grid"]; CTXS = D["primary"] if a.ctxs == "primary" else (D["ood"] if a.ctxs == "ood" else a.ctxs.split(","))
+D = json.load(open(os.environ.get("P214_DESIGN", "results/phase_2_14/DESIGN_214.json"))); ROOT = Path(a.root)
+# Phase 2.15 designs carry no metrics block: the 2.14 grid applies
+GRID = D.get("metrics", {}).get("grid") or json.load(open("results/phase_2_14/DESIGN_214.json"))["metrics"]["grid"]; CTXS = D["primary"] if a.ctxs == "primary" else (D["ood"] if a.ctxs == "ood" else a.ctxs.split(","))
 
 
 def boot(vals, n=4000, seed=0):
@@ -82,7 +84,9 @@ def session(arm, seed, ctx):
                 first=main["first"], modes=dict(modes), hi_force_per_1k=round(1000 * sum(e["hi_force_ticks"] for e in E) / max(B, 1), 1), rss_peak_mb=I.get("rss_peak_mb"), seconds=round(I.get("seconds", 0)),
                 archive=dict(entries=A.get("entries"), nodes=A.get("nodes"), restores=A.get("restores"), expansions=A.get("expansions"), repeated=A.get("repeated_expansions"), dead_ends=A.get("dead_ends"), new_nodes=A.get("new_nodes"), dropped=A.get("dropped"), mean_entropy=(round(float(np.mean(ent)), 3) if ent else None),
                              yield_per_expansion=(round(A["new_nodes"] / A["expansions"], 3) if A.get("expansions") else None), archive_picks=sum(sc["stat"].get("archive_picks", 0) for sc in I["scenes"]), local_picks=sum(sc["stat"].get("local_picks", 0) for sc in I["scenes"]), no_pool=sum(sc["stat"].get("no_pool", 0) for sc in I["scenes"])),
-                funnel=funnel, gmap_edges=len(gm), library=I["manifest"].get("library", []))
+                funnel=funnel, gmap_edges=len(gm), library=I["manifest"].get("library", []),
+                wedge_edges=sum(str(e["family"]).startswith("wedge") for e in E), wedge_tips=sum(bool(e["labels"]["face_change"] and e["labels"]["contact"] and str(e["family"]).startswith("wedge")) for e in E), wedge_onsets=sum(bool(e["labels"]["tip_onset"] and str(e["family"]).startswith("wedge")) for e in E),
+                wedge_f2s=sum(bool(e["src"]["tip_ease"] < 1.0 <= e["dst"]["tip_ease"] and e["dst"].get("settled", True) and e["labels"]["contact"] and str(e["family"]).startswith("wedge")) for e in E), wedge_env=sum(bool(e["labels"]["env"] and str(e["family"]).startswith("wedge")) for e in E))
 
 
 def main():
@@ -97,7 +101,7 @@ def main():
         ref = S.get(("U",) + k[1:]); v["ticks_to_ref"] = None
         if ref is not None and ref["status"] == "COMPLETE" and v["status"] == "COMPLETE":
             target = 0.8 * ref["nodes"]; grid = [g * v["budget"] for g in GRID]; hit = [g for g, c in zip(grid, v["curve_nodes"]) if c >= target]; v["ticks_to_ref"] = int(hit[0]) if hit else int(v["budget"])
-    keys = ["nodes", "transitions", "auc_nodes", "auc_trans", "tool_tips", "fixture_tips", "onsets", "flat_to_standing", "standing_decisions", "ticks_to_ref", "hi_force_per_1k"]
+    keys = ["nodes", "transitions", "auc_nodes", "auc_trans", "tool_tips", "fixture_tips", "onsets", "flat_to_standing", "standing_decisions", "ticks_to_ref", "hi_force_per_1k", "wedge_edges", "wedge_tips", "wedge_f2s", "wedge_onsets"]
     arms = {}
     for arm in a.arms:
         V = [v for k, v in S.items() if k[0] == arm and v["status"] == "COMPLETE"]
@@ -106,7 +110,7 @@ def main():
         modes = Counter()
         for v in V:
             modes.update(v["modes"])
-        arms[arm] = dict(sessions=len(V), partial=sum(1 for k, v in S.items() if k[0] == arm and v["status"] != "COMPLETE"), ticks=sum(v["ticks"] for v in V), edges=sum(v["edges"] for v in V), **{k: sum(v[k] for v in V) for k in ("nodes", "transitions", "tool_tips", "fixture_tips", "onsets", "passive_tips", "flat_to_standing", "decisions", "standing_decisions", "restores", "restores_in_budget", "scenes", "scenes_wall_cut")},
+        arms[arm] = dict(sessions=len(V), partial=sum(1 for k, v in S.items() if k[0] == arm and v["status"] != "COMPLETE"), ticks=sum(v["ticks"] for v in V), edges=sum(v["edges"] for v in V), **{k: sum(v[k] for v in V) for k in ("nodes", "transitions", "tool_tips", "fixture_tips", "onsets", "passive_tips", "flat_to_standing", "decisions", "standing_decisions", "restores", "restores_in_budget", "scenes", "scenes_wall_cut", "wedge_edges", "wedge_tips", "wedge_f2s", "wedge_onsets", "wedge_env")},
                          mean_nodes=round(float(np.mean([v["nodes"] for v in V])), 2), mean_trans=round(float(np.mean([v["transitions"] for v in V])), 2), auc_nodes=round(float(np.mean([v["auc_nodes"] for v in V])), 3), auc_trans=round(float(np.mean([v["auc_trans"] for v in V])), 3),
                          sessions_with_tool_tip=sum(v["tool_tips"] > 0 for v in V), sessions_with_f2s=sum(v["flat_to_standing"] > 0 for v in V), conversion=round(float(np.mean([v["conversion"] for v in V if v["conversion"] is not None])), 3) if any(v["conversion"] is not None for v in V) else None,
                          mode_share={m: round(c / max(sum(modes.values()), 1), 3) for m, c in modes.items()}, hi_force_per_1k=round(float(np.mean([v["hi_force_per_1k"] for v in V])), 1), rss_peak_mb=max((v["rss_peak_mb"] or 0) for v in V), mean_seconds=round(float(np.mean([v["seconds"] for v in V]))),

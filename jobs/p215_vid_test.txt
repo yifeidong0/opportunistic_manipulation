@@ -1,0 +1,1 @@
+p215v_test2 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src python scripts/v215/video215.py pair --ctx T1-O3-ii --seed 97 --scene 0 --arms U Uw --root results/phase_2_15/smoke --design results/phase_2_14/DESIGN_214.json --out results/phase_2_15/smoke/pair2_T1-O3-ii.mp4
