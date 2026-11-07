@@ -1,0 +1,12 @@
+# Phase 3.1 category priors (version 1, 2026-11-08 01:40). Regions are fractions of the tool length along the handle-oriented principal axis
+# (0 = working end, 1 = handle tip); the axis orientation itself is geometric (thinner half = handle). These are supervision, declared.
+version: 1
+physics: {sim_freq: 500, control_freq: 10, solver_position_iterations: 15, pad_mu: 2.0, pad_patch_radius_m: 0.015, gripper_force_limit_Nm: 4.0, tool_mu: 0.6, friction_combine: physx_default_average}
+acquisition: {approach_dist_m: 0.06, close_ticks: 15, lift_dz_m: 0.08, lift_ticks: 10, settle_ticks: 10, attempts: 2, tcp_tol_mm: 3.0, tcp_tol_deg: 3.0}
+slip_thresholds: {hold_mm: 3.0, hold_deg: 5.0, probe_mm: 5.0, probe_deg: 10.0, event_s: 0.2}
+loads_N: [1.0, 2.0, 5.0]
+torques_Nm: [0.05, 0.10, 0.20]
+tools:
+  "ycb:040_large_marker": {category: rod, collision: hull, handle: [0.30, 0.95], working: [0.0, 0.25], note: "a marker need not write: the exposed tip / side is tested for pushing"}
+  "ycb:031_spoon": {category: spoon, collision: coacd, handle: [0.45, 0.95], working: [0.0, 0.35], note: "bowl / edge / back exposed"}
+  "ycb:042_adjustable_wrench": {category: wrench, collision: coacd, handle: [0.45, 0.95], working: [0.0, 0.30], note: "head / jaw side exposed"}

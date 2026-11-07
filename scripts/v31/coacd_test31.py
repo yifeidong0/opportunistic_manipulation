@@ -1,13 +1,9 @@
-"""Convex-decomposition settings for the Phase 3.1 tools (coacd needs a script file: it spawns workers that re-import __main__)."""
+"""Collision pieces actually loaded by the actor builder per coacd threshold (coacd needs a script file: it spawns workers)."""
 import sys
-import trimesh
-from sapien.wrapper.coacd import do_coacd
-from opportunistic_play.envs.effectors import ROBOT_DIR
+sys.path.insert(0, "src")
+from opportunistic_play.envs.physical_tool import make_phys_env
 
 if __name__ == "__main__":
-    for asset in sys.argv[1:] or ("031_spoon", "042_adjustable_wrench"):
-        for kw in (dict(threshold=0.02, preprocess_mode="auto"), dict(threshold=0.01, preprocess_mode="auto"), dict(threshold=0.01, preprocess_mode="auto", resolution=4000, mcts_iterations=200)):
-            try:
-                f = do_coacd(str(ROBOT_DIR / f"phys_{asset}" / "mesh.obj"), max_convex_hull=16, seed=0, **kw); m = trimesh.load(f, force="scene"); n = len(m.geometry) if hasattr(m, "geometry") else 1; print(asset, kw, "pieces", n, flush=True)
-            except Exception as e:
-                print(asset, kw, "FAILED", str(e)[:80], flush=True)
+    for tool in ("ycb:031_spoon", "ycb:042_adjustable_wrench"):
+        for th in (0.04, 0.02, 0.01):
+            env = make_phys_env(tool, tool_collision="coacd", coacd_threshold=th); u = env.unwrapped; env.reset(seed=0); print(tool, "threshold", th, "pieces", u.n_collision_pieces, flush=True); env.close()

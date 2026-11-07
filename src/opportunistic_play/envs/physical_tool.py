@@ -35,7 +35,7 @@ NEST_HALF = np.array([0.015, 0.0075, 0.015])                                    
 DEFAULT_NEST = dict(xy=[-0.14, 0.30], yaw=np.pi / 2)                            # tool long axis (body y) turned along world x
 
 
-def tool_assets(asset: str, collision: str = "hull"):
+def tool_assets(asset: str, collision: str = "hull", coacd_threshold: float = 0.04):
     """Collision / visual files of a tool in its own body frame (built once): hull.obj (convex hull) or coacd.ply (convex decomposition)."""
     import trimesh
     src = YCB_MODELS / asset; d = ROBOT_DIR / f"phys_{asset}"; d.mkdir(exist_ok=True)
@@ -49,7 +49,7 @@ def tool_assets(asset: str, collision: str = "hull"):
     col = str(d / "hull.obj")
     if collision == "coacd":
         from sapien.wrapper.coacd import do_coacd
-        col = do_coacd(str(d / "mesh.obj"), threshold=0.04, max_convex_hull=16, preprocess_mode="auto", resolution=2000, seed=0)
+        col = do_coacd(str(d / "mesh.obj"), threshold=float(coacd_threshold), max_convex_hull=16, preprocess_mode="auto", resolution=2000, seed=0)
     hull = m.convex_hull; Vs = np.asarray(trimesh.sample.sample_surface(m, 20000, seed=0)[0], float)   # dense, uniform surface samples: the slab geometry must not depend on the mesh's vertex placement
     return dict(collision=col, visual=str(d / "visual.obj"), hull=hull, V_mesh=np.concatenate([np.asarray(m.vertices, float), Vs], 0), com=np.asarray(hull.center_mass, float), extents=np.ptp(np.asarray(hull.vertices), 0), zmin=float(np.asarray(hull.vertices)[:, 2].min()))
 
@@ -66,15 +66,15 @@ def pose_of(T):
 class OPlayPhysToolEnv(OPlayCubeEnv):
     """OPlayCubeEnv with a dynamic tool actor. attachment: 'physical' (finger contact only) | 'frozen' (locked drive after acquisition)."""
 
-    def __init__(self, *args, tool="ycb:040_large_marker", attachment="physical", tool_collision="hull", tool_mu=0.6, nest=None, **kw):
+    def __init__(self, *args, tool="ycb:040_large_marker", attachment="physical", tool_collision="hull", tool_mu=0.6, nest=None, coacd_threshold=0.04, **kw):
         ensure_registered(tool); self.tool_id = tool; self.tool_asset = EFFECTORS[tool]["asset"]; self.tool_mass = float(EFFECTORS[tool]["mass"]); self.attachment = attachment; self.tool_collision = tool_collision; self.tool_mu = float(tool_mu)
-        self.nest = dict(DEFAULT_NEST, **(nest or {})); self.jaw_cmd = -1.0; self.freeze_drive = None; self.T_GT_frozen = None; self.acc = {}; self._acc_on = False
+        self.nest = dict(DEFAULT_NEST, **(nest or {})); self.coacd_threshold = float(coacd_threshold); self.jaw_cmd = -1.0; self.freeze_drive = None; self.T_GT_frozen = None; self.acc = {}; self._acc_on = False
         super().__init__(*args, effector="jaw", **kw)
 
     # ------------------------------------------------------------------ scene
     def _load_scene(self, options):
         super()._load_scene(options)
-        A = tool_assets(self.tool_asset, self.tool_collision); self.tool_info = A
+        A = tool_assets(self.tool_asset, self.tool_collision, self.coacd_threshold); self.tool_info = A
         mat = sapien.pysapien.physx.PhysxMaterial(self.tool_mu, 0.9 * self.tool_mu, 0.0)
         b = self.scene.create_actor_builder()
         if self.tool_collision == "coacd":
@@ -270,9 +270,9 @@ class OPlayPhysToolEnv(OPlayCubeEnv):
             body.add_force_at_point(np.asarray(F_world, np.float32), np.asarray(point_world, np.float32), mode="force")
 
 
-def make_phys_env(tool="ycb:040_large_marker", attachment="physical", tool_collision="hull", render=False, render_size=(640, 480), cam=None, object_spec=None, fixtures=None, nest=None, **kw):
+def make_phys_env(tool="ycb:040_large_marker", attachment="physical", tool_collision="hull", render=False, render_size=(640, 480), cam=None, object_spec=None, fixtures=None, nest=None, coacd_threshold=0.04, **kw):
     import gymnasium as gym
     from opportunistic_play.envs.cube_scene import robust_ik
-    env = gym.make("OPlayPhysTool-v0", tool=tool, attachment=attachment, tool_collision=tool_collision, object_spec=object_spec, fixtures=fixtures, nest=nest, num_envs=1, obs_mode="state",
+    env = gym.make("OPlayPhysTool-v0", tool=tool, attachment=attachment, tool_collision=tool_collision, object_spec=object_spec, fixtures=fixtures, nest=nest, coacd_threshold=coacd_threshold, num_envs=1, obs_mode="state",
                    control_mode="pd_ee_delta_pose", sim_backend="physx_cpu", render_mode="rgb_array" if render else None, render_backend="sapien_cpu" if render else "none", render_size=render_size, cam=cam, **kw)
     robust_ik(env); return env
