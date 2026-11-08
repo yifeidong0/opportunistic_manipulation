@@ -75,6 +75,12 @@ def ensure_registered(eid: str):
     if eid not in EFFECTORS and eid.startswith("ycb:"):
         from opportunistic_play.envs.effector_library import register_ycb_effectors
         register_ycb_effectors()
+    if eid not in EFFECTORS and eid.startswith("ycb:"):
+        # Phase 3.2: a physically held tool that the welded-jaw library marked unusable (e.g. protrusion > 220 mm): register it for the physical-tool
+        # mode only, mass by the library rule (density x hull volume, an estimate); the welded mount fields are placeholders, never used physically
+        lib = json.loads((REPO / "configs/oplay/effector_library.json").read_text()).get(eid[4:])
+        if lib is not None:
+            EFFECTORS[eid] = dict(label=f"YCB {eid[4:]} (physical-tool mode only)", asset=eid[4:], mass=float(lib["mass"]), R_tcp_tool=np.eye(3).tolist(), t_tcp_tool=[0.0, 0.0, 0.0], grip_width=float(min(lib["extents"])), physical_only=True)
     if eid not in EFFECTORS and eid.startswith("ycbg:"):
         from opportunistic_play.envs.effector_library import register_grasp_variant
         register_grasp_variant(eid)

@@ -1,0 +1,27 @@
+# Phase 3.2 category priors (version 1, 2026-11-08 09:35, declared before screening). The tool axis is the principal axis; the geometric rule
+# orients + toward the thinner half. working_end: thick (default) = the conventional working part is at the thick end; thin = at the thin end;
+# decided from textured renders (results/phase_3_2/tools/, scratch montage). Regions are fractions of the tool length from the working end (0) to the
+# handle tip (1). conventional: false = the object has no conventional working end (banana, bottle, padlock): affordance labels are then "end A / end B".
+# These priors are supervision (category-conditioned synthesis), declared here and reported as such.
+version: 1
+inclusion_rule: ">= 3 physically stable grasp clusters in >= 2 grasp families"
+tools:
+  "ycb:030_fork": {category: fork, collision: coacd, working_end: thick, working: [0.0, 0.35], handle: [0.45, 0.95], conventional: true, note: tines}
+  "ycb:031_spoon": {category: spoon, collision: coacd, working_end: thick, working: [0.0, 0.35], handle: [0.45, 0.95], conventional: true, note: bowl}
+  "ycb:032_knife": {category: knife, collision: coacd, working_end: thin, working: [0.0, 0.45], handle: [0.55, 0.95], conventional: true, note: blade}
+  "ycb:033_spatula": {category: spatula, collision: coacd, working_end: thick, working: [0.0, 0.35], handle: [0.45, 0.95], conventional: true, note: blade}
+  "ycb:035_power_drill": {category: drill, collision: coacd, working_end: thick, working: [0.0, 0.30], handle: [0.50, 0.95], conventional: true, note: "chuck end of the body axis (the pistol grip hangs off the axis)"}
+  "ycb:037_scissors": {category: scissors, collision: coacd, working_end: thin, working: [0.0, 0.45], handle: [0.60, 0.95], conventional: true, note: "blades; rings at the handle end"}
+  "ycb:040_large_marker": {category: rod, collision: hull, working_end: thick, working: [0.0, 0.25], handle: [0.30, 0.95], conventional: true, note: "as Phase 3.1"}
+  "ycb:042_adjustable_wrench": {category: wrench, collision: coacd, working_end: thick, working: [0.0, 0.30], handle: [0.45, 0.95], conventional: true, note: "head / jaw"}
+  "ycb:043_phillips_screwdriver": {category: screwdriver, collision: coacd, working_end: thin, working: [0.0, 0.35], handle: [0.55, 0.95], conventional: true, note: "shaft tip"}
+  "ycb:044_flat_screwdriver": {category: screwdriver, collision: coacd, working_end: thin, working: [0.0, 0.35], handle: [0.55, 0.95], conventional: true, note: "shaft tip"}
+  "ycb:048_hammer": {category: hammer, collision: coacd, working_end: thick, working: [0.0, 0.20], handle: [0.35, 0.95], conventional: true, note: head}
+  "ycb:050_medium_clamp": {category: spring_clamp, collision: coacd, working_end: thin, working: [0.0, 0.30], handle: [0.60, 0.95], conventional: true, note: "jaw tips"}
+  "ycb:051_large_clamp": {category: spring_clamp, collision: coacd, working_end: thin, working: [0.0, 0.30], handle: [0.60, 0.95], conventional: true, note: "jaw tips"}
+  "ycb:052_extra_large_clamp": {category: spring_clamp, collision: coacd, working_end: thin, working: [0.0, 0.30], handle: [0.60, 0.95], conventional: true, note: "jaw tips"}
+  "ycb:011_banana": {category: elongated_fruit, collision: coacd, working_end: thick, working: [0.0, 0.30], handle: [0.50, 0.95], conventional: false, note: "no conventional end"}
+  "ycb:006_mustard_bottle": {category: bottle, collision: coacd, working_end: thick, working: [0.0, 0.50], handle: [0.70, 0.95], conventional: false, note: "body vs neck"}
+  "ycb:025_mug": {category: mug, collision: coacd, working_end: thick, working: [0.0, 0.50], handle: [0.75, 1.00], conventional: true, note: "body rim; handle at the thin end"}
+  "ycb:038_padlock": {category: padlock, collision: coacd, working_end: thick, working: [0.0, 0.40], handle: [0.60, 0.95], conventional: false, note: "body vs shackle"}
+  "ycb:028_skillet_lid": {category: lid, collision: coacd, working_end: thick, working: [0.0, 0.30], handle: [0.70, 0.95], conventional: false, note: "disc; the knob lies near the axis centre"}
