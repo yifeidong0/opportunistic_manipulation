@@ -1,6 +1,14 @@
 # Phase 3.1 results — physically grasped tools for play, world models and MPC
 
-Updated 2026-11-08 01:46 CET. **Status: W31 trained; main matrix running (216 jobs); random control complete; frozen-relative control queued.** Built by `scripts/v31/page31.py` from the records on disk (commit 185ceea; grasp bank sha 5e266ebaf36c; manifest sha f1a807f59546). Plan: `PHASE_3_1_CLAUDE_EXECUTION_12H.md`; method: `METHOD_31.md`; decisions / run log: `RUN_LOG_31.md`; failures: `FAILURES_31.md`; handoff: `HANDOFF_31.md`.
+Updated 2026-11-08 01:59 CET. **Status: main matrix running (started 01:55 under the final procedure); random control rerunning; W31 trained.** Built by `scripts/v31/page31.py` from the records on disk (commit 24a0036; grasp bank sha 5e266ebaf36c; manifest sha f1a807f59546). Plan: `PHASE_3_1_CLAUDE_EXECUTION_12H.md`; method: `METHOD_31.md`; decisions / run log: `RUN_LOG_31.md`; failures: `FAILURES_31.md`; handoff: `HANDOFF_31.md`.
+
+## 0. Key findings so far (verified numbers; see the sections for denominators)
+- Main matrix (W31 + MPC, same trials, two attachment conditions): 60 physical and 56 frozen records of 432 requested each; acquisition failures 36 (physical) / 36 (frozen), invalid starts 6 / 7.
+- ID (seen grasps): physical 12/12 = 100.0 % [75.7, 100.0] vs frozen 12/12 = 100.0 % [75.7, 100.0] on the same 12 valid pairs; paired Δ = +0.0 pp, discordant 0 / 0, McNemar p = 1.000; physical drops 0.
+- all: physical 12/12 = 100.0 % [75.7, 100.0] vs frozen 12/12 = 100.0 % [75.7, 100.0] on the same 12 valid pairs; paired Δ = +0.0 pp, discordant 0 / 0, McNemar p = 1.000; physical drops 0.
+- Physical condition, retention: 0/18 valid trials dropped the tool; slip > 5 mm or > 10° in 0/18; task-only SR 17/18 vs manipulation SR (task AND retained) 17/18.
+- W31 (held-out windows, h10, contact): object 10.6° / 1.02 cm; tool-in-hand 1.70 mm / 1.93° vs constant-relative baseline 1.54 mm / 1.88°; on slip windows (16 % of windows) 6.01 mm / 8.07° vs 6.12 mm / 8.25°: the learned tool-in-hand increment does not beat 'the tool stays put'.
+- Control w31_random (random proposals, physical, preregistered quarter): 6/8 valid = 75.0 %; paired vs W31 on 5 common valid trials: Δ(W31 − control) = +0.0 pp.
 
 ## 1. Physical module and integrity gate
 Dynamic tool actor retained by finger contact only (no weld, no attachment drive, no pose following in the physical condition); the scene's only drives are the gripper's two loop closures; open-and-drop, two-finger retention, transport, snapshot-restore (first replay within 0.36 mm, later replays exact) and substep force accounting are in `METHOD_31.md` / `RUN_LOG_31.md`; the integrity video is `results/phase_3_1/smoke/040_large_marker_transverse_0.030_0.00_physical.mp4` (close → lift → tilt / travel → 2 N tip load → push the cube 11 cm → open → fall).
@@ -52,6 +60,48 @@ Dynamic tool actor retained by finger contact only (no weld, no attachment drive
 | 042_adjustable_wrench:043 | reversed | -0.077 | -68 | 0.000 | train | 5.0 | 0.2 | 1.00 | — / — | — |
 
 
+### Acquisition of every bank grasp under the corrected servo (no object)
+Every bank grasp re-acquired from the nest without an object (`scripts/v31/reacquire31.py`), under the corrected servo: 33/36 held through full-speed transport, 34/36 through the final half-speed transport.
+
+| grasp | split | family | full-speed transport (01:50): acquired / retained / slip lift->ready (mm / °) | half-speed transport (final): acquired / retained / slip (mm / °) | realized vs requested after lift (mm / °) |
+|---|---|---|---|---|---|
+| 031_spoon:000 | test | axial | yes / yes / 0.2 / 0.1 | yes / yes / 0.2 / 0.1 | 6.5 / 13.4 |
+| 031_spoon:006 | train | reversed | yes / yes / 0.2 / 0.2 | yes / yes / 0.3 / 0.2 | 33.0 / 18.1 |
+| 031_spoon:007 | train | reversed | yes / yes / 0.5 / 0.3 | yes / yes / 0.6 / 0.3 | 20.2 / 15.6 |
+| 031_spoon:011 | train | reversed | yes / yes / 1.1 / 8.4 | yes / yes / 1.1 / 7.7 | 6.7 / 31.9 |
+| 031_spoon:014 | test | transverse | yes / yes / 0.1 / 0.2 | yes / yes / 0.1 / 0.2 | 18.8 / 15.9 |
+| 031_spoon:015 | train | transverse | yes / yes / 0.0 / 0.0 | yes / yes / 0.0 / 0.0 | 8.8 / 11.5 |
+| 031_spoon:016 | dev | transverse | yes / yes / 10.4 / 5.0 | yes / yes / 3.9 / 5.2 | 4.2 / 16.0 |
+| 031_spoon:025 | dev | axial | yes / yes / 0.2 / 0.2 | yes / yes / 0.1 / 0.1 | 9.4 / 10.3 |
+| 031_spoon:026 | train | axial | yes / yes / 1.6 / 0.1 | yes / yes / 1.6 / 0.1 | 9.1 / 11.8 |
+| 031_spoon:028 | test | axial | yes / yes / 0.4 / 0.2 | yes / yes / 0.6 / 0.3 | 10.5 / 11.2 |
+| 031_spoon:034 | dev | reversed | yes / yes / 3.4 / 5.9 | yes / yes / 3.2 / 5.4 | 3.0 / 33.5 |
+| 031_spoon:042 | train | transverse | yes / yes / 0.0 / 0.1 | yes / yes / 0.1 / 0.1 | 12.9 / 11.8 |
+| 040_large_marker:001 | dev | axial | yes / yes / 1.0 / 1.3 | yes / yes / 4.3 / 4.5 | 5.9 / 2.4 |
+| 040_large_marker:002 | train | axial | yes / yes / 0.0 / 0.1 | yes / yes / 0.0 / 0.1 | 6.5 / 6.9 |
+| 040_large_marker:007 | train | axial | yes / yes / 0.1 / 0.2 | yes / yes / 0.1 / 0.3 | 5.8 / 9.7 |
+| 040_large_marker:018 | test | transverse | yes / yes / 21.0 / 10.6 | yes / yes / 18.6 / 5.6 | 5.9 / 6.2 |
+| 040_large_marker:021 | train | transverse | yes / yes / 0.0 / 0.0 | yes / yes / 0.0 / 0.0 | 7.8 / 5.3 |
+| 040_large_marker:022 | train | transverse | no (approach) | no (approach) | — |
+| 040_large_marker:029 | train | axial | yes / yes / 0.2 / 0.1 | yes / yes / 0.3 / 0.4 | 6.4 / 6.9 |
+| 040_large_marker:033 | test | reversed | yes / yes / 0.0 / 0.1 | yes / yes / 0.2 / 0.4 | 7.4 / 6.2 |
+| 040_large_marker:040 | test | transverse | yes / yes / 0.1 / 0.0 | yes / yes / 0.1 / 0.0 | 6.0 / 1.2 |
+| 040_large_marker:041 | test | transverse | yes / yes / 0.0 / 0.2 | yes / yes / 0.0 / 0.2 | 6.3 / 5.3 |
+| 040_large_marker:044 | train | transverse | yes / yes / 0.2 / 0.1 | yes / yes / 0.2 / 0.0 | 7.0 / 5.1 |
+| 040_large_marker:047 | train | axial | yes / yes / 1.4 / 2.4 | yes / yes / 2.5 / 3.0 | 1.9 / 6.6 |
+| 042_adjustable_wrench:000 | dev | axial | yes / yes / 0.7 / 0.5 | yes / yes / 0.6 / 0.5 | 7.2 / 51.1 |
+| 042_adjustable_wrench:005 | dev | axial | yes / yes / 0.8 / 4.6 | yes / yes / 1.7 / 3.7 | 12.1 / 94.6 |
+| 042_adjustable_wrench:006 | train | reversed | yes / yes / 0.2 / 0.0 | yes / yes / 0.2 / 0.0 | 3.9 / 25.2 |
+| 042_adjustable_wrench:012 | test | transverse | yes / NO / 237.2 / 127.3 | yes / yes / 2.6 / 13.0 | 4.7 / 24.1 |
+| 042_adjustable_wrench:019 | dev | axial | yes / yes / 5.0 / 6.9 | yes / yes / 4.8 / 8.1 | 14.6 / 16.3 |
+| 042_adjustable_wrench:021 | train | axial | yes / yes / 0.0 / 0.1 | yes / yes / 0.1 / 0.4 | 7.3 / 42.3 |
+| 042_adjustable_wrench:022 | test | axial | yes / yes / 0.1 / 0.6 | yes / yes / 0.1 / 0.5 | 14.6 / 72.5 |
+| 042_adjustable_wrench:026 | train | reversed | yes / yes / 0.5 / 0.7 | yes / yes / 0.5 / 0.7 | 10.8 / 69.6 |
+| 042_adjustable_wrench:030 | train | transverse | yes / yes / 0.0 / 0.0 | yes / yes / 0.0 / 0.0 | 8.5 / 7.9 |
+| 042_adjustable_wrench:034 | train | transverse | yes / yes / 0.5 / 0.9 | yes / yes / 0.3 / 0.5 | 5.0 / 33.6 |
+| 042_adjustable_wrench:043 | train | reversed | yes / yes / 1.6 / 0.8 | yes / yes / 1.8 / 0.9 | 7.8 / 30.7 |
+| 042_adjustable_wrench:045 | test | reversed | yes / NO / 297.1 / 117.7 | yes / NO / 354.5 / 133.2 | 21.8 / 46.4 |
+
 ## 3. Physical play
 | tool | object | status | charged ticks | acquisition ticks | scenes | acquisitions ok / attempts | decisions | labelled branches | drops | scenes with 0 decisions |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -68,7 +118,7 @@ Dynamic tool actor retained by finger contact only (no weld, no attachment drive
 
 
 ## 4. World model W31 (dynamic tool)
-Training data: 172,398 ticks, 3645 episodes, tools ['ycb:031_spoon', 'ycb:040_large_marker', 'ycb:042_adjustable_wrench'], objects ['036_wood_block', '061_foam_brick', 'Schleich_African_Black_Rhino']; wall 21 min. Regimes `*_frozen_rel` = the same checkpoint with the tool-relative increment clamped (inference ablation).
+Training data: 172,398 ticks, 3645 episodes, tools ['ycb:031_spoon', 'ycb:040_large_marker', 'ycb:042_adjustable_wrench'], objects ['036_wood_block', '061_foam_brick', 'Schleich_African_Black_Rhino']; wall 21 min. Regimes `*_frozen_rel` = the same checkpoint with the tool-relative increment clamped (inference ablation). Slip-conditioned regimes (`scripts/v31/wmslip31.py`): windows whose TRUE tool-in-hand pose changes by > 2 mm or > 3° over 10 ticks (3,377 of 21,371 validation windows = 15.8 %; median true change 0.10 mm, 90th percentile 3.4 mm / 3.6°), `noslip` = the rest.
 
 | regime | horizon | target rotation (°) | target position (cm) | relative tool pose (mm / °) | constant-relative baseline (mm / °) | n |
 |---|---|---|---|---|---|---|
@@ -84,6 +134,15 @@ Training data: 172,398 ticks, 3645 episodes, tools ['ycb:031_spoon', 'ycb:040_la
 | contact_frozen_rel | h1 | 2.22 | 0.20 | 0.41 / 0.49 | 0.41 / 0.49 | 1024 |
 | contact_frozen_rel | h5 | 7.41 | 0.68 | 1.09 / 1.37 | 1.09 / 1.37 | 1024 |
 | contact_frozen_rel | h10 | 10.58 | 1.03 | 1.54 / 1.88 | 1.54 / 1.88 | 1024 |
+| slip | h1 | 1.81 | 0.16 | 0.97 / 1.20 | 0.97 / 1.21 | 1024 |
+| slip | h5 | 5.78 | 0.55 | 3.20 / 4.16 | 3.21 / 4.22 | 1024 |
+| slip | h10 | 10.39 | 1.06 | 6.01 / 8.07 | 6.12 / 8.25 | 1024 |
+| slip_frozen_rel | h1 | 1.81 | 0.16 | 0.97 / 1.21 | 0.97 / 1.21 | 1024 |
+| slip_frozen_rel | h5 | 5.79 | 0.55 | 3.21 / 4.22 | 3.21 / 4.22 | 1024 |
+| slip_frozen_rel | h10 | 10.39 | 1.06 | 6.12 / 8.25 | 6.12 / 8.25 | 1024 |
+| noslip | h1 | 1.02 | 0.10 | 0.12 / 0.12 | 0.10 / 0.12 | 1024 |
+| noslip | h5 | 3.08 | 0.29 | 0.27 / 0.25 | 0.19 / 0.21 | 1024 |
+| noslip | h10 | 5.18 | 0.50 | 0.38 / 0.36 | 0.23 / 0.26 | 1024 |
 
 
 ## 5. Closed-loop evaluation: physical grasp vs frozen tool × ID / OOD (same W31 checkpoint, same MPC, same seeds)
@@ -91,22 +150,65 @@ Manipulation SR requires the task criterion (30° / 3 cm, 3 settled ticks) and, 
 
 | condition × split | requested | acquisition failed | invalid start | manipulation SR (valid, retained) [95 % Wilson] | task-only SR (valid) | end-to-end SR over requested [95 %] |
 |---|---|---|---|---|---|---|
-| physical · ID (seen grasps) | 28 | 28 | 0 | 0/0 = 0.0 % [0.0, 0.0] | 0/0 = 0.0 % | 0/28 = 0.0 % [0.0, 12.1] |
-| physical · all | 28 | 28 | 0 | 0/0 = 0.0 % [0.0, 0.0] | 0/0 = 0.0 % | 0/28 = 0.0 % [0.0, 12.1] |
-| frozen · ID (seen grasps) | 28 | 28 | 0 | 0/0 = 0.0 % [0.0, 0.0] | 0/0 = 0.0 % | 0/28 = 0.0 % [0.0, 12.1] |
-| frozen · all | 28 | 28 | 0 | 0/0 = 0.0 % [0.0, 0.0] | 0/0 = 0.0 % | 0/28 = 0.0 % [0.0, 12.1] |
+| physical · ID (seen grasps) | 59 | 36 | 6 | 16/17 = 94.1 % [73.0, 99.0] | 16/17 = 94.1 % | 21/59 = 35.6 % [24.6, 48.3] |
+| physical · OOD (held-out grasp families) | 1 | 0 | 0 | 1/1 = 100.0 % [20.7, 100.0] | 1/1 = 100.0 % | 1/1 = 100.0 % [20.7, 100.0] |
+| physical · all | 60 | 36 | 6 | 17/18 = 94.4 % [74.2, 99.0] | 17/18 = 94.4 % | 22/60 = 36.7 % [25.6, 49.3] |
+| frozen · ID (seen grasps) | 56 | 36 | 7 | 13/13 = 100.0 % [77.2, 100.0] | 13/13 = 100.0 % | 20/56 = 35.7 % [24.5, 48.8] |
+| frozen · all | 56 | 36 | 7 | 13/13 = 100.0 % [77.2, 100.0] | 13/13 = 100.0 % | 20/56 = 35.7 % [24.5, 48.8] |
 
 | paired difference physical − frozen | n pairs (both valid) | Δ SR (pp) | discordant (physical only / frozen only) | McNemar p | rates physical / frozen |
 |---|---|---|---|---|---|
+| ID | 12 | +0.0 | 0 / 0 | 1.000 | 100.0 / 100.0 |
+| all | 12 | +0.0 | 0 / 0 | 1.000 | 100.0 / 100.0 |
 
 | stratum | condition | valid | SR | drops | slip events (> 5 mm or > 10°) | mean peak force (N) |
 |---|---|---|---|---|---|---|
+| family = reorientation | physical | 9 | 8/9 = 89 % | 0 | 0 | 5 |
+| family = reorientation | frozen | 5 | 5/5 = 100 % | 0 | 0 | 2 |
+| family = repose | physical | 1 | 1/1 = 100 % | 0 | 0 | 2 |
+| family = repose | frozen | 1 | 1/1 = 100 % | 0 | 0 | 1 |
+| family = reposition | physical | 8 | 8/8 = 100 % | 0 | 0 | 8 |
+| family = reposition | frozen | 7 | 7/7 = 100 % | 0 | 0 | 13 |
+| tool = 040_large_marker | physical | 18 | 17/18 = 94 % | 0 | 0 | 6 |
+| tool = 040_large_marker | frozen | 13 | 13/13 = 100 % | 0 | 0 | 8 |
+| object = 036_wood_block | physical | 8 | 7/8 = 88 % | 0 | 0 | 13 |
+| object = 036_wood_block | frozen | 6 | 6/6 = 100 % | 0 | 0 | 15 |
+| object = 061_foam_brick | physical | 6 | 6/6 = 100 % | 0 | 0 | 1 |
+| object = 061_foam_brick | frozen | 4 | 4/4 = 100 % | 0 | 0 | 1 |
+| object = Schleich_Afric | physical | 4 | 4/4 = 100 % | 0 | 0 | 1 |
+| object = Schleich_Afric | frozen | 3 | 3/3 = 100 % | 0 | 0 | 2 |
+| fixture = fixture | physical | 7 | 7/7 = 100 % | 0 | 0 | 7 |
+| fixture = fixture | frozen | 8 | 8/8 = 100 % | 0 | 0 | 9 |
+| fixture = none | physical | 11 | 10/11 = 91 % | 0 | 0 | 6 |
+| fixture = none | frozen | 5 | 5/5 = 100 % | 0 | 0 | 5 |
+| grasp = 040_large_marker:040 | physical | 1 | 1/1 = 100 % | 0 | 0 | 5 |
+| grasp = 040_large_marker:047 | physical | 17 | 16/17 = 94 % | 0 | 0 | 6 |
+| grasp = 040_large_marker:047 | frozen | 13 | 13/13 = 100 % | 0 | 0 | 8 |
 
 
 ### Model controls (preregistered quarter, physical execution)
 | controller (physical execution, preregistered quarter) | n valid | SR | task-only SR | drops | paired Δ vs W31 on the same trials (pp, n) |
 |---|---|---|---|---|---|
-| w31_random | 58 | 37/58 = 63.8 % | 63.8 % | 9 | +nan (0) |
+| w31_random | 8 | 6/8 = 75.0 % | 75.0 % | 0 | +0.0 (5) |
+
+
+### Same tool, six grasps: matched probe and closed-loop MPC
+One tool (spoon), one object and start (trial g31_031_spoon-015_061_foam_bri_none_rot_00), six grasps declared in advance. Probe: identical commanded TOOL path for every grasp (stages lift / above / descend / push; 'reached' = servo within 6 mm / 6°; outcome 'pushed' = object displaced > 3 cm while retained). MPC: the same closed-loop controller and goal from the same start.
+
+| mode | direction | grasp | split | family | outcome | object moved (cm) | max slip (mm / °) | drop tick | stages reached (residual mm / °) |
+|---|---|---|---|---|---|---|---|---|---|
+| probe | base | 031_spoon:000 | held_out | axial | DROP | 0.0 | 129 / 106 | 39 | lift:ok (4 / 0), above:x (282 / 96), descend:x (225 / 65) |
+| probe | base | 031_spoon:006 | seen | reversed | DROP | 1.3 | 60 / 12 | 41 | lift:ok (5 / 0), above:ok (0 / 4), descend:x (39 / 2) |
+| probe | base | 031_spoon:014 | held_out | transverse | DROP | 0.0 | 163 / 180 | 32 | lift:ok (4 / 0), above:x (298 / 4) |
+| probe | base | 031_spoon:015 | seen | transverse | pushed | 7.3 | 1 / 3 | — | lift:ok (4 / 0), above:x (0 / 34), descend:x (24 / 2), push:ok (0 / 0) |
+| probe | base | 031_spoon:026 | seen | axial | DROP | 0.0 | 192 / 152 | 99 | lift:ok (5 / 0), above:x (209 / 96), descend:x (326 / 126), push:x (370 / 129) |
+| probe | base | 031_spoon:034 | dev | reversed | DROP | 1.7 | 316 / 143 | 64 | lift:x (9 / 2), above:x (104 / 60), descend:x (209 / 108) |
+| probe | side | 031_spoon:000 | held_out | axial | no push | 0.0 | 0 / 0 | — | lift:ok (4 / 0), above:x (0 / 16), descend:x (54 / 2), push:x (54 / 3) |
+| probe | side | 031_spoon:006 | seen | reversed | DROP | 0.0 | 70 / 8 | 33 | lift:ok (5 / 0), above:ok (0 / 4), descend:x (46 / 1) |
+| probe | side | 031_spoon:014 | held_out | transverse | no push | 0.0 | 0 / 0 | — | lift:ok (4 / 0), above:x (4 / 66), descend:x (118 / 64), push:x (148 / 65) |
+| probe | side | 031_spoon:015 | seen | transverse | pushed | 3.7 | 1 / 0 | — | lift:ok (4 / 0), above:x (0 / 18), descend:x (0 / 20), push:x (0 / 29) |
+| probe | side | 031_spoon:026 | seen | axial | no push | 0.0 | 6 / 5 | — | lift:ok (5 / 0), above:x (329 / 49), descend:x (486 / 2), push:x (542 / 3) |
+| probe | side | 031_spoon:034 | dev | reversed | pushed | 3.6 | 3 / 7 | — | lift:x (9 / 2), above:x (14 / 92), descend:x (29 / 88), push:x (35 / 100) |
 
 
 ## 6. Videos
@@ -115,5 +217,6 @@ Manipulation SR requires the task criterion (30° / 3 cm, 3 settled ticks) and, 
 - `results/phase_3_1/videos/sametool_probe_base_contacts.mp4`
 - `results/phase_3_1/videos/sametool_probe_side_clean.mp4`
 - `results/phase_3_1/videos/sametool_probe_side_contacts.mp4`
+- `results/phase_3_1/videos/wm_tool_object_prediction.mp4`
 - `results/phase_3_1/videos/wmclip_smoke.mp4`
 

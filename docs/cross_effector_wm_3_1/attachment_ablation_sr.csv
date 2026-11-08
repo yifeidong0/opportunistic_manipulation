@@ -1,5 +1,8 @@
 controller,condition,split,requested,acquisition_failed,invalid_start,valid,success,success_task,sr_valid,wilson_lo,wilson_hi,sr_end_to_end
-w31,physical,seen,28,28,0,0,0,0,0.0000,0.0000,0.0000,0.0000
-w31,physical,all,28,28,0,0,0,0,0.0000,0.0000,0.0000,0.0000
-w31,frozen,seen,28,28,0,0,0,0,0.0000,0.0000,0.0000,0.0000
-w31,frozen,all,28,28,0,0,0,0,0.0000,0.0000,0.0000,0.0000
+w31,physical,seen,59,36,6,17,16,16,0.9412,0.7302,0.9895,0.3559
+w31,physical,held_out,1,0,0,1,1,1,1.0000,0.2065,1.0000,1.0000
+w31,physical,all,60,36,6,18,17,17,0.9444,0.7424,0.9901,0.3667
+w31,frozen,seen,56,36,7,13,13,13,1.0000,0.7719,1.0000,0.3571
+w31,frozen,all,56,36,7,13,13,13,1.0000,0.7719,1.0000,0.3571
+w31,paired physical-frozen,seen,12,,,12,,,+0.0000 delta,0 physical only,0 frozen only,1.0000 mcnemar_p
+w31,paired physical-frozen,all,12,,,12,,,+0.0000 delta,0 physical only,0 frozen only,1.0000 mcnemar_p
