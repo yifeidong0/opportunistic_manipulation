@@ -33,8 +33,10 @@ def main():
         if not (sf.exists() and mv.exists()):
             continue
         specs[att] = json.loads(sf.read_text()); d, fps, w, h = probe(mv); durs[att] = d; check(d >= 1200, f"mosaic {att}: duration {d:.1f} s >= 1200"); check(abs(fps - 30) < 0.01, f"mosaic {att}: 30 fps ({fps:.2f})"); check(w == 3 * (640 + 230), f"mosaic {att}: width {w} = 3 panels")
-        # separators: the slot k ends at sum_{j<=k}(slot_ticks[j] * 5 / 30) + 0.4 k; sample the middle of the white window after slots 0, 1, 2
+        # separators: the slot k ends at sum_{j<=k}(slot_ticks[j] * 3 / 30) + 0.4 k; sample the middle of the white window after slots 0, 1, 2
         st = specs[att]["slot_ticks"]; t_end = 0.0
+        # 1.0x playback against simulation time: every 0.1 s control tick occupies 0.1 s of video, plus one 0.4 s separator per slot (the last one optional)
+        t_sim = 0.1 * sum(st); check(abs(specs[att].get("speed", 0) - 1.0) < 1e-9, f"mosaic {att}: spec speed 1.0x"); check(min(abs(d - t_sim - 0.4 * len(st)), abs(d - t_sim - 0.4 * (len(st) - 1))) < 0.5, f"mosaic {att}: 1.0x playback (video {d:.1f} s = simulated {t_sim:.1f} s + {len(st)} separators)")
         for k in range(min(3, len(st))):
             t_end += st[k] * 3 / 30; m_white = frame_mean(mv, t_end + 0.2); m_before = frame_mean(mv, t_end - 1.0); check(m_white > 240 and m_before < 230, f"mosaic {att}: white separator after slot {k} (mean {m_white:.0f} vs {m_before:.0f} one second earlier)"); t_end += 0.4
         for pf in sorted((VD / "panels").glob(f"panel_{att}_*.json")):
@@ -50,6 +52,10 @@ def main():
                 for e in L:
                     for att in ("physical", "frozen"):
                         rp = Path(f"results/phase_3_2/eval/{man['ctrl']}/{att}/{e['pair_id']}.json"); r = json.loads(rp.read_text()) if rp.exists() else None; check(r is not None and r["success"] == e[f"{att}_ok"], f"{key} {e['pair_id']} {att}: record exists and outcome matches the manifest")
+    af = VD / "affordance_ends.json"; avid = VD / "affordance_ends.mp4"; check(af.exists() and avid.exists(), "affordance video: spec and video exist")
+    if af.exists() and avid.exists():
+        sa = json.loads(af.read_text()); da = probe(avid)[0]; ta = 0.1 * sum(sa["slot_ticks"]); n = len(sa["slot_ticks"])
+        check(abs(sa.get("speed", 0) - 1.0) < 1e-9 and min(abs(da - ta - 0.4 * n), abs(da - ta - 0.4 * (n - 1))) < 0.5, f"affordance video: 1.0x playback (video {da:.1f} s = simulated {ta:.1f} s + {n} separators)")
     for mv in sorted(VD.glob("*.mp4")):
         if mv.name.endswith("_web.mp4") or mv.name.startswith("test_") or mv.name.startswith("wmclip_smoke"):
             continue
