@@ -1,6 +1,6 @@
 # Phase 3.2 results — physically grasped tools at scale (17 tool categories, affordance-diverse grasps, 15 objects, 8 constraint types)
 
-Updated 2026-11-08 13:51 CET. **Status: PARTIAL 13:55: matrix 420/1176 physical records.** Built by `scripts/v32/page32.py` from the records on disk (commit 6f2c68d; grasp bank sha ba76751c1fe6; manifest sha 2d50ede3d1cd, 1176 trials per condition). Plan: `PLAN_32.md`; log: `RUN_LOG_32.md`.
+Updated 2026-11-08 14:47 CET. **Status: PARTIAL.** Built by `scripts/v32/page32.py` from the records on disk (commit 1a68283; grasp bank sha ba76751c1fe6; manifest sha 2d50ede3d1cd, 1176 trials per condition). Plan: `PLAN_32.md`; log: `RUN_LOG_32.md`.
 
 ## 1. Tool categories and grasp banks
 | tool | category | mass (kg, est.) | screened → acquired → stable → clusters | stable by family | included | bank (seen / held-out) | held-out family | matrix grasps (seen + held-out) |
@@ -75,79 +75,82 @@ Manipulation SR = task criterion (30° / 3 cm, 3 settled ticks) AND the tool ret
 
 | condition × grasp split | requested | acquisition failed | invalid start | manipulation SR over valid [95 % Wilson] | task-only SR | end-to-end over requested |
 |---|---|---|---|---|---|---|
-| physical · seen grasps (ID) | 214 | 24 | 50 | 72/140 = 51.4 % [43.2, 59.6] | 72/140 = 51.4 % | 106/214 = 49.5 % |
-| physical · held-out grasp families (OOD) | 207 | 17 | 54 | 68/136 = 50.0 % [41.7, 58.3] | 68/136 = 50.0 % | 100/207 = 48.3 % |
-| physical · all | 421 | 41 | 104 | 140/276 = 50.7 % [44.9, 56.6] | 140/276 = 50.7 % | 206/421 = 48.9 % |
-| frozen · seen grasps (ID) | 211 | 24 | 51 | 73/136 = 53.7 % [45.3, 61.8] | 73/136 = 53.7 % | 104/211 = 49.3 % |
-| frozen · held-out grasp families (OOD) | 205 | 17 | 50 | 78/138 = 56.5 % [48.2, 64.5] | 78/138 = 56.5 % | 111/205 = 54.1 % |
-| frozen · all | 416 | 41 | 101 | 151/274 = 55.1 % [49.2, 60.9] | 151/274 = 55.1 % | 215/416 = 51.7 % |
+| physical · seen grasps (ID) | 330 | 28 | 78 | 110/224 = 49.1 % [42.6, 55.6] | 110/224 = 49.1 % | 161/330 = 48.8 % |
+| physical · held-out grasp families (OOD) | 309 | 27 | 80 | 99/202 = 49.0 % [42.2, 55.9] | 99/202 = 49.0 % | 146/309 = 47.2 % |
+| physical · all | 639 | 55 | 158 | 209/426 = 49.1 % [44.3, 53.8] | 209/426 = 49.1 % | 307/639 = 48.0 % |
+| frozen · seen grasps (ID) | 326 | 28 | 80 | 115/218 = 52.8 % [46.1, 59.3] | 115/218 = 52.8 % | 165/326 = 50.6 % |
+| frozen · held-out grasp families (OOD) | 305 | 27 | 72 | 122/206 = 59.2 % [52.4, 65.7] | 122/206 = 59.2 % | 168/305 = 55.1 % |
+| frozen · all | 631 | 55 | 152 | 237/424 = 55.9 % [51.1, 60.5] | 237/424 = 55.9 % | 333/631 = 52.8 % |
 
 | paired physical − frozen | pairs (both valid) | physical / frozen SR | Δ (pp) [paired bootstrap 95 %] | discordant (physical only / frozen only) | McNemar p |
 |---|---|---|---|---|---|
-| seen grasps | 124 | 53.2 / 51.6 | +1.6 [-4.8, +7.3] | 8 / 6 | 0.791 |
-| held-out families | 124 | 50.8 / 57.3 | -6.5 [-14.5, +0.8] | 8 / 16 | 0.152 |
-| all | 248 | 52.0 / 54.4 | -2.4 [-7.3, +2.4] | 16 / 22 | 0.418 |
+| seen grasps | 200 | 49.5 / 51.0 | -1.5 [-7.0, +3.5] | 13 / 16 | 0.711 |
+| held-out families | 184 | 49.5 / 58.7 | -9.2 [-15.2, -2.7] | 9 / 26 | 0.006 |
+| all | 384 | 49.5 / 54.7 | -5.2 [-9.4, -1.0] | 22 / 42 | 0.017 |
 
 ### Seen vs held-out grasp of the same tool on the same scene (physical)
-101 scenes with both grasps valid: seen 50.5 % vs held-out 46.5 %; Δ = +4.0 pp [-4.0, +11.9], discordant 10 / 6, McNemar p = 0.454.
+162 scenes with both grasps valid: seen 48.8 % vs held-out 47.5 %; Δ = +1.2 pp [-5.6, +8.0], discordant 17 / 15, McNemar p = 0.860.
 
 ### By tool
 | tool | valid (physical / frozen) | physical SR | frozen SR | paired Δ (pp, n pairs) | physical drops | slip events |
 |---|---|---|---|---|---|---|
 | 030_fork | 54 / 57 | 24/54 = 44.4 % | 30/57 = 52.6 % | -9.6 (52) | 6 | 32 |
-| 031_spoon | 51 / 52 | 28/51 = 54.9 % | 29/52 = 55.8 % | +6.4 (47) | 6 | 32 |
+| 031_spoon | 52 / 53 | 28/52 = 53.8 % | 29/53 = 54.7 % | +6.2 (48) | 6 | 33 |
 | 032_knife | 51 / 51 | 25/51 = 49.0 % | 26/51 = 51.0 % | +2.1 (47) | 8 | 40 |
 | 033_spatula | 50 / 44 | 23/50 = 46.0 % | 24/44 = 54.5 % | -9.8 (41) | 3 | 47 |
 | 035_power_drill | 26 / 32 | 12/26 = 46.2 % | 20/32 = 62.5 % | -20.0 (25) | 10 | 24 |
-| 037_scissors | 41 / 37 | 27/41 = 65.9 % | 21/37 = 56.8 % | +11.4 (35) | 1 | 26 |
-| 040_large_marker | 3 / 1 | 1/3 = 33.3 % | 1/1 = 100.0 % | +0.0 (1) | 2 | 2 |
+| 037_scissors | 50 / 48 | 30/50 = 60.0 % | 24/48 = 50.0 % | +13.6 (44) | 1 | 32 |
+| 040_large_marker | 34 / 35 | 14/34 = 41.2 % | 17/35 = 48.6 % | -12.9 (31) | 12 | 24 |
+| 042_adjustable_wrench | 51 / 55 | 21/51 = 41.2 % | 34/55 = 61.8 % | -18.0 (50) | 12 | 43 |
+| 043_phillips_screwdriver | 53 / 45 | 29/53 = 54.7 % | 31/45 = 68.9 % | -9.3 (43) | 8 | 38 |
+| 044_flat_screwdriver | 5 / 4 | 3/5 = 60.0 % | 2/4 = 50.0 % | +33.3 (3) | 1 | 5 |
 
 ### By grasp family / affordance (which end of the tool faces the object)
 | grasp family | valid (physical / frozen) | physical SR | frozen SR | paired Δ (pp, n pairs) | physical drops | slip events |
 |---|---|---|---|---|---|---|
-| A-handle · conventional tip | 23 / 20 | 14/23 = 60.9 % | 13/20 = 65.0 % | +5.0 (20) | 3 | 13 |
-| A-head · unconventional tip | 34 / 35 | 17/34 = 50.0 % | 19/35 = 54.3 % | +0.0 (32) | 6 | 29 |
-| T-handle · conventional end | 115 / 114 | 52/115 = 45.2 % | 63/114 = 55.3 % | -9.7 (103) | 17 | 91 |
-| T-head · unconventional end | 30 / 28 | 18/30 = 60.0 % | 15/28 = 53.6 % | +3.6 (28) | 1 | 21 |
-| T-mid · both ends | 74 / 77 | 39/74 = 52.7 % | 41/77 = 53.2 % | +3.1 (65) | 9 | 49 |
+| A-handle · conventional tip | 53 / 56 | 27/53 = 50.9 % | 37/56 = 66.1 % | -13.5 (52) | 11 | 39 |
+| A-head · unconventional tip | 59 / 56 | 32/59 = 54.2 % | 36/56 = 64.3 % | -5.8 (52) | 12 | 46 |
+| T-handle · conventional end | 148 / 143 | 67/148 = 45.3 % | 76/143 = 53.1 % | -7.6 (131) | 19 | 114 |
+| T-head · unconventional end | 64 / 64 | 32/64 = 50.0 % | 33/64 = 51.6 % | -1.7 (60) | 13 | 45 |
+| T-mid · both ends | 102 / 105 | 51/102 = 50.0 % | 55/105 = 52.4 % | +1.1 (89) | 12 | 74 |
 
 ### By constraint type
 | constraint | valid (physical / frozen) | physical SR | frozen SR | paired Δ (pp, n pairs) | physical drops | slip events |
 |---|---|---|---|---|---|---|
-| block | 35 / 36 | 14/35 = 40.0 % | 19/36 = 52.8 % | -12.9 (31) | 3 | 26 |
-| channel | 30 / 28 | 13/30 = 43.3 % | 13/28 = 46.4 % | -3.8 (26) | 5 | 24 |
-| corner | 31 / 29 | 15/31 = 48.4 % | 14/29 = 48.3 % | +0.0 (29) | 8 | 24 |
-| gap | 35 / 36 | 22/35 = 62.9 % | 23/36 = 63.9 % | -3.0 (33) | 3 | 23 |
-| none | 36 / 39 | 15/36 = 41.7 % | 23/39 = 59.0 % | -6.5 (31) | 3 | 26 |
-| rail | 33 / 36 | 20/33 = 60.6 % | 21/36 = 58.3 % | +0.0 (32) | 4 | 24 |
-| step | 38 / 34 | 21/38 = 55.3 % | 17/34 = 50.0 % | +6.1 (33) | 6 | 30 |
-| wall | 38 / 36 | 20/38 = 52.6 % | 21/36 = 58.3 % | +0.0 (33) | 4 | 26 |
+| block | 55 / 57 | 22/55 = 40.0 % | 29/57 = 50.9 % | -7.8 (51) | 8 | 40 |
+| channel | 45 / 42 | 23/45 = 51.1 % | 22/42 = 52.4 % | -2.6 (39) | 8 | 37 |
+| corner | 48 / 45 | 21/48 = 43.8 % | 21/45 = 46.7 % | -2.3 (44) | 13 | 39 |
+| gap | 50 / 52 | 31/50 = 62.0 % | 34/52 = 65.4 % | -4.3 (46) | 4 | 35 |
+| none | 56 / 62 | 23/56 = 41.1 % | 40/62 = 64.5 % | -15.7 (51) | 6 | 39 |
+| rail | 53 / 59 | 25/53 = 47.2 % | 35/59 = 59.3 % | -11.5 (52) | 10 | 40 |
+| step | 57 / 49 | 32/57 = 56.1 % | 25/49 = 51.0 % | +2.1 (47) | 8 | 44 |
+| wall | 62 / 58 | 32/62 = 51.6 % | 31/58 = 53.4 % | +1.9 (54) | 10 | 44 |
 
 ### By task family
 | task family | valid (physical / frozen) | physical SR | frozen SR | paired Δ (pp, n pairs) | physical drops | slip events |
 |---|---|---|---|---|---|---|
-| reorientation | 113 / 114 | 45/113 = 39.8 % | 59/114 = 51.8 % | -8.6 (105) | 20 | 91 |
-| repose | 83 / 80 | 20/83 = 24.1 % | 18/80 = 22.5 % | +2.9 (70) | 13 | 65 |
-| reposition | 80 / 80 | 75/80 = 93.8 % | 74/80 = 92.5 % | +1.4 (73) | 3 | 47 |
+| reorientation | 173 / 176 | 65/173 = 37.6 % | 88/176 = 50.0 % | -9.9 (162) | 36 | 142 |
+| repose | 127 / 124 | 30/127 = 23.6 % | 33/124 = 26.6 % | +0.0 (110) | 22 | 103 |
+| reposition | 126 / 124 | 114/126 = 90.5 % | 116/124 = 93.5 % | -3.6 (112) | 9 | 73 |
 
 ### By object
 | object | valid (physical / frozen) | physical SR | frozen SR | paired Δ (pp, n pairs) | physical drops | slip events |
 |---|---|---|---|---|---|---|
-| 003_cracker_box | 22 / 22 | 9/22 = 40.9 % | 9/22 = 40.9 % | +0.0 (22) | 4 | 18 |
-| 008_pudding_box | 21 / 21 | 8/21 = 38.1 % | 8/21 = 38.1 % | -5.0 (20) | 5 | 14 |
-| 036_wood_block | 21 / 16 | 13/21 = 61.9 % | 11/16 = 68.8 % | +6.2 (16) | 1 | 14 |
-| 061_foam_brick | 17 / 20 | 11/17 = 64.7 % | 10/20 = 50.0 % | +12.5 (16) | 2 | 9 |
-| 071_nine_hole_peg_test | 20 / 17 | 13/20 = 65.0 % | 12/17 = 70.6 % | -5.9 (17) | 3 | 13 |
-| 073-a_lego_duplo | 20 / 16 | 10/20 = 50.0 % | 12/16 = 75.0 % | -6.7 (15) | 3 | 14 |
-| 3D_Dollhouse_Swing | 16 / 15 | 7/16 = 43.8 % | 8/15 = 53.3 % | -13.3 (15) | 3 | 13 |
-| BlackBlack_Nintendo_3DSX | 22 / 23 | 10/22 = 45.5 % | 13/23 = 56.5 % | -9.1 (22) | 3 | 18 |
-| COAST_GUARD_BOAT | 15 / 16 | 10/15 = 66.7 % | 12/16 = 75.0 % | +0.0 (14) | 1 | 10 |
-| Circo_Fish_Toothbrush_Ho | 14 / 16 | 5/14 = 35.7 % | 6/16 = 37.5 % | +0.0 (13) | 3 | 13 |
-| Ecoforms_Plant_Container | 17 / 16 | 11/17 = 64.7 % | 10/16 = 62.5 % | +7.7 (13) | 2 | 15 |
-| Great_Dinos_Triceratops_ | 12 / 17 | 6/12 = 50.0 % | 10/17 = 58.8 % | -8.3 (12) | 2 | 10 |
-| Lego_Friends_Mia | 22 / 23 | 8/22 = 36.4 % | 11/23 = 47.8 % | -9.1 (22) | 3 | 17 |
-| Schleich_African_Black_R | 17 / 16 | 8/17 = 47.1 % | 7/16 = 43.8 % | +0.0 (13) | 1 | 15 |
-| Thomas_Friends_Woodan_Ra | 20 / 20 | 11/20 = 55.0 % | 12/20 = 60.0 % | +0.0 (18) | 0 | 10 |
+| 003_cracker_box | 33 / 33 | 11/33 = 33.3 % | 13/33 = 39.4 % | -6.1 (33) | 6 | 29 |
+| 008_pudding_box | 34 / 33 | 13/34 = 38.2 % | 14/33 = 42.4 % | -3.2 (31) | 9 | 25 |
+| 036_wood_block | 32 / 25 | 21/32 = 65.6 % | 19/25 = 76.0 % | +0.0 (25) | 3 | 21 |
+| 061_foam_brick | 22 / 27 | 11/22 = 50.0 % | 14/27 = 51.9 % | +0.0 (21) | 5 | 14 |
+| 071_nine_hole_peg_test | 35 / 31 | 22/35 = 62.9 % | 22/31 = 71.0 % | -7.1 (28) | 7 | 24 |
+| 073-a_lego_duplo | 28 / 24 | 14/28 = 50.0 % | 18/24 = 75.0 % | -13.6 (22) | 5 | 18 |
+| 3D_Dollhouse_Swing | 26 / 26 | 12/26 = 46.2 % | 16/26 = 61.5 % | -15.4 (26) | 5 | 20 |
+| BlackBlack_Nintendo_3DSX | 34 / 35 | 17/34 = 50.0 % | 21/35 = 60.0 % | -8.8 (34) | 4 | 28 |
+| COAST_GUARD_BOAT | 25 / 26 | 14/25 = 56.0 % | 17/26 = 65.4 % | -4.2 (24) | 3 | 18 |
+| Circo_Fish_Toothbrush_Ho | 27 / 28 | 12/27 = 44.4 % | 12/28 = 42.9 % | +0.0 (23) | 5 | 23 |
+| Ecoforms_Plant_Container | 26 / 23 | 13/26 = 50.0 % | 13/23 = 56.5 % | +0.0 (19) | 4 | 21 |
+| Great_Dinos_Triceratops_ | 20 / 27 | 10/20 = 50.0 % | 15/27 = 55.6 % | -5.0 (20) | 3 | 16 |
+| Lego_Friends_Mia | 32 / 33 | 11/32 = 34.4 % | 13/33 = 39.4 % | -3.1 (32) | 5 | 24 |
+| Schleich_African_Black_R | 25 / 25 | 14/25 = 56.0 % | 14/25 = 56.0 % | -4.8 (21) | 1 | 22 |
+| Thomas_Friends_Woodan_Ra | 27 / 28 | 14/27 = 51.9 % | 16/28 = 57.1 % | -4.0 (25) | 2 | 15 |
 
 ## 5. Controls
 _Not run yet._
