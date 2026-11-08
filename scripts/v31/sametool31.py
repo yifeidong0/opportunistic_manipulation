@@ -89,7 +89,7 @@ def main():
     for gid in GRASPS[a.tool]:
         f = out / f"{a.dir[0]}_{gid.replace(':', '-')}.json"
         if a.mode == "probe":
-            tt = dict(t, id=f"probe{a.dir[0]}_{gid.replace(':', '-')}", pair_id=f"probe_{a.dir}_{gid}", grasp_id=gid, grasp_split=("seen" if BANK["grasps"][gid]["split"] == "train" else "held_out"), family="probe", direction=a.dir); side[tt["id"]] = tt
+            tt = dict(t, id=f"probe{a.dir[0]}_{gid.replace(':', '-')}", pair_id=f"probe_{a.dir}_{gid}", grasp_id=gid, grasp_split=("seen" if BANK["grasps"][gid]["split"] == "train" else "held_out"), family="probe", direction=a.dir); [tt.pop(k, None) for k in ("q_goal_xyzw", "p_goal_xy", "goal_origin_xy", "stratum")]; cx, cy = t["origin_xy"]; tt["cam"] = [[cx + 0.24, cy - 0.34, 0.27], [cx, cy, 0.04]]; side[tt["id"]] = tt
             if not f.exists():
                 t0 = time.time(); r = probe_logged(t, gid, out, direction=a.dir); atomic_json(r, f); print(f"[probe] {gid} acq={r['acquisition']['ok']} reason={r.get('reason')} outcome={r.get('outcome')} moved={r.get('object_moved_cm')}cm slip={r.get('slip_max_mm')}mm {time.time() - t0:.0f}s", flush=True)
         else:

@@ -44,7 +44,7 @@ def open31(self):
     from opportunistic_play.objects import ObjectModel
     from opportunistic_play.planning.eval28 import object_spec
     from scipy.spatial.transform import Rotation as R
-    t = self.t; spec_ = object_spec(v.TB, t["asset"]); o = ObjectModel.from_spec(spec_); self.cam = v.cam_of(t); fx = [dict(name=f"fx{i}", center=b["center"], half=b["half"], yaw=b["yaw"], mu=b["mu"]) for i, b in enumerate(t.get("boxes") or [])] or None
+    t = self.t; spec_ = object_spec(v.TB, t["asset"]); o = ObjectModel.from_spec(spec_); self.cam = (tuple(t["cam"]) if t.get("cam") else v.cam_of(t)); fx = [dict(name=f"fx{i}", center=b["center"], half=b["half"], yaw=b["yaw"], mu=b["mu"]) for i, b in enumerate(t.get("boxes") or [])] or None
     gh = []
     if t.get("q_goal_xyzw") and t.get("p_goal_xy"):
         Rg = R.from_quat(t["q_goal_xyzw"]); z = -Rg.apply(np.asarray(o.hull.vertices))[:, 2].min() + 0.0006; gh = [dict(q_xyzw=t["q_goal_xyzw"], p=[*t["goal_origin_xy"], z], color=[0.15, 0.9, 0.4, 1.0], emission=[0.1, 0.6, 0.25, 1.0])]
@@ -77,13 +77,13 @@ def frame31(self, k, fonts):
     if self.gim is not None:
         can.paste(self.gim, (x0, y))
     else:
-        dc.text((x0 + 4, y + 36), "orientation\nfree", font=f2, fill=(140, 180, 255))
+        dc.text((x0 + 4, y + 36), ("no goal\n(probe)" if t["family"] == "probe" else "orientation\nfree"), font=f2, fill=(140, 180, 255))
     can.paste(self.TH.draw(wxyz_to_R(L["q"][k]).as_matrix()), (x0 + 100, y)); y += 98
     ok_now = r["success"] and r["t_success"] is not None and k >= r["t_success"]; cut = self.n - 1 > self.cap; dropped = r.get("drop_tick") is not None and k >= r["drop_tick"]
     stx = "SUCCESS" if ok_now else ("DROP" if dropped else ("FAILURE" if (k >= self.n - 1 or (cut and k >= self.cap)) else "running")); scol = (90, 220, 120) if stx == "SUCCESS" else ((240, 110, 90) if stx in ("FAILURE", "DROP") else (220, 220, 220))
-    goal = (("reorient" if t["family"] == "reorientation" else t["family"]) + " · " + (vb.GOAL.get(t.get("stratum"), "") or "move")) if t["family"] != "reposition" else "reposition"
+    goal = ("matched push probe (" + t.get("direction", "") + ")") if t["family"] == "probe" else ((("reorient" if t["family"] == "reorientation" else t["family"]) + " · " + (vb.GOAL.get(t.get("stratum"), "") or "move")) if t["family"] != "reposition" else "reposition")
     gs = r.get("grasp_split", "")
-    lines = [(stx, scol, f1), (goal, (220, 220, 220), f2), (f"object: {v.short(t['asset'])}", (205, 205, 205), f2), (f"tool: {v.short(t['tool'])}", (205, 205, 205), f2), (f"grasp {r.get('grasp_id', '')} · {'HELD-OUT' if gs == 'held_out' else 'seen'}", (150, 190, 255) if gs == "held_out" else (160, 160, 160), f2), ("fixture" if t["n_fix"] else "no fixture", (160, 160, 160), f2)]
+    lines = [(stx, scol, f1), (goal, (220, 220, 220), f2), (f"object: {v.short(t['asset'])}", (205, 205, 205), f2), (f"tool: {v.short(t['tool'])}", (205, 205, 205), f2), (f"grasp :{str(r.get('grasp_id', '')).split(':')[-1]} · {'HELD-OUT' if gs == 'held_out' else ('dev' if gs == 'dev' else 'seen')}", (150, 190, 255) if gs == "held_out" else (160, 160, 160), f2), ("fixture" if t["n_fix"] else "no fixture", (160, 160, 160), f2)]
     Ff = L["Ff"][k] if k < len(L.get("Ff", [])) else None; slip = L["slip"][k] if k < len(L.get("slip", [])) else None
     lines.append(((f"finger-tool {Ff:.0f} N (sim.)" if att == "physical" else "finger-tool: constrained") if Ff is not None else "", (255, 200, 90) if att == "physical" else (150, 200, 255), f2))
     lines.append(((f"tool slip {slip:.1f} mm" if att == "physical" else "tool slip: N/A (frozen)") if slip is not None else "", (220, 220, 220), f2))
@@ -107,6 +107,30 @@ def open_(self):
 
 v.Episode.frame = frame; v.Episode.open = open_
 
+def grid31(spec, out, only=None, concat_only=False):
+    """video215b.grid with one addition for the paired mosaics: spec["slot_ticks"][si] fixes the number of simulation ticks shown in slot si
+    (episodes that end earlier hold their last frame), so the physical and the frozen mosaic have identical slot timing."""
+    import os, subprocess
+    from PIL import ImageFont
+    v.REP = {0.6: 5, 1.0: 3}.get(float(spec.get("speed", 0.6)), 5)
+    f1 = ImageFont.truetype(v.FONT, 17); f2 = ImageFont.truetype(v.FONT, 13); fonts = (f1, f2); tmpd = Path(out).with_suffix(".parts"); tmpd.mkdir(parents=True, exist_ok=True); parts = []
+    for si, slot in enumerate(spec["slots"]):
+        part = tmpd / f"slot_{si:03d}.mp4"; parts.append(part)
+        if part.exists() or concat_only or (only is not None and si != only):
+            continue
+        cap = int((spec.get("slot_caps") or [spec.get("cap", 200)] * len(spec["slots"]))[si])
+        eps = [v.Episode(p["rec"], p["manifest"], p.get("style", "clean"), p.get("label", ""), int(p.get("cap", cap))) if p else v.Blank("no further qualifying episode", None) for p in slot]
+        ticks = int(spec["slot_ticks"][si]) if spec.get("slot_ticks") else min(max(min(e.n, e.cap + 1) for e in eps), cap + 1)
+        tp = Path(str(part) + ".tmp.mp4"); v.render_slot(eps, ticks, str(tp), int(spec.get("cols", len(eps))), "", fonts); os.replace(tp, part); print("slot", si, ticks, flush=True)
+    if only is not None:
+        return
+    missing = [p for p in parts if not p.exists()]
+    if missing:
+        raise SystemExit(f"{len(missing)} slot parts missing (render them first): {missing[:3]}")
+    lst = tmpd / "list.txt"; lst.write_text("".join(f"file '{p.name}'\n" for p in parts)); tmp = str(out) + ".tmp.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", tmp], check=True); os.replace(tmp, out); print(out)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["grid", "concat"]); ap.add_argument("--spec", required=True); ap.add_argument("--out", required=True); ap.add_argument("--only", type=int, default=None); a = ap.parse_args()
-    vb.grid(json.loads(Path(a.spec).read_text()), a.out, a.only, a.mode == "concat")
+    grid31(json.loads(Path(a.spec).read_text()), a.out, a.only, a.mode == "concat")
