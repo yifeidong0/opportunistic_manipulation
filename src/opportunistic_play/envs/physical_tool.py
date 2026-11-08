@@ -211,9 +211,9 @@ class OPlayPhysToolEnv(OPlayCubeEnv):
         tp = self.agent.tcp.pose; p = tp.p[0].cpu().numpy(); Rt = wxyz_to_R(tp.q[0].cpu().numpy()); dp = T_WG[:3, 3] - p; rv = (R.from_matrix(T_WG[:3, :3]) * Rt.inv()).as_rotvec()
         a = np.zeros(7, np.float32); a[:3] = np.clip(gain * dp / pos_step, -1, 1); a[3:6] = ROT_SIGN * np.clip(gain * rv / rot_step, -1, 1); return a, float(np.linalg.norm(dp)), float(np.degrees(np.linalg.norm(rv)))
 
-    def servo(self, T_WG, max_ticks=30, tol_mm=3.0, tol_deg=3.0, log=None):
+    def servo(self, T_WG, max_ticks=30, tol_mm=3.0, tol_deg=3.0, log=None, gain=1.0):
         for k in range(max_ticks):
-            a, d, ang = self.action_toward(T_WG)
+            a, d, ang = self.action_toward(T_WG, gain=gain)
             if d * 1000 < tol_mm and ang < tol_deg:
                 return True, k
             self.step(torch.as_tensor(a)[None])
@@ -222,7 +222,7 @@ class OPlayPhysToolEnv(OPlayCubeEnv):
         a, d, ang = self.action_toward(T_WG); return (d * 1000 < tol_mm and ang < tol_deg), max_ticks
 
     # ------------------------------------------------------------------ acquisition
-    def acquire(self, T_GT_req, approach_dist=0.06, close_ticks=15, lift_dz=0.08, lift_ticks=10, settle_ticks=10, log=None):
+    def acquire(self, T_GT_req, approach_dist=0.06, close_ticks=15, lift_dz=0.08, lift_ticks=10, settle_ticks=10, log=None, approach_tol=(3.0, 3.0), approach_ticks=30):
         """Physical acquisition of the requested grasp T_GT (tool in TCP frame). Returns a record with realized poses and the outcome."""
         rec = dict(T_GT_requested=np.asarray(T_GT_req, float).tolist(), ok=False, reason=None, ticks=0)
         ts = self.tool_state(); T_WT = ts["T_WT"]; T_WG = T_WT @ np.linalg.inv(np.asarray(T_GT_req, float))
@@ -233,7 +233,7 @@ class OPlayPhysToolEnv(OPlayCubeEnv):
         self.jaw_cmd = -1.0; self.set_arm(q_pre, jaw=0.0)
         for _ in range(3):
             self.step(torch.zeros(1, 7)); rec["ticks"] += 1
-        ok, n = self.servo(T_WG, max_ticks=30, log=log); rec["ticks"] += n; rec["approach_ticks"] = n; rec["reached"] = bool(ok)
+        ok, n = self.servo(T_WG, max_ticks=approach_ticks, tol_mm=approach_tol[0], tol_deg=approach_tol[1], log=log); rec["ticks"] += n; rec["approach_ticks"] = n; rec["reached"] = bool(ok)
         m = self.measure(); rec["T_WG_at_close"] = m["T_WG"].tolist(); rec["tcp_err_mm"] = 1000 * float(np.linalg.norm(T_WG[:3, 3] - m["T_WG"][:3, 3]))
         if not ok:
             rec["reason"] = "approach"; return rec
@@ -257,13 +257,14 @@ class OPlayPhysToolEnv(OPlayCubeEnv):
         rec["ok"] = bool(m["retained"] and not rec["tool_on_support"] and m["tool_p"][2] > 2 * NEST_HALF[2] + 0.02); rec["reason"] = None if rec["ok"] else ("dropped_or_not_lifted" if not m["retained"] else "still_on_support")
         return rec
 
-    def go_ready(self, max_ticks=40, log=None):
+    def go_ready(self, max_ticks=40, log=None, gain=0.5):
+        # gain 0.5 (half-speed transport, twice the tick budget) since 02:00 2026-11-08: full-speed transport dropped the held-out wrench grasp :012 in 9/9 trials; play (collected before) used gain 1.0
         """Transport the held tool from the nest to the work area: the top-down ready pose of START_QPOS (TCP ≈ (-0.22, -0.10, 0.22), z down), via the
         delta-pose controller (charged ticks). Returns (reached, ticks, retained)."""
         art = self.agent.robot._objs[0]; pin = art.create_pinocchio_model(); tcp_idx = [l for l in art.links].index(self.agent.tcp._objs[0]); q0 = np.array(list(START_QPOS) + [0.0] * 6, np.float64); pin.compute_forward_kinematics(q0); P = pin.get_link_pose(tcp_idx)
         rp = self.agent.robot.pose; T_WB = T_of(rp.p[0].cpu().numpy(), rp.q[0].cpu().numpy()); T_ready = T_WB @ T_of(P.p, P.q)
         m = self.measure(); T_up = m["T_WG"].copy(); T_up[:3, 3][2] = max(T_up[:3, 3][2], 0.20)      # lift first, then travel: the tool must not sweep the nest or the table
-        ok1, n1 = self.servo(T_up, max_ticks=12, tol_mm=10.0, tol_deg=10.0, log=log); ok2, n2 = self.servo(T_ready, max_ticks=max_ticks, tol_mm=8.0, tol_deg=6.0, log=log)
+        ok1, n1 = self.servo(T_up, max_ticks=int(12 / gain), tol_mm=10.0, tol_deg=10.0, log=log, gain=gain); ok2, n2 = self.servo(T_ready, max_ticks=int(max_ticks / gain), tol_mm=8.0, tol_deg=6.0, log=log, gain=gain)
         for _ in range(3):
             self.step(torch.zeros(1, 7))
         m = self.measure(); return bool(ok2), n1 + n2 + 3, bool(m["retained"])
