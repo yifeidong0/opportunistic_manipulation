@@ -16,7 +16,8 @@ spec = importlib.util.spec_from_file_location("video215b", HERE.parents[1] / "v2
 v = vb.v; v.SB = 230
 MAN31 = json.loads((HERE.parents[2] / "docs/cross_effector_wm_3_2/MANIFEST_32.json").read_text()); T31 = {t["id"]: t for c in MAN31["cells"].values() for t in c["trials"]}
 for _side in (HERE.parents[2] / "results/phase_3_2/sametool").glob("trials_*.json"):                 # same-tool comparison pseudo-trials (same start / goal, different grasps)
-    T31.update(json.loads(_side.read_text())); BANK = json.loads((HERE.parents[2] / "docs/cross_effector_wm_3_2/GRASP_SPLIT_32.json").read_text())
+    T31.update(json.loads(_side.read_text()))
+BANK = json.loads((HERE.parents[2] / "docs/cross_effector_wm_3_2/GRASP_SPLIT_32.json").read_text())
 
 
 def trial_of31(man, tid):
@@ -72,7 +73,14 @@ def frame31(self, k, fonts):
                 lab = f"{f[0]:.0f} N"; tx, ty = b + 10 * uu + np.array([3, -7]); w_ = d.textlength(lab, font=f2); d.rectangle([tx - 2, ty - 1, tx + w_ + 2, ty + 14], fill=(20, 20, 20)); d.text((tx, ty), lab, font=f2, fill=col)
     can = Image.new("RGB", (v.VW + v.SB, v.VH), (18, 20, 24)); can.paste(sim, (0, 0)); dc = ImageDraw.Draw(can); x0 = v.VW + 8; y = 6; t = self.t
     att = r.get("attachment", "physical"); dc.text((x0, y), ("PHYSICAL grasp" if att == "physical" else "FROZEN tool"), font=f1, fill=(255, 200, 90) if att == "physical" else (150, 200, 255)); y += 22
-    dc.text((x0, y), self.label[:26], font=f2, fill=(220, 220, 220)); y += 18
+    words = self.label.split(" · "); row = ""
+    for w in words:
+        cand = (row + " · " + w) if row else w
+        if row and dc.textlength(cand, font=f2) > v.SB - 12:
+            dc.text((x0, y), row, font=f2, fill=(220, 220, 220)); y += 16; row = w
+        else:
+            row = cand
+    dc.text((x0, y), row, font=f2, fill=(220, 220, 220)); y += 18
     dc.text((x0, y), "goal", font=f2, fill=(190, 190, 190)); dc.text((x0 + 100, y), "now", font=f2, fill=(190, 190, 190)); y += 15
     if self.gim is not None:
         can.paste(self.gim, (x0, y))
@@ -90,6 +98,8 @@ def frame31(self, k, fonts):
     lines += [(f"{r['id'][4:]}"[:30], (130, 130, 130), f2), (f"tick {k}", (130, 130, 130), f2)]
     for s, col, f in lines:
         if s:
+            while len(s) > 4 and dc.textlength(s, font=f) > v.SB - 12:
+                s = s[:-2] + "…"
             dc.text((x0, y), s, font=f, fill=col); y += 17 if f is f2 else 21
     return can
 
@@ -98,11 +108,11 @@ _orig_frame = v.Episode.frame; _orig_open = v.Episode.open
 
 
 def frame(self, k, fonts):
-    return frame31(self, k, fonts) if self.man == "p31" else _orig_frame(self, k, fonts)
+    return frame31(self, k, fonts) if self.man in ("p31", "p32") else _orig_frame(self, k, fonts)
 
 
 def open_(self):
-    return open31(self) if self.man == "p31" else _orig_open(self)
+    return open31(self) if self.man in ("p31", "p32") else _orig_open(self)
 
 
 v.Episode.frame = frame; v.Episode.open = open_
