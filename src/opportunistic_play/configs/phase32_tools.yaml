@@ -25,3 +25,8 @@ tools:
   "ycb:025_mug": {category: mug, collision: coacd, working_end: thick, working: [0.0, 0.50], handle: [0.75, 1.00], conventional: true, note: "body rim; handle at the thin end"}
   "ycb:038_padlock": {category: padlock, collision: coacd, working_end: thick, working: [0.0, 0.40], handle: [0.60, 0.95], conventional: false, note: "body vs shackle"}
   "ycb:028_skillet_lid": {category: lid, collision: coacd, working_end: thick, working: [0.0, 0.30], handle: [0.70, 0.95], conventional: false, note: "disc; the knob lies near the axis centre"}
+  # added 09:35 after the first screen left 14 tools passing the (unchanged) inclusion rule; same rule, recorded in RUN_LOG_32
+  "ycb:021_bleach_cleanser": {category: bottle_with_handle, collision: coacd, working_end: thick, working: [0.0, 0.50], handle: [0.65, 0.95], conventional: false, note: "body vs cap / handle"}
+  "ycb:022_windex_bottle": {category: spray_bottle, collision: coacd, working_end: thick, working: [0.0, 0.50], handle: [0.65, 0.95], conventional: false, note: "body vs trigger head"}
+  "ycb:072-c_toy_airplane": {category: toy_bolt, collision: coacd, working_end: thick, working: [0.0, 0.35], handle: [0.50, 0.95], conventional: false, note: "toy screw part"}
+  "ycb:065-a_cups": {category: cup, collision: coacd, working_end: thick, working: [0.0, 0.50], handle: [0.55, 0.95], conventional: false, note: "small stacking cup"}

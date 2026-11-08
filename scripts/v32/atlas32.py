@@ -15,7 +15,7 @@ sys.path.insert(0, "src")
 from opportunistic_play.envs.physical_tool import make_phys_env
 
 BANK = json.load(open("docs/cross_effector_wm_3_2/GRASP_SPLIT_32.json")); FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"; FONTR = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-TW, TH = 420, 315; CAM = ([0.02, -0.40, 0.30], [-0.22, -0.10, 0.13])
+TW, TH = 420, 315; CAM = ([-0.04, -0.34, 0.27], [-0.22, -0.10, 0.14])
 
 
 def rel(T_a, T_b):

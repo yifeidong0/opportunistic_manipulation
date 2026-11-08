@@ -76,6 +76,8 @@ def main():
         def ok_choice(f):
             seen = set(bf) - {f}; return bool(seen & CONV) and bool(seen & (UNCONV | {"T-mid"}))
         cand = [f for f in sorted(bf) if len(bf[f]) >= 2 and len(bf) >= 3]; pref = [f for f in cand if ok_choice(f)] or cand
+        if not pref and len(bf) == 2:                                                 # two families: hold out one whole family if the other keeps >= 3 clusters (rule added 09:40, before play)
+            pref = [f for f in sorted(bf) if len(bf[f]) >= 2 and sum(len(v) for k_, v in bf.items() if k_ != f) >= 3]
         if pref:
             held = pref[h % len(pref)]; mode = "family"
             for g in bank:
