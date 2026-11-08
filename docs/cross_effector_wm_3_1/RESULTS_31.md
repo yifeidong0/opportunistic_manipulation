@@ -1,6 +1,6 @@
 # Phase 3.1 results — physically grasped tools for play, world models and MPC
 
-Updated 2026-11-08 03:31 CET. **Status: MAIN MATRIX COMPLETE 03:28 (432/432 both conditions); frozen-relative control running; mosaics rendering.** Built by `scripts/v31/page31.py` from the records on disk (commit 8f3bd24; grasp bank sha 5e266ebaf36c; manifest sha f1a807f59546). Plan: `PHASE_3_1_CLAUDE_EXECUTION_12H.md`; method: `METHOD_31.md`; decisions / run log: `RUN_LOG_31.md`; failures: `FAILURES_31.md`; handoff: `HANDOFF_31.md`.
+Updated 2026-11-08 03:45 CET. **Status: MATRIX FINAL 03:30; controls complete; mosaics rendering.** Built by `scripts/v31/page31.py` from the records on disk (commit 1bba828; grasp bank sha 5e266ebaf36c; manifest sha f1a807f59546). Plan: `PHASE_3_1_CLAUDE_EXECUTION_12H.md`; method: `METHOD_31.md`; decisions / run log: `RUN_LOG_31.md`; failures: `FAILURES_31.md`; handoff: `HANDOFF_31.md`.
 
 ## 0. Key findings so far (verified numbers; see the sections for denominators)
 - Main matrix (W31 + MPC, same trials, two attachment conditions): 432 physical and 432 frozen records of 432 requested each; acquisition failures 55 (physical) / 55 (frozen), invalid starts 75 / 82.
@@ -10,7 +10,7 @@ Updated 2026-11-08 03:31 CET. **Status: MAIN MATRIX COMPLETE 03:28 (432/432 both
 - Physical condition, retention: 42/302 valid trials dropped the tool; slip > 5 mm or > 10° in 133/302; task-only SR 176/302 vs manipulation SR (task AND retained) 176/302.
 - W31 (held-out windows, h10, contact): object 10.6° / 1.02 cm; tool-in-hand 1.70 mm / 1.93° vs constant-relative baseline 1.54 mm / 1.88°; on slip windows (16 % of windows) 6.01 mm / 8.07° vs 6.12 mm / 8.25°: the learned tool-in-hand increment does not beat 'the tool stays put'.
 - Control w31_random (random proposals, physical, preregistered quarter): 42/61 valid = 68.9 %; paired vs W31 on 59 common valid trials: Δ(W31 − control) = +11.9 pp.
-- Control w31_frozenrel (constant-relative inference ablation, physical, preregistered quarter): 0/0 valid = 0.0 %.
+- Control w31_frozenrel (constant-relative inference ablation, physical, preregistered quarter): 53/64 valid = 82.8 %; paired vs W31 on 62 common valid trials: Δ(W31 − control) = +0.0 pp.
 
 ## 1. Physical module and integrity gate
 Dynamic tool actor retained by finger contact only (no weld, no attachment drive, no pose following in the physical condition); the scene's only drives are the gripper's two loop closures; open-and-drop, two-finger retention, transport, snapshot-restore (first replay within 0.36 mm, later replays exact) and substep force accounting are in `METHOD_31.md` / `RUN_LOG_31.md`; the integrity video is `results/phase_3_1/smoke/040_large_marker_transverse_0.030_0.00_physical.mp4` (close → lift → tilt / travel → 2 N tip load → push the cube 11 cm → open → fall).
@@ -216,7 +216,7 @@ Manipulation SR requires the task criterion (30° / 3 cm, 3 settled ticks) and, 
 ### Model controls (preregistered quarter, physical execution)
 | controller (physical execution, preregistered quarter) | n valid | SR | task-only SR | drops | paired Δ vs W31 on the same trials (pp, n) |
 |---|---|---|---|---|---|
-| w31_frozenrel | 0 | 0/0 = nan % | nan % | 0 | +nan (0) |
+| w31_frozenrel | 64 | 53/64 = 82.8 % | 82.8 % | 8 | +0.0 (62) |
 | w31_random | 61 | 42/61 = 68.9 % | 68.9 % | 8 | +11.9 (59) |
 
 
