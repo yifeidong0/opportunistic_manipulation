@@ -31,7 +31,7 @@ from opportunistic_play.envs.cube_scene import OPlayCubeEnv, START_QPOS
 from opportunistic_play.envs.effectors import ROBOT_DIR, YCB_MODELS, ensure_registered, EFFECTORS
 
 FINGER_LINKS = ("left_finger", "right_finger"); KNUCKLE_LINKS = ("left_outer_knuckle", "right_outer_knuckle", "left_inner_knuckle", "right_inner_knuckle")
-NEST_HALF = np.array([0.015, 0.0075, 0.015])                                    # pedestal half extents (across the tool, along the tool, height); top at 3 cm
+NEST_HALF = np.array([0.015, 0.0075, 0.030])                                    # pedestal half extents (across the tool, along the tool, height): top at 6 cm (3 cm was too low for rolled / axial approaches)
 DEFAULT_NEST = dict(xy=[-0.14, 0.30], yaw=np.pi / 2)                            # tool long axis (body y) turned along world x
 
 
@@ -254,6 +254,17 @@ class OPlayPhysToolEnv(OPlayCubeEnv):
         dT = np.linalg.inv(np.asarray(rec["T_GT_after_close"])) @ m["T_GT"]; rec["slip_close_to_lift_mm"] = 1000 * float(np.linalg.norm(dT[:3, 3])); rec["slip_close_to_lift_deg"] = float(np.degrees(np.linalg.norm(R.from_matrix(dT[:3, :3]).as_rotvec())))
         rec["ok"] = bool(m["retained"] and not rec["tool_on_support"] and m["tool_p"][2] > 2 * NEST_HALF[2] + 0.02); rec["reason"] = None if rec["ok"] else ("dropped_or_not_lifted" if not m["retained"] else "still_on_support")
         return rec
+
+    def go_ready(self, max_ticks=40, log=None):
+        """Transport the held tool from the nest to the work area: the top-down ready pose of START_QPOS (TCP ≈ (-0.22, -0.10, 0.22), z down), via the
+        delta-pose controller (charged ticks). Returns (reached, ticks, retained)."""
+        art = self.agent.robot._objs[0]; pin = art.create_pinocchio_model(); tcp_idx = [l for l in art.links].index(self.agent.tcp._objs[0]); q0 = np.array(list(START_QPOS) + [0.0] * 6, np.float64); pin.compute_forward_kinematics(q0); P = pin.get_link_pose(tcp_idx)
+        rp = self.agent.robot.pose; T_WB = T_of(rp.p[0].cpu().numpy(), rp.q[0].cpu().numpy()); T_ready = T_WB @ T_of(P.p, P.q)
+        m = self.measure(); T_up = m["T_WG"].copy(); T_up[:3, 3][2] = max(T_up[:3, 3][2], 0.20)      # lift first, then travel: the tool must not sweep the nest or the table
+        ok1, n1 = self.servo(T_up, max_ticks=12, tol_mm=10.0, tol_deg=10.0, log=log); ok2, n2 = self.servo(T_ready, max_ticks=max_ticks, tol_mm=8.0, tol_deg=6.0, log=log)
+        for _ in range(3):
+            self.step(torch.zeros(1, 7))
+        m = self.measure(); return bool(ok2), n1 + n2 + 3, bool(m["retained"])
 
     def release(self, ticks=15, log=None):
         self.jaw_cmd = -1.0

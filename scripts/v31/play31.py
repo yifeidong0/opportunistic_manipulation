@@ -103,19 +103,22 @@ class Collector31(P29.Collector):
         a = self.a; sc = self.scene(i); rng = np.random.default_rng(sc["seed"]); fx = [dict(name="step", center=f["center"], half=f["half"], yaw=f.get("yaw", 0.0), mu=f.get("mu", 0.6)) for f in sc["fixtures"]] or None; q = sc["q_start_xyzw"]
         env = make_phys_env(a.tool, tool_collision=self.bank["tools"][a.tool]["collision"], object_spec=self.spec, fixtures=fx); u = env.unwrapped; out_r, out_t, stat = [], [], dict(decisions=0, invalid=0, acq_attempts=0, acq_ok=0, acq_ticks=0, drops=0)
         try:
-            u.set_start(np.array([*sc["xy"], 0.03]), np.array([q[3], q[0], q[1], q[2]]), 0.0); env.reset(seed=int(rng.integers(1 << 31))); ok, _ = settle(env, u); m = u.measure(); start_valid = bool(ok) and abs(m["p"][0]) < 0.4 and abs(m["p"][1]) < 0.4
-            sc["start_valid"] = start_valid
-            if not start_valid:
-                stat["invalid"] = 1; return sc, out_r, out_t, stat
+            u.set_start(np.array([*sc["xy"], 0.03]), np.array([q[3], q[0], q[1], q[2]]), 0.0); env.reset(seed=int(rng.integers(1 << 31)))
             gid = self.grasp_ids[int(rng.integers(len(self.grasp_ids)))]; g_ = self.bank["grasps"][gid]; acq = None
-            for att in range(2):                                                     # two acquisition attempts, both charged
-                stat["acq_attempts"] += 1; acq = u.acquire(np.asarray(g_["T_GT"])); stat["acq_ticks"] += acq["ticks"]
+            for att in range(2):                                                     # two acquisition attempts, both charged (acquisition first: settle() leaves the arm controller in a state that breaks the approach servo)
+                stat["acq_attempts"] += 1; acq = u.acquire(np.asarray(g_.get("T_GT_requested", g_.get("T_GT")))); stat["acq_ticks"] += acq["ticks"]
                 if acq["ok"]:
                     break
-                env.reset(seed=int(rng.integers(1 << 31))); settle(env, u)
+                env.reset(seed=int(rng.integers(1 << 31)))
             sc["grasp_id"] = gid; sc["grasp_split"] = g_["split"]; sc["acquisition"] = dict(ok=acq["ok"], reason=acq["reason"], attempts=stat["acq_attempts"], T_GT_after_lift=acq.get("T_GT_after_lift")); self.acq_log.append(sc["acquisition"])
             if not acq["ok"]:
                 return sc, out_r, out_t, stat
+            ok_r, n_r, ret_r = u.go_ready(); stat["acq_ticks"] += n_r; sc["ready"] = dict(reached=ok_r, ticks=n_r, retained=ret_r)
+            if not ret_r:
+                sc["acquisition"]["dropped_in_transport"] = True; stat["drops"] += 1; return sc, out_r, out_t, stat
+            ok, _ = settle(env, u); m = u.measure(); start_valid = bool(ok) and abs(m["p"][0]) < 0.4 and abs(m["p"][1]) < 0.4 and m["retained"]; sc["start_valid"] = start_valid
+            if not start_valid:
+                stat["invalid"] = 1; return sc, out_r, out_t, stat
             stat["acq_ok"] = 1; m = u.measure(); self.g = PhysicalToolGeometry(a.tool, u.tool_info, m["T_GT"], working=tuple(self.bank["tools"][a.tool]["working"]))
             pl = make_planner("oracle", env, u, self.g, u.obj, a.tool, None, None, dict(candidates=a.k, frac_arc=0.7, frac_chain=0.0, frac_direct=0.0, w_library=0.0, w_chain=0.0, rising=True, fixture_set=True, min_turn=True, fly_turn=True, mem=False), rng=rng, mask=False); pl.reset(); pl.gen.H = 60; pl.gen.mpc_mode = True; bx = u.fixture_geometry(); t0 = time.time()
             for d in range(int(a.decisions)):

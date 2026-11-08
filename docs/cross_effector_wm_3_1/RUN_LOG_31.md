@@ -16,3 +16,4 @@ t0 = 2026-11-08 00:19 CET; deadline = 2026-11-08 12:19 CET (12 h). Branch nov_5_
 - 00:51 play31 (physical play collector) tested: 1 scene, marker × foam brick, acquisition 1/1, 3 decisions, 24 labelled branches, 1 drop, 1,008 ticks in 17 s wall.
 - 00:56 GRASP_SPLIT_31.json frozen (screening v2: marker 18/48 acquired, 17 stable, 12 clusters; spoon 22 acquired, 16 stable; wrench 18 acquired, 12 stable; 12 chosen per tool, split 6/3/3 by whole families; the marker's round cross-section makes roll non-functional, so its held-out families differ by grasp family / station only — 'held-out configurations', not a strong OOD claim).
 - 00:56 play launched: 9 runs (3 tools × 3 objects, training grasps, 17k ticks each).
+- 01:03 play relaunched (v3): acquisition before settle (settle() left the arm controller in a state that broke the approach servo: bank grasps failed to re-acquire), transport to the ready pose after the lift (candidates were unreachable from the nest).
