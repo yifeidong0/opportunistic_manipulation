@@ -67,9 +67,14 @@ def main():
     man = dict(ctrl=a.ctrl, n_slots=n_slots, slot_ticks=slots, encoded_s_per_mosaic=round(enc_total, 1), playback="0.6x (5 frames per 0.1 s tick at 30 fps)", separator_s=0.4, cap_ticks=a.cap, panels={f"{FAM[fi]}|{COLN[c]}": [dict(pair_id=chosen[(fi, c)][k][0], physical_ok=chosen[(fi, c)][k][1]["success"], frozen_ok=chosen[(fi, c)][k][2]["success"], tool=chosen[(fi, c)][k][1]["tool"], asset=chosen[(fi, c)][k][1]["asset"], n_fix=chosen[(fi, c)][k][1]["n_fix"], grasp=chosen[(fi, c)][k][1]["grasp_id"], family=FAM[fi], ticks_physical=len(chosen[(fi, c)][k][1]["log"]["q"]), ticks_frozen=len(chosen[(fi, c)][k][2]["log"]["q"])) for k in range(n_slots)] for fi in range(3) for c in range(3)},
                rule="paired selection, stratified by outcome mix (both success / physical only / frozen only / both failure, round robin), tools / objects / fixtures cycled; slot duration = longest matched episode (cap); curated visuals, never a rate", pool_sizes={f"{FAM[k[0]]}|{COLN[k[1]]}": {s: len(v) for s, v in strata.items()} for k, strata in pool.items()})
     O = Path(a.out); O.mkdir(parents=True, exist_ok=True); (O / "mosaic_manifest.json").write_text(json.dumps(man, indent=1)); E = "env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src"; L = []
+    PD = O / "panels"; PD.mkdir(exist_ok=True); concat = []
     for att, sp in specs.items():
         sf = O / f"mosaic_{att}_grasps_20min.json"; sf.write_text(json.dumps(sp)); L += [f"p31v_mosaic_{att}_{k} 8G -- {E} python scripts/v31/video31.py grid --spec {sf} --out {O / f'mosaic_{att}_grasps_20min.mp4'} --only {k}" for k in range(n_slots)]
-        (O / f"mosaic_{att}_concat.sh").write_text(f"{E} python scripts/v31/video31.py concat --spec {sf} --out {O / f'mosaic_{att}_grasps_20min.mp4'}\n")
+        concat.append(f"{E} python scripts/v31/video31.py concat --spec {sf} --out {O / f'mosaic_{att}_grasps_20min.mp4'}")
+        for pi in range(9):                                                        # individual full-resolution panels: the same slots, one column, same slot timing
+            fi, c = divmod(pi, 3); ps = dict(sp, cols=1, slots=[[row[pi]] for row in sp["slots"]], title=f"{FAM[fi]} · {COLN[c]} · {att}"); pf = PD / f"panel_{att}_{FAM[fi]}_{COLN[c].replace(' ', '-')}.json"; pf.write_text(json.dumps(ps)); pv = PD / (pf.stem + ".mp4")
+            L += [f"p31v_panel_{att}_{pi}_{k} 6G -- {E} python scripts/v31/video31.py grid --spec {pf} --out {pv} --only {k}" for k in range(n_slots)]; concat.append(f"{E} python scripts/v31/video31.py concat --spec {pf} --out {pv}")
+    (O / "mosaic_concat.sh").write_text("set -e\n" + "\n".join(concat) + "\n")
     jf = Path("jobs/p31_mosaics.txt"); jf.write_text("".join(x + "\n" for x in L)); Path(str(jf) + ".done").unlink(missing_ok=True)
     print(f"{n_slots} slots, encoded {enc_total:.0f} s per mosaic, slot ticks {slots}; pool per panel", {f"{FAM[k[0]][:5]}|{k[1]}": sum(len(v) for v in s.values()) for k, s in pool.items()}, ";", len(L), "render jobs")
 
