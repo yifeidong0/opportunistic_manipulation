@@ -1,6 +1,6 @@
 # Phase 3.1 handoff
 
-Updated 2026-11-08 03:35 CET (t0 00:19, deadline 12:19 CET, 2026-11-08). **Status: MAIN MATRIX COMPLETE 03:30 (432/432 both conditions; physical 58.5 % vs frozen 60.3 % on 282 valid pairs, ID 67.2/68.0, OOD 51.6/54.1, no significant paired difference); frozen-relative control running (bdex-q31_frel, 54 jobs); mosaics being paired / rendered (jobs/p31_mosaics.txt); then qa31.py, page rebuild + publish, final report (REPORT_31.md).** Branch nov_5_contact_graph_2_13.
+Updated 2026-11-08 04:30 CET (t0 00:19, deadline 12:19 CET, 2026-11-08). **Status: MATRIX AND CONTROLS FINAL (03:45); both 3×3 mosaics concatenated 04:30 (results/phase_3_1/videos/mosaic_{physical,frozen}_grasps_20min.mp4, 31 min each, copies in interesting_results/31); single-panel renders finishing (queue bdex-q31_mos, jobs/p31_mosaics.txt, then `bash results/phase_3_1/videos/mosaic_concat.sh` for the panels); then `python3 scripts/v31/qa31.py`, page rebuild (site31.py makes the chunked web parts) + publish, REPORT_31 question 6.** Branch nov_5_contact_graph_2_13.
 
 ## Artifact page
 https://claude.ai/artifact/ScKGKjdpwQXsPhFKti1iXs (v1 01:45, partial). Rebuild: `python3 scripts/v31/page31.py "<status>" && python3 scripts/v31/site31.py "<status>"` then publish `results/phase_3_1/artifact/page.html` with the files in `results/phase_3_1/artifact/files.json` (same file path keeps the URL).
