@@ -1,5 +1,7 @@
 # Phase 3.2 handoff
 
+Page: https://claude.ai/artifact/8NyTxdxm7C8KKV5gpVCEvk (builder scripts/v32/site32.py; publish results/phase_3_2/artifact/page.html with files.json).
+
 Updated 2026-11-08 13:00 CET (t0 09:10; estimated end ≈ 20:45 CET). **Status: MATRIX RUNNING (queues bdex-q32_eval and bdex-q32_eval_redo; 208/1,176 physical records at 13:00). Records from before 11:59:35 (nest present) archived in results/phase_3_2/eval_v0_nest_present. Resume: `python3 scripts/v32/jobs32.py --ctrl w32` then queue jobs/p32_eval_w32.txt (finished trials skipped).** Branch nov_5_contact_graph_2_13. Read PLAN_32.md, then RUN_LOG_32.md.
 
 ## Pipeline and resume commands (all through scripts/guard; outputs are atomic per record and resumable)
