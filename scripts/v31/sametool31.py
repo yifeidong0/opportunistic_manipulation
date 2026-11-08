@@ -39,14 +39,14 @@ def log_add(L, m, com, T_ref):
     L["eR"].append(0.0); L["ep"].append(0.0); L["F"].append(forces(m)); L["Ff"].append(round(m["acc"].get("finger|tool", {}).get("F_mean", 0.0), 2)); L["slip"].append(round(mm, 2)); L["retained"].append(bool(m["retained"])); return mm, dg
 
 
-def probe_logged(t, gid, out):
+def probe_logged(t, gid, out, direction="base", z_push=0.025):
     """Matched working-part probe, every control tick logged. Desired TOOL path (world), identical for all grasps of the tool: lift the held tool
     clear (TCP z >= 0.32, current orientation), bring the working patch above the object's near side (the side facing the robot base) with the tool
     horizontal (axis handle->working end along the base->object direction r, flat normal up) at 15 cm height, descend to 1.5 cm height 2 cm short
     of the side, push 8 cm along r through the object. The TCP target follows from the realized grasp: T_WG = T_WT_desired T_GT^-1."""
     g = BANK["grasps"][gid]; split = json.loads(TB.read_text()); boxes = t.get("boxes") or None; fx = [dict(name=f"fx{i}", center=b["center"], half=b["half"], yaw=b["yaw"], mu=b["mu"]) for i, b in enumerate(boxes)] if boxes else None
     env = make_phys_env(t["tool"], tool_collision=BANK["tools"][t["tool"]]["collision"], object_spec=object_spec(split, t["asset"]), fixtures=fx); u = env.unwrapped
-    rec = dict(id=f"probe_{gid.replace(':', '-')}", pair_id=f"probe_{gid}", attachment="physical", mode="probe", grasp_id=gid, grasp_split=("seen" if g["split"] == "train" else ("held_out" if g["split"] == "test" else "dev")), asset=t["asset"], tool=t["tool"], family="probe", stratum=None, n_fix=t["n_fix"], seed=0, ctrl="matched working-part probe", success=False, success_task=False, t_success=None, drop_tick=None)
+    rec = dict(id=f"probe{direction[0]}_{gid.replace(':', '-')}", pair_id=f"probe_{direction}_{gid}", attachment="physical", mode="probe", direction=direction, grasp_id=gid, grasp_split=("seen" if g["split"] == "train" else ("held_out" if g["split"] == "test" else "dev")), asset=t["asset"], tool=t["tool"], family="probe", stratum=None, n_fix=t["n_fix"], seed=0, ctrl="matched working-part probe", success=False, success_task=False, t_success=None, drop_tick=None)
     try:
         q0 = R.from_quat(t["q_start_xyzw"]); u.set_start(np.array([*t["origin_xy"], 0.03]), R_to_wxyz(q0), 0.0); env.reset(seed=1000 + int(t["entry_k"])); acq = u.acquire(np.asarray(g["T_GT_requested"])); rec["acquisition"] = dict(ok=acq["ok"], reason=acq["reason"], ticks=acq["ticks"], T_GT_after_lift=acq.get("T_GT_after_lift"))
         if not acq["ok"]:
@@ -62,8 +62,10 @@ def probe_logged(t, gid, out):
         V = u.tool_info["V_mesh"]; reg = regions(V, dict(handle=BANK["tools"][t["tool"]]["handle"], working=BANK["tools"][t["tool"]]["working"])); w_body = V[(reg["t"] >= reg["working"][0]) & (reg["t"] <= reg["working"][1])].mean(0); ax_b = np.asarray(reg["axis"], float)
         Vc = V - V.mean(0); n_b = np.linalg.svd(Vc, full_matrices=False)[2][2]; n_b = n_b - ax_b * (n_b @ ax_b); n_b /= np.linalg.norm(n_b); n_b = n_b if n_b[2] >= 0 else -n_b
         base = np.asarray(u.agent.robot.pose.p[0].cpu().numpy(), float); pc = com(m); r_ = pc[:2] - base[:2]; r_ = np.array([*(r_ / np.linalg.norm(r_)), 0.0])
+        if direction == "side":
+            r_ = np.array([-r_[1], r_[0], 0.0])                                       # push across the base direction: the handle (and the arm) stays beside the object, not between it and the base
         Vw = wxyz_to_R(m["q"]).apply(np.asarray(u.obj.hull.vertices, float)) + np.asarray(m["p"], float); near_half = float(pc @ r_ - (Vw @ r_).min())
-        side = pc - (near_half + 0.015) * r_; side[2] = 0.015
+        side = pc - (near_half + 0.015) * r_; side[2] = z_push
         R_WT = R.align_vectors([-r_, [0, 0, 1.0]], [ax_b, n_b])[0]                        # tool axis (+ = handle) along -r: handle toward the robot, working end away; flat normal up
         def T_desired(patch_w):
             T_ = np.eye(4); T_[:3, :3] = R_WT.as_matrix(); T_[:3, 3] = patch_w - R_WT.apply(w_body); return T_
@@ -82,14 +84,14 @@ def probe_logged(t, gid, out):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--mode", default="probe", choices=["probe", "mpc"]); ap.add_argument("--tool", default="ycb:031_spoon"); ap.add_argument("--trial", default="g31_031_spoon-015_061_foam_bri_none_rot_00"); ap.add_argument("--ctrl", default="w31"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--mode", default="probe", choices=["probe", "mpc"]); ap.add_argument("--dir", default="base", choices=["base", "side"]); ap.add_argument("--tool", default="ycb:031_spoon"); ap.add_argument("--trial", default="g31_031_spoon-015_061_foam_bri_none_rot_00"); ap.add_argument("--ctrl", default="w31"); a = ap.parse_args()
     t = T[a.trial]; out = Path("results/phase_3_1/sametool") / a.mode; out.mkdir(parents=True, exist_ok=True); side = {}
     for gid in GRASPS[a.tool]:
-        f = out / f"{gid.replace(':', '-')}.json"
+        f = out / f"{a.dir[0]}_{gid.replace(':', '-')}.json"
         if a.mode == "probe":
-            tt = dict(t, id=f"probe_{gid.replace(':', '-')}", pair_id=f"probe_{gid}", grasp_id=gid, grasp_split=("seen" if BANK["grasps"][gid]["split"] == "train" else "held_out")); side[tt["id"]] = tt
+            tt = dict(t, id=f"probe{a.dir[0]}_{gid.replace(':', '-')}", pair_id=f"probe_{a.dir}_{gid}", grasp_id=gid, grasp_split=("seen" if BANK["grasps"][gid]["split"] == "train" else "held_out"), family="probe", direction=a.dir); side[tt["id"]] = tt
             if not f.exists():
-                t0 = time.time(); r = probe_logged(t, gid, out); atomic_json(r, f); print(f"[probe] {gid} acq={r['acquisition']['ok']} reason={r.get('reason')} outcome={r.get('outcome')} moved={r.get('object_moved_cm')}cm slip={r.get('slip_max_mm')}mm {time.time() - t0:.0f}s", flush=True)
+                t0 = time.time(); r = probe_logged(t, gid, out, direction=a.dir); atomic_json(r, f); print(f"[probe] {gid} acq={r['acquisition']['ok']} reason={r.get('reason')} outcome={r.get('outcome')} moved={r.get('object_moved_cm')}cm slip={r.get('slip_max_mm')}mm {time.time() - t0:.0f}s", flush=True)
         else:
             import eval31
             spec = dict(eval31.C31[a.ctrl], name=a.ctrl); wm = None
@@ -99,7 +101,7 @@ def main():
             tt = dict(t, id=f"mpc_{gid.replace(':', '-')}", pair_id=f"mpc_{gid}", grasp_id=gid, grasp_split=("seen" if BANK["grasps"][gid]["split"] == "train" else "held_out")); side[tt["id"]] = tt; (out / "physical").mkdir(exist_ok=True)
             if not (out / "physical" / f"{tt['id']}.json").exists():
                 eval31.run_pair(tt, spec, wm, ["physical"], 600, 0, out)
-    atomic_json(side, Path("results/phase_3_1/sametool") / f"trials_{a.mode}.json"); print("side manifest", len(side))
+    atomic_json(side, Path("results/phase_3_1/sametool") / f"trials_{a.mode}{'_' + a.dir if a.mode == 'probe' else ''}.json"); print("side manifest", len(side))
 
 
 if __name__ == "__main__":

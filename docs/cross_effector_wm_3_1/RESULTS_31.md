@@ -1,6 +1,6 @@
 # Phase 3.1 results — physically grasped tools for play, world models and MPC
 
-Updated 2026-11-08 01:11 CET. **Status: PARTIAL — play running, world model not trained yet, evaluation pending.** Built by `scripts/v31/page31.py` from the records on disk (commit 770d810; grasp bank sha 5e266ebaf36c; manifest sha f1a807f59546). Plan: `PHASE_3_1_CLAUDE_EXECUTION_12H.md`; method: `METHOD_31.md`; decisions / run log: `RUN_LOG_31.md`; failures: `FAILURES_31.md`; handoff: `HANDOFF_31.md`.
+Updated 2026-11-08 01:33 CET. **Status: PLAY COMPLETE; W31 training; main matrix launches automatically; random control running.** Built by `scripts/v31/page31.py` from the records on disk (commit 02fcfa5; grasp bank sha 5e266ebaf36c; manifest sha f1a807f59546). Plan: `PHASE_3_1_CLAUDE_EXECUTION_12H.md`; method: `METHOD_31.md`; decisions / run log: `RUN_LOG_31.md`; failures: `FAILURES_31.md`; handoff: `HANDOFF_31.md`.
 
 ## 1. Physical module and integrity gate
 Dynamic tool actor retained by finger contact only (no weld, no attachment drive, no pose following in the physical condition); the scene's only drives are the gripper's two loop closures; open-and-drop, two-finger retention, transport, snapshot-restore (first replay within 0.36 mm, later replays exact) and substep force accounting are in `METHOD_31.md` / `RUN_LOG_31.md`; the integrity video is `results/phase_3_1/smoke/040_large_marker_transverse_0.030_0.00_physical.mp4` (close → lift → tilt / travel → 2 N tip load → push the cube 11 cm → open → fall).
@@ -55,14 +55,16 @@ Dynamic tool actor retained by finger contact only (no weld, no attachment drive
 ## 3. Physical play
 | tool | object | status | charged ticks | acquisition ticks | scenes | acquisitions ok / attempts | decisions | labelled branches | drops | scenes with 0 decisions |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 031_spoon | Schleich_African_Black_Rhino | RUNNING | 13,582 | 436 | 5 | 5 / 5 | 48 | 362 | 3 | 0 |
-| 040_large_marker | 036_wood_block | RUNNING | 10,494 | 522 | 6 | 6 / 6 | 31 | 213 | 5 | 2 |
-| 040_large_marker | 061_foam_brick | RUNNING | 16,550 | 959 | 11 | 11 / 11 | 60 | 445 | 6 | 5 |
-| 040_large_marker | Schleich_African_Black_Rhino | RUNNING | 13,880 | 696 | 8 | 8 / 8 | 51 | 390 | 1 | 2 |
-| 042_adjustable_wrench | 036_wood_block | RUNNING | 10,808 | 261 | 3 | 3 / 3 | 23 | 184 | 1 | 0 |
-| 042_adjustable_wrench | 061_foam_brick | RUNNING | 8,830 | 261 | 3 | 3 / 3 | 30 | 240 | 41 | 0 |
-| 042_adjustable_wrench | Schleich_African_Black_Rhino | RUNNING | 8,207 | 262 | 3 | 3 / 3 | 30 | 207 | 2 | 0 |
-| **all** | | | 82,351 | 3,397 | 39 | 39 / 39 | 273 | 2041 | 59 | |
+| 031_spoon | 036_wood_block | COMPLETE | 17,633 | 590 | 7 | 6 / 8 | 48 | 330 | 25 | 2 |
+| 031_spoon | 061_foam_brick | COMPLETE | 19,269 | 703 | 8 | 8 / 8 | 66 | 483 | 2 | 1 |
+| 031_spoon | Schleich_African_Black_Rhino | COMPLETE | 20,772 | 611 | 7 | 7 / 7 | 68 | 515 | 3 | 0 |
+| 040_large_marker | 036_wood_block | COMPLETE | 17,934 | 783 | 9 | 9 / 9 | 54 | 373 | 19 | 2 |
+| 040_large_marker | 061_foam_brick | COMPLETE | 19,401 | 1,046 | 12 | 12 / 12 | 70 | 525 | 7 | 5 |
+| 040_large_marker | Schleich_African_Black_Rhino | COMPLETE | 17,266 | 783 | 9 | 9 / 9 | 61 | 470 | 1 | 2 |
+| 042_adjustable_wrench | 036_wood_block | COMPLETE | 19,415 | 435 | 5 | 5 / 5 | 43 | 342 | 3 | 0 |
+| 042_adjustable_wrench | 061_foam_brick | COMPLETE | 19,272 | 698 | 8 | 8 / 8 | 73 | 507 | 46 | 0 |
+| 042_adjustable_wrench | Schleich_African_Black_Rhino | COMPLETE | 17,917 | 611 | 7 | 7 / 7 | 64 | 460 | 11 | 0 |
+| **all** | | | 168,879 | 6,260 | 72 | 71 / 73 | 547 | 4005 | 117 | |
 
 
 ## 4. World model W31 (dynamic tool)
@@ -78,7 +80,7 @@ _Not available yet._
 ### Model controls (preregistered quarter, physical execution)
 | controller (physical execution, preregistered quarter) | n valid | SR | task-only SR | drops | paired Δ vs W31 on the same trials (pp, n) |
 |---|---|---|---|---|---|
-| w31_random | 1 | 1/1 = 100.0 % | 100.0 % | 0 | +nan (0) |
+| w31_random | 19 | 13/19 = 68.4 % | 68.4 % | 3 | +nan (0) |
 
 
 ## 6. Videos

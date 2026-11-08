@@ -1,6 +1,6 @@
 # Phase 3.1 handoff
 
-Updated 2026-11-08 01:12 CET (t0 00:19, deadline 12:19 CET, 2026-11-08). **Status: PLAY RUNNING (9 runs, queue bdex-q31_play3, 17k ticks each); W31 training is armed to start automatically when play completes (unit bdex-p31_after_play, script results/phase_3_1/logs/after_play.sh); grasp bank and benchmark manifest frozen; evaluator, renderer and report builder tested.** Branch nov_5_contact_graph_2_13.
+Updated 2026-11-08 01:50 CET (t0 00:19, deadline 12:19 CET, 2026-11-08). **Status: PLAY COMPLETE (9 runs, 172,398 ticks); W31 TRAINING on the GPU (unit bdex-p31_after_play, started 01:33, 4,000 steps); the main matrix (216 jobs, physical + frozen) and the frozen-relative control launch automatically when W31 is trained (unit bdex-p31_launch_main); random control running on the aux quarter (queue bdex-q31_rand); same-tool probe records done; mosaics / videos pending.** Branch nov_5_contact_graph_2_13, last commit 02fcfa5.
 
 ## Artifacts so far
 - Physical module: `src/opportunistic_play/envs/physical_tool.py` (env `OPlayPhysTool-v0`, acquisition, contacts, frozen drive, PhysicalToolGeometry); integrity smoke `scripts/v31/smoke31.py`, video `results/phase_3_1/smoke/040_large_marker_transverse_0.030_0.00_physical.mp4`.
@@ -12,9 +12,12 @@ Updated 2026-11-08 01:12 CET (t0 00:19, deadline 12:19 CET, 2026-11-08). **Statu
 
 ## Resume commands
 1. Play: `rm -f jobs/p31_play.txt.done; scripts/guard/launch.sh q31_play 1G -- python scripts/guard/queue.py jobs/p31_play.txt --parallel 9 --global-prefix p31p --min-free-gb 8` (runs resume from their index.json).
-2. World model: `scripts/guard/launch.sh p31_wm 12G --env opman_gpu -- bash results/phase_3_1/logs/after_play.sh` (waits for play, builds the wmdata view, trains; resumable from checkpoints).
-3. Main matrix: `python3 scripts/v31/jobs31.py --ctrl w31` then `scripts/guard/launch.sh q31_eval 1G -- python scripts/guard/queue.py jobs/p31_eval_w31.txt --parallel 14 --global-prefix p31e_w31_g --min-free-gb 8`; controls: `--ctrl w31_frozenrel --subset aux --attachments physical`, `--ctrl w31_random --subset aux --attachments physical`.
-4. Report: `python3 scripts/v31/page31.py "<status>"`.
+2. World model: `scripts/guard/launch.sh p31_after_play 16G -- bash results/phase_3_1/logs/after_play.sh` (waits for play units, builds the wmdata view, activates opman_gpu itself, trains; resumable from checkpoints; skips if train_state.json says finished).
+3. Main matrix (automatic: `scripts/guard/launch.sh p31_launch_main 1G -- bash results/phase_3_1/logs/launch_main.sh` waits for W31 then launches both queues) or by hand: `scripts/guard/launch.sh q31_eval 1G -- python scripts/guard/queue.py jobs/p31_eval_w31.txt --parallel 14 --global-prefix p31e --min-free-gb 8` (job lists exist: `python3 scripts/v31/jobs31.py --ctrl w31` regenerates them; finished records are skipped by eval31, the queue's .done file lists finished jobs); controls: `--ctrl w31_frozenrel --subset aux --attachments physical`, `--ctrl w31_random --subset aux --attachments physical`.
+4. Random control: `scripts/guard/launch.sh q31_rand 1G -- python scripts/guard/queue.py jobs/p31_eval_w31_random_aux.txt --parallel 6 --global-prefix p31e --min-free-gb 8`; frozen-relative control: `... jobs/p31_eval_w31_frozenrel_aux.txt ...`.
+5. Same-tool probe: `OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src python scripts/v31/sametool31.py --mode probe --dir base` and `--dir side` (skips existing records); MPC version `--mode mpc` (needs W31).
+6. Mosaics: `python3 scripts/v31/mosaic31.py --ctrl w31` (pairs records, writes specs + jobs/p31_mosaics.txt) then `scripts/guard/launch.sh q31_mos 1G -- python scripts/guard/queue.py jobs/p31_mosaics.txt --parallel 6 --global-prefix p31v --min-free-gb 8`, then the two `results/phase_3_1/videos/mosaic_<att>_concat.sh`.
+7. Report: `python3 scripts/v31/page31.py "<status>"`.
 
 ## Not done yet
 Play completion; W31 training and held-out metrics; main matrix (both attachments) and controls; same-tool grasp comparison video; two ≥ 20-min 3×3 mosaics (physical, frozen) with manifests; attachment_ablation_sr.csv; grasp atlas PNG; interesting_results/31; final report, failures, memory note.
