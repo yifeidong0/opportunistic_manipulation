@@ -18,7 +18,12 @@ POOL = json.load(open("docs/cross_effector_wm_3_2/FIXTURE_POOLS_32.json")); CATS
 _base_scene = P31.P29.Collector.scene
 
 
+MAX_SCENES = 80                                                                 # stop rule (09:58): a run ends after 80 scenes even if the tick target is not reached (a tool that never yields contact data would loop forever)
+
+
 def scene32(self, i):
+    if i >= MAX_SCENES:
+        print(f"stop: {MAX_SCENES} scenes reached before the tick target", flush=True); raise SystemExit(0)
     sc = _base_scene(self, i); cat = CATS[(i + int(self.a.seed)) % len(CATS)]; sc["constraint"] = cat; sc["arrangement"] = cat
     if cat == "none":
         sc["fixtures"] = []; return sc
