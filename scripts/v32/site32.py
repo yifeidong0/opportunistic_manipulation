@@ -137,6 +137,23 @@ def build():
         if buf:
             out.append(table("\n".join(buf)))
 
+    if os.environ.get("P32_COMPANION"):
+        main_url = os.environ["P32_COMPANION"]; css = Path("results/phase_2_15b/artifact/page.html").read_text().split("<style>")[1].split("</style>")[0]
+        body = vid("mosaic_frozen"); A2 = Path("results/phase_3_2/artifact_frozen"); A2.mkdir(parents=True, exist_ok=True)
+        page = f"""<title>Frozen-Tool Mosaic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>{css}</style>
+<div class="wrap">
+<h1>Frozen-tool ablation: the same 26 minutes of trials as the physical-grasp mosaic</h1>
+<p class="lede">Companion to the Phase 3.2 page <a href="{main_url}">{main_url}</a> (published separately because both mosaics at native resolution exceed one page's 256 MB limit). Same pair ids, same slot timing and the same saved post-transport states as the physical-grasp mosaic there; here the tool is locked to the gripper (no slip, no drop). Real evaluation episodes of W32 + MPC, original speed (1.0×), curated qualitative evidence, never a rate. Final numbers: physical 389/795 = 48.9 % vs frozen 432/799 = 54.1 % on valid trials; paired −4.6 pp [−7.8, −1.5] on 716 pairs.</p>
+{body}
+<footer>Built {NOW} · commit {COMMIT} · Phase 3.2 · full-quality copy: interesting_results/302/full_quality</footer>
+</div>
+<script>
+document.querySelectorAll('video.playlist').forEach(function(v){{var parts=v.dataset.parts.split(','),i=0,lab=v.parentElement.querySelector('.plabel');
+v.addEventListener('ended',function(){{if(i+1<parts.length){{i+=1;v.src=parts[i];lab.textContent='part '+(i+1)+' / '+parts.length;v.play();}}}});}});
+</script>"""
+        (A2 / "page.html").write_text(page); (A2 / "files.json").write_text(json.dumps(files, indent=1)); tot = sum(os.path.getsize(v) for v in files.values()); print("wrote", A2 / "page.html", len(files), "files", f"{tot / 1e6:.1f} MB"); return
     rep = (D / "REPORT_32.md").read_text() if (D / "REPORT_32.md").exists() else ""; sec = re.split(r"(?m)^(?=## )", rep); head = [x for x in sec if re.match(r"## [123]\.", x)]; tail = [x for x in sec if re.match(r"## [4-9]\.", x)]
     out = []
     if rep:

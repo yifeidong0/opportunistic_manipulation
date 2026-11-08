@@ -1,6 +1,6 @@
 # Phase 3.2 results — physically grasped tools at scale (17 tool categories, affordance-diverse grasps, 15 objects, 8 constraint types)
 
-Updated 2026-11-08 18:49 CET. **Status: PARTIAL.** Built by `scripts/v32/page32.py` from the records on disk (commit 0a81f39; grasp bank sha ba76751c1fe6; manifest sha 2d50ede3d1cd, 1176 trials per condition). Plan: `PLAN_32.md`; log: `RUN_LOG_32.md`.
+Updated 2026-11-08 19:30 CET. **Status: PARTIAL.** Built by `scripts/v32/page32.py` from the records on disk (commit 22f3742; grasp bank sha ba76751c1fe6; manifest sha 2d50ede3d1cd, 1176 trials per condition). Plan: `PLAN_32.md`; log: `RUN_LOG_32.md`.
 
 ## 1. Tool categories and grasp banks
 | tool | category | mass (kg, est.) | screened → acquired → stable → clusters | stable by family | included | bank (seen / held-out) | held-out family | matrix grasps (seen + held-out) |
@@ -163,5 +163,5 @@ Manipulation SR = task criterion (30° / 3 cm, 3 settled ticks) AND the tool ret
 | controller (physical, pre-registered quarter) | valid | SR | paired Δ W32 − control (pp, n) |
 |---|---|---|---|
 | w32_random | 245 | 96/245 = 39.2 % | +30.4 (214) |
-| w32_frozenrel | 63 | 49/63 = 77.8 % | +0.0 (57) |
+| w32_frozenrel | 248 | 171/248 = 69.0 % | -1.3 (233) |
 
