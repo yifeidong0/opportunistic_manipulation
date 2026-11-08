@@ -1,15 +1,15 @@
 # Phase 3.1 results — physically grasped tools for play, world models and MPC
 
-Updated 2026-11-08 02:26 CET. **Status: PARTIAL 02:27: main matrix 181/432 physical records; random control 84/108.** Built by `scripts/v31/page31.py` from the records on disk (commit 58a84b4; grasp bank sha 5e266ebaf36c; manifest sha f1a807f59546). Plan: `PHASE_3_1_CLAUDE_EXECUTION_12H.md`; method: `METHOD_31.md`; decisions / run log: `RUN_LOG_31.md`; failures: `FAILURES_31.md`; handoff: `HANDOFF_31.md`.
+Updated 2026-11-08 02:56 CET. **Status: PARTIAL 02:58: main matrix 329/432 physical records; random control complete; same-tool MPC done.** Built by `scripts/v31/page31.py` from the records on disk (commit 63f4582; grasp bank sha 5e266ebaf36c; manifest sha f1a807f59546). Plan: `PHASE_3_1_CLAUDE_EXECUTION_12H.md`; method: `METHOD_31.md`; decisions / run log: `RUN_LOG_31.md`; failures: `FAILURES_31.md`; handoff: `HANDOFF_31.md`.
 
 ## 0. Key findings so far (verified numbers; see the sections for denominators)
-- Main matrix (W31 + MPC, same trials, two attachment conditions): 182 physical and 177 frozen records of 432 requested each; acquisition failures 44 (physical) / 44 (frozen), invalid starts 28 / 30.
-- ID (seen grasps): physical 33/44 = 75.0 % [60.6, 85.4] vs frozen 33/44 = 75.0 % [60.6, 85.4] on the same 44 valid pairs; paired Δ = +0.0 pp, discordant 1 / 1, McNemar p = 1.000; physical drops 3.
-- OOD (held-out grasp families): physical 36/54 = 66.7 % [53.4, 77.8] vs frozen 35/54 = 64.8 % [51.5, 76.2] on the same 54 valid pairs; paired Δ = +1.9 pp, discordant 5 / 4, McNemar p = 1.000; physical drops 5.
-- all: physical 69/98 = 70.4 % [60.7, 78.5] vs frozen 68/98 = 69.4 % [59.7, 77.6] on the same 98 valid pairs; paired Δ = +1.0 pp, discordant 6 / 5, McNemar p = 1.000; physical drops 8.
-- Physical condition, retention: 9/110 valid trials dropped the tool; slip > 5 mm or > 10° in 27/110; task-only SR 76/110 vs manipulation SR (task AND retained) 76/110.
+- Main matrix (W31 + MPC, same trials, two attachment conditions): 331 physical and 323 frozen records of 432 requested each; acquisition failures 53 (physical) / 53 (frozen), invalid starts 58 / 64.
+- ID (seen grasps): physical 67/96 = 69.8 % [60.0, 78.1] vs frozen 68/96 = 70.8 % [61.1, 79.0] on the same 96 valid pairs; paired Δ = -1.0 pp, discordant 5 / 6, McNemar p = 1.000; physical drops 8.
+- OOD (held-out grasp families): physical 64/101 = 63.4 % [53.6, 72.1] vs frozen 65/101 = 64.4 % [54.6, 73.0] on the same 101 valid pairs; paired Δ = -1.0 pp, discordant 8 / 9, McNemar p = 1.000; physical drops 10.
+- all: physical 131/197 = 66.5 % [59.6, 72.7] vs frozen 133/197 = 67.5 % [60.7, 73.7] on the same 197 valid pairs; paired Δ = -1.0 pp, discordant 13 / 15, McNemar p = 0.851; physical drops 18.
+- Physical condition, retention: 20/220 valid trials dropped the tool; slip > 5 mm or > 10° in 82/220; task-only SR 145/220 vs manipulation SR (task AND retained) 145/220.
 - W31 (held-out windows, h10, contact): object 10.6° / 1.02 cm; tool-in-hand 1.70 mm / 1.93° vs constant-relative baseline 1.54 mm / 1.88°; on slip windows (16 % of windows) 6.01 mm / 8.07° vs 6.12 mm / 8.25°: the learned tool-in-hand increment does not beat 'the tool stays put'.
-- Control w31_random (random proposals, physical, preregistered quarter): 32/44 valid = 72.7 %; paired vs W31 on 25 common valid trials: Δ(W31 − control) = +12.0 pp.
+- Control w31_random (random proposals, physical, preregistered quarter): 42/61 valid = 68.9 %; paired vs W31 on 43 common valid trials: Δ(W31 − control) = +14.0 pp.
 
 ## 1. Physical module and integrity gate
 Dynamic tool actor retained by finger contact only (no weld, no attachment drive, no pose following in the physical condition); the scene's only drives are the gripper's two loop closures; open-and-drop, two-finger retention, transport, snapshot-restore (first replay within 0.36 mm, later replays exact) and substep force accounting are in `METHOD_31.md` / `RUN_LOG_31.md`; the integrity video is `results/phase_3_1/smoke/040_large_marker_transverse_0.030_0.00_physical.mp4` (close → lift → tilt / travel → 2 N tip load → push the cube 11 cm → open → fall).
@@ -151,57 +151,67 @@ Manipulation SR requires the task criterion (30° / 3 cm, 3 settled ticks) and, 
 
 | condition × split | requested | acquisition failed | invalid start | manipulation SR (valid, retained) [95 % Wilson] | task-only SR (valid) | end-to-end SR over requested [95 %] |
 |---|---|---|---|---|---|---|
-| physical · ID (seen grasps) | 112 | 44 | 15 | 39/53 = 73.6 % [60.4, 83.6] | 39/53 = 73.6 % | 48/112 = 42.9 % [34.1, 52.1] |
-| physical · OOD (held-out grasp families) | 70 | 0 | 13 | 37/57 = 64.9 % [51.9, 76.0] | 37/57 = 64.9 % | 44/70 = 62.9 % [51.1, 73.2] |
-| physical · all | 182 | 44 | 28 | 76/110 = 69.1 % [59.9, 77.0] | 76/110 = 69.1 % | 92/182 = 50.5 % [43.3, 57.7] |
-| frozen · ID (seen grasps) | 107 | 44 | 16 | 35/47 = 74.5 % [60.5, 84.7] | 35/47 = 74.5 % | 48/107 = 44.9 % [35.8, 54.3] |
-| frozen · OOD (held-out grasp families) | 70 | 0 | 14 | 36/56 = 64.3 % [51.2, 75.5] | 36/56 = 64.3 % | 41/70 = 58.6 % [46.9, 69.4] |
-| frozen · all | 177 | 44 | 30 | 71/103 = 68.9 % [59.4, 77.1] | 71/103 = 68.9 % | 89/177 = 50.3 % [43.0, 57.6] |
+| physical · ID (seen grasps) | 188 | 47 | 30 | 78/111 = 70.3 % [61.2, 78.0] | 78/111 = 70.3 % | 96/188 = 51.1 % [44.0, 58.1] |
+| physical · OOD (held-out grasp families) | 143 | 6 | 28 | 67/109 = 61.5 % [52.1, 70.1] | 67/109 = 61.5 % | 83/143 = 58.0 % [49.8, 65.8] |
+| physical · all | 331 | 53 | 58 | 145/220 = 65.9 % [59.4, 71.9] | 145/220 = 65.9 % | 179/331 = 54.1 % [48.7, 59.4] |
+| frozen · ID (seen grasps) | 181 | 47 | 34 | 71/100 = 71.0 % [61.5, 79.0] | 71/100 = 71.0 % | 95/181 = 52.5 % [45.2, 59.6] |
+| frozen · OOD (held-out grasp families) | 142 | 6 | 30 | 67/106 = 63.2 % [53.7, 71.8] | 67/106 = 63.2 % | 84/142 = 59.2 % [50.9, 66.9] |
+| frozen · all | 323 | 53 | 64 | 138/206 = 67.0 % [60.3, 73.0] | 138/206 = 67.0 % | 179/323 = 55.4 % [50.0, 60.7] |
 
 | paired difference physical − frozen | n pairs (both valid) | Δ SR (pp) | discordant (physical only / frozen only) | McNemar p | rates physical / frozen |
 |---|---|---|---|---|---|
-| ID | 44 | +0.0 | 1 / 1 | 1.000 | 75.0 / 75.0 |
-| OOD | 54 | +1.9 | 5 / 4 | 1.000 | 66.7 / 64.8 |
-| all | 98 | +1.0 | 6 / 5 | 1.000 | 70.4 / 69.4 |
+| ID | 96 | -1.0 | 5 / 6 | 1.000 | 69.8 / 70.8 |
+| OOD | 101 | -1.0 | 8 / 9 | 1.000 | 63.4 / 64.4 |
+| all | 197 | -1.0 | 13 / 15 | 0.851 | 66.5 / 67.5 |
 
 | stratum | condition | valid | SR | drops | slip events (> 5 mm or > 10°) | mean peak force (N) |
 |---|---|---|---|---|---|---|
-| family = reorientation | physical | 47 | 30/47 = 64 % | 5 | 13 | 34 |
-| family = reorientation | frozen | 42 | 28/42 = 67 % | 0 | 4 | 36 |
-| family = repose | physical | 26 | 9/26 = 35 % | 4 | 10 | 98 |
-| family = repose | frozen | 25 | 7/25 = 28 % | 0 | 3 | 84 |
-| family = reposition | physical | 37 | 37/37 = 100 % | 0 | 4 | 16 |
-| family = reposition | frozen | 36 | 36/36 = 100 % | 0 | 0 | 13 |
-| tool = 031_spoon | physical | 25 | 20/25 = 80 % | 2 | 11 | 39 |
-| tool = 031_spoon | frozen | 21 | 19/21 = 90 % | 0 | 0 | 34 |
-| tool = 040_large_marker | physical | 85 | 56/85 = 66 % | 7 | 16 | 44 |
-| tool = 040_large_marker | frozen | 82 | 52/82 = 63 % | 0 | 7 | 41 |
-| object = 036_wood_block | physical | 40 | 26/40 = 65 % | 3 | 11 | 72 |
-| object = 036_wood_block | frozen | 37 | 22/37 = 59 % | 0 | 2 | 69 |
-| object = 061_foam_brick | physical | 35 | 24/35 = 69 % | 4 | 9 | 28 |
-| object = 061_foam_brick | frozen | 31 | 24/31 = 77 % | 0 | 1 | 24 |
-| object = Schleich_Afric | physical | 35 | 26/35 = 74 % | 2 | 7 | 25 |
-| object = Schleich_Afric | frozen | 35 | 25/35 = 71 % | 0 | 4 | 23 |
-| fixture = fixture | physical | 48 | 37/48 = 77 % | 6 | 14 | 50 |
-| fixture = fixture | frozen | 49 | 36/49 = 73 % | 0 | 5 | 43 |
-| fixture = none | physical | 62 | 39/62 = 63 % | 3 | 13 | 38 |
-| fixture = none | frozen | 54 | 35/54 = 65 % | 0 | 2 | 37 |
-| grasp = 031_spoon:006 | physical | 18 | 14/18 = 78 % | 1 | 9 | 40 |
-| grasp = 031_spoon:006 | frozen | 16 | 14/16 = 88 % | 0 | 0 | 35 |
-| grasp = 031_spoon:015 | physical | 7 | 6/7 = 86 % | 1 | 2 | 36 |
-| grasp = 031_spoon:015 | frozen | 5 | 5/5 = 100 % | 0 | 0 | 32 |
+| family = reorientation | physical | 94 | 58/94 = 62 % | 10 | 37 | 31 |
+| family = reorientation | frozen | 86 | 56/86 = 65 % | 0 | 6 | 33 |
+| family = repose | physical | 57 | 19/57 = 33 % | 10 | 33 | 67 |
+| family = repose | frozen | 55 | 18/55 = 33 % | 0 | 7 | 65 |
+| family = reposition | physical | 69 | 68/69 = 99 % | 0 | 12 | 12 |
+| family = reposition | frozen | 65 | 64/65 = 98 % | 0 | 0 | 13 |
+| tool = 031_spoon | physical | 100 | 60/100 = 60 % | 11 | 50 | 31 |
+| tool = 031_spoon | frozen | 97 | 65/97 = 67 % | 0 | 5 | 31 |
+| tool = 040_large_marker | physical | 87 | 57/87 = 66 % | 7 | 18 | 44 |
+| tool = 040_large_marker | frozen | 84 | 53/84 = 63 % | 0 | 8 | 42 |
+| tool = 042_adjustable_wrench | physical | 33 | 28/33 = 85 % | 2 | 14 | 18 |
+| tool = 042_adjustable_wrench | frozen | 25 | 20/25 = 80 % | 0 | 0 | 28 |
+| object = 036_wood_block | physical | 72 | 45/72 = 62 % | 6 | 24 | 57 |
+| object = 036_wood_block | frozen | 68 | 39/68 = 57 % | 0 | 3 | 57 |
+| object = 061_foam_brick | physical | 76 | 53/76 = 70 % | 8 | 28 | 23 |
+| object = 061_foam_brick | frozen | 71 | 52/71 = 73 % | 0 | 2 | 25 |
+| object = Schleich_Afric | physical | 72 | 47/72 = 65 % | 6 | 30 | 23 |
+| object = Schleich_Afric | frozen | 67 | 47/67 = 70 % | 0 | 8 | 23 |
+| fixture = fixture | physical | 98 | 67/98 = 68 % | 12 | 43 | 39 |
+| fixture = fixture | frozen | 94 | 65/94 = 69 % | 0 | 9 | 36 |
+| fixture = none | physical | 122 | 78/122 = 64 % | 8 | 39 | 30 |
+| fixture = none | frozen | 112 | 73/112 = 65 % | 0 | 4 | 35 |
+| grasp = 031_spoon:000 | physical | 28 | 17/28 = 61 % | 3 | 13 | 20 |
+| grasp = 031_spoon:000 | frozen | 27 | 17/27 = 63 % | 0 | 1 | 29 |
+| grasp = 031_spoon:006 | physical | 22 | 14/22 = 64 % | 2 | 12 | 40 |
+| grasp = 031_spoon:006 | frozen | 22 | 14/22 = 64 % | 0 | 3 | 39 |
+| grasp = 031_spoon:014 | physical | 22 | 12/22 = 55 % | 3 | 11 | 22 |
+| grasp = 031_spoon:014 | frozen | 21 | 13/21 = 62 % | 0 | 1 | 27 |
+| grasp = 031_spoon:015 | physical | 28 | 17/28 = 61 % | 3 | 14 | 41 |
+| grasp = 031_spoon:015 | frozen | 27 | 21/27 = 78 % | 0 | 0 | 30 |
 | grasp = 040_large_marker:040 | physical | 28 | 18/28 = 64 % | 3 | 5 | 53 |
 | grasp = 040_large_marker:040 | frozen | 27 | 17/27 = 63 % | 0 | 5 | 61 |
-| grasp = 040_large_marker:041 | physical | 29 | 19/29 = 66 % | 2 | 4 | 43 |
-| grasp = 040_large_marker:041 | frozen | 29 | 19/29 = 66 % | 0 | 2 | 44 |
+| grasp = 040_large_marker:041 | physical | 31 | 20/31 = 65 % | 2 | 6 | 42 |
+| grasp = 040_large_marker:041 | frozen | 31 | 20/31 = 65 % | 0 | 3 | 45 |
 | grasp = 040_large_marker:047 | physical | 28 | 19/28 = 68 % | 2 | 7 | 37 |
 | grasp = 040_large_marker:047 | frozen | 26 | 16/26 = 62 % | 0 | 0 | 18 |
+| grasp = 042_adjustable_wrench:006 | physical | 25 | 20/25 = 80 % | 2 | 14 | 22 |
+| grasp = 042_adjustable_wrench:006 | frozen | 18 | 14/18 = 78 % | 0 | 0 | 32 |
+| grasp = 042_adjustable_wrench:021 | physical | 8 | 8/8 = 100 % | 0 | 0 | 8 |
+| grasp = 042_adjustable_wrench:021 | frozen | 7 | 6/7 = 86 % | 0 | 0 | 20 |
 
 
 ### Model controls (preregistered quarter, physical execution)
 | controller (physical execution, preregistered quarter) | n valid | SR | task-only SR | drops | paired Δ vs W31 on the same trials (pp, n) |
 |---|---|---|---|---|---|
-| w31_random | 44 | 32/44 = 72.7 % | 72.7 % | 2 | +12.0 (25) |
+| w31_random | 61 | 42/61 = 68.9 % | 68.9 % | 8 | +14.0 (43) |
 
 
 ### Same tool, six grasps: matched probe and closed-loop MPC
@@ -221,10 +231,18 @@ One tool (spoon), one object and start (trial g31_031_spoon-015_061_foam_bri_non
 | probe | side | 031_spoon:015 | seen | transverse | pushed | 3.7 | 1 / 0 | — | lift:ok (4 / 0), above:x (0 / 18), descend:x (0 / 20), push:x (0 / 29) |
 | probe | side | 031_spoon:026 | seen | axial | no push | 0.0 | 6 / 5 | — | lift:ok (5 / 0), above:x (329 / 49), descend:x (486 / 2), push:x (542 / 3) |
 | probe | side | 031_spoon:034 | dev | reversed | pushed | 3.6 | 3 / 7 | — | lift:x (9 / 2), above:x (14 / 92), descend:x (29 / 88), push:x (35 / 100) |
+| MPC (W31) | — | 031_spoon:000 | held_out | axial | SUCCESS | — | 1 / 2 | — | 43 actions, eR 20°, ep 0.0 cm |
+| MPC (W31) | — | 031_spoon:006 | seen | reversed | SUCCESS | — | 3 / 2 | — | 25 actions, eR 20°, ep 0.0 cm |
+| MPC (W31) | — | 031_spoon:014 | held_out | transverse | SUCCESS | — | 4 / 20 | — | 134 actions, eR 15°, ep 0.0 cm |
+| MPC (W31) | — | 031_spoon:015 | seen | transverse | SUCCESS | — | 1 / 0 | — | 35 actions, eR 24°, ep 0.0 cm |
+| MPC (W31) | — | 031_spoon:026 | seen | axial | SUCCESS | — | 1 / 0 | — | 25 actions, eR 20°, ep 0.0 cm |
+| MPC (W31) | — | 031_spoon:034 | held_out | reversed | DROP | — | 28 / 38 | 259 | 259 actions, eR 51°, ep 0.0 cm |
 
 
 ## 6. Videos
 - `results/phase_3_1/videos/physical_grasp_integrity.mp4`
+- `results/phase_3_1/videos/sametool_mpc_clean.mp4`
+- `results/phase_3_1/videos/sametool_mpc_contacts.mp4`
 - `results/phase_3_1/videos/sametool_probe_base_clean.mp4`
 - `results/phase_3_1/videos/sametool_probe_base_contacts.mp4`
 - `results/phase_3_1/videos/sametool_probe_side_clean.mp4`

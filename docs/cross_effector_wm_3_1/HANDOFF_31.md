@@ -1,6 +1,6 @@
 # Phase 3.1 handoff
 
-Updated 2026-11-08 02:00 CET (t0 00:19, deadline 12:19 CET, 2026-11-08). **Status: W31 TRAINED (01:45; tool-in-hand head no better than the constant-relative baseline, slip-conditioned too); MAIN MATRIX RUNNING since 01:55 under the final procedure (half-speed transport; queue bdex-q31_eval, 216 jobs, physical + frozen), random control rerunning (bdex-q31_rand), frozen-relative control to launch after the matrix, same-tool MPC chained after the random control, probe rerun + videos running, bank re-acquisition v3 running; prediction clip done; mosaics pending (need the matrix).** Branch nov_5_contact_graph_2_13.
+Updated 2026-11-08 02:58 CET (t0 00:19, deadline 12:19 CET, 2026-11-08). **Status: MAIN MATRIX 329/432 physical records (queue bdex-q31_eval, finishes ~03:20); random control complete; same-tool MPC + videos done; frozen-relative control launches automatically after the matrix (unit bdex-p31_after_matrix); then: mosaic pairing (`python3 scripts/v31/mosaic31.py`), render queue jobs/p31_mosaics.txt, concat, qa31.py, page rebuild + publish, final report.** Branch nov_5_contact_graph_2_13.
 
 ## Artifact page
 https://claude.ai/artifact/ScKGKjdpwQXsPhFKti1iXs (v1 01:45, partial). Rebuild: `python3 scripts/v31/page31.py "<status>" && python3 scripts/v31/site31.py "<status>"` then publish `results/phase_3_1/artifact/page.html` with the files in `results/phase_3_1/artifact/files.json` (same file path keeps the URL).
