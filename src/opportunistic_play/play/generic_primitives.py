@@ -161,7 +161,11 @@ class GenericContactGenerator(CandidateGenerator):
         if th.get("arc"):                                                     # rotation-following contact: replace the straight leg by the rigid arc of the contact point
             from opportunistic_play.play.arc import arc_points
             q_w = Rc.apply(np.asarray(th["arc"]["q"], float)) + p_c; u_w = Rc.apply(np.asarray(th["arc"]["u"], float)); Phi = float(th["arc"]["Phi"])
-            wps = wps[:-1]; pts = arc_points(con_p, q_w, u_w, Phi)
+            wps = wps[:-1]
+            if self.cfg.get("arc_tip", False):                                 # Phase 3.3 fix (flag): rotate the tool's CONTACT point about the pivot, not the TCP (they differ by the tool offset, 10-20 cm for a held tool)
+                d_ = Rt.apply(np.asarray(face["p"], float)); pts = [np.asarray(x, float) - d_ for x in arc_points(con_p + d_, q_w, u_w, Phi)]
+            else:
+                pts = arc_points(con_p, q_w, u_w, Phi)
             for pt in pts:
                 pt = np.array(pt, float); pt[2] = max(pt[2], zf); wps.append((pt, Rt, min(1.0, th["ms"] * ms_scale)))
             n_core = 2 + len(pts); leg2 = "none"

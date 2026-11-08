@@ -14,6 +14,8 @@
   retry_scales  measured-response retry (Phase 2.9 retry: a contact that gained >= 10 deg and lost it when the tool left is repeated longer):
               the length / arc-angle scales of the repeats (default (1.4, 1.9)) and the arc cap retry_phi_max (default 120 deg).
   wU_face     ensemble-disagreement weight used for goals that need a support-face change (default: w_U as for every goal).
+  arc_tip     (generator flag, read here too) follow-through of a rotation-following contact rotates the material point and keeps the TCP's
+              offset to it (as the servo does), instead of rotating the TCP position about the pivot (wrong by the tool offset, 10-20 cm).
   ts_stuck    no measured progress for ts_ticks: rank by one randomly drawn ensemble member instead of the risk-averse aggregate (rare events).
 Inputs: measured state, goal, scene boxes, tool and object geometry. No name, no task class, no simulator state."""
 from __future__ import annotations
@@ -139,6 +141,8 @@ class MPC33(MPC210):
     def _follow_through(self, it, m, Rc, th_now, in_c):
         n = int(self.c.get("commit", 0))
         if n <= 0:
+            if self.gen.cfg.get("arc_tip", False):
+                return self._follow_through_tip(it, m, Rc, th_now, in_c)
             return super()._follow_through(it, m, Rc, th_now, in_c)
         moving = np.linalg.norm(m["w"]) > 0.3 or np.linalg.norm(m["v"]) > 0.02; tr = it.get("th_tr", [])
         if it.get("n_ext", 0) >= n or not in_c or not moving or len(tr) < 4 or tr[-4] - th_now < float(self.c.get("commit_deg", 1.0)) or it["meta"].get("theta") is None:
@@ -166,3 +170,24 @@ class MPC33(MPC210):
                 if c is not None:
                     out.append(c); self.stats["retry"] = self.stats.get("retry", 0) + 1
         return out
+
+    def _follow_through_tip(self, it, m, Rc, th_now, in_c):
+        """MPC28._follow_through with the arc applied to the contact point (material point of the theta) and the TCP offset kept."""
+        n = int(self.c.get("extend", 0)); tr = it.get("th_tr", [])
+        if n <= 0 or it.get("n_ext", 0) >= n or not in_c or len(tr) < 4 or tr[-4] - th_now < float(self.c.get("extend_deg", 2.0)) or it["meta"].get("theta") is None:
+            return False
+        from opportunistic_play.play.arc import arc_points
+        from opportunistic_play.envs.robot_controller import in_workspace
+        th = it["meta"]["theta"]; p = np.asarray(m["p"], float); tcp = np.asarray(m["tcp_p"], float); Rl = it["wps"][-1][1]; ms = float(th["ms"]); floor = float(self.gen._z_floor(Rl))
+        if th.get("arc"):
+            s_w = Rc.apply(np.asarray(th["s"], float)) + p; off = tcp - s_w
+            pts = [np.asarray(x, float) + off for x in arc_points(s_w, Rc.apply(np.asarray(th["arc"]["q"], float)) + p, Rc.apply(np.asarray(th["arc"]["u"], float)), 0.5 * float(th["arc"]["Phi"]), n=3)]
+        else:
+            pts = [tcp + 0.5 * float(th["L"]) * Rc.apply(np.asarray(th["v"], float))]
+        new = []
+        for q in pts:
+            q = np.array(q, float); q[2] = max(q[2], floor)
+            if not in_workspace(q):
+                return False
+            new.append((q, Rl, min(1.0, ms)))
+        it["wps"] = list(it["wps"]) + new; it["k"] = len(it["wps"]) - len(new); it["n_ext"] = it.get("n_ext", 0) + 1; self.stats["ext"] = self.stats.get("ext", 0) + 1; return True

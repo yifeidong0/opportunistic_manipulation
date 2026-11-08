@@ -44,7 +44,7 @@ def run_branch(env, u, t, spec, wm, g, attachment, S0, acq, max_actions, seed):
     plcfg = dict(spec["planner"], mpc210=True, fixture_set=True); rng = np.random.default_rng(int.from_bytes(t["id"].encode(), "little") % (2 ** 31) + seed)
     if wm is not None:
         wm.set_object(obj); wm.ensure_effector(t["tool"]); wm.freeze_rel = bool(spec.get("freeze_rel", False))
-    pl = make_planner(spec["policy"], env, u, g, obj, t["tool"], wm, None, plcfg, rng=rng, mask=False, record=False, pom=None); pl.tool_name = t["tool"]; pl.set_goal(goal); pl.cf = None; pl.traj = None; pl.reset()
+    pl = make_planner(spec["policy"], env, u, g, obj, t["tool"], wm, None, plcfg, rng=rng, mask=False, record=bool(os.environ.get("P33_TRACE")), pom=None); pl.tool_name = t["tool"]; pl.set_goal(goal); pl.cf = None; pl.traj = None; pl.reset()
     if spec.get("gen_cfg"):
         pl.gen.cfg.update(spec["gen_cfg"])
     w_slip = float(spec.get("w_slip", 0.0))
@@ -115,6 +115,14 @@ def run_branch(env, u, t, spec, wm, g, attachment, S0, acq, max_actions, seed):
         tmp = d_ / "sc_00000.tmp.npz"; np.savez_compressed(tmp, **arrs); os.replace(tmp, d_ / "sc_00000.npz")
         atomic_json(dict(manifest=dict(object_spec=object_spec(json.loads(TB.read_text()), t["asset"]), source="phase33 on-policy MPC", ctrl=spec["name"], trial=t["id"]), episodes=[dict(file="sc_00000.npz", effector_id=t["tool"], n_ticks=int(len(arrs["action"])), fixtures=t.get("boxes"), scene=0, grasp_id=t["grasp_id"])], status="COMPLETE"), d_ / "index.json")
     st = getattr(pl, "stats", {}) or {}; pstats = dict(ends=st.get("ends", {}), intents=[list(x) for x in st.get("log", [])][:200], counts={k: v for k, v in st.items() if isinstance(v, (int, float))}, slip_guard=sg_events)
+    if os.environ.get("P33_TRACE"):                                           # diagnostic: predicted goal-error curve of the chosen proposal vs the measured error at the intention's end
+        tr_ = []
+        for d_ in getattr(pl, "trace", []):
+            vz = d_.get("viz") or {}; k_ = d_.get("k"); tp_ = (vz.get("th_pred") or [None] * (k_ + 1 if isinstance(k_, int) else 1))
+            cur = tp_[k_] if isinstance(k_, int) and k_ < len(tp_) else None; src_ = (vz.get("source") or [None] * 99)[k_] if isinstance(k_, int) else None
+            alls = [[round(float(min(x)), 1), round(float(x[-1]), 1)] for x in (vz.get("th_pred") or []) if x]
+            tr_.append(dict(tick=d_.get("tick"), th_now=round(float(d_.get("th_now", 0.0)), 1), src=src_, pred=(cur[::5] if cur else None), end=d_.get("end"), th_end=d_.get("th_end"), tick_end=d_.get("tick_end"), cand=alls))
+        pstats["trace"] = tr_
     retained_end = bool(m["retained"]) if attachment == "physical" else True; success_task = gate.t1 is not None; success = bool(success_task and retained_end and drop_tick is None)
     eRa, epa = np.array(log["eR"]), np.array(log["ep"]); invalid = invalid_start(True, drifted, goal.mask_R, eR0, goal.mask_p, ep0)
     return dict(id=t["id"], pair_id=t["pair_id"], attachment=attachment, asset=t["asset"], tool=t["tool"], family=t["family"], stratum=t.get("stratum"), grasp_id=t["grasp_id"], grasp_split=t["grasp_split"], n_fix=t["n_fix"], seed=seed, ctrl=spec["name"],
