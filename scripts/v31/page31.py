@@ -41,6 +41,60 @@ def funnel_table():
     return "\n".join(rows) + "\n\n" + "\n".join(rows2) + "\n"
 
 
+def reacquire_table():
+    v2 = load(RES / "grasps/reacquire_v2.json"); v3 = load(RES / "grasps/reacquire_v3_halfspeed.json")
+    if not v2 and not v3:
+        return "_Not available yet._\n"
+    rows = ["| grasp | split | family | full-speed transport (01:50): acquired / retained / slip lift->ready (mm / °) | half-speed transport (final): acquired / retained / slip (mm / °) | realized vs requested after lift (mm / °) |", "|---|---|---|---|---|---|"]
+    def cell(r):
+        if r is None:
+            return "pending"
+        if not r["ok"]:
+            return f"no ({r['reason']})"
+        sl = r.get("slip_lift_to_ready_mm_deg") or [0, 0]; return f"yes / {'yes' if r.get('retained_after_settle') else 'NO'} / {sl[0]:.1f} / {sl[1]:.1f}"
+    for gid in sorted(set(v2 or {}) | set(v3 or {})):
+        r2 = (v2 or {}).get(gid); r3 = (v3 or {}).get(gid); rr = r3 or r2; rv = (rr.get("realized_vs_requested_mm_deg") if rr and rr["ok"] else None)
+        rows.append(f"| {gid} | {rr['split']} | {rr['family']} | {cell(r2)} | {cell(r3)} | {f'{rv[0]:.1f} / {rv[1]:.1f}' if rv else '—'} |")
+    n3 = sum(1 for r in (v3 or {}).values() if r["ok"] and r.get("retained_after_settle")); return f"Every bank grasp re-acquired from the nest without an object (`scripts/v31/reacquire31.py`), under the corrected servo: {sum(1 for r in (v2 or {}).values() if r['ok'] and r.get('retained_after_settle'))}/{len(v2 or {})} held through full-speed transport, {n3}/{len(v3 or {})} through the final half-speed transport.\n\n" + "\n".join(rows) + "\n"
+
+
+def summary():
+    """Key findings from the records on disk (numbers only where they exist)."""
+    P = recs("w31", "physical"); F = recs("w31", "frozen"); L = []
+    def valid(Rr):
+        return {k: r for k, r in Rr.items() if not r.get("acquisition_failed") and not r.get("invalid_start")}
+    if P or F:
+        L.append(f"- Main matrix (W31 + MPC, same trials, two attachment conditions): {len(P)} physical and {len(F)} frozen records of 432 requested each; acquisition failures {sum(1 for r in P.values() if r.get('acquisition_failed'))} (physical) / {sum(1 for r in F.values() if r.get('acquisition_failed'))} (frozen), invalid starts {sum(1 for r in P.values() if r.get('invalid_start'))} / {sum(1 for r in F.values() if r.get('invalid_start'))}.")
+        for sp, lab in (("seen", "ID (seen grasps)"), ("held_out", "OOD (held-out grasp families)"), (None, "all")):
+            ids = [i for i in P if i in F and (sp is None or P[i].get("grasp_split") == sp) and not P[i].get("acquisition_failed") and not P[i].get("invalid_start") and not F[i].get("invalid_start")]
+            if ids:
+                kp = sum(P[i]["success"] for i in ids); kf = sum(F[i]["success"] for i in ids); b = sum(1 for i in ids if P[i]["success"] and not F[i]["success"]); c = sum(1 for i in ids if F[i]["success"] and not P[i]["success"]); lo, hi = wilson(kp, len(ids)); lo2, hi2 = wilson(kf, len(ids))
+                L.append(f"- {lab}: physical {kp}/{len(ids)} = {100 * kp / len(ids):.1f} % [{100 * lo:.1f}, {100 * hi:.1f}] vs frozen {kf}/{len(ids)} = {100 * kf / len(ids):.1f} % [{100 * lo2:.1f}, {100 * hi2:.1f}] on the same {len(ids)} valid pairs; paired Δ = {100 * (kp - kf) / len(ids):+.1f} pp, discordant {b} / {c}, McNemar p = {mcnemar(b, c):.3f}; physical drops {sum(1 for i in ids if P[i].get('drop_tick') is not None)}.")
+        V = valid(P)
+        if V:
+            L.append(f"- Physical condition, retention: {sum(1 for r in V.values() if r.get('drop_tick') is not None)}/{len(V)} valid trials dropped the tool; slip > 5 mm or > 10° in {sum(1 for r in V.values() if (r.get('slip_max_mm') or 0) > 5 or (r.get('slip_max_deg') or 0) > 10)}/{len(V)}; task-only SR {sum(1 for r in V.values() if r.get('success_task'))}/{len(V)} vs manipulation SR (task AND retained) {sum(1 for r in V.values() if r['success'])}/{len(V)}.")
+    m = load(RES / "wm/w31/metrics.json"); ms = load(RES / "wm/w31/metrics_slip.json")
+    if m:
+        c10 = m["contact"]["h10"]; L.append(f"- W31 (held-out windows, h10, contact): object {c10['rot_deg']:.1f}° / {c10['pos_cm']:.2f} cm; tool-in-hand {c10['rel_pos_mm']:.2f} mm / {c10['rel_rot_deg']:.2f}° vs constant-relative baseline {c10['rel_pos_const_mm']:.2f} mm / {c10['rel_rot_const_deg']:.2f}°" + (f"; on slip windows ({100 * ms['slip_fraction']:.0f} % of windows) {ms['slip']['h10']['rel_pos_mm']:.2f} mm / {ms['slip']['h10']['rel_rot_deg']:.2f}° vs {ms['slip']['h10']['rel_pos_const_mm']:.2f} mm / {ms['slip']['h10']['rel_rot_const_deg']:.2f}°: the learned tool-in-hand increment does not beat 'the tool stays put'." if ms else "."))
+    for ctrl, lab in (("w31_random", "random proposals"), ("w31_frozenrel", "constant-relative inference ablation")):
+        C = recs(ctrl, "physical")
+        if C:
+            ids = [i for i in C if i in P and not C[i].get("acquisition_failed") and not C[i].get("invalid_start") and not P[i].get("acquisition_failed") and not P[i].get("invalid_start")]; VC = valid(C)
+            L.append(f"- Control {ctrl} ({lab}, physical, preregistered quarter): {sum(r['success'] for r in VC.values())}/{len(VC)} valid = {100 * np.mean([r['success'] for r in VC.values()]) if VC else 0:.1f} %" + (f"; paired vs W31 on {len(ids)} common valid trials: Δ(W31 − control) = {100 * (np.mean([P[i]['success'] for i in ids]) - np.mean([C[i]['success'] for i in ids])):+.1f} pp." if ids else "."))
+    return "\n".join(L) + "\n" if L else "_No evaluation records yet._\n"
+
+
+def sametool_table():
+    rows = ["| mode | direction | grasp | split | family | outcome | object moved (cm) | max slip (mm / °) | drop tick | stages reached (residual mm / °) |", "|---|---|---|---|---|---|---|---|---|---|"]; n = 0
+    for f in sorted(glob.glob("results/phase_3_1/sametool/probe/*.json")):
+        r = load(Path(f)); o = r.get("outcome") or {}; n += 1
+        rows.append(f"| probe | {r.get('direction', '')} | {r['grasp_id']} | {r['grasp_split']} | {BANK['grasps'][r['grasp_id']]['family']} | {'pushed' if r['success'] else ('DROP' if r.get('reason') == 'drop' else 'no push')} | {r.get('object_moved_cm', 0):.1f} | {r.get('slip_max_mm', 0):.0f} / {r.get('slip_max_deg', 0):.0f} | {r.get('drop_tick') or '—'} | " + ", ".join(f"{k}:{'ok' if v['reached'] else 'x'} ({v['residual_mm']:.0f} / {v['residual_deg']:.0f})" for k, v in o.items()) + " |")
+    for f in sorted(glob.glob("results/phase_3_1/sametool/mpc/physical/*.json")):
+        r = load(Path(f)); n += 1
+        rows.append(f"| MPC (W31) | — | {r['grasp_id']} | {r['grasp_split']} | {BANK['grasps'][r['grasp_id']]['family']} | {'SUCCESS' if r['success'] else ('acquisition failed' if r.get('acquisition_failed') else ('DROP' if r.get('drop_tick') is not None else 'failure'))} | — | {r.get('slip_max_mm', 0):.0f} / {r.get('slip_max_deg', 0):.0f} | {r.get('drop_tick') or '—'} | {r.get('n_actions', 0)} actions, eR {r.get('eR_final', 0):.0f}°, ep {100 * r.get('ep_final', 0):.1f} cm |")
+    return ("One tool (spoon), one object and start (trial g31_031_spoon-015_061_foam_bri_none_rot_00), six grasps declared in advance. Probe: identical commanded TOOL path for every grasp (stages lift / above / descend / push; 'reached' = servo within 6 mm / 6°; outcome 'pushed' = object displaced > 3 cm while retained). MPC: the same closed-loop controller and goal from the same start.\n\n" + "\n".join(rows) + "\n") if n else "_Not available yet._\n"
+
+
 def play_table():
     rows = ["| tool | object | status | charged ticks | acquisition ticks | scenes | acquisitions ok / attempts | decisions | labelled branches | drops | scenes with 0 decisions |", "|---|---|---|---|---|---|---|---|---|---|---|"]; tot = dict(ticks=0, acq=0, sc=0, dec=0, rec=0, drops=0, a_ok=0, a_n=0)
     for f in sorted(glob.glob("results/phase_3_1/play/*/*/train/index.json")):
@@ -141,12 +195,16 @@ md = f"""# Phase 3.1 results — physically grasped tools for play, world models
 
 Updated {NOW}. **Status: {STATUS}.** Built by `scripts/v31/page31.py` from the records on disk (commit {COMMIT}; grasp bank sha {(BANK or {}).get('sha256', '')[:12]}; manifest sha {(MAN or {}).get('sha256', '')[:12]}). Plan: `PHASE_3_1_CLAUDE_EXECUTION_12H.md`; method: `METHOD_31.md`; decisions / run log: `RUN_LOG_31.md`; failures: `FAILURES_31.md`; handoff: `HANDOFF_31.md`.
 
+## 0. Key findings so far (verified numbers; see the sections for denominators)
+{summary()}
 ## 1. Physical module and integrity gate
 Dynamic tool actor retained by finger contact only (no weld, no attachment drive, no pose following in the physical condition); the scene's only drives are the gripper's two loop closures; open-and-drop, two-finger retention, transport, snapshot-restore (first replay within 0.36 mm, later replays exact) and substep force accounting are in `METHOD_31.md` / `RUN_LOG_31.md`; the integrity video is `results/phase_3_1/smoke/040_large_marker_transverse_0.030_0.00_physical.mp4` (close → lift → tilt / travel → 2 N tip load → push the cube 11 cm → open → fall).
 
 ## 2. Grasp bank (category-conditioned synthesis, physically certified)
 {funnel_table()}
 
+### Acquisition of every bank grasp under the corrected servo (no object)
+{reacquire_table()}
 ## 3. Physical play
 {play_table()}
 
@@ -160,6 +218,9 @@ Manipulation SR requires the task criterion (30° / 3 cm, 3 settled ticks) and, 
 
 ### Model controls (preregistered quarter, physical execution)
 {controls_table()}
+
+### Same tool, six grasps: matched probe and closed-loop MPC
+{sametool_table()}
 
 ## 6. Videos
 {videos()}
