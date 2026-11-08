@@ -16,7 +16,7 @@ from train31 import open_loop31
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--wm", required=True); ap.add_argument("--roots", nargs="+", default=["results/phase_3_1/wmdata"]); ap.add_argument("--H", type=int, default=10); ap.add_argument("--n", type=int, default=1024); a = ap.parse_args()
-    wm = load_any(a.wm); wm.to("cpu"); wm.net.eval(); dirs = sorted(p.parent for r in a.roots for p in Path(r).glob("*/*/ds/index.json")); D = T28.Data(wm, dirs, "cpu", seed=0); wm._stack()
+    import os; dev = os.environ.get("OPLAY_DEVICE", "cpu"); wm = load_any(a.wm); wm.to(dev); wm.net.eval(); dirs = sorted(p.parent for r in a.roots for p in Path(r).glob("*/*/ds/index.json")); D = T28.Data(wm, dirs, dev, seed=0); wm._stack()
     gt = D.s["gt"].cpu().numpy(); gR = D.s["gR"].cpu().numpy(); left = np.asarray(D.left_np); ok = D.val & (left >= a.H); idx = np.where(ok)[0]
     dmm = np.array([1000 * np.linalg.norm(gt[i + a.H] - gt[i]) for i in idx]); ddeg = np.array([np.degrees(np.linalg.norm(R.from_matrix(gR[i + a.H] @ gR[i].T).as_rotvec())) for i in idx])
     slip = (dmm > 2.0) | (ddeg > 3.0); out = dict(H=a.H, n_val_windows=int(len(idx)), n_slip_windows=int(slip.sum()), slip_fraction=float(slip.mean()), true_change_mm_median=float(np.median(dmm)), true_change_mm_p90=float(np.percentile(dmm, 90)), true_change_deg_p90=float(np.percentile(ddeg, 90)))
