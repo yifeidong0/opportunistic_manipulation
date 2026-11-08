@@ -1,6 +1,6 @@
 # Phase 3.1 handoff
 
-Updated 2026-11-08 04:30 CET (t0 00:19, deadline 12:19 CET, 2026-11-08). **Status: MATRIX AND CONTROLS FINAL (03:45); both 3×3 mosaics concatenated 04:30 (results/phase_3_1/videos/mosaic_{physical,frozen}_grasps_20min.mp4, 31 min each, copies in interesting_results/31); single-panel renders finishing (queue bdex-q31_mos, jobs/p31_mosaics.txt, then `bash results/phase_3_1/videos/mosaic_concat.sh` for the panels); then `python3 scripts/v31/qa31.py`, page rebuild (site31.py makes the chunked web parts) + publish, REPORT_31 question 6.** Branch nov_5_contact_graph_2_13.
+Updated 2026-11-08 08:45 CET (t0 00:19, deadline 12:19 CET, 2026-11-08). **Status: PHASE 3.1 COMPLETE. Matrix 432/432 per condition (physical 58.3 % vs frozen 60.0 % on valid trials; paired −1.8 pp on 282 pairs, n.s.), both controls, same-tool comparison, both 31-minute mosaics + 18 panels, QA 483/483. Read REPORT_31.md first. Nothing running.** Branch nov_5_contact_graph_2_13.
 
 ## Artifact page
 https://claude.ai/artifact/ScKGKjdpwQXsPhFKti1iXs (v1 01:45, partial). Rebuild: `python3 scripts/v31/page31.py "<status>" && python3 scripts/v31/site31.py "<status>"` then publish `results/phase_3_1/artifact/page.html` with the files in `results/phase_3_1/artifact/files.json` (same file path keeps the URL).
@@ -22,5 +22,8 @@ https://claude.ai/artifact/ScKGKjdpwQXsPhFKti1iXs (v1 01:45, partial). Rebuild: 
 6. Mosaics: `python3 scripts/v31/mosaic31.py --ctrl w31` (pairs records, writes specs + jobs/p31_mosaics.txt) then `scripts/guard/launch.sh q31_mos 1G -- python scripts/guard/queue.py jobs/p31_mosaics.txt --parallel 6 --global-prefix p31v --min-free-gb 8`, then the two `results/phase_3_1/videos/mosaic_<att>_concat.sh`.
 7. Report: `python3 scripts/v31/page31.py "<status>"`.
 
-## Not done yet
+## Not done (out of scope for 3.1, see REPORT_31 question 7)
+Grasp selection scored by predicted task reach and retention; deliberate-loading play for slip data. The earlier list below is historical.
+
+## Not done yet (historical, 01:12)
 Play completion; W31 training and held-out metrics; main matrix (both attachments) and controls; same-tool grasp comparison video; two ≥ 20-min 3×3 mosaics (physical, frozen) with manifests; attachment_ablation_sr.csv; grasp atlas PNG; interesting_results/31; final report, failures, memory note.

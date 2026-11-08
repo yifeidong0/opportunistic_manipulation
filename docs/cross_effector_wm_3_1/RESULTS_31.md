@@ -1,6 +1,6 @@
 # Phase 3.1 results — physically grasped tools for play, world models and MPC
 
-Updated 2026-11-08 03:45 CET. **Status: MATRIX FINAL 03:30; controls complete; mosaics rendering.** Built by `scripts/v31/page31.py` from the records on disk (commit 1bba828; grasp bank sha 5e266ebaf36c; manifest sha f1a807f59546). Plan: `PHASE_3_1_CLAUDE_EXECUTION_12H.md`; method: `METHOD_31.md`; decisions / run log: `RUN_LOG_31.md`; failures: `FAILURES_31.md`; handoff: `HANDOFF_31.md`.
+Updated 2026-11-08 08:33 CET. **Status: FINAL (matrix 03:30, controls 03:45, videos 04:50).** Built by `scripts/v31/page31.py` from the records on disk (commit 521db65; grasp bank sha 5e266ebaf36c; manifest sha f1a807f59546). Plan: `PHASE_3_1_CLAUDE_EXECUTION_12H.md`; method: `METHOD_31.md`; decisions / run log: `RUN_LOG_31.md`; failures: `FAILURES_31.md`; handoff: `HANDOFF_31.md`.
 
 ## 0. Key findings so far (verified numbers; see the sections for denominators)
 - Main matrix (W31 + MPC, same trials, two attachment conditions): 432 physical and 432 frozen records of 432 requested each; acquisition failures 55 (physical) / 55 (frozen), invalid starts 75 / 82.
@@ -246,6 +246,8 @@ One tool (spoon), one object and start (trial g31_031_spoon-015_061_foam_bri_non
 
 
 ## 6. Videos
+- `results/phase_3_1/videos/mosaic_frozen_grasps_20min.mp4`
+- `results/phase_3_1/videos/mosaic_physical_grasps_20min.mp4`
 - `results/phase_3_1/videos/physical_grasp_integrity.mp4`
 - `results/phase_3_1/videos/sametool_mpc_clean.mp4`
 - `results/phase_3_1/videos/sametool_mpc_contacts.mp4`
