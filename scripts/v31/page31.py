@@ -78,14 +78,14 @@ def eval_tables(ctrl="w31"):
     if not P and not F:
         return "_Not available yet._\n"
     out = []; hdr = ["| condition × split | requested | acquisition failed | invalid start | manipulation SR (valid, retained) [95 % Wilson] | task-only SR (valid) | end-to-end SR over requested [95 %] |", "|---|---|---|---|---|---|---|"]
-    rows = list(hdr)
+    rows = list(hdr); csv = ["controller,condition,split,requested,acquisition_failed,invalid_start,valid,success,success_task,sr_valid,wilson_lo,wilson_hi,sr_end_to_end"]
     for att, Rr in (("physical", P), ("frozen", F)):
-        for sp in ("seen", "held_out"):
-            S = {k: r for k, r in Rr.items() if r.get("grasp_split") == sp}
+        for sp in ("seen", "held_out", "all"):
+            S = {k: r for k, r in Rr.items() if sp == "all" or r.get("grasp_split") == sp}
             if S:
-                rows.append(sr_row(f"{att} · {'ID (seen grasps)' if sp == 'seen' else 'OOD (held-out grasp families)'}", S))
-        if Rr:
-            rows.append(sr_row(f"{att} · all", Rr))
+                rows.append(sr_row(f"{att} · {'ID (seen grasps)' if sp == 'seen' else ('OOD (held-out grasp families)' if sp == 'held_out' else 'all')}", S))
+                V = {k: r for k, r in S.items() if not r.get("acquisition_failed") and not r.get("invalid_start")}; k = sum(1 for r in V.values() if r["success"]); lo, hi = wilson(k, len(V))
+                csv.append(f"{ctrl},{att},{sp},{len(S)},{sum(1 for r in S.values() if r.get('acquisition_failed'))},{sum(1 for r in S.values() if r.get('invalid_start'))},{len(V)},{k},{sum(1 for r in V.values() if r.get('success_task'))},{k / max(len(V), 1):.4f},{lo:.4f},{hi:.4f},{sum(1 for r in S.values() if r.get('success')) / max(len(S), 1):.4f}")
     out.append("\n".join(rows))
     pr = ["| paired difference physical − frozen | n pairs (both valid) | Δ SR (pp) | discordant (physical only / frozen only) | McNemar p | rates physical / frozen |", "|---|---|---|---|---|---|"]
     for sp, lab in (("seen", "ID"), ("held_out", "OOD"), (None, "all")):
@@ -94,7 +94,10 @@ def eval_tables(ctrl="w31"):
             continue
         b = sum(1 for i in ids if P[i]["success"] and not F[i]["success"]); c = sum(1 for i in ids if F[i]["success"] and not P[i]["success"]); rp = np.mean([P[i]["success"] for i in ids]); rf = np.mean([F[i]["success"] for i in ids])
         pr.append(f"| {lab} | {len(ids)} | {100 * (rp - rf):+.1f} | {b} / {c} | {mcnemar(b, c):.3f} | {100 * rp:.1f} / {100 * rf:.1f} |")
+        csv.append(f"{ctrl},paired physical-frozen,{sp or 'all'},{len(ids)},,,{len(ids)},,,{rp - rf:+.4f} delta,{b} physical only,{c} frozen only,{mcnemar(b, c):.4f} mcnemar_p")
     out.append("\n".join(pr))
+    for dst in (Path("results/phase_3_1/attachment_ablation_sr.csv"), Path("docs/cross_effector_wm_3_1/attachment_ablation_sr.csv")):
+        tmp = dst.with_suffix(".tmp"); tmp.write_text("\n".join(csv) + "\n"); tmp.rename(dst)
     br = ["| stratum | condition | valid | SR | drops | slip events (> 5 mm or > 10°) | mean peak force (N) |", "|---|---|---|---|---|---|---|"]
     for key, f in (("family", lambda r: r["family"]), ("tool", lambda r: r["tool"].split(":")[1]), ("object", lambda r: r["asset"][:14]), ("fixture", lambda r: "fixture" if r["n_fix"] else "none"), ("grasp", lambda r: r["grasp_id"])):
         vals = sorted({f(r) for r in list(P.values()) + list(F.values())})
