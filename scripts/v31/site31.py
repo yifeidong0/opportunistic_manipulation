@@ -25,6 +25,11 @@ OPEN = ["mosaic_physical_grasps_20min", "mosaic_frozen_grasps_20min"]
 
 
 def web(src: Path):
+    """Native resolution and quality (CLAUDE.md video-resolution standard, 2026-11-08): the original file itself when it fits the 15 MB limit."""
+    return src if src.stat().st_size <= 15e6 else None
+
+
+def web_lowres_unused(src: Path):
     """Web copy <= 15 MB; returns the path or None."""
     out = src.with_name(src.stem + "_web.mp4")
     if out.exists() and out.stat().st_mtime >= src.stat().st_mtime:
@@ -36,7 +41,23 @@ def web(src: Path):
     return None
 
 
-def web_parts(src: Path, seg_s=240):
+def web_parts(src: Path, seg_s=200):
+    """Long video -> sequential parts by stream copy at keyframes (native resolution, original quality), each <= 15 MB (seg_s shrinks if needed)."""
+    d = src.with_name(src.stem + "_parts"); done = d / "done.txt"
+    if done.exists() and done.stat().st_mtime >= src.stat().st_mtime and "copy" in done.read_text():
+        return sorted(d.glob("part_*.mp4"))
+    for seg in (seg_s, 150, 100, 60):
+        if d.exists():
+            for f in d.glob("*"):
+                f.unlink()
+        d.mkdir(exist_ok=True); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-c", "copy", "-an", "-f", "segment", "-segment_time", str(seg), "-reset_timestamps", "1", "-segment_format_options", "movflags=+faststart", str(d / "part_%03d.mp4")], check=True)
+        parts = sorted(d.glob("part_*.mp4"))
+        if parts and max(f.stat().st_size for f in parts) <= 15e6:
+            done.write_text(f"copy seg {seg}\n"); return parts
+    return []
+
+
+def web_parts_lowres_unused(src: Path, seg_s=240):
     """Long video -> sequential parts for the page (each <= 15 MB): 960 px wide, crf 28; re-encoded at crf 32 if a part is too large. Returns the list of parts."""
     d = src.with_name(src.stem + "_parts"); done = d / "done.txt"
     if done.exists() and done.stat().st_mtime >= src.stat().st_mtime:
@@ -55,7 +76,7 @@ def web_parts(src: Path, seg_s=240):
 def poster(src: Path):
     out = src.with_suffix(".jpg")
     if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "2", "-i", str(src), "-frames:v", "1", "-vf", "scale=960:-2", str(out)], check=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "2", "-i", str(src), "-frames:v", "1", "-q:v", "3", str(out)], check=True)
     return out
 
 
@@ -66,7 +87,7 @@ def build():
         src = VD / f"{key}.mp4"
         if not src.exists():
             return f'<p class="muted">Video {key}: not rendered yet.</p>'
-        w = web(src) if key not in OPEN else None
+        w = web(src) if key not in OPEN else None                                     # originals (native resolution); long videos as stream-copied parts
         if w is None:
             parts = web_parts(src)
             if not parts:

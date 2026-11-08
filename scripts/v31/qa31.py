@@ -59,7 +59,7 @@ def main():
             parts = sorted(parts_d.glob("part_*.mp4")); tot = sum(probe(q)[0] for q in parts)
             check(bool(parts) and max(q.stat().st_size for q in parts) <= 15e6, f"{mv.name}: {len(parts)} web parts, each <= 15 MB"); check(abs(tot - d) < 1.0, f"{mv.name}: web parts cover the full video ({tot:.1f} of {d:.1f} s)")
         else:
-            web = mv.with_name(mv.stem + "_web.mp4"); check(web.exists() and web.stat().st_size <= 15e6, f"{mv.name}: web copy <= 15 MB")
+            check(mv.stat().st_size <= 15e6, f"{mv.name}: published at native resolution (original <= 15 MB)")
     fj = Path("results/phase_3_1/artifact/files.json")
     if fj.exists():
         for k, v in json.loads(fj.read_text()).items():
