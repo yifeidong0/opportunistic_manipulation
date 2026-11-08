@@ -23,7 +23,8 @@ from opportunistic_play.planning.eval28 import settle
 from opportunistic_play.planning.mpc28 import make_planner
 
 D = Path("docs/cross_effector_wm_3_2"); D3 = Path("docs/cross_effector_wm_3_3"); C31 = json.load(open(D3 / "CONTROLLERS_33.json")); BANK = json.load(open(D / "GRASP_SPLIT_32.json"))
-SETS = dict(bench=D / "MANIFEST_32.json", dev=D3 / "DEVSET_33.json")
+SETS = dict(bench=D / "MANIFEST_32.json", dev=D3 / "DEVSET_33.json", prac=D3 / "PRACTICE_33.json")
+DS_KEYS = ("cube_p", "cube_q", "cube_v", "cube_w", "tcp_p", "tcp_q", "tcp_v", "tcp_w", "tokens", "modes", "agg_J", "action", "tool_p", "tool_q", "tool_v", "tool_w", "T_GT", "retained", "jaw_cmd"); DS_DIR = os.environ.get("P33_DS")
 
 
 def rel(T_a, T_b):
@@ -44,6 +45,8 @@ def run_branch(env, u, t, spec, wm, g, attachment, S0, acq, max_actions, seed):
     if wm is not None:
         wm.set_object(obj); wm.ensure_effector(t["tool"]); wm.freeze_rel = bool(spec.get("freeze_rel", False))
     pl = make_planner(spec["policy"], env, u, g, obj, t["tool"], wm, None, plcfg, rng=rng, mask=False, record=False, pom=None); pl.tool_name = t["tool"]; pl.set_goal(goal); pl.cf = None; pl.traj = None; pl.reset()
+    if spec.get("gen_cfg"):
+        pl.gen.cfg.update(spec["gen_cfg"])
     w_slip = float(spec.get("w_slip", 0.0))
     if w_slip > 0 and wm is not None and hasattr(wm, "rollout_core"):                 # declared retention-risk term: predicted relative-pose drift over the horizon, z-normalised like the other cost terms
         orig_rc = wm.rollout_core; last = {}
@@ -59,6 +62,15 @@ def run_branch(env, u, t, spec, wm, g, attachment, S0, acq, max_actions, seed):
     safety = SafetyMonitor(); safety.reset(); agg = aggregate_pairs(m); modes, _ = label_modes(None, agg, m["w"], DT); prev = agg; reflex = MedianReflex(); gate = Gate(goal); R_plan = R_goal if R_goal is not None else Rs
     T_ref = np.asarray(m["T_GT"]); log = dict(q=[m["q"].round(5).tolist()], p=[m["p"].round(5).tolist()], com=[c0.round(5).tolist()], tcp=[m["tcp_p"].round(5).tolist()], tcpq=[m["tcp_q"].round(5).tolist()], qpos=[m["qpos"].round(5).tolist()], tool_p=[m["tool_p"].round(5).tolist()], tool_q=[m["tool_q"].round(5).tolist()], eR=[round(eR0, 2)], ep=[round(ep0, 4)], F=[forces(m)], Ff=[round(m["acc"].get("finger|tool", {}).get("F_mean", 0.0), 2)], slip=[0.0], retained=[bool(m["retained"])], dec=[], reflex=[])
     sg_on = bool(spec.get("slip_guard", False)); sg_mm = float(spec.get("sg_mm", 3.0)); sg_deg = float(spec.get("sg_deg", 4.0)); sg_n = int(spec.get("sg_ticks", 5)); sg_hist = []; sg_cool = 0; sg_events = []; sg_back = 0
+    ds = {k: [] for k in DS_KEYS} if DS_DIR else None
+    def ds_add(m_, agg_, modes_):
+        if ds is None:
+            return
+        from opportunistic_play.contacts.extract import contact_tokens
+        for k_, x_ in (("cube_p", m_["p"]), ("cube_q", m_["q"]), ("cube_v", m_["v"]), ("cube_w", m_["w"]), ("tcp_p", m_["tcp_p"]), ("tcp_q", m_["tcp_q"]), ("tcp_v", m_["tcp_v"]), ("tcp_w", m_["tcp_w"]), ("tool_p", m_["tool_p"]), ("tool_q", m_["tool_q"]), ("tool_v", m_["tool_v"]), ("tool_w", m_["tool_w"])):
+            ds[k_].append(np.asarray(x_, np.float32))
+        ds["tokens"].append(contact_tokens(agg_, modes_)); ds["modes"].append(modes_); ds["agg_J"].append(agg_["J"]); ds["T_GT"].append(np.asarray(m_["T_GT"], np.float32).reshape(16)); ds["retained"].append(float(m_["retained"])); ds["jaw_cmd"].append(float(u.jaw_cmd))
+    ds_add(m, agg, modes)
     n_act = 0; first_contact = None; drifted = False; p_start = np.asarray(m["p"], float).copy(); reason = None; peak_f = 0.0; plan_time = []; contact_ticks = env_ticks = finger_cube = 0; slip_max = (0.0, 0.0); drop_tick = None; t_wall = time.time()
     while n_act < max_actions:
         t0 = time.time(); g.update(m["T_GT"]); acts, info = pl.plan(m, agg, modes, R_plan, (wm.ensure_effector(t["tool"]) if wm is not None else 0)); plan_time.append(time.time() - t0)
@@ -71,7 +83,10 @@ def run_branch(env, u, t, spec, wm, g, attachment, S0, acq, max_actions, seed):
             if a2 is not a:
                 log["reflex"].append(n_act)
             env.step(torch.as_tensor(np.asarray(a2, np.float32))[None]); n_act += 1
-            m = u.measure(); agg = aggregate_pairs(m); modes, _ = label_modes(prev, agg, m["w"], DT); prev = agg; Rc = wxyz_to_R(m["q"]); cc = com(m); eR, ep = goal.errors(cc, Rc); mm, dg = rel(T_ref, m["T_GT"]); slip_max = (max(slip_max[0], mm), max(slip_max[1], dg))
+            m = u.measure(); agg = aggregate_pairs(m); modes, _ = label_modes(prev, agg, m["w"], DT); prev = agg
+            if ds is not None:
+                ds["action"].append(np.asarray(a2, np.float32)); ds_add(m, agg, modes)
+            Rc = wxyz_to_R(m["q"]); cc = com(m); eR, ep = goal.errors(cc, Rc); mm, dg = rel(T_ref, m["T_GT"]); slip_max = (max(slip_max[0], mm), max(slip_max[1], dg))
             for k, v in (("q", m["q"]), ("p", m["p"]), ("com", cc), ("tcp", m["tcp_p"]), ("tcpq", m["tcp_q"]), ("qpos", m["qpos"]), ("tool_p", m["tool_p"]), ("tool_q", m["tool_q"])):
                 log[k].append(np.asarray(v).round(5).tolist())
             log["eR"].append(round(eR, 2)); log["ep"].append(round(ep, 4)); log["F"].append(forces(m)); log["Ff"].append(round(m["acc"].get("finger|tool", {}).get("F_mean", 0.0), 2)); log["slip"].append(round(mm, 2)); log["retained"].append(bool(m["retained"]))
@@ -95,6 +110,10 @@ def run_branch(env, u, t, spec, wm, g, attachment, S0, acq, max_actions, seed):
                 break
         if reason or gate.t1 is not None:
             break
+    if ds is not None and len(ds["action"]) >= 8:
+        d_ = Path(DS_DIR) / t["id"] / "x" / "ds"; d_.mkdir(parents=True, exist_ok=True); arrs = {k: np.asarray(v) for k, v in ds.items()}; arrs["action"] = arrs["action"].reshape(-1, 7)
+        tmp = d_ / "sc_00000.tmp.npz"; np.savez_compressed(tmp, **arrs); os.replace(tmp, d_ / "sc_00000.npz")
+        atomic_json(dict(manifest=dict(object_spec=object_spec(json.loads(TB.read_text()), t["asset"]), source="phase33 on-policy MPC", ctrl=spec["name"], trial=t["id"]), episodes=[dict(file="sc_00000.npz", effector_id=t["tool"], n_ticks=int(len(arrs["action"])), fixtures=t.get("boxes"), scene=0, grasp_id=t["grasp_id"])], status="COMPLETE"), d_ / "index.json")
     st = getattr(pl, "stats", {}) or {}; pstats = dict(ends=st.get("ends", {}), intents=[list(x) for x in st.get("log", [])][:200], counts={k: v for k, v in st.items() if isinstance(v, (int, float))}, slip_guard=sg_events)
     retained_end = bool(m["retained"]) if attachment == "physical" else True; success_task = gate.t1 is not None; success = bool(success_task and retained_end and drop_tick is None)
     eRa, epa = np.array(log["eR"]), np.array(log["ep"]); invalid = invalid_start(True, drifted, goal.mask_R, eR0, goal.mask_p, ep0)

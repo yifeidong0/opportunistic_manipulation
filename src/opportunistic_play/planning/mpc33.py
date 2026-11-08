@@ -11,6 +11,9 @@
   face_sub    stable-face subgoal: when the goal's down direction (body frame) is more than sub_deg from the current one (a two-tip flip), pursue
               first the pure tilt onto an intermediate stable resting face of the hull (adjacent to both, smallest larger tilt); recomputed at every
               decision from the measured pose, so the final goal takes over once the object rests on that face. Hull faces only, no names.
+  retry_scales  measured-response retry (Phase 2.9 retry: a contact that gained >= 10 deg and lost it when the tool left is repeated longer):
+              the length / arc-angle scales of the repeats (default (1.4, 1.9)) and the arc cap retry_phi_max (default 120 deg).
+  wU_face     ensemble-disagreement weight used for goals that need a support-face change (default: w_U as for every goal).
   ts_stuck    no measured progress for ts_ticks: rank by one randomly drawn ensemble member instead of the risk-averse aggregate (rare events).
 Inputs: measured state, goal, scene boxes, tool and object geometry. No name, no task class, no simulator state."""
 from __future__ import annotations
@@ -53,7 +56,13 @@ class MPC33(MPC210):
         return R.from_rotvec(ax / s_ * a) * Rc
 
     def _wm_cost(self, cands, m, A, Rg, th_now, c_):
-        J = self._wm_cost1(cands, m, A, Rg, th_now, c_)
+        wu = self.c["w_U"]
+        if "wU_face" in self.c and getattr(self, "_need_tilt", 0.0) > 25.0:     # goals that need a support-face change: own disagreement weight (a tip is where members disagree)
+            self.c["w_U"] = float(self.c["wU_face"])
+        try:
+            J = self._wm_cost1(cands, m, A, Rg, th_now, c_)
+        finally:
+            self.c["w_U"] = wu
         if self.c.get("ts_stuck", False) and self._stuck(int(self.c.get("ts_ticks", 80)), 5.0):
             ro, thm, Jm = self._ro; self.stats["ts"] = self.stats.get("ts", 0) + 1; J = Jm[int(self.rng.integers(Jm.shape[0]))] + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1
         if self.c.get("d2w", False) and len(cands) > 1:
@@ -139,3 +148,21 @@ class MPC33(MPC210):
             return super()._follow_through(it, m, Rc, th_now, in_c)
         finally:
             self.c["extend"] = old
+
+    def _retry_cands(self, m, Rc, th_now):
+        sc_ = self.c.get("retry_scales")
+        if not sc_:
+            return super()._retry_cands(m, Rc, th_now)
+        out = []; cap = float(np.radians(float(self.c.get("retry_phi_max", 120.0))))
+        for e in sorted(self.retry, key=lambda x: -x["gain"])[:2]:
+            if e["n"] >= int(self.c.get("retry_max", 2)):
+                continue
+            e["n"] += 1
+            for sc in sc_:
+                t = dict(e["th"], L=float(e["th"]["L"]) * float(sc))
+                if t.get("arc"):
+                    t["arc"] = dict(t["arc"], Phi=min(float(t["arc"]["Phi"]) * float(sc), cap))
+                c = self.gen.instantiate(m, t, source="retry", meta_extra=dict(mem_err=max(th_now - 1.5 * e["gain"], 5.0), v=th_now))
+                if c is not None:
+                    out.append(c); self.stats["retry"] = self.stats.get("retry", 0) + 1
+        return out

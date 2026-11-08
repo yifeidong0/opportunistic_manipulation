@@ -5,7 +5,7 @@ import argparse, json
 from pathlib import Path
 
 ap = argparse.ArgumentParser(); ap.add_argument("--set", default="dev"); ap.add_argument("--subset", default="all"); ap.add_argument("--ctrl", nargs="+", required=True); ap.add_argument("--per-job", type=int, default=3); ap.add_argument("--mem", default="3G"); ap.add_argument("--name", required=True); a = ap.parse_args()
-SETS = dict(bench="docs/cross_effector_wm_3_2/MANIFEST_32.json", dev="docs/cross_effector_wm_3_3/DEVSET_33.json"); M = json.load(open(SETS[a.set]))
+SETS = dict(bench="docs/cross_effector_wm_3_2/MANIFEST_32.json", dev="docs/cross_effector_wm_3_3/DEVSET_33.json", prac="docs/cross_effector_wm_3_3/PRACTICE_33.json"); M = json.load(open(SETS[a.set]))
 T = M["trials"] if "trials" in M else [t for c in M["cells"].values() for t in c["trials"]]
 if a.subset == "slot0":
     T = [t for t in T if t["slot"] == 0]
