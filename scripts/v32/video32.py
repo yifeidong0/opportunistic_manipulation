@@ -50,7 +50,7 @@ def open31(self):
         Rg = R.from_quat(t["q_goal_xyzw"]); z = -Rg.apply(np.asarray(o.hull.vertices))[:, 2].min() + 0.0006; gh = [dict(q_xyzw=t["q_goal_xyzw"], p=[*t["goal_origin_xy"], z], color=[0.15, 0.9, 0.4, 1.0], emission=[0.1, 0.6, 0.25, 1.0])]
     mk = [dict(xy=t["p_goal_xy"])] if t.get("p_goal_xy") else None
     self.env = make_phys_env(t["tool"], tool_collision=BANK["tools"][t["tool"]]["collision"], render=True, render_size=(v.VW, v.VH), cam=self.cam, object_spec=spec_, fixtures=fx, markers=mk, ghosts=gh); u = self.env.unwrapped
-    q0 = R.from_quat(t["q_start_xyzw"]); u.set_start(np.array([*t["origin_xy"], 0.03]), np.r_[q0.as_quat()[3], q0.as_quat()[:3]], 0.0); self.env.reset(seed=1); self.u = u
+    q0 = R.from_quat(t["q_start_xyzw"]); u.set_start(np.array([*t["origin_xy"], 0.03]), np.r_[q0.as_quat()[3], q0.as_quat()[:3]], 0.0); self.env.reset(seed=1); u.park_nest(); self.u = u
     self.TH = v.Thumb(u.obj.hull, 90); self.gim = self.TH.draw(R.from_quat(t["q_goal_xyzw"]).as_matrix()) if t.get("q_goal_xyzw") else None
 
 

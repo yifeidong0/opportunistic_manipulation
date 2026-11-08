@@ -100,6 +100,18 @@ class OPlayPhysToolEnv(OPlayCubeEnv):
         x, y = self.nest["xy"]; h = self.tool_info["handle_axis"]; yaw = float(np.arctan2(-h[1], -h[0]) - np.arctan2(h[1], h[0]) + np.arctan2(h[1], h[0]))   # rotate h to (-1, 0)
         yaw = float(np.arctan2(0.0, -1.0) - np.arctan2(h[1], h[0])); return np.array([x, y]), yaw
 
+    def park_nest(self):
+        """Remove the acquisition support from the manipulation scene.
+
+        The nest is setup geometry, not a task fixture.  Once acquisition has
+        finished it must not remain as an extra visible/collidable object in a
+        nominally fixture-free episode.
+        """
+        self.nest_actor.set_pose(Pose.create_from_pq(
+            torch.tensor([[0.8, 0.8, -1.0]], dtype=torch.float32),
+            torch.tensor([[1.0, 0.0, 0.0, 0.0]], dtype=torch.float32),
+        ))
+
     def _initialize_episode(self, env_idx, options):
         super()._initialize_episode(env_idx, options)
         with torch.device(self.device):
@@ -267,7 +279,9 @@ class OPlayPhysToolEnv(OPlayCubeEnv):
         ok1, n1 = self.servo(T_up, max_ticks=int(12 / gain), tol_mm=10.0, tol_deg=10.0, log=log, gain=gain); ok2, n2 = self.servo(T_ready, max_ticks=int(max_ticks / gain), tol_mm=8.0, tol_deg=6.0, log=log, gain=gain)
         for _ in range(3):
             self.step(torch.zeros(1, 7))
-        m = self.measure(); return bool(ok2), n1 + n2 + 3, bool(m["retained"])
+        m = self.measure(); retained = bool(m["retained"])
+        self.park_nest()
+        return bool(ok2), n1 + n2 + 3, retained
 
     def release(self, ticks=15, log=None):
         self.jaw_cmd = -1.0
