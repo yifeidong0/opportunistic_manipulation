@@ -2,6 +2,9 @@
 
 Updated 2026-11-08 01:50 CET (t0 00:19, deadline 12:19 CET, 2026-11-08). **Status: PLAY COMPLETE (9 runs, 172,398 ticks); W31 TRAINING on the GPU (unit bdex-p31_after_play, started 01:33, 4,000 steps); the main matrix (216 jobs, physical + frozen) and the frozen-relative control launch automatically when W31 is trained (unit bdex-p31_launch_main); random control running on the aux quarter (queue bdex-q31_rand); same-tool probe records done; mosaics / videos pending.** Branch nov_5_contact_graph_2_13, last commit 02fcfa5.
 
+## Artifact page
+https://claude.ai/artifact/ScKGKjdpwQXsPhFKti1iXs (v1 01:45, partial). Rebuild: `python3 scripts/v31/page31.py "<status>" && python3 scripts/v31/site31.py "<status>"` then publish `results/phase_3_1/artifact/page.html` with the files in `results/phase_3_1/artifact/files.json` (same file path keeps the URL).
+
 ## Artifacts so far
 - Physical module: `src/opportunistic_play/envs/physical_tool.py` (env `OPlayPhysTool-v0`, acquisition, contacts, frozen drive, PhysicalToolGeometry); integrity smoke `scripts/v31/smoke31.py`, video `results/phase_3_1/smoke/040_large_marker_transverse_0.030_0.00_physical.mp4`.
 - Grasp synthesis: `src/opportunistic_play/grasps31/{geometry,proposals}.py`, prior `src/opportunistic_play/configs/phase31_physical_grasps.yaml`, screening `scripts/v31/grasps31_screen.py` → `results/phase_3_1/grasps/<tool>/cand_*.json`, bank `scripts/v31/grasps31_bank.py` → `GRASP_SPLIT_31.json` (frozen, copied to docs).
