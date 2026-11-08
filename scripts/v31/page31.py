@@ -60,7 +60,13 @@ def wm_table():
     for reg in ("all", "contact", "all_frozen_rel", "contact_frozen_rel"):
         for h, x in (m.get(reg) or {}).items():
             rows.append(f"| {reg} | {h} | {x['rot_deg']:.2f} | {x['pos_cm']:.2f} | {x['rel_pos_mm']:.2f} / {x['rel_rot_deg']:.2f} | {x['rel_pos_const_mm']:.2f} / {x['rel_rot_const_deg']:.2f} | {x['n']} |")
-    return f"Training data: {m.get('ticks'):,} ticks, {m.get('episodes')} episodes, tools {m.get('tools')}, objects {m.get('objects')}; wall {m.get('wall_s', 0) / 60:.0f} min. Regimes `*_frozen_rel` = the same checkpoint with the tool-relative increment clamped (inference ablation).\n\n" + "\n".join(rows) + "\n"
+    ms = load(RES / "wm/w31/metrics_slip.json"); extra = ""
+    if ms:
+        for reg in ("slip", "slip_frozen_rel", "noslip"):
+            for h, x in (ms.get(reg) or {}).items():
+                rows.append(f"| {reg} | {h} | {x['rot_deg']:.2f} | {x['pos_cm']:.2f} | {x['rel_pos_mm']:.2f} / {x['rel_rot_deg']:.2f} | {x['rel_pos_const_mm']:.2f} / {x['rel_rot_const_deg']:.2f} | {x['n']} |")
+        extra = f" Slip-conditioned regimes (`scripts/v31/wmslip31.py`): windows whose TRUE tool-in-hand pose changes by > 2 mm or > 3° over 10 ticks ({ms['n_slip_windows']:,} of {ms['n_val_windows']:,} validation windows = {100 * ms['slip_fraction']:.1f} %; median true change {ms['true_change_mm_median']:.2f} mm, 90th percentile {ms['true_change_mm_p90']:.1f} mm / {ms['true_change_deg_p90']:.1f}°), `noslip` = the rest."
+    return f"Training data: {m.get('ticks'):,} ticks, {m.get('episodes')} episodes, tools {m.get('tools')}, objects {m.get('objects')}; wall {m.get('wall_s', 0) / 60:.0f} min. Regimes `*_frozen_rel` = the same checkpoint with the tool-relative increment clamped (inference ablation).{extra}\n\n" + "\n".join(rows) + "\n"
 
 
 def recs(ctrl, att):
