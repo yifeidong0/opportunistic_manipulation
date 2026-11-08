@@ -1,6 +1,6 @@
 # Phase 3.2 handoff
 
-Updated 2026-11-08 10:00 CET (t0 09:10; estimated end ≈ 21:00 CET). **Status: PLAY RUNNING (51 runs, queue bdex-q32_play + bdex-q32_play_drill); bank (17 tools) and manifest (1,176 trials per condition) frozen; per-tool grasp-synthesis figures in results/phase_3_2/figures; unit bdex-p32_after_play trains W32 and launches the matrix automatically when play ends.** Branch nov_5_contact_graph_2_13. Read PLAN_32.md, then RUN_LOG_32.md.
+Updated 2026-11-08 11:05 CET (t0 09:10; estimated end ≈ 21:00 CET). **Status: PLAY FINISHING (45/51 complete, 583k ticks); W32 training and the matrix launch run automatically (unit bdex-p32_after_play, log results/logs/p32_after_play.log). Report: `python3 scripts/v32/page32.py "<status>"` -> RESULTS_32.md.** Branch nov_5_contact_graph_2_13. Read PLAN_32.md, then RUN_LOG_32.md.
 
 ## Pipeline and resume commands (all through scripts/guard; outputs are atomic per record and resumable)
 1. Screening: `scripts/guard/launch.sh q32_grasps 1G -- python scripts/guard/queue.py jobs/p32_grasps.txt --parallel 18 --global-prefix p32g --min-free-gb 6` (skips finished candidates).
