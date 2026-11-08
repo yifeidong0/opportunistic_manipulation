@@ -12,8 +12,9 @@ CAP = {
     "affordance_ends": "Same tool category, two different ends: left = a grasp that exposes the conventional working end (e.g. spoon bowl, screwdriver tip), right = a grasp that exposes the other end (e.g. the spoon used by its handle end). Physical grasp, real evaluation episodes, original speed.",
     "wm_tool_object_prediction": "W32 free-running prediction (outlines) against the simulator (solid) on validation play windows: object (green), tool-in-hand pose (orange), constant-relative baseline (blue).",
 }
-PLACE = {"## 3.": ["wm_tool_object_prediction"], "### By grasp family": ["affordance_ends"]}
+PLACE = {"## 3. World model": ["wm_tool_object_prediction"], "### By grasp family": ["affordance_ends"]}
 OPEN = ["mosaic_physical", "mosaic_frozen"]
+EXTERNAL = json.loads(os.environ.get("P32_EXTERNAL", "{}"))
 
 
 def web(src: Path):
@@ -103,34 +104,49 @@ def build():
         for l in L[2:]:
             h += "<tr>" + "".join(f"<td>{c}</td>" for c in cells(l)) + "</tr>"
         return h + "</tbody></table></div>"
-    out = ['<h2>Overall rollouts: physical grasp and frozen tool on the same trials</h2>', '<p>Each mosaic shows 20+ minutes of real evaluated rollouts at original speed, every tool category, matched pair ids and identical slot timing. Watch the tool: in the physical condition it can slip in the fingers or drop; in the frozen ablation it cannot.</p>'] + [vid(k) for k in OPEN]; buf = []
-    for line in md.splitlines():
-        if line.startswith("|"):
-            buf.append(line); continue
+    def render(text, out, skip_status=False):
+        buf = []
+        for line in text.splitlines():
+            if line.startswith("|"):
+                buf.append(line); continue
+            if buf:
+                out.append(table("\n".join(buf))); buf = []
+            if line.startswith("# "):
+                continue
+            if line.startswith("## "):
+                h2 = re.sub(r"^\d+\. ", "", line[3:]); out.append(f"<h2>{h2}</h2>")
+                for key, vids in PLACE.items():
+                    if line.startswith(key) and key not in placed:
+                        placed.add(key); out += [vid(v) for v in vids]
+                if line.startswith("## 1. Tool") and "atlas" not in placed:
+                    placed.add("atlas"); out.append('<p>One grasp-synthesis figure per included tool category: every bank grasp physically re-acquired from the nest and carried to the ready pose; blue = seen (play), red = held-out family, ★ = in the evaluation matrix; each tile names the family and which end of the tool is exposed to the object.</p><div class="gal">')
+                    for fp in sorted(FIG.glob("grasp_synthesis_*.png")):
+                        files[f"assets/{fp.name}"] = str(fp); out.append(f'<figure><a href="assets/{fp.name}"><img loading="lazy" src="assets/{fp.name}" alt="{fp.stem}"></a><figcaption>{fp.stem[16:].replace("_", " ")}</figcaption></figure>')
+                    out.append("</div>")
+            elif line.startswith("### "):
+                out.append(f"<h3>{line[4:]}</h3>")
+            elif line.startswith("- "):
+                out.append(f"<p class='li'>{line[2:]}</p>")
+            elif re.match(r"^\d+\. ", line):
+                out.append(f"<p class='li'>{line}</p>")
+            elif line.startswith("Updated "):
+                if not skip_status:
+                    out.append(f'<p class="muted">{line}</p>')
+            elif line.strip():
+                out.append(f"<p>{line}</p>")
         if buf:
-            out.append(table("\n".join(buf))); buf = []
-        if line.startswith("# "):
-            continue
-        if line.startswith("## "):
-            out.append(f"<h2>{line[3:]}</h2>")
-            for key, vids in PLACE.items():
-                if line.startswith(key) and key not in placed:
-                    placed.add(key); out += [vid(v) for v in vids]
-            if line.startswith("## 1.") and "atlas" not in placed:
-                placed.add("atlas"); out.append('<p>One grasp-synthesis figure per included tool category: every bank grasp physically re-acquired from the nest and carried to the ready pose; blue = seen (play), red = held-out family, ★ = in the evaluation matrix; each tile names the family and which end of the tool is exposed to the object.</p><div class="gal">')
-                for fp in sorted(FIG.glob("grasp_synthesis_*.png")):
-                    files[f"assets/{fp.name}"] = str(fp); out.append(f'<figure><a href="assets/{fp.name}"><img loading="lazy" src="assets/{fp.name}" alt="{fp.stem}"></a><figcaption>{fp.stem[16:].replace("_", " ")}</figcaption></figure>')
-                out.append("</div>")
-        elif line.startswith("### "):
-            out.append(f"<h3>{line[4:]}</h3>")
-        elif line.startswith("- "):
-            out.append(f"<p class='li'>{line[2:]}</p>")
-        elif line.startswith("Updated "):
-            out.append(f'<p class="muted">{line}</p>')
-        elif line.strip():
-            out.append(f"<p>{line}</p>")
-    if buf:
-        out.append(table("\n".join(buf)))
+            out.append(table("\n".join(buf)))
+
+    rep = (D / "REPORT_32.md").read_text() if (D / "REPORT_32.md").exists() else ""; sec = re.split(r"(?m)^(?=## )", rep); head = [x for x in sec if re.match(r"## [123]\.", x)]; tail = [x for x in sec if re.match(r"## [4-9]\.", x)]
+    out = []
+    if rep:
+        render(rep.split("\n## ")[0], out); render("".join(head), out)
+    out += ['<h2>Overall rollouts: physical grasp and frozen tool on the same trials</h2>', '<p>Each mosaic shows 26 minutes of real evaluated rollouts at original speed (1.0×), all 17 tool categories, matched pair ids and identical slot timing. Watch the tool: in the physical condition it can slip in the fingers or drop; in the frozen ablation it cannot. Curated qualitative evidence (successes and failures), never a rate.</p>'] + [vid(k) for k in OPEN if k not in EXTERNAL]
+    for k, url in EXTERNAL.items():
+        out.append(f'<p><b>{k}</b>: {CAP.get(k, "")} Published on a companion page at native resolution (this page would exceed the 256 MB artifact limit with both mosaics): <a href="{url}">{url}</a>.</p>')
+    out.append('<h2>Detailed results (auto-built from the trial records)</h2>'); render(md, out, skip_status=True)
+    if rep:
+        render("".join(tail), out)
     body = "\n".join(out); parts = re.split(r"(<[^>]+>)", body)
     for j, t in enumerate(parts):
         if j % 2 == 0 and t:
