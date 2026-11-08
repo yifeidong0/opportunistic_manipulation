@@ -7,7 +7,8 @@
   d2w         depth-2 world-model lookahead: the d2_first best proposals are rolled to their predicted end state (tool backed off, object at rest);
               a fresh proposal set (rotation-following, fixture affordances, straight pushes toward a position target) is drawn there and scored by
               the same model and cost; a first move is worth min(own cost, best follow-up + d2_cost). A preparatory move (e.g. pushing the object
-              against a box before tipping it) has no gain of its own and is invisible to a one-primitive horizon.
+              against a box before tipping it) has no gain of its own and is invisible to a one-primitive horizon. d2_face_only: only for goals that
+              still need a support-face change (> 25 deg), where preparatory moves matter; costs ~2x planning time.
   face_sub    stable-face subgoal: when the goal's down direction (body frame) is more than sub_deg from the current one (a two-tip flip), pursue
               first the pure tilt onto an intermediate stable resting face of the hull (adjacent to both, smallest larger tilt); recomputed at every
               decision from the measured pose, so the final goal takes over once the object rests on that face. Hull faces only, no names.
@@ -67,7 +68,7 @@ class MPC33(MPC210):
             self.c["w_U"] = wu
         if self.c.get("ts_stuck", False) and self._stuck(int(self.c.get("ts_ticks", 80)), 5.0):
             ro, thm, Jm = self._ro; self.stats["ts"] = self.stats.get("ts", 0) + 1; J = Jm[int(self.rng.integers(Jm.shape[0]))] + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1
-        if self.c.get("d2w", False) and len(cands) > 1:
+        if self.c.get("d2w", False) and len(cands) > 1 and (not self.c.get("d2_face_only", False) or getattr(self, "_need_tilt", 0.0) > 25.0):
             J = self._depth2(cands, m, J, Rg, c_)
         return J
 
