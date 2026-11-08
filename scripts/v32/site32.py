@@ -107,6 +107,7 @@ def build():
     def render(text, out, skip_status=False):
         buf = []
         for line in text.splitlines():
+            line = line.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
             if line.startswith("|"):
                 buf.append(line); continue
             if buf:
@@ -125,6 +126,9 @@ def build():
                     out.append("</div>")
             elif line.startswith("### "):
                 out.append(f"<h3>{line[4:]}</h3>")
+                for key, vids in PLACE.items():
+                    if line.startswith(key) and key not in placed:
+                        placed.add(key); out += [vid(v) for v in vids]
             elif line.startswith("- "):
                 out.append(f"<p class='li'>{line[2:]}</p>")
             elif re.match(r"^\d+\. ", line):
