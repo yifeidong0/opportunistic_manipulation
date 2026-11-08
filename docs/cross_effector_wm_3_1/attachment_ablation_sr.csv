@@ -1,8 +1,10 @@
 controller,condition,split,requested,acquisition_failed,invalid_start,valid,success,success_task,sr_valid,wilson_lo,wilson_hi,sr_end_to_end
-w31,physical,seen,59,36,6,17,16,16,0.9412,0.7302,0.9895,0.3559
-w31,physical,held_out,1,0,0,1,1,1,1.0000,0.2065,1.0000,1.0000
-w31,physical,all,60,36,6,18,17,17,0.9444,0.7424,0.9901,0.3667
-w31,frozen,seen,56,36,7,13,13,13,1.0000,0.7719,1.0000,0.3571
-w31,frozen,all,56,36,7,13,13,13,1.0000,0.7719,1.0000,0.3571
-w31,paired physical-frozen,seen,12,,,12,,,+0.0000 delta,0 physical only,0 frozen only,1.0000 mcnemar_p
-w31,paired physical-frozen,all,12,,,12,,,+0.0000 delta,0 physical only,0 frozen only,1.0000 mcnemar_p
+w31,physical,seen,112,44,15,53,39,39,0.7358,0.6042,0.8356,0.4286
+w31,physical,held_out,70,0,13,57,37,37,0.6491,0.5194,0.7600,0.6286
+w31,physical,all,182,44,28,110,76,76,0.6909,0.5993,0.7696,0.5055
+w31,frozen,seen,107,44,16,47,35,35,0.7447,0.6049,0.8475,0.4486
+w31,frozen,held_out,70,0,14,56,36,36,0.6429,0.5119,0.7554,0.5857
+w31,frozen,all,177,44,30,103,71,71,0.6893,0.5945,0.7705,0.5028
+w31,paired physical-frozen,seen,44,,,44,,,+0.0000 delta,1 physical only,1 frozen only,1.0000 mcnemar_p
+w31,paired physical-frozen,held_out,54,,,54,,,+0.0185 delta,5 physical only,4 frozen only,1.0000 mcnemar_p
+w31,paired physical-frozen,all,98,,,98,,,+0.0102 delta,6 physical only,5 frozen only,1.0000 mcnemar_p
