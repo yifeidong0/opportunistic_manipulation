@@ -29,6 +29,7 @@ from scipy.spatial.transform import Rotation as R
 from opportunistic_play.common import wxyz_to_R
 from opportunistic_play.envs.cube_scene import OPlayCubeEnv, START_QPOS
 from opportunistic_play.envs.effectors import ROBOT_DIR, YCB_MODELS, ensure_registered, EFFECTORS
+from opportunistic_play.envs.robot_controller import ROT_SIGN
 
 FINGER_LINKS = ("left_finger", "right_finger"); KNUCKLE_LINKS = ("left_outer_knuckle", "right_outer_knuckle", "left_inner_knuckle", "right_inner_knuckle")
 NEST_HALF = np.array([0.015, 0.0075, 0.030])                                    # pedestal half extents (across the tool, along the tool, height): top at 6 cm (3 cm was too low for rolled / axial approaches)
@@ -208,7 +209,7 @@ class OPlayPhysToolEnv(OPlayCubeEnv):
 
     def action_toward(self, T_WG, pos_step=0.02, rot_step=0.08, gain=1.0):
         tp = self.agent.tcp.pose; p = tp.p[0].cpu().numpy(); Rt = wxyz_to_R(tp.q[0].cpu().numpy()); dp = T_WG[:3, 3] - p; rv = (R.from_matrix(T_WG[:3, :3]) * Rt.inv()).as_rotvec()
-        a = np.zeros(7, np.float32); a[:3] = np.clip(gain * dp / pos_step, -1, 1); a[3:6] = np.clip(gain * rv / rot_step, -1, 1); return a, float(np.linalg.norm(dp)), float(np.degrees(np.linalg.norm(rv)))
+        a = np.zeros(7, np.float32); a[:3] = np.clip(gain * dp / pos_step, -1, 1); a[3:6] = ROT_SIGN * np.clip(gain * rv / rot_step, -1, 1); return a, float(np.linalg.norm(dp)), float(np.degrees(np.linalg.norm(rv)))
 
     def servo(self, T_WG, max_ticks=30, tol_mm=3.0, tol_deg=3.0, log=None):
         for k in range(max_ticks):

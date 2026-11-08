@@ -20,14 +20,20 @@ N_SCAL31 = N_SCAL + 9; OUT31 = dict(OUT, gres=(N_OUT, N_OUT + 6)); N_OUT31 = N_O
 
 
 def physical_tool_tables(tool_id, np_tool=NP_TOOL, working=(0.0, 0.3)):
-    """Tool surface samples (body frame) + finger samples (TCP frame) for a physically held tool."""
+    """Tool surface samples (body frame) + finger samples (TCP frame) for a physically held tool. Deterministic (seed 0) and cached under
+    results/phase_3_1/tool_tables/ so that an environment without the simulator (GPU training) can build the same tables."""
+    from opportunistic_play.common import REPO
+    cf = REPO / "results/phase_3_1/tool_tables" / f"{tool_id.replace(':', '_')}_np{np_tool}_w{working[0]:.2f}-{working[1]:.2f}.npz"
+    if cf.exists():
+        z = np.load(cf); return dict(pts=z["pts"], nor=z["nor"], curv=z["curv"], body=z["body"])
     from opportunistic_play.envs.physical_tool import tool_assets, PhysicalToolGeometry
     from opportunistic_play.envs.effectors import EFFECTORS, ensure_registered
     ensure_registered(tool_id); A = tool_assets(EFFECTORS[tool_id]["asset"]); g = PhysicalToolGeometry(tool_id, A, np.eye(4), n_surface=96, working=working)
     rng = np.random.default_rng(0); n_t = np_tool - N_FINGER; idx = rng.choice(len(g.P_body), size=n_t, replace=False); P = g.P_body[idx]; N = g.N_body[idx]
     D = np.linalg.norm(P[:, None] - P[None], axis=2); nn_ = np.argsort(D, 1)[:, 1:7]; curv = 1.0 - (N[nn_] * N[:, None]).sum(2).mean(1)
     Pf, Nf = _box_surface(FINGER_LO, FINGER_HI, 6, rng); Pf = np.asarray(Pf)[:N_FINGER]; Nf = np.asarray(Nf)[:N_FINGER]
-    return dict(pts=np.concatenate([P, Pf]).astype(np.float32), nor=np.concatenate([N, Nf]).astype(np.float32), curv=np.concatenate([curv, np.zeros(len(Pf))]).astype(np.float32), body=np.concatenate([np.ones(n_t), np.zeros(N_FINGER)]).astype(np.float32))
+    out = dict(pts=np.concatenate([P, Pf]).astype(np.float32), nor=np.concatenate([N, Nf]).astype(np.float32), curv=np.concatenate([curv, np.zeros(len(Pf))]).astype(np.float32), body=np.concatenate([np.ones(n_t), np.zeros(N_FINGER)]).astype(np.float32))
+    cf.parent.mkdir(parents=True, exist_ok=True); tmp = cf.with_suffix(".tmp.npz"); np.savez(tmp, **out); tmp.rename(cf); return out
 
 
 class GeomWM31(GeomWM):

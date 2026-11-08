@@ -39,37 +39,11 @@ def log_add(L, m, com, T_ref):
     L["eR"].append(0.0); L["ep"].append(0.0); L["F"].append(forces(m)); L["Ff"].append(round(m["acc"].get("finger|tool", {}).get("F_mean", 0.0), 2)); L["slip"].append(round(mm, 2)); L["retained"].append(bool(m["retained"])); return mm, dg
 
 
-def probe(t, gid, out):
-    g = BANK["grasps"][gid]; split = json.loads(TB.read_text()); boxes = t.get("boxes") or None; fx = [dict(name=f"fx{i}", center=b["center"], half=b["half"], yaw=b["yaw"], mu=b["mu"]) for i, b in enumerate(boxes)] if boxes else None
-    env = make_phys_env(t["tool"], tool_collision=BANK["tools"][t["tool"]]["collision"], object_spec=object_spec(split, t["asset"]), fixtures=fx); u = env.unwrapped; rec = dict(id=f"probe_{gid.replace(':', '-')}", pair_id=f"probe_{gid}", attachment="physical", mode="probe", grasp_id=gid, grasp_split=("seen" if g["split"] == "train" else ("held_out" if g["split"] == "test" else "dev")), asset=t["asset"], tool=t["tool"], family="probe", stratum=None, n_fix=t["n_fix"], seed=0, ctrl="matched working-part probe", success=False, success_task=False, t_success=None, drop_tick=None)
-    try:
-        q0 = R.from_quat(t["q_start_xyzw"]); u.set_start(np.array([*t["origin_xy"], 0.03]), R_to_wxyz(q0), 0.0); env.reset(seed=1000 + int(t["entry_k"])); acq = u.acquire(np.asarray(g["T_GT_requested"])); rec["acquisition"] = dict(ok=acq["ok"], reason=acq["reason"], ticks=acq["ticks"], T_GT_after_lift=acq.get("T_GT_after_lift"))
-        if not acq["ok"]:
-            rec["reason"] = "acquisition_failed"; rec["log"] = {}; rec["n_actions"] = 0; return rec
-        ok_r, n_r, ret_r = u.go_ready(); settle(env, u); m = u.measure(); com_b = np.asarray(u.obj.hull.center_mass, float); com = lambda m_: np.asarray(m_["p"], float) + wxyz_to_R(m_["q"]).apply(com_b); T_ref = np.asarray(m["T_GT"]); L = log_init(m, com(m))
-        V = u.tool_info["V_mesh"]; reg = regions(V, dict(handle=BANK["tools"][t["tool"]]["handle"], working=BANK["tools"][t["tool"]]["working"])); w_body = V[(reg["t"] >= reg["working"][0]) & (reg["t"] <= reg["working"][1])].mean(0); ax_b = reg["axis"]
-        # desired tool body poses: axis horizontal along -y (handle toward +y, working end toward -y), working patch at the object's +y side at 1.5 cm height, then 8 cm along -y through the object
-        pc = com(m); side = pc + np.array([0.0, 0.5 * float(np.ptp(np.asarray(u.obj.hull.vertices)[:, 1])) + 0.015, 0.0]); side[2] = 0.015
-        R_WT = R.align_vectors([[0, -1.0, 0]], [ax_b])[0]; z_axis = R_WT.apply([0, 0, 1.0])
-        def T_desired(patch_w):
-            T_ = np.eye(4); T_[:3, :3] = R_WT.as_matrix(); T_[:3, 3] = patch_w - R_WT.apply(w_body); return T_
-        stages = [("above", side + np.array([0, 0.03, 0.10])), ("descend", side + np.array([0, 0.02, 0.0])), ("push", side + np.array([0, -0.08, 0.0]))]; n_act = 0; outcome = dict(); p_obj0 = pc.copy(); reason = None
-        for name, patch in stages:
-            T_WG = T_desired(patch) @ np.linalg.inv(np.asarray(m["T_GT"])); ok, n = u.servo(T_WG, max_ticks=(30 if name != "push" else 40), tol_mm=6.0, tol_deg=6.0, log=None)
-            for _ in range(n):
-                pass
-            # servo already stepped; re-log by replaying measure per tick is not possible after the fact -> log a coarse marker per stage and the final state
-            m = u.measure(); mm, dg = log_add(L, m, com(m), T_ref); n_act += n; outcome[name] = dict(reached=bool(ok), ticks=n, slip_mm=round(mm, 2), slip_deg=round(dg, 2), retained=bool(m["retained"]), tcp=np.round(m["tcp_p"], 3).tolist())
-            if not m["retained"]:
-                reason = "drop"; rec["drop_tick"] = n_act; break
-        m = u.measure(); d_obj = float(np.linalg.norm(com(m)[:2] - p_obj0[:2])); rec.update(outcome=outcome, object_moved_cm=round(100 * d_obj, 2), n_actions=n_act, reason=reason, retained_end=bool(m["retained"]), slip_max_mm=max(o["slip_mm"] for o in outcome.values()), slip_max_deg=max(o["slip_deg"] for o in outcome.values()), success_task=bool(d_obj > 0.03), success=bool(d_obj > 0.03 and m["retained"]), log=L, T_GT_start=T_ref.round(5).tolist(), T_GT_end=np.asarray(m["T_GT"]).round(5).tolist())
-    finally:
-        env.close()
-    return rec
-
-
 def probe_logged(t, gid, out):
-    """Same as probe() but logging every control tick (wraps the env step)."""
+    """Matched working-part probe, every control tick logged. Desired TOOL path (world), identical for all grasps of the tool: lift the held tool
+    clear (TCP z >= 0.32, current orientation), bring the working patch above the object's near side (the side facing the robot base) with the tool
+    horizontal (axis handle->working end along the base->object direction r, flat normal up) at 15 cm height, descend to 1.5 cm height 2 cm short
+    of the side, push 8 cm along r through the object. The TCP target follows from the realized grasp: T_WG = T_WT_desired T_GT^-1."""
     g = BANK["grasps"][gid]; split = json.loads(TB.read_text()); boxes = t.get("boxes") or None; fx = [dict(name=f"fx{i}", center=b["center"], half=b["half"], yaw=b["yaw"], mu=b["mu"]) for i, b in enumerate(boxes)] if boxes else None
     env = make_phys_env(t["tool"], tool_collision=BANK["tools"][t["tool"]]["collision"], object_spec=object_spec(split, t["asset"]), fixtures=fx); u = env.unwrapped
     rec = dict(id=f"probe_{gid.replace(':', '-')}", pair_id=f"probe_{gid}", attachment="physical", mode="probe", grasp_id=gid, grasp_split=("seen" if g["split"] == "train" else ("held_out" if g["split"] == "test" else "dev")), asset=t["asset"], tool=t["tool"], family="probe", stratum=None, n_fix=t["n_fix"], seed=0, ctrl="matched working-part probe", success=False, success_task=False, t_success=None, drop_tick=None)
@@ -85,18 +59,23 @@ def probe_logged(t, gid, out):
                 state["drop"] = state["n"]
             return r_
         u.step = step_logged
-        V = u.tool_info["V_mesh"]; reg = regions(V, dict(handle=BANK["tools"][t["tool"]]["handle"], working=BANK["tools"][t["tool"]]["working"])); w_body = V[(reg["t"] >= reg["working"][0]) & (reg["t"] <= reg["working"][1])].mean(0); ax_b = reg["axis"]
-        pc = com(m); side = pc + np.array([0.0, 0.5 * float(np.ptp(np.asarray(u.obj.hull.vertices)[:, 1])) + 0.015, 0.0]); side[2] = 0.015; R_WT = R.align_vectors([[0, -1.0, 0]], [ax_b])[0]
+        V = u.tool_info["V_mesh"]; reg = regions(V, dict(handle=BANK["tools"][t["tool"]]["handle"], working=BANK["tools"][t["tool"]]["working"])); w_body = V[(reg["t"] >= reg["working"][0]) & (reg["t"] <= reg["working"][1])].mean(0); ax_b = np.asarray(reg["axis"], float)
+        Vc = V - V.mean(0); n_b = np.linalg.svd(Vc, full_matrices=False)[2][2]; n_b = n_b - ax_b * (n_b @ ax_b); n_b /= np.linalg.norm(n_b); n_b = n_b if n_b[2] >= 0 else -n_b
+        base = np.asarray(u.agent.robot.pose.p[0].cpu().numpy(), float); pc = com(m); r_ = pc[:2] - base[:2]; r_ = np.array([*(r_ / np.linalg.norm(r_)), 0.0])
+        Vw = wxyz_to_R(m["q"]).apply(np.asarray(u.obj.hull.vertices, float)) + np.asarray(m["p"], float); near_half = float(pc @ r_ - (Vw @ r_).min())
+        side = pc - (near_half + 0.015) * r_; side[2] = 0.015
+        R_WT = R.align_vectors([-r_, [0, 0, 1.0]], [ax_b, n_b])[0]                        # tool axis (+ = handle) along -r: handle toward the robot, working end away; flat normal up
         def T_desired(patch_w):
             T_ = np.eye(4); T_[:3, :3] = R_WT.as_matrix(); T_[:3, 3] = patch_w - R_WT.apply(w_body); return T_
-        stages = [("above", side + np.array([0, 0.03, 0.10])), ("descend", side + np.array([0, 0.02, 0.0])), ("push", side + np.array([0, -0.08, 0.0]))]; outcome = {}; p_obj0 = pc.copy(); reason = None
+        T_lift = np.asarray(m["T_WG"]).copy(); T_lift[2, 3] = max(T_lift[2, 3], 0.32)
+        stages = [("lift", None), ("above", side - 0.03 * r_ + np.array([0, 0, 0.135])), ("descend", side - 0.02 * r_), ("push", side + 0.06 * r_)]; outcome = {}; p_obj0 = pc.copy(); reason = None
         for name, patch in stages:
-            T_WG = T_desired(patch) @ np.linalg.inv(np.asarray(m["T_GT"])); ok, n = u.servo(T_WG, max_ticks=(30 if name != "push" else 40), tol_mm=6.0, tol_deg=6.0); m = u.measure(); mm, dg = rel(T_ref, m["T_GT"])
-            outcome[name] = dict(reached=bool(ok), ticks=n, slip_mm=round(mm, 2), slip_deg=round(dg, 2), retained=bool(m["retained"]), object_moved_cm=round(100 * float(np.linalg.norm(com(m)[:2] - p_obj0[:2])), 2))
+            T_WG = T_lift if patch is None else T_desired(patch) @ np.linalg.inv(np.asarray(m["T_GT"])); ok, n = u.servo(T_WG, max_ticks=(30 if name != "push" else 40), tol_mm=6.0, tol_deg=6.0); m = u.measure(); mm, dg = rel(T_ref, m["T_GT"]); _, d_res, a_res = u.action_toward(T_WG)
+            outcome[name] = dict(reached=bool(ok), ticks=n, residual_mm=round(1000 * d_res, 1), residual_deg=round(a_res, 1), slip_mm=round(mm, 2), slip_deg=round(dg, 2), retained=bool(m["retained"]), object_moved_cm=round(100 * float(np.linalg.norm(com(m)[:2] - p_obj0[:2])), 2), tcp_z=round(float(m["tcp_p"][2]), 3))
             if state["drop"] is not None:
                 reason = "drop"; break
         m = u.measure(); d_obj = float(np.linalg.norm(com(m)[:2] - p_obj0[:2]))
-        rec.update(outcome=outcome, object_moved_cm=round(100 * d_obj, 2), n_actions=state["n"], reason=reason, drop_tick=state["drop"], retained_end=bool(m["retained"]), slip_max_mm=round(state["slip"][0], 2), slip_max_deg=round(state["slip"][1], 2), success_task=bool(d_obj > 0.03), success=bool(d_obj > 0.03 and m["retained"] and state["drop"] is None), log=L, T_GT_start=T_ref.round(5).tolist(), T_GT_end=np.asarray(m["T_GT"]).round(5).tolist(), acquisition_ticks=acq["ticks"] + n_r)
+        rec.update(outcome=outcome, object_moved_cm=round(100 * d_obj, 2), n_actions=state["n"], reason=reason, drop_tick=state["drop"], retained_end=bool(m["retained"]), slip_max_mm=round(state["slip"][0], 2), slip_max_deg=round(state["slip"][1], 2), success_task=bool(d_obj > 0.03), success=bool(d_obj > 0.03 and m["retained"] and state["drop"] is None), log=L, T_GT_start=T_ref.round(5).tolist(), T_GT_end=np.asarray(m["T_GT"]).round(5).tolist(), acquisition_ticks=acq["ticks"] + n_r, path=dict(r=r_.round(4).tolist(), side=side.round(4).tolist(), near_half_cm=round(100 * near_half, 2)))
     finally:
         env.close()
     return rec
