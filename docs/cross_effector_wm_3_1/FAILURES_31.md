@@ -17,3 +17,12 @@ See RUN_LOG 01:36. Consequence: every rotation the servo commanded during acquis
 
 ## F6 (01:45) Matched working-part probe: unreachable tool poses for some grasps
 A common commanded tool pose (horizontal tool, working patch at the object's near side, handle toward the base) is unreachable for axial grasps (TCP would sit 20+ cm closer to the base at wrist height) and the reversed grasp drops the tool during the descent. This is a result of the probe (grasp affects reachability and retention), not a defect; both push directions are recorded.
+
+## F7 (01:55) Goal band vs validity threshold
+Position goals are drawn from the Phase 2.10b bands (6-10 / 10-14 / 14-18 cm) while the inherited validity rule marks a start invalid when the position error is below 7.5 cm (2.5 tolerances of 3 cm). About 12 % of position trials (and 27 % of the random-control quarter, which over-samples the first band) are therefore invalid before any action. Kept as is for comparability with Phases 2.10b-2.15; reported with denominators.
+
+## F8 (01:55) Fingertip marker grasp :022 fails under the corrected servo
+Approach stalls at 9.4 mm (tolerance 3 mm); with a relaxed tolerance it acquires but drops during transport at either speed (pad depth 12 mm on a 1.5 cm round handle). It is a seen grasp of the manifest (36 trials): counted as acquisition failures, not excluded.
+
+## F9 (02:00) Full-speed transport drops the held-out wrench grasp :012
+9/9 drops in the random control; retained at half speed with 2.6 mm / 13° slip. Half-speed transport adopted for all evaluation trials (uniform logistics parameter), queues relaunched; earlier records archived (eval_v1_strict_approach).

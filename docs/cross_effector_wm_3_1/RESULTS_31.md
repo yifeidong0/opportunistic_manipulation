@@ -1,6 +1,6 @@
 # Phase 3.1 results — physically grasped tools for play, world models and MPC
 
-Updated 2026-11-08 01:33 CET. **Status: PLAY COMPLETE; W31 training; main matrix launches automatically; random control running.** Built by `scripts/v31/page31.py` from the records on disk (commit 02fcfa5; grasp bank sha 5e266ebaf36c; manifest sha f1a807f59546). Plan: `PHASE_3_1_CLAUDE_EXECUTION_12H.md`; method: `METHOD_31.md`; decisions / run log: `RUN_LOG_31.md`; failures: `FAILURES_31.md`; handoff: `HANDOFF_31.md`.
+Updated 2026-11-08 01:46 CET. **Status: W31 trained; main matrix running (216 jobs); random control complete; frozen-relative control queued.** Built by `scripts/v31/page31.py` from the records on disk (commit 185ceea; grasp bank sha 5e266ebaf36c; manifest sha f1a807f59546). Plan: `PHASE_3_1_CLAUDE_EXECUTION_12H.md`; method: `METHOD_31.md`; decisions / run log: `RUN_LOG_31.md`; failures: `FAILURES_31.md`; handoff: `HANDOFF_31.md`.
 
 ## 1. Physical module and integrity gate
 Dynamic tool actor retained by finger contact only (no weld, no attachment drive, no pose following in the physical condition); the scene's only drives are the gripper's two loop closures; open-and-drop, two-finger retention, transport, snapshot-restore (first replay within 0.36 mm, later replays exact) and substep force accounting are in `METHOD_31.md` / `RUN_LOG_31.md`; the integrity video is `results/phase_3_1/smoke/040_large_marker_transverse_0.030_0.00_physical.mp4` (close → lift → tilt / travel → 2 N tip load → push the cube 11 cm → open → fall).
@@ -68,21 +68,52 @@ Dynamic tool actor retained by finger contact only (no weld, no attachment drive
 
 
 ## 4. World model W31 (dynamic tool)
-_Not available yet._
+Training data: 172,398 ticks, 3645 episodes, tools ['ycb:031_spoon', 'ycb:040_large_marker', 'ycb:042_adjustable_wrench'], objects ['036_wood_block', '061_foam_brick', 'Schleich_African_Black_Rhino']; wall 21 min. Regimes `*_frozen_rel` = the same checkpoint with the tool-relative increment clamped (inference ablation).
+
+| regime | horizon | target rotation (°) | target position (cm) | relative tool pose (mm / °) | constant-relative baseline (mm / °) | n |
+|---|---|---|---|---|---|---|
+| all | h1 | 1.07 | 0.10 | 0.21 / 0.25 | 0.20 / 0.25 | 1024 |
+| all | h5 | 3.50 | 0.34 | 0.73 / 0.80 | 0.67 / 0.78 | 1024 |
+| all | h10 | 6.35 | 0.61 | 1.22 / 1.46 | 1.11 / 1.42 | 1024 |
+| contact | h1 | 2.22 | 0.20 | 0.42 / 0.49 | 0.41 / 0.49 | 1024 |
+| contact | h5 | 7.41 | 0.68 | 1.16 / 1.39 | 1.09 / 1.37 | 1024 |
+| contact | h10 | 10.56 | 1.02 | 1.70 / 1.93 | 1.54 / 1.88 | 1024 |
+| all_frozen_rel | h1 | 1.07 | 0.10 | 0.20 / 0.25 | 0.20 / 0.25 | 1024 |
+| all_frozen_rel | h5 | 3.50 | 0.34 | 0.67 / 0.78 | 0.67 / 0.78 | 1024 |
+| all_frozen_rel | h10 | 6.35 | 0.61 | 1.11 / 1.42 | 1.11 / 1.42 | 1024 |
+| contact_frozen_rel | h1 | 2.22 | 0.20 | 0.41 / 0.49 | 0.41 / 0.49 | 1024 |
+| contact_frozen_rel | h5 | 7.41 | 0.68 | 1.09 / 1.37 | 1.09 / 1.37 | 1024 |
+| contact_frozen_rel | h10 | 10.58 | 1.03 | 1.54 / 1.88 | 1.54 / 1.88 | 1024 |
 
 
 ## 5. Closed-loop evaluation: physical grasp vs frozen tool × ID / OOD (same W31 checkpoint, same MPC, same seeds)
 Manipulation SR requires the task criterion (30° / 3 cm, 3 settled ticks) and, in the physical condition, the tool still retained; task-only SR drops the retention requirement. ID = training grasp families on fresh starts / seeds; OOD = untouched held-out grasp families of the same tools (held-out configurations; see the separation column of the bank table). Acquisition failures are counted in the requested denominator and the end-to-end rate, never excluded silently. The frozen condition's retention is structurally guaranteed.
 
-_Not available yet._
+| condition × split | requested | acquisition failed | invalid start | manipulation SR (valid, retained) [95 % Wilson] | task-only SR (valid) | end-to-end SR over requested [95 %] |
+|---|---|---|---|---|---|---|
+| physical · ID (seen grasps) | 28 | 28 | 0 | 0/0 = 0.0 % [0.0, 0.0] | 0/0 = 0.0 % | 0/28 = 0.0 % [0.0, 12.1] |
+| physical · all | 28 | 28 | 0 | 0/0 = 0.0 % [0.0, 0.0] | 0/0 = 0.0 % | 0/28 = 0.0 % [0.0, 12.1] |
+| frozen · ID (seen grasps) | 28 | 28 | 0 | 0/0 = 0.0 % [0.0, 0.0] | 0/0 = 0.0 % | 0/28 = 0.0 % [0.0, 12.1] |
+| frozen · all | 28 | 28 | 0 | 0/0 = 0.0 % [0.0, 0.0] | 0/0 = 0.0 % | 0/28 = 0.0 % [0.0, 12.1] |
+
+| paired difference physical − frozen | n pairs (both valid) | Δ SR (pp) | discordant (physical only / frozen only) | McNemar p | rates physical / frozen |
+|---|---|---|---|---|---|
+
+| stratum | condition | valid | SR | drops | slip events (> 5 mm or > 10°) | mean peak force (N) |
+|---|---|---|---|---|---|---|
 
 
 ### Model controls (preregistered quarter, physical execution)
 | controller (physical execution, preregistered quarter) | n valid | SR | task-only SR | drops | paired Δ vs W31 on the same trials (pp, n) |
 |---|---|---|---|---|---|
-| w31_random | 19 | 13/19 = 68.4 % | 68.4 % | 3 | +nan (0) |
+| w31_random | 58 | 37/58 = 63.8 % | 63.8 % | 9 | +nan (0) |
 
 
 ## 6. Videos
-_No final videos yet._
+- `results/phase_3_1/videos/physical_grasp_integrity.mp4`
+- `results/phase_3_1/videos/sametool_probe_base_clean.mp4`
+- `results/phase_3_1/videos/sametool_probe_base_contacts.mp4`
+- `results/phase_3_1/videos/sametool_probe_side_clean.mp4`
+- `results/phase_3_1/videos/sametool_probe_side_contacts.mp4`
+- `results/phase_3_1/videos/wmclip_smoke.mp4`
 

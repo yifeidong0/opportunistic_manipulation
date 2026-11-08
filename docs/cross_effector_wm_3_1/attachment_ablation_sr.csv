@@ -1,0 +1,5 @@
+controller,condition,split,requested,acquisition_failed,invalid_start,valid,success,success_task,sr_valid,wilson_lo,wilson_hi,sr_end_to_end
+w31,physical,seen,28,28,0,0,0,0,0.0000,0.0000,0.0000,0.0000
+w31,physical,all,28,28,0,0,0,0,0.0000,0.0000,0.0000,0.0000
+w31,frozen,seen,28,28,0,0,0,0,0.0000,0.0000,0.0000,0.0000
+w31,frozen,all,28,28,0,0,0,0,0.0000,0.0000,0.0000,0.0000
