@@ -310,11 +310,22 @@ class PhysicalToolGeometry:
     fixed_aperture=None, mass, spec, meta, descriptor(), curvature(), tcp_from_face()). Working faces come from the tool's working region
     (geometric prior): 'tip' = the far end along the handle axis, 'side+'/'side-' = the working region's lateral extremes."""
 
-    def __init__(self, tool_id, tool_info, T_GT, n_surface=96, seed=0, working=(0.0, 0.3)):
-        from opportunistic_play.envs.effectors import EffectorGeometry, EFFECTORS
-        self.eid = tool_id; self.spec = dict(EFFECTORS[tool_id], label=f"{tool_id} physically held"); self.mass = float(EFFECTORS[tool_id]["mass"]); self.fixed_aperture = None; self.meta = dict(attachment="physical")
+    # tip rule: "prior" (Phase 3.1: the working end is the thick end of the geometric handle axis, region from the prior's fractions) or "far_end"
+    # (Phase 3.2: the working end is whichever end of the tool axis lies farther from the TCP in the realized grasp, region = the 30 % of the length at
+    # that end; measured geometry, so head / reversed grasps expose their handle end as the working part). Set by the caller's pipeline.
+    DEFAULT_TIP_RULE = "prior"
+
+    def __init__(self, tool_id, tool_info, T_GT, n_surface=96, seed=0, working=(0.0, 0.3), tip_rule=None):
+        from opportunistic_play.envs.effectors import EffectorGeometry, EFFECTORS, ensure_registered
+        ensure_registered(tool_id); self.eid = tool_id; self.spec = dict(EFFECTORS[tool_id], label=f"{tool_id} physically held"); self.mass = float(EFFECTORS[tool_id]["mass"]); self.fixed_aperture = None; self.meta = dict(attachment="physical")
         self.jaw = EffectorGeometry("jaw", n_surface=n_surface // 3, seed=seed); rng = np.random.default_rng(seed)
         V = np.asarray(tool_info["V_mesh"], float); H = tool_info["hull"]; self.h_ax = np.asarray(tool_info["handle_axis"], float); c = V.mean(0); t = (V - c) @ self.h_ax; lo, hi = float(t.min()), float(t.max()); L = hi - lo
+        self.tip_rule = tip_rule or self.DEFAULT_TIP_RULE
+        if self.tip_rule == "far_end":
+            T0 = np.asarray(T_GT, float); d_lo = np.linalg.norm(T0[:3, :3] @ V[int(np.argmin(t))] + T0[:3, 3]); d_hi = np.linalg.norm(T0[:3, :3] @ V[int(np.argmax(t))] + T0[:3, 3])
+            if d_hi > d_lo:                                                         # the + end is exposed: flip the axis so that 'tip' (min t) is that end
+                self.h_ax = -self.h_ax; t = -t; lo, hi = float(t.min()), float(t.max())
+            working = (0.0, 0.3); self.meta["working_end"] = "far end of the realized grasp"
         wlo, whi = lo + working[0] * L, lo + working[1] * L; self.working_mask = (t >= wlo) & (t <= whi)
         self.P_body = V; self.N_body = self._normals(V, H); idx = rng.choice(len(V), size=n_surface - len(self.jaw.surface_p), replace=False); self.surf_idx = idx
         self.body_idx = rng.choice(len(V), size=min(400, len(V)), replace=False)
