@@ -182,7 +182,7 @@ class OPlayPhysToolEnv(OPlayCubeEnv):
             if c["link"] == "tool":
                 c["pair"] = "robot"
             elif c["link"] == "nest":
-                c["pair"] = "step"
+                c["pair"] = "table"; c["link"] = "table"                             # the nest is support geometry like the table for the object pipelines (contact_key parses fixture links as fx_<i>)
         ts = self.tool_state(); tc = self.tool_contacts(); fingers = {c["link"] for c in tc if c["role"] == "finger"}
         m.update(ts); m["tool_contacts"] = tc; m["finger_links_on_tool"] = sorted(fingers); m["retained"] = len(fingers) == 2
         m["jaw_cmd"] = float(self.jaw_cmd); m["acc"] = {k: dict(J_sum=v[0], F_mean=v[0] * self._control_freq, F_peak=v[1]) for k, v in self.acc.items()}
