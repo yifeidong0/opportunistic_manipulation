@@ -36,6 +36,22 @@ def web(src: Path):
     return None
 
 
+def web_parts(src: Path, seg_s=240):
+    """Long video -> sequential parts for the page (each <= 15 MB): 960 px wide, crf 28; re-encoded at crf 32 if a part is too large. Returns the list of parts."""
+    d = src.with_name(src.stem + "_parts"); done = d / "done.txt"
+    if done.exists() and done.stat().st_mtime >= src.stat().st_mtime:
+        return sorted(d.glob("part_*.mp4"))
+    for crf in (28, 32, 36):
+        if d.exists():
+            for f in d.glob("*"):
+                f.unlink()
+        d.mkdir(exist_ok=True); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-threads", "4", "-i", str(src), "-vf", "scale=960:-2", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", str(crf), "-preset", "veryfast", "-g", "60", "-an", "-f", "segment", "-segment_time", str(seg_s), "-reset_timestamps", "1", "-movflags", "+faststart", str(d / "part_%03d.mp4")], check=True)
+        parts = sorted(d.glob("part_*.mp4"))
+        if parts and max(f.stat().st_size for f in parts) <= 15e6:
+            done.write_text(f"crf {crf}\n"); return parts
+    return []
+
+
 def poster(src: Path):
     out = src.with_suffix(".jpg")
     if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
@@ -50,9 +66,15 @@ def build():
         src = VD / f"{key}.mp4"
         if not src.exists():
             return f'<p class="muted">Video {key}: not rendered yet.</p>'
-        w = web(src)
+        w = web(src) if key not in OPEN else None
         if w is None:
-            return f'<p class="muted">{key}.mp4 ({src.stat().st_size / 1e6:.0f} MB) exceeds the page limit even after compression; the file is in interesting_results/31.</p>'
+            parts = web_parts(src)
+            if not parts:
+                return f'<p class="muted">{key}.mp4 ({src.stat().st_size / 1e6:.0f} MB) exceeds the page limit even after compression; the file is in interesting_results/31.</p>'
+            for q in parts:
+                files[f"assets/{key}_{q.name}"] = str(q)
+            pj = poster(src); files[f"assets/{pj.name}"] = str(pj); dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)], capture_output=True, text=True).stdout.strip(); srcs = ",".join(f"assets/{key}_{q.name}" for q in parts)
+            return f'<figure class="video"><video class="playlist" controls preload="metadata" playsinline poster="assets/{pj.name}" data-parts="{srcs}" src="assets/{key}_{parts[0].name}"></video><div class="muted plabel">part 1 / {len(parts)} (plays on; each part is a few minutes of one continuous video)</div><figcaption><b>{key}</b> ({float(dur or 0) / 60:.1f} min, {len(parts)} sequential parts) · {CAP.get(key, "")}</figcaption></figure>'
         files[f"assets/{w.name}"] = str(w); pj = poster(src); files[f"assets/{pj.name}"] = str(pj); dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)], capture_output=True, text=True).stdout.strip()
         return f'<figure class="video"><video controls preload="metadata" playsinline poster="assets/{pj.name}" src="assets/{w.name}"></video><figcaption><b>{key}</b> ({float(dur or 0) / 60:.1f} min) · {CAP.get(key, "")}</figcaption></figure>'
 
@@ -108,7 +130,11 @@ def build():
 <span class="pill">{STATUS}</span>
 {body}
 <footer>Built {NOW} · commit {COMMIT} · Phase 3.1 (branch nov_5_contact_graph_2_13) · full-resolution videos and mosaic panels: interesting_results/31</footer>
-</div>"""
+</div>
+<script>
+document.querySelectorAll('video.playlist').forEach(function(v){{var parts=v.dataset.parts.split(','),i=0,lab=v.parentElement.querySelector('.plabel');
+v.addEventListener('ended',function(){{if(i+1<parts.length){{i+=1;v.src=parts[i];lab.textContent='part '+(i+1)+' / '+parts.length;v.play();}}}});}});
+</script>"""
     ART.mkdir(parents=True, exist_ok=True); (ART / "page.html").write_text(page); (ART / "files.json").write_text(json.dumps(files, indent=1)); tot = sum(os.path.getsize(v) for v in files.values()); print("wrote", ART / "page.html", len(files), "files", f"{tot / 1e6:.1f} MB")
 
 
