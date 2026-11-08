@@ -14,7 +14,9 @@ from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve(); sys.path.insert(0, str(HERE.parents[2] / "src")); _argv = list(sys.argv); sys.argv = [sys.argv[0]]
 spec = importlib.util.spec_from_file_location("video215b", HERE.parents[1] / "v215b" / "video215b.py"); vb = importlib.util.module_from_spec(spec); spec.loader.exec_module(vb); sys.argv = _argv
 v = vb.v; v.SB = 230
-MAN31 = json.loads((HERE.parents[2] / "docs/cross_effector_wm_3_1/MANIFEST_31.json").read_text()); T31 = {t["id"]: t for c in MAN31["cells"].values() for t in c["trials"]}; BANK = json.loads((HERE.parents[2] / "docs/cross_effector_wm_3_1/GRASP_SPLIT_31.json").read_text())
+MAN31 = json.loads((HERE.parents[2] / "docs/cross_effector_wm_3_1/MANIFEST_31.json").read_text()); T31 = {t["id"]: t for c in MAN31["cells"].values() for t in c["trials"]}
+for _side in (HERE.parents[2] / "results/phase_3_1/sametool").glob("trials_*.json"):                 # same-tool comparison pseudo-trials (same start / goal, different grasps)
+    T31.update(json.loads(_side.read_text())); BANK = json.loads((HERE.parents[2] / "docs/cross_effector_wm_3_1/GRASP_SPLIT_31.json").read_text())
 
 
 def trial_of31(man, tid):
