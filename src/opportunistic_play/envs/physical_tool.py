@@ -111,10 +111,11 @@ class OPlayPhysToolEnv(OPlayCubeEnv):
             q = torch.tensor([list(START_QPOS) + [0.0] * 6], dtype=torch.float32); self.agent.reset(q); self.agent.robot.set_qvel(torch.zeros_like(q))
         self.jaw_cmd = -1.0; self.T_GT_frozen = None
         if self.freeze_drive is not None:
-            try:
-                self.scene.remove_drive(self.freeze_drive) if hasattr(self.scene, "remove_drive") else self.freeze_drive.disable()
-            except Exception:
-                pass
+            for d in (getattr(self.freeze_drive, "_objs", None) or [self.freeze_drive]):
+                try:
+                    d.disable() if hasattr(d, "disable") else d.set_drive_property_x(0, 0, 0)
+                except Exception:
+                    pass
             self.freeze_drive = None
 
     # ------------------------------------------------------------------ actions: the jaw command is owned by the acquisition state machine
@@ -277,12 +278,13 @@ class OPlayPhysToolEnv(OPlayCubeEnv):
     # ------------------------------------------------------------------ frozen attachment (ablation)
     def freeze_tool(self):
         """Lock the current realized relative pose with a SAPIEN drive (all six DoF limited to zero). Declared rigid attachment; not a contact."""
-        ts = self.tool_state(); T_GT = ts["T_GT"]; tcp_body = self.agent.tcp._objs[0]; tool_body = self.tool._objs[0]
-        d = self.scene.create_drive(tcp_body, pose_of(T_GT), tool_body, sapien.Pose())
-        d.set_limit_x(0, 0); d.set_limit_y(0, 0); d.set_limit_z(0, 0); d.set_limit_twist(0, 0); d.set_limit_cone(0, 0)
-        for f in (d.set_drive_property_x, d.set_drive_property_y, d.set_drive_property_z, d.set_drive_property_twist, d.set_drive_property_swing):
-            f(2e4, 2e2, 1e5)
-        self.freeze_drive = d; self.T_GT_frozen = T_GT.copy(); return T_GT
+        ts = self.tool_state(); T_GT = ts["T_GT"]
+        dw = self.scene.create_drive(self.agent.tcp, pose_of(T_GT), self.tool, sapien.Pose())              # ManiSkill wrapper (as the gripper's own loop-closure drives); limits on the underlying SAPIEN drive(s)
+        for d in (getattr(dw, "_objs", None) or [dw]):
+            d.set_limit_x(0, 0); d.set_limit_y(0, 0); d.set_limit_z(0, 0); d.set_limit_twist(0, 0); d.set_limit_cone(0, 0)
+            for f in (d.set_drive_property_x, d.set_drive_property_y, d.set_drive_property_z, d.set_drive_property_twist, d.set_drive_property_swing):
+                f(2e4, 2e2, 1e5)
+        self.freeze_drive = dw; self.T_GT_frozen = T_GT.copy(); return T_GT
 
     def apply_tool_force(self, F_world, point_world):
         """Diagnostic external force on the tool (N, applied for the next substeps); never used in manipulation rollouts."""
