@@ -29,7 +29,7 @@ def slot_seconds(spec):
     return sum(ticks) / 10.0, len(ticks)
 
 
-for name, w, h in (("arcfix_dev", 1740, 480), ("compare/left", 870, 480), ("compare/right", 870, 480), ("compare", 1740, 480)):
+for name, w, h in (("arcfix_dev", 1740, 480), ("fixture_attempts_dev", 1740, 480), ("compare/left", 870, 480), ("compare/right", 870, 480), ("compare", 1740, 480)):
     vf = VD / f"{name}.mp4"; sf = VD / f"{name}.json" if name != "compare" else VD / "compare/left.json"
     if not sf.exists():
         continue

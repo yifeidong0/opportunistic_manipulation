@@ -14,9 +14,10 @@ CAP = {
     "mosaic": "Overall rollouts of the Phase 3.3 method on the Phase 3.2 benchmark, physical grasp, original speed (1.0×). 3×3: rows reorientation / reposition / repose; columns seen grasps exposing the conventional end / seen grasps exposing the other end or both / held-out grasp families. In every panel the first two thirds of the episodes are successes, the last third failures (curated qualitative evidence, never a rate). Tools cycle round robin; slots are synchronised (an episode that ends early holds its last frame), 0.4 s white separators. Sidebar: goal and current orientation, task, object, tool, grasp, constraint, simulated finger–tool force and in-hand slip.",
     "compare": "Same benchmark trials, left the Phase 3.2 method, right the Phase 3.3 method (same scene, grasp and saved-state procedure). First the trials only the Phase 3.3 method solves, then the trials only the Phase 3.2 method solves (regressions shown honestly). 1.0×, synchronised slots.",
     "arcfix_dev": "Development trials (not the benchmark), left the Phase 3.2 method with the TCP-rotated arc, right the same controller with the contact-point arc fix (a1), same trial. Three trials where the fix changed the outcome or the motion, and one face-change trial that both fail (a flat board that side pushes only slide).",
+    "fixture_attempts_dev": "Development trials (not the benchmark): the fixture-exploiting combination F1 (arc fix + servo + follow-through + fixture affordance proposals + depth-2 lookahead + face subgoal), not adopted. Left: channel fixture, 17 fixture moves, no face change within 60 s; right: rail fixture, 13 fixture moves, ends in a tool drop. Fixture pushes load the grip and the drive-then-tip sequence rarely completes.",
     "wm_tool_object_prediction": "World model W32 (unchanged in Phase 3.3) free-running against the simulator on validation play windows (from Phase 3.2).",
 }
-PLACE = {"## 3. Key result": ["compare"], "## 2. Method": ["arcfix_dev"], "## 4. What else was tried": ["wm_tool_object_prediction"]}
+PLACE = {"## 3. Key result": ["compare"], "## 2. Method": ["arcfix_dev"], "## 4. What else was tried": ["fixture_attempts_dev", "wm_tool_object_prediction"]}
 OPEN = ["mosaic", "compare"]
 
 

@@ -43,6 +43,49 @@ def stratum(r):
     return "reposition" if r["family"] == "reposition" else f"{r['family']} · {r.get('stratum')}"
 
 
+def mechanism(N, B, ids):
+    """Per executed primitive (decision log): ticks, tool-object contact ticks, peak tilt of the object during it; on face-change and yaw goals; plus face-goal SR by object flatness."""
+    from scipy.spatial.transform import Rotation as R
+    out = ["### Mechanism: executed primitives on the same trials (decision log)", "", "Contact = ticks with a tool–object contact force > 0.3 N during the primitive; tilt = largest change of the object's gravity direction (body frame) during it.", "",
+           "| goal | primitive | method | executions | median contact ticks | no contact at all | tilt > 20° |", "|---|---|---|---|---|---|---|"]
+    for goal in ("face", "yaw"):
+        for src in ("arc", "push", "rise", "mem", "retry", "geo"):
+            for name, R_ in (("Phase 3.2", B), ("Phase 3.3", N)):
+                rows = []
+                for i in ids:
+                    r = R_[i]
+                    if r.get("stratum") != goal or not r.get("log"):
+                        continue
+                    F = r["log"]["F"]; ct = np.array([1 if (x.get("robot") and x["robot"][0] > 0.3) else 0 for x in F]); q = np.array(r["log"]["q"]); g = R.from_quat(q[:, [1, 2, 3, 0]]).inv().apply([0, 0, -1.0])
+                    dec = r["log"]["dec"]; tk = [d[0] for d in dec] + [len(F) - 1]
+                    for j, d in enumerate(dec):
+                        a, b = tk[j], tk[j + 1]
+                        if d[2] != src or b - a < 4:
+                            continue
+                        rows.append((ct[a:b].sum(), np.degrees(np.arccos(np.clip(g[a:b + 1] @ g[a], -1, 1))).max()))
+                if rows:
+                    v = np.array(rows, float); out.append(f"| {goal} | {src} | {name} | {len(v)} | {np.median(v[:, 0]):.0f} | {100 * (v[:, 0] == 0).mean():.0f} % | {100 * (v[:, 1] > 20).mean():.0f} % |")
+    out.append("")
+    try:
+        import json as _j
+        from opportunistic_play.objects import ObjectModel
+        from opportunistic_play.planning.eval28 import object_spec
+        TB = _j.load(open("docs/cross_object_2_8b/SPLIT_V3.json")); flat = {}
+        for i in ids:
+            a_ = N[i]["asset"]
+            if a_ not in flat:
+                o = ObjectModel.from_spec(object_spec(TB, a_)); e = np.sort(2 * np.asarray(o.half, float)); flat[a_] = float(e[0] / e[2])
+        out += ["### Face-change goals by object shape (thinnest / longest hull extent)", "", "| shape | objects | Phase 3.2 SR | Phase 3.3 SR | paired n |", "|---|---|---|---|---|"]
+        for lab, lo, hi in (("flat (< 0.35)", 0, 0.35), ("intermediate (0.35-0.6)", 0.35, 0.6), ("compact (>= 0.6)", 0.6, 9)):
+            sel = [i for i in ids if N[i].get("stratum") == "face" and lo <= flat[N[i]["asset"]] < hi]
+            if sel:
+                objs = sorted({N[i]["asset"][:14] for i in sel}); out.append(f"| {lab} | {', '.join(objs)} | {sum(B[i]['success'] for i in sel)}/{len(sel)} | {sum(N[i]['success'] for i in sel)}/{len(sel)} | {len(sel)} |")
+        out.append("")
+    except Exception as ex:
+        out += [f"(shape table unavailable: {ex})", ""]
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--final", default=None); ap.add_argument("--status", default="PARTIAL"); a = ap.parse_args(); L = []
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
@@ -70,6 +113,7 @@ def main():
         for w in ("drop", "timeout", "cube_lost", "tcp_out_of_workspace", "unsafe_force", "other"):
             L.append(f"| {w} | {fr(B, w)} | {fr(N, w)} |")
         L.append("")
+        L += mechanism(N, B, ids)
     L += ["## 2. Development screening (DEVSET_33: 198 trials, scenes disjoint from the benchmark, seen non-matrix grasps), all against b32 = the Phase 3.2 method", "",
           "Exploratory: many variants were stopped early (records kept, not used for claims); only variants with ≥ 60 paired trials support a statement. Paired = trials valid for both.", "",
           "| controller | what it changes | records | SR over valid | paired n | ctrl / b32 (%) | Δ pp [95 %] | discordant | McNemar p | face-goal trials: ctrl / b32 |", "|---|---|---|---|---|---|---|---|---|---|"]
