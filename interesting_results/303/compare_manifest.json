@@ -1,0 +1,43 @@
+{
+ "ctrl": "a1",
+ "n_up_available": 65,
+ "n_down_available": 44,
+ "n_both_valid": 762,
+ "shown_up": 9,
+ "shown_down": 6,
+ "trials": [
+  "g32_006_mustard_bottle-051_00_rot",
+  "g32_022_windex_bottle-016_00_rot",
+  "g32_025_mug-012_06_rot",
+  "g32_030_fork-068_00_rot",
+  "g32_031_spoon-022_06_rot",
+  "g32_032_knife-043_09_rot",
+  "g32_033_spatula-024_00_rot",
+  "g32_037_scissors-016_09_rot",
+  "g32_038_padlock-093_02_pose",
+  "g32_006_mustard_bottle-113_03_rot",
+  "g32_022_windex_bottle-016_06_rot",
+  "g32_025_mug-037_06_rot",
+  "g32_031_spoon-107_02_pose",
+  "g32_032_knife-004_00_rot",
+  "g32_033_spatula-009_00_rot"
+ ],
+ "ticks": [
+  329,
+  601,
+  203,
+  601,
+  230,
+  601,
+  490,
+  601,
+  265,
+  302,
+  410,
+  601,
+  601,
+  363,
+  112
+ ],
+ "encoded_s": 636.6
+}

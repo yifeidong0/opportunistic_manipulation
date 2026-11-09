@@ -1,6 +1,6 @@
 # Phase 3.3 results — free exploration toward 80 % with physically grasped tools
 
-Updated 2026-11-09 04:18 CET. **Status: FINAL (benchmark 1,176/1,176).** Built by `scripts/v33/page33.py` from the records on disk (commit f559982). Plan: `PLAN_33.md`; log: `RUN_LOG_33.md`; report: `REPORT_33.md`.
+Updated 2026-11-09 05:03 CET. **Status: FINAL (benchmark 1,176/1,176).** Built by `scripts/v33/page33.py` from the records on disk (commit 34df734). Plan: `PLAN_33.md`; log: `RUN_LOG_33.md`; report: `REPORT_33.md`.
 
 ## 1. Benchmark: Phase 3.3 method (a1) vs Phase 3.2 method (w32) on the Phase 3.2 benchmark, physical grasp
 
