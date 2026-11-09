@@ -1,6 +1,36 @@
 # Phase 3.3 results — free exploration toward 80 % with physically grasped tools
 
-Updated 2026-11-09 06:20 CET. **Status: FINAL.** Built by `scripts/v33/page33.py` from the records on disk (commit 2d6ed36). Plan: `PLAN_33.md`; log: `RUN_LOG_33.md`; report: `REPORT_33.md`.
+Updated 2026-11-09 09:17 CET. **Status: FINAL (round 1 + round 2).** Built by `scripts/v33/page33.py` from the records on disk (commit 0272154). Plan: `PLAN_33.md`; log: `RUN_LOG_33.md`; report: `REPORT_33.md`.
+
+## 0. Round 2: environments with 0 or 1 fixture, no thin-box-upright goals (BENCH01, 710 trials) — a1c vs a1 vs the Phase 3.2 method
+
+BENCH01 = the Phase 3.2 benchmark trials with at most one fixture (438 two-fixture trials removed) and without goals that stand a thin lying box upright (28 removed; geometric rule, scripts/v33/bench01_33.py). Same scenes and procedure, so every comparison is paired. a1c: round-2 method: a1 (arc fix) with the world model W33c retrained from scratch on the cleaned play data (<= 1 fixture scenes, cut at drops, implausible episodes removed); nothing else changed
+
+Records: a1c 710/710, a1 710/710, Phase 3.2 710/710.
+
+| split | Phase 3.2 method | a1 (round 1) | a1c (round 2) | a1c − 3.2: pairs, Δ pp [95 %], discordant, p | a1c − a1: pairs, Δ pp [95 %], discordant, p |
+|---|---|---|---|---|---|
+| seen grasps (ID) | 131/264 = 49.6 % [43.6, 55.6] | 139/261 = 53.3 % [47.2, 59.2] | 127/254 = 50.0 % [43.9, 56.1] | 240, -1.2 [-6.7, +4.2], 21/24, 0.766 | 238, -2.9 [-8.0, +1.7], 15/22, 0.324 |
+| held-out grasp families (OOD) | 117/231 = 50.6 % [44.2, 57.0] | 128/233 = 54.9 % [48.5, 61.2] | 135/239 = 56.5 % [50.1, 62.6] | 214, +4.2 [-1.9, +9.8], 26/17, 0.222 | 216, +1.9 [-3.7, +6.9], 20/16, 0.618 |
+| all | 248/495 = 50.1 % [45.7, 54.5] | 267/494 = 54.0 % [49.6, 58.4] | 262/493 = 53.1 % [48.7, 57.5] | 454, +1.3 [-2.9, +5.3], 47/41, 0.594 | 454, -0.7 [-4.2, +3.1], 35/38, 0.815 |
+
+| goal stratum | Phase 3.2 | a1 | a1c | a1c − a1 (pairs, Δ pp, discordant) |
+|---|---|---|---|---|
+| reorientation · face | 11/95 = 11.6 % [6.6, 19.6] | 22/94 = 23.4 % [16.0, 32.9] | 17/93 = 18.3 % [11.7, 27.3] | 86, -2.3, 6/8 |
+| reorientation · yaw | 68/98 = 69.4 % [59.7, 77.6] | 75/98 = 76.5 % [67.2, 83.8] | 77/101 = 76.2 % [67.1, 83.5] | 90, +2.2, 8/6 |
+| repose · face | 7/74 = 9.5 % [4.7, 18.3] | 2/72 = 2.8 % [0.8, 9.6] | 5/72 = 6.9 % [3.0, 15.2] | 69, +2.9, 3/1 |
+| repose · yaw | 32/79 = 40.5 % [30.4, 51.5] | 38/81 = 46.9 % [36.4, 57.7] | 34/78 = 43.6 % [33.1, 54.6] | 73, -1.4, 11/12 |
+| reposition | 130/149 = 87.2 % [80.9, 91.7] | 130/149 = 87.2 % [80.9, 91.7] | 129/149 = 86.6 % [80.2, 91.1] | 136, -2.9, 7/11 |
+
+Failures on the 438 trials valid for all three:
+
+| failure | Phase 3.2 | a1 | a1c |
+|---|---|---|---|
+| drop | 57 | 52 | 50 |
+| timeout | 119 | 102 | 109 |
+| cube_lost | 27 | 37 | 34 |
+| tcp_out_of_workspace | 11 | 14 | 17 |
+| unsafe_force | 1 | 0 | 0 |
 
 ## 1. Benchmark: Phase 3.3 method (a1) vs Phase 3.2 method (w32) on the Phase 3.2 benchmark, physical grasp
 
@@ -150,6 +180,7 @@ Exploratory: many variants were stopped early (records kept, not used for claims
 | a2 | a1 + closed-loop arc servo after first touch (v1) + follow-through with the tip-correct arc (e1) | 95 | 29/59 = 49.2 % [36.8, 61.6] | 56 | 46.4 / 48.2 | -1.8 [-12.5, +8.9] | 4 / 5 | 1.000 | 2 / 3 of 23 |
 | F1 | fixture-exploiting combination: a2 (arc fix + servo + follow-through) + fixture affordance proposals (25 %) + depth-2 world-model lookahead (4 x 6, fa | 28 | 1/22 = 4.5 % [0.8, 21.8] | 19 | 5.3 / 15.8 | -10.5 [-26.3, +0.0] | 0 / 2 | 0.500 | 1 / 3 of 19 |
 | F2 | F1 + risk-neutral ranking on face-change goals (member mean, no disagreement penalty) | 30 | 3/22 = 13.6 % [4.7, 33.3] | 19 | 10.5 / 15.8 | -5.3 [-15.8, +0.0] | 0 / 1 | 1.000 | 2 / 3 of 19 |
+| a1w | a1 + workspace keeping (round 2 debug): predicted end position near the table edge costs (w_edge_wm 1.0 per 5 cm beyond |x+0.10| 0.20 / |y| 0.24 m) +  | 165 | 53/110 = 48.2 % [39.1, 57.4] | 105 | 47.6 / 49.5 | -1.9 [-8.6, +4.8] | 6 / 8 | 0.791 | 5 / 8 of 41 |
 
 ### Follow-up after the benchmark: face-change development set (DEVFACE_33, 132 face trials, new scenes), against a1
 
@@ -168,4 +199,5 @@ Exploratory; decision rule declared at 05:12 (benchmark face trials only if Δ �
 | W32 (Phase 3.2, width 512) | 0.91 / 0.11 | 6.10 / 0.71 | 1.86 / 0.20 | 8.67 / 1.10 |
 | W33L (width 1024, same data) | 0.92 / 0.10 | 6.05 / 0.67 | 1.81 / 0.19 | 8.70 / 1.04 |
 | W33e (tip windows sampled 20x) | 1.08 / 0.13 | 6.52 / 0.85 | 1.99 / 0.22 | 9.82 / 1.40 |
+| W33c (cleaned data: <= 1 fixture, cut at drops, implausible removed; round 2) | 0.91 / 0.12 | 4.63 / 0.69 | 1.37 / 0.18 | 7.08 / 1.03 |
 
