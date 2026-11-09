@@ -27,6 +27,8 @@ THIN, TALL = 0.4, 1.8                                                         # 
 STRATA = ["pos", "yaw", "face", "pose_yaw", "pose_face"]
 DEV_CYCLE = ["pos", "yaw", "face", "pose_yaw"]                                 # dev: 4 per object, one per stratum (pose_face ~3 % in 3.3: test only)
 TEST_MIX = ["pos"] * 3 + ["yaw"] * 3 + ["face"] * 3 + ["pose_yaw"] * 2 + ["pose_face"]
+XFER = ["Crayola_Crayons_Washable_24_crayons", "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3", "Little_Big_Planet_3_Plush_Edition", "Wooden_ABC_123_Blocks_50_pack"]
+XFER_MIX = ["pos", "pos", "yaw", "yaw", "face", "pose_yaw"]
 
 
 def stab(gid):
@@ -109,7 +111,9 @@ def main():
         for j in range(4):
             st = DEV_CYCLE[(i + j) % 4]; t = make_task(o, st, "dev34", j, O, cfg); t.update(id=f"v34d_{i}{j}_{st}", split="dev", obj_i=i); tasks.append(t)
         for j, st in enumerate(TEST_MIX):
-            t = make_task(o, st, "test34", j, O, cfg); t.update(id=f"v34t_{i}{j:02d}_{st}", split="test", obj_i=i); tasks.append(t)
+            t = make_task(o, st, "test34", j, O, cfg); t.update(id=f"v34t_{i}{j:02d}_{st}", split="test", block="A", obj_i=i); tasks.append(t)
+        for j, st in enumerate(TEST_MIX):                                       # test block B (declared 23:40, before any test outcome): same design, new salt
+            t = make_task(o, st, "test34b", j, O, cfg); t.update(id=f"v34u_{i}{j:02d}_{st}", split="test", block="B", obj_i=i); tasks.append(t)
     keep = []
     for t in tasks:
         if t.pop("_thin_upright", False):
@@ -117,7 +121,7 @@ def main():
         t["entry_k"] = int(hashlib.sha256(t["id"].encode()).hexdigest(), 16) % 997; t["tool"] = None; t["n_fix"] = 0; t["boxes"] = None; keep.append(t)
     from collections import Counter
     man = dict(kind="phase34_manifest", frozen=time.strftime("%Y-%m-%d %H:%M CET"), catalog_sha=cat["sha256"], objects=OBJECTS, rules=dict(max_fixtures=1, thin_ratio=THIN, tall_ratio=TALL, tol=TOL), dropped=drop,
-               n=len(keep), by_split=dict(Counter(t["split"] for t in keep)), by_stratum={s: dict(Counter(t["strat"] for t in keep if t["split"] == s)) for s in ("dev", "test")},
+               n=len(keep), by_split=dict(Counter(t["split"] for t in keep)), by_block=dict(Counter(t.get("block", "-") for t in keep)), by_stratum={s: dict(Counter(t["strat"] for t in keep if t["split"] == s)) for s in ("dev", "test")},
                fixture_admissible={s: {k: sum(t["fixture_options"][k]["ok"] for t in keep if t["split"] == s) for k in FIX} for s in ("dev", "test")},
                fixture_rejections=dict(Counter(f"{k}:{t['fixture_options'][k]['why']}" for t in keep for k in FIX if not t["fixture_options"][k]["ok"])), tasks=keep)
     man["sha256"] = hashlib.sha256(json.dumps(man, sort_keys=True, default=float).encode()).hexdigest()
@@ -125,6 +129,16 @@ def main():
                  objects_main=OBJECTS, objects_status="all 8 in W32 play data: new scenes = task generalisation only, not category transfer", dev=[t["id"] for t in keep if t["split"] == "dev"], test=[t["id"] for t in keep if t["split"] == "test"],
                  grasp_screening="Phase 3.2 bank (independent screening): requested T_GT and screening T_GT_after_lift; no Phase 3.4 execution data used for unselected candidates",
                  salts=dict(dev="dev34", test="test34"), previously_evaluated_data_used=dict(catalog_tools="tools chosen for geometric diversity; Phase 3.3 per-tool benchmark rates were visible", none_for_selection=True))
+    if a.transfer:                                                             # conditional H5 set: objects never in W32 training (Phase 2.8 SPLIT_V3 test objects)
+        Ox = {o: objinfo(o) for o in XFER}; xt = []; xd = dict(thin_upright=0)
+        for i, o in enumerate(XFER):
+            for j, st in enumerate(XFER_MIX):
+                t = make_task(o, st, "xfer34", j, Ox, cfg); t.update(id=f"v34x_{i}{j}_{st}", split="xfer", obj_i=100 + i)
+                if t.pop("_thin_upright", False):
+                    xd["thin_upright"] += 1; continue
+                t["entry_k"] = int(hashlib.sha256(t["id"].encode()).hexdigest(), 16) % 997; t["tool"] = None; t["n_fix"] = 0; t["boxes"] = None; xt.append(t)
+        xb = dict(kind="phase34_transfer", frozen=time.strftime("%Y-%m-%d %H:%M CET"), catalog_sha=cat["sha256"], objects=XFER, object_status={o: f"{TB['test_kind'].get(o)}; {TB['test_origin'].get(o)}; not in W32 training" for o in XFER}, dropped=xd, n=len(xt), tasks=xt)
+        xb["sha256"] = hashlib.sha256(json.dumps(xb, sort_keys=True, default=float).encode()).hexdigest(); p = D / "XFER_34.json"; tmp = p.with_suffix(".tmp"); tmp.write_text(json.dumps(xb, default=float, indent=0)); os.replace(tmp, p); print("transfer", len(xt), "dropped", xd)
     for name, body in (("CATALOG_34.json", cat), ("MANIFEST_34.json", man), ("SPLIT_34.json", split)):
         p = D / name; tmp = p.with_suffix(".tmp"); tmp.write_text(json.dumps(body, default=float, indent=0)); os.replace(tmp, p)
     print("grasps", G); print("tasks", man["by_split"], man["by_stratum"], "dropped", drop); print("fixture admissible", man["fixture_admissible"]); print("rejections", man["fixture_rejections"]); print("sha", cat["sha256"][:12], man["sha256"][:12])

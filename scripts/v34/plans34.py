@@ -1,0 +1,111 @@
+"""Phase 3.4 mosaic plans (curated qualitative evidence from counted records; never a rate). Every plan has nine panels and no blank slot.
+  overall  : one selector's test episodes (default wm_TGF), dealt round robin over (chosen tool, task stratum) to nine panels; per panel the first
+             two thirds of the slots are successes, the rest failures (CLAUDE.md); episodes with a manipulation log only (acquisition failures have none).
+  ranking  : dev crossed matrix, one dev task per slot, panel k = the configuration the world model ranks k-th for that task (frozen variant), so a
+             row of panels shows how outcome changes down the ranking; informative tasks (mixed outcomes), all shown in task order.
+  compare  : test tasks where the universal fixed configuration, the geometry selector and the WM selector chose different configurations; slot = three
+             tasks (rows), columns = fixed / geometry / WM; tasks where WM succeeds and fixed fails first, then the reverse, then the rest.
+  fixture  : test episodes where a WM arm installed a wall (any arm), dealt round robin over (tool, stratum); successes first; force style.
+  transfer : WM TGF on the transfer objects (if run).
+  python scripts/v34/plans34.py --kind overall --sel main --name ours --target-s 420"""
+import argparse, json
+from pathlib import Path
+
+import numpy as np
+import sys
+sys.path.insert(0, "scripts/v34")
+from lib34 import BYID, CID, RES, TOOLS, J, admissible, eff, exec_id, load_scores, tasks
+
+FIXN = dict(none="no fixture", wall_px="wall +x", wall_my="wall -y"); TN = {t: t[8:].replace("phillips_screwdriver", "screwdriver") for t in TOOLS}
+
+
+def cname(cid):
+    c = BYID[cid]; return f"{TN[c['tool']]} :{c['grasp_id'].split(':')[1]} · {FIXN[c['fixture']]}"
+
+
+def rec(set_, x):
+    f = RES / "eval" / set_ / "physical" / f"{x}.json"; return json.load(open(f)) if f.exists() else None
+
+
+def shown(r, cap=600):
+    return min(len(r["log"]["q"]), cap + 1)
+
+
+def deal(items, n_pan, key):
+    by = {}
+    for x in items:
+        by.setdefault(key(x), []).append(x)
+    order = []; ks = sorted(by)
+    while any(by[k] for k in ks):
+        for k in ks:
+            if by[k]:
+                order.append(by[k].pop(0))
+    return [order[j::n_pan] for j in range(n_pan)]
+
+
+def fit_slots(panels_ok, panels_fail, target_s):
+    """Largest N (2/3 successes then 1/3 failures per panel) with every slot filled, capped by the target duration."""
+    best = None
+    for N in range(2, 200):
+        n_ok = round(2 * N / 3); n_f = N - n_ok
+        if any(len(o) < n_ok or len(f) < n_f for o, f in zip(panels_ok, panels_fail)):
+            break
+        cols = [o[:n_ok] + f[:n_f] for o, f in zip(panels_ok, panels_fail)]; enc = sum(max(shown(c[k][2]) for c in cols) for k in range(N)) / 10 + 0.4 * N; best = (N, n_ok, cols, enc)
+        if enc >= target_s:
+            break
+    return best
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--kind", required=True); ap.add_argument("--sel", default="main"); ap.add_argument("--selector", default="wm_TGF"); ap.add_argument("--name", required=True); ap.add_argument("--target-s", type=float, default=420.0); a = ap.parse_args()
+    out = RES / "videos" / a.name; out.mkdir(parents=True, exist_ok=True); SEL = json.load(open(RES / f"selections_{a.sel}.json")) if (RES / f"selections_{a.sel}.json").exists() else None; Tm = {t["id"]: t for t in tasks()}; panels = []
+    if a.kind in ("overall", "fixture", "transfer"):
+        set_ = "test" if a.kind != "transfer" else "xfer"; items = []
+        for tid, s in SEL["per_task"].items():
+            keys = [a.selector] if a.kind != "fixture" else [k for k in ("wm_F", "wm_TF", "wm_GF", "wm_TGF") if BYID[s[k]]["fixture"] != "none"]
+            for k in keys[:1]:
+                x = exec_id(tid, s[k]); r = rec(set_, x)
+                if r is not None and r.get("log") and not r.get("acquisition_failed"):
+                    items.append((x, tid, r, s[k]))
+        key = lambda it: (BYID[it[3]]["tool"], Tm[it[1]]["strat"])
+        po = deal([it for it in items if it[2]["success"]], 9, key); pf = deal([it for it in items if not it[2]["success"]], 9, key); best = fit_slots(po, pf, a.target_s)
+        assert best is not None, "not enough episodes for a no-blank 3x3"
+        N, n_ok, cols, enc = best
+        for j in range(9):
+            panels.append(dict(title=f"panel {j + 1}", episodes=[dict(set=set_, id=it[0], label=f"{'WM chose' if a.selector.startswith('wm') else a.selector + ':'} {cname(it[3])} · {Tm[it[1]]['strat']} · {'success' if it[2]['success'] else 'failure'}") for it in cols[j]]))
+        rule = f"selector {a.selector} on {set_}; per panel first {n_ok} of {N} slots successes, then failures; dealt round robin over (tool, stratum)"
+    elif a.kind == "ranking":
+        S, _ = load_scores([0]); var = SEL["variant"]; rows = []
+        for t in tasks("dev"):
+            C = [c for c in CID if admissible(t, c)]; R_ = {c: rec("dev", exec_id(t["id"], c)) for c in C}
+            if any(v is None for v in R_.values()) or t["id"] not in S:
+                continue
+            y = [R_[c]["success"] for c in C]
+            if not (0 < np.mean(y) < 1):
+                continue
+            order = sorted(C, key=lambda c: J(S[t["id"]][c], var, BYID[c]["grasp_id"]))[:9]
+            if all(R_[c].get("log") for c in order):
+                rows.append((t, order, R_))
+        for j in range(9):
+            panels.append(dict(title=f"WM rank {j + 1}", episodes=[dict(set="dev", id=exec_id(t["id"], o[j]), label=f"rank {j + 1}/{len([c for c in CID if admissible(t, c)])} · {cname(o[j])} · {t['strat']} · {'success' if R_[o[j]]['success'] else 'failure'}") for t, o, R_ in rows]))
+        rule = f"dev crossed matrix, informative tasks; panel k = k-th configuration by the frozen WM score {var}"
+    elif a.kind == "compare":
+        T = []
+        for tid, s in SEL["per_task"].items():
+            cs = [s["fixed"], s["geo"], s["wm_TGF"]]
+            if len(set(cs)) < 2:
+                continue
+            R_ = [rec("test", exec_id(tid, c)) for c in cs]
+            if any(r is None or not r.get("log") for r in R_):
+                continue
+            pri = 0 if (R_[2]["success"] and not R_[0]["success"]) else (2 if (R_[0]["success"] and not R_[2]["success"]) else 1); T.append((pri, tid, cs, R_))
+        T.sort(key=lambda x: (x[0], x[1])); n = 3 * (len(T) // 3); T = T[:n]; names = ["universal fixed", "geometry selector", "WM selector (ours)"]
+        for row in range(3):
+            for col in range(3):
+                panels.append(dict(title=names[col], episodes=[dict(set="test", id=exec_id(T[3 * k + row][1], T[3 * k + row][2][col]), label=f"{names[col]}: {cname(T[3 * k + row][2][col])} · {Tm[T[3 * k + row][1]]['strat']} · {'success' if T[3 * k + row][3][col]['success'] else 'failure'}") for k in range(n // 3)]))
+        rule = "rows = three different test tasks per slot; columns = universal fixed / geometry / WM on the same task; WM-only successes first, then fixed-only, then the rest"
+    plan = dict(name=a.name, out=str(out), title=a.kind, rule=rule, style="slimforce", panels=panels); (out / "plan.json").write_text(json.dumps(plan, indent=1)); print(a.name, a.kind, "slots", min(len(p["episodes"]) for p in panels), rule)
+
+
+if __name__ == "__main__":
+    main()

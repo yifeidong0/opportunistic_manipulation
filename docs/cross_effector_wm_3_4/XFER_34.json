@@ -1,0 +1,2107 @@
+{
+"kind": "phase34_transfer",
+"frozen": "2026-11-09 23:32 CET",
+"catalog_sha": "534f6b6d01a88b8189c8daddadec802a5baa4557f8dc4dc87c46ebe85804191a",
+"objects": [
+"Crayola_Crayons_Washable_24_crayons",
+"Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3",
+"Little_Big_Planet_3_Plush_Edition",
+"Wooden_ABC_123_Blocks_50_pack"
+],
+"object_status": {
+"Crayola_Crayons_Washable_24_crayons": "unseen family; first test set, previously evaluated; not in W32 training",
+"Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3": "unseen instance; second held-out set, untouched; not in W32 training",
+"Little_Big_Planet_3_Plush_Edition": "unseen instance; second held-out set, untouched; not in W32 training",
+"Wooden_ABC_123_Blocks_50_pack": "unseen instance; second held-out set, untouched; not in W32 training"
+},
+"dropped": {
+"thin_upright": 2
+},
+"n": 22,
+"tasks": [
+{
+"id": "v34x_00_pos",
+"entry_k": 934,
+"asset": "Crayola_Crayons_Washable_24_crayons",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 3,
+"pose_goal": null,
+"psi_deg": 133.177,
+"origin_xy": [
+-0.16386996217886388,
+0.012118386130997805
+],
+"q_start_xyzw": [
+-0.6575608626556113,
+-0.25757515482015086,
+0.6574331185546461,
+-0.2627745157934768
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.1271530601379085,
+-0.04903965300014301
+],
+"goal_origin_xy": [
+-0.08848025299627003,
+-0.01209547226470157
+],
+"d_cm": 7.92,
+"band_cm": [
+6,
+10
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00017084499423776766,
+0.00047771509529485635,
+0.053480857473898996
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "xfer",
+"obj_i": 100
+},
+{
+"id": "v34x_01_pos",
+"entry_k": 500,
+"asset": "Crayola_Crayons_Washable_24_crayons",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 1,
+"pose_goal": null,
+"psi_deg": 89.869,
+"origin_xy": [
+-0.058501840039971886,
+-0.13004672868748132
+],
+"q_start_xyzw": [
+0.5030983191909396,
+0.5008473700753139,
+-0.4979972833644983,
+-0.4980388527790506
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.021802421243372665,
+-0.21554941565416222
+],
+"goal_origin_xy": [
+0.0316724523603516,
+-0.21584133745498285
+],
+"d_cm": 12.45,
+"band_cm": [
+10,
+14
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {
+"workspace": 1
+},
+"attempts": 2,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00017084499423776766,
+0.00047771509529485635,
+0.053480857473898996
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "xfer",
+"obj_i": 100
+},
+{
+"id": "v34x_02_yaw",
+"entry_k": 498,
+"asset": "Crayola_Crayons_Washable_24_crayons",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": -42.476,
+"origin_xy": [
+-0.08120591243296475,
+-0.06406561857840845
+],
+"q_start_xyzw": [
+0.2545866696651976,
+0.654975616244289,
+0.6631667770584759,
+0.25768662278060006
+],
+"q_goal_xyzw": [
+-0.5909630992230458,
+0.3802236783822061,
+0.3848965442645714,
+-0.598370470500833
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.08120591243296475,
+-0.06406561857840845
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 156.97,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00017084499423776766,
+0.00047771509529485635,
+0.053480857473898996
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.042562200785813874,
+-0.029234325799993147,
+0.015
+],
+"half": [
+0.13254663897516938,
+0.01,
+0.015
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.05275862882996196,
+-0.16030357528462252,
+0.015
+],
+"half": [
+0.13254663897516938,
+0.01,
+0.015
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0627
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "xfer",
+"obj_i": 100
+},
+{
+"id": "v34x_03_yaw",
+"entry_k": 21,
+"asset": "Crayola_Crayons_Washable_24_crayons",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 1,
+"pose_goal": 1,
+"psi_deg": 155.244,
+"origin_xy": [
+-0.10726428522213641,
+-0.07843320920588709
+],
+"q_start_xyzw": [
+0.15293577233773853,
+0.6932291514525095,
+-0.6880980373358578,
+-0.15021679044112748
+],
+"q_goal_xyzw": [
+0.7088040532320126,
+0.03940584989537952,
+-0.04064253355433651,
+-0.7031302707053493
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.10726428522213641,
+-0.07843320920588709
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 148.75,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00017084499423776766,
+0.00047771509529485635,
+0.053480857473898996
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.05508690691412718,
+-0.11813605405266522,
+0.015
+],
+"half": [
+0.1343550490678758,
+0.01,
+0.015
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.12837283254349785,
+-0.2181801731790632,
+0.015
+],
+"half": [
+0.1343550490678758,
+0.01,
+0.015
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "xfer",
+"obj_i": 100
+},
+{
+"id": "v34x_05_pose_yaw",
+"entry_k": 587,
+"asset": "Crayola_Crayons_Washable_24_crayons",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 1,
+"pose_goal": 1,
+"psi_deg": -134.634,
+"origin_xy": [
+-0.12996852741060827,
+-0.092284325135282
+],
+"q_start_xyzw": [
+0.27303622071419426,
+-0.6552917129509701,
+0.6495297675214008,
+-0.27231429308702887
+],
+"q_goal_xyzw": [
+0.700825745603548,
+-0.11313390819439512,
+0.11071211526346066,
+-0.6955478564770244
+],
+"p_goal_xy": [
+0.008154157820094383,
+-0.05430277317795165
+],
+"goal_origin_xy": [
+-0.008721917000442482,
+-0.10504570789721795
+],
+"d_cm": 12.56,
+"band_cm": [
+10,
+14
+],
+"rot": {
+"rot_deg": 116.42,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00017084499423776766,
+0.00047771509529485635,
+0.053480857473898996
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.09980891506758711,
+-0.21860708474512078,
+0.015
+],
+"half": [
+0.13154162962842325,
+0.01,
+0.015
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "xfer",
+"obj_i": 100
+},
+{
+"id": "v34x_10_pos",
+"entry_k": 30,
+"asset": "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 0,
+"pose_goal": null,
+"psi_deg": -117.242,
+"origin_xy": [
+-0.15300673334303233,
+0.06758124356140818
+],
+"q_start_xyzw": [
+0.615840694544437,
+0.3762125732204638,
+0.3600233149149813,
+0.5912592928753772
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.12360705845584237,
+-0.031934867495760445
+],
+"goal_origin_xy": [
+-0.21493541979659123,
+0.01514488101482759
+],
+"d_cm": 8.11,
+"band_cm": [
+6,
+10
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-5.265473617144856e-05,
+0.00023375661962604384,
+0.10282831241363877
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.07768170026122462,
+0.025026978737409483,
+0.020489141706933132
+],
+"half": [
+0.15,
+0.01,
+0.020489141706933132
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "xfer",
+"obj_i": 101
+},
+{
+"id": "v34x_11_pos",
+"entry_k": 280,
+"asset": "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 2,
+"pose_goal": null,
+"psi_deg": -40.614,
+"origin_xy": [
+-0.16345651216369242,
+0.053174841497594605
+],
+"q_start_xyzw": [
+-0.2931659999928078,
+0.6399281148512135,
+0.2976292619301342,
+0.6449515692779675
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.008538941990558421,
+0.06437360519317233
+],
+"goal_origin_xy": [
+-0.07529591281419139,
+-0.013832850089876308
+],
+"d_cm": 11.07,
+"band_cm": [
+10,
+14
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-5.265473617144856e-05,
+0.00023375661962604384,
+0.10282831241363877
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "xfer",
+"obj_i": 101
+},
+{
+"id": "v34x_12_yaw",
+"entry_k": 159,
+"asset": "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": 168.166,
+"origin_xy": [
+-0.06285870539223337,
+-0.10327963686540571
+],
+"q_start_xyzw": [
+-0.717870569159549,
+0.07387494325332829,
+0.0718590800697834,
+-0.6885060720904262
+],
+"q_goal_xyzw": [
+-0.3124435980912145,
+-0.6505187616955816,
+-0.6235688633501361,
+-0.30060973263366275
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.06285870539223337,
+-0.10327963686540571
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 140.44,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-5.265473617144856e-05,
+0.00023375661962604384,
+0.10282831241363877
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.14714732364324232,
+-0.20336308952708726,
+0.02048914170693313
+],
+"half": [
+0.15,
+0.01,
+0.02048914170693313
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.1382
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.07941681730943422,
+-0.3452748257503718,
+0.02048914170693313
+],
+"half": [
+0.15,
+0.01,
+0.02048914170693313
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "xfer",
+"obj_i": 101
+},
+{
+"id": "v34x_13_yaw",
+"entry_k": 630,
+"asset": "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 2,
+"pose_goal": 2,
+"psi_deg": -112.484,
+"origin_xy": [
+-0.16904459843440026,
+0.09479555944169218
+],
+"q_start_xyzw": [
+0.13817738872215096,
+0.6901893254569635,
+-0.1375116238697197,
+0.6968760704543542
+],
+"q_goal_xyzw": [
+0.7036180591163286,
+-0.01938872389255214,
+-0.7100957039045797,
+-0.017601010409886375
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.16904459843440026,
+0.09479555944169218
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 160.51,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-5.265473617144856e-05,
+0.00023375661962604384,
+0.10282831241363877
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.06120360007876337,
+0.05739429207287848,
+0.05
+],
+"half": [
+0.15,
+0.01,
+0.05
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.07476823024495195,
+-0.014168109748265656,
+0.05
+],
+"half": [
+0.15,
+0.01,
+0.05
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "xfer",
+"obj_i": 101
+},
+{
+"id": "v34x_14_face",
+"entry_k": 137,
+"asset": "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 2,
+"pose_goal": 1,
+"psi_deg": -109.65,
+"origin_xy": [
+-0.07419158353996065,
+-0.06268034217007591
+],
+"q_start_xyzw": [
+0.12106808731982266,
+0.6933951355190853,
+-0.12023717576168297,
+0.700063372728529
+],
+"q_goal_xyzw": [
+-0.39977869911885716,
+0.5699324894736781,
+-0.5893544900113098,
+0.40989661413175765
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.07419158353996065,
+-0.06268034217007591
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 90.4,
+"axis_tilt_deg": 88.6,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-5.265473617144856e-05,
+0.00023375661962604384,
+0.10282831241363877
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.159862108363359,
+-0.09537475028010522,
+0.05
+],
+"half": [
+0.15,
+0.01,
+0.05
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0107
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.021818645488621287,
+-0.20609039592019912,
+0.05
+],
+"half": [
+0.15,
+0.01,
+0.05
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0531
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "xfer",
+"obj_i": 101
+},
+{
+"id": "v34x_15_pose_yaw",
+"entry_k": 444,
+"asset": "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 3,
+"pose_goal": 3,
+"psi_deg": -42.728,
+"origin_xy": [
+-0.18963356084790162,
+-0.1531117422575577
+],
+"q_start_xyzw": [
+0.6485992623929687,
+0.28825658440212876,
+0.6469335037324621,
+-0.2787546952439649
+],
+"q_goal_xyzw": [
+-0.20491405130094,
+0.6795462406689632,
+-0.1956949359801512,
+-0.6767057192043229
+],
+"p_goal_xy": [
+-0.23016739621864463,
+-0.0879818902423875
+],
+"goal_origin_xy": [
+-0.14371557455377582,
+-0.032312152890166285
+],
+"d_cm": 11.09,
+"band_cm": [
+10,
+14
+],
+"rot": {
+"rot_deg": 165.64,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {
+"workspace": 2
+},
+"attempts": 3,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-5.265473617144856e-05,
+0.00023375661962604384,
+0.10282831241363877
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.00681269262744888,
+-0.07959143829500666,
+0.05
+],
+"half": [
+0.15,
+0.01,
+0.05
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "xfer",
+"obj_i": 101
+},
+{
+"id": "v34x_20_pos",
+"entry_k": 23,
+"asset": "Little_Big_Planet_3_Plush_Edition",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 5,
+"pose_goal": null,
+"psi_deg": -72.612,
+"origin_xy": [
+-0.11169702027918897,
+-0.09681578239104678
+],
+"q_start_xyzw": [
+0.6736819943192311,
+-0.7388692856609013,
+0.006328619979590512,
+-0.013590357102253594
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.09124220810317842,
+-0.16008549821921794
+],
+"goal_origin_xy": [
+-0.09378955589593876,
+-0.1610691439759347
+],
+"d_cm": 6.67,
+"band_cm": [
+6,
+10
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00017459142269996673,
+4.2430058360453526e-05,
+0.0899522565743654
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "xfer",
+"obj_i": 102
+},
+{
+"id": "v34x_21_pos",
+"entry_k": 660,
+"asset": "Little_Big_Planet_3_Plush_Edition",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 2,
+"pose_goal": null,
+"psi_deg": -42.187,
+"origin_xy": [
+-0.13051158827844364,
+-0.11807578786185162
+],
+"q_start_xyzw": [
+0.6504967807018135,
+0.289069367220901,
+0.6423533367721457,
+-0.28403350149018564
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+0.025996689141938686,
+-0.09310235259448486
+],
+"goal_origin_xy": [
+-0.03443516797906872,
+-0.15971709440735332
+],
+"d_cm": 10.47,
+"band_cm": [
+10,
+14
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {
+"workspace": 1
+},
+"attempts": 2,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00017459142269996673,
+4.2430058360453526e-05,
+0.0899522565743654
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "xfer",
+"obj_i": 102
+},
+{
+"id": "v34x_22_yaw",
+"entry_k": 326,
+"asset": "Little_Big_Planet_3_Plush_Edition",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 1,
+"pose_goal": 1,
+"psi_deg": -50.193,
+"origin_xy": [
+-0.17149812119573002,
+-0.11043997378996734
+],
+"q_start_xyzw": [
+0.3003106133404069,
+0.6404720143915132,
+0.6402321011942208,
+0.29951960018806606
+],
+"q_goal_xyzw": [
+0.6306200647906862,
+0.32048276020248695,
+0.32077987881817827,
+0.629848714884599
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.17149812119573002,
+-0.11043997378996734
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 75.88,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00017459142269996673,
+4.2430058360453526e-05,
+0.0899522565743654
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.030617834322415133,
+-0.06613602283140677,
+0.04347463281006129
+],
+"half": [
+0.15,
+0.01,
+0.04347463281006129
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.1115664226328031,
+-0.28806050958725626,
+0.04347463281006129
+],
+"half": [
+0.15,
+0.01,
+0.04347463281006129
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.115
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "xfer",
+"obj_i": 102
+},
+{
+"id": "v34x_23_yaw",
+"entry_k": 184,
+"asset": "Little_Big_Planet_3_Plush_Edition",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": 127.1,
+"origin_xy": [
+-0.17770089156697172,
+0.04269841866936988
+],
+"q_start_xyzw": [
+-0.31477604240021084,
+-0.6313524944721283,
+0.6348229776036324,
+0.3151346663906401
+],
+"q_goal_xyzw": [
+-0.6558075708133746,
+-0.26001222896082943,
+0.2623570582792518,
+0.6583911032401176
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.17770089156697172,
+0.04269841866936988
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 83.75,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00017459142269996673,
+4.2430058360453526e-05,
+0.0899522565743654
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.1123417469329804,
+-0.005629984469763098,
+0.04348424193563993
+],
+"half": [
+0.15,
+0.01,
+0.04348424193563993
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0147
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.23442181327384537,
+-0.14086384755675865,
+0.04348424193563993
+],
+"half": [
+0.15,
+0.01,
+0.04348424193563993
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "xfer",
+"obj_i": 102
+},
+{
+"id": "v34x_24_face",
+"entry_k": 285,
+"asset": "Little_Big_Planet_3_Plush_Edition",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 3,
+"pose_goal": 0,
+"psi_deg": 41.864,
+"origin_xy": [
+-0.12427629189249477,
+0.06793676193885173
+],
+"q_start_xyzw": [
+-0.640838349274594,
+0.29214945358851535,
+0.6503972425416041,
+0.284531779879196
+],
+"q_goal_xyzw": [
+-0.09630165288870109,
+-0.6988675989028409,
+0.7022704765738773,
+0.09553140105421522
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.12427629189249477,
+0.06793676193885173
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 140.07,
+"axis_tilt_deg": 49.2,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00017459142269996673,
+4.2430058360453526e-05,
+0.0899522565743654
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.04041784863168002,
+0.12524749325678955,
+0.05
+],
+"half": [
+0.15,
+0.01,
+0.05
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0432
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.17175869595263904,
+-0.13949094125847974,
+0.05
+],
+"half": [
+0.15,
+0.01,
+0.05
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.1705
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "xfer",
+"obj_i": 102
+},
+{
+"id": "v34x_25_pose_yaw",
+"entry_k": 328,
+"asset": "Little_Big_Planet_3_Plush_Edition",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 1,
+"pose_goal": 1,
+"psi_deg": -19.556,
+"origin_xy": [
+-0.14533790810825012,
+0.06717159247707791
+],
+"q_start_xyzw": [
+0.12043952241366258,
+0.6970546514760395,
+0.6966142895407735,
+0.11973999291794427
+],
+"q_goal_xyzw": [
+0.6949867679916755,
+0.13184937625980284,
+0.1323498695197279,
+0.694328917973677
+],
+"p_goal_xy": [
+-0.13910781649156256,
+0.03612438334416082
+],
+"goal_origin_xy": [
+-0.1719629488544772,
+0.11986195099725548
+],
+"d_cm": 11.82,
+"band_cm": [
+10,
+14
+],
+"rot": {
+"rot_deg": 138.91,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00017459142269996673,
+4.2430058360453526e-05,
+0.0899522565743654
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "xfer",
+"obj_i": 102
+},
+{
+"id": "v34x_30_pos",
+"entry_k": 847,
+"asset": "Wooden_ABC_123_Blocks_50_pack",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 1,
+"pose_goal": null,
+"psi_deg": -175.556,
+"origin_xy": [
+-0.15351943395226905,
+-0.03459959822722794
+],
+"q_start_xyzw": [
+0.7084002157570919,
+0.028104602572582106,
+0.026731396013988048,
+0.7047444204083395
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.2192414969381698,
+-0.1589584350777754
+],
+"goal_origin_xy": [
+-0.2284636553511175,
+-0.10067576855210593
+],
+"d_cm": 9.99,
+"band_cm": [
+6,
+10
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {
+"workspace": 1
+},
+"attempts": 2,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.004678182365802909,
+5.299233443793954e-05,
+0.05882260312892329
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.018425322985491266,
+-0.08827709794036123,
+0.03143843489923151
+],
+"half": [
+0.15,
+0.01,
+0.03143843489923151
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "xfer",
+"obj_i": 103
+},
+{
+"id": "v34x_31_pos",
+"entry_k": 623,
+"asset": "Wooden_ABC_123_Blocks_50_pack",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 1,
+"pose_goal": null,
+"psi_deg": -14.586,
+"origin_xy": [
+-0.13640841843933524,
+-0.12418641370371426
+],
+"q_start_xyzw": [
+0.08938507678098674,
+0.7033001083600899,
+0.6994676087332546,
+0.09013506511078505
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.06706026902148261,
+-0.1670556820239582
+],
+"goal_origin_xy": [
+-0.07734601064536722,
+-0.22516007895209594
+],
+"d_cm": 11.7,
+"band_cm": [
+10,
+14
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.004678182365802909,
+5.299233443793954e-05,
+0.05882260312892329
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "xfer",
+"obj_i": 103
+},
+{
+"id": "v34x_32_yaw",
+"entry_k": 209,
+"asset": "Wooden_ABC_123_Blocks_50_pack",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 1,
+"pose_goal": 1,
+"psi_deg": 25.944,
+"origin_xy": [
+-0.1331649665640277,
+0.03873325856688306
+],
+"q_start_xyzw": [
+-0.15974130232395325,
+0.690726755455661,
+0.6873912428850368,
+-0.15771031936594163
+],
+"q_goal_xyzw": [
+-0.5919058250314586,
+0.3902156181706279,
+0.3891996471319343,
+-0.5881351037830685
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.1331649665640277,
+0.03873325856688306
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 87.17,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.004678182365802909,
+5.299233443793954e-05,
+0.05882260312892329
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.018689596149006255,
+0.08380966412019422,
+0.03143843489923151
+],
+"half": [
+0.15,
+0.01,
+0.03143843489923151
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.16519150053432793,
+-0.12223348517626481,
+0.03143843489923151
+],
+"half": [
+0.15,
+0.01,
+0.03143843489923151
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.1051
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "xfer",
+"obj_i": 103
+},
+{
+"id": "v34x_33_yaw",
+"entry_k": 147,
+"asset": "Wooden_ABC_123_Blocks_50_pack",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": -0.825,
+"origin_xy": [
+-0.16255903600737825,
+-0.012208067173290454
+],
+"q_start_xyzw": [
+0.7077038856258985,
+-0.004436291695988519,
+0.005743635739978393,
+-0.7064718962807224
+],
+"q_goal_xyzw": [
+0.13686961482126916,
+0.6943566655204543,
+-0.6929016758138115,
+-0.13792315701290006
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.16255903600737825,
+-0.012208067173290454
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 158.42,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.004678182365802909,
+5.299233443793954e-05,
+0.05882260312892329
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.03443729017834579,
+0.042184563023132726,
+0.03135477771595163
+],
+"half": [
+0.15,
+0.01,
+0.03135477771595163
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.15269575788085388,
+-0.1540535190490522,
+0.03135477771595163
+],
+"half": [
+0.15,
+0.01,
+0.03135477771595163
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.1304
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "xfer",
+"obj_i": 103
+},
+{
+"id": "v34x_35_pose_yaw",
+"entry_k": 29,
+"asset": "Wooden_ABC_123_Blocks_50_pack",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 3,
+"pose_goal": 3,
+"psi_deg": 36.092,
+"origin_xy": [
+-0.08204947123891344,
+-0.08769890204838503
+],
+"q_start_xyzw": [
+0.43672342292776917,
+0.8995652511717769,
+0.00348342523583343,
+-0.006548014900492903
+],
+"q_goal_xyzw": [
+-0.8418269692972822,
+0.5396965286281191,
+-0.006091849282876689,
+-0.00423085367572941
+],
+"p_goal_xy": [
+-0.020933717544764155,
+0.040442419887980294
+],
+"goal_origin_xy": [
+-0.023172837100945958,
+0.04552098486969913
+],
+"d_cm": 13.95,
+"band_cm": [
+10,
+14
+],
+"rot": {
+"rot_deg": 166.46,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.004678182365802909,
+5.299233443793954e-05,
+0.05882260312892329
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.08624797224163593,
+-0.20881105810823444,
+0.05
+],
+"half": [
+0.15,
+0.01,
+0.05
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "xfer",
+"obj_i": 103
+}
+],
+"sha256": "aba41c235778fe5eb5b17dc4b49595288c048c1099cdb5df8c147f4f09a63ca5"
+}

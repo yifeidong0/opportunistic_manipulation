@@ -1,0 +1,206 @@
+"""Phase 3.4 tables from validated records -> docs/cross_effector_wm_3_4/RESULTS_34.md (atomic) and results/phase_3_4/summary_34.json.
+Dev: crossed matrix (selection opportunity, ranking quality per outer-score variant, execution ceiling). Test: every selector on the same eligible
+tasks, end-to-end success over requested eligible task scenes; paired McNemar, task and object-clustered bootstrap, interactions.
+  python scripts/v34/analyze34.py [--sel main] [--variant J1]"""
+import argparse, json, os, subprocess, sys, time
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import numpy as np
+sys.path.insert(0, "scripts/v34")
+from lib34 import BYID, CAT, CID, FIXS, GRASPS, NAMES, RES, TOOLS, D4, J, admissible, cfg, eff, exec_id, load_outcomes, load_scores, reach, tasks
+from stats34 import auc_within, boot_diff, boot_stat, mcnemar, wilson
+
+VARIANTS = ["J0", "J1", "Jmin", "J2", "J2m", "J0+a", "J1+a", "Jmin+a", "J2+a", "J2m+a"]; ARMS = ["fixed", "wm_T", "wm_G", "wm_F", "wm_TG", "wm_TF", "wm_GF", "wm_TGF"]; SHORTN = {c: c.replace("043_phillips_screwdriver", "screwdriver").replace("048_hammer", "hammer").replace("033_spatula", "spatula").replace("025_mug", "mug") for c in CID}
+TOOLN = {t: t[8:].replace("phillips_screwdriver", "screwdriver") for t in TOOLS}
+
+
+def pct(k, n):
+    return f"{k}/{n} = {100 * k / n:.1f} %" if n else "–"
+
+
+def ci(k, n):
+    lo, hi = wilson(k, n); return f"[{lo:.1f}, {hi:.1f}]" if n else ""
+
+
+def catalog_section(L):
+    M = json.load(open(D4 / "MANIFEST_34.json")); ACQ = json.load(open(D4 / "ACQ_PRIOR_34.json"))["grasps"]; W = json.load(open("results/phase_3_2/wm/w32/data_manifest.json"))
+    L += ["## Table 1 — configuration catalog, screening and provenance", "", "| tool | grasp | family · exposed end | family in W32 play data | screening worst transport slip (mm / deg) | acquisition + transport in Phase 3.3 records |", "|---|---|---|---|---|---|"]
+    for t_ in TOOLS:
+        for g in CAT["grasps"][t_]:
+            a = ACQ[g["id"]]; L.append(f"| {TOOLN[t_]} | {g['id'].split(':')[1]} ({g['slot']}) | {g['family']} · {g['affordance']} | {'yes' if g['split32'] == 'train' else 'no (held-out family in Phase 3.2)'} | {g['transport_worst'][0]:.2f} / {g['transport_worst'][1]:.2f} | {a['acquired_and_transported']}/{a['trials']} |")
+    fa = M["fixture_admissible"]; L += ["", f"Fixture options: none; wall +x (far side); wall −y. Admissible walls (geometry only, before outcomes): dev +x {fa['dev']['wall_px']}/{M['by_split']['dev']}, −y {fa['dev']['wall_my']}/{M['by_split']['dev']}; test +x {fa['test']['wall_px']}/{M['by_split']['test']}, −y {fa['test']['wall_my']}/{M['by_split']['test']} (rejections: " + ", ".join(f"{k} {v}" for k, v in M["fixture_rejections"].items()) + ").",
+          f"Tasks: dev {M['by_split']['dev']} ({', '.join(f'{k} {v}' for k, v in M['by_stratum']['dev'].items())}), test {M['by_split']['test']} in blocks {M.get('by_block')} ({', '.join(f'{k} {v}' for k, v in M['by_stratum']['test'].items())}); thin-box-upright exclusions {M['dropped']['thin_upright']}. Objects (all in W32 play, so new scenes test task generalisation only): {', '.join(M['objects'])}.",
+          f"World model W32: {W['episodes']} play episodes, {W['ticks']} ticks, {len(W['objects'])} objects × {len(W['tools'])} tools; no Phase 3.4 data used for training.", ""]
+
+
+def dev_section(L, summ):
+    D = tasks("dev"); O = load_outcomes("dev"); S, el = load_scores([0, 1]); Dk = [t for t in D if el.get(t["id"], True)]
+    rows = {t["id"]: {c: O.get(exec_id(t["id"], c)) for c in CID if admissible(t, c)} for t in Dk}; comp = [t for t in Dk if all(v is not None for v in rows[t["id"]].values())]
+    n_rec = sum(1 for t in Dk for v in rows[t["id"]].values() if v is not None); n_all = sum(len(rows[t["id"]]) for t in Dk)
+    L += [f"## Dev crossed matrix (pilot)", "", f"Records {n_rec} / {n_all} admissible (task, configuration) episodes; complete task rows {len(comp)} / {len(Dk)} (eligible dev tasks; {len(D) - len(Dk)} ineligible by the robot-free settle check)." , ""]
+    if not comp:
+        return
+    sv = lambda t, c: float(O[exec_id(t["id"], eff(t, c))]["success"])
+    # per configuration (with no-fixture fallback where a wall is inadmissible)
+    L += ["### Success per configuration (complete dev rows; an inadmissible wall falls back to no fixture)", "", "| configuration | success | rate [95 %] | admissible as listed |", "|---|---|---|---|"]
+    cs = {c: [sv(t, c) for t in comp] for c in CID}; order = sorted(CID, key=lambda c: -np.mean(cs[c]))
+    for c in order:
+        k = int(sum(cs[c])); L.append(f"| {SHORTN[c]} | {pct(k, len(comp))} | {ci(k, len(comp))} | {sum(admissible(t, c) for t in comp)}/{len(comp)} |")
+    L.append("")
+    # marginal by tool / grasp slot / fixture
+    L += ["### Marginals (mean over the other two choices, complete rows)", "", "| choice | success rate |", "|---|---|"]
+    for t_ in TOOLS:
+        L.append(f"| tool {TOOLN[t_]} | {100 * np.mean([cs[c] for c in CID if BYID[c]['tool'] == t_]):.1f} % |")
+    for j in range(2):
+        L.append(f"| grasp slot {'ab'[j]} ({', '.join(GRASPS[t_][j].split(':')[1] for t_ in TOOLS)}) | {100 * np.mean([cs[c] for c in CID if BYID[c]['grasp_id'] == GRASPS[BYID[c]['tool']][j]]):.1f} % |")
+    for f in FIXS:
+        Tf = [t for t in comp if t["fixture_options"][f]["ok"]]
+        if Tf:
+            L.append(f"| fixture {f} (tasks where admissible: {len(Tf)}) | {100 * np.mean([float(O[exec_id(t['id'], c)]['success']) for t in Tf for c in CID if BYID[c]['fixture'] == f]):.1f} % |")
+    L.append("")
+    # best tool-grasp per object and per stratum in hindsight (dev, fixture marginalised with the no-fixture fallback)
+    TG = [(t_, g) for t_ in TOOLS for g in GRASPS[t_]]; tg_s = lambda ts, t_, g: [sv(t, cfg(t_, g, f)) for t in ts for f in FIXS]
+    L += ["### Best tool and grasp per object and per task type in hindsight (dev; successes over tasks × 3 fixture options)", "", "| group | n tasks | " + " | ".join(f"{TOOLN[t_]} :{g.split(':')[1]}" for t_, g in TG) + " | best |", "|---|---|" + "---|" * (len(TG) + 1)]; summ["dev_best_tg"] = {}
+    for key, grp_ in [("object", sorted({t["asset"] for t in comp})), ("stratum", ["pos", "yaw", "face", "pose_yaw"])]:
+        for gv in grp_:
+            ts = [t for t in comp if (t["asset"] if key == "object" else t["strat"]) == gv]
+            if not ts:
+                continue
+            vals = [np.mean(tg_s(ts, t_, g)) for t_, g in TG]; b = int(np.argmax(vals)); tie = [i for i, v in enumerate(vals) if v >= vals[b] - 1e-9]
+            summ["dev_best_tg"][f"{key}:{gv}"] = dict(best=[f"{TG[i][1]}" for i in tie], rate=float(vals[b]), n=len(ts))
+            L.append(f"| {key}: {gv[:26]} | {len(ts)} | " + " | ".join(f"{100 * v:.0f} %" for v in vals) + f" | {', '.join(f'{TOOLN[TG[i][0]]} :{TG[i][1].split(chr(58))[1]}' for i in tie)} |")
+    L.append("")
+    # opportunity / ceiling / ranking
+    best = [max(sv(t, c) for c in CID) for t in comp]; mean_c = [np.mean([sv(t, c) for c in CID]) for t in comp]; univ = order[0]
+    L += ["### Selection opportunity, execution ceiling, ranking quality", "", f"* Hindsight oracle (any configuration succeeds; optimistic, chosen and scored on the same single-seed runs): {pct(int(sum(best)), len(comp))}.",
+          f"* Best single configuration in hindsight ({SHORTN[univ]}, in-sample): {pct(int(sum(cs[univ])), len(comp))}; mean configuration (= random expectation): {100 * np.mean(mean_c):.1f} %.",
+          f"* Execution ceiling: {len(comp) - int(sum(best))} / {len(comp)} tasks where no configuration succeeds; {sum(1 for t in comp if all(sv(t, c) for c in CID))} tasks where every configuration succeeds; informative tasks (mixed outcomes): {sum(1 for t in comp if 0 < np.mean([sv(t, c) for c in CID]) < 1)}.", ""]
+    by_s = defaultdict(list)
+    for t, b, m in zip(comp, best, mean_c):
+        by_s[t["strat"]].append((b, m, sv(t, univ)))
+    L += ["| stratum | tasks | oracle | best fixed (in-sample) | mean configuration |", "|---|---|---|---|---|"]
+    for s_, v in sorted(by_s.items()):
+        L.append(f"| {s_} | {len(v)} | {100 * np.mean([x[0] for x in v]):.0f} % | {100 * np.mean([x[2] for x in v]):.0f} % | {100 * np.mean([x[1] for x in v]):.0f} % |")
+    L.append("")
+    L += ["**Ranking quality of the outer score variants on dev** (within-task AUC over admissible configurations; top-1 = success of the configuration each variant ranks first, by lookup in the crossed matrix).", "",
+          "| variant | tasks scored | within-task AUC (mean over informative tasks) | pair-weighted AUC | top-1 success | top-1 on informative tasks |", "|---|---|---|---|---|---|"]; summ["dev_rank"] = {}
+    for reps in (((0,), (0, 1)) if any((RES / "scores" / "r1").glob("*.json")) else ((0,),)):
+        S_, _ = load_scores(list(reps))
+        for v in VARIANTS:
+            R_ = []; top = []; topi = []
+            for t in comp:
+                if t["id"] not in S_ or any(c not in S_[t["id"]] for c in rows[t["id"]]):
+                    continue
+                C = list(rows[t["id"]]); Jv = [J(S_[t["id"]][c], v, BYID[c]["grasp_id"]) for c in C]; y = [int(O[exec_id(t["id"], c)]["success"]) for c in C]; R_.append((Jv, y)); k = int(np.argmin(Jv)); top.append(y[k])
+                if 0 < np.mean(y) < 1:
+                    topi.append(y[k])
+            if not R_:
+                continue
+            a, n_inf, aw = auc_within(R_); summ["dev_rank"][f"{v}_r{len(reps)}"] = dict(auc=a, n=n_inf, auc_w=aw, top1=float(np.mean(top)), n_top=len(top))
+            L.append(f"| {v} (reps {'+'.join(map(str, reps))}) | {len(R_)} | {a:.3f} ({n_inf} tasks) | {aw:.3f} | {pct(int(sum(top)), len(top))} | {pct(int(sum(topi)), len(topi))} |")
+    L.append("")
+    # reach and screening as rankers (geometry ingredients) for comparison
+    R_ = []
+    for t in comp:
+        if t["id"] in S and all(c in S[t["id"]] for c in rows[t["id"]]):
+            C = list(rows[t["id"]]); R_.append(([-reach(S[t["id"]][c]) for c in C], [int(O[exec_id(t["id"], c)]["success"]) for c in C]))
+    if R_:
+        a, n_inf, aw = auc_within(R_); L += [f"Reach fraction alone (geometry ingredient) as a ranker: within-task AUC {a:.3f} ({n_inf} tasks), pair-weighted {aw:.3f}.", ""]
+    # outcomes taxonomy over the whole matrix
+    rs = Counter(("success" if x["success"] else (x["reason"] or ("invalid_start" if x["inv"] else "timeout"))) for t in comp for c in CID if admissible(t, c) for x in [O[exec_id(t["id"], c)]])
+    L += ["Outcome taxonomy over all complete-row dev episodes: " + ", ".join(f"{k} {v}" for k, v in rs.most_common()) + ".", ""]
+    try:                                                                       # crossed-matrix heatmap (figure for the page)
+        import svg34
+        selp = RES / "selections_main.json"; var = json.load(open(selp))["variant"] if selp.exists() else "J1+a"; S0, _ = load_scores([0])
+        comp_s = sorted(comp, key=lambda t: (["pos", "yaw", "face", "pose_yaw"].index(t["strat"]) if t["strat"] in ("pos", "yaw", "face", "pose_yaw") else 9, t["id"]))
+        cells = [[(int(O[exec_id(t["id"], c)]["success"]) if admissible(t, c) else None) for c in CID] for t in comp_s]; marks = {}
+        for i, t in enumerate(comp_s):
+            if t["id"] in S0 and all(c in S0[t["id"]] for c in CID if admissible(t, c)):
+                C = [c for c in CID if admissible(t, c)]; k = min(C, key=lambda c: J(S0[t["id"]][c], var, BYID[c]["grasp_id"])); marks[(i, CID.index(k))] = "●"
+            j = CID.index(eff(t, univ)); marks[(i, j)] = "★" if marks.get((i, j)) == "●" else "◆"
+        svg = svg34.heatmap([f"{t['strat']} · {t['asset'][:14]}" for t in comp_s], [SHORTN[c] for c in CID], cells, marks, title="dev crossed matrix")
+        f = RES / "figures" / "dev_matrix.svg"; f.parent.mkdir(parents=True, exist_ok=True); tmp = f.with_suffix(".tmp"); tmp.write_text(svg); os.replace(tmp, f)
+    except Exception as e:
+        L.append(f"(heatmap not drawn: {e})")
+    summ["dev"] = dict(complete=len(comp), oracle=float(np.mean(best)), best_fixed_insample=float(np.mean(cs[univ])), univ=univ, mean_config=float(np.mean(mean_c)), ceiling=len(comp) - int(sum(best)), config_success={c: float(np.mean(cs[c])) for c in CID})
+
+
+def test_section(L, summ, sel_name, label="test"):
+    f = RES / f"selections_{sel_name}.json"
+    if not f.exists():
+        L += [f"## {label.capitalize()} comparison", "", "Not started (selections not frozen yet).", ""]; return
+    SEL = json.load(open(f)); sub = "test" if SEL["split"] == "test" else SEL["split"]; O = load_outcomes(sub); P = SEL["per_task"]; Tm = {t["id"]: t for t in tasks(SEL["split"])}
+    done = [tid for tid in P if all(exec_id(tid, c) in O for c in P[tid].values())]; n_req = len(P); pend = len({exec_id(tid, c) for tid in P for c in P[tid].values()} - set(O))
+    L += [f"## {label.capitalize()} comparison (selection file selections_{sel_name}.json, score variant {SEL['variant']}, reps {SEL['reps']})", "",
+          f"Status: {len(done)} / {n_req} eligible tasks complete for every selector ({pend} episodes pending); ineligible (robot-free settle drift) {len(SEL['ineligible'])}. Universal fixed configuration (dev-chosen): **{SHORTN.get(SEL['univ'], SEL['univ'])}** (dev success {100 * SEL['univ_dev_success']:.1f} %, in-sample). Reference grasps: " + ", ".join(f"{TOOLN[t]} {g.split(':')[1]}" for t, g in SEL["gref"].items()) + ".", ""]
+    if not done:
+        return
+    y = lambda k: [int(O[exec_id(tid, P[tid][k])]["success"]) for tid in done]; grp = [Tm[tid]["asset"] for tid in done]
+    sels = [k for k in ["fixed", "objfix", "stratfix", "wm_univ", "wm_objfix", "random", "geo", "seq"] + ARMS[1:] if k in P[done[0]]]
+    L += ["| selector | end-to-end success [95 %] | vs universal fixed: Δ pp [task bootstrap] [object-clustered] | discordant (+/−) | McNemar p |", "|---|---|---|---|---|"]; base = y("fixed"); summ[label] = {}
+    for k in sels:
+        v = y(k); p, n10, n01 = mcnemar(v, base); lo, hi = boot_diff(v, base); clo, chi = boot_diff(v, base, grp)
+        summ[label][k] = dict(k=int(sum(v)), n=len(v), d=100 * (np.mean(v) - np.mean(base)), ci=[lo, hi], ci_obj=[clo, chi], p=p, plus=n10, minus=n01)
+        L.append(f"| {NAMES[k]} (`{k}`) | {pct(int(sum(v)), len(v))} {ci(int(sum(v)), len(v))} | {100 * (np.mean(v) - np.mean(base)):+.1f} [{lo:+.1f}, {hi:+.1f}] [{clo:+.1f}, {chi:+.1f}] | {n10} / {n01} | {p:.3f} |")
+    L.append("")
+    if "geo" in sels:
+        v = y("wm_TGF"); g = y("geo"); p, n10, n01 = mcnemar(v, g); lo, hi = boot_diff(v, g); clo, chi = boot_diff(v, g, grp)
+        L += [f"**H2** WM TGF vs geometry/screening: {100 * (np.mean(v) - np.mean(g)):+.1f} pp [{lo:+.1f}, {hi:+.1f}] (object-clustered [{clo:+.1f}, {chi:+.1f}]), discordant {n10}/{n01}, McNemar p {p:.3f}.", ""]; summ[label]["H2"] = dict(d=100 * (np.mean(v) - np.mean(g)), ci=[lo, hi], p=p)
+    # interactions
+    Y = {k: np.array(y(k), float) for k in ARMS}; n = len(done)
+    def inter(a, b, ab):
+        f_ = lambda I: 100 * (Y[ab][I].mean() - Y[a][I].mean() - Y[b][I].mean() + Y["fixed"][I].mean()); return f_(np.arange(n)), boot_stat(f_, n)
+    L += ["**Eight-arm decomposition** (WM selection inside nested candidate sets around the universal fixed configuration):", "", "| arm | success | gain over fixed (pp) |", "|---|---|---|"]
+    for k in ARMS:
+        L.append(f"| {k} | {pct(int(Y[k].sum()), n)} | {100 * (Y[k].mean() - Y['fixed'].mean()):+.1f} |")
+    L.append("")
+    for a, b, ab in (("wm_T", "wm_G", "wm_TG"), ("wm_T", "wm_F", "wm_TF"), ("wm_G", "wm_F", "wm_GF")):
+        v, (lo, hi) = inter(a, b, ab); L.append(f"* Interaction I_{ab[3:]} = S_{ab[3:]} − S_{a[3:]} − S_{b[3:]} + S_fixed = {v:+.1f} pp [{lo:+.1f}, {hi:+.1f}] (exploratory).")
+    L.append("")
+    # strata
+    L += ["| stratum | n | " + " | ".join(sels) + " |", "|---|---|" + "---|" * len(sels)]
+    for s_ in ["pos", "yaw", "face", "pose_yaw", "pose_face"]:
+        I = [i for i, tid in enumerate(done) if Tm[tid]["strat"] == s_]
+        if I:
+            L.append(f"| {s_} | {len(I)} | " + " | ".join(f"{100 * np.mean([y(k)[i] for i in I]):.0f} %" for k in sels) + " |")
+    L.append("")
+    L += ["| object | n | " + " | ".join(sels) + " |", "|---|---|" + "---|" * len(sels)]
+    for o in sorted(set(grp)):
+        I = [i for i, g_ in enumerate(grp) if g_ == o]; L.append(f"| {o[:28]} | {len(I)} | " + " | ".join(f"{100 * np.mean([y(k)[i] for i in I]):.0f} %" for k in sels) + " |")
+    L.append(f"| macro-average over objects | {len(set(grp))} | " + " | ".join(f"{100 * np.mean([np.mean([y(k)[i] for i, g_ in enumerate(grp) if g_ == o]) for o in sorted(set(grp))]):.1f} %" for k in sels) + " |")
+    L.append("")
+    # failure taxonomy per selector
+    L += ["| selector | success | timeout | drop | object lost | acquisition fail | transport drop | workspace | invalid start | other |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for k in sels:
+        c = Counter()
+        for tid in done:
+            x = O[exec_id(tid, P[tid][k])]; r = "success" if x["success"] else ("acquisition_failed" if x["reason"] == "acquisition_failed" else x["reason"] or ("invalid_start" if x["inv"] else "timeout")); c[r] += 1
+        L.append(f"| {k} | {c['success']} | {c['timeout']} | {c['drop']} | {c['cube_lost']} | {c['acquisition_failed']} | {c['dropped_in_transport']} | {c['tcp_out_of_workspace']} | {c['invalid_start']} | {sum(c.values()) - sum(c[q] for q in ('success','timeout','drop','cube_lost','acquisition_failed','dropped_in_transport','tcp_out_of_workspace','invalid_start'))} |")
+    L.append("")
+    # selection frequencies
+    L += ["**What the WM TGF selector chose** (counts over complete tasks):", "", "| object | tools chosen | grasps chosen | fixtures chosen |", "|---|---|---|---|"]
+    for o in sorted(set(grp)):
+        C = [BYID[P[tid]["wm_TGF"]] for tid in done if Tm[tid]["asset"] == o]
+        L.append(f"| {o[:28]} | " + ", ".join(f"{TOOLN[k]} {v}" for k, v in Counter(c["tool"] for c in C).most_common()) + " | " + ", ".join(f"{k.split(':')[1]} {v}" for k, v in Counter(c["grasp_id"] for c in C).most_common()) + " | " + ", ".join(f"{k} {v}" for k, v in Counter(c["fixture"] for c in C).most_common()) + " |")
+    L.append("")
+    summ[label]["n_tasks"] = len(done)
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--sel", default="main"); ap.add_argument("--xfer", default=None); a = ap.parse_args(); summ = {}
+    try:
+        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    except Exception:
+        commit = "?"
+    L = [f"# Phase 3.4 results (generated {time.strftime('%Y-%m-%d %H:%M CET')}, commit {commit}, scripts/v34/analyze34.py)", "",
+         "End-to-end success = sustained goal (30° / 3 cm, 3 settled ticks) AND tool retained, over requested eligible task scenes; acquisition / transport failures, drops, object loss, timeouts and workspace stops are failures. Inner controller for every configuration: a1 (Phase 3.3).", ""]
+    catalog_section(L); dev_section(L, summ); test_section(L, summ, a.sel)
+    if a.xfer:
+        test_section(L, summ, a.xfer, label="transfer")
+    p = D4 / "RESULTS_34.md"; tmp = p.with_suffix(".tmp"); tmp.write_text("\n".join(L) + "\n"); os.replace(tmp, p)
+    q = RES / "summary_34.json"; tmp = q.with_suffix(".tmp"); tmp.write_text(json.dumps(summ, indent=1, default=float)); os.replace(tmp, q); print("\n".join(L[:60]))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,64 @@
+{
+ "kind": "phase34_acquisition_prior",
+ "made": "2026-11-09 23:33 CET",
+ "source": "Phase 3.3 a1 benchmark records (results/phase_3_3/eval/bench/a1/physical), 12 trials per matrix grasp on Phase 3.2 benchmark scenes (previously evaluated; disjoint from all Phase 3.4 scenes); acquisition and transport precede any manipulation and do not depend on the controller",
+ "estimator": "p_acq = (trials acquired AND transported + 1) / (trials + 2)  (Beta(1,1) prior); <=2 attempts per trial as in the executor",
+ "grasps": {
+  "043_phillips_screwdriver:127": {
+   "trials": 12,
+   "acquired_and_transported": 12,
+   "attempts": 12,
+   "attempts_ok": 12,
+   "p_acq": 0.9285714285714286
+  },
+  "043_phillips_screwdriver:014": {
+   "trials": 12,
+   "acquired_and_transported": 12,
+   "attempts": 12,
+   "attempts_ok": 12,
+   "p_acq": 0.9285714285714286
+  },
+  "048_hammer:123": {
+   "trials": 12,
+   "acquired_and_transported": 11,
+   "attempts": 13,
+   "attempts_ok": 11,
+   "p_acq": 0.8571428571428571
+  },
+  "048_hammer:068": {
+   "trials": 12,
+   "acquired_and_transported": 12,
+   "attempts": 12,
+   "attempts_ok": 12,
+   "p_acq": 0.9285714285714286
+  },
+  "033_spatula:087": {
+   "trials": 12,
+   "acquired_and_transported": 12,
+   "attempts": 12,
+   "attempts_ok": 12,
+   "p_acq": 0.9285714285714286
+  },
+  "033_spatula:009": {
+   "trials": 12,
+   "acquired_and_transported": 6,
+   "attempts": 18,
+   "attempts_ok": 6,
+   "p_acq": 0.5
+  },
+  "025_mug:037": {
+   "trials": 12,
+   "acquired_and_transported": 12,
+   "attempts": 12,
+   "attempts_ok": 12,
+   "p_acq": 0.9285714285714286
+  },
+  "025_mug:012": {
+   "trials": 12,
+   "acquired_and_transported": 12,
+   "attempts": 12,
+   "attempts_ok": 12,
+   "p_acq": 0.9285714285714286
+  }
+ }
+}
