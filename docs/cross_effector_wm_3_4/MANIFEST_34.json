@@ -1,0 +1,12960 @@
+{
+"kind": "phase34_manifest",
+"frozen": "2026-11-09 23:24 CET",
+"catalog_sha": "bef24cb1c9894cff49b5c2c36864aa63a21424040008a29fcb2b20f3523b2d9f",
+"objects": [
+"036_wood_block",
+"061_foam_brick",
+"073-a_lego_duplo",
+"BlackBlack_Nintendo_3DSXL",
+"Schleich_African_Black_Rhino",
+"COAST_GUARD_BOAT",
+"Ecoforms_Plant_Container_QP_Turquoise",
+"Great_Dinos_Triceratops_Toy"
+],
+"rules": {
+"max_fixtures": 1,
+"thin_ratio": 0.4,
+"tall_ratio": 1.8,
+"tol": {
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015
+}
+},
+"dropped": {
+"thin_upright": 0
+},
+"n": 128,
+"by_split": {
+"dev": 32,
+"test": 96
+},
+"by_stratum": {
+"dev": {
+"pos": 8,
+"yaw": 8,
+"face": 8,
+"pose_yaw": 8
+},
+"test": {
+"pos": 24,
+"yaw": 24,
+"face": 24,
+"pose_yaw": 16,
+"pose_face": 8
+}
+},
+"fixture_admissible": {
+"dev": {
+"none": 32,
+"wall_px": 25,
+"wall_my": 23
+},
+"test": {
+"none": 96,
+"wall_px": 69,
+"wall_my": 69
+}
+},
+"fixture_rejections": {
+"wall_px:goal_clearance": 32,
+"wall_my:goal_clearance": 35,
+"wall_px:corridor": 2,
+"wall_my:corridor": 1
+},
+"tasks": [
+{
+"id": "v34d_00_pos",
+"entry_k": 813,
+"asset": "036_wood_block",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 2,
+"pose_goal": null,
+"psi_deg": 69.42,
+"origin_xy": [
+-0.024437015010869062,
+-0.03884554840863365
+],
+"q_start_xyzw": [
+-0.581296996793964,
+-0.40131908875295835,
+0.40397105023646135,
+0.5812436503667493
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.022583763297401162,
+-0.10927153796707371
+],
+"goal_origin_xy": [
+-0.02272697873664546,
+-0.10927109252604428
+],
+"d_cm": 7.04,
+"band_cm": [
+6,
+10
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+5.1125759998805665e-05,
+0.0003842234954160645,
+-0.0001350300119106725
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "dev",
+"obj_i": 0
+},
+{
+"id": "v34d_01_yaw",
+"entry_k": 815,
+"asset": "036_wood_block",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 3,
+"pose_goal": 3,
+"psi_deg": 169.7,
+"origin_xy": [
+-0.1549528870082784,
+-0.041194800704005066
+],
+"q_start_xyzw": [
+-0.7049292832194729,
+0.05617052253989733,
+0.07077015676677477,
+-0.7034992274114317
+],
+"q_goal_xyzw": [
+-0.4843196030416039,
+-0.5152814221882526,
+-0.5050425421494843,
+-0.4948248262531514
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.1549528870082784,
+-0.041194800704005066
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 102.66,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+5.1125759998805665e-05,
+0.0003842234954160645,
+-0.0001350300119106725
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.03392647108445733,
+-0.0468711655155532,
+0.046455217733439566
+],
+"half": [
+0.15,
+0.01,
+0.046455217733439566
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0466
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.15772313871246144,
+-0.17242290627580587,
+0.046455217733439566
+],
+"half": [
+0.15,
+0.01,
+0.046455217733439566
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "dev",
+"obj_i": 0
+},
+{
+"id": "v34d_02_face",
+"entry_k": 41,
+"asset": "036_wood_block",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 2,
+"pose_goal": 3,
+"psi_deg": 116.209,
+"origin_xy": [
+-0.02569072624031593,
+0.0930165570724715
+],
+"q_start_xyzw": [
+-0.3741632921061488,
+-0.5991369128333485,
+0.6015496835913609,
+0.3730613470891176
+],
+"q_goal_xyzw": [
+0.6800698579909362,
+0.1938695700591323,
+0.1796915291193166,
+0.6838351646559548
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.02569072624031593,
+0.0930165570724715
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 179.15,
+"axis_tilt_deg": 89.5,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+5.1125759998805665e-05,
+0.0003842234954160645,
+-0.0001350300119106725
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.10770231863253452,
+0.08882598417985389,
+0.04642122509203571
+],
+"half": [
+0.15,
+0.01,
+0.04642122509203571
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.030401969155501023,
+-0.03444347301929729,
+0.04642122509203571
+],
+"half": [
+0.15,
+0.01,
+0.04642122509203571
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0305
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "dev",
+"obj_i": 0
+},
+{
+"id": "v34d_03_pose_yaw",
+"entry_k": 306,
+"asset": "036_wood_block",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 3,
+"pose_goal": 3,
+"psi_deg": -19.161,
+"origin_xy": [
+-0.18179122405019327,
+-0.08268973052989571
+],
+"q_start_xyzw": [
+0.1104587471567542,
+0.6984835625261953,
+0.6959299523593698,
+0.12490428121709997
+],
+"q_goal_xyzw": [
+0.7024055660633775,
+0.08189531553093429,
+0.06729611536987787,
+0.7038400463979009
+],
+"p_goal_xy": [
+-0.1638515747828436,
+-0.004315327361788948
+],
+"goal_origin_xy": [
+-0.1638810254913479,
+-0.00445968862551936
+],
+"d_cm": 8.05,
+"band_cm": [
+6,
+10
+],
+"rot": {
+"rot_deg": 148.73,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {
+"workspace": 1
+},
+"attempts": 2,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+5.1125759998805665e-05,
+0.0003842234954160645,
+-0.0001350300119106725
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.17817965368436092,
+-0.2157281410878678,
+0.046455217733439566
+],
+"half": [
+0.15,
+0.01,
+0.046455217733439566
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "dev",
+"obj_i": 0
+},
+{
+"id": "v34t_000_pos",
+"entry_k": 203,
+"asset": "036_wood_block",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 2,
+"pose_goal": null,
+"psi_deg": 149.413,
+"origin_xy": [
+-0.07978376694424823,
+0.022574843842904035
+],
+"q_start_xyzw": [
+-0.18738259457778794,
+-0.6810660560683398,
+0.6830634043999269,
+0.18563721633981584
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.06734102743901273,
+0.111916456285173
+],
+"goal_origin_xy": [
+-0.06736635433596945,
+0.11177549739490285
+],
+"d_cm": 9.01,
+"band_cm": [
+6,
+10
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+5.1125759998805665e-05,
+0.0003842234954160645,
+-0.0001350300119106725
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.08143100425093638,
+-0.109065564186692,
+0.04642122509203573
+],
+"half": [
+0.15,
+0.01,
+0.04642122509203573
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 0
+},
+{
+"id": "v34t_001_pos",
+"entry_k": 439,
+"asset": "036_wood_block",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 3,
+"pose_goal": null,
+"psi_deg": 20.283,
+"origin_xy": [
+-0.1752086213600076,
+0.0797316373175834
+],
+"q_start_xyzw": [
+-0.1317334745520088,
+0.6947853723454317,
+0.697256397868566,
+-0.11727358478628987
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.22959912409911945,
+0.1849094194337077
+],
+"goal_origin_xy": [
+-0.2295904915625587,
+0.18505650103694132
+],
+"d_cm": 11.85,
+"band_cm": [
+10,
+14
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+5.1125759998805665e-05,
+0.0003842234954160645,
+-0.0001350300119106725
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.0764778126403186,
+0.08602783911520274,
+0.04645521773343955
+],
+"half": [
+0.15,
+0.01,
+0.04645521773343955
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.17571186573599784,
+-0.05425894565618154,
+0.04645521773343955
+],
+"half": [
+0.15,
+0.01,
+0.04645521773343955
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 0
+},
+{
+"id": "v34t_002_pos",
+"entry_k": 26,
+"asset": "036_wood_block",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 1,
+"pose_goal": null,
+"psi_deg": -161.041,
+"origin_xy": [
+-0.14352526252939732,
+0.01982385828628605
+],
+"q_start_xyzw": [
+-0.4073170141288061,
+-0.5782364227537974,
+0.41431365145675264,
+-0.5727824086148757
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.017312994029447054,
+-0.0915626159402129
+],
+"goal_origin_xy": [
+-0.017631859077880868,
+-0.09181496228111036
+],
+"d_cm": 16.83,
+"band_cm": [
+14,
+18
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {
+"workspace": 1
+},
+"attempts": 2,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+5.1125759998805665e-05,
+0.0003842234954160645,
+-0.0001350300119106725
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 0
+},
+{
+"id": "v34t_003_yaw",
+"entry_k": 185,
+"asset": "036_wood_block",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": 128.108,
+"origin_xy": [
+-0.08981587217020486,
+0.07344414561152335
+],
+"q_start_xyzw": [
+-0.24031932566874725,
+0.6655245481248315,
+-0.22133201148501833,
+-0.6710706656123132
+],
+"q_goal_xyzw": [
+0.3711095749729447,
+0.6024566256669794,
+0.38727241205877017,
+-0.5910531079450809
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.08981587217020486,
+0.07344414561152335
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 102.97,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+5.1125759998805665e-05,
+0.0003842234954160645,
+-0.0001350300119106725
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.03925763470397403,
+0.06867640453527186,
+0.04708579024980865
+],
+"half": [
+0.15,
+0.01,
+0.04708579024980865
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.09380102395846045,
+-0.05550902103460245,
+0.04708579024980865
+],
+"half": [
+0.15,
+0.01,
+0.04708579024980865
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0201
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 0
+},
+{
+"id": "v34t_004_yaw",
+"entry_k": 462,
+"asset": "036_wood_block",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": -102.105,
+"origin_xy": [
+-0.13634709480757307,
+-0.124856478742077
+],
+"q_start_xyzw": [
+0.7046144156995953,
+-0.06476748902775592,
+0.7015802339440409,
+0.08431413222219836
+],
+"q_goal_xyzw": [
+0.18909811475044547,
+0.6818491075336757,
+0.20779305826361189,
+-0.6753856250252981
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.13634709480757307,
+-0.124856478742077
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 159.5,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+5.1125759998805665e-05,
+0.0003842234954160645,
+-0.0001350300119106725
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.005354081242932782,
+-0.12486770438946528,
+0.04708579024980865
+],
+"half": [
+0.15,
+0.01,
+0.04708579024980865
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.1301331859145772,
+-0.23435119482569086,
+0.04708579024980865
+],
+"half": [
+0.15,
+0.01,
+0.04708579024980865
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0325
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 0
+},
+{
+"id": "v34t_005_yaw",
+"entry_k": 688,
+"asset": "036_wood_block",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 5,
+"pose_goal": 5,
+"psi_deg": -98.068,
+"origin_xy": [
+-0.16503784299252913,
+-0.14759046824804617
+],
+"q_start_xyzw": [
+0.0038819611013228275,
+0.0009995672633373958,
+0.9238252284137002,
+0.3827935195241276
+],
+"q_goal_xyzw": [
+0.00040287518480771174,
+0.003988288892693897,
+0.6783414934849966,
+-0.7347358365153004
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.16503784299252913,
+-0.14759046824804617
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 139.58,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+5.1125759998805665e-05,
+0.0003842234954160645,
+-0.0001350300119106725
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.0836332850890679,
+-0.14784077708543214,
+0.05
+],
+"half": [
+0.12403570186873991,
+0.01,
+0.05
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.16285225312749047,
+-0.2298653989576395,
+0.05
+],
+"half": [
+0.12403570186873991,
+0.01,
+0.05
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 0
+},
+{
+"id": "v34t_006_face",
+"entry_k": 773,
+"asset": "036_wood_block",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 5,
+"pose_goal": 3,
+"psi_deg": 98.048,
+"origin_xy": [
+-0.15313876635928184,
+0.03303935573355085
+],
+"q_start_xyzw": [
+-0.0015338399293805059,
+0.003703524237419995,
+0.2495201022328448,
+-0.9683613219377386
+],
+"q_goal_xyzw": [
+0.11238258121680109,
+0.6981766090193613,
+0.6955832125233413,
+0.12682102551621074
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.15313876635928184,
+0.03303935573355085
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 173.9,
+"axis_tilt_deg": 45.0,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+5.1125759998805665e-05,
+0.0003842234954160645,
+-0.0001350300119106725
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.05942541920990045,
+0.03267316178896129,
+0.05
+],
+"half": [
+0.11975607068592764,
+0.01,
+0.05
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0232
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.15530795043795725,
+-0.09603571604727865,
+0.05
+],
+"half": [
+0.11975607068592764,
+0.01,
+0.05
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0598
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 0
+},
+{
+"id": "v34t_007_face",
+"entry_k": 434,
+"asset": "036_wood_block",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 0,
+"pose_goal": 1,
+"psi_deg": 68.258,
+"origin_xy": [
+-0.04211989615995501,
+0.03753195471569132
+],
+"q_start_xyzw": [
+0.1237281449997883,
+0.6966833201545406,
+0.14295082123871164,
+-0.6920178901304036
+],
+"q_goal_xyzw": [
+0.6549247608397537,
+-0.2670918722778844,
+-0.651180881486586,
+-0.27513441985407544
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.04211989615995501,
+0.03753195471569132
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 179.11,
+"axis_tilt_deg": 90.0,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+5.1125759998805665e-05,
+0.0003842234954160645,
+-0.0001350300119106725
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.09158746191151157,
+0.038583303382919286,
+0.047085790249808676
+],
+"half": [
+0.15,
+0.01,
+0.047085790249808676
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.04824422924409817,
+-0.08415360185144821,
+0.047085790249808676
+],
+"half": [
+0.15,
+0.01,
+0.047085790249808676
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0317
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 0
+},
+{
+"id": "v34t_008_face",
+"entry_k": 133,
+"asset": "036_wood_block",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 1,
+"pose_goal": 2,
+"psi_deg": -129.044,
+"origin_xy": [
+-0.10708088936200973,
+0.014158963927210999
+],
+"q_start_xyzw": [
+-0.23217082348582715,
+-0.6681027011768679,
+0.24039967292741413,
+-0.6647883021372128
+],
+"q_goal_xyzw": [
+-0.057738632754640834,
+-0.7040095594285715,
+0.7056483145342539,
+0.05565291291370342
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.10708088936200973,
+0.014158963927210999
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 103.89,
+"axis_tilt_deg": 63.0,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+5.1125759998805665e-05,
+0.0003842234954160645,
+-0.0001350300119106725
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.02151275741288547,
+0.009304291239119123,
+0.0469546184758238
+],
+"half": [
+0.15,
+0.01,
+0.0469546184758238
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.1031882040345673,
+-0.11078787793527967,
+0.0469546184758238
+],
+"half": [
+0.15,
+0.01,
+0.0469546184758238
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0156
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 0
+},
+{
+"id": "v34t_009_pose_yaw",
+"entry_k": 973,
+"asset": "036_wood_block",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 1,
+"pose_goal": 1,
+"psi_deg": 176.024,
+"origin_xy": [
+-0.1737676346974415,
+0.0680638451170984
+],
+"q_start_xyzw": [
+0.5141466751871989,
+0.4857136059365263,
+-0.5199193151657927,
+0.4789774474018781
+],
+"q_goal_xyzw": [
+0.705216644281711,
+-0.054166366187486166,
+-0.7041097099085071,
+-0.062968292136947
+],
+"p_goal_xy": [
+-0.15135571595263514,
+-0.0019676379825631397
+],
+"goal_origin_xy": [
+-0.15142560134471983,
+-0.0015670513791298665
+],
+"d_cm": 7.35,
+"band_cm": [
+6,
+10
+],
+"rot": {
+"rot_deg": 95.53,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+5.1125759998805665e-05,
+0.0003842234954160645,
+-0.0001350300119106725
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 0
+},
+{
+"id": "v34t_010_pose_yaw",
+"entry_k": 723,
+"asset": "036_wood_block",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": -138.238,
+"origin_xy": [
+-0.16942560259742892,
+0.09882269659764539
+],
+"q_start_xyzw": [
+0.6497894035643018,
+-0.2800893312180805,
+0.6408430091602486,
+0.2977313137105248
+],
+"q_goal_xyzw": [
+0.1412392489578672,
+-0.6933453518993694,
+0.12164825750558274,
+0.6960785867983678
+],
+"p_goal_xy": [
+-0.10184542292005094,
+-0.05615767566728951
+],
+"goal_origin_xy": [
+-0.1018312557428783,
+-0.05656317174181242
+],
+"d_cm": 16.91,
+"band_cm": [
+14,
+18
+],
+"rot": {
+"rot_deg": 110.34,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {
+"workspace": 1
+},
+"attempts": 2,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+5.1125759998805665e-05,
+0.0003842234954160645,
+-0.0001350300119106725
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 0
+},
+{
+"id": "v34t_011_pose_face",
+"entry_k": 825,
+"asset": "036_wood_block",
+"tool": null,
+"family": "repose",
+"stratum": "face",
+"pose_start": 3,
+"pose_goal": 0,
+"psi_deg": 95.701,
+"origin_xy": [
+-0.11298211916569237,
+-0.11669013909221305
+],
+"q_start_xyzw": [
+-0.5291808732586785,
+0.46909276835174873,
+0.4798920013785766,
+-0.5192525831135935
+],
+"q_goal_xyzw": [
+-0.0898053957315031,
+0.7018627311263584,
+-0.0700663344283909,
+-0.7031460775209702
+],
+"p_goal_xy": [
+-0.0777901946957978,
+0.05144055772174896
+],
+"goal_origin_xy": [
+-0.07783573177601501,
+0.05103737767550681
+],
+"d_cm": 17.18,
+"band_cm": [
+14,
+18
+],
+"rot": {
+"rot_deg": 89.81,
+"axis_tilt_deg": 86.4,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+5.1125759998805665e-05,
+0.0003842234954160645,
+-0.0001350300119106725
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.11920219284896376,
+-0.19323806667471397,
+0.04645521773343955
+],
+"half": [
+0.15,
+0.01,
+0.04645521773343955
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pose_face",
+"rep": 0,
+"split": "test",
+"obj_i": 0
+},
+{
+"id": "v34d_10_yaw",
+"entry_k": 226,
+"asset": "061_foam_brick",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 1,
+"pose_goal": 1,
+"psi_deg": 176.867,
+"origin_xy": [
+-0.024796046477639,
+0.074266839715982
+],
+"q_start_xyzw": [
+0.5887510771231032,
+0.8082281731457355,
+-0.0099085694078806,
+0.006419468216470361
+],
+"q_goal_xyzw": [
+0.9881141836441408,
+0.15326764420901204,
+-0.011540834290763536,
+-0.0024896714173153387
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.024796046477639,
+0.074266839715982
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 90.22,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00025582706315635696,
+-5.070656105626036e-05,
+-9.794602753236689e-05
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.040107823113653115,
+0.07216229421261422,
+0.026413444085835146
+],
+"half": [
+0.08917476559509302,
+0.01,
+0.026413444085835146
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.02223699932933569,
+0.013409690730395336,
+0.026413444085835146
+],
+"half": [
+0.08917476559509302,
+0.01,
+0.026413444085835146
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0143
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "dev",
+"obj_i": 1
+},
+{
+"id": "v34d_11_face",
+"entry_k": 363,
+"asset": "061_foam_brick",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 2,
+"pose_goal": 5,
+"psi_deg": -164.242,
+"origin_xy": [
+-0.04829572581363806,
+-0.06468560350488219
+],
+"q_start_xyzw": [
+1.5197060713311591e-05,
+2.1644044068438885e-05,
+-0.6315908430813599,
+0.7753018807125143
+],
+"q_goal_xyzw": [
+-0.6905889788439012,
+0.10701847550747848,
+0.1266166465956871,
+-0.7039901512125406
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.04829572581363806,
+-0.06468560350488219
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 102.52,
+"axis_tilt_deg": 63.6,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00025582706315635696,
+-5.070656105626036e-05,
+-9.794602753236689e-05
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.01366746054439099,
+-0.06158862270971085,
+0.026036413374652727
+],
+"half": [
+0.08530748959862683,
+0.01,
+0.026036413374652727
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.04710896434156997,
+-0.1174632243634606,
+0.026036413374652727
+],
+"half": [
+0.08530748959862683,
+0.01,
+0.026036413374652727
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "dev",
+"obj_i": 1
+},
+{
+"id": "v34d_12_pose_yaw",
+"entry_k": 185,
+"asset": "061_foam_brick",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 1,
+"pose_goal": 1,
+"psi_deg": -158.708,
+"origin_xy": [
+-0.08059345184826099,
+-0.047549632618389334
+],
+"q_start_xyzw": [
+-0.40445064611176085,
+-0.9144836168788844,
+0.00832632086469782,
+-0.008370286778310414
+],
+"q_goal_xyzw": [
+-0.9661237487341059,
+0.25780906270351595,
+0.009559768992920466,
+0.006928213095384469
+],
+"p_goal_xy": [
+-0.17173063466956062,
+0.020223899368662333
+],
+"goal_origin_xy": [
+-0.17153558730612695,
+0.02005432555290597
+],
+"d_cm": 11.38,
+"band_cm": [
+10,
+14
+],
+"rot": {
+"rot_deg": 162.17,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {
+"workspace": 1
+},
+"attempts": 2,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00025582706315635696,
+-5.070656105626036e-05,
+-9.794602753236689e-05
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.014478787235475313,
+-0.048407616793954965,
+0.02641344408583514
+],
+"half": [
+0.09127706607904462,
+0.01,
+0.02641344408583514
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.07739318666589502,
+-0.11284388031081627,
+0.02641344408583514
+],
+"half": [
+0.09127706607904462,
+0.01,
+0.02641344408583514
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "dev",
+"obj_i": 1
+},
+{
+"id": "v34d_13_pos",
+"entry_k": 265,
+"asset": "061_foam_brick",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 0,
+"pose_goal": null,
+"psi_deg": -2.407,
+"origin_xy": [
+-0.046801305346847594,
+0.04675446106991399
+],
+"q_start_xyzw": [
+0.510373971382644,
+0.48937933205995965,
+0.5104093682835809,
+-0.4893961130372942
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.013285719905766616,
+0.10397062384550963
+],
+"goal_origin_xy": [
+-0.01323094952783934,
+0.10406634060051054
+],
+"d_cm": 6.64,
+"band_cm": [
+6,
+10
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {
+"workspace": 1
+},
+"attempts": 2,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00025582706315635696,
+-5.070656105626036e-05,
+-9.794602753236689e-05
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.04502330455583101,
+-0.000858390684642843,
+0.02652549288796698
+],
+"half": [
+0.07821515446443142,
+0.01,
+0.02652549288796698
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "dev",
+"obj_i": 1
+},
+{
+"id": "v34t_100_pos",
+"entry_k": 595,
+"asset": "061_foam_brick",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 1,
+"pose_goal": null,
+"psi_deg": 74.903,
+"origin_xy": [
+-0.1741386117373401,
+-0.07131614138039333
+],
+"q_start_xyzw": [
+0.9986078667995064,
+0.05140952291401085,
+-0.011225703086389933,
+-0.0036568989744421316
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.23213638007085105,
+-0.10237157602224037
+],
+"goal_origin_xy": [
+-0.23187900036842193,
+-0.10239512260904403
+],
+"d_cm": 6.56,
+"band_cm": [
+6,
+10
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00025582706315635696,
+-5.070656105626036e-05,
+-9.794602753236689e-05
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.12438091384588225,
+-0.07338337044055412,
+0.026413444085835142
+],
+"half": [
+0.08244042066423923,
+0.01,
+0.026413444085835142
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 1
+},
+{
+"id": "v34t_101_pos",
+"entry_k": 891,
+"asset": "061_foam_brick",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 2,
+"pose_goal": null,
+"psi_deg": -16.657,
+"origin_xy": [
+-0.10997176334605688,
+-0.03342038415684406
+],
+"q_start_xyzw": [
+-1.6542061967149113e-05,
+2.063432780188398e-05,
+0.5682003163134707,
+0.8228902720544561
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.049722234729218086,
+-0.145166940830787
+],
+"goal_origin_xy": [
+-0.04967901191425365,
+-0.14490973835971155
+],
+"d_cm": 12.67,
+"band_cm": [
+10,
+14
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00025582706315635696,
+-5.070656105626036e-05,
+-9.794602753236689e-05
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 1
+},
+{
+"id": "v34t_102_pos",
+"entry_k": 905,
+"asset": "061_foam_brick",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 2,
+"pose_goal": null,
+"psi_deg": 111.573,
+"origin_xy": [
+-0.02375154676886032,
+0.09039835194988585
+],
+"q_start_xyzw": [
+-2.5785865692283054e-05,
+-5.8740470257006655e-06,
+0.9883892982610705,
+-0.151942733895285
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.16699778702721482,
+0.01823251516768201
+],
+"goal_origin_xy": [
+-0.16722657647862296,
+0.01810730849938863
+],
+"d_cm": 16.07,
+"band_cm": [
+14,
+18
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {
+"workspace": 1
+},
+"attempts": 2,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00025582706315635696,
+-5.070656105626036e-05,
+-9.794602753236689e-05
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.03294744224487205,
+0.08953143058708182,
+0.026036413374652727
+],
+"half": [
+0.0881632995848032,
+0.01,
+0.026036413374652727
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.02055027511716324,
+-0.0413095482617907,
+0.026036413374652727
+],
+"half": [
+0.0881632995848032,
+0.01,
+0.026036413374652727
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0783
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 1
+},
+{
+"id": "v34t_103_yaw",
+"entry_k": 880,
+"asset": "061_foam_brick",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 2,
+"pose_goal": 2,
+"psi_deg": -116.867,
+"origin_xy": [
+-0.1324433621183739,
+0.09018461657594332
+],
+"q_start_xyzw": [
+5.221280800646285e-06,
+2.5925923797647126e-05,
+-0.2669042393849621,
+0.9637230547719192
+],
+"q_goal_xyzw": [
+-2.3857496930950638e-05,
+1.1412061082481299e-05,
+0.8690004956966771,
+0.4948112142822899
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.1324433621183739,
+0.09018461657594332
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 151.65,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00025582706315635696,
+-5.070656105626036e-05,
+-9.794602753236689e-05
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.07017752293020225,
+0.09315510629323327,
+0.026036413374652727
+],
+"half": [
+0.09237484216274061,
+0.01,
+0.026036413374652727
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.011
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.13391844980279136,
+0.024377047243501135,
+0.026036413374652727
+],
+"half": [
+0.09237484216274061,
+0.01,
+0.026036413374652727
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 1
+},
+{
+"id": "v34t_104_yaw",
+"entry_k": 979,
+"asset": "061_foam_brick",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 4,
+"pose_goal": 4,
+"psi_deg": -93.038,
+"origin_xy": [
+-0.11772462216637022,
+0.007925742233685584
+],
+"q_start_xyzw": [
+0.48761457762624605,
+-0.5228394340179597,
+0.503311810125466,
+-0.4853330523572285
+],
+"q_goal_xyzw": [
+-0.4480928200194702,
+-0.5570833642506672,
+0.552044965078312,
+0.42908892604429055
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.11772462216637022,
+0.007925742233685584
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 163.63,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00025582706315635696,
+-5.070656105626036e-05,
+-9.794602753236689e-05
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.06960903914089182,
+0.010757525147773376,
+0.039139822880487174
+],
+"half": [
+0.05630697802560823,
+0.01,
+0.039139822880487174
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.11782516471339552,
+-0.039971430891389714,
+0.039139822880487174
+],
+"half": [
+0.05630697802560823,
+0.01,
+0.039139822880487174
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 1
+},
+{
+"id": "v34t_105_yaw",
+"entry_k": 956,
+"asset": "061_foam_brick",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 4,
+"pose_goal": 4,
+"psi_deg": 138.867,
+"origin_xy": [
+-0.09167978723507936,
+0.052280589039328335
+],
+"q_start_xyzw": [
+0.25671771339250943,
+0.6672518757623422,
+-0.6566545245449169,
+-0.24015783417753953
+],
+"q_goal_xyzw": [
+0.7003770173008238,
+0.143530776193276,
+-0.15176430777529895,
+-0.6825236587896728
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.09167978723507936,
+0.052280589039328335
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 114.75,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00025582706315635696,
+-5.070656105626036e-05,
+-9.794602753236689e-05
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.0344808808428061,
+0.05061262763039051,
+0.03913982288048719
+],
+"half": [
+0.07359511515297809,
+0.01,
+0.03913982288048719
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.08938915238539774,
+-0.0040463523201787616,
+0.03913982288048719
+],
+"half": [
+0.07359511515297809,
+0.01,
+0.03913982288048719
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 1
+},
+{
+"id": "v34t_106_face",
+"entry_k": 207,
+"asset": "061_foam_brick",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 4,
+"pose_goal": 1,
+"psi_deg": 116.688,
+"origin_xy": [
+-0.08195790465926446,
+-0.12285442527364498
+],
+"q_start_xyzw": [
+0.3802650009265217,
+0.6054152121876318,
+-0.5982009006733439,
+-0.3619760107462337
+],
+"q_goal_xyzw": [
+0.5215128919106321,
+-0.8531617163534218,
+-0.002140503744289828,
+-0.011610665941871793
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.08195790465926446,
+-0.12285442527364498
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 143.55,
+"axis_tilt_deg": 47.1,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {
+"congruent": 1
+},
+"attempts": 2,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00025582706315635696,
+-5.070656105626036e-05,
+-9.794602753236689e-05
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.019448937174078897,
+-0.12526369090066333,
+0.039139822880487174
+],
+"half": [
+0.06986939557873793,
+0.01,
+0.039139822880487174
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0172
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.08046641466105803,
+-0.17868063654262928,
+0.039139822880487174
+],
+"half": [
+0.06986939557873793,
+0.01,
+0.039139822880487174
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.011
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 1
+},
+{
+"id": "v34t_107_face",
+"entry_k": 590,
+"asset": "061_foam_brick",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 2,
+"pose_goal": 1,
+"psi_deg": -71.182,
+"origin_xy": [
+-0.14340498756556566,
+0.10997425626080168
+],
+"q_start_xyzw": [
+-5.252597803069825e-06,
+2.5919597108747453e-05,
+0.12814332319487423,
+0.9917556594349027
+],
+"q_goal_xyzw": [
+0.9981537464510213,
+-0.05957943542781763,
+-0.010751268610786268,
+-0.004878477544458139
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.14340498756556566,
+0.10997425626080168
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 179.29,
+"axis_tilt_deg": 89.4,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00025582706315635696,
+-5.070656105626036e-05,
+-9.794602753236689e-05
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.08898885662224416,
+0.11099401401800515,
+0.026036413374652727
+],
+"half": [
+0.08692188384849592,
+0.01,
+0.026036413374652727
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.14656090057987206,
+0.04583544469834337,
+0.026036413374652727
+],
+"half": [
+0.08692188384849592,
+0.01,
+0.026036413374652727
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 1
+},
+{
+"id": "v34t_108_face",
+"entry_k": 634,
+"asset": "061_foam_brick",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 2,
+"pose_goal": 0,
+"psi_deg": 114.391,
+"origin_xy": [
+-0.1878767922040789,
+0.09596568625974469
+],
+"q_start_xyzw": [
+-2.5633627629138118e-05,
+-6.506337874049433e-06,
+0.9843542083483166,
+-0.17620099831596786
+],
+"q_goal_xyzw": [
+0.6661561385195294,
+-0.2370858925054244,
+0.6661869977704065,
+0.23711002232994802
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.1878767922040789,
+0.09596568625974469
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 104.25,
+"axis_tilt_deg": 63.6,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00025582706315635696,
+-5.070656105626036e-05,
+-9.794602753236689e-05
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.12736114729570458,
+0.09525720236024539,
+0.026036413374652727
+],
+"half": [
+0.08922254679366316,
+0.01,
+0.026036413374652727
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0125
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.18463677007430954,
+0.03200423771452138,
+0.026036413374652727
+],
+"half": [
+0.08922254679366316,
+0.01,
+0.026036413374652727
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 1
+},
+{
+"id": "v34t_109_pose_yaw",
+"entry_k": 300,
+"asset": "061_foam_brick",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": 103.422,
+"origin_xy": [
+-0.17915873026212656,
+0.045183732084774664
+],
+"q_start_xyzw": [
+-0.08263795174312427,
+0.7022426149444685,
+-0.08262999403778948,
+-0.7022809713875002
+],
+"q_goal_xyzw": [
+-0.6310960137325382,
+0.3188911142745186,
+-0.6311235973068484,
+-0.31891892952617135
+],
+"p_goal_xy": [
+-0.23034320610151462,
+0.0013244573919194609
+],
+"goal_origin_xy": [
+-0.23032593068705343,
+0.0012155397554164903
+],
+"d_cm": 6.75,
+"band_cm": [
+6,
+10
+],
+"rot": {
+"rot_deg": 112.96,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00025582706315635696,
+-5.070656105626036e-05,
+-9.794602753236689e-05
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.12527543759658077,
+0.046972476461069924,
+0.026525492887966975
+],
+"half": [
+0.08776673539771732,
+0.01,
+0.026525492887966975
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 1
+},
+{
+"id": "v34t_110_pose_yaw",
+"entry_k": 567,
+"asset": "061_foam_brick",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": 85.84,
+"origin_xy": [
+-0.09084993213001669,
+0.05706783158507686
+],
+"q_start_xyzw": [
+0.02565592226848834,
+0.7066225972645492,
+0.02566964847182368,
+-0.706659286951632
+],
+"q_goal_xyzw": [
+-0.5177364713903365,
+0.48158350003361533,
+-0.5177552470961165,
+-0.48161788047382054
+],
+"p_goal_xy": [
+-0.1468805505712388,
+-0.09420873824670009
+],
+"goal_origin_xy": [
+-0.14692404521609928,
+-0.09431007781130671
+],
+"d_cm": 16.13,
+"band_cm": [
+14,
+18
+],
+"rot": {
+"rot_deg": 98.3,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00025582706315635696,
+-5.070656105626036e-05,
+-9.794602753236689e-05
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.042118789306673926,
+0.05883623578630479,
+0.026525492887966982
+],
+"half": [
+0.0793051103228822,
+0.01,
+0.026525492887966982
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 1
+},
+{
+"id": "v34t_111_pose_face",
+"entry_k": 406,
+"asset": "061_foam_brick",
+"tool": null,
+"family": "repose",
+"stratum": "face",
+"pose_start": 1,
+"pose_goal": 0,
+"psi_deg": -44.865,
+"origin_xy": [
+-0.17406882595075376,
+0.06194355018604586
+],
+"q_start_xyzw": [
+0.5455199695190809,
+-0.8380146618860602,
+-0.0024692130191978252,
+-0.011545228752990749
+],
+"q_goal_xyzw": [
+0.026811652800965702,
+0.7065796887729116,
+0.026825438996264106,
+-0.706616355960088
+],
+"p_goal_xy": [
+-0.17676002673597827,
+-0.10033917790585757
+],
+"goal_origin_xy": [
+-0.17685383436805333,
+-0.10028119842974172
+],
+"d_cm": 16.25,
+"band_cm": [
+14,
+18
+],
+"rot": {
+"rot_deg": 110.58,
+"axis_tilt_deg": 60.4,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {
+"workspace": 2
+},
+"attempts": 3,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-0.00025582706315635696,
+-5.070656105626036e-05,
+-9.794602753236689e-05
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "corridor"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_face",
+"rep": 0,
+"split": "test",
+"obj_i": 1
+},
+{
+"id": "v34d_20_face",
+"entry_k": 376,
+"asset": "073-a_lego_duplo",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 0,
+"pose_goal": 3,
+"psi_deg": -176.465,
+"origin_xy": [
+-0.13480273939310472,
+-0.06624132980968196
+],
+"q_start_xyzw": [
+0.030845203093275916,
+-0.9995241735176467,
+0.0,
+0.0
+],
+"q_goal_xyzw": [
+-0.03625753940797501,
+0.7061766003175687,
+0.7061766003175687,
+-0.03625753940797501
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.13480273939310472,
+-0.06624132980968196
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 90.02,
+"axis_tilt_deg": 88.8,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+1.4787596378462142e-05,
+3.653116497837883e-06,
+-0.0017666599984562006
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.08121600697795682,
+-0.06688133932058198,
+0.015
+],
+"half": [
+0.06717348458495329,
+0.01,
+0.015
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.1358899349940216,
+-0.10450053909410914,
+0.015
+],
+"half": [
+0.06717348458495329,
+0.01,
+0.015
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "dev",
+"obj_i": 2
+},
+{
+"id": "v34d_21_pose_yaw",
+"entry_k": 776,
+"asset": "073-a_lego_duplo",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 2,
+"pose_goal": 2,
+"psi_deg": 15.792,
+"origin_xy": [
+-0.11541255098543256,
+-0.015528111042192871
+],
+"q_start_xyzw": [
+0.7004030229458937,
+0.09713704467531413,
+-0.09713704467531413,
+-0.7004030229458937
+],
+"q_goal_xyzw": [
+0.401650453142002,
+0.581959546266598,
+-0.581959546266598,
+-0.401650453142002
+],
+"p_goal_xy": [
+-0.034309374209694266,
+0.13219989920946784
+],
+"goal_origin_xy": [
+-0.035955915864092546,
+0.13155942531969303
+],
+"d_cm": 16.98,
+"band_cm": [
+14,
+18
+],
+"rot": {
+"rot_deg": 94.98,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+1.4787596378462142e-05,
+3.653116497837883e-06,
+-0.0017666599984562006
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.002762692913631487,
+-0.016058484154066393,
+0.016367979347705845
+],
+"half": [
+0.06352350078104227,
+0.01,
+0.016367979347705845
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0737
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.11409385376356859,
+-0.05601273386625513,
+0.016367979347705845
+],
+"half": [
+0.06352350078104227,
+0.01,
+0.016367979347705845
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "dev",
+"obj_i": 2
+},
+{
+"id": "v34d_22_pos",
+"entry_k": 551,
+"asset": "073-a_lego_duplo",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 1,
+"pose_goal": null,
+"psi_deg": 51.344,
+"origin_xy": [
+-0.060235352790980135,
+-0.13639908891258642
+],
+"q_start_xyzw": [
+0.0,
+0.0,
+0.43321749750219396,
+0.9012894096004549
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.034567248863947644,
+0.021214490122676267
+],
+"goal_origin_xy": [
+-0.03457363311463993,
+0.021200660458548126
+],
+"d_cm": 15.97,
+"band_cm": [
+14,
+18
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+1.4787596378462142e-05,
+3.653116497837883e-06,
+-0.0017666599984562006
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.01380393654923863,
+-0.13587802985166397,
+0.015
+],
+"half": [
+0.07011322736035264,
+0.01,
+0.015
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0317
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.05908639504426963,
+-0.19145601968021148,
+0.015
+],
+"half": [
+0.07011322736035264,
+0.01,
+0.015
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "dev",
+"obj_i": 2
+},
+{
+"id": "v34d_23_yaw",
+"entry_k": 327,
+"asset": "073-a_lego_duplo",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 2,
+"pose_goal": 2,
+"psi_deg": 154.416,
+"origin_xy": [
+-0.17892976119010492,
+-0.10787064727132856
+],
+"q_start_xyzw": [
+0.15656427752660437,
+0.6895561086688831,
+-0.6895561086688831,
+-0.15656427752660437
+],
+"q_goal_xyzw": [
+0.7053155615513095,
+-0.050298694153637254,
+0.050298694153637254,
+-0.7053155615513095
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.17892976119010492,
+-0.10787064727132856
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 162.57,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+1.4787596378462142e-05,
+3.653116497837883e-06,
+-0.0017666599984562006
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.12469151980230593,
+-0.10660100573365489,
+0.016367979347705845
+],
+"half": [
+0.060675787648149404,
+0.01,
+0.016367979347705845
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.17956872000455523,
+-0.14416733520008307,
+0.016367979347705845
+],
+"half": [
+0.060675787648149404,
+0.01,
+0.016367979347705845
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "dev",
+"obj_i": 2
+},
+{
+"id": "v34t_200_pos",
+"entry_k": 252,
+"asset": "073-a_lego_duplo",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 1,
+"pose_goal": null,
+"psi_deg": -93.136,
+"origin_xy": [
+-0.09660109883759772,
+-0.15778352197592946
+],
+"q_start_xyzw": [
+0.0,
+0.0,
+-0.7261895369174246,
+0.687494550139604
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.14837680166866396,
+-0.07522703159806014
+],
+"goal_origin_xy": [
+-0.14837964039704366,
+-0.0752120663086214
+],
+"d_cm": 9.75,
+"band_cm": [
+6,
+10
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+1.4787596378462142e-05,
+3.653116497837883e-06,
+-0.0017666599984562006
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.058552189707053406,
+-0.15887515224354273,
+0.015
+],
+"half": [
+0.06699393879922785,
+0.01,
+0.015
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.09723351468775178,
+-0.2112805001381971,
+0.015
+],
+"half": [
+0.06699393879922785,
+0.01,
+0.015
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 2
+},
+{
+"id": "v34t_201_pos",
+"entry_k": 913,
+"asset": "073-a_lego_duplo",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 3,
+"pose_goal": null,
+"psi_deg": 87.656,
+"origin_xy": [
+-0.06570220400298657,
+-0.03320660982939452
+],
+"q_start_xyzw": [
+-0.4896698413736798,
+0.5101210115737983,
+0.5101210115737983,
+-0.4896698413736798
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.11616274963882532,
+-0.16286157986577562
+],
+"goal_origin_xy": [
+-0.11792732710411305,
+-0.1627745592236805
+],
+"d_cm": 13.97,
+"band_cm": [
+10,
+14
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+1.4787596378462142e-05,
+3.653116497837883e-06,
+-0.0017666599984562006
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.031966884611094384,
+-0.03436580554712727,
+0.01636797934770584
+],
+"half": [
+0.06548079053757641,
+0.01,
+0.01636797934770584
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 2
+},
+{
+"id": "v34t_202_pos",
+"entry_k": 868,
+"asset": "073-a_lego_duplo",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 1,
+"pose_goal": null,
+"psi_deg": 66.945,
+"origin_xy": [
+-0.06458254580893807,
+-0.0609365828746683
+],
+"q_start_xyzw": [
+0.0,
+0.0,
+0.551538271363271,
+0.8341495880365913
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.16636732993567152,
+0.06775818542467733
+],
+"goal_origin_xy": [
+-0.16636975957695332,
+0.06774314830028333
+],
+"d_cm": 16.41,
+"band_cm": [
+14,
+18
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+1.4787596378462142e-05,
+3.653116497837883e-06,
+-0.0017666599984562006
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.01731280061581303,
+-0.060125717693236,
+0.015
+],
+"half": [
+0.07184131040936806,
+0.01,
+0.015
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.06361605519530737,
+-0.1168571753481607,
+0.015
+],
+"half": [
+0.07184131040936806,
+0.01,
+0.015
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 2
+},
+{
+"id": "v34t_203_yaw",
+"entry_k": 639,
+"asset": "073-a_lego_duplo",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 3,
+"pose_goal": 3,
+"psi_deg": 141.87,
+"origin_xy": [
+-0.12370831339801293,
+-0.15321562285042137
+],
+"q_start_xyzw": [
+-0.6683203226135214,
+0.23097174368688222,
+0.23097174368688222,
+-0.6683203226135214
+],
+"q_goal_xyzw": [
+-0.3360119990349789,
+0.6221703436395192,
+0.6221703436395192,
+-0.3360119990349789
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.12370831339801293,
+-0.15321562285042137
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 85.13,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+1.4787596378462142e-05,
+3.653116497837883e-06,
+-0.0017666599984562006
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.0709881550476809,
+-0.15322626350021684,
+0.016367979347705845
+],
+"half": [
+0.05563812690343459,
+0.01,
+0.016367979347705845
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.12228699542608615,
+-0.202708910381931,
+0.016367979347705845
+],
+"half": [
+0.05563812690343459,
+0.01,
+0.016367979347705845
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0207
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 2
+},
+{
+"id": "v34t_204_yaw",
+"entry_k": 989,
+"asset": "073-a_lego_duplo",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": -30.062,
+"origin_xy": [
+-0.1400056073210675,
+0.06011648869797265
+],
+"q_start_xyzw": [
+0.9657850190678954,
+-0.25934397418105776,
+0.0,
+0.0
+],
+"q_goal_xyzw": [
+0.6835012314350769,
+-0.7299493589467241,
+0.0,
+0.0
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.1400056073210675,
+0.06011648869797265
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 63.7,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+1.4787596378462142e-05,
+3.653116497837883e-06,
+-0.0017666599984562006
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.08450404993103551,
+0.060047977650604455,
+0.015
+],
+"half": [
+0.07100265515383414,
+0.01,
+0.015
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.13874588009460775,
+0.010262539110450393,
+0.015
+],
+"half": [
+0.07100265515383414,
+0.01,
+0.015
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 2
+},
+{
+"id": "v34t_205_yaw",
+"entry_k": 955,
+"asset": "073-a_lego_duplo",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": -87.234,
+"origin_xy": [
+-0.12922762753522418,
+-0.12490266849229474
+],
+"q_start_xyzw": [
+0.7239693887534109,
+-0.6898320985196418,
+0.0,
+0.0
+],
+"q_goal_xyzw": [
+0.056186059461703075,
+-0.9984203156597756,
+0.0,
+0.0
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.12922762753522418,
+-0.12490266849229474
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 86.32,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+1.4787596378462142e-05,
+3.653116497837883e-06,
+-0.0017666599984562006
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.07903694941738466,
+-0.12599835366648096,
+0.015
+],
+"half": [
+0.06682495845831904,
+0.01,
+0.015
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0223
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.1286022632831566,
+-0.1783151554526391,
+0.015
+],
+"half": [
+0.06682495845831904,
+0.01,
+0.015
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 2
+},
+{
+"id": "v34t_206_face",
+"entry_k": 635,
+"asset": "073-a_lego_duplo",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 0,
+"pose_goal": 2,
+"psi_deg": -150.044,
+"origin_xy": [
+-0.11462985127249196,
+0.09830675184877638
+],
+"q_start_xyzw": [
+0.2584518583691371,
+-0.9660241388834647,
+0.0,
+0.0
+],
+"q_goal_xyzw": [
+0.5412160395422915,
+0.455066147435905,
+-0.455066147435905,
+-0.5412160395422915
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.11462985127249196,
+0.09830675184877638
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 145.12,
+"axis_tilt_deg": 47.8,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+1.4787596378462142e-05,
+3.653116497837883e-06,
+-0.0017666599984562006
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.05880443282203718,
+0.09724982646677173,
+0.015
+],
+"half": [
+0.07165016035281406,
+0.01,
+0.015
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.1153187018989487,
+0.04818368642825355,
+0.015
+],
+"half": [
+0.07165016035281406,
+0.01,
+0.015
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0103
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 2
+},
+{
+"id": "v34t_207_face",
+"entry_k": 166,
+"asset": "073-a_lego_duplo",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 0,
+"pose_goal": 2,
+"psi_deg": 76.955,
+"origin_xy": [
+-0.033908408753030306,
+0.004858102357340299
+],
+"q_start_xyzw": [
+0.7828531492335317,
+0.6222065145392981,
+0.0,
+-0.0
+],
+"q_goal_xyzw": [
+0.38580638198969375,
+0.5925820075027781,
+-0.5925820075027781,
+-0.38580638198969375
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.033908408753030306,
+0.004858102357340299
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 95.75,
+"axis_tilt_deg": 72.4,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+1.4787596378462142e-05,
+3.653116497837883e-06,
+-0.0017666599984562006
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.009074279822913332,
+0.006082725393939599,
+0.015
+],
+"half": [
+0.06929954133327267,
+0.01,
+0.015
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.03421156690800192,
+-0.049791363759918245,
+0.015
+],
+"half": [
+0.06929954133327267,
+0.01,
+0.015
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 2
+},
+{
+"id": "v34t_208_face",
+"entry_k": 725,
+"asset": "073-a_lego_duplo",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 1,
+"pose_goal": 3,
+"psi_deg": -112.399,
+"origin_xy": [
+-0.18926206943414445,
+-0.09159872608392523
+],
+"q_start_xyzw": [
+0.0,
+0.0,
+-0.830979296963977,
+0.5563033417275639
+],
+"q_goal_xyzw": [
+0.4621454578867969,
+0.5351836841259296,
+0.5351836841259296,
+0.4621454578867969
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.18926206943414445,
+-0.09159872608392523
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 158.37,
+"axis_tilt_deg": 46.0,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+1.4787596378462142e-05,
+3.653116497837883e-06,
+-0.0017666599984562006
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.14224906014057898,
+-0.09242060102906613,
+0.015
+],
+"half": [
+0.07181814255645821,
+0.01,
+0.015
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.19021921520321264,
+-0.14750785840210473,
+0.015
+],
+"half": [
+0.07181814255645821,
+0.01,
+0.015
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 2
+},
+{
+"id": "v34t_209_pose_yaw",
+"entry_k": 417,
+"asset": "073-a_lego_duplo",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 3,
+"pose_goal": 3,
+"psi_deg": -78.759,
+"origin_xy": [
+-0.02311012273511895,
+-0.07065977082807341
+],
+"q_start_xyzw": [
+0.44862603734107875,
+0.5465662618746615,
+0.5465662618746615,
+0.44862603734107875
+],
+"q_goal_xyzw": [
+-0.23196978758832615,
+0.6679745636221689,
+0.6679745636221689,
+-0.23196978758832615
+],
+"p_goal_xy": [
+0.04390424887310772,
+-0.062101115788664
+],
+"goal_origin_xy": [
+0.042820878303266044,
+-0.06070554621621236
+],
+"d_cm": 6.93,
+"band_cm": [
+6,
+10
+],
+"rot": {
+"rot_deg": 117.06,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+1.4787596378462142e-05,
+3.653116497837883e-06,
+-0.0017666599984562006
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 2
+},
+{
+"id": "v34t_210_pose_yaw",
+"entry_k": 625,
+"asset": "073-a_lego_duplo",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": -131.789,
+"origin_xy": [
+-0.06737208748849424,
+-0.040364011454642634
+],
+"q_start_xyzw": [
+0.40842111012040344,
+-0.9127936222432853,
+0.0,
+0.0
+],
+"q_goal_xyzw": [
+-0.14598241501293047,
+-0.9892871850514352,
+0.0,
+0.0
+],
+"p_goal_xy": [
+-0.1651826649838826,
+-0.14326889254325476
+],
+"goal_origin_xy": [
+-0.1651695628159056,
+-0.14327666116353782
+],
+"d_cm": 14.2,
+"band_cm": [
+14,
+18
+],
+"rot": {
+"rot_deg": 65.0,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {
+"workspace": 1
+},
+"attempts": 2,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+1.4787596378462142e-05,
+3.653116497837883e-06,
+-0.0017666599984562006
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.014087579253679462,
+-0.041583523504287095,
+0.015
+],
+"half": [
+0.06873333821275465,
+0.01,
+0.015
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 2
+},
+{
+"id": "v34t_211_pose_face",
+"entry_k": 326,
+"asset": "073-a_lego_duplo",
+"tool": null,
+"family": "repose",
+"stratum": "face",
+"pose_start": 0,
+"pose_goal": 3,
+"psi_deg": -165.032,
+"origin_xy": [
+-0.06774292253192646,
+-0.09109408260234303
+],
+"q_start_xyzw": [
+0.1302492457698047,
+-0.9914812827161171,
+0.0,
+0.0
+],
+"q_goal_xyzw": [
+-0.7070569453121999,
+0.00839500362006062,
+0.00839500362006062,
+-0.7070569453121999
+],
+"p_goal_xy": [
+-0.020952056855414458,
+0.05293901008364383
+],
+"goal_origin_xy": [
+-0.021008786060464833,
+0.051173199215955485
+],
+"d_cm": 15.14,
+"band_cm": [
+14,
+18
+],
+"rot": {
+"rot_deg": 168.47,
+"axis_tilt_deg": 45.3,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+1.4787596378462142e-05,
+3.653116497837883e-06,
+-0.0017666599984562006
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.02797695975333142,
+-0.09193689571511539,
+0.015
+],
+"half": [
+0.07090004513369938,
+0.01,
+0.015
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0503
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.06868168368665885,
+-0.13495894784738371,
+0.015
+],
+"half": [
+0.07090004513369938,
+0.01,
+0.015
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pose_face",
+"rep": 0,
+"split": "test",
+"obj_i": 2
+},
+{
+"id": "v34d_30_pose_yaw",
+"entry_k": 975,
+"asset": "BlackBlack_Nintendo_3DSXL",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 4,
+"pose_goal": 4,
+"psi_deg": -104.131,
+"origin_xy": [
+-0.17773957026547238,
+-0.13058395228531053
+],
+"q_start_xyzw": [
+0.7075601264782541,
+-0.084072718238277,
+0.6958614185201615,
+0.08981832597645728
+],
+"q_goal_xyzw": [
+0.24595712855033583,
+-0.6687410899960979,
+0.23553085087665138,
+0.6609203157351309
+],
+"p_goal_xy": [
+-0.10149338928625323,
+-0.21487207696069452
+],
+"goal_origin_xy": [
+-0.07374987949828682,
+-0.19741198506305824
+],
+"d_cm": 8.54,
+"band_cm": [
+6,
+10
+],
+"rot": {
+"rot_deg": 126.06,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {
+"congruent": 1
+},
+"attempts": 2,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+6.255774462560539e-05,
+0.004349707665008936,
+0.03249290595795308
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "dev",
+"obj_i": 3
+},
+{
+"id": "v34d_31_pos",
+"entry_k": 427,
+"asset": "BlackBlack_Nintendo_3DSXL",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 0,
+"pose_goal": null,
+"psi_deg": -132.381,
+"origin_xy": [
+-0.054402729271169015,
+0.05300089778812045
+],
+"q_start_xyzw": [
+0.879042885130111,
+0.4007060697163339,
+0.10139563170086772,
+0.23756510195439268
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.13822591701401402,
+-0.04637248204515387
+],
+"goal_origin_xy": [
+-0.153100312676139,
+-0.03302703577555796
+],
+"d_cm": 13.09,
+"band_cm": [
+10,
+14
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {
+"workspace": 1
+},
+"attempts": 2,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+6.255774462560539e-05,
+0.004349707665008936,
+0.03249290595795308
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.0882944109401326,
+0.0465609577236808,
+0.027813770842665113
+],
+"half": [
+0.15,
+0.01,
+0.027813770842665113
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "dev",
+"obj_i": 3
+},
+{
+"id": "v34d_32_yaw",
+"entry_k": 927,
+"asset": "BlackBlack_Nintendo_3DSXL",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 4,
+"pose_goal": 4,
+"psi_deg": -152.635,
+"origin_xy": [
+-0.1163934439879198,
+0.04908190457712602
+],
+"q_start_xyzw": [
+0.6105836151563544,
+-0.3672835463732246,
+0.5975573329890405,
+0.36771684657781123
+],
+"q_goal_xyzw": [
+0.7077912490135464,
+0.0821042164187662,
+0.6977415352208374,
+-0.07380511834401071
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.1163934439879198,
+0.04908190457712602
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 75.29,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {
+"congruent": 1
+},
+"attempts": 2,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+6.255774462560539e-05,
+0.004349707665008936,
+0.03249290595795308
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.0018816195092658805,
+0.024747642463935054,
+0.05
+],
+"half": [
+0.13788670148409907,
+0.01,
+0.05
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0422
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.0964326871853249,
+-0.08103044639995144,
+0.05
+],
+"half": [
+0.13788670148409907,
+0.01,
+0.05
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "dev",
+"obj_i": 3
+},
+{
+"id": "v34d_33_face",
+"entry_k": 657,
+"asset": "BlackBlack_Nintendo_3DSXL",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 1,
+"pose_goal": 3,
+"psi_deg": -165.654,
+"origin_xy": [
+-0.06984870158123016,
+0.013116359575309128
+],
+"q_start_xyzw": [
+-0.06669675427215431,
+0.50836857846556,
+-0.8523847635553236,
+0.10272850751958167
+],
+"q_goal_xyzw": [
+0.4370408779694286,
+0.5566268746305836,
+-0.43427780683018347,
+0.5572832133820876
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.06984870158123016,
+0.013116359575309128
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 94.12,
+"axis_tilt_deg": 76.5,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+6.255774462560539e-05,
+0.004349707665008936,
+0.03249290595795308
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.04885076884885235,
+-0.010191426152432218,
+0.042628484446158924
+],
+"half": [
+0.15,
+0.01,
+0.042628484446158924
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.06411220601363178,
+-0.12920906569177637,
+0.042628484446158924
+],
+"half": [
+0.15,
+0.01,
+0.042628484446158924
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "dev",
+"obj_i": 3
+},
+{
+"id": "v34t_300_pos",
+"entry_k": 501,
+"asset": "BlackBlack_Nintendo_3DSXL",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 0,
+"pose_goal": null,
+"psi_deg": -166.011,
+"origin_xy": [
+-0.07478988564812554,
+-0.09959054313399346
+],
+"q_start_xyzw": [
+0.9573757668098349,
+0.12928027432930997,
+0.02833653709571571,
+0.2567397368154025
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.09298414103179792,
+-0.05949847013214499
+],
+"goal_origin_xy": [
+-0.09797789338649433,
+-0.04014876677865457
+],
+"d_cm": 6.38,
+"band_cm": [
+6,
+10
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+6.255774462560539e-05,
+0.004349707665008936,
+0.03249290595795308
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.07232288472942013,
+-0.23568151825013325,
+0.027813770842665113
+],
+"half": [
+0.15,
+0.01,
+0.027813770842665113
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 3
+},
+{
+"id": "v34t_301_pos",
+"entry_k": 822,
+"asset": "BlackBlack_Nintendo_3DSXL",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 2,
+"pose_goal": null,
+"psi_deg": 84.499,
+"origin_xy": [
+-0.17099659723032562,
+0.02713522605629176
+],
+"q_start_xyzw": [
+-0.001439536268598752,
+-0.00478858276996956,
+0.19475506505573878,
+0.9808391620676254
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.15987921724962117,
+-0.06852215610928095
+],
+"goal_origin_xy": [
+-0.15795184816646538,
+-0.07259693294415888
+],
+"d_cm": 10.06,
+"band_cm": [
+10,
+14
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+6.255774462560539e-05,
+0.004349707665008936,
+0.03249290595795308
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 3
+},
+{
+"id": "v34t_302_pos",
+"entry_k": 202,
+"asset": "BlackBlack_Nintendo_3DSXL",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 3,
+"pose_goal": null,
+"psi_deg": -34.06,
+"origin_xy": [
+-0.16991280724027946,
+0.039314370104470114
+],
+"q_start_xyzw": [
+-0.33077648249710073,
+0.625639772716014,
+0.33249980075159075,
+0.6233824475575583
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.09311638160273421,
+0.2054735809085392
+],
+"goal_origin_xy": [
+-0.10771060907673136,
+0.17611866479205832
+],
+"d_cm": 15.03,
+"band_cm": [
+14,
+18
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {
+"workspace": 2
+},
+"attempts": 3,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+6.255774462560539e-05,
+0.004349707665008936,
+0.03249290595795308
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.14725443376910108,
+-0.015038676483889013,
+0.05
+],
+"half": [
+0.1458129700425469,
+0.01,
+0.05
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 3
+},
+{
+"id": "v34t_303_yaw",
+"entry_k": 181,
+"asset": "BlackBlack_Nintendo_3DSXL",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 2,
+"pose_goal": 2,
+"psi_deg": -39.932,
+"origin_xy": [
+-0.15503976234186242,
+-0.014076790475039097
+],
+"q_start_xyzw": [
+-0.004907527959569942,
+-0.0009586234607497552,
+-0.7769700093490581,
+0.6295177533497457
+],
+"q_goal_xyzw": [
+-0.002603854352653079,
+-0.004268809216119897,
+-0.05964919358177284,
+0.9982068778141286
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.15503976234186242,
+-0.014076790475039097
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 95.13,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+6.255774462560539e-05,
+0.004349707665008936,
+0.03249290595795308
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.0549652623171385,
+-0.012764654167450026,
+0.04452092072316395
+],
+"half": [
+0.15,
+0.01,
+0.04452092072316395
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.16129829269342463,
+-0.12186993551818191,
+0.04452092072316395
+],
+"half": [
+0.15,
+0.01,
+0.04452092072316395
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 3
+},
+{
+"id": "v34t_304_yaw",
+"entry_k": 323,
+"asset": "BlackBlack_Nintendo_3DSXL",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": 104.824,
+"origin_xy": [
+-0.13465538111958805,
+-0.04456252046100452
+],
+"q_start_xyzw": [
+-0.7726313321646695,
+0.5799332485405794,
+0.16003121939837495,
+-0.20275172160178617
+],
+"q_goal_xyzw": [
+-0.8934657111048266,
+-0.3674245110023657,
+-0.0924060094155722,
+-0.24120402405123387
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.13465538111958805,
+-0.04456252046100452
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 118.49,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+6.255774462560539e-05,
+0.004349707665008936,
+0.03249290595795308
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.0029079079765676474,
+-0.047165988242346815,
+0.027813770842665113
+],
+"half": [
+0.15,
+0.01,
+0.027813770842665113
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0563
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.14399380990003574,
+-0.18263529048478294,
+0.027813770842665113
+],
+"half": [
+0.15,
+0.01,
+0.027813770842665113
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0284
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 3
+},
+{
+"id": "v34t_305_yaw",
+"entry_k": 572,
+"asset": "BlackBlack_Nintendo_3DSXL",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": 89.587,
+"origin_xy": [
+-0.035602365163223404,
+-0.10902824758513163
+],
+"q_start_xyzw": [
+-0.6889237224917563,
+0.6772487377570244,
+0.1854992056936699,
+-0.17974508750348803
+],
+"q_goal_xyzw": [
+-0.9554594906224256,
+0.14275471965898756,
+0.04436408741066207,
+-0.25446036929714255
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.035602365163223404,
+-0.10902824758513163
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 72.03,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+6.255774462560539e-05,
+0.004349707665008936,
+0.03249290595795308
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.0670745627972621,
+-0.10908588593071569,
+0.027813770842665106
+],
+"half": [
+0.15,
+0.01,
+0.027813770842665106
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0363
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.04529674365785103,
+-0.24235805071407718,
+0.027813770842665106
+],
+"half": [
+0.15,
+0.01,
+0.027813770842665106
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0448
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 3
+},
+{
+"id": "v34t_306_face",
+"entry_k": 145,
+"asset": "BlackBlack_Nintendo_3DSXL",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 2,
+"pose_goal": 3,
+"psi_deg": 127.787,
+"origin_xy": [
+-0.0740772874074618,
+-0.005942364981367326
+],
+"q_start_xyzw": [
+0.0004281649000778074,
+-0.004981913731870707,
+0.5427932632415832,
+0.8398514574553885
+],
+"q_goal_xyzw": [
+0.11807008549262446,
+0.6977805253008031,
+-0.1153291092588514,
+0.6970372945404425
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.0740772874074618,
+-0.005942364981367326
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 117.42,
+"axis_tilt_deg": 56.3,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+6.255774462560539e-05,
+0.004349707665008936,
+0.03249290595795308
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.04860617507250231,
+-0.008555740145633327,
+0.04452092072316395
+],
+"half": [
+0.15,
+0.01,
+0.04452092072316395
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0242
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.06824109223407045,
+-0.11974906839361557,
+0.04452092072316395
+],
+"half": [
+0.15,
+0.01,
+0.04452092072316395
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 3
+},
+{
+"id": "v34t_307_face",
+"entry_k": 868,
+"asset": "BlackBlack_Nintendo_3DSXL",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 0,
+"pose_goal": 4,
+"psi_deg": -67.79,
+"origin_xy": [
+-0.050424129987872685,
+-0.08048948099335368
+],
+"q_start_xyzw": [
+0.528964948359601,
+0.808379757052529,
+0.21263812235497237,
+0.14663996970802612
+],
+"q_goal_xyzw": [
+-0.42470459170400016,
+0.5721324709535669,
+-0.41249485805533737,
+-0.5675724073138259
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.050424129987872685,
+-0.08048948099335368
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 172.33,
+"axis_tilt_deg": 44.9,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+6.255774462560539e-05,
+0.004349707665008936,
+0.03249290595795308
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.0901796482849509,
+-0.07670716089017526,
+0.027813770842665106
+],
+"half": [
+0.15,
+0.01,
+0.027813770842665106
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.041497856901467976,
+-0.1896146043649393,
+0.027813770842665106
+],
+"half": [
+0.15,
+0.01,
+0.027813770842665106
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 3
+},
+{
+"id": "v34t_308_face",
+"entry_k": 876,
+"asset": "BlackBlack_Nintendo_3DSXL",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 0,
+"pose_goal": 2,
+"psi_deg": -151.647,
+"origin_xy": [
+-0.1046742361620761,
+-0.00763912444477155
+],
+"q_start_xyzw": [
+0.9337003317896093,
+0.2479625750417883,
+0.06021329283149305,
+0.2511824260592446
+],
+"q_goal_xyzw": [
+-0.0048650513606812735,
+-0.0011550172602146904,
+-0.7510507951904428,
+0.6602254919754236
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.1046742361620761,
+-0.00763912444477155
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 166.7,
+"axis_tilt_deg": 76.7,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+6.255774462560539e-05,
+0.004349707665008936,
+0.03249290595795308
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.028380978140986862,
+-0.016109388784474953,
+0.02781377084266511
+],
+"half": [
+0.15,
+0.01,
+0.02781377084266511
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.09995842036928589,
+-0.15016882002604068,
+0.02781377084266511
+],
+"half": [
+0.15,
+0.01,
+0.02781377084266511
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 3
+},
+{
+"id": "v34t_309_pose_yaw",
+"entry_k": 704,
+"asset": "BlackBlack_Nintendo_3DSXL",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 4,
+"pose_goal": 4,
+"psi_deg": -154.771,
+"origin_xy": [
+-0.11989120960214678,
+-0.0747575728582665
+],
+"q_start_xyzw": [
+0.6036319758120315,
+-0.37860004267189207,
+0.5905998804199262,
+0.37879047864759396
+],
+"q_goal_xyzw": [
+-0.2219532244682616,
+-0.6770866419314718,
+-0.22527901164911387,
+0.6644846216252885
+],
+"p_goal_xy": [
+-0.09793366629400635,
+-0.19432290487448667
+],
+"goal_origin_xy": [
+-0.07455350866187571,
+-0.21729953155304016
+],
+"d_cm": 8.91,
+"band_cm": [
+6,
+10
+],
+"rot": {
+"rot_deg": 152.11,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+6.255774462560539e-05,
+0.004349707665008936,
+0.03249290595795308
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 3
+},
+{
+"id": "v34t_310_pose_yaw",
+"entry_k": 884,
+"asset": "BlackBlack_Nintendo_3DSXL",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": -165.562,
+"origin_xy": [
+-0.0708396047853613,
+0.04832129732927326
+],
+"q_start_xyzw": [
+0.9568620871507519,
+0.13302892309151385,
+0.029341861890499064,
+0.25662678530390765
+],
+"q_goal_xyzw": [
+-0.07189275258734065,
+0.9633863089803574,
+0.2579735194408897,
+-0.012958204424223347
+],
+"p_goal_xy": [
+-0.14061001706953793,
+-0.11805717008719599
+],
+"goal_origin_xy": [
+-0.13795816060286137,
+-0.13786414460952676
+],
+"d_cm": 16.5,
+"band_cm": [
+14,
+18
+],
+"rot": {
+"rot_deg": 172.71,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+6.255774462560539e-05,
+0.004349707665008936,
+0.03249290595795308
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.04835431314557298,
+0.038965505078438406,
+0.027813770842665113
+],
+"half": [
+0.15,
+0.01,
+0.027813770842665113
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 3
+},
+{
+"id": "v34t_311_pose_face",
+"entry_k": 132,
+"asset": "BlackBlack_Nintendo_3DSXL",
+"tool": null,
+"family": "repose",
+"stratum": "face",
+"pose_start": 1,
+"pose_goal": 4,
+"psi_deg": 56.272,
+"origin_xy": [
+-0.1453576994146597,
+0.042228419954732144
+],
+"q_start_xyzw": [
+-0.45086048957859287,
+-0.24415545772823918,
+0.40087706802655326,
+0.7592170359843752
+],
+"q_goal_xyzw": [
+0.5831737905081449,
+0.4094116322214819,
+0.5782921371732255,
+-0.39732687997381677
+],
+"p_goal_xy": [
+-0.08663784487902654,
+-0.055969841659259736
+],
+"goal_origin_xy": [
+-0.10205838955078028,
+-0.08489671405250923
+],
+"d_cm": 14.28,
+"band_cm": [
+14,
+18
+],
+"rot": {
+"rot_deg": 128.72,
+"axis_tilt_deg": 51.9,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {
+"workspace": 1
+},
+"attempts": 2,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+6.255774462560539e-05,
+0.004349707665008936,
+0.03249290595795308
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_face",
+"rep": 0,
+"split": "test",
+"obj_i": 3
+},
+{
+"id": "v34d_40_pos",
+"entry_k": 58,
+"asset": "Schleich_African_Black_Rhino",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 1,
+"pose_goal": null,
+"psi_deg": 110.321,
+"origin_xy": [
+-0.03687789847725209,
+0.07523712309894734
+],
+"q_start_xyzw": [
+-0.6794354892359269,
+-0.11281927842427836,
+0.7119461419346313,
+-0.13701064691094533
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.04588771461592759,
+0.14562623871091573
+],
+"goal_origin_xy": [
+-0.02236378361127033,
+0.16346253299239624
+],
+"d_cm": 8.94,
+"band_cm": [
+6,
+10
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.0008353670834062629,
+0.008538254730162972,
+0.02825956899646638
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.05816795822511351,
+-0.01990471347288121,
+0.020511607508313018
+],
+"half": [
+0.1290653983998275,
+0.01,
+0.020511607508313018
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "dev",
+"obj_i": 4
+},
+{
+"id": "v34d_41_yaw",
+"entry_k": 898,
+"asset": "Schleich_African_Black_Rhino",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": 168.315,
+"origin_xy": [
+-0.1233627818660711,
+-0.05996921147136405
+],
+"q_start_xyzw": [
+-0.4373197931028538,
+0.5243497237453718,
+-0.4546869246351602,
+-0.5718990875446905
+],
+"q_goal_xyzw": [
+-0.08229577610759825,
+0.6778042781409827,
+-0.07104463225041252,
+-0.7271598352474049
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.1233627818660711,
+-0.05996921147136405
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 65.81,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.0008353670834062629,
+0.008538254730162972,
+0.02825956899646638
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.042066141258914086,
+-0.08617819580366225,
+0.020620099855502713
+],
+"half": [
+0.13223624340766804,
+0.01,
+0.020620099855502713
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.1547686532680236,
+-0.14968120642401872,
+0.020620099855502713
+],
+"half": [
+0.13223624340766804,
+0.01,
+0.020620099855502713
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0187
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "dev",
+"obj_i": 4
+},
+{
+"id": "v34d_42_face",
+"entry_k": 821,
+"asset": "Schleich_African_Black_Rhino",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 1,
+"pose_goal": 2,
+"psi_deg": 102.616,
+"origin_xy": [
+-0.13099034045640587,
+-0.006848917231561641
+],
+"q_start_xyzw": [
+-0.6854805580458767,
+-0.06691171914210214,
+0.7195432040748095,
+-0.08886396261882035
+],
+"q_goal_xyzw": [
+0.00019002379022946703,
+-0.005221215328969684,
+0.36604074535015063,
+0.9305841582280208
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.13099034045640587,
+-0.006848917231561641
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 159.15,
+"axis_tilt_deg": 44.7,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.0008353670834062629,
+0.008538254730162972,
+0.02825956899646638
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.06561870048804162,
+-0.03872862784424537,
+0.020511607508313025
+],
+"half": [
+0.13187047987287223,
+0.01,
+0.020511607508313025
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0416
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.1567877765823642,
+-0.09839023809963425,
+0.020511607508313025
+],
+"half": [
+0.13187047987287223,
+0.01,
+0.020511607508313025
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "dev",
+"obj_i": 4
+},
+{
+"id": "v34d_43_pose_yaw",
+"entry_k": 634,
+"asset": "Schleich_African_Black_Rhino",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": 70.237,
+"origin_xy": [
+-0.15277672732856995,
+-0.12840890129662275
+],
+"q_start_xyzw": [
+0.1092856497220437,
+0.6739791398820897,
+0.1338080740405612,
+-0.718264690131838
+],
+"q_goal_xyzw": [
+-0.458348949252439,
+0.506070622493102,
+-0.4776416179854827,
+-0.5528718210732392
+],
+"p_goal_xy": [
+-0.1938610242022866,
+-0.19640596463699017
+],
+"goal_origin_xy": [
+-0.18197677861436456,
+-0.1695302791937801
+],
+"d_cm": 8.73,
+"band_cm": [
+6,
+10
+],
+"rot": {
+"rot_deg": 102.76,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.0008353670834062629,
+0.008538254730162972,
+0.02825956899646638
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "dev",
+"obj_i": 4
+},
+{
+"id": "v34t_400_pos",
+"entry_k": 898,
+"asset": "Schleich_African_Black_Rhino",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 2,
+"pose_goal": null,
+"psi_deg": -92.789,
+"origin_xy": [
+-0.18056028694125348,
+-0.14945047208023698
+],
+"q_start_xyzw": [
+-0.005127140970097045,
+0.0010048004901837574,
+-0.9895135280406859,
+0.1443456983284313
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.14364066056637942,
+-0.20961511788307716
+],
+"goal_origin_xy": [
+-0.1455740729332549,
+-0.20117967194559006
+],
+"d_cm": 6.24,
+"band_cm": [
+6,
+10
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.0008353670834062629,
+0.008538254730162972,
+0.02825956899646638
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 4
+},
+{
+"id": "v34t_401_pos",
+"entry_k": 410,
+"asset": "Schleich_African_Black_Rhino",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 1,
+"pose_goal": null,
+"psi_deg": -159.919,
+"origin_xy": [
+-0.10934152769585934,
+-0.07308824344132471
+],
+"q_start_xyzw": [
+0.40182871977517365,
+0.5593696931201073,
+-0.4077951690060333,
+0.5994516882267518
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.1712233435098903,
+-0.032909028201333304
+],
+"goal_origin_xy": [
+-0.18896110206695405,
+-0.009310709511673218
+],
+"d_cm": 10.2,
+"band_cm": [
+10,
+14
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.0008353670834062629,
+0.008538254730162972,
+0.02825956899646638
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.0142938588860244,
+-0.09452470332948013,
+0.020511607508313025
+],
+"half": [
+0.12918390229585355,
+0.01,
+0.020511607508313025
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.07438009398834583,
+-0.15804214041181777,
+0.020511607508313025
+],
+"half": [
+0.12918390229585355,
+0.01,
+0.020511607508313025
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 4
+},
+{
+"id": "v34t_402_pos",
+"entry_k": 131,
+"asset": "Schleich_African_Black_Rhino",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 1,
+"pose_goal": null,
+"psi_deg": -57.28,
+"origin_xy": [
+-0.06902002992029303,
+0.010308555648260193
+],
+"q_start_xyzw": [
+-0.18553335828067213,
+0.6632783326647523,
+0.2130941526969241,
+0.6929863696126657
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.0011164861353578776,
+0.17904887811366527
+],
+"goal_origin_xy": [
+-0.02026188874236886,
+0.15657751227571703
+],
+"d_cm": 15.42,
+"band_cm": [
+14,
+18
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.0008353670834062629,
+0.008538254730162972,
+0.02825956899646638
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.05575271707858315,
+-0.0518908908228721,
+0.020511607508313025
+],
+"half": [
+0.12054699183447737,
+0.01,
+0.020511607508313025
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 4
+},
+{
+"id": "v34t_403_yaw",
+"entry_k": 384,
+"asset": "Schleich_African_Black_Rhino",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 1,
+"pose_goal": 1,
+"psi_deg": 11.317,
+"origin_xy": [
+-0.07349897308183888,
+0.0030507124726027735
+],
+"q_start_xyzw": [
+-0.5270305073058983,
+0.44339555476608633,
+0.5665394230459748,
+0.4524072374722757
+],
+"q_goal_xyzw": [
+0.407766958856249,
+0.5550557457432219,
+-0.41416021264208064,
+0.5950718819158141
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.07349897308183888,
+0.0030507124726027735
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 172.46,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.0008353670834062629,
+0.008538254730162972,
+0.02825956899646638
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.017048421633684058,
+0.029564063654792323,
+0.020511607508313018
+],
+"half": [
+0.132193117103877,
+0.01,
+0.020511607508313018
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0192
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.1047858052722548,
+-0.07735238875829129,
+0.020511607508313018
+],
+"half": [
+0.132193117103877,
+0.01,
+0.020511607508313018
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0581
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 4
+},
+{
+"id": "v34t_404_yaw",
+"entry_k": 165,
+"asset": "Schleich_African_Black_Rhino",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": 11.646,
+"origin_xy": [
+-0.18492522437971237,
+0.010266604484605507
+],
+"q_start_xyzw": [
+0.4250970211853129,
+0.5343068002662368,
+0.4681527923098505,
+-0.5609293438759639
+],
+"q_goal_xyzw": [
+0.6611512396165442,
+0.1705000662312999,
+0.7115562266476677,
+-0.1658206925795527
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.18492522437971237,
+0.010266604484605507
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 74.07,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.0008353670834062629,
+0.008538254730162972,
+0.02825956899646638
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.09363591624412355,
+0.046770393949370596,
+0.020620099855502706
+],
+"half": [
+0.14027496625439168,
+0.01,
+0.020620099855502706
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0145
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.16646681239604655,
+-0.06541969954639634,
+0.020620099855502706
+],
+"half": [
+0.14027496625439168,
+0.01,
+0.020620099855502706
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0626
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 4
+},
+{
+"id": "v34t_405_yaw",
+"entry_k": 333,
+"asset": "Schleich_African_Black_Rhino",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 1,
+"pose_goal": 1,
+"psi_deg": -145.814,
+"origin_xy": [
+-0.14685176322212312,
+-0.033195535927825315
+],
+"q_start_xyzw": [
+0.33010985510549895,
+0.6044735372037924,
+-0.33110994907898783,
+0.6449848277312205
+],
+"q_goal_xyzw": [
+0.688320520735315,
+-0.02399238112615965,
+-0.7249786698895645,
+-0.006719716342221794
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.14685176322212312,
+-0.033195535927825315
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 126.71,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.0008353670834062629,
+0.008538254730162972,
+0.02825956899646638
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.048295244903323195,
+-0.045465621617650935,
+0.02051160750831302
+],
+"half": [
+0.11925901966367061,
+0.01,
+0.02051160750831302
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.10772033523149527,
+-0.12232090836698314,
+0.02051160750831302
+],
+"half": [
+0.11925901966367061,
+0.01,
+0.02051160750831302
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 4
+},
+{
+"id": "v34t_406_face",
+"entry_k": 604,
+"asset": "Schleich_African_Black_Rhino",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 1,
+"pose_goal": 0,
+"psi_deg": 161.292,
+"origin_xy": [
+-0.1267068356108584,
+0.04865016012302395
+],
+"q_start_xyzw": [
+-0.5647772524297455,
+-0.3941921216302345,
+0.5837152085919931,
+-0.4300183503537588
+],
+"q_goal_xyzw": [
+0.6758464277749564,
+-0.0970713155118504,
+0.7205684881844057,
+0.12078832561249271
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.1267068356108584,
+0.04865016012302395
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 177.11,
+"axis_tilt_deg": 86.6,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.0008353670834062629,
+0.008538254730162972,
+0.02825956899646638
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.042517713985586306,
+0.010039579752443977,
+0.020511607508313025
+],
+"half": [
+0.139068085211788,
+0.01,
+0.020511607508313025
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.11288486965559925,
+-0.043011741604075865,
+0.020511607508313025
+],
+"half": [
+0.139068085211788,
+0.01,
+0.020511607508313025
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 4
+},
+{
+"id": "v34t_407_face",
+"entry_k": 490,
+"asset": "Schleich_African_Black_Rhino",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 1,
+"pose_goal": 0,
+"psi_deg": 112.169,
+"origin_xy": [
+-0.07529079029168334,
+0.07167801182315306
+],
+"q_start_xyzw": [
+-0.6775275439434058,
+-0.12376267941287673,
+0.7096438046865491,
+-0.14847523986362585
+],
+"q_goal_xyzw": [
+-0.11666721792538925,
+0.6727406591643769,
+-0.10794121657439903,
+-0.7226046356985736
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.07529079029168334,
+0.07167801182315306
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 176.97,
+"axis_tilt_deg": 86.6,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.0008353670834062629,
+0.008538254730162972,
+0.02825956899646638
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.030890092818043224,
+0.03595881730678756,
+0.02051160750831302
+],
+"half": [
+0.1280775993641105,
+0.01,
+0.02051160750831302
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.09543930891026677,
+-0.024145881752551335,
+0.02051160750831302
+],
+"half": [
+0.1280775993641105,
+0.01,
+0.02051160750831302
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 4
+},
+{
+"id": "v34t_408_face",
+"entry_k": 936,
+"asset": "Schleich_African_Black_Rhino",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 1,
+"pose_goal": 2,
+"psi_deg": 62.989,
+"origin_xy": [
+-0.10536835706537491,
+0.0620562396143621
+],
+"q_start_xyzw": [
+-0.6675819518129107,
+0.1693963141012892,
+0.7070689996006454,
+0.16028928905670697
+],
+"q_goal_xyzw": [
+-0.005193413048960453,
+-0.000570665799928888,
+-0.9013803063308125,
+0.43299682003499584
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.10536835706537491,
+0.0620562396143621
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 111.26,
+"axis_tilt_deg": 57.0,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.0008353670834062629,
+0.008538254730162972,
+0.02825956899646638
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.0303641672356406,
+0.053954952113118446,
+0.020511607508313018
+],
+"half": [
+0.13527722812785078,
+0.01,
+0.020511607508313018
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0491
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.14557025752099456,
+-0.018012469774092363,
+0.020511607508313018
+],
+"half": [
+0.13527722812785078,
+0.01,
+0.020511607508313018
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 4
+},
+{
+"id": "v34t_409_pose_yaw",
+"entry_k": 268,
+"asset": "Schleich_African_Black_Rhino",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 1,
+"pose_goal": 1,
+"psi_deg": 154.308,
+"origin_xy": [
+-0.15535343431387338,
+-0.08408677134468813
+],
+"q_start_xyzw": [
+-0.5877398942969931,
+-0.3590579204936124,
+0.608824963757018,
+-0.39366405714622676
+],
+"q_goal_xyzw": [
+-0.6502006352112901,
+0.22715613042194768,
+0.6903330623000222,
+0.22153891188239522
+],
+"p_goal_xy": [
+-0.09240976264151628,
+-0.05385918381300855
+],
+"goal_origin_xy": [
+-0.06470432554195657,
+-0.064053176099144
+],
+"d_cm": 8.99,
+"band_cm": [
+6,
+10
+],
+"rot": {
+"rot_deg": 101.36,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.0008353670834062629,
+0.008538254730162972,
+0.02825956899646638
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.14632906819563032,
+-0.17877843786248582,
+0.020511607508313018
+],
+"half": [
+0.13607152153380614,
+0.01,
+0.020511607508313018
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 4
+},
+{
+"id": "v34t_410_pose_yaw",
+"entry_k": 9,
+"asset": "Schleich_African_Black_Rhino",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 2,
+"pose_goal": 2,
+"psi_deg": 108.968,
+"origin_xy": [
+-0.07763088365076293,
+-0.14097268890354653
+],
+"q_start_xyzw": [
+-1.9140728495897243e-05,
+-0.005224637038573477,
+0.32849481353700233,
+0.9444913235603267
+],
+"q_goal_xyzw": [
+-0.005214985339634693,
+-0.0003180038674551141,
+-0.9213280795221587,
+0.38875091342073875
+],
+"p_goal_xy": [
+0.0035000817339823935,
+0.005649671854651934
+],
+"goal_origin_xy": [
+-0.002297933929732838,
+0.012074455579258334
+],
+"d_cm": 16.39,
+"band_cm": [
+14,
+18
+],
+"rot": {
+"rot_deg": 172.6,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.0008353670834062629,
+0.008538254730162972,
+0.02825956899646638
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.09327249069551843,
+-0.21307435418132065,
+0.0299882853581126
+],
+"half": [
+0.10676526810473055,
+0.01,
+0.0299882853581126
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 4
+},
+{
+"id": "v34t_411_pose_face",
+"entry_k": 877,
+"asset": "Schleich_African_Black_Rhino",
+"tool": null,
+"family": "repose",
+"stratum": "face",
+"pose_start": 2,
+"pose_goal": 0,
+"psi_deg": 96.262,
+"origin_xy": [
+-0.16258010493784003,
+-0.025355358473510586
+],
+"q_start_xyzw": [
+-0.0005971407973014395,
+-0.005190435571367722,
+0.2219675417915269,
+0.9750400572245606
+],
+"q_goal_xyzw": [
+0.09192692606925673,
+0.6765653512372829,
+0.11530302155944472,
+-0.7214665473796353
+],
+"p_goal_xy": [
+-0.128675745134786,
+-0.1768502777727825
+],
+"goal_origin_xy": [
+-0.10421774328833072,
+-0.19313965796096666
+],
+"d_cm": 16.38,
+"band_cm": [
+14,
+18
+],
+"rot": {
+"rot_deg": 94.09,
+"axis_tilt_deg": 68.1,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.0008353670834062629,
+0.008538254730162972,
+0.02825956899646638
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_face",
+"rep": 0,
+"split": "test",
+"obj_i": 4
+},
+{
+"id": "v34d_50_yaw",
+"entry_k": 501,
+"asset": "COAST_GUARD_BOAT",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": -58.312,
+"origin_xy": [
+-0.12935948717280607,
+-0.05273226992377973
+],
+"q_start_xyzw": [
+-0.003275497360362164,
+-0.0003503555189129726,
+-0.9019584954954382,
+0.43181016751769336
+],
+"q_goal_xyzw": [
+-0.002910218923635805,
+0.0015434564340739718,
+-0.9891077290695403,
+-0.14715654475064854
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.12935948717280607,
+-0.05273226992377973
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 68.09,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+4.332561187719766e-05,
+8.551207056736245e-05,
+0.027427483487429134
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.0520555112132019,
+-0.049060362871417774,
+0.037882922447846606
+],
+"half": [
+0.11143754675205739,
+0.01,
+0.037882922447846606
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.13233357825505562,
+-0.12787236200402055,
+0.037882922447846606
+],
+"half": [
+0.11143754675205739,
+0.01,
+0.037882922447846606
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0106
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "dev",
+"obj_i": 5
+},
+{
+"id": "v34d_51_face",
+"entry_k": 233,
+"asset": "COAST_GUARD_BOAT",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 0,
+"pose_goal": 2,
+"psi_deg": 106.662,
+"origin_xy": [
+-0.1102034251669954,
+0.08240505809397528
+],
+"q_start_xyzw": [
+-8.091881321139853e-05,
+-0.0032931875277670934,
+0.3101734977519625,
+0.950674260543729
+],
+"q_goal_xyzw": [
+-0.21214227695770566,
+0.8351948725792304,
+0.12491672457989708,
+0.49177331268054125
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.1102034251669954,
+0.08240505809397528
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 119.53,
+"axis_tilt_deg": 87.7,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+4.332561187719766e-05,
+8.551207056736245e-05,
+0.027427483487429134
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.03096907742657623,
+0.07808765472411347,
+0.037882922447846606
+],
+"half": [
+0.11257521701671515,
+0.01,
+0.037882922447846606
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0188
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.10828297019261886,
+0.007598561846656554,
+0.037882922447846606
+],
+"half": [
+0.11257521701671515,
+0.01,
+0.037882922447846606
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "dev",
+"obj_i": 5
+},
+{
+"id": "v34d_52_pose_yaw",
+"entry_k": 790,
+"asset": "COAST_GUARD_BOAT",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 3,
+"pose_goal": 3,
+"psi_deg": -105.735,
+"origin_xy": [
+-0.06876480637669148,
+0.03728997522035846
+],
+"q_start_xyzw": [
+0.5609734429484231,
+-0.7447682508007575,
+0.2875934118586752,
+-0.21890426757205667
+],
+"q_goal_xyzw": [
+-0.556899803533454,
+-0.7478192026944936,
+0.29096284464816385,
+0.2144053915833756
+],
+"p_goal_xy": [
+-0.17560217547911994,
+0.03483317441819685
+],
+"goal_origin_xy": [
+-0.15796646830709943,
+0.040159640079427954
+],
+"d_cm": 12.46,
+"band_cm": [
+10,
+14
+],
+"rot": {
+"rot_deg": 147.33,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+4.332561187719766e-05,
+8.551207056736245e-05,
+0.027427483487429134
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.01959583217381375,
+0.032871713594708654,
+0.044185732395426267
+],
+"half": [
+0.10550287504066232,
+0.01,
+0.044185732395426267
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "dev",
+"obj_i": 5
+},
+{
+"id": "v34d_53_pos",
+"entry_k": 945,
+"asset": "COAST_GUARD_BOAT",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 1,
+"pose_goal": null,
+"psi_deg": -128.669,
+"origin_xy": [
+-0.08667772198901413,
+-0.07177744891380851
+],
+"q_start_xyzw": [
+0.816460604681625,
+-0.2922811147859764,
+0.4709093105578879,
+0.16188962960077805
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.10436719444528494,
+-0.17569854081396055
+],
+"goal_origin_xy": [
+-0.12282504107777284,
+-0.16081738888953126
+],
+"d_cm": 9.61,
+"band_cm": [
+6,
+10
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+4.332561187719766e-05,
+8.551207056736245e-05,
+0.027427483487429134
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.0002099847329922605,
+-0.0805007459785049,
+0.03551925979902153
+],
+"half": [
+0.1024966860146684,
+0.01,
+0.03551925979902153
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "dev",
+"obj_i": 5
+},
+{
+"id": "v34t_500_pos",
+"entry_k": 590,
+"asset": "COAST_GUARD_BOAT",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 1,
+"pose_goal": null,
+"psi_deg": -60.054,
+"origin_xy": [
+-0.18921411234546553,
+0.03944484475386037
+],
+"q_start_xyzw": [
+0.8391569022622315,
+0.21875068558355068,
+0.4802296454511758,
+-0.1316940339279666
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.22584639531303216,
+0.08454482941516994
+],
+"goal_origin_xy": [
+-0.24643342528228648,
+0.07278409040984313
+],
+"d_cm": 6.62,
+"band_cm": [
+6,
+10
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+4.332561187719766e-05,
+8.551207056736245e-05,
+0.027427483487429134
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.10766983432786743,
+0.053390194719599375,
+0.03551925979902153
+],
+"half": [
+0.11433649337394056,
+0.01,
+0.03551925979902153
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.1743847653531128,
+-0.02700823130433342,
+0.03551925979902153
+],
+"half": [
+0.11433649337394056,
+0.01,
+0.03551925979902153
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 5
+},
+{
+"id": "v34t_501_pos",
+"entry_k": 616,
+"asset": "COAST_GUARD_BOAT",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 0,
+"pose_goal": null,
+"psi_deg": 53.206,
+"origin_xy": [
+-0.17095170360604503,
+-0.06589677318512266
+],
+"q_start_xyzw": [
+-0.0015533986425637358,
+-0.002904924199467763,
+-0.1505378493564946,
+0.9885987579797852
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.23266123379852066,
+0.020825325884622582
+],
+"goal_origin_xy": [
+-0.23258334270337921,
+0.02064835684472395
+],
+"d_cm": 10.62,
+"band_cm": [
+10,
+14
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+4.332561187719766e-05,
+8.551207056736245e-05,
+0.027427483487429134
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.10441047737182553,
+-0.07001042623758524,
+0.0378829224478466
+],
+"half": [
+0.11645619762284251,
+0.01,
+0.0378829224478466
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.173276779460865,
+-0.14324182687082743,
+0.0378829224478466
+],
+"half": [
+0.11645619762284251,
+0.01,
+0.0378829224478466
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 5
+},
+{
+"id": "v34t_502_pos",
+"entry_k": 701,
+"asset": "COAST_GUARD_BOAT",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 1,
+"pose_goal": null,
+"psi_deg": 24.556,
+"origin_xy": [
+-0.10728493849759063,
+-0.0734257075315628
+],
+"q_start_xyzw": [
+0.4733835009167934,
+0.7265977085825264,
+0.2665256813232847,
+-0.4206279735556603
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.11728548901636845,
+-0.2227991153009408
+],
+"goal_origin_xy": [
+-0.1075107228335018,
+-0.24439991924377302
+],
+"d_cm": 17.1,
+"band_cm": [
+14,
+18
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+4.332561187719766e-05,
+8.551207056736245e-05,
+0.027427483487429134
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 5
+},
+{
+"id": "v34t_503_yaw",
+"entry_k": 195,
+"asset": "COAST_GUARD_BOAT",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 3,
+"pose_goal": 3,
+"psi_deg": 71.454,
+"origin_xy": [
+-0.09574893115366534,
+-0.1597592159562539
+],
+"q_start_xyzw": [
+0.7583015073445223,
+0.5425401137733994,
+-0.21178552222598335,
+-0.2928753002239001
+],
+"q_goal_xyzw": [
+0.8587250399490705,
+-0.36326609648946784,
+0.13913116773308784,
+-0.33357393044271244
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.09574893115366534,
+-0.1597592159562539
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 117.02,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+4.332561187719766e-05,
+8.551207056736245e-05,
+0.027427483487429134
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.019337464788888467,
+-0.15442796087905697,
+0.044185732395426267
+],
+"half": [
+0.10552142685388047,
+0.01,
+0.044185732395426267
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0287
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.11423811880212084,
+-0.2196295122487208,
+0.044185732395426267
+],
+"half": [
+0.10552142685388047,
+0.01,
+0.044185732395426267
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 5
+},
+{
+"id": "v34t_504_yaw",
+"entry_k": 818,
+"asset": "COAST_GUARD_BOAT",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 2,
+"pose_goal": 2,
+"psi_deg": -151.875,
+"origin_xy": [
+-0.04775141807883951,
+-0.12003142840176584
+],
+"q_start_xyzw": [
+0.44301513008527466,
+0.7391159688242191,
+-0.26084962729975597,
+0.43520414874187685
+],
+"q_goal_xyzw": [
+-0.05549693118027061,
+0.8599272710439001,
+0.03268188317803015,
+0.5063369171376909
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.04775141807883951,
+-0.12003142840176584
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 69.26,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+4.332561187719766e-05,
+8.551207056736245e-05,
+0.027427483487429134
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.03680059927123818,
+-0.1406426633674418,
+0.03622077475673685
+],
+"half": [
+0.10858056889255678,
+0.01,
+0.03622077475673685
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.042030579855301384,
+-0.20311173803150628,
+0.03622077475673685
+],
+"half": [
+0.10858056889255678,
+0.01,
+0.03622077475673685
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 5
+},
+{
+"id": "v34t_505_yaw",
+"entry_k": 608,
+"asset": "COAST_GUARD_BOAT",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 1,
+"pose_goal": 1,
+"psi_deg": 30.41,
+"origin_xy": [
+-0.028749383053041783,
+0.029178376683325347
+],
+"q_start_xyzw": [
+0.43566009073349354,
+0.7498242823486726,
+0.2446973775588312,
+-0.433690009520871
+],
+"q_goal_xyzw": [
+0.8642715371259923,
+-0.07121010582419013,
+0.4967554375609711,
+0.03461020363982961
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.028749383053041783,
+0.029178376683325347
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 129.11,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+4.332561187719766e-05,
+8.551207056736245e-05,
+0.027427483487429134
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.054342640232602005,
+0.043894275646403365,
+0.03551925979902151
+],
+"half": [
+0.11419077564188682,
+0.01,
+0.03551925979902151
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0268
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.04281439764937325,
+-0.047520854280143306,
+0.03551925979902151
+],
+"half": [
+0.11419077564188682,
+0.01,
+0.03551925979902151
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0402
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 5
+},
+{
+"id": "v34t_506_face",
+"entry_k": 543,
+"asset": "COAST_GUARD_BOAT",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 1,
+"pose_goal": 3,
+"psi_deg": -110.174,
+"origin_xy": [
+-0.16783862969728353,
+-0.11922984716892329
+],
+"q_start_xyzw": [
+0.8528187152242139,
+-0.15727812314794043,
+0.49080461544226595,
+0.08411100048716433
+],
+"q_goal_xyzw": [
+0.47760408451006425,
+0.8007904154980449,
+-0.3113406915203193,
+-0.18356476434605198
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.16783862969728353,
+-0.11922984716892329
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 167.01,
+"axis_tilt_deg": 34.2,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+4.332561187719766e-05,
+8.551207056736245e-05,
+0.027427483487429134
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.08366409206642648,
+-0.12166809663610173,
+0.03551925979902151
+],
+"half": [
+0.11215583441398605,
+0.01,
+0.03551925979902151
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.14762879898492123,
+-0.20272786849381863,
+0.03551925979902151
+],
+"half": [
+0.11215583441398605,
+0.01,
+0.03551925979902151
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 5
+},
+{
+"id": "v34t_507_face",
+"entry_k": 251,
+"asset": "COAST_GUARD_BOAT",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 0,
+"pose_goal": 3,
+"psi_deg": -24.215,
+"origin_xy": [
+-0.04992163933401442,
+-0.002042703463543627
+],
+"q_start_xyzw": [
+-0.0030288485987967845,
+-0.0012952637233162362,
+-0.735727324769493,
+0.6772698516511552
+],
+"q_goal_xyzw": [
+0.34480560564845986,
+-0.8663025137950522,
+0.33512600381717494,
+-0.13534995556446633
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.04992163933401442,
+-0.002042703463543627
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 140.47,
+"axis_tilt_deg": 82.0,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+4.332561187719766e-05,
+8.551207056736245e-05,
+0.027427483487429134
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.028945399112600675,
+-0.0006692677050278861,
+0.0378829224478466
+],
+"half": [
+0.11686267071464175,
+0.01,
+0.0378829224478466
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.05444289948843286,
+-0.07873228840843816,
+0.0378829224478466
+],
+"half": [
+0.11686267071464175,
+0.01,
+0.0378829224478466
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0262
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 5
+},
+{
+"id": "v34t_508_face",
+"entry_k": 785,
+"asset": "COAST_GUARD_BOAT",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 0,
+"pose_goal": 1,
+"psi_deg": 152.363,
+"origin_xy": [
+-0.10738470991279915,
+-0.07429607205201093
+],
+"q_start_xyzw": [
+0.0012042573450174664,
+-0.003066169629088346,
+0.655002140667047,
+0.7556198409846309
+],
+"q_goal_xyzw": [
+0.6768153889349333,
+-0.5421781057535178,
+0.39254408342150865,
+0.30638696694401024
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.10738470991279915,
+-0.07429607205201093
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 121.17,
+"axis_tilt_deg": 83.6,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+4.332561187719766e-05,
+8.551207056736245e-05,
+0.027427483487429134
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.027472732649110723,
+-0.07593691145224378,
+0.037882922447846606
+],
+"half": [
+0.11714114797498998,
+0.01,
+0.037882922447846606
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.012
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.10295348375863538,
+-0.15711498772106522,
+0.037882922447846606
+],
+"half": [
+0.11714114797498998,
+0.01,
+0.037882922447846606
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0323
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 5
+},
+{
+"id": "v34t_509_pose_yaw",
+"entry_k": 668,
+"asset": "COAST_GUARD_BOAT",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": -104.732,
+"origin_xy": [
+-0.0571500505474041,
+0.005915500693926629
+],
+"q_start_xyzw": [
+-0.003148473753955112,
+0.0009688885219818066,
+-0.9991373882487643,
+0.04139598738393386
+],
+"q_goal_xyzw": [
+5.528221729643956e-05,
+0.0032937176296432987,
+-0.31756414138633315,
+-0.9482310712445642
+],
+"p_goal_xy": [
+-0.13280850742348674,
+0.02289134651834261
+],
+"goal_origin_xy": [
+-0.13261930776314915,
+0.022851489871304528
+],
+"d_cm": 7.77,
+"band_cm": [
+6,
+10
+],
+"rot": {
+"rot_deg": 147.71,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+4.332561187719766e-05,
+8.551207056736245e-05,
+0.027427483487429134
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.002924577972121055,
+0.010601257197646497,
+0.037882922447846606
+],
+"half": [
+0.11671711581465946,
+0.01,
+0.037882922447846606
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 5
+},
+{
+"id": "v34t_510_pose_yaw",
+"entry_k": 852,
+"asset": "COAST_GUARD_BOAT",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": -102.296,
+"origin_xy": [
+-0.18221826130568544,
+0.10652956393519278
+],
+"q_start_xyzw": [
+-0.0031683612259791054,
+0.0009017311623119513,
+-0.9980314492035907,
+0.06262886529894492
+],
+"q_goal_xyzw": [
+-0.0031828143827167367,
+-0.0008493082788621317,
+-0.8249300762792602,
+0.5652251919526823
+],
+"p_goal_xy": [
+-0.03575010047411395,
+0.0021804266304016485
+],
+"goal_origin_xy": [
+-0.03593189714818357,
+0.0021145856622875408
+],
+"d_cm": 17.96,
+"band_cm": [
+14,
+18
+],
+"rot": {
+"rot_deg": 61.65,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+4.332561187719766e-05,
+8.551207056736245e-05,
+0.027427483487429134
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 5
+},
+{
+"id": "v34t_511_pose_face",
+"entry_k": 186,
+"asset": "COAST_GUARD_BOAT",
+"tool": null,
+"family": "repose",
+"stratum": "face",
+"pose_start": 0,
+"pose_goal": 3,
+"psi_deg": 165.644,
+"origin_xy": [
+-0.16538413478041497,
+0.0035518015868852004
+],
+"q_start_xyzw": [
+0.0015507593626470193,
+-0.002906334004641396,
+0.7379898928486424,
+0.6748037243682804
+],
+"q_goal_xyzw": [
+0.011132208229889518,
+-0.9323341809856347,
+0.3613742684523881,
+-0.006138974366575218
+],
+"p_goal_xy": [
+-0.18198377864701423,
+-0.16154826684746176
+],
+"goal_origin_xy": [
+-0.18247371365005793,
+-0.14313225838769172
+],
+"d_cm": 16.58,
+"band_cm": [
+14,
+18
+],
+"rot": {
+"rot_deg": 149.23,
+"axis_tilt_deg": 75.2,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+4.332561187719766e-05,
+8.551207056736245e-05,
+0.027427483487429134
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "corridor"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_face",
+"rep": 0,
+"split": "test",
+"obj_i": 5
+},
+{
+"id": "v34d_60_face",
+"entry_k": 522,
+"asset": "Ecoforms_Plant_Container_QP_Turquoise",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 0,
+"pose_goal": 3,
+"psi_deg": -132.53,
+"origin_xy": [
+-0.0544258010305973,
+0.09919644509606487
+],
+"q_start_xyzw": [
+0.9970291874454976,
+-0.07674656495041045,
+0.005144106339717816,
+0.004037613162377181
+],
+"q_goal_xyzw": [
+-0.6293767087288177,
+0.2088658266064876,
+0.7106287180197681,
+0.2350890259268825
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.0544258010305973,
+0.09919644509606487
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 100.58,
+"axis_tilt_deg": 77.9,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {
+"congruent": 1
+},
+"attempts": 2,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00041360404709228117,
+0.00021238743985950364,
+0.051195123316998166
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.015541484102306727,
+0.09816344874318961,
+0.04446588114119042
+],
+"half": [
+0.09835007119116357,
+0.01,
+0.04446588114119042
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.05607995159436995,
+0.029164812484890584,
+0.04446588114119042
+],
+"half": [
+0.09835007119116357,
+0.01,
+0.04446588114119042
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "dev",
+"obj_i": 6
+},
+{
+"id": "v34d_61_pose_yaw",
+"entry_k": 396,
+"asset": "Ecoforms_Plant_Container_QP_Turquoise",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 4,
+"pose_goal": 4,
+"psi_deg": 41.762,
+"origin_xy": [
+-0.029694995868193852,
+-0.14566937223926704
+],
+"q_start_xyzw": [
+-0.6213535950740681,
+-0.23612215107521672,
+0.2671870644681444,
+0.6976941394630167
+],
+"q_goal_xyzw": [
+-0.6546259339285653,
+0.11532062681068792,
+-0.12772430477256635,
+0.7361063385343916
+],
+"p_goal_xy": [
+-0.2014836379470192,
+-0.21773574286457464
+],
+"goal_origin_xy": [
+-0.21913336109326792,
+-0.26545004642957104
+],
+"d_cm": 17.68,
+"band_cm": [
+14,
+18
+],
+"rot": {
+"rot_deg": 61.6,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {
+"workspace": 1
+},
+"attempts": 2,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00041360404709228117,
+0.00021238743985950364,
+0.051195123316998166
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.00983806488004789,
+-0.11489703419129957,
+0.04428506272055631
+],
+"half": [
+0.11449823291563092,
+0.01,
+0.04428506272055631
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "dev",
+"obj_i": 6
+},
+{
+"id": "v34d_62_pos",
+"entry_k": 855,
+"asset": "Ecoforms_Plant_Container_QP_Turquoise",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 4,
+"pose_goal": null,
+"psi_deg": 145.136,
+"origin_xy": [
+-0.04338778393005474,
+-0.05499631801506677
+],
+"q_start_xyzw": [
+-0.1999450132375216,
+-0.6339210928982437,
+0.7130794399104639,
+0.22289852408018074
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.22630279689682983,
+-0.08191878447836201
+],
+"goal_origin_xy": [
+-0.19688347529911315,
+-0.0404137123960011
+],
+"d_cm": 15.42,
+"band_cm": [
+14,
+18
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00041360404709228117,
+0.00021238743985950364,
+0.051195123316998166
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.0032621191951871936,
+-0.09138761813540286,
+0.04428506272055631
+],
+"half": [
+0.11546180885289231,
+0.01,
+0.04428506272055631
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "corridor"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "dev",
+"obj_i": 6
+},
+{
+"id": "v34d_63_yaw",
+"entry_k": 705,
+"asset": "Ecoforms_Plant_Container_QP_Turquoise",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 1,
+"pose_goal": 1,
+"psi_deg": -76.389,
+"origin_xy": [
+-0.13709264837705057,
+0.002098364920505358
+],
+"q_start_xyzw": [
+-0.6526905459814727,
+-0.07735478033875376,
+-0.7482826729115735,
+0.08991290544444347
+],
+"q_goal_xyzw": [
+-0.2809822919270325,
+0.5941697253127944,
+-0.32329956569458757,
+-0.68080002935285
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.13709264837705057,
+0.002098364920505358
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 142.9,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00041360404709228117,
+0.00021238743985950364,
+0.051195123316998166
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.016382712808138605,
+0.011296389634678498,
+0.0442848300125679
+],
+"half": [
+0.1076247534552873,
+0.01,
+0.0442848300125679
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.09503594087512723,
+-0.11314988391345311,
+0.0442848300125679
+],
+"half": [
+0.1076247534552873,
+0.01,
+0.0442848300125679
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0753
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "dev",
+"obj_i": 6
+},
+{
+"id": "v34t_600_pos",
+"entry_k": 728,
+"asset": "Ecoforms_Plant_Container_QP_Turquoise",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 1,
+"pose_goal": null,
+"psi_deg": -42.157,
+"origin_xy": [
+-0.0796565031689106,
+-0.03098992567603684
+],
+"q_start_xyzw": [
+-0.6010160994666714,
+-0.26602323025765606,
+-0.6886783943066629,
+0.3061590409580402
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+0.03764667097146746,
+0.013031744788489508
+],
+"goal_origin_xy": [
+0.003485653871713748,
+-0.024382409860051253
+],
+"d_cm": 8.34,
+"band_cm": [
+6,
+10
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00041360404709228117,
+0.00021238743985950364,
+0.051195123316998166
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 6
+},
+{
+"id": "v34t_601_pos",
+"entry_k": 8,
+"asset": "Ecoforms_Plant_Container_QP_Turquoise",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 2,
+"pose_goal": null,
+"psi_deg": -156.751,
+"origin_xy": [
+-0.08571492275736747,
+0.09778283900655707
+],
+"q_start_xyzw": [
+0.647199930719283,
+0.13268110486480608,
+0.1517602100023823,
+0.7351848833788971
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.08869300629085893,
+-0.08508195513989694
+],
+"goal_origin_xy": [
+-0.10910643845728166,
+-0.03861319438702501
+],
+"d_cm": 13.84,
+"band_cm": [
+10,
+14
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00041360404709228117,
+0.00021238743985950364,
+0.051195123316998166
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.011084194196807312,
+0.05777690705690205,
+0.04429008468986841
+],
+"half": [
+0.11224041883726478,
+0.01,
+0.04429008468986841
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 6
+},
+{
+"id": "v34t_602_pos",
+"entry_k": 621,
+"asset": "Ecoforms_Plant_Container_QP_Turquoise",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 0,
+"pose_goal": null,
+"psi_deg": -57.12,
+"origin_xy": [
+-0.13011190932633193,
+-0.028131508821077233
+],
+"q_start_xyzw": [
+0.8357578960786972,
+0.5490591725779894,
+0.0065392518384832996,
+4.8326765040405176e-05
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.27056890321609306,
+-0.11962363721732194
+],
+"goal_origin_xy": [
+-0.2714903208225865,
+-0.12028238506924203
+],
+"d_cm": 16.88,
+"band_cm": [
+14,
+18
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00041360404709228117,
+0.00021238743985950364,
+0.051195123316998166
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.05320686176168925,
+-0.02999253102777228,
+0.04446588114119042
+],
+"half": [
+0.1117048873313907,
+0.01,
+0.04446588114119042
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 6
+},
+{
+"id": "v34t_603_yaw",
+"entry_k": 624,
+"asset": "Ecoforms_Plant_Container_QP_Turquoise",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 3,
+"pose_goal": 3,
+"psi_deg": 140.114,
+"origin_xy": [
+-0.042159532279215095,
+0.05006197852232236
+],
+"q_start_xyzw": [
+-0.6008506176624273,
+-0.28056819183401743,
+0.6779107600526392,
+-0.31732794769846967
+],
+"q_goal_xyzw": [
+-0.5881376231371238,
+0.3063235401743474,
+0.6641836070079385,
+0.3451378871807528
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.042159532279215095,
+0.05006197852232236
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 105.08,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00041360404709228117,
+0.00021238743985950364,
+0.051195123316998166
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.0022620265798781597,
+0.016738374683845286,
+0.044475739433153055
+],
+"half": [
+0.11575857640716448,
+0.01,
+0.044475739433153055
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.0687588790812127,
+-0.06949131775823533,
+0.044475739433153055
+],
+"half": [
+0.11575857640716448,
+0.01,
+0.044475739433153055
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 6
+},
+{
+"id": "v34t_604_yaw",
+"entry_k": 910,
+"asset": "Ecoforms_Plant_Container_QP_Turquoise",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 4,
+"pose_goal": 4,
+"psi_deg": 88.21,
+"origin_xy": [
+-0.07308276152894921,
+-0.015679348687564987
+],
+"q_start_xyzw": [
+-0.47789498522433044,
+-0.46200686514086925,
+0.5206578714618229,
+0.5357997952080493
+],
+"q_goal_xyzw": [
+-0.1402716552205094,
+-0.649736733671073,
+0.7306831663321317,
+0.15578238057942925
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.07308276152894921,
+-0.015679348687564987
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 67.57,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00041360404709228117,
+0.00021238743985950364,
+0.051195123316998166
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.033801952039179364,
+-0.01628447759867079,
+0.044285062720556295
+],
+"half": [
+0.09670349391633311,
+0.01,
+0.044285062720556295
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0268
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.11611712597145131,
+-0.1338084702054859,
+0.044285062720556295
+],
+"half": [
+0.09670349391633311,
+0.01,
+0.044285062720556295
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0669
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 6
+},
+{
+"id": "v34t_605_yaw",
+"entry_k": 425,
+"asset": "Ecoforms_Plant_Container_QP_Turquoise",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 2,
+"pose_goal": 2,
+"psi_deg": -168.895,
+"origin_xy": [
+-0.0861346868198453,
+0.09412989166968802
+],
+"q_start_xyzw": [
+0.6576038201132997,
+0.0634763080494249,
+0.07314137869222721,
+0.7471133199266426
+],
+"q_goal_xyzw": [
+0.24407003138552982,
+0.6139233223218163,
+0.6979557075998164,
+0.2763798189406189
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.0861346868198453,
+0.09412989166968802
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 125.61,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00041360404709228117,
+0.00021238743985950364,
+0.051195123316998166
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.02470646613460127,
+0.051849488817335865,
+0.04429008468986842
+],
+"half": [
+0.10501940146464285,
+0.01,
+0.04429008468986842
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0399
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.07982064448128473,
+-0.02504162304042866,
+0.04429008468986842
+],
+"half": [
+0.10501940146464285,
+0.01,
+0.04429008468986842
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 6
+},
+{
+"id": "v34t_606_face",
+"entry_k": 646,
+"asset": "Ecoforms_Plant_Container_QP_Turquoise",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 0,
+"pose_goal": 3,
+"psi_deg": 17.186,
+"origin_xy": [
+-0.09070967409425315,
+0.06699038705068178
+],
+"q_start_xyzw": [
+0.3345181034994442,
+0.9423666347452311,
+0.0052411357503784955,
+-0.003910837011360984
+],
+"q_goal_xyzw": [
+0.3173821840695715,
+0.582244385331073,
+-0.3576265513831507,
+0.6575433633848526
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.09070967409425315,
+0.06699038705068178
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 98.85,
+"axis_tilt_deg": 82.0,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00041360404709228117,
+0.00021238743985950364,
+0.051195123316998166
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.012585052276800707,
+0.0670482515604779,
+0.04446588114119041
+],
+"half": [
+0.11893523606175263,
+0.01,
+0.04446588114119041
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0341
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.08876032875512282,
+-0.0504035686406438,
+0.04446588114119041
+],
+"half": [
+0.11893523606175263,
+0.01,
+0.04446588114119041
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0492
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 6
+},
+{
+"id": "v34t_607_face",
+"entry_k": 705,
+"asset": "Ecoforms_Plant_Container_QP_Turquoise",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 0,
+"pose_goal": 2,
+"psi_deg": -34.601,
+"origin_xy": [
+-0.04939269420364448,
+0.09113795975471958
+],
+"q_start_xyzw": [
+0.7124682738496795,
+0.7016738520192802,
+0.006422829245434103,
+-0.001229396017287702
+],
+"q_goal_xyzw": [
+-0.4044655312230929,
+0.5223788471632553,
+0.5929354939114584,
+-0.4603862228051407
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.04939269420364448,
+0.09113795975471958
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 170.51,
+"axis_tilt_deg": 48.7,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00041360404709228117,
+0.00021238743985950364,
+0.051195123316998166
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.015719112614657228,
+0.08964211364229335,
+0.04446588114119042
+],
+"half": [
+0.08901337700745703,
+0.01,
+0.04446588114119042
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.04814139889052996,
+0.02752939698658599,
+0.04446588114119042
+],
+"half": [
+0.08901337700745703,
+0.01,
+0.04446588114119042
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 6
+},
+{
+"id": "v34t_608_face",
+"entry_k": 310,
+"asset": "Ecoforms_Plant_Container_QP_Turquoise",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 3,
+"pose_goal": 0,
+"psi_deg": 156.017,
+"origin_xy": [
+-0.11717349455473251,
+-0.04846207903717328
+],
+"q_start_xyzw": [
+-0.5562613169682679,
+-0.360989365853149,
+0.6274954009809818,
+-0.4080558132576798
+],
+"q_goal_xyzw": [
+0.9292359634759793,
+0.3694289647994392,
+0.00639543861179107,
+0.0013647399188630718
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.11717349455473251,
+-0.04846207903717328
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 99.4,
+"axis_tilt_deg": 80.5,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00041360404709228117,
+0.00021238743985950364,
+0.051195123316998166
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.04027526539057204,
+-0.08779877125679338,
+0.044475739433153055
+],
+"half": [
+0.11349685478719493,
+0.01,
+0.044475739433153055
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0424
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.13362379753964995,
+-0.17149606053852753,
+0.044475739433153055
+],
+"half": [
+0.11349685478719493,
+0.01,
+0.044475739433153055
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 6
+},
+{
+"id": "v34t_609_pose_yaw",
+"entry_k": 596,
+"asset": "Ecoforms_Plant_Container_QP_Turquoise",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 2,
+"pose_goal": 2,
+"psi_deg": -50.22,
+"origin_xy": [
+-0.0726733346937431,
+-0.14931768970076506
+],
+"q_start_xyzw": [
+0.2807623402830582,
+0.5980338905028465,
+0.6799577879143158,
+0.3180964959622789
+],
+"q_goal_xyzw": [
+0.6559289586636281,
+0.07892545278703722,
+0.09069309448087096,
+0.7451863771582875
+],
+"p_goal_xy": [
+-0.006099059595097154,
+-0.0408469151074511
+],
+"goal_origin_xy": [
+-0.018607001337054445,
+0.008342568851019083
+],
+"d_cm": 8.06,
+"band_cm": [
+6,
+10
+],
+"rot": {
+"rot_deg": 115.98,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00041360404709228117,
+0.00021238743985950364,
+0.051195123316998166
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.038608209663955506,
+-0.1883257285277134,
+0.04429008468986842
+],
+"half": [
+0.11533658566876559,
+0.01,
+0.04429008468986842
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 6
+},
+{
+"id": "v34t_610_pose_yaw",
+"entry_k": 133,
+"asset": "Ecoforms_Plant_Container_QP_Turquoise",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 2,
+"pose_goal": 2,
+"psi_deg": 29.79,
+"origin_xy": [
+-0.13104753835724642,
+-0.03344061693011807
+],
+"q_start_xyzw": [
+-0.16938812506061002,
+0.6385762984950518,
+0.7253294755636879,
+-0.19345574679320152
+],
+"q_goal_xyzw": [
+-0.6564961274660779,
+-0.07405984426957468,
+-0.08516535605037588,
+-0.7458383445610868
+],
+"p_goal_xy": [
+-0.030171440656549097,
+0.0846865386214545
+],
+"goal_origin_xy": [
+-0.0419485882610368,
+0.13405609131360377
+],
+"d_cm": 14.67,
+"band_cm": [
+14,
+18
+],
+"rot": {
+"rot_deg": 163.16,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00041360404709228117,
+0.00021238743985950364,
+0.051195123316998166
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.15057409304017655,
+-0.06643608464622149,
+0.04429008468986842
+],
+"half": [
+0.1144828224915862,
+0.01,
+0.04429008468986842
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 6
+},
+{
+"id": "v34t_611_pose_face",
+"entry_k": 649,
+"asset": "Ecoforms_Plant_Container_QP_Turquoise",
+"tool": null,
+"family": "repose",
+"stratum": "face",
+"pose_start": 0,
+"pose_goal": 5,
+"psi_deg": 86.64,
+"origin_xy": [
+-0.09383839822239741,
+0.07446881225674656
+],
+"q_start_xyzw": [
+-0.26190685932226915,
+0.9650709988855026,
+0.002079661422417415,
+-0.006199932132808814
+],
+"q_goal_xyzw": [
+-0.005616499751993936,
+-0.0030728754514422673,
+0.9968104423993145,
+-0.07954843990097343
+],
+"p_goal_xy": [
+-0.14668213366043745,
+0.23656498585359462
+],
+"goal_origin_xy": [
+-0.1457592679389784,
+0.23719963552009093
+],
+"d_cm": 17.01,
+"band_cm": [
+14,
+18
+],
+"rot": {
+"rot_deg": 179.88,
+"axis_tilt_deg": 90.0,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+0.00041360404709228117,
+0.00021238743985950364,
+0.051195123316998166
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.017067759248247688,
+0.07631447457067449,
+0.04446588114119041
+],
+"half": [
+0.11598554716161366,
+0.01,
+0.04446588114119041
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.09320845681589258,
+-0.0034428068394236067,
+0.04446588114119041
+],
+"half": [
+0.11598554716161366,
+0.01,
+0.04446588114119041
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pose_face",
+"rep": 0,
+"split": "test",
+"obj_i": 6
+},
+{
+"id": "v34d_70_pose_yaw",
+"entry_k": 924,
+"asset": "Great_Dinos_Triceratops_Toy",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 1,
+"pose_goal": 1,
+"psi_deg": -116.813,
+"origin_xy": [
+-0.1707676014261209,
+-0.10853862668463807
+],
+"q_start_xyzw": [
+0.5626302336774133,
+0.43134458139360315,
+0.3059628838551398,
+0.6354335417315669
+],
+"q_goal_xyzw": [
+0.7081800045438686,
+0.03304555809438727,
+-0.11146049445078815,
+0.696394737509742
+],
+"p_goal_xy": [
+-0.11079146377114685,
+-0.06581865131613691
+],
+"goal_origin_xy": [
+-0.10618916144332322,
+-0.027279584653877084
+],
+"d_cm": 6.56,
+"band_cm": [
+6,
+10
+],
+"rot": {
+"rot_deg": 69.61,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-7.219059358499162e-05,
+-0.0009435228478920954,
+0.03881727972436319
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.13589495641400123,
+-0.18039218115463718,
+0.02286930523139513
+],
+"half": [
+0.08116912853228266,
+0.01,
+0.02286930523139513
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "dev",
+"obj_i": 7
+},
+{
+"id": "v34d_71_pos",
+"entry_k": 429,
+"asset": "Great_Dinos_Triceratops_Toy",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 1,
+"pose_goal": null,
+"psi_deg": -55.196,
+"origin_xy": [
+-0.09187544963986079,
+-0.12035771669514551
+],
+"q_start_xyzw": [
+0.26231271226401826,
+0.6586372056984161,
+0.588236470976351,
+0.3890590269711848
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.1770041697882507,
+-0.1409607286937254
+],
+"goal_origin_xy": [
+-0.20902333447673166,
+-0.16289731773046334
+],
+"d_cm": 12.46,
+"band_cm": [
+10,
+14
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-7.219059358499162e-05,
+-0.0009435228478920954,
+0.03881727972436319
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.0014188715952595798,
+-0.09800890112318421,
+0.02286930523139513
+],
+"half": [
+0.0798203700216157,
+0.01,
+0.02286930523139513
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "dev",
+"obj_i": 7
+},
+{
+"id": "v34d_72_yaw",
+"entry_k": 278,
+"asset": "Great_Dinos_Triceratops_Toy",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": 143.949,
+"origin_xy": [
+-0.025775372074695824,
+-0.10265512265230431
+],
+"q_start_xyzw": [
+0.37420135536531623,
+0.6113652847720307,
+-0.6950570790968373,
+-0.05569103173534532
+],
+"q_goal_xyzw": [
+0.7054663300768094,
+0.12693077999281324,
+-0.42049643490268485,
+-0.556227096114983
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.025775372074695824,
+-0.10265512265230431
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 96.66,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-7.219059358499162e-05,
+-0.0009435228478920954,
+0.03881727972436319
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.005429296102258202,
+-0.13457445769562512,
+0.027158289809647976
+],
+"half": [
+0.08013872051590418,
+0.01,
+0.027158289809647976
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.048162027278113306,
+-0.19476547008791156,
+0.027158289809647976
+],
+"half": [
+0.08013872051590418,
+0.01,
+0.027158289809647976
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "dev",
+"obj_i": 7
+},
+{
+"id": "v34d_73_face",
+"entry_k": 794,
+"asset": "Great_Dinos_Triceratops_Toy",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 0,
+"pose_goal": 2,
+"psi_deg": -32.216,
+"origin_xy": [
+-0.04708117679646304,
+0.07122910271949301
+],
+"q_start_xyzw": [
+0.6235420013600345,
+-0.3535385952361475,
+0.03240664908967167,
+-0.6965311502819909
+],
+"q_goal_xyzw": [
+-0.3022556551787793,
+-0.6357547087254833,
+0.39253126875098043,
+0.5919262389002268
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.04708117679646304,
+0.07122910271949301
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 137.4,
+"axis_tilt_deg": 31.3,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-7.219059358499162e-05,
+-0.0009435228478920954,
+0.03881727972436319
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.026543987867097506,
+0.1045740440467631,
+0.027158289809647976
+],
+"half": [
+0.08147627095732536,
+0.01,
+0.027158289809647976
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.026879167770492787,
+0.012760753173588393,
+0.027158289809647976
+],
+"half": [
+0.08147627095732536,
+0.01,
+0.027158289809647976
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0413
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "dev",
+"obj_i": 7
+},
+{
+"id": "v34t_700_pos",
+"entry_k": 953,
+"asset": "Great_Dinos_Triceratops_Toy",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 0,
+"pose_goal": null,
+"psi_deg": 77.186,
+"origin_xy": [
+-0.0640456409674848,
+0.041152329652219904
+],
+"q_start_xyzw": [
+0.6488479270043097,
+0.30461538602610977,
+-0.5497482735312635,
+-0.4289320108919005
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.049612850768815255,
+0.012843176480515483
+],
+"goal_origin_xy": [
+-0.011833535198278643,
+0.003878739553286728
+],
+"d_cm": 6.42,
+"band_cm": [
+6,
+10
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-7.219059358499162e-05,
+-0.0009435228478920954,
+0.03881727972436319
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 7
+},
+{
+"id": "v34t_701_pos",
+"entry_k": 241,
+"asset": "Great_Dinos_Triceratops_Toy",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 1,
+"pose_goal": null,
+"psi_deg": 2.288,
+"origin_xy": [
+-0.15586564944029446,
+0.04129860963387719
+],
+"q_start_xyzw": [
+-0.08672423703535224,
+0.7036262036452022,
+0.7028477091362053,
+0.05825950580347136
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.03821790891467593,
+0.04338961354220087
+],
+"goal_origin_xy": [
+-0.036931279006337386,
+0.004598049647537274
+],
+"d_cm": 12.45,
+"band_cm": [
+10,
+14
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-7.219059358499162e-05,
+-0.0009435228478920954,
+0.03881727972436319
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 7
+},
+{
+"id": "v34t_702_pos",
+"entry_k": 704,
+"asset": "Great_Dinos_Triceratops_Toy",
+"tool": null,
+"family": "reposition",
+"stratum": null,
+"pose_start": 0,
+"pose_goal": null,
+"psi_deg": 127.198,
+"origin_xy": [
+-0.07753807675108093,
+-0.10254342248731615
+],
+"q_start_xyzw": [
+0.45926333056774965,
+0.5503374955220148,
+-0.6795317177989886,
+-0.1563409054711212
+],
+"q_goal_xyzw": null,
+"p_goal_xy": [
+-0.1626529869275343,
+0.008083077531239078
+],
+"goal_origin_xy": [
+-0.1315065201112597,
+0.03126788762886892
+],
+"d_cm": 14.43,
+"band_cm": [
+14,
+18
+],
+"rot": null,
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-7.219059358499162e-05,
+-0.0009435228478920954,
+0.03881727972436319
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.04955759323351748,
+-0.12665601402291776,
+0.02715828980964797
+],
+"half": [
+0.07880251902301028,
+0.01,
+0.02715828980964797
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.10817448010137161,
+-0.18139943743693965,
+0.02715828980964797
+],
+"half": [
+0.07880251902301028,
+0.01,
+0.02715828980964797
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pos",
+"rep": 0,
+"split": "test",
+"obj_i": 7
+},
+{
+"id": "v34t_703_yaw",
+"entry_k": 514,
+"asset": "Great_Dinos_Triceratops_Toy",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": 151.977,
+"origin_xy": [
+-0.18776132095900505,
+0.03912196115576316
+],
+"q_start_xyzw": [
+0.33048757114402677,
+0.6360598486785246,
+-0.6972504735097175,
+-0.006900102089765074
+],
+"q_goal_xyzw": [
+0.6883642430319133,
+0.19987204581113047,
+-0.47625701060802095,
+-0.5092986295535122
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.18776132095900505,
+0.03912196115576316
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 92.71,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-7.219059358499162e-05,
+-0.0009435228478920954,
+0.03881727972436319
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.15526783537130018,
+0.004388975484961059,
+0.027158289809647976
+],
+"half": [
+0.08252133803848502,
+0.01,
+0.027158289809647976
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.20547080957941202,
+-0.05722140035872941,
+0.027158289809647976
+],
+"half": [
+0.08252133803848502,
+0.01,
+0.027158289809647976
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 7
+},
+{
+"id": "v34t_704_yaw",
+"entry_k": 40,
+"asset": "Great_Dinos_Triceratops_Toy",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 1,
+"pose_goal": 1,
+"psi_deg": -174.864,
+"origin_xy": [
+-0.04902686581466101,
+0.0006037137521083813
+],
+"q_start_xyzw": [
+0.7012539575871866,
+0.10418164288314788,
+-0.04077667699156315,
+0.704078358471557
+],
+"q_goal_xyzw": [
+0.08862381624414845,
+0.7033894703077711,
+0.667050517858576,
+0.228981830892938
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.04902686581466101,
+0.0006037137521083813
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 148.74,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-7.219059358499162e-05,
+-0.0009435228478920954,
+0.03881727972436319
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.018475384867682063,
+-0.03826110530217821,
+0.022869305231395128
+],
+"half": [
+0.08082068341390249,
+0.01,
+0.022869305231395128
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0183
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.04544559435866417,
+-0.09953901207996374,
+0.022869305231395128
+],
+"half": [
+0.08082068341390249,
+0.01,
+0.022869305231395128
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 7
+},
+{
+"id": "v34t_705_yaw",
+"entry_k": 607,
+"asset": "Great_Dinos_Triceratops_Toy",
+"tool": null,
+"family": "reorientation",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": -142.662,
+"origin_xy": [
+-0.10938263251046387,
+-0.00273354702467854
+],
+"q_start_xyzw": [
+0.0652734612516897,
+-0.7138161815466569,
+0.590597655128387,
+-0.37067538895268615
+],
+"q_goal_xyzw": [
+0.5485702893268345,
+-0.4613727380865702,
+0.1589485328144182,
+-0.6789265042215675
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.10938263251046387,
+-0.00273354702467854
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 89.42,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-7.219059358499162e-05,
+-0.0009435228478920954,
+0.03881727972436319
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.02228590552804291,
+-0.033310794289571684,
+0.02715828980964797
+],
+"half": [
+0.07874426287587935,
+0.01,
+0.02715828980964797
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0181
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.08519506896003465,
+-0.09346707038100562,
+0.02715828980964797
+],
+"half": [
+0.07874426287587935,
+0.01,
+0.02715828980964797
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 7
+},
+{
+"id": "v34t_706_face",
+"entry_k": 3,
+"asset": "Great_Dinos_Triceratops_Toy",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 0,
+"pose_goal": 2,
+"psi_deg": 117.977,
+"origin_xy": [
+-0.1099063676588071,
+-0.006256645077968165
+],
+"q_start_xyzw": [
+0.502015329203805,
+0.5116393016823679,
+-0.6647654835846248,
+-0.21045827627554617
+],
+"q_goal_xyzw": [
+-0.6171661239662286,
+0.3385978531867546,
+-0.6136834120438164,
+0.3575613779871677
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.1099063676588071,
+-0.006256645077968165
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 157.38,
+"axis_tilt_deg": 29.6,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-7.219059358499162e-05,
+-0.0009435228478920954,
+0.03881727972436319
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.015041411925076575,
+-0.025148229447040298,
+0.02715828980964797
+],
+"half": [
+0.08173686465956102,
+0.01,
+0.02715828980964797
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.0788
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.1440108295491624,
+-0.07831257733690582,
+0.02715828980964797
+],
+"half": [
+0.08173686465956102,
+0.01,
+0.02715828980964797
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 7
+},
+{
+"id": "v34t_707_face",
+"entry_k": 888,
+"asset": "Great_Dinos_Triceratops_Toy",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 2,
+"pose_goal": 0,
+"psi_deg": -50.607,
+"origin_xy": [
+-0.035132628681330436,
+-0.07842805025261353
+],
+"q_start_xyzw": [
+-0.693691502297809,
+0.11972731682446691,
+-0.4642309679431613,
+0.5375379778661022
+],
+"q_goal_xyzw": [
+0.7128560298702233,
+0.07503630094353719,
+-0.37872331655602975,
+-0.5854694558345257
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.035132628681330436,
+-0.07842805025261353
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 102.72,
+"axis_tilt_deg": 38.3,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-7.219059358499162e-05,
+-0.0009435228478920954,
+0.03881727972436319
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.05340298118022628,
+-0.05402872095628786,
+0.0267302994531566
+],
+"half": [
+0.07661612900067175,
+0.01,
+0.0267302994531566
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.004663018266567721,
+-0.10963160181586719,
+0.0267302994531566
+],
+"half": [
+0.07661612900067175,
+0.01,
+0.0267302994531566
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 7
+},
+{
+"id": "v34t_708_face",
+"entry_k": 162,
+"asset": "Great_Dinos_Triceratops_Toy",
+"tool": null,
+"family": "reorientation",
+"stratum": "face",
+"pose_start": 2,
+"pose_goal": 0,
+"psi_deg": -54.209,
+"origin_xy": [
+-0.16501342688590617,
+0.05424180580795798
+],
+"q_start_xyzw": [
+-0.6895857851634415,
+0.1414707590094056,
+-0.48089633645811336,
+0.522681722300472
+],
+"q_goal_xyzw": [
+0.19687659527289145,
+-0.6892269379641076,
+0.5113649615282707,
+-0.47403766763788346
+],
+"p_goal_xy": null,
+"goal_origin_xy": [
+-0.16501342688590617,
+0.05424180580795798
+],
+"d_cm": 0.0,
+"band_cm": null,
+"rot": {
+"rot_deg": 86.74,
+"axis_tilt_deg": 44.9,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-7.219059358499162e-05,
+-0.0009435228478920954,
+0.03881727972436319
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.07408865390483255,
+0.07667856828717255,
+0.0267302994531566
+],
+"half": [
+0.07826747662103177,
+0.01,
+0.0267302994531566
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.13307103939859924,
+-0.014363151135070501,
+0.0267302994531566
+],
+"half": [
+0.07826747662103177,
+0.01,
+0.0267302994531566
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.0467
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "face",
+"rep": 0,
+"split": "test",
+"obj_i": 7
+},
+{
+"id": "v34t_709_pose_yaw",
+"entry_k": 669,
+"asset": "Great_Dinos_Triceratops_Toy",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 1,
+"pose_goal": 1,
+"psi_deg": 105.024,
+"origin_xy": [
+-0.06531219899855009,
+0.04000045496768362
+],
+"q_start_xyzw": [
+-0.6037978627365606,
+0.3715360934018187,
+0.48430766448997703,
+-0.5126745150392601
+],
+"q_goal_xyzw": [
+0.3205950758275643,
+0.6323209035771645,
+0.5507855181454142,
+0.44048199197670296
+],
+"p_goal_xy": [
+-0.16606280643526755,
+0.021062293105288028
+],
+"goal_origin_xy": [
+-0.2014993058067451,
+0.00522893091622437
+],
+"d_cm": 6.39,
+"band_cm": [
+6,
+10
+],
+"rot": {
+"rot_deg": 170.56,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-7.219059358499162e-05,
+-0.0009435228478920954,
+0.03881727972436319
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.04269361926635186,
+0.029797932034598667,
+0.02286930523139513
+],
+"half": [
+0.08283308299092296,
+0.01,
+0.02286930523139513
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 7
+},
+{
+"id": "v34t_710_pose_yaw",
+"entry_k": 500,
+"asset": "Great_Dinos_Triceratops_Toy",
+"tool": null,
+"family": "repose",
+"stratum": "yaw",
+"pose_start": 0,
+"pose_goal": 0,
+"psi_deg": 135.288,
+"origin_xy": [
+-0.024972768656423117,
+0.10591664752041971
+],
+"q_start_xyzw": [
+0.41930051716827277,
+0.5813615416279656,
+-0.6888668796551991,
+-0.10801970344563927
+],
+"q_goal_xyzw": [
+-0.044669553855110976,
+0.715401143932557,
+-0.6010374746337799,
+0.35349651809349236
+],
+"p_goal_xy": [
+-0.1620888667416433,
+0.19432919936549817
+],
+"goal_origin_xy": [
+-0.18351958360887696,
+0.22670762102185626
+],
+"d_cm": 15.94,
+"band_cm": [
+14,
+18
+],
+"rot": {
+"rot_deg": 78.75,
+"axis_tilt_deg": 0.0,
+"support_change": false
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-7.219059358499162e-05,
+-0.0009435228478920954,
+0.03881727972436319
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+0.004667847524656259,
+0.07773279137491841,
+0.027158289809647976
+],
+"half": [
+0.07586615433104883,
+0.01,
+0.027158289809647976
+],
+"yaw": 1.5707963267948966,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.051911152675776555,
+0.01995547978549239,
+0.027158289809647976
+],
+"half": [
+0.07586615433104883,
+0.01,
+0.027158289809647976
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pose_yaw",
+"rep": 0,
+"split": "test",
+"obj_i": 7
+},
+{
+"id": "v34t_711_pose_face",
+"entry_k": 24,
+"asset": "Great_Dinos_Triceratops_Toy",
+"tool": null,
+"family": "repose",
+"stratum": "face",
+"pose_start": 0,
+"pose_goal": 2,
+"psi_deg": 138.555,
+"origin_xy": [
+-0.10527753775342223,
+-0.14639613643277333
+],
+"q_start_xyzw": [
+0.4025556775797252,
+0.5930793304693346,
+-0.6916664692147765,
+-0.08833645670015908
+],
+"q_goal_xyzw": [
+-0.5156006517557794,
+0.4792687123766717,
+-0.6825006728758135,
+0.19659679745581948
+],
+"p_goal_xy": [
+0.00512039260678844,
+-0.13772264767929324
+],
+"goal_origin_xy": [
+-0.029755313371894174,
+-0.12068993702579865
+],
+"d_cm": 14.14,
+"band_cm": [
+14,
+18
+],
+"rot": {
+"rot_deg": 115.8,
+"axis_tilt_deg": 34.9,
+"support_change": true
+},
+"n_fix": 0,
+"recipe": null,
+"layout_turn": null,
+"boxes": null,
+"rejected": {},
+"attempts": 1,
+"tol_deg": 30.0,
+"tol_m": 0.03,
+"tol2_deg": 15.0,
+"tol2_m": 0.015,
+"_com_b": [
+-7.219059358499162e-05,
+-0.0009435228478920954,
+0.03881727972436319
+],
+"fixture_options": {
+"none": {
+"boxes": null,
+"ok": true,
+"why": null
+},
+"wall_px": {
+"boxes": null,
+"ok": false,
+"why": "goal_clearance"
+},
+"wall_my": {
+"boxes": [
+{
+"type": "wall",
+"center": [
+-0.13056576149616433,
+-0.23486201180352934,
+0.027158289809647976
+],
+"half": [
+0.07766070710938824,
+0.01,
+0.027158289809647976
+],
+"yaw": 0.0,
+"mu": 0.6,
+"gap_m": 0.01
+}
+],
+"ok": true,
+"why": null
+}
+},
+"strat": "pose_face",
+"rep": 0,
+"split": "test",
+"obj_i": 7
+}
+],
+"sha256": "e4b0d3013dbbf33644c0c1ee79bc6cd6fcca06706a8d5d396aac9e90f8abaeed"
+}

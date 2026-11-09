@@ -1,0 +1,330 @@
+{
+"kind": "phase34_catalog",
+"frozen": "2026-11-09 23:24 CET",
+"bank_sha": "ba76751c1fe6f034de228c37e4b89593646c8458f7955d269774429cbeef905a",
+"tools": [
+"ycb:043_phillips_screwdriver",
+"ycb:048_hammer",
+"ycb:033_spatula",
+"ycb:025_mug"
+],
+"grasps": {
+"ycb:043_phillips_screwdriver": [
+{
+"id": "043_phillips_screwdriver:127",
+"slot": "a",
+"family": "T-handle",
+"affordance": "conventional end",
+"split32": "train",
+"transport_worst": [
+0.4346658036605752,
+0.15072368279244017
+],
+"torque_cap_Nm": 0.2,
+"load_cap_N": 5.0,
+"width": 0.02840779320262527
+},
+{
+"id": "043_phillips_screwdriver:014",
+"slot": "b",
+"family": "T-mid",
+"affordance": "both ends",
+"split32": "train",
+"transport_worst": [
+0.12485367142955163,
+0.1679290874568392
+],
+"torque_cap_Nm": 0.2,
+"load_cap_N": 5.0,
+"width": 0.02673743164910855
+}
+],
+"ycb:048_hammer": [
+{
+"id": "048_hammer:123",
+"slot": "a",
+"family": "T-handle",
+"affordance": "conventional end",
+"split32": "train",
+"transport_worst": [
+0.5595277048014005,
+0.41100614265793683
+],
+"torque_cap_Nm": 0.2,
+"load_cap_N": 5.0,
+"width": 0.032458018661348766
+},
+{
+"id": "048_hammer:068",
+"slot": "b",
+"family": "T-mid",
+"affordance": "both ends",
+"split32": "train",
+"transport_worst": [
+0.49053918624382775,
+0.21027818583896946
+],
+"torque_cap_Nm": 0.2,
+"load_cap_N": 5.0,
+"width": 0.029820671912821194
+}
+],
+"ycb:033_spatula": [
+{
+"id": "033_spatula:087",
+"slot": "a",
+"family": "T-handle",
+"affordance": "conventional end",
+"split32": "train",
+"transport_worst": [
+0.3041167390680653,
+0.08498100715424306
+],
+"torque_cap_Nm": 0.2,
+"load_cap_N": 5.0,
+"width": 0.027295237107377336
+},
+{
+"id": "033_spatula:009",
+"slot": "b",
+"family": "T-mid",
+"affordance": "both ends",
+"split32": "test",
+"transport_worst": [
+0.22802664745103896,
+0.1105791671006405
+],
+"torque_cap_Nm": 0.2,
+"load_cap_N": 5.0,
+"width": 0.020387189324986937
+}
+],
+"ycb:025_mug": [
+{
+"id": "025_mug:037",
+"slot": "a",
+"family": "A-handle",
+"affordance": "conventional tip",
+"split32": "train",
+"transport_worst": [
+0.6619049718844506,
+0.49672761878619875
+],
+"torque_cap_Nm": 0.2,
+"load_cap_N": 5.0,
+"width": 0.06399766740549939
+},
+{
+"id": "025_mug:012",
+"slot": "b",
+"family": "T-handle",
+"affordance": "conventional end",
+"split32": "test",
+"transport_worst": [
+0.8948274188940314,
+0.9129715942773637
+],
+"torque_cap_Nm": 0.2,
+"load_cap_N": 5.0,
+"width": 0.0578481041209843
+}
+]
+},
+"grasp_rule": "a = handle-family (T-/A-handle) matrix grasp with the highest screening torque capacity, b = same among other families; ties by smallest worst transport slip (mm + deg); fallback b = second best overall",
+"fixtures": {
+"options": [
+"none",
+"wall_px",
+"wall_my"
+],
+"direction_rad": {
+"none": null,
+"wall_px": 0.0,
+"wall_my": -1.5707963267948966
+},
+"wall_recipe": {
+"kind": "wall",
+"L_D": 2.0,
+"T_D": null,
+"T_abs": 0.02,
+"H_H": 1.0,
+"gap": 0.01,
+"off": 0.0,
+"turn_deg": 0.0,
+"mu": 0.6
+},
+"setup": "installed by the experimenter before the episode (external setup, not executed by the robot)"
+},
+"configs": [
+{
+"id": "043_phillips_screwdriver|127|none",
+"tool": "ycb:043_phillips_screwdriver",
+"grasp_id": "043_phillips_screwdriver:127",
+"grasp_slot": 0,
+"fixture": "none"
+},
+{
+"id": "043_phillips_screwdriver|127|wall_px",
+"tool": "ycb:043_phillips_screwdriver",
+"grasp_id": "043_phillips_screwdriver:127",
+"grasp_slot": 0,
+"fixture": "wall_px"
+},
+{
+"id": "043_phillips_screwdriver|127|wall_my",
+"tool": "ycb:043_phillips_screwdriver",
+"grasp_id": "043_phillips_screwdriver:127",
+"grasp_slot": 0,
+"fixture": "wall_my"
+},
+{
+"id": "043_phillips_screwdriver|014|none",
+"tool": "ycb:043_phillips_screwdriver",
+"grasp_id": "043_phillips_screwdriver:014",
+"grasp_slot": 1,
+"fixture": "none"
+},
+{
+"id": "043_phillips_screwdriver|014|wall_px",
+"tool": "ycb:043_phillips_screwdriver",
+"grasp_id": "043_phillips_screwdriver:014",
+"grasp_slot": 1,
+"fixture": "wall_px"
+},
+{
+"id": "043_phillips_screwdriver|014|wall_my",
+"tool": "ycb:043_phillips_screwdriver",
+"grasp_id": "043_phillips_screwdriver:014",
+"grasp_slot": 1,
+"fixture": "wall_my"
+},
+{
+"id": "048_hammer|123|none",
+"tool": "ycb:048_hammer",
+"grasp_id": "048_hammer:123",
+"grasp_slot": 0,
+"fixture": "none"
+},
+{
+"id": "048_hammer|123|wall_px",
+"tool": "ycb:048_hammer",
+"grasp_id": "048_hammer:123",
+"grasp_slot": 0,
+"fixture": "wall_px"
+},
+{
+"id": "048_hammer|123|wall_my",
+"tool": "ycb:048_hammer",
+"grasp_id": "048_hammer:123",
+"grasp_slot": 0,
+"fixture": "wall_my"
+},
+{
+"id": "048_hammer|068|none",
+"tool": "ycb:048_hammer",
+"grasp_id": "048_hammer:068",
+"grasp_slot": 1,
+"fixture": "none"
+},
+{
+"id": "048_hammer|068|wall_px",
+"tool": "ycb:048_hammer",
+"grasp_id": "048_hammer:068",
+"grasp_slot": 1,
+"fixture": "wall_px"
+},
+{
+"id": "048_hammer|068|wall_my",
+"tool": "ycb:048_hammer",
+"grasp_id": "048_hammer:068",
+"grasp_slot": 1,
+"fixture": "wall_my"
+},
+{
+"id": "033_spatula|087|none",
+"tool": "ycb:033_spatula",
+"grasp_id": "033_spatula:087",
+"grasp_slot": 0,
+"fixture": "none"
+},
+{
+"id": "033_spatula|087|wall_px",
+"tool": "ycb:033_spatula",
+"grasp_id": "033_spatula:087",
+"grasp_slot": 0,
+"fixture": "wall_px"
+},
+{
+"id": "033_spatula|087|wall_my",
+"tool": "ycb:033_spatula",
+"grasp_id": "033_spatula:087",
+"grasp_slot": 0,
+"fixture": "wall_my"
+},
+{
+"id": "033_spatula|009|none",
+"tool": "ycb:033_spatula",
+"grasp_id": "033_spatula:009",
+"grasp_slot": 1,
+"fixture": "none"
+},
+{
+"id": "033_spatula|009|wall_px",
+"tool": "ycb:033_spatula",
+"grasp_id": "033_spatula:009",
+"grasp_slot": 1,
+"fixture": "wall_px"
+},
+{
+"id": "033_spatula|009|wall_my",
+"tool": "ycb:033_spatula",
+"grasp_id": "033_spatula:009",
+"grasp_slot": 1,
+"fixture": "wall_my"
+},
+{
+"id": "025_mug|037|none",
+"tool": "ycb:025_mug",
+"grasp_id": "025_mug:037",
+"grasp_slot": 0,
+"fixture": "none"
+},
+{
+"id": "025_mug|037|wall_px",
+"tool": "ycb:025_mug",
+"grasp_id": "025_mug:037",
+"grasp_slot": 0,
+"fixture": "wall_px"
+},
+{
+"id": "025_mug|037|wall_my",
+"tool": "ycb:025_mug",
+"grasp_id": "025_mug:037",
+"grasp_slot": 0,
+"fixture": "wall_my"
+},
+{
+"id": "025_mug|012|none",
+"tool": "ycb:025_mug",
+"grasp_id": "025_mug:012",
+"grasp_slot": 1,
+"fixture": "none"
+},
+{
+"id": "025_mug|012|wall_px",
+"tool": "ycb:025_mug",
+"grasp_id": "025_mug:012",
+"grasp_slot": 1,
+"fixture": "wall_px"
+},
+{
+"id": "025_mug|012|wall_my",
+"tool": "ycb:025_mug",
+"grasp_id": "025_mug:012",
+"grasp_slot": 1,
+"fixture": "wall_my"
+}
+],
+"n_configs": 24,
+"sha256": "bef24cb1c9894cff49b5c2c36864aa63a21424040008a29fcb2b20f3523b2d9f"
+}
