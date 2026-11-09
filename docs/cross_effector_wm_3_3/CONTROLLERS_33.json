@@ -874,5 +874,77 @@
   "gen_cfg": {
    "arc_tip": true
   }
+ },
+ "a1n": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": false,
+  "w_slip": 0.3,
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "kin": true,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8,
+   "mpc33": true,
+   "risk_face": "mean",
+   "wU_face": 0.0
+  },
+  "desc": "a1 + risk-neutral ranking on face-change goals (member mean, no disagreement penalty); follow-up after the benchmark, face dev set",
+  "gen_cfg": {
+   "arc_tip": true
+  }
+ },
+ "a1g": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": false,
+  "w_slip": 0.3,
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "kin": true,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8,
+   "mpc33": true,
+   "face_sub": true,
+   "sub_deg": 120.0
+  },
+  "desc": "a1 + stable-face subgoal for two-tip flips (> 120 deg): first tilt onto an intermediate stable hull face; follow-up after the benchmark, face dev set",
+  "gen_cfg": {
+   "arc_tip": true
+  }
  }
 }
