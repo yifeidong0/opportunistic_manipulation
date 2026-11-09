@@ -7,7 +7,7 @@ import argparse, json
 from pathlib import Path
 
 ap = argparse.ArgumentParser(); ap.add_argument("--kind", required=True); ap.add_argument("--name", required=True); ap.add_argument("--split", default="dev"); ap.add_argument("--rep", type=int, default=0); ap.add_argument("--depth2", action="store_true")
-ap.add_argument("--per-job", type=int, default=2); ap.add_argument("--mem", default="3G"); ap.add_argument("--sel"); ap.add_argument("--set", default="dev"); ap.add_argument("--ctrl", default="a1"); ap.add_argument("--seed", type=int, default=0); a = ap.parse_args()
+ap.add_argument("--per-job", type=int, default=2); ap.add_argument("--mem", default="3G"); ap.add_argument("--sel"); ap.add_argument("--set", default="dev"); ap.add_argument("--ctrl", default="a1"); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--strata", default=""); a = ap.parse_args()
 D4 = Path("docs/cross_effector_wm_3_4"); CAT = json.load(open(D4 / "CATALOG_34.json")); M = json.load(open(D4 / "MANIFEST_34.json")); T = M["tasks"]
 if (D4 / "XFER_34.json").exists():
     T = T + json.load(open(D4 / "XFER_34.json"))["tasks"]
@@ -17,7 +17,7 @@ if a.kind == "score":
     L = [f"p34_{a.name}_{i} 4G -- {E} python scripts/v34/score34.py --rep {a.rep} {'--depth2 ' if a.depth2 else ''}--ids {x}" for i, x in enumerate(todo)]
 else:
     if a.kind == "pilot":
-        X = [f"{t['id']}__{c['id'].replace('|', '-')}" for t in T if t["split"] == "dev" for c in CAT["configs"] if t["fixture_options"][c["fixture"]]["ok"]]
+        X = [f"{t['id']}__{c['id'].replace('|', '-')}" for t in T if t["split"] == "dev" and (not a.strata or t["strat"] in a.strata.split(",")) for c in CAT["configs"] if t["fixture_options"][c["fixture"]]["ok"]]
     else:
         Sx = json.load(open(a.sel)); X = Sx["execute_A"] + [x for x in Sx["execute"] if x not in set(Sx["execute_A"])]            # block A first
     sub = a.set if a.ctrl == "a1" and a.seed == 0 else f"{a.set}_{a.ctrl}_s{a.seed}"; od = Path(f"results/phase_3_4/eval/{sub}/physical"); todo = [x for x in X if not (od / f"{x}.json").exists()]

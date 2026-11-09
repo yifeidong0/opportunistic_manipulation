@@ -1,6 +1,6 @@
 # Phase 3.4 report — can a learned dynamics model choose the tool, the grasp and the fixture?
 
-Updated 2026-11-09 23:53 CET. **Status: RUNNING (partial dev diagnostics only; no test result).** Start 23:07, deadline 2026-11-10 11:07. Plan: PLAN_34.md · method: METHOD_34.md ·
+Updated 2026-11-10 00:50 CET. **Status: RUNNING (partial dev diagnostics only; no test result).** Start 23:07, deadline 2026-11-10 11:07. Plan: PLAN_34.md · method: METHOD_34.md ·
 tables: RESULTS_34.md (generated) · log: RUN_LOG_34.md · resume: HANDOFF_34.md.
 
 ## 1. Question
@@ -16,7 +16,10 @@ tolerance units; an acquisition reliability prior per grasp (earlier-phase recor
 score is then physically acquired and executed by the unchanged controller.
 
 ## 3. Results
-Partial dev crossed matrix (6 of 32 task rows complete, 155 of 640 episodes; RESULTS_34.md): reposition and yaw tasks succeed with almost every configuration (8/8, 14/15, 22/24, 23/24), face-change tasks fail with almost all (0/24, 2/24), joint-pose tasks are where configurations differ (3/16, 7/19). Early within-task ranking of the WM outer score is at chance level on the 4 informative complete tasks (AUC 0.49-0.58 depending on the variant) — too few tasks to conclude. Spatula grasp :009 fails acquisition as expected from earlier records.
+Partial dev crossed matrix (15 of 32 task rows complete, 336 of 640 episodes; RESULTS_34.md):
+* **Selection opportunity exists but is partly noise.** Hindsight oracle (any configuration succeeds, same single-seed runs) 13/15 tasks; best single configuration in hindsight (hammer, handle grasp :123, no wall) 9/15; average configuration 46 %. Reposition and yaw tasks succeed with most configurations, face changes with almost none (ceiling), joint-pose tasks carry most of the differences.
+* **Walls hurt on dev so far:** paired on the same task, tool and grasp, a wall lowers success by 5–7 pp (n.s.) and raises tool drops (14 vs 2 and 17 vs 3 drops); the object touches the wall in ~60 % of wall episodes.
+* **The world model ranks first steps, not outcomes.** Within a task, W32's predicted progress of the controller's first primitive correlates with the realized first-step progress (mean Spearman 0.30, 14 tasks; predicted 0.80 vs realized 0.35 tolerance units — optimistic), but realized first-step progress does not predict end-to-end success (mean ρ 0.03). Outer-score variants therefore rank configurations only slightly above chance (pair-weighted within-task AUC 0.49–0.56; best: retention-only R+a 0.56 and J2+ar 0.55). The WM's predicted tool slip does predict drops (AUC 0.72; mug and wall configurations), which is the part of its imagination that carries selection signal.
 
 ## 4. Failures and limits
 Pending.

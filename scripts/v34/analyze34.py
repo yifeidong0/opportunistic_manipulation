@@ -83,6 +83,20 @@ def dev_section(L, summ):
         if Tf:
             L.append(f"| fixture {f} (tasks where admissible: {len(Tf)}) | {100 * np.mean([float(O[exec_id(t['id'], c)]['success']) for t in Tf for c in CID if BYID[c]['fixture'] == f]):.1f} % |")
     L.append("")
+    # fixture effect, paired within task and tool-grasp (dev): wall vs no fixture on tasks where the wall is admissible
+    L += ["### Fixture effect on dev (paired: same task, same tool and grasp)", "", "| comparison | pairs | success with wall | success without | Δ pp [95 %] | McNemar p | drops with / without | fixture-object contact in wall episodes |", "|---|---|---|---|---|---|---|---|"]; summ["dev_fixture"] = {}
+    for f in ("wall_px", "wall_my"):
+        a_, b_, dr_a, dr_b, envc = [], [], 0, 0, []
+        for t in comp:
+            if not t["fixture_options"][f]["ok"]:
+                continue
+            for t_ in TOOLS:
+                for g in GRASPS[t_]:
+                    x = O[exec_id(t["id"], cfg(t_, g, f))]; y_ = O[exec_id(t["id"], cfg(t_, g, "none"))]; a_.append(int(x["success"])); b_.append(int(y_["success"])); dr_a += int(x["drop"]); dr_b += int(y_["drop"]); envc.append(int((x.get("env_ticks") or 0) > 0))
+        if a_:
+            p_, n10, n01 = mcnemar(a_, b_); lo, hi = boot_diff(a_, b_); summ["dev_fixture"][f] = dict(n=len(a_), with_=float(np.mean(a_)), without=float(np.mean(b_)), p=p_)
+            L.append(f"| {f} vs none | {len(a_)} | {100 * np.mean(a_):.1f} % | {100 * np.mean(b_):.1f} % | {100 * (np.mean(a_) - np.mean(b_)):+.1f} [{lo:+.1f}, {hi:+.1f}] | {p_:.3f} | {dr_a} / {dr_b} | {sum(envc)}/{len(envc)} episodes |")
+    L.append("")
     # best tool-grasp per object and per stratum in hindsight (dev, fixture marginalised with the no-fixture fallback)
     TG = [(t_, g) for t_ in TOOLS for g in GRASPS[t_]]; tg_s = lambda ts, t_, g: [sv(t, cfg(t_, g, f)) for t in ts for f in FIXS]
     L += ["### Best tool and grasp per object and per task type in hindsight (dev; successes over tasks × 3 fixture options)", "", "| group | n tasks | " + " | ".join(f"{TOOLN[t_]} :{g.split(':')[1]}" for t_, g in TG) + " | best |", "|---|---|" + "---|" * (len(TG) + 1)]; summ["dev_best_tg"] = {}
