@@ -1,6 +1,6 @@
 # Phase 3.3 videos (copy of the artifact page videos + full-resolution panels)
 
-Artifact page: https://claude.ai/artifact/9KYjvUm2xmQqwYeTJVkDKL (version 4, 2026-11-09). Builder: `scripts/v33/site33.py`; tables `scripts/v33/page33.py`; QA `scripts/v33/qa33.py` (265/265 at 05:05: 1.0x verified against simulated time, native resolution, mosaic success-first order, records valid).
+Artifact page: https://claude.ai/artifact/9KYjvUm2xmQqwYeTJVkDKL (version 5, 2026-11-09 06:25). Builder: `scripts/v33/site33.py`; tables `scripts/v33/page33.py`; QA `scripts/v33/qa33.py` (265/265 at 05:05: 1.0x verified against simulated time, native resolution, mosaic success-first order, records valid).
 All rollouts are real counted trials, re-played from the logged transforms (render-only replay), physical grasp, original speed (1.0x), 0.4 s white separators.
 
 | file | page section | content | source |

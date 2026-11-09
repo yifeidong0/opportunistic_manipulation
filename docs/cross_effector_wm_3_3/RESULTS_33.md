@@ -1,6 +1,6 @@
 # Phase 3.3 results — free exploration toward 80 % with physically grasped tools
 
-Updated 2026-11-09 05:03 CET. **Status: FINAL (benchmark 1,176/1,176).** Built by `scripts/v33/page33.py` from the records on disk (commit 34df734). Plan: `PLAN_33.md`; log: `RUN_LOG_33.md`; report: `REPORT_33.md`.
+Updated 2026-11-09 06:20 CET. **Status: FINAL.** Built by `scripts/v33/page33.py` from the records on disk (commit 2d6ed36). Plan: `PLAN_33.md`; log: `RUN_LOG_33.md`; report: `REPORT_33.md`.
 
 ## 1. Benchmark: Phase 3.3 method (a1) vs Phase 3.2 method (w32) on the Phase 3.2 benchmark, physical grasp
 
@@ -150,6 +150,16 @@ Exploratory: many variants were stopped early (records kept, not used for claims
 | a2 | a1 + closed-loop arc servo after first touch (v1) + follow-through with the tip-correct arc (e1) | 95 | 29/59 = 49.2 % [36.8, 61.6] | 56 | 46.4 / 48.2 | -1.8 [-12.5, +8.9] | 4 / 5 | 1.000 | 2 / 3 of 23 |
 | F1 | fixture-exploiting combination: a2 (arc fix + servo + follow-through) + fixture affordance proposals (25 %) + depth-2 world-model lookahead (4 x 6, fa | 28 | 1/22 = 4.5 % [0.8, 21.8] | 19 | 5.3 / 15.8 | -10.5 [-26.3, +0.0] | 0 / 2 | 0.500 | 1 / 3 of 19 |
 | F2 | F1 + risk-neutral ranking on face-change goals (member mean, no disagreement penalty) | 30 | 3/22 = 13.6 % [4.7, 33.3] | 19 | 10.5 / 15.8 | -5.3 [-15.8, +0.0] | 0 / 1 | 1.000 | 2 / 3 of 19 |
+
+### Follow-up after the benchmark: face-change development set (DEVFACE_33, 132 face trials, new scenes), against a1
+
+Exploratory; decision rule declared at 05:12 (benchmark face trials only if Δ ≥ +5 pp on ≥ 60 pairs with discordant ≥ 2:1).
+
+| controller | what it changes | records | SR over valid | paired n | ctrl / a1 (%) | Δ pp [95 %] | discordant | McNemar p |
+|---|---|---|---|---|---|---|---|---|
+| a1 | BUG FIX (flag arc_tip): rotation-following contacts rotate the tool's contact point about the pivot instead of the TCP (old: tool contact point off th | 132 | 16/95 = 16.8 % [10.6, 25.6] | — | — | — | — | — |
+| a1n | a1 + risk-neutral ranking on face-change goals (member mean, no disagreement penalty); follow-up after the benchmark, face dev set | 132 | 17/102 = 16.7 % [10.7, 25.1] | 94 | 16.0 / 16.0 | +0.0 [-7.4, +7.4] | 7 / 7 | 1.000 |
+| a1g | a1 + stable-face subgoal for two-tip flips (> 120 deg): first tilt onto an intermediate stable hull face; follow-up after the benchmark, face dev set | 132 | 16/97 = 16.5 % [10.4, 25.1] | 92 | 17.4 / 15.2 | +2.2 [-3.3, +7.6] | 4 / 2 | 0.688 |
 
 ## 3. World-model checks (play validation windows, free-running)
 

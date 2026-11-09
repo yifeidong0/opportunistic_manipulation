@@ -123,6 +123,14 @@ def main():
         fi = [i for i in ids if X[i].get("stratum") == "face"]; fs = f"{sum(X[i]['success'] for i in fi)} / {sum(ref[i]['success'] for i in fi)} of {len(fi)}" if c != "b32" else "—"
         L.append(f"| {c} | {C[c]['desc'][:150]} | {len(X)} | {sr(list(X.values()))} | " + (pline(pr) if c != "b32" else "— | — | — | — | —") + f" | {fs} |")
     L.append("")
+    rf = recs("results/phase_3_3/eval/devface/a1/physical")
+    if rf:
+        L += ["### Follow-up after the benchmark: face-change development set (DEVFACE_33, 132 face trials, new scenes), against a1", "", "Exploratory; decision rule declared at 05:12 (benchmark face trials only if Δ ≥ +5 pp on ≥ 60 pairs with discordant ≥ 2:1).", "",
+              "| controller | what it changes | records | SR over valid | paired n | ctrl / a1 (%) | Δ pp [95 %] | discordant | McNemar p |", "|---|---|---|---|---|---|---|---|---|"]
+        for c in ("a1", "a1n", "a1g"):
+            X = recs(f"results/phase_3_3/eval/devface/{c}/physical"); ids = [i for i in X if i in rf and valid(X[i]) and valid(rf[i])]
+            L.append(f"| {c} | {C[c]['desc'][:150]} | {len(X)} | {sr(list(X.values()))} | " + (pline(paired(X, rf, ids)) if c != "a1" else "— | — | — | — | —") + " |")
+        L.append("")
     wm = [("W32 (Phase 3.2, width 512)", "results/phase_3_2/wm/w32"), ("W33L (width 1024, same data)", "results/phase_3_3/wm/w33L"), ("W33e (tip windows sampled 20x)", "results/phase_3_3/wm/w33e")]
     L += ["## 3. World-model checks (play validation windows, free-running)", "", "| model | all h1 | all h10 | contact h1 | contact h10 (object rotation ° / position cm) |", "|---|---|---|---|---|"]
     for name, p in wm:
