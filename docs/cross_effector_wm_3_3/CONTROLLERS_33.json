@@ -946,5 +946,38 @@
   "gen_cfg": {
    "arc_tip": true
   }
+ },
+ "orc_a1": {
+  "policy": "oracle",
+  "wm": null,
+  "freeze_rel": false,
+  "w_slip": 0.0,
+  "planner": {
+   "candidates": 8,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "kin": true,
+   "w_wm": 0.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8
+  },
+  "desc": "PRIVILEGED DIAGNOSTIC (never a method): the a1 proposals (8 per decision) ranked by executing each in the live simulator from the saved state (closed-loop, same execution rules) and keeping the best measured goal error; upper bound on what ranking can do with these proposals \u2014 NOT RUN: a 40-action smoke test (06:25) made a decision in 0.6 s, i.e. the simulator-ranking loop did not execute the candidates in the physical-tool scene; the diagnostic was dropped for lack of time (no records).",
+  "gen_cfg": {
+   "arc_tip": true
+  }
  }
 }
