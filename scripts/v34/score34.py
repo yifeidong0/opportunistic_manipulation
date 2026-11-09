@@ -112,7 +112,7 @@ def outer(pl, m, wm, goal, R_goal, p_goal):
                 src=it["meta"].get("source"), n_ticks=int(H), end_q=R_to_wxyz(end_R).round(5).tolist(), end_com=end_com.round(5).tolist(), wl=(np.asarray(W[-1][0], float).round(5).tolist(), R_to_wxyz(W[-1][1]).round(5).tolist()))
 
 
-def score_task(t, wm, rep, depth2):
+def score_task(t, wm, rep, depth2, depthN=0):
     split = json.loads(TB.read_text()); env = make_phys_env(CAT["tools"][0], tool_collision=BANK["tools"][CAT["tools"][0]]["collision"], object_spec=object_spec(split, t["asset"]), fixtures=None); u = env.unwrapped; out = dict(id=t["id"], rep=rep, ctrl=CTRL, configs={})
     try:
         q0 = R.from_quat(t["q_start_xyzw"]); u.set_start(np.array([*t["origin_xy"], 0.03]), R_to_wxyz(q0), 0.0); env.reset(seed=1000 + int(t["entry_k"])); u.park_nest(); P = []
@@ -136,6 +136,16 @@ def score_task(t, wm, rep, depth2):
             if ro_all is not None:
                 ro, _, _ = ro_all; E_ = norm_err(ro["cube_R_members"][:, :, -1], ro["cube_p_members"][:, :, -1], goal, R_goal, p_goal); r["emin"] = float(E_.mean(0).min()); r["n_cands"] = int(E_.shape[1]); r["e_pool_mean"] = float(E_.mean())
             o1 = outer(pl, m, wm, goal, R_goal, p_goal); r["d1"] = o1
+            if depthN and depthN > 2 and o1 is not None:                         # imagined closed loop of the frozen controller for up to depthN decisions (W32 as the simulator)
+                chain = [dict(o1, k=1)]; o = o1
+                for k_ in range(2, depthN + 1):
+                    Rk = wxyz_to_R(np.asarray(o["end_q"], float)); comk = np.asarray(o["end_com"], float); pk = comk - Rk.apply(np.asarray(u.obj.hull.center_mass, float)); z3 = np.zeros(3)
+                    mk = dict(m, q=np.asarray(o["end_q"], float), p=pk, v=z3, w=z3, tcp_p=np.asarray(o["wl"][0], float), tcp_q=np.asarray(o["wl"][1], float), contacts=[]); aggk = aggregate_pairs(mk); modesk, _ = label_modes(None, aggk, z3, DT)
+                    pl.intent = None; pl.plan(mk, aggk, modesk, R_plan, eff); ok_ = outer(pl, mk, wm, goal, R_goal, p_goal)
+                    if ok_ is None:
+                        chain.append(dict(o, k=k_, held=True)); break
+                    chain.append(dict(ok_, k=k_)); o = ok_
+                r["dN"] = [dict(k=c_["k"], e_mean=c_["e_mean"], e_std=c_["e_std"], slip_mm=c_.get("slip_mm", 0.0), src=c_.get("src"), end_com=c_["end_com"], held=bool(c_.get("held", False))) for c_ in chain]
             if depth2 and o1 is not None:
                 R1 = wxyz_to_R(np.asarray(o1["end_q"], float)); com1 = np.asarray(o1["end_com"], float); p1 = com1 - R1.apply(np.asarray(u.obj.hull.center_mass, float)); z3 = np.zeros(3)
                 m2 = dict(m, q=np.asarray(o1["end_q"], float), p=p1, v=z3, w=z3, tcp_p=np.asarray(o1["wl"][0], float), tcp_q=np.asarray(o1["wl"][1], float), contacts=[]); agg2 = aggregate_pairs(m2); modes2, _ = label_modes(None, agg2, z3, DT)
@@ -147,14 +157,14 @@ def score_task(t, wm, rep, depth2):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--ids", nargs="+", required=True); ap.add_argument("--rep", type=int, default=0); ap.add_argument("--depth2", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--ids", nargs="+", required=True); ap.add_argument("--rep", type=int, default=0); ap.add_argument("--depth2", action="store_true"); ap.add_argument("--depth", type=int, default=0); a = ap.parse_args()
     from opportunistic_play.models.wm28 import load_any
     wm = load_any(SPEC["wm"]); od = OUT / f"r{a.rep}"; od.mkdir(parents=True, exist_ok=True)
     for i in a.ids:
         f = od / f"{i}.json"
         if f.exists():
             continue
-        t0 = time.time(); r = score_task(TASKS[i], wm, a.rep, a.depth2); r["wall_s"] = round(time.time() - t0, 1); r["depth2"] = bool(a.depth2); atomic_json(r, f)
+        t0 = time.time(); r = score_task(TASKS[i], wm, a.rep, a.depth2, a.depth); r["wall_s"] = round(time.time() - t0, 1); r["depth2"] = bool(a.depth2); r["depth"] = int(a.depth); atomic_json(r, f)
         print(f"[score34] {i} {len(r['configs'])} configs eligible={r['eligibility']['eligible']} {r['wall_s']}s", flush=True)
 
 

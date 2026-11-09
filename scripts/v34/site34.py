@@ -56,10 +56,10 @@ def md_table(md, header_prefix):
     if i is None:
         return ""
     T = []
-    for l in lines[i + 1:]:
+    for l in lines[i:]:
         if l.startswith("|"):
             T.append(l)
-        elif T:
+        else:
             break
     if not T:
         return ""

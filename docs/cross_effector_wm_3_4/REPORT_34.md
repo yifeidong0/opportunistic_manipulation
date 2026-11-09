@@ -1,6 +1,6 @@
 # Phase 3.4 report — can a learned dynamics model choose the tool, the grasp and the fixture?
 
-Updated 2026-11-09 23:58 CET. **Status: RUNNING (partial dev diagnostics only; no test result).** Start 23:07, deadline 2026-11-10 11:07. Plan: PLAN_34.md · method: METHOD_34.md ·
+Updated 2026-11-09 23:53 CET. **Status: RUNNING (partial dev diagnostics only; no test result).** Start 23:07, deadline 2026-11-10 11:07. Plan: PLAN_34.md · method: METHOD_34.md ·
 tables: RESULTS_34.md (generated) · log: RUN_LOG_34.md · resume: HANDOFF_34.md.
 
 ## 1. Question

@@ -11,7 +11,7 @@ sys.path.insert(0, "scripts/v34")
 from lib34 import BYID, CAT, CID, FIXS, GRASPS, NAMES, RES, TOOLS, D4, J, admissible, cfg, eff, exec_id, load_outcomes, load_scores, reach, tasks
 from stats34 import auc_within, boot_diff, boot_stat, mcnemar, wilson
 
-VARIANTS = ["J0", "J1", "Jmin", "J2", "J2m", "J0+a", "J1+a", "Jmin+a", "J2+a", "J2m+a"]; ARMS = ["fixed", "wm_T", "wm_G", "wm_F", "wm_TG", "wm_TF", "wm_GF", "wm_TGF"]; SHORTN = {c: c.replace("043_phillips_screwdriver", "screwdriver").replace("048_hammer", "hammer").replace("033_spatula", "spatula").replace("025_mug", "mug") for c in CID}
+VARIANTS = ["J0", "J1", "Jmin", "J2", "J2m", "J0+a", "J1+a", "Jmin+a", "J2+a", "J2m+a", "J1+ar", "J2+ar", "R+a"]; ARMS = ["fixed", "wm_T", "wm_G", "wm_F", "wm_TG", "wm_TF", "wm_GF", "wm_TGF"]; SHORTN = {c: c.replace("043_phillips_screwdriver", "screwdriver").replace("048_hammer", "hammer").replace("033_spatula", "spatula").replace("025_mug", "mug") for c in CID}
 TOOLN = {t: t[8:].replace("phillips_screwdriver", "screwdriver") for t in TOOLS}
 
 
@@ -21,6 +21,30 @@ def pct(k, n):
 
 def ci(k, n):
     lo, hi = wilson(k, n); return f"[{lo:.1f}, {hi:.1f}]" if n else ""
+
+
+def ret_table(S_, O, exclude=None):
+    """(predicted first-primitive slip, drop) over executed dev episodes with a manipulation phase, optionally excluding one task."""
+    X = []
+    for x, r in O.items():
+        tid, ck = x.split("__")
+        if tid == exclude or r["acq_fail"]:
+            continue
+        cid = next(c for c in CID if c.replace("|", "-") == ck); sc = (S_.get(tid) or {}).get(cid)
+        if sc and sc[0].get("d1"):
+            X.append((float(np.mean([s_["d1"]["slip_mm"] for s_ in sc if s_.get("d1")])), int(r["reason"] == "drop")))
+    return X
+
+
+_RET_CACHE = {}
+
+
+def loto_ret(tid, S_, O):
+    """Retention model fitted on dev episodes of all OTHER tasks (leave-one-task-out, so the dev AUC of +ar variants is not in-sample)."""
+    if tid not in _RET_CACHE:
+        from lib34 import fit_logistic
+        X = ret_table(S_, O, exclude=tid); _RET_CACHE[tid] = fit_logistic([a for a, _ in X], [b for _, b in X])
+    return _RET_CACHE[tid]
 
 
 def catalog_section(L):
@@ -92,7 +116,8 @@ def dev_section(L, summ):
             for t in comp:
                 if t["id"] not in S_ or any(c not in S_[t["id"]] for c in rows[t["id"]]):
                     continue
-                C = list(rows[t["id"]]); Jv = [J(S_[t["id"]][c], v, BYID[c]["grasp_id"]) for c in C]; y = [int(O[exec_id(t["id"], c)]["success"]) for c in C]; R_.append((Jv, y)); k = int(np.argmin(Jv)); top.append(y[k])
+                ret = loto_ret(t["id"], S_, O) if (v.endswith("+ar") or v == "R+a") else None
+                C = list(rows[t["id"]]); Jv = [J(S_[t["id"]][c], v, BYID[c]["grasp_id"], ret) for c in C]; y = [int(O[exec_id(t["id"], c)]["success"]) for c in C]; R_.append((Jv, y)); k = int(np.argmin(Jv)); top.append(y[k])
                 if 0 < np.mean(y) < 1:
                     topi.append(y[k])
             if not R_:
@@ -100,6 +125,41 @@ def dev_section(L, summ):
             a, n_inf, aw = auc_within(R_); summ["dev_rank"][f"{v}_r{len(reps)}"] = dict(auc=a, n=n_inf, auc_w=aw, top1=float(np.mean(top)), n_top=len(top))
             L.append(f"| {v} (reps {'+'.join(map(str, reps))}) | {len(R_)} | {a:.3f} ({n_inf} tasks) | {aw:.3f} | {pct(int(sum(top)), len(top))} | {pct(int(sum(topi)), len(topi))} |")
     L.append("")
+    S4, _ = load_scores([4])                                                   # horizon diagnostic: imagined closed loop of up to 4 decisions (rep 4)
+    if S4:
+        L += ["**Ranking quality vs imagined horizon** (score files of the 4-decision imagined closed loop; same complete dev rows):", "", "| score | tasks | within-task AUC | pair-weighted AUC | top-1 success |", "|---|---|---|---|---|"]; summ["dev_horizon"] = {}
+        for v in ["H1", "H2", "H3", "H4", "J4", "J4best", "J4+a", "H1+a"]:
+            R_ = []; top = []
+            for t in comp:
+                if t["id"] not in S4 or any(c not in S4[t["id"]] for c in rows[t["id"]]):
+                    continue
+                C = list(rows[t["id"]]); Jv = [J(S4[t["id"]][c], v, BYID[c]["grasp_id"]) for c in C]; y = [int(O[exec_id(t["id"], c)]["success"]) for c in C]; R_.append((Jv, y)); top.append(y[int(np.argmin(Jv))])
+            if R_:
+                a_, n_inf, aw = auc_within(R_); summ["dev_horizon"][v] = dict(auc=a_, n=n_inf, auc_w=aw, top1=float(np.mean(top)), n_top=len(top))
+                L.append(f"| {v} | {len(R_)} | {a_:.3f} ({n_inf} informative) | {aw:.3f} | {pct(int(sum(top)), len(top))} |")
+        L.append("")
+    # first-step diagnostic: predicted vs realized progress of the first intention, and realized first progress vs end-to-end success (within task)
+    try:
+        from scipy.stats import spearmanr
+        R0_ = {f.stem: json.load(open(f)) for f in (RES / "eval" / "dev" / "physical").glob("*.json")}; S0_, _ = load_scores([0]); rho_pr, rho_ps, n_ep, agree, predm, realm = [], [], 0, 0, [], []
+        for t in comp:
+            V = []
+            for c in rows[t["id"]]:
+                r_ = R0_.get(exec_id(t["id"], c)); sc = (S0_.get(t["id"]) or {}).get(c)
+                if not r_ or not sc or not sc[0].get("d1") or not (r_.get("planner") or {}).get("intents"):
+                    continue
+                it = r_["planner"]["intents"][0]; d1 = sc[0]["d1"]; V.append((sc[0]["e0"] - d1["e_mean"], (it[6] - it[7]) / 30.0, int(r_["success"]))); n_ep += 1; agree += int(d1["src"] == it[0])
+            if len(V) >= 6:
+                V = np.array(V, float); predm.append(V[:, 0].mean()); realm.append(V[:, 1].mean())
+                if V[:, 0].std() > 0 and V[:, 1].std() > 0:
+                    rho_pr.append(spearmanr(V[:, 0], V[:, 1]).correlation)
+                if 0 < V[:, 2].mean() < 1 and V[:, 1].std() > 0:
+                    rho_ps.append(spearmanr(V[:, 1], V[:, 2]).correlation)
+        if rho_pr:
+            summ["dev_first_step"] = dict(rho_pred_real=float(np.mean(rho_pr)), n_pr=len(rho_pr), rho_real_success=float(np.mean(rho_ps)) if rho_ps else None, n_ps=len(rho_ps), agree=agree, n_ep=n_ep, pred=float(np.mean(predm)), real=float(np.mean(realm)))
+            L += [f"**First-step diagnostic** ({n_ep} dev episodes with both an imagined and an executed first decision): the imagined first decision uses the same proposal type as the executed one in {agree}/{n_ep}; within a task, W32's predicted progress of the first primitive vs the realized progress of the executed first intention: mean Spearman ρ = {np.mean(rho_pr):.2f} over {len(rho_pr)} tasks (predicted {np.mean(predm):.2f} vs realized {np.mean(realm):.2f} tolerance units on average); realized first-step progress vs end-to-end success: mean ρ = {np.mean(rho_ps) if rho_ps else float('nan'):.2f} over {len(rho_ps)} informative tasks.", ""]
+    except Exception as e:
+        L.append(f"(first-step diagnostic failed: {e})")
     # reach and screening as rankers (geometry ingredients) for comparison
     R_ = []
     for t in comp:
@@ -130,10 +190,24 @@ def test_section(L, summ, sel_name, label="test"):
     f = RES / f"selections_{sel_name}.json"
     if not f.exists():
         L += [f"## {label.capitalize()} comparison", "", "Not started (selections not frozen yet).", ""]; return
-    SEL = json.load(open(f)); sub = "test" if SEL["split"] == "test" else SEL["split"]; O = load_outcomes(sub); P = SEL["per_task"]; Tm = {t["id"]: t for t in tasks(SEL["split"])}
-    done = [tid for tid in P if all(exec_id(tid, c) in O for c in P[tid].values())]; n_req = len(P); pend = len({exec_id(tid, c) for tid in P for c in P[tid].values()} - set(O))
+    SEL = json.load(open(f)); sub = "test" if SEL["split"] == "test" else SEL["split"]; O = load_outcomes(sub); Pall = SEL["per_task"]; Tm = {t["id"]: t for t in tasks(SEL["split"])}
+    PRIMARY = ["fixed", "random", "geo", "wm_TGF"]; pend = len(set(SEL["execute"]) - set(O))
+    miss = set(SEL.get("missing", []))
+    doneP = [tid for tid in Pall if tid not in miss and all(exec_id(tid, Pall[tid][k]) in O for k in PRIMARY)]; done = [tid for tid in Pall if tid not in miss and Tm[tid].get("block") != "B" and all(exec_id(tid, c) in O for c in Pall[tid].values())]
     L += [f"## {label.capitalize()} comparison (selection file selections_{sel_name}.json, score variant {SEL['variant']}, reps {SEL['reps']})", "",
-          f"Status: {len(done)} / {n_req} eligible tasks complete for every selector ({pend} episodes pending); ineligible (robot-free settle drift) {len(SEL['ineligible'])}. Universal fixed configuration (dev-chosen): **{SHORTN.get(SEL['univ'], SEL['univ'])}** (dev success {100 * SEL['univ_dev_success']:.1f} %, in-sample). Reference grasps: " + ", ".join(f"{TOOLN[t]} {g.split(':')[1]}" for t, g in SEL["gref"].items()) + ".", ""]
+          f"Status: primary selectors complete on {len(doneP)} / {len(Pall)} eligible tasks; all selectors complete on {len(done)} block-A tasks; {pend} of {len(SEL['execute'])} declared episodes pending; ineligible (robot-free settle drift) {len(SEL['ineligible'])}. Universal fixed configuration (dev-chosen): **{SHORTN.get(SEL['univ'], SEL['univ'])}** (dev success {100 * SEL['univ_dev_success']:.1f} %, in-sample). Reference grasps: " + ", ".join(f"{TOOLN[t]} {g.split(':')[1]}" for t, g in SEL["gref"].items()) + ".", ""]
+    if doneP:
+        yP = lambda k: [int(O[exec_id(tid, Pall[tid][k])]["success"]) for tid in doneP]; gP = [Tm[tid]["asset"] for tid in doneP]; base = yP("fixed"); summ[label + "_primary"] = {}
+        L += [f"**Primary comparison (H1, H2) on all {len(doneP)} tasks with the primary selectors complete (blocks A + B):**", "", "| selector | end-to-end success [95 %] | vs universal fixed: Δ pp [task bootstrap] [object-clustered] | discordant (+/−) | McNemar p |", "|---|---|---|---|---|"]
+        for k in PRIMARY:
+            v = yP(k); p_, n10, n01 = mcnemar(v, base); lo, hi = boot_diff(v, base); clo, chi = boot_diff(v, base, gP); summ[label + "_primary"][k] = dict(k=int(sum(v)), n=len(v), d=100 * (np.mean(v) - np.mean(base)), ci=[lo, hi], ci_obj=[clo, chi], p=p_, plus=n10, minus=n01)
+            L.append(f"| {NAMES[k]} (`{k}`) | {pct(int(sum(v)), len(v))} {ci(int(sum(v)), len(v))} | {100 * (np.mean(v) - np.mean(base)):+.1f} [{lo:+.1f}, {hi:+.1f}] [{clo:+.1f}, {chi:+.1f}] | {n10} / {n01} | {p_:.3f} |")
+        v = yP("wm_TGF"); g_ = yP("geo"); p2, n10, n01 = mcnemar(v, g_); lo, hi = boot_diff(v, g_); clo, chi = boot_diff(v, g_, gP); p1 = summ[label + "_primary"]["wm_TGF"]["p"]
+        ps = sorted([("H1", p1), ("H2", p2)], key=lambda x: x[1]); holm = {ps[0][0]: min(1.0, 2 * ps[0][1]), ps[1][0]: min(1.0, max(2 * ps[0][1], ps[1][1]))}
+        summ[label + "_primary"]["H2"] = dict(d=100 * (np.mean(v) - np.mean(g_)), ci=[lo, hi], ci_obj=[clo, chi], p=p2, plus=n10, minus=n01); summ[label + "_primary"]["holm"] = holm
+        L += ["", f"* **H1** WM TGF vs universal fixed: {summ[label + '_primary']['wm_TGF']['d']:+.1f} pp, McNemar p {p1:.3f}, Holm-adjusted {holm['H1']:.3f}.", f"* **H2** WM TGF vs geometry/screening: {100 * (np.mean(v) - np.mean(g_)):+.1f} pp [{lo:+.1f}, {hi:+.1f}] (object-clustered [{clo:+.1f}, {chi:+.1f}]), discordant {n10}/{n01}, McNemar p {p2:.3f}, Holm-adjusted {holm['H2']:.3f}.", ""]
+    P = {tid: Pall[tid] for tid in done}
+    L += [f"### All selectors on block A ({len(done)} tasks complete)", ""]
     if not done:
         return
     y = lambda k: [int(O[exec_id(tid, P[tid][k])]["success"]) for tid in done]; grp = [Tm[tid]["asset"] for tid in done]
@@ -144,9 +218,6 @@ def test_section(L, summ, sel_name, label="test"):
         summ[label][k] = dict(k=int(sum(v)), n=len(v), d=100 * (np.mean(v) - np.mean(base)), ci=[lo, hi], ci_obj=[clo, chi], p=p, plus=n10, minus=n01)
         L.append(f"| {NAMES[k]} (`{k}`) | {pct(int(sum(v)), len(v))} {ci(int(sum(v)), len(v))} | {100 * (np.mean(v) - np.mean(base)):+.1f} [{lo:+.1f}, {hi:+.1f}] [{clo:+.1f}, {chi:+.1f}] | {n10} / {n01} | {p:.3f} |")
     L.append("")
-    if "geo" in sels:
-        v = y("wm_TGF"); g = y("geo"); p, n10, n01 = mcnemar(v, g); lo, hi = boot_diff(v, g); clo, chi = boot_diff(v, g, grp)
-        L += [f"**H2** WM TGF vs geometry/screening: {100 * (np.mean(v) - np.mean(g)):+.1f} pp [{lo:+.1f}, {hi:+.1f}] (object-clustered [{clo:+.1f}, {chi:+.1f}]), discordant {n10}/{n01}, McNemar p {p:.3f}.", ""]; summ[label]["H2"] = dict(d=100 * (np.mean(v) - np.mean(g)), ci=[lo, hi], p=p)
     # interactions
     Y = {k: np.array(y(k), float) for k in ARMS}; n = len(done)
     def inter(a, b, ab):

@@ -19,8 +19,19 @@ else:
     if a.kind == "pilot":
         X = [f"{t['id']}__{c['id'].replace('|', '-')}" for t in T if t["split"] == "dev" for c in CAT["configs"] if t["fixture_options"][c["fixture"]]["ok"]]
     else:
-        X = json.load(open(a.sel))["execute"]
+        Sx = json.load(open(a.sel)); X = Sx["execute_A"] + [x for x in Sx["execute"] if x not in set(Sx["execute_A"])]            # block A first
     sub = a.set if a.ctrl == "a1" and a.seed == 0 else f"{a.set}_{a.ctrl}_s{a.seed}"; od = Path(f"results/phase_3_4/eval/{sub}/physical"); todo = [x for x in X if not (od / f"{x}.json").exists()]
     extra = "" if a.ctrl == "a1" and a.seed == 0 else f" --ctrl {a.ctrl} --seed {a.seed}"
-    L = [f"p34_{a.name}_{i // a.per_job} {a.mem} -- {E} python scripts/v34/eval34.py --set {a.set}{extra} --ids {' '.join(todo[i:i + a.per_job])}" for i in range(0, len(todo), a.per_job)]
-f = Path(f"jobs/p34_{a.name}.txt"); f.write_text("".join(x + "\n" for x in L)); print(f, len(L), "jobs")
+    if a.kind == "exec":                                                      # one episode per job, name derived from the episode id: regenerating the list never duplicates a running job
+        import hashlib
+        L = [f"p34_{a.name}_{hashlib.sha1(x.encode()).hexdigest()[:10]} {a.mem} -- {E} python scripts/v34/eval34.py --set {a.set}{extra} --ids {x}" for x in todo]
+    else:
+        L = [f"p34_{a.name}_{i // a.per_job} {a.mem} -- {E} python scripts/v34/eval34.py --set {a.set}{extra} --ids {' '.join(todo[i:i + a.per_job])}" for i in range(0, len(todo), a.per_job)]
+f = Path(f"jobs/p34_{a.name}.txt")
+if a.kind == "exec" and f.exists():                                           # append only the new jobs (the running queue re-reads the file)
+    have = {l.split()[0] for l in f.read_text().splitlines() if l.strip()}; new = [x for x in L if x.split()[0] not in have]
+    with open(f, "a") as fh:
+        fh.write("".join(x + "\n" for x in new))
+    print(f, len(new), "new jobs appended,", len(L), "pending in total")
+else:
+    f.write_text("".join(x + "\n" for x in L)); print(f, len(L), "jobs")

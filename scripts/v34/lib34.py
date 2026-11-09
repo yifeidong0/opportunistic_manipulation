@@ -54,9 +54,30 @@ def load_scores(reps=(0,)):
     return S, el
 
 
-def J(v, variant, gid=None):
+RET = dict(b0=-3.5, b1=0.6)                                                   # retention model P(drop | W32-predicted slip of the first primitive, mm); refit on dev by fit_retention()
+if (D4 / "RET_34.json").exists():
+    RET = json.load(open(D4 / "RET_34.json"))["model"]
+
+
+def fit_logistic(x, y, iters=50, l2=1e-3):
+    """1-D logistic regression P(y=1|x) = sigmoid(b0 + b1 x) by Newton steps (numpy only)."""
+    x = np.asarray(x, float); y = np.asarray(y, float); X = np.stack([np.ones_like(x), x], 1); b = np.zeros(2)
+    for _ in range(iters):
+        p = 1 / (1 + np.exp(-X @ b)); W = p * (1 - p); H = X.T @ (X * W[:, None]) + l2 * np.eye(2); g = X.T @ (y - p) - l2 * b; b = b + np.linalg.solve(H, g)
+    return dict(b0=float(b[0]), b1=float(b[1]))
+
+
+def p_keep(slip_mm, ret=None):
+    r = ret or RET; return float(1 - 1 / (1 + np.exp(-(r["b0"] + r["b1"] * float(slip_mm)))))
+
+
+def J(v, variant, gid=None, ret=None):
     """Outer score of one configuration from its score dicts (one per rep; averaged). Lower = better. Suffix '+a' mixes in the acquisition
     reliability of the grasp: p_acq * J + (1 - p_acq) * e0 (a failed acquisition leaves the task at its start error)."""
+    if variant.endswith("+ar"):                                                # acquisition prior x W32-predicted retention (dev-calibrated): a failure leaves the start error
+        sl = float(np.mean([(s.get("d1") or {}).get("slip_mm", 0.0) for s in v])); p = ACQ[gid] * p_keep(sl, ret); return p * J(v, variant[:-3]) + (1 - p) * float(np.mean([s["e0"] for s in v]))
+    if variant == "R+a":                                                       # retention-only: probability of keeping the tool through acquisition and the first primitive (higher = better)
+        sl = float(np.mean([(s.get("d1") or {}).get("slip_mm", 0.0) for s in v])); return -ACQ[gid] * p_keep(sl, ret)
     if variant.endswith("+a"):
         p = ACQ[gid]; return p * J(v, variant[:-2]) + (1 - p) * float(np.mean([s["e0"] for s in v]))
     out = []
@@ -75,6 +96,12 @@ def J(v, variant, gid=None):
             d = d2 or d1; out.append(d["e_mean"] + 0.5 * d["e_std"] + sl + (0.2 * float(d.get("slip_mm", 0.0)) / 5.0 if (d2 and not d2.get("held")) else 0.0))
         elif variant == "J2m":
             d = d2 or d1; out.append(d["e_mean"])
+        elif variant.startswith("H") and variant[1:].isdigit():               # horizon k of the imagined closed loop (dN chain): error after min(k, chain length) decisions
+            ch = s.get("dN") or [dict(e_mean=d1["e_mean"], e_std=d1["e_std"])]; c_ = ch[min(int(variant[1:]), len(ch)) - 1]; out.append(c_["e_mean"] + 0.5 * c_["e_std"])
+        elif variant == "J4":
+            ch = s.get("dN") or [dict(e_mean=d1["e_mean"], e_std=d1["e_std"], slip_mm=d1.get("slip_mm", 0.0))]; c_ = ch[-1]; out.append(c_["e_mean"] + 0.5 * c_["e_std"] + 0.2 * sum(float(x.get("slip_mm", 0.0)) for x in ch) / 5.0)
+        elif variant == "J4best":
+            ch = s.get("dN") or [dict(e_mean=d1["e_mean"])]; out.append(min(c_["e_mean"] for c_ in ch))
         else:
             raise ValueError(variant)
     return float(np.mean(out))

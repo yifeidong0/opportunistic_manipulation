@@ -37,6 +37,14 @@ def dev_tables(variant, reps):
     return dict(univ=univ, univ_dev_success=sc_u[univ], gref=gref, objfix=objfix, stratfix=stratfix, wm_univ=wm_univ, wm_objfix=wm_objfix, dev_records=len(O), dev_tasks=len(D), dev_pairs_found=n_dev, config_dev_success=sc_u)
 
 
+def select_fixed(task, ref, objfix, stratfix, wm_univ=None, wm_objfix=None):
+    """Selectors that need no per-task score: dev-chosen fixed configurations, WM-chosen fixed configurations (dev scores only), random."""
+    sel = dict(fixed=eff(task, ref), random=random_choice(task), objfix=eff(task, objfix.get(task["asset"], ref)), stratfix=eff(task, stratfix.get(STRAT_MAP[task["strat"]], ref)))
+    if wm_univ is not None:
+        sel["wm_univ"] = eff(task, wm_univ); sel["wm_objfix"] = eff(task, (wm_objfix or {}).get(task["asset"], wm_univ))
+    return sel
+
+
 def select(task, S, variant, ref, gref, objfix, stratfix, wm_univ=None, wm_objfix=None):
     tid = task["id"]; Sx = S[tid]; t0, g0, f0 = BYID[ref]["tool"], BYID[ref]["grasp_id"], BYID[ref]["fixture"]; adm = [c for c in CID if admissible(task, c)]
     Jv = {c: J(Sx[c], variant, BYID[c]["grasp_id"]) for c in adm}
@@ -46,10 +54,7 @@ def select(task, S, variant, ref, gref, objfix, stratfix, wm_univ=None, wm_objfi
                wm_GF=am([c for c in (cfg(t0, g, f) for g in GRASPS[t0] for f in FIXS) if admissible(task, c)]), wm_TGF=am(adm))
     ts = am([eff(task, cfg(t, gref[t], f0)) for t in TOOLS]); tsel = BYID[ts]["tool"]; gs = am([eff(task, cfg(tsel, g, f0)) for g in GRASPS[tsel]]); gsel = BYID[gs]["grasp_id"]
     sel["seq"] = am([c for c in (cfg(tsel, gsel, f) for f in FIXS) if admissible(task, c)])
-    sel["random"] = random_choice(task); G_ = geo_score(task, adm, Sx); sel["geo"] = adm[int(np.argmax(G_))]
-    sel["objfix"] = eff(task, objfix.get(task["asset"], ref)); sel["stratfix"] = eff(task, stratfix.get(STRAT_MAP[task["strat"]], ref))
-    if wm_univ is not None:
-        sel["wm_univ"] = eff(task, wm_univ); sel["wm_objfix"] = eff(task, (wm_objfix or {}).get(task["asset"], wm_univ))
+    G_ = geo_score(task, adm, Sx); sel["geo"] = adm[int(np.argmax(G_))]; sel.update(select_fixed(task, ref, objfix, stratfix, wm_univ, wm_objfix))
     return sel, Jv
 
 
@@ -57,11 +62,17 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--split", default="test"); ap.add_argument("--variant", default="J1"); ap.add_argument("--reps", type=int, nargs="+", default=[0]); ap.add_argument("--name", required=True); a = ap.parse_args()
     dt = dev_tables(a.variant, a.reps); S, el = load_scores(a.reps); out = dict(kind="phase34_selections", made=time.strftime("%Y-%m-%d %H:%M CET"), split=a.split, variant=a.variant, reps=a.reps, **{k: v for k, v in dt.items() if k != "config_dev_success"}, per_task={}, J={}, ineligible=[], missing=[])
     for t in tasks(a.split):
-        if not el.get(t["id"], False):
-            (out["ineligible"] if t["id"] in el else out["missing"]).append(t["id"]); continue
+        if t["id"] in el and not el[t["id"]]:
+            out["ineligible"].append(t["id"]); continue
+        scored = t["id"] in S and all(c in S[t["id"]] for c in CID if admissible(t, c))
+        if not scored:                                                         # not scored yet: only the score-independent selectors (eligibility pending)
+            out["missing"].append(t["id"]); out["per_task"][t["id"]] = select_fixed(t, dt["univ"], dt["objfix"], dt["stratfix"], dt["wm_univ"], dt["wm_objfix"]); continue
         sel, Jv = select(t, S, a.variant, dt["univ"], dt["gref"], dt["objfix"], dt["stratfix"], dt["wm_univ"], dt["wm_objfix"]); out["per_task"][t["id"]] = sel; out["J"][t["id"]] = {c: round(v, 4) for c, v in Jv.items()}
-    X = sorted({exec_id(tid, c) for tid, s in out["per_task"].items() for c in s.values()}); out["execute"] = X; out["n_execute"] = len(X)
-    out["freq"] = {k: dict(Counter(s[k] for s in out["per_task"].values())) for k in ("wm_TGF", "geo", "random", "fixed", "objfix", "stratfix")}
+    PRIMARY = ("fixed", "random", "geo", "wm_TGF"); Tb = {t["id"]: t.get("block") for t in tasks(a.split)}
+    keep = lambda tid, k: (Tb.get(tid) != "B") or (k in PRIMARY)                            # block B: primary comparison set only (declared 00:05)
+    X = sorted({exec_id(tid, c) for tid, s in out["per_task"].items() for k, c in s.items() if keep(tid, k)}); out["execute"] = X; out["n_execute"] = len(X)
+    out["execute_A"] = sorted({exec_id(tid, c) for tid, s in out["per_task"].items() for k, c in s.items() if Tb.get(tid) != "B"}); out["execute_B"] = sorted(set(X) - set(out["execute_A"]))
+    out["freq"] = {k: dict(Counter(s[k] for s in out["per_task"].values() if k in s)) for k in ("wm_TGF", "geo", "random", "fixed", "objfix", "stratfix", "wm_univ")}
     f = RES / f"selections_{a.name}.json"; tmp = f.with_suffix(".tmp"); tmp.write_text(json.dumps(out, indent=0)); os.replace(tmp, f)
     print(f, "univ", dt["univ"], round(dt["univ_dev_success"], 3), "gref", dt["gref"], "tasks", len(out["per_task"]), "execute", len(X), "missing", len(out["missing"]), "ineligible", len(out["ineligible"]))
 
