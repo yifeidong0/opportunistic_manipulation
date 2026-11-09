@@ -6,9 +6,9 @@ proportion of the discordant counts (at least 1/3 regressions when available); t
 import argparse, glob, json
 from pathlib import Path
 
-ap = argparse.ArgumentParser(); ap.add_argument("--ctrl", default="m33"); ap.add_argument("--n", type=int, default=15); ap.add_argument("--out", default="results/phase_3_3/videos/compare"); a = ap.parse_args()
-B = {Path(f).stem: json.loads(Path(f).read_text()) for f in glob.glob("results/phase_3_2/eval/w32/physical/*.json")}
-N = {Path(f).stem: json.loads(Path(f).read_text()) for f in glob.glob(f"results/phase_3_3/eval/bench/{a.ctrl}/physical/*.json")}
+ap = argparse.ArgumentParser(); ap.add_argument("--ctrl", default="m33"); ap.add_argument("--n", type=int, default=15); ap.add_argument("--out", default="results/phase_3_3/videos/compare"); ap.add_argument("--set", default="bench"); ap.add_argument("--ref-dir", default="results/phase_3_2/eval/w32/physical"); ap.add_argument("--ref-label", default="Baseline — Phase 3.2 method"); ap.add_argument("--ref-man", default="p32"); ap.add_argument("--jobs", default="jobs/p33_compare.txt"); a = ap.parse_args()
+B = {Path(f).stem: json.loads(Path(f).read_text()) for f in glob.glob(f"{a.ref_dir}/*.json")}
+N = {Path(f).stem: json.loads(Path(f).read_text()) for f in glob.glob(f"results/phase_3_3/eval/{a.set}/{a.ctrl}/physical/*.json")}
 ok = lambda r: r and not r.get("acquisition_failed") and not r.get("invalid_start") and r.get("log")
 both = [i for i in N if ok(N[i]) and ok(B.get(i))]; up = [i for i in both if N[i]["success"] and not B[i]["success"]]; down = [i for i in both if B[i]["success"] and not N[i]["success"]]
 
@@ -28,9 +28,9 @@ def rr(ids):
 n_down = min(len(down), max(a.n // 3, round(a.n * len(down) / max(len(up) + len(down), 1)))); n_up = min(len(up), a.n - n_down); sel = rr(up)[:n_up] + rr(down)[:n_down]
 shown = lambda r: min(len(r["log"]["q"]), 601); ticks = [max(shown(B[i]), shown(N[i])) for i in sel]; O = Path(a.out); O.mkdir(parents=True, exist_ok=True)
 E = "env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2"; L = []
-for side, R_, man, lab in (("left", B, "p32", "Baseline — Phase 3.2 method"), ("right", N, "p33", "Ours — Phase 3.3 method")):
-    d = R_ is B and "results/phase_3_2/eval/w32/physical" or f"results/phase_3_3/eval/bench/{a.ctrl}/physical"
+for side, R_, man, lab in (("left", B, a.ref_man, a.ref_label), ("right", N, "p33", "Ours — Phase 3.3 method")):
+    d = R_ is B and a.ref_dir or f"results/phase_3_3/eval/{a.set}/{a.ctrl}/physical"
     sp = dict(cols=1, cap=600, slot_caps=[t - 1 for t in ticks], slot_ticks=ticks, speed=1.0, slots=[[dict(rec=f"{d}/{i}.json", manifest=man, style="slimforce", label=lab, cap=t - 1)] for i, t in zip(sel, ticks)], trial_ids=sel)
     f = O / f"{side}.json"; f.write_text(json.dumps(sp)); L += [f"p33v_cmp_{side}_{k} 3G -- {E} python scripts/v33/video33.py grid --spec {f} --out {O / (side + '.mp4')} --only {k}" for k in range(len(sel))]
 (O / "manifest.json").write_text(json.dumps(dict(ctrl=a.ctrl, n_up_available=len(up), n_down_available=len(down), n_both_valid=len(both), shown_up=n_up, shown_down=n_down, trials=sel, ticks=ticks, encoded_s=round(sum(ticks) / 10 + 0.4 * (len(sel) - 1), 1)), indent=1))
-Path("jobs/p33_compare.txt").write_text("".join(x + "\n" for x in L)); print(len(sel), "slots;", n_up, "3.3-only wins,", n_down, "baseline-only wins;", round(sum(ticks) / 10 + 0.4 * (len(sel) - 1)), "s;", len(L), "jobs")
+Path(a.jobs).write_text("".join(x + "\n" for x in L)); print(len(sel), "slots;", n_up, "3.3-only wins,", n_down, "baseline-only wins;", round(sum(ticks) / 10 + 0.4 * (len(sel) - 1)), "s;", len(L), "jobs")

@@ -5,7 +5,8 @@ Fails loudly (exit 1) on any violation.  python scripts/v33/qa33.py"""
 import json, subprocess, sys
 from pathlib import Path
 
-VD = Path("results/phase_3_3/videos"); bad = []; n = 0
+import os
+VD = Path(os.environ.get("VD", "results/phase_3_3/videos")); bad = []; n = 0
 
 
 def probe(f):

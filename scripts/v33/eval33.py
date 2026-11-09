@@ -23,7 +23,7 @@ from opportunistic_play.planning.eval28 import settle
 from opportunistic_play.planning.mpc28 import make_planner
 
 D = Path("docs/cross_effector_wm_3_2"); D3 = Path("docs/cross_effector_wm_3_3"); C31 = json.load(open(D3 / "CONTROLLERS_33.json")); BANK = json.load(open(D / "GRASP_SPLIT_32.json"))
-SETS = dict(bench=D / "MANIFEST_32.json", dev=D3 / "DEVSET_33.json", prac=D3 / "PRACTICE_33.json", devface=D3 / "DEVFACE_33.json")
+SETS = dict(bench=D / "MANIFEST_32.json", dev=D3 / "DEVSET_33.json", prac=D3 / "PRACTICE_33.json", devface=D3 / "DEVFACE_33.json", bench01=D3 / "BENCH01_33.json")
 DS_KEYS = ("cube_p", "cube_q", "cube_v", "cube_w", "tcp_p", "tcp_q", "tcp_v", "tcp_w", "tokens", "modes", "agg_J", "action", "tool_p", "tool_q", "tool_v", "tool_w", "T_GT", "retained", "jaw_cmd"); DS_DIR = os.environ.get("P33_DS")
 
 

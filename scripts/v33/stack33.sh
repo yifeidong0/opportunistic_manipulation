@@ -4,7 +4,7 @@
 #   bash scripts/v33/stack33.sh   (after every panel slot exists; atomic outputs)
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-VD=results/phase_3_3/videos; E="env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2"
+VD=${VD:-results/phase_3_3/videos}; E="env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2"
 P=()
 for fam in reorientation reposition repose; do for c in 0 1 2; do
   pf=$VD/panels/panel_${fam}_${c}; [[ -f $pf.mp4 ]] || $E python scripts/v33/video33.py concat --spec $pf.json --out $pf.mp4; P+=(-i $pf.mp4)

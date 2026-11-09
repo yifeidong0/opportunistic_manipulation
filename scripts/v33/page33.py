@@ -86,10 +86,38 @@ def mechanism(N, B, ids):
     return out
 
 
+def round2(ctrl):
+    """Round 2 (2026-11-09): BENCH01 = 3.2 benchmark trials with <= 1 fixture and no thin-box-upright goals; <ctrl> vs a1 and vs the Phase 3.2 method."""
+    B01 = json.load(open(D3 / "BENCH01_33.json")); ids = [t["id"] for t in B01["trials"]]
+    N = {i: r for i, r in recs(f"results/phase_3_3/eval/bench01/{ctrl}/physical").items() if i in ids}; A = {i: r for i, r in recs("results/phase_3_3/eval/bench/a1/physical").items() if i in ids}; P = {i: r for i, r in recs("results/phase_3_2/eval/w32/physical").items() if i in ids}
+    L = [f"## 0. Round 2: environments with 0 or 1 fixture, no thin-box-upright goals (BENCH01, {len(ids)} trials) — {ctrl} vs a1 vs the Phase 3.2 method", "",
+         f"BENCH01 = the Phase 3.2 benchmark trials with at most one fixture ({B01['dropped']['two_fixtures']} two-fixture trials removed) and without goals that stand a thin lying box upright ({B01['dropped']['thin_upright']} removed; geometric rule, scripts/v33/bench01_33.py). Same scenes and procedure, so every comparison is paired. {ctrl}: {C[ctrl]['desc']}", "",
+         f"Records: {ctrl} {len(N)}/{len(ids)}, a1 {len(A)}/{len(ids)}, Phase 3.2 {len(P)}/{len(ids)}.", "",
+         "| split | Phase 3.2 method | a1 (round 1) | " + ctrl + " (round 2) | " + ctrl + " − 3.2: pairs, Δ pp [95 %], discordant, p | " + ctrl + " − a1: pairs, Δ pp [95 %], discordant, p |", "|---|---|---|---|---|---|"]
+    for name, f in (("seen grasps (ID)", lambda r: r.get("grasp_split") == "seen"), ("held-out grasp families (OOD)", lambda r: r.get("grasp_split") == "held_out"), ("all", lambda r: True)):
+        cells = []
+        for Ref in (P, A):
+            ii = [i for i in N if i in Ref and valid(N[i]) and valid(Ref[i]) and f(N[i])]; pr = paired(N, Ref, ii)
+            cells.append(f"{pr['n']}, {pr['d']:+.1f} [{pr['lo']:+.1f}, {pr['hi']:+.1f}], {pr['n10']}/{pr['n01']}, {pr['p']:.3f}" if pr else "—")
+        L.append(f"| {name} | {sr([r for r in P.values() if f(r)])} | {sr([r for r in A.values() if f(r)])} | {sr([r for r in N.values() if f(r)])} | {cells[0]} | {cells[1]} |")
+    L += ["", "| goal stratum | Phase 3.2 | a1 | " + ctrl + " | " + ctrl + " − a1 (pairs, Δ pp, discordant) |", "|---|---|---|---|---|"]
+    for gname in sorted({stratum(r) for r in N.values() if valid(r)}):
+        ii = [i for i in N if i in A and valid(N[i]) and valid(A[i]) and stratum(N[i]) == gname]; pr = paired(N, A, ii)
+        L.append(f"| {gname} | {sr([r for r in P.values() if valid(r) and stratum(r) == gname])} | {sr([r for r in A.values() if valid(r) and stratum(r) == gname])} | {sr([r for r in N.values() if valid(r) and stratum(r) == gname])} | " + (f"{pr['n']}, {pr['d']:+.1f}, {pr['n10']}/{pr['n01']}" if pr else "—") + " |")
+    ii = [i for i in N if i in A and i in P and valid(N[i]) and valid(A[i]) and valid(P[i])]
+    fr = lambda R_, w: sum(1 for i in ii if not R_[i]["success"] and (R_[i].get("reason") or ("timeout" if R_[i].get("n_actions", 0) >= 600 else "other")) == w)
+    L += ["", f"Failures on the {len(ii)} trials valid for all three:", "", "| failure | Phase 3.2 | a1 | " + ctrl + " |", "|---|---|---|---|"]
+    for w in ("drop", "timeout", "cube_lost", "tcp_out_of_workspace", "unsafe_force"):
+        L.append(f"| {w} | {fr(P, w)} | {fr(A, w)} | {fr(N, w)} |")
+    return L + [""]
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--final", default=None); ap.add_argument("--status", default="PARTIAL"); a = ap.parse_args(); L = []
+    ap = argparse.ArgumentParser(); ap.add_argument("--final", default=None); ap.add_argument("--status", default="PARTIAL"); ap.add_argument("--round2", default=None); a = ap.parse_args(); L = []
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
     L += ["# Phase 3.3 results — free exploration toward 80 % with physically grasped tools", "", f"Updated {time.strftime('%Y-%m-%d %H:%M CET')}. **Status: {a.status}.** Built by `scripts/v33/page33.py` from the records on disk (commit {commit}). Plan: `PLAN_33.md`; log: `RUN_LOG_33.md`; report: `REPORT_33.md`.", ""]
+    if a.round2:
+        L += round2(a.round2)
     if a.final:
         N = recs(f"results/phase_3_3/eval/bench/{a.final}/physical"); B = recs("results/phase_3_2/eval/w32/physical")
         L += [f"## 1. Benchmark: Phase 3.3 method ({a.final}) vs Phase 3.2 method (w32) on the Phase 3.2 benchmark, physical grasp", "", f"Phase 3.3 method: {C[a.final]['desc']}", "",
@@ -131,7 +159,7 @@ def main():
             X = recs(f"results/phase_3_3/eval/devface/{c}/physical"); ids = [i for i in X if i in rf and valid(X[i]) and valid(rf[i])]
             L.append(f"| {c} | {C[c]['desc'][:150]} | {len(X)} | {sr(list(X.values()))} | " + (pline(paired(X, rf, ids)) if c != "a1" else "— | — | — | — | —") + " |")
         L.append("")
-    wm = [("W32 (Phase 3.2, width 512)", "results/phase_3_2/wm/w32"), ("W33L (width 1024, same data)", "results/phase_3_3/wm/w33L"), ("W33e (tip windows sampled 20x)", "results/phase_3_3/wm/w33e")]
+    wm = [("W32 (Phase 3.2, width 512)", "results/phase_3_2/wm/w32"), ("W33L (width 1024, same data)", "results/phase_3_3/wm/w33L"), ("W33e (tip windows sampled 20x)", "results/phase_3_3/wm/w33e"), ("W33c (cleaned data: <= 1 fixture, cut at drops, implausible removed; round 2)", "results/phase_3_3/wm/w33c")]
     L += ["## 3. World-model checks (play validation windows, free-running)", "", "| model | all h1 | all h10 | contact h1 | contact h10 (object rotation ° / position cm) |", "|---|---|---|---|---|"]
     for name, p in wm:
         f = Path(p) / "metrics.json"

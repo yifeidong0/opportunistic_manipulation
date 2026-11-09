@@ -979,5 +979,110 @@
   "gen_cfg": {
    "arc_tip": true
   }
+ },
+ "a1w": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": false,
+  "w_slip": 0.3,
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "kin": true,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8,
+   "mpc33": true,
+   "w_edge_wm": 1.0,
+   "ws_guard": true
+  },
+  "desc": "a1 + workspace keeping (round 2 debug): predicted end position near the table edge costs (w_edge_wm 1.0 per 5 cm beyond |x+0.10| 0.20 / |y| 0.24 m) + every tool waypoint 3 cm inside the TCP workspace (ws_guard); a1 lost 41 objects off the table and 15 trials to TCP-out-of-workspace on BENCH01 \u2014 dev 163/198 (stopped 07:13): -2.8 pp on 109 pairs (2/5), not adopted",
+  "gen_cfg": {
+   "arc_tip": true
+  }
+ },
+ "a1wc": {
+  "policy": "wm",
+  "wm": "results/phase_3_3/wm/w33c",
+  "freeze_rel": false,
+  "w_slip": 0.3,
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "kin": true,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8,
+   "mpc33": true,
+   "w_edge_wm": 1.0,
+   "ws_guard": true
+  },
+  "desc": "a1w with the world model W33c retrained from scratch on the cleaned play data (<= 1 fixture scenes, cut at drops, implausible episodes removed)",
+  "gen_cfg": {
+   "arc_tip": true
+  }
+ },
+ "a1c": {
+  "policy": "wm",
+  "wm": "results/phase_3_3/wm/w33c",
+  "freeze_rel": false,
+  "w_slip": 0.3,
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "kin": true,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8
+  },
+  "desc": "round-2 method: a1 (arc fix) with the world model W33c retrained from scratch on the cleaned play data (<= 1 fixture scenes, cut at drops, implausible episodes removed); nothing else changed",
+  "gen_cfg": {
+   "arc_tip": true
+  }
  }
 }

@@ -17,6 +17,8 @@
   wU_face     ensemble-disagreement weight used for goals that need a support-face change (default: w_U as for every goal).
   arc_tip     (generator flag, read here too) follow-through of a rotation-following contact rotates the material point and keeps the TCP's
               offset to it (as the servo does), instead of rotating the TCP position about the pivot (wrong by the tool offset, 10-20 cm).
+  w_edge_wm   workspace keeping on the world-model rollout: the member-mean predicted end position of the object beyond |x + 0.10| > 0.20 m or
+              |y| > 0.24 m costs w_edge_wm per 5 cm (objects pushed off the reachable table are lost; Phase 2.10b w_edge, outcome-model only there).
   ts_stuck    no measured progress for ts_ticks: rank by one randomly drawn ensemble member instead of the risk-averse aggregate (rare events).
 Inputs: measured state, goal, scene boxes, tool and object geometry. No name, no task class, no simulator state."""
 from __future__ import annotations
@@ -68,6 +70,11 @@ class MPC33(MPC210):
             self.c["w_U"] = wu
         if self.c.get("ts_stuck", False) and self._stuck(int(self.c.get("ts_ticks", 80)), 5.0):
             ro, thm, Jm = self._ro; self.stats["ts"] = self.stats.get("ts", 0) + 1; J = Jm[int(self.rng.integers(Jm.shape[0]))] + self.c["w_U"] * ro["disagreement"].mean(1) / 0.1
+        we = float(self.c.get("w_edge_wm", 0.0))
+        if we > 0 and getattr(self, "_ro", None) is not None:              # workspace keeping: predicted end position of the object near the table edge costs (2.10b w_edge, now on the world-model rollout)
+            end = np.asarray(self._ro[0]["cube_p"], float)[:, -1]
+            if len(end) == len(J):
+                J = J + we * (np.clip(np.abs(end[:, 0] + 0.10) - 0.20, 0, None) + np.clip(np.abs(end[:, 1]) - 0.24, 0, None)) / 0.05
         if self.c.get("d2w", False) and len(cands) > 1 and (not self.c.get("d2_face_only", False) or getattr(self, "_need_tilt", 0.0) > 25.0):
             J = self._depth2(cands, m, J, Rg, c_)
         return J

@@ -31,8 +31,10 @@ def round_robin_tools(items):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--ctrl", default="m33"); ap.add_argument("--set", default="bench"); ap.add_argument("--cap", type=int, default=600); ap.add_argument("--target-s", type=float, default=1200.0); ap.add_argument("--out", default="results/phase_3_3/videos"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--ctrl", default="m33"); ap.add_argument("--set", default="bench"); ap.add_argument("--cap", type=int, default=600); ap.add_argument("--target-s", type=float, default=1200.0); ap.add_argument("--out", default="results/phase_3_3/videos"); ap.add_argument("--ids-from", default=None); a = ap.parse_args()
     P = {Path(f).stem: json.loads(Path(f).read_text()) for f in glob.glob(f"results/phase_3_3/eval/{a.set}/{a.ctrl}/physical/*.json")}; pool = {}
+    if a.ids_from:
+        keep = {t["id"] for t in json.load(open(a.ids_from))["trials"]}; P = {k: v for k, v in P.items() if k in keep}
     for i, r in P.items():
         if r.get("acquisition_failed") or r.get("invalid_start") or not r.get("log"):
             continue
@@ -56,13 +58,13 @@ def main():
     sf = O / "mosaic.json"; sf.write_text(json.dumps(sp))
     for pi in range(9):
         fi, c = divmod(pi, 3); ps = dict(sp, cols=1, slots=[[row[pi]] for row in sl]); pf = PD / f"panel_{FAM[fi]}_{c}.json"; pf.write_text(json.dumps(ps)); pv = pf.with_suffix(".mp4")
-        L += [f"p33v_panel_{pi}_{k} 3G -- {E} python scripts/v33/video33.py grid --spec {pf} --out {pv} --only {k}" for k in range(N)]; concat.append(f"{E} python scripts/v33/video33.py concat --spec {pf} --out {pv}")
+        L += [f"p33v_{a.set}_panel_{pi}_{k} 3G -- {E} python scripts/v33/video33.py grid --spec {pf} --out {pv} --only {k}" for k in range(N)]; concat.append(f"{E} python scripts/v33/video33.py concat --spec {pf} --out {pv}")
     (O / "mosaic_concat.sh").write_text("set -e\n" + "\n".join(concat) + "\n")
     man = dict(ctrl=a.ctrl, set=a.set, n_slots=N, n_success_slots=n_ok, slot_ticks=slots, encoded_s=round(enc, 1), playback="1.0x (original simulation speed)", separator_s=0.4, cap_ticks=a.cap, columns=COLN, rows=list(FAM), pool_sizes=sizes,
                rule="per panel: first 2/3 of the slots successes, last 1/3 failures (CLAUDE.md 2026-11-08); tools round robin inside each kind; curated visuals, never a rate; blanks where a panel has too few episodes of a kind",
                panels={f"{FAM[fi]}|{COLN[c]}": [(dict(trial=x[0], ok=x[1]["success"], tool=x[1]["tool"], grasp=x[1]["grasp_id"], family=BANK["grasps"][x[1]["grasp_id"]]["family"], asset=x[1]["asset"], constraint=x[1].get("constraint")) if x else None) for x in chosen[(fi, c)]] for fi in range(3) for c in range(3)})
     man["tools_shown"] = sorted({e["tool"] for L_ in man["panels"].values() for e in L_ if e}); man["grasps_shown"] = len({e["grasp"] for L_ in man["panels"].values() for e in L_ if e}); man["blanks"] = sum(1 for L_ in man["panels"].values() for e in L_ if e is None)
-    (O / "mosaic_manifest.json").write_text(json.dumps(man, indent=1)); jf = Path("jobs/p33_mosaic.txt"); jf.write_text("".join(x + "\n" for x in L)); Path(str(jf) + ".done").unlink(missing_ok=True)
+    (O / "mosaic_manifest.json").write_text(json.dumps(man, indent=1)); jf = Path(f"jobs/p33_mosaic_{a.set}.txt"); jf.write_text("".join(x + "\n" for x in L)); Path(str(jf) + ".done").unlink(missing_ok=True)
     print(f"{N} slots ({n_ok} success slots), {enc:.0f} s; {len(man['tools_shown'])} tools, {man['grasps_shown']} grasps, {man['blanks']} blanks; {len(L)} render jobs; pools", sizes)
 
 
