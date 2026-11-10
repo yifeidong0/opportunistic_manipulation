@@ -1,6 +1,6 @@
 # Phase 3.5 handoff
 
-Updated: 2026-11-10 19:10 CET. Status: **FROZEN 16:40; CORE EVALUATION COMPLETE (H1 rejected: 531 vs 548, p = 0.033); POST-HOC t35b ON THE ENGAGED SUBSET 280/424; VIDEOS RENDERING; SELECTION SUITE PAUSED AT 376/4132** (attachment v2 since 13:45; v1 results archived under eval_v1 / play_v1) (hour 6 of 15; deadline 2026-11-11 03:12 CET).
+Updated: 2026-11-10 19:35 CET. Status: **FROZEN 16:40; CORE COMPLETE (H1 rejected: t35 531 vs a1f 548, p = 0.033); POST-HOC t35b COMPLETE (level with a1f: 72 vs 77 on the 424 engaged trials, implied full core 544/1039); VIDEOS COMPLETE (4 mosaics, QA passed); SELECTION SUITE RUNNING ON 11 WORKERS UNTIL ~02:30 (jobs/p35_sel_primary_c.txt)** (attachment v2 since 13:45; v1 results archived under eval_v1 / play_v1) (hour 6 of 15; deadline 2026-11-11 03:12 CET).
 
 ## Running queues (all through scripts/guard; records are atomic, finished work is never redone)
 | Queue | Job list | Output | Resume |
