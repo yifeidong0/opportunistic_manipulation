@@ -109,11 +109,15 @@ def main():
             if any(r is None or not r.get("log") for r in R_):
                 continue
             pri = 0 if (R_[2]["success"] and not R_[0]["success"]) else (2 if (R_[0]["success"] and not R_[2]["success"]) else 1); T.append((pri, tid, cs, R_))
-        T.sort(key=lambda x: (x[0], x[1])); n = 3 * (len(T) // 3); T = T[:n]; names = ["universal fixed", "geometry selector", "WM selector (ours)"]
+        T.sort(key=lambda x: (x[0], x[1])); names = ["universal fixed", "geometry selector", "WM selector (ours)"]
+        if a.max_slots:                                                        # balanced: WM-only successes and fixed-only successes in equal numbers first, then the rest
+            cap = 3 * a.max_slots; g0 = [x for x in T if x[0] == 0]; g2 = [x for x in T if x[0] == 2]; g1 = [x for x in T if x[0] == 1]; k = min(len(g0), len(g2), cap // 3)
+            T = g0[:k] + g2[:k] + g1[:max(0, cap - 2 * k)]; T = (T + g0[k:] + g2[k:])[:cap] if len(T) < cap else T
+        n = 3 * (len(T) // 3); T = T[:n]
         for row in range(3):
             for col in range(3):
                 panels.append(dict(title=names[col], episodes=[dict(set="test", id=exec_id(T[3 * k + row][1], T[3 * k + row][2][col]), label=f"{names[col]}: {cname(T[3 * k + row][2][col])} · {Tm[T[3 * k + row][1]]['strat']} · {'success' if T[3 * k + row][3][col]['success'] else 'failure'}") for k in range(n // 3)]))
-        rule = "rows = three different test tasks per slot; columns = universal fixed / geometry / WM on the same task; WM-only successes first, then fixed-only, then the rest"
+        rule = "rows = three different test tasks per slot; columns = universal fixed / geometry / WM on the same task (three different configurations); equal numbers of tasks where only the WM choice succeeds and where only the fixed choice succeeds come first, then other tasks"
     elif a.kind in ("tools", "fixtures"):                                       # dev crossed matrix: one choice varies inside a row, the other two fixed
         rows = []; Td = tasks("dev")
         for t in Td:
