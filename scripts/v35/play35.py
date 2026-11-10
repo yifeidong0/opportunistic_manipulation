@@ -27,6 +27,10 @@ from opportunistic_play.phase35.tip35 import Tip35, rot_about, _unit
 from opportunistic_play.bench210.goals210 import GoalSpec
 
 PhysicalToolGeometry.DEFAULT_TIP_RULE = "far_end"
+
+
+EpisodeLog35 = EpisodeLog31                                                        # the base log already records qpos per tick; saving it in the shards lets the renderer replay play branches
+P29.SAVE = tuple(P29.SAVE) + ("qpos",)
 D = Path("docs/cross_effector_wm_3_5"); CAT = json.load(open(D / "CATALOG_35.json")); C35 = json.load(open(D / "CONTROLLERS_35.json")); POOL = json.load(open("docs/cross_effector_wm_3_2/FIXTURE_POOLS_32.json"))
 TEACHER_GRID = dict(contact_hfrac=(0.6, 0.8, 0.9), F_target_N=(3.0, 5.0, 8.0), lead_deg=(5.0, 8.0, 12.0))
 
@@ -64,10 +68,10 @@ class Collector35(P31.Collector31):
 
     # ------------------------------------------------------------------ teacher branch: tip35 from the saved state
     def rollout_teacher(self, env, u, saved, R_goal, sc, params, rng):
-        u.set_state_dict(saved); u.agent.controller.reset(); m = u.measure(); agg = aggregate_pairs(m); tl = EpisodeLog31(u.obj); pv = agg; md, cf = label_modes(None, agg, m["w"], DT); tl.add_state(m, agg, md, cf, 0)
+        u.set_state_dict(saved); u.agent.controller.reset(); m = u.measure(); agg = aggregate_pairs(m); tl = EpisodeLog35(u.obj); pv = agg; md, cf = label_modes(None, agg, m["w"], DT); tl.add_state(m, agg, md, cf, 0)
         goal = GoalSpec(p=None, R=R_goal, tol_deg=30.0, tol_m=0.03); sk = Tip35(env, u, self.g, goal, u.obj, rng, cfg=dict(params, min_ticks_left=0, max_attempts=1)); q0 = np.asarray(m["q"], float).copy(); p0 = np.asarray(m["p"], float).copy(); R0 = wxyz_to_R(q0)
         safety = SafetyMonitor(); safety.reset(); reflex = MedianReflex(); reason = None; nrc = 0; envc = False; fmax = 0.0; peak = 0.0; n = 0; seq = []; n_fx = len(sc["fixtures"])
-        while n < 240 and reason is None:
+        while n < 400 and reason is None:
             acts, src = sk.plan(m, agg, md, n, 600)
             if acts is None:
                 break
@@ -95,7 +99,7 @@ class Collector35(P31.Collector31):
 
     # ------------------------------------------------------------------ on-policy branch: a1f MPC from the saved state for one intention
     def rollout_policy(self, env, u, pl_wm, saved, R_goal, sc, rng):
-        u.set_state_dict(saved); u.agent.controller.reset(); m = u.measure(); agg = aggregate_pairs(m); tl = EpisodeLog31(u.obj); pv = agg; md, cf = label_modes(None, agg, m["w"], DT); tl.add_state(m, agg, md, cf, 0)
+        u.set_state_dict(saved); u.agent.controller.reset(); m = u.measure(); agg = aggregate_pairs(m); tl = EpisodeLog35(u.obj); pv = agg; md, cf = label_modes(None, agg, m["w"], DT); tl.add_state(m, agg, md, cf, 0)
         goal = GoalSpec(p=None, R=R_goal, tol_deg=30.0, tol_m=0.03); pl_wm.set_goal(goal); pl_wm.intent = None; pl_wm.reset(); q0 = np.asarray(m["q"], float).copy(); p0 = np.asarray(m["p"], float).copy(); R0 = wxyz_to_R(q0)
         safety = SafetyMonitor(); safety.reset(); reflex = MedianReflex(); reason = None; nrc = 0; envc = False; fmax = 0.0; peak = 0.0; n = 0; seq = []; n_fx = len(sc["fixtures"]); had = False; src = None
         while n < 120 and reason is None:

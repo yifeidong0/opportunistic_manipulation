@@ -100,5 +100,121 @@
   "skill_cfg": {
    "open_loop": true
   }
+ },
+ "t35f": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": "tip35",
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "desc": "DEV: a1f MPC first; tip35 skill as a fallback from tick 300 if the goal still needs a face change (<= 2 attempts), MPC again afterwards",
+  "skill_cfg": {
+   "start_after": 300,
+   "min_ticks_left": 120,
+   "max_attempts": 2
+  }
+ },
+ "t35m": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": "tip35",
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "desc": "DEV: two-stage mode planning: when a blocker lies in the fall direction, the tip35 DRIVE_TO_SUPPORT stage (feedback, force-regulated) establishes verified object-fixture contact first, then the a1f MPC plans from the measured state (its arc candidates pivot about the fixture)",
+  "skill_cfg": {
+   "drive_only": true,
+   "max_attempts": 1,
+   "min_ticks_left": 150
+  }
+ },
+ "t35fm": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": "tip35",
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "desc": "DEV: t35m first stage + t35f fallback (skill from tick 300 if a face change is still needed)",
+  "skill_cfg": {
+   "drive_only": false,
+   "start_after": 300,
+   "min_ticks_left": 120,
+   "max_attempts": 2,
+   "prestage": "drive"
+  }
  }
 }

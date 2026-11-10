@@ -169,6 +169,22 @@ class Tip35:
         if stage != self.stage:
             self.events.append(dict(tick=self.tick, ev="stage", stage=stage)); self.stage = stage; self.t_stage = 0
 
+    def _gate_ok(self, m):
+        """Gate on whether to attempt the skill at all: None = always; 'geo' = a blocker lies in the fall direction or the object is easy to tip
+        (tip_ease >= gate_ease); 'o35' = the frozen outcome model's P(face change) >= gate_p (features from the task record)."""
+        g = self.cfg.get("gate")
+        if not g:
+            return True
+        if g == "geo":
+            from opportunistic_play.graph213.binning import support_and_tip_ease
+            Rc, p, com = self._pose(m); ease, _ = support_and_tip_ease(p + Rc.apply(self.V_b), com); ok = (self.support is not None) or ease >= float(self.cfg.get("gate_ease", 1.0)); self.events.append(dict(tick=self.tick, ev="gate", kind="geo", ease=round(float(ease), 3), blocker=self.support is not None, ok=bool(ok))); return bool(ok)
+        if g == "o35":
+            import json as _j
+            from opportunistic_play.phase35.feat35 import features
+            O = _j.load(open(self.cfg.get("o35_path", "results/phase_3_5/models/o35.json"))); x = np.array(features(self.task, self.g.eid, self.cfg["grasp_id"])); z = (x - np.array(O["mu"])) / np.array(O["sd"])
+            pf = float(np.mean([1 / (1 + np.exp(-(np.r_[z, 1.0] @ np.array(w)))) for w in O["heads"]["face"]["w"]])); ok = pf >= float(self.cfg.get("gate_p", 0.5)); self.events.append(dict(tick=self.tick, ev="gate", kind="o35", p_face=round(pf, 3), ok=bool(ok))); return bool(ok)
+        return True
+
     def mode_label(self):
         return f"{self.stage}:{self.cur_mode}"
 
@@ -206,11 +222,17 @@ class Tip35:
         if self.done or self.stage == "DONE":
             return None, None
         if self.stage == "IDLE":
+            if tick < int(c.get("start_after", 0)):                                 # fallback mode: the MPC runs first; the skill starts only after start_after ticks if a face change is still needed
+                return None, None
             need = self.needs_face_change(m)
             if need is None or self.attempts >= c["max_attempts"] or max_actions - tick < c["min_ticks_left"]:
                 return None, None
             if not self._setup(m, *need):
                 return None, None
+            if c.get("drive_only") and self.support is None:
+                self.events.append(dict(tick=tick, ev="drive_only_no_blocker")); self.attempts = c["max_attempts"]; self._set("DONE"); return None, None
+            if self.attempts == 0 and not self._gate_ok(m):
+                self.events.append(dict(tick=tick, ev="gate_closed", gate=self.cfg.get("gate"))); self.attempts = c["max_attempts"]; self._set("DONE"); return None, None
             self.attempts += 1; self.recover = 0; self.tilt_peak = 0.0; self.piv_slip = 0.0; self.delta = 0.0; self.theta_des = 0.0; self.th_hist = []; self.stall = 0; self.rot_ticks = 0
             self._set("NAVIGATE"); self.nav_i = 0
             x_pre = self.p_c0 - self.u_dir * c["pre_offset_m"]; self.wps = [self._tcp_for_tool_point(x_pre + [0, 0, c["above_m"]]), self._tcp_for_tool_point(x_pre)]
@@ -242,7 +264,7 @@ class Tip35:
                     self._set("SEEK"); self.seek_x0 = tp.copy(); return [self._act_toward(m, tp + self.u_dir * c["seek_step"] * POS_STEP, c["seek_step"])], src
             if self.t_stage > c["nav_max_ticks"] + 40:
                 return self._abort("navigate_timeout")
-            return [self._act_toward(m, self.wps[min(self.nav_i, len(self.wps) - 1)], 0.5)], src
+            return [self._act_toward(m, self.wps[min(self.nav_i, len(self.wps) - 1)], 0.8 if self.nav_i == 0 else 0.5)], src
         if st == "SEEK":
             if self.touch_run >= 2 or (self.touch_run >= 1 and F >= 1.0):
                 if self.support is not None:
@@ -298,7 +320,10 @@ class Tip35:
         self.events.append(dict(tick=self.tick, ev="verify_pivot", ok=bool(ok), pivot=x_piv.round(3).tolist(), contact=x_c.round(3).tolist(), com=com.round(3).tolist(), n_contacts=len(fc)))
         if not ok:
             self.support = None; self.pivot_kind = "table_edge"; return self._start_rotate(m, src)
-        self.pivot = x_piv.copy(); self.pivot_body = Rc.inv().apply(x_piv - p); self.pivot_kind = "fixture"; return self._start_rotate(m, src)
+        self.pivot = x_piv.copy(); self.pivot_body = Rc.inv().apply(x_piv - p); self.pivot_kind = "fixture"
+        if self.cfg.get("drive_only"):
+            self.outcome = dict(ok=True, support_established=True, reason="handback_after_support", tilt_peak=round(self.tilt_peak, 1), pivot_kind="fixture", ticks=self.tick); self.events.append(dict(tick=self.tick, ev="outcome", **self.outcome)); self._set("DONE"); return None, None
+        return self._start_rotate(m, src)
 
     def _start_rotate(self, m, src):
         Rc, p, com = self._pose(m); self.theta0 = Rc; self.com_rot0 = com.copy(); self.p_c0 = p + Rc.apply(self.p_c_body); self.delta = 0.0; self.theta_des = 0.0; self.th_hist = []; self.stall = 0; self.rot_ticks = 0

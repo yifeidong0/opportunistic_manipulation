@@ -38,7 +38,22 @@ def make_skill(spec, env, u, g, goal, obj, rng, t):
     if not spec.get("skill"):
         return None
     from opportunistic_play.phase35.tip35 import Tip35
-    return Tip35(env, u, g, goal, obj, rng, cfg=spec.get("skill_cfg") or {}, task=t)
+    cfg = dict(spec.get("skill_cfg") or {}, grasp_id=t.get("grasp_id"))
+    if cfg.get("prestage") == "drive":
+        class Composite:
+            def __init__(s_):
+                s_.a = Tip35(env, u, g, goal, obj, rng, cfg=dict(cfg, drive_only=True, start_after=0, max_attempts=1, min_ticks_left=150), task=t); s_.b = Tip35(env, u, g, goal, obj, rng, cfg=dict(cfg, drive_only=False), task=t)
+            def plan(s_, *a_):
+                acts, src = s_.a.plan(*a_)
+                return (acts, src) if acts is not None else s_.b.plan(*a_)
+            def observe(s_, *a_):
+                s_.a.observe(*a_); s_.b.observe(*a_)
+            def mode_label(s_):
+                return s_.a.mode_label() if s_.a.stage not in ("IDLE", "DONE") else s_.b.mode_label()
+            def summary(s_):
+                return dict(prestage=s_.a.summary(), fallback=s_.b.summary(), attempts=s_.a.attempts + s_.b.attempts, outcome=s_.b.outcome or s_.a.outcome, events=(s_.a.events + s_.b.events)[-60:], support=s_.a.support, pivot_kind=s_.b.pivot_kind or s_.a.pivot_kind)
+        return Composite()
+    return Tip35(env, u, g, goal, obj, rng, cfg=cfg, task=t)
 
 
 def run(t, spec, wm, cfg_key, max_actions, seed, out_f):
@@ -71,7 +86,7 @@ def run(t, spec, wm, cfg_key, max_actions, seed, out_f):
         pl = make_planner(spec["policy"], env, u, g, obj, tool, wm, None, plcfg, rng=rng, mask=False, record=False, pom=None); pl.tool_name = tool; pl.set_goal(goal); pl.cf = None; pl.traj = None; pl.reset()
         if spec.get("gen_cfg"):
             pl.gen.cfg.update(spec["gen_cfg"])
-        skill = make_skill(spec, env, u, g, goal, obj, rng, t)
+        skill = make_skill(spec, env, u, g, goal, obj, rng, dict(t, grasp_id=gid, tool=tool))
         safety = SafetyMonitor(); safety.reset(); agg = aggregate_pairs(m); modes, _ = label_modes(None, agg, m["w"], DT); prev = agg; reflex = MedianReflex(); gate = Gate(goal); R_plan = R_goal if R_goal is not None else Rs
         T_ref = np.asarray(m["T_GT"]); log = dict(q=[m["q"].round(5).tolist()], p=[m["p"].round(5).tolist()], com=[c0.round(5).tolist()], tcp=[m["tcp_p"].round(5).tolist()], tcpq=[m["tcp_q"].round(5).tolist()], qpos=[m["qpos"].round(5).tolist()], tool_p=[m["tool_p"].round(5).tolist()], tool_q=[m["tool_q"].round(5).tolist()],
                    eR=[round(eR0, 2)], ep=[round(ep0, 4)], F=[forces(m)], Ff=[0.0], slip=[0.0], retained=[True], dec=[], reflex=[], mode=[], skill=[])
