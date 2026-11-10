@@ -1,4 +1,4 @@
-# Phase 3.4 results (generated 2026-11-10 03:13 CET, commit d863ca6, scripts/v34/analyze34.py)
+# Phase 3.4 results (generated 2026-11-10 03:32 CET, commit c0b9a6f, scripts/v34/analyze34.py)
 
 End-to-end success = sustained goal (30° / 3 cm, 3 settled ticks) AND tool retained, over requested eligible task scenes; acquisition / transport failures, drops, object loss, timeouts and workspace stops are failures. Inner controller for every configuration: a1 (Phase 3.3).
 
@@ -144,99 +144,99 @@ Outcome taxonomy over all complete-row dev episodes: success 315, timeout 153, d
 
 ## Test comparison (selection file selections_main.json, score variant J2+ar, reps [0])
 
-Status: primary selectors complete on 27 / 192 eligible tasks; all selectors complete on 25 block-A tasks; 529 of 883 declared episodes pending; ineligible (robot-free settle drift) 0. Universal fixed configuration (dev-chosen): **screwdriver|014|wall_my** (dev success 59.4 %, in-sample). Reference grasps: screwdriver 127, hammer 068, spatula 087, mug 037.
+Status: primary selectors complete on 33 / 192 eligible tasks; all selectors complete on 31 block-A tasks; 511 of 901 declared episodes pending; ineligible (robot-free settle drift) 0. Universal fixed configuration (dev-chosen): **screwdriver|014|wall_my** (dev success 59.4 %, in-sample). Reference grasps: screwdriver 127, hammer 068, spatula 087, mug 037.
 
-**Primary comparison (H1, H2) on all 27 tasks with the primary selectors complete (blocks A + B):**
-
-| selector | end-to-end success [95 %] | vs universal fixed: Δ pp [task bootstrap] [object-clustered] | discordant (+/−) | McNemar p |
-|---|---|---|---|---|
-| Universal fixed configuration (dev-chosen) (`fixed`) | 17/27 = 63.0 % [44.2, 78.5] | +0.0 [+0.0, +0.0] [+0.0, +0.0] | 0 / 0 | 1.000 |
-| Random feasible configuration (`random`) | 13/27 = 48.1 % [30.7, 66.0] | -14.8 [-33.3, +0.0] [-31.6, +0.0] | 1 / 5 | 0.219 |
-| Geometry / screening selector (no learned dynamics) (`geo`) | 17/27 = 63.0 % [44.2, 78.5] | +0.0 [-18.5, +18.5] [-7.9, +7.9] | 3 / 3 | 1.000 |
-| WM selects tool + grasp + fixture (ours) (`wm_TGF`) | 18/27 = 66.7 % [47.8, 81.4] | +3.7 [-11.1, +22.2] [-7.9, +15.8] | 3 / 2 | 1.000 |
-
-* **H1** WM TGF vs universal fixed: +3.7 pp, McNemar p 1.000, Holm-adjusted 1.000.
-* **H2** WM TGF vs geometry/screening: +3.7 pp [-11.1, +18.5] (object-clustered [+0.0, +7.9]), discordant 3/2, McNemar p 1.000, Holm-adjusted 1.000.
-
-### All selectors on block A (25 tasks complete)
+**Primary comparison (H1, H2) on all 33 tasks with the primary selectors complete (blocks A + B):**
 
 | selector | end-to-end success [95 %] | vs universal fixed: Δ pp [task bootstrap] [object-clustered] | discordant (+/−) | McNemar p |
 |---|---|---|---|---|
-| Universal fixed configuration (dev-chosen) (`fixed`) | 16/25 = 64.0 % [44.5, 79.8] | +0.0 [+0.0, +0.0] [+0.0, +0.0] | 0 / 0 | 1.000 |
-| Object-specific fixed configuration (dev-chosen) (`objfix`) | 13/25 = 52.0 % [33.5, 70.0] | -12.0 [-36.0, +12.0] [-25.0, +0.0] | 4 / 7 | 0.549 |
-| Task-type-specific fixed configuration (dev-chosen) (`stratfix`) | 13/25 = 52.0 % [33.5, 70.0] | -12.0 [-28.0, +4.0] [-16.7, +0.0] | 1 / 4 | 0.375 |
-| Universal configuration chosen by the WM (mean predicted score over dev tasks, no outcomes) (`wm_univ`) | 19/25 = 76.0 % [56.6, 88.5] | +12.0 [+0.0, +24.0] [+0.0, +16.7] | 3 / 0 | 0.250 |
-| Object-specific configuration chosen by the WM (mean predicted score over the object's dev tasks) (`wm_objfix`) | 16/25 = 64.0 % [44.5, 79.8] | +0.0 [-16.0, +16.0] [-8.3, +9.1] | 2 / 2 | 1.000 |
-| Random feasible configuration (`random`) | 12/25 = 48.0 % [30.0, 66.5] | -16.0 [-36.0, +0.0] [-33.3, +0.0] | 1 / 5 | 0.219 |
-| Geometry / screening selector (no learned dynamics) (`geo`) | 16/25 = 64.0 % [44.5, 79.8] | +0.0 [-20.0, +20.0] [-8.3, +9.1] | 3 / 3 | 1.000 |
-| WM sequential tool → grasp → fixture (`seq`) | 15/25 = 60.0 % [40.7, 76.6] | -4.0 [-20.0, +12.0] [-16.7, +9.1] | 2 / 3 | 1.000 |
-| WM selects tool (`wm_T`) | 13/25 = 52.0 % [33.5, 70.0] | -12.0 [-32.0, +8.0] [-25.0, +0.0] | 2 / 5 | 0.453 |
-| WM selects grasp (`wm_G`) | 11/25 = 44.0 % [26.7, 62.9] | -20.0 [-36.0, -8.0] [-33.3, +0.0] | 0 / 5 | 0.062 |
-| WM selects fixture (`wm_F`) | 18/25 = 72.0 % [52.4, 85.7] | +8.0 [-8.0, +24.0] [+0.0, +18.2] | 3 / 1 | 0.625 |
-| WM selects tool + grasp (`wm_TG`) | 12/25 = 48.0 % [30.0, 66.5] | -16.0 [-32.0, +0.0] [-25.0, +0.0] | 1 / 5 | 0.219 |
-| WM selects tool + fixture (`wm_TF`) | 16/25 = 64.0 % [44.5, 79.8] | +0.0 [-20.0, +20.0] [-16.7, +18.2] | 3 / 3 | 1.000 |
-| WM selects grasp + fixture (`wm_GF`) | 16/25 = 64.0 % [44.5, 79.8] | +0.0 [-20.0, +20.0] [-8.3, +9.1] | 3 / 3 | 1.000 |
-| WM selects tool + grasp + fixture (ours) (`wm_TGF`) | 17/25 = 68.0 % [48.4, 82.8] | +4.0 [-12.0, +20.0] [-8.3, +18.2] | 3 / 2 | 1.000 |
+| Universal fixed configuration (dev-chosen) (`fixed`) | 21/33 = 63.6 % [46.6, 77.8] | +0.0 [+0.0, +0.0] [+0.0, +0.0] | 0 / 0 | 1.000 |
+| Random feasible configuration (`random`) | 17/33 = 51.5 % [35.2, 67.5] | -12.1 [-27.3, +3.0] [-30.8, +0.0] | 2 / 6 | 0.289 |
+| Geometry / screening selector (no learned dynamics) (`geo`) | 19/33 = 57.6 % [40.8, 72.8] | -6.1 [-21.2, +12.1] [-22.2, +7.7] | 3 / 5 | 0.727 |
+| WM selects tool + grasp + fixture (ours) (`wm_TGF`) | 21/33 = 63.6 % [46.6, 77.8] | +0.0 [-15.2, +15.2] [-11.1, +15.4] | 3 / 3 | 1.000 |
+
+* **H1** WM TGF vs universal fixed: +0.0 pp, McNemar p 1.000, Holm-adjusted 1.000.
+* **H2** WM TGF vs geometry/screening: +6.1 pp [-12.1, +21.2] (object-clustered [+0.0, +11.1]), discordant 5/3, McNemar p 0.727, Holm-adjusted 1.000.
+
+### All selectors on block A (31 tasks complete)
+
+| selector | end-to-end success [95 %] | vs universal fixed: Δ pp [task bootstrap] [object-clustered] | discordant (+/−) | McNemar p |
+|---|---|---|---|---|
+| Universal fixed configuration (dev-chosen) (`fixed`) | 21/31 = 67.7 % [50.1, 81.4] | +0.0 [+0.0, +0.0] [+0.0, +0.0] | 0 / 0 | 1.000 |
+| Object-specific fixed configuration (dev-chosen) (`objfix`) | 17/31 = 54.8 % [37.8, 70.8] | -12.9 [-32.3, +6.5] [-25.0, +0.0] | 4 / 8 | 0.388 |
+| Task-type-specific fixed configuration (dev-chosen) (`stratfix`) | 15/31 = 48.4 % [32.0, 65.2] | -19.4 [-35.5, -3.2] [-28.6, -16.7] | 1 / 7 | 0.070 |
+| Universal configuration chosen by the WM (mean predicted score over dev tasks, no outcomes) (`wm_univ`) | 22/31 = 71.0 % [53.4, 83.9] | +3.2 [-9.7, +16.1] [-14.3, +16.7] | 3 / 2 | 1.000 |
+| Object-specific configuration chosen by the WM (mean predicted score over the object's dev tasks) (`wm_objfix`) | 19/31 = 61.3 % [43.8, 76.3] | -6.5 [-22.6, +9.7] [-14.3, +0.0] | 2 / 4 | 0.688 |
+| Random feasible configuration (`random`) | 16/31 = 51.6 % [34.8, 68.0] | -16.1 [-32.3, +0.0] [-33.3, +0.0] | 1 / 6 | 0.125 |
+| Geometry / screening selector (no learned dynamics) (`geo`) | 19/31 = 61.3 % [43.8, 76.3] | -6.5 [-25.8, +9.8] [-28.6, +8.3] | 3 / 5 | 0.727 |
+| WM sequential tool → grasp → fixture (`seq`) | 19/31 = 61.3 % [43.8, 76.3] | -6.5 [-22.6, +9.7] [-16.7, +8.3] | 2 / 4 | 0.688 |
+| WM selects tool (`wm_T`) | 16/31 = 51.6 % [34.8, 68.0] | -16.1 [-35.5, +3.2] [-28.6, +0.0] | 2 / 7 | 0.180 |
+| WM selects grasp (`wm_G`) | 16/31 = 51.6 % [34.8, 68.0] | -16.1 [-29.0, -3.2] [-33.3, +0.0] | 0 / 5 | 0.062 |
+| WM selects fixture (`wm_F`) | 23/31 = 74.2 % [56.8, 86.3] | +6.5 [-6.5, +19.4] [+0.0, +16.7] | 3 / 1 | 0.625 |
+| WM selects tool + grasp (`wm_TG`) | 17/31 = 54.8 % [37.8, 70.8] | -12.9 [-29.0, +0.0] [-25.0, +0.0] | 1 / 5 | 0.219 |
+| WM selects tool + fixture (`wm_TF`) | 20/31 = 64.5 % [46.9, 78.9] | -3.2 [-19.4, +12.9] [-16.7, +16.7] | 3 / 4 | 1.000 |
+| WM selects grasp + fixture (`wm_GF`) | 21/31 = 67.7 % [50.1, 81.4] | +0.0 [-16.1, +16.1] [-8.3, +8.3] | 3 / 3 | 1.000 |
+| WM selects tool + grasp + fixture (ours) (`wm_TGF`) | 21/31 = 67.7 % [50.1, 81.4] | +0.0 [-16.1, +16.1] [-14.3, +16.7] | 3 / 3 | 1.000 |
 
 **Eight-arm decomposition** (WM selection inside nested candidate sets around the universal fixed configuration):
 
 | arm | success | gain over fixed (pp) |
 |---|---|---|
-| fixed | 16/25 = 64.0 % | +0.0 |
-| wm_T | 13/25 = 52.0 % | -12.0 |
-| wm_G | 11/25 = 44.0 % | -20.0 |
-| wm_F | 18/25 = 72.0 % | +8.0 |
-| wm_TG | 12/25 = 48.0 % | -16.0 |
-| wm_TF | 16/25 = 64.0 % | +0.0 |
-| wm_GF | 16/25 = 64.0 % | +0.0 |
-| wm_TGF | 17/25 = 68.0 % | +4.0 |
+| fixed | 21/31 = 67.7 % | +0.0 |
+| wm_T | 16/31 = 51.6 % | -16.1 |
+| wm_G | 16/31 = 51.6 % | -16.1 |
+| wm_F | 23/31 = 74.2 % | +6.5 |
+| wm_TG | 17/31 = 54.8 % | -12.9 |
+| wm_TF | 20/31 = 64.5 % | -3.2 |
+| wm_GF | 21/31 = 67.7 % | +0.0 |
+| wm_TGF | 21/31 = 67.7 % | +0.0 |
 
-* Interaction I_TG = S_TG − S_T − S_G + S_fixed = +16.0 pp [+0.0, +36.0] (exploratory).
-* Interaction I_TF = S_TF − S_T − S_F + S_fixed = +4.0 pp [-12.0, +20.0] (exploratory).
-* Interaction I_GF = S_GF − S_G − S_F + S_fixed = +12.0 pp [+0.0, +24.0] (exploratory).
+* Interaction I_TG = S_TG − S_T − S_G + S_fixed = +19.4 pp [+3.2, +35.5] (exploratory).
+* Interaction I_TF = S_TF − S_T − S_F + S_fixed = +6.5 pp [-9.7, +22.6] (exploratory).
+* Interaction I_GF = S_GF − S_G − S_F + S_fixed = +9.7 pp [+0.0, +22.6] (exploratory).
 
 | stratum | n | fixed | objfix | stratfix | wm_univ | wm_objfix | random | geo | seq | wm_T | wm_G | wm_F | wm_TG | wm_TF | wm_GF | wm_TGF |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| pos | 8 | 100 % | 88 % | 100 % | 100 % | 88 % | 88 % | 75 % | 88 % | 88 % | 88 % | 100 % | 88 % | 88 % | 100 % | 100 % |
-| yaw | 6 | 50 % | 33 % | 50 % | 83 % | 83 % | 50 % | 83 % | 67 % | 50 % | 33 % | 83 % | 33 % | 67 % | 83 % | 67 % |
-| face | 6 | 67 % | 17 % | 17 % | 83 % | 50 % | 33 % | 50 % | 33 % | 17 % | 33 % | 50 % | 17 % | 33 % | 33 % | 33 % |
+| pos | 9 | 100 % | 89 % | 100 % | 100 % | 89 % | 89 % | 67 % | 89 % | 89 % | 89 % | 100 % | 89 % | 89 % | 100 % | 100 % |
+| yaw | 9 | 67 % | 56 % | 44 % | 78 % | 78 % | 56 % | 78 % | 67 % | 44 % | 56 % | 89 % | 56 % | 67 % | 89 % | 67 % |
+| face | 7 | 57 % | 14 % | 14 % | 71 % | 43 % | 29 % | 43 % | 29 % | 14 % | 29 % | 43 % | 14 % | 29 % | 29 % | 29 % |
 | pose_yaw | 4 | 25 % | 50 % | 25 % | 25 % | 25 % | 0 % | 50 % | 50 % | 50 % | 0 % | 50 % | 50 % | 75 % | 25 % | 75 % |
-| pose_face | 1 | 0 % | 100 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % |
+| pose_face | 2 | 50 % | 50 % | 0 % | 0 % | 0 % | 50 % | 50 % | 50 % | 50 % | 50 % | 50 % | 50 % | 50 % | 50 % | 50 % |
 
 | object | n | fixed | objfix | stratfix | wm_univ | wm_objfix | random | geo | seq | wm_T | wm_G | wm_F | wm_TG | wm_TF | wm_GF | wm_TGF |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 036_wood_block | 12 | 58 % | 33 % | 42 % | 75 % | 50 % | 25 % | 50 % | 42 % | 33 % | 25 % | 58 % | 33 % | 42 % | 50 % | 50 % |
-| 061_foam_brick | 11 | 64 % | 64 % | 55 % | 73 % | 73 % | 64 % | 73 % | 73 % | 64 % | 55 % | 82 % | 55 % | 82 % | 73 % | 82 % |
-| 073-a_lego_duplo | 2 | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % |
-| macro-average over objects | 3 | 74.0 % | 65.7 % | 65.4 % | 82.6 % | 74.2 % | 62.9 % | 74.2 % | 71.5 % | 65.7 % | 59.8 % | 80.1 % | 62.6 % | 74.5 % | 74.2 % | 77.3 % |
+| 061_foam_brick | 12 | 67 % | 58 % | 50 % | 67 % | 67 % | 67 % | 75 % | 75 % | 67 % | 58 % | 83 % | 58 % | 83 % | 75 % | 83 % |
+| 073-a_lego_duplo | 7 | 86 % | 86 % | 57 % | 71 % | 71 % | 71 % | 57 % | 71 % | 57 % | 86 % | 86 % | 86 % | 71 % | 86 % | 71 % |
+| macro-average over objects | 3 | 70.2 % | 59.1 % | 49.6 % | 71.0 % | 62.7 % | 54.4 % | 60.7 % | 62.7 % | 52.4 % | 56.3 % | 75.8 % | 59.1 % | 65.5 % | 70.2 % | 68.3 % |
 
-**Ranking on test** (frozen score J2+ar, within-task over the 2–11 configurations executed per block-A task): mean AUC 0.542 over 17 tasks with mixed outcomes, pair-weighted 0.581.
+**Ranking on test** (frozen score J2+ar, within-task over the 2–11 configurations executed per block-A task): mean AUC 0.579 over 21 tasks with mixed outcomes, pair-weighted 0.613.
 
 | selector | success | timeout | drop | object lost | acquisition fail | transport drop | workspace | invalid start | other |
 |---|---|---|---|---|---|---|---|---|---|
-| fixed | 16 | 2 | 2 | 5 | 0 | 0 | 0 | 0 | 0 |
-| objfix | 13 | 8 | 0 | 2 | 0 | 1 | 1 | 0 | 0 |
-| stratfix | 13 | 5 | 1 | 0 | 5 | 0 | 0 | 1 | 0 |
-| wm_univ | 19 | 1 | 0 | 3 | 0 | 0 | 1 | 1 | 0 |
-| wm_objfix | 16 | 1 | 0 | 6 | 0 | 0 | 2 | 0 | 0 |
-| random | 12 | 4 | 1 | 4 | 2 | 0 | 2 | 0 | 0 |
-| geo | 16 | 1 | 2 | 6 | 0 | 0 | 0 | 0 | 0 |
-| seq | 15 | 5 | 3 | 1 | 1 | 0 | 0 | 0 | 0 |
-| wm_T | 13 | 8 | 2 | 1 | 1 | 0 | 0 | 0 | 0 |
-| wm_G | 11 | 2 | 3 | 5 | 0 | 0 | 2 | 2 | 0 |
-| wm_F | 18 | 0 | 0 | 6 | 0 | 0 | 1 | 0 | 0 |
-| wm_TG | 12 | 6 | 2 | 4 | 1 | 0 | 0 | 0 | 0 |
-| wm_TF | 16 | 4 | 2 | 2 | 0 | 0 | 1 | 0 | 0 |
-| wm_GF | 16 | 1 | 1 | 5 | 0 | 0 | 0 | 2 | 0 |
-| wm_TGF | 17 | 2 | 1 | 4 | 0 | 0 | 1 | 0 | 0 |
+| fixed | 21 | 2 | 3 | 5 | 0 | 0 | 0 | 0 | 0 |
+| objfix | 17 | 9 | 0 | 2 | 0 | 1 | 2 | 0 | 0 |
+| stratfix | 15 | 8 | 2 | 0 | 5 | 0 | 0 | 1 | 0 |
+| wm_univ | 22 | 3 | 0 | 3 | 0 | 0 | 1 | 2 | 0 |
+| wm_objfix | 19 | 3 | 0 | 6 | 0 | 0 | 2 | 1 | 0 |
+| random | 16 | 4 | 2 | 4 | 2 | 0 | 2 | 1 | 0 |
+| geo | 19 | 2 | 3 | 6 | 0 | 0 | 0 | 1 | 0 |
+| seq | 19 | 6 | 3 | 1 | 1 | 0 | 0 | 1 | 0 |
+| wm_T | 16 | 10 | 3 | 1 | 1 | 0 | 0 | 0 | 0 |
+| wm_G | 16 | 3 | 3 | 5 | 0 | 0 | 2 | 2 | 0 |
+| wm_F | 23 | 0 | 0 | 7 | 0 | 0 | 1 | 0 | 0 |
+| wm_TG | 17 | 7 | 2 | 4 | 1 | 0 | 0 | 0 | 0 |
+| wm_TF | 20 | 5 | 2 | 2 | 0 | 0 | 1 | 1 | 0 |
+| wm_GF | 21 | 1 | 1 | 6 | 0 | 0 | 0 | 2 | 0 |
+| wm_TGF | 21 | 3 | 1 | 5 | 0 | 0 | 1 | 0 | 0 |
 
 **What the WM TGF selector chose** (counts over complete tasks):
 
 | object | tools chosen | grasps chosen | fixtures chosen |
 |---|---|---|---|
 | 036_wood_block | screwdriver 5, spatula 3, mug 2, hammer 2 | 014 3, 087 3, 127 2, 037 2, 068 2 | none 7, wall_my 3, wall_px 2 |
-| 061_foam_brick | screwdriver 5, mug 3, hammer 2, spatula 1 | 014 3, 127 2, 068 2, 037 2, 012 1, 087 1 | none 8, wall_px 2, wall_my 1 |
-| 073-a_lego_duplo | screwdriver 1, mug 1 | 127 1, 037 1 | wall_my 1, none 1 |
+| 061_foam_brick | screwdriver 5, mug 3, hammer 2, spatula 2 | 014 3, 127 2, 068 2, 087 2, 037 2, 012 1 | none 9, wall_px 2, wall_my 1 |
+| 073-a_lego_duplo | screwdriver 5, mug 2 | 014 4, 037 2, 127 1 | none 5, wall_my 1, wall_px 1 |
 
-**Compute.** WM selection: 428 s per task on one CPU core (median 432 s; 19.9 configurations; 21.3 s per configuration for two imagined controller decisions, each = proposal generation + IK walk + W32 rollouts of ≈ 24 proposals × 5 members + the re-roll with release tail; 16 parallel jobs share 16 cores, so single-job times are ≈ 2–3× the uncontended ones). Execution: 110 s wall per episode (acquisition + transport + ≤ 600 actions). Fixed, random and lookup selectors cost no model evaluation; the geometry selector reuses the reach count of the scorer's IK walk.
+**Compute.** WM selection: 423 s per task on one CPU core (median 428 s; 19.8 configurations; 21.2 s per configuration for two imagined controller decisions, each = proposal generation + IK walk + W32 rollouts of ≈ 24 proposals × 5 members + the re-roll with release tail; 16 parallel jobs share 16 cores, so single-job times are ≈ 2–3× the uncontended ones). Execution: 124 s wall per episode (acquisition + transport + ≤ 600 actions). Fixed, random and lookup selectors cost no model evaluation; the geometry selector reuses the reach count of the scorer's IK walk.
 

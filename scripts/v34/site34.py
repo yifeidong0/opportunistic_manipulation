@@ -130,76 +130,108 @@ def best_tool_section(pg, summ, SEL, Ot, Tm):
     return h + "</tbody></table></div>"
 
 
+def linkify(t):
+    """Escaped text with bare http(s) URLs turned into links."""
+    return re.sub(r"(https?://[^ )<]+)", lambda m: '<a href="' + m.group(1) + '">' + m.group(1) + "</a>", t)
+
+
 def build(a):
     pg = Page(); summ = json.load(open(RES / "summary_34.json")) if (RES / "summary_34.json").exists() else {}; md = (D4 / "RESULTS_34.md").read_text()
-    SEL = json.load(open(RES / f"selections_{a.sel}.json")) if (RES / f"selections_{a.sel}.json").exists() else None; Tm = {t["id"]: t for t in tasks()}; Ot = load_outcomes("test"); Od = load_outcomes("dev")
-    rep = (D4 / "REPORT_34.md").read_text(); lede = rep.split("## 1.")[0].split("\n\n", 2)[-1].strip() if "## 1." in rep else ""
-    tst = summ.get("test", {}); n_t = tst.get("n_tasks", 0); B = []
-    B.append(f'<h1>Choosing the tool, the grasp and the fixture with a learned world model</h1><p class="lede">Phase 3.4 of the cross-effector world-model project. A robot arm holds a tool by friction and must turn, move or re-pose an object on a table. The controller from Phase 3.3 stays fixed; the only new decision is which tool, which grasp on it and which wall (or none) to use, chosen once before the episode by imagining the outcome with the learned dynamics model.</p><span class="pill">{escape(a.status)}</span>')
+    SEL = json.load(open(RES / f"selections_{a.sel}.json")) if (RES / f"selections_{a.sel}.json").exists() else None; Tm = {t["id"]: t for t in tasks()}; Ot = load_outcomes("test")
+    rep = (D4 / "REPORT_34.md").read_text(); prim = summ.get("test_primary", {}); tst = summ.get("test", {}); B = []
+    sec = lambda title: B.append(f"<h2>{title}</h2>")
+    B.append('<h1>Choosing the tool, the grasp and the fixture with a learned world model</h1><p class="lede">A robot arm holds a tool by friction and must turn, move or re-pose an object on a table. The controller from the previous phase stays fixed. The new decision is which of 4 tools, which of 2 grasps on it, and which of 3 fixture options (no wall, or a wall on one of two sides of the object) to use, chosen once before the episode by imagining the outcome with the learned dynamics model W32. All results are simulated (ManiSkill3 / SAPIEN; the tools are physically held and can slip and drop).</p>' + f'<span class="pill">{escape(a.status)}</span>')
     if a.finding:
         B.append(f'<div class="finding">{inline(escape(a.finding))}</div>')
-    # setup
-    B.append("<h2>The decision: tool × grasp × fixture</h2><p>Each task is an object, a start pose and a goal (reposition, yaw reorientation, a change of the face it rests on, or a joint pose goal; 30° / 3 cm, held three settled ticks, tool still held). The catalog offers 4 tools × 2 grasps × 3 fixture options = 24 configurations; walls that would overlap the goal or block a position goal's corridor are removed by geometry before anything runs.</p>")
-    B.append('<div class="grid2">' + pg.img(FIG / "catalog_grasps.png", "tool and grasp catalog", "The eight tool-grasp choices, each physically re-acquired from the nest and carried to the ready pose. Grasp (a) = handle family, (b) = other family (exposes both ends or the other end). Red frames: grasp families never seen in the world model's training play. The spatula's mid grasp :009 failed acquisition in 6 of 12 earlier trials; both selectors receive that reliability prior.") + pg.img(FIG / "fixture_options.png", "fixture options", "The three fixture options for one development task: none, a wall on the far (+x) side, a wall on the −y side; 1 cm from the object, moved out just enough to clear the goal pose. Installed by the experimenter before the episode (external setup, not a robot action).") + "</div>")
-    # method
-    B.append("""<h2>Method at a glance</h2><figure><svg viewBox="0 0 980 190" width="100%" style="max-width:980px;font:14px var(--font-body)" role="img" aria-label="method diagram">
-<rect x="4" y="54" width="150" height="72" rx="8" fill="var(--paper)" stroke="var(--line)"/><text x="79" y="84" text-anchor="middle" fill="var(--fg)" font-weight="600">Task</text><text x="79" y="104" text-anchor="middle" fill="var(--mut)">object, start, goal</text>
-<rect x="190" y="14" width="330" height="160" rx="10" fill="var(--acc-soft)" stroke="var(--acc)"/><text x="355" y="40" text-anchor="middle" fill="var(--fg)" font-weight="700">Selector (once, before acting)</text>
-<text x="206" y="68" fill="var(--fg)">for each admissible (tool, grasp, wall):</text><text x="206" y="90" fill="var(--fg)">• imagine the post-pickup state</text><text x="206" y="112" fill="var(--fg)">• run the controller's first decision</text><text x="206" y="134" fill="var(--fg)">• roll it out with W32 + release tail</text><text x="206" y="156" fill="var(--fg)">• score goal error · risk · slip · pickup</text>
-<rect x="556" y="14" width="270" height="160" rx="10" fill="var(--paper)" stroke="var(--line)"/><text x="691" y="40" text-anchor="middle" fill="var(--fg)" font-weight="700">Executor (same for all)</text>
-<text x="572" y="68" fill="var(--fg)">• install wall (if chosen)</text><text x="572" y="90" fill="var(--fg)">• pick the tool from the nest</text><text x="572" y="112" fill="var(--fg)">• carry it, settle</text><text x="572" y="134" fill="var(--fg)">• Phase 3.3 controller a1</text><text x="572" y="156" fill="var(--fg)">  (unchanged, ≤ 600 actions)</text>
-<rect x="860" y="54" width="114" height="72" rx="8" fill="var(--paper)" stroke="var(--line)"/><text x="917" y="84" text-anchor="middle" fill="var(--fg)" font-weight="600">Outcome</text><text x="917" y="104" text-anchor="middle" fill="var(--mut)">success?</text>
-<path d="M154 90 H186 M520 90 H552 M826 90 H856" stroke="var(--fg)" stroke-width="2" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--fg)"/></marker></defs></svg>
-<figcaption>Selection sits outside a common manipulation controller: every compared selector feeds the same executor, so differences in success come from the chosen resources only.</figcaption></figure>""")
-    B.append("<p>Compared selectors (all use the same executor and controller):</p><ul>" + "".join(f"<li><b>{escape(NAMES[k])}</b> — {escape(v)}</li>" for k, v in [
-        ("wm_TGF", "imagines every admissible configuration with W32 and picks the lowest predicted normalised goal error after the first primitive and release (plus ensemble spread, predicted tool slip, and the grasp's pickup reliability); no simulator dynamics."),
-        ("fixed", "the single configuration with the most successes on the 32 development tasks, used for every task."),
-        ("objfix", "per object, the configuration with the most development successes on that object's tasks."),
-        ("stratfix", "per task type, the configuration with the most development successes on that type."),
-        ("geo", "same candidates, no learned dynamics: how many of the controller's proposals the arm can reach, grasp stability from screening, pickup reliability, and whether a wall lies on the side the object must tip to."),
-        ("random", "uniform tool, then grasp, then admissible fixture, seeded by the task."),
-        ("seq", "the world model picks the tool first (reference grasp, reference fixture), then the grasp, then the fixture: 9 instead of 24 evaluations.")]) + "</ul>")
-    # key result
-    if tst:
-        order = ["wm_TGF", "geo", "seq", "objfix", "stratfix", "fixed", "random"]; rows = []
-        for k in order:
-            if k in tst:
-                v = tst[k]; lo, hi = wilson(v["k"], v["n"]); rows.append((NAMES[k].replace(" (ours)", "") + (" (ours)" if k == "wm_TGF" else ""), 100 * v["k"] / v["n"], lo, hi, k == "wm_TGF"))
-        B.append(f"<h2>Key result: end-to-end success on {n_t} test tasks</h2>" + svg34.bars(rows, f"End-to-end success, same {n_t} test tasks, 95 % Wilson intervals") + "<p class='muted'>End-to-end: pickup and carry failures, drops, lost objects, timeouts and workspace stops all count as failures; denominator = requested eligible test tasks. Paired differences against the universal fixed configuration (task bootstrap and object-clustered bootstrap) are in the table.</p>" + md_table(md, "| selector | end-to-end success"))
-        B.append(pg.video("ours", "<b>Overall rollouts of the world-model selector (tool + grasp + fixture) on test tasks.</b> Each panel cycles through tools and task types; the sidebar names the configuration the model chose, the goal and current orientation, simulated finger-tool force, tool slip and the measured outcome. Per panel the first two thirds are successes, the rest failures."))
-    # which tool and grasp
+    if prim:
+        rows = []
+        for k in ["wm_TGF", "geo", "fixed", "random"]:
+            if k in prim:
+                v = prim[k]; lo, hi = wilson(v["k"], v["n"]); rows.append((NAMES[k].replace(" (ours)", "") + (" (ours)" if k == "wm_TGF" else ""), 100 * v["k"] / v["n"], lo, hi, k == "wm_TGF"))
+        n_ = prim["wm_TGF"]["n"]; sec(f"Main comparison on {n_} test tasks")
+        B.append(svg34.bars(rows, f"End-to-end success on the same {n_} test tasks (95 % Wilson intervals)"))
+        B.append("<p class='muted'>End-to-end success = goal reached within 30° / 3 cm and held, with the tool still in the hand; pick-up failures, drops, lost objects and timeouts count as failures. Same tasks for every selector; paired comparisons below.</p>")
+        B.append(md_table(md, "| selector | end-to-end success [95 %] | vs universal fixed"))
+        hl = [l for l in md.splitlines() if l.startswith("* **H1**") or l.startswith("* **H2**")]
+        B.append("<ul>" + "".join(f"<li>{inline(escape(l[2:]))}</li>" for l in hl) + "</ul>")
+    B.append(pg.video("ours", "<b>Overall rollouts of the world-model selector on test tasks.</b> Each panel cycles through tools and task types; the sidebar names the tool, grasp and fixture the model chose, the goal and current orientation, the simulated finger-tool force, tool slip and the measured outcome. In every panel the first two thirds of the slots are successes, the rest failures."))
+    sec("The decision: tool × grasp × fixture")
+    B.append("<p>Each task is an object, a start pose and a goal: reposition (6–18 cm), turn about the vertical (≥ 60°), change the face it rests on, or a joint pose goal. The catalog offers 4 tools × 2 grasps × 3 fixture options = 24 configurations; walls that would overlap the goal or block a position goal's path are removed by geometry before anything runs. Every configuration is executed the same way: the wall (if any) is placed by the experimenter, the robot picks the tool up from a nest (two attempts), carries it to a ready pose and runs the Phase 3.3 controller for at most 600 actions.</p>")
+    B.append('<div class="grid2">' + pg.img(FIG / "catalog_grasps.png", "tool and grasp catalog", "The eight tool-grasp choices, each physically re-acquired from the nest and carried to the ready pose. (a) = handle grasp, (b) = another grasp family. Red frames: grasp families never seen in the world model's training data. The spatula mid grasp :009 failed pick-up in 6 of 12 earlier trials; both the world-model and the geometry selector receive that reliability prior.") + pg.img(FIG / "fixture_options.png", "fixture options", "The three fixture options for one development task: none, a wall on the far (+x) side, a wall on the −y side; 1 cm from the object, moved out just enough to clear the goal pose.") + "</div>")
+    sec("How the world model chooses")
+    B.append(DIAGRAM)
+    B.append("<p>For each candidate the selector builds the state the robot would be in after picking the tool (ready pose; tool in the hand at the transform measured when that grasp was screened, which matches the realized grasp within 2 mm and 2°), runs the controller's own first two decisions on that imagined state, rolls them forward with W32 plus a release tail, and scores the predicted goal error (30° or 3 cm = 1 unit), its ensemble spread, the predicted tool slip, and the chance of keeping the tool through pick-up and manipulation. The lowest score wins. The score variant was frozen on development data before any test episode ran.</p>")
+    B.append("<ul>" + "".join(f"<li><b>{escape(NAMES[k])}</b>: {escape(v)}</li>" for k, v in BASELINE_DESC) + "</ul>")
+    sec("Which tool and grasp is best, and what the model picks")
+    P = {}
     if SEL:
-        P = {t: s for t, s in SEL["per_task"].items() if all(exec_id(t, c) in Ot for c in s.values())}
-        fr = Counter(BYID[s["wm_TGF"]]["tool"] for s in P.values()); fg = Counter(BYID[s["wm_TGF"]]["grasp_id"] for s in P.values()); ff = Counter(BYID[s["wm_TGF"]]["fixture"] for s in P.values())
-        B.append("<h2>Which tool and grasp does the world model pick?</h2><p>Chosen tools: " + ", ".join(f"<b>{TN[t]}</b> {n}" for t, n in fr.most_common()) + "; grasps: " + ", ".join(f"{g.split(':')[0][4:]} :{g.split(':')[1]} {n}" for g, n in fg.most_common()) + "; fixtures: " + ", ".join(f"{FIXN[f]} {n}" for f, n in ff.most_common()) + f". Universal fixed configuration (best on development): <b>{escape(cname(SEL['univ']))}</b>.</p>")
+        miss = set(SEL.get("missing", [])); P = {t: s_ for t, s_ in SEL["per_task"].items() if t not in miss and all(exec_id(t, c) in Ot for c in s_.values())}
+        fr = Counter(BYID[s_["wm_TGF"]]["tool"] for s_ in P.values()); ff = Counter(BYID[s_["wm_TGF"]]["fixture"] for s_ in P.values())
+        B.append(f"<p>Universal configuration chosen on development outcomes: <b>{escape(cname(SEL['univ']))}</b>. On the test tasks the world model chose " + ", ".join(f"<b>{TN[t]}</b> in {n}" for t, n in fr.most_common()) + f" of {len(P)} tasks, and " + ", ".join(f"{FIXN[f]} in {n}" for f, n in ff.most_common()) + ".</p>")
         B.append(best_tool_section(pg, summ, SEL, Ot, Tm))
+    B.append(pg.video("tools", "<b>Same development task, three different tools</b> (each with its reference grasp, no wall). Each row is one task; at least one tool succeeds and one fails in every row."))
+    B.append(md_table(md, "| group | n tasks |"))
+    B.append(pg.video("ranking", "<b>The world model's ranking on development tasks.</b> One task per slot; panel k shows the configuration the frozen score ranks k-th for that task (read row by row). If the ranking were informative, successes would gather in the first panels."))
+    if P:
         B.append("<h3>Every test choice of the world-model selector</h3>" + choice_grid(P, SEL, Ot, Tm) + "<p class='muted'>✓ / ✗ = measured end-to-end outcome of that episode.</p>")
-        B.append(pg.video("ranking", "<b>One development task per slot, its configurations in the world model's order.</b> Panel k shows the configuration ranked k-th for that task (frozen score); reading a row left to right, top to bottom shows whether success concentrates at the top of the ranking."))
-    B.append(md_table(md, "| configuration | success"))
-    # decomposition and specialisation
+    sec("Does a wall help?")
+    B.append(md_table(md, "| comparison | pairs | success with wall"))
+    B.append(pg.video("fixtures", "<b>Same task, same tool and grasp; columns: no fixture, wall +x, wall −y.</b> Rows where a wall succeeds with fixture contact while no fixture fails come first, then the reverse. Green arrows: simulated fixture-object force; orange: tool-object force."))
     if tst:
-        B.append("<h2>Which choice matters: the eight-arm decomposition</h2><p>The world model selects inside nested candidate sets around the universal fixed configuration: only the tool (T), only the grasp (G), only the fixture (F), pairs, or all three.</p>" + md_table(md, "| arm | success"))
-        B.append("<h2>Same task, different selectors</h2>" + pg.video("compare", "<b>Three test tasks per slot (rows); columns: universal fixed configuration, geometry selector, world-model selector.</b> Tasks where the world model's choice succeeds and the fixed one fails come first, then the reverse, then the rest."))
-        B.append("<h3>By task type</h3>" + md_table(md, "| stratum | n |") + "<h3>By object</h3>" + md_table(md, "| object | n |"))
-        B.append("<h2>When the world model installs a wall</h2>" + pg.video("fixture", "<b>Episodes in which a world-model arm chose a wall.</b> Simulated tool-object (orange) and fixture-object (green) contact forces are drawn; the fixture is claimed as used only where the record shows fixture-object contact."))
-        B.append("<h3>Failure taxonomy per selector</h3>" + md_table(md, "| selector | success | timeout"))
-    # dev diagnostics
-    B.append("<h2>Development diagnostics: opportunity, ranking, ceiling</h2><p>On the 32 development tasks every admissible configuration was executed once (crossed matrix).</p>" + md_table(md, "| stratum | tasks | oracle") + md_table(md, "| variant | tasks scored"))
+        sec("Which choice matters: eight arms and specialisation (block A)")
+        B.append("<p>The world model selects inside nested candidate sets around the universal configuration: only the tool (T), only the grasp (G), only the fixture (F), pairs, or all three. Fixed configurations per object or per task type test specialisation.</p>")
+        B.append(md_table(md, "| arm | success") + "".join(f"<p>{inline(escape(l[2:]))}</p>" for l in md.splitlines() if l.startswith("* Interaction")))
+        blockA = md.split("### All selectors on block A", 1)[1] if "### All selectors on block A" in md else ""
+        B.append(md_table(blockA, "| selector | end-to-end success"))
+        B.append(pg.video("compare", "<b>Same test task, three selectors.</b> Rows: three different test tasks per slot; columns: universal fixed configuration, geometry selector, world-model selector, each running its own chosen configuration. Tasks where the world model's choice succeeds and the fixed one fails come first, then the reverse."))
+        B.append("<h3>By task type</h3>" + md_table(md, "| stratum | n |") + "<h3>By object</h3>" + md_table(md, "| object | n |") + "<h3>Failure taxonomy</h3>" + md_table(md, "| selector | success | timeout"))
+        rk = [l for l in md.splitlines() if l.startswith("**Ranking on test**") or l.startswith("**Compute.**")]
+        B.append("".join(f"<p>{inline(escape(l))}</p>" for l in rk))
+    sec("Why the world model's choice is weak: development diagnostics")
+    dl = [l for l in md.splitlines() if l.startswith("**What explains") or l.startswith("**First-step diagnostic") or l.startswith("* Same outcome on both seeds") or l.startswith("* Honest oracle")]
+    B.append("".join(f"<p>{inline(escape(l.lstrip('* ')))}</p>" for l in dl))
     if (FIG / "dev_matrix.svg").exists():
-        B.append(f'<figure>{(FIG / "dev_matrix.svg").read_text()}<figcaption class="legend">Development crossed matrix: rows = tasks, columns = configurations.<span style="background:var(--ok)"></span>success<span style="background:var(--bad)"></span>failure<span style="background:var(--na)"></span>wall inadmissible · ● world model\'s first choice (frozen score) · ◆ universal fixed configuration.</figcaption></figure>')
-    if a.xfer and "transfer" in summ:
-        B.append("<h2>Objects outside the world model's training</h2>" + md_table(md.split("## Transfer comparison")[1] if "## Transfer comparison" in md else "", "| selector | end-to-end success") + pg.video("transfer", "<b>World-model selector on objects never seen in W32 training.</b>"))
-    lim = rep.split("## 4.")[1].split("## 5.")[0] if "## 4." in rep else ""; nxt = rep.split("## 5.")[1] if "## 5." in rep else ""
-    if lim:
-        B.append("<h2>Failures and limits</h2>" + "".join(f"<p>{inline(escape(x.strip()))}</p>" for x in lim.split("\n\n")[1:] if x.strip()))
-    if nxt:
-        B.append("<h2>Next</h2>" + "".join(f"<p>{inline(escape(x.strip()))}</p>" for x in nxt.split("\n\n")[1:] if x.strip()))
+        B.append("<figure>" + (FIG / "dev_matrix.svg").read_text() + '<figcaption class="legend">Development crossed matrix (every admissible configuration executed once on each of 32 tasks).<span style="background:var(--ok)"></span>success<span style="background:var(--bad)"></span>failure<span style="background:var(--na)"></span>wall not admissible · ● world model’s first choice · ◆ universal configuration · ★ both. Rows are nearly uniform: the task decides more than the configuration.</figcaption></figure>')
+    B.append(md_table(md, "| stratum | tasks | oracle") + md_table(md, "| variant | tasks scored") + md_table(md, "| score | tasks | within-task AUC"))
+    if a.xfer and "transfer_primary" in summ:
+        sec("Objects outside the world model's training")
+        tx = md.split("## Transfer comparison", 1)[1] if "## Transfer comparison" in md else ""
+        B.append(md_table(tx, "| selector | end-to-end success [95 %]") + pg.video("transfer", "<b>World-model selector on objects never seen in W32 training.</b>"))
+    lim = rep.split("## 4.")[1].split("## 5.")[0] if "## 4." in rep else ""; nxt = rep.split("## 5.")[1].split("## 6.")[0] if "## 5." in rep else ""
+    if lim.strip():
+        sec("Failures and limits"); B.append("".join(f"<p>{inline(escape(x.strip()))}</p>" for x in lim.split("\n", 1)[1].split("\n\n") if x.strip()))
+    if nxt.strip():
+        sec("Next"); B.append("".join(f"<p>{inline(escape(x.strip()))}</p>" for x in nxt.split("\n", 1)[1].split("\n\n") if x.strip()))
+    rw = rep.split("## 6.")[1].split("## 7.")[0] if "## 6." in rep else ""
+    if rw.strip():
+        sec("Related work"); B.append("<ul>" + "".join("<li>" + linkify(inline(escape(x[2:].strip()))) + "</li>" for x in rw.split("\n") if x.startswith("* ")) + "</ul>")
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-    B.append(f'<h2>Reproduction</h2><p>Records: <code>results/phase_3_4/eval/&lt;set&gt;/physical/&lt;task&gt;__&lt;tool&gt;-&lt;grasp&gt;-&lt;fixture&gt;.json</code> (one per executed episode, shared by every selector that picks it). Scores: <code>results/phase_3_4/scores/r0/</code>. Selections: <code>results/phase_3_4/selections_{a.sel}.json</code>. Tables: <code>python scripts/v34/analyze34.py</code> → <code>docs/cross_effector_wm_3_4/RESULTS_34.md</code>. Report: <code>docs/cross_effector_wm_3_4/REPORT_34.md</code>; resume commands: <code>HANDOFF_34.md</code>. Video copies: <code>interesting_results/304/</code>.</p>')
-    B.append(f'<footer>Built {time.strftime("%Y-%m-%d %H:%M CET")} · commit {commit} · Phase 3.4 · W32 world model, controller a1 (Phase 3.3) · simulated (ManiSkill3 / SAPIEN), known geometry, no perception, no real robot.</footer>')
-    page = f'<title>Tool, Grasp, Fixture Selection</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<style>{CSS}</style>\n<div class="wrap">\n' + "\n".join(B) + f'\n</div>\n<script>{JS}</script>\n'
+    sec("Reproduction")
+    B.append(f"<p>Records: <code>results/phase_3_4/eval/&lt;set&gt;/physical/&lt;task&gt;__&lt;tool&gt;-&lt;grasp&gt;-&lt;fixture&gt;.json</code>, one per executed episode, shared by every selector that picked it. World-model scores: <code>results/phase_3_4/scores/r0/</code>. Selections: <code>results/phase_3_4/selections_{a.sel}.json</code> (freeze snapshot <code>docs/cross_effector_wm_3_4/SELECTIONS_FREEZE_34.json</code>). Tables: <code>python3 scripts/v34/analyze34.py</code> → <code>docs/cross_effector_wm_3_4/RESULTS_34.md</code>; report <code>REPORT_34.md</code>; resume commands <code>HANDOFF_34.md</code>; video copies <code>interesting_results/304/</code>.</p>")
+    B.append(f'<footer>Built {time.strftime("%Y-%m-%d %H:%M CET")} · commit {commit} · Phase 3.4 · world model W32, controller a1 (Phase 3.3) · simulated, known geometry, no perception, no real robot.</footer>')
+    page = '<title>Tool, Grasp, Fixture Selection</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n' + f"<style>{CSS}</style>\n" + '<div class="wrap">\n' + "\n".join(B) + "\n</div>\n" + f"<script>{JS}</script>\n"
     ART.mkdir(parents=True, exist_ok=True); tmp = ART / "page.tmp.html"; tmp.write_text(page); os.replace(tmp, ART / "page.html"); (ART / "files.json").write_text(json.dumps(pg.files, indent=1))
     print("wrote", ART / "page.html", len(pg.files), "files", f"{sum(os.path.getsize(v) for v in pg.files.values()) / 1e6:.1f} MB")
+
+
+BASELINE_DESC = [
+    ("fixed", "the single configuration with the most successes on the 32 development tasks, used for every task."),
+    ("objfix", "per object, the configuration with the most development successes on that object's tasks."),
+    ("stratfix", "per task type, the configuration with the most development successes on that type."),
+    ("wm_univ", "one configuration for every task, chosen by the world model's average predicted score over the development tasks (no outcomes)."),
+    ("geo", "same candidates, no learned dynamics: reach of the controller's proposals, grasp stability from screening, pick-up reliability, and whether a wall lies on the side the object must tip to."),
+    ("random", "uniform tool, then grasp, then admissible fixture."),
+    ("seq", "the world model picks the tool first, then the grasp, then the fixture (9 instead of 24 evaluations).")]
+
+DIAGRAM = """<figure><svg viewBox="0 0 980 190" width="100%" style="max-width:980px;font:14px var(--font-body)" role="img" aria-label="method diagram">
+<rect x="4" y="54" width="150" height="72" rx="8" fill="var(--paper)" stroke="var(--line)"/><text x="79" y="84" text-anchor="middle" fill="var(--fg)" font-weight="600">Task</text><text x="79" y="104" text-anchor="middle" fill="var(--mut)">object, start, goal</text>
+<rect x="190" y="14" width="330" height="160" rx="10" fill="var(--acc-soft)" stroke="var(--acc)"/><text x="355" y="40" text-anchor="middle" fill="var(--fg)" font-weight="700">Selector (once, before acting)</text>
+<text x="206" y="68" fill="var(--fg)">for each admissible (tool, grasp, wall):</text><text x="206" y="90" fill="var(--fg)">• imagine the state after pick-up</text><text x="206" y="112" fill="var(--fg)">• run the controller's own decisions</text><text x="206" y="134" fill="var(--fg)">• roll them out with W32 + release</text><text x="206" y="156" fill="var(--fg)">• score error · spread · slip · pick-up</text>
+<rect x="556" y="14" width="270" height="160" rx="10" fill="var(--paper)" stroke="var(--line)"/><text x="691" y="40" text-anchor="middle" fill="var(--fg)" font-weight="700">Executor (same for all)</text>
+<text x="572" y="68" fill="var(--fg)">• install the wall (if chosen)</text><text x="572" y="90" fill="var(--fg)">• pick the tool from the nest</text><text x="572" y="112" fill="var(--fg)">• carry it, settle</text><text x="572" y="134" fill="var(--fg)">• Phase 3.3 controller a1</text><text x="572" y="156" fill="var(--fg)">  (unchanged, at most 600 actions)</text>
+<rect x="860" y="54" width="114" height="72" rx="8" fill="var(--paper)" stroke="var(--line)"/><text x="917" y="84" text-anchor="middle" fill="var(--fg)" font-weight="600">Outcome</text><text x="917" y="104" text-anchor="middle" fill="var(--mut)">success?</text>
+<path d="M154 90 H186 M520 90 H552 M826 90 H856" stroke="var(--fg)" stroke-width="2" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--fg)"/></marker></defs></svg>
+<figcaption>Selection sits outside a common controller: every selector feeds the same executor, so differences in success come from the chosen resources only.</figcaption></figure>"""
 
 
 if __name__ == "__main__":
