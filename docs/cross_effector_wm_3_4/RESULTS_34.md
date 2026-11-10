@@ -1,4 +1,4 @@
-# Phase 3.4 results (generated 2026-11-10 00:48 CET, commit 69b5356, scripts/v34/analyze34.py)
+# Phase 3.4 results (generated 2026-11-10 02:07 CET, commit 4dc0ec2, scripts/v34/analyze34.py)
 
 End-to-end success = sustained goal (30° / 3 cm, 3 settled ticks) AND tool retained, over requested eligible task scenes; acquisition / transport failures, drops, object loss, timeouts and workspace stops are failures. Inner controller for every configuration: a1 (Phase 3.3).
 
@@ -21,57 +21,57 @@ World model W32: 12415 play episodes, 619059 ticks, 15 objects × 17 tools; no P
 
 ## Dev crossed matrix (pilot)
 
-Records 336 / 640 admissible (task, configuration) episodes; complete task rows 15 / 32 (eligible dev tasks; 0 ineligible by the robot-free settle check).
+Records 640 / 640 admissible (task, configuration) episodes; complete task rows 32 / 32 (eligible dev tasks; 0 ineligible by the robot-free settle check).
 
 ### Success per configuration (complete dev rows; an inadmissible wall falls back to no fixture)
 
 | configuration | success | rate [95 %] | admissible as listed |
 |---|---|---|---|
-| hammer|123|none | 9/15 = 60.0 % | [35.7, 80.2] | 15/15 |
-| screwdriver|127|wall_px | 8/15 = 53.3 % | [30.1, 75.2] | 11/15 |
-| screwdriver|127|wall_my | 8/15 = 53.3 % | [30.1, 75.2] | 12/15 |
-| screwdriver|014|wall_my | 8/15 = 53.3 % | [30.1, 75.2] | 12/15 |
-| hammer|068|wall_my | 8/15 = 53.3 % | [30.1, 75.2] | 12/15 |
-| spatula|087|wall_px | 8/15 = 53.3 % | [30.1, 75.2] | 11/15 |
-| spatula|087|wall_my | 8/15 = 53.3 % | [30.1, 75.2] | 12/15 |
-| spatula|009|none | 8/15 = 53.3 % | [30.1, 75.2] | 15/15 |
-| screwdriver|127|none | 7/15 = 46.7 % | [24.8, 69.9] | 15/15 |
-| screwdriver|014|none | 7/15 = 46.7 % | [24.8, 69.9] | 15/15 |
-| screwdriver|014|wall_px | 7/15 = 46.7 % | [24.8, 69.9] | 11/15 |
-| hammer|123|wall_px | 7/15 = 46.7 % | [24.8, 69.9] | 11/15 |
-| hammer|068|none | 7/15 = 46.7 % | [24.8, 69.9] | 15/15 |
-| spatula|087|none | 7/15 = 46.7 % | [24.8, 69.9] | 15/15 |
-| spatula|009|wall_px | 7/15 = 46.7 % | [24.8, 69.9] | 11/15 |
-| mug|037|none | 7/15 = 46.7 % | [24.8, 69.9] | 15/15 |
-| mug|037|wall_px | 7/15 = 46.7 % | [24.8, 69.9] | 11/15 |
-| mug|037|wall_my | 7/15 = 46.7 % | [24.8, 69.9] | 12/15 |
-| mug|012|none | 7/15 = 46.7 % | [24.8, 69.9] | 15/15 |
-| hammer|123|wall_my | 6/15 = 40.0 % | [19.8, 64.3] | 12/15 |
-| spatula|009|wall_my | 6/15 = 40.0 % | [19.8, 64.3] | 12/15 |
-| hammer|068|wall_px | 5/15 = 33.3 % | [15.2, 58.3] | 11/15 |
-| mug|012|wall_px | 4/15 = 26.7 % | [10.9, 52.0] | 11/15 |
-| mug|012|wall_my | 3/15 = 20.0 % | [7.0, 45.2] | 12/15 |
+| screwdriver|014|wall_my | 19/32 = 59.4 % | [42.3, 74.5] | 23/32 |
+| screwdriver|127|wall_px | 18/32 = 56.2 % | [39.3, 71.8] | 25/32 |
+| screwdriver|127|wall_my | 18/32 = 56.2 % | [39.3, 71.8] | 23/32 |
+| screwdriver|014|none | 18/32 = 56.2 % | [39.3, 71.8] | 32/32 |
+| hammer|123|none | 18/32 = 56.2 % | [39.3, 71.8] | 32/32 |
+| hammer|068|none | 18/32 = 56.2 % | [39.3, 71.8] | 32/32 |
+| spatula|087|none | 18/32 = 56.2 % | [39.3, 71.8] | 32/32 |
+| spatula|087|wall_px | 18/32 = 56.2 % | [39.3, 71.8] | 25/32 |
+| spatula|087|wall_my | 18/32 = 56.2 % | [39.3, 71.8] | 23/32 |
+| spatula|009|none | 18/32 = 56.2 % | [39.3, 71.8] | 32/32 |
+| mug|037|none | 18/32 = 56.2 % | [39.3, 71.8] | 32/32 |
+| mug|012|none | 18/32 = 56.2 % | [39.3, 71.8] | 32/32 |
+| screwdriver|127|none | 17/32 = 53.1 % | [36.4, 69.1] | 32/32 |
+| hammer|068|wall_my | 17/32 = 53.1 % | [36.4, 69.1] | 23/32 |
+| mug|037|wall_my | 17/32 = 53.1 % | [36.4, 69.1] | 23/32 |
+| screwdriver|014|wall_px | 16/32 = 50.0 % | [33.6, 66.4] | 25/32 |
+| hammer|068|wall_px | 16/32 = 50.0 % | [33.6, 66.4] | 25/32 |
+| spatula|009|wall_px | 16/32 = 50.0 % | [33.6, 66.4] | 25/32 |
+| hammer|123|wall_px | 15/32 = 46.9 % | [30.9, 63.6] | 25/32 |
+| hammer|123|wall_my | 15/32 = 46.9 % | [30.9, 63.6] | 23/32 |
+| spatula|009|wall_my | 14/32 = 43.8 % | [28.2, 60.7] | 23/32 |
+| mug|037|wall_px | 13/32 = 40.6 % | [25.5, 57.7] | 25/32 |
+| mug|012|wall_my | 13/32 = 40.6 % | [25.5, 57.7] | 23/32 |
+| mug|012|wall_px | 12/32 = 37.5 % | [22.9, 54.7] | 25/32 |
 
 ### Marginals (mean over the other two choices, complete rows)
 
 | choice | success rate |
 |---|---|
-| tool screwdriver | 50.0 % |
-| tool hammer | 46.7 % |
-| tool spatula | 48.9 % |
-| tool mug | 38.9 % |
-| grasp slot a (127, 123, 087, 037) | 49.4 % |
-| grasp slot b (014, 068, 009, 012) | 42.8 % |
-| fixture none (tasks where admissible: 15) | 49.2 % |
-| fixture wall_px (tasks where admissible: 11) | 40.9 % |
-| fixture wall_my (tasks where admissible: 12) | 40.6 % |
+| tool screwdriver | 55.2 % |
+| tool hammer | 51.6 % |
+| tool spatula | 53.1 % |
+| tool mug | 47.4 % |
+| grasp slot a (127, 123, 087, 037) | 52.9 % |
+| grasp slot b (014, 068, 009, 012) | 50.8 % |
+| fixture none (tasks where admissible: 32) | 55.9 % |
+| fixture wall_px (tasks where admissible: 25) | 43.5 % |
+| fixture wall_my (tasks where admissible: 23) | 46.2 % |
 
 ### Fixture effect on dev (paired: same task, same tool and grasp)
 
 | comparison | pairs | success with wall | success without | Δ pp [95 %] | McNemar p | drops with / without | fixture-object contact in wall episodes |
 |---|---|---|---|---|---|---|---|
-| wall_px vs none | 88 | 40.9 % | 47.7 % | -6.8 [-17.0, +3.4] | 0.263 | 14 / 2 | 53/88 episodes |
-| wall_my vs none | 96 | 40.6 % | 45.8 % | -5.2 [-14.6, +4.2] | 0.383 | 17 / 3 | 56/96 episodes |
+| wall_px vs none | 200 | 43.5 % | 53.0 % | -9.5 [-15.5, -3.5] | 0.005 | 37 / 6 | 137/200 episodes |
+| wall_my vs none | 184 | 46.2 % | 52.7 % | -6.5 [-13.6, +0.5] | 0.081 | 30 / 6 | 101/184 episodes |
 
 ### Best tool and grasp per object and per task type in hindsight (dev; successes over tasks × 3 fixture options)
 
@@ -80,61 +80,65 @@ Records 336 / 640 admissible (task, configuration) episodes; complete task rows 
 | object: 036_wood_block | 4 | 50 % | 50 % | 67 % | 58 % | 58 % | 42 % | 42 % | 50 % | hammer :123 |
 | object: 061_foam_brick | 4 | 50 % | 58 % | 67 % | 50 % | 75 % | 58 % | 58 % | 42 % | spatula :087 |
 | object: 073-a_lego_duplo | 4 | 67 % | 50 % | 42 % | 42 % | 33 % | 58 % | 42 % | 8 % | screwdriver :127 |
-| object: BlackBlack_Nintendo_3DSXL | 3 | 33 % | 33 % | 11 % | 22 % | 33 % | 22 % | 44 % | 22 % | mug :037 |
-| stratum: pos | 4 | 100 % | 100 % | 83 % | 92 % | 100 % | 92 % | 92 % | 67 % | screwdriver :127, screwdriver :014, spatula :087 |
-| stratum: yaw | 4 | 75 % | 67 % | 58 % | 50 % | 50 % | 50 % | 58 % | 42 % | screwdriver :127 |
-| stratum: face | 3 | 11 % | 11 % | 22 % | 22 % | 22 % | 33 % | 11 % | 0 % | spatula :009 |
-| stratum: pose_yaw | 4 | 8 % | 8 % | 25 % | 8 % | 25 % | 8 % | 17 % | 8 % | hammer :123, spatula :087 |
+| object: BlackBlack_Nintendo_3DSXL | 4 | 33 % | 25 % | 8 % | 17 % | 25 % | 17 % | 33 % | 17 % | screwdriver :127, mug :037 |
+| object: COAST_GUARD_BOAT | 4 | 58 % | 42 % | 50 % | 50 % | 50 % | 33 % | 42 % | 42 % | screwdriver :127 |
+| object: Ecoforms_Plant_Container_Q | 4 | 58 % | 50 % | 25 % | 50 % | 50 % | 58 % | 67 % | 50 % | mug :037 |
+| object: Great_Dinos_Triceratops_To | 4 | 83 % | 92 % | 92 % | 83 % | 83 % | 92 % | 75 % | 75 % | screwdriver :014, hammer :123, spatula :009 |
+| object: Schleich_African_Black_Rhi | 4 | 42 % | 75 % | 50 % | 75 % | 75 % | 42 % | 42 % | 75 % | screwdriver :014, hammer :068, spatula :087, mug :012 |
+| stratum: pos | 8 | 100 % | 96 % | 62 % | 88 % | 96 % | 88 % | 79 % | 71 % | screwdriver :127 |
+| stratum: yaw | 8 | 79 % | 79 % | 79 % | 71 % | 75 % | 67 % | 79 % | 67 % | screwdriver :127, screwdriver :014, hammer :123, mug :037 |
+| stratum: face | 8 | 17 % | 17 % | 21 % | 17 % | 21 % | 29 % | 17 % | 8 % | spatula :009 |
+| stratum: pose_yaw | 8 | 25 % | 29 % | 38 % | 38 % | 33 % | 17 % | 25 % | 33 % | hammer :123, hammer :068 |
 
 ### Selection opportunity, execution ceiling, ranking quality
 
-* Hindsight oracle (any configuration succeeds; optimistic, chosen and scored on the same single-seed runs): 13/15 = 86.7 %.
-* Best single configuration in hindsight (hammer|123|none, in-sample): 9/15 = 60.0 %; mean configuration (= random expectation): 46.1 %.
-* Execution ceiling: 2 / 15 tasks where no configuration succeeds; 1 tasks where every configuration succeeds; informative tasks (mixed outcomes): 12.
+* Hindsight oracle (any configuration succeeds; optimistic, chosen and scored on the same single-seed runs): 28/32 = 87.5 %.
+* Best single configuration in hindsight (screwdriver|014|wall_my, in-sample): 19/32 = 59.4 %; mean configuration (= random expectation): 51.8 %.
+* Execution ceiling: 4 / 32 tasks where no configuration succeeds; 1 tasks where every configuration succeeds; informative tasks (mixed outcomes): 27.
 
 | stratum | tasks | oracle | best fixed (in-sample) | mean configuration |
 |---|---|---|---|---|
-| face | 3 | 67 % | 67 % | 17 % |
-| pos | 4 | 100 % | 75 % | 91 % |
-| pose_yaw | 4 | 75 % | 50 % | 14 % |
-| yaw | 4 | 100 % | 50 % | 56 % |
+| face | 8 | 75 % | 25 % | 18 % |
+| pos | 8 | 100 % | 100 % | 85 % |
+| pose_yaw | 8 | 75 % | 38 % | 30 % |
+| yaw | 8 | 100 % | 75 % | 74 % |
 
 **Ranking quality of the outer score variants on dev** (within-task AUC over admissible configurations; top-1 = success of the configuration each variant ranks first, by lookup in the crossed matrix).
 
 | variant | tasks scored | within-task AUC (mean over informative tasks) | pair-weighted AUC | top-1 success | top-1 on informative tasks |
 |---|---|---|---|---|---|
-| J0 (reps 0) | 15 | 0.565 (12 tasks) | 0.504 | 7/15 = 46.7 % | 6/12 = 50.0 % |
-| J1 (reps 0) | 15 | 0.568 (12 tasks) | 0.504 | 7/15 = 46.7 % | 6/12 = 50.0 % |
-| Jmin (reps 0) | 15 | 0.511 (12 tasks) | 0.490 | 6/15 = 40.0 % | 5/12 = 41.7 % |
-| J2 (reps 0) | 15 | 0.574 (12 tasks) | 0.518 | 7/15 = 46.7 % | 6/12 = 50.0 % |
-| J2m (reps 0) | 15 | 0.549 (12 tasks) | 0.498 | 7/15 = 46.7 % | 6/12 = 50.0 % |
-| J0+a (reps 0) | 15 | 0.581 (12 tasks) | 0.515 | 7/15 = 46.7 % | 6/12 = 50.0 % |
-| J1+a (reps 0) | 15 | 0.587 (12 tasks) | 0.521 | 7/15 = 46.7 % | 6/12 = 50.0 % |
-| Jmin+a (reps 0) | 15 | 0.544 (12 tasks) | 0.513 | 6/15 = 40.0 % | 5/12 = 41.7 % |
-| J2+a (reps 0) | 15 | 0.603 (12 tasks) | 0.542 | 8/15 = 53.3 % | 7/12 = 58.3 % |
-| J2m+a (reps 0) | 15 | 0.581 (12 tasks) | 0.523 | 7/15 = 46.7 % | 6/12 = 50.0 % |
-| J1+ar (reps 0) | 15 | 0.596 (12 tasks) | 0.527 | 7/15 = 46.7 % | 6/12 = 50.0 % |
-| J2+ar (reps 0) | 15 | 0.607 (12 tasks) | 0.545 | 7/15 = 46.7 % | 6/12 = 50.0 % |
-| R+a (reps 0) | 15 | 0.604 (12 tasks) | 0.560 | 6/15 = 40.0 % | 5/12 = 41.7 % |
+| J0 (reps 0) | 32 | 0.576 (27 tasks) | 0.547 | 19/32 = 59.4 % | 18/27 = 66.7 % |
+| J1 (reps 0) | 32 | 0.561 (27 tasks) | 0.535 | 19/32 = 59.4 % | 18/27 = 66.7 % |
+| Jmin (reps 0) | 32 | 0.561 (27 tasks) | 0.541 | 17/32 = 53.1 % | 16/27 = 59.3 % |
+| J2 (reps 0) | 32 | 0.595 (27 tasks) | 0.555 | 17/32 = 53.1 % | 16/27 = 59.3 % |
+| J2m (reps 0) | 32 | 0.585 (27 tasks) | 0.539 | 17/32 = 53.1 % | 16/27 = 59.3 % |
+| J0+a (reps 0) | 32 | 0.595 (27 tasks) | 0.560 | 19/32 = 59.4 % | 18/27 = 66.7 % |
+| J1+a (reps 0) | 32 | 0.581 (27 tasks) | 0.551 | 19/32 = 59.4 % | 18/27 = 66.7 % |
+| Jmin+a (reps 0) | 32 | 0.580 (27 tasks) | 0.548 | 17/32 = 53.1 % | 16/27 = 59.3 % |
+| J2+a (reps 0) | 32 | 0.631 (27 tasks) | 0.580 | 18/32 = 56.2 % | 17/27 = 63.0 % |
+| J2m+a (reps 0) | 32 | 0.621 (27 tasks) | 0.565 | 17/32 = 53.1 % | 16/27 = 59.3 % |
+| J1+ar (reps 0) | 32 | 0.587 (27 tasks) | 0.558 | 19/32 = 59.4 % | 18/27 = 66.7 % |
+| J2+ar (reps 0) | 32 | 0.632 (27 tasks) | 0.583 | 16/32 = 50.0 % | 15/27 = 55.6 % |
+| R+a (reps 0) | 32 | 0.559 (27 tasks) | 0.546 | 15/32 = 46.9 % | 14/27 = 51.9 % |
 
 **Ranking quality vs imagined horizon** (score files of the 4-decision imagined closed loop; same complete dev rows):
 
 | score | tasks | within-task AUC | pair-weighted AUC | top-1 success |
 |---|---|---|---|---|
-| H1 | 5 | 0.432 (5 informative) | 0.410 | 0/5 = 0.0 % |
-| H2 | 5 | 0.347 (5 informative) | 0.356 | 1/5 = 20.0 % |
-| H3 | 5 | 0.380 (5 informative) | 0.342 | 1/5 = 20.0 % |
-| H4 | 5 | 0.390 (5 informative) | 0.349 | 1/5 = 20.0 % |
-| J4 | 5 | 0.444 (5 informative) | 0.388 | 1/5 = 20.0 % |
-| J4best | 5 | 0.368 (5 informative) | 0.329 | 1/5 = 20.0 % |
-| J4+a | 5 | 0.499 (5 informative) | 0.435 | 1/5 = 20.0 % |
-| H1+a | 5 | 0.512 (5 informative) | 0.486 | 1/5 = 20.0 % |
+| H1 | 7 | 0.516 (7 informative) | 0.454 | 1/7 = 14.3 % |
+| H2 | 7 | 0.473 (7 informative) | 0.459 | 2/7 = 28.6 % |
+| H3 | 7 | 0.508 (7 informative) | 0.476 | 2/7 = 28.6 % |
+| H4 | 7 | 0.511 (7 informative) | 0.472 | 2/7 = 28.6 % |
+| J4 | 7 | 0.553 (7 informative) | 0.503 | 2/7 = 28.6 % |
+| J4best | 7 | 0.492 (7 informative) | 0.452 | 2/7 = 28.6 % |
+| J4+a | 7 | 0.591 (7 informative) | 0.531 | 2/7 = 28.6 % |
+| H1+a | 7 | 0.569 (7 informative) | 0.492 | 2/7 = 28.6 % |
 
-**First-step diagnostic** (278 dev episodes with both an imagined and an executed first decision): the imagined first decision uses the same proposal type as the executed one in 271/278; within a task, W32's predicted progress of the first primitive vs the realized progress of the executed first intention: mean Spearman ρ = 0.30 over 14 tasks (predicted 0.80 vs realized 0.35 tolerance units on average); realized first-step progress vs end-to-end success: mean ρ = 0.03 over 12 informative tasks.
+**First-step diagnostic** (599 dev episodes with both an imagined and an executed first decision): the imagined first decision uses the same proposal type as the executed one in 591/599; within a task, W32's predicted progress of the first primitive vs the realized progress of the executed first intention: mean Spearman ρ = 0.27 over 31 tasks (predicted 0.99 vs realized 0.55 tolerance units on average); realized first-step progress vs end-to-end success: mean ρ = 0.17 over 27 informative tasks.
 
-Reach fraction alone (geometry ingredient) as a ranker: within-task AUC 0.352 (12 tasks), pair-weighted 0.411.
+Reach fraction alone (geometry ingredient) as a ranker: within-task AUC 0.402 (27 tasks), pair-weighted 0.406.
 
-Outcome taxonomy over all complete-row dev episodes: success 134, timeout 82, drop 35, cube_lost 24, invalid_start 19, acquisition_failed 5, tcp_out_of_workspace 5.
+Outcome taxonomy over all complete-row dev episodes: success 315, timeout 153, drop 75, cube_lost 42, invalid_start 27, tcp_out_of_workspace 21, acquisition_failed 7.
 
 ## Test comparison
 

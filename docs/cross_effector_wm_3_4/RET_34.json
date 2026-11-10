@@ -1,0 +1,12 @@
+{
+ "kind": "phase34_retention_model",
+ "made": "2026-11-10 02:07 CET",
+ "data": "633 dev episodes with a manipulation phase (acquisition succeeded), 75 drops",
+ "feature": "W32-predicted relative tool translation at the end of the imagined first primitive + release tail (mm, rep 0)",
+ "model": {
+  "b0": -2.8004499697467526,
+  "b1": 0.3917765230160449
+ },
+ "auc_drop_vs_slip": 0.658,
+ "note": "used by score variants '+ar' and 'R+a' as p_keep = 1 - sigmoid(b0 + b1 * slip_mm); acquisition reliability is a separate prior (ACQ_PRIOR_34.json)"
+}

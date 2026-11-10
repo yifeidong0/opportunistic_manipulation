@@ -59,7 +59,7 @@ def select(task, S, variant, ref, gref, objfix, stratfix, wm_univ=None, wm_objfi
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--split", default="test"); ap.add_argument("--variant", default="J1"); ap.add_argument("--reps", type=int, nargs="+", default=[0]); ap.add_argument("--name", required=True); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--split", default="test"); ap.add_argument("--variant", default="J1"); ap.add_argument("--reps", type=int, nargs="+", default=[0]); ap.add_argument("--name", required=True); ap.add_argument("--primary-only", action="store_true"); a = ap.parse_args()
     dt = dev_tables(a.variant, a.reps); S, el = load_scores(a.reps); out = dict(kind="phase34_selections", made=time.strftime("%Y-%m-%d %H:%M CET"), split=a.split, variant=a.variant, reps=a.reps, **{k: v for k, v in dt.items() if k != "config_dev_success"}, per_task={}, J={}, ineligible=[], missing=[])
     for t in tasks(a.split):
         if t["id"] in el and not el[t["id"]]:
@@ -69,9 +69,9 @@ def main():
             out["missing"].append(t["id"]); out["per_task"][t["id"]] = select_fixed(t, dt["univ"], dt["objfix"], dt["stratfix"], dt["wm_univ"], dt["wm_objfix"]); continue
         sel, Jv = select(t, S, a.variant, dt["univ"], dt["gref"], dt["objfix"], dt["stratfix"], dt["wm_univ"], dt["wm_objfix"]); out["per_task"][t["id"]] = sel; out["J"][t["id"]] = {c: round(v, 4) for c, v in Jv.items()}
     PRIMARY = ("fixed", "random", "geo", "wm_TGF"); Tb = {t["id"]: t.get("block") for t in tasks(a.split)}
-    keep = lambda tid, k: (Tb.get(tid) != "B") or (k in PRIMARY)                            # block B: primary comparison set only (declared 00:05)
+    keep = lambda tid, k: ((Tb.get(tid) != "B") and not a.primary_only) or (k in PRIMARY)      # block B (and --primary-only sets, e.g. transfer): primary comparison set only (declared 23:54)
     X = sorted({exec_id(tid, c) for tid, s in out["per_task"].items() for k, c in s.items() if keep(tid, k)}); out["execute"] = X; out["n_execute"] = len(X)
-    out["execute_A"] = sorted({exec_id(tid, c) for tid, s in out["per_task"].items() for k, c in s.items() if Tb.get(tid) != "B"}); out["execute_B"] = sorted(set(X) - set(out["execute_A"]))
+    out["execute_A"] = sorted({exec_id(tid, c) for tid, s in out["per_task"].items() for k, c in s.items() if Tb.get(tid) != "B" and keep(tid, k)}); out["execute_B"] = sorted(set(X) - set(out["execute_A"]))
     out["freq"] = {k: dict(Counter(s[k] for s in out["per_task"].values() if k in s)) for k in ("wm_TGF", "geo", "random", "fixed", "objfix", "stratfix", "wm_univ")}
     f = RES / f"selections_{a.name}.json"; tmp = f.with_suffix(".tmp"); tmp.write_text(json.dumps(out, indent=0)); os.replace(tmp, f)
     print(f, "univ", dt["univ"], round(dt["univ_dev_success"], 3), "gref", dt["gref"], "tasks", len(out["per_task"]), "execute", len(X), "missing", len(out["missing"]), "ineligible", len(out["ineligible"]))
