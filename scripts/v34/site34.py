@@ -165,7 +165,7 @@ def build(a):
     sec("Which tool and grasp is best, and what the model picks")
     P = {}
     if SEL:
-        miss = set(SEL.get("missing", [])); P = {t: s_ for t, s_ in SEL["per_task"].items() if t not in miss and all(exec_id(t, c) in Ot for c in s_.values())}
+        miss = set(SEL.get("missing", [])); P = {t: s_ for t, s_ in SEL["per_task"].items() if t not in miss and "wm_TGF" in s_ and exec_id(t, s_["wm_TGF"]) in Ot}       # every test task (blocks A + B) with its executed WM choice
         fr = Counter(BYID[s_["wm_TGF"]]["tool"] for s_ in P.values()); ff = Counter(BYID[s_["wm_TGF"]]["fixture"] for s_ in P.values())
         B.append(f"<p>Universal configuration chosen on development outcomes: <b>{escape(cname(SEL['univ']))}</b>. On the test tasks the world model chose " + ", ".join(f"<b>{TN[t]}</b> in {n}" for t, n in fr.most_common()) + f" of {len(P)} tasks, and " + ", ".join(f"{FIXN[f]} in {n}" for f, n in ff.most_common()) + ".</p>")
         B.append(best_tool_section(pg, summ, SEL, Ot, Tm))

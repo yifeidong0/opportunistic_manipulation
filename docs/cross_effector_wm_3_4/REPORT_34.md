@@ -1,7 +1,7 @@
 # Phase 3.4 report — can a learned dynamics model choose the tool, the grasp and the fixture?
 
 Updated 2026-11-10 08:08 CET. **Status: FINAL.** 2548 executed episodes: dev crossed matrix 640, test 1376 (192 tasks for the declared comparisons + post-hoc block-B arms + independent crossed subset), seed-1 replicate 192, transfer 74, confirmatory block C 266. Start 23:07, deadline 2026-11-10 11:07. Plan: PLAN_34.md · method: METHOD_34.md ·
-tables: RESULTS_34.md (generated) · **page: https://claude.ai/artifact/3MrrP7EXA7PizTfjxiG9Ta (v5, private until shared)** · videos: interesting_results/304 · log: RUN_LOG_34.md · resume: HANDOFF_34.md.
+tables: RESULTS_34.md (generated) · **page: https://claude.ai/artifact/3MrrP7EXA7PizTfjxiG9Ta (v6, private until shared)** · videos: interesting_results/304 · log: RUN_LOG_34.md · resume: HANDOFF_34.md.
 
 ## 1. Question
 A robot holds a tool with a physical (friction) grasp and must reorient, reposition or re-pose an object on a table, optionally helped by one
