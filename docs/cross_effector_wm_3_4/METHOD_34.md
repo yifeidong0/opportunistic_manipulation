@@ -1,6 +1,6 @@
 # Phase 3.4 method — configuration selection outside a common controller
 
-Updated 2026-11-09 23:35 CET. Status of every component: **implemented and smoke-tested** unless marked otherwise.
+Updated 2026-11-10 06:17 CET. Status: **implemented, frozen at 02:07 and evaluated** (results in RESULTS_34.md / REPORT_34.md).
 
 ## Pipeline (one task)
 ```
@@ -52,3 +52,15 @@ screening) + cos(wall direction, required tip direction) for support-changing go
 ## What changed since Phase 3.3
 Nothing inside the controller or the world model. New: configuration catalog, task manifests with per-option fixture admissibility, the imagined-
 state scorer and outer score, selectors, the per-(task, configuration) execution records shared across selectors.
+
+## Frozen selector (02:07, before any test outcome)
+* **Outer score `J2+ar`** (chosen by the declared rule: highest pair-weighted within-task AUC on the complete dev matrix, 0.583):
+  J = p_acq(g) · p_keep(slip) · J2 + (1 − p_acq · p_keep) · e0, with
+  J2 = mean_m e + 0.5 · std_m e + 0.2 · (slip₁ + slip₂) / 5 mm evaluated after the **second** imagined controller decision (ensemble-mean state after the
+  first decision, contacts cleared; if that state is already inside the hold band the first value is kept), e = masked normalised goal error
+  (geodesic / 30° + planar COM error / 3 cm) at the end of the 15-tick release tail, e0 = start error;
+  p_acq(g) = acquisition + transport prior of grasp g from 12 Phase 3.3 records each (ACQ_PRIOR_34.json; spatula :009 0.50, hammer :123 0.86, others 0.93);
+  p_keep(slip) = 1 − sigmoid(-2.800 + 0.392 · slip_mm) fitted on the 633 dev episodes with a manipulation phase (RET_34.json).
+* **Dev-chosen fixed configurations:** universal = screwdriver :014 (T-mid) + wall −y; reference grasps: screwdriver 127, hammer 068, spatula 087, mug 037; per object
+  and per task type: CONTROLLERS_34.json. **WM-chosen universal** (lowest mean frozen score over dev tasks) = mug :037, no wall.
+* **Execution sets:** block A every selector; block B the primary set (universal fixed, random, geometry, WM TGF); transfer the primary set.
