@@ -99,14 +99,23 @@ def run(t, spec, wm, cfg_key, max_actions, seed, out_f):
                 ds[k_].append(np.asarray(x_, np.float32))
             ds["tokens"].append(contact_tokens(agg_, modes_)); ds["modes"].append(modes_); ds["agg_J"].append(agg_["J"]); ds["T_GT"].append(np.asarray(m_["T_GT"], np.float32).reshape(16))
         ds_add(m, agg, modes)
-        n_act = 0; first_contact = None; drifted = False; p_start = np.asarray(m["p"], float).copy(); reason = None; peak_f = 0.0; plan_time = []; contact_ticks = env_ticks = 0; drift_max = (0.0, 0.0); skill_ticks = 0; skill_events = []
+        n_act = 0; cur_sub = None; first_contact = None; drifted = False; p_start = np.asarray(m["p"], float).copy(); reason = None; peak_f = 0.0; plan_time = []; contact_ticks = env_ticks = 0; drift_max = (0.0, 0.0); skill_ticks = 0; skill_events = []
         while n_act < max_actions:
             t0 = time.time(); acts = None; src = None
             if skill is not None:
                 acts, src = skill.plan(m, agg, modes, n_act, max_actions)
+                if acts is None and isinstance(src, tuple) and src[0] == "subgoal":          # two-stage mode planning: the MPC pursues a yaw subgoal (fall direction toward the fixture)
+                    R_sub = src[1]
+                    if R_sub is not None and cur_sub is None:
+                        pl.set_goal(GoalSpec(p=None, R=R_sub, **tol)); pl.intent = None; cur_sub = R_sub; log["dec"].append([n_act, 0, "subgoal:align", 0.0])
+                    elif R_sub is None and cur_sub is not None:
+                        pl.set_goal(goal); pl.intent = None; cur_sub = None; log["dec"].append([n_act, 0, "subgoal:restore", 0.0])
+                    src = None
             if acts is None:
-                acts, info = pl.plan(m, agg, modes, R_plan, (wm.ensure_effector(tool) if wm is not None else 0)); src = "mpc"
+                acts, info = pl.plan(m, agg, modes, (cur_sub if cur_sub is not None else R_plan), (wm.ensure_effector(tool) if wm is not None else 0)); src = "mpc"
             else:
+                if cur_sub is not None:
+                    pl.set_goal(goal); cur_sub = None
                 pl.intent = None; skill_ticks += len(acts)
             plan_time.append(time.time() - t0)
             if src == "mpc" and pl.intent is not None and (not log["dec"] or log["dec"][-1][1] != id(pl.intent)):

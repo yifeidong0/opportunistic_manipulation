@@ -216,5 +216,43 @@
    "max_attempts": 2,
    "prestage": "drive"
   }
+ },
+ "t35a": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": "tip35",
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "desc": "DEV: three-stage mode planning: if no blocker lies in the fall direction but a fixture is within 35 cm, the MPC first yaws the object so that the fall direction points at the fixture (subgoal, <= 200 ticks), then tip35 drives the object to the fixture, verifies the pivot and tips over it; the MPC finishes the true goal (yaw) afterwards",
+  "skill_cfg": {
+   "align": true,
+   "max_attempts": 2,
+   "min_ticks_left": 150
+  }
  }
 }

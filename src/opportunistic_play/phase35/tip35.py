@@ -20,7 +20,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation as R
 
 from opportunistic_play.common import wxyz_to_R
-from opportunistic_play.envs.robot_controller import delta_action, POS_STEP
+from opportunistic_play.envs.robot_controller import delta_action, POS_STEP, WORKSPACE
 
 CFG = dict(face_deg=25.0, support_cone_deg=45.0, support_dist_m=0.30, contact_hfrac=0.80, pre_offset_m=0.030, above_m=0.10, seek_step=0.15, seek_max_ticks=45, seek_max_m=0.10,
            F_target_N=5.0, F_max_N=25.0, F_step_N=2.0, F_band_N=(2.0, 12.0), F_abort_N=60.0, drive_step=0.25, drive_max_ticks=80, drive_max_m=0.30, support_dwell=3, lead_deg=8.0, rot_step=0.25, rot_max_ticks=200, lag_ticks=8, lag_deg=0.4, stall_ticks=25,
@@ -82,7 +82,7 @@ class Tip35:
 
     # ------------------------------------------------------------------ geometry
     def _setup(self, m, ang, d_g):
-        Rc, p, com = self._pose(m); u_ = _unit([d_g[0], d_g[1], 0.0])
+        Rc, p, com = self._pose(m); u_ = _unit([d_g[0], d_g[1], 0.0]); self.obj_top = float((p + Rc.apply(self.V_b))[:, 2].max()); self.tool_reach = getattr(self, "tool_reach", 0.2)
         if np.linalg.norm(u_) < 1e-6:
             return False
         self.u_dir = u_; self.axis = _unit(np.cross([0, 0, 1.0], u_)); Vw = p + Rc.apply(self.V_b); zmin, zmax = float(Vw[:, 2].min()), float(Vw[:, 2].max()); self.obj_h = zmax - zmin
@@ -114,13 +114,13 @@ class Tip35:
         tp, tR = self._tcp(m); Pt = np.asarray(self.g.tool_points_tcp, float); i = int(np.argmax(np.linalg.norm(Pt, axis=1))); self.p_t_tcp = Pt[i].copy(); t_tcp = _unit(self.p_t_tcp); self.tool_reach = float(np.linalg.norm(self.p_t_tcp))
         self.theta0 = Rc; self.ang_needed = ang; self.com0 = com.copy(); self.R_hold = None; tried = []; self.cands = []; self.cand_i = 0; self.nav_hist = []
         sub = Pt[self.rng.choice(len(Pt), size=min(120, len(Pt)), replace=False)]; hull_pts = Vw[self.rng.choice(len(Vw), size=min(160, len(Vw)), replace=False)] if len(Vw) > 160 else Vw
-        for beta_deg in self.cfg.get("beta_list", (35.0, 55.0, 20.0, 75.0, 0.0, 10.0)):
+        for beta_deg in self.cfg.get("beta_list", (35.0, 55.0, 20.0, 75.0, 90.0, 0.0, 10.0)):
             for roll_deg in (0.0, 45.0, -45.0, 90.0, 180.0):
                 beta = np.radians(beta_deg); d_w = _unit(np.sin(beta) * u_ + np.array([0, 0, -np.cos(beta)])); cur = tR.apply(t_tcp); ax = np.cross(cur, d_w); sn = np.linalg.norm(ax); cs = float(np.clip(cur @ d_w, -1, 1))
                 Rh = R.from_rotvec(d_w * np.radians(roll_deg)) * ((R.from_rotvec(ax / sn * np.arctan2(sn, cs)) if sn > 1e-6 else R.identity()) * tR)
                 x_pre = self.p_c0 - u_ * self.cfg["pre_offset_m"]; x_tcp = x_pre - Rh.apply(self.p_t_tcp); Pw = x_tcp + Rh.apply(sub); pts = np.vstack([Pw, x_tcp[None]])
                 dmin = float(np.min(np.linalg.norm(pts[:, None, :] - hull_pts[None, :, :], axis=-1))); zmin_t = float(pts[:, 2].min()); reason = None
-                if zmin_t < 0.012:
+                if zmin_t < self.cfg.get("table_clear_m", 0.006):
                     reason = "table"
                 elif dmin < self.cfg.get("clear_m", 0.015):
                     reason = "object"
@@ -139,6 +139,9 @@ class Tip35:
         self.events.append(dict(tick=self.tick, ev="setup", needed_deg=round(ang, 1), u=u_.round(3).tolist(), support=(self.support["kind"] if self.support else None), support_dist=(round(self.support["dist"], 3) if self.support else None), contact_z=round(float(self.p_c0[2]), 3), obj_h=round(self.obj_h, 3)))
         return True
 
+    def _clamp_ws(self, x, mg=0.025):
+        x = np.array(x, float); x[0] = np.clip(x[0], WORKSPACE["x"][0] + mg, WORKSPACE["x"][1] - mg); x[1] = np.clip(x[1], WORKSPACE["y"][0] + mg, WORKSPACE["y"][1] - mg); x[2] = min(x[2], WORKSPACE["z"][1] - mg); return x
+
     def _tcp_for_tool_point(self, x_world):
         return np.asarray(x_world, float) - self.R_hold.apply(self.p_t_tcp)
 
@@ -149,7 +152,7 @@ class Tip35:
         """Move so that the TOOL CONTACT POINT reaches the point that x_tcp would give it under the held orientation: the tool point's actual world
         position (actual TCP orientation) is servoed, so an orientation lag does not displace the contact point."""
         tp, tR = self._tcp(m); x_tool = np.asarray(x_tcp, float) + self.R_hold.apply(self.p_t_tcp); d = x_tool - (tp + tR.apply(self.p_t_tcp)); n = float(np.linalg.norm(d)); d = d / n * min(n, step * POS_STEP) if n > 1e-9 else d
-        return delta_action(tp, tR, tp + d, self.R_hold, float(self.u.jaw_cmd), gain=1.0)
+        return delta_action(tp, tR, self._clamp_ws(tp + d), self.R_hold, float(self.u.jaw_cmd), gain=1.0)
 
     def _tool_pt(self, m):
         tp, tR = self._tcp(m); return tp + tR.apply(self.p_t_tcp)
@@ -232,21 +235,40 @@ class Tip35:
                 return None, None
             if not self._setup(m, *need):
                 return None, None
+            if c.get("align") and self.support is None and self.boxes and self.attempts == 0 and not getattr(self, "aligned", False):
+                Rc, p, com = self._pose(m); b = self.boxes[0]; cb = np.asarray(b["center"], float); h = np.asarray(b["half"], float); Rb = R.from_euler("z", float(b.get("yaw", 0.0))); d_l = Rb.inv().apply(com - cb); q_l = np.clip(d_l, -h, h); near_pt = cb + Rb.apply(q_l); dv = near_pt - com; dv[2] = 0.0
+                if 0.02 < np.linalg.norm(dv) < c.get("align_dist_m", 0.35):
+                    psi = float(np.arctan2(dv[1], dv[0]) - np.arctan2(self.u_dir[1], self.u_dir[0])); R_sub = R.from_euler("z", psi) * Rc; self.aligned = True; self.align_R = R_sub; self.align_t0 = tick
+                    self.events.append(dict(tick=tick, ev="align_subgoal", yaw_deg=round(float(np.degrees(psi)), 1), fixture_dist=round(float(np.linalg.norm(dv)), 3))); self._set("ALIGN"); return None, ("subgoal", R_sub)
             if c.get("drive_only") and self.support is None:
                 self.events.append(dict(tick=tick, ev="drive_only_no_blocker")); self.attempts = c["max_attempts"]; self._set("DONE"); return None, None
             if self.attempts == 0 and not self._gate_ok(m):
                 self.events.append(dict(tick=tick, ev="gate_closed", gate=self.cfg.get("gate"))); self.attempts = c["max_attempts"]; self._set("DONE"); return None, None
             self.attempts += 1; self.recover = 0; self.tilt_peak = 0.0; self.piv_slip = 0.0; self.delta = 0.0; self.theta_des = 0.0; self.th_hist = []; self.stall = 0; self.rot_ticks = 0
             self._set("NAVIGATE"); self.nav_i = 0
-            x_pre = self.p_c0 - self.u_dir * c["pre_offset_m"]; self.wps = [self._tcp_for_tool_point(x_pre + [0, 0, c["above_m"]]), self._tcp_for_tool_point(x_pre)]
+            x_pre = self.p_c0 - self.u_dir * c["pre_offset_m"]; self.wps = [self._clamp_ws(self._tcp_for_tool_point(x_pre + [0, 0, c["above_m"]])), self._clamp_ws(self._tcp_for_tool_point(x_pre))]
             self.events.append(dict(tick=tick, ev="hold_orientation", rotvec_deg=np.degrees((self.R_hold * self._tcp(m)[1].inv()).as_rotvec()).round(1).tolist(), tool_reach=round(self.tool_reach, 3), wps=[w.round(3).tolist() for w in self.wps]))
+            if self.beta_roll is None:
+                return self._abort("unreachable_prepose")
+        if self.stage == "ALIGN":                                                     # the MPC works on the yaw subgoal; re-enter the skill when aligned or after the bound
+            Rc, p, com = self._pose(m); err = float(np.degrees(np.linalg.norm((self.align_R * Rc.inv()).as_rotvec()))); done_ = err < c.get("align_tol_deg", 20.0); timeout_ = tick - self.align_t0 > c.get("align_max_ticks", 150)
+            if not (done_ or timeout_):
+                return None, ("subgoal", self.align_R)
+            self.events.append(dict(tick=tick, ev="align_end", err_deg=round(err, 1), reached=bool(done_))); self._set("IDLE")
+            need = self.needs_face_change(m)
+            if need is None or not self._setup(m, *need):
+                return None, ("subgoal", None)
+            if self.support is None:
+                self.events.append(dict(tick=tick, ev="align_no_blocker")); self.attempts = c["max_attempts"]; self._set("DONE"); return None, ("subgoal", None)
+            self.attempts += 1; self.recover = 0; self.tilt_peak = 0.0; self.piv_slip = 0.0; self.delta = 0.0; self.theta_des = 0.0; self.th_hist = []; self.stall = 0; self.rot_ticks = 0; self._set("NAVIGATE"); self.nav_i = 0
+            x_pre = self.p_c0 - self.u_dir * c["pre_offset_m"]; self.wps = [self._tcp_for_tool_point(x_pre + [0, 0, c["above_m"]]), self._tcp_for_tool_point(x_pre)]
             if self.beta_roll is None:
                 return self._abort("unreachable_prepose")
         self.t_stage += 1; st = self.stage; tp, tR = self._tcp(m); F = self._tool_force(m); src = f"tip35:{st}"
         if st == "NAVIGATE":
             rot_err = float(np.degrees(np.linalg.norm((self.R_hold * tR.inv()).as_rotvec())))
             if self.nav_i == 0 and rot_err > 8.0 and self.t_stage <= 60:
-                z_safe = self.obj_top + self.tool_reach + 0.03                                 # phase 0: rise until any orientation keeps the whole tool above the object, then turn in place
+                z_safe = min(self.obj_top + self.tool_reach + 0.03, WORKSPACE["z"][1] - 0.03)   # phase 0: rise (inside the TCP workspace) until any orientation keeps the tool above the object, then turn in place
                 if tp[2] < z_safe - 0.01 and self.t_stage <= 30:
                     a = delta_action(tp, tR, np.array([tp[0], tp[1], z_safe]), tR, float(self.u.jaw_cmd), gain=1.0); a[3:6] = 0.0; return [a], src
                 a = delta_action(tp, tR, tp, self.R_hold, float(self.u.jaw_cmd), gain=1.0); a[:3] = 0.0; return [a], src
@@ -305,7 +327,7 @@ class Tip35:
             return [self._act_toward(m, x_t, 0.3)], src
         if st == "RELEASE":
             if self.t_stage <= 3:
-                return [self._act_toward(m, tp + self.u_dir * 0.03, 0.5)], src                  # push-over: follow the falling object 3 ticks
+                return [self._act_toward(m, tp + self.u_dir * 0.02, 0.3)], src                  # push-over: follow the falling object 3 ticks (gently)
             tgt = self.release_x0 + (-self.u_dir) * 0.05 + [0, 0, 0.03]
             if self.t_stage >= c["release_ticks"]:
                 self._set("SETTLE")
@@ -321,7 +343,7 @@ class Tip35:
 
     def _verify_pivot(self, m, src):
         fc = self._fixture_contacts(m); Rc, p, com = self._pose(m); xs = np.array([c["x"] for c in fc]); x_c = xs[int(np.argmin(xs[:, 2]))]; Vw = p + Rc.apply(self.V_b); zmin = float(Vw[:, 2].min())
-        x_piv = np.array([x_c[0], x_c[1], zmin]); ok = (x_c[2] < com[2] + 0.5 * self.obj_h) and (float(self.u_dir @ (x_c - com)) > 0.0)
+        x_piv = np.array([x_c[0], x_c[1], zmin]); ok = (x_c[2] < self.p_c0[2] - 0.01) and (float(self.u_dir @ (x_c - com)) > 0.0)      # the blocker must act below the push point (torque arm >= 1 cm) and on the fall side
         self.events.append(dict(tick=self.tick, ev="verify_pivot", ok=bool(ok), pivot=x_piv.round(3).tolist(), contact=x_c.round(3).tolist(), com=com.round(3).tolist(), n_contacts=len(fc)))
         if not ok:
             self.support = None; self.pivot_kind = "table_edge"; return self._start_rotate(m, src)
