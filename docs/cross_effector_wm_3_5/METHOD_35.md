@@ -1,6 +1,6 @@
 # Phase 3.5 method (living document; updated hourly while the phase runs)
 
-Updated: 2026-11-10 13:46 CET. Status: development (nothing frozen beyond the attachment, catalog and manifests).
+Updated: 2026-11-10 16:02 CET. Status: development (nothing frozen beyond the attachment, catalog and manifests).
 
 ## 1. Setting: rigid tool attachment
 - Environment `OPlayRigidTool-v0` (`src/opportunistic_play/phase35/env35.py`), derived from the Phase 3.1 physical-tool scene (xArm7 + gripper, YCB tool as a dynamic actor). At reset the tool is placed at `T_WT = T_WG(START_QPOS) · T_GT` and a six-DoF SAPIEN drive between the `tcp` link and the tool locks all relative motion (limits 0, stiffness 2e6, damping 2e4, force limit 1e8). The tool body's rotational inertia is floored at 1e-3 kg m² (attachment v2; mass unchanged; conditions the locked drive against impact torques: marker impact drift 6.0° → 0.13°). Tool–gripper collisions are disabled by a shared collision-group bit, so no finger contact exists; the fingers close to the grasp width only for display. Tool–object, tool–table and tool–fixture collisions and the reaction forces through the drive are preserved. `T_GT` maps tool-body coordinates into the gripper (`tcp`) frame; quaternions in the simulator are wxyz.
@@ -20,3 +20,6 @@ Phase 2.9/3.1 collector under the rigid mount: per decision a saved simulator st
 
 ## 5. Models (planned)
 W35: GeomWM31 architecture trained from scratch on the rigid-tool play (`scripts/v35/train35.sh`; matched U / G / GB models and a pooled model). O35: skill outcome model (teacher branch records → P(complete sequence), P(settled face change), P(contact loss), P(pivot slip), duration). V35/selection: see PLAN_35.md §H2 once frozen.
+
+## 6. Development loop of the tipping skill (push-tippable smoke cells, 44; baseline a1f 31/44)
+Physics classes (geometry only, declared): push-tippable (0.8 H > d/μ, μ = 0.6, d = COM-to-far-bottom-edge along the fall direction), blocker in the fall direction (fixture within 45° and 30 cm), too flat to tip by pushing, 180° flips. Iterations (each a full run of the 44 cells, paired with a1f): it1 adaptive force target / fall-release / more orientations 23/44; **it2 face-centred contact point, release at the balance point, push-over when stuck: 31/44**; it3 workspace-clamped targets 31/44; **it4 conditional rise, skill budget between attempts, no second attempt after a stall: 32/44 (kept)**; it5 position hold while turning, budget mid-attempt, wider stall 28/44 (reverted). Class-gated controller t35c (skill first only on push-tippable / blocker cells): 172/288 vs a1f 171/288 on the whole smoke matrix. Alignment chain t35a (MPC yaw subgoal → drive to the fixture → tip): 2/15 vs 5/15 on flat-object fixture cells (pivot verified 4/15, both successes among them). O35 (882 attempts: 777 play teacher branches + 105 smoke): leave-one-object-out AUC 0.67 (face change), 0.68 (complete), 0.68 (contact loss).

@@ -15,6 +15,9 @@ A queue's `.done` file only tracks launched jobs; the truth is the record files.
 ## Frozen so far
 CATALOG_35.json, MANIFEST_35_{full,selection,smoke,dev}.json, SPLITS_35.json, PLAN_35.md, CONTROLLERS_35.json (a1f = legacy baseline; t35d = development skill controller, not frozen).
 
+## Freeze plan (16:00)
+Inner controller chosen by the declared dev rule (paired smoke success) among a1f, t35c (class-gated skill) and w35gb (a1f planner + W35gb) once results/phase_3_5/eval/smoke/w35gb is complete; W35 pooled / U / G models are evaluated by `scripts/v35/wmeval35.py` (matched held-out set) and, time permitting, a smoke run after the freeze (ablation, not selection). Selection suite: `results/phase_3_5/scores/plan_primary.json` (arms fixed / random / geo / TG, 4,133 unique runs) then plan_secondary.json (T / G / catfix); jobs via `python scripts/v35/jobs35.py --set selection --ctrl <frozen> --plan <plan> --out jobs/p35_sel.txt`; tasks are ordered by a salted hash so any completed prefix is a balanced subset; pending counts are reported.
+
 ## Next
 1. Collection finishes → `wmdata` symlinks + W35 training (scripts/v31/train31.py on the GPU env opman_gpu, tool tables cached first).
 2. O35 skill outcome model from the teacher branches; planner integration (two-stage mode planning); dev selection matrix; freeze at 20:12.
