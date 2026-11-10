@@ -1,4 +1,4 @@
-# Phase 3.4 results (generated 2026-11-10 07:28 CET, commit e53a0e3, scripts/v34/analyze34.py)
+# Phase 3.4 results (generated 2026-11-10 08:07 CET, commit dafc20f, scripts/v34/analyze34.py)
 
 End-to-end success = sustained goal (30° / 3 cm, 3 settled ticks) AND tool retained, over requested eligible task scenes; acquisition / transport failures, drops, object loss, timeouts and workspace stops are failures. Inner controller for every configuration: a1 (Phase 3.3).
 
@@ -280,7 +280,16 @@ Block-A observations re-tested on the 96 block-B tasks (not used to form them), 
 
 ## Confirmatory test on new tasks (block C, declared 07:27 before any of its episodes)
 
-Hypothesis: WM-average universal configuration (mug :037, no wall) > dev-outcome universal configuration (screwdriver :014 + wall -y); two-sided exact McNemar, alpha 0.05, single test. Tasks complete: 0 / 96.
+Hypothesis: WM-average universal configuration (mug :037, no wall) > dev-outcome universal configuration (screwdriver :014 + wall -y); two-sided exact McNemar, alpha 0.05, single test. Tasks complete: 96 / 96.
+
+| configuration | block-C success [95 %] |
+|---|---|
+| dev-outcome universal: screwdriver :014 + wall −y | 57/96 = 59.4 % [49.4, 68.7] |
+| WM-average universal: mug :037, no wall | 61/96 = 63.5 % [53.6, 72.5] |
+| screwdriver :014, no wall (secondary) | 63/96 = 65.6 % [55.7, 74.4] |
+
+* **Confirmatory test:** WM-average universal − dev-outcome universal = +4.2 pp [-5.2, +13.5] (object-clustered [-5.2, +13.5]), discordant 13 / 9, exact McNemar p 0.523.
+* Decomposition (secondary): removing the wall from the dev-outcome configuration +6.2 pp [-2.1, +14.6] (p 0.210); mug :037 vs screwdriver :014, both without a wall, -2.1 pp [-9.4, +5.2] (p 0.774).
 
 ## Independent crossed matrix on test tasks (exploratory diagnostic, declared 06:14)
 
