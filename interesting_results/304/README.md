@@ -1,6 +1,6 @@
 # Phase 3.4 — interesting results (copies)
 
-Copied 2026-11-10 08:12 CET from `results/phase_3_4` (sources stay in place so the page can be rebuilt). Artifact page: https://claude.ai/artifact/3MrrP7EXA7PizTfjxiG9Ta (version 7); page builder `scripts/v34/site34.py`.
+Copied 2026-11-10 08:12 CET from `results/phase_3_4` (sources stay in place so the page can be rebuilt). Artifact page: https://claude.ai/artifact/3MrrP7EXA7PizTfjxiG9Ta (version 8); page builder `scripts/v34/site34.py`.
 
 | file | page section / content | size | source |
 |---|---|---|---|
