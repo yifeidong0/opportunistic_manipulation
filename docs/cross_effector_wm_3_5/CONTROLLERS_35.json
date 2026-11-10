@@ -622,5 +622,78 @@
    "keep": 1.0,
    "keep_min": 0.06
   }
+ },
+ "a1k": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": null,
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8,
+   "kin": true
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "desc": "CORRECTION (2026-11-11 00:05 CET): a1f + kin=true. The Phase 3.3 a1 planner config has kin=true (candidate pre-filter: IK walk over kin_extra=232 extra proposals, fixture sweep, workspace guard); the Phase 3.5 transcription of a1 into a1f omitted it, so every Phase 3.5 controller ran without that filter stage (fix_sweep and kin_extra were inert). a1k is the faithful Phase 3.3 a1 under the rigid attachment."
+ },
+ "a2rk": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": null,
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8,
+   "kin": true
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "desc": "POST-FREEZE development variant (2026-11-11 00:05 CET): a1k (kin=true) + orientation-first staged joint goals (as a2r).",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  }
  }
 }

@@ -216,6 +216,9 @@ class MPC210(MPC29):
             core[..., 6] = 0.0
         ro = self.wm.rollout_core(self.wm.state_from_measure(m, self.step_geom), core, tp0, tR0)
         thm = self._comb(goal_error_deg(ro["cube_R_members"], Rg) * float(getattr(self, "mask_R", True)), self._pos_err_deg(ro["cube_p_members"][..., :2], self._pw(m)))
+        pk = getattr(self, "p_keep", None)
+        if pk is not None:
+            g_k, r_k = np.asarray(pk[0], float), float(pk[1]); thm = thm + float(getattr(self, "dpm", DEG_PER_M)) * np.clip(np.linalg.norm(ro["cube_p_members"][..., :2] - g_k[:2], axis=-1) - r_k, 0.0, None)
         Jm = stage_cost(thm, ro["cube_p_members"], c_); self._ro = (ro, thm, Jm)
         w_g = float(self.c.get("w_tilt_guard", 0.0))                           # (post hoc option, off in the frozen controller) the goal keeps the support: tilt predicted by the two most pessimistic members counts against the proposal
         if w_g > 0:
