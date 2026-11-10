@@ -227,6 +227,15 @@ def dev_section(L, summ):
             summ["dev_repeat"] = dict(n=len(pairs), agree=agree, kappa=kappa, p_s1_given_s0=p11, p_s1_given_f0=p10, rate0=float(a0.mean()), rate1=float(a1.mean()), oracle_s0=float(np.mean(orc0)), oracle_s0_on_s1=float(np.mean(orc1)), best_fixed_s0=cbest, best_fixed_on_s1=float(np.mean(fix1)), tasks=len(orc0))
             L += [f"* Same outcome on both seeds: {100 * agree:.1f} % (Cohen's κ {kappa:.2f}); success rate seed 0 {100 * a0.mean():.1f} % vs seed 1 {100 * a1.mean():.1f} %; P(success on seed 1 | success on seed 0) = {100 * p11:.1f} %, P(success on seed 1 | failure on seed 0) = {100 * p10:.1f} %.",
                   f"* Honest oracle over these {len(orc0)} tasks and the 8 no-fixture configurations: choosing a configuration that succeeded on seed 0 and running it again on seed 1 succeeds in {100 * np.mean(orc1):.1f} % (vs {100 * np.mean(orc0):.1f} % in hindsight on seed 0); the best single configuration on seed 0 ({SHORTN[cbest]}) succeeds in {100 * np.mean(fix1):.1f} % on seed 1.", ""]
+            byt = {}
+            for x, p0, p1 in pairs:
+                byt.setdefault(x.split("__")[0], []).append((int(p0["success"]), int(p1["success"])))
+            L += ["| configurations succeeding on seed 0 (of 8) | tasks | P(success on seed 1 · success on seed 0) | P(success on seed 1 · failure on seed 0) |", "|---|---|---|---|"]; summ["dev_repeat"]["by_k"] = {}
+            for lo_, hi_, nm in ((0, 0, "0"), (1, 2, "1–2"), (3, 5, "3–5"), (6, 8, "6–8")):
+                V_ = [v for v in byt.values() if lo_ <= sum(a for a, _ in v) <= hi_]; s0 = [b for v in V_ for a, b in v if a]; f0 = [b for v in V_ for a, b in v if not a]
+                summ["dev_repeat"]["by_k"][nm] = dict(tasks=len(V_), p_s=(float(np.mean(s0)) if s0 else None), n_s=len(s0), p_f=(float(np.mean(f0)) if f0 else None), n_f=len(f0))
+                L.append(f"| {nm} | {len(V_)} | {(f'{100 * np.mean(s0):.0f} % ({sum(s0)}/{len(s0)})') if s0 else '–'} | {(f'{100 * np.mean(f0):.0f} % ({sum(f0)}/{len(f0)})') if f0 else '–'} |")
+            L += ["", "Rare successes (tasks where only 1–2 of 8 configurations succeed) mostly do not repeat: the per-task selection opportunity visible in hindsight is largely run-to-run randomness on hard tasks, while on easy tasks every configuration succeeds.", ""]
     summ["dev"] = dict(complete=len(comp), oracle=float(np.mean(best)), best_fixed_insample=float(np.mean(cs[univ])), univ=univ, mean_config=float(np.mean(mean_c)), ceiling=len(comp) - int(sum(best)), config_success={c: float(np.mean(cs[c])) for c in CID})
 
 
@@ -320,6 +329,53 @@ def test_section(L, summ, sel_name, label="test"):
         L += [f"**Compute.** WM selection: {np.mean(per_task):.0f} s per task on one CPU core (median {np.median(per_task):.0f} s; {np.mean([len(d['configs']) for d in sc_files]):.1f} configurations; {np.mean(per_cfg):.1f} s per configuration for two imagined controller decisions, each = proposal generation + IK walk + W32 rollouts of ≈ 24 proposals × 5 members + the re-roll with release tail; 16 parallel jobs share 16 cores, so single-job times are ≈ 2–3× the uncontended ones). Execution: {np.mean(ex):.0f} s wall per episode (acquisition + transport + ≤ 600 actions). Fixed, random and lookup selectors cost no model evaluation; the geometry selector reuses the reach count of the scorer's IK walk.", ""]
 
 
+def testcross_section(L, summ):
+    """Independent crossed matrix on 24 test tasks (declared 06:14): opportunity, ranking over ALL configurations, regret, variance decomposition."""
+    f = RES / "selections_testcross.json"
+    if not f.exists():
+        return
+    TC = json.load(open(f)); O = load_outcomes("test"); S, _ = load_scores([0]); SEL = json.load(open(RES / "selections_main.json")); Tm = {t["id"]: t for t in tasks("test")}
+    comp = [tid for tid in TC["tasks"] if all(exec_id(tid, c) in O for c in CID if admissible(Tm[tid], c))]
+    L += [f"## Independent crossed matrix on test tasks (exploratory diagnostic, declared 06:14)", "", f"{len(comp)} / {len(TC['tasks'])} test tasks complete with every admissible configuration ({TC['rule']}).", ""]
+    if not comp:
+        return
+    sv = lambda tid, c: int(O[exec_id(tid, eff(Tm[tid], c))]["success"]); best = [max(sv(t, c) for c in CID) for t in comp]; mean_c = [np.mean([sv(t, c) for c in CID]) for t in comp]
+    sel_rates = {k: np.mean([sv(t, SEL["per_task"][t][k]) for t in comp]) for k in ("fixed", "wm_TGF", "geo", "random", "wm_univ")}
+    R_ = [([J(S[t][c], SEL["variant"], BYID[c]["grasp_id"]) for c in CID if admissible(Tm[t], c)], [sv(t, c) for c in CID if admissible(Tm[t], c)]) for t in comp]; a, n_inf, aw = auc_within(R_)
+    cells_ = [(t, c, float(sv(t, c))) for t in comp for c in CID if admissible(Tm[t], c)]; ti = {k: i for i, k in enumerate(sorted({x[0] for x in cells_}))}; cidx = {k: i for i, k in enumerate(CID)}; y_ = np.array([x[2] for x in cells_])
+    def r2(ut, uc):
+        cols = [np.ones(len(y_))] + ([np.array([float(ti[x[0]] == k) for x in cells_]) for k in range(1, len(ti))] if ut else []) + ([np.array([float(cidx[x[1]] == k) for x in cells_]) for k in range(1, len(cidx))] if uc else [])
+        X_ = np.stack(cols, 1); b_, *_ = np.linalg.lstsq(X_, y_, rcond=None); return 1 - (y_ - X_ @ b_).var() / max(y_.var(), 1e-12)
+    rt, rc_, rtc = r2(True, False), r2(False, True), r2(True, True)
+    summ["test_cross"] = dict(n=len(comp), oracle=float(np.mean(best)), mean_config=float(np.mean(mean_c)), selectors={k: float(v) for k, v in sel_rates.items()}, auc=a, auc_w=aw, n_inf=n_inf, var_task=rt, var_config=rc_, var_both=rtc, ceiling=len(comp) - int(sum(best)))
+    L += [f"* Hindsight oracle {100 * np.mean(best):.1f} %, average configuration {100 * np.mean(mean_c):.1f} %, no configuration succeeds on {len(comp) - int(sum(best))} tasks; on these tasks: universal fixed {100 * sel_rates['fixed']:.1f} %, WM TGF {100 * sel_rates['wm_TGF']:.1f} %, geometry {100 * sel_rates['geo']:.1f} %, random {100 * sel_rates['random']:.1f} %, WM-chosen universal {100 * sel_rates['wm_univ']:.1f} %.",
+          f"* Ranking of ALL admissible configurations by the frozen score: within-task AUC {a:.3f} over {n_inf} informative tasks (pair-weighted {aw:.3f}).",
+          f"* Outcome variance: task {100 * rt:.0f} %, configuration {100 * rc_:.0f} %, both {100 * rtc:.0f} % (dev: 57 / 3 / 60 %).", ""]
+
+
+def posthoc_section(L, summ, sel_name):
+    """Post-hoc follow-up (declared 06:11 after block A): wm_univ and wm_F, observed on block A, executed on block B with the frozen selections."""
+    f = RES / f"selections_{sel_name}.json"
+    if not f.exists() or not (RES / "selections_posthoc_B.json").exists():
+        return
+    SEL = json.load(open(f)); O = load_outcomes("test"); Tm = {t["id"]: t for t in tasks("test")}; P = SEL["per_task"]
+    Bt = [tid for tid in P if Tm[tid].get("block") == "B" and all(exec_id(tid, P[tid][k]) in O for k in ("fixed", "wm_univ", "wm_F", "wm_TGF"))]
+    L += ["## Post-hoc follow-up on block B (exploratory; declared 06:11 after block A, before any of these episodes ran)", "", f"Block-A observations re-tested on the {len(Bt)} block-B tasks (not used to form them), frozen selections:", "", "| selector | block-B success | vs universal fixed Δ pp [task bootstrap] | discordant (+/−) | McNemar p |", "|---|---|---|---|---|"]
+    if not Bt:
+        L += ["| (pending) | | | | |", ""]; return
+    y = lambda k: [int(O[exec_id(tid, P[tid][k])]["success"]) for tid in Bt]; base = y("fixed"); summ["posthoc_B"] = {}
+    for k in ("fixed", "wm_univ", "wm_F", "wm_TGF"):
+        v = y(k); p_, n10, n01 = mcnemar(v, base); lo, hi = boot_diff(v, base); summ["posthoc_B"][k] = dict(k=int(sum(v)), n=len(v), d=100 * (np.mean(v) - np.mean(base)), ci=[lo, hi], p=p_)
+        L.append(f"| {NAMES[k]} (`{k}`) | {pct(int(sum(v)), len(v))} {ci(int(sum(v)), len(v))} | {100 * (np.mean(v) - np.mean(base)):+.1f} [{lo:+.1f}, {hi:+.1f}] | {n10} / {n01} | {p_:.3f} |")
+    A = [tid for tid in P if Tm[tid].get("block") != "B" and all(exec_id(tid, P[tid][k]) in O for k in ("fixed", "wm_univ", "wm_F"))]; AB = A + Bt
+    if AB:
+        yy = lambda k: [int(O[exec_id(tid, P[tid][k])]["success"]) for tid in AB]; b_ = yy("fixed"); L.append("")
+        for k in ("wm_univ", "wm_F"):
+            v = yy(k); p_, n10, n01 = mcnemar(v, b_); lo, hi = boot_diff(v, b_); summ["posthoc_B"][k + "_AB"] = dict(k=int(sum(v)), n=len(v), d=100 * (np.mean(v) - np.mean(b_)), ci=[lo, hi], p=p_)
+            L.append(f"* Blocks A + B ({len(AB)} tasks; A generated the hypothesis, so this pooled value is descriptive): `{k}` {pct(int(sum(v)), len(v))} vs fixed {pct(int(sum(b_)), len(b_))}, {100 * (np.mean(v) - np.mean(b_)):+.1f} pp [{lo:+.1f}, {hi:+.1f}], p {p_:.3f}.")
+    L.append("")
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--sel", default="main"); ap.add_argument("--xfer", default=None); a = ap.parse_args(); summ = {}
     try:
@@ -329,6 +385,15 @@ def main():
     L = [f"# Phase 3.4 results (generated {time.strftime('%Y-%m-%d %H:%M CET')}, commit {commit}, scripts/v34/analyze34.py)", "",
          "End-to-end success = sustained goal (30° / 3 cm, 3 settled ticks) AND tool retained, over requested eligible task scenes; acquisition / transport failures, drops, object loss, timeouts and workspace stops are failures. Inner controller for every configuration: a1 (Phase 3.3).", ""]
     catalog_section(L); dev_section(L, summ); test_section(L, summ, a.sel)
+    posthoc_section(L, summ, a.sel); testcross_section(L, summ)
+    try:                                                                       # offline outcome-model diagnostic (scripts/v34/outcome34.py), kept across reruns
+        prev = json.load(open(RES / "summary_34.json")).get("offline_outcome")
+        if prev:
+            summ["offline_outcome"] = prev
+            L += ["## Offline diagnostic: a success model trained on development outcomes (exploratory, post-hoc)", "",
+                  f"L2 logistic models trained on the 640 dev + 192 replicate episodes, ranking the executed block-A test configurations (same within-task AUC protocol): configuration + task-type prior {prev['prior']['auc']:.3f} (pair-weighted {prev['prior']['auc_w']:.3f}), world-model imagined features {prev['wm']['auc']:.3f} ({prev['wm']['auc_w']:.3f}), both {prev['both']['auc']:.3f} ({prev['both']['auc_w']:.3f}), frozen world-model score {prev['frozen_wm_score']['auc']:.3f} ({prev['frozen_wm_score']['auc_w']:.3f}); {prev['prior']['n']} informative tasks. Which configurations tend to work (outcome statistics) carries more ranking information than the world model's imagined features; neither is strong. Computed after the test outcomes were known, on the test configurations the selectors happened to execute: descriptive only.", ""]
+    except Exception:
+        pass
     if a.xfer:
         test_section(L, summ, a.xfer, label="transfer")
     p = D4 / "RESULTS_34.md"; tmp = p.with_suffix(".tmp"); tmp.write_text("\n".join(L) + "\n"); os.replace(tmp, p)

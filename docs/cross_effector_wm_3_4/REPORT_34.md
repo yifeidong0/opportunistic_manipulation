@@ -25,7 +25,7 @@ tool in the hand at the transform measured when the grasp was screened in Phase 
 rolls the chosen primitive (plus a release tail, plus a second imagined decision) forward with the learned model W32, and scores the predicted
 goal error in tolerance units (30° or 3 cm = 1), its ensemble spread, the predicted tool slip, and the probability of keeping the tool through
 pick-up (earlier-phase records) and through the primitive (predicted slip → drop probability, fitted on development episodes). The lowest score
-wins. *Example:* for a joint-pose task on the wood block, the hammer mid-grasp with no wall might be predicted to end 2.1 tolerance units from the
+wins. *Example (test task v34t_106_face, foam brick, turn onto another face; start error 4.78 tolerance units):* after two imagined controller decisions W32 predicts the spatula handle grasp :087 without a wall to end 0.60 units from the goal (score 1.46 after spread, slip and pick-up terms), the mug :037 without a wall 1.20 units (score 1.92), the mug with the −y wall 4.98 units (score 5.16, worst); the selector picks the spatula, while the universal configuration would have used the screwdriver mid grasp with the −y wall (both executed episodes succeeded).
 goal with 4 % drop risk, the mug with a wall 1.6 units with 25 % drop risk; the expected-error mixture then prefers the hammer.
 
 **Baselines (same executor).** One universal configuration chosen on development outcomes; one per object; one per task type; the same chosen by
@@ -34,12 +34,31 @@ stability, pick-up reliability, wall on the side the object must tip to); sequen
 (fixed, tool only, grasp only, fixture only, and their combinations) that isolate which choice matters.
 
 ## 3. Results
-**Development crossed matrix (complete: 32 tasks × every admissible configuration = 640 episodes; RESULTS_34.md).**
-* **Opportunity vs ceiling.** Hindsight oracle (some configuration succeeds, same single-seed runs; optimistic) 87.5 %; best single configuration in hindsight (screwdriver mid grasp :014 + wall −y) 59.4 % (in-sample); average configuration 51.8 %; 4 tasks where no configuration succeeds. Reposition (85 % average configuration) and yaw (74 %) are mostly solved by any configuration; face changes (18 %) and joint-pose goals (30 %) are where configurations differ and where the ceiling lies.
-* **Walls.** Paired on the same task, tool and grasp: wall +x -9.5 pp (200 pairs, p 0.01), wall −y -6.5 pp (184 pairs, p 0.08); walls mostly add tool drops.
-* **World-model ranking is weak.** W32 predicts the first primitive's progress moderately (within-task Spearman 0.27 vs realized; optimistic 0.99 vs 0.55 tolerance units), but first-step progress does not predict end-to-end success (ρ 0.17); imagining 2–4 controller decisions ahead ranks *worse* (compounding error). Its predicted tool slip does flag drops (AUC 0.66–0.72). Best declared outer score J2+ar: pair-weighted within-task AUC 0.58 (27 informative tasks); frozen for test.
 
-**Test (192 tasks):** running.
+**Bottom line.** Choosing the tool, grasp and wall per task with the world model did **not** beat one configuration chosen on development data: on 192 test tasks the world-model selector succeeded in **107/192 = 55.7 %**, the dev-chosen universal configuration in **109/192 = 56.8 %** (paired −1.0 pp [−7.8, +5.7], McNemar p 0.88), the geometry/screening selector in 106/192 = 55.2 % (WM − geometry +0.5 pp [−6.2, +7.3], p 1.0) and a random feasible configuration in 102/192 = 53.1 %. H1 and H2 are not supported (Holm-adjusted p 1.0 for both). The reason is measured, not guessed: on these tasks the configuration matters little and unpredictably — the task explains 57 % of the outcome variance, the configuration 3 %, and the per-task differences that look like "selection opportunity" in hindsight mostly do not repeat on a new seed.
+
+**Test, primary comparison (blocks A + B, 192 tasks; end-to-end success over requested tasks, all 192 eligible).**
+
+| selector | success | vs universal fixed |
+|---|---|---|
+| Universal fixed (dev-chosen: screwdriver mid grasp :014 + wall −y) | 109/192 = 56.8 % [49.7, 63.6] | — |
+| WM selects tool + grasp + fixture (ours, frozen score J2+ar) | 107/192 = 55.7 % [48.7, 62.6] | −1.0 pp [−7.8, +5.7], 20 / 22 discordant, p 0.88 |
+| Geometry / screening selector | 106/192 = 55.2 % [48.1, 62.1] | −1.6 pp [−6.8, +3.6], p 0.71 |
+| Random feasible configuration | 102/192 = 53.1 % [46.1, 60.1] | −3.6 pp [−10.4, +3.1], p 0.37 |
+
+**Which choice matters (block A, 96 tasks, every selector; exploratory).** World-model selection inside nested sets around the universal configuration: tool only −9.4 pp (p 0.09), grasp only −8.3 pp (p 0.02), fixture only **+4.2 pp** (p 0.34), tool + grasp −9.4 pp (p 0.04), tool + fixture +1.0, grasp + fixture −2.1, all three −1.0. Interactions (I_TG +8.3 pp [0.0, +16.7], I_TF +6.3, I_GF +2.1) only say that adding a second choice undoes part of the loss of a single one. Per-task tool and grasp choices by the model *hurt*; letting it remove the wall helped slightly. On the development matrix, walls lower success on the same task / tool / grasp by 9.5 pp (+x, 200 pairs, p 0.005) and 6.5 pp (−y, 184 pairs, p 0.08), mainly through tool drops (37 vs 6 and 30 vs 6) — the tool hits the wall — while the object touches the wall in 50–70 % of wall episodes; only a few hard tasks show a wall-assisted success (fixtures mosaic).
+
+**Specialisation (block A).** Object-specific fixed 50.0 % (−8.3 pp, p 0.08) and task-type-specific fixed 46.9 % (−11.5 pp, p 0.03) are *worse* than the universal configuration: 4 and 8 development tasks per choice select noise (the task-type choice for face changes is the unreliable spatula grasp :009, which then fails pick-up in 13 test episodes). The world-model-chosen universal configuration (mug handle grasp :037, no wall; chosen from the mean predicted score over dev tasks, no outcomes) reached 63/96 = 65.6 % (+7.3 pp [−1.0, +15.6], p 0.14) — a block-A observation re-tested on block B below.
+
+**Development diagnostics (32 tasks × every admissible configuration = 640 episodes; seed-1 replicate of 192).**
+* Hindsight oracle 87.5 %, best single configuration in hindsight 59.4 % (in-sample), average configuration 51.8 %; 4 tasks where nothing works. Reposition and yaw tasks succeed with nearly any configuration (85 % / 74 % average), face changes rarely (18 %), joint-pose goals 30 %.
+* Outcome variance: task 57 %, configuration 3 %, both 60 %; the rest is interaction + randomness. Replicate: 86 % of (task, configuration) outcomes repeat (κ 0.71), but successes on tasks where only 1–2 of 8 configurations succeed repeat in 1 of 4 cases; an honest oracle (pick a configuration that worked on seed 0, run seed 1) reaches 41.7 % vs 45.8 % for the best fixed configuration — there is no exploitable per-task opportunity in this catalog.
+* World-model ranking: within a task W32 predicts the controller's first-step progress moderately (Spearman 0.27 vs realized, 31 tasks; optimistic, 0.99 vs 0.55 tolerance units), but realized first-step progress barely relates to final success (ρ 0.17); the best declared score reached pair-weighted within-task AUC 0.58 on dev and **0.57 on test** (50 informative block-A tasks). Imagining 2–4 controller decisions ahead did not help (AUC 0.45–0.48, 7 informative dev tasks). W32's predicted tool slip does flag drops (AUC 0.66; mug and wall configurations) — the useful part of its imagination for selection.
+* The imagined start state is accurate (screening grasp within 0–2 mm / 0–2° of the realized one; requested grasp 3–33 mm / 10–27° off), so the weak ranking is not a state mismatch.
+
+**Transfer (exploratory, 22 tasks on 4 objects outside W32 training: Crayola crayons — unseen family, previously evaluated in Phase 2.8 — and three untouched second-held-out objects).** Universal fixed 17/22 = 77.3 %, WM 17/22 = 77.3 % (±0), geometry 72.7 %, random 54.5 % (−22.7 pp vs fixed, p 0.13). The selector keeps working on unseen objects but adds nothing over a fixed choice there either.
+
+**Compute.** World-model selection ≈ 21 s per configuration on a contended core (two imagined controller decisions with W32 rollouts of ≈ 24 proposals × 5 members), ≈ 7 min per task for ≈ 20 configurations; executing one episode ≈ 2.2 min. Fixed, lookup and random selectors cost nothing.
 
 ## 4. Failures and limits
 * **Simulation only.** ManiSkill3 / SAPIEN with known object and tool geometry and simulator state measurements; no perception, no real robot. Walls are placed by the experimenter (external setup); the robot never fetches or moves them.
@@ -51,8 +70,11 @@ stability, pick-up reliability, wall on the side the object must tip to); sequen
 * **Block B ran the primary selectors only** (declared before the test); the decomposition and specialisation tables use block A (96 tasks) and are exploratory.
 * **Bug during the run (fixed, no effect on test):** the transfer scoring jobs first failed on a manifest lookup and were relaunched; nothing else was re-run.
 
-## 5. Next
-Pending.
+## 5. Next (justified by the evidence)
+1. **Make configuration matter before selecting it.** With this controller the configuration explains 3 % of the outcome; selection cannot add much until the controller can exploit tool and support geometry (face changes 18–21 %, joint face goals ≈ 12–38 %). The highest-value next step is controller-side: contact-closed tipping against a support, so that a wall becomes a pivot instead of a drop hazard.
+2. **Predict episode outcomes, not first steps.** W32 ranks first-step progress (ρ ≈ 0.3) but that does not predict success, and longer imagined rollouts compound error. Train a success/failure (or time-to-goal) model on the 1,856 executed episodes of this phase, conditioned on the same imagined features, and evaluate it on held-out tasks with the same frozen protocol — the assignment's "empirical outcome-based selector", now with data.
+3. **Retention-aware selection only.** The one robust world-model signal is predicted tool slip → drop (AUC 0.66–0.72): use it to veto risky (tool, grasp, wall) combinations rather than to rank all of them.
+4. **Confirm the universal-configuration observation** (mug :037 without a wall, chosen by mean predicted score) on fresh tasks before claiming that averaging the model's predictions picks better fixed configurations than development outcomes do.
 
 ## 6. Related work (closest)
 * Fang et al., *Learning Task-Oriented Grasping for Tool Manipulation from Simulated Self-Supervision*, RSS 2018 — https://arxiv.org/abs/1806.09266. Learns which grasp on a tool succeeds for a task (sweeping, hammering) with a learned task-success model; grasp only, outcome model, no fixture choice. Here the selector uses a stepwise dynamics model and chooses tool, grasp and fixture jointly.
