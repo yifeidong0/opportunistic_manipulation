@@ -5,7 +5,7 @@ from pathlib import Path
 
 SRC = Path("results/phase_3_4"); DST = Path("interesting_results/304"); URL = sys.argv[1] if len(sys.argv) > 1 else "(not published yet)"; VER = sys.argv[2] if len(sys.argv) > 2 else "-"
 CAP = dict(ours="Overall test rollouts of the world-model selector (tool + grasp + fixture), success-first", compare="Same test task, three selectors (universal fixed / geometry / world model)",
-           ranking="One dev task per slot, its configurations in the world model's ranking order", tools="Same dev task, three different tools", fixtures="Same dev task and tool-grasp, three fixture options", transfer="World-model selector on objects outside W32 training")
+           ranking="One dev task per slot, its configurations in the world model's ranking order", tools="Same dev task, three different tools", fixtures="Same dev task and tool-grasp, three fixture options", transfer="Objects outside W32 training: same task, three selectors (universal fixed / geometry / world model)", universal="Block-B tasks where the two universal configurations disagree (outcome-count choice / model-average choice / per-task model choice)")
 
 
 def main():

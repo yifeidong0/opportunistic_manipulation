@@ -1,0 +1,234 @@
+{
+ "name": "universal",
+ "out": "results/phase_3_4/videos/universal",
+ "title": "universal",
+ "rule": "block-B tasks where the two universal configurations disagree (13 where only the WM-average choice succeeds, 5 where only the dev-outcome choice succeeds); rows sampled in that proportion; columns = dev-outcome universal / WM-average universal / WM per task (three different configurations)",
+ "style": "slimforce",
+ "panels": [
+  {
+   "title": "universal fixed (dev outcomes)",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34u_004_yaw__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed (dev outcomes): screwdriver :014 \u00b7 wall -y \u00b7 yaw \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34u_008_face__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed (dev outcomes): screwdriver :014 \u00b7 wall -y \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34u_302_pos__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed (dev outcomes): screwdriver :014 \u00b7 wall -y \u00b7 pos \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34u_010_pose_yaw__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed (dev outcomes): screwdriver :014 \u00b7 wall -y \u00b7 pose_yaw \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "universal by WM average",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34u_004_yaw__025_mug-037-none",
+     "label": "universal by WM average: mug :037 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_008_face__025_mug-037-none",
+     "label": "universal by WM average: mug :037 \u00b7 no fixture \u00b7 face \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_302_pos__025_mug-037-none",
+     "label": "universal by WM average: mug :037 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_010_pose_yaw__025_mug-037-none",
+     "label": "universal by WM average: mug :037 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "WM per task",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34u_004_yaw__033_spatula-087-wall_my",
+     "label": "WM per task: spatula :087 \u00b7 wall -y \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_008_face__043_phillips_screwdriver-014-wall_px",
+     "label": "WM per task: screwdriver :014 \u00b7 wall +x \u00b7 face \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_302_pos__043_phillips_screwdriver-014-none",
+     "label": "WM per task: screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_010_pose_yaw__025_mug-012-wall_px",
+     "label": "WM per task: mug :012 \u00b7 wall +x \u00b7 pose_yaw \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "universal fixed (dev outcomes)",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34u_005_yaw__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed (dev outcomes): screwdriver :014 \u00b7 wall -y \u00b7 yaw \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34u_101_pos__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed (dev outcomes): screwdriver :014 \u00b7 wall -y \u00b7 pos \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34u_402_pos__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed (dev outcomes): screwdriver :014 \u00b7 wall -y \u00b7 pos \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34u_203_yaw__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed (dev outcomes): screwdriver :014 \u00b7 wall -y \u00b7 yaw \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "universal by WM average",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34u_005_yaw__025_mug-037-none",
+     "label": "universal by WM average: mug :037 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_101_pos__025_mug-037-none",
+     "label": "universal by WM average: mug :037 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_402_pos__025_mug-037-none",
+     "label": "universal by WM average: mug :037 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_203_yaw__025_mug-037-none",
+     "label": "universal by WM average: mug :037 \u00b7 no fixture \u00b7 yaw \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "WM per task",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34u_005_yaw__033_spatula-087-wall_px",
+     "label": "WM per task: spatula :087 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_101_pos__025_mug-037-wall_px",
+     "label": "WM per task: mug :037 \u00b7 wall +x \u00b7 pos \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34u_402_pos__033_spatula-087-none",
+     "label": "WM per task: spatula :087 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_203_yaw__025_mug-012-wall_my",
+     "label": "WM per task: mug :012 \u00b7 wall -y \u00b7 yaw \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "universal fixed (dev outcomes)",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34u_006_face__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed (dev outcomes): screwdriver :014 \u00b7 wall -y \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34u_102_pos__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed (dev outcomes): screwdriver :014 \u00b7 wall -y \u00b7 pos \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34u_503_yaw__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed (dev outcomes): screwdriver :014 \u00b7 wall -y \u00b7 yaw \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34u_207_face__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed (dev outcomes): screwdriver :014 \u00b7 wall -y \u00b7 face \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "universal by WM average",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34u_006_face__025_mug-037-none",
+     "label": "universal by WM average: mug :037 \u00b7 no fixture \u00b7 face \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_102_pos__025_mug-037-none",
+     "label": "universal by WM average: mug :037 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_503_yaw__025_mug-037-none",
+     "label": "universal by WM average: mug :037 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_207_face__025_mug-037-none",
+     "label": "universal by WM average: mug :037 \u00b7 no fixture \u00b7 face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "WM per task",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34u_006_face__043_phillips_screwdriver-127-wall_px",
+     "label": "WM per task: screwdriver :127 \u00b7 wall +x \u00b7 face \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_102_pos__048_hammer-068-none",
+     "label": "WM per task: hammer :068 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_503_yaw__043_phillips_screwdriver-014-wall_px",
+     "label": "WM per task: screwdriver :014 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_207_face__043_phillips_screwdriver-014-none",
+     "label": "WM per task: screwdriver :014 \u00b7 no fixture \u00b7 face \u00b7 failure"
+    }
+   ]
+  }
+ ]
+}

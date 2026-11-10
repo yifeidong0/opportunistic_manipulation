@@ -1,0 +1,459 @@
+{
+ "name": "ours",
+ "out": "results/phase_3_4/videos/ours",
+ "title": "overall",
+ "rule": "selector wm_TGF on test; per panel first 6 of 9 slots successes, then failures; dealt round robin over (tool, stratum)",
+ "style": "slimforce",
+ "panels": [
+  {
+   "title": "panel 1",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34t_606_face__025_mug-037-none",
+     "label": "WM chose mug :037 \u00b7 no fixture \u00b7 face \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_108_face__043_phillips_screwdriver-127-none",
+     "label": "WM chose screwdriver :127 \u00b7 no fixture \u00b7 face \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_609_pose_yaw__025_mug-037-none",
+     "label": "WM chose mug :037 \u00b7 no fixture \u00b7 pose_yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_400_pos__025_mug-037-none",
+     "label": "WM chose mug :037 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_605_yaw__025_mug-037-none",
+     "label": "WM chose mug :037 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_604_yaw__043_phillips_screwdriver-127-none",
+     "label": "WM chose screwdriver :127 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_008_face__025_mug-037-wall_my",
+     "label": "WM chose mug :037 \u00b7 wall -y \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_210_pose_yaw__043_phillips_screwdriver-014-none",
+     "label": "WM chose screwdriver :014 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_507_face__033_spatula-009-none",
+     "label": "WM chose spatula :009 \u00b7 no fixture \u00b7 face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "panel 2",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34t_100_pos__025_mug-012-none",
+     "label": "WM chose mug :012 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_000_pos__043_phillips_screwdriver-127-none",
+     "label": "WM chose screwdriver :127 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_304_yaw__025_mug-037-none",
+     "label": "WM chose mug :037 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_610_pose_yaw__025_mug-037-none",
+     "label": "WM chose mug :037 \u00b7 no fixture \u00b7 pose_yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_102_pos__043_phillips_screwdriver-127-none",
+     "label": "WM chose screwdriver :127 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_301_pos__043_phillips_screwdriver-014-none",
+     "label": "WM chose screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_311_pose_face__025_mug-037-none",
+     "label": "WM chose mug :037 \u00b7 no fixture \u00b7 pose_face \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_104_yaw__043_phillips_screwdriver-014-wall_my",
+     "label": "WM chose screwdriver :014 \u00b7 wall -y \u00b7 yaw \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_510_pose_yaw__033_spatula-087-none",
+     "label": "WM chose spatula :087 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "panel 3",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34t_110_pose_yaw__025_mug-037-wall_px",
+     "label": "WM chose mug :037 \u00b7 wall +x \u00b7 pose_yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_409_pose_yaw__043_phillips_screwdriver-014-none",
+     "label": "WM chose screwdriver :014 \u00b7 no fixture \u00b7 pose_yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_302_pos__033_spatula-087-none",
+     "label": "WM chose spatula :087 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_305_yaw__025_mug-037-none",
+     "label": "WM chose mug :037 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_405_yaw__043_phillips_screwdriver-127-wall_px",
+     "label": "WM chose screwdriver :127 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_401_pos__043_phillips_screwdriver-014-none",
+     "label": "WM chose screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_309_pose_yaw__025_mug-037-none",
+     "label": "WM chose mug :037 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_308_face__048_hammer-068-none",
+     "label": "WM chose hammer :068 \u00b7 no fixture \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_007_face__043_phillips_screwdriver-014-wall_px",
+     "label": "WM chose screwdriver :014 \u00b7 wall +x \u00b7 face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "panel 4",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34t_003_yaw__025_mug-037-wall_px",
+     "label": "WM chose mug :037 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_105_yaw__043_phillips_screwdriver-014-wall_px",
+     "label": "WM chose screwdriver :014 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_310_pose_yaw__033_spatula-087-none",
+     "label": "WM chose spatula :087 \u00b7 no fixture \u00b7 pose_yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_001_pos__043_phillips_screwdriver-014-none",
+     "label": "WM chose screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_705_yaw__025_mug-037-none",
+     "label": "WM chose mug :037 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_402_pos__043_phillips_screwdriver-014-wall_my",
+     "label": "WM chose screwdriver :014 \u00b7 wall -y \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_203_yaw__025_mug-037-none",
+     "label": "WM chose mug :037 \u00b7 no fixture \u00b7 yaw \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_010_pose_yaw__048_hammer-068-none",
+     "label": "WM chose hammer :068 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_211_pose_face__043_phillips_screwdriver-014-none",
+     "label": "WM chose screwdriver :014 \u00b7 no fixture \u00b7 pose_face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "panel 5",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34t_106_face__033_spatula-087-none",
+     "label": "WM chose spatula :087 \u00b7 no fixture \u00b7 face \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_602_pos__048_hammer-068-none",
+     "label": "WM chose hammer :068 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_005_yaw__033_spatula-087-wall_px",
+     "label": "WM chose spatula :087 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_205_yaw__043_phillips_screwdriver-014-none",
+     "label": "WM chose screwdriver :014 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_200_pos__043_phillips_screwdriver-127-wall_my",
+     "label": "WM chose screwdriver :127 \u00b7 wall -y \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_501_pos__043_phillips_screwdriver-014-none",
+     "label": "WM chose screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_308_face__033_spatula-009-wall_my",
+     "label": "WM chose spatula :009 \u00b7 wall -y \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_005_yaw__048_hammer-068-none",
+     "label": "WM chose hammer :068 \u00b7 no fixture \u00b7 yaw \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_509_pose_yaw__043_phillips_screwdriver-127-none",
+     "label": "WM chose screwdriver :127 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "panel 6",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34t_002_pos__033_spatula-087-none",
+     "label": "WM chose spatula :087 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_109_pose_yaw__048_hammer-068-none",
+     "label": "WM chose hammer :068 \u00b7 no fixture \u00b7 pose_yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_001_pos__043_phillips_screwdriver-014-none",
+     "label": "WM chose screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_500_pos__025_mug-012-none",
+     "label": "WM chose mug :012 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_505_yaw__043_phillips_screwdriver-127-wall_px",
+     "label": "WM chose screwdriver :127 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_502_pos__043_phillips_screwdriver-014-none",
+     "label": "WM chose screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_011_pose_face__033_spatula-087-none",
+     "label": "WM chose spatula :087 \u00b7 no fixture \u00b7 pose_face \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_107_face__025_mug-037-none",
+     "label": "WM chose mug :037 \u00b7 no fixture \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_403_yaw__043_phillips_screwdriver-014-wall_px",
+     "label": "WM chose screwdriver :014 \u00b7 wall +x \u00b7 yaw \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "panel 7",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34t_111_pose_face__033_spatula-087-none",
+     "label": "WM chose spatula :087 \u00b7 no fixture \u00b7 pose_face \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_103_yaw__048_hammer-068-none",
+     "label": "WM chose hammer :068 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34u_509_pose_yaw__043_phillips_screwdriver-014-none",
+     "label": "WM chose screwdriver :014 \u00b7 no fixture \u00b7 pose_yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_504_yaw__025_mug-012-none",
+     "label": "WM chose mug :012 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_202_pos__043_phillips_screwdriver-014-none",
+     "label": "WM chose screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_600_pos__043_phillips_screwdriver-014-none",
+     "label": "WM chose screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_209_pose_yaw__033_spatula-087-none",
+     "label": "WM chose spatula :087 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_611_pose_face__025_mug-037-wall_my",
+     "label": "WM chose mug :037 \u00b7 wall -y \u00b7 pose_face \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_506_face__048_hammer-068-wall_my",
+     "label": "WM chose hammer :068 \u00b7 wall -y \u00b7 face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "panel 8",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34t_009_pose_yaw__033_spatula-087-none",
+     "label": "WM chose spatula :087 \u00b7 no fixture \u00b7 pose_yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_707_face__025_mug-037-none",
+     "label": "WM chose mug :037 \u00b7 no fixture \u00b7 face \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_204_yaw__043_phillips_screwdriver-014-none",
+     "label": "WM chose screwdriver :014 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_101_pos__043_phillips_screwdriver-014-none",
+     "label": "WM chose screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_603_yaw__043_phillips_screwdriver-014-wall_px",
+     "label": "WM chose screwdriver :014 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_601_pos__043_phillips_screwdriver-127-none",
+     "label": "WM chose screwdriver :127 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_006_face__043_phillips_screwdriver-014-wall_my",
+     "label": "WM chose screwdriver :014 \u00b7 wall -y \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_410_pose_yaw__025_mug-037-none",
+     "label": "WM chose mug :037 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_306_face__025_mug-037-wall_my",
+     "label": "WM chose mug :037 \u00b7 wall -y \u00b7 face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "panel 9",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34t_004_yaw__033_spatula-087-none",
+     "label": "WM chose spatula :087 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_201_pos__025_mug-037-none",
+     "label": "WM chose mug :037 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_303_yaw__048_hammer-123-none",
+     "label": "WM chose hammer :123 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_404_yaw__043_phillips_screwdriver-014-wall_my",
+     "label": "WM chose screwdriver :014 \u00b7 wall -y \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_300_pos__043_phillips_screwdriver-127-none",
+     "label": "WM chose screwdriver :127 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_700_pos__043_phillips_screwdriver-014-none",
+     "label": "WM chose screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_011_pose_face__043_phillips_screwdriver-127-wall_my",
+     "label": "WM chose screwdriver :127 \u00b7 wall -y \u00b7 pose_face \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_703_yaw__025_mug-037-none",
+     "label": "WM chose mug :037 \u00b7 no fixture \u00b7 yaw \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_711_pose_face__025_mug-037-none",
+     "label": "WM chose mug :037 \u00b7 no fixture \u00b7 pose_face \u00b7 failure"
+    }
+   ]
+  }
+ ]
+}

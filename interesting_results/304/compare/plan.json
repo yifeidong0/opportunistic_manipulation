@@ -1,0 +1,324 @@
+{
+ "name": "compare",
+ "out": "results/phase_3_4/videos/compare",
+ "title": "compare",
+ "rule": "rows = three different test tasks per slot; columns = universal fixed / geometry / WM on the same task (three different configurations); equal numbers of tasks where only the WM choice succeeds and where only the fixed choice succeeds come first, then other tasks",
+ "style": "slimforce",
+ "panels": [
+  {
+   "title": "universal fixed",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34t_110_pose_yaw__043_phillips_screwdriver-014-none",
+     "label": "universal fixed: screwdriver :014 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_411_pose_face__043_phillips_screwdriver-014-none",
+     "label": "universal fixed: screwdriver :014 \u00b7 no fixture \u00b7 pose_face \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_100_pos__043_phillips_screwdriver-014-none",
+     "label": "universal fixed: screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_106_face__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed: screwdriver :014 \u00b7 wall -y \u00b7 face \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_201_pos__043_phillips_screwdriver-014-none",
+     "label": "universal fixed: screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_205_yaw__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed: screwdriver :014 \u00b7 wall -y \u00b7 yaw \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "geometry selector",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34t_110_pose_yaw__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 pose_yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_411_pose_face__048_hammer-123-none",
+     "label": "geometry selector: hammer :123 \u00b7 no fixture \u00b7 pose_face \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_100_pos__033_spatula-087-wall_px",
+     "label": "geometry selector: spatula :087 \u00b7 wall +x \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_106_face__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 face \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_201_pos__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_205_yaw__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "WM selector (ours)",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34t_110_pose_yaw__025_mug-037-wall_px",
+     "label": "WM selector (ours): mug :037 \u00b7 wall +x \u00b7 pose_yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_411_pose_face__043_phillips_screwdriver-127-none",
+     "label": "WM selector (ours): screwdriver :127 \u00b7 no fixture \u00b7 pose_face \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_100_pos__025_mug-012-none",
+     "label": "WM selector (ours): mug :012 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_106_face__033_spatula-087-none",
+     "label": "WM selector (ours): spatula :087 \u00b7 no fixture \u00b7 face \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_201_pos__025_mug-037-none",
+     "label": "WM selector (ours): mug :037 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_205_yaw__043_phillips_screwdriver-014-none",
+     "label": "WM selector (ours): screwdriver :014 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "universal fixed",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34t_606_face__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed: screwdriver :014 \u00b7 wall -y \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_001_pos__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed: screwdriver :014 \u00b7 wall -y \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_102_pos__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed: screwdriver :014 \u00b7 wall -y \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_109_pose_yaw__043_phillips_screwdriver-014-none",
+     "label": "universal fixed: screwdriver :014 \u00b7 no fixture \u00b7 pose_yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_202_pos__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed: screwdriver :014 \u00b7 wall -y \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_207_face__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed: screwdriver :014 \u00b7 wall -y \u00b7 face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "geometry selector",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34t_606_face__025_mug-012-wall_px",
+     "label": "geometry selector: mug :012 \u00b7 wall +x \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_001_pos__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 pos \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_102_pos__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 pos \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_109_pose_yaw__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 pose_yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_202_pos__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 pos \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_207_face__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 face \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "WM selector (ours)",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34t_606_face__025_mug-037-none",
+     "label": "WM selector (ours): mug :037 \u00b7 no fixture \u00b7 face \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_001_pos__043_phillips_screwdriver-014-none",
+     "label": "WM selector (ours): screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_102_pos__043_phillips_screwdriver-127-none",
+     "label": "WM selector (ours): screwdriver :127 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_109_pose_yaw__048_hammer-068-none",
+     "label": "WM selector (ours): hammer :068 \u00b7 no fixture \u00b7 pose_yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_202_pos__043_phillips_screwdriver-014-none",
+     "label": "WM selector (ours): screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_207_face__043_phillips_screwdriver-014-none",
+     "label": "WM selector (ours): screwdriver :014 \u00b7 no fixture \u00b7 face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "universal fixed",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34t_203_yaw__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed: screwdriver :014 \u00b7 wall -y \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_005_yaw__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed: screwdriver :014 \u00b7 wall -y \u00b7 yaw \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_103_yaw__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed: screwdriver :014 \u00b7 wall -y \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_200_pos__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed: screwdriver :014 \u00b7 wall -y \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_204_yaw__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed: screwdriver :014 \u00b7 wall -y \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_208_face__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed: screwdriver :014 \u00b7 wall -y \u00b7 face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "geometry selector",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34t_203_yaw__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_005_yaw__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_103_yaw__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_200_pos__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_204_yaw__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 yaw \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_208_face__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "WM selector (ours)",
+   "episodes": [
+    {
+     "set": "test",
+     "id": "v34t_203_yaw__025_mug-037-none",
+     "label": "WM selector (ours): mug :037 \u00b7 no fixture \u00b7 yaw \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_005_yaw__048_hammer-068-none",
+     "label": "WM selector (ours): hammer :068 \u00b7 no fixture \u00b7 yaw \u00b7 failure"
+    },
+    {
+     "set": "test",
+     "id": "v34t_103_yaw__048_hammer-068-none",
+     "label": "WM selector (ours): hammer :068 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_200_pos__043_phillips_screwdriver-127-wall_my",
+     "label": "WM selector (ours): screwdriver :127 \u00b7 wall -y \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_204_yaw__043_phillips_screwdriver-014-none",
+     "label": "WM selector (ours): screwdriver :014 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "test",
+     "id": "v34t_208_face__043_phillips_screwdriver-014-none",
+     "label": "WM selector (ours): screwdriver :014 \u00b7 no fixture \u00b7 face \u00b7 failure"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,414 @@
+{
+ "name": "ranking",
+ "out": "results/phase_3_4/videos/ranking",
+ "title": "ranking",
+ "rule": "dev crossed matrix, informative tasks; panel k = k-th configuration by the frozen WM score J2+ar",
+ "style": "slimforce",
+ "panels": [
+  {
+   "title": "WM rank 1",
+   "episodes": [
+    {
+     "set": "dev",
+     "id": "v34d_01_yaw__033_spatula-087-none",
+     "label": "rank 1/24 \u00b7 spatula :087 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_03_pose_yaw__043_phillips_screwdriver-127-wall_my",
+     "label": "rank 1/16 \u00b7 screwdriver :127 \u00b7 wall -y \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_10_yaw__025_mug-037-none",
+     "label": "rank 1/24 \u00b7 mug :037 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_11_face__025_mug-037-none",
+     "label": "rank 1/24 \u00b7 mug :037 \u00b7 no fixture \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_12_pose_yaw__025_mug-037-none",
+     "label": "rank 1/24 \u00b7 mug :037 \u00b7 no fixture \u00b7 pose_yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_13_pos__048_hammer-068-none",
+     "label": "rank 1/16 \u00b7 hammer :068 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_20_face__043_phillips_screwdriver-014-wall_px",
+     "label": "rank 1/24 \u00b7 screwdriver :014 \u00b7 wall +x \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_22_pos__043_phillips_screwdriver-127-none",
+     "label": "rank 1/24 \u00b7 screwdriver :127 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "WM rank 2",
+   "episodes": [
+    {
+     "set": "dev",
+     "id": "v34d_01_yaw__025_mug-037-wall_px",
+     "label": "rank 2/24 \u00b7 mug :037 \u00b7 wall +x \u00b7 yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_03_pose_yaw__033_spatula-087-wall_my",
+     "label": "rank 2/16 \u00b7 spatula :087 \u00b7 wall -y \u00b7 pose_yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_10_yaw__043_phillips_screwdriver-014-wall_my",
+     "label": "rank 2/24 \u00b7 screwdriver :014 \u00b7 wall -y \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_11_face__033_spatula-009-none",
+     "label": "rank 2/24 \u00b7 spatula :009 \u00b7 no fixture \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_12_pose_yaw__043_phillips_screwdriver-127-wall_my",
+     "label": "rank 2/24 \u00b7 screwdriver :127 \u00b7 wall -y \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_13_pos__043_phillips_screwdriver-014-none",
+     "label": "rank 2/16 \u00b7 screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_20_face__043_phillips_screwdriver-127-none",
+     "label": "rank 2/24 \u00b7 screwdriver :127 \u00b7 no fixture \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_22_pos__043_phillips_screwdriver-127-wall_px",
+     "label": "rank 2/24 \u00b7 screwdriver :127 \u00b7 wall +x \u00b7 pos \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "WM rank 3",
+   "episodes": [
+    {
+     "set": "dev",
+     "id": "v34d_01_yaw__048_hammer-123-wall_my",
+     "label": "rank 3/24 \u00b7 hammer :123 \u00b7 wall -y \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_03_pose_yaw__025_mug-012-none",
+     "label": "rank 3/16 \u00b7 mug :012 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_10_yaw__043_phillips_screwdriver-014-wall_px",
+     "label": "rank 3/24 \u00b7 screwdriver :014 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_11_face__033_spatula-009-wall_px",
+     "label": "rank 3/24 \u00b7 spatula :009 \u00b7 wall +x \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_12_pose_yaw__025_mug-037-wall_px",
+     "label": "rank 3/24 \u00b7 mug :037 \u00b7 wall +x \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_13_pos__043_phillips_screwdriver-127-none",
+     "label": "rank 3/16 \u00b7 screwdriver :127 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_20_face__043_phillips_screwdriver-127-wall_my",
+     "label": "rank 3/24 \u00b7 screwdriver :127 \u00b7 wall -y \u00b7 face \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_22_pos__043_phillips_screwdriver-014-none",
+     "label": "rank 3/24 \u00b7 screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "WM rank 4",
+   "episodes": [
+    {
+     "set": "dev",
+     "id": "v34d_01_yaw__043_phillips_screwdriver-014-wall_px",
+     "label": "rank 4/24 \u00b7 screwdriver :014 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_03_pose_yaw__043_phillips_screwdriver-014-none",
+     "label": "rank 4/16 \u00b7 screwdriver :014 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_10_yaw__025_mug-037-wall_px",
+     "label": "rank 4/24 \u00b7 mug :037 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_11_face__043_phillips_screwdriver-014-none",
+     "label": "rank 4/24 \u00b7 screwdriver :014 \u00b7 no fixture \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_12_pose_yaw__043_phillips_screwdriver-127-none",
+     "label": "rank 4/24 \u00b7 screwdriver :127 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_13_pos__048_hammer-123-none",
+     "label": "rank 4/16 \u00b7 hammer :123 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_20_face__043_phillips_screwdriver-127-wall_px",
+     "label": "rank 4/24 \u00b7 screwdriver :127 \u00b7 wall +x \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_22_pos__025_mug-037-wall_px",
+     "label": "rank 4/24 \u00b7 mug :037 \u00b7 wall +x \u00b7 pos \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "WM rank 5",
+   "episodes": [
+    {
+     "set": "dev",
+     "id": "v34d_01_yaw__033_spatula-087-wall_my",
+     "label": "rank 5/24 \u00b7 spatula :087 \u00b7 wall -y \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_03_pose_yaw__043_phillips_screwdriver-014-wall_my",
+     "label": "rank 5/16 \u00b7 screwdriver :014 \u00b7 wall -y \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_10_yaw__025_mug-037-wall_my",
+     "label": "rank 5/24 \u00b7 mug :037 \u00b7 wall -y \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_11_face__033_spatula-009-wall_my",
+     "label": "rank 5/24 \u00b7 spatula :009 \u00b7 wall -y \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_12_pose_yaw__043_phillips_screwdriver-127-wall_px",
+     "label": "rank 5/24 \u00b7 screwdriver :127 \u00b7 wall +x \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_13_pos__025_mug-037-wall_my",
+     "label": "rank 5/16 \u00b7 mug :037 \u00b7 wall -y \u00b7 pos \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_20_face__043_phillips_screwdriver-014-none",
+     "label": "rank 5/24 \u00b7 screwdriver :014 \u00b7 no fixture \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_22_pos__048_hammer-068-none",
+     "label": "rank 5/24 \u00b7 hammer :068 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "WM rank 6",
+   "episodes": [
+    {
+     "set": "dev",
+     "id": "v34d_01_yaw__048_hammer-123-none",
+     "label": "rank 6/24 \u00b7 hammer :123 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_03_pose_yaw__048_hammer-068-wall_my",
+     "label": "rank 6/16 \u00b7 hammer :068 \u00b7 wall -y \u00b7 pose_yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_10_yaw__048_hammer-068-wall_px",
+     "label": "rank 6/24 \u00b7 hammer :068 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_11_face__043_phillips_screwdriver-014-wall_my",
+     "label": "rank 6/24 \u00b7 screwdriver :014 \u00b7 wall -y \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_12_pose_yaw__043_phillips_screwdriver-014-wall_px",
+     "label": "rank 6/24 \u00b7 screwdriver :014 \u00b7 wall +x \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_13_pos__043_phillips_screwdriver-127-wall_my",
+     "label": "rank 6/16 \u00b7 screwdriver :127 \u00b7 wall -y \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_20_face__043_phillips_screwdriver-014-wall_my",
+     "label": "rank 6/24 \u00b7 screwdriver :014 \u00b7 wall -y \u00b7 face \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_22_pos__025_mug-037-none",
+     "label": "rank 6/24 \u00b7 mug :037 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "WM rank 7",
+   "episodes": [
+    {
+     "set": "dev",
+     "id": "v34d_01_yaw__043_phillips_screwdriver-127-wall_px",
+     "label": "rank 7/24 \u00b7 screwdriver :127 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_03_pose_yaw__025_mug-037-none",
+     "label": "rank 7/16 \u00b7 mug :037 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_10_yaw__048_hammer-068-none",
+     "label": "rank 7/24 \u00b7 hammer :068 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_11_face__043_phillips_screwdriver-014-wall_px",
+     "label": "rank 7/24 \u00b7 screwdriver :014 \u00b7 wall +x \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_12_pose_yaw__043_phillips_screwdriver-014-none",
+     "label": "rank 7/24 \u00b7 screwdriver :014 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_13_pos__033_spatula-087-none",
+     "label": "rank 7/16 \u00b7 spatula :087 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_20_face__025_mug-037-wall_my",
+     "label": "rank 7/24 \u00b7 mug :037 \u00b7 wall -y \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_22_pos__043_phillips_screwdriver-014-wall_my",
+     "label": "rank 7/24 \u00b7 screwdriver :014 \u00b7 wall -y \u00b7 pos \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "WM rank 8",
+   "episodes": [
+    {
+     "set": "dev",
+     "id": "v34d_01_yaw__025_mug-012-none",
+     "label": "rank 8/24 \u00b7 mug :012 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_03_pose_yaw__033_spatula-087-none",
+     "label": "rank 8/16 \u00b7 spatula :087 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_10_yaw__025_mug-012-none",
+     "label": "rank 8/24 \u00b7 mug :012 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_11_face__025_mug-012-none",
+     "label": "rank 8/24 \u00b7 mug :012 \u00b7 no fixture \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_12_pose_yaw__033_spatula-087-none",
+     "label": "rank 8/24 \u00b7 spatula :087 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_13_pos__025_mug-037-none",
+     "label": "rank 8/16 \u00b7 mug :037 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_20_face__033_spatula-009-wall_my",
+     "label": "rank 8/24 \u00b7 spatula :009 \u00b7 wall -y \u00b7 face \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_22_pos__048_hammer-123-wall_my",
+     "label": "rank 8/24 \u00b7 hammer :123 \u00b7 wall -y \u00b7 pos \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "WM rank 9",
+   "episodes": [
+    {
+     "set": "dev",
+     "id": "v34d_01_yaw__043_phillips_screwdriver-127-none",
+     "label": "rank 9/24 \u00b7 screwdriver :127 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_03_pose_yaw__025_mug-012-wall_my",
+     "label": "rank 9/16 \u00b7 mug :012 \u00b7 wall -y \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_10_yaw__033_spatula-087-none",
+     "label": "rank 9/24 \u00b7 spatula :087 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_11_face__025_mug-012-wall_px",
+     "label": "rank 9/24 \u00b7 mug :012 \u00b7 wall +x \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_12_pose_yaw__048_hammer-068-none",
+     "label": "rank 9/24 \u00b7 hammer :068 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_13_pos__033_spatula-009-none",
+     "label": "rank 9/16 \u00b7 spatula :009 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_20_face__033_spatula-009-wall_px",
+     "label": "rank 9/24 \u00b7 spatula :009 \u00b7 wall +x \u00b7 face \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_22_pos__025_mug-012-wall_px",
+     "label": "rank 9/24 \u00b7 mug :012 \u00b7 wall +x \u00b7 pos \u00b7 failure"
+    }
+   ]
+  }
+ ]
+}

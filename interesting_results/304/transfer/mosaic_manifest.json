@@ -1,0 +1,198 @@
+{
+ "name": "transfer",
+ "title": "compare",
+ "rule": "rows = three different transfer tasks per slot (objects outside W32 training); columns = universal fixed / geometry / WM on the same task (three different configurations); no task where exactly one of fixed and WM succeeds exists among them, so rows are in task order",
+ "n_slots": 3,
+ "slot_ticks": [
+  464,
+  512,
+  282
+ ],
+ "encoded_s": 127.0,
+ "playback": "1.0x (original simulation speed)",
+ "separator_s": 0.4,
+ "blanks": 0,
+ "episodes": 27,
+ "panels": [
+  {
+   "title": "universal fixed",
+   "episodes": [
+    {
+     "set": "xfer",
+     "id": "v34x_00_pos__043_phillips_screwdriver-014-none",
+     "label": "universal fixed: screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "xfer",
+     "id": "v34x_11_pos__043_phillips_screwdriver-014-none",
+     "label": "universal fixed: screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "xfer",
+     "id": "v34x_23_yaw__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed: screwdriver :014 \u00b7 wall -y \u00b7 yaw \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "geometry selector",
+   "episodes": [
+    {
+     "set": "xfer",
+     "id": "v34x_00_pos__048_hammer-068-none",
+     "label": "geometry selector: hammer :068 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "xfer",
+     "id": "v34x_11_pos__048_hammer-123-none",
+     "label": "geometry selector: hammer :123 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "xfer",
+     "id": "v34x_23_yaw__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "WM selector (ours)",
+   "episodes": [
+    {
+     "set": "xfer",
+     "id": "v34x_00_pos__025_mug-037-none",
+     "label": "WM selector (ours): mug :037 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "xfer",
+     "id": "v34x_11_pos__043_phillips_screwdriver-127-none",
+     "label": "WM selector (ours): screwdriver :127 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "xfer",
+     "id": "v34x_23_yaw__025_mug-037-wall_my",
+     "label": "WM selector (ours): mug :037 \u00b7 wall -y \u00b7 yaw \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "universal fixed",
+   "episodes": [
+    {
+     "set": "xfer",
+     "id": "v34x_02_yaw__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed: screwdriver :014 \u00b7 wall -y \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "xfer",
+     "id": "v34x_15_pose_yaw__043_phillips_screwdriver-014-none",
+     "label": "universal fixed: screwdriver :014 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "xfer",
+     "id": "v34x_30_pos__043_phillips_screwdriver-014-none",
+     "label": "universal fixed: screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "geometry selector",
+   "episodes": [
+    {
+     "set": "xfer",
+     "id": "v34x_02_yaw__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "xfer",
+     "id": "v34x_15_pose_yaw__033_spatula-087-wall_px",
+     "label": "geometry selector: spatula :087 \u00b7 wall +x \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "xfer",
+     "id": "v34x_30_pos__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 pos \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "WM selector (ours)",
+   "episodes": [
+    {
+     "set": "xfer",
+     "id": "v34x_02_yaw__025_mug-037-wall_my",
+     "label": "WM selector (ours): mug :037 \u00b7 wall -y \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "xfer",
+     "id": "v34x_15_pose_yaw__025_mug-037-none",
+     "label": "WM selector (ours): mug :037 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "xfer",
+     "id": "v34x_30_pos__033_spatula-087-none",
+     "label": "WM selector (ours): spatula :087 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "universal fixed",
+   "episodes": [
+    {
+     "set": "xfer",
+     "id": "v34x_10_pos__043_phillips_screwdriver-014-none",
+     "label": "universal fixed: screwdriver :014 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "xfer",
+     "id": "v34x_22_yaw__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed: screwdriver :014 \u00b7 wall -y \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "xfer",
+     "id": "v34x_32_yaw__043_phillips_screwdriver-014-wall_my",
+     "label": "universal fixed: screwdriver :014 \u00b7 wall -y \u00b7 yaw \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "geometry selector",
+   "episodes": [
+    {
+     "set": "xfer",
+     "id": "v34x_10_pos__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "xfer",
+     "id": "v34x_22_yaw__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "xfer",
+     "id": "v34x_32_yaw__043_phillips_screwdriver-014-wall_px",
+     "label": "geometry selector: screwdriver :014 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "WM selector (ours)",
+   "episodes": [
+    {
+     "set": "xfer",
+     "id": "v34x_10_pos__025_mug-037-none",
+     "label": "WM selector (ours): mug :037 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    },
+    {
+     "set": "xfer",
+     "id": "v34x_22_yaw__033_spatula-087-wall_px",
+     "label": "WM selector (ours): spatula :087 \u00b7 wall +x \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "xfer",
+     "id": "v34x_32_yaw__043_phillips_screwdriver-127-none",
+     "label": "WM selector (ours): screwdriver :127 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    }
+   ]
+  }
+ ]
+}

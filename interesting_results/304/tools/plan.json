@@ -1,0 +1,189 @@
+{
+ "name": "tools",
+ "out": "results/phase_3_4/videos/tools",
+ "title": "tools",
+ "rule": "rows = three dev tasks per slot; columns = three different tools (each with its reference grasp, no fixture) on the same task, at least one success and one failure per row",
+ "style": "slimforce",
+ "panels": [
+  {
+   "title": "row 1 col 1",
+   "episodes": [
+    {
+     "set": "dev",
+     "id": "v34d_11_face__043_phillips_screwdriver-127-none",
+     "label": "screwdriver :127 \u00b7 no fixture \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_23_yaw__043_phillips_screwdriver-127-none",
+     "label": "screwdriver :127 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_51_face__043_phillips_screwdriver-127-none",
+     "label": "screwdriver :127 \u00b7 no fixture \u00b7 face \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "row 1 col 2",
+   "episodes": [
+    {
+     "set": "dev",
+     "id": "v34d_11_face__048_hammer-068-none",
+     "label": "hammer :068 \u00b7 no fixture \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_23_yaw__048_hammer-068-none",
+     "label": "hammer :068 \u00b7 no fixture \u00b7 yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_51_face__048_hammer-068-none",
+     "label": "hammer :068 \u00b7 no fixture \u00b7 face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "row 1 col 3",
+   "episodes": [
+    {
+     "set": "dev",
+     "id": "v34d_11_face__033_spatula-087-none",
+     "label": "spatula :087 \u00b7 no fixture \u00b7 face \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_23_yaw__033_spatula-087-none",
+     "label": "spatula :087 \u00b7 no fixture \u00b7 yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_51_face__033_spatula-087-none",
+     "label": "spatula :087 \u00b7 no fixture \u00b7 face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "row 2 col 1",
+   "episodes": [
+    {
+     "set": "dev",
+     "id": "v34d_12_pose_yaw__043_phillips_screwdriver-127-none",
+     "label": "screwdriver :127 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_41_yaw__048_hammer-068-none",
+     "label": "hammer :068 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_61_pose_yaw__043_phillips_screwdriver-127-none",
+     "label": "screwdriver :127 \u00b7 no fixture \u00b7 pose_yaw \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "row 2 col 2",
+   "episodes": [
+    {
+     "set": "dev",
+     "id": "v34d_12_pose_yaw__048_hammer-068-none",
+     "label": "hammer :068 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_41_yaw__033_spatula-087-none",
+     "label": "spatula :087 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_61_pose_yaw__048_hammer-068-none",
+     "label": "hammer :068 \u00b7 no fixture \u00b7 pose_yaw \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "row 2 col 3",
+   "episodes": [
+    {
+     "set": "dev",
+     "id": "v34d_12_pose_yaw__025_mug-037-none",
+     "label": "mug :037 \u00b7 no fixture \u00b7 pose_yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_41_yaw__025_mug-037-none",
+     "label": "mug :037 \u00b7 no fixture \u00b7 yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_61_pose_yaw__025_mug-037-none",
+     "label": "mug :037 \u00b7 no fixture \u00b7 pose_yaw \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "row 3 col 1",
+   "episodes": [
+    {
+     "set": "dev",
+     "id": "v34d_20_face__043_phillips_screwdriver-127-none",
+     "label": "screwdriver :127 \u00b7 no fixture \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_43_pose_yaw__043_phillips_screwdriver-127-none",
+     "label": "screwdriver :127 \u00b7 no fixture \u00b7 pose_yaw \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_62_pos__043_phillips_screwdriver-127-none",
+     "label": "screwdriver :127 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "row 3 col 2",
+   "episodes": [
+    {
+     "set": "dev",
+     "id": "v34d_20_face__048_hammer-068-none",
+     "label": "hammer :068 \u00b7 no fixture \u00b7 face \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_43_pose_yaw__048_hammer-068-none",
+     "label": "hammer :068 \u00b7 no fixture \u00b7 pose_yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_62_pos__033_spatula-087-none",
+     "label": "spatula :087 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    }
+   ]
+  },
+  {
+   "title": "row 3 col 3",
+   "episodes": [
+    {
+     "set": "dev",
+     "id": "v34d_20_face__033_spatula-087-none",
+     "label": "spatula :087 \u00b7 no fixture \u00b7 face \u00b7 failure"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_43_pose_yaw__033_spatula-087-none",
+     "label": "spatula :087 \u00b7 no fixture \u00b7 pose_yaw \u00b7 success"
+    },
+    {
+     "set": "dev",
+     "id": "v34d_62_pos__025_mug-037-none",
+     "label": "mug :037 \u00b7 no fixture \u00b7 pos \u00b7 success"
+    }
+   ]
+  }
+ ]
+}
