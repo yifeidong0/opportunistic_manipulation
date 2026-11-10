@@ -1,0 +1,112 @@
+{
+ "kind": "phase35_splits",
+ "frozen": "2026-11-10 12:27 CET",
+ "tools": {
+  "development_exposed": [
+   "ycb:043_phillips_screwdriver",
+   "ycb:048_hammer",
+   "ycb:033_spatula",
+   "ycb:031_spoon",
+   "ycb:030_fork",
+   "ycb:042_adjustable_wrench"
+  ],
+  "core_only": [
+   "ycb:004_sugar_box",
+   "ycb:005_tomato_soup_can",
+   "ycb:007_tuna_fish_can",
+   "ycb:011_banana",
+   "ycb:013_apple",
+   "ycb:026_sponge",
+   "ycb:032_knife",
+   "ycb:037_scissors",
+   "ycb:040_large_marker",
+   "ycb:044_flat_screwdriver",
+   "ycb:050_medium_clamp",
+   "ycb:051_large_clamp",
+   "ycb:055_baseball",
+   "ycb:056_tennis_ball",
+   "ycb:065-a_cups",
+   "ycb:072-b_toy_airplane"
+  ],
+  "catalog_only": [
+   "ycb:006_mustard_bottle",
+   "ycb:009_gelatin_box",
+   "ycb:010_potted_meat_can",
+   "ycb:012_strawberry",
+   "ycb:014_lemon",
+   "ycb:015_peach",
+   "ycb:016_pear",
+   "ycb:017_orange",
+   "ycb:018_plum",
+   "ycb:021_bleach_cleanser",
+   "ycb:022_windex_bottle",
+   "ycb:024_bowl",
+   "ycb:025_mug",
+   "ycb:028_skillet_lid",
+   "ycb:029_plate",
+   "ycb:035_power_drill",
+   "ycb:038_padlock",
+   "ycb:052_extra_large_clamp",
+   "ycb:054_softball",
+   "ycb:057_racquetball",
+   "ycb:058_golf_ball",
+   "ycb:065-b_cups",
+   "ycb:065-c_cups",
+   "ycb:072-c_toy_airplane",
+   "ycb:073-b_lego_duplo"
+  ]
+ },
+ "objects": {
+  "development_exposed": [
+   "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S",
+   "Wooden_ABC_123_Blocks_50_pack",
+   "008_pudding_box",
+   "Markings_Letter_Holder",
+   "BUNNY_RATTLE",
+   "Ecoforms_Plant_Container_QP_Turquoise"
+  ],
+  "core_only": [
+   "003_cracker_box",
+   "036_wood_block",
+   "061_foam_brick",
+   "071_nine_hole_peg_test",
+   "073-a_lego_duplo",
+   "073-e_lego_duplo",
+   "3D_Dollhouse_Sink",
+   "3D_Dollhouse_Swing",
+   "BlackBlack_Nintendo_3DSXL",
+   "COAST_GUARD_BOAT",
+   "Circo_Fish_Toothbrush_Holder_14995988",
+   "Crayola_Crayons_Washable_24_crayons",
+   "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI",
+   "Great_Dinos_Triceratops_Toy",
+   "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "Lego_Friends_Mia",
+   "Little_Big_Planet_3_Plush_Edition",
+   "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+   "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+   "Perricone_MD_Chia_Serum",
+   "Perricone_MD_Cold_Plasma_Body",
+   "Perricone_MD_No_Bronzer_Bronzer",
+   "SCHOOL_BUS",
+   "Schleich_African_Black_Rhino",
+   "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure",
+   "Thomas_Friends_Woodan_Railway_Henry",
+   "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3",
+   "Vtech_Roll_Learn_Turtle",
+   "Whey_Protein_Chocolate_12_Packets",
+   "Wrigley_Orbit_Mint_Variety_18_Count"
+  ],
+  "note": "all 36 objects were evaluation targets in Phases 2.8-2.11 and 15 of them in 3.2/3.3 play; none is pristine OOD. Phase 3.5 play uses only the 6 development objects."
+ },
+ "scenes": {
+  "core": "2.10b scenes, untouched by Phase 3.5 tuning",
+  "development": "2.10 v2 scenes (previously evaluated in Phase 2.10, never in 3.x training)"
+ },
+ "n": {
+  "core": 1039,
+  "smoke": 288,
+  "confirm": 105
+ },
+ "sha256": "16f33cd74f75538e1031001260777cca9e481b771e1c2d48d950e323749f8f8a"
+}
