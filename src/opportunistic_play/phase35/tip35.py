@@ -181,6 +181,9 @@ class Tip35:
         g = self.cfg.get("gate")
         if not g:
             return True
+        if g == "class":                                                             # geometry class of the task: push-tippable (0.8 H > d / mu) or blocker in the fall direction -> skill; else MPC only
+            Rc, p, com = self._pose(m); Vw = p + Rc.apply(self.V_b); z0 = Vw[:, 2].min(); H = float(Vw[:, 2].max() - z0); bottom = Vw[Vw[:, 2] < z0 + 0.006]; d = float((bottom @ self.u_dir).max() - com @ self.u_dir)
+            tippable = 0.8 * H > d / float(self.cfg.get("gate_mu", 0.6)); ok = tippable or (self.support is not None); self.events.append(dict(tick=self.tick, ev="gate", kind="class", tippable=bool(tippable), blocker=self.support is not None, ok=bool(ok))); return bool(ok)
         if g == "geo":
             from opportunistic_play.graph213.binning import support_and_tip_ease
             Rc, p, com = self._pose(m); ease, _ = support_and_tip_ease(p + Rc.apply(self.V_b), com); ok = (self.support is not None) or ease >= float(self.cfg.get("gate_ease", 1.0)); self.events.append(dict(tick=self.tick, ev="gate", kind="geo", ease=round(float(ease), 3), blocker=self.support is not None, ok=bool(ok))); return bool(ok)
@@ -267,8 +270,6 @@ class Tip35:
             if self.beta_roll is None:
                 return self._abort("unreachable_prepose")
         self.used_ticks = getattr(self, "used_ticks", 0) + 1
-        if self.used_ticks > c["skill_budget_ticks"] and self.stage not in ("RELEASE", "SETTLE"):
-            self.attempts = c["max_attempts"]; return self._abort("skill_budget_exhausted")
         self.t_stage += 1; st = self.stage; tp, tR = self._tcp(m); F = self._tool_force(m); src = f"tip35:{st}"
         if st == "NAVIGATE":
             rot_err = float(np.degrees(np.linalg.norm((self.R_hold * tR.inv()).as_rotvec())))
@@ -277,9 +278,7 @@ class Tip35:
                 z_safe = min(self.obj_top + self.tool_reach + 0.03, 0.36) if dxy < self.tool_reach + 0.02 else tp[2]   # phase 0: rise only when the turning tool could sweep the object (object within reach horizontally), capped at 0.36 m
                 if tp[2] < z_safe - 0.01 and self.t_stage <= 30:
                     a = delta_action(tp, tR, np.array([tp[0], tp[1], z_safe]), tR, float(self.u.jaw_cmd), gain=1.0); a[3:6] = 0.0; self.turn_hold = None; return [a], src
-                if getattr(self, "turn_hold", None) is None:
-                    self.turn_hold = self._clamp_ws(tp, mg=0.04)
-                a = delta_action(tp, tR, self.turn_hold, self.R_hold, float(self.u.jaw_cmd), gain=1.0); a[3:6] *= 0.5; return [a], src
+                a = delta_action(tp, tR, tp, self.R_hold, float(self.u.jaw_cmd), gain=1.0); a[:3] = 0.0; return [a], src
             w = self.wps[self.nav_i]; tool_err = float(np.linalg.norm((w + self.R_hold.apply(self.p_t_tcp)) - self._tool_pt(m))); self.nav_hist.append(self._tool_pt(m))
             if len(self.nav_hist) > 10 and tool_err > 0.02 and np.linalg.norm(self.nav_hist[-1] - self.nav_hist[-11]) < 0.003:       # the delta-pose controller's IK holds still: locally unreachable orientation
                 self.cand_i += 1; self.nav_hist = []
@@ -387,11 +386,11 @@ class Tip35:
         lagging = len(self.th_hist) > c["lag_ticks"] and (self.th_hist[-1] - self.th_hist[-1 - c["lag_ticks"]]) < c["lag_deg"]
         if self.open_loop:
             self.theta_des = min(self.theta_des + 0.8, self.ang_needed + 20.0)
-        elif lagging and (F > c["F_band_N"][0] or self.rot_ticks > 20):
+        elif lagging and F > c["F_band_N"][0]:
             self.stall += 1
             if self.stall % 5 == 0:                                              # the object lags under the current force: raise the force target (bounded) before declaring a stall
                 self.F_star = min(self.F_star + c["F_step_N"], c["F_max_N"]); self.events.append(dict(tick=self.tick, ev="force_up", F_star=self.F_star, tilt=round(th, 1), F=round(F, 1)))
-            if self.stall > c["stall_ticks"] and (self.F_star >= c["F_max_N"] or F < c["F_band_N"][0]):
+            if self.stall > c["stall_ticks"] and self.F_star >= c["F_max_N"]:
                 return self._recover_contact(m, src, kind="stall")
         else:
             self.stall = 0; self.theta_des = max(self.theta_des, min(th + c["lead_deg"], th + c["lead_deg"]))

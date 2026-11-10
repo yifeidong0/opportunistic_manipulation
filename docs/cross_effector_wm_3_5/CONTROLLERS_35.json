@@ -254,5 +254,76 @@
    "max_attempts": 2,
    "min_ticks_left": 150
   }
+ },
+ "t35c": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": "tip35",
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "desc": "DEV: class-gated skill-first: tip35 (iteration-4 parameters) runs first only when the task is push-tippable by geometry (0.8 H > d/mu) or a blocker lies in the fall direction; otherwise the a1f MPC alone",
+  "skill_cfg": {
+   "gate": "class",
+   "max_attempts": 2,
+   "min_ticks_left": 150
+  }
+ },
+ "w35gb": {
+  "policy": "wm",
+  "wm": "results/phase_3_5/models/w35_GB",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": null,
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "desc": "DEV: a1f planner with the world model W35gb (GeomWM31 architecture trained from scratch on the GB rigid-tool play) instead of W32"
  }
 }
