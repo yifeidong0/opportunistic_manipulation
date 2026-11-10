@@ -1,6 +1,6 @@
 # Phase 3.5 results
 
-Generated 2026-11-10 19:31 CET by `scripts/v35/analyze35.py` from immutable records under `results/phase_3_5/`. Counts with denominators; paired exact McNemar tests; Wilson 95 % intervals. Pending work is marked.
+Generated 2026-11-10 20:10 CET by `scripts/v35/analyze35.py` from immutable records under `results/phase_3_5/`. Counts with denominators; paired exact McNemar tests; Wilson 95 % intervals. Pending work is marked.
 
 ## 1. Broad core (Phase 2.10b suite, 1,039 trials, rigid attachment)
 
@@ -417,21 +417,21 @@ Generated 2026-11-10 19:31 CET by `scripts/v35/analyze35.py` from immutable reco
 
 | arm | success (completed tasks) | 95 % CI | status | init collisions (counted as failures) | distinct configurations |
 |---|---|---|---|---|---|
-| fixed | 72/117 = 61.5 % | [52.5, 69.9] | 922 pending | 4 | 1 |
-| random | 62/116 = 53.4 % | [44.4, 62.3] | 923 pending | 0 | 170 |
-| geo | 54/117 = 46.2 % | [37.4, 55.2] | 922 pending | 0 | 1 |
-| TG | 64/117 = 54.7 % | [45.7, 63.4] | 922 pending | 0 | 15 |
-| T | 0/0 | [0.0, 0.0] | 1039 pending | 0 | 3 |
-| G | 8/22 = 36.4 % | [19.7, 57.0] | 1017 pending | 1 | 3 |
-| catfix | 0/0 | [0.0, 0.0] | 1039 pending | 0 | 4 |
+| fixed | 141/212 = 66.5 % | [59.9, 72.5] | 827 pending | 4 | 1 |
+| random | 123/212 = 58.0 % | [51.3, 64.5] | 827 pending | 0 | 170 |
+| geo | 107/214 = 50.0 % | [43.4, 56.6] | 825 pending | 0 | 1 |
+| TG | 122/214 = 57.0 % | [50.3, 63.5] | 825 pending | 0 | 15 |
+| T | 1/1 = 100.0 % | [20.7, 100.0] | 1038 pending | 0 | 3 |
+| G | 13/32 = 40.6 % | [25.5, 57.7] | 1007 pending | 1 | 3 |
+| catfix | 1/1 = 100.0 % | [20.7, 100.0] | 1038 pending | 0 | 4 |
 
-- paired TG vs fixed on 117 common tasks: 64/117 = 54.7 % vs 72/117 = 61.5 %, Δ -6.8 pp, discordant 7/15, exact McNemar p = 0.134
-- paired TG vs geo on 117 common tasks: 64/117 = 54.7 % vs 54/117 = 46.2 %, Δ +8.5 pp, discordant 19/9, exact McNemar p = 0.087
-- paired TG vs random on 116 common tasks: 63/116 = 54.3 % vs 62/116 = 53.4 %, Δ +0.9 pp, discordant 13/12, exact McNemar p = 1.000
-- paired geo vs fixed on 117 common tasks: 54/117 = 46.2 % vs 72/117 = 61.5 %, Δ -15.4 pp, discordant 7/25, exact McNemar p = 0.002
-- paired random vs fixed on 116 common tasks: 62/116 = 53.4 % vs 72/116 = 62.1 %, Δ -8.6 pp, discordant 6/16, exact McNemar p = 0.052
+- paired TG vs fixed on 212 common tasks: 122/212 = 57.5 % vs 141/212 = 66.5 %, Δ -9.0 pp, discordant 12/31, exact McNemar p = 0.005
+- paired TG vs geo on 214 common tasks: 122/214 = 57.0 % vs 107/214 = 50.0 %, Δ +7.0 pp, discordant 31/16, exact McNemar p = 0.040
+- paired TG vs random on 212 common tasks: 122/212 = 57.5 % vs 123/212 = 58.0 %, Δ -0.5 pp, discordant 23/24, exact McNemar p = 1.000
+- paired geo vs fixed on 212 common tasks: 107/212 = 50.5 % vs 141/212 = 66.5 %, Δ -16.0 pp, discordant 13/47, exact McNemar p = 0.000
+- paired random vs fixed on 212 common tasks: 123/212 = 58.0 % vs 141/212 = 66.5 %, Δ -8.5 pp, discordant 13/31, exact McNemar p = 0.010
 
-**Holm correction over H1 (core, t35 vs a1f) and H2 (selection, TG vs fixed):** adjusted p = 0.066 (H1), 0.134 (H2).
+**Holm correction over H1 (core, t35 vs a1f) and H2 (selection, TG vs fixed):** adjusted p = 0.033 (H1), 0.011 (H2).
 
 
 ## 5. World models on the same held-out set (96345 ticks, 42247 contact ticks; hash-defined 20 % validation episodes of the U+G+GB play, never in any W35 training; free-running rollouts, rotation deg / COM position cm; smaller is better)
