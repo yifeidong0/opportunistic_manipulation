@@ -1,6 +1,6 @@
 # Phase 3.5 results
 
-Generated 2026-11-10 18:33 CET by `scripts/v35/analyze35.py` from immutable records under `results/phase_3_5/`. Counts with denominators; paired exact McNemar tests; Wilson 95 % intervals. Pending work is marked.
+Generated 2026-11-10 18:35 CET by `scripts/v35/analyze35.py` from immutable records under `results/phase_3_5/`. Counts with denominators; paired exact McNemar tests; Wilson 95 % intervals. Pending work is marked.
 
 ## 1. Broad core (Phase 2.10b suite, 1,039 trials, rigid attachment)
 
@@ -8,7 +8,7 @@ Generated 2026-11-10 18:33 CET by `scripts/v35/analyze35.py` from immutable reco
 |---|---|---|---|---|---|---|
 | a1f | 548/1039 = 52.7 % | [49.7, 55.8] | 0 pending | 119 | 46 | [(None, 840), ('cube_lost', 110), ('tcp_out_of_workspace', 83), ('unsafe_force', 6)] |
 | t35 | 531/1039 = 51.1 % | [48.1, 54.1] | 0 pending | 118 | 44 | [(None, 836), ('tcp_out_of_workspace', 101), ('cube_lost', 94), ('unsafe_force', 8)] |
-| t35b | 3/29 = 10.3 % | [3.6, 26.4] | 1010 pending | 2 | 3 | [(None, 20), ('tcp_out_of_workspace', 6), ('cube_lost', 3)] |
+| t35b | 6/45 = 13.3 % | [6.3, 26.2] | 379 pending of the 424-trial engaged subset (post-hoc variant; identical to t35 elsewhere) | 3 | 3 | [(None, 34), ('tcp_out_of_workspace', 7), ('cube_lost', 4)] |
 
 
 **a1f by stratum / fixture** (n so far):
@@ -125,10 +125,28 @@ Generated 2026-11-10 18:33 CET by `scripts/v35/analyze35.py` from immutable reco
 | no contact | 2 |
 
 
+**t35b face-change failure taxonomy** (26 failed of 29 face trials so far):
+| bucket | count |
+|---|---|
+| tipped, wrong face / not settled | 5 |
+| no tip (< 20 deg) | 5 |
+| partial tilt 20-60 deg | 4 |
+| tcp_out_of_workspace | 4 |
+| tipped and fell back | 3 |
+| object lost | 3 |
+| invalid start | 2 |
+
+
 **Paired t35 vs a1f (core, 1039 common trials):** t35 531/1039 = 51.1 % vs a1f 548/1039 = 52.7 %; Δ -1.6 pp; discordant 20/37; exact McNemar p = 0.033.
 
 
-**Paired t35b vs a1f (core, 29 common trials):** t35b 3/29 = 10.3 % vs a1f 6/29 = 20.7 %; Δ -10.3 pp; discordant 0/3; exact McNemar p = 0.250.
+**Paired t35b vs a1f (core, 45 common trials):** t35b 6/45 = 13.3 % vs a1f 9/45 = 20.0 %; Δ -6.7 pp; discordant 2/5; exact McNemar p = 0.453.
+
+
+**Post-hoc t35b vs t35 on the engaged subset (45 of 424 trials done; the core is previously evaluated for this variant):** t35b 6/45 = 13.3 % vs t35 4/45 = 8.9 %; Δ +4.4 pp; discordant 2/0; exact McNemar p = 0.500.
+
+
+**Post-hoc t35b vs a1f on the engaged subset (45 of 424 trials done; the core is previously evaluated for this variant):** t35b 6/45 = 13.3 % vs a1f 9/45 = 20.0 %; Δ -6.7 pp; discordant 2/5; exact McNemar p = 0.453.
 
 
 ## 2. Smoke matrix (6 tools × 4 grasps × 6 development objects × {none, fixture} = 288 cells; development-exposed scenes)
@@ -352,21 +370,21 @@ Generated 2026-11-10 18:33 CET by `scripts/v35/analyze35.py` from immutable reco
 
 | arm | success (completed tasks) | 95 % CI | status | init collisions (counted as failures) | distinct configurations |
 |---|---|---|---|---|---|
-| fixed | 58/93 = 62.4 % | [52.2, 71.5] | 946 pending | 3 | 1 |
-| random | 52/93 = 55.9 % | [45.8, 65.6] | 946 pending | 0 | 170 |
-| geo | 42/94 = 44.7 % | [35.0, 54.7] | 945 pending | 0 | 1 |
-| TG | 54/94 = 57.4 % | [47.4, 67.0] | 945 pending | 0 | 15 |
+| fixed | 60/95 = 63.2 % | [53.1, 72.2] | 944 pending | 3 | 1 |
+| random | 53/94 = 56.4 % | [46.3, 66.0] | 945 pending | 0 | 170 |
+| geo | 42/95 = 44.2 % | [34.6, 54.2] | 944 pending | 0 | 1 |
+| TG | 54/95 = 56.8 % | [46.8, 66.3] | 944 pending | 0 | 15 |
 | T | 0/0 | [0.0, 0.0] | 1039 pending | 0 | 3 |
 | G | 5/15 = 33.3 % | [15.2, 58.3] | 1024 pending | 1 | 3 |
 | catfix | 0/0 | [0.0, 0.0] | 1039 pending | 0 | 4 |
 
-- paired TG vs fixed on 93 common tasks: 53/93 = 57.0 % vs 58/93 = 62.4 %, Δ -5.4 pp, discordant 5/10, exact McNemar p = 0.302
-- paired TG vs geo on 94 common tasks: 54/94 = 57.4 % vs 42/94 = 44.7 %, Δ +12.8 pp, discordant 15/3, exact McNemar p = 0.008
-- paired TG vs random on 93 common tasks: 53/93 = 57.0 % vs 52/93 = 55.9 %, Δ +1.1 pp, discordant 10/9, exact McNemar p = 1.000
-- paired geo vs fixed on 93 common tasks: 41/93 = 44.1 % vs 58/93 = 62.4 %, Δ -18.3 pp, discordant 3/20, exact McNemar p = 0.000
-- paired random vs fixed on 93 common tasks: 52/93 = 55.9 % vs 58/93 = 62.4 %, Δ -6.5 pp, discordant 6/12, exact McNemar p = 0.238
+- paired TG vs fixed on 95 common tasks: 54/95 = 56.8 % vs 60/95 = 63.2 %, Δ -6.3 pp, discordant 5/11, exact McNemar p = 0.210
+- paired TG vs geo on 95 common tasks: 54/95 = 56.8 % vs 42/95 = 44.2 %, Δ +12.6 pp, discordant 15/3, exact McNemar p = 0.008
+- paired TG vs random on 94 common tasks: 54/94 = 57.4 % vs 53/94 = 56.4 %, Δ +1.1 pp, discordant 10/9, exact McNemar p = 1.000
+- paired geo vs fixed on 95 common tasks: 42/95 = 44.2 % vs 60/95 = 63.2 %, Δ -18.9 pp, discordant 3/21, exact McNemar p = 0.000
+- paired random vs fixed on 94 common tasks: 53/94 = 56.4 % vs 59/94 = 62.8 %, Δ -6.4 pp, discordant 6/12, exact McNemar p = 0.238
 
-**Holm correction over H1 (core, t35 vs a1f) and H2 (selection, TG vs fixed):** adjusted p = 0.066 (H1), 0.302 (H2).
+**Holm correction over H1 (core, t35 vs a1f) and H2 (selection, TG vs fixed):** adjusted p = 0.066 (H1), 0.210 (H2).
 
 
 ## 5. World models on the same held-out set (96345 ticks, 42247 contact ticks; hash-defined 20 % validation episodes of the U+G+GB play, never in any W35 training; free-running rollouts, rotation deg / COM position cm; smaller is better)

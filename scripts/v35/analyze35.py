@@ -96,10 +96,14 @@ def main():
     # ---- core
     md.append("## 1. Broad core (Phase 2.10b suite, 1,039 trials, rigid attachment)\n")
     ctrls = sorted(p.name for p in (E / "core").glob("*") if p.is_dir()); core = {c: load(E / "core" / c) for c in ctrls}
+    sub_f = OUT / "core_t35_engaged_ids.txt"; SUBSET = {"t35b": set(sub_f.read_text().split())} if sub_f.exists() else {}      # post-hoc t35b runs only the core trials where the frozen t35 skill engaged (class gate open)
     rows = []
     for c in ctrls:
         R = {k: v for k, v in core[c].items() if k in set(core_ids)}; n = len(R); k = sum(int(r["success"]) for r in R.values()); inv = sum(int(bool(r.get("invalid_start"))) for r in R.values()); drift = sum(int(bool(r.get("mount_drift_flag"))) for r in R.values())
-        lo, hi = wilson(k, n); rows.append([c, pct(k, n), f"[{100 * lo:.1f}, {100 * hi:.1f}]", f"{len(core_ids) - n} pending", inv, drift, Counter(r.get("reason") for r in R.values()).most_common(4)])
+        lo, hi = wilson(k, n); status = f"{len(core_ids) - n} pending"
+        if c in SUBSET:
+            status = f"{len(SUBSET[c]) - n} pending of the {len(SUBSET[c])}-trial engaged subset (post-hoc variant; identical to t35 elsewhere)"
+        rows.append([c, pct(k, n), f"[{100 * lo:.1f}, {100 * hi:.1f}]", status, inv, drift, Counter(r.get("reason") for r in R.values()).most_common(4)])
     md.append(md_table(["controller", "success", "95 % CI", "status", "invalid starts", "mount drift > 2 mm/2°", "end reasons"], rows))
     S["core"] = {c: dict(n=len(core[c]), k=sum(int(r["success"]) for r in core[c].values())) for c in ctrls}
     for c in ctrls:
@@ -125,13 +129,21 @@ def main():
             if c == "a1f":
                 continue
             P = paired(core[c], core["a1f"]); md.append(f"\n**Paired {c} vs a1f (core, {P['n']} common trials):** {c} {pct(P['a'], P['n'])} vs a1f {pct(P['b'], P['n'])}; Δ {P['diff_pp']:+.1f} pp; discordant {P['d10']}/{P['d01']}; exact McNemar p = {P['p']:.3f}.\n"); S[f"core_paired_{c}"] = P
+    for c, ids in SUBSET.items():
+        if c in core and "t35" in core and "a1f" in core:
+            R = {k: v for k, v in core[c].items() if k in ids}
+            for base in ("t35", "a1f"):
+                P = paired(R, core[base]); md.append(f"\n**Post-hoc {c} vs {base} on the engaged subset ({P['n']} of {len(ids)} trials done; the core is previously evaluated for this variant):** {c} {pct(P['a'], P['n'])} vs {base} {pct(P['b'], P['n'])}; Δ {P['diff_pp']:+.1f} pp; discordant {P['d10']}/{P['d01']}; exact McNemar p = {P['p']:.3f}.\n"); S[f"core_subset_{c}_vs_{base}"] = P
+            if len(R) == len(ids):
+                full = {k: (R[k] if k in R else v) for k, v in core["t35"].items()}; kf = sum(int(r["success"]) for r in full.values()); P = paired(full, core["a1f"])
+                md.append(f"\n**Implied full-core {c} (subset re-run + t35 records elsewhere, post-hoc):** {pct(kf, len(full))} vs a1f {pct(P['b'], P['n'])}; Δ {P['diff_pp']:+.1f} pp; discordant {P['d10']}/{P['d01']}; p = {P['p']:.3f}.\n"); S[f"core_implied_{c}"] = dict(k=kf, n=len(full), paired=P)
     # ---- smoke
     md.append("\n## 2. Smoke matrix (6 tools × 4 grasps × 6 development objects × {none, fixture} = 288 cells; development-exposed scenes)\n")
     sctrls = sorted(p.name for p in (E / "smoke").glob("*") if p.is_dir()); smoke = {c: {k: v for k, v in load(E / "smoke" / c).items() if k in set(smoke_ids)} for c in sctrls}
     rows = []
     for c in sctrls:
         R = smoke[c]; n = len(R); k = sum(int(r["success"]) for r in R.values()); lo, hi = wilson(k, n); inv = sum(int(bool(r.get("init_status") == "init_collision")) for r in R.values())
-        rows.append([c, pct(k, n), f"[{100 * lo:.1f}, {100 * hi:.1f}]", f"{288 - n} pending", inv])
+        rows.append([c, pct(k, n), f"[{100 * lo:.1f}, {100 * hi:.1f}]", (f"{288 - n} pending" if c != "t35b" else f"{75 - n} pending of the 75 face cells (dev validation of the post-hoc variant)"), inv])
     md.append(md_table(["controller", "success", "95 % CI", "status", "init collisions"], rows)); S["smoke"] = {c: dict(n=len(smoke[c]), k=sum(int(r["success"]) for r in smoke[c].values())) for c in sctrls}
     if "a1f" in smoke:
         for c in sctrls:
