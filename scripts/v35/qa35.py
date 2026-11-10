@@ -44,7 +44,8 @@ for name in names:
         if "first" in (M.get("rule") or "") and "successes" in (M.get("rule") or ""):
             oks = [json.load(open(f"results/phase_3_5/eval/{e['set']}/{e['ctrl']}/{e['id']}.json"))["success"] for e in eps]; k = sum(oks)
             check(all(oks[:k]) and not any(oks[k:]), f"{name} panel {pi}: success-first order violated {oks}")
-    ids = [e["id"] for P in M["panels"] for e in P["episodes"]]
+    ids = [(e["set"], e["ctrl"], e["id"]) for P in M["panels"] for e in P["episodes"]]
+    # an episode = one record (set, controller, trial); the compare mosaic shows the same trial under different controllers by design
     check(len(ids) == len(set(ids)), f"{name}: an episode appears in two slots/panels")
 print(f"QA {n - len(bad)}/{n} checks passed ({', '.join(names)})")
 for b in bad:
