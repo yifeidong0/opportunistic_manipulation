@@ -24,7 +24,7 @@ from opportunistic_play.envs.robot_controller import delta_action, POS_STEP, WOR
 
 CFG = dict(face_deg=25.0, support_cone_deg=45.0, support_dist_m=0.30, contact_hfrac=0.80, pre_offset_m=0.030, above_m=0.10, seek_step=0.15, seek_max_ticks=45, seek_max_m=0.10,
            F_target_N=5.0, F_max_N=25.0, F_step_N=2.0, F_band_N=(2.0, 12.0), F_abort_N=60.0, drive_step=0.25, drive_max_ticks=80, drive_max_m=0.30, support_dwell=3, lead_deg=8.0, rot_step=0.25, rot_max_ticks=200, lag_ticks=8, lag_deg=0.4, stall_ticks=25,
-           delta_gain_m_per_N=0.0008, delta_min=-0.006, delta_max=0.035, loss_ticks=4, max_recover=2, release_margin_m=0.0, balance_stuck_ticks=20, release_ticks=8, settle_ticks=18, nav_max_ticks=70, max_attempts=2, min_ticks_left=150, pivot_slip_warn_m=0.01, slide_abort_m=0.05)
+           delta_gain_m_per_N=0.0008, delta_min=-0.006, delta_max=0.035, loss_ticks=4, max_recover=2, release_margin_m=0.0, balance_stuck_ticks=20, release_ticks=8, settle_ticks=18, nav_max_ticks=70, max_attempts=2, min_ticks_left=150, skill_budget_ticks=260, pivot_slip_warn_m=0.01, slide_abort_m=0.05)
 
 
 def _unit(v):
@@ -228,6 +228,8 @@ class Tip35:
         if self.done or self.stage == "DONE":
             return None, None
         if self.stage == "IDLE":
+            if getattr(self, "used_ticks", 0) >= c["skill_budget_ticks"]:
+                return None, None
             if tick < int(c.get("start_after", 0)):                                 # fallback mode: the MPC runs first; the skill starts only after start_after ticks if a face change is still needed
                 return None, None
             need = self.needs_face_change(m)
@@ -244,7 +246,7 @@ class Tip35:
                 self.events.append(dict(tick=tick, ev="drive_only_no_blocker")); self.attempts = c["max_attempts"]; self._set("DONE"); return None, None
             if self.attempts == 0 and not self._gate_ok(m):
                 self.events.append(dict(tick=tick, ev="gate_closed", gate=self.cfg.get("gate"))); self.attempts = c["max_attempts"]; self._set("DONE"); return None, None
-            self.attempts += 1; self.recover = 0; self.tilt_peak = 0.0; self.piv_slip = 0.0; self.delta = 0.0; self.theta_des = 0.0; self.th_hist = []; self.stall = 0; self.rot_ticks = 0
+            self.attempts += 1; self.recover = 0; self.tilt_peak = 0.0; self.piv_slip = 0.0; self.delta = 0.0; self.theta_des = 0.0; self.th_hist = []; self.stall = 0; self.rot_ticks = 0; self.turn_hold = None
             self._set("NAVIGATE"); self.nav_i = 0
             x_pre = self.p_c0 - self.u_dir * c["pre_offset_m"]; self.wps = [self._clamp_ws(self._tcp_for_tool_point(x_pre + [0, 0, c["above_m"]])), self._clamp_ws(self._tcp_for_tool_point(x_pre))]
             self.events.append(dict(tick=tick, ev="hold_orientation", rotvec_deg=np.degrees((self.R_hold * self._tcp(m)[1].inv()).as_rotvec()).round(1).tolist(), tool_reach=round(self.tool_reach, 3), wps=[w.round(3).tolist() for w in self.wps]))
@@ -264,14 +266,20 @@ class Tip35:
             x_pre = self.p_c0 - self.u_dir * c["pre_offset_m"]; self.wps = [self._tcp_for_tool_point(x_pre + [0, 0, c["above_m"]]), self._tcp_for_tool_point(x_pre)]
             if self.beta_roll is None:
                 return self._abort("unreachable_prepose")
+        self.used_ticks = getattr(self, "used_ticks", 0) + 1
+        if self.used_ticks > c["skill_budget_ticks"] and self.stage not in ("RELEASE", "SETTLE"):
+            self.attempts = c["max_attempts"]; return self._abort("skill_budget_exhausted")
         self.t_stage += 1; st = self.stage; tp, tR = self._tcp(m); F = self._tool_force(m); src = f"tip35:{st}"
         if st == "NAVIGATE":
             rot_err = float(np.degrees(np.linalg.norm((self.R_hold * tR.inv()).as_rotvec())))
             if self.nav_i == 0 and rot_err > 8.0 and self.t_stage <= 60:
-                z_safe = min(self.obj_top + self.tool_reach + 0.03, WORKSPACE["z"][1] - 0.03)   # phase 0: rise (inside the TCP workspace) until any orientation keeps the tool above the object, then turn in place
+                Rc_, p_, _ = self._pose(m); Vw_ = p_ + Rc_.apply(self.V_b); dxy = float(np.min(np.linalg.norm((Vw_ - tp)[:, :2], axis=1)))
+                z_safe = min(self.obj_top + self.tool_reach + 0.03, 0.36) if dxy < self.tool_reach + 0.02 else tp[2]   # phase 0: rise only when the turning tool could sweep the object (object within reach horizontally), capped at 0.36 m
                 if tp[2] < z_safe - 0.01 and self.t_stage <= 30:
-                    a = delta_action(tp, tR, np.array([tp[0], tp[1], z_safe]), tR, float(self.u.jaw_cmd), gain=1.0); a[3:6] = 0.0; return [a], src
-                a = delta_action(tp, tR, tp, self.R_hold, float(self.u.jaw_cmd), gain=1.0); a[:3] = 0.0; return [a], src
+                    a = delta_action(tp, tR, np.array([tp[0], tp[1], z_safe]), tR, float(self.u.jaw_cmd), gain=1.0); a[3:6] = 0.0; self.turn_hold = None; return [a], src
+                if getattr(self, "turn_hold", None) is None:
+                    self.turn_hold = self._clamp_ws(tp, mg=0.04)
+                a = delta_action(tp, tR, self.turn_hold, self.R_hold, float(self.u.jaw_cmd), gain=1.0); a[3:6] *= 0.5; return [a], src
             w = self.wps[self.nav_i]; tool_err = float(np.linalg.norm((w + self.R_hold.apply(self.p_t_tcp)) - self._tool_pt(m))); self.nav_hist.append(self._tool_pt(m))
             if len(self.nav_hist) > 10 and tool_err > 0.02 and np.linalg.norm(self.nav_hist[-1] - self.nav_hist[-11]) < 0.003:       # the delta-pose controller's IK holds still: locally unreachable orientation
                 self.cand_i += 1; self.nav_hist = []
@@ -379,11 +387,11 @@ class Tip35:
         lagging = len(self.th_hist) > c["lag_ticks"] and (self.th_hist[-1] - self.th_hist[-1 - c["lag_ticks"]]) < c["lag_deg"]
         if self.open_loop:
             self.theta_des = min(self.theta_des + 0.8, self.ang_needed + 20.0)
-        elif lagging and F > c["F_band_N"][0]:
+        elif lagging and (F > c["F_band_N"][0] or self.rot_ticks > 20):
             self.stall += 1
             if self.stall % 5 == 0:                                              # the object lags under the current force: raise the force target (bounded) before declaring a stall
                 self.F_star = min(self.F_star + c["F_step_N"], c["F_max_N"]); self.events.append(dict(tick=self.tick, ev="force_up", F_star=self.F_star, tilt=round(th, 1), F=round(F, 1)))
-            if self.stall > c["stall_ticks"] and self.F_star >= c["F_max_N"]:
+            if self.stall > c["stall_ticks"] and (self.F_star >= c["F_max_N"] or F < c["F_band_N"][0]):
                 return self._recover_contact(m, src, kind="stall")
         else:
             self.stall = 0; self.theta_des = max(self.theta_des, min(th + c["lead_deg"], th + c["lead_deg"]))
@@ -403,7 +411,9 @@ class Tip35:
         tp, _ = self._tcp(m); return [self._act_toward(m, tp - self.u_dir * 0.015 + [0, 0, 0.005], 0.5)], src
 
     def _abort(self, reason):
-        self.events.append(dict(tick=self.tick, ev="abort", reason=reason, stage=self.stage)); self.outcome = dict(ok=False, reason=reason, tilt_peak=round(self.tilt_peak, 1)); self._set("DONE" if self.attempts >= self.cfg["max_attempts"] else "IDLE"); return None, None
+        self.events.append(dict(tick=self.tick, ev="abort", reason=reason, stage=self.stage)); self.outcome = dict(ok=False, reason=reason, tilt_peak=round(self.tilt_peak, 1))
+        final = self.attempts >= self.cfg["max_attempts"] or reason in ("rotate_timeout", "stalled_unrecovered") or getattr(self, "used_ticks", 0) >= self.cfg["skill_budget_ticks"]   # no second attempt after a stall: hand the remaining budget to the MPC
+        self._set("DONE" if final else "IDLE"); return None, None
 
     def _finish(self, m, src):
         Rc, p, com = self._pose(m); g0 = self.theta0.inv().apply([0, 0, -1.0]); g1 = Rc.inv().apply([0, 0, -1.0]); changed = float(np.degrees(np.arccos(np.clip(g0 @ g1, -1, 1)))) > 25.0
