@@ -98,11 +98,11 @@ def main():
                 if not valid(r) or not ev:
                     continue
                 kinds = {e.get("ev") for e in ev}; stages = [e.get("stage") for e in ev if e.get("ev") == "stage"]
-                cls = "complete" if ("RELEASE" in stages and "SETTLE" in stages) else "recovered" if ("recover" in kinds and "RELEASE" in stages) else "failed" if ("abort" in kinds or (sk.get("outcome") or {}).get("fell_back")) else None
+                cls = "recovered" if ("recover" in kinds and "RELEASE" in stages) else "complete" if ("RELEASE" in stages and "SETTLE" in stages) else "failed" if ("abort" in kinds or (sk.get("outcome") or {}).get("fell_back")) else None
                 if cls:
                     items.append((set_, f.stem, r, cls))
         groups = {c: [it for it in items if it[3] == c] for c in ("complete", "recovered", "failed")}; N = max(1, min(a.max_slots or 6, *[max(1, len(groups[c]) // 3) for c in groups]))
-        for c, title in (("complete", "complete support → rotate → release → settle"), ("recovered", "contact lost → recovered"), ("failed", "pivot slip / fall-back / abort (matched failure)")):
+        for c, title in (("complete", "complete support → rotate → release → settle (no recovery)"), ("recovered", "contact lost → recovered → release"), ("failed", "pivot slip / fall-back / abort (matched failure)")):
             g = sorted(groups[c], key=lambda it: (not it[2]["success"], it[1]))
             for j in range(3):
                 eps = [dict(set=it[0], ctrl=a.ctrl, id=it[1], label=lab(it[2], f"{c}: ")) for it in g[j::3][:N]]
