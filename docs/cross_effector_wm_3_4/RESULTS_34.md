@@ -1,4 +1,4 @@
-# Phase 3.4 results (generated 2026-11-10 08:07 CET, commit dafc20f, scripts/v34/analyze34.py)
+# Phase 3.4 results (generated 2026-11-10 08:13 CET, commit 33ff31a, scripts/v34/analyze34.py)
 
 End-to-end success = sustained goal (30° / 3 cm, 3 settled ticks) AND tool retained, over requested eligible task scenes; acquisition / transport failures, drops, object loss, timeouts and workspace stops are failures. Inner controller for every configuration: a1 (Phase 3.3).
 
@@ -301,7 +301,8 @@ Hypothesis: WM-average universal configuration (mug :037, no wall) > dev-outcome
 
 ## Offline diagnostic: a success model trained on development outcomes (exploratory, post-hoc)
 
-L2 logistic models trained on the 640 dev + 192 replicate episodes, ranking the executed block-A test configurations (same within-task AUC protocol): configuration + task-type prior 0.630 (pair-weighted 0.619), world-model imagined features 0.566 (0.569), both 0.565 (0.553), frozen world-model score 0.567 (0.573); 50 informative tasks. Which configurations tend to work (outcome statistics) carries more ranking information than the world model's imagined features; neither is strong. Computed after the test outcomes were known, on the test configurations the selectors happened to execute: descriptive only.
+L2 logistic models trained on the 640 dev + 192 replicate episodes, ranking the executed block-A test configurations (same within-task AUC protocol): configuration + task-type prior 0.630 (pair-weighted 0.619), world-model imagined features 0.566 (0.569), both 0.565 (0.553), frozen world-model score 0.567 (0.573); 50 informative tasks. On this selection-biased subset the outcome prior ranked best; none is strong. Computed after the test outcomes were known, on the test configurations the selectors happened to execute: descriptive only.
+On the independent crossed test subset (every configuration executed, so no selection bias; 24 tasks, 19 informative): prior model AUC 0.632 (top-1 success 42 %), WM-feature model 0.619 (33 %), both 0.602 (38 %), frozen WM score 0.654 (46 %) — without selection bias the rankers are indistinguishable (AUC 0.60–0.65), so the outcome prior's edge above is not robust.
 
 ## Transfer comparison (selection file selections_xfer.json, score variant J2+ar, reps [0])
 

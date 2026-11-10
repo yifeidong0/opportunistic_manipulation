@@ -55,6 +55,28 @@ def main():
         if len(C) >= 2:
             rows.append(([J(S[tid][c], SEL["variant"], BYID[c]["grasp_id"]) for c in C], [int(Ot[exec_id(tid, c)]["success"]) for c in C]))
     a, n, aw = auc_within(rows); out["frozen_wm_score"] = dict(auc=a, n=n, auc_w=aw); print("frozen WM score", round(a, 3), round(aw, 3), n)
+    # unbiased check on the independent crossed test subset (every admissible configuration executed on 24 test tasks)
+    TC = json.load(open(RES / "selections_testcross.json"))["tasks"] if (RES / "selections_testcross.json").exists() else []
+    if TC:
+        for kind in ("prior", "wm", "both"):
+            X, y = [], []
+            for t in Td:
+                for c in CID:
+                    if admissible(t, c) and t["id"] in S and c in S[t["id"]]:
+                        for O_ in (Od, Or):
+                            x = O_.get(exec_id(t["id"], c))
+                            if x is not None:
+                                X.append(feats(t, c, S, kind)); y.append(int(x["success"]))
+            model = fit(X, y); rows = []
+            for tid in TC:
+                C = [c for c in CID if admissible(Tt[tid], c) and exec_id(tid, c) in Ot and c in S[tid]]
+                pr = model([feats(Tt[tid], c, S, kind) for c in C]); rows.append((list(-pr), [int(Ot[exec_id(tid, c)]["success"]) for c in C]))
+            a, n, aw = auc_within(rows); out["cross_" + kind] = dict(auc=a, n=n, auc_w=aw)
+            top = [r[1][int(np.argmin(r[0]))] for r in rows]; out["cross_" + kind]["top1"] = float(np.mean(top))
+            print("crossed subset", kind, "AUC", round(a, 3), "pair-weighted", round(aw, 3), "top-1 success", round(float(np.mean(top)), 3), "over", n, "informative of", len(rows))
+        rows = [([J(S[tid][c], SEL["variant"], BYID[c]["grasp_id"]) for c in CID if admissible(Tt[tid], c)], [int(Ot[exec_id(tid, c)]["success"]) for c in CID if admissible(Tt[tid], c)]) for tid in TC]
+        a, n, aw = auc_within(rows); top = [r[1][int(np.argmin(r[0]))] for r in rows]; out["cross_frozen"] = dict(auc=a, n=n, auc_w=aw, top1=float(np.mean(top)))
+        print("crossed subset frozen WM score AUC", round(a, 3), round(aw, 3), "top-1", round(float(np.mean(top)), 3))
     summ = json.load(open(RES / "summary_34.json")); summ["offline_outcome"] = out; json.dump(summ, open(RES / "summary_34.json", "w"), indent=1, default=float)
 
 
