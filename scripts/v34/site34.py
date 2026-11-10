@@ -209,7 +209,12 @@ def build(a):
     if a.xfer and "transfer_primary" in summ:
         sec("Objects outside the world model's training")
         tx = md.split("## Transfer comparison", 1)[1] if "## Transfer comparison" in md else ""
-        B.append(md_table(tx, "| selector | end-to-end success [95 %]") + pg.video("transfer", "<b>World-model selector on objects never seen in W32 training.</b>"))
+        B.append("<p>Four objects never in the world model's training data (Crayola crayons — an unseen object family — and three unseen instances: an armband, a plush figure, a pack of wooden blocks), 22 tasks, primary selectors only:</p>" + md_table(tx, "| selector | end-to-end success [95 %]"))
+        if "## Transfer2 comparison" in md:
+            tx2 = md.split("## Transfer2 comparison", 1)[1].split("\n## ", 1)[0]
+            B.append("<p>Extension with four more such objects (letter holder, toy turtle, bunny rattle, toy sink; 24 tasks, declared before running):</p>" + md_table(tx2, "| selector | end-to-end success [95 %]"))
+        B.append("".join(f"<p>{inline(escape(l))}</p>" for l in md.splitlines() if l.startswith("**Transfer, both sets pooled")))
+        B.append(pg.video("transfer", "<b>Objects outside the world model's training: same task, three selectors.</b> Rows: three transfer tasks per slot; columns: universal fixed configuration, geometry selector, world-model selector (three different configurations)."))
     lim = rep.split("## 4.")[1].split("## 5.")[0] if "## 4." in rep else ""; nxt = rep.split("## 5.")[1].split("## 6.")[0] if "## 5." in rep else ""
     if lim.strip():
         sec("Failures and limits"); B.append("".join(f"<p>{inline(escape(x.strip()))}</p>" for x in lim.split("\n", 1)[1].split("\n\n") if x.strip()))

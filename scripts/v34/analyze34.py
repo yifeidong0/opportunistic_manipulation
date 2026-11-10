@@ -251,7 +251,7 @@ def test_section(L, summ, sel_name, label="test"):
           f"Status: primary selectors complete on {len(doneP)} / {len(Pall)} eligible tasks;" + (f" all selectors complete on {len(done)} block-A tasks;" if label == "test" else "") + f" {pend} of {len(SEL['execute'])} declared episodes pending; ineligible (robot-free settle drift) {len(SEL['ineligible'])}. Universal fixed configuration (dev-chosen): **{SHORTN.get(SEL['univ'], SEL['univ'])}** (dev success {100 * SEL['univ_dev_success']:.1f} %, in-sample). Reference grasps: " + ", ".join(f"{TOOLN[t]} {g.split(':')[1]}" for t, g in SEL["gref"].items()) + ".", ""]
     if doneP:
         yP = lambda k: [int(O[exec_id(tid, Pall[tid][k])]["success"]) for tid in doneP]; gP = [Tm[tid]["asset"] for tid in doneP]; base = yP("fixed"); summ[label + "_primary"] = {}
-        L += [(f"**Primary comparison (H1, H2) on all {len(doneP)} tasks with the primary selectors complete (blocks A + B):**" if label == "test" else f"**Transfer (H5, exploratory): primary selectors on all {len(doneP)} transfer tasks (objects outside W32 training):**"), "", "| selector | end-to-end success [95 %] | vs universal fixed: Δ pp [task bootstrap] [object-clustered] | discordant (+/−) | McNemar p |", "|---|---|---|---|---|"]
+        L += [(f"**Primary comparison (H1, H2) on all {len(doneP)} tasks with the primary selectors complete (blocks A + B):**" if label == "test" else f"**{'Transfer extension' if label == 'transfer2' else 'Transfer'} (H5, exploratory): primary selectors on all {len(doneP)} tasks (objects outside W32 training):**"), "", "| selector | end-to-end success [95 %] | vs universal fixed: Δ pp [task bootstrap] [object-clustered] | discordant (+/−) | McNemar p |", "|---|---|---|---|---|"]
         for k in PRIMARY:
             v = yP(k); p_, n10, n01 = mcnemar(v, base); lo, hi = boot_diff(v, base); clo, chi = boot_diff(v, base, gP); summ[label + "_primary"][k] = dict(k=int(sum(v)), n=len(v), d=100 * (np.mean(v) - np.mean(base)), ci=[lo, hi], ci_obj=[clo, chi], p=p_, plus=n10, minus=n01)
             L.append(f"| {NAMES[k]} (`{k}`) | {pct(int(sum(v)), len(v))} {ci(int(sum(v)), len(v))} | {100 * (np.mean(v) - np.mean(base)):+.1f} [{lo:+.1f}, {hi:+.1f}] [{clo:+.1f}, {chi:+.1f}] | {n10} / {n01} | {p_:.3f} |")
@@ -416,6 +416,17 @@ def main():
         pass
     if a.xfer:
         test_section(L, summ, a.xfer, label="transfer")
+        if (RES / "selections_xfer2.json").exists():
+            test_section(L, summ, "xfer2", label="transfer2")
+            Pp = []
+            for sel_, sub_ in (("xfer", "xfer"), ("xfer2", "xfer2")):
+                S_ = json.load(open(RES / f"selections_{sel_}.json")); O_ = load_outcomes(sub_)
+                for tid, s_ in S_["per_task"].items():
+                    if all(exec_id(tid, s_[k]) in O_ for k in ("fixed", "random", "geo", "wm_TGF")):
+                        Pp.append({k: int(O_[exec_id(tid, s_[k])]["success"]) for k in ("fixed", "random", "geo", "wm_TGF")})
+            if Pp:
+                yy = lambda k: [r[k] for r in Pp]; b_ = yy("fixed"); L += [f"**Transfer, both sets pooled ({len(Pp)} tasks on 8 objects outside W32 training):** " + "; ".join(f"`{k}` {pct(sum(yy(k)), len(Pp))}" for k in ("fixed", "random", "geo", "wm_TGF")) + f"; WM TGF − fixed {100 * (np.mean(yy('wm_TGF')) - np.mean(b_)):+.1f} pp {list(np.round(boot_diff(yy('wm_TGF'), b_), 1))}, McNemar p {mcnemar(yy('wm_TGF'), b_)[0]:.3f}; WM TGF − geometry {100 * (np.mean(yy('wm_TGF')) - np.mean(yy('geo'))):+.1f} pp (p {mcnemar(yy('wm_TGF'), yy('geo'))[0]:.3f}).", ""]
+                summ["transfer_pooled"] = {k: dict(k=sum(yy(k)), n=len(Pp)) for k in ("fixed", "random", "geo", "wm_TGF")}
     p = D4 / "RESULTS_34.md"; tmp = p.with_suffix(".tmp"); tmp.write_text("\n".join(L) + "\n"); os.replace(tmp, p)
     q = RES / "summary_34.json"; tmp = q.with_suffix(".tmp"); tmp.write_text(json.dumps(summ, indent=1, default=float)); os.replace(tmp, q); print("\n".join(L[:60]))
 

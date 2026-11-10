@@ -1,4 +1,4 @@
-# Phase 3.4 results (generated 2026-11-10 08:13 CET, commit 33ff31a, scripts/v34/analyze34.py)
+# Phase 3.4 results (generated 2026-11-10 08:36 CET, commit 63acf93, scripts/v34/analyze34.py)
 
 End-to-end success = sustained goal (30° / 3 cm, 3 settled ticks) AND tool retained, over requested eligible task scenes; acquisition / transport failures, drops, object loss, timeouts and workspace stops are failures. Inner controller for every configuration: a1 (Phase 3.3).
 
@@ -308,7 +308,7 @@ On the independent crossed test subset (every configuration executed, so no sele
 
 Status: primary selectors complete on 22 / 22 eligible tasks; 0 of 74 declared episodes pending; ineligible (robot-free settle drift) 0. Universal fixed configuration (dev-chosen): **screwdriver|014|wall_my** (dev success 59.4 %, in-sample). Reference grasps: screwdriver 127, hammer 068, spatula 087, mug 037.
 
-**Transfer (H5, exploratory): primary selectors on all 22 transfer tasks (objects outside W32 training):**
+**Transfer (H5, exploratory): primary selectors on all 22 tasks (objects outside W32 training):**
 
 | selector | end-to-end success [95 %] | vs universal fixed: Δ pp [task bootstrap] [object-clustered] | discordant (+/−) | McNemar p |
 |---|---|---|---|---|
@@ -318,4 +318,21 @@ Status: primary selectors complete on 22 / 22 eligible tasks; 0 of 74 declared e
 | WM selects tool + grasp + fixture (ours) (`wm_TGF`) | 17/22 = 77.3 % [56.6, 89.9] | +0.0 [-13.6, +13.6] [-13.0, +13.0] | 1 / 1 | 1.000 |
 
 * Transfer: WM TGF vs universal fixed +0.0 pp (McNemar p 1.000); vs geometry +4.5 pp (p 1.000); exploratory, 22 tasks on 4 objects.
+
+## Transfer2 comparison (selection file selections_xfer2.json, score variant J2+ar, reps [0])
+
+Status: primary selectors complete on 24 / 24 eligible tasks; 0 of 79 declared episodes pending; ineligible (robot-free settle drift) 0. Universal fixed configuration (dev-chosen): **screwdriver|014|wall_my** (dev success 59.4 %, in-sample). Reference grasps: screwdriver 127, hammer 068, spatula 087, mug 037.
+
+**Transfer extension (H5, exploratory): primary selectors on all 24 tasks (objects outside W32 training):**
+
+| selector | end-to-end success [95 %] | vs universal fixed: Δ pp [task bootstrap] [object-clustered] | discordant (+/−) | McNemar p |
+|---|---|---|---|---|
+| Universal fixed configuration (dev-chosen) (`fixed`) | 16/24 = 66.7 % [46.7, 82.0] | +0.0 [+0.0, +0.0] [+0.0, +0.0] | 0 / 0 | 1.000 |
+| Random feasible configuration (`random`) | 18/24 = 75.0 % [55.1, 88.0] | +8.3 [-8.3, +25.0] [+0.0, +25.0] | 3 / 1 | 0.625 |
+| Geometry / screening selector (no learned dynamics) (`geo`) | 16/24 = 66.7 % [46.7, 82.0] | +0.0 [-12.5, +12.5] [-12.5, +12.5] | 1 / 1 | 1.000 |
+| WM selects tool + grasp + fixture (ours) (`wm_TGF`) | 18/24 = 75.0 % [55.1, 88.0] | +8.3 [-8.3, +25.0] [+0.0, +16.7] | 3 / 1 | 0.625 |
+
+* Transfer: WM TGF vs universal fixed +8.3 pp (McNemar p 0.625); vs geometry +8.3 pp (p 0.625); exploratory, 24 tasks on 4 objects.
+
+**Transfer, both sets pooled (46 tasks on 8 objects outside W32 training):** `fixed` 33/46 = 71.7 %; `random` 30/46 = 65.2 %; `geo` 32/46 = 69.6 %; `wm_TGF` 35/46 = 76.1 %; WM TGF − fixed +4.3 pp [-6.5, 15.2], McNemar p 0.688; WM TGF − geometry +6.5 pp (p 0.453).
 
