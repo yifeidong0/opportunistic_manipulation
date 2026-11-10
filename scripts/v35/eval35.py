@@ -100,6 +100,10 @@ def run(t, spec, wm, cfg_key, max_actions, seed, out_f):
             ds["tokens"].append(contact_tokens(agg_, modes_)); ds["modes"].append(modes_); ds["agg_J"].append(agg_["J"]); ds["T_GT"].append(np.asarray(m_["T_GT"], np.float32).reshape(16))
         ds_add(m, agg, modes)
         n_act = 0; cur_sub = None; first_contact = None; drifted = False; p_start = np.asarray(m["p"], float).copy(); reason = None; peak_f = 0.0; plan_time = []; contact_ticks = env_ticks = 0; drift_max = (0.0, 0.0); skill_ticks = 0; skill_events = []
+        stg = spec.get("stage"); st_phase = None; st_switches = 0; goal_A = None
+        if stg and goal.mask_R and goal.mask_p:
+            goal_A = GoalSpec(p=None, R=R_goal, **tol) if stg.get("order", "R") == "R" else GoalSpec(p=p_goal, R=None, **tol); st_phase = "A"; pl.set_goal(goal_A); log["dec"].append([0, 0, "stage:A", 0.0])
+        goal_cur = lambda: goal if st_phase in (None, "B") else goal_A
         while n_act < max_actions:
             t0 = time.time(); acts = None; src = None
             if skill is not None:
@@ -109,13 +113,19 @@ def run(t, spec, wm, cfg_key, max_actions, seed, out_f):
                     if R_sub is not None and cur_sub is None:
                         pl.set_goal(GoalSpec(p=None, R=R_sub, **tol)); pl.intent = None; cur_sub = R_sub; log["dec"].append([n_act, 0, "subgoal:align", 0.0])
                     elif R_sub is None and cur_sub is not None:
-                        pl.set_goal(goal); pl.intent = None; cur_sub = None; log["dec"].append([n_act, 0, "subgoal:restore", 0.0])
+                        pl.set_goal(goal_cur()); pl.intent = None; cur_sub = None; log["dec"].append([n_act, 0, "subgoal:restore", 0.0])
                     src = None
+            if acts is None and st_phase is not None and cur_sub is None:
+                eR_, ep_ = goal.errors(com(m), wxyz_to_R(m["q"])); part = eR_ / goal.tol_deg if stg.get("order", "R") == "R" else ep_ / goal.tol_m
+                if st_phase == "A" and part <= float(stg.get("enter", 0.8)):
+                    st_phase = "B"; st_switches += 1; pl.set_goal(goal); pl.intent = None; log["dec"].append([n_act, 0, "stage:B", round(part, 3)])
+                elif st_phase == "B" and part > float(stg.get("exit", 1.5)):
+                    st_phase = "A"; st_switches += 1; pl.set_goal(goal_A); pl.intent = None; log["dec"].append([n_act, 0, "stage:A", round(part, 3)])
             if acts is None:
                 acts, info = pl.plan(m, agg, modes, (cur_sub if cur_sub is not None else R_plan), (wm.ensure_effector(tool) if wm is not None else 0)); src = "mpc"
             else:
                 if cur_sub is not None:
-                    pl.set_goal(goal); cur_sub = None
+                    pl.set_goal(goal_cur()); cur_sub = None
                 pl.intent = None; skill_ticks += len(acts)
             plan_time.append(time.time() - t0)
             if src == "mpc" and pl.intent is not None and (not log["dec"] or log["dec"][-1][1] != id(pl.intent)):
@@ -157,7 +167,7 @@ def run(t, spec, wm, cfg_key, max_actions, seed, out_f):
         rec = dict(base, init_status="ok", settled=bool(settled), drifted=drifted, invalid_start=bool(invalid), eR0=eR0, ep0=ep0, success=success, success_task=success_task, success_strict=bool(gate.t2 is not None and success), t_success=gate.t1, eR_final=float(eRa[-1]), ep_final=float(epa[-1]),
                    best=float((eRa * goal.mask_R + goal.deg_per_m * epa * goal.mask_p).min()), n_actions=n_act, reason=reason, drop_tick=None, retained_end=True, slip_max_mm=round(drift_max[0], 2), slip_max_deg=round(drift_max[1], 2), mount_drift_mm=round(drift_max[0], 2), mount_drift_deg=round(drift_max[1], 2),
                    mount_drift_flag=bool(drift_max[0] > 2.0 or drift_max[1] > 2.0), T_GT_start=np.asarray(T_ref).round(5).tolist(), T_GT_end=np.asarray(m["T_GT"]).round(5).tolist(), first_contact=first_contact, contact_ticks=contact_ticks, env_ticks=env_ticks, peak_force=peak_f, n_reflex=len(log["reflex"]),
-                   plan_ms=float(1000 * np.mean(plan_time)) if plan_time else 0.0, n_decisions=getattr(pl, "n_decisions", None), q_goal=(R_to_wxyz(R_goal).tolist() if R_goal is not None else None), p_goal=(p_goal.tolist() if p_goal is not None else None), skill_ticks=skill_ticks, wall_s=time.time() - t_wall, log=log, planner=pstats)
+                   plan_ms=float(1000 * np.mean(plan_time)) if plan_time else 0.0, n_decisions=getattr(pl, "n_decisions", None), q_goal=(R_to_wxyz(R_goal).tolist() if R_goal is not None else None), p_goal=(p_goal.tolist() if p_goal is not None else None), skill_ticks=skill_ticks, stage_final=st_phase, stage_switches=st_switches, wall_s=time.time() - t_wall, log=log, planner=pstats)
         atomic_json(rec, out_f)
         print(f"[eval35 {spec['name']}] {t['id']} {cfg_key or ''} {t['family']} {t.get('stratum')} fx={t.get('constraint')} ok={success} t={gate.t1} inv={bool(invalid)} eR={rec['eR_final']:.0f} ep={100 * rec['ep_final']:.1f}cm n={n_act} drift={drift_max[0]:.1f}mm/{drift_max[1]:.1f}deg skill={skill_ticks} {rec['wall_s']:.0f}s", flush=True)
     finally:

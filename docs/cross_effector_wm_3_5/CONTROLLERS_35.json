@@ -437,5 +437,81 @@
    "nav_budget_ticks": 110,
    "final_nav_abort": true
   }
+ },
+ "a2r": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": null,
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "desc": "POST-FREEZE development variant (2026-11-10 23:15 CET): a1f with staged joint goals, orientation stage first (planner goal = orientation only until the measured orientation error is within 0.8 tolerance, then the full goal; back to the orientation stage above 1.5 tolerances). Identical to a1f for one-part goals.",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  }
+ },
+ "a2p": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": null,
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "desc": "POST-FREEZE development variant (2026-11-10 23:15 CET): a1f with staged joint goals, position stage first (planner goal = position only until the measured position error is within 0.8 tolerance, then the full goal; back above 1.5 tolerances). Identical to a1f for one-part goals.",
+  "stage": {
+   "order": "p",
+   "enter": 0.8,
+   "exit": 1.5
+  }
  }
 }
