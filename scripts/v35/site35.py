@@ -7,9 +7,12 @@ from html import escape
 from pathlib import Path
 
 sys.path.insert(0, "scripts/v34")
+import site34
 from site34 import Page, md_table, inline, CSS, JS, linkify
 
 D = Path("docs/cross_effector_wm_3_5"); RES = Path("results/phase_3_5"); VD = RES / "videos"; A = RES / "artifact"; A.mkdir(parents=True, exist_ok=True)
+site34.VD = VD
+# the shared Page.video helper reads the module-level VD of site34: point it at the Phase 3.5 mosaics (it found Phase 3.4 videos otherwise)
 
 
 def section_md(md, title_prefix):
@@ -66,6 +69,7 @@ def build():
                 if t:
                     add(t)
     add("<h2>Main 3×3 mosaic</h2>" + pg.video("main", "Final controller on the broad core: panels 1–6 development-exposed tool or object, 7–9 never used in Phase 3.5 development; per panel the first two thirds of the slots are successes, then failures (curated qualitative evidence, not a rate)."))
+    add("<h2>Legacy baseline on the same core (3×3 mosaic)</h2>" + pg.video("baseline", "Legacy baseline (Phase 3.3 MPC with the W32 world model under the rigid attachment, a1f) on the core: panels 1–6 development-exposed tool or object, 7–9 never used in Phase 3.5 development; per panel the first 6 of 9 slots are successes, then failures (curated qualitative evidence, not a rate). The sidebar header of this mosaic reads \"FROZEN tool\" (attachment condition); the controller is the baseline throughout."))
     add("<h2>Baseline and final controller on the same tasks</h2>" + pg.video("compare", "Rows = the same core task; columns = legacy baseline (a1f), final controller, final controller with learned TG selection."))
     add("<h2>Contact-mode sequences: complete, recovered, failed</h2>" + pg.video("modes", "The tipping skill's measured stages: complete support → rotate → release → settle sequences (top row), contact lost then recovered (middle), pivot slip / fall-back / abort (bottom)."))
     add("<h2>Tool and grasp selection on the broad suite</h2>" + pg.video("selection", "Selection-suite tasks where the universal fixed configuration, the geometry rule and the learned TG selector chose different configurations."))
