@@ -36,3 +36,9 @@ Measured: a1f core trial 19 s wall for 294 ticks (no acquisition), ≈ 40 s per 
 | Historical bridge | a1 physical (Phase 3.3 records) vs a1f rigid: contextual only, never subtracted |
 
 Video-selection rules frozen with the freeze (success-first two thirds, distinct counted episodes, no blanks).
+
+## Freeze (2026-11-10 16:40 CET, hour 4:28)
+- **Final controller `t35`** (CONTROLLERS_35.json): class-gated two-stage controller — the tip35 skill (iteration-4 parameters) runs first when the task is push-tippable by geometry (0.8 H > d/μ, μ 0.6) or a blocker lies in the fall direction; the a1f MPC (W32 + arc_tip) plans from the measured state afterwards and on every other task. Development evidence (smoke, paired): t35 172/288, a1f 171/288, a1f + W35gb 167/288, skill-first t35d 119/224 vs 132/224. The rule "best paired development success" picks t35 by one cell; the difference is within noise and is reported as such.
+- **Selection suite** (SELECTIONS_FREEZE_35.json, selections sha e6b3e2c7225e): V35 fitted on the t35 smoke outcomes (task-level LOO AUC 0.74–0.77; within-task ranking AUC 0.31 / 0.64); universal fixed = 042_adjustable_wrench:g1 (10/12 dev cells), geometry rule = 033_spatula:g0; TG chose 15 distinct configurations over the 1,039 tasks, T 3, G 3, random 170. Primary arms (fixed, random, geo, TG) = 4132 unique runs, secondary (T, G, bin-fixed) 2952; executed in salted-hash task order; pending counts will be reported.
+- Video-selection rules: `scripts/v35/plans35.py` docstring (success-first two thirds per panel, distinct counted episodes, no blanks, 1.0×).
+- Hypothesis tests unchanged: H1 t35 vs a1f on the core (paired exact McNemar), H2 TG vs fixed on the selection suite, Holm over the two.

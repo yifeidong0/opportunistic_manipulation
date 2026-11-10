@@ -1,0 +1,18 @@
+{
+ "frozen": "2026-11-10 16:40 CET",
+ "selections_sha": "e6b3e2c7225e11e9ac44016a578cecb6aa1ecec768ab9ee32e5041ae8c5a4b8c",
+ "v35_sha": "54f2d7dd49cd",
+ "fixed": "042_adjustable_wrench:g1",
+ "geo": "033_spatula:g0",
+ "diversity": {
+  "fixed": 1,
+  "catfix": 4,
+  "random": 170,
+  "geo": 1,
+  "TG": 15,
+  "T": 3,
+  "G": 3
+ },
+ "n_primary": 4132,
+ "n_secondary": 2952
+}

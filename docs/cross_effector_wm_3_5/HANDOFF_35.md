@@ -1,6 +1,6 @@
 # Phase 3.5 handoff
 
-Updated: 2026-11-10 14:10 CET. Status: **RUNNING** (attachment v2 since 13:45; v1 results archived under eval_v1 / play_v1) (hour 1 of 15; deadline 2026-11-11 03:12 CET).
+Updated: 2026-11-10 14:10 CET. Status: **FROZEN 16:40, FULL EVALUATION RUNNING** (attachment v2 since 13:45; v1 results archived under eval_v1 / play_v1) (hour 1 of 15; deadline 2026-11-11 03:12 CET).
 
 ## Running queues (all through scripts/guard; records are atomic, finished work is never redone)
 | Queue | Job list | Output | Resume |
@@ -22,3 +22,10 @@ Inner controller chosen by the declared dev rule (paired smoke success) among a1
 1. Collection finishes → `wmdata` symlinks + W35 training (scripts/v31/train31.py on the GPU env opman_gpu, tool tables cached first).
 2. O35 skill outcome model from the teacher branches; planner integration (two-stage mode planning); dev selection matrix; freeze at 20:12.
 3. Full core run of the frozen controller, selection arms, analysis, videos, page.
+
+## Queues after the freeze (16:40)
+| Queue | Job list | Output | Resume |
+|---|---|---|---|
+| core final t35 | jobs/p35_core_t35.txt | results/phase_3_5/eval/core/t35/ | `scripts/guard/launch.sh q35_core_t35 1G -- python scripts/guard/queue.py jobs/p35_core_t35.txt --parallel 5 --min-free-gb 14` |
+| selection primary | jobs/p35_sel_primary.txt (regenerate: `python scripts/v35/jobs35.py --set selection --ctrl t35 --plan results/phase_3_5/scores/plan_primary.json --out jobs/p35_sel_primary.txt`, skips done) | results/phase_3_5/eval/selection/t35/<task>__<cfg>.json | `scripts/guard/launch.sh q35_sel_primary 1G -- python scripts/guard/queue.py jobs/p35_sel_primary.txt --parallel 2 --min-free-gb 14` |
+| baseline mosaic | jobs/p35v_baseline.txt | results/phase_3_5/videos/baseline/ | `scripts/guard/launch.sh q35v_baseline 1G -- python scripts/guard/queue.py jobs/p35v_baseline.txt --parallel 2 --min-free-gb 14`, then `VD=results/phase_3_5/videos/baseline bash scripts/v35/stack35.sh` |
