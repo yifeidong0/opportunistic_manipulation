@@ -461,6 +461,9 @@ class MPC28(SkillMPC):
         ro = self.wm.rollout_core(self.wm.state_from_measure(m, self.step_geom), core, tp0, tR0); thm = goal_error_deg(ro["cube_R_members"], Rg)
         if getattr(self, "p_goal", None) is not None:
             g = np.asarray(self.p_goal, float); thm = thm + 600.0 * np.linalg.norm(ro["cube_p_members"][..., :len(g)] - g, axis=-1)
+        pk = getattr(self, "p_keep", None)
+        if pk is not None:
+            g_k, r_k = np.asarray(pk[0], float), float(pk[1]); thm = thm + float(getattr(self, "dpm", 600.0)) * np.clip(np.linalg.norm(ro["cube_p_members"][..., :len(g_k)] - g_k, axis=-1) - r_k, 0.0, None)
         Jm = stage_cost(thm, ro["cube_p_members"], c_); self._ro = (ro, thm, Jm)
         if self.c.get("terminal", False):
             Jm = thm[..., -5:].mean(-1) / 30.0 + stage_cost(thm * 0.0, ro["cube_p_members"], c_)

@@ -513,5 +513,114 @@
    "enter": 0.8,
    "exit": 1.5
   }
+ },
+ "a2w": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": null,
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8,
+   "ws_guard": true
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "desc": "POST-FREEZE development variant (2026-11-10 23:30 CET): a1f + ws_guard (every tool waypoint 3 cm inside the TCP workspace box; proposals outside are rejected before the IK walk). Targets the 83 TCP-out-of-workspace terminations of the a1f core run."
+ },
+ "a2e": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": null,
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8,
+   "mpc33": true,
+   "w_edge_wm": 1.0
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "desc": "POST-FREEZE development variant (2026-11-10 23:30 CET): a1f + w_edge_wm 1.0 (Phase 3.3 planner class; predicted end position of the object near the table edge costs 1 per 5 cm). Targets the 110 object-lost terminations of the a1f core run."
+ },
+ "a2k": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": null,
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "desc": "POST-FREEZE development variant (2026-11-10 23:35 CET): a2r + position keeping during the orientation stage: the world-model cost adds deg_per_m x max(0, |p_pred - p_goal| - r) with r = max(6 cm, the initial position error), so the orientation stage may not push the object farther from its goal position than it started.",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5,
+   "keep": 1.0,
+   "keep_min": 0.06
+  }
  }
 }
