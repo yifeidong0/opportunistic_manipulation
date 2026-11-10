@@ -22,9 +22,9 @@ from scipy.spatial.transform import Rotation as R
 from opportunistic_play.common import wxyz_to_R
 from opportunistic_play.envs.robot_controller import delta_action, POS_STEP
 
-CFG = dict(face_deg=25.0, support_cone_deg=45.0, support_dist_m=0.30, contact_hfrac=0.80, pre_offset_m=0.035, above_m=0.10, seek_step=0.15, seek_max_ticks=45, seek_max_m=0.10,
-           F_target_N=5.0, F_band_N=(2.0, 12.0), F_abort_N=60.0, drive_step=0.25, drive_max_ticks=80, drive_max_m=0.30, support_dwell=3, lead_deg=8.0, rot_step=0.25, rot_max_ticks=200, lag_ticks=8, lag_deg=0.4, stall_ticks=25,
-           delta_gain_m_per_N=0.0008, delta_min=-0.006, delta_max=0.020, loss_ticks=4, max_recover=2, release_margin_m=0.006, release_ticks=8, settle_ticks=18, nav_max_ticks=70, max_attempts=2, min_ticks_left=150, pivot_slip_warn_m=0.01, slide_abort_m=0.05)
+CFG = dict(face_deg=25.0, support_cone_deg=45.0, support_dist_m=0.30, contact_hfrac=0.80, pre_offset_m=0.030, above_m=0.10, seek_step=0.15, seek_max_ticks=45, seek_max_m=0.10,
+           F_target_N=5.0, F_max_N=25.0, F_step_N=2.0, F_band_N=(2.0, 12.0), F_abort_N=60.0, drive_step=0.25, drive_max_ticks=80, drive_max_m=0.30, support_dwell=3, lead_deg=8.0, rot_step=0.25, rot_max_ticks=200, lag_ticks=8, lag_deg=0.4, stall_ticks=25,
+           delta_gain_m_per_N=0.0008, delta_min=-0.006, delta_max=0.035, loss_ticks=4, max_recover=2, release_margin_m=0.006, release_ticks=8, settle_ticks=18, nav_max_ticks=70, max_attempts=2, min_ticks_left=150, pivot_slip_warn_m=0.01, slide_abort_m=0.05)
 
 
 def _unit(v):
@@ -111,8 +111,8 @@ class Tip35:
         tp, tR = self._tcp(m); Pt = np.asarray(self.g.tool_points_tcp, float); i = int(np.argmax(np.linalg.norm(Pt, axis=1))); self.p_t_tcp = Pt[i].copy(); t_tcp = _unit(self.p_t_tcp); self.tool_reach = float(np.linalg.norm(self.p_t_tcp))
         self.theta0 = Rc; self.ang_needed = ang; self.com0 = com.copy(); self.R_hold = None; tried = []; self.cands = []; self.cand_i = 0; self.nav_hist = []
         sub = Pt[self.rng.choice(len(Pt), size=min(120, len(Pt)), replace=False)]; hull_pts = Vw[self.rng.choice(len(Vw), size=min(160, len(Vw)), replace=False)] if len(Vw) > 160 else Vw
-        for beta_deg in self.cfg.get("beta_list", (35.0, 55.0, 75.0, 20.0)):
-            for roll_deg in (0.0, 45.0, -45.0, 90.0):
+        for beta_deg in self.cfg.get("beta_list", (35.0, 55.0, 20.0, 75.0, 0.0, 10.0)):
+            for roll_deg in (0.0, 45.0, -45.0, 90.0, 180.0):
                 beta = np.radians(beta_deg); d_w = _unit(np.sin(beta) * u_ + np.array([0, 0, -np.cos(beta)])); cur = tR.apply(t_tcp); ax = np.cross(cur, d_w); sn = np.linalg.norm(ax); cs = float(np.clip(cur @ d_w, -1, 1))
                 Rh = R.from_rotvec(d_w * np.radians(roll_deg)) * ((R.from_rotvec(ax / sn * np.arctan2(sn, cs)) if sn > 1e-6 else R.identity()) * tR)
                 x_pre = self.p_c0 - u_ * self.cfg["pre_offset_m"]; x_tcp = x_pre - Rh.apply(self.p_t_tcp); Pw = x_tcp + Rh.apply(sub); pts = np.vstack([Pw, x_tcp[None]])
@@ -326,7 +326,7 @@ class Tip35:
         return self._start_rotate(m, src)
 
     def _start_rotate(self, m, src):
-        Rc, p, com = self._pose(m); self.theta0 = Rc; self.com_rot0 = com.copy(); self.p_c0 = p + Rc.apply(self.p_c_body); self.delta = 0.0; self.theta_des = 0.0; self.th_hist = []; self.stall = 0; self.rot_ticks = 0
+        Rc, p, com = self._pose(m); self.theta0 = Rc; self.com_rot0 = com.copy(); self.p_c0 = p + Rc.apply(self.p_c_body); self.delta = 0.0; self.theta_des = 0.0; self.th_hist = []; self.stall = 0; self.rot_ticks = 0; self.F_star = float(self.cfg["F_target_N"])
         if self.pivot_kind == "table_edge":
             Vw = p + Rc.apply(self.V_b); zmin = Vw[:, 2].min(); bottom = Vw[Vw[:, 2] <= zmin + 0.006]; self.pivot = bottom[int(np.argmax(bottom @ self.u_dir))].copy(); self.pivot_body = Rc.inv().apply(self.pivot - p)
         self.events.append(dict(tick=self.tick, ev="rotate_start", pivot_kind=self.pivot_kind, pivot=self.pivot.round(3).tolist())); self._set("ROTATE"); return self._rotate(m, self._tool_force(m), src)
@@ -339,6 +339,8 @@ class Tip35:
         if F > c["F_abort_N"]:
             return self._abort("excessive_force_rotate")
         if self.touch_run == 0 and self.tick - self.last_touch > c["loss_ticks"]:
+            if th >= c.get("fall_deg", 20.0):
+                self.events.append(dict(tick=self.tick, ev="release", tilt=round(th, 1), hcom=round(hcom, 4), by="contact loss after tilt (object falling)")); self.release_x0 = tp.copy(); self._set("RELEASE"); return [self._act_toward(m, tp + (-self.u_dir) * 0.02 + [0, 0, 0.01], 0.5)], src
             return self._recover_contact(m, src)
         if abs(self.slide) > c["slide_abort_m"] and th < 10.0:
             return self._abort("support_sliding")
@@ -349,11 +351,13 @@ class Tip35:
             self.theta_des = min(self.theta_des + 0.8, self.ang_needed + 20.0)
         elif lagging and F > c["F_band_N"][0]:
             self.stall += 1
-            if self.stall > c["stall_ticks"]:
+            if self.stall % 5 == 0:                                              # the object lags under the current force: raise the force target (bounded) before declaring a stall
+                self.F_star = min(self.F_star + c["F_step_N"], c["F_max_N"]); self.events.append(dict(tick=self.tick, ev="force_up", F_star=self.F_star, tilt=round(th, 1), F=round(F, 1)))
+            if self.stall > c["stall_ticks"] and self.F_star >= c["F_max_N"]:
                 return self._recover_contact(m, src, kind="stall")
         else:
             self.stall = 0; self.theta_des = max(self.theta_des, min(th + c["lead_deg"], th + c["lead_deg"]))
-        self.delta = float(np.clip(self.delta + c["delta_gain_m_per_N"] * (c["F_target_N"] - F), c["delta_min"], c["delta_max"]))
+        self.delta = float(np.clip(self.delta + c["delta_gain_m_per_N"] * (self.F_star - F), c["delta_min"], c["delta_max"]))
         Rt = rot_about(self.axis, np.radians(self.theta_des)); x_t = self.pivot + Rt.apply(self.p_c0 - self.pivot + self.u_dir * self.delta)
         x_tcp = self._tcp_for_tool_point(x_t); act = self._act_toward(m, x_tcp, c["rot_step"])
         tp_err = float(np.linalg.norm(x_t - self._tool_pt(m)))
