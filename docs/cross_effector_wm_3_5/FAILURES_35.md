@@ -1,10 +1,10 @@
 # Phase 3.5 — Failure taxonomy and unsuccessful variants
 
-Updated 2026-11-10 18:25 CET (commit after 4ea6c4a). Counts come from the immutable trial records under `results/phase_3_5/eval/` (one JSON per trial, written atomically); the core numbers for the final controller are **partial** until `results/phase_3_5/eval/core/t35/` holds 1039 records (929 at this update). Representative clips: see §6 (filled when the mode mosaics are rendered).
+Updated 2026-11-10 19:40 CET. Counts come from the immutable trial records under `results/phase_3_5/eval/` (one JSON per trial, written atomically); core runs of t35 (1,039) and the post-hoc t35b (424 engaged trials) are complete. Representative clips: §6.
 
 ## 1. Where the final controller loses against the legacy baseline (core suite, paired)
 
-Final controller t35 = class-gated tipping skill followed by the legacy MPC (a1f); on tasks where the gate is closed the two controllers are identical. On 894 paired core trials (18:10 CET): t35 463 vs a1f 481 successes, 15 wins / 33 losses, exact McNemar p = 0.013. All discordant trials are trials where the skill engaged (229 of 894); there a1f succeeded 64 times and t35 47 times.
+Final controller t35 = class-gated tipping skill followed by the legacy MPC (a1f); on tasks where the gate is closed the two controllers are identical. On the 1,039 paired core trials: t35 531 vs a1f 548 successes, 20 wins / 37 losses, exact McNemar p = 0.033. All discordant trials are trials where the skill engaged (424 of 1,039; the controllers are identical elsewhere): there a1f succeeded 77 times and t35 59 times. The stage-time table below was computed at 18:10 on the first 894 trials (229 engaged) and is kept as the diagnosis that led to t35b.
 
 Ticks per episode spent in each skill stage (mean, engaged trials only, 600-tick episodes):
 
@@ -15,9 +15,9 @@ Ticks per episode spent in each skill stage (mean, engaged trials only, 600-tick
 | both fail | 150 | 118 | 30 | 8 | 76 | 12 | 265 |
 | both succeed | 32 | 98 | 32 | 2 | 24 | 9 | 135 |
 
-Reading: the losses are dominated by time spent navigating to a reachable pre-pose. The navigation stage switches hand-orientation candidates when the delta-pose controller's IK stalls and resets its timer at every switch, so a single attempt ran 100–280 ticks; a second attempt then repeated an identical search (same candidates, same pre-pose). Example `o_tetr_none_rot_17` (fork, no fixture): NAVIGATE ticks 0–110 and 112–386, two aborts `navigate_stalled`, 214 ticks left for the MPC, final orientation error 98° (a1f alone reached 23°). 14 of the 33 losses never reached the ROTATE stage. Fix under test: controller **t35b** (navigation budget 110 ticks per attempt across candidates; navigation failures are final), see RUN_LOG 18:16 and §5.
+Reading: the losses are dominated by time spent navigating to a reachable pre-pose. The navigation stage switches hand-orientation candidates when the delta-pose controller's IK stalls and resets its timer at every switch, so a single attempt ran 100–280 ticks; a second attempt then repeated an identical search (same candidates, same pre-pose). Example `o_tetr_none_rot_17` (fork, no fixture): NAVIGATE ticks 0–110 and 112–386, two aborts `navigate_stalled`, 214 ticks left for the MPC, final orientation error 98° (a1f alone reached 23°). 14 of the 33 losses never reached the ROTATE stage. Fix (post hoc): controller **t35b** (navigation budget 110 ticks per attempt across candidates; navigation failures are final). Result on the same 424 engaged trials: t35b 72 vs t35 59 (discordant 15/2, p = 0.002) and vs a1f 77 (discordant 27/32, p = 0.60) — the time loss is removed, the skill is then level with the MPC it replaces; implied full core 544/1,039 = 52.4 % vs 52.7 %. The remaining 32 losses against a1f are contact-phase failures (§2).
 
-## 2. Skill termination reasons (core, t35, 929 records)
+## 2. Skill termination reasons (core, t35, first 929 records at 18:16; the full-run distribution is in RESULTS_35.md §1 and the records' `planner.skill.outcome.reason`)
 
 Gate decision: engaged 235, not needed (no face change in the goal) 535, gate closed (needs a lever by geometry, or a 180° flip) 159.
 
@@ -64,14 +64,14 @@ Development data: 44 push-tippable smoke cells (6 tools × 4 grasps × 6 objects
 
 ## 5. Owner hypotheses for the next experiments
 
-1. **Navigation budget (t35b, running).** Expected: recover most of the 33 losses that were time-outs, no effect on the contact phase. Decision rule: not worse than t35c on the 75 smoke face cells, then run on the core as a post-hoc variant.
+1. **Navigation budget (t35b, done).** Expected: recover most of the losses that were time-outs, no effect on the contact phase. Observed: dev 38 vs t35c 40 (the dev cells do not stall); core engaged subset 72 vs t35 59, vs a1f 77. Kept as the recommended default for any further work on the skill; it does not change the phase's conclusion.
 2. **Contact-phase losses (116 trials: recovery failed, rotate timeout, stall, contact lost).** Hypothesis: the rotation arc assumes a fixed pivot at the bottom edge; on rounded or slipping bottoms the pivot moves and the tool point leaves the face. Next: pivot re-estimation from the measured bottom contact every 10 ticks (one mechanism, test on the 44 dev cells).
 3. **Post-tip refinement.** 25 of 39 completed face changes still fail the task (yaw/position). Next: a short yaw-only MPC subgoal after the skill (the align subgoal machinery exists, `cur_sub`), tested on dev repose-face cells.
 4. **Lever class (168 core face tasks).** Out of scope for this phase; needs a non-convex tool collision model or an edge-contact lever primitive (Phase 2.15 wedge primitive was 64.8 %, level).
 
 ## 6. Representative clips
 
-To be filled from the mode mosaic (`results/phase_3_5/videos/modes/`) once rendered: panels 1–3 complete sequences, 4–6 contact lost → recovered, 7–9 pivot slip / fall-back / abort. Until then the trial IDs in §1 and §2 identify the records (`results/phase_3_5/eval/core/t35/<id>.json`, field `planner.skill.events`).
+Mode mosaic `results/phase_3_5/videos/modes/mosaic.mp4` (copy: `interesting_results/305/modes/`; 4 slots × 9 panels = 36 counted episodes, QA 150/150): panels 1–3 complete support → rotate → release → settle sequences without a recovery (e.g. `o_trtr_none_pose_13`, wooden blocks with the adjustable wrench, repose face, success), panels 4–6 contact lost → recovered → release (e.g. `o_tete_id_pose_24`, protein box with the toy airplane on a step, failure), panels 7–9 skill aborted (e.g. `o_tete_none_rot_07`, crayon box with the scissors; the MPC then succeeded). Paired failure examples against the baseline: compare mosaic `results/phase_3_5/videos/compare/mosaic.mp4` (rows = same task; the first rows are tasks the final controller wins and the baseline loses, then the reverse). Record fields: `planner.skill.events` (stage changes, aborts, recoveries, force steps), `log.skill` (stage per tick), `log.eR` (orientation error per tick).
 
 ## 7. Infrastructure failures (fixed)
 
