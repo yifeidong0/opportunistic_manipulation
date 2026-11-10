@@ -72,16 +72,20 @@ def build():
     add("<h2>Legacy baseline on the same core (3×3 mosaic)</h2>" + pg.video("baseline", "Legacy baseline (Phase 3.3 MPC with the W32 world model under the rigid attachment, a1f) on the core: panels 1–6 development-exposed tool or object, 7–9 never used in Phase 3.5 development; per panel the first 6 of 9 slots are successes, then failures (curated qualitative evidence, not a rate). The sidebar header of this mosaic reads \"FROZEN tool\" (attachment condition); the controller is the baseline throughout."))
     add("<h2>Baseline and final controller on the same tasks</h2>" + pg.video("compare", "Rows = the same core task; columns = legacy baseline (a1f), final controller, final controller with learned TG selection."))
     add("<h2>Contact-mode sequences: complete, recovered, failed</h2>" + pg.video("modes", "The tipping skill's measured stages from the records' mode logs: complete support → rotate → release → settle without a recovery (top row), contact lost then recovered and released (middle), skill aborted (bottom). The label prefix names the skill class; the suffix is the measured task outcome, so an aborted skill can still end in a task success through the MPC that follows it."))
-    add("<h2>Tool and grasp selection on the broad suite</h2>" + pg.video("selection", "Selection-suite tasks where the universal fixed configuration, the geometry rule and the learned TG selector chose different configurations."))
-    for title, key in (("4. Failures and limits", "4. Failures"), ("5. Next", "5. Next"), ("6. Related work", "6. Related"), ("7. Reproduction", "7. Reproduction")):
+    sel_v = pg.video("selection", "Selection-suite tasks where the universal fixed configuration, the geometry rule and the learned TG selector chose different configurations.")
+    if "not rendered" in sel_v:
+        sel_v = '<p class="muted">No selection mosaic: the selection suite is incomplete at the end of the phase (completed counts in §8); the compare mosaic above shows the learned TG selection on 36 tasks next to the baseline and the final controller.</p>'
+    add("<h2>Tool and grasp selection on the broad suite</h2>" + sel_v)
+    for title, key in (("4. Failures and limits", "4. Failures"), ("5. Next", "5. Next"), ("6. Related work", "6. Related"), ("7. Reproduction", "7. Reproduction"), ("8. Counts: planned / completed / invalid / pending", "8. Counts")):
         sec = section_md(RP, key)
         if sec.strip():
             add(f"<h2>{escape(title)}</h2>" + paras(sec))
-            for hp in ("| bucket", "| queue", "| step"):
+            for hp in ("| bucket", "| queue", "| step", "| run"):
                 t = md_table(sec, hp)
                 if t:
                     add(t)
-    add("<h2>Full result tables</h2>" + "".join(f"<h3>{escape(h)}</h3>" + paras(section_md(RM, h)) + "".join(md_table(section_md(RM, h), hp) for hp in ("| controller", "| arm", "| stratum", "| by", "| gate", "| bucket", "| model", "| context")) for h in ("1.", "2.", "2b.", "3.", "4.", "5.", "6.")))
+    heading = lambda h: next((l.lstrip("# ").strip() for l in RM.splitlines() if l.startswith("## " + h)), h)
+    add("<h2>Full result tables</h2>" + "".join(f"<h3>{escape(heading(h))}</h3>" + paras(section_md(RM, h)) + "".join(md_table(section_md(RM, h), hp) for hp in ("| controller", "| arm", "| stratum", "| by", "| gate", "| bucket", "| model", "| context")) for h in ("1.", "2.", "2b.", "4.", "5.", "6.")))
     add(f'<footer>Branch nov_5_contact_graph_2_13 · commit {subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()} · records results/phase_3_5/eval · catalog sha {json.load(open(D / "CATALOG_35.json"))["sha256"][:12]} · manifests MANIFEST_35_*.json</footer></div><script>{JS}</script>')
     (A / "page.html").write_text("\n".join(body)); json.dump(pg.files, open(A / "files.json", "w"), indent=1); print("page", (A / "page.html").stat().st_size, "bytes,", len(pg.files), "files")
 
