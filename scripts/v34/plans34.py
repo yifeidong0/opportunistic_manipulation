@@ -105,7 +105,7 @@ def main():
             cs = [s.get("fixed"), s.get("geo"), s.get("wm_TGF")]
             if None in cs or len(set(cs)) < 3:                                  # three different configurations on the same task (no episode shown twice)
                 continue
-            R_ = [rec("test", exec_id(tid, c)) for c in cs]
+            R_ = [rec(SEL["split"], exec_id(tid, c)) for c in cs]
             if any(r is None or not r.get("log") for r in R_):
                 continue
             pri = 0 if (R_[2]["success"] and not R_[0]["success"]) else (2 if (R_[0]["success"] and not R_[2]["success"]) else 1); T.append((pri, tid, cs, R_))
@@ -116,7 +116,7 @@ def main():
         n = 3 * (len(T) // 3); T = T[:n]
         for row in range(3):
             for col in range(3):
-                panels.append(dict(title=names[col], episodes=[dict(set="test", id=exec_id(T[3 * k + row][1], T[3 * k + row][2][col]), label=f"{names[col]}: {cname(T[3 * k + row][2][col])} · {Tm[T[3 * k + row][1]]['strat']} · {'success' if T[3 * k + row][3][col]['success'] else 'failure'}") for k in range(n // 3)]))
+                panels.append(dict(title=names[col], episodes=[dict(set=SEL["split"], id=exec_id(T[3 * k + row][1], T[3 * k + row][2][col]), label=f"{names[col]}: {cname(T[3 * k + row][2][col])} · {Tm[T[3 * k + row][1]]['strat']} · {'success' if T[3 * k + row][3][col]['success'] else 'failure'}") for k in range(n // 3)]))
         rule = "rows = three different test tasks per slot; columns = universal fixed / geometry / WM on the same task (three different configurations); equal numbers of tasks where only the WM choice succeeds and where only the fixed choice succeeds come first, then other tasks"
     elif a.kind in ("tools", "fixtures"):                                       # dev crossed matrix: one choice varies inside a row, the other two fixed
         rows = []; Td = tasks("dev")

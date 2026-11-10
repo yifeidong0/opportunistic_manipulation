@@ -239,17 +239,21 @@ def test_section(L, summ, sel_name, label="test"):
     miss = set(SEL.get("missing", []))
     doneP = [tid for tid in Pall if tid not in miss and all(exec_id(tid, Pall[tid][k]) in O for k in PRIMARY)]; done = [tid for tid in Pall if tid not in miss and Tm[tid].get("block") != "B" and all(exec_id(tid, c) in O for c in Pall[tid].values())]
     L += [f"## {label.capitalize()} comparison (selection file selections_{sel_name}.json, score variant {SEL['variant']}, reps {SEL['reps']})", "",
-          f"Status: primary selectors complete on {len(doneP)} / {len(Pall)} eligible tasks; all selectors complete on {len(done)} block-A tasks; {pend} of {len(SEL['execute'])} declared episodes pending; ineligible (robot-free settle drift) {len(SEL['ineligible'])}. Universal fixed configuration (dev-chosen): **{SHORTN.get(SEL['univ'], SEL['univ'])}** (dev success {100 * SEL['univ_dev_success']:.1f} %, in-sample). Reference grasps: " + ", ".join(f"{TOOLN[t]} {g.split(':')[1]}" for t, g in SEL["gref"].items()) + ".", ""]
+          f"Status: primary selectors complete on {len(doneP)} / {len(Pall)} eligible tasks;" + (f" all selectors complete on {len(done)} block-A tasks;" if label == "test" else "") + f" {pend} of {len(SEL['execute'])} declared episodes pending; ineligible (robot-free settle drift) {len(SEL['ineligible'])}. Universal fixed configuration (dev-chosen): **{SHORTN.get(SEL['univ'], SEL['univ'])}** (dev success {100 * SEL['univ_dev_success']:.1f} %, in-sample). Reference grasps: " + ", ".join(f"{TOOLN[t]} {g.split(':')[1]}" for t, g in SEL["gref"].items()) + ".", ""]
     if doneP:
         yP = lambda k: [int(O[exec_id(tid, Pall[tid][k])]["success"]) for tid in doneP]; gP = [Tm[tid]["asset"] for tid in doneP]; base = yP("fixed"); summ[label + "_primary"] = {}
-        L += [f"**Primary comparison (H1, H2) on all {len(doneP)} tasks with the primary selectors complete (blocks A + B):**", "", "| selector | end-to-end success [95 %] | vs universal fixed: Δ pp [task bootstrap] [object-clustered] | discordant (+/−) | McNemar p |", "|---|---|---|---|---|"]
+        L += [(f"**Primary comparison (H1, H2) on all {len(doneP)} tasks with the primary selectors complete (blocks A + B):**" if label == "test" else f"**Transfer (H5, exploratory): primary selectors on all {len(doneP)} transfer tasks (objects outside W32 training):**"), "", "| selector | end-to-end success [95 %] | vs universal fixed: Δ pp [task bootstrap] [object-clustered] | discordant (+/−) | McNemar p |", "|---|---|---|---|---|"]
         for k in PRIMARY:
             v = yP(k); p_, n10, n01 = mcnemar(v, base); lo, hi = boot_diff(v, base); clo, chi = boot_diff(v, base, gP); summ[label + "_primary"][k] = dict(k=int(sum(v)), n=len(v), d=100 * (np.mean(v) - np.mean(base)), ci=[lo, hi], ci_obj=[clo, chi], p=p_, plus=n10, minus=n01)
             L.append(f"| {NAMES[k]} (`{k}`) | {pct(int(sum(v)), len(v))} {ci(int(sum(v)), len(v))} | {100 * (np.mean(v) - np.mean(base)):+.1f} [{lo:+.1f}, {hi:+.1f}] [{clo:+.1f}, {chi:+.1f}] | {n10} / {n01} | {p_:.3f} |")
         v = yP("wm_TGF"); g_ = yP("geo"); p2, n10, n01 = mcnemar(v, g_); lo, hi = boot_diff(v, g_); clo, chi = boot_diff(v, g_, gP); p1 = summ[label + "_primary"]["wm_TGF"]["p"]
         ps = sorted([("H1", p1), ("H2", p2)], key=lambda x: x[1]); holm = {ps[0][0]: min(1.0, 2 * ps[0][1]), ps[1][0]: min(1.0, max(2 * ps[0][1], ps[1][1]))}
         summ[label + "_primary"]["H2"] = dict(d=100 * (np.mean(v) - np.mean(g_)), ci=[lo, hi], ci_obj=[clo, chi], p=p2, plus=n10, minus=n01); summ[label + "_primary"]["holm"] = holm
-        L += ["", f"* **H1** WM TGF vs universal fixed: {summ[label + '_primary']['wm_TGF']['d']:+.1f} pp, McNemar p {p1:.3f}, Holm-adjusted {holm['H1']:.3f}.", f"* **H2** WM TGF vs geometry/screening: {100 * (np.mean(v) - np.mean(g_)):+.1f} pp [{lo:+.1f}, {hi:+.1f}] (object-clustered [{clo:+.1f}, {chi:+.1f}]), discordant {n10}/{n01}, McNemar p {p2:.3f}, Holm-adjusted {holm['H2']:.3f}.", ""]
+        if label == "test":
+            L += ["", f"* **H1** WM TGF vs universal fixed: {summ[label + '_primary']['wm_TGF']['d']:+.1f} pp, McNemar p {p1:.3f}, Holm-adjusted {holm['H1']:.3f}.", f"* **H2** WM TGF vs geometry/screening: {100 * (np.mean(v) - np.mean(g_)):+.1f} pp [{lo:+.1f}, {hi:+.1f}] (object-clustered [{clo:+.1f}, {chi:+.1f}]), discordant {n10}/{n01}, McNemar p {p2:.3f}, Holm-adjusted {holm['H2']:.3f}.", ""]
+        else:
+            L += ["", f"* Transfer: WM TGF vs universal fixed {summ[label + '_primary']['wm_TGF']['d']:+.1f} pp (McNemar p {p1:.3f}); vs geometry {100 * (np.mean(v) - np.mean(g_)):+.1f} pp (p {p2:.3f}); exploratory, {len(doneP)} tasks on 4 objects.", ""]
+            return
     P = {tid: Pall[tid] for tid in done}
     L += [f"### All selectors on block A ({len(done)} tasks complete)", ""]
     if not done:

@@ -42,7 +42,14 @@ stability, pick-up reliability, wall on the side the object must tip to); sequen
 **Test (192 tasks):** running.
 
 ## 4. Failures and limits
-Pending.
+* **Simulation only.** ManiSkill3 / SAPIEN with known object and tool geometry and simulator state measurements; no perception, no real robot. Walls are placed by the experimenter (external setup); the robot never fetches or moves them.
+* **Task generalisation, not category transfer, for the main test.** All 8 main objects are in W32's training play; the 192 test tasks are new scenes. The transfer check uses 4 objects outside W32 training (one "unseen family", three unseen instances of familiar Phase 2.8 categories), 22 tasks, primary selectors only — exploratory and small.
+* **Small catalog.** 4 tools × 2 grasps × 3 fixture options; one wall recipe at two fixed sides. Many admissible alternatives (other grasps, wall heights, blocks, rails, placements chosen by the model) were not offered.
+* **Single seed per (task, configuration).** Outcomes are partly random; the seed-1 replicate quantifies how much (repeatability section). The dev hindsight oracle (87.5 %) is optimistic for that reason.
+* **Weak outer score by design limit, not by bug (checked).** The imagined start state is accurate (grasp within 2 mm / 2°, TCP within 2 mm), the imagined first decision has the same proposal type as the executed one (≈ 97 %), and W32 ranks first-step progress moderately (ρ ≈ 0.3), but first-step progress does not predict end-to-end success, and imagining 2–4 controller decisions ahead ranks worse (compounding model error). The frozen variant was the best of 13 on 27 informative dev tasks (pair-weighted AUC 0.58).
+* **Fixed configurations chosen in-sample on 32 dev tasks** (the universal choice had 59 % dev success in-sample); object- and task-type-specific choices rest on only 4 and 8 dev tasks each.
+* **Block B ran the primary selectors only** (declared before the test); the decomposition and specialisation tables use block A (96 tasks) and are exploratory.
+* **Bug during the run (fixed, no effect on test):** the transfer scoring jobs first failed on a manifest lookup and were relaunched; nothing else was re-run.
 
 ## 5. Next
 Pending.
