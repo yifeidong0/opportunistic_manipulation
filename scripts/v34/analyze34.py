@@ -353,6 +353,26 @@ def testcross_section(L, summ):
           f"* Outcome variance: task {100 * rt:.0f} %, configuration {100 * rc_:.0f} %, both {100 * rtc:.0f} % (dev: 57 / 3 / 60 %).", ""]
 
 
+def confirm_section(L, summ):
+    """Confirmatory block C (declared 07:27): WM-average universal (mug :037, no wall) vs dev-outcome universal (screwdriver :014 + wall -y), new tasks."""
+    f = D4 / "CONFIRM_34.json"
+    if not f.exists():
+        return
+    C = json.load(open(f)); O = load_outcomes("confirm"); T = C["tasks"]
+    def eid(t, c):
+        cc = c if t["fixture_options"][c.split("|")[2]]["ok"] else c.rsplit("|", 1)[0] + "|none"; return exec_id(t["id"], cc)
+    done = [t for t in T if all(eid(t, c) in O for c in C["configs"])]
+    L += ["## Confirmatory test on new tasks (block C, declared 07:27 before any of its episodes)", "", f"Hypothesis: {C['hypothesis']}. Tasks complete: {len(done)} / {len(T)}.", ""]
+    if not done:
+        return
+    y = {c: [int(O[eid(t, c)]["success"]) for t in done] for c in C["configs"]}; a, b, nw = y[C["configs"][1]], y[C["configs"][0]], y[C["configs"][2]]
+    p_, n10, n01 = mcnemar(a, b); lo, hi = boot_diff(a, b); clo, chi = boot_diff(a, b, [t["asset"] for t in done]); p2, m10, m01 = mcnemar(nw, b); lo2, hi2 = boot_diff(nw, b); p3, k10, k01 = mcnemar(a, nw); lo3, hi3 = boot_diff(a, nw)
+    summ["confirm"] = dict(n=len(done), wm_univ=dict(k=int(sum(a)), n=len(a)), fixed=dict(k=int(sum(b)), n=len(b)), nowall=dict(k=int(sum(nw)), n=len(nw)), d=100 * (np.mean(a) - np.mean(b)), ci=[lo, hi], ci_obj=[clo, chi], p=p_, plus=n10, minus=n01, d_nowall=100 * (np.mean(nw) - np.mean(b)), p_nowall=p2, d_tool=100 * (np.mean(a) - np.mean(nw)), p_tool=p3)
+    L += ["| configuration | block-C success [95 %] |", "|---|---|", f"| dev-outcome universal: screwdriver :014 + wall −y | {pct(int(sum(b)), len(b))} {ci(int(sum(b)), len(b))} |", f"| WM-average universal: mug :037, no wall | {pct(int(sum(a)), len(a))} {ci(int(sum(a)), len(a))} |", f"| screwdriver :014, no wall (secondary) | {pct(int(sum(nw)), len(nw))} {ci(int(sum(nw)), len(nw))} |", "",
+          f"* **Confirmatory test:** WM-average universal − dev-outcome universal = {100 * (np.mean(a) - np.mean(b)):+.1f} pp [{lo:+.1f}, {hi:+.1f}] (object-clustered [{clo:+.1f}, {chi:+.1f}]), discordant {n10} / {n01}, exact McNemar p {p_:.3f}.",
+          f"* Decomposition (secondary): removing the wall from the dev-outcome configuration {100 * (np.mean(nw) - np.mean(b)):+.1f} pp [{lo2:+.1f}, {hi2:+.1f}] (p {p2:.3f}); mug :037 vs screwdriver :014, both without a wall, {100 * (np.mean(a) - np.mean(nw)):+.1f} pp [{lo3:+.1f}, {hi3:+.1f}] (p {p3:.3f}).", ""]
+
+
 def posthoc_section(L, summ, sel_name):
     """Post-hoc follow-up (declared 06:11 after block A): wm_univ and wm_F, observed on block A, executed on block B with the frozen selections."""
     f = RES / f"selections_{sel_name}.json"
@@ -385,7 +405,7 @@ def main():
     L = [f"# Phase 3.4 results (generated {time.strftime('%Y-%m-%d %H:%M CET')}, commit {commit}, scripts/v34/analyze34.py)", "",
          "End-to-end success = sustained goal (30° / 3 cm, 3 settled ticks) AND tool retained, over requested eligible task scenes; acquisition / transport failures, drops, object loss, timeouts and workspace stops are failures. Inner controller for every configuration: a1 (Phase 3.3).", ""]
     catalog_section(L); dev_section(L, summ); test_section(L, summ, a.sel)
-    posthoc_section(L, summ, a.sel); testcross_section(L, summ)
+    posthoc_section(L, summ, a.sel); confirm_section(L, summ); testcross_section(L, summ)
     try:                                                                       # offline outcome-model diagnostic (scripts/v34/outcome34.py), kept across reruns
         prev = json.load(open(RES / "summary_34.json")).get("offline_outcome")
         if prev:

@@ -178,6 +178,9 @@ def build(a):
         sec("Where the world model did help: one configuration for all tasks (post-hoc)")
         ph = md.split("## Post-hoc follow-up", 1)[1].split("\n## ", 1)[0]
         B.append("<p>The configuration with the best <i>average</i> imagined score over the 32 development tasks (mug handle grasp :037, no wall; fixed at the freeze, no outcomes used) beat the configuration with the most development successes on block A (+7.3 pp). Declared as a follow-up before running it, the same comparison on block B — tasks that did not generate the observation — gave:</p>" + md_table(ph, "| selector | block-B success") + "".join(f"<p class='muted'>{inline(escape(l[2:]))}</p>" for l in ph.split("\n") if l.startswith("* Blocks A + B")) + "<p>One replication at p ≈ 0.05: suggestive, not established. Per task, the same predictions do not rank configurations; averaged over many tasks they smooth out the noise of 32 single-seed outcomes.</p>")
+        if "## Confirmatory test on new tasks" in md:
+            cf = md.split("## Confirmatory test on new tasks", 1)[1].split("\n## ", 1)[0]
+            B.append("<h3>Confirmatory test on 96 new tasks (block C, declared before running)</h3>" + md_table(cf, "| configuration |") + "".join(f"<p>{inline(escape(l[2:]))}</p>" for l in cf.split("\n") if l.startswith("* ")))
         B.append(pg.video("universal", "<b>Block-B tasks where the two universal choices disagree</b>, in the measured proportion (13 tasks where only the model-average choice succeeds, 5 where only the outcome-count choice succeeds → 9 : 3 rows). Columns: universal configuration from development outcomes (screwdriver :014 + wall −y), universal configuration from the model's average score (mug :037, no wall), the model's per-task choice."))
     sec("Does a wall help?")
     B.append(md_table(md, "| comparison | pairs | success with wall"))

@@ -1,4 +1,4 @@
-# Phase 3.4 results (generated 2026-11-10 06:45 CET, commit 6c01dd2, scripts/v34/analyze34.py)
+# Phase 3.4 results (generated 2026-11-10 07:28 CET, commit e53a0e3, scripts/v34/analyze34.py)
 
 End-to-end success = sustained goal (30° / 3 cm, 3 settled ticks) AND tool retained, over requested eligible task scenes; acquisition / transport failures, drops, object loss, timeouts and workspace stops are failures. Inner controller for every configuration: a1 (Phase 3.3).
 
@@ -262,7 +262,7 @@ Status: primary selectors complete on 192 / 192 eligible tasks; all selectors co
 | Great_Dinos_Triceratops_Toy | mug 5, screwdriver 3, hammer 2, spatula 2 | 037 5, 014 2, 087 2, 127 1, 123 1, 068 1 | none 9, wall_px 2, wall_my 1 |
 | Schleich_African_Black_Rhino | screwdriver 8, mug 4 | 014 6, 037 4, 127 2 | none 6, wall_px 4, wall_my 2 |
 
-**Compute.** WM selection: 421 s per task on one CPU core (median 423 s; 19.9 configurations; 20.9 s per configuration for two imagined controller decisions, each = proposal generation + IK walk + W32 rollouts of ≈ 24 proposals × 5 members + the re-roll with release tail; 16 parallel jobs share 16 cores, so single-job times are ≈ 2–3× the uncontended ones). Execution: 127 s wall per episode (acquisition + transport + ≤ 600 actions). Fixed, random and lookup selectors cost no model evaluation; the geometry selector reuses the reach count of the scorer's IK walk.
+**Compute.** WM selection: 421 s per task on one CPU core (median 423 s; 19.9 configurations; 20.9 s per configuration for two imagined controller decisions, each = proposal generation + IK walk + W32 rollouts of ≈ 24 proposals × 5 members + the re-roll with release tail; 16 parallel jobs share 16 cores, so single-job times are ≈ 2–3× the uncontended ones). Execution: 130 s wall per episode (acquisition + transport + ≤ 600 actions). Fixed, random and lookup selectors cost no model evaluation; the geometry selector reuses the reach count of the scorer's IK walk.
 
 ## Post-hoc follow-up on block B (exploratory; declared 06:11 after block A, before any of these episodes ran)
 
@@ -278,13 +278,17 @@ Block-A observations re-tested on the 96 block-B tasks (not used to form them), 
 * Blocks A + B (192 tasks; A generated the hypothesis, so this pooled value is descriptive): `wm_univ` 126/192 = 65.6 % vs fixed 109/192 = 56.8 %, +8.9 pp [+2.6, +15.1], p 0.009.
 * Blocks A + B (192 tasks; A generated the hypothesis, so this pooled value is descriptive): `wm_F` 118/192 = 61.5 % vs fixed 109/192 = 56.8 %, +4.7 pp [-1.0, +10.4], p 0.150.
 
+## Confirmatory test on new tasks (block C, declared 07:27 before any of its episodes)
+
+Hypothesis: WM-average universal configuration (mug :037, no wall) > dev-outcome universal configuration (screwdriver :014 + wall -y); two-sided exact McNemar, alpha 0.05, single test. Tasks complete: 0 / 96.
+
 ## Independent crossed matrix on test tasks (exploratory diagnostic, declared 06:14)
 
-8 / 24 test tasks complete with every admissible configuration (block-A tasks; per object the first (by id) yaw, face, and pose_yaw (even objects) / pose_face (odd objects) task; every admissible configuration).
+24 / 24 test tasks complete with every admissible configuration (block-A tasks; per object the first (by id) yaw, face, and pose_yaw (even objects) / pose_face (odd objects) task; every admissible configuration).
 
-* Hindsight oracle 100.0 %, average configuration 37.5 %, no configuration succeeds on 0 tasks; on these tasks: universal fixed 62.5 %, WM TGF 62.5 %, geometry 62.5 %, random 50.0 %, WM-chosen universal 50.0 %.
-* Ranking of ALL admissible configurations by the frozen score: within-task AUC 0.680 over 8 informative tasks (pair-weighted 0.614).
-* Outcome variance: task 23 %, configuration 11 %, both 35 % (dev: 57 / 3 / 60 %).
+* Hindsight oracle 79.2 %, average configuration 32.5 %, no configuration succeeds on 5 tasks; on these tasks: universal fixed 45.8 %, WM TGF 45.8 %, geometry 41.7 %, random 41.7 %, WM-chosen universal 45.8 %.
+* Ranking of ALL admissible configurations by the frozen score: within-task AUC 0.654 over 19 informative tasks (pair-weighted 0.620).
+* Outcome variance: task 40 %, configuration 5 %, both 46 % (dev: 57 / 3 / 60 %).
 
 ## Offline diagnostic: a success model trained on development outcomes (exploratory, post-hoc)
 
