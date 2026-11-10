@@ -195,6 +195,31 @@ def main():
             rows.append([arm, f"{n_done}/{len(idx)} complete (of 12)", int(tot["ticks"]), int(tot["decisions"]), int(tot["restores"]), len(nodes), edges, fcs, f"{1000 * fcs / max(tot['ticks'], 1):.2f}", f"{int(tot['teacher_complete'])}/{int(tot['teacher'])}", f"{int(tot['teacher_face'])}/{int(tot['teacher'])}", f"{tot['seconds'] / 3600:.2f}"])
             S["play"][arm] = dict(sessions=len(idx), complete=n_done, ticks=int(tot["ticks"]), nodes=len(nodes), edges=edges, face_changes=fcs, teacher=int(tot["teacher"]), teacher_complete=int(tot["teacher_complete"]), teacher_face=int(tot["teacher_face"]))
     md.append(md_table(["arm", "sessions", "charged ticks", "decisions", "restores", "unique nodes", "edges", "settled face changes", "face changes / 1k ticks", "teacher complete", "teacher face changes", "wall h"], rows) if rows else "No play sessions yet.\n")
+    # ---- selection suite
+    sj = D / "SELECTIONS_35.json"; sd = E / "selection" / "t35"
+    if sj.exists() and sd.exists():
+        SEL = json.load(open(sj)); arms = SEL["arms"]; R = {}
+        for f in sd.glob("*.json"):
+            try:
+                r = json.load(open(f)); R[f.stem] = dict(success=bool(r["success"]), init=r.get("init_status"))
+            except Exception:
+                pass
+        tasks = list(arms["fixed"]); rec_of = lambda arm, t: R.get(f"{t}__{arms[arm][t].replace(':', '-')}")
+        md.append(f"\n## 4b. Tool/grasp selection suite (1,039 tasks; frozen selections SELECTIONS_FREEZE_35.json; inner controller t35; executed in salted-hash task order, so the completed prefix is a balanced subset)\n"); rows = []; S["selection"] = {}
+        for arm in ("fixed", "random", "geo", "TG", "T", "G", "catfix"):
+            got = [t for t in tasks if rec_of(arm, t) is not None]; k = sum(int(rec_of(arm, t)["success"]) for t in got); ic = sum(1 for t in got if rec_of(arm, t)["init"] == "init_collision")
+            lo, hi = wilson(k, len(got)) if got else (0, 0); rows.append([arm, pct(k, len(got)), f"[{100 * lo:.1f}, {100 * hi:.1f}]", f"{len(tasks) - len(got)} pending", ic, len({arms[arm][t] for t in tasks})]); S["selection"][arm] = dict(k=k, n=len(got))
+        md.append(md_table(["arm", "success (completed tasks)", "95 % CI", "status", "init collisions (counted as failures)", "distinct configurations"], rows))
+        for a_, b_ in (("TG", "fixed"), ("TG", "geo"), ("TG", "random"), ("geo", "fixed"), ("random", "fixed")):
+            common = [t for t in tasks if rec_of(a_, t) is not None and rec_of(b_, t) is not None]
+            if common:
+                ka = sum(int(rec_of(a_, t)["success"]) for t in common); kb = sum(int(rec_of(b_, t)["success"]) for t in common); d10 = sum(1 for t in common if rec_of(a_, t)["success"] and not rec_of(b_, t)["success"]); d01 = sum(1 for t in common if rec_of(b_, t)["success"] and not rec_of(a_, t)["success"])
+                md.append(f"- paired {a_} vs {b_} on {len(common)} common tasks: {pct(ka, len(common))} vs {pct(kb, len(common))}, Δ {100 * (ka - kb) / len(common):+.1f} pp, discordant {d10}/{d01}, exact McNemar p = {mcnemar(d10, d01):.3f}"); S[f"sel_paired_{a_}_{b_}"] = dict(n=len(common), a=ka, b=kb, d10=d10, d01=d01, p=mcnemar(d10, d01))
+        # Holm over H1 (core t35 vs a1f) and H2 (TG vs fixed)
+        ps = {k: S[k]["p"] for k in ("core_paired_t35", "sel_paired_TG_fixed") if k in S}
+        if len(ps) == 2:
+            order = sorted(ps, key=lambda k: ps[k]); adj = {order[0]: min(1.0, 2 * ps[order[0]]), order[1]: min(1.0, max(ps[order[1]], 2 * ps[order[0]]))}; S["holm"] = adj
+            md.append(f"\n**Holm correction over H1 (core, t35 vs a1f) and H2 (selection, TG vs fixed):** adjusted p = {adj.get('core_paired_t35', float('nan')):.3f} (H1), {adj.get('sel_paired_TG_fixed', float('nan')):.3f} (H2).\n")
     # ---- world models (matched held-out evaluation)
     wj = OUT / "wmeval35.json"
     if wj.exists():

@@ -249,7 +249,7 @@ class Tip35:
                 self.events.append(dict(tick=tick, ev="drive_only_no_blocker")); self.attempts = c["max_attempts"]; self._set("DONE"); return None, None
             if self.attempts == 0 and not self._gate_ok(m):
                 self.events.append(dict(tick=tick, ev="gate_closed", gate=self.cfg.get("gate"))); self.attempts = c["max_attempts"]; self._set("DONE"); return None, None
-            self.attempts += 1; self.recover = 0; self.tilt_peak = 0.0; self.piv_slip = 0.0; self.delta = 0.0; self.theta_des = 0.0; self.th_hist = []; self.stall = 0; self.rot_ticks = 0; self.turn_hold = None
+            self.attempts += 1; self.recover = 0; self.tilt_peak = 0.0; self.piv_slip = 0.0; self.delta = 0.0; self.theta_des = 0.0; self.th_hist = []; self.stall = 0; self.rot_ticks = 0; self.turn_hold = None; self.nav_total = 0
             self._set("NAVIGATE"); self.nav_i = 0
             x_pre = self.p_c0 - self.u_dir * c["pre_offset_m"]; self.wps = [self._clamp_ws(self._tcp_for_tool_point(x_pre + [0, 0, c["above_m"]])), self._clamp_ws(self._tcp_for_tool_point(x_pre))]
             self.events.append(dict(tick=tick, ev="hold_orientation", rotvec_deg=np.degrees((self.R_hold * self._tcp(m)[1].inv()).as_rotvec()).round(1).tolist(), tool_reach=round(self.tool_reach, 3), wps=[w.round(3).tolist() for w in self.wps]))
@@ -265,13 +265,16 @@ class Tip35:
                 return None, ("subgoal", None)
             if self.support is None:
                 self.events.append(dict(tick=tick, ev="align_no_blocker")); self.attempts = c["max_attempts"]; self._set("DONE"); return None, ("subgoal", None)
-            self.attempts += 1; self.recover = 0; self.tilt_peak = 0.0; self.piv_slip = 0.0; self.delta = 0.0; self.theta_des = 0.0; self.th_hist = []; self.stall = 0; self.rot_ticks = 0; self._set("NAVIGATE"); self.nav_i = 0
+            self.attempts += 1; self.recover = 0; self.tilt_peak = 0.0; self.piv_slip = 0.0; self.delta = 0.0; self.theta_des = 0.0; self.th_hist = []; self.stall = 0; self.rot_ticks = 0; self.nav_total = 0; self._set("NAVIGATE"); self.nav_i = 0
             x_pre = self.p_c0 - self.u_dir * c["pre_offset_m"]; self.wps = [self._tcp_for_tool_point(x_pre + [0, 0, c["above_m"]]), self._tcp_for_tool_point(x_pre)]
             if self.beta_roll is None:
                 return self._abort("unreachable_prepose")
         self.used_ticks = getattr(self, "used_ticks", 0) + 1
         self.t_stage += 1; st = self.stage; tp, tR = self._tcp(m); F = self._tool_force(m); src = f"tip35:{st}"
         if st == "NAVIGATE":
+            self.nav_total = getattr(self, "nav_total", 0) + 1
+            if self.nav_total > c.get("nav_budget_ticks", 10**9):
+                self.events.append(dict(tick=tick, ev="nav_budget", nav_total=self.nav_total, cand_i=self.cand_i)); return self._abort("navigate_timeout")
             rot_err = float(np.degrees(np.linalg.norm((self.R_hold * tR.inv()).as_rotvec())))
             if self.nav_i == 0 and rot_err > 8.0 and self.t_stage <= 60:
                 Rc_, p_, _ = self._pose(m); Vw_ = p_ + Rc_.apply(self.V_b); dxy = float(np.min(np.linalg.norm((Vw_ - tp)[:, :2], axis=1)))
@@ -411,7 +414,7 @@ class Tip35:
 
     def _abort(self, reason):
         self.events.append(dict(tick=self.tick, ev="abort", reason=reason, stage=self.stage)); self.outcome = dict(ok=False, reason=reason, tilt_peak=round(self.tilt_peak, 1))
-        final = self.attempts >= self.cfg["max_attempts"] or reason in ("rotate_timeout", "stalled_unrecovered") or getattr(self, "used_ticks", 0) >= self.cfg["skill_budget_ticks"]   # no second attempt after a stall: hand the remaining budget to the MPC
+        final = self.attempts >= self.cfg["max_attempts"] or reason in ("rotate_timeout", "stalled_unrecovered") or (self.cfg.get("final_nav_abort") and reason in ("navigate_timeout", "navigate_failed", "navigate_stalled", "unreachable_prepose", "no_tool_contact")) or getattr(self, "used_ticks", 0) >= self.cfg["skill_budget_ticks"]   # no second attempt after a stall: hand the remaining budget to the MPC
         self._set("DONE" if final else "IDLE"); return None, None
 
     def _finish(self, m, src):

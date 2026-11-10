@@ -1,13 +1,13 @@
 # Phase 3.5 results
 
-Generated 2026-11-10 17:10 CET by `scripts/v35/analyze35.py` from immutable records under `results/phase_3_5/`. Counts with denominators; paired exact McNemar tests; Wilson 95 % intervals. Pending work is marked.
+Generated 2026-11-10 18:11 CET by `scripts/v35/analyze35.py` from immutable records under `results/phase_3_5/`. Counts with denominators; paired exact McNemar tests; Wilson 95 % intervals. Pending work is marked.
 
 ## 1. Broad core (Phase 2.10b suite, 1,039 trials, rigid attachment)
 
 | controller | success | 95 % CI | status | invalid starts | mount drift > 2 mm/2° | end reasons |
 |---|---|---|---|---|---|---|
 | a1f | 548/1039 = 52.7 % | [49.7, 55.8] | 0 pending | 119 | 46 | [(None, 840), ('cube_lost', 110), ('tcp_out_of_workspace', 83), ('unsafe_force', 6)] |
-| t35 | 145/286 = 50.7 % | [44.9, 56.4] | 753 pending | 31 | 17 | [(None, 228), ('tcp_out_of_workspace', 32), ('cube_lost', 24), ('unsafe_force', 2)] |
+| t35 | 463/894 = 51.8 % | [48.5, 55.1] | 145 pending | 104 | 39 | [(None, 717), ('tcp_out_of_workspace', 91), ('cube_lost', 79), ('unsafe_force', 7)] |
 
 
 **a1f by stratum / fixture** (n so far):
@@ -57,43 +57,43 @@ Generated 2026-11-10 17:10 CET by `scripts/v35/analyze35.py` from immutable reco
 
 | stratum | success |
 |---|---|
-| reorientation/face | 9/48 = 18.8 % |
-| reorientation/yaw | 38/52 = 73.1 % |
-| repose/face | 3/42 = 7.1 % |
-| repose/yaw | 12/49 = 24.5 % |
-| reposition/None | 83/95 = 87.4 % |
+| reorientation/face | 22/144 = 15.3 % |
+| reorientation/yaw | 110/150 = 73.3 % |
+| repose/face | 8/132 = 6.1 % |
+| repose/yaw | 39/152 = 25.7 % |
+| reposition/None | 284/316 = 89.9 % |
 
 | fixture | success |
 |---|---|
-| block | 21/40 = 52.5 % |
-| none | 51/94 = 54.3 % |
-| rail | 10/17 = 58.8 % |
-| step | 26/54 = 48.1 % |
-| wall | 37/81 = 45.7 % |
+| block | 58/112 = 51.8 % |
+| none | 160/297 = 53.9 % |
+| rail | 30/51 = 58.8 % |
+| step | 97/175 = 55.4 % |
+| wall | 118/259 = 45.6 % |
 
 
 | tool (historical assignment) | success |
 |---|---|
-| 004_sugar_box | 8/14 = 57.1 % |
-| 005_tomato_soup_can | 1/9 = 11.1 % |
-| 007_tuna_fish_can | 4/9 = 44.4 % |
-| 011_banana | 7/11 = 63.6 % |
-| 013_apple | 4/8 = 50.0 % |
-| 026_sponge | 5/11 = 45.5 % |
-| 030_fork | 8/14 = 57.1 % |
-| 031_spoon | 3/6 = 50.0 % |
-| 032_knife | 18/34 = 52.9 % |
-| 037_scissors | 16/29 = 55.2 % |
-| 040_large_marker | 3/8 = 37.5 % |
-| 042_adjustable_wrench | 7/12 = 58.3 % |
-| 043_phillips_screwdriver | 4/12 = 33.3 % |
-| 044_flat_screwdriver | 5/7 = 71.4 % |
-| 050_medium_clamp | 9/10 = 90.0 % |
-| 051_large_clamp | 14/30 = 46.7 % |
-| 055_baseball | 10/17 = 58.8 % |
-| 056_tennis_ball | 7/9 = 77.8 % |
-| 065-a_cups | 3/9 = 33.3 % |
-| 072-b_toy_airplane | 9/27 = 33.3 % |
+| 004_sugar_box | 19/32 = 59.4 % |
+| 005_tomato_soup_can | 4/28 = 14.3 % |
+| 007_tuna_fish_can | 13/25 = 52.0 % |
+| 011_banana | 17/31 = 54.8 % |
+| 013_apple | 12/27 = 44.4 % |
+| 026_sponge | 16/31 = 51.6 % |
+| 030_fork | 16/32 = 50.0 % |
+| 031_spoon | 13/28 = 46.4 % |
+| 032_knife | 47/89 = 52.8 % |
+| 037_scissors | 50/93 = 53.8 % |
+| 040_large_marker | 14/30 = 46.7 % |
+| 042_adjustable_wrench | 18/29 = 62.1 % |
+| 043_phillips_screwdriver | 13/32 = 40.6 % |
+| 044_flat_screwdriver | 17/25 = 68.0 % |
+| 050_medium_clamp | 25/34 = 73.5 % |
+| 051_large_clamp | 46/85 = 54.1 % |
+| 055_baseball | 46/87 = 52.9 % |
+| 056_tennis_ball | 18/29 = 62.1 % |
+| 065-a_cups | 15/34 = 44.1 % |
+| 072-b_toy_airplane | 44/93 = 47.3 % |
 
 
 **a1f face-change failure taxonomy** (273 failed of 319 face trials so far):
@@ -110,20 +110,21 @@ Generated 2026-11-10 17:10 CET by `scripts/v35/analyze35.py` from immutable reco
 | unsafe_force | 2 |
 
 
-**t35 face-change failure taxonomy** (78 failed of 90 face trials so far):
+**t35 face-change failure taxonomy** (246 failed of 276 face trials so far):
 | bucket | count |
 |---|---|
-| tcp_out_of_workspace | 18 |
-| no tip (< 20 deg) | 18 |
-| partial tilt 20-60 deg | 12 |
-| tipped, wrong face / not settled | 10 |
-| object lost | 9 |
-| invalid start | 5 |
-| tipped and fell back | 5 |
-| unsafe_force | 1 |
+| no tip (< 20 deg) | 54 |
+| tcp_out_of_workspace | 45 |
+| object lost | 39 |
+| partial tilt 20-60 deg | 38 |
+| tipped, wrong face / not settled | 29 |
+| invalid start | 21 |
+| tipped and fell back | 15 |
+| unsafe_force | 4 |
+| no contact | 1 |
 
 
-**Paired t35 vs a1f (core, 286 common trials):** t35 145/286 = 50.7 % vs a1f 149/286 = 52.1 %; Δ -1.4 pp; discordant 7/11; exact McNemar p = 0.481.
+**Paired t35 vs a1f (core, 894 common trials):** t35 463/894 = 51.8 % vs a1f 481/894 = 53.8 %; Δ -2.0 pp; discordant 15/33; exact McNemar p = 0.013.
 
 
 ## 2. Smoke matrix (6 tools × 4 grasps × 6 development objects × {none, fixture} = 288 cells; development-exposed scenes)
@@ -133,7 +134,7 @@ Generated 2026-11-10 17:10 CET by `scripts/v35/analyze35.py` from immutable reco
 | a1f | 171/288 = 59.4 % | [53.6, 64.9] | 0 pending | 1 |
 | t35c | 172/288 = 59.7 % | [54.0, 65.2] | 0 pending | 1 |
 | t35d | 119/224 = 53.1 % | [46.6, 59.6] | 64 pending | 1 |
-| w35 | 25/46 = 54.3 % | [40.2, 67.8] | 242 pending | 0 |
+| w35 | 171/288 = 59.4 % | [53.6, 64.9] | 0 pending | 1 |
 | w35gb | 167/288 = 58.0 % | [52.2, 63.5] | 0 pending | 1 |
 
 
@@ -207,39 +208,39 @@ Generated 2026-11-10 17:10 CET by `scripts/v35/analyze35.py` from immutable reco
 **t35d skill mechanism (cells where the skill was attempted: 105 of 224; face cells 60):** complete support→rotate→release sequences 19; settled face changes 9; blocker available 15; pivot kinds {'table_edge': 100, 'fixture': 5}; termination reasons {'none': 24, 'rotate_timeout': 21, 'contact_lost_unrecovered': 20, 'unreachable_prepose': 15, 'face_changed': 9, 'stalled_unrecovered': 6, 'no_tool_contact': 6, 'navigate_failed': 3}.
 
 
-**Paired w35 vs a1f (smoke, 46 common cells):** w35 25/46 = 54.3 % vs a1f 24/46 = 52.2 %; Δ +2.2 pp; discordant 7/6; p = 1.000.
+**Paired w35 vs a1f (smoke, 288 common cells):** w35 171/288 = 59.4 % vs a1f 171/288 = 59.4 %; Δ +0.0 pp; discordant 26/26; p = 1.000.
 
 | by | level | w35 | a1f | Δ pp |
 |---|---|---|---|---|
-| stratum | reorientation/face | 6/10 = 60.0 % | 4/10 = 40.0 % | +20.0 |
-| stratum | reorientation/yaw | 5/9 = 55.6 % | 6/9 = 66.7 % | -11.1 |
-| stratum | repose/face | 1/3 = 33.3 % | 1/3 = 33.3 % | +0.0 |
-| stratum | repose/yaw | 2/12 = 16.7 % | 3/12 = 25.0 % | -8.3 |
-| stratum | reposition/None | 11/12 = 91.7 % | 10/12 = 83.3 % | +8.3 |
-| fixture | block | 2/2 = 100.0 % | 1/2 = 50.0 % | +50.0 |
-| fixture | none | 11/21 = 52.4 % | 11/21 = 52.4 % | +0.0 |
-| fixture | rail | 1/1 = 100.0 % | 1/1 = 100.0 % | +0.0 |
-| fixture | step | 9/11 = 81.8 % | 6/11 = 54.5 % | +27.3 |
-| fixture | wall | 2/11 = 18.2 % | 5/11 = 45.5 % | -27.3 |
-| tool | 030_fork | 3/8 = 37.5 % | 3/8 = 37.5 % | +0.0 |
-| tool | 031_spoon | 6/8 = 75.0 % | 5/8 = 62.5 % | +12.5 |
-| tool | 033_spatula | 4/8 = 50.0 % | 6/8 = 75.0 % | -25.0 |
-| tool | 042_adjustable_wrench | 4/8 = 50.0 % | 1/8 = 12.5 % | +37.5 |
-| tool | 043_phillips_screwdriver | 3/6 = 50.0 % | 3/6 = 50.0 % | +0.0 |
-| tool | 048_hammer | 5/8 = 62.5 % | 6/8 = 75.0 % | -12.5 |
-| grasp family | A-handle | 4/8 = 50.0 % | 3/8 = 37.5 % | +12.5 |
-| grasp family | T-handle | 10/17 = 58.8 % | 9/17 = 52.9 % | +5.9 |
-| grasp family | T-head | 4/9 = 44.4 % | 5/9 = 55.6 % | -11.1 |
-| grasp family | T-mid | 7/12 = 58.3 % | 7/12 = 58.3 % | +0.0 |
-| object | 008_pudding_box | 6/10 = 60.0 % | 6/10 = 60.0 % | +0.0 |
-| object | BUNNY_RATTLE | 3/7 = 42.9 % | 4/7 = 57.1 % | -14.3 |
-| object | Ecoforms_Plant_Con | 4/9 = 44.4 % | 3/9 = 33.3 % | +11.1 |
-| object | Epson_DURABrite_Ul | 6/8 = 75.0 % | 6/8 = 75.0 % | +0.0 |
-| object | Markings_Letter_Ho | 2/6 = 33.3 % | 2/6 = 33.3 % | +0.0 |
-| object | Wooden_ABC_123_Blo | 4/6 = 66.7 % | 3/6 = 50.0 % | +16.7 |
+| stratum | reorientation/face | 24/47 = 51.1 % | 27/47 = 57.4 % | -6.4 |
+| stratum | reorientation/yaw | 34/52 = 65.4 % | 30/52 = 57.7 % | +7.7 |
+| stratum | repose/face | 9/28 = 32.1 % | 12/28 = 42.9 % | -10.7 |
+| stratum | repose/yaw | 9/55 = 16.4 % | 9/55 = 16.4 % | +0.0 |
+| stratum | reposition/None | 95/106 = 89.6 % | 93/106 = 87.7 % | +1.9 |
+| fixture | block | 18/26 = 69.2 % | 19/26 = 73.1 % | -3.8 |
+| fixture | none | 95/144 = 66.0 % | 93/144 = 64.6 % | +1.4 |
+| fixture | rail | 2/8 = 25.0 % | 3/8 = 37.5 % | -12.5 |
+| fixture | step | 32/54 = 59.3 % | 26/54 = 48.1 % | +11.1 |
+| fixture | wall | 24/56 = 42.9 % | 30/56 = 53.6 % | -10.7 |
+| tool | 030_fork | 28/48 = 58.3 % | 29/48 = 60.4 % | -2.1 |
+| tool | 031_spoon | 35/48 = 72.9 % | 34/48 = 70.8 % | +2.1 |
+| tool | 033_spatula | 29/48 = 60.4 % | 29/48 = 60.4 % | +0.0 |
+| tool | 042_adjustable_wrench | 32/48 = 66.7 % | 29/48 = 60.4 % | +6.2 |
+| tool | 043_phillips_screwdriver | 20/48 = 41.7 % | 25/48 = 52.1 % | -10.4 |
+| tool | 048_hammer | 27/48 = 56.2 % | 25/48 = 52.1 % | +4.2 |
+| grasp family | A-handle | 31/48 = 64.6 % | 30/48 = 62.5 % | +2.1 |
+| grasp family | T-handle | 52/96 = 54.2 % | 49/96 = 51.0 % | +3.1 |
+| grasp family | T-head | 41/72 = 56.9 % | 43/72 = 59.7 % | -2.8 |
+| grasp family | T-mid | 47/72 = 65.3 % | 49/72 = 68.1 % | -2.8 |
+| object | 008_pudding_box | 32/48 = 66.7 % | 30/48 = 62.5 % | +4.2 |
+| object | BUNNY_RATTLE | 25/48 = 52.1 % | 29/48 = 60.4 % | -8.3 |
+| object | Ecoforms_Plant_Con | 30/48 = 62.5 % | 28/48 = 58.3 % | +4.2 |
+| object | Epson_DURABrite_Ul | 32/48 = 66.7 % | 33/48 = 68.8 % | -2.1 |
+| object | Markings_Letter_Ho | 25/48 = 52.1 % | 23/48 = 47.9 % | +4.2 |
+| object | Wooden_ABC_123_Blo | 27/48 = 56.2 % | 28/48 = 58.3 % | -2.1 |
 
 
-**w35 skill mechanism (cells where the skill was attempted: 0 of 46; face cells 13):** complete support→rotate→release sequences 0; settled face changes 0; blocker available 0; pivot kinds {}; termination reasons {}.
+**w35 skill mechanism (cells where the skill was attempted: 0 of 288; face cells 75):** complete support→rotate→release sequences 0; settled face changes 0; blocker available 0; pivot kinds {}; termination reasons {}.
 
 
 **Paired w35gb vs a1f (smoke, 288 common cells):** w35gb 167/288 = 58.0 % vs a1f 171/288 = 59.4 %; Δ -1.4 pp; discordant 28/32; p = 0.699.
@@ -284,7 +285,7 @@ Generated 2026-11-10 17:10 CET by `scripts/v35/analyze35.py` from immutable reco
   - paired t35c vs a1f on 57 common confirm tasks: 25/57 = 43.9 % vs 24/57 = 42.1 %, Δ +1.8 pp, discordant 7/6, p = 1.000
 - smoke t35c vs a1f on 288 common cells: 172/288 = 59.7 % vs 171/288 = 59.4 %, Δ +0.3 pp, discordant 8/7, p = 1.000
 - smoke t35d vs a1f on 224 common cells: 119/224 = 53.1 % vs 132/224 = 58.9 %, Δ -5.8 pp, discordant 4/17, p = 0.007
-- smoke w35 vs a1f on 46 common cells: 25/46 = 54.3 % vs 24/46 = 52.2 %, Δ +2.2 pp, discordant 7/6, p = 1.000
+- smoke w35 vs a1f on 288 common cells: 171/288 = 59.4 % vs 171/288 = 59.4 %, Δ +0.0 pp, discordant 26/26, p = 1.000
 - smoke w35gb vs a1f on 288 common cells: 167/288 = 58.0 % vs 171/288 = 59.4 %, Δ -1.4 pp, discordant 28/32, p = 0.699
 
 **Offline tick-0 gate table** (gate35.py, 164 paired smoke cells, 46 face cells; a gated controller's outcome equals the chosen record's outcome):
@@ -313,21 +314,21 @@ Generated 2026-11-10 17:10 CET by `scripts/v35/analyze35.py` from immutable reco
 
 | arm | success (completed tasks) | 95 % CI | status | init collisions (counted as failures) | distinct configurations |
 |---|---|---|---|---|---|
-| fixed | 13/23 = 56.5 % | [36.8, 74.4] | 1016 pending | 2 | 1 |
-| random | 11/24 = 45.8 % | [27.9, 64.9] | 1015 pending | 0 | 170 |
-| geo | 11/23 = 47.8 % | [29.2, 67.0] | 1016 pending | 0 | 1 |
-| TG | 14/24 = 58.3 % | [38.8, 75.5] | 1015 pending | 0 | 15 |
+| fixed | 44/74 = 59.5 % | [48.1, 69.9] | 965 pending | 3 | 1 |
+| random | 41/75 = 54.7 % | [43.4, 65.4] | 964 pending | 0 | 170 |
+| geo | 32/74 = 43.2 % | [32.6, 54.6] | 965 pending | 0 | 1 |
+| TG | 43/75 = 57.3 % | [46.1, 67.9] | 964 pending | 0 | 15 |
 | T | 0/0 | [0.0, 0.0] | 1039 pending | 0 | 3 |
-| G | 1/5 = 20.0 % | [3.6, 62.4] | 1034 pending | 1 | 3 |
+| G | 3/11 = 27.3 % | [9.7, 56.6] | 1028 pending | 1 | 3 |
 | catfix | 0/0 | [0.0, 0.0] | 1039 pending | 0 | 4 |
 
-- paired TG vs fixed on 23 common tasks: 14/23 = 60.9 % vs 13/23 = 56.5 %, Δ +4.3 pp, discordant 2/1, exact McNemar p = 1.000
-- paired TG vs geo on 23 common tasks: 14/23 = 60.9 % vs 11/23 = 47.8 %, Δ +13.0 pp, discordant 3/0, exact McNemar p = 0.250
-- paired TG vs random on 24 common tasks: 14/24 = 58.3 % vs 11/24 = 45.8 %, Δ +12.5 pp, discordant 4/1, exact McNemar p = 0.375
-- paired geo vs fixed on 23 common tasks: 11/23 = 47.8 % vs 13/23 = 56.5 %, Δ -8.7 pp, discordant 1/3, exact McNemar p = 0.625
-- paired random vs fixed on 23 common tasks: 11/23 = 47.8 % vs 13/23 = 56.5 %, Δ -8.7 pp, discordant 1/3, exact McNemar p = 0.625
+- paired TG vs fixed on 74 common tasks: 43/74 = 58.1 % vs 44/74 = 59.5 %, Δ -1.4 pp, discordant 5/6, exact McNemar p = 1.000
+- paired TG vs geo on 74 common tasks: 43/74 = 58.1 % vs 32/74 = 43.2 %, Δ +14.9 pp, discordant 13/2, exact McNemar p = 0.007
+- paired TG vs random on 75 common tasks: 43/75 = 57.3 % vs 41/75 = 54.7 %, Δ +2.7 pp, discordant 9/7, exact McNemar p = 0.804
+- paired geo vs fixed on 74 common tasks: 32/74 = 43.2 % vs 44/74 = 59.5 %, Δ -16.2 pp, discordant 3/15, exact McNemar p = 0.008
+- paired random vs fixed on 74 common tasks: 40/74 = 54.1 % vs 44/74 = 59.5 %, Δ -5.4 pp, discordant 6/10, exact McNemar p = 0.454
 
-**Holm correction over H1 (core, t35 vs a1f) and H2 (selection, TG vs fixed):** adjusted p = 0.961 (H1), 1.000 (H2).
+**Holm correction over H1 (core, t35 vs a1f) and H2 (selection, TG vs fixed):** adjusted p = 0.027 (H1), 1.000 (H2).
 
 
 ## 5. World models on the same held-out set (96345 ticks, 42247 contact ticks; hash-defined 20 % validation episodes of the U+G+GB play, never in any W35 training; free-running rollouts, rotation deg / COM position cm; smaller is better)

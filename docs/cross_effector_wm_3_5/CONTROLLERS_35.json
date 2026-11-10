@@ -397,5 +397,45 @@
    "arc_tip": true
   },
   "desc": "ABLATION (post-freeze, not used for selection): a1f planner with the pooled W35 (U+G+GB rigid-tool play) instead of W32"
+ },
+ "t35b": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": "tip35",
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "desc": "POST-FREEZE variant (2026-11-10 18:20 CET, after inspecting core t35 losses -> core is 'previously evaluated' for this controller): t35 with a bounded navigation phase (at most 110 ticks per attempt across orientation candidates) and no second attempt after a navigation failure (the second attempt repeated an identical search). Contact-phase parameters unchanged.",
+  "skill_cfg": {
+   "gate": "class",
+   "max_attempts": 2,
+   "min_ticks_left": 150,
+   "nav_budget_ticks": 110,
+   "final_nav_abort": true
+  }
  }
 }
