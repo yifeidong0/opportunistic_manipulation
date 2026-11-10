@@ -1,4 +1,4 @@
-# Phase 3.4 results (generated 2026-11-10 06:16 CET, commit c73f8ee6, scripts/v34/analyze34.py)
+# Phase 3.4 results (generated 2026-11-10 06:45 CET, commit 6c01dd2, scripts/v34/analyze34.py)
 
 End-to-end success = sustained goal (30° / 3 cm, 3 settled ticks) AND tool retained, over requested eligible task scenes; acquisition / transport failures, drops, object loss, timeouts and workspace stops are failures. Inner controller for every configuration: a1 (Phase 3.3).
 
@@ -262,25 +262,29 @@ Status: primary selectors complete on 192 / 192 eligible tasks; all selectors co
 | Great_Dinos_Triceratops_Toy | mug 5, screwdriver 3, hammer 2, spatula 2 | 037 5, 014 2, 087 2, 127 1, 123 1, 068 1 | none 9, wall_px 2, wall_my 1 |
 | Schleich_African_Black_Rhino | screwdriver 8, mug 4 | 014 6, 037 4, 127 2 | none 6, wall_px 4, wall_my 2 |
 
-**Compute.** WM selection: 421 s per task on one CPU core (median 423 s; 19.9 configurations; 20.9 s per configuration for two imagined controller decisions, each = proposal generation + IK walk + W32 rollouts of ≈ 24 proposals × 5 members + the re-roll with release tail; 16 parallel jobs share 16 cores, so single-job times are ≈ 2–3× the uncontended ones). Execution: 128 s wall per episode (acquisition + transport + ≤ 600 actions). Fixed, random and lookup selectors cost no model evaluation; the geometry selector reuses the reach count of the scorer's IK walk.
+**Compute.** WM selection: 421 s per task on one CPU core (median 423 s; 19.9 configurations; 20.9 s per configuration for two imagined controller decisions, each = proposal generation + IK walk + W32 rollouts of ≈ 24 proposals × 5 members + the re-roll with release tail; 16 parallel jobs share 16 cores, so single-job times are ≈ 2–3× the uncontended ones). Execution: 127 s wall per episode (acquisition + transport + ≤ 600 actions). Fixed, random and lookup selectors cost no model evaluation; the geometry selector reuses the reach count of the scorer's IK walk.
 
 ## Post-hoc follow-up on block B (exploratory; declared 06:11 after block A, before any of these episodes ran)
 
-Block-A observations re-tested on the 27 block-B tasks (not used to form them), frozen selections:
+Block-A observations re-tested on the 96 block-B tasks (not used to form them), frozen selections:
 
 | selector | block-B success | vs universal fixed Δ pp [task bootstrap] | discordant (+/−) | McNemar p |
 |---|---|---|---|---|
-| Universal fixed configuration (dev-chosen) (`fixed`) | 14/27 = 51.9 % [34.0, 69.3] | +0.0 [+0.0, +0.0] | 0 / 0 | 1.000 |
-| Universal configuration chosen by the WM (mean predicted score over dev tasks, no outcomes) (`wm_univ`) | 20/27 = 74.1 % [55.3, 86.8] | +22.2 [+3.7, +40.7] | 7 / 1 | 0.070 |
-| WM selects fixture (`wm_F`) | 20/27 = 74.1 % [55.3, 86.8] | +22.2 [+0.0, +44.4] | 8 / 2 | 0.109 |
-| WM selects tool + grasp + fixture (ours) (`wm_TGF`) | 16/27 = 59.3 % [40.7, 75.5] | +7.4 [-14.8, +29.6] | 6 / 4 | 0.754 |
+| Universal fixed configuration (dev-chosen) (`fixed`) | 53/96 = 55.2 % [45.3, 64.8] | +0.0 [+0.0, +0.0] | 0 / 0 | 1.000 |
+| Universal configuration chosen by the WM (mean predicted score over dev tasks, no outcomes) (`wm_univ`) | 63/96 = 65.6 % [55.7, 74.4] | +10.4 [+1.0, +19.8] | 16 / 6 | 0.052 |
+| WM selects fixture (`wm_F`) | 58/96 = 60.4 % [50.4, 69.6] | +5.2 [-4.2, +14.6] | 13 / 8 | 0.383 |
+| WM selects tool + grasp + fixture (ours) (`wm_TGF`) | 52/96 = 54.2 % [44.2, 63.8] | -1.0 [-10.4, +9.4] | 12 / 13 | 1.000 |
 
-* Blocks A + B (123 tasks; A generated the hypothesis, so this pooled value is descriptive): `wm_univ` 83/123 = 67.5 % vs fixed 70/123 = 56.9 %, +10.6 pp [+2.4, +18.7], p 0.015.
-* Blocks A + B (123 tasks; A generated the hypothesis, so this pooled value is descriptive): `wm_F` 80/123 = 65.0 % vs fixed 70/123 = 56.9 %, +8.1 pp [+1.6, +15.4], p 0.041.
+* Blocks A + B (192 tasks; A generated the hypothesis, so this pooled value is descriptive): `wm_univ` 126/192 = 65.6 % vs fixed 109/192 = 56.8 %, +8.9 pp [+2.6, +15.1], p 0.009.
+* Blocks A + B (192 tasks; A generated the hypothesis, so this pooled value is descriptive): `wm_F` 118/192 = 61.5 % vs fixed 109/192 = 56.8 %, +4.7 pp [-1.0, +10.4], p 0.150.
 
 ## Independent crossed matrix on test tasks (exploratory diagnostic, declared 06:14)
 
-0 / 24 test tasks complete with every admissible configuration (block-A tasks; per object the first (by id) yaw, face, and pose_yaw (even objects) / pose_face (odd objects) task; every admissible configuration).
+8 / 24 test tasks complete with every admissible configuration (block-A tasks; per object the first (by id) yaw, face, and pose_yaw (even objects) / pose_face (odd objects) task; every admissible configuration).
+
+* Hindsight oracle 100.0 %, average configuration 37.5 %, no configuration succeeds on 0 tasks; on these tasks: universal fixed 62.5 %, WM TGF 62.5 %, geometry 62.5 %, random 50.0 %, WM-chosen universal 50.0 %.
+* Ranking of ALL admissible configurations by the frozen score: within-task AUC 0.680 over 8 informative tasks (pair-weighted 0.614).
+* Outcome variance: task 23 %, configuration 11 %, both 35 % (dev: 57 / 3 / 60 %).
 
 ## Offline diagnostic: a success model trained on development outcomes (exploratory, post-hoc)
 

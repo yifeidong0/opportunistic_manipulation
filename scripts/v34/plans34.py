@@ -99,6 +99,21 @@ def main():
         for j in range(9):
             panels.append(dict(title=f"WM rank {j + 1}", episodes=[dict(set="dev", id=exec_id(t["id"], o[j]), label=f"rank {j + 1}/{len([c for c in CID if admissible(t, c)])} · {cname(o[j])} · {t['strat']} · {'success' if R_[o[j]]['success'] else 'failure'}") for t, o, R_ in rows]))
         rule = f"dev crossed matrix, informative tasks; panel k = k-th configuration by the frozen WM score {var}"
+    elif a.kind == "universal":                                                # block-B tasks where the two universal configurations disagree, in the measured proportion
+        T0, T1 = [], []
+        for tid, s in SEL["per_task"].items():
+            if Tm[tid].get("block") != "B" or not all(k in s for k in ("fixed", "wm_univ", "wm_TGF")):
+                continue
+            cs = [s["fixed"], s["wm_univ"], s["wm_TGF"]]; R_ = [rec("test", exec_id(tid, c)) for c in cs]
+            if any(r is None or not r.get("log") for r in R_) or R_[0]["success"] == R_[1]["success"] or len(set(cs)) < 3:
+                continue
+            (T0 if R_[1]["success"] else T1).append((tid, cs, R_))
+        n_rows = 3 * (a.max_slots or 4); n1 = max(1, round(n_rows * len(T1) / max(1, len(T0) + len(T1)))); T = sorted(T0)[:n_rows - n1] + sorted(T1)[:n1]; T = T[:3 * (len(T) // 3)]
+        names = ["universal fixed (dev outcomes)", "universal by WM average", "WM per task"]
+        for row in range(3):
+            for col in range(3):
+                panels.append(dict(title=names[col], episodes=[dict(set="test", id=exec_id(T[3 * k + row][0], T[3 * k + row][1][col]), label=f"{names[col]}: {cname(T[3 * k + row][1][col])} · {Tm[T[3 * k + row][0]]['strat']} · {'success' if T[3 * k + row][2][col]['success'] else 'failure'}") for k in range(len(T) // 3)]))
+        rule = f"block-B tasks where the two universal configurations disagree ({len(T0)} where only the WM-average choice succeeds, {len(T1)} where only the dev-outcome choice succeeds); rows sampled in that proportion; columns = dev-outcome universal / WM-average universal / WM per task (three different configurations)"
     elif a.kind == "compare":
         T = []
         for tid, s in SEL["per_task"].items():

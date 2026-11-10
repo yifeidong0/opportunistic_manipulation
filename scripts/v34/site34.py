@@ -174,6 +174,11 @@ def build(a):
     B.append(pg.video("ranking", "<b>The world model's ranking on development tasks.</b> One task per slot; panel k shows the configuration the frozen score ranks k-th for that task (read row by row). If the ranking were informative, successes would gather in the first panels."))
     if P:
         B.append("<h3>Every test choice of the world-model selector</h3>" + choice_grid(P, SEL, Ot, Tm) + "<p class='muted'>✓ / ✗ = measured end-to-end outcome of that episode.</p>")
+    if "## Post-hoc follow-up" in md:
+        sec("Where the world model did help: one configuration for all tasks (post-hoc)")
+        ph = md.split("## Post-hoc follow-up", 1)[1].split("\n## ", 1)[0]
+        B.append("<p>The configuration with the best <i>average</i> imagined score over the 32 development tasks (mug handle grasp :037, no wall; fixed at the freeze, no outcomes used) beat the configuration with the most development successes on block A (+7.3 pp). Declared as a follow-up before running it, the same comparison on block B — tasks that did not generate the observation — gave:</p>" + md_table(ph, "| selector | block-B success") + "".join(f"<p class='muted'>{inline(escape(l[2:]))}</p>" for l in ph.split("\n") if l.startswith("* Blocks A + B")) + "<p>One replication at p ≈ 0.05: suggestive, not established. Per task, the same predictions do not rank configurations; averaged over many tasks they smooth out the noise of 32 single-seed outcomes.</p>")
+        B.append(pg.video("universal", "<b>Block-B tasks where the two universal choices disagree</b>, in the measured proportion (13 tasks where only the model-average choice succeeds, 5 where only the outcome-count choice succeeds → 9 : 3 rows). Columns: universal configuration from development outcomes (screwdriver :014 + wall −y), universal configuration from the model's average score (mug :037, no wall), the model's per-task choice."))
     sec("Does a wall help?")
     B.append(md_table(md, "| comparison | pairs | success with wall"))
     B.append(pg.video("fixtures", "<b>Same task, same tool and grasp; columns: no fixture, wall +x, wall −y.</b> Rows where a wall succeeds with fixture contact while no fixture fails come first, then the reverse. Green arrows: simulated fixture-object force; orange: tool-object force."))
@@ -193,6 +198,11 @@ def build(a):
     if (FIG / "dev_matrix.svg").exists():
         B.append("<figure>" + (FIG / "dev_matrix.svg").read_text() + '<figcaption class="legend">Development crossed matrix (every admissible configuration executed once on each of 32 tasks).<span style="background:var(--ok)"></span>success<span style="background:var(--bad)"></span>failure<span style="background:var(--na)"></span>wall not admissible · ● world model’s first choice · ◆ universal configuration · ★ both. Rows are nearly uniform: the task decides more than the configuration.</figcaption></figure>')
     B.append(md_table(md, "| stratum | tasks | oracle") + md_table(md, "| variant | tasks scored") + md_table(md, "| score | tasks | within-task AUC"))
+    B.append(md_table(md, "| configurations succeeding on seed 0"))
+    for head in ("## Independent crossed matrix", "## Offline diagnostic", "## Post-hoc follow-up"):
+        if head in md:
+            part = md.split(head, 1)[1].split("\n## ", 1)[0]; title = part.split("\n", 1)[0].strip(" ()")
+            B.append(f"<h3>{escape(head[3:])} {escape(title)}</h3>" + "".join(f"<p>{inline(escape(l.lstrip('* ')))}</p>" for l in part.split("\n")[1:] if l.strip() and not l.startswith("|")) + md_table(part, "| "))
     if a.xfer and "transfer_primary" in summ:
         sec("Objects outside the world model's training")
         tx = md.split("## Transfer comparison", 1)[1] if "## Transfer comparison" in md else ""
