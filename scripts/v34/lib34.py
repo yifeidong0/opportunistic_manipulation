@@ -22,6 +22,8 @@ def tasks(split=None):
     T = json.load(open(D4 / "MANIFEST_34.json"))["tasks"]
     if (D4 / "XFER_34.json").exists():
         T = T + json.load(open(D4 / "XFER_34.json"))["tasks"]
+    if (D4 / "CONFIRM_34.json").exists():
+        T = T + json.load(open(D4 / "CONFIRM_34.json"))["tasks"]
     return [t for t in T if split is None or t["split"] == split]
 
 
