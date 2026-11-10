@@ -57,7 +57,7 @@ def fit_slots(panels_ok, panels_fail, target_s):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--kind", required=True); ap.add_argument("--sel", default="main"); ap.add_argument("--selector", default="wm_TGF"); ap.add_argument("--name", required=True); ap.add_argument("--target-s", type=float, default=420.0); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--kind", required=True); ap.add_argument("--sel", default="main"); ap.add_argument("--selector", default="wm_TGF"); ap.add_argument("--name", required=True); ap.add_argument("--target-s", type=float, default=420.0); ap.add_argument("--max-slots", type=int, default=0); a = ap.parse_args()
     out = RES / "videos" / a.name; out.mkdir(parents=True, exist_ok=True); SEL = json.load(open(RES / f"selections_{a.sel}.json")) if (RES / f"selections_{a.sel}.json").exists() else None; Tm = {t["id"]: t for t in tasks()}; panels = []
     if a.kind in ("overall", "fixture", "transfer"):
         set_ = "test" if a.kind != "transfer" else "xfer"; items = []
@@ -86,6 +86,16 @@ def main():
             order = sorted(C, key=lambda c: J(S[t["id"]][c], var, BYID[c]["grasp_id"]))[:9]
             if all(R_[c].get("log") for c in order):
                 rows.append((t, order, R_))
+        if a.max_slots and len(rows) > a.max_slots:                             # spread over strata (round robin in task order), no outcome-based pick
+            by = {}
+            for r_ in rows:
+                by.setdefault(r_[0]["strat"], []).append(r_)
+            pick = []; ks = sorted(by)
+            while len(pick) < a.max_slots and any(by[k] for k in ks):
+                for k in ks:
+                    if by[k] and len(pick) < a.max_slots:
+                        pick.append(by[k].pop(0))
+            rows = sorted(pick, key=lambda r_: r_[0]["id"])
         for j in range(9):
             panels.append(dict(title=f"WM rank {j + 1}", episodes=[dict(set="dev", id=exec_id(t["id"], o[j]), label=f"rank {j + 1}/{len([c for c in CID if admissible(t, c)])} · {cname(o[j])} · {t['strat']} · {'success' if R_[o[j]]['success'] else 'failure'}") for t, o, R_ in rows]))
         rule = f"dev crossed matrix, informative tasks; panel k = k-th configuration by the frozen WM score {var}"

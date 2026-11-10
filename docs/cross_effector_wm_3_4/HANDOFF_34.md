@@ -1,6 +1,6 @@
 # Phase 3.4 handoff
 
-Updated 2026-11-10 00:50 CET. Start 23:07, deadline 2026-11-10 11:07 CET. **Status: RUNNING — crossed dev pilot 336/640 episodes (15/32 task rows complete, finish expected ≈ 02:00), WM scoring 53/246 tasks (dev 32/32 done; test A in progress, 6 workers), 4-decision imagined-rollout diagnostic 5/32 dev tasks (1 worker). No test episode yet; variant not frozen.** Branch nov_5_contact_graph_2_13; setup commit 81f9d6b. Read PLAN_34.md, METHOD_34.md, RUN_LOG_34.md.
+Updated 2026-11-10 02:12 CET. Start 23:07, deadline 2026-11-10 11:07 CET. **Status: RUNNING — dev crossed matrix COMPLETE (640/640); FROZEN at 02:07 (variant J2+ar, universal fixed = screwdriver :014 + wall −y; PLAN_34.md 'Freeze'); test episodes running (queue q34_test, 10 workers; jobs/p34_ex.txt grows as the refresher q34_refresh adds selections of newly scored test tasks); test-B / transfer scoring (q34_score, 6 workers); ranking mosaic rendering (q34_render, 2 workers).** Branch nov_5_contact_graph_2_13; setup commit 81f9d6b. Read PLAN_34.md, METHOD_34.md, RUN_LOG_34.md.
 
 ## Resume (records are atomic; job lists rebuilt from disk; all jobs through scripts/guard)
 * Pilot: `python3 scripts/v34/jobs34.py --kind pilot --name pilot && scripts/guard/launch.sh q34_pilot 1G -- python scripts/guard/queue.py jobs/p34_pilot.txt --parallel 12 --global-prefix p34_pilot --min-free-gb 6`
@@ -8,3 +8,5 @@ Updated 2026-11-10 00:50 CET. Start 23:07, deadline 2026-11-10 11:07 CET. **Stat
 * Tables: `python3 scripts/v34/analyze34.py` → RESULTS_34.md.
 * Freeze + test launch (after the pilot): `python3 scripts/v34/analyze34.py; python3 scripts/v34/fitret34.py; VARIANT=<best dev pair-weighted AUC> PAR=12 bash scripts/v34/freeze34.sh` (idempotent: re-run as more test tasks are scored; appends only new episodes to jobs/p34_ex.txt).
 * 4-decision diagnostic: `scripts/guard/launch.sh q34_dn 1G -- python scripts/guard/queue.py jobs/p34_dn.txt --parallel 1 --global-prefix p34_dn --min-free-gb 6`.
+* Test refresh (adds WM / geometry selections of newly scored test tasks): `scripts/guard/launch.sh q34_refresh 1G -- env VARIANT='J2+ar' bash scripts/v34/refresh34.sh`; test queue: `scripts/guard/launch.sh q34_test 1G -- python scripts/guard/queue.py jobs/p34_ex.txt --parallel 10 --global-prefix p34_ex --min-free-gb 6`.
+* Mosaics: `python3 scripts/v34/plans34.py --kind <ranking|overall|compare|fixture> --sel main --name <name>; python3 scripts/v34/mosaic34.py --plan results/phase_3_4/videos/<name>/plan.json` → `jobs/p34v_<name>.txt` (queue) → `VD=results/phase_3_4/videos/<name> bash scripts/v34/stack34.sh`.

@@ -1,4 +1,4 @@
-# Phase 3.4 results (generated 2026-11-10 02:07 CET, commit 4dc0ec2, scripts/v34/analyze34.py)
+# Phase 3.4 results (generated 2026-11-10 02:09 CET, commit 47dabe5, scripts/v34/analyze34.py)
 
 End-to-end success = sustained goal (30° / 3 cm, 3 settled ticks) AND tool retained, over requested eligible task scenes; acquisition / transport failures, drops, object loss, timeouts and workspace stops are failures. Inner controller for every configuration: a1 (Phase 3.3).
 
@@ -140,7 +140,21 @@ Reach fraction alone (geometry ingredient) as a ranker: within-task AUC 0.402 (2
 
 Outcome taxonomy over all complete-row dev episodes: success 315, timeout 153, drop 75, cube_lost 42, invalid_start 27, tcp_out_of_workspace 21, acquisition_failed 7.
 
-## Test comparison
+## Test comparison (selection file selections_main.json, score variant J2+ar, reps [0])
 
-Not started (selections not frozen yet).
+Status: primary selectors complete on 1 / 192 eligible tasks; all selectors complete on 0 block-A tasks; 738 of 808 declared episodes pending; ineligible (robot-free settle drift) 0. Universal fixed configuration (dev-chosen): **screwdriver|014|wall_my** (dev success 59.4 %, in-sample). Reference grasps: screwdriver 127, hammer 068, spatula 087, mug 037.
+
+**Primary comparison (H1, H2) on all 1 tasks with the primary selectors complete (blocks A + B):**
+
+| selector | end-to-end success [95 %] | vs universal fixed: Δ pp [task bootstrap] [object-clustered] | discordant (+/−) | McNemar p |
+|---|---|---|---|---|
+| Universal fixed configuration (dev-chosen) (`fixed`) | 0/1 = 0.0 % [0.0, 79.3] | +0.0 [+0.0, +0.0] [+0.0, +0.0] | 0 / 0 | 1.000 |
+| Random feasible configuration (`random`) | 0/1 = 0.0 % [0.0, 79.3] | +0.0 [+0.0, +0.0] [+0.0, +0.0] | 0 / 0 | 1.000 |
+| Geometry / screening selector (no learned dynamics) (`geo`) | 0/1 = 0.0 % [0.0, 79.3] | +0.0 [+0.0, +0.0] [+0.0, +0.0] | 0 / 0 | 1.000 |
+| WM selects tool + grasp + fixture (ours) (`wm_TGF`) | 0/1 = 0.0 % [0.0, 79.3] | +0.0 [+0.0, +0.0] [+0.0, +0.0] | 0 / 0 | 1.000 |
+
+* **H1** WM TGF vs universal fixed: +0.0 pp, McNemar p 1.000, Holm-adjusted 1.000.
+* **H2** WM TGF vs geometry/screening: +0.0 pp [+0.0, +0.0] (object-clustered [+0.0, +0.0]), discordant 0/0, McNemar p 1.000, Holm-adjusted 1.000.
+
+### All selectors on block A (0 tasks complete)
 
