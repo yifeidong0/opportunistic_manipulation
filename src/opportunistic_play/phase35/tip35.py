@@ -24,7 +24,7 @@ from opportunistic_play.envs.robot_controller import delta_action, POS_STEP
 
 CFG = dict(face_deg=25.0, support_cone_deg=45.0, support_dist_m=0.30, contact_hfrac=0.80, pre_offset_m=0.030, above_m=0.10, seek_step=0.15, seek_max_ticks=45, seek_max_m=0.10,
            F_target_N=5.0, F_max_N=25.0, F_step_N=2.0, F_band_N=(2.0, 12.0), F_abort_N=60.0, drive_step=0.25, drive_max_ticks=80, drive_max_m=0.30, support_dwell=3, lead_deg=8.0, rot_step=0.25, rot_max_ticks=200, lag_ticks=8, lag_deg=0.4, stall_ticks=25,
-           delta_gain_m_per_N=0.0008, delta_min=-0.006, delta_max=0.035, loss_ticks=4, max_recover=2, release_margin_m=0.006, release_ticks=8, settle_ticks=18, nav_max_ticks=70, max_attempts=2, min_ticks_left=150, pivot_slip_warn_m=0.01, slide_abort_m=0.05)
+           delta_gain_m_per_N=0.0008, delta_min=-0.006, delta_max=0.035, loss_ticks=4, max_recover=2, release_margin_m=0.0, balance_stuck_ticks=20, release_ticks=8, settle_ticks=18, nav_max_ticks=70, max_attempts=2, min_ticks_left=150, pivot_slip_warn_m=0.01, slide_abort_m=0.05)
 
 
 def _unit(v):
@@ -86,9 +86,12 @@ class Tip35:
         if np.linalg.norm(u_) < 1e-6:
             return False
         self.u_dir = u_; self.axis = _unit(np.cross([0, 0, 1.0], u_)); Vw = p + Rc.apply(self.V_b); zmin, zmax = float(Vw[:, 2].min()), float(Vw[:, 2].max()); self.obj_h = zmax - zmin
-        # near face points (extreme along -u), contact at height fraction, laterally at the COM
-        self.obj_top = zmax; s = Vw @ (-u_); near = Vw[s >= s.max() - 0.012]; zc = zmin + self.cfg["contact_hfrac"] * (zmax - zmin); lat = _unit(np.cross(u_, [0, 0, 1.0]))
-        cost = np.abs(near[:, 2] - zc) + 0.5 * np.abs((near - com) @ lat); pc = near[int(np.argmin(cost))].copy(); pc[2] = min(pc[2], zmax - 0.004)
+        # contact point ON the near face (extreme along -u) directly in front of the COM: lateral = COM lateral, height = contact_hfrac of the
+        # object height (bounded to the face's vertical extent), along -u = the face extreme. (Iteration 2: the previous rule picked a hull
+        # VERTEX, i.e. a face corner, so the push grazed the object or yawed it instead of tipping it.)
+        s = Vw @ (-u_); near = Vw[s >= s.max() - 0.012]; zc = zmin + self.cfg["contact_hfrac"] * (zmax - zmin); lat = _unit(np.cross(u_, [0, 0, 1.0]))
+        zc = float(np.clip(zc, near[:, 2].min() + 0.004, near[:, 2].max() - 0.004)); s_face = float(np.median(s[s >= s.max() - 0.012]))
+        pc = com + (-u_) * (s_face - float(com @ (-u_))); pc[2] = zc
         self.p_c0 = pc + (-u_) * 0.004; self.p_c_body = Rc.inv().apply(self.p_c0 - p)
         # support
         self.support = None; best = None
@@ -301,6 +304,8 @@ class Tip35:
                 x_t = tp + self.u_dir * 0.01
             return [self._act_toward(m, x_t, 0.3)], src
         if st == "RELEASE":
+            if self.t_stage <= 3:
+                return [self._act_toward(m, tp + self.u_dir * 0.03, 0.5)], src                  # push-over: follow the falling object 3 ticks
             tgt = self.release_x0 + (-self.u_dir) * 0.05 + [0, 0, 0.03]
             if self.t_stage >= c["release_ticks"]:
                 self._set("SETTLE")
@@ -334,6 +339,9 @@ class Tip35:
     def _rotate(self, m, F, src):
         c = self.cfg; th, com = self._tilt(m); self.rot_ticks += 1; self.th_hist.append(th); tp, tR = self._tcp(m)
         hcom = float(self.u_dir @ (com - self.pivot))
+        near_bal = hcom > -0.008 and th > 25.0 and len(self.th_hist) > c["balance_stuck_ticks"] and (self.th_hist[-1] - self.th_hist[-1 - c["balance_stuck_ticks"]]) < 0.5
+        if near_bal:
+            self.events.append(dict(tick=self.tick, ev="release", tilt=round(th, 1), hcom=round(hcom, 4), by="stuck near balance: push-over")); self.release_x0 = tp.copy(); self._set("RELEASE"); return [self._act_toward(m, tp + self.u_dir * 0.02, 0.5)], src
         if hcom > c["release_margin_m"] and th > 5.0:
             self.events.append(dict(tick=self.tick, ev="release", tilt=round(th, 1), hcom=round(hcom, 4))); self.release_x0 = tp.copy(); self._set("RELEASE"); return [self._act_toward(m, tp + (-self.u_dir) * 0.02 + [0, 0, 0.01], 0.5)], src
         if F > c["F_abort_N"]:

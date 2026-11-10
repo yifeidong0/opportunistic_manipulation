@@ -1,0 +1,86 @@
+"""Phase 3.5 page: builds results/phase_3_5/artifact/page.html (+ files.json) from RESULTS_35.md / REPORT_35.md tables, summary_35.json, figures and
+the rendered mosaics (web parts via the Phase 3.2 helpers). Sections: question / attachment assumption / pipeline / main paired result / mechanism
+evidence (skill, failure taxonomy) / collection and world models / tool-grasp selection / failures and limits / reproduction.
+  python scripts/v35/site35.py"""
+import json, re, subprocess, sys, time
+from html import escape
+from pathlib import Path
+
+sys.path.insert(0, "scripts/v34")
+from site34 import Page, md_table, inline, CSS, JS, linkify
+
+D = Path("docs/cross_effector_wm_3_5"); RES = Path("results/phase_3_5"); VD = RES / "videos"; A = RES / "artifact"; A.mkdir(parents=True, exist_ok=True)
+
+
+def section_md(md, title_prefix):
+    """Markdown text of the section whose heading starts with title_prefix (until the next heading of the same level)."""
+    lines = md.splitlines(); out = []; on = False; lvl = None
+    for l in lines:
+        if l.startswith("#"):
+            h = l.lstrip("#"); n = len(l) - len(h)
+            if on and n <= lvl:
+                break
+            if h.strip().startswith(title_prefix):
+                on = True; lvl = n; continue
+        if on:
+            out.append(l)
+    return "\n".join(out)
+
+
+def paras(md):
+    """Markdown paragraphs / bullet lists (no tables) -> HTML."""
+    h = []; buf = []; lst = []
+    def flush():
+        nonlocal buf, lst
+        if lst:
+            h.append("<ul>" + "".join(f"<li>{inline(linkify(escape(x)))}</li>" for x in lst) + "</ul>"); lst = []
+        if buf:
+            h.append(f"<p>{inline(linkify(escape(' '.join(buf))))}</p>"); buf = []
+    for l in md.splitlines():
+        if l.startswith("|") or l.startswith("#"):
+            flush(); continue
+        if l.strip().startswith("- "):
+            if buf:
+                flush()
+            lst.append(l.strip()[2:]); continue
+        if not l.strip():
+            flush(); continue
+        buf.append(l.strip())
+    flush(); return "\n".join(h)
+
+
+def build():
+    pg = Page(); RM = (D / "RESULTS_35.md").read_text(); RP = (D / "REPORT_35.md").read_text() if (D / "REPORT_35.md").exists() else ""; S = json.load(open(RES / "analysis/summary_35.json")) if (RES / "analysis/summary_35.json").exists() else {}
+    body = []; add = body.append
+    add("<title>Rigid Tool Contact Planning</title><meta name=\"claude:viewport-fit-sides\" content=\"cover\">")
+    add(f"<style>{CSS}</style><div class=\"wrap\">")
+    add("<h1>Contact-mode control and tool/grasp selection with a rigidly attached tool</h1>")
+    add('<p class="lede">Phase 3.5 of the opportunistic-manipulation project: a fixed tool-to-gripper transform (no grasp acquisition, no slip), a contact-closed tipping skill with measured mode verification, graph-guided play collection, a new world model, and tool/grasp selection over a 47-tool catalog, all evaluated on the 1,039-trial broad historical core (Phase 2.10b suite, 20 tools, 36 objects, 0 or 1 fixture).</p>')
+    add(f'<p class="muted">Built {time.strftime("%Y-%m-%d %H:%M CET")} from immutable records (results/phase_3_5). Authoritative report: docs/cross_effector_wm_3_5/REPORT_35.md.</p>')
+    for title, key in (("1. Question", "1. Question"), ("2. The attachment assumption and the method", "2. Method"), ("3. Main result", "3. Results")):
+        sec = section_md(RP, key)
+        if sec.strip():
+            add(f"<h2>{escape(title)}</h2>" + paras(sec))
+            for hp in ("| controller", "| arm", "| stratum", "| by", "| model", "| gate", "| bucket"):
+                t = md_table(sec, hp)
+                if t:
+                    add(t)
+    add("<h2>Main 3×3 mosaic</h2>" + pg.video("main", "Final controller on the broad core: panels 1–6 development-exposed tool or object, 7–9 never used in Phase 3.5 development; per panel the first two thirds of the slots are successes, then failures (curated qualitative evidence, not a rate)."))
+    add("<h2>Baseline and final controller on the same tasks</h2>" + pg.video("compare", "Rows = the same core task; columns = legacy baseline (a1f), final controller, final controller with learned TG selection."))
+    add("<h2>Contact-mode sequences: complete, recovered, failed</h2>" + pg.video("modes", "The tipping skill's measured stages: complete support → rotate → release → settle sequences (top row), contact lost then recovered (middle), pivot slip / fall-back / abort (bottom)."))
+    add("<h2>Tool and grasp selection on the broad suite</h2>" + pg.video("selection", "Selection-suite tasks where the universal fixed configuration, the geometry rule and the learned TG selector chose different configurations."))
+    for title, key in (("4. Failures and limits", "4. Failures"), ("5. Next", "5. Next"), ("6. Related work", "6. Related"), ("7. Reproduction", "7. Reproduction")):
+        sec = section_md(RP, key)
+        if sec.strip():
+            add(f"<h2>{escape(title)}</h2>" + paras(sec))
+            for hp in ("| bucket", "| queue", "| step"):
+                t = md_table(sec, hp)
+                if t:
+                    add(t)
+    add("<h2>Full result tables</h2>" + "".join(f"<h3>{escape(h)}</h3>" + paras(section_md(RM, h)) + "".join(md_table(section_md(RM, h), hp) for hp in ("| controller", "| arm", "| stratum", "| by", "| gate", "| bucket", "| model", "| context")) for h in ("1.", "2.", "2b.", "3.", "4.", "5.", "6.")))
+    add(f'<footer>Branch nov_5_contact_graph_2_13 · commit {subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()} · records results/phase_3_5/eval · catalog sha {json.load(open(D / "CATALOG_35.json"))["sha256"][:12]} · manifests MANIFEST_35_*.json</footer></div><script>{JS}</script>')
+    (A / "page.html").write_text("\n".join(body)); json.dump(pg.files, open(A / "files.json", "w"), indent=1); print("page", (A / "page.html").stat().st_size, "bytes,", len(pg.files), "files")
+
+
+if __name__ == "__main__":
+    build()

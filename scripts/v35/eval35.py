@@ -86,7 +86,7 @@ def run(t, spec, wm, cfg_key, max_actions, seed, out_f):
         pl = make_planner(spec["policy"], env, u, g, obj, tool, wm, None, plcfg, rng=rng, mask=False, record=False, pom=None); pl.tool_name = tool; pl.set_goal(goal); pl.cf = None; pl.traj = None; pl.reset()
         if spec.get("gen_cfg"):
             pl.gen.cfg.update(spec["gen_cfg"])
-        skill = make_skill(spec, env, u, g, goal, obj, rng, dict(t, grasp_id=gid, tool=tool))
+        skill = make_skill(spec, env, u, g, goal, obj, np.random.default_rng(int.from_bytes(t["id"].encode(), "little") % (2 ** 31) + 7919 + seed), dict(t, grasp_id=gid, tool=tool))
         safety = SafetyMonitor(); safety.reset(); agg = aggregate_pairs(m); modes, _ = label_modes(None, agg, m["w"], DT); prev = agg; reflex = MedianReflex(); gate = Gate(goal); R_plan = R_goal if R_goal is not None else Rs
         T_ref = np.asarray(m["T_GT"]); log = dict(q=[m["q"].round(5).tolist()], p=[m["p"].round(5).tolist()], com=[c0.round(5).tolist()], tcp=[m["tcp_p"].round(5).tolist()], tcpq=[m["tcp_q"].round(5).tolist()], qpos=[m["qpos"].round(5).tolist()], tool_p=[m["tool_p"].round(5).tolist()], tool_q=[m["tool_q"].round(5).tolist()],
                    eR=[round(eR0, 2)], ep=[round(ep0, 4)], F=[forces(m)], Ff=[0.0], slip=[0.0], retained=[True], dec=[], reflex=[], mode=[], skill=[])
