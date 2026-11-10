@@ -1,6 +1,6 @@
 # Phase 3.5 handoff
 
-Updated: 2026-11-10 14:10 CET. Status: **FROZEN 16:40, FULL EVALUATION RUNNING** (attachment v2 since 13:45; v1 results archived under eval_v1 / play_v1) (hour 1 of 15; deadline 2026-11-11 03:12 CET).
+Updated: 2026-11-10 17:10 CET. Status: **FROZEN 16:40, FULL EVALUATION RUNNING** (attachment v2 since 13:45; v1 results archived under eval_v1 / play_v1) (hour 1 of 15; deadline 2026-11-11 03:12 CET).
 
 ## Running queues (all through scripts/guard; records are atomic, finished work is never redone)
 | Queue | Job list | Output | Resume |
