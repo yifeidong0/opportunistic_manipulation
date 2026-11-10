@@ -1,6 +1,6 @@
 # Phase 3.5 handoff
 
-Updated: 2026-11-10 18:25 CET. Status: **FROZEN 16:40, CORE EVALUATION NEARLY DONE (t35 941/1039, paired result negative: −2.0 pp, p = 0.013 at 894), POST-FREEZE VARIANT t35b UNDER DEV VALIDATION** (attachment v2 since 13:45; v1 results archived under eval_v1 / play_v1) (hour 6 of 15; deadline 2026-11-11 03:12 CET).
+Updated: 2026-11-10 19:10 CET. Status: **FROZEN 16:40; CORE EVALUATION COMPLETE (H1 rejected: 531 vs 548, p = 0.033); POST-HOC t35b ON THE ENGAGED SUBSET 280/424; VIDEOS RENDERING; SELECTION SUITE PAUSED AT 376/4132** (attachment v2 since 13:45; v1 results archived under eval_v1 / play_v1) (hour 6 of 15; deadline 2026-11-11 03:12 CET).
 
 ## Running queues (all through scripts/guard; records are atomic, finished work is never redone)
 | Queue | Job list | Output | Resume |
