@@ -242,7 +242,7 @@ def main():
     split = json.loads(P31.split_file().read_text()); grasp = CAT["grasps"][x.grasp]
     a = argparse.Namespace(asset=x.asset, tool=x.tool, seed=x.seed, pool=x.pool, k=x.k, decisions=x.decisions, settle=x.settle, scene_limit=x.scene_limit, select="uniform", pom=None, reflex=2, p_hold=0.25, mix="{}", scale=None, scenes="single", library=None, arm=x.arm, fixture=x.fixture)
     out = Path(x.out); out.mkdir(parents=True, exist_ok=True); f = out / "index.json"; C = Collector35(a, split, grasp)
-    I = json.loads(f.read_text()) if f.exists() else dict(manifest=dict(object_spec=C.spec, args=vars(x), tool=x.tool, grasp_id=x.grasp, T_GT=grasp["T_GT"], catalog_sha=CAT["sha256"], attachment="rigid", play_version="35", arm=x.arm, fixture=x.fixture), episodes=[], scenes=[], seconds=0.0, counts={}, ticks=0, acq_ticks=0, restores=0, status="RUNNING", stat_total={})
+    I = json.loads(f.read_text()) if f.exists() else dict(manifest=dict(object_spec=C.spec, args=vars(x), tool=x.tool, grasp_id=x.grasp, T_GT=grasp["T_GT"], catalog_sha=CAT["sha256"], attachment="rigid_v2_inertia_floor_1e-3", play_version="35", arm=x.arm, fixture=x.fixture), episodes=[], scenes=[], seconds=0.0, counts={}, ticks=0, acq_ticks=0, restores=0, status="RUNNING", stat_total={})
     C.counts = dict(I.get("counts", {})); i = len(I["scenes"]); t_job = time.time()
     gf = out / "graph.json"
     if gf.exists():

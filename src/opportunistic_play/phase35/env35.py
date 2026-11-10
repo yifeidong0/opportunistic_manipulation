@@ -26,6 +26,7 @@ from opportunistic_play.envs.physical_tool import OPlayPhysToolEnv, T_of, pose_o
 GRIP_LINKS = set(FINGER_LINKS) | set(KNUCKLE_LINKS) | {"xarm_gripper_base_link", "link_tcp", "link_eef", "link7"}
 NOCOLL_BIT = 1 << 29
 STIFF = (2e6, 2e4)
+INERTIA_FLOOR = 1e-3                                                            # attachment v2 (13:45): rotational-inertia floor, kg m^2; v1 (0.0) showed up to tens of degrees of angular drift under impact for slender tools
 
 
 def _shapes(obj):
@@ -48,9 +49,16 @@ class OPlayRigidToolEnv(OPlayPhysToolEnv):
         self._mounted = False
         super().__init__(*args, **kw)
 
-    # ---------------------------------------------------------------- scene: no collision between tool and gripper links
     def _load_scene(self, options):
-        super()._load_scene(options)
+        OPlayPhysToolEnv._load_scene(self, options)
+        if INERTIA_FLOOR > 0:                                                    # rotational-inertia floor (kg m^2) on the tool body: conditions the locked drive against impact torques; mass unchanged
+            for body in self.tool._bodies:
+                I = np.asarray(body.inertia, float) if hasattr(body, "inertia") else None
+                if I is not None:
+                    body.inertia = np.maximum(I, INERTIA_FLOOR).astype(np.float32)
+        self._disable_gripper_collisions()
+
+    def _disable_gripper_collisions(self):
         for s in _shapes(self.tool):
             g = list(s.get_collision_groups()); g[2] |= NOCOLL_BIT; s.set_collision_groups(g)
         for link in self.agent.robot.get_links():

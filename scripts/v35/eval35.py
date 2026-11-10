@@ -61,7 +61,7 @@ def run(t, spec, wm, cfg_key, max_actions, seed, out_f):
     G = CAT["grasps"][gid]; TL = CAT["tools"][tool]; T_GT = np.asarray(G["T_GT"], float); split = json.loads(TB.read_text()); boxes = t.get("boxes") or None
     fx = [dict(name=f"fx{i}", center=b["center"], half=b["half"], yaw=b["yaw"], mu=b["mu"]) for i, b in enumerate(boxes)] if boxes else None
     base = dict(id=t["id"], pair_id=t.get("pair_id", t["id"]), attachment="rigid", asset=t["asset"], tool=tool, family=t["family"], stratum=t.get("stratum"), grasp_id=gid, grasp_split=t.get("grasp_split", "catalog"), grasp_family=G["family"], n_fix=t["n_fix"], seed=seed, ctrl=spec["name"],
-                cfg=cfg_key, tool_hist=t.get("tool_hist"), constraint=t.get("constraint"), family_stratum=[t["family"], t.get("stratum")], fixtures=boxes, checkpoint=spec.get("wm"), catalog_sha=CAT["sha256"], T_GT_declared=T_GT.round(6).tolist(), source=t.get("source"))
+                cfg=cfg_key, tool_hist=t.get("tool_hist"), constraint=t.get("constraint"), family_stratum=[t["family"], t.get("stratum")], fixtures=boxes, checkpoint=spec.get("wm"), catalog_sha=CAT["sha256"], T_GT_declared=T_GT.round(6).tolist(), source=t.get("source"), attachment_version="rigid_v2_inertia_floor_1e-3")
     RD = os.environ.get("P35_RENDER"); env = make_rigid_env(tool, T_GT, grasp_width=G["width"], tool_collision=TL["collision"], object_spec=object_spec(split, t["asset"]), fixtures=fx, render=bool(RD), render_size=(960, 720), cam=([[0.75, -0.85, 0.55], [-0.05, -0.1, 0.06]] if RD else None)); u = env.unwrapped; t_wall = time.time()
     def snap(k):
         if RD:
