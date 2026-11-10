@@ -1,0 +1,93 @@
+{
+ "kind": "phase34_controllers",
+ "note": "append-only; versioned selector configurations of Phase 3.4. The inner controller of every selector is a1 (docs/cross_effector_wm_3_3/CONTROLLERS_33.json), unchanged.",
+ "inner_controller": {
+  "name": "a1",
+  "source": "docs/cross_effector_wm_3_3/CONTROLLERS_33.json",
+  "world_model": "results/phase_3_2/wm/w32"
+ },
+ "selectors": {
+  "fixed": {
+   "desc": "universal fixed configuration chosen on dev outcomes (max dev success over 32 tasks, inadmissible wall -> no fixture; ties: lower mean frozen WM score)",
+   "frozen": "043_phillips_screwdriver|014|wall_my"
+  },
+  "objfix": {
+   "desc": "per object, max dev success over its 4 dev tasks (ties: universal if tied, else lower mean WM score)",
+   "frozen": {
+    "036_wood_block": "033_spatula|087|wall_my",
+    "061_foam_brick": "048_hammer|123|none",
+    "073-a_lego_duplo": "043_phillips_screwdriver|127|wall_px",
+    "BlackBlack_Nintendo_3DSXL": "025_mug|037|wall_my",
+    "COAST_GUARD_BOAT": "033_spatula|087|wall_my",
+    "Ecoforms_Plant_Container_QP_Turquoise": "025_mug|037|wall_my",
+    "Great_Dinos_Triceratops_Toy": "043_phillips_screwdriver|014|wall_my",
+    "Schleich_African_Black_Rhino": "043_phillips_screwdriver|014|wall_my"
+   }
+  },
+  "stratfix": {
+   "desc": "per task type, max dev success over its 8 dev tasks (pose_face uses face)",
+   "frozen": {
+    "face": "033_spatula|009|wall_my",
+    "pos": "043_phillips_screwdriver|014|wall_my",
+    "pose_yaw": "048_hammer|068|wall_my",
+    "yaw": "025_mug|037|wall_my"
+   }
+  },
+  "wm_univ": {
+   "desc": "universal configuration with the lowest mean frozen WM score over dev tasks (no outcomes)",
+   "frozen": "025_mug|037|none"
+  },
+  "wm_objfix": {
+   "desc": "per object, lowest mean frozen WM score over its dev tasks (no outcomes)",
+   "frozen": {
+    "036_wood_block": "043_phillips_screwdriver|014|wall_px",
+    "061_foam_brick": "025_mug|037|none",
+    "073-a_lego_duplo": "025_mug|037|none",
+    "BlackBlack_Nintendo_3DSXL": "025_mug|037|wall_my",
+    "COAST_GUARD_BOAT": "025_mug|037|wall_my",
+    "Ecoforms_Plant_Container_QP_Turquoise": "025_mug|037|wall_my",
+    "Great_Dinos_Triceratops_Toy": "025_mug|037|none",
+    "Schleich_African_Black_Rhino": "043_phillips_screwdriver|014|none"
+   }
+  },
+  "random": {
+   "desc": "uniform tool, then grasp, then admissible fixture; numpy default_rng(sha256(task id + ':rand34'))"
+  },
+  "geo": {
+   "desc": "argmax z(reach fraction of the controller's proposals passing IK walk / fixture sweep) + z(-screening worst transport slip) + z(acquisition prior) + cos(wall direction, required tip direction) for support-changing goals"
+  },
+  "wm_arms": {
+   "desc": "WM selection (argmin frozen score) inside nested candidate sets around the universal fixed configuration (t0, g0, f0): T (tools with their reference grasp), G, F, TG, TF, GF, TGF",
+   "reference_grasp": {
+    "ycb:043_phillips_screwdriver": "043_phillips_screwdriver:127",
+    "ycb:048_hammer": "048_hammer:068",
+    "ycb:033_spatula": "033_spatula:087",
+    "ycb:025_mug": "025_mug:037"
+   }
+  },
+  "seq": {
+   "desc": "WM sequential: tool (reference grasp, f0) -> grasp of that tool (f0) -> fixture; 9 scored configurations instead of 24"
+  }
+ },
+ "outer_score": {
+  "frozen_variant": "J2+ar",
+  "variants": {
+   "J0": "mean_m e (end of release tail)",
+   "J1": "J0 + 0.5 std_m e + 0.2 slip_mm/5",
+   "Jmin": "best proposal of the pool, primitive end, ensemble mean",
+   "J2": "J1 after a second imagined decision",
+   "J2m": "J0 after a second imagined decision",
+   "suffix_a": "p_acq * J + (1 - p_acq) * e0 (acquisition prior)",
+   "suffix_ar": "p_acq * p_keep(slip) * J + (1 - p_acq * p_keep) * e0 (acquisition prior + dev-fitted retention model)",
+   "R_a": "-(p_acq * p_keep(slip)) retention only"
+  },
+  "retention_model": {
+   "b0": -2.8004499697467526,
+   "b1": 0.3917765230160449
+  },
+  "acquisition_prior": "docs/cross_effector_wm_3_4/ACQ_PRIOR_34.json",
+  "rule": "highest pair-weighted within-task dev AUC (choose34.py)"
+ },
+ "frozen": "2026-11-10 02:41 CET",
+ "freeze_commit": "47dabe5"
+}

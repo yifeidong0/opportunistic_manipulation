@@ -83,6 +83,19 @@ def dev_section(L, summ):
         if Tf:
             L.append(f"| fixture {f} (tasks where admissible: {len(Tf)}) | {100 * np.mean([float(O[exec_id(t['id'], c)]['success']) for t in Tf for c in CID if BYID[c]['fixture'] == f]):.1f} % |")
     L.append("")
+    # how much of the outcome variance is explained by the task, the configuration, or neither (linear-probability two-way fixed effects, executed cells)
+    cells_ = [(t["id"], c, float(O[exec_id(t["id"], c)]["success"])) for t in comp for c in CID if admissible(t, c)]
+    if cells_:
+        ti = {k: i for i, k in enumerate(sorted({x[0] for x in cells_}))}; cidx = {k: i for i, k in enumerate(CID)}; y_ = np.array([x[2] for x in cells_])
+        def r2(use_t, use_c):
+            cols = [np.ones(len(y_))]
+            if use_t:
+                cols += [np.array([float(ti[x[0]] == k) for x in cells_]) for k in range(1, len(ti))]
+            if use_c:
+                cols += [np.array([float(cidx[x[1]] == k) for x in cells_]) for k in range(1, len(cidx))]
+            X_ = np.stack(cols, 1); b_, *_ = np.linalg.lstsq(X_, y_, rcond=None); res = y_ - X_ @ b_; return 1 - res.var() / max(y_.var(), 1e-12)
+        rt, rc_, rtc = r2(True, False), r2(False, True), r2(True, True); summ["dev_variance"] = dict(task=rt, config=rc_, both=rtc, n=len(cells_))
+        L += [f"**What explains the outcome?** Over the {len(cells_)} executed dev cells (success 0/1), a task-only model explains {100 * rt:.0f} % of the variance, a configuration-only model {100 * rc_:.0f} %, both together {100 * rtc:.0f} %; the remaining {100 * (1 - rtc):.0f} % is task × configuration interaction plus run-to-run randomness (the seed-1 replicate separates the two).", ""]
     # fixture effect, paired within task and tool-grasp (dev): wall vs no fixture on tasks where the wall is admissible
     L += ["### Fixture effect on dev (paired: same task, same tool and grasp)", "", "| comparison | pairs | success with wall | success without | Δ pp [95 %] | McNemar p | drops with / without | fixture-object contact in wall episodes |", "|---|---|---|---|---|---|---|---|"]; summ["dev_fixture"] = {}
     for f in ("wall_px", "wall_my"):
@@ -197,6 +210,23 @@ def dev_section(L, summ):
         f = RES / "figures" / "dev_matrix.svg"; f.parent.mkdir(parents=True, exist_ok=True); tmp = f.with_suffix(".tmp"); tmp.write_text(svg); os.replace(tmp, f)
     except Exception as e:
         L.append(f"(heatmap not drawn: {e})")
+    # repeatability (seed-1 replicate of no-fixture configurations on face / joint-pose / yaw dev tasks)
+    O1 = load_outcomes("dev_a1_s1")
+    if O1:
+        pairs = [(x, O[x], O1[x]) for x in O1 if x in O]; a0 = np.array([int(p0["success"]) for _, p0, _ in pairs]); a1 = np.array([int(p1["success"]) for _, _, p1 in pairs])
+        L += [f"### Repeatability: seed-1 replicate ({len(pairs)} (task, configuration) pairs, no-fixture configurations, face / joint-pose / yaw dev tasks)", ""]
+        if len(pairs):
+            agree = float((a0 == a1).mean()); p11 = float(a1[a0 == 1].mean()) if (a0 == 1).any() else float("nan"); p10 = float(a1[a0 == 0].mean()) if (a0 == 0).any() else float("nan"); pe = a0.mean() * a1.mean() + (1 - a0.mean()) * (1 - a1.mean()); kappa = (agree - pe) / max(1 - pe, 1e-9)
+            tk = sorted({x.split("__")[0] for x, _, _ in pairs}); orc0 = []; orc1 = []; fix1 = []
+            nf = [c for c in CID if BYID[c]["fixture"] == "none"]; succ0 = {c: np.mean([int(O[exec_id(t_, c)]["success"]) for t_ in tk if exec_id(t_, c) in O1]) for c in nf}; cbest = max(nf, key=lambda c: succ0[c])
+            for t_ in tk:
+                C_ = [c for c in nf if exec_id(t_, c) in O1]
+                if not C_:
+                    continue
+                y0 = {c: int(O[exec_id(t_, c)]["success"]) for c in C_}; y1 = {c: int(O1[exec_id(t_, c)]["success"]) for c in C_}; orc0.append(max(y0.values())); pick = next((c for c in C_ if y0[c]), C_[0]); orc1.append(y1[pick]); fix1.append(y1.get(cbest, 0))
+            summ["dev_repeat"] = dict(n=len(pairs), agree=agree, kappa=kappa, p_s1_given_s0=p11, p_s1_given_f0=p10, rate0=float(a0.mean()), rate1=float(a1.mean()), oracle_s0=float(np.mean(orc0)), oracle_s0_on_s1=float(np.mean(orc1)), best_fixed_s0=cbest, best_fixed_on_s1=float(np.mean(fix1)), tasks=len(orc0))
+            L += [f"* Same outcome on both seeds: {100 * agree:.1f} % (Cohen's κ {kappa:.2f}); success rate seed 0 {100 * a0.mean():.1f} % vs seed 1 {100 * a1.mean():.1f} %; P(success on seed 1 | success on seed 0) = {100 * p11:.1f} %, P(success on seed 1 | failure on seed 0) = {100 * p10:.1f} %.",
+                  f"* Honest oracle over these {len(orc0)} tasks and the 8 no-fixture configurations: choosing a configuration that succeeded on seed 0 and running it again on seed 1 succeeds in {100 * np.mean(orc1):.1f} % (vs {100 * np.mean(orc0):.1f} % in hindsight on seed 0); the best single configuration on seed 0 ({SHORTN[cbest]}) succeeds in {100 * np.mean(fix1):.1f} % on seed 1.", ""]
     summ["dev"] = dict(complete=len(comp), oracle=float(np.mean(best)), best_fixed_insample=float(np.mean(cs[univ])), univ=univ, mean_config=float(np.mean(mean_c)), ceiling=len(comp) - int(sum(best)), config_success={c: float(np.mean(cs[c])) for c in CID})
 
 
@@ -255,6 +285,15 @@ def test_section(L, summ, sel_name, label="test"):
         I = [i for i, g_ in enumerate(grp) if g_ == o]; L.append(f"| {o[:28]} | {len(I)} | " + " | ".join(f"{100 * np.mean([y(k)[i] for i in I]):.0f} %" for k in sels) + " |")
     L.append(f"| macro-average over objects | {len(set(grp))} | " + " | ".join(f"{100 * np.mean([np.mean([y(k)[i] for i, g_ in enumerate(grp) if g_ == o]) for o in sorted(set(grp))]):.1f} %" for k in sels) + " |")
     L.append("")
+    # ranking on test: within-task AUC of the frozen score over the configurations executed for that task (block A; subset chosen by the selectors)
+    Sx, _ = load_scores([0]); Rk = []
+    for tid in done:
+        C = sorted({c for c in P[tid].values()}); y_ = [int(O[exec_id(tid, c)]["success"]) for c in C]
+        if len(C) >= 2 and tid in Sx and all(c in Sx[tid] for c in C):
+            Rk.append(([J(Sx[tid][c], SEL["variant"], BYID[c]["grasp_id"]) for c in C], y_))
+    if Rk:
+        a_, n_inf, aw = auc_within(Rk); summ[label]["rank_auc"] = dict(auc=a_, n=n_inf, auc_w=aw)
+        L += [f"**Ranking on test** (frozen score {SEL['variant']}, within-task over the 2–{max(len(r[0]) for r in Rk)} configurations executed per block-A task): mean AUC {a_:.3f} over {n_inf} tasks with mixed outcomes, pair-weighted {aw:.3f}.", ""]
     # failure taxonomy per selector
     L += ["| selector | success | timeout | drop | object lost | acquisition fail | transport drop | workspace | invalid start | other |", "|---|---|---|---|---|---|---|---|---|---|"]
     for k in sels:
@@ -270,6 +309,11 @@ def test_section(L, summ, sel_name, label="test"):
         L.append(f"| {o[:28]} | " + ", ".join(f"{TOOLN[k]} {v}" for k, v in Counter(c["tool"] for c in C).most_common()) + " | " + ", ".join(f"{k.split(':')[1]} {v}" for k, v in Counter(c["grasp_id"] for c in C).most_common()) + " | " + ", ".join(f"{k} {v}" for k, v in Counter(c["fixture"] for c in C).most_common()) + " |")
     L.append("")
     summ[label]["n_tasks"] = len(done)
+    # compute: selection (scorer) and execution time
+    sc_files = [json.load(open(f)) for f in (RES / "scores" / "r0").glob("v34[tu]_*.json")]
+    if sc_files:
+        per_cfg = [v["s"] for d in sc_files for v in d["configs"].values()]; per_task = [d["wall_s"] for d in sc_files]; ex = [O[x]["wall_s"] for x in O if O[x].get("wall_s")]
+        L += [f"**Compute.** WM selection: {np.mean(per_task):.0f} s per task on one CPU core (median {np.median(per_task):.0f} s; {np.mean([len(d['configs']) for d in sc_files]):.1f} configurations; {np.mean(per_cfg):.1f} s per configuration for two imagined controller decisions, each = proposal generation + IK walk + W32 rollouts of ≈ 24 proposals × 5 members + the re-roll with release tail; 16 parallel jobs share 16 cores, so single-job times are ≈ 2–3× the uncontended ones). Execution: {np.mean(ex):.0f} s wall per episode (acquisition + transport + ≤ 600 actions). Fixed, random and lookup selectors cost no model evaluation; the geometry selector reuses the reach count of the scorer's IK walk.", ""]
 
 
 def main():

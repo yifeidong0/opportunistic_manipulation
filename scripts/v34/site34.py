@@ -31,6 +31,9 @@ class Page:
     def __init__(self):
         self.files = {}; self.S32 = site32()
 
+    def add(self, path):
+        p = Path(path); k = f"assets/{p.parent.name}_{p.name}"; self.files[k] = str(p); return k
+
     def img(self, path, alt, cap, key=None):
         p = Path(path)
         if not p.exists():
@@ -109,6 +112,24 @@ def choice_grid(P, SEL, O, Tm, sub="test"):
     return h + "</tbody></table></div>"
 
 
+def best_tool_section(pg, summ, SEL, Ot, Tm):
+    """Visual table: per object (thumbnail) the dev-hindsight best tool-grasp(s) and the WM's most frequent test choice, each with its tile image."""
+    bt = summ.get("dev_best_tg", {}); objs = [k.split(":", 1)[1] for k in bt if k.startswith("object:")]
+    if not objs:
+        return ""
+    tile = lambda gid, w=150: (lambda p_: f'<img src="{pg.add(p_)}" alt="{escape(gid)}" style="width:{w}px;display:inline-block;margin:2px">' if Path(p_).exists() else escape(gid))(str(FIG / "grasps" / f"{gid.replace(':', '_')}.png"))
+    h = '<div class="tw"><table><thead><tr><th>object</th><th>best tool + grasp on its 4 development tasks (hindsight)</th><th>world model\'s most frequent choice on its test tasks</th></tr></thead><tbody>'
+    P = SEL["per_task"] if SEL else {}
+    for o in objs:
+        b = bt[f"object:{o}"]; oimg = FIG / "objects_crop" / f"{o}.png"
+        wm = Counter(BYID[P[t]["wm_TGF"]]["grasp_id"] for t in P if Tm[t]["asset"] == o and "wm_TGF" in P[t]).most_common(1)
+        wtxt = (tile(wm[0][0]) + f"<br><span class='muted'>{TN['ycb:' + wm[0][0].split(':')[0]]} :{wm[0][0].split(':')[1]} chosen in {wm[0][1]} of {sum(1 for t in P if Tm[t]['asset'] == o and 'wm_TGF' in P[t])} tasks</span>") if wm else "–"
+        bts = b["best"][:3]
+        h += (f'<tr><td><img src="{pg.add(str(oimg))}" alt="{escape(o)}" style="width:150px"><br>{escape(o.replace("_", " ")[:28])}</td><td>' + "".join(tile(g) for g in bts) +
+              f"<br><span class='muted'>{', '.join(TN['ycb:' + g.split(':')[0]] + ' :' + g.split(':')[1] for g in bts)}{' (+' + str(len(b['best']) - 3) + ' tied)' if len(b['best']) > 3 else ''}: {100 * b['rate']:.0f} % of its dev task × fixture runs</span></td><td>{wtxt}</td></tr>")
+    return h + "</tbody></table></div>"
+
+
 def build(a):
     pg = Page(); summ = json.load(open(RES / "summary_34.json")) if (RES / "summary_34.json").exists() else {}; md = (D4 / "RESULTS_34.md").read_text()
     SEL = json.load(open(RES / f"selections_{a.sel}.json")) if (RES / f"selections_{a.sel}.json").exists() else None; Tm = {t["id"]: t for t in tasks()}; Ot = load_outcomes("test"); Od = load_outcomes("dev")
@@ -151,7 +172,8 @@ def build(a):
         P = {t: s for t, s in SEL["per_task"].items() if all(exec_id(t, c) in Ot for c in s.values())}
         fr = Counter(BYID[s["wm_TGF"]]["tool"] for s in P.values()); fg = Counter(BYID[s["wm_TGF"]]["grasp_id"] for s in P.values()); ff = Counter(BYID[s["wm_TGF"]]["fixture"] for s in P.values())
         B.append("<h2>Which tool and grasp does the world model pick?</h2><p>Chosen tools: " + ", ".join(f"<b>{TN[t]}</b> {n}" for t, n in fr.most_common()) + "; grasps: " + ", ".join(f"{g.split(':')[0][4:]} :{g.split(':')[1]} {n}" for g, n in fg.most_common()) + "; fixtures: " + ", ".join(f"{FIXN[f]} {n}" for f, n in ff.most_common()) + f". Universal fixed configuration (best on development): <b>{escape(cname(SEL['univ']))}</b>.</p>")
-        B.append(choice_grid(P, SEL, Ot, Tm) + "<p class='muted'>✓ / ✗ = measured end-to-end outcome of that episode.</p>")
+        B.append(best_tool_section(pg, summ, SEL, Ot, Tm))
+        B.append("<h3>Every test choice of the world-model selector</h3>" + choice_grid(P, SEL, Ot, Tm) + "<p class='muted'>✓ / ✗ = measured end-to-end outcome of that episode.</p>")
         B.append(pg.video("ranking", "<b>One development task per slot, its configurations in the world model's order.</b> Panel k shows the configuration ranked k-th for that task (frozen score); reading a row left to right, top to bottom shows whether success concentrates at the top of the ranking."))
     B.append(md_table(md, "| configuration | success"))
     # decomposition and specialisation

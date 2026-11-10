@@ -62,7 +62,7 @@ def main():
     if a.kind in ("overall", "fixture", "transfer"):
         set_ = "test" if a.kind != "transfer" else "xfer"; items = []
         for tid, s in SEL["per_task"].items():
-            keys = [a.selector] if a.kind != "fixture" else [k for k in ("wm_F", "wm_TF", "wm_GF", "wm_TGF") if BYID[s[k]]["fixture"] != "none"]
+            keys = ([a.selector] if a.selector in s else []) if a.kind != "fixture" else [k for k in ("wm_F", "wm_TF", "wm_GF", "wm_TGF") if k in s and BYID[s[k]]["fixture"] != "none"]
             for k in keys[:1]:
                 x = exec_id(tid, s[k]); r = rec(set_, x)
                 if r is not None and r.get("log") and not r.get("acquisition_failed"):
@@ -102,8 +102,8 @@ def main():
     elif a.kind == "compare":
         T = []
         for tid, s in SEL["per_task"].items():
-            cs = [s["fixed"], s["geo"], s["wm_TGF"]]
-            if len(set(cs)) < 2:
+            cs = [s.get("fixed"), s.get("geo"), s.get("wm_TGF")]
+            if None in cs or len(set(cs)) < 3:                                  # three different configurations on the same task (no episode shown twice)
                 continue
             R_ = [rec("test", exec_id(tid, c)) for c in cs]
             if any(r is None or not r.get("log") for r in R_):
@@ -114,6 +114,39 @@ def main():
             for col in range(3):
                 panels.append(dict(title=names[col], episodes=[dict(set="test", id=exec_id(T[3 * k + row][1], T[3 * k + row][2][col]), label=f"{names[col]}: {cname(T[3 * k + row][2][col])} · {Tm[T[3 * k + row][1]]['strat']} · {'success' if T[3 * k + row][3][col]['success'] else 'failure'}") for k in range(n // 3)]))
         rule = "rows = three different test tasks per slot; columns = universal fixed / geometry / WM on the same task; WM-only successes first, then fixed-only, then the rest"
+    elif a.kind in ("tools", "fixtures"):                                       # dev crossed matrix: one choice varies inside a row, the other two fixed
+        rows = []; Td = tasks("dev")
+        for t in Td:
+            if a.kind == "fixtures":
+                for t_ in TOOLS:
+                    for g in [c["grasp_id"] for c in BYID.values() if c["tool"] == t_ and c["fixture"] == "none"]:
+                        cs = [f"{t_[4:]}|{g.split(':')[1]}|{f}" for f in ("none", "wall_px", "wall_my")]
+                        if not all(admissible(t, c) for c in cs):
+                            continue
+                        R_ = [rec("dev", exec_id(t["id"], c)) for c in cs]
+                        if any(r is None or not r.get("log") for r in R_) or len({r["success"] for r in R_}) < 2:
+                            continue
+                        support = any(r["success"] and (r.get("env_ticks") or 0) > 20 for r in R_[1:]) and not R_[0]["success"]
+                        rows.append((0 if support else (2 if R_[0]["success"] else 1), t["id"] + t_, t, cs, R_))
+            else:
+                ref = {t_: next(c for c in BYID if BYID[c]["tool"] == t_ and BYID[c]["fixture"] == "none" and BYID[c]["grasp_id"] == SEL["gref"][t_]) for t_ in TOOLS}
+                R_ = {t_: rec("dev", exec_id(t["id"], ref[t_])) for t_ in TOOLS}
+                if any(r is None or not r.get("log") for r in R_.values()):
+                    continue
+                ok = [t_ for t_ in TOOLS if R_[t_]["success"]]; bad = [t_ for t_ in TOOLS if not R_[t_]["success"]]
+                if ok and bad:
+                    pick = (ok + bad)[:3] if len(ok) >= 2 else ok[:1] + bad[:2]; pick = sorted(pick, key=TOOLS.index)
+                    rows.append((0, t["id"], t, [ref[t_] for t_ in pick], [R_[t_] for t_ in pick]))
+        by = {}
+        for r_ in sorted(rows, key=lambda x: (x[0], x[1])):
+            by.setdefault(r_[2]["id"], r_)                                     # at most one row per task
+        rows = sorted(by.values(), key=lambda x: (x[0], x[1]))
+        n = 3 * min(len(rows) // 3, a.max_slots or 99); rows = rows[:n]
+        for row in range(3):
+            for col in range(3):
+                panels.append(dict(title=f"row {row + 1} col {col + 1}", episodes=[dict(set="dev", id=exec_id(rows[3 * k + row][2]["id"], rows[3 * k + row][3][col]), label=f"{cname(rows[3 * k + row][3][col])} · {rows[3 * k + row][2]['strat']} · {'success' if rows[3 * k + row][4][col]['success'] else 'failure'}") for k in range(n // 3)]))
+        rule = ("rows = three dev tasks per slot; columns = no fixture / wall +x / wall -y with the same tool and grasp; rows where a wall succeeds with fixture contact and no fixture fails first, then rows where no fixture succeeds and a wall fails" if a.kind == "fixtures"
+                else "rows = three dev tasks per slot; columns = three different tools (each with its reference grasp, no fixture) on the same task, at least one success and one failure per row")
     plan = dict(name=a.name, out=str(out), title=a.kind, rule=rule, style="slimforce", panels=panels); (out / "plan.json").write_text(json.dumps(plan, indent=1)); print(a.name, a.kind, "slots", min(len(p["episodes"]) for p in panels), rule)
 
 
