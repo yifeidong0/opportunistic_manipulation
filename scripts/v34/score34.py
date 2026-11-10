@@ -31,6 +31,8 @@ D4 = Path("docs/cross_effector_wm_3_4"); CAT = json.load(open(D4 / "CATALOG_34.j
 TASKS = {t["id"]: t for t in MAN["tasks"]}
 if (D4 / "XFER_34.json").exists():                                             # transfer tasks (conditional H5 set)
     TASKS.update({t["id"]: t for t in json.load(open(D4 / "XFER_34.json"))["tasks"]})
+if (D4 / "XFER2_34.json").exists():                                            # transfer extension (declared 08:16)
+    TASKS.update({t["id"]: t for t in json.load(open(D4 / "XFER2_34.json"))["tasks"]})
 CTRL = os.environ.get("P34_CTRL", "a1"); SPEC = dict(E.C31[CTRL], name=CTRL); TAIL = 15; OUT = Path("results/phase_3_4/scores")
 _TI = {}
 

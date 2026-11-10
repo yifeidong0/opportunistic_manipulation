@@ -20,6 +20,8 @@ def tasks():
         out.update({t["id"]: t for t in json.load(open(D4 / "XFER_34.json"))["tasks"]})
     if (D4 / "CONFIRM_34.json").exists():
         out.update({t["id"]: t for t in json.load(open(D4 / "CONFIRM_34.json"))["tasks"]})
+    if (D4 / "XFER2_34.json").exists():
+        out.update({t["id"]: t for t in json.load(open(D4 / "XFER2_34.json"))["tasks"]})
     return out
 
 
