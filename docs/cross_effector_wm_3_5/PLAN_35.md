@@ -1,6 +1,6 @@
 # Phase 3.5 plan (frozen hypotheses, budgets, protocol)
 
-Written 2026-11-10 13:55 CET (session start 12:12, deadline 2026-11-11 03:12). Assignment: `CLAUDE_INSTRUCTIONS_35.md`. Branch `nov_5_contact_graph_2_13`, start commit 18bfd22.
+Written 2026-11-10 12:40 CET (session start 12:12, deadline 2026-11-11 03:12). Assignment: `CLAUDE_INSTRUCTIONS_35.md`. Branch `nov_5_contact_graph_2_13`, start commit 18bfd22.
 
 ## Question
 Under a **fixed tool-to-gripper transform** (rigid attachment from reset, no acquisition, no slip), does a contact-closed tipping skill with
@@ -21,10 +21,10 @@ and does learned tool/grasp selection over a broad catalog beat one fixed config
 - Development objects: 6 quantiles of hull thinness among the 36 core objects (Epson ink cartridge, Wooden ABC blocks, pudding box, letter holder, bunny rattle, plant container). Confirmation set `MANIFEST_35_dev.json`: 105 face tasks (v2 scenes) on the 30 other objects.
 - Episode cap 600 ticks (0.1 s, 60 simulated s); success = 30° / 3 cm, three settled ticks after contact (Gate of Phase 2.10, unchanged); exclusions per `SPLITS_35.json`.
 
-## Budget projection (hour 1:40)
+## Budget projection (hour 0:30)
 Measured: a1f core trial 19 s wall for 294 ticks (no acquisition), ≈ 40 s per 600-tick episode on one worker. 14 workers (bdex.slice, 3 GB cap each, 8 GB free floor).
 - Core a1f 1,039 + core final 1,039 ≈ 2,100 episodes ≈ 1.7 h of the machine. Smoke 288 × 2 ≈ 0.5 h. Selection arms (universal fixed, random, geometry, learned T/G/TG, category-fixed; shared runs deduplicated) ≤ 6 × 1,039 ≈ 5 h. Collection U/G/GB ≈ 4 worker-hours; W35 training ≈ 0.5 h GPU; O35 minutes.
-- Schedule: baseline core + smoke now (13:50); teacher gate by 15:30; collection 15:30–17:30; W35/O35 by 18:30; planner + dev selection by 19:45; **freeze 20:12**; full evaluation 20:12–01:00; analysis, videos, page 01:00–03:00.
+- Schedule: baseline core + smoke now (12:38); teacher gate by 14:30; collection 14:30–16:30; W35/O35 by 17:30; planner + dev selection by 19:30; **freeze 20:12** (hour 8); full evaluation 20:12–01:00; analysis, videos, page 01:00–03:00.
 
 ## Matched comparisons (declared)
 | Component | Comparison |

@@ -47,7 +47,13 @@ def run(t, spec, wm, cfg_key, max_actions, seed, out_f):
     fx = [dict(name=f"fx{i}", center=b["center"], half=b["half"], yaw=b["yaw"], mu=b["mu"]) for i, b in enumerate(boxes)] if boxes else None
     base = dict(id=t["id"], pair_id=t.get("pair_id", t["id"]), attachment="rigid", asset=t["asset"], tool=tool, family=t["family"], stratum=t.get("stratum"), grasp_id=gid, grasp_split=t.get("grasp_split", "catalog"), grasp_family=G["family"], n_fix=t["n_fix"], seed=seed, ctrl=spec["name"],
                 cfg=cfg_key, tool_hist=t.get("tool_hist"), constraint=t.get("constraint"), family_stratum=[t["family"], t.get("stratum")], fixtures=boxes, checkpoint=spec.get("wm"), catalog_sha=CAT["sha256"], T_GT_declared=T_GT.round(6).tolist(), source=t.get("source"))
-    env = make_rigid_env(tool, T_GT, grasp_width=G["width"], tool_collision=TL["collision"], object_spec=object_spec(split, t["asset"]), fixtures=fx); u = env.unwrapped; t_wall = time.time()
+    RD = os.environ.get("P35_RENDER"); env = make_rigid_env(tool, T_GT, grasp_width=G["width"], tool_collision=TL["collision"], object_spec=object_spec(split, t["asset"]), fixtures=fx, render=bool(RD), render_size=(960, 720), cam=([[0.75, -0.85, 0.55], [-0.05, -0.1, 0.06]] if RD else None)); u = env.unwrapped; t_wall = time.time()
+    def snap(k):
+        if RD:
+            try:
+                import imageio; fr = env.render(); fr = fr[0] if hasattr(fr, "shape") and fr.ndim == 4 else fr; fr = fr.cpu().numpy() if hasattr(fr, "cpu") else np.asarray(fr); Path(RD).mkdir(parents=True, exist_ok=True); imageio.imwrite(f"{RD}/{t['id'][:40]}_{k:04d}.png", fr[..., :3].astype(np.uint8))
+            except Exception as e:
+                print("render failed", repr(e)[:120], flush=True)
     try:
         q0 = R.from_quat(t["q_start_xyzw"]); u.set_start(np.array([*t["origin_xy"], 0.03]), R_to_wxyz(q0), 0.0); env.reset(seed=1000 + int(t["entry_k"]) + 31 * seed)
         for _ in range(3):
@@ -95,6 +101,8 @@ def run(t, spec, wm, cfg_key, max_actions, seed, out_f):
                 if a2 is not a:
                     log["reflex"].append(n_act)
                 env.step(torch.as_tensor(np.asarray(a2, np.float32))[None]); n_act += 1
+                if RD and n_act % int(os.environ.get("P35_RENDER_EVERY", "10")) == 0:
+                    snap(n_act)
                 m = u.measure(); agg = aggregate_pairs(m); modes, _ = label_modes(prev, agg, m["w"], DT); prev = agg
                 if ds is not None:
                     ds["action"].append(np.asarray(a2, np.float32)); ds_add(m, agg, modes)

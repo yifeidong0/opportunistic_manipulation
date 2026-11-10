@@ -1,6 +1,104 @@
 {
- "a1f": {"policy": "wm", "wm": "results/phase_3_2/wm/w32", "freeze_rel": true, "w_slip": 0.0, "skill": null,
-         "planner": {"candidates": 24, "frac_arc": 0.7, "frac_chain": 0.0, "frac_direct": 0.0, "w_library": 0.0, "w_chain": 0.0, "mem": true, "rising": true, "fly_turn": true, "min_turn": true, "w_time": 0.3, "w_wm": 1.0, "mpc29": true, "reflex": "median", "retry": true, "twist_geo": true, "mix210": true, "fix_sweep": true, "kin_extra": 232, "hold_tol": 0.8},
-         "gen_cfg": {"arc_tip": true},
-         "desc": "Legacy frozen-grasp baseline: Phase 3.3 a1 (W32 + arc_tip) under the Phase 3.5 rigid attachment; W32's tool-in-gripper head clamped to zero (freeze_rel) and no slip cost (retention is guaranteed by the attachment)."}
+ "a1f": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": null,
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "desc": "Legacy frozen-grasp baseline: Phase 3.3 a1 (W32 + arc_tip) under the Phase 3.5 rigid attachment; W32's tool-in-gripper head clamped to zero (freeze_rel) and no slip cost (retention is guaranteed by the attachment)."
+ },
+ "t35d": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": "tip35",
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "desc": "DEV: a1f + contact-closed tipping skill (tip35) for face-change goals, hand-back to the MPC afterwards"
+ },
+ "t35ol": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": "tip35",
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "desc": "ABLATION: tip35 with a time-indexed arc (no measured-rotation feedback), same geometry",
+  "skill_cfg": {
+   "open_loop": true
+  }
+ }
 }
