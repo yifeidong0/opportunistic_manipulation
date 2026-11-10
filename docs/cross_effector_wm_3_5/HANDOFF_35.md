@@ -1,6 +1,6 @@
 # Phase 3.5 handoff
 
-Updated: 2026-11-10 17:10 CET. Status: **FROZEN 16:40, FULL EVALUATION RUNNING** (attachment v2 since 13:45; v1 results archived under eval_v1 / play_v1) (hour 1 of 15; deadline 2026-11-11 03:12 CET).
+Updated: 2026-11-10 18:25 CET. Status: **FROZEN 16:40, CORE EVALUATION NEARLY DONE (t35 941/1039, paired result negative: −2.0 pp, p = 0.013 at 894), POST-FREEZE VARIANT t35b UNDER DEV VALIDATION** (attachment v2 since 13:45; v1 results archived under eval_v1 / play_v1) (hour 6 of 15; deadline 2026-11-11 03:12 CET).
 
 ## Running queues (all through scripts/guard; records are atomic, finished work is never redone)
 | Queue | Job list | Output | Resume |
@@ -29,3 +29,13 @@ Inner controller chosen by the declared dev rule (paired smoke success) among a1
 | core final t35 | jobs/p35_core_t35.txt | results/phase_3_5/eval/core/t35/ | `scripts/guard/launch.sh q35_core_t35 1G -- python scripts/guard/queue.py jobs/p35_core_t35.txt --parallel 5 --min-free-gb 14` |
 | selection primary | jobs/p35_sel_primary.txt (regenerate: `python scripts/v35/jobs35.py --set selection --ctrl t35 --plan results/phase_3_5/scores/plan_primary.json --out jobs/p35_sel_primary.txt`, skips done) | results/phase_3_5/eval/selection/t35/<task>__<cfg>.json | `scripts/guard/launch.sh q35_sel_primary 1G -- python scripts/guard/queue.py jobs/p35_sel_primary.txt --parallel 2 --min-free-gb 14` |
 | baseline mosaic | jobs/p35v_baseline.txt | results/phase_3_5/videos/baseline/ | `scripts/guard/launch.sh q35v_baseline 1G -- python scripts/guard/queue.py jobs/p35v_baseline.txt --parallel 2 --min-free-gb 14`, then `VD=results/phase_3_5/videos/baseline bash scripts/v35/stack35.sh` |
+
+## Post-freeze (18:16): bounded-navigation variant t35b
+Core t35 loses to a1f (see RUN_LOG 18:10/18:16, FAILURES_35.md §1): the skill's navigation stage consumed 100-280 ticks per attempt and a second attempt repeated the same search. t35b = t35 + `nav_budget_ticks=110`, `final_nav_abort=True` (skill_cfg keys; CFG defaults unchanged so running t35 jobs are unaffected). Rule declared before the dev run: t35b goes to the core only if it is not worse than t35c on the 75 smoke face cells; its core numbers are reported as a **post-hoc variant on a previously-evaluated suite** and never replace the pre-registered t35 result.
+| Queue | Job list | Output | Resume |
+|---|---|---|---|
+| t35b dev (75 smoke face cells) | jobs/p35_smoke_t35b.txt | results/phase_3_5/eval/smoke/t35b/ | `scripts/guard/launch.sh q35_smoke_t35b 1G -- python scripts/guard/queue.py jobs/p35_smoke_t35b.txt --parallel 4 --min-free-gb 14` |
+| t35b core (if the dev rule passes) | `python scripts/v35/jobs35.py --set core --ctrl t35b --chunk 4 --out jobs/p35_core_t35b.txt` | results/phase_3_5/eval/core/t35b/ | `scripts/guard/launch.sh q35_core_t35b 1G -- python scripts/guard/queue.py jobs/p35_core_t35b.txt --parallel 9 --min-free-gb 14` |
+| videos | `python scripts/v35/plans35.py --kind main --ctrl t35 --name main` (also `compare`, `modes`), `python scripts/v35/mosaic35.py --plan results/phase_3_5/videos/<name>/plan.json` → jobs/p35v_<name>.txt | results/phase_3_5/videos/<name>/ | queue the job list, then `VD=results/phase_3_5/videos/<name> bash scripts/v35/stack35.sh`, then `python3 scripts/v35/qa35.py <name>` (baseline: done, QA 285/285) |
+
+Analysis after any change: `OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src python scripts/v35/analyze35.py` (rewrites RESULTS_35.md and results/phase_3_5/analysis/summary_35.json from the records on disk).

@@ -4,6 +4,8 @@ logged object pose and the logged tool pose (render-only replay of recorded tran
 condition (persistent), grasp id and split (seen / held-out), finger-tool force (simulated, N; 'constrained' in the frozen condition), tool slip
 (mm) and retention. Panels labelled with the tool / object category names, trial id, goal type, measured status.
   PYTHONPATH=src python scripts/v31/video31.py grid --spec spec.json --out out.mp4 [--only i]   /   concat"""
+RIGID_HEAD = {"a1f": "BASELINE MPC (a1f)", "t35": "SKILL+MPC (t35)", "t35b": "SKILL+MPC (t35b)", "t35c": "SKILL+MPC (t35c)"}
+# Phase 3.5 rigid-tool records: sidebar header names the controller (human-readable names on the page)
 import argparse, importlib.util, json, sys
 from pathlib import Path
 
@@ -73,7 +75,10 @@ def frame31(self, k, fonts):
                 d.line([tuple(a), tuple(b)], fill=(0, 0, 0), width=5); d.line([tuple(a), tuple(b)], fill=col, width=3); uu = (b - a) / max(np.linalg.norm(b - a), 1e-6); nrm = np.array([-uu[1], uu[0]]); d.polygon([tuple(b + 9 * uu), tuple(b + 5 * nrm), tuple(b - 5 * nrm)], fill=col, outline=(0, 0, 0))
                 lab = f"{f[0]:.0f} N"; tx, ty = b + 10 * uu + np.array([3, -7]); w_ = d.textlength(lab, font=f2); d.rectangle([tx - 2, ty - 1, tx + w_ + 2, ty + 14], fill=(20, 20, 20)); d.text((tx, ty), lab, font=f2, fill=col)
     can = Image.new("RGB", (v.VW + v.SB, v.VH), (18, 20, 24)); can.paste(sim, (0, 0)); dc = ImageDraw.Draw(can); x0 = v.VW + 8; y = 6; t = self.t
-    att = r.get("attachment", "physical"); dc.text((x0, y), ("PHYSICAL grasp" if att == "physical" else "FROZEN tool"), font=f1, fill=(255, 200, 90) if att == "physical" else (150, 200, 255)); y += 22
+    att = r.get("attachment", "physical"); head = "PHYSICAL grasp" if att == "physical" else "FROZEN tool"
+    if att == "rigid":
+        head = RIGID_HEAD.get(r.get("ctrl"), "RIGID tool " + str(r.get("ctrl")))
+    dc.text((x0, y), head, font=f1, fill=(255, 200, 90) if att == "physical" else (150, 200, 255)); y += 22
     words = self.label.split(" · "); row = ""
     for w in words:
         cand = (row + " · " + w) if row else w

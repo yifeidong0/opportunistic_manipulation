@@ -1,0 +1,78 @@
+# Phase 3.5 — Failure taxonomy and unsuccessful variants
+
+Updated 2026-11-10 18:25 CET (commit after 4ea6c4a). Counts come from the immutable trial records under `results/phase_3_5/eval/` (one JSON per trial, written atomically); the core numbers for the final controller are **partial** until `results/phase_3_5/eval/core/t35/` holds 1039 records (929 at this update). Representative clips: see §6 (filled when the mode mosaics are rendered).
+
+## 1. Where the final controller loses against the legacy baseline (core suite, paired)
+
+Final controller t35 = class-gated tipping skill followed by the legacy MPC (a1f); on tasks where the gate is closed the two controllers are identical. On 894 paired core trials (18:10 CET): t35 463 vs a1f 481 successes, 15 wins / 33 losses, exact McNemar p = 0.013. All discordant trials are trials where the skill engaged (229 of 894); there a1f succeeded 64 times and t35 47 times.
+
+Ticks per episode spent in each skill stage (mean, engaged trials only, 600-tick episodes):
+
+| outcome vs a1f | n | NAVIGATE | SEEK | DRIVE | ROTATE | RECOVER | MPC after the skill |
+|---|---|---|---|---|---|---|---|
+| t35 wins | 16 | 65 | 18 | 5 | 70 | 18 | 188 |
+| t35 loses | 33 | 139 | 24 | 6 | 74 | 11 | 235 |
+| both fail | 150 | 118 | 30 | 8 | 76 | 12 | 265 |
+| both succeed | 32 | 98 | 32 | 2 | 24 | 9 | 135 |
+
+Reading: the losses are dominated by time spent navigating to a reachable pre-pose. The navigation stage switches hand-orientation candidates when the delta-pose controller's IK stalls and resets its timer at every switch, so a single attempt ran 100–280 ticks; a second attempt then repeated an identical search (same candidates, same pre-pose). Example `o_tetr_none_rot_17` (fork, no fixture): NAVIGATE ticks 0–110 and 112–386, two aborts `navigate_stalled`, 214 ticks left for the MPC, final orientation error 98° (a1f alone reached 23°). 14 of the 33 losses never reached the ROTATE stage. Fix under test: controller **t35b** (navigation budget 110 ticks per attempt across candidates; navigation failures are final), see RUN_LOG 18:16 and §5.
+
+## 2. Skill termination reasons (core, t35, 929 records)
+
+Gate decision: engaged 235, not needed (no face change in the goal) 535, gate closed (needs a lever by geometry, or a 180° flip) 159.
+
+| termination | trials | task success |
+|---|---|---|
+| recovery failed (contact lost during rotation, re-approach did not re-establish contact within 30 ticks) | 42 | 10 |
+| face changed (skill completed a support → rotate → release → settle sequence) | 39 | 14 |
+| no face change after release (object settled back on the start face) | 29 | 5 |
+| rotate timeout (object did not reach balance within the rotation budget) | 27 | 2 |
+| stalled, force target at its 25 N cap, unrecovered | 25 | 2 |
+| contact lost, two recoveries exhausted | 22 | 7 |
+| navigation stalled (IK could not reach any candidate pre-pose) | 21 | 1 |
+| navigation failed (pre-pose not reached within the stage time) | 12 | 2 |
+| tipped past 30° and fell back | 7 | 1 |
+| no tool contact after seeking (object missed) | 4 | 3 |
+| support sliding (object slid > 5 cm before tilting) | 3 | 1 |
+| excessive force while driving / rotating | 3 / 1 | 0 / 1 |
+
+Even when the skill reports a completed face change (39), only 14 trials end in task success: the goal also fixes yaw (reorientation) or yaw and position (repose), and the MPC rarely closes the remaining error after a tip (a1f's face-change success is 23 % on the core, 5.7 % for repose-face).
+
+## 3. Face-change failure taxonomy of the legacy baseline (core, a1f, 319 face trials)
+
+Measured from the recorded trajectories (buckets in RESULTS_35.md §1): no tip below 20° 69, object lost 50, partial tilt 20–60° 39, TCP left the workspace 38, tipped to the wrong face or not settled 30, invalid start 28, tipped and fell back 14, no contact 3, unsafe force 2. The physics classification (`scripts/v35/gate35.py`, geometry only, no names) splits the 319 face tasks into push-tippable 98 (a1f 28.6 %), blocker available in the fall direction 45 (30.4 %), needs a lever (object too flat: 0.8 H < d/μ at μ = 0.6) 168 (4.5 %) and 180° flip 8 (0 %). The "needs a lever" class is half of all face tasks and is the largest unaddressed block; no controller in this phase implements a lever or scoop (the convex-hull tool collision shapes cannot scoop, see Phase 2.15b).
+
+## 4. Unsuccessful variants (development set, kept/reverted decisions)
+
+Development data: 44 push-tippable smoke cells (6 tools × 4 grasps × 6 objects, development-exposed), a1f 31/44.
+
+| variant | result | decision |
+|---|---|---|
+| iteration 1 (hull-vertex contact point, no rise before turning) | 23/44 | tool swept the object while turning; fixed |
+| iteration 2 (rise first, face-centred contact point) | 31/44 | level |
+| iteration 3 (candidate switching on IK stall, fixture pivot height) | 31/44 | level |
+| iteration 4 (workspace-clamped targets, actual tool far-end servo) | 32/44 | **kept (frozen)** |
+| iteration 5 (skill tick budget abort mid-attempt, turn-in-place hold) | 28/44 | reverted: mid-rotation aborts left the object tilted and the MPC lost it |
+| skill first on every face task (t35d, smoke 224 cells) | 119/224 vs a1f 132/224, p = 0.007 | rejected; led to the class gate |
+| class-gated skill (t35c, smoke 288 cells) | 172/288 vs 171/288 | frozen as t35 (dev rule: do not lose) |
+| alignment chain: MPC yaw subgoal → drive to the fixture → tip (t35a, 15 flat-object fixture cells) | 2/15 vs 5/15 | rejected: yaw subgoal reached in 8/15, pivot verified in 4/15 |
+| mode-parameter variants t35m (8 cells) | 1/8 vs 4/8 | rejected |
+| a1f MPC with the pooled Phase 3.5 world model W35 (w35, smoke) | 171/288 vs 171/288, discordant 26/26 | null |
+| a1f MPC with W35 trained on graph-guided + boundary play only (w35gb, smoke) | 167/288 vs 171/288, p = 0.70 | null |
+| offline tick-0 gate from the outcome model O35 (oracle table) | +0.6 pp at best | not used online |
+| learned within-task tool/grasp ranking (V35) | ranking AUC 0.31 / 0.64 across tasks | not learnable from 882 rows; selection arms kept as pre-registered |
+
+## 5. Owner hypotheses for the next experiments
+
+1. **Navigation budget (t35b, running).** Expected: recover most of the 33 losses that were time-outs, no effect on the contact phase. Decision rule: not worse than t35c on the 75 smoke face cells, then run on the core as a post-hoc variant.
+2. **Contact-phase losses (116 trials: recovery failed, rotate timeout, stall, contact lost).** Hypothesis: the rotation arc assumes a fixed pivot at the bottom edge; on rounded or slipping bottoms the pivot moves and the tool point leaves the face. Next: pivot re-estimation from the measured bottom contact every 10 ticks (one mechanism, test on the 44 dev cells).
+3. **Post-tip refinement.** 25 of 39 completed face changes still fail the task (yaw/position). Next: a short yaw-only MPC subgoal after the skill (the align subgoal machinery exists, `cur_sub`), tested on dev repose-face cells.
+4. **Lever class (168 core face tasks).** Out of scope for this phase; needs a non-convex tool collision model or an edge-contact lever primitive (Phase 2.15 wedge primitive was 64.8 %, level).
+
+## 6. Representative clips
+
+To be filled from the mode mosaic (`results/phase_3_5/videos/modes/`) once rendered: panels 1–3 complete sequences, 4–6 contact lost → recovered, 7–9 pivot slip / fall-back / abort. Until then the trial IDs in §1 and §2 identify the records (`results/phase_3_5/eval/core/t35/<id>.json`, field `planner.skill.events`).
+
+## 7. Infrastructure failures (fixed)
+
+Attachment v1 angular drift (median 2.4°, > 10° in 19 % of trials) → inertia floor, all runs restarted 13:45 and v1 archived under `eval_v1/`, `play_v1/`; queue starvation with a shared `--global-prefix` → per-queue caps; a mis-read clock in the early RUN_LOG entries → corrected; unguarded test processes taking 7 cores → all tests via `scripts/guard/launch.sh --wait`.
