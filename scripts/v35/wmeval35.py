@@ -13,7 +13,7 @@ sys.path.insert(0, "src"); sys.path.insert(0, "scripts/v31")
 from train31 import open_loop31
 import opportunistic_play.models.train28 as T28
 from opportunistic_play.models.wm28 import load_any
-from opportunistic_play.common import so3
+from opportunistic_play.models import so3
 
 OUT = Path("results/phase_3_5/analysis"); OUT.mkdir(parents=True, exist_ok=True)
 
@@ -31,13 +31,11 @@ def no_motion(D, horizons=(1, 5, 10), n=1024, seed=1, regime="all"):
 def main():
     dev = os.environ.get("OPLAY_DEVICE", "cpu"); roots = [f"results/phase_3_5/wmdata/{a}" for a in ("U", "G", "GB")]; dirs = sorted(p.parent for r in roots for p in Path(r).glob("*/*/ds/index.json"))
     models = {k: p for k, p in dict(W32="results/phase_3_2/wm/w32", W35u="results/phase_3_5/models/w35_U", W35g="results/phase_3_5/models/w35_G", W35gb="results/phase_3_5/models/w35_GB", W35="results/phase_3_5/models/w35").items() if Path(p, "ensemble.pt").exists()}
-    res = dict(generated=time.strftime("%Y-%m-%d %H:%M CET"), datasets=len(dirs), models={}); D = None
+    res = dict(generated=time.strftime("%Y-%m-%d %H:%M CET"), datasets=len(dirs), models={})
     for name, p in models.items():
-        wm = load_any(p); wm.to(dev); wm.freeze_rel = True
-        if D is None:
-            D = T28.Data(wm, dirs, dev, seed=0); res["held_out_ticks"] = int(D.val.sum()); res["held_out_contact_ticks"] = int((D.val & D.contact).sum()); res["no_motion"] = dict(all=no_motion(D), contact=no_motion(D, regime="contact"))
-        else:
-            wm.obj_ids = D.wm.obj_ids if hasattr(D, "wm") else wm.obj_ids
+        wm = load_any(p); wm.to(dev); wm.freeze_rel = True; D = T28.Data(wm, dirs, dev, seed=0)                     # the object / tool index tables are per model: one Data per model, identical hash-defined held-out episodes
+        if "held_out_ticks" not in res:
+            res["held_out_ticks"] = int(D.val.sum()); res["held_out_contact_ticks"] = int((D.val & D.contact).sum()); res["no_motion"] = dict(all=no_motion(D), contact=no_motion(D, regime="contact"))
         try:
             r = dict(all=open_loop31(wm, D, n=1024, regime="all", freeze_rel=True), contact=open_loop31(wm, D, n=1024, regime="contact", freeze_rel=True))
         except Exception as e:

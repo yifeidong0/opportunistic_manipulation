@@ -195,6 +195,18 @@ def main():
             rows.append([arm, f"{n_done}/{len(idx)} complete (of 12)", int(tot["ticks"]), int(tot["decisions"]), int(tot["restores"]), len(nodes), edges, fcs, f"{1000 * fcs / max(tot['ticks'], 1):.2f}", f"{int(tot['teacher_complete'])}/{int(tot['teacher'])}", f"{int(tot['teacher_face'])}/{int(tot['teacher'])}", f"{tot['seconds'] / 3600:.2f}"])
             S["play"][arm] = dict(sessions=len(idx), complete=n_done, ticks=int(tot["ticks"]), nodes=len(nodes), edges=edges, face_changes=fcs, teacher=int(tot["teacher"]), teacher_complete=int(tot["teacher_complete"]), teacher_face=int(tot["teacher_face"]))
     md.append(md_table(["arm", "sessions", "charged ticks", "decisions", "restores", "unique nodes", "edges", "settled face changes", "face changes / 1k ticks", "teacher complete", "teacher face changes", "wall h"], rows) if rows else "No play sessions yet.\n")
+    # ---- world models (matched held-out evaluation)
+    wj = OUT / "wmeval35.json"
+    if wj.exists():
+        W = json.load(open(wj)); md.append(f"\n## 5. World models on the same held-out set ({W.get('held_out_ticks')} ticks, {W.get('held_out_contact_ticks')} contact ticks; hash-defined 20 % validation episodes of the U+G+GB play, never in any W35 training; free-running rollouts, rotation deg / COM position cm; smaller is better)\n")
+        rows = [["no-motion baseline"] + [f"{W['no_motion']['contact'][h]['rot_deg']:.2f} / {W['no_motion']['contact'][h]['pos_cm']:.2f}" for h in ("h1", "h5", "h10")] + [f"{W['no_motion']['all']['h10']['rot_deg']:.2f} / {W['no_motion']['all']['h10']['pos_cm']:.2f}"]]
+        for k, v in W["models"].items():
+            if isinstance(v, dict) and "contact" in v and "h10" in v["contact"]:
+                rows.append([k] + [f"{v['contact'][h]['rot_deg']:.2f} / {v['contact'][h]['pos_cm']:.2f}" for h in ("h1", "h5", "h10")] + [f"{v['all']['h10']['rot_deg']:.2f} / {v['all']['h10']['pos_cm']:.2f}"])
+        md.append(md_table(["model (training data)", "contact h1", "contact h5", "contact h10", "all windows h10"], rows)); S["wmeval"] = {k: (v["contact"]["h10"] if isinstance(v, dict) and "contact" in v and "h10" in v["contact"] else None) for k, v in W["models"].items()}
+    oj = Path("results/phase_3_5/models/o35.json")
+    if oj.exists():
+        O = json.load(open(oj)); md.append(f"\n## 6. Skill outcome model O35 ({O['n']} tip35 attempts; leave-one-object-out)\n" + md_table(["head", "rate", "LOO AUC", "Brier (model / base)"], [[h, f"{O['heads'][h]['rate']:.3f}", f"{O['loo'][h]['auc']:.3f}", f"{O['loo'][h]['brier']:.3f} / {O['loo'][h]['base_brier']:.3f}"] for h in ("face", "complete", "loss")]))
     (D / "RESULTS_35.md").write_text("\n".join(md)); json.dump(S, open(OUT / "summary_35.json", "w"), indent=1); print("RESULTS_35.md written", S.get("core"), S.get("smoke"))
 
 
