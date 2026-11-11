@@ -56,3 +56,9 @@
 - 23:00 stop: core ours36 777 (a2rk_ref 879), cross_test 250/250 + wmfeat 250, factorial 213/216, kpam36 144/180, pddm36 13/20, render 108/108 parts, stacks done 23:05, QA 520/520.
 - Final (prefix): ours36 509 vs a2rk_ref 493 of 777 (p = 0.125); selection lookup wmo 21 / geo 22 / wm 21 / random 18 / oracle 25 of 32 (AUC 0.73 / 0.60 / 0.67 / 0.50); factorial DoD +2.0 pp [−7.8, 11.8] on 51 quartets; kpam 40 vs 73 of 120; pddm 3 vs 9 of 12. REPORT_36 §1–§8 final.
 - GR collection (q36_gr_play ×5) running; artifact publish deferred until the machine is idle at the end of the extension.
+
+## 23:38 — GR collection complete; W36-GR training launched
+- 32/32 GR sessions COMPLETE (23:00–23:36, 5 workers): 473,402 charged ticks (+10.9 % vs U, +8.2 % vs G — sessions end at scene granularity ≈ 5.5k ticks beyond the 12k target; imbalance reported, matched-prefix view in the analysis), of which 10,151 validation ticks; 1,551 resets (cov 1,018 / rand 298 / root 235 / hold 0), invalid restores 23 (valid rate 98.5 % ≥ 95 % gate), archive 8,856 snapshots / 3,401 node keys / 11.6 MB.
+- Acquisition (gr36.py, paired over 32 contexts): GR vs U nodes +2.5/session (p = 0.001), face changes +5.8 (p = 0.017), rare transitions +20.4 (p < 0.001); **GR vs G (local best-child): nodes −1.75 (p = 0.015), face changes −7.6 (n.s.), rare −5.1 (n.s.)** — global settled-state resets cover less than local continuation. Per 1,000 charged ticks: face changes U 1.88 / G 2.81 / GR 2.09; rare U 3.83 / G 5.61 / GR 4.84.
+- Gates: test_gr36 ALL PASSED (legacy collectors unchanged, 1,540/1,563 valid exact restores, archive/json consistency, context signatures). Training p36_train_gr launched 23:38 (train36.sh 3000 GR, identical to U/G).
+- Paired control subset: 252 of the predeclared 360 core ids lie inside the completed ours36 prefix (jobs/p36_core_gr_ids.txt).
