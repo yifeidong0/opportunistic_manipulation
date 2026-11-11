@@ -219,6 +219,9 @@ class MPC210(MPC29):
         pk = getattr(self, "p_keep", None)
         if pk is not None:
             g_k, r_k = np.asarray(pk[0], float), float(pk[1]); thm = thm + float(getattr(self, "dpm", DEG_PER_M)) * np.clip(np.linalg.norm(ro["cube_p_members"][..., :2] - g_k[:2], axis=-1) - r_k, 0.0, None)
+        rk = getattr(self, "R_keep", None)
+        if rk is not None:
+            thm = thm + np.clip(goal_error_deg(ro["cube_R_members"], np.asarray(rk[0], float)) - float(rk[1]), 0.0, None)
         Jm = stage_cost(thm, ro["cube_p_members"], c_); self._ro = (ro, thm, Jm)
         w_g = float(self.c.get("w_tilt_guard", 0.0))                           # (post hoc option, off in the frozen controller) the goal keeps the support: tilt predicted by the two most pessimistic members counts against the proposal
         if w_g > 0:

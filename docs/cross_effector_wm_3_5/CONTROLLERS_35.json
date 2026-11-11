@@ -695,5 +695,125 @@
    "enter": 0.8,
    "exit": 1.5
   }
+ },
+ "a3h": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": null,
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8,
+   "kin": true
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "desc": "POST-FREEZE development variant (2026-11-11 02:45 CET): a2rk with tighter stage thresholds (enter 0.5, exit 1.2 of the orientation tolerance).",
+  "stage": {
+   "order": "R",
+   "enter": 0.5,
+   "exit": 1.2
+  }
+ },
+ "a3d": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": null,
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8,
+   "kin": true
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "desc": "POST-FREEZE development variant (2026-11-11 02:45 CET): a2rk with stage B weighting position at 500 deg/m instead of 1000 (orientation-favouring joint goal after the orientation stage).",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5,
+   "b_dpm": 500.0
+  }
+ },
+ "a3p": {
+  "policy": "wm",
+  "wm": "results/phase_3_2/wm/w32",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": null,
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8,
+   "kin": true
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "desc": "POST-FREEZE development variant (2026-11-11 02:45 CET): a2rk with stage B = position-only goal plus an orientation-keeping cost (predicted orientation error beyond 15 deg costs 1 per deg; R_keep in MPC210._wm_cost) instead of the joint goal.",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5,
+   "b_mode": "p_keepR",
+   "keepR_deg": 15.0
+  }
  }
 }

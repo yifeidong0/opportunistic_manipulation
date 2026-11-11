@@ -106,6 +106,16 @@ def run(t, spec, wm, cfg_key, max_actions, seed, out_f):
             if stg.get("keep") and stg.get("order", "R") == "R":
                 pl.p_keep = (p_goal.copy(), max(float(stg.get("keep_min", 0.06)), float(stg["keep"]) * ep0))
         goal_cur = lambda: goal if st_phase in (None, "B") else goal_A
+        goal_B = GoalSpec(p=p_goal, R=None, **tol) if goal_A is not None else None
+
+        def set_stage(ph):
+            """Hand the planner the goal of stage ph ('A', 'B' or None = unstaged) and the stage's cost overrides (stage keys b_mode / b_dpm)."""
+            if ph == "B" and stg.get("b_mode") == "p_keepR":
+                pl.set_goal(goal_B); pl.R_keep = (R_goal.as_matrix(), float(stg.get("keepR_deg", 15.0)))
+            else:
+                pl.set_goal(goal_cur()); pl.R_keep = None
+            if ph == "B" and stg.get("b_dpm"):
+                pl.dpm = float(stg["b_dpm"])
         while n_act < max_actions:
             t0 = time.time(); acts = None; src = None
             if skill is not None:
@@ -115,21 +125,21 @@ def run(t, spec, wm, cfg_key, max_actions, seed, out_f):
                     if R_sub is not None and cur_sub is None:
                         pl.set_goal(GoalSpec(p=None, R=R_sub, **tol)); pl.intent = None; cur_sub = R_sub; log["dec"].append([n_act, 0, "subgoal:align", 0.0])
                     elif R_sub is None and cur_sub is not None:
-                        pl.set_goal(goal_cur()); pl.intent = None; cur_sub = None; log["dec"].append([n_act, 0, "subgoal:restore", 0.0])
+                        set_stage(st_phase); pl.intent = None; cur_sub = None; log["dec"].append([n_act, 0, "subgoal:restore", 0.0])
                     src = None
             if acts is None and st_phase is not None and cur_sub is None:
                 eR_, ep_ = goal.errors(com(m), wxyz_to_R(m["q"])); part = eR_ / goal.tol_deg if stg.get("order", "R") == "R" else ep_ / goal.tol_m
                 if st_phase == "A" and part <= float(stg.get("enter", 0.8)):
-                    st_phase = "B"; st_switches += 1; pl.set_goal(goal); pl.intent = None; pl.p_keep = None; log["dec"].append([n_act, 0, "stage:B", round(part, 3)])
+                    st_phase = "B"; st_switches += 1; set_stage("B"); pl.intent = None; pl.p_keep = None; log["dec"].append([n_act, 0, "stage:B", round(part, 3)])
                 elif st_phase == "B" and part > float(stg.get("exit", 1.5)):
-                    st_phase = "A"; st_switches += 1; pl.set_goal(goal_A); pl.intent = None; log["dec"].append([n_act, 0, "stage:A", round(part, 3)])
+                    st_phase = "A"; st_switches += 1; set_stage("A"); pl.intent = None; log["dec"].append([n_act, 0, "stage:A", round(part, 3)])
                     if stg.get("keep") and stg.get("order", "R") == "R":
                         pl.p_keep = (p_goal.copy(), max(float(stg.get("keep_min", 0.06)), float(stg["keep"]) * ep0))
             if acts is None:
                 acts, info = pl.plan(m, agg, modes, (cur_sub if cur_sub is not None else R_plan), (wm.ensure_effector(tool) if wm is not None else 0)); src = "mpc"
             else:
                 if cur_sub is not None:
-                    pl.set_goal(goal_cur()); cur_sub = None
+                    set_stage(st_phase); cur_sub = None
                 pl.intent = None; skill_ticks += len(acts)
             plan_time.append(time.time() - t0)
             if src == "mpc" and pl.intent is not None and (not log["dec"] or log["dec"][-1][1] != id(pl.intent)):
