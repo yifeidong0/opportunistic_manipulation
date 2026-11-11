@@ -6,18 +6,14 @@
 cd /home/yif/Documents/KTH/git/opportunistic_manipulation
 CAP=${CAP:-11}; M=results/phase_3_6/chain; mkdir -p $M
 # name|job list|parallel
-Q="q36_crossdev_ours36|jobs/p36_crossdev_ours36.txt|5
-q36_wf_dev|jobs/p36_wf_dev.txt|2
-q36_smoke_kpam36|jobs/p36_smoke_kpam36.txt|1
-q36_core_pddm36|jobs/p36_core_pddm36.txt|2
+Q="q36_core_pddm36|jobs/p36_core_pddm36_60.txt|2
 q36_core_kpam36|jobs/p36_core_kpam36.txt|1
 q36_core_ours36_w32|jobs/p36_core_ours36_w32.txt|2
 q36_smoke_ours36_rand|jobs/p36_smoke_ours36_rand.txt|1
-q36_smoke_ours36_u_c|jobs/p36_smoke_ours36_u.txt|1
-q36_smoke_ours36_e0_c|jobs/p36_smoke_ours36_e0.txt|1
-q36_smoke_ours36_legacyfilter_c|jobs/p36_smoke_ours36_legacyfilter.txt|1"
+q36_smoke_kpam36|jobs/p36_smoke_kpam36.txt|1"
 while true; do
-  n=$(systemctl --user list-units 'bdex-p36*' --no-legend --plain 2>/dev/null | grep -c running)
+  # reserved workers = sum of --parallel over the active Phase 3.6 queue units (not the momentary worker count, which dips between jobs)
+  n=0; for u in $(systemctl --user list-units 'bdex-q36_*' --no-legend --plain 2>/dev/null | grep -v q36_chain | awk '{print $1}'); do p=$(systemctl --user show $u -p ExecStart 2>/dev/null | grep -o 'parallel [0-9]*' | head -1 | awk '{print $2}'); n=$((n + ${p:-0})); done
   echo "$(date '+%H:%M:%S') workers $n"
   echo "$Q" | while IFS='|' read -r name list par; do
     [ -f $M/$name.launched ] && continue
