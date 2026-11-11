@@ -481,3 +481,176 @@ The final report must answer:
 8. Which failures remain, what is complete/partial/deferred, and how does the next agent resume?
 
 Do not infer expected success rates from this plan. The deliverable is a reproducible result, including negative results, for the three intended contributions within the 12-hour budget.
+
+## 13. User-authorized 12-hour extension: W36-GR global graph-indexed diverse reset
+
+This addendum was requested after the original Phase 3.6 run had started. It authorizes **one additional 12-hour wall-clock window** for implementing and testing a third, independent play-data arm:
+
+- `W36-U`: uniform continuation;
+- `W36-G0c`: the existing local best-child continuation (`G` in the original run; rename only in prose/analysis, never rewrite its records);
+- `W36-GR`: **global graph-indexed diverse reset**.
+
+Record the extension start time and hard deadline in `PLAN_36.md` and append progress to `RUN_LOG_36.md`. This explicit user extension supersedes the earlier “do not extend automatically” sentence only for the work in this section. It does not reopen or silently alter the original Phase 3.6 preregistration.
+
+### 13.1 Preserve the running experiment
+
+Do not stop, reprioritize, overwrite or mutate active Phase 3.6 queues merely to start GR. Existing CORE36, CROSS_TEST36, factorial, baseline and reporting jobs retain priority. Inspect the live queue and resource guards first; launch GR only in free capacity or after the original queues stop. Keep the existing total worker, free-memory and free-disk guards.
+
+The following are immutable references:
+
+- original U and G play shards, indexes and graph files;
+- W36-U and W36-G checkpoints and hashes;
+- frozen `ours36`, `a2rk_ref`, selectors, manifests and completed per-episode records;
+- original reports and run-log entries, except for append-only status updates.
+
+Use new names and paths for every GR artifact, for example `play/GR`, `wmdata/GR`, `models/w36_GR`, `analysis/gr36_*`, and controller `ours36_gr`. Do not make `ours36` point to the new checkpoint. `ours36_gr` must be identical to frozen `ours36` except for the declared W36-GR checkpoint, unless an additional change is separately named and ablated.
+
+Before editing shared modules, check for running processes importing them. Prefer new versioned `v36` entry points or additive flags whose defaults reproduce the frozen behavior. Snapshot source/config hashes used by each new job.
+
+### 13.2 Intended algorithm
+
+Current G0c executes counterfactual branches from the current state and normally continues from the best immediate child:
+
+```text
+current node -> K executed child configurations -> choose one child -> repeat
+```
+
+GR must instead maintain a persistent archive of physically reached graph nodes and reset to a sampled node from the compatible **global archive**, not merely to one of the current node's children:
+
+```text
+action-reached states -> persistent graph and snapshot archive
+                              |
+                    sample a useful archived node
+                              |
+                    exact compatible-state reset
+                              |
+                    K counterfactual branches
+                              |
+                    update nodes, edges and statistics
+                              +---------------------------> repeat
+```
+
+“Global” means all archived nodes available to the collector within a compatible simulation context, rather than only the latest children. An exact snapshot is tied to its tool instance, grasp/T_GT, target instance, fixture geometry/material and simulator/environment version. Never transplant a raw state into an incompatible context. Cross-context scheduling may choose a context and then a node within that context; it may not pretend that a snapshot from another tool/object is directly reusable.
+
+Every archived state must have been reached by a valid simulated action history. Do not create favorable evaluation states by teleporting an object into a desired pivot or face-change configuration. Simulator restoration of a previously reached state is allowed. Validate the restored state before branching: object/tool pose and twist, robot joints, attachment transform, fixture identity, contact pairs, penetration, support/contact mode and safety bounds must agree within declared tolerances.
+
+Audit whether existing U/G files contain a complete restorable simulator state. If they contain only learning observations or logged poses, do not claim exact reset and do not reconstruct a contact state from object pose alone. Bootstrap a new archive by running the collector and persist complete snapshots atomically. Never train across a reset discontinuity; the first training transition is the first real action after successful restore/validation.
+
+### 13.3 Contact-state graph and archive
+
+Retain the transferable geometry-based fields from graph213, but extend the node description enough to distinguish states that have the same object orientation yet different manipulation futures. At minimum record:
+
+- canonical support face/edge/corner and settled/moving status;
+- fixture `none/near/touching` relation, fixture-relative yaw and fixture contact mode;
+- tool-object contact present, approximate object contact patch/height and tool pose relative to the object;
+- measured object-support slip proxy, angular-velocity direction and whether pivot contact is being maintained;
+- robot reachability and the exact context signature.
+
+Do not rely on an excessively fine exact key that makes every state unique. Keep a coarse node key for coverage and store continuous metadata for within-node diversity and failure-boundary sampling. Each node should retain a bounded set of diverse valid snapshot exemplars rather than only the most recent state. Define deterministic eviction/deduplication and report archive size, snapshots per node, invalid restore rate and storage use.
+
+Useful transition/event labels include `free`, `tool_contact`, `fixture_contact`, `sliding`, `pivoting`, `contact_loss`, `released_settled`, `face_change`, `fall_back`, `jam/unsafe` and `object_lost`. Derive labels only from available geometry, kinematics and measured contacts; state the thresholds and do not present inferred tangential force as a measured quantity.
+
+### 13.4 Reset-node sampling
+
+Use stochastic, stratified selection rather than a deterministic global argmax. A suitable score is
+
+```text
+S(n) = lambda_cov / sqrt(1 + N_reset(n))
+     + lambda_err * heldout_or_online_WM_error(n)
+     + lambda_unc * ensemble_disagreement(n)
+     + lambda_frontier * rare_edge_or_unknown-neighbour(n)
+     + lambda_mpc * on_policy_failure_relevance(n)
+     + lambda_boundary * success_failure_boundary(n)
+     - lambda_bad * invalid_or_unstable_restore_rate(n).
+```
+
+Begin with measurable terms already available; do not block the experiment on every term. Declare inactive terms as inactive. A recommended initial mixture, subject to a short development check and then freeze, is:
+
+- 40% high model-error/disagreement nodes;
+- 25% rare transition/frontier nodes;
+- 20% states reached by frozen MPC failures;
+- 10% successful mode-transition neighbourhoods;
+- 5% ordinary initial/root states.
+
+If a bucket is empty, redistribute its probability by a documented rule. Preserve a random component and cap per-node resets so that one rare but unproductive state cannot consume the collection budget. Node selection may use training/development contexts only. No CORE/CROSS_TEST outcome, goal or test-label information may influence the archive, reset distribution or checkpoint choice.
+
+### 13.5 Counterfactual branches after reset
+
+Use the same total branch count and action horizon as the matched U/G comparison unless a lower value is required by resources and applied to a matched-prefix analysis. A useful eight-branch composition is:
+
+- two uniform feasible contact proposals;
+- two proposals intended to maintain the current measured contact mode;
+- two proposals targeting rare adjacent graph transitions;
+- one ensemble-disagreement proposal;
+- one proposal from the frozen on-policy MPC distribution.
+
+Where possible, generate paired perturbations around a common state: contact height, approach/tangential direction, normal-action proxy, arc lead and speed. These should expose `sustained pivot vs slip`, `fixture contact vs obstruction`, `rotation vs high-contact/no-rotation`, and `settled face change vs fall-back`. Record all executed branches, including failures. Do not add an unvalidated teacher and then attribute the combined change solely to graph reset.
+
+Resetting to a transient contact state is allowed only when restoration preserves it. Do not automatically settle every reset and thereby erase the pivot/contact mode. A bounded validation step is charged and logged. Continue to count all executed branch, release and settle ticks; separately report archive-seeding ticks, restore count, validation ticks, invalid restores, wall time and stored bytes.
+
+### 13.6 Fair U/G0c/GR comparison
+
+The primary clean comparison is:
+
+| Arm | Continuation/reset rule | Training data |
+|---|---|---|
+| W36-U | uniform immediate-child continuation | original matched U data |
+| W36-G0c | 0.8 local best-child / 0.2 random continuation | original matched G data |
+| W36-GR | global graph-indexed diverse reset | new GR data |
+
+Target a GR charged-action budget close to the realized U/G budgets (approximately 427k/438k ticks), with the same 32 contexts/seeds and comparable tool, grasp, object and fixture-height coverage where technically possible. Report exact imbalance and include a common matched-prefix comparison.
+
+GR must self-bootstrap its archive within its declared total acquisition budget. If existing G snapshots or Phase 3.5 success trajectories are used to seed GR, report their source and acquisition cost; that arm becomes `GR-seeded` and is not a clean equal-budget claim unless the same seed exposure is supplied to controls. Prefer a short, charged G0c bootstrap inside the GR budget followed by global resets. A separate `GR+success-seed` exploratory arm is permissible only after the clean arm.
+
+Train W36-GR from scratch with the identical GeomWM architecture, ensemble size, optimizer, steps, split logic, normalization and seed used by W36-U/G0c. Do not warm-start GR alone in the primary comparison. At inference keep rigid attachment and `freeze_rel` exactly as in frozen OURS. Assert the GR checkpoint hash in every `ours36_gr` record.
+
+Evaluate all three checkpoints on the same untouched held-out low-fixture windows and fixed candidate sets. Report:
+
+- all/contact/no-motion prediction error at 1/5/10/20 ticks;
+- error and calibration for sliding, pivoting, contact-loss and face-change windows;
+- node/edge coverage, settled face changes and rare-transition counts per 1,000 charged ticks;
+- restore validity and useful-transition yield;
+- fixed-candidate ranking AUC/regret;
+- paired downstream success and failure reasons using the same frozen MPC36/controller.
+
+Run a small matched smoke gate first. Then use a predeclared broad CORE subset or common completed prefix; do not rerun only cases on which G0c failed. Keep the original untouched selector test untouched. If time permits, recompute tool-grasp ranking features with W36-GR on the already frozen candidate/task split, but do not refit on CROSS_TEST labels.
+
+Graph reset is successful only if its coverage gain propagates to at least one downstream quantity—held-out rare-mode prediction, fixed-candidate ranking or paired control—not merely because it creates more graph nodes. Report a null or negative result unchanged. W36-GR is an additional experimental arm and does not replace frozen Phase 3.6 OURS without new frozen development evidence and a clearly named comparison.
+
+### 13.7 Extension schedule and stop rules
+
+Use the additional 12 hours as follows, adjusting for existing jobs while preserving the ordering:
+
+| Extension time | Work |
+|---|---|
+| 0:00–0:45 | Audit active jobs/resources and snapshot restorability; append ledger; freeze GR contexts, node schema, budgets and evaluation subsets before reading outcomes. |
+| 0:45–2:15 | Implement additive persistent archive/global reset collector and atomic resume; unit tests for compatibility, exact restore, reset-boundary exclusion and legacy U/G equivalence. |
+| 2:15–3:00 | Run at least three-context smoke including settled, fixture-contact and transient-contact nodes; measure invalid restores and storage/throughput. Fix only correctness failures, then freeze collector. |
+| 3:00–5:30 | Collect the matched GR arm with guarded parallel workers; generate coverage/transition diagnostics while collection runs. |
+| 5:30–6:45 | Train W36-GR and run matched held-out prediction/mode diagnostics. |
+| 6:45–9:45 | Run `ours36_gr` smoke and a predeclared broad paired subset against frozen `ours36`/W36-U where existing records permit; compute fixed-candidate ranking. |
+| 9:45–11:15 | Finish the highest-value paired cells; analyze U/G0c/GR acquisition efficiency, prediction, ranking and control. |
+| 11:15–12:00 | QA, append method/results/failures/report/handoff, save hashes and exact resume commands, and stop new GR jobs at the hard deadline. |
+
+Correctness gates before full collection:
+
+- at least 95% valid exact restores on the smoke archive, or stop and diagnose rather than collect corrupted data;
+- no reset-discontinuity transition in a sampled training shard;
+- restored tool/grasp/object/fixture context hashes match exactly;
+- legacy U/G behavior is unchanged when the new mode is disabled;
+- disk forecast preserves the configured minimum free space through collection and checkpoints.
+
+If full matched collection cannot finish, preserve breadth and produce matched-prefix models rather than silently granting GR more data. If exact transient-contact restoration is unreliable, restrict the primary GR arm to validated settled/contact-stable snapshots and report this limitation; do not fake transient modes. If rare successful nodes never occur, GR cannot manufacture them: report that limitation and reserve teacher/success-seeded GR for a separately named follow-up.
+
+### 13.8 Required extension deliverables
+
+Append, rather than rewrite, the Phase 3.6 documentation with:
+
+- the exact U/G0c/GR definitions and realized budgets;
+- graph/archive schema, sampling score, active weights and restore validation;
+- W36-GR data/checkpoint/source hashes and training configuration;
+- matched coverage, prediction, ranking and downstream-control tables;
+- an honest explanation of whether global resets convert graph coverage into useful model/control gains;
+- complete/partial/pending counts and exact resume commands.
+
+The final conclusion must distinguish three separate questions: whether GR visits rarer contact transitions, whether W36-GR learns those transitions more accurately, and whether the improvement changes MPC or tool-grasp selection. Do not collapse these into a single “graph helps” claim.

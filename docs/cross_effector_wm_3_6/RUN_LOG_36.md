@@ -36,3 +36,8 @@
 - 20:12: q36_crossdev64 stopped (273 cross_dev records under ours36; 274 labelled (task, cfg) rows over 66 of 128 tasks); `select36 fit --ctrl ours36` → models.json sha 884550f9e92a9a62 (commit f2dddc91 / SELECTIONS_FREEZE_36.json). Held-out dev CV: SEL-WM AUC 0.73 (5-fold by task) / 0.75 (leave-one-category-out), SEL-WM+OUTCOME 0.67 / 0.72, SEL-GEO 0.54 / 0.62, random 0.54 / 0.49. Universal-fixed = 057_racquetball:g2 chosen on 4/4 labels (sparse support, reported as a limitation); category-fixed picks rest on 1–3 labels each.
 - Deploy plan produced offline with 0 planned tasks (deploy wmfeat/shortlist never ran; execution dropped at 18:30).
 - Queues: core ours36 ×3 (494), core a2rk_ref ×3 (640), crosstest32 ×3 (49/250), factorial72 ×2 launched by the chain at 20:13 (0/216). Common core prefix 494 pairs: ours36 326 vs a2rk_ref 310 (37 wins / 21 losses, p = 0.048, PARTIAL — not Holm-corrected, not final).
+
+## 21:30 — hourly checkpoint
+- Counts: core ours36 626, a2rk_ref 797 (common prefix 627: ours36 406 vs a2rk_ref 391, 45 wins / 30 losses, p = 0.105, PARTIAL); cross_test ours36 191/250; factorial 98/216; kpam36 / pddm36 / ours36_w32 core 0 (waiting in the chain for free workers). 11 workers, 20 GB available.
+- Page builder (scripts/v36/site36.py), mosaic and compare plans (plans36) dry-run on the current records: OK.
+- Plan: cross_test finishes ≈ 21:45 → chain starts kpam36 core, pddm36 (20) and wmfeat cross_test; ≈ 22:00 core queues narrowed to 2 + 2 and the chain stopped so that 3–4 workers render the main / reference mosaics, the comparison rows and the factorial quartets; 23:00 stop all new jobs.
