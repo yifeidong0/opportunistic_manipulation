@@ -2,7 +2,7 @@
 
 Copied 2026-11-10 19:20 CET (main_a2rk added 2026-11-11 05:30) from `results/phase_3_5/videos` (sources stay in place so the page can be rebuilt). Artifact page: see the line "Artifact" below (filled when published); page builder `scripts/v35/site35.py`; authoritative report `docs/cross_effector_wm_3_5/REPORT_35.md`.
 
-Artifact: https://claude.ai/artifact/XHV6hhNcP4j39NwGxsJgLY (version 5, published 2026-11-11 06:30 CET; 35 files in 5 batches)
+Artifact: https://claude.ai/artifact/XHV6hhNcP4j39NwGxsJgLY (version 6, published 2026-11-11 06:30 CET; 35 files in 5 batches)
 
 | folder | page section / content | size | source |
 |---|---|---|---|
