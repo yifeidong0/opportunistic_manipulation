@@ -1,6 +1,6 @@
 # Phase 3.6 — Handoff (read this first after a context loss)
 
-Updated: 2026-11-11 19:30 CET (core 3+3, crossdev64 3, crosstest32 2, chain gap-filling)
+Updated: 2026-11-11 20:15 CET (selectors frozen; core 3+3, crosstest 3, factorial 2; chain continues with kpam → pddm20 → wmfeat test → w32 subset)
 
 ## Resume after power loss (as of 16:40)
 ```

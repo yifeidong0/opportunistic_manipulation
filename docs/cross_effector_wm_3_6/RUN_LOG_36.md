@@ -31,3 +31,8 @@
 - Counts: core ours36 414, a2rk_ref 509 (common prefix 414: ours36 277 vs a2rk_ref 264, 30 wins / 17 losses, p = 0.079, PARTIAL); cross_dev ours36 221 (196 of 498 in the 64-group subset), wmfeat cross_dev 607 records (64-group subset complete); cross_test, factorial, kpam, pddm 0. Memory 20 GB available.
 - Two workers were idle for ≈ 20 min: the chain's strict order waited for 3 free workers; fixed (chain now fills gaps with later, smaller queues) and q36_crosstest32 launched by hand with 2 workers (marker written).
 - Plan for 20:15: stop q36_crossdev64 (labels after the selector freeze cannot enter the fit), fit and freeze selectors on the labels present, restart q36_crosstest32 with more workers.
+
+## 20:15 — selectors frozen; hourly checkpoint
+- 20:12: q36_crossdev64 stopped (273 cross_dev records under ours36; 274 labelled (task, cfg) rows over 66 of 128 tasks); `select36 fit --ctrl ours36` → models.json sha 884550f9e92a9a62 (commit f2dddc91 / SELECTIONS_FREEZE_36.json). Held-out dev CV: SEL-WM AUC 0.73 (5-fold by task) / 0.75 (leave-one-category-out), SEL-WM+OUTCOME 0.67 / 0.72, SEL-GEO 0.54 / 0.62, random 0.54 / 0.49. Universal-fixed = 057_racquetball:g2 chosen on 4/4 labels (sparse support, reported as a limitation); category-fixed picks rest on 1–3 labels each.
+- Deploy plan produced offline with 0 planned tasks (deploy wmfeat/shortlist never ran; execution dropped at 18:30).
+- Queues: core ours36 ×3 (494), core a2rk_ref ×3 (640), crosstest32 ×3 (49/250), factorial72 ×2 launched by the chain at 20:13 (0/216). Common core prefix 494 pairs: ours36 326 vs a2rk_ref 310 (37 wins / 21 losses, p = 0.048, PARTIAL — not Holm-corrected, not final).
