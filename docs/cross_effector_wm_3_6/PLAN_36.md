@@ -1,6 +1,6 @@
 # Phase 3.6 — Plan and ledger
 
-Updated: 2026-11-11 13:42 CET. Status: **execution started 2026-11-11 12:39 CET; hard deadline 2026-11-12 00:39 CET (12 h, not extended automatically)**. Branch `nov_5_contact_graph_2_13`, start commit 77f9434d. Instruction: CLAUDE_INSTRUCTIONS_36.md (preserved).
+Updated: 2026-11-11 15:30 CET. Status: **execution started 2026-11-11 12:39 CET; hard deadline 2026-11-12 00:39 CET (12 h, not extended automatically)**. Branch `nov_5_contact_graph_2_13`, start commit 77f9434d. Instruction: CLAUDE_INSTRUCTIONS_36.md (preserved).
 
 ## 0. Machine and resources at start (12:40)
 - 20 cores, 31 GB RAM (26 GB available), one 8 GB GPU (idle), **29 GB free disk of 938 GB (97 % full)** — disk is the first resource risk; videos and play data are written at native size, so free space is checked before every large launch and intermediate renders are deleted after stacking.
