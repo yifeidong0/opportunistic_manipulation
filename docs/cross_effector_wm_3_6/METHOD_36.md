@@ -1,6 +1,6 @@
 # Phase 3.6 — Method (what runs right now)
 
-Updated: 2026-11-11 13:05 CET. Status: development (nothing frozen). The pre-registered controller set and checkpoint hashes will be stamped here and in PLAN_36.md §5 at the freeze.
+Updated: 2026-11-11 12:58 CET. Status: development (nothing frozen). The pre-registered controller set and checkpoint hashes will be stamped here and in PLAN_36.md §5 at the freeze.
 
 ## 1. Environment contract (implemented, tested)
 - ManiSkill3 / SAPIEN xArm7 with the UFACTORY gripper, physx_cpu, 500 Hz simulation / 10 Hz control (0.1 s tick), PhysX defaults (contact offset 0.02 m, rest offset 0). Table top at z = 0 (static box half size 1.0 m).

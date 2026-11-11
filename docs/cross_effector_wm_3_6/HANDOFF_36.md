@@ -1,6 +1,6 @@
 # Phase 3.6 — Handoff (read this first after a context loss)
 
-Updated: 2026-11-11 13:05 CET. Status: **RUNNING (hour 1 of 12; deadline 2026-11-12 00:39 CET)**. Branch `nov_5_contact_graph_2_13`, last commit fcb5930c.
+Updated: 2026-11-11 12:58 CET. Status: **RUNNING (hour 1 of 12; deadline 2026-11-12 00:39 CET)**. Branch `nov_5_contact_graph_2_13`, last commit fcb5930c.
 
 ## What is running
 - Play collection: units `bdex-q36_play_U` (jobs/p36_play_U_s1.txt, 4 workers) and `bdex-q36_play_G` (jobs/p36_play_G_s1.txt, 3 workers) → results/phase_3_6/play/{U,G}/s1/<ctx>/ (index.json status COMPLETE when done).
