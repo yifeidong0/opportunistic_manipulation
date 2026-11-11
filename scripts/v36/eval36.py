@@ -110,8 +110,8 @@ def run(t, spec, wm, cfg_key, max_actions, seed, out_f):
             from opportunistic_play.planning.pddm36 import make_pddm36
             pl = make_pddm36(env, u, g, obj, tool, wm, plcfg, rng)
         elif spec["policy"] == "kpam":
-            from opportunistic_play.planning.kpam36 import make_kpam36
-            pl = make_kpam36(env, u, g, obj, tool, plcfg, rng)
+            from opportunistic_play.planning.kpam36 import KPAM36
+            pl = KPAM36(env, u, g, obj, cfg=plcfg)
         else:
             pl = make_planner(spec["policy"], env, u, g, obj, tool, wm, None, plcfg, rng=rng, mask=False, record=False, pom=None)
         pl.tool_name = tool; pl.set_goal(goal); pl.cf = None; pl.traj = None; pl.reset()
