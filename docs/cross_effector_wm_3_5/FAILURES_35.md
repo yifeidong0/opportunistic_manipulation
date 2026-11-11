@@ -1,6 +1,6 @@
 # Phase 3.5 — Failure taxonomy and unsuccessful variants
 
-Updated 2026-11-10 19:40 CET. Counts come from the immutable trial records under `results/phase_3_5/eval/` (one JSON per trial, written atomically); core runs of t35 (1,039) and the post-hoc t35b (424 engaged trials) are complete. Representative clips: §6.
+Updated 2026-11-11 04:25 CET (extension variants in §4, hypotheses 4–5 in §5). Counts come from the immutable trial records under `results/phase_3_5/eval/` (one JSON per trial, written atomically); core runs of t35 (1,039) and the post-hoc t35b (424 engaged trials) are complete. Representative clips: §6.
 
 ## 1. Where the final controller loses against the legacy baseline (core suite, paired)
 
@@ -62,12 +62,28 @@ Development data: 44 push-tippable smoke cells (6 tools × 4 grasps × 6 objects
 | offline tick-0 gate from the outcome model O35 (oracle table) | +0.6 pp at best | not used online |
 | learned within-task tool/grasp ranking (V35) | ranking AUC 0.31 / 0.64 across tasks | not learnable from 882 rows; selection arms kept as pre-registered |
 
+**Extension (post-hoc, from 23:00 CET 2026-11-10; development data = the 83 repose cells of the smoke matrix, a1f 21/83; METHOD_35.md §3b):**
+
+| variant | development (83 repose cells) | core | decision |
+|---|---|---|---|
+| a2r: orientation-first staged joint goal | 32/83 vs a1f 21 (17/6, p = 0.035) | repose subset 75/339 vs a1f 53 (p = 0.012); implied full core 570/1,039 | kept |
+| a2p: position-first staging | 20/83 (level) | — | dropped |
+| a2k: a2r + position keeping in the orientation stage | 18 vs a2r 19 (55 cells) | — | null, dropped (first run was inert: cost term in the wrong class, archived as a2k_bug) |
+| a2w: a1f + workspace guard | 171/288 = a1f exactly | — | inert: exposed the missing `kin` flag (the guard runs inside the filter stage) |
+| a1k: a1f + `kin: true` (faithful Phase 3.3 config) | 183/288 vs 171 (30/18, p = 0.11); objects lost 46 vs 34 | one-part core trials (via a2rk) 534/700 vs 495 (p < 0.001); repose subset running | kept |
+| a2rk: a1k + orientation-first staging | 28/83 (vs a2r 32; 7/11, p = 0.48) | **638/1,039 = 61.4 % vs a1f 52.7 % (149/59, p < 0.001)** | kept (best verified controller; post-hoc on the previously evaluated core) |
+| a3h: a2rk, stage thresholds 0.5 / 1.2 | 18/83 vs a2rk 28 (1/11, p = 0.006) | — | rejected: the planner leaves the orientation stage too late and the yaw stage times out (0/55 repose/yaw) |
+| a3d: a2rk, position weight 500 deg/m in stage B | 32/83 vs 28 (5/1, p = 0.22) | repose subset running | pending |
+| a3p: a2rk, stage B = position goal + orientation keeping (15°) | 33/83 vs 28 (12/7, p = 0.36) | repose subset running | pending |
+
 ## 5. Owner hypotheses for the next experiments
 
 1. **Navigation budget (t35b, done).** Expected: recover most of the losses that were time-outs, no effect on the contact phase. Observed: dev 38 vs t35c 40 (the dev cells do not stall); core engaged subset 72 vs t35 59, vs a1f 77. Kept as the recommended default for any further work on the skill; it does not change the phase's conclusion.
 2. **Contact-phase losses (116 trials: recovery failed, rotate timeout, stall, contact lost).** Hypothesis: the rotation arc assumes a fixed pivot at the bottom edge; on rounded or slipping bottoms the pivot moves and the tool point leaves the face. Next: pivot re-estimation from the measured bottom contact every 10 ticks (one mechanism, test on the 44 dev cells).
 3. **Post-tip refinement.** 25 of 39 completed face changes still fail the task (yaw/position). Next: a short yaw-only MPC subgoal after the skill (the align subgoal machinery exists, `cur_sub`), tested on dev repose-face cells.
-4. **Lever class (168 core face tasks).** Out of scope for this phase; needs a non-convex tool collision model or an edge-contact lever primitive (Phase 2.15 wedge primitive was 64.8 %, level).
+4. **Objects pushed off the table with the filter stage on (a2rk: 136 of 1,039 terminations vs 110 for a1f; 80 of the first 91 on trials the baseline also fails).** Hypothesis: the IK walk admits long sweeps whose predicted end position lies near the table edge; the MPC33 edge cost (`w_edge_wm`, Phase 2.10b) on the world-model rollout is the matching mechanism and was never tested with the filter stage on (a2e stopped at 15 cells). Next: a2rk + `mpc33` + `w_edge_wm` 1.0 on the 288 development cells, then the core.
+5. **Stage-B losses of the staged controller (repose/yaw: 21 of 84 failures reach the orientation and then fail the position stage, 9 of them by leaving the workspace; 20 oscillate between stages).** Hypothesis: the joint cost again trades the parts in stage B; a3d / a3p test two bounded alternatives (orientation-favouring weight; position goal with an orientation-keeping cost). Pending on the core repose subset.
+6. **Lever class (168 core face tasks).** Out of scope for this phase; needs a non-convex tool collision model or an edge-contact lever primitive (Phase 2.15 wedge primitive was 64.8 %, level).
 
 ## 6. Representative clips
 

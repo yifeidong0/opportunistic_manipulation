@@ -64,7 +64,7 @@ def build():
         sec = section_md(RP, key)
         if sec.strip():
             add(f"<h2>{escape(title)}</h2>" + paras(sec))
-            for hp in ("| controller", "| arm", "| stratum", "| by", "| model", "| gate", "| bucket"):
+            for hp in ("| controller", "| arm", "| stratum", "| by", "| model", "| gate", "| bucket", "| variant"):
                 t = md_table(sec, hp)
                 if t:
                     add(t)
