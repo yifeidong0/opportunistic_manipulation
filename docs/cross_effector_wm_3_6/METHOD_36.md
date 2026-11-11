@@ -1,0 +1,29 @@
+# Phase 3.6 — Method (what runs right now)
+
+Updated: 2026-11-11 13:05 CET. Status: development (nothing frozen). The pre-registered controller set and checkpoint hashes will be stamped here and in PLAN_36.md §5 at the freeze.
+
+## 1. Environment contract (implemented, tested)
+- ManiSkill3 / SAPIEN xArm7 with the UFACTORY gripper, physx_cpu, 500 Hz simulation / 10 Hz control (0.1 s tick), PhysX defaults (contact offset 0.02 m, rest offset 0). Table top at z = 0 (static box half size 1.0 m).
+- **Fixtures:** 0 or 1 kinematic box per scene; footprint from the 2.10b recipes (wall / step / rail / block footprints), height above the table `height_m` ∈ {2, 5, 8, 10} mm in the manifests (centre z = h/2, half z = h/2; type relabelled `low_<type>`), uniform in [1.5, 10] mm per play scene; `height_m` = 0 ⇒ no actor. Every evaluator reset asserts bottom on the table and top ≤ 10 mm against the scene's own fixture geometry (eval36.py). Material μ from the recipe (0.45–0.75).
+- **Attachment:** rigid v2 (drive lock stiffness 2e6 / damping 2e4, inertia floor 1e-3, gripper–tool collisions masked), tool mounted at the catalog grasp transform T_GT at reset; declared and measured T_GT (mount drift) stored per record. No regrasp within a trial. Tool-relative WM head frozen (`freeze_rel`); no slip term in any cost.
+- **Bare effector (new, phase36/bare36.py):** no tool actor, no nest; jaw command held closed every tick (drive_joint 0.85 rad); real finger / knuckle / base collision meshes; measure() returns the rigid env's keys with T_GT = I and tool pose = TCP pose (documented in the module). Effector geometry for proposals = the closed finger box (FINGER_LO/HI); WM effector table 'bare' = finger points only (additive branch in models/wm31.py).
+- **Goals / success:** GoalSpec with 30° / 3 cm (strict 15° / 1.5 cm), success = within tolerance for 3 consecutive settled ticks with the object supported (table or fixture) and at rest (|v| < 0.02, |ω| < 0.3); 600 control ticks; invalid starts (init collision, not settled, drifted before contact, start already within 45° / 7.5 cm) counted in the denominator.
+
+## 2. Inner controller OURS (development state; `ours36_w32` with W32, `ours36` with W36-G)
+Pipeline per decision (MPC36 ⊂ MPC33 ⊂ MPC210 …, planning/mpc36.py):
+1. **Goal manager (eval36.py, `stage`):** joint goals run orientation-only (stage A) until the orientation error ≤ 0.8 × 30° = 24°, then the full goal (stage B); back to A above 1.5 × 30° = 45°. The planner's current intent is cleared at every switch; switches are logged with the tick. One-part goals bypass the machine.
+2. **Proposals:** a2rk's geometry-conditioned generator (memory, retry, straight pushes for position goals, rotation arcs with `arc_tip`, geometric fill), requested budget candidates 24 + kin_extra 232.
+3. **Explicit pre-filter, in this order, every stage counted:** (a) deterministic geometry pre-score (push direction vs goal direction, moment sign vs goal axis, contact height for face changes, reach 0.25–0.70 m from the base; memory/retry keep their place; head = 2.5 K); (b) workspace guard (every tool waypoint 3 cm inside the TCP box); (c) full-tool fixture sweep (5 samples per leg, boxes shrunk 3 mm); (d) IK walk in 3 cm / 0.15 rad steps, joint-limit margin 0.03 rad, max joint jump 0.6 rad; first 24 feasible kept. **strict:** a stage that rejects everything yields no candidate (the planner holds for one decision and replans); the legacy `keep or cands` restores are off and their would-be use is counted.
+4. **Scoring (`_wm_cost`, unchanged from a2rk + one term):** world-model ensemble rollout (5 members, 40 ticks) of each candidate's core actions; J = CVaR_0.4 over members of [geodesic orientation error (masked) + 1000 deg/m × planar COM error, minimum over the horizon, + hold penalty + risk on z] + 0.15 × member disagreement + 0.3 × z-scored path time + tabu + **w_edge36 × edge risk** (distance of the predicted end COM outside the declared reach region: lost radius 0.42 m and TCP workspace box, both minus 0.08 m, per 5 cm; table edge term never active here) + a legacy edge box (off).
+5. **Execution:** the chosen primitive's navigation + core actions, 2 ticks per decision, median reflex, abort / stall / no-progress rules of a2rk; intent timeout 90 ticks.
+Contact-feedback execution inside primitives (instruction §4.5) is **not implemented yet** (decision pending the 16:10 mechanism cutoff; the Phase 3.5 tipping executor lost overall and its gate failed).
+
+## 3. Data and models
+- Play (play36.py): per decision a saved state, 30 proposals, IK walk to ≤ 20 feasible, K = 8 executed branches (uniform label set in both arms), back-off + settle, continuation p_hold 0.25; **U** uniform continuation, **G** G0c continuation (0.8 best / 0.2 random). Charged ticks = branch + settle ticks of every executed branch; restores counted separately. 32 contexts per arm (24 tools, 18 training targets, 5 fixture categories, grasps cycled), 12k charged ticks each.
+- Models: GeomWM31 architecture (5 members, width 512, depth 3; inputs = tool surface table in the TCP frame via T_GT, 96 object surface points + SDF planes + mass + extents, nearest object–fixture point pairs + fixture top height + gap scalars, 16 nearest tool–object pairs), trained from scratch per arm with identical steps / seed (train36.sh → results/phase_3_6/models/w36_{U,G}); W32 (Phase 3.2, 17 tools, physical grasps, tall fixtures) is the reference model.
+
+## 4. Baselines
+- a2rk_ref: Phase 3.5 a2rk verbatim (W32; MPC210; legacy fallbacks; kin on; staging).
+- B1 pddm36: PDDM optimizer adaptation on the same W32 and cost (planning/pddm36.py; docstring lists kept / adapted elements).
+- B2 kpam36: kPAM 2.0-inspired contact-frame feedback (planning/kpam36.py; in progress).
+- Bare: the same controller spec with effector 'bare' (W32 unadapted to bare contacts — disclosed) and kpam36 (model-free) as the analytic check.

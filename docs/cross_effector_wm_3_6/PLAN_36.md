@@ -1,6 +1,6 @@
 # Phase 3.6 — Plan and ledger
 
-Updated: 2026-11-11 12:50 CET. Status: **execution started 2026-11-11 12:39 CET; hard deadline 2026-11-12 00:39 CET (12 h, not extended automatically)**. Branch `nov_5_contact_graph_2_13`, start commit 77f9434d. Instruction: CLAUDE_INSTRUCTIONS_36.md (preserved).
+Updated: 2026-11-11 13:05 CET. Status: **execution started 2026-11-11 12:39 CET; hard deadline 2026-11-12 00:39 CET (12 h, not extended automatically)**. Branch `nov_5_contact_graph_2_13`, start commit 77f9434d. Instruction: CLAUDE_INSTRUCTIONS_36.md (preserved).
 
 ## 0. Machine and resources at start (12:40)
 - 20 cores, 31 GB RAM (26 GB available), one 8 GB GPU (idle), **29 GB free disk of 938 GB (97 % full)** — disk is the first resource risk; videos and play data are written at native size, so free space is checked before every large launch and intermediate renders are deleted after stacking.
@@ -12,11 +12,28 @@ Updated: 2026-11-11 12:50 CET. Status: **execution started 2026-11-11 12:39 CET;
 - Play: 27 charged ticks / s per worker (Phase 3.5 smoke) → 200k charged ticks ≈ 2.1 worker-hours per arm.
 - World-model training (W35, GeomWM32 architecture): see RUN_LOG_35 — to be re-measured on the first W36 fit.
 
-## 2. Workload plan (planning targets; frozen counts are set in §5 after the first-hour measurement)
-(filled in after the code survey, 13:30 at the latest)
+## 2. Workload plan (planning targets; frozen counts in §5)
+Fresh manifests (scripts/v36/manifest36.py, salt `:36`, 2.10b goal/clearance rules, fixtures lowered to {2, 5, 8, 10} mm after placement; thin-upright rule applied before any outcome):
 
-## 3. Hypotheses, primary metrics, decision thresholds
-(filled in with §2)
+| set | trials | purpose |
+|---|---|---|
+| CORE36 (`MANIFEST_36_core.json`) | 1,029 (36 cells x 30 fresh draws; 51 thin-upright removed) | main paired comparison OURS vs a2rk_ref; literature arms on a balanced prefix |
+| SMOKE36 | 288 (6 dev tools x 4 grasps x 6 dev objects x {none, low}) on 12 fresh scenes | development of the inner controller; every variant is paired here |
+| CROSS_DEV36 | 999 (128 task groups x up to 8 configurations, 21 training targets) | selector training labels under the frozen inner controller |
+| CROSS_TEST36 | 500 (64 groups x up to 8, all 36 targets) | selector regret / ranking by lookup on the identical candidate pool |
+| DEPLOY36 | 256 fresh tasks, configuration chosen by the selector arms | end-to-end selection comparison (common paired denominators) |
+| CATALOG36 | 206 (27 extra tools x 8, cycling grasps; 10 thin-upright removed) | coverage of every usable tool instance |
+| FACTORIAL36 | 288 CORE36 fixture trials (8 per target) x {tool+none, bare+fix, bare+none} = 864 derived trials | 2 x 2 effector x fixture interaction; tool+fix = the CORE36 record |
+
+Play: 32 contexts (24 tools, 18 training targets, 5 fixture categories, grasps cycled) x 12k charged ticks per arm (U, G), heights uniform in [1.5, 10] mm per scene (PLAY_CONTEXTS_36.json). Teacher arm not collected (gate failed in 3.5: 46/777 complete sequences).
+
+## 3. Hypotheses, primary metrics, decision thresholds (frozen before the untouched runs)
+Primary family (Holm over the three):
+1. **H1 (control):** OURS (explicit strict pre-filter + scene-geometry edge risk + orientation-first staging + graph-trained low-fixture model W36-G) beats the faithful a2rk_ref (W32, legacy filter fallbacks) on CORE36: paired success counts, exact McNemar, p < 0.05. Secondary: object losses, invalid starts, per-stratum and per-height counts.
+2. **H2 (selection):** the general WM+outcome selector beats the fresh universal-fixed configuration on DEPLOY36 (paired, McNemar p < 0.05).
+3. **H3 (category):** category-specialized selector vs universal-fixed on supported categories (p < 0.05); shared-general vs specialized also reported.
+Mandatory ablations on SMOKE36 (paired against the matching parent): G36 -> U36 model; W36-G -> W32; no staging; legacy filter; edge 0; random feasible ranking; selector without WM features (offline, CROSS_TEST36). Development selection uses SMOKE36 only; CORE36 outcomes are not read until the controller is frozen (§5).
+Expected failure modes: low fixtures may not arrest sliding (measured by fixture-contact ticks and the fixture-assisted/induced counts); the strict filter may reject every proposal (counted f_empty; the planner holds and replans); W36 trained on 24 tools may lose to W32 (17 tools, 5x more data) — reported, OURS keeps W36-G as requested.
 
 ## 4. Schedule (actual wall time)
 | window | planned | actual |
@@ -31,4 +48,4 @@ Updated: 2026-11-11 12:50 CET. Status: **execution started 2026-11-11 12:39 CET;
 | 23:55–00:39 | QA report/artifact; checkpoints and resume commands; stop queues; handoff | |
 
 ## 5. Frozen workloads
-(set after the first-hour measurement; until then nothing is frozen)
+13:05: measured throughput so far: play36 50 charged ticks/s/worker (12k-tick session ≈ 4 min); eval36 a trial ≈ 5–150 s (mean ≈ 40 s at 600 ticks). Nothing frozen yet; the freeze is written here at the latest 16:40 with the exact controller JSON and checkpoint hashes.
