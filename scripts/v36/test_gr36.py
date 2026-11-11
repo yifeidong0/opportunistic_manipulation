@@ -26,7 +26,7 @@ for root in map(Path, sys.argv[1:]):
         if E != K:
             bad.append(f"{aj}: archive json entries {len(E)} != npz snapshots {len(K)}")
         if not any(e["kind"] == "hold" and e["node"]["touching"] for e in A["entries"]):
-            bad.append(f"{aj}: no HOLD entry with tool contact")
+            print(f"note {aj}: no HOLD entry with tool contact (hold bucket is off in the primary arm)")
         recs = json.load(open(root / aj.name.replace("arch_", "rec_")))
         for r in recs:
             if "reset_from" not in r or r.get("context_sig") != A["context_sig"]:
