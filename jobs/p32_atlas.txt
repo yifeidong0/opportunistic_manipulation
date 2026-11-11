@@ -1,0 +1,14 @@
+p32a_030_fork 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2 python scripts/v32/atlas32.py --tool ycb:030_fork
+p32a_031_spoon 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2 python scripts/v32/atlas32.py --tool ycb:031_spoon
+p32a_032_knife 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2 python scripts/v32/atlas32.py --tool ycb:032_knife
+p32a_033_spatula 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2 python scripts/v32/atlas32.py --tool ycb:033_spatula
+p32a_035_power_drill 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2 python scripts/v32/atlas32.py --tool ycb:035_power_drill
+p32a_037_scissors 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2 python scripts/v32/atlas32.py --tool ycb:037_scissors
+p32a_040_large_marker 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2 python scripts/v32/atlas32.py --tool ycb:040_large_marker
+p32a_042_adjustable_wrench 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2 python scripts/v32/atlas32.py --tool ycb:042_adjustable_wrench
+p32a_043_phillips_screwdriver 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2 python scripts/v32/atlas32.py --tool ycb:043_phillips_screwdriver
+p32a_044_flat_screwdriver 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2 python scripts/v32/atlas32.py --tool ycb:044_flat_screwdriver
+p32a_048_hammer 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2 python scripts/v32/atlas32.py --tool ycb:048_hammer
+p32a_006_mustard_bottle 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2 python scripts/v32/atlas32.py --tool ycb:006_mustard_bottle
+p32a_025_mug 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2 python scripts/v32/atlas32.py --tool ycb:025_mug
+p32a_038_padlock 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2 python scripts/v32/atlas32.py --tool ycb:038_padlock

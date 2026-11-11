@@ -1,0 +1,4 @@
+p32g_021_bleach_cleanser 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=1 python scripts/v32/grasps32_screen.py --tool ycb:021_bleach_cleanser --keep 128
+p32g_022_windex_bottle 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=1 python scripts/v32/grasps32_screen.py --tool ycb:022_windex_bottle --keep 128
+p32g_072-c_toy_airplane 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=1 python scripts/v32/grasps32_screen.py --tool ycb:072-c_toy_airplane --keep 128
+p32g_065-a_cups 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=1 python scripts/v32/grasps32_screen.py --tool ycb:065-a_cups --keep 128

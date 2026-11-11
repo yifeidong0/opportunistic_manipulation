@@ -1,0 +1,3 @@
+p32a_072-c_toy_airplane 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2 python scripts/v32/atlas32.py --tool ycb:072-c_toy_airplane
+p32a_065-a_cups 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2 python scripts/v32/atlas32.py --tool ycb:065-a_cups
+p32a_022_windex_bottle 5G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=2 python scripts/v32/atlas32.py --tool ycb:022_windex_bottle

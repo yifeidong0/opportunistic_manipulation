@@ -5,7 +5,7 @@
 #   scripts/guard/launch.sh p36_train 7G --env opman_gpu -- bash scripts/v36/train36.sh [steps] [arms: U G all]
 set -euo pipefail
 STEPS=${1:-3000}; shift || true; ARMS=${*:-"U G GB all"}
-export OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OPLAY_DEVICE=cuda OPLAY_THREADS=4 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True OPLAY_GPU_FRACTION=0.6
+export OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OPLAY_DEVICE=cuda OPLAY_THREADS=4 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True OPLAY_GPU_FRACTION=${OPLAY_GPU_FRACTION:-0.6}
 python3 - <<'PY'
 import json, os
 from pathlib import Path
