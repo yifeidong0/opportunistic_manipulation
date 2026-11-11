@@ -37,7 +37,7 @@ def main():
         if "held_out_ticks" not in res:
             res["held_out_ticks"] = int(D.val.sum()); res["held_out_contact_ticks"] = int((D.val & D.contact).sum()); res["no_motion"] = dict(all=no_motion(D), contact=no_motion(D, regime="contact"))
         try:
-            r = dict(all=open_loop31(wm, D, n=1024, regime="all", freeze_rel=True), contact=open_loop31(wm, D, n=1024, regime="contact", freeze_rel=True))
+            r = dict(all=open_loop31(wm, D, horizons=(1, 5, 10, 20), n=1024, regime="all", freeze_rel=True), contact=open_loop31(wm, D, horizons=(1, 5, 10, 20), n=1024, regime="contact", freeze_rel=True))
         except Exception as e:
             r = dict(error=repr(e)[:300])
         res["models"][name] = r; print(name, json.dumps({k: {kk: round(vv["rot_deg"], 2) for kk, vv in v.items()} for k, v in r.items() if isinstance(v, dict)}), flush=True)
