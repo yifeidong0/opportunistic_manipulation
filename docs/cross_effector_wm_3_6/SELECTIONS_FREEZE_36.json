@@ -434,6 +434,11 @@
   "W32": {
    "path": "results/phase_3_2/wm/w32",
    "sha": "a900ce6969fff758"
+  },
+  "W36-GR": {
+   "path": "results/phase_3_6/models/w36_GR",
+   "sha": "10038842deaefef8",
+   "note": "\u00a713 extension arm; ours36_gr = ours36 with this checkpoint only"
   }
  },
  "collision_assets": "unchanged from Phase 3.5 (rigid_v2_inertia_floor_1e-3; gripper-tool collision masked)",

@@ -514,7 +514,7 @@
    "exit": 1.5
   },
   "desc": "OURS: ours36_w32 planner with the graph-trained low-fixture world model W36-G (checkpoint hash asserted at run time).",
-  "wm_sha_expected": null,
+  "wm_sha_expected": "10038842deaefef8",
   "note": "\u00a713 extension arm: identical to frozen ours36 except the W36-GR checkpoint (sha filled after training); never replaces ours36"
  }
 }
