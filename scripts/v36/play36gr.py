@@ -5,6 +5,10 @@ Difference: after every decision the collector does NOT continue from a child of
 archive of every physically reached state (root after start settling, the HOLD state at the end of each executed primitive, the SETTLED state
 after release), bounded to EX_PER_KEY exemplars per node key (deterministic: keep the first EX_PER_KEY seen), and resets to a node SAMPLED from the
 whole archive:
+  PRIMARY ARM (HOLD_BUCKET = False, frozen 22:35 after the smoke gate): resets go to validated SETTLED / root snapshots only (cov 0.75 / rand 0.20 /
+  root 0.05); HOLD (transient contact) snapshots are archived and measured but not reset to, because the smoke gate found 3 of 12 contact-holding
+  restores lost the contact report after restore (valid rate 91.7 % < 95 %) — instruction §13.7: restrict to settled/contact-stable snapshots and
+  report the limitation. The intended mixture with HOLD_BUCKET = True is:
   buckets  cov 0.60 : softmax(S / 0.3) over the archive with S(n) = 1/sqrt(1 + N_reset(key)) + 0.5 * 1/sqrt(1 + distinct out-edges(key))
                       (lambda_cov = 1, lambda_frontier = 0.5; lambda_err, lambda_unc, lambda_mpc, lambda_boundary INACTIVE = 0 — no model is loaded;
                       entries with >= 2 invalid restores are excluded = lambda_bad)
@@ -36,7 +40,7 @@ import opportunistic_play.play.play29 as P29
 from play31 import aggregate_pairs, wxyz_to_R, geodesic_deg, settle, PhysicalToolGeometry, PI
 from opportunistic_play.phase35.env35 import make_rigid_env
 
-CAT = P35.CAT; EX_PER_KEY = 4; RESET_CAP = 6; BUCKETS = dict(cov=0.60, hold=0.20, rand=0.15, root=0.05); TEMP = 0.3; TOL_P = 0.005; TOL_DEG = 3.0; TOL_V = 0.05
+CAT = P35.CAT; EX_PER_KEY = 4; RESET_CAP = 6; HOLD_BUCKET = False; BUCKETS = dict(cov=0.75, hold=0.0, rand=0.20, root=0.05) if not HOLD_BUCKET else dict(cov=0.60, hold=0.20, rand=0.15, root=0.05); TEMP = 0.3; TOL_P = 0.005; TOL_DEG = 3.0; TOL_V = 0.05
 ENV_VERSION = "rigid_v2_inertia_floor_1e-3/play36gr_v1"
 
 
@@ -83,10 +87,10 @@ class CollectorGR(P36.Collector36):
         e = dict(j=len(arch), key=key, kind=kind, node=node, p=[float(x) for x in m["p"]], q=[float(x) for x in m["q"]], v=float(np.linalg.norm(m["v"])), scene=scene, decision=decision, rec=rec_id, n_reset=0, invalid=0, state=state); arch.append(e); return e
 
     def sample(self, arch, rng, degree):
-        ok = [e for e in arch if e["invalid"] < 2 and e["n_reset"] < RESET_CAP]
+        ok = [e for e in arch if e["invalid"] < 2 and e["n_reset"] < RESET_CAP and (HOLD_BUCKET or e["kind"] != "hold")]
         if not ok:
             return arch[0], "root"
-        r = rng.random(); b = "cov" if r < 0.60 else "hold" if r < 0.80 else "rand" if r < 0.95 else "root"
+        r = rng.random(); b = "cov" if r < BUCKETS["cov"] else "hold" if r < BUCKETS["cov"] + BUCKETS["hold"] else "rand" if r < 1.0 - BUCKETS["root"] else "root"
         if b == "root":
             return arch[0], b
         if b == "hold":
