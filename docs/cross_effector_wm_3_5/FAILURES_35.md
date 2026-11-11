@@ -1,6 +1,6 @@
 # Phase 3.5 — Failure taxonomy and unsuccessful variants
 
-Updated 2026-11-11 04:25 CET (extension variants in §4, hypotheses 4–5 in §5). Counts come from the immutable trial records under `results/phase_3_5/eval/` (one JSON per trial, written atomically); core runs of t35 (1,039) and the post-hoc t35b (424 engaged trials) are complete. Representative clips: §6.
+Updated 2026-11-11 06:30 CET (final; extension variants in §4, hypotheses 4–5 in §5). Counts come from the immutable trial records under `results/phase_3_5/eval/` (one JSON per trial, written atomically); core runs of t35 (1,039) and the post-hoc t35b (424 engaged trials) are complete. Representative clips: §6.
 
 ## 1. Where the final controller loses against the legacy baseline (core suite, paired)
 
@@ -73,8 +73,9 @@ Development data: 44 push-tippable smoke cells (6 tools × 4 grasps × 6 objects
 | a1k: a1f + `kin: true` (faithful Phase 3.3 config) | 183/288 vs 171 (30/18, p = 0.11); objects lost 46 vs 34 | one-part core trials (via a2rk) 534/700 vs 495 (p < 0.001); repose subset running | kept |
 | a2rk: a1k + orientation-first staging | 28/83 (vs a2r 32; 7/11, p = 0.48) | **638/1,039 = 61.4 % vs a1f 52.7 % (149/59, p < 0.001)** | kept (best verified controller; post-hoc on the previously evaluated core) |
 | a3h: a2rk, stage thresholds 0.5 / 1.2 | 18/83 vs a2rk 28 (1/11, p = 0.006) | — | rejected: the planner leaves the orientation stage too late and the yaw stage times out (0/55 repose/yaw) |
-| a3d: a2rk, position weight 500 deg/m in stage B | 32/83 vs 28 (5/1, p = 0.22) | repose subset running | pending |
-| a3p: a2rk, stage B = position goal + orientation keeping (15°) | 33/83 vs 28 (12/7, p = 0.36) | repose subset running | pending |
+| a3d: a2rk, position weight 500 deg/m in stage B | 32/83 vs 28 (5/1, p = 0.22) | 35 vs a2rk 36 on 126 repose trials (5/6) | null, stopped |
+| a3p: a2rk, stage B = position goal + orientation keeping (15°) | 33/83 vs 28 (12/7, p = 0.36) | 111 vs a2rk 104 on 339 repose trials (33/26, p = 0.44); objects lost 65 vs 78 | level; not adopted (a2rk stays the best verified controller) |
+| a1k alone on the core repose trials (no staging) | — | 33 vs a2rk 48 on 167 (16/31, p = 0.04), partial | the staging contributes on top of the filter stage |
 
 ## 5. Owner hypotheses for the next experiments
 
@@ -82,7 +83,7 @@ Development data: 44 push-tippable smoke cells (6 tools × 4 grasps × 6 objects
 2. **Contact-phase losses (116 trials: recovery failed, rotate timeout, stall, contact lost).** Hypothesis: the rotation arc assumes a fixed pivot at the bottom edge; on rounded or slipping bottoms the pivot moves and the tool point leaves the face. Next: pivot re-estimation from the measured bottom contact every 10 ticks (one mechanism, test on the 44 dev cells).
 3. **Post-tip refinement.** 25 of 39 completed face changes still fail the task (yaw/position). Next: a short yaw-only MPC subgoal after the skill (the align subgoal machinery exists, `cur_sub`), tested on dev repose-face cells.
 4. **Objects pushed off the table with the filter stage on (a2rk: 136 of 1,039 terminations vs 110 for a1f; 80 of the first 91 on trials the baseline also fails).** Hypothesis: the IK walk admits long sweeps whose predicted end position lies near the table edge; the MPC33 edge cost (`w_edge_wm`, Phase 2.10b) on the world-model rollout is the matching mechanism and was never tested with the filter stage on (a2e stopped at 15 cells). Next: a2rk + `mpc33` + `w_edge_wm` 1.0 on the 288 development cells, then the core.
-5. **Stage-B losses of the staged controller (repose/yaw: 21 of 84 failures reach the orientation and then fail the position stage, 9 of them by leaving the workspace; 20 oscillate between stages).** Hypothesis: the joint cost again trades the parts in stage B; a3d / a3p test two bounded alternatives (orientation-favouring weight; position goal with an orientation-keeping cost). Pending on the core repose subset.
+5. **Stage-B losses of the staged controller (repose/yaw: 21 of 84 failures reach the orientation and then fail the position stage, 9 of them by leaving the workspace; 20 oscillate between stages).** Hypothesis: the joint cost again trades the parts in stage B; a3d / a3p tested two bounded alternatives (orientation-favouring weight; position goal with an orientation-keeping cost): null and level (111 vs 104 of 339, p = 0.44). Rebalancing the stage-B cost is exhausted; the remaining losses are in the yaw stage itself (78 of a3p's repose failures end in stage A) and objects pushed off the table (65).
 6. **Lever class (168 core face tasks).** Out of scope for this phase; needs a non-convex tool collision model or an edge-contact lever primitive (Phase 2.15 wedge primitive was 64.8 %, level).
 
 ## 6. Representative clips

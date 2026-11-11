@@ -101,6 +101,9 @@ def main():
     rep_ids = {t["id"] for t in M["trials"] if t["family"] == "repose"}
     if (E / "core" / "a2r").exists():
         SUBSET["a2r"] = rep_ids; SUBSET_BASE["a2r"] = ("a1f", "repose subset", "a1f")
+    for c_ in ("a3p", "a3d", "a1k"):
+        if (E / "core" / c_).exists():
+            SUBSET[c_] = rep_ids; SUBSET_BASE[c_] = ("a2rk", "repose subset", "a2rk")
     rows = []
     for c in ctrls:
         R = {k: v for k, v in core[c].items() if k in set(core_ids)}; n = len(R); k = sum(int(r["success"]) for r in R.values()); inv = sum(int(bool(r.get("invalid_start"))) for r in R.values()); drift = sum(int(bool(r.get("mount_drift_flag"))) for r in R.values())
