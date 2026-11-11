@@ -1,10 +1,10 @@
 # Phase 3.6 — Handoff (read this first after a context loss)
 
-Updated: 2026-11-11 13:42 CET. Status: **RUNNING (hour 2 of 12; deadline 2026-11-12 00:39 CET; play 36/64, smoke dev 87 paired cells, level)**. Branch `nov_5_contact_graph_2_13`, last commit fcb5930c.
+Updated: 2026-11-11 15:30 CET. Status: **RUNNING (hour 3 of 12; deadline 2026-11-12 00:39 CET; play done, W36-U/G trained, dev planner result 127 vs 121 on 288, CORE36 reference running)**. Branch `nov_5_contact_graph_2_13`, last commit fcb5930c.
 
 ## What is running
-- Play collection: units `bdex-q36_play_U` (jobs/p36_play_U_s1.txt, 4 workers) and `bdex-q36_play_G` (jobs/p36_play_G_s1.txt, 3 workers) → results/phase_3_6/play/{U,G}/s1/<ctx>/ (index.json status COMPLETE when done).
-- Development: `bdex-q36_smoke_ref` (jobs/p36_smoke_a2rk_ref.txt) and `bdex-q36_smoke_ours` (jobs/p36_smoke_ours36_w32.txt), 2 workers each → results/phase_3_6/eval/smoke/<ctrl>/<id>.json.
+- Play collection: complete (U 426,807 / G 437,632 charged ticks, 32 sessions each) under results/phase_3_6/play/{U,G}/s1/<ctx>/.
+- Development (SMOKE36): a2rk_ref and ours36_w32 complete (288 each); running: ours36, ours36_u (3 workers each), ours36_nostage / ours36_legacyfilter / ours36_e0 (1 each). CORE36: `bdex-q36_core_ref` (jobs/p36_core_a2rk_ref.txt, 2 workers). Models: results/phase_3_6/models/w36_{U,G} (hashes pinned in CONTROLLERS_36.json; wmeval in results/phase_3_6/analysis/wmeval36.json).
 
 ## Resume (idempotent: finished records / sessions are skipped by file; queue state is not trusted)
 ```
