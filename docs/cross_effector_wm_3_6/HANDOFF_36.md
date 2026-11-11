@@ -1,6 +1,6 @@
 # Phase 3.6 — Handoff (read this first after a context loss)
 
-Updated: 2026-11-11 17:32 CET (queues re-widened after the 17:30 budget cut; chain running)
+Updated: 2026-11-11 18:30 CET (second budget cut; core 3+3 workers, chain crosstest → factorial72 → kpam → pddm20)
 
 ## Resume after power loss (as of 16:40)
 ```
@@ -11,8 +11,11 @@ python scripts/v36/jobs36.py --set cross_dev --ctrl ours36 --chunk 3 --ids $(cat
 python scripts/v36/jobs36_sel.py wmfeat --set cross_dev --ctrl ours36 --chunk 4 --ids $(cat jobs/p36_crossdev64_groups.txt) --out jobs/p36_wf_dev64.txt && scripts/guard/launch.sh q36_wf_dev64 1G -- python scripts/guard/queue.py jobs/p36_wf_dev64.txt --parallel 1 --min-free-gb 14
 for c in kpam36 ours36_rand ours36_u ours36_e0 ours36_legacyfilter; do python scripts/v36/jobs36.py --set smoke --ctrl $c --chunk 3 --out jobs/p36_smoke_$c.txt; done
 python scripts/v36/jobs36.py --set core --ctrl kpam36 --chunk 3 --ids $(cat jobs/p36_core_prefix_ids.txt) --out jobs/p36_core_kpam36.txt
-python scripts/v36/jobs36.py --set core --ctrl pddm36 --chunk 1 --ids $(cat jobs/p36_core_prefix_ids.txt) --out jobs/p36_core_pddm36.txt && head -60 jobs/p36_core_pddm36.txt > jobs/p36_core_pddm36_60.txt
+python scripts/v36/jobs36.py --set core --ctrl pddm36 --chunk 1 --ids $(cat jobs/p36_core_prefix_ids.txt) --out jobs/p36_core_pddm36.txt && head -20 jobs/p36_core_pddm36.txt > jobs/p36_core_pddm36_20.txt
 python scripts/v36/jobs36.py --set core --ctrl ours36_w32 --chunk 3 --ids $(cat jobs/p36_core_subset_ids.txt) --out jobs/p36_core_ours36_w32.txt
+python scripts/v36/jobs36.py --set cross_test --ctrl ours36 --chunk 3 --ids $(cat jobs/p36_crosstest32_ids.txt) --out jobs/p36_crosstest32_ours36.txt
+python scripts/v36/jobs36.py --set factorial --ctrl ours36 --chunk 3 --ids $(cat jobs/p36_factorial72_ids.txt) --out jobs/p36_factorial72_ours36.txt
+python scripts/v36/jobs36_sel.py wmfeat --set cross_test --ctrl ours36 --chunk 4 --ids $(cat jobs/p36_crosstest32_groups.txt) --out jobs/p36_wf_test32.txt
 rm -f results/phase_3_6/chain/*.launched && scripts/guard/launch.sh q36_chain 1G -- bash scripts/v36/chain36.sh
 ```
 

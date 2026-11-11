@@ -21,3 +21,8 @@
 - Throughput: ≈ 1.5 trials/min/worker; demand exceeded the 60 worker-hours left before the 23:00 stop → cuts written into PLAN §5 (cross_dev 64 groups, cross_test 32 groups, deploy 128 tasks × 4 arms, factorial 144 base, PDDM 60 trials, catalog only if free).
 - Queues restarted on regenerated disk-derived lists: q36_core_ours36 ×4, q36_core_ref ×3, q36_crossdev64 ×3 (157 jobs), q36_wf_dev64 ×1 (12 jobs); chain36 now counts reserved workers from the active queues' --parallel (the momentary worker count dipped between jobs and let it over-launch to 13 workers for a few minutes — memory stayed ≥ 19 GB available); chain order now: pddm36 (60, ×2), kpam36 core (×1), ours36_w32 subset (×2), ours36_rand smoke (×1), kpam36 smoke (×1).
 - Play coverage G vs U (paired, 32 contexts): +4.25 nodes (p < 0.001), +13.4 face changes (p = 0.010) per session (REPORT Q3). FAILURES_36.md and REPORT_36.md skeleton created.
+
+## 18:30 — throughput re-measured; second budget cut
+- Counts at 18:26: core ours36 248, a2rk_ref 346, cross_dev ours36 135 (110 of the 498 in the 64-group subset), wmfeat cross_dev 554 records, cross_test 0, pddm/kpam 0. Memory 19 GB available, 11 workers.
+- Measured rate over 17:30–18:26: core ours36 2.5 trials/min on 4 workers, cross_dev 1.6/min on 3 → ≈ 0.55 trials/min/worker (my 17:30 estimate of 1.5 was wrong by 2.7×; the 40 s mean was measured on SMOKE36 whose yaw/reposition trials end early).
+- Decision (PLAN §5): core both arms 3 workers each to the stop (paired prefix result); deploy execution dropped; cross_test 32 groups; factorial 72 base; PDDM 20 trials; chain order crosstest → factorial72 → kpam core → pddm20 → wmfeat test → w32 subset → rand → kpam smoke.
