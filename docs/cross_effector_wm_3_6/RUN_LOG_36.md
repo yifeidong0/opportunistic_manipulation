@@ -46,3 +46,8 @@
 - 21:58: chain and q36_core_ref stopped (a2rk_ref 872 ≥ ours36 prefix); q36_core_ours36 ×3, q36_wf_test32 ×1, q36_core_pddm36 (20) ×1, q36_core_kpam36 ×1 started; cross_test 243/250, factorial 149/216.
 - 22:02: render plans main (ours36 core, 5 slots × 9 panels, 190 s), ref (a2rk_ref, 5 slots, 211 s), cmp (10 core rows ours36 / a2rk_ref), quartet (8 factorial quartets); 108 render jobs in q36v_render ×3.
 - 22:05: user extension §13 (W36-GR) starts; deadline 2026-11-12 10:05 CET (PLAN §6). Original queues untouched.
+
+## 22:25 — GR collector smoke (§13.7 gate)
+- play36gr.py written 22:05–22:10 (METHOD §5); first 1-scene trial: 5/5 exact restores (dp 0, dq ≤ 0.2°), archive 62 entries / 32 keys, 45 validation ticks for 42 branches.
+- 3-context smoke (none / wall / step, 3,000-tick target, 1 worker, 22:10–22:22): restores 36, invalid 3 (all HOLD entries with tool contact in the wall context whose contact was missing from the contact report of the first validation tick although the pose was exact, dp ≤ 0.7 mm), valid rate 91.7 % < 95 % gate → fix: HOLD restores get a second charged validation tick before being declared invalid; the wall context is being re-run (GR_smoke2) and the gate re-checked before full collection. Transient (contact-holding) resets 9/35; face changes 0 in the three smoke contexts (3 scenes × 12 decisions).
+- Original queues untouched: core ours36 712, cross_test 248/250, factorial 159/216, kpam36 52, pddm36 5; render 90/108 parts; 22 GB available.
