@@ -6,7 +6,9 @@
 cd /home/yif/Documents/KTH/git/opportunistic_manipulation
 CAP=${CAP:-11}; M=results/phase_3_6/chain; mkdir -p $M
 # name|job list|parallel
-Q="q36_core_pddm36|jobs/p36_core_pddm36_60.txt|2
+Q="q36_crosstest32|jobs/p36_crosstest32_ours36.txt|3
+q36_wf_test32|jobs/p36_wf_test32.txt|1
+q36_core_pddm36|jobs/p36_core_pddm36_60.txt|2
 q36_core_kpam36|jobs/p36_core_kpam36.txt|1
 q36_core_ours36_w32|jobs/p36_core_ours36_w32.txt|2
 q36_smoke_ours36_rand|jobs/p36_smoke_ours36_rand.txt|1
