@@ -516,17 +516,61 @@
     "oracle": "39/66"
    }
   },
-  "fixed36": null,
+  "fixed36": {
+   "cfg": "057_racquetball:g2",
+   "dev": [
+    4,
+    4
+   ]
+  },
   "catfix": {
-   "box": "073-b_lego_duplo:g0",
-   "block": "004_sugar_box:g0",
-   "vehicle_toy": "065-c_cups:g1",
-   "figure_toy": "073-b_lego_duplo:g3",
-   "container": "055_baseball:g2",
-   "bottle": "058_golf_ball:g2"
+   "box": {
+    "cfg": "073-b_lego_duplo:g0",
+    "dev": [
+     1,
+     1
+    ]
+   },
+   "block": {
+    "cfg": "004_sugar_box:g0",
+    "dev": [
+     3,
+     3
+    ]
+   },
+   "vehicle_toy": {
+    "cfg": "065-c_cups:g1",
+    "dev": [
+     1,
+     1
+    ]
+   },
+   "figure_toy": {
+    "cfg": "073-b_lego_duplo:g3",
+    "dev": [
+     1,
+     1
+    ]
+   },
+   "container": {
+    "cfg": "055_baseball:g2",
+    "dev": [
+     1,
+     1
+    ]
+   },
+   "bottle": {
+    "cfg": "058_golf_ball:g2",
+    "dev": [
+     1,
+     1
+    ]
+   }
   },
   "hist": "042_adjustable_wrench:g1",
   "caveat": "fixed36 and catfix are chosen by (success rate, n) over sparse labels (fixed36 rests on 4/4); the sparse support is a limitation of the 12-hour budget, reported as such",
-  "test": "CROSS_TEST36 first 32 groups (250 trials) executed once under ours36, scored by lookup (select36 test); DEPLOY execution dropped (PLAN \u00a75), plan.json produced offline only"
+  "test": "CROSS_TEST36 first 32 groups (250 trials) executed once under ours36, scored by lookup (select36 test); DEPLOY execution dropped (PLAN \u00a75), plan.json produced offline only",
+  "models_commit": "59bd3b50",
+  "deploy_plan": "plan.json produced offline with 0 tasks planned (deploy wmfeat/shortlist never run; execution dropped)"
  }
 }
