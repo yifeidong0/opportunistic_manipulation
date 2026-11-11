@@ -1,6 +1,6 @@
 # Phase 3.5 handoff
 
-Updated: 2026-11-10 22:10 CET. Status: **FROZEN 16:40; CORE COMPLETE (H1 rejected: t35 531 vs a1f 548, p = 0.033); POST-HOC t35b COMPLETE (level with a1f: 72 vs 77 on the 424 engaged trials, implied full core 544/1039); VIDEOS COMPLETE (4 mosaics, QA passed); SELECTION SUITE RUNNING ON 11 WORKERS UNTIL ~02:30 (jobs/p35_sel_primary_c.txt; 2,042/4,132 primary runs at 22:10, TG below fixed: 283 vs 336 on 510 tasks, p < 0.001)** (attachment v2 since 13:45; v1 results archived under eval_v1 / play_v1) (hour 10 of 15; deadline 2026-11-11 03:12 CET).
+Updated: 2026-11-11 02:20 CET. Status: **FROZEN 16:40; CORE COMPLETE (H1 rejected: t35 531 vs a1f 548, p = 0.033); POST-HOC t35b COMPLETE (level); VIDEOS COMPLETE; SELECTION SUITE STOPPED 23:00 at 2,599/4,132 runs (TG below fixed, p < 0.001; resume in REPORT §8); EXTENSION RUNNING (user budget to about 08:10 CET 2026-11-11, goal: verified SR increase toward 65 %): a2r on the core repose subset done (75 vs 53, implied full core 570/1,039 = 54.9 %); kin-flag regression found (a1k); a2rk = kin + orientation-first staging running on the full core, 419/1,039 at 02:10, expected to finish about 04:00 (unit bdex-q35_core_a2rk_b, jobs/p35_core_a2rk_3.txt; resume: REPORT_35.md §8 row 'core a2rk'). Read METHOD_35.md §3b and REPORT_35.md §3.8 for the extension.** (attachment v2 since 13:45; v1 results archived under eval_v1 / play_v1).
 
 ## Running queues (all through scripts/guard; records are atomic, finished work is never redone)
 | Queue | Job list | Output | Resume |
