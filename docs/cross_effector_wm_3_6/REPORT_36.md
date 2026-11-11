@@ -1,6 +1,6 @@
 # Phase 3.6 — Report: low-fixture, tool-mounted non-prehensile manipulation with a geometry-conditioned dynamics model
 
-Updated: 2026-11-11 23:20 CET. **Status: original Phase 3.6 run closed at 23:00 (queues stopped; every number below is final for the stated denominator; the CORE36 prefix is 777 of 1,029 pairs). The §13 extension (W36-GR) is running separately (PLAN §6, REPORT §9, deadline 2026-11-12 10:05).** RESULTS_36.md holds the generated tables, FAILURES_36.md the failure taxonomy, RUN_LOG_36.md the ledger.
+Updated: 2026-11-11 23:05 CET. **Status: original Phase 3.6 run closed at 23:00 (queues stopped; every number below is final for the stated denominator; the CORE36 prefix is 777 of 1,029 pairs). The §13 extension (W36-GR) is running separately (PLAN §6, REPORT §9, deadline 2026-11-12 10:05).** RESULTS_36.md holds the generated tables, FAILURES_36.md the failure taxonomy, RUN_LOG_36.md the ledger.
 
 ## 0. Research question and setting (two-minute version)
 An xArm7 holds a rigidly mounted tool (47 instances, 170 grasps) and must push, pivot or re-pose a free object (36 targets) on a table with **no fixture or one fixture no taller than 10 mm** (fixture heights 2, 5, 8, 10 mm; 0 = absent). Goals are reposition (planar), reorientation (yaw or support-face change) and repose (both). Phase 3.5 ended with a planner (`a2rk`: Phase 2.10b candidate generator + world-model MPC with kinematic filter and orientation-first staged goals) at 61.4 % on tall fixtures; the tall fixtures are gone here, so every reference is re-run on the new scenes.

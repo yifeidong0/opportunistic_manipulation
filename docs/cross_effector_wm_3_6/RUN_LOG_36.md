@@ -52,7 +52,7 @@
 - 3-context smoke (none / wall / step, 3,000-tick target, 1 worker, 22:10–22:22): restores 36, invalid 3 (all HOLD entries with tool contact in the wall context whose contact was missing from the contact report of the first validation tick although the pose was exact, dp ≤ 0.7 mm), valid rate 91.7 % < 95 % gate → fix: HOLD restores get a second charged validation tick before being declared invalid; the wall context is being re-run (GR_smoke2) and the gate re-checked before full collection. Transient (contact-holding) resets 9/35; face changes 0 in the three smoke contexts (3 scenes × 12 decisions).
 - Original queues untouched: core ours36 712, cross_test 248/250, factorial 159/216, kpam36 52, pddm36 5; render 90/108 parts; 22 GB available.
 
-## 23:20 — original run closed; final analysis
+## 23:05 — original run closed; final analysis
 - 23:00 stop: core ours36 777 (a2rk_ref 879), cross_test 250/250 + wmfeat 250, factorial 213/216, kpam36 144/180, pddm36 13/20, render 108/108 parts, stacks done 23:05, QA 520/520.
 - Final (prefix): ours36 509 vs a2rk_ref 493 of 777 (p = 0.125); selection lookup wmo 21 / geo 22 / wm 21 / random 18 / oracle 25 of 32 (AUC 0.73 / 0.60 / 0.67 / 0.50); factorial DoD +2.0 pp [−7.8, 11.8] on 51 quartets; kpam 40 vs 73 of 120; pddm 3 vs 9 of 12. REPORT_36 §1–§8 final.
 - GR collection (q36_gr_play ×5) running; artifact publish deferred until the machine is idle at the end of the extension.
