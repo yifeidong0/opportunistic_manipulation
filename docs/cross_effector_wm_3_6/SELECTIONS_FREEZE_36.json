@@ -1,0 +1,498 @@
+{
+ "frozen_at": "2026-11-11 16:40 CET",
+ "commit_before_freeze": "1891302906b184108ac85bca4ac593b32805f848",
+ "ours": "ours36",
+ "ours_description": "MPC36 (a2rk planner + explicit strict pre-filter geo/ws_guard/fix_sweep/kin + scene-geometry edge risk w_edge36=1.0) with orientation-first staged goals (enter 0.8, exit 1.5 tol), rigid attachment v2, dynamics model W36-G (trained on Phase 3.6 graph-guided low-fixture play arm G)",
+ "controllers": {
+  "a2rk_ref": {
+   "policy": "wm",
+   "wm": "results/phase_3_2/wm/w32",
+   "freeze_rel": true,
+   "w_slip": 0.0,
+   "skill": null,
+   "planner": {
+    "candidates": 24,
+    "frac_arc": 0.7,
+    "frac_chain": 0.0,
+    "frac_direct": 0.0,
+    "w_library": 0.0,
+    "w_chain": 0.0,
+    "mem": true,
+    "rising": true,
+    "fly_turn": true,
+    "min_turn": true,
+    "w_time": 0.3,
+    "w_wm": 1.0,
+    "mpc29": true,
+    "reflex": "median",
+    "retry": true,
+    "twist_geo": true,
+    "mix210": true,
+    "fix_sweep": true,
+    "kin_extra": 232,
+    "hold_tol": 0.8,
+    "kin": true
+   },
+   "gen_cfg": {
+    "arc_tip": true
+   },
+   "desc": "REFERENCE: Phase 3.5 a2rk verbatim (W32, MPC210 path with the legacy keep-or-restore fallbacks, kin=true, orientation-first staging). Faithful re-run on the new low-fixture tasks.",
+   "stage": {
+    "order": "R",
+    "enter": 0.8,
+    "exit": 1.5
+   },
+   "wm_sha_expected": "a900ce6969fff758"
+  },
+  "ours36_w32": {
+   "policy": "wm",
+   "wm": "results/phase_3_2/wm/w32",
+   "freeze_rel": true,
+   "w_slip": 0.0,
+   "skill": null,
+   "planner": {
+    "candidates": 24,
+    "frac_arc": 0.7,
+    "frac_chain": 0.0,
+    "frac_direct": 0.0,
+    "w_library": 0.0,
+    "w_chain": 0.0,
+    "mem": true,
+    "rising": true,
+    "fly_turn": true,
+    "min_turn": true,
+    "w_time": 0.3,
+    "w_wm": 1.0,
+    "mpc29": true,
+    "reflex": "median",
+    "retry": true,
+    "twist_geo": true,
+    "mix210": true,
+    "fix_sweep": true,
+    "kin_extra": 232,
+    "hold_tol": 0.8,
+    "kin": true,
+    "mpc36": true,
+    "strict": true,
+    "ws_guard": true,
+    "ws_margin": 0.03,
+    "pre_score": "geo",
+    "pre_keep": 2.5,
+    "w_edge36": 1.0,
+    "edge_margin": 0.08
+   },
+   "gen_cfg": {
+    "arc_tip": true
+   },
+   "stage": {
+    "order": "R",
+    "enter": 0.8,
+    "exit": 1.5
+   },
+   "desc": "OURS inner controller with the reference model W32: MPC36 explicit strict pre-filter (geo pre-score -> workspace guard -> fixture sweep -> IK walk, no silent restore), scene-geometry edge risk w_edge36 1.0, orientation-first staging. Shared-model comparison against a2rk_ref isolates the planner changes.",
+   "wm_sha_expected": "a900ce6969fff758"
+  },
+  "ours36": {
+   "policy": "wm",
+   "wm": "results/phase_3_6/models/w36_G",
+   "freeze_rel": true,
+   "w_slip": 0.0,
+   "skill": null,
+   "planner": {
+    "candidates": 24,
+    "frac_arc": 0.7,
+    "frac_chain": 0.0,
+    "frac_direct": 0.0,
+    "w_library": 0.0,
+    "w_chain": 0.0,
+    "mem": true,
+    "rising": true,
+    "fly_turn": true,
+    "min_turn": true,
+    "w_time": 0.3,
+    "w_wm": 1.0,
+    "mpc29": true,
+    "reflex": "median",
+    "retry": true,
+    "twist_geo": true,
+    "mix210": true,
+    "fix_sweep": true,
+    "kin_extra": 232,
+    "hold_tol": 0.8,
+    "kin": true,
+    "mpc36": true,
+    "strict": true,
+    "ws_guard": true,
+    "ws_margin": 0.03,
+    "pre_score": "geo",
+    "pre_keep": 2.5,
+    "w_edge36": 1.0,
+    "edge_margin": 0.08
+   },
+   "gen_cfg": {
+    "arc_tip": true
+   },
+   "stage": {
+    "order": "R",
+    "enter": 0.8,
+    "exit": 1.5
+   },
+   "desc": "OURS: ours36_w32 planner with the graph-trained low-fixture world model W36-G (checkpoint hash asserted at run time).",
+   "wm_sha_expected": "382eb340ccb6263c"
+  },
+  "ours36_u": {
+   "policy": "wm",
+   "wm": "results/phase_3_6/models/w36_U",
+   "freeze_rel": true,
+   "w_slip": 0.0,
+   "skill": null,
+   "planner": {
+    "candidates": 24,
+    "frac_arc": 0.7,
+    "frac_chain": 0.0,
+    "frac_direct": 0.0,
+    "w_library": 0.0,
+    "w_chain": 0.0,
+    "mem": true,
+    "rising": true,
+    "fly_turn": true,
+    "min_turn": true,
+    "w_time": 0.3,
+    "w_wm": 1.0,
+    "mpc29": true,
+    "reflex": "median",
+    "retry": true,
+    "twist_geo": true,
+    "mix210": true,
+    "fix_sweep": true,
+    "kin_extra": 232,
+    "hold_tol": 0.8,
+    "kin": true,
+    "mpc36": true,
+    "strict": true,
+    "ws_guard": true,
+    "ws_margin": 0.03,
+    "pre_score": "geo",
+    "pre_keep": 2.5,
+    "w_edge36": 1.0,
+    "edge_margin": 0.08
+   },
+   "gen_cfg": {
+    "arc_tip": true
+   },
+   "stage": {
+    "order": "R",
+    "enter": 0.8,
+    "exit": 1.5
+   },
+   "desc": "ABLATION G36 -> U36: OURS planner with the uniform-play model W36-U (identical architecture, budget, training).",
+   "wm_sha_expected": "de9600d3a6c1abe3"
+  },
+  "ours36_e0": {
+   "policy": "wm",
+   "wm": "results/phase_3_2/wm/w32",
+   "freeze_rel": true,
+   "w_slip": 0.0,
+   "skill": null,
+   "planner": {
+    "candidates": 24,
+    "frac_arc": 0.7,
+    "frac_chain": 0.0,
+    "frac_direct": 0.0,
+    "w_library": 0.0,
+    "w_chain": 0.0,
+    "mem": true,
+    "rising": true,
+    "fly_turn": true,
+    "min_turn": true,
+    "w_time": 0.3,
+    "w_wm": 1.0,
+    "mpc29": true,
+    "reflex": "median",
+    "retry": true,
+    "twist_geo": true,
+    "mix210": true,
+    "fix_sweep": true,
+    "kin_extra": 232,
+    "hold_tol": 0.8,
+    "kin": true,
+    "mpc36": true,
+    "strict": true,
+    "ws_guard": true,
+    "ws_margin": 0.03,
+    "pre_score": "geo",
+    "pre_keep": 2.5,
+    "w_edge36": 0.0,
+    "edge_margin": 0.08
+   },
+   "gen_cfg": {
+    "arc_tip": true
+   },
+   "stage": {
+    "order": "R",
+    "enter": 0.8,
+    "exit": 1.5
+   },
+   "desc": "ABLATION edge risk zero (W32 parent during development; W36-G parent on the test subset).",
+   "wm_sha_expected": "a900ce6969fff758"
+  },
+  "ours36_nostage": {
+   "policy": "wm",
+   "wm": "results/phase_3_2/wm/w32",
+   "freeze_rel": true,
+   "w_slip": 0.0,
+   "skill": null,
+   "planner": {
+    "candidates": 24,
+    "frac_arc": 0.7,
+    "frac_chain": 0.0,
+    "frac_direct": 0.0,
+    "w_library": 0.0,
+    "w_chain": 0.0,
+    "mem": true,
+    "rising": true,
+    "fly_turn": true,
+    "min_turn": true,
+    "w_time": 0.3,
+    "w_wm": 1.0,
+    "mpc29": true,
+    "reflex": "median",
+    "retry": true,
+    "twist_geo": true,
+    "mix210": true,
+    "fix_sweep": true,
+    "kin_extra": 232,
+    "hold_tol": 0.8,
+    "kin": true,
+    "mpc36": true,
+    "strict": true,
+    "ws_guard": true,
+    "ws_margin": 0.03,
+    "pre_score": "geo",
+    "pre_keep": 2.5,
+    "w_edge36": 1.0,
+    "edge_margin": 0.08
+   },
+   "gen_cfg": {
+    "arc_tip": true
+   },
+   "stage": null,
+   "desc": "ABLATION remove goal staging (joint goal from tick 0).",
+   "wm_sha_expected": "a900ce6969fff758"
+  },
+  "ours36_legacyfilter": {
+   "policy": "wm",
+   "wm": "results/phase_3_2/wm/w32",
+   "freeze_rel": true,
+   "w_slip": 0.0,
+   "skill": null,
+   "planner": {
+    "candidates": 24,
+    "frac_arc": 0.7,
+    "frac_chain": 0.0,
+    "frac_direct": 0.0,
+    "w_library": 0.0,
+    "w_chain": 0.0,
+    "mem": true,
+    "rising": true,
+    "fly_turn": true,
+    "min_turn": true,
+    "w_time": 0.3,
+    "w_wm": 1.0,
+    "mpc29": true,
+    "reflex": "median",
+    "retry": true,
+    "twist_geo": true,
+    "mix210": true,
+    "fix_sweep": true,
+    "kin_extra": 232,
+    "hold_tol": 0.8,
+    "kin": true,
+    "mpc36": true,
+    "strict": false,
+    "ws_guard": false,
+    "ws_margin": 0.03,
+    "pre_score": null,
+    "pre_keep": 2.5,
+    "w_edge36": 1.0,
+    "edge_margin": 0.08
+   },
+   "gen_cfg": {
+    "arc_tip": true
+   },
+   "stage": {
+    "order": "R",
+    "enter": 0.8,
+    "exit": 1.5
+   },
+   "desc": "ABLATION added pre-filter features off (a2rk's filter chain with its fallbacks) + edge risk; isolates the explicit strict filter.",
+   "wm_sha_expected": "a900ce6969fff758"
+  },
+  "ours36_rand": {
+   "policy": "random",
+   "wm": "results/phase_3_2/wm/w32",
+   "freeze_rel": true,
+   "w_slip": 0.0,
+   "skill": null,
+   "planner": {
+    "candidates": 24,
+    "frac_arc": 0.7,
+    "frac_chain": 0.0,
+    "frac_direct": 0.0,
+    "w_library": 0.0,
+    "w_chain": 0.0,
+    "mem": true,
+    "rising": true,
+    "fly_turn": true,
+    "min_turn": true,
+    "w_time": 0.3,
+    "w_wm": 1.0,
+    "mpc29": true,
+    "reflex": "median",
+    "retry": true,
+    "twist_geo": true,
+    "mix210": true,
+    "fix_sweep": true,
+    "kin_extra": 232,
+    "hold_tol": 0.8,
+    "kin": true,
+    "mpc36": true,
+    "strict": true,
+    "ws_guard": true,
+    "ws_margin": 0.03,
+    "pre_score": "geo",
+    "pre_keep": 2.5,
+    "w_edge36": 1.0,
+    "edge_margin": 0.08
+   },
+   "gen_cfg": {
+    "arc_tip": true
+   },
+   "stage": {
+    "order": "R",
+    "enter": 0.8,
+    "exit": 1.5
+   },
+   "desc": "ABLATION WM ranking -> random choice among the feasible (filtered) candidates; same proposals and filters.",
+   "wm_sha_expected": "a900ce6969fff758"
+  },
+  "pddm36": {
+   "policy": "pddm",
+   "wm": "results/phase_3_2/wm/w32",
+   "freeze_rel": true,
+   "w_slip": 0.0,
+   "skill": null,
+   "planner": {
+    "N": 24,
+    "H": 40,
+    "iters": 1,
+    "beta": 0.6,
+    "sigma": 0.4,
+    "gamma": 10.0,
+    "execute": 2,
+    "cvar_frac": 0.4,
+    "w_U": 0.15,
+    "w_R": 1.0,
+    "w_p": 2.0,
+    "w_risk": 3.0,
+    "hold_penalty": 0.3,
+    "hold_tol": 0.8,
+    "ws_pen": 1.0
+   },
+   "stage": {
+    "order": "R",
+    "enter": 0.8,
+    "exit": 1.5
+   },
+   "desc": "B1 PDDM optimizer adaptation (Nagabandi et al. 2019): temporally filtered action sampling + reward-weighted refinement over bounded delta-pose actions on the same W32 ensemble and the same cost as ours; 24 x 40 x 5 = 4,800 model transitions per decision (= ours). Same staging. No geometric primitives, no navigation.",
+   "wm_sha_expected": "a900ce6969fff758"
+  },
+  "kpam36": {
+   "policy": "kpam",
+   "wm": null,
+   "freeze_rel": true,
+   "w_slip": 0.0,
+   "skill": null,
+   "planner": {},
+   "stage": {
+    "order": "R",
+    "enter": 0.8,
+    "exit": 1.5
+   },
+   "desc": "B2 kPAM 2.0-inspired contact-frame feedback (Gao & Tedrake 2021): geometry-derived keypoints (privileged state), object-centric push command, grasp-transform compensation, local feedback; no learned lookahead. Shares the IK walk for the approach."
+  }
+ },
+ "checkpoints": {
+  "W36-G": {
+   "path": "results/phase_3_6/models/w36_G",
+   "sha": "382eb340ccb6263c"
+  },
+  "W36-U": {
+   "path": "results/phase_3_6/models/w36_U",
+   "sha": "de9600d3a6c1abe3"
+  },
+  "W32": {
+   "path": "results/phase_3_2/wm/w32",
+   "sha": "a900ce6969fff758"
+  }
+ },
+ "collision_assets": "unchanged from Phase 3.5 (rigid_v2_inertia_floor_1e-3; gripper-tool collision masked)",
+ "development_evidence_SMOKE36_paired": {
+  "note": "SMOKE36 only (288 trials, 12 fresh scenes); counts are successes on the paired completed subset at the freeze; no CORE36 outcome was read before the freeze",
+  "ours36_w32_vs_a2rk_ref": {
+   "n": 288,
+   "a": 127,
+   "b": 121,
+   "p": 0.29
+  },
+  "ours36_vs_ours36_w32": {
+   "n": 212,
+   "ours36": 99,
+   "ours36_w32": 97,
+   "p": 0.845
+  },
+  "ours36_vs_ours36_u": {
+   "n": 208,
+   "ours36": 96,
+   "ours36_u": 96,
+   "p": 1.0
+  },
+  "ours36_vs_a2rk_ref": {
+   "n": 214,
+   "ours36": 99,
+   "a2rk_ref": 92,
+   "p": 0.23
+  },
+  "nostage_vs_ours36_w32": {
+   "n": 111,
+   "ours36_w32": 57,
+   "nostage": 52,
+   "p": 0.18
+  },
+  "legacyfilter_vs_ours36_w32": {
+   "n": 111,
+   "ours36_w32": 57,
+   "legacyfilter": 52,
+   "p": 0.18
+  },
+  "e0_vs_ours36_w32": {
+   "n": 105,
+   "ours36_w32": 54,
+   "e0": 51,
+   "p": 0.25
+  },
+  "wmeval36_rotation_error_deg_h10": {
+   "W32": 8.02,
+   "W35": 8.05,
+   "W36_U": 7.15,
+   "W36_G": 7.17
+  }
+ },
+ "decision": "OURS = ours36 (W36-G) as pre-registered: the graph-guided play data enters the deployed model regardless of the dev outcome; W36-G vs W36-U is a tie on dev (96/96 of 208). ours36_w32 is the model ablation on the 360-trial CORE36 subset.",
+ "not_part_of_ours": [
+  "contact feedback inside primitives (not implemented; documented)",
+  "lever/wedge secondary (not attempted)",
+  "teacher arm GB (gate 6% < 50%)"
+ ],
+ "selectors": "not frozen yet (deadline 18:10); will be written into this file under 'selectors' when CROSS_DEV36 labels + wmfeat are in"
+}
