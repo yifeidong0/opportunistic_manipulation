@@ -494,5 +494,39 @@
   "lever/wedge secondary (not attempted)",
   "teacher arm GB (gate 6% < 50%)"
  ],
- "selectors": "not frozen yet (deadline 18:10); will be written into this file under 'selectors' when CROSS_DEV36 labels + wmfeat are in"
+ "selectors": {
+  "frozen_at": "2026-11-11 20:12 CET",
+  "controller": "ours36",
+  "labels": "CROSS_DEV36 records present at 20:12 under ours36: 274 (task, cfg) rows over 66 of 128 tasks (196+ of the 64-group subset plus partial records of the other groups from before the 17:30 cut), 256 with WM features; success 136/274, object loss 47; the label queue was stopped at 20:12 and no later label enters any selector",
+  "models_json_sha256_16": "884550f9e92a9a62",
+  "models_path": "results/phase_3_6/selection/models.json",
+  "held_out_dev_cv": {
+   "task5fold": {
+    "geo": "34/66 auc 0.536",
+    "wm": "28/49 auc 0.729",
+    "wmo": "28/49 auc 0.665",
+    "random": "33/66 auc 0.54",
+    "oracle": "39/66"
+   },
+   "loco": {
+    "geo": "34/66 auc 0.622",
+    "wm": "28/49 auc 0.747",
+    "wmo": "27/49 auc 0.718",
+    "random": "29/66",
+    "oracle": "39/66"
+   }
+  },
+  "fixed36": null,
+  "catfix": {
+   "box": "073-b_lego_duplo:g0",
+   "block": "004_sugar_box:g0",
+   "vehicle_toy": "065-c_cups:g1",
+   "figure_toy": "073-b_lego_duplo:g3",
+   "container": "055_baseball:g2",
+   "bottle": "058_golf_ball:g2"
+  },
+  "hist": "042_adjustable_wrench:g1",
+  "caveat": "fixed36 and catfix are chosen by (success rate, n) over sparse labels (fixed36 rests on 4/4); the sparse support is a limitation of the 12-hour budget, reported as such",
+  "test": "CROSS_TEST36 first 32 groups (250 trials) executed once under ours36, scored by lookup (select36 test); DEPLOY execution dropped (PLAN \u00a75), plan.json produced offline only"
+ }
 }
