@@ -545,7 +545,9 @@ def make_planner(policy, env, u, g, obj, tool, wm, library, planner, rng, mask, 
     if policy == "model":
         cfg["w_library"] = 0.0; cfg["w_chain"] = 0.0
     model = SimOracleModel(env, obj) if mode in ("sim", "oracle") else wm
-    if planner.get("mpc33"):
+    if planner.get("mpc36"):
+        from opportunistic_play.planning.mpc36 import MPC36 as cls
+    elif planner.get("mpc33"):
         from opportunistic_play.planning.mpc33 import MPC33 as cls
     elif planner.get("mpc210"):
         from opportunistic_play.planning.mpc210 import MPC210 as cls

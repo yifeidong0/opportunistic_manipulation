@@ -17,11 +17,23 @@ from opportunistic_play.models.wm28 import GeomWM, GeomNet, N_SCAL, N_OUT, OUT, 
 from opportunistic_play.envs.effectors import FINGER_LO, FINGER_HI
 
 N_SCAL31 = N_SCAL + 9; OUT31 = dict(OUT, gres=(N_OUT, N_OUT + 6)); N_OUT31 = N_OUT + 6; SCALE_GT, SCALE_GTH = 0.002, 0.02; N_FINGER = 36
+BARE_EFFECTOR = "bare"
+
+
+def bare_tool_tables(np_tool=NP_TOOL):
+    """Phase 3.6 bare closed gripper: zero tool-body points (body flag 0 everywhere, so T_GT never moves a point). The last N_FINGER rows are the
+    same finger samples as every tool table; the remaining np_tool - N_FINGER rows (the table must have np_tool rows to stack with the tools) are
+    further deterministic samples of the finger box FINGER_LO/HI, also static in the TCP frame."""
+    rng = np.random.default_rng(0); Pf, Nf = _box_surface(FINGER_LO, FINGER_HI, 6, rng); Pf = np.asarray(Pf)[:N_FINGER]; Nf = np.asarray(Nf)[:N_FINGER]
+    n_x = np_tool - N_FINGER; Px, Nx = _box_surface(FINGER_LO, FINGER_HI, max(1, int(np.ceil(n_x / 6))), np.random.default_rng(1)); Px = np.asarray(Px)[:n_x]; Nx = np.asarray(Nx)[:n_x]
+    return dict(pts=np.concatenate([Px, Pf]).astype(np.float32), nor=np.concatenate([Nx, Nf]).astype(np.float32), curv=np.zeros(np_tool, np.float32), body=np.zeros(np_tool, np.float32))
 
 
 def physical_tool_tables(tool_id, np_tool=NP_TOOL, working=(0.0, 0.3)):
     """Tool surface samples (body frame) + finger samples (TCP frame) for a physically held tool. Deterministic (seed 0) and cached under
     results/phase_3_1/tool_tables/ so that an environment without the simulator (GPU training) can build the same tables."""
+    if tool_id == BARE_EFFECTOR:
+        return bare_tool_tables(np_tool)
     from opportunistic_play.common import REPO
     cf = REPO / "results/phase_3_1/tool_tables" / f"{tool_id.replace(':', '_')}_np{np_tool}_w{working[0]:.2f}-{working[1]:.2f}.npz"
     if cf.exists():
