@@ -1,13 +1,15 @@
 # Phase 3.6 results
 
-Generated 2026-11-11 20:16 CET at commit `e243da48` by `scripts/v36/analyze36.py` from immutable records under `results/phase_3_6/eval/`. Counts with denominators; Wilson 95 % intervals; paired exact McNemar tests on common trials. Pending and partial work is marked; a partial controller is never reported as a full result. OURS = `ours36`; parents for the development ablations: ours36 -> ours36_w32, ours36_u -> ours36, ours36_e0 -> ours36_w32, ours36_e05 -> ours36_w32, ours36_nostage -> ours36_w32, ours36_legacyfilter -> ours36_w32, ours36_rand -> ours36_w32, pddm36 -> a2rk_ref, kpam36 -> a2rk_ref.
+Generated 2026-11-11 23:01 CET at commit `693a7fbf` by `scripts/v36/analyze36.py` from immutable records under `results/phase_3_6/eval/`. Counts with denominators; Wilson 95 % intervals; paired exact McNemar tests on common trials. Pending and partial work is marked; a partial controller is never reported as a full result. OURS = `ours36`; parents for the development ablations: ours36 -> ours36_w32, ours36_u -> ours36, ours36_e0 -> ours36_w32, ours36_e05 -> ours36_w32, ours36_nostage -> ours36_w32, ours36_legacyfilter -> ours36_w32, ours36_rand -> ours36_w32, pddm36 -> a2rk_ref, kpam36 -> a2rk_ref.
 
 ## Status
 
 | set | controller | records | manifest | status |
 |---|---|---|---|---|
-| core | a2rk_ref | 642 | 1029 | partial (642 of 1029) |
-| core | ours36 | 494 | 1029 | partial (494 of 1029) |
+| core | a2rk_ref | 879 | 1029 | partial (879 of 1029) |
+| core | kpam36 | 144 | 1029 | partial (144 of 1029) |
+| core | ours36 | 777 | 1029 | partial (777 of 1029) |
+| core | pddm36 | 13 | 1029 | partial (13 of 1029) |
 | smoke | a2rk_ref | 288 | 288 | final |
 | smoke | ours36 | 288 | 288 | final |
 | smoke | ours36_e0 | 108 | 288 | partial (108 of 288) |
@@ -16,8 +18,8 @@ Generated 2026-11-11 20:16 CET at commit `e243da48` by `scripts/v36/analyze36.py
 | smoke | ours36_u | 214 | 288 | partial (214 of 288) |
 | smoke | ours36_w32 | 288 | 288 | final |
 | cross_dev | ours36 | 281 | 999 | partial (281 of 999) |
-| cross_test | ours36 | 55 | 500 | partial (55 of 500) |
-| factorial | ours36 | 10 | 864 | partial (10 of 864) |
+| cross_test | ours36 | 250 | 500 | partial (250 of 500) |
+| factorial | ours36 | 214 | 864 | partial (214 of 864) |
 | core | all other controllers | 0 | 1029 | pending |
 | smoke | all other controllers | 0 | 288 | pending |
 | cross_dev | all other controllers | 0 | 999 | pending |
@@ -33,10 +35,12 @@ Generated 2026-11-11 20:16 CET at commit `e243da48` by `scripts/v36/analyze36.py
 
 | controller | success | Wilson 95 % CI | invalid starts | objects lost | timeouts (failed, no reason) | workspace stops | unsafe force | mean plan_ms | pending | status |
 |---|---|---|---|---|---|---|---|---|---|---|
-| a2rk_ref | 401/642 = 62.5 % | [58.7, 66.1] | 67 | 112 | 106 | 22 | 1 | 407 | 387 | partial (642 of 1029) |
-| ours36 | 326/494 = 66.0 % | [61.7, 70.0] | 43 | 70 | 96 | 0 | 2 | 440 | 535 | partial (494 of 1029) |
+| a2rk_ref | 560/879 = 63.7 % | [60.5, 66.8] | 91 | 144 | 142 | 32 | 1 | 430 | 150 | partial (879 of 1029) |
+| kpam36 | 54/144 = 37.5 % | [30.0, 45.6] | 14 | 11 | 68 | 11 | 0 | 61 | 885 | partial (144 of 1029) |
+| ours36 | 509/777 = 65.5 % | [62.1, 68.8] | 76 | 109 | 154 | 2 | 3 | 478 | 252 | partial (777 of 1029) |
+| pddm36 | 3/13 = 23.1 % | [8.2, 50.3] | 1 | 0 | 6 | 3 | 1 | 1184 | 1016 | partial (13 of 1029) |
 
-Pending (no records): kpam36, ours36_e0, ours36_e05, ours36_legacyfilter, ours36_nostage, ours36_rand, ours36_u, ours36_w32, pddm36
+Pending (no records): ours36_e0, ours36_e05, ours36_gr, ours36_legacyfilter, ours36_nostage, ours36_rand, ours36_u, ours36_w32
 
 
 **SMOKE36** (manifest 288 trials):
@@ -51,7 +55,7 @@ Pending (no records): kpam36, ours36_e0, ours36_e05, ours36_legacyfilter, ours36
 | ours36_u | 99/214 = 46.3 % | [39.7, 52.9] | 33 | 26 | 84 | 1 | 3 | 373 | 74 | partial (214 of 288) |
 | ours36_w32 | 127/288 = 44.1 % | [38.5, 49.9] | 39 | 37 | 120 | 3 | 0 | 394 | 0 | final |
 
-Pending (no records): kpam36, ours36_e05, ours36_rand, pddm36
+Pending (no records): kpam36, ours36_e05, ours36_gr, ours36_rand, pddm36
 
 
 **CROSS_DEV36** (manifest 999 trials):
@@ -60,16 +64,16 @@ Pending (no records): kpam36, ours36_e05, ours36_rand, pddm36
 |---|---|---|---|---|---|---|---|---|---|---|
 | ours36 | 139/281 = 49.5 % | [43.7, 55.3] | 35 | 49 | 91 | 1 | 0 | 581 | 718 | partial (281 of 999) |
 
-Pending (no records): a2rk_ref, kpam36, ours36_e0, ours36_e05, ours36_legacyfilter, ours36_nostage, ours36_rand, ours36_u, ours36_w32, pddm36
+Pending (no records): a2rk_ref, kpam36, ours36_e0, ours36_e05, ours36_gr, ours36_legacyfilter, ours36_nostage, ours36_rand, ours36_u, ours36_w32, pddm36
 
 
 **CROSS_TEST36** (manifest 500 trials):
 
 | controller | success | Wilson 95 % CI | invalid starts | objects lost | timeouts (failed, no reason) | workspace stops | unsafe force | mean plan_ms | pending | status |
 |---|---|---|---|---|---|---|---|---|---|---|
-| ours36 | 33/55 = 60.0 % | [46.8, 71.9] | 4 | 8 | 14 | 0 | 0 | 535 | 445 | partial (55 of 500) |
+| ours36 | 144/250 = 57.6 % | [51.4, 63.6] | 19 | 34 | 70 | 1 | 0 | 542 | 250 | partial (250 of 500) |
 
-Pending (no records): a2rk_ref, kpam36, ours36_e0, ours36_e05, ours36_legacyfilter, ours36_nostage, ours36_rand, ours36_u, ours36_w32, pddm36
+Pending (no records): a2rk_ref, kpam36, ours36_e0, ours36_e05, ours36_gr, ours36_legacyfilter, ours36_nostage, ours36_rand, ours36_u, ours36_w32, pddm36
 
 
 **DEPLOY36** (manifest 256 trials; deploy counts the records present per controller directory, see section 7 for the per-arm denominators):
@@ -84,182 +88,271 @@ pending (no records)
 
 | controller | success | Wilson 95 % CI | invalid starts | objects lost | timeouts (failed, no reason) | workspace stops | unsafe force | mean plan_ms | pending | status |
 |---|---|---|---|---|---|---|---|---|---|---|
-| ours36 | 8/10 = 80.0 % | [49.0, 94.3] | 0 | 0 | 2 | 0 | 0 | 232 | 854 | partial (10 of 864) |
+| ours36 | 142/214 = 66.4 % | [59.8, 72.3] | 11 | 14 | 57 | 1 | 0 | 498 | 650 | partial (214 of 864) |
 
-Pending (no records): a2rk_ref, kpam36, ours36_e0, ours36_e05, ours36_legacyfilter, ours36_nostage, ours36_rand, ours36_u, ours36_w32, pddm36
+Pending (no records): a2rk_ref, kpam36, ours36_e0, ours36_e05, ours36_gr, ours36_legacyfilter, ours36_nostage, ours36_rand, ours36_u, ours36_w32, pddm36
 
 
 ## 2. CORE36: paired comparisons against the reference (a2rk_ref) on common trials
 
-**Paired ours36 vs a2rk_ref (CORE36, ours36 partial (494 of 1029), 494 common trials):** ours36 326/494 = 66.0 % vs a2rk_ref 310/494 = 62.8 %; Δ +3.2 pp; discordant 37/21; exact McNemar p = 0.048.
+**Paired kpam36 vs a2rk_ref (CORE36, kpam36 partial (144 of 1029), 120 common trials):** kpam36 40/120 = 33.3 % vs a2rk_ref 73/120 = 60.8 %; Δ -27.5 pp; discordant 4/37; exact McNemar p = < 0.001.
+
+| by | level | n | kpam36 | a2rk_ref | Δ pp | discordant A/B | McNemar p |
+|---|---|---|---|---|---|---|---|
+| family/stratum | reorientation/face | 20 | 0/20 = 0.0 % | 6/20 = 30.0 % | -30.0 | 0/6 | 0.031 |
+| family/stratum | reorientation/yaw | 14 | 8/14 = 57.1 % | 10/14 = 71.4 % | -14.3 | 1/3 | 0.625 |
+| family/stratum | repose/face | 21 | 0/21 = 0.0 % | 7/21 = 33.3 % | -33.3 | 0/7 | 0.016 |
+| family/stratum | repose/yaw | 22 | 1/22 = 4.5 % | 12/22 = 54.5 % | -50.0 | 1/12 | 0.003 |
+| family/stratum | reposition/None | 43 | 31/43 = 72.1 % | 38/43 = 88.4 % | -16.3 | 2/9 | 0.065 |
+| constraint | low_block | 14 | 6/14 = 42.9 % | 9/14 = 64.3 % | -21.4 | 0/3 | 0.250 |
+| constraint | low_rail | 4 | 2/4 = 50.0 % | 4/4 = 100.0 % | -50.0 | 0/2 | 0.500 |
+| constraint | low_step | 31 | 11/31 = 35.5 % | 18/31 = 58.1 % | -22.6 | 1/8 | 0.039 |
+| constraint | low_wall | 35 | 11/35 = 31.4 % | 20/35 = 57.1 % | -25.7 | 1/10 | 0.012 |
+| constraint | none | 36 | 10/36 = 27.8 % | 22/36 = 61.1 % | -33.3 | 2/14 | 0.004 |
+| height_mm | 0 | 36 | 10/36 = 27.8 % | 22/36 = 61.1 % | -33.3 | 2/14 | 0.004 |
+| height_mm | 2 | 23 | 10/23 = 43.5 % | 17/23 = 73.9 % | -30.4 | 1/8 | 0.039 |
+| height_mm | 5 | 24 | 7/24 = 29.2 % | 11/24 = 45.8 % | -16.7 | 0/4 | 0.125 |
+| height_mm | 8 | 17 | 8/17 = 47.1 % | 12/17 = 70.6 % | -23.5 | 0/4 | 0.125 |
+| height_mm | 10 | 20 | 5/20 = 25.0 % | 11/20 = 55.0 % | -30.0 | 1/7 | 0.070 |
+| height/min-extent | 0.1-0.3 | 31 | 10/31 = 32.3 % | 18/31 = 58.1 % | -25.8 | 0/8 | 0.008 |
+| height/min-extent | < 0.1 | 84 | 28/84 = 33.3 % | 51/84 = 60.7 % | -27.4 | 4/27 | < 0.001 |
+| height/min-extent | > 0.3 | 5 | 2/5 = 40.0 % | 4/5 = 80.0 % | -40.0 | 0/2 | 0.500 |
+| target category | block | 20 | 6/20 = 30.0 % | 14/20 = 70.0 % | -40.0 | 0/8 | 0.008 |
+| target category | bottle | 5 | 0/5 = 0.0 % | 3/5 = 60.0 % | -60.0 | 0/3 | 0.250 |
+| target category | box | 40 | 14/40 = 35.0 % | 28/40 = 70.0 % | -35.0 | 0/14 | < 0.001 |
+| target category | container | 13 | 3/13 = 23.1 % | 6/13 = 46.2 % | -23.1 | 0/3 | 0.250 |
+| target category | figure_toy | 29 | 16/29 = 55.2 % | 16/29 = 55.2 % | +0.0 | 4/4 | 1.000 |
+| target category | vehicle_toy | 13 | 1/13 = 7.7 % | 6/13 = 46.2 % | -38.5 | 0/5 | 0.062 |
+| tool | 004_sugar_box | 3 | 2/3 = 66.7 % | 3/3 = 100.0 % | -33.3 | 0/1 | 1.000 |
+| tool | 005_tomato_soup_can | 2 | 0/2 = 0.0 % | 0/2 = 0.0 % | +0.0 | 0/0 | 1.000 |
+| tool | 007_tuna_fish_can | 4 | 0/4 = 0.0 % | 3/4 = 75.0 % | -75.0 | 0/3 | 0.250 |
+| tool | 011_banana | 3 | 2/3 = 66.7 % | 3/3 = 100.0 % | -33.3 | 0/1 | 1.000 |
+| tool | 013_apple | 2 | 0/2 = 0.0 % | 2/2 = 100.0 % | -100.0 | 0/2 | 0.500 |
+| tool | 026_sponge | 3 | 0/3 = 0.0 % | 2/3 = 66.7 % | -66.7 | 0/2 | 0.500 |
+| tool | 030_fork | 4 | 2/4 = 50.0 % | 4/4 = 100.0 % | -50.0 | 0/2 | 0.500 |
+| tool | 031_spoon | 1 | 0/1 = 0.0 % | 1/1 = 100.0 % | -100.0 | 0/1 | 1.000 |
+| tool | 032_knife | 15 | 4/15 = 26.7 % | 11/15 = 73.3 % | -46.7 | 0/7 | 0.016 |
+| tool | 037_scissors | 16 | 7/16 = 43.8 % | 7/16 = 43.8 % | +0.0 | 1/1 | 1.000 |
+| tool | 040_large_marker | 6 | 1/6 = 16.7 % | 3/6 = 50.0 % | -33.3 | 0/2 | 0.500 |
+| tool | 042_adjustable_wrench | 1 | 1/1 = 100.0 % | 0/1 = 0.0 % | +100.0 | 1/0 | 1.000 |
+| tool | 043_phillips_screwdriver | 2 | 1/2 = 50.0 % | 1/2 = 50.0 % | +0.0 | 0/0 | 1.000 |
+| tool | 044_flat_screwdriver | 4 | 2/4 = 50.0 % | 3/4 = 75.0 % | -25.0 | 0/1 | 1.000 |
+| tool | 050_medium_clamp | 4 | 1/4 = 25.0 % | 1/4 = 25.0 % | +0.0 | 1/1 | 1.000 |
+| tool | 051_large_clamp | 15 | 9/15 = 60.0 % | 10/15 = 66.7 % | -6.7 | 1/2 | 1.000 |
+| tool | 055_baseball | 16 | 4/16 = 25.0 % | 13/16 = 81.2 % | -56.2 | 0/9 | 0.004 |
+| tool | 056_tennis_ball | 5 | 1/5 = 20.0 % | 1/5 = 20.0 % | +0.0 | 0/0 | 1.000 |
+| tool | 072-b_toy_airplane | 14 | 3/14 = 21.4 % | 5/14 = 35.7 % | -14.3 | 0/2 | 0.500 |
+| cell.fixtures | id | 43 | 18/43 = 41.9 % | 27/43 = 62.8 % | -20.9 | 1/10 | 0.012 |
+| cell.fixtures | none | 36 | 10/36 = 27.8 % | 22/36 = 61.1 % | -33.3 | 2/14 | 0.004 |
+| cell.fixtures | ood | 41 | 12/41 = 29.3 % | 24/41 = 58.5 % | -29.3 | 1/13 | 0.002 |
+| cell.target | test | 77 | 26/77 = 33.8 % | 43/77 = 55.8 % | -22.1 | 4/21 | < 0.001 |
+| cell.target | train | 43 | 14/43 = 32.6 % | 30/43 = 69.8 % | -37.2 | 0/16 | < 0.001 |
+| cell.tool | test | 76 | 27/76 = 35.5 % | 46/76 = 60.5 % | -25.0 | 2/21 | < 0.001 |
+| cell.tool | train | 44 | 13/44 = 29.5 % | 27/44 = 61.4 % | -31.8 | 2/16 | 0.001 |
+
+
+**Paired ours36 vs a2rk_ref (CORE36, ours36 partial (777 of 1029), 777 common trials):** ours36 509/777 = 65.5 % vs a2rk_ref 493/777 = 63.4 %; Δ +2.1 pp; discordant 56/40; exact McNemar p = 0.125.
 
 | by | level | n | ours36 | a2rk_ref | Δ pp | discordant A/B | McNemar p |
 |---|---|---|---|---|---|---|---|
-| family/stratum | reorientation/face | 81 | 22/81 = 27.2 % | 26/81 = 32.1 % | -4.9 | 2/6 | 0.289 |
-| family/stratum | reorientation/yaw | 82 | 71/82 = 86.6 % | 68/82 = 82.9 % | +3.7 | 5/2 | 0.453 |
-| family/stratum | repose/face | 75 | 20/75 = 26.7 % | 16/75 = 21.3 % | +5.3 | 5/1 | 0.219 |
-| family/stratum | repose/yaw | 89 | 51/89 = 57.3 % | 46/89 = 51.7 % | +5.6 | 14/9 | 0.405 |
-| family/stratum | reposition/None | 167 | 162/167 = 97.0 % | 154/167 = 92.2 % | +4.8 | 11/3 | 0.057 |
-| constraint | low_block | 58 | 37/58 = 63.8 % | 36/58 = 62.1 % | +1.7 | 3/2 | 1.000 |
-| constraint | low_rail | 25 | 16/25 = 64.0 % | 16/25 = 64.0 % | +0.0 | 0/0 | 1.000 |
-| constraint | low_step | 116 | 80/116 = 69.0 % | 73/116 = 62.9 % | +6.0 | 13/6 | 0.167 |
-| constraint | low_wall | 136 | 87/136 = 64.0 % | 84/136 = 61.8 % | +2.2 | 10/7 | 0.629 |
-| constraint | none | 159 | 106/159 = 66.7 % | 101/159 = 63.5 % | +3.1 | 11/6 | 0.332 |
-| height_mm | 0 | 159 | 106/159 = 66.7 % | 101/159 = 63.5 % | +3.1 | 11/6 | 0.332 |
-| height_mm | 2 | 96 | 75/96 = 78.1 % | 71/96 = 74.0 % | +4.2 | 9/5 | 0.424 |
-| height_mm | 5 | 83 | 39/83 = 47.0 % | 40/83 = 48.2 % | -1.2 | 3/4 | 1.000 |
-| height_mm | 8 | 83 | 65/83 = 78.3 % | 57/83 = 68.7 % | +9.6 | 12/4 | 0.077 |
-| height_mm | 10 | 73 | 41/73 = 56.2 % | 41/73 = 56.2 % | +0.0 | 2/2 | 1.000 |
-| height/min-extent | 0.1-0.3 | 147 | 96/147 = 65.3 % | 89/147 = 60.5 % | +4.8 | 12/5 | 0.143 |
-| height/min-extent | < 0.1 | 334 | 220/334 = 65.9 % | 211/334 = 63.2 % | +2.7 | 25/16 | 0.211 |
-| height/min-extent | > 0.3 | 13 | 10/13 = 76.9 % | 10/13 = 76.9 % | +0.0 | 0/0 | 1.000 |
-| target category | block | 73 | 49/73 = 67.1 % | 46/73 = 63.0 % | +4.1 | 6/3 | 0.508 |
-| target category | bottle | 29 | 17/29 = 58.6 % | 16/29 = 55.2 % | +3.4 | 2/1 | 1.000 |
-| target category | box | 154 | 99/154 = 64.3 % | 93/154 = 60.4 % | +3.9 | 12/6 | 0.238 |
-| target category | container | 49 | 32/49 = 65.3 % | 28/49 = 57.1 % | +8.2 | 7/3 | 0.344 |
-| target category | figure_toy | 124 | 82/124 = 66.1 % | 79/124 = 63.7 % | +2.4 | 6/3 | 0.508 |
-| target category | vehicle_toy | 65 | 47/65 = 72.3 % | 48/65 = 73.8 % | -1.5 | 4/5 | 1.000 |
-| tool | 004_sugar_box | 17 | 13/17 = 76.5 % | 12/17 = 70.6 % | +5.9 | 1/0 | 1.000 |
-| tool | 005_tomato_soup_can | 12 | 4/12 = 33.3 % | 4/12 = 33.3 % | +0.0 | 0/0 | 1.000 |
-| tool | 007_tuna_fish_can | 17 | 13/17 = 76.5 % | 13/17 = 76.5 % | +0.0 | 1/1 | 1.000 |
-| tool | 011_banana | 19 | 10/19 = 52.6 % | 12/19 = 63.2 % | -10.5 | 0/2 | 0.500 |
-| tool | 013_apple | 10 | 5/10 = 50.0 % | 6/10 = 60.0 % | -10.0 | 0/1 | 1.000 |
-| tool | 026_sponge | 20 | 13/20 = 65.0 % | 12/20 = 60.0 % | +5.0 | 2/1 | 1.000 |
-| tool | 030_fork | 17 | 14/17 = 82.4 % | 15/17 = 88.2 % | -5.9 | 0/1 | 1.000 |
-| tool | 031_spoon | 13 | 9/13 = 69.2 % | 10/13 = 76.9 % | -7.7 | 0/1 | 1.000 |
-| tool | 032_knife | 56 | 40/56 = 71.4 % | 37/56 = 66.1 % | +5.4 | 6/3 | 0.508 |
-| tool | 037_scissors | 51 | 36/51 = 70.6 % | 36/51 = 70.6 % | +0.0 | 3/3 | 1.000 |
-| tool | 040_large_marker | 17 | 11/17 = 64.7 % | 10/17 = 58.8 % | +5.9 | 2/1 | 1.000 |
-| tool | 042_adjustable_wrench | 23 | 14/23 = 60.9 % | 13/23 = 56.5 % | +4.3 | 1/0 | 1.000 |
-| tool | 043_phillips_screwdriver | 20 | 11/20 = 55.0 % | 11/20 = 55.0 % | +0.0 | 1/1 | 1.000 |
-| tool | 044_flat_screwdriver | 10 | 9/10 = 90.0 % | 8/10 = 80.0 % | +10.0 | 1/0 | 1.000 |
-| tool | 050_medium_clamp | 22 | 14/22 = 63.6 % | 14/22 = 63.6 % | +0.0 | 1/1 | 1.000 |
-| tool | 051_large_clamp | 44 | 29/44 = 65.9 % | 26/44 = 59.1 % | +6.8 | 5/2 | 0.453 |
-| tool | 055_baseball | 40 | 31/40 = 77.5 % | 25/40 = 62.5 % | +15.0 | 6/0 | 0.031 |
-| tool | 056_tennis_ball | 16 | 10/16 = 62.5 % | 9/16 = 56.2 % | +6.2 | 1/0 | 1.000 |
-| tool | 065-a_cups | 16 | 12/16 = 75.0 % | 12/16 = 75.0 % | +0.0 | 0/0 | 1.000 |
-| tool | 072-b_toy_airplane | 54 | 28/54 = 51.9 % | 25/54 = 46.3 % | +5.6 | 6/3 | 0.508 |
-| cell.fixtures | id | 168 | 107/168 = 63.7 % | 105/168 = 62.5 % | +1.2 | 12/10 | 0.832 |
-| cell.fixtures | none | 159 | 106/159 = 66.7 % | 101/159 = 63.5 % | +3.1 | 11/6 | 0.332 |
-| cell.fixtures | ood | 167 | 113/167 = 67.7 % | 104/167 = 62.3 % | +5.4 | 14/5 | 0.064 |
-| cell.target | test | 245 | 159/245 = 64.9 % | 147/245 = 60.0 % | +4.9 | 20/8 | 0.036 |
-| cell.target | train | 249 | 167/249 = 67.1 % | 163/249 = 65.5 % | +1.6 | 17/13 | 0.585 |
-| cell.tool | test | 245 | 164/245 = 66.9 % | 149/245 = 60.8 % | +6.1 | 26/11 | 0.020 |
-| cell.tool | train | 249 | 162/249 = 65.1 % | 161/249 = 64.7 % | +0.4 | 11/10 | 1.000 |
+| family/stratum | reorientation/face | 117 | 27/117 = 23.1 % | 31/117 = 26.5 % | -3.4 | 6/10 | 0.454 |
+| family/stratum | reorientation/yaw | 134 | 116/134 = 86.6 % | 112/134 = 83.6 % | +3.0 | 10/6 | 0.454 |
+| family/stratum | repose/face | 124 | 30/124 = 24.2 % | 29/124 = 23.4 % | +0.8 | 7/6 | 1.000 |
+| family/stratum | repose/yaw | 138 | 81/138 = 58.7 % | 76/138 = 55.1 % | +3.6 | 19/14 | 0.487 |
+| family/stratum | reposition/None | 264 | 255/264 = 96.6 % | 245/264 = 92.8 % | +3.8 | 14/4 | 0.031 |
+| constraint | low_block | 102 | 68/102 = 66.7 % | 67/102 = 65.7 % | +1.0 | 6/5 | 1.000 |
+| constraint | low_rail | 40 | 27/40 = 67.5 % | 25/40 = 62.5 % | +5.0 | 2/0 | 0.500 |
+| constraint | low_step | 177 | 120/177 = 67.8 % | 112/177 = 63.3 % | +4.5 | 18/10 | 0.185 |
+| constraint | low_wall | 205 | 131/205 = 63.9 % | 130/205 = 63.4 % | +0.5 | 13/12 | 1.000 |
+| constraint | none | 253 | 163/253 = 64.4 % | 159/253 = 62.8 % | +1.6 | 17/13 | 0.585 |
+| height_mm | 0 | 253 | 163/253 = 64.4 % | 159/253 = 62.8 % | +1.6 | 17/13 | 0.585 |
+| height_mm | 2 | 149 | 118/149 = 79.2 % | 116/149 = 77.9 % | +1.3 | 12/10 | 0.832 |
+| height_mm | 5 | 134 | 65/134 = 48.5 % | 63/134 = 47.0 % | +1.5 | 10/8 | 0.815 |
+| height_mm | 8 | 129 | 103/129 = 79.8 % | 95/129 = 73.6 % | +6.2 | 14/6 | 0.115 |
+| height_mm | 10 | 112 | 60/112 = 53.6 % | 60/112 = 53.6 % | +0.0 | 3/3 | 1.000 |
+| height/min-extent | 0.1-0.3 | 229 | 155/229 = 67.7 % | 142/229 = 62.0 % | +5.7 | 19/6 | 0.015 |
+| height/min-extent | < 0.1 | 530 | 342/530 = 64.5 % | 339/530 = 64.0 % | +0.6 | 37/34 | 0.813 |
+| height/min-extent | > 0.3 | 18 | 12/18 = 66.7 % | 12/18 = 66.7 % | +0.0 | 0/0 | 1.000 |
+| target category | block | 130 | 83/130 = 63.8 % | 83/130 = 63.8 % | +0.0 | 8/8 | 1.000 |
+| target category | bottle | 46 | 32/46 = 69.6 % | 28/46 = 60.9 % | +8.7 | 6/2 | 0.289 |
+| target category | box | 224 | 145/224 = 64.7 % | 138/224 = 61.6 % | +3.1 | 19/12 | 0.281 |
+| target category | container | 72 | 48/72 = 66.7 % | 43/72 = 59.7 % | +6.9 | 8/3 | 0.227 |
+| target category | figure_toy | 194 | 120/194 = 61.9 % | 119/194 = 61.3 % | +0.5 | 7/6 | 1.000 |
+| target category | vehicle_toy | 111 | 81/111 = 73.0 % | 82/111 = 73.9 % | -0.9 | 8/9 | 1.000 |
+| tool | 004_sugar_box | 25 | 19/25 = 76.0 % | 18/25 = 72.0 % | +4.0 | 1/0 | 1.000 |
+| tool | 005_tomato_soup_can | 24 | 7/24 = 29.2 % | 8/24 = 33.3 % | -4.2 | 0/1 | 1.000 |
+| tool | 007_tuna_fish_can | 27 | 17/27 = 63.0 % | 17/27 = 63.0 % | +0.0 | 1/1 | 1.000 |
+| tool | 011_banana | 29 | 16/29 = 55.2 % | 17/29 = 58.6 % | -3.4 | 1/2 | 1.000 |
+| tool | 013_apple | 22 | 11/22 = 50.0 % | 13/22 = 59.1 % | -9.1 | 0/2 | 0.500 |
+| tool | 026_sponge | 25 | 15/25 = 60.0 % | 15/25 = 60.0 % | +0.0 | 2/2 | 1.000 |
+| tool | 030_fork | 27 | 20/27 = 74.1 % | 21/27 = 77.8 % | -3.7 | 1/2 | 1.000 |
+| tool | 031_spoon | 23 | 18/23 = 78.3 % | 18/23 = 78.3 % | +0.0 | 1/1 | 1.000 |
+| tool | 032_knife | 86 | 61/86 = 70.9 % | 58/86 = 67.4 % | +3.5 | 9/6 | 0.607 |
+| tool | 037_scissors | 85 | 61/85 = 71.8 % | 59/85 = 69.4 % | +2.4 | 6/4 | 0.754 |
+| tool | 040_large_marker | 26 | 19/26 = 73.1 % | 16/26 = 61.5 % | +11.5 | 4/1 | 0.375 |
+| tool | 042_adjustable_wrench | 31 | 20/31 = 64.5 % | 18/31 = 58.1 % | +6.5 | 3/1 | 0.625 |
+| tool | 043_phillips_screwdriver | 28 | 14/28 = 50.0 % | 13/28 = 46.4 % | +3.6 | 2/1 | 1.000 |
+| tool | 044_flat_screwdriver | 21 | 15/21 = 71.4 % | 17/21 = 81.0 % | -9.5 | 1/3 | 0.625 |
+| tool | 050_medium_clamp | 30 | 18/30 = 60.0 % | 18/30 = 60.0 % | +0.0 | 2/2 | 1.000 |
+| tool | 051_large_clamp | 75 | 47/75 = 62.7 % | 48/75 = 64.0 % | -1.3 | 5/6 | 1.000 |
+| tool | 055_baseball | 73 | 57/73 = 78.1 % | 51/73 = 69.9 % | +8.2 | 8/2 | 0.109 |
+| tool | 056_tennis_ball | 26 | 15/26 = 57.7 % | 13/26 = 50.0 % | +7.7 | 2/0 | 0.500 |
+| tool | 065-a_cups | 22 | 18/22 = 81.8 % | 18/22 = 81.8 % | +0.0 | 0/0 | 1.000 |
+| tool | 072-b_toy_airplane | 72 | 41/72 = 56.9 % | 37/72 = 51.4 % | +5.6 | 7/3 | 0.344 |
+| cell.fixtures | id | 259 | 164/259 = 63.3 % | 162/259 = 62.5 % | +0.8 | 18/16 | 0.864 |
+| cell.fixtures | none | 253 | 163/253 = 64.4 % | 159/253 = 62.8 % | +1.6 | 17/13 | 0.585 |
+| cell.fixtures | ood | 265 | 182/265 = 68.7 % | 172/265 = 64.9 % | +3.8 | 21/11 | 0.110 |
+| cell.target | test | 387 | 253/387 = 65.4 % | 239/387 = 61.8 % | +3.6 | 28/14 | 0.044 |
+| cell.target | train | 390 | 256/390 = 65.6 % | 254/390 = 65.1 % | +0.5 | 28/26 | 0.892 |
+| cell.tool | test | 391 | 267/391 = 68.3 % | 253/391 = 64.7 % | +3.6 | 35/21 | 0.081 |
+| cell.tool | train | 386 | 242/386 = 62.7 % | 240/386 = 62.2 % | +0.5 | 21/19 | 0.875 |
 
 
-**a2rk_ref alone on CORE36 (partial (642 of 1029)):**
+**Paired pddm36 vs a2rk_ref (CORE36, pddm36 partial (13 of 1029), 12 common trials):** pddm36 3/12 = 25.0 % vs a2rk_ref 9/12 = 75.0 %; Δ -50.0 pp; discordant 0/6; exact McNemar p = 0.031.
+
+| by | level | n | pddm36 | a2rk_ref | Δ pp | discordant A/B | McNemar p |
+|---|---|---|---|---|---|---|---|
+| family/stratum | reorientation/face | 1 | 0/1 = 0.0 % | 1/1 = 100.0 % | -100.0 | 0/1 | 1.000 |
+| family/stratum | reorientation/yaw | 2 | 0/2 = 0.0 % | 2/2 = 100.0 % | -100.0 | 0/2 | 0.500 |
+| family/stratum | repose/yaw | 4 | 0/4 = 0.0 % | 1/4 = 25.0 % | -25.0 | 0/1 | 1.000 |
+| family/stratum | reposition/None | 5 | 3/5 = 60.0 % | 5/5 = 100.0 % | -40.0 | 0/2 | 0.500 |
+| constraint | low_rail | 1 | 0/1 = 0.0 % | 1/1 = 100.0 % | -100.0 | 0/1 | 1.000 |
+| constraint | low_step | 8 | 3/8 = 37.5 % | 5/8 = 62.5 % | -25.0 | 0/2 | 0.500 |
+| constraint | low_wall | 3 | 0/3 = 0.0 % | 3/3 = 100.0 % | -100.0 | 0/3 | 0.250 |
+| height_mm | 2 | 5 | 2/5 = 40.0 % | 4/5 = 80.0 % | -40.0 | 0/2 | 0.500 |
+| height_mm | 5 | 1 | 0/1 = 0.0 % | 1/1 = 100.0 % | -100.0 | 0/1 | 1.000 |
+| height_mm | 8 | 5 | 1/5 = 20.0 % | 3/5 = 60.0 % | -40.0 | 0/2 | 0.500 |
+| height_mm | 10 | 1 | 0/1 = 0.0 % | 1/1 = 100.0 % | -100.0 | 0/1 | 1.000 |
+| height/min-extent | 0.1-0.3 | 4 | 0/4 = 0.0 % | 2/4 = 50.0 % | -50.0 | 0/2 | 0.500 |
+| height/min-extent | < 0.1 | 8 | 3/8 = 37.5 % | 7/8 = 87.5 % | -50.0 | 0/4 | 0.125 |
+| target category | block | 1 | 1/1 = 100.0 % | 1/1 = 100.0 % | +0.0 | 0/0 | 1.000 |
+| target category | bottle | 1 | 0/1 = 0.0 % | 0/1 = 0.0 % | +0.0 | 0/0 | 1.000 |
+| target category | box | 5 | 0/5 = 0.0 % | 4/5 = 80.0 % | -80.0 | 0/4 | 0.125 |
+| target category | container | 1 | 0/1 = 0.0 % | 1/1 = 100.0 % | -100.0 | 0/1 | 1.000 |
+| target category | figure_toy | 3 | 2/3 = 66.7 % | 3/3 = 100.0 % | -33.3 | 0/1 | 1.000 |
+| target category | vehicle_toy | 1 | 0/1 = 0.0 % | 0/1 = 0.0 % | +0.0 | 0/0 | 1.000 |
+| tool | 032_knife | 1 | 0/1 = 0.0 % | 1/1 = 100.0 % | -100.0 | 0/1 | 1.000 |
+| tool | 037_scissors | 2 | 2/2 = 100.0 % | 2/2 = 100.0 % | +0.0 | 0/0 | 1.000 |
+| tool | 051_large_clamp | 1 | 0/1 = 0.0 % | 0/1 = 0.0 % | +0.0 | 0/0 | 1.000 |
+| tool | 055_baseball | 4 | 0/4 = 0.0 % | 4/4 = 100.0 % | -100.0 | 0/4 | 0.125 |
+| tool | 072-b_toy_airplane | 4 | 1/4 = 25.0 % | 2/4 = 50.0 % | -25.0 | 0/1 | 1.000 |
+| cell.fixtures | id | 12 | 3/12 = 25.0 % | 9/12 = 75.0 % | -50.0 | 0/6 | 0.031 |
+| cell.target | test | 12 | 3/12 = 25.0 % | 9/12 = 75.0 % | -50.0 | 0/6 | 0.031 |
+| cell.tool | test | 12 | 3/12 = 25.0 % | 9/12 = 75.0 % | -50.0 | 0/6 | 0.031 |
+
+
+**a2rk_ref alone on CORE36 (partial (879 of 1029)):**
 
 | by | level | a2rk_ref success | 95 % CI |
 |---|---|---|---|
-| family/stratum | reorientation/face | 30/106 = 28.3 % | [20.6, 37.5] |
-| family/stratum | reorientation/yaw | 91/107 = 85.0 % | [77.1, 90.6] |
-| family/stratum | repose/face | 21/101 = 20.8 % | [14.0, 29.7] |
-| family/stratum | repose/yaw | 58/111 = 52.3 % | [43.0, 61.3] |
-| family/stratum | reposition/None | 201/217 = 92.6 % | [88.4, 95.4] |
-| constraint | low_block | 52/79 = 65.8 % | [54.8, 75.3] |
-| constraint | low_rail | 20/32 = 62.5 % | [45.3, 77.1] |
-| constraint | low_step | 93/151 = 61.6 % | [53.6, 69.0] |
-| constraint | low_wall | 107/172 = 62.2 % | [54.8, 69.1] |
-| constraint | none | 129/208 = 62.0 % | [55.3, 68.3] |
-| height_mm | 0 | 129/208 = 62.0 % | [55.3, 68.3] |
-| height_mm | 2 | 93/122 = 76.2 % | [67.9, 82.9] |
-| height_mm | 5 | 53/113 = 46.9 % | [38.0, 56.1] |
-| height_mm | 8 | 74/102 = 72.5 % | [63.2, 80.3] |
-| height_mm | 10 | 52/97 = 53.6 % | [43.7, 63.2] |
-| height/min-extent | 0.1-0.3 | 117/188 = 62.2 % | [55.1, 68.9] |
-| height/min-extent | < 0.1 | 273/438 = 62.3 % | [57.7, 66.7] |
-| height/min-extent | > 0.3 | 11/16 = 68.8 % | [44.4, 85.8] |
-| target category | block | 65/100 = 65.0 % | [55.3, 73.6] |
-| target category | bottle | 22/37 = 59.5 % | [43.5, 73.7] |
-| target category | box | 115/189 = 60.8 % | [53.7, 67.5] |
-| target category | container | 35/62 = 56.5 % | [44.1, 68.1] |
-| target category | figure_toy | 99/163 = 60.7 % | [53.1, 67.9] |
-| target category | vehicle_toy | 65/91 = 71.4 % | [61.4, 79.7] |
-| tool | 004_sugar_box | 15/22 = 68.2 % | [47.3, 83.6] |
-| tool | 005_tomato_soup_can | 7/18 = 38.9 % | [20.3, 61.4] |
-| tool | 007_tuna_fish_can | 17/23 = 73.9 % | [53.5, 87.5] |
-| tool | 011_banana | 15/24 = 62.5 % | [42.7, 78.8] |
-| tool | 013_apple | 10/16 = 62.5 % | [38.6, 81.5] |
-| tool | 026_sponge | 15/25 = 60.0 % | [40.7, 76.6] |
-| tool | 030_fork | 17/22 = 77.3 % | [56.6, 89.9] |
-| tool | 031_spoon | 12/17 = 70.6 % | [46.9, 86.7] |
-| tool | 032_knife | 47/71 = 66.2 % | [54.6, 76.1] |
-| tool | 037_scissors | 48/69 = 69.6 % | [57.9, 79.2] |
-| tool | 040_large_marker | 12/21 = 57.1 % | [36.5, 75.5] |
-| tool | 042_adjustable_wrench | 15/26 = 57.7 % | [38.9, 74.5] |
-| tool | 043_phillips_screwdriver | 12/25 = 48.0 % | [30.0, 66.5] |
-| tool | 044_flat_screwdriver | 11/14 = 78.6 % | [52.4, 92.4] |
-| tool | 050_medium_clamp | 14/25 = 56.0 % | [37.1, 73.3] |
-| tool | 051_large_clamp | 39/63 = 61.9 % | [49.6, 72.9] |
-| tool | 055_baseball | 38/57 = 66.7 % | [53.7, 77.5] |
-| tool | 056_tennis_ball | 11/21 = 52.4 % | [32.4, 71.7] |
-| tool | 065-a_cups | 17/21 = 81.0 % | [60.0, 92.3] |
-| tool | 072-b_toy_airplane | 29/62 = 46.8 % | [34.9, 59.0] |
-| cell.fixtures | id | 133/216 = 61.6 % | [54.9, 67.8] |
-| cell.fixtures | none | 129/208 = 62.0 % | [55.3, 68.3] |
-| cell.fixtures | ood | 139/218 = 63.8 % | [57.2, 69.9] |
-| cell.target | test | 197/324 = 60.8 % | [55.4, 66.0] |
-| cell.target | train | 204/318 = 64.2 % | [58.7, 69.2] |
-| cell.tool | test | 201/322 = 62.4 % | [57.0, 67.5] |
-| cell.tool | train | 200/320 = 62.5 % | [57.1, 67.6] |
+| family/stratum | reorientation/face | 33/129 = 25.6 % | [18.8, 33.7] |
+| family/stratum | reorientation/yaw | 131/156 = 84.0 % | [77.4, 88.9] |
+| family/stratum | repose/face | 31/136 = 22.8 % | [16.5, 30.5] |
+| family/stratum | repose/yaw | 87/157 = 55.4 % | [47.6, 63.0] |
+| family/stratum | reposition/None | 278/301 = 92.4 % | [88.8, 94.9] |
+| constraint | low_block | 72/113 = 63.7 % | [54.5, 72.0] |
+| constraint | low_rail | 30/47 = 63.8 % | [49.5, 76.0] |
+| constraint | low_step | 126/198 = 63.6 % | [56.7, 70.0] |
+| constraint | low_wall | 148/233 = 63.5 % | [57.2, 69.4] |
+| constraint | none | 184/288 = 63.9 % | [58.2, 69.2] |
+| height_mm | 0 | 184/288 = 63.9 % | [58.2, 69.2] |
+| height_mm | 2 | 129/168 = 76.8 % | [69.8, 82.5] |
+| height_mm | 5 | 74/154 = 48.1 % | [40.3, 55.9] |
+| height_mm | 8 | 108/145 = 74.5 % | [66.8, 80.9] |
+| height_mm | 10 | 65/124 = 52.4 % | [43.7, 61.0] |
+| height/min-extent | 0.1-0.3 | 161/259 = 62.2 % | [56.1, 67.9] |
+| height/min-extent | < 0.1 | 385/599 = 64.3 % | [60.4, 68.0] |
+| height/min-extent | > 0.3 | 14/21 = 66.7 % | [45.4, 82.8] |
+| target category | block | 99/153 = 64.7 % | [56.9, 71.8] |
+| target category | bottle | 31/49 = 63.3 % | [49.3, 75.3] |
+| target category | box | 152/251 = 60.6 % | [54.4, 66.4] |
+| target category | container | 53/83 = 63.9 % | [53.1, 73.4] |
+| target category | figure_toy | 133/214 = 62.1 % | [55.5, 68.4] |
+| target category | vehicle_toy | 92/129 = 71.3 % | [63.0, 78.4] |
+| tool | 004_sugar_box | 20/28 = 71.4 % | [52.9, 84.7] |
+| tool | 005_tomato_soup_can | 9/28 = 32.1 % | [17.9, 50.7] |
+| tool | 007_tuna_fish_can | 19/31 = 61.3 % | [43.8, 76.3] |
+| tool | 011_banana | 22/35 = 62.9 % | [46.3, 76.8] |
+| tool | 013_apple | 16/26 = 61.5 % | [42.5, 77.6] |
+| tool | 026_sponge | 18/29 = 62.1 % | [44.0, 77.3] |
+| tool | 030_fork | 22/29 = 75.9 % | [57.9, 87.8] |
+| tool | 031_spoon | 20/26 = 76.9 % | [57.9, 89.0] |
+| tool | 032_knife | 65/97 = 67.0 % | [57.2, 75.6] |
+| tool | 037_scissors | 65/97 = 67.0 % | [57.2, 75.6] |
+| tool | 040_large_marker | 16/27 = 59.3 % | [40.7, 75.5] |
+| tool | 042_adjustable_wrench | 18/31 = 58.1 % | [40.8, 73.6] |
+| tool | 043_phillips_screwdriver | 14/30 = 46.7 % | [30.2, 63.9] |
+| tool | 044_flat_screwdriver | 20/24 = 83.3 % | [64.1, 93.3] |
+| tool | 050_medium_clamp | 20/33 = 60.6 % | [43.7, 75.3] |
+| tool | 051_large_clamp | 54/83 = 65.1 % | [54.3, 74.4] |
+| tool | 055_baseball | 63/90 = 70.0 % | [59.9, 78.5] |
+| tool | 056_tennis_ball | 15/29 = 51.7 % | [34.4, 68.6] |
+| tool | 065-a_cups | 19/23 = 82.6 % | [62.9, 93.0] |
+| tool | 072-b_toy_airplane | 45/83 = 54.2 % | [43.5, 64.5] |
+| cell.fixtures | id | 182/289 = 63.0 % | [57.3, 68.3] |
+| cell.fixtures | none | 184/288 = 63.9 % | [58.2, 69.2] |
+| cell.fixtures | ood | 194/302 = 64.2 % | [58.7, 69.4] |
+| cell.target | test | 273/435 = 62.8 % | [58.1, 67.2] |
+| cell.target | train | 287/444 = 64.6 % | [60.1, 68.9] |
+| cell.tool | test | 292/450 = 64.9 % | [60.4, 69.2] |
+| cell.tool | train | 268/429 = 62.5 % | [57.8, 66.9] |
 
 
-**ours36 alone on CORE36 (partial (494 of 1029)):**
+**ours36 alone on CORE36 (partial (777 of 1029)):**
 
 | by | level | ours36 success | 95 % CI |
 |---|---|---|---|
-| family/stratum | reorientation/face | 22/81 = 27.2 % | [18.7, 37.7] |
-| family/stratum | reorientation/yaw | 71/82 = 86.6 % | [77.6, 92.3] |
-| family/stratum | repose/face | 20/75 = 26.7 % | [18.0, 37.6] |
-| family/stratum | repose/yaw | 51/89 = 57.3 % | [46.9, 67.1] |
-| family/stratum | reposition/None | 162/167 = 97.0 % | [93.2, 98.7] |
-| constraint | low_block | 37/58 = 63.8 % | [50.9, 74.9] |
-| constraint | low_rail | 16/25 = 64.0 % | [44.5, 79.8] |
-| constraint | low_step | 80/116 = 69.0 % | [60.1, 76.7] |
-| constraint | low_wall | 87/136 = 64.0 % | [55.6, 71.6] |
-| constraint | none | 106/159 = 66.7 % | [59.0, 73.5] |
-| height_mm | 0 | 106/159 = 66.7 % | [59.0, 73.5] |
-| height_mm | 2 | 75/96 = 78.1 % | [68.9, 85.2] |
-| height_mm | 5 | 39/83 = 47.0 % | [36.6, 57.6] |
-| height_mm | 8 | 65/83 = 78.3 % | [68.3, 85.8] |
-| height_mm | 10 | 41/73 = 56.2 % | [44.8, 67.0] |
-| height/min-extent | 0.1-0.3 | 96/147 = 65.3 % | [57.3, 72.5] |
-| height/min-extent | < 0.1 | 220/334 = 65.9 % | [60.6, 70.7] |
-| height/min-extent | > 0.3 | 10/13 = 76.9 % | [49.7, 91.8] |
-| target category | block | 49/73 = 67.1 % | [55.7, 76.8] |
-| target category | bottle | 17/29 = 58.6 % | [40.7, 74.5] |
-| target category | box | 99/154 = 64.3 % | [56.5, 71.4] |
-| target category | container | 32/49 = 65.3 % | [51.3, 77.1] |
-| target category | figure_toy | 82/124 = 66.1 % | [57.4, 73.9] |
-| target category | vehicle_toy | 47/65 = 72.3 % | [60.4, 81.7] |
-| tool | 004_sugar_box | 13/17 = 76.5 % | [52.7, 90.4] |
-| tool | 005_tomato_soup_can | 4/12 = 33.3 % | [13.8, 60.9] |
-| tool | 007_tuna_fish_can | 13/17 = 76.5 % | [52.7, 90.4] |
-| tool | 011_banana | 10/19 = 52.6 % | [31.7, 72.7] |
-| tool | 013_apple | 5/10 = 50.0 % | [23.7, 76.3] |
-| tool | 026_sponge | 13/20 = 65.0 % | [43.3, 81.9] |
-| tool | 030_fork | 14/17 = 82.4 % | [59.0, 93.8] |
-| tool | 031_spoon | 9/13 = 69.2 % | [42.4, 87.3] |
-| tool | 032_knife | 40/56 = 71.4 % | [58.5, 81.6] |
-| tool | 037_scissors | 36/51 = 70.6 % | [57.0, 81.3] |
-| tool | 040_large_marker | 11/17 = 64.7 % | [41.3, 82.7] |
-| tool | 042_adjustable_wrench | 14/23 = 60.9 % | [40.8, 77.8] |
-| tool | 043_phillips_screwdriver | 11/20 = 55.0 % | [34.2, 74.2] |
-| tool | 044_flat_screwdriver | 9/10 = 90.0 % | [59.6, 98.2] |
-| tool | 050_medium_clamp | 14/22 = 63.6 % | [43.0, 80.3] |
-| tool | 051_large_clamp | 29/44 = 65.9 % | [51.1, 78.1] |
-| tool | 055_baseball | 31/40 = 77.5 % | [62.5, 87.7] |
-| tool | 056_tennis_ball | 10/16 = 62.5 % | [38.6, 81.5] |
-| tool | 065-a_cups | 12/16 = 75.0 % | [50.5, 89.8] |
-| tool | 072-b_toy_airplane | 28/54 = 51.9 % | [38.9, 64.6] |
-| cell.fixtures | id | 107/168 = 63.7 % | [56.2, 70.6] |
-| cell.fixtures | none | 106/159 = 66.7 % | [59.0, 73.5] |
-| cell.fixtures | ood | 113/167 = 67.7 % | [60.2, 74.3] |
-| cell.target | test | 159/245 = 64.9 % | [58.7, 70.6] |
-| cell.target | train | 167/249 = 67.1 % | [61.0, 72.6] |
-| cell.tool | test | 164/245 = 66.9 % | [60.8, 72.5] |
-| cell.tool | train | 162/249 = 65.1 % | [59.0, 70.7] |
+| family/stratum | reorientation/face | 27/117 = 23.1 % | [16.4, 31.5] |
+| family/stratum | reorientation/yaw | 116/134 = 86.6 % | [79.8, 91.3] |
+| family/stratum | repose/face | 30/124 = 24.2 % | [17.5, 32.4] |
+| family/stratum | repose/yaw | 81/138 = 58.7 % | [50.4, 66.6] |
+| family/stratum | reposition/None | 255/264 = 96.6 % | [93.6, 98.2] |
+| constraint | low_block | 68/102 = 66.7 % | [57.1, 75.1] |
+| constraint | low_rail | 27/40 = 67.5 % | [52.0, 79.9] |
+| constraint | low_step | 120/177 = 67.8 % | [60.6, 74.2] |
+| constraint | low_wall | 131/205 = 63.9 % | [57.1, 70.2] |
+| constraint | none | 163/253 = 64.4 % | [58.4, 70.1] |
+| height_mm | 0 | 163/253 = 64.4 % | [58.4, 70.1] |
+| height_mm | 2 | 118/149 = 79.2 % | [72.0, 84.9] |
+| height_mm | 5 | 65/134 = 48.5 % | [40.2, 56.9] |
+| height_mm | 8 | 103/129 = 79.8 % | [72.1, 85.9] |
+| height_mm | 10 | 60/112 = 53.6 % | [44.4, 62.5] |
+| height/min-extent | 0.1-0.3 | 155/229 = 67.7 % | [61.4, 73.4] |
+| height/min-extent | < 0.1 | 342/530 = 64.5 % | [60.4, 68.5] |
+| height/min-extent | > 0.3 | 12/18 = 66.7 % | [43.7, 83.7] |
+| target category | block | 83/130 = 63.8 % | [55.3, 71.6] |
+| target category | bottle | 32/46 = 69.6 % | [55.2, 80.9] |
+| target category | box | 145/224 = 64.7 % | [58.3, 70.7] |
+| target category | container | 48/72 = 66.7 % | [55.2, 76.5] |
+| target category | figure_toy | 120/194 = 61.9 % | [54.9, 68.4] |
+| target category | vehicle_toy | 81/111 = 73.0 % | [64.0, 80.4] |
+| tool | 004_sugar_box | 19/25 = 76.0 % | [56.6, 88.5] |
+| tool | 005_tomato_soup_can | 7/24 = 29.2 % | [14.9, 49.2] |
+| tool | 007_tuna_fish_can | 17/27 = 63.0 % | [44.2, 78.5] |
+| tool | 011_banana | 16/29 = 55.2 % | [37.5, 71.6] |
+| tool | 013_apple | 11/22 = 50.0 % | [30.7, 69.3] |
+| tool | 026_sponge | 15/25 = 60.0 % | [40.7, 76.6] |
+| tool | 030_fork | 20/27 = 74.1 % | [55.3, 86.8] |
+| tool | 031_spoon | 18/23 = 78.3 % | [58.1, 90.3] |
+| tool | 032_knife | 61/86 = 70.9 % | [60.6, 79.5] |
+| tool | 037_scissors | 61/85 = 71.8 % | [61.4, 80.2] |
+| tool | 040_large_marker | 19/26 = 73.1 % | [53.9, 86.3] |
+| tool | 042_adjustable_wrench | 20/31 = 64.5 % | [46.9, 78.9] |
+| tool | 043_phillips_screwdriver | 14/28 = 50.0 % | [32.6, 67.4] |
+| tool | 044_flat_screwdriver | 15/21 = 71.4 % | [50.0, 86.2] |
+| tool | 050_medium_clamp | 18/30 = 60.0 % | [42.3, 75.4] |
+| tool | 051_large_clamp | 47/75 = 62.7 % | [51.4, 72.7] |
+| tool | 055_baseball | 57/73 = 78.1 % | [67.3, 86.0] |
+| tool | 056_tennis_ball | 15/26 = 57.7 % | [38.9, 74.5] |
+| tool | 065-a_cups | 18/22 = 81.8 % | [61.5, 92.7] |
+| tool | 072-b_toy_airplane | 41/72 = 56.9 % | [45.4, 67.7] |
+| cell.fixtures | id | 164/259 = 63.3 % | [57.3, 69.0] |
+| cell.fixtures | none | 163/253 = 64.4 % | [58.4, 70.1] |
+| cell.fixtures | ood | 182/265 = 68.7 % | [62.9, 74.0] |
+| cell.target | test | 253/387 = 65.4 % | [60.5, 69.9] |
+| cell.target | train | 256/390 = 65.6 % | [60.8, 70.2] |
+| cell.tool | test | 267/391 = 68.3 % | [63.5, 72.7] |
+| cell.tool | train | 242/386 = 62.7 % | [57.8, 67.4] |
 
 
 ## 3. SMOKE36 (development set; paired against a2rk_ref and against each variant's parent)
@@ -274,7 +367,7 @@ Pending (no records): a2rk_ref, kpam36, ours36_e0, ours36_e05, ours36_legacyfilt
 | ours36_u | 99/214 = 46.3 % | [39.7, 52.9] | 26 | partial (214 of 288) |
 | ours36_w32 | 127/288 = 44.1 % | [38.5, 49.9] | 37 | final |
 
-Pending (no records): kpam36, ours36_e05, ours36_rand, pddm36
+Pending (no records): kpam36, ours36_e05, ours36_gr, ours36_rand, pddm36
 
 
 **Paired ours36 vs a2rk_ref (SMOKE36, 288 common trials):** ours36 133/288 = 46.2 % vs a2rk_ref 121/288 = 42.0 %; Δ +4.2 pp; discordant 22/10; exact McNemar p = 0.050.
@@ -424,7 +517,7 @@ Objects lost on the common trials: ours36_w32 37, a2rk_ref 68.
 
 | set | controller | records | proposed | prescore rej. | workspace rej. | sweep rej. | kin rej./seen | kept | fallback ws/sweep/kin | f_empty per trial | mean f_ms per call | edge hits |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| core | ours36 | 494 | 538824 | 0.7 % | 6.6 % | 0.1 % | 23156/98722 | 75566 | 0/0/0 | 6.22 | 352 | 19563 |
+| core | ours36 | 777 | 907997 | 0.6 % | 7.7 % | 0.1 % | 49062/166092 | 117030 | 0/0/0 | 8.43 | 320 | 32014 |
 | smoke | ours36 | 287 | 356062 | 0.8 % | 9.4 % | 0.0 % | 15877/79602 | 63725 | 0/0/0 | 1.06 | 588 | 19093 |
 | smoke | ours36_e0 | 107 | 127185 | 0.8 % | 5.9 % | 0.0 % | 9317/30585 | 21268 | 0/0/0 | 1.22 | 665 | 0 |
 | smoke | ours36_legacyfilter | 113 | 129808 | 0.0 % | 0.0 % | 0.1 % | 9003/33259 | 24608 | 0/0/18 | 0.01 | 843 | 7190 |
@@ -432,27 +525,27 @@ Objects lost on the common trials: ours36_w32 37, a2rk_ref 68.
 | smoke | ours36_u | 213 | 263238 | 0.8 % | 7.3 % | 0.0 % | 11617/59465 | 47848 | 0/0/0 | 1.12 | 606 | 13325 |
 | smoke | ours36_w32 | 287 | 364725 | 0.8 % | 6.5 % | 0.1 % | 21706/86546 | 64840 | 0/0/0 | 0.66 | 638 | 16171 |
 | cross_dev | ours36 | 280 | 392845 | 0.7 % | 13.4 % | 0.1 % | 26386/78170 | 51784 | 0/0/0 | 19.10 | 221 | 14751 |
-| cross_test | ours36 | 55 | 57616 | 0.8 % | 4.5 % | 0.0 % | 4072/14377 | 10305 | 0/0/0 | 9.55 | 322 | 1803 |
-| factorial | ours36 | 10 | 2683 | 1.2 % | 5.7 % | 0.0 % | 161/857 | 696 | 0/0/0 | 0.00 | 561 | 293 |
+| cross_test | ours36 | 249 | 373056 | 0.6 % | 6.6 % | 0.2 % | 25685/73453 | 47768 | 0/0/0 | 7.58 | 410 | 9835 |
+| factorial | ours36 | 214 | 330796 | 0.6 % | 7.8 % | 0.0 % | 14033/51031 | 36998 | 0/0/0 | 4.82 | 362 | 7641 |
 
 
 ## 5. FACTORIAL36: effector (tool / bare) x fixture (low fixture / none), paired by base trial
 
-**ours36** (complete 2x2 quartets: 2 of 288 base trials):
+**ours36** (complete 2x2 quartets: 51 of 288 base trials):
 
 | condition | success (all records) | success (complete quartets) | mean fixture-contact ticks (quartets) | status |
 |---|---|---|---|---|
-| tool_fix | 87/142 = 61.3 % | 2/2 = 100.0 % | 0.0 | partial (142 of 288) |
-| tool_none | 2/4 = 50.0 % | 2/2 = 100.0 % | 0.0 | partial (4 of 288) |
-| bare_fix | 3/3 = 100.0 % | 2/2 = 100.0 % | 0.0 | partial (3 of 288) |
-| bare_none | 3/3 = 100.0 % | 2/2 = 100.0 % | 0.0 | partial (3 of 288) |
+| tool_fix | 144/222 = 64.9 % | 32/51 = 62.7 % | 23.9 | partial (222 of 288) |
+| tool_none | 43/72 = 59.7 % | 32/51 = 62.7 % | 0.0 | partial (72 of 288) |
+| bare_fix | 49/71 = 69.0 % | 36/51 = 70.6 % | 24.3 | partial (71 of 288) |
+| bare_none | 50/71 = 70.4 % | 37/51 = 72.5 % | 0.0 | partial (71 of 288) |
 
 
-Fixture effect (tool) = +0.0 pp; fixture effect (bare) = +0.0 pp; difference of differences = +0.0 pp, task-group bootstrap 95 % CI [+0.0, +0.0] (1000 resamples over base ids). tool: fixture-assisted wins 0, fixture-induced losses 0, McNemar p = 1.000; bare: fixture-assisted wins 0, fixture-induced losses 0, McNemar p = 1.000.
+Fixture effect (tool) = +0.0 pp; fixture effect (bare) = -2.0 pp; difference of differences = +2.0 pp, task-group bootstrap 95 % CI [-7.8, +11.8] (1000 resamples over base ids). tool: fixture-assisted wins 3, fixture-induced losses 3, McNemar p = 1.000; bare: fixture-assisted wins 0, fixture-induced losses 1, McNemar p = 1.000.
 
 ## 6a. CROSS_TEST36 panels (task group x configuration under the frozen inner controller)
 
-**ours36** (partial (55 of 500); 8 of 64 groups touched, 6 complete; uninformative complete groups (all success or all failure): 4 of 6; overall success 33/55 = 60.0 %):
+**ours36** (partial (250 of 500); 32 of 64 groups touched, 32 complete; uninformative complete groups (all success or all failure): 18 of 32; overall success 144/250 = 57.6 %):
 
 | group | target | family | configs run | successes | note |
 |---|---|---|---|---|---|
@@ -462,98 +555,227 @@ Fixture effect (tool) = +0.0 pp; fixture effect (bare) = +0.0 pp; difference of 
 | x36t_003 | 071_nine_hole_peg_test | reorientation | 8/8 | 0 | all failure |
 | x36t_004 | 073-a_lego_duplo | repose | 8/8 | 6 |  |
 | x36t_005 | 073-e_lego_duplo | reorientation | 8/8 | 8 | all success |
-| x36t_006 | COAST_GUARD_BOAT | repose | 4/8 | 4 |  |
-| x36t_007 | Wrigley_Orbit_Mint_Varie | reposition | 4/8 | 4 |  |
+| x36t_006 | COAST_GUARD_BOAT | repose | 8/8 | 6 |  |
+| x36t_007 | Wrigley_Orbit_Mint_Varie | reposition | 8/8 | 5 |  |
+| x36t_008 | Lego_Friends_Mia | reorientation | 8/8 | 8 | all success |
+| x36t_009 | Thomas_Friends_Woodan_Ra | repose | 7/7 | 6 |  |
+| x36t_010 | Ecoforms_Plant_Container | reorientation | 8/8 | 8 | all success |
+| x36t_011 | Schleich_African_Black_R | repose | 8/8 | 0 | all failure |
+| x36t_012 | Office_Depot_Dell_Series | reposition | 8/8 | 8 | all success |
+| x36t_013 | 3D_Dollhouse_Swing | reorientation | 7/7 | 0 | all failure |
+| x36t_014 | Guardians_of_the_Galaxy_ | repose | 7/7 | 1 |  |
+| x36t_015 | BlackBlack_Nintendo_3DSX | reorientation | 8/8 | 0 | all failure |
+| x36t_016 | Great_Dinos_Triceratops_ | repose | 8/8 | 4 |  |
+| x36t_017 | Office_Depot_HP_74XL75_R | reposition | 8/8 | 6 |  |
+| x36t_018 | 003_cracker_box | reorientation | 8/8 | 8 | all success |
+| x36t_019 | Circo_Fish_Toothbrush_Ho | repose | 8/8 | 1 |  |
+| x36t_020 | Perricone_MD_Cold_Plasma | reorientation | 8/8 | 8 | all success |
+| x36t_021 | Crayola_Crayons_Washable | repose | 8/8 | 4 |  |
+| x36t_022 | Markings_Letter_Holder | reposition | 8/8 | 8 | all success |
+| x36t_023 | Vtech_Roll_Learn_Turtle | reorientation | 8/8 | 6 |  |
+| x36t_024 | Granimals_20_Wooden_ABC_ | repose | 8/8 | 8 | all success |
+| x36t_025 | BUNNY_RATTLE | reorientation | 8/8 | 0 | all failure |
+| x36t_026 | SCHOOL_BUS | repose | 7/7 | 3 |  |
+| x36t_027 | Whey_Protein_Chocolate_1 | reposition | 7/7 | 7 | all success |
+| x36t_028 | 3D_Dollhouse_Sink | reorientation | 8/8 | 5 |  |
+| x36t_029 | Perricone_MD_No_Bronzer_ | repose | 8/8 | 1 |  |
+| x36t_030 | Tune_Belt_Sport_Armband_ | reorientation | 8/8 | 8 | all success |
+| x36t_031 | Teenage_Mutant_Ninja_Tur | repose | 8/8 | 0 | all failure |
 
 
 Per configuration (grasp id):
 
 | configuration | success |
 |---|---|
-| 006_mustard_bottle:g0 | 0/1 = 0.0 % |
-| 006_mustard_bottle:g1 | 0/1 = 0.0 % |
+| 005_tomato_soup_can:g0 | 1/2 = 50.0 % |
+| 005_tomato_soup_can:g1 | 1/2 = 50.0 % |
+| 006_mustard_bottle:g0 | 0/4 = 0.0 % |
+| 006_mustard_bottle:g1 | 0/4 = 0.0 % |
+| 007_tuna_fish_can:g0 | 2/2 = 100.0 % |
+| 007_tuna_fish_can:g1 | 1/1 = 100.0 % |
+| 007_tuna_fish_can:g3 | 1/1 = 100.0 % |
 | 009_gelatin_box:g0 | 0/1 = 0.0 % |
-| 009_gelatin_box:g1 | 0/1 = 0.0 % |
+| 009_gelatin_box:g1 | 0/2 = 0.0 % |
 | 009_gelatin_box:g2 | 0/1 = 0.0 % |
-| 009_gelatin_box:g3 | 1/1 = 100.0 % |
-| 010_potted_meat_can:g0 | 1/1 = 100.0 % |
-| 010_potted_meat_can:g2 | 1/1 = 100.0 % |
+| 009_gelatin_box:g3 | 2/2 = 100.0 % |
+| 010_potted_meat_can:g0 | 2/3 = 66.7 % |
+| 010_potted_meat_can:g1 | 2/2 = 100.0 % |
+| 010_potted_meat_can:g2 | 2/3 = 66.7 % |
+| 011_banana:g0 | 0/1 = 0.0 % |
+| 011_banana:g1 | 0/1 = 0.0 % |
+| 011_banana:g3 | 1/2 = 50.0 % |
 | 012_strawberry:g0 | 1/1 = 100.0 % |
-| 012_strawberry:g3 | 1/1 = 100.0 % |
-| 013_apple:g0 | 0/1 = 0.0 % |
-| 013_apple:g2 | 0/1 = 0.0 % |
-| 014_lemon:g0 | 1/1 = 100.0 % |
-| 016_pear:g1 | 1/1 = 100.0 % |
-| 016_pear:g3 | 1/1 = 100.0 % |
+| 012_strawberry:g1 | 1/1 = 100.0 % |
+| 012_strawberry:g2 | 2/2 = 100.0 % |
+| 012_strawberry:g3 | 2/2 = 100.0 % |
+| 013_apple:g0 | 1/3 = 33.3 % |
+| 013_apple:g1 | 0/3 = 0.0 % |
+| 013_apple:g2 | 1/4 = 25.0 % |
+| 014_lemon:g0 | 2/2 = 100.0 % |
+| 014_lemon:g1 | 1/2 = 50.0 % |
+| 014_lemon:g2 | 1/2 = 50.0 % |
+| 014_lemon:g3 | 1/2 = 50.0 % |
+| 015_peach:g0 | 1/1 = 100.0 % |
+| 015_peach:g1 | 1/1 = 100.0 % |
+| 015_peach:g3 | 2/2 = 100.0 % |
+| 016_pear:g0 | 1/1 = 100.0 % |
+| 016_pear:g1 | 2/2 = 100.0 % |
+| 016_pear:g2 | 1/1 = 100.0 % |
+| 016_pear:g3 | 2/2 = 100.0 % |
 | 017_orange:g0 | 1/2 = 50.0 % |
-| 017_orange:g1 | 2/3 = 66.7 % |
-| 017_orange:g2 | 0/1 = 0.0 % |
+| 017_orange:g1 | 3/4 = 75.0 % |
+| 017_orange:g2 | 1/2 = 50.0 % |
 | 017_orange:g3 | 2/2 = 100.0 % |
-| 018_plum:g0 | 1/1 = 100.0 % |
-| 018_plum:g2 | 1/1 = 100.0 % |
-| 024_bowl:g2 | 0/1 = 0.0 % |
-| 024_bowl:g3 | 0/1 = 0.0 % |
-| 025_mug:g0 | 0/1 = 0.0 % |
-| 025_mug:g1 | 1/1 = 100.0 % |
-| 028_skillet_lid:g0 | 1/1 = 100.0 % |
-| 029_plate:g1 | 1/1 = 100.0 % |
+| 018_plum:g0 | 3/3 = 100.0 % |
+| 018_plum:g1 | 3/4 = 75.0 % |
+| 018_plum:g2 | 2/4 = 50.0 % |
+| 018_plum:g3 | 3/3 = 100.0 % |
+| 021_bleach_cleanser:g0 | 1/2 = 50.0 % |
+| 021_bleach_cleanser:g1 | 1/2 = 50.0 % |
+| 022_windex_bottle:g0 | 1/5 = 20.0 % |
+| 022_windex_bottle:g1 | 1/5 = 20.0 % |
+| 024_bowl:g0 | 1/3 = 33.3 % |
+| 024_bowl:g1 | 2/3 = 66.7 % |
+| 024_bowl:g2 | 1/2 = 50.0 % |
+| 024_bowl:g3 | 2/4 = 50.0 % |
+| 025_mug:g0 | 1/2 = 50.0 % |
+| 025_mug:g1 | 1/2 = 50.0 % |
+| 025_mug:g2 | 1/2 = 50.0 % |
+| 026_sponge:g0 | 0/1 = 0.0 % |
+| 026_sponge:g1 | 1/3 = 33.3 % |
+| 026_sponge:g2 | 2/3 = 66.7 % |
+| 026_sponge:g3 | 0/1 = 0.0 % |
+| 028_skillet_lid:g0 | 3/6 = 50.0 % |
+| 029_plate:g0 | 1/2 = 50.0 % |
+| 029_plate:g1 | 2/3 = 66.7 % |
 | 029_plate:g2 | 1/1 = 100.0 % |
-| 030_fork:g1 | 0/1 = 0.0 % |
+| 030_fork:g0 | 1/1 = 100.0 % |
+| 030_fork:g1 | 1/2 = 50.0 % |
 | 030_fork:g2 | 0/1 = 0.0 % |
-| 032_knife:g1 | 1/1 = 100.0 % |
+| 030_fork:g3 | 2/2 = 100.0 % |
+| 031_spoon:g0 | 0/1 = 0.0 % |
+| 031_spoon:g1 | 2/2 = 100.0 % |
+| 031_spoon:g2 | 2/2 = 100.0 % |
+| 031_spoon:g3 | 1/1 = 100.0 % |
+| 032_knife:g0 | 1/1 = 100.0 % |
+| 032_knife:g1 | 2/2 = 100.0 % |
 | 032_knife:g2 | 1/1 = 100.0 % |
 | 035_power_drill:g0 | 1/1 = 100.0 % |
-| 035_power_drill:g1 | 1/1 = 100.0 % |
-| 035_power_drill:g2 | 0/1 = 0.0 % |
+| 035_power_drill:g1 | 2/2 = 100.0 % |
+| 035_power_drill:g2 | 1/2 = 50.0 % |
 | 035_power_drill:g3 | 0/1 = 0.0 % |
-| 038_padlock:g0 | 0/1 = 0.0 % |
-| 038_padlock:g1 | 0/1 = 0.0 % |
+| 037_scissors:g0 | 1/1 = 100.0 % |
+| 037_scissors:g1 | 1/1 = 100.0 % |
+| 038_padlock:g0 | 1/3 = 33.3 % |
+| 038_padlock:g1 | 1/2 = 50.0 % |
+| 038_padlock:g2 | 1/2 = 50.0 % |
+| 038_padlock:g3 | 1/1 = 100.0 % |
 | 040_large_marker:g1 | 1/1 = 100.0 % |
 | 040_large_marker:g2 | 1/1 = 100.0 % |
-| 048_hammer:g1 | 1/1 = 100.0 % |
+| 042_adjustable_wrench:g0 | 0/1 = 0.0 % |
+| 042_adjustable_wrench:g1 | 1/1 = 100.0 % |
+| 042_adjustable_wrench:g2 | 0/1 = 0.0 % |
+| 042_adjustable_wrench:g3 | 1/1 = 100.0 % |
+| 043_phillips_screwdriver:g0 | 0/2 = 0.0 % |
+| 043_phillips_screwdriver:g1 | 2/2 = 100.0 % |
+| 043_phillips_screwdriver:g2 | 1/2 = 50.0 % |
+| 044_flat_screwdriver:g0 | 1/2 = 50.0 % |
+| 044_flat_screwdriver:g1 | 1/1 = 100.0 % |
+| 044_flat_screwdriver:g3 | 0/1 = 0.0 % |
+| 048_hammer:g0 | 0/1 = 0.0 % |
+| 048_hammer:g1 | 1/2 = 50.0 % |
 | 048_hammer:g2 | 1/1 = 100.0 % |
+| 050_medium_clamp:g1 | 0/1 = 0.0 % |
+| 050_medium_clamp:g2 | 2/3 = 66.7 % |
+| 050_medium_clamp:g3 | 2/2 = 100.0 % |
 | 052_extra_large_clamp:g0 | 1/1 = 100.0 % |
+| 052_extra_large_clamp:g1 | 0/2 = 0.0 % |
 | 052_extra_large_clamp:g2 | 1/1 = 100.0 % |
-| 052_extra_large_clamp:g3 | 3/3 = 100.0 % |
-| 054_softball:g0 | 0/1 = 0.0 % |
+| 052_extra_large_clamp:g3 | 3/4 = 75.0 % |
+| 054_softball:g0 | 2/3 = 66.7 % |
+| 054_softball:g1 | 2/2 = 100.0 % |
 | 054_softball:g2 | 0/1 = 0.0 % |
+| 055_baseball:g1 | 1/1 = 100.0 % |
+| 055_baseball:g2 | 1/1 = 100.0 % |
+| 056_tennis_ball:g1 | 1/1 = 100.0 % |
+| 056_tennis_ball:g2 | 1/1 = 100.0 % |
+| 057_racquetball:g0 | 1/1 = 100.0 % |
+| 057_racquetball:g2 | 1/1 = 100.0 % |
+| 058_golf_ball:g0 | 0/1 = 0.0 % |
+| 058_golf_ball:g1 | 0/1 = 0.0 % |
+| 065-a_cups:g0 | 0/1 = 0.0 % |
+| 065-a_cups:g1 | 1/2 = 50.0 % |
+| 065-a_cups:g2 | 2/2 = 100.0 % |
+| 065-a_cups:g3 | 1/3 = 33.3 % |
+| 065-b_cups:g0 | 0/1 = 0.0 % |
+| 065-b_cups:g2 | 0/1 = 0.0 % |
+| 065-c_cups:g0 | 1/2 = 50.0 % |
+| 065-c_cups:g1 | 0/1 = 0.0 % |
+| 065-c_cups:g3 | 2/3 = 66.7 % |
+| 072-b_toy_airplane:g0 | 0/2 = 0.0 % |
+| 072-b_toy_airplane:g1 | 0/2 = 0.0 % |
 | 072-c_toy_airplane:g0 | 1/1 = 100.0 % |
 | 072-c_toy_airplane:g2 | 0/1 = 0.0 % |
+| 073-b_lego_duplo:g0 | 2/2 = 100.0 % |
+| 073-b_lego_duplo:g2 | 1/1 = 100.0 % |
+| 073-b_lego_duplo:g3 | 1/1 = 100.0 % |
 
 Per tool and per grasp family:
 
 | tool | success |
 |---|---|
-| 006_mustard_bottle | 0/2 = 0.0 % |
-| 009_gelatin_box | 1/4 = 25.0 % |
-| 010_potted_meat_can | 2/2 = 100.0 % |
-| 012_strawberry | 2/2 = 100.0 % |
-| 013_apple | 0/2 = 0.0 % |
-| 014_lemon | 1/1 = 100.0 % |
-| 016_pear | 2/2 = 100.0 % |
-| 017_orange | 5/8 = 62.5 % |
-| 018_plum | 2/2 = 100.0 % |
-| 024_bowl | 0/2 = 0.0 % |
-| 025_mug | 1/2 = 50.0 % |
-| 028_skillet_lid | 1/1 = 100.0 % |
-| 029_plate | 2/2 = 100.0 % |
-| 030_fork | 0/2 = 0.0 % |
-| 032_knife | 2/2 = 100.0 % |
-| 035_power_drill | 2/4 = 50.0 % |
-| 038_padlock | 0/2 = 0.0 % |
+| 005_tomato_soup_can | 2/4 = 50.0 % |
+| 006_mustard_bottle | 0/8 = 0.0 % |
+| 007_tuna_fish_can | 4/4 = 100.0 % |
+| 009_gelatin_box | 2/6 = 33.3 % |
+| 010_potted_meat_can | 6/8 = 75.0 % |
+| 011_banana | 1/4 = 25.0 % |
+| 012_strawberry | 6/6 = 100.0 % |
+| 013_apple | 2/10 = 20.0 % |
+| 014_lemon | 5/8 = 62.5 % |
+| 015_peach | 4/4 = 100.0 % |
+| 016_pear | 6/6 = 100.0 % |
+| 017_orange | 7/10 = 70.0 % |
+| 018_plum | 11/14 = 78.6 % |
+| 021_bleach_cleanser | 2/4 = 50.0 % |
+| 022_windex_bottle | 2/10 = 20.0 % |
+| 024_bowl | 6/12 = 50.0 % |
+| 025_mug | 3/6 = 50.0 % |
+| 026_sponge | 3/8 = 37.5 % |
+| 028_skillet_lid | 3/6 = 50.0 % |
+| 029_plate | 4/6 = 66.7 % |
+| 030_fork | 4/6 = 66.7 % |
+| 031_spoon | 5/6 = 83.3 % |
+| 032_knife | 4/4 = 100.0 % |
+| 035_power_drill | 4/6 = 66.7 % |
+| 037_scissors | 2/2 = 100.0 % |
+| 038_padlock | 4/8 = 50.0 % |
 | 040_large_marker | 2/2 = 100.0 % |
-| 048_hammer | 2/2 = 100.0 % |
-| 052_extra_large_clamp | 5/5 = 100.0 % |
-| 054_softball | 0/2 = 0.0 % |
+| 042_adjustable_wrench | 2/4 = 50.0 % |
+| 043_phillips_screwdriver | 3/6 = 50.0 % |
+| 044_flat_screwdriver | 2/4 = 50.0 % |
+| 048_hammer | 2/4 = 50.0 % |
+| 050_medium_clamp | 4/6 = 66.7 % |
+| 052_extra_large_clamp | 5/8 = 62.5 % |
+| 054_softball | 4/6 = 66.7 % |
+| 055_baseball | 2/2 = 100.0 % |
+| 056_tennis_ball | 2/2 = 100.0 % |
+| 057_racquetball | 2/2 = 100.0 % |
+| 058_golf_ball | 0/2 = 0.0 % |
+| 065-a_cups | 4/8 = 50.0 % |
+| 065-b_cups | 0/2 = 0.0 % |
+| 065-c_cups | 3/6 = 50.0 % |
+| 072-b_toy_airplane | 0/4 = 0.0 % |
 | 072-c_toy_airplane | 1/2 = 50.0 % |
+| 073-b_lego_duplo | 4/4 = 100.0 % |
 
 | grasp family | success |
 |---|---|
-| A-handle | 7/12 = 58.3 % |
-| A-head | 7/12 = 58.3 % |
-| T-handle | 7/13 = 53.8 % |
-| T-head | 9/14 = 64.3 % |
-| T-mid | 3/4 = 75.0 % |
+| A-handle | 36/61 = 59.0 % |
+| A-head | 20/35 = 57.1 % |
+| T-handle | 32/65 = 49.2 % |
+| T-head | 32/54 = 59.3 % |
+| T-mid | 24/35 = 68.6 % |
 
 
 ## 6b. CROSS_DEV36 panels (task group x configuration under the frozen inner controller)

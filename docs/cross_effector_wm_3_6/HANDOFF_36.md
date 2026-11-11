@@ -1,6 +1,6 @@
 # Phase 3.6 — Handoff (read this first after a context loss)
 
-Updated: 2026-11-11 22:40 CET (original queues stop 23:00; §13 GR collection running; rendering done, stacking)
+Updated: 2026-11-11 23:20 CET (original run closed 23:00, REPORT §1–§8 final; §13 GR collection running)
 
 ## §13 extension (GR) — resume commands
 ```
