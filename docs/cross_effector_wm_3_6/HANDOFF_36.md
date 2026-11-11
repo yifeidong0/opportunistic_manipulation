@@ -1,6 +1,19 @@
 # Phase 3.6 — Handoff (read this first after a context loss)
 
-Updated: 2026-11-11 21:30 CET (core 3+3, crosstest 3, factorial 2; rendering from ≈ 22:00)
+Updated: 2026-11-11 22:40 CET (original queues stop 23:00; §13 GR collection running; rendering done, stacking)
+
+## §13 extension (GR) — resume commands
+```
+# collection (32 contexts, resumable per session; a killed scene is repeated):
+scripts/guard/launch.sh q36_gr_play 1G -- python scripts/guard/queue.py jobs/p36_play_GR.txt --parallel 5 --min-free-gb 14
+# gates on the smoke outputs: python scripts/v36/test_gr36.py results/phase_3_6/play/GR_smoke/s1/*/ results/phase_3_6/play/GR_smoke2/s1/*/
+# diagnostics: python scripts/v36/gr36.py
+# training (after all 32 GR sessions are COMPLETE): scripts/guard/launch.sh p36_train_gr 7G --env opman_gpu -- bash scripts/v36/train36.sh 3000 GR
+# then: pin sha of results/phase_3_6/models/w36_GR into CONTROLLERS_36.json ours36_gr.wm_sha_expected and SELECTIONS_FREEZE_36.json
+# model diagnostics: WMEVAL_ONLY=W32,W36u,W36g,W36gr WMEVAL_OUT=wmeval36_gr.json scripts/guard/launch.sh p36_wmeval_gr 6G --env opman_gpu -- env OPLAY_DEVICE=cuda python scripts/v36/wmeval36.py
+# paired evaluation: python scripts/v36/jobs36.py --set smoke --ctrl ours36_gr --chunk 3 --out jobs/p36_smoke_ours36_gr.txt
+#                    python scripts/v36/jobs36.py --set core --ctrl ours36_gr --chunk 3 --ids $(ls results/phase_3_6/eval/core/ours36 | sed 's/.json//') --out jobs/p36_core_ours36_gr.txt
+```
 
 ## Resume after power loss (as of 16:40)
 ```

@@ -654,3 +654,9 @@ Append, rather than rewrite, the Phase 3.6 documentation with:
 - complete/partial/pending counts and exact resume commands.
 
 The final conclusion must distinguish three separate questions: whether GR visits rarer contact transitions, whether W36-GR learns those transitions more accurately, and whether the improvement changes MPC or tool-grasp selection. Do not collapse these into a single “graph helps” claim.
+
+## 14. Subsequent Phase 3.7 handoff — do not interrupt this phase
+
+After the original Phase 3.6 work **and the W36-GR extension above** reach a reconciled completion or explicitly documented budget-closed partial handoff, continue immediately with [Phase 3.7 instructions](../cross_effector_wm_3_7/CLAUDE_INSTRUCTIONS_37.md). Preserve all Phase 3.6 runs, checkpoints, manifests, results, and pending-work accounting. The next phase starts with small-scale validation and permits large-scale evaluation only after its gates pass.
+
+This is an additive next-phase instruction, not a change to the active Phase 3.6 method, queue, deadlines, or experiment priorities. Do not treat absent workers or laptop suspension as completion. Follow Phase 3.7's closure checks and resume contract before launching its experiments. If the user explicitly requests a stop, honor it and leave the handoff resumable rather than automatically starting more work.
