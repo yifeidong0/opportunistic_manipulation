@@ -36,7 +36,8 @@
    "order": "R",
    "enter": 0.8,
    "exit": 1.5
-  }
+  },
+  "wm_sha_expected": "a900ce6969fff758"
  },
  "ours36_w32": {
   "policy": "wm",
@@ -83,7 +84,8 @@
    "enter": 0.8,
    "exit": 1.5
   },
-  "desc": "OURS inner controller with the reference model W32: MPC36 explicit strict pre-filter (geo pre-score -> workspace guard -> fixture sweep -> IK walk, no silent restore), scene-geometry edge risk w_edge36 1.0, orientation-first staging. Shared-model comparison against a2rk_ref isolates the planner changes."
+  "desc": "OURS inner controller with the reference model W32: MPC36 explicit strict pre-filter (geo pre-score -> workspace guard -> fixture sweep -> IK walk, no silent restore), scene-geometry edge risk w_edge36 1.0, orientation-first staging. Shared-model comparison against a2rk_ref isolates the planner changes.",
+  "wm_sha_expected": "a900ce6969fff758"
  },
  "ours36": {
   "policy": "wm",
@@ -130,7 +132,8 @@
    "enter": 0.8,
    "exit": 1.5
   },
-  "desc": "OURS: ours36_w32 planner with the graph-trained low-fixture world model W36-G (checkpoint hash asserted at run time)."
+  "desc": "OURS: ours36_w32 planner with the graph-trained low-fixture world model W36-G (checkpoint hash asserted at run time).",
+  "wm_sha_expected": "382eb340ccb6263c"
  },
  "ours36_u": {
   "policy": "wm",
@@ -177,7 +180,8 @@
    "enter": 0.8,
    "exit": 1.5
   },
-  "desc": "ABLATION G36 -> U36: OURS planner with the uniform-play model W36-U (identical architecture, budget, training)."
+  "desc": "ABLATION G36 -> U36: OURS planner with the uniform-play model W36-U (identical architecture, budget, training).",
+  "wm_sha_expected": "de9600d3a6c1abe3"
  },
  "ours36_e0": {
   "policy": "wm",
@@ -224,7 +228,8 @@
    "enter": 0.8,
    "exit": 1.5
   },
-  "desc": "ABLATION edge risk zero (W32 parent during development; W36-G parent on the test subset)."
+  "desc": "ABLATION edge risk zero (W32 parent during development; W36-G parent on the test subset).",
+  "wm_sha_expected": "a900ce6969fff758"
  },
  "ours36_e05": {
   "policy": "wm",
@@ -271,7 +276,8 @@
    "enter": 0.8,
    "exit": 1.5
   },
-  "desc": "development sweep: edge risk 0.5."
+  "desc": "development sweep: edge risk 0.5.",
+  "wm_sha_expected": "a900ce6969fff758"
  },
  "ours36_nostage": {
   "policy": "wm",
@@ -314,7 +320,8 @@
    "arc_tip": true
   },
   "stage": null,
-  "desc": "ABLATION remove goal staging (joint goal from tick 0)."
+  "desc": "ABLATION remove goal staging (joint goal from tick 0).",
+  "wm_sha_expected": "a900ce6969fff758"
  },
  "ours36_legacyfilter": {
   "policy": "wm",
@@ -361,7 +368,8 @@
    "enter": 0.8,
    "exit": 1.5
   },
-  "desc": "ABLATION added pre-filter features off (a2rk's filter chain with its fallbacks) + edge risk; isolates the explicit strict filter."
+  "desc": "ABLATION added pre-filter features off (a2rk's filter chain with its fallbacks) + edge risk; isolates the explicit strict filter.",
+  "wm_sha_expected": "a900ce6969fff758"
  },
  "ours36_rand": {
   "policy": "random",
@@ -408,7 +416,8 @@
    "enter": 0.8,
    "exit": 1.5
   },
-  "desc": "ABLATION WM ranking -> random choice among the feasible (filtered) candidates; same proposals and filters."
+  "desc": "ABLATION WM ranking -> random choice among the feasible (filtered) candidates; same proposals and filters.",
+  "wm_sha_expected": "a900ce6969fff758"
  },
  "pddm36": {
   "policy": "pddm",
@@ -438,7 +447,8 @@
    "enter": 0.8,
    "exit": 1.5
   },
-  "desc": "B1 PDDM optimizer adaptation (Nagabandi et al. 2019): temporally filtered action sampling + reward-weighted refinement over bounded delta-pose actions on the same W32 ensemble and the same cost as ours; 24 x 40 x 5 = 4,800 model transitions per decision (= ours). Same staging. No geometric primitives, no navigation."
+  "desc": "B1 PDDM optimizer adaptation (Nagabandi et al. 2019): temporally filtered action sampling + reward-weighted refinement over bounded delta-pose actions on the same W32 ensemble and the same cost as ours; 24 x 40 x 5 = 4,800 model transitions per decision (= ours). Same staging. No geometric primitives, no navigation.",
+  "wm_sha_expected": "a900ce6969fff758"
  },
  "kpam36": {
   "policy": "kpam",
