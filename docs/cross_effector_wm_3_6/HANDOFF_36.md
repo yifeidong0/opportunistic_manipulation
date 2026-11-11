@@ -1,6 +1,20 @@
 # Phase 3.6 — Handoff (read this first after a context loss)
 
-Updated: 2026-11-11 15:30 CET. Status: **RUNNING (hour 3 of 12; deadline 2026-11-12 00:39 CET; play done, W36-U/G trained, dev planner result 127 vs 121 on 288, CORE36 reference running)**. Branch `nov_5_contact_graph_2_13`, last commit fcb5930c.
+Updated: 2026-11-11 16:40 CET (freeze done; CORE36 OURS + chain running)
+
+## Resume after power loss (as of 16:40)
+```
+# 1. controller frozen: nothing to redo. 2. rebuild remaining lists from disk and relaunch (every list skips finished outputs):
+python scripts/v36/jobs36.py --set core --ctrl ours36 --chunk 3 --out jobs/p36_core_ours36.txt && scripts/guard/launch.sh q36_core_ours36 1G -- python scripts/guard/queue.py jobs/p36_core_ours36.txt --parallel 3 --min-free-gb 14
+python scripts/v36/jobs36.py --set core --ctrl a2rk_ref --chunk 3 --out jobs/p36_core_a2rk_ref.txt && scripts/guard/launch.sh q36_core_ref 1G -- python scripts/guard/queue.py jobs/p36_core_a2rk_ref.txt --parallel 2 --min-free-gb 14
+python scripts/v36/jobs36.py --set cross_dev --ctrl ours36 --chunk 3 --out jobs/p36_crossdev_ours36.txt
+python scripts/v36/jobs36_sel.py wmfeat --set cross_dev --ctrl ours36 --chunk 4 --out jobs/p36_wf_dev.txt
+for c in kpam36 ours36_rand ours36_u ours36_e0 ours36_legacyfilter; do python scripts/v36/jobs36.py --set smoke --ctrl $c --chunk 3 --out jobs/p36_smoke_$c.txt; done
+python scripts/v36/jobs36.py --set core --ctrl kpam36 --chunk 3 --ids $(cat jobs/p36_core_prefix_ids.txt) --out jobs/p36_core_kpam36.txt
+python scripts/v36/jobs36.py --set core --ctrl pddm36 --chunk 1 --ids $(cat jobs/p36_core_prefix_ids.txt) --out jobs/p36_core_pddm36.txt
+python scripts/v36/jobs36.py --set core --ctrl ours36_w32 --chunk 3 --ids $(cat jobs/p36_core_subset_ids.txt) --out jobs/p36_core_ours36_w32.txt
+rm -f results/phase_3_6/chain/*.launched && scripts/guard/launch.sh q36_chain 1G -- bash scripts/v36/chain36.sh
+```
 
 ## What is running
 - Play collection: complete (U 426,807 / G 437,632 charged ticks, 32 sessions each) under results/phase_3_6/play/{U,G}/s1/<ctx>/.

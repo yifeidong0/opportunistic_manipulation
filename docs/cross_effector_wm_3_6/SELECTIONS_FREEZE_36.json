@@ -1,5 +1,5 @@
 {
- "frozen_at": "2026-11-11 16:40 CET",
+ "frozen_at": "2026-11-11 16:36 CET",
  "commit_before_freeze": "1891302906b184108ac85bca4ac593b32805f848",
  "ours": "ours36",
  "ours_description": "MPC36 (a2rk planner + explicit strict pre-filter geo/ws_guard/fix_sweep/kin + scene-geometry edge risk w_edge36=1.0) with orientation-first staged goals (enter 0.8, exit 1.5 tol), rigid attachment v2, dynamics model W36-G (trained on Phase 3.6 graph-guided low-fixture play arm G)",
