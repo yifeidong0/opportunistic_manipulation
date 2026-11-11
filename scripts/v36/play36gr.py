@@ -14,7 +14,7 @@ whole archive:
            empty bucket -> rand; per-entry reset cap RESET_CAP (6) -> entry excluded
   restore  u.set_state_dict(state), controller reset, ONE zero-action validation tick (charged, counted in val_ticks), then validation:
            object position within 5 mm and orientation within 3 deg of the archived measurement, |v| < 0.05 m/s for SETTLED entries, tool-object
-           contact present after the tick for HOLD entries (transient mode preserved) — otherwise invalid restore (counted, entry penalised, resample,
+           contact present after the tick (a second charged tick is allowed for HOLD entries, since a zero-impulse contact can be missing from the first report) for HOLD entries whose contact was present (transient mode preserved) — otherwise invalid restore (counted, entry penalised, resample,
            after 3 failures the root is used). Branch trajectories start AFTER the validation tick, so no training transition crosses a reset.
 Node key = graph213 key (support cell | fixture gap bin | fixture-relative yaw bin) + tool contact present + contact height bin (low/mid/high
 third of the object) + settled/moving; graph213 continuous fields (gap, com, tip ease, d_min) are kept as metadata.
@@ -101,10 +101,15 @@ class CollectorGR(P36.Collector36):
         return ok[int(rng.integers(len(ok)))], "rand"
 
     def restore(self, u, e, sc):
-        u.set_state_dict(to_torch(e["state"], u.get_state_dict())); u.agent.controller.reset(); u.step(torch.zeros(1, 7)); m = u.measure(); self.gr["val_ticks"] = self.gr.get("val_ticks", 0) + 1
-        dp = float(np.linalg.norm(np.asarray(m["p"], float) - np.asarray(e["p"]))); dq = float(geodesic_deg(wxyz_to_R(m["q"]), wxyz_to_R(np.asarray(e["q"])))); touching = any(c["role"] == "cube" for c in u.tool_contacts()); v = float(np.linalg.norm(m["v"]))
-        ok = dp < TOL_P and dq < TOL_DEG and (v < TOL_V if e["kind"] in ("settled", "root") else True) and (touching if (e["kind"] == "hold" and e["node"]["touching"]) else True)
-        return ok, m, dict(dp=round(dp, 4), dq=round(dq, 2), v=round(v, 3), touching=touching)
+        u.set_state_dict(to_torch(e["state"], u.get_state_dict())); u.agent.controller.reset(); need_contact = bool(e["kind"] == "hold" and e["node"]["touching"]); n_tick = 0
+        for _ in range(2 if need_contact else 1):
+            # a transient contact at zero impulse may be missing from the contact report of the first tick after a restore; a second charged tick settles it
+            u.step(torch.zeros(1, 7)); m = u.measure(); self.gr["val_ticks"] = self.gr.get("val_ticks", 0) + 1; n_tick += 1; touching = any(c["role"] == "cube" for c in u.tool_contacts())
+            if touching or not need_contact:
+                break
+        dp = float(np.linalg.norm(np.asarray(m["p"], float) - np.asarray(e["p"]))); dq = float(geodesic_deg(wxyz_to_R(m["q"]), wxyz_to_R(np.asarray(e["q"])))); v = float(np.linalg.norm(m["v"]))
+        ok = dp < TOL_P and dq < TOL_DEG and (v < TOL_V if e["kind"] in ("settled", "root") else True) and (touching if need_contact else True)
+        return ok, m, dict(dp=round(dp, 4), dq=round(dq, 2), v=round(v, 3), touching=touching, ticks=n_tick)
 
     def run_scene(self, i):
         from opportunistic_play.planning.mpc28 import make_planner

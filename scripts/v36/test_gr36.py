@@ -21,7 +21,7 @@ for root in map(Path, sys.argv[1:]):
         for v in V:
             if v["ok"] and (v["dp"] >= 0.005 or v["dq"] >= 3.0):
                 bad.append(f"{aj}: validation marked ok outside tolerance {v}")
-        H = [v for v in V if v["kind"] == "hold"]; hold_all += len(H); hold_ok += sum(v["ok"] and v["touching"] for v in H)
+        EJ = {e["j"]: e for e in A["entries"]}; H = [v for v in V if v["kind"] == "hold" and EJ[v["j"]]["node"]["touching"]]; hold_all += len(H); hold_ok += sum(v["ok"] and v["touching"] for v in H)
         E = {e["j"] for e in A["entries"]}; Z = np.load(aj.with_suffix(".npz")); K = {int(k.split("/")[0]) for k in Z.files}
         if E != K:
             bad.append(f"{aj}: archive json entries {len(E)} != npz snapshots {len(K)}")

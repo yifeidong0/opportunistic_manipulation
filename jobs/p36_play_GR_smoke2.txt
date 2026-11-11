@@ -1,0 +1,1 @@
+p36_play_GRsmoke2_f0880c59 4G -- env OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=1 python scripts/v36/play36gr.py --tool ycb:011_banana --grasp 011_banana:g0 --asset 036_wood_block --fixture wall --ticks 3000 --seed 1 --out results/phase_3_6/play/GR_smoke2/s1/T1-O5-wall-g0
