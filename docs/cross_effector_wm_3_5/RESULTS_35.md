@@ -1,14 +1,14 @@
 # Phase 3.5 results
 
-Generated 2026-11-11 01:10 CET by `scripts/v35/analyze35.py` from immutable records under `results/phase_3_5/`. Counts with denominators; paired exact McNemar tests; Wilson 95 % intervals. Pending work is marked.
+Generated 2026-11-11 01:11 CET by `scripts/v35/analyze35.py` from immutable records under `results/phase_3_5/`. Counts with denominators; paired exact McNemar tests; Wilson 95 % intervals. Pending work is marked.
 
 ## 1. Broad core (Phase 2.10b suite, 1,039 trials, rigid attachment)
 
 | controller | success | 95 % CI | status | invalid starts | mount drift > 2 mm/2° | end reasons |
 |---|---|---|---|---|---|---|
 | a1f | 548/1039 = 52.7 % | [49.7, 55.8] | 0 pending | 119 | 46 | [(None, 840), ('cube_lost', 110), ('tcp_out_of_workspace', 83), ('unsafe_force', 6)] |
-| a2r | 75/339 = 22.1 % | [18.0, 26.8] | 700 pending | 54 | 22 | [(None, 240), ('cube_lost', 55), ('tcp_out_of_workspace', 39), ('unsafe_force', 5)] |
-| a2rk | 16/70 = 22.9 % | [14.6, 34.0] | 969 pending | 11 | 2 | [(None, 47), ('cube_lost', 15), ('tcp_out_of_workspace', 8)] |
+| a2r | 75/339 = 22.1 % | [18.0, 26.8] | 0 pending of the 339-trial repose subset (post-hoc variant; identical to a1f elsewhere) | 54 | 22 | [(None, 240), ('cube_lost', 55), ('tcp_out_of_workspace', 39), ('unsafe_force', 5)] |
+| a2rk | 17/73 = 23.3 % | [15.1, 34.2] | 966 pending | 11 | 3 | [(None, 48), ('cube_lost', 16), ('tcp_out_of_workspace', 9)] |
 | t35 | 531/1039 = 51.1 % | [48.1, 54.1] | 0 pending | 118 | 44 | [(None, 836), ('tcp_out_of_workspace', 101), ('cube_lost', 94), ('unsafe_force', 8)] |
 | t35b | 72/424 = 17.0 % | [13.7, 20.8] | 0 pending of the 424-trial engaged subset (post-hoc variant; identical to t35 elsewhere) | 43 | 25 | [(None, 294), ('cube_lost', 64), ('tcp_out_of_workspace', 62), ('unsafe_force', 4)] |
 
@@ -100,16 +100,16 @@ Generated 2026-11-11 01:10 CET by `scripts/v35/analyze35.py` from immutable reco
 
 | stratum | success |
 |---|---|
-| repose/face | 2/33 = 6.1 % |
-| repose/yaw | 14/37 = 37.8 % |
+| repose/face | 2/34 = 5.9 % |
+| repose/yaw | 15/39 = 38.5 % |
 
 | fixture | success |
 |---|---|
-| block | 3/8 = 37.5 % |
+| block | 3/9 = 33.3 % |
 | none | 6/28 = 21.4 % |
 | rail | 1/5 = 20.0 % |
-| step | 2/13 = 15.4 % |
-| wall | 4/16 = 25.0 % |
+| step | 3/14 = 21.4 % |
+| wall | 4/17 = 23.5 % |
 
 
 | tool (historical assignment) | success |
@@ -124,8 +124,8 @@ Generated 2026-11-11 01:10 CET by `scripts/v35/analyze35.py` from immutable reco
 | 031_spoon | 0/7 = 0.0 % |
 | 040_large_marker | 1/5 = 20.0 % |
 | 042_adjustable_wrench | 1/4 = 25.0 % |
-| 043_phillips_screwdriver | 1/4 = 25.0 % |
-| 044_flat_screwdriver | 1/5 = 20.0 % |
+| 043_phillips_screwdriver | 1/6 = 16.7 % |
+| 044_flat_screwdriver | 2/6 = 33.3 % |
 | 050_medium_clamp | 2/6 = 33.3 % |
 | 056_tennis_ball | 1/3 = 33.3 % |
 | 065-a_cups | 1/6 = 16.7 % |
@@ -244,14 +244,14 @@ Generated 2026-11-11 01:10 CET by `scripts/v35/analyze35.py` from immutable reco
 | no contact | 2 |
 
 
-**a2rk face-change failure taxonomy** (31 failed of 33 face trials so far):
+**a2rk face-change failure taxonomy** (32 failed of 34 face trials so far):
 | bucket | count |
 |---|---|
 | object lost | 7 |
 | partial tilt 20-60 deg | 6 |
 | no tip (< 20 deg) | 5 |
+| tcp_out_of_workspace | 5 |
 | invalid start | 5 |
-| tcp_out_of_workspace | 4 |
 | tipped, wrong face / not settled | 2 |
 | tipped and fell back | 2 |
 
@@ -287,7 +287,7 @@ Generated 2026-11-11 01:10 CET by `scripts/v35/analyze35.py` from immutable reco
 **Paired a2r vs a1f (core, 339 common trials):** a2r 75/339 = 22.1 % vs a1f 53/339 = 15.6 %; Δ +6.5 pp; discordant 46/24; exact McNemar p = 0.012.
 
 
-**Paired a2rk vs a1f (core, 70 common trials):** a2rk 16/70 = 22.9 % vs a1f 13/70 = 18.6 %; Δ +4.3 pp; discordant 9/6; exact McNemar p = 0.607.
+**Paired a2rk vs a1f (core, 73 common trials):** a2rk 17/73 = 23.3 % vs a1f 14/73 = 19.2 %; Δ +4.1 pp; discordant 9/6; exact McNemar p = 0.607.
 
 
 **Paired t35 vs a1f (core, 1039 common trials):** t35 531/1039 = 51.1 % vs a1f 548/1039 = 52.7 %; Δ -1.6 pp; discordant 20/37; exact McNemar p = 0.033.
@@ -296,13 +296,19 @@ Generated 2026-11-11 01:10 CET by `scripts/v35/analyze35.py` from immutable reco
 **Paired t35b vs a1f (core, 424 common trials):** t35b 72/424 = 17.0 % vs a1f 77/424 = 18.2 %; Δ -1.2 pp; discordant 27/32; exact McNemar p = 0.603.
 
 
-**Post-hoc t35b vs t35 on the engaged subset (424 of 424 trials done; the core is previously evaluated for this variant):** t35b 72/424 = 17.0 % vs t35 59/424 = 13.9 %; Δ +3.1 pp; discordant 15/2; exact McNemar p = 0.002.
-
-
 **Post-hoc t35b vs a1f on the engaged subset (424 of 424 trials done; the core is previously evaluated for this variant):** t35b 72/424 = 17.0 % vs a1f 77/424 = 18.2 %; Δ -1.2 pp; discordant 27/32; exact McNemar p = 0.603.
 
 
+**Post-hoc t35b vs t35 on the engaged subset (424 of 424 trials done; the core is previously evaluated for this variant):** t35b 72/424 = 17.0 % vs t35 59/424 = 13.9 %; Δ +3.1 pp; discordant 15/2; exact McNemar p = 0.002.
+
+
 **Implied full-core t35b (subset re-run + t35 records elsewhere, post-hoc):** 544/1039 = 52.4 % vs a1f 548/1039 = 52.7 %; Δ -0.4 pp; discordant 28/32; p = 0.699.
+
+
+**Post-hoc a2r vs a1f on the repose subset (339 of 339 trials done; the core is previously evaluated for this variant):** a2r 75/339 = 22.1 % vs a1f 53/339 = 15.6 %; Δ +6.5 pp; discordant 46/24; exact McNemar p = 0.012.
+
+
+**Implied full-core a2r (subset re-run + a1f records elsewhere, post-hoc):** 570/1039 = 54.9 % vs a1f 548/1039 = 52.7 %; Δ +2.1 pp; discordant 46/24; p = 0.012.
 
 
 ## 2. Smoke matrix (6 tools × 4 grasps × 6 development objects × {none, fixture} = 288 cells; development-exposed scenes)
