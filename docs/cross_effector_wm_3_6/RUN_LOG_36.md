@@ -62,3 +62,8 @@
 - Acquisition (gr36.py, paired over 32 contexts): GR vs U nodes +2.5/session (p = 0.001), face changes +5.8 (p = 0.017), rare transitions +20.4 (p < 0.001); **GR vs G (local best-child): nodes −1.75 (p = 0.015), face changes −7.6 (n.s.), rare −5.1 (n.s.)** — global settled-state resets cover less than local continuation. Per 1,000 charged ticks: face changes U 1.88 / G 2.81 / GR 2.09; rare U 3.83 / G 5.61 / GR 4.84.
 - Gates: test_gr36 ALL PASSED (legacy collectors unchanged, 1,540/1,563 valid exact restores, archive/json consistency, context signatures). Training p36_train_gr launched 23:38 (train36.sh 3000 GR, identical to U/G).
 - Paired control subset: 252 of the predeclared 360 core ids lie inside the completed ours36 prefix (jobs/p36_core_gr_ids.txt).
+
+## 23:55 — W36-GR trained and diagnosed; paired evaluation running
+- Training 23:38–23:49 (3000 steps, GPU); sha 10038842deaefef8 pinned in CONTROLLERS_36 (ours36_gr) and SELECTIONS_FREEZE_36.
+- wmeval36 re-run with W36gr. NOTE: the WMEVAL_OUT/WMEVAL_ONLY variables were not passed through the guard, so the run rewrote results/phase_3_6/analysis/wmeval36.json in place; the W32/W35/W36u/W36g rows are reproduced identically (deterministic, seed 0; e.g. W36g contact h10 7.17°) and the W36gr row was added — no earlier number changed. Contact-window rotation error h10: W32 8.02, W36u 7.15, W36g 7.17, W36gr 7.12 (no difference between the W36 models).
+- q36_gr_eval ×8 (96 smoke + 84 core jobs = 540 trials) started 23:49; expected ≈ 01:50.
