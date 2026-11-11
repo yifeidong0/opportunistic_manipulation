@@ -467,5 +467,54 @@
  "_meta": {
   "frozen": null,
   "note": "Frozen controller set is recorded in PLAN_36.md \u00a75 / SELECTIONS_FREEZE_36.json; entries added after the freeze are marked post-hoc in their desc."
+ },
+ "ours36_gr": {
+  "policy": "wm",
+  "wm": "results/phase_3_6/models/w36_GR",
+  "freeze_rel": true,
+  "w_slip": 0.0,
+  "skill": null,
+  "planner": {
+   "candidates": 24,
+   "frac_arc": 0.7,
+   "frac_chain": 0.0,
+   "frac_direct": 0.0,
+   "w_library": 0.0,
+   "w_chain": 0.0,
+   "mem": true,
+   "rising": true,
+   "fly_turn": true,
+   "min_turn": true,
+   "w_time": 0.3,
+   "w_wm": 1.0,
+   "mpc29": true,
+   "reflex": "median",
+   "retry": true,
+   "twist_geo": true,
+   "mix210": true,
+   "fix_sweep": true,
+   "kin_extra": 232,
+   "hold_tol": 0.8,
+   "kin": true,
+   "mpc36": true,
+   "strict": true,
+   "ws_guard": true,
+   "ws_margin": 0.03,
+   "pre_score": "geo",
+   "pre_keep": 2.5,
+   "w_edge36": 1.0,
+   "edge_margin": 0.08
+  },
+  "gen_cfg": {
+   "arc_tip": true
+  },
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "desc": "OURS: ours36_w32 planner with the graph-trained low-fixture world model W36-G (checkpoint hash asserted at run time).",
+  "wm_sha_expected": null,
+  "note": "\u00a713 extension arm: identical to frozen ours36 except the W36-GR checkpoint (sha filled after training); never replaces ours36"
  }
 }

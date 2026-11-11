@@ -30,7 +30,7 @@ def no_motion(D, horizons=(1, 5, 10, 20), n=1024, seed=1, regime="all"):
 
 def main():
     dev = os.environ.get("OPLAY_DEVICE", "cpu"); roots = [f"results/phase_3_6/wmdata/{a}" for a in ("U", "G")]; dirs = sorted(p.parent for r in roots for p in Path(r).glob("*/*/ds/index.json"))
-    models = {k: p for k, p in dict(W32="results/phase_3_2/wm/w32", W35="results/phase_3_5/models/w35", W36u="results/phase_3_6/models/w36_U", W36g="results/phase_3_6/models/w36_G", W36="results/phase_3_6/models/w36").items() if Path(p, "ensemble.pt").exists()}
+    models = {k: p for k, p in dict(W32="results/phase_3_2/wm/w32", W35="results/phase_3_5/models/w35", W36u="results/phase_3_6/models/w36_U", W36g="results/phase_3_6/models/w36_G", W36="results/phase_3_6/models/w36", W36gr="results/phase_3_6/models/w36_GR").items() if Path(p, "ensemble.pt").exists() and (not os.environ.get("WMEVAL_ONLY") or k in os.environ["WMEVAL_ONLY"].split(","))}
     res = dict(generated=time.strftime("%Y-%m-%d %H:%M CET"), datasets=len(dirs), models={})
     for name, p in models.items():
         wm = load_any(p); wm.to(dev); wm.freeze_rel = True; D = T28.Data(wm, dirs, dev, seed=0)                     # the object / tool index tables are per model: one Data per model, identical hash-defined held-out episodes
@@ -41,7 +41,7 @@ def main():
         except Exception as e:
             r = dict(error=repr(e)[:300])
         res["models"][name] = r; print(name, json.dumps({k: {kk: round(vv["rot_deg"], 2) for kk, vv in v.items()} for k, v in r.items() if isinstance(v, dict)}), flush=True)
-    json.dump(res, open(OUT / "wmeval36.json", "w"), indent=1); print("saved")
+    fn = OUT / (os.environ.get("WMEVAL_OUT") or "wmeval36.json"); json.dump(res, open(str(fn) + ".tmp", "w"), indent=1); os.replace(str(fn) + ".tmp", fn); print("saved", fn)
 
 
 if __name__ == "__main__":

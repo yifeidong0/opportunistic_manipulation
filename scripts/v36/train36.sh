@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Phase 3.6 W36 training: wmdata symlinks (COMPLETE play sessions only) + GeomWM31 architecture trained from scratch on the rigid-tool play
 # (T_GT constant per tick; the tool-relative head's targets are identically zero and are not a prediction claim; freeze_rel=True at inference).
-# Matched comparison: W36-U (uniform low-fixture play) vs W36-G (graph-guided low-fixture play), identical architecture / steps / seed; 'all' = pooled.
+# Matched comparison: W36-U (uniform low-fixture play) vs W36-G (graph-guided low-fixture play) vs W36-GR (§13 global graph-indexed reset play,
+# arm GR, added 2026-11-11 22:15; identical architecture / steps / seed; 'all' = pooled U+G only).
 #   scripts/guard/launch.sh p36_train 7G --env opman_gpu -- bash scripts/v36/train36.sh [steps] [arms: U G all]
 set -euo pipefail
 STEPS=${1:-3000}; shift || true; ARMS=${*:-"U G GB all"}
@@ -10,7 +11,7 @@ python3 - <<'PY'
 import json, os
 from pathlib import Path
 root = Path("results/phase_3_6/play"); n = {}
-for arm in ("U", "G"):
+for arm in ("U", "G", "GR"):
     for idx in sorted(root.glob(f"{arm}/s1/*/index.json")):
         I = json.loads(idx.read_text())
         if I.get("status") != "COMPLETE" and I["ticks"] < 6000:
