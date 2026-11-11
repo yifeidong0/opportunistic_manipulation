@@ -1,13 +1,13 @@
 # Phase 3.6 results
 
-Generated 2026-11-11 13:05 CET at commit `52277e34` by `scripts/v36/analyze36.py` from immutable records under `results/phase_3_6/eval/`. Counts with denominators; Wilson 95 % intervals; paired exact McNemar tests on common trials. Pending and partial work is marked; a partial controller is never reported as a full result. OURS = `ours36`; parents for the development ablations: ours36 -> ours36_w32, ours36_u -> ours36, ours36_e0 -> ours36_w32, ours36_e05 -> ours36_w32, ours36_nostage -> ours36_w32, ours36_legacyfilter -> ours36_w32, ours36_rand -> ours36_w32, pddm36 -> a2rk_ref, kpam36 -> a2rk_ref.
+Generated 2026-11-11 13:40 CET at commit `033164a1` by `scripts/v36/analyze36.py` from immutable records under `results/phase_3_6/eval/`. Counts with denominators; Wilson 95 % intervals; paired exact McNemar tests on common trials. Pending and partial work is marked; a partial controller is never reported as a full result. OURS = `ours36`; parents for the development ablations: ours36 -> ours36_w32, ours36_u -> ours36, ours36_e0 -> ours36_w32, ours36_e05 -> ours36_w32, ours36_nostage -> ours36_w32, ours36_legacyfilter -> ours36_w32, ours36_rand -> ours36_w32, pddm36 -> a2rk_ref, kpam36 -> a2rk_ref.
 
 ## Status
 
 | set | controller | records | manifest | status |
 |---|---|---|---|---|
-| smoke | a2rk_ref | 13 | 288 | partial (13 of 288) |
-| smoke | ours36_w32 | 14 | 288 | partial (14 of 288) |
+| smoke | a2rk_ref | 90 | 288 | partial (90 of 288) |
+| smoke | ours36_w32 | 87 | 288 | partial (87 of 288) |
 | core | all other controllers | 0 | 1029 | pending |
 | smoke | all other controllers | 0 | 288 | pending |
 | cross_dev | all other controllers | 0 | 999 | pending |
@@ -27,8 +27,8 @@ pending (no records)
 
 | controller | success | Wilson 95 % CI | invalid starts | objects lost | timeouts (failed, no reason) | workspace stops | unsafe force | mean plan_ms | pending | status |
 |---|---|---|---|---|---|---|---|---|---|---|
-| a2rk_ref | 8/13 = 61.5 % | [35.5, 82.3] | 1 | 2 | 1 | 2 | 0 | 352 | 275 | partial (13 of 288) |
-| ours36_w32 | 6/14 = 42.9 % | [21.4, 67.4] | 1 | 3 | 4 | 1 | 0 | 375 | 274 | partial (14 of 288) |
+| a2rk_ref | 47/90 = 52.2 % | [42.0, 62.2] | 18 | 18 | 16 | 7 | 1 | 395 | 198 | partial (90 of 288) |
+| ours36_w32 | 46/87 = 52.9 % | [42.5, 63.0] | 16 | 10 | 29 | 1 | 0 | 393 | 201 | partial (87 of 288) |
 
 Pending (no records): kpam36, ours36, ours36_e0, ours36_e05, ours36_legacyfilter, ours36_nostage, ours36_rand, ours36_u, pddm36
 
@@ -61,30 +61,30 @@ pending (no a2rk_ref records in CORE36)
 
 | controller | success | 95 % CI | objects lost | status |
 |---|---|---|---|---|
-| a2rk_ref | 8/13 = 61.5 % | [35.5, 82.3] | 2 | partial (13 of 288) |
-| ours36_w32 | 6/14 = 42.9 % | [21.4, 67.4] | 3 | partial (14 of 288) |
+| a2rk_ref | 47/90 = 52.2 % | [42.0, 62.2] | 18 | partial (90 of 288) |
+| ours36_w32 | 46/87 = 52.9 % | [42.5, 63.0] | 10 | partial (87 of 288) |
 
 Pending (no records): kpam36, ours36, ours36_e0, ours36_e05, ours36_legacyfilter, ours36_nostage, ours36_rand, ours36_u, pddm36
 
 
-**Paired ours36_w32 vs a2rk_ref (SMOKE36, 12 common trials):** ours36_w32 6/12 = 50.0 % vs a2rk_ref 7/12 = 58.3 %; Δ -8.3 pp; discordant 0/1; exact McNemar p = 1.000.
-Objects lost on the common trials: ours36_w32 1, a2rk_ref 2.
+**Paired ours36_w32 vs a2rk_ref (SMOKE36, 87 common trials):** ours36_w32 46/87 = 52.9 % vs a2rk_ref 44/87 = 50.6 %; Δ +2.3 pp; discordant 4/2; exact McNemar p = 0.688.
+Objects lost on the common trials: ours36_w32 10, a2rk_ref 18.
 
 | by | level | n | ours36_w32 | a2rk_ref | Δ pp | discordant A/B | McNemar p |
 |---|---|---|---|---|---|---|---|
-| context | low | 8 | 4/8 = 50.0 % | 5/8 = 62.5 % | -12.5 | 0/1 | 1.000 |
-| context | none | 4 | 2/4 = 50.0 % | 2/4 = 50.0 % | +0.0 | 0/0 | 1.000 |
-| family/stratum | reorientation/face | 2 | 0/2 = 0.0 % | 0/2 = 0.0 % | +0.0 | 0/0 | 1.000 |
-| family/stratum | reorientation/yaw | 5 | 5/5 = 100.0 % | 5/5 = 100.0 % | +0.0 | 0/0 | 1.000 |
-| family/stratum | repose/face | 4 | 0/4 = 0.0 % | 1/4 = 25.0 % | -25.0 | 0/1 | 1.000 |
-| family/stratum | reposition/None | 1 | 1/1 = 100.0 % | 1/1 = 100.0 % | +0.0 | 0/0 | 1.000 |
+| context | low | 43 | 23/43 = 53.5 % | 25/43 = 58.1 % | -4.7 | 0/2 | 0.500 |
+| context | none | 44 | 23/44 = 52.3 % | 19/44 = 43.2 % | +9.1 | 4/0 | 0.125 |
+| family/stratum | reorientation/face | 24 | 5/24 = 20.8 % | 5/24 = 20.8 % | +0.0 | 1/1 | 1.000 |
+| family/stratum | reorientation/yaw | 16 | 16/16 = 100.0 % | 16/16 = 100.0 % | +0.0 | 0/0 | 1.000 |
+| family/stratum | repose/face | 27 | 5/27 = 18.5 % | 3/27 = 11.1 % | +7.4 | 3/1 | 0.625 |
+| family/stratum | reposition/None | 20 | 20/20 = 100.0 % | 20/20 = 100.0 % | +0.0 | 0/0 | 1.000 |
 
 
 ## 4. MPC36 filter counters (sums over records whose planner reports f_* counters)
 
 | set | controller | records | proposed | prescore rej. | workspace rej. | sweep rej. | kin rej./seen | kept | fallback ws/sweep/kin | f_empty per trial | mean f_ms per call | edge hits |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| smoke | ours36_w32 | 14 | 17405 | 0.8 % | 9.1 % | 0.0 % | 875/3660 | 2785 | 0/0/0 | 0.29 | 518 | 781 |
+| smoke | ours36_w32 | 86 | 100492 | 0.8 % | 5.5 % | 0.0 % | 5060/22154 | 17094 | 0/0/0 | 0.07 | 604 | 3692 |
 
 
 ## 5. FACTORIAL36: effector (tool / bare) x fixture (low fixture / none), paired by base trial
