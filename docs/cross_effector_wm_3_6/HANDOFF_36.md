@@ -1,6 +1,6 @@
 # Phase 3.6 — Handoff (read this first after a context loss)
 
-Updated: 2026-11-11 18:30 CET (second budget cut; core 3+3 workers, chain crosstest → factorial72 → kpam → pddm20)
+Updated: 2026-11-11 19:30 CET (core 3+3, crossdev64 3, crosstest32 2, chain gap-filling)
 
 ## Resume after power loss (as of 16:40)
 ```

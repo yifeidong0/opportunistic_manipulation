@@ -24,8 +24,6 @@ while true; do
     if [ $((n + par)) -le $CAP ]; then
       scripts/guard/launch.sh $name 1G -- python scripts/guard/queue.py $list --parallel $par --min-free-gb 14 && date > $M/$name.launched && echo "launched $name x$par"
       n=$((n + par))
-    else
-      break
     fi
   done
   sleep 90

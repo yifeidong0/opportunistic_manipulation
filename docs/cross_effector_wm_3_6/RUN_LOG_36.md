@@ -26,3 +26,8 @@
 - Counts at 18:26: core ours36 248, a2rk_ref 346, cross_dev ours36 135 (110 of the 498 in the 64-group subset), wmfeat cross_dev 554 records, cross_test 0, pddm/kpam 0. Memory 19 GB available, 11 workers.
 - Measured rate over 17:30–18:26: core ours36 2.5 trials/min on 4 workers, cross_dev 1.6/min on 3 → ≈ 0.55 trials/min/worker (my 17:30 estimate of 1.5 was wrong by 2.7×; the 40 s mean was measured on SMOKE36 whose yaw/reposition trials end early).
 - Decision (PLAN §5): core both arms 3 workers each to the stop (paired prefix result); deploy execution dropped; cross_test 32 groups; factorial 72 base; PDDM 20 trials; chain order crosstest → factorial72 → kpam core → pddm20 → wmfeat test → w32 subset → rand → kpam smoke.
+
+## 19:30 — hourly checkpoint
+- Counts: core ours36 414, a2rk_ref 509 (common prefix 414: ours36 277 vs a2rk_ref 264, 30 wins / 17 losses, p = 0.079, PARTIAL); cross_dev ours36 221 (196 of 498 in the 64-group subset), wmfeat cross_dev 607 records (64-group subset complete); cross_test, factorial, kpam, pddm 0. Memory 20 GB available.
+- Two workers were idle for ≈ 20 min: the chain's strict order waited for 3 free workers; fixed (chain now fills gaps with later, smaller queues) and q36_crosstest32 launched by hand with 2 workers (marker written).
+- Plan for 20:15: stop q36_crossdev64 (labels after the selector freeze cannot enter the fit), fit and freeze selectors on the labels present, restart q36_crosstest32 with more workers.
