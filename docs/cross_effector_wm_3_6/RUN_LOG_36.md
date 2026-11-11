@@ -41,3 +41,8 @@
 - Counts: core ours36 626, a2rk_ref 797 (common prefix 627: ours36 406 vs a2rk_ref 391, 45 wins / 30 losses, p = 0.105, PARTIAL); cross_test ours36 191/250; factorial 98/216; kpam36 / pddm36 / ours36_w32 core 0 (waiting in the chain for free workers). 11 workers, 20 GB available.
 - Page builder (scripts/v36/site36.py), mosaic and compare plans (plans36) dry-run on the current records: OK.
 - Plan: cross_test finishes ≈ 21:45 → chain starts kpam36 core, pddm36 (20) and wmfeat cross_test; ≈ 22:00 core queues narrowed to 2 + 2 and the chain stopped so that 3–4 workers render the main / reference mosaics, the comparison rows and the factorial quartets; 23:00 stop all new jobs.
+
+## 22:05 — rendering started; instruction §13 extension received
+- 21:58: chain and q36_core_ref stopped (a2rk_ref 872 ≥ ours36 prefix); q36_core_ours36 ×3, q36_wf_test32 ×1, q36_core_pddm36 (20) ×1, q36_core_kpam36 ×1 started; cross_test 243/250, factorial 149/216.
+- 22:02: render plans main (ours36 core, 5 slots × 9 panels, 190 s), ref (a2rk_ref, 5 slots, 211 s), cmp (10 core rows ours36 / a2rk_ref), quartet (8 factorial quartets); 108 render jobs in q36v_render ×3.
+- 22:05: user extension §13 (W36-GR) starts; deadline 2026-11-12 10:05 CET (PLAN §6). Original queues untouched.
