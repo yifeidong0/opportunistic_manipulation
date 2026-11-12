@@ -5,9 +5,9 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 1.65 h (21:15–22:55) | counted only while the session is working (waits on queues not counted) |
+| active orchestration/experiment time | 2.4 h (21:15–23:40) | counted only while the session is working (waits on queues not counted) |
 | CPU-worker hours | 5.4 (Gate A 0.6; pilot collection 80 jobs ≈ 4.5 worker-h; grid renders 0.3); full round running on 7 workers since 22:35 | sum over guarded workers, from unit logs |
-| GPU-hours | 0.15 (13 L2 trainings ≈ 8 min; L1-38 training running since 22:45) |
+| GPU-hours | 0.9 (L2 trainings ≈ 25 min incl. diagnostics; L1-38 30 min) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
 | minimum active effort (20 h) reached | no | |
 
@@ -45,3 +45,7 @@
 - Pilot complete 22:34 (80 / 80, ≈ 105k charged ticks per arm). RESULTS §3: coupled collector E beats ordinary-root uniform play on fine nodes (16/16 contexts), macro edges, face changes and rare transitions (p ≤ 0.001); root diversity alone adds fine nodes only; E > D (fine-only) on macro edges and rare transitions; C (local continuation) produces the most face changes. seg38_pilot = 11,714 rows.
 - Gate B v0 (RESULTS §4): all L2-38 variants at the no-motion rotation error, train error as high as val → under-fitting; Huber-mean / overfit / balance diagnostics launched (p38_l2diag). L1-38 training on all pilot ticks running (p38_gpu_pilot, 3,000 steps).
 - Full collection round launched 22:35 (q38_full: 5 arms × 32 contexts × 12k ticks, 160 jobs, 7 workers; pilot contexts resume from their 6k ticks). Grid figures for the 16 pilot E contexts rendered (results/phase_3_8/figures/grid, copies in interesting_results/308/graph_grids).
+## 2026-11-12 23:40 — Gate B diagnostics, L1-38, online comparator, documentary, Gate C prefix launched
+- Gate B diagnostics (RESULTS §4.1): the NLL objective ignored the primitive (u-sensitivity 1.3°) and could not memorise 256 rows; Huber mean loss + face balance fits the training set (12.9° / 23.4°) and uses u (24°), validation face rows 57° vs 64° no-motion, regret 18–20° vs 23.6°. Data-size curve + per-arm Huber models training (p38_l2curve).
+- L1-38 trained (p38_gpu_pilot: 621k ticks, 30 min GPU). L1 closed-loop imagination comparator (RESULTS §4.2): face rows 49.7° vs 64.0° no-motion, regret 15.8 vs 18.8 → **Gate B failed for L2-38** (worse than the online-feasible L1 comparator on both criteria). Decision (ledger): keep ours38 (L2 depth-2) for the predeclared contrast, add ours38_l1seq (contact-sequence search with L1 imagination), compare with flat38 and ours36 on the 72-trial dev prefix (q38_dev_v38, 2 workers; ours36 on all 360 dev trials since 23:00, q38_dev_ours36, 3 workers).
+- Documentary clip renderer (user request 23:12): scripts/v38/playvid38.py; smoke clip results/phase_3_8/videos/play/smokeE.mp4 (56.9 s, 1.0×); 5 contexts (DOC_CLIPS_38.json, one per fixture category, non-pilot so every branch shard is stored) render automatically after their E collection; play38 now stores every branch shard and the per-decision reset log (E arm moved first in the full round at 23:17; A–D unchanged).

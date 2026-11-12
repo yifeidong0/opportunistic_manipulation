@@ -62,7 +62,7 @@ def main():
         dur.append((es[0]["ticks"], float(np.expm1(D["Y"][i, 24]))))
         if n % 50 == 0:
             print(n, len(idx), f"{time.time() - t0:.0f}s", flush=True)
-    sel = idx[ok]; P = dict(mu=MU[:, ok], ep=EP[:, ok]); res = dict(tag=x.tag, wm=x.wm, n_rows=int(len(sel)), n_face=int((D["FL"][sel, 0] > 0.5).sum()), failed=int((~ok).sum()), wall_s=time.time() - t0)
+    sel = idx[ok]; P = dict(mu=MU[:, ok], ep=EP[:, ok]); res = dict(tag=x.tag, wm=x.wm, n_rows=int(len(sel)), n_face=int((D["FL"][sel, 0] > 0.5).sum()), failed=int((~ok).sum()), wall_s=time.time() - t0, rows=sel.tolist())
     res["val"] = metrics(P, D, sel, x.tag); fm = D["FL"][sel, 0] > 0.5
     res["val_face_only"] = metrics(dict(mu=P["mu"][:, fm], ep=P["ep"][:, fm]), D, sel[fm], x.tag) if fm.any() else None
     nm = dict(mu=np.zeros((1, len(sel), N_Y), np.float32)); nm["mu"][:, :, 24] = D["Y"][:, 24].mean(); res["no_motion_same_rows"] = metrics(nm, D, sel, "no_motion"); res["duration_imag_vs_true"] = dict(mean_imag=float(np.mean([a for a, b in dur])), mean_true=float(np.mean([b for a, b in dur])), mae=float(np.mean([abs(a - b) for a, b in dur])))
