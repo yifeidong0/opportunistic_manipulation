@@ -43,6 +43,9 @@ def main():
         S = strata(D); res = dict(seg=x.seg, seg_sha=meta["sha"], n=meta["n"], models={}, no_motion={s: metrics(no_motion(D, i), D, i, "no_motion") for s, i in S.items() if s != "train"})
         for name in x.models:
             m = Macro38.load(Path("results/phase_3_8/models") / f"l2_{name}", feat, dev); res["models"][name] = {s: metrics(m.predict(D["X"][i], oid[i], tid[i]), D, i, name) for s, i in S.items() if s != "train"}
+            # action sensitivity: the primitive block (u, 135:157) permuted across rows; a model that ignores u keeps its metrics
+            i = S["val"]; Xs = D["X"][i].copy(); rng = np.random.default_rng(1); Xs[:, 135:157] = Xs[rng.permutation(len(i)), 135:157]; Ps = m.predict(Xs, oid[i], tid[i]); P0 = m.predict(D["X"][i], oid[i], tid[i])
+            res["models"][name]["val_u_shuffled"] = metrics(Ps, D, i, name + "_ushuf"); res["models"][name]["u_sensitivity_deg"] = float(np.degrees(np.linalg.norm(Ps["mu"].mean(0)[:, 6:9] - P0["mu"].mean(0)[:, 6:9], axis=1)).mean())
         if x.out:
             Path(x.out).parent.mkdir(parents=True, exist_ok=True); tmp = Path(x.out + ".tmp"); tmp.write_text(json.dumps(res, indent=1)); tmp.replace(x.out)
         for k, v in res["models"].items():
