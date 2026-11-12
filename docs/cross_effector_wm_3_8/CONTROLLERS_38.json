@@ -1,0 +1,10 @@
+{
+ "_meta": {"note": "Phase 3.8 controllers. mode: ours38 = route-balanced L2 depth-2 sequence search + L1 closed-loop refinement + v38 closed-loop executor; flat38 = same proposals/executor/filters/staging, L1 single-primitive imagination only; longflat38 = L1 two-primitive imagination at the same candidate budget; eval36 = frozen Phase 3.6 controller run unchanged on the 3.8 trials. wm = L1 checkpoint (l1_pilot = Phase 3.8 data only); l2 = results/phase_3_8/models/l2_<tag>. stage = orientation-first staging (enter 0.8 / exit 1.5 of the rotation tolerance), identical in every v38 arm.",
+           "prims": "src/opportunistic_play/phase38/prims38.py (sha recorded per record)"},
+ "ours36": {"mode": "eval36", "ctrl36": "ours36", "desc": "Frozen Phase 3.6 controller (W36-G + MPC36), strongest applicable historical reference"},
+ "flat38": {"mode": "flat38", "wm": "results/phase_3_8/models/l1_pilot", "l2": null, "stage": {"order": "R", "enter": 0.8, "exit": 1.5}, "planner": {}, "desc": "Matched flat L1 planner: v38 proposals + executor, L1-38 closed-loop imagination, single primitive"},
+ "longflat38": {"mode": "longflat38", "wm": "results/phase_3_8/models/l1_pilot", "l2": null, "stage": {"order": "R", "enter": 0.8, "exit": 1.5}, "planner": {}, "desc": "Long-horizon flat L1: two-primitive closed-loop imagination, same candidate budget"},
+ "ours38": {"mode": "ours38", "wm": "results/phase_3_8/models/l1_pilot", "l2": "pilot_E_s0", "stage": {"order": "R", "enter": 0.8, "exit": 1.5}, "planner": {}, "desc": "Hierarchy: L2-38 depth-2 route search (particles per member) + L1-38 refinement + v38 executor"},
+ "ours38_smoke": {"mode": "ours38", "wm": "results/phase_3_6/models/w36_G", "l2": "smokeA_s0", "stage": {"order": "R", "enter": 0.8, "exit": 1.5}, "planner": {}, "desc": "pipeline smoke test only (W36-G as L1, 6-epoch L2) — never a result"},
+ "flat38_smoke": {"mode": "flat38", "wm": "results/phase_3_6/models/w36_G", "l2": null, "stage": {"order": "R", "enter": 0.8, "exit": 1.5}, "planner": {}, "desc": "pipeline smoke test only"}
+}
