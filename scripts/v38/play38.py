@@ -120,7 +120,7 @@ class Collector38:
         a = self.a; sc = self.base.scene(i); rng = np.random.default_rng(sc["seed"] + 380); fx = [dict(name=f"fx{k}", center=f["center"], half=f["half"], yaw=f.get("yaw", 0.0), mu=f.get("mu", 0.6)) for k, f in enumerate(sc["fixtures"])] or None
         env = make_rigid_env(a.tool, self.T_GT, grasp_width=self.grasp["width"], tool_collision=CAT["tools"][a.tool]["collision"], object_spec=self.spec, fixtures=fx); u = env.unwrapped; out_r, out_t = [], []
         stat = dict(decisions=0, branches=0, entry_fail=0, face_changes=0, handoffs=0, lost=0, val_ticks=0, root_ticks=0, roots_tried=0, roots_ok=0, restores=0, invalid_restores=0, b_root=0, b_local=0, b_glob=0, b_err=0, b_cov=0, b_rand=0, archive=0); t0 = time.time()
-        arch = []; self.degree = {}; self.macro_fams = {}; self.val_log = []; self.fam_done = {}; self._arch = arch; self._in_c = False; sc["context_sig"] = hashlib.sha256(json.dumps(dict(tool=a.tool, grasp=self.grasp["id"], asset=a.asset, fixtures=sc["fixtures"], env=ENV_VERSION, prims=PRIMS38_SHA, roots=ROOTS38_SHA), sort_keys=True).encode()).hexdigest()[:16]
+        arch = []; self.degree = {}; self.macro_fams = {}; self.val_log = []; self.fam_done = {}; self._arch = arch; self._in_c = False; self.dec_logs = []; sc["context_sig"] = hashlib.sha256(json.dumps(dict(tool=a.tool, grasp=self.grasp["id"], asset=a.asset, fixtures=sc["fixtures"], env=ENV_VERSION, prims=PRIMS38_SHA, roots=ROOTS38_SHA), sort_keys=True).encode()).hexdigest()[:16]
         bx = [dict(center=b["center"], half=b["half"], yaw=b.get("yaw", 0.0)) for b in sc["fixtures"]]; mix = MIX_ORDINARY if a.arm == "A" else MIX_DIVERSE
         try:
             RG = RootGen38(env, u, u.obj, self.entry, bx, self.T_GT, rng); geom = None; obj = None
@@ -158,15 +158,16 @@ class Collector38:
                     bucket = "b_" + bucket
                 else:
                     e = cur; bucket = "b_local"
-                stat[bucket] = stat.get(bucket, 0) + 1
+                stat[bucket] = stat.get(bucket, 0) + 1; dec_log = dict(decision=d, bucket=bucket, entry=e["j"], kind=e["kind"], root=e.get("root"), restore=None)
                 if e is not cur or d > 0:
-                    stat["restores"] += 1; ok, m = self.restore(u, e, stat)
+                    stat["restores"] += 1; ok, m = self.restore(u, e, stat); dec_log["restore"] = bool(ok)
                     if not ok:
-                        stat["invalid_restores"] += 1; e = root_e; stat["restores"] += 1; ok, m = self.restore(u, e, stat)
+                        stat["invalid_restores"] += 1; e = root_e; stat["restores"] += 1; ok, m = self.restore(u, e, stat); dec_log.update(fallback_root=True, restore2=bool(ok), entry=e["j"])
                         if not ok:
                             break
                 else:
                     m = u.measure()
+                self.dec_logs.append(dec_log)
                 saved = u.get_state_dict(); agg = aggregate_pairs(m); self._in_c = bool(agg["active"][PI["robot"]]); n_src = e["node"]; self.visits[n_src["key38"]] = self.visits.get(n_src["key38"], 0) + 1
                 cands = self.propose_branch(m, geom, obj, bx, rng, int(a.k))
                 if not cands:
@@ -186,7 +187,7 @@ class Collector38:
                     mk = n_src["cell"] + "|" + str(int(n_src["touching"])); self.macro_fams.setdefault(mk, set()).add(uu["family"]); km = f"{mk}>{uu['family']}"; self.macro.setdefault(km, {}); self.macro[km][n_dst["cell"] + "|" + rec["endpoint"]] = self.macro[km].get(n_dst["cell"] + "|" + rec["endpoint"], 0) + 1
                     self.edges.append(dict(src=n_src["key38"], dst=n_dst["key38"], family=uu["family"], endpoint=rec["endpoint"], face_change=fc, scene=i, decision=d, ticks=rec["charged"], rec=len(out_r), arch=rec.get("arch")))
                     out_r.append(rec); ends.append((rec, ent, n_dst))
-                    if tr is not None and (rec["effect"]["contact"] > 0 or rng.random() < 0.2):
+                    if tr is not None and (a.save_all or rec["effect"]["contact"] > 0 or rng.random() < 0.2):
                         out_t.append({k: (v.astype(np.float32) if hasattr(v, "dtype") and v.dtype == np.float64 else v) for k, v in tr.items()}); rec["traj"] = len(out_t) - 1
                         self.counts[rec["endpoint"]] = self.counts.get(rec["endpoint"], 0) + 1
                 ok_e = [x for x in ends if x[1] is not None]
@@ -203,9 +204,9 @@ class Collector38:
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--arm", required=True, choices=list("ABCDE")); ap.add_argument("--tool", required=True); ap.add_argument("--grasp", required=True); ap.add_argument("--asset", required=True); ap.add_argument("--fixture", default="none")
-    ap.add_argument("--ticks", type=int, default=6000); ap.add_argument("--seed", type=int, default=38); ap.add_argument("--out", required=True); ap.add_argument("--k", type=int, default=6); ap.add_argument("--decisions", type=int, default=10); ap.add_argument("--scene-limit", type=float, default=900); ap.add_argument("--max-scenes", type=int, default=60); ap.add_argument("--l2", default=None); x = ap.parse_args()
+    ap.add_argument("--ticks", type=int, default=6000); ap.add_argument("--seed", type=int, default=38); ap.add_argument("--out", required=True); ap.add_argument("--k", type=int, default=6); ap.add_argument("--decisions", type=int, default=10); ap.add_argument("--scene-limit", type=float, default=900); ap.add_argument("--max-scenes", type=int, default=60); ap.add_argument("--l2", default=None); ap.add_argument("--no-save-all", action="store_true", help="store only contact branches (+20 %) as before 23:05 on 2026-11-12; default stores every executed branch so the chronological play can be replayed"); x = ap.parse_args()
     split = json.loads(P31.split_file().read_text()); grasp = CAT["grasps"][x.grasp]
-    a = argparse.Namespace(asset=x.asset, tool=x.tool, seed=x.seed, pool=30, k=x.k, decisions=x.decisions, settle=14, scene_limit=x.scene_limit, select="uniform", pom=None, reflex=2, p_hold=0.25, mix="{}", scale=None, scenes="single", library=None, arm=x.arm, fixture=x.fixture)
+    a = argparse.Namespace(asset=x.asset, tool=x.tool, seed=x.seed, pool=30, k=x.k, decisions=x.decisions, settle=14, scene_limit=x.scene_limit, select="uniform", pom=None, reflex=2, p_hold=0.25, mix="{}", scale=None, scenes="single", library=None, arm=x.arm, fixture=x.fixture, save_all=not x.no_save_all)
     out = Path(x.out); out.mkdir(parents=True, exist_ok=True); f = out / "index.json"; C = Collector38(a, split, grasp)
     I = json.loads(f.read_text()) if f.exists() else dict(manifest=dict(object_spec=C.spec, args=vars(x), tool=x.tool, grasp_id=x.grasp, T_GT=grasp["T_GT"], catalog_sha=CAT["sha256"], attachment="rigid_v2_inertia_floor_1e-3", play_version="38", arm=x.arm, fixture=x.fixture, prims_sha=PRIMS38_SHA, roots_sha=ROOTS38_SHA, env=ENV_VERSION), episodes=[], scenes=[], seconds=0.0, counts={}, ticks=0, val_ticks=0, root_ticks=0, restores=0, status="RUNNING", stat_total={}, archive_bytes=0)
     C.counts = dict(I.get("counts", {})); i = len(I["scenes"]); t_job = time.time(); gf = out / "graph.json"; rf = out / "roots.json"
@@ -221,7 +222,7 @@ def main():
         P29.atomic_json(recs, out / fr); F = [dict(center=b["center"], half=b["half"], yaw=b.get("yaw", 0.0)) for b in sc["fixtures"]]; arch = getattr(C, "_arch", []); ab = 0
         if arch:
             P29.atomic_savez(out / f"arch_{i:05d}.npz", **{f"{e['j']}/{k}": v for e in arch for k, v in flat(e["state"])}); ab = (out / f"arch_{i:05d}.npz").stat().st_size
-            P29.atomic_json(dict(context_sig=sc.get("context_sig"), entries=[{k: v for k, v in e.items() if k != "state"} for e in arch], validation=C.val_log), out / f"arch_{i:05d}.json")
+            P29.atomic_json(dict(context_sig=sc.get("context_sig"), entries=[{k: v for k, v in e.items() if k != "state"} for e in arch], validation=C.val_log, decisions=C.dec_logs), out / f"arch_{i:05d}.json")
         I["episodes"] += [dict(file=fn, key=j, effector_id=x.tool, n_ticks=int(len(z["action"])), fixtures=F, scene=i, grasp_id=x.grasp, grasp_split="catalog", height_m=sc.get("height_m", 0.0)) for j, z in enumerate(trajs)]
         n_t = sum(int(r.get("charged", 0)) for r in recs) + int(stat["val_ticks"]); I["scenes"].append(dict({k: v for k, v in sc.items() if k != "root"}, root=sc.get("root"), n_rec=len(recs), stat=stat, wall=round(time.time() - t0, 1), ticks=n_t)); I["ticks"] += n_t; I["val_ticks"] += int(stat["val_ticks"]); I["root_ticks"] += int(stat["root_ticks"]); I["restores"] += stat["restores"]; I["counts"] = C.counts; I["seconds"] += time.time() - t0; I["archive_bytes"] += ab
         for k_, v_ in stat.items():
