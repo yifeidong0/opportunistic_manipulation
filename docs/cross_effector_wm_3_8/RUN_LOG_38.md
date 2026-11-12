@@ -5,8 +5,8 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 0.75 h (21:15–22:00) | counted only while the session is working (waits on queues not counted) |
-| CPU-worker hours | 0.4 (two Gate A probe rounds, 6 workers × ≈ 10 min each; third round running) | sum over guarded workers, from unit logs |
+| active orchestration/experiment time | 1.0 h (21:15–22:12) | counted only while the session is working (waits on queues not counted) |
+| CPU-worker hours | 0.6 (three Gate A rounds, 6 workers × ≈ 8 min; pilot collection running on 9 workers since 22:05) | sum over guarded workers, from unit logs |
 | GPU-hours | 0.0 | from guarded GPU units |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
 | minimum active effort (20 h) reached | no | |
@@ -29,3 +29,8 @@
 - Gate A round v0 (8 contexts × {fixture 10 mm, 5 mm, none} × 6 scenes × up to 3 per family): tpivot 29 / 432 face changes, hpivot 30 / 268, poke 14 / 430, slide 10 / 432, seat 223 / 278 handoffs (results/phase_3_8/probe/gateA_v0). Dominant pivot failures: wrong_moment (stale world pivot after sliding), stalled, lost contact; median support slide 50 mm — low fixtures do not arrest sliding for most of these flat objects.
 - Round v1 (object-anchored geometry, moment test with F > 3 N for 4 ticks): tpivot 49 / 432, hpivot 41 / 189 (T17 and T9 contexts 5–6 of 6–9); new failure "cube_lost" (84) because the feed keeps pushing a sliding object off the table; wrong_moment still 145 (tool bearing down on the top edge).
 - Round v2 launched 21:58: slide guard (release when the support slid > 80 mm with < 10° rotation), wrong-moment recovery (lower the anchor 12 mm, twice, before aborting), contact height capped at 0.85 H. Related work read for the reset design: OmniReset (arXiv 2603.15789), recorded in PLAN §3.4.
+## 2026-11-12 22:10 — Gate A round v2, collector, kill test, pilot launch
+- Gate A v2 (RESULTS §2): tpivot 38 / 432, hpivot 49 / 261 completed support-face changes (count criterion met), poke 9 / 432, slide 8 / 430, seat handoffs 224 / 268; no object lost. Dominant pivot failure is now "slid" (the object translates; physical for flat objects on a free table). Executor frozen at this version for the pilot (sha in every record).
+- scripts/v38/play38.py (arms A–E, roots38 families, archive restore with validity check, G_dyn/G_prim bookkeeping) smoke-tested on one context: 4 scenes, 1,844 ticks in 55 s (≈ 33 ticks/s/worker), roots 7 / 8 accepted (balanced, near, partial, ordinary, seated, face), 14 face changes.
+- Kill/resume test (instructions §12): unit p38_killtest SIGKILLed after 75 s with 2 scenes written (3,466 ticks, no temp files left); relaunch resumed at scene 3 and completed 5,475 ticks with the same scene seeds — passed.
+- Pilot collection launched 22:05: q38_pilot, jobs/p38_play_pilot.txt = 5 arms × 16 contexts (docs/cross_effector_wm_3_8/PILOT_CONTEXTS_38.json; the 4 Phase 3.7 held-out contexts excluded) × 6,000 charged ticks, 9 workers. scripts/v38/seg38.py written (segment dataset, 160 inputs / 27 targets / endpoint class / 5 flags, split by root family).

@@ -62,7 +62,7 @@ class RootGen38:
             p = np.array([xy[0], xy[1], 0.03]); d, gap = step_dir(self.obj, Rs, p, self.bx)
             if d is None:
                 return None
-            xy = xy + d * (gap - g)
+            xy = np.asarray(xy, float) + d[:2] * (gap - g)
             if abs(gap - g) < 0.002:
                 break
         return xy
