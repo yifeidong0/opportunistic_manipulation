@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-12 23:40 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-12 23:50 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -113,3 +113,15 @@ L1-38 (GeomWM31 architecture retrained from scratch on the 621,013 pilot ticks /
 | L1-38 closed-loop imagination | 34.3 | 49.7 | 16.1 | 5.6 | 0.71 | 0.19 | 15.8 |
 
 Imagined duration 45.1 ticks vs measured 39.2 (MAE 12.9 ticks). **Gate B verdict, round v1: FAILED for L2-38.** On face-change rows the L1 imagination reaches 49.7° (−22 % vs no-motion on the same rows) where the best L2-38 reaches 57.0–57.6° on all 220 validation face rows (−11 %); top-1 regret 15.8° vs 18.1–19.8°. The macro model does not improve on the online-feasible tick-model comparator by ≥ 15 % on either criterion — it is worse on both. Consequence for the controller comparison (PLAN §4 stage 5): the hierarchy arm keeps its L2 depth-2 search (ours38, L2 = pilot_all_huber_bal_long_s0, for the predeclared contrast), and the contact-sequence search is also run with L1-38 imagination as the predictor (ours38_l1seq = the longflat38 mode: same route quotas, executor and staging; two-primitive imagined composition), which is the online-feasible version of the hierarchy. Both are compared with the matched flat L1 planner and the frozen ours36 on the 72-trial stratified development prefix (PREFIX72_dev_ids.txt) before any expansion.
+
+### 4.3 Data-size curve and matched per-arm models (Huber + face balance, 400 epochs; results/phase_3_8/analysis/gateB_pilot_curve.json)
+| training set | n train | train rot. (°) | val rot. (°) | val face (°) | face recall | ranking ρ | regret (°) |
+|---|---|---|---|---|---|---|---|
+| no-motion | — | — | 23.5 | 64.2 | — | — | 23.6 |
+| 25 % of training roots | 2222 | 15.2 | 27.0 | 61.5 | 0.23 | 0.08 | 20.9 |
+| 50 % | 4443 | 13.2 | 26.5 | 59.7 | 0.31 | 0.09 | 20.8 |
+| 100 % (8,885 rows) | 8885 | 12.9 | 25.4 | 57.0 | 0.25 | 0.12 | 19.8 |
+| arm C rows only (1,838) | 1838 | 15.3 | 27.9 | 62.2 | 0.26 | 0.09 | 21.2 |
+| arm E rows only (1,649) | 1649 | 15.9 | 27.9 | 61.8 | 0.32 | 0.09 | 20.4 |
+
+Reading: the face-row error falls with data (61.5 → 59.7 → 57.0° for 25 / 50 / 100 % of the pilot roots) while the training error stays at 13–15°: the L2 is data-limited, not capacity-limited; the full round (≈ 3× the segments) is the next measurement. Matched single-arm models (C vs E, ≈ 1.7k rows each) are indistinguishable (62.2 vs 61.8°), so the collector differences of §3 have not yet turned into prediction differences at this budget (H2/H3 primary metric: null so far).
