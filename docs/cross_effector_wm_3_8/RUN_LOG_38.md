@@ -5,8 +5,8 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 0.0 h | counted only while the session is working (waits on queues not counted) |
-| CPU-worker hours | 0.0 | sum over guarded workers, from unit logs |
+| active orchestration/experiment time | 0.75 h (21:15–22:00) | counted only while the session is working (waits on queues not counted) |
+| CPU-worker hours | 0.4 (two Gate A probe rounds, 6 workers × ≈ 10 min each; third round running) | sum over guarded workers, from unit logs |
 | GPU-hours | 0.0 | from guarded GPU units |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
 | minimum active effort (20 h) reached | no | |
@@ -21,3 +21,11 @@
 ## Entries
 ## 2026-11-12 21:15 — start
 - Instructions read in full. Three code audits launched in parallel (physical layer; benchmark/eval; models/planners) to verify the §2 table of claimed Phase 3.7 limitations against source before any design. Docs skeleton created; source isolation: new code goes to scripts/v38/ and src/opportunistic_play/phase38/, Phase 3.6/3.7 modules are imported unchanged.
+
+## 2026-11-12 21:24 — plan frozen, manifest
+- PLAN_38.md frozen (hypotheses H1–H6, gates A–D, splits, statistics) from the three audits; FULL38 = 1,033 fresh trials (47 thin-upright removed), SMOKE38_DEV = 360 (10 per cell), LOCKED38 = 673 (docs/cross_effector_wm_3_8/MANIFEST_38_full.json, SMOKE38_DEV_ids.txt, LOCKED38_ids.txt).
+## 2026-11-12 21:30–22:00 — primitive library v38 and Gate A probe (three rounds)
+- src/opportunistic_play/phase38/prims38.py (closed-loop executor, six families), exec38.py (execution wrapper, tick logging in the Phase 3.1 shard format), scripts/v38/probe38.py (Gate A probe), roots38.py (root library, untested yet). Debugging on hammer × pudding box with rendered frames: four controller bugs fixed in sequence (approach-normal sign, position servo → feed-rate control, tangential direction, object-anchored pivot/arc).
+- Gate A round v0 (8 contexts × {fixture 10 mm, 5 mm, none} × 6 scenes × up to 3 per family): tpivot 29 / 432 face changes, hpivot 30 / 268, poke 14 / 430, slide 10 / 432, seat 223 / 278 handoffs (results/phase_3_8/probe/gateA_v0). Dominant pivot failures: wrong_moment (stale world pivot after sliding), stalled, lost contact; median support slide 50 mm — low fixtures do not arrest sliding for most of these flat objects.
+- Round v1 (object-anchored geometry, moment test with F > 3 N for 4 ticks): tpivot 49 / 432, hpivot 41 / 189 (T17 and T9 contexts 5–6 of 6–9); new failure "cube_lost" (84) because the feed keeps pushing a sliding object off the table; wrong_moment still 145 (tool bearing down on the top edge).
+- Round v2 launched 21:58: slide guard (release when the support slid > 80 mm with < 10° rotation), wrong-moment recovery (lower the anchor 12 mm, twice, before aborting), contact height capped at 0.85 H. Related work read for the reset design: OmniReset (arXiv 2603.15789), recorded in PLAN §3.4.
