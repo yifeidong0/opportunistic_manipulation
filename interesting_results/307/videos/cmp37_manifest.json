@@ -1,0 +1,273 @@
+{
+ "name": "cmp37",
+ "mode": "compare",
+ "title": "compare",
+ "rule": "same smoke trial per row under ours36 / ours36_cf / hmlp37 (columns); rows where ours36 succeeds and ours36_cf fails first, then the reverse, then the rest; 48 common valid trials",
+ "n_slots": 10,
+ "per_slot": 3,
+ "cols": 3,
+ "slot_ticks": [
+  601,
+  369,
+  601,
+  601,
+  322,
+  601,
+  601,
+  81,
+  79,
+  30
+ ],
+ "encoded_s": 392.6,
+ "playback": "1.0x (original simulation speed)",
+ "separator_s": 0.4,
+ "columns": [
+  {
+   "title": "Frozen Phase 3.6 \u2014 filtered candidates + tick-level model W36-G",
+   "set": "smoke",
+   "ctrl": "ours36"
+  },
+  {
+   "title": "Flat + contact feedback \u2014 ours36 with the bounded event-guarded executor",
+   "set": "smoke",
+   "ctrl": "ours36_cf"
+  },
+  {
+   "title": "Ours (hierarchy) \u2014 L2 ensemble depth-2 macro cost + L1 + contact feedback",
+   "set": "smoke",
+   "ctrl": "hmlp37"
+  }
+ ],
+ "rows": [
+  [
+   {
+    "set": "smoke",
+    "ctrl": "ours36",
+    "id": "s36_fix_008_pudding___048_hammer-g2",
+    "rec": "results/phase_3_6/eval/smoke/ours36/s36_fix_008_pudding___048_hammer-g2.json",
+    "label": "Frozen: hammer :g2 \u00b7 low wall 8 mm \u00b7 repose face \u00b7 success"
+   },
+   {
+    "set": "smoke",
+    "ctrl": "ours36_cf",
+    "id": "s36_fix_008_pudding___048_hammer-g2",
+    "rec": "results/phase_3_7/eval/smoke/ours36_cf/s36_fix_008_pudding___048_hammer-g2.json",
+    "label": "Flat: hammer :g2 \u00b7 low wall 8 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "smoke",
+    "ctrl": "hmlp37",
+    "id": "s36_fix_008_pudding___048_hammer-g2",
+    "rec": "results/phase_3_7/eval/smoke/hmlp37/s36_fix_008_pudding___048_hammer-g2.json",
+    "label": "Ours: hammer :g2 \u00b7 low wall 8 mm \u00b7 repose face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "smoke",
+    "ctrl": "ours36",
+    "id": "s36_fix_BUNNY_RATTLE__030_fork-g0",
+    "rec": "results/phase_3_6/eval/smoke/ours36/s36_fix_BUNNY_RATTLE__030_fork-g0.json",
+    "label": "Frozen: fork :g0 \u00b7 low step 5 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "smoke",
+    "ctrl": "ours36_cf",
+    "id": "s36_fix_BUNNY_RATTLE__030_fork-g0",
+    "rec": "results/phase_3_7/eval/smoke/ours36_cf/s36_fix_BUNNY_RATTLE__030_fork-g0.json",
+    "label": "Flat: fork :g0 \u00b7 low step 5 mm \u00b7 reorie yaw \u00b7 failure"
+   },
+   {
+    "set": "smoke",
+    "ctrl": "hmlp37",
+    "id": "s36_fix_BUNNY_RATTLE__030_fork-g0",
+    "rec": "results/phase_3_7/eval/smoke/hmlp37/s36_fix_BUNNY_RATTLE__030_fork-g0.json",
+    "label": "Ours: fork :g0 \u00b7 low step 5 mm \u00b7 reorie yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "smoke",
+    "ctrl": "ours36",
+    "id": "s36_fix_BUNNY_RATTLE__048_hammer-g0",
+    "rec": "results/phase_3_6/eval/smoke/ours36/s36_fix_BUNNY_RATTLE__048_hammer-g0.json",
+    "label": "Frozen: hammer :g0 \u00b7 low step 5 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "smoke",
+    "ctrl": "ours36_cf",
+    "id": "s36_fix_BUNNY_RATTLE__048_hammer-g0",
+    "rec": "results/phase_3_7/eval/smoke/ours36_cf/s36_fix_BUNNY_RATTLE__048_hammer-g0.json",
+    "label": "Flat: hammer :g0 \u00b7 low step 5 mm \u00b7 reorie yaw \u00b7 failure"
+   },
+   {
+    "set": "smoke",
+    "ctrl": "hmlp37",
+    "id": "s36_fix_BUNNY_RATTLE__048_hammer-g0",
+    "rec": "results/phase_3_7/eval/smoke/hmlp37/s36_fix_BUNNY_RATTLE__048_hammer-g0.json",
+    "label": "Ours: hammer :g0 \u00b7 low step 5 mm \u00b7 reorie yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "smoke",
+    "ctrl": "ours36",
+    "id": "s36_fix_Epson_DURABr__043_phillips_screwdriver-g1",
+    "rec": "results/phase_3_6/eval/smoke/ours36/s36_fix_Epson_DURABr__043_phillips_screwdriver-g1.json",
+    "label": "Frozen: screwdriver :g1 \u00b7 low wall 2 mm \u00b7 reorie face \u00b7 success"
+   },
+   {
+    "set": "smoke",
+    "ctrl": "ours36_cf",
+    "id": "s36_fix_Epson_DURABr__043_phillips_screwdriver-g1",
+    "rec": "results/phase_3_7/eval/smoke/ours36_cf/s36_fix_Epson_DURABr__043_phillips_screwdriver-g1.json",
+    "label": "Flat: screwdriver :g1 \u00b7 low wall 2 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "smoke",
+    "ctrl": "hmlp37",
+    "id": "s36_fix_Epson_DURABr__043_phillips_screwdriver-g1",
+    "rec": "results/phase_3_7/eval/smoke/hmlp37/s36_fix_Epson_DURABr__043_phillips_screwdriver-g1.json",
+    "label": "Ours: screwdriver :g1 \u00b7 low wall 2 mm \u00b7 reorie face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "smoke",
+    "ctrl": "ours36",
+    "id": "s36_none_BUNNY_RATTLE__030_fork-g0",
+    "rec": "results/phase_3_6/eval/smoke/ours36/s36_none_BUNNY_RATTLE__030_fork-g0.json",
+    "label": "Frozen: fork :g0 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "smoke",
+    "ctrl": "ours36_cf",
+    "id": "s36_none_BUNNY_RATTLE__030_fork-g0",
+    "rec": "results/phase_3_7/eval/smoke/ours36_cf/s36_none_BUNNY_RATTLE__030_fork-g0.json",
+    "label": "Flat: fork :g0 \u00b7 no fixture \u00b7 reorie yaw \u00b7 failure"
+   },
+   {
+    "set": "smoke",
+    "ctrl": "hmlp37",
+    "id": "s36_none_BUNNY_RATTLE__030_fork-g0",
+    "rec": "results/phase_3_7/eval/smoke/hmlp37/s36_none_BUNNY_RATTLE__030_fork-g0.json",
+    "label": "Ours: fork :g0 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "smoke",
+    "ctrl": "ours36",
+    "id": "s36_fix_Markings_Let__043_phillips_screwdriver-g1",
+    "rec": "results/phase_3_6/eval/smoke/ours36/s36_fix_Markings_Let__043_phillips_screwdriver-g1.json",
+    "label": "Frozen: screwdriver :g1 \u00b7 low block 10 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "smoke",
+    "ctrl": "ours36_cf",
+    "id": "s36_fix_Markings_Let__043_phillips_screwdriver-g1",
+    "rec": "results/phase_3_7/eval/smoke/ours36_cf/s36_fix_Markings_Let__043_phillips_screwdriver-g1.json",
+    "label": "Flat: screwdriver :g1 \u00b7 low block 10 mm \u00b7 repose face \u00b7 success"
+   },
+   {
+    "set": "smoke",
+    "ctrl": "hmlp37",
+    "id": "s36_fix_Markings_Let__043_phillips_screwdriver-g1",
+    "rec": "results/phase_3_7/eval/smoke/hmlp37/s36_fix_Markings_Let__043_phillips_screwdriver-g1.json",
+    "label": "Ours: screwdriver :g1 \u00b7 low block 10 mm \u00b7 repose face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "smoke",
+    "ctrl": "ours36",
+    "id": "s36_fix_008_pudding___033_spatula-g1",
+    "rec": "results/phase_3_6/eval/smoke/ours36/s36_fix_008_pudding___033_spatula-g1.json",
+    "label": "Frozen: spatula :g1 \u00b7 low wall 8 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "smoke",
+    "ctrl": "ours36_cf",
+    "id": "s36_fix_008_pudding___033_spatula-g1",
+    "rec": "results/phase_3_7/eval/smoke/ours36_cf/s36_fix_008_pudding___033_spatula-g1.json",
+    "label": "Flat: spatula :g1 \u00b7 low wall 8 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "smoke",
+    "ctrl": "hmlp37",
+    "id": "s36_fix_008_pudding___033_spatula-g1",
+    "rec": "results/phase_3_7/eval/smoke/hmlp37/s36_fix_008_pudding___033_spatula-g1.json",
+    "label": "Ours: spatula :g1 \u00b7 low wall 8 mm \u00b7 repose face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "smoke",
+    "ctrl": "ours36",
+    "id": "s36_fix_BUNNY_RATTLE__030_fork-g2",
+    "rec": "results/phase_3_6/eval/smoke/ours36/s36_fix_BUNNY_RATTLE__030_fork-g2.json",
+    "label": "Frozen: fork :g2 \u00b7 low step 5 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "smoke",
+    "ctrl": "ours36_cf",
+    "id": "s36_fix_BUNNY_RATTLE__030_fork-g2",
+    "rec": "results/phase_3_7/eval/smoke/ours36_cf/s36_fix_BUNNY_RATTLE__030_fork-g2.json",
+    "label": "Flat: fork :g2 \u00b7 low step 5 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "smoke",
+    "ctrl": "hmlp37",
+    "id": "s36_fix_BUNNY_RATTLE__030_fork-g2",
+    "rec": "results/phase_3_7/eval/smoke/hmlp37/s36_fix_BUNNY_RATTLE__030_fork-g2.json",
+    "label": "Ours: fork :g2 \u00b7 low step 5 mm \u00b7 reorie yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "smoke",
+    "ctrl": "ours36",
+    "id": "s36_fix_BUNNY_RATTLE__043_phillips_screwdriver-g3",
+    "rec": "results/phase_3_6/eval/smoke/ours36/s36_fix_BUNNY_RATTLE__043_phillips_screwdriver-g3.json",
+    "label": "Frozen: screwdriver :g3 \u00b7 low step 5 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "smoke",
+    "ctrl": "ours36_cf",
+    "id": "s36_fix_BUNNY_RATTLE__043_phillips_screwdriver-g3",
+    "rec": "results/phase_3_7/eval/smoke/ours36_cf/s36_fix_BUNNY_RATTLE__043_phillips_screwdriver-g3.json",
+    "label": "Flat: screwdriver :g3 \u00b7 low step 5 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "smoke",
+    "ctrl": "hmlp37",
+    "id": "s36_fix_BUNNY_RATTLE__043_phillips_screwdriver-g3",
+    "rec": "results/phase_3_7/eval/smoke/hmlp37/s36_fix_BUNNY_RATTLE__043_phillips_screwdriver-g3.json",
+    "label": "Ours: screwdriver :g3 \u00b7 low step 5 mm \u00b7 reorie yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "smoke",
+    "ctrl": "ours36",
+    "id": "s36_fix_Ecoforms_Pla__042_adjustable_wrench-g0",
+    "rec": "results/phase_3_6/eval/smoke/ours36/s36_fix_Ecoforms_Pla__042_adjustable_wrench-g0.json",
+    "label": "Frozen: adjustable wrench :g0 \u00b7 low wall 10 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "smoke",
+    "ctrl": "ours36_cf",
+    "id": "s36_fix_Ecoforms_Pla__042_adjustable_wrench-g0",
+    "rec": "results/phase_3_7/eval/smoke/ours36_cf/s36_fix_Ecoforms_Pla__042_adjustable_wrench-g0.json",
+    "label": "Flat: adjustable wrench :g0 \u00b7 low wall 10 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "smoke",
+    "ctrl": "hmlp37",
+    "id": "s36_fix_Ecoforms_Pla__042_adjustable_wrench-g0",
+    "rec": "results/phase_3_7/eval/smoke/hmlp37/s36_fix_Ecoforms_Pla__042_adjustable_wrench-g0.json",
+    "label": "Ours: adjustable wrench :g0 \u00b7 low wall 10 mm \u00b7 reposi pos \u00b7 success"
+   }
+  ]
+ ]
+}

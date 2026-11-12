@@ -34,3 +34,6 @@
 
 ## 2026-11-12 03:22 — oracle probe and 288 contact-feedback result
 - orc37 32 / 32 done 03:21: 4 / 32 like ours36 (RESULTS §6) → proposal coverage is the bottleneck. ours36_cf complete on 288: 120 vs 133 (p 0.019). Video rendering q37_vid ×2 launched (jobs/p36v_cmp37.txt); expansion of flath2_cf / hmlp37 / hdiff37 continues on 9 workers.
+
+## 2026-11-12 03:32 — comparison video
+- cmp37 (ours36 / ours36_cf / hmlp37, 10 rows of the 48 prefix) rendered twice (second time with readable column titles added to video36.METHOD, additive only), QA 63/63, 392.6 s at 1.0×, copied to interesting_results/307/videos/. Expansion queues: ours36_cf 288 done; flath2_cf / hmlp37 / hdiff37 + prefix ablations running on 9 workers (ETA ≈ 05:30).

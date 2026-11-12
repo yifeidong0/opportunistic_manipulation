@@ -33,6 +33,8 @@ T36 = {}
 for _set in SETS:
     for _t in json.loads((D / f"MANIFEST_36_{_set}.json").read_text())["trials"]:
         T36[_t["id"]] = dict(_t, set36=_set)
+METHOD.update({"ours36_cf": "Flat + contact feedback — frozen planner with the bounded event-guarded executor", "hmlp37": "Hierarchy (L2 ensemble) — depth-2 macro cost + tick model + contact feedback",
+               "hdiff37": "Hierarchy (L2 diffusion) — depth-2 macro cost + tick model + contact feedback", "flath2_cf": "Flat depth-2 — tick-level two-step look-ahead + contact feedback", "orc37": "Privileged oracle — simulator ranking of the shared candidates (diagnostic)"})   # Phase 3.7 additions (additive only)
 
 
 def tool_name(t):
