@@ -1,0 +1,100 @@
+{
+ "created": "2026-11-12 01:21:37 +0100",
+ "closure": "complete",
+ "closure_reason": "Original run budget_closed 23:00 11-11 (CORE36 prefix 777/1,029 pairs, deploy/catalog dropped by predeclared budget cuts); \u00a713 GR extension complete 01:20 11-12 (540/540 paired trials). All cells classified in REPORT_36 \u00a78/\u00a79; no bdex units active; no Phase 3.6 writer remains.",
+ "commit": "911869b15b84f31835bb4492b0c96a3a9d6bb45c",
+ "branch": "nov_5_contact_graph_2_13",
+ "doc_sha256_16": {
+  "BASELINES_36.md": "3aa739db4853449e",
+  "CATALOG_36.json": "8ebd2bb394f7ca22",
+  "CLAUDE_INSTRUCTIONS_36.md": "c68484ae0186144c",
+  "CONTROLLERS_36.json": "d8fdfce3be91d4ad",
+  "FAILURES_36.md": "903c062d20189b56",
+  "HANDOFF_36.md": "30d774fb8705d328",
+  "MANIFEST_36_catalog.json": "619dfd9efd914a03",
+  "MANIFEST_36_core.json": "689043235cc9f9a7",
+  "MANIFEST_36_cross_dev.json": "f514db6e2a86f7e0",
+  "MANIFEST_36_cross_test.json": "1e9d29f5f28d937a",
+  "MANIFEST_36_deploy.json": "111a829972bf8f0c",
+  "MANIFEST_36_factorial.json": "2dd319529d676758",
+  "MANIFEST_36_smoke.json": "c37975a5fe9d187d",
+  "METHOD_36.md": "8982294444a5f186",
+  "PLAN_36.md": "1ba1d6a4bada4c9f",
+  "PLAY_CONTEXTS_36.json": "343fd0ca4c512759",
+  "REPORT_36.md": "dadb4aff00e9345b",
+  "RESULTS_36.md": "554ccf32cd60eac1",
+  "RUN_LOG_36.md": "4955ff2a33209e37",
+  "SELECTIONS_FREEZE_36.json": "4c66c3a597da52dd",
+  "SPLITS_36.json": "8c3710d665736cec"
+ },
+ "selected_controller": "ours36",
+ "controllers": {
+  "a2rk_ref": {
+   "wm": "results/phase_3_2/wm/w32",
+   "wm_sha_expected": "a900ce6969fff758"
+  },
+  "ours36_w32": {
+   "wm": "results/phase_3_2/wm/w32",
+   "wm_sha_expected": "a900ce6969fff758"
+  },
+  "ours36": {
+   "wm": "results/phase_3_6/models/w36_G",
+   "wm_sha_expected": "382eb340ccb6263c"
+  },
+  "ours36_u": {
+   "wm": "results/phase_3_6/models/w36_U",
+   "wm_sha_expected": "de9600d3a6c1abe3"
+  },
+  "ours36_gr": {
+   "wm": "results/phase_3_6/models/w36_GR",
+   "wm_sha_expected": "10038842deaefef8"
+  }
+ },
+ "checkpoints": {
+  "W36-U": "de9600d3a6c1abe3",
+  "W36-G": "382eb340ccb6263c",
+  "W36-GR": "10038842deaefef8",
+  "W32": "a900ce6969fff758"
+ },
+ "play_sessions_complete": {
+  "U": 32,
+  "G": 32,
+  "GR": 32
+ },
+ "play_charged_ticks": {
+  "U": 426807,
+  "G": 437632,
+  "GR": 473402
+ },
+ "eval_record_counts": {
+  "smoke/a2rk_ref": 288,
+  "smoke/ours36": 288,
+  "smoke/ours36_e0": 108,
+  "smoke/ours36_gr": 288,
+  "smoke/ours36_legacyfilter": 114,
+  "smoke/ours36_nostage": 150,
+  "smoke/ours36_u": 214,
+  "smoke/ours36_w32": 288,
+  "core/a2rk_ref": 879,
+  "core/kpam36": 147,
+  "core/ours36": 782,
+  "core/ours36_gr": 252,
+  "core/pddm36": 14,
+  "cross_dev/ours36": 281,
+  "cross_test/ours36": 250,
+  "factorial/ours36": 216
+ },
+ "active_units": "",
+ "dirty_tracked_files": "",
+ "artifact": "https://claude.ai/artifact/5rMytw6C7YJgsixVEuu47d",
+ "deferred_from_36": [
+  "DEPLOY36 execution",
+  "CATALOG36",
+  "ours36_rand",
+  "ours36_w32 on core subset",
+  "kpam36 on SMOKE36",
+  "contact feedback in primitives",
+  "lever/wedge",
+  "teacher arm"
+ ]
+}
