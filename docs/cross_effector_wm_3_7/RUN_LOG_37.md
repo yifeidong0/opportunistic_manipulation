@@ -17,3 +17,7 @@
 ## 01:42–01:46 — controllers and the planner-side feature mismatch
 - eval37.py (copy of eval36 + contact-feedback hook + MPC37 class swap), CONTROLLERS_37.json (ours36_cf, hmlp37, hdiff37, flath2_cf, hmlp37_nocf, hmlp37_noepi), jobs37.py (48-id stratified prefix, hash order). Single-trial smoke runs of all four arms completed (66–88 s per trial).
 - hmlp37 trace: macro sequence costs ≈ 2.8 × 10⁵, member spread 3,098°, no second-level candidates — z-score diagnostic shows the contact-token block at |z| = 10⁶ (near-constant training features divided by a 1e-6 std). Fix: input std floor 0.1 + clipping ±6; body-frame inputs/targets; diffusion x0 clipping + ᾱ floor 1e-3. v1 models training (p37_gateB4). Queue q37_p48_flat (ours36_cf + flath2_cf on the 48 prefix, 6 workers) launched 01:45; hierarchy arms wait for v1.
+
+## 2026-11-12 02:13 — Gate B v1 / v2 and the flat control arms
+- gateB_v1 (01:59) and gateB_v2 (02:11): macro models remain at the no-motion level (RESULTS §3); Gate B failed in three rounds. L2 for the hierarchy arms chosen by the predeclared primary metric before any hierarchical record: mlp_s1_b (ensemble arm), diff_s1_b @ 10 steps (diffusion arm); CONTROLLERS_37 updated; q37_p48_hier ×6 launched 02:13 (96 trials). Diagnosis job p37_gateB6 (data-size curve) launched.
+- Flat arms on the 48 prefix: ours36 20 / ours36_cf 16 / flath2_cf 18 (RESULTS §4). DG37: 15 / 32 contexts complete (restore validity 99.4 %).

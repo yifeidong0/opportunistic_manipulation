@@ -138,7 +138,7 @@
    "w_edge36": 1.0,
    "edge_margin": 0.08,
    "mpc37": true,
-   "l2": "mlp_s0",
+   "l2": "mlp_s1_b",
    "w_macro": 1.0,
    "m_first": 6,
    "m_second": 8,
@@ -157,7 +157,7 @@
    "enter": 0.8,
    "exit": 1.5
   },
-  "desc": "OURS-HMLP: ours36_cf + depth-2 macro search with the ensemble MLP macro model mlp_s0 (L2) as an added cost (w_macro 1.0, 6 first x 8 second candidates, CVaR 0.25 tail 0.5, time 0.1, violation 1.0, epistemic 0.3).",
+  "desc": "OURS-HMLP: ours36_cf + depth-2 macro search with the ensemble MLP macro model mlp_s1_b (chosen 02:12 by the Gate B primary metric among the MLP rounds, before any hierarchical control record) (L2) as an added cost (w_macro 1.0, 6 first x 8 second candidates, CVaR 0.25 tail 0.5, time 0.1, violation 1.0, epistemic 0.3).",
   "wm_sha_expected": "382eb340ccb6263c",
   "cf": {
    "mode": "privileged",
@@ -203,7 +203,7 @@
    "w_edge36": 1.0,
    "edge_margin": 0.08,
    "mpc37": true,
-   "l2": "diff_s0",
+   "l2": "diff_s1_b",
    "w_macro": 1.0,
    "m_first": 6,
    "m_second": 8,
@@ -213,7 +213,7 @@
    "lam_viol": 1.0,
    "lam_epi": 0.3,
    "n_samples": 16,
-   "l2_steps": 25
+   "l2_steps": 10
   },
   "gen_cfg": {
    "arc_tip": true
@@ -223,7 +223,7 @@
    "enter": 0.8,
    "exit": 1.5
   },
-  "desc": "OURS-HDIFF-M: hmlp37 with the conditional diffusion macro model diff_s0 (25 DDIM steps, 16 samples; flags/loss probability unavailable -> 0; spread = sample diversity).",
+  "desc": "OURS-HDIFF-M: hmlp37 with the conditional diffusion macro model diff_s1_b (10 DDIM steps; chosen 02:12 by the Gate B primary metric, 16 samples; flags/loss probability unavailable -> 0; spread = sample diversity).",
   "wm_sha_expected": "382eb340ccb6263c",
   "cf": {
    "mode": "privileged",
@@ -328,7 +328,7 @@
    "w_edge36": 1.0,
    "edge_margin": 0.08,
    "mpc37": true,
-   "l2": "mlp_s0",
+   "l2": "mlp_s1_b",
    "w_macro": 1.0,
    "m_first": 6,
    "m_second": 8,
@@ -347,7 +347,7 @@
    "enter": 0.8,
    "exit": 1.5
   },
-  "desc": "Ablation: hierarchy (mlp_s0 macro cost) without the contact-feedback executor.",
+  "desc": "Ablation: hierarchy (mlp_s1_b (chosen 02:12 by the Gate B primary metric among the MLP rounds, before any hierarchical control record) macro cost) without the contact-feedback executor.",
   "wm_sha_expected": "382eb340ccb6263c"
  },
  "hmlp37_noepi": {
@@ -387,7 +387,7 @@
    "w_edge36": 1.0,
    "edge_margin": 0.08,
    "mpc37": true,
-   "l2": "mlp_s0",
+   "l2": "mlp_s1_b",
    "w_macro": 1.0,
    "m_first": 6,
    "m_second": 8,

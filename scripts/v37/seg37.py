@@ -63,7 +63,7 @@ def gr_roots(d, recs):
 
 
 def main():
-    X, Y, FL, RS, META = [], [], [], [], []; gprim = {a: dict(nodes=Counter(), edges=Counter(), face_edges=Counter(), ticks=0) for a in ARMS}
+    X, Y, FL, RS, META, A8 = [], [], [], [], [], []; gprim = {a: dict(nodes=Counter(), edges=Counter(), face_edges=Counter(), ticks=0) for a in ARMS}
     ctxs = sorted(p.parent.name for p in (ROOT / "U" / "s1").glob("*/index.json")); hold = sorted(ctxs, key=lambda c: h16("hold37|" + c))[:N_HOLD_CTX]
     oids, tids = {}, {}
     for arm in ARMS:
@@ -102,12 +102,13 @@ def main():
                 n0 = phi(r["node_src"]["cell"], tok0[I_ROBOT, 0] > 0.5, tok0[I_STEP, 0] > 0.5, True); n1 = phi(r["node_dst"]["cell"], tokL[I_ROBOT, 0] > 0.5, tokL[I_STEP, 0] > 0.5, bool(ef["rest"]))
                 gp = gprim[arm]; gp["nodes"][n0] += 1; gp["nodes"][n1] += 1; gp["edges"][(n0, src, n1)] += 1
                 if fl[3] > 0: gp["face_edges"][(n0, src, n1)] += 1
+                a8 = np.zeros((8, 7), np.float32); aa = get("action")[:8]; a8[:len(aa)] = aa; A8.append(a8.ravel())
                 X.append(x.astype(np.float32)); Y.append(y.astype(np.float32)); FL.append(fl); RS.append(rs)
                 META.append(dict(arm=arm, ctx=ctx, scene=sc, root=root, decision=int(r["decision"]), group=f"{arm}/{ctx}/{sc}/{r['decision']}", src=src, kind=r["kind"], split=split, oid=oid, tid=tid, dir=str(d), file=fn, key=int(key), i_end=ie,
                                  n_ticks=int(e["n_ticks"]), phi0=n0, phi1=n1, fixture=fx or "none", height=float(e.get("height_m", 0.0)), reset_from=r.get("reset_from"), ang_settled=float(ef["ang_settled"]), q0=g["q0"], p0=g["p0"], q2=g["q2"], p2=g["p2"]))
             print(arm, ctx, len(META), flush=True)
     X, Y, FL, RS = map(np.asarray, (X, Y, FL, RS)); tmp = OUT / "seg37.tmp.npz"
-    np.savez_compressed(tmp, X=X, Y=Y, FL=FL, RS=RS, oid=np.array([m["oid"] for m in META]), tid=np.array([m["tid"] for m in META])); os.replace(tmp, OUT / "seg37.npz")
+    np.savez_compressed(tmp, X=X, Y=Y, FL=FL, RS=RS, A8=np.asarray(A8, np.float32), oid=np.array([m["oid"] for m in META]), tid=np.array([m["tid"] for m in META])); os.replace(tmp, OUT / "seg37.npz")
     stats = {a: dict(ticks=g["ticks"], segments=sum(g["nodes"].values()) // 2, nodes=len(g["nodes"]), edges=len(g["edges"]), face_edges=len(g["face_edges"]), face_segments=sum(g["face_edges"].values()),
                      edges_per_kticks=round(1000 * len(g["edges"]) / max(g["ticks"], 1), 3), singleton_edges=sum(1 for v in g["edges"].values() if v == 1),
                      top_edges=[("|".join(k), v) for k, v in g["edges"].most_common(8)]) for a, g in gprim.items()}

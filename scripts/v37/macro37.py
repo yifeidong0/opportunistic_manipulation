@@ -35,10 +35,14 @@ def atomic(obj, fn):
     os.replace(tmp, fn)
 
 
-def load_seg(roots=("U", "G", "GR")):
+def load_seg(roots=("U", "G", "GR"), plan8=False):
+    """plan8: append the first 8 executed tick actions (56 dims; the approach phase, a proxy of the planned waypoint commands that the planner
+    recomputes exactly from the candidate at inference)."""
     z = np.load(SEG / "seg37.npz"); J = json.load(open(SEG / "seg37.json")); M = J["meta"]
     keep = np.array([m["arm"] in roots for m in M]); idx = np.flatnonzero(keep)
-    return dict(X=z["X"][idx], Y=z["Y"][idx], FL=z["FL"][idx], RS=z["RS"][idx], oid=z["oid"][idx], tid=z["tid"][idx], meta=[M[i] for i in idx], sha=hashlib.sha256(open(SEG / "seg37.npz", "rb").read()).hexdigest()[:16])
+    X = z["X"][idx]
+    if plan8: X = np.concatenate([X, z["A8"][idx]], 1)
+    return dict(X=X, Y=z["Y"][idx], FL=z["FL"][idx], RS=z["RS"][idx], oid=z["oid"][idx], tid=z["tid"][idx], meta=[M[i] for i in idx], sha=hashlib.sha256(open(SEG / "seg37.npz", "rb").read()).hexdigest()[:16])
 
 
 class Norm:
@@ -125,9 +129,9 @@ def split_masks(meta):
 
 
 def train(a):
-    name = f"{a.family}_s{a.seed}" + (f"_{a.tag}" if a.tag else ""); out = MD / name; out.mkdir(parents=True, exist_ok=True); D = load_seg(tuple(a.roots.split(","))); tr, va, ho = split_masks(D["meta"])
+    name = f"{a.family}_s{a.seed}" + (f"_{a.tag}" if a.tag else ""); out = MD / name; out.mkdir(parents=True, exist_ok=True); D = load_seg(tuple(a.roots.split(",")), plan8=a.plan8); tr, va, ho = split_masks(D["meta"])
     Xr, Yr = (body_frame(D["X"]), y_to_body(D["X"], D["Y"])) if a.frame == "body" else (D["X"], D["Y"])
-    norm = Norm(Xr[tr], Yr[tr]); cfg = dict(family=a.family, seed=a.seed, roots=a.roots, width=a.width, epochs=a.epochs, members=a.members, frame=a.frame, lr=a.lr, data_sha=D["sha"], n_train=int(tr.sum()), n_x=int(Xr.shape[1]), norm=norm.state(), executor_version="play31-openloop")
+    norm = Norm(Xr[tr], Yr[tr]); cfg = dict(family=a.family, seed=a.seed, roots=a.roots, width=a.width, epochs=a.epochs, members=a.members, frame=a.frame, plan8=bool(a.plan8), lr=a.lr, data_sha=D["sha"], n_train=int(tr.sum()), n_x=int(Xr.shape[1]), norm=norm.state(), executor_version="play31-openloop")
     X = torch.as_tensor(norm.x(Xr), dtype=torch.float32, device=DEV); Y = torch.as_tensor(norm.y(Yr), dtype=torch.float32, device=DEV); FL = torch.as_tensor(D["FL"], dtype=torch.float32, device=DEV); RS = torch.as_tensor(D["RS"], dtype=torch.long, device=DEV)
     O = torch.as_tensor(D["oid"], device=DEV); Ti = torch.as_tensor(D["tid"], device=DEV); roots = np.array([f"{m['arm']}|{m['ctx']}|{m['root']}" for m in D["meta"]]); itr = np.flatnonzero(tr); iva = np.flatnonzero(va)
     torch.manual_seed(a.seed); rng = np.random.default_rng(a.seed); ck = out / "ckpt.pt"; n_m = a.members if a.family == "mlp" else 1
@@ -307,7 +311,7 @@ def imagined_x(xa, Pa, xb):
 
 
 def evaluate(a):
-    D = load_seg(); X, Y, FL, RS, meta = D["X"], D["Y"], D["FL"], D["RS"], D["meta"]; tr, va, ho = split_masks(meta); ev = va | ho; ys = Norm(X[tr], Y[tr]).ys
+    D = load_seg(); D8 = load_seg(plan8=True); X, Y, FL, RS, meta = D["X"], D["Y"], D["FL"], D["RS"], D["meta"]; tr, va, ho = split_masks(meta); ev = va | ho; ys = Norm(X[tr], Y[tr]).ys
     face = FL[:, 3] > 0.5; arms = np.array([m["arm"] for m in meta]); srcs = np.array([m["src"] for m in meta]); strata = dict(val=va, ctx_holdout=ho, val_face=va & face, holdout_face=ho & face, val_nonface=va & ~face, **{f"val_{s}": va & (srcs == s) for s in ("arc", "rise", "geo", "pivot")}, **{f"val_{ar}": va & (arms == ar) for ar in ("U", "G", "GR")})
     res = dict(generated=time.strftime("%Y-%m-%d %H:%M CET"), data_sha=D["sha"], n_eval=int(ev.sum()), strata={k: int(v.sum()) for k, v in strata.items()}, models={}); pairs = compose_pairs(meta); pairs = [(i, j) for i, j in pairs if ev[j]]; res["compose_pairs"] = len(pairs)
     Pnm = np.zeros_like(Y); res["models"]["no_motion"] = dict(strata={k: metrics(Pnm, None, Y, FL, RS, None, None, ys, m, k) for k, m in strata.items()}, ranking={k: ranking(Pnm, None, meta, m) for k, m in strata.items() if m.sum()})
@@ -322,14 +326,14 @@ def evaluate(a):
         res["models"]["L1_unrolled_W36G"] = r; atomic(res, AN / a.out)
     mlp_fl = None
     for name in a.models.split(","):
-        Mo = load_model(name); steps_list = [int(s) for s in a.steps.split(",")] if Mo["cfg"]["family"] == "diff" else [0]; r = dict(n_params=Mo["n_params"], cfg={k: Mo["cfg"][k] for k in ("family", "seed", "roots", "epochs", "ckpt_sha", "n_train")}, by_steps={})
+        Mo = load_model(name); X = D8["X"] if Mo["cfg"].get("plan8") else D["X"]; steps_list = [int(s) for s in a.steps.split(",")] if Mo["cfg"]["family"] == "diff" else [0]; r = dict(n_params=Mo["n_params"], cfg={k: Mo["cfg"][k] for k in ("family", "seed", "roots", "epochs", "ckpt_sha", "n_train")}, by_steps={})
         for st in steps_list:
             S, fl_p, rs_p, ms = predict(Mo, X, D["oid"], D["tid"], steps=st, n_s=16); P = point_estimate(S)
             if fl_p is not None: mlp_fl = (fl_p, rs_p)
             elif mlp_fl is not None: fl_p, rs_p = mlp_fl
             rr = dict(latency_ms_per_row=round(ms, 3), strata={k: metrics(P, S, Y, FL, RS, fl_p, rs_p, ys, m, k) for k, m in strata.items()}, ranking={k: ranking(P, fl_p, meta, m) for k, m in strata.items() if m.sum()})
             if pairs:                                                                        # composition: teacher-forced (measured intermediate) vs fully imagined intermediate
-                I = np.array([i for i, _ in pairs]); Jn = np.array([j for _, j in pairs]); Xi = np.array([imagined_x(X[i], P[i], X[j]) for i, j in pairs]); Si, _, _, _ = predict(Mo, Xi, D["oid"][Jn], D["tid"][Jn], steps=st, n_s=16); Pi = point_estimate(Si)
+                I = np.array([i for i, _ in pairs]); Jn = np.array([j for _, j in pairs]); Xi = np.array([np.concatenate([imagined_x(X[i][:188], P[i], X[j][:188]), X[j][188:]]) for i, j in pairs]); Si, _, _, _ = predict(Mo, Xi, D["oid"][Jn], D["tid"][Jn], steps=st, n_s=16); Pi = point_estimate(Si)
                 tot_true = np.array([(R.from_rotvec(Y[j, 6:9]) * R.from_rotvec(Y[i, 6:9])).as_rotvec() for i, j in pairs]); tot_tf = np.array([(R.from_rotvec(P[j, 6:9]) * R.from_rotvec(Y[i, 6:9])).as_rotvec() for i, j in pairs]); tot_im = np.array([(R.from_rotvec(Pi[q, 6:9]) * R.from_rotvec(P[i, 6:9])).as_rotvec() for q, (i, j) in enumerate(pairs)])
                 fm = FL[Jn, 3] > 0.5; rr["compose"] = dict(n=len(pairs), face_n=int(fm.sum()), teacher_forced_rot_deg=round(float(rot_err_deg(tot_tf, tot_true).mean()), 3), imagined_rot_deg=round(float(rot_err_deg(tot_im, tot_true).mean()), 3),
                                                             imagined_pos_cm=round(float(100 * np.linalg.norm((Pi[:, 9:12] + P[I, 9:12]) - (Y[I, 9:12] + Y[Jn, 9:12]), axis=1).mean()), 3), imagined_rot_deg_face=round(float(rot_err_deg(tot_im[fm], tot_true[fm]).mean()), 3) if fm.any() else None, teacher_forced_rot_deg_face=round(float(rot_err_deg(tot_tf[fm], tot_true[fm]).mean()), 3) if fm.any() else None)
@@ -341,6 +345,6 @@ def evaluate(a):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd")
     t = sub.add_parser("train"); t.add_argument("--family", choices=("mlp", "diff"), required=True); t.add_argument("--seed", type=int, default=0); t.add_argument("--roots", default="U,G,GR"); t.add_argument("--tag", default=""); t.add_argument("--width", type=int, default=256)
-    t.add_argument("--frame", choices=("world", "body"), default="body"); t.add_argument("--epochs", type=int, default=60); t.add_argument("--members", type=int, default=5); t.add_argument("--batch", type=int, default=512); t.add_argument("--lr", type=float, default=1e-3)
+    t.add_argument("--frame", choices=("world", "body"), default="body"); t.add_argument("--plan8", action="store_true"); t.add_argument("--epochs", type=int, default=60); t.add_argument("--members", type=int, default=5); t.add_argument("--batch", type=int, default=512); t.add_argument("--lr", type=float, default=1e-3)
     e = sub.add_parser("eval"); e.add_argument("--models", default="mlp_s0,diff_s0"); e.add_argument("--l1", default=""); e.add_argument("--steps", default="10,25,50"); e.add_argument("--out", default="gateB.json")
     a = ap.parse_args(); train(a) if a.cmd == "train" else evaluate(a)

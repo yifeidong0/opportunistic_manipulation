@@ -1,6 +1,6 @@
 # Phase 3.7 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-12 01:48 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-12 02:13 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Starting-point audit (from Phase 3.6 records, FINAL)
 Phase 3.6 SMOKE36 (288 trials per controller): ours36 133 successes; failure classes (FAILURES_36): object lost 39, workspace stop 3, timeout without contact 7, timeout without progress 56, timeout with partial progress 48, invalid start 1. On face-change strata (192 trials) ours36 succeeds in 38. Causal reading (REPORT_36 Q2/Q6/§9): prediction quality was not the bottleneck (three low-fixture models within 0.05°, W36-GR swap changed nothing on 540 paired trials); failures are dominated by *no progress / partial progress* on face changes (useful action absent or short-sighted ranking) and object losses on 5–10 mm fixtures (contact execution). Phase 3.7 therefore tests (i) longer-horizon primitive composition, (ii) contact-feedback execution, (iii) macro prediction — separately.
@@ -24,7 +24,30 @@ Phase 3.6 SMOKE36 (288 trials per controller): ours36 133 successes; failure cla
 | L2-DIFF v0 (seed 0, 10 / 25 / 50 steps) | 62.9 / 62.1 / 54.1 | 84.5 / 85.9 / 81.4 | — | 0.02–0.07 / 30.7–35.5 | 82–90 | 0.02–0.12 |
 
 Reading: the v0 macro MLP reproduces the no-motion error (it predicts the conditional mean, which for rare tips is "no tip": face-change recall 0.13) and its ranking is uninformative; the v0 diffusion model is numerically broken (position errors of 35–100 cm: DDIM without x0 clipping at an ᾱ floor of 1e-5). Diagnosis in RUN_LOG 01:46: (a) targets in the world frame make the mapping from body-frame primitive parameters frame-dependent; (b) the input normalisation divided near-constant contact-token features by 1e-6, so the planner's in-contact decisions produced astronomically large macro costs (trace: sequence cost 2.8 × 10⁵, spread 3,098°). **v1** (body-frame inputs/targets, std floor 0.1 with ±6 clipping, 200 / 600 epochs, x0 clipping, ᾱ floor 1e-3) is training; its table will be added here as a separate development round (the v0 numbers stay).
+**v1 (body-frame inputs/targets, std floor 0.1 + clipping, 200 / 600 epochs, diffusion x0 clipping) and v2 (v1 + the first 8 planned tick commands of the primitive) — both FAILED the gate (gateB_v1.json, gateB_v2.json; same held-out rows as v0).**
 
-## 4. Gate C — paired control on the 48-trial prefix of SMOKE36 (development, previously evaluated by ours36)
-PENDING: ours36_cf and flath2_cf running (queue q37_p48_flat); hmlp37 / hdiff37 wait for the v1 macro models (the L2 used in control is chosen by the Gate B v1 primary metric before any control record is read).
-Reference on the same 48 ids (from Phase 3.6 records): to be tabulated with the first paired result.
+| predictor | val settled-rotation error (°) | val face-change (°) | unseen contexts (°) / face | ranking ρ / top-1 regret (°) | 90 % coverage of rotation magnitude / error–spread Spearman | composition imagined (°) / face | latency ms/row |
+|---|---|---|---|---|---|---|---|
+| no motion | 31.7 | 67.8 | 25.6 / 83.7 | — / 35.3 | — | — | — |
+| L1 unrolled W36-G | 24.7 | 47.3 | 20.7 / 68.5 | 0.36 / 19.8 | — (spread–error Spearman on val: see gateB.json) | 39.7 / 67.2 | 4.0 |
+| L2-MLP v1 (s0 / s1) | 32.0 / 32.0 | 68.0 / 67.7 | 26.0 / 83.3 | 0.09 / 31.3, 0.12 / 30.8 | 0.72 / 0.27 | 41.8 / 75.3 | 0.01 |
+| L2-DIFF v1 s0 (10 / 25 / 50 steps) | 32.9 / 32.1 / 32.9 | 66.1 / 65.9 / 66.2 | 30.8 / 79.6 | 0.09 / 31.0 | 0.70 / 0.24 | 46.3 / 74.2 | 0.02–0.12 |
+| L2-DIFF v1 s1 (10 / 25 / 50) | 32.8 / 32.1 / 32.8 | 65.6 / 65.6 / 66.3 | 31.9 / 81.5 | 0.07 / 32.0 | 0.71 / 0.30 | 47.0 / 75.2 | 0.03–0.14 |
+| L2-MLP v2 plan8 (s0 / s1) | 32.1 / 32.1 | 67.9 / 67.8 | 25.9 / 83.4 | 0.09 / 31.2, 0.10 / 30.9 | 0.74 / 0.26 | 41.5 / 75.5 | 0.02 |
+| L2-DIFF v2 plan8 s0 (10 / 25 / 50) | 32.7 / 31.9 / 32.7 | 66.1 / 65.8 / 66.2 | 29.0 / 82.5 | 0.09 / 30.6 | 0.70 / 0.25 | 44.9 / 74.3 | 0.03–0.13 |
+
+Reading (H2 and H3 rejected on this data): three model generations, two families, two seeds and an extra planned-action input all stay at the no-motion level on the settled pose, with ranking correlations ≤ 0.12 against 0.36 for the tick model unrolled over the same primitives' recorded actions; fully imagined two-primitive composition (41.5–47°) is worse than the L1 two-segment unroll (39.7°). The diffusion sampler is now numerically sound (positions 5 cm like the MLP) but no more informative; its 10/25/50-step sweep changes nothing. Uncertainty proxies are weakly informative (error–spread Spearman ≈ 0.25; 90 % intervals cover 70–74 %). Promotion rule (≥ 10 % better than L1-unrolled on face-change endpoint and ranking regret): **not met by a wide margin**. A data-size curve (U only / U+G / all) is running as the diagnosis (gateB_curve.json).
+
+
+## 4. Gate C — paired control on the 48-trial stratified prefix of SMOKE36 (development; previously evaluated by ours36; 16 reorientation/face, 16 repose/face, 8 yaw, 8 reposition; half with a 2–10 mm fixture)
+Exact McNemar on discordant pairs; success = settled goal success (gate t1). FINAL for the flat arms (48 / 48 and 47 / 48 records), hierarchy arms PENDING (running).
+
+| contrast | n | A | B | Δ | A-only / B-only | p | object lost A / B | face strata A / B (n 32) |
+|---|---|---|---|---|---|---|---|---|
+| ours36 vs ours36_cf (contact feedback) | 48 | 20 | 16 | −8.3 pp | 5 / 1 | 0.22 | 9 / 5 | 4 / 3 |
+| ours36 vs flath2_cf (L1 depth-2 + contact feedback) | 47 | 19 | 18 | −2.1 pp | 2 / 1 | 1.00 | 9 / 5 | 3 / 3 (n 31) |
+| ours36_cf vs flath2_cf | 47 | 16 | 18 | +4.3 pp | 1 / 3 | 0.63 | 5 / 5 | 3 / 3 |
+| ours36 vs hmlp37 (OURS-HMLP, L2 = mlp_s1_b) | PENDING | | | | | | | |
+| ours36 vs hdiff37 (OURS-HDIFF-M, L2 = diff_s1_b @ 10 steps) | PENDING | | | | | | | |
+
+Per stratum, ours36 vs ours36_cf: yaw 8 → 5 (3 A-only, 2 new object losses), reorientation/face 3 → 2, repose/face 1 → 1, reposition 8 → 8. Strict success (tighter tolerance): 5 vs 2. The inherited event-guarded executor halves object losses on face tasks (9 → 3 in the face strata) but turns three yaw successes into failures (it slows tangential motion whenever the object tilts); the flat depth-2 look-ahead recovers two of them. Neither mechanism moves the face-change strata (3–4 successes of 32 under every arm so far).
