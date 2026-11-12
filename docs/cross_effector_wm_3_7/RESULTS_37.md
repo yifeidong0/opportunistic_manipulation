@@ -1,6 +1,6 @@
 # Phase 3.7 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-12 03:22 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-12 05:55 CET. Status: **phase closed; every table FINAL for its stated denominator (prefix ablations PARTIAL by design).** Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Starting-point audit (from Phase 3.6 records, FINAL)
 Phase 3.6 SMOKE36 (288 trials per controller): ours36 133 successes; failure classes (FAILURES_36): object lost 39, workspace stop 3, timeout without contact 7, timeout without progress 56, timeout with partial progress 48, invalid start 1. On face-change strata (192 trials) ours36 succeeds in 38. Causal reading (REPORT_36 Q2/Q6/§9): prediction quality was not the bottleneck (three low-fixture models within 0.05°, W36-GR swap changed nothing on 540 paired trials); failures are dominated by *no progress / partial progress* on face changes (useful action absent or short-sighted ranking) and object losses on 5–10 mm fixtures (contact execution). Phase 3.7 therefore tests (i) longer-horizon primitive composition, (ii) contact-feedback execution, (iii) macro prediction — separately.
@@ -76,8 +76,10 @@ Macro search statistics (hmlp37 / hdiff37, per trial): 51 first-level macro eval
 
 **Gate C verdict (48-trial prefix, FINAL): not promoted.** The face-change stratum (32 trials) is 4 (ours36) / 3 (ours36_cf) / 3 (flath2_cf) / 2 (hmlp37) / 3 (hdiff37): no arm reaches the +10 pp bar against ours36_cf; overall every new arm is within −4 … +6 pp of its comparator with p ≥ 0.22. The hierarchy arms recover exactly the three yaw tasks the executor broke (8 / 8 yaw under both hierarchy arms), which is the macro cost's time / loss terms favouring short direct candidates, not a face-change capability. The 288-configuration expansion of the four arms is running only to narrow the intervals of these null results (RESULTS §5 when complete), not as a promotion.
 
-## 4b. 288-configuration smoke (SMOKE36, development; FINAL for ours36_cf, others PARTIAL/PENDING)
-| contrast | n | A | B | Δ | A-only / B-only | p | object lost A / B |
+## 4b. 288-configuration smoke (SMOKE36, development, previously evaluated by ours36; FINAL for all four arms; cmp_ours36_<ctrl>_288.json)
+Exact McNemar on discordant pairs; "object lost" counts from the failure taxonomy. Records: results/phase_3_7/eval/smoke/<ctrl>/ (288 each), frozen ours36 from results/phase_3_6/eval/smoke/ours36/.
+
+| contrast | n | A | B | Δ | A-only / B-only | p (raw) | object lost A / B |
 |---|---|---|---|---|---|---|---|
 | ours36 vs ours36_cf, all | 288 | 133 | 120 | **−4.5 pp** | 20 / 7 | **0.019** | 39 / 18 |
 | … reorientation/face | 96 | 19 | 15 | −4.2 pp | 4 / 0 | 0.125 | 11 / 6 |
@@ -86,9 +88,43 @@ Macro search statistics (hmlp37 / hdiff37, per trial): 51 first-level macro eval
 | … reposition | 48 | 48 | 48 | 0 | 0 / 0 | 1 | 0 / 0 |
 | … face strata (192) | 192 | 38 | 28 | −5.2 pp | 16 / 6 | 0.052 | 38 / 16 |
 | … no fixture (144) | 144 | 67 | 61 | −4.2 pp | 6 / 0 | 0.031 | 10 / 7 |
-| ours36 vs flath2_cf / hmlp37 / hdiff37 | PENDING (expansion running) | | | | | | |
+| ours36 vs flath2_cf (L1 depth-2 + executor), all | 288 | 133 | 122 | −3.8 pp | 22 / 11 | 0.080 | 39 / 22 |
+| … reorientation/face | 96 | 19 | 14 | −5.2 pp | 5 / 0 | 0.062 | 11 / 10 |
+| … yaw | 48 | 47 | 42 | −10.4 pp | 6 / 1 | 0.125 | 1 / 2 |
+| … repose/face | 96 | 19 | 18 | −1.0 pp | 11 / 10 | 1.000 | 27 / 10 |
+| … face strata | 192 | 38 | 32 | −3.1 pp | 16 / 10 | 0.327 | 38 / 20 |
+| … no fixture | 144 | 67 | 59 | −5.6 pp | 10 / 2 | 0.039 | 10 / 8 |
+| ours36 vs hmlp37 (L2 ensemble hierarchy), all | 288 | 133 | 123 | −3.5 pp | 17 / 7 | 0.064 | 39 / 22 |
+| … reorientation/face | 96 | 19 | 14 | −5.2 pp | 7 / 2 | 0.180 | 11 / 5 |
+| … yaw | 48 | 47 | 44 | −6.2 pp | 3 / 0 | 0.250 | 1 / 2 |
+| … repose/face | 96 | 19 | 17 | −2.1 pp | 7 / 5 | 0.774 | 27 / 15 |
+| … face strata | 192 | 38 | 31 | −3.6 pp | 14 / 7 | 0.189 | 38 / 20 |
+| … no fixture | 144 | 67 | 61 | −4.2 pp | 9 / 3 | 0.146 | 10 / 6 |
+| ours36 vs hdiff37 (L2 diffusion hierarchy), all | 288 | 133 | 123 | −3.5 pp | 21 / 11 | 0.110 | 39 / 19 |
+| … reorientation/face | 96 | 19 | 13 | −6.2 pp | 10 / 4 | 0.180 | 11 / 8 |
+| … yaw | 48 | 47 | 47 | 0 | 1 / 1 | 1.000 | 1 / 0 |
+| … repose/face | 96 | 19 | 15 | −4.2 pp | 10 / 6 | 0.454 | 27 / 11 |
+| … face strata | 192 | 38 | 28 | −5.2 pp | 20 / 10 | 0.099 | 38 / 19 |
+| … no fixture | 144 | 67 | 60 | −4.9 pp | 11 / 4 | 0.118 | 10 / 6 |
+| ours36_cf vs hmlp37 (hierarchy on top of the executor), all | 288 | 120 | 123 | +1.0 pp | 12 / 15 | 0.701 | 18 / 22 |
+| … face strata | 192 | 28 | 31 | +1.6 pp | 8 / 11 | 0.648 | 16 / 20 |
+| hmlp37 vs hdiff37, all | 288 | 123 | 123 | 0 | 11 / 11 | 1.000 | 22 / 19 |
+| … face strata | 192 | 31 | 28 | −1.6 pp | 10 / 7 | 0.629 | 20 / 19 |
 
-The inherited event-guarded executor is a net loss on the full smoke set (p 0.019; Holm over the P0 family will be applied when the other two contrasts are in): it halves object losses (39 → 18) but converts them and some successes into timeouts without progress — slowing the tangential motion whenever the object tilts prevents the fast arcs that tip objects in this benchmark.
+Predeclared P0 family (PLAN_37 §gates), Holm-corrected: ours36_cf vs ours36 raw p 0.019 → adjusted 0.057; hmlp37 vs ours36 raw 0.064 → 0.128; hmlp37 vs ours36_cf raw 0.701 → 0.701. **No contrast survives the family correction**; the only direction is that every Phase 3.7 arm is 3.5–4.5 pp below the frozen Phase 3.6 controller, never above it.
+
+Ablations on the 48-trial prefix (PARTIAL: 48 / 288, not expanded because the parent arm was not promoted):
+
+| contrast | n | A | B | Δ | A-only / B-only | p | object lost A / B |
+|---|---|---|---|---|---|---|---|
+| hmlp37 vs hmlp37_noepi (single-member L2, no spread term) | 48 | 18 | 19 | +2.1 pp | 0 / 1 | 1.000 | 5 / 5 |
+| … face strata | 32 | 2 | 3 | +3.1 pp | 0 / 1 | 1.000 | 5 / 5 |
+| hmlp37 vs hmlp37_nocf (hierarchy without the executor) | 48 | 18 | 17 | −2.1 pp | 1 / 0 | 1.000 | 5 / 5 |
+| … face strata | 32 | 2 | 2 | 0 | 0 / 0 | 1.000 | 5 / 5 |
+| ours36 vs hmlp37_nocf | 48 | 20 | 17 | −6.2 pp | 4 / 1 | 0.375 | 9 / 5 |
+| … face strata | 32 | 4 | 2 | −6.2 pp | 3 / 1 | 0.625 | 9 / 5 |
+
+Reading. (i) The event-guarded executor is the common factor of the three cf arms and costs 3.5–4.5 pp on its own: it halves object losses (39 → 18–22) but converts them and some successes into timeouts without progress (56 → 80–85), because slowing the tangential motion whenever the object tilts prevents the fast arcs that tip objects in this benchmark. (ii) Putting the L1 depth-2 search or either L2 macro search on top of the executor recovers nothing (120 → 122–123, one to three discordant pairs beyond chance) and the two L2 families are identical (123 vs 123, 11 / 11 discordant). (iii) Removing the executor from the hierarchy (hmlp37_nocf) does not bring the hierarchy back to the frozen controller on the prefix (17 vs 20), and removing the ensemble-spread term changes one trial. Failure classes per arm: FAILURES_37.md.
 
 ## 6. Proposal coverage versus ranking: privileged oracle probe (FINAL, 32 face-change prefix trials)
 orc37 = the shared candidate generator ranked by executing every candidate (12 per decision) closed-loop in the simulator from the saved state and reading the measured goal error (privileged, one-primitive greedy; never a method). Paired against the frozen ours36 on the same 32 trials:

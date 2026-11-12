@@ -23,16 +23,18 @@ def build():
     add(f'<p class="muted">Built {time.strftime("%Y-%m-%d %H:%M CET")} from immutable records (results/phase_3_7, results/phase_3_6). Authoritative report: docs/cross_effector_wm_3_7/REPORT_37.md. Every count is given with its denominator; PARTIAL rows carry their pending count.</p>')
     add("<h2>Question and setting</h2>" + paras(section_md(RP, "0.")))
     add("<h2>Answers</h2>" + paras(section_md(RP, "1.")))
+    add("<h2>Closure and what to do next</h2>" + paras(section_md(RP, "3.")))
     fig = RES / "figures" / "gateB_scatter.png"
     if fig.exists():
         add("<h2>Can a macro model predict where a primitive leaves the object?</h2>" + pg.img(fig, "predicted vs measured settled rotation", "Held-out macro segments (root-disjoint validation; 300 measured face changes in red, 300 others in blue): the tick-level model unrolled over the recorded actions (left) follows the measured ~90° tips; both macro models (middle, right) predict the conditional mean, i.e. almost no rotation, for every start state and primitive."))
     for h, title in (("2.", "Macro-segment dataset and the observed contact-primitive graph"), ("3.", "Gate B — prediction, composition and ranking"), ("5.", "Gate B diagnosis — data-size curve")):
         sec = section_md(RM, h); add(f"<h2>{escape(title)}</h2>" + paras(sec) + tables(sec))
     sec = section_md(RM, "4."); add("<h2>Gate C — paired control against the frozen Phase 3.6 controller</h2>" + paras(sec) + tables(sec))
+    sec = section_md(RM, "4b."); add("<h2>Gate C on the full 288-configuration smoke set (Holm-corrected)</h2>" + paras(sec) + tables(sec))
     add(site36.cvideo(pg, "cmp37", "Same SMOKE36 trial under the frozen Phase 3.6 controller (left), the same planner with the bounded contact-feedback executor (middle) and the hierarchical planner with the L2 ensemble macro cost (right); rows where the frozen controller succeeds and the executor arm fails first, then the reverse, then the rest. Curated qualitative evidence, never a rate."))
     for h in ("6.", "7."):
         sec = section_md(RM, h)
-        if sec.strip(): add(f"<h2>{escape(next((l.lstrip('# ').strip() for l in RM.splitlines() if l.startswith('## ' + h)), h))}</h2>" + paras(sec) + tables(sec))
+        if sec.strip(): add(f"<h2>{escape(next((l.lstrip('# ').strip().split(' ', 1)[1] for l in RM.splitlines() if l.startswith('## ' + h)), h))}</h2>" + paras(sec) + tables(sec))
     add("<h2>Method as implemented</h2>" + paras(section_md(MM, "5.")) + paras(section_md(MM, "4.")) + paras(section_md(MM, "3.")))
     if FM: add("<h2>Failure taxonomy (generated)</h2>" + md_table(FM, "| controller"))
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()

@@ -50,7 +50,10 @@ class MPC37(MPC36):
         tool_p = np.asarray(m.get("tool_p", tp0), float); tool_q = m.get("tool_q", m["tcp_q"]); qpos = np.asarray(m.get("qpos", np.zeros(13)), float).reshape(-1)[:13]; T_GT = np.asarray(m["T_GT"], float).reshape(16)
         x = np.concatenate([R0.as_matrix().ravel(), [p0[2]], np.asarray(m["v"], float), np.asarray(m["w"], float), tp0 - p0, Rt0.as_matrix().ravel(), tool_p - p0, wxyz_to_R(tool_q).as_matrix().ravel(), np.pad(qpos, (0, 13 - len(qpos))),
                             np.asarray(tok, float).ravel(), T_GT, fxv, src1, self._tv(th), pre]).astype(np.float32)
-        assert x.shape[0] == self._l2["cfg"]["n_x"], x.shape
+        if self._l2["cfg"].get("plan8"):
+            from opportunistic_play.envs.robot_controller import waypoint_actions
+            p0_, R0_ = (wp[0], wp[1]) if nn > 0 else (tp0, Rt0); a8 = waypoint_actions(p0_, R0_, list(c["wps"][nn:]), 8, c["jaw"], gain=1.0)[:8]; x = np.concatenate([x, np.asarray(a8, np.float32).reshape(-1)[:56]])
+        assert x.shape[0] + (3 if self._l2["cfg"].get("frame", "world") == "body" else 0) == self._l2["cfg"]["n_x"], (x.shape, self._l2["cfg"]["n_x"])
         return x
 
     def _zscores(self, X):

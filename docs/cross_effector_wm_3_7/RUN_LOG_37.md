@@ -5,6 +5,8 @@
 |---|---|---|
 | Phase 3.6 closure validated | 2026-11-12 01:20 | PHASE36_HANDOFF.json written; no bdex units; artifact 5rMytw6C7YJgsixVEuu47d |
 | allocation start | 2026-11-12 01:25 | 12 h → checkpoint 13:25 |
+| last queue drained | 2026-11-12 05:52 | q37_s288_a2 + q37_s288_b; no bdex units since |
+| phase closed | 2026-11-12 05:56 | docs final, page built; ≈ 4.6 h of the 12 h used; CPU: 9–11 guarded workers (eval, play, video), GPU: five short macro-model trainings (p37_gateB…gateB8) |
 
 ## Entries
 ## 2026-11-12 01:25 — start
@@ -37,3 +39,6 @@
 
 ## 2026-11-12 03:32 — comparison video
 - cmp37 (ours36 / ours36_cf / hmlp37, 10 rows of the 48 prefix) rendered twice (second time with readable column titles added to video36.METHOD, additive only), QA 63/63, 392.6 s at 1.0×, copied to interesting_results/307/videos/. Expansion queues: ours36_cf 288 done; flath2_cf / hmlp37 / hdiff37 + prefix ablations running on 9 workers (ETA ≈ 05:30).
+
+## 2026-11-12 05:52 — 288 expansion complete; phase closed
+- q37_s288_a2 / q37_s288_b drained 05:52: flath2_cf 122, hmlp37 123, hdiff37 123 / 288 vs ours36 133 (raw p 0.080 / 0.064 / 0.110; cf 120, p 0.019); Holm over the P0 family: nothing significant (RESULTS §4b). Prefix ablations hmlp37_noepi 19, hmlp37_nocf 17 / 48. failures37.py regenerated FAILURES_37 on the 288 ids. REPORT answers 1–7 and §3 closure written; METHOD "changes since"; HANDOFF set to closed. Page rebuilt with scripts/v37/site37.py (§4b and closure sections added to the builder) and published 05:55 while no bdex unit was active: https://claude.ai/artifact/YRS5gvGK4sL54aQtYqjS6g (v1).
