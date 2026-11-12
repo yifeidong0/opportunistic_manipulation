@@ -5,9 +5,9 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 1.35 h (21:15–22:35) | counted only while the session is working (waits on queues not counted) |
-| CPU-worker hours | 0.6 (three Gate A rounds, 6 workers × ≈ 8 min; pilot collection running on 9 workers since 22:05) | sum over guarded workers, from unit logs |
-| GPU-hours | 0.0 | from guarded GPU units |
+| active orchestration/experiment time | 1.65 h (21:15–22:55) | counted only while the session is working (waits on queues not counted) |
+| CPU-worker hours | 5.4 (Gate A 0.6; pilot collection 80 jobs ≈ 4.5 worker-h; grid renders 0.3); full round running on 7 workers since 22:35 | sum over guarded workers, from unit logs |
+| GPU-hours | 0.15 (13 L2 trainings ≈ 8 min; L1-38 training running since 22:45) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
 | minimum active effort (20 h) reached | no | |
 
@@ -41,3 +41,7 @@
 - src/opportunistic_play/planning/mpc38.py (Planner38: ours38 / flat38 / longflat38), scripts/v38/eval38.py (eval36 loop with v38 primitives; ours36 delegated to eval36.run on the 3.8 trials), docs/cross_effector_wm_3_8/CONTROLLERS_38.json. Pipeline smoke on two SMOKE38_DEV face trials with placeholder models (W36-G as L1, 6-epoch L2 on arm A; never a result): ours38 14–15 primitives per trial, 6–7 s per decision (depth-2 L2 + L1 imagination of ≤ 18 candidates), IK reconstruction 385 checks / 0 failures; flat38 5–6 s per decision; both trials unsolved by both (expected with untrained models). Records in results/phase_3_8/eval/smoke_test (excluded from every table).
 - scripts/v38/gridfig38.py (user request 22:19): 10 × 10 grid of 100 representative archived configurations per context (k-means medoids with roots forced in, PCA + Hungarian layout, red frames on root / reset-target states, dashed light edges for executed primitives). Test on the smoke collection: results/phase_3_8/figures/grid/smokeE.png (53 entries). Queue q38_gridE (16 pilot contexts of arm E) armed to start after the pilot; the 20 figures need the full 32-context round.
 - METHOD_38.md first full version written (22:25). Pilot at 76 / 80 jobs.
+## 2026-11-12 22:55 — pilot analysed: collection comparison, Gate B v0 failed, diagnosis, full round launched
+- Pilot complete 22:34 (80 / 80, ≈ 105k charged ticks per arm). RESULTS §3: coupled collector E beats ordinary-root uniform play on fine nodes (16/16 contexts), macro edges, face changes and rare transitions (p ≤ 0.001); root diversity alone adds fine nodes only; E > D (fine-only) on macro edges and rare transitions; C (local continuation) produces the most face changes. seg38_pilot = 11,714 rows.
+- Gate B v0 (RESULTS §4): all L2-38 variants at the no-motion rotation error, train error as high as val → under-fitting; Huber-mean / overfit / balance diagnostics launched (p38_l2diag). L1-38 training on all pilot ticks running (p38_gpu_pilot, 3,000 steps).
+- Full collection round launched 22:35 (q38_full: 5 arms × 32 contexts × 12k ticks, 160 jobs, 7 workers; pilot contexts resume from their 6k ticks). Grid figures for the 16 pilot E contexts rendered (results/phase_3_8/figures/grid, copies in interesting_results/308/graph_grids).

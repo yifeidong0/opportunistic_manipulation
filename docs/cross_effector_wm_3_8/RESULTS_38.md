@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-12 22:40 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-12 22:55 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -68,3 +68,25 @@ Root acceptance (E, all families, accepted / tried): partial 55/55, seated 16/64
 Reading (coverage; the primary H2/H3 metric — held-out L2 error — is in §4): the coupled collector E visits more distinct fine nodes than ordinary-root uniform play in 16 / 16 contexts and produces 1.6 more distinct macro edges, 1.3 more settled face changes and 0.8 more rare transitions per 1,000 ticks (all p ≤ 0.001). Root diversity alone (A → B) adds fine nodes (p 0.039) but not macro edges, face changes or rare transitions at this budget. Against fine-graph-only global resets (D → E) the coupling adds macro-edge coverage (+0.86, p 0.034) and rare transitions (+0.62, p 0.020) at equal fine-node coverage; against local best-child continuation (C → E) it adds fine nodes and macro edges but not face changes (C produces the most face changes and completed pivots: continuing from a tilted child is the cheapest way to finish a tip). Costs: E restores transient/handoff states, whose validity is 0.84 (settled-only arms 0.90–0.96), and spends 4 % of its budget on root/restore validation (others 2 %).
 
 Segments for Gate B (seg38_pilot): 11,714 rows (train 8,885 / val 2,829; per arm A 2,437 / B 2,385 / C 2,418 / D 2,230 / E 2,244; face-change rows A 203 / B 229 / C 329 / D 266 / E 325).
+
+## 4. Gate B — macro model L2-38 on the pilot segments (round v0; results/phase_3_8/analysis/gateB_pilot_v0.json; models results/phase_3_8/models/l2_pilot_*; train = 8,885 rows)
+Per-arm models (pilot_<arm>_s<seed>) are trained on that arm's rows only (≈ 1,650–1,850 train rows each; matched budget); pilot_all on all arms; pilot_all_id = the named legacy control with learned object/tool embeddings. Metrics as in Phase 3.7 (same-start ranking groups ≥ 3 rows).
+
+| predictor (pilot segments; val = 2,829 root-disjoint rows, 220 face changes) | settled rot. error (°) | face rows (°) | non-face (°) | settled pos. error (cm) | endpoint-type acc. | face recall | ranking ρ | top-1 regret (°) | error–spread Spearman |
+|---|---|---|---|---|---|---|---|---|---|
+| no-motion | 23.5 | 64.2 | 20.0 | 6.1 | — | — | — | 23.6 | — |
+| pilot_A_s0 | 23.5 | 64.3 | 20.1 | 4.7 | 0.92 | 0.14 | 0.06 | 21.8 | 0.11 |
+| pilot_B_s0 | 23.8 | 64.5 | 20.4 | 4.9 | 0.92 | 0.19 | 0.04 | 22.6 | 0.23 |
+| pilot_C_s0 | 23.8 | 64.2 | 20.4 | 4.8 | 0.92 | 0.17 | 0.12 | 21.0 | 0.09 |
+| pilot_D_s0 | 23.6 | 64.1 | 20.2 | 4.7 | 0.92 | 0.07 | 0.08 | 22.9 | 0.10 |
+| pilot_E_s0 | 23.7 | 64.1 | 20.3 | 4.9 | 0.91 | 0.15 | -0.01 | 24.5 | 0.10 |
+| pilot_A_s1 | 23.6 | 64.1 | 20.1 | 4.8 | 0.91 | 0.13 | 0.05 | 21.6 | 0.17 |
+| pilot_B_s1 | 23.8 | 64.2 | 20.4 | 4.8 | 0.92 | 0.15 | 0.03 | 22.6 | 0.12 |
+| pilot_C_s1 | 23.7 | 64.1 | 20.3 | 4.8 | 0.92 | 0.05 | 0.08 | 22.0 | 0.10 |
+| pilot_D_s1 | 23.6 | 64.2 | 20.2 | 4.8 | 0.92 | 0.06 | 0.07 | 21.2 | 0.11 |
+| pilot_E_s1 | 23.7 | 63.9 | 20.3 | 4.9 | 0.91 | 0.23 | 0.00 | 23.2 | 0.14 |
+| pilot_all_s0 | 23.4 | 63.9 | 20.0 | 4.2 | 0.90 | 0.24 | 0.08 | 19.8 | 0.24 |
+| pilot_all_s1 | 23.4 | 63.9 | 19.9 | 4.2 | 0.90 | 0.24 | 0.05 | 22.0 | 0.20 |
+| pilot_all_id_s0 | 23.4 | 63.8 | 20.0 | 4.1 | 0.90 | 0.23 | 0.08 | 21.2 | 0.21 |
+
+Reading (round v0 FAILED the Gate B bar; diagnosis launched): every L2-38 variant reproduces the no-motion settled-rotation error (23.4–23.8° vs 23.5°; face rows 63.8–64.5° vs 64.2°) while improving the settled position (4.1–4.9 cm vs 6.1) and predicting the endpoint type at 0.90–0.92 (majority class released_settled = 85 % of rows). **The training-set error is as high as the validation error (pilot_all_s0 train 27.5°, face rows 73.4°)**: the model under-fits the rotation targets rather than over-fitting, which points at the loss, not at the data — the Gaussian NLL can inflate the learned variance of the hard rotation dimensions instead of fitting their mean (Phase 3.7's macro models used the same NLL). Diagnostics running (scripts/v38/gateB_diag.sh, 22:47): 256-row overfit test with NLL vs a Huber mean loss (variance head on the detached residual), full pooled training with the Huber loss, and face-row up-weighting ×4. Collection-arm differences on this metric are within ±0.4° and uninformative until the model fits its training set.
