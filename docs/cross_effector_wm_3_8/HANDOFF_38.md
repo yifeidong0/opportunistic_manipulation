@@ -1,6 +1,6 @@
 # Phase 3.8 — Handoff (read first after a context loss or model switch)
 
-Updated: 2026-11-12 23:40 CET. Status: **stage 4/5: full collection round running (q38_full, E first); L1-38 = results/phase_3_8/models/l1_pilot; Gate B v1 failed for L2 (L1 imagination is the better predictor, RESULTS §4.2); data curve p38_l2curve; Gate C dev prefix (72) running for flat38 + ours38 (q38_dev_v38), ours36 on all 360 dev (q38_dev_ours36); documentary clips queued (watcher → q38_playvid).** Effort ledger: RUN_LOG_38.md (top table). Runtime/fallback record: RUN_LOG_38.md "Runtime and model".
+Updated: 2026-11-13 00:35 CET. Status: **stage 4/5: full collection round running (q38_full, E first); L1-38 = results/phase_3_8/models/l1_pilot; Gate B v1 failed for L2 (L1 imagination is the better predictor, RESULTS §4.2); data curve p38_l2curve; Gate C dev prefix (72) running for flat38 + ours38 (q38_dev_v38), ours36 on all 360 dev (q38_dev_ours36); documentary clips queued (watcher → q38_playvid).** Effort ledger: RUN_LOG_38.md (top table). Runtime/fallback record: RUN_LOG_38.md "Runtime and model".
 
 ## State
 - PLAN frozen 21:24; FULL38/SMOKE38_DEV/LOCKED38 written. Gate A rounds v0/v1 in results/phase_3_8/probe/gateA_v0, gateA_v1 (RUN_LOG 22:00); v2 running into results/phase_3_8/probe/gateA.

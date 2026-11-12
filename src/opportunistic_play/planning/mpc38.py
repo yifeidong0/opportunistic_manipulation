@@ -46,10 +46,13 @@ class Planner38:
     # ------------------------------------------------------------------ goal geometry
     def _goal_dirs(self, m):
         Rc = wxyz_to_R(m["q"]); com = np.asarray(m["p"], float) + Rc.apply(self.com_b); d_fall = None; d_pos = None
+        self.yaw_sign = 0.0
         if self.goal.R is not None and self.goal.mask_R:
             rv = (self.goal.R * Rc.inv()).as_rotvec(); uh = np.array([rv[0], rv[1], 0.0])
             if np.linalg.norm(uh) > 0.2:
                 d_fall = _unit(np.cross(_unit(uh), [0, 0, 1.0]))
+            if abs(rv[2]) > 0.15:
+                self.yaw_sign = float(np.sign(rv[2]))                                       # residual yaw: pushes tangential to the COM give the torque about z
         if self.goal.p is not None and self.goal.mask_p:
             dp = np.asarray(self.goal.p, float)[:2] - com[:2]
             if np.linalg.norm(dp) > 0.01:
@@ -70,13 +73,25 @@ class Planner38:
             if fam in ("tpivot", "hpivot", "poke") and d_fall is None and self.goal.mask_R and not self.goal.mask_p:
                 continue
             dw = d_fall if fam in ("tpivot", "hpivot", "poke") else (d_pos if d_pos is not None else d_fall)
-            for uu in propose(fam, m, self.g, self.obj, self.bx, self.rng, n=n, d_w=dw):
+            n_ = n + (4 if fam in ("slide", "poke") and d_fall is None else 0)
+            for uu in propose(fam, m, self.g, self.obj, self.bx, self.rng, n=n_, d_w=dw):
+                if fam in ("slide", "poke") and self.yaw_sign != 0.0 and (d_pos is None or self.rng.random() < 0.5):
+                    uu = self._yaw_push(uu, m, com, Rc)                                        # yaw goals: tangential push with a lever arm about the vertical through the COM
                 pr = Prim38(uu, self.g, self.obj, self.bx); ok, why = pr.prepare(m)
                 if ok and kin_walk(self.u, pr.wps, m):
                     out.append((uu, pr))
             if len(out) >= self.c["max_cands"]:
                 break
         return out
+
+    def _yaw_push(self, uu, m, com, Rc):
+        s_w = Rc.apply(np.asarray(uu["s"], float)) + np.asarray(m["p"], float); r = s_w - com; r[2] = 0.0
+        if np.linalg.norm(r) < 0.015:
+            return uu
+        d = _unit(np.cross([0, 0, 1.0], _unit(r))) * self.yaw_sign; a_w = Rc.apply(np.asarray(uu["a"], float))
+        if a_w @ d < 0.0:                                                                  # the approach must push along the tangent, not against it: mirror the contact point through the COM
+            return uu
+        return dict(uu, d=Rc.inv().apply(_unit(0.8 * d + 0.2 * np.array([a_w[0], a_w[1], 0.0]))))
 
     # ------------------------------------------------------------------ L2 scoring (per member) and composition
     def _x_row(self, m, uu):
