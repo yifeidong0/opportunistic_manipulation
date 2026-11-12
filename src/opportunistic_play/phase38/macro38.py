@@ -80,7 +80,7 @@ class MacroNet(nn.Module):
 
 class Macro38:
     def __init__(self, feat: FeatWM, cfg):
-        self.feat = feat; self.cfg = dict(dict(M=5, pw=48, width=256, depth=3, idcond=False, seed=0), **cfg); torch.manual_seed(self.cfg["seed"])
+        self.feat = feat; self.cfg = dict(dict(M=5, pw=48, width=256, depth=3, idcond=False, seed=0, loss="nll"), **cfg); torch.manual_seed(self.cfg["seed"])
         self.net = MacroNet(self.cfg["M"], self.cfg["pw"], self.cfg["width"], self.cfg["depth"], idcond=self.cfg["idcond"]).to(feat.dev); self.norm = None; self.log = []
 
     # ---------------------------------------------------------------- normalisation of extras and targets (std floor, clip +-6)
@@ -103,13 +103,18 @@ class Macro38:
         rng = np.random.default_rng(seed); tr = np.where(D["split"] == "train")[0]; M = self.cfg["M"]; d = self.feat.dev
         roots = np.array([hashlib.sha256(g.encode()).hexdigest()[:8] for g in D["root"]]); ur = np.unique(roots[tr]); masks = np.stack([np.isin(roots, rng.choice(ur, len(ur), replace=True)) for _ in range(M)])   # root-level bootstrap per member
         self.fit_norm(np.concatenate([D["X"][tr, 135:157], D["X"][tr, 59:110], D["X"][tr, 46:59]], 1), D["Y"][tr])
+        bal = float(self.cfg.get("balance", 0.0) or 0.0); masks = masks * (1.0 + bal * (D["FL"][None, :, 0] > 0.5))                      # mode balance: face-change rows up-weighted by (1 + balance)
         Yn = torch.as_tensor(np.clip((D["Y"] - self.norm["y_mu"]) / self.norm["y_sd"], -6, 6).astype(np.float32), device=d); EP = torch.as_tensor(D["EP"], device=d); FL = torch.as_tensor(D["FL"], device=d); MK = torch.as_tensor(masks.astype(np.float32), device=d)
         opt = torch.optim.Adam(self.net.parameters(), lr=lr); n_it = epochs * max(1, len(tr) // batch); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, n_it); t0 = time.time(); it = 0
         for ep in range(epochs):
             perm = rng.permutation(tr); self.net.train(); tot = 0.0; nb = 0
             for b in range(0, len(perm), batch):
                 idx = perm[b:b + batch]; mu, lv, lg, fl = self.forward(D["X"][idx], D["oid"][idx], D["tid"][idx]); y = Yn[idx][None].expand(M, -1, -1); w = MK[:, idx]
-                nll = (0.5 * ((mu - y) ** 2 * torch.exp(-lv) + lv)).mean(-1); ce = Fn.cross_entropy(lg.reshape(-1, N_EP), EP[idx][None].expand(M, -1).reshape(-1), reduction="none").reshape(M, -1); bce = Fn.binary_cross_entropy_with_logits(fl, FL[idx][None].expand(M, -1, -1), reduction="none").mean(-1)
+                if self.cfg.get("loss", "nll") == "huber":                           # mean trained without the learned variance (the NLL lets the model inflate the variance of hard targets instead of fitting them); variance head trained on the detached residual
+                    nll = Fn.smooth_l1_loss(mu, y, reduction="none").mean(-1) + 0.1 * (0.5 * ((mu.detach() - y) ** 2 * torch.exp(-lv) + lv)).mean(-1)
+                else:
+                    nll = (0.5 * ((mu - y) ** 2 * torch.exp(-lv) + lv)).mean(-1)
+                ce = Fn.cross_entropy(lg.reshape(-1, N_EP), EP[idx][None].expand(M, -1).reshape(-1), reduction="none").reshape(M, -1); bce = Fn.binary_cross_entropy_with_logits(fl, FL[idx][None].expand(M, -1, -1), reduction="none").mean(-1)
                 L = ((nll + 0.5 * ce + 0.5 * bce) * w).sum() / w.sum().clamp_min(1.0); opt.zero_grad(set_to_none=True); L.backward(); torch.nn.utils.clip_grad_norm_(self.net.parameters(), 5.0); opt.step(); sch.step(); tot += float(L); nb += 1; it += 1
             if ep % log_every == 0 or ep == epochs - 1:
                 rec = dict(epoch=ep, loss=tot / max(nb, 1), t=round(time.time() - t0, 1)); self.log.append(rec); print(json.dumps(rec), flush=True)
