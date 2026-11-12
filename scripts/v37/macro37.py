@@ -312,7 +312,7 @@ def imagined_x(xa, Pa, xb):
 
 def evaluate(a):
     D = load_seg(); D8 = load_seg(plan8=True); X, Y, FL, RS, meta = D["X"], D["Y"], D["FL"], D["RS"], D["meta"]; tr, va, ho = split_masks(meta); ev = va | ho; ys = Norm(X[tr], Y[tr]).ys
-    face = FL[:, 3] > 0.5; arms = np.array([m["arm"] for m in meta]); srcs = np.array([m["src"] for m in meta]); strata = dict(val=va, ctx_holdout=ho, val_face=va & face, holdout_face=ho & face, val_nonface=va & ~face, **{f"val_{s}": va & (srcs == s) for s in ("arc", "rise", "geo", "pivot")}, **{f"val_{ar}": va & (arms == ar) for ar in ("U", "G", "GR")})
+    face = FL[:, 3] > 0.5; arms = np.array([m["arm"] for m in meta]); srcs = np.array([m["src"] for m in meta]); strata = dict(val=va, ctx_holdout=ho, val_face=va & face, holdout_face=ho & face, val_nonface=va & ~face, **{f"val_{s}": va & (srcs == s) for s in ("arc", "rise", "geo", "pivot")}, **{f"val_{ar}": va & (arms == ar) for ar in ("U", "G", "GR", "DG")})
     res = dict(generated=time.strftime("%Y-%m-%d %H:%M CET"), data_sha=D["sha"], n_eval=int(ev.sum()), strata={k: int(v.sum()) for k, v in strata.items()}, models={}); pairs = compose_pairs(meta); pairs = [(i, j) for i, j in pairs if ev[j]]; res["compose_pairs"] = len(pairs)
     Pnm = np.zeros_like(Y); res["models"]["no_motion"] = dict(strata={k: metrics(Pnm, None, Y, FL, RS, None, None, ys, m, k) for k, m in strata.items()}, ranking={k: ranking(Pnm, None, meta, m) for k, m in strata.items() if m.sum()})
     if a.l1:

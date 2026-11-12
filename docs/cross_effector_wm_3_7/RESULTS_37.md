@@ -1,6 +1,6 @@
 # Phase 3.7 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-12 02:13 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-12 02:35 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Starting-point audit (from Phase 3.6 records, FINAL)
 Phase 3.6 SMOKE36 (288 trials per controller): ours36 133 successes; failure classes (FAILURES_36): object lost 39, workspace stop 3, timeout without contact 7, timeout without progress 56, timeout with partial progress 48, invalid start 1. On face-change strata (192 trials) ours36 succeeds in 38. Causal reading (REPORT_36 Q2/Q6/§9): prediction quality was not the bottleneck (three low-fixture models within 0.05°, W36-GR swap changed nothing on 540 paired trials); failures are dominated by *no progress / partial progress* on face changes (useful action absent or short-sighted ranking) and object losses on 5–10 mm fixtures (contact execution). Phase 3.7 therefore tests (i) longer-horizon primitive composition, (ii) contact-feedback execution, (iii) macro prediction — separately.
@@ -47,7 +47,24 @@ Exact McNemar on discordant pairs; success = settled goal success (gate t1). FIN
 | ours36 vs ours36_cf (contact feedback) | 48 | 20 | 16 | −8.3 pp | 5 / 1 | 0.22 | 9 / 5 | 4 / 3 |
 | ours36 vs flath2_cf (L1 depth-2 + contact feedback) | 47 | 19 | 18 | −2.1 pp | 2 / 1 | 1.00 | 9 / 5 | 3 / 3 (n 31) |
 | ours36_cf vs flath2_cf | 47 | 16 | 18 | +4.3 pp | 1 / 3 | 0.63 | 5 / 5 | 3 / 3 |
-| ours36 vs hmlp37 (OURS-HMLP, L2 = mlp_s1_b) | PENDING | | | | | | | |
-| ours36 vs hdiff37 (OURS-HDIFF-M, L2 = diff_s1_b @ 10 steps) | PENDING | | | | | | | |
+| ours36 vs hmlp37 (OURS-HMLP, L2 = mlp_s1_b) | 48 | 20 | 18 | −4.2 pp | 3 / 1 | 0.63 | 9 / 5 | 4 / 2 |
+| ours36 vs hdiff37 (OURS-HDIFF-M, L2 = diff_s1_b @ 10 steps) | 48 | 20 | 19 | −2.1 pp | 2 / 1 | 1.00 | 9 / 3 | 4 / 3 |
+| ours36_cf vs hmlp37 (hierarchy on top of the executor) | 48 | 16 | 18 | +4.2 pp | 3 / 5 | 0.73 | 5 / 5 | 3 / 2 |
+| ours36_cf vs hdiff37 | 48 | 16 | 19 | +6.2 pp | 2 / 5 | 0.45 | 5 / 3 | 3 / 3 |
+| hmlp37 vs hdiff37 | 48 | 18 | 19 | +2.1 pp | 0 / 1 | 1.00 | 5 / 3 | 2 / 3 |
+
+Macro search statistics (hmlp37 / hdiff37, per trial): 51 first-level macro evaluations, a two-primitive sequence preferred over stopping in 21 / 23 of them, 11.8 s / 10.1 s of macro search per trial (plan time 360 ms per decision vs 235–260 ms for the flat arms); the feature z-score guard stayed ≤ 10 (contact-token block) in every trial.
+
+**Gate C verdict (48-trial prefix, FINAL): not promoted.** The face-change stratum (32 trials) is 4 (ours36) / 3 (ours36_cf) / 3 (flath2_cf) / 2 (hmlp37) / 3 (hdiff37): no arm reaches the +10 pp bar against ours36_cf; overall every new arm is within −4 … +6 pp of its comparator with p ≥ 0.22. The hierarchy arms recover exactly the three yaw tasks the executor broke (8 / 8 yaw under both hierarchy arms), which is the macro cost's time / loss terms favouring short direct candidates, not a face-change capability. The 288-configuration expansion of the four arms is running only to narrow the intervals of these null results (RESULTS §5 when complete), not as a promotion.
+
+## 5. Gate B diagnosis — data-size curve (gateB_curve.json, FINAL)
+| macro MLP trained on | n train | val settled-rotation (°) | val face (°) | ranking ρ / regret (°) |
+|---|---|---|---|---|
+| U only | 5,257 | 32.1 | 67.8 | 0.07 / 31.6 |
+| U + G | 10,656 | 32.2 | 67.7 | 0.08 / 31.8 |
+| U + G + GR | 16,269 | 32.0 | 67.7 | 0.12 / 30.8 |
+
+Flat in data: tripling the segments does not move the held-out error, so the macro outcome of this executor is not predictable from (start state, primitive parameters, planned approach) at this abstraction — the information that lets the tick model succeed is in the realised contact-phase actions (reflex-modified commands), which only exist after execution.
+
 
 Per stratum, ours36 vs ours36_cf: yaw 8 → 5 (3 A-only, 2 new object losses), reorientation/face 3 → 2, repose/face 1 → 1, reposition 8 → 8. Strict success (tighter tolerance): 5 vs 2. The inherited event-guarded executor halves object losses on face tasks (9 → 3 in the face strata) but turns three yaw successes into failures (it slows tangential motion whenever the object tilts); the flat depth-2 look-ahead recovers two of them. Neither mechanism moves the face-change strata (3–4 successes of 32 under every arm so far).

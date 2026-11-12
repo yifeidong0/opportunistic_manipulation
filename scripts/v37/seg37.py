@@ -16,8 +16,8 @@ sys.path.insert(0, "src")
 from opportunistic_play.contacts.extract import PAIR_IDX
 from opportunistic_play.play.effect_library import THETA_KEYS
 
-ROOT = Path("results/phase_3_6/play"); OUT = Path("results/phase_3_7/segments"); OUT.mkdir(parents=True, exist_ok=True)
-ARMS = ("U", "G", "GR"); SOURCES = ("arc", "rise", "cov", "geo", "slide", "drive", "brace", "pivot"); LEG2 = ("none", "continue", "maintain", "recontact", "other")
+ROOT = Path("results/phase_3_6/play"); ROOTS = {"DG": Path("results/phase_3_7/play")}; OUT = Path("results/phase_3_7/segments"); OUT.mkdir(parents=True, exist_ok=True)
+ARMS = ("U", "G", "GR", "DG"); SOURCES = ("arc", "rise", "cov", "geo", "slide", "drive", "brace", "pivot"); LEG2 = ("none", "continue", "maintain", "recontact", "other")
 REASONS = ("none", "cube_lost", "other"); N_HOLD_CTX = 4
 I_ROBOT, I_STEP, I_TABLE = PAIR_IDX["robot"], PAIR_IDX["step"], PAIR_IDX["table"]
 
@@ -64,10 +64,11 @@ def gr_roots(d, recs):
 
 def main():
     X, Y, FL, RS, META, A8 = [], [], [], [], [], []; gprim = {a: dict(nodes=Counter(), edges=Counter(), face_edges=Counter(), ticks=0) for a in ARMS}
-    ctxs = sorted(p.parent.name for p in (ROOT / "U" / "s1").glob("*/index.json")); hold = sorted(ctxs, key=lambda c: h16("hold37|" + c))[:N_HOLD_CTX]
+    ctxs = sorted(p.parent.name for p in (ROOT / "U" / "s1").glob("*/index.json"))
+    # DG37 (results/phase_3_7/play/DG) shares the U/G/GR contexts, seeds and proposer; its lineage is the GR archive lineage; hold = sorted(ctxs, key=lambda c: h16("hold37|" + c))[:N_HOLD_CTX]
     oids, tids = {}, {}
     for arm in ARMS:
-        for d in sorted((ROOT / arm / "s1").glob("*/")):
+        for d in sorted((ROOTS.get(arm, ROOT) / arm / "s1").glob("*/")):
             ix = json.load(open(d / "index.json"))
             if ix.get("status") != "COMPLETE": continue
             ctx = d.name; recs = []

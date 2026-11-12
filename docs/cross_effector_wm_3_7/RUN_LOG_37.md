@@ -21,3 +21,7 @@
 ## 2026-11-12 02:13 — Gate B v1 / v2 and the flat control arms
 - gateB_v1 (01:59) and gateB_v2 (02:11): macro models remain at the no-motion level (RESULTS §3); Gate B failed in three rounds. L2 for the hierarchy arms chosen by the predeclared primary metric before any hierarchical record: mlp_s1_b (ensemble arm), diff_s1_b @ 10 steps (diffusion arm); CONTROLLERS_37 updated; q37_p48_hier ×6 launched 02:13 (96 trials). Diagnosis job p37_gateB6 (data-size curve) launched.
 - Flat arms on the 48 prefix: ours36 20 / ours36_cf 16 / flath2_cf 18 (RESULTS §4). DG37: 15 / 32 contexts complete (restore validity 99.4 %).
+
+## 2026-11-12 02:35 — hierarchy arms on the prefix, Gate C not promoted, 288 expansion
+- q37_p48_hier finished 02:33: hmlp37 18 / 48, hdiff37 19 / 48 (RESULTS §4); Gate C bar not met; data-size curve flat (RESULTS §5).
+- Launched q37_s288_a (6 workers): the four arms on the remaining 240 SMOKE36 ids each + hmlp37_noepi / hmlp37_nocf on the 48 prefix (352 jobs). DG37 25 / 32 complete; a watcher rebuilds seg37 with DG, runs gr37.py, launches the matched U+GR vs U+DG retraining (gateB5.sh) and a second 5-worker queue on the same job file when DG finishes.
