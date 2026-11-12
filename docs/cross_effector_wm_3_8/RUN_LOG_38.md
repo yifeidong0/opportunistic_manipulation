@@ -5,7 +5,7 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 1.0 h (21:15–22:12) | counted only while the session is working (waits on queues not counted) |
+| active orchestration/experiment time | 1.1 h (21:15–22:18) | counted only while the session is working (waits on queues not counted) |
 | CPU-worker hours | 0.6 (three Gate A rounds, 6 workers × ≈ 8 min; pilot collection running on 9 workers since 22:05) | sum over guarded workers, from unit logs |
 | GPU-hours | 0.0 | from guarded GPU units |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
@@ -34,3 +34,6 @@
 - scripts/v38/play38.py (arms A–E, roots38 families, archive restore with validity check, G_dyn/G_prim bookkeeping) smoke-tested on one context: 4 scenes, 1,844 ticks in 55 s (≈ 33 ticks/s/worker), roots 7 / 8 accepted (balanced, near, partial, ordinary, seated, face), 14 face changes.
 - Kill/resume test (instructions §12): unit p38_killtest SIGKILLed after 75 s with 2 scenes written (3,466 ticks, no temp files left); relaunch resumed at scene 3 and completed 5,475 ticks with the same scene seeds — passed.
 - Pilot collection launched 22:05: q38_pilot, jobs/p38_play_pilot.txt = 5 arms × 16 contexts (docs/cross_effector_wm_3_8/PILOT_CONTEXTS_38.json; the 4 Phase 3.7 held-out contexts excluded) × 6,000 charged ticks, 9 workers. scripts/v38/seg38.py written (segment dataset, 160 inputs / 27 targets / endpoint class / 5 flags, split by root family).
+## 2026-11-12 22:18 — model pipeline written and smoke-tested while the pilot runs
+- scripts/v38/seg38.py → seg38_smokeA (arm A only, 16 contexts complete): 2,437 segments (train 1,897 / val 540; 11 objects, 14 tools). src/opportunistic_play/phase38/macro38.py = L2-38 (GeomWM31 feature builder with contact-local features, own PointEnc weights, ensemble of 5 with root bootstrap, 27 Gaussian targets + endpoint class + flags); scripts/v38/gateB38.py train/eval; 6-epoch GPU smoke on arm A: val settled-rotation error 21.9° (face rows 76.9°, n = 19), endpoint-type accuracy 0.83 — pipeline check only, not a result.
+- src/opportunistic_play/phase38/imagine38.py = L1 closed-loop imagination (executor on predicted observations, one executor per member). Test on one context with W36-G (trained on the old executor): 0.2–0.8 s per primitive on CPU, endpoint types reproduced (handoff / released) and settled-rotation errors 3.5–20° on non-tipping primitives, large on tips — expected before L1 is retrained on v38 data. scripts/v38/train38_l1.py = train31 without the tool-relative loss. scripts/v38/gr38.py = collector comparison (per-1,000-tick metrics, Wilcoxon over contexts).
