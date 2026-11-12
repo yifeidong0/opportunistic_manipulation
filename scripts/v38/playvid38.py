@@ -190,7 +190,7 @@ class Clip:
                             self.played += ticks; t_sim += 0.1 * ticks
                         else:
                             L = {k: Z[f"{j}/{k}"] for k in ("cube_p", "cube_q", "qpos", "tool_p", "tool_q")}; n = len(L["cube_p"])
-                            if bi > 0:
+                            if bi > 0 and last_state is not None:
                                 self.emit(self.compose(last_state, stt, f"branch {bi + 1}/{K}: back to the same snapshot s{si}#{r.get('parent')} (labelled branching; no physical edge)", (si, r.get("parent"))), int(0.6 * FPS))
                             for k in range(n):
                                 sim = self.render(L, k); last_state = sim; self.played += int(k > 0); t_sim += 0.1 * (k > 0); self.emit(self.compose(sim, dict(stt, t_sim=t_sim, endpoint=(r["endpoint"] if k == n - 1 else "…")), None, (si, r.get("parent"))))
