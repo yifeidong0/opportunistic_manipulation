@@ -1,6 +1,6 @@
 # Phase 3.7 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-12 02:54 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-12 03:00 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Starting-point audit (from Phase 3.6 records, FINAL)
 Phase 3.6 SMOKE36 (288 trials per controller): ours36 133 successes; failure classes (FAILURES_36): object lost 39, workspace stop 3, timeout without contact 7, timeout without progress 56, timeout with partial progress 48, invalid start 1. On face-change strata (192 trials) ours36 succeeds in 38. Causal reading (REPORT_36 Q2/Q6/§9): prediction quality was not the bottleneck (three low-fixture models within 0.05°, W36-GR swap changed nothing on 540 paired trials); failures are dominated by *no progress / partial progress* on face changes (useful action absent or short-sighted ranking) and object losses on 5–10 mm fixtures (contact execution). Phase 3.7 therefore tests (i) longer-horizon primitive composition, (ii) contact-feedback execution, (iii) macro prediction — separately.
@@ -23,7 +23,14 @@ DG37 finished 02:43 (32 / 32 contexts, 1,546 resets, restore validity 98.9 %, re
 | DG37 vs U (uniform) | +1.7 (22 / 5, p 0.003) | +5.2 (p 0.09) | +13.2 (p 0.001) | +12.3 (p < 0.001) | +8.0 % |
 | GR37 vs U (Phase 3.6 §13, for reference) | +2.5 (p 0.001) | +5.8 (p 0.02) | +20.4 (p < 0.001) | +19.2 (p < 0.001) | +10.9 % |
 
-Reading (H1 secondary metric rejected): steering 40 % of the resets toward under-covered macro-edge sources *reduces* fine-state diversity relative to the fine-state-only reset arm (fewer rare transitions and distinct edges, face changes unchanged) and stays below local continuation; versus uniform play both reset arms gain. At the macro level DG has 946 distinct (φ, family, φ′) edges vs 994 for GR and 900 for G (same denominator of 32 sessions) — no gain there either. The H1 primary metric (held-out error of macro models trained on U+GR vs U+DG) is being computed (gateB_dg.json); given §3 it can only decide between two no-motion-level models.
+Reading (H1 secondary metric rejected): steering 40 % of the resets toward under-covered macro-edge sources *reduces* fine-state diversity relative to the fine-state-only reset arm (fewer rare transitions and distinct edges, face changes unchanged) and stays below local continuation; versus uniform play both reset arms gain. At the macro level DG has 946 distinct (φ, family, φ′) edges vs 994 for GR and 900 for G (same denominator of 32 sessions) — no gain there either. **H1 primary metric (gateB_dg.json, FINAL):** macro MLPs trained on U+GR (10,870 segments) vs U+DG (11,030), two seeds each, same architecture / epochs / body frame, evaluated on the common held-out rows of U, G and GR (4,486; DG validation rows excluded so both sides see the same test set):
+
+| training arms | seed | val settled-rotation (°) | val face (°) | U-val / G-val / GR-val (°) | unseen contexts (°) | ranking ρ / regret (°) |
+|---|---|---|---|---|---|---|
+| U + GR | 0 / 1 | 31.96 / 32.05 | 67.99 / 67.65 | 30.2 / 30.4 / 35.0 | 26.0 / 26.1 | 0.10 / 0.08, 29.8 / 31.5 |
+| U + DG | 0 / 1 | 31.99 / 31.90 | 67.53 / 67.54 | 30.3 / 30.5 / 34.9 | 26.3 / 26.2 | 0.09 / 0.10, 29.9 / 30.9 |
+
+Null: the two increments give identical models (differences ≤ 0.5°, within the seed spread), both at the no-motion level — H1 is not supported on either metric.
 
 ## 3. Gate B — prediction, composition, ranking (held-out segments; val = 4,486 root-disjoint, 702 face changes; 4 unseen contexts = 2,909 / 115)
 **v0 models (world-frame targets, 60 / 200 epochs, no input-variance floor) — FAILED the gate; kept as the record of the first attempt (results/phase_3_7/analysis/gateB.json).**

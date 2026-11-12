@@ -146,7 +146,7 @@ def train(a):
             boots.append(itr)
     ep0 = 0; hist = []
     if ck.exists():
-        S = torch.load(ck, map_location=DEV); [n.load_state_dict(s) for n, s in zip(nets, S["nets"])]; [o.load_state_dict(s) for o, s in zip(opts, S["opts"])]; ep0 = S["epoch"] + 1; hist = S["hist"]; torch.set_rng_state(S["rng"]); print("resumed at epoch", ep0, flush=True)
+        S = torch.load(ck, map_location=DEV); [n.load_state_dict(s) for n, s in zip(nets, S["nets"])]; [o.load_state_dict(s) for o, s in zip(opts, S["opts"])]; ep0 = S["epoch"] + 1; hist = S["hist"]; torch.set_rng_state(S["rng"].cpu()); print("resumed at epoch", ep0, flush=True)
     for ep in range(ep0, a.epochs):
         t0 = time.time(); logs = defaultdict(float); nb = 0
         for k, (net, opt, ids) in enumerate(zip(nets, opts, boots)):

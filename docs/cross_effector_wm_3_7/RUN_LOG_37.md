@@ -29,3 +29,5 @@
 ## 2026-11-12 02:54 — DG37 complete; matched retraining
 - DG37 32 / 32 complete 02:43; gr37.py coverage: DG < GR on rare transitions and distinct edges (RESULTS §2b). seg37 rebuild first silently failed (a comment inserted into a one-liner removed the holdout definition — fixed; the first matched-retraining job p37_gateB7 therefore trained U+DG on U only and is discarded); rebuilt 02:53 with DG (31,769 segments), p37_gateB8 relaunched (U+GR vs U+DG, 2 seeds → gateB_dg.json).
 - Oracle diagnostic orc37 (privileged simulator ranking of the shared candidate pool, 12 candidates / decision) running on the 32 face-change prefix ids (q37_orc ×2); 288 expansion at 135 / 288 for ours36_cf, hierarchy arms queued behind.
+
+## 2026-11-12 03:00 — H1 primary null (gateB_dg.json): U+GR and U+DG macro models identical (≤ 0.5°). Note: macro37 eval loads U/G/GR rows only, so DG validation rows are not in the common test set (stated in RESULTS §2b).
