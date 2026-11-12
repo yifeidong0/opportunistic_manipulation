@@ -54,6 +54,7 @@ def build():
     add(cvideo(pg, "quartet", "Effector × fixture quartets of the same base trial under ours: tool + fixture, tool without fixture, bare closed gripper + fixture, bare without fixture."))
     sec7 = section_md(RP, "7."); add("<h2>Literature baselines: what ran and how faithful</h2>" + paras(sec7) + tables(sec7))
     sec8 = section_md(RP, "8."); add("<h2>Failures, completeness and how to resume</h2>" + paras(sec8) + tables(sec8))
+    sec9 = section_md(RP, "9."); add("<h2>Extension: global graph-indexed diverse reset for play (W36-GR)</h2>" + paras(sec9) + tables(sec9))
     if FM:
         add("<h3>Failure taxonomy (generated)</h3>" + paras(section_md(FM, "")[:0]) + "".join(md_table(section_md(FM, h), "| controller") for h in ("SMOKE36", "CORE36", "CROSS_TEST36", "FACTORIAL36")))
     heading = lambda h: next((l.lstrip("# ").strip() for l in RM.splitlines() if l.startswith("## " + h)), h)

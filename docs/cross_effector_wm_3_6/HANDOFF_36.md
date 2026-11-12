@@ -1,6 +1,6 @@
 # Phase 3.6 — Handoff (read this first after a context loss)
 
-Updated: 2026-11-11 23:20 CET (original run closed 23:00, REPORT §1–§8 final; §13 GR collection running)
+Updated: 2026-11-12 01:19 CET — **Phase 3.6 CLOSED** (original run 23:00 on 11-11; §13 GR extension done 2026-11-12 01:19; see REPORT §9–§10). Nothing is running or pending. Continuation is Phase 3.7 (docs/cross_effector_wm_3_7/). The resume blocks below are kept for reproduction only.
 
 ## §13 extension (GR) — resume commands
 ```

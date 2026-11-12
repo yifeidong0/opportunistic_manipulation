@@ -1,6 +1,6 @@
 # Phase 3.6 — Report: low-fixture, tool-mounted non-prehensile manipulation with a geometry-conditioned dynamics model
 
-Updated: 2026-11-11 23:05 CET. **Status: original Phase 3.6 run closed at 23:00 (queues stopped; every number below is final for the stated denominator; the CORE36 prefix is 777 of 1,029 pairs). The §13 extension (W36-GR) is running separately (PLAN §6, REPORT §9, deadline 2026-11-12 10:05).** RESULTS_36.md holds the generated tables, FAILURES_36.md the failure taxonomy, RUN_LOG_36.md the ledger.
+Updated: 2026-11-12 01:19 CET. **Status: Phase 3.6 CLOSED. Original run closed 23:00 on 11-11 (CORE36 prefix 777 of 1,029 pairs); §13 extension (W36-GR) finished 2026-11-12 01:19 with all three questions answered (§9): no change to any conclusion.** RESULTS_36.md holds the generated tables, FAILURES_36.md the failure taxonomy, RUN_LOG_36.md the ledger.
 
 ## 0. Research question and setting (two-minute version)
 An xArm7 holds a rigidly mounted tool (47 instances, 170 grasps) and must push, pivot or re-pose a free object (36 targets) on a table with **no fixture or one fixture no taller than 10 mm** (fixture heights 2, 5, 8, 10 mm; 0 = absent). Goals are reposition (planar), reorientation (yaw or support-face change) and repose (both). Phase 3.5 ended with a planner (`a2rk`: Phase 2.10b candidate generator + world-model MPC with kinematic filter and orientation-first staged goals) at 61.4 % on tall fixtures; the tall fixtures are gone here, so every reference is re-run on the new scenes.
@@ -39,7 +39,7 @@ B1 PDDM optimizer adaptation (`pddm36`, same W32 ensemble and cost as the refere
 ## 8. Remaining failures, completeness, resume (Q8)
 Failures (FAILURES_36.md): on the core prefix the dominant failure classes of ours36 are timeouts without progress and object losses on face-change tasks over 5–10 mm fixtures; kPAM fails by never tipping. Complete: manifests/splits, play U/G (32 sessions each), W36-U/W36-G, SMOKE36 for a2rk_ref / ours36 / ours36_w32 (288 each), CROSS_TEST36 32 groups (250) with WM features, selection fit/test, videos (main, reference, comparison, quartets; QA 520/520 checks). Partial: CORE36 777/1,029 pairs; FACTORIAL36 213/216 of the 72-base subset; kpam36 144/180; pddm36 13/180; SMOKE36 ablations (nostage 150, legacyfilter 114, e0 108, ours36_u 214 of 288); CROSS_DEV36 labels 281. Not run: DEPLOY36 execution, CATALOG36, ours36_rand, ours36_w32 on the core subset, kpam36 on SMOKE36, contact feedback in primitives, lever/wedge, teacher arm. Resume: HANDOFF_36.md (every list is rebuilt from disk; one command per queue).
 
-## 9. Extension §13: global graph-indexed diverse reset (W36-GR) — in progress
+## 9. Extension §13: global graph-indexed diverse reset (W36-GR) — final
 Three separate questions (instruction §13.8). Arm GR = `play36gr.py` (METHOD §5): same 32 contexts/seeds/K/horizon as U and G, but after every decision the collector resets to a snapshot sampled from the whole per-context archive of physically reached, validated settled states (cov 0.75 / rand 0.20 / root 0.05; transient contact-holding snapshots archived but not reset to, because 3 of 12 such restores lost the contact report in the smoke gate). Realized budget 473,402 charged ticks (+10.9 % vs U, +8.2 % vs G; sessions stop at scene granularity), 10,151 of them validation ticks; 1,551 resets, 98.5 % valid exact restores (gate ≥ 95 %), archive 8,856 snapshots / 3,401 node keys / 11.6 MB.
 
 **(a) Does GR visit rarer contact transitions?** Partly: versus uniform play yes (per session, paired over 32 contexts: +2.5 distinct nodes p = 0.001, +5.8 settled face changes p = 0.017, +20.4 rare transitions p < 0.001), but **versus the existing local best-child continuation (G) no**: −1.75 nodes (p = 0.015), −7.6 face changes and −5.1 rare transitions (n.s.). Per 1,000 charged ticks: face changes U 1.88 / G 2.81 / GR 2.09, rare transitions 3.83 / 5.61 / 4.84 (results/phase_3_6/analysis/gr36_coverage.json). Resetting to settled states spends ticks re-establishing contact that local continuation keeps.
@@ -55,4 +55,20 @@ Three separate questions (instruction §13.8). Arm GR = `play36gr.py` (METHOD §
 
 Differences between the three W36 models are ≤ 0.05° at every horizon; all three beat W32 by ≈ 0.9° at 10 steps on contact windows (the low-fixture data, not the collection rule, is what helps). Mode-conditioned (sliding / pivoting / contact-loss / face-change) errors were not computed (the window labeller of wmeval36 reports all / contact only).
 
-**(c) Does it change MPC control or selection?** PENDING — `ours36_gr` (= ours36 with the W36-GR checkpoint) paired against ours36 on SMOKE36 (288) and on the predeclared 252-trial core subset; selection features were not recomputed (frozen test).
+**(c) Does it change MPC control or selection?** No. `ours36_gr` is the frozen ours36 with only the world-model checkpoint swapped (W36-G → W36-GR); same candidate generator, filter, edge risk, staged goals, seeds and trials. Paired results (devcmp36.py, exact McNemar on discordant pairs; all 540 planned trials completed, nothing pending):
+
+| set | n | ours36 (W36-G) | ours36_gr (W36-GR) | Δ | A-only / B-only | p |
+|---|---|---|---|---|---|---|
+| SMOKE36, all | 288 | 133 (46.2 %) | 129 (44.8 %) | +1.4 pp | 15 / 11 | 0.557 |
+| SMOKE36 reorientation/face | 96 | 19 | 11 | +8.3 pp | 9 / 1 | 0.021 (stratum, not in the primary family; would not survive Holm over the 5 strata) |
+| SMOKE36 repose/face | 96 | 19 | 23 | −4.2 pp | 6 / 10 | 0.454 |
+| SMOKE36 yaw + reposition | 96 | 95 | 95 | 0 | 0 / 0 | 1 |
+| SMOKE36, ours36_u (W36-U) vs ours36_gr | 214 | 99 | 97 | +0.9 pp | 11 / 9 | 0.824 |
+| CORE36 predeclared subset (252 of the 360 ids inside the completed ours36 prefix) | 252 | 156 (61.9 %) | 157 (62.3 %) | −0.4 pp | 13 / 14 | 1.000 |
+
+Per fixture type on the core subset (none 48/52, low_block 17/19, low_rail 9/9, low_step 36/33, low_wall 46/44) and per task stratum, every difference is within ±6 pp with p ≥ 0.29. Selection: the frozen selectors use W36-G features; they were not refitted with W36-GR because (b) shows the two models' predictions are indistinguishable, so the selector input would be unchanged within noise (not evaluated, stated as such).
+
+**§9 conclusion.** The three §13 questions get three different answers: (a) global graph-indexed reset does diversify play relative to uniform play, but it does not beat the cheaper local best-child continuation already in use (fewer distinct nodes per session, more ticks spent re-establishing contact after each reset); (b) the resulting dynamics model is as accurate as W36-U and W36-G to within 0.05° at every horizon — the low-fixture data itself, not the collection rule, explains the gain over W32; (c) the frozen MPC is unchanged by the checkpoint swap on 540 paired trials. The extension therefore does not alter any Phase 3.6 conclusion; the GR collector (play36gr.py, archive format, exact-restore gate) is kept as tested infrastructure. The `ours36` of record remains the W36-G controller frozen at 16:36.
+
+## 10. Phase close
+Closed 2026-11-12 01:20 CET (page https://claude.ai/artifact/5rMytw6C7YJgsixVEuu47d). All deliverables for the stated denominators are final; nothing is pending. Page: results/phase_3_6/artifact/page.html (built by scripts/v36/site36.py from these records); videos copied to interesting_results/306/. Open questions carried to Phase 3.7 are in HANDOFF_36.md.

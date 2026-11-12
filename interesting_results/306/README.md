@@ -1,4 +1,4 @@
-# Phase 3.6 artifact videos (copied 2026-11-11 23:25 CET; page not yet published — publish deferred until the §13 extension jobs are idle)
+# Phase 3.6 artifact videos (copied 2026-11-11 23:25 CET; page published 2026-11-12 01:20 CET)
 
 All videos: 1.0× simulation speed, native render (panel 890×480 with 250 px sidebar; mosaic 2670×1440), synchronised white separators (0.4 s),
 every episode a counted record under results/phase_3_6/eval/ (QA 520/520 checks, scripts/v36/qa36.py). Curated order (successes first) — never a rate.
@@ -10,4 +10,4 @@ every episode a counted record under results/phase_3_6/eval/ (QA 520/520 checks,
 | cmp.mp4 / .jpg | Same CORE36 trial under the reference (left) and ours (right), 10 rows: ours-wins first, then reference-wins, then the rest | results/phase_3_6/videos/cmp/ |
 | quartet.mp4 / .jpg | Effector × fixture quartets of the same base trial under ours36 (tool+fixture, tool/no fixture, bare+fixture, bare/no fixture), 8 rows | results/phase_3_6/videos/quartet/ |
 
-Artifact URL and version: to be filled at publication (results/phase_3_6/artifact/page.html is built by scripts/v36/site36.py).
+Artifact URL and version: https://claude.ai/artifact/5rMytw6C7YJgsixVEuu47d (version 2, 2026-11-12 01:20 CET; results/phase_3_6/artifact/page.html built by scripts/v36/site36.py).

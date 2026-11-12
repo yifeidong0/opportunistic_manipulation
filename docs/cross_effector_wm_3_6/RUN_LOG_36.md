@@ -67,3 +67,7 @@
 - Training 23:38–23:49 (3000 steps, GPU); sha 10038842deaefef8 pinned in CONTROLLERS_36 (ours36_gr) and SELECTIONS_FREEZE_36.
 - wmeval36 re-run with W36gr. NOTE: the WMEVAL_OUT/WMEVAL_ONLY variables were not passed through the guard, so the run rewrote results/phase_3_6/analysis/wmeval36.json in place; the W32/W35/W36u/W36g rows are reproduced identically (deterministic, seed 0; e.g. W36g contact h10 7.17°) and the W36gr row was added — no earlier number changed. Contact-window rotation error h10: W32 8.02, W36u 7.15, W36g 7.17, W36gr 7.12 (no difference between the W36 models).
 - q36_gr_eval ×8 (96 smoke + 84 core jobs = 540 trials) started 23:49; expected ≈ 01:50.
+
+## 2026-11-12 01:19 — §13 paired evaluation finished; Phase 3.6 closed
+- q36_gr_eval finished (540/540 trials: smoke 288, core subset 252). SMOKE36 ours36 133 vs ours36_gr 129 (p 0.557); ours36_u 99 vs ours36_gr 97 on 214 (p 0.824); core subset 156 vs 157 (p 1.000). REPORT §9 (c) and conclusion written; §10 close.
+- RESULTS_36/FAILURES_36 regenerated (ours36_gr rows included); page rebuilt and published; interesting_results/306/README updated with the artifact URL. No bdex units running at close.
