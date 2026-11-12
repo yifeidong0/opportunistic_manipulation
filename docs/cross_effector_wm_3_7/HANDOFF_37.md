@@ -5,7 +5,7 @@ Updated: 2026-11-12 05:55 CET. Allocation: 12 h from 01:25 → 13:25 CET on 2026
 ## State: CLOSED (05:56 CET, 2026-11-12)
 - All gates negative; ours36 (Phase 3.6) remains the method of record. Read REPORT_37.md §1 (seven answers) and §3 (next steps), RESULTS_37.md for every table, FAILURES_37.md for the taxonomy.
 - No bdex unit running; no queue left to resume. Records: results/phase_3_7/eval/smoke/{ours36_cf,flath2_cf,hmlp37,hdiff37} 288 each, {hmlp37_noepi,hmlp37_nocf} 48, orc37 32; play results/phase_3_7/play (DG37, 32 contexts); segments results/phase_3_7/segments/seg37.npz; models results/phase_3_7/models; analysis JSONs results/phase_3_7/analysis.
-- Page: results/phase_3_7/artifact/page.html (scripts/v37/site37.py); artifact https://claude.ai/artifact/YRS5gvGK4sL54aQtYqjS6g (v1).
+- Page: results/phase_3_7/artifact/page.html (scripts/v37/site37.py); artifact https://claude.ai/artifact/YRS5gvGK4sL54aQtYqjS6g (v2).
 
 ## If something must be re-run (every command skips finished outputs)
 ```
