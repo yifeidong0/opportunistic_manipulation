@@ -9,3 +9,11 @@
 ## Entries
 ## 2026-11-12 01:25 — start
 - Read CLAUDE_INSTRUCTIONS_37.md and the methodology page; inventoried play36 records (episodes = primitive segments with start/end/settled poses, θ, outcome flags), GR archives (snapshots, lineage), MPC33 depth-2 L1 search (d2w, not enabled in ours36), Phase 2.3 ContactPhaseExecutor (per-tick filter), eval36 loop. PLAN_37 frozen.
+
+## 01:28 — segment dataset
+- seg37.py: 23,664 segments (train 16,269 / val 4,486 / unseen-context 2,909; 2,870 face changes), 188 features, 27 targets; G_prim statistics per arm (RESULTS §2).
+## 01:33–01:42 — Gate B v0 and DG37 launch
+- p37_gateB (GPU): mlp_s0/s1 (60 epochs), diff_s0/s1 (200 epochs); evaluation crashed in the L1 unroll on zero-tick segments → guard added, p37_gateB2 completed 01:42 (gateB.json). Result: L1-unrolled 24.7° / face 47.3° / ρ 0.36; L2-MLP v0 = no-motion level; L2-DIFF v0 broken (RESULTS §3). DG37 collection q37_dg_play ×5 launched 01:36 (play37dg.py; 1-scene smoke run OK, macro bucket counted as b_hold).
+## 01:42–01:46 — controllers and the planner-side feature mismatch
+- eval37.py (copy of eval36 + contact-feedback hook + MPC37 class swap), CONTROLLERS_37.json (ours36_cf, hmlp37, hdiff37, flath2_cf, hmlp37_nocf, hmlp37_noepi), jobs37.py (48-id stratified prefix, hash order). Single-trial smoke runs of all four arms completed (66–88 s per trial).
+- hmlp37 trace: macro sequence costs ≈ 2.8 × 10⁵, member spread 3,098°, no second-level candidates — z-score diagnostic shows the contact-token block at |z| = 10⁶ (near-constant training features divided by a 1e-6 std). Fix: input std floor 0.1 + clipping ±6; body-frame inputs/targets; diffusion x0 clipping + ᾱ floor 1e-3. v1 models training (p37_gateB4). Queue q37_p48_flat (ours36_cf + flath2_cf on the 48 prefix, 6 workers) launched 01:45; hierarchy arms wait for v1.
