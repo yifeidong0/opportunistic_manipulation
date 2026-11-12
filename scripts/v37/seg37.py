@@ -64,8 +64,8 @@ def gr_roots(d, recs):
 
 def main():
     X, Y, FL, RS, META, A8 = [], [], [], [], [], []; gprim = {a: dict(nodes=Counter(), edges=Counter(), face_edges=Counter(), ticks=0) for a in ARMS}
-    ctxs = sorted(p.parent.name for p in (ROOT / "U" / "s1").glob("*/index.json"))
-    # DG37 (results/phase_3_7/play/DG) shares the U/G/GR contexts, seeds and proposer; its lineage is the GR archive lineage; hold = sorted(ctxs, key=lambda c: h16("hold37|" + c))[:N_HOLD_CTX]
+    # DG37 (results/phase_3_7/play/DG) shares the U/G/GR contexts, seeds and proposer; its lineage is the GR archive lineage
+    ctxs = sorted(p.parent.name for p in (ROOT / "U" / "s1").glob("*/index.json")); hold = sorted(ctxs, key=lambda c: h16("hold37|" + c))[:N_HOLD_CTX]
     oids, tids = {}, {}
     for arm in ARMS:
         for d in sorted((ROOTS.get(arm, ROOT) / arm / "s1").glob("*/")):

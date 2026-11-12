@@ -25,3 +25,7 @@
 ## 2026-11-12 02:35 — hierarchy arms on the prefix, Gate C not promoted, 288 expansion
 - q37_p48_hier finished 02:33: hmlp37 18 / 48, hdiff37 19 / 48 (RESULTS §4); Gate C bar not met; data-size curve flat (RESULTS §5).
 - Launched q37_s288_a (6 workers): the four arms on the remaining 240 SMOKE36 ids each + hmlp37_noepi / hmlp37_nocf on the 48 prefix (352 jobs). DG37 25 / 32 complete; a watcher rebuilds seg37 with DG, runs gr37.py, launches the matched U+GR vs U+DG retraining (gateB5.sh) and a second 5-worker queue on the same job file when DG finishes.
+
+## 2026-11-12 02:54 — DG37 complete; matched retraining
+- DG37 32 / 32 complete 02:43; gr37.py coverage: DG < GR on rare transitions and distinct edges (RESULTS §2b). seg37 rebuild first silently failed (a comment inserted into a one-liner removed the holdout definition — fixed; the first matched-retraining job p37_gateB7 therefore trained U+DG on U only and is discarded); rebuilt 02:53 with DG (31,769 segments), p37_gateB8 relaunched (U+GR vs U+DG, 2 seeds → gateB_dg.json).
+- Oracle diagnostic orc37 (privileged simulator ranking of the shared candidate pool, 12 candidates / decision) running on the 32 face-change prefix ids (q37_orc ×2); 288 expansion at 135 / 288 for ours36_cf, hierarchy arms queued behind.

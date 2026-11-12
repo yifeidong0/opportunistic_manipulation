@@ -1,6 +1,6 @@
 # Phase 3.7 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-12 02:35 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-12 02:54 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Starting-point audit (from Phase 3.6 records, FINAL)
 Phase 3.6 SMOKE36 (288 trials per controller): ours36 133 successes; failure classes (FAILURES_36): object lost 39, workspace stop 3, timeout without contact 7, timeout without progress 56, timeout with partial progress 48, invalid start 1. On face-change strata (192 trials) ours36 succeeds in 38. Causal reading (REPORT_36 Q2/Q6/§9): prediction quality was not the bottleneck (three low-fixture models within 0.05°, W36-GR swap changed nothing on 540 paired trials); failures are dominated by *no progress / partial progress* on face changes (useful action absent or short-sighted ranking) and object losses on 5–10 mm fixtures (contact execution). Phase 3.7 therefore tests (i) longer-horizon primitive composition, (ii) contact-feedback execution, (iii) macro prediction — separately.
@@ -11,7 +11,19 @@ Phase 3.6 SMOKE36 (288 trials per controller): ours36 133 successes; failure cla
 | U (uniform) | 426,807 | 7,652 | 75 | 718 | 285 | 761 | 1.68 |
 | G (local best child) | 437,632 | 7,790 | 81 | 900 | 467 | 1,171 | 2.06 |
 | GR (global fine reset) | 473,402 | 8,222 | 82 | 994 | 417 | 938 | 2.10 |
-| DG37 | PENDING (collection running) | | | | | | |
+| DG37 (macro-edge-targeted global reset) | 460,974 | 8,105 | 74 | 946 | 402 | 924 | 2.05 |
+
+## 2b. Collection comparison at matched budgets (gr37_coverage.json, FINAL; 32 contexts each; paired Wilcoxon over contexts)
+DG37 finished 02:43 (32 / 32 contexts, 1,546 resets, restore validity 98.9 %, realised buckets: coverage 530 / macro 554 / uniform 220 / root 242; 12,000 charged ticks per context like GR, total 460,974 = −2.6 % vs GR, +8.0 % vs U, +5.3 % vs G).
+
+| contrast | distinct graph nodes / session | settled face changes | rare transitions | distinct edges | ticks imbalance |
+|---|---|---|---|---|---|
+| DG37 vs GR37 | −0.78 (9 ↑ / 16 ↓, p 0.08) | −0.6 (p 0.72) | **−7.2 (8 / 22, p < 0.001)** | **−6.9 (6 / 22, p 0.002)** | −2.6 % |
+| DG37 vs G0c (local continuation) | −2.5 (4 / 22, p < 0.001) | −8.2 (p 0.07) | −12.3 (p 0.004) | −10.4 (p 0.007) | +5.3 % |
+| DG37 vs U (uniform) | +1.7 (22 / 5, p 0.003) | +5.2 (p 0.09) | +13.2 (p 0.001) | +12.3 (p < 0.001) | +8.0 % |
+| GR37 vs U (Phase 3.6 §13, for reference) | +2.5 (p 0.001) | +5.8 (p 0.02) | +20.4 (p < 0.001) | +19.2 (p < 0.001) | +10.9 % |
+
+Reading (H1 secondary metric rejected): steering 40 % of the resets toward under-covered macro-edge sources *reduces* fine-state diversity relative to the fine-state-only reset arm (fewer rare transitions and distinct edges, face changes unchanged) and stays below local continuation; versus uniform play both reset arms gain. At the macro level DG has 946 distinct (φ, family, φ′) edges vs 994 for GR and 900 for G (same denominator of 32 sessions) — no gain there either. The H1 primary metric (held-out error of macro models trained on U+GR vs U+DG) is being computed (gateB_dg.json); given §3 it can only decide between two no-motion-level models.
 
 ## 3. Gate B — prediction, composition, ranking (held-out segments; val = 4,486 root-disjoint, 702 face changes; 4 unseen contexts = 2,909 / 115)
 **v0 models (world-frame targets, 60 / 200 epochs, no input-variance floor) — FAILED the gate; kept as the record of the first attempt (results/phase_3_7/analysis/gateB.json).**
