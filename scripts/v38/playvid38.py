@@ -22,7 +22,7 @@ from opportunistic_play.common import wxyz_to_R
 from opportunistic_play.phase35.env35 import make_rigid_env
 from opportunistic_play.planning.eval28 import object_spec
 
-CAT = P36.CAT; VW, VH, SB = 960, 720, 300; FPS = 30; HOLD = 3; N_GHOST = 24
+CAT = P36.CAT; VW, VH, SB = 960, 720, 300; FPS = 30; HOLD = 3; N_GHOST = 8; GHOST_CLEAR = 0.06
 BUCKET_TEXT = dict(b_root="new root: a fresh validated start state of this scene (synthetic initialisation unless 'ordinary'); no physical edge", b_local="local continuation: the object stays where the chosen branch left it (its end state restored)", b_glob="global archive reset: an older archived state chosen by inverse visits x macro-edge deficit; no physical edge", b_err="model-error bucket: an archived transient / handoff state (uncertain transition); no physical edge", b_cov="global fine-graph reset (inverse visits, GR rule); no physical edge", b_rand="global random archive reset; no physical edge")
 
 
@@ -67,7 +67,7 @@ class GraphInset:
         self.edges.append((a, b, face))
 
     def draw(self, cur, last_edge=None):
-        im = Image.new("RGBA", (self.w, self.h), (255, 255, 255, 215)); d = ImageDraw.Draw(im); f = font(12); d.text((6, 4), f"contact graph so far: {len(self.nodes)} states, {len(self.edges)} executed edges", font=f, fill=(30, 30, 30, 255))
+        im = Image.new("RGBA", (self.w, self.h), (255, 255, 255, 215)); d = ImageDraw.Draw(im); f = font(12); d.text((6, 4), f"graph so far: {len(self.nodes)} states · {len(self.edges)} edges", font=f, fill=(30, 30, 30, 255))
         for a, b, face in self.edges:
             if a in self.pos and b in self.pos:
                 d.line([self.pos[a], self.pos[b]], fill=(60, 110, 200, 150) if not face else (230, 120, 20, 200), width=2 if not face else 3)
@@ -96,20 +96,20 @@ class Clip:
         """Ghost = the object's hull feature edges as thin capsules (the Phase 3.6 goal-ghost construction: depth-tested, never hides the live object); one kinematic actor per ghost slot, parked under the table until used."""
         import sapien
         o = u.obj; H = o.hull; ang = np.asarray(H.face_adjacency_angles); E = np.asarray(H.face_adjacency_edges)[ang > np.radians(12.0)]; Vh = np.asarray(H.vertices, float); E = E[np.argsort(-np.linalg.norm(Vh[E[:, 0]] - Vh[E[:, 1]], axis=1))][:90]; acts = []
-        mtl = sapien.render.RenderMaterial(base_color=[0.30, 0.55, 1.0, 1.0], emission=[0.10, 0.25, 0.6, 1.0])
+        mtl = sapien.render.RenderMaterial(base_color=[0.55, 0.72, 1.0, 1.0], emission=[0.25, 0.35, 0.65, 1.0])
         for i in range(N_GHOST):
             b = u.scene.create_actor_builder()
             for a_i, b_i in E:
                 a_, b_ = Vh[a_i], Vh[b_i]; d = b_ - a_; L = float(np.linalg.norm(d))
                 if L < 1e-4:
                     continue
-                rot = R.align_vectors([d / L], [[1.0, 0.0, 0.0]])[0].as_quat(); b.add_capsule_visual(sapien.Pose(p=((a_ + b_) / 2).tolist(), q=[float(rot[3]), float(rot[0]), float(rot[1]), float(rot[2])]), radius=0.0011, half_length=L / 2, material=mtl)
+                rot = R.align_vectors([d / L], [[1.0, 0.0, 0.0]])[0].as_quat(); b.add_capsule_visual(sapien.Pose(p=((a_ + b_) / 2).tolist(), q=[float(rot[3]), float(rot[0]), float(rot[1]), float(rot[2])]), radius=0.0008, half_length=L / 2, material=mtl)
             b.initial_pose = sapien.Pose(p=[2.0 + 0.1 * i, 2.0, -1.0]); acts.append(b.build_kinematic(name=f"ghost_{i}"))
         return acts
 
     def _place_ghosts(self, cur_p):
         from mani_skill.utils.structs.pose import Pose
-        shown = [g for g in self.ghosts if np.linalg.norm(np.asarray(g[0]) - np.asarray(cur_p)) > 0.04][-N_GHOST:]
+        shown = [g for g in self.ghosts if np.linalg.norm(np.asarray(g[0]) - np.asarray(cur_p)) > GHOST_CLEAR][-N_GHOST:]
         for i, a in enumerate(self.ghost_actors):
             if i < len(shown):
                 p, q = shown[i]; a.set_pose(Pose.create_from_pq(torch.as_tensor(np.asarray(p, np.float32))[None], torch.as_tensor(np.asarray(q, np.float32))[None]))
@@ -152,7 +152,7 @@ class Clip:
         y += 8; c = self.counts
         for s in (f"states archived {c['nodes']} · edges {c['edges']}", f"face changes {c['face']} · handoffs {c['handoffs']}", f"roots {c['roots']} · resets {c['resets']}", f"sim time {state.get('t_sim', 0.0):.1f} s · 1.0×"):
             dc.text((x0, y), s, font=self.f3, fill=(150, 150, 150)); y += 16
-        y = VH - 70; dc.text((x0, y), "blue wireframes = previously visited", font=self.f3, fill=(120, 160, 240)); y += 15; dc.text((x0, y), "object configurations (archived states)", font=self.f3, fill=(120, 160, 240)); y += 15; dc.text((x0, y), "pauses = resets (no physical edge)", font=self.f3, fill=(255, 170, 120))
+        y = VH - 70; dc.text((x0, y), f"blue wireframes = the last {N_GHOST} distinct", font=self.f3, fill=(120, 160, 240)); y += 15; dc.text((x0, y), f"visited configurations ({len(self.ghosts)} archived)", font=self.f3, fill=(120, 160, 240)); y += 15; dc.text((x0, y), "pauses = resets (no physical edge)", font=self.f3, fill=(255, 170, 120))
         if banner:
             import textwrap; lines = [l for para in banner.split("\n") for l in textwrap.wrap(para, 78)]; w = VW - 80; h = 26 * len(lines) + 24; dc.rectangle([40, VH - h - 40, 40 + w, VH - 40], fill=(0, 0, 0, 185)); dc.multiline_text((56, VH - h - 28), "\n".join(lines), font=self.f1, fill=(255, 230, 120), spacing=6)
         return can
