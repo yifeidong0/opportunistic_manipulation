@@ -36,7 +36,9 @@ class Planner38:
         self.c = dict(DEFAULT, **(cfg or {})); self.rng = rng or np.random.default_rng(0); self.com_b = np.asarray(obj.hull.center_mass, float); self.sg = u.fixture_geometry() if hasattr(u, "fixture_geometry") else None
         self.trace = []; self.n_decisions = 0; self.ik_fail = 0; self.ik_checks = 0; self.plan_s = []; self.stats = dict(ends={}, log=[]); self.p_keep = None; self.R_keep = None; self.dpm = None
         if self.feat is not None:
-            self.feat.ensure([obj.name], [u.tool_id], None if obj.name in self.feat.wm.obj_ids else None); self.oid = np.array([self.feat.wm.obj_ids[obj.name]]); self.tid = np.array([self.feat.wm.tool_ids[u.tool_id]])
+            if obj.name not in self.feat.wm.obj_ids:
+                self.feat.wm.add_object(obj.name, obj)
+            self.feat.wm.add_tool(u.tool_id); self.feat.wm._stack(); self.oid = np.array([self.feat.wm.obj_ids[obj.name]]); self.tid = np.array([self.feat.wm.tool_ids[u.tool_id]])
 
     def set_goal(self, goal):
         self.goal = goal

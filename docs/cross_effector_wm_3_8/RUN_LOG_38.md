@@ -5,7 +5,7 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 1.1 h (21:15–22:18) | counted only while the session is working (waits on queues not counted) |
+| active orchestration/experiment time | 1.35 h (21:15–22:35) | counted only while the session is working (waits on queues not counted) |
 | CPU-worker hours | 0.6 (three Gate A rounds, 6 workers × ≈ 8 min; pilot collection running on 9 workers since 22:05) | sum over guarded workers, from unit logs |
 | GPU-hours | 0.0 | from guarded GPU units |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
@@ -37,3 +37,7 @@
 ## 2026-11-12 22:18 — model pipeline written and smoke-tested while the pilot runs
 - scripts/v38/seg38.py → seg38_smokeA (arm A only, 16 contexts complete): 2,437 segments (train 1,897 / val 540; 11 objects, 14 tools). src/opportunistic_play/phase38/macro38.py = L2-38 (GeomWM31 feature builder with contact-local features, own PointEnc weights, ensemble of 5 with root bootstrap, 27 Gaussian targets + endpoint class + flags); scripts/v38/gateB38.py train/eval; 6-epoch GPU smoke on arm A: val settled-rotation error 21.9° (face rows 76.9°, n = 19), endpoint-type accuracy 0.83 — pipeline check only, not a result.
 - src/opportunistic_play/phase38/imagine38.py = L1 closed-loop imagination (executor on predicted observations, one executor per member). Test on one context with W36-G (trained on the old executor): 0.2–0.8 s per primitive on CPU, endpoint types reproduced (handoff / released) and settled-rotation errors 3.5–20° on non-tipping primitives, large on tips — expected before L1 is retrained on v38 data. scripts/v38/train38_l1.py = train31 without the tool-relative loss. scripts/v38/gr38.py = collector comparison (per-1,000-tick metrics, Wilcoxon over contexts).
+## 2026-11-12 22:35 — planner and evaluation loop run end to end; graph-grid figure
+- src/opportunistic_play/planning/mpc38.py (Planner38: ours38 / flat38 / longflat38), scripts/v38/eval38.py (eval36 loop with v38 primitives; ours36 delegated to eval36.run on the 3.8 trials), docs/cross_effector_wm_3_8/CONTROLLERS_38.json. Pipeline smoke on two SMOKE38_DEV face trials with placeholder models (W36-G as L1, 6-epoch L2 on arm A; never a result): ours38 14–15 primitives per trial, 6–7 s per decision (depth-2 L2 + L1 imagination of ≤ 18 candidates), IK reconstruction 385 checks / 0 failures; flat38 5–6 s per decision; both trials unsolved by both (expected with untrained models). Records in results/phase_3_8/eval/smoke_test (excluded from every table).
+- scripts/v38/gridfig38.py (user request 22:19): 10 × 10 grid of 100 representative archived configurations per context (k-means medoids with roots forced in, PCA + Hungarian layout, red frames on root / reset-target states, dashed light edges for executed primitives). Test on the smoke collection: results/phase_3_8/figures/grid/smokeE.png (53 entries). Queue q38_gridE (16 pilot contexts of arm E) armed to start after the pilot; the 20 figures need the full 32-context round.
+- METHOD_38.md first full version written (22:25). Pilot at 76 / 80 jobs.
