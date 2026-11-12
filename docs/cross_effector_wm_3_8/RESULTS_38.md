@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-12 22:55 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-12 23:22 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -90,3 +90,16 @@ Per-arm models (pilot_<arm>_s<seed>) are trained on that arm's rows only (≈ 1,
 | pilot_all_id_s0 | 23.4 | 63.8 | 20.0 | 4.1 | 0.90 | 0.23 | 0.08 | 21.2 | 0.21 |
 
 Reading (round v0 FAILED the Gate B bar; diagnosis launched): every L2-38 variant reproduces the no-motion settled-rotation error (23.4–23.8° vs 23.5°; face rows 63.8–64.5° vs 64.2°) while improving the settled position (4.1–4.9 cm vs 6.1) and predicting the endpoint type at 0.90–0.92 (majority class released_settled = 85 % of rows). **The training-set error is as high as the validation error (pilot_all_s0 train 27.5°, face rows 73.4°)**: the model under-fits the rotation targets rather than over-fitting, which points at the loss, not at the data — the Gaussian NLL can inflate the learned variance of the hard rotation dimensions instead of fitting their mean (Phase 3.7's macro models used the same NLL). Diagnostics running (scripts/v38/gateB_diag.sh, 22:47): 256-row overfit test with NLL vs a Huber mean loss (variance head on the detached residual), full pooled training with the Huber loss, and face-row up-weighting ×4. Collection-arm differences on this metric are within ±0.4° and uninformative until the model fits its training set.
+
+### 4.1 Gate B diagnostics, round v1 (results/phase_3_8/analysis/gateB_pilot_diag.json, gateB_pilot_diag2.json)
+Smallest-training-set test (256 rows, half of them face changes; trained and evaluated on the same rows): NLL 300 epochs → settled rotation 44.7° (face 68.0°); Huber mean loss 300 epochs → 29.8° (39.3°); Huber 3,000 epochs → 19.9° (25.4°, face recall 0.97, ranking ρ 0.38, regret 1.2°). The NLL objective cannot memorise 256 rows; the Huber objective can (the residual is the member bootstrap: each member sees ≈ 63 % of the rows and the reported mean averages all members). Action-sensitivity test: the primitive block u permuted across validation rows.
+
+| L2-38 variant (pooled arms) | train rot. / face (°) | val rot. (°) | val face (°) | val pos. (cm) | face recall | ranking ρ | regret (°) | u shuffled: rot. / face (°) | u-sensitivity (°) |
+|---|---|---|---|---|---|---|---|---|---|
+| no-motion | — | 23.5 | 64.2 | 6.1 | — | — | 23.6 | — | — |
+| NLL, 80 ep (round v0) | 27.5 / 73.4 | 23.4 | 63.9 | 4.2 | 0.24 | 0.08 | 19.8 | 23.5 / 64.2 | 1.3 |
+| Huber + face ×4, 80 ep | 21.9 / 36.9 | 23.4 | 54.7 | 4.3 | 0.33 | 0.12 | 20.6 | 27.5 / 64.9 | 15.6 |
+| Huber + face ×4, 400 ep, seed 0 | 12.9 / 23.4 | 25.4 | 57.0 | 4.8 | 0.25 | 0.12 | 19.8 | 31.1 / 65.8 | 24.0 |
+| Huber + face ×4, 400 ep, seed 1 | 13.5 / 26.9 | 24.7 | 57.6 | 4.7 | 0.25 | 0.14 | 18.1 | 31.0 / 67.5 | 24.2 |
+
+Reading: (1) with the Gaussian NLL the model ignored the primitive entirely (u-sensitivity 1.3°, metrics unchanged when u is shuffled) and sat at the no-motion level — the Phase 3.7 macro models used the same objective, so part of that negative result was an optimisation artefact, not a property of the data. (2) With a Huber mean loss and face balancing the model uses u (24° prediction change under shuffling, +6–8° error) and fits its training set (12.9° / 23.4°), but generalises to held-out roots at 24.7–25.4° overall and 57–58° on face changes (no-motion 23.5° / 64.2°): a 10–11 % face-row improvement and 17–23 % lower top-1 regret than no-motion, with an over-fitting gap of 12°. (3) Whether this clears the Gate B bar depends on the online-feasible comparator (L1-38 closed-loop imagination, running) and on more data: the full 32-context round triples the segments; a data-size curve (25 / 50 / 100 % of the pilot roots) and per-arm Huber models are training (gateB_curve.sh).
