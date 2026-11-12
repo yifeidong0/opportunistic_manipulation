@@ -31,3 +31,6 @@
 - Oracle diagnostic orc37 (privileged simulator ranking of the shared candidate pool, 12 candidates / decision) running on the 32 face-change prefix ids (q37_orc ×2); 288 expansion at 135 / 288 for ours36_cf, hierarchy arms queued behind.
 
 ## 2026-11-12 03:00 — H1 primary null (gateB_dg.json): U+GR and U+DG macro models identical (≤ 0.5°). Note: macro37 eval loads U/G/GR rows only, so DG validation rows are not in the common test set (stated in RESULTS §2b).
+
+## 2026-11-12 03:22 — oracle probe and 288 contact-feedback result
+- orc37 32 / 32 done 03:21: 4 / 32 like ours36 (RESULTS §6) → proposal coverage is the bottleneck. ours36_cf complete on 288: 120 vs 133 (p 0.019). Video rendering q37_vid ×2 launched (jobs/p36v_cmp37.txt); expansion of flath2_cf / hmlp37 / hdiff37 continues on 9 workers.

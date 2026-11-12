@@ -1,6 +1,6 @@
 # Phase 3.7 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-12 03:00 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-12 03:22 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Starting-point audit (from Phase 3.6 records, FINAL)
 Phase 3.6 SMOKE36 (288 trials per controller): ours36 133 successes; failure classes (FAILURES_36): object lost 39, workspace stop 3, timeout without contact 7, timeout without progress 56, timeout with partial progress 48, invalid start 1. On face-change strata (192 trials) ours36 succeeds in 38. Causal reading (REPORT_36 Q2/Q6/§9): prediction quality was not the bottleneck (three low-fixture models within 0.05°, W36-GR swap changed nothing on 540 paired trials); failures are dominated by *no progress / partial progress* on face changes (useful action absent or short-sighted ranking) and object losses on 5–10 mm fixtures (contact execution). Phase 3.7 therefore tests (i) longer-horizon primitive composition, (ii) contact-feedback execution, (iii) macro prediction — separately.
@@ -75,6 +75,33 @@ Exact McNemar on discordant pairs; success = settled goal success (gate t1). FIN
 Macro search statistics (hmlp37 / hdiff37, per trial): 51 first-level macro evaluations, a two-primitive sequence preferred over stopping in 21 / 23 of them, 11.8 s / 10.1 s of macro search per trial (plan time 360 ms per decision vs 235–260 ms for the flat arms); the feature z-score guard stayed ≤ 10 (contact-token block) in every trial.
 
 **Gate C verdict (48-trial prefix, FINAL): not promoted.** The face-change stratum (32 trials) is 4 (ours36) / 3 (ours36_cf) / 3 (flath2_cf) / 2 (hmlp37) / 3 (hdiff37): no arm reaches the +10 pp bar against ours36_cf; overall every new arm is within −4 … +6 pp of its comparator with p ≥ 0.22. The hierarchy arms recover exactly the three yaw tasks the executor broke (8 / 8 yaw under both hierarchy arms), which is the macro cost's time / loss terms favouring short direct candidates, not a face-change capability. The 288-configuration expansion of the four arms is running only to narrow the intervals of these null results (RESULTS §5 when complete), not as a promotion.
+
+## 4b. 288-configuration smoke (SMOKE36, development; FINAL for ours36_cf, others PARTIAL/PENDING)
+| contrast | n | A | B | Δ | A-only / B-only | p | object lost A / B |
+|---|---|---|---|---|---|---|---|
+| ours36 vs ours36_cf, all | 288 | 133 | 120 | **−4.5 pp** | 20 / 7 | **0.019** | 39 / 18 |
+| … reorientation/face | 96 | 19 | 15 | −4.2 pp | 4 / 0 | 0.125 | 11 / 6 |
+| … repose/face | 96 | 19 | 13 | −6.2 pp | 12 / 6 | 0.24 | 27 / 10 |
+| … yaw | 48 | 47 | 44 | −6.2 pp | 4 / 1 | 0.38 | 1 / 2 |
+| … reposition | 48 | 48 | 48 | 0 | 0 / 0 | 1 | 0 / 0 |
+| … face strata (192) | 192 | 38 | 28 | −5.2 pp | 16 / 6 | 0.052 | 38 / 16 |
+| … no fixture (144) | 144 | 67 | 61 | −4.2 pp | 6 / 0 | 0.031 | 10 / 7 |
+| ours36 vs flath2_cf / hmlp37 / hdiff37 | PENDING (expansion running) | | | | | | |
+
+The inherited event-guarded executor is a net loss on the full smoke set (p 0.019; Holm over the P0 family will be applied when the other two contrasts are in): it halves object losses (39 → 18) but converts them and some successes into timeouts without progress — slowing the tangential motion whenever the object tilts prevents the fast arcs that tip objects in this benchmark.
+
+## 6. Proposal coverage versus ranking: privileged oracle probe (FINAL, 32 face-change prefix trials)
+orc37 = the shared candidate generator ranked by executing every candidate (12 per decision) closed-loop in the simulator from the saved state and reading the measured goal error (privileged, one-primitive greedy; never a method). Paired against the frozen ours36 on the same 32 trials:
+
+| | ours36 | orc37 (privileged) |
+|---|---|---|
+| successes / 32 | 4 | 4 (2 / 2 discordant, p 1.0) |
+| object lost | 9 | 15 |
+| trials whose orientation error ever drops below 60° | 9 | 8 |
+| median of the best orientation error reached (°) | 122 | 117 |
+| decisions per trial / ticks | — | 9.8 / 386 (0.78 s per decision) |
+
+Reading: with the true simulator ranking the same pool, face changes are no more reachable than with the learned ranker — the useful action is **absent from the candidate pool** on ~75 % of these trials (the oracle's best pick loses the object or stalls), so improving prediction or ranking cannot fix them. This is the audit-table row "useful action absent → improve proposal coverage / primitive repertoire, not predictor size".
 
 ## 5. Gate B diagnosis — data-size curve (gateB_curve.json, FINAL)
 | macro MLP trained on | n train | val settled-rotation (°) | val face (°) | ranking ρ / regret (°) |
