@@ -39,7 +39,8 @@ class FeatWM:
         for a in assets:
             if a not in self.wm.obj_ids:
                 assert split is not None, f"object {a} not in the feature tables"
-                self.wm.add_object(a, ObjectModel.from_spec(dict(kind="mesh", asset=a, name=a, stable=split["objects"][a]["poses"])))
+                base, _, s = a.partition("@s")                                          # Phase 3.9 scaled objects are named asset@s<scale>
+                self.wm.add_object(a, ObjectModel.from_spec(dict(kind="mesh", asset=base, name=a, scale=float(s) if s else 1.0, stable=split["objects"][base]["poses"])))
         for t in tools:
             self.wm.add_tool(t)
         self.wm._stack()

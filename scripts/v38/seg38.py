@@ -46,7 +46,7 @@ def rows_of(ctx_dir, arm):
             tcp0 = np.asarray(r["tcp0"][0]); Rt0 = wxyz_to_R(r["tcp0"][1]); tcp_e = np.asarray(r["end"]["tcp_p"]); Rte = wxyz_to_R(r["end"]["tcp_q"]); dtcp = Rb.apply(tcp_e - tcp0); dRt = (Rt0.inv() * Rte).as_rotvec()
             y = np.concatenate([dR1, dp1, dR2, dp2, dtcp, dRt, Rb.apply(r["end"]["v"]), Rb.apply(r["end"]["w"]), [np.log1p(r["ticks"]), np.log1p(r["settle_ticks"]), r["effect"]["tilt_peak"] / 90.0]]).astype(np.float32)
             fl = np.array([float(r["face_change"]), float(r["handoff"]), float(r["end"]["in_contact"]), float(r["end"]["step_contact"]), float(r["effect"]["rest"])], np.float32)
-            out.append(dict(x=x, y=y, fl=fl, ep=EP_IDX.get(r["endpoint"], EP_IDX["aborted"]), fam=FAMILIES.index(r["family"]), ctx=ctx, arm=arm, root=f"{si}:{r.get('root')}", scene=si, grp=f"{ctx}|{si}|{r.get('decision')}|{r.get('parent')}", asset=M["object_spec"]["asset"], tool=M["tool"], cell_src=r.get("cell_src"), cell_dst=r.get("cell_dst"), version=r["version"], bucket=r.get("bucket"), n_ticks=int(r["charged"])))
+            out.append(dict(x=x, y=y, fl=fl, ep=EP_IDX.get(r["endpoint"], EP_IDX["aborted"]), fam=FAMILIES.index(r["family"]), ctx=ctx, arm=arm, root=f"{si}:{r.get('root')}", scene=si, grp=f"{ctx}|{si}|{r.get('decision')}|{r.get('parent')}", asset=M["object_spec"].get("name", M["object_spec"]["asset"]), tool=M["tool"], cell_src=r.get("cell_src"), cell_dst=r.get("cell_dst"), version=r["version"], bucket=r.get("bucket"), n_ticks=int(r["charged"])))
     return out
 
 
