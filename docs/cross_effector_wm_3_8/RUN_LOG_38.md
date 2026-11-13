@@ -5,7 +5,7 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 6.6 h (21:15–03:50) | counted only while the session is working (waits on queues not counted) |
+| active orchestration/experiment time | 6.9 h (21:15–04:05) | counted only while the session is working (waits on queues not counted) |
 | CPU-worker hours | ≈ 48 (Gate A 0.6; pilot 4.5; full round 16.5; E2 round 7; grid renders 1.3; documentary 5; WM video 0.2; dev evaluations ≈ 12; oracle 1.5) | sum over guarded workers, from unit logs |
 | GPU-hours | 4.0 (L2 pilot ≈ 40 min; L1 pilot 30 min; L1 full 37 min; L2 full chain 80 min; per-arm seed-1 models running) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
@@ -77,3 +77,5 @@
 ## 2026-11-13 03:50 — E2 round (model-error bucket) complete: no coverage change, pooled L2 slightly better
 - RESULTS §3c: E2 = E on every coverage metric (n.s.); L2 on E2 data alone worse than on E data (64.5° vs 57.8° face rows); pooled A–E+E2 model 52.2° / regret 15.5° (best L2 so far, used nowhere in control yet). Decision: no third collection round. Running: flat38_r3 (q38_dev_r3), factorial (q38_factorial), cmp38 video (q38_vid).
 - 03:58 same-trial comparison video cmp38 (36 rows, ours36 / flat38_r2 / ours38_r2, 1,757 s at 1.0×, QA 219 / 219) rendered and copied to interesting_results/308/videos/cmp38.
+## 2026-11-13 04:05 — round 3 null; instance-coverage play round Ep launched
+- flat38_r3 (optimistic spread) 35 / 72, face 3 / 29: null (RESULTS §5.6). Hypothesis → prediction recorded there. Launched q38_Ep (43 contexts from the prefix's tool–object–fixture triples, PREFIX_PLAY_CONTEXTS_38.json, arm E, 6k ticks, seed 40, 6 workers); after it: scripts/v38/after_Ep.sh (segments, L1-38 retrained on everything, L2 retrained, then flat38_r4 / ours38_r4 on the prefix). Diffusion comparator training (p38_l2diff) and the bare-gripper factorial running.
