@@ -41,5 +41,29 @@ def main():
     (out / "plan.json").write_text(json.dumps(plan, indent=1)); print(a.name, "rows", N, "of", len(rows), "->", out / "plan.json")
 
 
+def mosaic(ctrl, name, target_s=420.0, style="slimforce"):
+    """3x3 main mosaic of one controller on all SMOKE38_DEV records (plans36 'main' rule with Phase 3.8 record paths): panels 1-6 trials whose target
+    AND tool are training-split (manifest cell), panels 7-9 trials with a test-split target or tool; per panel the first two thirds successes, then
+    failures; inside a panel episodes dealt round robin over (fixture height, object, tool). Curated qualitative evidence, never a rate."""
+    ids = [l.strip() for l in open("docs/cross_effector_wm_3_8/SMOKE38_DEV_ids.txt") if l.strip()]; items = []
+    for tid in ids:
+        f = Path(rec_path(ctrl, tid))
+        if f.exists():
+            r = json.load(open(f)); c = MAN[tid]["cell"]
+            if P.valid(r):
+                items.append((tid, r, c.get("target") == "train" and c.get("tool") == "train"))
+    key = lambda it: (round(1000 * float(it[1].get("height_m") or 0)), it[1]["asset"], it[1]["tool"]); seen = [it for it in items if it[2]]; held = [it for it in items if not it[2]]
+    po = P.deal([it for it in seen if it[1]["success"]], 6, key) + P.deal([it for it in held if it[1]["success"]], 3, key); pf = P.deal([it for it in seen if not it[1]["success"]], 6, key) + P.deal([it for it in held if not it[1]["success"]], 3, key)
+    best = P.fit_slots(po, pf, target_s, lambda it: it[1]); assert best is not None, "not enough episodes for a full 3x3 mosaic"; N, n_ok, cols, enc = best
+    titles = ["training-split object and tool"] * 6 + ["test-split object or tool (played goal-free in the development rounds; not unseen)"] * 3
+    out = Path("results/phase_3_8/videos") / name; out.mkdir(parents=True, exist_ok=True)
+    plan = dict(name=name, out=str(out), title="main", style=style, panels=[dict(title=titles[j], episodes=[dict(set="dev38", ctrl=ctrl, id=it[0], rec=rec_path(ctrl, it[0]), label=P.lab(it[1])) for it in cols[j][:N]]) for j in range(9)],
+                rule=f"{METHOD.get(ctrl, ctrl)} ({ctrl}) on SMOKE38_DEV; panels 1-6 training-split object and tool, 7-9 test-split object or tool (manifest cells; these objects and tools were played goal-free during the development rounds, so they are not unseen); per panel {n_ok} successes then {N - n_ok} failures, distinct real episodes, dealt round robin over fixture height / object / tool; curated, never a rate; {len(items)} valid records ({len(seen)} training-split, {len(held)} test-split)")
+    (out / "plan.json").write_text(json.dumps(plan, indent=1)); print(name, "slots", N, f"{enc:.0f} s", "->", out / "plan.json")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "mosaic":
+        mosaic(sys.argv[2], sys.argv[3])
+    else:
+        main()
