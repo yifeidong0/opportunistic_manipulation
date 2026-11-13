@@ -21,8 +21,10 @@ sys.path.insert(0, "src"); sys.path.insert(0, "scripts/v33")
 import eval33 as E
 from eval33 import atomic_json, invalid_start, Gate, GoalSpec, forces, object_spec, TB, R_to_wxyz, geodesic_deg, wxyz_to_R, PAIR_IDX, aggregate_pairs, label_modes, PhysicalToolGeometry, DT, MedianReflex, SafetyMonitor, robot_force, settle, make_planner
 from opportunistic_play.phase35.env35 import make_rigid_env
+from opportunistic_play.objects import ObjectModel
+from opportunistic_play.phase39 import dr39 as DR
 
-D = Path("docs/cross_effector_wm_3_6"); C35 = json.load(open(D / "CONTROLLERS_36.json")); CAT = json.load(open("docs/cross_effector_wm_3_5/CATALOG_35.json")); H_MAX = 0.010
+D = Path("docs/cross_effector_wm_3_6"); C35 = json.load(open(D / "CONTROLLERS_36.json")); CAT = json.load(open(os.environ.get("OPLAY_CATALOG", "docs/cross_effector_wm_3_5/CATALOG_35.json"))); H_MAX = 0.010
 SETS = {k: D / f"MANIFEST_36_{k}.json" for k in ("core", "smoke", "cross_dev", "cross_test", "deploy", "catalog", "factorial")}
 DS_KEYS = ("cube_p", "cube_q", "cube_v", "cube_w", "tcp_p", "tcp_q", "tcp_v", "tcp_w", "tokens", "modes", "agg_J", "action", "tool_p", "tool_q", "tool_v", "tool_w", "T_GT"); DS_DIR = os.environ.get("P36_DS")
 
@@ -71,13 +73,13 @@ def run(t, spec, wm, cfg_key, max_actions, seed, out_f):
     fx = [dict(name=f"fx{i}", center=b["center"], half=b["half"], yaw=b["yaw"], mu=b["mu"]) for i, b in enumerate(boxes)] if boxes else None
     base = dict(id=t["id"], pair_id=t.get("pair_id", t["id"]), attachment="rigid", asset=t["asset"], tool=tool, family=t["family"], stratum=t.get("stratum"), grasp_id=gid, grasp_split=t.get("grasp_split", "catalog"), grasp_family=G["family"], n_fix=t["n_fix"], seed=seed, ctrl=spec["name"],
                 cfg=cfg_key, tool_hist=t.get("tool_hist"), constraint=t.get("constraint"), family_stratum=[t["family"], t.get("stratum")], fixtures=boxes, checkpoint=spec.get("wm"), checkpoint_sha=spec.get("wm_sha"), catalog_sha=CAT["sha256"], T_GT_declared=T_GT.round(6).tolist(), source=t.get("source"), attachment_version=("bare_closed_gripper" if bare else "rigid_v2_inertia_floor_1e-3"),
-                height_m=float(t.get("height_m", 0.0)), cond=t.get("cond"), task_id=t.get("task_id", t.get("pair_id")), policy=spec.get("policy"))
+                height_m=float(t.get("height_m", 0.0)), cond=t.get("cond"), task_id=t.get("task_id", t.get("pair_id")), policy=spec.get("policy"), **({"phys": t["phys"]} if t.get("phys") else {}))
     RD = os.environ.get("P36_RENDER"); cam = [[0.75, -0.85, 0.55], [-0.05, -0.1, 0.06]] if RD else None
     if bare:
         from opportunistic_play.phase36.bare36 import make_bare_env
-        env = make_bare_env(object_spec=object_spec(split, t["asset"]), fixtures=fx, render=bool(RD), render_size=(960, 720), cam=cam)
+        env = make_bare_env(object_spec=DR.sim_spec(object_spec(split, t["asset"]), t.get("phys")), fixtures=fx, render=bool(RD), render_size=(960, 720), cam=cam)
     else:
-        env = make_rigid_env(tool, T_GT, grasp_width=G["width"], tool_collision=TL["collision"], object_spec=object_spec(split, t["asset"]), fixtures=fx, render=bool(RD), render_size=(960, 720), cam=cam)
+        env = make_rigid_env(tool, T_GT, grasp_width=G["width"], tool_collision=TL["collision"], object_spec=DR.sim_spec(object_spec(split, t["asset"]), t.get("phys")), fixtures=fx, render=bool(RD), render_size=(960, 720), cam=cam, **DR.env_kw(t.get("phys")))
     u = env.unwrapped; t_wall = time.time()
     for fg in (u.fixture_geometry() if (fx and hasattr(u, "fixture_geometry")) else []) or []:
         c_, h_ = np.asarray(fg["center"], float), np.asarray(fg["half"], float); assert abs(c_[2] - h_[2]) < 1e-4 and c_[2] + h_[2] <= H_MAX + 1e-4, f"scene fixture out of band {fg}"
@@ -100,7 +102,7 @@ def run(t, spec, wm, cfg_key, max_actions, seed, out_f):
             g = BareGeometry("bare", u.tool_info, m["T_GT"], working=(0.0, 0.3))
         else:
             g = PhysicalToolGeometry(tool, u.tool_info, m["T_GT"], working=(0.0, 0.3))
-        obj = u.obj; Rs = wxyz_to_R(m["q"]); com_b = np.asarray(obj.hull.center_mass, float); com = lambda m_: np.asarray(m_["p"], float) + wxyz_to_R(m_["q"]).apply(com_b)
+        obj = u.obj if not t.get("phys") else ObjectModel.from_spec(DR.nominal_spec(object_spec(split, t["asset"]), t["phys"])); Rs = wxyz_to_R(m["q"]); com_b = np.asarray(obj.hull.center_mass, float); com = lambda m_: np.asarray(m_["p"], float) + wxyz_to_R(m_["q"]).apply(com_b)
         c0 = com(m); R_goal = R.from_quat(t["q_goal_xyzw"]) if t.get("q_goal_xyzw") is not None else None; p_goal = np.asarray(t["p_goal_xy"], float) if t.get("p_goal_xy") is not None else None
         tol = {k: float(t[k]) for k in ("tol_deg", "tol_m", "tol2_deg", "tol2_m") if t.get(k) is not None}; goal = GoalSpec(p=p_goal, R=R_goal, **tol); eR0, ep0 = goal.errors(c0, Rs)
         plcfg = dict(spec["planner"], mpc210=True, fixture_set=True); rng = np.random.default_rng(int.from_bytes(t["id"].encode(), "little") % (2 ** 31) + seed)
