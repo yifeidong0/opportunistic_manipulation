@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 14:45 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 16:00 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -79,6 +79,20 @@ E2 = arm E re-run on the same 32 contexts with seed 39 and the full-round macro 
 Macro models (Huber, balanced; val = 9,481 rows / 1,049 face changes of the A–E+E2 split, results/phase_3_8/analysis/gateB_fullE2.json): no-motion 78.8° face / regret 24.8°; E-only 57.8° / 19.6°; E2-only 64.5° / 19.1°; pooled A–E (30.8k rows) 55.8° / 16.1°; pooled A–E+E2 (37.2k rows) 52.2° / 15.5° (face recall 0.59, ρ 0.25).
 
 Reading: the model-error bucket changed neither coverage (all contrasts n.s.) nor, when used alone, the macro model's held-out error (E2-only is worse than E-only: 64.5° vs 57.8°, a seed-level difference of the same collector or a sign that model-error-selected states are harder to learn from); pooling the extra 9k rows improves the pooled model by 3.6° on face rows and 0.6° of regret. The acquisition → model → acquisition loop closed once without a measurable second-round gain; a third round is not justified by this evidence.
+
+### 3d Fixture-leaning collection F (user amendment H8; FINAL; results/phase_3_8/analysis/gr38_F.json; 32 pilot contexts × 12,000 charged ticks, seed as E)
+Arm F = arm E (coupled two-graph guidance) with two new root families (fix_edge: an object edge aligned with the fixture at 0–3 cm, varied up-face; fix_lean: the object resting against the fixture) at 30 % of the root draws and the push proposals biased toward the fixture-facing side at varied contact heights. Per 1,000 charged ticks, paired over the 32 contexts (Wilcoxon; b_gt_a = contexts where F > E):
+
+| metric / 1,000 ticks | E | F | F − E | F > E / E > F | p |
+|---|---|---|---|---|---|
+| nodes | 2.59 | 2.33 | -0.26 | 16 / 16 | 0.246 |
+| n_macro | 4.62 | 4.86 | +0.24 | 18 / 13 | 0.347 |
+| face | 3.53 | 3.99 | +0.46 | 21 / 10 | 0.126 |
+| handoffs | 0.51 | 0.74 | +0.23 | 16 / 8 | 0.009 |
+| pivots | 1.33 | 2.07 | +0.74 | 21 / 10 | 0.019 |
+| rare | 0.81 | 1.00 | +0.20 | 17 / 13 | 0.289 |
+
+Totals: F 1,605 settled face changes, 844 completed pivots (1,468 hpivot attempts vs 561 under E), 303 seat handoffs; roots drawn fix_edge 276 (valid 270), fix_lean 192 (191); restore validity 0.851 (E 0.852); wall 3.1 h vs 4.2 h. Reading: the fixture-leaning strategy raises completed pivots (+0.74 / 1,000 ticks, p 0.019) and seat handoffs (+0.23, p 0.009) and leans face changes upward (+0.46, p 0.13) at the same budget, with no coverage loss (nodes −0.26, p 0.25); the 272 development-triple contexts (Fd, 12,000 ticks each) were collected with the same arm for the wm38b models (§4.8).
 
 ## 4. Gate B — macro model L2-38 on the pilot segments (round v0; results/phase_3_8/analysis/gateB_pilot_v0.json; models results/phase_3_8/models/l2_pilot_*; train = 8,885 rows)
 Per-arm models (pilot_<arm>_s<seed>) are trained on that arm's rows only (≈ 1,650–1,850 train rows each; matched budget); pilot_all on all arms; pilot_all_id = the named legacy control with learned object/tool embeddings. Metrics as in Phase 3.7 (same-start ranking groups ≥ 3 rows).
@@ -429,6 +443,9 @@ Success counts and paired exact McNemar differences (B − A in pp; discordant A
 Planning cost per MPC decision 1.17 s (ours36 0.63 s; ours38_r5 7.3 s); wall time per trial 105 s; 2.1 closed-loop primitives per trial; routes executed in 22 % of route plans.
 
 **Decision (user rule of 2026-11-13: "if this is better than old ours38, then this new becomes ours38").** hyb38 beats the old hierarchy on the whole development third (231 vs 214 / 360, +4.7 pp, p 0.021; face strata 30 vs 14 / 121, p 0.001) and the matched flat planner (210, +5.8 pp, p 0.014), with no stratum significantly worse except reorientation/yaw vs ours38_r5 (46 vs 53, p 0.039). **hyb38 is therefore promoted to `ours38`** (CONTROLLERS_38.json `_meta.promoted_ours38`; the old hierarchical entries keep their names ours38, ours38_r2/_r4/_r5 as "hierarchy (L2 depth-2)"). Against the frozen Phase 3.6 controller it remains below: 231 vs 243 (−3.3 pp, p 0.096), face strata 30 vs 34 (p 0.52), yaw strata 85 vs 93 (p 0.115), reposition 116 vs 116; the only stratum-level significant deficits are 5 mm fixtures (32 vs 40, 8 / 0 discordant, p 0.008) and test-split targets (110 vs 123, p 0.007). Gate C's bars (+15 pp face vs flat: +9.1 pp observed; +10 pp face vs ours36: −3.3 pp; +5 pp overall vs ours36: −3.3 pp) are not met by the promoted controller either; Gate D is not run. Interpretation: anchoring on the Phase 3.6 local planner gives the v38 repertoire the yaw / reposition competence the pure v38 planners lacked (+17 face successes over the old hierarchy come almost entirely from reorientation/face, 20 vs 9), but the gated routes add nothing over ours36's own face-change rate; the route gate fires rarely (22 %) and its executed routes replace ours36 decisions that would have succeeded about as often as they fail (face discordants 13 / 9).
+
+### 5.10c Anchor control: hyb38_w36 (exact ours36 world model as anchor + the same gated routes) on all 360 (FINAL; cmp_ours36_hyb38_w36_dev360.json, cmp_hyb38_hyb38_w36_dev360.json)
+hyb38_w36 229 / 360 vs hyb38 231 (−0.6 pp, 22 / 20 discordant, p 0.88; face strata 31 vs 30, yaw 83 vs 85, lost 38 / 38) and vs ours36 243 (−3.9 pp, 25 / 11, p 0.029; face 31 vs 34, p 0.51; yaw 83 vs 93, p 0.064). Reading: which tick model anchors the hybrid does not matter; the gated routes replace about one in ten ours36 decisions and these replacements lose slightly more often than they win (25 vs 11 discordant with the exact anchor), so the hybrid's deficit to ours36 is the cost of the executed routes, not of the Phase 3.8 tick model.
 
 ## 6. Extrinsic dexterity: bare closed gripper × fixture on paired starts (FACTORIAL38, FINAL; results/phase_3_8/eval/factorial; inner controller = frozen ours36 as in FACTORIAL36)
 The 55 fixture trials of the 72-trial dev prefix, each under four conditions on identical starts and goals: tool + fixture (the ours36 dev record), tool + no fixture, bare gripper + fixture, bare gripper + no fixture (55 complete quartets).

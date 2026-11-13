@@ -5,7 +5,7 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 14.1 h (21:15–14:45) | counted only while the session is working (waits on queues not counted) |
+| active orchestration/experiment time | 15.3 h (21:15–16:00) | counted only while the session is working (waits on queues not counted) |
 | CPU-worker hours | ≈ 120 (play 51 incl. Ep2 18; dev evaluations ≈ 56 incl. three 360-trial expansions; probes, oracle, factorial 5; renders 9) | sum over guarded workers, from unit logs |
 | GPU-hours | 8.5 (… + L1 fullEp2 60 min, L2 fullEp2 20 min; local-feature L1 running) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
@@ -102,4 +102,6 @@
 ## 2026-11-13 14:45 — hyb38 on all 360: 231 (64.2 %) > ours38_r5 214 (p 0.021), < ours36 243 (p 0.096); promoted to ours38 (RESULTS §5.10b)
 - CPU for the hybrid expansion: 288 trials × 105 s ≈ 8.4 worker-h. Arm F collection finished 14:34 (374 jobs, ≈ 25 worker-h); after_F chain starting (seg38 → GPU l1_38b / l2_38b → ours38b prefix at 9 workers).
 - hyb38_w36 (exact ours36 anchor + routes; control for the tick-model choice) expanded to the remaining 288 dev trials on 7 workers (q38_dev_w36full) in the idle window before the 38b prefix.
+## 2026-11-13 16:00 — anchor control hyb38_w36 229 / 360 (= hyb38, p 0.88; RESULTS §5.10c); arm F coverage (RESULTS §3d): pivots +0.74 / 1,000 ticks (p 0.019), handoffs +0.23 (p 0.009)
+- after_F chain on the GPU: l1_38b training (it 2000 / 4000 at 15:54); then l2_38b_all_s0, l1_38b_all, l2_38b_allprev_s0, Gate B 38b, ours38b / ours38b_all prefix (9 workers). CPU idle otherwise.
 
