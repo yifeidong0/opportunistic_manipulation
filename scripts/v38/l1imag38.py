@@ -67,6 +67,11 @@ def main():
     res["val_face_only"] = metrics(dict(mu=P["mu"][:, fm], ep=P["ep"][:, fm]), D, sel[fm], x.tag) if fm.any() else None
     nm = dict(mu=np.zeros((1, len(sel), N_Y), np.float32)); nm["mu"][:, :, 24] = D["Y"][:, 24].mean(); res["no_motion_same_rows"] = metrics(nm, D, sel, "no_motion"); res["duration_imag_vs_true"] = dict(mean_imag=float(np.mean([a for a, b in dur])), mean_true=float(np.mean([b for a, b in dur])), mae=float(np.mean([abs(a - b) for a, b in dur])))
     Path(x.out).parent.mkdir(parents=True, exist_ok=True); tmp = Path(x.out + ".tmp"); tmp.write_text(json.dumps(res, indent=1, default=float)); tmp.replace(x.out); print(json.dumps({k: res[k] for k in ("n_rows", "n_face", "failed", "val", "no_motion_same_rows", "duration_imag_vs_true")}, indent=1, default=float))
+    # per-row predictions (added 2026-11-13 for the matched-row L1 / L2 audit, RESULTS §4.9): rows, member means of every target, endpoint probabilities
+    pf = Path(x.out).with_name(Path(x.out).stem + "_pred.npz"); Path(x.out).parent.mkdir(parents=True, exist_ok=True)
+    with open(str(pf) + ".tmp", "wb") as fh:
+        np.savez(fh, rows=sel, mu=P["mu"].astype(np.float32), ep=P["ep"].astype(np.float32))
+    os.replace(str(pf) + ".tmp", pf)
 
 
 if __name__ == "__main__":
