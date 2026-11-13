@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 22:53 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 22:56 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -582,6 +582,37 @@ Seed-to-seed variability (same controller, same trial): ours36 changes outcome o
 Exploratory (not pre-registered, no multiplicity correction): objects lost summed over both seeds ours36 78 vs ours38b_s 59; trials where ours36 loses the object on more seeds than ours38b_s 43 vs 25 the other way (sign p 0.038). The seed-1 target-test stratum (+6.1 pp, p 0.027) is one of 22 strata and was +0.0 on seed 0; it is not evidence of a split-specific gain.
 
 Reading: the second seed confirms the seed-0 conclusion. ours38b (hybrid + fixture-leaning models) is level with the frozen Phase 3.6 controller: +1.0 pp pooled, 95 % CI [-1.7, +3.8], face changes identical (66 vs 66 successes over the two seeds). It is not better and not worse on any task stratum; the only signal is fewer lost objects (exploratory). Gate C remains not met. hyb38 seed 1 (for the ours38b-vs-hyb38 and ours36-vs-hyb38 two-seed rows) is still running; its rows are added when all 360 records exist.
+
+### 5.13 Which hybrid component produces the face changes? Route attribution (exploratory, not pre-registered; FINAL for the runs listed; scripts/v38/routes38.py → results/phase_3_8/analysis/routes38.json)
+Question: the fixture-leaning play was meant to help face changes through more and better pivots. Do the hybrid's face-change successes come from the gated macro-model routes, and from pivot routes in particular? A route is one closed-loop primitive chosen by the macro model and executed only when the gate opens (imagined goal error beats the local plan by the margin and the ensemble spread σ ≤ 0.6); everything else is the Phase 3.6 local planner (anchor). Route use is chosen by the gate on harder states, so success conditional on route use is descriptive, not causal.
+
+Route use over all 360 trials:
+
+| run | route plans | routes executed | trials with ≥ 1 route | executed families (slide / tpivot / poke / seat + hpivot) |
+|---|---|---|---|---|
+| hyb38, seed 0 | 2,918 | 759 | 247 / 360 | 573 / 97 / 84 / 5 |
+| hyb38_w36, seed 0 | 2,867 | 740 | 245 / 360 | 557 / 95 / 81 / 7 |
+| ours38b_s, seed 0 | 2,826 | 761 | 248 / 360 | 593 / 88 / 76 / 4 |
+| ours38b_s, seed 1 | 2,803 | 744 | 245 / 360 | 585 / 82 / 74 / 3 |
+| ours38b_all_s, seed 0 | 2,814 | 862 | 259 / 360 | 638 / 108 / 109 / 7 |
+
+Face-change trials (121 per run) by the routes that ran:
+
+| run | face successes: pivot or seat route ran / slide or poke only / no route | of which a pivot tipped the object ≥ 30° | face failures: pivot or seat / slide or poke only / no route |
+|---|---|---|---|
+| hyb38, seed 0 | 5 / 17 / 8 (30) | 2 | 26 / 10 / 55 |
+| hyb38_w36, seed 0 | 9 / 16 / 6 (31) | 4 | 24 / 14 / 52 |
+| ours38b_s, seed 0 | 6 / 20 / 6 (32) | 2 | 29 / 13 / 47 |
+| ours38b_s, seed 1 | 6 / 15 / 13 (34) | 1 | 23 / 19 / 45 |
+| ours38b_all_s, seed 0 | 12 / 15 / 6 (33) | 4 | 27 / 8 / 53 |
+
+Reading:
+- 74–79 % of executed routes are slides. The models trained on fixture-leaning play alone (ours38b_s) do not make the hybrid choose more pivots at control time (tpivot 82–88 per 360 trials vs 97 with the previous models; all play plus F: 108), although the fixture-leaning play itself completed more pivots (§3d).
+- A pivot route that tipped the object by ≥ 30° appears in at most 4 of 30–34 face-change successes per run. When a pivot or seat route ran on a face trial, the trial succeeded in 5–12 of 29–39 cases (ours38b_s: 6 / 35 and 6 / 29). The face changes the hybrids do achieve come mostly from slides, pokes and the anchor's pushes against fixtures, as in ours36.
+- In 53–63 of 121 face trials per run no route ran at all (gate closed); 45–55 of those failed.
+- The trials ours38b_s wins against ours36 mostly involved a route (15 of 21 on seed 0, 23 of 28 on seed 1), but so did the trials it loses (17 of 21; 20 of 21). The data do not attribute the net effect to the routes.
+
+Implication for the next phase: the face-change ceiling is in pivot execution and pivot ranking at control time (pivots rarely chosen, rarely succeed when run) and in the gate, which keeps routes off in about half of the face trials. Pivot coverage in play is no longer the limit. The next decisive experiments are a pivot-only route ablation on the face trials, and a gate sweep (margin, σ) on the face trials of the development third with the same models.
 
 ## 6. Extrinsic dexterity: bare closed gripper × fixture on paired starts (FACTORIAL38, FINAL; results/phase_3_8/eval/factorial; inner controller = frozen ours36 as in FACTORIAL36)
 The 55 fixture trials of the 72-trial dev prefix, each under four conditions on identical starts and goals: tool + fixture (the ours36 dev record), tool + no fixture, bare gripper + fixture, bare gripper + no fixture (55 complete quartets).

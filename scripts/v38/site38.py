@@ -193,7 +193,7 @@ def build():
         add(vid(pg, wmv, "wm38", "Held-out play segments: the simulator's recorded rollout (left), the tick model driving the executor on its own predictions (middle; members as blue wireframes; the arm is not predicted), and the macro model's endpoint keyframe (right; the interval is unmodelled). Sidebar: measured and predicted settled rotation, errors, durations, endpoint types."))
     add("<h2>Control (Gate C): matched planners on the development third</h2>")
     add(block(RM, "5.", 3, own=True))
-    for pre in ("5.0", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8", "5.9", "5.10", "5.10b", "5.10c", "5.11", "5.11b", "5.11c", "5.12"):
+    for pre in ("5.0", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8", "5.9", "5.10", "5.10b", "5.10c", "5.11", "5.11b", "5.11c", "5.12", "5.13"):
         add(block(RM, pre, 3))
     add(site36.cvideo(pg, "cmp38b", "The same 72-trial-prefix trial under the frozen Phase 3.6 controller (left), the promoted hybrid with the earlier models (middle) and the hybrid with the fixture-leaning models wm38b (right). Rows: all five prefix trials where wm38b succeeds and Phase 3.6 fails, then all four of the reverse, then three others in hash order. Curated order, never a rate."))
     add(block(RM, "6.", 2, own=True))
