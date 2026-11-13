@@ -78,10 +78,44 @@ class MacroNet(nn.Module):
         return self.mu(x), self.lv(x).clamp(-7, 4), self.ep(x), self.fl(x)
 
 
+class MacroDiffNet(nn.Module):
+    """Conditional diffusion comparator with IDENTICAL inputs: the MacroNet trunk gives a context vector per member; an epsilon-MLP predicts the noise on the
+    27 normalised targets given (noisy y, timestep embedding, context); endpoint / flag heads read the context as in MacroNet. T = 100 cosine ᾱ (floor 1e-3), DDIM sampling."""
+
+    def __init__(self, M=5, pw=48, width=256, depth=3, n_scal=59, n_extra=86, n_pair=24, T=100):
+        super().__init__(); self.M = M; self.T = T; self.trunk = MacroNet(M, pw, width, depth, n_scal, n_extra, n_pair); self.eps = nn.ModuleList([BLinear(M, width + N_Y + 32, width), BLinear(M, width, width), BLinear(M, width, N_Y)])
+        s_ = torch.linspace(0, 1, T + 1); ab = torch.cos((s_ + 0.008) / 1.008 * np.pi / 2) ** 2; ab = (ab / ab[0]).clamp_min(1e-3); self.register_buffer("abar", ab)
+
+    def context(self, scal, sets, extra):
+        x = torch.cat([scal, extra, self.trunk.obj(sets["obj"]), self.trunk.tool(sets["tool"]), self.trunk.pair(sets["pair"]), self.trunk.sup(sets["sup"]), self.trunk.fix(sets["fix"])], -1)
+        for l in self.trunk.layers:
+            x = Fn.silu(l(x))
+        return x
+
+    def temb(self, t, B):
+        f = torch.exp(torch.arange(16, device=t.device) * (-np.log(1e4) / 16)); a = t.float()[:, None] * f[None]; e = torch.cat([torch.sin(a), torch.cos(a)], -1); return e[None].expand(self.M, B, 32)
+
+    def eps_pred(self, ctx, y_t, t):
+        h = torch.cat([ctx, y_t, self.temb(t, y_t.shape[1])], -1)
+        for i, l in enumerate(self.eps):
+            h = l(h); h = Fn.silu(h) if i < len(self.eps) - 1 else h
+        return h
+
+    @torch.no_grad()
+    def sample(self, ctx, steps=10, n=1, gen=None):
+        M, B, _ = ctx.shape; ts = torch.linspace(self.T - 1, 0, steps).long().to(ctx.device); out = []
+        for _ in range(n):
+            y = torch.randn(M, B, N_Y, device=ctx.device, generator=gen)
+            for i, t in enumerate(ts):
+                ab = self.abar[t]; e = self.eps_pred(ctx, y, t.expand(B)); x0 = ((y - (1 - ab).sqrt() * e) / ab.sqrt()).clamp(-4, 4); ab2 = self.abar[ts[i + 1]] if i + 1 < len(ts) else torch.tensor(1.0, device=ctx.device); y = ab2.sqrt() * x0 + (1 - ab2).sqrt() * e
+            out.append(y)
+        return torch.stack(out)                                               # (n, M, B, 27)
+
+
 class Macro38:
     def __init__(self, feat: FeatWM, cfg):
         self.feat = feat; self.cfg = dict(dict(M=5, pw=48, width=256, depth=3, idcond=False, seed=0, loss="nll"), **cfg); torch.manual_seed(self.cfg["seed"])
-        self.net = MacroNet(self.cfg["M"], self.cfg["pw"], self.cfg["width"], self.cfg["depth"], idcond=self.cfg["idcond"]).to(feat.dev); self.norm = None; self.log = []
+        self.net = (MacroDiffNet(self.cfg["M"], self.cfg["pw"], self.cfg["width"], self.cfg["depth"]) if self.cfg.get("family") == "diff" else MacroNet(self.cfg["M"], self.cfg["pw"], self.cfg["width"], self.cfg["depth"], idcond=self.cfg["idcond"])).to(feat.dev); self.norm = None; self.log = []
 
     # ---------------------------------------------------------------- normalisation of extras and targets (std floor, clip +-6)
     def fit_norm(self, E, Y):
@@ -109,7 +143,13 @@ class Macro38:
         for ep in range(epochs):
             perm = rng.permutation(tr); self.net.train(); tot = 0.0; nb = 0
             for b in range(0, len(perm), batch):
-                idx = perm[b:b + batch]; mu, lv, lg, fl = self.forward(D["X"][idx], D["oid"][idx], D["tid"][idx]); y = Yn[idx][None].expand(M, -1, -1); w = MK[:, idx]
+                idx = perm[b:b + batch]; y = Yn[idx][None].expand(M, -1, -1); w = MK[:, idx]
+                if self.cfg.get("family") == "diff":
+                    scal, sets, ex, o, t_ = self._inputs(D["X"][idx], D["oid"][idx], D["tid"][idx]); ctx = self.net.context(scal, sets, ex); lg = self.net.trunk.ep(ctx); fl = self.net.trunk.fl(ctx)
+                    tt = torch.randint(0, self.net.T, (len(idx),), device=d); ab = self.net.abar[tt][None, :, None]; noise = torch.randn_like(y); y_t = ab.sqrt() * y + (1 - ab).sqrt() * noise; e = self.net.eps_pred(ctx, y_t, tt); nll = ((e - noise) ** 2).mean(-1)
+                    ce = Fn.cross_entropy(lg.reshape(-1, N_EP), EP[idx][None].expand(M, -1).reshape(-1), reduction="none").reshape(M, -1); bce = Fn.binary_cross_entropy_with_logits(fl, FL[idx][None].expand(M, -1, -1), reduction="none").mean(-1)
+                    L = ((nll + 0.5 * ce + 0.5 * bce) * w).sum() / w.sum().clamp_min(1.0); opt.zero_grad(set_to_none=True); L.backward(); torch.nn.utils.clip_grad_norm_(self.net.parameters(), 5.0); opt.step(); sch.step(); tot += float(L); nb += 1; it += 1; continue
+                mu, lv, lg, fl = self.forward(D["X"][idx], D["oid"][idx], D["tid"][idx])
                 if self.cfg.get("loss", "nll") == "huber":                           # mean trained without the learned variance (the NLL lets the model inflate the variance of hard targets instead of fitting them); variance head trained on the detached residual
                     nll = Fn.smooth_l1_loss(mu, y, reduction="none").mean(-1) + 0.1 * (0.5 * ((mu.detach() - y) ** 2 * torch.exp(-lv) + lv)).mean(-1)
                 else:
@@ -124,6 +164,10 @@ class Macro38:
     def predict(self, X, oid, tid, batch=512):
         self.net.eval(); out = dict(mu=[], sd=[], ep=[], fl=[])
         for b in range(0, len(X), batch):
+            if self.cfg.get("family") == "diff":
+                scal, sets, ex, o, t_ = self._inputs(X[b:b + batch], oid[b:b + batch], tid[b:b + batch]); ctx = self.net.context(scal, sets, ex); gen = torch.Generator(device=ctx.device).manual_seed(0); S = self.net.sample(ctx, steps=self.cfg.get("steps", 10), n=self.cfg.get("n_samples", 4), gen=gen)
+                mu = S.mean(0); sd = S.std(0); lg = self.net.trunk.ep(ctx); fl = self.net.trunk.fl(ctx)
+                out["mu"].append(mu.cpu().numpy() * self.norm["y_sd"] + self.norm["y_mu"]); out["sd"].append(sd.cpu().numpy() * self.norm["y_sd"]); out["ep"].append(torch.softmax(lg, -1).cpu().numpy()); out["fl"].append(torch.sigmoid(fl).cpu().numpy()); continue
             mu, lv, lg, fl = self.forward(X[b:b + batch], oid[b:b + batch], tid[b:b + batch]); sd = torch.exp(0.5 * lv)
             out["mu"].append((mu.cpu().numpy() * self.norm["y_sd"] + self.norm["y_mu"])); out["sd"].append(sd.cpu().numpy() * self.norm["y_sd"]); out["ep"].append(torch.softmax(lg, -1).cpu().numpy()); out["fl"].append(torch.sigmoid(fl).cpu().numpy())
         return {k: np.concatenate(v, 1) for k, v in out.items()}                     # (M,B,...)
