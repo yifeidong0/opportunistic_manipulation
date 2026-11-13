@@ -5,7 +5,7 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 7.6 h (21:15–05:20) | counted only while the session is working (waits on queues not counted) |
+| active orchestration/experiment time | 7.9 h (21:15–05:40) | counted only while the session is working (waits on queues not counted) |
 | CPU-worker hours | ≈ 62 (Gate A 0.6; pilot 4.5; full round 16.5; E2 7; Ep 5; grid renders 1.3; documentary 5; WM + cmp38 videos 2; dev evaluations ≈ 16; oracle 1.5; factorial 2.5) | sum over guarded workers, from unit logs |
 | GPU-hours | 6.9 (… + L1 fullEp 50 min, L2 fullEp 15 min) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
@@ -83,3 +83,5 @@
 ## 2026-11-13 05:20 — Ep round and retraining complete; round 4 running; factorial final
 - Ep (70 contexts, 466k ticks, 11,027 segments) complete 04:55; L1 retrained on 2.70 M ticks (l1_fullEp: contact h10 9.9°), L2 on 46.1k rows (fullEp_all_s0: face 54.5° / regret 15.4° on the enlarged val set, vs 55.1 / 16.0 for the model without Ep). q38_dev_r4 (flat38_r4 / ours38_r4 on the prefix, 6 workers) launched 05:14 by the chain.
 - FACTORIAL38 complete (RESULTS §6): no fixture effect with the tool or the bare gripper on 55 paired starts; bare gripper ≥ held tool, as in Phase 3.6.
+## 2026-11-13 05:40 — round 4 (instance-coverage models): hierarchy 40 / 72, flat 37 / 72; expansion to the full development third
+- RESULTS §5.7: ours38_r4 40 vs ours36 44 (p 0.42; losses 3 vs 9), flat38_r4 37; face strata 5–6 / 29 (from 3–4). Gate C targets not met. Launched q38_dev_r4full: flat38_r4 + ours38_r4 on the remaining 288 dev trials (9 workers, ≈ 2 h) → complete 360-trial table against ours36.
