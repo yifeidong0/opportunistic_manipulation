@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 10:00 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 11:50 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -383,6 +383,21 @@ Ep2 = coupled play on the 272 remaining tool–grasp–object–fixture triples 
 Round 4 → 5 (hierarchy): 211 → 214 (25 / 22 discordant, p 0.77); flat 203 → 210. Planning time per decision: ours36 0.6 s, flat38 4.4 s, ours38 7.3 s.
 
 **Gate C verdict (FINAL): not met.** Hierarchy 214 / 360 = 59.4 %, matched flat 210 / 360 = 58.3 %, frozen Phase 3.6 controller 243 / 360 = 67.5 %. P0 family, Holm: hierarchy − flat +1.1 pp (p 0.68) and face strata −4.1 pp (p 0.30) are null; hierarchy − ours36 on face strata −16.5 pp (22 / 2 discordant, p < 0.001) is negative. The v38 stack matches ours36 on reposition (114 vs 116 / 120) and is within noise on yaw (86 vs 93, p 0.21) with fewer object losses (26 vs 36), but completes fewer stable face changes (14 vs 34 of 121) although the same proposal pool, ranked by the simulator, solved 12 of the 29 prefix face trials where ours36 solved 9: the loss is in learned ranking of the rare decisive tips, and neither more data, instance coverage, the macro model, two-step imagination, an optimism bonus nor workspace-edge risk recovered it. Gate D (locked two thirds) is not run.
+
+### 5.10 Hybrid controller (user design, H7) on the 72-trial prefix (FINAL for the prefix; cmp_ours36_hyb38*_prefix72.json)
+hyb38 = MPC36 anchor with the Phase 3.8 tick model (l1_fullEp2) + uncertainty-gated L2 routes (margin 10°-equivalent, σ ≤ 0.6); hyb38_w36 = the exact ours36 anchor (W36-G) + the same routes; hyb38_w36_g0 = permissive gate (margin 0, σ ≤ 1.5). Routes executed: 154 / 700 plans (hyb38), 159 / 692 (hyb38_w36), 499 / 735 (g0); 1.2–2.4 s mean planning time per MPC36 decision including route plans; 2.1 / 2.2 / 6.9 closed-loop primitives per trial.
+
+| stratum | n | ours36 | hyb38 | hyb38_w36 | hyb38_w36_g0 | hyb38 − ours36 (pp; disc., p) | lost ours36 / hyb38 / w36 / g0 |
+|---|---|---|---|---|---|---|---|
+| ALL | 72 | 44 | 41 | 40 | 35 | -4.2 (6/3, p 0.51) | 9 / 11 / 8 / 7 |
+| reorientation/face | 15 | 5 | 6 | 4 | 3 | +6.7 (1/2, p 1.00) | 4 / 2 / 4 / 4 |
+| repose/face | 14 | 4 | 2 | 3 | 1 | -14.3 (2/0, p 0.50) | 2 / 6 / 0 / 2 |
+| face strata | 29 | 9 | 8 | 7 | 4 | -3.4 (3/2, p 1.00) | 6 / 8 / 4 / 6 |
+| reorientation/yaw | 15 | 13 | 11 | 12 | 12 | -13.3 (2/0, p 0.50) | 1 / 2 / 2 / 0 |
+| repose/yaw | 14 | 8 | 8 | 7 | 5 | +0.0 (1/1, p 1.00) | 2 / 1 / 2 / 1 |
+| reposition/None | 14 | 14 | 14 | 14 | 14 | +0.0 (0/0, p 1.00) | 0 / 0 / 0 / 0 |
+
+Against the old hierarchy on the same prefix: ours38_r5 39 / 72 (face 5 / 29) vs hyb38_w36 40 (face 7; p 1.0), hyb38 41 (face 8). Reading: anchoring on MPC36 recovers the yaw/reposition competence (19–21 / 29 yaw, 14 / 14 reposition) that the pure v38 planners lost and keeps the face-change rate at the level of ours36 (8 vs 9 of 29) — the first v38 arm to do so; the gate matters (the permissive variant executes 68 % of its routes and falls to 35 / 72). hyb38 is expanded to the remaining 288 development trials (q38_dev_hybfull, 3 workers) for the promotion decision against ours38_r5 on all 360.
 
 ## 6. Extrinsic dexterity: bare closed gripper × fixture on paired starts (FACTORIAL38, FINAL; results/phase_3_8/eval/factorial; inner controller = frozen ours36 as in FACTORIAL36)
 The 55 fixture trials of the 72-trial dev prefix, each under four conditions on identical starts and goals: tool + fixture (the ours36 dev record), tool + no fixture, bare gripper + fixture, bare gripper + no fixture (55 complete quartets).
