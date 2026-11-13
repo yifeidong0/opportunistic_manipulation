@@ -83,6 +83,7 @@ def seg_holdout_skip(dirs):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=4000); ap.add_argument("--width", type=int, default=512); ap.add_argument("--members", type=int, default=5); ap.add_argument("--batch", type=int, default=256); ap.add_argument("--lr", type=float, default=1e-3); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--kmax", type=int, default=16); ap.add_argument("--working", default=""); ap.add_argument("--glob", default="*/index.json"); ap.add_argument("--local", action="store_true")
+    ap.add_argument("--nfix", type=int, default=0, help="fixture slots with yaw in the training state (0 = Phase 3.8 encoding without yaw; Phase 3.9 uses 1)")
     ap.add_argument("--holdout-seg", action="store_true", help="drop every episode whose root is in the seg38 validation split or whose context is a seg38 held-out context (matched hold-out with the macro model)")
     a = ap.parse_args(); dev = os.environ.get("OPLAY_DEVICE", "cpu"); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed); rng = np.random.default_rng(a.seed)
     if dev.startswith("cuda") and torch.cuda.is_available():
@@ -94,7 +95,7 @@ def main():
     else:
         wm = GeomWM31(a.members, a.width, 3, cfg_extra=dict(working=json.loads(a.working) if a.working else {}, local=bool(a.local)))
     skip = seg_holdout_skip(dirs) if a.holdout_seg else None
-    wm.to(dev); D = T28.Data(wm, dirs, dev, seed=a.seed, skip=skip); wm._stack(); opt = torch.optim.Adam(wm.parameters(), lr=a.lr); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, a.steps)
+    wm.to(dev); D = T28.Data(wm, dirs, dev, seed=a.seed, skip=skip, n_fix=a.nfix); wm._stack(); opt = torch.optim.Adam(wm.parameters(), lr=a.lr); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, a.steps)
     if start and (out / "optimizer.pt").exists():
         opt.load_state_dict(torch.load(out / "optimizer.pt", map_location=dev))
         for _ in range(start):
