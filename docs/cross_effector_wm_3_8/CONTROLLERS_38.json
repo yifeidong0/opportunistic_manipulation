@@ -1,7 +1,14 @@
 {
  "_meta": {
   "note": "Phase 3.8 controllers. mode: ours38 = route-balanced L2 depth-2 sequence search + L1 closed-loop refinement + v38 closed-loop executor; flat38 = same proposals/executor/filters/staging, L1 single-primitive imagination only; longflat38 = L1 two-primitive imagination at the same candidate budget; eval36 = frozen Phase 3.6 controller run unchanged on the 3.8 trials. wm = L1 checkpoint (l1_pilot = Phase 3.8 data only); l2 = results/phase_3_8/models/l2_<tag>. stage = orientation-first staging (enter 0.8 / exit 1.5 of the rotation tolerance), identical in every v38 arm.",
-  "prims": "src/opportunistic_play/phase38/prims38.py (sha recorded per record)"
+  "prims": "src/opportunistic_play/phase38/prims38.py (sha recorded per record)",
+  "promoted_ours38": {
+   "controller": "hyb38",
+   "decided": "2026-11-13 14:45 CET",
+   "rule": "user 2026-11-13: the hybrid becomes ours38 if it beats the old hierarchical ours38 on the development third",
+   "evidence": "cmp_ours38_r5_hyb38_dev360.json: 231 vs 214 / 360, p 0.021",
+   "note": "the entries ours38, ours38_r2, ours38_r4, ours38_r5 remain the old L2 depth-2 hierarchy (human-readable name: Hierarchy \u2014 L1 + L2 depth-2 MPC); hyb38 = Ours (Phase 3.8) \u2014 MPC36 anchor + uncertainty-gated L2 contact routes"
+  }
  },
  "ours36": {
   "mode": "eval36",

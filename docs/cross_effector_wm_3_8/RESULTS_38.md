@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 13:00 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 14:45 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -409,6 +409,26 @@ hyb38 = MPC36 anchor with the Phase 3.8 tick model (l1_fullEp2) + uncertainty-ga
 | reposition/None | 14 | 14 | 14 | 14 | 14 | +0.0 (0/0, p 1.00) | 0 / 0 / 0 / 0 |
 
 Against the old hierarchy on the same prefix: ours38_r5 39 / 72 (face 5 / 29) vs hyb38_w36 40 (face 7; p 1.0), hyb38 41 (face 8). Reading: anchoring on MPC36 recovers the yaw/reposition competence (19–21 / 29 yaw, 14 / 14 reposition) that the pure v38 planners lost and keeps the face-change rate at the level of ours36 (8 vs 9 of 29) — the first v38 arm to do so; the gate matters (the permissive variant executes 68 % of its routes and falls to 35 / 72). hyb38 is expanded to the remaining 288 development trials (q38_dev_hybfull, 3 workers) for the promotion decision against ours38_r5 on all 360.
+
+### 5.10b Hybrid controller on the whole development third (FINAL, 360 / 360; cmp_ours36_hyb38_dev360.json, cmp_ours38_r5_hyb38_dev360.json, cmp_flat38_r5_hyb38_dev360.json; seed 0, paired)
+Success counts and paired exact McNemar differences (B − A in pp; discordant A-only / B-only). "lost" = object left the table or workspace.
+
+| stratum | n | ours36 | ours38_r5 | flat38_r5 | hyb38 | hyb38 − ours36 | hyb38 − ours38_r5 | hyb38 − flat38_r5 | lost ours36 / ours38_r5 / hyb38 |
+|---|---|---|---|---|---|---|---|---|---|
+| ALL | 360 | 243 | 214 | 210 | **231** | -3.3 (28/16, p 0.096) | +4.7 (16/33, p 0.021) | +5.8 (p 0.014) | 36 / 26 / 38 |
+| reorientation/face | 63 | 18 | 9 | 10 | **20** | +3.2 (4/6, p 0.754) | +17.5 (1/12, p 0.003) | +15.9 (p 0.021) | 18 / 10 / 13 |
+| repose/face | 58 | 16 | 5 | 9 | **10** | -10.3 (9/3, p 0.146) | +8.6 (2/7, p 0.180) | +1.7 (p 1.000) | 9 / 9 / 16 |
+| face strata | 121 | 34 | 14 | 19 | **30** | -3.3 (13/9, p 0.523) | +13.2 (3/19, p 0.001) | +9.1 (p 0.052) | 27 / 19 / 29 |
+| reorientation/yaw | 57 | 50 | 53 | 46 | **46** | -7.0 (7/3, p 0.344) | -12.3 (8/1, p 0.039) | +0.0 (p 1.000) | 3 / 1 / 3 |
+| repose/yaw | 62 | 43 | 33 | 34 | **39** | -6.5 (7/3, p 0.344) | +9.7 (4/10, p 0.180) | +8.1 (p 0.359) | 4 / 6 / 5 |
+| reposition/None | 120 | 116 | 114 | 111 | **116** | +0.0 (1/1, p 1.000) | +1.7 (1/3, p 0.625) | +4.2 (p 0.125) | 2 / 0 / 1 |
+| fixture none | 120 | 80 | 71 | 68 | **81** | +0.8 (6/7, p 1.000) | +8.3 (3/13, p 0.021) | +10.8 (p 0.004) | 15 / 12 / 12 |
+| target train | 180 | 120 | 106 | 106 | **121** | +0.6 (11/12, p 1.000) | +8.3 (5/20, p 0.004) | +8.3 (p 0.017) | 22 / 7 / 18 |
+| target test | 180 | 123 | 108 | 104 | **110** | -7.2 (17/4, p 0.007) | +1.1 (11/13, p 0.839) | +3.3 (p 0.377) | 14 / 19 / 20 |
+
+Planning cost per MPC decision 1.17 s (ours36 0.63 s; ours38_r5 7.3 s); wall time per trial 105 s; 2.1 closed-loop primitives per trial; routes executed in 22 % of route plans.
+
+**Decision (user rule of 2026-11-13: "if this is better than old ours38, then this new becomes ours38").** hyb38 beats the old hierarchy on the whole development third (231 vs 214 / 360, +4.7 pp, p 0.021; face strata 30 vs 14 / 121, p 0.001) and the matched flat planner (210, +5.8 pp, p 0.014), with no stratum significantly worse except reorientation/yaw vs ours38_r5 (46 vs 53, p 0.039). **hyb38 is therefore promoted to `ours38`** (CONTROLLERS_38.json `_meta.promoted_ours38`; the old hierarchical entries keep their names ours38, ours38_r2/_r4/_r5 as "hierarchy (L2 depth-2)"). Against the frozen Phase 3.6 controller it remains below: 231 vs 243 (−3.3 pp, p 0.096), face strata 30 vs 34 (p 0.52), yaw strata 85 vs 93 (p 0.115), reposition 116 vs 116; the only stratum-level significant deficits are 5 mm fixtures (32 vs 40, 8 / 0 discordant, p 0.008) and test-split targets (110 vs 123, p 0.007). Gate C's bars (+15 pp face vs flat: +9.1 pp observed; +10 pp face vs ours36: −3.3 pp; +5 pp overall vs ours36: −3.3 pp) are not met by the promoted controller either; Gate D is not run. Interpretation: anchoring on the Phase 3.6 local planner gives the v38 repertoire the yaw / reposition competence the pure v38 planners lacked (+17 face successes over the old hierarchy come almost entirely from reorientation/face, 20 vs 9), but the gated routes add nothing over ours36's own face-change rate; the route gate fires rarely (22 %) and its executed routes replace ours36 decisions that would have succeeded about as often as they fail (face discordants 13 / 9).
 
 ## 6. Extrinsic dexterity: bare closed gripper × fixture on paired starts (FACTORIAL38, FINAL; results/phase_3_8/eval/factorial; inner controller = frozen ours36 as in FACTORIAL36)
 The 55 fixture trials of the 72-trial dev prefix, each under four conditions on identical starts and goals: tool + fixture (the ours36 dev record), tool + no fixture, bare gripper + fixture, bare gripper + no fixture (55 complete quartets).
