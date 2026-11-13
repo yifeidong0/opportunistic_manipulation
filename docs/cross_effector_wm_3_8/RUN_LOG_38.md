@@ -5,9 +5,9 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 5.6 h (21:15–03:00) | counted only while the session is working (waits on queues not counted) |
+| active orchestration/experiment time | 5.9 h (21:15–03:15) | counted only while the session is working (waits on queues not counted) |
 | CPU-worker hours | ≈ 32 (Gate A 0.6; pilot 4.5; full round 16.5; grid renders 0.3 + 1.0; documentary renders 2.5 + 2.5; dev evaluations ≈ 5) | sum over guarded workers, from unit logs |
-| GPU-hours | 2.4 (L2 pilot ≈ 40 min incl. diagnostics and curve; L1 pilot 30 min; L1 full 37 min; L2 full chain running since 01:44) |
+| GPU-hours | 4.0 (L2 pilot ≈ 40 min; L1 pilot 30 min; L1 full 37 min; L2 full chain 80 min; per-arm seed-1 models running) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
 | minimum active effort (20 h) reached | no | |
 
@@ -68,3 +68,5 @@
 - 03:00 l1seq38_r2 complete: 34 / 72 (face 4 / 29), level with flat38_r2 (RESULTS §5.3). Prepared scripts/v38/after_E2.sh (segments + collector comparison E vs E2 + L2 retrain on A–E+E2), armed to run when q38_E2 drains.
 - 03:05 ours36 complete on all 360 dev trials: 243 / 360 = 67.5 % (face strata 34 / 121; RESULTS §5.0). q38_dev_ours36 drained.
 - 03:05 WM prediction evidence video rendered (results/phase_3_8/videos/wm38/wm38.mp4, 12 held-out face-change segments, 79 s at 1.0×; copy in interesting_results/308/videos/wm38).
+## 2026-11-13 03:15 — Gate B on the full round: data and the coupled collector help L2; L1 imagination still better
+- RESULTS §4.4: pooled L2-38 53.8–55.6° on 801 held-out face rows (no-motion 78.3°), regret 14.7–15.7° (24.1); arm-E-only model 57.7° vs 66.5–68.1° for the other arms at matched size (H3 primary metric, seed 0; seed-1 replicates training, p38_l2arms); no transfer to the 4 unseen-combination contexts for any model; id control = geometry model. L1-38 imagination 49.3° on 1,002 face rows (−39 %), regret 13.0°. Gate B bar (L2 ≥ 15 % better than L1) not met; L2 within 10 % at 1/1000 of the cost.

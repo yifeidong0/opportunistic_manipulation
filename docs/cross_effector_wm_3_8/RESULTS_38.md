@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 03:05 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 03:15 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -230,3 +230,23 @@ Reading: **the v38 proposal pool contains working actions for 12 of the 29 face 
 
 ### 5.3 Round 2 (full-round L1-38 + workspace-edge risk), flat38_r2 complete (PARTIAL for l1seq38_r2 / ours38_r2)
 flat38_r2 37 / 72 vs ours36 44 (−9.7 pp, 9 / 2, p 0.065); objects lost 10 (r1: 13); face strata 3 / 29; yaw 20 / 29 (ours36 21); reposition 14 / 14. The edge-risk term removed three of the losses; the full-round L1 did not change the face outcome. l1seq38_r2 (contact-sequence search with L1 imagination, two primitives) 34 / 72: vs flat38_r2 −4.2 pp (5 / 2, p 0.45), face strata 4 / 29, objects lost 6 — the two-step imagined composition neither helps nor hurts at this ranking quality (cmp_flat38_r2_l1seq38_r2_prefix72.json). ours38_r2 running.
+
+### 4.4 Gate B on the full round (results/phase_3_8/analysis/gateB_full_v0.json, l1imag_full.json; val = 8,032 root-disjoint rows with 801 face changes; unseen-combination contexts = 5,723 rows)
+All L2-38 models: Huber mean loss, face balance ×4; pooled 300 / 150 epochs, per-arm 120 epochs (per-arm training sets ≈ 6,100–6,400 rows, matched).
+
+| predictor | val rot. (°) | val face (°) | val pos. (cm) | face recall | ranking ρ | regret (°) | u-sensitivity (°) | unseen-combination contexts: rot. / face (°) |
+|---|---|---|---|---|---|---|---|---|
+| no-motion | 26.0 | 78.3 | 6.3 | — | — | 24.1 | — | 26.8 / 86.4 |
+| L2-38 pooled A–E, seed 0 (30,813 train rows) | 22.8 | 55.6 | 4.2 | 0.52 | 0.22 | 15.7 | 24.6 | 27.6 / 78.6 |
+| L2-38 pooled, seed 1 (150 ep) | 22.3 | 53.8 | 4.1 | 0.54 | 0.23 | 14.7 | 23.6 | 27.0 / 77.6 |
+| legacy control: + object/tool id embeddings | 22.0 | 53.4 | 4.0 | 0.57 | 0.23 | 15.1 | 23.7 | 26.9 / 77.0 |
+| arm A only (ordinary + uniform), 120 ep | 25.8 | 68.1 | 4.5 | 0.46 | 0.11 | 19.4 | 15.4 | 28.2 / 79.3 |
+| arm B only (diverse + uniform) | 26.0 | 66.9 | 4.5 | 0.51 | 0.10 | 19.0 | 16.3 | 28.4 / 82.5 |
+| arm C only (diverse + local G) | 26.3 | 66.7 | 4.5 | 0.54 | 0.11 | 20.0 | 15.9 | 28.4 / 85.7 |
+| arm D only (diverse + fine GR) | 25.8 | 66.5 | 4.5 | 0.49 | 0.07 | 20.2 | 14.3 | 28.7 / 85.3 |
+| arm E only (diverse + coupled) | 25.5 | 57.7 | 4.4 | 0.53 | 0.07 | 19.4 | 16.3 | 28.7 / 84.3 |
+| pilot-data model (8,885 rows) on the full val set | 28.7 | 73.3 | 5.1 | 0.50 | 0.10 | 20.1 | 25.0 | 31.5 / 84.3 |
+
+Online-feasible comparator on the full round: L1-38 (l1_full) closed-loop imagination on 1002 held-out face-change rows (89 entry failures on the reconstructed start): settled rotation error 49.3° vs no-motion 80.7° on the same rows (−39 %), ranking ρ 0.10, top-1 regret 13.0° vs 14.4°.
+
+Reading. (1) **Data helps L2 a lot:** pooled L2-38 on 30.8k rows reaches 53.8–55.6° on face rows (−30 % vs no-motion, 73° for the pilot model on the same rows), face recall 0.52–0.54, ranking ρ 0.22–0.23 and regret 14.7–15.7° (−37 %). (2) **The collector matters for the model (H3 primary metric):** at matched training size the arm-E model reaches 57.7° on face rows where A / B / C / D give 66.5–68.1° (seed 0; seed-1 replicates training), i.e. the coupled collector's data is worth ≈ 10° of face-change endpoint error. (3) **Gate B bar still not met:** L1 imagination remains the better endpoint predictor on face rows (49.3° vs 53.8°) and reaches a lower top-1 regret (13.0° on its row set); L2 is within 10 % of it at ≈ 1/1000 of the latency (0.02 ms vs 0.5 s per candidate). (4) **No transfer to unseen tool–object combinations:** every model, geometry- or id-conditioned, sits at the no-motion level on the 4 held-out contexts (77–86° face rows vs 78.3°); the identity control is as good as the geometry model on seen combinations (53.4° vs 53.8–55.6°), so explicit geometry does not yet buy combination transfer (H4 null at this scale).
