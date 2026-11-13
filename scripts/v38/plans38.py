@@ -62,8 +62,45 @@ def mosaic(ctrl, name, target_s=420.0, style="slimforce"):
     (out / "plan.json").write_text(json.dumps(plan, indent=1)); print(name, "slots", N, f"{enc:.0f} s", "->", out / "plan.json")
 
 
+def overview(ctrl, name, n_ok=4, n_fail=2):
+    """2 x 3 task / style overview (repository standard): columns reorientation / reposition / repose, top row clean (no force readouts), bottom
+    row contact-annotated (simulated effector and fixture forces) of the SAME episode. Frozen rule: per family, valid SMOKE38_DEV records of ctrl in
+    sha256(id + ':38ov') order, dealt round robin over fixture type (none, block, step, wall, rail); n_ok successes, then n_fail failures."""
+    ids = [l.strip() for l in open("docs/cross_effector_wm_3_8/SMOKE38_DEV_ids.txt") if l.strip()]; fams = ("reorientation", "reposition", "repose"); cols = []
+    h = lambda t: hashlib.sha256((t + ":38ov").encode()).hexdigest()
+    for fam in fams:
+        R = []
+        for tid in sorted(ids, key=h):
+            f = Path(rec_path(ctrl, tid))
+            if MAN[tid]["family"] == fam and f.exists():
+                r = json.load(open(f))
+                if P.valid(r):
+                    R.append((tid, r))
+        pick = []
+        for want, n in ((True, n_ok), (False, n_fail)):
+            by = {}
+            for tid, r in R:
+                if bool(r["success"]) == want:
+                    by.setdefault(r.get("constraint") or "none", []).append((tid, r))
+            ks = sorted(by); got = []
+            while len(got) < n and any(by[k] for k in ks):
+                for k in ks:
+                    if by[k] and len(got) < n:
+                        got.append(by[k].pop(0))
+            assert len(got) == n, f"{fam}: only {len(got)} of {n} {'successes' if want else 'failures'}"
+            pick += got
+        cols.append(pick)
+    N = n_ok + n_fail; out = Path("results/phase_3_8/videos") / name; out.mkdir(parents=True, exist_ok=True)
+    rows = [[dict(set="dev38", ctrl=ctrl, id=c[k][0], rec=rec_path(ctrl, c[k][0]), style=st, label=P.lab(c[k][1], ("clean: " if st == "clean" else "contact forces: "))) for st in ("clean", "slimforce") for c in cols] for k in range(N)]
+    plan = dict(name=name, out=str(out), title="overview 2x3", style="slimforce", cols=3, columns=[dict(title=f"{f} — {s}", set="dev38", ctrl=ctrl) for s in ("clean", "contact-annotated") for f in fams], rows=rows,
+                rule=f"{METHOD.get(ctrl, ctrl)} ({ctrl}); 2 x 3 overview: columns reorientation / reposition / repose; top row clean, bottom row the same episode with simulated effector and fixture force readouts; per column {n_ok} successes then {n_fail} failures in sha256(id:38ov) order dealt round robin over fixture type; curated, never a rate")
+    (out / "plan.json").write_text(json.dumps(plan, indent=1)); print(name, "slots", N, "->", out / "plan.json")
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "mosaic":
         mosaic(sys.argv[2], sys.argv[3])
+    elif len(sys.argv) > 1 and sys.argv[1] == "overview":
+        overview(sys.argv[2], sys.argv[3])
     else:
         main()

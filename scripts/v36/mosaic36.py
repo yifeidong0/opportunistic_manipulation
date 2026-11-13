@@ -21,7 +21,7 @@ def shown(e, cap):
 
 
 def panel(e, style, cap):
-    return dict(rec=rec(e), manifest="p36", style=style, label=e.get("label", ""), cap=cap)
+    return dict(rec=rec(e), manifest="p36", style=e.get("style", style), label=e.get("label", ""), cap=cap)
 
 
 def main():
