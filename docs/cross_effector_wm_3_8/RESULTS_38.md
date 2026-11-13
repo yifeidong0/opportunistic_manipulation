@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 16:00 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 18:15 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -201,6 +201,28 @@ Same data (A–E+E2+Ep+Ep2, 4.52 M ticks), same architecture (5 × 512 × 3, Poi
 | l1_fullEp2_local (+ contact-local features) | 1.77 | 7.18 | 9.68 | 50.4 | 0.08 | 12.6 |
 
 Reading: contact-local features change nothing at this scale — open-loop and imagination errors differ by < 2° in opposite directions and both rank the same-start candidates equally poorly (ρ ≈ 0.1). As for L2 (§4.4), explicit geometry neither helps nor hurts; the H4 question is closed negative for both levels. No planner round uses the local variant.
+
+### 4.8 wm38b (user amendment H8): macro models trained with the fixture-leaning play (FINAL; results/phase_3_8/analysis/gateB_38b.json, segments seg38_allF = all arms incl. F / Fd, same root-level split rule as every Gate B table)
+Validation = held-out roots of every arm (33,273 rows, 4,366 face changes); held-out contexts = the 4 unseen tool–object combinations (8,025 rows, 511 face changes). One seed (s0) per model; Huber mean loss, face rows ×3, identical architecture.
+
+| model (validation roots) | face err (deg) | non-face err (deg) | pos err (cm) | rank ρ | regret (deg) | face recall / precision | error–spread ρ / cov90 | u-sensitivity (deg) |
+|---|---|---|---|---|---|---|---|---|
+| No-motion baseline | 79.2 | 19.0 | 6.11 | None | 24.9 | — | — | — |
+| Previous L2 (round 5, A–E+E2+Ep+Ep2, no F) | 55.5 | 18.7 | 4.01 | 0.21 | 16.6 | 0.52 / 0.66 | 0.53 / 0.88 | 21.0 |
+| wm38b L2 — fixture-leaning play F only (F + Fd) | 58.4 | 19.9 | 4.24 | 0.18 | 17.3 | 0.52 / 0.67 | 0.52 / 0.89 | 19.4 |
+| wm38b-all L2 — all previous play + F | 51.8 | 18.3 | 3.91 | 0.23 | 16.0 | 0.56 / 0.69 | 0.52 / 0.86 | 20.4 |
+
+| model (4 held-out contexts) | face err | non-face err | pos err | rank ρ | regret | face recall / precision | error–spread ρ / cov90 | u-sens. |
+|---|---|---|---|---|---|---|---|---|
+| No-motion baseline | 81.6 | 23.2 | 5.57 | None | 29.1 | — | — | — |
+| Previous L2 (round 5, A–E+E2+Ep+Ep2, no F) | 73.3 | 22.5 | 3.70 | 0.16 | 22.6 | 0.24 / 0.43 | 0.42 / 0.83 | 21.0 |
+| wm38b L2 — fixture-leaning play F only (F + Fd) | 76.5 | 23.5 | 3.88 | 0.15 | 23.0 | 0.24 / 0.46 | 0.39 / 0.85 | 19.4 |
+| wm38b-all L2 — all previous play + F | 73.0 | 22.1 | 3.64 | 0.19 | 21.7 | 0.29 / 0.52 | 0.40 / 0.80 | 20.4 |
+
+Tick models: l1_38b (F + Fd, 2.66 M ticks) and l1_38b_all (all + F, 7.18 M ticks) trained with the same recipe as l1_fullEp2 (4,000 steps, 5 × 512); their open-loop numbers are on their own validation shards and are not comparable across data sets (h10 contact rows 11.3° / 10.4°). Reading: adding the fixture-leaning data to all previous play gives the best macro model of the phase on held-out roots (face 51.8° vs 55.5°, regret 16.0 vs 16.6°; one seed each, no interval), while F data alone is worse than the previous pool (58.4°) — the gain is a data-volume and diversity effect, not a property of fixture-leaning play alone. No model transfers to the held-out contexts (all at the no-motion level).
+
+### 4.9 Audit of the L1-vs-L2 comparison (found 2026-11-13 18:00; correction running)
+The tick models (l1_*) split validation per shard file (train28, 20 % of files), whereas segments and macro models split per root (sha256(ctx|root) % 5) with 4 contexts held out entirely. The imagination comparator (§4.2, §4.4, §4.7) evaluated L1 on the segment validation rows, so about 80 % of those rows — and all held-out-context rows — came from shards the tick model had trained on. The L1 numbers in §4.2–4.7 are therefore optimistic relative to the L2 numbers, and the Gate B verdict "L2 is not ≥ 15 % better than L1 imagination" may be biased toward L1. Correction: l1_fullEp2_ho = l1_fullEp2's exact recipe with every segment-validation root and held-out context removed from training (train38_l1 --holdout-seg; 27,712 of 108,425 recorded trajectories dropped; tested to drop exactly those roots), then the same imagination test (p38_l1ho, scripts/v38/l1_ho.sh). PENDING; this section will carry the corrected comparison. The planners' controllers and every Gate C result are unaffected (they do not use the segment split).
 
 ## 5. Gate C — development prefix (72 stratified SMOKE38_DEV trials, PREFIX72_dev_ids.txt; PARTIAL: flat38 round 1 complete, ours38 25 / 72 running, ours36 235 / 360 on the whole dev set)
 Round 0 of flat38 (push directions without the yaw term) scored 27 / 72 against ours36 44 / 72 (−23.6 pp, p < 0.001; records results/phase_3_8/eval/dev_v0, RUN_LOG 00:35) and was replaced. Round 1 (yaw-torque pushes; L1 = l1_pilot, executor v38):
@@ -446,6 +468,19 @@ Planning cost per MPC decision 1.17 s (ours36 0.63 s; ours38_r5 7.3 s); wall tim
 
 ### 5.10c Anchor control: hyb38_w36 (exact ours36 world model as anchor + the same gated routes) on all 360 (FINAL; cmp_ours36_hyb38_w36_dev360.json, cmp_hyb38_hyb38_w36_dev360.json)
 hyb38_w36 229 / 360 vs hyb38 231 (−0.6 pp, 22 / 20 discordant, p 0.88; face strata 31 vs 30, yaw 83 vs 85, lost 38 / 38) and vs ours36 243 (−3.9 pp, 25 / 11, p 0.029; face 31 vs 34, p 0.51; yaw 83 vs 93, p 0.064). Reading: which tick model anchors the hybrid does not matter; the gated routes replace about one in ten ours36 decisions and these replacements lose slightly more often than they win (25 vs 11 discordant with the exact anchor), so the hybrid's deficit to ours36 is the cost of the executed routes, not of the Phase 3.8 tick model.
+
+### 5.11 ours38b / ours38b-all on the 72-trial prefix — permissive route gate (FINAL for the prefix; cmp_*_ours38b*_prefix72.json)
+Both controllers were configured at 11:30, before the gate result of §5.10 was known, with the permissive route gate (margin 0, σ ≤ 1.5, 7 primitives per trial) instead of the strict gate of the promoted hybrid (margin 10, σ ≤ 0.6, 2.1 primitives per trial). Model and gate are therefore confounded against hyb38; the gate-matched comparator with the previous models is hyb38_w36_g0.
+
+| controller (prefix, n = 72) | success | face strata / 29 | yaw strata / 29 | lost | vs hyb38_w36_g0 (same gate, previous models) | vs hyb38 (strict gate, previous models) |
+|---|---|---|---|---|---|---|
+| ours36 | 44 | 9 | 21 | 9 | — | — |
+| hyb38 (= ours38) | 41 | 8 | 19 | 11 | — | — |
+| hyb38_w36_g0 (permissive gate) | 35 | 4 | 17 | 7 | — | — |
+| ours38b (wm38b, F only; permissive gate) | 38 | 5 | 20 | 14 | +4.2 pp (4 / 7, p 0.55) | −4.2 pp (10 / 7, p 0.63) |
+| ours38b_all (wm38b-all; permissive gate) | 37 | 4 | 19 | 7 | +2.8 pp (3 / 5, p 0.73) | −5.6 pp (9 / 5, p 0.42) |
+
+Reading: under the same permissive gate the new models are +2 to +3 successes over the previous models (not significant); the gate costs more than the models gain. The question the user asked — the promoted hybrid with wm38b — is run with the matched strict gate as ours38b_s / ours38b_all_s on all 360 development trials (q38_dev_38bs, prefix first; PENDING).
 
 ## 6. Extrinsic dexterity: bare closed gripper × fixture on paired starts (FACTORIAL38, FINAL; results/phase_3_8/eval/factorial; inner controller = frozen ours36 as in FACTORIAL36)
 The 55 fixture trials of the 72-trial dev prefix, each under four conditions on identical starts and goals: tool + fixture (the ours36 dev record), tool + no fixture, bare gripper + fixture, bare gripper + no fixture (55 complete quartets).
