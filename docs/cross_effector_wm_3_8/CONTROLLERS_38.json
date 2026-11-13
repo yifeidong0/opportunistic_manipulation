@@ -155,5 +155,21 @@
    "log_l1": true
   },
   "desc": "PRIVILEGED diagnostic: the same v38 proposal pool ranked by executing every candidate in the simulator (same executor, staging, edge risk); upper bound on ranking, not deployable + the L1 imagination cost of every candidate logged (paired ranking diagnostic)"
+ },
+ "flat38_r3": {
+  "mode": "flat38",
+  "wm": "results/phase_3_8/models/l1_full",
+  "l2": null,
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08,
+   "w_spread": -0.3
+  },
+  "desc": "Matched flat L1 planner: v38 proposals + executor, L1-38 closed-loop imagination, single primitive \u2014 round 2: L1-38 trained on the full round, workspace-edge risk on the predicted object position \u2014 round 3: optimistic member spread (\u22120.3: candidates whose members disagree are favoured, after the paired oracle log showed the L1 ranking misses the rare decisive tips)"
  }
 }

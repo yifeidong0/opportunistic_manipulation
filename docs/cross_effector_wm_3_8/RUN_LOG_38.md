@@ -5,7 +5,7 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 5.9 h (21:15–03:15) | counted only while the session is working (waits on queues not counted) |
+| active orchestration/experiment time | 6.2 h (21:15–03:35) | counted only while the session is working (waits on queues not counted) |
 | CPU-worker hours | ≈ 32 (Gate A 0.6; pilot 4.5; full round 16.5; grid renders 0.3 + 1.0; documentary renders 2.5 + 2.5; dev evaluations ≈ 5) | sum over guarded workers, from unit logs |
 | GPU-hours | 4.0 (L2 pilot ≈ 40 min; L1 pilot 30 min; L1 full 37 min; L2 full chain 80 min; per-arm seed-1 models running) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
@@ -71,3 +71,5 @@
 ## 2026-11-13 03:15 — Gate B on the full round: data and the coupled collector help L2; L1 imagination still better
 - RESULTS §4.4: pooled L2-38 53.8–55.6° on 801 held-out face rows (no-motion 78.3°), regret 14.7–15.7° (24.1); arm-E-only model 57.7° vs 66.5–68.1° for the other arms at matched size (H3 primary metric, seed 0; seed-1 replicates training, p38_l2arms); no transfer to the 4 unseen-combination contexts for any model; id control = geometry model. L1-38 imagination 49.3° on 1,002 face rows (−39 %), regret 13.0°. Gate B bar (L2 ≥ 15 % better than L1) not met; L2 within 10 % at 1/1000 of the cost.
 - 03:25 per-arm seed-1 L2 models: the arm-E face-row advantage replicates (57.7 / 59.8° vs 65.9–68.3°); ranking regret equal across arms (RESULTS §4.4.1).
+## 2026-11-13 03:35 — paired ranking diagnostic; round 3 (optimistic spread)
+- orc38_log (RESULTS §5.4): L1 and oracle costs correlate 0.8–0.97 per family but top-1 agreement is 0.30 and the oracle's decisive picks (large tips, hpivot) are under-valued → tail problem. Hypothesis → prediction: an optimism bonus on member disagreement (w_spread −0.3) lets the planner try the high-variance tips; expected: face strata > 3 / 29 without more object losses. flat38_r3 launched on the 72 prefix (q38_dev_r3, 3 workers). ours38_r2 at 40 / 72; E2 27 / 32.
