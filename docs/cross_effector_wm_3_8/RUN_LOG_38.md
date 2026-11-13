@@ -5,7 +5,7 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 17.2 h (21:15–19:00; the idle 17:19–17:47 not counted) | counted only while the session is working (waits on queues not counted) |
+| active orchestration/experiment time | 18.2 h (21:15–20:00; the idle 17:19–17:47 not counted) | counted only while the session is working (waits on queues not counted) |
 | CPU-worker hours | ≈ 120 (play 51 incl. Ep2 18; dev evaluations ≈ 56 incl. three 360-trial expansions; probes, oracle, factorial 5; renders 9) | sum over guarded workers, from unit logs |
 | GPU-hours | 8.5 (… + L1 fullEp2 60 min, L2 fullEp2 20 min; local-feature L1 running) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
@@ -115,4 +115,6 @@
 - p38_l1ho: training finished; imagination 800 / 3,058 rows at 18:48.
 - q38_dev_38bs: 222 / 720 records at 18:48.
 - 19:04 overview ov38hyb rendered (256.1 s, 2,670 × 960), QA'd, copied. 19:06 q38_dev_38bs stopped and relaunched as q38_dev_38bs2 with 10 workers on the same job file (running job units survive; finished trials are skipped from their records) — 282 / 720 records at 19:05.
+## 2026-11-13 20:00 — Gate B audit closed (RESULTS §4.9): matched hold-out leaves the verdict unchanged (tick 47.1° vs macro 53.1° face error on held-out roots; regret 11.4 vs 11.9)
+- p38_l1ho finished 19:55 (GPU ≈ 0.6 h, CPU imagination ≈ 1.6 h). Chain started q38_vid38b (12-row same-trial video ours36 / hyb38 / ours38b_s, 1 worker).
 
