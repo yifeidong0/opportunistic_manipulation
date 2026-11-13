@@ -8,6 +8,12 @@
    "rule": "user 2026-11-13: the hybrid becomes ours38 if it beats the old hierarchical ours38 on the development third",
    "evidence": "cmp_ours38_r5_hyb38_dev360.json: 231 vs 214 / 360, p 0.021",
    "note": "the entries ours38, ours38_r2, ours38_r4, ours38_r5 remain the old L2 depth-2 hierarchy (human-readable name: Hierarchy \u2014 L1 + L2 depth-2 MPC); hyb38 = Ours (Phase 3.8) \u2014 MPC36 anchor + uncertainty-gated L2 contact routes"
+  },
+  "ours38b": {
+   "controller": "ours38b_s",
+   "decided": "2026-11-13 20:40 CET",
+   "note": "user name ours38b = promoted hybrid planner and gate + wm38b (fixture-leaning play F only); ours38b / ours38b_all (permissive gate) are superseded first runs",
+   "evidence": "cmp_ours36_ours38b_s_dev360.json 243 vs 243; cmp_hyb38_ours38b_s_dev360.json 243 vs 231 (p 0.104)"
   }
  },
  "ours36": {

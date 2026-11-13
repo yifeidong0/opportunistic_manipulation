@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 20:00 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 20:40 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -509,7 +509,44 @@ Same planner and gate as the promoted hybrid (margin 10, σ ≤ 0.6); only the t
 | ours38b_s — hybrid + wm38b (F only) | 45 | 8 | 23 | 7 | +1.4 (4 / 5, p 1.00) | +5.6 (4 / 8, p 0.39) | +8.3 (4 / 10, p 0.18) |
 | ours38b_all_s — hybrid + wm38b-all (all + F) | 43 | 9 | 20 | 7 | -1.4 (6 / 5, p 1.00) | +2.8 (6 / 8, p 0.79) | +5.6 (3 / 7, p 0.34) |
 
-Reading (prefix only, low power): with the matched gate the wm38b models put the hybrid level with ours36 on the prefix (45 and 43 vs 44) and above the previous-model hybrid (+4 and +2 trials, p 0.39 / 0.79); the gain is on yaw tasks (23 vs 19 of 29), not face changes (8–9 of 29, as ours36). These are the first Phase 3.8 controllers at the ours36 level on the prefix; the paired 360-trial comparison decides (§5.11c, PENDING).
+Reading (prefix only, low power): with the matched gate the wm38b models put the hybrid level with ours36 on the prefix (45 and 43 vs 44) and above the previous-model hybrid (+4 and +2 trials, p 0.39 / 0.79); the gain is on yaw tasks (23 vs 19 of 29), not face changes (8–9 of 29, as ours36). These are the first Phase 3.8 controllers at the ours36 level on the prefix; the paired 360-trial comparison decides (§5.11c).
+
+### 5.11c ours38b on the whole development third (FINAL, 360 / 360 per arm; cmp_{ours36,hyb38,ours38_r5}_ours38b{,_all}_s_dev360.json; seed 0, paired)
+ours38b_s = the promoted hybrid (same planner, same strict gate) with wm38b, i.e. tick and macro models trained only on the fixture-leaning play F (32 pilot contexts + 272 development triples, Fd). This is the controller the user named ours38b. ours38b_all_s = the same with models trained on all play plus F.
+
+ours38b_s:
+
+| stratum | n | ours36 | hyb38 (= ours38) | ours38_r5 | ours38b_s | − ours36 (pp; disc., p) | − hyb38 | − ours38_r5 |
+|---|---|---|---|---|---|---|---|---|
+| ALL | 360 | 243 | 231 | 214 | **243** | +0.0 (21 / 21, p 1.000) | +3.3 (17 / 29, p 0.104) | +8.1 (13 / 42, p < 0.001) |
+| reorientation/face | 63 | 18 | 20 | 9 | **19** | +1.6 (6 / 7, p 1.000) | -1.6 (5 / 4, p 1.000) | +15.9 (3 / 13, p 0.021) |
+| repose/face | 58 | 16 | 10 | 5 | **13** | -5.2 (7 / 4, p 0.549) | +5.2 (3 / 6, p 0.508) | +13.8 (0 / 8, p 0.008) |
+| face strata | 121 | 34 | 30 | 14 | **32** | -1.7 (13 / 11, p 0.839) | +1.7 (8 / 10, p 0.815) | +14.9 (3 / 21, p < 0.001) |
+| reorientation/yaw | 57 | 50 | 46 | 53 | **53** | +5.3 (0 / 3, p 0.250) | +12.3 (1 / 8, p 0.039) | +0.0 (2 / 2, p 1.000) |
+| repose/yaw | 62 | 43 | 39 | 33 | **40** | -4.8 (8 / 5, p 0.581) | +1.6 (8 / 9, p 1.000) | +11.3 (8 / 15, p 0.210) |
+| yaw strata | 119 | 93 | 85 | 86 | **93** | +0.0 (8 / 8, p 1.000) | +6.7 (9 / 17, p 0.169) | +5.9 (10 / 17, p 0.248) |
+| reposition/None | 120 | 116 | 116 | 114 | **118** | +1.7 (0 / 2, p 0.500) | +1.7 (0 / 2, p 0.500) | +3.3 (0 / 4, p 0.125) |
+| target train | 180 | 120 | 121 | 106 | **120** | +0.0 (10 / 10, p 1.000) | -0.6 (10 / 9, p 1.000) | +7.8 (6 / 20, p 0.009) |
+| target test | 180 | 123 | 110 | 108 | **123** | +0.0 (11 / 11, p 1.000) | +7.2 (7 / 20, p 0.019) | +8.3 (7 / 22, p 0.008) |
+
+ours38b_all_s:
+
+| stratum | n | ours36 | hyb38 (= ours38) | ours38_r5 | ours38b_all_s | − ours36 (pp; disc., p) | − hyb38 | − ours38_r5 |
+|---|---|---|---|---|---|---|---|---|
+| ALL | 360 | 243 | 231 | 214 | **239** | -1.1 (19 / 15, p 0.608) | +2.2 (19 / 27, p 0.302) | +6.9 (12 / 37, p < 0.001) |
+| reorientation/face | 63 | 18 | 20 | 9 | **19** | +1.6 (4 / 5, p 1.000) | -1.6 (4 / 3, p 1.000) | +15.9 (1 / 11, p 0.006) |
+| repose/face | 58 | 16 | 10 | 5 | **14** | -3.4 (5 / 3, p 0.727) | +6.9 (2 / 6, p 0.289) | +15.5 (0 / 9, p 0.004) |
+| face strata | 121 | 34 | 30 | 14 | **33** | -0.8 (9 / 8, p 1.000) | +2.5 (6 / 9, p 0.607) | +15.7 (1 / 20, p < 0.001) |
+| reorientation/yaw | 57 | 50 | 46 | 53 | **51** | +1.8 (2 / 3, p 1.000) | +8.8 (3 / 8, p 0.227) | -3.5 (4 / 2, p 0.688) |
+| repose/yaw | 62 | 43 | 39 | 33 | **40** | -4.8 (7 / 4, p 0.549) | +1.6 (8 / 9, p 1.000) | +11.3 (5 / 12, p 0.143) |
+| yaw strata | 119 | 93 | 85 | 86 | **91** | -1.7 (9 / 7, p 0.804) | +5.0 (11 / 17, p 0.345) | +4.2 (9 / 14, p 0.405) |
+| reposition/None | 120 | 116 | 116 | 114 | **115** | -0.8 (1 / 0, p 1.000) | -0.8 (2 / 1, p 1.000) | +0.8 (2 / 3, p 1.000) |
+| target train | 180 | 120 | 121 | 106 | **121** | +0.6 (8 / 9, p 1.000) | +0.0 (11 / 11, p 1.000) | +8.3 (4 / 19, p 0.003) |
+| target test | 180 | 123 | 110 | 108 | **118** | -2.8 (11 / 6, p 0.332) | +4.4 (8 / 16, p 0.152) | +5.6 (8 / 18, p 0.076) |
+
+ours38b_s vs ours38b_all_s: 243 vs 239 (18 / 14 discordant, p 0.597); face strata 32 vs 33. Objects lost: ours36 36, hyb38 38, ours38b_s 36, ours38b_all_s 31. Planning 1.16–1.37 s per decision, 2.1–2.4 closed-loop primitives per trial (hyb38 2.1).
+
+**Answer to the user's question (H8).** With the fixture-leaning play and its models, the hybrid reaches the frozen Phase 3.6 controller exactly (243 / 360 = 67.5 % each, 21 / 21 discordant) — the first Phase 3.8 controller to do so — and is +3.3 pp over the same hybrid with the previous models (p 0.104; the gain sits on yaw tasks, 93 vs 85, and test-split targets, 123 vs 110, p 0.019) and +8.1 pp over the pre-registered hierarchy (p < 0.001; face strata 32 vs 14). It does not exceed ours36 anywhere: face strata 32 vs 34, yaw 93 vs 93, reposition 118 vs 116. Training on F alone is as good as F plus every earlier round (243 vs 239). Caveats: one evaluation seed; the development triples were played goal-free in F (Fd) as in the previous round (Ep2), so the comparison with hyb38 is matched in instance coverage but neither is an unseen-instance test; LOCKED38 remains untouched. Gate C (+10 pp face vs ours36, +5 pp overall) is not met.
 
 ## 6. Extrinsic dexterity: bare closed gripper × fixture on paired starts (FACTORIAL38, FINAL; results/phase_3_8/eval/factorial; inner controller = frozen ours36 as in FACTORIAL36)
 The 55 fixture trials of the 72-trial dev prefix, each under four conditions on identical starts and goals: tool + fixture (the ours36 dev record), tool + no fixture, bare gripper + fixture, bare gripper + no fixture (55 complete quartets).
