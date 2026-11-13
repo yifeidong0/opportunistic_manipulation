@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 04:25 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 05:20 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -307,3 +307,17 @@ ours38_r2: 1,297 decisions, a preparation primitive chosen in 606 (47 %), 8.5 s 
 flat38_r3 35 / 72 (face 3 / 29, lost 11) vs flat38_r2 37 (2 / 0 discordant, p 0.50); vs ours36 44 (p 0.012). The optimism bonus did not surface the decisive tips: across three rounds the matched flat planner sits at 35–37 / 72 with 2–3 / 29 face successes while the privileged ranking of the same pool reaches 12 / 29.
 
 Decision (ledger 04:05): the remaining hypothesis for the ranking gap is **instance coverage of play** — the play contexts cover 18 training objects and 24 tools, whereas the development trials draw on all 36 objects and 20 tools (test instances included), and ours36's advantage holds on train-instance trials too, so the models' errors on the *specific* dev instances are the suspect. Prediction: goal-free coupled play on the prefix's own tool–object–fixture triples (Ep: 70 contexts = the distinct tool–grasp–object–fixture-category triples of the 72 prefix trials, 28 objects and 19 tools, × 6,000 ticks, seed 40, ordinary and diverse roots, no trial starts or goals used) followed by retraining L1 and L2 raises the flat planner's face-strata successes on the prefix toward the oracle's. The prefix then counts as previously-evaluated instance-seen; the locked two thirds stay untouched.
+
+## 6. Extrinsic dexterity: bare closed gripper × fixture on paired starts (FACTORIAL38, FINAL; results/phase_3_8/eval/factorial; inner controller = frozen ours36 as in FACTORIAL36)
+The 55 fixture trials of the 72-trial dev prefix, each under four conditions on identical starts and goals: tool + fixture (the ours36 dev record), tool + no fixture, bare gripper + fixture, bare gripper + no fixture (55 complete quartets).
+
+| condition | successes / 55 |
+|---|---|
+| held tool + fixture | 37 |
+| held tool, fixture removed | 36 |
+| bare closed gripper + fixture | 36 |
+| bare closed gripper, fixture removed | 36 |
+
+Fixture effect with the tool +1.9 pp (95 % bootstrap CI [-9.1, 12.7]; 5 fixture-assisted wins, 4 fixture-induced losses); with the bare gripper -0.1 pp ([-7.3, 7.3]; 2 / 2); difference of fixture effects (tool − bare) +2.0 pp ([-9.1, 12.7]). Mean object–fixture contact ticks per trial: 24 (tool) / 19 (bare).
+
+Reading: as in Phase 3.6, a ≤ 10 mm fixture confers no measurable capability under this controller — fixture contact occurs but wins and losses cancel — and the bare closed gripper is at least as successful as the held tool on these paired starts. The v38 primitives were not run in this factorial (their face-strata rate is lower than ours36's, so a fixture effect would be harder to detect); the question stays open for a controller that completes more pivots.

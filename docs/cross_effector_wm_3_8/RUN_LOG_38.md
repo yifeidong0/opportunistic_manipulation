@@ -5,9 +5,9 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 7.2 h (21:15–04:25) | counted only while the session is working (waits on queues not counted) |
-| CPU-worker hours | ≈ 48 (Gate A 0.6; pilot 4.5; full round 16.5; E2 round 7; grid renders 1.3; documentary 5; WM video 0.2; dev evaluations ≈ 12; oracle 1.5) | sum over guarded workers, from unit logs |
-| GPU-hours | 5.8 (L2 pilot 40 min; L1 pilot 30 min; L1 full 37 min; L2 full chain 80 min; per-arm seed-1 50 min; E2 chain 45 min; diffusion + seed-1 pooled 45 min) |
+| active orchestration/experiment time | 7.6 h (21:15–05:20) | counted only while the session is working (waits on queues not counted) |
+| CPU-worker hours | ≈ 62 (Gate A 0.6; pilot 4.5; full round 16.5; E2 7; Ep 5; grid renders 1.3; documentary 5; WM + cmp38 videos 2; dev evaluations ≈ 16; oracle 1.5; factorial 2.5) | sum over guarded workers, from unit logs |
+| GPU-hours | 6.9 (… + L1 fullEp 50 min, L2 fullEp 15 min) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
 | minimum active effort (20 h) reached | no | |
 
@@ -80,3 +80,6 @@
 ## 2026-11-13 04:05 — round 3 null; instance-coverage play round Ep launched
 - flat38_r3 (optimistic spread) 35 / 72, face 3 / 29: null (RESULTS §5.6). Hypothesis → prediction recorded there. Launched q38_Ep (70 contexts from the prefix's tool–object–fixture triples, PREFIX_PLAY_CONTEXTS_38.json, arm E, 6k ticks, seed 40, 6 workers); after it: scripts/v38/after_Ep.sh (segments, L1-38 retrained on everything, L2 retrained, then flat38_r4 / ours38_r4 on the prefix). Diffusion comparator training (p38_l2diff) and the bare-gripper factorial running.
 - 04:25 diffusion comparator complete (RESULTS §4.6): worse than the ensemble MLP on every metric with identical information; ensemble uncertainty now calibrated (Spearman 0.50, coverage 0.92). Not pursued further. Running: Ep play round (q38_Ep) → after_Ep chain; factorial (q38_factorial).
+## 2026-11-13 05:20 — Ep round and retraining complete; round 4 running; factorial final
+- Ep (70 contexts, 466k ticks, 11,027 segments) complete 04:55; L1 retrained on 2.70 M ticks (l1_fullEp: contact h10 9.9°), L2 on 46.1k rows (fullEp_all_s0: face 54.5° / regret 15.4° on the enlarged val set, vs 55.1 / 16.0 for the model without Ep). q38_dev_r4 (flat38_r4 / ours38_r4 on the prefix, 6 workers) launched 05:14 by the chain.
+- FACTORIAL38 complete (RESULTS §6): no fixture effect with the tool or the bare gripper on 55 paired starts; bare gripper ≥ held tool, as in Phase 3.6.
