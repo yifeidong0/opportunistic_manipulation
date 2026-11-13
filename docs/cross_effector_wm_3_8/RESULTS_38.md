@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 18:15 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 17:55 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -221,7 +221,7 @@ Validation = held-out roots of every arm (33,273 rows, 4,366 face changes); held
 
 Tick models: l1_38b (F + Fd, 2.66 M ticks) and l1_38b_all (all + F, 7.18 M ticks) trained with the same recipe as l1_fullEp2 (4,000 steps, 5 × 512); their open-loop numbers are on their own validation shards and are not comparable across data sets (h10 contact rows 11.3° / 10.4°). Reading: adding the fixture-leaning data to all previous play gives the best macro model of the phase on held-out roots (face 51.8° vs 55.5°, regret 16.0 vs 16.6°; one seed each, no interval), while F data alone is worse than the previous pool (58.4°) — the gain is a data-volume and diversity effect, not a property of fixture-leaning play alone. No model transfers to the held-out contexts (all at the no-motion level).
 
-### 4.9 Audit of the L1-vs-L2 comparison (found 2026-11-13 18:00; correction running)
+### 4.9 Audit of the L1-vs-L2 comparison (found 2026-11-13 17:50; correction running)
 The tick models (l1_*) split validation per shard file (train28, 20 % of files), whereas segments and macro models split per root (sha256(ctx|root) % 5) with 4 contexts held out entirely. The imagination comparator (§4.2, §4.4, §4.7) evaluated L1 on the segment validation rows, so about 80 % of those rows — and all held-out-context rows — came from shards the tick model had trained on. The L1 numbers in §4.2–4.7 are therefore optimistic relative to the L2 numbers, and the Gate B verdict "L2 is not ≥ 15 % better than L1 imagination" may be biased toward L1. Correction: l1_fullEp2_ho = l1_fullEp2's exact recipe with every segment-validation root and held-out context removed from training (train38_l1 --holdout-seg; 27,712 of 108,425 recorded trajectories dropped; tested to drop exactly those roots), then the same imagination test (p38_l1ho, scripts/v38/l1_ho.sh). PENDING; this section will carry the corrected comparison. The planners' controllers and every Gate C result are unaffected (they do not use the segment split).
 
 ## 5. Gate C — development prefix (72 stratified SMOKE38_DEV trials, PREFIX72_dev_ids.txt; PARTIAL: flat38 round 1 complete, ours38 25 / 72 running, ours36 235 / 360 on the whole dev set)

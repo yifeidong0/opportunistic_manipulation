@@ -1,8 +1,8 @@
 # Phase 3.8 — Handoff (read first after a context loss or model switch)
 
-Updated: 2026-11-13 18:15 CET. Status: **pre-registered program closed (Gates A pass on count, B fail for L2, C fail, D not run); user amendments H7 (hybrid controller, promoted to ours38) and H8 (fixture-leaning play F → wm38b → ours38b) in their final evaluations; Gate B audit (tick-model split) running.**
+Updated: 2026-11-13 17:55 CET. Status: **pre-registered program closed (Gates A pass on count, B fail for L2, C fail, D not run); user amendments H7 (hybrid controller, promoted to ours38) and H8 (fixture-leaning play F → wm38b → ours38b) in their final evaluations; Gate B audit (tick-model split) running.**
 
-## State (18:15, ≈ 16.5 h active of the ≥ 20 h program; started 2026-11-12 21:15)
+## State (17:55, ≈ 16.2 h active of the ≥ 20 h program; started 2026-11-12 21:15)
 - Read REPORT_38.md §1 (answers 1–9), then RESULTS_38.md §5.9 (frozen-model control, 360 dev), §5.10–5.10c (hybrid, promoted), §3d / §4.8 / §5.11 (fixture-leaning play F and wm38b), §4.9 (Gate B audit).
 - Promoted controller: **hyb38 = ours38** (CONTROLLERS_38.json `_meta.promoted_ours38`): 231 / 360 dev vs ours36 243 (p 0.096), old hierarchy ours38_r5 214 (p 0.021), flat38_r5 210 (p 0.014).
 - Locked two thirds (LOCKED38, 673) untouched; no untouched-test claim exists. Development third is instance-seen after Ep / Ep2 / Fd.

@@ -5,7 +5,7 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 16.5 h (21:15–18:15; the idle 17:19–17:47 not counted) | counted only while the session is working (waits on queues not counted) |
+| active orchestration/experiment time | 16.2 h (21:15–17:55; the idle 17:19–17:47 not counted) | counted only while the session is working (waits on queues not counted) |
 | CPU-worker hours | ≈ 120 (play 51 incl. Ep2 18; dev evaluations ≈ 56 incl. three 360-trial expansions; probes, oracle, factorial 5; renders 9) | sum over guarded workers, from unit logs |
 | GPU-hours | 8.5 (… + L1 fullEp2 60 min, L2 fullEp2 20 min; local-feature L1 running) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
@@ -104,9 +104,9 @@
 - hyb38_w36 (exact ours36 anchor + routes; control for the tick-model choice) expanded to the remaining 288 dev trials on 7 workers (q38_dev_w36full) in the idle window before the 38b prefix.
 ## 2026-11-13 16:00 — anchor control hyb38_w36 229 / 360 (= hyb38, p 0.88; RESULTS §5.10c); arm F coverage (RESULTS §3d): pivots +0.74 / 1,000 ticks (p 0.019), handoffs +0.23 (p 0.009)
 - after_F chain on the GPU: l1_38b training (it 2000 / 4000 at 15:54); then l2_38b_all_s0, l1_38b_all, l2_38b_allprev_s0, Gate B 38b, ours38b / ours38b_all prefix (9 workers). CPU idle otherwise.
-## 2026-11-13 18:15 — wm38b Gate B (RESULTS §4.8), permissive-gate ours38b prefix (§5.11), matched-gate rerun and Gate B audit launched
+## 2026-11-13 17:55 — wm38b Gate B (RESULTS §4.8), permissive-gate ours38b prefix (§5.11), matched-gate rerun and Gate B audit launched
 - 38b chain finished 17:19: L2 all+F 51.8° face (best of the phase) vs previous 55.5°, F only 58.4°; ours38b 38 / 72 and ours38b_all 37 / 72 — but both used the permissive route gate (configured before the gate result), so they are confounded with the gate.
 - 17:48 launched q38_dev_38bs: ours38b_s / ours38b_all_s = promoted hybrid gate + wm38b models, all 360 dev trials, prefix first (240 jobs, 8 workers; ≈ 21 worker-h).
 - 17:50 found the tick-model split mismatch (per shard file vs per root; §4.9). Added train38_l1 --holdout-seg (flag-gated skip in train28.Data, default unchanged; tested: drops exactly the segment-validation roots and the 4 held-out contexts). Launched p38_l1ho (GPU, 10 G).
-- 17:58 launched q38_vidhyb (36-row same-trial video ours36 / ours38_r5 / hyb38, 2,048 s at 1.0×, 1 worker).
+- 17:53 launched q38_vidhyb (36-row same-trial video ours36 / ours38_r5 / hyb38, 2,048 s at 1.0×, 1 worker).
 
