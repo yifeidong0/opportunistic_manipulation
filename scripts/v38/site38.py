@@ -136,7 +136,8 @@ CTRL_NAMES = [("ours36", "Reference — frozen Phase 3.6 controller (W36-G world
 
 
 def key_table():
-    """Success counts on the development third straight from the immutable records; a controller is listed only with all 360 records (else PARTIAL n / 360)."""
+    """Success counts on the development third straight from the immutable records; a controller is listed only with all 360 records (else PARTIAL n / 360).
+    The seed-1 column (eval/dev_s1) shows the second evaluation seed where it was run, with its own record count."""
     dev = [l.strip() for l in open(D / "SMOKE38_DEV_ids.txt") if l.strip()]; M = {t["id"]: t for t in json.loads((D / "MANIFEST_38_full.json").read_text())["trials"]}; rows = []
     for c, name, desc in CTRL_NAMES:
         R = [json.loads(f.read_text()) for f in (Path(f"results/phase_3_8/eval/dev/{c}/{i}.json") for i in dev) if f.exists()]
@@ -144,8 +145,10 @@ def key_table():
             continue
         n = len(R); s = sum(bool(r["success"]) for r in R); fa = [r for r in R if M[r["id"]].get("stratum") == "face"]; ya = [r for r in R if M[r["id"]].get("stratum") == "yaw"]; po = [r for r in R if M[r["id"]]["family"] == "reposition"]
         st = "FINAL" if n == len(dev) else f"PARTIAL {n} / {len(dev)}"
-        rows.append(f"<tr><td><b>{escape(name)}</b><div class=\"muted\">{escape(desc)}</div></td><td>{s} / {n} ({100 * s / n:.1f} %)</td><td>{sum(bool(r['success']) for r in fa)} / {len(fa)}</td><td>{sum(bool(r['success']) for r in ya)} / {len(ya)}</td><td>{sum(bool(r['success']) for r in po)} / {len(po)}</td><td>{sum(r.get('reason') == 'cube_lost' for r in R)}</td><td>{st}</td></tr>")
-    return ('<div class="tw"><table><thead><tr><th>controller (one-sentence description)</th><th>success</th><th>face-change tasks</th><th>yaw tasks</th><th>reposition</th><th>object lost</th><th>status</th></tr></thead><tbody>'
+        R1 = [json.loads(f.read_text()) for f in (Path(f"results/phase_3_8/eval/dev_s1/{c}/{i}.json") for i in dev) if f.exists()]; s1 = sum(bool(r["success"]) for r in R1)
+        c1 = "—" if not R1 else f"{s1} / {len(R1)} ({100 * s1 / len(R1):.1f} %)" + ("" if len(R1) == len(dev) else " PARTIAL")
+        rows.append(f"<tr><td><b>{escape(name)}</b><div class=\"muted\">{escape(desc)}</div></td><td>{s} / {n} ({100 * s / n:.1f} %)</td><td>{c1}</td><td>{sum(bool(r['success']) for r in fa)} / {len(fa)}</td><td>{sum(bool(r['success']) for r in ya)} / {len(ya)}</td><td>{sum(bool(r['success']) for r in po)} / {len(po)}</td><td>{sum(r.get('reason') == 'cube_lost' for r in R)}</td><td>{st}</td></tr>")
+    return ('<div class="tw"><table><thead><tr><th>controller (one-sentence description)</th><th>success, seed 0</th><th>success, seed 1</th><th>face-change tasks (seed 0)</th><th>yaw tasks (seed 0)</th><th>reposition (seed 0)</th><th>object lost (seed 0)</th><th>status (seed 0)</th></tr></thead><tbody>'
             + "".join(rows) + "</tbody></table></div>")
 
 
@@ -158,8 +161,8 @@ def build():
     st = "PARTIAL — runs are still in progress; rows marked PARTIAL carry their record count" if "IN PROGRESS" in RP[:900] or "running" in RP[:900] else "final"
     add(f'<p class="pill">Status: {escape(st)}</p><p class="muted">Built {time.strftime("%Y-%m-%d %H:%M CET")} from immutable records (results/phase_3_8). Authoritative report: docs/cross_effector_wm_3_8/REPORT_38.md. Every count carries its denominator. Development third only (360 trials); the locked two thirds (673) are untouched and no untouched-test claim is made.</p>')
     add("<h2>Main result: the hybrid with fixture-leaning play ties the frozen Phase 3.6 controller; nothing in Phase 3.8 beats it</h2>")
-    add('<div class="finding">On the 360 development trials (seed 0, identical starts and goals for every controller), the hybrid controller — the Phase 3.6 local planner plus macro-model contact routes that run only when predicted clearly better with low ensemble spread — succeeds on 243 with models trained on fixture-leaning play (ours38b), exactly as many as the frozen Phase 3.6 controller (243; 21 trials each way). With the earlier models it succeeds on 231 (promoted to ours38 because it beats the pre-registered hierarchy, 214, p 0.021). Face-change tasks stay at 32–34 of 121 for all of them, while a privileged ranking of the same Phase 3.8 action pool solves 12 of 29 prefix face trials against 9 for Phase 3.6: the learned ranking, not the repertoire, is the limit.</div>')
-    add(key_table() + '<p class="muted">Face-change tasks require the object to end on a different support face; yaw tasks require an in-plane rotation; reposition tasks require a planar position. "Object lost" = the object left the table or the workspace. Paired differences, strata and p-values: RESULTS §5.9–5.11 below.</p>')
+    add('<div class="finding">On the 360 development trials (identical starts and goals for every controller; seed 0 unless stated), the hybrid controller — the Phase 3.6 local planner plus macro-model contact routes that run only when predicted clearly better with low ensemble spread — succeeds on 243 with models trained on fixture-leaning play (ours38b), exactly as many as the frozen Phase 3.6 controller (243; 21 trials each way). With the earlier models it succeeds on 231 (promoted to ours38 because it beats the pre-registered hierarchy, 214, p 0.021). A second evaluation seed confirms the tie: ours36 236, ours38b 243 (p 0.39); pooled over both seeds +1.0 pp, 95 % CI [−1.7, +3.8], face changes 66 vs 66. Face-change tasks stay at 32–34 of 121 for all of them, while a privileged ranking of the same Phase 3.8 action pool solves 12 of 29 prefix face trials against 9 for Phase 3.6: the learned ranking, not the repertoire, is the limit.</div>')
+    add(key_table() + '<p class="muted">Face-change tasks require the object to end on a different support face; yaw tasks require an in-plane rotation; reposition tasks require a planar position. "Object lost" = the object left the table or the workspace. Seed 1 changes only the simulator reset seed and the planner random streams; a dash means not run on seed 1. Paired differences, strata, p-values and the two-seed analysis: RESULTS §5.9–5.12 below.</p>')
     add("<h2>Overall qualitative results: the promoted hybrid on 81 development trials</h2>")
     add(pg.video("mos38hyb", "3 × 3 mosaic of the promoted hybrid (hyb38). Panels 1–6: training-split object and tool; panels 7–9: test-split object or tool, which were played goal-free during the development rounds and are therefore not unseen. Per panel six successes, then three failures, distinct real counted episodes dealt round robin over fixture height, object and tool. Curated qualitative evidence; the rate is in the table above."))
     add("<h2>Task and style overview: reorientation, reposition, repose</h2>")
@@ -190,7 +193,7 @@ def build():
         add(vid(pg, wmv, "wm38", "Held-out play segments: the simulator's recorded rollout (left), the tick model driving the executor on its own predictions (middle; members as blue wireframes; the arm is not predicted), and the macro model's endpoint keyframe (right; the interval is unmodelled). Sidebar: measured and predicted settled rotation, errors, durations, endpoint types."))
     add("<h2>Control (Gate C): matched planners on the development third</h2>")
     add(block(RM, "5.", 3, own=True))
-    for pre in ("5.0", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8", "5.9", "5.10", "5.10b", "5.10c", "5.11", "5.11b", "5.11c"):
+    for pre in ("5.0", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8", "5.9", "5.10", "5.10b", "5.10c", "5.11", "5.11b", "5.11c", "5.12"):
         add(block(RM, pre, 3))
     add(site36.cvideo(pg, "cmp38b", "The same 72-trial-prefix trial under the frozen Phase 3.6 controller (left), the promoted hybrid with the earlier models (middle) and the hybrid with the fixture-leaning models wm38b (right). Rows: all five prefix trials where wm38b succeeds and Phase 3.6 fails, then all four of the reverse, then three others in hash order. Curated order, never a rate."))
     add(block(RM, "6.", 2, own=True))
@@ -199,7 +202,7 @@ def build():
     add(block(RP, "3.", 2, own=True))
     add("<h2>Reproduction</h2><p>Every evaluation record, model checkpoint and play shard is under results/phase_3_8 (records are immutable once written). Resume commands for every running job are in docs/cross_effector_wm_3_8/HANDOFF_38.md; the ledger with commands, budgets and timestamps is RUN_LOG_38.md; controller definitions are CONTROLLERS_38.json; the frozen plan is PLAN_38.md.</p>")
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-    add(f'<footer>Branch nov_5_contact_graph_2_13 · commit {commit} · records results/phase_3_8 · controllers docs/cross_effector_wm_3_8/CONTROLLERS_38.json · plan PLAN_38.md (frozen 2026-11-12 21:24 CET) · ledger RUN_LOG_38.md · development third SMOKE38_DEV (360), seed 0</footer></div><script>{JS}</script>')
+    add(f'<footer>Branch nov_5_contact_graph_2_13 · commit {commit} · records results/phase_3_8 · controllers docs/cross_effector_wm_3_8/CONTROLLERS_38.json · plan PLAN_38.md (frozen 2026-11-12 21:24 CET) · ledger RUN_LOG_38.md · development third SMOKE38_DEV (360), seed 0; seed 1 for ours36, ours38b_s and hyb38</footer></div><script>{JS}</script>')
     (A / "page.html").write_text("\n".join(body)); json.dump(pg.files, open(A / "files.json", "w"), indent=1); tot = sum(Path(v).stat().st_size for v in pg.files.values())
     print("page", (A / "page.html").stat().st_size, "bytes,", len(pg.files), "files,", round(tot / 1e6, 1), "MB of assets")
 
