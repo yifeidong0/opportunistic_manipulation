@@ -1,0 +1,333 @@
+{
+ "episodes": [
+  {
+   "ctx": "T7-O11-wall-g1",
+   "scene": 1,
+   "family": "tpivot",
+   "face_change": true,
+   "measured_deg": 101.90790850205777,
+   "l1_mean_deg": 74.51255726227637,
+   "l1_err_deg": 38.54064941463314,
+   "l2_err_deg": 54.773885860756394,
+   "endpoint": "released_settled",
+   "l1_endpoints": [
+    "released_settled",
+    "released_settled",
+    "released_settled",
+    "released_settled",
+    "released_settled"
+   ],
+   "ticks": 40,
+   "l1_ticks": [
+    42,
+    44,
+    46,
+    56,
+    50
+   ],
+   "l2_ticks": 44.94235725402832
+  },
+  {
+   "ctx": "T20-O10-none-g0",
+   "scene": 3,
+   "family": "poke",
+   "face_change": true,
+   "measured_deg": 61.35986377101148,
+   "l1_mean_deg": 38.19821526458498,
+   "l1_err_deg": 24.565497687640043,
+   "l2_err_deg": 24.643332743114957,
+   "endpoint": "released_settled",
+   "l1_endpoints": [
+    "released_settled",
+    "timeout",
+    "timeout",
+    "timeout",
+    "released_settled"
+   ],
+   "ticks": 33,
+   "l1_ticks": [
+    32,
+    51,
+    53,
+    51,
+    35
+   ],
+   "l2_ticks": 41.546943283081056
+  },
+  {
+   "ctx": "T5-O1-block-g1",
+   "scene": 14,
+   "family": "tpivot",
+   "face_change": true,
+   "measured_deg": 97.35006456924019,
+   "l1_mean_deg": 92.43255728015349,
+   "l1_err_deg": 106.94653220167876,
+   "l2_err_deg": 89.30182077524753,
+   "endpoint": "released_settled",
+   "l1_endpoints": [
+    "released_settled",
+    "released_settled",
+    "timeout",
+    "released_settled",
+    "released_settled"
+   ],
+   "ticks": 29,
+   "l1_ticks": [
+    55,
+    62,
+    70,
+    48,
+    66
+   ],
+   "l2_ticks": 35.50758781433105
+  },
+  {
+   "ctx": "T3-O15-rail-g0",
+   "scene": 0,
+   "family": "tpivot",
+   "face_change": true,
+   "measured_deg": 91.39007281840705,
+   "l1_mean_deg": 90.09918117198512,
+   "l1_err_deg": 7.23205292756675,
+   "l2_err_deg": 26.87958653785152,
+   "endpoint": "released_settled",
+   "l1_endpoints": [
+    "no_contact",
+    "no_contact",
+    "no_contact",
+    "no_contact",
+    "no_contact"
+   ],
+   "ticks": 40,
+   "l1_ticks": [
+    57,
+    58,
+    58,
+    58,
+    58
+   ],
+   "l2_ticks": 45.566992950439456
+  },
+  {
+   "ctx": "T2-O4-wall-g1",
+   "scene": 2,
+   "family": "tpivot",
+   "face_change": true,
+   "measured_deg": 99.07023683371762,
+   "l1_mean_deg": 81.46073697464526,
+   "l1_err_deg": 34.40166131755671,
+   "l2_err_deg": 38.16704405715665,
+   "endpoint": "released_settled",
+   "l1_endpoints": [
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout"
+   ],
+   "ticks": 41,
+   "l1_ticks": [
+    64,
+    65,
+    64,
+    61,
+    66
+   ],
+   "l2_ticks": 37.92332038879395
+  },
+  {
+   "ctx": "T9-O9-block-g0",
+   "scene": 2,
+   "family": "tpivot",
+   "face_change": true,
+   "measured_deg": 92.86627375763598,
+   "l1_mean_deg": 89.31846076945975,
+   "l1_err_deg": 16.271840309269145,
+   "l2_err_deg": 91.35973940242046,
+   "endpoint": "released_settled",
+   "l1_endpoints": [
+    "released_settled",
+    "timeout",
+    "released_settled",
+    "released_settled",
+    "released_settled"
+   ],
+   "ticks": 31,
+   "l1_ticks": [
+    40,
+    52,
+    41,
+    43,
+    40
+   ],
+   "l2_ticks": 34.59820365905762
+  },
+  {
+   "ctx": "T8-O4-rail-g0",
+   "scene": 6,
+   "family": "hpivot",
+   "face_change": true,
+   "measured_deg": 38.83235526392869,
+   "l1_mean_deg": 43.55166394628369,
+   "l1_err_deg": 49.18033094857583,
+   "l2_err_deg": 23.82955585286716,
+   "endpoint": "released_settled",
+   "l1_endpoints": [
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout",
+    "timeout"
+   ],
+   "ticks": 25,
+   "l1_ticks": [
+    52,
+    73,
+    82,
+    43,
+    51
+   ],
+   "l2_ticks": 42.63149185180664
+  },
+  {
+   "ctx": "T0-O0-none-g0",
+   "scene": 6,
+   "family": "tpivot",
+   "face_change": true,
+   "measured_deg": 89.94719269993735,
+   "l1_mean_deg": 53.17377525129634,
+   "l1_err_deg": 39.76107350979767,
+   "l2_err_deg": 53.09682204135967,
+   "endpoint": "released_settled",
+   "l1_endpoints": [
+    "released_settled",
+    "released_settled",
+    "released_settled",
+    "released_settled",
+    "released_settled"
+   ],
+   "ticks": 71,
+   "l1_ticks": [
+    38,
+    83,
+    53,
+    37,
+    79
+   ],
+   "l2_ticks": 61.16088333129883
+  },
+  {
+   "ctx": "T3-O9-step-g1",
+   "scene": 17,
+   "family": "poke",
+   "face_change": true,
+   "measured_deg": 88.21811247386648,
+   "l1_mean_deg": 60.2133012413564,
+   "l1_err_deg": 42.45757629729253,
+   "l2_err_deg": 33.38769761242641,
+   "endpoint": "released_settled",
+   "l1_endpoints": [
+    "timeout",
+    "timeout",
+    "released_settled",
+    "released_settled",
+    "timeout"
+   ],
+   "ticks": 40,
+   "l1_ticks": [
+    58,
+    59,
+    50,
+    49,
+    59
+   ],
+   "l2_ticks": 50.25013427734375
+  },
+  {
+   "ctx": "T23-O7-rail-g0",
+   "scene": 6,
+   "family": "hpivot",
+   "face_change": true,
+   "measured_deg": 176.68732808746532,
+   "l1_mean_deg": 18.85583586319531,
+   "l1_err_deg": 160.49222788402489,
+   "l2_err_deg": 178.62639808631087,
+   "endpoint": "released_settled",
+   "l1_endpoints": [
+    "timeout",
+    "released_settled",
+    "released_settled",
+    "released_settled",
+    "released_settled"
+   ],
+   "ticks": 64,
+   "l1_ticks": [
+    67,
+    29,
+    28,
+    28,
+    28
+   ],
+   "l2_ticks": 60.01209907531738
+  },
+  {
+   "ctx": "T13-O11-rail-g0",
+   "scene": 3,
+   "family": "hpivot",
+   "face_change": true,
+   "measured_deg": 105.14004786492855,
+   "l1_mean_deg": 24.447932813066018,
+   "l1_err_deg": 100.05770772778979,
+   "l2_err_deg": 98.64254078643006,
+   "endpoint": "released_settled",
+   "l1_endpoints": [
+    "released_settled",
+    "released_settled",
+    "released_settled",
+    "released_settled",
+    "released_settled"
+   ],
+   "ticks": 39,
+   "l1_ticks": [
+    35,
+    35,
+    35,
+    34,
+    34
+   ],
+   "l2_ticks": 30.750708389282227
+  },
+  {
+   "ctx": "T1-O17-none-g1",
+   "scene": 2,
+   "family": "tpivot",
+   "face_change": true,
+   "measured_deg": 89.32158891086377,
+   "l1_mean_deg": 19.15403795076442,
+   "l1_err_deg": 84.18477076229362,
+   "l2_err_deg": 15.424284113395588,
+   "endpoint": "no_contact",
+   "l1_endpoints": [
+    "no_contact",
+    "no_contact",
+    "no_contact",
+    "no_contact",
+    "no_contact"
+   ],
+   "ticks": 51,
+   "l1_ticks": [
+    52,
+    52,
+    52,
+    52,
+    52
+   ],
+   "l2_ticks": 41.05804977416992
+  }
+ ],
+ "frames": 2376,
+ "seconds": 79.2,
+ "wm": "results/phase_3_8/models/l1_full",
+ "l2": "full_all_s0",
+ "speed": "1.0x"
+}

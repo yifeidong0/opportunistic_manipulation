@@ -67,3 +67,4 @@
 - Launched: q38_orclog (orc38_log, 29 face trials, paired L1 cost per candidate); q38_E2 (second coupled collection round with the full-round L2 driving the model-error bucket; 32 contexts × 12k ticks, seed 39, 5 workers; play38 records the per-branch L2 error). Round 2 l1seq38_r2 / ours38_r2 still running; L2 full chain running; ours36 at 335 / 360 dev.
 - 03:00 l1seq38_r2 complete: 34 / 72 (face 4 / 29), level with flat38_r2 (RESULTS §5.3). Prepared scripts/v38/after_E2.sh (segments + collector comparison E vs E2 + L2 retrain on A–E+E2), armed to run when q38_E2 drains.
 - 03:05 ours36 complete on all 360 dev trials: 243 / 360 = 67.5 % (face strata 34 / 121; RESULTS §5.0). q38_dev_ours36 drained.
+- 03:05 WM prediction evidence video rendered (results/phase_3_8/videos/wm38/wm38.mp4, 12 held-out face-change segments, 79 s at 1.0×; copy in interesting_results/308/videos/wm38).
