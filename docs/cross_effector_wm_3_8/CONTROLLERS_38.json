@@ -201,5 +201,35 @@
    "edge_margin": 0.08
   },
   "desc": "Hierarchy v38 round 4: L1 and L2 retrained with the Ep round"
+ },
+ "flat38_r5": {
+  "mode": "flat38",
+  "wm": "results/phase_3_8/models/l1_fullEp2",
+  "l2": null,
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "desc": "Flat v38 round 5: L1-38 retrained with Ep + Ep2 (instance coverage of the whole development third)"
+ },
+ "ours38_r5": {
+  "mode": "ours38",
+  "wm": "results/phase_3_8/models/l1_fullEp2",
+  "l2": "fullEp2_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "desc": "Hierarchy v38 round 5: L1 and L2 retrained with Ep + Ep2"
  }
 }
