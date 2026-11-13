@@ -5,7 +5,7 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 11.2 h (21:15–11:50) | counted only while the session is working (waits on queues not counted) |
+| active orchestration/experiment time | 12.4 h (21:15–13:00) | counted only while the session is working (waits on queues not counted) |
 | CPU-worker hours | ≈ 120 (play 51 incl. Ep2 18; dev evaluations ≈ 56 incl. three 360-trial expansions; probes, oracle, factorial 5; renders 9) | sum over guarded workers, from unit logs |
 | GPU-hours | 8.5 (… + L1 fullEp2 60 min, L2 fullEp2 20 min; local-feature L1 running) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
@@ -96,3 +96,7 @@
 - roots38 families fix_edge (bottom edge aligned with the fixture face, gap −3…6 mm, support face uniform) and fix_lean (same, rotated 8–35° toward the fixture about the aligned edge); play38 arm F (coupled E mechanics + MIX_FIXTURE roots + proposals biased toward the fixture: hpivot .30 / seat .20 / tpivot .22 with d toward the fixture 80 % of the time). Smoke (spatula × ink box, step): roots fix_edge 4 / 4, fix_lean 2 / 2 accepted; 45 branches: tpivot 15, hpivot 12, poke 9, seat 5, slide 4; 8 face changes in 1,824 ticks. Launched q38_F (32 contexts × 12k, seed 43, + 342 dev triples × 6k, seed 44 = 374 jobs; 2 workers until the hybrid prefix run ends, then 7); scripts/v38/after_F.sh armed (segments, wm38b and wm38b-all L1/L2, Gate B, ours38b / ours38b_all on the prefix). Instructions §14 and PLAN §7 record the amendments.
 ## 2026-11-13 11:50 — hybrid on the prefix: 41 / 72 (face 8 / 29), within noise of ours36; expansion launched
 - RESULTS §5.10. hyb38 (41) and hyb38_w36 (40) vs ours36 44 (p 0.51 / 0.29); vs ours38_r5 39. Strict gate executes 22 % of planned routes; permissive gate (68 %) falls to 35. hyb38 launched on the remaining 288 dev trials (q38_dev_hybfull, 3 workers); F collection continues on the other workers.
+## 2026-11-13 13:00 — L1 contact-local ablation null (RESULTS §4.7); hourly status
+- l1_fullEp2_local vs l1_fullEp2: imagination face error 50.4 vs 48.6°, regret 12.6 vs 13.3 (one seed). H4 closed negative for both levels. GPU idle; GPU chain after_F (l1_38b, l2_38b) will take it when F collection finishes.
+- hyb38 dev expansion 222 / 360 records (3 workers); arm F 32 / 374 context jobs (7 workers).
+

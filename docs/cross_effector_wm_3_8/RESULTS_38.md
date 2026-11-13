@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 11:50 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 13:00 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -176,6 +176,17 @@ Diffusion = the same MacroNet trunk (geometry encoders + scalars + u + tokens + 
 | conditional diffusion, seed 0 | 23.6 | 60.4 | 4.2 | 0.58 | 0.14 | 18.1 | 0.44 | 0.88 | 16.9 |
 
 Reading: with identical information the diffusion comparator is worse on every metric (face rows 60.4° vs 52.2°, regret 18.1° vs 15.1–15.5°, ranking ρ 0.14 vs 0.25) and uses the primitive less (u-sensitivity 16.9° vs 24°); its sample spread is predictive diversity, not epistemic uncertainty, and the ensemble's member spread is better calibrated. **Uncertainty is now informative** for the ensemble: error–spread Spearman 0.50 and 90 % interval coverage 0.92 (Phase 3.7: 0.25 / 0.70) — the variance head trained on the detached residual calibrates where the NLL-trained one did not. Diffusion is not pursued further.
+
+### 4.7 L1 contact-local features (H4 for the tick model; FINAL; results/phase_3_8/models/l1_fullEp2{,_local}/metrics.json, analysis/l1imag_fullEp2{,_local}.json)
+Same data (A–E+E2+Ep+Ep2, 4.52 M ticks), same architecture (5 × 512 × 3, PointEnc 64), same schedule, one seed; the ablation adds the tool-frame contact-local point sets and relations (wm31 `local=True`) to the tick model. Open-loop contact-row rotation error (deg) at 1 / 5 / 10 ticks and closed-loop imagination on the 2,845 held-out face-change segments (imagine38; 213 rollouts failed in both):
+
+| tick model | h1 | h5 | h10 | imagination face err (deg) | rank ρ | regret (deg) |
+|---|---|---|---|---|---|---|
+| no-motion (same rows) | — | — | — | 79.8 | — | 15.7 |
+| l1_fullEp2 (global features, used by every v38 planner) | 1.80 | 7.11 | 9.53 | 48.6 | 0.10 | 13.3 |
+| l1_fullEp2_local (+ contact-local features) | 1.77 | 7.18 | 9.68 | 50.4 | 0.08 | 12.6 |
+
+Reading: contact-local features change nothing at this scale — open-loop and imagination errors differ by < 2° in opposite directions and both rank the same-start candidates equally poorly (ρ ≈ 0.1). As for L2 (§4.4), explicit geometry neither helps nor hurts; the H4 question is closed negative for both levels. No planner round uses the local variant.
 
 ## 5. Gate C — development prefix (72 stratified SMOKE38_DEV trials, PREFIX72_dev_ids.txt; PARTIAL: flat38 round 1 complete, ours38 25 / 72 running, ours36 235 / 360 on the whole dev set)
 Round 0 of flat38 (push directions without the yaw term) scored 27 / 72 against ours36 44 / 72 (−23.6 pp, p < 0.001; records results/phase_3_8/eval/dev_v0, RUN_LOG 00:35) and was replaced. Round 1 (yaw-torque pushes; L1 = l1_pilot, executor v38):
