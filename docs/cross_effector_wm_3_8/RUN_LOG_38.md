@@ -5,9 +5,9 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 4.3 h (21:15–01:40) | counted only while the session is working (waits on queues not counted) |
+| active orchestration/experiment time | 4.8 h (21:15–02:10) | counted only while the session is working (waits on queues not counted) |
 | CPU-worker hours | ≈ 32 (Gate A 0.6; pilot 4.5; full round 16.5; grid renders 0.3 + 1.0; documentary renders 2.5 + 2.5; dev evaluations ≈ 5) | sum over guarded workers, from unit logs |
-| GPU-hours | 0.9 (L2 trainings ≈ 25 min incl. diagnostics; L1-38 30 min) |
+| GPU-hours | 2.4 (L2 pilot ≈ 40 min incl. diagnostics and curve; L1 pilot 30 min; L1 full 37 min; L2 full chain running since 01:44) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
 | minimum active effort (20 h) reached | no | |
 
@@ -59,3 +59,6 @@
 ## 2026-11-13 01:40 — Gate C prefix round 1: flat38 35 / 72 vs ours36 44 / 72; face-strata diagnosis; round 2 prepared
 - flat38 r1 complete on the 72-trial prefix (RESULTS §5): level on yaw / reposition, −24 pp on the 29 face trials (2 vs 9, 7 / 0 discordant, p 0.016), 13 vs 9 objects lost. ours38 r1 at 25 / 72 (11 vs 12 flat38 on common trials). ours36: 235 / 360 dev.
 - Face-trial diagnosis (29 records): 11 of 29 end with the object pushed off the table (tpivot "slid" releases repeated 4–8 times per trial; the L1 risk head, trained on play where losses are rare, does not predict the loss); 7 trials reached 43–72° of rotation but settled back or on a neighbouring face; in 6 trials no pivot passed the entry/IK check and the planner spent the episode on pokes and slides. Decision (ledger, hypothesis → prediction): adding the Phase 3.6 scene-edge risk on the *predicted* object position (w_edge 1.0, margin 8 cm; geometry only, same in every v38 arm) should remove most of the 11 losses and raise face-strata success; the L1 trained on the full round (l1_full, running) replaces l1_pilot. Round 2 controllers flat38_r2 / ours38_r2 / l1seq38_r2 (CONTROLLERS_38.json); implemented as a planner option with default 0 so the running round-1 jobs are unaffected. Round 2 starts when ours38 r1 and l1_full are done.
+## 2026-11-13 02:10 — round 1 complete; privileged oracle on the face trials; artifact pieces
+- ours38 r1 on the 72 prefix: 33 vs flat38 35 (p 0.79) vs ours36 44 (p 0.007); RESULTS §5.1. The v38 arms are level with ours36 on yaw / reposition and lose the face strata (2–3 vs 9 of 29). Launched orc38 (q38_dev_orc, 2 workers): the same v38 proposal pool ranked by executing every candidate in the simulator on the 29 face trials of the prefix (PREFIX72_face_ids.txt) — privileged diagnostic to separate proposal coverage from ranking (Phase 3.7 §6 logic, now with closed-loop primitives).
+- Round 2 (flat38_r2 67 / 72, l1seq38_r2 and ours38_r2 queued) running; L1 full trained 01:40 (1.86 M ticks, 44.5k episodes, contact h10 9.8°); L2 full-round chain (p38_gpu_full2) running at reduced epochs (first pooled model took 44 min). scripts/v38/wmvid38.py (WM evidence video, tested), scripts/v38/site38.py (page builds: 70 files, 318 MB → publication will carry 3 of 5 documentaries), REPORT_38.md drafted with answers 1–9 (pending items marked).

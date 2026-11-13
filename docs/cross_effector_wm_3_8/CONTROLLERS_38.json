@@ -124,5 +124,20 @@
    "edge_margin": 0.08
   },
   "desc": "Contact-sequence search with L1-38 closed-loop imagination over two primitives (same route quotas and executor; no L2) \u2014 round 2: L1-38 trained on the full round, workspace-edge risk on the predicted object position"
+ },
+ "orc38": {
+  "mode": "orc38",
+  "wm": "results/phase_3_8/models/l1_full",
+  "l2": null,
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "desc": "PRIVILEGED diagnostic: the same v38 proposal pool ranked by executing every candidate in the simulator (same executor, staging, edge risk); upper bound on ranking, not deployable"
  }
 }

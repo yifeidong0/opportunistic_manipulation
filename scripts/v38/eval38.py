@@ -64,7 +64,7 @@ def run38(t, spec, wm, l2, feat, max_actions, seed, out_f):
                     st_phase = "B"; st_switches += 1; pl.set_goal(goal); log["dec"].append([n_act, 0, "stage:B", round(part, 3)])
                 elif st_phase == "B" and part > float(stg.get("exit", 1.5)):
                     st_phase = "A"; st_switches += 1; pl.set_goal(goal_A); log["dec"].append([n_act, 0, "stage:A", round(part, 3)])
-            prim, info = pl.plan(m, agg); log["dec"].append([n_act, pl.n_decisions, info.get("choice") or info["chosen"]["family"], round(float(info.get("chosen", {}).get("J", 0.0)), 3)])
+            prim, info = (pl.plan_oracle(m, agg) if spec["mode"] == "orc38" else pl.plan(m, agg)); log["dec"].append([n_act, pl.n_decisions, info.get("choice") or info["chosen"]["family"], round(float(info.get("chosen", {}).get("J", 0.0)), 3)])
             if prim is None:
                 acts = [np.zeros(7, np.float32)] * 3; prim_rec = None
             else:

@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 01:35 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 02:10 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -175,3 +175,16 @@ Round 0 of flat38 (push directions without the yaw term) scored 27 / 72 against 
 | tool test | 32 | 20 | 17 | -9.4 | 4 / 1 | 0.375 | 2 / 6 |
 
 Reading (PARTIAL): the matched flat v38 planner is level with the frozen controller on yaw (13 vs 13) and reposition tasks and loses on the face strata (2 vs 9 of 29) and by object loss (13 vs 9); overall −12.5 pp (p 0.022). Mean planning time 5.4 s per decision, ≈ 10 primitives per trial. ours38 (L2 depth-2 + L1) is level with flat38 on the first 25 common trials (11 vs 12). The face deficit is the development target of the next round (RUN_LOG 01:35 diagnosis).
+
+### 5.1 Round 1 complete: ours38 (L2 depth-2 + L1) vs flat38 vs ours36 on the 72-trial prefix (FINAL for round 1; results/phase_3_8/analysis/cmp_*_prefix72_r1.json)
+| stratum | n | ours36 | flat38 r1 | ours38 r1 | ours38 − flat38 (pp; discordant, p) | ours38 − ours36 (pp; discordant, p) | lost ours36 / flat38 / ours38 |
+|---|---|---|---|---|---|---|---|
+| ALL | 72 | 44 | 35 | 33 | -2.8 (8/6, p 0.79) | -15.3 (13/2, p 0.007) | 9 / 13 / 14 |
+| reorientation/face | 15 | 5 | 2 | 1 | -6.7 (1/0, p 1.00) | -26.7 (4/0, p 0.125) | 4 / 4 / 6 |
+| repose/face | 14 | 4 | 0 | 2 | +14.3 (0/2, p 0.50) | -14.3 (2/0, p 0.500) | 2 / 7 / 5 |
+| face strata | 29 | 9 | 2 | 3 | +3.4 (1/2, p 1.00) | -20.7 (6/0, p 0.031) | 6 / 11 / 11 |
+| reorientation/yaw | 15 | 13 | 13 | 11 | -13.3 (3/1, p 0.62) | -13.3 (3/1, p 0.625) | 1 / 0 / 1 |
+| repose/yaw | 14 | 8 | 7 | 5 | -14.3 (4/2, p 0.69) | -21.4 (4/1, p 0.375) | 2 / 2 / 2 |
+| reposition/None | 14 | 14 | 13 | 14 | +7.1 (0/1, p 1.00) | +0.0 (0/0, p 1.000) | 0 / 0 / 0 |
+
+ours38 r1 planner statistics (72 trials): 993 decisions, a preparation primitive (sequence cost below its single-step cost) chosen in 597 (60 %), IK reconstruction of predicted TCP poses failed in 2,207 of 16,265 checks (13.6 %), 8.5 s per decision (flat38 5.4 s). Reading: the hierarchy with the pilot L2 is level with the matched flat planner (33 vs 35, 8 / 6 discordant, p 0.79) and below the frozen controller (−15 pp, p 0.007); the face strata remain the deficit for every v38 arm (3 and 2 vs 9 of 29). Round 2 (full-round L1, workspace-edge risk) and the privileged oracle ranking of the same proposal pool on the 29 face trials (orc38, launched 02:10) decide whether the deficit is proposal coverage or ranking.

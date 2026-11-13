@@ -212,3 +212,25 @@ class Planner38:
             J1, risk1, _ = self._l1_cost(m, cands, depth2=(self.mode == "longflat38")); jb = int(np.argmin(J1)); uu, pr = cands[jb]; rec.update(J1=J1.round(3).tolist(), chosen=dict(family=uu["family"], idx=jb, J=float(J1[jb])))
         rec["plan_s"] = round(time.time() - t0, 2); self.plan_s.append(rec["plan_s"]); self.trace.append(rec); self.stats["log"].append((self.n_decisions, uu["family"], rec["chosen"]["J"]))
         return pr, rec
+
+    # ------------------------------------------------------------------ privileged diagnostic: rank the same proposals by executing them in the simulator
+    def plan_oracle(self, m, agg):
+        """orc38 (PRIVILEGED, diagnostic only): every proposal of the same pool is executed in the simulator from the saved state with the same executor; the candidate with the lowest measured goal error (+ duration + loss) is chosen and re-executed. Not deployable."""
+        from opportunistic_play.phase38.exec38 import run_primitive
+        t0 = time.time(); self.n_decisions += 1; Rc = wxyz_to_R(m["q"]); com = np.asarray(m["p"], float) + Rc.apply(self.com_b); m = dict(m, tokens=contact_tokens(agg, np.zeros(3, int)))
+        if self._err(com, Rc) <= self.c["tol_hold"]:
+            self.trace.append(dict(dec=self.n_decisions, choice="hold")); return None, dict(choice="hold")
+        cands = self._proposals(m)
+        if not cands:
+            self.trace.append(dict(dec=self.n_decisions, choice="none")); return None, dict(choice="none")
+        saved = self.u.get_state_dict(); J = np.full(len(cands), np.inf); outs = []
+        for i, (uu, pr) in enumerate(cands):
+            rec, _, _ = run_primitive(self.env, self.u, self.g, self.obj, self.bx, uu, saved, log=False)
+            if rec["endpoint"] == "entry_fail":
+                outs.append(None); continue
+            R2 = wxyz_to_R(rec["graph"]["q2"]); com2 = np.asarray(rec["graph"]["p2"]) + R2.apply(self.com_b); J[i] = self._err(com2, R2) + self.c["w_time"] * rec["charged"] / 100.0 + self.c["w_risk"] * float(rec["endpoint"] in ("lost", "safety", "aborted", "timeout", "no_contact")); outs.append(dict(endpoint=rec["endpoint"], J=float(J[i])))
+        self.u.set_state_dict(saved); self.u.agent.controller.reset()
+        if not np.isfinite(J).any():
+            self.trace.append(dict(dec=self.n_decisions, choice="none")); return None, dict(choice="none")
+        jb = int(np.argmin(J)); uu, pr = cands[jb]; pr = Prim38(uu, self.g, self.obj, self.bx); pr.prepare(self.u.measure())
+        rec = dict(dec=self.n_decisions, n_cands=len(cands), families=[c[0]["family"] for c in cands], J_oracle=[None if o is None else o["J"] for o in outs], chosen=dict(family=uu["family"], idx=jb, J=float(J[jb])), plan_s=round(time.time() - t0, 2)); self.plan_s.append(rec["plan_s"]); self.trace.append(rec); return pr, rec
