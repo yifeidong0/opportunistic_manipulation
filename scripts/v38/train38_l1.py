@@ -60,7 +60,7 @@ def open_loop31(wm, D, horizons=(1, 5, 10), n=768, seed=1, regime="all", freeze_
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=4000); ap.add_argument("--width", type=int, default=512); ap.add_argument("--members", type=int, default=5); ap.add_argument("--batch", type=int, default=256); ap.add_argument("--lr", type=float, default=1e-3); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--kmax", type=int, default=16); ap.add_argument("--working", default=""); ap.add_argument("--glob", default="*/index.json")
+    ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=4000); ap.add_argument("--width", type=int, default=512); ap.add_argument("--members", type=int, default=5); ap.add_argument("--batch", type=int, default=256); ap.add_argument("--lr", type=float, default=1e-3); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--kmax", type=int, default=16); ap.add_argument("--working", default=""); ap.add_argument("--glob", default="*/index.json"); ap.add_argument("--local", action="store_true")
     a = ap.parse_args(); dev = os.environ.get("OPLAY_DEVICE", "cpu"); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed); rng = np.random.default_rng(a.seed)
     if dev.startswith("cuda") and torch.cuda.is_available():
         torch.cuda.set_per_process_memory_fraction(float(os.environ.get("OPLAY_GPU_FRACTION", "0.55")))
@@ -69,7 +69,7 @@ def main():
     if ck.exists() and (out / "ensemble.pt").exists():
         wm = GeomWM31.load(out); st = json.loads(ck.read_text()); start = int(st["it"]) + 1
     else:
-        wm = GeomWM31(a.members, a.width, 3, cfg_extra=dict(working=json.loads(a.working) if a.working else {}))
+        wm = GeomWM31(a.members, a.width, 3, cfg_extra=dict(working=json.loads(a.working) if a.working else {}, local=bool(a.local)))
     wm.to(dev); D = T28.Data(wm, dirs, dev, seed=a.seed); wm._stack(); opt = torch.optim.Adam(wm.parameters(), lr=a.lr); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, a.steps)
     if start and (out / "optimizer.pt").exists():
         opt.load_state_dict(torch.load(out / "optimizer.pt", map_location=dev))

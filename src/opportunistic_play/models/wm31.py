@@ -53,7 +53,9 @@ class GeomWM31(GeomWM):
 
     def __init__(self, n_members=5, width=512, depth=3, pw=64, cfg_extra=None):
         super().__init__(n_members, width, depth, pw, cfg_extra); self.cfg["kind"] = "wm31"; self.cfg["physical_tool"] = True
-        self.net = GeomNet(n_members, width, depth, pw, 13, N_SCAL31, N_OUT31, film=bool(self.cfg.get("film", False))); self.T["body"] = []; self.freeze_rel = False
+        from opportunistic_play.models.wm28 import N_PAIR_LOCAL, N_SCAL_LOCAL
+        loc = bool(self.cfg.get("local", False))                                 # Phase 3.8: contact-local pair/scalar features (wm28 `local`), off by default
+        self.net = GeomNet(n_members, width, depth, pw, 13 + N_PAIR_LOCAL * loc, N_SCAL31 + N_SCAL_LOCAL * loc, N_OUT31, film=bool(self.cfg.get("film", False))); self.T["body"] = []; self.freeze_rel = False
 
     def add_tool(self, eid):
         if eid in self.tool_ids:
@@ -105,4 +107,4 @@ class GeomWM31(GeomWM):
     @classmethod
     def load(cls, path):
         d = torch.load(Path(path) / "ensemble.pt", map_location="cpu", weights_only=False); c = d["cfg"]
-        wm = cls(c["n_members"], c["width"], c["depth"], c["pw"], {k: c[k] for k in ("film", "working") if k in c}); wm.cfg = c; wm.net.load_state_dict(d["net"]); wm.O, wm.T, wm.obj_ids, wm.tool_ids = d["O"], d["T"], d["obj_ids"], d["tool_ids"]; wm.train_log = d.get("train_log", []); wm._stack(); return wm
+        wm = cls(c["n_members"], c["width"], c["depth"], c["pw"], {k: c[k] for k in ("film", "working", "local") if k in c}); wm.cfg = c; wm.net.load_state_dict(d["net"]); wm.O, wm.T, wm.obj_ids, wm.tool_ids = d["O"], d["T"], d["obj_ids"], d["tool_ids"]; wm.train_log = d.get("train_log", []); wm._stack(); return wm
