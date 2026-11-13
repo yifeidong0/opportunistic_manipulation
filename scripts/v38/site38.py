@@ -27,10 +27,14 @@ def vid(pg, path, key, cap):
             f'<div class="muted plabel">part 1 / {len(parts)} (plays on)</div><figcaption>{cap} <span class="muted">({dur / 60:.1f} min at 1.0×.)</span></figcaption></figure>')
 
 
-def grid_gallery(pg):
+DOC_MAIN = ["E_T6-O12-wall-g0"]; DOC_MEDIA = ["E_T2-O10-step-g0", "E_T3-O15-rail-g0", "E_T4-O2-block-g0"]
+URLS = json.loads((D / "ARTIFACT_URLS_38.json").read_text()) if (D / "ARTIFACT_URLS_38.json").exists() else {}
+
+
+def grid_gallery(pg, limit=None):
     """Native-resolution (5,286 x 4,076) JPEG copies (quality 84) of the PNG grid figures for the page size budget; the PNG originals are in interesting_results/308/graph_grids."""
     from PIL import Image
-    out = []; G = sorted((RES / "figures" / "grid_full").glob("E_*.png")); J = A / "grid_jpg"; J.mkdir(parents=True, exist_ok=True)
+    out = []; G = sorted((RES / "figures" / "grid_full").glob("E_*.png"))[:limit]; J = RES / "artifact" / "grid_jpg"; J.mkdir(parents=True, exist_ok=True)
     for f in G:
         m = json.loads(f.with_suffix(".json").read_text()); jp = J / (f.stem + ".jpg")
         if not jp.exists() or jp.stat().st_mtime < f.stat().st_mtime:
@@ -166,11 +170,12 @@ def build():
         add(block(RP, pre, 2, own=True))
     add("<h2>Method as implemented</h2>" + "".join(block(MM, p, 3, own=True) for p in ("1.", "2.", "3.", "4.", "5.")))
     add("<h2>How play explores: chronological documentaries (1.0×)</h2><p>Each clip replays the recorded play of one tool–object–fixture context from the collector's own branch shards: the share of the charged budget played, every reset as a labelled pause naming the reset target and the reason (new root family, local continuation, global archive reset, model-error bucket), the growing contact graph in the inset, and the last eight distinct visited object configurations as thin wireframes. No frame is staged; branches without a stored shard appear as labelled time jumps.</p>")
-    docs_all = sorted((VD / "play").glob("E_*.mp4")); docs_pub = [f for f in docs_all if f.stem in ("E_T2-O10-step-g0", "E_T4-O2-block-g0")]
+    docs_all = sorted((VD / "play").glob("E_*.mp4")); docs_pub = [f for f in docs_all if f.stem in DOC_MAIN]
     for f in docs_pub:
         m = json.loads(f.with_suffix(".json").read_text()); add(vid(pg, f, f"play_{f.stem}", f"{escape(m['tool'][4:])} · {escape(m['asset'][:30])} · fixture {escape(m['fixture'])}: {m['played_ticks']:,} of {m['total_ticks']:,} charged ticks shown, {m['counts']['face']} settled face changes, {m['counts']['resets']} resets, {m['counts']['roots']} roots."))
-    add(f'<p class="muted">Two of the five documentaries are published here because of the page size limit; the other three ({", ".join(escape(f.stem[2:]) for f in docs_all if f not in docs_pub)}) and full-resolution copies of all five are in interesting_results/308/videos/play/.</p>')
-    add("<h2>What the graphs contain: 100 representative configurations per context</h2><p>For each of 20 contexts, 100 archived simulator states chosen as k-means medoids of a state descriptor (roots forced in), laid out so that similar configurations are neighbours; red frames mark roots and reset targets, dashed lines the executed primitive edges between shown states. Every tile is a restored recorded state.</p>" + grid_gallery(pg))
+    mu = URLS.get("media"); ml = f'<a href="{mu}">companion page</a>' if mu else "companion page (link added when published)"
+    add(f'<p class="muted">One of the five documentaries is shown here; three more ({", ".join(escape(f.stem[2:]) for f in docs_all if f.stem in DOC_MEDIA)}) and the twenty graph-grid figures are on the {ml}, because one page version is limited to 256 MB. The fifth ({", ".join(escape(f.stem[2:]) for f in docs_all if f.stem not in DOC_MAIN + DOC_MEDIA)}) and full-resolution copies of all five are in interesting_results/308/videos/play/.</p>')
+    add(f"<h2>What the graphs contain: 100 representative configurations per context</h2><p>For each of 20 contexts, 100 archived simulator states chosen as k-means medoids of a state descriptor (roots forced in), laid out so that similar configurations are neighbours; red frames mark roots and reset targets, dashed lines the executed primitive edges between shown states. Every tile is a restored recorded state. All twenty figures are on the {ml}; one is shown here.</p>" + grid_gallery(pg, limit=1))
     add("<h2>Collection: collector arms at matched budget</h2>")
     for pre in ("3.", "3b.", "3c."):
         add(block(RM, pre, 3, own=True))
@@ -185,8 +190,9 @@ def build():
         add(vid(pg, wmv, "wm38", "Held-out play segments: the simulator's recorded rollout (left), the tick model driving the executor on its own predictions (middle; members as blue wireframes; the arm is not predicted), and the macro model's endpoint keyframe (right; the interval is unmodelled). Sidebar: measured and predicted settled rotation, errors, durations, endpoint types."))
     add("<h2>Control (Gate C): matched planners on the development third</h2>")
     add(block(RM, "5.", 3, own=True))
-    for pre in ("5.0", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8", "5.9", "5.10", "5.10b", "5.10c", "5.11"):
+    for pre in ("5.0", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8", "5.9", "5.10", "5.10b", "5.10c", "5.11", "5.11b", "5.11c"):
         add(block(RM, pre, 3))
+    add(site36.cvideo(pg, "cmp38b", "The same 72-trial-prefix trial under the frozen Phase 3.6 controller (left), the promoted hybrid with the earlier models (middle) and the hybrid with the fixture-leaning models wm38b (right). Rows: all five prefix trials where wm38b succeeds and Phase 3.6 fails, then all four of the reverse, then three others in hash order. Curated order, never a rate."))
     add(block(RM, "6.", 2, own=True))
     if FM:
         add("<h2>Failure taxonomy (generated from the records)</h2>" + render(FM.split("\n", 2)[2] if FM.startswith("#") else FM))
@@ -198,5 +204,22 @@ def build():
     print("page", (A / "page.html").stat().st_size, "bytes,", len(pg.files), "files,", round(tot / 1e6, 1), "MB of assets")
 
 
+def build_media():
+    """Companion page (size limit): the twenty graph-grid figures and three play documentaries, linked from the main page."""
+    pg = Page(); M = RES / "artifact_media"; M.mkdir(parents=True, exist_ok=True); body = []; add = body.append; mu = URLS.get("main")
+    add("<title>Contact Graph Play Media</title><meta name=\"claude:viewport-fit-sides\" content=\"cover\">"); add(f"<style>{CSS} .gallery{{display:grid;grid-template-columns:1fr;gap:18px}} figure.grid img{{width:100%;height:auto;border:1px solid var(--line)}}</style><div class=\"wrap\">")
+    add("<h1>Contact graph play: what the collector visited</h1>")
+    add(f'<p class="lede">Companion to the Phase 3.8 results page{f" (<a href={chr(34)}{mu}{chr(34)}>main page</a>)" if mu else ""}. An xArm7 with a rigidly mounted tool plays goal-free with an object on a table with no fixture or one low fixture. The coupled two-graph collector chooses where to reset (new root family, local continuation, global archive state, model-error bucket) and which closed-loop primitive to try. These figures and videos show what that collection actually visited.</p>')
+    add("<h2>100 representative configurations per context</h2><p>For each of 20 tool–object–fixture contexts: 100 archived simulator states chosen as k-means medoids of a state descriptor (roots forced in), laid out so that similar configurations are neighbours. Red frames mark roots and reset targets; dashed lines are executed primitive edges between shown states. Every tile is a restored recorded state. Click a figure for full resolution (5,286 × 4,076).</p>" + grid_gallery(pg))
+    add("<h2>Chronological play documentaries (1.0×)</h2><p>Each clip replays the recorded play of one context from the collector's branch shards: the share of the charged budget played, every reset as a labelled pause naming the target and the reason, the growing contact graph in the inset, and the last eight distinct visited object configurations as thin wireframes. No frame is staged; branches without a stored shard appear as labelled time jumps.</p>")
+    for f in sorted((VD / "play").glob("E_*.mp4")):
+        if f.stem in DOC_MEDIA:
+            m = json.loads(f.with_suffix(".json").read_text()); add(vid(pg, f, f"play_{f.stem}", f"{escape(m['tool'][4:])} · {escape(m['asset'][:30])} · fixture {escape(m['fixture'])}: {m['played_ticks']:,} of {m['total_ticks']:,} charged ticks shown, {m['counts']['face']} settled face changes, {m['counts']['resets']} resets, {m['counts']['roots']} roots."))
+    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    add(f'<footer>Branch nov_5_contact_graph_2_13 · commit {commit} · play records results/phase_3_8/play/E · figures scripts/v38/gridfig38.py · documentaries scripts/v38/playvid38.py · full-resolution copies interesting_results/308</footer></div><script>{JS}</script>')
+    (M / "page.html").write_text("\n".join(body)); json.dump(pg.files, open(M / "files.json", "w"), indent=1); tot = sum(Path(v).stat().st_size for v in pg.files.values())
+    print("media page", (M / "page.html").stat().st_size, "bytes,", len(pg.files), "files,", round(tot / 1e6, 1), "MB of assets")
+
+
 if __name__ == "__main__":
-    build()
+    build_media() if len(sys.argv) > 1 and sys.argv[1] == "media" else build()
