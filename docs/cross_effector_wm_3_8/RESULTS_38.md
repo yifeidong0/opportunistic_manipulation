@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 03:00 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 03:05 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -175,6 +175,33 @@ Round 0 of flat38 (push directions without the yaw term) scored 27 / 72 against 
 | tool test | 32 | 20 | 17 | -9.4 | 4 / 1 | 0.375 | 2 / 6 |
 
 Reading (PARTIAL): the matched flat v38 planner is level with the frozen controller on yaw (13 vs 13) and reposition tasks and loses on the face strata (2 vs 9 of 29) and by object loss (13 vs 9); overall −12.5 pp (p 0.022). Mean planning time 5.4 s per decision, ≈ 10 primitives per trial. ours38 (L2 depth-2 + L1) is level with flat38 on the first 25 common trials (11 vs 12). The face deficit is the development target of the next round (RUN_LOG 01:35 diagnosis).
+
+### 5.0 Reference: frozen ours36 on the whole development third (FINAL; results/phase_3_8/eval/dev/ours36, 360 / 360 records, seed 0)
+243 / 360 = 67.5 % stable success (46 records flagged invalid-start by the eval36 drift/angle rule are kept in the denominator as in Phase 3.6; 36 objects lost). Face strata 34 / 121 = 28 %; yaw 93 / 119 = 78 %; reposition 116 / 120 = 97 %.
+
+| stratum | successes / n | rate |
+|---|---|---|
+| fix low_block | 32 / 47 | 0.68 |
+| fix low_rail | 21 / 30 | 0.70 |
+| fix low_step | 47 / 69 | 0.68 |
+| fix low_wall | 63 / 94 | 0.67 |
+| fix none | 80 / 120 | 0.67 |
+| h 0 | 80 / 120 | 0.67 |
+| h 10 | 24 / 45 | 0.53 |
+| h 2 | 55 / 65 | 0.85 |
+| h 5 | 40 / 78 | 0.51 |
+| h 8 | 44 / 52 | 0.85 |
+| reorientation/face | 18 / 63 | 0.29 |
+| reorientation/yaw | 50 / 57 | 0.88 |
+| repose/face | 16 / 58 | 0.28 |
+| repose/yaw | 43 / 62 | 0.69 |
+| reposition/None | 116 / 120 | 0.97 |
+| target test | 123 / 180 | 0.68 |
+| target train | 120 / 180 | 0.67 |
+| tool test | 123 / 180 | 0.68 |
+| tool train | 120 / 180 | 0.67 |
+
+Reading: SMOKE38_DEV is broader and easier than the Phase 3.6 smoke set (46 % there); the face strata are where the headroom is (28 %), with 5 mm and 10 mm fixtures the hardest heights (51 / 53 %) and 2 / 8 mm the easiest (85 %).
 
 ### 5.1 Round 1 complete: ours38 (L2 depth-2 + L1) vs flat38 vs ours36 on the 72-trial prefix (FINAL for round 1; results/phase_3_8/analysis/cmp_*_prefix72_r1.json)
 | stratum | n | ours36 | flat38 r1 | ours38 r1 | ours38 − flat38 (pp; discordant, p) | ours38 − ours36 (pp; discordant, p) | lost ours36 / flat38 / ours38 |
