@@ -213,6 +213,30 @@ class Planner38:
         rec["plan_s"] = round(time.time() - t0, 2); self.plan_s.append(rec["plan_s"]); self.trace.append(rec); self.stats["log"].append((self.n_decisions, uu["family"], rec["chosen"]["J"]))
         return pr, rec
 
+    # ------------------------------------------------------------------ route planning for the hybrid controller (hyb38): L2 depth-2 routes, L1 imagination on the shortlist
+    def plan_routes(self, m, agg, n_top=2):
+        """Returns (prim, rec) for the best v38 route candidate with rec['e38'] = mean imagined terminal goal error in MPC36 units (deg + 600 x m) and
+        rec['sigma'] = member std of its L2 sequence cost (uncertainty gate), or (None, rec) when no route candidate exists."""
+        t0 = time.time(); m = dict(m, tokens=contact_tokens(agg, np.zeros(3, int))); cands = self._proposals(m)
+        if not cands or self.l2 is None:
+            return None, dict(choice="none", n_cands=len(cands))
+        J2, ends1, P = self._l2_cost(m, cands); Jseq, second = self._l2_sequence(m, cands, J2, ends1); Jm = Jseq.mean(0); Js = Jseq.std(0); top = list(np.argsort(Jm)[:n_top])
+        J1, risk1, ends_all = self._l1_cost(m, [cands[i] for i in top]); best = None
+        for j, i in enumerate(top):
+            es = ends_all[j]
+            if not es:
+                continue
+            errs = []
+            for e in es:
+                Rk = wxyz_to_R(e["m"]["q"]); com = np.asarray(e["m"]["p"]) + Rk.apply(self.com_b); eR, ep = self.goal.errors(com, Rk); errs.append(eR * self.goal.mask_R + 600.0 * ep * self.goal.mask_p)
+            risk = float(np.mean([e["endpoint"] in ("lost", "safety", "aborted", "timeout", "no_contact") for e in es])); e38 = float(np.mean(errs))
+            if best is None or e38 + 30.0 * risk < best[0]:
+                best = (e38 + 30.0 * risk, i, e38, risk, float(Js[i]), float(Jm[i]))
+        if best is None:
+            return None, dict(choice="none", n_cands=len(cands))
+        _, i, e38, risk, sig, jm = best; uu, pr = cands[i]
+        return pr, dict(choice=uu["family"], idx=int(i), e38=e38, risk=risk, sigma=sig, J_seq=jm, n_cands=len(cands), prep=bool(jm < J2.mean(0)[i] - 1e-6), plan_s=round(time.time() - t0, 2))
+
     # ------------------------------------------------------------------ privileged diagnostic: rank the same proposals by executing them in the simulator
     def plan_oracle(self, m, agg):
         """orc38 (PRIVILEGED, diagnostic only): every proposal of the same pool is executed in the simulator from the saved state with the same executor; the candidate with the lowest measured goal error (+ duration + loss) is chosen and re-executed. Not deployable."""

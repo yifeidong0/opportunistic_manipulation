@@ -246,5 +246,71 @@
    "edge_margin": 0.08
   },
   "desc": "Flat v38 round 6: L1-38 with contact-local features (H4 ablation), otherwise round 5"
+ },
+ "hyb38": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_fullEp2",
+  "wm36": "results/phase_3_8/models/l1_fullEp2",
+  "l2": "fullEp2_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80
+  },
+  "desc": "Hybrid (user design 11-13): frozen MPC36 local planner (L1-38 model) anchored + uncertainty-gated L2 contact routes executed closed-loop by the v38 executor"
+ },
+ "hyb38_w36": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_fullEp2",
+  "wm36": "results/phase_3_6/models/w36_G",
+  "l2": "fullEp2_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80
+  },
+  "desc": "Hybrid with the exact ours36 anchor (MPC36 + W36-G) + uncertainty-gated L2/L1-38 contact routes"
+ },
+ "hyb38_w36_g0": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_fullEp2",
+  "wm36": "results/phase_3_6/models/w36_G",
+  "l2": "fullEp2_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 0.0,
+   "sigma_max": 1.5,
+   "chunk": 80
+  },
+  "desc": "Hybrid with the exact ours36 anchor (MPC36 + W36-G) + uncertainty-gated L2/L1-38 contact routes \u2014 permissive gate (margin 0, sigma 1.5)"
  }
 }

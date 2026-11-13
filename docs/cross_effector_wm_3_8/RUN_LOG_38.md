@@ -5,7 +5,7 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 9.8 h (21:15–10:00) | counted only while the session is working (waits on queues not counted) |
+| active orchestration/experiment time | 10.6 h (21:15–10:55) | counted only while the session is working (waits on queues not counted) |
 | CPU-worker hours | ≈ 120 (play 51 incl. Ep2 18; dev evaluations ≈ 56 incl. three 360-trial expansions; probes, oracle, factorial 5; renders 9) | sum over guarded workers, from unit logs |
 | GPU-hours | 8.5 (… + L1 fullEp2 60 min, L2 fullEp2 20 min; local-feature L1 running) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
@@ -90,3 +90,5 @@
 ## 2026-11-13 10:00 — round 5 FINAL: Gate C not met; closing experiments launched
 - RESULTS §5.9: ours38_r5 214 / 360, flat38_r5 210, ours36 243; hierarchy − flat +1.1 pp (p 0.68); face strata 14 / 19 / 34. Instance coverage of every development triple did not change the face outcome (r4 → r5 n.s.). Gate C not met → Gate D not run; LOCKED38 untouched.
 - Launched as closing experiments: L1 contact-local feature ablation (p38_l1local: train + imagination comparator, H4 for L1), final WM video with the round-5 models (p38_wmvid2), round-5 same-trial comparison video (q38_vid2, 36 rows ours36 / flat38_r5 / ours38_r5 over the whole dev third).
+## 2026-11-13 10:55 — user request: hybrid controller (MPC36 anchor + uncertainty-gated L2 contact routes)
+- Implemented scripts/v38/eval38.py `run_hyb` + mpc38 `plan_routes` from the user's design (10:40): the frozen MPC36 local planner (dense proposals, geometry pre-ranking, strict filters, L1 ensemble rollouts, CVaR scoring, 2-tick chunks) is the anchor; when MPC36 starts a new intention (≥ 10 ticks after the last route plan) the v38 route planner proposes an L2 depth-2 contact route with L1 imagination on its 2-candidate shortlist; the route is executed closed-loop (v38 executor, 80-tick chunk) only if its imagined terminal goal error beats MPC36's predicted error by the margin and its macro-cost member spread is below sigma_max; otherwise the MPC36 action runs. Controllers: hyb38 (MPC36 on l1_fullEp2), hyb38_w36 (MPC36 on W36-G = exact ours36 anchor), hyb38_w36_g0 (permissive gate). Smoke on 2 trials: 37–64 s per trial. Launched on the 72 prefix (q38_dev_hyb, 9 workers); the best is then run on all 360 and compared with ours36 and ours38_r5; per the user, it replaces ours38 if better.
