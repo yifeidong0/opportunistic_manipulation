@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 03:40 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 03:50 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -68,6 +68,17 @@ Root acceptance (E, all families, accepted / tried): partial 55/55, seated 16/64
 Reading (coverage; the primary H2/H3 metric — held-out L2 error — is in §4): the coupled collector E visits more distinct fine nodes than ordinary-root uniform play in 16 / 16 contexts and produces 1.6 more distinct macro edges, 1.3 more settled face changes and 0.8 more rare transitions per 1,000 ticks (all p ≤ 0.001). Root diversity alone (A → B) adds fine nodes (p 0.039) but not macro edges, face changes or rare transitions at this budget. Against fine-graph-only global resets (D → E) the coupling adds macro-edge coverage (+0.86, p 0.034) and rare transitions (+0.62, p 0.020) at equal fine-node coverage; against local best-child continuation (C → E) it adds fine nodes and macro edges but not face changes (C produces the most face changes and completed pivots: continuing from a tilted child is the cheapest way to finish a tip). Costs: E restores transient/handoff states, whose validity is 0.84 (settled-only arms 0.90–0.96), and spends 4 % of its budget on root/restore validation (others 2 %).
 
 Segments for Gate B (seg38_pilot): 11,714 rows (train 8,885 / val 2,829; per arm A 2,437 / B 2,385 / C 2,418 / D 2,230 / E 2,244; face-change rows A 203 / B 229 / C 329 / D 266 / E 325).
+
+## 3c. Second coupled collection round with the model-error bucket live (E2; FINAL; results/phase_3_8/analysis/gr38_fullE2.json)
+E2 = arm E re-run on the same 32 contexts with seed 39 and the full-round macro model (full_all_s0) scoring every executed branch; the model-error bucket (25 %) restores the archived states whose branches the model predicted worst (per-branch L2 error stored in the records). Charged ticks E 389,386 vs E2 393,504; restore validity 0.85 vs 0.90; objects lost 193 vs 212.
+
+| E → E2 (per 1,000 ticks, 32 contexts) | fine nodes | macro edges | face changes | pivots | rare |
+|---|---|---|---|---|---|
+| Δ (E2>E / E>E2, p) | -0.06 (13/19, p 0.38) | -0.27 (12/19, p 0.26) | -0.25 (14/17, p 0.32) | -0.11 (17/14, p 0.67) | +0.01 (13/15, p 0.96) |
+
+Macro models (Huber, balanced; val = 9,481 rows / 1,049 face changes of the A–E+E2 split, results/phase_3_8/analysis/gateB_fullE2.json): no-motion 78.8° face / regret 24.8°; E-only 57.8° / 19.6°; E2-only 64.5° / 19.1°; pooled A–E (30.8k rows) 55.8° / 16.1°; pooled A–E+E2 (37.2k rows) 52.2° / 15.5° (face recall 0.59, ρ 0.25).
+
+Reading: the model-error bucket changed neither coverage (all contrasts n.s.) nor, when used alone, the macro model's held-out error (E2-only is worse than E-only: 64.5° vs 57.8°, a seed-level difference of the same collector or a sign that model-error-selected states are harder to learn from); pooling the extra 9k rows improves the pooled model by 3.6° on face rows and 0.6° of regret. The acquisition → model → acquisition loop closed once without a measurable second-round gain; a third round is not justified by this evidence.
 
 ## 4. Gate B — macro model L2-38 on the pilot segments (round v0; results/phase_3_8/analysis/gateB_pilot_v0.json; models results/phase_3_8/models/l2_pilot_*; train = 8,885 rows)
 Per-arm models (pilot_<arm>_s<seed>) are trained on that arm's rows only (≈ 1,650–1,850 train rows each; matched budget); pilot_all on all arms; pilot_all_id = the named legacy control with learned object/tool embeddings. Metrics as in Phase 3.7 (same-start ranking groups ≥ 3 rows).

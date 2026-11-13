@@ -5,8 +5,8 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 6.4 h (21:15–03:40) | counted only while the session is working (waits on queues not counted) |
-| CPU-worker hours | ≈ 32 (Gate A 0.6; pilot 4.5; full round 16.5; grid renders 0.3 + 1.0; documentary renders 2.5 + 2.5; dev evaluations ≈ 5) | sum over guarded workers, from unit logs |
+| active orchestration/experiment time | 6.6 h (21:15–03:50) | counted only while the session is working (waits on queues not counted) |
+| CPU-worker hours | ≈ 48 (Gate A 0.6; pilot 4.5; full round 16.5; E2 round 7; grid renders 1.3; documentary 5; WM video 0.2; dev evaluations ≈ 12; oracle 1.5) | sum over guarded workers, from unit logs |
 | GPU-hours | 4.0 (L2 pilot ≈ 40 min; L1 pilot 30 min; L1 full 37 min; L2 full chain 80 min; per-arm seed-1 models running) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
 | minimum active effort (20 h) reached | no | |
@@ -74,3 +74,5 @@
 ## 2026-11-13 03:35 — paired ranking diagnostic; round 3 (optimistic spread)
 - orc38_log (RESULTS §5.4): L1 and oracle costs correlate 0.8–0.97 per family but top-1 agreement is 0.30 and the oracle's decisive picks (large tips, hpivot) are under-valued → tail problem. Hypothesis → prediction: an optimism bonus on member disagreement (w_spread −0.3) lets the planner try the high-variance tips; expected: face strata > 3 / 29 without more object losses. flat38_r3 launched on the 72 prefix (q38_dev_r3, 3 workers). ours38_r2 at 40 / 72; E2 27 / 32.
 - 03:40 ours38_r2 complete: 33 / 72 (face 4 / 29), level with flat38_r2 (p 0.34), below ours36 (p 0.007) — RESULTS §5.5. q38_dev_r2 drained → q38_factorial started (bare gripper × fixture on 55 prefix trials). Running: flat38_r3, E2 (27+ / 32) with its post-chain, factorial.
+## 2026-11-13 03:50 — E2 round (model-error bucket) complete: no coverage change, pooled L2 slightly better
+- RESULTS §3c: E2 = E on every coverage metric (n.s.); L2 on E2 data alone worse than on E data (64.5° vs 57.8° face rows); pooled A–E+E2 model 52.2° / regret 15.5° (best L2 so far, used nowhere in control yet). Decision: no third collection round. Running: flat38_r3 (q38_dev_r3), factorial (q38_factorial), cmp38 video (q38_vid).
