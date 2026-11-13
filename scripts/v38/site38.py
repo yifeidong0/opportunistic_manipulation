@@ -45,27 +45,30 @@ def build():
     st = "PARTIAL — the phase is running" if "IN PROGRESS" in RP[:600] else "final"
     add(f'<p class="muted">Built {time.strftime("%Y-%m-%d %H:%M CET")} from immutable records (results/phase_3_8). Status: {st}. Authoritative report: docs/cross_effector_wm_3_8/REPORT_38.md. Every count is given with its denominator; PARTIAL rows carry their pending count.</p>')
     add("<h2>Question and setting</h2>" + paras(section_md(RP, "0.")))
-    add("<h2>Answers so far</h2>" + paras(section_md(RP, "1.")))
+    add("<h2>Answers</h2>" + paras(section_md(RP, "1.")))
+    add("<h2>Closure, limitations, next steps</h2>" + paras(section_md(RP, "3.")))
     add("<h2>How play explores: five chronological documentaries (1.0×)</h2><p>Each clip replays the recorded play of one tool–object–fixture context from the collector's own branch shards: the percentage of the charged budget played, every reset as a labelled pause naming the reset target and the reason (new root family, local continuation, global archive reset, model-error bucket), the growing contact graph in the inset, and the last eight distinct visited object configurations as thin wireframes. No frame is staged; branches without a stored shard appear as labelled time jumps.</p>")
-    for f in sorted((VD / "play").glob("E_*.mp4")):
+    docs_all = sorted((VD / "play").glob("E_*.mp4")); docs_pub = [f for f in docs_all if f.stem in ("E_T2-O10-step-g0", "E_T4-O2-block-g0", "E_T5-O7-none-g0")]
+    for f in docs_pub:
         m = json.loads(f.with_suffix(".json").read_text()); add(vid(pg, f, f"play_{f.stem}", f"{escape(m['tool'][4:])} · {escape(m['asset'][:30])} · fixture {escape(m['fixture'])}: {m['played_ticks']:,} of {m['total_ticks']:,} charged ticks shown, {m['counts']['face']} settled face changes, {m['counts']['resets']} resets, {m['counts']['roots']} roots."))
+    add(f'<p class="muted">Three of the five documentaries are published here because of the page size limit (256 MB per version); the other two ({", ".join(escape(f.stem[2:]) for f in docs_all if f not in docs_pub)}) and the full-resolution copies of all five are in interesting_results/308/videos/play/.</p>')
     add("<h2>What the graphs contain: 100 representative configurations per context</h2><p>For each of 20 contexts, 100 archived simulator states chosen as k-means medoids of a state descriptor (roots forced in), laid out so that similar configurations are neighbours; red frames mark roots and reset targets, dashed lines the executed primitive edges between shown states. Every tile is a restored recorded state.</p>" + grid_gallery(pg))
-    add("<h2>Collection: five collector arms at matched budget</h2>" + paras(section_md(RM, "3b.")) + tables(section_md(RM, "3b.")))
+    add("<h2>Collection: five collector arms at matched budget</h2>" + paras(section_md(RM, "3b.")) + tables(section_md(RM, "3b.")) + paras(section_md(RM, "3c.")) + tables(section_md(RM, "3c.")))
     add("<h2>Primitive repeatability (Gate A)</h2>" + paras(section_md(RM, "2.")) + tables(section_md(RM, "2.")))
     add("<h2>Prediction (Gate B): macro model vs the tick model's closed-loop imagination</h2>")
-    for h in ("4.", "4.1", "4.2", "4.3", "4.4"):
+    for h in ("4.", "4.1", "4.2", "4.3", "4.4", "4.4.1", "4.6", "4.7"):
         sec = section_md(RM, h)
         if sec.strip():
             add(paras(sec) + tables(sec))
-    wmv = VD / "wm38" / "wm38.mp4"
+    wmv = VD / "wm38_final" / "wm38.mp4"
     if wmv.exists():
         add(vid(pg, wmv, "wm38", "Held-out play segments: the simulator's recorded rollout (left), the tick model driving the executor on its own predictions (middle; members as blue wireframes; the arm is not predicted), and the macro model's endpoint keyframe (right; the interval is unmodelled). Sidebar: measured and predicted settled rotation, errors, durations, endpoint types."))
     add("<h2>Control (Gate C): matched planners on the development third</h2>")
-    for h in ("5.", "5.1", "5.2", "6."):
+    for h in ("5.", "5.0", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8", "5.9", "6."):
         sec = section_md(RM, h)
         if sec.strip():
             add(paras(sec) + tables(sec))
-    for name, cap in (("cmp38", "Same development trial under the frozen Phase 3.6 controller, the matched flat v38 planner and the hierarchical planner. Curated order, never a rate."),):
+    for name, cap in (("cmp38r5", "Same development trial under the frozen Phase 3.6 controller, the matched flat v38 planner and the hierarchical planner (round-5 models). Rows where the hierarchy succeeds and the reference fails first, then the reverse, then the rest. Curated order, never a rate."),):
         add(site36.cvideo(pg, name, cap))
     add("<h2>Method as implemented</h2>" + paras(section_md(MM, "1.")) + paras(section_md(MM, "2.")) + paras(section_md(MM, "4.")) + paras(section_md(MM, "5.")))
     if FM:
