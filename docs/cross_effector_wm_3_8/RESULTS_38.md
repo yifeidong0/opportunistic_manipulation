@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 20:36 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 22:53 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -547,6 +547,41 @@ ours38b_all_s:
 ours38b_s vs ours38b_all_s: 243 vs 239 (18 / 14 discordant, p 0.597); face strata 32 vs 33. Objects lost: ours36 36, hyb38 38, ours38b_s 36, ours38b_all_s 31. Planning 1.16–1.37 s per decision, 2.1–2.4 closed-loop primitives per trial (hyb38 2.1).
 
 **Answer to the user's question (H8).** With the fixture-leaning play and its models, the hybrid reaches the frozen Phase 3.6 controller exactly (243 / 360 = 67.5 % each, 21 / 21 discordant) — the first Phase 3.8 controller to do so — and is +3.3 pp over the same hybrid with the previous models (p 0.104; the gain sits on yaw tasks, 93 vs 85, and test-split targets, 123 vs 110, p 0.019) and +8.1 pp over the pre-registered hierarchy (p < 0.001; face strata 32 vs 14). It does not exceed ours36 anywhere: face strata 32 vs 34, yaw 93 vs 93, reposition 118 vs 116. Training on F alone is as good as F plus every earlier round (243 vs 239). Caveats: one evaluation seed; the development triples were played goal-free in F (Fd) as in the previous round (Ep2), so the comparison with hyb38 is matched in instance coverage but neither is an unseen-instance test; LOCKED38 remains untouched. Gate C (+10 pp face vs ours36, +5 pp overall) is not met.
+
+### 5.12 Second evaluation seed on all 360 development trials (ours36 and ours38b_s FINAL 360 / 360 per seed; hyb38 seed 1 PARTIAL, running; results/phase_3_8/eval/dev_s1; cmp_ours36_ours38b_s_dev360_s1.json, seeds_ours36_ours38b_s.json)
+Protocol: the same 360 trials, controllers, checkpoints and configs as §5.0 / §5.11c; only the evaluation seed changes (eval38.py --seed 1: simulator reset seed 1000 + entry_k + 31 and the planner random streams). Two-seed analysis (scripts/v38/seeds38.py): per trial the success count summed over seeds 0 and 1; pooled difference with a 95 % bootstrap interval over trials (10,000 resamples) and an exact sign test over trials whose summed score differs. The trial is the unit; seeds are not treated as independent samples.
+
+Seed 1, ours36 vs ours38b_s (paired, exact McNemar):
+
+| stratum | n | ours36 | ours38b_s | Δ pp (discordant ours36-only / ours38b_s-only, p) | objects lost ours36 / ours38b_s |
+|---|---|---|---|---|---|
+| ALL | 360 | 236 | **243** | +1.9 (21 / 28, p 0.392) | 42 / 23 |
+| reorientation/face | 63 | 19 | **22** | +4.8 (4 / 7, p 0.549) | 18 / 10 |
+| repose/face | 58 | 13 | **12** | -1.7 (4 / 3, p 1.000) | 12 / 5 |
+| face strata | 121 | 32 | **34** | +1.7 (8 / 10, p 0.815) | 30 / 15 |
+| reorientation/yaw | 57 | 50 | **52** | +3.5 (3 / 5, p 0.727) | 4 / 3 |
+| repose/yaw | 62 | 36 | **39** | +4.8 (10 / 13, p 0.678) | 7 / 5 |
+| yaw strata | 119 | 86 | **91** | +4.2 (13 / 18, p 0.473) | 11 / 8 |
+| reposition | 120 | 118 | **118** | +0.0 (0 / 0, p 1.000) | 1 / 0 |
+| target train | 180 | 120 | **116** | -2.2 (16 / 12, p 0.572) | 20 / 13 |
+| target test | 180 | 116 | **127** | +6.1 (5 / 16, p 0.027) | 22 / 10 |
+| tool train | 180 | 115 | **121** | +3.3 (10 / 16, p 0.327) | 23 / 9 |
+| tool test | 180 | 121 | **122** | +0.6 (11 / 12, p 1.000) | 19 / 14 |
+
+Both seeds pooled (360 trials × 2 seeds):
+
+| stratum | n | ours36 seed 0 / seed 1 | ours38b_s seed 0 / seed 1 | pooled Δ pp [95 % bootstrap CI] | trials better ours38b_s / ours36 (sign p) |
+|---|---|---|---|---|---|
+| all | 360 | 243 / 236 | 243 / 243 | +1.0 [-1.7, +3.8] | 38 / 31 (p 0.470) |
+| face | 121 | 34 / 32 | 32 / 34 | +0.0 [-5.4, +5.4] | 16 / 15 (p 1.000) |
+| yaw | 119 | 93 / 86 | 93 / 91 | +2.1 [-3.8, +8.0] | 20 / 16 (p 0.618) |
+| reposition | 120 | 116 / 118 | 118 / 118 | +0.8 [+0.0, +2.1] | 2 / 0 (p 0.500) |
+
+Seed-to-seed variability (same controller, same trial): ours36 changes outcome on 51 / 360 trials between seeds (214 succeed under both), ours38b_s on 38 / 360 (224 under both). A 7-trial swing in one controller's total (ours36 243 → 236) is therefore within evaluation noise; single-seed differences below ≈ 10 trials on the 360 should not be read as effects.
+
+Exploratory (not pre-registered, no multiplicity correction): objects lost summed over both seeds ours36 78 vs ours38b_s 59; trials where ours36 loses the object on more seeds than ours38b_s 43 vs 25 the other way (sign p 0.038). The seed-1 target-test stratum (+6.1 pp, p 0.027) is one of 22 strata and was +0.0 on seed 0; it is not evidence of a split-specific gain.
+
+Reading: the second seed confirms the seed-0 conclusion. ours38b (hybrid + fixture-leaning models) is level with the frozen Phase 3.6 controller: +1.0 pp pooled, 95 % CI [-1.7, +3.8], face changes identical (66 vs 66 successes over the two seeds). It is not better and not worse on any task stratum; the only signal is fewer lost objects (exploratory). Gate C remains not met. hyb38 seed 1 (for the ours38b-vs-hyb38 and ours36-vs-hyb38 two-seed rows) is still running; its rows are added when all 360 records exist.
 
 ## 6. Extrinsic dexterity: bare closed gripper × fixture on paired starts (FACTORIAL38, FINAL; results/phase_3_8/eval/factorial; inner controller = frozen ours36 as in FACTORIAL36)
 The 55 fixture trials of the 72-trial dev prefix, each under four conditions on identical starts and goals: tool + fixture (the ours36 dev record), tool + no fixture, bare gripper + fixture, bare gripper + no fixture (55 complete quartets).

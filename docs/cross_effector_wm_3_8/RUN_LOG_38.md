@@ -5,11 +5,11 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 19.0 h (21:15–20:47; the idle 17:19–17:47 not counted) | counted only while the session is working (waits on queues not counted) |
-| CPU-worker hours | ≈ 120 (play 51 incl. Ep2 18; dev evaluations ≈ 56 incl. three 360-trial expansions; probes, oracle, factorial 5; renders 9) | sum over guarded workers, from unit logs |
+| active orchestration/experiment time | 19.4 h (21:15–22:57; not counted: the idle 17:19–17:47 and the queue wait 20:47–22:30) | counted only while the session is working (waits on queues not counted) |
+| CPU-worker hours | ≈ 145 (seed-1 replicate ≈ 21 worker-h so far; play 51 incl. Ep2 18; dev evaluations ≈ 56 incl. three 360-trial expansions; probes, oracle, factorial 5; renders 9) | sum over guarded workers, from unit logs |
 | GPU-hours | 8.5 (… + L1 fullEp2 60 min, L2 fullEp2 20 min; local-feature L1 running) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
-| minimum active effort (20 h) reached | no (19.0 h at 20:47; the seed-1 replicate continues past 20 h) | |
+| minimum active effort (20 h) reached | no (19.4 h at 22:57; hyb38 seed 1, its analysis and the page update continue) | |
 
 ## Runtime and model (instructions §0, "coding-model fallback")
 - Session model: claude-fable-5-1 ("Fable 5.1"), effort medium (set by the user with /effort before the phase started; ~/.claude/settings.json: model "fable", modelSettings fable effort medium, claude-opus-5-5 effort xhigh). Claude Code 2.1.318.
@@ -121,4 +121,8 @@
 - 20:34 q38_dev_38bs2 drained (720 / 720). 20:36 FAILURES regenerated; REPORT answers 1–10 and §3 closure rewritten.
 - 20:38–20:44 published companion https://claude.ai/artifact/UM95kFXwCV486K8acctTwd (5 versions; 50 assets, 209.4 MB) and main https://claude.ai/artifact/J2KtTQKHiYzZVdW2b545Ve (5 versions; 42 assets, 253.9 MB); file listings verified. No bdex unit ran during publishing.
 - 20:44 launched q38_s1: seed-1 replicate of ours36, ours38b_s (interleaved) and hyb38 on all 360 dev trials (360 jobs, 10 workers, ≈ 33 worker-h). Rationale: the tie 243 = 243 and the +12 over hyb38 rest on one seed; a second seed with a trial-level paired test (scripts/v38/seeds38.py) is the cheapest decisive check that does not touch LOCKED38.
-
+## 2026-11-13 22:57 — seed 1 of ours36 vs ours38b_s FINAL (RESULTS §5.12): 236 vs 243 (p 0.392); two seeds pooled +1.0 pp [−1.7, +3.8] — level
+- 22:30 user question answered (what the 360 development trials contain: 36 cells = 3 task families × object split × tool split × fixture condition; 36 objects, 20 tools, 4 low-fixture kinds + none; 279 object–tool pairs, 342 triples; all triples played goal-free for the v38 models).
+- 22:51 watcher bogwgn41c: ours36 and ours38b_s seed 1 at 360 / 360 each; cmp38 (dev_s1) and seeds38 written (cmp_ours36_ours38b_s_dev360_s1.json, seeds_ours36_ours38b_s.json). Per-controller seed-to-seed outcome changes 51 (ours36) and 38 (ours38b_s) of 360. Exploratory object-loss count 78 vs 59 (sign p 0.038, not pre-registered).
+- hyb38 seed 1: 86 / 360 at 22:51 (q38_s1 continues; watcher b5et2irps).
+- Decision: keep — the tie is confirmed on a second seed; no new controller run is justified on the development third. Gate D still awaits the user.
