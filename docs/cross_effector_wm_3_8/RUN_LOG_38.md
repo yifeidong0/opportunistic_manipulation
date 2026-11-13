@@ -5,7 +5,7 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 5.4 h (21:15–02:45) | counted only while the session is working (waits on queues not counted) |
+| active orchestration/experiment time | 5.6 h (21:15–03:00) | counted only while the session is working (waits on queues not counted) |
 | CPU-worker hours | ≈ 32 (Gate A 0.6; pilot 4.5; full round 16.5; grid renders 0.3 + 1.0; documentary renders 2.5 + 2.5; dev evaluations ≈ 5) | sum over guarded workers, from unit logs |
 | GPU-hours | 2.4 (L2 pilot ≈ 40 min incl. diagnostics and curve; L1 pilot 30 min; L1 full 37 min; L2 full chain running since 01:44) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
@@ -65,3 +65,4 @@
 ## 2026-11-13 02:45 — the pool is no longer the bottleneck: oracle 12 / 29 face trials; model-error-guided recollection launched
 - orc38 (privileged ranking of the v38 pool) 12 / 29 face trials vs ours36 9 and flat38 2–3 (RESULTS §5.2). The Phase 3.7 bottleneck ("useful action absent") is repaired by the v38 primitives; ranking by L1 imagination is now the deficit. flat38_r2 37 / 72 (RESULTS §5.3).
 - Launched: q38_orclog (orc38_log, 29 face trials, paired L1 cost per candidate); q38_E2 (second coupled collection round with the full-round L2 driving the model-error bucket; 32 contexts × 12k ticks, seed 39, 5 workers; play38 records the per-branch L2 error). Round 2 l1seq38_r2 / ours38_r2 still running; L2 full chain running; ours36 at 335 / 360 dev.
+- 03:00 l1seq38_r2 complete: 34 / 72 (face 4 / 29), level with flat38_r2 (RESULTS §5.3). Prepared scripts/v38/after_E2.sh (segments + collector comparison E vs E2 + L2 retrain on A–E+E2), armed to run when q38_E2 drains.
