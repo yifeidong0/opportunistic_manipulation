@@ -28,11 +28,15 @@ def vid(pg, path, key, cap):
 
 
 def grid_gallery(pg):
-    out = []; G = sorted((RES / "figures" / "grid_full").glob("E_*.png"))
+    """Native-resolution (5,286 x 4,076) JPEG copies (quality 84) of the PNG grid figures for the page size budget; the PNG originals are in interesting_results/308/graph_grids."""
+    from PIL import Image
+    out = []; G = sorted((RES / "figures" / "grid_full").glob("E_*.png")); J = A / "grid_jpg"; J.mkdir(parents=True, exist_ok=True)
     for f in G:
-        m = json.loads(f.with_suffix(".json").read_text()); k = f"assets/grid_{f.stem}.jpg"; small = pg.S32.poster(f) if False else None
-        pg.files[f"assets/grid_{f.stem}.png"] = str(f)
-        out.append(f'<figure class="grid"><a href="assets/grid_{f.stem}.png" target="_blank"><img src="assets/grid_{f.stem}.png" alt="graph grid {escape(m["ctx"])}" loading="lazy"></a><figcaption>{escape(m["tool"][4:])} · {escape(m["asset"][:34])} · fixture {escape(m["fixture"])} — {m["n_selected"]} of {m["n_entries"]} archived states, {m["edges_direct"]} direct + {m["edges_twohop"]} two-hop edges shown.</figcaption></figure>')
+        m = json.loads(f.with_suffix(".json").read_text()); jp = J / (f.stem + ".jpg")
+        if not jp.exists() or jp.stat().st_mtime < f.stat().st_mtime:
+            Image.open(f).convert("RGB").save(jp, quality=84, optimize=True)
+        pg.files[f"assets/grid_{f.stem}.jpg"] = str(jp)
+        out.append(f'<figure class="grid"><a href="assets/grid_{f.stem}.jpg" target="_blank"><img src="assets/grid_{f.stem}.jpg" alt="graph grid {escape(m["ctx"])}" loading="lazy"></a><figcaption>{escape(m["tool"][4:])} · {escape(m["asset"][:34])} · fixture {escape(m["fixture"])} — {m["n_selected"]} of {m["n_entries"]} archived states, {m["edges_direct"]} direct + {m["edges_twohop"]} two-hop edges shown.</figcaption></figure>')
     return '<div class="gallery">' + "".join(out) + "</div>" if out else '<p class="muted">Grid figures: not rendered.</p>'
 
 
@@ -48,10 +52,10 @@ def build():
     add("<h2>Answers</h2>" + paras(section_md(RP, "1.")))
     add("<h2>Closure, limitations, next steps</h2>" + paras(section_md(RP, "3.")))
     add("<h2>How play explores: five chronological documentaries (1.0×)</h2><p>Each clip replays the recorded play of one tool–object–fixture context from the collector's own branch shards: the percentage of the charged budget played, every reset as a labelled pause naming the reset target and the reason (new root family, local continuation, global archive reset, model-error bucket), the growing contact graph in the inset, and the last eight distinct visited object configurations as thin wireframes. No frame is staged; branches without a stored shard appear as labelled time jumps.</p>")
-    docs_all = sorted((VD / "play").glob("E_*.mp4")); docs_pub = [f for f in docs_all if f.stem in ("E_T2-O10-step-g0", "E_T4-O2-block-g0", "E_T5-O7-none-g0")]
+    docs_all = sorted((VD / "play").glob("E_*.mp4")); docs_pub = [f for f in docs_all if f.stem in ("E_T2-O10-step-g0", "E_T4-O2-block-g0")]
     for f in docs_pub:
         m = json.loads(f.with_suffix(".json").read_text()); add(vid(pg, f, f"play_{f.stem}", f"{escape(m['tool'][4:])} · {escape(m['asset'][:30])} · fixture {escape(m['fixture'])}: {m['played_ticks']:,} of {m['total_ticks']:,} charged ticks shown, {m['counts']['face']} settled face changes, {m['counts']['resets']} resets, {m['counts']['roots']} roots."))
-    add(f'<p class="muted">Three of the five documentaries are published here because of the page size limit (256 MB per version); the other two ({", ".join(escape(f.stem[2:]) for f in docs_all if f not in docs_pub)}) and the full-resolution copies of all five are in interesting_results/308/videos/play/.</p>')
+    add(f'<p class="muted">Two of the five documentaries are published here because of the page size limit (256 MB per version); the other three ({", ".join(escape(f.stem[2:]) for f in docs_all if f not in docs_pub)}) and the full-resolution copies of all five are in interesting_results/308/videos/play/.</p>')
     add("<h2>What the graphs contain: 100 representative configurations per context</h2><p>For each of 20 contexts, 100 archived simulator states chosen as k-means medoids of a state descriptor (roots forced in), laid out so that similar configurations are neighbours; red frames mark roots and reset targets, dashed lines the executed primitive edges between shown states. Every tile is a restored recorded state.</p>" + grid_gallery(pg))
     add("<h2>Collection: five collector arms at matched budget</h2>" + paras(section_md(RM, "3b.")) + tables(section_md(RM, "3b.")) + paras(section_md(RM, "3c.")) + tables(section_md(RM, "3c.")))
     add("<h2>Primitive repeatability (Gate A)</h2>" + paras(section_md(RM, "2.")) + tables(section_md(RM, "2.")))
