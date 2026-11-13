@@ -435,6 +435,6 @@
    "chunk": 80,
    "oracle": true
   },
-  "desc": "PRIVILEGED DIAGNOSTIC (not deployable; added 2026-11-13 23:0x, RESULTS \u00a75.14): ours38b_s with the route ranking (L2 depth-2 shortlist + L1 imagination) replaced by simulator rollout of every proposal in the same route pool from the saved state with the same executor; gate as ours38b_s (margin 10 against MPC36's predicted error; sigma = 0). Upper bound on what better route ranking alone could add; face-change trials of the development third only."
+  "desc": "PRIVILEGED DIAGNOSTIC (not deployable; added 2026-11-13 22:59, RESULTS \u00a75.14): ours38b_s with the route ranking (L2 depth-2 shortlist + L1 imagination) replaced by simulator rollout of every proposal in the same route pool from the saved state with the same executor; gate as ours38b_s (margin 10 against MPC36's predicted error; sigma = 0). Upper bound on what better route ranking alone could add; face-change trials of the development third only."
  }
 }

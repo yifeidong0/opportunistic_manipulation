@@ -126,3 +126,7 @@
 - 22:51 watcher bogwgn41c: ours36 and ours38b_s seed 1 at 360 / 360 each; cmp38 (dev_s1) and seeds38 written (cmp_ours36_ours38b_s_dev360_s1.json, seeds_ours36_ours38b_s.json). Per-controller seed-to-seed outcome changes 51 (ours36) and 38 (ours38b_s) of 360. Exploratory object-loss count 78 vs 59 (sign p 0.038, not pre-registered).
 - hyb38 seed 1: 86 / 360 at 22:51 (q38_s1 continues; watcher b5et2irps).
 - Decision: keep — the tie is confirmed on a second seed; no new controller run is justified on the development third. Gate D still awaits the user.
+## 2026-11-13 22:59 — route attribution (RESULTS §5.13, exploratory) and diagnostic D1 launched
+- scripts/v38/routes38.py: 74–79 % of executed hybrid routes are slides; a pivot that tipped ≥ 30° appears in ≤ 4 of 30–34 face successes per run; the gate keeps routes off in 53–63 of 121 face trials; the permissive gate is already known to lower face success (§5.10–5.11).
+- D1 pre-registered in PLAN_38.md (hypothesis, metric, decision rule) before any run; plan_routes_oracle added to mpc38.py (default off; files replaced atomically after a compile check; running hyb38 seed-1 jobs use the unchanged default path); controller hyb38b_orc in CONTROLLERS_38.json; jobs/p38_dev_orcroute.txt (41 jobs). Launched q38_orc with 1 worker (10 + 1 = 11 CPU workers), 22:59.
+
