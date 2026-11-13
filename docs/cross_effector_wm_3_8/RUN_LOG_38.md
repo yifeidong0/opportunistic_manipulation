@@ -5,7 +5,7 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 16.2 h (21:15–17:55; the idle 17:19–17:47 not counted) | counted only while the session is working (waits on queues not counted) |
+| active orchestration/experiment time | 17.2 h (21:15–19:00; the idle 17:19–17:47 not counted) | counted only while the session is working (waits on queues not counted) |
 | CPU-worker hours | ≈ 120 (play 51 incl. Ep2 18; dev evaluations ≈ 56 incl. three 360-trial expansions; probes, oracle, factorial 5; renders 9) | sum over guarded workers, from unit logs |
 | GPU-hours | 8.5 (… + L1 fullEp2 60 min, L2 fullEp2 20 min; local-feature L1 running) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
@@ -109,4 +109,9 @@
 - 17:48 launched q38_dev_38bs: ours38b_s / ours38b_all_s = promoted hybrid gate + wm38b models, all 360 dev trials, prefix first (240 jobs, 8 workers; ≈ 21 worker-h).
 - 17:50 found the tick-model split mismatch (per shard file vs per root; §4.9). Added train38_l1 --holdout-seg (flag-gated skip in train28.Data, default unchanged; tested: drops exactly the segment-validation roots and the 4 held-out contexts). Launched p38_l1ho (GPU, 10 G).
 - 17:53 launched q38_vidhyb (36-row same-trial video ours36 / ours38_r5 / hyb38, 2,048 s at 1.0×, 1 worker).
+## 2026-11-13 19:00 — matched-gate wm38b prefix: ours38b_s 45 / 72, ours38b_all_s 43 / 72 (ours36 44, hyb38 41; RESULTS §5.11b); videos done
+- cmp38hyb (36 rows, 2,047.5 s) and mos38hyb (3 × 3, 81 episodes, 420.5 s) rendered, QA'd (white separators, success freeze, FAILURE at tick 600, orientation-free goals without ghost) and copied to interesting_results/308.
+- 18:57 launched q38_ov: 2 × 3 overview of hyb38 (clean vs contact-annotated, 6 slots, 256 s, 2 workers).
+- p38_l1ho: training finished; imagination 800 / 3,058 rows at 18:48.
+- q38_dev_38bs: 222 / 720 records at 18:48.
 

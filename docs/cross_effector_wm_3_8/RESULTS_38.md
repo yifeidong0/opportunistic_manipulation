@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 17:55 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 19:00 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -492,6 +492,16 @@ Both controllers were configured at 11:30, before the gate result of §5.10 was 
 | ours38b_all (wm38b-all; permissive gate) | 37 | 4 | 19 | 7 | +2.8 pp (3 / 5, p 0.73) | −5.6 pp (9 / 5, p 0.42) |
 
 Reading: under the same permissive gate the new models are +2 to +3 successes over the previous models (not significant); the gate costs more than the models gain. The question the user asked — the promoted hybrid with wm38b — is run with the matched strict gate as ours38b_s / ours38b_all_s on all 360 development trials (q38_dev_38bs, prefix first; PENDING).
+
+### 5.11b ours38b with the matched (strict) route gate — 72-trial prefix (FINAL for the prefix; cmp_{ours36,hyb38,ours38_r5}_ours38b{,_all}_s_prefix72.json; the full 360 is running)
+Same planner and gate as the promoted hybrid (margin 10, σ ≤ 0.6); only the tick and macro models change. Reference on the same 72 trials: ours36 44 (face 9, yaw 21, lost 9), hyb38 41 (8, 19, 11), ours38_r5 39 (5, 20, 7).
+
+| controller | success / 72 | face / 29 | yaw / 29 | lost | − ours36 (pp; disc., p) | − hyb38 | − ours38_r5 |
+|---|---|---|---|---|---|---|---|
+| ours38b_s — hybrid + wm38b (F only) | 45 | 8 | 23 | 7 | +1.4 (4 / 5, p 1.00) | +5.6 (4 / 8, p 0.39) | +8.3 (4 / 10, p 0.18) |
+| ours38b_all_s — hybrid + wm38b-all (all + F) | 43 | 9 | 20 | 7 | -1.4 (6 / 5, p 1.00) | +2.8 (6 / 8, p 0.79) | +5.6 (3 / 7, p 0.34) |
+
+Reading (prefix only, low power): with the matched gate the wm38b models put the hybrid level with ours36 on the prefix (45 and 43 vs 44) and above the previous-model hybrid (+4 and +2 trials, p 0.39 / 0.79); the gain is on yaw tasks (23 vs 19 of 29), not face changes (8–9 of 29, as ours36). These are the first Phase 3.8 controllers at the ours36 level on the prefix; the paired 360-trial comparison decides (§5.11c, PENDING).
 
 ## 6. Extrinsic dexterity: bare closed gripper × fixture on paired starts (FACTORIAL38, FINAL; results/phase_3_8/eval/factorial; inner controller = frozen ours36 as in FACTORIAL36)
 The 55 fixture trials of the 72-trial dev prefix, each under four conditions on identical starts and goals: tool + fixture (the ours36 dev record), tool + no fixture, bare gripper + fixture, bare gripper + no fixture (55 complete quartets).
