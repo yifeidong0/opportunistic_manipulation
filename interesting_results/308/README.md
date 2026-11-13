@@ -1,4 +1,4 @@
-# Phase 3.8 artifact index (updated 2026-11-13 20:47 CET; pages published: main https://claude.ai/artifact/J2KtTQKHiYzZVdW2b545Ve v5, companion https://claude.ai/artifact/UM95kFXwCV486K8acctTwd v5)
+# Phase 3.8 artifact index (updated 2026-11-14 00:30 CET; pages published: main https://claude.ai/artifact/J2KtTQKHiYzZVdW2b545Ve v6 (00:30, text and tables only; videos unchanged since v5), companion https://claude.ai/artifact/UM95kFXwCV486K8acctTwd v5)
 
 Phase 3.8 = closed-loop pivot primitives (v38), diverse validated roots, two linked play graphs (five collector arms), geometry-conditioned L1/L2 and a hierarchical MPC, on the fresh FULL38 benchmark (SMOKE38_DEV one third / LOCKED38 two thirds). Authoritative documents: docs/cross_effector_wm_3_8/ (PLAN, METHOD, RESULTS, FAILURES, RUN_LOG, HANDOFF).
 

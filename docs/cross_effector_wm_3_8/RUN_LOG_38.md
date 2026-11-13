@@ -5,11 +5,11 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 19.6 h (21:15–23:53; not counted: the idle 17:19–17:47 and the queue waits 20:47–22:30 and 23:05–23:51) | counted only while the session is working (waits on queues not counted) |
+| active orchestration/experiment time | 19.7 h by 00:30 (summed per ledger entry since 21:15; excluded: the idle 17:19–17:47, the queue waits 20:47–22:30, 23:05–23:51 and 23:56–00:27, and the earlier queue waits excluded in the entries) | counted only while the session is working (waits on queues not counted) |
 | CPU-worker hours | ≈ 145 (seed-1 replicate ≈ 21 worker-h so far; play 51 incl. Ep2 18; dev evaluations ≈ 56 incl. three 360-trial expansions; probes, oracle, factorial 5; renders 9) | sum over guarded workers, from unit logs |
 | GPU-hours | 8.5 (… + L1 fullEp2 60 min, L2 fullEp2 20 min; local-feature L1 running) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
-| minimum active effort (20 h) reached | no (19.6 h at 23:53; D1 analysis and the page update continue) | |
+| minimum active effort (20 h) reached | no (19.7 h at 00:30; the follow-up diagnostic D2 continues) | |
 
 ## Runtime and model (instructions §0, "coding-model fallback")
 - Session model: claude-fable-5-1 ("Fable 5.1"), effort medium (set by the user with /effort before the phase started; ~/.claude/settings.json: model "fable", modelSettings fable effort medium, claude-opus-5-5 effort xhigh). Claude Code 2.1.318.
@@ -133,4 +133,8 @@
 - 23:51 q38_s1 drained; watcher b5et2irps wrote cmp_hyb38_ours38b_s_dev360_s1.json, cmp_ours36_hyb38_dev360_s1.json, seeds_hyb38_ours38b_s.json, seeds_ours36_hyb38.json. Two seeds: ours38b_s − hyb38 +2.5 pp [−0.3, +5.3] (p 0.081); hyb38 − ours36 −1.5 pp [−3.9, +0.8] (p 0.26).
 - 23:51 q38_orc stopped and relaunched as q38_orc2 with 10 workers on the same job file (running units adopted; finished jobs skipped from the .done file); D1 34 / 121 records at 23:51.
 - Decision: keep; the seed-0 ordering ours36 > hyb38 is not stable across seeds; no controller beats ours36. Page republish waits for D1 (no publishing while units run).
+## 2026-11-14 00:30 — D1 FINAL (RESULTS §5.14): privileged route ranking inside the hybrid 48 / 121 face trials vs ours38b_s 32 (p 0.002), ours36 34 (p 0.016); main page v6
+- 00:27 q38_orc2 drained (121 / 121; ≈ 5.6 worker-h). Pre-registered rule (≥ +10) met: +16. Valid-under-both check +12 (p 0.012). Pivot/seat routes executed 140 vs 50; present in 36 / 48 face successes (ours38b_s 6 / 32). No sign of state-restore disturbance (drift before first contact 7 vs 10).
+- REPORT answer 11, closure (v), limitations (two seeds), next step (2) rewritten; page headline text; main page republished 00:30 as v6 (html only; file listing verified: 43 files). No unit ran during publishing.
+- Decision: keep D1 as the located bottleneck. Next: D2 — log learned and simulated scores of the same candidates at the same states to find which ranking stage (L2 shortlist, L1 re-ranking, gate) drops the decisive pivots.
 
