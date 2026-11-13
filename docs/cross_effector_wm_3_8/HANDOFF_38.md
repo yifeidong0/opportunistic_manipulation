@@ -1,8 +1,8 @@
 # Phase 3.8 — Handoff (read first after a context loss or model switch)
 
-Updated: 2026-11-13 22:55 CET. Status: **seed-1 replicate of ours36 vs ours38b_s FINAL (RESULTS §5.12: 236 vs 243, pooled +1.0 pp [−1.7, +3.8] — level); hyb38 seed 1 still running in q38_s1; pages published (seed 0 only so far).**
+Updated: 2026-11-13 22:53 CET. Status: **seed-1 replicate of ours36 vs ours38b_s FINAL (RESULTS §5.12: 236 vs 243, pooled +1.0 pp [−1.7, +3.8] — level); hyb38 seed 1 still running in q38_s1; pages published (seed 0 only so far).**
 
-## State (22:55; ledger in RUN_LOG_38.md; started 2026-11-12 21:15)
+## State (22:53; ledger in RUN_LOG_38.md; started 2026-11-12 21:15)
 - Seed 1 (22:51): ours36 236 / 360, ours38b_s 243 / 360 (21 / 28 discordant, p 0.392); two-seed pooled +1.0 pp [−1.7, +3.8], face 66 vs 66 trial-seeds; RESULTS §5.12 and REPORT answer 10 updated. Exploratory: object losses 78 vs 59 over both seeds (sign p 0.038).
 - Results final on seed 0: RESULTS §5.9 (hierarchy 214, flat 210), §5.10b (hyb38 231 = promoted ours38), §5.10c (hyb38_w36 229), §5.11c (ours38b_s 243 = ours36 243; ours38b_all_s 239), §4.9 Gate B audit closed (verdict unchanged), §4.8 wm38b models, §3d fixture-leaning play. REPORT_38.md answers 1–10 and §3 closure written.
 - Pages PUBLISHED 20:44: main https://claude.ai/artifact/J2KtTQKHiYzZVdW2b545Ve (v5, 253.9 MB: key table, mosaic, 2×3 overview, cmp38hyb, cmp38b, WM video, one documentary, all tables) and companion https://claude.ai/artifact/UM95kFXwCV486K8acctTwd (v5, 209.4 MB: 20 grids, three documentaries). URLs in ARTIFACT_URLS_38.json. Fifth documentary (E_T5-O7-none-g0) only in interesting_results/308 (size limit).
