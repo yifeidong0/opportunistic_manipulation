@@ -20,7 +20,7 @@ def main():
         R = {}
         for f in cd.glob("*.json"):
             r = json.loads(f.read_text()); R[r["id"]] = r
-        for name, ids in (("prefix72", PREFIX), ("dev360", DEV)) if cd.name == "ours36" else (("prefix72", PREFIX),) if cd.name not in ("orc38", "orc38_log") else (("face29", sorted(FACE)),):
+        for name, ids in (("face29", sorted(FACE)),) if cd.name in ("orc38", "orc38_log") else ((("prefix72", PREFIX), ("dev360", DEV)) if all(i in R for i in DEV) else (("prefix72", PREFIX),)):
             have = [R[i] for i in ids if i in R]
             if not have:
                 continue
