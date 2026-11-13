@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 23:52 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-14 00:28 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -640,6 +640,33 @@ Reading:
 - The trials ours38b_s wins against ours36 mostly involved a route (15 of 21 on seed 0, 23 of 28 on seed 1), but so did the trials it loses (17 of 21; 20 of 21). The data do not attribute the net effect to the routes.
 
 Implication for the next phase: opening the gate does not help — the permissive gate (margin 0, σ ≤ 1.5) executed 68 % of route plans and lowered face successes on the prefix (4–5 vs 8–9 of 29; §5.10, §5.11). The face-change ceiling is the quality of the pivot routes at control time (rarely chosen, rarely decisive when run), not how often routes are allowed and not pivot coverage in play. The next decisive experiment is a privileged diagnostic inside the hybrid: rank the same route candidates by simulator rollout (oracle) on the development face trials. A large gain over the learned ranking locates the limit in ranking; no gain locates it in the pivot proposals or their execution.
+
+### 5.14 D1 — privileged route ranking inside the hybrid, 121 development face trials (FINAL, 121 / 121; pre-registered in PLAN_38.md D1 before any run; results/phase_3_8/eval/dev/hyb38b_orc; cmp_ours38b_s_hyb38b_orc_face121.json, cmp_ours36_hyb38b_orc_face121.json, routes38_face121.json; seed 0)
+hyb38b_orc = ours38b_s with one change: at each route plan, every proposal in the same route pool is executed in the simulator from the saved state with the same executor, and the candidate with the lowest measured terminal goal error (+ 30 × failure endpoint) is chosen. The gate is unchanged (margin 10 against MPC36's predicted error; the spread term is 0). **PRIVILEGED** — it uses exact simulator outcomes and is not deployable. It is an upper bound on what better route ranking alone could add with the same proposals, executor, anchor and gate.
+
+| face-change trials (n = 121) | ours36 | ours38b_s | hyb38b_orc (oracle routes) | oracle − ours38b_s (pp; disc. ours38b_s-only / oracle-only, p) | oracle − ours36 (pp; disc., p) |
+|---|---|---|---|---|---|
+| all face trials, seed 0 (paired) | 34 | 32 | **48** | +13.2 (4 / 20, p 0.002) | +11.6 (8 / 22, p 0.016) |
+| reorientation/face (63) | 18 | 19 | **23** | +6.3 (4 / 8, p 0.388) | +7.9 (4 / 9, p 0.267) |
+| repose/face (58) | 16 | 13 | **25** | +20.7 (0 / 12, p < 0.001) | +15.5 (4 / 13, p 0.049) |
+| valid under both records (seed 0) | 27 / 99 | 28 / 99 | **40 / 99; 39 / 99 vs ours36** | +12 (4 / 16, p 0.012) | +12 (6 / 18, p 0.023) |
+| seed 1 references (not paired by seed) | 32 | 34 | — | — | — |
+
+Validity: invalid starts (pre-registered rule: unsettled, drift before first contact, or a start within 1.5 tolerances of the goal) are 16 / 121 for the oracle, 19 for ours38b_s and 18 for ours36, mostly starts within 7.5 cm of the goal position. Drift before first contact 7 vs 10 (ours38b_s): no sign that the oracle's state restore disturbs the object. Objects lost 21 vs 27 (ours38b_s).
+
+What changed in route use (same 121 trials, seed 0):
+
+| | ours38b_s | hyb38b_orc |
+|---|---|---|
+| route plans / executed | 1,543 / 165 (11 %) | 1,475 / 382 (26 %) |
+| executed tpivot / seat / hpivot / slide / poke | 47 / 2 / 1 / 103 / 12 | 112 / 17 / 11 / 183 / 59 |
+| face successes with a pivot or seat route | 6 of 32 | 36 of 48 |
+| face successes with a pivot that tipped the object ≥ 30° | 2 of 32 | 18 of 48 |
+| trials with no route at all (successes) | 53 (6) | 25 (1) |
+
+Cost: 5.2 s median per oracle route plan (8–16 simulated candidates); 167 s median wall time per trial.
+
+**Decision (pre-registered rule: ≥ +10 face successes over ours38b_s → the learned route ranking is a material bottleneck):** met, +16 (p 0.002). The route pool already contains decisive pivots and seats; with exact outcomes the hybrid chooses them about three times as often and solves 48 of 121 face trials, against 32–34 for every learned controller on either seed. The learned ranking (L2 depth-2 shortlist, L1 imagination, uncertainty gate) is what loses them. This agrees with §5.2, where privileged ranking of the pure v38 pool reached 12 / 29 prefix face trials against 9 for ours36. Limits: privileged and deterministic re-execution (the oracle knows the outcome of the exact route it then runs); one seed; development trials whose triples were played; face trials only (yaw and reposition were not run, because the routes rarely matter there, §5.13). Next: a route ranker trained on simulator-labelled candidate sets from play states (listwise, same pool, no development-trial labels), evaluated on these 121 face trials against ours38b_s and this oracle bound.
 
 ## 6. Extrinsic dexterity: bare closed gripper × fixture on paired starts (FACTORIAL38, FINAL; results/phase_3_8/eval/factorial; inner controller = frozen ours36 as in FACTORIAL36)
 The 55 fixture trials of the 72-trial dev prefix, each under four conditions on identical starts and goals: tool + fixture (the ours36 dev record), tool + no fixture, bare gripper + fixture, bare gripper + no fixture (55 complete quartets).
