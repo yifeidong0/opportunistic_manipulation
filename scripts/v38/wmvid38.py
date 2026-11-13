@@ -27,7 +27,7 @@ from opportunistic_play.phase38.prims38 import u_vec
 from opportunistic_play.planning.eval28 import object_spec
 from opportunistic_play.planning.mpc38 import Planner38
 
-CAT = P36.CAT; PW, PH, SB = 560, 420, 230; FPS = 30; HOLD = 3; N_MEM = 5
+CAT = P36.CAT; PW, PH, SB = 560, 420, 320; FPS = 30; HOLD = 3; N_MEM = 5
 SPLIT = json.load(open(os.environ.get("OPLAY_SPLIT", "docs/cross_object_2_8b/SPLIT_V3.json")))
 
 
