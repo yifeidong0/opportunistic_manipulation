@@ -23,7 +23,7 @@ from opportunistic_play.phase38.prims38 import PRIMS38_SHA, Prim38, propose, ste
 
 PI = PAIR_IDX
 QUOTA = dict(tpivot=6, hpivot=4, seat=3, poke=3, slide=4)
-DEFAULT = dict(w_time=0.1, w_risk=1.0, w_spread=0.3, w_l1=1.0, w_l2=1.0, n_first=6, n_second=4, variants=2, H=160, max_cands=24, tol_hold=0.8)
+DEFAULT = dict(w_time=0.1, w_risk=1.0, w_spread=0.3, w_l1=1.0, w_l2=1.0, n_first=6, n_second=4, variants=2, H=160, max_cands=24, tol_hold=0.8, w_edge=0.0, edge_margin=0.08)
 
 
 def _unit(v):
@@ -60,7 +60,13 @@ class Planner38:
         return d_fall, d_pos, com, Rc
 
     def _err(self, com, Rc):
-        eR, ep = self.goal.errors(com, Rc); return float(eR / max(self.goal.tol_deg, 1e-3) * self.goal.mask_R + ep / max(self.goal.tol_m, 1e-3) * self.goal.mask_p)
+        eR, ep = self.goal.errors(com, Rc); return float(eR / max(self.goal.tol_deg, 1e-3) * self.goal.mask_R + ep / max(self.goal.tol_m, 1e-3) * self.goal.mask_p) + self._edge(com)
+
+    def _edge(self, com):
+        """Physical workspace risk (as MPC36's scene-edge term, applied to the predicted object position): penalty when the predicted COM lies within edge_margin of the object-loss boundary (|x|, |y| = 0.42 m)."""
+        if self.c["w_edge"] <= 0.0:
+            return 0.0
+        d = 0.42 - float(np.max(np.abs(np.asarray(com, float)[:2]))); return self.c["w_edge"] * max(0.0, (self.c["edge_margin"] - d) / self.c["edge_margin"])
 
     # ------------------------------------------------------------------ proposals with a per-family quota
     def _proposals(self, m):

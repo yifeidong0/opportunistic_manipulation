@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 01:05 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 01:35 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -153,3 +153,25 @@ Same definitions as §3 (rare = macro edges seen ≤ 2 times in the pooled data 
 Reading (coverage, FINAL): at 32 contexts every pilot direction holds and sharpens. The coupled collector E visits more fine nodes than ordinary-root uniform play in 32 / 32 contexts, produces +1.07 distinct macro edges, +1.37 settled face changes, +0.44 completed pivots and +0.26 rare transitions per 1,000 ticks (all p ≤ 0.0005). Root diversity alone (A → B) adds fine nodes (28 / 4), macro edges and face changes (p ≤ 0.02) but no pivots or rare transitions. Against fine-graph-only global resets (D → E) the coupling adds macro edges (+0.68, p 0.0001), face changes (+0.73, p 0.0003), pivots (+0.31, p 0.005) and rare transitions (+0.20, p 0.006); against local continuation (C → E) +0.56 macro edges (p 0.001), +0.42 face changes (p 0.02), +0.20 rare (p 0.006). Costs of E: restore validity 0.85 (476 invalid restores of transient/handoff states fall back to the root) and 3.5 % of the budget in root/restore validation (others 1.8–2.0 %). Objects lost per arm: A 299 … E 193 (diverse roots and contact-preserving continuation lose fewer objects). H2 (root diversity) and H3 (coupled > fine-only) are supported on the coverage metrics; the primary prediction metric follows in §4.4.
 
 Segments (seg38_full): 44,568 rows (train 30,813 / val 8,032 root-disjoint / unseen-combination contexts 5,723); per arm A 8,893 / B 8,765 / C 9,128 / D 9,027 / E 8,755; face-change rows A 748 / B 873 / C 1,159 / D 992 / E 1,332.
+
+## 5. Gate C — development prefix (72 stratified SMOKE38_DEV trials, PREFIX72_dev_ids.txt; PARTIAL: flat38 round 1 complete, ours38 25 / 72 running, ours36 235 / 360 on the whole dev set)
+Round 0 of flat38 (push directions without the yaw term) scored 27 / 72 against ours36 44 / 72 (−23.6 pp, p < 0.001; records results/phase_3_8/eval/dev_v0, RUN_LOG 00:35) and was replaced. Round 1 (yaw-torque pushes; L1 = l1_pilot, executor v38):
+
+| stratum | n | ours36 | flat38 r1 | Δ pp | ours36-only / flat38-only | p | lost ours36 / flat38 |
+|---|---|---|---|---|---|---|---|
+| ALL | 72 | 44 | 35 | -12.5 | 11 / 2 | 0.022 | 9 / 13 |
+| reorientation/face | 15 | 5 | 2 | -20.0 | 3 / 0 | 0.250 | 4 / 4 |
+| repose/face | 14 | 4 | 0 | -28.6 | 4 / 0 | 0.125 | 2 / 7 |
+| face strata | 29 | 9 | 2 | -24.1 | 7 / 0 | 0.016 | 6 / 11 |
+| reorientation/yaw | 15 | 13 | 13 | +0.0 | 1 / 1 | 1.000 | 1 / 0 |
+| repose/yaw | 14 | 8 | 7 | -7.1 | 2 / 1 | 1.000 | 2 / 2 |
+| reposition/None | 14 | 14 | 13 | -7.1 | 1 / 0 | 1.000 | 0 / 0 |
+| fixture none | 17 | 7 | 7 | +0.0 | 1 / 1 | 1.000 | 3 / 3 |
+| fixture low_step | 14 | 9 | 8 | -7.1 | 1 / 0 | 1.000 | 1 / 2 |
+| fixture low_wall | 24 | 16 | 10 | -25.0 | 6 / 0 | 0.031 | 2 / 4 |
+| fixture low_block | 13 | 10 | 9 | -7.7 | 2 / 1 | 1.000 | 2 / 1 |
+| fixture low_rail | 4 | 2 | 1 | -25.0 | 1 / 0 | 1.000 | 1 / 3 |
+| target test | 34 | 23 | 20 | -8.8 | 5 / 2 | 0.453 | 3 / 3 |
+| tool test | 32 | 20 | 17 | -9.4 | 4 / 1 | 0.375 | 2 / 6 |
+
+Reading (PARTIAL): the matched flat v38 planner is level with the frozen controller on yaw (13 vs 13) and reposition tasks and loses on the face strata (2 vs 9 of 29) and by object loss (13 vs 9); overall −12.5 pp (p 0.022). Mean planning time 5.4 s per decision, ≈ 10 primitives per trial. ours38 (L2 depth-2 + L1) is level with flat38 on the first 25 common trials (11 vs 12). The face deficit is the development target of the next round (RUN_LOG 01:35 diagnosis).

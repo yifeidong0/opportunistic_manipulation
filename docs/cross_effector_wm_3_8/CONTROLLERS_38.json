@@ -79,5 +79,50 @@
   },
   "planner": {},
   "desc": "Contact-sequence search with L1-38 closed-loop imagination over two primitives (same route quotas and executor; no L2)"
+ },
+ "flat38_r2": {
+  "mode": "flat38",
+  "wm": "results/phase_3_8/models/l1_full",
+  "l2": null,
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "desc": "Matched flat L1 planner: v38 proposals + executor, L1-38 closed-loop imagination, single primitive \u2014 round 2: L1-38 trained on the full round, workspace-edge risk on the predicted object position"
+ },
+ "ours38_r2": {
+  "mode": "ours38",
+  "wm": "results/phase_3_8/models/l1_full",
+  "l2": "full_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "desc": "Hierarchy: L2-38 (Huber, face-balanced, pilot data) depth-2 route search (particles per member) + L1-38 refinement + v38 executor \u2014 round 2: L1-38 trained on the full round, workspace-edge risk on the predicted object position"
+ },
+ "l1seq38_r2": {
+  "mode": "longflat38",
+  "wm": "results/phase_3_8/models/l1_full",
+  "l2": null,
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "desc": "Contact-sequence search with L1-38 closed-loop imagination over two primitives (same route quotas and executor; no L2) \u2014 round 2: L1-38 trained on the full round, workspace-edge risk on the predicted object position"
  }
 }
