@@ -1,1 +1,1 @@
-{"n_entries": 156, "n_selected": 100, "edges_direct": 68, "edges_twohop": 22, "size": [5286, 4076], "ctx": "T17-O13-step-g0", "arm": "E", "tool": "ycb:033_spatula", "asset": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count", "fixture": "step"}
+{"n_entries": 304, "n_selected": 100, "edges_direct": 59, "edges_twohop": 16, "size": [5286, 4076], "ctx": "T17-O13-step-g0", "arm": "E", "tool": "ycb:033_spatula", "asset": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count", "fixture": "step"}

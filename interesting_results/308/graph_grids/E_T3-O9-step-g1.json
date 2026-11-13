@@ -1,1 +1,1 @@
-{"n_entries": 192, "n_selected": 100, "edges_direct": 47, "edges_twohop": 10, "size": [5286, 4076], "ctx": "T3-O9-step-g1", "arm": "E", "tool": "ycb:013_apple", "asset": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor", "fixture": "step"}
+{"n_entries": 365, "n_selected": 100, "edges_direct": 18, "edges_twohop": 11, "size": [5286, 4076], "ctx": "T3-O9-step-g1", "arm": "E", "tool": "ycb:013_apple", "asset": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor", "fixture": "step"}
