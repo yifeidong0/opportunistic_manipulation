@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 05:40 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 06:50 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -325,6 +325,34 @@ flat38_r4 = flat38_r2 with L1 = l1_fullEp; ours38_r4 = ours38_r2 with L1 = l1_fu
 | tool test | 32 | 20 | 18 | 17 | 19 | -3.1 (3/2, p 1.00) | +6.2 (2/4, p 0.69) | -3.1 (3/2, p 1.000) | 2 / 1 / 2 |
 
 Reading: instance coverage of play moves the needle on the face strata for the first time (flat 3 → 6 / 29, hierarchy 4 → 5; objects lost 10 → 5 and 6 → 3) and the hierarchy reaches 40 / 72 — within noise of the frozen controller overall (−5.6 pp, 9 / 5 discordant, p 0.42) with one third of its object losses — but the Gate C targets (+15 pp face over flat, +10 pp face over ours36, +5 pp overall over flat) are still not met: face strata 5–6 vs 9 (ours36) vs 12 (oracle). Expansion of flat38_r4 and ours38_r4 to the remaining 288 development trials launched 05:40 (q38_dev_r4full) for the complete development-third table; the 288 contain triples that were not played in Ep (reported separately).
+
+### 5.8 Round 4 on the whole development third (FINAL; 360 / 360 records per arm; results/phase_3_8/analysis/cmp_*_dev360.json; family P0 = {ours38 vs flat38 all, ours38 vs flat38 face, ours38 vs ours36 face})
+| stratum | n | ours36 | flat38 r4 | ours38 r4 | flat − ours36 (pp; disc., p) | ours38 − ours36 | ours38 − flat38 | lost ours36 / flat / ours38 |
+|---|---|---|---|---|---|---|---|---|
+| ALL | 360 | 243 | 203 | 211 | -11.1 (51/11, p 0.000) | -8.9 (46/14, p 0.000) | +2.2 (20/28, p 0.312) | 36 / 27 / 33 |
+| reorientation/face | 63 | 18 | 8 | 8 | -15.9 (12/2, p 0.013) | -15.9 (11/1, p 0.006) | +0.0 (4/4, p 1.000) | 18 / 13 / 13 |
+| repose/face | 58 | 16 | 11 | 8 | -8.6 (8/3, p 0.227) | -13.8 (10/2, p 0.039) | -5.2 (4/1, p 0.375) | 9 / 9 / 16 |
+| face strata | 121 | 34 | 19 | 16 | -12.4 (20/5, p 0.004) | -14.9 (21/3, p 0.000) | -2.5 (8/5, p 0.581) | 27 / 22 / 29 |
+| reorientation/yaw | 57 | 50 | 43 | 46 | -12.3 (9/2, p 0.065) | -7.0 (7/3, p 0.344) | +5.3 (4/7, p 0.549) | 3 / 0 / 2 |
+| repose/yaw | 62 | 43 | 29 | 34 | -22.6 (17/3, p 0.003) | -14.5 (16/7, p 0.093) | +8.1 (7/12, p 0.359) | 4 / 5 / 2 |
+| reposition/None | 120 | 116 | 112 | 115 | -3.3 (5/1, p 0.219) | -0.8 (2/1, p 1.000) | +2.5 (1/4, p 0.375) | 2 / 0 / 0 |
+| fixture none | 120 | 80 | 65 | 70 | -12.5 (17/2, p 0.001) | -8.3 (14/4, p 0.031) | +4.2 (4/9, p 0.267) | 15 / 9 / 13 |
+| fixture low_step | 69 | 47 | 44 | 40 | -4.3 (5/2, p 0.453) | -10.1 (7/0, p 0.016) | -5.8 (7/3, p 0.344) | 5 / 5 / 5 |
+| fixture low_wall | 94 | 63 | 49 | 56 | -14.9 (17/3, p 0.003) | -7.4 (14/7, p 0.189) | +7.4 (5/12, p 0.143) | 8 / 6 / 4 |
+| fixture low_block | 47 | 32 | 28 | 28 | -8.5 (8/4, p 0.388) | -8.5 (7/3, p 0.344) | +0.0 (4/4, p 1.000) | 5 / 4 / 5 |
+| fixture low_rail | 30 | 21 | 17 | 17 | -13.3 (4/0, p 0.125) | -13.3 (4/0, p 0.125) | +0.0 (0/0, p 1.000) | 3 / 3 / 6 |
+| height 2 mm | 65 | 55 | 46 | 52 | -13.8 (11/2, p 0.022) | -4.6 (7/4, p 0.549) | +9.2 (4/10, p 0.180) | 3 / 3 / 1 |
+| height 5 mm | 78 | 40 | 30 | 29 | -12.8 (10/0, p 0.002) | -14.1 (11/0, p 0.001) | -1.3 (4/3, p 1.000) | 10 / 10 / 12 |
+| height 8 mm | 52 | 44 | 39 | 39 | -9.6 (7/2, p 0.180) | -9.6 (8/3, p 0.227) | +0.0 (3/3, p 1.000) | 2 / 2 / 1 |
+| height 10 mm | 45 | 24 | 23 | 21 | -2.2 (6/5, p 1.000) | -6.7 (6/3, p 0.508) | -4.4 (5/3, p 0.727) | 6 / 3 / 6 |
+| target train | 180 | 120 | 102 | 102 | -10.0 (24/6, p 0.001) | -10.0 (22/4, p 0.001) | +0.0 (10/10, p 1.000) | 22 / 9 / 13 |
+| target test | 180 | 123 | 101 | 109 | -12.2 (27/5, p 0.000) | -7.8 (24/10, p 0.024) | +4.4 (10/18, p 0.185) | 14 / 18 / 20 |
+| tool train | 180 | 120 | 101 | 101 | -10.6 (23/4, p 0.000) | -10.6 (26/7, p 0.001) | +0.0 (10/10, p 1.000) | 18 / 13 / 15 |
+| tool test | 180 | 123 | 102 | 110 | -11.7 (28/7, p 0.001) | -7.2 (20/7, p 0.019) | +4.4 (10/18, p 0.185) | 18 / 14 / 18 |
+
+Instance-played prefix (72, triples played in Ep) vs the other 288 (triples not played): ours36 44 / 72 and 199 / 288; flat38_r4 37 and 166; ours38_r4 40 and 171. Planning time per decision: ours36 0.6 s, flat38 4.7 s, ours38 7.9 s; v38 arms ≈ 8 primitives per trial.
+
+Reading (Gate C, FINAL for round 4): on the complete development third the hierarchy reaches 211 / 360 = 58.6 % and the matched flat planner 203 / 360 = 56.4 % against 243 / 360 = 67.5 % for the frozen Phase 3.6 controller. Hierarchy − flat +2.2 pp (28 / 20 discordant, p 0.31; face strata −2.5 pp); hierarchy − ours36 −8.9 pp (p < 0.001; face strata 16 vs 34 / 121, p < 0.001). Holm over the P0 family: no positive contrast; the two negative contrasts against ours36 survive. The v38 stack is level with ours36 on reposition (115 vs 116 / 120) and loses on yaw (80 vs 93 / 119) and face changes (16 vs 34 / 121); the prefix advantage of round 4 (40 vs 44) did not transfer to the 288 trials whose tool–object–fixture triples were never played (171 vs 199). **Gate C is not met**; whether full instance coverage of the development third closes the gap is the round-5 question (Ep2 → retrain → flat38_r5 / ours38_r5 on all 360, running).
 
 ## 6. Extrinsic dexterity: bare closed gripper × fixture on paired starts (FACTORIAL38, FINAL; results/phase_3_8/eval/factorial; inner controller = frozen ours36 as in FACTORIAL36)
 The 55 fixture trials of the 72-trial dev prefix, each under four conditions on identical starts and goals: tool + fixture (the ours36 dev record), tool + no fixture, bare gripper + fixture, bare gripper + no fixture (55 complete quartets).

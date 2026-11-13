@@ -5,8 +5,8 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 7.9 h (21:15–05:40) | counted only while the session is working (waits on queues not counted) |
-| CPU-worker hours | ≈ 62 (Gate A 0.6; pilot 4.5; full round 16.5; E2 7; Ep 5; grid renders 1.3; documentary 5; WM + cmp38 videos 2; dev evaluations ≈ 16; oracle 1.5; factorial 2.5) | sum over guarded workers, from unit logs |
+| active orchestration/experiment time | 8.4 h (21:15–06:50) | counted only while the session is working (waits on queues not counted) |
+| CPU-worker hours | ≈ 82 (… dev evaluations ≈ 36 incl. the 360-trial expansions; Ep2 play running) | sum over guarded workers, from unit logs |
 | GPU-hours | 6.9 (… + L1 fullEp 50 min, L2 fullEp 15 min) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
 | minimum active effort (20 h) reached | no | |
@@ -85,3 +85,5 @@
 - FACTORIAL38 complete (RESULTS §6): no fixture effect with the tool or the bare gripper on 55 paired starts; bare gripper ≥ held tool, as in Phase 3.6.
 ## 2026-11-13 05:40 — round 4 (instance-coverage models): hierarchy 40 / 72, flat 37 / 72; expansion to the full development third
 - RESULTS §5.7: ours38_r4 40 vs ours36 44 (p 0.42; losses 3 vs 9), flat38_r4 37; face strata 5–6 / 29 (from 3–4). Gate C targets not met. Launched q38_dev_r4full: flat38_r4 + ours38_r4 on the remaining 288 dev trials (9 workers, ≈ 2 h) → complete 360-trial table against ours36.
+## 2026-11-13 06:50 — round 4 on the whole development third: Gate C not met
+- RESULTS §5.8: ours38_r4 211 / 360, flat38_r4 203, ours36 243; hierarchy vs flat +2.2 pp (p 0.31); vs ours36 −8.9 pp (p < 0.001); face strata 16 / 19 / 34 of 121. The prefix advantage did not transfer to unplayed triples. Round 5 (Ep2: play on the remaining 272 development triples, 23 / 272 done at 2 workers → 9 workers now that the evaluation queue is empty; then retrain and evaluate on 360) is the last planned experiment of the control line.
