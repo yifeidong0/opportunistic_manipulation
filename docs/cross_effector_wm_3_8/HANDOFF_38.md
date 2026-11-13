@@ -1,6 +1,6 @@
 # Phase 3.8 — Handoff (read first after a context loss or model switch)
 
-Updated: 2026-11-13 18:02 CET. Status: **pre-registered program closed (Gates A pass on count, B fail for L2, C fail, D not run); user amendments H7 (hybrid controller, promoted to ours38) and H8 (fixture-leaning play F → wm38b → ours38b) in their final evaluations; Gate B audit (tick-model split) running.**
+Updated: 2026-11-13 19:07 CET. Status: **pre-registered program closed (Gates A pass on count, B fail for L2, C fail, D not run); user amendments H7 (hybrid controller, promoted to ours38) and H8 (fixture-leaning play F → wm38b → ours38b) in their final evaluations; Gate B audit (tick-model split) running.**
 
 ## State (17:55, ≈ 16.2 h active of the ≥ 20 h program; started 2026-11-12 21:15)
 - Read REPORT_38.md §1 (answers 1–9), then RESULTS_38.md §5.9 (frozen-model control, 360 dev), §5.10–5.10c (hybrid, promoted), §3d / §4.8 / §5.11 (fixture-leaning play F and wm38b), §4.9 (Gate B audit).
@@ -8,15 +8,16 @@ Updated: 2026-11-13 18:02 CET. Status: **pre-registered program closed (Gates A 
 - Locked two thirds (LOCKED38, 673) untouched; no untouched-test claim exists. Development third is instance-seen after Ep / Ep2 / Fd.
 
 ## Running (all through scripts/guard; check with `systemctl --user list-units 'bdex-*'`)
-- q38_dev_38bs: ours38b_s (hybrid + wm38b) and ours38b_all_s (hybrid + wm38b-all), strict gate, all 360 dev trials, prefix ids first (jobs/p38_dev_38b_s.txt, 240 jobs, 8 workers). Then: `cmp38 --set dev --a hyb38 --b ours38b_s` (and _all_s, and vs ours36 / ours38_r5) → RESULTS §5.11b, REPORT answer for H8.
+- q38_dev_38bs2 (relaunched 19:06 with 10 workers): ours38b_s (hybrid + wm38b) and ours38b_all_s (hybrid + wm38b-all), strict gate, all 360 dev trials, prefix ids first (jobs/p38_dev_38b_s.txt, 240 jobs, 8 workers). Then: `cmp38 --set dev --a hyb38 --b ours38b_s` (and _all_s, and vs ours36 / ours38_r5) → RESULTS §5.11b, REPORT answer for H8.
 - p38_l1ho: tick model with the root-level hold-out (scripts/v38/l1_ho.sh; GPU training then CPU imagination ≈ 1.5 h) → RESULTS §4.9 corrected L1-vs-L2 table, REPORT answers 5 / Gate B verdict.
-- q38_vidhyb: 36-row same-trial video ours36 / ours38_r5 / hyb38 (jobs/p36v_cmp38hyb.txt, 1 worker; concat with results/phase_3_8/videos/cmp38hyb/compare_concat.sh when 36 parts exist).
+- DONE 19:04: cmp38hyb, mos38hyb, ov38hyb rendered, QA'd, copied to interesting_results/308 (README updated).
+- (done) q38_vidhyb: 36-row same-trial video ours36 / ours38_r5 / hyb38 (jobs/p36v_cmp38hyb.txt, 1 worker; concat with results/phase_3_8/videos/cmp38hyb/compare_concat.sh when 36 parts exist).
 - q38_mos: 3 × 3 mosaic of hyb38 (scripts/v38/plans38.py mosaic hyb38 mos38hyb; 81 distinct episodes, 6 successes + 3 failures per panel, panels 7–9 test-split but played, labelled not unseen; jobs/p36v_mos38hyb.txt, 1 worker). Stack with `VD=results/phase_3_8/videos/mos38hyb bash scripts/v36/stack36.sh` when 81 parts exist.
 - Page builder rewritten 18:00 (scripts/v38/site38.py: in-order sections, key table from records, mosaic + cmp38hyb slots). Builds at ≈ 149 MB assets before the two new videos; check the 256 MB limit after adding them (drop a documentary or the grid JPEGs first, say so on the page).
 
 ## Resume (every command skips finished outputs; delete the matching jobs/*.done before relaunching a queue)
 ```
-scripts/guard/launch.sh q38_dev_38bs 1G -- python scripts/guard/queue.py jobs/p38_dev_38b_s.txt --parallel 8 --min-free-gb 14
+scripts/guard/launch.sh q38_dev_38bs2 1G -- python scripts/guard/queue.py jobs/p38_dev_38b_s.txt --parallel 10 --min-free-gb 14
 scripts/guard/launch.sh p38_l1ho 10G -- bash scripts/v38/l1_ho.sh
 scripts/guard/launch.sh q38_vidhyb 1G -- python scripts/guard/queue.py jobs/p36v_cmp38hyb.txt --parallel 1 --min-free-gb 14
 scripts/guard/launch.sh q38_mos 1G -- python scripts/guard/queue.py jobs/p36v_mos38hyb.txt --parallel 1 --min-free-gb 14

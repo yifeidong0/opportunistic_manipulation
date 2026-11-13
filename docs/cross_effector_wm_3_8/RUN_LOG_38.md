@@ -114,4 +114,5 @@
 - 18:57 launched q38_ov: 2 × 3 overview of hyb38 (clean vs contact-annotated, 6 slots, 256 s, 2 workers).
 - p38_l1ho: training finished; imagination 800 / 3,058 rows at 18:48.
 - q38_dev_38bs: 222 / 720 records at 18:48.
+- 19:04 overview ov38hyb rendered (256.1 s, 2,670 × 960), QA'd, copied. 19:06 q38_dev_38bs stopped and relaunched as q38_dev_38bs2 with 10 workers on the same job file (running job units survive; finished trials are skipped from their records) — 282 / 720 records at 19:05.
 
