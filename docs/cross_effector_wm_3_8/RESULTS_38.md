@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-12 23:50 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 01:05 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -125,3 +125,31 @@ Imagined duration 45.1 ticks vs measured 39.2 (MAE 12.9 ticks). **Gate B verdict
 | arm E rows only (1,649) | 1649 | 15.9 | 27.9 | 61.8 | 0.32 | 0.09 | 20.4 |
 
 Reading: the face-row error falls with data (61.5 → 59.7 → 57.0° for 25 / 50 / 100 % of the pilot roots) while the training error stays at 13–15°: the L2 is data-limited, not capacity-limited; the full round (≈ 3× the segments) is the next measurement. Matched single-arm models (C vs E, ≈ 1.7k rows each) are indistinguishable (62.2 vs 61.8°), so the collector differences of §3 have not yet turned into prediction differences at this budget (H2/H3 primary metric: null so far).
+
+## 3b. Collection comparison, full round (FINAL; results/phase_3_8/analysis/gr38_full.json; 32 contexts × ≈ 12,000 charged ticks per arm = 1.94 M ticks; the 4 Phase 3.7 held-out contexts are collected but excluded from every training set)
+Same definitions as §3 (rare = macro edges seen ≤ 2 times in the pooled data of all arms; pivots = tpivot/hpivot releases past the critical angle or at the target).
+
+| arm (32 contexts, ≈ 12,000 charged ticks each) | charged ticks | reset overhead ticks | distinct fine nodes | distinct macro edges (pooled) | settled face changes | handoffs | completed pivots | rare transitions | objects lost | restore validity |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A ordinary roots + uniform | 388,233 | 7,785 | 656 | 486 | 791 | 231 | 351 | 125 | 299 | 0.95 |
+| B diverse roots + uniform (OmniReset-style) | 384,284 | 7,359 | 746 | 572 | 961 | 222 | 358 | 144 | 281 | 0.93 |
+| C diverse + local best-child (G0c) | 390,974 | 6,884 | 767 | 617 | 1189 | 215 | 480 | 152 | 215 | 0.96 |
+| D diverse + fine-graph global reset (GR) | 389,067 | 7,445 | 810 | 573 | 1025 | 208 | 410 | 143 | 197 | 0.90 |
+| E diverse + coupled macro/fine (ours) | 389,386 | 13,485 | 930 | 673 | 1359 | 210 | 520 | 230 | 193 | 0.85 |
+
+| contrast (per 1,000 charged ticks, paired over 32 contexts: Δ (b>a / a>b, Wilcoxon p)) | fine nodes | macro edges | face changes | completed pivots | rare transitions |
+|---|---|---|---|---|---|
+| A → B | +0.44 (28/4, p 0.0000) | +0.40 (25/6, p 0.0022) | +0.46 (21/10, p 0.0187) | +0.03 (16/15, p 0.3674) | +0.05 (15/12, p 0.4140) |
+| A → C | +0.48 (26/6, p 0.0000) | +0.51 (23/8, p 0.0065) | +0.96 (24/7, p 0.0002) | +0.31 (23/8, p 0.0040) | +0.07 (22/8, p 0.0719) |
+| A → D | +0.66 (27/5, p 0.0000) | +0.39 (23/8, p 0.0135) | +0.64 (23/8, p 0.0077) | +0.13 (19/12, p 0.1038) | +0.06 (19/10, p 0.0504) |
+| A → E | +0.70 (32/0, p 0.0000) | +1.07 (26/5, p 0.0000) | +1.37 (30/1, p 0.0000) | +0.44 (24/7, p 0.0005) | +0.26 (23/5, p 0.0002) |
+| B → E | +0.26 (27/5, p 0.0001) | +0.67 (26/5, p 0.0005) | +0.91 (26/5, p 0.0001) | +0.41 (26/5, p 0.0001) | +0.22 (21/9, p 0.0009) |
+| C → E | +0.22 (26/6, p 0.0008) | +0.56 (25/6, p 0.0014) | +0.42 (22/9, p 0.0219) | +0.13 (20/11, p 0.1959) | +0.20 (21/9, p 0.0064) |
+| D → E | +0.04 (26/6, p 0.0007) | +0.68 (26/5, p 0.0001) | +0.73 (25/6, p 0.0003) | +0.31 (23/8, p 0.0048) | +0.20 (21/9, p 0.0060) |
+| B → C | +0.05 (13/18, p 0.7838) | +0.11 (16/15, p 0.6664) | +0.50 (22/9, p 0.0103) | +0.28 (20/11, p 0.0068) | +0.02 (17/14, p 0.7243) |
+| B → D | +0.22 (20/11, p 0.0415) | -0.01 (14/17, p 0.6104) | +0.18 (18/13, p 0.2811) | +0.11 (21/10, p 0.0958) | +0.02 (16/13, p 0.5666) |
+| C → D | +0.17 (18/13, p 0.0811) | -0.12 (12/19, p 0.3779) | -0.32 (10/21, p 0.0958) | -0.17 (12/19, p 0.0268) | -0.00 (15/16, p 0.9531) |
+
+Reading (coverage, FINAL): at 32 contexts every pilot direction holds and sharpens. The coupled collector E visits more fine nodes than ordinary-root uniform play in 32 / 32 contexts, produces +1.07 distinct macro edges, +1.37 settled face changes, +0.44 completed pivots and +0.26 rare transitions per 1,000 ticks (all p ≤ 0.0005). Root diversity alone (A → B) adds fine nodes (28 / 4), macro edges and face changes (p ≤ 0.02) but no pivots or rare transitions. Against fine-graph-only global resets (D → E) the coupling adds macro edges (+0.68, p 0.0001), face changes (+0.73, p 0.0003), pivots (+0.31, p 0.005) and rare transitions (+0.20, p 0.006); against local continuation (C → E) +0.56 macro edges (p 0.001), +0.42 face changes (p 0.02), +0.20 rare (p 0.006). Costs of E: restore validity 0.85 (476 invalid restores of transient/handoff states fall back to the root) and 3.5 % of the budget in root/restore validation (others 1.8–2.0 %). Objects lost per arm: A 299 … E 193 (diverse roots and contact-preserving continuation lose fewer objects). H2 (root diversity) and H3 (coupled > fine-only) are supported on the coverage metrics; the primary prediction metric follows in §4.4.
+
+Segments (seg38_full): 44,568 rows (train 30,813 / val 8,032 root-disjoint / unseen-combination contexts 5,723); per arm A 8,893 / B 8,765 / C 9,128 / D 9,027 / E 8,755; face-change rows A 748 / B 873 / C 1,159 / D 992 / E 1,332.
