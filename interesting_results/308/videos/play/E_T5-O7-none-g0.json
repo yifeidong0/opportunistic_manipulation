@@ -1,0 +1,23 @@
+{
+ "ctx": "T5-O7-none-g0",
+ "arm": "E",
+ "tool": "ycb:072-c_toy_airplane",
+ "asset": "3D_Dollhouse_Swing",
+ "fixture": "none",
+ "frames": 51066,
+ "seconds": 1702.2,
+ "played_ticks": 12762,
+ "total_ticks": 13000,
+ "counts": {
+  "face": 11,
+  "handoffs": 0,
+  "nodes": 335,
+  "edges": 327,
+  "resets": 67,
+  "roots": 8
+ },
+ "ghosts": 229,
+ "fps": 30,
+ "hold": 3,
+ "speed": "1.0x (10 ticks per second)"
+}

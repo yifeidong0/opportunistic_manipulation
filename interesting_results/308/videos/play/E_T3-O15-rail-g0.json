@@ -1,0 +1,23 @@
+{
+ "ctx": "T3-O15-rail-g0",
+ "arm": "E",
+ "tool": "ycb:013_apple",
+ "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+ "fixture": "rail",
+ "frames": 48771,
+ "seconds": 1625.7,
+ "played_ticks": 11741,
+ "total_ticks": 12262,
+ "counts": {
+  "face": 107,
+  "handoffs": 6,
+  "nodes": 270,
+  "edges": 255,
+  "resets": 144,
+  "roots": 16
+ },
+ "ghosts": 156,
+ "fps": 30,
+ "hold": 3,
+ "speed": "1.0x (10 ticks per second)"
+}

@@ -1,0 +1,23 @@
+{
+ "ctx": "T6-O12-wall-g0",
+ "arm": "E",
+ "tool": "ycb:016_pear",
+ "asset": "061_foam_brick",
+ "fixture": "wall",
+ "frames": 48339,
+ "seconds": 1611.3,
+ "played_ticks": 11855,
+ "total_ticks": 12166,
+ "counts": {
+  "face": 27,
+  "handoffs": 5,
+  "nodes": 297,
+  "edges": 284,
+  "resets": 97,
+  "roots": 13
+ },
+ "ghosts": 231,
+ "fps": 30,
+ "hold": 3,
+ "speed": "1.0x (10 ticks per second)"
+}

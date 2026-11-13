@@ -1,0 +1,23 @@
+{
+ "ctx": "T2-O10-step-g0",
+ "arm": "E",
+ "tool": "ycb:038_padlock",
+ "asset": "BlackBlack_Nintendo_3DSXL",
+ "fixture": "step",
+ "frames": 52596,
+ "seconds": 1753.2,
+ "played_ticks": 13068,
+ "total_ticks": 13327,
+ "counts": {
+  "face": 64,
+  "handoffs": 14,
+  "nodes": 336,
+  "edges": 338,
+  "resets": 73,
+  "roots": 9
+ },
+ "ghosts": 199,
+ "fps": 30,
+ "hold": 3,
+ "speed": "1.0x (10 ticks per second)"
+}

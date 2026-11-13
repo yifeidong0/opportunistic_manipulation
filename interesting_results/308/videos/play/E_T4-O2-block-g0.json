@@ -1,0 +1,23 @@
+{
+ "ctx": "T4-O2-block-g0",
+ "arm": "E",
+ "tool": "ycb:031_spoon",
+ "asset": "Ecoforms_Plant_Container_QP_Turquoise",
+ "fixture": "block",
+ "frames": 53385,
+ "seconds": 1779.5,
+ "played_ticks": 13513,
+ "total_ticks": 13721,
+ "counts": {
+  "face": 51,
+  "handoffs": 16,
+  "nodes": 342,
+  "edges": 336,
+  "resets": 61,
+  "roots": 7
+ },
+ "ghosts": 258,
+ "fps": 30,
+ "hold": 3,
+ "speed": "1.0x (10 ticks per second)"
+}
