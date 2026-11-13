@@ -1,0 +1,39 @@
+"""Phase 3.8 same-trial comparison plans (curated qualitative evidence, never a rate): the same SMOKE38_DEV trial under two or three controllers
+(records in results/phase_3_8/eval/dev/<ctrl>/<id>.json; explicit rec paths, consumed by scripts/v36/mosaic36.py --mode compare and
+scripts/v38/video38.py grid). Rows ordered by a frozen rule: trials where the LAST controller succeeds and the first fails, then the reverse, then
+the rest, each group in hash order of the id. --ids restricts to the development prefix.
+  python scripts/v38/plans38.py --ctrls ours36 flat38_r2 ours38_r2 --name cmp38 --max-slots 36 --ids docs/cross_effector_wm_3_8/PREFIX72_dev_ids.txt"""
+import argparse, hashlib, json, sys
+from pathlib import Path
+
+sys.path.insert(0, "scripts/v36")
+import plans36 as P
+
+METHOD = {"ours36": "Reference — frozen Phase 3.6 controller (W36-G + MPC36)", "flat38": "Flat v38 (r1) — closed-loop primitives + tick-model imagination", "flat38_r2": "Flat v38 — closed-loop primitives + tick-model (L1-38) imagination", "flat38_r3": "Flat v38 (optimistic spread) — primitives + L1-38 imagination",
+          "ours38": "Hierarchy v38 (r1) — macro model depth-2 search + L1-38 refinement", "ours38_r2": "Hierarchy v38 — macro model (L2-38) depth-2 search + L1-38 refinement", "l1seq38_r2": "Sequence search v38 — two-primitive L1-38 imagination", "orc38": "PRIVILEGED — same proposals ranked by simulator execution"}
+MAN = {t["id"]: t for t in json.load(open("docs/cross_effector_wm_3_8/MANIFEST_38_full.json"))["trials"]}
+
+
+def rec_path(ctrl, tid):
+    return f"results/phase_3_8/eval/dev/{ctrl}/{tid}.json"
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--ctrls", nargs="+", required=True); ap.add_argument("--name", required=True); ap.add_argument("--max-slots", type=int, default=36); ap.add_argument("--ids", default=None); ap.add_argument("--style", default="slimforce"); a = ap.parse_args()
+    ids = [l.strip() for l in open(a.ids) if l.strip()] if a.ids else list(MAN); out = Path("results/phase_3_8/videos") / a.name; out.mkdir(parents=True, exist_ok=True); rows = []
+    for tid in ids:
+        R_ = []
+        for c in a.ctrls:
+            f = Path(rec_path(c, tid)); R_.append(json.load(open(f)) if f.exists() else None)
+        if all(r is not None and P.valid(r) for r in R_):
+            rows.append((tid, R_))
+    h = lambda t: hashlib.sha256((t + ":38vid").encode()).hexdigest()
+    rows.sort(key=lambda x: (0 if (x[1][-1]["success"] and not x[1][0]["success"]) else 1 if (x[1][0]["success"] and not x[1][-1]["success"]) else 2, h(x[0]))); N = min(len(rows), a.max_slots); assert N >= 1, "no common valid trials"
+    plan = dict(name=a.name, out=str(out), title="compare", style=a.style, cols=len(a.ctrls), columns=[dict(title=METHOD.get(c, c), set="dev38", ctrl=c) for c in a.ctrls],
+                rows=[[dict(set="dev38", ctrl=c, id=tid, rec=rec_path(c, tid), label=P.lab(r, f"{METHOD.get(c, c).split(' ')[0]}: ")) for c, r in zip(a.ctrls, R_)] for tid, R_ in rows[:N]],
+                rule=f"same SMOKE38_DEV trial per row under {' / '.join(a.ctrls)}; rows where {a.ctrls[-1]} succeeds and {a.ctrls[0]} fails first, then the reverse, then the rest (hash order inside groups); {len(rows)} common valid trials, {N} shown")
+    (out / "plan.json").write_text(json.dumps(plan, indent=1)); print(a.name, "rows", N, "of", len(rows), "->", out / "plan.json")
+
+
+if __name__ == "__main__":
+    main()
