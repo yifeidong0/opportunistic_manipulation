@@ -5,9 +5,9 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 8.4 h (21:15–06:50) | counted only while the session is working (waits on queues not counted) |
-| CPU-worker hours | ≈ 82 (… dev evaluations ≈ 36 incl. the 360-trial expansions; Ep2 play running) | sum over guarded workers, from unit logs |
-| GPU-hours | 6.9 (… + L1 fullEp 50 min, L2 fullEp 15 min) |
+| active orchestration/experiment time | 9.8 h (21:15–10:00) | counted only while the session is working (waits on queues not counted) |
+| CPU-worker hours | ≈ 120 (play 51 incl. Ep2 18; dev evaluations ≈ 56 incl. three 360-trial expansions; probes, oracle, factorial 5; renders 9) | sum over guarded workers, from unit logs |
+| GPU-hours | 8.5 (… + L1 fullEp2 60 min, L2 fullEp2 20 min; local-feature L1 running) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
 | minimum active effort (20 h) reached | no | |
 
@@ -87,3 +87,6 @@
 - RESULTS §5.7: ours38_r4 40 vs ours36 44 (p 0.42; losses 3 vs 9), flat38_r4 37; face strata 5–6 / 29 (from 3–4). Gate C targets not met. Launched q38_dev_r4full: flat38_r4 + ours38_r4 on the remaining 288 dev trials (9 workers, ≈ 2 h) → complete 360-trial table against ours36.
 ## 2026-11-13 06:50 — round 4 on the whole development third: Gate C not met
 - RESULTS §5.8: ours38_r4 211 / 360, flat38_r4 203, ours36 243; hierarchy vs flat +2.2 pp (p 0.31); vs ours36 −8.9 pp (p < 0.001); face strata 16 / 19 / 34 of 121. The prefix advantage did not transfer to unplayed triples. Round 5 (Ep2: play on the remaining 272 development triples, 23 / 272 done at 2 workers → 9 workers now that the evaluation queue is empty; then retrain and evaluate on 360) is the last planned experiment of the control line.
+## 2026-11-13 10:00 — round 5 FINAL: Gate C not met; closing experiments launched
+- RESULTS §5.9: ours38_r5 214 / 360, flat38_r5 210, ours36 243; hierarchy − flat +1.1 pp (p 0.68); face strata 14 / 19 / 34. Instance coverage of every development triple did not change the face outcome (r4 → r5 n.s.). Gate C not met → Gate D not run; LOCKED38 untouched.
+- Launched as closing experiments: L1 contact-local feature ablation (p38_l1local: train + imagination comparator, H4 for L1), final WM video with the round-5 models (p38_wmvid2), round-5 same-trial comparison video (q38_vid2, 36 rows ours36 / flat38_r5 / ours38_r5 over the whole dev third).
