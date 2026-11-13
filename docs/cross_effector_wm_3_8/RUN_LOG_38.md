@@ -5,11 +5,11 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 19.0 h (21:15–20:50; the idle 17:19–17:47 not counted) | counted only while the session is working (waits on queues not counted) |
+| active orchestration/experiment time | 19.0 h (21:15–20:47; the idle 17:19–17:47 not counted) | counted only while the session is working (waits on queues not counted) |
 | CPU-worker hours | ≈ 120 (play 51 incl. Ep2 18; dev evaluations ≈ 56 incl. three 360-trial expansions; probes, oracle, factorial 5; renders 9) | sum over guarded workers, from unit logs |
 | GPU-hours | 8.5 (… + L1 fullEp2 60 min, L2 fullEp2 20 min; local-feature L1 running) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
-| minimum active effort (20 h) reached | no (19.0 h at 20:50; the seed-1 replicate continues past 20 h) | |
+| minimum active effort (20 h) reached | no (19.0 h at 20:47; the seed-1 replicate continues past 20 h) | |
 
 ## Runtime and model (instructions §0, "coding-model fallback")
 - Session model: claude-fable-5-1 ("Fable 5.1"), effort medium (set by the user with /effort before the phase started; ~/.claude/settings.json: model "fable", modelSettings fable effort medium, claude-opus-5-5 effort xhigh). Claude Code 2.1.318.
@@ -117,7 +117,7 @@
 - 19:04 overview ov38hyb rendered (256.1 s, 2,670 × 960), QA'd, copied. 19:06 q38_dev_38bs stopped and relaunched as q38_dev_38bs2 with 10 workers on the same job file (running job units survive; finished trials are skipped from their records) — 282 / 720 records at 19:05.
 ## 2026-11-13 20:00 — Gate B audit closed (RESULTS §4.9): matched hold-out leaves the verdict unchanged (tick 47.1° vs macro 53.1° face error on held-out roots; regret 11.4 vs 11.9)
 - p38_l1ho finished 19:55 (GPU ≈ 0.6 h, CPU imagination ≈ 1.6 h). Chain started q38_vid38b (12-row same-trial video ours36 / hyb38 / ours38b_s, 1 worker).
-## 2026-11-13 20:50 — ours38b on 360 (RESULTS §5.11c: 243 = ours36 243; +12 vs hyb38, p 0.104); pages published; seed-1 replicate launched
+## 2026-11-13 20:47 — ours38b on 360 (RESULTS §5.11c: 243 = ours36 243; +12 vs hyb38, p 0.104); pages published; seed-1 replicate launched
 - 20:34 q38_dev_38bs2 drained (720 / 720). 20:36 FAILURES regenerated; REPORT answers 1–10 and §3 closure rewritten.
 - 20:38–20:44 published companion https://claude.ai/artifact/UM95kFXwCV486K8acctTwd (5 versions; 50 assets, 209.4 MB) and main https://claude.ai/artifact/J2KtTQKHiYzZVdW2b545Ve (5 versions; 42 assets, 253.9 MB); file listings verified. No bdex unit ran during publishing.
 - 20:44 launched q38_s1: seed-1 replicate of ours36, ours38b_s (interleaved) and hyb38 on all 360 dev trials (360 jobs, 10 workers, ≈ 33 worker-h). Rationale: the tie 243 = 243 and the +12 over hyb38 rest on one seed; a second seed with a trial-level paired test (scripts/v38/seeds38.py) is the cheapest decisive check that does not touch LOCKED38.

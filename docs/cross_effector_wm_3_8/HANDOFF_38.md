@@ -1,8 +1,8 @@
 # Phase 3.8 — Handoff (read first after a context loss or model switch)
 
-Updated: 2026-11-13 20:50 CET. Status: **results final on one evaluation seed, pages published; seed-1 replicate of the decisive comparison running (q38_s1).**
+Updated: 2026-11-13 20:47 CET. Status: **results final on one evaluation seed, pages published; seed-1 replicate of the decisive comparison running (q38_s1).**
 
-## State (20:50, ledger ≈ 19.0 h active of the ≥ 20 h program; started 2026-11-12 21:15)
+## State (20:47, ledger ≈ 19.0 h active of the ≥ 20 h program; started 2026-11-12 21:15)
 - Results final on seed 0: RESULTS §5.9 (hierarchy 214, flat 210), §5.10b (hyb38 231 = promoted ours38), §5.10c (hyb38_w36 229), §5.11c (ours38b_s 243 = ours36 243; ours38b_all_s 239), §4.9 Gate B audit closed (verdict unchanged), §4.8 wm38b models, §3d fixture-leaning play. REPORT_38.md answers 1–10 and §3 closure written.
 - Pages PUBLISHED 20:44: main https://claude.ai/artifact/J2KtTQKHiYzZVdW2b545Ve (v5, 253.9 MB: key table, mosaic, 2×3 overview, cmp38hyb, cmp38b, WM video, one documentary, all tables) and companion https://claude.ai/artifact/UM95kFXwCV486K8acctTwd (v5, 209.4 MB: 20 grids, three documentaries). URLs in ARTIFACT_URLS_38.json. Fifth documentary (E_T5-O7-none-g0) only in interesting_results/308 (size limit).
 - LOCKED38 (673) untouched; Gate D not run (needs the user's decision — it would spend the untouched test).
