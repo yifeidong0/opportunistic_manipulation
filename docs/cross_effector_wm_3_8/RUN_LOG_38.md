@@ -70,3 +70,4 @@
 - 03:05 WM prediction evidence video rendered (results/phase_3_8/videos/wm38/wm38.mp4, 12 held-out face-change segments, 79 s at 1.0×; copy in interesting_results/308/videos/wm38).
 ## 2026-11-13 03:15 — Gate B on the full round: data and the coupled collector help L2; L1 imagination still better
 - RESULTS §4.4: pooled L2-38 53.8–55.6° on 801 held-out face rows (no-motion 78.3°), regret 14.7–15.7° (24.1); arm-E-only model 57.7° vs 66.5–68.1° for the other arms at matched size (H3 primary metric, seed 0; seed-1 replicates training, p38_l2arms); no transfer to the 4 unseen-combination contexts for any model; id control = geometry model. L1-38 imagination 49.3° on 1,002 face rows (−39 %), regret 13.0°. Gate B bar (L2 ≥ 15 % better than L1) not met; L2 within 10 % at 1/1000 of the cost.
+- 03:25 per-arm seed-1 L2 models: the arm-E face-row advantage replicates (57.7 / 59.8° vs 65.9–68.3°); ranking regret equal across arms (RESULTS §4.4.1).
