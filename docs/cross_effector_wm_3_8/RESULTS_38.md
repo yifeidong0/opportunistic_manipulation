@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 04:05 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 04:25 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -164,6 +164,18 @@ Same definitions as §3 (rare = macro edges seen ≤ 2 times in the pooled data 
 Reading (coverage, FINAL): at 32 contexts every pilot direction holds and sharpens. The coupled collector E visits more fine nodes than ordinary-root uniform play in 32 / 32 contexts, produces +1.07 distinct macro edges, +1.37 settled face changes, +0.44 completed pivots and +0.26 rare transitions per 1,000 ticks (all p ≤ 0.0005). Root diversity alone (A → B) adds fine nodes (28 / 4), macro edges and face changes (p ≤ 0.02) but no pivots or rare transitions. Against fine-graph-only global resets (D → E) the coupling adds macro edges (+0.68, p 0.0001), face changes (+0.73, p 0.0003), pivots (+0.31, p 0.005) and rare transitions (+0.20, p 0.006); against local continuation (C → E) +0.56 macro edges (p 0.001), +0.42 face changes (p 0.02), +0.20 rare (p 0.006). Costs of E: restore validity 0.85 (476 invalid restores of transient/handoff states fall back to the root) and 3.5 % of the budget in root/restore validation (others 1.8–2.0 %). Objects lost per arm: A 299 … E 193 (diverse roots and contact-preserving continuation lose fewer objects). H2 (root diversity) and H3 (coupled > fine-only) are supported on the coverage metrics; the primary prediction metric follows in §4.4.
 
 Segments (seg38_full): 44,568 rows (train 30,813 / val 8,032 root-disjoint / unseen-combination contexts 5,723); per arm A 8,893 / B 8,765 / C 9,128 / D 9,027 / E 8,755; face-change rows A 748 / B 873 / C 1,159 / D 992 / E 1,332.
+
+### 4.6 Architecture: ensemble MLP vs conditional diffusion with identical inputs, encoders, data and risk heads (FINAL; results/phase_3_8/analysis/gateB_fullE2_diff.json; A–E+E2 segments, val 9,481 rows / 1,049 face changes)
+Diffusion = the same MacroNet trunk (geometry encoders + scalars + u + tokens + joints) giving a context vector, an ε-MLP over the 27 normalised targets (T = 100, cosine ᾱ with floor 1e-3, DDIM 10 steps, 4 samples per member, x0 clipped ±4), endpoint and flag heads on the context; 150 epochs each; 5 members for both.
+
+| predictor | val rot. (°) | val face (°) | val pos. (cm) | face recall | ranking ρ | regret (°) | error–spread Spearman | 90 % interval coverage | u-sensitivity (°) |
+|---|---|---|---|---|---|---|---|---|---|
+| no-motion | 26.7 | 78.8 | 6.4 | — | — | 24.8 | — | — | — |
+| ensemble MLP (Huber), seed 0 | 22.4 | 52.2 | 4.0 | 0.59 | 0.25 | 15.5 | 0.50 | 0.92 | 24.4 |
+| ensemble MLP (Huber), seed 1 | 22.3 | 52.3 | 4.1 | 0.56 | 0.25 | 15.1 | 0.50 | 0.92 | 23.8 |
+| conditional diffusion, seed 0 | 23.6 | 60.4 | 4.2 | 0.58 | 0.14 | 18.1 | 0.44 | 0.88 | 16.9 |
+
+Reading: with identical information the diffusion comparator is worse on every metric (face rows 60.4° vs 52.2°, regret 18.1° vs 15.1–15.5°, ranking ρ 0.14 vs 0.25) and uses the primitive less (u-sensitivity 16.9° vs 24°); its sample spread is predictive diversity, not epistemic uncertainty, and the ensemble's member spread is better calibrated. **Uncertainty is now informative** for the ensemble: error–spread Spearman 0.50 and 90 % interval coverage 0.92 (Phase 3.7: 0.25 / 0.70) — the variance head trained on the detached residual calibrates where the NLL-trained one did not. Diffusion is not pursued further.
 
 ## 5. Gate C — development prefix (72 stratified SMOKE38_DEV trials, PREFIX72_dev_ids.txt; PARTIAL: flat38 round 1 complete, ours38 25 / 72 running, ours36 235 / 360 on the whole dev set)
 Round 0 of flat38 (push directions without the yaw term) scored 27 / 72 against ours36 44 / 72 (−23.6 pp, p < 0.001; records results/phase_3_8/eval/dev_v0, RUN_LOG 00:35) and was replaced. Round 1 (yaw-torque pushes; L1 = l1_pilot, executor v38):
