@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 22:57 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 23:52 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -548,7 +548,7 @@ ours38b_s vs ours38b_all_s: 243 vs 239 (18 / 14 discordant, p 0.597); face strat
 
 **Answer to the user's question (H8).** With the fixture-leaning play and its models, the hybrid reaches the frozen Phase 3.6 controller exactly (243 / 360 = 67.5 % each, 21 / 21 discordant) — the first Phase 3.8 controller to do so — and is +3.3 pp over the same hybrid with the previous models (p 0.104; the gain sits on yaw tasks, 93 vs 85, and test-split targets, 123 vs 110, p 0.019) and +8.1 pp over the pre-registered hierarchy (p < 0.001; face strata 32 vs 14). It does not exceed ours36 anywhere: face strata 32 vs 34, yaw 93 vs 93, reposition 118 vs 116. Training on F alone is as good as F plus every earlier round (243 vs 239). Caveats: one evaluation seed; the development triples were played goal-free in F (Fd) as in the previous round (Ep2), so the comparison with hyb38 is matched in instance coverage but neither is an unseen-instance test; LOCKED38 remains untouched. Gate C (+10 pp face vs ours36, +5 pp overall) is not met.
 
-### 5.12 Second evaluation seed on all 360 development trials (ours36 and ours38b_s FINAL 360 / 360 per seed; hyb38 seed 1 PARTIAL, running; results/phase_3_8/eval/dev_s1; cmp_ours36_ours38b_s_dev360_s1.json, seeds_ours36_ours38b_s.json)
+### 5.12 Second evaluation seed on all 360 development trials (FINAL: ours36, ours38b_s and hyb38, 360 / 360 per seed; results/phase_3_8/eval/dev_s1; cmp_*_dev360_s1.json, seeds_*.json)
 Protocol: the same 360 trials, controllers, checkpoints and configs as §5.0 / §5.11c; only the evaluation seed changes (eval38.py --seed 1: simulator reset seed 1000 + entry_k + 31 and the planner random streams). Two-seed analysis (scripts/v38/seeds38.py): per trial the success count summed over seeds 0 and 1; pooled difference with a 95 % bootstrap interval over trials (10,000 resamples) and an exact sign test over trials whose summed score differs. The trial is the unit; seeds are not treated as independent samples.
 
 Seed 1, ours36 vs ours38b_s (paired, exact McNemar):
@@ -581,7 +581,34 @@ Seed-to-seed variability (same controller, same trial): ours36 changes outcome o
 
 Exploratory (not pre-registered, no multiplicity correction): objects lost summed over both seeds ours36 78 vs ours38b_s 59; trials where ours36 loses the object on more seeds than ours38b_s 43 vs 25 the other way (sign p 0.038). The seed-1 target-test stratum (+6.1 pp, p 0.027) is one of 22 strata and was +0.0 on seed 0; it is not evidence of a split-specific gain.
 
-Reading: the second seed confirms the seed-0 conclusion. ours38b (hybrid + fixture-leaning models) is level with the frozen Phase 3.6 controller: +1.0 pp pooled, 95 % CI [-1.7, +3.8], face changes identical (66 vs 66 successes over the two seeds). It is not better and not worse on any task stratum; the only signal is fewer lost objects (exploratory). Gate C remains not met. hyb38 seed 1 (for the ours38b-vs-hyb38 and ours36-vs-hyb38 two-seed rows) is still running; its rows are added when all 360 records exist.
+hyb38 (promoted ours38) on seed 1, paired (exact McNemar; FINAL 23:51):
+
+| stratum | n | ours36 | hyb38 | ours38b_s | hyb38 − ours36 (pp; disc., p) | ours38b_s − hyb38 (pp; disc., p) |
+|---|---|---|---|---|---|---|
+| ALL | 360 | 236 | **237** | 243 | +0.3 (25 / 26, p 1.000) | +1.7 (23 / 29, p 0.488) |
+| reorientation/face | 63 | 19 | **17** | 22 | -3.2 (6 / 4, p 0.754) | +7.9 (4 / 9, p 0.267) |
+| repose/face | 58 | 13 | **14** | 12 | +1.7 (4 / 5, p 1.000) | -3.4 (7 / 5, p 0.774) |
+| face strata | 121 | 32 | **31** | 34 | -0.8 (10 / 9, p 1.000) | +2.5 (11 / 14, p 0.690) |
+| yaw strata | 119 | 86 | **88** | 91 | +1.7 (14 / 16, p 0.856) | +2.5 (11 / 14, p 0.690) |
+| reposition | 120 | 118 | **118** | 118 | +0.0 (1 / 1, p 1.000) | +0.0 (1 / 1, p 1.000) |
+| target test | 180 | 116 | **118** | 127 | +1.1 (12 / 14, p 0.845) | +5.0 (10 / 19, p 0.136) |
+
+Objects lost on seed 1: ours36 42, hyb38 29, ours38b_s 23. hyb38 changes outcome on 56 / 360 trials between seeds.
+
+Both seeds pooled (trial-level; bootstrap CI and sign test as above):
+
+| comparison | stratum | per seed (A / B) | pooled Δ pp B − A [95 % CI] | trials B better / A better (sign p) |
+|---|---|---|---|---|
+| hyb38 → ours38b_s | all | 231 / 243, 237 / 243 | +2.5 [-0.3, +5.3] | 45 / 29 (p 0.081) |
+| hyb38 → ours38b_s | face | 30 / 32, 31 / 34 | +2.1 [-3.7, +7.9] | 18 / 15 (p 0.728) |
+| hyb38 → ours38b_s | yaw | 85 / 93, 88 / 91 | +4.6 [-1.3, +10.5] | 25 / 14 (p 0.108) |
+| ours36 → hyb38 | all | 243 / 231, 236 / 237 | -1.5 [-3.9, +0.8] | 27 / 37 (p 0.260) |
+| ours36 → hyb38 | face | 34 / 30, 32 / 31 | -2.1 [-7.0, +3.3] | 14 / 18 (p 0.597) |
+| ours36 → hyb38 | yaw | 93 / 85, 86 / 88 | -2.5 [-7.1, +2.1] | 11 / 17 (p 0.345) |
+
+Objects lost over both seeds: ours36 78, hyb38 67, ours38b_s 59 (exploratory).
+
+Reading: over two seeds the three controllers are statistically indistinguishable on the development third. ours38b (hybrid + fixture-leaning models) is level with the frozen Phase 3.6 controller (+1.0 pp [-1.7, +3.8]; face changes 66 vs 66 trial-seeds) and at most marginally above the hybrid with the previous models (+2.5 pp [-0.3, +5.3], p 0.081, mostly yaw tasks). The seed-0 gap between ours36 and hyb38 (243 vs 231) shrinks to 236 vs 237 on seed 1 (pooled -1.5 pp [-3.9, +0.8]). The promotion of hyb38 over the pre-registered hierarchy (seed 0, p 0.021) was not re-tested on seed 1 (the hierarchy was run once). Gate C remains not met; the only consistent signal is fewer lost objects for the hybrids with Phase 3.8 models (exploratory).
 
 ### 5.13 Which hybrid component produces the face changes? Route attribution (exploratory, not pre-registered; FINAL for the runs listed; scripts/v38/routes38.py → results/phase_3_8/analysis/routes38.json)
 Question: the fixture-leaning play was meant to help face changes through more and better pivots. Do the hybrid's face-change successes come from the gated macro-model routes, and from pivot routes in particular? A route is one closed-loop primitive chosen by the macro model and executed only when the gate opens (imagined goal error beats the local plan by the margin and the ensemble spread σ ≤ 0.6); everything else is the Phase 3.6 local planner (anchor). Route use is chosen by the gate on harder states, so success conditional on route use is descriptive, not causal.
