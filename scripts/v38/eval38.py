@@ -168,7 +168,7 @@ def run_hyb(t, spec, wm36, wm38, l2, feat, max_actions, seed, out_f):
             t0 = time.time(); acts, info = pl36.plan(m, agg, modes, R_plan, wm36.ensure_effector(tool)); plan_time.append(time.time() - t0); it = pl36.intent; new_intent = it is not None and id(it) != last_intent; last_intent = id(it) if it is not None else None
             use38 = False
             if new_intent and n_act - last_route >= int(hc["route_every"]):
-                t1 = time.time(); prim, rr = pl38.plan_routes(m, agg); plan_time.append(time.time() - t1); last_route = n_act
+                t1 = time.time(); prim, rr = pl38.plan_routes_oracle(m, agg) if hc.get("oracle") else pl38.plan_routes(m, agg); plan_time.append(time.time() - t1); last_route = n_act
                 e36 = float(np.min(it["th_pred"])) if it.get("th_pred") is not None else float(pl36._goal_err(m, wxyz_to_R(m["q"]), R_plan)); rr = dict(rr, e36=e36, tick=n_act)
                 if prim is not None and rr["e38"] + float(hc["margin"]) < e36 and rr["sigma"] <= float(hc["sigma_max"]):
                     use38 = True

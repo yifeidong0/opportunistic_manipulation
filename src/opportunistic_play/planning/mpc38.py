@@ -237,6 +237,30 @@ class Planner38:
         _, i, e38, risk, sig, jm = best; uu, pr = cands[i]
         return pr, dict(choice=uu["family"], idx=int(i), e38=e38, risk=risk, sigma=sig, J_seq=jm, n_cands=len(cands), prep=bool(jm < J2.mean(0)[i] - 1e-6), plan_s=round(time.time() - t0, 2))
 
+    def plan_routes_oracle(self, m, agg):
+        """PRIVILEGED diagnostic for the hybrid (hybrid flag 'oracle', controller hyb38b_orc): the same route proposal pool as plan_routes, every
+        candidate executed in the simulator from the saved state with the same executor; returns (prim, rec) in plan_routes' format with
+        rec['e38'] = measured terminal goal error in MPC36 units (deg + 600 x m), rec['risk'] = measured failure endpoint, rec['sigma'] = 0.
+        Selection as plan_routes (e38 + 30 x risk). Not deployable."""
+        from opportunistic_play.phase38.exec38 import run_primitive
+        t0 = time.time(); m = dict(m, tokens=contact_tokens(agg, np.zeros(3, int))); cands = self._proposals(m)
+        if not cands:
+            return None, dict(choice="none", n_cands=0)
+        saved = self.u.get_state_dict(); best = None; outs = []
+        for i, (uu, pr) in enumerate(cands):
+            rec, _, _ = run_primitive(self.env, self.u, self.g, self.obj, self.bx, uu, saved, log=False)
+            if rec["endpoint"] == "entry_fail":
+                outs.append(None); continue
+            R2 = wxyz_to_R(rec["graph"]["q2"]); com2 = np.asarray(rec["graph"]["p2"]) + R2.apply(self.com_b); eR, ep = self.goal.errors(com2, R2)
+            e38 = float(eR * self.goal.mask_R + 600.0 * ep * self.goal.mask_p); risk = float(rec["endpoint"] in ("lost", "safety", "aborted", "timeout", "no_contact")); outs.append([uu["family"], rec["endpoint"], round(e38, 1)])
+            if best is None or e38 + 30.0 * risk < best[0]:
+                best = (e38 + 30.0 * risk, i, e38, risk)
+        self.u.set_state_dict(saved); self.u.agent.controller.reset()
+        if best is None:
+            return None, dict(choice="none", n_cands=len(cands), oracle=outs)
+        _, i, e38, risk = best; uu, _ = cands[i]; pr = Prim38(uu, self.g, self.obj, self.bx); pr.prepare(self.u.measure())
+        return pr, dict(choice=uu["family"], idx=int(i), e38=e38, risk=risk, sigma=0.0, n_cands=len(cands), oracle=outs, plan_s=round(time.time() - t0, 2))
+
     # ------------------------------------------------------------------ privileged diagnostic: rank the same proposals by executing them in the simulator
     def plan_oracle(self, m, agg):
         """orc38 (PRIVILEGED, diagnostic only): every proposal of the same pool is executed in the simulator from the saved state with the same executor; the candidate with the lowest measured goal error (+ duration + loss) is chosen and re-executed. Not deployable."""

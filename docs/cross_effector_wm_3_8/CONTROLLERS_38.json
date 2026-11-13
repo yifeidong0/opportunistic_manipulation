@@ -413,5 +413,28 @@
    "chunk": 80
   },
   "desc": "OURS38b-all (matched gate): the promoted hybrid (hyb38 gate) with wm38b-all = L1/L2 trained on all previous play plus F"
+ },
+ "hyb38b_orc": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80,
+   "oracle": true
+  },
+  "desc": "PRIVILEGED DIAGNOSTIC (not deployable; added 2026-11-13 23:0x, RESULTS \u00a75.14): ours38b_s with the route ranking (L2 depth-2 shortlist + L1 imagination) replaced by simulator rollout of every proposal in the same route pool from the saved state with the same executor; gate as ours38b_s (margin 10 against MPC36's predicted error; sigma = 0). Upper bound on what better route ranking alone could add; face-change trials of the development third only."
  }
 }
