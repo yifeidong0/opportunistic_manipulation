@@ -1,0 +1,2735 @@
+[
+ {
+  "ctx": "Q0-004_suga-073-e_lego-block",
+  "tool": "ycb:004_sugar_box",
+  "grasp": "004_sugar_box:g0",
+  "asset": "073-e_lego_duplo",
+  "fixture": "block",
+  "trials": [
+   "c38_trtr_id_pos_09"
+  ]
+ },
+ {
+  "ctx": "Q1-004_suga-BUNNY_RATT-step",
+  "tool": "ycb:004_sugar_box",
+  "grasp": "004_sugar_box:g0",
+  "asset": "BUNNY_RATTLE",
+  "fixture": "step",
+  "trials": [
+   "c38_tetr_id_pos_15"
+  ]
+ },
+ {
+  "ctx": "Q2-004_suga-Ecoforms_P-none",
+  "tool": "ycb:004_sugar_box",
+  "grasp": "004_sugar_box:g0",
+  "asset": "Ecoforms_Plant_Container_QP_Turquoise",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_rot_19"
+  ]
+ },
+ {
+  "ctx": "Q3-004_suga-Ecoforms_P-wall",
+  "tool": "ycb:004_sugar_box",
+  "grasp": "004_sugar_box:g0",
+  "asset": "Ecoforms_Plant_Container_QP_Turquoise",
+  "fixture": "wall",
+  "trials": [
+   "c38_trtr_id_rot_06"
+  ]
+ },
+ {
+  "ctx": "Q4-004_suga-Markings_L-rail",
+  "tool": "ycb:004_sugar_box",
+  "grasp": "004_sugar_box:g0",
+  "asset": "Markings_Letter_Holder",
+  "fixture": "rail",
+  "trials": [
+   "c38_tetr_ood_rot_18"
+  ]
+ },
+ {
+  "ctx": "Q5-004_suga-Office_Dep-wall",
+  "tool": "ycb:004_sugar_box",
+  "grasp": "004_sugar_box:g0",
+  "asset": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+  "fixture": "wall",
+  "trials": [
+   "c38_trtr_id_pose_25"
+  ]
+ },
+ {
+  "ctx": "Q6-004_suga-Teenage_Mu-none",
+  "tool": "ycb:004_sugar_box",
+  "grasp": "004_sugar_box:g0",
+  "asset": "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_rot_29"
+  ]
+ },
+ {
+  "ctx": "Q7-004_suga-Vtech_Roll-step",
+  "tool": "ycb:004_sugar_box",
+  "grasp": "004_sugar_box:g0",
+  "asset": "Vtech_Roll_Learn_Turtle",
+  "fixture": "step",
+  "trials": [
+   "c38_tetr_ood_rot_01"
+  ]
+ },
+ {
+  "ctx": "Q8-005_toma-036_wood_b-step",
+  "tool": "ycb:005_tomato_soup_can",
+  "grasp": "005_tomato_soup_can:g0",
+  "asset": "036_wood_block",
+  "fixture": "step",
+  "trials": [
+   "c38_trtr_id_pose_02"
+  ]
+ },
+ {
+  "ctx": "Q9-005_toma-071_nine_h-wall",
+  "tool": "ycb:005_tomato_soup_can",
+  "grasp": "005_tomato_soup_can:g0",
+  "asset": "071_nine_hole_peg_test",
+  "fixture": "wall",
+  "trials": [
+   "c38_trtr_ood_pose_02"
+  ]
+ },
+ {
+  "ctx": "Q10-005_toma-3D_Dollhou-step",
+  "tool": "ycb:005_tomato_soup_can",
+  "grasp": "005_tomato_soup_can:g0",
+  "asset": "3D_Dollhouse_Sink",
+  "fixture": "step",
+  "trials": [
+   "c38_tetr_ood_rot_19"
+  ]
+ },
+ {
+  "ctx": "Q11-005_toma-Crayola_Cr-wall",
+  "tool": "ycb:005_tomato_soup_can",
+  "grasp": "005_tomato_soup_can:g0",
+  "asset": "Crayola_Crayons_Washable_24_crayons",
+  "fixture": "wall",
+  "trials": [
+   "c38_tetr_id_pose_05"
+  ]
+ },
+ {
+  "ctx": "Q12-005_toma-Granimals_-block",
+  "tool": "ycb:005_tomato_soup_can",
+  "grasp": "005_tomato_soup_can:g0",
+  "asset": "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI",
+  "fixture": "block",
+  "trials": [
+   "c38_tetr_id_pose_22"
+  ]
+ },
+ {
+  "ctx": "Q13-005_toma-Guardians_-step",
+  "tool": "ycb:005_tomato_soup_can",
+  "grasp": "005_tomato_soup_can:g0",
+  "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+  "fixture": "step",
+  "trials": [
+   "c38_trtr_ood_pos_10"
+  ]
+ },
+ {
+  "ctx": "Q14-005_toma-Lego_Frien-none",
+  "tool": "ycb:005_tomato_soup_can",
+  "grasp": "005_tomato_soup_can:g0",
+  "asset": "Lego_Friends_Mia",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_pose_02"
+  ]
+ },
+ {
+  "ctx": "Q15-005_toma-Little_Big-step",
+  "tool": "ycb:005_tomato_soup_can",
+  "grasp": "005_tomato_soup_can:g0",
+  "asset": "Little_Big_Planet_3_Plush_Edition",
+  "fixture": "step",
+  "trials": [
+   "c38_tetr_id_pos_28"
+  ]
+ },
+ {
+  "ctx": "Q16-005_toma-Whey_Prote-wall",
+  "tool": "ycb:005_tomato_soup_can",
+  "grasp": "005_tomato_soup_can:g0",
+  "asset": "Whey_Protein_Chocolate_12_Packets",
+  "fixture": "wall",
+  "trials": [
+   "c38_tetr_id_pos_11"
+  ]
+ },
+ {
+  "ctx": "Q17-007_tuna-003_cracke-wall",
+  "tool": "ycb:007_tuna_fish_can",
+  "grasp": "007_tuna_fish_can:g0",
+  "asset": "003_cracker_box",
+  "fixture": "wall",
+  "trials": [
+   "c38_trtr_id_pose_22"
+  ]
+ },
+ {
+  "ctx": "Q18-007_tuna-036_wood_b-none",
+  "tool": "ycb:007_tuna_fish_can",
+  "grasp": "007_tuna_fish_can:g0",
+  "asset": "036_wood_block",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_pose_04"
+  ]
+ },
+ {
+  "ctx": "Q19-007_tuna-Circo_Fish-none",
+  "tool": "ycb:007_tuna_fish_can",
+  "grasp": "007_tuna_fish_can:g0",
+  "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_rot_08"
+  ]
+ },
+ {
+  "ctx": "Q20-007_tuna-Epson_DURA-wall",
+  "tool": "ycb:007_tuna_fish_can",
+  "grasp": "007_tuna_fish_can:g0",
+  "asset": "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S",
+  "fixture": "wall",
+  "trials": [
+   "c38_tetr_id_pos_23"
+  ]
+ },
+ {
+  "ctx": "Q21-007_tuna-Little_Big-none",
+  "tool": "ycb:007_tuna_fish_can",
+  "grasp": "007_tuna_fish_can:g0",
+  "asset": "Little_Big_Planet_3_Plush_Edition",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_pos_05"
+  ]
+ },
+ {
+  "ctx": "Q22-007_tuna-Markings_L-none",
+  "tool": "ycb:007_tuna_fish_can",
+  "grasp": "007_tuna_fish_can:g0",
+  "asset": "Markings_Letter_Holder",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_pose_15"
+  ]
+ },
+ {
+  "ctx": "Q23-007_tuna-Office_Dep-wall",
+  "tool": "ycb:007_tuna_fish_can",
+  "grasp": "007_tuna_fish_can:g0",
+  "asset": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+  "fixture": "wall",
+  "trials": [
+   "c38_trtr_id_pos_17"
+  ]
+ },
+ {
+  "ctx": "Q24-007_tuna-Perricone_-none",
+  "tool": "ycb:007_tuna_fish_can",
+  "grasp": "007_tuna_fish_can:g0",
+  "asset": "Perricone_MD_Cold_Plasma_Body",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_pos_06",
+   "c38_trtr_none_rot_25"
+  ]
+ },
+ {
+  "ctx": "Q25-007_tuna-Perricone_-wall",
+  "tool": "ycb:007_tuna_fish_can",
+  "grasp": "007_tuna_fish_can:g0",
+  "asset": "Perricone_MD_No_Bronzer_Bronzer",
+  "fixture": "wall",
+  "trials": [
+   "c38_tetr_ood_pose_29"
+  ]
+ },
+ {
+  "ctx": "Q26-007_tuna-Schleich_A-step",
+  "tool": "ycb:007_tuna_fish_can",
+  "grasp": "007_tuna_fish_can:g0",
+  "asset": "Schleich_African_Black_Rhino",
+  "fixture": "step",
+  "trials": [
+   "c38_trtr_ood_pose_21"
+  ]
+ },
+ {
+  "ctx": "Q27-007_tuna-Vtech_Roll-rail",
+  "tool": "ycb:007_tuna_fish_can",
+  "grasp": "007_tuna_fish_can:g0",
+  "asset": "Vtech_Roll_Learn_Turtle",
+  "fixture": "rail",
+  "trials": [
+   "c38_tetr_ood_pos_07"
+  ]
+ },
+ {
+  "ctx": "Q28-011_bana-008_puddin-block",
+  "tool": "ycb:011_banana",
+  "grasp": "011_banana:g0",
+  "asset": "008_pudding_box",
+  "fixture": "block",
+  "trials": [
+   "c38_trtr_id_pos_07"
+  ]
+ },
+ {
+  "ctx": "Q29-011_bana-073-a_lego-none",
+  "tool": "ycb:011_banana",
+  "grasp": "011_banana:g0",
+  "asset": "073-a_lego_duplo",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_pose_11"
+  ]
+ },
+ {
+  "ctx": "Q30-011_bana-BUNNY_RATT-step",
+  "tool": "ycb:011_banana",
+  "grasp": "011_banana:g0",
+  "asset": "BUNNY_RATTLE",
+  "fixture": "step",
+  "trials": [
+   "c38_tetr_id_pos_00"
+  ]
+ },
+ {
+  "ctx": "Q31-011_bana-Granimals_-wall",
+  "tool": "ycb:011_banana",
+  "grasp": "011_banana:g0",
+  "asset": "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI",
+  "fixture": "wall",
+  "trials": [
+   "c38_tetr_id_rot_16"
+  ]
+ },
+ {
+  "ctx": "Q32-011_bana-Perricone_-none",
+  "tool": "ycb:011_banana",
+  "grasp": "011_banana:g0",
+  "asset": "Perricone_MD_Chia_Serum",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_pos_26"
+  ]
+ },
+ {
+  "ctx": "Q33-011_bana-Wrigley_Or-wall",
+  "tool": "ycb:011_banana",
+  "grasp": "011_banana:g0",
+  "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+  "fixture": "wall",
+  "trials": [
+   "c38_trtr_ood_pos_28"
+  ]
+ },
+ {
+  "ctx": "Q34-013_appl-073-a_lego-wall",
+  "tool": "ycb:013_apple",
+  "grasp": "013_apple:g0",
+  "asset": "073-a_lego_duplo",
+  "fixture": "wall",
+  "trials": [
+   "c38_trtr_ood_rot_01"
+  ]
+ },
+ {
+  "ctx": "Q35-013_appl-3D_Dollhou-none",
+  "tool": "ycb:013_apple",
+  "grasp": "013_apple:g0",
+  "asset": "3D_Dollhouse_Sink",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_pos_01"
+  ]
+ },
+ {
+  "ctx": "Q36-013_appl-COAST_GUAR-none",
+  "tool": "ycb:013_apple",
+  "grasp": "013_apple:g0",
+  "asset": "COAST_GUARD_BOAT",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_pos_28"
+  ]
+ },
+ {
+  "ctx": "Q37-013_appl-Epson_DURA-none",
+  "tool": "ycb:013_apple",
+  "grasp": "013_apple:g0",
+  "asset": "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_pose_01"
+  ]
+ },
+ {
+  "ctx": "Q38-013_appl-Epson_DURA-wall",
+  "tool": "ycb:013_apple",
+  "grasp": "013_apple:g0",
+  "asset": "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S",
+  "fixture": "wall",
+  "trials": [
+   "c38_tetr_ood_pos_20"
+  ]
+ },
+ {
+  "ctx": "Q39-013_appl-Little_Big-wall",
+  "tool": "ycb:013_apple",
+  "grasp": "013_apple:g0",
+  "asset": "Little_Big_Planet_3_Plush_Edition",
+  "fixture": "wall",
+  "trials": [
+   "c38_tetr_id_pose_15"
+  ]
+ },
+ {
+  "ctx": "Q40-013_appl-SCHOOL_BUS-rail",
+  "tool": "ycb:013_apple",
+  "grasp": "013_apple:g0",
+  "asset": "SCHOOL_BUS",
+  "fixture": "rail",
+  "trials": [
+   "c38_tetr_id_pose_13"
+  ]
+ },
+ {
+  "ctx": "Q41-026_spon-008_puddin-block",
+  "tool": "ycb:026_sponge",
+  "grasp": "026_sponge:g0",
+  "asset": "008_pudding_box",
+  "fixture": "block",
+  "trials": [
+   "c38_trtr_ood_pos_17"
+  ]
+ },
+ {
+  "ctx": "Q42-026_spon-Crayola_Cr-step",
+  "tool": "ycb:026_sponge",
+  "grasp": "026_sponge:g0",
+  "asset": "Crayola_Crayons_Washable_24_crayons",
+  "fixture": "step",
+  "trials": [
+   "c38_tetr_id_pose_20"
+  ]
+ },
+ {
+  "ctx": "Q43-026_spon-Ecoforms_P-none",
+  "tool": "ycb:026_sponge",
+  "grasp": "026_sponge:g0",
+  "asset": "Ecoforms_Plant_Container_QP_Turquoise",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_pose_16"
+  ]
+ },
+ {
+  "ctx": "Q44-026_spon-Little_Big-none",
+  "tool": "ycb:026_sponge",
+  "grasp": "026_sponge:g0",
+  "asset": "Little_Big_Planet_3_Plush_Edition",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_rot_11"
+  ]
+ },
+ {
+  "ctx": "Q45-026_spon-Perricone_-rail",
+  "tool": "ycb:026_sponge",
+  "grasp": "026_sponge:g0",
+  "asset": "Perricone_MD_Chia_Serum",
+  "fixture": "rail",
+  "trials": [
+   "c38_tetr_id_rot_12"
+  ]
+ },
+ {
+  "ctx": "Q46-026_spon-Perricone_-wall",
+  "tool": "ycb:026_sponge",
+  "grasp": "026_sponge:g0",
+  "asset": "Perricone_MD_Cold_Plasma_Body",
+  "fixture": "wall",
+  "trials": [
+   "c38_trtr_ood_pose_06"
+  ]
+ },
+ {
+  "ctx": "Q47-026_spon-Teenage_Mu-wall",
+  "tool": "ycb:026_sponge",
+  "grasp": "026_sponge:g0",
+  "asset": "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure",
+  "fixture": "wall",
+  "trials": [
+   "c38_tetr_ood_rot_17"
+  ]
+ },
+ {
+  "ctx": "Q48-030_fork-036_wood_b-step",
+  "tool": "ycb:030_fork",
+  "grasp": "030_fork:g0",
+  "asset": "036_wood_block",
+  "fixture": "step",
+  "trials": [
+   "c38_trtr_id_pos_03"
+  ]
+ },
+ {
+  "ctx": "Q49-030_fork-061_foam_b-none",
+  "tool": "ycb:030_fork",
+  "grasp": "030_fork:g0",
+  "asset": "061_foam_brick",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_pos_21"
+  ]
+ },
+ {
+  "ctx": "Q50-030_fork-073-a_lego-step",
+  "tool": "ycb:030_fork",
+  "grasp": "030_fork:g0",
+  "asset": "073-a_lego_duplo",
+  "fixture": "step",
+  "trials": [
+   "c38_trtr_ood_rot_22"
+  ]
+ },
+ {
+  "ctx": "Q51-030_fork-BUNNY_RATT-block",
+  "tool": "ycb:030_fork",
+  "grasp": "030_fork:g0",
+  "asset": "BUNNY_RATTLE",
+  "fixture": "block",
+  "trials": [
+   "c38_tetr_ood_pose_16"
+  ]
+ },
+ {
+  "ctx": "Q52-030_fork-COAST_GUAR-none",
+  "tool": "ycb:030_fork",
+  "grasp": "030_fork:g0",
+  "asset": "COAST_GUARD_BOAT",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_rot_06"
+  ]
+ },
+ {
+  "ctx": "Q53-030_fork-COAST_GUAR-wall",
+  "tool": "ycb:030_fork",
+  "grasp": "030_fork:g0",
+  "asset": "COAST_GUARD_BOAT",
+  "fixture": "wall",
+  "trials": [
+   "c38_trtr_id_pose_07"
+  ]
+ },
+ {
+  "ctx": "Q54-030_fork-Guardians_-none",
+  "tool": "ycb:030_fork",
+  "grasp": "030_fork:g0",
+  "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_pos_19"
+  ]
+ },
+ {
+  "ctx": "Q55-030_fork-Markings_L-step",
+  "tool": "ycb:030_fork",
+  "grasp": "030_fork:g0",
+  "asset": "Markings_Letter_Holder",
+  "fixture": "step",
+  "trials": [
+   "c38_tetr_id_pos_09"
+  ]
+ },
+ {
+  "ctx": "Q56-030_fork-Perricone_-block",
+  "tool": "ycb:030_fork",
+  "grasp": "030_fork:g0",
+  "asset": "Perricone_MD_No_Bronzer_Bronzer",
+  "fixture": "block",
+  "trials": [
+   "c38_tetr_ood_pos_00",
+   "c38_tetr_ood_pose_14"
+  ]
+ },
+ {
+  "ctx": "Q57-030_fork-Tune_Belt_-block",
+  "tool": "ycb:030_fork",
+  "grasp": "030_fork:g0",
+  "asset": "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3",
+  "fixture": "block",
+  "trials": [
+   "c38_tetr_ood_pos_17"
+  ]
+ },
+ {
+  "ctx": "Q58-030_fork-Tune_Belt_-none",
+  "tool": "ycb:030_fork",
+  "grasp": "030_fork:g0",
+  "asset": "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_pose_22"
+  ]
+ },
+ {
+  "ctx": "Q59-030_fork-Whey_Prote-none",
+  "tool": "ycb:030_fork",
+  "grasp": "030_fork:g0",
+  "asset": "Whey_Protein_Chocolate_12_Packets",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_pos_23"
+  ]
+ },
+ {
+  "ctx": "Q60-030_fork-Wooden_ABC-none",
+  "tool": "ycb:030_fork",
+  "grasp": "030_fork:g0",
+  "asset": "Wooden_ABC_123_Blocks_50_pack",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_rot_24"
+  ]
+ },
+ {
+  "ctx": "Q61-031_spoo-061_foam_b-none",
+  "tool": "ycb:031_spoon",
+  "grasp": "031_spoon:g0",
+  "asset": "061_foam_brick",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_rot_13"
+  ]
+ },
+ {
+  "ctx": "Q62-031_spoo-071_nine_h-wall",
+  "tool": "ycb:031_spoon",
+  "grasp": "031_spoon:g0",
+  "asset": "071_nine_hole_peg_test",
+  "fixture": "wall",
+  "trials": [
+   "c38_trtr_id_pos_08"
+  ]
+ },
+ {
+  "ctx": "Q63-031_spoo-073-e_lego-none",
+  "tool": "ycb:031_spoon",
+  "grasp": "031_spoon:g0",
+  "asset": "073-e_lego_duplo",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_pose_10"
+  ]
+ },
+ {
+  "ctx": "Q64-031_spoo-BUNNY_RATT-block",
+  "tool": "ycb:031_spoon",
+  "grasp": "031_spoon:g0",
+  "asset": "BUNNY_RATTLE",
+  "fixture": "block",
+  "trials": [
+   "c38_tetr_ood_rot_08"
+  ]
+ },
+ {
+  "ctx": "Q65-031_spoo-Ecoforms_P-wall",
+  "tool": "ycb:031_spoon",
+  "grasp": "031_spoon:g0",
+  "asset": "Ecoforms_Plant_Container_QP_Turquoise",
+  "fixture": "wall",
+  "trials": [
+   "c38_trtr_ood_pos_08"
+  ]
+ },
+ {
+  "ctx": "Q66-031_spoo-Granimals_-wall",
+  "tool": "ycb:031_spoon",
+  "grasp": "031_spoon:g0",
+  "asset": "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI",
+  "fixture": "wall",
+  "trials": [
+   "c38_tetr_id_rot_01"
+  ]
+ },
+ {
+  "ctx": "Q67-031_spoo-Thomas_Fri-rail",
+  "tool": "ycb:031_spoon",
+  "grasp": "031_spoon:g0",
+  "asset": "Thomas_Friends_Woodan_Railway_Henry",
+  "fixture": "rail",
+  "trials": [
+   "c38_trtr_id_rot_28"
+  ]
+ },
+ {
+  "ctx": "Q68-031_spoo-Vtech_Roll-none",
+  "tool": "ycb:031_spoon",
+  "grasp": "031_spoon:g0",
+  "asset": "Vtech_Roll_Learn_Turtle",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_rot_21"
+  ]
+ },
+ {
+  "ctx": "Q69-031_spoo-Whey_Prote-block",
+  "tool": "ycb:031_spoon",
+  "grasp": "031_spoon:g0",
+  "asset": "Whey_Protein_Chocolate_12_Packets",
+  "fixture": "block",
+  "trials": [
+   "c38_tetr_id_pose_02"
+  ]
+ },
+ {
+  "ctx": "Q70-031_spoo-Wooden_ABC-none",
+  "tool": "ycb:031_spoon",
+  "grasp": "031_spoon:g0",
+  "asset": "Wooden_ABC_123_Blocks_50_pack",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_pose_08"
+  ]
+ },
+ {
+  "ctx": "Q71-032_knif-003_cracke-none",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "003_cracker_box",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_pos_11"
+  ]
+ },
+ {
+  "ctx": "Q72-032_knif-008_puddin-none",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "008_pudding_box",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_rot_08"
+  ]
+ },
+ {
+  "ctx": "Q73-032_knif-036_wood_b-none",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "036_wood_block",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_rot_18"
+  ]
+ },
+ {
+  "ctx": "Q74-032_knif-036_wood_b-wall",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "036_wood_block",
+  "fixture": "wall",
+  "trials": [
+   "c38_trte_id_pos_24"
+  ]
+ },
+ {
+  "ctx": "Q75-032_knif-061_foam_b-none",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "061_foam_brick",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_pose_18"
+  ]
+ },
+ {
+  "ctx": "Q76-032_knif-073-a_lego-none",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "073-a_lego_duplo",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_rot_13"
+  ]
+ },
+ {
+  "ctx": "Q77-032_knif-3D_Dollhou-step",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "3D_Dollhouse_Sink",
+  "fixture": "step",
+  "trials": [
+   "c38_tete_ood_pose_06"
+  ]
+ },
+ {
+  "ctx": "Q78-032_knif-3D_Dollhou-block",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "3D_Dollhouse_Swing",
+  "fixture": "block",
+  "trials": [
+   "c38_trte_ood_rot_24"
+  ]
+ },
+ {
+  "ctx": "Q79-032_knif-3D_Dollhou-none",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "3D_Dollhouse_Swing",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_pos_28"
+  ]
+ },
+ {
+  "ctx": "Q80-032_knif-BlackBlack-none",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "BlackBlack_Nintendo_3DSXL",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_pos_01"
+  ]
+ },
+ {
+  "ctx": "Q81-032_knif-Ecoforms_P-none",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "Ecoforms_Plant_Container_QP_Turquoise",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_rot_03"
+  ]
+ },
+ {
+  "ctx": "Q82-032_knif-Epson_DURA-block",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S",
+  "fixture": "block",
+  "trials": [
+   "c38_tete_id_pose_06"
+  ]
+ },
+ {
+  "ctx": "Q83-032_knif-Epson_DURA-rail",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S",
+  "fixture": "rail",
+  "trials": [
+   "c38_tete_id_pos_14"
+  ]
+ },
+ {
+  "ctx": "Q84-032_knif-Granimals_-none",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_pose_16"
+  ]
+ },
+ {
+  "ctx": "Q85-032_knif-Granimals_-step",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI",
+  "fixture": "step",
+  "trials": [
+   "c38_tete_id_rot_08"
+  ]
+ },
+ {
+  "ctx": "Q86-032_knif-Granimals_-wall",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI",
+  "fixture": "wall",
+  "trials": [
+   "c38_tete_ood_rot_07"
+  ]
+ },
+ {
+  "ctx": "Q87-032_knif-Great_Dino-block",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "Great_Dinos_Triceratops_Toy",
+  "fixture": "block",
+  "trials": [
+   "c38_trte_id_rot_17"
+  ]
+ },
+ {
+  "ctx": "Q88-032_knif-Great_Dino-step",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "Great_Dinos_Triceratops_Toy",
+  "fixture": "step",
+  "trials": [
+   "c38_trte_ood_pose_16"
+  ]
+ },
+ {
+  "ctx": "Q89-032_knif-Lego_Frien-step",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "Lego_Friends_Mia",
+  "fixture": "step",
+  "trials": [
+   "c38_trte_id_pose_15"
+  ]
+ },
+ {
+  "ctx": "Q90-032_knif-Little_Big-none",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "Little_Big_Planet_3_Plush_Edition",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_rot_06"
+  ]
+ },
+ {
+  "ctx": "Q91-032_knif-Markings_L-block",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "Markings_Letter_Holder",
+  "fixture": "block",
+  "trials": [
+   "c38_tete_id_rot_03"
+  ]
+ },
+ {
+  "ctx": "Q92-032_knif-Markings_L-wall",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "Markings_Letter_Holder",
+  "fixture": "wall",
+  "trials": [
+   "c38_tete_ood_pos_07"
+  ]
+ },
+ {
+  "ctx": "Q93-032_knif-Office_Dep-step",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+  "fixture": "step",
+  "trials": [
+   "c38_trte_ood_pos_05"
+  ]
+ },
+ {
+  "ctx": "Q94-032_knif-Office_Dep-wall",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+  "fixture": "wall",
+  "trials": [
+   "c38_trte_id_pose_20"
+  ]
+ },
+ {
+  "ctx": "Q95-032_knif-Perricone_-rail",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "Perricone_MD_Cold_Plasma_Body",
+  "fixture": "rail",
+  "trials": [
+   "c38_trte_ood_pos_20"
+  ]
+ },
+ {
+  "ctx": "Q96-032_knif-Perricone_-step",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "Perricone_MD_Cold_Plasma_Body",
+  "fixture": "step",
+  "trials": [
+   "c38_trte_id_pose_05"
+  ]
+ },
+ {
+  "ctx": "Q97-032_knif-Teenage_Mu-none",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_pose_04"
+  ]
+ },
+ {
+  "ctx": "Q98-032_knif-Whey_Prote-none",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "Whey_Protein_Chocolate_12_Packets",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_pos_01",
+   "c38_tete_none_rot_11"
+  ]
+ },
+ {
+  "ctx": "Q99-032_knif-Wooden_ABC-rail",
+  "tool": "ycb:032_knife",
+  "grasp": "032_knife:g0",
+  "asset": "Wooden_ABC_123_Blocks_50_pack",
+  "fixture": "rail",
+  "trials": [
+   "c38_tete_id_pos_26"
+  ]
+ },
+ {
+  "ctx": "Q100-037_scis-008_puddin-step",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "008_pudding_box",
+  "fixture": "step",
+  "trials": [
+   "c38_trte_id_pos_05"
+  ]
+ },
+ {
+  "ctx": "Q101-037_scis-071_nine_h-none",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "071_nine_hole_peg_test",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_pose_24"
+  ]
+ },
+ {
+  "ctx": "Q102-037_scis-073-a_lego-wall",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "073-a_lego_duplo",
+  "fixture": "wall",
+  "trials": [
+   "c38_trte_id_pos_27"
+  ]
+ },
+ {
+  "ctx": "Q103-037_scis-3D_Dollhou-block",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "3D_Dollhouse_Sink",
+  "fixture": "block",
+  "trials": [
+   "c38_tete_ood_pos_28"
+  ]
+ },
+ {
+  "ctx": "Q104-037_scis-BUNNY_RATT-wall",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "BUNNY_RATTLE",
+  "fixture": "wall",
+  "trials": [
+   "c38_tete_id_pose_03",
+   "c38_tete_ood_pose_13"
+  ]
+ },
+ {
+  "ctx": "Q105-037_scis-COAST_GUAR-step",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "COAST_GUARD_BOAT",
+  "fixture": "step",
+  "trials": [
+   "c38_trte_id_rot_18"
+  ]
+ },
+ {
+  "ctx": "Q106-037_scis-Crayola_Cr-step",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Crayola_Crayons_Washable_24_crayons",
+  "fixture": "step",
+  "trials": [
+   "c38_tete_ood_rot_04"
+  ]
+ },
+ {
+  "ctx": "Q107-037_scis-Crayola_Cr-wall",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Crayola_Crayons_Washable_24_crayons",
+  "fixture": "wall",
+  "trials": [
+   "c38_tete_id_pos_10"
+  ]
+ },
+ {
+  "ctx": "Q108-037_scis-Ecoforms_P-wall",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Ecoforms_Plant_Container_QP_Turquoise",
+  "fixture": "wall",
+  "trials": [
+   "c38_trte_id_pose_04"
+  ]
+ },
+ {
+  "ctx": "Q109-037_scis-Granimals_-wall",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI",
+  "fixture": "wall",
+  "trials": [
+   "c38_tete_ood_pose_20"
+  ]
+ },
+ {
+  "ctx": "Q110-037_scis-Guardians_-none",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_pos_09",
+   "c38_trte_none_pose_02"
+  ]
+ },
+ {
+  "ctx": "Q111-037_scis-Lego_Frien-step",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Lego_Friends_Mia",
+  "fixture": "step",
+  "trials": [
+   "c38_trte_ood_pos_13"
+  ]
+ },
+ {
+  "ctx": "Q112-037_scis-Little_Big-step",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Little_Big_Planet_3_Plush_Edition",
+  "fixture": "step",
+  "trials": [
+   "c38_tete_id_pose_25"
+  ]
+ },
+ {
+  "ctx": "Q113-037_scis-Little_Big-wall",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Little_Big_Planet_3_Plush_Edition",
+  "fixture": "wall",
+  "trials": [
+   "c38_tete_id_rot_06"
+  ]
+ },
+ {
+  "ctx": "Q114-037_scis-Markings_L-none",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Markings_Letter_Holder",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_pose_07"
+  ]
+ },
+ {
+  "ctx": "Q115-037_scis-Markings_L-step",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Markings_Letter_Holder",
+  "fixture": "step",
+  "trials": [
+   "c38_tete_id_rot_18"
+  ]
+ },
+ {
+  "ctx": "Q116-037_scis-Office_Dep-wall",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+  "fixture": "wall",
+  "trials": [
+   "c38_trte_ood_pose_17"
+  ]
+ },
+ {
+  "ctx": "Q117-037_scis-Office_Dep-step",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+  "fixture": "step",
+  "trials": [
+   "c38_trte_ood_rot_01"
+  ]
+ },
+ {
+  "ctx": "Q118-037_scis-Perricone_-none",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Perricone_MD_Chia_Serum",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_pos_02"
+  ]
+ },
+ {
+  "ctx": "Q119-037_scis-Perricone_-step",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Perricone_MD_Chia_Serum",
+  "fixture": "step",
+  "trials": [
+   "c38_tete_ood_rot_26"
+  ]
+ },
+ {
+  "ctx": "Q120-037_scis-Perricone_-none",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Perricone_MD_No_Bronzer_Bronzer",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_rot_00"
+  ]
+ },
+ {
+  "ctx": "Q121-037_scis-Perricone_-rail",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Perricone_MD_No_Bronzer_Bronzer",
+  "fixture": "rail",
+  "trials": [
+   "c38_tete_ood_pos_23"
+  ]
+ },
+ {
+  "ctx": "Q122-037_scis-Teenage_Mu-block",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure",
+  "fixture": "block",
+  "trials": [
+   "c38_tete_id_pose_15"
+  ]
+ },
+ {
+  "ctx": "Q123-037_scis-Teenage_Mu-wall",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure",
+  "fixture": "wall",
+  "trials": [
+   "c38_tete_id_rot_01"
+  ]
+ },
+ {
+  "ctx": "Q124-037_scis-Thomas_Fri-none",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Thomas_Friends_Woodan_Railway_Henry",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_pos_19"
+  ]
+ },
+ {
+  "ctx": "Q125-037_scis-Thomas_Fri-step",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Thomas_Friends_Woodan_Railway_Henry",
+  "fixture": "step",
+  "trials": [
+   "c38_trte_id_pos_10"
+  ]
+ },
+ {
+  "ctx": "Q126-037_scis-Thomas_Fri-wall",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Thomas_Friends_Woodan_Railway_Henry",
+  "fixture": "wall",
+  "trials": [
+   "c38_trte_ood_pose_29"
+  ]
+ },
+ {
+  "ctx": "Q127-037_scis-Vtech_Roll-none",
+  "tool": "ycb:037_scissors",
+  "grasp": "037_scissors:g0",
+  "asset": "Vtech_Roll_Learn_Turtle",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_pos_07"
+  ]
+ },
+ {
+  "ctx": "Q128-040_larg-036_wood_b-wall",
+  "tool": "ycb:040_large_marker",
+  "grasp": "040_large_marker:g0",
+  "asset": "036_wood_block",
+  "fixture": "wall",
+  "trials": [
+   "c38_trtr_ood_rot_26"
+  ]
+ },
+ {
+  "ctx": "Q129-040_larg-3D_Dollhou-step",
+  "tool": "ycb:040_large_marker",
+  "grasp": "040_large_marker:g0",
+  "asset": "3D_Dollhouse_Swing",
+  "fixture": "step",
+  "trials": [
+   "c38_trtr_id_rot_01"
+  ]
+ },
+ {
+  "ctx": "Q130-040_larg-BUNNY_RATT-none",
+  "tool": "ycb:040_large_marker",
+  "grasp": "040_large_marker:g0",
+  "asset": "BUNNY_RATTLE",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_pos_15"
+  ]
+ },
+ {
+  "ctx": "Q131-040_larg-Granimals_-wall",
+  "tool": "ycb:040_large_marker",
+  "grasp": "040_large_marker:g0",
+  "asset": "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI",
+  "fixture": "wall",
+  "trials": [
+   "c38_tetr_id_pos_18"
+  ]
+ },
+ {
+  "ctx": "Q132-040_larg-Lego_Frien-block",
+  "tool": "ycb:040_large_marker",
+  "grasp": "040_large_marker:g0",
+  "asset": "Lego_Friends_Mia",
+  "fixture": "block",
+  "trials": [
+   "c38_trtr_ood_pos_09"
+  ]
+ },
+ {
+  "ctx": "Q133-040_larg-Little_Big-none",
+  "tool": "ycb:040_large_marker",
+  "grasp": "040_large_marker:g0",
+  "asset": "Little_Big_Planet_3_Plush_Edition",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_pose_17"
+  ]
+ },
+ {
+  "ctx": "Q134-040_larg-Thomas_Fri-wall",
+  "tool": "ycb:040_large_marker",
+  "grasp": "040_large_marker:g0",
+  "asset": "Thomas_Friends_Woodan_Railway_Henry",
+  "fixture": "wall",
+  "trials": [
+   "c38_trtr_id_pos_04",
+   "c38_trtr_ood_rot_09"
+  ]
+ },
+ {
+  "ctx": "Q135-042_adju-008_puddin-none",
+  "tool": "ycb:042_adjustable_wrench",
+  "grasp": "042_adjustable_wrench:g0",
+  "asset": "008_pudding_box",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_pose_22"
+  ]
+ },
+ {
+  "ctx": "Q136-042_adju-036_wood_b-none",
+  "tool": "ycb:042_adjustable_wrench",
+  "grasp": "042_adjustable_wrench:g0",
+  "asset": "036_wood_block",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_pos_26"
+  ]
+ },
+ {
+  "ctx": "Q137-042_adju-071_nine_h-step",
+  "tool": "ycb:042_adjustable_wrench",
+  "grasp": "042_adjustable_wrench:g0",
+  "asset": "071_nine_hole_peg_test",
+  "fixture": "step",
+  "trials": [
+   "c38_trtr_ood_rot_00"
+  ]
+ },
+ {
+  "ctx": "Q138-042_adju-3D_Dollhou-step",
+  "tool": "ycb:042_adjustable_wrench",
+  "grasp": "042_adjustable_wrench:g0",
+  "asset": "3D_Dollhouse_Sink",
+  "fixture": "step",
+  "trials": [
+   "c38_tetr_ood_pose_00"
+  ]
+ },
+ {
+  "ctx": "Q139-042_adju-3D_Dollhou-wall",
+  "tool": "ycb:042_adjustable_wrench",
+  "grasp": "042_adjustable_wrench:g0",
+  "asset": "3D_Dollhouse_Sink",
+  "fixture": "wall",
+  "trials": [
+   "c38_tetr_ood_pos_04"
+  ]
+ },
+ {
+  "ctx": "Q140-042_adju-BUNNY_RATT-wall",
+  "tool": "ycb:042_adjustable_wrench",
+  "grasp": "042_adjustable_wrench:g0",
+  "asset": "BUNNY_RATTLE",
+  "fixture": "wall",
+  "trials": [
+   "c38_tetr_id_pose_25"
+  ]
+ },
+ {
+  "ctx": "Q141-042_adju-COAST_GUAR-step",
+  "tool": "ycb:042_adjustable_wrench",
+  "grasp": "042_adjustable_wrench:g0",
+  "asset": "COAST_GUARD_BOAT",
+  "fixture": "step",
+  "trials": [
+   "c38_trtr_ood_rot_15"
+  ]
+ },
+ {
+  "ctx": "Q142-042_adju-Markings_L-step",
+  "tool": "ycb:042_adjustable_wrench",
+  "grasp": "042_adjustable_wrench:g0",
+  "asset": "Markings_Letter_Holder",
+  "fixture": "step",
+  "trials": [
+   "c38_tetr_ood_pose_17"
+  ]
+ },
+ {
+  "ctx": "Q143-042_adju-Perricone_-none",
+  "tool": "ycb:042_adjustable_wrench",
+  "grasp": "042_adjustable_wrench:g0",
+  "asset": "Perricone_MD_No_Bronzer_Bronzer",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_rot_03"
+  ]
+ },
+ {
+  "ctx": "Q144-042_adju-Perricone_-step",
+  "tool": "ycb:042_adjustable_wrench",
+  "grasp": "042_adjustable_wrench:g0",
+  "asset": "Perricone_MD_No_Bronzer_Bronzer",
+  "fixture": "step",
+  "trials": [
+   "c38_tetr_id_pose_08"
+  ]
+ },
+ {
+  "ctx": "Q145-042_adju-SCHOOL_BUS-wall",
+  "tool": "ycb:042_adjustable_wrench",
+  "grasp": "042_adjustable_wrench:g0",
+  "asset": "SCHOOL_BUS",
+  "fixture": "wall",
+  "trials": [
+   "c38_tetr_id_pos_21"
+  ]
+ },
+ {
+  "ctx": "Q146-042_adju-Teenage_Mu-none",
+  "tool": "ycb:042_adjustable_wrench",
+  "grasp": "042_adjustable_wrench:g0",
+  "asset": "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_pos_29"
+  ]
+ },
+ {
+  "ctx": "Q147-042_adju-Thomas_Fri-none",
+  "tool": "ycb:042_adjustable_wrench",
+  "grasp": "042_adjustable_wrench:g0",
+  "asset": "Thomas_Friends_Woodan_Railway_Henry",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_pose_20"
+  ]
+ },
+ {
+  "ctx": "Q148-042_adju-Whey_Prote-wall",
+  "tool": "ycb:042_adjustable_wrench",
+  "grasp": "042_adjustable_wrench:g0",
+  "asset": "Whey_Protein_Chocolate_12_Packets",
+  "fixture": "wall",
+  "trials": [
+   "c38_tetr_id_rot_17"
+  ]
+ },
+ {
+  "ctx": "Q149-043_phil-061_foam_b-none",
+  "tool": "ycb:043_phillips_screwdriver",
+  "grasp": "043_phillips_screwdriver:g0",
+  "asset": "061_foam_brick",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_pos_00"
+  ]
+ },
+ {
+  "ctx": "Q150-043_phil-3D_Dollhou-none",
+  "tool": "ycb:043_phillips_screwdriver",
+  "grasp": "043_phillips_screwdriver:g0",
+  "asset": "3D_Dollhouse_Swing",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_pos_15"
+  ]
+ },
+ {
+  "ctx": "Q151-043_phil-COAST_GUAR-none",
+  "tool": "ycb:043_phillips_screwdriver",
+  "grasp": "043_phillips_screwdriver:g0",
+  "asset": "COAST_GUARD_BOAT",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_rot_27"
+  ]
+ },
+ {
+  "ctx": "Q152-043_phil-Little_Big-none",
+  "tool": "ycb:043_phillips_screwdriver",
+  "grasp": "043_phillips_screwdriver:g0",
+  "asset": "Little_Big_Planet_3_Plush_Edition",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_rot_26"
+  ]
+ },
+ {
+  "ctx": "Q153-043_phil-Perricone_-block",
+  "tool": "ycb:043_phillips_screwdriver",
+  "grasp": "043_phillips_screwdriver:g0",
+  "asset": "Perricone_MD_Chia_Serum",
+  "fixture": "block",
+  "trials": [
+   "c38_tetr_ood_rot_24"
+  ]
+ },
+ {
+  "ctx": "Q154-043_phil-Tune_Belt_-none",
+  "tool": "ycb:043_phillips_screwdriver",
+  "grasp": "043_phillips_screwdriver:g0",
+  "asset": "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_pos_10"
+  ]
+ },
+ {
+  "ctx": "Q155-043_phil-Wooden_ABC-none",
+  "tool": "ycb:043_phillips_screwdriver",
+  "grasp": "043_phillips_screwdriver:g0",
+  "asset": "Wooden_ABC_123_Blocks_50_pack",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_rot_09"
+  ]
+ },
+ {
+  "ctx": "Q156-044_flat-003_cracke-block",
+  "tool": "ycb:044_flat_screwdriver",
+  "grasp": "044_flat_screwdriver:g0",
+  "asset": "003_cracker_box",
+  "fixture": "block",
+  "trials": [
+   "c38_trtr_id_pos_06"
+  ]
+ },
+ {
+  "ctx": "Q157-044_flat-073-e_lego-none",
+  "tool": "ycb:044_flat_screwdriver",
+  "grasp": "044_flat_screwdriver:g0",
+  "asset": "073-e_lego_duplo",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_rot_00"
+  ]
+ },
+ {
+  "ctx": "Q158-044_flat-BUNNY_RATT-block",
+  "tool": "ycb:044_flat_screwdriver",
+  "grasp": "044_flat_screwdriver:g0",
+  "asset": "BUNNY_RATTLE",
+  "fixture": "block",
+  "trials": [
+   "c38_tetr_ood_pos_26"
+  ]
+ },
+ {
+  "ctx": "Q159-044_flat-BUNNY_RATT-rail",
+  "tool": "ycb:044_flat_screwdriver",
+  "grasp": "044_flat_screwdriver:g0",
+  "asset": "BUNNY_RATTLE",
+  "fixture": "rail",
+  "trials": [
+   "c38_tetr_ood_pose_01"
+  ]
+ },
+ {
+  "ctx": "Q160-044_flat-Great_Dino-rail",
+  "tool": "ycb:044_flat_screwdriver",
+  "grasp": "044_flat_screwdriver:g0",
+  "asset": "Great_Dinos_Triceratops_Toy",
+  "fixture": "rail",
+  "trials": [
+   "c38_trtr_ood_pose_07"
+  ]
+ },
+ {
+  "ctx": "Q161-044_flat-Office_Dep-step",
+  "tool": "ycb:044_flat_screwdriver",
+  "grasp": "044_flat_screwdriver:g0",
+  "asset": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+  "fixture": "step",
+  "trials": [
+   "c38_trtr_id_rot_10"
+  ]
+ },
+ {
+  "ctx": "Q162-044_flat-Office_Dep-step",
+  "tool": "ycb:044_flat_screwdriver",
+  "grasp": "044_flat_screwdriver:g0",
+  "asset": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+  "fixture": "step",
+  "trials": [
+   "c38_trtr_ood_pos_23"
+  ]
+ },
+ {
+  "ctx": "Q163-044_flat-Perricone_-none",
+  "tool": "ycb:044_flat_screwdriver",
+  "grasp": "044_flat_screwdriver:g0",
+  "asset": "Perricone_MD_Cold_Plasma_Body",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_pos_27"
+  ]
+ },
+ {
+  "ctx": "Q164-044_flat-Perricone_-step",
+  "tool": "ycb:044_flat_screwdriver",
+  "grasp": "044_flat_screwdriver:g0",
+  "asset": "Perricone_MD_No_Bronzer_Bronzer",
+  "fixture": "step",
+  "trials": [
+   "c38_tetr_id_pos_29"
+  ]
+ },
+ {
+  "ctx": "Q165-044_flat-SCHOOL_BUS-wall",
+  "tool": "ycb:044_flat_screwdriver",
+  "grasp": "044_flat_screwdriver:g0",
+  "asset": "SCHOOL_BUS",
+  "fixture": "wall",
+  "trials": [
+   "c38_tetr_id_pose_28"
+  ]
+ },
+ {
+  "ctx": "Q166-044_flat-Teenage_Mu-wall",
+  "tool": "ycb:044_flat_screwdriver",
+  "grasp": "044_flat_screwdriver:g0",
+  "asset": "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure",
+  "fixture": "wall",
+  "trials": [
+   "c38_tetr_ood_pos_09"
+  ]
+ },
+ {
+  "ctx": "Q167-050_medi-3D_Dollhou-block",
+  "tool": "ycb:050_medium_clamp",
+  "grasp": "050_medium_clamp:g0",
+  "asset": "3D_Dollhouse_Sink",
+  "fixture": "block",
+  "trials": [
+   "c38_tetr_ood_pose_15"
+  ]
+ },
+ {
+  "ctx": "Q168-050_medi-COAST_GUAR-block",
+  "tool": "ycb:050_medium_clamp",
+  "grasp": "050_medium_clamp:g0",
+  "asset": "COAST_GUARD_BOAT",
+  "fixture": "block",
+  "trials": [
+   "c38_trtr_id_pos_12"
+  ]
+ },
+ {
+  "ctx": "Q169-050_medi-Ecoforms_P-block",
+  "tool": "ycb:050_medium_clamp",
+  "grasp": "050_medium_clamp:g0",
+  "asset": "Ecoforms_Plant_Container_QP_Turquoise",
+  "fixture": "block",
+  "trials": [
+   "c38_trtr_id_pose_26"
+  ]
+ },
+ {
+  "ctx": "Q170-050_medi-Epson_DURA-none",
+  "tool": "ycb:050_medium_clamp",
+  "grasp": "050_medium_clamp:g0",
+  "asset": "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_rot_05"
+  ]
+ },
+ {
+  "ctx": "Q171-050_medi-Office_Dep-none",
+  "tool": "ycb:050_medium_clamp",
+  "grasp": "050_medium_clamp:g0",
+  "asset": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_pos_29"
+  ]
+ },
+ {
+  "ctx": "Q172-050_medi-Perricone_-wall",
+  "tool": "ycb:050_medium_clamp",
+  "grasp": "050_medium_clamp:g0",
+  "asset": "Perricone_MD_Chia_Serum",
+  "fixture": "wall",
+  "trials": [
+   "c38_tetr_id_pose_21"
+  ]
+ },
+ {
+  "ctx": "Q173-050_medi-Perricone_-wall",
+  "tool": "ycb:050_medium_clamp",
+  "grasp": "050_medium_clamp:g0",
+  "asset": "Perricone_MD_Cold_Plasma_Body",
+  "fixture": "wall",
+  "trials": [
+   "c38_trtr_ood_pos_16"
+  ]
+ },
+ {
+  "ctx": "Q174-050_medi-SCHOOL_BUS-wall",
+  "tool": "ycb:050_medium_clamp",
+  "grasp": "050_medium_clamp:g0",
+  "asset": "SCHOOL_BUS",
+  "fixture": "wall",
+  "trials": [
+   "c38_tetr_id_rot_26"
+  ]
+ },
+ {
+  "ctx": "Q175-050_medi-Schleich_A-block",
+  "tool": "ycb:050_medium_clamp",
+  "grasp": "050_medium_clamp:g0",
+  "asset": "Schleich_African_Black_Rhino",
+  "fixture": "block",
+  "trials": [
+   "c38_trtr_id_pose_09"
+  ]
+ },
+ {
+  "ctx": "Q176-051_larg-003_cracke-none",
+  "tool": "ycb:051_large_clamp",
+  "grasp": "051_large_clamp:g0",
+  "asset": "003_cracker_box",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_pose_04"
+  ]
+ },
+ {
+  "ctx": "Q177-051_larg-036_wood_b-step",
+  "tool": "ycb:051_large_clamp",
+  "grasp": "051_large_clamp:g0",
+  "asset": "036_wood_block",
+  "fixture": "step",
+  "trials": [
+   "c38_trte_id_rot_23"
+  ]
+ },
+ {
+  "ctx": "Q178-051_larg-3D_Dollhou-step",
+  "tool": "ycb:051_large_clamp",
+  "grasp": "051_large_clamp:g0",
+  "asset": "3D_Dollhouse_Sink",
+  "fixture": "step",
+  "trials": [
+   "c38_tete_id_pos_24"
+  ]
+ },
+ {
+  "ctx": "Q179-051_larg-3D_Dollhou-rail",
+  "tool": "ycb:051_large_clamp",
+  "grasp": "051_large_clamp:g0",
+  "asset": "3D_Dollhouse_Swing",
+  "fixture": "rail",
+  "trials": [
+   "c38_trte_ood_pos_24"
+  ]
+ },
+ {
+  "ctx": "Q180-051_larg-COAST_GUAR-none",
+  "tool": "ycb:051_large_clamp",
+  "grasp": "051_large_clamp:g0",
+  "asset": "COAST_GUARD_BOAT",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_pos_24",
+   "c38_trte_none_pose_19"
+  ]
+ },
+ {
+  "ctx": "Q181-051_larg-Circo_Fish-wall",
+  "tool": "ycb:051_large_clamp",
+  "grasp": "051_large_clamp:g0",
+  "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+  "fixture": "wall",
+  "trials": [
+   "c38_trte_ood_pos_12"
+  ]
+ },
+ {
+  "ctx": "Q182-051_larg-Ecoforms_P-block",
+  "tool": "ycb:051_large_clamp",
+  "grasp": "051_large_clamp:g0",
+  "asset": "Ecoforms_Plant_Container_QP_Turquoise",
+  "fixture": "block",
+  "trials": [
+   "c38_trte_ood_pose_27"
+  ]
+ },
+ {
+  "ctx": "Q183-051_larg-Granimals_-none",
+  "tool": "ycb:051_large_clamp",
+  "grasp": "051_large_clamp:g0",
+  "asset": "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_pos_25",
+   "c38_tete_none_rot_25"
+  ]
+ },
+ {
+  "ctx": "Q184-051_larg-Guardians_-none",
+  "tool": "ycb:051_large_clamp",
+  "grasp": "051_large_clamp:g0",
+  "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_rot_16"
+  ]
+ },
+ {
+  "ctx": "Q185-051_larg-Little_Big-wall",
+  "tool": "ycb:051_large_clamp",
+  "grasp": "051_large_clamp:g0",
+  "asset": "Little_Big_Planet_3_Plush_Edition",
+  "fixture": "wall",
+  "trials": [
+   "c38_tete_id_rot_21"
+  ]
+ },
+ {
+  "ctx": "Q186-051_larg-Markings_L-none",
+  "tool": "ycb:051_large_clamp",
+  "grasp": "051_large_clamp:g0",
+  "asset": "Markings_Letter_Holder",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_pos_15"
+  ]
+ },
+ {
+  "ctx": "Q187-051_larg-Office_Dep-rail",
+  "tool": "ycb:051_large_clamp",
+  "grasp": "051_large_clamp:g0",
+  "asset": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+  "fixture": "rail",
+  "trials": [
+   "c38_trte_id_pos_04"
+  ]
+ },
+ {
+  "ctx": "Q188-051_larg-Perricone_-none",
+  "tool": "ycb:051_large_clamp",
+  "grasp": "051_large_clamp:g0",
+  "asset": "Perricone_MD_No_Bronzer_Bronzer",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_pos_13"
+  ]
+ },
+ {
+  "ctx": "Q189-051_larg-SCHOOL_BUS-block",
+  "tool": "ycb:051_large_clamp",
+  "grasp": "051_large_clamp:g0",
+  "asset": "SCHOOL_BUS",
+  "fixture": "block",
+  "trials": [
+   "c38_tete_ood_rot_23"
+  ]
+ },
+ {
+  "ctx": "Q190-051_larg-SCHOOL_BUS-none",
+  "tool": "ycb:051_large_clamp",
+  "grasp": "051_large_clamp:g0",
+  "asset": "SCHOOL_BUS",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_pose_15"
+  ]
+ },
+ {
+  "ctx": "Q191-051_larg-SCHOOL_BUS-step",
+  "tool": "ycb:051_large_clamp",
+  "grasp": "051_large_clamp:g0",
+  "asset": "SCHOOL_BUS",
+  "fixture": "step",
+  "trials": [
+   "c38_tete_id_pose_29"
+  ]
+ },
+ {
+  "ctx": "Q192-051_larg-Teenage_Mu-none",
+  "tool": "ycb:051_large_clamp",
+  "grasp": "051_large_clamp:g0",
+  "asset": "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_rot_03"
+  ]
+ },
+ {
+  "ctx": "Q193-051_larg-Wrigley_Or-none",
+  "tool": "ycb:051_large_clamp",
+  "grasp": "051_large_clamp:g0",
+  "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_pose_14"
+  ]
+ },
+ {
+  "ctx": "Q194-051_larg-Wrigley_Or-wall",
+  "tool": "ycb:051_large_clamp",
+  "grasp": "051_large_clamp:g0",
+  "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+  "fixture": "wall",
+  "trials": [
+   "c38_trte_ood_pos_17"
+  ]
+ },
+ {
+  "ctx": "Q195-055_base-008_puddin-step",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "008_pudding_box",
+  "fixture": "step",
+  "trials": [
+   "c38_trte_ood_rot_08"
+  ]
+ },
+ {
+  "ctx": "Q196-055_base-3D_Dollhou-none",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "3D_Dollhouse_Sink",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_rot_07"
+  ]
+ },
+ {
+  "ctx": "Q197-055_base-3D_Dollhou-rail",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "3D_Dollhouse_Swing",
+  "fixture": "rail",
+  "trials": [
+   "c38_trte_ood_pose_13"
+  ]
+ },
+ {
+  "ctx": "Q198-055_base-3D_Dollhou-wall",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "3D_Dollhouse_Swing",
+  "fixture": "wall",
+  "trials": [
+   "c38_trte_ood_rot_03"
+  ]
+ },
+ {
+  "ctx": "Q199-055_base-BlackBlack-none",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "BlackBlack_Nintendo_3DSXL",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_pose_16"
+  ]
+ },
+ {
+  "ctx": "Q200-055_base-BlackBlack-step",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "BlackBlack_Nintendo_3DSXL",
+  "fixture": "step",
+  "trials": [
+   "c38_trte_ood_pos_23"
+  ]
+ },
+ {
+  "ctx": "Q201-055_base-BlackBlack-wall",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "BlackBlack_Nintendo_3DSXL",
+  "fixture": "wall",
+  "trials": [
+   "c38_trte_id_pose_06"
+  ]
+ },
+ {
+  "ctx": "Q202-055_base-Crayola_Cr-block",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "Crayola_Crayons_Washable_24_crayons",
+  "fixture": "block",
+  "trials": [
+   "c38_tete_ood_pose_22"
+  ]
+ },
+ {
+  "ctx": "Q203-055_base-Crayola_Cr-none",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "Crayola_Crayons_Washable_24_crayons",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_pos_05",
+   "c38_tete_none_pose_28"
+  ]
+ },
+ {
+  "ctx": "Q204-055_base-Ecoforms_P-none",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "Ecoforms_Plant_Container_QP_Turquoise",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_pos_10"
+  ]
+ },
+ {
+  "ctx": "Q205-055_base-Epson_DURA-none",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_pose_18"
+  ]
+ },
+ {
+  "ctx": "Q206-055_base-Granimals_-none",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_pos_10",
+   "c38_tete_none_pose_01"
+  ]
+ },
+ {
+  "ctx": "Q207-055_base-Great_Dino-none",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "Great_Dinos_Triceratops_Toy",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_rot_17"
+  ]
+ },
+ {
+  "ctx": "Q208-055_base-Guardians_-step",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+  "fixture": "step",
+  "trials": [
+   "c38_trte_ood_rot_13"
+  ]
+ },
+ {
+  "ctx": "Q209-055_base-Lego_Frien-rail",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "Lego_Friends_Mia",
+  "fixture": "rail",
+  "trials": [
+   "c38_trte_ood_rot_25"
+  ]
+ },
+ {
+  "ctx": "Q210-055_base-Little_Big-step",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "Little_Big_Planet_3_Plush_Edition",
+  "fixture": "step",
+  "trials": [
+   "c38_tete_ood_pose_27"
+  ]
+ },
+ {
+  "ctx": "Q211-055_base-Office_Dep-block",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+  "fixture": "block",
+  "trials": [
+   "c38_trte_ood_pos_06"
+  ]
+ },
+ {
+  "ctx": "Q212-055_base-Office_Dep-none",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_pose_11",
+   "c38_trte_none_rot_12"
+  ]
+ },
+ {
+  "ctx": "Q213-055_base-Perricone_-none",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "Perricone_MD_Chia_Serum",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_rot_19"
+  ]
+ },
+ {
+  "ctx": "Q214-055_base-Perricone_-step",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "Perricone_MD_Cold_Plasma_Body",
+  "fixture": "step",
+  "trials": [
+   "c38_trte_id_rot_10"
+  ]
+ },
+ {
+  "ctx": "Q215-055_base-SCHOOL_BUS-rail",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "SCHOOL_BUS",
+  "fixture": "rail",
+  "trials": [
+   "c38_tete_id_pos_08"
+  ]
+ },
+ {
+  "ctx": "Q216-055_base-SCHOOL_BUS-wall",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "SCHOOL_BUS",
+  "fixture": "wall",
+  "trials": [
+   "c38_tete_ood_pos_15"
+  ]
+ },
+ {
+  "ctx": "Q217-055_base-Thomas_Fri-wall",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "Thomas_Friends_Woodan_Railway_Henry",
+  "fixture": "wall",
+  "trials": [
+   "c38_trte_ood_pose_08"
+  ]
+ },
+ {
+  "ctx": "Q218-055_base-Tune_Belt_-none",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_rot_02"
+  ]
+ },
+ {
+  "ctx": "Q219-055_base-Tune_Belt_-wall",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3",
+  "fixture": "wall",
+  "trials": [
+   "c38_tete_id_rot_22"
+  ]
+ },
+ {
+  "ctx": "Q220-055_base-Vtech_Roll-none",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "Vtech_Roll_Learn_Turtle",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_pos_22"
+  ]
+ },
+ {
+  "ctx": "Q221-055_base-Wrigley_Or-none",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_pos_05"
+  ]
+ },
+ {
+  "ctx": "Q222-055_base-Wrigley_Or-wall",
+  "tool": "ycb:055_baseball",
+  "grasp": "055_baseball:g0",
+  "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+  "fixture": "wall",
+  "trials": [
+   "c38_trte_ood_pose_03"
+  ]
+ },
+ {
+  "ctx": "Q223-056_tenn-003_cracke-step",
+  "tool": "ycb:056_tennis_ball",
+  "grasp": "056_tennis_ball:g0",
+  "asset": "003_cracker_box",
+  "fixture": "step",
+  "trials": [
+   "c38_trtr_id_rot_08"
+  ]
+ },
+ {
+  "ctx": "Q224-056_tenn-061_foam_b-rail",
+  "tool": "ycb:056_tennis_ball",
+  "grasp": "056_tennis_ball:g0",
+  "asset": "061_foam_brick",
+  "fixture": "rail",
+  "trials": [
+   "c38_trtr_ood_pos_04"
+  ]
+ },
+ {
+  "ctx": "Q225-056_tenn-071_nine_h-step",
+  "tool": "ycb:056_tennis_ball",
+  "grasp": "056_tennis_ball:g0",
+  "asset": "071_nine_hole_peg_test",
+  "fixture": "step",
+  "trials": [
+   "c38_trtr_ood_pos_21"
+  ]
+ },
+ {
+  "ctx": "Q226-056_tenn-Crayola_Cr-none",
+  "tool": "ycb:056_tennis_ball",
+  "grasp": "056_tennis_ball:g0",
+  "asset": "Crayola_Crayons_Washable_24_crayons",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_pos_17"
+  ]
+ },
+ {
+  "ctx": "Q227-056_tenn-Crayola_Cr-wall",
+  "tool": "ycb:056_tennis_ball",
+  "grasp": "056_tennis_ball:g0",
+  "asset": "Crayola_Crayons_Washable_24_crayons",
+  "fixture": "wall",
+  "trials": [
+   "c38_tetr_ood_pose_04"
+  ]
+ },
+ {
+  "ctx": "Q228-056_tenn-Granimals_-wall",
+  "tool": "ycb:056_tennis_ball",
+  "grasp": "056_tennis_ball:g0",
+  "asset": "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI",
+  "fixture": "wall",
+  "trials": [
+   "c38_tetr_ood_pos_25"
+  ]
+ },
+ {
+  "ctx": "Q229-056_tenn-Great_Dino-none",
+  "tool": "ycb:056_tennis_ball",
+  "grasp": "056_tennis_ball:g0",
+  "asset": "Great_Dinos_Triceratops_Toy",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_rot_11"
+  ]
+ },
+ {
+  "ctx": "Q230-056_tenn-Great_Dino-step",
+  "tool": "ycb:056_tennis_ball",
+  "grasp": "056_tennis_ball:g0",
+  "asset": "Great_Dinos_Triceratops_Toy",
+  "fixture": "step",
+  "trials": [
+   "c38_trtr_id_rot_25"
+  ]
+ },
+ {
+  "ctx": "Q231-056_tenn-Markings_L-rail",
+  "tool": "ycb:056_tennis_ball",
+  "grasp": "056_tennis_ball:g0",
+  "asset": "Markings_Letter_Holder",
+  "fixture": "rail",
+  "trials": [
+   "c38_tetr_ood_rot_03"
+  ]
+ },
+ {
+  "ctx": "Q232-056_tenn-Office_Dep-block",
+  "tool": "ycb:056_tennis_ball",
+  "grasp": "056_tennis_ball:g0",
+  "asset": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+  "fixture": "block",
+  "trials": [
+   "c38_trtr_ood_pos_19"
+  ]
+ },
+ {
+  "ctx": "Q233-056_tenn-Schleich_A-none",
+  "tool": "ycb:056_tennis_ball",
+  "grasp": "056_tennis_ball:g0",
+  "asset": "Schleich_African_Black_Rhino",
+  "fixture": "none",
+  "trials": [
+   "c38_trtr_none_pos_25"
+  ]
+ },
+ {
+  "ctx": "Q234-056_tenn-Schleich_A-rail",
+  "tool": "ycb:056_tennis_ball",
+  "grasp": "056_tennis_ball:g0",
+  "asset": "Schleich_African_Black_Rhino",
+  "fixture": "rail",
+  "trials": [
+   "c38_trtr_ood_pose_00"
+  ]
+ },
+ {
+  "ctx": "Q235-065-a_cu-008_puddin-step",
+  "tool": "ycb:065-a_cups",
+  "grasp": "065-a_cups:g0",
+  "asset": "008_pudding_box",
+  "fixture": "step",
+  "trials": [
+   "c38_trtr_id_rot_00"
+  ]
+ },
+ {
+  "ctx": "Q236-065-a_cu-3D_Dollhou-rail",
+  "tool": "ycb:065-a_cups",
+  "grasp": "065-a_cups:g0",
+  "asset": "3D_Dollhouse_Swing",
+  "fixture": "rail",
+  "trials": [
+   "c38_trtr_id_pos_13"
+  ]
+ },
+ {
+  "ctx": "Q237-065-a_cu-Granimals_-none",
+  "tool": "ycb:065-a_cups",
+  "grasp": "065-a_cups:g0",
+  "asset": "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_pose_26"
+  ]
+ },
+ {
+  "ctx": "Q238-065-a_cu-Office_Dep-rail",
+  "tool": "ycb:065-a_cups",
+  "grasp": "065-a_cups:g0",
+  "asset": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+  "fixture": "rail",
+  "trials": [
+   "c38_trtr_ood_rot_23"
+  ]
+ },
+ {
+  "ctx": "Q239-065-a_cu-Office_Dep-wall",
+  "tool": "ycb:065-a_cups",
+  "grasp": "065-a_cups:g0",
+  "asset": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+  "fixture": "wall",
+  "trials": [
+   "c38_trtr_id_pose_11"
+  ]
+ },
+ {
+  "ctx": "Q240-065-a_cu-SCHOOL_BUS-none",
+  "tool": "ycb:065-a_cups",
+  "grasp": "065-a_cups:g0",
+  "asset": "SCHOOL_BUS",
+  "fixture": "none",
+  "trials": [
+   "c38_tetr_none_pos_24"
+  ]
+ },
+ {
+  "ctx": "Q241-072-b_to-071_nine_h-step",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "071_nine_hole_peg_test",
+  "fixture": "step",
+  "trials": [
+   "c38_trte_ood_pose_09"
+  ]
+ },
+ {
+  "ctx": "Q242-072-b_to-071_nine_h-wall",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "071_nine_hole_peg_test",
+  "fixture": "wall",
+  "trials": [
+   "c38_trte_id_pose_08"
+  ]
+ },
+ {
+  "ctx": "Q243-072-b_to-073-e_lego-none",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "073-e_lego_duplo",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_rot_04"
+  ]
+ },
+ {
+  "ctx": "Q244-072-b_to-3D_Dollhou-block",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "3D_Dollhouse_Sink",
+  "fixture": "block",
+  "trials": [
+   "c38_tete_ood_pose_21"
+  ]
+ },
+ {
+  "ctx": "Q245-072-b_to-3D_Dollhou-step",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "3D_Dollhouse_Sink",
+  "fixture": "step",
+  "trials": [
+   "c38_tete_ood_rot_25"
+  ]
+ },
+ {
+  "ctx": "Q246-072-b_to-3D_Dollhou-wall",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "3D_Dollhouse_Swing",
+  "fixture": "wall",
+  "trials": [
+   "c38_trte_id_pos_01"
+  ]
+ },
+ {
+  "ctx": "Q247-072-b_to-BlackBlack-step",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "BlackBlack_Nintendo_3DSXL",
+  "fixture": "step",
+  "trials": [
+   "c38_trte_ood_pose_21"
+  ]
+ },
+ {
+  "ctx": "Q248-072-b_to-COAST_GUAR-none",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "COAST_GUARD_BOAT",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_pos_03"
+  ]
+ },
+ {
+  "ctx": "Q249-072-b_to-Circo_Fish-step",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+  "fixture": "step",
+  "trials": [
+   "c38_trte_id_pos_16"
+  ]
+ },
+ {
+  "ctx": "Q250-072-b_to-Crayola_Cr-wall",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Crayola_Crayons_Washable_24_crayons",
+  "fixture": "wall",
+  "trials": [
+   "c38_tete_id_pose_05"
+  ]
+ },
+ {
+  "ctx": "Q251-072-b_to-Epson_DURA-step",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S",
+  "fixture": "step",
+  "trials": [
+   "c38_tete_ood_rot_13"
+  ]
+ },
+ {
+  "ctx": "Q252-072-b_to-Epson_DURA-wall",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S",
+  "fixture": "wall",
+  "trials": [
+   "c38_tete_ood_pos_17"
+  ]
+ },
+ {
+  "ctx": "Q253-072-b_to-Granimals_-step",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI",
+  "fixture": "step",
+  "trials": [
+   "c38_tete_id_pos_28"
+  ]
+ },
+ {
+  "ctx": "Q254-072-b_to-Great_Dino-none",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Great_Dinos_Triceratops_Toy",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_pose_15"
+  ]
+ },
+ {
+  "ctx": "Q255-072-b_to-Lego_Frien-wall",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Lego_Friends_Mia",
+  "fixture": "wall",
+  "trials": [
+   "c38_trte_id_rot_09"
+  ]
+ },
+ {
+  "ctx": "Q256-072-b_to-Little_Big-wall",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Little_Big_Planet_3_Plush_Edition",
+  "fixture": "wall",
+  "trials": [
+   "c38_tete_id_pose_10"
+  ]
+ },
+ {
+  "ctx": "Q257-072-b_to-Markings_L-rail",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Markings_Letter_Holder",
+  "fixture": "rail",
+  "trials": [
+   "c38_tete_ood_pos_22"
+  ]
+ },
+ {
+  "ctx": "Q258-072-b_to-Office_Dep-none",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+  "fixture": "none",
+  "trials": [
+   "c38_trte_none_rot_21"
+  ]
+ },
+ {
+  "ctx": "Q259-072-b_to-Office_Dep-step",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor",
+  "fixture": "step",
+  "trials": [
+   "c38_trte_ood_pos_26"
+  ]
+ },
+ {
+  "ctx": "Q260-072-b_to-Perricone_-none",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Perricone_MD_Chia_Serum",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_rot_04"
+  ]
+ },
+ {
+  "ctx": "Q261-072-b_to-Perricone_-wall",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Perricone_MD_Chia_Serum",
+  "fixture": "wall",
+  "trials": [
+   "c38_tete_ood_pos_27"
+  ]
+ },
+ {
+  "ctx": "Q262-072-b_to-Perricone_-rail",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Perricone_MD_Cold_Plasma_Body",
+  "fixture": "rail",
+  "trials": [
+   "c38_trte_ood_rot_10"
+  ]
+ },
+ {
+  "ctx": "Q263-072-b_to-Perricone_-wall",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Perricone_MD_No_Bronzer_Bronzer",
+  "fixture": "wall",
+  "trials": [
+   "c38_tete_ood_pose_14"
+  ]
+ },
+ {
+  "ctx": "Q264-072-b_to-Schleich_A-rail",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Schleich_African_Black_Rhino",
+  "fixture": "rail",
+  "trials": [
+   "c38_trte_ood_rot_27"
+  ]
+ },
+ {
+  "ctx": "Q265-072-b_to-Teenage_Mu-block",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure",
+  "fixture": "block",
+  "trials": [
+   "c38_tete_id_pose_00",
+   "c38_tete_ood_rot_20"
+  ]
+ },
+ {
+  "ctx": "Q266-072-b_to-Thomas_Fri-rail",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Thomas_Friends_Woodan_Railway_Henry",
+  "fixture": "rail",
+  "trials": [
+   "c38_trte_id_rot_21"
+  ]
+ },
+ {
+  "ctx": "Q267-072-b_to-Tune_Belt_-rail",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3",
+  "fixture": "rail",
+  "trials": [
+   "c38_tete_ood_pos_05"
+  ]
+ },
+ {
+  "ctx": "Q268-072-b_to-Vtech_Roll-block",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Vtech_Roll_Learn_Turtle",
+  "fixture": "block",
+  "trials": [
+   "c38_tete_ood_pose_26"
+  ]
+ },
+ {
+  "ctx": "Q269-072-b_to-Vtech_Roll-none",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Vtech_Roll_Learn_Turtle",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_pose_17"
+  ]
+ },
+ {
+  "ctx": "Q270-072-b_to-Vtech_Roll-wall",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Vtech_Roll_Learn_Turtle",
+  "fixture": "wall",
+  "trials": [
+   "c38_tete_id_pos_18",
+   "c38_tete_id_rot_02"
+  ]
+ },
+ {
+  "ctx": "Q271-072-b_to-Whey_Prote-none",
+  "tool": "ycb:072-b_toy_airplane",
+  "grasp": "072-b_toy_airplane:g0",
+  "asset": "Whey_Protein_Chocolate_12_Packets",
+  "fixture": "none",
+  "trials": [
+   "c38_tete_none_rot_26"
+  ]
+ }
+]
