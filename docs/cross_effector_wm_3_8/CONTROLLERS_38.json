@@ -436,5 +436,29 @@
    "oracle": true
   },
   "desc": "PRIVILEGED DIAGNOSTIC (not deployable; added 2026-11-13 22:59, RESULTS \u00a75.14): ours38b_s with the route ranking (L2 depth-2 shortlist + L1 imagination) replaced by simulator rollout of every proposal in the same route pool from the saved state with the same executor; gate as ours38b_s (margin 10 against MPC36's predicted error; sigma = 0). Upper bound on what better route ranking alone could add; face-change trials of the development third only."
+ },
+ "hyb38b_orc_log": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08,
+   "log_learned": true
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80,
+   "oracle": true
+  },
+  "desc": "PRIVILEGED DIAGNOSTIC D2 (not deployable; 2026-11-14, RESULTS \u00a75.15): hyb38b_orc (routes ranked by simulator rollout) that also logs, for every candidate of the same pool at the same state, the learned scores plan_routes uses (L2 depth-2 mean / member std, L1 imagination terminal error and failure rate for all candidates). Selection is the oracle's; the logging consumes extra planner random draws, so trajectories differ from hyb38b_orc."
  }
 }

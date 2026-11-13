@@ -256,10 +256,25 @@ class Planner38:
             if best is None or e38 + 30.0 * risk < best[0]:
                 best = (e38 + 30.0 * risk, i, e38, risk)
         self.u.set_state_dict(saved); self.u.agent.controller.reset()
+        learned = self._learned_scores(m, cands) if self.c.get("log_learned") and self.l2 is not None else None
         if best is None:
-            return None, dict(choice="none", n_cands=len(cands), oracle=outs)
+            return None, dict(choice="none", n_cands=len(cands), oracle=outs, learned=learned)
         _, i, e38, risk = best; uu, _ = cands[i]; pr = Prim38(uu, self.g, self.obj, self.bx); pr.prepare(self.u.measure())
-        return pr, dict(choice=uu["family"], idx=int(i), e38=e38, risk=risk, sigma=0.0, n_cands=len(cands), oracle=outs, plan_s=round(time.time() - t0, 2))
+        return pr, dict(choice=uu["family"], idx=int(i), e38=e38, risk=risk, sigma=0.0, n_cands=len(cands), oracle=outs, learned=learned, plan_s=round(time.time() - t0, 2))
+
+    def _learned_scores(self, m, cands):
+        """D2 diagnostic (planner flag log_learned): the learned scores plan_routes would use, for every candidate of the same pool at the same state —
+        L2 depth-2 sequence cost mean / member std (shortlist and uncertainty gate) and L1 closed-loop imagination terminal error in MPC36 units
+        (deg + 600 x m) with its failure-endpoint rate, for all candidates rather than the top 2. Simulator state is not touched (kinematic IK only)."""
+        J2, ends1, P = self._l2_cost(m, cands); Jseq, _ = self._l2_sequence(m, cands, J2, ends1); Jm = Jseq.mean(0); Js = Jseq.std(0); _, _, ends_all = self._l1_cost(m, cands); e1 = []; r1 = []
+        for es in ends_all:
+            if not es:
+                e1.append(None); r1.append(None); continue
+            errs = []
+            for e in es:
+                Rk = wxyz_to_R(e["m"]["q"]); com = np.asarray(e["m"]["p"]) + Rk.apply(self.com_b); eR, ep = self.goal.errors(com, Rk); errs.append(eR * self.goal.mask_R + 600.0 * ep * self.goal.mask_p)
+            e1.append(round(float(np.mean(errs)), 2)); r1.append(round(float(np.mean([e["endpoint"] in ("lost", "safety", "aborted", "timeout", "no_contact") for e in es])), 3))
+        return dict(Jm=np.round(Jm, 3).tolist(), Js=np.round(Js, 3).tolist(), top2=[int(k) for k in np.argsort(Jm)[:2]], e38_l1=e1, risk_l1=r1)
 
     # ------------------------------------------------------------------ privileged diagnostic: rank the same proposals by executing them in the simulator
     def plan_oracle(self, m, agg):
