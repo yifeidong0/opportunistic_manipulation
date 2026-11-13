@@ -1,0 +1,54 @@
+# Phase 3.9 — Plan: optimizing the Phase 3.8 hybrid under domain randomization, with rich optimized grasps
+
+Written 2026-11-14 00:46 CET (before any Phase 3.9 run). Instructions: CLAUDE_INSTRUCTIONS_39.md. Program ≥ 11 h of active work. Status of each item: RESULTS_39.md; ledger: RUN_LOG_39.md; continuation: HANDOFF_39.md.
+
+## 0. Starting point (Phase 3.8, docs/cross_effector_wm_3_8/REPORT_38.md)
+- Best deployable controller: **ours38b** (ours38b_s) = hybrid of the frozen Phase 3.6 local MPC (anchor; tick model l1_38b) and uncertainty-gated macro-model contact routes (L2 38b_all_s0) executed closed-loop by the v38 primitive executor (tpivot, hpivot, seat, poke, slide), with staged orientation-first goals and workspace-edge risk. On the 360 development trials it ties the frozen Phase 3.6 controller over two seeds (243 + 243 vs 243 + 236; pooled +1.0 pp [−1.7, +3.8]).
+- Located bottleneck (pre-registered diagnostic D1): ranking the same route candidates by simulated outcome lifts face-change success from 32 to 48 of 121 (p 0.002). The learned route ranking (L2 shortlist → L1 imagination → uncertainty gate) loses decisive pivots; D2 (running at the time of writing) says at which stage.
+- Known defects found while planning (code audit, 00:40): (i) every object and tool mass = 300 kg/m³ × hull volume (density table path wrong; ManiSkill lists ≈ 1000 for most YCB items); (ii) the tick model is trained without fixture yaw but receives yaw at inference; (iii) only the reference grasp g0 of each tool was used in Phase 3.8 play and evaluation; (iv) no friction or mass randomization anywhere.
+
+**Modules kept (not discarded):** MPC36 local planner and strict filters; tick model (GeomWM31 lineage) and macro model (Macro38) roles; closed-loop v38 primitives and executor; coupled two-graph collector with fixture-leaning roots (arm F); uncertainty gate; staged goals; workspace-edge risk; paired evaluation, McNemar / two-seed analysis, failure taxonomy, video pipelines (video38, plans38, site38).
+
+## 1. Question and hypotheses
+Central question: can the Phase 3.8 hybrid be made measurably better on a fresh benchmark with randomized object, tool and fixture physics and many grasps, by fixing its route ranking, optimizing grasps, training on randomized play and tuning parameters — without discarding its modules?
+
+- **H1 (route ranking):** a deployable change to the route ranking chosen by D2's loss decomposition (L1 over all candidates, gate recalibration, or a ranker trained on simulator-labelled same-state candidate sets from play states) raises face-change success over ours38b on DEV39 by ≥ 8 pp (paired), with no loss > 2 pp on yaw / reposition.
+- **H2 (grasp optimization):** choosing each tool's grasp from a rich bank by measured repertoire capability (simulated best achievable progress of the route pool from sampled states, no benchmark outcomes) raises success over a randomly drawn bank grasp by ≥ 5 pp (paired, same trials and physics).
+- **H3 (randomized training):** tick and macro models retrained on all earlier play plus randomized-physics, multi-grasp play (P39; with the fixture-yaw fix) beat the Phase 3.8 models under the same controller on DEV39 by ≥ 3 pp.
+- **H4 (overall):** the frozen best Phase 3.9 controller (ours39) beats ours38b and ours36 on the untouched LOCKED39 (paired, same drawn grasp and physics) by ≥ 5 pp.
+Null for each: the threshold is missed. Thresholds are decision criteria, not targets to game.
+
+## 2. Benchmark FULL39 (frozen before any controller runs on it)
+- Generator: Phase 3.6 core generator (as FULL38) with salt ":39": 3 task families (reorientation, reposition, repose) × object split (21 train / 15 test assets) × tool split (15 / 5) × fixture condition (none / in-domain / held-out fixture pool), 15 fresh draws per cell; fixtures ≤ 10 mm (2, 5, 8, 10 mm), 0 or 1 fixture; thin-upright rule applied. DEV39 = 5 per cell by sha256(id + ":39dev"); LOCKED39 = the rest, untouched until the final comparison.
+- **Domain randomization per trial** (independent stream sha256(id + ":phys"); declared ranges, not tuned): object density log-uniform 150–1,000 kg/m³ (mass = density × hull volume; covers the Phase 3.8 value 300 and the ManiSkill YCB value ≈ 1,000); object friction U[0.35, 0.90]; table friction U[0.40, 0.80]; tool friction U[0.40, 0.90]; fixture friction U[0.35, 0.90]; isotropic object scale U[0.85, 1.15] (unique object name per scale; starts, goals and the thin-upright rule computed on the scaled hull) if the scale smoke test passes, otherwise not randomized (reported); fixture footprint, offset, turn and height as in Phase 3.8 pools. PhysX averages the two materials' friction per pair; ranges are reported per material.
+- **Grasp randomization:** each trial draws one grasp of its tool from the Phase 3.9 bank G39 (stream sha256(id + ":grasp")). Every controller sees the same drawn grasp unless it is the grasp-optimizing variant, which replaces it with its own choice (paired on start, goal and physics).
+- Labels: object and tool assets were used in earlier phases and the development-third triples were played in Phase 3.8; starts, goals, physics and most grasps are new. No unseen-category claim.
+
+## 3. Grasp bank G39 and grasp optimization
+- G39 per core tool: the four CATALOG_35 grasps plus up to eight more from the same geometric proposal generator (grasps32/proposals.propose), stratified over family × station tercile × roll sextant, passing the same geometric screens and the mount check; new ids asset:h<k>; written to CATALOG_39.json (superset; CATALOG_35 unchanged).
+- Grasp optimization (H2): per (tool, grasp), repertoire capability = mean over sampled training-split states (train objects, play-style roots, fixtures) of the simulated best achievable goal-progress of the route pool (oracle rollout of every candidate, as D1), plus the fraction of states with ≥ 1 executable candidate. The optimized grasp of a tool = argmax capability (ties → smaller |roll|). Uses no DEV39 / LOCKED39 outcome.
+
+## 4. Data and models
+- P39 play: arm F mechanics (coupled two-graph collector with fixture-leaning roots) on the 32 Phase 3.6 play contexts × several G39 grasps each, with the same randomization ranges per scene (recorded per scene); budget ≈ 15 worker-hours.
+- Models: L1 retrained on all earlier play + P39 with fixture yaw (fix ii); L2 retrained on all segments + P39; same recipes and capacities as Phase 3.8. Ablation: Phase 3.8 models under the same controller.
+- Ranker (H1, if D2 points at ranking rather than the gate): simulator-labelled candidate sets from P39 / earlier play archive states (every route candidate executed from the saved state), a listwise ranker over (L2 features, L1 imagined endpoint, candidate parameters) trained on those labels only.
+
+## 5. Evaluation protocol
+- DEV39 (≈ 180 trials) for every tuning decision; paired exact McNemar; face / yaw / reposition strata; object loss; planning time. Ablations change one mechanism at a time against ours38b on the same trials, physics and grasps.
+- Parameter sweeps on DEV39 (one factor at a time, then the best combination): gate margin and spread threshold, route frequency, chunk cap, shortlist size.
+- Final: one frozen ours39 vs ours38b vs ours36 on LOCKED39 (seed 0), each once; reported whatever the result.
+- Privileged diagnostics (oracle route ranking) are labelled as such and never selected as ours39.
+
+## 6. Videos (diagnosis)
+3 × 3 mosaic of ours39 (six seen-split panels, three test-split panels, 2/3 successes then 1/3 failures, distinct counted episodes); 2 × 3 overview (clean / contact-annotated); same-trial comparisons ours36 / ours38b / ours39; grasp gallery (each tool's G39 grasps, chosen grasp marked); same trial under different randomized physics; learned vs simulated route choice at the same state (D2-style); failure clips by failure class. 1.0×, native resolution, white separators, sidebar with goal/current orientation; copies in interesting_results/309.
+
+## 7. Schedule (≥ 11 h; adjusted to measured progress)
+1. (0–1.5 h) close Phase 3.8 (D2 → RESULTS §5.15); implement randomization plumbing, G39, FULL39; smoke and kill tests.
+2. (1.5–3 h) P39 play (10 workers); in parallel nothing on GPU.
+3. (3–5 h) GPU: L1, L2 retrain; CPU: DEV39 baselines (ours36, ours38b), grasp capability, ranker labels.
+4. (5–8 h) DEV39 ablations H1–H3 and sweeps; ranker training.
+5. (8–10 h) freeze ours39; LOCKED39 final comparison.
+6. (10–12 h) videos, page, report.
+
+## 8. Expected failure modes
+Randomized mass and friction raise force-reflex and safety stops (45 N / 80 N) and object losses; scaled objects break cached hulls or world-model tables keyed by name; the grasp capability score may not predict closed-loop success (as configuration choice in Phase 3.4); the ranker overfits play-state distributions; LOCKED39 compute (≈ 3 controllers × 330 trials) limits the number of final arms.
