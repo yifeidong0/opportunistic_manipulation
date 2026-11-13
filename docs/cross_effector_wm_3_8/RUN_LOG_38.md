@@ -76,3 +76,4 @@
 - 03:40 ours38_r2 complete: 33 / 72 (face 4 / 29), level with flat38_r2 (p 0.34), below ours36 (p 0.007) — RESULTS §5.5. q38_dev_r2 drained → q38_factorial started (bare gripper × fixture on 55 prefix trials). Running: flat38_r3, E2 (27+ / 32) with its post-chain, factorial.
 ## 2026-11-13 03:50 — E2 round (model-error bucket) complete: no coverage change, pooled L2 slightly better
 - RESULTS §3c: E2 = E on every coverage metric (n.s.); L2 on E2 data alone worse than on E data (64.5° vs 57.8° face rows); pooled A–E+E2 model 52.2° / regret 15.5° (best L2 so far, used nowhere in control yet). Decision: no third collection round. Running: flat38_r3 (q38_dev_r3), factorial (q38_factorial), cmp38 video (q38_vid).
+- 03:58 same-trial comparison video cmp38 (36 rows, ours36 / flat38_r2 / ours38_r2, 1,757 s at 1.0×, QA 219 / 219) rendered and copied to interesting_results/308/videos/cmp38.
