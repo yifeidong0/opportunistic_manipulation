@@ -233,4 +233,8 @@ class Planner38:
         if not np.isfinite(J).any():
             self.trace.append(dict(dec=self.n_decisions, choice="none")); return None, dict(choice="none")
         jb = int(np.argmin(J)); uu, pr = cands[jb]; pr = Prim38(uu, self.g, self.obj, self.bx); pr.prepare(self.u.measure())
-        rec = dict(dec=self.n_decisions, n_cands=len(cands), families=[c[0]["family"] for c in cands], J_oracle=[None if o is None else o["J"] for o in outs], chosen=dict(family=uu["family"], idx=jb, J=float(J[jb])), plan_s=round(time.time() - t0, 2)); self.plan_s.append(rec["plan_s"]); self.trace.append(rec); return pr, rec
+        rec = dict(dec=self.n_decisions, n_cands=len(cands), families=[c[0]["family"] for c in cands], J_oracle=[None if o is None else o["J"] for o in outs], ep_oracle=[None if o is None else o["endpoint"] for o in outs], chosen=dict(family=uu["family"], idx=jb, J=float(J[jb])), plan_s=round(time.time() - t0, 2))
+        if self.c.get("log_l1"):                                                           # paired L1 imagination cost of the same candidates (diagnostic)
+            J1, risk1, ends1 = self._l1_cost(m, cands); rec["J_l1"] = [None if not np.isfinite(v) else float(v) for v in J1]; rec["risk_l1"] = risk1.round(3).tolist(); rec["l1_pick"] = int(np.argmin(J1)) if np.isfinite(J1).any() else None
+            rec["ep_l1"] = [None if e is None else [x["endpoint"] for x in e] for e in ends1]; rec["plan_s"] = round(time.time() - t0, 2)
+        self.plan_s.append(rec["plan_s"]); self.trace.append(rec); return pr, rec

@@ -88,6 +88,16 @@ class Collector38:
             return (T[int(rng.integers(len(T)))] if T else ok[int(rng.integers(len(ok)))]), "err"
         return ok[int(rng.integers(len(ok)))], "rand"
 
+    # ------------------------------------------------------------------ model-error bucket: L2 prediction error of executed branches, stored on the parent entry
+    def l2_error(self, m, uu, rec, obj, bx):
+        if self.l2 is None:
+            return None
+        from opportunistic_play.planning.mpc38 import Planner38
+        from opportunistic_play.common import wxyz_to_R
+        from scipy.spatial.transform import Rotation as R
+        X = Planner38._x_row(self._l2_self, dict(m, tokens=m.get("tokens", np.zeros((3, 17), np.float32))), uu)[None]; P = self.l2.predict(X, self._l2_oid, self._l2_tid); mu = P["mu"].mean(0)[0]
+        Rc = wxyz_to_R(m["q"]); R2 = Rc * R.from_rotvec(mu[6:9]); e = float(np.degrees((R2.inv() * wxyz_to_R(rec["graph"]["q2"])).magnitude())); return e
+
     def restore(self, u, e, stat):
         u.set_state_dict(to_torch(e["state"], u.get_state_dict())); u.agent.controller.reset(); need_contact = e["kind"] in ("transient", "handoff"); n_tick = 0
         for _ in range(2 if need_contact else 1):
@@ -135,6 +145,12 @@ class Collector38:
             if r0 is None:
                 sc["start_valid"] = False; return sc, out_r, out_t, stat
             m = u.measure(); obj = u.obj; geom = PhysicalToolGeometry(a.tool, u.tool_info, m["T_GT"], working=(0.0, 0.3)); agg = aggregate_pairs(m); self._in_c = bool(agg["active"][PI["robot"]])
+            if self.l2 is not None and getattr(self, "_l2_self", None) is None:
+                from opportunistic_play.planning.mpc38 import Planner38
+                self._l2_self = Planner38.__new__(Planner38); self._l2_self.bx = bx
+                if obj.name not in self.feat.wm.obj_ids:
+                    self.feat.wm.add_object(obj.name, obj)
+                self.feat.wm.add_tool(a.tool); self.feat.wm._stack(); self._l2_oid = np.array([self.feat.wm.obj_ids[obj.name]]); self._l2_tid = np.array([self.feat.wm.tool_ids[a.tool]])
             n0 = self.node(u, m, bool(r0["settled"]), bx, self._in_c, False); root_e = self.add_entry(arch, "root", u, n0, m, i, -1, None, None, r0["j"]); root_e["root_rec"] = r0["j"]; cur = root_e; sc["start_valid"] = True; sc["root"] = {k: v for k, v in r0.items() if k != "u"}
             for d in range(int(a.decisions)):
                 if time.time() - t0 > float(a.scene_limit):
@@ -184,6 +200,11 @@ class Collector38:
                     if end is not None:
                         ent = self.add_entry(arch, "handoff" if rec["handoff"] else ("transient" if (in_c2 or not settled2) else "settled"), u, n_dst, m2, i, d, len(out_r), e["j"], e["root"]); stat["archive"] += 1; rec["arch"] = ent["j"]
                         self.degree.setdefault(n_src["key38"], set()).add(n_dst["key38"]); self.fam_done.setdefault(e["j"], []).append(dict(fam=uu["family"]))
+                    if self.l2 is not None:
+                        try:
+                            err = self.l2_error(m, uu, rec, obj, bx); rec["l2_err_deg"] = err; e["err"] = err if e.get("err") is None else 0.5 * (e["err"] + err)
+                        except Exception as ex:
+                            rec["l2_err_deg"] = None; stat["l2_err_fail"] = stat.get("l2_err_fail", 0) + 1
                     mk = n_src["cell"] + "|" + str(int(n_src["touching"])); self.macro_fams.setdefault(mk, set()).add(uu["family"]); km = f"{mk}>{uu['family']}"; self.macro.setdefault(km, {}); self.macro[km][n_dst["cell"] + "|" + rec["endpoint"]] = self.macro[km].get(n_dst["cell"] + "|" + rec["endpoint"], 0) + 1
                     self.edges.append(dict(src=n_src["key38"], dst=n_dst["key38"], family=uu["family"], endpoint=rec["endpoint"], face_change=fc, scene=i, decision=d, ticks=rec["charged"], rec=len(out_r), arch=rec.get("arch")))
                     out_r.append(rec); ends.append((rec, ent, n_dst))
@@ -208,7 +229,10 @@ def main():
     split = json.loads(P31.split_file().read_text()); grasp = CAT["grasps"][x.grasp]
     a = argparse.Namespace(asset=x.asset, tool=x.tool, seed=x.seed, pool=30, k=x.k, decisions=x.decisions, settle=14, scene_limit=x.scene_limit, select="uniform", pom=None, reflex=2, p_hold=0.25, mix="{}", scale=None, scenes="single", library=None, arm=x.arm, fixture=x.fixture, save_all=not x.no_save_all)
     out = Path(x.out); out.mkdir(parents=True, exist_ok=True); f = out / "index.json"; C = Collector38(a, split, grasp)
-    I = json.loads(f.read_text()) if f.exists() else dict(manifest=dict(object_spec=C.spec, args=vars(x), tool=x.tool, grasp_id=x.grasp, T_GT=grasp["T_GT"], catalog_sha=CAT["sha256"], attachment="rigid_v2_inertia_floor_1e-3", play_version="38", arm=x.arm, fixture=x.fixture, prims_sha=PRIMS38_SHA, roots_sha=ROOTS38_SHA, env=ENV_VERSION), episodes=[], scenes=[], seconds=0.0, counts={}, ticks=0, val_ticks=0, root_ticks=0, restores=0, status="RUNNING", stat_total={}, archive_bytes=0)
+    if x.l2:
+        from opportunistic_play.phase38.macro38 import FeatWM, Macro38
+        C.feat = FeatWM("results/phase_3_6/models/w36_G", "cpu"); C.l2 = Macro38.load(Path("results/phase_3_8/models") / f"l2_{x.l2}", C.feat, "cpu")
+    I = json.loads(f.read_text()) if f.exists() else dict(manifest=dict(object_spec=C.spec, args=vars(x), tool=x.tool, grasp_id=x.grasp, T_GT=grasp["T_GT"], catalog_sha=CAT["sha256"], attachment="rigid_v2_inertia_floor_1e-3", play_version="38", arm=x.arm, fixture=x.fixture, l2=x.l2, prims_sha=PRIMS38_SHA, roots_sha=ROOTS38_SHA, env=ENV_VERSION), episodes=[], scenes=[], seconds=0.0, counts={}, ticks=0, val_ticks=0, root_ticks=0, restores=0, status="RUNNING", stat_total={}, archive_bytes=0)
     C.counts = dict(I.get("counts", {})); i = len(I["scenes"]); t_job = time.time(); gf = out / "graph.json"; rf = out / "roots.json"
     if gf.exists():
         G = json.loads(gf.read_text()); C.visits = G.get("visits", {}); C.edges = G.get("edges", []); C.macro = G.get("macro", {})
