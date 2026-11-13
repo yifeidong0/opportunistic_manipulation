@@ -29,10 +29,11 @@ from opportunistic_play.graph213.binning import canon_perm, node_of
 from opportunistic_play.phase35.env35 import make_rigid_env
 from opportunistic_play.phase38.exec38 import run_primitive
 from opportunistic_play.phase38.prims38 import FAMILIES, PRIMS38_SHA, propose, step_dir
-from opportunistic_play.phase38.roots38 import MIX_DIVERSE, MIX_ORDINARY, ROOTS38_SHA, RootGen38
+from opportunistic_play.phase38.roots38 import MIX_DIVERSE, MIX_FIXTURE, MIX_ORDINARY, ROOTS38_SHA, RootGen38
 
 CAT = P36.CAT; PI = PAIR_IDX; ENV_VERSION = "rigid_v2_inertia_floor_1e-3/play38_v1"
 FAM_W = dict(tpivot=0.25, hpivot=0.20, seat=0.15, poke=0.20, slide=0.15, recontact=0.05)
+FAM_W_F = dict(tpivot=0.22, hpivot=0.30, seat=0.20, poke=0.16, slide=0.08, recontact=0.04)      # arm F near a fixture: leaning-pushing-pivoting toward the fixture (user amendment 2026-11-13)
 BUCKETS_D = dict(cov=0.75, rand=0.20, root=0.05); BUCKETS_E = dict(root=0.25, local=0.25, glob=0.25, err=0.25)
 TOL_P, TOL_DEG, TOL_V = 0.005, 3.0, 0.05
 
@@ -111,7 +112,7 @@ class Collector38:
     # ------------------------------------------------------------------ branch proposals
     def propose_branch(self, m, geom, obj, bx, rng, K):
         Rc = wxyz_to_R(m["q"]); p = np.asarray(m["p"], float); sd, gap = step_dir(obj, Rc, p, bx); agg_c = self._in_c
-        w = dict(FAM_W)
+        fix_bias = self.a.arm == "F" and sd is not None and gap < 0.2; w = dict(FAM_W_F if fix_bias else FAM_W)
         if not bx or gap > 0.008:
             w["hpivot"] = 0.0
         if not bx or gap > 0.2 or gap <= 0.004:
@@ -120,7 +121,7 @@ class Collector38:
             w["recontact"] = 0.0
         fams = list(w); pr = np.array([w[f] for f in fams]); pr /= pr.sum(); out = []; tries = 0
         while len(out) < K and tries < 6 * K:
-            tries += 1; fam = str(rng.choice(fams, p=pr)); us = propose(fam, m, geom, obj, bx, rng, n=1)
+            tries += 1; fam = str(rng.choice(fams, p=pr)); us = propose(fam, m, geom, obj, bx, rng, n=1, d_w=(sd if (fix_bias and rng.random() < 0.8) else None))
             if us:
                 out.append(us[0])
         return out
@@ -131,7 +132,7 @@ class Collector38:
         env = make_rigid_env(a.tool, self.T_GT, grasp_width=self.grasp["width"], tool_collision=CAT["tools"][a.tool]["collision"], object_spec=self.spec, fixtures=fx); u = env.unwrapped; out_r, out_t = [], []
         stat = dict(decisions=0, branches=0, entry_fail=0, face_changes=0, handoffs=0, lost=0, val_ticks=0, root_ticks=0, roots_tried=0, roots_ok=0, restores=0, invalid_restores=0, b_root=0, b_local=0, b_glob=0, b_err=0, b_cov=0, b_rand=0, archive=0); t0 = time.time()
         arch = []; self.degree = {}; self.macro_fams = {}; self.val_log = []; self.fam_done = {}; self._arch = arch; self._in_c = False; self.dec_logs = []; sc["context_sig"] = hashlib.sha256(json.dumps(dict(tool=a.tool, grasp=self.grasp["id"], asset=a.asset, fixtures=sc["fixtures"], env=ENV_VERSION, prims=PRIMS38_SHA, roots=ROOTS38_SHA), sort_keys=True).encode()).hexdigest()[:16]
-        bx = [dict(center=b["center"], half=b["half"], yaw=b.get("yaw", 0.0)) for b in sc["fixtures"]]; mix = MIX_ORDINARY if a.arm == "A" else MIX_DIVERSE
+        bx = [dict(center=b["center"], half=b["half"], yaw=b.get("yaw", 0.0)) for b in sc["fixtures"]]; mix = MIX_ORDINARY if a.arm == "A" else (MIX_FIXTURE if (a.arm == "F" and bx) else MIX_DIVERSE)
         try:
             RG = RootGen38(env, u, u.obj, self.entry, bx, self.T_GT, rng); geom = None; obj = None
             def new_root(kind_mix):
@@ -159,7 +160,7 @@ class Collector38:
                 bucket = "local"
                 if a.arm == "D":
                     e, bucket = self.pick(arch, rng, "D", stat); bucket = "b_" + bucket
-                elif a.arm == "E":
+                elif a.arm in ("E", "F"):
                     r = rng.random(); bucket = "root" if r < BUCKETS_E["root"] else "local" if r < 0.5 else "glob" if r < 0.75 else "err"
                     if bucket == "root":
                         rr = new_root(mix)
@@ -214,7 +215,7 @@ class Collector38:
                 ok_e = [x for x in ends if x[1] is not None]
                 if not ok_e:
                     cur = root_e; continue
-                if a.arm in ("C", "E") and rng.random() > 0.2:
+                if a.arm in ("C", "E", "F") and rng.random() > 0.2:
                     cur = max(ok_e, key=lambda x: cont_value(x[2], self.visits) + 0.4 * float(x[0]["handoff"]) + 1e-3 * rng.random())[1]
                 else:
                     cur = ok_e[int(rng.integers(len(ok_e)))][1]
@@ -224,7 +225,7 @@ class Collector38:
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--arm", required=True, choices=list("ABCDE")); ap.add_argument("--tool", required=True); ap.add_argument("--grasp", required=True); ap.add_argument("--asset", required=True); ap.add_argument("--fixture", default="none")
+    ap = argparse.ArgumentParser(); ap.add_argument("--arm", required=True, choices=list("ABCDEF")); ap.add_argument("--tool", required=True); ap.add_argument("--grasp", required=True); ap.add_argument("--asset", required=True); ap.add_argument("--fixture", default="none")
     ap.add_argument("--ticks", type=int, default=6000); ap.add_argument("--seed", type=int, default=38); ap.add_argument("--out", required=True); ap.add_argument("--k", type=int, default=6); ap.add_argument("--decisions", type=int, default=10); ap.add_argument("--scene-limit", type=float, default=900); ap.add_argument("--max-scenes", type=int, default=60); ap.add_argument("--l2", default=None); ap.add_argument("--no-save-all", action="store_true", help="store only contact branches (+20 %) as before 23:05 on 2026-11-12; default stores every executed branch so the chronological play can be replayed"); x = ap.parse_args()
     split = json.loads(P31.split_file().read_text()); grasp = CAT["grasps"][x.grasp]
     a = argparse.Namespace(asset=x.asset, tool=x.tool, seed=x.seed, pool=30, k=x.k, decisions=x.decisions, settle=14, scene_limit=x.scene_limit, select="uniform", pom=None, reflex=2, p_hold=0.25, mix="{}", scale=None, scenes="single", library=None, arm=x.arm, fixture=x.fixture, save_all=not x.no_save_all)

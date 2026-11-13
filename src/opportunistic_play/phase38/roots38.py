@@ -31,9 +31,12 @@ from opportunistic_play.phase38.prims38 import PRIMS38_SHA, Prim38, pivot_geomet
 from opportunistic_play.planning.eval28 import settle
 
 ROOTS38_SHA = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16]
-FAMILIES = ("ordinary", "near", "face", "near_step", "seated", "partial", "partial_sup", "balanced")
+FAMILIES = ("ordinary", "near", "face", "near_step", "seated", "partial", "partial_sup", "balanced", "fix_edge", "fix_lean")
 MIX_DIVERSE = dict(ordinary=0.18, near=0.12, face=0.14, near_step=0.14, seated=0.12, partial=0.12, partial_sup=0.10, balanced=0.08)
 MIX_ORDINARY = dict(ordinary=1.0)
+# user amendment 2026-11-13 11:00 (arm F): reset more often next to the fixture with a bottom edge ALIGNED with the fixture face, any support face up
+# (fix_edge), or already leaning / partially rotated about that aligned edge toward the fixture (fix_lean); the other diverse families keep their relative weights
+MIX_FIXTURE = dict(ordinary=0.10, near=0.06, face=0.08, near_step=0.08, seated=0.10, partial=0.06, partial_sup=0.06, balanced=0.04, fix_edge=0.24, fix_lean=0.18)
 
 
 def _unit(v):
@@ -66,6 +69,22 @@ class RootGen38:
             if abs(gap - g) < 0.002:
                 break
         return xy
+
+    def _edge_aligned(self, Rs, uniform_face=True):
+        """Yaw so that a bottom edge of the hull (in the support face chosen by Rs) is parallel to the nearest fixture face: the support polygon's longest
+        edge direction is turned onto the fixture face direction (random choice among the four parallel/antiparallel options)."""
+        if not self.bx:
+            return Rs
+        b = self.bx[0]; yaw_f = float(b.get("yaw", 0.0)); f_dir = np.array([np.cos(yaw_f), np.sin(yaw_f), 0.0]) if b["half"][0] >= b["half"][1] else np.array([-np.sin(yaw_f), np.cos(yaw_f), 0.0])
+        V = Rs.apply(self.V); z0 = V[:, 2].min(); S = V[V[:, 2] < z0 + 0.004][:, :2]
+        if len(S) < 3:
+            return Rs
+        try:
+            from scipy.spatial import ConvexHull
+            H = ConvexHull(S); P = S[H.vertices]; E = np.roll(P, -1, 0) - P; k = int(np.argmax(np.linalg.norm(E, axis=1))); e = E[k] / max(np.linalg.norm(E[k]), 1e-9)
+        except Exception:
+            return Rs
+        ang = float(np.arctan2(f_dir[1], f_dir[0]) - np.arctan2(e[1], e[0])) + float(self.rng.choice([0.0, np.pi])); return R.from_euler("z", ang) * Rs
 
     def _apply_object(self, xy, Rs):
         self.u.set_start(np.array([xy[0], xy[1], 0.03]), R_to_wxyz(Rs), 0.0); self.env.reset(seed=int(self.rng.integers(1 << 31)))
@@ -123,21 +142,26 @@ class RootGen38:
     def sample(self, family, tool_id):
         """Build one root of the family in the live env. Returns (record, snapshot or None). Ticks spent are in record['val_ticks'] (charged)."""
         self.tool_id = tool_id; rng = self.rng; rec = dict(family=family, provenance="ordinary" if family == "ordinary" else "synthetically_initialized", roots_version=ROOTS38_SHA, prims_version=PRIMS38_SHA, accepted=False, why=None, val_ticks=0, tool_placed=False, u=None)
-        if family in ("near_step", "seated") and not self.bx:
+        if family in ("near_step", "seated", "fix_edge", "fix_lean") and not self.bx:
             rec["why"] = "no_fixture"; return rec, None
-        i, xy, Rs = self._ordinary(uniform_face=(family == "face")); rec["pose_i"] = int(i)
+        i, xy, Rs = self._ordinary(uniform_face=(family in ("face", "fix_edge", "fix_lean"))); rec["pose_i"] = int(i)
+        if family in ("fix_edge", "fix_lean"):
+            Rs = self._edge_aligned(Rs); g = float(rng.uniform(-0.003, 0.006)); xy2 = self._toward_step(xy, Rs, g)
+            if xy2 is None:
+                rec["why"] = "no_step_direction"; return rec, None
+            xy = xy2; rec["gap_req"] = g; rec["edge_aligned"] = True
         if family in ("near_step", "seated"):
             g = float(rng.uniform(-0.005, 0.030)) if family == "near_step" else float(rng.uniform(-0.004, 0.0)); xy2 = self._toward_step(xy, Rs, g)
             if xy2 is None:
                 rec["why"] = "no_step_direction"; return rec, None
             xy = xy2; rec["gap_req"] = g
         theta = 0.0
-        if family in ("partial", "partial_sup", "balanced"):
+        if family in ("partial", "partial_sup", "balanced", "fix_lean"):
             p = np.array([xy[0], xy[1], 0.03]); d, gap = step_dir(self.obj, Rs, p, self.bx)
-            if d is None or gap > 0.12 or rng.random() < 0.3:
+            if family != "fix_lean" and (d is None or gap > 0.12 or rng.random() < 0.3):
                 t = rng.uniform(-np.pi, np.pi); d = np.array([np.cos(t), np.sin(t), 0.0])
-            q_w, u_w, th_c = pivot_geometry(self.obj, Rs, p, d, None)
-            theta = float(np.clip(th_c + np.radians(rng.uniform(-3, 3)), 0.05, 1.3)) if family == "balanced" else float(np.radians(rng.uniform(5, 45)))
+            q_w, u_w, th_c = pivot_geometry(self.obj, Rs, p, d, self.bx if family == "fix_lean" else None)
+            theta = float(np.clip(th_c + np.radians(rng.uniform(-3, 3)), 0.05, 1.3)) if family == "balanced" else float(np.radians(rng.uniform(5, 45))) if family != "fix_lean" else float(np.radians(rng.uniform(8, 35)))
             Rs = R.from_rotvec(u_w * theta) * Rs; rec.update(theta_deg=float(np.degrees(theta)), th_crit_deg=float(np.degrees(th_c)), d=d.round(3).tolist())
         self._apply_object(xy, Rs); m0 = self.u.measure()
         if family in ("near", "seated", "partial_sup"):
@@ -146,7 +170,7 @@ class RootGen38:
             if uu is None:
                 rec["why"] = "no_tool_pose"; return rec, None
             rec["tool_placed"] = True; rec["u"] = {k: (np.asarray(v, float).round(5).tolist() if isinstance(v, (list, tuple, np.ndarray)) else v) for k, v in uu.items()}
-        ok, why, n, val = self._validate(need_settle=family in ("ordinary", "near", "face", "near_step", "seated")); rec.update(accepted=bool(ok), why=why, val_ticks=int(n), val=val)
+        ok, why, n, val = self._validate(need_settle=family in ("ordinary", "near", "face", "near_step", "seated", "fix_edge")); rec.update(accepted=bool(ok), why=why, val_ticks=int(n), val=val)
         if not ok:
             return rec, None
         m = self.u.measure(); agg = aggregate_pairs(m); rec.update(p=np.asarray(m["p"], float).round(5).tolist(), q=np.asarray(m["q"], float).round(5).tolist(), v=float(np.linalg.norm(m["v"])), w=float(np.linalg.norm(m["w"])), tcp_p=np.asarray(m["tcp_p"], float).round(4).tolist(), contacts=[bool(x) for x in agg["active"]], gap=float(step_dir(self.obj, wxyz_to_R(m["q"]), m["p"], self.bx)[1]) if self.bx else None, settled=bool(np.linalg.norm(m["v"]) < 0.02 and np.linalg.norm(m["w"]) < 0.15))

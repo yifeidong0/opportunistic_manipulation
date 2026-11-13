@@ -312,5 +312,49 @@
    "chunk": 80
   },
   "desc": "Hybrid with the exact ours36 anchor (MPC36 + W36-G) + uncertainty-gated L2/L1-38 contact routes \u2014 permissive gate (margin 0, sigma 1.5)"
+ },
+ "ours38b": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 0.0,
+   "sigma_max": 1.5,
+   "chunk": 80
+  },
+  "desc": "OURS38b: hybrid controller (MPC36 anchor + uncertainty-gated L2 contact routes) with wm38b = L1/L2 trained on the fixture-leaning play F (32 contexts + development triples) only"
+ },
+ "ours38b_all": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b_all",
+  "wm36": "results/phase_3_8/models/l1_38b_all",
+  "l2": "38b_allprev_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 0.0,
+   "sigma_max": 1.5,
+   "chunk": 80
+  },
+  "desc": "OURS38b-all: the hybrid with wm38b-all = L1/L2 trained on all previous play plus F"
  }
 }
