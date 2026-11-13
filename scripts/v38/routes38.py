@@ -1,7 +1,7 @@
 """Route attribution for the hybrid controllers (exploratory, not pre-registered): per controller and evaluation seed, how often the gated
 macro-model route ran (planner.counts.route_executions), success with vs without a route, by stratum, which primitive families ran, and how
 the trials that a hybrid wins or loses against ours36 (paired, same seed) split by route use. Reads only immutable records.
-  python scripts/v38/routes38.py [--ctrls hyb38 ours38b_s ...] [--json results/phase_3_8/analysis/routes38.json]"""
+  python scripts/v38/routes38.py [--ctrls hyb38 ours38b_s ...] [--ids-file docs/cross_effector_wm_3_8/FACE121_dev_ids.txt] [--json results/phase_3_8/analysis/routes38.json]"""
 import argparse, json, os
 from collections import Counter
 from pathlib import Path
@@ -25,7 +25,10 @@ def stratum(i):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--ctrls", nargs="*", default=["hyb38", "hyb38_w36", "ours38b_s", "ours38b_all_s"]); ap.add_argument("--json", default=None); x = ap.parse_args(); out = {}
+    ap = argparse.ArgumentParser(); ap.add_argument("--ctrls", nargs="*", default=["hyb38", "hyb38_w36", "ours38b_s", "ours38b_all_s"]); ap.add_argument("--json", default=None); ap.add_argument("--ids-file", default=None); x = ap.parse_args(); out = {}
+    global DEV
+    if x.ids_file:
+        DEV = [l.strip() for l in open(x.ids_file) if l.strip()]
     for s in ("dev", "dev_s1"):
         ref = load(s, "ours36")
         for c in x.ctrls:
