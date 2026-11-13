@@ -40,7 +40,7 @@ def ev210_labels(com, R_, v, w, act, left, ep):
 
 
 class Data:
-    def __init__(self, wm, dirs, device, val_frac=0.2, seed=0, max_eps=None, event_weight=0.0, n_fix=0, tick_limit=None, cap=None):
+    def __init__(self, wm, dirs, device, val_frac=0.2, seed=0, max_eps=None, event_weight=0.0, n_fix=0, tick_limit=None, cap=None, skip=None):
         from opportunistic_play.objects import ObjectModel
         self.n_fix = n_fix; shard = (None, None); self.cum = {}
         arr = {k: [] for k in KEYS}; A = []; act = []; F = []; MD = []; oid = []; tid = []; left = []; ep = []; val = []; pair = []; pairs = {}; n_ep = 0; objs = {}
@@ -63,6 +63,9 @@ class Data:
                     seen_part[0] += 1
                     if seen_part[0] > part[1]:
                         continue
+                # skip(d, e) -> True drops an episode entirely (Phase 3.8 root-level hold-out); None keeps every episode (all earlier phases)
+                if skip is not None and skip(d, e):
+                    continue
                 if e["n_ticks"] < 8 or (tick_limit is not None and int(hashlib.sha256(f"{d}{e['file']}{e.get('key', '')}".encode()).hexdigest(), 16) % 1000 >= 1000 * tick_limit):
                     continue
                 t = wm.add_tool(e["effector_id"])

@@ -11,6 +11,12 @@ import plans36 as P
 
 METHOD = {"ours36": "Reference — frozen Phase 3.6 controller (W36-G + MPC36)", "flat38": "Flat v38 (r1) — closed-loop primitives + tick-model imagination", "flat38_r2": "Flat v38 — closed-loop primitives + tick-model (L1-38) imagination", "flat38_r3": "Flat v38 (optimistic spread) — primitives + L1-38 imagination",
           "ours38": "Hierarchy v38 (r1) — macro model depth-2 search + L1-38 refinement", "ours38_r2": "Hierarchy v38 — macro model (L2-38) depth-2 search + L1-38 refinement", "l1seq38_r2": "Sequence search v38 — two-primitive L1-38 imagination", "orc38": "PRIVILEGED — same proposals ranked by simulator execution"}
+METHOD.update({"flat38_r5": "Flat v38 — closed-loop primitives + tick-model (L1-38) imagination, round-5 models",
+               "ours38_r5": "Hierarchy v38 — macro model (L2-38) depth-2 search + L1-38 refinement, round-5 models",
+               "hyb38": "Ours (Phase 3.8) — Phase 3.6 local MPC anchor + uncertainty-gated macro-model contact routes (hyb38)",
+               "hyb38_w36": "Hybrid, exact Phase 3.6 anchor model + the same gated routes (hyb38_w36)",
+               "ours38b_s": "Ours38b — the Phase 3.8 hybrid with wm38b (fixture-leaning play only)",
+               "ours38b_all_s": "Ours38b-all — the Phase 3.8 hybrid with wm38b-all (all play + fixture-leaning play)"})
 MAN = {t["id"]: t for t in json.load(open("docs/cross_effector_wm_3_8/MANIFEST_38_full.json"))["trials"]}
 
 

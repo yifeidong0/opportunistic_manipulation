@@ -59,8 +59,31 @@ def open_loop31(wm, D, horizons=(1, 5, 10), n=768, seed=1, regime="all", freeze_
     wm.freeze_rel = old; return out
 
 
+def seg_holdout_skip(dirs):
+    """Root-level hold-out matching scripts/v38/seg38.py: an episode (scene si, trajectory key) belongs to the root of its play record; it is
+    dropped when sha256(ctx|si:root)[:8] % 5 == 0 (seg38 'val') or ctx is a seg38 held-out context. Prints the dropped share."""
+    import hashlib
+    sys.path.insert(0, "scripts/v38"); from seg38 import HOLD, h16
+    drop = set(); n_all = 0
+    for d in dirs:
+        ctx = d.name; I = json.loads((d / "index.json").read_text())
+        for si in range(len(I["scenes"])):
+            rf = d / f"rec_{si:05d}.json"
+            if not rf.exists():
+                continue
+            for r in json.loads(rf.read_text()):
+                if r.get("traj") is None:
+                    continue
+                n_all += 1
+                if ctx in HOLD or h16(f"{ctx}|{si}:{r.get('root')}") % 5 == 0:
+                    drop.add((str(d), si, r["traj"]))
+    print(f"holdout-seg: dropping {len(drop)} of {n_all} recorded trajectories (seg38 val roots + held-out contexts)", flush=True)
+    return lambda d, e: (str(d), int(e.get("scene", -1)), e.get("key")) in drop
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--roots", nargs="+", required=True); ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=4000); ap.add_argument("--width", type=int, default=512); ap.add_argument("--members", type=int, default=5); ap.add_argument("--batch", type=int, default=256); ap.add_argument("--lr", type=float, default=1e-3); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--kmax", type=int, default=16); ap.add_argument("--working", default=""); ap.add_argument("--glob", default="*/index.json"); ap.add_argument("--local", action="store_true")
+    ap.add_argument("--holdout-seg", action="store_true", help="drop every episode whose root is in the seg38 validation split or whose context is a seg38 held-out context (matched hold-out with the macro model)")
     a = ap.parse_args(); dev = os.environ.get("OPLAY_DEVICE", "cpu"); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed); rng = np.random.default_rng(a.seed)
     if dev.startswith("cuda") and torch.cuda.is_available():
         torch.cuda.set_per_process_memory_fraction(float(os.environ.get("OPLAY_GPU_FRACTION", "0.55")))
@@ -70,7 +93,8 @@ def main():
         wm = GeomWM31.load(out); st = json.loads(ck.read_text()); start = int(st["it"]) + 1
     else:
         wm = GeomWM31(a.members, a.width, 3, cfg_extra=dict(working=json.loads(a.working) if a.working else {}, local=bool(a.local)))
-    wm.to(dev); D = T28.Data(wm, dirs, dev, seed=a.seed); wm._stack(); opt = torch.optim.Adam(wm.parameters(), lr=a.lr); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, a.steps)
+    skip = seg_holdout_skip(dirs) if a.holdout_seg else None
+    wm.to(dev); D = T28.Data(wm, dirs, dev, seed=a.seed, skip=skip); wm._stack(); opt = torch.optim.Adam(wm.parameters(), lr=a.lr); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, a.steps)
     if start and (out / "optimizer.pt").exists():
         opt.load_state_dict(torch.load(out / "optimizer.pt", map_location=dev))
         for _ in range(start):
