@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 03:35 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 03:40 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -266,3 +266,16 @@ Reading: the arm-E advantage on face-change endpoint error replicates across see
 Per decision the oracle executed every candidate (3,135 candidate executions) and the planner's L1 imagination scored the same candidates. Top-1 agreement 0.30; median within-decision Spearman ρ 0.50; mean regret of the L1 pick 0.32 goal-cost units (≈ 10° of rotation tolerance). Per family (candidate count, mean oracle cost / mean L1 cost, correlation): tpivot 1,147, 4.80 / 4.88, r 0.83; seat 209, 4.97 / 4.93, r 0.97; poke 552, 4.66 / 4.75, r 0.90; slide 993, 4.55 / 4.61, r 0.93; hpivot 234, 4.14 / 4.35, r 0.81. Picks: oracle slide 100 / tpivot 93 / poke 61 / seat 33 / hpivot 15; L1 slide 116 / poke 74 / tpivot 70 / seat 30 / hpivot 12.
 
 Reading: the L1 cost tracks the oracle cost closely on average (r 0.8–0.97, offsets ≤ 0.2) but the decision is made on the few candidates that produce a large rotation, and there the imagination under-predicts (hpivot: L1 0.21 cost units too pessimistic; top-1 agreement 0.30). The ranking error is a tail problem, not a bias problem. Round 3 (flat38_r3, launched 03:35): the member-spread term switched from a penalty (+0.3 σ) to an optimism bonus (−0.3 σ), so that candidates whose members disagree about a large rotation are tried; same proposals, executor and edge risk.
+
+### 5.5 Round 2 complete: ours38_r2 (full-round L2 depth-2 + full-round L1 + edge risk) vs flat38_r2 vs ours36 (FINAL for round 2)
+| stratum | n | ours36 | flat38 r2 | ours38 r2 | ours38 − flat38 (pp; discordant, p) | ours38 − ours36 (pp; discordant, p) | lost ours36 / flat38 / ours38 |
+|---|---|---|---|---|---|---|---|
+| ALL | 72 | 44 | 37 | 33 | -5.6 (7/3, p 0.34) | -15.3 (13/2, p 0.007) | 9 / 10 / 6 |
+| reorientation/face | 15 | 5 | 2 | 2 | +0.0 (0/0, p 1.00) | -20.0 (3/0, p 0.250) | 4 / 4 / 2 |
+| repose/face | 14 | 4 | 1 | 2 | +7.1 (0/1, p 1.00) | -14.3 (2/0, p 0.500) | 2 / 3 / 2 |
+| face strata | 29 | 9 | 3 | 4 | +3.4 (0/1, p 1.00) | -17.2 (5/0, p 0.062) | 6 / 7 / 4 |
+| reorientation/yaw | 15 | 13 | 13 | 11 | -13.3 (2/0, p 0.50) | -13.3 (3/1, p 0.625) | 1 / 0 / 0 |
+| repose/yaw | 14 | 8 | 7 | 5 | -14.3 (4/2, p 0.69) | -21.4 (4/1, p 0.375) | 2 / 3 / 2 |
+| reposition/None | 14 | 14 | 14 | 13 | -7.1 (1/0, p 1.00) | -7.1 (1/0, p 1.000) | 0 / 0 / 0 |
+
+ours38_r2: 1,297 decisions, a preparation primitive chosen in 606 (47 %), 8.5 s per decision, 6 objects lost. Reading: the better macro model (RESULTS §4.4) does not change the control outcome — the hierarchy stays level with the matched flat planner (33 vs 37, p 0.34) and below ours36 (p 0.007); the face strata remain at 4 / 29 against 12 / 29 for the privileged ranking of the same pool. Across rounds 1–2 the v38 arms are consistent (flat 35–37, hierarchy 33, sequence search 34), so the gap is not noise; Gate C's +15 pp face / +5 pp overall targets are not approached by any v38 arm so far.
