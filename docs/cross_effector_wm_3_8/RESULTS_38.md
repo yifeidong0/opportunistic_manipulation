@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-13 22:56 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-13 22:57 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -612,7 +612,7 @@ Reading:
 - In 53–63 of 121 face trials per run no route ran at all (gate closed); 45–55 of those failed.
 - The trials ours38b_s wins against ours36 mostly involved a route (15 of 21 on seed 0, 23 of 28 on seed 1), but so did the trials it loses (17 of 21; 20 of 21). The data do not attribute the net effect to the routes.
 
-Implication for the next phase: the face-change ceiling is in pivot execution and pivot ranking at control time (pivots rarely chosen, rarely succeed when run) and in the gate, which keeps routes off in about half of the face trials. Pivot coverage in play is no longer the limit. The next decisive experiments are a pivot-only route ablation on the face trials, and a gate sweep (margin, σ) on the face trials of the development third with the same models.
+Implication for the next phase: opening the gate does not help — the permissive gate (margin 0, σ ≤ 1.5) executed 68 % of route plans and lowered face successes on the prefix (4–5 vs 8–9 of 29; §5.10, §5.11). The face-change ceiling is the quality of the pivot routes at control time (rarely chosen, rarely decisive when run), not how often routes are allowed and not pivot coverage in play. The next decisive experiment is a privileged diagnostic inside the hybrid: rank the same route candidates by simulator rollout (oracle) on the development face trials. A large gain over the learned ranking locates the limit in ranking; no gain locates it in the pivot proposals or their execution.
 
 ## 6. Extrinsic dexterity: bare closed gripper × fixture on paired starts (FACTORIAL38, FINAL; results/phase_3_8/eval/factorial; inner controller = frozen ours36 as in FACTORIAL36)
 The 55 fixture trials of the 72-trial dev prefix, each under four conditions on identical starts and goals: tool + fixture (the ours36 dev record), tool + no fixture, bare gripper + fixture, bare gripper + no fixture (55 complete quartets).
