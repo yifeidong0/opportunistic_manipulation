@@ -11,7 +11,7 @@
   },
   "ours38b": {
    "controller": "ours38b_s",
-   "decided": "2026-11-13 20:40 CET",
+   "decided": "2026-11-13 20:36 CET",
    "note": "user name ours38b = promoted hybrid planner and gate + wm38b (fixture-leaning play F only); ours38b / ours38b_all (permissive gate) are superseded first runs",
    "evidence": "cmp_ours36_ours38b_s_dev360.json 243 vs 243; cmp_hyb38_ours38b_s_dev360.json 243 vs 231 (p 0.104)"
   }

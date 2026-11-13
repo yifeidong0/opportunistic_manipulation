@@ -1,4 +1,4 @@
-# Phase 3.8 artifact index (updated 2026-11-13 18:58 CET; page built, not yet published — runs still in progress)
+# Phase 3.8 artifact index (updated 2026-11-13 20:50 CET; pages published: main https://claude.ai/artifact/J2KtTQKHiYzZVdW2b545Ve v5, companion https://claude.ai/artifact/UM95kFXwCV486K8acctTwd v5)
 
 Phase 3.8 = closed-loop pivot primitives (v38), diverse validated roots, two linked play graphs (five collector arms), geometry-conditioned L1/L2 and a hierarchical MPC, on the fresh FULL38 benchmark (SMOKE38_DEV one third / LOCKED38 two thirds). Authoritative documents: docs/cross_effector_wm_3_8/ (PLAN, METHOD, RESULTS, FAILURES, RUN_LOG, HANDOFF).
 
@@ -19,3 +19,6 @@ Phase 3.8 = closed-loop pivot primitives (v38), diverse validated roots, two lin
 | videos/ov38hyb/ov38hyb_overview.mp4 (+ compare_manifest.json, plan.json) | "Task and style overview": 2 × 3, columns reorientation / reposition / repose, top clean, bottom the same episode with simulated tool–object and fixture–object forces | results/phase_3_8/videos/ov38hyb/ (scripts/v38/plans38.py overview hyb38 ov38hyb) | 256.1 s, 2,670 × 960, 30 fps, 1.0×; 6 slots, per column 4 successes then 2 failures in sha256(id:38ov) order dealt over fixture types; QA 19:06 (clean row without force readouts, annotated row with N labels, synchronised) |
 
 Artifact URL and version: to be filled at publication.
+
+Page placement (20:44): main page — mos38hyb, ov38hyb, cmp38hyb, cmp38b, wm38, documentary E_T6-O12-wall-g0, one grid preview; companion page — all 20 grids, documentaries E_T2-O10-step-g0, E_T3-O15-rail-g0, E_T4-O2-block-g0. Not published (256 MB per version): documentary E_T5-O7-none-g0, cmp38 and cmp38r5 (superseded by cmp38hyb). Grid figures are published as JPEG quality-84 copies at native resolution; PNG originals here.
+
