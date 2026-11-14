@@ -69,3 +69,17 @@ def test_mass_set_and_pieces_loaded():
     assert u.object_parts["n_parts"] >= 8
     e.close()
     e = _env(POT, "hull", 0.9, 0.2); assert len(e.unwrapped.cube._bodies[0].get_collision_shapes()) == 1; e.close()
+
+
+def test_scan_thumbnail_matches_hull_thumbnail_frame():
+    """Sidebar thumbnails: the textured-scan view of a near-convex object covers the same pixels as the old hull view at any orientation
+    (same view, centring and size rule)."""
+    from scipy.spatial.transform import Rotation as Rot
+    from opportunistic_play.reporting.mosaic import Thumb
+    from opportunistic_play.reporting.scanthumb import ScanThumb
+    bg = np.array([245, 245, 242])
+    hull = trimesh.load(asset_dir("003_cracker_box") / "textured.obj", force="mesh").convex_hull; hull.apply_scale(1.1)
+    A, B = ScanThumb("003_cracker_box", 1.1, 90), Thumb(hull, 90)
+    for Rm in Rot.random(5, random_state=0).as_matrix():
+        a = np.abs(np.asarray(A.draw(Rm), int) - bg).sum(2) > 30; b = np.abs(np.asarray(B.draw(Rm), int) - bg).sum(2) > 30
+        assert (a & b).sum() / (a | b).sum() > 0.85

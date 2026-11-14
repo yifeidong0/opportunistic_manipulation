@@ -18,6 +18,7 @@ import torch
 from PIL import Image, ImageDraw
 from scipy.spatial.transform import Rotation as R
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src")); from opportunistic_play.phase39 import dr39 as DR
+from opportunistic_play.reporting.scanthumb import ScanThumb
 
 HERE = Path(__file__).resolve(); ROOT = HERE.parents[2]; sys.path.insert(0, str(ROOT / "src")); _argv = list(sys.argv); sys.argv = [sys.argv[0]]
 _s = importlib.util.spec_from_file_location("video210b", ROOT / "scripts/v210b/video210b.py"); v = importlib.util.module_from_spec(_s); _s.loader.exec_module(v); sys.argv = _argv
@@ -98,7 +99,9 @@ class Episode36:
             G = CAT["grasps"][r["grasp_id"]]; T_GT = np.asarray(r.get("T_GT_declared") or G["T_GT"], float)
             self.env = make_rigid_env(r["tool"], T_GT, grasp_width=G["width"], tool_collision=CAT["tools"][r["tool"]]["collision"], **kw)
         u = self.env.unwrapped; q0 = R.from_quat(t["q_start_xyzw"]); u.set_start(np.array([*t["origin_xy"], 0.03]), np.r_[q0.as_quat()[3], q0.as_quat()[:3]], 0.0); self.env.reset(seed=1000 + int(t["entry_k"]) + 31 * int(r.get("seed", 0))); self.u = u
-        self.TH = v.Thumb(u.obj.hull, 90); self.gim = self.TH.draw(R.from_quat(t["q_goal_xyzw"]).as_matrix()) if t.get("q_goal_xyzw") else None
+        # goal / now thumbnails: the textured scan at the simulated scale (2026-11-14; before, the planner hull with facets coloured by body axis)
+        self.TH = ScanThumb(spec_["asset"], spec_.get("scale", 1.0), 90) if spec_.get("kind") == "mesh" else v.Thumb(u.obj.hull, 90)
+        self.gim = self.TH.draw(R.from_quat(t["q_goal_xyzw"]).as_matrix()) if t.get("q_goal_xyzw") else None
 
     def close(self):
         self.env.close()
@@ -143,9 +146,9 @@ class Episode36:
         if r.get("cond"):
             lines.append((f"condition: {COND.get(r['cond'], r['cond'])}", (255, 205, 120), f2))
         if r.get("object_collision") == "decomp":                                          # simulated object geometry (records before 2026-11-14: one convex hull)
-            lines.append(("object collision: convex pieces", (160, 160, 160), f2))
+            lines.append(("collision: convex pieces", (160, 160, 160), f2))
         elif r.get("asset") and r.get("tool") is not None:
-            lines.append(("object collision: one convex hull (pre-fix)", (255, 170, 120), f2))
+            lines.append(("collision: one hull (pre-fix)", (255, 170, 120), f2))
         if r.get("phys"):                                                                   # Phase 3.9 randomized physics (simulated values; the controller sees nominal ones)
             ph = r["phys"]; o = ph["obj"]; g = CAT["grasps"].get(r.get("grasp_id"), {})
             lines.append((f"{g.get('family', '')} · {o['mass']:.2f} kg · x{o['scale']:.2f}", (200, 180, 230), f2))

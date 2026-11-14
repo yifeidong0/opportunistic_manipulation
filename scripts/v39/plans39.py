@@ -72,7 +72,7 @@ def geom(name, ctrl, max_slots=12, max_fill=0.75):
     h = lambda t: hashlib.sha256((t + ":39geom").encode()).hexdigest()
     rows.sort(key=lambda x: (0 if (x[1][1]["success"] and not x[1][0]["success"]) else 1 if (x[1][0]["success"] and not x[1][1]["success"]) else 2, h(x[0]))); N = min(len(rows), max_slots); assert N >= 1
     n1 = sum(1 for _, R_ in rows if R_[1]["success"] and not R_[0]["success"]); n2 = sum(1 for _, R_ in rows if R_[0]["success"] and not R_[1]["success"])
-    tags = ("one convex hull (pre-fix): ", "convex pieces: ")
+    tags = ("one hull (pre-fix) · ", "convex pieces · ")
     write(name, dict(title="compare", style="slimforce", cols=2, columns=[dict(title=f"{METHOD.get(ctrl, ctrl)} — object collision: one convex hull (all runs before 2026-11-14)", set="dev39", ctrl=ctrl),
                                                                            dict(title=f"{METHOD.get(ctrl, ctrl)} — object collision: convex decomposition (fixed)", set="dev39_decomp", ctrl=ctrl)],
                      rows=[[dict(set=s_, ctrl=ctrl, id=tid, rec=rec_path(s_, ctrl, tid), label=P.lab(r, tg)) for s_, r, tg in zip(("dev39", "dev39_decomp"), R_, tags)] for tid, R_ in rows[:N]],
