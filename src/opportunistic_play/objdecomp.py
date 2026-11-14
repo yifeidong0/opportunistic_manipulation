@@ -1,0 +1,102 @@
+"""Convex decomposition of target-object meshes for simulator collision (added 2026-11-14 after the user found that every mesh object had
+collided as one convex hull since Phase 2.7: cups, pots and figures lost their concavities).
+
+Source per asset:
+  * YCB (ManiSkill mani_skill2_ycb): collision.ply is already a convex decomposition (one connected component per convex piece, as
+    ManiSkill itself loads it); it is used as is.
+  * Google Scanned Objects: collision.ply there is the convex hull of the scan (scripts/v2/audit_assets.py), so the textured scan is
+    decomposed with CoACD (Wei et al., SIGGRAPH 2022) at fixed parameters (PARAMS, seed 0).
+Output (cached once per asset, written atomically): results/object_decomp/<asset>/parts.ply (convex pieces, disjoint vertex sets, unscaled
+asset frame) and meta.json (parameters, piece count, volumes, concavity, sha256 of source and output). Scale is applied at load time.
+
+  python -c "from opportunistic_play.objdecomp import object_parts; print(object_parts('Lego_Friends_Mia'))"
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import time
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+DECOMP_DIR = ROOT / "results" / "object_decomp"
+YCB_MODELS = Path.home() / ".maniskill/data/assets/mani_skill2_ycb/models"
+GSO_MODELS = Path.home() / "datasets/gso_models"
+PARAMS = dict(threshold=0.04, max_convex_hull=32, preprocess_mode="auto", preprocess_resolution=50, resolution=2000, mcts_nodes=20,
+              mcts_iterations=150, mcts_max_depth=3, pca=False, merge=True, seed=0)
+VERSION = "objdecomp_v1"
+
+
+def asset_dir(asset: str) -> Path:
+    d = Path(asset) if Path(asset).exists() else YCB_MODELS / asset
+    if not d.exists() and (GSO_MODELS / asset).exists():
+        d = GSO_MODELS / asset
+    if not d.exists():
+        raise FileNotFoundError(f"object asset {asset!r} not found under {YCB_MODELS} or {GSO_MODELS}")
+    return d
+
+
+def _sha(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+
+
+def _atomic_write_bytes(p: Path, data: bytes):
+    tmp = p.with_name(p.name + ".tmp"); tmp.write_bytes(data); os.replace(tmp, p)
+
+
+def _concavity(mesh, parts, n=4000):
+    """Volume of the convex hull not covered by the pieces, and the deepest hull-surface point below the scan surface (m)."""
+    import trimesh
+    hull = mesh.convex_hull; v_parts = float(sum(p.volume for p in parts))
+    pts, _ = trimesh.sample.sample_surface(hull, n, seed=0)
+    d = np.abs(trimesh.proximity.ProximityQuery(mesh).signed_distance(pts))
+    return dict(hull_volume=float(hull.volume), parts_volume=v_parts, hull_fill=v_parts / max(float(hull.volume), 1e-12),
+                hull_gap_max_m=float(d.max()), hull_gap_p95_m=float(np.percentile(d, 95)))
+
+
+def object_parts(asset: str, rebuild: bool = False) -> dict:
+    """Path to the convex pieces of `asset` (unscaled) plus their metadata; builds and caches them on first use."""
+    import trimesh
+    d = asset_dir(asset); out = DECOMP_DIR / d.name; meta_p = out / "meta.json"; parts_p = out / "parts.ply"
+    if meta_p.exists() and parts_p.exists() and not rebuild:
+        meta = json.loads(meta_p.read_text())
+        if meta.get("version") == VERSION:
+            return dict(meta, path=str(parts_p))
+    out.mkdir(parents=True, exist_ok=True); t0 = time.time()
+    scan = trimesh.load(d / "textured.obj", force="mesh")
+    if d.parent == YCB_MODELS:
+        src = d / "collision.ply"; col = trimesh.load(src, force="mesh")
+        parts = [p.convex_hull for p in col.split(only_watertight=False) if len(p.vertices) >= 4]; method = "ycb_collision_ply"; params = {}
+    else:
+        import coacd
+        coacd.set_log_level("error"); src = d / "textured.obj"
+        res = coacd.run_coacd(coacd.Mesh(np.asarray(scan.vertices, float), np.asarray(scan.faces, int)), **PARAMS)
+        parts = [trimesh.Trimesh(np.asarray(v), np.asarray(f)).convex_hull for v, f in res]; method = "coacd"; params = PARAMS
+    parts = [p for p in parts if p.volume > 1e-10]
+    if not parts:
+        raise RuntimeError(f"{asset}: decomposition produced no convex piece")
+    comb = trimesh.util.concatenate(parts)
+    _atomic_write_bytes(parts_p, comb.export(file_type="ply"))
+    meta = dict(version=VERSION, asset=d.name, source=str(src), source_sha=_sha(src), method=method, params=params, n_parts=len(parts),
+                parts_sha=_sha(parts_p), build_s=round(time.time() - t0, 1), **_concavity(scan, parts))
+    _atomic_write_bytes(meta_p, json.dumps(meta, indent=1).encode())
+    return dict(meta, path=str(parts_p))
+
+
+def parts_mass_properties(parts_path: str, scale, mass: float):
+    """Volume, centre of mass and full inertia tensor (about the centre of mass, asset frame) of the convex pieces at uniform density and
+    total `mass`; `scale` is a float or an (sx, sy, sz) triple applied to the unscaled pieces."""
+    import trimesh
+    parts = [p.convex_hull for p in trimesh.load(parts_path, force="mesh").split(only_watertight=False) if len(p.vertices) >= 4]
+    for p in parts:
+        p.apply_scale(scale)
+    vol = np.array([p.volume for p in parts]); V = float(vol.sum()); rho = mass / V
+    com = sum(v * np.asarray(p.center_mass) for v, p in zip(vol, parts)) / V
+    I = np.zeros((3, 3))
+    for v, p in zip(vol, parts):
+        Ip = np.asarray(p.moment_inertia) * rho                                    # trimesh: unit density, about the piece's own COM
+        r = np.asarray(p.center_mass) - com; I += Ip + rho * v * (np.dot(r, r) * np.eye(3) - np.outer(r, r))
+    return dict(volume=V, com=com, inertia=I)

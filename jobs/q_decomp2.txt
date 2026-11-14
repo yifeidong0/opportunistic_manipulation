@@ -1,0 +1,3 @@
+decomp8_18 8G -- env PYTHONPATH=src OMP_NUM_THREADS=1 python -c "from opportunistic_play.objdecomp import object_parts; m=object_parts('Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure'); print('DONE', m['asset'], m['n_parts'], round(m['hull_fill'],3))"
+decomp8_19 8G -- env PYTHONPATH=src OMP_NUM_THREADS=1 python -c "from opportunistic_play.objdecomp import object_parts; m=object_parts('Lego_Friends_Mia'); print('DONE', m['asset'], m['n_parts'], round(m['hull_fill'],3))"
+decomp8_29 10G -- env PYTHONPATH=src OMP_NUM_THREADS=1 python -c "from opportunistic_play.objdecomp import object_parts; m=object_parts('Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure'); print('DONE', m['asset'], m['n_parts'], round(m['hull_fill'],3))"

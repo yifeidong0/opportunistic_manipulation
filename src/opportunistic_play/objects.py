@@ -251,7 +251,7 @@ class MeshObject(ObjectModel):
 
     def __init__(self, asset: str, mass=None, mu=0.6, scale=1.0, name=None, n_patches=54, n_surface=256):
         import trimesh
-        self.asset = asset; d = YCB_MODELS / asset if not Path(asset).exists() else Path(asset)
+        self.asset = asset; self.scale = scale; d = YCB_MODELS / asset if not Path(asset).exists() else Path(asset)
         if not d.exists() and (GSO_MODELS / asset).exists():
             d = GSO_MODELS / asset
         src = d / "collision.ply" if (d / "collision.ply").exists() else d / "textured.obj"

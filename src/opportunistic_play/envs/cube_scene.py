@@ -2,11 +2,14 @@
 CPU PhysX, one env per process. The object is only ever moved by contact.
 
 The object is any `ObjectModel` spec: a cuboid (`kind: box`, default the 57 mm six-colour cube: faces rendered in Rubik colours
-following common.FACE_AXES with 3x3 stickers, visual only) or a convex-ish mesh (`kind: mesh`, e.g. a YCB scan: convex-hull collision,
-textured visual). Fixtures: a list of static boxes (a low step is the default one-fixture case).
+following common.FACE_AXES with 3x3 stickers, visual only) or a mesh (`kind: mesh`, a YCB or Google Scanned Objects scan). Mesh collision
+(`object_collision`, default from OPLAY_OBJ_COLLISION, else "decomp"): "decomp" = the scan's convex decomposition (objdecomp.py; mass at the
+spec's value, centre of mass and inertia of the pieces); "hull" = one convex hull with hull inertia, as every run before 2026-11-14 used
+(kept to reproduce those results). The visual is always the textured scan at the spec's scale. Fixtures: a list of static boxes.
 """
 from __future__ import annotations
 
+import os
 import numpy as np
 import sapien
 import torch
@@ -37,15 +40,24 @@ def cube_vertices_body(edge=CUBE_EDGE):
     return np.array([[sx * h, sy * h, sz * h] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)])
 
 
+def object_collision_mode() -> str:
+    """Mesh-object collision used when the caller does not choose: OPLAY_OBJ_COLLISION ("decomp" | "hull"), default "decomp" (2026-11-14 on)."""
+    return os.environ.get("OPLAY_OBJ_COLLISION", "decomp")
+
+
 @register_env("OPlayCube-v0", max_episode_steps=10 ** 6)
 class OPlayCubeEnv(BaseEnv):
     SUPPORTED_ROBOTS = ["xarm7_cr"]
 
     def __init__(self, *args, effector="jaw", step=False, step_spec=None, object_spec=None, fixtures=None, cube_edge=CUBE_EDGE, cube_mass=CUBE_MASS,
                  cube_mu=CUBE_MU, table_mu=TABLE_MU, render_size=(640, 480), cam=None, stiffness=2000.0, damping=200.0,
-                 robot_uids=None, markers=None, ghosts=None, **kw):
+                 robot_uids=None, markers=None, ghosts=None, object_collision=None, **kw):
         self.marker_specs = [dict(m) for m in (markers or [])]                   # render-only goal markers on the table: dict(xy, radius, color); no collision, built only with rendering on
         self.ghost_specs = [dict(g) for g in (ghosts or [])]                     # render-only goal ghosts of the target object: dict(q_xyzw, p (object origin), color with alpha); no collision
+        self.object_collision = object_collision or object_collision_mode()
+        if self.object_collision not in ("decomp", "hull"):
+            raise ValueError(f"object_collision must be 'decomp' or 'hull', got {self.object_collision!r}")
+        self.object_parts = None                                                 # objdecomp metadata of the simulated pieces (mesh objects, decomp mode)
         from opportunistic_play.envs.effectors import ensure_registered
         ensure_registered(effector)
         self.effector = effector
@@ -161,17 +173,28 @@ class OPlayCubeEnv(BaseEnv):
             I = [m / 12 * (sy ** 2 + sz ** 2), m / 12 * (sx ** 2 + sz ** 2), m / 12 * (sx ** 2 + sy ** 2)]
             b.set_mass_and_inertia(m, sapien.Pose(), I)
         else:
-            import tempfile, os
-            hull_path = os.path.join(tempfile.gettempdir(), f"oplay_hull_{o.name}.obj")
-            if not os.path.exists(hull_path):
-                o.hull.export(hull_path)
-            b.add_convex_collision_from_file(hull_path, material=material)
-            if o.visual_path:
-                b.add_visual_from_file(o.visual_path)
-            else:
-                b.add_visual_from_file(hull_path, material=sapien.render.RenderMaterial(base_color=[0.8, 0.5, 0.2, 1]))
-            m = o.mass; I = np.diag(o.hull.moment_inertia / max(o.hull.volume, 1e-9) * (m / max(o.hull.density, 1e-9)) * o.hull.density) if False else None
-            b.set_mass_and_inertia(m, sapien.Pose(p=o.hull.center_mass.tolist()), (m * np.diag(o.hull.moment_inertia) / (o.hull.volume * o.hull.density)).tolist())
+            from opportunistic_play.objdecomp import asset_dir, object_parts, parts_mass_properties
+            s = getattr(o, "scale", 1.0); s3 = [float(s)] * 3 if np.ndim(s) == 0 else [float(x) for x in s]; m = o.mass
+            if self.object_collision == "decomp":
+                P = object_parts(o.asset); self.object_parts = {k: P[k] for k in ("asset", "method", "n_parts", "parts_sha", "hull_fill", "version")}
+                b.add_multiple_convex_collisions_from_file(P["path"], scale=s3, material=material)
+                mp = parts_mass_properties(P["path"], s3, m); lam, Q = np.linalg.eigh(mp["inertia"])
+                if np.linalg.det(Q) < 0:
+                    Q[:, 0] = -Q[:, 0]
+                from scipy.spatial.transform import Rotation as _R
+                qx = _R.from_matrix(Q).as_quat()
+                b.set_mass_and_inertia(m, sapien.Pose(p=mp["com"].tolist(), q=[float(qx[3]), float(qx[0]), float(qx[1]), float(qx[2])]), np.maximum(lam, 1e-9).tolist())
+            else:                                                               # legacy: one convex hull (all runs before 2026-11-14)
+                import tempfile
+                hull_path = os.path.join(tempfile.gettempdir(), f"oplay_hull_{o.name}.obj")
+                if not os.path.exists(hull_path):
+                    o.hull.export(hull_path)
+                b.add_convex_collision_from_file(hull_path, material=material)
+                b.set_mass_and_inertia(m, sapien.Pose(p=o.hull.center_mass.tolist()), (m * np.diag(o.hull.moment_inertia) / (o.hull.volume * o.hull.density)).tolist())
+            vis = asset_dir(o.asset) / "textured.obj"
+            if not vis.exists():
+                raise FileNotFoundError(f"no textured visual for object {o.asset}: {vis}")
+            b.add_visual_from_file(str(vis), scale=s3)
         b.initial_pose = sapien.Pose(p=[-0.1, 0, 0.1])
         self.cube = b.build(name="cube")
         for body in self.cube._bodies:
