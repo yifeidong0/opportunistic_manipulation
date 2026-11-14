@@ -1,0 +1,534 @@
+{
+ "title": "compare",
+ "style": "slimforce",
+ "cols": 2,
+ "columns": [
+  {
+   "title": "Ours38b \u2014 Phase 3.8 hybrid (MPC36 anchor + gated macro-model routes, fixture-leaning models)",
+   "set": "dev39",
+   "ctrl": "ours38b_s"
+  },
+  {
+   "title": "Variant \u2014 ours38b with each tool's capability-optimized grasp",
+   "set": "dev39",
+   "ctrl": "hyb39_gopt"
+  }
+ ],
+ "rows": [
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_trte_ood_pose_09",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_trte_ood_pose_09.json",
+    "label": "ours38b_s: knife :h4 \u00b7 low step 5 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trte_ood_pose_09",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trte_ood_pose_09.json",
+    "label": "hyb39_gopt: knife :g0 \u00b7 low step 5 mm \u00b7 repose face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_tete_ood_pose_00",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_tete_ood_pose_00.json",
+    "label": "ours38b_s: knife :h3 \u00b7 low block 2 mm \u00b7 repose yaw \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_ood_pose_00",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tete_ood_pose_00.json",
+    "label": "hyb39_gopt: knife :g0 \u00b7 low block 2 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_tetr_id_pose_12",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_tetr_id_pose_12.json",
+    "label": "ours38b_s: medium clamp :h6 \u00b7 low wall 2 mm \u00b7 repose yaw \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tetr_id_pose_12",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tetr_id_pose_12.json",
+    "label": "hyb39_gopt: medium clamp :g3 \u00b7 low wall 2 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_trte_id_pose_14",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_trte_id_pose_14.json",
+    "label": "ours38b_s: large clamp :h3 \u00b7 low wall 8 mm \u00b7 repose yaw \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trte_id_pose_14",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trte_id_pose_14.json",
+    "label": "hyb39_gopt: large clamp :g3 \u00b7 low wall 8 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_tete_ood_pose_08",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_tete_ood_pose_08.json",
+    "label": "ours38b_s: scissors :h7 \u00b7 low step 2 mm \u00b7 repose yaw \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_ood_pose_08",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tete_ood_pose_08.json",
+    "label": "hyb39_gopt: scissors :g0 \u00b7 low step 2 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_trtr_none_pose_06",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_trtr_none_pose_06.json",
+    "label": "ours38b_s: flat screwdriver :h2 \u00b7 no fixture \u00b7 repose yaw \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trtr_none_pose_06",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trtr_none_pose_06.json",
+    "label": "hyb39_gopt: flat screwdriver :g0 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_tete_none_pose_02",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_tete_none_pose_02.json",
+    "label": "ours38b_s: baseball :h6 \u00b7 no fixture \u00b7 repose yaw \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_none_pose_02",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tete_none_pose_02.json",
+    "label": "hyb39_gopt: baseball :g2 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_trtr_ood_pose_10",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_trtr_ood_pose_10.json",
+    "label": "ours38b_s: cups :h3 \u00b7 low wall 8 mm \u00b7 repose yaw \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trtr_ood_pose_10",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trtr_ood_pose_10.json",
+    "label": "hyb39_gopt: cups :h6 \u00b7 low wall 8 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_tetr_none_pose_01",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_tetr_none_pose_01.json",
+    "label": "ours38b_s: tuna fish can :g0 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tetr_none_pose_01",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tetr_none_pose_01.json",
+    "label": "hyb39_gopt: tuna fish can :h4 \u00b7 no fixture \u00b7 repose face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_trte_id_rot_09",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_trte_id_rot_09.json",
+    "label": "ours38b_s: knife :g1 \u00b7 low block 5 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trte_id_rot_09",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trte_id_rot_09.json",
+    "label": "hyb39_gopt: knife :g0 \u00b7 low block 5 mm \u00b7 reorie face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_trte_none_pos_10",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_trte_none_pos_10.json",
+    "label": "ours38b_s: knife :g1 \u00b7 no fixture \u00b7 reposi pos \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trte_none_pos_10",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trte_none_pos_10.json",
+    "label": "hyb39_gopt: knife :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_tete_ood_pos_04",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_tete_ood_pos_04.json",
+    "label": "ours38b_s: baseball :g3 \u00b7 low wall 2 mm \u00b7 reposi pos \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_ood_pos_04",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tete_ood_pos_04.json",
+    "label": "hyb39_gopt: baseball :g2 \u00b7 low wall 2 mm \u00b7 reposi pos \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_tete_id_pose_08",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_tete_id_pose_08.json",
+    "label": "ours38b_s: large clamp :h2 \u00b7 low wall 2 mm \u00b7 repose yaw \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_id_pose_08",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tete_id_pose_08.json",
+    "label": "hyb39_gopt: large clamp :g3 \u00b7 low wall 2 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_trtr_none_pose_13",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_trtr_none_pose_13.json",
+    "label": "ours38b_s: spoon :h6 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trtr_none_pose_13",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trtr_none_pose_13.json",
+    "label": "hyb39_gopt: spoon :g0 \u00b7 no fixture \u00b7 repose face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_tetr_ood_rot_04",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_tetr_ood_rot_04.json",
+    "label": "ours38b_s: tuna fish can :h5 \u00b7 low block 2 mm \u00b7 reorie yaw \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tetr_ood_rot_04",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tetr_ood_rot_04.json",
+    "label": "hyb39_gopt: tuna fish can :h4 \u00b7 low block 2 mm \u00b7 reorie yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_tetr_none_pose_09",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_tetr_none_pose_09.json",
+    "label": "ours38b_s: tomato soup can :g1 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tetr_none_pose_09",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tetr_none_pose_09.json",
+    "label": "hyb39_gopt: tomato soup can :h6 \u00b7 no fixture \u00b7 repose face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_tete_id_rot_09",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_tete_id_rot_09.json",
+    "label": "ours38b_s: toy airplane :h7 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_id_rot_09",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tete_id_rot_09.json",
+    "label": "hyb39_gopt: toy airplane :g0 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_tete_id_rot_02",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_tete_id_rot_02.json",
+    "label": "ours38b_s: baseball :h5 \u00b7 low step 8 mm \u00b7 reorie yaw \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_id_rot_02",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tete_id_rot_02.json",
+    "label": "hyb39_gopt: baseball :g2 \u00b7 low step 8 mm \u00b7 reorie yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_trtr_ood_rot_09",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_trtr_ood_rot_09.json",
+    "label": "ours38b_s: medium clamp :h4 \u00b7 low block 5 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trtr_ood_rot_09",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trtr_ood_rot_09.json",
+    "label": "hyb39_gopt: medium clamp :g3 \u00b7 low block 5 mm \u00b7 reorie face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_tetr_none_pose_06",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_tetr_none_pose_06.json",
+    "label": "ours38b_s: apple :g3 \u00b7 no fixture \u00b7 repose yaw \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tetr_none_pose_06",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tetr_none_pose_06.json",
+    "label": "hyb39_gopt: apple :h1 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_tetr_ood_pose_04",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_tetr_ood_pose_04.json",
+    "label": "ours38b_s: apple :h6 \u00b7 low wall 2 mm \u00b7 repose yaw \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tetr_ood_pose_04",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tetr_ood_pose_04.json",
+    "label": "hyb39_gopt: apple :h1 \u00b7 low wall 2 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_tete_id_pos_00",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_tete_id_pos_00.json",
+    "label": "ours38b_s: knife :h1 \u00b7 low step 2 mm \u00b7 reposi pos \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_id_pos_00",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tete_id_pos_00.json",
+    "label": "hyb39_gopt: knife :g0 \u00b7 low step 2 mm \u00b7 reposi pos \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_tete_ood_pose_13",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_tete_ood_pose_13.json",
+    "label": "ours38b_s: scissors :h4 \u00b7 low block 5 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_ood_pose_13",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tete_ood_pose_13.json",
+    "label": "hyb39_gopt: scissors :g0 \u00b7 low block 5 mm \u00b7 repose face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_trte_ood_rot_05",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_trte_ood_rot_05.json",
+    "label": "ours38b_s: baseball :h1 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 success"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trte_ood_rot_05",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trte_ood_rot_05.json",
+    "label": "hyb39_gopt: baseball :g2 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_tete_ood_pose_10",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_tete_ood_pose_10.json",
+    "label": "ours38b_s: knife :h4 \u00b7 low block 8 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_ood_pose_10",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tete_ood_pose_10.json",
+    "label": "hyb39_gopt: knife :g0 \u00b7 low block 8 mm \u00b7 repose yaw \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_trtr_none_pose_08",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_trtr_none_pose_08.json",
+    "label": "ours38b_s: cups :h4 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trtr_none_pose_08",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trtr_none_pose_08.json",
+    "label": "hyb39_gopt: cups :h6 \u00b7 no fixture \u00b7 repose yaw \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_trtr_none_rot_03",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_trtr_none_rot_03.json",
+    "label": "ours38b_s: tennis ball :h6 \u00b7 no fixture \u00b7 reorie face \u00b7 success"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trtr_none_rot_03",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trtr_none_rot_03.json",
+    "label": "hyb39_gopt: tennis ball :g1 \u00b7 no fixture \u00b7 reorie face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_trtr_ood_pose_07",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_trtr_ood_pose_07.json",
+    "label": "ours38b_s: large marker :h5 \u00b7 low wall 10 mm \u00b7 repose face \u00b7 success"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trtr_ood_pose_07",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trtr_ood_pose_07.json",
+    "label": "hyb39_gopt: large marker :g3 \u00b7 low wall 10 mm \u00b7 repose face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_tetr_id_rot_06",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_tetr_id_rot_06.json",
+    "label": "ours38b_s: flat screwdriver :h1 \u00b7 low rail 8 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tetr_id_rot_06",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tetr_id_rot_06.json",
+    "label": "hyb39_gopt: flat screwdriver :g0 \u00b7 low rail 8 mm \u00b7 reorie yaw \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_trtr_id_pose_10",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_trtr_id_pose_10.json",
+    "label": "ours38b_s: fork :g2 \u00b7 low step 8 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trtr_id_pose_10",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trtr_id_pose_10.json",
+    "label": "hyb39_gopt: fork :h0 \u00b7 low step 8 mm \u00b7 repose yaw \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_tete_id_rot_04",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_tete_id_rot_04.json",
+    "label": "ours38b_s: toy airplane :h6 \u00b7 low step 2 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_id_rot_04",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tete_id_rot_04.json",
+    "label": "hyb39_gopt: toy airplane :g0 \u00b7 low step 2 mm \u00b7 reorie yaw \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "ours38b_s",
+    "id": "c39_trtr_ood_pos_09",
+    "rec": "results/phase_3_9/eval/dev39/ours38b_s/c39_trtr_ood_pos_09.json",
+    "label": "ours38b_s: banana :h6 \u00b7 low wall 5 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trtr_ood_pos_09",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trtr_ood_pos_09.json",
+    "label": "hyb39_gopt: banana :g2 \u00b7 low wall 5 mm \u00b7 reposi pos \u00b7 success"
+   }
+  ]
+ ],
+ "rule": "same dev39 trial (same start, goal, randomized physics; grasp as each controller uses it) per row under ours38b_s / hyb39_gopt; first the 23 trials where hyb39_gopt succeeds and ours38b_s fails, then the 8 reverse, then the rest (hash order); 178 common valid trials, 32 shown",
+ "name": "cmp39_gopt",
+ "out": "results/phase_3_9/videos/cmp39_gopt"
+}

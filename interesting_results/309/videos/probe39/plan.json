@@ -1,0 +1,211 @@
+{
+ "title": "compare",
+ "style": "slimforce",
+ "cols": 3,
+ "columns": [
+  {
+   "title": "light / slippery physics",
+   "set": "drprobe",
+   "ctrl": "hyb39_top99"
+  },
+  {
+   "title": "nominal (Phase 3.8) physics",
+   "set": "drprobe",
+   "ctrl": "hyb39_top99"
+  },
+  {
+   "title": "heavy / grippy physics",
+   "set": "drprobe",
+   "ctrl": "hyb39_top99"
+  }
+ ],
+ "rows": [
+  [
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_tetr_none_pose_09@light",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_tetr_none_pose_09@light.json",
+    "label": "light: tomato soup can :g1 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_tetr_none_pose_09@nominal",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_tetr_none_pose_09@nominal.json",
+    "label": "nominal: tomato soup can :g1 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_tetr_none_pose_09@heavy",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_tetr_none_pose_09@heavy.json",
+    "label": "heavy: tomato soup can :g1 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_trtr_none_pose_13@light",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_trtr_none_pose_13@light.json",
+    "label": "light: spoon :h6 \u00b7 no fixture \u00b7 repose face \u00b7 success"
+   },
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_trtr_none_pose_13@nominal",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_trtr_none_pose_13@nominal.json",
+    "label": "nominal: spoon :h6 \u00b7 no fixture \u00b7 repose face \u00b7 success"
+   },
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_trtr_none_pose_13@heavy",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_trtr_none_pose_13@heavy.json",
+    "label": "heavy: spoon :h6 \u00b7 no fixture \u00b7 repose face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_trte_none_pose_00@light",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_trte_none_pose_00@light.json",
+    "label": "light: baseball :h3 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_trte_none_pose_00@nominal",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_trte_none_pose_00@nominal.json",
+    "label": "nominal: baseball :h3 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_trte_none_pose_00@heavy",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_trte_none_pose_00@heavy.json",
+    "label": "heavy: baseball :h3 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_tetr_none_rot_02@light",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_tetr_none_rot_02@light.json",
+    "label": "light: medium clamp :g1 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_tetr_none_rot_02@nominal",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_tetr_none_rot_02@nominal.json",
+    "label": "nominal: medium clamp :g1 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_tetr_none_rot_02@heavy",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_tetr_none_rot_02@heavy.json",
+    "label": "heavy: medium clamp :g1 \u00b7 no fixture \u00b7 reorie yaw \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_tetr_none_pos_04@light",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_tetr_none_pos_04@light.json",
+    "label": "light: tennis ball :g1 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_tetr_none_pos_04@nominal",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_tetr_none_pos_04@nominal.json",
+    "label": "nominal: tennis ball :g1 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_tetr_none_pos_04@heavy",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_tetr_none_pos_04@heavy.json",
+    "label": "heavy: tennis ball :g1 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_tete_none_pos_12@light",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_tete_none_pos_12@light.json",
+    "label": "light: large clamp :h7 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_tete_none_pos_12@nominal",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_tete_none_pos_12@nominal.json",
+    "label": "nominal: large clamp :h7 \u00b7 no fixture \u00b7 reposi pos \u00b7 failure"
+   },
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_tete_none_pos_12@heavy",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_tete_none_pos_12@heavy.json",
+    "label": "heavy: large clamp :h7 \u00b7 no fixture \u00b7 reposi pos \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_trtr_id_pose_01@light",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_trtr_id_pose_01@light.json",
+    "label": "light: spoon :h7 \u00b7 low wall 5 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_trtr_id_pose_01@nominal",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_trtr_id_pose_01@nominal.json",
+    "label": "nominal: spoon :h7 \u00b7 low wall 5 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_trtr_id_pose_01@heavy",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_trtr_id_pose_01@heavy.json",
+    "label": "heavy: spoon :h7 \u00b7 low wall 5 mm \u00b7 repose face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_tetr_id_rot_09@light",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_tetr_id_rot_09@light.json",
+    "label": "light: adjustable wrench :h3 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_tetr_id_rot_09@nominal",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_tetr_id_rot_09@nominal.json",
+    "label": "nominal: adjustable wrench :h3 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 success"
+   },
+   {
+    "set": "drprobe",
+    "ctrl": "hyb39_top99",
+    "id": "c39_tetr_id_rot_09@heavy",
+    "rec": "results/phase_3_9/eval/drprobe/hyb39_top99/c39_tetr_id_rot_09@heavy.json",
+    "label": "heavy: adjustable wrench :h3 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 success"
+   }
+  ]
+ ],
+ "rule": "Variant \u2014 ours38b with the tick model scoring every route candidate (no macro shortlist) (hyb39_top99); each row one DEV39 trial (same start, goal, grasp, object scale) under three physics settings (MANIFEST_39_drprobe.json); all 8 probe trials shown",
+ "name": "probe39",
+ "out": "results/phase_3_9/videos/probe39"
+}

@@ -1,0 +1,232 @@
+{
+ "name": "cmp39_d3",
+ "mode": "compare",
+ "title": "compare",
+ "rule": "same DEV39 face-change trial per row under learned route ranking (left) and privileged simulated-outcome ranking (right); 55 trials; all 8 where only the oracle succeeds, then all 1 where only the learned ranking succeeds, then the first 3 of 32 where both fail (hash order)",
+ "n_slots": 12,
+ "per_slot": 2,
+ "cols": 2,
+ "slot_ticks": [
+  601,
+  601,
+  601,
+  506,
+  601,
+  601,
+  601,
+  601,
+  601,
+  601,
+  577,
+  601
+ ],
+ "encoded_s": 714.1,
+ "playback": "1.0x (original simulation speed)",
+ "separator_s": 0.4,
+ "columns": [
+  {
+   "title": "Ours39 configuration \u2014 learned route ranking (hyb39_gopt)",
+   "set": "dev39",
+   "ctrl": "hyb39_gopt"
+  },
+  {
+   "title": "PRIVILEGED \u2014 routes ranked by simulated outcome (diagnostic, not deployable)",
+   "set": "dev39",
+   "ctrl": "hyb39_gopt_orc"
+  }
+ ],
+ "rows": [
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_ood_rot_01",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tete_ood_rot_01.json",
+    "label": "learned: knife :g0 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt_orc",
+    "id": "c39_tete_ood_rot_01",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt_orc/c39_tete_ood_rot_01.json",
+    "label": "ORACLE: knife :g0 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tetr_id_pose_01",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tetr_id_pose_01.json",
+    "label": "learned: tuna fish can :h4 \u00b7 low step 5 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt_orc",
+    "id": "c39_tetr_id_pose_01",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt_orc/c39_tetr_id_pose_01.json",
+    "label": "ORACLE: tuna fish can :h4 \u00b7 low step 5 mm \u00b7 repose face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tetr_id_pose_07",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tetr_id_pose_07.json",
+    "label": "learned: adjustable wrench :g0 \u00b7 low wall 10 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt_orc",
+    "id": "c39_tetr_id_pose_07",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt_orc/c39_tetr_id_pose_07.json",
+    "label": "ORACLE: adjustable wrench :g0 \u00b7 low wall 10 mm \u00b7 repose face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_ood_rot_13",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tete_ood_rot_13.json",
+    "label": "learned: baseball :g2 \u00b7 low block 5 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt_orc",
+    "id": "c39_tete_ood_rot_13",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt_orc/c39_tete_ood_rot_13.json",
+    "label": "ORACLE: baseball :g2 \u00b7 low block 5 mm \u00b7 reorie face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_none_pose_05",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tete_none_pose_05.json",
+    "label": "learned: scissors :g0 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt_orc",
+    "id": "c39_tete_none_pose_05",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt_orc/c39_tete_none_pose_05.json",
+    "label": "ORACLE: scissors :g0 \u00b7 no fixture \u00b7 repose face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trte_ood_rot_05",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trte_ood_rot_05.json",
+    "label": "learned: baseball :g2 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt_orc",
+    "id": "c39_trte_ood_rot_05",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt_orc/c39_trte_ood_rot_05.json",
+    "label": "ORACLE: baseball :g2 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trtr_ood_rot_07",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trtr_ood_rot_07.json",
+    "label": "learned: spoon :g0 \u00b7 low wall 10 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt_orc",
+    "id": "c39_trtr_ood_rot_07",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt_orc/c39_trtr_ood_rot_07.json",
+    "label": "ORACLE: spoon :g0 \u00b7 low wall 10 mm \u00b7 reorie face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tetr_ood_rot_13",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tetr_ood_rot_13.json",
+    "label": "learned: fork :h0 \u00b7 low rail 5 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt_orc",
+    "id": "c39_tetr_ood_rot_13",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt_orc/c39_tetr_ood_rot_13.json",
+    "label": "ORACLE: fork :h0 \u00b7 low rail 5 mm \u00b7 reorie face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tetr_none_pose_01",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tetr_none_pose_01.json",
+    "label": "learned: tuna fish can :h4 \u00b7 no fixture \u00b7 repose face \u00b7 success"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt_orc",
+    "id": "c39_tetr_none_pose_01",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt_orc/c39_tetr_none_pose_01.json",
+    "label": "ORACLE: tuna fish can :h4 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_id_pose_09",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tete_id_pose_09.json",
+    "label": "learned: knife :g0 \u00b7 low step 5 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt_orc",
+    "id": "c39_tete_id_pose_09",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt_orc/c39_tete_id_pose_09.json",
+    "label": "ORACLE: knife :g0 \u00b7 low step 5 mm \u00b7 repose face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trtr_id_pose_11",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trtr_id_pose_11.json",
+    "label": "learned: tennis ball :g1 \u00b7 low wall 10 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt_orc",
+    "id": "c39_trtr_id_pose_11",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt_orc/c39_trtr_id_pose_11.json",
+    "label": "ORACLE: tennis ball :g1 \u00b7 low wall 10 mm \u00b7 repose face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trte_none_pose_07",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trte_none_pose_07.json",
+    "label": "learned: toy airplane :g0 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt_orc",
+    "id": "c39_trte_none_pose_07",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt_orc/c39_trte_none_pose_07.json",
+    "label": "ORACLE: toy airplane :g0 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+   }
+  ]
+ ]
+}

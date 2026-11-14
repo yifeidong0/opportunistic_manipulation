@@ -1,0 +1,19 @@
+# Phase 3.9 artifact index (updated 2026-11-14 12:25 CET)
+
+Phase 3.9 = tuning the Phase 3.8 hybrid under randomized object / tool / fixture physics and a 233-grasp bank; frozen ours39 = ours38b + capability-optimized grasp. Authoritative documents: docs/cross_effector_wm_3_9/ (PLAN, METHOD, RESULTS, REPORT, RUN_LOG, HANDOFF). Page builder: scripts/v39/site39.py → results/phase_3_9/artifact/.
+
+All videos: 1.0× simulation speed (checked against the manifests' slot ticks), native render resolution, x264 CRF ≤ 23, right sidebar with goal / current orientation, physics draw and split; every episode is a logged, counted evaluation record. The page publishes these files split into parts of ≤ 15 MB (results/phase_3_9/artifact/files.json).
+
+| file | page section | source | duration, size | content rule |
+|---|---|---|---|---|
+| videos/mos39/mosaic.mp4 (CRF 23, published) + mosaic_crf20.mp4 + panels/panel_0–8.mp4 (+ mosaic_manifest.json, plan.json) | "Overall qualitative results": 3 × 3 mosaic of ours39 on LOCKED39 | results/phase_3_9/videos/mos39/ (scripts/v39/plans39.py mosaic → scripts/v36/mosaic36.py → scripts/v39/video39.py → scripts/v36/stack36.sh) | 447.2 s, 2670 × 1440 | 10 slots × 9 panels = 90 distinct counted LOCKED39 episodes; panels 1–6 training-split object and tool, 7–9 test-split object or tool; per panel 7 successes then 3 failures; synchronized, 0.4 s white separators; curated, never a rate |
+| videos/ov39/compare.mp4 | "Overall qualitative results": 2 × 3 overview (reorientation / reposition / repose; top clean, bottom contact-annotated, same episode) | results/phase_3_9/videos/ov39/ (plans39 overview) | 238.9 s, 2670 × 960 | 6 slots, per column 4 successes then 2 failures (ours39, LOCKED39) |
+| videos/cmp39_final/compare.mp4 | "Same trials: Phase 3.6, Phase 3.8 and Phase 3.9" (LOCKED39) | results/phase_3_9/videos/cmp39_final/ | 852.5 s, 2670 × 480 | 15 rows: first 10 of the 34 trials where ours39 succeeds and ours38b_s fails, then 5 of the 15 reverse (hash order sha256(id:39final)); columns ours36 / ours38b_s / ours39 |
+| videos/cmp39_top99/compare.mp4 | RESULTS §5.1 (H1): ours38b_s vs hyb39_top99 on DEV39 | results/phase_3_9/videos/cmp39_top99/ | 879.5 s, 1780 × 480 | all 12 trials where only the variant succeeds, then all 5 reverse |
+| videos/cmp39_gopt/compare.mp4 | RESULTS §5.2 (H2): drawn vs capability-optimized grasp on DEV39 | results/phase_3_9/videos/cmp39_gopt/ | 1638.8 s, 1780 × 480 | 32 rows: 23 only-optimized-grasp successes, 8 reverse, then 1 more (hash order) of 178 common valid trials |
+| videos/probe39/compare.mp4 | "Benchmark and domain randomization": physics probe (light / nominal / heavy) | results/phase_3_9/videos/probe39/ (MANIFEST_39_drprobe.json) | 302.8 s, 2670 × 480 | 8 DEV39 trials × 3 physics draws; diagnosis only |
+| videos/cmp39_d3/compare.mp4 | RESULTS §5.7 (D3): learned vs PRIVILEGED simulated-outcome route ranking on DEV39 face-change trials | results/phase_3_9/videos/cmp39_d3/ | 714.1 s, 1780 × 480 | all 8 only-oracle successes, the 1 only-learned success, 3 of 32 both-fail (hash order sha256(id:39d3)); re-rendered 12:23 with a readable name for the oracle column |
+| videos/fail39/compare.mp4 | REPORT §3 "Failures and limits": ours39 failure gallery on LOCKED39 | results/phase_3_9/videos/fail39/ | 242.0 s, 2670 × 480 | columns = object pushed out of reach / face-change timeout / yaw-position timeout; first 4 of each class in sha256(id:39fail) order; different trials per cell |
+| grasp_sheets/sheet_<tool>.jpg | "Grasp bank and grasp optimization" | results/phase_3_9/figures/grasps/ (scripts/v39/graspfig39.py) | 20 sheets | every G39 grasp of one tool rendered in the gripper; the chosen (highest-capability) grasp is framed |
+
+Artifact URL and version: to be filled at publication (the page is published only when no evaluation job runs).

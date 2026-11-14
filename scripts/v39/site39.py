@@ -92,8 +92,12 @@ def build():
     add(key_table("dev39", dev_ctrls) + '<p class="muted">Not in this table: the privileged oracle-ranking diagnostic (hyb39_gopt_orc, run on the 56 face-change trials only; §5.7) and the sweeps first based on hyb39_t99g (superseded by PLAN §5e; hyb39_tg_edge3 stopped after 55 records that were never read, the other two never ran).</p>')
     for pre in ("5.0", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7"):
         add(block(RM, pre, 3))
-    add(site36.cvideo(pg, "cmp39_d3", "Learned vs simulated route ranking (D3, diagnosis). The same development face-change trial per row with the frozen configuration's learned route ranking (left) and with every route candidate executed in the simulator and ranked by its measured outcome (right, PRIVILEGED, not deployable). First all 8 trials where only the oracle succeeds, then the 1 where only the learned ranking succeeds, then 3 where both fail."))
-    add(site36.cvideo(pg, "cmp39_top99", "The same development trial per row under the Phase 3.8 hybrid (left) and the variant whose tick model scores every route candidate (right): first all 12 trials where only the variant succeeds, then all 5 where only the baseline succeeds. Curated order, never a rate."))
+        if pre == "5.1":
+            add(site36.cvideo(pg, "cmp39_top99", "The same development trial per row under the Phase 3.8 hybrid (left) and the variant whose tick model scores every route candidate (right): first all 12 trials where only the variant succeeds, then all 5 where only the baseline succeeds. Curated order, never a rate."))
+        if pre == "5.2":
+            add(site36.cvideo(pg, "cmp39_gopt", "The same development trial per row under the Phase 3.8 hybrid holding the trial's drawn grasp (left) and the same controller holding its tool's capability-optimized grasp (right): first the 23 trials where only the optimized grasp succeeds, then the 8 where only the drawn grasp succeeds, then the rest in hash order (32 rows of 178 common valid trials). Curated order, never a rate."))
+        if pre == "5.7":
+            add(site36.cvideo(pg, "cmp39_d3", "Learned vs simulated route ranking (D3, diagnosis). The same development face-change trial per row with the frozen configuration's learned route ranking (left) and with every route candidate executed in the simulator and ranked by its measured outcome (right, PRIVILEGED, not deployable). First all 8 trials where only the oracle succeeds, then the 1 where only the learned ranking succeeds, then 3 where both fail."))
     add(block(RM, "6.", 2, own=True))
     if (RES / "eval" / "locked39_s1").exists():
         add("<h3>Seed-1 replication on LOCKED39 (PLAN §5h, written before any seed-1 job)</h3>" + key_table("locked39_s1", final3) + (block(RM, "6b.", 3, own=True) if "## 6b." in RM else '<p class="muted">Running; counts are partial and marked so.</p>'))

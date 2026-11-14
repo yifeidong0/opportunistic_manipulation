@@ -1,0 +1,701 @@
+{
+ "name": "mos39",
+ "mode": "mosaic",
+ "title": "main",
+ "rule": "Ours (Phase 3.9) \u2014 Phase 3.8 hybrid + capability-optimized grasp (ours39) on locked39; per panel 7 successes then 3 failures, distinct counted episodes dealt round robin over (fixture height, object, tool); curated, never a rate",
+ "n_slots": 10,
+ "slot_ticks": [
+  312,
+  492,
+  481,
+  237,
+  451,
+  293,
+  363,
+  601,
+  601,
+  601
+ ],
+ "encoded_s": 447.2,
+ "playback": "1.0x (original simulation speed)",
+ "separator_s": 0.4,
+ "blanks": 0,
+ "episodes": 90,
+ "panels": [
+  {
+   "title": "training-split object and tool",
+   "episodes": [
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_pos_01",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pos_01.json",
+     "label": "adjustable wrench :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_rot_00",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_rot_00.json",
+     "label": "banana :g2 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_rot_09",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_rot_09.json",
+     "label": "sponge :g2 \u00b7 no fixture \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_rot_07",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_rot_07.json",
+     "label": "large marker :g3 \u00b7 no fixture \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_ood_pos_07",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_pos_07.json",
+     "label": "tennis ball :g1 \u00b7 low step 10 mm \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_id_rot_04",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_rot_04.json",
+     "label": "adjustable wrench :g0 \u00b7 low step 2 mm \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_ood_pos_08",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_pos_08.json",
+     "label": "sponge :g2 \u00b7 low wall 2 mm \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_pose_01",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pose_01.json",
+     "label": "fork :h0 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_id_pose_07",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_pose_07.json",
+     "label": "screwdriver :g3 \u00b7 low wall 10 mm \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_id_pose_09",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_pose_09.json",
+     "label": "tuna fish can :h4 \u00b7 low step 5 mm \u00b7 repose face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "training-split object and tool",
+   "episodes": [
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_pos_10",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pos_10.json",
+     "label": "tomato soup can :h6 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_pos_04",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pos_04.json",
+     "label": "cups :h6 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_rot_02",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_rot_02.json",
+     "label": "adjustable wrench :g0 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_pose_00",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pose_00.json",
+     "label": "apple :h1 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_id_pos_07",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_pos_07.json",
+     "label": "screwdriver :g3 \u00b7 low wall 10 mm \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_ood_pose_00",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_pose_00.json",
+     "label": "banana :g2 \u00b7 low block 2 mm \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_id_pos_12",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_pos_12.json",
+     "label": "fork :h0 \u00b7 low wall 2 mm \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_pose_05",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pose_05.json",
+     "label": "medium clamp :g3 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_ood_rot_03",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_rot_03.json",
+     "label": "tomato soup can :h6 \u00b7 low wall 10 mm \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_ood_rot_13",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_rot_13.json",
+     "label": "apple :h1 \u00b7 low step 5 mm \u00b7 reorie face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "training-split object and tool",
+   "episodes": [
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_rot_10",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_rot_10.json",
+     "label": "fork :h0 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_pose_12",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pose_12.json",
+     "label": "sugar box :h4 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_pos_03",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pos_03.json",
+     "label": "medium clamp :g3 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_pos_06",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pos_06.json",
+     "label": "apple :h1 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_ood_pose_04",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_pose_04.json",
+     "label": "tomato soup can :h6 \u00b7 low block 2 mm \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_id_pos_08",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_pos_08.json",
+     "label": "large marker :g3 \u00b7 low wall 2 mm \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_id_pose_00",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_pose_00.json",
+     "label": "apple :h1 \u00b7 low rail 2 mm \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_pose_07",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pose_07.json",
+     "label": "sponge :g2 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_id_pose_03",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_pose_03.json",
+     "label": "cups :h6 \u00b7 low step 10 mm \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_ood_pose_13",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_pose_13.json",
+     "label": "apple :h1 \u00b7 low step 5 mm \u00b7 repose face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "training-split object and tool",
+   "episodes": [
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_pose_02",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pose_02.json",
+     "label": "screwdriver :g3 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_pos_02",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pos_02.json",
+     "label": "tuna fish can :h4 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_pos_14",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pos_14.json",
+     "label": "tennis ball :g1 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_rot_06",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_rot_06.json",
+     "label": "cups :h6 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_ood_pos_04",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_pos_04.json",
+     "label": "medium clamp :g3 \u00b7 low wall 2 mm \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_ood_pos_00",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_pos_00.json",
+     "label": "apple :h1 \u00b7 low wall 2 mm \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_ood_rot_04",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_rot_04.json",
+     "label": "sponge :g2 \u00b7 low wall 2 mm \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_pose_09",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pose_09.json",
+     "label": "tomato soup can :h6 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_id_rot_07",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_rot_07.json",
+     "label": "spoon :g0 \u00b7 low wall 10 mm \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_id_rot_01",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_rot_01.json",
+     "label": "apple :h1 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "training-split object and tool",
+   "episodes": [
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_pos_09",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pos_09.json",
+     "label": "sponge :g2 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_pose_14",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pose_14.json",
+     "label": "tennis ball :g1 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_pose_04",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pose_04.json",
+     "label": "large marker :g3 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_ood_pos_11",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_pos_11.json",
+     "label": "cups :h6 \u00b7 low wall 10 mm \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_ood_rot_12",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_rot_12.json",
+     "label": "tuna fish can :h4 \u00b7 low step 2 mm \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_id_pose_12",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_pose_12.json",
+     "label": "sugar box :h4 \u00b7 low block 2 mm \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_id_rot_00",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_rot_00.json",
+     "label": "large marker :g3 \u00b7 low block 2 mm \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_pose_03",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pose_03.json",
+     "label": "tuna fish can :h4 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_ood_pose_11",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_pose_11.json",
+     "label": "sugar box :h4 \u00b7 low wall 10 mm \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_ood_rot_05",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_rot_05.json",
+     "label": "banana :g2 \u00b7 low block 5 mm \u00b7 reorie face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "training-split object and tool",
+   "episodes": [
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_rot_14",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_rot_14.json",
+     "label": "flat screwdriver :g0 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_pos_11",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pos_11.json",
+     "label": "banana :g2 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_pos_13",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pos_13.json",
+     "label": "fork :h0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_id_pos_11",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_pos_11.json",
+     "label": "tuna fish can :h4 \u00b7 low wall 10 mm \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_ood_pos_12",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_pos_12.json",
+     "label": "large marker :g3 \u00b7 low wall 2 mm \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_ood_rot_08",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_rot_08.json",
+     "label": "tennis ball :g1 \u00b7 low wall 2 mm \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_id_rot_08",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_rot_08.json",
+     "label": "cups :h6 \u00b7 low wall 2 mm \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_none_rot_08",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_rot_08.json",
+     "label": "sugar box :h4 \u00b7 no fixture \u00b7 reorie yaw \u00b7 failure"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_id_pose_13",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_pose_13.json",
+     "label": "adjustable wrench :g0 \u00b7 low wall 5 mm \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trtr_id_pose_02",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_pose_02.json",
+     "label": "large marker :g3 \u00b7 low step 8 mm \u00b7 repose yaw \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "test-split object or tool (assets played in earlier phases; starts, goals, physics and most grasps new)",
+   "episodes": [
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trte_none_pos_01",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_none_pos_01.json",
+     "label": "toy airplane :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trte_none_pos_08",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_none_pos_08.json",
+     "label": "scissors :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_tetr_none_pos_06",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_tetr_none_pos_06.json",
+     "label": "sponge :g2 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_tetr_none_pos_02",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_tetr_none_pos_02.json",
+     "label": "flat screwdriver :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_tetr_none_pos_03",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_tetr_none_pos_03.json",
+     "label": "screwdriver :g3 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_tetr_none_pos_13",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_tetr_none_pos_13.json",
+     "label": "spoon :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_tetr_none_rot_01",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_tetr_none_rot_01.json",
+     "label": "tennis ball :g1 \u00b7 no fixture \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trte_none_pose_04",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_none_pose_04.json",
+     "label": "large clamp :g3 \u00b7 no fixture \u00b7 repose yaw \u00b7 failure"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trte_none_pose_09",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_none_pose_09.json",
+     "label": "large clamp :g3 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_tete_none_pose_03",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_none_pose_03.json",
+     "label": "knife :g0 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "test-split object or tool (assets played in earlier phases; starts, goals, physics and most grasps new)",
+   "episodes": [
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trte_none_rot_06",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_none_rot_06.json",
+     "label": "scissors :g0 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trte_none_pos_07",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_none_pos_07.json",
+     "label": "baseball :g2 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_tete_none_rot_01",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_none_rot_01.json",
+     "label": "toy airplane :g0 \u00b7 no fixture \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trte_none_pos_03",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_none_pos_03.json",
+     "label": "scissors :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_tete_none_pos_14",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_none_pos_14.json",
+     "label": "toy airplane :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_tete_none_rot_12",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_none_rot_12.json",
+     "label": "large clamp :g3 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_tetr_none_pos_10",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_tetr_none_pos_10.json",
+     "label": "apple :h1 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trte_none_rot_13",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_none_rot_13.json",
+     "label": "toy airplane :g0 \u00b7 no fixture \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_tetr_none_pose_00",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_tetr_none_pose_00.json",
+     "label": "banana :g2 \u00b7 no fixture \u00b7 repose yaw \u00b7 failure"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_tetr_none_rot_05",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_tetr_none_rot_05.json",
+     "label": "flat screwdriver :g0 \u00b7 no fixture \u00b7 reorie face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "test-split object or tool (assets played in earlier phases; starts, goals, physics and most grasps new)",
+   "episodes": [
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trte_none_rot_00",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_none_rot_00.json",
+     "label": "large clamp :g3 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_tetr_none_rot_04",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_tetr_none_rot_04.json",
+     "label": "tuna fish can :h4 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trte_none_pose_06",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_none_pose_06.json",
+     "label": "scissors :g0 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trte_none_pos_13",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_none_pos_13.json",
+     "label": "scissors :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_tetr_none_pose_07",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_tetr_none_pose_07.json",
+     "label": "sugar box :h4 \u00b7 no fixture \u00b7 repose face \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_tete_none_pos_10",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_none_pos_10.json",
+     "label": "baseball :g2 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_tetr_none_pose_12",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_tetr_none_pose_12.json",
+     "label": "sponge :g2 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trte_none_rot_07",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_none_rot_07.json",
+     "label": "baseball :g2 \u00b7 no fixture \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_tete_none_pose_13",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_none_pose_13.json",
+     "label": "knife :g0 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "locked39",
+     "ctrl": "ours39",
+     "id": "c39_trte_none_pose_01",
+     "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_none_pose_01.json",
+     "label": "scissors :g0 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,354 @@
+{
+ "name": "ov39",
+ "mode": "compare",
+ "title": "overview 2x3",
+ "rule": "Ours (Phase 3.9) \u2014 Phase 3.8 hybrid + capability-optimized grasp (ours39); columns reorientation / reposition / repose; top clean, bottom the same episode with simulated effector and fixture forces; per column 4 successes then 2 failures in sha256(id + ':39ov') order dealt over fixture type",
+ "n_slots": 6,
+ "per_slot": 6,
+ "cols": 3,
+ "slot_ticks": [
+  293,
+  260,
+  356,
+  254,
+  601,
+  601
+ ],
+ "encoded_s": 238.9,
+ "playback": "1.0x (original simulation speed)",
+ "separator_s": 0.4,
+ "columns": [
+  {
+   "title": "reorientation \u2014 clean",
+   "set": "locked39",
+   "ctrl": "ours39"
+  },
+  {
+   "title": "reposition \u2014 clean",
+   "set": "locked39",
+   "ctrl": "ours39"
+  },
+  {
+   "title": "repose \u2014 clean",
+   "set": "locked39",
+   "ctrl": "ours39"
+  },
+  {
+   "title": "reorientation \u2014 contact-annotated",
+   "set": "locked39",
+   "ctrl": "ours39"
+  },
+  {
+   "title": "reposition \u2014 contact-annotated",
+   "set": "locked39",
+   "ctrl": "ours39"
+  },
+  {
+   "title": "repose \u2014 contact-annotated",
+   "set": "locked39",
+   "ctrl": "ours39"
+  }
+ ],
+ "rows": [
+  [
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trte_ood_rot_06",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_ood_rot_06.json",
+    "style": "clean",
+    "label": "clean: scissors :g0 \u00b7 low block 8 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tete_ood_pos_11",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_ood_pos_11.json",
+    "style": "clean",
+    "label": "clean: large clamp :g3 \u00b7 low block 10 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trtr_id_pose_12",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_pose_12.json",
+    "style": "clean",
+    "label": "clean: sugar box :h4 \u00b7 low block 2 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trte_ood_rot_06",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_ood_rot_06.json",
+    "style": "slimforce",
+    "label": "contact forces: scissors :g0 \u00b7 low block 8 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tete_ood_pos_11",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_ood_pos_11.json",
+    "style": "slimforce",
+    "label": "contact forces: large clamp :g3 \u00b7 low block 10 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trtr_id_pose_12",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_pose_12.json",
+    "style": "slimforce",
+    "label": "contact forces: sugar box :h4 \u00b7 low block 2 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tete_ood_rot_00",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_ood_rot_00.json",
+    "style": "clean",
+    "label": "clean: large clamp :g3 \u00b7 low rail 2 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trtr_id_pos_06",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_pos_06.json",
+    "style": "clean",
+    "label": "clean: tennis ball :g1 \u00b7 low rail 8 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tete_id_pose_14",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_id_pose_14.json",
+    "style": "clean",
+    "label": "clean: knife :g0 \u00b7 low rail 8 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tete_ood_rot_00",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_ood_rot_00.json",
+    "style": "slimforce",
+    "label": "contact forces: large clamp :g3 \u00b7 low rail 2 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trtr_id_pos_06",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_pos_06.json",
+    "style": "slimforce",
+    "label": "contact forces: tennis ball :g1 \u00b7 low rail 8 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tete_id_pose_14",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_id_pose_14.json",
+    "style": "slimforce",
+    "label": "contact forces: knife :g0 \u00b7 low rail 8 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tete_ood_rot_05",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_ood_rot_05.json",
+    "style": "clean",
+    "label": "clean: large clamp :g3 \u00b7 low step 5 mm \u00b7 reorie face \u00b7 success"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tetr_ood_pos_01",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tetr_ood_pos_01.json",
+    "style": "clean",
+    "label": "clean: large marker :g3 \u00b7 low step 5 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tete_ood_pose_02",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_ood_pose_02.json",
+    "style": "clean",
+    "label": "clean: toy airplane :g0 \u00b7 low step 8 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tete_ood_rot_05",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_ood_rot_05.json",
+    "style": "slimforce",
+    "label": "contact forces: large clamp :g3 \u00b7 low step 5 mm \u00b7 reorie face \u00b7 success"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tetr_ood_pos_01",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tetr_ood_pos_01.json",
+    "style": "slimforce",
+    "label": "contact forces: large marker :g3 \u00b7 low step 5 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tete_ood_pose_02",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_ood_pose_02.json",
+    "style": "slimforce",
+    "label": "contact forces: toy airplane :g0 \u00b7 low step 8 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trtr_ood_rot_04",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_rot_04.json",
+    "style": "clean",
+    "label": "clean: sponge :g2 \u00b7 low wall 2 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trtr_id_pos_07",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_pos_07.json",
+    "style": "clean",
+    "label": "clean: screwdriver :g3 \u00b7 low wall 10 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tete_ood_pose_04",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_ood_pose_04.json",
+    "style": "clean",
+    "label": "clean: baseball :g2 \u00b7 low wall 2 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trtr_ood_rot_04",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_rot_04.json",
+    "style": "slimforce",
+    "label": "contact forces: sponge :g2 \u00b7 low wall 2 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trtr_id_pos_07",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_pos_07.json",
+    "style": "slimforce",
+    "label": "contact forces: screwdriver :g3 \u00b7 low wall 10 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tete_ood_pose_04",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_ood_pose_04.json",
+    "style": "slimforce",
+    "label": "contact forces: baseball :g2 \u00b7 low wall 2 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trte_ood_rot_03",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_ood_rot_03.json",
+    "style": "clean",
+    "label": "clean: knife :g0 \u00b7 low block 10 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tete_id_pos_07",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_id_pos_07.json",
+    "style": "clean",
+    "label": "clean: large clamp :g3 \u00b7 low rail 10 mm \u00b7 reposi pos \u00b7 failure"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trtr_ood_pose_14",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_pose_14.json",
+    "style": "clean",
+    "label": "clean: tuna fish can :h4 \u00b7 low block 8 mm \u00b7 repose yaw \u00b7 failure"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trte_ood_rot_03",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_ood_rot_03.json",
+    "style": "slimforce",
+    "label": "contact forces: knife :g0 \u00b7 low block 10 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tete_id_pos_07",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_id_pos_07.json",
+    "style": "slimforce",
+    "label": "contact forces: large clamp :g3 \u00b7 low rail 10 mm \u00b7 reposi pos \u00b7 failure"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trtr_ood_pose_14",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_pose_14.json",
+    "style": "slimforce",
+    "label": "contact forces: tuna fish can :h4 \u00b7 low block 8 mm \u00b7 repose yaw \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tete_ood_rot_03",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_ood_rot_03.json",
+    "style": "clean",
+    "label": "clean: baseball :g2 \u00b7 low rail 10 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trte_ood_pos_13",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_ood_pos_13.json",
+    "style": "clean",
+    "label": "clean: scissors :g0 \u00b7 low step 5 mm \u00b7 reposi pos \u00b7 failure"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trtr_id_pose_02",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_pose_02.json",
+    "style": "clean",
+    "label": "clean: large marker :g3 \u00b7 low step 8 mm \u00b7 repose yaw \u00b7 failure"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tete_ood_rot_03",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_ood_rot_03.json",
+    "style": "slimforce",
+    "label": "contact forces: baseball :g2 \u00b7 low rail 10 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trte_ood_pos_13",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_ood_pos_13.json",
+    "style": "slimforce",
+    "label": "contact forces: scissors :g0 \u00b7 low step 5 mm \u00b7 reposi pos \u00b7 failure"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trtr_id_pose_02",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_pose_02.json",
+    "style": "slimforce",
+    "label": "contact forces: large marker :g3 \u00b7 low step 8 mm \u00b7 repose yaw \u00b7 failure"
+   }
+  ]
+ ]
+}

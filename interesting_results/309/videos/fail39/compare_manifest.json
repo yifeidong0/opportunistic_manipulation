@@ -1,0 +1,129 @@
+{
+ "name": "fail39",
+ "mode": "compare",
+ "title": "compare",
+ "rule": "ours39 failures on LOCKED39 by class, one class per column, different trials in each cell: object pushed out of reach (19 valid failures), face-change timeouts (49), yaw / position timeouts (21); first 4 of each in hash order (sha256(id + ':39fail')); curated, not a rate",
+ "n_slots": 4,
+ "per_slot": 3,
+ "cols": 3,
+ "slot_ticks": [
+  601,
+  601,
+  601,
+  601
+ ],
+ "encoded_s": 242.0,
+ "playback": "1.0x (original simulation speed)",
+ "separator_s": 0.4,
+ "columns": [
+  {
+   "title": "Ours39 failure: object pushed out of reach (xy > 0.42 m)",
+   "set": "locked39",
+   "ctrl": "ours39"
+  },
+  {
+   "title": "Ours39 failure: face-change goal not reached in 600 ticks",
+   "set": "locked39",
+   "ctrl": "ours39"
+  },
+  {
+   "title": "Ours39 failure: yaw / position goal not reached in 600 ticks",
+   "set": "locked39",
+   "ctrl": "ours39"
+  }
+ ],
+ "rows": [
+  [
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trte_none_rot_07",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_none_rot_07.json",
+    "label": "ours39: baseball :g2 \u00b7 no fixture \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trte_ood_rot_13",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_ood_rot_13.json",
+    "label": "ours39: knife :g0 \u00b7 low block 5 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trtr_none_rot_08",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_rot_08.json",
+    "label": "ours39: sugar box :h4 \u00b7 no fixture \u00b7 reorie yaw \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trtr_id_rot_06",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_id_rot_06.json",
+    "label": "ours39: sugar box :h4 \u00b7 low rail 8 mm \u00b7 reorie yaw \u00b7 failure"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trte_id_rot_11",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_id_rot_11.json",
+    "label": "ours39: large clamp :g3 \u00b7 low wall 10 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trte_id_pose_00",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_id_pose_00.json",
+    "label": "ours39: knife :g0 \u00b7 low block 2 mm \u00b7 repose yaw \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trtr_ood_pose_11",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_ood_pose_11.json",
+    "label": "ours39: sugar box :h4 \u00b7 low wall 10 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trtr_none_pose_01",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trtr_none_pose_01.json",
+    "label": "ours39: fork :h0 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tetr_id_pose_06",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tetr_id_pose_06.json",
+    "label": "ours39: tomato soup can :h6 \u00b7 low step 8 mm \u00b7 repose yaw \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tete_ood_pose_09",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_ood_pose_09.json",
+    "label": "ours39: baseball :g2 \u00b7 low step 5 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_tete_none_pose_11",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_tete_none_pose_11.json",
+    "label": "ours39: toy airplane :g0 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "locked39",
+    "ctrl": "ours39",
+    "id": "c39_trte_id_pose_08",
+    "rec": "results/phase_3_9/eval/locked39/ours39/c39_trte_id_pose_08.json",
+    "label": "ours39: toy airplane :g0 \u00b7 low step 2 mm \u00b7 repose yaw \u00b7 failure"
+   }
+  ]
+ ]
+}
