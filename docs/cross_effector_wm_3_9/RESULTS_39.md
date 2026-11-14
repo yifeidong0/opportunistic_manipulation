@@ -1,6 +1,6 @@
 # Phase 3.9 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-14 13:01 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-14 14:01 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL39 (FINAL, MANIFEST_39_full.json, scripts/v39/manifest39.py)
 521 fresh trials (36 cells × 15 draws, salt :39; 19 thin-upright goals removed before any outcome). DEV39 = 180 (5 per cell by sha256(id + ":39dev")); LOCKED39 = 341, untouched. DEV39 marginals: fixtures none 60 / low_wall 45 / low_step 37 / low_block 28 / low_rail 10; heights 0 mm 60 / 2 mm 33 / 5 mm 36 / 8 mm 31 / 10 mm 20; strata reorientation/yaw 31, reorientation/face 29, repose/yaw 33, repose/face 27, reposition 60; 36 objects, 20 tools, 118 distinct grasps (G39-new 124 trials, CATALOG_35 40, reference 16). Randomized physics (min / median / max over DEV39): object mass 0.01 / 0.18 / 3.22 kg; density 152 / 412 / ≈ 1,000 kg/m³; scale, frictions as drawn (PLAN §2 ranges).
@@ -213,10 +213,11 @@ Reading: (1) Where the chosen grasp equals the drawn one, the two controllers ha
 
 Tool split: on LOCKED39 the drawn grasps of test-split tools happen to lie closer to the chosen ones (mean gap 0.092 vs 0.124 for training-split tools; gap ≥ 0.20 in 12 vs 39 trials), and the large-gap trials carry 11 / 0 wins / losses on training-split tools vs 2 / 2 on test-split tools. On DEV39 the test-split tools gained as much as the training-split ones (13 / 3 vs 11 / 5). So part of the smaller test-tool gain on LOCKED39 comes from fewer badly drawn grasps there, not necessarily from a tool-generalization deficit; note that every tool's grasp was chosen with training-split objects, whichever split the tool belongs to. So the offline capability score transfers to closed-loop success on new objects, starts and physics, but only as a coarse signal: it separates clearly bad grasps from good ones, not good grasps from each other. Face-change goals gain little from the grasp change (§6); whether the capability score under-represents face-change progress was not tested.
 
-## 6b. Seed-1 replication of LOCKED39 (PARTIAL 97 / 341 trials with all three controllers at 13:01; PLAN §5h; results/phase_3_9/eval/locked39_s1/<ctrl>; scripts/v39/pool39.py)
+## 6b. Seed-1 replication of LOCKED39 (PARTIAL 240 / 341 trials with all three controllers at 14:01; PLAN §5h; results/phase_3_9/eval/locked39_s1/<ctrl>; scripts/v39/pool39.py)
 | set | n | ours39 | ours38b_s | ours36 | ours39 vs ours38b_s | ours39 vs ours36 |
 |---|---|---|---|---|---|---|
 | seed 0 (FINAL, §6) | 341 | 250 | 231 | 230 | +19, 34 / 15, p 0.009 | +20, 37 / 17, p 0.009 |
-| seed 1 (PARTIAL) | 97 | 61 | 57 | 58 | +4, 10 / 6, p 0.45 | +3, 9 / 6, p 0.61 |
+| seed 1 (PARTIAL) | 240 | 164 | 157 | 158 | +7, 19 / 12, p 0.28 | +6, 22 / 16, p 0.42 |
+| both seeds (seed 0 FINAL + seed 1 PARTIAL) | 581 | 414 | 388 | 388 | +26, 53 / 27, p 0.005 | +26, 59 / 33, p 0.009 |
 
-Status: running (10 workers, interleaved by trial; ≈ 100 records per controller per hour). The reading rule (PLAN §5h) is applied only when seed 1 is complete; the partial rows are not a verdict. On the first 98 trials with both seeds, 14–18 trials per controller change outcome between seeds.
+Status: running (10 workers, interleaved by trial; ≈ 140 records per controller per hour since 13:01, so complete ≈ 14:45 at that rate). The reading rule (PLAN §5h: replicated iff the two-seed gain is ≥ +5 pp over both baselines and the seed-1 gain over each is > 0) is applied only when seed 1 is complete; the partial rows are not a verdict. On the 240 trials with both seeds, 29 (ours39), 36 (ours38b_s) and 24 (ours36) trials change outcome between seeds. On these 240 trials seed 0 gave ours39 177, ours38b_s 163, ours36 166, so the seed-1 counts so far are 6–13 lower for every controller.

@@ -5,8 +5,8 @@
 |---|---|---|
 | instructions received | 2026-11-14 ≈ 00:30 CET | CLAUDE_INSTRUCTIONS_39.md; "at least 11 hours" |
 | active work start | 2026-11-14 00:31 CET (planning overlapped with the end of Phase 3.8) | |
-| active work so far | 6.5 h (13:01; queue waits not counted) | counted only while working; queue waits not counted |
-| wall-clock since start | 12.5 h (13:01) | queue runs continuously (10 CPU workers) |
+| active work so far | 6.7 h (14:01; queue waits not counted) | counted only while working; queue waits not counted |
+| wall-clock since start | 13.5 h (14:01) | queue runs continuously (10 CPU workers) |
 | minimum (11 h) reached | yes, wall-clock (11:31) | active work 6.0 h; the queue ran continuously; the seed-1 replication and the final videos run past it |
 
 ## Entries
@@ -67,3 +67,6 @@
 - q39_s1 relaunched as q39_s1b (7 workers, 12:08) and q39_s1c (10 workers, 12:09) once the renders and DEV jobs ended; no reorder, running units adopted (10 eval units verified).
 - 12:24 page built locally (76.6 KB, 65 files, 245.4 MB; cmp39_gopt added next to §5.2); 12:25 interesting_results/309 (440 MB, README).
 - 13:01 seed 1: 97 / 341 trials with all three controllers (RESULTS §6b, PARTIAL). Disk 17 GB free (99 % used) — no further large copies.
+## 2026-11-14 13:01–14:01 — seed 1 running; exploratory capability-gap analysis
+- 13:02 RESULTS §6a (exploratory, post hoc; scripts/v39/capgain39.py): capability gap between the chosen and the drawn grasp vs paired outcome over DEV39 + LOCKED39; same grasp → identical outcomes; gap ≥ 0.20 → 21 / 2 wins / losses; test-split tools had smaller gaps on LOCKED39.
+- 14:01 seed 1: 240 / 341 trials with all three controllers (ours39 164, ours38b_s 157, ours36 158; RESULTS §6b, PARTIAL). 11 bdex units (q39_s1c + 10 workers). Disk 17 GB free. Nothing else launched.
