@@ -113,7 +113,18 @@ hyb39_m39 = ours38b_s with the tick model l1_39 (anchor and route imagination) a
 
 Objects pushed out of reach fall from 21 to 11, the route share of ticks rises from 33.9 % to 39.8 % and planning time per decision falls from 1.35 to 1.08 s, but the success count does not move. **H3 as pre-registered (≥ +3 pp): not met.** Not kept (freeze rule: < +4 of 180); reposition loses 5.0 pp, at the stratum limit. Reading: the retrained models predict held-out play better (§4) and lose fewer objects, yet the controller's decisions do not convert that into more successes, as with every model-only change since Phase 3.4.
 
-### 5.4 ours36 reference — PENDING (queued after the sweeps)
+### 5.4 ours36 reference on DEV39 (FINAL, 180 / 180; read after LOCKED39 was frozen and compared; results/phase_3_9/analysis/cmp_ours36_<B>_dev39.json)
+The frozen Phase 3.6 controller ran on DEV39 as a reference only. Its jobs were queued last (PLAN §5d), so its DEV39 count was not available, and was not used, for any Phase 3.9 decision: 99 of its records existed when ours39 was frozen (09:03), and the rest finished at 12:04, after the LOCKED39 comparison.
+
+| comparison (same 180 trials) | ours36 | B | wins / losses for B | p | face-change goals | yaw goals | reposition |
+|---|---|---|---|---|---|---|---|
+| B = ours38b_s (the development baseline) | **123** | 109 (−14, −7.8 pp) | 5 / 19 | **0.007** | 13 → 10 | 51 → 43 (p 0.039) | 59 → 56 |
+| B = hyb39_gopt (= ours39) | 123 | 125 (+2, +1.1 pp) | 14 / 12 | 0.85 | 13 → 15 | 51 → 50 | 59 → 60 |
+| B = hyb39_gopt, starts valid under both | 106 / 157 | 109 / 157 | 13 / 10 | – | – | – | – |
+
+ours36 fails by timeout 42, object pushed out of reach 14, start collision 1. Its largest lead over ours38b_s is in repose / yaw goals (25 vs 16 of 33, 9 / 0) and on test-split tools (65 vs 53 of 90, p 0.002).
+
+**Reading.** On these 180 development trials the Phase 3.8 hybrid was below the Phase 3.6 controller. Most of the grasp change's development gain (+16 over ours38b_s) recovers that deficit: hyb39_gopt is level with ours36 here (+2, p 0.85), including repose / yaw (23 vs 25). On LOCKED39, ours36 and ours38b_s are level (230 vs 231 of 341) and ours39 beats both by 19–20 (§6). The ours36-vs-ours38b_s difference therefore changes by about 8 pp between the two disjoint draws of the same 36 cells (−7.8 pp on DEV39, +0.3 pp on LOCKED39). This is large for paired binomial noise alone (≈ 2.4 standard errors), so it is a warning about the variance of single-seed comparisons on a few hundred trials. The seed-1 replication of LOCKED39 (PLAN §5h, §6b) is the test of whether the H4 margin is stable.
 ### 5.5 Two-change combination (FINAL, 180 / 180) and sweeps (PLAN §5d → §5e)
 hyb39_t99g = hyb39_top99 + hyb39_gopt (every route candidate scored by the tick model, and the optimized grasp):
 

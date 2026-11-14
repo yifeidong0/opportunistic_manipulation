@@ -92,6 +92,7 @@ def build():
     add(key_table("dev39", dev_ctrls) + '<p class="muted">Not in this table: the privileged oracle-ranking diagnostic (hyb39_gopt_orc, run on the 56 face-change trials only; §5.7) and the sweeps first based on hyb39_t99g (superseded by PLAN §5e; hyb39_tg_edge3 stopped after 55 records that were never read, the other two never ran).</p>')
     for pre in ("5.0", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7"):
         add(block(RM, pre, 3))
+    add(site36.cvideo(pg, "cmp39_d3", "Learned vs simulated route ranking (D3, diagnosis). The same development face-change trial per row with the frozen configuration's learned route ranking (left) and with every route candidate executed in the simulator and ranked by its measured outcome (right, PRIVILEGED, not deployable). First all 8 trials where only the oracle succeeds, then the 1 where only the learned ranking succeeds, then 3 where both fail."))
     add(site36.cvideo(pg, "cmp39_top99", "The same development trial per row under the Phase 3.8 hybrid (left) and the variant whose tick model scores every route candidate (right): first all 12 trials where only the variant succeeds, then all 5 where only the baseline succeeds. Curated order, never a rate."))
     add(block(RM, "6.", 2, own=True))
     if (RES / "eval" / "locked39_s1").exists():
@@ -99,6 +100,8 @@ def build():
     if RP:
         for pre in ("3.", "4.", "5."):
             add(block(RP, pre, 2, own=True))
+            if pre == "3.":
+                add(site36.cvideo(pg, "fail39", "How ours39 fails on the untouched trials, one failure class per column, different trials in every cell: object pushed out of reach (left), face-change goal not reached in 600 ticks (middle), yaw or position goal not reached in 600 ticks (right); the first four of each class in a frozen hash order. Counts per class are in RESULTS §6."))
     add("<h2>Reproduction</h2><p>Every evaluation record, model checkpoint and play shard is under results/phase_3_9 (records are immutable once written). Resume commands: docs/cross_effector_wm_3_9/HANDOFF_39.md; ledger with commands, budgets and timestamps: RUN_LOG_39.md; controller definitions: CONTROLLERS_39.json; plan and freeze rules (written before the results they govern): PLAN_39.md §5b–§5h. Resume any evaluation from disk: python scripts/v39/jobs39.py --set &lt;dev39|locked39&gt; --ctrls &lt;ctrl&gt; [--seed 1] &gt; jobs/x.txt, then scripts/guard/queue.py jobs/x.txt (records that exist are skipped). Paired comparisons: scripts/v39/cmp39.sh &lt;set&gt; &lt;A&gt; &lt;B&gt;.</p>")
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
     add(f'<footer>Branch nov_5_contact_graph_2_13 · commit {commit} · records results/phase_3_9 · benchmark MANIFEST_39_full.json (DEV39 180 / LOCKED39 341) · grasp bank CATALOG_39.json · seed 0 (seed-1 replication of LOCKED39 in its own section)</footer></div><script>{JS}</script>')
