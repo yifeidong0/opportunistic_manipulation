@@ -5,7 +5,7 @@
 |---|---|---|
 | instructions received | 2026-11-14 ≈ 00:30 CET | CLAUDE_INSTRUCTIONS_39.md; "at least 11 hours" |
 | active work start | 2026-11-14 00:31 CET (planning overlapped with the end of Phase 3.8) | |
-| active work so far | 1.5 h (02:16; queue waits 01:43–02:15 not counted) | counted only while working; queue waits not counted |
+| active work so far | 2.0 h (03:38; queue waits not counted) | counted only while working; queue waits not counted |
 | minimum (11 h) reached | no | |
 
 ## Entries
@@ -24,4 +24,8 @@
 - 02:16: P39 play complete (93 / 93; 878,952 ticks; RESULTS §3). after_P39.sh launched (p39_after, 10 G): segments → l1_39 (GPU) → l2_39all_s0 (GPU) → held-out macro table. Watchers: grasp capability → GRASP_OPT_39 + sheets + hyb39_gopt jobs; models → hyb39_m39 jobs.
 ## 2026-11-14 02:47 — retraining failure and fix
 - p39_after: segments built (seg38_39P, seg38_39all); l1_39 training ran out of GPU memory at iteration ≈ 200 (8.03 M ticks, 191,571 episodes, 128 object tables; per-process cap 0.5 × 7.66 GB). Fix: OPLAY_GPU_FRACTION 0.9 (no other GPU job runs; renders use the CPU backend). Relaunched as p39_after2 (segments skipped; training restarts from step 0 because no checkpoint had been written). Watcher re-armed (queues hyb39_m39 when l1_39 and l2_39all_s0 exist).
+## 2026-11-14 03:38 — grasp choice; queue reordered
+- 03:37 grasp capability complete (20 / 20 tools); GRASP_OPT_39.json written; sheets drawn (tiles pending); 60 hyb39_gopt DEV39 jobs queued (RESULTS §2b).
+- l1_39 training past step 400 at 4.6 GB GPU (fraction 0.9). DEV39: ours38b_s 72 / 180 at 03:37 (slower than planned: graspcap took ≈ 80 min).
+- Queue reordered: the 60 ours36 DEV39 reference jobs moved behind the H3 jobs (q39_main2 stopped, q39_main3 relaunched; running units adopted), so every variant-vs-ours38b comparison completes first.
 

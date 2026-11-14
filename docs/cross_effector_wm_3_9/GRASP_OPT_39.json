@@ -1,0 +1,2037 @@
+{
+ "rule": [
+  "Phase 3.9 grasp choice (H2): per core tool, the G39 grasp with the highest repertoire capability = mean simulated progress of the best",
+  "route candidate over the tool's shared training states (results/phase_3_9/graspcap/<tool>.json; an infeasible start counts as progress 0),",
+  "ties broken by more feasible states, then smaller |roll|. Uses no DEV39 / LOCKED39 trial. Writes docs/cross_effector_wm_3_9/GRASP_OPT_39.json.",
+  "  python scripts/v39/graspopt39.py"
+ ],
+ "created": "2026-11-14 03:37",
+ "choice": {
+  "ycb:004_sugar_box": "004_sugar_box:h4",
+  "ycb:005_tomato_soup_can": "005_tomato_soup_can:h6",
+  "ycb:007_tuna_fish_can": "007_tuna_fish_can:h4",
+  "ycb:011_banana": "011_banana:g2",
+  "ycb:013_apple": "013_apple:h1",
+  "ycb:026_sponge": "026_sponge:g2",
+  "ycb:030_fork": "030_fork:h0",
+  "ycb:031_spoon": "031_spoon:g0",
+  "ycb:032_knife": "032_knife:g0",
+  "ycb:037_scissors": "037_scissors:g0",
+  "ycb:040_large_marker": "040_large_marker:g3",
+  "ycb:042_adjustable_wrench": "042_adjustable_wrench:g0",
+  "ycb:043_phillips_screwdriver": "043_phillips_screwdriver:g3",
+  "ycb:044_flat_screwdriver": "044_flat_screwdriver:g0",
+  "ycb:050_medium_clamp": "050_medium_clamp:g3",
+  "ycb:051_large_clamp": "051_large_clamp:g3",
+  "ycb:055_baseball": "055_baseball:g2",
+  "ycb:056_tennis_ball": "056_tennis_ball:g1",
+  "ycb:065-a_cups": "065-a_cups:h6",
+  "ycb:072-b_toy_airplane": "072-b_toy_airplane:g0"
+ },
+ "detail": {
+  "ycb:004_sugar_box": {
+   "ranking": [
+    {
+     "grasp": "004_sugar_box:h4",
+     "family": "A-handle",
+     "capability": 0.3091,
+     "feasible": 12,
+     "n": 12,
+     "roll": 87.7
+    },
+    {
+     "grasp": "004_sugar_box:h0",
+     "family": "A-handle",
+     "capability": 0.295,
+     "feasible": 12,
+     "n": 12,
+     "roll": 97.7
+    },
+    {
+     "grasp": "004_sugar_box:h2",
+     "family": "A-handle",
+     "capability": 0.2904,
+     "feasible": 12,
+     "n": 12,
+     "roll": 92.5
+    },
+    {
+     "grasp": "004_sugar_box:h5",
+     "family": "A-handle",
+     "capability": 0.2644,
+     "feasible": 12,
+     "n": 12,
+     "roll": 139.7
+    },
+    {
+     "grasp": "004_sugar_box:h1",
+     "family": "A-handle",
+     "capability": 0.2633,
+     "feasible": 12,
+     "n": 12,
+     "roll": 132.7
+    },
+    {
+     "grasp": "004_sugar_box:h3",
+     "family": "A-handle",
+     "capability": 0.2631,
+     "feasible": 12,
+     "n": 12,
+     "roll": 70.3
+    },
+    {
+     "grasp": "004_sugar_box:g0",
+     "family": "A-handle",
+     "capability": 0.2263,
+     "feasible": 11,
+     "n": 12,
+     "roll": 38.1
+    }
+   ],
+   "reference": "004_sugar_box:g0",
+   "reference_rank": 7,
+   "complete": true
+  },
+  "ycb:005_tomato_soup_can": {
+   "ranking": [
+    {
+     "grasp": "005_tomato_soup_can:h6",
+     "family": "A-handle",
+     "capability": 0.4024,
+     "feasible": 12,
+     "n": 12,
+     "roll": 63.7
+    },
+    {
+     "grasp": "005_tomato_soup_can:h4",
+     "family": "A-handle",
+     "capability": 0.0601,
+     "feasible": 12,
+     "n": 12,
+     "roll": 25.6
+    },
+    {
+     "grasp": "005_tomato_soup_can:h2",
+     "family": "A-handle",
+     "capability": 0.0594,
+     "feasible": 12,
+     "n": 12,
+     "roll": 74.1
+    },
+    {
+     "grasp": "005_tomato_soup_can:g1",
+     "family": "A-handle",
+     "capability": 0.0568,
+     "feasible": 12,
+     "n": 12,
+     "roll": 8.2
+    },
+    {
+     "grasp": "005_tomato_soup_can:g0",
+     "family": "A-handle",
+     "capability": 0.0433,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.3
+    },
+    {
+     "grasp": "005_tomato_soup_can:h0",
+     "family": "A-handle",
+     "capability": 0.0429,
+     "feasible": 12,
+     "n": 12,
+     "roll": 97.7
+    },
+    {
+     "grasp": "005_tomato_soup_can:h1",
+     "family": "A-handle",
+     "capability": 0.0399,
+     "feasible": 12,
+     "n": 12,
+     "roll": 82.8
+    },
+    {
+     "grasp": "005_tomato_soup_can:h5",
+     "family": "A-handle",
+     "capability": 0.0399,
+     "feasible": 11,
+     "n": 12,
+     "roll": 21.5
+    },
+    {
+     "grasp": "005_tomato_soup_can:h3",
+     "family": "A-handle",
+     "capability": 0.0326,
+     "feasible": 12,
+     "n": 12,
+     "roll": 130.0
+    },
+    {
+     "grasp": "005_tomato_soup_can:h7",
+     "family": "A-handle",
+     "capability": 0.0236,
+     "feasible": 12,
+     "n": 12,
+     "roll": 148.8
+    }
+   ],
+   "reference": "005_tomato_soup_can:g0",
+   "reference_rank": 5,
+   "complete": true
+  },
+  "ycb:007_tuna_fish_can": {
+   "ranking": [
+    {
+     "grasp": "007_tuna_fish_can:h4",
+     "family": "A-handle",
+     "capability": 0.3941,
+     "feasible": 12,
+     "n": 12,
+     "roll": 30.0
+    },
+    {
+     "grasp": "007_tuna_fish_can:h6",
+     "family": "T-head",
+     "capability": 0.3044,
+     "feasible": 12,
+     "n": 12,
+     "roll": 13.2
+    },
+    {
+     "grasp": "007_tuna_fish_can:g2",
+     "family": "T-head",
+     "capability": 0.2875,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.7
+    },
+    {
+     "grasp": "007_tuna_fish_can:g0",
+     "family": "T-handle",
+     "capability": 0.2692,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.0
+    },
+    {
+     "grasp": "007_tuna_fish_can:h1",
+     "family": "A-head",
+     "capability": 0.2255,
+     "feasible": 12,
+     "n": 12,
+     "roll": 121.4
+    },
+    {
+     "grasp": "007_tuna_fish_can:h2",
+     "family": "T-head",
+     "capability": 0.2227,
+     "feasible": 12,
+     "n": 12,
+     "roll": 84.9
+    },
+    {
+     "grasp": "007_tuna_fish_can:h0",
+     "family": "A-handle",
+     "capability": 0.1905,
+     "feasible": 12,
+     "n": 12,
+     "roll": 55.1
+    },
+    {
+     "grasp": "007_tuna_fish_can:g3",
+     "family": "A-head",
+     "capability": 0.1892,
+     "feasible": 12,
+     "n": 12,
+     "roll": 4.2
+    },
+    {
+     "grasp": "007_tuna_fish_can:h3",
+     "family": "A-handle",
+     "capability": 0.1866,
+     "feasible": 12,
+     "n": 12,
+     "roll": 97.1
+    },
+    {
+     "grasp": "007_tuna_fish_can:h5",
+     "family": "A-head",
+     "capability": 0.182,
+     "feasible": 12,
+     "n": 12,
+     "roll": 76.0
+    },
+    {
+     "grasp": "007_tuna_fish_can:h7",
+     "family": "A-handle",
+     "capability": 0.1774,
+     "feasible": 12,
+     "n": 12,
+     "roll": 57.7
+    },
+    {
+     "grasp": "007_tuna_fish_can:g1",
+     "family": "A-handle",
+     "capability": 0.1656,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.3
+    }
+   ],
+   "reference": "007_tuna_fish_can:g0",
+   "reference_rank": 4,
+   "complete": true
+  },
+  "ycb:011_banana": {
+   "ranking": [
+    {
+     "grasp": "011_banana:g2",
+     "family": "T-head",
+     "capability": 0.3827,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.7
+    },
+    {
+     "grasp": "011_banana:h3",
+     "family": "T-head",
+     "capability": 0.3732,
+     "feasible": 12,
+     "n": 12,
+     "roll": 16.3
+    },
+    {
+     "grasp": "011_banana:g1",
+     "family": "A-handle",
+     "capability": 0.3576,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.3
+    },
+    {
+     "grasp": "011_banana:g0",
+     "family": "T-handle",
+     "capability": 0.3486,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.0
+    },
+    {
+     "grasp": "011_banana:h6",
+     "family": "A-head",
+     "capability": 0.3435,
+     "feasible": 12,
+     "n": 12,
+     "roll": 16.9
+    },
+    {
+     "grasp": "011_banana:h0",
+     "family": "A-handle",
+     "capability": 0.3376,
+     "feasible": 12,
+     "n": 12,
+     "roll": 128.4
+    },
+    {
+     "grasp": "011_banana:h7",
+     "family": "T-handle",
+     "capability": 0.3306,
+     "feasible": 12,
+     "n": 12,
+     "roll": 39.1
+    },
+    {
+     "grasp": "011_banana:h5",
+     "family": "A-handle",
+     "capability": 0.3279,
+     "feasible": 12,
+     "n": 12,
+     "roll": 92.5
+    },
+    {
+     "grasp": "011_banana:g3",
+     "family": "T-mid",
+     "capability": 0.3161,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.6
+    },
+    {
+     "grasp": "011_banana:h1",
+     "family": "A-head",
+     "capability": 0.2839,
+     "feasible": 11,
+     "n": 12,
+     "roll": 117.1
+    },
+    {
+     "grasp": "011_banana:h4",
+     "family": "T-mid",
+     "capability": 0.2319,
+     "feasible": 12,
+     "n": 12,
+     "roll": 63.8
+    },
+    {
+     "grasp": "011_banana:h2",
+     "family": "T-handle",
+     "capability": 0.1826,
+     "feasible": 12,
+     "n": 12,
+     "roll": 56.0
+    }
+   ],
+   "reference": "011_banana:g0",
+   "reference_rank": 4,
+   "complete": true
+  },
+  "ycb:013_apple": {
+   "ranking": [
+    {
+     "grasp": "013_apple:h1",
+     "family": "T-handle",
+     "capability": 0.3504,
+     "feasible": 12,
+     "n": 12,
+     "roll": 153.9
+    },
+    {
+     "grasp": "013_apple:h7",
+     "family": "T-handle",
+     "capability": 0.3344,
+     "feasible": 12,
+     "n": 12,
+     "roll": 43.3
+    },
+    {
+     "grasp": "013_apple:h5",
+     "family": "T-handle",
+     "capability": 0.3184,
+     "feasible": 12,
+     "n": 12,
+     "roll": 126.4
+    },
+    {
+     "grasp": "013_apple:g1",
+     "family": "A-head",
+     "capability": 0.2865,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.0
+    },
+    {
+     "grasp": "013_apple:g3",
+     "family": "A-head",
+     "capability": 0.2727,
+     "feasible": 12,
+     "n": 12,
+     "roll": 8.5
+    },
+    {
+     "grasp": "013_apple:g0",
+     "family": "T-handle",
+     "capability": 0.2603,
+     "feasible": 12,
+     "n": 12,
+     "roll": 4.0
+    },
+    {
+     "grasp": "013_apple:g2",
+     "family": "A-head",
+     "capability": 0.2568,
+     "feasible": 12,
+     "n": 12,
+     "roll": 4.2
+    },
+    {
+     "grasp": "013_apple:h0",
+     "family": "A-head",
+     "capability": 0.2502,
+     "feasible": 12,
+     "n": 12,
+     "roll": 28.4
+    },
+    {
+     "grasp": "013_apple:h3",
+     "family": "T-handle",
+     "capability": 0.2437,
+     "feasible": 12,
+     "n": 12,
+     "roll": 38.1
+    },
+    {
+     "grasp": "013_apple:h6",
+     "family": "A-head",
+     "capability": 0.2427,
+     "feasible": 12,
+     "n": 12,
+     "roll": 32.4
+    },
+    {
+     "grasp": "013_apple:h4",
+     "family": "A-head",
+     "capability": 0.2122,
+     "feasible": 12,
+     "n": 12,
+     "roll": 118.1
+    },
+    {
+     "grasp": "013_apple:h2",
+     "family": "A-head",
+     "capability": 0.2116,
+     "feasible": 12,
+     "n": 12,
+     "roll": 160.1
+    }
+   ],
+   "reference": "013_apple:g0",
+   "reference_rank": 6,
+   "complete": true
+  },
+  "ycb:026_sponge": {
+   "ranking": [
+    {
+     "grasp": "026_sponge:g2",
+     "family": "T-head",
+     "capability": 0.3568,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.7
+    },
+    {
+     "grasp": "026_sponge:h3",
+     "family": "T-mid",
+     "capability": 0.3297,
+     "feasible": 12,
+     "n": 12,
+     "roll": 6.9
+    },
+    {
+     "grasp": "026_sponge:g3",
+     "family": "T-mid",
+     "capability": 0.2862,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.6
+    },
+    {
+     "grasp": "026_sponge:h2",
+     "family": "T-head",
+     "capability": 0.2839,
+     "feasible": 12,
+     "n": 12,
+     "roll": 24.0
+    },
+    {
+     "grasp": "026_sponge:h4",
+     "family": "A-handle",
+     "capability": 0.2631,
+     "feasible": 12,
+     "n": 12,
+     "roll": 67.6
+    },
+    {
+     "grasp": "026_sponge:g1",
+     "family": "A-handle",
+     "capability": 0.2603,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.3
+    },
+    {
+     "grasp": "026_sponge:g0",
+     "family": "T-handle",
+     "capability": 0.2548,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.0
+    },
+    {
+     "grasp": "026_sponge:h6",
+     "family": "A-handle",
+     "capability": 0.2488,
+     "feasible": 12,
+     "n": 12,
+     "roll": 74.4
+    },
+    {
+     "grasp": "026_sponge:h0",
+     "family": "A-handle",
+     "capability": 0.1192,
+     "feasible": 12,
+     "n": 12,
+     "roll": 168.6
+    },
+    {
+     "grasp": "026_sponge:h7",
+     "family": "A-head",
+     "capability": 0.0398,
+     "feasible": 12,
+     "n": 12,
+     "roll": 73.7
+    },
+    {
+     "grasp": "026_sponge:h5",
+     "family": "A-head",
+     "capability": 0.012,
+     "feasible": 12,
+     "n": 12,
+     "roll": 37.7
+    },
+    {
+     "grasp": "026_sponge:h1",
+     "family": "A-head",
+     "capability": 0.0078,
+     "feasible": 12,
+     "n": 12,
+     "roll": 120.9
+    }
+   ],
+   "reference": "026_sponge:g0",
+   "reference_rank": 7,
+   "complete": true
+  },
+  "ycb:030_fork": {
+   "ranking": [
+    {
+     "grasp": "030_fork:h0",
+     "family": "A-handle",
+     "capability": 0.3489,
+     "feasible": 12,
+     "n": 12,
+     "roll": 132.7
+    },
+    {
+     "grasp": "030_fork:g2",
+     "family": "T-head",
+     "capability": 0.3487,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.7
+    },
+    {
+     "grasp": "030_fork:g3",
+     "family": "T-mid",
+     "capability": 0.3299,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.6
+    },
+    {
+     "grasp": "030_fork:g0",
+     "family": "T-handle",
+     "capability": 0.3257,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.0
+    },
+    {
+     "grasp": "030_fork:h6",
+     "family": "T-handle",
+     "capability": 0.3257,
+     "feasible": 12,
+     "n": 12,
+     "roll": 7.1
+    },
+    {
+     "grasp": "030_fork:h3",
+     "family": "T-head",
+     "capability": 0.3199,
+     "feasible": 12,
+     "n": 12,
+     "roll": 73.4
+    },
+    {
+     "grasp": "030_fork:g1",
+     "family": "A-handle",
+     "capability": 0.3176,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.3
+    },
+    {
+     "grasp": "030_fork:h7",
+     "family": "T-head",
+     "capability": 0.3173,
+     "feasible": 12,
+     "n": 12,
+     "roll": 94.6
+    },
+    {
+     "grasp": "030_fork:h2",
+     "family": "T-handle",
+     "capability": 0.3064,
+     "feasible": 12,
+     "n": 12,
+     "roll": 74.6
+    },
+    {
+     "grasp": "030_fork:h5",
+     "family": "A-head",
+     "capability": 0.2485,
+     "feasible": 12,
+     "n": 12,
+     "roll": 58.6
+    },
+    {
+     "grasp": "030_fork:h4",
+     "family": "A-handle",
+     "capability": 0.2402,
+     "feasible": 11,
+     "n": 12,
+     "roll": 168.6
+    },
+    {
+     "grasp": "030_fork:h1",
+     "family": "A-head",
+     "capability": 0.2298,
+     "feasible": 12,
+     "n": 12,
+     "roll": 138.3
+    }
+   ],
+   "reference": "030_fork:g0",
+   "reference_rank": 4,
+   "complete": true
+  },
+  "ycb:031_spoon": {
+   "ranking": [
+    {
+     "grasp": "031_spoon:g0",
+     "family": "T-handle",
+     "capability": 0.3058,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.0
+    },
+    {
+     "grasp": "031_spoon:h1",
+     "family": "A-head",
+     "capability": 0.2958,
+     "feasible": 12,
+     "n": 12,
+     "roll": 138.3
+    },
+    {
+     "grasp": "031_spoon:h6",
+     "family": "T-handle",
+     "capability": 0.2862,
+     "feasible": 12,
+     "n": 12,
+     "roll": 7.1
+    },
+    {
+     "grasp": "031_spoon:g3",
+     "family": "T-mid",
+     "capability": 0.2854,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.6
+    },
+    {
+     "grasp": "031_spoon:h5",
+     "family": "A-head",
+     "capability": 0.2638,
+     "feasible": 12,
+     "n": 12,
+     "roll": 58.6
+    },
+    {
+     "grasp": "031_spoon:g2",
+     "family": "T-head",
+     "capability": 0.2521,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.7
+    },
+    {
+     "grasp": "031_spoon:g1",
+     "family": "A-handle",
+     "capability": 0.2412,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.3
+    },
+    {
+     "grasp": "031_spoon:h2",
+     "family": "T-handle",
+     "capability": 0.2314,
+     "feasible": 12,
+     "n": 12,
+     "roll": 74.6
+    },
+    {
+     "grasp": "031_spoon:h7",
+     "family": "T-head",
+     "capability": 0.2217,
+     "feasible": 12,
+     "n": 12,
+     "roll": 94.6
+    },
+    {
+     "grasp": "031_spoon:h3",
+     "family": "T-head",
+     "capability": 0.2136,
+     "feasible": 12,
+     "n": 12,
+     "roll": 73.4
+    },
+    {
+     "grasp": "031_spoon:h0",
+     "family": "A-handle",
+     "capability": 0.2121,
+     "feasible": 12,
+     "n": 12,
+     "roll": 132.7
+    },
+    {
+     "grasp": "031_spoon:h4",
+     "family": "A-handle",
+     "capability": 0.2026,
+     "feasible": 12,
+     "n": 12,
+     "roll": 168.6
+    }
+   ],
+   "reference": "031_spoon:g0",
+   "reference_rank": 1,
+   "complete": true
+  },
+  "ycb:032_knife": {
+   "ranking": [
+    {
+     "grasp": "032_knife:g0",
+     "family": "T-handle",
+     "capability": 0.4322,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.0
+    },
+    {
+     "grasp": "032_knife:g2",
+     "family": "T-head",
+     "capability": 0.4073,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.7
+    },
+    {
+     "grasp": "032_knife:h7",
+     "family": "T-handle",
+     "capability": 0.3967,
+     "feasible": 12,
+     "n": 12,
+     "roll": 66.2
+    },
+    {
+     "grasp": "032_knife:g3",
+     "family": "T-mid",
+     "capability": 0.3589,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.6
+    },
+    {
+     "grasp": "032_knife:h4",
+     "family": "T-mid",
+     "capability": 0.3274,
+     "feasible": 12,
+     "n": 12,
+     "roll": 75.7
+    },
+    {
+     "grasp": "032_knife:h2",
+     "family": "T-handle",
+     "capability": 0.316,
+     "feasible": 12,
+     "n": 12,
+     "roll": 78.9
+    },
+    {
+     "grasp": "032_knife:h3",
+     "family": "T-head",
+     "capability": 0.2759,
+     "feasible": 12,
+     "n": 12,
+     "roll": 16.3
+    },
+    {
+     "grasp": "032_knife:h5",
+     "family": "A-handle",
+     "capability": 0.1632,
+     "feasible": 12,
+     "n": 12,
+     "roll": 115.1
+    },
+    {
+     "grasp": "032_knife:g1",
+     "family": "A-handle",
+     "capability": 0.1553,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.3
+    },
+    {
+     "grasp": "032_knife:h1",
+     "family": "A-head",
+     "capability": 0.1518,
+     "feasible": 12,
+     "n": 12,
+     "roll": 66.2
+    },
+    {
+     "grasp": "032_knife:h0",
+     "family": "A-handle",
+     "capability": 0.1483,
+     "feasible": 12,
+     "n": 12,
+     "roll": 81.1
+    },
+    {
+     "grasp": "032_knife:h6",
+     "family": "A-head",
+     "capability": 0.1475,
+     "feasible": 12,
+     "n": 12,
+     "roll": 53.2
+    }
+   ],
+   "reference": "032_knife:g0",
+   "reference_rank": 1,
+   "complete": true
+  },
+  "ycb:037_scissors": {
+   "ranking": [
+    {
+     "grasp": "037_scissors:g0",
+     "family": "T-handle",
+     "capability": 0.425,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.3
+    },
+    {
+     "grasp": "037_scissors:g3",
+     "family": "T-mid",
+     "capability": 0.398,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.6
+    },
+    {
+     "grasp": "037_scissors:g2",
+     "family": "T-head",
+     "capability": 0.3591,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.7
+    },
+    {
+     "grasp": "037_scissors:h7",
+     "family": "T-head",
+     "capability": 0.3371,
+     "feasible": 12,
+     "n": 12,
+     "roll": 68.6
+    },
+    {
+     "grasp": "037_scissors:h1",
+     "family": "A-head",
+     "capability": 0.3286,
+     "feasible": 12,
+     "n": 12,
+     "roll": 37.7
+    },
+    {
+     "grasp": "037_scissors:h3",
+     "family": "T-head",
+     "capability": 0.3155,
+     "feasible": 12,
+     "n": 12,
+     "roll": 37.1
+    },
+    {
+     "grasp": "037_scissors:h4",
+     "family": "T-mid",
+     "capability": 0.3053,
+     "feasible": 12,
+     "n": 12,
+     "roll": 42.3
+    },
+    {
+     "grasp": "037_scissors:h2",
+     "family": "T-handle",
+     "capability": 0.2819,
+     "feasible": 12,
+     "n": 12,
+     "roll": 78.9
+    },
+    {
+     "grasp": "037_scissors:h5",
+     "family": "A-head",
+     "capability": 0.2783,
+     "feasible": 11,
+     "n": 12,
+     "roll": 62.2
+    },
+    {
+     "grasp": "037_scissors:g1",
+     "family": "A-handle",
+     "capability": 0.2413,
+     "feasible": 12,
+     "n": 12,
+     "roll": 26.3
+    },
+    {
+     "grasp": "037_scissors:h6",
+     "family": "T-handle",
+     "capability": 0.235,
+     "feasible": 12,
+     "n": 12,
+     "roll": 97.0
+    },
+    {
+     "grasp": "037_scissors:h0",
+     "family": "A-handle",
+     "capability": 0.2265,
+     "feasible": 12,
+     "n": 12,
+     "roll": 125.4
+    }
+   ],
+   "reference": "037_scissors:g0",
+   "reference_rank": 1,
+   "complete": true
+  },
+  "ycb:040_large_marker": {
+   "ranking": [
+    {
+     "grasp": "040_large_marker:g3",
+     "family": "T-mid",
+     "capability": 0.4579,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.6
+    },
+    {
+     "grasp": "040_large_marker:g0",
+     "family": "T-handle",
+     "capability": 0.4391,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.0
+    },
+    {
+     "grasp": "040_large_marker:h1",
+     "family": "A-head",
+     "capability": 0.4227,
+     "feasible": 12,
+     "n": 12,
+     "roll": 8.5
+    },
+    {
+     "grasp": "040_large_marker:g2",
+     "family": "T-head",
+     "capability": 0.4149,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.7
+    },
+    {
+     "grasp": "040_large_marker:h0",
+     "family": "A-handle",
+     "capability": 0.4144,
+     "feasible": 12,
+     "n": 12,
+     "roll": 112.0
+    },
+    {
+     "grasp": "040_large_marker:h5",
+     "family": "A-handle",
+     "capability": 0.4063,
+     "feasible": 12,
+     "n": 12,
+     "roll": 40.4
+    },
+    {
+     "grasp": "040_large_marker:h7",
+     "family": "T-handle",
+     "capability": 0.4014,
+     "feasible": 12,
+     "n": 12,
+     "roll": 67.8
+    },
+    {
+     "grasp": "040_large_marker:g1",
+     "family": "A-handle",
+     "capability": 0.3876,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.3
+    },
+    {
+     "grasp": "040_large_marker:h2",
+     "family": "T-handle",
+     "capability": 0.3753,
+     "feasible": 12,
+     "n": 12,
+     "roll": 78.9
+    },
+    {
+     "grasp": "040_large_marker:h3",
+     "family": "T-head",
+     "capability": 0.357,
+     "feasible": 12,
+     "n": 12,
+     "roll": 50.9
+    },
+    {
+     "grasp": "040_large_marker:h4",
+     "family": "T-mid",
+     "capability": 0.345,
+     "feasible": 12,
+     "n": 12,
+     "roll": 66.1
+    },
+    {
+     "grasp": "040_large_marker:h6",
+     "family": "A-head",
+     "capability": 0.0431,
+     "feasible": 12,
+     "n": 12,
+     "roll": 39.0
+    }
+   ],
+   "reference": "040_large_marker:g0",
+   "reference_rank": 2,
+   "complete": true
+  },
+  "ycb:042_adjustable_wrench": {
+   "ranking": [
+    {
+     "grasp": "042_adjustable_wrench:g0",
+     "family": "T-handle",
+     "capability": 0.4365,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.0
+    },
+    {
+     "grasp": "042_adjustable_wrench:h7",
+     "family": "T-handle",
+     "capability": 0.4336,
+     "feasible": 12,
+     "n": 12,
+     "roll": 5.2
+    },
+    {
+     "grasp": "042_adjustable_wrench:g2",
+     "family": "T-head",
+     "capability": 0.3987,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.7
+    },
+    {
+     "grasp": "042_adjustable_wrench:g1",
+     "family": "A-handle",
+     "capability": 0.395,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.3
+    },
+    {
+     "grasp": "042_adjustable_wrench:g3",
+     "family": "T-mid",
+     "capability": 0.3904,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.6
+    },
+    {
+     "grasp": "042_adjustable_wrench:h0",
+     "family": "A-handle",
+     "capability": 0.3874,
+     "feasible": 12,
+     "n": 12,
+     "roll": 168.6
+    },
+    {
+     "grasp": "042_adjustable_wrench:h5",
+     "family": "A-handle",
+     "capability": 0.3817,
+     "feasible": 12,
+     "n": 12,
+     "roll": 81.1
+    },
+    {
+     "grasp": "042_adjustable_wrench:h6",
+     "family": "A-head",
+     "capability": 0.3785,
+     "feasible": 12,
+     "n": 12,
+     "roll": 117.1
+    },
+    {
+     "grasp": "042_adjustable_wrench:h2",
+     "family": "T-handle",
+     "capability": 0.333,
+     "feasible": 12,
+     "n": 12,
+     "roll": 77.7
+    },
+    {
+     "grasp": "042_adjustable_wrench:h4",
+     "family": "T-mid",
+     "capability": 0.3236,
+     "feasible": 12,
+     "n": 12,
+     "roll": 55.1
+    },
+    {
+     "grasp": "042_adjustable_wrench:h1",
+     "family": "A-head",
+     "capability": 0.3176,
+     "feasible": 12,
+     "n": 12,
+     "roll": 82.3
+    },
+    {
+     "grasp": "042_adjustable_wrench:h3",
+     "family": "T-head",
+     "capability": 0.3115,
+     "feasible": 12,
+     "n": 12,
+     "roll": 67.9
+    }
+   ],
+   "reference": "042_adjustable_wrench:g0",
+   "reference_rank": 1,
+   "complete": true
+  },
+  "ycb:043_phillips_screwdriver": {
+   "ranking": [
+    {
+     "grasp": "043_phillips_screwdriver:g3",
+     "family": "T-mid",
+     "capability": 0.3953,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.6
+    },
+    {
+     "grasp": "043_phillips_screwdriver:g0",
+     "family": "T-handle",
+     "capability": 0.3646,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.0
+    },
+    {
+     "grasp": "043_phillips_screwdriver:h5",
+     "family": "A-head",
+     "capability": 0.3588,
+     "feasible": 11,
+     "n": 12,
+     "roll": 58.6
+    },
+    {
+     "grasp": "043_phillips_screwdriver:h0",
+     "family": "A-handle",
+     "capability": 0.3482,
+     "feasible": 12,
+     "n": 12,
+     "roll": 161.9
+    },
+    {
+     "grasp": "043_phillips_screwdriver:h6",
+     "family": "T-handle",
+     "capability": 0.3458,
+     "feasible": 12,
+     "n": 12,
+     "roll": 12.3
+    },
+    {
+     "grasp": "043_phillips_screwdriver:h1",
+     "family": "A-head",
+     "capability": 0.3275,
+     "feasible": 12,
+     "n": 12,
+     "roll": 138.3
+    },
+    {
+     "grasp": "043_phillips_screwdriver:g1",
+     "family": "A-handle",
+     "capability": 0.3229,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.3
+    },
+    {
+     "grasp": "043_phillips_screwdriver:g2",
+     "family": "T-head",
+     "capability": 0.3116,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.7
+    },
+    {
+     "grasp": "043_phillips_screwdriver:h4",
+     "family": "A-handle",
+     "capability": 0.3085,
+     "feasible": 12,
+     "n": 12,
+     "roll": 125.4
+    },
+    {
+     "grasp": "043_phillips_screwdriver:h7",
+     "family": "T-head",
+     "capability": 0.2874,
+     "feasible": 12,
+     "n": 12,
+     "roll": 94.6
+    },
+    {
+     "grasp": "043_phillips_screwdriver:h3",
+     "family": "T-head",
+     "capability": 0.2723,
+     "feasible": 12,
+     "n": 12,
+     "roll": 73.4
+    },
+    {
+     "grasp": "043_phillips_screwdriver:h2",
+     "family": "T-handle",
+     "capability": 0.2639,
+     "feasible": 12,
+     "n": 12,
+     "roll": 66.2
+    }
+   ],
+   "reference": "043_phillips_screwdriver:g0",
+   "reference_rank": 2,
+   "complete": true
+  },
+  "ycb:044_flat_screwdriver": {
+   "ranking": [
+    {
+     "grasp": "044_flat_screwdriver:g0",
+     "family": "T-handle",
+     "capability": 0.3698,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.0
+    },
+    {
+     "grasp": "044_flat_screwdriver:g2",
+     "family": "T-head",
+     "capability": 0.3515,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.7
+    },
+    {
+     "grasp": "044_flat_screwdriver:h6",
+     "family": "T-handle",
+     "capability": 0.3505,
+     "feasible": 12,
+     "n": 12,
+     "roll": 12.3
+    },
+    {
+     "grasp": "044_flat_screwdriver:h5",
+     "family": "A-head",
+     "capability": 0.3368,
+     "feasible": 12,
+     "n": 12,
+     "roll": 58.6
+    },
+    {
+     "grasp": "044_flat_screwdriver:h4",
+     "family": "A-handle",
+     "capability": 0.3306,
+     "feasible": 12,
+     "n": 12,
+     "roll": 125.4
+    },
+    {
+     "grasp": "044_flat_screwdriver:g3",
+     "family": "T-mid",
+     "capability": 0.3239,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.6
+    },
+    {
+     "grasp": "044_flat_screwdriver:h2",
+     "family": "T-handle",
+     "capability": 0.3227,
+     "feasible": 12,
+     "n": 12,
+     "roll": 66.2
+    },
+    {
+     "grasp": "044_flat_screwdriver:h1",
+     "family": "A-head",
+     "capability": 0.3205,
+     "feasible": 12,
+     "n": 12,
+     "roll": 138.3
+    },
+    {
+     "grasp": "044_flat_screwdriver:g1",
+     "family": "A-handle",
+     "capability": 0.3043,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.3
+    },
+    {
+     "grasp": "044_flat_screwdriver:h3",
+     "family": "T-head",
+     "capability": 0.2946,
+     "feasible": 12,
+     "n": 12,
+     "roll": 73.4
+    },
+    {
+     "grasp": "044_flat_screwdriver:h0",
+     "family": "A-handle",
+     "capability": 0.2693,
+     "feasible": 11,
+     "n": 12,
+     "roll": 161.9
+    },
+    {
+     "grasp": "044_flat_screwdriver:h7",
+     "family": "T-head",
+     "capability": 0.2663,
+     "feasible": 12,
+     "n": 12,
+     "roll": 94.6
+    }
+   ],
+   "reference": "044_flat_screwdriver:g0",
+   "reference_rank": 1,
+   "complete": true
+  },
+  "ycb:050_medium_clamp": {
+   "ranking": [
+    {
+     "grasp": "050_medium_clamp:g3",
+     "family": "T-mid",
+     "capability": 0.4897,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.6
+    },
+    {
+     "grasp": "050_medium_clamp:g0",
+     "family": "T-handle",
+     "capability": 0.3821,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.0
+    },
+    {
+     "grasp": "050_medium_clamp:g2",
+     "family": "T-head",
+     "capability": 0.3799,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.7
+    },
+    {
+     "grasp": "050_medium_clamp:h3",
+     "family": "T-head",
+     "capability": 0.3766,
+     "feasible": 12,
+     "n": 12,
+     "roll": 82.6
+    },
+    {
+     "grasp": "050_medium_clamp:h7",
+     "family": "T-handle",
+     "capability": 0.3132,
+     "feasible": 12,
+     "n": 12,
+     "roll": 97.0
+    },
+    {
+     "grasp": "050_medium_clamp:h4",
+     "family": "T-mid",
+     "capability": 0.2117,
+     "feasible": 12,
+     "n": 12,
+     "roll": 57.0
+    },
+    {
+     "grasp": "050_medium_clamp:h1",
+     "family": "A-head",
+     "capability": 0.1746,
+     "feasible": 12,
+     "n": 12,
+     "roll": 8.5
+    },
+    {
+     "grasp": "050_medium_clamp:h6",
+     "family": "A-head",
+     "capability": 0.126,
+     "feasible": 12,
+     "n": 12,
+     "roll": 166.1
+    },
+    {
+     "grasp": "050_medium_clamp:g1",
+     "family": "A-handle",
+     "capability": 0.0651,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.3
+    },
+    {
+     "grasp": "050_medium_clamp:h5",
+     "family": "A-handle",
+     "capability": 0.059,
+     "feasible": 12,
+     "n": 12,
+     "roll": 95.6
+    },
+    {
+     "grasp": "050_medium_clamp:h2",
+     "family": "T-handle",
+     "capability": 0.0549,
+     "feasible": 12,
+     "n": 12,
+     "roll": 78.9
+    },
+    {
+     "grasp": "050_medium_clamp:h0",
+     "family": "A-handle",
+     "capability": 0.0445,
+     "feasible": 12,
+     "n": 12,
+     "roll": 44.3
+    }
+   ],
+   "reference": "050_medium_clamp:g0",
+   "reference_rank": 2,
+   "complete": true
+  },
+  "ycb:051_large_clamp": {
+   "ranking": [
+    {
+     "grasp": "051_large_clamp:g3",
+     "family": "T-mid",
+     "capability": 0.3574,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.6
+    },
+    {
+     "grasp": "051_large_clamp:h3",
+     "family": "T-mid",
+     "capability": 0.3274,
+     "feasible": 12,
+     "n": 12,
+     "roll": 32.1
+    },
+    {
+     "grasp": "051_large_clamp:h6",
+     "family": "T-head",
+     "capability": 0.3202,
+     "feasible": 12,
+     "n": 12,
+     "roll": 65.9
+    },
+    {
+     "grasp": "051_large_clamp:h1",
+     "family": "A-head",
+     "capability": 0.2919,
+     "feasible": 12,
+     "n": 12,
+     "roll": 104.0
+    },
+    {
+     "grasp": "051_large_clamp:g0",
+     "family": "T-handle",
+     "capability": 0.2893,
+     "feasible": 12,
+     "n": 12,
+     "roll": 33.5
+    },
+    {
+     "grasp": "051_large_clamp:h7",
+     "family": "T-mid",
+     "capability": 0.2831,
+     "feasible": 12,
+     "n": 12,
+     "roll": 24.5
+    },
+    {
+     "grasp": "051_large_clamp:g2",
+     "family": "T-head",
+     "capability": 0.2789,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.7
+    },
+    {
+     "grasp": "051_large_clamp:g1",
+     "family": "A-handle",
+     "capability": 0.2659,
+     "feasible": 12,
+     "n": 12,
+     "roll": 55.1
+    },
+    {
+     "grasp": "051_large_clamp:h5",
+     "family": "A-head",
+     "capability": 0.2637,
+     "feasible": 12,
+     "n": 12,
+     "roll": 53.2
+    },
+    {
+     "grasp": "051_large_clamp:h0",
+     "family": "A-handle",
+     "capability": 0.2581,
+     "feasible": 12,
+     "n": 12,
+     "roll": 64.8
+    },
+    {
+     "grasp": "051_large_clamp:h4",
+     "family": "A-handle",
+     "capability": 0.2313,
+     "feasible": 12,
+     "n": 12,
+     "roll": 58.4
+    },
+    {
+     "grasp": "051_large_clamp:h2",
+     "family": "T-head",
+     "capability": 0.1919,
+     "feasible": 12,
+     "n": 12,
+     "roll": 63.5
+    }
+   ],
+   "reference": "051_large_clamp:g0",
+   "reference_rank": 5,
+   "complete": true
+  },
+  "ycb:055_baseball": {
+   "ranking": [
+    {
+     "grasp": "055_baseball:g2",
+     "family": "T-head",
+     "capability": 0.3303,
+     "feasible": 12,
+     "n": 12,
+     "roll": 2.9
+    },
+    {
+     "grasp": "055_baseball:h4",
+     "family": "T-head",
+     "capability": 0.2971,
+     "feasible": 12,
+     "n": 12,
+     "roll": 33.2
+    },
+    {
+     "grasp": "055_baseball:h2",
+     "family": "A-handle",
+     "capability": 0.2968,
+     "feasible": 12,
+     "n": 12,
+     "roll": 63.7
+    },
+    {
+     "grasp": "055_baseball:g0",
+     "family": "T-handle",
+     "capability": 0.2868,
+     "feasible": 12,
+     "n": 12,
+     "roll": 4.0
+    },
+    {
+     "grasp": "055_baseball:h7",
+     "family": "T-handle",
+     "capability": 0.2615,
+     "feasible": 12,
+     "n": 12,
+     "roll": 46.2
+    },
+    {
+     "grasp": "055_baseball:h1",
+     "family": "T-head",
+     "capability": 0.2462,
+     "feasible": 12,
+     "n": 12,
+     "roll": 63.5
+    },
+    {
+     "grasp": "055_baseball:h3",
+     "family": "T-handle",
+     "capability": 0.246,
+     "feasible": 12,
+     "n": 12,
+     "roll": 88.0
+    },
+    {
+     "grasp": "055_baseball:h5",
+     "family": "T-handle",
+     "capability": 0.2348,
+     "feasible": 12,
+     "n": 12,
+     "roll": 82.9
+    },
+    {
+     "grasp": "055_baseball:g3",
+     "family": "A-handle",
+     "capability": 0.2306,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.8
+    },
+    {
+     "grasp": "055_baseball:h6",
+     "family": "A-handle",
+     "capability": 0.202,
+     "feasible": 12,
+     "n": 12,
+     "roll": 97.1
+    },
+    {
+     "grasp": "055_baseball:g1",
+     "family": "A-handle",
+     "capability": 0.1962,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.3
+    },
+    {
+     "grasp": "055_baseball:h0",
+     "family": "A-handle",
+     "capability": 0.1735,
+     "feasible": 12,
+     "n": 12,
+     "roll": 125.4
+    }
+   ],
+   "reference": "055_baseball:g0",
+   "reference_rank": 4,
+   "complete": true
+  },
+  "ycb:056_tennis_ball": {
+   "ranking": [
+    {
+     "grasp": "056_tennis_ball:g1",
+     "family": "T-head",
+     "capability": 0.3865,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.7
+    },
+    {
+     "grasp": "056_tennis_ball:h3",
+     "family": "T-head",
+     "capability": 0.3516,
+     "feasible": 12,
+     "n": 12,
+     "roll": 3.9
+    },
+    {
+     "grasp": "056_tennis_ball:g0",
+     "family": "T-handle",
+     "capability": 0.3509,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.0
+    },
+    {
+     "grasp": "056_tennis_ball:h6",
+     "family": "T-head",
+     "capability": 0.3322,
+     "feasible": 12,
+     "n": 12,
+     "roll": 101.1
+    },
+    {
+     "grasp": "056_tennis_ball:h5",
+     "family": "T-handle",
+     "capability": 0.3258,
+     "feasible": 12,
+     "n": 12,
+     "roll": 81.4
+    },
+    {
+     "grasp": "056_tennis_ball:h1",
+     "family": "T-head",
+     "capability": 0.3245,
+     "feasible": 12,
+     "n": 12,
+     "roll": 32.7
+    },
+    {
+     "grasp": "056_tennis_ball:h4",
+     "family": "A-head",
+     "capability": 0.2251,
+     "feasible": 12,
+     "n": 12,
+     "roll": 37.7
+    },
+    {
+     "grasp": "056_tennis_ball:h7",
+     "family": "A-head",
+     "capability": 0.2164,
+     "feasible": 12,
+     "n": 12,
+     "roll": 149.6
+    },
+    {
+     "grasp": "056_tennis_ball:h2",
+     "family": "A-head",
+     "capability": 0.2089,
+     "feasible": 12,
+     "n": 12,
+     "roll": 94.3
+    },
+    {
+     "grasp": "056_tennis_ball:g3",
+     "family": "A-head",
+     "capability": 0.2088,
+     "feasible": 12,
+     "n": 12,
+     "roll": 4.2
+    },
+    {
+     "grasp": "056_tennis_ball:g2",
+     "family": "A-head",
+     "capability": 0.2046,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.0
+    },
+    {
+     "grasp": "056_tennis_ball:h0",
+     "family": "A-head",
+     "capability": 0.1877,
+     "feasible": 12,
+     "n": 12,
+     "roll": 82.3
+    }
+   ],
+   "reference": "056_tennis_ball:g0",
+   "reference_rank": 3,
+   "complete": true
+  },
+  "ycb:065-a_cups": {
+   "ranking": [
+    {
+     "grasp": "065-a_cups:h6",
+     "family": "T-mid",
+     "capability": 0.4221,
+     "feasible": 12,
+     "n": 12,
+     "roll": 172.9
+    },
+    {
+     "grasp": "065-a_cups:g0",
+     "family": "T-handle",
+     "capability": 0.4123,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.0
+    },
+    {
+     "grasp": "065-a_cups:h5",
+     "family": "T-head",
+     "capability": 0.347,
+     "feasible": 12,
+     "n": 12,
+     "roll": 96.8
+    },
+    {
+     "grasp": "065-a_cups:h4",
+     "family": "T-handle",
+     "capability": 0.3276,
+     "feasible": 12,
+     "n": 12,
+     "roll": 101.9
+    },
+    {
+     "grasp": "065-a_cups:h1",
+     "family": "T-head",
+     "capability": 0.3171,
+     "feasible": 12,
+     "n": 12,
+     "roll": 3.3
+    },
+    {
+     "grasp": "065-a_cups:g2",
+     "family": "T-mid",
+     "capability": 0.3116,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.6
+    },
+    {
+     "grasp": "065-a_cups:g1",
+     "family": "T-head",
+     "capability": 0.3014,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.7
+    },
+    {
+     "grasp": "065-a_cups:h2",
+     "family": "T-mid",
+     "capability": 0.2244,
+     "feasible": 12,
+     "n": 12,
+     "roll": 115.6
+    },
+    {
+     "grasp": "065-a_cups:h3",
+     "family": "A-head",
+     "capability": 0.1514,
+     "feasible": 12,
+     "n": 12,
+     "roll": 87.5
+    },
+    {
+     "grasp": "065-a_cups:h0",
+     "family": "A-head",
+     "capability": 0.1414,
+     "feasible": 12,
+     "n": 12,
+     "roll": 66.7
+    },
+    {
+     "grasp": "065-a_cups:h7",
+     "family": "A-head",
+     "capability": 0.1207,
+     "feasible": 12,
+     "n": 12,
+     "roll": 123.7
+    },
+    {
+     "grasp": "065-a_cups:g3",
+     "family": "A-head",
+     "capability": 0.1063,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.0
+    }
+   ],
+   "reference": "065-a_cups:g0",
+   "reference_rank": 2,
+   "complete": true
+  },
+  "ycb:072-b_toy_airplane": {
+   "ranking": [
+    {
+     "grasp": "072-b_toy_airplane:g0",
+     "family": "T-handle",
+     "capability": 0.4366,
+     "feasible": 12,
+     "n": 12,
+     "roll": 0.0
+    },
+    {
+     "grasp": "072-b_toy_airplane:g3",
+     "family": "T-mid",
+     "capability": 0.4269,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.6
+    },
+    {
+     "grasp": "072-b_toy_airplane:h0",
+     "family": "A-handle",
+     "capability": 0.3772,
+     "feasible": 12,
+     "n": 12,
+     "roll": 87.7
+    },
+    {
+     "grasp": "072-b_toy_airplane:h3",
+     "family": "T-head",
+     "capability": 0.3771,
+     "feasible": 12,
+     "n": 12,
+     "roll": 24.6
+    },
+    {
+     "grasp": "072-b_toy_airplane:g2",
+     "family": "T-head",
+     "capability": 0.3751,
+     "feasible": 12,
+     "n": 12,
+     "roll": 2.9
+    },
+    {
+     "grasp": "072-b_toy_airplane:h4",
+     "family": "T-mid",
+     "capability": 0.3659,
+     "feasible": 12,
+     "n": 12,
+     "roll": 31.9
+    },
+    {
+     "grasp": "072-b_toy_airplane:h6",
+     "family": "A-head",
+     "capability": 0.3636,
+     "feasible": 12,
+     "n": 12,
+     "roll": 57.4
+    },
+    {
+     "grasp": "072-b_toy_airplane:g1",
+     "family": "A-handle",
+     "capability": 0.3571,
+     "feasible": 12,
+     "n": 12,
+     "roll": 1.3
+    },
+    {
+     "grasp": "072-b_toy_airplane:h5",
+     "family": "A-handle",
+     "capability": 0.3456,
+     "feasible": 12,
+     "n": 12,
+     "roll": 157.9
+    },
+    {
+     "grasp": "072-b_toy_airplane:h7",
+     "family": "T-handle",
+     "capability": 0.3426,
+     "feasible": 12,
+     "n": 12,
+     "roll": 81.5
+    },
+    {
+     "grasp": "072-b_toy_airplane:h1",
+     "family": "A-head",
+     "capability": 0.3311,
+     "feasible": 12,
+     "n": 12,
+     "roll": 122.8
+    },
+    {
+     "grasp": "072-b_toy_airplane:h2",
+     "family": "T-handle",
+     "capability": 0.1905,
+     "feasible": 12,
+     "n": 12,
+     "roll": 62.1
+    }
+   ],
+   "reference": "072-b_toy_airplane:g0",
+   "reference_rank": 1,
+   "complete": true
+  }
+ }
+}
