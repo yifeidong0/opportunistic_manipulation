@@ -22,16 +22,17 @@ NAMES = {"ours36": ("Reference — frozen Phase 3.6 controller (ours36)", "Obser
          "hyb39_gopt": ("Variant — capability-optimized grasp (hyb39_gopt)", "As ours38b, but each tool is held with the grasp that maximized simulated route-pool progress on training-object states, instead of the trial's drawn grasp."),
          "hyb39_m39": ("Variant — models retrained on randomized multi-grasp play (hyb39_m39)", "As ours38b, with the tick and macro models retrained on all earlier play plus the randomized-physics, three-grasps-per-context play P39."),
          "hyb39_t99g": ("Combination — every-candidate route scoring + optimized grasp (hyb39_t99g)", "hyb39_top99 and hyb39_gopt together; everything else as ours38b."),
-         "hyb39_tg_edge3": ("Sweep — stronger workspace-edge risk (hyb39_tg_edge3)", "hyb39_t99g with edge-risk weight 3 instead of 1 for the local planner and the routes."),
-         "hyb39_tg_re5": ("Sweep — routes considered every 5 ticks (hyb39_tg_re5)", "hyb39_t99g with route proposals every 5 instead of 10 ticks."),
-         "hyb39_tg_ch120": ("Sweep — longer route execution (hyb39_tg_ch120)", "hyb39_t99g with the route chunk cap raised from 80 to 120 ticks.")}
+         "hyb39_go_edge3": ("Sweep — stronger workspace-edge risk (hyb39_go_edge3)", "hyb39_gopt with edge-risk weight 3 instead of 1 for the local planner and the routes."),
+         "hyb39_go_re5": ("Sweep — routes considered every 5 ticks (hyb39_go_re5)", "hyb39_gopt with route proposals every 5 instead of 10 ticks."),
+         "hyb39_go_ch120": ("Sweep — longer route execution (hyb39_go_ch120)", "hyb39_gopt with the route chunk cap raised from 80 to 120 ticks."),
+         "ours39": ("Ours (Phase 3.9) — Phase 3.8 hybrid + capability-optimized grasp (ours39)", "The Phase 3.8 hybrid (Phase 3.6 local planner as anchor plus gated macro-model routes) with each tool held in the grasp that maximized simulated route-pool progress on training-object states; observes object, tool and fixture state, plans with the nominal physics; no privileged information at test time. Frozen from hyb39_gopt before any untouched record was read.")}
 for k, v in CTRL.items():
     if k.startswith("ours39") or k == "hyb39_comb":
         NAMES.setdefault(k, (f"Ours (Phase 3.9) — {v.get('short', k)} ({k})", v.get("desc", "")))
 
 
 def ids_of(st):
-    return [l.strip() for l in open(D / {"dev39": "DEV39_ids.txt", "locked39": "LOCKED39_ids.txt"}[st]) if l.strip()]
+    return [l.strip() for l in open(D / {"dev39": "DEV39_ids.txt", "locked39": "LOCKED39_ids.txt", "locked39_s1": "LOCKED39_ids.txt"}[st]) if l.strip()]
 
 
 def key_table(st, ctrls):
@@ -87,18 +88,20 @@ def build():
     add('<p>Each sheet shows every bank grasp of one tool rendered in the gripper; the chosen grasp (highest repertoire capability) is framed.</p>' + grasp_gallery(pg))
     add("<h2>Randomized multi-grasp play and retrained models</h2>" + block(RM, "3.", 3, own=True) + block(RM, "4.", 3, own=True))
     add("<h2>Development ablations (DEV39, 180 trials, one change at a time)</h2>")
-    dev_ctrls = ["ours36", "ours38b_s", "hyb39_top99", "hyb39_sig10", "hyb39_gopt", "hyb39_m39", "hyb39_t99g", "hyb39_tg_edge3", "hyb39_tg_re5", "hyb39_tg_ch120"] + [k for k in CTRL if k == "hyb39_comb" or k.startswith("ours39")]
-    add(key_table("dev39", dev_ctrls))
+    dev_ctrls = ["ours36", "ours38b_s", "hyb39_top99", "hyb39_sig10", "hyb39_gopt", "hyb39_m39", "hyb39_t99g", "hyb39_go_edge3", "hyb39_go_re5", "hyb39_go_ch120"]
+    add(key_table("dev39", dev_ctrls) + '<p class="muted">Not in this table: the privileged oracle-ranking diagnostic (hyb39_gopt_orc, run on the 56 face-change trials only; §5.7) and the sweeps first based on hyb39_t99g (superseded by PLAN §5e; hyb39_tg_edge3 stopped after 55 records that were never read, the other two never ran).</p>')
     for pre in ("5.0", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7"):
         add(block(RM, pre, 3))
     add(site36.cvideo(pg, "cmp39_top99", "The same development trial per row under the Phase 3.8 hybrid (left) and the variant whose tick model scores every route candidate (right): first all 12 trials where only the variant succeeds, then all 5 where only the baseline succeeds. Curated order, never a rate."))
     add(block(RM, "6.", 2, own=True))
+    if (RES / "eval" / "locked39_s1").exists():
+        add("<h3>Seed-1 replication on LOCKED39 (PLAN §5h, written before any seed-1 job)</h3>" + key_table("locked39_s1", final3) + (block(RM, "6b.", 3, own=True) if "## 6b." in RM else '<p class="muted">Running; counts are partial and marked so.</p>'))
     if RP:
         for pre in ("3.", "4.", "5."):
             add(block(RP, pre, 2, own=True))
-    add("<h2>Reproduction</h2><p>Every evaluation record, model checkpoint and play shard is under results/phase_3_9 (records are immutable once written). Resume commands: docs/cross_effector_wm_3_9/HANDOFF_39.md; ledger with commands, budgets and timestamps: RUN_LOG_39.md; controller definitions: CONTROLLERS_39.json; plan and freeze rules (written before the results they govern): PLAN_39.md §5b, §5c.</p>")
+    add("<h2>Reproduction</h2><p>Every evaluation record, model checkpoint and play shard is under results/phase_3_9 (records are immutable once written). Resume commands: docs/cross_effector_wm_3_9/HANDOFF_39.md; ledger with commands, budgets and timestamps: RUN_LOG_39.md; controller definitions: CONTROLLERS_39.json; plan and freeze rules (written before the results they govern): PLAN_39.md §5b–§5h. Resume any evaluation from disk: python scripts/v39/jobs39.py --set &lt;dev39|locked39&gt; --ctrls &lt;ctrl&gt; [--seed 1] &gt; jobs/x.txt, then scripts/guard/queue.py jobs/x.txt (records that exist are skipped). Paired comparisons: scripts/v39/cmp39.sh &lt;set&gt; &lt;A&gt; &lt;B&gt;.</p>")
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-    add(f'<footer>Branch nov_5_contact_graph_2_13 · commit {commit} · records results/phase_3_9 · benchmark MANIFEST_39_full.json (DEV39 180 / LOCKED39 341) · grasp bank CATALOG_39.json · seed 0</footer></div><script>{JS}</script>')
+    add(f'<footer>Branch nov_5_contact_graph_2_13 · commit {commit} · records results/phase_3_9 · benchmark MANIFEST_39_full.json (DEV39 180 / LOCKED39 341) · grasp bank CATALOG_39.json · seed 0 (seed-1 replication of LOCKED39 in its own section)</footer></div><script>{JS}</script>')
     (A / "page.html").write_text("\n".join(body)); json.dump(pg.files, open(A / "files.json", "w"), indent=1); tot = sum(Path(v).stat().st_size for v in pg.files.values())
     print("page", (A / "page.html").stat().st_size, "bytes,", len(pg.files), "files,", round(tot / 1e6, 1), "MB of assets")
 

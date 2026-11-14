@@ -5,9 +5,9 @@
 |---|---|---|
 | instructions received | 2026-11-14 ≈ 00:30 CET | CLAUDE_INSTRUCTIONS_39.md; "at least 11 hours" |
 | active work start | 2026-11-14 00:31 CET (planning overlapped with the end of Phase 3.8) | |
-| active work so far | 5.6 h (10:21; queue waits not counted) | counted only while working; queue waits not counted |
-| wall-clock since start | 9.9 h (10:21) | queue runs continuously (10 CPU workers) |
-| minimum (11 h) reached | no | the queued work (DEV39 variants, sweeps, LOCKED39 three controllers) runs past 11 h wall-clock |
+| active work so far | 6.0 h (12:01; queue waits not counted) | counted only while working; queue waits not counted |
+| wall-clock since start | 11.6 h (12:01) | queue runs continuously (10 CPU workers) |
+| minimum (11 h) reached | yes, wall-clock (11:31) | active work 6.0 h; the queue ran continuously; the seed-1 replication and the final videos run past it |
 
 ## Entries
 ## 2026-11-14 00:31–00:55 — planning and setup
@@ -55,3 +55,9 @@
 - 09:5x LOCKED39 ours39 complete (341 / 341; ≈ 50 min with 10 workers); ours38b_s started.
 - 09:55 ours39 mosaic (mos39: 9 panels × 10 episodes, 7 successes then 3 failures per panel, from ours39's LOCKED39 records only) and overview (ov39) planned; 96 render jobs in jobs/q39_vid.txt; q39_vid2 gated on the D3 unit (--global-prefix).
 - 10:20 D3 complete: oracle ranking 22 vs 15 of 56 face trials (8 / 1, p 0.039), all of the gain in fixture scenes (RESULTS §5.7).
+## 2026-11-14 11:54–12:01 — H4 result; seed-1 replication pre-registered
+- 11:54 LOCKED39 complete for ours38b_s and ours36; watcher ran both comparisons (results/phase_3_9/analysis/cmp_<b>_ours39_locked39.json). ours39 250 / 341, ours38b_s 231, ours36 230 → H4 met (RESULTS §6). q39_vid2 had finished all 90 mosaic and 6 overview slot renders at 11:13.
+- 11:56 v39_stack (guarded, 6 G): ov39 assembled (238.9 s = 2,365 ticks + 6 × 0.4 s separators, 1.0× checked); mos39 panels concatenated and stacked (the final re-encode uses 6 ffmpeg threads for a few minutes).
+- 11:57 cmp39_final planned (plans39 compare logic, 10 rows where ours39 succeeds and ours38b_s fails, then 5 reverse, hash order; 852 s at 1.0×); q39_vid3 (4 workers).
+- PLAN §5h (seed-1 replication of LOCKED39, reading rule) committed (905a15b6) before q39_s1 started at 11:59 (342 jobs of 3 trials, interleaved ours39 / ours38b_s / ours36; 3 workers while 7 others run).
+- site39.py: go_* sweep names, ours39 one-sentence description, seed-1 section, resume commands; tg_* and the oracle diagnostic kept out of the DEV table with a note.
