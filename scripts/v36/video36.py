@@ -142,6 +142,10 @@ class Episode36:
                  (expo, (150, 190, 255) if "test" in expo else (160, 160, 160), f2)]
         if r.get("cond"):
             lines.append((f"condition: {COND.get(r['cond'], r['cond'])}", (255, 205, 120), f2))
+        if r.get("phys"):                                                                   # Phase 3.9 randomized physics (simulated values; the controller sees nominal ones)
+            ph = r["phys"]; o = ph["obj"]; g = CAT["grasps"].get(r.get("grasp_id"), {})
+            lines.append((f"{g.get('family', '')} grasp · mass {o['mass']:.2f} kg · scale {o['scale']:.2f}", (200, 180, 230), f2))
+            lines.append((f"friction obj {o['mu']:.2f} table {ph['table_mu']:.2f} tool {ph['tool_mu']:.2f}", (200, 180, 230), f2))
         if self.style == "slimforce":
             lines.append(("sim. force ■ effector ■ fixture", (170, 170, 170), f2))
         lines += [(r["id"][:34], (130, 130, 130), f2), (f"sim {k / 10:.1f} s · tick {k} · 1.0×", (130, 130, 130), f2)]
