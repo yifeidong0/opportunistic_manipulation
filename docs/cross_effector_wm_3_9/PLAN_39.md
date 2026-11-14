@@ -62,6 +62,11 @@ Null for each: the threshold is missed. Thresholds are decision criteria, not ta
 - ours39 = hyb39_t99g + kept sweep settings + hyb39_m39's retrained models if H3 is kept (vs ours38b_s, §5b rule); if more than one addition to hyb39_t99g is kept, the full combination is run once and replaces hyb39_t99g + the best single addition only if it is not worse. If hyb39_t99g itself is worse than hyb39_gopt alone, ours39 is built on hyb39_gopt instead (same rule).
 - Queue order changed accordingly: hyb39_m39 → hyb39_t99g → sweeps → ours36 DEV39 reference → LOCKED39 fixed baselines.
 
+## 5e. Amendment: ours39 base = hyb39_gopt; sweeps re-based on it (written 2026-11-14 07:11 CET, after the hyb39_t99g result and before any sweep result was read)
+- hyb39_t99g (top99 + optimized grasp) 118 / 180 is worse than hyb39_gopt alone (125; paired 7 / 14, p 0.19) → by §5b / §5d the combination does not replace the best single change; ours39 is built on hyb39_gopt. hyb39_top99 (116) is therefore not part of ours39.
+- The sweep settings move to the new base (hyb39_go_edge3, hyb39_go_re5, hyb39_go_ch120), each compared paired with hyb39_gopt, kept under the same rule (≥ +4 of 180, no task stratum loses > 5 pp). hyb39_tg_edge3 was stopped at 55 / 180 records; those records were never read or analysed and are not reported as a result; hyb39_tg_re5 / _ch120 never ran.
+- ours39 = hyb39_gopt + the kept setting (the one with the largest gain if several are kept and they act on the same mechanism; if two kept settings act on different mechanisms, their combination is run once and kept only if not worse than the best single). If none is kept, ours39 = hyb39_gopt.
+
 ## 6. Videos (diagnosis)
 3 × 3 mosaic of ours39 (six seen-split panels, three test-split panels, 2/3 successes then 1/3 failures, distinct counted episodes); 2 × 3 overview (clean / contact-annotated); same-trial comparisons ours36 / ours38b / ours39; grasp gallery (each tool's G39 grasps, chosen grasp marked); same trial under different randomized physics; learned vs simulated route choice at the same state (D2-style); failure clips by failure class. 1.0×, native resolution, white separators, sidebar with goal/current orientation; copies in interesting_results/309.
 
