@@ -1,6 +1,6 @@
 # Phase 3.9 — Handoff (read first after a context loss or model switch)
 
-Updated: 2026-11-14 12:01 CET. Status: **results final on seed 0 — H4 MET on LOCKED39: ours39 250 / 341 vs ours38b_s 231 and ours36 230 (+5.6 / +5.9 pp, both p 0.009; RESULTS §6). Running: q39_s1 (pre-registered seed-1 replication of LOCKED39, PLAN §5h, 3 controllers × 341, interleaved; 3 workers now, raise to ≤ 10 when the renders end); q39_vid3 (4 workers): three-controller comparison cmp39_final (15 rows); the last ours36 DEV39 reference jobs (q39_main6). Mosaic mos39 and overview ov39 assembled. Nothing on the GPU.**
+Updated: 2026-11-14 13:01 CET. Status: **results final on seed 0 — H4 MET on LOCKED39: ours39 250 / 341 vs ours38b_s 231 and ours36 230 (+5.6 / +5.9 pp, both p 0.009; RESULTS §6). ours36 DEV39 reference final (123 / 180, above ours38b_s, level with ours39's configuration; RESULTS §5.4). Running: q39_s1c (pre-registered seed-1 replication of LOCKED39, PLAN §5h; 10 workers; 97 / 341 trials with all three controllers at 13:01, ETA ≈ 15:30 at the measured rate). All videos assembled and QA'd; page built locally (results/phase_3_9/artifact, 245 MB, 65 files), not yet published; copies in interesting_results/309. Watcher bhjx33dqe runs pool39.py and cmp39.sh locked39_s1 when seed 1 is complete. Disk: 17 GB free.**
 
 ## What exists
 - Instructions: CLAUDE_INSTRUCTIONS_39.md (user, 00:30). Plan: PLAN_39.md (H1–H4 written before any run; §5b freeze rule written before any variant result; §5c sweep stage written before any sweep result). Method: METHOD_39.md. Results: RESULTS_39.md. Ledger: RUN_LOG_39.md.
@@ -20,7 +20,7 @@ Updated: 2026-11-14 12:01 CET. Status: **results final on seed 0 — H4 MET on L
 ## Resume (each command skips finished outputs)
 ```
 scripts/guard/launch.sh q39_main6 1G -- python scripts/guard/queue.py jobs/q39_main.txt --parallel 10 --min-free-gb 14
-scripts/guard/launch.sh q39_s1 1G -- python scripts/guard/queue.py jobs/q39_s1.txt --parallel 10 --min-free-gb 14     # seed-1 LOCKED39 (regenerate missing jobs: jobs39.py --set locked39 --seed 1)
+scripts/guard/launch.sh q39_s1c 1G -- python scripts/guard/queue.py jobs/q39_s1.txt --parallel 10 --min-free-gb 14     # seed-1 LOCKED39 (regenerate missing jobs: jobs39.py --set locked39 --seed 1)
 scripts/guard/launch.sh q39_vid3 1G -- python scripts/guard/queue.py jobs/p36v_cmp39_final.txt --parallel 4 --min-free-gb 14  # then VD=results/phase_3_9/videos/cmp39_final bash scripts/v36/stack36.sh
 bash scripts/v39/cmp39.sh dev39 ours38b_s <ctrl>      # paired table → results/phase_3_9/analysis/cmp_ours38b_s_<ctrl>_dev39.json
 python scripts/v39/jobs39.py --set dev39|locked39 --ctrls <ctrl> --chunk 3 >> jobs/q39_main.txt   # jobs for missing records only
@@ -28,9 +28,7 @@ python scripts/v39/jobs39.py --set dev39|locked39 --ctrls <ctrl> --chunk 3 >> jo
 Evaluation on FULL39: prefix every eval38 command with `OPLAY_MANIFEST=docs/cross_effector_wm_3_9/MANIFEST_39_full.json OPLAY_CATALOG=docs/cross_effector_wm_3_9/CATALOG_39.json`.
 
 ## Next (decision order)
-1. ours36 DEV39 reference complete → RESULTS §5.4 (`bash scripts/v39/cmp39.sh dev39 ours36 ours38b_s`).
-2. cmp39_final renders done → `VD=results/phase_3_9/videos/cmp39_final bash scripts/v36/stack36.sh` (guarded); QA frames.
-3. Raise q39_s1 to 10 workers once no render runs (stop bdex-q39_s1, relaunch the same command; the job file is not reordered, so running units are adopted).
-4. Seed 1 complete → RESULTS §6b (seed 1 alone + pooled; reading rule PLAN §5h), REPORT §0/§1.
-5. Page: `python scripts/v39/site39.py` → results/phase_3_9/artifact; publish as a new artifact only when no bdex unit runs; copy videos to interesting_results/309 with a README.
-6. REPORT_39 status → closed; memory note phase39-stage; Gate D on LOCKED38 still awaits the user (do not run).
+1. Seed 1 complete → `python scripts/v39/pool39.py --json results/phase_3_9/analysis/pool39_locked39.json`; `bash scripts/v39/cmp39.sh locked39_s1 <ours38b_s|ours36> ours39 results/phase_3_9/analysis/cmp_<b>_ours39_locked39_s1.json` → RESULTS §6b final, reading rule PLAN §5h (replicated iff pooled ≥ +5 pp vs both and seed-1 gain > 0 vs each), REPORT §0 / §1 / §5 → "Status: closed".
+2. Rebuild the page (`scripts/guard/launch.sh v39_site 4G --env opman --wait -- env OMP_NUM_THREADS=1 PYTHONPATH=src python scripts/v39/site39.py`) and publish as a NEW artifact when no bdex unit runs: 245 MB > 64 MB per publish, so publish the page with the first ≤ 64 MB of files, then add the rest in further publishes to the same URL. Fill the URL / version into interesting_results/309/README.md.
+3. Phase 3.8 page: republish with §5.15 (pending since Phase 3.8 close) when idle.
+4. Gate D on LOCKED38 still awaits the user (do not run).

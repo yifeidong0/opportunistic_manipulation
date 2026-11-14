@@ -5,8 +5,8 @@
 |---|---|---|
 | instructions received | 2026-11-14 ≈ 00:30 CET | CLAUDE_INSTRUCTIONS_39.md; "at least 11 hours" |
 | active work start | 2026-11-14 00:31 CET (planning overlapped with the end of Phase 3.8) | |
-| active work so far | 6.0 h (12:01; queue waits not counted) | counted only while working; queue waits not counted |
-| wall-clock since start | 11.6 h (12:01) | queue runs continuously (10 CPU workers) |
+| active work so far | 6.5 h (13:01; queue waits not counted) | counted only while working; queue waits not counted |
+| wall-clock since start | 12.5 h (13:01) | queue runs continuously (10 CPU workers) |
 | minimum (11 h) reached | yes, wall-clock (11:31) | active work 6.0 h; the queue ran continuously; the seed-1 replication and the final videos run past it |
 
 ## Entries
@@ -61,3 +61,9 @@
 - 11:57 cmp39_final planned (plans39 compare logic, 10 rows where ours39 succeeds and ours38b_s fails, then 5 reverse, hash order; 852 s at 1.0×); q39_vid3 (4 workers).
 - PLAN §5h (seed-1 replication of LOCKED39, reading rule) committed (905a15b6) before q39_s1 started at 11:59 (342 jobs of 3 trials, interleaved ours39 / ours38b_s / ours36; 3 workers while 7 others run).
 - site39.py: go_* sweep names, ours39 one-sentence description, seed-1 section, resume commands; tg_* and the oracle diagnostic kept out of the DEV table with a note.
+## 2026-11-14 12:04–13:01 — DEV reference, final videos, seed 1 running
+- 12:04 ours36 DEV39 complete: 123 / 180 (vs ours38b_s 109, p 0.007; vs hyb39_gopt 125, p 0.85) → RESULTS §5.4, caveat in REPORT §0 / §3.
+- 12:04–12:08 cmp39_final (15 rows, 852.5 s), fail39 (4 rows × 3 classes, 242 s), cmp39_d3 (12 rows, 714 s) rendered (q39_vid3, 4 workers) and assembled; mos39 447.2 s (= 4,432 ticks + 10 × 0.4 s), ov39 238.9 s. QA frames: synchronized ticks, sidebars, frozen end frames. cmp39_d3 showed the raw tag hyb39_gopt_orc in the oracle column's sidebar → name added to plans39.METHOD, re-rendered 12:10–12:23 (1 worker).
+- q39_s1 relaunched as q39_s1b (7 workers, 12:08) and q39_s1c (10 workers, 12:09) once the renders and DEV jobs ended; no reorder, running units adopted (10 eval units verified).
+- 12:24 page built locally (76.6 KB, 65 files, 245.4 MB; cmp39_gopt added next to §5.2); 12:25 interesting_results/309 (440 MB, README).
+- 13:01 seed 1: 97 / 341 trials with all three controllers (RESULTS §6b, PARTIAL). Disk 17 GB free (99 % used) — no further large copies.

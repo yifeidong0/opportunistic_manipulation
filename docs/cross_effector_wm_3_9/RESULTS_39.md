@@ -1,6 +1,6 @@
 # Phase 3.9 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-14 12:01 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-14 13:01 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL39 (FINAL, MANIFEST_39_full.json, scripts/v39/manifest39.py)
 521 fresh trials (36 cells × 15 draws, salt :39; 19 thin-upright goals removed before any outcome). DEV39 = 180 (5 per cell by sha256(id + ":39dev")); LOCKED39 = 341, untouched. DEV39 marginals: fixtures none 60 / low_wall 45 / low_step 37 / low_block 28 / low_rail 10; heights 0 mm 60 / 2 mm 33 / 5 mm 36 / 8 mm 31 / 10 mm 20; strata reorientation/yaw 31, reorientation/face 29, repose/yaw 33, repose/face 27, reposition 60; 36 objects, 20 tools, 118 distinct grasps (G39-new 124 trials, CATALOG_35 40, reference 16). Randomized physics (min / median / max over DEV39): object mass 0.01 / 0.18 / 3.22 kg; density 152 / 412 / ≈ 1,000 kg/m³; scale, frictions as drawn (PLAN §2 ranges).
@@ -195,3 +195,11 @@ Where the gain comes from: yaw goals (repose / yaw +8 and +5) and reposition (+6
 Failure classes (failed trials 91 / 110 / 111 for ours39 / ours38b_s / ours36): no goal by the 600-tick budget 70 / 94 / 89; object pushed out of reach (`cube_lost`) 19 / 16 / 21; workspace stop 1 / 0 / 1; force limit 1 / 0 / 0. Unlike on DEV39 (21 → 12), the optimized grasp does not reduce lost objects on LOCKED39 (16 → 19); 16 of ours39's 19 losses are in face-change goals (repose / face 10, reorientation / face 6). Three-way agreement: all three succeed in 199 trials and all fail in 66; ours39 alone succeeds in 20, ours39 alone fails in 7.
 
 Cost: median wall time per trial 45 s (ours39), 47 s (ours38b_s), 32 s (ours36); median time to success 106 / 126 / 84 ticks (10 Hz). Mean planning time per decision 1.29 s (ours39), 1.03 s (ours38b_s), 0.44 s (ours36).
+
+## 6b. Seed-1 replication of LOCKED39 (PARTIAL 97 / 341 trials with all three controllers at 13:01; PLAN §5h; results/phase_3_9/eval/locked39_s1/<ctrl>; scripts/v39/pool39.py)
+| set | n | ours39 | ours38b_s | ours36 | ours39 vs ours38b_s | ours39 vs ours36 |
+|---|---|---|---|---|---|---|
+| seed 0 (FINAL, §6) | 341 | 250 | 231 | 230 | +19, 34 / 15, p 0.009 | +20, 37 / 17, p 0.009 |
+| seed 1 (PARTIAL) | 97 | 61 | 57 | 58 | +4, 10 / 6, p 0.45 | +3, 9 / 6, p 0.61 |
+
+Status: running (10 workers, interleaved by trial; ≈ 100 records per controller per hour). The reading rule (PLAN §5h) is applied only when seed 1 is complete; the partial rows are not a verdict. On the first 98 trials with both seeds, 14–18 trials per controller change outcome between seeds.
