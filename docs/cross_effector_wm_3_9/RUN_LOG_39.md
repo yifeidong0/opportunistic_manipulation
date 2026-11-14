@@ -22,4 +22,6 @@
 ## 2026-11-14 01:35–02:16 — tooling while the queue runs; P39 complete
 - Added: CONTROLLERS_39 (hyb39_top99, hyb39_sig10, hyb39_gopt, hyb39_m39), graspopt39 / graspfig39 (tiles test: knife grasps render correctly), video36 physics-aware rendering + sidebar lines (smoke video checked at 8 s: scaled object, grasp, physics lines), video39 wrapper, cmp38 FULL39 mode (scripts/v39/cmp39.sh), physics probe generator (queued), METHOD_39.md.
 - 02:16: P39 play complete (93 / 93; 878,952 ticks; RESULTS §3). after_P39.sh launched (p39_after, 10 G): segments → l1_39 (GPU) → l2_39all_s0 (GPU) → held-out macro table. Watchers: grasp capability → GRASP_OPT_39 + sheets + hyb39_gopt jobs; models → hyb39_m39 jobs.
+## 2026-11-14 02:47 — retraining failure and fix
+- p39_after: segments built (seg38_39P, seg38_39all); l1_39 training ran out of GPU memory at iteration ≈ 200 (8.03 M ticks, 191,571 episodes, 128 object tables; per-process cap 0.5 × 7.66 GB). Fix: OPLAY_GPU_FRACTION 0.9 (no other GPU job runs; renders use the CPU backend). Relaunched as p39_after2 (segments skipped; training restarts from step 0 because no checkpoint had been written). Watcher re-armed (queues hyb39_m39 when l1_39 and l2_39all_s0 exist).
 
