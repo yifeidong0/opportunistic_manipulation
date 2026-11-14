@@ -67,6 +67,10 @@ Null for each: the threshold is missed. Thresholds are decision criteria, not ta
 - The sweep settings move to the new base (hyb39_go_edge3, hyb39_go_re5, hyb39_go_ch120), each compared paired with hyb39_gopt, kept under the same rule (≥ +4 of 180, no task stratum loses > 5 pp). hyb39_tg_edge3 was stopped at 55 / 180 records; those records were never read or analysed and are not reported as a result; hyb39_tg_re5 / _ch120 never ran.
 - ours39 = hyb39_gopt + the kept setting (the one with the largest gain if several are kept and they act on the same mechanism; if two kept settings act on different mechanisms, their combination is run once and kept only if not worse than the best single). If none is kept, ours39 = hyb39_gopt.
 
+## 5f. Diagnostic D3 (written 2026-11-14 07:15 CET, before it ran): is route ranking still the face-change bottleneck after grasp optimization and under randomized physics?
+- hyb39_gopt_orc = hyb39_gopt with routes ranked by simulator rollout of every candidate from the saved state (PRIVILEGED: true randomized physics; Phase 3.8 D1 recipe). Run on the 56 DEV39 face-change trials (FACE39_dev_ids.txt) on the spare 11th worker; paired with hyb39_gopt on the same trials.
+- Reading rule: if the oracle adds ≥ 6 of 56 face successes (Phase 3.8 D1 added 16 of 121 ≈ 13 %), ranking remains a bottleneck worth a learned-ranker phase; if it adds < 3, the face-change limit lies in proposal coverage, gate admission or execution, not ranking. Never selected as ours39; reported as an upper-bound diagnostic.
+
 ## 6. Videos (diagnosis)
 3 × 3 mosaic of ours39 (six seen-split panels, three test-split panels, 2/3 successes then 1/3 failures, distinct counted episodes); 2 × 3 overview (clean / contact-annotated); same-trial comparisons ours36 / ours38b / ours39; grasp gallery (each tool's G39 grasps, chosen grasp marked); same trial under different randomized physics; learned vs simulated route choice at the same state (D2-style); failure clips by failure class. 1.0×, native resolution, white separators, sidebar with goal/current orientation; copies in interesting_results/309.
 
