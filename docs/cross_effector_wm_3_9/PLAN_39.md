@@ -39,6 +39,12 @@ Null for each: the threshold is missed. Thresholds are decision criteria, not ta
 - Final: one frozen ours39 vs ours38b vs ours36 on LOCKED39 (seed 0), each once; reported whatever the result.
 - Privileged diagnostics (oracle route ranking) are labelled as such and never selected as ours39.
 
+## 5b. Freeze rule for ours39 (written 2026-11-14 04:27 CET, before any variant result on DEV39)
+- Each single-change variant (hyb39_top99, hyb39_sig10, hyb39_gopt, hyb39_m39) is compared with ours38b_s on the same 180 DEV39 trials (paired).
+- A change is kept if its overall paired difference is ≥ +2 pp (≥ +4 of 180) and no task stratum (face, yaw, reposition) loses more than 5 pp. If both H1 variants qualify, the one with the larger overall gain is kept (they act on the same stage).
+- ours39 = ours38b_s plus every kept change; if two or more changes are kept, the combination is run once on DEV39 and replaces a single change only if it is not worse than the best single kept change; if no change is kept, ours39 = the variant with the largest positive overall difference, or ours38b_s itself when none is positive (reported as a null result).
+- LOCKED39 is then run once for ours39, ours38b_s and ours36 (seed 0); H4 is judged there. No further change after LOCKED39 is touched.
+
 ## 6. Videos (diagnosis)
 3 × 3 mosaic of ours39 (six seen-split panels, three test-split panels, 2/3 successes then 1/3 failures, distinct counted episodes); 2 × 3 overview (clean / contact-annotated); same-trial comparisons ours36 / ours38b / ours39; grasp gallery (each tool's G39 grasps, chosen grasp marked); same trial under different randomized physics; learned vs simulated route choice at the same state (D2-style); failure clips by failure class. 1.0×, native resolution, white separators, sidebar with goal/current orientation; copies in interesting_results/309.
 
