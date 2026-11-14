@@ -99,6 +99,7 @@ def build():
         if pre == "5.7":
             add(site36.cvideo(pg, "cmp39_d3", "Learned vs simulated route ranking (D3, diagnosis). The same development face-change trial per row with the frozen configuration's learned route ranking (left) and with every route candidate executed in the simulator and ranked by its measured outcome (right, PRIVILEGED, not deployable). First all 8 trials where only the oracle succeeds, then the 1 where only the learned ranking succeeds, then 3 where both fail."))
     add(block(RM, "6.", 2, own=True))
+    add(block(RM, "6a.", 3, own=True))
     if (RES / "eval" / "locked39_s1").exists():
         add("<h3>Seed-1 replication on LOCKED39 (PLAN §5h, written before any seed-1 job)</h3>" + key_table("locked39_s1", final3) + (block(RM, "6b.", 3, own=True) if "## 6b." in RM else '<p class="muted">Running; counts are partial and marked so.</p>'))
     if RP:

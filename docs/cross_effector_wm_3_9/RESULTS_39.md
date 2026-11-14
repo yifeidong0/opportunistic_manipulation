@@ -196,6 +196,21 @@ Failure classes (failed trials 91 / 110 / 111 for ours39 / ours38b_s / ours36): 
 
 Cost: median wall time per trial 45 s (ours39), 47 s (ours38b_s), 32 s (ours36); median time to success 106 / 126 / 84 ticks (10 Hz). Mean planning time per decision 1.29 s (ours39), 1.03 s (ours38b_s), 0.44 s (ours36).
 
+## 6a. Mechanism check: does the capability gap predict where the optimized grasp helps? (EXPLORATORY, post hoc; no new runs; scripts/v39/capgain39.py → results/phase_3_9/analysis/capgain39.json)
+Per trial, gap = capability of the tool's chosen grasp − capability of the trial's drawn grasp (both from GRASP_OPT_39.json, measured on training-object states before any evaluation). Pairs: ours38b_s (drawn grasp) vs the same controller with the chosen grasp (hyb39_gopt on DEV39, ours39 on LOCKED39 seed 0). The bins were chosen at analysis time, after the LOCKED39 result, so this is exploratory evidence about the mechanism, not a pre-registered test.
+
+| capability gap | DEV39: n, drawn → chosen, wins / losses | LOCKED39: n, drawn → chosen, wins / losses | both sets: wins / losses, p (exact McNemar) |
+|---|---|---|---|
+| 0 (chosen = drawn grasp) | 17, 9 → 9, 0 / 0 | 33, 18 → 18, 0 / 0 | 0 / 0 |
+| 0–0.05 | 46, 30 → 32, 4 / 2 | 73, 54 → 58, 7 / 3 | 11 / 5, p 0.21 |
+| 0.05–0.10 | 59, 38 → 38, 5 / 5 | 107, 74 → 75, 7 / 6 | 12 / 11, p 1.0 |
+| 0.10–0.20 | 27, 15 → 21, 7 / 1 | 77, 59 → 62, 7 / 4 | 14 / 5, p 0.064 |
+| ≥ 0.20 | 31, 17 → 25, 8 / 0 | 51, 26 → 37, 13 / 2 | **21 / 2, p < 0.001** |
+
+Rank correlation between the gap and the paired outcome change (−1 / 0 / +1) over trials whose grasp differs: DEV39 ρ = +0.23 (163 trials, p 0.003), LOCKED39 ρ = +0.12 (308, p 0.040), both +0.16 (471, p < 0.001).
+
+Reading: (1) Where the chosen grasp equals the drawn one, the two controllers have identical outcomes on every trial (same seed), so the grasp is the only difference between them. (2) The gain concentrates where the training-object capability score says the drawn grasp is much worse: 82 trials with a gap ≥ 0.20 carry 21 of the 58 wins and 2 of the 23 losses. Gaps under 0.10 (285 trials) are a wash (23 / 16). So the offline capability score transfers to closed-loop success on new objects, starts and physics, but only as a coarse signal: it separates clearly bad grasps from good ones, not good grasps from each other. Face-change goals gain little from the grasp change (§6); whether the capability score under-represents face-change progress was not tested.
+
 ## 6b. Seed-1 replication of LOCKED39 (PARTIAL 97 / 341 trials with all three controllers at 13:01; PLAN §5h; results/phase_3_9/eval/locked39_s1/<ctrl>; scripts/v39/pool39.py)
 | set | n | ours39 | ours38b_s | ours36 | ours39 vs ours38b_s | ours39 vs ours36 |
 |---|---|---|---|---|---|---|
