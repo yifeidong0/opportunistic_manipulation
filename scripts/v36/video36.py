@@ -142,6 +142,10 @@ class Episode36:
                  (expo, (150, 190, 255) if "test" in expo else (160, 160, 160), f2)]
         if r.get("cond"):
             lines.append((f"condition: {COND.get(r['cond'], r['cond'])}", (255, 205, 120), f2))
+        if r.get("object_collision") == "decomp":                                          # simulated object geometry (records before 2026-11-14: one convex hull)
+            lines.append(("object collision: convex pieces", (160, 160, 160), f2))
+        elif r.get("asset") and r.get("tool") is not None:
+            lines.append(("object collision: one convex hull (pre-fix)", (255, 170, 120), f2))
         if r.get("phys"):                                                                   # Phase 3.9 randomized physics (simulated values; the controller sees nominal ones)
             ph = r["phys"]; o = ph["obj"]; g = CAT["grasps"].get(r.get("grasp_id"), {})
             lines.append((f"{g.get('family', '')} · {o['mass']:.2f} kg · x{o['scale']:.2f}", (200, 180, 230), f2))

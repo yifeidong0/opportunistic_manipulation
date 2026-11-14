@@ -3,7 +3,8 @@ scripts/v39/video39.py (job files from mosaic36 are rewritten to video39). Recor
   compare <name> <set> <ctrl...>   same trial per row; rows where the LAST controller succeeds and the first fails first, then the reverse, then the rest (hash order)
   mosaic <name> <ctrl> <set...>    3 x 3: panels 1-6 training-split object and tool, 7-9 test-split object or tool; per panel 2/3 successes then 1/3 failures
   overview <name> <ctrl> <set...>  2 x 3: reorientation / reposition / repose; top clean, bottom contact-annotated, same episode
-  probe <name> <ctrl>              physics probe: one row per base trial, columns light / nominal / heavy physics (set drprobe)"""
+  probe <name> <ctrl>              physics probe: one row per base trial, columns light / nominal / heavy physics (set drprobe)
+  geom <name> <ctrl>               same DEV39 trial per row with one convex hull per object vs the convex decomposition (RESULTS §7)"""
 import hashlib, json, sys
 from pathlib import Path
 
@@ -55,6 +56,27 @@ def compare(name, st, ctrls, max_slots=36):
     write(name, dict(title="compare", style="slimforce", cols=len(ctrls), columns=[dict(title=METHOD.get(c, c), set=st, ctrl=c) for c in ctrls],
                      rows=[[dict(set=st, ctrl=c, id=tid, rec=rec_path(st, c, tid), label=P.lab(r, f"{c}: ")) for c, r in zip(ctrls, R_)] for tid, R_ in rows[:N]],
                      rule=f"same {st} trial (same start, goal, randomized physics; grasp as each controller uses it) per row under {' / '.join(ctrls)}; first the {n1} trials where {ctrls[-1]} succeeds and {ctrls[0]} fails, then the {n2} reverse, then the rest (hash order); {len(rows)} common valid trials, {N} shown"))
+
+
+def geom(name, ctrl, max_slots=12, max_fill=0.75):
+    """Same DEV39 trial per row with one convex hull per object (set dev39, records of §5) and with the convex decomposition (set
+    dev39_decomp, RESULTS §7), strongly concave objects only (hull fill < max_fill); rows whose outcome differs first (decomposition succeeds
+    first, then the reverse), then the rest, hash order."""
+    fill = {r["asset"]: r["hull_fill"] for r in json.load(open("results/object_decomp/audit.json"))["rows"]}; rows = []
+    for tid in ids_of("dev39"):
+        if fill.get(MAN[tid]["asset"], 1.0) >= max_fill:
+            continue
+        R_ = [json.load(open(p)) if Path(p).exists() else None for p in (rec_path("dev39", ctrl, tid), rec_path("dev39_decomp", ctrl, tid))]
+        if all(P.valid(r) for r in R_):
+            rows.append((tid, R_))
+    h = lambda t: hashlib.sha256((t + ":39geom").encode()).hexdigest()
+    rows.sort(key=lambda x: (0 if (x[1][1]["success"] and not x[1][0]["success"]) else 1 if (x[1][0]["success"] and not x[1][1]["success"]) else 2, h(x[0]))); N = min(len(rows), max_slots); assert N >= 1
+    n1 = sum(1 for _, R_ in rows if R_[1]["success"] and not R_[0]["success"]); n2 = sum(1 for _, R_ in rows if R_[0]["success"] and not R_[1]["success"])
+    tags = ("one convex hull (pre-fix): ", "convex pieces: ")
+    write(name, dict(title="compare", style="slimforce", cols=2, columns=[dict(title=f"{METHOD.get(ctrl, ctrl)} — object collision: one convex hull (all runs before 2026-11-14)", set="dev39", ctrl=ctrl),
+                                                                           dict(title=f"{METHOD.get(ctrl, ctrl)} — object collision: convex decomposition (fixed)", set="dev39_decomp", ctrl=ctrl)],
+                     rows=[[dict(set=s_, ctrl=ctrl, id=tid, rec=rec_path(s_, ctrl, tid), label=P.lab(r, tg)) for s_, r, tg in zip(("dev39", "dev39_decomp"), R_, tags)] for tid, R_ in rows[:N]],
+                     rule=f"{ctrl}; same DEV39 trial per row (same start, goal, randomized physics, grasp, seed 0) with the object colliding as one convex hull (left) and as its convex decomposition (right); strongly concave objects only (decomposition fills < {max_fill} of the hull); first the {n1} trials that succeed only with the decomposition, then the {n2} that succeed only with the hull, then the rest (hash order); {len(rows)} qualifying trials, {N} shown"))
 
 
 def mosaic(name, ctrl, sets, target_s=420.0):
@@ -120,6 +142,8 @@ if __name__ == "__main__":
         compare(name, sys.argv[3], sys.argv[4:])
     elif cmd == "mosaic":
         mosaic(name, sys.argv[3], sys.argv[4:])
+    elif cmd == "geom":
+        geom(name, sys.argv[3])
     elif cmd == "overview":
         overview(name, sys.argv[3], sys.argv[4:])
     else:
