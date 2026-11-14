@@ -5,8 +5,8 @@
 |---|---|---|
 | instructions received | 2026-11-14 ≈ 00:30 CET | CLAUDE_INSTRUCTIONS_39.md; "at least 11 hours" |
 | active work start | 2026-11-14 00:31 CET (planning overlapped with the end of Phase 3.8) | |
-| active work so far | 4.2 h (07:13; queue waits not counted) | counted only while working; queue waits not counted |
-| wall-clock since start | 6.8 h (07:13) | queue runs continuously (10 CPU workers) |
+| active work so far | 5.0 h (09:05; queue waits not counted) | counted only while working; queue waits not counted |
+| wall-clock since start | 8.6 h (09:05) | queue runs continuously (10 CPU workers) |
 | minimum (11 h) reached | no | the queued work (DEV39 variants, sweeps, LOCKED39 three controllers) runs past 11 h wall-clock |
 
 ## Entries
@@ -46,3 +46,8 @@
 - 06:34 H3: hyb39_m39 111 / 180 vs 109 (p 0.85) → not kept; fewer objects lost (11 vs 21) (RESULTS §5.3).
 - 06:49 q39_vid finished: grasp sheets with tiles, cmp39_top99 (17 slots), probe39 (8 slots), cmp39_gopt (32 slots); concatenation job p39v_concat1 launched 07:13.
 - 07:10 hyb39_t99g (top99 + optimized grasp) 118 / 180 < hyb39_gopt 125 → by §5b / §5d ours39 is built on hyb39_gopt (RESULTS §5.5). PLAN §5e written before any sweep result was read: sweeps re-based on hyb39_gopt (hyb39_go_*). q39_main4 and the ten running hyb39_tg_edge3 units stopped (systemctl --user stop per unit); 55 hyb39_tg_edge3 records left on disk unread; jobs/q39_main.txt rewritten (go sweeps before ours36 DEV39 and the LOCKED39 baselines); q39_main5 launched 07:12.
+## 2026-11-14 07:15–09:05 — D3 launched, sweeps, freeze, LOCKED39 started
+- 07:15 diagnostic D3 (PLAN §5f; hyb39_gopt_orc, oracle route ranking, PRIVILEGED) on the 56 DEV39 face trials: q39_diag, 1 worker, 2 trials per job.
+- Sweeps on hyb39_gopt (RESULTS §5.5): edge3 123 (07:57), re5 124 (08:34), ch120 125 (09:02) vs 125 → none kept. Correction: the "chunk" route-ending label also counts routes ended by success or the episode budget; only 17 of 333 routes reached the 80-tick cap (RESULTS §5.1, PLAN §5g).
+- 09:03 **freeze: ours39 = hyb39_gopt** (scripts/v39/freeze39.py; identical config, `frozen_from` recorded; no LOCKED39 record read before). q39_main5 stopped; jobs/q39_main.txt reordered (LOCKED39 ours38b_s → ours39 → ours36, then the remaining ours36 DEV39 jobs); q39_main6 launched.
+- Incident 09:04–09:06: the reordered queue did not adopt 7 ours36 DEV39 units that q39_main5 had just started (their jobs moved to the end of the file), so 18 CPU workers ran for ≈ 2 min (limit 11). Stopped those 7 units (systemctl --user stop per unit); they rerun at the end; no finished record lost (ours36 DEV39 99 / 180 at that time).

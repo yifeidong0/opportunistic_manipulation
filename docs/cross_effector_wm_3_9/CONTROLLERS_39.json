@@ -283,5 +283,30 @@
   },
   "desc": "PRIVILEGED DIAGNOSTIC D3 (not deployable, never eligible as ours39; PLAN \u00a75f): hyb39_gopt with the route ranking replaced by simulator rollout of every proposal in the same route pool from the saved state (true randomized physics), same executor and gate margin (sigma = 0). Upper bound on what better route ranking alone could add on the 56 DEV39 face-change trials.",
   "grasp_policy": "opt39"
+ },
+ "ours39": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80
+  },
+  "desc": "FROZEN Phase 3.9 controller (PLAN_39 \u00a75e): identical to hyb39_gopt. No sweep setting on hyb39_gopt was kept and the combination with every-candidate route scoring was worse (RESULTS_39 \u00a75.5). Original description of hyb39_gopt: Phase 3.9 H2: ours38b_s with each tool's grasp chosen by repertoire capability (GRASP_OPT_39.json; simulated route-pool progress on shared training-object states) instead of the trial's drawn G39 grasp; everything else unchanged.",
+  "grasp_policy": "opt39",
+  "short": "Phase 3.8 hybrid + capability-optimized grasp",
+  "frozen_from": "hyb39_gopt"
  }
 }

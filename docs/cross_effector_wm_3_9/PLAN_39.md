@@ -71,6 +71,10 @@ Null for each: the threshold is missed. Thresholds are decision criteria, not ta
 - hyb39_gopt_orc = hyb39_gopt with routes ranked by simulator rollout of every candidate from the saved state (PRIVILEGED: true randomized physics; Phase 3.8 D1 recipe). Run on the 56 DEV39 face-change trials (FACE39_dev_ids.txt) on the spare 11th worker; paired with hyb39_gopt on the same trials.
 - Reading rule: if the oracle adds ≥ 6 of 56 face successes (Phase 3.8 D1 added 16 of 121 ≈ 13 %), ranking remains a bottleneck worth a learned-ranker phase; if it adds < 3, the face-change limit lies in proposal coverage, gate admission or execution, not ranking. Never selected as ours39; reported as an upper-bound diagnostic.
 
+## 5g. Freeze record and a correction (written 2026-11-14 09:03 CET)
+- Sweeps on hyb39_gopt: edge 123, re5 124, ch120 125 vs 125 → none kept → ours39 = hyb39_gopt (frozen in CONTROLLERS_39.json before any LOCKED39 record was read).
+- Correction to §5c: "78 of 333 executed routes were cut by the cap" was a misreading; the "chunk" label also counts routes ended by success (51) or the episode budget (10); 17 reached the cap. The sweep was run as registered; its null result is consistent with the corrected count.
+
 ## 6. Videos (diagnosis)
 3 × 3 mosaic of ours39 (six seen-split panels, three test-split panels, 2/3 successes then 1/3 failures, distinct counted episodes); 2 × 3 overview (clean / contact-annotated); same-trial comparisons ours36 / ours38b / ours39; grasp gallery (each tool's G39 grasps, chosen grasp marked); same trial under different randomized physics; learned vs simulated route choice at the same state (D2-style); failure clips by failure class. 1.0×, native resolution, white separators, sidebar with goal/current orientation; copies in interesting_results/309.
 
