@@ -1,6 +1,6 @@
 # Phase 3.9 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-14 05:28 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-14 05:55 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL39 (FINAL, MANIFEST_39_full.json, scripts/v39/manifest39.py)
 521 fresh trials (36 cells × 15 draws, salt :39; 19 thin-upright goals removed before any outcome). DEV39 = 180 (5 per cell by sha256(id + ":39dev")); LOCKED39 = 341, untouched. DEV39 marginals: fixtures none 60 / low_wall 45 / low_step 37 / low_block 28 / low_rail 10; heights 0 mm 60 / 2 mm 33 / 5 mm 36 / 8 mm 31 / 10 mm 20; strata reorientation/yaw 31, reorientation/face 29, repose/yaw 33, repose/face 27, reposition 60; 36 objects, 20 tools, 118 distinct grasps (G39-new 124 trials, CATALOG_35 40, reference 16). Randomized physics (min / median / max over DEV39): object mass 0.01 / 0.18 / 3.22 kg; density 152 / 412 / ≈ 1,000 kg/m³; scale, frictions as drawn (PLAN §2 ranges).
@@ -83,4 +83,7 @@ Failure classes under hyb39_top99: object pushed out of reach (`cube_lost`, xy >
 ### 5.4 ours36 reference — PENDING (queued after hyb39_m39)
 ### 5.5 Sweep stage on hyb39_top99 (PLAN §5c, registered before any sweep result) — PENDING
 hyb39_t99_edge3 (edge risk weight 3.0), hyb39_t99_re5 (routes every 5 ticks), hyb39_t99_ch120 (route chunk cap 120); each paired with hyb39_top99.
+### 5.6 Physics probe (FINAL, diagnosis only; hyb39_top99; MANIFEST_39_drprobe.json, results/phase_3_9/eval/drprobe)
+8 DEV39 trials (2 face, 2 yaw, 2 reposition, 2 face with a fixture; hash-chosen) re-run with start, goal, grasp and object scale fixed under three physics settings: light / slippery (density 150, friction object 0.35, table 0.40, tool 0.40, fixture 0.35), nominal (Phase 3.8 values, density 300, all 0.60), heavy / grippy (density 1,000; 0.90 / 0.80 / 0.90 / 0.90). Successes: light 5 / 8, nominal 5 / 8, heavy 4 / 8. Three trials change outcome across settings: a reposition trial succeeds only light (0.50 kg; fails at 0.99 and 3.3 kg), a face-change trial with a wall loses the object when light (0.39 kg) and succeeds nominal and heavy, a yaw trial fails only heavy (2.0 kg). Five trials have the same outcome in all three settings. The planner's random stream is keyed by trial id and so also differs between settings; with 8 trials this is a qualitative check (video probe39), not a sensitivity estimate. The paired physics bins in §5.1 (90 vs 90 trials) are the quantitative check.
+
 ## 6. LOCKED39 final comparison — PENDING (fixed baselines ours38b_s and ours36 are queued after the sweeps to keep workers busy; their records are not read until ours39 is frozen)
