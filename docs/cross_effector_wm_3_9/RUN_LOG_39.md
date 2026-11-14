@@ -5,8 +5,8 @@
 |---|---|---|
 | instructions received | 2026-11-14 ≈ 00:30 CET | CLAUDE_INSTRUCTIONS_39.md; "at least 11 hours" |
 | active work start | 2026-11-14 00:31 CET (planning overlapped with the end of Phase 3.8) | |
-| active work so far | 5.0 h (09:05; queue waits not counted) | counted only while working; queue waits not counted |
-| wall-clock since start | 8.6 h (09:05) | queue runs continuously (10 CPU workers) |
+| active work so far | 5.6 h (10:21; queue waits not counted) | counted only while working; queue waits not counted |
+| wall-clock since start | 9.9 h (10:21) | queue runs continuously (10 CPU workers) |
 | minimum (11 h) reached | no | the queued work (DEV39 variants, sweeps, LOCKED39 three controllers) runs past 11 h wall-clock |
 
 ## Entries
@@ -51,3 +51,7 @@
 - Sweeps on hyb39_gopt (RESULTS §5.5): edge3 123 (07:57), re5 124 (08:34), ch120 125 (09:02) vs 125 → none kept. Correction: the "chunk" route-ending label also counts routes ended by success or the episode budget; only 17 of 333 routes reached the 80-tick cap (RESULTS §5.1, PLAN §5g).
 - 09:03 **freeze: ours39 = hyb39_gopt** (scripts/v39/freeze39.py; identical config, `frozen_from` recorded; no LOCKED39 record read before). q39_main5 stopped; jobs/q39_main.txt reordered (LOCKED39 ours39 → ours38b_s → ours36, then the remaining ours36 DEV39 jobs); q39_main6 launched.
 - Incident 09:04–09:06: the reordered queue did not adopt 7 ours36 DEV39 units that q39_main5 had just started (their jobs moved to the end of the file), so 18 CPU workers ran for ≈ 2 min (limit 11). Stopped those 7 units (systemctl --user stop per unit); they rerun at the end; no finished record lost (ours36 DEV39 99 / 180 at that time).
+## 2026-11-14 09:06–10:21 — LOCKED39 ours39 done; D3 done; ours39 videos
+- 09:5x LOCKED39 ours39 complete (341 / 341; ≈ 50 min with 10 workers); ours38b_s started.
+- 09:55 ours39 mosaic (mos39: 9 panels × 10 episodes, 7 successes then 3 failures per panel, from ours39's LOCKED39 records only) and overview (ov39) planned; 96 render jobs in jobs/q39_vid.txt; q39_vid2 gated on the D3 unit (--global-prefix).
+- 10:20 D3 complete: oracle ranking 22 vs 15 of 56 face trials (8 / 1, p 0.039), all of the gain in fixture scenes (RESULTS §5.7).

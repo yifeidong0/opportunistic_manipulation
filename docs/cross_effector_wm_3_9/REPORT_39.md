@@ -50,13 +50,14 @@ Question: can the Phase 3.8 hybrid be made measurably better under randomized ob
   - Single seed on DEV39.
   - 0 or 1 fixture; the thin-upright rule removed 19 of 540 drawn goals.
   - Object and tool assets were used in earlier phases (no unseen-category claim). Starts, goals, physics and most grasps are new.
+- **Ranking gap (D3, privileged).** With oracle route ranking, face-change successes are 22 vs 15 of 56. The learned ranking rejects fixture-assisted face changes that would work.
 - **Physics probe.** 8 trials under light, nominal and heavy physics give 5 / 5 / 4 successes. This is a qualitative check, not a sensitivity estimate.
 
 ## 4. Next steps (to be finalized with the LOCKED39 result)
 1. If the grasp gain holds on LOCKED39, make grasp choice part of the method:
    - learn a capability predictor from tool geometry, so new tools need no simulator rollouts;
    - test grasp choice per task family and per fixture, instead of per tool.
-2. Face-change goals: diagnose gate admission (why routes are not adopted in 21 of 37 failed face trials) with the route oracle on DEV39 states, as in Phase 3.8 D1.
+2. Face-change goals: route ranking still matters. Ranking the same candidates by simulated outcome (D3, privileged) raises face-change successes from 15 to 22 of 56 (p 0.039), entirely in fixture scenes. So a learned route ranker trained on simulator-labelled candidate sets from randomized play states, which PLAN §4 prepared but did not run, is the next ranking experiment. Even the oracle fails 34 of 56 face trials (24 time out), so proposal coverage for tip-over moves also needs work.
 3. Object loss in repose goals: a workspace-aware anchor objective (the edge-risk sweep tests the simplest version).
 
 ## 5. Status
