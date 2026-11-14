@@ -1,4 +1,4 @@
-# Phase 3.9 artifact index (updated 2026-11-14 12:25 CET)
+# Phase 3.9 artifact index (updated 2026-11-14 16:46 CET)
 
 Phase 3.9 = tuning the Phase 3.8 hybrid under randomized object / tool / fixture physics and a 233-grasp bank; frozen ours39 = ours38b + capability-optimized grasp. Authoritative documents: docs/cross_effector_wm_3_9/ (PLAN, METHOD, RESULTS, REPORT, RUN_LOG, HANDOFF). Page builder: scripts/v39/site39.py → results/phase_3_9/artifact/.
 
@@ -14,6 +14,9 @@ All videos: 1.0× simulation speed (checked against the manifests' slot ticks), 
 | videos/probe39/compare.mp4 | "Benchmark and domain randomization": physics probe (light / nominal / heavy) | results/phase_3_9/videos/probe39/ (MANIFEST_39_drprobe.json) | 302.8 s, 2670 × 480 | 8 DEV39 trials × 3 physics draws; diagnosis only |
 | videos/cmp39_d3/compare.mp4 | RESULTS §5.7 (D3): learned vs PRIVILEGED simulated-outcome route ranking on DEV39 face-change trials | results/phase_3_9/videos/cmp39_d3/ | 714.1 s, 1780 × 480 | all 8 only-oracle successes, the 1 only-learned success, 3 of 32 both-fail (hash order sha256(id:39d3)); re-rendered 12:23 with a readable name for the oracle column |
 | videos/fail39/compare.mp4 | REPORT §3 "Failures and limits": ours39 failure gallery on LOCKED39 | results/phase_3_9/videos/fail39/ | 242.0 s, 2670 × 480 | columns = object pushed out of reach / face-change timeout / yaw-position timeout; first 4 of each class in sha256(id:39fail) order; different trials per cell |
+| videos/geom39/compare.mp4 (+ compare.json, compare_manifest.json, plan.json) | not yet on the page (geometry erratum, RESULTS §7; added 2026-11-14 16:46) | results/phase_3_9/videos/geom39/ (plans39 geom → mosaic36 → video39 → stack36) | 571.4 s, 1780 × 480, 12 rows | hyb39_gopt (ours39's configuration) on the same DEV39 trial with the object colliding as one convex hull (left, pre-fix records replayed with textured objects) and as its convex decomposition (right); strongly concave objects only (fill < 0.75); the 2 decomposition-only successes, the 4 hull-only successes, then 6 more (hash order sha256(id:39geom)) of 57 qualifying trials. Sidebar goal / now views drawn from the textured scan (ScanThumb) |
 | grasp_sheets/sheet_<tool>.jpg | "Grasp bank and grasp optimization" | results/phase_3_9/figures/grasps/ (scripts/v39/graspfig39.py) | 20 sheets | every G39 grasp of one tool rendered in the gripper; the chosen (highest-capability) grasp is framed |
 
 Artifact URL and version: https://claude.ai/artifact/4BD7q2GJXd5Q5CtnEHaSGH — version 5 (version id 1794664415-8430), published 2026-11-14 14:54 CET in five uploads (64 MB per-publish limit); 65 asset files + page, identical to results/phase_3_9/artifact/files.json.
+
+Note (2026-11-14 16:46): the published page's videos (all rows above except geom39) were rendered before the geometry fix: objects collided as one convex hull and, being scaled, were drawn as that hull in flat orange, with hull thumbnails in the sidebar. See docs/cross_effector_wm_3_9/RESULTS_39.md §7.

@@ -1,6 +1,6 @@
 # Phase 3.9 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-14 16:34 CET (final; §7 geometry erratum added after closing). Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-14 16:47 CET (final; §7 geometry erratum added after closing). Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL39 (FINAL, MANIFEST_39_full.json, scripts/v39/manifest39.py)
 521 fresh trials (36 cells × 15 draws, salt :39; 19 thin-upright goals removed before any outcome). DEV39 = 180 (5 per cell by sha256(id + ":39dev")); LOCKED39 = 341, untouched. DEV39 marginals: fixtures none 60 / low_wall 45 / low_step 37 / low_block 28 / low_rail 10; heights 0 mm 60 / 2 mm 33 / 5 mm 36 / 8 mm 31 / 10 mm 20; strata reorientation/yaw 31, reorientation/face 29, repose/yaw 33, repose/face 27, reposition 60; 36 objects, 20 tools, 118 distinct grasps (G39-new 124 trials, CATALOG_35 40, reference 16). Randomized physics (min / median / max over DEV39): object mass 0.01 / 0.18 / 3.22 kg; density 152 / 412 / ≈ 1,000 kg/m³; scale, frictions as drawn (PLAN §2 ranges).
@@ -287,4 +287,6 @@ Grasp gain (hyb39_gopt vs ours38b_s, same geometry, wins / losses):
 How much the geometry moves single outcomes: 22 / 180 (12 %) trials change outcome for hyb39_gopt and 28 / 180 (16 %) for ours38b_s, with no net direction. For scale, re-running the same controller with another seed on LOCKED39 (hull) changes 41 / 341 (12 %, ours39), 46 / 341 (13 %, ours38b_s) and 40 / 341 (12 %, ours36) outcomes. Failure classes, hull → decomposition: hyb39_gopt object lost 12 → 16, timeout 40 → 38, force limit 0 → 1, workspace stop 2 → 2, start-state collision 1 → 0; ours38b_s object lost 21 → 15, timeout 48 → 50, workspace stop 1 → 2, start-state collision 1 → 2.
 
 Reading and limits. On DEV39 the Phase 3.9 totals and the grasp gain hold under the corrected geometry. The gain on strongly concave objects was small under the hull (5 / 2) and reverses under the decomposition (2 / 4); with 58 trials neither is distinguishable from zero. Limits: one seed; DEV39 only, which is previously evaluated (it selected ours39's configuration); LOCKED39 was not re-run under the decomposition; the models were trained on hull physics and the planner still models the object as its hull, so this measures the evaluated controllers' sensitivity to the simulator geometry, not what a pipeline built on the corrected geometry would reach.
+
+Video: results/phase_3_9/videos/geom39/compare.mp4 (571 s at 1.0×; 12 DEV39 trials of strongly concave objects, hyb39_gopt, same trial per row with the hull (left) and the decomposition (right): the 2 decomposition-only successes, the 4 hull-only successes, then 6 more in hash order). Curated rows, not a rate.
 
