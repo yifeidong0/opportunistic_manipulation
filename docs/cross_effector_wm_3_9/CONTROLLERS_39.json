@@ -43,5 +43,28 @@
    "chunk": 80
   },
   "desc": "Phase 3.9 H1 variant (D2: the uncertainty threshold blocks the oracle-best candidate in 176 of 364 decisive plans): ours38b_s with the gate's L2 member-spread threshold 1.0 instead of 0.6; shortlist and margin unchanged."
+ },
+ "hyb39_gopt": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80
+  },
+  "desc": "Phase 3.9 H2: ours38b_s with each tool's grasp chosen by repertoire capability (GRASP_OPT_39.json; simulated route-pool progress on shared training-object states) instead of the trial's drawn G39 grasp; everything else unchanged.",
+  "grasp_policy": "opt39"
  }
 }
