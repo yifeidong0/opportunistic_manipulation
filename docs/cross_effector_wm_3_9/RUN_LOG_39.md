@@ -81,4 +81,7 @@
 - 15:10 user: videos show every object as one flat-coloured hull; objects should be textured, and collision should be a convex decomposition, not one hull. Audit: confirmed for collision since 2026-10-29 (cube_scene hull; GSO collision.ply written as the scan's hull by audit_assets.py) and for the Phase 3.9 renders (scaled objects drawn as the orange hull). Tools unaffected.
 - 15:12–15:25 objdecomp.py; CoACD on 29 GSO objects (q_decomp, 10 workers; three figures OOM at 4 GB, redone at 8–10 GB); YCB pieces from ManiSkill's collision.ply. Audit: 12 / 36 objects fill < 0.75 of their hull (181 / 521 FULL39 trials). Tests 5 / 5 pass. SAPIEN's multi-convex loader segfaulted on two figures → one file per piece.
 - 15:25 q_geom39 launched with the pre-fix loader, stopped within a minute (1 record removed), relaunched as q_geom39b (15:26; 120 jobs, 10 workers) with the per-piece loader.
-
+## 2026-11-14 15:27–16:35 — geometry sensitivity on DEV39
+- 15:26–16:32 q_geom39b (10 workers): DEV39 with the convex decomposition for hyb39_gopt and ours38b_s, 360 / 360 records, all tagged object_collision = decomp.
+- 16:32 geomcmp39.py: hyb39_gopt 123 vs 125 (hull), ours38b_s 111 vs 109; grasp gain 19 / 7 (p 0.029) vs 24 / 8 (p 0.007) under the hull; strongly concave objects 2 / 4 vs 5 / 2. RESULTS §7, REPORT §3, HANDOFF updated.
+- 16:34 q_geomvid (4 workers): geom39 comparison video, 12 DEV39 trials of strongly concave objects (2 decomposition-only successes, 4 hull-only, 6 others), 571 s at 1.0×. No other bdex unit.

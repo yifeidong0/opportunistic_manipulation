@@ -1,5 +1,5 @@
 """Phase 3.9 renderer wrapper: scripts/v36/video36.py (grid / concat) with the FULL39 and TRAIN39 trials, CATALOG_39 and the Phase 3.9 method
-names registered. Objects are rendered from each record's randomized physics (scaled hull; dr39.sim_spec).
+names registered. Objects are rendered from each record's randomized physics (dr39.sim_spec): the textured scan at the simulated scale, collision as recorded (object_collision; one hull before 2026-11-14).
   PYTHONPATH=src python scripts/v39/video39.py grid --spec <spec.json> --out <out.mp4> --only <k>"""
 import argparse, importlib.util, json, os, sys
 from pathlib import Path

@@ -1,6 +1,6 @@
 # Phase 3.9 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-14 14:48 CET (final). Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-14 16:34 CET (final; §7 geometry erratum added after closing). Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL39 (FINAL, MANIFEST_39_full.json, scripts/v39/manifest39.py)
 521 fresh trials (36 cells × 15 draws, salt :39; 19 thin-upright goals removed before any outcome). DEV39 = 180 (5 per cell by sha256(id + ":39dev")); LOCKED39 = 341, untouched. DEV39 marginals: fixtures none 60 / low_wall 45 / low_step 37 / low_block 28 / low_rail 10; heights 0 mm 60 / 2 mm 33 / 5 mm 36 / 8 mm 31 / 10 mm 20; strata reorientation/yaw 31, reorientation/face 29, repose/yaw 33, repose/face 27, reposition 60; 36 objects, 20 tools, 118 distinct grasps (G39-new 124 trials, CATALOG_35 40, reference 16). Randomized physics (min / median / max over DEV39): object mass 0.01 / 0.18 / 3.22 kg; density 152 / 412 / ≈ 1,000 kg/m³; scale, frictions as drawn (PLAN §2 ranges).
@@ -262,5 +262,29 @@ How much the hull differs from the object (36 benchmark objects of Phases 3.5–
 
 **Fix (commits 1212f2d9, f6b4aad6).** `src/opportunistic_play/objdecomp.py`: YCB objects use ManiSkill's decomposed collision.ply; Google Scanned Objects are decomposed with CoACD (threshold 0.04, ≤ 32 pieces, seed 0), cached once per object with sha256 in results/object_decomp/<asset>. `cube_scene` (`object_collision`, default "decomp"; "hull" or OPLAY_OBJ_COLLISION=hull reproduces every earlier record): one convex shape per piece, mass at the trial's value, centre of mass and inertia of the pieces, the textured scan scaled like the simulated object. Every new record carries `object_collision`. Tests: tests/test_objdecomp.py (a downward ray reaches inside the pot only with the decomposition; mass, centre of mass and inertia scale correctly; pieces and scan share one frame and extent). Planner side unchanged: the planners' object model (resting faces, signed distance) remains the hull; resting faces on a flat table are exactly the hull's, the signed distance is conservative near cavities.
 
-**Sensitivity (running, 15:27).** DEV39 (180 trials) with the convex decomposition for hyb39_gopt (= ours39's configuration) and ours38b_s, same trials, seed 0 (results/phase_3_9/eval/dev39_decomp/<ctrl>), paired with the hull records of §5. PENDING.
+**Sensitivity (FINAL, 16:32; scripts/v39/geomcmp39.py → results/phase_3_9/analysis/geomcmp39.json).** On DEV39 the corrected geometry leaves both controllers' success counts and the grasp gain essentially unchanged. Setup: DEV39 (180 trials, seed 0) re-run with the convex decomposition for hyb39_gopt (= ours39's configuration) and ours38b_s, paired trial by trial with the hull records of §5 (results/phase_3_9/eval/dev39_decomp/<ctrl>; queue q_geom39b, commit f6b4aad6; all 360 records carry `object_collision` = "decomp"). Nothing else changed: play data, world models, outcome models and the planners' hull object model are the ones built under hull physics (no retraining).
+
+| controller | trials | hull | decomposition | decomp-only / hull-only successes | exact McNemar p |
+|---|---|---|---|---|---|
+| hyb39_gopt (ours39's configuration) | all 180 | 125 | 123 | 10 / 12 | 0.83 |
+| | strongly concave objects (fill < 0.75), 58 | 40 | 38 | 2 / 4 | 0.69 |
+| | other objects, 122 | 85 | 85 | 8 / 8 | 1 |
+| ours38b_s (Phase 3.8 baseline) | all 180 | 109 | 111 | 15 / 13 | 0.85 |
+| | strongly concave objects, 58 | 37 | 40 | 5 / 2 | 0.45 |
+| | other objects, 122 | 72 | 71 | 10 / 11 | 1 |
+
+Grasp gain (hyb39_gopt vs ours38b_s, same geometry, wins / losses):
+
+| trials | under the hull | under the decomposition |
+|---|---|---|
+| all 180 | 125 vs 109, 24 / 8, p 0.007 | 123 vs 111, 19 / 7, p 0.029 |
+| strongly concave objects, 58 | 40 vs 37, 5 / 2, p 0.45 | 38 vs 40, 2 / 4, p 0.69 |
+| other objects, 122 | 85 vs 72, 19 / 6, p 0.015 | 85 vs 71, 17 / 3, p 0.003 |
+| face-change goals, 56 | 15 vs 10, 8 / 3, p 0.23 | 13 vs 11, 5 / 3, p 0.73 |
+| yaw goals, 64 | 50 vs 43, 12 / 5, p 0.14 | 50 vs 46, 8 / 4, p 0.39 |
+| reposition, 60 | 60 vs 56, 4 / 0, p 0.13 | 60 vs 54, 6 / 0, p 0.031 |
+
+How much the geometry moves single outcomes: 22 / 180 (12 %) trials change outcome for hyb39_gopt and 28 / 180 (16 %) for ours38b_s, with no net direction. For scale, re-running the same controller with another seed on LOCKED39 (hull) changes 41 / 341 (12 %, ours39), 46 / 341 (13 %, ours38b_s) and 40 / 341 (12 %, ours36) outcomes. Failure classes, hull → decomposition: hyb39_gopt object lost 12 → 16, timeout 40 → 38, force limit 0 → 1, workspace stop 2 → 2, start-state collision 1 → 0; ours38b_s object lost 21 → 15, timeout 48 → 50, workspace stop 1 → 2, start-state collision 1 → 2.
+
+Reading and limits. On DEV39 the Phase 3.9 totals and the grasp gain hold under the corrected geometry. The gain on strongly concave objects was small under the hull (5 / 2) and reverses under the decomposition (2 / 4); with 58 trials neither is distinguishable from zero. Limits: one seed; DEV39 only, which is previously evaluated (it selected ours39's configuration); LOCKED39 was not re-run under the decomposition; the models were trained on hull physics and the planner still models the object as its hull, so this measures the evaluated controllers' sensitivity to the simulator geometry, not what a pipeline built on the corrected geometry would reach.
 
