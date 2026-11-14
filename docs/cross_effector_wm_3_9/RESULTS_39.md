@@ -153,4 +153,34 @@ hyb39_gopt_orc = hyb39_gopt with every route candidate executed in the simulator
 
 Under the oracle, routes run in 36 of 56 trials (learned: 28) and take 37.1 % of ticks (learned: 13.3 %); objects lost 9 (10). Remaining oracle failures: 24 time out, 9 objects lost, 1 start collision. **Reading (rule written before the run: ≥ 6 extra successes ⇒ ranking remains a bottleneck): ranking remains a bottleneck after grasp optimization and under randomized physics**, with a smaller gap than in Phase 3.8 D1 (+7 of 56 here vs +16 of 121), and the whole gain is in fixture scenes: the oracle finds fixture-assisted face changes that the learned ranking rejects. Even with oracle ranking, 34 of 56 face trials fail, so proposal coverage or execution limits the rest.
 
-## 6. LOCKED39 final comparison — PENDING (fixed baselines ours38b_s and ours36 are queued after the sweeps to keep workers busy; their records are not read until ours39 is frozen)
+## 6. LOCKED39 final comparison (FINAL, 341 / 341 per controller; seed 0; results/phase_3_9/eval/locked39/<ctrl>; paired exact McNemar; results/phase_3_9/analysis/cmp_<baseline>_ours39_locked39.json)
+LOCKED39 was not read for any decision before ours39 was frozen (09:03, PLAN §5g). The three controllers ran on the same 341 trials: same starts, goals, randomized physics and fixture. ours38b_s and ours36 hold the trial's drawn grasp; ours39 holds its tool's capability-optimized grasp (part of the method, §2b). The two grasps coincide in 33 trials (18 successes for both ours38b_s and ours39 there).
+
+| stratum | n | ours36 | ours38b_s | **ours39** | ours39 vs ours38b_s: wins / losses, p | ours39 vs ours36: wins / losses, p |
+|---|---|---|---|---|---|---|
+| **all** | 341 | 230 (67.4 %) | 231 (67.7 %) | **250 (73.3 %)** | **+19: 34 / 15, p 0.009** | **+20: 37 / 17, p 0.009** |
+| starts valid under both controllers (pair with ours38b_s / pair with ours36) | 302 / 300 | 200 of 300 | 205 of 302 | 224 of 302 / 221 of 300 | +19: 30 / 11, p 0.004 | +21: 33 / 12, p 0.002 |
+| reorientation / face change | 43 | 17 | 19 | 19 | 3 / 3, p 1.0 | 4 / 2, p 0.69 |
+| reorientation / yaw | 65 | 56 | 58 | 60 | 4 / 2, p 0.69 | 6 / 2, p 0.29 |
+| repose / face change | 50 | 8 | 6 | 9 | 7 / 4, p 0.55 | 5 / 4, p 1.0 |
+| repose / yaw | 63 | 40 | 37 | 45 | 12 / 4, p 0.077 | 13 / 8, p 0.38 |
+| reposition | 120 | 109 | 111 | 117 | 8 / 2, p 0.11 | 9 / 1, p 0.021 |
+| no fixture | 111 | 79 | 74 | 83 | 13 / 4, p 0.049 | 11 / 7, p 0.48 |
+| fixture wall / step / block / rail | 84 / 86 / 45 / 15 | 57 / 58 / 26 / 10 | 61 / 57 / 28 / 11 | 64 / 61 / 30 / 12 | – | – |
+| fixture 10 mm | 47 | 18 | 21 | 20 | 2 / 3, p 1.0 | 2 / 0, p 0.50 |
+| training-split object / test-split object | 175 / 166 | 114 / 116 | 114 / 117 | 122 / 128 | 14 / 6, 20 / 9 | 19 / 11, 18 / 6 |
+| training-split tool / test-split tool | 169 / 172 | 118 / 112 | 117 / 114 | 133 / 117 | 21 / 5 (p 0.002), 13 / 10 (p 0.68) | 22 / 7 (p 0.008), 15 / 10 (p 0.42) |
+| drawn grasp new G39 / CATALOG_35 / reference | 226 / 78 / 37 | 156 / 49 / 25 | 158 / 49 / 24 | 169 / 55 / 26 | – | – |
+| drawn grasp family A-handle / A-head / T-handle / T-head / T-mid | 94 / 66 / 66 / 70 / 45 | 64 / 42 / 50 / 45 / 29 | 65 / 41 / 49 / 46 / 30 | 72 / 46 / 49 / 51 / 32 | – | – |
+| object mass ≥ / < median | 171 / 170 | 113 / 117 | 115 / 116 | 126 / 124 | 17 / 6 (p 0.035), 17 / 9 | 21 / 8 (p 0.024), 16 / 9 |
+| object friction < / ≥ 0.6 | 147 / 194 | 97 / 133 | 99 / 132 | 111 / 139 | 18 / 6 (p 0.023), 16 / 9 | 18 / 4 (p 0.004), 19 / 13 |
+
+(The "wins / losses" columns count trials that only ours39 / only the baseline solves. Valid-under-both: the eval210 start-validity rule flags 32–33 starts per controller, because the arm and tool settle differently per grasp and controller; flagged trials keep their measured outcome in the "all" row.)
+
+**H4 as pre-registered (frozen ours39 ≥ +5 pp over both ours38b and ours36 on LOCKED39, paired): met.** +5.6 pp over ours38b_s and +5.9 pp over ours36, both p 0.009 (exact McNemar, two-sided). On starts valid under both controllers the gains are +6.3 pp (p 0.004) and +7.0 pp (p 0.002). The DEV39 gain of the grasp change (+8.9 pp over ours38b_s on 180) shrinks to +5.6 pp on the untouched set, as expected after selecting among ≥ 7 configurations on DEV39.
+
+Where the gain comes from: yaw goals (repose / yaw +8 and +5) and reposition (+6 and +8); face-change goals stay level (28 of 93 vs 25 and 25). The gain is concentrated on training-split tools (+16 vs ours38b_s, p 0.002); on test-split tools it is +3 (p 0.68). The tools' optimized grasps were chosen on training objects only (§2b), but each tool's grasp is chosen for that tool, so a held-out tool is not "unseen" for grasp choice; the smaller test-tool gain is a measured pattern without a verified cause. The gain appears in every drawn grasp family except T-handle (49 → 49 vs ours38b_s), the family that most optimized grasps belong to (144 of 341 ours39 trials hold a T-handle grasp).
+
+Failure classes (failed trials 91 / 110 / 111 for ours39 / ours38b_s / ours36): no goal by the 600-tick budget 70 / 94 / 89; object pushed out of reach (`cube_lost`) 19 / 16 / 21; workspace stop 1 / 0 / 1; force limit 1 / 0 / 0. Unlike on DEV39 (21 → 12), the optimized grasp does not reduce lost objects on LOCKED39 (16 → 19); 16 of ours39's 19 losses are in face-change goals (repose / face 10, reorientation / face 6). Three-way agreement: all three succeed in 199 trials and all fail in 66; ours39 alone succeeds in 20, ours39 alone fails in 7.
+
+Cost: median wall time per trial 45 s (ours39), 47 s (ours38b_s), 32 s (ours36); median time to success 106 / 126 / 84 ticks (10 Hz). Mean planning time per decision 1.29 s (ours39), 1.03 s (ours38b_s), 0.44 s (ours36).

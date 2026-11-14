@@ -75,6 +75,12 @@ Null for each: the threshold is missed. Thresholds are decision criteria, not ta
 - Sweeps on hyb39_gopt: edge 123, re5 124, ch120 125 vs 125 → none kept → ours39 = hyb39_gopt (frozen in CONTROLLERS_39.json before any LOCKED39 record was read).
 - Correction to §5c: "78 of 333 executed routes were cut by the cap" was a misreading; the "chunk" label also counts routes ended by success (51) or the episode budget (10); 17 reached the cap. The sweep was run as registered; its null result is consistent with the corrected count.
 
+## 5h. Seed-1 replication of LOCKED39 (written 2026-11-14 11:59 CET, after the seed-0 H4 result, before any seed-1 job started)
+- Why: H4 is met on seed 0 (+19 / 341 vs ours38b_s, +20 vs ours36, both p 0.009), but in Phase 3.8 a seed-0 gap of 12 / 360 between two controllers (p 0.021) vanished on seed 1. The controllers are stochastic (CEM sampling, route proposals); the seed changes their random streams and the settle reset seed, not the trial's start, goal, physics or grasp.
+- What: ours39, ours38b_s and ours36 on the same 341 LOCKED39 trials with --seed 1 (records results/phase_3_9/eval/locked39_s1/<ctrl>), jobs interleaved across controllers so partial counts stay paired. No controller, threshold or trial changes; nothing is tuned on it.
+- Reading rule: the H4 verdict stays the seed-0 verdict as pre-registered. Seed 1 is reported separately and pooled over both seeds (paired by trial-seed, exact McNemar on the 682 pairs). H4 is called *replicated* if the pooled gain is ≥ +5 pp over both baselines and the seed-1 gain over each baseline is positive; otherwise the report states that the seed-0 margin did not replicate.
+- If seed 1 is incomplete when the phase is closed, its partial count (n of 341 per controller, paired subset only) is reported as PARTIAL.
+
 ## 6. Videos (diagnosis)
 3 × 3 mosaic of ours39 (six seen-split panels, three test-split panels, 2/3 successes then 1/3 failures, distinct counted episodes); 2 × 3 overview (clean / contact-annotated); same-trial comparisons ours36 / ours38b / ours39; grasp gallery (each tool's G39 grasps, chosen grasp marked); same trial under different randomized physics; learned vs simulated route choice at the same state (D2-style); failure clips by failure class. 1.0×, native resolution, white separators, sidebar with goal/current orientation; copies in interesting_results/309.
 
