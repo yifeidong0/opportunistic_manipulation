@@ -89,7 +89,7 @@ class Episode36:
         if t.get("q_goal_xyzw") and t.get("p_goal_xy"):
             from opportunistic_play.objects import ObjectModel
             o = ObjectModel.from_spec(spec_); Rg = R.from_quat(t["q_goal_xyzw"]); z = -Rg.apply(np.asarray(o.hull.vertices))[:, 2].min() + 0.0006; gh = [dict(q_xyzw=t["q_goal_xyzw"], p=[*t["goal_origin_xy"], z], color=[0.15, 0.9, 0.4, 1.0], emission=[0.1, 0.6, 0.25, 1.0])]
-        mk = [dict(xy=t["p_goal_xy"])] if t.get("p_goal_xy") else None; kw = dict(render=True, render_size=(v.VW, v.VH), cam=self.cam, object_spec=spec_, fixtures=fx, markers=mk, ghosts=gh)
+        mk = [dict(xy=t["p_goal_xy"])] if t.get("p_goal_xy") else None; kw = dict(render=True, render_size=(v.VW, v.VH), cam=self.cam, object_spec=spec_, fixtures=fx, markers=mk, ghosts=gh, object_collision=r.get("object_collision", "hull"))   # records before 2026-11-14 carry no field: they were simulated with one hull
         if self.bare:
             from opportunistic_play.phase36.bare36 import make_bare_env
             self.env = make_bare_env(**kw)
