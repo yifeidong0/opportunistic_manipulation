@@ -1,6 +1,6 @@
 # Phase 3.8 — Handoff (read first after a context loss or model switch)
 
-Updated: 2026-11-14 00:30 CET. Status: **all planned runs FINAL; no unit running. Two-seed result: ours36 / hyb38 / ours38b_s within noise (RESULTS §5.12). Diagnostic D1: privileged route ranking inside the hybrid solves 48 vs 32 of 121 face trials (p 0.002) — the learned route ranking is the bottleneck (RESULTS §5.14). Main page republished (v6, 00:30).**
+Updated: 2026-11-14 01:35 CET. Status: **Phase 3.8 CLOSED (D1 §5.14 and D2 §5.15 final). Continuation is Phase 3.9: read docs/cross_effector_wm_3_9/HANDOFF_39.md. Main page v6 lacks §5.15 (republish when idle).**
 
 ## State
 - Results (development third, 360 trials): RESULTS §5.9 (hierarchy 214, flat 210, seed 0), §5.10b (hyb38 231 = promoted ours38), §5.10c (hyb38_w36 229), §5.11c (ours38b_s 243, ours38b_all_s 239), §5.12 seed 1 (ours36 236, hyb38 237, ours38b_s 243; pooled differences ≤ 2.5 pp, none significant), §5.13 route attribution (exploratory), §5.14 D1 (pre-registered, FINAL).

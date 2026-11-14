@@ -5,11 +5,11 @@
 |---|---|---|
 | instructions received | 2026-11-12 21:12 CET | docs/cross_effector_wm_3_8/CLAUDE_INSTRUCTIONS_38.md + METHODOLOGY_AND_VALIDATION_38.md |
 | active work start | 2026-11-12 21:15 CET | session running unattended (user instruction 21:0x: "execute next phase auto 20 hours") |
-| active orchestration/experiment time | 19.7 h by 00:30 (summed per ledger entry since 21:15; excluded: the idle 17:19–17:47, the queue waits 20:47–22:30, 23:05–23:51 and 23:56–00:27, and the earlier queue waits excluded in the entries) | counted only while the session is working (waits on queues not counted) |
+| active orchestration/experiment time | 19.9 h by 01:35 (closed; 00:33–01:32 counted in the Phase 3.9 ledger; summed per ledger entry since 21:15; excluded: the idle 17:19–17:47, the queue waits 20:47–22:30, 23:05–23:51 and 23:56–00:27, and the earlier queue waits excluded in the entries) | counted only while the session is working (waits on queues not counted) |
 | CPU-worker hours | ≈ 145 (seed-1 replicate ≈ 21 worker-h so far; play 51 incl. Ep2 18; dev evaluations ≈ 56 incl. three 360-trial expansions; probes, oracle, factorial 5; renders 9) | sum over guarded workers, from unit logs |
 | GPU-hours | 8.5 (… + L1 fullEp2 60 min, L2 fullEp2 20 min; local-feature L1 running) |
 | suspension / idle | 0.0 h | laptop suspend, detected by clock jumps |
-| minimum active effort (20 h) reached | no (19.7 h at 00:30; the follow-up diagnostic D2 continues) | |
+| minimum active effort (20 h) reached | no — 19.9 h when the user redirected the work to Phase 3.9 (instruction ≈ 00:30: run Phase 3.9 after this phase ends) | |
 
 ## Runtime and model (instructions §0, "coding-model fallback")
 - Session model: claude-fable-5-1 ("Fable 5.1"), effort medium (set by the user with /effort before the phase started; ~/.claude/settings.json: model "fable", modelSettings fable effort medium, claude-opus-5-5 effort xhigh). Claude Code 2.1.318.
@@ -137,4 +137,8 @@
 - 00:27 q38_orc2 drained (121 / 121; ≈ 5.6 worker-h). Pre-registered rule (≥ +10) met: +16. Valid-under-both check +12 (p 0.012). Pivot/seat routes executed 140 vs 50; present in 36 / 48 face successes (ours38b_s 6 / 32). No sign of state-restore disturbance (drift before first contact 7 vs 10).
 - REPORT answer 11, closure (v), limitations (two seeds), next step (2) rewritten; page headline text; main page republished 00:30 as v6 (html only; file listing verified: 43 files). No unit ran during publishing.
 - Decision: keep D1 as the located bottleneck. Next: D2 — log learned and simulated scores of the same candidates at the same states to find which ranking stage (L2 shortlist, L1 re-ranking, gate) drops the decisive pivots.
+## 2026-11-14 01:35 — D2 FINAL (RESULTS §5.15); Phase 3.8 closed
+- 00:33 D2 launched (q38_orclog, 10 workers, pre-registered in PLAN_38.md); 01:32 drained (121 / 121). Loss stages over 364 decisive plans: shortlist 176, gate 98, L1 misrank 38, recovered 52. Offline replay (d2_sweep) and a learned recalibration check (no gain) recorded as exploratory.
+- User instruction (≈ 00:30): run Phase 3.9 after this phase (docs/cross_effector_wm_3_9). Phase 3.8 closes here; its D2 decision (L1 over all candidates; spread threshold second) is tested in Phase 3.9 on the fresh randomized benchmark.
+- Main page (v6) does not yet show §5.15; it is republished with the Phase 3.9 page when no unit runs.
 
