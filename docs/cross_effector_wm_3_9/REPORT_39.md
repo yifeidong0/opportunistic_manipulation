@@ -1,6 +1,6 @@
 # Phase 3.9 — Report: tuning the Phase 3.8 hybrid under randomized physics and many grasps
 
-Status: running (draft written 2026-11-14 07:20 CET; development results final, sweeps and the untouched-test comparison pending). Numbers: RESULTS_39.md (every count with its denominator). Plan and freeze rules (written before the results they govern): PLAN_39.md §5b–§5e. Ledger: RUN_LOG_39.md.
+Status: running (draft written 2026-11-14 07:15 CET; development results final, sweeps and the untouched-test comparison pending). Numbers: RESULTS_39.md (every count with its denominator). Plan and freeze rules (written before the results they govern): PLAN_39.md §5b–§5e. Ledger: RUN_LOG_39.md.
 
 ## 0. Answer in two minutes
 **Setting.** An xArm7 holds one of 20 everyday tools rigidly and must push, pivot or re-pose a free object on a table with no fixture or one fixture 2–10 mm tall. New in this phase: every trial draws the object's mass (0.01–3.2 kg), size (±15 %) and friction, the table, tool and fixture friction, and one of 233 grasps of its tool.
