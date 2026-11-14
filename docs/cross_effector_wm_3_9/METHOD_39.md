@@ -1,4 +1,4 @@
-# Phase 3.9 — Method as implemented (updated in place; 01:38 CET)
+# Phase 3.9 — Method as implemented (updated in place; 05:32 CET)
 
 ## 1. Task and embodiment (unchanged from Phase 3.8)
 An xArm7 (ManiSkill3 / SAPIEN, 10 Hz control, 500 Hz simulation) holds one of 20 YCB tools rigidly at a gripper–tool transform T_GT (a stiff six-DOF drive from reset; no acquisition, no slip). It pushes, pivots or re-poses a free object on a table with no fixture or one fixture box 2–10 mm tall. Goals: reorientation (yaw or face change, 30° tolerance), reposition (3 cm), repose (both). Success = goal held at rest for three consecutive ticks after first contact, within 600 ticks.
@@ -14,8 +14,12 @@ An xArm7 (ManiSkill3 / SAPIEN, 10 Hz control, 500 Hz simulation) holds one of 20
 | L1 scores all route candidates (no L2 top-2 shortlist) | hyb39_top99 | D2 (RESULTS_38 §5.15): the shortlist drops the good candidates in 176 of 364 decisive plans |
 | gate spread threshold 1.0 instead of 0.6 | hyb39_sig10 | D2: the spread test blocks the oracle-best in 176 decisive plans (138 of them pass the error test) |
 | grasp chosen per tool by repertoire capability | hyb39_gopt | H2: rich grasp bank G39 + optimized grasp (user request) |
-| L1 / L2 retrained on all play + randomized multi-grasp play P39, L1 with fixture yaw | hyb39_m39 (after training) | H3: randomized training data; fixes the training/inference fixture-yaw mismatch |
-The kept changes are combined into ours39 and compared once on LOCKED39.
+| L1 / L2 retrained on all play + randomized multi-grasp play P39, L1 with fixture yaw | hyb39_m39 | H3: randomized training data; fixes the training/inference fixture-yaw mismatch |
+| sweep on hyb39_top99: workspace-edge risk weight 3.0 (anchor and routes) | hyb39_t99_edge3 | object pushed out of reach is the largest failure class (16 / 180 under hyb39_top99) |
+| sweep on hyb39_top99: routes considered every 5 ticks | hyb39_t99_re5 | 21 of 37 failed face-change trials never adopt a route |
+| sweep on hyb39_top99: route chunk cap 120 ticks | hyb39_t99_ch120 | 78 of 333 executed routes are cut by the 80-tick cap |
+
+Status of the changes (RESULTS_39 §5): hyb39_top99 kept (116 vs 109 / 180); hyb39_sig10 not kept (107); the others pending. The kept changes are combined into ours39 by the rule in PLAN_39 §5b–§5c (written before the results it governs) and compared once on LOCKED39 with ours38b_s and ours36. Implementation notes: eval38 takes `n_top` (shortlist size, 99 = all), `sigma_max`, `margin`, `route_every`, `chunk` from the controller's `hybrid` block, `w_edge` from `planner` (routes) and `planner36` overrides for the anchor's MPC36 configuration (Phase 3.9 addition, default empty).
 
 ## 4. Domain randomization (src/opportunistic_play/phase39/dr39.py; identical ranges in play and test)
 Per trial or play scene, from an independent hash stream: object density log-uniform 150–1,000 kg/m³ (mass = density × scaled hull volume), object friction U[0.35, 0.90], isotropic object scale U[0.85, 1.15] (per trial in FULL39; per context in P39), table friction U[0.40, 0.80], tool friction U[0.40, 0.90], fixture friction U[0.35, 0.90]; fixture footprint, offset, turn and height from the Phase 3.6 pools; grasp drawn from the tool's G39 bank. PhysX averages two materials' friction per contact pair.
