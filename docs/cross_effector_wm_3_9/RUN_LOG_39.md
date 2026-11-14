@@ -77,3 +77,8 @@
 - 14:47 pool39.py: valid-under-both per seed (reproduces the seed-0 §6 row) and an exact trial-clustered sign-flip test of the two-seed gain; capgain39.py applied unchanged to seed 1 (seed-0 numbers reproduced).
 - 14:49 RESULTS §6b final: reading rule PLAN §5h → not replicated (two-seed +3.7 pp < +5 pp; seed-1 gain positive over both). REPORT closed; HANDOFF updated. No bdex unit running.
 - 14:54 page published as a new artifact https://claude.ai/artifact/4BD7q2GJXd5Q5CtnEHaSGH (v1–v5 = five uploads: page + 65 files, 245 MB; file list verified); Phase 3.8 page republished (J2KtTQKHiYzZVdW2b545Ve v7, §5.15). interesting_results/309/README.md and ARTIFACT_URLS_39.json record the URL.
+## 2026-11-14 15:10–15:27 — geometry erratum (after closing)
+- 15:10 user: videos show every object as one flat-coloured hull; objects should be textured, and collision should be a convex decomposition, not one hull. Audit: confirmed for collision since 2026-10-29 (cube_scene hull; GSO collision.ply written as the scan's hull by audit_assets.py) and for the Phase 3.9 renders (scaled objects drawn as the orange hull). Tools unaffected.
+- 15:12–15:25 objdecomp.py; CoACD on 29 GSO objects (q_decomp, 10 workers; three figures OOM at 4 GB, redone at 8–10 GB); YCB pieces from ManiSkill's collision.ply. Audit: 12 / 36 objects fill < 0.75 of their hull (181 / 521 FULL39 trials). Tests 5 / 5 pass. SAPIEN's multi-convex loader segfaulted on two figures → one file per piece.
+- 15:25 q_geom39 launched with the pre-fix loader, stopped within a minute (1 record removed), relaunched as q_geom39b (15:26; 120 jobs, 10 workers) with the per-piece loader.
+
