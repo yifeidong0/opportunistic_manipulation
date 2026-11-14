@@ -5,8 +5,8 @@
 |---|---|---|
 | instructions received | 2026-11-14 ≈ 00:30 CET | CLAUDE_INSTRUCTIONS_39.md; "at least 11 hours" |
 | active work start | 2026-11-14 00:31 CET (planning overlapped with the end of Phase 3.8) | |
-| active work so far | 3.5 h (06:06; queue waits not counted) | counted only while working; queue waits not counted |
-| wall-clock since start | 5.6 h (06:06) | queue runs continuously (10 CPU workers) |
+| active work so far | 4.2 h (07:13; queue waits not counted) | counted only while working; queue waits not counted |
+| wall-clock since start | 6.8 h (07:13) | queue runs continuously (10 CPU workers) |
 | minimum (11 h) reached | no | the queued work (DEV39 variants, sweeps, LOCKED39 three controllers) runs past 11 h wall-clock |
 
 ## Entries
@@ -42,3 +42,7 @@
 - 05:55 physics probe (24 trials, hyb39_top99, spare 11th worker) done: light 5 / 8, nominal 5 / 8, heavy 4 / 8 (RESULTS §5.6). Video queue q39_vid (1 worker, gated on the probe unit by --global-prefix p39_drprobe): grasp sheets redrawn with tiles, cmp39_top99 (17 slots) rendering, probe39 (8 slots) queued.
 - 06:03 H2: hyb39_gopt 125 / 180 vs 109 (p 0.007; valid-under-both 109 vs 94 / 157, p 0.008) → kept; H2 met on DEV39 (RESULTS §5.2).
 - 06:05 PLAN §5d (before any sweep job started): combination hyb39_t99g (top99 + optimized grasp) and the three sweeps re-based on it (hyb39_tg_*); the hyb39_t99_* sweep jobs were removed unrun. q39_main3 stopped, jobs/q39_main.txt reordered (m39 → t99g → sweeps → ours36 DEV39 → LOCKED39 baselines), q39_main4 launched; running units adopted, every adopted job's records verified on disk.
+## 2026-11-14 06:06–07:13 — H3, combination, base change
+- 06:34 H3: hyb39_m39 111 / 180 vs 109 (p 0.85) → not kept; fewer objects lost (11 vs 21) (RESULTS §5.3).
+- 06:49 q39_vid finished: grasp sheets with tiles, cmp39_top99 (17 slots), probe39 (8 slots), cmp39_gopt (32 slots); concatenation job p39v_concat1 launched 07:13.
+- 07:10 hyb39_t99g (top99 + optimized grasp) 118 / 180 < hyb39_gopt 125 → by §5b / §5d ours39 is built on hyb39_gopt (RESULTS §5.5). PLAN §5e written before any sweep result was read: sweeps re-based on hyb39_gopt (hyb39_go_*). q39_main4 and the ten running hyb39_tg_edge3 units stopped (systemctl --user stop per unit); 55 hyb39_tg_edge3 records left on disk unread; jobs/q39_main.txt rewritten (go sweeps before ours36 DEV39 and the LOCKED39 baselines); q39_main5 launched 07:12.
