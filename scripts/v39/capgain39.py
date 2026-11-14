@@ -1,6 +1,7 @@
 """Phase 3.9 mechanism check (no new runs): does the capability gap between a tool's chosen grasp and the trial's drawn grasp (GRASP_OPT_39.json
 detail, training-object states only) predict where the optimized grasp changes the outcome? Pairs: ours38b_s (drawn grasp) vs ours39 / hyb39_gopt
-(chosen grasp) on DEV39 and LOCKED39 seed 0, per trial; bins by capability gap; also per drawn-grasp capability.
+(chosen grasp) on DEV39 and LOCKED39 seed 0 ("both" = these two), per trial; bins by capability gap; LOCKED39 seed 1 (locked39_s1) reported
+separately as a check of the post-hoc seed-0 analysis.
   python scripts/v39/capgain39.py [--json results/phase_3_9/analysis/capgain39.json]"""
 import argparse, json, os
 from math import comb
@@ -17,7 +18,7 @@ def mcnemar(w, l):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--json", default=None); x = ap.parse_args(); rows = []
-    for st, ctrl in (("dev39", "hyb39_gopt"), ("locked39", "ours39")):
+    for st, ctrl in (("dev39", "hyb39_gopt"), ("locked39", "ours39"), ("locked39_s1", "ours39")):
         for f in (EV / st / "ours38b_s").glob("*.json"):
             a = json.loads(f.read_text()); g = EV / st / ctrl / f.name
             if not g.exists():
@@ -28,8 +29,8 @@ def main():
             rows.append(dict(set=st, id=a["id"], cap_drawn=CAP[a["grasp_id"]], cap_opt=CAP[b["grasp_id"]], gap=CAP[b["grasp_id"]] - CAP[a["grasp_id"]], same=a["grasp_id"] == b["grasp_id"], a=bool(a["success"]), b=bool(b["success"])))
     out = dict(n=len(rows), bins=[])
     edges = [(-1, 1e-9, "same grasp (gap 0)"), (1e-9, 0.05, "gap 0–0.05"), (0.05, 0.10, "gap 0.05–0.10"), (0.10, 0.20, "gap 0.10–0.20"), (0.20, 9, "gap ≥ 0.20")]
-    for st in ("dev39", "locked39", "both"):
-        R = [r for r in rows if st == "both" or r["set"] == st]
+    for st in ("dev39", "locked39", "both", "locked39_s1"):
+        R = [r for r in rows if (st == "both" and r["set"] != "locked39_s1") or r["set"] == st]
         for lo, hi, name in edges:
             S = [r for r in R if (r["same"] if lo < 0 else (not r["same"] and lo <= r["gap"] < hi))]
             w = sum(r["b"] and not r["a"] for r in S); l = sum(r["a"] and not r["b"] for r in S)
@@ -38,8 +39,8 @@ def main():
     # rank correlation of the gap with the paired outcome change (−1, 0, +1) over trials with different grasps
     import numpy as np
     from scipy.stats import spearmanr
-    for st in ("dev39", "locked39", "both"):
-        R = [r for r in rows if (st == "both" or r["set"] == st) and not r["same"]]
+    for st in ("dev39", "locked39", "both", "locked39_s1"):
+        R = [r for r in rows if ((st == "both" and r["set"] != "locked39_s1") or r["set"] == st) and not r["same"]]
         rho, p = spearmanr([r["gap"] for r in R], [int(r["b"]) - int(r["a"]) for r in R]); out[f"spearman_{st}"] = dict(n=len(R), rho=float(rho), p=float(p))
         print(f"{st:8s} Spearman(gap, outcome change) over {len(R)} trials with different grasps: rho {rho:+.3f}, p {p:.3g}")
     if x.json:

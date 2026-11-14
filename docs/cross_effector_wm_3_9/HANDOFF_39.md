@@ -1,6 +1,6 @@
 # Phase 3.9 — Handoff (read first after a context loss or model switch)
 
-Updated: 2026-11-14 14:01 CET. Status: **results final on seed 0 — H4 MET on LOCKED39: ours39 250 / 341 vs ours38b_s 231 and ours36 230 (+5.6 / +5.9 pp, both p 0.009; RESULTS §6). ours36 DEV39 reference final (123 / 180, above ours38b_s, level with ours39's configuration; RESULTS §5.4). Running: q39_s1c (pre-registered seed-1 replication of LOCKED39, PLAN §5h; 10 workers; 240 / 341 trials with all three controllers at 14:01 (PARTIAL: ours39 164, ours38b_s 157, ours36 158), ≈ 14:45 at the measured rate). All videos assembled and QA'd; page built locally (results/phase_3_9/artifact, 245 MB, 65 files), not yet published; copies in interesting_results/309. Watcher bhjx33dqe runs pool39.py and cmp39.sh locked39_s1 when seed 1 is complete. Disk: 17 GB free.**
+Updated: 2026-11-14 14:49 CET. Status: **closed — all results final. H4 met on seed 0 (LOCKED39: ours39 250 / 341 vs ours38b_s 231 and ours36 230, both p 0.009; RESULTS §6); the pre-registered seed-1 replication did not reach the bar (seed 1: 237 vs 231 / 232; two seeds +3.7 pp over each baseline, p 0.013 / 0.020, trial-clustered p 0.031 / 0.034; RESULTS §6b). ours36 DEV39 reference 123 / 180 (level with ours39's configuration; RESULTS §5.4). No job running. Page: being published (see Next); video copies in interesting_results/309. Disk: 17 GB free.**
 
 ## What exists
 - Instructions: CLAUDE_INSTRUCTIONS_39.md (user, 00:30). Plan: PLAN_39.md (H1–H4 written before any run; §5b freeze rule written before any variant result; §5c sweep stage written before any sweep result). Method: METHOD_39.md. Results: RESULTS_39.md. Ledger: RUN_LOG_39.md.
@@ -15,7 +15,7 @@ Updated: 2026-11-14 14:01 CET. Status: **results final on seed 0 — H4 MET on L
 
 ## Untouched test LOCKED39 (341 trials, seed 0; RESULTS §6) — FINAL
 - ours39 250, ours38b_s 231, ours36 230; paired wins / losses 34 / 15 and 37 / 17 (exact McNemar p 0.009 each); valid under both: +19 (p 0.004), +21 (p 0.002). Gain in yaw goals and reposition; face-change goals level (28 vs 25 / 25 of 93); mostly training-split tools. LOCKED39 is now *previously evaluated*.
-- Seed-1 replication (PLAN §5h, written before any seed-1 job): records results/phase_3_9/eval/locked39_s1/<ctrl>; when complete run `bash scripts/v39/cmp39.sh locked39_s1 ours38b_s ours39` (check cmp38 accepts the set name; else pass the eval dir) and pool both seeds → RESULTS §6b.
+- Seed-1 replication (PLAN §5h, FINAL; RESULTS §6b): ours39 237, ours38b_s 231, ours36 232 of 341; two seeds 487 vs 462 / 462 of 682 (+3.7 pp each) → not replicated at the +5 pp bar; gain holds in reposition goals and training-split tools; face goals and test-split tools level. Analysis: `python scripts/v39/pool39.py --json results/phase_3_9/analysis/pool39_locked39.json` (per seed, pooled, strata, valid-under-both, trial-clustered test); `bash scripts/v39/cmp39.sh locked39_s1 <b> ours39`.
 
 ## Resume (each command skips finished outputs)
 ```
@@ -28,7 +28,7 @@ python scripts/v39/jobs39.py --set dev39|locked39 --ctrls <ctrl> --chunk 3 >> jo
 Evaluation on FULL39: prefix every eval38 command with `OPLAY_MANIFEST=docs/cross_effector_wm_3_9/MANIFEST_39_full.json OPLAY_CATALOG=docs/cross_effector_wm_3_9/CATALOG_39.json`.
 
 ## Next (decision order)
-1. Seed 1 complete → `python scripts/v39/pool39.py --json results/phase_3_9/analysis/pool39_locked39.json`; `bash scripts/v39/cmp39.sh locked39_s1 <ours38b_s|ours36> ours39 results/phase_3_9/analysis/cmp_<b>_ours39_locked39_s1.json` → RESULTS §6b final, reading rule PLAN §5h (replicated iff pooled ≥ +5 pp vs both and seed-1 gain > 0 vs each), REPORT §0 / §1 / §5 → "Status: closed".
-2. Rebuild the page (`scripts/guard/launch.sh v39_site 4G --env opman --wait -- env OMP_NUM_THREADS=1 PYTHONPATH=src python scripts/v39/site39.py`) and publish as a NEW artifact when no bdex unit runs: 245 MB > 64 MB per publish, so publish the page with the first ≤ 64 MB of files, then add the rest in further publishes to the same URL. Fill the URL / version into interesting_results/309/README.md.
-3. Phase 3.8 page: republish with §5.15 (pending since Phase 3.8 close) when idle.
-4. Gate D on LOCKED38 still awaits the user (do not run).
+1. Page: built by `scripts/guard/launch.sh v39_site 4G --env opman --wait -- env OMP_NUM_THREADS=1 PYTHONPATH=src python scripts/v39/site39.py` (results/phase_3_9/artifact; 245 MB of files > 64 MB per publish → page + first batch, then further publishes to the same URL; batches of ≤ 60 MB in files.json order). URL and version: ARTIFACT_URLS_39.json and interesting_results/309/README.md.
+2. Phase 3.8 page: §5.15 added to the builder (a79481f2); republish the html to https://claude.ai/artifact/J2KtTQKHiYzZVdW2b545Ve (assets unchanged).
+3. Gate D on LOCKED38 still awaits the user (do not run).
+4. Next phase candidates (REPORT §4): a capability predictor from tool geometry (no simulator rollouts per new tool); per-family / per-fixture grasp choice; a learned route ranker trained on simulator-labelled candidate sets (face-change goals); a workspace-aware anchor objective for lost objects. Any new generalization claim needs a new untouched set (LOCKED39 is previously evaluated on two seeds).

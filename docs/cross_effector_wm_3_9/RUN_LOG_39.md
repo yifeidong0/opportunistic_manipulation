@@ -5,8 +5,8 @@
 |---|---|---|
 | instructions received | 2026-11-14 ≈ 00:30 CET | CLAUDE_INSTRUCTIONS_39.md; "at least 11 hours" |
 | active work start | 2026-11-14 00:31 CET (planning overlapped with the end of Phase 3.8) | |
-| active work so far | 6.7 h (14:01; queue waits not counted) | counted only while working; queue waits not counted |
-| wall-clock since start | 13.5 h (14:01) | queue runs continuously (10 CPU workers) |
+| active work so far | 7.2 h (14:49; queue waits not counted) | counted only while working; queue waits not counted |
+| wall-clock since start | 14.3 h (14:49) | queue runs continuously (10 CPU workers) |
 | minimum (11 h) reached | yes, wall-clock (11:31) | active work 6.0 h; the queue ran continuously; the seed-1 replication and the final videos run past it |
 
 ## Entries
@@ -70,3 +70,9 @@
 ## 2026-11-14 13:01–14:01 — seed 1 running; exploratory capability-gap analysis
 - 13:02 RESULTS §6a (exploratory, post hoc; scripts/v39/capgain39.py): capability gap between the chosen and the drawn grasp vs paired outcome over DEV39 + LOCKED39; same grasp → identical outcomes; gap ≥ 0.20 → 21 / 2 wins / losses; test-split tools had smaller gaps on LOCKED39.
 - 14:01 seed 1: 240 / 341 trials with all three controllers (ours39 164, ours38b_s 157, ours36 158; RESULTS §6b, PARTIAL). 11 bdex units (q39_s1c + 10 workers). Disk 17 GB free. Nothing else launched.
+## 2026-11-14 14:01–14:49 — seed 1 final; phase closed
+- 14:03 Phase 3.8 page builder: §5.15 (D2) added (a79481f2); page rebuilt (results/phase_3_8/artifact, assets unchanged).
+- 14:10 pool39.py: per-stratum counts (goal type, tool split, fixture) per seed and over both seeds.
+- 14:45 seed 1 complete (q39_s1c finished; 341 / 341 per controller): ours39 237, ours38b_s 231, ours36 232. Watcher ran pool39.py and cmp39.sh locked39_s1 (results/phase_3_9/analysis/pool39_locked39.json, cmp_<b>_ours39_locked39_s1.json).
+- 14:47 pool39.py: valid-under-both per seed (reproduces the seed-0 §6 row) and an exact trial-clustered sign-flip test of the two-seed gain; capgain39.py applied unchanged to seed 1 (seed-0 numbers reproduced).
+- 14:49 RESULTS §6b final: reading rule PLAN §5h → not replicated (two-seed +3.7 pp < +5 pp; seed-1 gain positive over both). REPORT closed; HANDOFF updated. No bdex unit running.

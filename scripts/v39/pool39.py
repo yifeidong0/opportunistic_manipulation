@@ -18,6 +18,18 @@ def mcnemar(w, l):
     return 1.0 if n == 0 else min(1.0, 2 * sum(comb(n, i) for i in range(min(w, l) + 1)) / 2 ** n)
 
 
+def signflip(d):
+    """Exact two-sided sign-flip test of sum(d) over clusters (trials): each nonzero per-trial difference keeps or flips its sign with
+    probability 1/2; returns P(|sum| >= |observed|)."""
+    nz = [abs(v) for v in d if v]; S = abs(sum(d)); dist = {0: 1}
+    for v in nz:
+        nd = {}
+        for k, c in dist.items():
+            nd[k + v] = nd.get(k + v, 0) + c; nd[k - v] = nd.get(k - v, 0) + c
+        dist = nd
+    return sum(c for k, c in dist.items() if abs(k) >= S) / 2 ** len(nz)
+
+
 def load(sd, c):
     out = {}
     for f in (EV / sd / c).glob("*.json"):
@@ -54,6 +66,21 @@ def main():
         for nm, so in out[tag]["strata"].items():
             print(f"  {tag:6s} {nm:17s} n={so['n']:4d}  " + "  ".join(f"{c} {so[c]}" for c in CTRLS) + "  |  " +
                   "  ".join(f"vs {b}: {so[f'vs_{b}']['wins']}/{so[f'vs_{b}']['losses']} p={so[f'vs_{b}']['p']:.3g}" for b in CTRLS[1:]))
+    # starts valid under both controllers (eval210 start-validity flag `invalid_start`; flagged trials keep their outcome in every other count)
+    for sd, tag in (("locked39", "seed0"), ("locked39_s1", "seed1")):
+        R = res[sd]["R"]
+        for bl in CTRLS[1:]:
+            v = [i for i in res[sd]["ids"] if not R["ours39"][i].get("invalid_start") and not R[bl][i].get("invalid_start")]
+            a_, b_ = sum(bool(R["ours39"][i]["success"]) for i in v), sum(bool(R[bl][i]["success"]) for i in v)
+            w = sum(bool(R["ours39"][i]["success"]) and not R[bl][i]["success"] for i in v); l = sum(bool(R[bl][i]["success"]) and not R["ours39"][i]["success"] for i in v)
+            out[tag][f"vs_{bl}"]["valid_both"] = dict(n=len(v), ours39=a_, base=b_, wins=w, losses=l, p=mcnemar(w, l))
+            print(f"{tag} valid under both (ours39, {bl}): n={len(v)}  ours39 {a_}  {bl} {b_}  {w}/{l} p={mcnemar(w, l):.3g}")
+    # trial-clustered check of the pooled gain: (trial, seed) pairs of one trial are not independent
+    for bl in CTRLS[1:]:
+        d = [sum(int(bool(res[sd]["R"]["ours39"][i]["success"])) - int(bool(res[sd]["R"][bl][i]["success"])) for sd in ("locked39", "locked39_s1"))
+             for i in res["locked39"]["ids"] if i in set(res["locked39_s1"]["ids"])]
+        out["pooled"][f"vs_{bl}"]["trial_clustered"] = dict(n_trials=len(d), better=sum(v > 0 for v in d), worse=sum(v < 0 for v in d), p_signflip=signflip(d))
+        print(f"pooled vs {bl}: trial-clustered sign-flip over {len(d)} trials: sum {sum(d):+d}, trials better / worse {sum(v > 0 for v in d)} / {sum(v < 0 for v in d)}, exact p={signflip(d):.3g}")
     # per-controller seed-to-seed change on trials complete in both seeds
     both = [i for i in res["locked39"]["ids"] if i in set(res["locked39_s1"]["ids"])]
     for c in CTRLS:

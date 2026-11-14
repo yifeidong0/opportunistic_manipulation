@@ -1,6 +1,6 @@
 # Phase 3.9 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-14 14:01 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-14 14:48 CET (final). Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL39 (FINAL, MANIFEST_39_full.json, scripts/v39/manifest39.py)
 521 fresh trials (36 cells × 15 draws, salt :39; 19 thin-upright goals removed before any outcome). DEV39 = 180 (5 per cell by sha256(id + ":39dev")); LOCKED39 = 341, untouched. DEV39 marginals: fixtures none 60 / low_wall 45 / low_step 37 / low_block 28 / low_rail 10; heights 0 mm 60 / 2 mm 33 / 5 mm 36 / 8 mm 31 / 10 mm 20; strata reorientation/yaw 31, reorientation/face 29, repose/yaw 33, repose/face 27, reposition 60; 36 objects, 20 tools, 118 distinct grasps (G39-new 124 trials, CATALOG_35 40, reference 16). Randomized physics (min / median / max over DEV39): object mass 0.01 / 0.18 / 3.22 kg; density 152 / 412 / ≈ 1,000 kg/m³; scale, frictions as drawn (PLAN §2 ranges).
@@ -62,7 +62,7 @@ Held-out macro-model table on the Phase 3.8 + P39 segment set (scripts/v38/gateB
 | **39all_s0** | ctx_holdout | same | 25.5 / 68.9 | 3.63 | 0.27 / 0.55 | 0.18 | 21.3 |
 
 Reading: the P39-trained macro model is better than the deployed Phase 3.8 model on both splits (held-out contexts: face-change rotation error 68.9 vs 72.9 deg, regret 21.3 vs 22.1) but level with the Phase 3.8 model trained on all earlier segments; on unseen contexts every model stays far from useful face-change prediction (recall ≤ 0.31). The closed-loop test is hyb39_m39 (§5.3).
-## 5. DEV39 evaluations (PARTIAL; results/phase_3_9/eval/dev39/<ctrl>; seed 0)
+## 5. DEV39 evaluations (FINAL for every reported controller; results/phase_3_9/eval/dev39/<ctrl>; seed 0; hyb39_tg_edge3 was stopped at 55 / 180 and never analysed, §5.5)
 ### 5.0 Baseline ours38b_s (FINAL, 180 / 180)
 109 / 180 = 60.6 % (face-change tasks 10 / 56, yaw 43 / 64, reposition 56 / 60); objects lost 21, invalid starts 19 (pre-registered rule), 1 start collision, 1 workspace stop. By drawn grasp source: reference g0 8 / 16, other CATALOG_35 grasps 26 / 40, new G39 grasps 75 / 124. Heavier half (mass ≥ median) 58 / 90, lighter half 51 / 90. Reference point (not paired, different trials and nominal physics): 243 / 360 = 67.5 % on SMOKE38_DEV, face 32 / 121.
 ### 5.1 H1 ranking variants (FINAL, 180 / 180 each; paired with ours38b_s; exact McNemar; results/phase_3_9/analysis/cmp_ours38b_s_<v>_dev39.json)
@@ -188,7 +188,7 @@ LOCKED39 was not read for any decision before ours39 was frozen (09:03, PLAN §5
 
 (The "wins / losses" columns count trials that only ours39 / only the baseline solves. Valid-under-both: the eval210 start-validity rule flags 32–33 starts per controller, because the arm and tool settle differently per grasp and controller; flagged trials keep their measured outcome in the "all" row.)
 
-**H4 as pre-registered (frozen ours39 ≥ +5 pp over both ours38b and ours36 on LOCKED39, paired): met.** +5.6 pp over ours38b_s and +5.9 pp over ours36, both p 0.009 (exact McNemar, two-sided). On starts valid under both controllers the gains are +6.3 pp (p 0.004) and +7.0 pp (p 0.002). The DEV39 gain of the grasp change (+8.9 pp over ours38b_s on 180) shrinks to +5.6 pp on the untouched set, as expected after selecting among ≥ 7 configurations on DEV39.
+**H4 as pre-registered (frozen ours39 ≥ +5 pp over both ours38b and ours36 on LOCKED39, paired): met on seed 0; the pre-registered seed-1 replication did not reach the bar (two-seed gain +3.7 pp over each baseline, §6b).** +5.6 pp over ours38b_s and +5.9 pp over ours36, both p 0.009 (exact McNemar, two-sided). On starts valid under both controllers the gains are +6.3 pp (p 0.004) and +7.0 pp (p 0.002). The DEV39 gain of the grasp change (+8.9 pp over ours38b_s on 180) shrinks to +5.6 pp on the untouched set, as expected after selecting among ≥ 7 configurations on DEV39.
 
 Where the gain comes from: yaw goals (repose / yaw +8 and +5) and reposition (+6 and +8); face-change goals stay level (28 of 93 vs 25 and 25). The gain is concentrated on training-split tools (+16 vs ours38b_s, p 0.002); on test-split tools it is +3 (p 0.68). The tools' optimized grasps were chosen on training objects only (§2b), but each tool's grasp is chosen for that tool, so a held-out tool is not "unseen" for grasp choice; part of the smaller test-tool gain is explained by smaller capability gaps between drawn and chosen grasps on those LOCKED39 trials (§6a). The gain appears in every drawn grasp family except T-handle (49 → 49 vs ours38b_s), the family that most optimized grasps belong to (144 of 341 ours39 trials hold a T-handle grasp).
 
@@ -213,11 +213,35 @@ Reading: (1) Where the chosen grasp equals the drawn one, the two controllers ha
 
 Tool split: on LOCKED39 the drawn grasps of test-split tools happen to lie closer to the chosen ones (mean gap 0.092 vs 0.124 for training-split tools; gap ≥ 0.20 in 12 vs 39 trials), and the large-gap trials carry 11 / 0 wins / losses on training-split tools vs 2 / 2 on test-split tools. On DEV39 the test-split tools gained as much as the training-split ones (13 / 3 vs 11 / 5). So part of the smaller test-tool gain on LOCKED39 comes from fewer badly drawn grasps there, not necessarily from a tool-generalization deficit; note that every tool's grasp was chosen with training-split objects, whichever split the tool belongs to. So the offline capability score transfers to closed-loop success on new objects, starts and physics, but only as a coarse signal: it separates clearly bad grasps from good ones, not good grasps from each other. Face-change goals gain little from the grasp change (§6); whether the capability score under-represents face-change progress was not tested.
 
-## 6b. Seed-1 replication of LOCKED39 (PARTIAL 240 / 341 trials with all three controllers at 14:01; PLAN §5h; results/phase_3_9/eval/locked39_s1/<ctrl>; scripts/v39/pool39.py)
+## 6b. Seed-1 replication of LOCKED39 (FINAL, 341 / 341 per controller; PLAN §5h, written before any seed-1 job; results/phase_3_9/eval/locked39_s1/<ctrl>; scripts/v39/pool39.py → results/phase_3_9/analysis/pool39_locked39.json; cmp_<baseline>_ours39_locked39_s1.json)
+Seed 1 changes only the controllers' random streams and the simulator reset seed (PLAN §5h). Starts, goals, physics draws, fixtures and drawn grasps are those of seed 0. Nothing was tuned or changed between the seeds.
+
 | set | n | ours39 | ours38b_s | ours36 | ours39 vs ours38b_s | ours39 vs ours36 |
 |---|---|---|---|---|---|---|
-| seed 0 (FINAL, §6) | 341 | 250 | 231 | 230 | +19, 34 / 15, p 0.009 | +20, 37 / 17, p 0.009 |
-| seed 1 (PARTIAL) | 240 | 164 | 157 | 158 | +7, 19 / 12, p 0.28 | +6, 22 / 16, p 0.42 |
-| both seeds (seed 0 FINAL + seed 1 PARTIAL) | 581 | 414 | 388 | 388 | +26, 53 / 27, p 0.005 | +26, 59 / 33, p 0.009 |
+| seed 0 (FINAL, §6) | 341 | 250 | 231 | 230 | +19 (+5.6 pp): 34 / 15, p 0.009 | +20 (+5.9 pp): 37 / 17, p 0.009 |
+| seed 1 (FINAL) | 341 | 237 | 231 | 232 | +6 (+1.8 pp): 26 / 20, p 0.46 | +5 (+1.5 pp): 29 / 24, p 0.58 |
+| seed 1, starts valid under both controllers | 306 / 300 | 217 / 214 | 212 of 306 | 208 of 300 | +5: 22 / 17, p 0.52 | +6: 25 / 19, p 0.45 |
+| **both seeds (682 trial–seed pairs; pre-registered test)** | 682 | **487** | 462 | 462 | **+25 (+3.7 pp): 60 / 35, p 0.013** | **+25 (+3.7 pp): 66 / 41, p 0.020** |
+| both seeds, trial-clustered check (per-trial sum over the two seeds) | 341 trials | – | – | – | trials better / worse 44 / 27, exact sign-flip p 0.031 | 49 / 32, p 0.034 |
 
-Status: running (10 workers, interleaved by trial; ≈ 140 records per controller per hour since 13:01, so complete ≈ 14:45 at that rate). The reading rule (PLAN §5h: replicated iff the two-seed gain is ≥ +5 pp over both baselines and the seed-1 gain over each is > 0) is applied only when seed 1 is complete; the partial rows are not a verdict. On the 240 trials with both seeds, 29 (ours39), 36 (ours38b_s) and 24 (ours36) trials change outcome between seeds. On these 240 trials seed 0 gave ours39 177, ours38b_s 163, ours36 166, so the seed-1 counts so far are 6–13 lower for every controller.
+**Reading rule (PLAN §5h): not replicated.** The two-seed gain is +3.7 pp over each baseline, below the +5 pp bar. The seed-1 gain is positive over both baselines (+6 and +5 of 341) but small and not significant. As pre-registered, the H4 verdict stays the seed-0 verdict (met); the report states that the seed-0 margin did not replicate. The best estimate of ours39's advantage on LOCKED39 is the two-seed +3.7 pp (25 of 682 trial–seed pairs over each baseline), not the seed-0 +5.6 / +5.9 pp. The pre-registered pooled McNemar treats the two seeds of a trial as independent; the trial-clustered sign-flip test does not and gives p 0.031 and 0.034.
+
+Seed-to-seed variation: own counts ours39 250 → 237, ours38b_s 231 → 231, ours36 230 → 232; 41, 46 and 40 of 341 trials change outcome between seeds. Of ours39's 34 seed-0 wins over ours38b_s, 13 are wins again on seed 1 (vs ours36: 12 of 37); 5 trials are losses on both seeds (vs ours36: 4).
+
+| stratum | trials per seed | seed 1: ours39 / ours38b_s / ours36 | seed 1 wins / losses vs ours38b_s; vs ours36 | both seeds: ours39 / ours38b_s / ours36 | both seeds wins / losses (p) vs ours38b_s; vs ours36 |
+|---|---|---|---|---|---|
+| face-change goals | 93 | 22 / 24 / 21 | 5 / 7; 9 / 8 | 50 / 49 / 46 of 186 | 15 / 14 (p 1.0); 18 / 14 (p 0.60) |
+| yaw goals | 128 | 98 / 97 / 102 | 13 / 12; 11 / 15 | 203 / 192 / 198 of 256 | 29 / 18 (p 0.14); 30 / 25 (p 0.59) |
+| reposition | 120 | 117 / 110 / 109 | 8 / 1; 9 / 1 | 234 / 221 / 218 of 240 | **16 / 3 (p 0.004); 18 / 2 (p < 0.001)** |
+| training-split tools | 169 | 125 / 118 / 120 | 16 / 9; 16 / 11 | 258 / 235 / 238 of 338 | **37 / 14 (p 0.002); 38 / 18 (p 0.011)** |
+| test-split tools | 172 | 112 / 113 / 112 | 10 / 11; 13 / 13 | 229 / 227 / 224 of 344 | 23 / 21 (p 0.88); 28 / 23 (p 0.58) |
+| no fixture | 111 | 76 / 73 / 75 | 9 / 6; 8 / 7 | 159 / 147 / 154 of 222 | 22 / 10 (p 0.050); 19 / 14 (p 0.49) |
+| one fixture | 230 | 161 / 158 / 157 | 17 / 14; 21 / 17 | 328 / 315 / 308 of 460 | 38 / 25 (p 0.13); 47 / 27 (p 0.027) |
+
+(Stratum p values: exact McNemar over trial–seed pairs, uncorrected for the 7 strata; descriptive.)
+
+What holds on both seeds: the gain in reposition goals (8 / 1 and 9 / 1 on seed 1 alone) and on training-split tools. What does not: the seed-0 yaw-goal gain (repose / yaw 12 / 4 on seed 0) is absent on seed 1 (13 / 12 over yaw goals vs ours38b_s), and face-change goals are level on both seeds. Test-split tools show no gain on either seed.
+
+Failure classes on seed 1 (failed trials 104 / 110 / 109 for ours39 / ours38b_s / ours36): no goal by the 600-tick budget 76 / 90 / 87; object pushed out of reach 26 / 17 / 22; force limit 2 / 0 / 0; workspace stop 0 / 3 / 0. Over both seeds ours39 times out less than ours38b_s (146 vs 184 of 682) but loses more objects (45 vs 33); 15 of its 26 seed-1 losses are in face-change goals.
+
+Mechanism check on seed 1 (§6a analysis applied unchanged to locked39_s1; scripts/v39/capgain39.py): where the chosen grasp equals the drawn one (33 trials) outcomes are again identical (23 / 23); rank correlation of the capability gap with the paired outcome change ρ = +0.16 (308 trials with different grasps, p 0.004; seed 0: +0.12); gap ≥ 0.20: 11 / 4 wins / losses (p 0.12; seed 0: 13 / 2); gap 0–0.05: 1 / 4; 0.05–0.10: 8 / 9; 0.10–0.20: 6 / 3. The gap still predicts the direction of the change, with a weaker top bin.
