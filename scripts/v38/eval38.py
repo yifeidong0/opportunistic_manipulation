@@ -141,7 +141,7 @@ def run_hyb(t, spec, wm36, wm38, l2, feat, max_actions, seed, out_f):
         settled, n_settle = settle(env, u); m = u.measure(); g = PhysicalToolGeometry(tool, u.tool_info, m["T_GT"], working=(0.0, 0.3)); obj = u.obj if not t.get("phys") else ObjectModel.from_spec(DR.nominal_spec(object_spec(split, t["asset"]), t["phys"])); Rs = wxyz_to_R(m["q"]); com_b = np.asarray(obj.hull.center_mass, float); com = lambda m_: np.asarray(m_["p"], float) + wxyz_to_R(m_["q"]).apply(com_b)
         c0 = com(m); R_goal = R.from_quat(t["q_goal_xyzw"]) if t.get("q_goal_xyzw") is not None else None; p_goal = np.asarray(t["p_goal_xy"], float) if t.get("p_goal_xy") is not None else None
         tol = {k: float(t[k]) for k in ("tol_deg", "tol_m", "tol2_deg", "tol2_m") if t.get(k) is not None}; goal = GoalSpec(p=p_goal, R=R_goal, **tol); eR0, ep0 = goal.errors(c0, Rs); bx = [dict(center=b["center"], half=b["half"], yaw=b.get("yaw", 0.0)) for b in (boxes or [])]
-        rng = np.random.default_rng(int.from_bytes(t["id"].encode(), "little") % (2 ** 31) + seed); s36 = E36.C35["ours36"]
+        rng = np.random.default_rng(int.from_bytes(t["id"].encode(), "little") % (2 ** 31) + seed); s36 = dict(E36.C35["ours36"]); s36["planner"] = dict(s36["planner"], **(spec.get("planner36") or {}))
         wm36.set_object(obj); wm36.ensure_effector(tool); wm36.freeze_rel = True
         if wm38 is not wm36:
             wm38.set_object(obj); wm38.ensure_effector(tool); wm38.freeze_rel = True

@@ -45,6 +45,16 @@ Null for each: the threshold is missed. Thresholds are decision criteria, not ta
 - ours39 = ours38b_s plus every kept change; if two or more changes are kept, the combination is run once on DEV39 and replaces a single change only if it is not worse than the best single kept change; if no change is kept, ours39 = the variant with the largest positive overall difference, or ours38b_s itself when none is positive (reported as a null result).
 - LOCKED39 is then run once for ours39, ours38b_s and ours36 (seed 0); H4 is judged there. No further change after LOCKED39 is touched.
 
+## 5c. Sweep stage on the kept H1 change (written 2026-11-14 05:26 CET, after the H1 results and before any sweep result)
+- H1 outcome that triggered this stage: hyb39_top99 116 / 180 vs ours38b_s 109 (+7; face +4, yaw +3, reposition 0) → kept; hyb39_sig10 107 (−2) → not kept (RESULTS_39 §5.1).
+- Three one-factor settings on top of hyb39_top99, each chosen from a measured failure count under hyb39_top99 (not from outcomes of the setting itself):
+  - hyb39_t99_edge3: workspace-edge risk weight 3.0 instead of 1.0 for the MPC36 anchor and the route risk (object pushed out of reach = largest failure class, 16 / 180; 11 of them while MPC36 acts);
+  - hyb39_t99_re5: routes considered every 5 ticks instead of 10;
+  - hyb39_t99_ch120: route chunk cap 120 ticks instead of 80 (78 of 333 executed routes were cut by the cap).
+- Each is compared paired with hyb39_top99 on the same 180 DEV39 trials; kept under the §5b rule (≥ +4 of 180, no task stratum loses > 5 pp). If several qualify they are combined.
+- Combination run (hyb39_comb): hyb39_top99 + every kept sweep setting + H2 (optimized grasp) if kept + H3 (retrained models) if kept, run once on DEV39. ours39 = hyb39_comb if it is not worse than the best single kept configuration, otherwise that configuration. If nothing beyond hyb39_top99 is kept, ours39 = hyb39_top99 and no combination run is needed.
+- Selection bias: ours39 is picked from ≥ 7 configurations on the same 180 DEV39 trials, so its DEV39 gain is optimistic; LOCKED39 (341 untouched trials) is the only unbiased comparison.
+
 ## 6. Videos (diagnosis)
 3 × 3 mosaic of ours39 (six seen-split panels, three test-split panels, 2/3 successes then 1/3 failures, distinct counted episodes); 2 × 3 overview (clean / contact-annotated); same-trial comparisons ours36 / ours38b / ours39; grasp gallery (each tool's G39 grasps, chosen grasp marked); same trial under different randomized physics; learned vs simulated route choice at the same state (D2-style); failure clips by failure class. 1.0×, native resolution, white separators, sidebar with goal/current orientation; copies in interesting_results/309.
 

@@ -5,8 +5,9 @@
 |---|---|---|
 | instructions received | 2026-11-14 ≈ 00:30 CET | CLAUDE_INSTRUCTIONS_39.md; "at least 11 hours" |
 | active work start | 2026-11-14 00:31 CET (planning overlapped with the end of Phase 3.8) | |
-| active work so far | 2.0 h (03:38; queue waits not counted) | counted only while working; queue waits not counted |
-| minimum (11 h) reached | no | |
+| active work so far | 3.0 h (05:29; queue waits not counted) | counted only while working; queue waits not counted |
+| wall-clock since start | 5.0 h (05:29) | queue runs continuously (10 CPU workers) |
+| minimum (11 h) reached | no | the queued work (DEV39 variants, sweeps, LOCKED39 three controllers) runs past 11 h wall-clock |
 
 ## Entries
 ## 2026-11-14 00:31–00:55 — planning and setup
@@ -29,3 +30,11 @@
 - l1_39 training past step 400 at 4.6 GB GPU (fraction 0.9). DEV39: ours38b_s 72 / 180 at 03:37 (slower than planned: graspcap took ≈ 80 min).
 - Queue reordered: the 60 ours36 DEV39 reference jobs moved behind the H3 jobs (q39_main2 stopped, q39_main3 relaunched; running units adopted), so every variant-vs-ours38b comparison completes first.
 
+## 2026-11-14 03:38–04:27 — baseline and freeze rule
+- p39_after2 (GPU fraction 0.9): l1_39 and l2_39all_s0 trained; 60 hyb39_m39 jobs queued by the watcher. ours38b_s DEV39 complete 04:08 (109 / 180, RESULTS §5.0).
+- 04:27 freeze rule for ours39 written into PLAN §5b and committed (06211987) before any DEV39 variant result.
+## 2026-11-14 05:23–05:29 — H1 results; sweep stage registered
+- H1 (RESULTS §5.1): hyb39_top99 116 / 180 vs 109 (+7, p 0.14; face +4, yaw +3, reposition 0) → kept by §5b; H1 threshold (face +8 pp) narrowly missed. hyb39_sig10 107 (−2) → not kept.
+- Held-out macro table (gateB_39) written to RESULTS §4: P39-trained L2 better than the deployed 3.8 L2, level with the 3.8 all-segment L2.
+- Failure counts under hyb39_top99 (object pushed out of reach 16, routes cut by the chunk cap 78 / 333) → three one-factor sweeps on hyb39_top99 registered in PLAN §5c before they ran: edge risk 3.0, routes every 5 ticks, chunk cap 120. eval38 gained a default-off `planner36` override (anchor planner config) for the edge sweep; smoke trial launched (p39_smoke_edge3).
+- Queue: 180 sweep jobs and 228 LOCKED39 jobs for the fixed baselines (ours38b_s, ours36) appended to jobs/q39_main.txt (the queue re-reads the file). LOCKED39 records are not read until ours39 is frozen.
