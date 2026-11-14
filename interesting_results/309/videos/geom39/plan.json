@@ -1,0 +1,214 @@
+{
+ "title": "compare",
+ "style": "slimforce",
+ "cols": 2,
+ "columns": [
+  {
+   "title": "Variant \u2014 ours38b with each tool's capability-optimized grasp \u2014 object collision: one convex hull (all runs before 2026-11-14)",
+   "set": "dev39",
+   "ctrl": "hyb39_gopt"
+  },
+  {
+   "title": "Variant \u2014 ours38b with each tool's capability-optimized grasp \u2014 object collision: convex decomposition (fixed)",
+   "set": "dev39_decomp",
+   "ctrl": "hyb39_gopt"
+  }
+ ],
+ "rows": [
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trte_ood_rot_05",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trte_ood_rot_05.json",
+    "label": "one hull (pre-fix) \u00b7 baseball :g2 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "dev39_decomp",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trte_ood_rot_05",
+    "rec": "results/phase_3_9/eval/dev39_decomp/hyb39_gopt/c39_trte_ood_rot_05.json",
+    "label": "convex pieces \u00b7 baseball :g2 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trte_ood_pose_03",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trte_ood_pose_03.json",
+    "label": "one hull (pre-fix) \u00b7 scissors :g0 \u00b7 low rail 10 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "dev39_decomp",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trte_ood_pose_03",
+    "rec": "results/phase_3_9/eval/dev39_decomp/hyb39_gopt/c39_trte_ood_pose_03.json",
+    "label": "convex pieces \u00b7 scissors :g0 \u00b7 low rail 10 mm \u00b7 repose face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_ood_pose_13",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tete_ood_pose_13.json",
+    "label": "one hull (pre-fix) \u00b7 scissors :g0 \u00b7 low block 5 mm \u00b7 repose face \u00b7 success"
+   },
+   {
+    "set": "dev39_decomp",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_ood_pose_13",
+    "rec": "results/phase_3_9/eval/dev39_decomp/hyb39_gopt/c39_tete_ood_pose_13.json",
+    "label": "convex pieces \u00b7 scissors :g0 \u00b7 low block 5 mm \u00b7 repose face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trte_none_pose_00",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trte_none_pose_00.json",
+    "label": "one hull (pre-fix) \u00b7 baseball :g2 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "dev39_decomp",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trte_none_pose_00",
+    "rec": "results/phase_3_9/eval/dev39_decomp/hyb39_gopt/c39_trte_none_pose_00.json",
+    "label": "convex pieces \u00b7 baseball :g2 \u00b7 no fixture \u00b7 repose yaw \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tetr_id_rot_09",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tetr_id_rot_09.json",
+    "label": "one hull (pre-fix) \u00b7 adjustable wrench :g0 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 success"
+   },
+   {
+    "set": "dev39_decomp",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tetr_id_rot_09",
+    "rec": "results/phase_3_9/eval/dev39_decomp/hyb39_gopt/c39_tetr_id_rot_09.json",
+    "label": "convex pieces \u00b7 adjustable wrench :g0 \u00b7 low wall 5 mm \u00b7 reorie face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_id_pose_08",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tete_id_pose_08.json",
+    "label": "one hull (pre-fix) \u00b7 large clamp :g3 \u00b7 low wall 2 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "dev39_decomp",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_id_pose_08",
+    "rec": "results/phase_3_9/eval/dev39_decomp/hyb39_gopt/c39_tete_id_pose_08.json",
+    "label": "convex pieces \u00b7 large clamp :g3 \u00b7 low wall 2 mm \u00b7 repose yaw \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trtr_ood_rot_14",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trtr_ood_rot_14.json",
+    "label": "one hull (pre-fix) \u00b7 cups :h6 \u00b7 low wall 8 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "dev39_decomp",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trtr_ood_rot_14",
+    "rec": "results/phase_3_9/eval/dev39_decomp/hyb39_gopt/c39_trtr_ood_rot_14.json",
+    "label": "convex pieces \u00b7 cups :h6 \u00b7 low wall 8 mm \u00b7 reorie yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_none_pose_05",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tete_none_pose_05.json",
+    "label": "one hull (pre-fix) \u00b7 scissors :g0 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "dev39_decomp",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_none_pose_05",
+    "rec": "results/phase_3_9/eval/dev39_decomp/hyb39_gopt/c39_tete_none_pose_05.json",
+    "label": "convex pieces \u00b7 scissors :g0 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_none_rot_07",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tete_none_rot_07.json",
+    "label": "one hull (pre-fix) \u00b7 large clamp :g3 \u00b7 no fixture \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "dev39_decomp",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_none_rot_07",
+    "rec": "results/phase_3_9/eval/dev39_decomp/hyb39_gopt/c39_tete_none_rot_07.json",
+    "label": "convex pieces \u00b7 large clamp :g3 \u00b7 no fixture \u00b7 reorie face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trte_ood_rot_08",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_trte_ood_rot_08.json",
+    "label": "one hull (pre-fix) \u00b7 knife :g0 \u00b7 low wall 2 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "dev39_decomp",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_trte_ood_rot_08",
+    "rec": "results/phase_3_9/eval/dev39_decomp/hyb39_gopt/c39_trte_ood_rot_08.json",
+    "label": "convex pieces \u00b7 knife :g0 \u00b7 low wall 2 mm \u00b7 reorie yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_ood_rot_13",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tete_ood_rot_13.json",
+    "label": "one hull (pre-fix) \u00b7 baseball :g2 \u00b7 low block 5 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "dev39_decomp",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tete_ood_rot_13",
+    "rec": "results/phase_3_9/eval/dev39_decomp/hyb39_gopt/c39_tete_ood_rot_13.json",
+    "label": "convex pieces \u00b7 baseball :g2 \u00b7 low block 5 mm \u00b7 reorie face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "dev39",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tetr_ood_rot_08",
+    "rec": "results/phase_3_9/eval/dev39/hyb39_gopt/c39_tetr_ood_rot_08.json",
+    "label": "one hull (pre-fix) \u00b7 apple :h1 \u00b7 low step 2 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "dev39_decomp",
+    "ctrl": "hyb39_gopt",
+    "id": "c39_tetr_ood_rot_08",
+    "rec": "results/phase_3_9/eval/dev39_decomp/hyb39_gopt/c39_tetr_ood_rot_08.json",
+    "label": "convex pieces \u00b7 apple :h1 \u00b7 low step 2 mm \u00b7 reorie yaw \u00b7 success"
+   }
+  ]
+ ],
+ "rule": "hyb39_gopt; same DEV39 trial per row (same start, goal, randomized physics, grasp, seed 0) with the object colliding as one convex hull (left) and as its convex decomposition (right); strongly concave objects only (decomposition fills < 0.75 of the hull); first the 2 trials that succeed only with the decomposition, then the 4 that succeed only with the hull, then the rest (hash order); 57 qualifying trials, 12 shown",
+ "name": "geom39",
+ "out": "results/phase_3_9/videos/geom39"
+}
