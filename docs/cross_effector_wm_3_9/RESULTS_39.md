@@ -1,6 +1,6 @@
 # Phase 3.9 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-14 06:05 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-14 06:34 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL39 (FINAL, MANIFEST_39_full.json, scripts/v39/manifest39.py)
 521 fresh trials (36 cells × 15 draws, salt :39; 19 thin-upright goals removed before any outcome). DEV39 = 180 (5 per cell by sha256(id + ":39dev")); LOCKED39 = 341, untouched. DEV39 marginals: fixtures none 60 / low_wall 45 / low_step 37 / low_block 28 / low_rail 10; heights 0 mm 60 / 2 mm 33 / 5 mm 36 / 8 mm 31 / 10 mm 20; strata reorientation/yaw 31, reorientation/face 29, repose/yaw 33, repose/face 27, reposition 60; 36 objects, 20 tools, 118 distinct grasps (G39-new 124 trials, CATALOG_35 40, reference 16). Randomized physics (min / median / max over DEV39): object mass 0.01 / 0.18 / 3.22 kg; density 152 / 412 / ≈ 1,000 kg/m³; scale, frictions as drawn (PLAN §2 ranges).
@@ -98,7 +98,19 @@ hyb39_gopt = ours38b_s with each tool held in its capability-optimized grasp (GR
 Objects pushed out of reach fall from 21 to 12 (repose / yaw 8 → 1). Flagged starts (validity rule: not settled, drifted, or within 1.5 tolerances of the goal) are 19 under both; 8 trials change flag because the arm and tool settle differently, hence the valid-under-both row. Fixture rail (10 trials) is the only bin that drops (5 → 4).
 **H2 as pre-registered (≥ +5 pp over the drawn grasp, paired): met on DEV39** (+8.9 pp, p 0.007). Kept by the freeze rule (§5b). The grasp choice used only training-split objects and simulated route-pool progress, no DEV39 or LOCKED39 outcome; one grasp policy was tested, so this DEV39 difference is not inflated by selection among grasp policies.
 
-### 5.3 H3 retrained models (hyb39_m39) — PENDING
+### 5.3 H3 retrained models (FINAL, 180 / 180; paired with ours38b_s; results/phase_3_9/analysis/cmp_ours38b_s_hyb39_m39_dev39.json)
+hyb39_m39 = ours38b_s with the tick model l1_39 (anchor and route imagination) and the macro model l2_39all_s0 (§4), both trained with the randomized multi-grasp play P39; planner, gate and drawn grasp unchanged.
+
+| stratum | n | ours38b_s | hyb39_m39 | wins / losses | p |
+|---|---|---|---|---|---|
+| **all** | 180 | 109 | 111 (+2, +1.1 pp) | 14 / 12 | 0.85 |
+| face-change goals | 56 | 10 | 12 | 6 / 4 | 0.75 |
+| yaw goals | 64 | 43 | 46 | 7 / 4 | 0.55 |
+| reposition | 60 | 56 | 53 (−5.0 pp) | 1 / 4 | 0.38 |
+| starts valid under both | 160 | 95 | 97 | – | – |
+
+Objects pushed out of reach fall from 21 to 11, the route share of ticks rises from 33.9 % to 39.8 % and planning time per decision falls from 1.35 to 1.08 s, but the success count does not move. **H3 as pre-registered (≥ +3 pp): not met.** Not kept (freeze rule: < +4 of 180); reposition loses 5.0 pp, at the stratum limit. Reading: the retrained models predict held-out play better (§4) and lose fewer objects, yet the controller's decisions do not convert that into more successes, as with every model-only change since Phase 3.4.
+
 ### 5.4 ours36 reference — PENDING (queued after the sweeps)
 ### 5.5 Two-change combination and sweeps (PLAN §5c re-based by §5d before any sweep job started) — PENDING
 hyb39_t99g = hyb39_top99 + hyb39_gopt (paired with ours38b_s, hyb39_top99 and hyb39_gopt); sweeps on hyb39_t99g: hyb39_tg_edge3 (edge risk weight 3.0), hyb39_tg_re5 (routes every 5 ticks), hyb39_tg_ch120 (route chunk cap 120), each paired with hyb39_t99g.
