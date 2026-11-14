@@ -1,18 +1,18 @@
 """Paired comparison of two controllers on Phase 3.8 trials: exact McNemar on discordant pairs (binomtest), Wilson intervals, strata = task family /
 stratum, fixture category, height, target split (train/test instances), tool split, cell. Object-loss counts, mean plan time, primitives per trial.
   python scripts/v38/cmp38.py --set dev --a flat38 --b ours38 [--ids-file docs/cross_effector_wm_3_8/PREFIX72_dev_ids.txt] [--json out.json]"""
-import argparse, json
+import argparse, json, os
 from pathlib import Path
 
 import numpy as np
 from scipy.stats import binomtest
 
-D = Path("docs/cross_effector_wm_3_8"); M = json.loads((D / "MANIFEST_38_full.json").read_text()); T = {t["id"]: t for t in M["trials"]}
+D = Path("docs/cross_effector_wm_3_8"); M = json.loads(Path(os.environ.get("OPLAY_MANIFEST", str(D / "MANIFEST_38_full.json"))).read_text()); EV = Path(os.environ.get("OPLAY_EVAL_ROOT", "results/phase_3_8/eval")); T = {t["id"]: t for t in M["trials"]}
 
 
 def load(s, c):
     out = {}
-    for f in (Path("results/phase_3_8/eval") / s / c).glob("*.json"):
+    for f in (EV / s / c).glob("*.json"):
         r = json.loads(f.read_text()); out[r["id"]] = r
     return out
 
@@ -45,6 +45,13 @@ def main():
     for k in ("target", "tool"):
         for v in ("train", "test"):
             strata.append((f"{k} {v}", [i for i in ids if T[i]["cell"][k] == v]))
+    if ids and T[ids[0]].get("phys"):                                                      # Phase 3.9 randomized trials: grasp source and physics bins
+        for v in sorted({T[i]["grasp_split"] for i in ids}):
+            strata.append((f"grasp {v}", [i for i in ids if T[i]["grasp_split"] == v]))
+        mm = float(np.median([T[i]["phys"]["obj"]["mass"] for i in ids]))
+        strata += [("mass >= median", [i for i in ids if T[i]["phys"]["obj"]["mass"] >= mm]), ("mass < median", [i for i in ids if T[i]["phys"]["obj"]["mass"] < mm]),
+                   ("object mu < 0.6", [i for i in ids if T[i]["phys"]["obj"]["mu"] < 0.6]), ("object mu >= 0.6", [i for i in ids if T[i]["phys"]["obj"]["mu"] >= 0.6]),
+                   ("scale < 1", [i for i in ids if T[i]["phys"]["obj"]["scale"] < 1.0]), ("scale >= 1", [i for i in ids if T[i]["phys"]["obj"]["scale"] >= 1.0])]
     rows = [row(n, s, A, B, x.key) for n, s in strata if s]
     print(f"{x.a} ({len(A)}) vs {x.b} ({len(B)}), common {len(ids)}, key {x.key}")
     for r in rows:
