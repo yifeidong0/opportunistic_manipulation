@@ -125,3 +125,18 @@ def parts_mass_properties(parts_path: str, scale, mass: float):
         Ip = np.asarray(p.moment_inertia) * rho                                    # trimesh: unit density, about the piece's own COM
         r = np.asarray(p.center_mass) - com; I += Ip + rho * v * (np.dot(r, r) * np.eye(3) - np.outer(r, r))
     return dict(volume=V, com=com, inertia=I)
+
+
+def outline_edges(asset: str, scale, n_faces: int = 900, angle_deg: float = 28.0, max_edges: int = 420):
+    """Wireframe of the scan's true shape for render-only goal ghosts: the scan decimated to ~n_faces, its feature edges (dihedral angle >
+    angle_deg) and open-boundary edges, longest first. Returns (V (n,3) scaled asset frame, E (m,2) vertex index pairs)."""
+    import trimesh
+    m = trimesh.load(asset_dir(asset) / "textured.obj", force="mesh"); m.apply_scale(scale)
+    if len(m.faces) > n_faces:
+        m = m.simplify_quadric_decimation(face_count=n_faces)
+    ang = np.asarray(m.face_adjacency_angles); E = np.asarray(m.face_adjacency_edges)[ang > np.radians(angle_deg)]
+    from trimesh.grouping import group_rows
+    ed = np.sort(np.asarray(m.edges), axis=1); bnd = ed[group_rows(ed, require_count=1)]
+    E = np.unique(np.sort(np.concatenate([E.reshape(-1, 2), bnd.reshape(-1, 2)], 0), axis=1), axis=0); V = np.asarray(m.vertices, float)
+    E = E[np.argsort(-np.linalg.norm(V[E[:, 0]] - V[E[:, 1]], axis=1))][:max_edges]
+    return V, E

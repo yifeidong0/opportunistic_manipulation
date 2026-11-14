@@ -140,10 +140,14 @@ class OPlayCubeEnv(BaseEnv):
             from scipy.spatial.transform import Rotation as _R
             H = o.hull; ang = np.asarray(H.face_adjacency_angles); E = np.asarray(H.face_adjacency_edges)[ang > np.radians(12.0)]   # feature edges of the hull
             Vh = np.asarray(H.vertices, float); E = E[np.argsort(-np.linalg.norm(Vh[E[:, 0]] - Vh[E[:, 1]], axis=1))][:240]
-            for gs in self.ghost_specs:                                         # the object at the goal pose as a wireframe of its hull's feature edges: depth-tested, never hides the live object
+            for gs in self.ghost_specs:                                         # the object at the goal pose as a wireframe: the scan's feature edges (mesh objects) or the hull's (boxes, style="hull"); depth-tested, never hides the live object
                 b = self.scene.create_actor_builder(); q = gs["q_xyzw"]; mtl = sapien.render.RenderMaterial(base_color=list(gs.get("color", [0.1, 0.85, 0.35, 1.0])), emission=list(gs.get("emission", [0.05, 0.4, 0.15, 1.0])))
-                for i, j in E:
-                    a_, b_ = Vh[i], Vh[j]; d = b_ - a_; L = float(np.linalg.norm(d))
+                Vg, Eg = Vh, E
+                if o.kind == "mesh" and gs.get("style", "scan") == "scan":    # the scan's own feature edges (cavities included), not the hull's outline
+                    from opportunistic_play.objdecomp import outline_edges
+                    sc = getattr(o, "scale", 1.0); Vg, Eg = outline_edges(o.asset, sc if np.ndim(sc) == 0 else list(sc))
+                for i, j in Eg:
+                    a_, b_ = Vg[i], Vg[j]; d = b_ - a_; L = float(np.linalg.norm(d))
                     if L < 1e-4:
                         continue
                     rot = _R.align_vectors([d / L], [[1.0, 0.0, 0.0]])[0].as_quat()
