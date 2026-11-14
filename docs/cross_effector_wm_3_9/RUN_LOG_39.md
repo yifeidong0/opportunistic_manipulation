@@ -5,7 +5,7 @@
 |---|---|---|
 | instructions received | 2026-11-14 ≈ 00:30 CET | CLAUDE_INSTRUCTIONS_39.md; "at least 11 hours" |
 | active work start | 2026-11-14 00:31 CET (planning overlapped with the end of Phase 3.8) | |
-| active work so far | 1.1 h (01:35) | counted only while working; queue waits not counted |
+| active work so far | 1.5 h (02:16; queue waits 01:43–02:15 not counted) | counted only while working; queue waits not counted |
 | minimum (11 h) reached | no | |
 
 ## Entries
@@ -19,4 +19,7 @@
 - 01:00 q39_main (1 worker) → 01:32 q39_main2 (10 workers) after Phase 3.8 D2 drained. Queue: 93 P39 play jobs, 20 grasp-capability jobs (k = 12 states per tool), 120 DEV39 baseline jobs (ours38b_s, ours36), then 120 H1-variant jobs, then TRAIN39 generation. Watcher starts after_P39.sh when all play jobs are done.
 - Smoke results: eval on FULL39 works (records carry phys, scaled names, G39 grasps); graspcap on the knife (1 state × 12 grasps, ≈ 10 s each) separates grasps (progress 0.00–0.55).
 - D2 (Phase 3.8, RESULTS_38 §5.15) → H1 variants hyb39_top99, hyb39_sig10 (CONTROLLERS_39.json). eval38 hooks added (CONTROLLERS_39 merge, grasp_policy opt39, n_top, l2_root; defaults unchanged).
+## 2026-11-14 01:35–02:16 — tooling while the queue runs; P39 complete
+- Added: CONTROLLERS_39 (hyb39_top99, hyb39_sig10, hyb39_gopt, hyb39_m39), graspopt39 / graspfig39 (tiles test: knife grasps render correctly), video36 physics-aware rendering + sidebar lines (smoke video checked at 8 s: scaled object, grasp, physics lines), video39 wrapper, cmp38 FULL39 mode (scripts/v39/cmp39.sh), physics probe generator (queued), METHOD_39.md.
+- 02:16: P39 play complete (93 / 93; 878,952 ticks; RESULTS §3). after_P39.sh launched (p39_after, 10 G): segments → l1_39 (GPU) → l2_39all_s0 (GPU) → held-out macro table. Watchers: grasp capability → GRASP_OPT_39 + sheets + hyb39_gopt jobs; models → hyb39_m39 jobs.
 

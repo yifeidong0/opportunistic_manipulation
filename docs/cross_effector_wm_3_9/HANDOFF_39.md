@@ -1,6 +1,6 @@
 # Phase 3.9 — Handoff (read first after a context loss or model switch)
 
-Updated: 2026-11-14 01:35 CET. Status: **running — q39_main2 (10 workers): P39 play (93) → grasp capability (20 tools) → DEV39 ours38b_s / ours36 baselines → H1 variants hyb39_top99 / hyb39_sig10 → TRAIN39 generation; retraining chain after_P39.sh starts automatically when play is done (watcher).**
+Updated: 2026-11-14 02:16 CET. Status: **running — q39_main2 (10 workers): P39 play DONE; grasp capability (20 tools) → DEV39 ours38b_s / ours36 → H1 variants → TRAIN39 → grasp tiles → physics-probe manifest; p39_after (GPU chain) running; watchers queue hyb39_gopt and hyb39_m39 jobs when their inputs exist.**
 
 ## What exists
 - Instructions: CLAUDE_INSTRUCTIONS_39.md (user, 00:30). Plan: PLAN_39.md (hypotheses H1–H4, written before any run).
