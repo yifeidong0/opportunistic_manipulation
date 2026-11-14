@@ -1,6 +1,6 @@
 # Phase 3.9 — Handoff (read first after a context loss or model switch)
 
-Updated: 2026-11-14 09:05 CET. Status: **running — ours39 FROZEN (= hyb39_gopt, 09:03). q39_main6 (10 CPU workers): LOCKED39 ours38b_s → ours39 → ours36, then the remaining ours36 DEV39 reference jobs. q39_diag (1 worker): diagnostic D3 (oracle route ranking on the 56 DEV39 face trials, privileged). Nothing on the GPU.**
+Updated: 2026-11-14 09:05 CET. Status: **running — ours39 FROZEN (= hyb39_gopt, 09:03). q39_main6 (10 CPU workers): LOCKED39 ours39 → ours38b_s → ours36, then the remaining ours36 DEV39 reference jobs. q39_diag (1 worker): diagnostic D3 (oracle route ranking on the 56 DEV39 face trials, privileged). Nothing on the GPU.**
 
 ## What exists
 - Instructions: CLAUDE_INSTRUCTIONS_39.md (user, 00:30). Plan: PLAN_39.md (H1–H4 written before any run; §5b freeze rule written before any variant result; §5c sweep stage written before any sweep result). Method: METHOD_39.md. Results: RESULTS_39.md. Ledger: RUN_LOG_39.md.
