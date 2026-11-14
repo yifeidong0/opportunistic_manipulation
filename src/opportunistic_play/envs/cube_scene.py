@@ -177,7 +177,8 @@ class OPlayCubeEnv(BaseEnv):
             s = getattr(o, "scale", 1.0); s3 = [float(s)] * 3 if np.ndim(s) == 0 else [float(x) for x in s]; m = o.mass
             if self.object_collision == "decomp":
                 P = object_parts(o.asset); self.object_parts = {k: P[k] for k in ("asset", "method", "n_parts", "parts_sha", "hull_fill", "version")}
-                b.add_multiple_convex_collisions_from_file(P["path"], scale=s3, material=material)
+                for piece in P["pieces"]:                                       # one convex shape per piece (the multi-convex loader crashed on two figures)
+                    b.add_convex_collision_from_file(piece, scale=s3, material=material)
                 mp = parts_mass_properties(P["path"], s3, m); lam, Q = np.linalg.eigh(mp["inertia"])
                 if np.linalg.det(Q) < 0:
                     Q[:, 0] = -Q[:, 0]

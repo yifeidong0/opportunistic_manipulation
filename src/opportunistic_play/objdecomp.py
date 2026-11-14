@@ -7,7 +7,9 @@ Source per asset:
   * Google Scanned Objects: collision.ply there is the convex hull of the scan (scripts/v2/audit_assets.py), so the textured scan is
     decomposed with CoACD (Wei et al., SIGGRAPH 2022) at fixed parameters (PARAMS, seed 0).
 Output (cached once per asset, written atomically): results/object_decomp/<asset>/parts.ply (convex pieces, disjoint vertex sets, unscaled
-asset frame) and meta.json (parameters, piece count, volumes, concavity, sha256 of source and output). Scale is applied at load time.
+asset frame), pieces/piece_XX.obj (the same pieces one per file: the simulator adds them one by one, because SAPIEN's multi-convex loader
+crashed on the combined file of two figures) and meta.json (parameters, piece count, volumes, concavity, sha256 of source and output).
+Scale is applied at load time.
 
   python -c "from opportunistic_play.objdecomp import object_parts; print(object_parts('Lego_Friends_Mia'))"
 """
@@ -57,14 +59,34 @@ def _concavity(mesh, parts, n=4000):
                 hull_gap_max_m=float(d.max()), hull_gap_p95_m=float(np.percentile(d, 95)))
 
 
+def _pieces(out: Path, n_parts: int) -> list:
+    """One .obj per convex piece, split from parts.ply without merging vertices (pieces that touch stay separate); written once, atomically."""
+    import shutil
+    import trimesh
+    pd = out / "pieces"
+    if not pd.exists():
+        parts = trimesh.load(out / "parts.ply", force="mesh", process=False).split(only_watertight=False)
+        if len(parts) != n_parts:
+            raise RuntimeError(f"{out.name}: parts.ply splits into {len(parts)} pieces, meta says {n_parts}")
+        tmp = out / "pieces.tmp"
+        if tmp.exists():
+            shutil.rmtree(tmp)
+        tmp.mkdir()
+        for i, p in enumerate(parts):
+            (tmp / f"piece_{i:02d}.obj").write_text(p.export(file_type="obj"))
+        os.replace(tmp, pd)
+    return [str(p) for p in sorted(pd.glob("piece_*.obj"))]
+
+
 def object_parts(asset: str, rebuild: bool = False) -> dict:
-    """Path to the convex pieces of `asset` (unscaled) plus their metadata; builds and caches them on first use."""
+    """Paths of the convex pieces of `asset` (unscaled; `path` = all pieces in one file, `pieces` = one file each) plus their metadata;
+    builds and caches them on first use."""
     import trimesh
     d = asset_dir(asset); out = DECOMP_DIR / d.name; meta_p = out / "meta.json"; parts_p = out / "parts.ply"
     if meta_p.exists() and parts_p.exists() and not rebuild:
         meta = json.loads(meta_p.read_text())
         if meta.get("version") == VERSION:
-            return dict(meta, path=str(parts_p))
+            return dict(meta, path=str(parts_p), pieces=_pieces(out, meta["n_parts"]))
     out.mkdir(parents=True, exist_ok=True); t0 = time.time()
     scan = trimesh.load(d / "textured.obj", force="mesh")
     if d.parent == YCB_MODELS:
@@ -83,14 +105,17 @@ def object_parts(asset: str, rebuild: bool = False) -> dict:
     meta = dict(version=VERSION, asset=d.name, source=str(src), source_sha=_sha(src), method=method, params=params, n_parts=len(parts),
                 parts_sha=_sha(parts_p), build_s=round(time.time() - t0, 1), **_concavity(scan, parts))
     _atomic_write_bytes(meta_p, json.dumps(meta, indent=1).encode())
-    return dict(meta, path=str(parts_p))
+    if (out / "pieces").exists():
+        import shutil
+        shutil.rmtree(out / "pieces")
+    return dict(meta, path=str(parts_p), pieces=_pieces(out, meta["n_parts"]))
 
 
 def parts_mass_properties(parts_path: str, scale, mass: float):
     """Volume, centre of mass and full inertia tensor (about the centre of mass, asset frame) of the convex pieces at uniform density and
     total `mass`; `scale` is a float or an (sx, sy, sz) triple applied to the unscaled pieces."""
     import trimesh
-    parts = [p.convex_hull for p in trimesh.load(parts_path, force="mesh").split(only_watertight=False) if len(p.vertices) >= 4]
+    parts = [p.convex_hull for p in trimesh.load(parts_path, force="mesh", process=False).split(only_watertight=False) if len(p.vertices) >= 4]
     for p in parts:
         p.apply_scale(scale)
     vol = np.array([p.volume for p in parts]); V = float(vol.sum()); rho = mass / V
