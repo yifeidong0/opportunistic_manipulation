@@ -17,7 +17,8 @@ METHOD.update({"ours38b_s": "Ours38b — Phase 3.8 hybrid (MPC36 anchor + gated 
                "hyb39_sig10": "Variant — ours38b with a looser route gate (spread threshold 1.0)",
                "hyb39_gopt": "Variant — ours38b with each tool's capability-optimized grasp",
                "hyb39_m39": "Variant — ours38b with models retrained on randomized multi-grasp play (l1_39 / l2_39)",
-               "hyb38b_orc": "PRIVILEGED — ours38b with routes ranked by simulated outcome (diagnostic, not deployable)"})
+               "hyb38b_orc": "PRIVILEGED — ours38b with routes ranked by simulated outcome (diagnostic, not deployable)",
+               "hyb39_gopt_orc": "PRIVILEGED — ours39 configuration with routes ranked by simulated outcome (diagnostic, not deployable)"})
 D = Path("docs/cross_effector_wm_3_9"); MAN = {t["id"]: t for t in json.load(open(D / "MANIFEST_39_full.json"))["trials"]}; VO = Path("results/phase_3_9/videos")
 if (D / "MANIFEST_39_drprobe.json").exists():
     MAN.update({t["id"]: t for t in json.load(open(D / "MANIFEST_39_drprobe.json"))["trials"]})
