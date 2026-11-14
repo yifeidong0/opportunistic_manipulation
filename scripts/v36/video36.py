@@ -10,18 +10,19 @@ effector ("tool <name> grasp gK" or "bare closed gripper"), fixture ("low wall 5
 the simulated effector->object (orange) and fixture->object (green) normal forces; "slim" draws none.
   PYTHONPATH=src python scripts/v36/video36.py grid --spec spec.json --out out.mp4 [--only i]   /   concat
   spec: {"cols": C, "slots": [[{"rec": path, "manifest": "p36", "style": "slimforce", "label": "...", "cap": 599}, ...], ...], "slot_ticks": [...], "speed": 1.0}"""
-import argparse, importlib.util, json, re, sys
+import argparse, importlib.util, json, os, re, sys
 from pathlib import Path
 
 import numpy as np
 import torch
 from PIL import Image, ImageDraw
 from scipy.spatial.transform import Rotation as R
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src")); from opportunistic_play.phase39 import dr39 as DR
 
 HERE = Path(__file__).resolve(); ROOT = HERE.parents[2]; sys.path.insert(0, str(ROOT / "src")); _argv = list(sys.argv); sys.argv = [sys.argv[0]]
 _s = importlib.util.spec_from_file_location("video210b", ROOT / "scripts/v210b/video210b.py"); v = importlib.util.module_from_spec(_s); _s.loader.exec_module(v); sys.argv = _argv
 v.SB = 250
-D = ROOT / "docs/cross_effector_wm_3_6"; CAT = json.load(open(ROOT / "docs/cross_effector_wm_3_5/CATALOG_35.json"))
+D = ROOT / "docs/cross_effector_wm_3_6"; CAT = json.load(open(ROOT / os.environ.get("OPLAY_CATALOG", "docs/cross_effector_wm_3_5/CATALOG_35.json")))
 SETS = ("core", "smoke", "cross_dev", "cross_test", "deploy", "catalog", "factorial")
 METHOD = {"a2rk_ref": "Reference — Phase 3.5 controller (W32 model)", "ours36": "Ours — explicit filter + edge risk + graph-trained low-fixture model (W36-G)", "ours36_w32": "Ours (planner) with the reference model W32",
           "ours36_u": "Ablation — uniform-play model (W36-U)", "ours36_nostage": "Ablation — no goal staging", "ours36_legacyfilter": "Ablation — legacy filter fallbacks", "ours36_e0": "Ablation — no edge risk",
@@ -83,7 +84,7 @@ class Episode36:
     def open(self):
         """The eval36 scene (rigid tool at the record's catalog grasp, or the bare closed gripper) with rendering, goal marker / ghost where the position is scored."""
         from opportunistic_play.planning.eval28 import object_spec
-        t, r = self.t, self.r; spec_ = object_spec(v.TB, r["asset"]); self.cam = tuple(t["cam"]) if t.get("cam") else v.cam_of(t)
+        t, r = self.t, self.r; spec_ = DR.sim_spec(object_spec(v.TB, r["asset"]), r.get("phys")); self.cam = tuple(t["cam"]) if t.get("cam") else v.cam_of(t)
         fx = [dict(name=f"fx{i}", center=b["center"], half=b["half"], yaw=b["yaw"], mu=b["mu"]) for i, b in enumerate(r.get("fixtures") or [])] or None; gh = []
         if t.get("q_goal_xyzw") and t.get("p_goal_xy"):
             from opportunistic_play.objects import ObjectModel
