@@ -21,6 +21,16 @@ from opportunistic_play.phase39 import dr39 as DR
 
 D = Path("docs/cross_effector_wm_3_8"); C38 = json.load(open(D / "CONTROLLERS_38.json")); M38 = json.loads(Path(os.environ.get("OPLAY_MANIFEST", str(D / "MANIFEST_38_full.json"))).read_text()); TRIALS = {t["id"]: t for t in M38["trials"]}; TB = Path(os.environ.get("OPLAY_SPLIT", "docs/cross_object_2_8b/SPLIT_V3.json"))
 
+_C39 = Path("docs/cross_effector_wm_3_9/CONTROLLERS_39.json"); C38.update(json.loads(_C39.read_text()) if _C39.exists() else {})
+
+
+def trial_for(i, spec):
+    """The FULL38 / FULL39 trial; a Phase 3.9 grasp policy (spec grasp_policy = opt39) replaces the drawn grasp by the tool's optimized grasp."""
+    t = TRIALS[i]
+    if spec.get("grasp_policy") == "opt39":
+        opt = json.loads(Path(spec.get("grasp_opt", "docs/cross_effector_wm_3_9/GRASP_OPT_39.json")).read_text())["choice"]; t = dict(t, grasp_id=opt[t["tool"]], grasp_split="opt39", grasp_drawn=t["grasp_id"])
+    return t
+
 
 def jsonable(x):
     if isinstance(x, dict):
@@ -170,7 +180,7 @@ def run_hyb(t, spec, wm36, wm38, l2, feat, max_actions, seed, out_f):
             t0 = time.time(); acts, info = pl36.plan(m, agg, modes, R_plan, wm36.ensure_effector(tool)); plan_time.append(time.time() - t0); it = pl36.intent; new_intent = it is not None and id(it) != last_intent; last_intent = id(it) if it is not None else None
             use38 = False
             if new_intent and n_act - last_route >= int(hc["route_every"]):
-                t1 = time.time(); prim, rr = pl38.plan_routes_oracle(m, agg) if hc.get("oracle") else pl38.plan_routes(m, agg); plan_time.append(time.time() - t1); last_route = n_act
+                t1 = time.time(); prim, rr = pl38.plan_routes_oracle(m, agg) if hc.get("oracle") else pl38.plan_routes(m, agg, n_top=int(hc.get("n_top", 2))); plan_time.append(time.time() - t1); last_route = n_act
                 e36 = float(np.min(it["th_pred"])) if it.get("th_pred") is not None else float(pl36._goal_err(m, wxyz_to_R(m["q"]), R_plan)); rr = dict(rr, e36=e36, tick=n_act)
                 if prim is not None and rr["e38"] + float(hc["margin"]) < e36 and rr["sigma"] <= float(hc["sigma_max"]):
                     use38 = True
@@ -211,25 +221,25 @@ def main():
         for i in ids:
             f = out / f"{i}.json"
             if not f.exists():
-                E36.run(TRIALS[i], s36, wm, None, a.max_actions, a.seed, f)
+                E36.run(trial_for(i, spec), s36, wm, None, a.max_actions, a.seed, f)
         return
     from opportunistic_play.models.wm28 import load_any
     wm = load_any(spec["wm"]); spec["wm_sha"] = hashlib.sha256(open(Path(spec["wm"]) / "ensemble.pt", "rb").read()).hexdigest()[:16]; l2 = feat = None
     if spec.get("l2"):
         from opportunistic_play.phase38.macro38 import FeatWM, Macro38
-        feat = FeatWM(spec.get("feat", "results/phase_3_6/models/w36_G"), "cpu"); l2 = Macro38.load(Path("results/phase_3_8/models") / f"l2_{spec['l2']}", feat, "cpu")
+        feat = FeatWM(spec.get("feat", "results/phase_3_6/models/w36_G"), "cpu"); l2 = Macro38.load(Path(spec.get("l2_root", "results/phase_3_8/models")) / f"l2_{spec['l2']}", feat, "cpu")
     if spec["mode"] == "hyb38":
         wm36 = wm if spec.get("wm36") in (None, spec["wm"]) else load_any(spec["wm36"]); spec["wm36_sha"] = hashlib.sha256(open(Path(spec.get("wm36") or spec["wm"]) / "ensemble.pt", "rb").read()).hexdigest()[:16]
         for i in ids:
             f = out / f"{i}.json"
             if not f.exists():
-                run_hyb(TRIALS[i], spec, wm36, wm, l2, feat, a.max_actions, a.seed, f)
+                run_hyb(trial_for(i, spec), spec, wm36, wm, l2, feat, a.max_actions, a.seed, f)
         return
     for i in ids:
         f = out / f"{i}.json"
         if f.exists():
             continue
-        run38(TRIALS[i], spec, wm, l2, feat, a.max_actions, a.seed, f)
+        run38(trial_for(i, spec), spec, wm, l2, feat, a.max_actions, a.seed, f)
 
 
 if __name__ == "__main__":
