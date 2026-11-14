@@ -7,6 +7,10 @@ from pathlib import Path
 
 EV = Path("results/phase_3_9/eval"); D = Path("docs/cross_effector_wm_3_9"); CTRLS = ["ours39", "ours38b_s", "ours36"]
 IDS = [l.strip() for l in open(D / "LOCKED39_ids.txt") if l.strip()]
+T = {t["id"]: t for t in json.loads((D / "MANIFEST_39_full.json").read_text())["trials"]}
+STRATA = [("face goals", lambda t: t.get("stratum") == "face"), ("yaw goals", lambda t: t.get("stratum") == "yaw"),
+          ("reposition", lambda t: t["family"] == "reposition"), ("tool train split", lambda t: t["cell"]["tool"] == "train"),
+          ("tool test split", lambda t: t["cell"]["tool"] == "test"), ("no fixture", lambda t: t["n_fix"] == 0), ("one fixture", lambda t: t["n_fix"] == 1)]
 
 
 def mcnemar(w, l):
@@ -35,9 +39,21 @@ def main():
             w = sum(bool(res[sd]["R"]["ours39"][i]["success"]) and not res[sd]["R"][b][i]["success"] for sd, i in pairs)
             l = sum(bool(res[sd]["R"][b][i]["success"]) and not res[sd]["R"]["ours39"][i]["success"] for sd, i in pairs)
             o[f"vs_{b}"] = dict(delta=o["ours39"] - o[b], delta_pp=100 * (o["ours39"] - o[b]) / max(len(pairs), 1), wins=w, losses=l, p=mcnemar(w, l))
+        o["strata"] = {}
+        for nm, fn in STRATA:
+            sp = [(sd, i) for sd, i in pairs if fn(T[i])]; so = {c: sum(bool(res[sd]["R"][c][i]["success"]) for sd, i in sp) for c in CTRLS}
+            for bl in CTRLS[1:]:
+                w = sum(bool(res[sd]["R"]["ours39"][i]["success"]) and not res[sd]["R"][bl][i]["success"] for sd, i in sp)
+                l = sum(bool(res[sd]["R"][bl][i]["success"]) and not res[sd]["R"]["ours39"][i]["success"] for sd, i in sp)
+                so[f"vs_{bl}"] = dict(wins=w, losses=l, p=mcnemar(w, l))
+            o["strata"][nm] = dict(n=len(sp), **so)
         out[tag] = o
         print(f"{tag:7s} n={o['n']:4d} [{o['status']}]  " + "  ".join(f"{c} {o[c]}" for c in CTRLS) + "  |  " +
               "  ".join(f"vs {b}: {o[f'vs_{b}']['delta']:+d} ({o[f'vs_{b}']['delta_pp']:+.1f} pp) {o[f'vs_{b}']['wins']}/{o[f'vs_{b}']['losses']} p={o[f'vs_{b}']['p']:.3g}" for b in CTRLS[1:]))
+    for tag in ("seed1", "pooled"):
+        for nm, so in out[tag]["strata"].items():
+            print(f"  {tag:6s} {nm:17s} n={so['n']:4d}  " + "  ".join(f"{c} {so[c]}" for c in CTRLS) + "  |  " +
+                  "  ".join(f"vs {b}: {so[f'vs_{b}']['wins']}/{so[f'vs_{b}']['losses']} p={so[f'vs_{b}']['p']:.3g}" for b in CTRLS[1:]))
     # per-controller seed-to-seed change on trials complete in both seeds
     both = [i for i in res["locked39"]["ids"] if i in set(res["locked39_s1"]["ids"])]
     for c in CTRLS:
