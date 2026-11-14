@@ -52,7 +52,7 @@ def main():
             print(f"  {k:20s} n={v['n']:4d}  best in L2 top2 {v['oracle_best_in_top2']}  good (≤{x.tol}) in top2 {v['good_in_shortlist']}  L1 choice good {v['l1_choice_ok']}  L1-all good {v['l1_all_ok']} (median regret {v['l1_all_regret_median']})  "
                   f"learned gate passes best {v['learned_gate_passes_best']} (fails err {v['gate_best_fails_err']}, sigma {v['gate_best_fails_sigma']})  end-to-end recovered {v['e2e_recovered']}  L1-all+gate {v['l1all_plus_gate_recovered']}  loss stage {v['loss_stage']}")
     if x.json:
-        p = Path(x.json); t = p.with_suffix(".tmp"); t.write_text(json.dumps(dict(out, rows=rows), indent=1)); os.replace(t, p)
+        p = Path(x.json); t = p.with_suffix(".tmp"); t.write_text(json.dumps(dict(out, rows=rows), indent=1, default=lambda v: v.item() if hasattr(v, "item") else str(v))); os.replace(t, p)
 
 
 if __name__ == "__main__":
