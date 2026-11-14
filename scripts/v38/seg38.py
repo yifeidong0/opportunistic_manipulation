@@ -59,7 +59,7 @@ def main():
             if (d / "index.json").exists():
                 rows += rows_of(d, arm)
     X = np.stack([r["x"] for r in rows]); Y = np.stack([r["y"] for r in rows]); FL = np.stack([r["fl"] for r in rows]); EP = np.array([r["ep"] for r in rows]); FAM = np.array([r["fam"] for r in rows])
-    split = np.array(["ctx_holdout" if r["ctx"] in HOLD else ("val" if h16(f"{r['ctx']}|{r['root']}") % 5 == 0 else "train") for r in rows]); assets = sorted({r["asset"] for r in rows}); tools = sorted({r["tool"] for r in rows})
+    split = np.array(["ctx_holdout" if (r["ctx"] in HOLD or r["ctx"].rsplit("-G", 1)[0] in HOLD) else ("val" if h16(f"{r['ctx']}|{r['root']}") % 5 == 0 else "train") for r in rows]); assets = sorted({r["asset"] for r in rows}); tools = sorted({r["tool"] for r in rows})
     oid = np.array([assets.index(r["asset"]) for r in rows]); tid = np.array([tools.index(r["tool"]) for r in rows]); arm = np.array([r["arm"] for r in rows]); ctx = np.array([r["ctx"] for r in rows]); grp = np.array([r["grp"] for r in rows]); ver = sorted({r["version"] for r in rows})
     out = Path(x.out); out.mkdir(parents=True, exist_ok=True); f = out / f"seg38_{x.tag}.npz"; tmp = out.with_name(f.name + ".tmp.npz")
     np.savez_compressed(tmp, X=X, Y=Y, FL=FL, EP=EP, FAM=FAM, split=split, oid=oid, tid=tid, arm=arm, ctx=ctx, grp=grp); tmp.replace(f)
