@@ -1,6 +1,6 @@
 # Phase 3.8 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-14 00:28 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-14 01:34 CET. Status legend: FINAL (all planned records present), PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL38 and the development third (FINAL, docs/cross_effector_wm_3_8/MANIFEST_38_full.json)
 FULL38: 1,033 fresh trials (36 cells × 30 draws, salt :38; 47 thin-upright goals removed before any outcome). SMOKE38_DEV = 360 (the 10 trials per cell ranked first by sha256(id + ":38dev")); LOCKED38 = 673, untouched. Development-third marginals: fixtures none 120 / low_step 69 / low_wall 94 / low_block 47 / low_rail 30; heights 0 mm 120 / 2 mm 65 / 5 mm 78 / 8 mm 52 / 10 mm 45; task strata reorientation/yaw 57, reorientation/face 63, repose/yaw 62, repose/face 58, reposition 120; 36 objects, 20 tools, 20 reference grasps. Object and tool assets are the Phase 3.6 ones (15 test targets and 5 test tools are held-out *instances*, not unseen categories); every start and goal is new.
@@ -667,6 +667,28 @@ What changed in route use (same 121 trials, seed 0):
 Cost: 5.2 s median per oracle route plan (8–16 simulated candidates); 167 s median wall time per trial.
 
 **Decision (pre-registered rule: ≥ +10 face successes over ours38b_s → the learned route ranking is a material bottleneck):** met, +16 (p 0.002). The route pool already contains decisive pivots and seats; with exact outcomes the hybrid chooses them about three times as often and solves 48 of 121 face trials, against 32–34 for every learned controller on either seed. The learned ranking (L2 depth-2 shortlist, L1 imagination, uncertainty gate) is what loses them. This agrees with §5.2, where privileged ranking of the pure v38 pool reached 12 / 29 prefix face trials against 9 for ours36. Limits: privileged and deterministic re-execution (the oracle knows the outcome of the exact route it then runs); one seed; development trials whose triples were played; face trials only (yaw and reposition were not run, because the routes rarely matter there, §5.13). Next: a route ranker trained on simulator-labelled candidate sets from play states (listwise, same pool, no development-trial labels), evaluated on these 121 face trials against ours38b_s and this oracle bound.
+
+### 5.15 D2 — where the learned ranking loses the decisive routes (FINAL, 121 / 121; pre-registered in PLAN_38.md D2; results/phase_3_8/eval/dev/hyb38b_orc_log; analysis/d2_38.json, d2_sweep.json; seed 0)
+hyb38b_orc_log = the D1 oracle controller that also logs, at every route plan, the learned scores of every candidate at the same state (L2 depth-2 mean and member spread, L1 imagination error and failure rate for all candidates). Success (replicate of D1 with a different random stream): 47 / 121 vs D1 48 (7 / 6 discordant, p 1.000).
+
+Decisive plans = route plans where the oracle-best candidate's measured terminal error beats MPC36's predicted error by the gate margin (10): 364 of 1,235 plans with both scores.
+
+| stage of the plan_routes rule | decisive plans (all) | best is pivot / seat | best is slide / poke |
+|---|---|---|---|
+| n | 364 | 146 | 218 |
+| oracle-best in the L2 top 2 | 122 | 44 | 78 |
+| a good candidate (≤ 5 of the best) in the L2 top 2 | 188 | 71 | 117 |
+| L1 choice inside the top 2 good | 150 | 53 | 97 |
+| L1 choice over all candidates good | 190 | 67 | 123 |
+| learned gate would pass the oracle-best (fails: error test / spread test) | 108 (118 / 176) | 32 (70 / 67) | 76 (48 / 109) |
+| **loss stage: shortlist miss / L1 misrank in shortlist / gate closed on a good choice / recovered** | **176 / 38 / 98 / 52** | 75 / 18 / 40 / 13 | 101 / 20 / 58 / 39 |
+| recovered with L1 over all candidates + the same gate | 84 | 25 | 59 |
+
+Gate detail: the oracle-best passes the predicted-error test but fails the spread threshold (σ ≤ 0.6) in 138 decisive plans, the reverse in 80, both in 38.
+
+Exploratory follow-ups (tuning data; not claims): (i) offline replay of shortlist size × spread threshold × margin over all 1,235 plans (d2_sweep.json) favours larger shortlists and looser gates per plan, but compares against MPC36's *predicted* error and ignores episode time and closed-loop recovery; the closed-loop permissive gate was worse (§5.10–5.11), so gate settings are decided closed-loop. (ii) A small network trained on the logged learned scores and primitive family to predict the simulated outcome (5-fold by trial) does not beat the raw L1 error (MAE 11.2 vs 11.3; net beneficial gate openings 127 vs 117 at margin 10): the missing information is not in the learned scores, so a recalibration layer alone cannot close the D1 gap.
+
+**Decision (pre-registered rule: the stage that loses the most decisive plans is targeted next):** the L2 shortlist (176 of 364). The deployable test is L1 over all candidates; the spread threshold (second) is tested separately. Both run in Phase 3.9 on the fresh randomized benchmark (docs/cross_effector_wm_3_9, controllers hyb39_top99 and hyb39_sig10).
 
 ## 6. Extrinsic dexterity: bare closed gripper × fixture on paired starts (FACTORIAL38, FINAL; results/phase_3_8/eval/factorial; inner controller = frozen ours36 as in FACTORIAL36)
 The 55 fixture trials of the 72-trial dev prefix, each under four conditions on identical starts and goals: tool + fixture (the ours36 dev record), tool + no fixture, bare gripper + fixture, bare gripper + no fixture (55 complete quartets).
