@@ -9,7 +9,7 @@ conda activate opman; export PYTHONPATH=src OMP_NUM_THREADS=2 OPLAY_DEVICE=cpu O
 [ -f $SEG/seg38_39P.npz ] || python scripts/v38/seg38.py --roots $P39 --tag 39P
 [ -f $SEG/seg38_39all.npz ] || python scripts/v38/seg38.py --roots $PREV $P39 --tag 39all
 echo SEG_DONE
-conda activate opman_gpu; export OPLAY_DEVICE=cuda OPLAY_GPU_FRACTION=0.5
+conda activate opman_gpu; export OPLAY_DEVICE=cuda OPLAY_GPU_FRACTION=0.9
 [ -f results/phase_3_9/models/l1_39/metrics.json ] || python scripts/v38/train38_l1.py --roots $PREV $P39 --out results/phase_3_9/models/l1_39 --steps 5000 --members 5 --width 512 --seed 0 --nfix 1
 echo L1_DONE
 [ -f results/phase_3_8/models/l2_39all_s0/model.pt ] || python scripts/v38/gateB38.py train --seg $SEG/seg38_39all.npz --tag 39all_s0 --seed 0 --epochs 120 --loss huber --balance 3
