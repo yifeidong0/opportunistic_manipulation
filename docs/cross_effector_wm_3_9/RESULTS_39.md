@@ -32,6 +32,8 @@ Updated: 2026-11-14 06:34 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, 
 | 065-a_cups | h6 (T-mid) | 0.422 | 2 / 12 | 0.412 | 0.265 |
 | 072-b_toy_airplane | g0 (T-handle) | 0.437 | 1 / 12 | 0.437 | 0.357 |
 
+Capability by grasp family over all 233 bank grasps (mean / median / max): transverse mid-shaft (T-mid, 26 grasps) 0.339 / 0.329 / 0.490; transverse head (T-head, 45) 0.320 / 0.320 / 0.415; transverse handle (T-handle, 49) 0.319 / 0.326 / 0.439; axial handle (A-handle, 66) 0.236 / 0.253 / 0.414; axial head (A-head, 47) 0.230 / 0.230 / 0.423. Of the 18 tools with both orientations, the best transverse grasp beats the best axial one in 16 (tie: fork; reverse: tuna fish can). Reading: holding the tool across the gripper, so that its long side can sweep and lift along the table, gives the route pool more reach than holding it pointing down; the sugar box and tomato soup can have only axial grasps in the bank.
+
 Mean over tools: chosen 0.389, reference 0.333, bank 0.278. The reference is kept for 6 tools; 6 tools get a new G39 grasp and 8 another CATALOG_35 grasp. Chosen families: T-handle 7, T-mid 5, A-handle 4, T-head 4. The chosen score is the maximum of 7–12 noisy estimates (12 states each) and is optimistically biased; the closed-loop test is hyb39_gopt on DEV39. Grasp sheets with the chosen grasp framed: results/phase_3_9/figures/grasps/sheet_<tool>.jpg (tiles rendered later in the queue).
 
 ## 3. Play P39 (FINAL, results/phase_3_9/play/P39; scripts/v39/play39.py, jobs in jobs/q39_main.txt)
