@@ -83,5 +83,19 @@ def main():
     print("full", len(keep), "dropped", drop, "dev", len(dev_ids), "locked", len(keep) - len(dev_ids)); print(json.dumps(full["by_dev"], indent=0)[:1800])
 
 
+def main_train(n_per_cell=40):
+    """TRAIN39 (tuning / ranker labels, never an evaluation claim): training-split objects and tools only, fixtures none / in-domain pool,
+    3 task families, salt ':39' with names t39_*, same randomization and grasp draw as FULL39."""
+    SP = M.SP; allt = []
+    for fs, fam in product(("none", "id"), FAM):
+        name = f"t39_{fs}_{SHORT[fam]}"; T = draw39(name, SP["targets"]["train"], SP["tools"]["train"], fam, None if fs == "none" else SP["fixtures"]["id"], n_per_cell)
+        for t in T:
+            t["cell"] = dict(family=fam, fixtures=fs, target="train", tool="train", name=name); t["source"] = "39_train_dr"; t["split39"] = "train39"
+        allt += T; print(name, len(T), flush=True)
+    keep, drop = M.finish(allt); body = dict(kind="manifest", version="3.9", set="train39", salt=":39", created=time.strftime("%Y-%m-%d %H:%M"), dr=dict(version=DR39_VERSION, ranges=RANGES), catalog39_sha=CAT39["sha256"], trials=keep, dropped=drop)
+    body["sha256"] = h(json.dumps(dict(body, sha256=None), sort_keys=True, default=str)); out = D / "MANIFEST_39_train.json"; tmp = out.with_suffix(".tmp"); tmp.write_text(json.dumps(body, default=lambda x: x.item() if hasattr(x, "item") else x.tolist())); tmp.replace(out)
+    (D / "TRAIN39_ids.txt").write_text("\n".join(sorted(t["id"] for t in keep)) + "\n"); print("train39", len(keep), "dropped", drop)
+
+
 if __name__ == "__main__":
-    main()
+    main_train() if len(sys.argv) > 1 and sys.argv[1] == "train" else main()
