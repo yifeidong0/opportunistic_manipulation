@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts/v3
 _argv = list(sys.argv); sys.argv = [sys.argv[0]]
 _s = importlib.util.spec_from_file_location("video36", ROOT / "scripts/v36/video36.py"); v36 = importlib.util.module_from_spec(_s); _s.loader.exec_module(v36); sys.argv = _argv
 sys.path.insert(0, str(ROOT / "scripts/v38")); sys.path.insert(0, str(ROOT / "scripts/v39")); import plans38
-for f, tag in (("docs/cross_effector_wm_3_9/MANIFEST_39_full.json", "full39"), ("docs/cross_effector_wm_3_9/MANIFEST_39_train.json", "train39")):
+for f, tag in (("docs/cross_effector_wm_3_9/MANIFEST_39_full.json", "full39"), ("docs/cross_effector_wm_3_9/MANIFEST_39_train.json", "train39"), ("docs/cross_effector_wm_3_9/MANIFEST_39_drprobe.json", "drprobe")):
     if (ROOT / f).exists():
         for _t in json.loads((ROOT / f).read_text())["trials"]:
             v36.T36[_t["id"]] = dict(_t, set36=tag)
