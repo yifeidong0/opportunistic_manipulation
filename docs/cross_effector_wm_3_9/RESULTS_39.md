@@ -1,6 +1,6 @@
 # Phase 3.9 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-14 05:55 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED.
+Updated: 2026-11-14 06:05 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED.
 
 ## 1. Benchmark FULL39 (FINAL, MANIFEST_39_full.json, scripts/v39/manifest39.py)
 521 fresh trials (36 cells × 15 draws, salt :39; 19 thin-upright goals removed before any outcome). DEV39 = 180 (5 per cell by sha256(id + ":39dev")); LOCKED39 = 341, untouched. DEV39 marginals: fixtures none 60 / low_wall 45 / low_step 37 / low_block 28 / low_rail 10; heights 0 mm 60 / 2 mm 33 / 5 mm 36 / 8 mm 31 / 10 mm 20; strata reorientation/yaw 31, reorientation/face 29, repose/yaw 33, repose/face 27, reposition 60; 36 objects, 20 tools, 118 distinct grasps (G39-new 124 trials, CATALOG_35 40, reference 16). Randomized physics (min / median / max over DEV39): object mass 0.01 / 0.18 / 3.22 kg; density 152 / 412 / ≈ 1,000 kg/m³; scale, frictions as drawn (PLAN §2 ranges).
@@ -78,11 +78,30 @@ Route usage (all 180 trials; ticks in which a route primitive acts / route adopt
 
 Failure classes under hyb39_top99: object pushed out of reach (`cube_lost`, xy > 0.42 m) 16, of which 11 while the MPC36 anchor acts and 5 within 20 ticks of a route; 13 of 16 in repose goals; workspace stop 2; start collision 1. Loss is not associated with the randomized physics (median object mass 0.20 kg lost vs 0.18 kg not lost; object friction 0.65 vs 0.61). Route endings (333 executed routes): settled 222, cut by the 80-tick chunk cap 78, acquisition timeout 19, navigation timeout 7, settle timeout 4, seat without support 2, seated 1. These counts motivated the sweep stage (PLAN §5c, §5.5 below).
 
-### 5.2 H2 grasp choice (hyb39_gopt) — PENDING
+### 5.2 H2 grasp choice (FINAL, 180 / 180; paired with ours38b_s; results/phase_3_9/analysis/cmp_ours38b_s_hyb39_gopt_dev39.json)
+hyb39_gopt = ours38b_s with each tool held in its capability-optimized grasp (GRASP_OPT_39.json, §2b) instead of the trial's drawn G39 grasp; start, goal and physics identical. The optimized grasp equals the drawn one in 17 of 180 trials (9 → 9 successes there); in the other 163 the success count rises from 100 to 116.
+
+| stratum | n | ours38b_s | hyb39_gopt | wins / losses | p (exact McNemar) |
+|---|---|---|---|---|---|
+| **all** | 180 | 109 | **125 (+16, +8.9 pp)** | 24 / 8 | **0.007** |
+| face-change goals | 56 | 10 | 15 | 8 / 3 | 0.23 |
+| yaw goals | 64 | 43 | 50 | 12 / 5 | 0.14 |
+| reposition | 60 | 56 | 60 | 4 / 0 | 0.13 |
+| repose / yaw | 33 | 16 | 23 | 10 / 3 | 0.09 |
+| starts valid under both controllers | 157 | 94 | 109 | 22 / 7 | 0.008 |
+| test-split object / training-split object | 90 / 90 | 51 / 58 | 63 / 62 | 15 / 3, 9 / 5 | – |
+| test-split tool / training-split tool | 90 / 90 | 53 / 56 | 63 / 62 | 13 / 3, 11 / 5 | – |
+| drawn grasp new G39 / other CATALOG_35 / reference | 124 / 40 / 16 | 75 / 26 / 8 | 86 / 30 / 9 | – | – |
+| mass ≥ / < median | 90 / 90 | 58 / 51 | 66 / 59 | – | – |
+| object friction ≥ 0.6 / < 0.6 | 95 / 85 | 54 / 55 | 67 / 58 | – | – |
+
+Objects pushed out of reach fall from 21 to 12 (repose / yaw 8 → 1). Flagged starts (validity rule: not settled, drifted, or within 1.5 tolerances of the goal) are 19 under both; 8 trials change flag because the arm and tool settle differently, hence the valid-under-both row. Fixture rail (10 trials) is the only bin that drops (5 → 4).
+**H2 as pre-registered (≥ +5 pp over the drawn grasp, paired): met on DEV39** (+8.9 pp, p 0.007). Kept by the freeze rule (§5b). The grasp choice used only training-split objects and simulated route-pool progress, no DEV39 or LOCKED39 outcome; one grasp policy was tested, so this DEV39 difference is not inflated by selection among grasp policies.
+
 ### 5.3 H3 retrained models (hyb39_m39) — PENDING
-### 5.4 ours36 reference — PENDING (queued after hyb39_m39)
-### 5.5 Sweep stage on hyb39_top99 (PLAN §5c, registered before any sweep result) — PENDING
-hyb39_t99_edge3 (edge risk weight 3.0), hyb39_t99_re5 (routes every 5 ticks), hyb39_t99_ch120 (route chunk cap 120); each paired with hyb39_top99.
+### 5.4 ours36 reference — PENDING (queued after the sweeps)
+### 5.5 Two-change combination and sweeps (PLAN §5c re-based by §5d before any sweep job started) — PENDING
+hyb39_t99g = hyb39_top99 + hyb39_gopt (paired with ours38b_s, hyb39_top99 and hyb39_gopt); sweeps on hyb39_t99g: hyb39_tg_edge3 (edge risk weight 3.0), hyb39_tg_re5 (routes every 5 ticks), hyb39_tg_ch120 (route chunk cap 120), each paired with hyb39_t99g.
 ### 5.6 Physics probe (FINAL, diagnosis only; hyb39_top99; MANIFEST_39_drprobe.json, results/phase_3_9/eval/drprobe)
 8 DEV39 trials (2 face, 2 yaw, 2 reposition, 2 face with a fixture; hash-chosen) re-run with start, goal, grasp and object scale fixed under three physics settings: light / slippery (density 150, friction object 0.35, table 0.40, tool 0.40, fixture 0.35), nominal (Phase 3.8 values, density 300, all 0.60), heavy / grippy (density 1,000; 0.90 / 0.80 / 0.90 / 0.90). Successes: light 5 / 8, nominal 5 / 8, heavy 4 / 8. Three trials change outcome across settings: a reposition trial succeeds only light (0.50 kg; fails at 0.99 and 3.3 kg), a face-change trial with a wall loses the object when light (0.39 kg) and succeeds nominal and heavy, a yaw trial fails only heavy (2.0 kg). Five trials have the same outcome in all three settings. The planner's random stream is keyed by trial id and so also differs between settings; with 8 trials this is a qualitative check (video probe39), not a sensitivity estimate. The paired physics bins in §5.1 (90 vs 90 trials) are the quantitative check.
 

@@ -55,6 +55,13 @@ Null for each: the threshold is missed. Thresholds are decision criteria, not ta
 - Combination run (hyb39_comb): hyb39_top99 + every kept sweep setting + H2 (optimized grasp) if kept + H3 (retrained models) if kept, run once on DEV39. ours39 = hyb39_comb if it is not worse than the best single kept configuration, otherwise that configuration. If nothing beyond hyb39_top99 is kept, ours39 = hyb39_top99 and no combination run is needed.
 - Selection bias: ours39 is picked from ≥ 7 configurations on the same 180 DEV39 trials, so its DEV39 gain is optimistic; LOCKED39 (341 untouched trials) is the only unbiased comparison.
 
+## 5d. Amendment: sweeps re-based on top99 + optimized grasp (written 2026-11-14 06:04 CET, after the H2 result and before any sweep job started)
+- H2 outcome: hyb39_gopt 125 / 180 vs ours38b_s 109 (+16, p 0.007; face +5, yaw +7, reposition +4; on the 157 trials valid under both, 109 vs 94, p 0.008) → kept by §5b. Two changes are now kept (hyb39_top99, hyb39_gopt).
+- The two-change combination hyb39_t99g (top99 + optimized grasp) runs now on DEV39 (it is the §5b combination of the kept changes so far).
+- The three §5c sweep settings (edge risk 3.0, routes every 5 ticks, chunk cap 120) are re-based on hyb39_t99g (hyb39_tg_edge3, hyb39_tg_re5, hyb39_tg_ch120; the hyb39_t99_* versions never ran) and each is compared paired with hyb39_t99g; kept under the same rule (≥ +4 of 180, no task stratum loses > 5 pp).
+- ours39 = hyb39_t99g + kept sweep settings + hyb39_m39's retrained models if H3 is kept (vs ours38b_s, §5b rule); if more than one addition to hyb39_t99g is kept, the full combination is run once and replaces hyb39_t99g + the best single addition only if it is not worse. If hyb39_t99g itself is worse than hyb39_gopt alone, ours39 is built on hyb39_gopt instead (same rule).
+- Queue order changed accordingly: hyb39_m39 → hyb39_t99g → sweeps → ours36 DEV39 reference → LOCKED39 fixed baselines.
+
 ## 6. Videos (diagnosis)
 3 × 3 mosaic of ours39 (six seen-split panels, three test-split panels, 2/3 successes then 1/3 failures, distinct counted episodes); 2 × 3 overview (clean / contact-annotated); same-trial comparisons ours36 / ours38b / ours39; grasp gallery (each tool's G39 grasps, chosen grasp marked); same trial under different randomized physics; learned vs simulated route choice at the same state (D2-style); failure clips by failure class. 1.0×, native resolution, white separators, sidebar with goal/current orientation; copies in interesting_results/309.
 

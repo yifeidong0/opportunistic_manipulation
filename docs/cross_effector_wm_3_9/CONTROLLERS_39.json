@@ -89,7 +89,31 @@
   },
   "desc": "Phase 3.9 H3: ours38b_s with the models retrained on all Phase 3.8 play + the randomized multi-grasp play P39 (tick model l1_39 with fixture yaw; macro model l2_39all_s0); planner, gate and grasp unchanged."
  },
- "hyb39_t99_edge3": {
+ "hyb39_t99g": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80,
+   "n_top": 99
+  },
+  "desc": "Phase 3.9 two-change combination (PLAN \u00a75d): hyb39_top99 (tick model scores every route candidate) + hyb39_gopt (each tool's capability-optimized grasp); everything else as ours38b_s.",
+  "grasp_policy": "opt39"
+ },
+ "hyb39_tg_edge3": {
   "mode": "hyb38",
   "wm": "results/phase_3_8/models/l1_38b",
   "wm36": "results/phase_3_8/models/l1_38b",
@@ -110,12 +134,13 @@
    "chunk": 80,
    "n_top": 99
   },
-  "desc": "Phase 3.9 sweep (on hyb39_top99): workspace-edge risk weight 3.0 instead of 1.0 for both the MPC36 anchor (w_edge36) and the route risk (w_edge); object pushed out of reach (cube_lost) is the largest failure class (16/180 under hyb39_top99, 11 of them while MPC36 acts).",
+  "desc": "Phase 3.9 sweep (on hyb39_t99g, PLAN \u00a75d): workspace-edge risk weight 3.0 instead of 1.0 for the MPC36 anchor (w_edge36) and the route risk (w_edge).",
+  "grasp_policy": "opt39",
   "planner36": {
    "w_edge36": 3.0
   }
  },
- "hyb39_t99_re5": {
+ "hyb39_tg_re5": {
   "mode": "hyb38",
   "wm": "results/phase_3_8/models/l1_38b",
   "wm36": "results/phase_3_8/models/l1_38b",
@@ -136,9 +161,10 @@
    "chunk": 80,
    "n_top": 99
   },
-  "desc": "Phase 3.9 sweep (on hyb39_top99): routes considered every 5 ticks (at a new MPC36 intention) instead of 10."
+  "desc": "Phase 3.9 sweep (on hyb39_t99g, PLAN \u00a75d): routes considered every 5 ticks (at a new MPC36 intention) instead of 10.",
+  "grasp_policy": "opt39"
  },
- "hyb39_t99_ch120": {
+ "hyb39_tg_ch120": {
   "mode": "hyb38",
   "wm": "results/phase_3_8/models/l1_38b",
   "wm36": "results/phase_3_8/models/l1_38b",
@@ -159,6 +185,7 @@
    "chunk": 120,
    "n_top": 99
   },
-  "desc": "Phase 3.9 sweep (on hyb39_top99): route execution chunk cap 120 ticks instead of 80 (78 of 333 executed routes under hyb39_top99 were cut by the 80-tick cap)."
+  "desc": "Phase 3.9 sweep (on hyb39_t99g, PLAN \u00a75d): route execution chunk cap 120 ticks instead of 80.",
+  "grasp_policy": "opt39"
  }
 }

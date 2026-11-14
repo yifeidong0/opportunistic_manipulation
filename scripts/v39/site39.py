@@ -21,9 +21,10 @@ NAMES = {"ours36": ("Reference — frozen Phase 3.6 controller (ours36)", "Obser
          "hyb39_sig10": ("Variant — looser route gate (hyb39_sig10)", "As ours38b, with the gate's ensemble-spread threshold raised from 0.6 to 1.0."),
          "hyb39_gopt": ("Variant — capability-optimized grasp (hyb39_gopt)", "As ours38b, but each tool is held with the grasp that maximized simulated route-pool progress on training-object states, instead of the trial's drawn grasp."),
          "hyb39_m39": ("Variant — models retrained on randomized multi-grasp play (hyb39_m39)", "As ours38b, with the tick and macro models retrained on all earlier play plus the randomized-physics, three-grasps-per-context play P39."),
-         "hyb39_t99_edge3": ("Sweep — stronger workspace-edge risk (hyb39_t99_edge3)", "hyb39_top99 with edge-risk weight 3 instead of 1 for the local planner and the routes."),
-         "hyb39_t99_re5": ("Sweep — routes considered every 5 ticks (hyb39_t99_re5)", "hyb39_top99 with route proposals every 5 instead of 10 ticks."),
-         "hyb39_t99_ch120": ("Sweep — longer route execution (hyb39_t99_ch120)", "hyb39_top99 with the route chunk cap raised from 80 to 120 ticks.")}
+         "hyb39_t99g": ("Combination — every-candidate route scoring + optimized grasp (hyb39_t99g)", "hyb39_top99 and hyb39_gopt together; everything else as ours38b."),
+         "hyb39_tg_edge3": ("Sweep — stronger workspace-edge risk (hyb39_tg_edge3)", "hyb39_t99g with edge-risk weight 3 instead of 1 for the local planner and the routes."),
+         "hyb39_tg_re5": ("Sweep — routes considered every 5 ticks (hyb39_tg_re5)", "hyb39_t99g with route proposals every 5 instead of 10 ticks."),
+         "hyb39_tg_ch120": ("Sweep — longer route execution (hyb39_tg_ch120)", "hyb39_t99g with the route chunk cap raised from 80 to 120 ticks.")}
 for k, v in CTRL.items():
     if k.startswith("ours39") or k == "hyb39_comb":
         NAMES.setdefault(k, (f"Ours (Phase 3.9) — {v.get('short', k)} ({k})", v.get("desc", "")))
@@ -46,7 +47,7 @@ def key_table(st, ctrls):
         rows.append(f"<tr><td><b>{escape(name)}</b><div class=\"muted\">{escape(desc)}</div></td><td>{s} / {n} ({100 * s / n:.1f} %)</td><td>{cnt(lambda r: MAN[r['id']].get('stratum') == 'face')}</td>"
                     f"<td>{cnt(lambda r: MAN[r['id']].get('stratum') == 'yaw')}</td><td>{cnt(lambda r: MAN[r['id']]['family'] == 'reposition')}</td><td>{sum(r.get('reason') == 'cube_lost' for r in R)}</td>"
                     f"<td>{sum(bool(r.get('invalid_start')) for r in R)}</td><td>{stt}</td></tr>")
-    return ('<div class="tw"><table><thead><tr><th>controller (one-sentence description)</th><th>success</th><th>face-change tasks</th><th>yaw tasks</th><th>reposition</th><th>object pushed out of reach</th><th>invalid starts (counted as failures)</th><th>status</th></tr></thead><tbody>'
+    return ('<div class="tw"><table><thead><tr><th>controller (one-sentence description)</th><th>success</th><th>face-change tasks</th><th>yaw tasks</th><th>reposition</th><th>object pushed out of reach</th><th>flagged starts (kept with their measured outcome)</th><th>status</th></tr></thead><tbody>'
             + "".join(rows) + "</tbody></table></div>")
 
 
@@ -70,7 +71,7 @@ def build():
     add(f'<p class="pill">Status: {escape(st)}</p><p class="muted">Built {time.strftime("%Y-%m-%d %H:%M CET")} from immutable records (results/phase_3_9). Authoritative documents: docs/cross_effector_wm_3_9/REPORT_39.md and RESULTS_39.md. Every count carries its denominator.</p>')
     add("<h2>Main result on the untouched trials (LOCKED39, 341)</h2>")
     add(block(RP, "0.", 3, own=True) if RP else "")
-    add(key_table("locked39", final3) + '<p class="muted">Face-change tasks require the object to end on a different support face; yaw tasks an in-plane rotation (possibly with position); reposition tasks a planar position. Invalid starts (pre-registered rule: the object does not settle or the tool touches it at reset) count as failures for every controller. Paired differences and p-values: RESULTS_39 §6.</p>')
+    add(key_table("locked39", final3) + '<p class="muted">Face-change tasks require the object to end on a different support face; yaw tasks an in-plane rotation (possibly with position); reposition tasks a planar position. Flagged starts (pre-registered validity rule: the object does not settle, drifts before first contact, or settles within 1.5 tolerances of the goal) keep their measured outcome in every count; paired results restricted to starts valid under both controllers are in RESULTS_39. Paired differences and p-values: RESULTS_39 §6.</p>')
     if ours:
         add("<h2>Overall qualitative results</h2>")
         add(pg.video("mos39", f"3 × 3 mosaic of {escape(NAMES[ours][0])}. Panels 1–6: training-split object and tool; panels 7–9: test-split object or tool (assets used in earlier phases; starts, goals, physics and most grasps new). Per panel two thirds successes, then one third failures, distinct real counted episodes dealt round robin over fixture height, object and tool. Curated qualitative evidence, never a rate."))
@@ -86,7 +87,7 @@ def build():
     add('<p>Each sheet shows every bank grasp of one tool rendered in the gripper; the chosen grasp (highest repertoire capability) is framed.</p>' + grasp_gallery(pg))
     add("<h2>Randomized multi-grasp play and retrained models</h2>" + block(RM, "3.", 3, own=True) + block(RM, "4.", 3, own=True))
     add("<h2>Development ablations (DEV39, 180 trials, one change at a time)</h2>")
-    dev_ctrls = ["ours36", "ours38b_s", "hyb39_top99", "hyb39_sig10", "hyb39_gopt", "hyb39_m39", "hyb39_t99_edge3", "hyb39_t99_re5", "hyb39_t99_ch120"] + [k for k in CTRL if k == "hyb39_comb" or k.startswith("ours39")]
+    dev_ctrls = ["ours36", "ours38b_s", "hyb39_top99", "hyb39_sig10", "hyb39_gopt", "hyb39_m39", "hyb39_t99g", "hyb39_tg_edge3", "hyb39_tg_re5", "hyb39_tg_ch120"] + [k for k in CTRL if k == "hyb39_comb" or k.startswith("ours39")]
     add(key_table("dev39", dev_ctrls))
     for pre in ("5.0", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7"):
         add(block(RM, pre, 3))
