@@ -6,7 +6,7 @@ Updated: 2026-11-14 01:35 CET. Status: **Phase 3.8 CLOSED (D1 §5.14 and D2 §5.
 - Results (development third, 360 trials): RESULTS §5.9 (hierarchy 214, flat 210, seed 0), §5.10b (hyb38 231 = promoted ours38), §5.10c (hyb38_w36 229), §5.11c (ours38b_s 243, ours38b_all_s 239), §5.12 seed 1 (ours36 236, hyb38 237, ours38b_s 243; pooled differences ≤ 2.5 pp, none significant), §5.13 route attribution (exploratory), §5.14 D1 (pre-registered, FINAL).
 - Gates: A passed on count; B not met for the macro model (audit §4.9, verdict unchanged); C not met; D not run — LOCKED38 (673) untouched, needs the user's decision.
 - REPORT_38.md answers 1–11, §3 closure and next steps current. CONTROLLERS_38.json holds every controller incl. hyb38b_orc (PRIVILEGED).
-- Pages: main https://claude.ai/artifact/J2KtTQKHiYzZVdW2b545Ve (v6, 00:30; seed-1 column, §5.12–5.14; html republished, 42 assets unchanged); companion https://claude.ai/artifact/UM95kFXwCV486K8acctTwd (v5). URLs in ARTIFACT_URLS_38.json.
+- Pages: main https://claude.ai/artifact/J2KtTQKHiYzZVdW2b545Ve (v7, 2026-11-14 14:54: §5.15 D2 added; v6, 00:30; seed-1 column, §5.12–5.14; html republished, 42 assets unchanged); companion https://claude.ai/artifact/UM95kFXwCV486K8acctTwd (v5). URLs in ARTIFACT_URLS_38.json.
 - FAILURES_38.md is from 20:36 (seed 0 only); regenerate with `python scripts/v38/failures38.py` if seed-1 rows are wanted.
 
 ## Resume (every command skips finished outputs; delete the matching jobs/*.done before relaunching a queue)

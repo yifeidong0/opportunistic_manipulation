@@ -16,4 +16,4 @@ All videos: 1.0× simulation speed (checked against the manifests' slot ticks), 
 | videos/fail39/compare.mp4 | REPORT §3 "Failures and limits": ours39 failure gallery on LOCKED39 | results/phase_3_9/videos/fail39/ | 242.0 s, 2670 × 480 | columns = object pushed out of reach / face-change timeout / yaw-position timeout; first 4 of each class in sha256(id:39fail) order; different trials per cell |
 | grasp_sheets/sheet_<tool>.jpg | "Grasp bank and grasp optimization" | results/phase_3_9/figures/grasps/ (scripts/v39/graspfig39.py) | 20 sheets | every G39 grasp of one tool rendered in the gripper; the chosen (highest-capability) grasp is framed |
 
-Artifact URL and version: to be filled at publication (the page is published only when no evaluation job runs).
+Artifact URL and version: https://claude.ai/artifact/4BD7q2GJXd5Q5CtnEHaSGH — version 5 (version id 1794664415-8430), published 2026-11-14 14:54 CET in five uploads (64 MB per-publish limit); 65 asset files + page, identical to results/phase_3_9/artifact/files.json.
