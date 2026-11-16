@@ -12,7 +12,7 @@ sys.path.insert(0, "scripts/v39"); sys.path.insert(0, "scripts/v36"); sys.path.i
 import plans39 as P39
 
 D = Path("docs/cross_effector_wm_3_10"); MAN = {}
-for f in ("MANIFEST_310_full.json", "MANIFEST_310_devface.json", "MANIFEST_310_train.json"):
+for f in ("MANIFEST_310_full.json", "MANIFEST_310_devface.json", "MANIFEST_310_train.json", "MANIFEST_310_freshface.json"):
     if (D / f).exists():
         MAN.update({t["id"]: t for t in json.load(open(D / f))["trials"]})
 METHOD = {"anchor310": "Anchor — Phase 3.9 controller (MPC + macro-model routes), corrected geometry",
@@ -31,7 +31,7 @@ def ids_of(st):
     rd = lambda f: [l.strip() for l in open(D / f) if l.strip()]
     dev = lambda: rd("DEV310_ids.txt") + rd("DEVFACE310_ids.txt")
     return {"dev": dev, "dev_s1": dev, "dev_s2": dev, "dev_s3": dev, "dev_s4": dev, "dev_s5": dev, "hold": lambda: rd("HOLD310_ids.txt"), "hold_s1": lambda: rd("HOLD310_ids.txt"),
-            "smoke": lambda: rd("SMOKE310_ids.txt"), "spare": lambda: rd("SPARE310_ids.txt")}[st]()
+            "smoke": lambda: rd("SMOKE310_ids.txt"), "spare": lambda: rd("SPARE310_ids.txt"), "fresh": lambda: rd("FRESHFACE310_ids.txt"), "fresh_s1": lambda: rd("FRESHFACE310_ids.txt")}[st]()
 
 
 P39.rec_path = rec_path; P39.ids_of = ids_of; P39.MAN = MAN; P39.VO = Path("results/phase_3_10/videos"); P39.METHOD.update(METHOD)
