@@ -49,14 +49,18 @@ def play_entries():
 
 
 def wm_entries():
-    out = []; mp = V / "wm310" / "wm310.mp4"; j = mp.with_suffix(".json")
-    if mp.exists() and j.exists():
+    out = []
+    for mp, stem, which in ((V / "wm310" / "wm310.mp4", "wm310", "validation roots of the play graph (sha256 subset)"), (V / "wm310" / "wm310_b.mp4", "wm310b", "the remaining roots (disjoint from the first video)")):
+        j = mp.with_suffix(".json")
+        if not (mp.exists() and j.exists()):
+            continue
         m = json.loads(j.read_text()); E = m.get("episodes", []); n = len(E); fc = sum(1 for e in E if e.get("face_change"))
-        cap = (f"World model versus simulator on {n} held-out play segments (start states from validation roots never used for training; {fc} of them change the support face), 1.0×, 0.4 s white between segments. "
+        cap = (f"World model versus simulator on {n} corrected-geometry play segments from {which}; none was used to train either model ({fc} change the support face). 1.0×, 0.4 s white between segments. "
                "Left: the simulator's recorded rollout. Middle: the tick model L1 driving the same executor on its own predictions (member mean solid, the five members as blue wireframes; the arm is not predicted). "
-               "Right: the anchor's macro model L2, which predicts only the settled end state (keyframe). The sidebar gives measured and predicted settled rotations and their errors.")
-        for k, (f, a, b) in enumerate(stage(mp, "wm310")):
-            out.append(dict(file=f, section="wm", title=f"World model vs simulator, part {k + 1}", caption=cap))
+               "Right: the anchor's macro model L2, which predicts only the settled end state (keyframe). The sidebar gives measured and predicted settled rotations, their errors and the no-motion error.")
+        parts = stage(mp, stem)
+        for k, (f, a, b) in enumerate(parts):
+            out.append(dict(file=f, section="wm", title=f"World model vs simulator ({'first' if stem == 'wm310' else 'second'} set of segments)" + (f", part {k + 1} of {len(parts)}" if len(parts) > 1 else ""), caption=cap))
     return out
 
 
