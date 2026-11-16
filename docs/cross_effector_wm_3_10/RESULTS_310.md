@@ -1,6 +1,6 @@
 # Phase 3.10 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-16 22:26 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED. Physics: every Phase 3.10 number uses convex-decomposition collision (OPLAY_OBJ_COLLISION=decomp, asserted by scripts/v310/eval310.py); no Phase 3.9 hull-physics number is pooled with them.
+Updated: 2026-11-16 22:42 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED. Physics: every Phase 3.10 number uses convex-decomposition collision (OPLAY_OBJ_COLLISION=decomp, asserted by scripts/v310/eval310.py); no Phase 3.9 hull-physics number is pooled with them.
 
 ## 0. Pre-registration (written 13:29, before any development result of a Phase 3.10 controller)
 - **Panels.** DEV310 (108 trials, 3 per cell of the 36-cell generator, salt ':310') + DEVFACE310 (71 support-face-change trials, salt ':310face'): development; the primary development stratum is the 102 face-change trials of both. HOLD310 (177 trials, 5 per cell): untouched until Gate D, evaluated once. SMOKE310 (36) and SPARE310 (27): smoke and videos only. TRAIN310 (295, training objects and tools only): counterfactual training roots, never evaluated.
@@ -209,4 +209,29 @@ Because HOLD310 has been read, it is now *previously evaluated* and cannot confi
 - **Noise floor** (measured, existing records): two seeds of the same anchor disagree on 7 of 48 holdout face-change trials and 25 of 142 holdout trials; on ~87 paired development face trials, seed noise alone gives a net-difference SD of about ±3.5 trials.
 - **Promotion to confirmation:** net gain ≥ +5 paired face-change trials and object loss not more than 3 pp above the anchor's. If several arms qualify, the largest net gain; a combination of two qualifying settings is screened as its own arm before it can be promoted. If none qualifies by 05:00, the arm with the largest net gain is still run on FRESHFACE310, labelled *exploratory confirmation*, so the night ends with an untouched-data answer either way.
 - **Confirmation:** candidate vs anchor310 on FRESHFACE310, seeds 0 and 1; primary: settled success over both seeds, exact trial-clustered sign-flip test (as Gate D); secondary: object loss, and the candidate vs anchor310 on the 77 development non-face trials (seed 0) as a regression check. No optional stopping; complete and partial denominators reported.
+
+## 13. In-domain vs out-of-distribution breakdown (FINAL for the panels shown, 22:42; scripts/v310/split310.py → results/phase_3_10/analysis/split310.json)
+In-domain = training-split target object **and** training-split held object (tool); out-of-distribution (OOD) = test-split object or test-split tool, never seen in any model's training data. Instance-level split: the same 35 objects and 20 tools occur across the two splits' cells, and no object category is held out. Settled successes over valid trials; paired contrasts vs anchor310 within each split (valid under both, exact McNemar).
+
+| panel | method | in-domain: success / valid | vs anchor (W / L, p) | OOD: success / valid | vs anchor (W / L, p) |
+|---|---|---|---|---|---|
+| development, face changes (102) | Anchor (frozen BA-H2MPC) | 8 / 20 (40 %) | — | 19 / 67 (28 %) | — |
+| development, face changes (102) | Flat (no macro model) | 7 / 21 (33 %) | 0 / 1, p=1.00 | 11 / 66 (17 %) | 3 / 11, p=0.057 |
+| development, face changes (102) | Simulator oracle (PRIVILEGED) | 5 / 21 (24 %) | 0 / 4, p=0.12 | 21 / 66 (32 %) | 9 / 6, p=0.61 |
+| development, face changes (102) | Adapted (fine-tuned, physical loss) | 4 / 20 (20 %) | 1 / 5, p=0.22 | 14 / 66 (21 %) | 1 / 6, p=0.12 |
+| development, face changes (102) | Ours (fine-tuned + ranking loss) | 5 / 20 (25 %) | 0 / 3, p=0.25 | 14 / 68 (21 %) | 2 / 7, p=0.18 |
+| development, face changes (102) | MPC only (no route step) | 8 / 20 (40 %) | 1 / 1, p=1.00 | 17 / 68 (25 %) | 3 / 5, p=0.73 |
+| development, all goals (179) | Anchor (frozen BA-H2MPC) | 22 / 35 (63 %) | — | 63 / 117 (54 %) | — |
+| development, all goals (179) | Ours (fine-tuned + ranking loss) | 19 / 37 (51 %) | 0 / 4, p=0.12 | 54 / 118 (46 %) | 4 / 13, p=0.049 |
+| holdout seed 0 (177) | Anchor (frozen BA-H2MPC) | 23 / 32 (72 %) | — | 78 / 114 (68 %) | — |
+| holdout seed 0 (177) | Ours (fine-tuned + ranking loss) | 22 / 33 (67 %) | 0 / 2, p=0.50 | 75 / 111 (68 %) | 6 / 8, p=0.79 |
+| holdout seed 0 (177) | MPC only (no route step) | 23 / 32 (72 %) | 0 / 0, p=1.00 | 80 / 114 (70 %) | 8 / 6, p=0.79 |
+| holdout seed 1 (177) | Anchor (frozen BA-H2MPC) | 24 / 34 (71 %) | — | 77 / 113 (68 %) | — |
+| holdout seed 1 (177) | Ours (fine-tuned + ranking loss) | 25 / 34 (74 %) | 2 / 2, p=1.00 | 79 / 115 (69 %) | 9 / 7, p=0.80 |
+| holdout face changes, seed 0 (59) | Anchor (frozen BA-H2MPC) | 4 / 12 (33 %) | — | 11 / 38 (29 %) | — |
+| holdout face changes, seed 0 (59) | Simulator oracle (PRIVILEGED) | 7 / 13 (54 %) | 2 / 0, p=0.50 | 12 / 39 (31 %) | 4 / 4, p=1.00 |
+| holdout face changes, seed 0 (59) | Ours (fine-tuned + ranking loss) | 4 / 12 (33 %) | 0 / 0, p=1.00 | 8 / 36 (22 %) | 1 / 4, p=0.38 |
+| holdout face changes, seed 0 (59) | MPC only (no route step) | 4 / 12 (33 %) | 0 / 0, p=1.00 | 12 / 38 (32 %) | 2 / 1, p=1.00 |
+
+Reading: most arms succeed more often in-domain than OOD on face changes (anchor 8 / 20 vs 19 / 67 on development; exceptions: the oracle on development, 5 / 21 vs 21 / 66, and the adapted model, 4 / 20 vs 14 / 66), but the in-domain cells are small (20–21 valid development face trials), and no arm's deficit or gain against the anchor is specific to one split: the fine-tuned macro model trails in both (development face changes 0 / 3 in-domain, 2 / 7 OOD), and the oracle and MPC-only arms tie in both. Generalization from training-split to test-split objects and tools is therefore not where the learned components gain or lose.
 
