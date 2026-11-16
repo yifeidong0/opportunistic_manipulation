@@ -178,5 +178,31 @@
   },
   "grasp_policy": "opt39",
   "desc": "Ablation added 16:13 on 2026-11-16 (after Gate B, before any ours310 development result beyond 3 trials; not part of the pre-registered primary contrast): anchor310 with the route layer switched off (route_every 1e9, so no route pool is built, ranked or executed) \u2014 the short-horizon MPC with the tick model L1 l1_38b, staged goal and optimized grasp only. Tests whether the hierarchy contributes under corrected geometry (paper ablation 'L2 vs short-horizon L1')."
+ },
+ "anchor310_k4": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80,
+   "route": "learned",
+   "n_top": 4,
+   "shadow": false
+  },
+  "grasp_policy": "opt39",
+  "desc": "Post-hoc exploratory development arm (registered 2026-11-16 22:27, after Gate D; RESULTS \u00a711): anchor310 unchanged except a top-4 macro-model shortlist (n_top 4 instead of 2), testing whether shortlist pruning (RESULTS \u00a78) costs face changes. Development face-change trials only; not a promotion candidate without a fresh holdout."
  }
 }
