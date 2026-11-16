@@ -1,6 +1,6 @@
 # Phase 3.10 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-16 22:18 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED. Physics: every Phase 3.10 number uses convex-decomposition collision (OPLAY_OBJ_COLLISION=decomp, asserted by scripts/v310/eval310.py); no Phase 3.9 hull-physics number is pooled with them.
+Updated: 2026-11-16 22:26 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED. Physics: every Phase 3.10 number uses convex-decomposition collision (OPLAY_OBJ_COLLISION=decomp, asserted by scripts/v310/eval310.py); no Phase 3.9 hull-physics number is pooled with them.
 
 ## 0. Pre-registration (written 13:29, before any development result of a Phase 3.10 controller)
 - **Panels.** DEV310 (108 trials, 3 per cell of the 36-cell generator, salt ':310') + DEVFACE310 (71 support-face-change trials, salt ':310face'): development; the primary development stratum is the 102 face-change trials of both. HOLD310 (177 trials, 5 per cell): untouched until Gate D, evaluated once. SMOKE310 (36) and SPARE310 (27): smoke and videos only. TRAIN310 (295, training objects and tools only): counterfactual training roots, never evaluated.
@@ -13,7 +13,7 @@ Updated: 2026-11-16 22:18 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, 
 ### 1.1 Object geometry (scripts/v310/geom_audit310.py → results/phase_3_10/audit/geom_audit310.json)
 All 36 benchmark objects of Phases 3.5–3.9 collide as convex pieces (7 YCB from ManiSkill's decomposed collision meshes, 29 scanned objects decomposed with CoACD, 1–32 pieces); no object falls back to a single hull. A PhysX raycast probe on the simulator's own collision shapes (object upright on the table, 11 × 11 downward rays over its footprint, decomposition scene vs legacy one-hull scene) finds openings or top-surface concavity reachable from above on 24 objects (≥ 5 mm below the hull surface on ≥ 3 % of the rays); for the plant pot 117 of 121 rays enter the cavity, up to 84 mm below the hull rim. The geometric multi-body rule (scan surface splits into ≥ 2 separated bodies, each ≥ 5 % of 60,000 surface samples) excludes one scan (three separated bodies: 72 %, 15 %, 12 %); it is not drawn in any Phase 3.10 panel. Mass rule: density × decomposition volume (Phase 3.9: × hull volume); at equal density the new mass is 0.24–1.12 × the old one (median 0.94; the smallest ratios are the hollow figures and the pot).
 ### 1.2 Table, workspace and edge routes (code audit)
-The table is a 2 m × 2 m box (top at z = 0) under the whole workspace; an object counts as lost when |x| or |y| exceeds 0.42 m, and the TCP must stay in x ∈ [−0.42, 0.18] m, y ∈ [−0.36, 0.36] m. The physical table edge (±1 m) is out of reach, and the 0.42 m loss boundary is not a table edge. Table-edge flipping therefore needs a declared finite-table scene identical across arms; it was **not implemented** in this run (scope decision, §7).
+The table is a 2 m × 2 m box (top at z = 0) under the whole workspace; an object counts as lost when |x| or |y| exceeds 0.42 m, and the TCP must stay in x ∈ [−0.42, 0.18] m, y ∈ [−0.36, 0.36] m. The physical table edge (±1 m) is out of reach, and the 0.42 m loss boundary is not a table edge. Table-edge flipping therefore needs a declared finite-table scene identical across arms; it was **not implemented** in this run (scope decision, §10).
 ### 1.3 Exact-state restore (scripts/v310/restore310.py → results/phase_3_10/audit/restore310*.json)
 | check | result |
 |---|---|
@@ -168,3 +168,34 @@ Per seed (exact McNemar, valid under both): seed 0 all trials anchor 99 / ours 9
 | oracle310 (PRIVILEGED), face-change subset | 50 | 15 / 17 | 6 / 4 | 0.75 | 59: 8 / 5, p = 0.58 |
 
 Reading: on untouched trials the fine-tuned macro model ties the anchor overall (197 vs 199 of 287 pairs) and is lower on face changes (26 vs 31 of 96, p = 0.23), the same direction as development without significance; the development deficit on face changes (§7) therefore replicates in sign only. Removing the route step (mpc310) and privileged same-pool ranking (oracle310) both land within ±2 successes of the anchor on the holdout, as on development: neither better ranking of the deployed route pool nor the route step itself measurably changes success in this geometry. Holdout success rates are higher than development rates because DEV oversamples face changes (102 of 179 vs 59 of 177).
+
+## 10. Phase verdict, plan coverage and next experiments (22:25)
+**Verdict.** Phase 3.10 did not close the learned-versus-simulator planning gap by improving the learned ranking; under corrected geometry there was no same-pool gap to close. The privileged same-pool oracle ties the frozen anchor on development face changes (oracle-only 9, anchor-only 10 of 85 paired trials, p = 1.00) and on the holdout face-change trials (6 / 4 of 50, p = 0.75). Counterfactual fine-tuning of the macro model (ours310) fits training scenes, does not transfer offline (Gate B not met), is worse in closed loop on development (Gate C, not promoted) and ties on the holdout (Gate D). The route step itself adds little over its MPC (mpc310: development −2 of 87, holdout +2 of 145, both n.s.), while removing the learned shortlist from the route step hurts (flat310 3 / 12, p = 0.035). The evidence points to proposal coverage: a finishing route candidate exists at 3 of 85 face-change start states and at 42 of 977 closed-loop oracle decisions, and coverage or shortlist pruning is the earliest cause in 12 of 15 audited anchor failures. Research target (PLAN_310: ours within 5 pp of the same-pool oracle on face tasks while improving on the anchor): not met; ours is 8.3 pp below the oracle on development face changes (19 / 88 vs 26 / 87 valid) and does not improve on the anchor, which itself is level with the oracle.
+
+**Plan coverage** (PLAN_310 sections → what ran):
+| plan item | status | evidence / reason |
+|---|---|---|
+| §0 failure decomposition on corrected geometry | done, small | §8 (15 audited anchor failures; categories (i)–(v) plus gate) |
+| oracle-rank (same pool) | done | oracle310, §2, §9 |
+| oracle-search, oracle-execute | not run | the same-pool oracle showed no ranking headroom; a stronger search oracle is the first next step below |
+| A1 geometry audit, A2 workspace / edge audit | done | §1.1, §1.2 |
+| A3 synthesized SO(3) grasps, A4 multi-patch tools | not run | scope: grasps fixed to the anchor's capability-optimized bank grasps |
+| A5 maximum-library manifest (47 tools) | not run | the anchor's grasp optimization covers the 20 core tools only |
+| B table-edge route | not implemented | needs a declared finite-table scene (§1.2) |
+| B exact-state simulator ranking with restore verification | done | §1.3 (restore exact; re-execution noisy, 14 / 64) |
+| C corrected-geometry dual-graph play | done, small | 8 contexts, 4,000 charged ticks; documentaries only, not used for training |
+| C counterfactual same-state supervision + ranking consistency | done | CF310 §3, Gate B §4 |
+| C L2 distribution / mixture heads, L1 retraining | not run | Gate B failed on generalization, not on mean collapse |
+| D (1) oracle comparison | done | §2, §9 |
+| D (2) with vs without L2 / route layer | done | flat310, mpc310 |
+| D (3) dual-graph targeted collection at matched ticks | not run | — |
+| D (4) with vs without ranking consistency | done | ours310 vs ours310_ft (§2, §4): no difference that matters |
+| D (5)–(8) contact feedback, grasp diversity, physical grasp, tool selection, bare gripper | not run | scope |
+| two evaluation seeds for final conclusions | done | holdout seeds 0 and 1 (§9) |
+
+**Next experiments, in order of expected information.**
+1. *Proposal coverage before ranking.* Build a stronger privileged search (multi-primitive preparation and bounded parameter optimization from the saved state, PLAN oracle-search) on the development face-change trials and measure how often any reachable sequence finishes the face change. If it rarely does, the primitive repertoire (not models) is the bottleneck; if it often does, the missing candidates define what the proposer must add. Observable: finishing-candidate rate per start state vs the current 3 / 85.
+2. *Repertoire extension, measured by coverage.* Add the table-edge route in a declared finite-table scene and synthesized SO(3) grasps; score each addition first by coverage under the same-pool oracle (as in §5), and only then by closed-loop success.
+3. *Shortlist recall.* Six audited failures had a useful candidate outside the top-2 shortlist. A cheap test is top-k ∈ {3, 4} with the anchor's macro model on the development face trials (paired against anchor310), with object loss tracked, since flat310 showed that unfiltered routes lose objects.
+4. *Label noise.* Re-execution noise at trial start states (14 / 64) bounds any same-state supervision; repeated execution per candidate (k = 3) on a subset would show whether ranking labels improve enough to matter before any further macro-model training.
+Not recommended: more counterfactual data of the same kind (held-out regret flat from a quarter to all roots, §4) or further ranking losses on the current pool.
