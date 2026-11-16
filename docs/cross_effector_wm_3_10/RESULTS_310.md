@@ -1,8 +1,8 @@
 # Phase 3.10 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-16 14:47 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED. Physics: every Phase 3.10 number uses convex-decomposition collision (OPLAY_OBJ_COLLISION=decomp, asserted by scripts/v310/eval310.py); no Phase 3.9 hull-physics number is pooled with them.
+Updated: 2026-11-16 13:29 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED. Physics: every Phase 3.10 number uses convex-decomposition collision (OPLAY_OBJ_COLLISION=decomp, asserted by scripts/v310/eval310.py); no Phase 3.9 hull-physics number is pooled with them.
 
-## 0. Pre-registration (written 14:47, before any development result of a Phase 3.10 controller)
+## 0. Pre-registration (written 13:29, before any development result of a Phase 3.10 controller)
 - **Panels.** DEV310 (108 trials, 3 per cell of the 36-cell generator, salt ':310') + DEVFACE310 (71 support-face-change trials, salt ':310face'): development; the primary development stratum is the 102 face-change trials of both. HOLD310 (177 trials, 5 per cell): untouched until Gate D, evaluated once. SMOKE310 (36) and SPARE310 (27): smoke and videos only. TRAIN310 (295, training objects and tools only): counterfactual training roots, never evaluated.
 - **Arms.** anchor310 = the frozen Phase 3.9 controller ours39 unchanged (corrected geometry); flat310 = anchor without the macro model in the route step (L1 imagination on every route candidate, no uncertainty gate); oracle310 = PRIVILEGED same-pool route ranking by simulated outcomes; ours310 = anchor with the macro model fine-tuned on corrected-geometry counterfactual candidate sets with a ranking-consistency loss; ours310_ft = the same fine-tuning without the ranking loss (ablation).
 - **Gate B (offline, held-out CF310 roots).** ours310's macro model improves same-state top-1 regret and top-2 recall of the measured-best candidate over the anchor's macro model.
