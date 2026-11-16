@@ -9,7 +9,58 @@ import os, sys
 from pathlib import Path
 
 os.environ.setdefault("OPLAY_CATALOG", "docs/cross_effector_wm_3_9/CATALOG_39.json"); sys.path.insert(0, "src"); sys.path.insert(0, "scripts/v38")
-import wmvid38 as W
+import types as _types
+
+_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _patched(path, name, repl, package=None):
+    """Module built from path's source with exact, asserted replacements (the shared file itself is not edited)."""
+    src = Path(path).read_text()
+    for a, b in repl:
+        assert src.count(a) == 1, f"{name}: anchor not found exactly once: {a[:70]!r}"
+        src = src.replace(a, b)
+    mod = _types.ModuleType(name); mod.__file__ = str(path)
+    if package:
+        mod.__package__ = package
+    sys.modules[name] = mod; exec(compile(src, f"{path} [+ {name} patches]", "exec"), mod.__dict__); return mod
+
+
+# Arm-consistency fix (2026-11-17, user report: in the prediction panels only the tool moved while the arm stayed at its start / reset pose).
+# The rigid grasp fixes the tool to the gripper (T_WT = T_WG T_GT), so the prediction panels now draw the arm by IK at the PREDICTED gripper
+# pose: (1) imagine38's trace also records the predicted gripper rotation tR (before, the L1 tool pose combined the predicted gripper position
+# with the start rotation); (2) the L2 keyframe gets its predicted gripper pose from L2's TCP outputs (mu[12:15] displacement, mu[15:18]
+# rotation, as planning/mpc38._compose_m) and shows the tool; (3) render_pred sets the arm joints by IK seeded per panel from the previous
+# frame; frames without an IK solution keep the last solution and are counted (manifest ik_fail). The simulator panel was already correct.
+_IM = _patched(_ROOT / "src/opportunistic_play/phase38/imagine38.py", "imagine38_v310", [
+    ('tp=s["tp"].cpu().numpy().copy(), pc=pc.copy(),', 'tp=s["tp"].cpu().numpy().copy(), tR=s["tR"].cpu().numpy().copy(), pc=pc.copy(),')], package="opportunistic_play.phase38")
+W = _patched(_ROOT / "scripts/v38/wmvid38.py", "wmvid38", [
+    ('ep=int(np.argmax(P["ep"][k, 0]))))', 'ep=int(np.argmax(P["ep"][k, 0])), tcp=np.asarray(m0["tcp_p"], float) + Rc.apply(mu[12:15]), tR=(wxyz_to_R(m0["tcp_q"]) * R.from_rotvec(mu[15:18])).as_matrix()))'),
+    ('T_WG[:3, :3] = Rt; T_WG[:3, 3] = tp;', 'T_WG[:3, :3] = so3.mean_rotation(torch.as_tensor(tr["tR"]), 0).numpy() if "tR" in tr else Rt; T_WG[:3, 3] = tp;'),
+    ('im_l2 = E.render_pred(l2_mean, l2_mem, None, E.gh2)', 'Tg2 = np.eye(4); Tg2[:3, :3] = so3.mean_rotation(torch.as_tensor(np.stack([e["tR"] for e in E.l2_pred])), 0).numpy(); Tg2[:3, 3] = np.mean([e["tcp"] for e in E.l2_pred], 0); Tt2 = Tg2 @ T_GT; im_l2 = E.render_pred(l2_mean, l2_mem, (Tt2[:3, 3], R_to_wxyz(R.from_matrix(Tt2[:3, :3]))), E.gh2)'),
+    ('u = self.u; u.agent.robot.set_qpos(self.q_rest);', 'u = self.u; u.agent.robot.set_qpos(_arm_qpos(self, tool_pq, ghost is self.gh2));'),
+    ('L1-38 closed-loop imagination (mean solid, members = blue wireframes; arm not predicted)', 'L1 imagination (mean solid, members blue; arm: IK to predicted gripper)'),
+    ('"L2-38 endpoint KEYFRAME (interval unmodelled; members = orange wireframes)"', '"L2 endpoint KEYFRAME (interval unmodelled; members orange; arm: IK)"'),
+    ('manifest.append(dict(ctx=d.name,', 'manifest.append(dict(ik_fail=getattr(E, "ik_fail", 0), arm="ik_to_predicted_gripper", ctx=d.name,'),
+    ('\ndef main():', """
+def _arm_qpos(E, tool_pq, key):
+    \"\"\"Arm joints holding the tool at tool_pq with the recorded grasp: T_WG = T_WT T_GT^-1, IK seeded from this panel's previous frame (or the
+    recorded start joints); the recorded start joints when there is no tool pose; the last solution (counted in E.ik_fail) if IK has none.\"\"\"
+    q_start = np.asarray(E.L["qpos"][0], np.float32)
+    if tool_pq is None:
+        return torch.as_tensor(q_start)[None]
+    T_GT = np.asarray(E.L["T_GT"][0], float).reshape(4, 4); T_WT = np.eye(4); T_WT[:3, :3] = wxyz_to_R(np.asarray(tool_pq[1], float)).as_matrix(); T_WT[:3, 3] = np.asarray(tool_pq[0], float)
+    prevs = E.__dict__.setdefault("q_prev", {}); prev = prevs.get(key)
+    q, ok = E.u.ik_arm(T_WT @ np.linalg.inv(T_GT), q_init=(prev if prev is not None else q_start[:7]))
+    if not ok:
+        E.ik_fail = getattr(E, "ik_fail", 0) + 1; q = prev if prev is not None else q_start[:7]
+    prevs[key] = np.asarray(q, float)
+    return torch.as_tensor(np.concatenate([np.asarray(q, np.float32), q_start[7:]]))[None]
+
+
+def main():"""),
+])
+W.imagine = _IM.imagine
 
 _load = W.Macro38.load
 
