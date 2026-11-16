@@ -54,3 +54,8 @@
 - 16:31 P310 documentaries done: 5 contexts × first ≈ 3000 recorded ticks (406.6 + 384.4 + 398.7 + 399.7 + 425.2 s = 33.6 min at 1.0×; results/phase_3_10/videos/play/, concatenation play310_documentary.mp4); frames checked at start, middle and end of each (scan-outline ghosts, labels, reset cards). WM-vs-simulator video started 16:30.
 - 16:27 in-loop coverage from the oracle's simulated route pools (cover310.inloop, PARTIAL with the oracle's development records): 20 of 570 route decisions in 55 valid face-change trials had a candidate within 30 units of the goal; trials that ever had one succeeded 13 / 17, the others 4 / 38.
 - 16:31 page v5 published with the five documentaries.
+## 2026-11-16 16:33–17:08 CET
+- 16:58 WM-vs-simulator part 1 finished: only 129 segments lie in wmvid38's validation-root subset of P310 (737 s = 12.3 min, short of 20 min), so a disjoint part 2 from the remaining roots (OPLAY_WM_ROOTS=rest in scripts/v310/wmvid310.py; sidebar says "unseen play root"; none of P310 was used to train L1 or L2) started 17:06 (110 segments). Frames of part 1 checked.
+- 17:07 WM accuracy from the part-1 manifest (RESULTS §6): median settled-rotation error L1 13.5°, L2 19.3°, no motion 18.1° (129 segments).
+- 17:07 development (PARTIAL): anchor310 21 / 71 valid face trials, flat310 12 / 68, oracle310 20 / 65, ours310 9 / 42, ours310_ft 8 / 39; flat vs anchor 3 / 12 (p = 0.035); oracle vs anchor 8 / 7; ours310 vs anchor 2 / 5 (41 paired); in-loop coverage 25 / 713 oracle route decisions near the goal (RESULTS §5).
+- 17:08 hourly update of RESULTS, HANDOFF, RUN_LOG, UPDATES; page rebuilt and republished.

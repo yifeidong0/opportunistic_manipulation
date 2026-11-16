@@ -52,6 +52,52 @@ def _ghosts310(self, u, n, color):
 
 W.Ghosts.__init__ = _ghosts310
 
+# OPLAY_WM_ROOTS=rest: the segments whose root is NOT in wmvid38's validation subset (sha256(ctx|scene:root) % 5 != 0), for a second, disjoint
+# part. No P310 context was used to train L1 or L2 (both were trained on Phase 3.8 play), so these are unseen too; the sidebar says so instead of
+# "held-out root".
+if os.environ.get("OPLAY_WM_ROOTS") == "rest":
+    import hashlib
+    import numpy as np
+
+    def _pick_rest(root, n, seed=0):
+        out = []; rng = np.random.default_rng(seed)
+        for d in sorted(Path(root).iterdir()):
+            if not (d / "index.json").exists():
+                continue
+            I = _json.loads((d / "index.json").read_text())
+            for si in range(len(I["scenes"])):
+                rf = d / f"rec_{si:05d}.json"; nf = d / f"sc_{si:05d}.npz"
+                if not rf.exists() or not nf.exists():
+                    continue
+                for r in _json.loads(rf.read_text()):
+                    if r.get("traj") is None or r["endpoint"] == "entry_fail" or r["family"] not in ("tpivot", "hpivot", "seat", "poke", "slide"):
+                        continue
+                    if int(hashlib.sha256(f"{d.name}|{si}:{r.get('root')}".encode()).hexdigest()[:8], 16) % 5 == 0:
+                        continue
+                    out.append((d, si, r))
+        face = [x for x in out if x[2].get("face_change")]; rest = [x for x in out if not x[2].get("face_change")]; rng.shuffle(face); rng.shuffle(rest)
+        sel = []; seen = set()
+        for pool in (face, rest):
+            for x in pool:
+                if len(sel) >= n:
+                    break
+                k = (x[0].name, x[2]["family"])
+                if k in seen and len(pool) > n:
+                    continue
+                seen.add(k); sel.append(x)
+        return sel[:n]
+
+    W.pick_rows = _pick_rest
+    from PIL import ImageDraw as _ID
+    _text = _ID.ImageDraw.text
+
+    def _text_rest(self, xy, text, *a, **k):
+        if isinstance(text, str):
+            text = text.replace("held-out root", "unseen play root")
+        return _text(self, xy, text, *a, **k)
+
+    _ID.ImageDraw.text = _text_rest
+
 if __name__ == "__main__":
     from opportunistic_play.envs.cube_scene import object_collision_mode
     assert object_collision_mode() == "decomp"

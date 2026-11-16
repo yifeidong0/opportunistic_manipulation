@@ -26,5 +26,9 @@
  {
   "t": "2026-11-16 16:14",
   "text": "Why the offline gate fails: fine-tuning fits the training scenes (ranking-loss model regret 9.3 vs 19.4 on training groups) but held-out regret does not change with a quarter, half or all of the data. Offline coverage: at a face-change start state, a pool candidate that reaches the goal exists in only 3 of 85 groups. A short-horizon-MPC-only ablation (no route step) was added to the development queue to test whether the hierarchy contributes at all under corrected geometry."
+ },
+ {
+  "t": "2026-11-16 17:08",
+  "text": "Development panel at about 80 % of the face-change baselines and 50 % of the fine-tuned arms (partial): the anchor solves 21 of 71 valid face-change trials; removing the macro-model shortlist loses 12 and wins 3 paired trials (p = 0.035); the simulator oracle ties (8 / 7); the fine-tuned models trail (2 / 5 and 1 / 5, not significant). In the oracle's own runs, only 25 of 713 route decisions offered any candidate near the goal; trials that did succeeded 15 of 20 times, the rest 5 of 45. On unseen corrected-geometry play, the tick model beats a no-motion prediction (median 13.5\u00b0 vs 18.1\u00b0) but the macro model does not (19.3\u00b0)."
  }
 ]

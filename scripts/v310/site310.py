@@ -91,6 +91,24 @@ def videos(section=None, pending=""):
     return "".join(out)
 
 
+def wm_table():
+    """Settled-rotation error of the anchor's tick model (L1) and macro model (L2) on the P310 segments shown in the WM videos, against predicting no motion."""
+    import statistics as st
+    E = []
+    for f in sorted(Path("results/phase_3_10/videos/wm310").glob("wm310*.json")):
+        E += json.loads(f.read_text()).get("episodes", [])
+    if not E:
+        return ""
+    rows = []
+    for name, sub in (("all segments", E), ("object rotated ≥ 20°", [x for x in E if x["measured_deg"] >= 20]), ("support-face change", [x for x in E if x.get("face_change")])):
+        if not sub:
+            continue
+        l2 = [x for x in sub if x.get("l2_err_deg") is not None]
+        rows.append(f'<tr><td>{e(name)}</td><td class="r">{len(sub)}</td><td class="r">{st.median(x["l1_err_deg"] for x in sub):.1f}°</td><td class="r">{st.median(x["l2_err_deg"] for x in l2):.1f}°</td><td class="r">{st.median(x["measured_deg"] for x in sub):.1f}°</td><td class="r">{sum(x["l1_err_deg"] < x["measured_deg"] for x in sub)}</td><td class="r">{sum(x["l2_err_deg"] < x["measured_deg"] for x in l2)}</td></tr>')
+    return ('<div class="tw"><table><thead><tr><th>Segments</th><th class="r">n</th><th class="r">Tick model L1</th><th class="r">Macro model L2</th><th class="r">No motion</th><th class="r">L1 beats no motion</th><th class="r">L2 beats no motion</th></tr></thead><tbody>' + "".join(rows)
+            + '</tbody></table></div><p class="figcap">Median error of the predicted settled rotation on the corrected-geometry play segments shown below (none was used to train either model; both were trained on Phase 3.8 play). No motion = predicting that the object does not turn, whose error is the measured rotation itself. The tick model beats it on most segments; the macro model\'s settled poses are at the no-motion level.</p>')
+
+
 GB_NAMES = {"38b_all_s0": "Anchor's macro model (Phase 3.8 play data)", "310_ft_s0": "Fine-tuned on counterfactual sets, physical loss (ours310_ft)", "310_rank_s0": "Fine-tuned + ranking-consistency loss (ours310)"}
 
 
@@ -231,7 +249,7 @@ code {{ font:.85rem var(--mono); }} a {{ color:var(--accent); }}
 </div>
 <h3>Offline ranking on held-out roots (Gate B)</h3>{gb_html}
 <h3>Play under corrected geometry</h3><div class="prose"><p>Eight separate play contexts (one tool, one target, one fixture each; 4,000 charged ticks of goal-free two-graph play) were collected under the corrected geometry for these documentaries; they are not training data for any arm.</p></div>{videos("play", "Documentaries are rendering.")}
-<h3>World model versus simulator</h3>{videos("wm", "The world-model comparison video is rendering.")}
+<h3>World model versus simulator</h3>{wm_table()}{videos("wm", "The world-model comparison video is rendering.")}
 </section>
 
 <section><h2>Holdout</h2><p class="pending">HOLD310: 177 fresh trials of the same objects and tools, evaluated once. The arms were fixed before the development comparison (anchor and ours with seeds 0 and 1, MPC only with seed 0, the simulator oracle on the 59 face-change trials); their runs are queued behind the development runs and their results are not read before the development gate is recorded.</p></section>

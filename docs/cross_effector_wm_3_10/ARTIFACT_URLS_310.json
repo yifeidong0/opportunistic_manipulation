@@ -33,6 +33,15 @@
     "videos/play_T2-O10-step-g0-G0.mp4",
     "videos/play_T5-O7-none-g0-G0.mp4"
    ]
+  },
+  {
+   "v": 6,
+   "t": "2026-11-16 17:08",
+   "note": "WM-vs-simulator part 1 (2 files), WM accuracy table, development partial at 17:07",
+   "files": [
+    "videos/wm310_part1.mp4",
+    "videos/wm310_part2.mp4"
+   ]
   }
  ]
 }
