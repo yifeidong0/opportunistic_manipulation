@@ -7,6 +7,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]; os.environ.setdefault("OPLAY_CATALOG", "docs/cross_effector_wm_3_9/CATALOG_39.json"); os.chdir(ROOT)
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts/v36"))
+if os.environ.get("OPLAY_EDGE_SCENE") == "1":
+    # table-edge records (RESULTS §17): render in the same finite-table scene they were evaluated in
+    from opportunistic_play.phase310 import edge310
+    edge310.install_edge_scene()
 _argv = list(sys.argv); sys.argv = [sys.argv[0]]
 _s = importlib.util.spec_from_file_location("video36", ROOT / "scripts/v36/video36.py"); v36 = importlib.util.module_from_spec(_s); _s.loader.exec_module(v36); sys.argv = _argv
 sys.path.insert(0, str(ROOT / "scripts/v38")); sys.path.insert(0, str(ROOT / "scripts/v39")); sys.path.insert(0, str(ROOT / "scripts/v310")); import plans38
