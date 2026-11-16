@@ -3,6 +3,7 @@ deployed route pool end within the goal tolerance (settled pose from the measure
 planar position <= tol_m when position is scored), and does the measured best candidate improve on the group's start state? Per root: does any
 state reached anywhere in its explored tree (D = 6 decisions, next node chosen partly by the measured best child) satisfy the tolerance?
 If few groups contain a within-tolerance candidate, better ranking of the same pool cannot raise success much (coverage bound).
+Also on closed-loop states: the route pools oracle310 simulated during its development face-change runs (inloop()).
   python3 scripts/v310/cover310.py [--json results/phase_3_10/analysis/cover310.json]"""
 import argparse, json, os
 from collections import defaultdict
@@ -17,6 +18,33 @@ FAMILIES = ("tpivot", "hpivot", "seat", "poke", "slide", "recontact")   # opport
 
 def geo_deg(Ra, Rb):
     c = (np.einsum("bij,bij->b", Ra, Rb) - 1.0) / 2.0; return np.degrees(np.arccos(np.clip(c, -1.0, 1.0)))
+
+
+def inloop(ctrl="oracle310", st="dev", near=30.0):
+    """The same question on closed-loop states: oracle310 executes every route candidate from the saved state at each route decision of its
+    development runs and logs the measured outcomes (planner.trace[*].oracle = [family, endpoint, e38, risk, ticks]). Per face-change trial:
+    decisions where some candidate ends within `near` e38 units (deg + 600 x m; = the 30 deg rotation tolerance for rotation-only goals, a looser
+    proxy where position is also scored), and whether such a decision ever occurred; successes split by that."""
+    D_ = Path("docs/cross_effector_wm_3_10"); T = {t["id"]: t for t in json.loads((D_ / "MANIFEST_310_full.json").read_text())["trials"]}
+    face = {i for i in (l.strip() for l in open(D_ / "DEV310_ids.txt")) if i and T[i].get("stratum") == "face"} | {l.strip() for l in open(D_ / "DEVFACE310_ids.txt") if l.strip()}
+    n = dict(trials=0, decisions=0, near=0, first_near=0, trials_near=0, succ_near=0, succ_other=0, beats_mpc10=0, with_e36=0)
+    for f in sorted(Path(f"results/phase_3_10/eval/{st}/{ctrl}").glob("*.json")):
+        if f.stem not in face:
+            continue
+        r = json.loads(f.read_text())
+        if r.get("invalid_start") or r.get("init_status", "ok") != "ok":
+            continue
+        n["trials"] += 1; hit = False
+        for k, d in enumerate(r["planner"]["trace"]):
+            o = d.get("oracle") or []
+            if not o:
+                continue
+            best = min(x[2] + (30.0 if x[1] in ("lost", "aborted", "timeout", "safety", "no_contact") else 0.0) for x in o); n["decisions"] += 1; w = best <= near
+            n["near"] += w; n["first_near"] += bool(w and k == 0); hit |= w
+            if d.get("e36") is not None:
+                n["with_e36"] += 1; n["beats_mpc10"] += bool(d["e36"] - best > 10.0)
+        n["trials_near"] += hit; n["succ_near" if hit else "succ_other"] += bool(r["success"])
+    return n
 
 
 def main():
@@ -48,6 +76,7 @@ def main():
     for s, v in sorted(roots.items()):
         out["roots"][s] = dict(n_roots=len(v), tree_reaches_tol=int(sum(v))); print(f"roots {s:12s} {sum(v)} / {len(v)} explored trees contain a within-tolerance outcome")
     print("best candidate family by stratum", out["best_family"])
+    out["inloop_oracle_dev_face"] = inloop(); print("in-loop (oracle310, valid development face-change trials):", out["inloop_oracle_dev_face"])
     if x.json:
         p = Path(x.json); tmp = p.with_name(p.name + ".tmp"); tmp.write_text(json.dumps(out, indent=1)); os.replace(tmp, p)
 
