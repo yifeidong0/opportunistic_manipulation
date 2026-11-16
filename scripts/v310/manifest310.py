@@ -116,6 +116,6 @@ def main_face(n_draw=14, n_keep=3, salt=":310face", set_name="devface310", fname
 
 if __name__ == "__main__":
     # fresh: FRESHFACE310, an untouched face-change confirmation set for configurations tuned on development after Gate D (written 2026-11-16
-    # 22:40, before any post-hoc tuning result; RESULTS §12); same generator as DEVFACE310 with salt ':310fresh', 5 per cell
+    # 22:33, before any post-hoc tuning result; RESULTS §12); same generator as DEVFACE310 with salt ':310fresh', 5 per cell
     fresh = lambda: main_face(n_draw=24, n_keep=5, salt=":310fresh", set_name="freshface310", fname="MANIFEST_310_freshface.json", ids_name="FRESHFACE310_ids.txt", prefix="x310", tag="freshface", source="310_fresh_dr_decomp")
     {"train": main_train, "face": main_face, "fresh": fresh}.get(sys.argv[1] if len(sys.argv) > 1 else "", main)()
