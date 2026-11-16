@@ -44,5 +44,21 @@ def main():
             print(f"| {d['label']} | {NAME.get(c, c)} | {a} | {b} | {x} | {y} |")
 
 
+def tips():
+    """Face-change trials binned by start rotation error (RESULTS §15): one tip (45-120 deg), 120-150 deg, two tips (>= 150 deg)."""
+    ctrls = [c for c in json.loads((A.D / "CONTROLLERS_310.json").read_text()) if not c.endswith("_shadow")]; out = {}
+    for pn, sd, ids, lab in (("dev_face", "dev", A.FACE, "development face changes"), ("hold_face_s0", "hold", A.HOLD_FACE, "holdout face changes, seed 0"), ("hold_face_s1", "hold_s1", A.HOLD_FACE, "holdout face changes, seed 1")):
+        out[pn] = dict(label=lab, arms={})
+        for c in ctrls:
+            R = A.load(sd, c, ids)
+            if len(R) < len(ids):
+                continue
+            V = [r for r in R.values() if A.valid(r)]; row = {}
+            for lo, hi, k in ((45, 120, "one"), (120, 150, "mid"), (150, 181, "two")):
+                sub = [r for r in V if lo <= r["log"]["eR"][0] < hi]; row[k] = dict(n=len(sub), success=sum(bool(r["success"]) for r in sub))
+            out[pn]["arms"][c] = row
+    tmp = A.OUT.parent / "tip310.json.tmp"; tmp.write_text(json.dumps(out, indent=1)); os.replace(tmp, A.OUT.parent / "tip310.json")
+
+
 if __name__ == "__main__":
-    main()
+    main(); tips()

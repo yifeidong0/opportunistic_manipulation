@@ -142,6 +142,20 @@ def split_table():
     return "".join(h) + '</tbody></table></div><p class="figcap">In-domain = training-split target object and training-split held object; out-of-distribution = test-split object or tool, never in any model\'s training data (instance-level: no object category is held out). Settled successes over valid trials; vs anchor = paired trials only this arm / only the anchor solved, exact McNemar. Most arms succeed more often in-domain on face changes, but no learned component gains or loses specifically on one split.</p>'
 
 
+def tip_table():
+    """Face-change success by the number of tips the start needs (scripts/v310/split310.py tips(), RESULTS §15)."""
+    f = A / "tip310.json"
+    if not f.exists():
+        return ""
+    Tp = json.loads(f.read_text()); h = ['<h3>Where face changes fail: starts that need two tips</h3><div class="tw"><table><thead><tr><th>Panel</th><th>Method</th><th class="r">One tip (start 45–120°)</th><th class="r">120–150°</th><th class="r">Two tips (start ≥ 150°)</th></tr></thead><tbody>']
+    for pn, d_ in Tp.items():
+        for c, row in d_["arms"].items():
+            if c not in NAMES or c not in ORDER:
+                continue
+            h.append(f'<tr class="{NAMES[c][2]}"><td>{e(d_["label"])}</td><td><span class="sw"></span>{e(NAMES[c][0])}</td>' + "".join(f'<td class="r">{row[k]["success"]} / {row[k]["n"]}</td>' for k in ("one", "mid", "two")) + '</tr>')
+    return "".join(h) + '</tbody></table></div><p class="figcap">Settled successes over valid trials, binned by the start\'s rotation error to the goal. A start at least 150° away (object roughly upside down relative to the goal) needs two successive tips. Two thirds of the face-change trials are of this kind, every method solves only about one in five of them, and the learned route variants lose exactly here. The failures are not time-limited: trials that complete the first tip still have about four times the time a single-tip success needs.</p>'
+
+
 def gated_table():
     """Gate D: ours vs anchor over both holdout seeds, trial-clustered exact sign-flip test."""
     G_ = S.get("gateD")
@@ -299,6 +313,7 @@ code {{ font:.85rem var(--mono); }} a {{ color:var(--accent); }}
 {table("dev_face")}
 <h3>How the face-change trials fail</h3>{taxtable("dev_face")}
 {fail_table()}
+{tip_table()}
 {bars("dev_nonface", "Yaw, reposition and repose-yaw, development (77 trials)", "Regression check for the other goal types.")}
 {table("dev_nonface")}
 <h3>Same trials, side by side</h3>{videos("dev", "Same-trial comparison videos (anchor, flat, ours, simulator oracle) are rendered from the counted development records when the panel is complete.")}
