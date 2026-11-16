@@ -1,6 +1,6 @@
 # Phase 3.10 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-16 18:06 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED. Physics: every Phase 3.10 number uses convex-decomposition collision (OPLAY_OBJ_COLLISION=decomp, asserted by scripts/v310/eval310.py); no Phase 3.9 hull-physics number is pooled with them.
+Updated: 2026-11-16 22:14 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED. Physics: every Phase 3.10 number uses convex-decomposition collision (OPLAY_OBJ_COLLISION=decomp, asserted by scripts/v310/eval310.py); no Phase 3.9 hull-physics number is pooled with them.
 
 ## 0. Pre-registration (written 13:29, before any development result of a Phase 3.10 controller)
 - **Panels.** DEV310 (108 trials, 3 per cell of the 36-cell generator, salt ':310') + DEVFACE310 (71 support-face-change trials, salt ':310face'): development; the primary development stratum is the 102 face-change trials of both. HOLD310 (177 trials, 5 per cell): untouched until Gate D, evaluated once. SMOKE310 (36) and SPARE310 (27): smoke and videos only. TRAIN310 (295, training objects and tools only): counterfactual training roots, never evaluated.
@@ -25,37 +25,61 @@ The table is a 2 m × 2 m box (top at z = 0) under the whole workspace; an objec
 
 Reading: the saved state does not capture all simulator/controller state that a contact-rich rollout depends on (cause not identified; contact caches, sleep counters and the controller target are excluded by the tests above). Evaluation records are reproducible, but every same-state quantity — the oracle's ranking, shadow audits and counterfactual labels — is a single sample of a history-dependent outcome. Phase 3.10 therefore reports oracle310 as a noisy single-sample oracle, measures label noise at scale (CF310 test-retest, §3), and does not use shadow-audited runs for the paired closed-loop contrasts.
 
-## 2. Development panel (PARTIAL, 18:05; scripts/v310/anal310.py → results/phase_3_10/analysis/summary310.json)
+## 2. Development panel (FINAL, 22:12; scripts/v310/anal310.py → results/phase_3_10/analysis/summary310.json)
 Validity (the Phase 3.9 rule, unchanged): a start is flagged when the object is not settled, drifts > 1.5 cm or > 8° before the robot's first contact, or starts closer to the goal than 45° (rotation-scored goals) or 7.5 cm (position-scored goals; fixed thresholds from Phase 2.10, 1.5 × its 30° / 5 cm tolerances; the success tolerance here is 30° / 3 cm). The proximity part flags the same repose trials for every arm; the drift part depends on the arm (the time before first contact differs), so 1–3 trials per arm change flag. Paired contrasts therefore use the trials valid under both arms, and the same contrast over every trial with both records (no exclusion) is reported next to it.
 
-(generated from summary310.json, updated 2026-11-16 18:05)
+(generated from summary310.json, updated 2026-11-16 22:12)
 
 **dev_face** (102 trials)
 
 | arm | status | settled successes / valid | object lost / valid | successes / all records | failure classes (valid trials) |
 |---|---|---|---|---|---|
 | anchor310 (frozen Phase 3.9 controller) | FINAL | 27 / 87 | 13 | 32 / 102 | partial progress 29, no progress 16, lost 13, workspace stop 1, unsafe force 1 |
+| mpc310 (no route step) | FINAL | 25 / 88 | 17 | 32 / 102 | partial progress 29, no progress 16, lost 17, workspace stop 1 |
 | flat310 (no macro-model shortlist) | FINAL | 18 / 87 | 20 | 21 / 102 | partial progress 32, no progress 16, lost 20, workspace stop 1 |
-| ours310_ft (fine-tuned, physical loss) | PARTIAL 87 / 102 | 17 / 74 | 16 | 22 / 87 | partial progress 28, no progress 12, lost 16, workspace stop 1 |
-| ours310 (fine-tuned + ranking loss) | PARTIAL 90 / 102 | 15 / 78 | 14 | 20 / 90 | partial progress 34, no progress 15, lost 14 |
-| oracle310 (PRIVILEGED simulated ranking of the same pool) | PARTIAL 100 / 102 | 25 / 85 | 19 | 30 / 100 | partial progress 26, no progress 14, lost 19, unsafe force 1 |
+| ours310_ft (fine-tuned, physical loss) | FINAL | 18 / 86 | 19 | 23 / 102 | partial progress 33, no progress 15, lost 19, workspace stop 1 |
+| ours310 (fine-tuned + ranking loss) | FINAL | 19 / 88 | 15 | 24 / 102 | partial progress 37, no progress 17, lost 15 |
+| oracle310 (PRIVILEGED simulated ranking of the same pool) | FINAL | 26 / 87 | 20 | 31 / 102 | partial progress 26, no progress 14, lost 20, unsafe force 1 |
 
 | contrast vs anchor310 (exact two-sided McNemar) | trials valid under both | anchor / arm successes | arm-only / anchor-only | p | all records: trials, arm-only / anchor-only, p |
 |---|---|---|---|---|---|
+| mpc310 | 87 | 27 / 25 | 4 / 6 | 0.75 | 102, 6 / 6, 1.00 |
 | flat310 | 86 | 27 / 18 | 3 / 12 | 0.035 | 102, 5 / 16, 0.027 |
-| ours310_ft | 73 | 22 / 17 | 2 / 7 | 0.18 | 87, 3 / 7, 0.34 |
-| ours310 | 77 | 23 / 15 | 2 / 10 | 0.039 | 90, 4 / 12, 0.077 |
-| oracle310 | 83 | 25 / 24 | 9 / 10 | 1.00 | 100, 11 / 12, 1.00 |
+| ours310_ft | 85 | 27 / 18 | 2 / 11 | 0.022 | 102, 3 / 12, 0.035 |
+| ours310 | 87 | 27 / 19 | 2 / 10 | 0.039 | 102, 4 / 12, 0.077 |
+| oracle310 | 85 | 26 / 25 | 9 / 10 | 1.00 | 102, 11 / 12, 1.00 |
 
 **dev_nonface** (77 trials)
 
 | arm | status | settled successes / valid | object lost / valid | successes / all records | failure classes (valid trials) |
 |---|---|---|---|---|---|
-| anchor310 (frozen Phase 3.9 controller) | PARTIAL 46 / 77 | 37 / 41 | 0 | 42 / 46 | partial progress 3, unsafe force 1 |
+| anchor310 (frozen Phase 3.9 controller) | FINAL | 58 / 65 | 0 | 69 / 77 | partial progress 6, unsafe force 1 |
+| ours310 (fine-tuned + ranking loss) | FINAL | 54 / 67 | 0 | 63 / 77 | partial progress 9, workspace stop 2, unsafe force 2 |
 
-mpc310 (no route step) is queued behind the anchor's non-face trials; no record yet.
+| contrast vs anchor310 (exact two-sided McNemar) | trials valid under both | anchor / arm successes | arm-only / anchor-only | p | all records: trials, arm-only / anchor-only, p |
+|---|---|---|---|---|---|
+| ours310 | 65 | 58 / 53 | 2 / 7 | 0.18 | 77, 3 / 9, 0.15 |
 
-Reading (the anchor and flat face panels are FINAL; the fine-tuned arms are at 87–90 of 102 records, so the Gate C contrast is still PARTIAL): removing the macro-model shortlist hurts (flat310 3 wins / 12 losses, p = 0.035; objects lost 20 vs 13 of 87). The privileged same-pool oracle ties the anchor (9 / 10) and loses more objects (19 vs 13). Both fine-tuned macro models trail the anchor (ours310 2 / 10, p = 0.039; ours310_ft 2 / 7, p = 0.18) and lose at least as many objects; the drop comes with more partial-progress timeouts, not with fewer contacts. Under corrected geometry and single-sample labels (§1.3), better ranking of the existing route pool has shown no closed-loop headroom (§5 explains why).
+**dev_all** (179 trials)
+
+| arm | status | settled successes / valid | object lost / valid | successes / all records | failure classes (valid trials) |
+|---|---|---|---|---|---|
+| anchor310 (frozen Phase 3.9 controller) | FINAL | 85 / 152 | 13 | 101 / 179 | partial progress 35, no progress 16, lost 13, workspace stop 1, unsafe force 2 |
+| mpc310 (no route step) | PARTIAL 102 / 179 | 25 / 88 | 17 | 32 / 102 | partial progress 29, no progress 16, lost 17, workspace stop 1 |
+| flat310 (no macro-model shortlist) | PARTIAL 102 / 179 | 18 / 87 | 20 | 21 / 102 | partial progress 32, no progress 16, lost 20, workspace stop 1 |
+| ours310_ft (fine-tuned, physical loss) | PARTIAL 102 / 179 | 18 / 86 | 19 | 23 / 102 | partial progress 33, no progress 15, lost 19, workspace stop 1 |
+| ours310 (fine-tuned + ranking loss) | FINAL | 73 / 155 | 15 | 87 / 179 | partial progress 46, no progress 17, lost 15, workspace stop 2, unsafe force 2 |
+| oracle310 (PRIVILEGED simulated ranking of the same pool) | PARTIAL 102 / 179 | 26 / 87 | 20 | 31 / 102 | partial progress 26, no progress 14, lost 20, unsafe force 1 |
+
+| contrast vs anchor310 (exact two-sided McNemar) | trials valid under both | anchor / arm successes | arm-only / anchor-only | p | all records: trials, arm-only / anchor-only, p |
+|---|---|---|---|---|---|
+| mpc310 | 87 | 27 / 25 | 4 / 6 | 0.75 | 102, 6 / 6, 1.00 |
+| flat310 | 86 | 27 / 18 | 3 / 12 | 0.035 | 102, 5 / 16, 0.027 |
+| ours310_ft | 85 | 27 / 18 | 2 / 11 | 0.022 | 102, 3 / 12, 0.035 |
+| ours310 | 152 | 85 / 72 | 4 / 17 | 0.007 | 179, 7 / 21, 0.013 |
+| oracle310 | 85 | 26 / 25 | 9 / 10 | 1.00 | 102, 11 / 12, 1.00 |
+
+Reading (all development panels FINAL, 22:12). Removing the macro-model shortlist hurts (flat310 3 wins / 12 losses against the anchor, p = 0.035; objects lost 20 vs 13 of 87 valid). Removing the route step entirely costs little on face changes (mpc310 4 / 6, p = 0.75; 25 vs 27 of 87), so in this geometry the anchor's routes add at most a few face-change successes over its MPC alone, and badly ranked routes (flat310) do harm. The privileged same-pool oracle ties the anchor (9 / 10) and loses more objects (20 vs 13). Both fine-tuned macro models trail the anchor on face changes (ours310 2 / 10, p = 0.039; ours310_ft 2 / 11, p = 0.022), and ours310 also trails on the 77 non-face trials (2 / 7, p = 0.18; 53 vs 58 of 65), giving 4 / 17 over all 179 trials (p = 0.007). The drop comes with more partial-progress timeouts (46 vs 35 valid trials), not with fewer contacts. Under corrected geometry and single-sample labels (§1.3), better ranking of the existing route pool has shown no closed-loop headroom (§5, §8 explain why). Change since 18:05: the fine-tuned, oracle and mpc310 face panels and both non-face panels completed; 6 anchor non-face trials had been skipped by a duplicate job name in jobs/q310_dev.txt and were re-run at 22:07 under unique names (jobs/q310_fix.txt; same command, seed and code).
 
 ## 3. Counterfactual candidate sets CF310 (FINAL, 15:43)
 295 / 295 training roots (training objects and tools only); 1608 same-state groups, 14,296 executed route candidates, 12,628 archived states, 741,418 charged simulation ticks (20.6 simulated hours at 10 Hz); 1294 candidate executions changed the support face. Next-node rule used: best child 734, uniform global reset 526, least visited 306. Test-retest: 2863 candidates executed twice from the same saved state; 76 (2.7 %) differ by > 10 e38 units, 34 change endpoint label, 34 change the face-change label — at archived play states the labels are far more reproducible than at trial start states (14 / 64, §1.3).
@@ -105,3 +129,10 @@ The WM-versus-simulator video re-runs the anchor's tick model L1 (closed-loop im
 | support-face change | 112 | 52.6° | 54.8° | 66.3° | 81 | 77 |
 
 Reading: the tick model beats the no-motion baseline on two thirds of the segments; the macro model's settled pose is at the no-motion level overall and better than it on large rotations and face changes, but face-change errors stay above 50° for both models. A hypothesis consistent with this and with §2 (flat310) is that the macro model's value lies in ordering candidates and in its uncertainty gate rather than in accurate end states; it is not tested here. (Superseded at 17:41: the part-1-only table of 17:07.)
+
+## 7. Gate C — promotion decision (FINAL, recorded 22:14, before any holdout number was read)
+Rule (§0): ours310 is promoted only if it has more face-change successes than anchor310 on the 102 development face-change trials **and** its object loss over the 179 development trials is not more than 3 percentage points above anchor310's.
+- Face-change successes (87 trials valid under both): anchor310 27, ours310 19; ours310-only 2, anchor310-only 10; exact two-sided McNemar p = 0.039. Criterion **not met**.
+- Object loss (152 trials valid under both of the 179): anchor310 13, ours310 15, difference +1.3 pp (margin 3 pp). Criterion met.
+- **Decision: ours310 is NOT promoted.** The frozen configuration after Phase 3.10 development remains anchor310 (the Phase 3.9 controller ours39 under corrected geometry). Oracle gap closure is not reported because oracle310 does not beat anchor310 (25 vs 26 on its 85 paired trials). Per the 16:20 addendum the pre-fixed holdout runs of ours310 are reported as a replication of this development verdict, not as a promoted configuration.
+- Computed by scripts/v310/anal310.py (summary310.json key gateC, status FINAL); commit of this record follows.
