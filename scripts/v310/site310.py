@@ -99,14 +99,14 @@ def wm_table():
         E += json.loads(f.read_text()).get("episodes", [])
     if not E:
         return ""
-    rows = []
+    n_all = len(E); E = [x for x in E if x.get("l1_err_deg") is not None and x.get("l2_err_deg") is not None]; rows = []
     for name, sub in (("all segments", E), ("object rotated ≥ 20°", [x for x in E if x["measured_deg"] >= 20]), ("support-face change", [x for x in E if x.get("face_change")])):
         if not sub:
             continue
-        l2 = [x for x in sub if x.get("l2_err_deg") is not None]
+        l2 = sub
         rows.append(f'<tr><td>{e(name)}</td><td class="r">{len(sub)}</td><td class="r">{st.median(x["l1_err_deg"] for x in sub):.1f}°</td><td class="r">{st.median(x["l2_err_deg"] for x in l2):.1f}°</td><td class="r">{st.median(x["measured_deg"] for x in sub):.1f}°</td><td class="r">{sum(x["l1_err_deg"] < x["measured_deg"] for x in sub)}</td><td class="r">{sum(x["l2_err_deg"] < x["measured_deg"] for x in l2)}</td></tr>')
     return ('<div class="tw"><table><thead><tr><th>Segments</th><th class="r">n</th><th class="r">Tick model L1</th><th class="r">Macro model L2</th><th class="r">No motion</th><th class="r">L1 beats no motion</th><th class="r">L2 beats no motion</th></tr></thead><tbody>' + "".join(rows)
-            + '</tbody></table></div><p class="figcap">Median error of the predicted settled rotation on the corrected-geometry play segments shown below (none was used to train either model; both were trained on Phase 3.8 play). No motion = predicting that the object does not turn, whose error is the measured rotation itself. The tick model beats it on most segments; the macro model\'s settled poses are at the no-motion level.</p>')
+            + '</tbody></table></div><p class="figcap">Median error of the predicted settled rotation on the corrected-geometry play segments shown below (none was used to train either model; both were trained on Phase 3.8 play). No motion = predicting that the object does not turn, whose error is the measured rotation itself. ' + (f'{n_all - len(E)} of {n_all} segments are left out because the tick model\'s imagined executor produced no outcome (hand-pivot entry failed in imagination). ' if n_all > len(E) else '') + ' The tick model beats it on most segments; the macro model\'s settled poses are at the no-motion level overall and better than it on support-face changes.</p>')
 
 
 GB_NAMES = {"38b_all_s0": "Anchor's macro model (Phase 3.8 play data)", "310_ft_s0": "Fine-tuned on counterfactual sets, physical loss (ours310_ft)", "310_rank_s0": "Fine-tuned + ranking-consistency loss (ours310)"}

@@ -42,6 +42,15 @@
     "videos/wm310_part1.mp4",
     "videos/wm310_part2.mp4"
    ]
+  },
+  {
+   "v": 7,
+   "t": "2026-11-16 17:40",
+   "note": "WM-vs-simulator part 2 (100 face-change segments); WM table over 226 segments",
+   "files": [
+    "videos/wm310b_part1.mp4",
+    "videos/wm310b_part2.mp4"
+   ]
   }
  ]
 }
