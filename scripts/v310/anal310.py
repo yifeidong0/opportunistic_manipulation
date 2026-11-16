@@ -113,6 +113,15 @@ def main():
                     a = sum(bool(Ra[i]["success"]) for i in com); o = sum(bool(Ro[i]["success"]) for i in com); x = sum(bool(Rc[i]["success"]) for i in com)
                     out["gap"][f"{pn}:{c}"] = dict(n=len(com), anchor=a, oracle=o, arm=x, closure=(round((x - a) / (o - a), 3) if o > a else None))
     # CF310
+    # Gate C (pre-registered, RESULTS §0): ours310 vs anchor310 on the 102 face-change trials (paired, valid under both, exact McNemar) and
+    # object loss on all 179 development trials (paired valid-under-both; non-inferiority margin 3 percentage points); FINAL only when complete
+    Ra, Ro = load("dev", "anchor310", FACE + NONFACE), load("dev", "ours310", FACE + NONFACE)
+    if Ra and Ro:
+        pc = paired(Ra, Ro, FACE); com = [i for i in FACE + NONFACE if i in Ra and i in Ro and valid(Ra[i]) and valid(Ro[i])]
+        la = sum(Ra[i].get("reason") == "cube_lost" for i in com); lo = sum(Ro[i].get("reason") == "cube_lost" for i in com)
+        comp = all(i in Ra and i in Ro for i in FACE + NONFACE); d_pp = 100.0 * (lo - la) / len(com) if com else None
+        out["gateC"] = dict(status="FINAL" if comp else f"PARTIAL {sum(1 for i in FACE + NONFACE if i in Ro)} / {len(FACE + NONFACE)} ours310 records", face=pc, loss_trials=len(com), lost_anchor=la, lost_ours=lo,
+                            loss_diff_pp=d_pp, more_face_successes=pc["b"] > pc["a"], loss_noninferior=(d_pp is not None and d_pp <= 3.0), promoted=bool(comp and pc["b"] > pc["a"] and d_pp is not None and d_pp <= 3.0))
     cf = Path("results/phase_3_10/data/cf310"); M = [json.loads(f.read_text()) for f in sorted(cf.glob("*.json"))] if cf.exists() else []
     ok = [m for m in M if m.get("status") == "ok"]; rt = [r for m in ok for r in m.get("retest", [])]
     out["cf310"] = dict(roots=len(M), roots_ok=len(ok), expected=len(rd("TRAIN310_ids.txt")), groups=sum(m["n_groups"] for m in ok), rows=sum(m["n_rows"] for m in ok), archive_nodes=sum(m["n_arch"] for m in ok), charged_ticks=sum(m["charged_ticks"] for m in ok),
@@ -142,6 +151,8 @@ def main():
     for k, v in out["gap"].items():
         print("gap", k, v)
     print("cf310", out["cf310"])
+    if out.get("gateC"):
+        print("gateC", out["gateC"])
     for k, v in out.get("gateB_paired", {}).items():
         print("gateB paired vs 38b_all_s0", k, v)
 
