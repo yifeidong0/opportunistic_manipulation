@@ -10,15 +10,15 @@ PLAN_310.md (execution contract), RESULTS_310.md (§0 pre-registration, then res
 # FINISHED (all records on disk): jobs/q310_dev.txt, jobs/q310_ours.txt, jobs/q310_vid.txt, jobs/q310_fix.txt (6 anchor non-face trials skipped
 # by a duplicate job name in q310_dev.txt, re-run 22:07 under unique names). Lesson: job names must be unique per file (queue.py keys on them).
 # RUNNING 22:08: same-trial comparison video (36 dev face trials x anchor / flat / oracle / ours, 2 x 2), then stack:
-scripts/guard/launch.sh q310_cmpvid 1G -- python scripts/guard/queue.py jobs/p36v_cmp310.txt --parallel 4 --min-free-gb 14
+scripts/guard/launch.sh q310_cmpvid2 1G -- python scripts/guard/queue.py jobs/p36v_cmp310.txt --parallel 4 --min-free-gb 14   # relaunched 22:29 with the remaining-error sidebar line
 VD=results/phase_3_10/videos/cmp310 bash scripts/v310/mkvid310.sh stack
 # RUNNING 22:15: video-only anchor310 runs for the mosaic pool (results/phase_3_10/eval/{dev_s1,dev_s2,dev_s3,smoke,spare}/anchor310)
 scripts/guard/launch.sh q310_mosx 1G -- python scripts/guard/queue.py jobs/q310_mosx.txt --parallel 6 --min-free-gb 14
 # then the 3 x 3 mosaic of the frozen configuration (anchor310), >= 30 min:
 MOSAIC_S=1800 bash scripts/v310/mkvid310.sh plan mosaic mos310 anchor310 dev dev_s1 dev_s2 dev_s3 smoke spare hold hold_s1
 # RUNNING 22:24: 2 x 3 overview (6 slots, 219 s), then VD=results/phase_3_10/videos/ov310 bash scripts/v310/mkvid310.sh stack
-scripts/guard/launch.sh q310_ovvid 1G -- python scripts/guard/queue.py jobs/p36v_ov310.txt --parallel 1 --min-free-gb 14
-# QUEUED 22:28 (starts when q310_cmpvid ends): post-hoc development arm anchor310_k4 (top-4 shortlist, RESULTS §11), 102 face trials
+scripts/guard/launch.sh q310_ovvid2 1G -- python scripts/guard/queue.py jobs/p36v_ov310.txt --parallel 1 --min-free-gb 14
+# QUEUED (starts when q310_cmpvid2 ends): post-hoc development arm anchor310_k4 (top-4 shortlist, RESULTS §11), 102 face trials
 scripts/guard/launch.sh q310_k4 1G -- python scripts/guard/queue.py jobs/q310_k4.txt --parallel 4 --min-free-gb 14
 ```
 Finished: CF310 (results/phase_3_10/data/cf310, 295 roots), P310 play (results/phase_3_10/play/P310, 8 contexts), models results/phase_3_10/models/l2_310_{ft,rank}_s0 (+ diagnostics l2_310_ft_{f25,f50}_s0, l2_310_ft_s1), Gate B results/phase_3_10/analysis/gateB310*.json, coverage cover310.json, documentaries results/phase_3_10/videos/play.

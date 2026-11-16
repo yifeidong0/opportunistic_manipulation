@@ -143,6 +143,11 @@ class Episode36:
         expo = exposure_label(t); fxl = fixture_label(r)
         lines = [(stx, scol, f1), (goal, (220, 220, 220), f2), (f"object: {v.short(r['asset'])}", (205, 205, 205), f2), (effector_label(r), (255, 205, 120) if self.bare else (205, 205, 205), f2), (fxl, (120, 220, 150) if fxl != "no fixture" else (160, 160, 160), f2),
                  (expo, (150, 190, 255) if "test" in expo else (160, 160, 160), f2)]
+        lg_ = r.get("log", {}); eRl, epl = lg_.get("eR"), lg_.get("ep")
+        if eRl is not None and epl is not None and k < len(eRl):
+            # remaining goal error at this tick (logged by the evaluator; only the scored quantities), added 2026-11-16 for the sidebar standard
+            er = ([f"rot err {float(eRl[k]):.0f}°"] if t["family"] != "reposition" else []) + ([f"pos err {100 * float(epl[k]):.1f} cm"] if t["family"] != "reorientation" else [])
+            lines.insert(2, ("remaining: " + " · ".join(er), (255, 225, 130), f2))
         if r.get("cond"):
             lines.append((f"condition: {COND.get(r['cond'], r['cond'])}", (255, 205, 120), f2))
         if r.get("object_collision") == "decomp":                                          # simulated object geometry (records before 2026-11-14: one convex hull)
