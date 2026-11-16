@@ -290,5 +290,38 @@
   },
   "grasp_policy": "opt39",
   "desc": "Post-hoc exploratory development arm (registered 2026-11-16 22:38, after Gate D; RESULTS \u00a712): anchor310 unchanged except a route pool with twice the per-family proposal quota (quota_mult 2, max_cands 48), testing proposal coverage (RESULTS \u00a75, \u00a78). Screening on the development face-change trials; confirmation only on FRESHFACE310."
+ },
+ "anchor310_tip": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "grasp_policy": "opt39",
+  "desc": "Post-hoc exploratory development arm (registered 2026-11-16 23:00, after Gate D; RESULTS \u00a716): anchor310 unchanged except a two-tip subgoal stage (eval310t.py): when the start is >= 135 deg from the goal, MPC and route step first pursue the orientation 90 deg along the start-to-goal rotation; success is judged on the final goal only.",
+  "tip": {
+   "start_deg": 135.0,
+   "enter_deg": 30.0,
+   "exit_final_deg": 110.0,
+   "max_switches": 4
+  },
+  "runner": "scripts/v310/eval310t.py"
  }
 }
