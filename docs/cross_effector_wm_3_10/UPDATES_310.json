@@ -50,5 +50,9 @@
  {
   "t": "2026-11-17 00:03",
   "text": "Diagnosis: two thirds of the development face-change trials start upside down relative to the goal and need two tips; every method solves about 12 of 57 of them versus 8 of 14 single-tip starts, and the learned route variants lose exactly there. A two-tip subgoal variant and a tick model re-fitted to corrected-geometry play were added to the overnight round. The 3 × 3 mosaic (6 in-domain + 3 out-of-distribution panels; 20.1 min of successes, then 10.1 min of failures; 342 counted episodes) is rendering. Comparison and overview videos are being re-rendered with a compact remaining-error line (rotation and position)."
+ },
+ {
+  "t": "2026-11-17 00:14",
+  "text": "Correction (user report): in the world-model-versus-simulator videos the prediction panels drew the held object at its predicted pose but left the arm at its reset pose (and the macro-model keyframe hid the held object), which breaks the rigid gripper-to-object transform. The simulator panel and all prediction-error numbers were unaffected. The renderer now places the arm by inverse kinematics at the predicted gripper pose, with the held object fixed to it, in both prediction panels; the two videos are re-rendering and are off the page until then."
  }
 ]

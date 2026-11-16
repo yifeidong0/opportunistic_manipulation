@@ -100,7 +100,7 @@ def wm_table():
     """Settled-rotation error of the anchor's tick model (L1) and macro model (L2) on the P310 segments shown in the WM videos, against predicting no motion."""
     import statistics as st
     E = []
-    for f in sorted(Path("results/phase_3_10/videos/wm310").glob("wm310*.json")):
+    for f in (sorted(Path("results/phase_3_10/videos/wm310").glob("wm310*.json")) or sorted(Path("results/phase_3_10/videos/wm310/superseded_armrest").glob("wm310*.json"))):
         E += json.loads(f.read_text()).get("episodes", [])
     if not E:
         return ""

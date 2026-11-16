@@ -75,7 +75,7 @@ if cv:
     if il:
         m("ilTrials", il["trials"]); m("ilDecisions", il["decisions"]); m("ilNear", il["near"]); m("ilTrialsNear", il["trials_near"]); m("ilSuccNear", il["succ_near"]); m("ilSuccOther", il["succ_other"]); m("ilOther", il["trials"] - il["trials_near"])
 E = []
-for f in sorted(Path("results/phase_3_10/videos/wm310").glob("wm310*.json")):
+for f in (sorted(Path("results/phase_3_10/videos/wm310").glob("wm310*.json")) or sorted(Path("results/phase_3_10/videos/wm310/superseded_armrest").glob("wm310*.json"))):
     E += json.loads(f.read_text()).get("episodes", [])
 E = [x for x in E if x.get("l1_err_deg") is not None and x.get("l2_err_deg") is not None]
 if E:
