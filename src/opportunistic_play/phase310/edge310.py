@@ -105,9 +105,9 @@ class EdgeFlip310:
         """Prim38 slide toward the edge (-y): contact on the object's +y side at 30-60 % height, approach and push direction -y."""
         from opportunistic_play.phase38.prims38 import Prim38, PRIMS38_SHA
         Rc, p, oh, cm, ext, V = self._state(m); z0, z1 = float(V[:, 2].min()), float(V[:, 2].max()); H = z1 - z0
-        band = V[(V[:, 2] > z0 + 0.3 * H) & (V[:, 2] < z0 + 0.6 * H)]
+        band = V[(V[:, 2] > z0 + 0.15 * H) & (V[:, 2] < z0 + 0.35 * H)]
         band = band if len(band) else V
-        com = p + Rc.apply(np.asarray(self.obj.hull.center_mass, float)); s_w = np.array([com[0], float(band[:, 1].max()), float(np.clip(com[2], z0 + 0.3 * H, z0 + 0.6 * H))])
+        com = p + Rc.apply(np.asarray(self.obj.hull.center_mass, float)); s_w = np.array([com[0], float(band[:, 1].max()), z0 + 0.25 * H])
         L = min(self._target_overhang(ext) - oh, cm - self.c["com_margin"], self.c["push_step"]) + 0.003
         if L < 0.006:
             return None, "no_safe_push"
@@ -134,7 +134,7 @@ class EdgeFlip310:
         from opportunistic_play.common import wxyz_to_R
         Rc, p, oh, cm, ext, V = self._state(m); z0 = float(V[:, 2].min()); bottom = V[V[:, 2] <= z0 + 0.004]
         com = p + Rc.apply(np.asarray(self.obj.hull.center_mass, float)); y_out = float(V[:, 1].min())
-        y_t = EDGE_Y - float(self.u.get("y_frac", 0.6)) * (EDGE_Y - y_out); self.s_w = np.array([com[0], y_t, z0])
+        y_t = EDGE_Y - float(self.u.get("y_frac", 0.75)) * (EDGE_Y - y_out); self.s_w = np.array([com[0], y_t, z0])
         y_in = float(bottom[:, 1].max()); self.q_w = np.array([com[0], y_in, z0]); self.ax = np.array([-1.0, 0.0, 0.0])
         tcp_p, tcp_R = np.asarray(m["tcp_p"], float), wxyz_to_R(m["tcp_q"]); opts = []; rej = dict(gripper_up=0, workspace=0, z_cap=0, table=0, object=0)
         for beta in np.radians([0.0, 30.0, 50.0]):
@@ -193,7 +193,8 @@ class EdgeFlip310:
         self._ev("release:" + why); self.phase = "RELEASE"; self.t_phase = 0; fp = self._fp(m); self.rel_target = fp + np.array([0.0, -0.06, -0.03])
 
     def _rot_about_axis(self, Rc):
-        return float(np.dot((Rc * self.R_ref.inv()).as_rotvec(), self.ax))
+        """Rotation since the lift began (geodesic angle; the object may be yawed relative to the edge, so no projection on the edge axis)."""
+        return float((Rc * self.R_ref.inv()).magnitude())
 
     # -------------------------------------------------------------- one control tick
     def step(self, m, agg):
@@ -215,8 +216,8 @@ class EdgeFlip310:
                 if not hasattr(self, "R_push"):
                     self.R_push = Rc
                 tilt = float(np.degrees((Rc * self.R_push.inv()).magnitude()))
-                if cm < self.c["com_margin"] + 0.002 or tilt > 12.0:
-                    self._ev(f"push_stop:cm={cm:.3f}:tilt={tilt:.0f}"); self.slide._to_release(m, "edge_margin" if tilt <= 12.0 else "tilt")
+                if cm < self.c["com_margin"] + 0.002 or tilt > 8.0:
+                    self._ev(f"push_stop:cm={cm:.3f}:tilt={tilt:.0f}"); self.slide._to_release(m, "edge_margin" if tilt <= 8.0 else "tilt")
             else:
                 self.__dict__.pop("R_push", None)
             a, inf = self.slide.step(m, agg)
@@ -275,11 +276,14 @@ class EdgeFlip310:
             self._release(m, "post_critical"); return self._cmd(m, self.rel_target, 1.0)
         if self.t_phase > self.c["lim_lift"]:
             self._release(m, "lift_timeout"); return self._cmd(m, self.rel_target, 1.0)
-        if len(self.hist) > self.c["stall_win"] and self.hist[-1] - self.hist[-1 - self.c["stall_win"]] < np.radians(self.c["stall_deg"]) and th < np.radians(20.0) and self.t_phase > 3 * self.c["stall_win"]:
-            self._release(m, "stall"); return self._cmd(m, self.rel_target, 1.0)
+        stalled = len(self.hist) > self.c["stall_win"] and self.hist[-1] - self.hist[-1 - self.c["stall_win"]] < np.radians(self.c["stall_deg"]) and th < np.radians(20.0)
+        if stalled:
+            self.extra = min(getattr(self, "extra", 0.0) + 0.001, 0.019)
+            if self.extra >= 0.019 and self.t_phase > 4 * self.c["stall_win"]:
+                self._release(m, "stall"); return self._cmd(m, self.rel_target, 1.0)
         from scipy.spatial.transform import Rotation as R
         ang = max(th, 0.0) + np.radians(self.c["lead_deg"]); Rot = R.from_rotvec(self.ax * ang); r0 = self.x0 - self.q_w; x = self.q_w + Rot.apply(r0)
-        n_up = _unit(Rot.apply(np.array([0.0, 0.0, 1.0]))); x = x + self.c["preload"] * n_up
+        n_up = _unit(Rot.apply(np.array([0.0, 0.0, 1.0]))); x = x + (self.c["preload"] + getattr(self, "extra", 0.0)) * n_up
         return self._cmd(m, x, float(self.u.get("lift_ms", self.c["lift_ms"])))
 
     def info(self):
