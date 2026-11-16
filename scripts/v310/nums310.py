@@ -37,6 +37,17 @@ for pn, ptag in PN.items():
 gc = S.get("gateC")
 if gc:
     m("gateCStatus", gc["status"]); m("gateCLossDiff", f"{gc['loss_diff_pp']:+.1f}"); m("gateCLossAnchor", gc["lost_anchor"]); m("gateCLossOurs", gc["lost_ours"]); m("gateCLossTrials", gc["loss_trials"])
+gd = S.get("gateD")
+if gd:
+    for k, t_ in (("hold_all", "All"), ("hold_face", "Face")):
+        v = gd[k]["valid"]; r = gd[k]["all_records"]
+        m(f"gd{t_}Trials", v["trials"], v["status"]); m(f"gd{t_}Pairs", v["pairs"]); m(f"gd{t_}Anchor", v["anchor"]); m(f"gd{t_}Ours", v["arm"]); m(f"gd{t_}Better", v["arm_better_trials"]); m(f"gd{t_}Worse", v["anchor_better_trials"]); m(f"gd{t_}P", pfmt(v["p"]))
+        m(f"gd{t_}AllPairs", r["pairs"]); m(f"gd{t_}AllAnchor", r["anchor"]); m(f"gd{t_}AllOurs", r["arm"]); m(f"gd{t_}AllP", pfmt(r["p"]))
+fp = A / "fail310.json"
+if fp.exists():
+    F = json.loads(fp.read_text()); m("fdN", F["n_failed_audited"])
+    for k in ("coverage", "pruned", "ranking", "gate", "execution", "refinement"):
+        m("fd" + k.capitalize(), F["counts"].get(k, 0))
 gb = S.get("gateB"); gp = S.get("gateB_paired", {}); dv = S.get("gateB_diag_val"); dt = S.get("gateB_diag_train")
 if gb:
     M = gb["models"]; m("gbGroups", M["38b_all_s0"]["n_groups"]); m("gbRandom", f"{M['38b_all_s0']['random_regret']:.1f}")

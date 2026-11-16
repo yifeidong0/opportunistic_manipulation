@@ -1,1 +1,13 @@
+% Written 2026-11-16 22:22 after Gate C / Gate D; original placeholder:
 % PENDING: written after the development gate (RESULTS_310 §0); no result is stated here before it exists.
+\section{Conclusion and Limitations}
+\label{sec:conclusion}
+We presented a corrected-geometry evaluation of a hierarchical world-model planner for opportunistic manipulation with a held object, together with a counterfactual adaptation of its macro model. Fine-tuning on same-state candidate sets fitted the training scenes but did not transfer to new ones, and the adapted planner did not outperform the unadapted planner on development or holdout trials. With concave target geometry, ranking the existing route pool by simulated outcomes gave no measurable gain, and a candidate that finishes a face change was rarely available. Progress on support-face changes therefore depends on what the planner proposes more than on how it ranks the proposals.
+
+\textbf{Proposal Coverage.} The primitive library (table pivot, fixture seat and pivot, poke, slide) seldom contains a candidate that completes a face change from the start state. Future work could extend the proposals, for example with table-edge flips and synthesized grasps, and measure their coverage under the simulator oracle before training any ranker on them.
+
+\textbf{Label Noise.} Re-executing a primitive from an exactly restored simulator state changed its outcome by more than 10 units for 14 of 64 candidates at trial start states, so each counterfactual label is a single sample of a distribution. Repeated execution per candidate or distributional outcome targets would make same-state supervision more reliable.
+
+\textbf{Statistical Power.} With 102 development and 59 holdout face-change trials per seed, differences of a few successes cannot be resolved, and the closed-loop ties reported here are compatible with small effects in either direction. Larger face-change panels and more seeds are needed to bound such effects.
+
+\textbf{Scope.} All results are simulated with privileged object state, and the holdout varies scenes, physical parameters and grasps of the same 35 objects and 20 tools rather than unseen categories. Evaluating unseen object categories and perception-based state estimation, and transferring to a real robot, remain necessary before claims extend beyond this setting.

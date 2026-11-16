@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
 S = json.loads(Path("results/phase_3_10/analysis/summary310.json").read_text()); OUT = Path("docs/cross_effector_wm_3_10/paper/figs"); OUT.mkdir(parents=True, exist_ok=True)
-ARMS = [("mpc310", "MPC only", "#8a6f5c"), ("anchor310", "Anchor", "#5a6a86"), ("flat310", "Flat", "#a3782a"), ("ours310_ft", "Adapted", "#3f8f6b"), ("ours310", "Ours", "#0d6b72"), ("oracle310", "Oracle*", "#7a4fa0")]
+ARMS = [("anchor310", "Anchor", "#5a6a86"), ("mpc310", "MPC only", "#8a6f5c"), ("flat310", "Flat", "#a3782a"), ("ours310_ft", "Adapted", "#3f8f6b"), ("ours310", "Ours", "#0d6b72"), ("oracle310", "Oracle*", "#7a4fa0")]
 plt.rcParams.update({"font.size": 7.5, "font.family": "serif", "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6, "pdf.fonttype": 42})
 
 
@@ -24,13 +24,18 @@ def wilson(k, n, z=1.96):
 
 
 def main():
-    fig, ax = plt.subplots(1, 3, figsize=(7.0, 2.0), gridspec_kw=dict(width_ratios=[1.3, 0.95, 1.0], wspace=0.45))
-    P = S["panels"].get("dev_face", {}); xs, lab = [], []
+    fig, ax = plt.subplots(1, 3, figsize=(7.0, 2.0), gridspec_kw=dict(width_ratios=[1.6, 0.95, 1.0], wspace=0.45))
+    P = S["panels"].get("dev_face", {}); H = S["panels"].get("hold_face_s0", {}); xs, lab = [], []
     for i, (c, name, col) in enumerate([a for a in ARMS if a[0] in P]):
-        s = P[c]; k, n = s["success"], s["n_valid"]; lo, hi = wilson(k, n); y = k / n if n else 0
-        ax[0].bar(i, 100 * y, color=col, width=0.7, hatch="////" if c == "oracle310" else None, edgecolor="white" if c != "oracle310" else col, fill=c != "oracle310", linewidth=0.6)
-        ax[0].errorbar(i, 100 * y, yerr=[[100 * (y - lo)], [100 * (hi - y)]], color="black", lw=0.6, capsize=1.5); ax[0].text(i, 100 * hi + 2, f"{k}/{n}", ha="center", va="bottom", fontsize=6); xs.append(i); lab.append(name)
-    ax[0].set_xticks(xs); ax[0].set_xticklabels(lab, rotation=30, ha="right"); ax[0].set_ylabel("settled success (%)"); ax[0].set_ylim(0, 75); ax[0].set_title("(a) face-change development trials", fontsize=7.5)
+        for dx, D_, al in ((-0.2, P, 1.0), (0.2, H, 0.45)):
+            if c not in D_:
+                continue
+            s = D_[c]; k, n = s["success"], s["n_valid"]; lo, hi = wilson(k, n); y = k / n if n else 0
+            ax[0].bar(i + dx, 100 * y, color=col, alpha=al, width=0.38, hatch="////" if c == "oracle310" else None, edgecolor="white" if c != "oracle310" else col, fill=c != "oracle310", linewidth=0.6)
+            ax[0].errorbar(i + dx, 100 * y, yerr=[[100 * (y - lo)], [100 * (hi - y)]], color="black", lw=0.5, capsize=1.2); ax[0].text(i + dx, 100 * hi + 2, f"{k}/{n}", ha="center", va="bottom", fontsize=4.6, rotation=90)
+        xs.append(i); lab.append(name)
+    ax[0].set_xticks(xs); ax[0].set_xticklabels(lab, rotation=30, ha="right"); ax[0].set_ylabel("settled success (%)"); ax[0].set_ylim(0, 92); ax[0].set_yticks([0, 20, 40, 60]); ax[0].set_title("(a) face-change trials", fontsize=7.5)
+    ax[0].legend(handles=[Patch(color="#5a6a86", label="development (102 trials)"), Patch(color="#5a6a86", alpha=0.45, label="holdout, seed 0 (59 trials)")], frameon=False, fontsize=6, loc="upper left", handlelength=1.0, ncol=1)
     dv, dt = S.get("gateB_diag_val"), S.get("gateB_diag_train")
     if dv and dt:
         M = [("38b_all_s0", "before"), ("310_ft_s0", "fine-\ntuned"), ("310_rank_s0", "+ rank\nloss")]
