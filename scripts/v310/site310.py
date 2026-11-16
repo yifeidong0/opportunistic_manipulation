@@ -66,11 +66,12 @@ def method_svg():
 </svg><figcaption><b>Controller structure shared by every arm.</b> All arms run the same local MPC, candidate pool, filters, executor, staging (orientation first, then pose) and success gate; they differ only in how the route step ranks its candidate pool. The oracle's ranking uses simulator rollouts and is a diagnostic, not a deployable method.</figcaption></figure>'''
 
 
-def videos():
-    if not VID:
-        return '<p class="pending">Videos are rendered after the development and holdout runs; this section fills in when they are published.</p>'
+def videos(section=None, pending=""):
+    sel = [v for v in VID if section is None or v.get("section") == section]
+    if not sel:
+        return f'<p class="pending">{e(pending)}</p>' if pending else ""
     out = []
-    for v in VID:
+    for v in sel:
         out.append(f'<figure class="vid"><video controls preload="metadata" muted playsinline src="{e(v["file"])}"></video><figcaption><b>{e(v["title"])}.</b> {e(v["caption"])}</figcaption></figure>')
     return "".join(out)
 
@@ -168,6 +169,8 @@ code {{ font:.85rem var(--mono); }} a {{ color:var(--accent); }}
 <p><b>Findings so far.</b> (1) Fine-tuning the macro model on 14,296 simulator-labelled candidates from 295 training scenes does not improve its ranking on held-out scenes (offline gate not met); it fits the training scenes instead. (2) The candidate pool, rather than its ranking, appears to be the limit: at a face-change start state, at least one pool candidate reaches the goal in only {cvf} counterfactual groups, and ranking the pool by simulated outcomes (privileged oracle) has so far {orc}. (3) The macro-model shortlist does matter: removing it {flc}. Closed-loop numbers are partial; the holdout has not been run.</p>
 </div></section>
 
+{('<section><h2>Overall qualitative results</h2>' + videos("top") + '</section>') if any(v.get("section") == "top" for v in VID) else ""}
+
 <section><h2>Method at a glance</h2>{method_svg()}
 <div class="tw"><table><thead><tr><th>Arm</th><th>What it observes</th><th>How the route step ranks candidates</th><th>Privileged?</th></tr></thead><tbody>
 <tr class="anchor"><td><span class="sw"></span>Anchor</td><td>simulator state of object, tool and fixture; nominal mass and friction</td><td>macro model L2 scores depth-2 primitive sequences; the top 2 are re-scored by L1 closed-loop imagination; an uncertainty gate decides whether the route replaces the MPC action</td><td>no</td></tr>
@@ -195,6 +198,7 @@ code {{ font:.85rem var(--mono); }} a {{ color:var(--accent); }}
 {table("dev_face")}
 {bars("dev_nonface", "Yaw, reposition and repose-yaw, development (77 trials)", "Regression check for the other goal types.")}
 {table("dev_nonface")}
+<h3>Same trials, side by side</h3>{videos("dev", "Same-trial comparison videos (anchor, flat, ours, simulator oracle) are rendered from the counted development records when the panel is complete.")}
 </section>
 
 <section><h2>Counterfactual candidate sets</h2>
@@ -206,11 +210,13 @@ code {{ font:.85rem var(--mono); }} a {{ color:var(--accent); }}
 <div class="card"><div class="n">{cf.get("retest_gt10", 0)} / {rt}</div><div class="l">retested candidates whose outcome changed by more than 10 units</div></div>
 </div>
 <h3>Offline ranking on held-out roots (Gate B)</h3>{gb_html}
+<h3>Play under corrected geometry</h3><div class="prose"><p>Eight separate play contexts (one tool, one target, one fixture each; 4,000 charged ticks of goal-free two-graph play) were collected under the corrected geometry for these documentaries; they are not training data for any arm.</p></div>{videos("play", "Documentaries are rendering.")}
+<h3>World model versus simulator</h3>{videos("wm", "The world-model comparison video is rendering.")}
 </section>
 
 <section><h2>Holdout</h2><p class="pending">HOLD310 (177 trials) stays untouched until the development gate is decided; it is then evaluated once with two seeds.</p></section>
 
-<section><h2>Videos</h2>{videos()}</section>
+{('<section><h2>More videos</h2>' + videos("other") + '</section>') if any(v.get("section") == "other" for v in VID) else ""}
 
 <section><h2>Scope and limits</h2><div class="prose"><p>Table-edge flipping, synthesized SO(3) grasps beyond the 233-grasp bank, physical-grasp retention, tool and grasp selection, a diffusion macro model and retraining the tick model under corrected geometry are planned but not run in this phase. The holdout contains fresh scenes of the same 35 objects and 20 tools, not new geometry. Perception is bypassed (simulator state).</p></div></section>
 

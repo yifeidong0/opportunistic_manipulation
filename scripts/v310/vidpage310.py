@@ -1,0 +1,72 @@
+"""Phase 3.10 page videos: stage rendered videos into results/phase_3_10/artifact/videos/ (copies; every published file <= 14.5 MB, longer files
+split into sequential parts by stream copy at keyframes, never re-encoded at lower quality) and write results/phase_3_10/artifact/videos.json
+(file, section, title, caption) for scripts/v310/site310.py. Captions come from each video's own manifest JSON; nothing is described that the
+manifest does not record. Sources stay in results/phase_3_10/videos (full resolution, full length) and are linked from interesting_results/310.
+  python3 scripts/v310/vidpage310.py"""
+import json, math, os, shutil, subprocess
+from pathlib import Path
+
+V = Path("results/phase_3_10/videos"); OUT = Path("results/phase_3_10/artifact"); VD = OUT / "videos"; LIM = 14.5e6
+FIX = {"none": "no fixture", "block": "low block", "rail": "low rail", "wall": "low wall", "step": "low step"}
+
+
+def dur(p):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)], capture_output=True, text=True).stdout.strip() or 0)
+
+
+def stage(src, stem):
+    """Copy src (or its parts) into VD; returns [(published path, start s, end s)]."""
+    VD.mkdir(parents=True, exist_ok=True); size = src.stat().st_size; d = dur(src)
+    if size <= LIM:
+        dst = VD / f"{stem}.mp4"
+        if not dst.exists() or dst.stat().st_size != size:
+            shutil.copyfile(src, dst)
+        return [(f"videos/{stem}.mp4", 0.0, d)]
+    n = math.ceil(size / LIM * 1.15); seg = d / n; parts = []
+    for k in range(n):
+        dst = VD / f"{stem}_part{k + 1}.mp4"
+        if not dst.exists():
+            tmp = dst.with_name(dst.stem + ".tmp.mp4")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{k * seg:.3f}", "-i", str(src), "-t", f"{seg:.3f}", "-c", "copy", "-movflags", "+faststart", str(tmp)], check=True); os.replace(tmp, dst)
+        assert dst.stat().st_size <= 15e6, f"{dst} too large"
+        parts.append((f"videos/{dst.name}", k * seg, min(d, (k + 1) * seg)))
+    return parts
+
+
+def play_entries():
+    out = []
+    for j in sorted((V / "play").glob("*.json")):
+        mp = j.with_suffix(".mp4")
+        if not mp.exists():
+            continue
+        m = json.loads(j.read_text()); c = m["counts"]
+        cap = (f"Corrected-geometry play of one context, replayed from its recorded branch shards at 1.0× (10 control ticks per second; resets are labelled pauses, nothing staged or re-simulated): "
+               f"held object {m['tool'].split(':')[-1]}, target {m['asset']}, {FIX.get(m['fixture'], m['fixture'])}. Shows the first {m['played_ticks']:,} of {m['total_ticks']:,} charged ticks: "
+               f"{c['nodes']} archived states, {c['edges']} executed branches, {c['face']} support-face changes, {c['resets']} resets. Blue wireframes: earlier visited object configurations (scan outline); inset: the contact graph so far.")
+        for k, (f, a, b) in enumerate(stage(mp, f"play_{m['ctx']}")):
+            out.append(dict(file=f, section="play", title=f"Play documentary · {m['tool'].split(':')[-1]} → {m['asset'][:40]} · {FIX.get(m['fixture'], m['fixture'])}" + (f" (part {k + 1})" if b - a < dur(mp) - 0.5 else ""), caption=cap))
+    return out
+
+
+def wm_entries():
+    out = []; mp = V / "wm310" / "wm310.mp4"; j = mp.with_suffix(".json")
+    if mp.exists() and j.exists():
+        m = json.loads(j.read_text()); E = m.get("episodes", []); n = len(E); fc = sum(1 for e in E if e.get("face_change"))
+        cap = (f"World model versus simulator on {n} held-out play segments (start states from validation roots never used for training; {fc} of them change the support face), 1.0×, 0.4 s white between segments. "
+               "Left: the simulator's recorded rollout. Middle: the tick model L1 driving the same executor on its own predictions (member mean solid, the five members as blue wireframes; the arm is not predicted). "
+               "Right: the anchor's macro model L2, which predicts only the settled end state (keyframe). The sidebar gives measured and predicted settled rotations and their errors.")
+        for k, (f, a, b) in enumerate(stage(mp, "wm310")):
+            out.append(dict(file=f, section="wm", title=f"World model vs simulator, part {k + 1}", caption=cap))
+    return out
+
+
+def main():
+    items = play_entries() + wm_entries()
+    for extra in sorted(V.glob("*/page.json")):
+        items += json.loads(extra.read_text())
+    tmp = OUT / "videos.json.tmp"; tmp.write_text(json.dumps(items, indent=1)); os.replace(tmp, OUT / "videos.json")
+    tot = sum((OUT / i["file"]).stat().st_size for i in items); print(f"{len(items)} videos, {tot / 1e6:.0f} MB staged")
+
+
+if __name__ == "__main__":
+    main()
