@@ -1,0 +1,112 @@
+"""Phase 3.10 analysis -> results/phase_3_10/analysis/summary310.json (atomic). Reads only records on disk; every number carries its denominator
+and status (FINAL when every expected record exists, else PARTIAL n / N).
+  * per arm and panel: settled successes, object loss (reason cube_lost), failure reasons, mean wall time, route use;
+  * paired contrasts vs anchor310 on the common valid trials: wins / losses, exact two-sided McNemar; oracle gap closure on face trials;
+  * CF310: roots, groups, rows, charged ticks, test-retest label noise; Gate B table if present.
+  python3 scripts/v310/anal310.py"""
+import json, os, sys
+from math import comb
+from pathlib import Path
+
+import numpy as np
+
+D = Path("docs/cross_effector_wm_3_10"); EV = Path("results/phase_3_10/eval"); OUT = Path("results/phase_3_10/analysis/summary310.json")
+rd = lambda f: [l.strip() for l in open(D / f) if l.strip()] if (D / f).exists() else []
+T = {}
+for f in ("MANIFEST_310_full.json", "MANIFEST_310_devface.json"):
+    if (D / f).exists():
+        for t in json.loads((D / f).read_text())["trials"]:
+            T[t["id"]] = t
+FACE = sorted(i for i in rd("DEV310_ids.txt") if T[i].get("stratum") == "face") + rd("DEVFACE310_ids.txt"); NONFACE = sorted(i for i in rd("DEV310_ids.txt") if T[i].get("stratum") != "face"); HOLD = rd("HOLD310_ids.txt")
+HOLD_FACE = [i for i in HOLD if T[i].get("stratum") == "face"]
+PANELS = {"dev_face": ("dev", FACE), "dev_nonface": ("dev", NONFACE), "dev_all": ("dev", FACE + NONFACE), "hold_s0": ("hold", HOLD), "hold_s1": ("hold_s1", HOLD), "hold_face_s0": ("hold", HOLD_FACE), "hold_face_s1": ("hold_s1", HOLD_FACE)}
+
+
+def mcnemar(w, l):
+    n = w + l; return 1.0 if n == 0 else min(1.0, 2 * sum(comb(n, i) for i in range(min(w, l) + 1)) / 2 ** n)
+
+
+def load(sd, c, ids):
+    out = {}
+    for i in ids:
+        f = EV / sd / c / f"{i}.json"
+        if f.exists():
+            try:
+                out[i] = json.loads(f.read_text())
+            except Exception:
+                pass
+    return out
+
+
+def valid(r):
+    return r is not None and not r.get("invalid_start") and r.get("init_status", "ok") == "ok"
+
+
+def arm_stats(R, ids):
+    rs = [R[i] for i in ids if i in R]; v = [r for r in rs if valid(r)]; reasons = {}
+    for r in v:
+        if not r["success"]:
+            k = r.get("reason") or "timeout"; reasons[k] = reasons.get(k, 0) + 1
+    st = "FINAL" if len(rs) == len(ids) else f"PARTIAL {len(rs)} / {len(ids)}"
+    return dict(status=st, n_expected=len(ids), n_records=len(rs), n_valid=len(v), success=sum(bool(r["success"]) for r in v), lost=sum((r.get("reason") == "cube_lost") for r in v), reasons=reasons,
+                wall_s=round(float(np.mean([r.get("wall_s", 0) for r in v])), 1) if v else None, routes_used=int(sum(r.get("planner", {}).get("counts", {}).get("route_executions", 0) for r in v)), route_plans=int(sum(r.get("planner", {}).get("counts", {}).get("route_plans", 0) for r in v)))
+
+
+def paired(A, B, ids):
+    c = [i for i in ids if i in A and i in B and valid(A[i]) and valid(B[i])]; a = sum(bool(A[i]["success"]) for i in c); b = sum(bool(B[i]["success"]) for i in c)
+    w = sum(bool(B[i]["success"]) and not A[i]["success"] for i in c); l = sum(bool(A[i]["success"]) and not B[i]["success"] for i in c)
+    return dict(n=len(c), a=a, b=b, b_only=w, a_only=l, p=mcnemar(w, l))
+
+
+def main():
+    ctrls = json.loads((D / "CONTROLLERS_310.json").read_text()); arms = [c for c in ctrls if not c.endswith("_shadow")]; out = dict(panels={}, contrasts={}, gap={})
+    for pn, (sd, ids) in PANELS.items():
+        out["panels"][pn] = {}
+        for c in arms:
+            R = load(sd, c, ids)
+            if R:
+                out["panels"][pn][c] = arm_stats(R, ids)
+        Ra = load(sd, "anchor310", ids)
+        for c in arms:
+            if c == "anchor310":
+                continue
+            Rc = load(sd, c, ids)
+            if Ra and Rc:
+                out["contrasts"][f"{pn}:{c}"] = paired(Ra, Rc, ids)
+        Ro = load(sd, "oracle310", ids)
+        if Ra and Ro:
+            for c in arms:
+                if c in ("anchor310", "oracle310"):
+                    continue
+                Rc = load(sd, c, ids); com = [i for i in ids if all(i in X and valid(X[i]) for X in (Ra, Ro, Rc))] if Rc else []
+                if com:
+                    a = sum(bool(Ra[i]["success"]) for i in com); o = sum(bool(Ro[i]["success"]) for i in com); x = sum(bool(Rc[i]["success"]) for i in com)
+                    out["gap"][f"{pn}:{c}"] = dict(n=len(com), anchor=a, oracle=o, arm=x, closure=(round((x - a) / (o - a), 3) if o > a else None))
+    # CF310
+    cf = Path("results/phase_3_10/data/cf310"); M = [json.loads(f.read_text()) for f in sorted(cf.glob("*.json"))] if cf.exists() else []
+    ok = [m for m in M if m.get("status") == "ok"]; rt = [r for m in ok for r in m.get("retest", [])]
+    out["cf310"] = dict(roots=len(M), roots_ok=len(ok), expected=len(rd("TRAIN310_ids.txt")), groups=sum(m["n_groups"] for m in ok), rows=sum(m["n_rows"] for m in ok), archive_nodes=sum(m["n_arch"] for m in ok), charged_ticks=sum(m["charged_ticks"] for m in ok),
+                        face_rows=None, retest_pairs=len(rt), retest_gt10=sum(abs(r["e38_a"] - r["e38_b"]) > 10 for r in rt), retest_ep_diff=sum(r["ep_a"] != r["ep_b"] for r in rt), retest_fc_diff=sum(bool(r["fc_a"]) != bool(r["fc_b"]) for r in rt),
+                        next=dict((k, sum(1 for m in ok for g in m["groups"] if g.get("next") == k)) for k in ("best_child", "global_uniform", "least_visited")))
+    fc = 0
+    for m in ok:
+        for g in m["groups"]:
+            fc += sum(1 for o in g["outs"] if o and o.get("fc"))
+    out["cf310"]["face_change_outcomes"] = fc
+    gb = Path("results/phase_3_10/analysis/gateB310.json")
+    if gb.exists():
+        out["gateB"] = json.loads(gb.read_text())
+    import time
+    out["updated"] = time.strftime("%Y-%m-%d %H:%M"); OUT.parent.mkdir(parents=True, exist_ok=True); tmp = OUT.with_suffix(".tmp"); tmp.write_text(json.dumps(out, indent=1)); os.replace(tmp, OUT)
+    for pn, d in out["panels"].items():
+        for c, s in d.items():
+            print(f"{pn:12s} {c:12s} {s['status']:18s} success {s['success']:3d}/{s['n_valid']:3d}  lost {s['lost']:2d}  wall {s['wall_s']}s  routes {s['routes_used']}/{s['route_plans']}")
+    for k, v in out["contrasts"].items():
+        print("contrast", k, v)
+    for k, v in out["gap"].items():
+        print("gap", k, v)
+    print("cf310", out["cf310"])
+
+
+if __name__ == "__main__":
+    main()
