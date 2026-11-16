@@ -1,6 +1,6 @@
 # Phase 3.10 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-16 22:48 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED. Physics: every Phase 3.10 number uses convex-decomposition collision (OPLAY_OBJ_COLLISION=decomp, asserted by scripts/v310/eval310.py); no Phase 3.9 hull-physics number is pooled with them.
+Updated: 2026-11-16 22:58 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED. Physics: every Phase 3.10 number uses convex-decomposition collision (OPLAY_OBJ_COLLISION=decomp, asserted by scripts/v310/eval310.py); no Phase 3.9 hull-physics number is pooled with them.
 
 ## 0. Pre-registration (written 13:29, before any development result of a Phase 3.10 controller)
 - **Panels.** DEV310 (108 trials, 3 per cell of the 36-cell generator, salt ':310') + DEVFACE310 (71 support-face-change trials, salt ':310face'): development; the primary development stratum is the 102 face-change trials of both. HOLD310 (177 trials, 5 per cell): untouched until Gate D, evaluated once. SMOKE310 (36) and SPARE310 (27): smoke and videos only. TRAIN310 (295, training objects and tools only): counterfactual training roots, never evaluated.
@@ -241,4 +241,27 @@ Rationale: the MPC carries most of the anchor's control (route executed at 11 % 
 - **Model:** l1_310c = l1_38b fine-tuned on P310L (scripts/v38/train38_l1.py resumed from a copy of l1_38b with a fresh optimizer; settings fixed before training: 1500 steps, lr 3e-4, cosine, batch 256, kmax 16, GPU).
 - **Offline gate (before any closed-loop run):** median settled-rotation error of L1 closed-loop imagination on the 226 held-out segments of §6, lower than l1_38b's on all segments and on the face-change subset, paired over segments (sign-flip test).
 - **Closed loop:** anchor310_l1c = anchor310 with l1_310c as its tick model (MPC and route re-scoring); screened on the 102 development face-change trials with the §12 promotion rule; confirmation on FRESHFACE310 as in §12. If the offline gate fails, the closed-loop arm still runs once on the development panel (labelled: offline gate not met) to show whether WM accuracy and control success move together.
+
+## 15. Where face changes fail: starts that need two tips (post-hoc diagnosis, 22:58; development and previously evaluated holdout records)
+Face-change trials are binned by the start's rotation error to the goal: 45–120° can be solved by one 90° tip; ≥ 150° (object roughly upside down relative to the goal) needs two successive tips about the same horizontal axis. Settled successes / valid trials:
+
+| panel | method | one tip (start 45–120°) | 120–150° | two tips (start ≥ 150°) |
+|---|---|---|---|---|
+| development face changes | anchor310 | 8 / 14 | 7 / 16 | 12 / 57 |
+| development face changes | mpc310 | 8 / 14 | 6 / 16 | 11 / 58 |
+| development face changes | flat310 | 8 / 15 | 5 / 16 | 5 / 56 |
+| development face changes | ours310_ft | 8 / 14 | 2 / 15 | 8 / 57 |
+| development face changes | ours310 | 8 / 14 | 4 / 16 | 7 / 58 |
+| development face changes | oracle310 | 11 / 14 | 3 / 16 | 12 / 57 |
+| holdout face changes, seed 0 | anchor310 | 6 / 11 | 1 / 9 | 8 / 30 |
+| holdout face changes, seed 0 | mpc310 | 7 / 11 | 2 / 9 | 7 / 30 |
+| holdout face changes, seed 0 | ours310 | 5 / 10 | 2 / 9 | 5 / 29 |
+| holdout face changes, seed 0 | oracle310 | 8 / 12 | 2 / 9 | 9 / 31 |
+| holdout face changes, seed 1 | anchor310 | 7 / 11 | 2 / 8 | 8 / 31 |
+| holdout face changes, seed 1 | ours310 | 6 / 11 | 2 / 9 | 6 / 30 |
+
+- **Two-tip starts dominate and limit success.** 57 of the 87 valid development face-change trials (and 30 of 50 holdout) start ≥ 150° from the goal; the anchor solves 12 / 57 of them versus 8 / 14 single-tip starts. The MPC alone and the privileged oracle are no better on two-tip starts (11 / 58, 12 / 57).
+- **The learned route variants lose on exactly these trials.** On single-tip starts every deployable arm solves 8 of 14–15; on two-tip starts flat310 solves 5 / 56, ours310 7 / 58 and ours310_ft 8 / 57 against the anchor's 12 / 57. Their development deficit (§2, §7) is a multi-step deficit.
+- **Not a time limit.** Of the anchor's 45 failed two-tip trials, 24 never complete the first tip; the other 21 complete it (error below 100° at a median tick 150) with a median 426 ticks left, about four times the median time a single-tip success needs (112 ticks), and still fail the second tip (37 time out, 8 lose the object). The 12 two-tip successes finish the first tip by tick 95 (median) and succeed at tick 346 (median).
+- **Implication.** Face-change success is limited by the reliability of one tip from the states the controller reaches, compounded over two tips, not by the 60 s budget. This points the next experiments at single-tip reliability from intermediate (side-face) states, e.g. proposals and executor behaviour for a second tip in the same direction, rather than at ranking or speed.
 
