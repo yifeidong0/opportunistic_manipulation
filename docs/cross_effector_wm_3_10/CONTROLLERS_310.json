@@ -1,0 +1,102 @@
+{
+ "anchor310": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "grasp_policy": "opt39",
+  "desc": "Corrected-geometry anchor: the frozen Phase 3.9 controller ours39 (= hyb39_gopt: MPC36 anchor with L1 l1_38b, route planner with L2 38b_all_s0, top-2 shortlist, uncertainty gate 0.6, margin 10, optimized grasp), unchanged, evaluated with convex-decomposition collision."
+ },
+ "anchor310_shadow": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": true
+  },
+  "grasp_policy": "opt39",
+  "desc": "anchor310 plus a PRIVILEGED same-state audit of every route pool (diagnosis only; choices unchanged)."
+ },
+ "flat310": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 1000000000.0,
+   "chunk": 80,
+   "route": "flat"
+  },
+  "grasp_policy": "opt39",
+  "desc": "Matched flat planner: anchor310 with the macro model removed from the route step; every route candidate scored by L1 closed-loop imagination; no uncertainty gate."
+ },
+ "oracle310": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80,
+   "route": "oracle"
+  },
+  "grasp_policy": "opt39",
+  "desc": "PRIVILEGED same-pool oracle: anchor310 with the route pool ranked by measured simulator outcomes of every candidate from the saved state (same executor). Not deployable."
+ }
+}

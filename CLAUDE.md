@@ -1,5 +1,33 @@
 # CLAUDE.md — Robotics Manipulation Research Repository
 
+## Shared communication and writing standard — Claude and Codex
+
+This is the user's standing style preference for **all conversations and writeups associated with this repository**, across phases and sessions, for both Claude and Codex. It covers replies, progress updates, explanations, research discussions, plans, reports, manuscripts, captions, related work, rebuttals, artifact text and video descriptions. Codex also reads `AGENTS.md`, which points to this shared policy.
+
+### Skill location and use
+
+- Authoritative repository-local writing skill: [`skills/embodied-ai-paper-writer/SKILL.md`](skills/embodied-ai-paper-writer/SKILL.md).
+- Section-specific guidance: [`skills/embodied-ai-paper-writer/references/`](skills/embodied-ai-paper-writer/references/); audit and formatting helpers: [`skills/embodied-ai-paper-writer/tools/`](skills/embodied-ai-paper-writer/tools/).
+- Read the skill completely at the start of a writing session, then read the applicable playbooks according to its routing table before drafting or revising. Do not load unrelated research-reference files. Treat this repository copy as the common source for both agents, not an assumed installation in an agent's private home directory.
+- For LaTeX revisions, additionally follow `robotics-paper-editing` when available. Preserve each replaced original paragraph as commented LaTeX immediately before its replacement, and retain existing comments and TODOs. Do not rewrite unrelated manuscript text.
+
+### Replies and research discussion
+
+- Use a professional robotics-research register: precise, direct, logically organized and understandable to a researcher unfamiliar with internal phase labels. Lead with the answer or main finding, then the evidence, interpretation and practical implication as needed.
+- Match the requested language and depth. Chinese replies should use clear professional Chinese, with English technical terms only where useful. A request for a quick answer should receive a short answer, not a miniature paper. Avoid unnecessary headings, stock praise, promotional language, unexplained abbreviations and repetitive disclaimers.
+- Keep terminology stable; define model inputs/outputs, contact modes, planning horizons, coordinate frames and units when relevant. Explain a mechanism rather than substituting an internal controller name for an explanation.
+- Separate measured results, implementation facts, hypotheses, planned work and unknowns. Numerical comparisons need a named baseline, applicable split/conditions and denominators; distinguish percentage points from relative percentages. Never invent citations, significance, experimental completion or novelty.
+- Discuss limitations candidly and identify an actionable diagnostic or possible mitigation when justified. Do not manufacture a causal explanation merely to make the narrative complete.
+- The skill's writing-craft scope is not a restriction on the agent's broader work: continue to answer authorized technical questions, analyze methods, translate, code and debug. Apply its communication principles to those tasks rather than refusing them because the skill itself is paper-focused.
+
+### All written deliverables
+
+- Apply the skill's relevant structure, terminology, evidence and flow conventions to every writeup. For manuscripts, use its section-specific playbooks and applicable audits. For plans, reports and artifact copy, adapt the professional style to the document's purpose rather than imposing a paper's abstract/introduction structure.
+- Preserve the user's title, outline, established terms and intended claims. Use established/default editorial choices without repeatedly asking for confirmation; ask only when missing information materially changes scientific meaning or authorized scope. Explicit user instructions take precedence over optional stylistic checkpoints.
+- Keep method description, experimental setup, results and interpretation distinct. Position related work accurately and support claims with verified sources. Describe proposed experiments as proposed, and leave missing evidence explicitly pending.
+- Treat writing conventions as guidance, not evidence: accuracy, explicit assumptions and the user's requirements take precedence over rhetorical templates. Never remove a necessary caveat or infer an unsupported result to satisfy a stylistic pattern. Verify current venue rules before relying on venue-specific formatting requirements.
+- Before delivery, check terminology, claim support, quantitative consistency and unnecessary repetition. Run relevant skill audits when their required source format exists; do not claim a LaTeX-only audit validated Markdown.
+
 ## Mission and scope
 Develop scientifically defensible, generalizable robotic manipulation methods in which robot embodiment, held tools, environmental contacts, and learned interaction dynamics enable robust manipulation. The long-term goal is **task-general opportunistic manipulation**, not optimizing a particular cube, tool, fixture, grasp, or success-rate leaderboard. A stage may study narrower questions; state those limitations explicitly.
 
