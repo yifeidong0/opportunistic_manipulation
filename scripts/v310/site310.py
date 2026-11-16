@@ -144,6 +144,9 @@ def main():
     rt = cf.get("retest_pairs", 0)
     _cv = (S.get("cover310") or {}).get("groups", {}).get("face:depth0"); cvf = f'{_cv["any_within_tol"]} of {_cv["n_groups"]}' if _cv else "(pending)"
     _o = S["contrasts"].get("dev_face:oracle310"); orc = f'{_o["b_only"]} wins and {_o["a_only"]} losses against the anchor on {_o["n"]} paired face-change trials' if _o else "no result yet"
+    _u = S["contrasts"].get("dev_face:ours310"); _us = S["panels"]["dev_face"].get("ours310", {}).get("status", "")
+    ouc = f'wins {_u["b_only"]} and loses {_u["a_only"]} paired face-change trials against the anchor (p = {_u["p"]:.3f}; {_us} records)' if _u else "is pending"
+    stc = "Closed-loop development numbers are partial where marked; holdout results are not shown until the development gate is recorded." if any(v.get("status") != "FINAL" for v in S["panels"].get("dev_face", {}).values()) else "Holdout results are not shown until the development gate is recorded."
     _f = S["contrasts"].get("dev_face:flat310"); flc = f'loses {_f["a_only"]} and wins {_f["b_only"]} of {_f["n"]} paired face-change trials (exact McNemar p = {_f["p"]:.3f})' if _f else "is pending"
     upd = "".join(f'<li><time>{e(u["t"])}</time><span>{e(u["text"])}</span></li>' for u in reversed(UPD))
     running = any(s["status"] != "FINAL" for p in S["panels"].values() for s in p.values()) or cf.get("roots", 0) < cf.get("expected", 1)
@@ -203,7 +206,7 @@ code {{ font:.85rem var(--mono); }} a {{ color:var(--accent); }}
 
 <section><h2>Summary</h2><div class="tldr">
 <p>A robot holds one object rigidly and uses it to push, pivot or re-pose another object on a table, optionally against a low fixture. The controller is a short-horizon model-predictive controller with a tick-level world model, plus a route step that proposes contact primitives (table pivot, fixture seat and pivot, poke, slide) and ranks them with a geometry-conditioned macro model. Earlier phases showed that ranking the same candidate pool by simulated outcomes solves more support-face changes than the learned ranking; this phase re-measures that gap with the corrected object geometry and tests whether adapting the macro model on simulator-labelled candidate sets narrows it.</p>
-<p><b>Findings so far.</b> (1) Fine-tuning the macro model on 14,296 simulator-labelled candidates from 295 training scenes does not improve its ranking on held-out scenes (offline gate not met); it fits the training scenes instead. (2) The candidate pool, rather than its ranking, appears to be the limit: at a face-change start state, at least one pool candidate reaches the goal in only {cvf} counterfactual groups, and ranking the pool by simulated outcomes (privileged oracle) has so far {orc}. (3) The macro-model shortlist does matter: removing it {flc}. Closed-loop numbers are partial; the holdout has not been run.</p>
+<p><b>Findings so far.</b> (1) Fine-tuning the macro model on 14,296 simulator-labelled candidates from 295 training scenes does not improve its ranking on held-out scenes (offline gate not met); it fits the training scenes instead. (2) The candidate pool, rather than its ranking, appears to be the limit: at a face-change start state, at least one pool candidate reaches the goal in only {cvf} counterfactual groups, and ranking the pool by simulated outcomes (privileged oracle) has so far {orc}. (3) The macro-model shortlist does matter: removing it {flc}. (4) In closed loop the fine-tuned macro model {ouc}. {stc}</p>
 </div></section>
 
 {('<section><h2>Overall qualitative results</h2>' + videos("top") + '</section>') if any(v.get("section") == "top" for v in VID) else ""}

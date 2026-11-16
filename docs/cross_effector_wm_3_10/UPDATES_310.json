@@ -30,5 +30,9 @@
  {
   "t": "2026-11-16 17:08",
   "text": "Development panel at about 80 % of the face-change baselines and 50 % of the fine-tuned arms (partial): the anchor solves 21 of 71 valid face-change trials; removing the macro-model shortlist loses 12 and wins 3 paired trials (p = 0.035); the simulator oracle ties (8 / 7); the fine-tuned models trail (2 / 5 and 1 / 5, not significant). In the oracle's own runs, only 25 of 713 route decisions offered any candidate near the goal; trials that did succeeded 15 of 20 times, the rest 5 of 45. On unseen corrected-geometry play, the tick model beats a no-motion prediction (median 13.5\u00b0 vs 18.1\u00b0) but the macro model does not (19.3\u00b0)."
+ },
+ {
+  "t": "2026-11-16 18:06",
+  "text": "Anchor and flat face-change panels complete: the anchor solves 27 of 87 valid face-change trials, the flat planner 18 (3 wins / 12 losses, p = 0.035). The fine-tuned macro models do worse than the anchor on the paired trials so far (ours310: 2 wins / 10 losses, p = 0.039, 90 of 102 records), and the simulator oracle ties it (9 / 10). In the oracle's runs, trials that ever offered a near-goal candidate succeeded 20 of 29 times, the rest 5 of 56. World-model video complete (22.7 min)."
  }
 ]
