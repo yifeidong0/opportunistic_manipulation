@@ -323,5 +323,67 @@
    "max_switches": 4
   },
   "runner": "scripts/v310/eval310t.py"
+ },
+ "edge_anchor310": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "grasp_policy": "opt39",
+  "desc": "Table-edge study (RESULTS \u00a717, registered 2026-11-17 00:31): anchor310 unchanged, run in the finite-table scene with trials relocated so the COM starts 4-10 cm inside a real, reachable table edge (eval310e.py). Baseline for edge_eflip310.",
+  "runner": "scripts/v310/eval310e.py"
+ },
+ "edge_eflip310": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "grasp_policy": "opt39",
+  "desc": "Table-edge study (RESULTS \u00a717): edge_anchor310 plus the edge-flip route option: when the COM is within 12 cm of the edge, an analytic outcome model (90 deg rotation about the edge-parallel axis, no learning) proposes the edge flip (push until overhang, push the overhang up from below; phase310/edge310.py), executed when its predicted rotation error beats the MPC's prediction by 10 and the current error by 30 degrees.",
+  "runner": "scripts/v310/eval310e.py",
+  "eflip": {
+   "max_margin": 0.12,
+   "phis_deg": [
+    90.0
+   ],
+   "margin": 10.0,
+   "min_gain": 30.0
+  }
  }
 }
