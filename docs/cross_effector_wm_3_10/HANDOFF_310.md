@@ -1,6 +1,6 @@
 # Phase 3.10 — Handoff (read first after a context loss or model switch)
 
-Updated: 2026-11-16 22:20 CET. Page: https://claude.ai/artifact/ELeaxndnzGYUF1U9SD28j6 v9 (rebuild `python3 scripts/v310/cover310.py --json results/phase_3_10/analysis/cover310.json && python3 scripts/v310/anal310.py && python3 scripts/v310/vidpage310.py && python3 scripts/v310/site310.py` (VIDS_PENDING=1 while videos render), republish results/phase_3_10/artifact/index.html with the same file path and the videos/ files listed in results/phase_3_10/artifact/videos.json). Status: **running (Claude Code execution started 13:00; minimum active window to 2026-11-17 01:00).** All evaluation runs FINAL (development 22:12, holdout 22:03). Gate B not met; **Gate C recorded 22:12 (commit 840bc10b): ours310 NOT promoted** (face 19 vs 27 of 87 paired, 2 / 10, p = 0.039); **Gate D: tie** (197 vs 199 of 287 trial-seed pairs over two seeds, sign-flip p = 0.86; face 26 vs 31 of 96, p = 0.23); shadow-audit failure decomposition FINAL (RESULTS §8). Running: same-trial comparison video cmp310 (jobs/p36v_cmp310.txt) and video-only anchor310 runs for the 3 × 3 mosaic (jobs/q310_mosx.txt: training-split dev trials seeds 1–3 + smoke/spare training-split trials; not part of any gate).
+Updated: 2026-11-16 22:52 CET. Page: https://claude.ai/artifact/ELeaxndnzGYUF1U9SD28j6 v10 (rebuild `python3 scripts/v310/cover310.py --json results/phase_3_10/analysis/cover310.json && python3 scripts/v310/anal310.py && python3 scripts/v310/split310.py && python3 scripts/v310/vidpage310.py && VIDS_PENDING=1 python3 scripts/v310/site310.py`, republish results/phase_3_10/artifact/index.html with the same file path and the videos/ files listed in results/phase_3_10/artifact/videos.json). Status: **running; the user asked (22:30) to keep improving the pipeline until 2026-11-17 08:00** and for a 3 × 3 in-domain / OOD mosaic (first 20 min successes, last 10 min failures) plus an in-domain vs OOD table of the methods (done: RESULTS §13). Pre-registered phase results are final (Gate B not met; Gate C not promoted; Gate D tie; RESULTS §2–§10). Overnight round (post-hoc, RESULTS §11, §12, §14): screening arms k4 / m48 / kx / pool2 on the 102 development face-change trials; corrected-geometry play P310L (60 contexts) for an L1 fine-tune (l1_310c, then offline gate on the 226 held-out segments with scripts/v310/wmeval310.py, then arm anchor310_l1c); confirmation of any winner on FRESHFACE310 (120 untouched face-change trials, scripts/v310/eval310f.py; eval310.py is not edited while its queues run).
 
 ## Read first
 PLAN_310.md (execution contract), RESULTS_310.md (§0 pre-registration, then results), METHOD_310.md (method as implemented), RUN_LOG_310.md (ledger). Phase 3.9 (hull physics) is closed: docs/cross_effector_wm_3_9/HANDOFF_39.md; its numbers are never pooled with Phase 3.10's.
@@ -12,14 +12,16 @@ PLAN_310.md (execution contract), RESULTS_310.md (§0 pre-registration, then res
 # RUNNING 22:08: same-trial comparison video (36 dev face trials x anchor / flat / oracle / ours, 2 x 2), then stack:
 scripts/guard/launch.sh q310_cmpvid2 1G -- python scripts/guard/queue.py jobs/p36v_cmp310.txt --parallel 4 --min-free-gb 14   # relaunched 22:29 with the remaining-error sidebar line
 VD=results/phase_3_10/videos/cmp310 bash scripts/v310/mkvid310.sh stack
-# RUNNING 22:15: video-only anchor310 runs for the mosaic pool (results/phase_3_10/eval/{dev_s1,dev_s2,dev_s3,smoke,spare}/anchor310)
+# RUNNING 22:15: video-only anchor310 runs for the mosaic pool (results/phase_3_10/eval/{dev_s1..dev_s5,smoke,spare}/anchor310; seeds 4-5 appended 22:38)
 scripts/guard/launch.sh q310_mosx 1G -- python scripts/guard/queue.py jobs/q310_mosx.txt --parallel 6 --min-free-gb 14
-# then the 3 x 3 mosaic of the frozen configuration (anchor310), >= 30 min:
-MOSAIC_S=1800 bash scripts/v310/mkvid310.sh plan mosaic mos310 anchor310 dev dev_s1 dev_s2 dev_s3 smoke spare hold hold_s1
-# RUNNING 22:24: 2 x 3 overview (6 slots, 219 s), then VD=results/phase_3_10/videos/ov310 bash scripts/v310/mkvid310.sh stack
-scripts/guard/launch.sh q310_ovvid2 1G -- python scripts/guard/queue.py jobs/p36v_ov310.txt --parallel 1 --min-free-gb 14
-# QUEUED (starts when q310_cmpvid2 ends): post-hoc development arm anchor310_k4 (top-4 shortlist, RESULTS §11), 102 face trials
-scripts/guard/launch.sh q310_k4 1G -- python scripts/guard/queue.py jobs/q310_k4.txt --parallel 4 --min-free-gb 14
+# then the time-based 3 x 3 mosaic (panels 1-6 in-domain, 7-9 OOD; 20 min successes then 10 min failures):
+python3 scripts/v310/plans310.py mosaic_t mos310 anchor310 dev dev_s1 dev_s2 dev_s3 dev_s4 dev_s5 smoke spare hold hold_s1 && python3 scripts/v36/mosaic36.py --plan results/phase_3_10/videos/mos310/plan.json
+#   (then rewrite jobs/p36v_mos310.txt as mkvid310.sh plan does: video36 -> video310, OMP 1, decomp), render with --global-prefix p, VD=results/phase_3_10/videos/mos310 bash scripts/v310/mkvid310.sh stack
+# RUNNING 22:38 / 22:47 (both with --global-prefix p --parallel 11: together with every other p* worker unit at most 11):
+scripts/guard/launch.sh q310_post 1G -- python scripts/guard/queue.py jobs/q310_post.txt --parallel 11 --global-prefix p --min-free-gb 14     # k4, m48, kx, pool2 screening
+scripts/guard/launch.sh q310_playL 1G -- python scripts/guard/queue.py jobs/q310_playL.txt --parallel 11 --global-prefix p --min-free-gb 14   # P310L play
+# L1 fine-tune after P310L (GPU, one job): mkdir results/phase_3_10/models/l1_310c; cp results/phase_3_8/models/l1_38b/{ensemble.pt,config.json} there;
+#   echo '{"it": -1}' > .../train_state.json; scripts/guard/launch.sh p310_l1c 8G -- env OPLAY_DEVICE=cuda ... python scripts/v38/train38_l1.py --roots results/phase_3_10/play/P310L --out results/phase_3_10/models/l1_310c --steps 1500 --lr 3e-4 (env opman_gpu)
 ```
 Finished: CF310 (results/phase_3_10/data/cf310, 295 roots), P310 play (results/phase_3_10/play/P310, 8 contexts), models results/phase_3_10/models/l2_310_{ft,rank}_s0 (+ diagnostics l2_310_ft_{f25,f50}_s0, l2_310_ft_s1), Gate B results/phase_3_10/analysis/gateB310*.json, coverage cover310.json, documentaries results/phase_3_10/videos/play.
 Delete `jobs/<file>.done` before relaunching a queue (queue.py's .done can list killed jobs as done; outputs on disk are the truth).
