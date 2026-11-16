@@ -1,6 +1,6 @@
 # Phase 3.10 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-16 14:31 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED. Physics: every Phase 3.10 number uses convex-decomposition collision (OPLAY_OBJ_COLLISION=decomp, asserted by scripts/v310/eval310.py); no Phase 3.9 hull-physics number is pooled with them.
+Updated: 2026-11-16 15:58 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED. Physics: every Phase 3.10 number uses convex-decomposition collision (OPLAY_OBJ_COLLISION=decomp, asserted by scripts/v310/eval310.py); no Phase 3.9 hull-physics number is pooled with them.
 
 ## 0. Pre-registration (written 13:29, before any development result of a Phase 3.10 controller)
 - **Panels.** DEV310 (108 trials, 3 per cell of the 36-cell generator, salt ':310') + DEVFACE310 (71 support-face-change trials, salt ':310face'): development; the primary development stratum is the 102 face-change trials of both. HOLD310 (177 trials, 5 per cell): untouched until Gate D, evaluated once. SMOKE310 (36) and SPARE310 (27): smoke and videos only. TRAIN310 (295, training objects and tools only): counterfactual training roots, never evaluated.
@@ -25,14 +25,34 @@ The table is a 2 m × 2 m box (top at z = 0) under the whole workspace; an objec
 
 Reading: the saved state does not capture all simulator/controller state that a contact-rich rollout depends on (cause not identified; contact caches, sleep counters and the controller target are excluded by the tests above). Evaluation records are reproducible, but every same-state quantity — the oracle's ranking, shadow audits and counterfactual labels — is a single sample of a history-dependent outcome. Phase 3.10 therefore reports oracle310 as a noisy single-sample oracle, measures label noise at scale (CF310 test-retest, §3), and does not use shadow-audited runs for the paired closed-loop contrasts.
 
-## 2. Development panel (PARTIAL, 14:29; scripts/v310/anal310.py → results/phase_3_10/analysis/summary310.json)
-Validity: the standing pre-registered rule (settled, no drift before contact, ≥ 1.5 tolerances from the goal: 45°, 7.5 cm) marks 5 repose trials invalid identically for every arm (start already within 7.5 cm of the goal position); counts below are over valid trials.
-| arm | face-change trials (records / 102) | settled successes / valid | object lost |
-|---|---|---|---|
-| anchor310 | 24 | 5 / 19 | 2 |
-| flat310 | 23 | 2 / 17 | 6 |
-| oracle310 (PRIVILEGED) | 19 | 6 / 14 | 4 |
-Paired so far (exact McNemar): flat310 vs anchor310 0 / 2 wins / losses on 17 common trials; oracle310 vs anchor310 3 / 0 on 14. PARTIAL — no conclusion.
+## 2. Development panel (PARTIAL, 15:57; scripts/v310/anal310.py → results/phase_3_10/analysis/summary310.json)
+Validity (the Phase 3.9 rule, unchanged): a start is flagged when the object is not settled, drifts > 1.5 cm or > 8° before the robot's first contact, or starts within 1.5 tolerances of the goal (45°, 7.5 cm). The proximity part flags the same repose trials for every arm; the drift part depends on the arm (the time before first contact differs), so 1–3 trials per arm change flag. Paired contrasts therefore use the trials valid under both arms, and the same contrast over every trial with both records (no exclusion) is reported next to it.
 
-## 3. Counterfactual candidate sets CF310 (PARTIAL, 14:29)
-154 / 295 training roots; 824 same-state groups, 5625 executed candidates, 5026 archived states, 301,560 charged ticks; 472 candidate executions changed the support face. Next-node rule used: best child 380, uniform global reset 265, least visited 153. Test-retest at scale: 1420 candidates executed twice from the same saved state; 42 (3.0 %) changed by > 10 e38 units, 16 changed endpoint label, 19 changed the face-change label (lower than the 14 / 64 at trial start states in §1.3).
+| arm (face-change development trials) | records / 102 | settled successes / valid | object lost / valid | successes / all records |
+|---|---|---|---|---|
+| anchor310 (frozen Phase 3.9 controller) | 62 | 18 / 52 | 8 | 21 / 62 |
+| flat310 (no macro-model shortlist) | 61 | 8 / 50 | 15 | 11 / 61 |
+| oracle310 (PRIVILEGED simulated ranking of the same pool) | 60 | 16 / 49 | 11 | 19 / 60 |
+| ours310 (macro model fine-tuned with ranking loss) | 3 | 0 / 3 | 1 | 0 / 3 |
+
+Paired on face-change trials (exact two-sided McNemar):
+| contrast | trials | anchor / arm successes | arm-only / anchor-only | p | all records: trials, arm-only / anchor-only, p |
+|---|---|---|---|---|---|
+| flat310 vs anchor310 | 50 | 17 / 8 | 2 / 11 | 0.022 | 61, 4 / 13, 0.049 |
+| oracle310 vs anchor310 | 48 | 16 / 16 | 6 / 6 | 1.0 | 60, 7 / 8, 1.0 |
+
+Reading (PARTIAL, about 60 % of the face panel): removing the macro-model shortlist hurts (flat310 loses 11 trials and wins 2; it also loses the object on 15 of 50 valid trials vs 8 of 52), so the anchor's learned route ranking carries real value under corrected geometry. The privileged same-pool oracle does **not** beat the anchor so far (6 / 6). In Phase 3.8 (one-hull physics) the same kind of oracle led by 48 vs 32 of 121; under corrected geometry and with single-sample labels (§1.3), better ranking of the existing route pool shows no closed-loop headroom on this partial panel. Failure reasons, valid face trials: anchor310 timeout 25, object lost 8, workspace stop 1; oracle310 timeout 21, lost 11, unsafe force 1; flat310 timeout 27, lost 15.
+
+## 3. Counterfactual candidate sets CF310 (FINAL, 15:43)
+295 / 295 training roots (training objects and tools only); 1608 same-state groups, 14,296 executed route candidates, 12,628 archived states, 741,418 charged simulation ticks (20.6 simulated hours at 10 Hz); 1294 candidate executions changed the support face. Next-node rule used: best child 734, uniform global reset 526, least visited 306. Test-retest: 2863 candidates executed twice from the same saved state; 76 (2.7 %) differ by > 10 e38 units, 34 change endpoint label, 34 change the face-change label — at archived play states the labels are far more reproducible than at trial start states (14 / 64, §1.3).
+
+## 4. Gate B — same-state route ranking on held-out CF310 roots (FINAL, 15:53; NOT MET)
+Validation: the CF310 groups of the 20 % of training roots held out by sha256(trial) % 5 == 0 (176 groups with ≥ 3 candidates and a measured score spread ≥ 1). Score = goal error in tolerance units (deg / tolerance + metres / tolerance, plus 30 for a lost, aborted, unsafe, timed-out or no-contact endpoint); regret = measured score of the model's top choice − measured best in the group. scripts/v310/train310_l2.py → results/phase_3_10/analysis/gateB310.json.
+| macro model | top-1 regret (mean / median) | top-1 recall | top-2 recall | Spearman ρ |
+|---|---|---|---|---|
+| random choice | 25.4 | 0.13 | — | — |
+| anchor's model (38b_all_s0, Phase 3.8 play data) | 16.6 / 5.8 | 0.28 | 0.48 | 0.36 |
+| fine-tuned on CF310, physical loss only (310_ft_s0) | 15.1 / 5.6 | 0.26 | 0.47 | 0.36 |
+| fine-tuned on CF310 + ranking loss (310_rank_s0) | 15.9 / 7.4 | 0.25 | 0.46 | 0.37 |
+
+Paired over the same 176 groups (regret difference vs the anchor's model; 10,000 bootstrap resamples of groups; two-sided sign-flip test): 310_ft_s0 −1.4 (95 % interval −4.6 to +1.6, p = 0.38; better in 50 groups, worse in 50, tied in 76); 310_rank_s0 −0.7 (−4.6 to +3.3, p = 0.73; 54 / 56 / 66). Gate B requires lower regret **and** higher top-2 recall; both fine-tuned models have lower mean regret within noise and slightly lower top-2 recall, so the gate is not met. Training: 30 epochs from 38b_all_s0 on 12,431 training rows (1865 validation rows; 257 of the 295 roots contributed at least one group), ft 46 s and rank 245 s on GPU; the ranking loss fell from 0.91 to 0.47 on training pairs without a validation gain. Per the pre-registration the closed-loop arms ours310 and ours310_ft still run (Gate C), and the result is reported as not promoted offline. Diagnostics queued (results/phase_3_10/analysis/gateB310_diag_*.json): the same metrics on training groups (under- vs over-fitting), quarter- and half-data fine-tunes (does more counterfactual data help at all?) and a second seed (seed variance).

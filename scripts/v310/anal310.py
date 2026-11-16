@@ -48,14 +48,32 @@ def arm_stats(R, ids):
         if not r["success"]:
             k = r.get("reason") or "timeout"; reasons[k] = reasons.get(k, 0) + 1
     st = "FINAL" if len(rs) == len(ids) else f"PARTIAL {len(rs)} / {len(ids)}"
-    return dict(status=st, n_expected=len(ids), n_records=len(rs), n_valid=len(v), success=sum(bool(r["success"]) for r in v), lost=sum((r.get("reason") == "cube_lost") for r in v), reasons=reasons,
+    return dict(status=st, n_expected=len(ids), n_records=len(rs), n_valid=len(v), success=sum(bool(r["success"]) for r in v), success_all_records=sum(bool(r["success"]) for r in rs), lost=sum((r.get("reason") == "cube_lost") for r in v), reasons=reasons,
                 wall_s=round(float(np.mean([r.get("wall_s", 0) for r in v])), 1) if v else None, routes_used=int(sum(r.get("planner", {}).get("counts", {}).get("route_executions", 0) for r in v)), route_plans=int(sum(r.get("planner", {}).get("counts", {}).get("route_plans", 0) for r in v)))
 
 
-def paired(A, B, ids):
-    c = [i for i in ids if i in A and i in B and valid(A[i]) and valid(B[i])]; a = sum(bool(A[i]["success"]) for i in c); b = sum(bool(B[i]["success"]) for i in c)
+def paired(A, B, ids, use_valid=True):
+    """use_valid=False: every trial with both records, ignoring the validity flags (robustness row next to the valid-under-both contrast)."""
+    c = [i for i in ids if i in A and i in B and (not use_valid or (valid(A[i]) and valid(B[i])))]; a = sum(bool(A[i]["success"]) for i in c); b = sum(bool(B[i]["success"]) for i in c)
     w = sum(bool(B[i]["success"]) and not A[i]["success"] for i in c); l = sum(bool(A[i]["success"]) and not B[i]["success"] for i in c)
     return dict(n=len(c), a=a, b=b, b_only=w, a_only=l, p=mcnemar(w, l))
+
+
+def gateb_paired(M, base="38b_all_s0", n_boot=10000, seed=0):
+    """Paired top-1 regret difference (model - base) over the same validation groups: mean, 95 % percentile bootstrap interval over groups and a
+    two-sided sign-flip test (n_boot random flips, fixed seed)."""
+    rng = np.random.default_rng(seed); b = np.asarray(M[base]["regret_list"]); res = {}
+    for k, v in M.items():
+        if k == base:
+            continue
+        d = np.asarray(v["regret_list"]) - b
+        if len(d) != len(b) or len(d) == 0:
+            continue
+        boot = d[rng.integers(0, len(d), (n_boot, len(d)))].mean(1); flips = (rng.choice([-1.0, 1.0], (n_boot, len(d))) * d).mean(1)
+        p = (1 + np.sum(np.abs(flips) >= abs(d.mean()))) / (n_boot + 1)
+        res[k] = dict(n_groups=len(d), mean_diff=float(d.mean()), ci95=[float(np.percentile(boot, 2.5)), float(np.percentile(boot, 97.5))], p_signflip=float(p),
+                      better=int(np.sum(d < 0)), worse=int(np.sum(d > 0)), tied=int(np.sum(d == 0)))
+    return res
 
 
 def main():
@@ -73,6 +91,7 @@ def main():
             Rc = load(sd, c, ids)
             if Ra and Rc:
                 out["contrasts"][f"{pn}:{c}"] = paired(Ra, Rc, ids)
+                out.setdefault("contrasts_all_records", {})[f"{pn}:{c}"] = paired(Ra, Rc, ids, use_valid=False)
         Ro = load(sd, "oracle310", ids)
         if Ra and Ro:
             for c in arms:
@@ -96,6 +115,7 @@ def main():
     gb = Path("results/phase_3_10/analysis/gateB310.json")
     if gb.exists():
         out["gateB"] = json.loads(gb.read_text())
+        out["gateB_paired"] = gateb_paired(out["gateB"]["models"])
     import time
     out["updated"] = time.strftime("%Y-%m-%d %H:%M"); OUT.parent.mkdir(parents=True, exist_ok=True); tmp = OUT.with_suffix(".tmp"); tmp.write_text(json.dumps(out, indent=1)); os.replace(tmp, OUT)
     for pn, d in out["panels"].items():
@@ -106,6 +126,8 @@ def main():
     for k, v in out["gap"].items():
         print("gap", k, v)
     print("cf310", out["cf310"])
+    for k, v in out.get("gateB_paired", {}).items():
+        print("gateB paired vs 38b_all_s0", k, v)
 
 
 if __name__ == "__main__":

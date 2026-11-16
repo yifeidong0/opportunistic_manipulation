@@ -75,12 +75,19 @@ def videos():
     return "".join(out)
 
 
+GB_NAMES = {"38b_all_s0": "Anchor's macro model (Phase 3.8 play data)", "310_ft_s0": "Fine-tuned on counterfactual sets, physical loss (ours310_ft)", "310_rank_s0": "Fine-tuned + ranking-consistency loss (ours310)"}
+
+
 def main():
     cf = S.get("cf310", {}); rows = G["rows"]; n_open = len([r for r in rows if r["cavity_open"] and not r["excluded"]]); excl = [r for r in rows if r["excluded"]]
     gb = S.get("gateB"); gb_html = '<p class="pending">Pending: fine-tuning starts when the counterfactual collection is complete.</p>'
     if gb:
         gb_html = '<div class="tw"><table><thead><tr><th>Macro model</th><th class="r">Groups</th><th class="r">Top-1 regret ↓</th><th class="r">Top-1 recall ↑</th><th class="r">Top-2 recall ↑</th><th class="r">Spearman ↑</th></tr></thead><tbody>' + "".join(
-            f'<tr><td>{e(k)}</td><td class="r">{v["n_groups"]}</td><td class="r">{v["regret"]:.1f}</td><td class="r">{100 * v["top1"]:.1f} %</td><td class="r">{100 * v["top2"]:.1f} %</td><td class="r">{v["rho"]:.2f}</td></tr>' for k, v in gb["models"].items()) + f'<tr class="muted"><td>Random choice</td><td class="r">{gb["random"]["n_groups"]}</td><td class="r">{gb["random"]["regret"]:.1f}</td><td class="r">{100 * gb["random"]["top1"]:.1f} %</td><td class="r">–</td><td class="r">–</td></tr></tbody></table></div>'
+            f'<tr><td>{e(GB_NAMES.get(k, k))}</td><td class="r">{v["n_groups"]}</td><td class="r">{v["regret"]:.1f}</td><td class="r">{100 * v["top1"]:.1f} %</td><td class="r">{100 * v["top2"]:.1f} %</td><td class="r">{v["rho"]:.2f}</td></tr>' for k, v in gb["models"].items()) + f'<tr class="muted"><td>Random choice</td><td class="r">{gb["random"]["n_groups"]}</td><td class="r">{gb["random"]["regret"]:.1f}</td><td class="r">{100 * gb["random"]["top1"]:.1f} %</td><td class="r">–</td><td class="r">–</td></tr></tbody></table></div>'
+        gp = S.get("gateB_paired", {})
+        if gp:
+            gb_html += '<p class="figcap">Measured best = lowest measured goal error in tolerance units (+30 for a lost, unsafe, timed-out or no-contact endpoint) among candidates executed from the same saved state; regret = measured score of the model\'s first choice minus the best. Paired over the same groups, change in regret against the anchor\'s model (95 % bootstrap interval, sign-flip p): ' + "; ".join(
+                f'{e(GB_NAMES.get(k, k))} {v["mean_diff"]:+.1f} ({v["ci95"][0]:+.1f} to {v["ci95"][1]:+.1f}, p = {v["p_signflip"]:.2f})' for k, v in gp.items()) + '. Neither fine-tuned model passes the pre-registered gate (lower regret and higher top-2 recall).</p>'
     rt = cf.get("retest_pairs", 0)
     upd = "".join(f'<li><time>{e(u["t"])}</time><span>{e(u["text"])}</span></li>' for u in reversed(UPD))
     running = any(s["status"] != "FINAL" for p in S["panels"].values() for s in p.values()) or cf.get("roots", 0) < cf.get("expected", 1)
@@ -115,7 +122,7 @@ th {{ font:600 .74rem/1.2 var(--mono); letter-spacing:.05em; text-transform:uppe
 td.r, th.r {{ text-align:right; white-space:nowrap; }} tr:last-child td {{ border-bottom:0; }} tr.muted td {{ color:var(--muted); }}
 .sw {{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:8px; background:var(--anchor); }}
 tr.flat .sw {{ background:var(--flat); }} tr.ours .sw {{ background:var(--ours); }} tr.ft .sw {{ background:var(--ft); }} tr.oracle .sw {{ background:repeating-linear-gradient(45deg, var(--oracle) 0 3px, transparent 3px 5px); border:1px solid var(--oracle); }}
-figure {{ margin:0; display:grid; gap:8px; min-width:0; }} figcaption {{ font-size:.9rem; color:var(--muted); max-width:80ch; }} figcaption b {{ color:var(--ink); }}
+figure {{ margin:0; display:grid; gap:8px; min-width:0; }} figcaption, .figcap {{ font-size:.9rem; color:var(--muted); max-width:80ch; }} figcaption b {{ color:var(--ink); }}
 svg {{ width:100%; height:auto; max-width:100%; }} .chart svg {{ max-width:720px; }}
 .grid {{ stroke:var(--rule); stroke-width:1; }} .tick {{ fill:var(--muted); font:11px var(--mono); text-anchor:middle; }} .lab {{ fill:var(--ink); font:13px var(--body); }} .val {{ fill:var(--ink); font:12px var(--mono); }}
 .bar.anchor {{ fill:var(--anchor); }} .bar.flat {{ fill:var(--flat); }} .bar.ft {{ fill:var(--ft); }} .bar.ours {{ fill:var(--ours); }} .bar.oracle {{ fill:var(--oracle); opacity:.7; }}

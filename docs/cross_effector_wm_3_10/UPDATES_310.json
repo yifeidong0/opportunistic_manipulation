@@ -18,5 +18,9 @@
  {
   "t": "2026-11-16 14:29",
   "text": "Counterfactual collection at 154 of 295 training roots (824 same-state groups); re-executing a candidate from the same saved state changes its outcome by more than 10 units in 3 % of 1,420 retests. Development face-change records so far (partial): anchor 5/19, flat 2/17, oracle 6/14."
+ },
+ {
+  "t": "2026-11-16 15:58",
+  "text": "Counterfactual collection finished (295 training start states, 14,296 executed route candidates). Gate B not met: fine-tuning the macro model on these candidate sets, with or without the ranking loss, leaves same-state ranking on held-out start states unchanged within noise (top-1 regret 16.6 \u2192 15.1 / 15.9, bootstrap intervals include zero; top-2 recall 0.48 \u2192 0.47 / 0.46). Both arms still run in closed loop as pre-registered. Development (partial, 48\u201350 paired face-change trials): removing the macro-model shortlist loses 11 trials and wins 2 against the anchor (p = 0.022); the privileged oracle ranking ties the anchor (6 / 6)."
  }
 ]

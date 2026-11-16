@@ -98,5 +98,59 @@
   },
   "grasp_policy": "opt39",
   "desc": "PRIVILEGED same-pool oracle: anchor310 with the route pool ranked by measured simulator outcomes of every candidate from the saved state (same executor). Not deployable."
+ },
+ "ours310_ft": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "310_ft_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "grasp_policy": "opt39",
+  "l2_root": "results/phase_3_10/models",
+  "desc": "anchor310 with the macro model fine-tuned on CF310 (corrected geometry, the planner's own candidate pools), physical loss only (ablation of the ranking loss)."
+ },
+ "ours310": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "310_rank_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "grasp_policy": "opt39",
+  "l2_root": "results/phase_3_10/models",
+  "desc": "anchor310 with the macro model fine-tuned on CF310 with the ranking-consistency loss (predicted settled poses must order same-state candidates like the measured ones)."
  }
 }
