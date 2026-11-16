@@ -49,6 +49,21 @@ def table(panel):
     return "".join(h) + "</tbody></table></div>"
 
 
+TAX = [("timeout: no contact", "no contact"), ("timeout: no progress", "contact, no progress"), ("timeout: partial progress", "partial progress"), ("timeout: near miss", "near miss"), ("object lost", "object lost"), ("workspace stop", "workspace stop"), ("unsafe force", "unsafe force")]
+
+
+def taxtable(panel):
+    """Failure classes over valid trials (Phase 3.6 taxonomy), one row per arm."""
+    d = S["panels"].get(panel, {}); rows = [c for c in ORDER if c in d and d[c].get("taxonomy")]
+    if not rows:
+        return ""
+    h = ['<div class="tw"><table><thead><tr><th>Method</th>' + "".join(f'<th class="r">{e(n)}</th>' for _, n in TAX) + '</tr></thead><tbody>']
+    for c in rows:
+        t = d[c]["taxonomy"]; n = d[c]["n_valid"]
+        h.append(f'<tr class="{NAMES.get(c, ("", "", ""))[2]}"><td><span class="sw"></span>{e(NAMES.get(c, (c,))[0])}</td>' + "".join(f'<td class="r">{t.get(k, 0)}</td>' for k, _ in TAX) + '</tr>')
+    return "".join(h) + '</tbody></table></div><p class="figcap">Failures by class over valid trials (counts; the success column above completes each row). No progress: the best combined error (deg + 1000 × m) never fell below 90 % of the initial one; near miss: final error within 15° and 3 cm without the dwell being met.</p>'
+
+
 def method_svg():
     return '''<figure class="diagram"><svg viewBox="0 0 760 300" role="img" aria-label="Controller structure">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahead"/></marker></defs>
@@ -196,6 +211,7 @@ code {{ font:.85rem var(--mono); }} a {{ color:var(--accent); }}
 <div class="prose"><p>Development panel: 102 support-face-change trials (31 from DEV310, 71 from DEVFACE310) and 77 yaw, reposition and repose-yaw trials, all fresh scenes (salt :310) with randomized mass, friction and scale. Paired comparisons use exact two-sided McNemar tests on trials valid for both arms.</p></div>
 {bars("dev_face", "Support-face changes, development (102 trials)", "Primary development stratum.")}
 {table("dev_face")}
+<h3>How the face-change trials fail</h3>{taxtable("dev_face")}
 {bars("dev_nonface", "Yaw, reposition and repose-yaw, development (77 trials)", "Regression check for the other goal types.")}
 {table("dev_nonface")}
 <h3>Same trials, side by side</h3>{videos("dev", "Same-trial comparison videos (anchor, flat, ours, simulator oracle) are rendered from the counted development records when the panel is complete.")}

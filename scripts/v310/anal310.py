@@ -42,6 +42,17 @@ def valid(r):
     return r is not None and not r.get("invalid_start") and r.get("init_status", "ok") == "ok"
 
 
+def taxonomy(R, ids):
+    """Phase 3.6 failure classes (scripts/v36/failures36.classify) over the valid records: lost, workspace stop, unsafe force, timeout with no
+    contact, no progress (best combined error >= 0.9 x initial), partial progress, near miss (final < 15 deg and < 3 cm, hold never met)."""
+    sys.path.insert(0, "scripts/v36"); from failures36 import classify
+    c = {}
+    for i in ids:
+        if i in R and valid(R[i]):
+            k = classify(R[i]); c[k] = c.get(k, 0) + 1
+    return c
+
+
 def arm_stats(R, ids):
     rs = [R[i] for i in ids if i in R]; v = [r for r in rs if valid(r)]; reasons = {}
     for r in v:
@@ -83,7 +94,7 @@ def main():
         for c in arms:
             R = load(sd, c, ids)
             if R:
-                out["panels"][pn][c] = arm_stats(R, ids)
+                out["panels"][pn][c] = arm_stats(R, ids); out["panels"][pn][c]["taxonomy"] = taxonomy(R, ids)
         Ra = load(sd, "anchor310", ids)
         for c in arms:
             if c == "anchor310":
