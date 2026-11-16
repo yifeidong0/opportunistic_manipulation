@@ -82,4 +82,15 @@ if E:
     F = [x for x in E if x.get("face_change")]
     for sub, t in ((E, "All"), (F, "Face")):
         m(f"wm{t}N", len(sub)); m(f"wm{t}Lone", f"{st.median(x['l1_err_deg'] for x in sub):.1f}"); m(f"wm{t}Ltwo", f"{st.median(x['l2_err_deg'] for x in sub):.1f}"); m(f"wm{t}Still", f"{st.median(x['measured_deg'] for x in sub):.1f}")
+
+# start-error buckets on the development face-change trials (RESULTS §15): one tip (45-120 deg) vs two tips (>= 150 deg)
+import sys as _sys
+_sys.path.insert(0, "scripts/v310"); import anal310 as _A
+for c, ctag in TAG.items():
+    R_ = _A.load("dev", c, _A.FACE)
+    if len(R_) < len(_A.FACE):
+        continue
+    V_ = [r for r in R_.values() if _A.valid(r)]
+    for lo, hi, bt in ((45, 120, "One"), (150, 181, "Two")):
+        sub = [r for r in V_ if lo <= r["log"]["eR"][0] < hi]; m(f"tip{bt}{ctag}Succ", sum(bool(r["success"]) for r in sub), "FINAL"); m(f"tip{bt}{ctag}N", len(sub))
 OUT.write_text("\n".join(L) + "\n"); print(OUT, len(L), "lines")
