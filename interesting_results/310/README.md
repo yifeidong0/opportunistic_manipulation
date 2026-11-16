@@ -1,4 +1,4 @@
-# Phase 3.10 artifact index (updated 2026-11-16 16:35 CET; in progress)
+# Phase 3.10 artifact index (updated 2026-11-16 16:33 CET; in progress)
 
 Phase 3.10 = corrected object geometry (every target collides as its convex decomposition, rendered from its textured scan; mass = density × decomposition volume), counterfactual route candidate sets (CF310) and macro-model fine-tuning with a ranking-consistency loss, evaluated against the frozen Phase 3.9 controller. Authoritative documents: docs/cross_effector_wm_3_10/ (PLAN_310, METHOD_310, RESULTS_310, RUN_LOG_310, HANDOFF_310). Page builder: scripts/v310/site310.py → results/phase_3_10/artifact/ (videos staged by scripts/v310/vidpage310.py).
 
