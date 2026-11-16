@@ -21,6 +21,18 @@
    "v": 4,
    "t": "2026-11-16 16:14",
    "note": "Gate B diagnostics, route-pool coverage, MPC-only ablation registered"
+  },
+  {
+   "v": 5,
+   "t": "2026-11-16 16:31",
+   "note": "five play documentaries (33.6 min at 1.0x), failure taxonomy, in-loop coverage, holdout note",
+   "files": [
+    "videos/play_T4-O2-block-g0-G0.mp4",
+    "videos/play_T13-O11-rail-g0-G0.mp4",
+    "videos/play_T16-O8-wall-g0-G0.mp4",
+    "videos/play_T2-O10-step-g0-G0.mp4",
+    "videos/play_T5-O7-none-g0-G0.mp4"
+   ]
   }
  ]
 }
