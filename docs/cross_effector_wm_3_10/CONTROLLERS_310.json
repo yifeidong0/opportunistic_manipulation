@@ -315,7 +315,7 @@
    "shadow": false
   },
   "grasp_policy": "opt39",
-  "desc": "Post-hoc exploratory development arm (registered 2026-11-16 23:00, after Gate D; RESULTS \u00a716): anchor310 unchanged except a two-tip subgoal stage (eval310t.py): when the start is >= 135 deg from the goal, MPC and route step first pursue the orientation 90 deg along the start-to-goal rotation; success is judged on the final goal only.",
+  "desc": "Post-hoc exploratory development arm (registered 2026-11-16 22:56, after Gate D; RESULTS \u00a716): anchor310 unchanged except a two-tip subgoal stage (eval310t.py): when the start is >= 135 deg from the goal, MPC and route step first pursue the orientation 90 deg along the start-to-goal rotation; success is judged on the final goal only.",
   "tip": {
    "start_deg": 135.0,
    "enter_deg": 30.0,
