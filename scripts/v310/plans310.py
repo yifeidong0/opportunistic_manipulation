@@ -52,8 +52,19 @@ def mosaic_t(name, ctrl, sets, ok_s=1200.0, fail_s=600.0):
                     items.append((tid, r, c.get("target") == "train" and c.get("tool") == "train", st))
     items.sort(key=lambda it: hashlib.sha256((it[0] + it[3] + ":310mos").encode()).hexdigest())
     key = lambda it: (round(1000 * float(it[1].get("height_m") or 0)), it[1]["asset"], it[1]["tool"]); ind = [it for it in items if it[2]]; ood = [it for it in items if not it[2]]
-    po = P.deal([it for it in ind if it[1]["success"]], 6, key) + P.deal([it for it in ood if it[1]["success"]], 3, key)
-    pf = P.deal([it for it in ind if not it[1]["success"]], 6, key) + P.deal([it for it in ood if not it[1]["success"]], 3, key)
+
+    def deal_unique(items, n_pan, used):
+        """Round robin over (fixture height, object, tool) as P.deal, but every item goes to the shortest panel that does not yet show its
+        trial (a start appears at most once per panel; other seeds of it go to other panels)."""
+        cols = [[] for _ in range(n_pan)]
+        for it in P.deal(items, 1, key)[0]:
+            ok = [j for j in range(n_pan) if it[0] not in used[j]]
+            if ok:
+                j = min(ok, key=lambda j_: len(cols[j_])); cols[j].append(it); used[j].add(it[0])
+        return cols
+    ui = [set() for _ in range(6)]; uo = [set() for _ in range(3)]
+    po = deal_unique([it for it in ind if it[1]["success"]], 6, ui) + deal_unique([it for it in ood if it[1]["success"]], 3, uo)
+    pf = deal_unique([it for it in ind if not it[1]["success"]], 6, ui) + deal_unique([it for it in ood if not it[1]["success"]], 3, uo)
 
     def fill(cols, target):
         k = 0; t_ = 0.0
@@ -63,7 +74,8 @@ def mosaic_t(name, ctrl, sets, ok_s=1200.0, fail_s=600.0):
     n_ok, t_ok = fill(po, ok_s); n_f, t_f = fill(pf, fail_s)
     short = f"; pool limits: {t_ok / 60:.1f} of {ok_s / 60:.0f} min of successes and {t_f / 60:.1f} of {fail_s / 60:.0f} min of failures" if (t_ok < ok_s or t_f < fail_s) else ""
     titles = ["in-domain: training-split object and tool"] * 6 + ["out-of-distribution: test-split object or tool"] * 3
-    panels = [dict(title=titles[j], episodes=[dict(set=it[3], ctrl=ctrl, id=it[0], rec=rec_path(it[3], ctrl, it[0]), label=P.lab(it[1])) for it in po[j][:n_ok] + pf[j][:n_f]]) for j in range(9)]
+    panels = [dict(title=titles[j], episodes=[dict(set=it[3], ctrl=ctrl, id=it[0], rec=rec_path(it[3], ctrl, it[0]), label=P.lab(it[1]) + f" · seed {it[1].get('seed', 0)}") for it in po[j][:n_ok] + pf[j][:n_f]]) for j in range(9)]
+    short += "; no start appears twice in a panel; in-domain trials are scarce, so other panels may show further controller seeds of the same start (separate counted rollouts, labelled with their seed)"
     P39.write(name, dict(title="main", style="slimforce", panels=panels,
                          rule=f"{METHOD.get(ctrl, ctrl)} ({ctrl}) on {' + '.join(sets)}; panels 1-6 in-domain, 7-9 out-of-distribution; per panel {n_ok} successes ({t_ok / 60:.1f} min) then {n_f} failures ({t_f / 60:.1f} min), distinct counted episodes dealt round robin over (fixture height, object, tool){short}; curated, never a rate"))
     print(name, f"success slots {n_ok} ({t_ok:.0f} s), failure slots {n_f} ({t_f:.0f} s); pool in-domain {len(ind)} ({sum(1 for it in ind if it[1]['success'])} ok), OOD {len(ood)} ({sum(1 for it in ood if it[1]['success'])} ok)")
