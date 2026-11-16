@@ -11,7 +11,8 @@
 
 \subsection{Closed-Loop Development and Holdout}
 \label{sec:closedloop}
-% PENDING: written after the development panel is complete (RESULTS_310 §2, Gate C) and the holdout has run once (Gate D).
+\input{table_main}
+Table~\ref{tab:main} reports settled success on the 102 support-face-change development trials. The anchor solves \nDevFaceAnchorSucc{} of \nDevFaceAnchorValid{} valid trials. Removing the macro model from the route step lowers success to \nDevFaceFlatSucc{} (\nDevFaceFlatWin{} wins and \nDevFaceFlatLoss{} losses on \nDevFaceFlatPairs{} paired trials, $p=\nDevFaceFlatP$) and raises object loss from \nDevFaceAnchorLost{} to \nDevFaceFlatLost{}, so learned ranking of the route pool does contribute. Ranking the same pool by simulated outcomes does not: the privileged oracle wins \nDevFaceOracleWin{} and loses \nDevFaceOracleLoss{} paired trials ($p=\nDevFaceOracleP$) and loses more objects (\nDevFaceOracleLost{}). Consistent with the offline result, neither fine-tuned macro model improves on the anchor: with ranking consistency it wins \nDevFaceOursWin{} and loses \nDevFaceOursLoss{} of \nDevFaceOursPairs{} paired trials ($p=\nDevFaceOursP$), and with the physical loss alone \nDevFaceAdaptedWin{} and \nDevFaceAdaptedLoss{} ($p=\nDevFaceAdaptedP$). The pre-registered promotion rule (more face-change successes and object loss within 3 percentage points) is therefore not met. % PENDING: MPC-only contrast and holdout sentences after the runs finish.
 
 \subsection{Counterfactual Fine-Tuning Fits Scenes but Does Not Transfer}
 \label{sec:gateb}
