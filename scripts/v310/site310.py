@@ -22,8 +22,8 @@ def p_txt(p):
     return "p < 0.001" if p < 0.001 else f"p = {p:.3f}" if p < 0.1 else f"p = {p:.2f}"
 
 
-def bars(panel, title, note):
-    d = S["panels"].get(panel, {}); rows = [c for c in ORDER if c in d]
+def bars(panel, title, note, arms=None):
+    d = S["panels"].get(panel, {}); rows = [c for c in ORDER if c in d and (arms is None or c in arms)]
     if not rows:
         return f'<p class="pending">{e(title)}: no record yet.</p>'
     W, rh, lx = 640, 34, 190; H = 24 + rh * len(rows); out = [f'<figure class="chart"><svg viewBox="0 0 {W} {H}" role="img" aria-label="{e(title)}">']
@@ -38,8 +38,8 @@ def bars(panel, title, note):
     return "".join(out)
 
 
-def table(panel):
-    d = S["panels"].get(panel, {}); rows = [c for c in ORDER if c in d]
+def table(panel, arms=None):
+    d = S["panels"].get(panel, {}); rows = [c for c in ORDER if c in d and (arms is None or c in arms)]
     if not rows:
         return ""
     h = ['<div class="tw"><table><thead><tr><th>Method</th><th>Status</th><th class="r">Success</th><th class="r">Object lost</th><th class="r">vs anchor (wins / losses)</th><th class="r">Mean wall time</th></tr></thead><tbody>']
@@ -109,6 +109,30 @@ def wm_table():
             + '</tbody></table></div><p class="figcap">Median error of the predicted settled rotation on the corrected-geometry play segments shown below (none was used to train either model; both were trained on Phase 3.8 play). No motion = predicting that the object does not turn, whose error is the measured rotation itself. ' + (f'{n_all - len(E)} of {n_all} segments are left out because the tick model\'s imagined executor produced no outcome (hand-pivot entry failed in imagination). ' if n_all > len(E) else '') + ' The tick model beats it on most segments; the macro model\'s settled poses are at the no-motion level overall and better than it on support-face changes.</p>')
 
 
+def fail_table():
+    """Shadow-audit decomposition of anchor face-change failures (scripts/v310/fail310.py)."""
+    f = A / "fail310.json"
+    if not f.exists():
+        return ""
+    F = json.loads(f.read_text()); c = F["counts"]; n = F["n_failed_audited"]
+    rows = [("coverage", "No useful candidate in the pool at any audited decision"), ("pruned", "A useful candidate existed but was outside the macro model's top-2 shortlist"), ("ranking", "A useful candidate was in the shortlist but the macro model chose another"),
+            ("gate", "The chosen route was useful but the uncertainty / margin gate kept the MPC action"), ("execution", "A useful route was chosen and executed, and the trial still failed"), ("refinement", "The goal face was reached but the final pose did not settle in tolerance")]
+    return ('<h3>Where the anchor fails: shadow audit</h3><div class="tw"><table><thead><tr><th>Earliest cause</th><th class="r">Failed trials</th></tr></thead><tbody>' + "".join(f'<tr><td>{e(d_)}</td><td class="r">{c.get(k, 0)} / {n}</td></tr>' for k, d_ in rows)
+            + f'</tbody></table></div><p class="figcap">{n} development face-change trials that the anchor failed were re-run with its choices unchanged while every route-pool candidate was also executed from the saved state at each route decision (privileged diagnosis, one sample per candidate). Useful = ends at least 20 units closer to the goal without a failure endpoint. Coverage and the shortlist explain {c.get("coverage", 0) + c.get("pruned", 0)} of {n} failures in equal parts; ranking inside the shortlist explains none. Useful candidates were rare even where they existed (1–3 of 6–21 decisions per trial).</p>')
+
+
+def gated_table():
+    """Gate D: ours vs anchor over both holdout seeds, trial-clustered exact sign-flip test."""
+    G_ = S.get("gateD")
+    if not G_:
+        return ""
+    lab = dict(hold_all="All 177 holdout trials", hold_face="Support-face changes (59)"); h = ['<div class="tw"><table><thead><tr><th>Holdout subset</th><th class="r">Trials (trial-seed pairs)</th><th class="r">Anchor</th><th class="r">Ours</th><th class="r">Trials ours better / worse</th><th class="r">Sign-flip</th></tr></thead><tbody>']
+    for k in ("hold_all", "hold_face"):
+        v = G_[k]["valid"]; r = G_[k]["all_records"]
+        h.append(f'<tr><td>{e(lab[k])}<small>all records, no validity filter: {r["anchor"]} vs {r["arm"]} of {r["pairs"]} pairs, {r["arm_better_trials"]} / {r["anchor_better_trials"]}, {p_txt(r["p"])}</small></td><td class="r">{v["trials"]} ({v["pairs"]})</td><td class="r">{v["anchor"]}</td><td class="r">{v["arm"]}</td><td class="r">{v["arm_better_trials"]} / {v["anchor_better_trials"]}</td><td class="r">{p_txt(v["p"])}</td></tr>')
+    return "".join(h) + '</tbody></table></div><p class="figcap">Pre-registered primary holdout test: settled successes summed over seeds 0 and 1 on trial-seed pairs valid under both arms; each trial\'s summed difference flips sign as one unit under the null (exact two-sided test). Ours was not promoted on development, so this row replicates the development verdict rather than testing a promoted configuration.</p>'
+
+
 GB_NAMES = {"38b_all_s0": "Anchor's macro model (Phase 3.8 play data)", "310_ft_s0": "Fine-tuned on counterfactual sets, physical loss (ours310_ft)", "310_rank_s0": "Fine-tuned + ranking-consistency loss (ours310)"}
 
 
@@ -145,11 +169,25 @@ def main():
     _cv = (S.get("cover310") or {}).get("groups", {}).get("face:depth0"); cvf = f'{_cv["any_within_tol"]} of {_cv["n_groups"]}' if _cv else "(pending)"
     _o = S["contrasts"].get("dev_face:oracle310"); orc = f'{_o["b_only"]} wins and {_o["a_only"]} losses against the anchor on {_o["n"]} paired face-change trials' if _o else "no result yet"
     _u = S["contrasts"].get("dev_face:ours310"); _us = S["panels"]["dev_face"].get("ours310", {}).get("status", "")
-    ouc = f'wins {_u["b_only"]} and loses {_u["a_only"]} paired face-change trials against the anchor (p = {_u["p"]:.3f}; {_us} records)' if _u else "is pending"
-    stc = "Closed-loop development numbers are partial where marked; holdout results are not shown until the development gate is recorded." if any(v.get("status") != "FINAL" for v in S["panels"].get("dev_face", {}).values()) else "Holdout results are not shown until the development gate is recorded."
+    ouc = f'it wins {_u["b_only"]} and loses {_u["a_only"]} paired face-change trials against the anchor ({p_txt(_u["p"])})' if _u else "pending"
+    stc = "Closed-loop development numbers are partial where marked." if any(v.get("status") != "FINAL" for v in S["panels"].get("dev_face", {}).values()) else ""
+    _gd = (S.get("gateD") or {}).get("hold_all", {}).get("valid"); _gf = (S.get("gateD") or {}).get("hold_face", {}).get("valid")
+    hdx = (f'{_gd["arm"]} vs {_gd["anchor"]} successes in {_gd["pairs"]} trial-seed pairs, {p_txt(_gd["p"])}; support-face changes {_gf["arm"]} vs {_gf["anchor"]} of {_gf["pairs"]}, {p_txt(_gf["p"])}') if _gd and _gf else "holdout pending"
+    _ho = S["contrasts"].get("hold_face_s0:oracle310"); _m = S["contrasts"].get("dev_face:mpc310"); _hm = S["contrasts"].get("hold_s0:mpc310")
+    if _o and _ho:
+        orc = f'wins {_o["b_only"]} and loses {_o["a_only"]} paired development face-change trials against the anchor, and {_ho["b_only"]} / {_ho["a_only"]} on the holdout ({p_txt(_ho["p"])})'
+    mpx = (f'changes development face-change success by {_m["b"] - _m["a"]:+d} of {_m["n"]} ({_m["b_only"]} / {_m["a_only"]}, {p_txt(_m["p"])}) and holdout success by {_hm["b"] - _hm["a"]:+d} of {_hm["n"]} ({p_txt(_hm["p"])})') if _m and _hm else "is pending"
     _f = S["contrasts"].get("dev_face:flat310"); flc = f'loses {_f["a_only"]} and wins {_f["b_only"]} of {_f["n"]} paired face-change trials (exact McNemar p = {_f["p"]:.3f})' if _f else "is pending"
+    _gc = S.get("gateC") or {}
+    decisions = ('<div class="cards">'
+                 f'<div class="card"><div class="l">Offline ranking gate (held-out scenes)</div><div class="n">not met</div><div class="l">regret and top-2 recall not better than the anchor\'s macro model</div></div>'
+                 + (f'<div class="card"><div class="l">Development gate (102 face-change trials)</div><div class="n">{"promoted" if _gc.get("promoted") else "not promoted"}</div><div class="l">ours {_gc["face"]["b"]} vs anchor {_gc["face"]["a"]} of {_gc["face"]["n"]} paired; {p_txt(_gc["face"]["p"])}</div></div>' if _gc.get("status") == "FINAL" else "")
+                 + (f'<div class="card"><div class="l">Holdout (177 trials × 2 seeds)</div><div class="n">tie</div><div class="l">ours {_gd["arm"]} vs anchor {_gd["anchor"]} of {_gd["pairs"]} pairs; {p_txt(_gd["p"])}</div></div>' if _gd else "")
+                 + '</div>')
     upd = "".join(f'<li><time>{e(u["t"])}</time><span>{e(u["text"])}</span></li>' for u in reversed(UPD))
-    running = any(s["status"] != "FINAL" for p in S["panels"].values() for s in p.values()) or cf.get("roots", 0) < cf.get("expected", 1)
+    REQ = dict(dev_face=ORDER, dev_nonface=["anchor310", "ours310"], hold_s0=["anchor310", "ours310", "mpc310"], hold_s1=["anchor310", "ours310"], hold_face_s0=["oracle310"])
+    running = any(S["panels"].get(p_, {}).get(c, {}).get("status") != "FINAL" for p_, cs in REQ.items() for c in cs) or cf.get("roots", 0) < cf.get("expected", 1)
+    chip = "Running · partial results" if running else ("All evaluation runs complete · videos rendering" if os.environ.get("VIDS_PENDING") else "All runs complete")
     doc = f'''<title>Object Manipulates Object</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -201,13 +239,13 @@ code {{ font:.85rem var(--mono); }} a {{ color:var(--accent); }}
 <div class="eyebrow">Phase 3.10 · corrected-geometry study · updated {e(S["updated"])} CET</div>
 <h1>Object Manipulates Object</h1>
 <p class="sub">Opportunistic manipulation with a held object via a hierarchical world model: can learned contact planning close the gap to simulator-based candidate evaluation once the target objects collide with their true, concave geometry?</p>
-<div class="status">{"Running · partial results" if running else "All runs complete"}</div>
+<div class="status">{e(chip)}</div>
 </header>
 
 <section><h2>Summary</h2><div class="tldr">
 <p>A robot holds one object rigidly and uses it to push, pivot or re-pose another object on a table, optionally against a low fixture. The controller is a short-horizon model-predictive controller with a tick-level world model, plus a route step that proposes contact primitives (table pivot, fixture seat and pivot, poke, slide) and ranks them with a geometry-conditioned macro model. Earlier phases showed that ranking the same candidate pool by simulated outcomes solves more support-face changes than the learned ranking; this phase re-measures that gap with the corrected object geometry and tests whether adapting the macro model on simulator-labelled candidate sets narrows it.</p>
-<p><b>Findings so far.</b> (1) Fine-tuning the macro model on 14,296 simulator-labelled candidates from 295 training scenes does not improve its ranking on held-out scenes (offline gate not met); it fits the training scenes instead. (2) The candidate pool, rather than its ranking, appears to be the limit: at a face-change start state, at least one pool candidate reaches the goal in only {cvf} counterfactual groups, and ranking the pool by simulated outcomes (privileged oracle) has so far {orc}. (3) The macro-model shortlist does matter: removing it {flc}. (4) In closed loop the fine-tuned macro model {ouc}. {stc}</p>
-</div></section>
+<p><b>Findings.</b> (1) Fine-tuning the macro model on 14,296 simulator-labelled candidates from 295 training scenes does not improve its ranking on held-out scenes (offline gate not met); it fits the training scenes instead. (2) In closed loop it is worse on development: {ouc}; it is not promoted. On the untouched holdout it ties the anchor over two seeds ({hdx}). (3) The deployed candidate pool, rather than its ranking, appears to limit support-face changes: at a face-change start state at least one pool candidate reaches the goal in only {cvf} counterfactual groups; ranking the pool by simulated outcomes (privileged oracle) {orc}, and removing the route step entirely (MPC only) {mpx}. (4) The macro-model shortlist still matters as a filter: removing it {flc}. {stc}</p>
+</div>{decisions}</section>
 
 {('<section><h2>Overall qualitative results</h2>' + videos("top") + '</section>') if any(v.get("section") == "top" for v in VID) else ""}
 
@@ -237,6 +275,7 @@ code {{ font:.85rem var(--mono); }} a {{ color:var(--accent); }}
 {bars("dev_face", "Support-face changes, development (102 trials)", "Primary development stratum.")}
 {table("dev_face")}
 <h3>How the face-change trials fail</h3>{taxtable("dev_face")}
+{fail_table()}
 {bars("dev_nonface", "Yaw, reposition and repose-yaw, development (77 trials)", "Regression check for the other goal types.")}
 {table("dev_nonface")}
 <h3>Same trials, side by side</h3>{videos("dev", "Same-trial comparison videos (anchor, flat, ours, simulator oracle) are rendered from the counted development records when the panel is complete.")}
@@ -255,7 +294,18 @@ code {{ font:.85rem var(--mono); }} a {{ color:var(--accent); }}
 <h3>World model versus simulator</h3>{wm_table()}{videos("wm", "The world-model comparison video is rendering.")}
 </section>
 
-<section><h2>Holdout</h2><p class="pending">HOLD310: 177 fresh trials of the same objects and tools, evaluated once. The arms were fixed before the development comparison (anchor and ours with seeds 0 and 1, MPC only with seed 0, the simulator oracle on the 59 face-change trials); their runs are queued behind the development runs and their results are not read before the development gate is recorded.</p></section>
+<section><h2>Holdout</h2>
+<div class="prose"><p>HOLD310: 177 fresh trials (five per generator cell) of the same 35 objects and 20 tools, evaluated once with arms fixed before the development comparison: anchor and ours with seeds 0 and 1, MPC only with seed 0, and the simulator oracle on the 59 face-change trials. The results were read only after the development decision had been committed.</p></div>
+{gated_table()}
+{bars("hold_face_s0", "Support-face changes, holdout seed 0 (59 trials)", "Includes the privileged oracle and the MPC-only ablation.")}
+{table("hold_face_s0")}
+{bars("hold_s0", "All goal types, holdout seed 0 (177 trials)", "Anchor, ours and MPC only.", arms=["anchor310", "mpc310", "ours310"])}
+{table("hold_s0", arms=["anchor310", "mpc310", "ours310"])}
+{bars("hold_s1", "All goal types, holdout seed 1 (177 trials)", "Replication seed.")}
+{table("hold_s1")}
+<p class="figcap">Holdout success rates exceed development rates because the development panel oversamples support-face changes (102 of 179 trials vs 59 of 177).</p>
+{videos("hold")}
+</section>
 
 {('<section><h2>More videos</h2>' + videos("other") + '</section>') if any(v.get("section") == "other" for v in VID) else ""}
 

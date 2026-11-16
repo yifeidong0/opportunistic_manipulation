@@ -1,6 +1,6 @@
 # Phase 3.10 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-16 22:14 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED. Physics: every Phase 3.10 number uses convex-decomposition collision (OPLAY_OBJ_COLLISION=decomp, asserted by scripts/v310/eval310.py); no Phase 3.9 hull-physics number is pooled with them.
+Updated: 2026-11-16 22:18 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED. Physics: every Phase 3.10 number uses convex-decomposition collision (OPLAY_OBJ_COLLISION=decomp, asserted by scripts/v310/eval310.py); no Phase 3.9 hull-physics number is pooled with them.
 
 ## 0. Pre-registration (written 13:29, before any development result of a Phase 3.10 controller)
 - **Panels.** DEV310 (108 trials, 3 per cell of the 36-cell generator, salt ':310') + DEVFACE310 (71 support-face-change trials, salt ':310face'): development; the primary development stratum is the 102 face-change trials of both. HOLD310 (177 trials, 5 per cell): untouched until Gate D, evaluated once. SMOKE310 (36) and SPARE310 (27): smoke and videos only. TRAIN310 (295, training objects and tools only): counterfactual training roots, never evaluated.
@@ -118,7 +118,7 @@ For every same-state group the question is whether **any** executed candidate of
 
 At a face-change start state the measured-best route improves the goal cost at all in 43 of 85 groups and reaches tolerance in 3. The measured-best candidate is a slide in 200 of 489 face groups, a tabletop pivot in 164, a poke in 97, a seat in 17 and a hand pivot in 11. Closed-loop route use is low: anchor310 executes a route at 73 of 659 route decisions (11 %), oracle310 at 156 of 527 (30 %) and flat310 at 193 of 660 (29 %); the short-horizon MPC actions between route decisions do most of the work. Limits of this bound: the explored trees are a partial search (≤ 6 decisions, next node half the time the measured-best child), and closed-loop episodes are longer and interleave MPC actions, so tree reachability is a lower bound on what routes plus MPC can reach. It does bound single-decision ranking: with ≈ 9 candidates per face-change start state, choosing the best one rarely finishes the face change, which is consistent with the privileged same-pool oracle not beating the anchor (§2).
 
-**In closed loop (PARTIAL, 18:05; cover310.inloop).** oracle310 executes every pool candidate at each of its route decisions, so its development records measure coverage at the states the controller actually visits. Over 85 valid face-change trials (100 of 102 records) and 962 route decisions, some candidate ended within 30 e38 units of the goal (= the rotation tolerance for rotation-only goals; looser where position is also scored) at 41 decisions, 4 of them at the first decision of a trial. Trials that ever offered such a candidate succeeded 20 of 29 times; the other 56 trials succeeded 5 times. The best simulated candidate beat the MPC's own predicted terminal error by more than 10 units at 282 of 962 decisions (29 %).
+**In closed loop (FINAL, 22:16; cover310.json key inloop_oracle_dev_face).** oracle310 executes every pool candidate at each of its route decisions, so its development records measure coverage at the states the controller actually visits. Over the 87 valid face-change trials (102 of 102 records) and 977 route decisions, some candidate ended within 30 e38 units of the goal (= the rotation tolerance for rotation-only goals; looser where position is also scored) at 42 decisions, 4 of them at the first decision of a trial. Trials that ever offered such a candidate succeeded 21 of 30 times; the other 57 trials succeeded 5 times. The best simulated candidate beat the MPC's own predicted terminal error by more than 10 units at 288 of 977 decisions (29 %). (Superseded: the 18:05 partial values, 85 trials / 962 decisions.)
 
 ## 6. World-model accuracy on unseen corrected-geometry play (FINAL, 17:41; results/phase_3_10/videos/wm310/wm310.json + wm310_b.json)
 The WM-versus-simulator video re-runs the anchor's tick model L1 (closed-loop imagination with the deployed executor, 5 members) and macro model L2 (settled-pose prediction) from the start state of recorded P310 play segments. P310 was collected under corrected geometry after both models were trained (on Phase 3.8 play), so every segment is unseen. Part 1: the 129 segments of wmvid38's validation-root subset (sha256(ctx|scene:root) % 5 == 0; 7 of 8 contexts). Part 2: 100 segments from the remaining roots, face changes first (all 100 are support-face changes; 8 contexts). 3 of 229 segments have no L1 outcome (hand-pivot entry failed in imagination) and are left out. Settled rotation error, median over segments (no-motion baseline = the measured rotation itself):
@@ -130,9 +130,41 @@ The WM-versus-simulator video re-runs the anchor's tick model L1 (closed-loop im
 
 Reading: the tick model beats the no-motion baseline on two thirds of the segments; the macro model's settled pose is at the no-motion level overall and better than it on large rotations and face changes, but face-change errors stay above 50° for both models. A hypothesis consistent with this and with §2 (flat310) is that the macro model's value lies in ordering candidates and in its uncertainty gate rather than in accurate end states; it is not tested here. (Superseded at 17:41: the part-1-only table of 17:07.)
 
-## 7. Gate C — promotion decision (FINAL, recorded 22:14, before any holdout number was read)
+## 7. Gate C — promotion decision (FINAL, recorded 22:12, commit 840bc10b, before any holdout number was read)
 Rule (§0): ours310 is promoted only if it has more face-change successes than anchor310 on the 102 development face-change trials **and** its object loss over the 179 development trials is not more than 3 percentage points above anchor310's.
 - Face-change successes (87 trials valid under both): anchor310 27, ours310 19; ours310-only 2, anchor310-only 10; exact two-sided McNemar p = 0.039. Criterion **not met**.
 - Object loss (152 trials valid under both of the 179): anchor310 13, ours310 15, difference +1.3 pp (margin 3 pp). Criterion met.
 - **Decision: ours310 is NOT promoted.** The frozen configuration after Phase 3.10 development remains anchor310 (the Phase 3.9 controller ours39 under corrected geometry). Oracle gap closure is not reported because oracle310 does not beat anchor310 (25 vs 26 on its 85 paired trials). Per the 16:20 addendum the pre-fixed holdout runs of ours310 are reported as a replication of this development verdict, not as a promoted configuration.
 - Computed by scripts/v310/anal310.py (summary310.json key gateC, status FINAL); commit of this record follows.
+
+## 8. Failure decomposition of anchor310 face-change failures (shadow audit; FINAL, 22:07; scripts/v310/fail310.py → results/phase_3_10/analysis/fail310.json)
+anchor310_shadow re-runs 15 development face-change trials that anchor310 failed, with the anchor's choices unchanged, and additionally executes every route-pool candidate from the saved state at each route decision (PRIVILEGED, diagnosis only; single samples, so labels are noisy, §1.3). "Useful" = measured e38 at least 20 units below the goal error at that decision without a failure endpoint. Earliest supported cause per failed trial:
+| cause | trials (of 15) | meaning |
+|---|---|---|
+| coverage | 6 | no audited decision offered a useful candidate |
+| pruned | 6 | a useful candidate existed but was outside the macro model's top-2 shortlist |
+| gate | 2 | the learned choice was useful but the route was not executed (MPC error margin or uncertainty gate) |
+| execution | 1 | a useful route was chosen and executed and the trial still failed |
+| ranking, refinement | 0 | — |
+
+Useful candidates were rare even where they existed: 1–3 of 6–21 audited decisions per trial. Reading: proposal coverage and the shortlist account for 12 of the 15 failures in equal parts; ranking inside the shortlist accounts for none. This agrees with §2 (the privileged oracle, which bypasses the shortlist, ties the anchor) only if pruned useful candidates rarely convert into a finished face change, which §5's in-loop numbers support (42 near-goal candidates in 977 decisions). The audit set is small (15 trials) and was drawn from anchor failures only; it cannot estimate how often the shortlist also prunes candidates in successful trials.
+
+## 9. Gate D — holdout HOLD310 (FINAL, 22:14; read after Gate C was committed in 840bc10b; anal310.py keys gateD, contrasts hold_*)
+177 trials (5 per generator cell), seeds 0 and 1, evaluated once with the arms fixed at 16:20. ours310 was not promoted (§7), so its rows replicate the development verdict.
+
+**Primary (pre-registered): settled success over both seeds, ours310 vs anchor310, exact trial-clustered sign-flip test.**
+| subset | trials (trial-seed pairs valid under both) | anchor310 successes | ours310 successes | trials ours better / anchor better | p | all records: pairs, anchor / ours, better / worse, p |
+|---|---|---|---|---|---|---|
+| all 177 trials | 151 (287) | 199 | 197 | 13 / 13 | 0.86 | 354, 241 / 236, 14 / 17, 0.54 |
+| face-change subset (59) | 52 (96) | 31 | 26 | 2 / 6 | 0.23 | 118, 35 / 32, 3 / 6, 0.62 |
+
+Per seed (exact McNemar, valid under both): seed 0 all trials anchor 99 / ours 95 of 142 (6 / 10, p = 0.45), face 15 / 12 of 48 (1 / 4, p = 0.38); seed 1 all trials 100 / 102 of 145 (11 / 9, p = 0.82), face 16 / 14 of 48 (2 / 4, p = 0.69). Object loss (valid trials): seed 0 anchor 14 of 146, ours 9 of 144; seed 1 10 of 147 and 10 of 149.
+
+**Secondary and diagnostic arms (seed 0, exact McNemar vs anchor310, valid under both).**
+| arm | trials | anchor / arm successes | arm-only / anchor-only | p | all records |
+|---|---|---|---|---|---|
+| mpc310 (no route step), all 177 | 145 | 100 / 102 | 8 / 6 | 0.79 | 177: 10 / 7, p = 0.63 |
+| mpc310, face-change subset | 50 | 15 / 16 | 2 / 1 | 1.00 | 59: 3 / 1, p = 0.62 |
+| oracle310 (PRIVILEGED), face-change subset | 50 | 15 / 17 | 6 / 4 | 0.75 | 59: 8 / 5, p = 0.58 |
+
+Reading: on untouched trials the fine-tuned macro model ties the anchor overall (197 vs 199 of 287 pairs) and is lower on face changes (26 vs 31 of 96, p = 0.23), the same direction as development without significance; the development deficit on face changes (§7) therefore replicates in sign only. Removing the route step (mpc310) and privileged same-pool ranking (oracle310) both land within ±2 successes of the anchor on the holdout, as on development: neither better ranking of the deployed route pool nor the route step itself measurably changes success in this geometry. Holdout success rates are higher than development rates because DEV oversamples face changes (102 of 179 vs 59 of 177).

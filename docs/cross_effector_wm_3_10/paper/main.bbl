@@ -1,0 +1,63 @@
+\begin{thebibliography}{9}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Oller et~al.(2024)Oller, Berenson, and Fazeli]{oller2024tactile}
+Miquel Oller, Dmitry Berenson, and Nima Fazeli.
+\newblock Tactile-driven non-prehensile object manipulation via extrinsic
+  contact mode control.
+\newblock \emph{arXiv preprint arXiv:2405.18214}, 2024.
+
+\bibitem[Shi et~al.(2022)Shi, Lim, and Lee]{shi2022skimo}
+Lucy~Xiaoyang Shi, Joseph~J. Lim, and Youngwoon Lee.
+\newblock Skill-based model-based reinforcement learning.
+\newblock \emph{arXiv preprint arXiv:2207.07560}, 2022.
+
+\bibitem[Zhang et~al.(2026{\natexlab{a}})]{zhang2026hwm}
+Wancong Zhang et~al.
+\newblock Hierarchical planning with latent world models.
+\newblock \emph{arXiv preprint arXiv:2604.03208}, 2026{\natexlab{a}}.
+
+\bibitem[Zhang et~al.(2026{\natexlab{b}})Zhang, Terver, Rabbat, LeCun, and
+  Balestriero]{zhang2026hjepa}
+Wancong Zhang, Basile Terver, Michael Rabbat, Yann LeCun, and Randall
+  Balestriero.
+\newblock {H-JEPA}: End-to-end learning of hierarchical world models for visual
+  planning.
+\newblock \emph{arXiv preprint arXiv:2610.06805}, 2026{\natexlab{b}}.
+
+\bibitem[Zhou et~al.(2024)Zhou, Pan, LeCun, and Pinto]{zhou2024dinowm}
+Gaoyue Zhou, Hengkai Pan, Yann LeCun, and Lerrel Pinto.
+\newblock {DINO-WM}: World models on pre-trained visual features enable
+  zero-shot planning.
+\newblock \emph{arXiv preprint arXiv:2411.04983}, 2024.
+
+\bibitem[He et~al.(2026)He, Dou, Aloimonos, Malik, Sharma, and
+  Liu]{he2026playpolicy}
+Botao He, Yiming Dou, Yiannis Aloimonos, Jitendra Malik, Akash Sharma, and
+  Ruoshi Liu.
+\newblock {PlayPolicy}: Dexterity from supervised play.
+\newblock \emph{arXiv preprint arXiv:2610.22340}, 2026.
+
+\bibitem[Tao et~al.(2024)]{tao2024maniskill3}
+Stone Tao et~al.
+\newblock {ManiSkill3}: {GPU} parallelized robotics simulation and rendering
+  for generalizable embodied {AI}.
+\newblock \emph{arXiv preprint arXiv:2410.00425}, 2024.
+
+\bibitem[Xiang et~al.(2020)]{xiang2020sapien}
+Fanbo Xiang et~al.
+\newblock {SAPIEN}: A simulated part-based interactive environment.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, 2020.
+
+\bibitem[Wei et~al.(2022)Wei, Liu, Ling, and Su]{wei2022coacd}
+Xinyue Wei, Minghua Liu, Zhan Ling, and Hao Su.
+\newblock Approximate convex decomposition for {3D} meshes with collision-aware
+  concavity and tree search.
+\newblock \emph{ACM Transactions on Graphics}, 41\penalty0 (4), 2022.
+
+\end{thebibliography}

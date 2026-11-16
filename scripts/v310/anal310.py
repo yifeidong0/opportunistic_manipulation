@@ -87,6 +87,35 @@ def gateb_paired(M, base="38b_all_s0", n_boot=10000, seed=0):
     return res
 
 
+def signflip_exact(d):
+    """Exact two-sided sign-flip test of sum(d) = 0 for integer per-trial differences d (trial-clustered: each trial's summed difference
+    over seeds flips sign as one unit under the null); p = P(|T| >= |sum(d)|) by enumeration of the integer convolution."""
+    d = [int(x) for x in d if int(x) != 0]; dist = {0: 1.0}
+    for x in d:
+        nd = {}
+        for s, q in dist.items():
+            for v in (s + abs(x), s - abs(x)):
+                nd[v] = nd.get(v, 0.0) + 0.5 * q
+        dist = nd
+    s = sum(d)
+    return 1.0 if not d else min(1.0, float(sum(q for v, q in dist.items() if abs(v) >= abs(s) - 1e-9)))
+
+
+def gate_d(ids, arm="ours310", sets=("hold", "hold_s1"), use_valid=True):
+    """Gate D (RESULTS §0): arm vs anchor310 over both holdout seeds; per trial the summed (arm - anchor) settled-success difference over the
+    seeds where both records exist (and are valid under both when use_valid), exact trial-clustered sign-flip test."""
+    per = {}
+    for sd in sets:
+        Ra, Rb = load(sd, "anchor310", ids), load(sd, arm, ids)
+        for i in ids:
+            if i in Ra and i in Rb and (not use_valid or (valid(Ra[i]) and valid(Rb[i]))):
+                x = per.setdefault(i, [0, 0, 0]); x[0] += 1; x[1] += bool(Ra[i]["success"]); x[2] += bool(Rb[i]["success"])
+    d = [b - a for _, a, b in per.values()]
+    comp = all((EV / sd / c / f"{i}.json").exists() for sd in sets for c in ("anchor310", arm) for i in ids)
+    return dict(status="FINAL" if comp else "PARTIAL", trials=len(per), pairs=sum(n for n, _, _ in per.values()), anchor=sum(a for _, a, _ in per.values()),
+                arm=sum(b for _, _, b in per.values()), arm_better_trials=sum(x > 0 for x in d), anchor_better_trials=sum(x < 0 for x in d), p=signflip_exact(d))
+
+
 def main():
     ctrls = json.loads((D / "CONTROLLERS_310.json").read_text()); arms = [c for c in ctrls if not c.endswith("_shadow")]; out = dict(panels={}, contrasts={}, gap={})
     for pn, (sd, ids) in PANELS.items():
@@ -122,6 +151,9 @@ def main():
         comp = all(i in Ra and i in Ro for i in FACE + NONFACE); d_pp = 100.0 * (lo - la) / len(com) if com else None
         out["gateC"] = dict(status="FINAL" if comp else f"PARTIAL {sum(1 for i in FACE + NONFACE if i in Ro)} / {len(FACE + NONFACE)} ours310 records", face=pc, loss_trials=len(com), lost_anchor=la, lost_ours=lo,
                             loss_diff_pp=d_pp, more_face_successes=pc["b"] > pc["a"], loss_noninferior=(d_pp is not None and d_pp <= 3.0), promoted=bool(comp and pc["b"] > pc["a"] and d_pp is not None and d_pp <= 3.0))
+    # Gate D (pre-registered, RESULTS §0 + 16:20 addendum): ours310 vs anchor310 on HOLD310, seeds 0 and 1 (primary: all 177 trials; secondary:
+    # face-change subset), valid under both and over all records; read only after Gate C was recorded (RESULTS §7, commit 840bc10b)
+    out["gateD"] = {k: dict(valid=gate_d(ids), all_records=gate_d(ids, use_valid=False)) for k, ids in (("hold_all", HOLD), ("hold_face", HOLD_FACE))}
     cf = Path("results/phase_3_10/data/cf310"); M = [json.loads(f.read_text()) for f in sorted(cf.glob("*.json"))] if cf.exists() else []
     ok = [m for m in M if m.get("status") == "ok"]; rt = [r for m in ok for r in m.get("retest", [])]
     out["cf310"] = dict(roots=len(M), roots_ok=len(ok), expected=len(rd("TRAIN310_ids.txt")), groups=sum(m["n_groups"] for m in ok), rows=sum(m["n_rows"] for m in ok), archive_nodes=sum(m["n_arch"] for m in ok), charged_ticks=sum(m["charged_ticks"] for m in ok),
@@ -153,6 +185,8 @@ def main():
     print("cf310", out["cf310"])
     if out.get("gateC"):
         print("gateC", out["gateC"])
+    for k, v in out.get("gateD", {}).items():
+        print("gateD", k, v)
     for k, v in out.get("gateB_paired", {}).items():
         print("gateB paired vs 38b_all_s0", k, v)
 

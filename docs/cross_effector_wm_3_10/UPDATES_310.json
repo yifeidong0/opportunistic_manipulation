@@ -21,7 +21,7 @@
  },
  {
   "t": "2026-11-16 15:58",
-  "text": "Counterfactual collection finished (295 training start states, 14,296 executed route candidates). Gate B not met: fine-tuning the macro model on these candidate sets, with or without the ranking loss, leaves same-state ranking on held-out start states unchanged within noise (top-1 regret 16.6 \u2192 15.1 / 15.9, bootstrap intervals include zero; top-2 recall 0.48 \u2192 0.47 / 0.46). Both arms still run in closed loop as pre-registered. Development (partial, 48\u201350 paired face-change trials): removing the macro-model shortlist loses 11 trials and wins 2 against the anchor (p = 0.022); the privileged oracle ranking ties the anchor (6 / 6)."
+  "text": "Counterfactual collection finished (295 training start states, 14,296 executed route candidates). Gate B not met: fine-tuning the macro model on these candidate sets, with or without the ranking loss, leaves same-state ranking on held-out start states unchanged within noise (top-1 regret 16.6 → 15.1 / 15.9, bootstrap intervals include zero; top-2 recall 0.48 → 0.47 / 0.46). Both arms still run in closed loop as pre-registered. Development (partial, 48–50 paired face-change trials): removing the macro-model shortlist loses 11 trials and wins 2 against the anchor (p = 0.022); the privileged oracle ranking ties the anchor (6 / 6)."
  },
  {
   "t": "2026-11-16 16:14",
@@ -29,10 +29,18 @@
  },
  {
   "t": "2026-11-16 17:08",
-  "text": "Development panel at about 80 % of the face-change baselines and 50 % of the fine-tuned arms (partial): the anchor solves 21 of 71 valid face-change trials; removing the macro-model shortlist loses 12 and wins 3 paired trials (p = 0.035); the simulator oracle ties (8 / 7); the fine-tuned models trail (2 / 5 and 1 / 5, not significant). In the oracle's own runs, only 25 of 713 route decisions offered any candidate near the goal; trials that did succeeded 15 of 20 times, the rest 5 of 45. On unseen corrected-geometry play, the tick model beats a no-motion prediction (median 13.5\u00b0 vs 18.1\u00b0) but the macro model does not (19.3\u00b0)."
+  "text": "Development panel at about 80 % of the face-change baselines and 50 % of the fine-tuned arms (partial): the anchor solves 21 of 71 valid face-change trials; removing the macro-model shortlist loses 12 and wins 3 paired trials (p = 0.035); the simulator oracle ties (8 / 7); the fine-tuned models trail (2 / 5 and 1 / 5, not significant). In the oracle's own runs, only 25 of 713 route decisions offered any candidate near the goal; trials that did succeeded 15 of 20 times, the rest 5 of 45. On unseen corrected-geometry play, the tick model beats a no-motion prediction (median 13.5° vs 18.1°) but the macro model does not (19.3°)."
  },
  {
   "t": "2026-11-16 18:06",
   "text": "Anchor and flat face-change panels complete: the anchor solves 27 of 87 valid face-change trials, the flat planner 18 (3 wins / 12 losses, p = 0.035). The fine-tuned macro models do worse than the anchor on the paired trials so far (ours310: 2 wins / 10 losses, p = 0.039, 90 of 102 records), and the simulator oracle ties it (9 / 10). In the oracle's runs, trials that ever offered a near-goal candidate succeeded 20 of 29 times, the rest 5 of 56. World-model video complete (22.7 min)."
+ },
+ {
+  "t": "2026-11-16 22:12",
+  "text": "All development runs complete. Ours (fine-tuned macro model with ranking loss) solves 19 of 87 paired face-change trials vs the anchor's 27 (2 wins / 10 losses, exact McNemar p = 0.039); object loss is within the 3-point margin (15 vs 13 of 152). Pre-registered decision: not promoted; the anchor stays the frozen configuration. Six anchor trials had been skipped by a duplicate job name and were re-run before the decision."
+ },
+ {
+  "t": "2026-11-16 22:18",
+  "text": "Holdout read after the decision was committed. Over 177 fresh trials and two seeds, ours ties the anchor (197 vs 199 successes in 287 trial-seed pairs, sign-flip p = 0.86; face changes 26 vs 31 of 96, p = 0.23). MPC without the route step (+2 of 145) and the privileged same-pool oracle (6 / 4 on 50 face-change trials) also land within two successes of the anchor. Shadow audit of 15 anchor failures: no useful candidate in 6, useful candidate pruned from the shortlist in 6, gate in 2, execution in 1. Same-trial comparison and 3 × 3 mosaic videos are rendering."
  }
 ]
