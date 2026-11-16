@@ -92,27 +92,30 @@ def main_train(n_per_cell=50):
     (D / "TRAIN310_ids.txt").write_text("\n".join(sorted(t["id"] for t in keep)) + "\n"); print("train310", len(keep), "dropped", drop)
 
 
-def main_face(n_draw=14, n_keep=3):
+def main_face(n_draw=14, n_keep=3, salt=":310face", set_name="devface310", fname="MANIFEST_310_devface.json", ids_name="DEVFACE310_ids.txt", prefix="f310", tag="devface", source="310_face_dr_decomp"):
     """DEVFACE310: extra development trials with support-face-change goals only (the phase's primary task stratum; DEV310 holds 31). The 24
     reorientation / repose cells of FULL310 with salt ':310face', n_draw draws per cell, the face-change ones (stratum 'face') kept, the first
     n_keep per cell by sha256(id + ':310face') rank. Development only; HOLD310 stays the untouched panel."""
-    M.SALT = ":310face"; SP = M.SP; F = SP["fixtures"]; tr = SP["targets"]; tl = SP["tools"]; allt = []
+    M.SALT = salt; SP = M.SP; F = SP["fixtures"]; tr = SP["targets"]; tl = SP["tools"]; allt = []
     for ts, ls, fs, fam in product(("train", "test"), ("train", "test"), ("none", "id", "ood"), [f for f in FAM if f != "reposition"]):
-        name = f"f310_{ts[:2]}{ls[:2]}_{fs}_{SHORT[fam]}"; T = [t for t in draw310(name, tr[ts], tl[ls], fam, None if fs == "none" else F[fs], n_draw) if t.get("stratum") == "face"]
-        T = sorted(T, key=lambda t: h(t["id"] + ":310face"))[: n_keep * 2]
+        name = f"{prefix}_{ts[:2]}{ls[:2]}_{fs}_{SHORT[fam]}"; T = [t for t in draw310(name, tr[ts], tl[ls], fam, None if fs == "none" else F[fs], n_draw) if t.get("stratum") == "face"]
+        T = sorted(T, key=lambda t: h(t["id"] + salt))[: n_keep * 2]
         for t in T:
-            t["cell"] = dict(family=fam, fixtures=fs, target=ts, tool=ls, name=name); t["source"] = "310_face_dr_decomp"
+            t["cell"] = dict(family=fam, fixtures=fs, target=ts, tool=ls, name=name); t["source"] = source
         allt += T; print(name, len(T), flush=True)
     keep, drop = M.finish(allt); out = []
     for name in sorted({t["cell"]["name"] for t in keep}):
-        out += sorted([t for t in keep if t["cell"]["name"] == name], key=lambda t: h(t["id"] + ":310face"))[:n_keep]
+        out += sorted([t for t in keep if t["cell"]["name"] == name], key=lambda t: h(t["id"] + salt))[:n_keep]
     for t in out:
-        t["split310"] = "devface"
-    body = dict(kind="manifest", version="3.10", set="devface310", salt=":310face", created=time.strftime("%Y-%m-%d %H:%M"), dr=dict(version=DR39_VERSION, ranges=RANGES, mass_rule="density x decomposition volume", geom=GEOM310_VERSION), catalog39_sha=CAT39["sha256"], excluded_objects=EXCL, trials=out, dropped=drop)
-    body["sha256"] = h(json.dumps(dict(body, sha256=None), sort_keys=True, default=str)); atomic(D / "MANIFEST_310_devface.json", body)
-    (D / "DEVFACE310_ids.txt").write_text("\n".join(sorted(t["id"] for t in out)) + "\n"); import collections
-    print("devface310", len(out), "dropped", drop, dict(collections.Counter(t["constraint"] for t in out)), dict(collections.Counter(t["family"] for t in out)))
+        t["split310"] = tag
+    body = dict(kind="manifest", version="3.10", set=set_name, salt=salt, created=time.strftime("%Y-%m-%d %H:%M"), dr=dict(version=DR39_VERSION, ranges=RANGES, mass_rule="density x decomposition volume", geom=GEOM310_VERSION), catalog39_sha=CAT39["sha256"], excluded_objects=EXCL, trials=out, dropped=drop)
+    body["sha256"] = h(json.dumps(dict(body, sha256=None), sort_keys=True, default=str)); atomic(D / fname, body)
+    (D / ids_name).write_text("\n".join(sorted(t["id"] for t in out)) + "\n"); import collections
+    print(set_name, len(out), "dropped", drop, dict(collections.Counter(t["constraint"] for t in out)), dict(collections.Counter(t["family"] for t in out)))
 
 
 if __name__ == "__main__":
-    {"train": main_train, "face": main_face}.get(sys.argv[1] if len(sys.argv) > 1 else "", main)()
+    # fresh: FRESHFACE310, an untouched face-change confirmation set for configurations tuned on development after Gate D (written 2026-11-16
+    # 22:40, before any post-hoc tuning result; RESULTS §12); same generator as DEVFACE310 with salt ':310fresh', 5 per cell
+    fresh = lambda: main_face(n_draw=24, n_keep=5, salt=":310fresh", set_name="freshface310", fname="MANIFEST_310_freshface.json", ids_name="FRESHFACE310_ids.txt", prefix="x310", tag="freshface", source="310_fresh_dr_decomp")
+    {"train": main_train, "face": main_face, "fresh": fresh}.get(sys.argv[1] if len(sys.argv) > 1 else "", main)()

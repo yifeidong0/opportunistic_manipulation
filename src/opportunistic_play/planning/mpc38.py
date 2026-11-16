@@ -79,7 +79,8 @@ class Planner38:
             if fam in ("tpivot", "hpivot", "poke") and d_fall is None and self.goal.mask_R and not self.goal.mask_p:
                 continue
             dw = d_fall if fam in ("tpivot", "hpivot", "poke") else (d_pos if d_pos is not None else d_fall)
-            n_ = n + (4 if fam in ("slide", "poke") and d_fall is None else 0)
+            # quota_mult (added 2026-11-16 for the Phase 3.10 post-hoc pool-coverage arm; default 1.0 keeps the same counts and RNG draws)
+            n_ = int(round((n + (4 if fam in ("slide", "poke") and d_fall is None else 0)) * float(self.c.get("quota_mult", 1.0))))
             for uu in propose(fam, m, self.g, self.obj, self.bx, self.rng, n=n_, d_w=dw):
                 if fam in ("slide", "poke") and self.yaw_sign != 0.0 and (d_pos is None or self.rng.random() < 0.5):
                     uu = self._yaw_push(uu, m, com, Rc)                                        # yaw goals: tangential push with a lever arm about the vertical through the COM

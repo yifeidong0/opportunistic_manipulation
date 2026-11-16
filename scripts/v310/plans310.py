@@ -30,11 +30,44 @@ def rec_path(st, ctrl, tid):
 def ids_of(st):
     rd = lambda f: [l.strip() for l in open(D / f) if l.strip()]
     dev = lambda: rd("DEV310_ids.txt") + rd("DEVFACE310_ids.txt")
-    return {"dev": dev, "dev_s1": dev, "dev_s2": dev, "dev_s3": dev, "hold": lambda: rd("HOLD310_ids.txt"), "hold_s1": lambda: rd("HOLD310_ids.txt"),
+    return {"dev": dev, "dev_s1": dev, "dev_s2": dev, "dev_s3": dev, "dev_s4": dev, "dev_s5": dev, "hold": lambda: rd("HOLD310_ids.txt"), "hold_s1": lambda: rd("HOLD310_ids.txt"),
             "smoke": lambda: rd("SMOKE310_ids.txt"), "spare": lambda: rd("SPARE310_ids.txt")}[st]()
 
 
 P39.rec_path = rec_path; P39.ids_of = ids_of; P39.MAN = MAN; P39.VO = Path("results/phase_3_10/videos"); P39.METHOD.update(METHOD)
+
+def mosaic_t(name, ctrl, sets, ok_s=1200.0, fail_s=600.0):
+    """3 x 3 mosaic laid out by playback time (user request 2026-11-16 22:30): panels 1-6 in-domain (training-split object AND tool), 7-9
+    out-of-distribution (test-split object or tool); first the success slots until their synchronized playback reaches ok_s (20 min), then the
+    failure slots until fail_s (10 min) more. Distinct counted, valid episodes only (a trial appears once per seed set at most); each panel's
+    successes and failures are dealt round robin over (fixture height, object, tool) for diversity. Curated, never a rate."""
+    import hashlib
+    P = P39.P; items = []
+    for st in sets:
+        for tid in ids_of(st):
+            f = Path(rec_path(st, ctrl, tid))
+            if f.exists():
+                r = json.load(open(f)); c = MAN[tid]["cell"]
+                if P.valid(r):
+                    items.append((tid, r, c.get("target") == "train" and c.get("tool") == "train", st))
+    items.sort(key=lambda it: hashlib.sha256((it[0] + it[3] + ":310mos").encode()).hexdigest())
+    key = lambda it: (round(1000 * float(it[1].get("height_m") or 0)), it[1]["asset"], it[1]["tool"]); ind = [it for it in items if it[2]]; ood = [it for it in items if not it[2]]
+    po = P.deal([it for it in ind if it[1]["success"]], 6, key) + P.deal([it for it in ood if it[1]["success"]], 3, key)
+    pf = P.deal([it for it in ind if not it[1]["success"]], 6, key) + P.deal([it for it in ood if not it[1]["success"]], 3, key)
+
+    def fill(cols, target):
+        k = 0; t_ = 0.0
+        while t_ < target and all(len(c) > k for c in cols):
+            t_ += max(P.shown(c[k][1]) for c in cols) / 10.0 + 0.4; k += 1
+        return k, t_
+    n_ok, t_ok = fill(po, ok_s); n_f, t_f = fill(pf, fail_s)
+    short = f"; pool limits: {t_ok / 60:.1f} of {ok_s / 60:.0f} min of successes and {t_f / 60:.1f} of {fail_s / 60:.0f} min of failures" if (t_ok < ok_s or t_f < fail_s) else ""
+    titles = ["in-domain: training-split object and tool"] * 6 + ["out-of-distribution: test-split object or tool"] * 3
+    panels = [dict(title=titles[j], episodes=[dict(set=it[3], ctrl=ctrl, id=it[0], rec=rec_path(it[3], ctrl, it[0]), label=P.lab(it[1])) for it in po[j][:n_ok] + pf[j][:n_f]]) for j in range(9)]
+    P39.write(name, dict(title="main", style="slimforce", panels=panels,
+                         rule=f"{METHOD.get(ctrl, ctrl)} ({ctrl}) on {' + '.join(sets)}; panels 1-6 in-domain, 7-9 out-of-distribution; per panel {n_ok} successes ({t_ok / 60:.1f} min) then {n_f} failures ({t_f / 60:.1f} min), distinct counted episodes dealt round robin over (fixture height, object, tool){short}; curated, never a rate"))
+    print(name, f"success slots {n_ok} ({t_ok:.0f} s), failure slots {n_f} ({t_f:.0f} s); pool in-domain {len(ind)} ({sum(1 for it in ind if it[1]['success'])} ok), OOD {len(ood)} ({sum(1 for it in ood if it[1]['success'])} ok)")
+
 
 if __name__ == "__main__":
     cmd, name = sys.argv[1], sys.argv[2]
@@ -42,5 +75,7 @@ if __name__ == "__main__":
         P39.compare(name, sys.argv[3], sys.argv[4:])
     elif cmd == "mosaic":
         P39.mosaic(name, sys.argv[3], sys.argv[4:], target_s=float(os.environ.get("MOSAIC_S", "420")))
+    elif cmd == "mosaic_t":
+        mosaic_t(name, sys.argv[3], sys.argv[4:])
     elif cmd == "overview":
         P39.overview(name, sys.argv[3], sys.argv[4:])
