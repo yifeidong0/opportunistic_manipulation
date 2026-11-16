@@ -59,3 +59,4 @@
 - 17:07 WM accuracy from the part-1 manifest (RESULTS §6): median settled-rotation error L1 13.5°, L2 19.3°, no motion 18.1° (129 segments).
 - 17:07 development (PARTIAL): anchor310 21 / 71 valid face trials, flat310 12 / 68, oracle310 20 / 65, ours310 9 / 42, ours310_ft 8 / 39; flat vs anchor 3 / 12 (p = 0.035); oracle vs anchor 8 / 7; ours310 vs anchor 2 / 5 (41 paired); in-loop coverage 25 / 713 oracle route decisions near the goal (RESULTS §5).
 - 17:08 hourly update of RESULTS, HANDOFF, RUN_LOG, UPDATES; page rebuilt and republished.
+- 17:13 WM part 2 rendered only 36 segments (193 s): wmvid38's selection keeps one segment per (context, family) when the pool exceeds n. Archived as results/phase_3_10/videos/wm310/superseded/wm310_b_unique36.* (not published); 17:18 part 2 re-rendering with OPLAY_WM_UNIQUE=0 (face changes first, then the rest in shuffled order), 100 segments, to bring the WM video above 20 min.

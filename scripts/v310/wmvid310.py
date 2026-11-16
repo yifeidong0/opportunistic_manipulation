@@ -54,7 +54,8 @@ W.Ghosts.__init__ = _ghosts310
 
 # OPLAY_WM_ROOTS=rest: the segments whose root is NOT in wmvid38's validation subset (sha256(ctx|scene:root) % 5 != 0), for a second, disjoint
 # part. No P310 context was used to train L1 or L2 (both were trained on Phase 3.8 play), so these are unseen too; the sidebar says so instead of
-# "held-out root".
+# "held-out root". OPLAY_WM_UNIQUE=0 drops wmvid38's one-segment-per-(context, family) rule for large pools (face changes first, then the
+# others in shuffled order), so the part reaches the requested number of segments.
 if os.environ.get("OPLAY_WM_ROOTS") == "rest":
     import hashlib
     import numpy as np
@@ -82,7 +83,7 @@ if os.environ.get("OPLAY_WM_ROOTS") == "rest":
                 if len(sel) >= n:
                     break
                 k = (x[0].name, x[2]["family"])
-                if k in seen and len(pool) > n:
+                if k in seen and len(pool) > n and os.environ.get("OPLAY_WM_UNIQUE", "1") == "1":
                     continue
                 seen.add(k); sel.append(x)
         return sel[:n]
