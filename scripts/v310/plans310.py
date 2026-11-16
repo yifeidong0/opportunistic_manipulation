@@ -19,6 +19,7 @@ METHOD = {"anchor310": "Anchor — Phase 3.9 controller (MPC + macro-model route
           "flat310": "Flat — anchor without the macro model (tick-model imagination on every route candidate)",
           "ours310_ft": "Adapted — macro model fine-tuned on corrected-geometry candidate sets",
           "ours310": "Ours — macro model fine-tuned with ranking consistency on corrected-geometry candidate sets",
+          "mpc310": "MPC only — anchor without the route step (short-horizon MPC with the tick model)",
           "oracle310": "PRIVILEGED — same candidate pool ranked by simulated outcomes (diagnostic, not deployable)"}
 
 
