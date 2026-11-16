@@ -1,29 +1,30 @@
-% Method overview (TikZ). Arrows: solid = deployment data flow, dashed = training data flow.
-\begin{figure}[t]
+% Method overview (TikZ). Solid arrows: deployment data flow; dashed: the counterfactual collection and fine-tuning studied here.
+\begin{figure*}[t]
 \centering
-\resizebox{\columnwidth}{!}{%
+\resizebox{0.92\textwidth}{!}{%
 \begin{tikzpicture}[
-  font=\sffamily\scriptsize, >=latex, node distance=3mm,
-  box/.style={draw, rounded corners=1.5pt, align=center, inner sep=2.5pt, minimum height=6.5mm, fill=white},
+  font=\sffamily\footnotesize, >=latex, node distance=4mm and 9mm,
+  box/.style={draw, rounded corners=1.5pt, align=center, inner sep=3pt, minimum height=9mm, text width=37mm, fill=white},
   model/.style={box, fill=teal!10, draw=teal!60!black},
-  priv/.style={box, fill=violet!8, draw=violet!60!black, dashed},
-  data/.style={box, fill=gray!10},
-  lab/.style={font=\sffamily\tiny, text=black!70}]
-\node[data, minimum width=21mm] (ctx) {context $c$: tool, target, fixture\\geometry; grasp $T_{GT}$; nominal $m,\mu$};
-\node[data, below=of ctx, minimum width=21mm] (x) {state $x_t$: object, tool, arm\\poses, twists, contacts};
-\node[model, right=9mm of ctx, minimum width=24mm] (l1) {tick model $p_\theta(x_{t+1}\mid x_t,a_t,c)$\\(L1, 5-member ensemble)};
-\node[box, below=of l1, minimum width=24mm] (mpc) {local MPC: sample motions,\\filter (IK, collision), imagine with L1};
-\node[box, below=of mpc, minimum width=24mm] (pool) {route pool on a new intention:\\table pivot, fixture seat, poke, slide};
-\node[model, right=9mm of pool, minimum width=24mm] (l2) {macro model $p_\phi(x^{\mathrm{settle}},\tau,e,f\mid x_t,u,c)$\\(L2): depth-2 scores, top-2};
-\node[box, above=of l2, minimum width=24mm] (gate) {L1 re-scores top-2; route replaces\\MPC action if better by a margin\\and member spread $<$ gate};
-\node[box, above=of gate, minimum width=24mm] (exec) {contact-feedback executor:\\navigate, contact, rotate, release};
-\node[priv, below=5mm of pool, minimum width=24mm] (cf) {counterfactual sets: execute every\\pool candidate from saved states};
-\node[box, right=9mm of cf, minimum width=24mm, fill=teal!4] (ft) {fine-tune L2: physical loss\\(+ ranking consistency)};
-\draw[->] (ctx) -- (l1); \draw[->] (x.east) -- ++(3mm,0) |- (mpc.west); \draw[->] (l1) -- (mpc); \draw[->] (mpc) -- (pool);
-\draw[->] (pool) -- (l2); \draw[->] (l2) -- (gate); \draw[->] (gate) -- (exec); \draw[->] (mpc.east) -- node[lab, above, pos=0.45]{action} ++(4mm,0) |- (exec.west);
+  priv/.style={box, fill=violet!7, draw=violet!60!black, dashed},
+  data/.style={box, fill=gray!10, text width=33mm},
+  lab/.style={font=\sffamily\scriptsize, text=black!70}]
+\node[data] (x) {state $x_t$: object, tool and arm poses, twists, contacts};
+\node[data, below=of x] (ctx) {context $c$: tool, target and fixture geometry; grasp $T_{GT}$; nominal $m,\mu$};
+\node[model, right=of x] (l1) {tick model L1: $p_\theta(x_{t+1}\mid x_t,a_t,c)$, 5-member ensemble};
+\node[box, below=of l1] (mpc) {local MPC: sample motions, filter (IK, workspace, collision), score by L1 imagination};
+\node[box, below=of mpc] (pool) {on a new intention, route pool: table pivot, fixture seat, poke, slide};
+\node[model, right=of pool] (l2) {macro model L2: $p_\phi(x^{\mathrm{settle}},\tau,e,f\mid x_t,u,c)$; ranks depth-2 routes, keeps top 2};
+\node[box, above=of l2] (gate) {L1 re-scores the top 2; the route replaces the MPC action if better by a margin and the member spread is small};
+\node[box, above=of gate] (exec) {execute: closed-loop primitive (navigate, contact, rotate, release) or the MPC action};
+\node[priv, below=6mm of pool] (cf) {counterfactual sets: every pool candidate executed from the saved state};
+\node[box, right=of cf, fill=teal!4] (ft) {fine-tune L2: physical loss (+ ranking consistency)};
+\draw[->] (x) -- (l1); \draw[->] (ctx.east) -| ($(l1.south west)!0.5!(mpc.north west)+(-4.5mm,0)$) |- (l1.west);
+\draw[->] (l1) -- (mpc); \draw[->] (mpc) -- (pool); \draw[->] (pool) -- (l2); \draw[->] (l2) -- (gate); \draw[->] (gate) -- (exec);
+\draw[->] (mpc.east) -- ++(4.5mm,0) |- node[lab, rotate=90, above, pos=0.25]{MPC action} (exec.west);
+\draw[->] (exec.north) -- ++(0,3mm) -| node[lab, above, pos=0.25]{replan from the measured state} (x.north);
 \draw[->, dashed] (pool) -- (cf); \draw[->, dashed] (cf) -- (ft); \draw[->, dashed] (ft) -- (l2);
-\draw[->] (exec.north) -- ++(0,2.5mm) -| node[lab, above, pos=0.25]{replan from measured state} (x.north west);
 \end{tikzpicture}}
-\caption{BA-H\textsuperscript{2}MPC as evaluated. A local MPC with the tick model L1 acts at every control interval; when it starts a new intention, a route step builds a pool of contact primitives, the macro model L2 ranks primitive sequences by their predicted settled outcome, and a gated choice replaces the MPC action with a closed-loop primitive. Dashed: the counterfactual collection and fine-tuning studied here. The simulator oracle (Sec.~\ref{sec:setup}) replaces L2 and L1 re-scoring by executing every pool candidate from the saved state.}
+\caption{BA-H\textsuperscript{2}MPC as evaluated. A local MPC with the tick model L1 acts at every control interval; when it starts a new intention, a route step builds a pool of contact primitives, the macro model L2 ranks primitive sequences by their predicted settled outcome, and a gated choice replaces the MPC action with a closed-loop primitive. Dashed: the counterfactual collection and fine-tuning studied here. The simulator oracle (Sec.~\ref{sec:setup}) replaces L2 and the L1 re-scoring by executing every pool candidate from the saved state; \emph{MPC only} removes the route step.}
 \label{fig:method}
-\end{figure}
+\end{figure*}
