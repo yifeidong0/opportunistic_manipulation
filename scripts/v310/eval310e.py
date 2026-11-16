@@ -36,7 +36,11 @@ def _edge_relocate(t):
     if t.get("p_goal_xy") is not None:
         g = [float(t["p_goal_xy"][0]), float(t["p_goal_xy"][1]) + dy]
         if g[1] < _EDGE.EDGE_Y + 0.06:
-            info["goal_clamped_m"] = _EDGE.EDGE_Y + 0.06 - g[1]; g[1] = _EDGE.EDGE_Y + 0.06
+            # goal too close to / past the edge: reflect the goal's y-displacement from the start inward (fixed rule), clamp if still too close
+            gy = float(t["origin_xy"][1]) + abs(g[1] - float(t["origin_xy"][1])); info["goal_reflected"] = True
+            if gy < _EDGE.EDGE_Y + 0.06:
+                info["goal_clamped_m"] = _EDGE.EDGE_Y + 0.06 - gy; gy = _EDGE.EDGE_Y + 0.06
+            g[1] = gy
         t["p_goal_xy"] = g
     if t.get("boxes"):
         bx = [dict(b, center=[float(b["center"][0]), float(b["center"][1]) + dy, float(b["center"][2])]) for b in t["boxes"]]
@@ -91,12 +95,13 @@ for a, b in REPL:
     src = src.replace(a, b)
 E = types.ModuleType("eval310e"); E.__file__ = str(ROOT / "scripts/v310/eval310.py"); sys.modules["eval310e"] = E
 exec(compile(src, str(ROOT / "scripts/v310/eval310.py") + " [+ eval310e edge scene / eflip]", "exec"), E.__dict__)
-_f = E.D / "MANIFEST_310_freshface.json"
-if _f.exists():
-    _m = json.loads(_f.read_text())
-    for t in _m["trials"]:
-        E.E38.TRIALS[t["id"]] = t
-    E.MSHA["MANIFEST_310_freshface.json"] = _m.get("sha256")
+for _n in ("MANIFEST_310_freshface.json", "MANIFEST_310_edgedev.json", "MANIFEST_310_edgefresh.json"):
+    _f = E.D / _n
+    if _f.exists():
+        _m = json.loads(_f.read_text())
+        for t in _m["trials"]:
+            E.E38.TRIALS[t["id"]] = t
+        E.MSHA[_n] = _m.get("sha256")
 
 if __name__ == "__main__":
     E.main()

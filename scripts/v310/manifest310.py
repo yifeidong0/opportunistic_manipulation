@@ -92,12 +92,12 @@ def main_train(n_per_cell=50):
     (D / "TRAIN310_ids.txt").write_text("\n".join(sorted(t["id"] for t in keep)) + "\n"); print("train310", len(keep), "dropped", drop)
 
 
-def main_face(n_draw=14, n_keep=3, salt=":310face", set_name="devface310", fname="MANIFEST_310_devface.json", ids_name="DEVFACE310_ids.txt", prefix="f310", tag="devface", source="310_face_dr_decomp"):
+def main_face(n_draw=14, n_keep=3, salt=":310face", set_name="devface310", fname="MANIFEST_310_devface.json", ids_name="DEVFACE310_ids.txt", prefix="f310", tag="devface", source="310_face_dr_decomp", fixtures=("none", "id", "ood")):
     """DEVFACE310: extra development trials with support-face-change goals only (the phase's primary task stratum; DEV310 holds 31). The 24
     reorientation / repose cells of FULL310 with salt ':310face', n_draw draws per cell, the face-change ones (stratum 'face') kept, the first
     n_keep per cell by sha256(id + ':310face') rank. Development only; HOLD310 stays the untouched panel."""
     M.SALT = salt; SP = M.SP; F = SP["fixtures"]; tr = SP["targets"]; tl = SP["tools"]; allt = []
-    for ts, ls, fs, fam in product(("train", "test"), ("train", "test"), ("none", "id", "ood"), [f for f in FAM if f != "reposition"]):
+    for ts, ls, fs, fam in product(("train", "test"), ("train", "test"), fixtures, [f for f in FAM if f != "reposition"]):
         name = f"{prefix}_{ts[:2]}{ls[:2]}_{fs}_{SHORT[fam]}"; T = [t for t in draw310(name, tr[ts], tl[ls], fam, None if fs == "none" else F[fs], n_draw) if t.get("stratum") == "face"]
         T = sorted(T, key=lambda t: h(t["id"] + salt))[: n_keep * 2]
         for t in T:
@@ -118,4 +118,8 @@ if __name__ == "__main__":
     # fresh: FRESHFACE310, an untouched face-change confirmation set for configurations tuned on development after Gate D (written 2026-11-16
     # 22:33, before any post-hoc tuning result; RESULTS §12); same generator as DEVFACE310 with salt ':310fresh', 5 per cell
     fresh = lambda: main_face(n_draw=24, n_keep=5, salt=":310fresh", set_name="freshface310", fname="MANIFEST_310_freshface.json", ids_name="FRESHFACE310_ids.txt", prefix="x310", tag="freshface", source="310_fresh_dr_decomp")
-    {"train": main_train, "face": main_face, "fresh": fresh}.get(sys.argv[1] if len(sys.argv) > 1 else "", main)()
+    # edge / edgefresh: table-edge face-change sets (RESULTS §17; written 2026-11-17 00:50 before any edge-panel run): no fixture (the table
+    # edge is the environmental feature), reorientation and repose face changes, development (12 per cell) and untouched confirmation (8 per cell)
+    edge = lambda: main_face(n_draw=30, n_keep=12, salt=":310edge", set_name="edgedev310", fname="MANIFEST_310_edgedev.json", ids_name="EDGEDEV310_ids.txt", prefix="e310", tag="edgedev", source="310_edge_dr_decomp", fixtures=("none",))
+    edgefresh = lambda: main_face(n_draw=30, n_keep=8, salt=":310edgefresh", set_name="edgefresh310", fname="MANIFEST_310_edgefresh.json", ids_name="EDGEFRESH310_ids.txt", prefix="y310", tag="edgefresh", source="310_edgefresh_dr_decomp", fixtures=("none",))
+    {"train": main_train, "face": main_face, "fresh": fresh, "edge": edge, "edgefresh": edgefresh}.get(sys.argv[1] if len(sys.argv) > 1 else "", main)()

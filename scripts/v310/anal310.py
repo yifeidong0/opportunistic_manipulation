@@ -13,13 +13,13 @@ import numpy as np
 D = Path("docs/cross_effector_wm_3_10"); EV = Path("results/phase_3_10/eval"); OUT = Path("results/phase_3_10/analysis/summary310.json")
 rd = lambda f: [l.strip() for l in open(D / f) if l.strip()] if (D / f).exists() else []
 T = {}
-for f in ("MANIFEST_310_full.json", "MANIFEST_310_devface.json", "MANIFEST_310_freshface.json"):
+for f in ("MANIFEST_310_full.json", "MANIFEST_310_devface.json", "MANIFEST_310_freshface.json", "MANIFEST_310_edgedev.json", "MANIFEST_310_edgefresh.json"):
     if (D / f).exists():
         for t in json.loads((D / f).read_text())["trials"]:
             T[t["id"]] = t
 FACE = sorted(i for i in rd("DEV310_ids.txt") if T[i].get("stratum") == "face") + rd("DEVFACE310_ids.txt"); NONFACE = sorted(i for i in rd("DEV310_ids.txt") if T[i].get("stratum") != "face"); HOLD = rd("HOLD310_ids.txt")
-HOLD_FACE = [i for i in HOLD if T[i].get("stratum") == "face"]; FRESH = rd("FRESHFACE310_ids.txt")
-PANELS = {"dev_face": ("dev", FACE), "dev_nonface": ("dev", NONFACE), "dev_all": ("dev", FACE + NONFACE), "hold_s0": ("hold", HOLD), "hold_s1": ("hold_s1", HOLD), "hold_face_s0": ("hold", HOLD_FACE), "hold_face_s1": ("hold_s1", HOLD_FACE), "fresh_s0": ("fresh", FRESH), "fresh_s1": ("fresh_s1", FRESH)}
+HOLD_FACE = [i for i in HOLD if T[i].get("stratum") == "face"]; FRESH = rd("FRESHFACE310_ids.txt"); EDGEDEV = rd("EDGEDEV310_ids.txt"); EDGEFRESH = rd("EDGEFRESH310_ids.txt")
+PANELS = {"dev_face": ("dev", FACE), "dev_nonface": ("dev", NONFACE), "dev_all": ("dev", FACE + NONFACE), "hold_s0": ("hold", HOLD), "hold_s1": ("hold_s1", HOLD), "hold_face_s0": ("hold", HOLD_FACE), "hold_face_s1": ("hold_s1", HOLD_FACE), "fresh_s0": ("fresh", FRESH), "fresh_s1": ("fresh_s1", FRESH), "edge_dev": ("edge_dev", EDGEDEV), "edge_fresh": ("edge_fresh", EDGEFRESH)}
 
 
 def mcnemar(w, l):
