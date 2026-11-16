@@ -1,0 +1,37 @@
+% Phase 3.10 five-page paper. Build: latexmk -pdf main.tex (from this directory). Numbers come from results/phase_3_10/analysis/summary310.json
+% (scripts/v310/anal310.py); the results figure from scripts/v310/figs310.py.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[top=0.75in,bottom=1in,left=0.7in,right=0.7in,columnsep=0.25in]{geometry}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,xcolor,tikz}
+\usetikzlibrary{positioning,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.2ex plus 0.4ex}{0.7ex}
+\titlespacing*{\subsection}{0pt}{0.9ex plus 0.3ex}{0.4ex}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+
+\title{\Large\bfseries Object Manipulates Object: Opportunistic Manipulation\\with Held Object via Hierarchical World Model}
+\author{Anonymous Authors}
+\date{}
+
+\begin{document}
+\maketitle
+\input{abstract}
+\input{intro}
+\input{related}
+\input{method}
+\input{fig_method}
+\input{setup}
+\input{results}
+\input{conclusion}
+{\small
+\bibliographystyle{unsrtnat}
+\bibliography{refs}}
+\end{document}
