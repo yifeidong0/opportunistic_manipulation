@@ -9,7 +9,8 @@ D = Path("docs/cross_effector_wm_3_10"); A = Path("results/phase_3_10/analysis")
 S = json.loads((A / "summary310.json").read_text()); G = json.loads(Path("results/phase_3_10/audit/geom_audit310.json").read_text())
 UPD = json.loads((D / "UPDATES_310.json").read_text()); VID = json.loads((OUT / "videos.json").read_text()) if (OUT / "videos.json").exists() else []
 NAMES = dict(anchor310=("Anchor", "Phase 3.9 controller, unchanged", "anchor"), flat310=("Flat", "anchor without the macro model", "flat"), ours310_ft=("Adapted macro model", "fine-tuned on CF310, physical loss only", "ft"),
-             ours310=("Ours", "fine-tuned on CF310 with ranking consistency", "ours"), mpc310=("MPC only", "anchor without the route layer (ablation added after Gate B)", "mpc"), oracle310=("Simulator oracle", "privileged: ranks the same pool by simulated outcomes", "oracle"))
+             ours310=("Ours", "fine-tuned on CF310 with ranking consistency", "ours"), mpc310=("MPC only", "anchor without the route layer (ablation added after Gate B)", "mpc"), oracle310=("Simulator oracle", "privileged: ranks the same pool by simulated outcomes", "oracle"),
+             anchor310_k4=("Anchor, top-4 shortlist", "post-hoc development arm: macro-model shortlist widened from 2 to 4 routes", "anchor"))
 ORDER = ["anchor310", "mpc310", "flat310", "ours310_ft", "ours310", "oracle310"]
 e = html.escape
 

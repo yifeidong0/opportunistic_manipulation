@@ -16,6 +16,10 @@ VD=results/phase_3_10/videos/cmp310 bash scripts/v310/mkvid310.sh stack
 scripts/guard/launch.sh q310_mosx 1G -- python scripts/guard/queue.py jobs/q310_mosx.txt --parallel 6 --min-free-gb 14
 # then the 3 x 3 mosaic of the frozen configuration (anchor310), >= 30 min:
 MOSAIC_S=1800 bash scripts/v310/mkvid310.sh plan mosaic mos310 anchor310 dev dev_s1 dev_s2 dev_s3 smoke spare hold hold_s1
+# RUNNING 22:24: 2 x 3 overview (6 slots, 219 s), then VD=results/phase_3_10/videos/ov310 bash scripts/v310/mkvid310.sh stack
+scripts/guard/launch.sh q310_ovvid 1G -- python scripts/guard/queue.py jobs/p36v_ov310.txt --parallel 1 --min-free-gb 14
+# QUEUED 22:28 (starts when q310_cmpvid ends): post-hoc development arm anchor310_k4 (top-4 shortlist, RESULTS §11), 102 face trials
+scripts/guard/launch.sh q310_k4 1G -- python scripts/guard/queue.py jobs/q310_k4.txt --parallel 4 --min-free-gb 14
 ```
 Finished: CF310 (results/phase_3_10/data/cf310, 295 roots), P310 play (results/phase_3_10/play/P310, 8 contexts), models results/phase_3_10/models/l2_310_{ft,rank}_s0 (+ diagnostics l2_310_ft_{f25,f50}_s0, l2_310_ft_s1), Gate B results/phase_3_10/analysis/gateB310*.json, coverage cover310.json, documentaries results/phase_3_10/videos/play.
 Delete `jobs/<file>.done` before relaunching a queue (queue.py's .done can list killed jobs as done; outputs on disk are the truth).
