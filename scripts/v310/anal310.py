@@ -116,6 +116,11 @@ def main():
     if gb.exists():
         out["gateB"] = json.loads(gb.read_text())
         out["gateB_paired"] = gateb_paired(out["gateB"]["models"])
+    for k, f in (("gateB_diag_val", "gateB310_diag_val.json"), ("gateB_diag_train", "gateB310_diag_train.json"), ("cover310", "cover310.json")):
+        if (OUT.parent / f).exists():
+            out[k] = json.loads((OUT.parent / f).read_text())
+            for v in out[k].get("models", {}).values():
+                v.pop("regret_list", None)
     import time
     out["updated"] = time.strftime("%Y-%m-%d %H:%M"); OUT.parent.mkdir(parents=True, exist_ok=True); tmp = OUT.with_suffix(".tmp"); tmp.write_text(json.dumps(out, indent=1)); os.replace(tmp, OUT)
     for pn, d in out["panels"].items():

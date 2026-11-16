@@ -9,8 +9,8 @@ D = Path("docs/cross_effector_wm_3_10"); A = Path("results/phase_3_10/analysis")
 S = json.loads((A / "summary310.json").read_text()); G = json.loads(Path("results/phase_3_10/audit/geom_audit310.json").read_text())
 UPD = json.loads((D / "UPDATES_310.json").read_text()); VID = json.loads((OUT / "videos.json").read_text()) if (OUT / "videos.json").exists() else []
 NAMES = dict(anchor310=("Anchor", "Phase 3.9 controller, unchanged", "anchor"), flat310=("Flat", "anchor without the macro model", "flat"), ours310_ft=("Adapted macro model", "fine-tuned on CF310, physical loss only", "ft"),
-             ours310=("Ours", "fine-tuned on CF310 with ranking consistency", "ours"), oracle310=("Simulator oracle", "privileged: ranks the same pool by simulated outcomes", "oracle"))
-ORDER = ["anchor310", "flat310", "ours310_ft", "ours310", "oracle310"]
+             ours310=("Ours", "fine-tuned on CF310 with ranking consistency", "ours"), mpc310=("MPC only", "anchor without the route layer (ablation added after Gate B)", "mpc"), oracle310=("Simulator oracle", "privileged: ranks the same pool by simulated outcomes", "oracle"))
+ORDER = ["anchor310", "mpc310", "flat310", "ours310_ft", "ours310", "oracle310"]
 e = html.escape
 
 
@@ -88,7 +88,25 @@ def main():
         if gp:
             gb_html += '<p class="figcap">Measured best = lowest measured goal error in tolerance units (+30 for a lost, unsafe, timed-out or no-contact endpoint) among candidates executed from the same saved state; regret = measured score of the model\'s first choice minus the best. Paired over the same groups, change in regret against the anchor\'s model (95 % bootstrap interval, sign-flip p): ' + "; ".join(
                 f'{e(GB_NAMES.get(k, k))} {v["mean_diff"]:+.1f} ({v["ci95"][0]:+.1f} to {v["ci95"][1]:+.1f}, p = {v["p_signflip"]:.2f})' for k, v in gp.items()) + '. Neither fine-tuned model passes the pre-registered gate (lower regret and higher top-2 recall).</p>'
+    dv, dt = S.get("gateB_diag_val"), S.get("gateB_diag_train")
+    if dv and dt:
+        rows_d = [("38b_all_s0", "Anchor's macro model"), ("310_ft_s0", "Fine-tuned, physical loss, all roots"), ("310_ft_s1", "… second seed"), ("310_ft_f50_s0", "… half of the roots"), ("310_ft_f25_s0", "… a quarter of the roots"), ("310_rank_s0", "Fine-tuned + ranking loss")]
+        cell = lambda D_, k: (f'<td class="r">{D_["models"][k]["regret"]:.1f}</td><td class="r">{100 * D_["models"][k]["top2"]:.0f} %</td>' if k in D_["models"] else '<td class="r">–</td><td class="r">–</td>')
+        gb_html += ('<h3>Why the gate fails: fitted, not transferred</h3><div class="tw"><table><thead><tr><th>Macro model</th><th class="r">Held-out regret</th><th class="r">Held-out top-2</th><th class="r">Training regret</th><th class="r">Training top-2</th></tr></thead><tbody>'
+                    + "".join(f'<tr><td>{e(n)}</td>{cell(dv, k)}{cell(dt, k)}</tr>' for k, n in rows_d) + '</tbody></table></div>'
+                    f'<p class="figcap">Training groups: {dt["models"]["38b_all_s0"]["n_groups"]} same-state groups of the roots used for fine-tuning; held-out: {dv["models"]["38b_all_s0"]["n_groups"]} groups of the 20 % of roots never trained on. Fine-tuning makes the macro model rank the candidates of its training scenes well, but held-out regret does not move with the amount of data (a quarter, half, all roots) beyond the spread between two seeds.</p>')
+    cv = S.get("cover310")
+    cov_html = ""
+    if cv:
+        lab = dict(face="Support-face change", reorientation="Yaw reorientation", repose="Repose (position + yaw)", reposition="Reposition")
+        cov_html = ('<h3>How often does the pool contain a finishing candidate?</h3><div class="tw"><table><thead><tr><th>Goal type</th><th class="r">At the start state</th><th class="r">Any explored state</th><th class="r">Explored trees reaching tolerance</th></tr></thead><tbody>'
+                    + "".join(f'<tr><td>{e(lab[k])}</td><td class="r">{cv["groups"][k + ":depth0"]["any_within_tol"]} / {cv["groups"][k + ":depth0"]["n_groups"]}</td><td class="r">{cv["groups"][k + ":all"]["any_within_tol"]} / {cv["groups"][k + ":all"]["n_groups"]}</td><td class="r">{cv["roots"][k]["tree_reaches_tol"]} / {cv["roots"][k]["n_roots"]}</td></tr>' for k in ("face", "reorientation", "repose", "reposition") if k in cv["roots"])
+                    + '</tbody></table></div><p class="figcap">A group counts when at least one executed candidate of the deployed route pool ends within the goal tolerance (measured settled pose, no failure endpoint): perfect ranking of that pool could then finish the task in one route. At a face-change start state this is almost never the case, which is consistent with the privileged same-pool oracle not beating the anchor. Trees are a partial search (six decisions, next state half the time the measured-best child), so their column is a lower bound on what routes plus MPC can reach.</p>')
+    gb_html += cov_html
     rt = cf.get("retest_pairs", 0)
+    _cv = (S.get("cover310") or {}).get("groups", {}).get("face:depth0"); cvf = f'{_cv["any_within_tol"]} of {_cv["n_groups"]}' if _cv else "(pending)"
+    _o = S["contrasts"].get("dev_face:oracle310"); orc = f'{_o["b_only"]} wins and {_o["a_only"]} losses against the anchor on {_o["n"]} paired face-change trials' if _o else "no result yet"
+    _f = S["contrasts"].get("dev_face:flat310"); flc = f'loses {_f["a_only"]} and wins {_f["b_only"]} of {_f["n"]} paired face-change trials (exact McNemar p = {_f["p"]:.3f})' if _f else "is pending"
     upd = "".join(f'<li><time>{e(u["t"])}</time><span>{e(u["text"])}</span></li>' for u in reversed(UPD))
     running = any(s["status"] != "FINAL" for p in S["panels"].values() for s in p.values()) or cf.get("roots", 0) < cf.get("expected", 1)
     doc = f'''<title>Object Manipulates Object</title>
@@ -97,10 +115,10 @@ def main():
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* layout: one reading column (68ch) inside a wider figure column (1080px); paper-like hierarchy, data in a mono utility face */
-:root {{ --bg:#f4f5f3; --surface:#ffffff; --ink:#15191d; --muted:#59626b; --rule:#d7dbdf; --accent:#0d6b72; --anchor:#5a6a86; --flat:#a3782a; --ft:#3f8f6b; --ours:#0d6b72; --oracle:#7a4fa0; --warn:#b4472a; --chip:#e6eeee;
+:root {{ --bg:#f4f5f3; --surface:#ffffff; --ink:#15191d; --muted:#59626b; --rule:#d7dbdf; --accent:#0d6b72; --anchor:#5a6a86; --flat:#a3782a; --ft:#3f8f6b; --ours:#0d6b72; --oracle:#7a4fa0; --mpc:#8a6f5c; --warn:#b4472a; --chip:#e6eeee;
   --display:"Newsreader", Georgia, "Times New Roman", serif; --body:"Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif; --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }}
-@media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ --bg:#0f1215; --surface:#161a1e; --ink:#e6e9ec; --muted:#9aa3ad; --rule:#2a3036; --accent:#4fb6bc; --anchor:#94a4c0; --flat:#d6ab5c; --ft:#6cc19a; --ours:#4fb6bc; --oracle:#b99cd8; --warn:#e27b60; --chip:#1d2a2c; color-scheme:dark; }} }}
-:root[data-theme="dark"] {{ --bg:#0f1215; --surface:#161a1e; --ink:#e6e9ec; --muted:#9aa3ad; --rule:#2a3036; --accent:#4fb6bc; --anchor:#94a4c0; --flat:#d6ab5c; --ft:#6cc19a; --ours:#4fb6bc; --oracle:#b99cd8; --warn:#e27b60; --chip:#1d2a2c; color-scheme:dark; }}
+@media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ --bg:#0f1215; --surface:#161a1e; --ink:#e6e9ec; --muted:#9aa3ad; --rule:#2a3036; --accent:#4fb6bc; --anchor:#94a4c0; --flat:#d6ab5c; --ft:#6cc19a; --ours:#4fb6bc; --oracle:#b99cd8; --mpc:#c7a68e; --warn:#e27b60; --chip:#1d2a2c; color-scheme:dark; }} }}
+:root[data-theme="dark"] {{ --bg:#0f1215; --surface:#161a1e; --ink:#e6e9ec; --muted:#9aa3ad; --rule:#2a3036; --accent:#4fb6bc; --anchor:#94a4c0; --flat:#d6ab5c; --ft:#6cc19a; --ours:#4fb6bc; --oracle:#b99cd8; --mpc:#c7a68e; --warn:#e27b60; --chip:#1d2a2c; color-scheme:dark; }}
 body {{ background:var(--bg); color:var(--ink); font:16px/1.6 var(--body); padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:32px 64px; }}
 main {{ max-width:1080px; margin:0 auto; display:grid; gap:44px; }}
 section {{ display:grid; gap:14px; min-width:0; }}
@@ -121,13 +139,13 @@ th, td {{ padding:8px 12px; border-bottom:1px solid var(--rule); text-align:left
 th {{ font:600 .74rem/1.2 var(--mono); letter-spacing:.05em; text-transform:uppercase; color:var(--muted); background:var(--bg); }}
 td.r, th.r {{ text-align:right; white-space:nowrap; }} tr:last-child td {{ border-bottom:0; }} tr.muted td {{ color:var(--muted); }}
 .sw {{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:8px; background:var(--anchor); }}
-tr.flat .sw {{ background:var(--flat); }} tr.ours .sw {{ background:var(--ours); }} tr.ft .sw {{ background:var(--ft); }} tr.oracle .sw {{ background:repeating-linear-gradient(45deg, var(--oracle) 0 3px, transparent 3px 5px); border:1px solid var(--oracle); }}
+tr.flat .sw {{ background:var(--flat); }} tr.ours .sw {{ background:var(--ours); }} tr.ft .sw {{ background:var(--ft); }} tr.mpc .sw {{ background:var(--mpc); }} tr.oracle .sw {{ background:repeating-linear-gradient(45deg, var(--oracle) 0 3px, transparent 3px 5px); border:1px solid var(--oracle); }}
 figure {{ margin:0; display:grid; gap:8px; min-width:0; }} figcaption, .figcap {{ font-size:.9rem; color:var(--muted); max-width:80ch; }} figcaption b {{ color:var(--ink); }}
 svg {{ width:100%; height:auto; max-width:100%; }} .chart svg {{ max-width:720px; }}
 .grid {{ stroke:var(--rule); stroke-width:1; }} .tick {{ fill:var(--muted); font:11px var(--mono); text-anchor:middle; }} .lab {{ fill:var(--ink); font:13px var(--body); }} .val {{ fill:var(--ink); font:12px var(--mono); }}
-.bar.anchor {{ fill:var(--anchor); }} .bar.flat {{ fill:var(--flat); }} .bar.ft {{ fill:var(--ft); }} .bar.ours {{ fill:var(--ours); }} .bar.oracle {{ fill:var(--oracle); opacity:.7; }}
+.bar.anchor {{ fill:var(--anchor); }} .bar.flat {{ fill:var(--flat); }} .bar.ft {{ fill:var(--ft); }} .bar.mpc {{ fill:var(--mpc); }} .bar.ours {{ fill:var(--ours); }} .bar.oracle {{ fill:var(--oracle); opacity:.7; }}
 .box {{ fill:var(--surface); stroke:var(--rule); stroke-width:1.2; }} .box.hl {{ stroke:var(--accent); stroke-width:2; }} .bt {{ fill:var(--ink); font:600 14px var(--body); text-anchor:middle; }} .bs {{ fill:var(--muted); font:12px var(--body); text-anchor:middle; }}
-.bl {{ fill:var(--ink); font:12.5px var(--body); }} .k {{ font-weight:600; }} .k.anchor {{ fill:var(--anchor); }} .k.flat {{ fill:var(--flat); }} .k.ours {{ fill:var(--ours); }} .k.oracle {{ fill:var(--oracle); }}
+.bl {{ fill:var(--ink); font:12.5px var(--body); }} .k {{ font-weight:600; }} .k.anchor {{ fill:var(--anchor); }} .k.flat {{ fill:var(--flat); }} .k.mpc {{ fill:var(--mpc); }} .k.ours {{ fill:var(--ours); }} .k.oracle {{ fill:var(--oracle); }}
 .arr {{ fill:none; stroke:var(--muted); stroke-width:1.4; }} .ahead {{ fill:var(--muted); }}
 .cards {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; }}
 .card {{ background:var(--surface); border:1px solid var(--rule); border-radius:6px; padding:14px 16px; display:grid; gap:4px; min-width:0; }}
@@ -147,13 +165,14 @@ code {{ font:.85rem var(--mono); }} a {{ color:var(--accent); }}
 
 <section><h2>Summary</h2><div class="tldr">
 <p>A robot holds one object rigidly and uses it to push, pivot or re-pose another object on a table, optionally against a low fixture. The controller is a short-horizon model-predictive controller with a tick-level world model, plus a route step that proposes contact primitives (table pivot, fixture seat and pivot, poke, slide) and ranks them with a geometry-conditioned macro model. Earlier phases showed that ranking the same candidate pool by simulated outcomes solves more support-face changes than the learned ranking; this phase re-measures that gap with the corrected object geometry and tests whether adapting the macro model on simulator-labelled candidate sets narrows it.</p>
-<p><b>Status.</b> Corrected physical contracts are verified (Gate A). Development runs and counterfactual data collection are in progress; the numbers below are partial and are updated as records arrive. Holdout results do not exist yet.</p>
+<p><b>Findings so far.</b> (1) Fine-tuning the macro model on 14,296 simulator-labelled candidates from 295 training scenes does not improve its ranking on held-out scenes (offline gate not met); it fits the training scenes instead. (2) The candidate pool, rather than its ranking, appears to be the limit: at a face-change start state, at least one pool candidate reaches the goal in only {cvf} counterfactual groups, and ranking the pool by simulated outcomes (privileged oracle) has so far {orc}. (3) The macro-model shortlist does matter: removing it {flc}. Closed-loop numbers are partial; the holdout has not been run.</p>
 </div></section>
 
 <section><h2>Method at a glance</h2>{method_svg()}
 <div class="tw"><table><thead><tr><th>Arm</th><th>What it observes</th><th>How the route step ranks candidates</th><th>Privileged?</th></tr></thead><tbody>
 <tr class="anchor"><td><span class="sw"></span>Anchor</td><td>simulator state of object, tool and fixture; nominal mass and friction</td><td>macro model L2 scores depth-2 primitive sequences; the top 2 are re-scored by L1 closed-loop imagination; an uncertainty gate decides whether the route replaces the MPC action</td><td>no</td></tr>
 <tr class="flat"><td><span class="sw"></span>Flat</td><td>same</td><td>L1 closed-loop imagination on every candidate; no macro model, no uncertainty gate</td><td>no</td></tr>
+<tr class="mpc"><td><span class="sw"></span>MPC only</td><td>same</td><td>no route step: the anchor's short-horizon MPC with the tick model only (ablation added after the offline gate)</td><td>no</td></tr>
 <tr class="ft"><td><span class="sw"></span>Adapted macro model</td><td>same</td><td>as the anchor, with L2 fine-tuned on counterfactual candidate sets under corrected geometry (physical loss only)</td><td>no</td></tr>
 <tr class="ours"><td><span class="sw"></span>Ours</td><td>same</td><td>as the adapted model, with an added ranking-consistency loss: predicted settled poses must order same-state candidates like the measured ones</td><td>no</td></tr>
 <tr class="oracle"><td><span class="sw"></span>Simulator oracle</td><td>same, plus the simulator itself</td><td>executes every candidate of the same pool from the saved state and picks the measured best (one sample per candidate)</td><td>yes (diagnostic)</td></tr>

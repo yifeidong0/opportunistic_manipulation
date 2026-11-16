@@ -16,6 +16,11 @@
    "v": 3,
    "t": "2026-11-16 16:00",
    "note": "CF310 final, Gate B not met, paired intervals"
+  },
+  {
+   "v": 4,
+   "t": "2026-11-16 16:20",
+   "note": "Gate B diagnostics, route-pool coverage, MPC-only ablation registered"
   }
  ]
 }

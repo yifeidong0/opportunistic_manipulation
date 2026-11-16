@@ -1,6 +1,6 @@
 # Phase 3.10 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-16 15:58 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED. Physics: every Phase 3.10 number uses convex-decomposition collision (OPLAY_OBJ_COLLISION=decomp, asserted by scripts/v310/eval310.py); no Phase 3.9 hull-physics number is pooled with them.
+Updated: 2026-11-16 16:14 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED. Physics: every Phase 3.10 number uses convex-decomposition collision (OPLAY_OBJ_COLLISION=decomp, asserted by scripts/v310/eval310.py); no Phase 3.9 hull-physics number is pooled with them.
 
 ## 0. Pre-registration (written 13:29, before any development result of a Phase 3.10 controller)
 - **Panels.** DEV310 (108 trials, 3 per cell of the 36-cell generator, salt ':310') + DEVFACE310 (71 support-face-change trials, salt ':310face'): development; the primary development stratum is the 102 face-change trials of both. HOLD310 (177 trials, 5 per cell): untouched until Gate D, evaluated once. SMOKE310 (36) and SPARE310 (27): smoke and videos only. TRAIN310 (295, training objects and tools only): counterfactual training roots, never evaluated.
@@ -55,4 +55,27 @@ Validation: the CF310 groups of the 20 % of training roots held out by sha256(tr
 | fine-tuned on CF310, physical loss only (310_ft_s0) | 15.1 / 5.6 | 0.26 | 0.47 | 0.36 |
 | fine-tuned on CF310 + ranking loss (310_rank_s0) | 15.9 / 7.4 | 0.25 | 0.46 | 0.37 |
 
-Paired over the same 176 groups (regret difference vs the anchor's model; 10,000 bootstrap resamples of groups; two-sided sign-flip test): 310_ft_s0 −1.4 (95 % interval −4.6 to +1.6, p = 0.38; better in 50 groups, worse in 50, tied in 76); 310_rank_s0 −0.7 (−4.6 to +3.3, p = 0.73; 54 / 56 / 66). Gate B requires lower regret **and** higher top-2 recall; both fine-tuned models have lower mean regret within noise and slightly lower top-2 recall, so the gate is not met. Training: 30 epochs from 38b_all_s0 on 12,431 training rows (1865 validation rows; 257 of the 295 roots contributed at least one group), ft 46 s and rank 245 s on GPU; the ranking loss fell from 0.91 to 0.47 on training pairs without a validation gain. Per the pre-registration the closed-loop arms ours310 and ours310_ft still run (Gate C), and the result is reported as not promoted offline. Diagnostics queued (results/phase_3_10/analysis/gateB310_diag_*.json): the same metrics on training groups (under- vs over-fitting), quarter- and half-data fine-tunes (does more counterfactual data help at all?) and a second seed (seed variance).
+Paired over the same 176 groups (regret difference vs the anchor's model; 10,000 bootstrap resamples of groups; two-sided sign-flip test): 310_ft_s0 −1.4 (95 % interval −4.6 to +1.6, p = 0.38; better in 50 groups, worse in 50, tied in 76); 310_rank_s0 −0.7 (−4.6 to +3.3, p = 0.73; 54 / 56 / 66). Gate B requires lower regret **and** higher top-2 recall; both fine-tuned models have lower mean regret within noise and slightly lower top-2 recall, so the gate is not met. Training: 30 epochs from 38b_all_s0 on 12,431 training rows (1865 validation rows; 257 of the 295 roots contributed at least one group), ft 46 s and rank 245 s on GPU; the ranking loss fell from 0.91 to 0.47 on training pairs without a validation gain. Per the pre-registration the closed-loop arms ours310 and ours310_ft still run (Gate C), and the result is reported as not promoted offline. 
+
+**Why Gate B fails — diagnostics (FINAL, 16:11; results/phase_3_10/analysis/gateB310_diag_{val,train}.json).**
+| macro model | held-out groups (176): regret / top-2 recall | training groups (1108): regret / top-2 recall / Spearman ρ |
+|---|---|---|
+| anchor's model 38b_all_s0 | 16.6 / 0.48 | 19.4 / 0.41 / 0.34 |
+| physical loss, all training roots (310_ft_s0) | 15.1 / 0.47 | 13.7 / 0.50 / 0.50 |
+| … second seed (310_ft_s1) | 15.8 / 0.46 | — |
+| … half of the training roots (310_ft_f50_s0) | 14.2 / 0.45 | — |
+| … a quarter of the training roots (310_ft_f25_s0) | 14.7 / 0.51 | — |
+| + ranking loss (310_rank_s0) | 15.9 / 0.46 | 9.3 / 0.61 / 0.65 |
+
+Reading: the fine-tuned models learn to rank candidates on the start states they were trained on (the ranking-loss model halves the anchor model's training-group regret and doubles its Spearman correlation) but this does not transfer to held-out start states, and held-out regret does not improve from a quarter to all of the training roots (14.7, 14.2, 15.1; the two seeds of the full-data model differ by 0.7). The counterfactual data as collected (≈ 200 training roots, ≈ 8 candidates per state, single-sample labels) supports memorising per-scene outcomes, not a ranking that generalises across scenes; more data of the same kind is unlikely to change that.
+
+## 5. Route-pool coverage (offline, CF310 measured outcomes; FINAL, 16:08; scripts/v310/cover310.py → results/phase_3_10/analysis/cover310.json)
+For every same-state group the question is whether **any** executed candidate of the deployed route pool ends within the goal tolerance (settled pose; rotation within tol_deg when scored, planar position within tol_m when scored, no failure endpoint), i.e. whether perfect ranking of that pool could finish the task in one route.
+| goal type of the training root | groups at the root state: any candidate within tolerance | all explored groups: any within tolerance | roots whose explored tree (6 decisions) reaches tolerance anywhere |
+|---|---|---|---|
+| support-face change | 3 / 85 | 49 / 489 | 19 / 86 |
+| yaw reorientation | 2 / 42 | 64 / 246 | 25 / 42 |
+| repose (position + yaw) | 3 / 38 | 38 / 202 | 22 / 38 |
+| reposition | 21 / 90 | 192 / 529 | 71 / 91 |
+
+At a face-change start state the measured-best route improves the goal cost at all in 43 of 85 groups and reaches tolerance in 3. The measured-best candidate is a slide in 200 of 489 face groups, a tabletop pivot in 164, a poke in 97, a seat in 17 and a hand pivot in 11. Closed-loop route use is low: anchor310 executes a route at 73 of 659 route decisions (11 %), oracle310 at 156 of 527 (30 %) and flat310 at 193 of 660 (29 %); the short-horizon MPC actions between route decisions do most of the work. Limits of this bound: the explored trees are a partial search (≤ 6 decisions, next node half the time the measured-best child), and closed-loop episodes are longer and interleave MPC actions, so tree reachability is a lower bound on what routes plus MPC can reach. It does bound single-decision ranking: with ≈ 9 candidates per face-change start state, choosing the best one rarely finishes the face change, which is consistent with the privileged same-pool oracle not beating the anchor (§2).
