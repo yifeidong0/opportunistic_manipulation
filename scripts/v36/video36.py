@@ -146,8 +146,9 @@ class Episode36:
         lg_ = r.get("log", {}); eRl, epl = lg_.get("eR"), lg_.get("ep")
         if eRl is not None and epl is not None and k < len(eRl):
             # remaining goal error at this tick (logged by the evaluator; only the scored quantities), added 2026-11-16 for the sidebar standard
-            er = ([f"rot err {float(eRl[k]):.0f}°"] if t["family"] != "reposition" else []) + ([f"pos err {100 * float(epl[k]):.1f} cm"] if t["family"] != "reorientation" else [])
-            lines.insert(2, ("remaining: " + " · ".join(er), (255, 225, 130), f2))
+            er = ([f"{float(eRl[k]):.0f}°"] if t["family"] != "reposition" else []) + ([f"{100 * float(epl[k]):.1f} cm"] if t["family"] != "reorientation" else [])
+            # compact form (fits the sidebar): rotation error in deg and planar position error in cm, scored quantities only
+            lines.insert(2, ("remaining err " + " · ".join(er), (255, 225, 130), f2))
         if r.get("cond"):
             lines.append((f"condition: {COND.get(r['cond'], r['cond'])}", (255, 205, 120), f2))
         if r.get("object_collision") == "decomp":                                          # simulated object geometry (records before 2026-11-14: one convex hull)
