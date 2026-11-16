@@ -230,7 +230,7 @@ code {{ font:.85rem var(--mono); }} a {{ color:var(--accent); }}
 <h3>World model versus simulator</h3>{videos("wm", "The world-model comparison video is rendering.")}
 </section>
 
-<section><h2>Holdout</h2><p class="pending">HOLD310 (177 trials) stays untouched until the development gate is decided; it is then evaluated once with two seeds.</p></section>
+<section><h2>Holdout</h2><p class="pending">HOLD310: 177 fresh trials of the same objects and tools, evaluated once. The arms were fixed before the development comparison (anchor and ours with seeds 0 and 1, MPC only with seed 0, the simulator oracle on the 59 face-change trials); their runs are queued behind the development runs and their results are not read before the development gate is recorded.</p></section>
 
 {('<section><h2>More videos</h2>' + videos("other") + '</section>') if any(v.get("section") == "other" for v in VID) else ""}
 
