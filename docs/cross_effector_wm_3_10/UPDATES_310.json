@@ -1,6 +1,22 @@
 [
- {"t": "2026-11-16 13:00", "text": "Execution of the Phase 3.10 plan started (Claude Code); minimum active window to 01:00."},
- {"t": "2026-11-16 13:27", "text": "Gate A finished: every benchmark object collides as convex pieces; a PhysX raycast probe confirms reachable cavities on 24 objects; one multi-body scan excluded. Restoring a saved state is exact for measured quantities, but same-state rollouts are history dependent (14 of 64 candidate outcomes change by more than 10 units)."},
- {"t": "2026-11-16 13:29", "text": "Pre-registration committed before any development result: primary contrast, non-inferiority margin for object loss, one-shot holdout."},
- {"t": "2026-11-16 13:33", "text": "Development baselines (anchor, flat, privileged oracle) and counterfactual collection (CF310) running; 10 simulation workers from 13:40."}
+ {
+  "t": "2026-11-16 13:00",
+  "text": "Execution of the Phase 3.10 plan started (Claude Code); minimum active window to 01:00."
+ },
+ {
+  "t": "2026-11-16 13:27",
+  "text": "Gate A finished: every benchmark object collides as convex pieces; a PhysX raycast probe confirms reachable cavities on 24 objects; one multi-body scan excluded. Restoring a saved state is exact for measured quantities, but same-state rollouts are history dependent (14 of 64 candidate outcomes change by more than 10 units)."
+ },
+ {
+  "t": "2026-11-16 13:29",
+  "text": "Pre-registration committed before any development result: primary contrast, non-inferiority margin for object loss, one-shot holdout."
+ },
+ {
+  "t": "2026-11-16 13:33",
+  "text": "Development baselines (anchor, flat, privileged oracle) and counterfactual collection (CF310) running; 10 simulation workers from 13:40."
+ },
+ {
+  "t": "2026-11-16 14:29",
+  "text": "Counterfactual collection at 154 of 295 training roots (824 same-state groups); re-executing a candidate from the same saved state changes its outcome by more than 10 units in 3 % of 1,420 retests. Development face-change records so far (partial): anchor 5/19, flat 2/17, oracle 6/14."
+ }
 ]

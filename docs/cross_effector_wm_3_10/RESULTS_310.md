@@ -1,6 +1,6 @@
 # Phase 3.10 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-16 13:29 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED. Physics: every Phase 3.10 number uses convex-decomposition collision (OPLAY_OBJ_COLLISION=decomp, asserted by scripts/v310/eval310.py); no Phase 3.9 hull-physics number is pooled with them.
+Updated: 2026-11-16 14:31 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED. Physics: every Phase 3.10 number uses convex-decomposition collision (OPLAY_OBJ_COLLISION=decomp, asserted by scripts/v310/eval310.py); no Phase 3.9 hull-physics number is pooled with them.
 
 ## 0. Pre-registration (written 13:29, before any development result of a Phase 3.10 controller)
 - **Panels.** DEV310 (108 trials, 3 per cell of the 36-cell generator, salt ':310') + DEVFACE310 (71 support-face-change trials, salt ':310face'): development; the primary development stratum is the 102 face-change trials of both. HOLD310 (177 trials, 5 per cell): untouched until Gate D, evaluated once. SMOKE310 (36) and SPARE310 (27): smoke and videos only. TRAIN310 (295, training objects and tools only): counterfactual training roots, never evaluated.
@@ -24,3 +24,15 @@ The table is a 2 m × 2 m box (top at z = 0) under the whole workspace; an objec
 | shadow audit (every route pool executed and restored inside a closed-loop run) | perturbs the rest of the run: 1 of 2 smoke trials changed outcome |
 
 Reading: the saved state does not capture all simulator/controller state that a contact-rich rollout depends on (cause not identified; contact caches, sleep counters and the controller target are excluded by the tests above). Evaluation records are reproducible, but every same-state quantity — the oracle's ranking, shadow audits and counterfactual labels — is a single sample of a history-dependent outcome. Phase 3.10 therefore reports oracle310 as a noisy single-sample oracle, measures label noise at scale (CF310 test-retest, §3), and does not use shadow-audited runs for the paired closed-loop contrasts.
+
+## 2. Development panel (PARTIAL, 14:29; scripts/v310/anal310.py → results/phase_3_10/analysis/summary310.json)
+Validity: the standing pre-registered rule (settled, no drift before contact, ≥ 1.5 tolerances from the goal: 45°, 7.5 cm) marks 5 repose trials invalid identically for every arm (start already within 7.5 cm of the goal position); counts below are over valid trials.
+| arm | face-change trials (records / 102) | settled successes / valid | object lost |
+|---|---|---|---|
+| anchor310 | 24 | 5 / 19 | 2 |
+| flat310 | 23 | 2 / 17 | 6 |
+| oracle310 (PRIVILEGED) | 19 | 6 / 14 | 4 |
+Paired so far (exact McNemar): flat310 vs anchor310 0 / 2 wins / losses on 17 common trials; oracle310 vs anchor310 3 / 0 on 14. PARTIAL — no conclusion.
+
+## 3. Counterfactual candidate sets CF310 (PARTIAL, 14:29)
+154 / 295 training roots; 824 same-state groups, 5625 executed candidates, 5026 archived states, 301,560 charged ticks; 472 candidate executions changed the support face. Next-node rule used: best child 380, uniform global reset 265, least visited 153. Test-retest at scale: 1420 candidates executed twice from the same saved state; 42 (3.0 %) changed by > 10 e38 units, 16 changed endpoint label, 19 changed the face-change label (lower than the 14 / 64 at trial start states in §1.3).

@@ -1,0 +1,26 @@
+\section{Method}
+\label{sec:method}
+BA-H\textsuperscript{2}MPC, a geometry-conditioned hierarchical world-model planner for opportunistic manipulation, couples two predictive levels with a contact-feedback executor (Fig.~\ref{fig:method}). A tick model predicts the next control interval; a macro model predicts what a complete feedback primitive produces. This section describes the planner as it is implemented in the present study and the data and training procedure that adapt its macro model to corrected object geometry.
+
+\subsection{Problem Setting}
+The robot holds an object, the \emph{tool}, rigidly at a gripper-to-tool transform $T_{GT}$ that varies across episodes but is fixed within one. It must bring a free target object on a table to a goal orientation, position, or both, optionally next to a single low fixture. The context $c$ contains the tool, target and fixture geometry, $T_{GT}$, and the nominal object mass and friction; the randomized simulated values are never observed. The state $x_t$ contains object, tool and end-effector poses and twists, joint positions, and contact descriptors. An episode succeeds when the goal is held at rest for three consecutive control ticks within $60$\,s.
+
+\subsection{Two-Level Prediction}
+The tick model $p_\theta(x_{t+1}\mid x_t,a_t,c)$ is an ensemble of geometry-conditioned networks that consume object, tool and fixture point sets with normals, relative poses and $T_{GT}$. The macro model
+\begin{equation}
+p_\phi\big(x^{\mathrm{settle}},\,\tau,\,e,\,f \mid x_t,\,u,\,c\big)
+\end{equation}
+predicts, for a primitive with parameters $u$ executed by the deployed feedback controller, the settled object pose $x^{\mathrm{settle}}$, the duration $\tau$, the endpoint type $e$ (released and settled, lost, timeout, \ldots) and contact flags $f$. Both models read geometry through point features; object and tool identities are used only for splitting and analysis.
+
+\subsection{Hierarchical Planning and Execution}
+A short-horizon model-predictive controller (MPC) is the anchor: it samples dense end-effector motions, filters them by inverse kinematics, workspace and full-tool collision checks, scores them by closed-loop tick-model imagination, and executes two ticks before replanning. Goals that combine orientation and position are staged: orientation first, then the full pose, with hysteresis. Whenever the MPC starts a new intention, a route step builds a pool of contact primitives (table pivot, fixture seat then pivot, high-edge pivot, poke, slide) with per-family quotas and kinematic checks. The macro model scores depth-two primitive sequences per ensemble member, the two best first primitives are re-scored by tick-model imagination, and the best route replaces the MPC action only if its predicted terminal error is lower by a margin and its member spread passes an uncertainty gate. A selected primitive runs closed loop for at most $8$\,s: it navigates, establishes contact, advances rotation according to measured progress, releases and settles, after which the planner replans from the observed state.
+
+\subsection{Counterfactual Candidate Sets}
+To align the macro model with the decisions it supports, we collect counterfactual candidate sets under the corrected geometry. At a training state, the route step's deployed candidate pool is built and every candidate is executed from the saved simulator state with the deployed executor; all outcomes are kept as one group. The next state is drawn from all states reached so far: the best child of the current group, a uniformly drawn earlier state, or the least-visited state. Every simulated tick, including discarded branches and settling, is charged to the collection budget, and a subset of candidates is executed twice to measure label noise.
+
+\subsection{Ranking-Consistent Macro Prediction}
+The macro model is fine-tuned on these groups with its original physical loss (per-member Gaussian negative log-likelihood of the outcome, endpoint cross-entropy and flag loss). We additionally add a ranking-consistency term. For a group with measured settled poses $\{x_i\}$ and a goal $g$, let $d_g(x)=m_R\,\angle(R,R_g)/\delta_R+m_p\,\lVert p-p_g\rVert/\delta_p$ be the normalized pose distance. For the collection goal and two hindsight goals drawn from the group's own outcomes, every pair $(i,j)$ with $d_g(x_i)<d_g(x_j)-\mu$ contributes
+\begin{equation}
+\ell_{ij} = \log\!\big(1+\exp\big((d_g(\hat x_i)-d_g(\hat x_j))/T\big)\big),
+\end{equation}
+where $\hat x$ is the predicted settled pose. The term acts only on physical predictions; no success classifier or separate score is learned.
