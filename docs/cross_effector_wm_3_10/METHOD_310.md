@@ -1,6 +1,6 @@
 # Phase 3.10 — Method as implemented (updated in place)
 
-Updated: 2026-11-16 13:45 CET. This file states what the code executes. The full research design is PLAN_310.md; components of the plan that are not implemented in this run are listed in §6 with the reason.
+Updated: 2026-11-16 13:39 CET. This file states what the code executes. The full research design is PLAN_310.md; components of the plan that are not implemented in this run are listed in §6 with the reason.
 
 ## 1. Task, embodiment and physics
 An xArm7 (ManiSkill3 / SAPIEN 3, physx_cpu, 10 Hz control, 500 Hz simulation) holds one of 20 YCB objects rigidly at a gripper–tool transform T_GT (stiff six-DOF drive; no slip by construction) and uses it to push, pivot or re-pose a free target object on a table, with no fixture or one fixture box 2–10 mm tall. Goals: reorientation (yaw or support-face change; 30° tolerance), reposition (3 cm), repose (both). Success = goal held at rest for three consecutive ticks after first contact, within 600 ticks (60 s). **Corrected geometry (new in 3.10):** the target object collides as its convex decomposition (objdecomp.py; YCB: ManiSkill's decomposed collision mesh; scanned objects: CoACD) and is rendered from its textured scan; its mass is density × decomposition volume. Randomized physics per trial (Phase 3.9 ranges): density 150–1,000 kg/m³, object friction 0.35–0.90, isotropic scale 0.85–1.15, table friction 0.40–0.80, tool friction 0.40–0.90, fixture friction 0.35–0.90; controllers see the nominal object (same geometry, nominal mass and friction) only.

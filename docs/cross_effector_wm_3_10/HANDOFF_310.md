@@ -1,6 +1,6 @@
 # Phase 3.10 — Handoff (read first after a context loss or model switch)
 
-Updated: 2026-11-16 13:56 CET. Page: https://claude.ai/artifact/ELeaxndnzGYUF1U9SD28j6 (v1 13:55; rebuild `python3 scripts/v310/anal310.py && python3 scripts/v310/site310.py`, republish results/phase_3_10/artifact/index.html). Status: **running (Claude Code execution started 13:00; minimum active window to 2026-11-17 01:00).** Gate A done with one negative finding (same-state rollouts are not reproducible after restore; RESULTS §1.3). Running: development baselines (q310_dev) and counterfactual collection (q310_cf).
+Updated: 2026-11-16 13:41 CET. Page: https://claude.ai/artifact/ELeaxndnzGYUF1U9SD28j6 (v1 13:40; rebuild `python3 scripts/v310/anal310.py && python3 scripts/v310/site310.py`, republish results/phase_3_10/artifact/index.html). Status: **running (Claude Code execution started 13:00; minimum active window to 2026-11-17 01:00).** Gate A done with one negative finding (same-state rollouts are not reproducible after restore; RESULTS §1.3). Running: development baselines (q310_dev) and counterfactual collection (q310_cf).
 
 ## Read first
 PLAN_310.md (execution contract), RESULTS_310.md (§0 pre-registration, then results), METHOD_310.md (method as implemented), RUN_LOG_310.md (ledger). Phase 3.9 (hull physics) is closed: docs/cross_effector_wm_3_9/HANDOFF_39.md; its numbers are never pooled with Phase 3.10's.
