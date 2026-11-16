@@ -42,5 +42,9 @@
  {
   "t": "2026-11-16 22:18",
   "text": "Holdout read after the decision was committed. Over 177 fresh trials and two seeds, ours ties the anchor (197 vs 199 successes in 287 trial-seed pairs, sign-flip p = 0.86; face changes 26 vs 31 of 96, p = 0.23). MPC without the route step (+2 of 145) and the privileged same-pool oracle (6 / 4 on 50 face-change trials) also land within two successes of the anchor. Shadow audit of 15 anchor failures: no useful candidate in 6, useful candidate pruned from the shortlist in 6, gate in 2, execution in 1. Same-trial comparison and 3 × 3 mosaic videos are rendering."
+ },
+ {
+  "t": "2026-11-16 22:44",
+  "text": "Overnight improvement round started (user request: improve the pipeline, run to 08:00). Four single-setting variants of the anchor are screened on the 102 development face-change trials: top-4 shortlist, denser MPC sampling, more MPC proposals, larger route pool. A fresh untouched set of 120 face-change trials (FRESHFACE310) was generated before any screening result and is reserved for confirming a winner. Added: in-domain vs out-of-distribution table (no learned component gains or loses specifically on one split); comparison and overview videos re-rendered with a remaining-error line in every sidebar."
  }
 ]

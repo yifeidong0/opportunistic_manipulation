@@ -10,7 +10,11 @@ S = json.loads((A / "summary310.json").read_text()); G = json.loads(Path("result
 UPD = json.loads((D / "UPDATES_310.json").read_text()); VID = json.loads((OUT / "videos.json").read_text()) if (OUT / "videos.json").exists() else []
 NAMES = dict(anchor310=("Anchor", "Phase 3.9 controller, unchanged", "anchor"), flat310=("Flat", "anchor without the macro model", "flat"), ours310_ft=("Adapted macro model", "fine-tuned on CF310, physical loss only", "ft"),
              ours310=("Ours", "fine-tuned on CF310 with ranking consistency", "ours"), mpc310=("MPC only", "anchor without the route layer (ablation added after Gate B)", "mpc"), oracle310=("Simulator oracle", "privileged: ranks the same pool by simulated outcomes", "oracle"),
-             anchor310_k4=("Anchor, top-4 shortlist", "post-hoc development arm: macro-model shortlist widened from 2 to 4 routes", "anchor"))
+             anchor310_k4=("Top-4 shortlist", "anchor with the macro-model shortlist widened from 2 to 4 routes (post-hoc)", "post"),
+             anchor310_m48=("Denser MPC", "anchor with 48 instead of 24 MPC samples per step (post-hoc)", "post"),
+             anchor310_kx=("More MPC proposals", "anchor with 464 instead of 232 extra kinematic MPC proposals (post-hoc)", "post"),
+             anchor310_pool2=("Larger route pool", "anchor with twice the route proposals per primitive family (post-hoc)", "post"))
+POST = ["anchor310", "anchor310_k4", "anchor310_m48", "anchor310_kx", "anchor310_pool2"]
 ORDER = ["anchor310", "mpc310", "flat310", "ours310_ft", "ours310", "oracle310"]
 e = html.escape
 
@@ -24,7 +28,7 @@ def p_txt(p):
 
 
 def bars(panel, title, note, arms=None):
-    d = S["panels"].get(panel, {}); rows = [c for c in ORDER if c in d and (arms is None or c in arms)]
+    d = S["panels"].get(panel, {}); rows = [c for c in (arms or ORDER) if c in d]
     if not rows:
         return f'<p class="pending">{e(title)}: no record yet.</p>'
     W, rh, lx = 640, 34, 190; H = 24 + rh * len(rows); out = [f'<figure class="chart"><svg viewBox="0 0 {W} {H}" role="img" aria-label="{e(title)}">']
@@ -40,7 +44,7 @@ def bars(panel, title, note, arms=None):
 
 
 def table(panel, arms=None):
-    d = S["panels"].get(panel, {}); rows = [c for c in ORDER if c in d and (arms is None or c in arms)]
+    d = S["panels"].get(panel, {}); rows = [c for c in (arms or ORDER) if c in d]
     if not rows:
         return ""
     h = ['<div class="tw"><table><thead><tr><th>Method</th><th>Status</th><th class="r">Success</th><th class="r">Object lost</th><th class="r">vs anchor (wins / losses)</th><th class="r">Mean wall time</th></tr></thead><tbody>']
@@ -122,6 +126,22 @@ def fail_table():
             + f'</tbody></table></div><p class="figcap">{n} development face-change trials that the anchor failed were re-run with its choices unchanged while every route-pool candidate was also executed from the saved state at each route decision (privileged diagnosis, one sample per candidate). Useful = ends at least 20 units closer to the goal without a failure endpoint. Coverage and the shortlist explain {c.get("coverage", 0) + c.get("pruned", 0)} of {n} failures in equal parts; ranking inside the shortlist explains none. Useful candidates were rare even where they existed (1–3 of 6–21 decisions per trial).</p>')
 
 
+def split_table():
+    """In-domain (training-split object and tool) vs out-of-distribution (test-split object or tool), scripts/v310/split310.py."""
+    f = A / "split310.json"
+    if not f.exists():
+        return ""
+    Sp = json.loads(f.read_text()); h = ['<div class="tw"><table><thead><tr><th>Panel</th><th>Method</th><th class="r">In-domain success</th><th class="r">vs anchor</th><th class="r">OOD success</th><th class="r">vs anchor</th></tr></thead><tbody>']
+    for pn, d_ in Sp.items():
+        for c, row in d_["arms"].items():
+            if c not in NAMES:
+                continue
+            cell = lambda sp: (f'{row[sp]["success"]} / {row[sp]["valid"]} ({pct(row[sp]["success"], row[sp]["valid"])})', (f'{row[sp]["vs_anchor"]["b_only"]} / {row[sp]["vs_anchor"]["a_only"]}, {p_txt(row[sp]["vs_anchor"]["p"])}' if "vs_anchor" in row[sp] else "–"))
+            a_, b_ = cell("in"); x_, y_ = cell("ood")
+            h.append(f'<tr class="{NAMES[c][2]}"><td>{e(d_["label"])}</td><td><span class="sw"></span>{e(NAMES[c][0])}</td><td class="r">{a_}</td><td class="r">{b_}</td><td class="r">{x_}</td><td class="r">{y_}</td></tr>')
+    return "".join(h) + '</tbody></table></div><p class="figcap">In-domain = training-split target object and training-split held object; out-of-distribution = test-split object or tool, never in any model\'s training data (instance-level: no object category is held out). Settled successes over valid trials; vs anchor = paired trials only this arm / only the anchor solved, exact McNemar. Most arms succeed more often in-domain on face changes, but no learned component gains or loses specifically on one split.</p>'
+
+
 def gated_table():
     """Gate D: ours vs anchor over both holdout seeds, trial-clustered exact sign-flip test."""
     G_ = S.get("gateD")
@@ -188,17 +208,19 @@ def main():
     upd = "".join(f'<li><time>{e(u["t"])}</time><span>{e(u["text"])}</span></li>' for u in reversed(UPD))
     REQ = dict(dev_face=ORDER, dev_nonface=["anchor310", "ours310"], hold_s0=["anchor310", "ours310", "mpc310"], hold_s1=["anchor310", "ours310"], hold_face_s0=["oracle310"])
     running = any(S["panels"].get(p_, {}).get(c, {}).get("status") != "FINAL" for p_, cs in REQ.items() for c in cs) or cf.get("roots", 0) < cf.get("expected", 1)
-    chip = "Running · partial results" if running else ("All evaluation runs complete · videos rendering" if os.environ.get("VIDS_PENDING") else "All runs complete")
+    post_running = any(S["panels"].get("dev_face", {}).get(c, {}).get("status") != "FINAL" for c in POST[1:])
+    chip = "Running · partial results" if running else ("Pre-registered runs complete · overnight improvement round running" if post_running else ("All evaluation runs complete · videos rendering" if os.environ.get("VIDS_PENDING") else "All runs complete"))
     doc = f'''<title>Object Manipulates Object</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* layout: one reading column (68ch) inside a wider figure column (1080px); paper-like hierarchy, data in a mono utility face */
-:root {{ --bg:#f4f5f3; --surface:#ffffff; --ink:#15191d; --muted:#59626b; --rule:#d7dbdf; --accent:#0d6b72; --anchor:#5a6a86; --flat:#a3782a; --ft:#3f8f6b; --ours:#0d6b72; --oracle:#7a4fa0; --mpc:#8a6f5c; --warn:#b4472a; --chip:#e6eeee;
+:root {{ --bg:#f4f5f3; --surface:#ffffff; --ink:#15191d; --muted:#59626b; --rule:#d7dbdf; --accent:#0d6b72; --anchor:#5a6a86; --flat:#a3782a; --ft:#3f8f6b; --ours:#0d6b72; --oracle:#7a4fa0; --mpc:#8a6f5c; --post:#2f6fb0; --warn:#b4472a; --chip:#e6eeee;
   --display:"Newsreader", Georgia, "Times New Roman", serif; --body:"Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif; --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }}
-@media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ --bg:#0f1215; --surface:#161a1e; --ink:#e6e9ec; --muted:#9aa3ad; --rule:#2a3036; --accent:#4fb6bc; --anchor:#94a4c0; --flat:#d6ab5c; --ft:#6cc19a; --ours:#4fb6bc; --oracle:#b99cd8; --mpc:#c7a68e; --warn:#e27b60; --chip:#1d2a2c; color-scheme:dark; }} }}
-:root[data-theme="dark"] {{ --bg:#0f1215; --surface:#161a1e; --ink:#e6e9ec; --muted:#9aa3ad; --rule:#2a3036; --accent:#4fb6bc; --anchor:#94a4c0; --flat:#d6ab5c; --ft:#6cc19a; --ours:#4fb6bc; --oracle:#b99cd8; --mpc:#c7a68e; --warn:#e27b60; --chip:#1d2a2c; color-scheme:dark; }}
+@media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ --bg:#0f1215; --surface:#161a1e; --ink:#e6e9ec; --muted:#9aa3ad; --rule:#2a3036; --accent:#4fb6bc; --anchor:#94a4c0; --flat:#d6ab5c; --ft:#6cc19a; --ours:#4fb6bc; --oracle:#b99cd8; --mpc:#c7a68e; --post:#7fb2e5; --warn:#e27b60; --chip:#1d2a2c; color-scheme:dark; }} }}
+
+:root[data-theme="dark"] {{ --bg:#0f1215; --surface:#161a1e; --ink:#e6e9ec; --muted:#9aa3ad; --rule:#2a3036; --accent:#4fb6bc; --anchor:#94a4c0; --flat:#d6ab5c; --ft:#6cc19a; --ours:#4fb6bc; --oracle:#b99cd8; --mpc:#c7a68e; --post:#7fb2e5; --warn:#e27b60; --chip:#1d2a2c; color-scheme:dark; }}
 body {{ background:var(--bg); color:var(--ink); font:16px/1.6 var(--body); padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:32px 64px; }}
 main {{ max-width:1080px; margin:0 auto; display:grid; gap:44px; }}
 section {{ display:grid; gap:14px; min-width:0; }}
@@ -219,11 +241,11 @@ th, td {{ padding:8px 12px; border-bottom:1px solid var(--rule); text-align:left
 th {{ font:600 .74rem/1.2 var(--mono); letter-spacing:.05em; text-transform:uppercase; color:var(--muted); background:var(--bg); }}
 td.r, th.r {{ text-align:right; white-space:nowrap; }} tr:last-child td {{ border-bottom:0; }} tr.muted td {{ color:var(--muted); }}
 .sw {{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:8px; background:var(--anchor); }}
-tr.flat .sw {{ background:var(--flat); }} tr.ours .sw {{ background:var(--ours); }} tr.ft .sw {{ background:var(--ft); }} tr.mpc .sw {{ background:var(--mpc); }} tr.oracle .sw {{ background:repeating-linear-gradient(45deg, var(--oracle) 0 3px, transparent 3px 5px); border:1px solid var(--oracle); }}
+tr.flat .sw {{ background:var(--flat); }} tr.ours .sw {{ background:var(--ours); }} tr.ft .sw {{ background:var(--ft); }} tr.mpc .sw {{ background:var(--mpc); }} tr.post .sw {{ background:var(--post); }} tr.oracle .sw {{ background:repeating-linear-gradient(45deg, var(--oracle) 0 3px, transparent 3px 5px); border:1px solid var(--oracle); }}
 figure {{ margin:0; display:grid; gap:8px; min-width:0; }} figcaption, .figcap {{ font-size:.9rem; color:var(--muted); max-width:80ch; }} figcaption b {{ color:var(--ink); }}
 svg {{ width:100%; height:auto; max-width:100%; }} .chart svg {{ max-width:720px; }}
 .grid {{ stroke:var(--rule); stroke-width:1; }} .tick {{ fill:var(--muted); font:11px var(--mono); text-anchor:middle; }} .lab {{ fill:var(--ink); font:13px var(--body); }} .val {{ fill:var(--ink); font:12px var(--mono); }}
-.bar.anchor {{ fill:var(--anchor); }} .bar.flat {{ fill:var(--flat); }} .bar.ft {{ fill:var(--ft); }} .bar.mpc {{ fill:var(--mpc); }} .bar.ours {{ fill:var(--ours); }} .bar.oracle {{ fill:var(--oracle); opacity:.7; }}
+.bar.anchor {{ fill:var(--anchor); }} .bar.flat {{ fill:var(--flat); }} .bar.ft {{ fill:var(--ft); }} .bar.mpc {{ fill:var(--mpc); }} .bar.post {{ fill:var(--post); }} .bar.ours {{ fill:var(--ours); }} .bar.oracle {{ fill:var(--oracle); opacity:.7; }}
 .box {{ fill:var(--surface); stroke:var(--rule); stroke-width:1.2; }} .box.hl {{ stroke:var(--accent); stroke-width:2; }} .bt {{ fill:var(--ink); font:600 14px var(--body); text-anchor:middle; }} .bs {{ fill:var(--muted); font:12px var(--body); text-anchor:middle; }}
 .bl {{ fill:var(--ink); font:12.5px var(--body); }} .k {{ font-weight:600; }} .k.anchor {{ fill:var(--anchor); }} .k.flat {{ fill:var(--flat); }} .k.mpc {{ fill:var(--mpc); }} .k.ours {{ fill:var(--ours); }} .k.oracle {{ fill:var(--oracle); }}
 .arr {{ fill:none; stroke:var(--muted); stroke-width:1.4; }} .ahead {{ fill:var(--muted); }}
@@ -306,6 +328,14 @@ code {{ font:.85rem var(--mono); }} a {{ color:var(--accent); }}
 {table("hold_s1")}
 <p class="figcap">Holdout success rates exceed development rates because the development panel oversamples support-face changes (102 of 179 trials vs 59 of 177).</p>
 {videos("hold")}
+</section>
+
+<section><h2>In-domain vs out-of-distribution</h2>{split_table()}</section>
+
+<section><h2>Overnight improvement round (post-hoc, development)</h2>
+<div class="prose"><p>After the holdout was read, single-setting variants of the anchor are screened on the 102 development face-change trials (seed 0), each changing one lever suggested by the failure analysis: shortlist width, MPC sample density, MPC proposals, route-pool size. Two seeds of the same anchor disagree on about 15 % of trials, so only a net gain of at least five paired trials is promoted, and only to an untouched confirmation set of 120 fresh face-change trials (FRESHFACE310, generated before any screening result). Rows marked * are still running.</p></div>
+{bars("dev_face", "Screening: support-face changes, development (102 trials)", "Post-hoc variants of the anchor; not a holdout result.", arms=POST)}
+{table("dev_face", arms=POST)}
 </section>
 
 {('<section><h2>More videos</h2>' + videos("other") + '</section>') if any(v.get("section") == "other" for v in VID) else ""}
