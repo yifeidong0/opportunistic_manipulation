@@ -24,7 +24,7 @@
   "text": "Counterfactual collection finished (295 training start states, 14,296 executed route candidates). Gate B not met: fine-tuning the macro model on these candidate sets, with or without the ranking loss, leaves same-state ranking on held-out start states unchanged within noise (top-1 regret 16.6 \u2192 15.1 / 15.9, bootstrap intervals include zero; top-2 recall 0.48 \u2192 0.47 / 0.46). Both arms still run in closed loop as pre-registered. Development (partial, 48\u201350 paired face-change trials): removing the macro-model shortlist loses 11 trials and wins 2 against the anchor (p = 0.022); the privileged oracle ranking ties the anchor (6 / 6)."
  },
  {
-  "t": "2026-11-16 16:20",
+  "t": "2026-11-16 16:14",
   "text": "Why the offline gate fails: fine-tuning fits the training scenes (ranking-loss model regret 9.3 vs 19.4 on training groups) but held-out regret does not change with a quarter, half or all of the data. Offline coverage: at a face-change start state, a pool candidate that reaches the goal exists in only 3 of 85 groups. A short-horizon-MPC-only ablation (no route step) was added to the development queue to test whether the hierarchy contributes at all under corrected geometry."
  }
 ]

@@ -177,6 +177,6 @@
    "shadow": false
   },
   "grasp_policy": "opt39",
-  "desc": "Ablation added 16:15 on 2026-11-16 (after Gate B, before any ours310 development result beyond 3 trials; not part of the pre-registered primary contrast): anchor310 with the route layer switched off (route_every 1e9, so no route pool is built, ranked or executed) \u2014 the short-horizon MPC with the tick model L1 l1_38b, staged goal and optimized grasp only. Tests whether the hierarchy contributes under corrected geometry (paper ablation 'L2 vs short-horizon L1')."
+  "desc": "Ablation added 16:13 on 2026-11-16 (after Gate B, before any ours310 development result beyond 3 trials; not part of the pre-registered primary contrast): anchor310 with the route layer switched off (route_every 1e9, so no route pool is built, ranked or executed) \u2014 the short-horizon MPC with the tick model L1 l1_38b, staged goal and optimized grasp only. Tests whether the hierarchy contributes under corrected geometry (paper ablation 'L2 vs short-horizon L1')."
  }
 }
