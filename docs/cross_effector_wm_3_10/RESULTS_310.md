@@ -1,6 +1,6 @@
 # Phase 3.10 — Results (machine-checked numbers; every row names its denominator and status)
 
-Updated: 2026-11-16 22:58 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED. Physics: every Phase 3.10 number uses convex-decomposition collision (OPLAY_OBJ_COLLISION=decomp, asserted by scripts/v310/eval310.py); no Phase 3.9 hull-physics number is pooled with them.
+Updated: 2026-11-16 22:53 CET. Status legend: FINAL, PARTIAL (n of N), PENDING, FAILED. Physics: every Phase 3.10 number uses convex-decomposition collision (OPLAY_OBJ_COLLISION=decomp, asserted by scripts/v310/eval310.py); no Phase 3.9 hull-physics number is pooled with them.
 
 ## 0. Pre-registration (written 13:29, before any development result of a Phase 3.10 controller)
 - **Panels.** DEV310 (108 trials, 3 per cell of the 36-cell generator, salt ':310') + DEVFACE310 (71 support-face-change trials, salt ':310face'): development; the primary development stratum is the 102 face-change trials of both. HOLD310 (177 trials, 5 per cell): untouched until Gate D, evaluated once. SMOKE310 (36) and SPARE310 (27): smoke and videos only. TRAIN310 (295, training objects and tools only): counterfactual training roots, never evaluated.
@@ -242,7 +242,7 @@ Rationale: the MPC carries most of the anchor's control (route executed at 11 % 
 - **Offline gate (before any closed-loop run):** median settled-rotation error of L1 closed-loop imagination on the 226 held-out segments of §6, lower than l1_38b's on all segments and on the face-change subset, paired over segments (sign-flip test).
 - **Closed loop:** anchor310_l1c = anchor310 with l1_310c as its tick model (MPC and route re-scoring); screened on the 102 development face-change trials with the §12 promotion rule; confirmation on FRESHFACE310 as in §12. If the offline gate fails, the closed-loop arm still runs once on the development panel (labelled: offline gate not met) to show whether WM accuracy and control success move together.
 
-## 15. Where face changes fail: starts that need two tips (post-hoc diagnosis, 22:58; development and previously evaluated holdout records)
+## 15. Where face changes fail: starts that need two tips (post-hoc diagnosis, 22:53; development and previously evaluated holdout records)
 Face-change trials are binned by the start's rotation error to the goal: 45–120° can be solved by one 90° tip; ≥ 150° (object roughly upside down relative to the goal) needs two successive tips about the same horizontal axis. Settled successes / valid trials:
 
 | panel | method | one tip (start 45–120°) | 120–150° | two tips (start ≥ 150°) |
