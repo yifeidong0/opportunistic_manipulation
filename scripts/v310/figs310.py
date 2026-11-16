@@ -36,8 +36,8 @@ def main():
         M = [("38b_all_s0", "before"), ("310_ft_s0", "fine-\ntuned"), ("310_rank_s0", "+ rank\nloss")]
         for j, (k, name) in enumerate(M):
             ax[1].bar(j - 0.18, dt["models"][k]["regret"], 0.34, color="#b8c4cc"); ax[1].bar(j + 0.18, dv["models"][k]["regret"], 0.34, color="#0d6b72")
-        ax[1].axhline(dv["random"]["regret"], color="#b4472a", lw=0.7, ls="--"); ax[1].text(2.45, dv["random"]["regret"] + 0.6, "random choice", ha="right", fontsize=6, color="#b4472a")
-        ax[1].set_xticks(range(len(M))); ax[1].set_xticklabels([m[1] for m in M]); ax[1].set_ylabel("top-1 regret (tolerance units)"); ax[1].set_title("(b) same-state ranking", fontsize=7.5)
+        rr = dv["models"]["38b_all_s0"]["random_regret"]; ax[1].axhline(rr, color="#b4472a", lw=0.7, ls="--"); ax[1].text(2.45, rr + 0.6, "random choice", ha="right", fontsize=6, color="#b4472a")
+        ax[1].set_xticks(range(len(M))); ax[1].set_xticklabels([m[1] for m in M]); ax[1].set_ylabel("top-1 regret (deg + 6/cm)"); ax[1].set_title("(b) same-state ranking", fontsize=7.5)
         ax[1].legend(handles=[Patch(color="#b8c4cc", label="training scenes"), Patch(color="#0d6b72", label="held-out scenes")], frameon=False, fontsize=6, loc="upper left", handlelength=1.0); ax[1].set_ylim(0, 40); ax[1].set_yticks([0, 10, 20, 30])
     cv = S.get("cover310")
     if cv:

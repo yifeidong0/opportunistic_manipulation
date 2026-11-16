@@ -1,1 +1,15 @@
-% PENDING: written after the development gate (RESULTS_310 §0); no result is stated here before it exists.
+\section{Results}
+\label{sec:results}
+% Numbers: results/phase_3_10/analysis/summary310.json (anal310.py), gateB310*.json, cover310.json. Closed-loop subsection written after Gate C.
+
+\subsection{Closed-Loop Development and Holdout}
+\label{sec:closedloop}
+% PENDING: written after the development panel is complete (RESULTS_310 §2, Gate C) and the holdout has run once (Gate D).
+
+\subsection{Counterfactual Fine-Tuning Fits Scenes but Does Not Transfer}
+\label{sec:gateb}
+The counterfactual collection executed 14,296 route candidates in 1,608 same-state groups from 295 training scenes (741k simulated control ticks). Re-executing 2,863 candidates from the same saved state changed its goal error by more than $10^\circ$ (or 1.7\,cm where position is scored) in 2.7\% of cases, so labels at these states are largely reproducible. We score a candidate by the goal error of its settled pose (degrees of rotation error plus 6 per centimetre of position error where scored, plus 30 for a failure endpoint) and define top-1 regret as the measured score of the model's first choice minus the best measured score in the group. On the 176 groups of held-out scenes, the fine-tuned macro models reduce mean top-1 regret from 16.6 to 15.1 (physical loss) and 15.9 (with ranking consistency), against 25.4 for a random choice (Fig.~\ref{fig:results}b). Paired over groups, neither change is distinguishable from zero (bootstrap 95\% intervals $[-4.6, 1.6]$ and $[-4.6, 3.3]$; sign-flip $p=0.38$ and $0.73$), and top-2 recall of the measured-best candidate falls slightly (0.48 to 0.47 and 0.46). The pre-registered offline criterion is therefore not met. On the training scenes themselves, ranking consistency halves regret (19.4 to 9.3) and raises Spearman correlation from 0.34 to 0.65. Fine-tuning on a quarter or half of the training scenes gives the same held-out regret (14.7 and 14.2) as all of them, within the spread of two seeds (15.1 and 15.8). We find that the macro model learns to rank the candidates of the scenes it has seen, but this ranking does not transfer to new scenes at the present data scale, and more data of the same kind is unlikely to change that.
+
+\subsection{The Route Pool Rarely Contains a Finishing Candidate}
+\label{sec:coverage}
+To separate ranking from coverage, we ask, for every counterfactual group, whether \emph{any} executed candidate ends within the goal tolerance. At the start state of a support-face-change scene this holds in 3 of 85 groups, and only 19 of 86 explored trees (six decisions, half of them continuing from the measured-best child) reach the goal anywhere (Fig.~\ref{fig:results}c). Repositioning is easier: a finishing candidate exists at 21 of 90 start states. Because the trees are a partial search, these counts are lower bounds on what routes combined with local MPC can reach, but they bound what better single-decision ranking can achieve. This suggests that, under corrected geometry, the limiting factor for face changes is the content of the candidate pool rather than its order.
