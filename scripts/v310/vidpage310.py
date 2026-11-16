@@ -64,8 +64,41 @@ def wm_entries():
     return out
 
 
+GRID = {"cmp310": ("dev", "compare.mp4", "Same development trials side by side: anchor, flat, simulator oracle and ours",
+                   "Each segment shows one counted development face-change trial (same start, goal and randomized physics) in four panels: the anchor (top left), flat (top right), the privileged simulator oracle (bottom left) and ours (bottom right). "),
+        "mos310": ("top", "mosaic.mp4", "3 × 3 mosaic of the frozen configuration",
+                   "Nine panels of distinct counted anchor episodes: panels 1–6 training-split object and tool, panels 7–9 test-split object or tool; in every panel the first two thirds of the slots are successes and the last third failures. "),
+        "ov310": ("top", "compare.mp4", "Overview of the frozen configuration: reorientation, reposition, repose",
+                  "2 × 3 overview of the anchor (frozen configuration after the development decision): columns reorientation / reposition / repose; top row clean, bottom row the same episode with simulated held-object and fixture contact forces (N). ")}
+CAP_TAIL = ("1.0× simulation speed; panels are synchronized per slot (an episode that ends early holds its last frame) and slots are separated by 0.4 s of white. "
+            "Each panel shows the goal ghost (position-scored goals only), a right-hand sidebar with current and goal orientation and position errors, and the measured outcome. Curated qualitative evidence, not a success rate.")
+
+
+def grid_entries(budget_mb=float(os.environ.get("GRID_BUDGET_MB", "60"))):
+    """Comparison / overview / mosaic videos from results/phase_3_10/videos/<name>/ (plan.json rule + rendered output). Videos longer than the
+    per-video page budget are published as their first parts (labelled excerpt); the full file stays in results/phase_3_10/videos (linked from
+    interesting_results/310)."""
+    out = []
+    for name, (sec, fn_, title, lead) in GRID.items():
+        mp = V / name / fn_; pj = V / name / "plan.json"
+        if not (mp.exists() and pj.exists()):
+            continue
+        rule = json.loads(pj.read_text()).get("rule", ""); parts = stage(mp, name); d = dur(mp); used = 0.0; keep = []
+        for f, a, b in parts:
+            sz = (OUT / f).stat().st_size / 1e6
+            if keep and used + sz > budget_mb:
+                break
+            keep.append((f, a, b)); used += sz
+        exc = f" Page excerpt: the first {keep[-1][2] / 60:.1f} of {d / 60:.1f} min (page size limit); the full video is in interesting_results/310/videos/{name}/{fn_}." if len(keep) < len(parts) else ""
+        for k, (f, a, b) in enumerate(keep):
+            out.append(dict(file=f, section=sec, title=title + (f" (part {k + 1} of {len(parts)})" if len(parts) > 1 else ""), caption=lead + "Selection rule: " + rule + ". " + CAP_TAIL + exc))
+        for f, a, b in parts[len(keep):]:
+            (OUT / f).unlink(missing_ok=True)
+    return out
+
+
 def main():
-    items = play_entries() + wm_entries()
+    items = grid_entries() + play_entries() + wm_entries()
     for extra in sorted(V.glob("*/page.json")):
         items += json.loads(extra.read_text())
     tmp = OUT / "videos.json.tmp"; tmp.write_text(json.dumps(items, indent=1)); os.replace(tmp, OUT / "videos.json")
