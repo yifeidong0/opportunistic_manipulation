@@ -31,7 +31,11 @@ def run(tid, a, out):
             u.step(torch.zeros(1, 7))
         settled, _ = E.settle(env, u); m = u.measure(); Rs = wxyz_to_R(m["q"]); R_goal = R.from_quat(t["q_goal_xyzw"]) if t.get("q_goal_xyzw") is not None else None
         g = E.PhysicalToolGeometry(tool, u.tool_info, m["T_GT"], working=(0.0, 0.3)); obj = u.obj
-        prim = edge310.EdgeFlip310(dict(Phi=float(np.radians(a.phi)), overhang_frac=a.frac, y_frac=a.yfrac), g, obj, [], u); ok, why = prim.prepare(m)
+        if a.version == "v2":
+            from opportunistic_play.phase310.edge310b import EdgeFlip310b as _EF
+        else:
+            _EF = edge310.EdgeFlip310
+        prim = _EF(dict(Phi=float(np.radians(a.phi)), overhang_frac=a.frac, y_frac=a.yfrac), g, obj, [], u); ok, why = prim.prepare(m)
         safety = E.SafetyMonitor(); safety.reset(); reflex = E.MedianReflex(); agg = E.aggregate_pairs(m); reason = None; n = 0
         log = dict(q=[m["q"].round(5).tolist()], p=[m["p"].round(5).tolist()], qpos=[m["qpos"].round(5).tolist()], tool_p=[m["tool_p"].round(5).tolist()], tool_q=[m["tool_q"].round(5).tolist()], tcp=[m["tcp_p"].round(5).tolist()], F=[E.forces(m)], eR=[], ep=[], phase=[])
         down0 = Rs.inv().apply([0, 0, -1.0]); eR0 = float(E.geodesic_deg(Rs, R_goal)) if R_goal is not None else None; zmin_min = 1.0
@@ -47,7 +51,7 @@ def run(tid, a, out):
             env.step(torch.as_tensor(np.array([0, 0, 0, 0, 0, 0, prim.jaw], np.float32))[None]); m = u.measure()
         Rf = wxyz_to_R(m["q"]); down_f = Rf.inv().apply([0, 0, -1.0]); turn = float(np.degrees(np.arccos(np.clip(down0 @ down_f, -1, 1)))); V = obj.world_vertices(Rf, m["p"]); zf = float(V[:, 2].min()); oh, cm, ext = edge310.overhang(obj, Rf, m["p"])
         rec = dict(id=tid, asset=t["asset"], tool=tool, grasp_id=t["grasp_id"], family=t["family"], stratum=t.get("stratum"), phys=t.get("phys"), table_edge_y=edge310.EDGE_Y, object_collision=E.object_collision_mode(), ctrl="eflip_scripted",
-                   params=dict(margin=a.margin, phi_deg=a.phi, overhang_frac=a.frac, y_frac=a.yfrac), prepared=bool(ok), prepare_why=why, endpoint=prim.endpoint, end_reason=prim.reason, safety=reason, events=[list(e) for e in prim.events], pushes=prim.pushes,
+                   params=dict(margin=a.margin, phi_deg=a.phi, overhang_frac=a.frac, y_frac=a.yfrac, version=a.version), prepared=bool(ok), prepare_why=why, endpoint=prim.endpoint, end_reason=prim.reason, safety=reason, events=[list(e) for e in prim.events], pushes=prim.pushes,
                    theta_max_deg=float(np.degrees(prim.theta_max)), support_turn_deg=turn, face_changed=bool(turn > 60.0), fell=bool(zf < -0.03 or zmin_min < -0.03), final_overhang=oh, final_com_margin=cm, settled_start=bool(settled),
                    eR_start=eR0, eR_end=(float(E.geodesic_deg(Rf, R_goal)) if R_goal is not None else None), n_ticks=n, wall_s=time.time() - t_wall, finished=time.strftime("%Y-%m-%d %H:%M:%S"), log=log)
         out.parent.mkdir(parents=True, exist_ok=True); E.atomic_json(E.jsonable(rec), out)
@@ -58,7 +62,7 @@ def run(tid, a, out):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--ids", nargs="+", required=True); ap.add_argument("--tag", required=True); ap.add_argument("--margin", type=float, default=0.06); ap.add_argument("--phi", type=float, default=100.0)
-    ap.add_argument("--frac", type=float, default=0.35); ap.add_argument("--yfrac", type=float, default=0.6); a = ap.parse_args()
+    ap.add_argument("--frac", type=float, default=0.35); ap.add_argument("--yfrac", type=float, default=0.75); ap.add_argument("--version", default="v1"); a = ap.parse_args()
     for tid in a.ids:
         f = Path("results/phase_3_10/edge") / a.tag / f"{tid}.json"
         if not f.exists():
