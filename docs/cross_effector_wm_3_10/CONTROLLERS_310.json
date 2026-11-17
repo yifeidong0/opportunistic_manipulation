@@ -385,5 +385,37 @@
    "margin": 10.0,
    "min_gain": 30.0
   }
+ },
+ "edge_eflip310b": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "grasp_policy": "opt39",
+  "desc": "Table-edge study v2 (RESULTS \u00a717, registered 2026-11-17 01:26): edge_anchor310 plus the edge flip v2 (edge310b) chosen by a support-face rule: a flip about the edge axis makes the inward (+y) face the bottom, so it is executed when it brings the goal's bottom face >= 45 deg closer to -z; yaw is left to the MPC; consecutive flips allowed (upside-down goals: two flips). Runner eval310e2.py.",
+  "runner": "scripts/v310/eval310e2.py",
+  "eflip": {
+   "version": "v2",
+   "max_margin": 0.12,
+   "face_gain": 45.0
+  }
  }
 }
