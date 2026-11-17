@@ -22,15 +22,23 @@ def stage(src, stem):
         if not dst.exists() or dst.stat().st_size != size:
             shutil.copyfile(src, dst)
         return [(f"videos/{stem}.mp4", 0.0, d)]
-    n = math.ceil(size / LIM * 1.15); seg = d / n; parts = []
-    for k in range(n):
-        dst = VD / f"{stem}_part{k + 1}.mp4"
-        if not dst.exists():
-            tmp = dst.with_name(dst.stem + ".tmp.mp4")
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{k * seg:.3f}", "-i", str(src), "-t", f"{seg:.3f}", "-c", "copy", "-movflags", "+faststart", str(tmp)], check=True); os.replace(tmp, dst)
-        assert dst.stat().st_size <= 15e6, f"{dst} too large"
-        parts.append((f"videos/{dst.name}", k * seg, min(d, (k + 1) * seg)))
-    return parts
+    n = math.ceil(size / LIM * 1.15)
+    for attempt in range(5):
+        seg = d / n; parts = []; too_big = False
+        for k in range(n):
+            dst = VD / f"{stem}_part{k + 1}.mp4"
+            if not dst.exists():
+                tmp = dst.with_name(dst.stem + ".tmp.mp4")
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{k * seg:.3f}", "-i", str(src), "-t", f"{seg:.3f}", "-c", "copy", "-movflags", "+faststart", str(tmp)], check=True); os.replace(tmp, dst)
+            too_big = too_big or dst.stat().st_size > 15e6
+            parts.append((f"videos/{dst.name}", k * seg, min(d, (k + 1) * seg)))
+        if not too_big:
+            return parts
+        # a keyframe-aligned cut made a part larger than the limit: remove this split and retry with more, shorter parts
+        for f in VD.glob(f"{stem}_part*.mp4"):
+            f.unlink()
+        n += max(2, n // 4)
+    raise RuntimeError(f"{stem}: could not split under 15 MB in 5 attempts")
 
 
 def play_entries():
