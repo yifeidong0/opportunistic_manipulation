@@ -449,5 +449,66 @@
    "max_margin": 0.12,
    "face_gain": 45.0
   }
+ },
+ "edge_anchor310a": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "grasp_policy": "opt39",
+  "desc": "Table-edge study (RESULTS \u00a717, registered 2026-11-17 02:00): edge_anchor310 with edge-aware planning costs (phase310/edge310aware: the declared real table edge added to MPC36's and the route step's scene-edge terms). Baseline for edge_eflip310ca.",
+  "runner": "scripts/v310/eval310e3.py",
+  "edge_aware": true
+ },
+ "edge_eflip310ca": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "grasp_policy": "opt39",
+  "desc": "Table-edge study (RESULTS \u00a717, registered 2026-11-17 02:00): edge_eflip310c (edge flip v3, support-face rule) with the same edge-aware planning costs as edge_anchor310a.",
+  "runner": "scripts/v310/eval310e3.py",
+  "eflip": {
+   "version": "v3",
+   "max_margin": 0.12,
+   "face_gain": 45.0
+  },
+  "edge_aware": true
  }
 }
