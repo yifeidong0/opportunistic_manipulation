@@ -238,6 +238,8 @@ def main():
     running = any(S["panels"].get(p_, {}).get(c, {}).get("status") != "FINAL" for p_, cs in REQ.items() for c in cs) or cf.get("roots", 0) < cf.get("expected", 1)
     post_running = any(S["panels"].get("dev_face", {}).get(c, {}).get("status") != "FINAL" for c in POST[1:])
     chip = "Running · partial results" if running else ("Pre-registered runs complete · overnight improvement round running" if post_running else ("All evaluation runs complete · videos rendering" if os.environ.get("VIDS_PENDING") else "All runs complete"))
+    if os.environ.get("ALL_DONE"):
+        chip = "All runs complete · stopped arms shown as partial"
     doc = f'''<title>Object Manipulates Object</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

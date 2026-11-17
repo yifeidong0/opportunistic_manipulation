@@ -54,5 +54,9 @@
  {
   "t": "2026-11-17 00:14",
   "text": "Correction (user report): in the world-model-versus-simulator videos the prediction panels drew the held object at its predicted pose but left the arm at its reset pose (and the macro-model keyframe hid the held object), which breaks the rigid gripper-to-object transform. The simulator panel and all prediction-error numbers were unaffected. The renderer now places the arm by inverse kinematics at the predicted gripper pose, with the held object fixed to it, in both prediction panels; the two videos are re-rendering and are off the page until then."
+ },
+ {
+  "t": "2026-11-17 08:55",
+  "text": "Overnight round finished. No variant of the anchor improved success: on 120 untouched face-change trials over two seeds the best screening variant (top-4 shortlist) scored 82 vs 87 of 219 trial-seed pairs; a tick model re-fitted on corrected-geometry play was worse offline and in closed loop. New: a table-edge flip primitive (push to overhang a real edge, push the overhang up from below) that works on broad box-like objects, cuts objects pushed off the table and leans positive on untouched edge trials (13 vs 11 of 57, not significant). The 30-minute in-domain / out-of-distribution mosaic, the corrected world-model videos and the same-trial comparisons are on this page."
  }
 ]
