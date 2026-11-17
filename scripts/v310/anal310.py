@@ -124,15 +124,17 @@ def main():
             R = load(sd, c, ids)
             if R:
                 out["panels"][pn][c] = arm_stats(R, ids); out["panels"][pn][c]["taxonomy"] = taxonomy(R, ids)
-        base = "edge_anchor310" if pn.startswith("edge") else "anchor310"; Ra = load(sd, base, ids)
         for c in arms:
+            # each arm is paired with the baseline of its own setting: anchor310 on the standard panels; on the edge panels edge_anchor310
+            # (old scene-edge costs) or edge_anchor310a (edge-aware costs), matching the arm's edge_aware flag
+            base = ("edge_anchor310a" if ctrls.get(c, {}).get("edge_aware") else "edge_anchor310") if pn.startswith("edge") else "anchor310"
             if c == base:
                 continue
-            Rc = load(sd, c, ids)
+            Ra = load(sd, base, ids); Rc = load(sd, c, ids)
             if Ra and Rc:
                 out["contrasts"][f"{pn}:{c}"] = paired(Ra, Rc, ids)
                 out.setdefault("contrasts_all_records", {})[f"{pn}:{c}"] = paired(Ra, Rc, ids, use_valid=False)
-        Ro = load(sd, "oracle310", ids)
+        Ra = load(sd, "anchor310", ids); Ro = load(sd, "oracle310", ids)
         if Ra and Ro:
             for c in arms:
                 if c in ("anchor310", "oracle310"):
