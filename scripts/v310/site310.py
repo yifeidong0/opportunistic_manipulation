@@ -12,9 +12,15 @@ NAMES = dict(anchor310=("Anchor", "Phase 3.9 controller, unchanged", "anchor"), 
              ours310=("Ours", "fine-tuned on CF310 with ranking consistency", "ours"), mpc310=("MPC only", "anchor without the route layer (ablation added after Gate B)", "mpc"), oracle310=("Simulator oracle", "privileged: ranks the same pool by simulated outcomes", "oracle"),
              anchor310_k4=("Top-4 shortlist", "anchor with the macro-model shortlist widened from 2 to 4 routes (post-hoc)", "post"),
              anchor310_m48=("Denser MPC", "anchor with 48 instead of 24 MPC samples per step (post-hoc)", "post"),
-             anchor310_kx=("More MPC proposals", "anchor with 464 instead of 232 extra kinematic MPC proposals (post-hoc)", "post"),
-             anchor310_pool2=("Larger route pool", "anchor with twice the route proposals per primitive family (post-hoc)", "post"))
-POST = ["anchor310", "anchor310_k4", "anchor310_m48", "anchor310_kx", "anchor310_pool2"]
+             anchor310_ws=("Stronger workspace keeping", "anchor with 3x edge-risk weights and 12 cm margins (post-hoc)", "post"),
+             anchor310_tip=("Two-tip subgoal", "anchor that first targets the 90-degree intermediate face (post-hoc; stopped early)", "post"),
+             anchor310_l1c=("Re-fitted tick model", "anchor with L1 fine-tuned on corrected-geometry play (post-hoc; offline gate not met)", "post"),
+             edge_anchor310a=("Anchor at a table edge", "anchor in the finite-table scene, edge-aware costs", "anchor"),
+             edge_eflip310da=("Anchor + edge flip", "same plus the edge-flip primitive v4 (push to overhang, push up from below)", "ours"),
+             edge_eflip310ca=("Anchor + edge flip v3", "same with the earlier v3 primitive", "ft"),
+             edge_anchor310=("Anchor at a table edge, old costs", "edge scene without edge-aware costs", "flat"))
+POST = ["anchor310", "anchor310_k4", "anchor310_m48", "anchor310_ws", "anchor310_tip", "anchor310_l1c"]
+EDGE = ["edge_anchor310a", "edge_eflip310da", "edge_eflip310ca", "edge_anchor310"]
 ORDER = ["anchor310", "mpc310", "flat310", "ours310_ft", "ours310", "oracle310"]
 e = html.escape
 
@@ -351,6 +357,15 @@ code {{ font:.85rem var(--mono); }} a {{ color:var(--accent); }}
 <div class="prose"><p>After the holdout was read, single-setting variants of the anchor are screened on the 102 development face-change trials (seed 0), each changing one lever suggested by the failure analysis: shortlist width, MPC sample density, MPC proposals, route-pool size. Two seeds of the same anchor disagree on about 15 % of trials, so only a net gain of at least five paired trials is promoted, and only to an untouched confirmation set of 120 fresh face-change trials (FRESHFACE310, generated before any screening result). Rows marked * are still running.</p></div>
 {bars("dev_face", "Screening: support-face changes, development (102 trials)", "Post-hoc variants of the anchor; not a holdout result.", arms=POST)}
 {table("dev_face", arms=POST)}
+<p class="figcap">No variant reached the promotion bar (a net gain of at least five paired trials). The top-4 shortlist, denser MPC sampling and stronger workspace keeping trail or tie the anchor; the two-tip subgoal lost more objects and was stopped early; the tick model re-fitted on 276k ticks of corrected-geometry play did not reduce its error on 226 unseen segments (offline gate not met). The best-scoring variant is re-run on 120 untouched face-change trials as an exploratory confirmation.</p>
+</section>
+
+<section><h2>Table-edge flipping: a new extrinsic contact</h2>
+<div class="prose"><p>A finite table with a real edge in reach (y = −0.22 m) and a new primitive: push the object until part of it overhangs the edge, go under the overhang, and push it up so that the object tips about its inner bottom edge onto another face. A flip about the edge turns the face now facing inward into the bottom, so an upside-down goal takes two flips. Trials come from a new no-fixture face-change set (95 development, 64 untouched) with the object starting 4–10 cm inside the edge. Falling off the table counts as object loss.</p></div>
+{bars("edge_dev", "Table-edge face changes, development (95 trials)", "All arms in the same edge scene; edge-aware arms know where the table ends.", arms=EDGE)}
+{table("edge_dev", arms=EDGE)}
+<p class="figcap">With edge-aware costs, adding the edge flip leaves success unchanged (22 vs 22 of 90, 3 / 3 paired) but cuts the objects pushed off the table from 32 to 23. Scripted on the 102 standard face-change trials, the first version changed the support face in 17 and dropped 6; most failures were objects too small to overhang safely, pushes that tipped tall objects, and lifts that stalled.</p>
+{videos("edge")}
 </section>
 
 {('<section><h2>More videos</h2>' + videos("other") + '</section>') if any(v.get("section") == "other" for v in VID) else ""}
