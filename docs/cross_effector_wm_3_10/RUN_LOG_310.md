@@ -88,4 +88,11 @@
 - 23:25 paper: two-tip paragraph (macros tip{One,Two}<arm>{Succ,N} from nums310.py), trimmed back to five pages + references (originals kept as comments).
 - 00:00 mosaic pool complete (dev_s1–s5 45 each, smoke 9, spare 5). 00:01 mos310 planned with plans310.mosaic_t: 28 success slots (20.1 min) + 10 failure slots (10.1 min), 342 episodes, panels 1–6 in-domain / 7–9 OOD; mosaic36 refused the first plan (a start repeated inside a panel), so episodes are now dealt so that no start appears twice in a panel (other seeds of a start go to other panels, labelled with the seed); 342 render jobs queued (q310_mosvid, global cap).
 - 00:02 screening partial: k4 9 / 28 vs anchor 9 / 28 (1 / 1); tip 1 / 14 vs 3 / 14 (0 / 2), 5 objects lost in 14 (watch).
+## 2026-11-17 00:03 – 05:55 CET
+- 00:10 user: add a table-edge flipping primitive (push to overhang, push up from below); 00:20 user: keep improving until 09:00. 00:14 WM videos withdrawn (arm drawn at its start pose; user report), fixed (arm by IK at the predicted gripper pose), re-rendered and republished 01:23 (v13).
+- 00:15–02:35 table-edge study (RESULTS §17): scene + physics check, primitive v1 (scripted smoke 2/4 → 2/6 after fixes), feasibility v1 17/102 face changes and 6 falls, closed-loop forks eval310e / e2 / e3 / e4 (eval310.py never edited), EDGEDEV310 (95) and EDGEFRESH310 (64) sets, v2 / v3 / v4 primitives, edge-aware planning costs (02:00). Superseded arms stopped 02:33 (partial).
+- 00:27 tip arm stopped early (harmful); 01:25 mosaic render split into three disjoint queues (a first split script parsed job names wrongly and was stopped before running anything; the stack watcher was cancelled before it could stack partial parts).
+- 03:04 P310L complete (60 contexts, 276k ticks); 03:56 l1_310c trained and evaluated: offline gate not met. 03:04 workspace-keeping arm registered (§18).
+- 03:30–05:44 no agent action: completion notices arrived late; queued jobs kept running (mosaic finished 05:43, edge-aware pair and v4 final, m48 and ws final).
+- 05:46 final runs queued (FRESHFACE310 k4 exploratory confirmation, EDGEFRESH310 v4, anchor310_l1c). 05:48–05:52 mosaic QA (20.1 + 10.1 min, 1.0x verified from frames) and page excerpts (v15), edge section and example video (v16), README, paper limitation updated.
 
