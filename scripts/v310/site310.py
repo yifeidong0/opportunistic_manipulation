@@ -219,6 +219,14 @@ def main():
         orc = f'wins {_o["b_only"]} and loses {_o["a_only"]} paired development face-change trials against the anchor, and {_ho["b_only"]} / {_ho["a_only"]} on the holdout ({p_txt(_ho["p"])})'
     mpx = (f'changes development face-change success by {_m["b"] - _m["a"]:+d} of {_m["n"]} ({_m["b_only"]} / {_m["a_only"]}, {p_txt(_m["p"])}) and holdout success by {_hm["b"] - _hm["a"]:+d} of {_hm["n"]} ({p_txt(_hm["p"])})') if _m and _hm else "is pending"
     _f = S["contrasts"].get("dev_face:flat310"); flc = f'loses {_f["a_only"]} and wins {_f["b_only"]} of {_f["n"]} paired face-change trials (exact McNemar p = {_f["p"]:.3f})' if _f else "is pending"
+    _fr = S["contrasts"].get("fresh_s0:anchor310_k4"); _frs = S["panels"].get("fresh_s0", {}).get("anchor310_k4", {}).get("status", "")
+    _ed = S["contrasts"].get("edge_dev:edge_eflip310da"); _ef = S["contrasts"].get("edge_fresh:edge_eflip310da"); _efs = S["panels"].get("edge_fresh", {}).get("edge_eflip310da", {}).get("status", "")
+    _ea = S["panels"].get("edge_dev", {}).get("edge_anchor310a", {}); _ee = S["panels"].get("edge_dev", {}).get("edge_eflip310da", {}); _lc = S["contrasts"].get("dev_face:anchor310_l1c")
+    ovn = ("Single-setting variants of the anchor (wider shortlist, denser MPC sampling, stronger workspace keeping, a two-tip subgoal) did not beat the anchor on the development face changes; none reached the promotion bar. A tick model re-fitted on 276k ticks of corrected-geometry play did not reduce its prediction error on 226 unseen segments (offline gate not met). "
+           + (f"On 120 untouched face-change trials the best of them (top-4 shortlist) wins {_fr['b_only']} and loses {_fr['a_only']} paired trials ({_frs} records). " if _fr else "")
+           + (f"A new table-edge flip leaves success unchanged on 90 development edge trials ({_ed['b_only']} / {_ed['a_only']} paired; {_ee.get('success')} vs {_ea.get('success')} successes) while fewer objects are pushed off the table ({_ee.get('lost')} vs {_ea.get('lost')})" if _ed and _ea and _ee else "")
+           + (f"; on 64 untouched edge trials it wins {_ef['b_only']} and loses {_ef['a_only']} ({_efs} records)." if _ef else ".")
+           + (f" The re-fitted tick model in closed loop: {_lc['b_only']} wins / {_lc['a_only']} losses on development face changes." if _lc else ""))
     _gc = S.get("gateC") or {}
     decisions = ('<div class="cards">'
                  f'<div class="card"><div class="l">Offline ranking gate (held-out scenes)</div><div class="n">not met</div><div class="l">regret and top-2 recall not better than the anchor\'s macro model</div></div>'
@@ -288,6 +296,7 @@ code {{ font:.85rem var(--mono); }} a {{ color:var(--accent); }}
 <section><h2>Summary</h2><div class="tldr">
 <p>A robot holds one object rigidly and uses it to push, pivot or re-pose another object on a table, optionally against a low fixture. The controller is a short-horizon model-predictive controller with a tick-level world model, plus a route step that proposes contact primitives (table pivot, fixture seat and pivot, poke, slide) and ranks them with a geometry-conditioned macro model. Earlier phases showed that ranking the same candidate pool by simulated outcomes solves more support-face changes than the learned ranking; this phase re-measures that gap with the corrected object geometry and tests whether adapting the macro model on simulator-labelled candidate sets narrows it.</p>
 <p><b>Findings.</b> (1) Fine-tuning the macro model on 14,296 simulator-labelled candidates from 295 training scenes does not improve its ranking on held-out scenes (offline gate not met); it fits the training scenes instead. (2) In closed loop it is worse on development: {ouc}; it is not promoted. On the untouched holdout it ties the anchor over two seeds ({hdx}). (3) The deployed candidate pool, rather than its ranking, appears to limit support-face changes: at a face-change start state at least one pool candidate reaches the goal in only {cvf} counterfactual groups; ranking the pool by simulated outcomes (privileged oracle) {orc}, and removing the route step entirely (MPC only) {mpx}. (4) The macro-model shortlist still matters as a filter: removing it {flc}. {stc}</p>
+<p><b>Overnight (post-hoc, after the holdout).</b> {ovn}</p>
 </div>{decisions}</section>
 
 {('<section><h2>Overall qualitative results</h2>' + videos("top") + '</section>') if any(v.get("section") == "top" for v in VID) else ""}
