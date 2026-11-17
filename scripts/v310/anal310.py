@@ -156,6 +156,9 @@ def main():
     # Gate D (pre-registered, RESULTS §0 + 16:20 addendum): ours310 vs anchor310 on HOLD310, seeds 0 and 1 (primary: all 177 trials; secondary:
     # face-change subset), valid under both and over all records; read only after Gate C was recorded (RESULTS §7, commit 840bc10b)
     out["gateD"] = {k: dict(valid=gate_d(ids), all_records=gate_d(ids, use_valid=False)) for k, ids in (("hold_all", HOLD), ("hold_face", HOLD_FACE))}
+    # FRESHFACE310 exploratory confirmation (RESULTS §12): anchor310_k4 vs anchor310 over seeds 0 and 1, the same trial-clustered sign-flip test
+    if FRESH and (EV / "fresh_s1" / "anchor310_k4").exists():
+        out["confirm_fresh"] = dict(valid=gate_d(FRESH, arm="anchor310_k4", sets=("fresh", "fresh_s1")), all_records=gate_d(FRESH, arm="anchor310_k4", sets=("fresh", "fresh_s1"), use_valid=False))
     cf = Path("results/phase_3_10/data/cf310"); M = [json.loads(f.read_text()) for f in sorted(cf.glob("*.json"))] if cf.exists() else []
     ok = [m for m in M if m.get("status") == "ok"]; rt = [r for m in ok for r in m.get("retest", [])]
     out["cf310"] = dict(roots=len(M), roots_ok=len(ok), expected=len(rd("TRAIN310_ids.txt")), groups=sum(m["n_groups"] for m in ok), rows=sum(m["n_rows"] for m in ok), archive_nodes=sum(m["n_arch"] for m in ok), charged_ticks=sum(m["charged_ticks"] for m in ok),
