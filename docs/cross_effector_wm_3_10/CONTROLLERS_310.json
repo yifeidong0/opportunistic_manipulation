@@ -574,5 +574,31 @@
    "w_edge36": 3.0,
    "edge_margin": 0.12
   }
+ },
+ "anchor310_l1c": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_10/models/l1_310c",
+  "wm36": "results/phase_3_10/models/l1_310c",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "grasp_policy": "opt39",
+  "desc": "Post-hoc arm (RESULTS \u00a714, registered 22:47, run 05:47): anchor310 with the tick model L1 fine-tuned on corrected-geometry play P310L (l1_310c) for the MPC and route re-scoring; everything else unchanged."
  }
 }
