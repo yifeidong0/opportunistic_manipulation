@@ -109,6 +109,11 @@
    "v": 17,
    "t": "2026-11-17 08:00",
    "note": "untouched-set confirmations: FRESHFACE310 seed 0 (k4 2/7), EDGEFRESH310 (edge flip 3/1); overnight summary"
+  },
+  {
+   "v": 18,
+   "t": "2026-11-17 08:57",
+   "note": "final: FRESHFACE two-seed confirmation, all runs complete"
   }
  ]
 }
