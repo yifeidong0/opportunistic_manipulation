@@ -89,6 +89,21 @@
     "videos/ov310_part1.mp4",
     "videos/ov310_part2.mp4"
    ]
+  },
+  {
+   "v": 14,
+   "t": "2026-11-17 01:30",
+   "note": "same-trial comparison (compact remaining-error line), page excerpt 13.8 of 34.4 min"
+  },
+  {
+   "v": 15,
+   "t": "2026-11-17 05:48",
+   "note": "3x3 in-domain/OOD mosaic excerpts (4 min successes + 2 min failures of 30.1 min)"
+  },
+  {
+   "v": 16,
+   "t": "2026-11-17 05:53",
+   "note": "final screening note, table-edge section with edge-aware comparison and scripted edge-flip examples"
   }
  ]
 }
