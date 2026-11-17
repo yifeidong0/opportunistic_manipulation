@@ -76,8 +76,6 @@ def wm_entries():
 
 GRID = {"cmp310": ("dev", "compare.mp4", "Same development trials side by side: anchor, flat, simulator oracle and ours",
                    "Each segment shows one counted development face-change trial (same start, goal and randomized physics) in four panels: the anchor (top left), flat (top right), the privileged simulator oracle (bottom left) and ours (bottom right). "),
-        "mos310": ("top", "mosaic.mp4", "3 × 3 mosaic of the frozen configuration",
-                   "Nine panels of distinct counted anchor episodes: panels 1–6 training-split object and tool, panels 7–9 test-split object or tool; in every panel the first two thirds of the slots are successes and the last third failures. "),
         "ov310": ("top", "compare.mp4", "Overview of the frozen configuration: reorientation, reposition, repose",
                   "2 × 3 overview of the anchor (frozen configuration after the development decision): columns reorientation / reposition / repose; top row clean, bottom row the same episode with simulated held-object and fixture contact forces (N). ")}
 CAP_TAIL = ("1.0× simulation speed; panels are synchronized per slot (an episode that ends early holds its last frame) and slots are separated by 0.4 s of white. "
@@ -107,8 +105,32 @@ def grid_entries(budget_mb=float(os.environ.get("GRID_BUDGET_MB", "60"))):
     return out
 
 
+def mosaic_entries(ok_s=240.0, fail_s=120.0):
+    """3 x 3 in-domain / OOD mosaic (results/phase_3_10/videos/mos310/mosaic.mp4, 30 min): the page holds two labelled excerpts within its
+    size limit, the first ok_s of the success section and the first fail_s of the failure section (stream copy at keyframes, native
+    resolution); the full file is linked from interesting_results/310."""
+    VDm = V / "mos310"; mp = VDm / "mosaic.mp4"; mj = VDm / "mosaic.json"; pj = VDm / "plan.json"
+    if not (mp.exists() and mj.exists() and pj.exists()):
+        return []
+    M = json.loads(mj.read_text()); P = json.loads(pj.read_text()); st = M["slot_ticks"]
+    n_ok = sum(1 for e in P["panels"][0]["episodes"] if "success" in e["label"].split(" · "))
+    t_fail = sum(st[:n_ok]) / 10.0 + 0.4 * n_ok; total = dur(mp); out = []
+    lead = ("3 x 3 mosaic of the frozen configuration (anchor): panels 1-6 in-domain (training-split object and tool), panels 7-9 out-of-distribution (test-split object or tool). "
+            f"Full video {total / 60:.1f} min: {t_fail / 60:.1f} min of successes, then {(total - t_fail) / 60:.1f} min of failures; 342 distinct counted episodes (a start appears at most once per panel; other controller seeds of a start are labelled with the seed). ")
+    for tag, t0, d_, what in (("succ", 0.0, ok_s, "success section"), ("fail", t_fail, fail_s, "failure section")):
+        ex = VDm / f"excerpt_{tag}.mp4"
+        if not ex.exists():
+            tmp = ex.with_name(ex.stem + ".tmp.mp4")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t0:.3f}", "-i", str(mp), "-t", f"{d_:.3f}", "-c", "copy", "-movflags", "+faststart", str(tmp)], check=True); os.replace(tmp, ex)
+        parts = stage(ex, f"mos310_{tag}")
+        for k, (f, a, b) in enumerate(parts):
+            out.append(dict(file=f, section="top", title=f"3 x 3 mosaic, {what} (excerpt" + (f", part {k + 1} of {len(parts)}" if len(parts) > 1 else "") + ")",
+                            caption=lead + f"This excerpt: {what}, from {t0 / 60:.1f} min for {d_ / 60:.0f} min (page size limit); the full video is interesting_results/310/videos/mos310/mosaic.mp4. " + CAP_TAIL))
+    return out
+
+
 def main():
-    items = grid_entries() + play_entries() + wm_entries()
+    items = mosaic_entries() + grid_entries() + play_entries() + wm_entries()
     for extra in sorted(V.glob("*/page.json")):
         items += json.loads(extra.read_text())
     tmp = OUT / "videos.json.tmp"; tmp.write_text(json.dumps(items, indent=1)); os.replace(tmp, OUT / "videos.json")
