@@ -544,5 +544,35 @@
    "effective_version": "v4"
   },
   "edge_aware": true
+ },
+ "anchor310_ws": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 3.0,
+   "edge_margin": 0.12
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "grasp_policy": "opt39",
+  "desc": "Post-hoc exploratory development arm (registered 2026-11-17 03:05; RESULTS \u00a718): anchor310 with stronger workspace keeping: MPC36 edge-risk weight 1 -> 3 and margin 0.08 -> 0.12 m, route-step edge weight 1 -> 3 and margin 0.08 -> 0.12 m. Motivated by all 37 anchor object losses (development + holdout) being slow drifts out of the 0.42 m workspace radius.",
+  "planner36": {
+   "w_edge36": 3.0,
+   "edge_margin": 0.12
+  }
  }
 }
