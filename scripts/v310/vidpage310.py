@@ -129,8 +129,20 @@ def mosaic_entries(ok_s=240.0, fail_s=120.0):
     return out
 
 
+def edge_entries():
+    """Scripted edge-flip examples (scripts/v310/edgevid310.py on feasibility-v1 records): curated, labelled successes and failures."""
+    mp = V / "edge310" / "edge_v1_examples.mp4"; mj = mp.with_suffix(".json")
+    if not (mp.exists() and mj.exists()):
+        return []
+    E = json.loads(mj.read_text())["episodes"]; n_ok = sum(1 for e in E if e["face_changed"] and not e["fell"]); n_f = sum(1 for e in E if e["fell"])
+    cap = (f"Edge flip (scripted primitive v1, no planner) in the finite-table scene, replayed at 1.0x from the feasibility records: {n_ok} runs that changed the support face and stayed on the table, "
+           f"then {n_f} that fell off the edge and {len(E) - n_ok - n_f} that did not flip. Curated examples, not a rate: over all 102 development face-change trials v1 changed the face in 17 and dropped 6. "
+           "Sidebar: phase, rotation since start, overhang and COM margin, simulated effector force, goal rotation error, outcome; the last frame of each run is held 0.8 s, then 0.4 s white.")
+    return [dict(file=f, section="edge", title="Edge flip examples (scripted v1)" + (f", part {k + 1}" if len(parts) > 1 else ""), caption=cap) for parts in [stage(mp, "edge_v1_examples")] for k, (f, a, b) in enumerate(parts)]
+
+
 def main():
-    items = mosaic_entries() + grid_entries() + play_entries() + wm_entries()
+    items = mosaic_entries() + grid_entries() + play_entries() + wm_entries() + edge_entries()
     for extra in sorted(V.glob("*/page.json")):
         items += json.loads(extra.read_text())
     tmp = OUT / "videos.json.tmp"; tmp.write_text(json.dumps(items, indent=1)); os.replace(tmp, OUT / "videos.json")
