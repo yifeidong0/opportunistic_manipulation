@@ -510,5 +510,39 @@
    "face_gain": 45.0
   },
   "edge_aware": true
+ },
+ "edge_eflip310da": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "grasp_policy": "opt39",
+  "desc": "Table-edge study (RESULTS \u00a717, registered 2026-11-17 02:33): edge_eflip310ca with edge flip v4 (edge310d: overhang feasibility gate, 1.8 cm minimum overhang, 3 cm x 5 pushes), edge-aware costs; runner eval310e4.py swaps the v3 class for v4. Paired with edge_anchor310a.",
+  "runner": "scripts/v310/eval310e4.py",
+  "eflip": {
+   "version": "v3",
+   "max_margin": 0.12,
+   "face_gain": 45.0,
+   "effective_version": "v4"
+  },
+  "edge_aware": true
  }
 }
