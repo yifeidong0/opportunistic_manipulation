@@ -71,6 +71,24 @@
    "v": 11,
    "t": "2026-11-17 00:05",
    "note": "two-tip diagnosis table; updates; screening partial"
+  },
+  {
+   "v": 12,
+   "t": "2026-11-17 00:14",
+   "note": "WM videos withdrawn (arm drawn at start pose); correction note"
+  },
+  {
+   "v": 13,
+   "t": "2026-11-17 01:27",
+   "note": "corrected WM videos (arm by IK at predicted gripper pose) and overview (compact remaining-error line)",
+   "files": [
+    "videos/wm310_part1.mp4",
+    "videos/wm310_part2.mp4",
+    "videos/wm310b_part1.mp4",
+    "videos/wm310b_part2.mp4",
+    "videos/ov310_part1.mp4",
+    "videos/ov310_part2.mp4"
+   ]
   }
  ]
 }

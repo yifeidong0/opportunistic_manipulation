@@ -124,9 +124,9 @@ def main():
             R = load(sd, c, ids)
             if R:
                 out["panels"][pn][c] = arm_stats(R, ids); out["panels"][pn][c]["taxonomy"] = taxonomy(R, ids)
-        Ra = load(sd, "anchor310", ids)
+        base = "edge_anchor310" if pn.startswith("edge") else "anchor310"; Ra = load(sd, base, ids)
         for c in arms:
-            if c == "anchor310":
+            if c == base:
                 continue
             Rc = load(sd, c, ids)
             if Ra and Rc:

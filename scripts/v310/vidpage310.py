@@ -56,8 +56,10 @@ def wm_entries():
             continue
         m = json.loads(j.read_text()); E = m.get("episodes", []); n = len(E); fc = sum(1 for e in E if e.get("face_change"))
         cap = (f"World model versus simulator on {n} corrected-geometry play segments from {which}; none was used to train either model ({fc} change the support face). 1.0×, 0.4 s white between segments. "
-               "Left: the simulator's recorded rollout. Middle: the tick model L1 driving the same executor on its own predictions (member mean solid, the five members as blue wireframes; the arm is not predicted). "
-               "Right: the anchor's macro model L2, which predicts only the settled end state (keyframe). The sidebar gives measured and predicted settled rotations, their errors and the no-motion error.")
+               "Left: the simulator's recorded rollout. Middle: the tick model L1 driving the same executor on its own predictions (member mean solid, the five members as blue wireframes). "
+               "Right: the anchor's macro model L2, which predicts only the settled end state (keyframe). In both prediction panels the arm is drawn by inverse kinematics at the PREDICTED gripper pose, holding the tool with the fixed grasp "
+               "(corrected 2026-11-17: earlier versions left the arm at its start pose)" + (f"; in {sum(1 for e in E if e.get('ik_fail'))} segments IK had no solution for some frames and the arm keeps its last solution ({sum(e.get('ik_fail', 0) for e in E)} frames)" if any(e.get("ik_fail") for e in E) else "") + ". "
+               "The sidebar gives measured and predicted settled rotations, their errors and the no-motion error.")
         parts = stage(mp, stem)
         for k, (f, a, b) in enumerate(parts):
             out.append(dict(file=f, section="wm", title=f"World model vs simulator ({'first' if stem == 'wm310' else 'second'} set of segments)" + (f", part {k + 1} of {len(parts)}" if len(parts) > 1 else ""), caption=cap))
