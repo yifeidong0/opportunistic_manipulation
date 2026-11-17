@@ -1,4 +1,4 @@
-# Phase 3.10 artifact index (updated 2026-11-17 05:53 CET)
+# Phase 3.10 artifact index (updated 2026-11-17 05:52 CET)
 
 Phase 3.10 = corrected object geometry (every target collides as its convex decomposition, rendered from its textured scan), counterfactual route candidate sets and macro-model fine-tuning, evaluated against the frozen Phase 3.9 controller; overnight (2026-11-16/17) post-hoc improvement round and a new table-edge flipping primitive. Authoritative documents: docs/cross_effector_wm_3_10/ (RESULTS_310 §0–§18, HANDOFF_310, RUN_LOG_310, METHOD_310, paper/). Page: https://claude.ai/artifact/ELeaxndnzGYUF1U9SD28j6 (version 16; ledger docs/cross_effector_wm_3_10/ARTIFACT_URLS_310.json).
 
