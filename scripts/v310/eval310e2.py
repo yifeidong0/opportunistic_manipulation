@@ -71,8 +71,11 @@ def _eflip_option(spec, m, R_goal, e36, g, obj, u):
     info = dict(face_now=round(f_now, 1), face_flip=round(f_flip, 1), com_margin=round(cm, 3), e_now=round(float(geodesic_deg(Rc, R_goal)), 1))
     if not (f_flip <= f_now - float(ef.get("face_gain", 45.0))):
         return None, info
-    from opportunistic_play.phase310.edge310b import EdgeFlip310b
-    prim = EdgeFlip310b(dict(Phi=float(np.radians(100.0))), g, obj, [], u); ok, why = prim.prepare(m); info["prep"] = why
+    if ef.get("version", "v2") == "v3":
+        from opportunistic_play.phase310.edge310c import EdgeFlip310c as _EF
+    else:
+        from opportunistic_play.phase310.edge310b import EdgeFlip310b as _EF
+    prim = _EF(dict(Phi=float(np.radians(100.0))), g, obj, [], u); ok, why = prim.prepare(m); info["prep"] = why
     return (prim if ok else None), info
 
 
