@@ -1,0 +1,8 @@
+{
+ "version": "cfg311_v1",
+ "scene": {"table": "finite", "edge_y_m": -0.22, "edge_axis": "-y", "tcp_below_table_z_m": -0.08, "tcp_below_table_corridor": "y < edge_y - 0.01 (outside the table footprint)",
+           "object_collision": "decomp", "tool_collision": "coacd", "tool_coacd_threshold": 0.04, "loss_xy_m": 0.42, "loss_z_m": -0.03, "fixtures_per_scene": [0, 1], "fixture_height_m": [0.002, 0.005, 0.008, 0.010]},
+ "control": {"dt_s": 0.1, "note": "one control tick = 0.1 s of simulated time (robot_controller.DT); caps in seconds convert as ticks = s / 0.1"},
+ "attachment": {"mode": "rigid", "version": "rigid_v2_inertia_floor_1e-3", "note": "tool-to-gripper transform frozen within an episode (idealized attachment; no in-hand slip)"},
+ "success": {"tol_deg": 30.0, "tol_m": 0.03, "hold": "3 consecutive at-rest in-tolerance ticks after first contact (eval33/eval310 Gate)"}
+}

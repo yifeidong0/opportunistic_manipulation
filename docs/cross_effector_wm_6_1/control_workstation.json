@@ -1,0 +1,17 @@
+{
+ "workers": 25,
+ "sources": {
+  "teacher": 0.2,
+  "fixture": 0.15,
+  "edge": 0.36,
+  "coverage": 0.29
+ },
+ "p_face": 0.3,
+ "task_w": {
+  "reorient": 1.0,
+  "reposition": 2.0,
+  "repose": 1.0
+ },
+ "anon_launch_gb": 32,
+ "anon_stop_gb": 40
+}

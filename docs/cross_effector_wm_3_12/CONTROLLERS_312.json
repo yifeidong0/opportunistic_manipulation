@@ -1,0 +1,188 @@
+{
+ "_doc": "Phase 3.12 arms (scripts/v312/eval312.py; frozen evaluator eval311g = eval311 + fix311). `dit` = the interaction DiT checkpoint used as the local planner's stochastic world model through phase312/ditwm312.DiTWM (dit_samples futures per candidate, dit_steps DDIM steps); `wm` = the anchor's L1 for the route step (unchanged); `wm36` is recorded as the checkpoint of record. planner312 = ditplan replaces the proposal step by DiT action samples (route step off).",
+ "ditmpc312": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "planner": {
+   "edge_margin": 0.08,
+   "w_edge": 1.0
+  },
+  "planner311": false,
+  "stage": {
+   "enter": 0.8,
+   "exit": 1.5,
+   "order": "R"
+  },
+  "label": "Ours \u2014 DiT-MPC (interaction DiT futures inside the frozen MPC36 local planner; anchor route step unchanged)",
+  "desc": "anchor311 with the local planner's L1 replaced by DiT futures (future mask, 8 samples, DDIM 10 steps; samples act as the ensemble members of the frozen CVaR cost); route step = anchor's L2 + L1 unchanged.",
+  "wm36": "results/phase_3_12/models/dit_s0",
+  "dit": "results/phase_3_12/models/dit_s0",
+  "dit_samples": 8,
+  "dit_steps": 10,
+  "hybrid": {
+   "chunk": 80,
+   "margin": 10.0,
+   "n_top": 2,
+   "route": "learned",
+   "route_every": 10,
+   "shadow": false,
+   "sigma_max": 0.6
+  }
+ },
+ "ditplan312": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "planner": {
+   "edge_margin": 0.08,
+   "w_edge": 1.0
+  },
+  "planner311": false,
+  "stage": {
+   "enter": 0.8,
+   "exit": 1.5,
+   "order": "R"
+  },
+  "label": "Ours \u2014 DiT-Plan (direct diffusion planner: goal-conditioned action samples, frozen feasibility filters, DiT futures for the cost; no proposal pool, no route step)",
+  "desc": "24 samples of the action-and-future mask per decision, decoded to a pre-contact pose + 8 waypoints, frozen navigation / screening / sweep / IK, scored by the frozen MPC36 cost on DiT futures; executed as MPC36 intents (2-tick prefix, replan).",
+  "wm36": "results/phase_3_12/models/dit_s0",
+  "dit": "results/phase_3_12/models/dit_s0",
+  "dit_samples": 24,
+  "dit_steps": 10,
+  "planner312": "ditplan",
+  "hybrid": {
+   "chunk": 80,
+   "margin": 10.0,
+   "n_top": 2,
+   "route": "learned",
+   "route_every": 1000000000,
+   "shadow": false,
+   "sigma_max": 0.6
+  }
+ },
+ "ditmpc312_mean": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "planner": {
+   "edge_margin": 0.08,
+   "w_edge": 1.0
+  },
+  "planner311": false,
+  "stage": {
+   "enter": 0.8,
+   "exit": 1.5,
+   "order": "R"
+  },
+  "label": "Diagnostic \u2014 DiT-MPC scored by the sample mean (risk = mean instead of CVaR)",
+  "desc": "ditmpc312 with the frozen aggregator switched to the member mean (PLAN_312 \u00a76D: does multimodal risk matter).",
+  "wm36": "results/phase_3_12/models/dit_s0",
+  "dit": "results/phase_3_12/models/dit_s0",
+  "dit_samples": 8,
+  "dit_steps": 10,
+  "hybrid": {
+   "chunk": 80,
+   "margin": 10.0,
+   "n_top": 2,
+   "route": "learned",
+   "route_every": 10,
+   "shadow": false,
+   "sigma_max": 0.6
+  },
+  "planner36": {
+   "risk": "mean"
+  }
+ },
+ "detmpc312": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "planner": {
+   "edge_margin": 0.08,
+   "w_edge": 1.0
+  },
+  "planner311": false,
+  "stage": {
+   "enter": 0.8,
+   "exit": 1.5,
+   "order": "R"
+  },
+  "label": "Diagnostic \u2014 deterministic Transformer (same tokens, parameter budget and data) inside MPC36",
+  "desc": "ditmpc312 with the deterministic Transformer: one prediction per candidate (members identical, CVaR = mean).",
+  "wm36": "results/phase_3_12/models/det_s0",
+  "dit": "results/phase_3_12/models/det_s0",
+  "dit_samples": 1,
+  "dit_steps": 1,
+  "hybrid": {
+   "chunk": 80,
+   "margin": 10.0,
+   "n_top": 2,
+   "route": "learned",
+   "route_every": 10,
+   "shadow": false,
+   "sigma_max": 0.6
+  }
+ },
+ "ditmpc312_fo": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "planner": {
+   "edge_margin": 0.08,
+   "w_edge": 1.0
+  },
+  "planner311": false,
+  "stage": {
+   "enter": 0.8,
+   "exit": 1.5,
+   "order": "R"
+  },
+  "label": "Diagnostic \u2014 future-mask-only DiT inside MPC36",
+  "desc": "ditmpc312 with the DiT trained on the future mask only.",
+  "wm36": "results/phase_3_12/models/dit_fo_s0",
+  "dit": "results/phase_3_12/models/dit_fo_s0",
+  "dit_samples": 8,
+  "dit_steps": 10,
+  "hybrid": {
+   "chunk": 80,
+   "margin": 10.0,
+   "n_top": 2,
+   "route": "learned",
+   "route_every": 10,
+   "shadow": false,
+   "sigma_max": 0.6
+  }
+ },
+ "ditmpc312_nohist": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "planner": {
+   "edge_margin": 0.08,
+   "w_edge": 1.0
+  },
+  "planner311": false,
+  "stage": {
+   "enter": 0.8,
+   "exit": 1.5,
+   "order": "R"
+  },
+  "label": "Diagnostic \u2014 no-history DiT inside MPC36",
+  "desc": "ditmpc312 with the DiT trained without history tokens (history absent at inference).",
+  "wm36": "results/phase_3_12/models/dit_nohist_s0",
+  "dit": "results/phase_3_12/models/dit_nohist_s0",
+  "dit_samples": 8,
+  "dit_steps": 10,
+  "dit_hist": false,
+  "hybrid": {
+   "chunk": 80,
+   "margin": 10.0,
+   "n_top": 2,
+   "route": "learned",
+   "route_every": 10,
+   "shadow": false,
+   "sigma_max": 0.6
+  }
+ }
+}

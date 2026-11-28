@@ -1,0 +1,28 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+ "source": "/home/yif/datasets/gso_models/Circo_Fish_Toothbrush_Holder_14995988/textured.obj",
+ "source_sha": "6042f0eee72a9c68",
+ "method": "coacd",
+ "params": {
+  "threshold": 0.04,
+  "max_convex_hull": 32,
+  "preprocess_mode": "auto",
+  "preprocess_resolution": 50,
+  "resolution": 2000,
+  "mcts_nodes": 20,
+  "mcts_iterations": 150,
+  "mcts_max_depth": 3,
+  "pca": false,
+  "merge": true,
+  "seed": 0
+ },
+ "n_parts": 32,
+ "parts_sha": "abecdc4b300d0f86",
+ "build_s": 142.6,
+ "hull_volume": 0.0009005111356315686,
+ "parts_volume": 0.00047529210358847546,
+ "hull_fill": 0.5278025832019634,
+ "hull_gap_max_m": 0.020302653926341882,
+ "hull_gap_p95_m": 0.014348744951057472
+}

@@ -1,0 +1,28 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "Great_Dinos_Triceratops_Toy",
+ "source": "/home/yif/datasets/gso_models/Great_Dinos_Triceratops_Toy/textured.obj",
+ "source_sha": "72da033079bac946",
+ "method": "coacd",
+ "params": {
+  "threshold": 0.04,
+  "max_convex_hull": 32,
+  "preprocess_mode": "auto",
+  "preprocess_resolution": 50,
+  "resolution": 2000,
+  "mcts_nodes": 20,
+  "mcts_iterations": 150,
+  "mcts_max_depth": 3,
+  "pca": false,
+  "merge": true,
+  "seed": 0
+ },
+ "n_parts": 12,
+ "parts_sha": "1bc7887aec7be0b7",
+ "build_s": 51.1,
+ "hull_volume": 0.000128637244438768,
+ "parts_volume": 0.00010652788325358875,
+ "hull_fill": 0.8281262842527428,
+ "hull_gap_max_m": 0.007323515422629964,
+ "hull_gap_p95_m": 0.00537734090821264
+}

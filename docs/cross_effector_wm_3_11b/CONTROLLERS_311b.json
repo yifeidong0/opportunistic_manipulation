@@ -1,0 +1,241 @@
+{
+ "_doc": "Phase 3.11b play-data scaling ablation (docs/cross_effector_wm_3_11b/PLAN_311b.md): Ours (ours311, H-G2) with its tick world model L1 replaced in BOTH places (MPC36 local planner and route-level imagination) by a GeomWM31 trained from scratch with the Phase 3.8 recipe on a nested random fraction of the Phase 3.8 play pool (x1 = 1 % = about 72k ticks; x100 = the whole pool = l1_38b_all). Everything else (L2 l2_G2_s0h, pool, gate, caps) unchanged.",
+ "ours_x0p01": {
+  "planner311": true,
+  "mode": "hyb38",
+  "wm36": "results/phase_3_11b/models/l1_x0p01",
+  "l2_kind": "311",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08,
+   "pool": "new",
+   "edge": true
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 450,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "label": "Ours with a world model trained on ×0.01 play data",
+  "wm": "results/phase_3_11b/models/l1_x0p01",
+  "l2": "results/phase_3_11/models/l2_G2_s0h",
+  "data": "G2",
+  "desc": "ours311 with L1 = results/phase_3_11b/models/l1_x0p01 (frac 0.0001 of the Phase 3.8 play pool) for MPC36 and route imagination; L2 unchanged.",
+  "l2_variant": "historical initialisation (GATES A7: no L2 variant passed G2; tie -> historical init)",
+  "g2_status": "data-scaling ablation arm (diagnostic)",
+  "frac": 0.0001
+ },
+ "ours_x0p1": {
+  "planner311": true,
+  "mode": "hyb38",
+  "wm36": "results/phase_3_11b/models/l1_x0p1",
+  "l2_kind": "311",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08,
+   "pool": "new",
+   "edge": true
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 450,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "label": "Ours with a world model trained on ×0.1 play data",
+  "wm": "results/phase_3_11b/models/l1_x0p1",
+  "l2": "results/phase_3_11/models/l2_G2_s0h",
+  "data": "G2",
+  "desc": "ours311 with L1 = results/phase_3_11b/models/l1_x0p1 (frac 0.001 of the Phase 3.8 play pool) for MPC36 and route imagination; L2 unchanged.",
+  "l2_variant": "historical initialisation (GATES A7: no L2 variant passed G2; tie -> historical init)",
+  "g2_status": "data-scaling ablation arm (diagnostic)",
+  "frac": 0.001
+ },
+ "ours_x0p5": {
+  "planner311": true,
+  "mode": "hyb38",
+  "wm36": "results/phase_3_11b/models/l1_x0p5",
+  "l2_kind": "311",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08,
+   "pool": "new",
+   "edge": true
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 450,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "label": "Ours with a world model trained on ×0.5 play data",
+  "wm": "results/phase_3_11b/models/l1_x0p5",
+  "l2": "results/phase_3_11/models/l2_G2_s0h",
+  "data": "G2",
+  "desc": "ours311 with L1 = results/phase_3_11b/models/l1_x0p5 (frac 0.005 of the Phase 3.8 play pool) for MPC36 and route imagination; L2 unchanged.",
+  "l2_variant": "historical initialisation (GATES A7: no L2 variant passed G2; tie -> historical init)",
+  "g2_status": "data-scaling ablation arm (diagnostic)",
+  "frac": 0.005
+ },
+ "ours_x1": {
+  "planner311": true,
+  "mode": "hyb38",
+  "wm36": "results/phase_3_11b/models/l1_x1",
+  "l2_kind": "311",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08,
+   "pool": "new",
+   "edge": true
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 450,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "label": "Ours with a world model trained on ×1 play data",
+  "wm": "results/phase_3_11b/models/l1_x1",
+  "l2": "results/phase_3_11/models/l2_G2_s0h",
+  "data": "G2",
+  "desc": "ours311 with L1 = results/phase_3_11b/models/l1_x1 (frac 0.01 of the Phase 3.8 play pool) for MPC36 and route imagination; L2 unchanged.",
+  "l2_variant": "historical initialisation (GATES A7: no L2 variant passed G2; tie -> historical init)",
+  "g2_status": "data-scaling ablation arm (diagnostic)",
+  "frac": 0.01
+ },
+ "ours_x2": {
+  "planner311": true,
+  "mode": "hyb38",
+  "wm36": "results/phase_3_11b/models/l1_x2",
+  "l2_kind": "311",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08,
+   "pool": "new",
+   "edge": true
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 450,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "label": "Ours with a world model trained on ×2 play data",
+  "wm": "results/phase_3_11b/models/l1_x2",
+  "l2": "results/phase_3_11/models/l2_G2_s0h",
+  "data": "G2",
+  "desc": "ours311 with L1 = results/phase_3_11b/models/l1_x2 (frac 0.02 of the Phase 3.8 play pool) for MPC36 and route imagination; L2 unchanged.",
+  "l2_variant": "historical initialisation (GATES A7: no L2 variant passed G2; tie -> historical init)",
+  "g2_status": "data-scaling ablation arm (diagnostic)",
+  "frac": 0.02
+ },
+ "ours_x10": {
+  "planner311": true,
+  "mode": "hyb38",
+  "wm36": "results/phase_3_11b/models/l1_x10",
+  "l2_kind": "311",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08,
+   "pool": "new",
+   "edge": true
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 450,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "label": "Ours with a world model trained on ×10 play data",
+  "wm": "results/phase_3_11b/models/l1_x10",
+  "l2": "results/phase_3_11/models/l2_G2_s0h",
+  "data": "G2",
+  "desc": "ours311 with L1 = results/phase_3_11b/models/l1_x10 (frac 0.1 of the Phase 3.8 play pool) for MPC36 and route imagination; L2 unchanged.",
+  "l2_variant": "historical initialisation (GATES A7: no L2 variant passed G2; tie -> historical init)",
+  "g2_status": "data-scaling ablation arm (diagnostic)",
+  "frac": 0.1
+ },
+ "ours_x100": {
+  "planner311": true,
+  "mode": "hyb38",
+  "wm36": "results/phase_3_8/models/l1_38b_all",
+  "l2_kind": "311",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08,
+   "pool": "new",
+   "edge": true
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 450,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "label": "Ours with a world model trained on ×100 play data",
+  "wm": "results/phase_3_8/models/l1_38b_all",
+  "l2": "results/phase_3_11/models/l2_G2_s0h",
+  "data": "G2",
+  "desc": "ours311 with L1 = results/phase_3_8/models/l1_38b_all (frac 1.0 of the Phase 3.8 play pool) for MPC36 and route imagination; L2 unchanged.",
+  "l2_variant": "historical initialisation (GATES A7: no L2 variant passed G2; tie -> historical init)",
+  "g2_status": "data-scaling ablation arm (diagnostic)",
+  "frac": 1.0
+ }
+}

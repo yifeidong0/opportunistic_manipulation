@@ -1,0 +1,28 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count",
+ "source": "/home/yif/datasets/gso_models/Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count/textured.obj",
+ "source_sha": "bac91752f2f9052a",
+ "method": "coacd",
+ "params": {
+  "threshold": 0.04,
+  "max_convex_hull": 32,
+  "preprocess_mode": "auto",
+  "preprocess_resolution": 50,
+  "resolution": 2000,
+  "mcts_nodes": 20,
+  "mcts_iterations": 150,
+  "mcts_max_depth": 3,
+  "pca": false,
+  "merge": true,
+  "seed": 0
+ },
+ "n_parts": 3,
+ "parts_sha": "9b7ff57decd9c783",
+ "build_s": 18.4,
+ "hull_volume": 0.0008105796370145325,
+ "parts_volume": 0.0008405650049515966,
+ "hull_fill": 1.036992500881843,
+ "hull_gap_max_m": 0.0017382802213708852,
+ "hull_gap_p95_m": 0.0002924527668352025
+}

@@ -1,0 +1,28 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "Markings_Letter_Holder",
+ "source": "/home/yif/datasets/gso_models/Markings_Letter_Holder/textured.obj",
+ "source_sha": "94e2331bf3afa377",
+ "method": "coacd",
+ "params": {
+  "threshold": 0.04,
+  "max_convex_hull": 32,
+  "preprocess_mode": "auto",
+  "preprocess_resolution": 50,
+  "resolution": 2000,
+  "mcts_nodes": 20,
+  "mcts_iterations": 150,
+  "mcts_max_depth": 3,
+  "pca": false,
+  "merge": true,
+  "seed": 0
+ },
+ "n_parts": 15,
+ "parts_sha": "512b6f544ea2843e",
+ "build_s": 46.8,
+ "hull_volume": 0.0021187001430778853,
+ "parts_volume": 0.0008382961258114268,
+ "hull_fill": 0.39566529909872683,
+ "hull_gap_max_m": 0.021991677586626696,
+ "hull_gap_p95_m": 0.0175327146618538
+}

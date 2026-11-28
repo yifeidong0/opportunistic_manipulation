@@ -1,0 +1,28 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "Vtech_Roll_Learn_Turtle",
+ "source": "/home/yif/datasets/gso_models/Vtech_Roll_Learn_Turtle/textured.obj",
+ "source_sha": "44196754b3281bd5",
+ "method": "coacd",
+ "params": {
+  "threshold": 0.04,
+  "max_convex_hull": 32,
+  "preprocess_mode": "auto",
+  "preprocess_resolution": 50,
+  "resolution": 2000,
+  "mcts_nodes": 20,
+  "mcts_iterations": 150,
+  "mcts_max_depth": 3,
+  "pca": false,
+  "merge": true,
+  "seed": 0
+ },
+ "n_parts": 32,
+ "parts_sha": "1863bb5c7eac5cb8",
+ "build_s": 121.0,
+ "hull_volume": 0.002511333824553778,
+ "parts_volume": 0.0020636081013768815,
+ "hull_fill": 0.8217179576847177,
+ "hull_gap_max_m": 0.029176660962159776,
+ "hull_gap_p95_m": 0.01828633131560416
+}

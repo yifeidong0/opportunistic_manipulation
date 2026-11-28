@@ -1,0 +1,28 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "SCHOOL_BUS",
+ "source": "/home/yif/datasets/gso_models/SCHOOL_BUS/textured.obj",
+ "source_sha": "387f1f289ee698e7",
+ "method": "coacd",
+ "params": {
+  "threshold": 0.04,
+  "max_convex_hull": 32,
+  "preprocess_mode": "auto",
+  "preprocess_resolution": 50,
+  "resolution": 2000,
+  "mcts_nodes": 20,
+  "mcts_iterations": 150,
+  "mcts_max_depth": 3,
+  "pca": false,
+  "merge": true,
+  "seed": 0
+ },
+ "n_parts": 17,
+ "parts_sha": "0c159c6ffeda1905",
+ "build_s": 24.2,
+ "hull_volume": 0.0001018959445142375,
+ "parts_volume": 9.715720754993399e-05,
+ "hull_fill": 0.9534943516457479,
+ "hull_gap_max_m": 0.008076089882670848,
+ "hull_gap_p95_m": 0.0033799326078135295
+}

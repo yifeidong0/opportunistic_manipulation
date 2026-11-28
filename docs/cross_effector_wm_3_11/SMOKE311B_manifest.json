@@ -1,0 +1,7451 @@
+{
+ "kind": "smoke_manifest",
+ "version": "3.11",
+ "salt": ":smoke311b",
+ "created": "2026-11-17 15:56 CET",
+ "rule": "Phase 3.11 smoke manifest (GATES_311 G1; CLAUDE_INSTRUCTIONS_311 \u00a77). Outcome-blind, rule-based selection of 8 tool-target pairs from the\nPhase 3.11 in-domain library (ONTOLOGY_311 split311: ID tools x ID targets) and the finite coverage grid per pair.",
+ "outcome_blind": true,
+ "pairs_targets": [
+  "Wrigley_Orbit_Mint_Variety_18_Count",
+  "071_nine_hole_peg_test",
+  "038_padlock",
+  "073-c_lego_duplo",
+  "073-a_lego_duplo",
+  "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+  "Circo_Fish_Toothbrush_Holder_14995988"
+ ],
+ "thin_upright_removed": [
+  "s311_0_00_2",
+  "s311_0_00_3",
+  "s311_0_02_2",
+  "s311_0_02_3",
+  "s311_0_10_2",
+  "s311_0_10_3",
+  "s311_0_12_2",
+  "s311_0_12_3",
+  "s311_1_00_2",
+  "s311_1_00_3",
+  "s311_1_02_2",
+  "s311_1_02_3",
+  "s311_1_10_2",
+  "s311_1_10_3",
+  "s311_1_12_2",
+  "s311_1_12_3"
+ ],
+ "thin_upright_rule": "CLAUDE.md user standard 2026-11-09: face-change goal, thinnest / longest hull extent < 0.4 and goal rest pose >= 1.8x as tall as the start rest pose",
+ "counts": {
+  "pairs": 7,
+  "cells": 152,
+  "thin_upright_removed": 16,
+  "by_kind": {
+   "yaw_only": 0,
+   "single_tip": 108,
+   "multi_tip": 44
+  },
+  "by_region": {
+   "interior": 55,
+   "edge": 38,
+   "fixture": 59
+  }
+ },
+ "pairs": [
+  {
+   "pair": 0,
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "stratum": "broad_box",
+   "tool": "ycb:033_spatula",
+   "tool_class": "thin",
+   "grasps": [
+    "033_spatula:g0",
+    "033_spatula:g1",
+    "033_spatula:g2",
+    "033_spatula:g3"
+   ],
+   "faces": [
+    {
+     "name": "f1_down",
+     "q_xyzw": [
+      -0.001770469946900262,
+      0.7124445031787124,
+      0.7017240585779887,
+      0.0017438289595695905
+     ],
+     "height": 0.050045848342959706,
+     "footprint": 0.22932105659809965,
+     "support_area": 0.042611306564966006
+    },
+    {
+     "name": "f0_down",
+     "q_xyzw": [
+      -0.7021379709474316,
+      -0.001497923379313324,
+      -0.0015190432590935807,
+      0.7120377226572694
+     ],
+     "height": 0.04999049990515814,
+     "footprint": 0.2292829449280313,
+     "support_area": 0.03663810929534115
+    },
+    {
+     "name": "f2_down",
+     "q_xyzw": [
+      0.5045733598568449,
+      0.4994551470664367,
+      0.49542609112856734,
+      -0.5005030157957966
+     ],
+     "height": 0.19310978067703466,
+     "footprint": 0.22815416221207918,
+     "support_area": 0.010539039949682598
+    },
+    {
+     "name": "f3_down",
+     "q_xyzw": [
+      -0.4993497295329587,
+      0.49655922813076714,
+      0.500626597974216,
+      0.5034399566723924
+     ],
+     "height": 0.19312778611336245,
+     "footprint": 0.22815995029030212,
+     "support_area": 0.01042380276843476
+    }
+   ],
+   "target_geom": {
+    "ext": [
+     0.22901299961813493,
+     0.1945739984512329,
+     0.051017001271247864
+    ],
+    "hull_fill": 1.0707850249520436,
+    "tall": false
+   },
+   "n_cells": 16,
+   "cells": [
+    {
+     "id": "s311_0_00_1",
+     "pair": 0,
+     "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+     "stratum": "broad_box",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g0",
+     "start_face": "f1_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 253.3,
+     "kind": "multi_tip",
+     "min_rot_deg": 179.9,
+     "origin_xy": [
+      -0.1420277731670983,
+      -0.07032947494251045
+     ],
+     "q_start_xyzw": [
+      -0.001770469946900262,
+      0.7124445031787124,
+      0.7017240585779887,
+      0.0017438289595695905
+     ],
+     "q_goal_xyzw": [
+      0.4205456292672118,
+      -0.5622644820054629,
+      0.5720065597883541,
+      -0.42403834913656746
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 0,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_0_02_1",
+     "pair": 0,
+     "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+     "stratum": "broad_box",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g3",
+     "start_face": "f1_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 178.2,
+     "kind": "multi_tip",
+     "min_rot_deg": 179.9,
+     "origin_xy": [
+      -0.14163234369580754,
+      0.16552337743956572
+     ],
+     "q_start_xyzw": [
+      -0.7124445031787124,
+      -0.0017704699469002184,
+      0.0017438289595696334,
+      -0.7017240585779887
+     ],
+     "q_goal_xyzw": [
+      -0.009757139107259293,
+      -0.7020717714429687,
+      0.7119218909878847,
+      0.012932405484204984
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.07395233354225682,
+        0.21459750739269165,
+        0.005
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.005
+       ],
+       "yaw": 2.7497124707165037,
+       "mu": 0.6,
+       "height_m": 0.01
+      }
+     ],
+     "entry_k": 3,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_0_10_0",
+     "pair": 0,
+     "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+     "stratum": "broad_box",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g2",
+     "start_face": "f0_down",
+     "yaw_bin": 0,
+     "region": "edge",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 189.3,
+     "kind": "multi_tip",
+     "min_rot_deg": 179.9,
+     "origin_xy": [
+      -0.14459095254787113,
+      -0.20464129471732134
+     ],
+     "q_start_xyzw": [
+      -0.7021379709474316,
+      -0.001497923379313324,
+      -0.0015190432590935807,
+      0.7120377226572694
+     ],
+     "q_goal_xyzw": [
+      -0.7099387790844288,
+      -0.059726331090280305,
+      -0.0553515078274775,
+      -0.699539781504833
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 6,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_0_12_0",
+     "pair": 0,
+     "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+     "stratum": "broad_box",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g1",
+     "start_face": "f0_down",
+     "yaw_bin": 180,
+     "region": "interior",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 33.6,
+     "kind": "multi_tip",
+     "min_rot_deg": 179.9,
+     "origin_xy": [
+      -0.15203658406175033,
+      0.16350833491081992
+     ],
+     "q_start_xyzw": [
+      0.001497923379313281,
+      -0.7021379709474316,
+      0.7120377226572694,
+      0.0015190432590936242
+     ],
+     "q_goal_xyzw": [
+      -0.2075362208822931,
+      0.6815489870106853,
+      0.6723011028060986,
+      -0.20107442028340766
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 9,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_0_20_0",
+     "pair": 0,
+     "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+     "stratum": "broad_box",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g0",
+     "start_face": "f2_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 311.9,
+     "kind": "single_tip",
+     "min_rot_deg": 90.9,
+     "origin_xy": [
+      -0.14649987798039943,
+      -0.07043082148844415
+     ],
+     "q_start_xyzw": [
+      0.5045733598568449,
+      0.4994551470664367,
+      0.49542609112856734,
+      -0.5005030157957966
+     ],
+     "q_goal_xyzw": [
+      -0.28888190625157834,
+      -0.6512507573230527,
+      -0.6400290311889152,
+      -0.2877195415017607
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.24222247217158244,
+        0.09569426422571019,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 4.219134955639525,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 12,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_0_20_1",
+     "pair": 0,
+     "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+     "stratum": "broad_box",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g1",
+     "start_face": "f2_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 303.3,
+     "kind": "single_tip",
+     "min_rot_deg": 89.2,
+     "origin_xy": [
+      -0.14649987798039943,
+      -0.07043082148844415
+     ],
+     "q_start_xyzw": [
+      0.5045733598568449,
+      0.4994551470664367,
+      0.49542609112856734,
+      -0.5005030157957966
+     ],
+     "q_goal_xyzw": [
+      0.6185923486204252,
+      -0.3321798913975573,
+      0.3395369554071052,
+      -0.6258711384080967
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.24222247217158244,
+        0.09569426422571019,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 4.219134955639525,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 13,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_0_20_3",
+     "pair": 0,
+     "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+     "stratum": "broad_box",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g2",
+     "start_face": "f2_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 134.4,
+     "kind": "multi_tip",
+     "min_rot_deg": 179.1,
+     "origin_xy": [
+      -0.14649987798039943,
+      -0.07043082148844415
+     ],
+     "q_start_xyzw": [
+      0.5045733598568449,
+      0.4994551470664367,
+      0.49542609112856734,
+      -0.5005030157957966
+     ],
+     "q_goal_xyzw": [
+      -0.6512414860367046,
+      -0.2679659424090438,
+      0.6580795157773464,
+      -0.26647726260938465
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.24222247217158244,
+        0.09569426422571019,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 4.219134955639525,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 14,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_0_22_0",
+     "pair": 0,
+     "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+     "stratum": "broad_box",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g3",
+     "start_face": "f2_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 297.3,
+     "kind": "single_tip",
+     "min_rot_deg": 90.9,
+     "origin_xy": [
+      -0.14192686199924312,
+      0.02383702634657142
+     ],
+     "q_start_xyzw": [
+      -0.4994551470664367,
+      0.504573359856845,
+      -0.5005030157957967,
+      -0.49542609112856745
+     ],
+     "q_goal_xyzw": [
+      -0.3690296309888499,
+      -0.6094238558881894,
+      -0.5984396772008088,
+      -0.3664555199180339
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 15,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_0_22_1",
+     "pair": 0,
+     "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+     "stratum": "broad_box",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g0",
+     "start_face": "f2_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 52.4,
+     "kind": "single_tip",
+     "min_rot_deg": 89.2,
+     "origin_xy": [
+      -0.14192686199924312,
+      0.02383702634657142
+     ],
+     "q_start_xyzw": [
+      -0.4994551470664367,
+      0.504573359856845,
+      -0.5005030157957967,
+      -0.49542609112856745
+     ],
+     "q_goal_xyzw": [
+      -0.62931636021925,
+      -0.3113854408623207,
+      0.3130499449252349,
+      0.6395308889816667
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 16,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_0_22_3",
+     "pair": 0,
+     "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+     "stratum": "broad_box",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g1",
+     "start_face": "f2_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 207.3,
+     "kind": "multi_tip",
+     "min_rot_deg": 179.1,
+     "origin_xy": [
+      -0.14192686199924312,
+      0.02383702634657142
+     ],
+     "q_start_xyzw": [
+      -0.4994551470664367,
+      0.504573359856845,
+      -0.5005030157957967,
+      -0.49542609112856745
+     ],
+     "q_goal_xyzw": [
+      -0.36482939219619115,
+      -0.6023460251518391,
+      0.37121509999131896,
+      -0.6052091622835636
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 17,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_0_30_0",
+     "pair": 0,
+     "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+     "stratum": "broad_box",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g2",
+     "start_face": "f3_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 186.8,
+     "kind": "single_tip",
+     "min_rot_deg": 90.1,
+     "origin_xy": [
+      -0.1407947014200323,
+      -0.06783252326320974
+     ],
+     "q_start_xyzw": [
+      -0.4993497295329587,
+      0.49655922813076714,
+      0.500626597974216,
+      0.5034399566723924
+     ],
+     "q_goal_xyzw": [
+      -0.7111046065427873,
+      -0.043709761232739744,
+      -0.03957043362248384,
+      -0.7006096460294658
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 18,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_0_30_1",
+     "pair": 0,
+     "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+     "stratum": "broad_box",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g3",
+     "start_face": "f3_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 357.2,
+     "kind": "single_tip",
+     "min_rot_deg": 89.9,
+     "origin_xy": [
+      -0.1407947014200323,
+      -0.06783252326320974
+     ],
+     "q_start_xyzw": [
+      -0.4993497295329587,
+      0.49655922813076714,
+      0.500626597974216,
+      0.5034399566723924
+     ],
+     "q_goal_xyzw": [
+      0.7019593652499835,
+      -0.01590671425741118,
+      0.01916814306096334,
+      -0.7117812924423963
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 19,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_0_30_2",
+     "pair": 0,
+     "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+     "stratum": "broad_box",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g0",
+     "start_face": "f3_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 276.8,
+     "kind": "multi_tip",
+     "min_rot_deg": 179.1,
+     "origin_xy": [
+      -0.1407947014200323,
+      -0.06783252326320974
+     ],
+     "q_start_xyzw": [
+      -0.4993497295329587,
+      0.49655922813076714,
+      0.500626597974216,
+      0.5034399566723924
+     ],
+     "q_goal_xyzw": [
+      -0.7089168810820129,
+      -0.03855612954294263,
+      -0.7027716594839906,
+      0.0454122804727643
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 20,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_0_32_0",
+     "pair": 0,
+     "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+     "stratum": "broad_box",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g1",
+     "start_face": "f3_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 123.1,
+     "kind": "single_tip",
+     "min_rot_deg": 90.1,
+     "origin_xy": [
+      -0.14233570342981536,
+      0.16554764039892772
+     ],
+     "q_start_xyzw": [
+      -0.4965592281307672,
+      -0.49934972953295864,
+      0.5034399566723924,
+      -0.500626597974216
+     ],
+     "q_goal_xyzw": [
+      -0.6273918495544482,
+      0.33757928222277506,
+      0.3355667589365015,
+      -0.6162910397072611
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.1317891399104051,
+        0.2006171808593763,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 3.0734514960321087,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 21,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_0_32_1",
+     "pair": 0,
+     "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+     "stratum": "broad_box",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g2",
+     "start_face": "f3_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 72.2,
+     "kind": "single_tip",
+     "min_rot_deg": 89.9,
+     "origin_xy": [
+      -0.14233570342981536,
+      0.16554764039892772
+     ],
+     "q_start_xyzw": [
+      -0.4965592281307672,
+      -0.49934972953295864,
+      0.5034399566723924,
+      -0.500626597974216
+     ],
+     "q_goal_xyzw": [
+      -0.5665022201276028,
+      -0.41481948918912154,
+      0.4182131903310146,
+      0.5762792321544548
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.1317891399104051,
+        0.2006171808593763,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 3.0734514960321087,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 22,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_0_32_2",
+     "pair": 0,
+     "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+     "stratum": "broad_box",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g3",
+     "start_face": "f3_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 84.2,
+     "kind": "multi_tip",
+     "min_rot_deg": 179.1,
+     "origin_xy": [
+      -0.14233570342981536,
+      0.16554764039892772
+     ],
+     "q_start_xyzw": [
+      -0.4965592281307672,
+      -0.49934972953295864,
+      0.5034399566723924,
+      -0.500626597974216
+     ],
+     "q_goal_xyzw": [
+      0.03977803375271844,
+      0.7088493686525711,
+      0.032286613229424006,
+      -0.7034968764662659
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.1317891399104051,
+        0.2006171808593763,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 3.0734514960321087,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 23,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    }
+   ]
+  },
+  {
+   "pair": 1,
+   "asset": "071_nine_hole_peg_test",
+   "stratum": "broad_box",
+   "tool": "ycb:013_apple",
+   "tool_class": "rounded",
+   "grasps": [
+    "013_apple:g0",
+    "013_apple:h2",
+    "013_apple:g3",
+    "013_apple:h1"
+   ],
+   "faces": [
+    {
+     "name": "f0_down",
+     "q_xyzw": [
+      0.8465654923738698,
+      0.5322845700646351,
+      3.19055389563181e-05,
+      -5.0743774693167e-05
+     ],
+     "height": 0.04336824074792471,
+     "footprint": 0.1939015729259253,
+     "support_area": 0.015820706680070323
+    },
+    {
+     "name": "f1_down",
+     "q_xyzw": [
+      -3.192075150629327e-05,
+      5.076898177826527e-05,
+      0.846570275717633,
+      0.5322769623748026
+     ],
+     "height": 0.04336824074773689,
+     "footprint": 0.19390242578802053,
+     "support_area": 0.01567374305498617
+    },
+    {
+     "name": "f3_down",
+     "q_xyzw": [
+      -0.7053457239789949,
+      0.0027973787191842314,
+      0.0028112859617847605,
+      0.7088523689796699
+     ],
+     "height": 0.15601207038060583,
+     "footprint": 0.1349516539103322,
+     "support_area": 0.005152277199259167
+    },
+    {
+     "name": "f2_down",
+     "q_xyzw": [
+      -0.49999620487167573,
+      0.49999786652007194,
+      0.5000037951192209,
+      0.5000021334511221
+     ],
+     "height": 0.13479401669224206,
+     "footprint": 0.1561278893111156,
+     "support_area": 0.005123268376233433
+    }
+   ],
+   "target_geom": {
+    "ext": [
+     0.15612788498401642,
+     0.13479410111904144,
+     0.04338384047150612
+    ],
+    "hull_fill": 1.0268399784797217,
+    "tall": false
+   },
+   "n_cells": 16,
+   "cells": [
+    {
+     "id": "s311_1_00_1",
+     "pair": 1,
+     "asset": "071_nine_hole_peg_test",
+     "stratum": "broad_box",
+     "tool": "ycb:013_apple",
+     "tool_class": "rounded",
+     "grasp_id": "013_apple:g0",
+     "start_face": "f0_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 283.5,
+     "kind": "multi_tip",
+     "min_rot_deg": 180.0,
+     "origin_xy": [
+      -0.15425552994708117,
+      0.05776331426939023
+     ],
+     "q_start_xyzw": [
+      0.8465654923738698,
+      0.5322845700646351,
+      3.19055389563181e-05,
+      -5.0743774693167e-05
+     ],
+     "q_goal_xyzw": [
+      -6.3463338240186055e-06,
+      -5.96334464417618e-05,
+      -0.3355576466042047,
+      -0.9420196718800642
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 0,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_1_02_1",
+     "pair": 1,
+     "asset": "071_nine_hole_peg_test",
+     "stratum": "broad_box",
+     "tool": "ycb:013_apple",
+     "tool_class": "rounded",
+     "grasp_id": "013_apple:h1",
+     "start_face": "f0_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 27.2,
+     "kind": "multi_tip",
+     "min_rot_deg": 180.0,
+     "origin_xy": [
+      -0.13855195041202517,
+      0.053285954336077024
+     ],
+     "q_start_xyzw": [
+      -0.5322845700646351,
+      0.8465654923738698,
+      -5.0743774693167e-05,
+      -3.19055389563181e-05
+     ],
+     "q_goal_xyzw": [
+      -4.2960130951449854e-05,
+      4.1843171918039814e-05,
+      0.947967239758397,
+      0.3183678827212665
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.23256650020527114,
+        0.1388612184320071,
+        0.005
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.005
+       ],
+       "yaw": 3.955234839134044,
+       "mu": 0.6,
+       "height_m": 0.01
+      }
+     ],
+     "entry_k": 3,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_1_10_0",
+     "pair": 1,
+     "asset": "071_nine_hole_peg_test",
+     "stratum": "broad_box",
+     "tool": "ycb:013_apple",
+     "tool_class": "rounded",
+     "grasp_id": "013_apple:g3",
+     "start_face": "f1_down",
+     "yaw_bin": 0,
+     "region": "edge",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 205.4,
+     "kind": "multi_tip",
+     "min_rot_deg": 180.0,
+     "origin_xy": [
+      -0.13450611398798965,
+      -0.11780923177609043
+     ],
+     "q_start_xyzw": [
+      -3.192075150629327e-05,
+      5.076898177826527e-05,
+      0.846570275717633,
+      0.5322769623748026
+     ],
+     "q_goal_xyzw": [
+      -0.7053113173721398,
+      0.7088976950123923,
+      -5.651478885029506e-05,
+      -1.9974301675167356e-05
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 6,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_1_12_0",
+     "pair": 1,
+     "asset": "071_nine_hole_peg_test",
+     "stratum": "broad_box",
+     "tool": "ycb:013_apple",
+     "tool_class": "rounded",
+     "grasp_id": "013_apple:h2",
+     "start_face": "f1_down",
+     "yaw_bin": 180,
+     "region": "interior",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 139.5,
+     "kind": "multi_tip",
+     "min_rot_deg": 180.0,
+     "origin_xy": [
+      -0.15055015880479428,
+      0.037608288218959
+     ],
+     "q_start_xyzw": [
+      -5.076898177826527e-05,
+      -3.192075150629327e-05,
+      0.5322769623748026,
+      -0.846570275717633
+     ],
+     "q_goal_xyzw": [
+      -0.20616270462798103,
+      0.9785177237166335,
+      -3.6554060528162183e-05,
+      -4.750468129676782e-05
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 9,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_1_20_0",
+     "pair": 1,
+     "asset": "071_nine_hole_peg_test",
+     "stratum": "broad_box",
+     "tool": "ycb:013_apple",
+     "tool_class": "rounded",
+     "grasp_id": "013_apple:g0",
+     "start_face": "f3_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 69.1,
+     "kind": "single_tip",
+     "min_rot_deg": 90.3,
+     "origin_xy": [
+      -0.1511710579328561,
+      0.04077296268147172
+     ],
+     "q_start_xyzw": [
+      -0.7053457239789949,
+      0.0027973787191842314,
+      0.0028112859617847605,
+      0.7088523689796699
+     ],
+     "q_goal_xyzw": [
+      0.3956945395246126,
+      0.9183821795949173,
+      -2.4795507210710697e-06,
+      -5.988944743797244e-05
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.10310727459467686,
+        0.11510214189846726,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 2.5700413274648044,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 12,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_1_20_1",
+     "pair": 1,
+     "asset": "071_nine_hole_peg_test",
+     "stratum": "broad_box",
+     "tool": "ycb:013_apple",
+     "tool_class": "rounded",
+     "grasp_id": "013_apple:h2",
+     "start_face": "f3_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 123.1,
+     "kind": "single_tip",
+     "min_rot_deg": 89.7,
+     "origin_xy": [
+      -0.1511710579328561,
+      0.04077296268147172
+     ],
+     "q_start_xyzw": [
+      -0.7053457239789949,
+      0.0027973787191842314,
+      0.0028112859617847605,
+      0.7088523689796699
+     ],
+     "q_goal_xyzw": [
+      -5.9843804896745896e-05,
+      -3.891388313772807e-06,
+      0.8712000658869476,
+      -0.490928143012961
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.10310727459467686,
+        0.11510214189846726,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 2.5700413274648044,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 13,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_1_20_3",
+     "pair": 1,
+     "asset": "071_nine_hole_peg_test",
+     "stratum": "broad_box",
+     "tool": "ycb:013_apple",
+     "tool_class": "rounded",
+     "grasp_id": "013_apple:g3",
+     "start_face": "f3_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 309.6,
+     "kind": "single_tip",
+     "min_rot_deg": 89.5,
+     "origin_xy": [
+      -0.1511710579328561,
+      0.04077296268147172
+     ],
+     "q_start_xyzw": [
+      -0.7053457239789949,
+      0.0027973787191842314,
+      0.0028112859617847605,
+      0.7088523689796699
+     ],
+     "q_goal_xyzw": [
+      0.23971849877477533,
+      -0.6652286169099091,
+      -0.23972355196680475,
+      -0.665235708017629
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.10310727459467686,
+        0.11510214189846726,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 2.5700413274648044,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 14,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_1_22_0",
+     "pair": 1,
+     "asset": "071_nine_hole_peg_test",
+     "stratum": "broad_box",
+     "tool": "ycb:013_apple",
+     "tool_class": "rounded",
+     "grasp_id": "013_apple:h1",
+     "start_face": "f3_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 298.0,
+     "kind": "single_tip",
+     "min_rot_deg": 90.3,
+     "origin_xy": [
+      -0.1477140666531456,
+      -0.18294928960555537
+     ],
+     "q_start_xyzw": [
+      -0.002797378719184275,
+      -0.705345723978995,
+      0.70885236897967,
+      -0.0028112859617847176
+     ],
+     "q_goal_xyzw": [
+      -0.9997973055130225,
+      -0.020133164083319444,
+      -5.3486346174836513e-05,
+      2.7057436298910126e-05
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 15,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_1_22_1",
+     "pair": 1,
+     "asset": "071_nine_hole_peg_test",
+     "stratum": "broad_box",
+     "tool": "ycb:013_apple",
+     "tool_class": "rounded",
+     "grasp_id": "013_apple:g0",
+     "start_face": "f3_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 225.0,
+     "kind": "single_tip",
+     "min_rot_deg": 89.7,
+     "origin_xy": [
+      -0.1477140666531456,
+      -0.18294928960555537
+     ],
+     "q_start_xyzw": [
+      -0.002797378719184275,
+      -0.705345723978995,
+      0.70885236897967,
+      -0.0028112859617847176
+     ],
+     "q_goal_xyzw": [
+      -3.470964067801895e-05,
+      -4.890464938562762e-05,
+      0.16820978094157973,
+      -0.9857512191213167
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 16,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_1_22_3",
+     "pair": 1,
+     "asset": "071_nine_hole_peg_test",
+     "stratum": "broad_box",
+     "tool": "ycb:013_apple",
+     "tool_class": "rounded",
+     "grasp_id": "013_apple:h2",
+     "start_face": "f3_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 64.1,
+     "kind": "single_tip",
+     "min_rot_deg": 89.5,
+     "origin_xy": [
+      -0.1477140666531456,
+      -0.18294928960555537
+     ],
+     "q_start_xyzw": [
+      -0.002797378719184275,
+      -0.705345723978995,
+      0.70885236897967,
+      -0.0028112859617847176
+     ],
+     "q_goal_xyzw": [
+      -0.6891219772946414,
+      0.15844548532610916,
+      0.6891306749523763,
+      0.15844507385520015
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 17,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_1_30_0",
+     "pair": 1,
+     "asset": "071_nine_hole_peg_test",
+     "stratum": "broad_box",
+     "tool": "ycb:013_apple",
+     "tool_class": "rounded",
+     "grasp_id": "013_apple:g3",
+     "start_face": "f2_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 68.6,
+     "kind": "single_tip",
+     "min_rot_deg": 90.0,
+     "origin_xy": [
+      -0.15260515763404364,
+      0.04376259723170994
+     ],
+     "q_start_xyzw": [
+      -0.49999620487167573,
+      0.49999786652007194,
+      0.5000037951192209,
+      0.5000021334511221
+     ],
+     "q_goal_xyzw": [
+      0.39967562391181694,
+      0.9166566380372784,
+      -2.2196704011604723e-06,
+      -5.9899642315411535e-05
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 18,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_1_30_1",
+     "pair": 1,
+     "asset": "071_nine_hole_peg_test",
+     "stratum": "broad_box",
+     "tool": "ycb:013_apple",
+     "tool_class": "rounded",
+     "grasp_id": "013_apple:h1",
+     "start_face": "f2_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 43.2,
+     "kind": "single_tip",
+     "min_rot_deg": 90.0,
+     "origin_xy": [
+      -0.15260515763404364,
+      0.04376259723170994
+     ],
+     "q_start_xyzw": [
+      -0.49999620487167573,
+      0.49999786652007194,
+      0.5000037951192209,
+      0.5000021334511221
+     ],
+     "q_goal_xyzw": [
+      -4.836327548068812e-05,
+      3.546008280175649e-05,
+      0.9830384816919332,
+      0.18339939998918997
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 19,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_1_30_2",
+     "pair": 1,
+     "asset": "071_nine_hole_peg_test",
+     "stratum": "broad_box",
+     "tool": "ycb:013_apple",
+     "tool_class": "rounded",
+     "grasp_id": "013_apple:g0",
+     "start_face": "f2_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 105.3,
+     "kind": "single_tip",
+     "min_rot_deg": 89.5,
+     "origin_xy": [
+      -0.15260515763404364,
+      0.04376259723170994
+     ],
+     "q_start_xyzw": [
+      -0.49999620487167573,
+      0.49999786652007194,
+      0.5000037951192209,
+      0.5000021334511221
+     ],
+     "q_goal_xyzw": [
+      -0.43030531788869164,
+      -0.5588897467836238,
+      0.5650806824892445,
+      0.42797594163029606
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 20,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_1_32_0",
+     "pair": 1,
+     "asset": "071_nine_hole_peg_test",
+     "stratum": "broad_box",
+     "tool": "ycb:013_apple",
+     "tool_class": "rounded",
+     "grasp_id": "013_apple:h2",
+     "start_face": "f2_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 248.9,
+     "kind": "single_tip",
+     "min_rot_deg": 90.0,
+     "origin_xy": [
+      -0.16150017006910392,
+      0.04530577328329378
+     ],
+     "q_start_xyzw": [
+      -0.499997866520072,
+      -0.4999962048716757,
+      0.5000021334511221,
+      -0.5000037951192209
+     ],
+     "q_goal_xyzw": [
+      -0.917844847373806,
+      0.39693933107776147,
+      -5.9892754201736276e-05,
+      2.3983495021429078e-06
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.11815549529540756,
+        0.12050883327258799,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 2.6886627361014166,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 21,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_1_32_1",
+     "pair": 1,
+     "asset": "071_nine_hole_peg_test",
+     "stratum": "broad_box",
+     "tool": "ycb:013_apple",
+     "tool_class": "rounded",
+     "grasp_id": "013_apple:g3",
+     "start_face": "f2_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 80.5,
+     "kind": "single_tip",
+     "min_rot_deg": 90.0,
+     "origin_xy": [
+      -0.16150017006910392,
+      0.04530577328329378
+     ],
+     "q_start_xyzw": [
+      -0.499997866520072,
+      -0.4999962048716757,
+      0.5000021334511221,
+      -0.5000037951192209
+     ],
+     "q_goal_xyzw": [
+      -5.716200998122182e-05,
+      1.8136386145951264e-05,
+      0.9900778627441001,
+      -0.1405198281654618
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.11815549529540756,
+        0.12050883327258799,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 2.6886627361014166,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 22,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_1_32_2",
+     "pair": 1,
+     "asset": "071_nine_hole_peg_test",
+     "stratum": "broad_box",
+     "tool": "ycb:013_apple",
+     "tool_class": "rounded",
+     "grasp_id": "013_apple:h1",
+     "start_face": "f2_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 335.6,
+     "kind": "single_tip",
+     "min_rot_deg": 89.5,
+     "origin_xy": [
+      -0.16150017006910392,
+      0.04530577328329378
+     ],
+     "q_start_xyzw": [
+      -0.499997866520072,
+      -0.4999962048716757,
+      0.5000021334511221,
+      -0.5000037951192209
+     ],
+     "q_goal_xyzw": [
+      0.6888012763091246,
+      -0.1518987077564259,
+      0.14715847049134712,
+      -0.6934147163851488
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.11815549529540756,
+        0.12050883327258799,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 2.6886627361014166,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 23,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    }
+   ]
+  },
+  {
+   "pair": 2,
+   "asset": "038_padlock",
+   "stratum": "tall",
+   "tool": "ycb:040_large_marker",
+   "tool_class": "asymmetric",
+   "grasps": [
+    "040_large_marker:g0",
+    "040_large_marker:h4",
+    "040_large_marker:h0",
+    "040_large_marker:h6"
+   ],
+   "faces": [
+    {
+     "name": "f2_down",
+     "q_xyzw": [
+      0.7269224616627756,
+      0.0019683847743229258,
+      0.0018595075281449512,
+      -0.6867142072385453
+     ],
+     "height": 0.07143707905524815,
+     "footprint": 0.05555414172529555,
+     "support_area": 0.0014107097890841678
+    },
+    {
+     "name": "f0_down",
+     "q_xyzw": [
+      -0.0,
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "height": 0.029609179124236107,
+     "footprint": 0.07185014337301254,
+     "support_area": 0.0012676807299759364
+    },
+    {
+     "name": "f1_down",
+     "q_xyzw": [
+      0.5312128517000296,
+      0.8397943064285944,
+      0.09470761088357964,
+      -0.059907407885529416
+     ],
+     "height": 0.031084049674438938,
+     "footprint": 0.07053681000220532,
+     "support_area": 0.0012301223096052132
+    },
+    {
+     "name": "f4_down",
+     "q_xyzw": [
+      -0.5118498951429727,
+      0.5371872472290734,
+      0.4853542413296208,
+      0.46246168130984266
+     ],
+     "height": 0.054580924476053255,
+     "footprint": 0.0735726712822029,
+     "support_area": 0.000864314341157869
+    }
+   ],
+   "target_geom": {
+    "ext": [
+     0.07185014337301254,
+     0.055567238479852676,
+     0.029609179124236107
+    ],
+    "hull_fill": 0.8798302405115258,
+    "tall": true
+   },
+   "n_cells": 24,
+   "cells": [
+    {
+     "id": "s311_2_00_1",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:g0",
+     "start_face": "f2_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 192.6,
+     "kind": "single_tip",
+     "min_rot_deg": 93.3,
+     "origin_xy": [
+      -0.14643612711017362,
+      0.05724831298573234
+     ],
+     "q_start_xyzw": [
+      0.7269224616627756,
+      0.0019683847743229258,
+      0.0018595075281449512,
+      -0.6867142072385453
+     ],
+     "q_goal_xyzw": [
+      0.0,
+      0.0,
+      0.9939274615401523,
+      -0.11003727185071935
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 0,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_00_2",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:h4",
+     "start_face": "f2_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 180.5,
+     "kind": "single_tip",
+     "min_rot_deg": 92.2,
+     "origin_xy": [
+      -0.14643612711017362,
+      0.05724831298573234
+     ],
+     "q_start_xyzw": [
+      0.7269224616627756,
+      0.0019683847743229258,
+      0.0018595075281449512,
+      -0.6867142072385453
+     ],
+     "q_goal_xyzw": [
+      -0.8419991815556807,
+      0.5277110470520069,
+      -0.060301284195898655,
+      -0.09445731418563723
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 1,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_00_3",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:h0",
+     "start_face": "f2_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f4_down",
+     "goal_yaw_deg": 9.0,
+     "kind": "single_tip",
+     "min_rot_deg": 92.7,
+     "origin_xy": [
+      -0.14643612711017362,
+      0.05724831298573234
+     ],
+     "q_start_xyzw": [
+      0.7269224616627756,
+      0.0019683847743229258,
+      0.0018595075281449512,
+      -0.6867142072385453
+     ],
+     "q_goal_xyzw": [
+      -0.5522565673397969,
+      0.49555336501075864,
+      0.52000347097443,
+      0.42312638352048354
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 2,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_02_1",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:h6",
+     "start_face": "f2_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 236.3,
+     "kind": "single_tip",
+     "min_rot_deg": 93.3,
+     "origin_xy": [
+      -0.15718705797315763,
+      0.04036299653047011
+     ],
+     "q_start_xyzw": [
+      -0.001968384774322881,
+      0.7269224616627756,
+      -0.6867142072385453,
+      -0.0018595075281449933
+     ],
+     "q_goal_xyzw": [
+      0.0,
+      0.0,
+      0.88190076544426,
+      -0.4714350855725827
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.09538869484767842,
+        0.049707781461497576,
+        0.005
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.005
+       ],
+       "yaw": 1.699306770789967,
+       "mu": 0.6,
+       "height_m": 0.01
+      }
+     ],
+     "entry_k": 3,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_02_2",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:g0",
+     "start_face": "f2_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 40.0,
+     "kind": "single_tip",
+     "min_rot_deg": 92.2,
+     "origin_xy": [
+      -0.15718705797315763,
+      0.04036299653047011
+     ],
+     "q_start_xyzw": [
+      -0.001968384774322881,
+      0.7269224616627756,
+      -0.6867142072385453,
+      -0.0018595075281449933
+     ],
+     "q_goal_xyzw": [
+      0.21191706559024404,
+      0.9708412476985007,
+      0.06850347342896532,
+      -0.08868879978331964
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.09538869484767842,
+        0.049707781461497576,
+        0.005
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.005
+       ],
+       "yaw": 1.699306770789967,
+       "mu": 0.6,
+       "height_m": 0.01
+      }
+     ],
+     "entry_k": 4,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_02_3",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:h4",
+     "start_face": "f2_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f4_down",
+     "goal_yaw_deg": 92.0,
+     "kind": "single_tip",
+     "min_rot_deg": 92.8,
+     "origin_xy": [
+      -0.15718705797315763,
+      0.04036299653047011
+     ],
+     "q_start_xyzw": [
+      -0.001968384774322881,
+      0.7269224616627756,
+      -0.6867142072385453,
+      -0.0018595075281449933
+     ],
+     "q_goal_xyzw": [
+      -0.7419816777635111,
+      0.004862469194457653,
+      0.6698185219879311,
+      -0.027976666321808008
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.09538869484767842,
+        0.049707781461497576,
+        0.005
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.005
+       ],
+       "yaw": 1.699306770789967,
+       "mu": 0.6,
+       "height_m": 0.01
+      }
+     ],
+     "entry_k": 5,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_10_0",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:h0",
+     "start_face": "f0_down",
+     "yaw_bin": 0,
+     "region": "edge",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 23.3,
+     "kind": "single_tip",
+     "min_rot_deg": 93.3,
+     "origin_xy": [
+      -0.14581768559832015,
+      -0.16907492831349372
+     ],
+     "q_start_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "q_goal_xyzw": [
+      0.711581236253467,
+      0.1485674393010686,
+      -0.13670717095896126,
+      -0.6729717747423797
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 6,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_10_2",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:h6",
+     "start_face": "f0_down",
+     "yaw_bin": 0,
+     "region": "edge",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 239.3,
+     "kind": "multi_tip",
+     "min_rot_deg": 167.1,
+     "origin_xy": [
+      -0.14581768559832015,
+      -0.16907492831349372
+     ],
+     "q_start_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "q_goal_xyzw": [
+      -0.9926383745135351,
+      0.045941575552958476,
+      -0.09892954089537527,
+      -0.05264385070517729
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 7,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_10_3",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:g0",
+     "start_face": "f0_down",
+     "yaw_bin": 0,
+     "region": "edge",
+     "goal_face": "f4_down",
+     "goal_yaw_deg": 51.5,
+     "kind": "single_tip",
+     "min_rot_deg": 95.8,
+     "origin_xy": [
+      -0.14581768559832015,
+      -0.16907492831349372
+     ],
+     "q_start_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "q_goal_xyzw": [
+      -0.6943761064660879,
+      0.26153828880761987,
+      0.6380526084151852,
+      0.2057387060111845
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 8,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_12_0",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:h4",
+     "start_face": "f0_down",
+     "yaw_bin": 180,
+     "region": "interior",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 94.8,
+     "kind": "single_tip",
+     "min_rot_deg": 93.3,
+     "origin_xy": [
+      -0.1445878829272252,
+      0.053756871714505536
+     ],
+     "q_start_xyzw": [
+      0.0,
+      0.0,
+      1.0,
+      6.123233995736766e-17
+     ],
+     "q_goal_xyzw": [
+      0.490506895098168,
+      0.5364914963628445,
+      -0.5042996469538333,
+      -0.466113426403649
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 9,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_12_2",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:h0",
+     "start_face": "f0_down",
+     "yaw_bin": 180,
+     "region": "interior",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 34.7,
+     "kind": "multi_tip",
+     "min_rot_deg": 167.1,
+     "origin_xy": [
+      -0.1445878829272252,
+      0.053756871714505536
+     ],
+     "q_start_xyzw": [
+      0.0,
+      0.0,
+      1.0,
+      6.123233995736766e-17
+     ],
+     "q_goal_xyzw": [
+      0.2568012351394648,
+      0.9599451528873962,
+      0.07255066886692803,
+      -0.08540977418188202
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 10,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_12_3",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:h6",
+     "start_face": "f0_down",
+     "yaw_bin": 180,
+     "region": "interior",
+     "goal_face": "f4_down",
+     "goal_yaw_deg": 51.8,
+     "kind": "single_tip",
+     "min_rot_deg": 95.8,
+     "origin_xy": [
+      -0.1445878829272252,
+      0.053756871714505536
+     ],
+     "q_start_xyzw": [
+      0.0,
+      0.0,
+      1.0,
+      6.123233995736766e-17
+     ],
+     "q_goal_xyzw": [
+      -0.6949783131579015,
+      0.2599338338570407,
+      0.638526088502864,
+      0.20426448677587344
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 11,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_20_0",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:g0",
+     "start_face": "f1_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 105.0,
+     "kind": "single_tip",
+     "min_rot_deg": 92.2,
+     "origin_xy": [
+      -0.16503621689049358,
+      0.051669894780376126
+     ],
+     "q_start_xyzw": [
+      0.5312128517000296,
+      0.8397943064285944,
+      0.09470761088357964,
+      -0.059907407885529416
+     ],
+     "q_goal_xyzw": [
+      0.4407610162784655,
+      0.578056974992659,
+      -0.5438199423852239,
+      -0.4193324819944701
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.21920289376236324,
+        0.06529821481479116,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 4.5519867718597755,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 12,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_20_1",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:h4",
+     "start_face": "f1_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 285.0,
+     "kind": "multi_tip",
+     "min_rot_deg": 167.1,
+     "origin_xy": [
+      -0.16503621689049358,
+      0.051669894780376126
+     ],
+     "q_start_xyzw": [
+      0.5312128517000296,
+      0.8397943064285944,
+      0.09470761088357964,
+      -0.059907407885529416
+     ],
+     "q_goal_xyzw": [
+      0.0,
+      0.0,
+      0.6086777677152267,
+      -0.7934175288517444
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.21920289376236324,
+        0.06529821481479116,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 4.5519867718597755,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 13,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_20_3",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:h0",
+     "start_face": "f1_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f4_down",
+     "goal_yaw_deg": 83.0,
+     "kind": "single_tip",
+     "min_rot_deg": 95.6,
+     "origin_xy": [
+      -0.16503621689049358,
+      0.051669894780376126
+     ],
+     "q_start_xyzw": [
+      0.5312128517000296,
+      0.8397943064285944,
+      0.09470761088357964,
+      -0.059907407885529416
+     ],
+     "q_goal_xyzw": [
+      -0.7393233671372711,
+      0.06293975332196423,
+      0.6699528107953562,
+      0.02455152875036554
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.21920289376236324,
+        0.06529821481479116,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 4.5519867718597755,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 14,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_22_0",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:h6",
+     "start_face": "f1_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 154.8,
+     "kind": "single_tip",
+     "min_rot_deg": 92.2,
+     "origin_xy": [
+      -0.14407969958887554,
+      -0.165845191698291
+     ],
+     "q_start_xyzw": [
+      -0.8397943064285944,
+      0.5312128517000296,
+      -0.05990740788552941,
+      -0.09470761088357964
+     ],
+     "q_goal_xyzw": [
+      0.15677893117210165,
+      0.7098172346097429,
+      -0.6697431956674329,
+      -0.15173632409112078
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 15,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_22_1",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:g0",
+     "start_face": "f1_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 186.9,
+     "kind": "multi_tip",
+     "min_rot_deg": 167.1,
+     "origin_xy": [
+      -0.14407969958887554,
+      -0.165845191698291
+     ],
+     "q_start_xyzw": [
+      -0.8397943064285944,
+      0.5312128517000296,
+      -0.05990740788552941,
+      -0.09470761088357964
+     ],
+     "q_goal_xyzw": [
+      0.0,
+      0.0,
+      0.9982028841805177,
+      -0.05992496986812688
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 16,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_22_3",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:h4",
+     "start_face": "f1_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f4_down",
+     "goal_yaw_deg": 206.1,
+     "kind": "single_tip",
+     "min_rot_deg": 95.6,
+     "origin_xy": [
+      -0.14407969958887554,
+      -0.165845191698291
+     ],
+     "q_start_xyzw": [
+      -0.8397943064285944,
+      0.5312128517000296,
+      -0.05990740788552941,
+      -0.09470761088357964
+     ],
+     "q_goal_xyzw": [
+      -0.40766192633514753,
+      -0.6199775863369082,
+      0.34085420167187885,
+      -0.5772849898093699
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 17,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_30_0",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:h0",
+     "start_face": "f4_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 136.1,
+     "kind": "single_tip",
+     "min_rot_deg": 92.7,
+     "origin_xy": [
+      -0.13470504229875724,
+      0.056979072042546534
+     ],
+     "q_start_xyzw": [
+      -0.5118498951429727,
+      0.5371872472290734,
+      0.4853542413296208,
+      0.46246168130984266
+     ],
+     "q_goal_xyzw": [
+      0.26984312036011443,
+      0.6749850592441333,
+      -0.636259730041955,
+      -0.25836682472494316
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 18,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_30_1",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:h6",
+     "start_face": "f4_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 97.8,
+     "kind": "single_tip",
+     "min_rot_deg": 95.8,
+     "origin_xy": [
+      -0.13470504229875724,
+      0.056979072042546534
+     ],
+     "q_start_xyzw": [
+      -0.5118498951429727,
+      0.5371872472290734,
+      0.4853542413296208,
+      0.46246168130984266
+     ],
+     "q_goal_xyzw": [
+      0.0,
+      0.0,
+      0.7535305355878156,
+      0.6574129082522945
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 19,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_30_2",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:g0",
+     "start_face": "f4_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 162.2,
+     "kind": "single_tip",
+     "min_rot_deg": 95.6,
+     "origin_xy": [
+      -0.13470504229875724,
+      0.056979072042546534
+     ],
+     "q_start_xyzw": [
+      -0.5118498951429727,
+      0.5371872472290734,
+      0.4853542413296208,
+      0.46246168130984266
+     ],
+     "q_goal_xyzw": [
+      -0.7474967224218685,
+      0.6547443935534886,
+      -0.04453351768292368,
+      -0.10283576654852847
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 20,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_32_0",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:h4",
+     "start_face": "f4_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 199.8,
+     "kind": "single_tip",
+     "min_rot_deg": 92.7,
+     "origin_xy": [
+      -0.16160295995368215,
+      0.04787911553426151
+     ],
+     "q_start_xyzw": [
+      -0.5371872472290734,
+      -0.5118498951429727,
+      0.4624616813098427,
+      -0.48535424132962074
+     ],
+     "q_goal_xyzw": [
+      -0.12704478887579346,
+      0.7157372153437283,
+      -0.6767877051972937,
+      0.11635403854311191
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.18044929281205896,
+        0.10011000434586802,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 3.6535247657279717,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 21,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_32_1",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:h0",
+     "start_face": "f4_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 243.3,
+     "kind": "single_tip",
+     "min_rot_deg": 95.8,
+     "origin_xy": [
+      -0.16160295995368215,
+      0.04787911553426151
+     ],
+     "q_start_xyzw": [
+      -0.5371872472290734,
+      -0.5118498951429727,
+      0.4624616813098427,
+      -0.48535424132962074
+     ],
+     "q_goal_xyzw": [
+      0.0,
+      0.0,
+      0.8513346623178597,
+      -0.5246230005786402
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.18044929281205896,
+        0.10011000434586802,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 3.6535247657279717,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 22,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_2_32_2",
+     "pair": 2,
+     "asset": "038_padlock",
+     "stratum": "tall",
+     "tool": "ycb:040_large_marker",
+     "tool_class": "asymmetric",
+     "grasp_id": "040_large_marker:h6",
+     "start_face": "f4_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 79.2,
+     "kind": "single_tip",
+     "min_rot_deg": 95.6,
+     "origin_xy": [
+      -0.16160295995368215,
+      0.04787911553426151
+     ],
+     "q_start_xyzw": [
+      -0.5371872472290734,
+      -0.5118498951429727,
+      0.4624616813098427,
+      -0.48535424132962074
+     ],
+     "q_goal_xyzw": [
+      -0.12641285083431916,
+      0.9856273951474267,
+      0.03474226383279014,
+      -0.1065429687150284
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.18044929281205896,
+        0.10011000434586802,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 3.6535247657279717,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 23,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    }
+   ]
+  },
+  {
+   "pair": 3,
+   "asset": "073-c_lego_duplo",
+   "stratum": "tall",
+   "tool": "ycb:037_scissors",
+   "tool_class": "thin",
+   "grasps": [
+    "037_scissors:g0",
+    "037_scissors:h0",
+    "037_scissors:h5",
+    "037_scissors:h3"
+   ],
+   "faces": [
+    {
+     "name": "f0_down",
+     "q_xyzw": [
+      -0.0008067328291164085,
+      0.0004140990784770902,
+      0.45665689764040784,
+      0.8896424312843524
+     ],
+     "height": 0.024401339524741286,
+     "footprint": 0.07108033917431911,
+     "support_area": 0.002170964576224365
+    },
+    {
+     "name": "f1_down",
+     "q_xyzw": [
+      0.7542755166569158,
+      -0.6565553030330558,
+      -0.001242095040419881,
+      -0.0014269656707083655
+     ],
+     "height": 0.024401677706238377,
+     "footprint": 0.06901051636213608,
+     "support_area": 0.0014760438924598278
+    },
+    {
+     "name": "f2_down",
+     "q_xyzw": [
+      0.5018306176360517,
+      0.5025768777224793,
+      0.4981560668609608,
+      -0.4974163710930321
+     ],
+     "height": 0.03353920465027592,
+     "footprint": 0.06557340087156174,
+     "support_area": 0.001293904134101596
+    },
+    {
+     "name": "f3_down",
+     "q_xyzw": [
+      -0.498121125587127,
+      0.4983553063515547,
+      0.5018734874969171,
+      0.5016376535137125
+     ],
+     "height": 0.033538482523265176,
+     "footprint": 0.06562567060150502,
+     "support_area": 0.00126585297391246
+    }
+   ],
+   "target_geom": {
+    "ext": [
+     0.06561270356178284,
+     0.03362882137298584,
+     0.024380959570407867
+    ],
+    "hull_fill": 0.8608834243665839,
+    "tall": true
+   },
+   "n_cells": 24,
+   "cells": [
+    {
+     "id": "s311_3_00_1",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:g0",
+     "start_face": "f0_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 46.9,
+     "kind": "multi_tip",
+     "min_rot_deg": 179.7,
+     "origin_xy": [
+      -0.14377360473985704,
+      0.04857118687333825
+     ],
+     "q_start_xyzw": [
+      -0.0008067328291164085,
+      0.0004140990784770902,
+      0.45665689764040784,
+      0.8896424312843524
+     ],
+     "q_goal_xyzw": [
+      0.9533058352735497,
+      -0.30200067119509005,
+      -0.0017075078621218093,
+      -0.0008145231829776551
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 0,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_00_2",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:h0",
+     "start_face": "f0_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 305.4,
+     "kind": "single_tip",
+     "min_rot_deg": 90.6,
+     "origin_xy": [
+      -0.14377360473985704,
+      0.04857118687333825
+     ],
+     "q_start_xyzw": [
+      -0.0008067328291164085,
+      0.0004140990784770902,
+      0.45665689764040784,
+      0.8896424312843524
+     ],
+     "q_goal_xyzw": [
+      -0.6764727473739861,
+      -0.21633795062020028,
+      -0.6708402020364936,
+      0.21343836701347654
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 1,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_00_3",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:h5",
+     "start_face": "f0_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 268.5,
+     "kind": "single_tip",
+     "min_rot_deg": 89.5,
+     "origin_xy": [
+      -0.14377360473985704,
+      0.04857118687333825
+     ],
+     "q_start_xyzw": [
+      -0.0008067328291164085,
+      0.0004140990784770902,
+      0.45665689764040784,
+      0.8896424312843524
+     ],
+     "q_goal_xyzw": [
+      -0.009099141685452618,
+      -0.7045565078441377,
+      0.00882988503033766,
+      -0.709534612267374
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 2,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_02_1",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:h3",
+     "start_face": "f0_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 273.7,
+     "kind": "multi_tip",
+     "min_rot_deg": 179.7,
+     "origin_xy": [
+      -0.1442953361932623,
+      0.05879976100169941
+     ],
+     "q_start_xyzw": [
+      -0.0004140990784770903,
+      -0.0008067328291164086,
+      0.8896424312843525,
+      -0.45665689764040784
+     ],
+     "q_goal_xyzw": [
+      -0.1013675319593852,
+      0.9948472467838207,
+      -6.95386770671664e-05,
+      0.0018905542804182032
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.21474489388660056,
+        0.06700276579653602,
+        0.005
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.005
+       ],
+       "yaw": 4.597466250014765,
+       "mu": 0.6,
+       "height_m": 0.01
+      }
+     ],
+     "entry_k": 3,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_02_2",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:g0",
+     "start_face": "f0_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 174.0,
+     "kind": "single_tip",
+     "min_rot_deg": 90.6,
+     "origin_xy": [
+      -0.1442953361932623,
+      0.05879976100169941
+     ],
+     "q_start_xyzw": [
+      -0.0004140990784770903,
+      -0.0008067328291164086,
+      0.8896424312843525,
+      -0.45665689764040784
+     ],
+     "q_goal_xyzw": [
+      -0.4755810620612462,
+      0.5274847298519211,
+      -0.47062026202432145,
+      -0.5235447279401274
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.21474489388660056,
+        0.06700276579653602,
+        0.005
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.005
+       ],
+       "yaw": 4.597466250014765,
+       "mu": 0.6,
+       "height_m": 0.01
+      }
+     ],
+     "entry_k": 4,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_02_3",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:h0",
+     "start_face": "f0_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 352.8,
+     "kind": "single_tip",
+     "min_rot_deg": 89.5,
+     "origin_xy": [
+      -0.1442953361932623,
+      0.05879976100169941
+     ],
+     "q_start_xyzw": [
+      -0.0004140990784770903,
+      -0.0008067328291164086,
+      0.8896424312843525,
+      -0.45665689764040784
+     ],
+     "q_goal_xyzw": [
+      0.46604777973556316,
+      -0.5284715073951389,
+      -0.46958797580928385,
+      -0.5319816405200475
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.21474489388660056,
+        0.06700276579653602,
+        0.005
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.005
+       ],
+       "yaw": 4.597466250014765,
+       "mu": 0.6,
+       "height_m": 0.01
+      }
+     ],
+     "entry_k": 5,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_10_0",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:h5",
+     "start_face": "f1_down",
+     "yaw_bin": 0,
+     "region": "edge",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 341.0,
+     "kind": "multi_tip",
+     "min_rot_deg": 179.7,
+     "origin_xy": [
+      -0.14316544398874212,
+      -0.18440860626554406
+     ],
+     "q_start_xyzw": [
+      0.754275516656916,
+      -0.6565553030330559,
+      -0.0012420950404198811,
+      -0.0014269656707083657
+     ],
+     "q_goal_xyzw": [
+      0.0007273625781446383,
+      -0.0005415160055663404,
+      -0.3036305587372537,
+      -0.9527894108904648
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 6,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_10_2",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:h3",
+     "start_face": "f1_down",
+     "yaw_bin": 0,
+     "region": "edge",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 200.6,
+     "kind": "single_tip",
+     "min_rot_deg": 89.7,
+     "origin_xy": [
+      -0.14316544398874212,
+      -0.18440860626554406
+     ],
+     "q_start_xyzw": [
+      0.754275516656916,
+      -0.6565553030330559,
+      -0.0012420950404198811,
+      -0.0014269656707083657
+     ],
+     "q_goal_xyzw": [
+      -0.5842182131765427,
+      0.40386453943254896,
+      -0.5784837706511095,
+      -0.4011720831202213
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 7,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_10_3",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:g0",
+     "start_face": "f1_down",
+     "yaw_bin": 0,
+     "region": "edge",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 57.6,
+     "kind": "single_tip",
+     "min_rot_deg": 90.2,
+     "origin_xy": [
+      -0.14316544398874212,
+      -0.18440860626554406
+     ],
+     "q_start_xyzw": [
+      0.754275516656916,
+      -0.6565553030330559,
+      -0.0012420950404198811,
+      -0.0014269656707083657
+     ],
+     "q_goal_xyzw": [
+      -0.6766540321690504,
+      0.19652477674406382,
+      0.6815238750828686,
+      0.1975918534937414
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 8,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_12_0",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:h0",
+     "start_face": "f1_down",
+     "yaw_bin": 180,
+     "region": "interior",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 321.8,
+     "kind": "multi_tip",
+     "min_rot_deg": 179.7,
+     "origin_xy": [
+      -0.15862305392249407,
+      0.055933187648509256
+     ],
+     "q_start_xyzw": [
+      0.6565553030330559,
+      0.754275516656916,
+      -0.0014269656707083657,
+      0.0012420950404198811
+     ],
+     "q_goal_xyzw": [
+      0.0006265968530787475,
+      -0.0006554939268075261,
+      -0.14007236969710898,
+      -0.9901408530868384
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 9,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_12_2",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:h5",
+     "start_face": "f1_down",
+     "yaw_bin": 180,
+     "region": "interior",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 247.7,
+     "kind": "single_tip",
+     "min_rot_deg": 89.7,
+     "origin_xy": [
+      -0.15862305392249407,
+      0.055933187648509256
+     ],
+     "q_start_xyzw": [
+      0.6565553030330559,
+      0.754275516656916,
+      -0.0014269656707083657,
+      0.0012420950404198811
+     ],
+     "q_goal_xyzw": [
+      -0.6969308490664643,
+      0.1367657794835906,
+      -0.6905982398861974,
+      -0.13658910735424434
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 10,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_12_3",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:h3",
+     "start_face": "f1_down",
+     "yaw_bin": 180,
+     "region": "interior",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 178.7,
+     "kind": "single_tip",
+     "min_rot_deg": 90.2,
+     "origin_xy": [
+      -0.15862305392249407,
+      0.055933187648509256
+     ],
+     "q_start_xyzw": [
+      0.6565553030330559,
+      0.754275516656916,
+      -0.0014269656707083657,
+      0.0012420950404198811
+     ],
+     "q_goal_xyzw": [
+      -0.5038153014922511,
+      -0.49259801979627416,
+      0.5071388076249052,
+      -0.49631397590220155
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 11,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_20_0",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:g0",
+     "start_face": "f2_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 182.3,
+     "kind": "single_tip",
+     "min_rot_deg": 90.6,
+     "origin_xy": [
+      -0.1491606283680351,
+      0.04509433679567344
+     ],
+     "q_start_xyzw": [
+      0.5018306176360517,
+      0.5025768777224793,
+      0.4981560668609608,
+      -0.4974163710930321
+     ],
+     "q_goal_xyzw": [
+      -0.0003981026035893241,
+      -0.0008147454948541545,
+      0.880459981723214,
+      -0.47411960335768993
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.08163176133638818,
+        0.05499576226222455,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 1.7218762618489605,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 12,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_20_1",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:h0",
+     "start_face": "f2_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 79.3,
+     "kind": "single_tip",
+     "min_rot_deg": 89.7,
+     "origin_xy": [
+      -0.1491606283680351,
+      0.04509433679567344
+     ],
+     "q_start_xyzw": [
+      0.5018306176360517,
+      0.5025768777224793,
+      0.4981560668609608,
+      -0.4974163710930321
+     ],
+     "q_goal_xyzw": [
+      0.9997026791470257,
+      -0.0243099624669455,
+      -0.001866872776090667,
+      -0.0003062958581296323
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.08163176133638818,
+        0.05499576226222455,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 1.7218762618489605,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 13,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_20_3",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:h5",
+     "start_face": "f2_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 38.5,
+     "kind": "multi_tip",
+     "min_rot_deg": 179.8,
+     "origin_xy": [
+      -0.1491606283680351,
+      0.04509433679567344
+     ],
+     "q_start_xyzw": [
+      0.5018306176360517,
+      0.5025768777224793,
+      0.4981560668609608,
+      -0.4974163710930321
+     ],
+     "q_goal_xyzw": [
+      -0.6344748130640374,
+      0.3064708447997837,
+      0.6390989343365163,
+      0.30833404775501333
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.08163176133638818,
+        0.05499576226222455,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 1.7218762618489605,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 14,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_22_0",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:h3",
+     "start_face": "f2_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 214.1,
+     "kind": "single_tip",
+     "min_rot_deg": 90.6,
+     "origin_xy": [
+      -0.1476784554567288,
+      -0.19280254254664428
+     ],
+     "q_start_xyzw": [
+      -0.5025768777224793,
+      0.5018306176360517,
+      -0.49741637109303205,
+      -0.49815606686096087
+     ],
+     "q_goal_xyzw": [
+      -0.00015901231754470262,
+      -0.0008927547184074706,
+      0.7163756171774215,
+      -0.6977142343522627
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 15,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_22_1",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:g0",
+     "start_face": "f2_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 8.2,
+     "kind": "single_tip",
+     "min_rot_deg": 89.7,
+     "origin_xy": [
+      -0.1476784554567288,
+      -0.19280254254664428
+     ],
+     "q_start_xyzw": [
+      -0.5025768777224793,
+      0.5018306176360517,
+      -0.49741637109303205,
+      -0.49815606686096087
+     ],
+     "q_goal_xyzw": [
+      0.7992256709400735,
+      -0.6010280757828828,
+      -0.0013408040407489788,
+      -0.0013346443867663974
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 16,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_22_3",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:h0",
+     "start_face": "f2_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 87.0,
+     "kind": "multi_tip",
+     "min_rot_deg": 179.8,
+     "origin_xy": [
+      -0.1476784554567288,
+      -0.19280254254664428
+     ],
+     "q_start_xyzw": [
+      -0.5025768777224793,
+      0.5018306176360517,
+      -0.49741637109303205,
+      -0.49815606686096087
+     ],
+     "q_goal_xyzw": [
+      -0.7043755251073293,
+      0.018378975888566296,
+      0.7093567443653441,
+      0.01817531563581537
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 17,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_30_0",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:h5",
+     "start_face": "f3_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 217.8,
+     "kind": "single_tip",
+     "min_rot_deg": 89.5,
+     "origin_xy": [
+      -0.15940141126408852,
+      0.05929275080923368
+     ],
+     "q_start_xyzw": [
+      -0.498121125587127,
+      0.4983553063515547,
+      0.5018734874969171,
+      0.5016376535137125
+     ],
+     "q_goal_xyzw": [
+      -0.00013019713560964038,
+      -0.0008974099454813195,
+      0.6935489590123342,
+      -0.7204089249565162
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 18,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_30_1",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:h3",
+     "start_face": "f3_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 266.9,
+     "kind": "single_tip",
+     "min_rot_deg": 90.2,
+     "origin_xy": [
+      -0.15940141126408852,
+      0.05929275080923368
+     ],
+     "q_start_xyzw": [
+      -0.498121125587127,
+      0.4983553063515547,
+      0.5018734874969171,
+      0.5016376535137125
+     ],
+     "q_goal_xyzw": [
+      -0.042333054240445256,
+      0.999101763329222,
+      -0.00018126540972394326,
+      0.0018831287704385627
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 19,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_30_2",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:g0",
+     "start_face": "f3_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 122.9,
+     "kind": "multi_tip",
+     "min_rot_deg": 179.8,
+     "origin_xy": [
+      -0.15940141126408852,
+      0.05929275080923368
+     ],
+     "q_start_xyzw": [
+      -0.498121125587127,
+      0.4983553063515547,
+      0.5018734874969171,
+      0.5016376535137125
+     ],
+     "q_goal_xyzw": [
+      -0.20154524820421738,
+      0.6810264310175909,
+      -0.19876909453792782,
+      -0.675332037029427
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 20,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_32_0",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:h0",
+     "start_face": "f3_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 241.4,
+     "kind": "single_tip",
+     "min_rot_deg": 89.5,
+     "origin_xy": [
+      -0.1502119229899328,
+      0.04842334801603944
+     ],
+     "q_start_xyzw": [
+      -0.49835530635155484,
+      -0.498121125587127,
+      0.5016376535137126,
+      -0.5018734874969172
+     ],
+     "q_goal_xyzw": [
+      5.5513163860303075e-05,
+      -0.0009051045204880808,
+      0.5320936761246383,
+      -0.8466850049057584
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.15039745647026134,
+        0.09573173925496097,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 3.145406660930626,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 21,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_32_1",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:h5",
+     "start_face": "f3_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 179.8,
+     "kind": "single_tip",
+     "min_rot_deg": 90.2,
+     "origin_xy": [
+      -0.1502119229899328,
+      0.04842334801603944
+     ],
+     "q_start_xyzw": [
+      -0.49835530635155484,
+      -0.498121125587127,
+      0.5016376535137126,
+      -0.5018734874969172
+     ],
+     "q_goal_xyzw": [
+      0.6578672767704302,
+      0.7531315071908382,
+      -0.0014291256253755914,
+      0.001239609237506186
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.15039745647026134,
+        0.09573173925496097,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 3.145406660930626,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 22,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_3_32_2",
+     "pair": 3,
+     "asset": "073-c_lego_duplo",
+     "stratum": "tall",
+     "tool": "ycb:037_scissors",
+     "tool_class": "thin",
+     "grasp_id": "037_scissors:h3",
+     "start_face": "f3_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 107.7,
+     "kind": "multi_tip",
+     "min_rot_deg": 179.8,
+     "origin_xy": [
+      -0.1502119229899328,
+      0.04842334801603944
+     ],
+     "q_start_xyzw": [
+      -0.49835530635155484,
+      -0.498121125587127,
+      0.5016376535137126,
+      -0.5018734874969172
+     ],
+     "q_goal_xyzw": [
+      -0.11002702040462103,
+      0.7016491584824557,
+      -0.10802561236881109,
+      -0.6956385413805697
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.15039745647026134,
+        0.09573173925496097,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 3.145406660930626,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 23,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    }
+   ]
+  },
+  {
+   "pair": 4,
+   "asset": "073-a_lego_duplo",
+   "stratum": "small",
+   "tool": "ycb:017_orange",
+   "tool_class": "rounded",
+   "grasps": [
+    "017_orange:g0",
+    "017_orange:g1",
+    "017_orange:g2",
+    "017_orange:g3"
+   ],
+   "faces": [
+    {
+     "name": "f1_down",
+     "q_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "height": 0.024941619485616684,
+     "footprint": 0.06547179818153381,
+     "support_area": 0.00211773324126007
+    },
+    {
+     "name": "f3_down",
+     "q_xyzw": [
+      0.0,
+      0.7071067811865476,
+      0.7071067811865476,
+      0.0
+     ],
+     "height": 0.03273595869541169,
+     "footprint": 0.06547179818153383,
+     "support_area": 0.0011557212481676335
+    },
+    {
+     "name": "f2_down",
+     "q_xyzw": [
+      0.7071067811865476,
+      -0.0,
+      0.0,
+      -0.7071067811865476
+     ],
+     "height": 0.03273595869541169,
+     "footprint": 0.06547179818153383,
+     "support_area": 0.0011543365754943325
+    },
+    {
+     "name": "f0_down",
+     "q_xyzw": [
+      1.0,
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "height": 0.024941619485616684,
+     "footprint": 0.06547179818153381,
+     "support_area": 0.000628556482068946
+    }
+   ],
+   "target_geom": {
+    "ext": [
+     0.06547179818153381,
+     0.03273595869541168,
+     0.024941619485616684
+    ],
+    "hull_fill": 0.8556538648827009,
+    "tall": false
+   },
+   "n_cells": 24,
+   "cells": [
+    {
+     "id": "s311_4_00_1",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g0",
+     "start_face": "f1_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 205.2,
+     "kind": "single_tip",
+     "min_rot_deg": 90.0,
+     "origin_xy": [
+      -0.14184442118915486,
+      0.04429608350082049
+     ],
+     "q_start_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "q_goal_xyzw": [
+      -0.6900413985239742,
+      -0.15441136073190298,
+      -0.15441136073190298,
+      -0.6900413985239742
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 0,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_00_2",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g1",
+     "start_face": "f1_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 5.5,
+     "kind": "single_tip",
+     "min_rot_deg": 90.0,
+     "origin_xy": [
+      -0.14184442118915486,
+      0.04429608350082049
+     ],
+     "q_start_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "q_goal_xyzw": [
+      0.7062948792411073,
+      0.03387541228958981,
+      -0.03387541228958981,
+      -0.7062948792411073
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 1,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_00_3",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g2",
+     "start_face": "f1_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 319.3,
+     "kind": "multi_tip",
+     "min_rot_deg": 180.0,
+     "origin_xy": [
+      -0.14184442118915486,
+      0.04429608350082049
+     ],
+     "q_start_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "q_goal_xyzw": [
+      -0.9376163649653897,
+      0.34767161539172164,
+      0.0,
+      0.0
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 2,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_02_1",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g3",
+     "start_face": "f1_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 129.1,
+     "kind": "single_tip",
+     "min_rot_deg": 90.0,
+     "origin_xy": [
+      -0.14346108207759692,
+      0.055129076383633846
+     ],
+     "q_start_xyzw": [
+      0.0,
+      0.0,
+      1.0,
+      6.123233995736766e-17
+     ],
+     "q_goal_xyzw": [
+      -0.6386188334933985,
+      0.30358851346441124,
+      0.30358851346441124,
+      -0.6386188334933985
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.16607038431351326,
+        0.11248872681399594,
+        0.005
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.005
+       ],
+       "yaw": 3.51681593349862,
+       "mu": 0.6,
+       "height_m": 0.01
+      }
+     ],
+     "entry_k": 3,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_02_2",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g0",
+     "start_face": "f1_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 208.1,
+     "kind": "single_tip",
+     "min_rot_deg": 90.0,
+     "origin_xy": [
+      -0.14346108207759692,
+      0.055129076383633846
+     ],
+     "q_start_xyzw": [
+      0.0,
+      0.0,
+      1.0,
+      6.123233995736766e-17
+     ],
+     "q_goal_xyzw": [
+      -0.171582272710048,
+      0.6859734132542272,
+      -0.6859734132542272,
+      0.171582272710048
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.16607038431351326,
+        0.11248872681399594,
+        0.005
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.005
+       ],
+       "yaw": 3.51681593349862,
+       "mu": 0.6,
+       "height_m": 0.01
+      }
+     ],
+     "entry_k": 4,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_02_3",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g1",
+     "start_face": "f1_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 309.1,
+     "kind": "multi_tip",
+     "min_rot_deg": 180.0,
+     "origin_xy": [
+      -0.14346108207759692,
+      0.055129076383633846
+     ],
+     "q_start_xyzw": [
+      0.0,
+      0.0,
+      1.0,
+      6.123233995736766e-17
+     ],
+     "q_goal_xyzw": [
+      -0.9028870536164972,
+      0.4298778528974487,
+      0.0,
+      0.0
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.16607038431351326,
+        0.11248872681399594,
+        0.005
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.005
+       ],
+       "yaw": 3.51681593349862,
+       "mu": 0.6,
+       "height_m": 0.01
+      }
+     ],
+     "entry_k": 5,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_10_0",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g2",
+     "start_face": "f3_down",
+     "yaw_bin": 0,
+     "region": "edge",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 21.4,
+     "kind": "single_tip",
+     "min_rot_deg": 90.0,
+     "origin_xy": [
+      -0.1577742386602946,
+      -0.19252919025719167
+     ],
+     "q_start_xyzw": [
+      0.0,
+      0.7071067811865476,
+      0.7071067811865476,
+      0.0
+     ],
+     "q_goal_xyzw": [
+      0.0,
+      0.0,
+      0.1859570577283698,
+      0.9825578724334806
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 6,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_10_2",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g3",
+     "start_face": "f3_down",
+     "yaw_bin": 0,
+     "region": "edge",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 354.4,
+     "kind": "multi_tip",
+     "min_rot_deg": 180.0,
+     "origin_xy": [
+      -0.1577742386602946,
+      -0.19252919025719167
+     ],
+     "q_start_xyzw": [
+      0.0,
+      0.7071067811865476,
+      0.7071067811865476,
+      0.0
+     ],
+     "q_goal_xyzw": [
+      -0.7062607626730049,
+      0.03457940295241701,
+      -0.03457940295241701,
+      0.7062607626730049
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 7,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_10_3",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g0",
+     "start_face": "f3_down",
+     "yaw_bin": 0,
+     "region": "edge",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 245.7,
+     "kind": "single_tip",
+     "min_rot_deg": 90.0,
+     "origin_xy": [
+      -0.1577742386602946,
+      -0.19252919025719167
+     ],
+     "q_start_xyzw": [
+      0.0,
+      0.7071067811865476,
+      0.7071067811865476,
+      0.0
+     ],
+     "q_goal_xyzw": [
+      -0.5427523947407674,
+      0.8398927538698988,
+      0.0,
+      0.0
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 8,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_12_0",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g1",
+     "start_face": "f3_down",
+     "yaw_bin": 180,
+     "region": "interior",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 251.6,
+     "kind": "single_tip",
+     "min_rot_deg": 90.0,
+     "origin_xy": [
+      -0.15787919223011262,
+      0.0407650039932276
+     ],
+     "q_start_xyzw": [
+      -0.7071067811865476,
+      4.329780281177467e-17,
+      4.329780281177467e-17,
+      -0.7071067811865476
+     ],
+     "q_goal_xyzw": [
+      0.0,
+      0.0,
+      0.810953456945707,
+      -0.5851106653170898
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 9,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_12_2",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g2",
+     "start_face": "f3_down",
+     "yaw_bin": 180,
+     "region": "interior",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 60.1,
+     "kind": "multi_tip",
+     "min_rot_deg": 180.0,
+     "origin_xy": [
+      -0.15787919223011262,
+      0.0407650039932276
+     ],
+     "q_start_xyzw": [
+      -0.7071067811865476,
+      4.329780281177467e-17,
+      4.329780281177467e-17,
+      -0.7071067811865476
+     ],
+     "q_goal_xyzw": [
+      0.6122136410744593,
+      0.35382828841452624,
+      -0.35382828841452624,
+      -0.6122136410744593
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 10,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_12_3",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g3",
+     "start_face": "f3_down",
+     "yaw_bin": 180,
+     "region": "interior",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 235.3,
+     "kind": "single_tip",
+     "min_rot_deg": 90.0,
+     "origin_xy": [
+      -0.15787919223011262,
+      0.0407650039932276
+     ],
+     "q_start_xyzw": [
+      -0.7071067811865476,
+      4.329780281177467e-17,
+      4.329780281177467e-17,
+      -0.7071067811865476
+     ],
+     "q_goal_xyzw": [
+      -0.46414590102371805,
+      0.8857587609292279,
+      0.0,
+      0.0
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 11,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_20_0",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g0",
+     "start_face": "f2_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 74.2,
+     "kind": "single_tip",
+     "min_rot_deg": 90.0,
+     "origin_xy": [
+      -0.14948370204506398,
+      0.05463616293252468
+     ],
+     "q_start_xyzw": [
+      0.7071067811865476,
+      0.0,
+      0.0,
+      -0.7071067811865476
+     ],
+     "q_goal_xyzw": [
+      0.0,
+      0.0,
+      0.6029757046536103,
+      0.7977595499882669
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.21192145781777583,
+        0.06975927191114763,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 4.448265548829175,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 12,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_20_1",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g1",
+     "start_face": "f2_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 262.3,
+     "kind": "multi_tip",
+     "min_rot_deg": 180.0,
+     "origin_xy": [
+      -0.14948370204506398,
+      0.05463616293252468
+     ],
+     "q_start_xyzw": [
+      0.7071067811865476,
+      0.0,
+      0.0,
+      -0.7071067811865476
+     ],
+     "q_goal_xyzw": [
+      -0.5324763445475368,
+      -0.46526222982023047,
+      -0.46526222982023047,
+      -0.5324763445475368
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.21192145781777583,
+        0.06975927191114763,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 4.448265548829175,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 13,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_20_3",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g2",
+     "start_face": "f2_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 152.4,
+     "kind": "single_tip",
+     "min_rot_deg": 90.0,
+     "origin_xy": [
+      -0.14948370204506398,
+      0.05463616293252468
+     ],
+     "q_start_xyzw": [
+      0.7071067811865476,
+      0.0,
+      0.0,
+      -0.7071067811865476
+     ],
+     "q_goal_xyzw": [
+      0.23817656932913514,
+      0.971221870543803,
+      0.0,
+      -0.0
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.21192145781777583,
+        0.06975927191114763,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 4.448265548829175,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 14,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_22_0",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g3",
+     "start_face": "f2_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 343.2,
+     "kind": "single_tip",
+     "min_rot_deg": 90.0,
+     "origin_xy": [
+      -0.15560302897705663,
+      -0.19252919025719167
+     ],
+     "q_start_xyzw": [
+      4.329780281177467e-17,
+      0.7071067811865476,
+      -0.7071067811865476,
+      -4.329780281177467e-17
+     ],
+     "q_goal_xyzw": [
+      0.0,
+      0.0,
+      0.14579886625159102,
+      -0.9893142527022194
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 15,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_22_1",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g0",
+     "start_face": "f2_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 323.2,
+     "kind": "multi_tip",
+     "min_rot_deg": 180.0,
+     "origin_xy": [
+      -0.15560302897705663,
+      -0.19252919025719167
+     ],
+     "q_start_xyzw": [
+      4.329780281177467e-17,
+      0.7071067811865476,
+      -0.7071067811865476,
+      -4.329780281177467e-17
+     ],
+     "q_goal_xyzw": [
+      -0.222973612933234,
+      -0.6710311229261281,
+      -0.6710311229261281,
+      -0.222973612933234
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 16,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_22_3",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g1",
+     "start_face": "f2_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 238.0,
+     "kind": "single_tip",
+     "min_rot_deg": 90.0,
+     "origin_xy": [
+      -0.15560302897705663,
+      -0.19252919025719167
+     ],
+     "q_start_xyzw": [
+      4.329780281177467e-17,
+      0.7071067811865476,
+      -0.7071067811865476,
+      -4.329780281177467e-17
+     ],
+     "q_goal_xyzw": [
+      -0.4845501499369706,
+      0.8747634835748801,
+      0.0,
+      0.0
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 17,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_30_0",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g2",
+     "start_face": "f0_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 239.2,
+     "kind": "multi_tip",
+     "min_rot_deg": 180.0,
+     "origin_xy": [
+      -0.15712272234985658,
+      0.04644842769117294
+     ],
+     "q_start_xyzw": [
+      1.0,
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "q_goal_xyzw": [
+      0.0,
+      0.0,
+      0.8693366139272504,
+      -0.49422044846961044
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 18,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_30_1",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g3",
+     "start_face": "f0_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 66.6,
+     "kind": "single_tip",
+     "min_rot_deg": 90.0,
+     "origin_xy": [
+      -0.15712272234985658,
+      0.04644842769117294
+     ],
+     "q_start_xyzw": [
+      1.0,
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "q_goal_xyzw": [
+      -0.3882564972373708,
+      0.5909796040075896,
+      0.5909796040075896,
+      -0.3882564972373708
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 19,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_30_2",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g0",
+     "start_face": "f0_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 84.9,
+     "kind": "single_tip",
+     "min_rot_deg": 90.0,
+     "origin_xy": [
+      -0.15712272234985658,
+      0.04644842769117294
+     ],
+     "q_start_xyzw": [
+      1.0,
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "q_goal_xyzw": [
+      0.5219396520267494,
+      0.4770524076474154,
+      -0.4770524076474154,
+      -0.5219396520267494
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 20,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_32_0",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g1",
+     "start_face": "f0_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 265.7,
+     "kind": "multi_tip",
+     "min_rot_deg": 180.0,
+     "origin_xy": [
+      -0.1560975830140263,
+      0.0542938831039214
+     ],
+     "q_start_xyzw": [
+      6.123233995736766e-17,
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "q_goal_xyzw": [
+      0.0,
+      0.0,
+      0.732957104329851,
+      -0.6802748585773254
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.22479356886685126,
+        0.061044196050563396,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 4.614471583863933,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 21,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_32_1",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g2",
+     "start_face": "f0_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 51.6,
+     "kind": "single_tip",
+     "min_rot_deg": 90.0,
+     "origin_xy": [
+      -0.1560975830140263,
+      0.0542938831039214
+     ],
+     "q_start_xyzw": [
+      6.123233995736766e-17,
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "q_goal_xyzw": [
+      -0.30777348582260183,
+      0.6366125049232106,
+      0.6366125049232106,
+      -0.30777348582260183
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.22479356886685126,
+        0.061044196050563396,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 4.614471583863933,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 22,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_4_32_2",
+     "pair": 4,
+     "asset": "073-a_lego_duplo",
+     "stratum": "small",
+     "tool": "ycb:017_orange",
+     "tool_class": "rounded",
+     "grasp_id": "017_orange:g3",
+     "start_face": "f0_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 111.1,
+     "kind": "single_tip",
+     "min_rot_deg": 90.0,
+     "origin_xy": [
+      -0.1560975830140263,
+      0.0542938831039214
+     ],
+     "q_start_xyzw": [
+      6.123233995736766e-17,
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "q_goal_xyzw": [
+      0.39987076211123024,
+      0.5831838248859308,
+      -0.5831838248859308,
+      -0.39987076211123024
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.22479356886685126,
+        0.061044196050563396,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 4.614471583863933,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 23,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    }
+   ]
+  },
+  {
+   "pair": 5,
+   "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "stratum": "nonconvex",
+   "tool": "ycb:009_gelatin_box",
+   "tool_class": "asymmetric",
+   "grasps": [
+    "009_gelatin_box:g0",
+    "009_gelatin_box:g2",
+    "009_gelatin_box:g3",
+    "009_gelatin_box:g1"
+   ],
+   "faces": [
+    {
+     "name": "f1_down",
+     "q_xyzw": [
+      0.3727212589890344,
+      0.641575472897532,
+      0.5796937797879209,
+      -0.33677128343897
+     ],
+     "height": 0.05426642389480041,
+     "footprint": 0.09988713926101501,
+     "support_area": 0.003645618953013203
+    },
+    {
+     "name": "f2_down",
+     "q_xyzw": [
+      0.6196939037049654,
+      0.397020464570656,
+      0.3652210706196097,
+      -0.5700594583010334
+     ],
+     "height": 0.0636662958024315,
+     "footprint": 0.09991695424618338,
+     "support_area": 0.002016272918703295
+    },
+    {
+     "name": "f0_down",
+     "q_xyzw": [
+      -0.4674660209582602,
+      0.44117141489713374,
+      0.525788450597756,
+      0.5571263834581197
+     ],
+     "height": 0.04558654011083174,
+     "footprint": 0.10183601109155056,
+     "support_area": 0.0018976314184480762
+    },
+    {
+     "name": "f3_down",
+     "q_xyzw": [
+      0.0049253817355737915,
+      0.005715210840309911,
+      0.7574882984179039,
+      -0.6528051430095801
+     ],
+     "height": 0.09813633725370496,
+     "footprint": 0.10080524629389878,
+     "support_area": 0.0014223761521979848
+    }
+   ],
+   "target_geom": {
+    "ext": [
+     0.10144300013780594,
+     0.09813200237476849,
+     0.05306000076234341
+    ],
+    "hull_fill": 0.39615530696621964,
+    "tall": false
+   },
+   "n_cells": 24,
+   "cells": [
+    {
+     "id": "s311_5_00_1",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g0",
+     "start_face": "f1_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 120.7,
+     "kind": "single_tip",
+     "min_rot_deg": 54.2,
+     "origin_xy": [
+      -0.16552786869088676,
+      0.0045843524032851135
+     ],
+     "q_start_xyzw": [
+      0.3727212589890344,
+      0.641575472897532,
+      0.5796937797879209,
+      -0.33677128343897
+     ],
+     "q_goal_xyzw": [
+      -0.03839062721536146,
+      0.7349639061334983,
+      -0.3146755561756933,
+      -0.5994443350041101
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 0,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_00_2",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g2",
+     "start_face": "f1_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 280.1,
+     "kind": "multi_tip",
+     "min_rot_deg": 153.6,
+     "origin_xy": [
+      -0.16552786869088676,
+      0.0045843524032851135
+     ],
+     "q_start_xyzw": [
+      0.3727212589890344,
+      0.641575472897532,
+      0.5796937797879209,
+      -0.33677128343897
+     ],
+     "q_goal_xyzw": [
+      0.07496520649919003,
+      -0.6383861808399531,
+      -0.04519641270565794,
+      -0.7647225550522572
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 1,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_00_3",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g3",
+     "start_face": "f1_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 354.8,
+     "kind": "single_tip",
+     "min_rot_deg": 95.0,
+     "origin_xy": [
+      -0.16552786869088676,
+      0.0045843524032851135
+     ],
+     "q_start_xyzw": [
+      0.3727212589890344,
+      0.641575472897532,
+      0.5796937797879209,
+      -0.33677128343897
+     ],
+     "q_goal_xyzw": [
+      -0.005181491287667269,
+      -0.005484083170972884,
+      -0.7865380047025328,
+      0.6174957847130362
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 2,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_02_1",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g1",
+     "start_face": "f1_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 49.9,
+     "kind": "single_tip",
+     "min_rot_deg": 54.2,
+     "origin_xy": [
+      -0.14381275749235056,
+      0.09698795631827198
+     ],
+     "q_start_xyzw": [
+      -0.6415754728975319,
+      0.3727212589890344,
+      -0.3367712834389699,
+      -0.5796937797879208
+     ],
+     "q_goal_xyzw": [
+      0.39430311156559766,
+      0.6214264556539947,
+      0.09057934194669334,
+      -0.6709318886709035
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.10447418393082139,
+        0.12197163166026126,
+        0.005
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.005
+       ],
+       "yaw": 2.5535116210338997,
+       "mu": 0.6,
+       "height_m": 0.01
+      }
+     ],
+     "entry_k": 3,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_02_2",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g0",
+     "start_face": "f1_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 106.0,
+     "kind": "multi_tip",
+     "min_rot_deg": 153.6,
+     "origin_xy": [
+      -0.14381275749235056,
+      0.09698795631827198
+     ],
+     "q_start_xyzw": [
+      -0.6415754728975319,
+      0.3727212589890344,
+      -0.3367712834389699,
+      -0.5796937797879208
+     ],
+     "q_goal_xyzw": [
+      -0.6336273767595408,
+      -0.10804186916982828,
+      0.761340148001378,
+      -0.08487921399466797
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.10447418393082139,
+        0.12197163166026126,
+        0.005
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.005
+       ],
+       "yaw": 2.5535116210338997,
+       "mu": 0.6,
+       "height_m": 0.01
+      }
+     ],
+     "entry_k": 4,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_02_3",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g2",
+     "start_face": "f1_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 105.5,
+     "kind": "single_tip",
+     "min_rot_deg": 95.0,
+     "origin_xy": [
+      -0.14381275749235056,
+      0.09698795631827198
+     ],
+     "q_start_xyzw": [
+      -0.6415754728975319,
+      0.3727212589890344,
+      -0.3367712834389699,
+      -0.5796937797879208
+     ],
+     "q_goal_xyzw": [
+      -0.0015684252231256421,
+      0.007379909383575322,
+      -0.06118652522237633,
+      -0.9980978339376463
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.10447418393082139,
+        0.12197163166026126,
+        0.005
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.005
+       ],
+       "yaw": 2.5535116210338997,
+       "mu": 0.6,
+       "height_m": 0.01
+      }
+     ],
+     "entry_k": 5,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_10_0",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g3",
+     "start_face": "f2_down",
+     "yaw_bin": 0,
+     "region": "edge",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 27.2,
+     "kind": "single_tip",
+     "min_rot_deg": 54.2,
+     "origin_xy": [
+      -0.16247690742923465,
+      -0.2029421747683283
+     ],
+     "q_start_xyzw": [
+      0.6196939037049654,
+      0.397020464570656,
+      0.3652210706196097,
+      -0.5700594583010334
+     ],
+     "q_goal_xyzw": [
+      0.2111535547099724,
+      0.7113047171637521,
+      0.4840840166100694,
+      -0.46381293700866044
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 6,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_10_2",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g1",
+     "start_face": "f2_down",
+     "yaw_bin": 0,
+     "region": "edge",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 295.1,
+     "kind": "multi_tip",
+     "min_rot_deg": 151.7,
+     "origin_xy": [
+      -0.16247690742923465,
+      -0.2029421747683283
+     ],
+     "q_start_xyzw": [
+      0.6196939037049654,
+      0.397020464570656,
+      0.3652210706196097,
+      -0.5700594583010334
+     ],
+     "q_goal_xyzw": [
+      0.15786089208245885,
+      -0.6230863799055615,
+      -0.14488069164626888,
+      -0.7522319370481497
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 7,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_10_3",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g0",
+     "start_face": "f2_down",
+     "yaw_bin": 0,
+     "region": "edge",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 261.0,
+     "kind": "single_tip",
+     "min_rot_deg": 94.1,
+     "origin_xy": [
+      -0.16247690742923465,
+      -0.2029421747683283
+     ],
+     "q_start_xyzw": [
+      0.6196939037049654,
+      0.397020464570656,
+      0.3652210706196097,
+      -0.5700594583010334
+     ],
+     "q_goal_xyzw": [
+      -0.007544666841146767,
+      3.197571610256142e-05,
+      -0.9883780681359061,
+      -0.15182842753497777
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 8,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_12_0",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g2",
+     "start_face": "f2_down",
+     "yaw_bin": 180,
+     "region": "interior",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 261.6,
+     "kind": "single_tip",
+     "min_rot_deg": 54.2,
+     "origin_xy": [
+      -0.1375105963299368,
+      0.09182650337291444
+     ],
+     "q_start_xyzw": [
+      -0.39702046457065593,
+      0.6196939037049654,
+      -0.5700594583010334,
+      -0.36522107061960973
+     ],
+     "q_goal_xyzw": [
+      -0.7292433539387897,
+      -0.13691002542607184,
+      -0.6336699028298611,
+      -0.2189114659434992
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 9,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_12_2",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g3",
+     "start_face": "f2_down",
+     "yaw_bin": 180,
+     "region": "interior",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 330.9,
+     "kind": "multi_tip",
+     "min_rot_deg": 151.7,
+     "origin_xy": [
+      -0.1375105963299368,
+      0.09182650337291444
+     ],
+     "q_start_xyzw": [
+      -0.39702046457065593,
+      0.6196939037049654,
+      -0.5700594583010334,
+      -0.36522107061960973
+     ],
+     "q_goal_xyzw": [
+      0.34176668267601934,
+      -0.5443824323814248,
+      -0.3691172594976069,
+      -0.6712642927104712
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 10,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_12_3",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g1",
+     "start_face": "f2_down",
+     "yaw_bin": 180,
+     "region": "interior",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 51.9,
+     "kind": "single_tip",
+     "min_rot_deg": 94.1,
+     "origin_xy": [
+      -0.1375105963299368,
+      0.09182650337291444
+     ],
+     "q_start_xyzw": [
+      -0.39702046457065593,
+      0.6196939037049654,
+      -0.5700594583010334,
+      -0.36522107061960973
+     ],
+     "q_goal_xyzw": [
+      0.001925494392737322,
+      0.007294894895326247,
+      0.39515548586709504,
+      -0.9185832673029428
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 11,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_20_0",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g0",
+     "start_face": "f0_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 211.6,
+     "kind": "multi_tip",
+     "min_rot_deg": 153.5,
+     "origin_xy": [
+      -0.15042254505520042,
+      -0.0045441791810988605
+     ],
+     "q_start_xyzw": [
+      -0.4674660209582602,
+      0.44117141489713374,
+      0.525788450597756,
+      0.5571263834581197
+     ],
+     "q_goal_xyzw": [
+      -0.7187705783508962,
+      0.18414418270252483,
+      -0.481761122639793,
+      -0.46622526356556865
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.13487385690000175,
+        0.12251157416220028,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 2.8461349681091024,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 12,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_20_1",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g2",
+     "start_face": "f0_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 146.2,
+     "kind": "multi_tip",
+     "min_rot_deg": 151.7,
+     "origin_xy": [
+      -0.15042254505520042,
+      -0.0045441791810988605
+     ],
+     "q_start_xyzw": [
+      -0.4674660209582602,
+      0.44117141489713374,
+      0.525788450597756,
+      0.5571263834581197
+     ],
+     "q_goal_xyzw": [
+      -0.1994319746515208,
+      0.7084297220357102,
+      -0.43905460514900646,
+      -0.5153496581161685
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.13487385690000175,
+        0.12251157416220028,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 2.8461349681091024,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 13,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_20_3",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g3",
+     "start_face": "f0_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 62.0,
+     "kind": "single_tip",
+     "min_rot_deg": 80.9,
+     "origin_xy": [
+      -0.15042254505520042,
+      -0.0045441791810988605
+     ],
+     "q_start_xyzw": [
+      -0.4674660209582602,
+      0.44117141489713374,
+      0.525788450597756,
+      0.5571263834581197
+     ],
+     "q_goal_xyzw": [
+      0.0012803005055990481,
+      0.007435311076591392,
+      0.31332700954743425,
+      -0.9496153232061242
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.13487385690000175,
+        0.12251157416220028,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 2.8461349681091024,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 14,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_22_0",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g1",
+     "start_face": "f0_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 169.7,
+     "kind": "multi_tip",
+     "min_rot_deg": 153.6,
+     "origin_xy": [
+      -0.15226067952103997,
+      -0.10743457261012214
+     ],
+     "q_start_xyzw": [
+      -0.4411714148971338,
+      -0.4674660209582602,
+      0.5571263834581197,
+      -0.525788450597756
+     ],
+     "q_goal_xyzw": [
+      -0.6055573305834656,
+      0.4287663042995448,
+      -0.2834169467057987,
+      -0.6075644903990851
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 15,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_22_1",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g0",
+     "start_face": "f0_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 158.5,
+     "kind": "multi_tip",
+     "min_rot_deg": 151.7,
+     "origin_xy": [
+      -0.15226067952103997,
+      -0.10743457261012214
+     ],
+     "q_start_xyzw": [
+      -0.4411714148971338,
+      -0.4674660209582602,
+      0.5571263834581197,
+      -0.525788450597756
+     ],
+     "q_goal_xyzw": [
+      -0.27466246602012656,
+      0.6827930237903292,
+      -0.4920670537389118,
+      -0.4649991731688439
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 16,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_22_3",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g2",
+     "start_face": "f0_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 224.8,
+     "kind": "single_tip",
+     "min_rot_deg": 80.9,
+     "origin_xy": [
+      -0.15226067952103997,
+      -0.10743457261012214
+     ],
+     "q_start_xyzw": [
+      -0.4411714148971338,
+      -0.4674660209582602,
+      0.5571263834581197,
+      -0.525788450597756
+     ],
+     "q_goal_xyzw": [
+      -0.007160029527340871,
+      0.0023784443146575196,
+      -0.8920407492766128,
+      -0.451891998833603
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 17,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_30_0",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g3",
+     "start_face": "f3_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 359.0,
+     "kind": "single_tip",
+     "min_rot_deg": 95.0,
+     "origin_xy": [
+      -0.1661652135658233,
+      0.05380831807399094
+     ],
+     "q_start_xyzw": [
+      0.0049253817355737915,
+      0.005715210840309911,
+      0.7574882984179039,
+      -0.6528051430095801
+     ],
+     "q_goal_xyzw": [
+      -0.3782711861544476,
+      -0.6383189908277599,
+      -0.5825925663181405,
+      0.3317313330766036
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 18,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_30_1",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g1",
+     "start_face": "f3_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 183.6,
+     "kind": "single_tip",
+     "min_rot_deg": 94.1,
+     "origin_xy": [
+      -0.1661652135658233,
+      0.05380831807399094
+     ],
+     "q_start_xyzw": [
+      0.0049253817355737915,
+      0.005715210840309911,
+      0.7574882984179039,
+      -0.6528051430095801
+     ],
+     "q_goal_xyzw": [
+      -0.41645571087302036,
+      0.6068034479617314,
+      -0.5813450275090186,
+      -0.3469757562331121
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 19,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_30_2",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g0",
+     "start_face": "f3_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 220.3,
+     "kind": "single_tip",
+     "min_rot_deg": 80.9,
+     "origin_xy": [
+      -0.1661652135658233,
+      0.05380831807399094
+     ],
+     "q_start_xyzw": [
+      0.0049253817355737915,
+      0.005715210840309911,
+      0.7574882984179039,
+      -0.6528051430095801
+     ],
+     "q_goal_xyzw": [
+      -0.25314915039474883,
+      -0.5908233286925156,
+      0.3419180994702891,
+      -0.685518282164479
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 20,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_32_0",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g2",
+     "start_face": "f3_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 156.4,
+     "kind": "single_tip",
+     "min_rot_deg": 95.0,
+     "origin_xy": [
+      -0.14350060346653146,
+      0.04388337052853784
+     ],
+     "q_start_xyzw": [
+      -0.005715210840309911,
+      0.0049253817355737915,
+      -0.6528051430095801,
+      -0.7574882984179039
+     ],
+     "q_goal_xyzw": [
+      -0.5516559578906046,
+      0.49620149984644546,
+      -0.2109280712097111,
+      -0.6363718444822087
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.11252269026614502,
+        0.10815789626267541,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 2.5701814716213236,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 21,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_32_1",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g3",
+     "start_face": "f3_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f2_down",
+     "goal_yaw_deg": 46.9,
+     "kind": "single_tip",
+     "min_rot_deg": 94.1,
+     "origin_xy": [
+      -0.14350060346653146,
+      0.04388337052853784
+     ],
+     "q_start_xyzw": [
+      -0.005715210840309911,
+      0.0049253817355737915,
+      -0.6528051430095801,
+      -0.7574882984179039
+     ],
+     "q_goal_xyzw": [
+      0.4105923959220854,
+      0.6107861065773843,
+      0.10828341251389675,
+      -0.6683030143560231
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.11252269026614502,
+        0.10815789626267541,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 2.5701814716213236,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 22,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_5_32_2",
+     "pair": 5,
+     "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+     "stratum": "nonconvex",
+     "tool": "ycb:009_gelatin_box",
+     "tool_class": "asymmetric",
+     "grasp_id": "009_gelatin_box:g1",
+     "start_face": "f3_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 252.7,
+     "kind": "single_tip",
+     "min_rot_deg": 80.9,
+     "origin_xy": [
+      -0.14350060346653146,
+      0.04388337052853784
+     ],
+     "q_start_xyzw": [
+      -0.005715210840309911,
+      0.0049253817355737915,
+      -0.6528051430095801,
+      -0.7574882984179039
+     ],
+     "q_goal_xyzw": [
+      -0.07820771796713138,
+      -0.63799706184532,
+      0.13702288986438177,
+      -0.7537028788457201
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.11252269026614502,
+        0.10815789626267541,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 2.5701814716213236,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 23,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    }
+   ]
+  },
+  {
+   "pair": 6,
+   "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+   "stratum": "nonconvex",
+   "tool": "ycb:033_spatula",
+   "tool_class": "thin",
+   "grasps": [
+    "033_spatula:g0",
+    "033_spatula:g1",
+    "033_spatula:g2",
+    "033_spatula:g3"
+   ],
+   "faces": [
+    {
+     "name": "f0_down",
+     "q_xyzw": [
+      -0.004131403816010793,
+      0.0044320049192115045,
+      0.7314643728467568,
+      0.6818527407665133
+     ],
+     "height": 0.10120670729215556,
+     "footprint": 0.1540783266346532,
+     "support_area": 0.006856103996181921
+    },
+    {
+     "name": "f3_down",
+     "q_xyzw": [
+      0.34659144151024673,
+      0.612807861521862,
+      0.6181514303629784,
+      -0.34961365343626927
+     ],
+     "height": 0.10937495414502406,
+     "footprint": 0.14466576947012366,
+     "support_area": 0.002904637791880966
+    },
+    {
+     "name": "f4_down",
+     "q_xyzw": [
+      0.6540786513192021,
+      0.7563518210847792,
+      0.008042030016340967,
+      -0.006954594410062556
+     ],
+     "height": 0.10132713350366702,
+     "footprint": 0.15476075880677503,
+     "support_area": 0.002491072488830087
+    },
+    {
+     "name": "f1_down",
+     "q_xyzw": [
+      0.4913418370327321,
+      0.6199764298814482,
+      0.47942515032978505,
+      -0.37995256388662135
+     ],
+     "height": 0.11008212011001631,
+     "footprint": 0.15380663854151544,
+     "support_area": 0.0009451270555819704
+    }
+   ],
+   "target_geom": {
+    "ext": [
+     0.15469100326299667,
+     0.10576799884438515,
+     0.10189300198544515
+    ],
+    "hull_fill": 0.5278025832019634,
+    "tall": false
+   },
+   "n_cells": 24,
+   "cells": [
+    {
+     "id": "s311_6_00_1",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g0",
+     "start_face": "f0_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 22.4,
+     "kind": "single_tip",
+     "min_rot_deg": 90.1,
+     "origin_xy": [
+      -0.14508824088274036,
+      0.04224666566607973
+     ],
+     "q_start_xyzw": [
+      -0.004131403816010793,
+      0.0044320049192115045,
+      0.7314643728467568,
+      0.6818527407665133
+     ],
+     "q_goal_xyzw": [
+      0.2210308590693704,
+      0.6684343361993043,
+      0.5385193215963535,
+      -0.4629663462890742
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 0,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_00_2",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g1",
+     "start_face": "f0_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f4_down",
+     "goal_yaw_deg": 171.5,
+     "kind": "multi_tip",
+     "min_rot_deg": 179.4,
+     "origin_xy": [
+      -0.14508824088274036,
+      0.04224666566607973
+     ],
+     "q_start_xyzw": [
+      -0.004131403816010793,
+      0.0044320049192115045,
+      0.7314643728467568,
+      0.6818527407665133
+     ],
+     "q_goal_xyzw": [
+      -0.7059041801402999,
+      0.7082275395875672,
+      -0.006340752733232061,
+      -0.00853437080095613
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 1,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_00_3",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g2",
+     "start_face": "f0_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 118.0,
+     "kind": "single_tip",
+     "min_rot_deg": 105.2,
+     "origin_xy": [
+      -0.14508824088274036,
+      0.04224666566607973
+     ],
+     "q_start_xyzw": [
+      -0.004131403816010793,
+      0.0044320049192115045,
+      0.7314643728467568,
+      0.6818527407665133
+     ],
+     "q_goal_xyzw": [
+      -0.2785812040363158,
+      0.7403918470546004,
+      -0.07893884850222019,
+      -0.6066144440828108
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 2,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_02_1",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g3",
+     "start_face": "f0_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 16.2,
+     "kind": "single_tip",
+     "min_rot_deg": 90.1,
+     "origin_xy": [
+      -0.16308506545655893,
+      0.053662899131919344
+     ],
+     "q_start_xyzw": [
+      -0.0044320049192115045,
+      -0.004131403816010793,
+      0.6818527407665133,
+      -0.7314643728467568
+     ],
+     "q_goal_xyzw": [
+      0.25672225136962135,
+      0.6555553280409376,
+      0.5626798645488492,
+      -0.43328081836164933
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.09409409247962681,
+        0.1301042882462501,
+        0.005
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.005
+       ],
+       "yaw": 2.4934176915014916,
+       "mu": 0.6,
+       "height_m": 0.01
+      }
+     ],
+     "entry_k": 3,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_02_2",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g0",
+     "start_face": "f0_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f4_down",
+     "goal_yaw_deg": 247.5,
+     "kind": "multi_tip",
+     "min_rot_deg": 179.4,
+     "origin_xy": [
+      -0.16308506545655893,
+      0.053662899131919344
+     ],
+     "q_start_xyzw": [
+      -0.0044320049192115045,
+      -0.004131403816010793,
+      0.6818527407665133,
+      -0.7314643728467568
+     ],
+     "q_goal_xyzw": [
+      -0.9922614256463458,
+      0.1237102362138611,
+      -0.010250246465210867,
+      -0.002823663860064535
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.09409409247962681,
+        0.1301042882462501,
+        0.005
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.005
+       ],
+       "yaw": 2.4934176915014916,
+       "mu": 0.6,
+       "height_m": 0.01
+      }
+     ],
+     "entry_k": 4,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_02_3",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g1",
+     "start_face": "f0_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 269.7,
+     "kind": "single_tip",
+     "min_rot_deg": 105.2,
+     "origin_xy": [
+      -0.16308506545655893,
+      0.053662899131919344
+     ],
+     "q_start_xyzw": [
+      -0.0044320049192115045,
+      -0.004131403816010793,
+      0.6818527407665133,
+      -0.7314643728467568
+     ],
+     "q_goal_xyzw": [
+      -0.7860690515987501,
+      -0.08878637590243021,
+      -0.6074751056315142,
+      -0.07201681477776367
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.09409409247962681,
+        0.1301042882462501,
+        0.005
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.005
+       ],
+       "yaw": 2.4934176915014916,
+       "mu": 0.6,
+       "height_m": 0.01
+      }
+     ],
+     "entry_k": 5,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_10_0",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g2",
+     "start_face": "f3_down",
+     "yaw_bin": 0,
+     "region": "edge",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 330.9,
+     "kind": "single_tip",
+     "min_rot_deg": 90.1,
+     "origin_xy": [
+      -0.15331567007919664,
+      -0.2052251388800339
+     ],
+     "q_start_xyzw": [
+      0.34659144151024673,
+      0.612807861521862,
+      0.6181514303629784,
+      -0.34961365343626927
+     ],
+     "q_goal_xyzw": [
+      0.00288671219270562,
+      -0.005327105950828107,
+      -0.5369030109278933,
+      -0.8436222174003407
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 6,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_10_2",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g3",
+     "start_face": "f3_down",
+     "yaw_bin": 0,
+     "region": "edge",
+     "goal_face": "f4_down",
+     "goal_yaw_deg": 64.3,
+     "kind": "single_tip",
+     "min_rot_deg": 89.4,
+     "origin_xy": [
+      -0.15331567007919664,
+      -0.2052251388800339
+     ],
+     "q_start_xyzw": [
+      0.34659144151024673,
+      0.612807861521862,
+      0.6181514303629784,
+      -0.34961365343626927
+     ],
+     "q_goal_xyzw": [
+      0.15148526084287756,
+      0.9884023346376583,
+      0.0031099772686075575,
+      -0.010167038486252854
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 7,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_10_3",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g0",
+     "start_face": "f3_down",
+     "yaw_bin": 0,
+     "region": "edge",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 320.3,
+     "kind": "single_tip",
+     "min_rot_deg": 23.3,
+     "origin_xy": [
+      -0.15331567007919664,
+      -0.2052251388800339
+     ],
+     "q_start_xyzw": [
+      0.34659144151024673,
+      0.612807861521862,
+      0.6181514303629784,
+      -0.34961365343626927
+     ],
+     "q_goal_xyzw": [
+      -0.6727517026481933,
+      -0.416164295694865,
+      -0.5799957845395288,
+      0.19446674648672083
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 8,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_12_0",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g1",
+     "start_face": "f3_down",
+     "yaw_bin": 180,
+     "region": "interior",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 137.0,
+     "kind": "single_tip",
+     "min_rot_deg": 90.1,
+     "origin_xy": [
+      -0.13724614674697025,
+      0.0964924458300172
+     ],
+     "q_start_xyzw": [
+      -0.612807861521862,
+      0.3465914415102468,
+      -0.3496136534362692,
+      -0.6181514303629784
+     ],
+     "q_goal_xyzw": [
+      -0.005638061174292891,
+      -0.0022188806389246366,
+      0.9025449543004516,
+      -0.43055300986254985
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 9,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_12_2",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g2",
+     "start_face": "f3_down",
+     "yaw_bin": 180,
+     "region": "interior",
+     "goal_face": "f4_down",
+     "goal_yaw_deg": 356.3,
+     "kind": "single_tip",
+     "min_rot_deg": 89.4,
+     "origin_xy": [
+      -0.13724614674697025,
+      0.0964924458300172
+     ],
+     "q_start_xyzw": [
+      -0.612807861521862,
+      0.3465914415102468,
+      -0.3496136534362692,
+      -0.6181514303629784
+     ],
+     "q_goal_xyzw": [
+      -0.6781900434035477,
+      -0.7348096518133808,
+      -0.008262672244416642,
+      0.006690954907451494
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 10,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_12_3",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g3",
+     "start_face": "f3_down",
+     "yaw_bin": 180,
+     "region": "interior",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 131.2,
+     "kind": "single_tip",
+     "min_rot_deg": 23.2,
+     "origin_xy": [
+      -0.13724614674697025,
+      0.0964924458300172
+     ],
+     "q_start_xyzw": [
+      -0.612807861521862,
+      0.3465914415102468,
+      -0.3496136534362692,
+      -0.6181514303629784
+     ],
+     "q_goal_xyzw": [
+      -0.361931981198211,
+      0.7034151088889007,
+      -0.14822132038935984,
+      -0.5935005187485423
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 11,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_20_0",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g0",
+     "start_face": "f4_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 227.9,
+     "kind": "multi_tip",
+     "min_rot_deg": 179.4,
+     "origin_xy": [
+      -0.1588893739773718,
+      0.04725682394794322
+     ],
+     "q_start_xyzw": [
+      0.6540786513192021,
+      0.7563518210847792,
+      0.008042030016340967,
+      -0.006954594410062556
+     ],
+     "q_goal_xyzw": [
+      -0.002375094622794352,
+      -0.005574055133171619,
+      0.3265176685721428,
+      -0.9451716780273928
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.07320227114961471,
+        0.11472094618861378,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 2.275627954282091,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 12,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_20_1",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g1",
+     "start_face": "f4_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 343.3,
+     "kind": "single_tip",
+     "min_rot_deg": 89.4,
+     "origin_xy": [
+      -0.1588893739773718,
+      0.04725682394794322
+     ],
+     "q_start_xyzw": [
+      0.6540786513192021,
+      0.7563518210847792,
+      0.008042030016340967,
+      -0.006954594410062556
+     ],
+     "q_goal_xyzw": [
+      -0.4318915035028594,
+      -0.5559935536255685,
+      -0.6623613349922526,
+      0.2561608077675674
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.07320227114961471,
+        0.11472094618861378,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 2.275627954282091,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 13,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_20_3",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g2",
+     "start_face": "f4_down",
+     "yaw_bin": 0,
+     "region": "fixture",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 121.4,
+     "kind": "single_tip",
+     "min_rot_deg": 74.2,
+     "origin_xy": [
+      -0.1588893739773718,
+      0.04725682394794322
+     ],
+     "q_start_xyzw": [
+      0.6540786513192021,
+      0.7563518210847792,
+      0.008042030016340967,
+      -0.006954594410062556
+     ],
+     "q_goal_xyzw": [
+      -0.3003889595290189,
+      0.7318155829307815,
+      -0.09687178715258835,
+      -0.6040101674861258
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.07320227114961471,
+        0.11472094618861378,
+        0.001
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.001
+       ],
+       "yaw": 2.275627954282091,
+       "mu": 0.6,
+       "height_m": 0.002
+      }
+     ],
+     "entry_k": 14,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_22_0",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g3",
+     "start_face": "f4_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 290.6,
+     "kind": "multi_tip",
+     "min_rot_deg": 179.4,
+     "origin_xy": [
+      -0.13833394154905376,
+      -0.14735407740556683
+     ],
+     "q_start_xyzw": [
+      -0.7563518210847792,
+      0.6540786513192021,
+      -0.006954594410062555,
+      -0.008042030016340967
+     ],
+     "q_goal_xyzw": [
+      0.0008741884062587251,
+      -0.005995578347851552,
+      -0.2133067708745694,
+      -0.9769664837311305
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 15,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_22_1",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g0",
+     "start_face": "f4_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 214.1,
+     "kind": "single_tip",
+     "min_rot_deg": 89.4,
+     "origin_xy": [
+      -0.13833394154905376,
+      -0.14735407740556683
+     ],
+     "q_start_xyzw": [
+      -0.7563518210847792,
+      0.6540786513192021,
+      -0.006954594410062555,
+      -0.008042030016340967
+     ],
+     "q_goal_xyzw": [
+      -0.6874391426950368,
+      0.1519425140040178,
+      -0.515306714861509,
+      -0.4886715534461683
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 16,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_22_3",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g1",
+     "start_face": "f4_down",
+     "yaw_bin": 180,
+     "region": "edge",
+     "goal_face": "f1_down",
+     "goal_yaw_deg": 3.8,
+     "kind": "single_tip",
+     "min_rot_deg": 74.2,
+     "origin_xy": [
+      -0.13833394154905376,
+      -0.14735407740556683
+     ],
+     "q_start_xyzw": [
+      -0.7563518210847792,
+      0.6540786513192021,
+      -0.006954594410062555,
+      -0.008042030016340967
+     ],
+     "q_goal_xyzw": [
+      0.47063997356529663,
+      0.6358345615879205,
+      0.46664112969239235,
+      -0.39554833036199494
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 17,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_30_0",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g2",
+     "start_face": "f1_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 347.3,
+     "kind": "single_tip",
+     "min_rot_deg": 105.2,
+     "origin_xy": [
+      -0.16050772546181893,
+      0.012744316640655992
+     ],
+     "q_start_xyzw": [
+      0.4913418370327321,
+      0.6199764298814482,
+      0.47942515032978505,
+      -0.37995256388662135
+     ],
+     "q_goal_xyzw": [
+      0.003615507604632377,
+      -0.00486202322657029,
+      -0.6515061476247285,
+      -0.758619159026511
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 18,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_30_1",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g3",
+     "start_face": "f1_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 152.2,
+     "kind": "single_tip",
+     "min_rot_deg": 23.2,
+     "origin_xy": [
+      -0.16050772546181893,
+      0.012744316640655992
+     ],
+     "q_start_xyzw": [
+      0.4913418370327321,
+      0.6199764298814482,
+      0.47942515032978505,
+      -0.37995256388662135
+     ],
+     "q_goal_xyzw": [
+      -0.511593768149796,
+      0.4836640557881484,
+      -0.19086719864714138,
+      -0.6840399184327217
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 19,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_30_2",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g0",
+     "start_face": "f1_down",
+     "yaw_bin": 0,
+     "region": "interior",
+     "goal_face": "f4_down",
+     "goal_yaw_deg": 151.8,
+     "kind": "single_tip",
+     "min_rot_deg": 74.2,
+     "origin_xy": [
+      -0.16050772546181893,
+      0.012744316640655992
+     ],
+     "q_start_xyzw": [
+      0.4913418370327321,
+      0.6199764298814482,
+      0.47942515032978505,
+      -0.37995256388662135
+     ],
+     "q_goal_xyzw": [
+      -0.5741718005694728,
+      0.8186658065417276,
+      -0.004785335672631319,
+      -0.009494271572503316
+     ],
+     "p_goal_xy": null,
+     "boxes": null,
+     "entry_k": 20,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_32_0",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g1",
+     "start_face": "f1_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f0_down",
+     "goal_yaw_deg": 157.3,
+     "kind": "single_tip",
+     "min_rot_deg": 105.2,
+     "origin_xy": [
+      -0.1375444990756524,
+      0.10293575815781965
+     ],
+     "q_start_xyzw": [
+      -0.6199764298814482,
+      0.49134183703273215,
+      -0.3799525638866213,
+      -0.47942515032978505
+     ],
+     "q_goal_xyzw": [
+      -0.005157631003229753,
+      -0.0031796238031230654,
+      0.8123309209858145,
+      -0.5831652970172726
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.24919583926050348,
+        0.0676427387552428,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 4.611463430284821,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 21,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_32_1",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g2",
+     "start_face": "f1_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f3_down",
+     "goal_yaw_deg": 166.0,
+     "kind": "single_tip",
+     "min_rot_deg": 23.3,
+     "origin_xy": [
+      -0.1375444990756524,
+      0.10293575815781965
+     ],
+     "q_start_xyzw": [
+      -0.6199764298814482,
+      0.49134183703273215,
+      -0.3799525638866213,
+      -0.47942515032978505
+     ],
+     "q_goal_xyzw": [
+      -0.5660710901347783,
+      0.4185960145352222,
+      -0.27178349351358505,
+      -0.6561056547404563
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.24919583926050348,
+        0.0676427387552428,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 4.611463430284821,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 22,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    },
+    {
+     "id": "s311_6_32_2",
+     "pair": 6,
+     "asset": "Circo_Fish_Toothbrush_Holder_14995988",
+     "stratum": "nonconvex",
+     "tool": "ycb:033_spatula",
+     "tool_class": "thin",
+     "grasp_id": "033_spatula:g3",
+     "start_face": "f1_down",
+     "yaw_bin": 180,
+     "region": "fixture",
+     "goal_face": "f4_down",
+     "goal_yaw_deg": 102.8,
+     "kind": "single_tip",
+     "min_rot_deg": 74.2,
+     "origin_xy": [
+      -0.1375444990756524,
+      0.10293575815781965
+     ],
+     "q_start_xyzw": [
+      -0.6199764298814482,
+      0.49134183703273215,
+      -0.3799525638866213,
+      -0.47942515032978505
+     ],
+     "q_goal_xyzw": [
+      -0.1826619906101608,
+      0.9831182820780731,
+      -0.00041383487202471293,
+      -0.010623999759549071
+     ],
+     "p_goal_xy": null,
+     "boxes": [
+      {
+       "center": [
+        -0.24919583926050348,
+        0.0676427387552428,
+        0.0025
+       ],
+       "half": [
+        0.07,
+        0.025,
+        0.0025
+       ],
+       "yaw": 4.611463430284821,
+       "mu": 0.6,
+       "height_m": 0.005
+      }
+     ],
+     "entry_k": 23,
+     "phys": null,
+     "tol_deg": 30.0,
+     "tol_m": 0.03,
+     "family": "reorientation"
+    }
+   ]
+  }
+ ],
+ "sha256": "e9a4c191ad16f87cd99614610c7e83b5bafa5f047df213ae4f91917fe087c808"
+}

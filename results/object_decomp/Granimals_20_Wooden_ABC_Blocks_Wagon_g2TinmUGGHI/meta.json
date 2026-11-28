@@ -1,0 +1,28 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI",
+ "source": "/home/yif/datasets/gso_models/Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI/textured.obj",
+ "source_sha": "85e0bd3e24d1de5e",
+ "method": "coacd",
+ "params": {
+  "threshold": 0.04,
+  "max_convex_hull": 32,
+  "preprocess_mode": "auto",
+  "preprocess_resolution": 50,
+  "resolution": 2000,
+  "mcts_nodes": 20,
+  "mcts_iterations": 150,
+  "mcts_max_depth": 3,
+  "pca": false,
+  "merge": true,
+  "seed": 0
+ },
+ "n_parts": 15,
+ "parts_sha": "79e16e686729be7e",
+ "build_s": 48.2,
+ "hull_volume": 0.0003457635734839093,
+ "parts_volume": 0.00021687012333693374,
+ "hull_fill": 0.627220852537337,
+ "hull_gap_max_m": 0.022323802112604804,
+ "hull_gap_p95_m": 0.014837911487326506
+}

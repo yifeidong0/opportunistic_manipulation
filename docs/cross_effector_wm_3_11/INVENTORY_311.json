@@ -1,0 +1,2523 @@
+{
+ "kind": "inventory",
+ "version": "3.11",
+ "created": "2026-11-17 15:17:53 CET",
+ "sources": {
+  "catalog35": "docs/cross_effector_wm_3_5/CATALOG_35.json",
+  "catalog35_sha": "dd0edceb5a54dfb1985b265ec876ce3684d43fd672a098f6b31c9da6adeff8ef",
+  "catalog39": "docs/cross_effector_wm_3_9/CATALOG_39.json",
+  "catalog39_sha": "5b69f37c46a417717b68c9cc7cf87f4f96dfc600fdbc1aff21b68a200ad37dbc",
+  "split_v3": "docs/cross_object_2_8b/SPLIT_V3.json",
+  "splits_210b": "docs/cross_effector_wm_2_11/SPLITS_210B.json",
+  "ontology": "docs/cross_effector_wm_3_11/ONTOLOGY_311.json",
+  "ontology_sha": "bc8af3791c9da6c2"
+ },
+ "counts": {
+  "tool_entries": 54,
+  "tools_ok": 47,
+  "tools_excluded": 7,
+  "grasps_c35_ok": 170,
+  "grasps_c39": 328,
+  "tools_with_ge4_c39": 39,
+  "tools_with_ge8_c39": 19,
+  "targets": 39,
+  "targets_by_split": {
+   "train": 21,
+   "test": 15,
+   "dev_exposed": 3
+  },
+  "target_categories": 14,
+  "tool_categories_ok": 42,
+  "tool_super_ok": 8,
+  "targets_decomp_cached": 36,
+  "tools_coacd_cached": 28
+ },
+ "fixtures": {
+  "per_scene": "0 or 1",
+  "heights_m": [
+   0.002,
+   0.005,
+   0.008,
+   0.01
+  ],
+  "kinds": "wall / rail / block / step recipes of SPLITS_210B, height overridden to 2-10 mm (Phase 3.6 rule)",
+  "table": "finite table, reachable -y edge at y = -0.22 m (phase310/edge310.install_edge_scene)"
+ },
+ "tools": {
+  "ycb:002_master_chef_can": {
+   "asset": "002_master_chef_can",
+   "status": "no_feasible_grasp",
+   "category": "master_chef_can",
+   "super_category": "excluded_no_grasp_or_asset",
+   "mass_kg": 0.3627095815663719,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.1031,
+    0.1031,
+    0.1418
+   ],
+   "length_m": 0.14401126537513464,
+   "n_grasps_c35": 0,
+   "n_grasps_c39": 0,
+   "grasp_ids_c39": [],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/002_master_chef_can/collision.ply",
+    "ycb_collision_sha": "07e6c2c9b0eed812",
+    "textured_sha": "f527bd75eed49675",
+    "hull_obj_sha": "4f6d7403c3be41cb",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 6,
+   "exclusion": "no_feasible_grasp: {\"too_wide\": 1600, \"too_tall_for_pads\": 1120, \"material_in_palm\": 450, \"approach_from_below\": 240}"
+  },
+  "ycb:004_sugar_box": {
+   "asset": "004_sugar_box",
+   "status": "ok",
+   "category": "sugar_box",
+   "super_category": "food_package",
+   "mass_kg": 0.2219422260663447,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0488,
+    0.0952,
+    0.1779
+   ],
+   "length_m": 0.17939587143864288,
+   "n_grasps_c35": 1,
+   "n_grasps_c39": 7,
+   "grasp_ids_c39": [
+    "004_sugar_box:g0",
+    "004_sugar_box:h0",
+    "004_sugar_box:h1",
+    "004_sugar_box:h2",
+    "004_sugar_box:h3",
+    "004_sugar_box:h4",
+    "004_sugar_box:h5"
+   ],
+   "in_core20": true,
+   "split_210b": "train",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/004_sugar_box/collision.ply",
+    "ycb_collision_sha": "24d6869e0a7eaab8",
+    "textured_sha": "7bd97d5cb4baaa5a",
+    "hull_obj_sha": "182e166ab753578e",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 1
+  },
+  "ycb:005_tomato_soup_can": {
+   "asset": "005_tomato_soup_can",
+   "status": "ok",
+   "category": "tomato_soup_can",
+   "super_category": "food_package",
+   "mass_kg": 0.1142043572796533,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0691,
+    0.0691,
+    0.1025
+   ],
+   "length_m": 0.10286753269172913,
+   "n_grasps_c35": 2,
+   "n_grasps_c39": 10,
+   "grasp_ids_c39": [
+    "005_tomato_soup_can:g0",
+    "005_tomato_soup_can:g1",
+    "005_tomato_soup_can:h0",
+    "005_tomato_soup_can:h1",
+    "005_tomato_soup_can:h2",
+    "005_tomato_soup_can:h3",
+    "005_tomato_soup_can:h4",
+    "005_tomato_soup_can:h5",
+    "005_tomato_soup_can:h6",
+    "005_tomato_soup_can:h7"
+   ],
+   "in_core20": true,
+   "split_210b": "train",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/005_tomato_soup_can/collision.ply",
+    "ycb_collision_sha": "7d9f830c470d35a1",
+    "textured_sha": "71dfa3f89dee830d",
+    "hull_obj_sha": "c89895c0d4e8d2db",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 12
+  },
+  "ycb:006_mustard_bottle": {
+   "asset": "006_mustard_bottle",
+   "status": "ok",
+   "category": "bottle",
+   "super_category": "bottle",
+   "mass_kg": 0.23438644223204746,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.099,
+    0.0603,
+    0.1955
+   ],
+   "length_m": 0.19555373868311932,
+   "n_grasps_c35": 2,
+   "n_grasps_c39": 2,
+   "grasp_ids_c39": [
+    "006_mustard_bottle:g0",
+    "006_mustard_bottle:g1"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/006_mustard_bottle/collision.ply",
+    "ycb_collision_sha": "76c2aa02e08109b9",
+    "textured_sha": "f13077f26b1fa22d",
+    "hull_obj_sha": "2ab9e93fefa712ce",
+    "coacd_cached": true,
+    "coacd_sha": "66099deff8a9386f"
+   },
+   "ycb_collision_pieces": 1,
+   "coacd_pieces": 1
+  },
+  "ycb:007_tuna_fish_can": {
+   "asset": "007_tuna_fish_can",
+   "status": "ok",
+   "category": "tuna_fish_can",
+   "super_category": "food_package",
+   "mass_kg": 0.06006683626967821,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0869,
+    0.0868,
+    0.0345
+   ],
+   "length_m": 0.0871739823207251,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 12,
+   "grasp_ids_c39": [
+    "007_tuna_fish_can:g0",
+    "007_tuna_fish_can:g1",
+    "007_tuna_fish_can:g2",
+    "007_tuna_fish_can:g3",
+    "007_tuna_fish_can:h0",
+    "007_tuna_fish_can:h1",
+    "007_tuna_fish_can:h2",
+    "007_tuna_fish_can:h3",
+    "007_tuna_fish_can:h4",
+    "007_tuna_fish_can:h5",
+    "007_tuna_fish_can:h6",
+    "007_tuna_fish_can:h7"
+   ],
+   "in_core20": true,
+   "split_210b": "train",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/007_tuna_fish_can/collision.ply",
+    "ycb_collision_sha": "c4dc948b8f2c12a8",
+    "textured_sha": "6fb6989240cc8e5c",
+    "hull_obj_sha": "ad48a79531ca4f77",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 4
+  },
+  "ycb:009_gelatin_box": {
+   "asset": "009_gelatin_box",
+   "status": "ok",
+   "category": "gelatin_box",
+   "super_category": "food_package",
+   "mass_kg": 0.0589015661450421,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.075,
+    0.0909,
+    0.0308
+   ],
+   "length_m": 0.09169153984213925,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 4,
+   "grasp_ids_c39": [
+    "009_gelatin_box:g0",
+    "009_gelatin_box:g1",
+    "009_gelatin_box:g2",
+    "009_gelatin_box:g3"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/009_gelatin_box/collision.ply",
+    "ycb_collision_sha": "e2f79b12b0c2f06a",
+    "textured_sha": "18ac60d3c751e461",
+    "hull_obj_sha": "a8f6a141188357cc",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 1
+  },
+  "ycb:010_potted_meat_can": {
+   "asset": "010_potted_meat_can",
+   "status": "ok",
+   "category": "potted_meat_can",
+   "super_category": "food_package",
+   "mass_kg": 0.13272160457966645,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.1039,
+    0.0591,
+    0.0836
+   ],
+   "length_m": 0.10421957943022547,
+   "n_grasps_c35": 3,
+   "n_grasps_c39": 3,
+   "grasp_ids_c39": [
+    "010_potted_meat_can:g0",
+    "010_potted_meat_can:g1",
+    "010_potted_meat_can:g2"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/010_potted_meat_can/collision.ply",
+    "ycb_collision_sha": "8721f2a9427f10f5",
+    "textured_sha": "2aa94145e2f5adae",
+    "hull_obj_sha": "9ba27661d02a988e",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 2
+  },
+  "ycb:011_banana": {
+   "asset": "011_banana",
+   "status": "ok",
+   "category": "elongated_fruit",
+   "super_category": "fruit",
+   "mass_kg": 0.08642323565562496,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0704,
+    0.1988,
+    0.0377
+   ],
+   "length_m": 0.1977602279077899,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 12,
+   "grasp_ids_c39": [
+    "011_banana:g0",
+    "011_banana:g1",
+    "011_banana:g2",
+    "011_banana:g3",
+    "011_banana:h0",
+    "011_banana:h1",
+    "011_banana:h2",
+    "011_banana:h3",
+    "011_banana:h4",
+    "011_banana:h5",
+    "011_banana:h6",
+    "011_banana:h7"
+   ],
+   "in_core20": true,
+   "split_210b": "train",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/011_banana/collision.ply",
+    "ycb_collision_sha": "1b417ea72eb730ab",
+    "textured_sha": "86b70980d43648d1",
+    "hull_obj_sha": "3e5a295db4bc2dea",
+    "coacd_cached": true,
+    "coacd_sha": "e5c74798f539bd4d"
+   },
+   "ycb_collision_pieces": 3,
+   "coacd_pieces": 16
+  },
+  "ycb:012_strawberry": {
+   "asset": "012_strawberry",
+   "status": "ok",
+   "category": "strawberry",
+   "super_category": "fruit",
+   "mass_kg": 0.015914300635563105,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0477,
+    0.0437,
+    0.0472
+   ],
+   "length_m": 0.055953875204366746,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 4,
+   "grasp_ids_c39": [
+    "012_strawberry:g0",
+    "012_strawberry:g1",
+    "012_strawberry:g2",
+    "012_strawberry:g3"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/012_strawberry/collision.ply",
+    "ycb_collision_sha": "6db5313e7cf4059b",
+    "textured_sha": "f42a26f5c6e4f825",
+    "hull_obj_sha": "7555e1b0564e1d24",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 1
+  },
+  "ycb:013_apple": {
+   "asset": "013_apple",
+   "status": "ok",
+   "category": "apple",
+   "super_category": "fruit",
+   "mass_kg": 0.08019359211787834,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0759,
+    0.0759,
+    0.0723
+   ],
+   "length_m": 0.07325404442964803,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 12,
+   "grasp_ids_c39": [
+    "013_apple:g0",
+    "013_apple:g1",
+    "013_apple:g2",
+    "013_apple:g3",
+    "013_apple:h0",
+    "013_apple:h1",
+    "013_apple:h2",
+    "013_apple:h3",
+    "013_apple:h4",
+    "013_apple:h5",
+    "013_apple:h6",
+    "013_apple:h7"
+   ],
+   "in_core20": true,
+   "split_210b": "train",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/013_apple/collision.ply",
+    "ycb_collision_sha": "0e3b5740f2867cd6",
+    "textured_sha": "024a35596c90aead",
+    "hull_obj_sha": "451df99522580e8c",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 6
+  },
+  "ycb:014_lemon": {
+   "asset": "014_lemon",
+   "status": "ok",
+   "category": "lemon",
+   "super_category": "fruit",
+   "mass_kg": 0.03135994462072532,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0607,
+    0.0604,
+    0.0533
+   ],
+   "length_m": 0.07001305903592345,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 4,
+   "grasp_ids_c39": [
+    "014_lemon:g0",
+    "014_lemon:g1",
+    "014_lemon:g2",
+    "014_lemon:g3"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/014_lemon/collision.ply",
+    "ycb_collision_sha": "2f5a0fb0e196ee38",
+    "textured_sha": "dc66c7e02bb52a4b",
+    "hull_obj_sha": "b71fe33b0f1a0602",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 1
+  },
+  "ycb:015_peach": {
+   "asset": "015_peach",
+   "status": "ok",
+   "category": "peach",
+   "super_category": "fruit",
+   "mass_kg": 0.03813273651965656,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.059,
+    0.0652,
+    0.0606
+   ],
+   "length_m": 0.06536547011035106,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 4,
+   "grasp_ids_c39": [
+    "015_peach:g0",
+    "015_peach:g1",
+    "015_peach:g2",
+    "015_peach:g3"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/015_peach/collision.ply",
+    "ycb_collision_sha": "2d83f1f2fb303d2b",
+    "textured_sha": "5c4c9e644d5fa914",
+    "hull_obj_sha": "39634102f6c52a9c",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 6
+  },
+  "ycb:016_pear": {
+   "asset": "016_pear",
+   "status": "ok",
+   "category": "pear",
+   "super_category": "fruit",
+   "mass_kg": 0.06609775069026805,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0684,
+    0.0961,
+    0.0659
+   ],
+   "length_m": 0.10591311739720498,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 4,
+   "grasp_ids_c39": [
+    "016_pear:g0",
+    "016_pear:g1",
+    "016_pear:g2",
+    "016_pear:g3"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/016_pear/collision.ply",
+    "ycb_collision_sha": "23cfe237303204a7",
+    "textured_sha": "1b27eea771017e0f",
+    "hull_obj_sha": "86bb44d4735a0eac",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 1
+  },
+  "ycb:017_orange": {
+   "asset": "017_orange",
+   "status": "ok",
+   "category": "orange",
+   "super_category": "fruit",
+   "mass_kg": 0.06504363684837877,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.073,
+    0.0738,
+    0.0728
+   ],
+   "length_m": 0.07586749571958351,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 4,
+   "grasp_ids_c39": [
+    "017_orange:g0",
+    "017_orange:g1",
+    "017_orange:g2",
+    "017_orange:g3"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/017_orange/collision.ply",
+    "ycb_collision_sha": "385985c98f0f95b2",
+    "textured_sha": "6ef19ddfc9718f7e",
+    "hull_obj_sha": "c171d8327fb92983",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 1
+  },
+  "ycb:018_plum": {
+   "asset": "018_plum",
+   "status": "ok",
+   "category": "plum",
+   "super_category": "fruit",
+   "mass_kg": 0.027973828228427505,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0568,
+    0.054,
+    0.0535
+   ],
+   "length_m": 0.055465633401507564,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 4,
+   "grasp_ids_c39": [
+    "018_plum:g0",
+    "018_plum:g1",
+    "018_plum:g2",
+    "018_plum:g3"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/018_plum/collision.ply",
+    "ycb_collision_sha": "296222b4cf3f718e",
+    "textured_sha": "c631a0a9ea128c46",
+    "hull_obj_sha": "5afb424c415cc6da",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 3
+  },
+  "ycb:019_pitcher_base": {
+   "asset": "019_pitcher_base",
+   "status": "no_feasible_grasp",
+   "category": "pitcher_base",
+   "super_category": "excluded_no_grasp_or_asset",
+   "mass_kg": 1.019531720503945,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.1544,
+    0.1434,
+    0.2482
+   ],
+   "length_m": 0.24821934007213178,
+   "n_grasps_c35": 0,
+   "n_grasps_c39": 0,
+   "grasp_ids_c39": [],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/019_pitcher_base/collision.ply",
+    "ycb_collision_sha": "8305b03378d357f7",
+    "textured_sha": "95d3cb930aa7a72f",
+    "hull_obj_sha": "f7ab33201412d2bd",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 19,
+   "exclusion": "no_feasible_grasp: {\"too_wide\": 1600, \"too_tall_for_pads\": 1120, \"material_in_palm\": 1333, \"approach_from_below\": 240}"
+  },
+  "ycb:021_bleach_cleanser": {
+   "asset": "021_bleach_cleanser",
+   "status": "ok",
+   "category": "bottle_with_handle",
+   "super_category": "bottle",
+   "mass_kg": 0.36233143469027856,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.1027,
+    0.0685,
+    0.2569
+   ],
+   "length_m": 0.25897198821859646,
+   "n_grasps_c35": 2,
+   "n_grasps_c39": 2,
+   "grasp_ids_c39": [
+    "021_bleach_cleanser:g0",
+    "021_bleach_cleanser:g1"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/021_bleach_cleanser/collision.ply",
+    "ycb_collision_sha": "eaca6e885798c2db",
+    "textured_sha": "42845485424bc104",
+    "hull_obj_sha": "69efce2641cb6a0d",
+    "coacd_cached": true,
+    "coacd_sha": "4ecff2137836ca75"
+   },
+   "ycb_collision_pieces": 5,
+   "coacd_pieces": 4
+  },
+  "ycb:022_windex_bottle": {
+   "asset": "022_windex_bottle",
+   "status": "ok",
+   "category": "spray_bottle",
+   "super_category": "bottle",
+   "mass_kg": 0.3889164746616671,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.083,
+    0.096,
+    0.2725
+   ],
+   "length_m": 0.27348798733996993,
+   "n_grasps_c35": 2,
+   "n_grasps_c39": 2,
+   "grasp_ids_c39": [
+    "022_windex_bottle:g0",
+    "022_windex_bottle:g1"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/022_windex_bottle/collision.ply",
+    "ycb_collision_sha": "b323421bdbd85787",
+    "textured_sha": "818f585226529cae",
+    "hull_obj_sha": "48b0e0507ee4aa1f",
+    "coacd_cached": true,
+    "coacd_sha": "eab8d7a7dd715050"
+   },
+   "ycb_collision_pieces": 6,
+   "coacd_pieces": 7
+  },
+  "ycb:024_bowl": {
+   "asset": "024_bowl",
+   "status": "ok",
+   "category": "bowl",
+   "super_category": "kitchenware",
+   "mass_kg": 0.24364344263665152,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.1623,
+    0.1623,
+    0.0553
+   ],
+   "length_m": 0.1640914276045543,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 4,
+   "grasp_ids_c39": [
+    "024_bowl:g0",
+    "024_bowl:g1",
+    "024_bowl:g2",
+    "024_bowl:g3"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/024_bowl/collision.ply",
+    "ycb_collision_sha": "cf28fabd4cbe7ecf",
+    "textured_sha": "b4afe8994764d731",
+    "hull_obj_sha": "5d361cceccf67ea1",
+    "coacd_cached": true,
+    "coacd_sha": "eb95c14d7c3a85c3"
+   },
+   "ycb_collision_pieces": 25,
+   "coacd_pieces": 16
+  },
+  "ycb:025_mug": {
+   "asset": "025_mug",
+   "status": "ok",
+   "category": "mug",
+   "super_category": "kitchenware",
+   "mass_kg": 0.16584399789840135,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.107,
+    0.0949,
+    0.0815
+   ],
+   "length_m": 0.11741398147695356,
+   "n_grasps_c35": 3,
+   "n_grasps_c39": 3,
+   "grasp_ids_c39": [
+    "025_mug:g0",
+    "025_mug:g1",
+    "025_mug:g2"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/025_mug/collision.ply",
+    "ycb_collision_sha": "4463144494176b3c",
+    "textured_sha": "50ea3d7763c7f659",
+    "hull_obj_sha": "aa615b1a54c13e7e",
+    "coacd_cached": true,
+    "coacd_sha": "193c90436fb362e7"
+   },
+   "ycb_collision_pieces": 26,
+   "coacd_pieces": 16
+  },
+  "ycb:026_sponge": {
+   "asset": "026_sponge",
+   "status": "ok",
+   "category": "sponge",
+   "super_category": "kitchenware",
+   "mass_kg": 0.044671337009784366,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.081,
+    0.1122,
+    0.0204
+   ],
+   "length_m": 0.11256253521129939,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 12,
+   "grasp_ids_c39": [
+    "026_sponge:g0",
+    "026_sponge:g1",
+    "026_sponge:g2",
+    "026_sponge:g3",
+    "026_sponge:h0",
+    "026_sponge:h1",
+    "026_sponge:h2",
+    "026_sponge:h3",
+    "026_sponge:h4",
+    "026_sponge:h5",
+    "026_sponge:h6",
+    "026_sponge:h7"
+   ],
+   "in_core20": true,
+   "split_210b": "train",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/026_sponge/collision.ply",
+    "ycb_collision_sha": "49b3c84790dae5ed",
+    "textured_sha": "d0d9916835a29720",
+    "hull_obj_sha": "c17a2df668711fcc",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 1
+  },
+  "ycb:028_skillet_lid": {
+   "asset": "028_skillet_lid",
+   "status": "ok",
+   "category": "lid",
+   "super_category": "kitchenware",
+   "mass_kg": 0.6818028137107299,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.27,
+    0.2697,
+    0.0772
+   ],
+   "length_m": 0.2702225575483766,
+   "n_grasps_c35": 1,
+   "n_grasps_c39": 1,
+   "grasp_ids_c39": [
+    "028_skillet_lid:g0"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/028_skillet_lid/collision.ply",
+    "ycb_collision_sha": "fb3d9dde941304e0",
+    "textured_sha": "633a659903cd472f",
+    "hull_obj_sha": "999016b12a023437",
+    "coacd_cached": true,
+    "coacd_sha": "053071b4131acc8f"
+   },
+   "ycb_collision_pieces": 11,
+   "coacd_pieces": 16
+  },
+  "ycb:029_plate": {
+   "asset": "029_plate",
+   "status": "ok",
+   "category": "plate",
+   "super_category": "kitchenware",
+   "mass_kg": 0.3577986034640445,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.2631,
+    0.2637,
+    0.0293
+   ],
+   "length_m": 0.2640662884288386,
+   "n_grasps_c35": 3,
+   "n_grasps_c39": 3,
+   "grasp_ids_c39": [
+    "029_plate:g0",
+    "029_plate:g1",
+    "029_plate:g2"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/029_plate/collision.ply",
+    "ycb_collision_sha": "19389a5b84ce964b",
+    "textured_sha": "f0b14e4dc58f3102",
+    "hull_obj_sha": "9ef06b11bb3c1d5f",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 11
+  },
+  "ycb:030_fork": {
+   "asset": "030_fork",
+   "status": "ok",
+   "category": "fork",
+   "super_category": "utensil",
+   "mass_kg": 0.014265876265968206,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.1983,
+    0.0268,
+    0.0163
+   ],
+   "length_m": 0.1984011353477361,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 12,
+   "grasp_ids_c39": [
+    "030_fork:g0",
+    "030_fork:g1",
+    "030_fork:g2",
+    "030_fork:g3",
+    "030_fork:h0",
+    "030_fork:h1",
+    "030_fork:h2",
+    "030_fork:h3",
+    "030_fork:h4",
+    "030_fork:h5",
+    "030_fork:h6",
+    "030_fork:h7"
+   ],
+   "in_core20": true,
+   "split_210b": "train",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/030_fork/collision.ply",
+    "ycb_collision_sha": "d1c54648af97f50d",
+    "textured_sha": "4d8fc6d35f0bbc3f",
+    "hull_obj_sha": "f5b3c14fe1604876",
+    "coacd_cached": true,
+    "coacd_sha": "1cbf1ffc0ff0cab3"
+   },
+   "ycb_collision_pieces": 1,
+   "coacd_pieces": 1
+  },
+  "ycb:031_spoon": {
+   "asset": "031_spoon",
+   "status": "ok",
+   "category": "spoon",
+   "super_category": "utensil",
+   "mass_kg": 0.026347051452047212,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.1968,
+    0.043,
+    0.0211
+   ],
+   "length_m": 0.19722164569295825,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 12,
+   "grasp_ids_c39": [
+    "031_spoon:g0",
+    "031_spoon:g1",
+    "031_spoon:g2",
+    "031_spoon:g3",
+    "031_spoon:h0",
+    "031_spoon:h1",
+    "031_spoon:h2",
+    "031_spoon:h3",
+    "031_spoon:h4",
+    "031_spoon:h5",
+    "031_spoon:h6",
+    "031_spoon:h7"
+   ],
+   "in_core20": true,
+   "split_210b": "train",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/031_spoon/collision.ply",
+    "ycb_collision_sha": "0eb09fd64522568f",
+    "textured_sha": "0921c007d9eb835d",
+    "hull_obj_sha": "9d00f924a59389e9",
+    "coacd_cached": true,
+    "coacd_sha": "75c5fccbc0130b38"
+   },
+   "ycb_collision_pieces": 2,
+   "coacd_pieces": 2
+  },
+  "ycb:032_knife": {
+   "asset": "032_knife",
+   "status": "ok",
+   "category": "knife",
+   "super_category": "utensil",
+   "mass_kg": 0.013390502365797667,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.215,
+    0.0203,
+    0.016
+   ],
+   "length_m": 0.21507665447896573,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 12,
+   "grasp_ids_c39": [
+    "032_knife:g0",
+    "032_knife:g1",
+    "032_knife:g2",
+    "032_knife:g3",
+    "032_knife:h0",
+    "032_knife:h1",
+    "032_knife:h2",
+    "032_knife:h3",
+    "032_knife:h4",
+    "032_knife:h5",
+    "032_knife:h6",
+    "032_knife:h7"
+   ],
+   "in_core20": true,
+   "split_210b": "test",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/032_knife/collision.ply",
+    "ycb_collision_sha": "e1fd4207450ce2f7",
+    "textured_sha": "5cfd6dc785383d7c",
+    "hull_obj_sha": "da722d96a0a476a6",
+    "coacd_cached": true,
+    "coacd_sha": "358f5339804690cd"
+   },
+   "ycb_collision_pieces": 1,
+   "coacd_pieces": 1
+  },
+  "ycb:033_spatula": {
+   "asset": "033_spatula",
+   "status": "ok",
+   "category": "spatula",
+   "super_category": "utensil",
+   "mass_kg": 0.12215725048619754,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.3136,
+    0.0861,
+    0.0342
+   ],
+   "length_m": 0.31403600097506823,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 4,
+   "grasp_ids_c39": [
+    "033_spatula:g0",
+    "033_spatula:g1",
+    "033_spatula:g2",
+    "033_spatula:g3"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/033_spatula/collision.ply",
+    "ycb_collision_sha": "ca5a391fd02b8c98",
+    "textured_sha": "b83da602807de1b5",
+    "hull_obj_sha": "d5da28969cabdd33",
+    "coacd_cached": true,
+    "coacd_sha": "3fbf807db46e0bdc"
+   },
+   "ycb_collision_pieces": 2,
+   "coacd_pieces": 2
+  },
+  "ycb:035_power_drill": {
+   "asset": "035_power_drill",
+   "status": "ok",
+   "category": "drill",
+   "super_category": "hand_tool",
+   "mass_kg": 0.42256881475622643,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.1875,
+    0.1905,
+    0.0596
+   ],
+   "length_m": 0.20157458313045823,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 4,
+   "grasp_ids_c39": [
+    "035_power_drill:g0",
+    "035_power_drill:g1",
+    "035_power_drill:g2",
+    "035_power_drill:g3"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/035_power_drill/collision.ply",
+    "ycb_collision_sha": "08016dab683703ee",
+    "textured_sha": "0d728c38f123fe3f",
+    "hull_obj_sha": "0e4e84ee27faae88",
+    "coacd_cached": true,
+    "coacd_sha": "6263af95f6047364"
+   },
+   "ycb_collision_pieces": 5,
+   "coacd_pieces": 5
+  },
+  "ycb:037_scissors": {
+   "asset": "037_scissors",
+   "status": "ok",
+   "category": "scissors",
+   "super_category": "hand_tool",
+   "mass_kg": 0.04388057776594229,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0893,
+    0.1995,
+    0.016
+   ],
+   "length_m": 0.20419288063422392,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 12,
+   "grasp_ids_c39": [
+    "037_scissors:g0",
+    "037_scissors:g1",
+    "037_scissors:g2",
+    "037_scissors:g3",
+    "037_scissors:h0",
+    "037_scissors:h1",
+    "037_scissors:h2",
+    "037_scissors:h3",
+    "037_scissors:h4",
+    "037_scissors:h5",
+    "037_scissors:h6",
+    "037_scissors:h7"
+   ],
+   "in_core20": true,
+   "split_210b": "test",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/037_scissors/collision.ply",
+    "ycb_collision_sha": "a7232f9d1c56fca8",
+    "textured_sha": "7648d23ad6fe4ab7",
+    "hull_obj_sha": "a99b0d30e1bc413c",
+    "coacd_cached": true,
+    "coacd_sha": "d2778f717526c4c0"
+   },
+   "ycb_collision_pieces": 9,
+   "coacd_pieces": 11
+  },
+  "ycb:038_padlock": {
+   "asset": "038_padlock",
+   "status": "ok",
+   "category": "padlock",
+   "super_category": "hand_tool",
+   "mass_kg": 0.020477337260091284,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0556,
+    0.0719,
+    0.0296
+   ],
+   "length_m": 0.0661072579904854,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 4,
+   "grasp_ids_c39": [
+    "038_padlock:g0",
+    "038_padlock:g1",
+    "038_padlock:g2",
+    "038_padlock:g3"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/038_padlock/collision.ply",
+    "ycb_collision_sha": "5786cf6e57f0d229",
+    "textured_sha": "458edb30bcc9abbd",
+    "hull_obj_sha": "eb80cf8fcfcf520c",
+    "coacd_cached": true,
+    "coacd_sha": "32ef9397eceb03da"
+   },
+   "ycb_collision_pieces": 42,
+   "coacd_pieces": 10
+  },
+  "ycb:040_large_marker": {
+   "asset": "040_large_marker",
+   "status": "ok",
+   "category": "rod",
+   "super_category": "hand_tool",
+   "mass_kg": 0.010951459257799525,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0197,
+    0.122,
+    0.0196
+   ],
+   "length_m": 0.12205141157732351,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 12,
+   "grasp_ids_c39": [
+    "040_large_marker:g0",
+    "040_large_marker:g1",
+    "040_large_marker:g2",
+    "040_large_marker:g3",
+    "040_large_marker:h0",
+    "040_large_marker:h1",
+    "040_large_marker:h2",
+    "040_large_marker:h3",
+    "040_large_marker:h4",
+    "040_large_marker:h5",
+    "040_large_marker:h6",
+    "040_large_marker:h7"
+   ],
+   "in_core20": true,
+   "split_210b": "train",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/040_large_marker/collision.ply",
+    "ycb_collision_sha": "696b16461f217808",
+    "textured_sha": "9d1a952c00df2a9d",
+    "hull_obj_sha": "d2af4055eb1281f4",
+    "coacd_cached": true,
+    "coacd_sha": "5b0ae44d571ab256"
+   },
+   "ycb_collision_pieces": 2,
+   "coacd_pieces": 2
+  },
+  "ycb:042_adjustable_wrench": {
+   "asset": "042_adjustable_wrench",
+   "status": "ok",
+   "category": "wrench",
+   "super_category": "hand_tool",
+   "mass_kg": 0.02724183265498645,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0597,
+    0.2041,
+    0.0154
+   ],
+   "length_m": 0.204721790509934,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 12,
+   "grasp_ids_c39": [
+    "042_adjustable_wrench:g0",
+    "042_adjustable_wrench:g1",
+    "042_adjustable_wrench:g2",
+    "042_adjustable_wrench:g3",
+    "042_adjustable_wrench:h0",
+    "042_adjustable_wrench:h1",
+    "042_adjustable_wrench:h2",
+    "042_adjustable_wrench:h3",
+    "042_adjustable_wrench:h4",
+    "042_adjustable_wrench:h5",
+    "042_adjustable_wrench:h6",
+    "042_adjustable_wrench:h7"
+   ],
+   "in_core20": true,
+   "split_210b": "train",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/042_adjustable_wrench/collision.ply",
+    "ycb_collision_sha": "59b25e8208f3b771",
+    "textured_sha": "8ec2f88421bb4c6b",
+    "hull_obj_sha": "055aa95eb9002fde",
+    "coacd_cached": true,
+    "coacd_sha": "27d4467261735946"
+   },
+   "ycb_collision_pieces": 4,
+   "coacd_pieces": 5
+  },
+  "ycb:043_phillips_screwdriver": {
+   "asset": "043_phillips_screwdriver",
+   "status": "ok",
+   "category": "screwdriver",
+   "super_category": "hand_tool",
+   "mass_kg": 0.038313057730230325,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.2179,
+    0.0355,
+    0.0357
+   ],
+   "length_m": 0.2178561432065808,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 12,
+   "grasp_ids_c39": [
+    "043_phillips_screwdriver:g0",
+    "043_phillips_screwdriver:g1",
+    "043_phillips_screwdriver:g2",
+    "043_phillips_screwdriver:g3",
+    "043_phillips_screwdriver:h0",
+    "043_phillips_screwdriver:h1",
+    "043_phillips_screwdriver:h2",
+    "043_phillips_screwdriver:h3",
+    "043_phillips_screwdriver:h4",
+    "043_phillips_screwdriver:h5",
+    "043_phillips_screwdriver:h6",
+    "043_phillips_screwdriver:h7"
+   ],
+   "in_core20": true,
+   "split_210b": "train",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/043_phillips_screwdriver/collision.ply",
+    "ycb_collision_sha": "d2bbea21fb0272a1",
+    "textured_sha": "175f43cc94ce0073",
+    "hull_obj_sha": "33edca83795f0a2d",
+    "coacd_cached": true,
+    "coacd_sha": "3957d703b85c038f"
+   },
+   "ycb_collision_pieces": 3,
+   "coacd_pieces": 2
+  },
+  "ycb:044_flat_screwdriver": {
+   "asset": "044_flat_screwdriver",
+   "status": "ok",
+   "category": "screwdriver",
+   "super_category": "hand_tool",
+   "mass_kg": 0.03792926337909651,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.2173,
+    0.036,
+    0.0351
+   ],
+   "length_m": 0.21748120049687258,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 12,
+   "grasp_ids_c39": [
+    "044_flat_screwdriver:g0",
+    "044_flat_screwdriver:g1",
+    "044_flat_screwdriver:g2",
+    "044_flat_screwdriver:g3",
+    "044_flat_screwdriver:h0",
+    "044_flat_screwdriver:h1",
+    "044_flat_screwdriver:h2",
+    "044_flat_screwdriver:h3",
+    "044_flat_screwdriver:h4",
+    "044_flat_screwdriver:h5",
+    "044_flat_screwdriver:h6",
+    "044_flat_screwdriver:h7"
+   ],
+   "in_core20": true,
+   "split_210b": "train",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/044_flat_screwdriver/collision.ply",
+    "ycb_collision_sha": "22d60eb816dcd5cd",
+    "textured_sha": "d6e518c345f595c6",
+    "hull_obj_sha": "71f29013b1efc4be",
+    "coacd_cached": true,
+    "coacd_sha": "e54097cacc6d3257"
+   },
+   "ycb_collision_pieces": 4,
+   "coacd_pieces": 2
+  },
+  "ycb:048_hammer": {
+   "asset": "048_hammer",
+   "status": "ok",
+   "category": "hammer",
+   "super_category": "hand_tool",
+   "mass_kg": 0.27303639577377986,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.1287,
+    0.3379,
+    0.0335
+   ],
+   "length_m": 0.333439874137528,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 4,
+   "grasp_ids_c39": [
+    "048_hammer:g0",
+    "048_hammer:g1",
+    "048_hammer:g2",
+    "048_hammer:g3"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/048_hammer/collision.ply",
+    "ycb_collision_sha": "9ac62b71aaef371f",
+    "textured_sha": "d7de76d7652b0a67",
+    "hull_obj_sha": "2090f2fa84a4f8b2",
+    "coacd_cached": true,
+    "coacd_sha": "fa05891243c60023"
+   },
+   "ycb_collision_pieces": 4,
+   "coacd_pieces": 4
+  },
+  "ycb:050_medium_clamp": {
+   "asset": "050_medium_clamp",
+   "status": "ok",
+   "category": "spring_clamp",
+   "super_category": "hand_tool",
+   "mass_kg": 0.025368235862634574,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0862,
+    0.0789,
+    0.0273
+   ],
+   "length_m": 0.08981238834850026,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 12,
+   "grasp_ids_c39": [
+    "050_medium_clamp:g0",
+    "050_medium_clamp:g1",
+    "050_medium_clamp:g2",
+    "050_medium_clamp:g3",
+    "050_medium_clamp:h0",
+    "050_medium_clamp:h1",
+    "050_medium_clamp:h2",
+    "050_medium_clamp:h3",
+    "050_medium_clamp:h4",
+    "050_medium_clamp:h5",
+    "050_medium_clamp:h6",
+    "050_medium_clamp:h7"
+   ],
+   "in_core20": true,
+   "split_210b": "train",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/050_medium_clamp/collision.ply",
+    "ycb_collision_sha": "80db9a60246b992d",
+    "textured_sha": "b2f1a45a3ddfe340",
+    "hull_obj_sha": "44b31694258cceb9",
+    "coacd_cached": true,
+    "coacd_sha": "75c03c9db6526c8d"
+   },
+   "ycb_collision_pieces": 23,
+   "coacd_pieces": 16
+  },
+  "ycb:051_large_clamp": {
+   "asset": "051_large_clamp",
+   "status": "ok",
+   "category": "spring_clamp",
+   "super_category": "hand_tool",
+   "mass_kg": 0.12828070475445702,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.1238,
+    0.1664,
+    0.0386
+   ],
+   "length_m": 0.1695140538288532,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 12,
+   "grasp_ids_c39": [
+    "051_large_clamp:g0",
+    "051_large_clamp:g1",
+    "051_large_clamp:g2",
+    "051_large_clamp:g3",
+    "051_large_clamp:h0",
+    "051_large_clamp:h1",
+    "051_large_clamp:h2",
+    "051_large_clamp:h3",
+    "051_large_clamp:h4",
+    "051_large_clamp:h5",
+    "051_large_clamp:h6",
+    "051_large_clamp:h7"
+   ],
+   "in_core20": true,
+   "split_210b": "test",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/051_large_clamp/collision.ply",
+    "ycb_collision_sha": "5fb0a5176be3d2d6",
+    "textured_sha": "3dff8c17027ccd77",
+    "hull_obj_sha": "3b70e050c9f40708",
+    "coacd_cached": true,
+    "coacd_sha": "fa7689ae7748c2ea"
+   },
+   "ycb_collision_pieces": 23,
+   "coacd_pieces": 16
+  },
+  "ycb:052_extra_large_clamp": {
+   "asset": "052_extra_large_clamp",
+   "status": "ok",
+   "category": "spring_clamp",
+   "super_category": "hand_tool",
+   "mass_kg": 0.20485651488601025,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.2056,
+    0.1682,
+    0.038
+   ],
+   "length_m": 0.20633128350230862,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 4,
+   "grasp_ids_c39": [
+    "052_extra_large_clamp:g0",
+    "052_extra_large_clamp:g1",
+    "052_extra_large_clamp:g2",
+    "052_extra_large_clamp:g3"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/052_extra_large_clamp/collision.ply",
+    "ycb_collision_sha": "543c29777fd963ec",
+    "textured_sha": "102c99f25fc6d45d",
+    "hull_obj_sha": "afad75fba671ee90",
+    "coacd_cached": true,
+    "coacd_sha": "7f85805ef72ad382"
+   },
+   "ycb_collision_pieces": 40,
+   "coacd_pieces": 16
+  },
+  "ycb:053_mini_soccer_ball": {
+   "asset": "053_mini_soccer_ball",
+   "status": "no_feasible_grasp",
+   "category": "mini_soccer_ball",
+   "super_category": "excluded_no_grasp_or_asset",
+   "mass_kg": 0.3360794321529456,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.1288,
+    0.1278,
+    0.1245
+   ],
+   "length_m": 0.1322976583115738,
+   "n_grasps_c35": 0,
+   "n_grasps_c39": 0,
+   "grasp_ids_c39": [],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/053_mini_soccer_ball/collision.ply",
+    "ycb_collision_sha": "8e6c3ed26cbc2718",
+    "textured_sha": "0bc1d6555ffbc6f8",
+    "hull_obj_sha": "698dfc75e6a0f60a",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 1,
+   "exclusion": "no_feasible_grasp: {\"too_wide\": 1490, \"too_tall_for_pads\": 1098, \"material_in_palm\": 1404, \"approach_from_below\": 725}"
+  },
+  "ycb:054_softball": {
+   "asset": "054_softball",
+   "status": "ok",
+   "category": "softball",
+   "super_category": "ball",
+   "mass_kg": 0.14830444320985914,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0972,
+    0.0972,
+    0.0949
+   ],
+   "length_m": 0.09749381442491048,
+   "n_grasps_c35": 3,
+   "n_grasps_c39": 3,
+   "grasp_ids_c39": [
+    "054_softball:g0",
+    "054_softball:g1",
+    "054_softball:g2"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/054_softball/collision.ply",
+    "ycb_collision_sha": "faefbd95d25b3e05",
+    "textured_sha": "7c2844a54691b98d",
+    "hull_obj_sha": "da75805487b60e1f",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 1
+  },
+  "ycb:055_baseball": {
+   "asset": "055_baseball",
+   "status": "ok",
+   "category": "baseball",
+   "super_category": "ball",
+   "mass_kg": 0.06515344193533078,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.074,
+    0.0735,
+    0.0739
+   ],
+   "length_m": 0.07413959850513277,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 12,
+   "grasp_ids_c39": [
+    "055_baseball:g0",
+    "055_baseball:g1",
+    "055_baseball:g2",
+    "055_baseball:g3",
+    "055_baseball:h0",
+    "055_baseball:h1",
+    "055_baseball:h2",
+    "055_baseball:h3",
+    "055_baseball:h4",
+    "055_baseball:h5",
+    "055_baseball:h6",
+    "055_baseball:h7"
+   ],
+   "in_core20": true,
+   "split_210b": "test",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/055_baseball/collision.ply",
+    "ycb_collision_sha": "3e244fc558f31878",
+    "textured_sha": "d759f736d7ccdd41",
+    "hull_obj_sha": "b668da53336ccc30",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 1
+  },
+  "ycb:056_tennis_ball": {
+   "asset": "056_tennis_ball",
+   "status": "ok",
+   "category": "tennis_ball",
+   "super_category": "ball",
+   "mass_kg": 0.05009232412652308,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0677,
+    0.068,
+    0.0665
+   ],
+   "length_m": 0.06872614366827574,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 12,
+   "grasp_ids_c39": [
+    "056_tennis_ball:g0",
+    "056_tennis_ball:g1",
+    "056_tennis_ball:g2",
+    "056_tennis_ball:g3",
+    "056_tennis_ball:h0",
+    "056_tennis_ball:h1",
+    "056_tennis_ball:h2",
+    "056_tennis_ball:h3",
+    "056_tennis_ball:h4",
+    "056_tennis_ball:h5",
+    "056_tennis_ball:h6",
+    "056_tennis_ball:h7"
+   ],
+   "in_core20": true,
+   "split_210b": "train",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/056_tennis_ball/collision.ply",
+    "ycb_collision_sha": "85f2c366b4939508",
+    "textured_sha": "f00b576eaa1fb880",
+    "hull_obj_sha": "2e1a401dbb413adb",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 1
+  },
+  "ycb:057_racquetball": {
+   "asset": "057_racquetball",
+   "status": "ok",
+   "category": "racquetball",
+   "super_category": "ball",
+   "mass_kg": 0.02919469584547039,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0567,
+    0.0567,
+    0.0567
+   ],
+   "length_m": 0.057126044980650596,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 4,
+   "grasp_ids_c39": [
+    "057_racquetball:g0",
+    "057_racquetball:g1",
+    "057_racquetball:g2",
+    "057_racquetball:g3"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/057_racquetball/collision.ply",
+    "ycb_collision_sha": "872f3f7a1c35a4f4",
+    "textured_sha": "b2051c3e8b3a8cbb",
+    "hull_obj_sha": "219ff9ccb1a6023a",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 1
+  },
+  "ycb:058_golf_ball": {
+   "asset": "058_golf_ball",
+   "status": "ok",
+   "category": "golf_ball",
+   "super_category": "ball",
+   "mass_kg": 0.01297186255972755,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0434,
+    0.0434,
+    0.0425
+   ],
+   "length_m": 0.04368638987481882,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 4,
+   "grasp_ids_c39": [
+    "058_golf_ball:g0",
+    "058_golf_ball:g1",
+    "058_golf_ball:g2",
+    "058_golf_ball:g3"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/058_golf_ball/collision.ply",
+    "ycb_collision_sha": "a124322e51e352b7",
+    "textured_sha": "ccbc36113f8a14e7",
+    "hull_obj_sha": "4a767a30e7da41f1",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 1
+  },
+  "ycb:062_dice": {
+   "asset": "062_dice",
+   "status": "no_feasible_grasp",
+   "category": "dice",
+   "super_category": "excluded_no_grasp_or_asset",
+   "mass_kg": 0.001476718040592465,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0175,
+    0.0173,
+    0.0182
+   ],
+   "length_m": 0.019302884545561415,
+   "n_grasps_c35": 0,
+   "n_grasps_c39": 0,
+   "grasp_ids_c39": [],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/062_dice/collision.ply",
+    "ycb_collision_sha": "ad22a4c1d9c8296f",
+    "textured_sha": "5e03f69deba1c19d",
+    "hull_obj_sha": "d36584c87cbdbdd5",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 1,
+   "exclusion": "no_feasible_grasp: {\"working_covered\": 793, \"approach_from_below\": 73, \"no material at station\": 340, \"material_in_palm\": 26, \"handle_covered\": 787}"
+  },
+  "ycb:065-a_cups": {
+   "asset": "065-a_cups",
+   "status": "ok",
+   "category": "cup",
+   "super_category": "kitchenware",
+   "mass_kg": 0.041937003454788374,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0594,
+    0.0588,
+    0.0631
+   ],
+   "length_m": 0.0649037948879439,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 12,
+   "grasp_ids_c39": [
+    "065-a_cups:g0",
+    "065-a_cups:g1",
+    "065-a_cups:g2",
+    "065-a_cups:g3",
+    "065-a_cups:h0",
+    "065-a_cups:h1",
+    "065-a_cups:h2",
+    "065-a_cups:h3",
+    "065-a_cups:h4",
+    "065-a_cups:h5",
+    "065-a_cups:h6",
+    "065-a_cups:h7"
+   ],
+   "in_core20": true,
+   "split_210b": "train",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/065-a_cups/collision.ply",
+    "ycb_collision_sha": "5ef6bbdfb81b77d2",
+    "textured_sha": "4155debe84ebe35c",
+    "hull_obj_sha": "b2cb9980c91be9e5",
+    "coacd_cached": true,
+    "coacd_sha": "ef760be35e416904"
+   },
+   "ycb_collision_pieces": 17,
+   "coacd_pieces": 16
+  },
+  "ycb:065-b_cups": {
+   "asset": "065-b_cups",
+   "status": "ok",
+   "category": "cup",
+   "super_category": "kitchenware",
+   "mass_kg": 0.0500411129261603,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0622,
+    0.0622,
+    0.0653
+   ],
+   "length_m": 0.0667953866832956,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 4,
+   "grasp_ids_c39": [
+    "065-b_cups:g0",
+    "065-b_cups:g1",
+    "065-b_cups:g2",
+    "065-b_cups:g3"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/065-b_cups/collision.ply",
+    "ycb_collision_sha": "0dad39c552dfb808",
+    "textured_sha": "37c2fd450a9c198a",
+    "hull_obj_sha": "2b83ee4ee8e7313b",
+    "coacd_cached": true,
+    "coacd_sha": "cf14053fcc3cae01"
+   },
+   "ycb_collision_pieces": 24,
+   "coacd_pieces": 16
+  },
+  "ycb:065-c_cups": {
+   "asset": "065-c_cups",
+   "status": "ok",
+   "category": "cup",
+   "super_category": "kitchenware",
+   "mass_kg": 0.06111002077429925,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0663,
+    0.0678,
+    0.0677
+   ],
+   "length_m": 0.07165434937884826,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 4,
+   "grasp_ids_c39": [
+    "065-c_cups:g0",
+    "065-c_cups:g1",
+    "065-c_cups:g2",
+    "065-c_cups:g3"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/065-c_cups/collision.ply",
+    "ycb_collision_sha": "955833b45967325c",
+    "textured_sha": "9592080f78bac3a0",
+    "hull_obj_sha": "4932cf554b49b00d",
+    "coacd_cached": true,
+    "coacd_sha": "7cff4ad98720b48b"
+   },
+   "ycb_collision_pieces": 16,
+   "coacd_pieces": 16
+  },
+  "ycb:070-a_colored_wood_blocks": {
+   "asset": "070-a_colored_wood_blocks",
+   "status": "no_feasible_grasp",
+   "category": "colored_wood_block",
+   "super_category": "excluded_no_grasp_or_asset",
+   "mass_kg": 0.939212932193561,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.1434,
+    0.1434,
+    0.1661
+   ],
+   "length_m": 0.17600444841717677,
+   "n_grasps_c35": 0,
+   "n_grasps_c39": 0,
+   "grasp_ids_c39": [],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/070-a_colored_wood_blocks/collision.ply",
+    "ycb_collision_sha": "55424f9410ad04ba",
+    "textured_sha": "7b8fd88a81f43437",
+    "hull_obj_sha": "0a11c740d2740a98",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 9,
+   "exclusion": "no_feasible_grasp: {\"too_wide\": 1600, \"too_tall_for_pads\": 1120, \"material_in_palm\": 1401, \"approach_from_below\": 240}"
+  },
+  "ycb:072-a_toy_airplane": {
+   "asset": "072-a_toy_airplane",
+   "status": "no_feasible_grasp",
+   "category": "toy_airplane",
+   "super_category": "excluded_no_grasp_or_asset",
+   "mass_kg": 2.035378725094693,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.2576,
+    0.2718,
+    0.1813
+   ],
+   "length_m": 0.26999478248334824,
+   "n_grasps_c35": 0,
+   "n_grasps_c39": 0,
+   "grasp_ids_c39": [],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/072-a_toy_airplane/collision.ply",
+    "ycb_collision_sha": "dc9caa7473789091",
+    "textured_sha": "9fa36dcdaed25883",
+    "hull_obj_sha": "3f59349ca5f0c6e7",
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 17,
+   "exclusion": "no_feasible_grasp: {\"too_tall_for_pads\": 1119, \"material_in_palm\": 1376, \"too_wide\": 1472, \"approach_from_below\": 496}"
+  },
+  "ycb:072-b_toy_airplane": {
+   "asset": "072-b_toy_airplane",
+   "status": "ok",
+   "category": "toy_airplane",
+   "super_category": "toy",
+   "mass_kg": 0.18322245919103727,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.1435,
+    0.1459,
+    0.061
+   ],
+   "length_m": 0.1774548342895455,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 12,
+   "grasp_ids_c39": [
+    "072-b_toy_airplane:g0",
+    "072-b_toy_airplane:g1",
+    "072-b_toy_airplane:g2",
+    "072-b_toy_airplane:g3",
+    "072-b_toy_airplane:h0",
+    "072-b_toy_airplane:h1",
+    "072-b_toy_airplane:h2",
+    "072-b_toy_airplane:h3",
+    "072-b_toy_airplane:h4",
+    "072-b_toy_airplane:h5",
+    "072-b_toy_airplane:h6",
+    "072-b_toy_airplane:h7"
+   ],
+   "in_core20": true,
+   "split_210b": "test",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/072-b_toy_airplane/collision.ply",
+    "ycb_collision_sha": "50fa871ddbc1e5ee",
+    "textured_sha": "b1ba8b98e4998d04",
+    "hull_obj_sha": "9102bc3ceaf07ae0",
+    "coacd_cached": true,
+    "coacd_sha": "d859dddb503c1450"
+   },
+   "ycb_collision_pieces": 4,
+   "coacd_pieces": 7
+  },
+  "ycb:072-c_toy_airplane": {
+   "asset": "072-c_toy_airplane",
+   "status": "ok",
+   "category": "toy_bolt",
+   "super_category": "toy",
+   "mass_kg": 0.014621159501431396,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0307,
+    0.0307,
+    0.0679
+   ],
+   "length_m": 0.0682072156136487,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 4,
+   "grasp_ids_c39": [
+    "072-c_toy_airplane:g0",
+    "072-c_toy_airplane:g1",
+    "072-c_toy_airplane:g2",
+    "072-c_toy_airplane:g3"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/072-c_toy_airplane/collision.ply",
+    "ycb_collision_sha": "9bb0ab9f589b7904",
+    "textured_sha": "ec7ba9628e4a9f47",
+    "hull_obj_sha": "917620360570a14b",
+    "coacd_cached": true,
+    "coacd_sha": "6d17528f7e2edac2"
+   },
+   "ycb_collision_pieces": 85,
+   "coacd_pieces": 16
+  },
+  "ycb:073-b_lego_duplo": {
+   "asset": "073-b_lego_duplo",
+   "status": "ok",
+   "category": "lego_duplo",
+   "super_category": "toy",
+   "mass_kg": 0.013928276690022431,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": [
+    0.0331,
+    0.0331,
+    0.0442
+   ],
+   "length_m": 0.045199553299907234,
+   "n_grasps_c35": 4,
+   "n_grasps_c39": 4,
+   "grasp_ids_c39": [
+    "073-b_lego_duplo:g0",
+    "073-b_lego_duplo:g1",
+    "073-b_lego_duplo:g2",
+    "073-b_lego_duplo:g3"
+   ],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/073-b_lego_duplo/collision.ply",
+    "ycb_collision_sha": "be2cebf138507d61",
+    "textured_sha": "cdd31d9ffa38deea",
+    "hull_obj_sha": "34ccaf71cbc2c746",
+    "coacd_cached": true,
+    "coacd_sha": "1eeca38b08514a00"
+   },
+   "ycb_collision_pieces": 30,
+   "coacd_pieces": 16
+  },
+  "ycb:077_rubiks_cube": {
+   "asset": "077_rubiks_cube",
+   "status": "asset_error",
+   "category": "rubiks_cube",
+   "super_category": "excluded_no_grasp_or_asset",
+   "mass_kg": null,
+   "mass_source": "CATALOG_35 (density rule, estimate)",
+   "extents_m": null,
+   "length_m": null,
+   "n_grasps_c35": 0,
+   "n_grasps_c39": 0,
+   "grasp_ids_c39": [],
+   "in_core20": false,
+   "split_210b": "unused",
+   "files": {
+    "ycb_collision_ply": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/077_rubiks_cube/collision.ply",
+    "ycb_collision_sha": "008f96a78b1acaf8",
+    "textured_sha": "82ec06e15e162fa9",
+    "hull_obj_sha": null,
+    "coacd_cached": false,
+    "coacd_sha": null
+   },
+   "ycb_collision_pieces": 6,
+   "exclusion": "asset_error"
+  }
+ },
+ "targets": {
+  "008_pudding_box": {
+   "split_v3": "train",
+   "category": "food_box",
+   "super_category": "package",
+   "decomp": {
+    "n_parts": 1,
+    "method": "ycb_collision_ply",
+    "parts_sha": "7626793327674324",
+    "source_sha": "d718b20fdbdf1497",
+    "hull_fill": 1.12,
+    "hull_gap_max_mm": 2.3
+   },
+   "decomp_status": "cached"
+  },
+  "036_wood_block": {
+   "split_v3": "train",
+   "category": "solid_block",
+   "super_category": "block",
+   "decomp": {
+    "n_parts": 1,
+    "method": "ycb_collision_ply",
+    "parts_sha": "91a9266180e1830f",
+    "source_sha": "45948497edd9f156",
+    "hull_fill": 1.102,
+    "hull_gap_max_mm": 1.3
+   },
+   "decomp_status": "cached"
+  },
+  "061_foam_brick": {
+   "split_v3": "train",
+   "category": "solid_block",
+   "super_category": "block",
+   "decomp": {
+    "n_parts": 13,
+    "method": "ycb_collision_ply",
+    "parts_sha": "8438bff4fb1886d2",
+    "source_sha": "532b66e26abc9b89",
+    "hull_fill": 1.03,
+    "hull_gap_max_mm": 5.2
+   },
+   "decomp_status": "cached"
+  },
+  "071_nine_hole_peg_test": {
+   "split_v3": "train",
+   "category": "solid_block",
+   "super_category": "block",
+   "decomp": {
+    "n_parts": 6,
+    "method": "ycb_collision_ply",
+    "parts_sha": "edea2dde2925e246",
+    "source_sha": "5130e6d12890220d",
+    "hull_fill": 1.027,
+    "hull_gap_max_mm": 21.5
+   },
+   "decomp_status": "cached"
+  },
+  "073-a_lego_duplo": {
+   "split_v3": "train",
+   "category": "toy_brick",
+   "super_category": "block",
+   "decomp": {
+    "n_parts": 21,
+    "method": "ycb_collision_ply",
+    "parts_sha": "7c69919f1068e975",
+    "source_sha": "fca9671fac636919",
+    "hull_fill": 0.856,
+    "hull_gap_max_mm": 5.6
+   },
+   "decomp_status": "cached"
+  },
+  "073-e_lego_duplo": {
+   "split_v3": "train",
+   "category": "toy_brick",
+   "super_category": "block",
+   "decomp": {
+    "n_parts": 13,
+    "method": "ycb_collision_ply",
+    "parts_sha": "c255157cc3867e4d",
+    "source_sha": "96ee16b756fcd751",
+    "hull_fill": 0.92,
+    "hull_gap_max_mm": 16.1
+   },
+   "decomp_status": "cached"
+  },
+  "COAST_GUARD_BOAT": {
+   "split_v3": "train",
+   "category": "toy_vehicle",
+   "super_category": "vehicle",
+   "decomp": {
+    "n_parts": 27,
+    "method": "coacd",
+    "parts_sha": "1595cf602adee218",
+    "source_sha": "dcb70e6ef111d108",
+    "hull_fill": 0.754,
+    "hull_gap_max_mm": 20.1
+   },
+   "decomp_status": "cached"
+  },
+  "Wrigley_Orbit_Mint_Variety_18_Count": {
+   "split_v3": "train",
+   "category": "food_box",
+   "super_category": "package",
+   "decomp": {
+    "n_parts": 1,
+    "method": "coacd",
+    "parts_sha": "be2d338cf957bf2b",
+    "source_sha": "05ff2260a73622ba",
+    "hull_fill": 1.071,
+    "hull_gap_max_mm": 1.1
+   },
+   "decomp_status": "cached"
+  },
+  "Lego_Friends_Mia": {
+   "split_v3": "train",
+   "category": "toy_figure",
+   "super_category": "figure",
+   "decomp": {
+    "n_parts": 32,
+    "method": "coacd",
+    "parts_sha": "644364eb4d765b48",
+    "source_sha": "0d2b96f96e9bb5b9",
+    "hull_fill": 0.29,
+    "hull_gap_max_mm": 39.8
+   },
+   "decomp_status": "cached"
+  },
+  "Thomas_Friends_Woodan_Railway_Henry": {
+   "split_v3": "train",
+   "category": "toy_vehicle",
+   "super_category": "vehicle",
+   "decomp": {
+    "n_parts": 30,
+    "method": "coacd",
+    "parts_sha": "ed7550c05d884cd1",
+    "source_sha": "e96a9a5425310a7e",
+    "hull_fill": 0.742,
+    "hull_gap_max_mm": 10.4
+   },
+   "decomp_status": "cached"
+  },
+  "Ecoforms_Plant_Container_QP_Turquoise": {
+   "split_v3": "train",
+   "category": "open_container",
+   "super_category": "container",
+   "decomp": {
+    "n_parts": 32,
+    "method": "coacd",
+    "parts_sha": "9bf1d154afe935f9",
+    "source_sha": "b3af3979a5611877",
+    "hull_fill": 0.284,
+    "hull_gap_max_mm": 38.7
+   },
+   "decomp_status": "cached"
+  },
+  "Schleich_African_Black_Rhino": {
+   "split_v3": "train",
+   "category": "toy_animal",
+   "super_category": "figure",
+   "decomp": {
+    "n_parts": 29,
+    "method": "coacd",
+    "parts_sha": "e5f559a582fa63e5",
+    "source_sha": "311533d0ea34fb9b",
+    "hull_fill": 0.617,
+    "hull_gap_max_mm": 20.3
+   },
+   "decomp_status": "cached"
+  },
+  "Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor": {
+   "split_v3": "train",
+   "category": "ink_cartridge",
+   "super_category": "package",
+   "decomp": {
+    "n_parts": 5,
+    "method": "coacd",
+    "parts_sha": "f5e3214dde746b6b",
+    "source_sha": "770cdcef8be05255",
+    "hull_fill": 0.959,
+    "hull_gap_max_mm": 17.7
+   },
+   "decomp_status": "cached"
+  },
+  "3D_Dollhouse_Swing": {
+   "split_v3": "train",
+   "category": "dollhouse_furniture",
+   "super_category": "furniture",
+   "decomp": {
+    "n_parts": 21,
+    "method": "coacd",
+    "parts_sha": "a1dc389764b67614",
+    "source_sha": "550789bc1a2a9d9b",
+    "hull_fill": 0.394,
+    "hull_gap_max_mm": 37.8
+   },
+   "decomp_status": "cached"
+  },
+  "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure": {
+   "split_v3": "train",
+   "category": "toy_figure",
+   "super_category": "figure",
+   "decomp": {
+    "n_parts": 32,
+    "method": "coacd",
+    "parts_sha": "00aa6dfb4150e66c",
+    "source_sha": "ebe3c3e48823a2f9",
+    "hull_fill": 0.396,
+    "hull_gap_max_mm": 23.7
+   },
+   "decomp_status": "cached"
+  },
+  "BlackBlack_Nintendo_3DSXL": {
+   "split_v3": "train",
+   "category": "electronics",
+   "super_category": "device",
+   "decomp": {
+    "n_parts": 13,
+    "method": "coacd",
+    "parts_sha": "2315d7fba824f50a",
+    "source_sha": "cba3f546325e7419",
+    "hull_fill": 0.439,
+    "hull_gap_max_mm": 34.8
+   },
+   "decomp_status": "cached"
+  },
+  "Great_Dinos_Triceratops_Toy": {
+   "split_v3": "train",
+   "category": "toy_animal",
+   "super_category": "figure",
+   "decomp": {
+    "n_parts": 12,
+    "method": "coacd",
+    "parts_sha": "1bc7887aec7be0b7",
+    "source_sha": "72da033079bac946",
+    "hull_fill": 0.828,
+    "hull_gap_max_mm": 7.3
+   },
+   "decomp_status": "cached"
+  },
+  "Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count": {
+   "split_v3": "train",
+   "category": "ink_cartridge",
+   "super_category": "package",
+   "decomp": {
+    "n_parts": 3,
+    "method": "coacd",
+    "parts_sha": "9b7ff57decd9c783",
+    "source_sha": "bac91752f2f9052a",
+    "hull_fill": 1.037,
+    "hull_gap_max_mm": 1.7
+   },
+   "decomp_status": "cached"
+  },
+  "003_cracker_box": {
+   "split_v3": "train",
+   "category": "food_box",
+   "super_category": "package",
+   "decomp": {
+    "n_parts": 1,
+    "method": "ycb_collision_ply",
+    "parts_sha": "ae8e712117f13868",
+    "source_sha": "06009b854a0d2a6f",
+    "hull_fill": 1.068,
+    "hull_gap_max_mm": 8.1
+   },
+   "decomp_status": "cached"
+  },
+  "Circo_Fish_Toothbrush_Holder_14995988": {
+   "split_v3": "train",
+   "category": "open_container",
+   "super_category": "container",
+   "decomp": {
+    "n_parts": 32,
+    "method": "coacd",
+    "parts_sha": "abecdc4b300d0f86",
+    "source_sha": "6042f0eee72a9c68",
+    "hull_fill": 0.528,
+    "hull_gap_max_mm": 20.3
+   },
+   "decomp_status": "cached"
+  },
+  "Perricone_MD_Cold_Plasma_Body": {
+   "split_v3": "train",
+   "category": "cosmetic",
+   "super_category": "package",
+   "decomp": {
+    "n_parts": 2,
+    "method": "coacd",
+    "parts_sha": "81fae71ea74bf139",
+    "source_sha": "b829d72a6bab1ebb",
+    "hull_fill": 1.052,
+    "hull_gap_max_mm": 1.9
+   },
+   "decomp_status": "cached"
+  },
+  "Crayola_Crayons_Washable_24_crayons": {
+   "split_v3": "test",
+   "category": "product_box",
+   "super_category": "package",
+   "decomp": {
+    "n_parts": 6,
+    "method": "coacd",
+    "parts_sha": "28a17d90080f3673",
+    "source_sha": "5c3245565be63178",
+    "hull_fill": 0.991,
+    "hull_gap_max_mm": 10.8
+   },
+   "decomp_status": "cached"
+  },
+  "Markings_Letter_Holder": {
+   "split_v3": "test",
+   "category": "open_container",
+   "super_category": "container",
+   "decomp": {
+    "n_parts": 15,
+    "method": "coacd",
+    "parts_sha": "512b6f544ea2843e",
+    "source_sha": "94e2331bf3afa377",
+    "hull_fill": 0.396,
+    "hull_gap_max_mm": 22.0
+   },
+   "decomp_status": "cached"
+  },
+  "Vtech_Roll_Learn_Turtle": {
+   "split_v3": "test",
+   "category": "toy_animal",
+   "super_category": "figure",
+   "decomp": {
+    "n_parts": 32,
+    "method": "coacd",
+    "parts_sha": "1863bb5c7eac5cb8",
+    "source_sha": "44196754b3281bd5",
+    "hull_fill": 0.822,
+    "hull_gap_max_mm": 29.2
+   },
+   "decomp_status": "cached"
+  },
+  "Granimals_20_Wooden_ABC_Blocks_Wagon_g2TinmUGGHI": {
+   "split_v3": "test",
+   "category": "toy_vehicle",
+   "super_category": "vehicle",
+   "decomp": {
+    "n_parts": 15,
+    "method": "coacd",
+    "parts_sha": "79e16e686729be7e",
+    "source_sha": "85e0bd3e24d1de5e",
+    "hull_fill": 0.627,
+    "hull_gap_max_mm": 22.3
+   },
+   "decomp_status": "cached"
+  },
+  "BUNNY_RATTLE": {
+   "split_v3": "test",
+   "category": "toy_animal",
+   "super_category": "figure",
+   "decomp": {
+    "n_parts": 32,
+    "method": "coacd",
+    "parts_sha": "35cc66ed891e4d8c",
+    "source_sha": "1f1acfaacfbb94b2",
+    "hull_fill": 0.354,
+    "hull_gap_max_mm": 25.5
+   },
+   "decomp_status": "cached"
+  },
+  "SCHOOL_BUS": {
+   "split_v3": "test",
+   "category": "toy_vehicle",
+   "super_category": "vehicle",
+   "decomp": {
+    "n_parts": 17,
+    "method": "coacd",
+    "parts_sha": "0c159c6ffeda1905",
+    "source_sha": "387f1f289ee698e7",
+    "hull_fill": 0.953,
+    "hull_gap_max_mm": 8.1
+   },
+   "decomp_status": "cached"
+  },
+  "Whey_Protein_Chocolate_12_Packets": {
+   "split_v3": "test",
+   "category": "food_box",
+   "super_category": "package",
+   "decomp": {
+    "n_parts": 3,
+    "method": "coacd",
+    "parts_sha": "ed43b013aec921c2",
+    "source_sha": "475c752f909c5bb4",
+    "hull_fill": 1.032,
+    "hull_gap_max_mm": 1.3
+   },
+   "decomp_status": "cached"
+  },
+  "3D_Dollhouse_Sink": {
+   "split_v3": "test",
+   "category": "dollhouse_furniture",
+   "super_category": "furniture",
+   "decomp": {
+    "n_parts": 32,
+    "method": "coacd",
+    "parts_sha": "896e1f2d947dbdd4",
+    "source_sha": "12d71027f1a9ed93",
+    "hull_fill": 0.891,
+    "hull_gap_max_mm": 21.2
+   },
+   "decomp_status": "cached"
+  },
+  "Perricone_MD_No_Bronzer_Bronzer": {
+   "split_v3": "test",
+   "category": "cosmetic",
+   "super_category": "package",
+   "decomp": {
+    "n_parts": 2,
+    "method": "coacd",
+    "parts_sha": "4a036a629e524fa3",
+    "source_sha": "24aa244a96d5246c",
+    "hull_fill": 1.054,
+    "hull_gap_max_mm": 1.2
+   },
+   "decomp_status": "cached"
+  },
+  "Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3": {
+   "split_v3": "test",
+   "category": "soft_accessory",
+   "super_category": "soft_accessory",
+   "decomp": {
+    "n_parts": 3,
+    "method": "coacd",
+    "parts_sha": "365170507707f876",
+    "source_sha": "a28f423c02804bbc",
+    "hull_fill": 1.041,
+    "hull_gap_max_mm": 15.0
+   },
+   "decomp_status": "cached"
+  },
+  "Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure": {
+   "split_v3": "test",
+   "category": "toy_figure",
+   "super_category": "figure",
+   "decomp": {
+    "n_parts": 32,
+    "method": "coacd",
+    "parts_sha": "aed26417a93e438d",
+    "source_sha": "4b9406e94bbb2441",
+    "hull_fill": 0.245,
+    "hull_gap_max_mm": 24.8
+   },
+   "decomp_status": "cached"
+  },
+  "Little_Big_Planet_3_Plush_Edition": {
+   "split_v3": "test",
+   "category": "product_box",
+   "super_category": "package",
+   "decomp": {
+    "n_parts": 5,
+    "method": "coacd",
+    "parts_sha": "e3ab063a0cd68ea8",
+    "source_sha": "bbd763ee83fa7423",
+    "hull_fill": 1.038,
+    "hull_gap_max_mm": 4.3
+   },
+   "decomp_status": "cached"
+  },
+  "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S": {
+   "split_v3": "test",
+   "category": "ink_cartridge",
+   "super_category": "package",
+   "decomp": {
+    "n_parts": 5,
+    "method": "coacd",
+    "parts_sha": "19e672403ca3bd0a",
+    "source_sha": "3963de8ee48be891",
+    "hull_fill": 0.987,
+    "hull_gap_max_mm": 13.1
+   },
+   "decomp_status": "cached"
+  },
+  "Wooden_ABC_123_Blocks_50_pack": {
+   "split_v3": "test",
+   "category": "product_box",
+   "super_category": "package",
+   "decomp": {
+    "n_parts": 5,
+    "method": "coacd",
+    "parts_sha": "69b3fa89d640db16",
+    "source_sha": "6d469880d269888f",
+    "hull_fill": 0.999,
+    "hull_gap_max_mm": 22.2
+   },
+   "decomp_status": "cached"
+  },
+  "Perricone_MD_Chia_Serum": {
+   "split_v3": "test",
+   "category": "cosmetic",
+   "super_category": "package",
+   "decomp": {
+    "n_parts": 1,
+    "method": "coacd",
+    "parts_sha": "42a2f240d8dcd15b",
+    "source_sha": "62a8d9c976bfb5d1",
+    "hull_fill": 1.061,
+    "hull_gap_max_mm": 0.6
+   },
+   "decomp_status": "cached"
+  },
+  "009_gelatin_box": {
+   "split_v3": "dev_exposed",
+   "category": "food_box",
+   "super_category": "package",
+   "decomp": null,
+   "decomp_status": "not built (built on first use by objdecomp.object_parts)"
+  },
+  "038_padlock": {
+   "split_v3": "dev_exposed",
+   "category": "hardware",
+   "super_category": "device",
+   "decomp": null,
+   "decomp_status": "not built (built on first use by objdecomp.object_parts)"
+  },
+  "073-c_lego_duplo": {
+   "split_v3": "dev_exposed",
+   "category": "toy_brick",
+   "super_category": "block",
+   "decomp": null,
+   "decomp_status": "not built (built on first use by objdecomp.object_parts)"
+  }
+ },
+ "unresolved": [
+  {
+   "tool": "ycb:002_master_chef_can",
+   "reason": "no_feasible_grasp: {\"too_wide\": 1600, \"too_tall_for_pads\": 1120, \"material_in_palm\": 450, \"approach_from_below\": 240}"
+  },
+  {
+   "tool": "ycb:019_pitcher_base",
+   "reason": "no_feasible_grasp: {\"too_wide\": 1600, \"too_tall_for_pads\": 1120, \"material_in_palm\": 1333, \"approach_from_below\": 240}"
+  },
+  {
+   "tool": "ycb:053_mini_soccer_ball",
+   "reason": "no_feasible_grasp: {\"too_wide\": 1490, \"too_tall_for_pads\": 1098, \"material_in_palm\": 1404, \"approach_from_below\": 725}"
+  },
+  {
+   "tool": "ycb:062_dice",
+   "reason": "no_feasible_grasp: {\"working_covered\": 793, \"approach_from_below\": 73, \"no material at station\": 340, \"material_in_palm\": 26, \"handle_covered\": 787}"
+  },
+  {
+   "tool": "ycb:070-a_colored_wood_blocks",
+   "reason": "no_feasible_grasp: {\"too_wide\": 1600, \"too_tall_for_pads\": 1120, \"material_in_palm\": 1401, \"approach_from_below\": 240}"
+  },
+  {
+   "tool": "ycb:072-a_toy_airplane",
+   "reason": "no_feasible_grasp: {\"too_tall_for_pads\": 1119, \"material_in_palm\": 1376, \"too_wide\": 1472, \"approach_from_below\": 496}"
+  },
+  {
+   "tool": "ycb:077_rubiks_cube",
+   "reason": "asset_error"
+  }
+ ]
+}

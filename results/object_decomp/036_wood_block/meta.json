@@ -1,0 +1,16 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "036_wood_block",
+ "source": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/036_wood_block/collision.ply",
+ "source_sha": "45948497edd9f156",
+ "method": "ycb_collision_ply",
+ "params": {},
+ "n_parts": 1,
+ "parts_sha": "91a9266180e1830f",
+ "build_s": 0.1,
+ "hull_volume": 0.001605191545901486,
+ "parts_volume": 0.0017696881739867004,
+ "hull_fill": 1.1024778809141011,
+ "hull_gap_max_m": 0.0013231147903141872,
+ "hull_gap_p95_m": 0.0007263610004919067
+}

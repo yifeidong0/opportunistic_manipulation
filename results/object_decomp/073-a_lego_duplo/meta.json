@@ -1,0 +1,16 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "073-a_lego_duplo",
+ "source": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/073-a_lego_duplo/collision.ply",
+ "source_sha": "fca9671fac636919",
+ "method": "ycb_collision_ply",
+ "params": {},
+ "n_parts": 21,
+ "parts_sha": "7c69919f1068e975",
+ "build_s": 0.1,
+ "hull_volume": 3.883867913337683e-05,
+ "parts_volume": 3.3232465907412995e-05,
+ "hull_fill": 0.8556538648827009,
+ "hull_gap_max_m": 0.005571665592796709,
+ "hull_gap_p95_m": 0.0037912912470928254
+}

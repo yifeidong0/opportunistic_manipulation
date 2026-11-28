@@ -1,0 +1,28 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "Crayola_Crayons_Washable_24_crayons",
+ "source": "/home/yif/datasets/gso_models/Crayola_Crayons_Washable_24_crayons/textured.obj",
+ "source_sha": "5c3245565be63178",
+ "method": "coacd",
+ "params": {
+  "threshold": 0.04,
+  "max_convex_hull": 32,
+  "preprocess_mode": "auto",
+  "preprocess_resolution": 50,
+  "resolution": 2000,
+  "mcts_nodes": 20,
+  "mcts_iterations": 150,
+  "mcts_max_depth": 3,
+  "pca": false,
+  "merge": true,
+  "seed": 0
+ },
+ "n_parts": 6,
+ "parts_sha": "28a17d90080f3673",
+ "build_s": 10.0,
+ "hull_volume": 0.00022018787120522067,
+ "parts_volume": 0.00021829352308855575,
+ "hull_fill": 0.9913966736392154,
+ "hull_gap_max_m": 0.01079660449878158,
+ "hull_gap_p95_m": 0.004987976583944519
+}

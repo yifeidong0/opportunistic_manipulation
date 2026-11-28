@@ -1,0 +1,28 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "Perricone_MD_Cold_Plasma_Body",
+ "source": "/home/yif/datasets/gso_models/Perricone_MD_Cold_Plasma_Body/textured.obj",
+ "source_sha": "b829d72a6bab1ebb",
+ "method": "coacd",
+ "params": {
+  "threshold": 0.04,
+  "max_convex_hull": 32,
+  "preprocess_mode": "auto",
+  "preprocess_resolution": 50,
+  "resolution": 2000,
+  "mcts_nodes": 20,
+  "mcts_iterations": 150,
+  "mcts_max_depth": 3,
+  "pca": false,
+  "merge": true,
+  "seed": 0
+ },
+ "n_parts": 2,
+ "parts_sha": "81fae71ea74bf139",
+ "build_s": 7.8,
+ "hull_volume": 0.0007957237628941283,
+ "parts_volume": 0.0008369776973088879,
+ "hull_fill": 1.0518445424637248,
+ "hull_gap_max_m": 0.0019226732332453692,
+ "hull_gap_p95_m": 0.0005251569574788418
+}

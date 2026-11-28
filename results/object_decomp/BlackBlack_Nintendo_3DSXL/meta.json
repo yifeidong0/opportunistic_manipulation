@@ -1,0 +1,28 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "BlackBlack_Nintendo_3DSXL",
+ "source": "/home/yif/datasets/gso_models/BlackBlack_Nintendo_3DSXL/textured.obj",
+ "source_sha": "cba3f546325e7419",
+ "method": "coacd",
+ "params": {
+  "threshold": 0.04,
+  "max_convex_hull": 32,
+  "preprocess_mode": "auto",
+  "preprocess_resolution": 50,
+  "resolution": 2000,
+  "mcts_nodes": 20,
+  "mcts_iterations": 150,
+  "mcts_max_depth": 3,
+  "pca": false,
+  "merge": true,
+  "seed": 0
+ },
+ "n_parts": 13,
+ "parts_sha": "2315d7fba824f50a",
+ "build_s": 30.2,
+ "hull_volume": 0.0007837027021551189,
+ "parts_volume": 0.0003437541485588168,
+ "hull_fill": 0.4386282548388831,
+ "hull_gap_max_m": 0.03479701237510054,
+ "hull_gap_p95_m": 0.03017208464537115
+}

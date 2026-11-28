@@ -1,0 +1,7714 @@
+{
+ "kind": "phase61_cells",
+ "created": "2026-11-28 02:29 CET",
+ "rule": [
+  "tool-object pairs; test definitions for the periodic MPC check.",
+  "Held-out pairs (unseen combination): training tool i (order of select61.TRAIN) is held out with training object (3 i + 1) mod 10, so every tool",
+  "has exactly one held-out partner and every object one or two; all grasps of a held-out pair are excluded from training.",
+  "Test sets: unseen combination = the held-out pairs (grasp g61_0); OOD tools = each test tool (grasp g61_0) with two training objects;",
+  "OOD objects = each test object with two training tools (grasp g61_0); held-out physics = in-domain cells with physics drawn from the held-out",
+  "region. Cell id = <tool asset prefix>g<k>_<object system id>, e.g. 013g0_T01.",
+  "  python3 scripts/v61/cells61.py -> docs/cross_effector_wm_6_1/CELLS_61.json"
+ ],
+ "held_out_pairs": [
+  [
+   "003_cracker_box",
+   "T02"
+  ],
+  [
+   "005_tomato_soup_can",
+   "T03"
+  ],
+  [
+   "006_mustard_bottle",
+   "T01"
+  ],
+  [
+   "011_banana",
+   "T05"
+  ],
+  [
+   "013_apple",
+   "T02"
+  ],
+  [
+   "016_pear",
+   "T06"
+  ],
+  [
+   "025_mug",
+   "T09"
+  ],
+  [
+   "026_sponge",
+   "T08"
+  ],
+  [
+   "030_fork",
+   "T01"
+  ],
+  [
+   "037_scissors",
+   "T08"
+  ],
+  [
+   "043_phillips_screwdriver",
+   "T04"
+  ],
+  [
+   "054_softball",
+   "T10"
+  ],
+  [
+   "056_tennis_ball",
+   "T07"
+  ],
+  [
+   "073-b_lego_duplo",
+   "T05"
+  ]
+ ],
+ "n_cells": 603,
+ "cells": {
+  "013g0_T01": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_0",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g1_T01": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_1",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g2_T01": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_2",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g3_T01": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_3",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g4_T01": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_4",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g0_T03": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_0",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g1_T03": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_1",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g2_T03": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_2",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g3_T03": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_3",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g4_T03": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_4",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g0_T04": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_0",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g1_T04": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_1",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g2_T04": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_2",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g3_T04": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_3",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g4_T04": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_4",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g0_T05": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_0",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g1_T05": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_1",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g2_T05": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_2",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g3_T05": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_3",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g4_T05": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_4",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g0_T06": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_0",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g1_T06": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_1",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g2_T06": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_2",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g3_T06": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_3",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g4_T06": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_4",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g0_T07": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_0",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g1_T07": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_1",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g2_T07": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_2",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g3_T07": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_3",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g4_T07": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_4",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g0_T08": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_0",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g1_T08": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_1",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g2_T08": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_2",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g3_T08": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_3",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g4_T08": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_4",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g0_T09": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_0",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g1_T09": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_1",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g2_T09": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_2",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g3_T09": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_3",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g4_T09": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_4",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g0_T10": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_0",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g1_T10": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_1",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g2_T10": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_2",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g3_T10": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_3",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "013g4_T10": {
+   "tool": "013_apple",
+   "grasp": "013_apple:g61_4",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g0_T01": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_0",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g1_T01": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_1",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g2_T01": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_2",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g3_T01": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_3",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g0_T02": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_0",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g1_T02": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_1",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g2_T02": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_2",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g3_T02": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_3",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g0_T03": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_0",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g1_T03": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_1",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g2_T03": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_2",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g3_T03": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_3",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g0_T04": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_0",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g1_T04": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_1",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g2_T04": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_2",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g3_T04": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_3",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g0_T06": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_0",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g1_T06": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_1",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g2_T06": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_2",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g3_T06": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_3",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g0_T07": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_0",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g1_T07": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_1",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g2_T07": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_2",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g3_T07": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_3",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g0_T08": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_0",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g1_T08": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_1",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g2_T08": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_2",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g3_T08": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_3",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g0_T09": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_0",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g1_T09": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_1",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g2_T09": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_2",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g3_T09": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_3",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g0_T10": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_0",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g1_T10": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_1",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g2_T10": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_2",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "011g3_T10": {
+   "tool": "011_banana",
+   "grasp": "011_banana:g61_3",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g0_T01": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_0",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g1_T01": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_1",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g2_T01": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_2",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g3_T01": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_3",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g4_T01": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_4",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g0_T02": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_0",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g1_T02": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_1",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g2_T02": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_2",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g3_T02": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_3",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g4_T02": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_4",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g0_T03": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_0",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g1_T03": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_1",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g2_T03": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_2",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g3_T03": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_3",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g4_T03": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_4",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g0_T04": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_0",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g1_T04": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_1",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g2_T04": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_2",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g3_T04": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_3",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g4_T04": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_4",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g0_T05": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_0",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g1_T05": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_1",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g2_T05": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_2",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g3_T05": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_3",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g4_T05": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_4",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g0_T06": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_0",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g1_T06": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_1",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g2_T06": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_2",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g3_T06": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_3",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g4_T06": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_4",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g0_T07": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_0",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g1_T07": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_1",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g2_T07": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_2",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g3_T07": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_3",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g4_T07": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_4",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g0_T09": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_0",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g1_T09": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_1",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g2_T09": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_2",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g3_T09": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_3",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g4_T09": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_4",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g0_T10": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_0",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g1_T10": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_1",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g2_T10": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_2",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g3_T10": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_3",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "037g4_T10": {
+   "tool": "037_scissors",
+   "grasp": "037_scissors:g61_4",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g0_T02": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_0",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g1_T02": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_1",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g2_T02": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_2",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g3_T02": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_3",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g4_T02": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_4",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g0_T03": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_0",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g1_T03": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_1",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g2_T03": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_2",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g3_T03": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_3",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g4_T03": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_4",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g0_T04": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_0",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g1_T04": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_1",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g2_T04": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_2",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g3_T04": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_3",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g4_T04": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_4",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g0_T05": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_0",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g1_T05": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_1",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g2_T05": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_2",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g3_T05": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_3",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g4_T05": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_4",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g0_T06": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_0",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g1_T06": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_1",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g2_T06": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_2",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g3_T06": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_3",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g4_T06": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_4",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g0_T07": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_0",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g1_T07": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_1",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g2_T07": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_2",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g3_T07": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_3",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g4_T07": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_4",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g0_T08": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_0",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g1_T08": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_1",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g2_T08": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_2",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g3_T08": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_3",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g4_T08": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_4",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g0_T09": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_0",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g1_T09": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_1",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g2_T09": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_2",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g3_T09": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_3",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g4_T09": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_4",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g0_T10": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_0",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g1_T10": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_1",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g2_T10": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_2",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g3_T10": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_3",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "030g4_T10": {
+   "tool": "030_fork",
+   "grasp": "030_fork:g61_4",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g0_T01": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_0",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g1_T01": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_1",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g2_T01": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_2",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g3_T01": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_3",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g4_T01": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_4",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g0_T02": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_0",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g1_T02": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_1",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g2_T02": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_2",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g3_T02": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_3",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g4_T02": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_4",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g0_T03": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_0",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g1_T03": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_1",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g2_T03": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_2",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g3_T03": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_3",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g4_T03": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_4",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g0_T05": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_0",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g1_T05": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_1",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g2_T05": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_2",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g3_T05": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_3",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g4_T05": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_4",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g0_T06": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_0",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g1_T06": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_1",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g2_T06": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_2",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g3_T06": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_3",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g4_T06": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_4",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g0_T07": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_0",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g1_T07": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_1",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g2_T07": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_2",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g3_T07": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_3",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g4_T07": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_4",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g0_T08": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_0",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g1_T08": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_1",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g2_T08": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_2",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g3_T08": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_3",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g4_T08": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_4",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g0_T09": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_0",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g1_T09": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_1",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g2_T09": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_2",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g3_T09": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_3",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g4_T09": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_4",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g0_T10": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_0",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g1_T10": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_1",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g2_T10": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_2",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g3_T10": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_3",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "043g4_T10": {
+   "tool": "043_phillips_screwdriver",
+   "grasp": "043_phillips_screwdriver:g61_4",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g0_T01": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_0",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g1_T01": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_1",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g2_T01": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_2",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g3_T01": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_3",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g4_T01": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_4",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g0_T02": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_0",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g1_T02": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_1",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g2_T02": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_2",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g3_T02": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_3",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g4_T02": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_4",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g0_T03": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_0",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g1_T03": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_1",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g2_T03": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_2",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g3_T03": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_3",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g4_T03": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_4",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g0_T04": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_0",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g1_T04": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_1",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g2_T04": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_2",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g3_T04": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_3",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g4_T04": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_4",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g0_T05": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_0",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g1_T05": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_1",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g2_T05": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_2",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g3_T05": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_3",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g4_T05": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_4",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g0_T06": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_0",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g1_T06": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_1",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g2_T06": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_2",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g3_T06": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_3",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g4_T06": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_4",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g0_T08": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_0",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g1_T08": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_1",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g2_T08": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_2",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g3_T08": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_3",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g4_T08": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_4",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g0_T09": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_0",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g1_T09": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_1",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g2_T09": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_2",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g3_T09": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_3",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g4_T09": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_4",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g0_T10": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_0",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g1_T10": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_1",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g2_T10": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_2",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g3_T10": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_3",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "056g4_T10": {
+   "tool": "056_tennis_ball",
+   "grasp": "056_tennis_ball:g61_4",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g0_T01": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_0",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g1_T01": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_1",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g2_T01": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_2",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g3_T01": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_3",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g4_T01": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_4",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g0_T02": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_0",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g1_T02": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_1",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g2_T02": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_2",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g3_T02": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_3",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g4_T02": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_4",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g0_T03": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_0",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g1_T03": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_1",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g2_T03": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_2",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g3_T03": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_3",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g4_T03": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_4",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g0_T04": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_0",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g1_T04": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_1",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g2_T04": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_2",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g3_T04": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_3",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g4_T04": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_4",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g0_T05": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_0",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g1_T05": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_1",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g2_T05": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_2",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g3_T05": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_3",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g4_T05": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_4",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g0_T06": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_0",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g1_T06": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_1",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g2_T06": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_2",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g3_T06": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_3",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g4_T06": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_4",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g0_T07": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_0",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g1_T07": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_1",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g2_T07": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_2",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g3_T07": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_3",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g4_T07": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_4",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g0_T08": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_0",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g1_T08": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_1",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g2_T08": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_2",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g3_T08": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_3",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g4_T08": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_4",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g0_T09": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_0",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g1_T09": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_1",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g2_T09": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_2",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g3_T09": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_3",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "054g4_T09": {
+   "tool": "054_softball",
+   "grasp": "054_softball:g61_4",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g0_T01": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_0",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g1_T01": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_1",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g2_T01": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_2",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g3_T01": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_3",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g4_T01": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_4",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g0_T02": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_0",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g1_T02": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_1",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g2_T02": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_2",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g3_T02": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_3",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g4_T02": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_4",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g0_T04": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_0",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g1_T04": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_1",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g2_T04": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_2",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g3_T04": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_3",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g4_T04": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_4",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g0_T05": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_0",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g1_T05": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_1",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g2_T05": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_2",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g3_T05": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_3",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g4_T05": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_4",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g0_T06": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_0",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g1_T06": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_1",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g2_T06": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_2",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g3_T06": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_3",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g4_T06": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_4",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g0_T07": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_0",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g1_T07": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_1",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g2_T07": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_2",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g3_T07": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_3",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g4_T07": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_4",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g0_T08": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_0",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g1_T08": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_1",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g2_T08": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_2",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g3_T08": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_3",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g4_T08": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_4",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g0_T09": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_0",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g1_T09": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_1",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g2_T09": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_2",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g3_T09": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_3",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g4_T09": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_4",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g0_T10": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_0",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g1_T10": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_1",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g2_T10": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_2",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g3_T10": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_3",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "005g4_T10": {
+   "tool": "005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g61_4",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g0_T01": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_0",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g1_T01": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_1",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g2_T01": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_2",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g3_T01": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_3",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g4_T01": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_4",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g0_T02": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_0",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g1_T02": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_1",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g2_T02": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_2",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g3_T02": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_3",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g4_T02": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_4",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g0_T03": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_0",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g1_T03": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_1",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g2_T03": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_2",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g3_T03": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_3",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g4_T03": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_4",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g0_T04": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_0",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g1_T04": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_1",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g2_T04": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_2",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g3_T04": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_3",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g4_T04": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_4",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g0_T05": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_0",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g1_T05": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_1",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g2_T05": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_2",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g3_T05": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_3",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g4_T05": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_4",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g0_T07": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_0",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g1_T07": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_1",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g2_T07": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_2",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g3_T07": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_3",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g4_T07": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_4",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g0_T08": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_0",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g1_T08": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_1",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g2_T08": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_2",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g3_T08": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_3",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g4_T08": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_4",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g0_T09": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_0",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g1_T09": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_1",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g2_T09": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_2",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g3_T09": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_3",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g4_T09": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_4",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g0_T10": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_0",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g1_T10": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_1",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g2_T10": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_2",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g3_T10": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_3",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "016g4_T10": {
+   "tool": "016_pear",
+   "grasp": "016_pear:g61_4",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g0_T01": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_0",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g1_T01": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_1",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g2_T01": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_2",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g3_T01": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_3",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g4_T01": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_4",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g0_T02": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_0",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g1_T02": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_1",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g2_T02": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_2",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g3_T02": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_3",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g4_T02": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_4",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g0_T03": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_0",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g1_T03": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_1",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g2_T03": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_2",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g3_T03": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_3",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g4_T03": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_4",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g0_T04": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_0",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g1_T04": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_1",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g2_T04": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_2",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g3_T04": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_3",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g4_T04": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_4",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g0_T05": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_0",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g1_T05": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_1",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g2_T05": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_2",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g3_T05": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_3",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g4_T05": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_4",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g0_T06": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_0",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g1_T06": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_1",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g2_T06": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_2",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g3_T06": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_3",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g4_T06": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_4",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g0_T07": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_0",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g1_T07": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_1",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g2_T07": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_2",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g3_T07": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_3",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g4_T07": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_4",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g0_T08": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_0",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g1_T08": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_1",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g2_T08": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_2",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g3_T08": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_3",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g4_T08": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_4",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g0_T10": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_0",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g1_T10": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_1",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g2_T10": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_2",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g3_T10": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_3",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "025g4_T10": {
+   "tool": "025_mug",
+   "grasp": "025_mug:g61_4",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g0_T01": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_0",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g1_T01": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_1",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g2_T01": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_2",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g0_T03": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_0",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g1_T03": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_1",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g2_T03": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_2",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g0_T04": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_0",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g1_T04": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_1",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g2_T04": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_2",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g0_T05": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_0",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g1_T05": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_1",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g2_T05": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_2",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g0_T06": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_0",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g1_T06": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_1",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g2_T06": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_2",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g0_T07": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_0",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g1_T07": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_1",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g2_T07": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_2",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g0_T08": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_0",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g1_T08": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_1",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g2_T08": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_2",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g0_T09": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_0",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g1_T09": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_1",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g2_T09": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_2",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g0_T10": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_0",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g1_T10": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_1",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "003g2_T10": {
+   "tool": "003_cracker_box",
+   "grasp": "003_cracker_box:g61_2",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg0_T01": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_0",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg1_T01": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_1",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg2_T01": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_2",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg3_T01": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_3",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg4_T01": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_4",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg0_T02": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_0",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg1_T02": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_1",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg2_T02": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_2",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg3_T02": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_3",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg4_T02": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_4",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg0_T03": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_0",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg1_T03": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_1",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg2_T03": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_2",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg3_T03": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_3",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg4_T03": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_4",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg0_T04": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_0",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg1_T04": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_1",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg2_T04": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_2",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg3_T04": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_3",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg4_T04": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_4",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg0_T06": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_0",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg1_T06": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_1",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg2_T06": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_2",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg3_T06": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_3",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg4_T06": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_4",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg0_T07": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_0",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg1_T07": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_1",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg2_T07": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_2",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg3_T07": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_3",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg4_T07": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_4",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg0_T08": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_0",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg1_T08": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_1",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg2_T08": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_2",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg3_T08": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_3",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg4_T08": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_4",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg0_T09": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_0",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg1_T09": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_1",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg2_T09": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_2",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg3_T09": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_3",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg4_T09": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_4",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg0_T10": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_0",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg1_T10": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_1",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg2_T10": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_2",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg3_T10": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_3",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "073-bg4_T10": {
+   "tool": "073-b_lego_duplo",
+   "grasp": "073-b_lego_duplo:g61_4",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g0_T01": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_0",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g1_T01": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_1",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g2_T01": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_2",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g3_T01": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_3",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g4_T01": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_4",
+   "system": "T01",
+   "object": "036_wood_block",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g0_T02": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_0",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g1_T02": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_1",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g2_T02": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_2",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g3_T02": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_3",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g4_T02": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_4",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g0_T03": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_0",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g1_T03": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_1",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g2_T03": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_2",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g3_T03": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_3",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g4_T03": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_4",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g0_T04": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_0",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g1_T04": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_1",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g2_T04": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_2",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g3_T04": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_3",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g4_T04": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_4",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g0_T05": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_0",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g1_T05": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_1",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g2_T05": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_2",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g3_T05": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_3",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g4_T05": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_4",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g0_T06": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_0",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g1_T06": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_1",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g2_T06": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_2",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g3_T06": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_3",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g4_T06": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_4",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g0_T07": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_0",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g1_T07": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_1",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g2_T07": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_2",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g3_T07": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_3",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g4_T07": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_4",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g0_T09": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_0",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g1_T09": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_1",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g2_T09": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_2",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g3_T09": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_3",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g4_T09": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_4",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g0_T10": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_0",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g1_T10": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_1",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g2_T10": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_2",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g3_T10": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_3",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "026g4_T10": {
+   "tool": "026_sponge",
+   "grasp": "026_sponge:g61_4",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g0_T02": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_0",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g1_T02": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_1",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g2_T02": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_2",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g3_T02": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_3",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g4_T02": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_4",
+   "system": "T02",
+   "object": "061_foam_brick",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g0_T03": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_0",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g1_T03": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_1",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g2_T03": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_2",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g3_T03": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_3",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g4_T03": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_4",
+   "system": "T03",
+   "object": "073-a_lego_duplo",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g0_T04": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_0",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g1_T04": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_1",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g2_T04": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_2",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g3_T04": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_3",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g4_T04": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_4",
+   "system": "T04",
+   "object": "COAST_GUARD_BOAT",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g0_T05": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_0",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g1_T05": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_1",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g2_T05": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_2",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g3_T05": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_3",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g4_T05": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_4",
+   "system": "T05",
+   "object": "Thomas_Friends_Woodan_Railway_Henry",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g0_T06": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_0",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g1_T06": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_1",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g2_T06": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_2",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g3_T06": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_3",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g4_T06": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_4",
+   "system": "T06",
+   "object": "Ecoforms_Plant_Container_QP_Turquoise",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g0_T07": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_0",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g1_T07": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_1",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g2_T07": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_2",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g3_T07": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_3",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g4_T07": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_4",
+   "system": "T07",
+   "object": "Schleich_African_Black_Rhino",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g0_T08": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_0",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g1_T08": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_1",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g2_T08": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_2",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g3_T08": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_3",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g4_T08": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_4",
+   "system": "T08",
+   "object": "Great_Dinos_Triceratops_Toy",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g0_T09": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_0",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g1_T09": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_1",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g2_T09": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_2",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g3_T09": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_3",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g4_T09": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_4",
+   "system": "T09",
+   "object": "Circo_Fish_Toothbrush_Holder_14995988",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g0_T10": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_0",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g1_T10": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_1",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g2_T10": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_2",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g3_T10": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_3",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  },
+  "006g4_T10": {
+   "tool": "006_mustard_bottle",
+   "grasp": "006_mustard_bottle:g61_4",
+   "system": "T10",
+   "object": "BlackBlack_Nintendo_3DSXL",
+   "splits": {
+    "tool": "train",
+    "object": "train",
+    "pair": "seen"
+   },
+   "active": true
+  }
+ },
+ "test": {
+  "unseen_combination": [
+   {
+    "cell": "013g0_T02",
+    "tool": "013_apple",
+    "grasp": "013_apple:g61_0",
+    "system": "T02"
+   },
+   {
+    "cell": "011g0_T05",
+    "tool": "011_banana",
+    "grasp": "011_banana:g61_0",
+    "system": "T05"
+   },
+   {
+    "cell": "037g0_T08",
+    "tool": "037_scissors",
+    "grasp": "037_scissors:g61_0",
+    "system": "T08"
+   },
+   {
+    "cell": "030g0_T01",
+    "tool": "030_fork",
+    "grasp": "030_fork:g61_0",
+    "system": "T01"
+   },
+   {
+    "cell": "043g0_T04",
+    "tool": "043_phillips_screwdriver",
+    "grasp": "043_phillips_screwdriver:g61_0",
+    "system": "T04"
+   },
+   {
+    "cell": "056g0_T07",
+    "tool": "056_tennis_ball",
+    "grasp": "056_tennis_ball:g61_0",
+    "system": "T07"
+   },
+   {
+    "cell": "054g0_T10",
+    "tool": "054_softball",
+    "grasp": "054_softball:g61_0",
+    "system": "T10"
+   },
+   {
+    "cell": "005g0_T03",
+    "tool": "005_tomato_soup_can",
+    "grasp": "005_tomato_soup_can:g61_0",
+    "system": "T03"
+   },
+   {
+    "cell": "016g0_T06",
+    "tool": "016_pear",
+    "grasp": "016_pear:g61_0",
+    "system": "T06"
+   },
+   {
+    "cell": "025g0_T09",
+    "tool": "025_mug",
+    "grasp": "025_mug:g61_0",
+    "system": "T09"
+   },
+   {
+    "cell": "003g0_T02",
+    "tool": "003_cracker_box",
+    "grasp": "003_cracker_box:g61_0",
+    "system": "T02"
+   },
+   {
+    "cell": "073-bg0_T05",
+    "tool": "073-b_lego_duplo",
+    "grasp": "073-b_lego_duplo:g61_0",
+    "system": "T05"
+   },
+   {
+    "cell": "026g0_T08",
+    "tool": "026_sponge",
+    "grasp": "026_sponge:g61_0",
+    "system": "T08"
+   },
+   {
+    "cell": "006g0_T01",
+    "tool": "006_mustard_bottle",
+    "grasp": "006_mustard_bottle:g61_0",
+    "system": "T01"
+   }
+  ],
+  "ood_tool": [
+   {
+    "cell": "044g0_T01",
+    "tool": "044_flat_screwdriver",
+    "grasp": "044_flat_screwdriver:g61_0",
+    "system": "T01"
+   },
+   {
+    "cell": "044g0_T06",
+    "tool": "044_flat_screwdriver",
+    "grasp": "044_flat_screwdriver:g61_0",
+    "system": "T06"
+   },
+   {
+    "cell": "042g0_T03",
+    "tool": "042_adjustable_wrench",
+    "grasp": "042_adjustable_wrench:g61_0",
+    "system": "T03"
+   },
+   {
+    "cell": "042g0_T08",
+    "tool": "042_adjustable_wrench",
+    "grasp": "042_adjustable_wrench:g61_0",
+    "system": "T08"
+   },
+   {
+    "cell": "007g0_T05",
+    "tool": "007_tuna_fish_can",
+    "grasp": "007_tuna_fish_can:g61_0",
+    "system": "T05"
+   },
+   {
+    "cell": "007g0_T10",
+    "tool": "007_tuna_fish_can",
+    "grasp": "007_tuna_fish_can:g61_0",
+    "system": "T10"
+   },
+   {
+    "cell": "021g0_T07",
+    "tool": "021_bleach_cleanser",
+    "grasp": "021_bleach_cleanser:g61_0",
+    "system": "T07"
+   },
+   {
+    "cell": "021g0_T02",
+    "tool": "021_bleach_cleanser",
+    "grasp": "021_bleach_cleanser:g61_0",
+    "system": "T02"
+   },
+   {
+    "cell": "015g0_T09",
+    "tool": "015_peach",
+    "grasp": "015_peach:g61_0",
+    "system": "T09"
+   },
+   {
+    "cell": "015g0_T04",
+    "tool": "015_peach",
+    "grasp": "015_peach:g61_0",
+    "system": "T04"
+   },
+   {
+    "cell": "055g0_T01",
+    "tool": "055_baseball",
+    "grasp": "055_baseball:g61_0",
+    "system": "T01"
+   },
+   {
+    "cell": "055g0_T06",
+    "tool": "055_baseball",
+    "grasp": "055_baseball:g61_0",
+    "system": "T06"
+   },
+   {
+    "cell": "065-cg0_T03",
+    "tool": "065-c_cups",
+    "grasp": "065-c_cups:g61_0",
+    "system": "T03"
+   },
+   {
+    "cell": "065-cg0_T08",
+    "tool": "065-c_cups",
+    "grasp": "065-c_cups:g61_0",
+    "system": "T08"
+   },
+   {
+    "cell": "072-cg0_T05",
+    "tool": "072-c_toy_airplane",
+    "grasp": "072-c_toy_airplane:g61_0",
+    "system": "T05"
+   },
+   {
+    "cell": "072-cg0_T10",
+    "tool": "072-c_toy_airplane",
+    "grasp": "072-c_toy_airplane:g61_0",
+    "system": "T10"
+   }
+  ],
+  "ood_object": [
+   {
+    "cell": "013g0_X01",
+    "tool": "013_apple",
+    "grasp": "013_apple:g61_0",
+    "system": "X01"
+   },
+   {
+    "cell": "005g0_X01",
+    "tool": "005_tomato_soup_can",
+    "grasp": "005_tomato_soup_can:g61_0",
+    "system": "X01"
+   },
+   {
+    "cell": "037g0_X02",
+    "tool": "037_scissors",
+    "grasp": "037_scissors:g61_0",
+    "system": "X02"
+   },
+   {
+    "cell": "025g0_X02",
+    "tool": "025_mug",
+    "grasp": "025_mug:g61_0",
+    "system": "X02"
+   },
+   {
+    "cell": "043g0_X03",
+    "tool": "043_phillips_screwdriver",
+    "grasp": "043_phillips_screwdriver:g61_0",
+    "system": "X03"
+   },
+   {
+    "cell": "073-bg0_X03",
+    "tool": "073-b_lego_duplo",
+    "grasp": "073-b_lego_duplo:g61_0",
+    "system": "X03"
+   },
+   {
+    "cell": "054g0_X04",
+    "tool": "054_softball",
+    "grasp": "054_softball:g61_0",
+    "system": "X04"
+   },
+   {
+    "cell": "006g0_X04",
+    "tool": "006_mustard_bottle",
+    "grasp": "006_mustard_bottle:g61_0",
+    "system": "X04"
+   },
+   {
+    "cell": "016g0_X05",
+    "tool": "016_pear",
+    "grasp": "016_pear:g61_0",
+    "system": "X05"
+   },
+   {
+    "cell": "011g0_X05",
+    "tool": "011_banana",
+    "grasp": "011_banana:g61_0",
+    "system": "X05"
+   },
+   {
+    "cell": "003g0_X06",
+    "tool": "003_cracker_box",
+    "grasp": "003_cracker_box:g61_0",
+    "system": "X06"
+   },
+   {
+    "cell": "030g0_X06",
+    "tool": "030_fork",
+    "grasp": "030_fork:g61_0",
+    "system": "X06"
+   },
+   {
+    "cell": "026g0_X07",
+    "tool": "026_sponge",
+    "grasp": "026_sponge:g61_0",
+    "system": "X07"
+   },
+   {
+    "cell": "056g0_X07",
+    "tool": "056_tennis_ball",
+    "grasp": "056_tennis_ball:g61_0",
+    "system": "X07"
+   },
+   {
+    "cell": "013g0_X08",
+    "tool": "013_apple",
+    "grasp": "013_apple:g61_0",
+    "system": "X08"
+   },
+   {
+    "cell": "005g0_X08",
+    "tool": "005_tomato_soup_can",
+    "grasp": "005_tomato_soup_can:g61_0",
+    "system": "X08"
+   }
+  ],
+  "heldout_physics": [
+   {
+    "cell": "003g0_T01",
+    "tool": "003_cracker_box",
+    "grasp": "003_cracker_box:g61_0",
+    "system": "T01",
+    "phys": "heldout"
+   },
+   {
+    "cell": "005g0_T02",
+    "tool": "005_tomato_soup_can",
+    "grasp": "005_tomato_soup_can:g61_0",
+    "system": "T02",
+    "phys": "heldout"
+   },
+   {
+    "cell": "006g0_T04",
+    "tool": "006_mustard_bottle",
+    "grasp": "006_mustard_bottle:g61_0",
+    "system": "T04",
+    "phys": "heldout"
+   },
+   {
+    "cell": "011g0_T04",
+    "tool": "011_banana",
+    "grasp": "011_banana:g61_0",
+    "system": "T04",
+    "phys": "heldout"
+   },
+   {
+    "cell": "013g0_T06",
+    "tool": "013_apple",
+    "grasp": "013_apple:g61_0",
+    "system": "T06",
+    "phys": "heldout"
+   },
+   {
+    "cell": "016g0_T07",
+    "tool": "016_pear",
+    "grasp": "016_pear:g61_0",
+    "system": "T07",
+    "phys": "heldout"
+   }
+  ],
+  "in_domain": [
+   {
+    "cell": "003g0_T01",
+    "tool": "003_cracker_box",
+    "grasp": "003_cracker_box:g61_0",
+    "system": "T01"
+   },
+   {
+    "cell": "005g0_T02",
+    "tool": "005_tomato_soup_can",
+    "grasp": "005_tomato_soup_can:g61_0",
+    "system": "T02"
+   },
+   {
+    "cell": "006g0_T04",
+    "tool": "006_mustard_bottle",
+    "grasp": "006_mustard_bottle:g61_0",
+    "system": "T04"
+   },
+   {
+    "cell": "011g0_T04",
+    "tool": "011_banana",
+    "grasp": "011_banana:g61_0",
+    "system": "T04"
+   },
+   {
+    "cell": "013g0_T06",
+    "tool": "013_apple",
+    "grasp": "013_apple:g61_0",
+    "system": "T06"
+   },
+   {
+    "cell": "016g0_T07",
+    "tool": "016_pear",
+    "grasp": "016_pear:g61_0",
+    "system": "T07"
+   },
+   {
+    "cell": "025g0_T07",
+    "tool": "025_mug",
+    "grasp": "025_mug:g61_0",
+    "system": "T07"
+   },
+   {
+    "cell": "026g0_T09",
+    "tool": "026_sponge",
+    "grasp": "026_sponge:g61_0",
+    "system": "T09"
+   },
+   {
+    "cell": "030g0_T10",
+    "tool": "030_fork",
+    "grasp": "030_fork:g61_0",
+    "system": "T10"
+   },
+   {
+    "cell": "043g0_T01",
+    "tool": "043_phillips_screwdriver",
+    "grasp": "043_phillips_screwdriver:g61_0",
+    "system": "T01"
+   },
+   {
+    "cell": "054g0_T02",
+    "tool": "054_softball",
+    "grasp": "054_softball:g61_0",
+    "system": "T02"
+   },
+   {
+    "cell": "056g0_T03",
+    "tool": "056_tennis_ball",
+    "grasp": "056_tennis_ball:g61_0",
+    "system": "T03"
+   }
+  ]
+ },
+ "grasps_sha": "950467f2c8223e55",
+ "assets_sha": "42230bb533e1d6cc"
+}

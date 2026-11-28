@@ -1,0 +1,28 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "3D_Dollhouse_Sink",
+ "source": "/home/yif/datasets/gso_models/3D_Dollhouse_Sink/textured.obj",
+ "source_sha": "12d71027f1a9ed93",
+ "method": "coacd",
+ "params": {
+  "threshold": 0.04,
+  "max_convex_hull": 32,
+  "preprocess_mode": "auto",
+  "preprocess_resolution": 50,
+  "resolution": 2000,
+  "mcts_nodes": 20,
+  "mcts_iterations": 150,
+  "mcts_max_depth": 3,
+  "pca": false,
+  "merge": true,
+  "seed": 0
+ },
+ "n_parts": 32,
+ "parts_sha": "896e1f2d947dbdd4",
+ "build_s": 146.1,
+ "hull_volume": 0.0006654508491703651,
+ "parts_volume": 0.0005927479238464064,
+ "hull_fill": 0.8907463632894911,
+ "hull_gap_max_m": 0.021162162716978843,
+ "hull_gap_p95_m": 0.010980233717824854
+}

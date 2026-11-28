@@ -1,0 +1,28 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S",
+ "source": "/home/yif/datasets/gso_models/Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S/textured.obj",
+ "source_sha": "3963de8ee48be891",
+ "method": "coacd",
+ "params": {
+  "threshold": 0.04,
+  "max_convex_hull": 32,
+  "preprocess_mode": "auto",
+  "preprocess_resolution": 50,
+  "resolution": 2000,
+  "mcts_nodes": 20,
+  "mcts_iterations": 150,
+  "mcts_max_depth": 3,
+  "pca": false,
+  "merge": true,
+  "seed": 0
+ },
+ "n_parts": 5,
+ "parts_sha": "19e672403ca3bd0a",
+ "build_s": 8.6,
+ "hull_volume": 0.000459677223470253,
+ "parts_volume": 0.0004537892702402649,
+ "hull_fill": 0.9871911138308355,
+ "hull_gap_max_m": 0.013125671361177475,
+ "hull_gap_p95_m": 0.006027954847048948
+}

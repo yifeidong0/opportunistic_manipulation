@@ -1,0 +1,28 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "Schleich_African_Black_Rhino",
+ "source": "/home/yif/datasets/gso_models/Schleich_African_Black_Rhino/textured.obj",
+ "source_sha": "311533d0ea34fb9b",
+ "method": "coacd",
+ "params": {
+  "threshold": 0.04,
+  "max_convex_hull": 32,
+  "preprocess_mode": "auto",
+  "preprocess_resolution": 50,
+  "resolution": 2000,
+  "mcts_nodes": 20,
+  "mcts_iterations": 150,
+  "mcts_max_depth": 3,
+  "pca": false,
+  "merge": true,
+  "seed": 0
+ },
+ "n_parts": 29,
+ "parts_sha": "e5f559a582fa63e5",
+ "build_s": 46.9,
+ "hull_volume": 0.000203313624231418,
+ "parts_volume": 0.00012547022891990964,
+ "hull_fill": 0.6171265176852854,
+ "hull_gap_max_m": 0.020255673313167882,
+ "hull_gap_p95_m": 0.01316332203912981
+}

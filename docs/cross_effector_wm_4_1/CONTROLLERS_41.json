@@ -1,0 +1,187 @@
+{
+ "_doc": "Phase 4.1 closed-loop arms (scripts/v41/eval41.py; frozen evaluator eval311g = eval311 + fix311). `dit` = a Phase 4.1 DiT checkpoint used as the local planner's stochastic world model through phase41/ditwm41.DiTWM41 (dit_samples futures per candidate, dit_steps DDIM steps, dit_cond = mode conditioning: pred / none); everything else (anchor's L1 for the route step, L2, hybrid loop, cost, candidates, executor) = anchor311 / ditmpc312 unchanged. Entries ditmpc41_<variant> are added by scripts/v41/mkjobs41.py gateD when a variant is promoted.",
+ "_template": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "planner": {
+   "edge_margin": 0.08,
+   "w_edge": 1.0
+  },
+  "planner311": false,
+  "stage": {
+   "enter": 0.8,
+   "exit": 1.5,
+   "order": "R"
+  },
+  "dit_samples": 8,
+  "dit_steps": 10,
+  "hybrid": {
+   "chunk": 80,
+   "margin": 10.0,
+   "n_top": 2,
+   "route": "learned",
+   "route_every": 10,
+   "shadow": false,
+   "sigma_max": 0.6
+  },
+  "label": "Ours \u2014 DiT-MPC 4.1 (<variant>)",
+  "desc": "anchor311 with the local planner's L1 replaced by Phase 4.1 DiT futures (predicted-mode conditioning, 8 samples, DDIM 10 steps); route step unchanged.",
+  "dit_cond": "pred"
+ },
+ "ditmpc41_A4_p": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "planner": {
+   "edge_margin": 0.08,
+   "w_edge": 1.0
+  },
+  "planner311": false,
+  "stage": {
+   "enter": 0.8,
+   "exit": 1.5,
+   "order": "R"
+  },
+  "dit_samples": 8,
+  "dit_steps": 10,
+  "hybrid": {
+   "chunk": 80,
+   "margin": 10.0,
+   "n_top": 2,
+   "route": "learned",
+   "route_every": 10,
+   "shadow": false,
+   "sigma_max": 0.6
+  },
+  "label": "Ours \u2014 DiT-MPC 4.1 (A4_p)",
+  "desc": "anchor311 with the local planner's L1 replaced by Phase 4.1 DiT futures (predicted-mode conditioning, 8 samples, DDIM 10 steps); route step unchanged. Checkpoint results/phase_4_1/models/A4_p.",
+  "dit_cond": "pred",
+  "dit": "results/phase_4_1/models/A4_p",
+  "wm36": "results/phase_4_1/models/A4_p"
+ },
+ "ditmpc41_A4": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "planner": {
+   "edge_margin": 0.08,
+   "w_edge": 1.0
+  },
+  "planner311": false,
+  "stage": {
+   "enter": 0.8,
+   "exit": 1.5,
+   "order": "R"
+  },
+  "dit_samples": 8,
+  "dit_steps": 10,
+  "hybrid": {
+   "chunk": 80,
+   "margin": 10.0,
+   "n_top": 2,
+   "route": "learned",
+   "route_every": 10,
+   "shadow": false,
+   "sigma_max": 0.6
+  },
+  "label": "Ours \u2014 DiT-MPC 4.1 (A4)",
+  "desc": "anchor311 with the local planner's L1 replaced by Phase 4.1 DiT futures (predicted-mode conditioning, 8 samples, DDIM 10 steps); route step unchanged. Checkpoint results/phase_4_1/models/A4.",
+  "dit_cond": "pred",
+  "dit": "results/phase_4_1/models/A4",
+  "wm36": "results/phase_4_1/models/A4"
+ },
+ "ditmpc41_A1": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "planner": {
+   "edge_margin": 0.08,
+   "w_edge": 1.0
+  },
+  "planner311": false,
+  "stage": {
+   "enter": 0.8,
+   "exit": 1.5,
+   "order": "R"
+  },
+  "dit_samples": 8,
+  "dit_steps": 10,
+  "hybrid": {
+   "chunk": 80,
+   "margin": 10.0,
+   "n_top": 2,
+   "route": "learned",
+   "route_every": 10,
+   "shadow": false,
+   "sigma_max": 0.6
+  },
+  "label": "Ours \u2014 DiT-MPC 4.1 (A1)",
+  "desc": "anchor311 with the local planner's L1 replaced by Phase 4.1 DiT futures (predicted-mode conditioning, 8 samples, DDIM 10 steps); route step unchanged. Checkpoint results/phase_4_1/models/A1.",
+  "dit_cond": "pred",
+  "dit": "results/phase_4_1/models/A1",
+  "wm36": "results/phase_4_1/models/A1"
+ },
+ "ditmpc41_A7": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "planner": {
+   "edge_margin": 0.08,
+   "w_edge": 1.0
+  },
+  "planner311": false,
+  "stage": {
+   "enter": 0.8,
+   "exit": 1.5,
+   "order": "R"
+  },
+  "dit_samples": 8,
+  "dit_steps": 10,
+  "hybrid": {
+   "chunk": 80,
+   "margin": 10.0,
+   "n_top": 2,
+   "route": "learned",
+   "route_every": 10,
+   "shadow": false,
+   "sigma_max": 0.6
+  },
+  "label": "Ours \u2014 DiT-MPC 4.1 (A7)",
+  "desc": "anchor311 with the local planner's L1 replaced by Phase 4.1 DiT futures (predicted-mode conditioning, 8 samples, DDIM 10 steps); route step unchanged. Checkpoint results/phase_4_1/models/A7.",
+  "dit_cond": "pred",
+  "dit": "results/phase_4_1/models/A7",
+  "wm36": "results/phase_4_1/models/A7"
+ },
+ "ditmpc41_A10": {
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "planner": {
+   "edge_margin": 0.08,
+   "w_edge": 1.0
+  },
+  "planner311": false,
+  "stage": {
+   "enter": 0.8,
+   "exit": 1.5,
+   "order": "R"
+  },
+  "dit_samples": 8,
+  "dit_steps": 10,
+  "hybrid": {
+   "chunk": 80,
+   "margin": 10.0,
+   "n_top": 2,
+   "route": "learned",
+   "route_every": 10,
+   "shadow": false,
+   "sigma_max": 0.6
+  },
+  "label": "Ours \u2014 DiT-MPC 4.1 (A10)",
+  "desc": "anchor311 with the local planner's L1 replaced by Phase 4.1 DiT futures (predicted-mode conditioning, 8 samples, DDIM 10 steps); route step unchanged. Checkpoint results/phase_4_1/models/A10.",
+  "dit_cond": "pred",
+  "dit": "results/phase_4_1/models/A10",
+  "wm36": "results/phase_4_1/models/A10"
+ }
+}

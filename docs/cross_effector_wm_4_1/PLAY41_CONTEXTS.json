@@ -1,0 +1,398 @@
+{
+ "salt": ":41play",
+ "ticks": 8000,
+ "decisions": 10,
+ "k": 10,
+ "max_scenes": 60,
+ "seeds": 6,
+ "tool_categories": [
+  "ball",
+  "bottle",
+  "food_package",
+  "kitchenware",
+  "toy",
+  "utensil"
+ ],
+ "target_categories": [
+  "food_box",
+  "hardware",
+  "soft_accessory",
+  "solid_block",
+  "toy_animal",
+  "toy_figure",
+  "toy_vehicle"
+ ],
+ "contexts": [
+  {
+   "i": 0,
+   "name": "C01-028_skille-071_nine_h-wall",
+   "tool": "ycb:028_skillet_lid",
+   "grasp": "028_skillet_lid:g0",
+   "asset": "071_nine_hole_peg_test",
+   "fixture": "wall",
+   "scale": 0.924,
+   "play_seed": 311001,
+   "origin": "play311_s0"
+  },
+  {
+   "i": 1,
+   "name": "C03-026_sponge-061_foam_b-step",
+   "tool": "ycb:026_sponge",
+   "grasp": "026_sponge:h0",
+   "asset": "061_foam_brick",
+   "fixture": "step",
+   "scale": 0.955,
+   "play_seed": 311003,
+   "origin": "play311_s0"
+  },
+  {
+   "i": 2,
+   "name": "C05-007_tuna_f-036_wood_b-none",
+   "tool": "ycb:007_tuna_fish_can",
+   "grasp": "007_tuna_fish_can:h3",
+   "asset": "036_wood_block",
+   "fixture": "none",
+   "scale": 1.068,
+   "play_seed": 311005,
+   "origin": "play311_s0"
+  },
+  {
+   "i": 3,
+   "name": "C06-004_sugar_-003_cracke-step",
+   "tool": "ycb:004_sugar_box",
+   "grasp": "004_sugar_box:h0",
+   "asset": "003_cracker_box",
+   "fixture": "step",
+   "scale": 0.95,
+   "play_seed": 311006,
+   "origin": "play311_s0"
+  },
+  {
+   "i": 4,
+   "name": "C20-005_tomato-Guardians_-none",
+   "tool": "ycb:005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:g1",
+   "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "fixture": "none",
+   "scale": 0.926,
+   "play_seed": 311020,
+   "origin": "play311_s0"
+  },
+  {
+   "i": 5,
+   "name": "C23-031_spoon-009_gelati-step",
+   "tool": "ycb:031_spoon",
+   "grasp": "031_spoon:g0",
+   "asset": "009_gelatin_box",
+   "fixture": "step",
+   "scale": 0.872,
+   "play_seed": 311023,
+   "origin": "play311_s0"
+  },
+  {
+   "i": 6,
+   "name": "C27-056_tennis-038_padloc-step",
+   "tool": "ycb:056_tennis_ball",
+   "grasp": "056_tennis_ball:h4",
+   "asset": "038_padlock",
+   "fixture": "step",
+   "scale": 0.913,
+   "play_seed": 311027,
+   "origin": "play311_s0"
+  },
+  {
+   "i": 7,
+   "name": "C28-065-a_cups-061_foam_b-none",
+   "tool": "ycb:065-a_cups",
+   "grasp": "065-a_cups:h5",
+   "asset": "061_foam_brick",
+   "fixture": "none",
+   "scale": 0.871,
+   "play_seed": 311028,
+   "origin": "play311_s0"
+  },
+  {
+   "i": 8,
+   "name": "C29-030_fork-008_puddin-block",
+   "tool": "ycb:030_fork",
+   "grasp": "030_fork:g2",
+   "asset": "008_pudding_box",
+   "fixture": "block",
+   "scale": 1.002,
+   "play_seed": 311029,
+   "origin": "play311_s0"
+  },
+  {
+   "i": 9,
+   "name": "C31-057_racque-003_cracke-none",
+   "tool": "ycb:057_racquetball",
+   "grasp": "057_racquetball:g1",
+   "asset": "003_cracker_box",
+   "fixture": "none",
+   "scale": 0.907,
+   "play_seed": 311031,
+   "origin": "play311_s0"
+  },
+  {
+   "i": 10,
+   "name": "C34-028_skille-Great_Dino-none",
+   "tool": "ycb:028_skillet_lid",
+   "grasp": "028_skillet_lid:g0",
+   "asset": "Great_Dinos_Triceratops_Toy",
+   "fixture": "none",
+   "scale": 0.95,
+   "play_seed": 311034,
+   "origin": "play311_s0"
+  },
+  {
+   "i": 11,
+   "name": "M11-025_mug-Lego_Frien-none",
+   "tool": "ycb:025_mug",
+   "grasp": "025_mug:g0",
+   "asset": "Lego_Friends_Mia",
+   "fixture": "none",
+   "scale": 1.097,
+   "origin": "new41"
+  },
+  {
+   "i": 12,
+   "name": "M12-065-b_cups-038_padloc-step",
+   "tool": "ycb:065-b_cups",
+   "grasp": "065-b_cups:g3",
+   "asset": "038_padlock",
+   "fixture": "step",
+   "scale": 0.923,
+   "origin": "new41"
+  },
+  {
+   "i": 13,
+   "name": "M13-009_gelati-Great_Dino-block",
+   "tool": "ycb:009_gelatin_box",
+   "grasp": "009_gelatin_box:g2",
+   "asset": "Great_Dinos_Triceratops_Toy",
+   "fixture": "block",
+   "scale": 1.004,
+   "origin": "new41"
+  },
+  {
+   "i": 14,
+   "name": "M14-028_skille-009_gelati-step",
+   "tool": "ycb:028_skillet_lid",
+   "grasp": "028_skillet_lid:g0",
+   "asset": "009_gelatin_box",
+   "fixture": "step",
+   "scale": 0.956,
+   "origin": "new41"
+  },
+  {
+   "i": 15,
+   "name": "M15-065-a_cups-036_wood_b-none",
+   "tool": "ycb:065-a_cups",
+   "grasp": "065-a_cups:h0",
+   "asset": "036_wood_block",
+   "fixture": "none",
+   "scale": 0.91,
+   "origin": "new41"
+  },
+  {
+   "i": 16,
+   "name": "M16-056_tennis-Wrigley_Or-block",
+   "tool": "ycb:056_tennis_ball",
+   "grasp": "056_tennis_ball:g0",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "block",
+   "scale": 0.944,
+   "origin": "new41"
+  },
+  {
+   "i": 17,
+   "name": "M17-029_plate-061_foam_b-none",
+   "tool": "ycb:029_plate",
+   "grasp": "029_plate:g2",
+   "asset": "061_foam_brick",
+   "fixture": "none",
+   "scale": 1.003,
+   "origin": "new41"
+  },
+  {
+   "i": 18,
+   "name": "M18-026_sponge-Guardians_-none",
+   "tool": "ycb:026_sponge",
+   "grasp": "026_sponge:h5",
+   "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "fixture": "none",
+   "scale": 0.879,
+   "origin": "new41"
+  },
+  {
+   "i": 19,
+   "name": "M19-057_racque-071_nine_h-none",
+   "tool": "ycb:057_racquetball",
+   "grasp": "057_racquetball:g1",
+   "asset": "071_nine_hole_peg_test",
+   "fixture": "none",
+   "scale": 0.917,
+   "origin": "new41"
+  },
+  {
+   "i": 20,
+   "name": "M20-007_tuna_f-Schleich_A-step",
+   "tool": "ycb:007_tuna_fish_can",
+   "grasp": "007_tuna_fish_can:h5",
+   "asset": "Schleich_African_Black_Rhino",
+   "fixture": "step",
+   "scale": 0.89,
+   "origin": "new41"
+  },
+  {
+   "i": 21,
+   "name": "M21-054_softba-009_gelati-rail",
+   "tool": "ycb:054_softball",
+   "grasp": "054_softball:g2",
+   "asset": "009_gelatin_box",
+   "fixture": "rail",
+   "scale": 0.863,
+   "origin": "new41"
+  },
+  {
+   "i": 22,
+   "name": "M22-033_spatul-036_wood_b-wall",
+   "tool": "ycb:033_spatula",
+   "grasp": "033_spatula:g0",
+   "asset": "036_wood_block",
+   "fixture": "wall",
+   "scale": 0.983,
+   "origin": "new41"
+  },
+  {
+   "i": 23,
+   "name": "M23-058_golf_b-Wrigley_Or-none",
+   "tool": "ycb:058_golf_ball",
+   "grasp": "058_golf_ball:g0",
+   "asset": "Wrigley_Orbit_Mint_Variety_18_Count",
+   "fixture": "none",
+   "scale": 1.045,
+   "origin": "new41"
+  },
+  {
+   "i": 24,
+   "name": "M24-005_tomato-061_foam_b-none",
+   "tool": "ycb:005_tomato_soup_can",
+   "grasp": "005_tomato_soup_can:h0",
+   "asset": "061_foam_brick",
+   "fixture": "none",
+   "scale": 1.018,
+   "origin": "new41"
+  },
+  {
+   "i": 25,
+   "name": "M25-031_spoon-Guardians_-block",
+   "tool": "ycb:031_spoon",
+   "grasp": "031_spoon:g0",
+   "asset": "Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure",
+   "fixture": "block",
+   "scale": 1.043,
+   "origin": "new41"
+  },
+  {
+   "i": 26,
+   "name": "M26-004_sugar_-071_nine_h-none",
+   "tool": "ycb:004_sugar_box",
+   "grasp": "004_sugar_box:h2",
+   "asset": "071_nine_hole_peg_test",
+   "fixture": "none",
+   "scale": 0.873,
+   "origin": "new41"
+  },
+  {
+   "i": 27,
+   "name": "M27-025_mug-Schleich_A-none",
+   "tool": "ycb:025_mug",
+   "grasp": "025_mug:g2",
+   "asset": "Schleich_African_Black_Rhino",
+   "fixture": "none",
+   "scale": 0.95,
+   "origin": "new41"
+  },
+  {
+   "i": 28,
+   "name": "M28-065-b_cups-003_cracke-rail",
+   "tool": "ycb:065-b_cups",
+   "grasp": "065-b_cups:g1",
+   "asset": "003_cracker_box",
+   "fixture": "rail",
+   "scale": 0.969,
+   "origin": "new41"
+  },
+  {
+   "i": 29,
+   "name": "M29-030_fork-Lego_Frien-none",
+   "tool": "ycb:030_fork",
+   "grasp": "030_fork:g1",
+   "asset": "Lego_Friends_Mia",
+   "fixture": "none",
+   "scale": 1.016,
+   "origin": "new41"
+  },
+  {
+   "i": 30,
+   "name": "M30-009_gelati-038_padloc-rail",
+   "tool": "ycb:009_gelatin_box",
+   "grasp": "009_gelatin_box:g0",
+   "asset": "038_padlock",
+   "fixture": "rail",
+   "scale": 1.012,
+   "origin": "new41"
+  },
+  {
+   "i": 31,
+   "name": "M31-028_skille-008_puddin-wall",
+   "tool": "ycb:028_skillet_lid",
+   "grasp": "028_skillet_lid:g0",
+   "asset": "008_pudding_box",
+   "fixture": "wall",
+   "scale": 0.919,
+   "origin": "new41"
+  },
+  {
+   "i": 32,
+   "name": "M32-065-a_cups-Great_Dino-none",
+   "tool": "ycb:065-a_cups",
+   "grasp": "065-a_cups:g2",
+   "asset": "Great_Dinos_Triceratops_Toy",
+   "fixture": "none",
+   "scale": 1.091,
+   "origin": "new41"
+  },
+  {
+   "i": 33,
+   "name": "M33-056_tennis-071_nine_h-none",
+   "tool": "ycb:056_tennis_ball",
+   "grasp": "056_tennis_ball:h2",
+   "asset": "071_nine_hole_peg_test",
+   "fixture": "none",
+   "scale": 0.88,
+   "origin": "new41"
+  },
+  {
+   "i": 34,
+   "name": "M34-029_plate-Schleich_A-wall",
+   "tool": "ycb:029_plate",
+   "grasp": "029_plate:g2",
+   "asset": "Schleich_African_Black_Rhino",
+   "fixture": "wall",
+   "scale": 0.917,
+   "origin": "new41"
+  },
+  {
+   "i": 35,
+   "name": "M35-026_sponge-003_cracke-wall",
+   "tool": "ycb:026_sponge",
+   "grasp": "026_sponge:g0",
+   "asset": "003_cracker_box",
+   "fixture": "wall",
+   "scale": 1.038,
+   "origin": "new41"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "061_foam_brick",
+ "source": "/home/yif/.maniskill/data/assets/mani_skill2_ycb/models/061_foam_brick/collision.ply",
+ "source_sha": "532b66e26abc9b89",
+ "method": "ycb_collision_ply",
+ "params": {},
+ "n_parts": 13,
+ "parts_sha": "8438bff4fb1886d2",
+ "build_s": 0.1,
+ "hull_volume": 0.00019740714636945334,
+ "parts_volume": 0.00020326084706219377,
+ "hull_fill": 1.029652932026002,
+ "hull_gap_max_m": 0.005227018996676335,
+ "hull_gap_p95_m": 0.0007985210438739479
+}

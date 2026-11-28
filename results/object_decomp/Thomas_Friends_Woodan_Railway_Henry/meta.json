@@ -1,0 +1,28 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "Thomas_Friends_Woodan_Railway_Henry",
+ "source": "/home/yif/datasets/gso_models/Thomas_Friends_Woodan_Railway_Henry/textured.obj",
+ "source_sha": "e96a9a5425310a7e",
+ "method": "coacd",
+ "params": {
+  "threshold": 0.04,
+  "max_convex_hull": 32,
+  "preprocess_mode": "auto",
+  "preprocess_resolution": 50,
+  "resolution": 2000,
+  "mcts_nodes": 20,
+  "mcts_iterations": 150,
+  "mcts_max_depth": 3,
+  "pca": false,
+  "merge": true,
+  "seed": 0
+ },
+ "n_parts": 30,
+ "parts_sha": "ed7550c05d884cd1",
+ "build_s": 39.1,
+ "hull_volume": 0.00024068980377306318,
+ "parts_volume": 0.00017848437407971495,
+ "hull_fill": 0.7415535318978479,
+ "hull_gap_max_m": 0.010437836780554818,
+ "hull_gap_p95_m": 0.0063672237569854075
+}

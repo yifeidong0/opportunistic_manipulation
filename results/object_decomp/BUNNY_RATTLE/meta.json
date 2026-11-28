@@ -1,0 +1,28 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "BUNNY_RATTLE",
+ "source": "/home/yif/datasets/gso_models/BUNNY_RATTLE/textured.obj",
+ "source_sha": "1f1acfaacfbb94b2",
+ "method": "coacd",
+ "params": {
+  "threshold": 0.04,
+  "max_convex_hull": 32,
+  "preprocess_mode": "auto",
+  "preprocess_resolution": 50,
+  "resolution": 2000,
+  "mcts_nodes": 20,
+  "mcts_iterations": 150,
+  "mcts_max_depth": 3,
+  "pca": false,
+  "merge": true,
+  "seed": 0
+ },
+ "n_parts": 32,
+ "parts_sha": "35cc66ed891e4d8c",
+ "build_s": 135.6,
+ "hull_volume": 0.00022433601777800647,
+ "parts_volume": 7.946919596792808e-05,
+ "hull_fill": 0.3542418054624089,
+ "hull_gap_max_m": 0.025482275153026587,
+ "hull_gap_p95_m": 0.017809222315412588
+}

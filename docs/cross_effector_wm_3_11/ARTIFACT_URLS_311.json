@@ -1,0 +1,23 @@
+{
+ "phase": "3.11",
+ "page": "https://claude.ai/artifact/2z5znFNjWY82UkNno7fXf8",
+ "visibility": "private (owner only until shared from the page's Share menu)",
+ "source": "results/phase_3_11/artifact (scripts/v311/site311.py; videos.json; UPDATES_311.json)",
+ "versions": [
+  {
+   "v": 1,
+   "t": "2026-11-18 18:14",
+   "note": "final page; first upload: page, coverage figure, route / edge / WM / play / 2 x 3 overview videos"
+  },
+  {
+   "v": 2,
+   "t": "2026-11-18 18:15",
+   "note": "same page; adds the Ours-vs-flat comparison (2 parts) and mosaic parts 0-4"
+  },
+  {
+   "v": 3,
+   "t": "2026-11-18 18:15",
+   "note": "same page; adds mosaic parts 5-10 (all 23 files present, checked with a file listing)"
+  }
+ ]
+}

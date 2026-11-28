@@ -1,0 +1,54 @@
+[
+ {
+  "time": "2026-11-17 15:12",
+  "text": "Phase 3.11 execution started (coverage-first plan, 20-hour minimum)."
+ },
+ {
+  "time": "2026-11-17 15:17",
+  "text": "Library audit: 47 of 54 catalogued tool identities loadable with a geometric grasp; 39 target instances; category ontology and the Phase 3.11 ID / instance-OOD / category-OOD split frozen."
+ },
+ {
+  "time": "2026-11-17 15:21",
+  "text": "Coverage gate G1, offline model gate G2 and the principal contrasts registered before any Phase 3.11 measurement (GATES_311.md)."
+ },
+ {
+  "time": "2026-11-17 15:30",
+  "text": "G1 started on 480 smoke cells (8 tool-target pairs): anchor pool vs extended pool v1, with fresh-scene verification of every route."
+ },
+ {
+  "time": "2026-11-17 15:57",
+  "text": "G1 on the v1 pool stopped early and not passed (single-transition coverage 4 / 10 vs the 80 % target; multi-transition 0 / 19 in both pools). Diagnosis: flat boxes cannot be table-pivoted; the edge flip could not reach the edge or choose the face; residual yaw after flips."
+ },
+ {
+  "time": "2026-11-17 16:03",
+  "text": "Registered confirmation started: repaired repertoire (yaw arc v1b, transport to the edge, edge flip v5.1 with yaw alignment) vs the anchor pool on a fresh smoke sample (7 pairs, 152 cells)."
+ },
+ {
+  "time": "2026-11-17 16:16",
+  "text": "Final 480-scene panel generated and frozen blind (47 tools, 38 targets, three generalization strata)."
+ },
+ {
+  "time": "2026-11-17 20:08",
+  "text": "Matched collection, seed 0, complete: four collectors (uniform, primitive-guided, state-graph, dual-graph) with the same 7,500-tick budget in 40 contexts; the dual-graph collector produced the most second-tip continuations (192 vs 81 for uniform play)."
+ },
+ {
+  "time": "2026-11-17 20:16",
+  "text": "Offline gate G2, L2 part: no Phase 3.11 macro model beats the historical one on the rows both can score; closed-loop arms use the historical-initialisation models as diagnostic arms."
+ },
+ {
+  "time": "2026-11-17 21:06",
+  "text": "Final 480-scene panel opened for five arms: historical anchor port, ours (H-G2), Flat-G2, H-P and H-U; development runs reduced to a smoke check (no failures)."
+ },
+ {
+  "time": "2026-11-18 12:55",
+  "text": "Final panel complete for the four principal arms: every principal contrast within ±0.8 percentage points (Holm p = 1.0); all four arms 3.5–4.8 points below the historical controller (anchor complete 14:19)."
+ },
+ {
+  "time": "2026-11-18 17:21",
+  "text": "Development 2 × 2 (tip-direction macro model × targeted tipping candidates) and the route-pool ablation complete on 108 development scenes: no change meets the adoption rule."
+ },
+ {
+  "time": "2026-11-18 18:09",
+  "text": "Post-hoc counterfactual on 134 frozen scenes: removing the random-direction pivots does no better than a seed-change placebo (91 vs 95 of 132), so the attribution of the gap to these pivots is not supported. 3 × 3 mosaic of 108 counted episodes added."
+ }
+]

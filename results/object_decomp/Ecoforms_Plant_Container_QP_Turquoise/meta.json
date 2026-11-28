@@ -1,0 +1,28 @@
+{
+ "version": "objdecomp_v1",
+ "asset": "Ecoforms_Plant_Container_QP_Turquoise",
+ "source": "/home/yif/datasets/gso_models/Ecoforms_Plant_Container_QP_Turquoise/textured.obj",
+ "source_sha": "b3af3979a5611877",
+ "method": "coacd",
+ "params": {
+  "threshold": 0.04,
+  "max_convex_hull": 32,
+  "preprocess_mode": "auto",
+  "preprocess_resolution": 50,
+  "resolution": 2000,
+  "mcts_nodes": 20,
+  "mcts_iterations": 150,
+  "mcts_max_depth": 3,
+  "pca": false,
+  "merge": true,
+  "seed": 0
+ },
+ "n_parts": 32,
+ "parts_sha": "9bf1d154afe935f9",
+ "build_s": 191.9,
+ "hull_volume": 0.0005164489428803365,
+ "parts_volume": 0.0001466974373798206,
+ "hull_fill": 0.28405022297395044,
+ "hull_gap_max_m": 0.038656913501998694,
+ "hull_gap_p95_m": 0.018199742115132037
+}

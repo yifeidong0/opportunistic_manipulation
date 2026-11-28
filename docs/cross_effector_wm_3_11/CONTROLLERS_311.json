@@ -1,0 +1,291 @@
+{
+ "_doc": "Phase 3.11 controllers (scripts/v311/eval311.py). Every arm runs in the common scene (finite table, edge y = -0.22 m, decomposed object and tool collision, edge-aware planning costs) with the trial's grasp and the trial's frozen cap_ticks. Internal names in parentheses on pages; human-readable names in 'label'.",
+ "anchor311": {
+  "label": "Historical anchor port (Phase 3.9/3.10 controller in the common scene)",
+  "planner311": false,
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "38b_all_s0",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 80,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "desc": "anchor310 (= Phase 3.9 ours39: frozen MPC36 local planner with L1 l1_38b, route step with L2 38b_all_s0 over the anchor's pool, top-2 shortlist, uncertainty gate 0.6, margin 10, route chunk 80 ticks) with the Phase 3.10 edge-aware costs; original checkpoints; no grasp optimisation (the trial's grasp)."
+ },
+ "test311": {
+  "label": "Interface test (not an arm)",
+  "planner311": true,
+  "mode": "hyb38",
+  "wm": "results/phase_3_8/models/l1_38b",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2": "results/phase_3_11/models/l2_test_cpu",
+  "l2_kind": "311",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08,
+   "pool": "new",
+   "edge": true
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 450,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "desc": "code-path test of Planner311 with a 2-epoch L2 trained on 70 test segments; never reported"
+ },
+ "ours311": {
+  "planner311": true,
+  "mode": "hyb38",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2_kind": "311",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08,
+   "pool": "new",
+   "edge": true
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 450,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "label": "Ours - BA-H2MPC (dual-graph play; L2 macro search + L1 verification over the v2 repertoire)",
+  "wm": "results/phase_3_11/models/l1_G2_s0",
+  "l2": "results/phase_3_11/models/l2_G2_s0h",
+  "data": "G2",
+  "desc": "H-G2. Route level: Planner311 with the G1-confirmation pool (anchor pool + direction-diverse pivots, yaw pushes, yaw arcs, transport to the edge, edge flip v5.1), L2-311 trained on G2 play (seed 0), L1 fine-tuned from l1_38b on G2 play; MPC36 local planner with the historical l1_38b kept as the default controller and candidate source; route primitives run to their own termination (chunk 450).",
+  "l2_variant": "historical initialisation (GATES A7: no L2 variant passed G2; tie -> historical init)",
+  "g2_status": "L2 and L1 did not pass G2 (or L1 pending): diagnostic arm, not promoted"
+ },
+ "h311_P": {
+  "planner311": true,
+  "mode": "hyb38",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2_kind": "311",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08,
+   "pool": "new",
+   "edge": true
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 450,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "label": "Hierarchy trained on primitive-guided play (H-P)",
+  "wm": "results/phase_3_11/models/l1_P_s0",
+  "l2": "results/phase_3_11/models/l2_P_s0h",
+  "data": "P",
+  "desc": "As ours311 with L1 / L2 trained on the P collector's data (matched budget).",
+  "l2_variant": "historical initialisation (GATES A7: no L2 variant passed G2; tie -> historical init)",
+  "g2_status": "L2 and L1 did not pass G2 (or L1 pending): diagnostic arm, not promoted"
+ },
+ "h311_U": {
+  "planner311": true,
+  "mode": "hyb38",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2_kind": "311",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08,
+   "pool": "new",
+   "edge": true
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 450,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "label": "Hierarchy trained on uniform play (H-U)",
+  "wm": "results/phase_3_11/models/l1_U_s0",
+  "l2": "results/phase_3_11/models/l2_U_s0h",
+  "data": "U",
+  "desc": "As ours311 with L1 / L2 trained on the U collector's data (matched budget).",
+  "l2_variant": "historical initialisation (GATES A7: no L2 variant passed G2; tie -> historical init)",
+  "g2_status": "L2 and L1 did not pass G2 (or L1 pending): diagnostic arm, not promoted"
+ },
+ "h311_G1": {
+  "planner311": true,
+  "mode": "hyb38",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2_kind": "311",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08,
+   "pool": "new",
+   "edge": true
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 450,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "label": "Hierarchy trained on state-graph play (H-G1)",
+  "wm": "results/phase_3_11/models/l1_G1_s0",
+  "l2": "results/phase_3_11/models/l2_G1_s0h",
+  "data": "G1",
+  "desc": "As ours311 with L1 / L2 trained on the G1 collector's data (matched budget).",
+  "l2_variant": "historical initialisation (GATES A7: no L2 variant passed G2; tie -> historical init)",
+  "g2_status": "L2 and L1 did not pass G2 (or L1 pending): diagnostic arm, not promoted"
+ },
+ "flat311": {
+  "planner311": true,
+  "mode": "hyb38",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2_kind": "311",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08,
+   "pool": "new",
+   "edge": true
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 450,
+   "route": "flat",
+   "n_top": 2,
+   "shadow": false
+  },
+  "label": "Flat planner, same data and repertoire (Flat-G2)",
+  "wm": "results/phase_3_11/models/l1_G2_s0",
+  "l2": "results/phase_3_11/models/l2_G2_s0h",
+  "data": "G2",
+  "desc": "As ours311 without the macro model: every route candidate scored by L1 (G2) closed-loop imagination only; no L2 search; the hybrid margin applies; the uncertainty gate is kept (sigma = L1 member spread of the chosen candidate's normalised terminal error, threshold 0.6 as the L2 gate).",
+  "l2_variant": "historical initialisation (GATES A7: no L2 variant passed G2; tie -> historical init)",
+  "g2_status": "L2 and L1 did not pass G2 (or L1 pending): diagnostic arm, not promoted"
+ },
+ "noedge311": {
+  "planner311": true,
+  "mode": "hyb38",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2_kind": "311",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08,
+   "pool": "new",
+   "edge": false
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 450,
+   "route": "learned",
+   "n_top": 2,
+   "shadow": false
+  },
+  "label": "Ours without the edge route (H-G2-no-edge)",
+  "wm": "results/phase_3_11/models/l1_G2_s0",
+  "l2": "results/phase_3_11/models/l2_G2_s0h",
+  "data": "G2",
+  "desc": "As ours311 with the transport-to-edge and edge-flip candidates removed from the pool and from second-level proposals; same scene, starts and caps.",
+  "l2_variant": "historical initialisation (GATES A7: no L2 variant passed G2; tie -> historical init)",
+  "g2_status": "L2 and L1 did not pass G2 (or L1 pending): diagnostic arm, not promoted"
+ },
+ "sim311": {
+  "planner311": true,
+  "mode": "hyb38",
+  "wm36": "results/phase_3_8/models/l1_38b",
+  "l2_kind": "311",
+  "stage": {
+   "order": "R",
+   "enter": 0.8,
+   "exit": 1.5
+  },
+  "planner": {
+   "w_edge": 1.0,
+   "edge_margin": 0.08,
+   "pool": "new",
+   "edge": true
+  },
+  "hybrid": {
+   "route_every": 10,
+   "margin": 10.0,
+   "sigma_max": 0.6,
+   "chunk": 450,
+   "route": "oracle",
+   "n_top": 2,
+   "shadow": false
+  },
+  "label": "Simulator-H (PRIVILEGED: same hierarchy and pool, route outcomes measured in the simulator)",
+  "wm": "results/phase_3_11/models/l1_G2_s0",
+  "l2": "results/phase_3_11/models/l2_G2_s0h",
+  "data": "G2",
+  "desc": "Route candidates ranked by their measured outcome from the saved simulator state (exec311 executors); not deployable; extra compute recorded.",
+  "l2_variant": "historical initialisation (GATES A7: no L2 variant passed G2; tie -> historical init)",
+  "g2_status": "L2 and L1 did not pass G2 (or L1 pending): diagnostic arm, not promoted"
+ }
+}
