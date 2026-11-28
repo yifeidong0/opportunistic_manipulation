@@ -9,7 +9,8 @@ Sidebar (right of the scene): goal and current orientation of the object drawn a
 (object friction, mass), task and goal, decision / branch, primitive family, measured outcome of the transition, simulated time.
 Resumable: each panel is written in segments of 12 roots (results/phase_6_1/videos/data/panel<p>_seg<k>.mp4).
   P39_CTX=p55 ... PYTHONPATH=src python scripts/v61/datavid61.py panel --p 0 --minutes 30       (one unit per panel)
-  python scripts/v61/datavid61.py stack --minutes 30   -> results/phase_6_1/videos/data_overview.mp4"""
+  python scripts/v61/datavid61.py stack --minutes 30   -> results/phase_6_1/videos/data_overview.mp4
+  datavid61.py reel --n 100 --parts K --p <0..K-1>, then reelcat -> results/phase_6_1/videos/data_reel100.mp4 (one transition per cell)"""
 import argparse, glob, json, os, random, subprocess, sys, time
 from pathlib import Path
 
@@ -67,7 +68,7 @@ def roots_order(seed=61):
     return out, C
 
 
-def render_root(c, jd, r, C, fonts, writer, max_frames):
+def render_root(c, jd, r, C, fonts, writer, max_frames, pick=None, label=None):
     import mpc61 as X
     from opportunistic_play.common import wxyz_to_R
     M7 = X.M7; P5 = X.P5; P38 = X.P38; f1, f2 = fonts; cd = C[c]; task = jd.parent.name; I = json.loads((jd / "index.json").read_text()); k = I["roots"][str(r)]
@@ -89,7 +90,7 @@ def render_root(c, jd, r, C, fonts, writer, max_frames):
     for e in recs:
         if not (e.get("branch") or {}).get("perturb_of"):
             by_d.setdefault(int(e["decision"]), []).append(e)
-    sel = [e for d_ in sorted(by_d)[:2] for e in by_d[d_][:4]]; tool_nm = cd["tool"].split("_", 1)[1].replace("_", " "); obj_nm = cd["object"].replace("_", " ")[:30]; ph = v["physics"]
+    sel = pick(by_d) if pick else [e for d_ in sorted(by_d)[:2] for e in by_d[d_][:4]]; tool_nm = cd["tool"].split("_", 1)[1].replace("_", " "); obj_nm = cd["object"].replace("_", " ")[:30]; ph = v["physics"]
     try:
         for bi, e in enumerate(sel):
             t = e["traj"]; L = {kk: z[f"{t}/{kk}"] for kk in ("qpos", "cube_p", "cube_q", "tool_p", "tool_q")}; fc = bool(e.get("face_change")); th = float(e.get("theta_rel_deg") or 0)
@@ -105,8 +106,8 @@ def render_root(c, jd, r, C, fonts, writer, max_frames):
                 can.paste(gim, (x0, y + 2)); can.paste(color_box(wxyz_to_R(L["cube_q"][i]).as_matrix(), ext, 120, "current"), (x0 + 140, y + 2)); y += 128
                 for s, col in ((f"tool: {tool_nm}", (30, 30, 30)), (f"grasp: {grasp.get('family', '')} ({cd['grasp'].split(':')[1]})", (60, 60, 60)), (f"object: {obj_nm}", (30, 30, 30)),
                                (f"fixture: {v['fixture']['kind']}", (60, 60, 60)), (f"friction obj {ph['obj_mu']:.2f}, table {ph['table_mu']:.2f}; mass {Cc.phys5['obj']['mass']:.2f} kg", (60, 60, 60)),
-                               (f"task: {task} (goal {Rj['goal']['kind']})", (30, 30, 30)), (f"decision {e['decision']}, branch {bi % 4 + 1}: {e.get('family')}", (30, 30, 30)), (f"primitive outcome (measured): {outc}", (150, 60, 0) if fc else (30, 30, 30)),
-                               (f"cell {c} - root {r}", (120, 120, 120)), (f"sim {i / 10:.1f} s of this primitive", (120, 120, 120))):
+                               (f"task: {task} (goal {Rj['goal']['kind']})", (30, 30, 30)), (f"decision {e['decision']}, branch {by_d[int(e['decision'])].index(e) + 1}: {e.get('family')}", (30, 30, 30)), (f"primitive outcome (measured): {outc}", (150, 60, 0) if fc else (30, 30, 30)),
+                               (f"cell {c} - root {r}" + (f" - {label}" if label else ""), (120, 120, 120)), (f"sim {i / 10:.1f} s of this primitive", (120, 120, 120))):
                     y = wrap(d, s, x0, y, f2, col, W)
                 writer.append_data(np.asarray(can)); n += 1
     finally:
@@ -141,6 +142,58 @@ def panel(a):
     print("PANEL_DONE", a.p, done, flush=True)
 
 
+def reel_order(n=100, seed=61):
+    """n distinct training cells (seeded random order, among cells with a finished root); per cell one random finished root (any task) and one
+    random non-perturbation transition of it. Selection uses only the seed -- never the outcome."""
+    C = json.loads(Path("docs/cross_effector_wm_6_1/CELLS_61.json").read_text())["cells"]; rng = random.Random(seed); cells = sorted(C); rng.shuffle(cells); out = []
+    for c in cells:
+        opts = []
+        for jd in sorted(glob.glob(f"results/phase_6_1/data/br/{c}/*/j*/index.json")):
+            I = json.loads(Path(jd).read_text()); t = Path(jd).parent.parent.name
+            nrec = {int(x["root"]): x.get("n_rec", 0) for x in I.get("scenes", [])}  # roots that recorded 0 transitions have no store
+            opts += [(Path(jd).parent, int(r)) for r in sorted(I["roots"], key=int) if nrec.get(int(r), 0) > 0 and Path(f"results/phase_6_1/data/rec/{c}/{t}/T61/root_{int(r):03d}.json").exists()]
+        if opts:
+            jd, r = rng.choice(opts); out.append((c, jd, r, rng.random()))
+        if len(out) == n:
+            break
+    return out, C
+
+
+def reel(a):
+    """One transition from each of a.n distinct cells, concatenated (3x, 0.4 s white separators). Job a.p of a.parts renders items p, p+parts, ..."""
+    import imageio
+    import mpc61 as X
+    X.inject_grasps(); D = OUT.parent / "reel100"; D.mkdir(parents=True, exist_ok=True); fo = D / "order.json"; fonts = (ImageFont.truetype(FONT, 16), ImageFont.truetype(FONT, 12))
+    if fo.exists():  # frozen selection (resume renders the same clips)
+        C = json.loads(Path("docs/cross_effector_wm_6_1/CELLS_61.json").read_text())["cells"]; order = [(c, Path(j), r, u) for c, j, r, u in json.loads(fo.read_text())]
+    else:
+        order, C = reel_order(a.n)
+        if len(order) < a.n:
+            sys.exit(f"only {len(order)} cells with a finished root; need {a.n}")
+        tmp = str(fo) + ".tmp"; Path(tmp).write_text(json.dumps([(c, str(j), r, u) for c, j, r, u in order])); os.replace(tmp, fo)
+    for i in range(a.p, len(order), a.parts):
+        c, jd, r, u = order[i]; f = D / f"t{i:03d}.mp4"
+        if f.exists():
+            continue
+        def pick(by_d, u=u):
+            es = [e for d_ in sorted(by_d) for e in by_d[d_]]; return [es[int(u * len(es))]]
+        tmp = str(f) + ".tmp.mp4"; w = imageio.get_writer(tmp, fps=FPS, codec="libx264", quality=8, macro_block_size=2, pixelformat="yuv420p")
+        try:
+            n = render_root(c, jd, r, C, fonts, w, 10 ** 6, pick=pick, label=f"clip {i + 1}/{len(order)}")
+        finally:
+            w.close()
+        if n:
+            os.replace(tmp, f)
+        print(time.strftime("%H:%M:%S"), "reel", i, c, r, n, flush=True)
+
+
+def reelcat(a):
+    D = OUT.parent / "reel100"; segs = sorted(D.glob("t[0-9][0-9][0-9].mp4")); lst = D / "list.txt"; lst.write_text("".join(f"file '{s.name}'\n" for s in segs))
+    out = OUT.parent / "data_reel100.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-threads", "2", str(out) + ".tmp.mp4"], check=True)
+    os.replace(str(out) + ".tmp.mp4", out); print(out, len(segs), "clips")
+
+
 def stack(a):
     for p in range(9):
         segs = sorted(OUT.glob(f"panel{p}_seg*.mp4")); lst = OUT / f"panel{p}.txt"; lst.write_text("".join(f"file '{s.name}'\n" for s in segs))
@@ -152,5 +205,6 @@ def stack(a):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["panel", "stack"]); ap.add_argument("--p", type=int, default=0); ap.add_argument("--minutes", type=float, default=30); a = ap.parse_args()
-    panel(a) if a.mode == "panel" else stack(a)
+    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["panel", "stack", "reel", "reelcat"]); ap.add_argument("--p", type=int, default=0); ap.add_argument("--minutes", type=float, default=30)
+    ap.add_argument("--n", type=int, default=100); ap.add_argument("--parts", type=int, default=1); a = ap.parse_args()
+    dict(panel=panel, stack=stack, reel=reel, reelcat=reelcat)[a.mode](a)
