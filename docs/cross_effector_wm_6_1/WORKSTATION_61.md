@@ -102,3 +102,9 @@ trial on average against 10.2 for the ceiling; mean decision latency of ours 3.4
 Caveats: the default model predicts whole-primitive outcomes (it is not a stepwise world model); trained on the workstation's data only
 (L500: 500 transitions per cell, v1 + v2 collection); the test scenes use v2 fixtures (<= 15 mm), so these numbers are not comparable with
 the laptop's earlier checks (v1 scenes); small per-suite samples, no per-suite confidence intervals.
+
+### Layer 1200 check (user request 2026-11-28 22:20; pending)
+
+Unit bdex-p61_wsc_L1200 (scripts/v61/wscheck61_L.sh 1200) waits for snapshots/L1200.json (projected about 04:00-05:00 on 11-29), then
+rebuilds shards, trains W61_L1200 (exactly 1 200 transitions per cell) and runs the same test route; the ceiling W61_SIM is reused (same
+trials and scene variants). Resume: `bash scripts/guard/launch.sh p61_wsc_L1200 1G --env opman -- bash scripts/v61/wscheck61_L.sh 1200`.
