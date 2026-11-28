@@ -1,6 +1,6 @@
 # Phase 6.1 collection v2: low fixtures, more fixture flips, more large-object edge flips, fewer objects off the table
 
-Written 2026-11-28 11:40 on the workstation (yif-aloe), DECISIONS_61 D25. **Status: proposed, not implemented.** Both machines are still
+Written 2026-11-28 11:15 on the workstation (yif-aloe), DECISIONS_61 D25. **Status: proposed, not implemented.** Both machines are still
 collecting with v1 (EXECUTION_61 §2.4, §4; `scripts/v61/mpc61.py` as of commit e87e5d07). This file is the specification for the switch.
 
 ## 1. Requirements (user, 2026-11-28, after the 100-transition data video)
@@ -15,7 +15,7 @@ These supersede DECISIONS_61 D21 ("no further collection-policy changes for comp
 
 ## 2. Evidence from the data so far (workstation only)
 
-Data: 32 719 non-perturbation transitions of 399 finished roots, roots 50000+, collected 10:16-11:25 on yif-aloe (all v1). Script:
+Data: 32 719 non-perturbation transitions of 399 finished roots, roots 50000+, collected 10:16-11:12 on yif-aloe (all v1). Script:
 `scripts/v61/stats_fx61.py` (definitions below). Laptop data not included.
 
 Definitions (measured from the per-tick branch stores):
