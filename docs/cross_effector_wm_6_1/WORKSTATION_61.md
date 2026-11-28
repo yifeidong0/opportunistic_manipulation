@@ -65,3 +65,19 @@ python scripts/v61/shard61.py          # rebuild outcome-model shards (per-tick 
 ```
 Merged milestones for the data-size ablation: merged m per cell = the first m/4 transitions of the laptop (roots 10000-49999) and the first
 3m/4 of the workstation (roots 50000+), i.e. the final 500 : 1 500 proportion at every milestone.
+
+## One-off model check on the workstation (user request 2026-11-28 20:00; started 20:08)
+
+Ours -- outcome DiT + PointNet geometry (train61 default model) + MPC, trained on the workstation's L500 snapshot only (roots 50000+, exactly
+500 transitions per cell, 573 cells, 283 421 samples; v1 + v2 data), against Baseline -- privileged simulator rollouts + the same MPC
+(ceiling, not deployable), on the check61 test route (94 trials per method: in-domain 36, unseen combination 14, OOD tool 16, OOD object 16,
+held-out physics 12; roots 900000+, v2 scene variants). Collection workers reduced to 21 / 13 while the routes run.
+Outputs: results/phase_6_1/models/W61_L500, results/phase_6_1/checks/W61_L500 and W61_SIM (summary.json; checks.md).
+Resume after a power loss (each step skips finished work):
+```bash
+E="env P39_CTX=p55 P39_SCALE=1.0 OPLAY_OBJ_COLLISION=decomp OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=1"
+bash scripts/guard/launch.sh p61_wsc_sim 1G --env opman -- env PYTHONPATH=src python scripts/v61/wscheck61.py --method sim --tag W61_SIM --units 8 --collect 21 --restore 21
+bash scripts/guard/launch.sh p61_train_W61_L500 12G --env opman_gpu -- env OPLAY_DEVICE=cuda PYTHONPATH=src python scripts/v61/train61.py --tag W61_L500 --milestone 500
+bash scripts/guard/launch.sh p61_wsc_wm 1G --env opman -- env PYTHONPATH=src python scripts/v61/wscheck61.py --method wm --tag W61_L500 --model results/phase_6_1/models/W61_L500 --units 8 --collect 13 --restore 21
+```
+GPU env opman_gpu = clone of opman with torch 2.14.1+cu130. After both routes: set control.json workers back to 29.
