@@ -32,7 +32,12 @@ import mpc57sd as M7                                                            
 import scene52 as S52                                                                              # noqa: E402
 
 P5 = M7.P5; P38 = M7.P38
-FIXTURES61 = dict(rail10=[0.15, 0.005, 0.005], rail20=[0.15, 0.010, 0.010], step8=[0.15, 0.030, 0.004], wall40=[0.15, 0.005, 0.020])
+FIXTURES61_V1 = dict(rail10=[0.15, 0.005, 0.005], rail20=[0.15, 0.010, 0.010], step8=[0.15, 0.030, 0.004], wall40=[0.15, 0.005, 0.020])   # until D25
+# Collection v2 (DECISIONS_61 D25, COLLECTION_V2_61.md): every fixture at most 15 mm tall
+FIXTURES61 = dict(rail10=[0.15, 0.005, 0.005], rail15=[0.15, 0.0075, 0.0075], step8=[0.15, 0.030, 0.004], ledge15=[0.15, 0.015, 0.0075])
+COLLECTION_VERSION = "v2"
+V2 = dict(large_m=0.07, small_m=0.055, small_edge_clear_m=0.06, medium_edge=(0.03, 0.06), large_edge=(0.01, 0.04), large_prep=(0.06, 0.12), p_prep=0.5,
+          fixture_gap=(0.005, 0.02), hpivot_gap_m=0.01, seat_gap_m=0.10, to_edge_margin_m=0.12, n_hpivot=4, n_seat=2, n_to_edge=3)
 PHYS61 = dict(density=(150.0, 1000.0), obj_mu=(0.35, 0.90), table_mu=(0.40, 0.80), tool_mu=(0.40, 0.90), fixture_mu=(0.35, 0.90), heldout=dict(obj_mu_gt=0.80, density_gt=700.0))
 EDGE_Y = -0.22; P_NONE = 0.05; VALID61 = dict(fix_clear_m=0.02, edge_margin_m=0.005, support_tol_m=0.008, com_margin_m=0.003, max_draws=20)
 CUR = {}
@@ -44,6 +49,18 @@ def rng_of(*key):
 
 def footprint_radius(obj, q_xyzw):
     V = R.from_quat(q_xyzw).apply(np.asarray(obj.hull.vertices, float)); c = V.mean(0); return float(np.max(np.linalg.norm(V[:, :2] - c[:2], axis=1)))
+
+
+def min_width(obj, q_xyzw):
+    """Smallest planar width (m) of the object's convex hull at orientation q (projection over 90 directions)."""
+    V = R.from_quat(q_xyzw).apply(np.asarray(obj.hull.vertices, float))[:, :2]; a = np.linspace(0, np.pi, 90, endpoint=False)
+    return float(np.ptp(V @ np.stack([np.cos(a), np.sin(a)]), axis=0).min())
+
+
+def size_class(w):
+    """v2 size class from the smallest planar width: large >= 7 cm (corner can overhang about 2 cm while the COM stays >= 1.5 cm inside the
+    edge), small < 5.5 cm, else medium (COLLECTION_V2_61.md §3.3-3.4)."""
+    return "large" if w >= V2["large_m"] else ("small" if w < V2["small_m"] else "medium")
 
 
 def rect_corners(center, half, yaw, pad=0.0):
@@ -80,16 +97,20 @@ def draw_variant(cell, task, r, source, poses, obj, phys_mode="train", coverage=
         cnt = {tuple(map(int, k.split(","))): v for k, v in coverage.items()}; bins = [(i, b) for i in good for b in range(8)]
         lo = min(cnt.get(k, 0) for k in bins); cand = [k for k in bins if cnt.get(k, 0) == lo]; pose_i, yb = cand[int(g.integers(len(cand)))]; yaw = float(-180 + 45 * yb + g.uniform(0, 45))
     q0 = (R.from_euler("z", yaw, degrees=True) * R.from_quat(poses[pose_i]["q_xyzw"])).as_quat(); rad = footprint_radius(obj, q0)
-    if source == "edge":
-        xy = np.array([g.uniform(-0.16, 0.04), EDGE_Y + rad + g.uniform(0.01, 0.04)])
+    wmin = min_width(obj, q0); size = size_class(wmin); src = "fixture" if (source == "edge" and size == "small") else source; edge_mode = None   # v2: small objects never edge source
+    if src == "edge" and size == "large":
+        edge_mode = "prep" if g.uniform() < V2["p_prep"] else "at_edge"; lo, hi = V2["large_prep"] if edge_mode == "prep" else V2["large_edge"]
+        xy = np.array([g.uniform(-0.16, 0.04), EDGE_Y + rad + g.uniform(lo, hi)])
+    elif src == "edge":
+        edge_mode = "medium"; xy = np.array([g.uniform(-0.16, 0.04), EDGE_Y + rad + g.uniform(*V2["medium_edge"])])
     else:
         xy = np.array([g.uniform(-0.16, 0.04), g.uniform(-0.10, 0.10)])
-    xy[1] = max(xy[1], EDGE_Y + rad + 0.01)
+    xy[1] = max(xy[1], EDGE_Y + rad + (V2["small_edge_clear_m"] if size == "small" else 0.01))
     fx = None; kind = "none"
     if g.uniform() >= P_NONE:
         kind = str(g.choice(list(FIXTURES61))); half = FIXTURES61[kind]
         for _ in range(60):
-            th = g.uniform(0, 2 * np.pi); gap = g.uniform(0.01, 0.03) if source == "fixture" else g.uniform(0.02, 0.10)
+            th = g.uniform(0, 2 * np.pi); gap = g.uniform(*V2["fixture_gap"]) if src == "fixture" else g.uniform(0.02, 0.10)
             yw = th + np.pi / 2 + np.radians(g.uniform(-30, 30)); d = rad + gap + half[1]
             ctr = xy + d * np.array([np.cos(th), np.sin(th)]); cor = rect_corners(ctr, half, yw)
             if cor[:, 1].min() < EDGE_Y + 0.005 or cor[:, 0].max() > 0.30 or cor[:, 0].min() < -0.40 or abs(cor[:, 1]).max() > 0.36:
@@ -110,7 +131,8 @@ def draw_variant(cell, task, r, source, poses, obj, phys_mode="train", coverage=
             dens = float(gp.uniform(PHYS61["heldout"]["density_gt"], hi)); mu = float(gp.uniform(PHYS61["heldout"]["obj_mu_gt"], PHYS61["obj_mu"][1])); break
     phys = dict(density=round(dens, 1), obj_mu=round(mu, 3), table_mu=round(float(gp.uniform(*PHYS61["table_mu"])), 3), tool_mu=round(float(gp.uniform(*PHYS61["tool_mu"])), 3),
                 fixture_mu=round(float(gp.uniform(*PHYS61["fixture_mu"])), 3), heldout_region=bool(mu > PHYS61["heldout"]["obj_mu_gt"] and dens > PHYS61["heldout"]["density_gt"]))
-    return dict(cell=cell, task=task, root=int(r), source=source, start=dict(pose_i=pose_i, yaw_deg=round(yaw, 3), xy=[round(float(xy[0]), 5), round(float(xy[1]), 5)], footprint_radius_m=round(rad, 4)),
+    return dict(cell=cell, task=task, root=int(r), source=source, source_eff=src, collection_version=COLLECTION_VERSION,
+                start=dict(pose_i=pose_i, yaw_deg=round(yaw, 3), xy=[round(float(xy[0]), 5), round(float(xy[1]), 5)], footprint_radius_m=round(rad, 4), min_width_m=round(wmin, 4), size_class=size, edge_mode=edge_mode),
                 fixture=fx, physics=phys, phys_mode=phys_mode)
 
 
@@ -228,12 +250,40 @@ def inject_grasps():
             P38.CAT["grasps"][gid] = gd
 
 
+def install_pool_v2():
+    """Collection v2 (D25), collection only: extra fixture-pivot / push-into-fixture / push-to-edge PROPOSALS from the current geometry
+    (fixture gap, edge margin, object width); the teacher still selects by simulated outcome and --rank-all records every candidate."""
+    _desc, _pool = M7.M52.desc_now, M7.make_pool
+
+    def desc_now61(*a_, **k_):
+        out = _desc(*a_, **k_); CUR["dnow"] = out[0]; return out
+
+    def make_pool61(a, C, m, geom, obj, bx, rng, goal, route, need_prep, face_needed, Rm, com):
+        cands = _pool(a, C, m, geom, obj, bx, rng, goal, route, need_prep, face_needed, Rm, com); d = CUR.get("dnow") or {}; adds = []
+        sg, em, ov = d.get("step_gap"), d.get("edge_margin"), d.get("overhang") or 0.0
+        if bx and sg is not None and sg < V2["hpivot_gap_m"]:
+            adds.append(("hpivot", V2["n_hpivot"]))
+        elif bx and sg is not None and sg < V2["seat_gap_m"]:
+            adds.append(("seat", V2["n_seat"]))
+        q = R.from_matrix(np.asarray(Rm, float)).as_quat()
+        if em is not None and em < V2["to_edge_margin_m"] and ov <= 0.0 and size_class(min_width(obj, q)) == "large":
+            adds.append(("to_edge", V2["n_to_edge"]))
+        for fam, n_ in adds:
+            got = t2 = 0
+            while got < n_ and t2 < 8 * n_:
+                t2 += 1; us = C.one(fam, m, geom, obj, bx, rng)
+                if us:
+                    cands.append(dict(us[0], route="edge" if fam == "to_edge" else "fixture", stage=1 if fam in ("seat", "to_edge") else 2, src="v2_" + fam)); got += 1
+        return cands
+    M7.M52.desc_now = desc_now61; M7.make_pool = make_pool61
+
+
 def main():
     import argparse
     sys_argv = sys.argv[1:]; ap = argparse.ArgumentParser(add_help=False, allow_abbrev=False); ap.add_argument("--source", default="teacher"); ap.add_argument("--phys", default="train"); ap.add_argument("--cell", required=True)
     ap.add_argument("--coverage", default=None); ap.add_argument("--splits", default="{}"); ap.add_argument("--pool-rare", action="store_true"); x, rest = ap.parse_known_args(sys_argv)
     if x.pool_rare:                                                                                    # collection only (DECISIONS_61 D17): more pivot / flip / route candidates per decision
-        M7.POOL.update(tpivot=9, eflip5=5, route=3)
+        M7.POOL.update(tpivot=9, eflip5=5, route=3); install_pool_v2()
     inject_grasps(); cov = json.loads(Path(x.coverage).read_text()) if x.coverage and Path(x.coverage).exists() else None
     sys.argv = [sys.argv[0]] + rest; orig_run = M7.run_root
 
