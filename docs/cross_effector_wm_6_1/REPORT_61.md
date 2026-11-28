@@ -1,6 +1,6 @@
 # Phase 6.1 report: layered, label-complete data collection (living document)
 
-Updated: 2026-11-28 15:55 CET. Status: **collecting** (since 02:29). Plan: EXECUTION_61.md; decisions: DECISIONS_61.md; chronology:
+Updated: 2026-11-28 21:55 CET. Status: **collecting** (since 02:29). Plan: EXECUTION_61.md; decisions: DECISIONS_61.md; chronology:
 RUN_LOG_61.md; resume: HANDOFF_61.md. Numbers below are copied from results/phase_6_1/{state,datacard}.json at the update time.
 
 ## 1. What is being built
@@ -78,6 +78,13 @@ unseen tool reorientation 0/6 vs 4/6). Reading: (i) the model, not only the task
 headroom, concentrated on face-change tasks; (ii) the ceiling itself is moderate on these scenes, so part of the failures come from the
 primitives / candidates. Note: 6 in-domain test trials use 2 cells later deactivated as unreachable grasps (005g0_T02, 054g0_T02; ceiling
 1/6); the route is kept fixed for comparability across the data-size curve.
+Milestone check D61_L200 (16:26; exactly 200 transitions per cell, 569 cells): in-domain 11/33, unseen pair 7/13, unseen tool 8/15,
+unseen object 4/13, held-out physics 6/11 -- 36/85 (42 %), losses 6, vs D61_L100 31/85 (36 %), losses 11, on the same trials. Paired:
+L200 succeeds where L100 fails on 7 trials, the reverse on 2 (two-sided sign test p = 0.18, not significant). Ceiling 56/85.
+Milestone check D61_L300 (19:33; exactly 300 transitions per cell; 3 trials killed under memory pressure during video rendering were
+rerun 21:38): 37/85 valid trials (44 %), losses 4, vs D61_L200 36/85 (42 %, losses 6) and D61_L100 31/85 (36 %, losses 11). Paired against
+D61_L100 on the 85 common trials: 8 L300-only successes, 2 L100-only (two-sided sign test p = 0.11). In-domain 12/33; face-change
+tasks remain far below the ceiling.
 Table: results/phase_6_1/checks/checks.md.
 
 ## 5. Open items

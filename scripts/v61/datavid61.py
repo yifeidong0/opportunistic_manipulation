@@ -58,13 +58,43 @@ def wrap(d, text, x, y, font, col, W, step=16):
 
 
 def roots_order(seed=61):
-    C = json.loads(Path("docs/cross_effector_wm_6_1/CELLS_61.json").read_text())["cells"]; cells = sorted(C); random.Random(seed).shuffle(cells); out = []
+    """Fixed once and cached in OUT/order.json (collection keeps adding job directories; a resumed panel must see the same order)."""
+    C = json.loads(Path("docs/cross_effector_wm_6_1/CELLS_61.json").read_text())["cells"]; fo = OUT / "order.json"
+    if fo.exists():
+        return [(c, Path(j), int(r)) for c, j, r in json.loads(fo.read_text())], C
+    out = _roots_order(C, seed); OUT.mkdir(parents=True, exist_ok=True); t = fo.with_suffix(".tmp"); t.write_text(json.dumps([(c, str(j), r) for c, j, r in out])); os.replace(t, fo)
+    return out, C
+
+
+def extend_order(passes=3, seed=61):
+    """Append further passes (the k-th completed root of every cell, preferring a task not yet shown for that cell) to OUT/order.json. Existing
+    indices are unchanged, so finished panel segments stay valid and no root is shown twice. Used when one root per cell does not fill --minutes."""
+    C = json.loads(Path("docs/cross_effector_wm_6_1/CELLS_61.json").read_text())["cells"]; fo = OUT / "order.json"; cur = json.loads(fo.read_text())
+    cells = sorted(C); random.Random(seed).shuffle(cells); used = {(c, r) for c, _, r in cur}; tasks = {}
+    for c, j, r in cur:
+        tasks.setdefault(c, set()).add(Path(j).parent.name)
+    have = max(1, max(sum(1 for x in cur if x[0] == c) for c in cells))
+    for k in range(have, passes):
+        for c in cells:
+            cand = []
+            for jd in sorted(glob.glob(f"results/phase_6_1/data/br/{c}/*/j*/index.json")):
+                I = json.loads(Path(jd).read_text()); t = Path(jd).parent.parent.name
+                for r in sorted(I["roots"], key=int):
+                    if (c, int(r)) not in used and Path(f"results/phase_6_1/data/rec/{c}/{t}/T61/root_{int(r):03d}.json").exists():
+                        cand.append((t in tasks.get(c, set()), c, str(Path(jd).parent), int(r))); break
+            if cand:
+                _, c1, j1, r1 = sorted(cand)[0]; cur.append((c1, j1, r1)); used.add((c1, r1)); tasks.setdefault(c1, set()).add(Path(j1).parent.name)
+    t = fo.with_suffix(".tmp"); t.write_text(json.dumps(cur)); os.replace(t, fo); return len(cur)
+
+
+def _roots_order(C, seed):
+    cells = sorted(C); random.Random(seed).shuffle(cells); out = []
     for c in cells:
         for jd in sorted(glob.glob(f"results/phase_6_1/data/br/{c}/*/j*/index.json")):
             I = json.loads(Path(jd).read_text())
             if I["roots"]:
                 r = sorted(I["roots"], key=int)[0]; out.append((c, Path(jd).parent, int(r))); break
-    return out, C
+    return out
 
 
 def render_root(c, jd, r, C, fonts, writer, max_frames, pick=None, header="Collected data (privileged teacher)"):

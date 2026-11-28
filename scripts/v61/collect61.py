@@ -164,7 +164,7 @@ def main():
                     fh.write(json.dumps(j) + "\n")
                 launched += 1; busy.add(c); rd[c] = rd.get(c, 0) + len(roots)
         now = time.time(); rate = sum(n for t, n in hist if now - t < 3600)
-        atomic(STATE, dict(time=time.strftime("%Y-%m-%d %H:%M:%S"), layer=L, cells=len(active), total=sum(cnt.values()), min_cell=min(cnt.values()), cells_at_layer=sum(cnt[c] >= L for c in active),
+        atomic(STATE, dict(time=time.strftime("%Y-%m-%d %H:%M:%S"), layer=L, cells=len(active), total=sum(cnt.values()), min_cell=min((cnt[c] for c in active), default=0), cells_at_layer=sum(cnt[c] >= L for c in active),
                            transitions_last_hour=rate, running=len(run), failed_last20=int(sum(fails)), anon_gb=round(a, 2), free_gb=round(fr, 1), pause=C["pause"], workers_target=C["workers"], sources=C["sources"], counts=cnt))
         time.sleep(10 if launched else 20)
 
