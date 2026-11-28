@@ -12,7 +12,7 @@ import numpy as np
 sys.path.insert(0, "src"); sys.path.insert(0, "scripts/v58"); sys.path.insert(0, "scripts/v61")
 import geom58 as GM
 
-FIXTURES61 = dict(rail10=[0.15, 0.005, 0.005], rail20=[0.15, 0.010, 0.010], step8=[0.15, 0.030, 0.004], wall40=[0.15, 0.005, 0.020])
+FIXTURES61 = dict(rail10=[0.15, 0.005, 0.005], rail15=[0.15, 0.0075, 0.0075], step8=[0.15, 0.030, 0.004], ledge12=[0.15, 0.020, 0.006], rail20=[0.15, 0.010, 0.010], wall40=[0.15, 0.005, 0.020])
 
 
 def tool_cloud61(tool_id, T_GT):

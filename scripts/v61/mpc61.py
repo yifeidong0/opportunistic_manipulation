@@ -32,7 +32,15 @@ import mpc57sd as M7                                                            
 import scene52 as S52                                                                              # noqa: E402
 
 P5 = M7.P5; P38 = M7.P38
-FIXTURES61 = dict(rail10=[0.15, 0.005, 0.005], rail20=[0.15, 0.010, 0.010], step8=[0.15, 0.030, 0.004], wall40=[0.15, 0.005, 0.020])
+FIXTURES61 = dict(rail10=[0.15, 0.005, 0.005], rail15=[0.15, 0.0075, 0.0075], step8=[0.15, 0.030, 0.004], ledge12=[0.15, 0.020, 0.006])
+# D26 (user, 11-28 11:0x): only low fixtures (<= 1.5 cm tall). Until then rail20 (20 x 20 mm) and wall40 (10 mm x 40 mm tall) were also drawn.
+FIXTURES_OLD = dict(rail20=[0.15, 0.010, 0.010], wall40=[0.15, 0.005, 0.020])
+
+
+def is_large(obj):
+    """D26 size class from geometry only: longest hull extent >= 0.14 m and middle extent >= 0.08 m (an object that can overhang the
+    table edge with a corner and be lifted / flipped there without falling)."""
+    e = np.sort(np.ptp(np.asarray(obj.hull.vertices, float), 0)); return bool(e[2] >= 0.14 and e[1] >= 0.08)
 PHYS61 = dict(density=(150.0, 1000.0), obj_mu=(0.35, 0.90), table_mu=(0.40, 0.80), tool_mu=(0.40, 0.90), fixture_mu=(0.35, 0.90), heldout=dict(obj_mu_gt=0.80, density_gt=700.0))
 EDGE_Y = -0.22; P_NONE = 0.05; VALID61 = dict(fix_clear_m=0.02, edge_margin_m=0.005, support_tol_m=0.008, com_margin_m=0.003, max_draws=20)
 CUR = {}
@@ -79,12 +87,14 @@ def draw_variant(cell, task, r, source, poses, obj, phys_mode="train", coverage=
     if source == "coverage" and coverage:
         cnt = {tuple(map(int, k.split(","))): v for k, v in coverage.items()}; bins = [(i, b) for i in good for b in range(8)]
         lo = min(cnt.get(k, 0) for k in bins); cand = [k for k in bins if cnt.get(k, 0) == lo]; pose_i, yb = cand[int(g.integers(len(cand)))]; yaw = float(-180 + 45 * yb + g.uniform(0, 45))
-    q0 = (R.from_euler("z", yaw, degrees=True) * R.from_quat(poses[pose_i]["q_xyzw"])).as_quat(); rad = footprint_radius(obj, q0)
+    q0 = (R.from_euler("z", yaw, degrees=True) * R.from_quat(poses[pose_i]["q_xyzw"])).as_quat(); rad = footprint_radius(obj, q0); large = is_large(obj)
+    if source == "edge" and not large:                                                                 # D26: small objects are not pushed to the edge (they fall)
+        source = "fixture"
     if source == "edge":
         xy = np.array([g.uniform(-0.16, 0.04), EDGE_Y + rad + g.uniform(0.01, 0.04)])
     else:
         xy = np.array([g.uniform(-0.16, 0.04), g.uniform(-0.10, 0.10)])
-    xy[1] = max(xy[1], EDGE_Y + rad + 0.01)
+    xy[1] = max(xy[1], EDGE_Y + rad + (0.01 if (source == "edge" or large) else 0.06))                 # D26: small objects start >= 6 cm from the edge
     fx = None; kind = "none"
     if g.uniform() >= P_NONE:
         kind = str(g.choice(list(FIXTURES61))); half = FIXTURES61[kind]
@@ -110,7 +120,7 @@ def draw_variant(cell, task, r, source, poses, obj, phys_mode="train", coverage=
             dens = float(gp.uniform(PHYS61["heldout"]["density_gt"], hi)); mu = float(gp.uniform(PHYS61["heldout"]["obj_mu_gt"], PHYS61["obj_mu"][1])); break
     phys = dict(density=round(dens, 1), obj_mu=round(mu, 3), table_mu=round(float(gp.uniform(*PHYS61["table_mu"])), 3), tool_mu=round(float(gp.uniform(*PHYS61["tool_mu"])), 3),
                 fixture_mu=round(float(gp.uniform(*PHYS61["fixture_mu"])), 3), heldout_region=bool(mu > PHYS61["heldout"]["obj_mu_gt"] and dens > PHYS61["heldout"]["density_gt"]))
-    return dict(cell=cell, task=task, root=int(r), source=source, start=dict(pose_i=pose_i, yaw_deg=round(yaw, 3), xy=[round(float(xy[0]), 5), round(float(xy[1]), 5)], footprint_radius_m=round(rad, 4)),
+    return dict(cell=cell, task=task, root=int(r), source=source, size_class="large" if large else "small", start=dict(pose_i=pose_i, yaw_deg=round(yaw, 3), xy=[round(float(xy[0]), 5), round(float(xy[1]), 5)], footprint_radius_m=round(rad, 4)),
                 fixture=fx, physics=phys, phys_mode=phys_mode)
 
 
@@ -232,7 +242,8 @@ def main():
     import argparse
     sys_argv = sys.argv[1:]; ap = argparse.ArgumentParser(add_help=False, allow_abbrev=False); ap.add_argument("--source", default="teacher"); ap.add_argument("--phys", default="train"); ap.add_argument("--cell", required=True)
     ap.add_argument("--coverage", default=None); ap.add_argument("--splits", default="{}"); ap.add_argument("--pool-rare", action="store_true"); x, rest = ap.parse_known_args(sys_argv)
-    if x.pool_rare:                                                                                    # collection only (DECISIONS_61 D17): more pivot / flip / route candidates per decision
+    POOL0 = dict(M7.POOL)
+    if x.pool_rare:                                                                                    # collection only (D17, D26): set per root by source and size class
         M7.POOL.update(tpivot=9, eflip5=5, route=3)
     inject_grasps(); cov = json.loads(Path(x.coverage).read_text()) if x.coverage and Path(x.coverage).exists() else None
     sys.argv = [sys.argv[0]] + rest; orig_run = M7.run_root
@@ -242,6 +253,17 @@ def main():
         if f.exists():
             return json.loads(f.read_text())
         v = draw_variant(x.cell, a.task, r, x.source, C.entry["poses"], C._obj61, x.phys, cov); apply_variant(C, v); CUR.pop("goal61", None); CUR["poses"] = C.entry["poses"]
+        if x.pool_rare:                                                                                # collection pool per source / size class (D17, D26)
+            M7.POOL.update(**POOL0)
+            if v["source"] == "fixture":
+                M7.POOL.update(route=6, tpivot=6, eflip5=2)
+            elif v["source"] == "edge":
+                M7.POOL.update(eflip5=8, tpivot=6, route=2)
+            else:
+                M7.POOL.update(tpivot=9, eflip5=5, route=3)
+            if v["size_class"] == "small":
+                M7.POOL.update(eflip5=min(M7.POOL["eflip5"], 1))
+            v["pool"] = dict(M7.POOL)
         res = orig_run(a, C, models, r, out_dir, start)
         import socket
         res["phase61"] = dict(variant=v, goal_validity=CUR.get("goal61"), splits=json.loads(x.splits), runner="mpc61", host=socket.gethostname()); M7.M.atomic(res, f)

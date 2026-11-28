@@ -1,6 +1,6 @@
 # Phase 6.1 handoff (read first when resuming, e.g. from another account)
 
-Updated: 2026-11-28 08:59 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D23). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
+Updated: 2026-11-28 10:55 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D25). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
 User standing rules: no idle time (fix and relaunch immediately), no questions, all jobs via scripts/guard, avoid OOM, update this file often,
 videos at about 10 h of collection (about 12:30 on 11-28; EXECUTION_61 §9).
 
@@ -22,15 +22,16 @@ source steering every 30 min). Throughput about 10 k transitions / h (CPU-bound,
 
 1. Done 03:00-03:08: test objects merged (ASSETS_61 has T01-T10, X01-X08), geometry tables rebuilt, replay statistics (D18).
 2. First model check: automatic (bdex-p61_check) at 06:12 (3.5 h after start; tag D61_c0) and at layer 100 (about 09:00, tag D61_L100, exactly 100 transitions per cell); verify (results/phase_6_1/checks/, results/logs/p61_check.log).
-3. Videos at about 10 h (12:30), scripts ready and tested:
+3. Videos at the LAYER-300 milestone (user; results/phase_6_1/snapshots/L300.json appears; expected about 18:00 on 11-28), scripts ready and tested:
    `bash scripts/guard/launch.sh p61_dv<p> 3G --env opman -- env P39_CTX=p55 P39_SCALE=1.0 OPLAY_OBJ_COLLISION=decomp OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=1 python scripts/v61/datavid61.py panel --p <p> --minutes 30`
    for p = 0..8, then `python scripts/v61/datavid61.py stack` (data overview, 3x); `mpcvid61.py panel --p 0..8 --checks <check tags>` + stack (MPC
    routes, 6x); `wmvid61.py panel --p 0..3 --model results/phase_6_1/models/<latest> --minutes 10` + stack (world-model error, 2x).
    Reduce collection workers to about 9 while rendering (control.json).
 4. Bare gripper (D9); REPORT_61.md (data card, checks, composition, throughput).
 
-Second machine (workstation yif-aloe, 32 threads, RTX 4090): see SETUP_WORKSTATION_61.md (D22); when it starts, set the laptop cap:
-`bash scripts/v61/orch61.sh stop; P61_MAX_LAYER=1000 bash scripts/v61/orch61.sh start`.
+Git branch: phase6_1_collect (pushed; the laptop working tree is on it). Second machine (workstation yif-aloe): WORKSTATION_61.md (one command
+`bash scripts/v61/setup_workstation61.sh`; 25 workers, root base 50000, cap 1 500). When it runs, cap the laptop at 500:
+`bash scripts/v61/orch61.sh stop; P61_MAX_LAYER=500 bash scripts/v61/orch61.sh start`.
 
 ## Watchdog checklist (every 30 min)
 

@@ -67,7 +67,7 @@ def roots_order(seed=61):
     return out, C
 
 
-def render_root(c, jd, r, C, fonts, writer, max_frames):
+def render_root(c, jd, r, C, fonts, writer, max_frames, pick=None, header="Collected data (privileged teacher)"):
     import mpc61 as X
     from opportunistic_play.common import wxyz_to_R
     M7 = X.M7; P5 = X.P5; P38 = X.P38; f1, f2 = fonts; cd = C[c]; task = jd.parent.name; I = json.loads((jd / "index.json").read_text()); k = I["roots"][str(r)]
@@ -89,7 +89,7 @@ def render_root(c, jd, r, C, fonts, writer, max_frames):
     for e in recs:
         if not (e.get("branch") or {}).get("perturb_of"):
             by_d.setdefault(int(e["decision"]), []).append(e)
-    sel = [e for d_ in sorted(by_d)[:2] for e in by_d[d_][:4]]; tool_nm = cd["tool"].split("_", 1)[1].replace("_", " "); obj_nm = cd["object"].replace("_", " ")[:30]; ph = v["physics"]
+    sel = [e for e in recs if e["transition_id"] in pick] if pick else [e for d_ in sorted(by_d)[:2] for e in by_d[d_][:4]]; tool_nm = cd["tool"].split("_", 1)[1].replace("_", " "); obj_nm = cd["object"].replace("_", " ")[:30]; ph = v["physics"]
     try:
         for bi, e in enumerate(sel):
             t = e["traj"]; L = {kk: z[f"{t}/{kk}"] for kk in ("qpos", "cube_p", "cube_q", "tool_p", "tool_q")}; fc = bool(e.get("face_change")); th = float(e.get("theta_rel_deg") or 0)
@@ -101,7 +101,7 @@ def render_root(c, jd, r, C, fonts, writer, max_frames):
                 u.tool.set_pose(Pose.create_from_pq(torch.as_tensor(np.asarray(L["tool_p"][i], np.float32))[None], torch.as_tensor(np.asarray(L["tool_q"][i], np.float32))[None]))
                 im = env.render(); im = im[0].cpu().numpy() if torch.is_tensor(im) else np.asarray(im); can = Image.new("RGB", (VW + SB, VH), (250, 250, 250)); can.paste(Image.fromarray(np.asarray(im)[..., :3].astype(np.uint8)), (0, 0))
                 d = ImageDraw.Draw(can); x0 = VW + 8; W = SB - 14; y = 6
-                y = wrap(d, "Collected data (privileged teacher)", x0, y, f1, (20, 60, 120), W, 20); y = wrap(d, f"{SPEED}x real time (accelerated)", x0, y, f2, (170, 40, 40), W)
+                y = wrap(d, header, x0, y, f1, (20, 60, 120), W, 20); y = wrap(d, f"{SPEED}x real time (accelerated)", x0, y, f2, (170, 40, 40), W)
                 can.paste(gim, (x0, y + 2)); can.paste(color_box(wxyz_to_R(L["cube_q"][i]).as_matrix(), ext, 120, "current"), (x0 + 140, y + 2)); y += 128
                 for s, col in ((f"tool: {tool_nm}", (30, 30, 30)), (f"grasp: {grasp.get('family', '')} ({cd['grasp'].split(':')[1]})", (60, 60, 60)), (f"object: {obj_nm}", (30, 30, 30)),
                                (f"fixture: {v['fixture']['kind']}", (60, 60, 60)), (f"friction obj {ph['obj_mu']:.2f}, table {ph['table_mu']:.2f}; mass {Cc.phys5['obj']['mass']:.2f} kg", (60, 60, 60)),

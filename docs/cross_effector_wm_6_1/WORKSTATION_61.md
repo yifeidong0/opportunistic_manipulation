@@ -33,6 +33,16 @@ writes a memory-capped systemd user slice `bdex.slice` (65 % / 75 % of RAM) and 
 (25 workers, memory gates); runs a 1-2 min smoke test; starts the orchestrator unit `bdex-p61_orch` (systemd Restart=always) and the data-card
 loop `bdex-p61_stats`. Object decompositions are in the branch (results/object_decomp); tool collision hulls are built on first use (cached).
 
+## Updating to a newer collection policy (e.g. D26, 11-28 11:13: low fixtures, fixture / edge flips, small-object loss avoidance)
+
+If the workstation was set up before an update of branch phase6_1_collect:
+```bash
+git pull
+python3 -c "import json;c=json.load(open('results/phase_6_1/control.json'));w=json.load(open('docs/cross_effector_wm_6_1/control_workstation.json'));[c.__setitem__(k,w[k]) for k in ('sources_large','sources_small','p_face_fixture','p_face','task_w')];json.dump(c,open('results/phase_6_1/control.json','w'),indent=1)"
+bash scripts/v61/orch61.sh stop; P61_ROOT_BASE=50000 P61_MAX_LAYER=1500 bash scripts/v61/orch61.sh start
+```
+New workers use the new code; running ones finish with the old code (their roots are labelled by fixture kind and source).
+
 ## Monitoring (Claude Code on this machine: run this checklist every 30 min; no questions to the user, fix and relaunch)
 
 ```bash

@@ -31,3 +31,10 @@
 | 08:25 | Watchdog healthy: 72 336 transitions, 240 cells at 100, 229 at 0, 14.1 k / h, 0 failures. |
 | 08:31 | Multi-machine option added (D22; P61_ROOT_BASE / P61_MAX_LAYER, hostname per root); orchestrator restarted with defaults (laptop unchanged: base 10000, cap 2000 until the workstation starts). |
 | 08:59 | Watchdog healthy (79 104 transitions, 271 cells at 100, 182 at 0). Invalid-goal analysis -> D23 (rest-pose snapping for face-change goals; tested). |
+| 09:07 | Branch phase6_1_collect pushed (workstation setup + bundle); fresh-clone smoke OK. Layer 300 added; orchestrator restarted. Videos rescheduled to layer 300 (expected about 18:00, range 17-20 h). |
+| 09:25 | Watchdog healthy: 86 117 transitions, 303 cells at 100, 135 at 0, 0 failures, 112 GB free; next periodic check about 10:25 (or L100 snapshot first). |
+| 09:39 | User request: 100-transition play-data video (100 distinct cells, 3x) -> results/phase_6_1/videos/play_data_100.mp4 (copy interesting_results/61). |
+| 09:55 | Watchdog healthy: 93 376 transitions, 336 cells at 100, 92 at 0, 602 active (1 low-yield), 0 failures; next periodic check about 10:35 (3.5 h after the D61_c0 rerun summary). |
+| 10:25 | Watchdog healthy: 99 780 transitions, 365 cells at 100, 42 at 0, 599 active (4 tomato-can cells deactivated, D25), 14 k / h. |
+| 10:55 | Watchdog healthy: 103 394 transitions, 380 cells at 100, 17 at 0; 577 active -- 26 low-yield cells deactivated (tomato can g0/g2/g4 16, sponge g1/g4 5, mug g0 2, softball g0 1, apple g1/g4 2; D25). Second periodic check D61_c1 started 10:35, training on the GPU (89 deg C, 91 %). |
+| 11:13 | D26 collection policy (low fixtures, fixture flips, large-object edge flips, small-object loss avoidance) live from 11:10; verified on new roots. Geometry tables rebuilt with 6 fixture kinds (p61_geom3). |

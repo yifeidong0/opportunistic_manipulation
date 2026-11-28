@@ -21,6 +21,7 @@ MILESTONES = [100, 200, 300, 500, 1000, 1500, 2000]; ROOTS_PER_JOB = 2; MAX_DEC 
 ROOT_BASE = int(os.environ.get("P61_ROOT_BASE", "10000")); MAX_LAYER = int(os.environ.get("P61_MAX_LAYER", "2000")); MILESTONES = [m for m in MILESTONES if m <= MAX_LAYER]
 ASSETS = "docs/cross_effector_wm_6_1/ASSETS_61.json"; GRASPS = "docs/cross_effector_wm_6_1/GRASPS_61.json"; CELLS = "docs/cross_effector_wm_6_1/CELLS_61.json"
 TEACH = "--pool-rare --arm sim --pool full --pool-mult 2 --kin-check --refine-multi --sel-cost hinge --stop-rot 12 --stop-pos 2.4 --rank-all --record --perturb 0 --tag T61"
+LARGE = {}
 SOURCES0 = dict(teacher=0.5, fixture=0.2, edge=0.1, coverage=0.2); LOW = dict(roots=12, min_transitions=30); TASKS = ("reorient", "reposition", "repose")
 F = f"/sys/fs/cgroup/user.slice/user-{os.getuid()}.slice/user@{os.getuid()}.service/bdex.slice/memory.stat"
 
@@ -80,6 +81,8 @@ def scan(cells):
 
 def main():
     cells = json.loads(Path(CELLS).read_text())["cells"]; active = {k: v for k, v in cells.items() if v.get("active", True)}
+    global LARGE
+    A = json.loads(Path(ASSETS).read_text())["systems"]; LARGE = {k: bool(sorted(v["extents_m"])[2] >= 0.14 and sorted(v["extents_m"])[1] >= 0.08) for k, v in A.items()}
     # low-yield rule: a cell with >= 12 issued roots and < 30 transitions is deactivated (results/phase_6_1/inactive.json)
     cnt, done, jobs = scan(active); issued = {}; t0 = time.time(); hist = []
     for l in (LEDGER.read_text().splitlines() if LEDGER.exists() else []):
@@ -140,8 +143,9 @@ def main():
             need = sorted([c for c in active if cnt[c] < L and c not in busy], key=lambda c: (cnt[c], rng.random()))
             while len(run) + launched < int(C["workers"]) and need and launched < 6:
                 c = need.pop(0); cd = active[c]; tc = {t: sum(1 for (tt, _) in done[c] if tt == t) for t in TASKS}; tw = C.get("task_w", {}); task = min(TASKS, key=lambda t: (tc[t] / float(tw.get(t, 1.0)), rng.random()))
-                src = rng.choices(list(C["sources"]), weights=list(C["sources"].values()))[0]; r0 = issued.get(c, ROOT_BASE - 1) + 1
-                face = task != "reposition" and rng.random() < float(C.get("p_face", 0.7))
+                SW = C.get("sources_large" if LARGE.get(cd["system"]) else "sources_small") or C["sources"]                   # D26: size-aware source mix
+                src = rng.choices(list(SW), weights=list(SW.values()))[0]; r0 = issued.get(c, ROOT_BASE - 1) + 1
+                face = task != "reposition" and rng.random() < float(C.get("p_face_fixture", 0.6) if src == "fixture" else C.get("p_face", 0.3))
                 roots = [r0 + (r0 % 2 == 0) + 2 * k for k in range(ROOTS_PER_JOB)] if face else list(range(r0, r0 + ROOTS_PER_JOB)); issued[c] = roots[-1]
                 jid = f"{int(time.time() * 10) % 10 ** 9}"; jdir = DATA / "br" / c / task / f"j{jid}"; unit = f"p61_w_{c}_{jid}"
                 cov = R61 / "coverage" / f"{c}.json"
