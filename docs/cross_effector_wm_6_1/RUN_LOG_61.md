@@ -43,3 +43,10 @@
 | 11:56 | Watchdog: collection healthy (113 110 transitions, 430 cells at 100, 12 at 0, 569 active, 0 failures). |
 | 12:25 | Watchdog healthy: 118 647 transitions, 474 cells at 100, all cells >= 41 (95 below 100), 12.3 k / h. D61_c1 final: in-domain 12/33, pair 6/13, tool 7/15, object 5/13, physics 6/11. |
 | 13:11 | Throughput profile and D27 contact-hook speed-up (verified identical; new workers run normally). Watchdog: 125 898 transitions at 12:55, all cells >= 75, 36 below 100. |
+| 13:25 | **Layer 100 complete** (all 569 active cells >= 100; snapshot results/phase_6_1/snapshots/L100.json); milestone check D61_L100 started 13:11 (exactly 100 transitions per cell), training on the GPU. Collection layer 200: 256 cells. Videos due at layer 300 (about 17:00). |
+| 13:57 | D61_L100 (100 / cell, about 57 k samples): in-domain 10/33, pair 5/13, tool 5/15, object 6/13, physics 5/11 -- level with D61_c0 / c1. Launched the privileged simulator planner on the same 94 trials (SIM_D26, 6 units) as the ceiling. |
+| 14:25 | Watchdog healthy: 143 044 transitions, layer 200 at 320 / 569 cells, 12 k / h. Ceiling run SIM_D26 partial: privileged simulator planner in-domain 16/26, 0 lost (vs D61_L100 10/33). |
+| 14:55 | Watchdog healthy: 149 645 transitions, layer 200 at 366 / 569, 13.4 k / h; ceiling run 47 / 94 trials done. |
+| 15:25 | Watchdog healthy: 156 592 transitions, layer 200 at 410 / 569, 13.7 k / h; ceiling run 83 / 94. |
+| 15:55 | Ceiling SIM_D26 done: 56/85 (66 %), losses 2, vs D61_L100 31/85 (36 %), losses 11; gap concentrated on reorientation / repose. Collection 165 743, layer 200 at 474 / 569, 16 k / h. |
+| 16:26 | Layer-tail idling found (5 of 18 workers at the end of layer 200) -> D28; 16 workers within a minute. Layer 200 complete (snapshot L200); milestone check D61_L200 follows. |

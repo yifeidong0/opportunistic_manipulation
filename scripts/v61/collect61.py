@@ -141,6 +141,10 @@ def main():
         launched = 0
         if not C["pause"] and fr > 30 and a < float(C["anon_launch_gb"]):
             need = sorted([c for c in active if cnt[c] < L and c not in busy], key=lambda c: (cnt[c], rng.random()))
+            free = int(C["workers"]) - len(run)
+            if len(need) < free:                                                                       # layer tail: keep every worker busy with the next layer (D28), fewest first
+                Ln = next((m for m in MILESTONES if m > L), L)
+                need += sorted([c for c in active if L <= cnt[c] < Ln and c not in busy and c not in need], key=lambda c: (cnt[c], rng.random()))
             while len(run) + launched < int(C["workers"]) and need and launched < 6:
                 c = need.pop(0); cd = active[c]; tc = {t: sum(1 for (tt, _) in done[c] if tt == t) for t in TASKS}; tw = C.get("task_w", {}); task = min(TASKS, key=lambda t: (tc[t] / float(tw.get(t, 1.0)), rng.random()))
                 SW = C.get("sources_large" if LARGE.get(cd["system"]) else "sources_small") or C["sources"]                   # D26: size-aware source mix

@@ -1,6 +1,6 @@
 # Phase 6.1 handoff (read first when resuming, e.g. from another account)
 
-Updated: 2026-11-28 10:55 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D25). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
+Updated: 2026-11-28 15:55 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D27). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
 User standing rules: no idle time (fix and relaunch immediately), no questions, all jobs via scripts/guard, avoid OOM, update this file often,
 videos at about 10 h of collection (about 12:30 on 11-28; EXECUTION_61 §9).
 
@@ -29,9 +29,11 @@ source steering every 30 min). Throughput about 10 k transitions / h (CPU-bound,
    Reduce collection workers to about 9 while rendering (control.json).
 4. Bare gripper (D9); REPORT_61.md (data card, checks, composition, throughput).
 
-Git branch: phase6_1_collect (pushed; the laptop working tree is on it). Second machine (workstation yif-aloe): WORKSTATION_61.md (one command
+Git branch: phase6_1_collect (pushed; latest = D27 contact-hook speed-up; the laptop working tree is on it). Second machine (workstation yif-aloe): WORKSTATION_61.md (one command
 `bash scripts/v61/setup_workstation61.sh`; 25 workers, root base 50000, cap 1 500). When it runs, cap the laptop at 500:
 `bash scripts/v61/orch61.sh stop; P61_MAX_LAYER=500 bash scripts/v61/orch61.sh start`.
+
+Ceiling run SIM_D26 done (15:5x): privileged simulator planner 56/85 vs learned D61_L100 31/85 on the same trials (REPORT_61 §4).
 
 ## Watchdog checklist (every 30 min)
 
