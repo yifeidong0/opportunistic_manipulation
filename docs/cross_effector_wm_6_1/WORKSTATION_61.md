@@ -81,3 +81,24 @@ bash scripts/guard/launch.sh p61_train_W61_L500 12G --env opman_gpu -- env OPLAY
 bash scripts/guard/launch.sh p61_wsc_wm 1G --env opman -- env PYTHONPATH=src python scripts/v61/wscheck61.py --method wm --tag W61_L500 --model results/phase_6_1/models/W61_L500 --units 8 --collect 13 --restore 21
 ```
 GPU env opman_gpu = clone of opman with torch 2.14.1+cu130. After both routes: set control.json workers back to 29.
+
+### Result (final, 2026-11-28 20:58; commit de00b242; model W61_L500, 16.5 min on the RTX 4090, final train loss 0.166, no validation loss logged)
+
+Success = measured goal criterion of the Phase 5.7 runner; counts over trials whose goal was valid and that ran (DONE). Same roots, cells,
+tasks and scene variants for both methods; paired comparison on the 85 trials valid for both.
+
+| Suite | Ours: outcome DiT + PointNet + MPC | Baseline: privileged simulator + MPC (ceiling) |
+|---|---|---|
+| In-domain (seen cells, unseen roots) | 11 / 33 (lost 1, invalid 3) | 18 / 33 (lost 0, invalid 3) |
+| Unseen tool-object combination | 6 / 13 (lost 2, invalid 1) | 11 / 13 (lost 0, invalid 1) |
+| OOD tool | 7 / 15 (lost 0, invalid 1) | 11 / 15 (lost 0, invalid 1) |
+| OOD object | 6 / 13 (lost 0, invalid 3) | 8 / 13 (lost 1, invalid 3) |
+| Held-out physics | 6 / 11 (lost 1, invalid 1) | 7 / 11 (lost 0, invalid 1) |
+| **All, paired (85)** | **36 / 85 (42 %)** | **55 / 85 (65 %)** |
+
+By task (paired): reorient 10 / 31 vs 17 / 31; reposition 20 / 33 vs 26 / 33; repose 7 / 21 vs 12 / 21 (repose = orientation + position).
+Discordant pairs: ceiling only 21, ours only 2 (exact two-sided sign test p < 0.001); both 34, neither 28. Ours used 14.5 decisions per
+trial on average against 10.2 for the ceiling; mean decision latency of ours 3.4 s (CPU inference); the ceiling's latency is not logged.
+Caveats: the default model predicts whole-primitive outcomes (it is not a stepwise world model); trained on the workstation's data only
+(L500: 500 transitions per cell, v1 + v2 collection); the test scenes use v2 fixtures (<= 15 mm), so these numbers are not comparable with
+the laptop's earlier checks (v1 scenes); small per-suite samples, no per-suite confidence intervals.
