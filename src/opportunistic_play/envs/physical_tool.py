@@ -16,6 +16,7 @@ relative degrees of freedom at the realized T_GT_after_lift. The fingers keep th
 from __future__ import annotations
 
 import json
+import math
 import os
 from pathlib import Path
 
@@ -28,6 +29,8 @@ from scipy.spatial.transform import Rotation as R
 
 from opportunistic_play.common import wxyz_to_R
 from opportunistic_play.envs.cube_scene import OPlayCubeEnv, START_QPOS
+
+_ROLE_CACHE = {}
 from opportunistic_play.envs.effectors import ROBOT_DIR, YCB_MODELS, ensure_registered, EFFECTORS
 from opportunistic_play.envs.robot_controller import ROT_SIGN
 
@@ -145,13 +148,31 @@ class OPlayPhysToolEnv(OPlayCubeEnv):
         super()._after_simulation_step()
         if not self._acc_on:
             return
-        tool_names = {b.entity.name for b in self.tool._bodies}; cube_names = {b.entity.name for b in self.cube._bodies}
+        # Phase 6.1 (DECISIONS_61 D27): same accumulation as before, about 2x faster -- tool / object name set and contact roles cached, filter
+        # before parsing names, plain-float impulse norms (equivalence test: identical acc over 92 050 substeps, max |diff| 0.0).
+        tc = self.__dict__.get("_tc_names")
+        if tc is None:
+            tc = self._tc_names = frozenset({b.entity.name for b in self.tool._bodies} | {b.entity.name for b in self.cube._bodies})
+        acc = self.acc; sf = self._sim_freq; RC = _ROLE_CACHE; role = self._role
         for ct in self.scene.px.get_contacts():
-            n0, n1 = [b.entity.name for b in ct.bodies]; s0 = n0.split("_", 1)[1] if n0.startswith("scene-") else n0; s1 = n1.split("_", 1)[1] if n1.startswith("scene-") else n1
-            if not ({n0, n1} & (tool_names | cube_names)):
+            b0, b1 = ct.bodies; n0 = b0.entity.name; n1 = b1.entity.name
+            if n0 not in tc and n1 not in tc:
                 continue
-            key = "|".join(sorted([self._role(s0), self._role(s1)])); J = sum(float(np.linalg.norm(np.asarray(cp.impulse, float))) for cp in ct.points)
-            a = self.acc.setdefault(key, [0.0, 0.0]); a[0] += J; a[1] = max(a[1], J * self._sim_freq)
+            r0 = RC.get(n0)
+            if r0 is None:
+                r0 = RC[n0] = role(n0.split("_", 1)[1] if n0.startswith("scene-") else n0)
+            r1 = RC.get(n1)
+            if r1 is None:
+                r1 = RC[n1] = role(n1.split("_", 1)[1] if n1.startswith("scene-") else n1)
+            key = (r0 + "|" + r1) if r0 <= r1 else (r1 + "|" + r0); J = 0.0
+            for cp in ct.points:
+                i = cp.impulse; J += math.sqrt(float(i[0]) * float(i[0]) + float(i[1]) * float(i[1]) + float(i[2]) * float(i[2]))
+            a = acc.get(key)
+            if a is None:
+                a = acc[key] = [0.0, 0.0]
+            a[0] += J; jj = J * sf
+            if jj > a[1]:
+                a[1] = jj
 
     @staticmethod
     def _role(name):

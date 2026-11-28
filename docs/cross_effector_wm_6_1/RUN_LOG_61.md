@@ -38,3 +38,8 @@
 | 10:25 | Watchdog healthy: 99 780 transitions, 365 cells at 100, 42 at 0, 599 active (4 tomato-can cells deactivated, D25), 14 k / h. |
 | 10:55 | Watchdog healthy: 103 394 transitions, 380 cells at 100, 17 at 0; 577 active -- 26 low-yield cells deactivated (tomato can g0/g2/g4 16, sponge g1/g4 5, mug g0 2, softball g0 1, apple g1/g4 2; D25). Second periodic check D61_c1 started 10:35, training on the GPU (89 deg C, 91 %). |
 | 11:13 | D26 collection policy (low fixtures, fixture flips, large-object edge flips, small-object loss avoidance) live from 11:10; verified on new roots. Geometry tables rebuilt with 6 fixture kinds (p61_geom3). |
+| 11:25 | Watchdog healthy: 106 637 transitions, 391 cells at 100, 13 at 0, 570 active; D61_c1 test route running (8 test units, collection at 12 workers during the route). |
+| 11:56 | D61_c1 finished 11:37 (model on 101 430 samples, 563 cells, val 4 252, 12 147 steps, 1 712 s): 10 in-domain trials failed with KeyError 'rail15' -- they started during the 11:10 geometry-table rebuild (D26). Rerunning them (p61_rerun_c1). Preliminary: in-domain 9/23, unseen pair 6/13, unseen tool 7/15, unseen object 5/13, held-out physics 6/11. |
+| 11:56 | Watchdog: collection healthy (113 110 transitions, 430 cells at 100, 12 at 0, 569 active, 0 failures). |
+| 12:25 | Watchdog healthy: 118 647 transitions, 474 cells at 100, all cells >= 41 (95 below 100), 12.3 k / h. D61_c1 final: in-domain 12/33, pair 6/13, tool 7/15, object 5/13, physics 6/11. |
+| 13:11 | Throughput profile and D27 contact-hook speed-up (verified identical; new workers run normally). Watchdog: 125 898 transitions at 12:55, all cells >= 75, 36 below 100. |
