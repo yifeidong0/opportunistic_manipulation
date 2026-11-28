@@ -12,7 +12,7 @@ merged at the end.
 |---|---|---|
 | Cells | all 603 training cells | all 603 training cells |
 | Root ids | from 10000 | from **50000** (disjoint: a root's scene, start, fixture, physics and seeds are a pure function of (cell, task, root), so equal ids would duplicate data) |
-| Target per cell | 500 (merged total 2 000) | **1 500** |
+| Target per cell | 500 | **3 000** (D26; was 1 500) |
 | Workers | 18 | **25** |
 | Model checks (training + MPC test) | yes (GPU loop) | **no** -- collection only |
 
@@ -47,7 +47,7 @@ find results/logs -name 'p61_w_*.log' -mmin -30 -exec grep -l FAILED {} \;     #
 ```
 
 Healthy: `running` close to `workers_target` (25), `failed_last20` near 0, `anon_gb` below the gate, `total` increasing, both units active.
-- Orchestrator inactive: `P61_ROOT_BASE=50000 P61_MAX_LAYER=1500 bash scripts/v61/orch61.sh start` (it rebuilds all counts from disk).
+- Orchestrator inactive: `P61_ROOT_BASE=50000 P61_MAX_LAYER=3000 bash scripts/v61/orch61.sh start` (it rebuilds all counts from disk).
 - Many FAILED workers: read one log (`grep -v -i warn results/logs/p61_w_<...>.log | tail`), fix the cause, restart the orchestrator; it pauses
   itself after 15 failures in 20 jobs (`results/phase_6_1/.pause`; remove the file to resume).
 - Change workers live: edit `workers` in results/phase_6_1/control.json.

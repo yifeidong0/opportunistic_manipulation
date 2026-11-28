@@ -1,7 +1,8 @@
 # Phase 6.1 collection v2: low fixtures, more fixture flips, more large-object edge flips, fewer objects off the table
 
-Written 2026-11-28 11:15 on the workstation (yif-aloe), DECISIONS_61 D25. **Status: proposed, not implemented.** Both machines are still
-collecting with v1 (EXECUTION_61 §2.4, §4; `scripts/v61/mpc61.py` as of commit e87e5d07). This file is the specification for the switch.
+Written 2026-11-28 11:15 on the workstation (yif-aloe), DECISIONS_61 D25; updated 11:35. **Status: implemented (commit 01c15584) and running
+on the workstation since 11:31** (roots issued after that time; roots of workers already running finish as v1). **The laptop still collects
+v1** until it pulls and restarts (§5). Records carry `phase61.variant.collection_version = "v2"` (absent = v1).
 
 ## 1. Requirements (user, 2026-11-28, after the 100-transition data video)
 
@@ -72,14 +73,18 @@ A unit test asserts `2 * half[2] <= 0.015` for every fixture.
 
 - Source mix (base, before steering): **fixture 0.15 -> 0.30**; the orchestrator's composition steering keeps working within its bounds.
 - Fixture source placement: gap between the object's footprint circle and the fixture **0.5-2 cm** (v1: 1-3 cm).
-- Candidate pool, collection only (`--pool-rare`): when the fixture is within reach (`d_now.step_gap < 4 cm`), add **4 fixture-pivot
-  (`hpivot`) candidates** at every decision regardless of the route or whether a face change is still needed; when 4-10 cm, add
-  **2 push-into-fixture (`seat`) candidates**. These are proposals only; the teacher still selects by simulated outcome.
+- Candidate pool, collection only (`--pool-rare`): when the object is seated against the fixture (`d_now.step_gap < 1 cm`), add
+  **4 fixture-pivot (`hpivot`) candidates** at every decision regardless of the route or whether a face change is still needed; when
+  1-10 cm, add **2 push-into-fixture (`seat`) candidates**. These are proposals only; the teacher still selects by simulated outcome.
+  (The first draft used 4 cm for `hpivot`; in the smoke test every such candidate failed with `not_seated`, because the primitive needs
+  a gap below 8 mm.) Added candidates are marked `branch.src = v2_hpivot / v2_seat / v2_to_edge`; `to_edge` is recorded as family
+  `slide` with tag `to_edge`.
 
 ### 3.3 Fewer objects off the table (requirement 2)
 
-- Object size class from the start rest pose (stable pose entry `foot` = planar footprint extents):
-  *large* `min(foot) >= 7.0 cm`; *medium* 5.5-7.0 cm; *small* `< 5.5 cm`.
+- Object size class from the smallest planar width of the object's convex hull at the start orientation (`min_width`, close to
+  `min(foot)` of the rest pose): *large* >= 7.0 cm; *medium* 5.5-7.0 cm; *small* < 5.5 cm. The pool rule of §3.4 uses the width at the
+  current orientation.
 - **Small**: no edge source (redrawn as fixture source); in every source the start COM is at least footprint radius + 6 cm from the edge.
 - **Medium**: edge-source start COM footprint radius + 3-6 cm from the edge (v1: 1-4 cm).
 - **Large**: as §3.4.
@@ -120,6 +125,18 @@ If a criterion is not met, the shortfall is reported; the realised composition i
 
 ## 5. Implementation and roll-out
 
+**Done on the workstation (11:31):** code in `scripts/v61/mpc61.py` (`FIXTURES61`, `V2`, `min_width`, `size_class`, `draw_variant`,
+`install_pool_v2`) and `scripts/v61/collect61.py` (`SOURCES0`, layers); unit test `scripts/v61/test_v2_61.py` (10 objects x 60 roots x
+4 sources: fixture heights, size classes, small objects never edge source and >= 6 cm from the edge, edge-mode distances, determinism,
+version; passed); smoke tests of 7 roots (results/phase_6_1/smoke_v2*, in the worktree ../om_v2): all completed, no loss, v2 fields
+recorded, `hpivot` prepared when seated (3 / 4), `to_edge` prepared in some states. Control: sources teacher 0.15 / fixture 0.30 /
+edge 0.30 / coverage 0.25. Orchestrator restarted with `P61_MAX_LAYER=3000` (D26).
+
+**Laptop (to do):** stop the orchestrator, `git pull`, set the same `sources` in results/phase_6_1/control.json, restart with its own
+root base (`P61_ROOT_BASE=10000 P61_MAX_LAYER=<its cap> bash scripts/v61/orch61.sh start`).
+
+Original plan:
+
 1. Implement §3 in `scripts/v61/mpc61.py` (variant, fixtures, size class) and in its `--pool-rare` pool hook; update `SOURCES0` in
    `scripts/v61/collect61.py` and `control_workstation.json`. Leave `scripts/v57/mpc57sd.py` unedited (wrapped as in v1).
 2. Tests: fixture heights; size class from `foot`; small objects never edge source and >= 6 cm from the edge; variant determinism per
@@ -136,4 +153,7 @@ If a criterion is not met, the shortfall is reported; the realised composition i
 - The size thresholds (7.0 / 5.5 cm) follow from the edge-flip geometry, not from measured loss rates; revisit after §4.
 - Whether the extra `hpivot` / `to_edge` candidates mainly raise those families' counts, or also raise realised face changes, is unknown
   until measured.
-- Laptop data (roots 10000-49999) were not analysed here; the same script should be run there before the switch.
+- Laptop data (roots 10000-49999) were not analysed here; the same script (`scripts/v61/stats_fx61.py`) should be run there.
+- Observed in the smoke tests and v1 data, not caused by v2: the apple grasp g0 with the Lego Duplo fails most tool poses
+  (`no_tool_pose`); 39 % of v1 edge-source roots (103 / 261) found no valid goal (NO_GOAL / NO_GOAL_RULE), mostly because the start is
+  at the edge.
