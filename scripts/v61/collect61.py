@@ -138,6 +138,8 @@ def main():
         launched = 0
         if not C["pause"] and fr > 30 and a < float(C["anon_launch_gb"]):
             need = sorted([c for c in active if cnt[c] < L and c not in busy], key=lambda c: (cnt[c], rng.random()))
+            if len(need) < int(C["workers"]) - len(run):                                                # D27: layer tail -> also serve the next layer (cells differ by <= 2 layers; no idle workers)
+                L2 = next((m for m in MILESTONES if m > L), L); need += sorted([c for c in active if L <= cnt[c] < L2 and c not in busy], key=lambda c: (cnt[c], rng.random()))
             while len(run) + launched < int(C["workers"]) and need and launched < 6:
                 c = need.pop(0); cd = active[c]; tc = {t: sum(1 for (tt, _) in done[c] if tt == t) for t in TASKS}; tw = C.get("task_w", {}); task = min(TASKS, key=lambda t: (tc[t] / float(tw.get(t, 1.0)), rng.random()))
                 src = rng.choices(list(C["sources"]), weights=list(C["sources"].values()))[0]; r0 = issued.get(c, ROOT_BASE - 1) + 1
