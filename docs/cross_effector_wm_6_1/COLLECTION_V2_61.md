@@ -157,3 +157,24 @@ Original plan:
 - Observed in the smoke tests and v1 data, not caused by v2: the apple grasp g0 with the Lego Duplo fails most tool poses
   (`no_tool_pose`); 39 % of v1 edge-source roots (103 / 261) found no valid goal (NO_GOAL / NO_GOAL_RULE), mostly because the start is
   at the edge.
+
+## 7. Measured v2 composition (2026-11-28 18:30, workstation, `python scripts/v61/stats_fx61.py --versions-only`)
+
+v1 = roots issued before 11:31 (50 621 transitions); v2 = after (274 475 transitions). Same definitions as §2 (lost = approximation;
+executed-root loss = registered rule).
+
+| Metric | v1 | v2 | Criterion | Met? |
+|---|---|---|---|---|
+| Fixture taller than 1.5 cm | 51.5 % | 0.0 % | 0 % | yes |
+| Face change with fixture contact | 3.5 % | 4.9 % | >= 8 % | no |
+| `hpivot` share | 1.5 % | 2.9 % | >= 6 % | no |
+| `to_edge` (v2-added), large objects | 0 | 1.9 % of 131 736 | >= 3 % | no |
+| Lost, all transitions (approx.) | 2.28 % | 1.86 % | <= 1.5 % | no (improved) |
+| Lost, edge source (approx.) | 4.30 % (n = 16 301) | 4.75 % (n = 50 742) | <= 2.5 % | no (worse) |
+| Lost, executed roots | 7 / 584 (1.20 %) | 45 / 5 165 (0.87 %) | <= 1 % | yes |
+| Face change, all transitions | 13.1 % | 13.7 % | not lower | yes |
+| Roots without a valid goal (NO_GOAL / NO_GOAL_RULE) | 161 / 746 (21.6 %) | 979 / 6 191 (15.8 %) | -- | improved |
+
+v2-added candidates recorded: 3 499 `hpivot`, 4 800 `seat`, 2 583 `to_edge`. Executed edge-source losses in v2 by start mode: at the edge
+4 / 186, medium 5 / 231, edge preparation 1 / 226. The v1 numbers mix the first hour of all cells (layer 100) while v2 covers layers
+100-500; the comparison is not matched by cell.
