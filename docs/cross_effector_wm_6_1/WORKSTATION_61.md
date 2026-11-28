@@ -33,6 +33,10 @@ writes a memory-capped systemd user slice `bdex.slice` (65 % / 75 % of RAM) and 
 (25 workers, memory gates); runs a 1-2 min smoke test; starts the orchestrator unit `bdex-p61_orch` (systemd Restart=always) and the data-card
 loop `bdex-p61_stats`. Object decompositions are in the branch (results/object_decomp); tool collision hulls are built on first use (cached).
 
+**Known issue (yif-aloe, 2026-11-28):** the smoke test segfaulted in `sapien.Device("cpu")` because the Vulkan loader enumerated every
+installed ICD (Intel/Radeon/lavapipe plus NVIDIA) and one of them crashed. Fix, scoped to the env (workers run `conda activate opman`):
+`conda env config vars set -n opman VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json`, then rerun the setup script.
+
 ## Monitoring (Claude Code on this machine: run this checklist every 30 min; no questions to the user, fix and relaunch)
 
 ```bash
