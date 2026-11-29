@@ -96,15 +96,36 @@ tasks and scene variants for both methods; paired comparison on the 85 trials va
 | Held-out physics | 6 / 11 (lost 1, invalid 1) | 7 / 11 (lost 0, invalid 1) |
 | **All, paired (85)** | **36 / 85 (42 %)** | **55 / 85 (65 %)** |
 
-By task (paired): reorient 10 / 31 vs 17 / 31; reposition 20 / 33 vs 26 / 33; repose 7 / 21 vs 12 / 21 (repose = orientation + position).
+By task (paired): reorient 10 / 31 vs 17 / 31; reposition 20 / 33 vs 26 / 33; repose 6 / 21 vs 12 / 21 (corrected 11-29 07:30; first written as 7 / 21) (repose = orientation + position).
 Discordant pairs: ceiling only 21, ours only 2 (exact two-sided sign test p < 0.001); both 34, neither 28. Ours used 14.5 decisions per
 trial on average against 10.2 for the ceiling; mean decision latency of ours 3.4 s (CPU inference); the ceiling's latency is not logged.
 Caveats: the default model predicts whole-primitive outcomes (it is not a stepwise world model); trained on the workstation's data only
 (L500: 500 transitions per cell, v1 + v2 collection); the test scenes use v2 fixtures (<= 15 mm), so these numbers are not comparable with
 the laptop's earlier checks (v1 scenes); small per-suite samples, no per-suite confidence intervals.
 
-### Layer 1200 check (user request 2026-11-28 22:20; pending)
+### Layer 1200 check (user request 2026-11-28 22:20; final 2026-11-29 07:13)
 
 Unit bdex-p61_wsc_L1200 (scripts/v61/wscheck61_L.sh 1200) waits for snapshots/L1200.json (projected about 04:00-05:00 on 11-29), then
 rebuilds shards, trains W61_L1200 (exactly 1 200 transitions per cell) and runs the same test route; the ceiling W61_SIM is reused (same
 trials and scene variants). Resume: `bash scripts/guard/launch.sh p61_wsc_L1200 1G --env opman -- bash scripts/v61/wscheck61_L.sh 1200`.
+
+**Result (final).** Snapshot L1200 at 06:13; shards 06:23; W61_L1200 trained 06:24-06:50 (679 745 samples = 1 200 per cell, 573 cells;
+40 000 steps = the step cap of train61, final train loss 0.176; W61_L500: 34 301 steps, 0.166); test route 06:50-07:13. Paired on the 85
+trials valid for all three methods (same trials, scene variants and controller):
+
+| Suite | Ours, 500 per cell | Ours, 1 200 per cell | Privileged simulator ceiling |
+|---|---|---|---|
+| In-domain | 11 / 33 | 11 / 33 | 18 / 33 |
+| Unseen combination | 6 / 13 | 8 / 13 | 11 / 13 |
+| OOD tool | 7 / 15 | 6 / 15 | 11 / 15 |
+| OOD object | 6 / 13 | 4 / 13 | 8 / 13 |
+| Held-out physics | 6 / 11 | 5 / 11 | 7 / 11 |
+| **All** | **36 / 85** | **34 / 85** | **55 / 85** |
+
+By task: reorient 10 / 31, 9 / 31, 17 / 31; reposition 20 / 33, 18 / 33, 26 / 33; repose 6 / 21, 7 / 21, 12 / 21. Lost objects 4, 3, 1.
+Decisions per trial 14.5, 15.6, 10.2; decision latency of the 1 200 model 3.2 s. Discordant pairs: 1 200 only 4 vs 500 only 6 (sign test
+p = 0.75, no detectable change); ceiling only 21 vs 1 200 only 0.
+Interpretation: 2.4x more data per cell did not raise closed-loop success on this route. A confound: the step cap (40 000) means the 1 200
+model saw each sample about 16 times against about 32 for the 500 model, and its final training loss is higher; under-training is not ruled
+out. Next diagnostics: retrain the 1 200 snapshot without the step cap (e.g. 80 000 steps), log validation loss, and compare the model's
+ranking of the frozen candidate sets with the simulator's at the decisions where ours and the ceiling diverge (proposal vs ranking error).
