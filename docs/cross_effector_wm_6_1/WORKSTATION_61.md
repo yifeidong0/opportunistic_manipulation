@@ -129,3 +129,31 @@ Interpretation: 2.4x more data per cell did not raise closed-loop success on thi
 model saw each sample about 16 times against about 32 for the 500 model, and its final training loss is higher; under-training is not ruled
 out. Next diagnostics: retrain the 1 200 snapshot without the step cap (e.g. 80 000 steps), log validation loss, and compare the model's
 ranking of the frozen candidate sets with the simulator's at the decisions where ours and the ceiling diverge (proposal vs ranking error).
+
+## Diagnostics of the simulator ceiling (2026-11-29 08:00-08:52)
+
+1. **48-decision budget (tick cap x2) on the 30 failures of W61_SIM** (`wscheck61.py --method sim --tag W61_SIM_D48 --subset W61_SIM
+   --decisions 48`): 0 / 30 rescued (no executable candidates 0 / 14, near misses 0 / 5, face change without progress 0 / 10, lost 0 / 1).
+   In 4 of the 5 near misses the last 10 decisions at budget 24 had 0 executable candidates (0 / 340 - 0 / 420): the object was pushed into a
+   state without a feasible tool pose; with 48 decisions two stayed stuck, two executed again without reaching 3 cm (3.3 -> 3.8 cm,
+   8.4 -> 7.1 cm). The budget is not the bottleneck; candidate coverage is.
+2. **Candidate preparation failures in all collected data** (`scripts/v61/toolpose61.py` -> results/phase_6_1/toolpose61.json, 2.6 M
+   candidates): `no_tool_pose` (prims38.prepare: every tool face x 12 rolls rejected by gripper tilt > ~45 deg, TCP below the table clearance,
+   workspace or fixture collision) dominates for bulky tools (apple 81 %, softball 81 %, sponge 74 %, mug 74 %, tomato soup can 73 %) and low
+   objects (Lego 88 %, foam brick 81 %, Thomas train 70 %); small objects 82 %, large 37 %. The contact points are sampled by object height
+   without regard to the tool size, so side pushes of low objects with bulky tools are infeasible (a 7 cm sphere cannot touch a 2.5 cm high side
+   with a horizontal normal without entering the table). The 30 low-yield cells are the worst pairs (apple x Lego 1.8 % executable).
+   Proposed fixes (not implemented, user decision): feasibility check at proposal time with resampling; inclined approach at top edges of low
+   objects; then a wider gripper tilt; validate offline on recorded decision states, then on the ceiling.
+
+## Four-model comparison (user request 2026-11-29 07:55; running)
+
+Outcome DiT (train61 o_dit), outcome ensemble MLP (train61 o_mlp, 3 members, each with its own PointNet), per-step DiT and per-step MLP
+(scripts/v61/l161.py: Phase 5.8 L1 models with the same PointNet geometry as a shared encoder, 10 % plan-start transitions), all trained on the
+L1200 snapshot (outcome models 679 745 samples; per-step models 661 515 episodes / 22.1 M ticks, the candidates whose primitive ended before
+contact have no per-step transition), 80 000 steps each (outcome: 256 samples per step and member; per-step: 1 024 transitions per step and
+member), validation loss every 2 000 steps, best-validation checkpoint. Test: frozen docs/cross_effector_wm_6_1/TEST4_61.json (in-domain
+reorient / reposition / repose 30 each, OOD 30 across unseen combination, OOD tool, OOD object, held-out physics; the first 25 trials with a
+valid goal of each group are scored), 48-decision budget, plus the privileged simulator ceiling W4_SIM. Data collection has priority: test
+routes use 4 units with 25 collection workers; collection returns to 29 at the end.
+Resume: `bash scripts/guard/launch.sh p61_run4 1G --env opman -- bash scripts/v61/run4_61.sh` (skips finished models and trials).
