@@ -97,3 +97,4 @@
 | 11:45 | Merged workstation DW5 (low-yield rule per policy) and restarted the orchestrator 11:41 (laptop = origin 887b0c33). Started p61_qv3 (quickvid61v3.py): 100-transition v3 video, waits for 100 cells with v3 transitions (10 at 11:44). |
 | 11:56 | v3 yield after 22 finished jobs: 28 / 44 roots DONE (64 %; D26: 81 %), 124 transitions per job (D26: 88). D31: 34 low-yield cells re-enabled for v3 (inactive_d26.json backup), orchestrator restarted. Video p61_qv3: 20 / 100 cells with v3 transitions at 11:54. |
 | 12:25 | Watchdog healthy: 467 122 transitions, 17-18 workers, about 17.8 k / h since 11:56, no kills. Re-enabled cells under v3: 28 / 34 already >= 100 transitions (from 0-29), 4 without v3 data after 2 roots. Video p61_qv3: 70 / 100 cells. |
+| 12:26 | Merged workstation DW6 (up to 3 concurrent jobs per lagging cell, strictly increasing job ids) cleanly; laptop = origin 89719a8c; orchestrator restarted 12:26 (18 running). |
