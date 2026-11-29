@@ -1,6 +1,7 @@
 """Phase 6.1 quick overview of collection v3 (user request 11-29 11:4x): 100 transitions of the play data collected with the CURRENT policy
 (collection v3, DECISIONS_61 DW4 / D30: surface-sampled tool contacts, inclined upper-rim contacts, proposal-time feasibility; v2 low fixtures and
-sources), ONE transition from each of 100 DIFFERENT training cells, concatenated, 3x real time, 0.4 s white separators; scene and sidebar as
+sources), one transition from each of up to 100 different training cells (QV3_MIN_CELLS: if fewer cells have v3 data, the remaining transitions
+are second transitions from other roots of the same cells, never a repeated transition), concatenated, 3x real time, 0.4 s white separators; scene and sidebar as
 scripts/v61/datavid61.py. The header of every transition names the tool contact point used (tip / side+ / side- = the three v1 working faces,
 s0..s11 = v3 surface points) and the approach elevation (degrees below horizontal; v3 inclined contacts are 30-60 deg from above).
 Selection (fixed, seed 61; not curated by outcome or by contact type): roots whose record says phase61.variant.collection_version == "v3";
@@ -14,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, "scripts/v61")
 from quickvid61 import cls
 
-OUT = Path("results/phase_6_1/videos/quick100_v3"); FINAL = Path("results/phase_6_1/videos/play_data_100_v3.mp4"); N = 100; PARTS = 4
+OUT = Path("results/phase_6_1/videos/quick100_v3"); FINAL = Path("results/phase_6_1/videos/play_data_100_v3.mp4"); N = 100; PARTS = 4; MIN_CELLS = int(os.environ.get("QV3_MIN_CELLS", "100"))
 ENV = ["env", "P39_CTX=p55", "P39_SCALE=1.0", "OPLAY_OBJ_COLLISION=decomp", "OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json", "PYTHONPATH=src", "OMP_NUM_THREADS=1"]
 
 
@@ -44,14 +45,21 @@ def select():
         for t in sorted(by_tool):
             if by_tool[t]:
                 order.append(by_tool[t].pop(0))
-    out = []; want = ["rare", "mid", "common"]
+    out = []; want = ["rare", "mid", "common"]; cands = {}
     for c in order:
         cand = v3_candidates(c)
         if not cand:
             continue
-        pref = [x for x in cand if x[0] == want[len(out) % 3]] or cand; out.append((c,) + rng.choice(sorted(pref)))
+        cands[c] = cand; pref = [x for x in cand if x[0] == want[len(out) % 3]] or cand; out.append((c,) + rng.choice(sorted(pref)))
         if len(out) >= N:
-            break
+            return out
+    if len(out) >= MIN_CELLS:                                                                           # fewer than N cells have v3 data: second transitions from other roots of the same cells
+        for c in [x[0] for x in out[:]]:
+            if len(out) >= N:
+                break
+            r1 = next(x[3] for x in out if x[0] == c); rest = [x for x in cands[c] if x[2] != r1] or [x for x in cands[c] if x[3] not in {y[4] for y in out if y[0] == c}]
+            if rest:
+                pref = [x for x in rest if x[0] == want[len(out) % 3]] or rest; out.append((c,) + rng.choice(sorted(pref)))
     return out
 
 
@@ -75,12 +83,12 @@ def part(a):
 def run(a):
     OUT.mkdir(parents=True, exist_ok=True); fs = OUT / "selection.json"
     while not fs.exists():
-        S = select(); print(time.strftime("%H:%M:%S"), "cells with v3 transitions in the selection:", len(S), flush=True)
+        S = select(); print(time.strftime("%H:%M:%S"), "transitions in the selection:", len(S), "distinct cells:", len({x[0] for x in S}), flush=True)
         if len(S) >= N:
             t = fs.with_suffix(".tmp"); t.write_text(json.dumps(S, indent=0)); os.replace(t, fs); break
         time.sleep(300)
     S = json.loads(fs.read_text()); print("selection", len(S), "distinct cells", len({x[0] for x in S}), "classes", {k: sum(x[1] == k for x in S) for k in ("rare", "mid", "common")},
-                                           "v3 surface contacts", sum(x[5].startswith("s") for x in S), flush=True)
+                                           "v3 surface contacts", sum(x[5].startswith("s") and x[5][1:].isdigit() for x in S), flush=True)
     pend = [k for k in range(PARTS) if not (OUT / f"part{k}.mp4").exists()]; live = []
     while pend or live:
         live = [u for u in live if subprocess.run(["systemctl", "--user", "is-active", "--quiet", f"bdex-{u}.service"]).returncode == 0]
