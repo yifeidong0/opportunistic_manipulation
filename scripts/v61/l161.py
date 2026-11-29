@@ -133,6 +133,8 @@ def train(a):
     A = table(T); B = table(V); nps = int(round(a.plan_start * a.bs)); PS = None
     if nps:
         PS = {k: (torch.as_tensor(v, device=dev) if k in ("e", "M0", "M1") else tt(v)) for k, v in L1.plan_start_table(D, T).items()}; PS["yn"] = (PS["Y"] - core.nm.y_mu) / core.nm.y_sd
+    m0_prior = L1.m0_prior_of(D); n_tr, n_ep = len(T.idx), len(T.ep); del D, T                       # free the host copies (everything needed is on the device)
+    import gc; gc.collect()
     params = list(model.parameters()); opt = torch.optim.AdamW(params, lr=a.lr, weight_decay=1e-4); gen = torch.Generator(device=dev).manual_seed(a.seed); brng = np.random.default_rng(a.seed)
     ck = out / "train_ckpt.pt"; log = []; step0 = 0; best = (np.inf, None, 0)
     if ck.exists():
@@ -161,7 +163,7 @@ def train(a):
             for k in (range(len(core.members)) if a.family == "mlp" else [None]):
                 L, _ = batch_loss(B, b, k, g, noise=False); tot += float(L) * len(b); n += len(b)
         return tot / max(1, n)
-    N = len(T.idx); win = []
+    N = n_tr; win = []
     for step in range(step0, a.steps):
         lr_ = a.lr * min(1.0, (step + 1) / 300) * (0.5 * (1 + math.cos(math.pi * step / a.steps)) * 0.95 + 0.05)
         for g_ in opt.param_groups:
@@ -180,7 +182,7 @@ def train(a):
             print(a.tag, json.dumps(log[-1]), flush=True)
             if step + 1 < a.steps and (step + 1) % 2000 == 0:
                 tmp = Path(str(ck) + ".tmp"); torch.save(dict(model=model.state_dict(), opt=opt.state_dict(), log=log, step=step + 1, brng=brng.bit_generator.state, best=best), tmp); os.replace(tmp, ck)
-    blob = dict(family=a.family, cfg=core.cfg, state=best[1], stats=st, m0_prior=L1.m0_prior_of(D), args=vars(a), params=n_par, log=log, n_transitions=len(T.idx), n_episodes=len(T.ep), best_val=best[0], best_step=best[2],
+    blob = dict(family=a.family, cfg=core.cfg, state=best[1], stats=st, m0_prior=m0_prior, args=vars(a), params=n_par, log=log, n_transitions=n_tr, n_episodes=n_ep, best_val=best[0], best_step=best[2],
                 ids={k: list(v) for k, v in ids.items()}, train_wall_s=round(time.time() - t0, 1))
     tmp = out / "model.pt.tmp"; torch.save(blob, tmp); os.replace(tmp, out / "model.pt"); ck.unlink(missing_ok=True); print("TRAINL161_DONE", a.tag, n_par, "best", best[2], best[0], blob["train_wall_s"], flush=True)
 
