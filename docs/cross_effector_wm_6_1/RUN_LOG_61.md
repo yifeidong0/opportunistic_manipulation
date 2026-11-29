@@ -86,3 +86,8 @@
 | 07:55 | Watchdog healthy: 405 031 transitions (400 k passed), 17-18 workers, 17.9 k / h, CPU 2.3 GHz, no kills; layer 1000: 164 k to go (min cell 623). |
 | 08:25 | Watchdog healthy: 414 098 transitions, 16-18 workers, 18.5 k / h, no kills; layer 1000: 155 k to go (min cell 637). |
 | 08:51 | User question: MPC horizon. Checked mpc57sd: one skill, greedy, staging by cost heuristics; sim2 (privileged two-skill lookahead) exists as a diagnostic. Corrected REPORT_61: ranking uses expected hinge cost over the 8 samples, not the representative pose. |
+| 08:55 | Watchdog healthy: 424 024 transitions, 18 / 18 workers, 19.2 k / h, no kills; layer 1000: 145 k to go (min cell 660); next periodic check due about 10:00. |
+| 09:25 | Watchdog: healthy, 430 989 transitions, 18 workers; periodic check D61_c2 started 08:59 (all data, about 430 k, 40 000 steps, train61 RSS 3.7 GB, slice anon 11.0 GB < 12.5 GB launch gate), training ends about 10:40, then the test route. CPU throttled to 1.24 GHz meanwhile (thermal finding); no kills. |
+| 09:55 | Watchdog: healthy, 435 509 transitions, 18 workers, 11.6 k / h while D61_c2 trains (step 17 000 / 40 000, throttled; about 11:00), anon 11.1 GB, no kills; layer 1000: 134 k to go. |
+| 10:25 | Watchdog: healthy, 440 153 transitions, 18 workers, 9.2 k / h while D61_c2 trains (step 28 000 / 40 000, about 10:55; CPU 1.13 GHz), anon 10.9 GB, no kills; layer 1000: 129 k to go. |
+| 10:55 | Watchdog: healthy, 445 148 transitions; D61_c2 training done, test route started (workers 12 during the route), no kills; layer 1000: 124 k to go. |
