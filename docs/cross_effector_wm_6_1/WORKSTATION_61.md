@@ -176,3 +176,9 @@ Workstation collection switched to the v3 candidate generator at 11:15 (collect6
 the 30 low-yield cells re-enabled, previous list in results/phase_6_1/inactive_v2.json). The four-model comparison continues with the v2
 generator (run4_61.sh); afterwards scripts/v61/run4v3_61.sh repeats it with the v3 generator (`--contact3`), unit bdex-p61_run4v3.
 Resume: `bash scripts/guard/launch.sh p61_run4v3 1G --env opman -- bash scripts/v61/run4v3_61.sh`.
+
+**Order changed 11:40 (user):** the v3-generator rollouts (run4v3_61.sh: W4v3_SIM, then the four models) run first; the v2-generator
+comparison (run4_61.sh) is paused after W4_SIM (120 / 120) and W4_o_dit (120 / 120) and W4_o_mlp (27 / 120 so far) and resumes after the v3
+rollouts (`bash scripts/guard/launch.sh p61_run4 1G --env opman -- bash scripts/v61/run4_61.sh`; finished trials are skipped). All four
+models are trained: outcome DiT (best val at step 78 000 of 80 000? see model.pt info), outcome MLP, per-step MLP (best val 0.537 at 80 000),
+per-step DiT (best val 0.254 at 78 000).
