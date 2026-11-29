@@ -113,3 +113,4 @@
 | 18:55 | Watchdog healthy: 583 544 transitions, 17-18 workers, 18.2 k / h, no kills; layer 900 at 424 / 603 (min 836). Fast-forwarded workstation DW7 (its cap 4000; collect61 default MAX_LAYER 4000) -- the laptop runs with P61_MAX_LAYER=2000 explicitly, no restart needed. |
 | 19:25 | Watchdog healthy: 592 409 transitions, 18 / 18 workers, 16.8 k / h, no kills; layer 900 at 469 / 603 (min 852); laptop = origin. (Paper Method section rewritten in paper/main.tex at the user's request; not committed.) |
 | 19:55 | Watchdog healthy: 601 201 transitions (600 k passed), 18 / 18 workers, 17.9 k / h, no kills; layer 900 at 514 / 603 (min 866); laptop = origin. |
+| 20:25 | Watchdog healthy: 611 188 transitions, 18 / 18 workers, 18.8 k / h, no kills; layer 900 at 567 / 603 (min 877); laptop = origin. |
