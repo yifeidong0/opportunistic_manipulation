@@ -157,3 +157,10 @@ reorient / reposition / repose 30 each, OOD 30 across unseen combination, OOD to
 valid goal of each group are scored), 48-decision budget, plus the privileged simulator ceiling W4_SIM. Data collection has priority: test
 routes use 4 units with 25 collection workers; collection returns to 29 at the end.
 Resume: `bash scripts/guard/launch.sh p61_run4 1G --env opman -- bash scripts/v61/run4_61.sh` (skips finished models and trials).
+
+## Collection v3 (2026-11-29 11:15; DECISIONS_61 D28, COLLECTION_V3_61.md)
+
+Workstation collection switched to the v3 candidate generator at 11:15 (collect61 TEACH `--contact3`; orchestrator restarted, 603 cells:
+the 30 low-yield cells re-enabled, previous list in results/phase_6_1/inactive_v2.json). The four-model comparison continues with the v2
+generator (run4_61.sh); afterwards scripts/v61/run4v3_61.sh repeats it with the v3 generator (`--contact3`), unit bdex-p61_run4v3.
+Resume: `bash scripts/guard/launch.sh p61_run4v3 1G --env opman -- bash scripts/v61/run4v3_61.sh`.
