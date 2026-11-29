@@ -15,10 +15,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]; os.chdir(ROOT)
 R61 = Path("results/phase_6_1"); DATA = R61 / "data"; LEDGER = R61 / "ledger.jsonl"; STATE = R61 / "state.json"; CTRL = R61 / "control.json"; SNAP = R61 / "snapshots"
-MILESTONES = list(range(100, 3001, 100)); ROOTS_PER_JOB = 2; MAX_DEC = 5
+MILESTONES = list(range(100, 4001, 100)); ROOTS_PER_JOB = 2; MAX_DEC = 5
 # Multi-machine collection without communication (DECISIONS_61 D22): every machine runs all cells with a DISJOINT root range
 # (P61_ROOT_BASE: 10000 on the first machine, 50000 on the second, ...) up to P61_MAX_LAYER transitions per cell; datasets are merged afterwards.
-ROOT_BASE = int(os.environ.get("P61_ROOT_BASE", "10000")); MAX_LAYER = int(os.environ.get("P61_MAX_LAYER", "3000")); MILESTONES = [m for m in MILESTONES if m <= MAX_LAYER]
+ROOT_BASE = int(os.environ.get("P61_ROOT_BASE", "10000")); MAX_LAYER = int(os.environ.get("P61_MAX_LAYER", "4000")); MILESTONES = [m for m in MILESTONES if m <= MAX_LAYER]
 ASSETS = "docs/cross_effector_wm_6_1/ASSETS_61.json"; GRASPS = "docs/cross_effector_wm_6_1/GRASPS_61.json"; CELLS = "docs/cross_effector_wm_6_1/CELLS_61.json"
 TEACH = "--pool-rare --contact3 --arm sim --pool full --pool-mult 2 --kin-check --refine-multi --sel-cost hinge --stop-rot 12 --stop-pos 2.4 --rank-all --record --perturb 0 --tag T61"
 SOURCES0 = dict(teacher=0.15, fixture=0.30, edge=0.30, coverage=0.25); LOW = dict(roots=12, min_transitions=30); TASKS = ("reorient", "reposition", "repose")
