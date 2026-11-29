@@ -218,3 +218,15 @@ L1200 snapshot (v1 + v2 data). v3 controller = `--contact3` at control time.
 Paired sign tests (scored trials): every model below the v3 ceiling (p <= 3e-6). Between models: outcome DiT vs per-step MLP 16 vs 5 (p = 0.027),
 vs per-step DiT 16 vs 6 (p = 0.053), vs outcome MLP 14 vs 8 (p = 0.29); the other pairs p >= 0.38. Outcome DiT with v3 vs v2 controller: 58 vs
 41 / 98. Not corrected for multiple comparisons; 98 trials per method.
+
+## Offline prediction error on OOD transitions (user request 2026-11-29 17:45; running)
+
+No OOD transitions with outcome labels existed (collection covers only the 603 training cells; test routes do not record model inputs).
+1. OOD set (scripts/v61/oodset61.py, unit bdex-p61_oodset, started 17:44): the collection teacher (v3, every candidate simulated and recorded)
+   on the 52 test cells (unseen combination 14, OOD tool 16, OOD object 16, held-out physics 6), 4 roots each (208 roots, roots 920000+),
+   4 units, collection 21 workers while it runs. -> results/phase_6_1/oodeval/.
+2. Evaluation (scripts/v61/evalood61.py; started automatically after 1): the four L1200 models and the no-motion baseline on the same rows,
+   predictions as at planning time; groups in_domain_v3 / in_domain_v1v2 (training cells, validation-split roots) and the four OOD kinds;
+   settled rotation error, planar COM error, face-change and loss AUROC. -> results/phase_6_1/evalood/summary.md.
+Resume: `bash scripts/guard/launch.sh p61_oodset 1G --env opman -- env PYTHONPATH=src python scripts/v61/oodset61.py --units 4 --collect 21 --restore 25`,
+then `bash scripts/guard/launch.sh p61_evalood 16G --env opman_gpu -- env OPLAY_DEVICE=cuda PYTHONPATH=src python scripts/v61/evalood61.py`.
