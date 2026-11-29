@@ -107,3 +107,4 @@
 | 15:55 | Watchdog healthy: 531 346 transitions, 18 / 18 workers, 19.0 k / h, no kills; layer 800 at 490 / 603 (min 762); disk 95 GB free; laptop = origin. |
 | 16:25 | Watchdog healthy: 540 629 transitions, 18 / 18 workers, 19.8 k / h, no kills; layer 800 at 540 / 603 (min 780); laptop = origin. |
 | 16:55 | Watchdog healthy: 548 300 transitions, 18 / 18 workers, 17.0 k / h, no kills; layer 800 at 579 / 603 (min 785, snapshot L800 soon); laptop = origin. |
+| 17:25 | Watchdog healthy: 556 408 transitions, 17-18 workers, 15.8 k / h (layer-800 tail), no kills; layer 800 at 600 / 603 (min 796); laptop = origin. |
