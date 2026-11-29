@@ -1,0 +1,6029 @@
+{
+ "speed": 16.0,
+ "runs": [
+  {
+   "run": "results/phase_5_4/runs/main/Balanced54_s0",
+   "arm": "Balanced54",
+   "seed": 0,
+   "transitions": 859
+  }
+ ],
+ "segments": [
+  {
+   "transition": "tBalanced54s0-000000",
+   "video_s": 0.0,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tBalanced54s0-000001",
+   "video_s": 0.2,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tBalanced54s0-000002",
+   "video_s": 0.7,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tBalanced54s0-000003",
+   "video_s": 1.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000004",
+   "video_s": 1.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000005",
+   "video_s": 2.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000006",
+   "video_s": 2.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000007",
+   "video_s": 3.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000008",
+   "video_s": 3.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000009",
+   "video_s": 4.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000010",
+   "video_s": 4.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000011",
+   "video_s": 5.3,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000012",
+   "video_s": 5.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000013",
+   "video_s": 6.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000014",
+   "video_s": 6.9,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000015",
+   "video_s": 8.2,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000016",
+   "video_s": 9.4,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000017",
+   "video_s": 10.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000018",
+   "video_s": 11.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000019",
+   "video_s": 11.6,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000020",
+   "video_s": 12.1,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000021",
+   "video_s": 13.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000022",
+   "video_s": 13.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000023",
+   "video_s": 14.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000024",
+   "video_s": 14.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000025",
+   "video_s": 15.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000026",
+   "video_s": 15.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000027",
+   "video_s": 16.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000028",
+   "video_s": 16.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000029",
+   "video_s": 17.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000030",
+   "video_s": 17.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000031",
+   "video_s": 18.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000032",
+   "video_s": 18.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000033",
+   "video_s": 19.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000034",
+   "video_s": 19.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000035",
+   "video_s": 20.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000036",
+   "video_s": 20.5,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000037",
+   "video_s": 21.7,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000038",
+   "video_s": 23.0,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tBalanced54s0-000039",
+   "video_s": 23.4,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tBalanced54s0-000040",
+   "video_s": 23.9,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tBalanced54s0-000041",
+   "video_s": 24.3,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tBalanced54s0-000042",
+   "video_s": 24.7,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tBalanced54s0-000043",
+   "video_s": 25.2,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tBalanced54s0-000044",
+   "video_s": 25.6,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000045",
+   "video_s": 25.8,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000046",
+   "video_s": 26.2,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000047",
+   "video_s": 26.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000048",
+   "video_s": 27.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000049",
+   "video_s": 27.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000050",
+   "video_s": 28.1,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tBalanced54s0-000051",
+   "video_s": 28.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000052",
+   "video_s": 29.0,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000053",
+   "video_s": 29.5,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000054",
+   "video_s": 30.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000055",
+   "video_s": 30.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000056",
+   "video_s": 31.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000057",
+   "video_s": 31.5,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000058",
+   "video_s": 31.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000059",
+   "video_s": 32.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000060",
+   "video_s": 33.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000061",
+   "video_s": 33.5,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tBalanced54s0-000062",
+   "video_s": 33.9,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tBalanced54s0-000063",
+   "video_s": 34.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000064",
+   "video_s": 34.9,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tBalanced54s0-000065",
+   "video_s": 35.4,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tBalanced54s0-000066",
+   "video_s": 35.8,
+   "route": null,
+   "stage": null,
+   "outcome": "timeout:settle_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000067",
+   "video_s": 36.5,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000068",
+   "video_s": 37.0,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000069",
+   "video_s": 37.6,
+   "route": null,
+   "stage": null,
+   "outcome": "timeout:settle_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000070",
+   "video_s": 38.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000071",
+   "video_s": 38.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000072",
+   "video_s": 39.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000073",
+   "video_s": 39.6,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000074",
+   "video_s": 40.1,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000075",
+   "video_s": 40.6,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000076",
+   "video_s": 41.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000077",
+   "video_s": 41.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000078",
+   "video_s": 42.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000079",
+   "video_s": 42.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000080",
+   "video_s": 42.9,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000081",
+   "video_s": 43.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000082",
+   "video_s": 44.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000083",
+   "video_s": 44.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000084",
+   "video_s": 44.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000085",
+   "video_s": 45.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000086",
+   "video_s": 45.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000087",
+   "video_s": 46.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000088",
+   "video_s": 46.9,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000089",
+   "video_s": 48.2,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000090",
+   "video_s": 49.5,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:align_no_contact"
+  },
+  {
+   "transition": "tBalanced54s0-000091",
+   "video_s": 50.0,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000092",
+   "video_s": 51.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000093",
+   "video_s": 51.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000094",
+   "video_s": 52.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000095",
+   "video_s": 52.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000096",
+   "video_s": 53.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000097",
+   "video_s": 53.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000098",
+   "video_s": 54.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000099",
+   "video_s": 54.9,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000100",
+   "video_s": 56.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000101",
+   "video_s": 56.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000102",
+   "video_s": 56.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000103",
+   "video_s": 57.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "timeout:settle_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000104",
+   "video_s": 58.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000105",
+   "video_s": 58.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000106",
+   "video_s": 59.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000107",
+   "video_s": 59.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000108",
+   "video_s": 60.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000109",
+   "video_s": 60.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000110",
+   "video_s": 61.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000111",
+   "video_s": 61.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000112",
+   "video_s": 62.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000113",
+   "video_s": 62.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000114",
+   "video_s": 63.2,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000115",
+   "video_s": 63.7,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000116",
+   "video_s": 64.1,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000117",
+   "video_s": 64.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000118",
+   "video_s": 65.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000119",
+   "video_s": 65.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000120",
+   "video_s": 66.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000121",
+   "video_s": 66.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000122",
+   "video_s": 66.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000123",
+   "video_s": 67.5,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "lost:lost_contact"
+  },
+  {
+   "transition": "tBalanced54s0-000124",
+   "video_s": 68.0,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "lost:lost_contact"
+  },
+  {
+   "transition": "tBalanced54s0-000125",
+   "video_s": 68.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000126",
+   "video_s": 68.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000127",
+   "video_s": 69.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000128",
+   "video_s": 69.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000129",
+   "video_s": 70.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000130",
+   "video_s": 70.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000131",
+   "video_s": 71.0,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000132",
+   "video_s": 71.7,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000133",
+   "video_s": 72.4,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000134",
+   "video_s": 73.0,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000135",
+   "video_s": 73.5,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000136",
+   "video_s": 74.1,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000137",
+   "video_s": 74.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000138",
+   "video_s": 75.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000139",
+   "video_s": 75.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000140",
+   "video_s": 76.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000141",
+   "video_s": 76.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000142",
+   "video_s": 77.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000143",
+   "video_s": 77.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000144",
+   "video_s": 78.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000145",
+   "video_s": 78.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000146",
+   "video_s": 79.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000147",
+   "video_s": 79.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000148",
+   "video_s": 80.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000149",
+   "video_s": 80.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000150",
+   "video_s": 81.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000151",
+   "video_s": 81.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000152",
+   "video_s": 82.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000153",
+   "video_s": 83.2,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000154",
+   "video_s": 84.8,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:align_aborted"
+  },
+  {
+   "transition": "tBalanced54s0-000155",
+   "video_s": 85.3,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:align_aborted"
+  },
+  {
+   "transition": "tBalanced54s0-000156",
+   "video_s": 85.9,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000157",
+   "video_s": 87.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000158",
+   "video_s": 88.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000159",
+   "video_s": 88.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000160",
+   "video_s": 88.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000161",
+   "video_s": 89.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000162",
+   "video_s": 90.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000163",
+   "video_s": 90.5,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tBalanced54s0-000164",
+   "video_s": 91.1,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tBalanced54s0-000165",
+   "video_s": 91.6,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tBalanced54s0-000166",
+   "video_s": 92.0,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tBalanced54s0-000167",
+   "video_s": 92.4,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tBalanced54s0-000168",
+   "video_s": 92.7,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000169",
+   "video_s": 93.4,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000170",
+   "video_s": 94.0,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000171",
+   "video_s": 94.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000172",
+   "video_s": 95.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000173",
+   "video_s": 95.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000174",
+   "video_s": 96.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000175",
+   "video_s": 96.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000176",
+   "video_s": 96.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000177",
+   "video_s": 97.2,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000178",
+   "video_s": 97.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000179",
+   "video_s": 98.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000180",
+   "video_s": 98.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000181",
+   "video_s": 99.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000182",
+   "video_s": 99.8,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000183",
+   "video_s": 100.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000184",
+   "video_s": 100.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000185",
+   "video_s": 100.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000186",
+   "video_s": 101.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000187",
+   "video_s": 101.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000188",
+   "video_s": 101.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000189",
+   "video_s": 102.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000190",
+   "video_s": 102.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000191",
+   "video_s": 103.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000192",
+   "video_s": 103.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000193",
+   "video_s": 104.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000194",
+   "video_s": 104.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000195",
+   "video_s": 105.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000196",
+   "video_s": 105.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000197",
+   "video_s": 106.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000198",
+   "video_s": 106.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000199",
+   "video_s": 107.4,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000200",
+   "video_s": 108.1,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:lift_ik:opts=7,ws=4,ik=3"
+  },
+  {
+   "transition": "tBalanced54s0-000201",
+   "video_s": 109.3,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:align_no_contact"
+  },
+  {
+   "transition": "tBalanced54s0-000202",
+   "video_s": 110.4,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:lift_ik:opts=5,ws=3,ik=2"
+  },
+  {
+   "transition": "tBalanced54s0-000203",
+   "video_s": 111.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000204",
+   "video_s": 112.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000205",
+   "video_s": 112.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000206",
+   "video_s": 112.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000207",
+   "video_s": 113.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000208",
+   "video_s": 113.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000209",
+   "video_s": 114.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000210",
+   "video_s": 114.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000211",
+   "video_s": 115.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000212",
+   "video_s": 115.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000213",
+   "video_s": 116.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000214",
+   "video_s": 116.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000215",
+   "video_s": 117.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000216",
+   "video_s": 117.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000217",
+   "video_s": 118.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000218",
+   "video_s": 118.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000219",
+   "video_s": 119.3,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000220",
+   "video_s": 119.9,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "timeout:settle_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000221",
+   "video_s": 120.6,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000222",
+   "video_s": 121.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000223",
+   "video_s": 121.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000224",
+   "video_s": 122.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000225",
+   "video_s": 122.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000226",
+   "video_s": 122.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000227",
+   "video_s": 123.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000228",
+   "video_s": 123.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000229",
+   "video_s": 124.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000230",
+   "video_s": 124.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000231",
+   "video_s": 125.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000232",
+   "video_s": 125.8,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tBalanced54s0-000233",
+   "video_s": 126.2,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tBalanced54s0-000234",
+   "video_s": 126.7,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000235",
+   "video_s": 127.2,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000236",
+   "video_s": 127.6,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000237",
+   "video_s": 128.6,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000238",
+   "video_s": 128.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000239",
+   "video_s": 129.3,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000240",
+   "video_s": 129.7,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000241",
+   "video_s": 130.0,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000242",
+   "video_s": 130.4,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000243",
+   "video_s": 130.7,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000244",
+   "video_s": 131.0,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000245",
+   "video_s": 131.3,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000246",
+   "video_s": 131.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000247",
+   "video_s": 132.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000248",
+   "video_s": 133.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000249",
+   "video_s": 133.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000250",
+   "video_s": 134.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000251",
+   "video_s": 134.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000252",
+   "video_s": 135.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000253",
+   "video_s": 135.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000254",
+   "video_s": 136.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000255",
+   "video_s": 136.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000256",
+   "video_s": 136.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000257",
+   "video_s": 137.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000258",
+   "video_s": 137.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000259",
+   "video_s": 138.2,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "lost:lost_contact"
+  },
+  {
+   "transition": "tBalanced54s0-000260",
+   "video_s": 138.8,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "lost:ws_limit"
+  },
+  {
+   "transition": "tBalanced54s0-000261",
+   "video_s": 139.4,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000262",
+   "video_s": 139.9,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000263",
+   "video_s": 140.3,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000264",
+   "video_s": 140.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000265",
+   "video_s": 141.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000266",
+   "video_s": 141.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000267",
+   "video_s": 142.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000268",
+   "video_s": 142.7,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000269",
+   "video_s": 143.3,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000270",
+   "video_s": 143.8,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000271",
+   "video_s": 146.2,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "timeout:max_ticks"
+  },
+  {
+   "transition": "tBalanced54s0-000272",
+   "video_s": 149.2,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000273",
+   "video_s": 151.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000274",
+   "video_s": 151.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000275",
+   "video_s": 152.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000276",
+   "video_s": 153.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000277",
+   "video_s": 153.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000278",
+   "video_s": 154.0,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000279",
+   "video_s": 154.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000280",
+   "video_s": 155.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000281",
+   "video_s": 155.5,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000282",
+   "video_s": 156.1,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000283",
+   "video_s": 156.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000284",
+   "video_s": 157.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000285",
+   "video_s": 157.5,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:tcp_out_of_workspace"
+  },
+  {
+   "transition": "tBalanced54s0-000286",
+   "video_s": 157.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000287",
+   "video_s": 158.5,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000288",
+   "video_s": 159.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000289",
+   "video_s": 159.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000290",
+   "video_s": 160.1,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000291",
+   "video_s": 160.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000292",
+   "video_s": 161.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000293",
+   "video_s": 161.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000294",
+   "video_s": 162.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000295",
+   "video_s": 162.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000296",
+   "video_s": 163.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000297",
+   "video_s": 163.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000298",
+   "video_s": 164.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000299",
+   "video_s": 164.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000300",
+   "video_s": 164.9,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tBalanced54s0-000301",
+   "video_s": 165.4,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tBalanced54s0-000302",
+   "video_s": 166.0,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000303",
+   "video_s": 166.8,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000304",
+   "video_s": 167.4,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000305",
+   "video_s": 168.4,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000306",
+   "video_s": 168.7,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000307",
+   "video_s": 169.1,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000308",
+   "video_s": 169.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000309",
+   "video_s": 169.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000310",
+   "video_s": 170.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000311",
+   "video_s": 170.8,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000312",
+   "video_s": 171.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000313",
+   "video_s": 171.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000314",
+   "video_s": 172.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000315",
+   "video_s": 172.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000316",
+   "video_s": 173.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000317",
+   "video_s": 173.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000318",
+   "video_s": 174.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000319",
+   "video_s": 174.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000320",
+   "video_s": 175.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000321",
+   "video_s": 175.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000322",
+   "video_s": 176.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000323",
+   "video_s": 176.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000324",
+   "video_s": 177.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000325",
+   "video_s": 177.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000326",
+   "video_s": 178.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000327",
+   "video_s": 178.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000328",
+   "video_s": 178.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000329",
+   "video_s": 179.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000330",
+   "video_s": 180.0,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000331",
+   "video_s": 180.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000332",
+   "video_s": 180.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000333",
+   "video_s": 181.3,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000334",
+   "video_s": 181.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000335",
+   "video_s": 182.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000336",
+   "video_s": 182.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000337",
+   "video_s": 183.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000338",
+   "video_s": 183.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000339",
+   "video_s": 184.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000340",
+   "video_s": 184.6,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000341",
+   "video_s": 185.5,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000342",
+   "video_s": 186.1,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000343",
+   "video_s": 187.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000344",
+   "video_s": 187.5,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000345",
+   "video_s": 188.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000346",
+   "video_s": 188.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000347",
+   "video_s": 189.1,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000348",
+   "video_s": 189.5,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000349",
+   "video_s": 190.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000350",
+   "video_s": 190.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000351",
+   "video_s": 191.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000352",
+   "video_s": 191.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000353",
+   "video_s": 192.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000354",
+   "video_s": 192.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000355",
+   "video_s": 193.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000356",
+   "video_s": 193.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000357",
+   "video_s": 193.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000358",
+   "video_s": 194.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000359",
+   "video_s": 195.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000360",
+   "video_s": 195.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000361",
+   "video_s": 196.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000362",
+   "video_s": 196.9,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "lost:lost_contact"
+  },
+  {
+   "transition": "tBalanced54s0-000363",
+   "video_s": 197.4,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "lost:lost_contact"
+  },
+  {
+   "transition": "tBalanced54s0-000364",
+   "video_s": 197.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000365",
+   "video_s": 198.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000366",
+   "video_s": 198.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000367",
+   "video_s": 199.0,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000368",
+   "video_s": 199.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000369",
+   "video_s": 199.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000370",
+   "video_s": 200.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000371",
+   "video_s": 200.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000372",
+   "video_s": 201.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000373",
+   "video_s": 201.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000374",
+   "video_s": 202.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000375",
+   "video_s": 202.5,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000376",
+   "video_s": 203.3,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000377",
+   "video_s": 204.0,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000378",
+   "video_s": 205.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000379",
+   "video_s": 205.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000380",
+   "video_s": 206.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000381",
+   "video_s": 207.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000382",
+   "video_s": 207.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000383",
+   "video_s": 208.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000384",
+   "video_s": 208.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000385",
+   "video_s": 209.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000386",
+   "video_s": 209.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000387",
+   "video_s": 210.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000388",
+   "video_s": 210.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000389",
+   "video_s": 211.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000390",
+   "video_s": 211.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000391",
+   "video_s": 212.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000392",
+   "video_s": 212.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000393",
+   "video_s": 213.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000394",
+   "video_s": 214.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000395",
+   "video_s": 214.7,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tBalanced54s0-000396",
+   "video_s": 215.1,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tBalanced54s0-000397",
+   "video_s": 215.5,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tBalanced54s0-000398",
+   "video_s": 216.1,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tBalanced54s0-000399",
+   "video_s": 216.5,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000400",
+   "video_s": 217.0,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000401",
+   "video_s": 217.5,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000402",
+   "video_s": 218.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000403",
+   "video_s": 218.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000404",
+   "video_s": 218.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000405",
+   "video_s": 219.3,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000406",
+   "video_s": 221.6,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:align_aborted"
+  },
+  {
+   "transition": "tBalanced54s0-000407",
+   "video_s": 222.1,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:align_aborted"
+  },
+  {
+   "transition": "tBalanced54s0-000408",
+   "video_s": 222.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000409",
+   "video_s": 223.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000410",
+   "video_s": 223.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000411",
+   "video_s": 224.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000412",
+   "video_s": 224.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000413",
+   "video_s": 225.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000414",
+   "video_s": 225.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000415",
+   "video_s": 226.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000416",
+   "video_s": 226.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000417",
+   "video_s": 226.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000418",
+   "video_s": 227.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000419",
+   "video_s": 227.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000420",
+   "video_s": 228.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000421",
+   "video_s": 228.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000422",
+   "video_s": 228.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000423",
+   "video_s": 229.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000424",
+   "video_s": 229.9,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000425",
+   "video_s": 230.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000426",
+   "video_s": 230.9,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000427",
+   "video_s": 231.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000428",
+   "video_s": 231.8,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000429",
+   "video_s": 232.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000430",
+   "video_s": 232.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000431",
+   "video_s": 233.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000432",
+   "video_s": 233.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000433",
+   "video_s": 234.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000434",
+   "video_s": 234.5,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000435",
+   "video_s": 235.0,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000436",
+   "video_s": 235.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000437",
+   "video_s": 236.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000438",
+   "video_s": 236.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000439",
+   "video_s": 237.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000440",
+   "video_s": 237.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000441",
+   "video_s": 238.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000442",
+   "video_s": 239.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000443",
+   "video_s": 239.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000444",
+   "video_s": 240.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000445",
+   "video_s": 240.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000446",
+   "video_s": 241.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000447",
+   "video_s": 241.5,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000448",
+   "video_s": 242.3,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000449",
+   "video_s": 242.8,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000450",
+   "video_s": 243.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000451",
+   "video_s": 243.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000452",
+   "video_s": 244.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000453",
+   "video_s": 244.9,
+   "route": null,
+   "stage": null,
+   "outcome": "timeout:settle_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000454",
+   "video_s": 245.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000455",
+   "video_s": 246.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000456",
+   "video_s": 246.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000457",
+   "video_s": 247.1,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:align_no_contact"
+  },
+  {
+   "transition": "tBalanced54s0-000458",
+   "video_s": 248.0,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:after_align:lift_ik:opts=3,ws=1,ik=2"
+  },
+  {
+   "transition": "tBalanced54s0-000459",
+   "video_s": 249.3,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:align_no_pose"
+  },
+  {
+   "transition": "tBalanced54s0-000460",
+   "video_s": 250.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000461",
+   "video_s": 250.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000462",
+   "video_s": 251.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000463",
+   "video_s": 251.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000464",
+   "video_s": 252.2,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000465",
+   "video_s": 252.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000466",
+   "video_s": 253.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000467",
+   "video_s": 253.6,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000468",
+   "video_s": 254.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000469",
+   "video_s": 254.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000470",
+   "video_s": 254.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000471",
+   "video_s": 255.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000472",
+   "video_s": 255.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000473",
+   "video_s": 256.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000474",
+   "video_s": 256.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000475",
+   "video_s": 257.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000476",
+   "video_s": 258.0,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000477",
+   "video_s": 258.5,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000478",
+   "video_s": 259.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000479",
+   "video_s": 259.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000480",
+   "video_s": 260.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000481",
+   "video_s": 260.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000482",
+   "video_s": 261.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000483",
+   "video_s": 261.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000484",
+   "video_s": 261.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000485",
+   "video_s": 262.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000486",
+   "video_s": 262.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000487",
+   "video_s": 263.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000488",
+   "video_s": 263.4,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000489",
+   "video_s": 263.9,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000490",
+   "video_s": 264.8,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000491",
+   "video_s": 265.6,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000492",
+   "video_s": 266.0,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000493",
+   "video_s": 266.3,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000494",
+   "video_s": 266.6,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000495",
+   "video_s": 266.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000496",
+   "video_s": 267.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000497",
+   "video_s": 268.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000498",
+   "video_s": 268.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000499",
+   "video_s": 269.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000500",
+   "video_s": 270.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000501",
+   "video_s": 270.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000502",
+   "video_s": 271.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000503",
+   "video_s": 271.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000504",
+   "video_s": 272.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000505",
+   "video_s": 272.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000506",
+   "video_s": 273.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000507",
+   "video_s": 273.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000508",
+   "video_s": 274.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000509",
+   "video_s": 274.6,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000510",
+   "video_s": 275.4,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000511",
+   "video_s": 276.1,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000512",
+   "video_s": 276.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000513",
+   "video_s": 277.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000514",
+   "video_s": 277.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000515",
+   "video_s": 278.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000516",
+   "video_s": 278.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000517",
+   "video_s": 279.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000518",
+   "video_s": 279.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000519",
+   "video_s": 280.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000520",
+   "video_s": 280.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000521",
+   "video_s": 281.2,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tBalanced54s0-000522",
+   "video_s": 281.7,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seated"
+  },
+  {
+   "transition": "tBalanced54s0-000523",
+   "video_s": 282.2,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000524",
+   "video_s": 282.9,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000525",
+   "video_s": 283.5,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "safety:tcp_out_of_workspace"
+  },
+  {
+   "transition": "tBalanced54s0-000526",
+   "video_s": 284.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000527",
+   "video_s": 284.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000528",
+   "video_s": 285.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000529",
+   "video_s": 285.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000530",
+   "video_s": 285.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000531",
+   "video_s": 286.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000532",
+   "video_s": 287.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000533",
+   "video_s": 287.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000534",
+   "video_s": 288.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000535",
+   "video_s": 288.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000536",
+   "video_s": 289.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000537",
+   "video_s": 289.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000538",
+   "video_s": 289.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000539",
+   "video_s": 290.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000540",
+   "video_s": 290.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000541",
+   "video_s": 291.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000542",
+   "video_s": 291.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000543",
+   "video_s": 292.2,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:align_no_pose"
+  },
+  {
+   "transition": "tBalanced54s0-000544",
+   "video_s": 292.7,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:align_no_pose"
+  },
+  {
+   "transition": "tBalanced54s0-000545",
+   "video_s": 293.3,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:align_no_pose"
+  },
+  {
+   "transition": "tBalanced54s0-000546",
+   "video_s": 293.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000547",
+   "video_s": 294.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000548",
+   "video_s": 294.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000549",
+   "video_s": 295.3,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000550",
+   "video_s": 295.8,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000551",
+   "video_s": 296.3,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000552",
+   "video_s": 296.8,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000553",
+   "video_s": 297.3,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000554",
+   "video_s": 298.4,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000555",
+   "video_s": 299.0,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000556",
+   "video_s": 299.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000557",
+   "video_s": 300.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000558",
+   "video_s": 300.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000559",
+   "video_s": 300.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000560",
+   "video_s": 301.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000561",
+   "video_s": 301.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000562",
+   "video_s": 302.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000563",
+   "video_s": 302.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000564",
+   "video_s": 303.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000565",
+   "video_s": 303.6,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000566",
+   "video_s": 305.1,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:edge_risk"
+  },
+  {
+   "transition": "tBalanced54s0-000567",
+   "video_s": 306.0,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:edge_risk"
+  },
+  {
+   "transition": "tBalanced54s0-000568",
+   "video_s": 307.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000569",
+   "video_s": 307.6,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000570",
+   "video_s": 308.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000571",
+   "video_s": 308.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000572",
+   "video_s": 309.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000573",
+   "video_s": 309.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000574",
+   "video_s": 310.0,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000575",
+   "video_s": 310.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000576",
+   "video_s": 310.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000577",
+   "video_s": 311.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000578",
+   "video_s": 311.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000579",
+   "video_s": 311.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000580",
+   "video_s": 312.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000581",
+   "video_s": 312.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000582",
+   "video_s": 313.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000583",
+   "video_s": 313.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000584",
+   "video_s": 314.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000585",
+   "video_s": 314.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000586",
+   "video_s": 314.9,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000587",
+   "video_s": 315.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000588",
+   "video_s": 315.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000589",
+   "video_s": 316.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000590",
+   "video_s": 316.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000591",
+   "video_s": 317.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000592",
+   "video_s": 317.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000593",
+   "video_s": 318.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000594",
+   "video_s": 318.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000595",
+   "video_s": 319.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000596",
+   "video_s": 319.6,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000597",
+   "video_s": 320.1,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000598",
+   "video_s": 320.6,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000599",
+   "video_s": 321.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000600",
+   "video_s": 321.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000601",
+   "video_s": 322.0,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000602",
+   "video_s": 322.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:tcp_out_of_workspace"
+  },
+  {
+   "transition": "tBalanced54s0-000603",
+   "video_s": 323.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000604",
+   "video_s": 323.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:tcp_out_of_workspace"
+  },
+  {
+   "transition": "tBalanced54s0-000605",
+   "video_s": 324.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000606",
+   "video_s": 324.5,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000607",
+   "video_s": 325.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000608",
+   "video_s": 325.4,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000609",
+   "video_s": 326.0,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000610",
+   "video_s": 326.5,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000611",
+   "video_s": 326.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000612",
+   "video_s": 327.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000613",
+   "video_s": 327.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000614",
+   "video_s": 328.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000615",
+   "video_s": 328.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000616",
+   "video_s": 329.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000617",
+   "video_s": 329.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000618",
+   "video_s": 330.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000619",
+   "video_s": 331.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000620",
+   "video_s": 331.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000621",
+   "video_s": 331.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000622",
+   "video_s": 332.3,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000623",
+   "video_s": 333.3,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000624",
+   "video_s": 334.1,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000625",
+   "video_s": 335.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000626",
+   "video_s": 335.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000627",
+   "video_s": 336.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000628",
+   "video_s": 336.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000629",
+   "video_s": 336.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000630",
+   "video_s": 337.4,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000631",
+   "video_s": 337.7,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000632",
+   "video_s": 338.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000633",
+   "video_s": 338.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000634",
+   "video_s": 339.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000635",
+   "video_s": 339.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000636",
+   "video_s": 340.1,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:align_no_pose"
+  },
+  {
+   "transition": "tBalanced54s0-000637",
+   "video_s": 340.5,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:align_no_contact"
+  },
+  {
+   "transition": "tBalanced54s0-000638",
+   "video_s": 341.2,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:align_no_pose"
+  },
+  {
+   "transition": "tBalanced54s0-000639",
+   "video_s": 341.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000640",
+   "video_s": 342.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000641",
+   "video_s": 342.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000642",
+   "video_s": 343.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000643",
+   "video_s": 343.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000644",
+   "video_s": 344.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000645",
+   "video_s": 344.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000646",
+   "video_s": 345.2,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000647",
+   "video_s": 345.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000648",
+   "video_s": 346.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000649",
+   "video_s": 346.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000650",
+   "video_s": 346.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000651",
+   "video_s": 347.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000652",
+   "video_s": 347.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000653",
+   "video_s": 347.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000654",
+   "video_s": 348.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000655",
+   "video_s": 349.0,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000656",
+   "video_s": 349.3,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000657",
+   "video_s": 349.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000658",
+   "video_s": 350.1,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000659",
+   "video_s": 351.0,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000660",
+   "video_s": 351.8,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000661",
+   "video_s": 352.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000662",
+   "video_s": 353.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000663",
+   "video_s": 353.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000664",
+   "video_s": 354.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000665",
+   "video_s": 354.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000666",
+   "video_s": 355.3,
+   "route": null,
+   "stage": null,
+   "outcome": "timeout:settle_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000667",
+   "video_s": 356.0,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000668",
+   "video_s": 356.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000669",
+   "video_s": 356.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000670",
+   "video_s": 357.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000671",
+   "video_s": 357.9,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "safety:tcp_out_of_workspace"
+  },
+  {
+   "transition": "tBalanced54s0-000672",
+   "video_s": 358.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000673",
+   "video_s": 358.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000674",
+   "video_s": 359.2,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000675",
+   "video_s": 359.7,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000676",
+   "video_s": 360.1,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000677",
+   "video_s": 360.5,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000678",
+   "video_s": 360.9,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tBalanced54s0-000679",
+   "video_s": 361.5,
+   "route": "fixture",
+   "stage": 1,
+   "outcome": "handoff:seat_no_support"
+  },
+  {
+   "transition": "tBalanced54s0-000680",
+   "video_s": 362.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000681",
+   "video_s": 362.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000682",
+   "video_s": 362.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000683",
+   "video_s": 363.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000684",
+   "video_s": 363.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000685",
+   "video_s": 364.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000686",
+   "video_s": 364.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000687",
+   "video_s": 364.8,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000688",
+   "video_s": 365.3,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000689",
+   "video_s": 365.9,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000690",
+   "video_s": 366.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000691",
+   "video_s": 367.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000692",
+   "video_s": 367.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000693",
+   "video_s": 368.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000694",
+   "video_s": 368.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000695",
+   "video_s": 369.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000696",
+   "video_s": 369.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000697",
+   "video_s": 370.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000698",
+   "video_s": 370.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000699",
+   "video_s": 371.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000700",
+   "video_s": 371.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000701",
+   "video_s": 372.1,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000702",
+   "video_s": 374.7,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000703",
+   "video_s": 376.0,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:after_align:lift_ik:opts=7,ws=3,ik=4"
+  },
+  {
+   "transition": "tBalanced54s0-000704",
+   "video_s": 376.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000705",
+   "video_s": 377.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000706",
+   "video_s": 377.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000707",
+   "video_s": 378.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000708",
+   "video_s": 379.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000709",
+   "video_s": 379.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000710",
+   "video_s": 380.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000711",
+   "video_s": 380.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000712",
+   "video_s": 381.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000713",
+   "video_s": 381.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000714",
+   "video_s": 382.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000715",
+   "video_s": 382.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000716",
+   "video_s": 383.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000717",
+   "video_s": 384.1,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000718",
+   "video_s": 384.8,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000719",
+   "video_s": 385.6,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000720",
+   "video_s": 386.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000721",
+   "video_s": 386.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000722",
+   "video_s": 387.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000723",
+   "video_s": 387.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000724",
+   "video_s": 388.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000725",
+   "video_s": 388.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000726",
+   "video_s": 389.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000727",
+   "video_s": 389.6,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000728",
+   "video_s": 390.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000729",
+   "video_s": 390.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000730",
+   "video_s": 391.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000731",
+   "video_s": 391.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000732",
+   "video_s": 392.1,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000733",
+   "video_s": 392.5,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000734",
+   "video_s": 393.0,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000735",
+   "video_s": 393.4,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000736",
+   "video_s": 393.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000737",
+   "video_s": 394.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000738",
+   "video_s": 395.0,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000739",
+   "video_s": 395.6,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000740",
+   "video_s": 396.0,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000741",
+   "video_s": 396.5,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000742",
+   "video_s": 397.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000743",
+   "video_s": 397.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000744",
+   "video_s": 397.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000745",
+   "video_s": 398.2,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000746",
+   "video_s": 398.6,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000747",
+   "video_s": 399.1,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000748",
+   "video_s": 399.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000749",
+   "video_s": 400.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000750",
+   "video_s": 400.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000751",
+   "video_s": 401.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000752",
+   "video_s": 401.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000753",
+   "video_s": 402.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000754",
+   "video_s": 402.4,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000755",
+   "video_s": 402.9,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000756",
+   "video_s": 403.4,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000757",
+   "video_s": 403.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000758",
+   "video_s": 404.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000759",
+   "video_s": 404.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000760",
+   "video_s": 405.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000761",
+   "video_s": 405.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000762",
+   "video_s": 406.1,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000763",
+   "video_s": 406.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000764",
+   "video_s": 407.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000765",
+   "video_s": 407.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000766",
+   "video_s": 408.0,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000767",
+   "video_s": 408.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000768",
+   "video_s": 409.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000769",
+   "video_s": 410.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000770",
+   "video_s": 410.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000771",
+   "video_s": 411.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000772",
+   "video_s": 412.1,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000773",
+   "video_s": 412.6,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000774",
+   "video_s": 413.2,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000775",
+   "video_s": 413.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000776",
+   "video_s": 414.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000777",
+   "video_s": 414.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000778",
+   "video_s": 415.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000779",
+   "video_s": 415.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000780",
+   "video_s": 415.7,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000781",
+   "video_s": 417.5,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:push_no_contact"
+  },
+  {
+   "transition": "tBalanced54s0-000782",
+   "video_s": 418.9,
+   "route": "edge",
+   "stage": 2,
+   "outcome": "aborted:push_no_contact"
+  },
+  {
+   "transition": "tBalanced54s0-000783",
+   "video_s": 420.6,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000784",
+   "video_s": 421.1,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000785",
+   "video_s": 421.5,
+   "route": null,
+   "stage": null,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000786",
+   "video_s": 422.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000787",
+   "video_s": 422.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000788",
+   "video_s": 423.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000789",
+   "video_s": 423.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000790",
+   "video_s": 424.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000791",
+   "video_s": 424.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000792",
+   "video_s": 425.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000793",
+   "video_s": 425.5,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000794",
+   "video_s": 426.0,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000795",
+   "video_s": 426.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000796",
+   "video_s": 427.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000797",
+   "video_s": 427.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000798",
+   "video_s": 428.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000799",
+   "video_s": 428.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000800",
+   "video_s": 429.4,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000801",
+   "video_s": 430.1,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000802",
+   "video_s": 430.8,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000803",
+   "video_s": 431.6,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000804",
+   "video_s": 432.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000805",
+   "video_s": 432.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000806",
+   "video_s": 433.0,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000807",
+   "video_s": 433.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000808",
+   "video_s": 434.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000809",
+   "video_s": 434.5,
+   "route": null,
+   "stage": null,
+   "outcome": "aborted:nav_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000810",
+   "video_s": 435.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000811",
+   "video_s": 435.5,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000812",
+   "video_s": 435.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000813",
+   "video_s": 436.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000814",
+   "video_s": 436.8,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000815",
+   "video_s": 437.3,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000816",
+   "video_s": 437.7,
+   "route": "table",
+   "stage": 1,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000817",
+   "video_s": 438.3,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000818",
+   "video_s": 439.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000819",
+   "video_s": 439.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000820",
+   "video_s": 440.6,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "safety:cube_lost"
+  },
+  {
+   "transition": "tBalanced54s0-000821",
+   "video_s": 441.1,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "safety:tcp_out_of_workspace"
+  },
+  {
+   "transition": "tBalanced54s0-000822",
+   "video_s": 441.5,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000823",
+   "video_s": 442.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000824",
+   "video_s": 442.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000825",
+   "video_s": 443.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000826",
+   "video_s": 443.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000827",
+   "video_s": 444.0,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000828",
+   "video_s": 444.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000829",
+   "video_s": 445.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000830",
+   "video_s": 445.6,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000831",
+   "video_s": 446.1,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000832",
+   "video_s": 446.7,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000833",
+   "video_s": 447.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000834",
+   "video_s": 447.7,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000835",
+   "video_s": 448.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000836",
+   "video_s": 448.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000837",
+   "video_s": 449.1,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000838",
+   "video_s": 449.6,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000839",
+   "video_s": 450.1,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000840",
+   "video_s": 450.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000841",
+   "video_s": 451.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000842",
+   "video_s": 451.7,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000843",
+   "video_s": 452.7,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000844",
+   "video_s": 453.7,
+   "route": "fixture",
+   "stage": 2,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000845",
+   "video_s": 454.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000846",
+   "video_s": 455.2,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000847",
+   "video_s": 455.6,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000848",
+   "video_s": 455.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000849",
+   "video_s": 456.3,
+   "route": null,
+   "stage": null,
+   "outcome": "no_contact:acq_timeout"
+  },
+  {
+   "transition": "tBalanced54s0-000850",
+   "video_s": 456.8,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000851",
+   "video_s": 457.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000852",
+   "video_s": 458.5,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000853",
+   "video_s": 458.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000854",
+   "video_s": 459.4,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000855",
+   "video_s": 459.9,
+   "route": "table",
+   "stage": 1,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000856",
+   "video_s": 460.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000857",
+   "video_s": 460.9,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  },
+  {
+   "transition": "tBalanced54s0-000858",
+   "video_s": 461.4,
+   "route": null,
+   "stage": null,
+   "outcome": "released_settled:settled"
+  }
+ ],
+ "frames": 13856,
+ "seconds": 461.8666666666667,
+ "wall_s": 274.5813887119293
+}

@@ -1,0 +1,44 @@
+{
+ "runs": [
+  {
+   "run": "results/phase_5_2/runs/confirm/U52_s0",
+   "arm": "U52",
+   "seed": 0,
+   "transitions": 692,
+   "executed_ticks": 40234,
+   "orient_cells": 61,
+   "face_changes": 49
+  },
+  {
+   "run": "results/phase_5_2/runs/confirm/Ours52_s0",
+   "arm": "Ours52",
+   "seed": 0,
+   "transitions": 702,
+   "executed_ticks": 38139,
+   "orient_cells": 72,
+   "face_changes": 88
+  },
+  {
+   "run": "results/phase_5_3/runs/confirm/V9c_s0",
+   "arm": "V9c",
+   "seed": 0,
+   "transitions": 593,
+   "executed_ticks": 38326,
+   "orient_cells": 87,
+   "face_changes": 121
+  },
+  {
+   "run": "results/phase_5_3/runs/confirm/V10u_s0",
+   "arm": "V10u",
+   "seed": 0,
+   "transitions": 674,
+   "executed_ticks": 38179,
+   "orient_cells": 67,
+   "face_changes": 246
+  }
+ ],
+ "speed": 16.0,
+ "frames": 7556,
+ "seconds": 251.86666666666667,
+ "sync": "executed discovery ticks (verification repeats excluded)"
+}

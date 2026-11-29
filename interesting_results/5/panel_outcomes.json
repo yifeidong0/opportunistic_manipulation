@@ -1,0 +1,1254 @@
+{
+ "random": {
+  "n": 16,
+  "success": 0,
+  "lost": 2,
+  "same_as_ref": 16,
+  "ref_known": 16,
+  "roots": [
+   {
+    "root": 0,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 83.44614593961526,
+     "rot": 47.49567064140602,
+     "pos_cm": 17.975237649104624
+    },
+    "decisions": 6,
+    "ticks": 93,
+    "ref_success": false,
+    "ref_final": {
+     "J": 83.44614593961526,
+     "rot": 47.49567064140602,
+     "pos_cm": 17.975237649104624
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 1,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 58.87579712524027,
+     "rot": 23.917376893857202,
+     "pos_cm": 17.479210115691533
+    },
+    "decisions": 6,
+    "ticks": 150,
+    "ref_success": false,
+    "ref_final": {
+     "J": 58.87579712524027,
+     "rot": 23.917376893857202,
+     "pos_cm": 17.479210115691533
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 2,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 53.23812143720063,
+     "rot": 4.020455576031547,
+     "pos_cm": 24.608832930584544
+    },
+    "decisions": 6,
+    "ticks": 163,
+    "ref_success": false,
+    "ref_final": {
+     "J": 53.23812143720063,
+     "rot": 4.020455576031547,
+     "pos_cm": 24.608832930584544
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 3,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 65.32923837054065,
+     "rot": 61.32448570448859,
+     "pos_cm": 2.0023763330260325
+    },
+    "decisions": 6,
+    "ticks": 254,
+    "ref_success": false,
+    "ref_final": {
+     "J": 65.32923837054065,
+     "rot": 61.32448570448859,
+     "pos_cm": 2.0023763330260325
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 4,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 38.12472598128535,
+     "rot": 24.837069720976285,
+     "pos_cm": 6.643828130154534
+    },
+    "decisions": 6,
+    "ticks": 257,
+    "ref_success": false,
+    "ref_final": {
+     "J": 38.12472598128535,
+     "rot": 24.837069720976285,
+     "pos_cm": 6.643828130154534
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 5,
+    "success": false,
+    "lost": true,
+    "final": {
+     "J": 180.0,
+     "rot": null,
+     "pos_cm": null
+    },
+    "decisions": 2,
+    "ticks": 66,
+    "ref_success": false,
+    "ref_final": {
+     "J": 180.0,
+     "rot": null,
+     "pos_cm": null
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 6,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 41.839864898036765,
+     "rot": 8.386939726944377,
+     "pos_cm": 16.726462585546194
+    },
+    "decisions": 6,
+    "ticks": 206,
+    "ref_success": false,
+    "ref_final": {
+     "J": 41.839864898036765,
+     "rot": 8.386939726944377,
+     "pos_cm": 16.726462585546194
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 7,
+    "success": false,
+    "lost": true,
+    "final": {
+     "J": 180.0,
+     "rot": null,
+     "pos_cm": null
+    },
+    "decisions": 4,
+    "ticks": 145,
+    "ref_success": false,
+    "ref_final": {
+     "J": 180.0,
+     "rot": null,
+     "pos_cm": null
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 8,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 59.05305268984739,
+     "rot": 46.03353628500454,
+     "pos_cm": 6.509758202421427
+    },
+    "decisions": 6,
+    "ticks": 219,
+    "ref_success": false,
+    "ref_final": {
+     "J": 59.05305268984739,
+     "rot": 46.03353628500454,
+     "pos_cm": 6.509758202421427
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 9,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 128.4611971827083,
+     "rot": 117.39515902349818,
+     "pos_cm": 5.533019079605063
+    },
+    "decisions": 6,
+    "ticks": 143,
+    "ref_success": false,
+    "ref_final": {
+     "J": 128.4611971827083,
+     "rot": 117.39515902349818,
+     "pos_cm": 5.533019079605063
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 10,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 79.21149320043655,
+     "rot": 72.65511595137261,
+     "pos_cm": 3.27818862453197
+    },
+    "decisions": 6,
+    "ticks": 232,
+    "ref_success": false,
+    "ref_final": {
+     "J": 79.21149320043655,
+     "rot": 72.65511595137261,
+     "pos_cm": 3.27818862453197
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 11,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 93.87712001425177,
+     "rot": 70.69559304493838,
+     "pos_cm": 11.590763484656698
+    },
+    "decisions": 6,
+    "ticks": 243,
+    "ref_success": false,
+    "ref_final": {
+     "J": 93.87712001425177,
+     "rot": 70.69559304493838,
+     "pos_cm": 11.590763484656698
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 12,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 17.553074951155494,
+     "rot": 4.1615726273402975,
+     "pos_cm": 6.695751161907598
+    },
+    "decisions": 6,
+    "ticks": 207,
+    "ref_success": false,
+    "ref_final": {
+     "J": 17.553074951155494,
+     "rot": 4.1615726273402975,
+     "pos_cm": 6.695751161907598
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 13,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 105.74431992665727,
+     "rot": 43.90870320061568,
+     "pos_cm": 30.917808363020793
+    },
+    "decisions": 6,
+    "ticks": 202,
+    "ref_success": false,
+    "ref_final": {
+     "J": 105.74431992665727,
+     "rot": 43.90870320061568,
+     "pos_cm": 30.917808363020793
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 14,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 25.323621308261053,
+     "rot": 6.9274520348399315,
+     "pos_cm": 9.198084636710561
+    },
+    "decisions": 6,
+    "ticks": 221,
+    "ref_success": false,
+    "ref_final": {
+     "J": 25.323621308261053,
+     "rot": 6.9274520348399315,
+     "pos_cm": 9.198084636710561
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 15,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 63.32884057311777,
+     "rot": 57.549108054782835,
+     "pos_cm": 2.889866259167471
+    },
+    "decisions": 6,
+    "ticks": 127,
+    "ref_success": false,
+    "ref_final": {
+     "J": 63.32884057311777,
+     "rot": 57.549108054782835,
+     "pos_cm": 2.889866259167471
+    },
+    "same_as_ref": true
+   }
+  ]
+ },
+ "ens5": {
+  "n": 16,
+  "success": 0,
+  "lost": 1,
+  "same_as_ref": 16,
+  "ref_known": 16,
+  "roots": [
+   {
+    "root": 0,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 48.35822754746928,
+     "rot": 15.08897230355447,
+     "pos_cm": 16.634627621957407
+    },
+    "decisions": 6,
+    "ticks": 227,
+    "ref_success": false,
+    "ref_final": {
+     "J": 48.35822754746928,
+     "rot": 15.08897230355447,
+     "pos_cm": 16.634627621957407
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 1,
+    "success": false,
+    "lost": true,
+    "final": {
+     "J": 180.0,
+     "rot": null,
+     "pos_cm": null
+    },
+    "decisions": 5,
+    "ticks": 179,
+    "ref_success": false,
+    "ref_final": {
+     "J": 180.0,
+     "rot": null,
+     "pos_cm": null
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 2,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 26.61326657919877,
+     "rot": 14.5466594056405,
+     "pos_cm": 6.033303586779134
+    },
+    "decisions": 6,
+    "ticks": 225,
+    "ref_success": false,
+    "ref_final": {
+     "J": 26.61326657919877,
+     "rot": 14.5466594056405,
+     "pos_cm": 6.033303586779134
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 3,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 13.217345324313463,
+     "rot": 11.749442894702478,
+     "pos_cm": 0.7339512148054924
+    },
+    "decisions": 6,
+    "ticks": 116,
+    "ref_success": false,
+    "ref_final": {
+     "J": 13.217345324313463,
+     "rot": 11.749442894702478,
+     "pos_cm": 0.7339512148054924
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 4,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 31.049301671222054,
+     "rot": 20.041912058166123,
+     "pos_cm": 5.503694806527966
+    },
+    "decisions": 6,
+    "ticks": 51,
+    "ref_success": false,
+    "ref_final": {
+     "J": 31.049301671222054,
+     "rot": 20.041912058166123,
+     "pos_cm": 5.503694806527966
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 5,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 30.02802756267809,
+     "rot": 15.238703948492844,
+     "pos_cm": 7.394661807092623
+    },
+    "decisions": 6,
+    "ticks": 214,
+    "ref_success": false,
+    "ref_final": {
+     "J": 30.02802756267809,
+     "rot": 15.238703948492844,
+     "pos_cm": 7.394661807092623
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 6,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 57.17739552298423,
+     "rot": 17.815540935179772,
+     "pos_cm": 19.68092729390223
+    },
+    "decisions": 6,
+    "ticks": 157,
+    "ref_success": false,
+    "ref_final": {
+     "J": 57.17739552298423,
+     "rot": 17.815540935179772,
+     "pos_cm": 19.68092729390223
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 7,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 56.1258621374474,
+     "rot": 8.168168241139163,
+     "pos_cm": 23.978846948154118
+    },
+    "decisions": 6,
+    "ticks": 224,
+    "ref_success": false,
+    "ref_final": {
+     "J": 56.1258621374474,
+     "rot": 8.168168241139163,
+     "pos_cm": 23.978846948154118
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 8,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 126.83418768077324,
+     "rot": 80.84460066396132,
+     "pos_cm": 22.994793508405962
+    },
+    "decisions": 6,
+    "ticks": 251,
+    "ref_success": false,
+    "ref_final": {
+     "J": 126.83418768077324,
+     "rot": 80.84460066396132,
+     "pos_cm": 22.994793508405962
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 9,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 51.61326684118596,
+     "rot": 44.38017023866425,
+     "pos_cm": 3.6165483012608544
+    },
+    "decisions": 6,
+    "ticks": 205,
+    "ref_success": false,
+    "ref_final": {
+     "J": 51.61326684118596,
+     "rot": 44.38017023866425,
+     "pos_cm": 3.6165483012608544
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 10,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 51.52738619758924,
+     "rot": 47.7524452691358,
+     "pos_cm": 1.8874704642267215
+    },
+    "decisions": 6,
+    "ticks": 234,
+    "ref_success": false,
+    "ref_final": {
+     "J": 51.52738619758924,
+     "rot": 47.7524452691358,
+     "pos_cm": 1.8874704642267215
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 11,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 17.881971094325735,
+     "rot": 5.272871828468743,
+     "pos_cm": 6.304549632928495
+    },
+    "decisions": 6,
+    "ticks": 190,
+    "ref_success": false,
+    "ref_final": {
+     "J": 17.881971094325735,
+     "rot": 5.272871828468743,
+     "pos_cm": 6.304549632928495
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 12,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 13.378854276962937,
+     "rot": 5.466892967632405,
+     "pos_cm": 3.9559806546652663
+    },
+    "decisions": 6,
+    "ticks": 228,
+    "ref_success": false,
+    "ref_final": {
+     "J": 13.378854276962937,
+     "rot": 5.466892967632405,
+     "pos_cm": 3.9559806546652663
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 13,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 146.69539770155677,
+     "rot": 95.65887227185422,
+     "pos_cm": 25.518262714851275
+    },
+    "decisions": 6,
+    "ticks": 200,
+    "ref_success": false,
+    "ref_final": {
+     "J": 146.69539770155677,
+     "rot": 95.65887227185422,
+     "pos_cm": 25.518262714851275
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 14,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 36.05936009958794,
+     "rot": 27.311317192230316,
+     "pos_cm": 4.374021453678812
+    },
+    "decisions": 6,
+    "ticks": 171,
+    "ref_success": false,
+    "ref_final": {
+     "J": 36.05936009958794,
+     "rot": 27.311317192230316,
+     "pos_cm": 4.374021453678812
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 15,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 35.518335551533674,
+     "rot": 22.136440357309763,
+     "pos_cm": 6.690947597111957
+    },
+    "decisions": 6,
+    "ticks": 221,
+    "ref_success": false,
+    "ref_final": {
+     "J": 35.518335551533674,
+     "rot": 22.136440357309763,
+     "pos_cm": 6.690947597111957
+    },
+    "same_as_ref": true
+   }
+  ]
+ },
+ "dit5": {
+  "n": 16,
+  "success": 3,
+  "lost": 0,
+  "same_as_ref": 8,
+  "ref_known": 16,
+  "roots": [
+   {
+    "root": 0,
+    "success": true,
+    "lost": false,
+    "final": {
+     "J": 7.774552772194398,
+     "rot": 5.890954379185488,
+     "pos_cm": 0.9417991965044549
+    },
+    "decisions": 4,
+    "ticks": 156,
+    "ref_success": true,
+    "ref_final": {
+     "J": 7.774552772194398,
+     "rot": 5.890954379185488,
+     "pos_cm": 0.9417991965044549
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 1,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 69.77974120917699,
+     "rot": 52.81904203915079,
+     "pos_cm": 8.4803495850131
+    },
+    "decisions": 6,
+    "ticks": 193,
+    "ref_success": false,
+    "ref_final": {
+     "J": 69.77974120917699,
+     "rot": 52.81904203915079,
+     "pos_cm": 8.4803495850131
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 2,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 30.26793566085434,
+     "rot": 5.354859596664039,
+     "pos_cm": 12.456538032095152
+    },
+    "decisions": 6,
+    "ticks": 191,
+    "ref_success": false,
+    "ref_final": {
+     "J": 180.0,
+     "rot": null,
+     "pos_cm": null
+    },
+    "same_as_ref": false
+   },
+   {
+    "root": 3,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 18.419191864667454,
+     "rot": 3.175229326607176,
+     "pos_cm": 7.621981269030139
+    },
+    "decisions": 6,
+    "ticks": 263,
+    "ref_success": false,
+    "ref_final": {
+     "J": 31.361371635720708,
+     "rot": 14.030289703740776,
+     "pos_cm": 8.665540965989967
+    },
+    "same_as_ref": false
+   },
+   {
+    "root": 4,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 31.049301671222054,
+     "rot": 20.041912058166123,
+     "pos_cm": 5.503694806527966
+    },
+    "decisions": 6,
+    "ticks": 51,
+    "ref_success": false,
+    "ref_final": {
+     "J": 31.049301671222054,
+     "rot": 20.041912058166123,
+     "pos_cm": 5.503694806527966
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 5,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 22.827434516844978,
+     "rot": 10.25146863067762,
+     "pos_cm": 6.287982943083679
+    },
+    "decisions": 6,
+    "ticks": 191,
+    "ref_success": false,
+    "ref_final": {
+     "J": 33.52272423003568,
+     "rot": 11.100884834251366,
+     "pos_cm": 11.210919697892157
+    },
+    "same_as_ref": false
+   },
+   {
+    "root": 6,
+    "success": true,
+    "lost": false,
+    "final": {
+     "J": 6.040301113771715,
+     "rot": 3.337433598630444,
+     "pos_cm": 1.3514337575706352
+    },
+    "decisions": 3,
+    "ticks": 106,
+    "ref_success": true,
+    "ref_final": {
+     "J": 6.040301113771715,
+     "rot": 3.337433598630444,
+     "pos_cm": 1.3514337575706352
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 7,
+    "success": true,
+    "lost": false,
+    "final": {
+     "J": 6.425721348039323,
+     "rot": 3.6579384014391882,
+     "pos_cm": 1.3838914733000673
+    },
+    "decisions": 4,
+    "ticks": 164,
+    "ref_success": true,
+    "ref_final": {
+     "J": 6.425721348039323,
+     "rot": 3.6579384014391882,
+     "pos_cm": 1.3838914733000673
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 8,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 20.319753218338832,
+     "rot": 12.836469783203409,
+     "pos_cm": 3.741641717567712
+    },
+    "decisions": 6,
+    "ticks": 259,
+    "ref_success": false,
+    "ref_final": {
+     "J": 19.003198698037938,
+     "rot": 10.94210582957194,
+     "pos_cm": 4.030546434232999
+    },
+    "same_as_ref": false
+   },
+   {
+    "root": 9,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 28.339986218521744,
+     "rot": 17.6999298848626,
+     "pos_cm": 5.320028166829573
+    },
+    "decisions": 6,
+    "ticks": 248,
+    "ref_success": false,
+    "ref_final": {
+     "J": 75.35759880140876,
+     "rot": 23.83213310525169,
+     "pos_cm": 25.762732848078535
+    },
+    "same_as_ref": false
+   },
+   {
+    "root": 10,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 45.71285087667635,
+     "rot": 32.293461914567004,
+     "pos_cm": 6.709694481054673
+    },
+    "decisions": 6,
+    "ticks": 235,
+    "ref_success": false,
+    "ref_final": {
+     "J": 23.241292504674906,
+     "rot": 19.46193007384965,
+     "pos_cm": 1.8896812154126281
+    },
+    "same_as_ref": false
+   },
+   {
+    "root": 11,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 46.99677677839054,
+     "rot": 25.39611543324035,
+     "pos_cm": 10.800330672575095
+    },
+    "decisions": 6,
+    "ticks": 124,
+    "ref_success": false,
+    "ref_final": {
+     "J": 48.37558368567677,
+     "rot": 23.18722550099264,
+     "pos_cm": 12.594179092342065
+    },
+    "same_as_ref": false
+   },
+   {
+    "root": 12,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 53.43706098798786,
+     "rot": 16.804182202471118,
+     "pos_cm": 18.316439392758372
+    },
+    "decisions": 6,
+    "ticks": 79,
+    "ref_success": false,
+    "ref_final": {
+     "J": 53.43706098798786,
+     "rot": 16.804182202471118,
+     "pos_cm": 18.316439392758372
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 13,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 70.46821657081207,
+     "rot": 60.95637404185181,
+     "pos_cm": 4.755921264480129
+    },
+    "decisions": 6,
+    "ticks": 98,
+    "ref_success": false,
+    "ref_final": {
+     "J": 70.46821657081207,
+     "rot": 60.95637404185181,
+     "pos_cm": 4.755921264480129
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 14,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 36.05936009958794,
+     "rot": 27.311317192230316,
+     "pos_cm": 4.374021453678812
+    },
+    "decisions": 6,
+    "ticks": 171,
+    "ref_success": false,
+    "ref_final": {
+     "J": 36.05936009958794,
+     "rot": 27.311317192230316,
+     "pos_cm": 4.374021453678812
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 15,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 24.63023957473983,
+     "rot": 20.13581748908068,
+     "pos_cm": 2.247211042829575
+    },
+    "decisions": 6,
+    "ticks": 213,
+    "ref_success": true,
+    "ref_final": {
+     "J": 6.501329710690942,
+     "rot": 3.883224875926645,
+     "pos_cm": 1.3090524173821485
+    },
+    "same_as_ref": false
+   }
+  ]
+ },
+ "sim": {
+  "n": 16,
+  "success": 7,
+  "lost": 0,
+  "same_as_ref": 16,
+  "ref_known": 16,
+  "roots": [
+   {
+    "root": 0,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 18.341843357698114,
+     "rot": 7.880416474064403,
+     "pos_cm": 5.230713441816856
+    },
+    "decisions": 6,
+    "ticks": 244,
+    "ref_success": false,
+    "ref_final": {
+     "J": 18.341843357698114,
+     "rot": 7.880416474064403,
+     "pos_cm": 5.230713441816856
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 1,
+    "success": true,
+    "lost": false,
+    "final": {
+     "J": 12.34322926018462,
+     "rot": 7.7642626812751985,
+     "pos_cm": 2.2894832894547106
+    },
+    "decisions": 6,
+    "ticks": 83,
+    "ref_success": true,
+    "ref_final": {
+     "J": 12.34322926018462,
+     "rot": 7.7642626812751985,
+     "pos_cm": 2.2894832894547106
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 2,
+    "success": true,
+    "lost": false,
+    "final": {
+     "J": 4.769239731839713,
+     "rot": 2.239034627214952,
+     "pos_cm": 1.2651025523123807
+    },
+    "decisions": 5,
+    "ticks": 155,
+    "ref_success": true,
+    "ref_final": {
+     "J": 4.769239731839713,
+     "rot": 2.239034627214952,
+     "pos_cm": 1.2651025523123807
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 3,
+    "success": true,
+    "lost": false,
+    "final": {
+     "J": 6.12149795098329,
+     "rot": 3.2812919216495353,
+     "pos_cm": 1.4201030146668772
+    },
+    "decisions": 4,
+    "ticks": 132,
+    "ref_success": true,
+    "ref_final": {
+     "J": 6.12149795098329,
+     "rot": 3.2812919216495353,
+     "pos_cm": 1.4201030146668772
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 4,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 31.049301671222054,
+     "rot": 20.041912058166123,
+     "pos_cm": 5.503694806527966
+    },
+    "decisions": 6,
+    "ticks": 51,
+    "ref_success": false,
+    "ref_final": {
+     "J": 31.049301671222054,
+     "rot": 20.041912058166123,
+     "pos_cm": 5.503694806527966
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 5,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 14.836070221921375,
+     "rot": 7.504078166963983,
+     "pos_cm": 3.6659960274786965
+    },
+    "decisions": 6,
+    "ticks": 237,
+    "ref_success": false,
+    "ref_final": {
+     "J": 14.836070221921375,
+     "rot": 7.504078166963983,
+     "pos_cm": 3.6659960274786965
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 6,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 10.852761940730458,
+     "rot": 3.6118571508448745,
+     "pos_cm": 3.6204523949427916
+    },
+    "decisions": 6,
+    "ticks": 261,
+    "ref_success": false,
+    "ref_final": {
+     "J": 10.852761940730458,
+     "rot": 3.6118571508448745,
+     "pos_cm": 3.6204523949427916
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 7,
+    "success": true,
+    "lost": false,
+    "final": {
+     "J": 10.343045779600292,
+     "rot": 6.548810701187507,
+     "pos_cm": 1.8971175392063924
+    },
+    "decisions": 6,
+    "ticks": 223,
+    "ref_success": true,
+    "ref_final": {
+     "J": 10.343045779600292,
+     "rot": 6.548810701187507,
+     "pos_cm": 1.8971175392063924
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 8,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 19.501478906176942,
+     "rot": 10.192459641252633,
+     "pos_cm": 4.6545096324621555
+    },
+    "decisions": 6,
+    "ticks": 201,
+    "ref_success": false,
+    "ref_final": {
+     "J": 19.501478906176942,
+     "rot": 10.192459641252633,
+     "pos_cm": 4.6545096324621555
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 9,
+    "success": true,
+    "lost": false,
+    "final": {
+     "J": 3.1913350530929567,
+     "rot": 1.5736732965910094,
+     "pos_cm": 0.8088308782509737
+    },
+    "decisions": 3,
+    "ticks": 122,
+    "ref_success": true,
+    "ref_final": {
+     "J": 3.1913350530929567,
+     "rot": 1.5736732965910094,
+     "pos_cm": 0.8088308782509737
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 10,
+    "success": true,
+    "lost": false,
+    "final": {
+     "J": 9.284027504565763,
+     "rot": 5.218676399530542,
+     "pos_cm": 2.032675552517611
+    },
+    "decisions": 6,
+    "ticks": 219,
+    "ref_success": true,
+    "ref_final": {
+     "J": 9.284027504565763,
+     "rot": 5.218676399530542,
+     "pos_cm": 2.032675552517611
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 11,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 9.945657016551277,
+     "rot": 2.932992871315788,
+     "pos_cm": 3.506332072617744
+    },
+    "decisions": 6,
+    "ticks": 201,
+    "ref_success": false,
+    "ref_final": {
+     "J": 9.945657016551277,
+     "rot": 2.932992871315788,
+     "pos_cm": 3.506332072617744
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 12,
+    "success": true,
+    "lost": false,
+    "final": {
+     "J": 4.116063701306807,
+     "rot": 2.0027815373382842,
+     "pos_cm": 1.056641081984261
+    },
+    "decisions": 4,
+    "ticks": 148,
+    "ref_success": true,
+    "ref_final": {
+     "J": 4.116063701306807,
+     "rot": 2.0027815373382842,
+     "pos_cm": 1.056641081984261
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 13,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 11.539842059801003,
+     "rot": 6.52207382861198,
+     "pos_cm": 2.5088841155945114
+    },
+    "decisions": 6,
+    "ticks": 205,
+    "ref_success": false,
+    "ref_final": {
+     "J": 11.539842059801003,
+     "rot": 6.52207382861198,
+     "pos_cm": 2.5088841155945114
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 14,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 18.176143869021793,
+     "rot": 4.731834803663762,
+     "pos_cm": 6.722154532679014
+    },
+    "decisions": 6,
+    "ticks": 232,
+    "ref_success": false,
+    "ref_final": {
+     "J": 18.176143869021793,
+     "rot": 4.731834803663762,
+     "pos_cm": 6.722154532679014
+    },
+    "same_as_ref": true
+   },
+   {
+    "root": 15,
+    "success": false,
+    "lost": false,
+    "final": {
+     "J": 23.302160303410385,
+     "rot": 14.647268648098578,
+     "pos_cm": 4.327445827655904
+    },
+    "decisions": 6,
+    "ticks": 209,
+    "ref_success": false,
+    "ref_final": {
+     "J": 23.302160303410385,
+     "rot": 14.647268648098578,
+     "pos_cm": 4.327445827655904
+    },
+    "same_as_ref": true
+   }
+  ]
+ }
+}

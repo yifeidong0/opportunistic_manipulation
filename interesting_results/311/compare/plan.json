@@ -1,0 +1,214 @@
+{
+ "title": "compare",
+ "style": "slimforce",
+ "cols": 2,
+ "columns": [
+  {
+   "title": "Ours: H-G2 (hierarchical MPC; macro search + world-model check; dual-graph play)",
+   "set": "final",
+   "ctrl": "ours311"
+  },
+  {
+   "title": "Flat-G2 (no macro search; world-model imagination only)",
+   "set": "final",
+   "ctrl": "flat311"
+  }
+ ],
+ "rows": [
+  [
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_id_none_rot_06",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_id_none_rot_06.json",
+    "label": "A: large marker :h2 \u00b7 no fixture \u00b7 reorie yaw \u00b7 failure \u00b7 in-domain tool and object"
+   },
+   {
+    "set": "final",
+    "ctrl": "flat311",
+    "id": "f311_id_none_rot_06",
+    "rec": "results/phase_3_11/eval/final/flat311/f311_id_none_rot_06.json",
+    "label": "B: large marker :h2 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success \u00b7 in-domain tool and object"
+   }
+  ],
+  [
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_inst_target_none_pos_08",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_inst_target_none_pos_08.json",
+    "label": "A: plate :g2 \u00b7 no fixture \u00b7 reposi pos \u00b7 failure \u00b7 unseen instance (tool or object)"
+   },
+   {
+    "set": "final",
+    "ctrl": "flat311",
+    "id": "f311_inst_target_none_pos_08",
+    "rec": "results/phase_3_11/eval/final/flat311/f311_inst_target_none_pos_08.json",
+    "label": "B: plate :g2 \u00b7 no fixture \u00b7 reposi pos \u00b7 success \u00b7 unseen instance (tool or object)"
+   }
+  ],
+  [
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_inst_tool_none_rot_10",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_inst_tool_none_rot_10.json",
+    "label": "A: cups :g2 \u00b7 no fixture \u00b7 reorie yaw \u00b7 failure \u00b7 unseen instance (tool or object)"
+   },
+   {
+    "set": "final",
+    "ctrl": "flat311",
+    "id": "f311_inst_tool_none_rot_10",
+    "rec": "results/phase_3_11/eval/final/flat311/f311_inst_tool_none_rot_10.json",
+    "label": "B: cups :g2 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success \u00b7 unseen instance (tool or object)"
+   }
+  ],
+  [
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_id_id_pose_23",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_id_id_pose_23.json",
+    "label": "A: extra large clamp :g3 \u00b7 low block 10 mm \u00b7 repose face \u00b7 success \u00b7 in-domain tool and object"
+   },
+   {
+    "set": "final",
+    "ctrl": "flat311",
+    "id": "f311_id_id_pose_23",
+    "rec": "results/phase_3_11/eval/final/flat311/f311_id_id_pose_23.json",
+    "label": "B: extra large clamp :g3 \u00b7 low block 10 mm \u00b7 repose face \u00b7 failure \u00b7 in-domain tool and object"
+   }
+  ],
+  [
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_cat_target_id_pose_11",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_cat_target_id_pose_11.json",
+    "label": "A: racquetball :g2 \u00b7 low block 10 mm \u00b7 repose face \u00b7 success \u00b7 unseen category (tool or object)"
+   },
+   {
+    "set": "final",
+    "ctrl": "flat311",
+    "id": "f311_cat_target_id_pose_11",
+    "rec": "results/phase_3_11/eval/final/flat311/f311_cat_target_id_pose_11.json",
+    "label": "B: racquetball :g2 \u00b7 low block 10 mm \u00b7 repose face \u00b7 failure \u00b7 unseen category (tool or object)"
+   }
+  ],
+  [
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_cat_target_none_pose_02",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_cat_target_none_pose_02.json",
+    "label": "A: hammer :g0 \u00b7 no fixture \u00b7 repose yaw \u00b7 success \u00b7 unseen category (tool or object)"
+   },
+   {
+    "set": "final",
+    "ctrl": "flat311",
+    "id": "f311_cat_target_none_pose_02",
+    "rec": "results/phase_3_11/eval/final/flat311/f311_cat_target_none_pose_02.json",
+    "label": "B: hammer :g0 \u00b7 no fixture \u00b7 repose yaw \u00b7 failure \u00b7 unseen category (tool or object)"
+   }
+  ],
+  [
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_cat_both_none_pos_06",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_cat_both_none_pos_06.json",
+    "label": "A: toy airplane :h0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success \u00b7 unseen category (tool or object)"
+   },
+   {
+    "set": "final",
+    "ctrl": "flat311",
+    "id": "f311_cat_both_none_pos_06",
+    "rec": "results/phase_3_11/eval/final/flat311/f311_cat_both_none_pos_06.json",
+    "label": "B: toy airplane :h0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success \u00b7 unseen category (tool or object)"
+   }
+  ],
+  [
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_inst_target_none_rot_04",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_inst_target_none_rot_04.json",
+    "label": "A: tennis ball :h0 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success \u00b7 unseen instance (tool or object)"
+   },
+   {
+    "set": "final",
+    "ctrl": "flat311",
+    "id": "f311_inst_target_none_rot_04",
+    "rec": "results/phase_3_11/eval/final/flat311/f311_inst_target_none_rot_04.json",
+    "label": "B: tennis ball :h0 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success \u00b7 unseen instance (tool or object)"
+   }
+  ],
+  [
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_id_id_rot_08",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_id_id_rot_08.json",
+    "label": "A: peach :g0 \u00b7 low wall 2 mm \u00b7 reorie yaw \u00b7 success \u00b7 in-domain tool and object"
+   },
+   {
+    "set": "final",
+    "ctrl": "flat311",
+    "id": "f311_id_id_rot_08",
+    "rec": "results/phase_3_11/eval/final/flat311/f311_id_id_rot_08.json",
+    "label": "B: peach :g0 \u00b7 low wall 2 mm \u00b7 reorie yaw \u00b7 success \u00b7 in-domain tool and object"
+   }
+  ],
+  [
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_inst_target_id_rot_03",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_inst_target_id_rot_03.json",
+    "label": "A: cups :h5 \u00b7 low block 10 mm \u00b7 reorie face \u00b7 failure \u00b7 unseen instance (tool or object)"
+   },
+   {
+    "set": "final",
+    "ctrl": "flat311",
+    "id": "f311_inst_target_id_rot_03",
+    "rec": "results/phase_3_11/eval/final/flat311/f311_inst_target_id_rot_03.json",
+    "label": "B: cups :h5 \u00b7 low block 10 mm \u00b7 reorie face \u00b7 failure \u00b7 unseen instance (tool or object)"
+   }
+  ],
+  [
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_cat_target_none_rot_13",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_cat_target_none_rot_13.json",
+    "label": "A: mug :g1 \u00b7 no fixture \u00b7 reorie face \u00b7 failure \u00b7 unseen category (tool or object)"
+   },
+   {
+    "set": "final",
+    "ctrl": "flat311",
+    "id": "f311_cat_target_none_rot_13",
+    "rec": "results/phase_3_11/eval/final/flat311/f311_cat_target_none_rot_13.json",
+    "label": "B: mug :g1 \u00b7 no fixture \u00b7 reorie face \u00b7 failure \u00b7 unseen category (tool or object)"
+   }
+  ],
+  [
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_inst_both_id_rot_04",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_inst_both_id_rot_04.json",
+    "label": "A: potted meat can :g1 \u00b7 low block 2 mm \u00b7 reorie yaw \u00b7 failure \u00b7 unseen instance (tool or object)"
+   },
+   {
+    "set": "final",
+    "ctrl": "flat311",
+    "id": "f311_inst_both_id_rot_04",
+    "rec": "results/phase_3_11/eval/final/flat311/f311_inst_both_id_rot_04.json",
+    "label": "B: potted meat can :g1 \u00b7 low block 2 mm \u00b7 reorie yaw \u00b7 failure \u00b7 unseen instance (tool or object)"
+   }
+  ]
+ ],
+ "rule": "same final trial per row (same start, goal, physics and grasp) under A = ours311 and B = flat311; 379 common valid trials on disk: only B succeeds 35, only A succeeds 39, both succeed 197, both fail 108; shown: up to 3 of each category in sha order, in the order only B succeeds / only A succeeds / both succeed / both fail; curated, never a rate",
+ "name": "cmp311",
+ "out": "results/phase_3_11/videos/cmp311"
+}

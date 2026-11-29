@@ -1,0 +1,11 @@
+{
+ "ablation.png": "Paired effect of each component against Base54 on the 72 development trials (24 roots \u00d7 3 tasks). Dot: mean paired difference; bar: 95 % cluster-bootstrap interval over (task, root); seeds pooled where three training seeds were run (variant seed i vs Base54 seed i).",
+ "waterfall.png": "Oracle-gap waterfall on the 72 development trials (one training seed): each learned-controller trial (fixed pool) is classified against the privileged simulator selectors on the same trial (counts).",
+ "waterfall_confirm.png": "Oracle-gap waterfall on the 288 sealed confirmation trials (96 roots \u00d7 3 tasks): each learned-controller trial (fixed pool) is classified against the privileged simulator selectors on the same trial (counts).",
+ "flip.png": "On-policy flip detection on the frozen development candidate sets (208 face-change candidates among 4,321 candidates in 460 decisions; one training seed per model). Left: fraction of true settled face changes the model predicts; right: AUROC of the model's face-change score.",
+ "calibration.png": "Loss-probability calibration (left; bins with \u2265 10 candidates) and risk\u2013coverage (right) on the frozen development on-policy set (4,321 candidates; true physical-loss rate 2.5 %; one training seed per model).",
+ "predreal.png": "Predicted vs realised stage cost of every candidate on the frozen development on-policy set (red: candidates whose simulated settled end changes the support face; costs clipped at 250; one training seed).",
+ "confusion.png": "Settled support-face confusion on the true face-change candidates of the frozen development on-policy set (body-frame faces; counts; one training seed).",
+ "coverage.png": "State coverage: first two principal components of the state descriptor (reduced rotation vector, planar position \u00d7 10) for play states, DAgger decision states on training roots, and the Base54 development decision states (counts in the legend).",
+ "datasize.png": "Data-size curves (nested, lineage- and stratum-preserving subsets at 0.125 / 0.25 / 0.5 / 1.0 of the training episodes; one training seed per point): sealed settled-end error, on-policy face-change error, on-policy regret, and development closed-loop success (72 trials)."
+}

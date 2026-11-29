@@ -1,0 +1,55 @@
+{
+ "track": "H",
+ "speed": 8.0,
+ "collections": [
+  {
+   "name": "5.01/H/r0",
+   "scenes": 2,
+   "episodes": 153,
+   "ticks": 6775,
+   "first_episode": 1
+  },
+  {
+   "name": "5.12/H/r0",
+   "scenes": 2,
+   "episodes": 156,
+   "ticks": 7122,
+   "first_episode": 154
+  },
+  {
+   "name": "5.12/H/r1",
+   "scenes": 10,
+   "episodes": 261,
+   "ticks": 12221,
+   "first_episode": 310
+  },
+  {
+   "name": "5.20/H/confirm_r0",
+   "scenes": 5,
+   "episodes": 127,
+   "ticks": 6049,
+   "first_episode": 571
+  },
+  {
+   "name": "5.26/H/r2",
+   "scenes": 10,
+   "episodes": 275,
+   "ticks": 12299,
+   "first_episode": 698
+  },
+  {
+   "name": "5.26/H/r3",
+   "scenes": 10,
+   "episodes": 269,
+   "ticks": 12790,
+   "first_episode": 973
+  }
+ ],
+ "episodes": 1241,
+ "ticks": 58497,
+ "frames": 22536,
+ "seconds": 751.2,
+ "total_ticks_available": 57256,
+ "total_episodes_available": 1241,
+ "wall_s": 648.5241160392761
+}

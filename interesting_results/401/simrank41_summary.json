@@ -1,0 +1,37 @@
+{
+ "contexts": 102,
+ "groups": 727,
+ "siblings": 4743,
+ "rank": {
+  "rho": 0.8146900648358518,
+  "regret": 5.388759790706001,
+  "top1": 0.7510316368638239,
+  "top3": 0.9422283356258597
+ },
+ "rank_by_source": {
+  "2": {
+   "groups": 472,
+   "rho": 0.8009254660864559,
+   "regret": 5.591793134206925,
+   "top1": 0.7266949152542372
+  },
+  "1": {
+   "groups": 255,
+   "rho": 0.8401680672268907,
+   "regret": 5.012949052931742,
+   "top1": 0.796078431372549
+  }
+ },
+ "integrity": {
+  "restore_ok": 1.0,
+  "restore_dp_mm_median": 0.0,
+  "end_err_median": 0.9391151548134632,
+  "end_err_mean": 8.323638982534948,
+  "within10": 0.8456672991777356,
+  "diverged_any_tick": 0.25848619017499475,
+  "face_change_within10": 0.7123287671232876,
+  "n_face": 803,
+  "ms_per_tick": 104.9283461141551
+ },
+ "note": "held-out sibling groups (chunks41 split rules) of the Phase 3.11 admitted and Phase 4.1 matched-sibling contexts; replay from the archived parent state with the recorded tick actions; rank = replayed vs recorded rotation magnitude at the 40-tick window end"
+}

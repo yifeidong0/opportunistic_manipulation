@@ -1,0 +1,342 @@
+{
+ "title": "overview 2x3",
+ "style": "slimforce",
+ "cols": 3,
+ "columns": [
+  {
+   "title": "reorientation \u2014 clean",
+   "set": "final",
+   "ctrl": "ours311"
+  },
+  {
+   "title": "reposition \u2014 clean",
+   "set": "final",
+   "ctrl": "ours311"
+  },
+  {
+   "title": "repose \u2014 clean",
+   "set": "final",
+   "ctrl": "ours311"
+  },
+  {
+   "title": "reorientation \u2014 contact-annotated",
+   "set": "final",
+   "ctrl": "ours311"
+  },
+  {
+   "title": "reposition \u2014 contact-annotated",
+   "set": "final",
+   "ctrl": "ours311"
+  },
+  {
+   "title": "repose \u2014 contact-annotated",
+   "set": "final",
+   "ctrl": "ours311"
+  }
+ ],
+ "rows": [
+  [
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_id_id_rot_21",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_id_id_rot_21.json",
+    "style": "clean",
+    "label": "clean: apple :h5 \u00b7 low block 5 mm \u00b7 reorie face \u00b7 success"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_inst_both_id_pos_04",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_inst_both_id_pos_04.json",
+    "style": "clean",
+    "label": "clean: potted meat can :g0 \u00b7 low block 2 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_id_id_pose_23",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_id_id_pose_23.json",
+    "style": "clean",
+    "label": "clean: extra large clamp :g3 \u00b7 low block 10 mm \u00b7 repose face \u00b7 success"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_id_id_rot_21",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_id_id_rot_21.json",
+    "style": "slimforce",
+    "label": "contact forces: apple :h5 \u00b7 low block 5 mm \u00b7 reorie face \u00b7 success"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_inst_both_id_pos_04",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_inst_both_id_pos_04.json",
+    "style": "slimforce",
+    "label": "contact forces: potted meat can :g0 \u00b7 low block 2 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_id_id_pose_23",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_id_id_pose_23.json",
+    "style": "slimforce",
+    "label": "contact forces: extra large clamp :g3 \u00b7 low block 10 mm \u00b7 repose face \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_id_id_rot_00",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_id_id_rot_00.json",
+    "style": "clean",
+    "label": "clean: cups :g0 \u00b7 low rail 2 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_id_id_pos_17",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_id_id_pos_17.json",
+    "style": "clean",
+    "label": "clean: padlock :g0 \u00b7 low rail 5 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_id_id_pose_08",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_id_id_pose_08.json",
+    "style": "clean",
+    "label": "clean: tennis ball :g0 \u00b7 low rail 2 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_id_id_rot_00",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_id_id_rot_00.json",
+    "style": "slimforce",
+    "label": "contact forces: cups :g0 \u00b7 low rail 2 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_id_id_pos_17",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_id_id_pos_17.json",
+    "style": "slimforce",
+    "label": "contact forces: padlock :g0 \u00b7 low rail 5 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_id_id_pose_08",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_id_id_pose_08.json",
+    "style": "slimforce",
+    "label": "contact forces: tennis ball :g0 \u00b7 low rail 2 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_inst_target_id_rot_04",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_inst_target_id_rot_04.json",
+    "style": "clean",
+    "label": "clean: medium clamp :g2 \u00b7 low step 2 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_cat_target_id_pos_08",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_cat_target_id_pos_08.json",
+    "style": "clean",
+    "label": "clean: cups :g1 \u00b7 low step 2 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_cat_target_id_pose_06",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_cat_target_id_pose_06.json",
+    "style": "clean",
+    "label": "clean: plum :g3 \u00b7 low step 8 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_inst_target_id_rot_04",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_inst_target_id_rot_04.json",
+    "style": "slimforce",
+    "label": "contact forces: medium clamp :g2 \u00b7 low step 2 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_cat_target_id_pos_08",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_cat_target_id_pos_08.json",
+    "style": "slimforce",
+    "label": "contact forces: cups :g1 \u00b7 low step 2 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_cat_target_id_pose_06",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_cat_target_id_pose_06.json",
+    "style": "slimforce",
+    "label": "contact forces: plum :g3 \u00b7 low step 8 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_id_id_rot_02",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_id_id_rot_02.json",
+    "style": "clean",
+    "label": "clean: power drill :g3 \u00b7 low wall 8 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_inst_tool_id_pos_01",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_inst_tool_id_pos_01.json",
+    "style": "clean",
+    "label": "clean: flat screwdriver :h4 \u00b7 low wall 5 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_id_id_pose_24",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_id_id_pose_24.json",
+    "style": "clean",
+    "label": "clean: orange :g0 \u00b7 low wall 2 mm \u00b7 repose yaw \u00b7 success"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_id_id_rot_02",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_id_id_rot_02.json",
+    "style": "slimforce",
+    "label": "contact forces: power drill :g3 \u00b7 low wall 8 mm \u00b7 reorie yaw \u00b7 success"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_inst_tool_id_pos_01",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_inst_tool_id_pos_01.json",
+    "style": "slimforce",
+    "label": "contact forces: flat screwdriver :h4 \u00b7 low wall 5 mm \u00b7 reposi pos \u00b7 success"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_id_id_pose_24",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_id_id_pose_24.json",
+    "style": "slimforce",
+    "label": "contact forces: orange :g0 \u00b7 low wall 2 mm \u00b7 repose yaw \u00b7 success"
+   }
+  ],
+  [
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_inst_target_id_rot_03",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_inst_target_id_rot_03.json",
+    "style": "clean",
+    "label": "clean: cups :h5 \u00b7 low block 10 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_id_id_pos_04",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_id_id_pos_04.json",
+    "style": "clean",
+    "label": "clean: extra large clamp :g1 \u00b7 low block 2 mm \u00b7 reposi pos \u00b7 failure"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_cat_tool_id_pose_11",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_cat_tool_id_pose_11.json",
+    "style": "clean",
+    "label": "clean: lego duplo :g2 \u00b7 low block 10 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_inst_target_id_rot_03",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_inst_target_id_rot_03.json",
+    "style": "slimforce",
+    "label": "contact forces: cups :h5 \u00b7 low block 10 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_id_id_pos_04",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_id_id_pos_04.json",
+    "style": "slimforce",
+    "label": "contact forces: extra large clamp :g1 \u00b7 low block 2 mm \u00b7 reposi pos \u00b7 failure"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_cat_tool_id_pose_11",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_cat_tool_id_pose_11.json",
+    "style": "slimforce",
+    "label": "contact forces: lego duplo :g2 \u00b7 low block 10 mm \u00b7 repose face \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_inst_target_id_rot_07",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_inst_target_id_rot_07.json",
+    "style": "clean",
+    "label": "clean: skillet lid :g0 \u00b7 low rail 10 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_inst_target_id_pos_03",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_inst_target_id_pos_03.json",
+    "style": "clean",
+    "label": "clean: plate :g0 \u00b7 low rail 10 mm \u00b7 reposi pos \u00b7 failure"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_cat_target_id_pose_09",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_cat_target_id_pose_09.json",
+    "style": "clean",
+    "label": "clean: orange :g0 \u00b7 low rail 5 mm \u00b7 repose face \u00b7 failure"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_inst_target_id_rot_07",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_inst_target_id_rot_07.json",
+    "style": "slimforce",
+    "label": "contact forces: skillet lid :g0 \u00b7 low rail 10 mm \u00b7 reorie face \u00b7 failure"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_inst_target_id_pos_03",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_inst_target_id_pos_03.json",
+    "style": "slimforce",
+    "label": "contact forces: plate :g0 \u00b7 low rail 10 mm \u00b7 reposi pos \u00b7 failure"
+   },
+   {
+    "set": "final",
+    "ctrl": "ours311",
+    "id": "f311_cat_target_id_pose_09",
+    "rec": "results/phase_3_11/eval/final/ours311/f311_cat_target_id_pose_09.json",
+    "style": "slimforce",
+    "label": "contact forces: orange :g0 \u00b7 low rail 5 mm \u00b7 repose face \u00b7 failure"
+   }
+  ]
+ ],
+ "rule": "Ours: H-G2 (hierarchical MPC; macro search + world-model check; dual-graph play) (ours311); columns reorientation / reposition / repose; top clean, bottom the same episode with simulated effector and fixture forces; per column 4 successes then 2 failures in sha256(id + ':39ov') order dealt over fixture type",
+ "name": "ov311",
+ "out": "results/phase_3_11/videos/ov311"
+}

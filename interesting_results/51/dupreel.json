@@ -1,0 +1,122 @@
+{
+ "groups": [
+  {
+   "root": "results/phase_5/5.12/B/r1",
+   "scene": 1,
+   "decision": 3,
+   "siblings": [
+    [
+     "slide",
+     0,
+     "released_settled"
+    ],
+    [
+     "slide",
+     1,
+     "released_settled"
+    ],
+    [
+     "slide",
+     2,
+     "released_settled"
+    ],
+    [
+     "slide",
+     3,
+     "released_settled"
+    ]
+   ],
+   "nn_dist_mean": 1.3154471580026192
+  },
+  {
+   "root": "results/phase_5/5.12/B/r1",
+   "scene": 5,
+   "decision": 1,
+   "siblings": [
+    [
+     "yawarc",
+     0,
+     "released_settled"
+    ],
+    [
+     "yawarc",
+     1,
+     "released_settled"
+    ],
+    [
+     "yawarc",
+     2,
+     "released_settled"
+    ],
+    [
+     "yawarc",
+     3,
+     "released_settled"
+    ]
+   ],
+   "nn_dist_mean": 1.7161148282340914
+  },
+  {
+   "root": "results/phase_5/5.12/B/r1",
+   "scene": 0,
+   "decision": 2,
+   "siblings": [
+    [
+     "slide",
+     0,
+     "released_settled"
+    ],
+    [
+     "slide",
+     1,
+     "released_settled"
+    ],
+    [
+     "slide",
+     2,
+     "released_settled"
+    ],
+    [
+     "slide",
+     3,
+     "released_settled"
+    ]
+   ],
+   "nn_dist_mean": 1.68392909819661
+  }
+ ],
+ "skips": [
+  {
+   "proposal": "pOurs51s0-000050",
+   "family": "eflip5",
+   "distance": null
+  },
+  {
+   "proposal": "pOurs51s0-000093",
+   "family": "yawarc",
+   "distance": null
+  },
+  {
+   "proposal": "pOurs51s0-000129",
+   "family": "tpivot",
+   "distance": 0.811
+  },
+  {
+   "proposal": "pOurs51s0-000206",
+   "family": "slide",
+   "distance": 1.767
+  },
+  {
+   "proposal": "pOurs51s0-000241",
+   "family": "seat",
+   "distance": null
+  },
+  {
+   "proposal": "pOurs51s0-000267",
+   "family": "tpivot",
+   "distance": 0.863
+  }
+ ],
+ "frames": 1041,
+ "seconds": 34.7
+}

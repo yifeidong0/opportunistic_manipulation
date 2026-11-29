@@ -1,0 +1,21 @@
+{
+ "video": "pair_wedge_t08-Guardians_of_t-iii_s1_sc2.mp4",
+ "ctx": "t08-Guardians_of_t-iii",
+ "seed": 1,
+ "scene": 2,
+ "arms": {
+  "G0cw": {
+   "branches": 96,
+   "ticks": 5399,
+   "tool_tips": 19
+  },
+  "G0c": {
+   "branches": 48,
+   "ticks": 2106,
+   "tool_tips": 4
+  }
+ },
+ "root": "results/phase_2_15/play",
+ "playback": "4x (2 ticks per frame at 20 fps)",
+ "note": "identical scene for every arm; every labelled branch replayed in charged order, counterfactual branches included"
+}

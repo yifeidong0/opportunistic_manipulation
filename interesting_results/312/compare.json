@@ -1,0 +1,120 @@
+{
+ "cols": 2,
+ "cap": 1500,
+ "slot_caps": [
+  900,
+  300,
+  900,
+  450,
+  1500,
+  300
+ ],
+ "speed": 1.0,
+ "slots": [
+  [
+   {
+    "rec": "results/phase_3_11/eval/final/anchor311/f311_id_id_rot_13.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 900,
+    "label": "Anchor-MPC \u00b7 Office_Depot_HP_74XL75 \u00b7 single transition \u00b7 in-domain tool and object \u00b7 failure (cube_lost)"
+   },
+   {
+    "rec": "results/phase_3_12/eval/quarter/ditmpc312/f311_id_id_rot_13.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 900,
+    "label": "DiT-MPC (ours) \u00b7 Office_Depot_HP_74XL75 \u00b7 single transition \u00b7 in-domain tool and object \u00b7 failure (cube_lost)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_3_11/eval/final/anchor311/f311_id_none_pos_35.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 300,
+    "label": "Anchor-MPC \u00b7 Ecoforms_Plant_Contain \u00b7 reposition \u00b7 in-domain tool and object \u00b7 success"
+   },
+   {
+    "rec": "results/phase_3_12/eval/quarter/ditmpc312/f311_id_none_pos_35.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 300,
+    "label": "DiT-MPC (ours) \u00b7 Ecoforms_Plant_Contain \u00b7 reposition \u00b7 in-domain tool and object \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_3_11/eval/final/anchor311/f311_inst_target_none_rot_07.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 900,
+    "label": "Anchor-MPC \u00b7 Vtech_Roll_Learn_Turtl \u00b7 single transition \u00b7 unseen instance \u00b7 success"
+   },
+   {
+    "rec": "results/phase_3_12/eval/quarter/ditmpc312/f311_inst_target_none_rot_07.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 900,
+    "label": "DiT-MPC (ours) \u00b7 Vtech_Roll_Learn_Turtl \u00b7 single transition \u00b7 unseen instance \u00b7 failure (cube_lost)"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_3_11/eval/final/anchor311/f311_inst_tool_id_rot_00.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 450,
+    "label": "Anchor-MPC \u00b7 Wrigley_Orbit_Mint_Var \u00b7 yaw only \u00b7 unseen instance \u00b7 failure (cube_lost)"
+   },
+   {
+    "rec": "results/phase_3_12/eval/quarter/ditmpc312/f311_inst_tool_id_rot_00.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 450,
+    "label": "DiT-MPC (ours) \u00b7 Wrigley_Orbit_Mint_Var \u00b7 yaw only \u00b7 unseen instance \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_3_11/eval/final/anchor311/f311_cat_tool_none_rot_01.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 1500,
+    "label": "Anchor-MPC \u00b7 071_nine_hole_peg_test \u00b7 multi transition \u00b7 unseen category \u00b7 failure (cube_lost)"
+   },
+   {
+    "rec": "results/phase_3_12/eval/quarter/ditmpc312/f311_cat_tool_none_rot_01.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 1500,
+    "label": "DiT-MPC (ours) \u00b7 071_nine_hole_peg_test \u00b7 multi transition \u00b7 unseen category \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_3_11/eval/final/anchor311/f311_cat_tool_none_pos_08.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 300,
+    "label": "Anchor-MPC \u00b7 073-c_lego_duplo \u00b7 reposition \u00b7 unseen category \u00b7 success"
+   },
+   {
+    "rec": "results/phase_3_12/eval/quarter/ditmpc312/f311_cat_tool_none_pos_08.json",
+    "manifest": "p36",
+    "style": "slimforce",
+    "cap": 300,
+    "label": "DiT-MPC (ours) \u00b7 073-c_lego_duplo \u00b7 reposition \u00b7 unseen category \u00b7 success"
+   }
+  ]
+ ],
+ "rule": "per stratum first support-change and first other task in sha256('vid312|id') order among quarter scenes with a valid anchor start",
+ "ids": [
+  "f311_id_id_rot_13",
+  "f311_id_none_pos_35",
+  "f311_inst_target_none_rot_07",
+  "f311_inst_tool_id_rot_00",
+  "f311_cat_tool_none_rot_01",
+  "f311_cat_tool_none_pos_08"
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "cols": 2,
+ "cap": 1500,
+ "slots": [
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/random/root_203.json",
+    "style": "slimforce",
+    "label": "root 203 \u00b7 pos goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/Base54/root_203.json",
+    "style": "slimforce",
+    "label": "root 203 \u00b7 pos goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/Full54/root_203.json",
+    "style": "slimforce",
+    "label": "root 203 \u00b7 pos goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_203.json",
+    "style": "slimforce",
+    "label": "root 203 \u00b7 pos goal \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/random/root_205.json",
+    "style": "slimforce",
+    "label": "root 205 \u00b7 pos goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/Base54/root_205.json",
+    "style": "slimforce",
+    "label": "root 205 \u00b7 pos goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/Full54/root_205.json",
+    "style": "slimforce",
+    "label": "root 205 \u00b7 pos goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_205.json",
+    "style": "slimforce",
+    "label": "root 205 \u00b7 pos goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/random/root_206.json",
+    "style": "slimforce",
+    "label": "root 206 \u00b7 pos goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/Base54/root_206.json",
+    "style": "slimforce",
+    "label": "root 206 \u00b7 pos goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/Full54/root_206.json",
+    "style": "slimforce",
+    "label": "root 206 \u00b7 pos goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_206.json",
+    "style": "slimforce",
+    "label": "root 206 \u00b7 pos goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/random/root_207.json",
+    "style": "slimforce",
+    "label": "root 207 \u00b7 pos goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/Base54/root_207.json",
+    "style": "slimforce",
+    "label": "root 207 \u00b7 pos goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/Full54/root_207.json",
+    "style": "slimforce",
+    "label": "root 207 \u00b7 pos goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_207.json",
+    "style": "slimforce",
+    "label": "root 207 \u00b7 pos goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/random/root_200.json",
+    "style": "slimforce",
+    "label": "root 200 \u00b7 pos goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/Base54/root_200.json",
+    "style": "slimforce",
+    "label": "root 200 \u00b7 pos goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/Full54/root_200.json",
+    "style": "slimforce",
+    "label": "root 200 \u00b7 pos goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_200.json",
+    "style": "slimforce",
+    "label": "root 200 \u00b7 pos goal \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/random/root_201.json",
+    "style": "slimforce",
+    "label": "root 201 \u00b7 pos goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/Base54/root_201.json",
+    "style": "slimforce",
+    "label": "root 201 \u00b7 pos goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/Full54/root_201.json",
+    "style": "slimforce",
+    "label": "root 201 \u00b7 pos goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reposition/sim/root_201.json",
+    "style": "slimforce",
+    "label": "root 201 \u00b7 pos goal \u00b7 success"
+   }
+  ]
+ ],
+ "slot_ticks": [
+  290,
+  240,
+  322,
+  228,
+  255,
+  249
+ ]
+}

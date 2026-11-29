@@ -1,0 +1,29 @@
+{
+ "runs": [
+  {
+   "run": "results/phase_5_1/runs/confirm/Conn51_s0",
+   "arm": "Conn51",
+   "seed": 0,
+   "transitions": 145,
+   "charged": 8008
+  },
+  {
+   "run": "results/phase_5_1/runs/confirm/Conn51_s1",
+   "arm": "Conn51",
+   "seed": 1,
+   "transitions": 121,
+   "charged": 8022
+  },
+  {
+   "run": "results/phase_5_1/runs/confirm/Conn51_s2",
+   "arm": "Conn51",
+   "seed": 2,
+   "transitions": 141,
+   "charged": 8014
+  }
+ ],
+ "speed": 8.0,
+ "frames": 12789,
+ "seconds": 426.3,
+ "wall_s": 221.80850100517273
+}

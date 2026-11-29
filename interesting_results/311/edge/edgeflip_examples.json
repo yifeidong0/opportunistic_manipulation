@@ -1,0 +1,25 @@
+{
+ "episodes": [
+  {
+   "rec": "results/phase_3_11/videos/edge/s311_0_00_0_0_0.55.json",
+   "cell": "s311_0_00_0",
+   "ticks": 199,
+   "route": [
+    "eflip5"
+   ],
+   "ok": true
+  },
+  {
+   "rec": "results/phase_3_11/videos/edge/s311_1_00_1_1_0.55.json",
+   "cell": "s311_1_00_1",
+   "ticks": 235,
+   "route": [
+    "eflip5"
+   ],
+   "ok": false
+  }
+ ],
+ "frames": 1368,
+ "seconds": 45.6,
+ "speed": "1.0x (3 frames per 0.1 s tick; final frame held 0.8 s; 0.4 s white separators)"
+}

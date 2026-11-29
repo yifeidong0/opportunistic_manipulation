@@ -1,0 +1,13 @@
+{
+ "video": "bridge_s1.mp4",
+ "arm": "G1",
+ "ctx": "A-2-i",
+ "scene": 1,
+ "seed": 1,
+ "bridge": "A-2-i:00053",
+ "tip": "A-2-i:00056",
+ "U_branches": [
+  "A-2-i:00055",
+  "A-2-i:00057"
+ ]
+}

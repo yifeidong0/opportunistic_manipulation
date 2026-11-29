@@ -1,0 +1,560 @@
+{
+ "cols": 2,
+ "cap": 1500,
+ "slots": [
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_206.json",
+    "style": "slimforce",
+    "label": "root 206 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_206.json",
+    "style": "slimforce",
+    "label": "root 206 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_206.json",
+    "style": "slimforce",
+    "label": "root 206 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_206.json",
+    "style": "slimforce",
+    "label": "root 206 \u00b7 orientation goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_218.json",
+    "style": "slimforce",
+    "label": "root 218 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_218.json",
+    "style": "slimforce",
+    "label": "root 218 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_218.json",
+    "style": "slimforce",
+    "label": "root 218 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_218.json",
+    "style": "slimforce",
+    "label": "root 218 \u00b7 orientation goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_240.json",
+    "style": "slimforce",
+    "label": "root 240 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_240.json",
+    "style": "slimforce",
+    "label": "root 240 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_240.json",
+    "style": "slimforce",
+    "label": "root 240 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_240.json",
+    "style": "slimforce",
+    "label": "root 240 \u00b7 orientation goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_242.json",
+    "style": "slimforce",
+    "label": "root 242 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_242.json",
+    "style": "slimforce",
+    "label": "root 242 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_242.json",
+    "style": "slimforce",
+    "label": "root 242 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_242.json",
+    "style": "slimforce",
+    "label": "root 242 \u00b7 orientation goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_246.json",
+    "style": "slimforce",
+    "label": "root 246 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_246.json",
+    "style": "slimforce",
+    "label": "root 246 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_246.json",
+    "style": "slimforce",
+    "label": "root 246 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_246.json",
+    "style": "slimforce",
+    "label": "root 246 \u00b7 orientation goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_248.json",
+    "style": "slimforce",
+    "label": "root 248 \u00b7 orientation goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_248.json",
+    "style": "slimforce",
+    "label": "root 248 \u00b7 orientation goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_248.json",
+    "style": "slimforce",
+    "label": "root 248 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_248.json",
+    "style": "slimforce",
+    "label": "root 248 \u00b7 orientation goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_252.json",
+    "style": "slimforce",
+    "label": "root 252 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_252.json",
+    "style": "slimforce",
+    "label": "root 252 \u00b7 orientation goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_252.json",
+    "style": "slimforce",
+    "label": "root 252 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_252.json",
+    "style": "slimforce",
+    "label": "root 252 \u00b7 orientation goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_256.json",
+    "style": "slimforce",
+    "label": "root 256 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_256.json",
+    "style": "slimforce",
+    "label": "root 256 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_256.json",
+    "style": "slimforce",
+    "label": "root 256 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_256.json",
+    "style": "slimforce",
+    "label": "root 256 \u00b7 orientation goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_260.json",
+    "style": "slimforce",
+    "label": "root 260 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_260.json",
+    "style": "slimforce",
+    "label": "root 260 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_260.json",
+    "style": "slimforce",
+    "label": "root 260 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_260.json",
+    "style": "slimforce",
+    "label": "root 260 \u00b7 orientation goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_262.json",
+    "style": "slimforce",
+    "label": "root 262 \u00b7 orientation goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_262.json",
+    "style": "slimforce",
+    "label": "root 262 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_262.json",
+    "style": "slimforce",
+    "label": "root 262 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_262.json",
+    "style": "slimforce",
+    "label": "root 262 \u00b7 orientation goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_264.json",
+    "style": "slimforce",
+    "label": "root 264 \u00b7 orientation goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_264.json",
+    "style": "slimforce",
+    "label": "root 264 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_264.json",
+    "style": "slimforce",
+    "label": "root 264 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_264.json",
+    "style": "slimforce",
+    "label": "root 264 \u00b7 orientation goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_268.json",
+    "style": "slimforce",
+    "label": "root 268 \u00b7 orientation goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_268.json",
+    "style": "slimforce",
+    "label": "root 268 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_268.json",
+    "style": "slimforce",
+    "label": "root 268 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_268.json",
+    "style": "slimforce",
+    "label": "root 268 \u00b7 orientation goal \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_270.json",
+    "style": "slimforce",
+    "label": "root 270 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_270.json",
+    "style": "slimforce",
+    "label": "root 270 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_270.json",
+    "style": "slimforce",
+    "label": "root 270 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_270.json",
+    "style": "slimforce",
+    "label": "root 270 \u00b7 orientation goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_272.json",
+    "style": "slimforce",
+    "label": "root 272 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_272.json",
+    "style": "slimforce",
+    "label": "root 272 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_272.json",
+    "style": "slimforce",
+    "label": "root 272 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_272.json",
+    "style": "slimforce",
+    "label": "root 272 \u00b7 orientation goal \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_276.json",
+    "style": "slimforce",
+    "label": "root 276 \u00b7 orientation goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_276.json",
+    "style": "slimforce",
+    "label": "root 276 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_276.json",
+    "style": "slimforce",
+    "label": "root 276 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_276.json",
+    "style": "slimforce",
+    "label": "root 276 \u00b7 orientation goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_278.json",
+    "style": "slimforce",
+    "label": "root 278 \u00b7 orientation goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_278.json",
+    "style": "slimforce",
+    "label": "root 278 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_278.json",
+    "style": "slimforce",
+    "label": "root 278 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_278.json",
+    "style": "slimforce",
+    "label": "root 278 \u00b7 orientation goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_282.json",
+    "style": "slimforce",
+    "label": "root 282 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_282.json",
+    "style": "slimforce",
+    "label": "root 282 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_282.json",
+    "style": "slimforce",
+    "label": "root 282 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_282.json",
+    "style": "slimforce",
+    "label": "root 282 \u00b7 orientation goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_284.json",
+    "style": "slimforce",
+    "label": "root 284 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_284.json",
+    "style": "slimforce",
+    "label": "root 284 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_284.json",
+    "style": "slimforce",
+    "label": "root 284 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_284.json",
+    "style": "slimforce",
+    "label": "root 284 \u00b7 orientation goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_288.json",
+    "style": "slimforce",
+    "label": "root 288 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_288.json",
+    "style": "slimforce",
+    "label": "root 288 \u00b7 orientation goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_288.json",
+    "style": "slimforce",
+    "label": "root 288 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_288.json",
+    "style": "slimforce",
+    "label": "root 288 \u00b7 orientation goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_200.json",
+    "style": "slimforce",
+    "label": "root 200 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_200.json",
+    "style": "slimforce",
+    "label": "root 200 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_200.json",
+    "style": "slimforce",
+    "label": "root 200 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_200.json",
+    "style": "slimforce",
+    "label": "root 200 \u00b7 orientation goal \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_201.json",
+    "style": "slimforce",
+    "label": "root 201 \u00b7 full goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_201.json",
+    "style": "slimforce",
+    "label": "root 201 \u00b7 full goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_201.json",
+    "style": "slimforce",
+    "label": "root 201 \u00b7 full goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_201.json",
+    "style": "slimforce",
+    "label": "root 201 \u00b7 full goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_202.json",
+    "style": "slimforce",
+    "label": "root 202 \u00b7 orientation goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_202.json",
+    "style": "slimforce",
+    "label": "root 202 \u00b7 orientation goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_202.json",
+    "style": "slimforce",
+    "label": "root 202 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_202.json",
+    "style": "slimforce",
+    "label": "root 202 \u00b7 orientation goal \u00b7 failure"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_203.json",
+    "style": "slimforce",
+    "label": "root 203 \u00b7 full goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_203.json",
+    "style": "slimforce",
+    "label": "root 203 \u00b7 full goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_203.json",
+    "style": "slimforce",
+    "label": "root 203 \u00b7 full goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_203.json",
+    "style": "slimforce",
+    "label": "root 203 \u00b7 full goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-U52/root_204.json",
+    "style": "slimforce",
+    "label": "root 204 \u00b7 orientation goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-Ours52/root_204.json",
+    "style": "slimforce",
+    "label": "root 204 \u00b7 orientation goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/WM-V10u/root_204.json",
+    "style": "slimforce",
+    "label": "root 204 \u00b7 orientation goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_2/mpc/confirm96/sim/root_204.json",
+    "style": "slimforce",
+    "label": "root 204 \u00b7 orientation goal \u00b7 success"
+   }
+  ]
+ ],
+ "slot_ticks": [
+  536,
+  369,
+  195,
+  332,
+  394,
+  196,
+  459,
+  384,
+  571,
+  219,
+  275,
+  525,
+  694,
+  280,
+  328,
+  299,
+  314,
+  270,
+  458,
+  304,
+  429,
+  320,
+  526,
+  229
+ ]
+}

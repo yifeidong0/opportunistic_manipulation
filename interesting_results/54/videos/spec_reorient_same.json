@@ -1,0 +1,146 @@
+{
+ "cols": 2,
+ "cap": 1500,
+ "slots": [
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/random/root_200.json",
+    "style": "slimforce",
+    "label": "root 200 \u00b7 yaw goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/Base54/root_200.json",
+    "style": "slimforce",
+    "label": "root 200 \u00b7 yaw goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/Full54/root_200.json",
+    "style": "slimforce",
+    "label": "root 200 \u00b7 yaw goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/sim/root_200.json",
+    "style": "slimforce",
+    "label": "root 200 \u00b7 yaw goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/random/root_202.json",
+    "style": "slimforce",
+    "label": "root 202 \u00b7 yaw goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/Base54/root_202.json",
+    "style": "slimforce",
+    "label": "root 202 \u00b7 yaw goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/Full54/root_202.json",
+    "style": "slimforce",
+    "label": "root 202 \u00b7 yaw goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/sim/root_202.json",
+    "style": "slimforce",
+    "label": "root 202 \u00b7 yaw goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/random/root_204.json",
+    "style": "slimforce",
+    "label": "root 204 \u00b7 yaw goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/Base54/root_204.json",
+    "style": "slimforce",
+    "label": "root 204 \u00b7 yaw goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/Full54/root_204.json",
+    "style": "slimforce",
+    "label": "root 204 \u00b7 yaw goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/sim/root_204.json",
+    "style": "slimforce",
+    "label": "root 204 \u00b7 yaw goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/random/root_210.json",
+    "style": "slimforce",
+    "label": "root 210 \u00b7 yaw goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/Base54/root_210.json",
+    "style": "slimforce",
+    "label": "root 210 \u00b7 yaw goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/Full54/root_210.json",
+    "style": "slimforce",
+    "label": "root 210 \u00b7 yaw goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/sim/root_210.json",
+    "style": "slimforce",
+    "label": "root 210 \u00b7 yaw goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/random/root_201.json",
+    "style": "slimforce",
+    "label": "root 201 \u00b7 tilt goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/Base54/root_201.json",
+    "style": "slimforce",
+    "label": "root 201 \u00b7 tilt goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/Full54/root_201.json",
+    "style": "slimforce",
+    "label": "root 201 \u00b7 tilt goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/sim/root_201.json",
+    "style": "slimforce",
+    "label": "root 201 \u00b7 tilt goal \u00b7 success"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/random/root_203.json",
+    "style": "slimforce",
+    "label": "root 203 \u00b7 tilt goal \u00b7 lost"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/Base54/root_203.json",
+    "style": "slimforce",
+    "label": "root 203 \u00b7 tilt goal \u00b7 success"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/Full54/root_203.json",
+    "style": "slimforce",
+    "label": "root 203 \u00b7 tilt goal \u00b7 failure"
+   },
+   {
+    "rec": "results/phase_5_4/mpc/confirm96/reorient/sim/root_203.json",
+    "style": "slimforce",
+    "label": "root 203 \u00b7 tilt goal \u00b7 failure"
+   }
+  ]
+ ],
+ "slot_ticks": [
+  257,
+  261,
+  285,
+  231,
+  516,
+  318
+ ]
+}

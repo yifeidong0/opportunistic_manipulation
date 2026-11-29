@@ -1,0 +1,3 @@
+# Phase 3.11 video stacking (built 13:58): concatenate rendered comparison / overview clips; mosaic stacked later when all 108 mosaic renders are done.
+p311s_stack_cmp311 3G -- env VD=results/phase_3_11/videos/cmp311 bash scripts/v311/mkvid311.sh stack
+p311s_stack_ov311 3G -- env VD=results/phase_3_11/videos/ov311 bash scripts/v311/mkvid311.sh stack

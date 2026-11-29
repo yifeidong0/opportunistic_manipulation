@@ -1,0 +1,172 @@
+{
+ "created": "2026-11-24 18:52",
+ "descriptor": {
+  "version": "desc51_v1",
+  "trans_scales_m": [
+   0.005,
+   0.01,
+   0.02
+  ],
+  "rot_scales_deg": [
+   5.0,
+   15.0,
+   30.0
+  ],
+  "node_res_index": 1,
+  "speed_bins_mps": [
+   0.01,
+   0.05,
+   0.2
+  ],
+  "omega_bins_rps": [
+   0.05,
+   0.3,
+   1.0
+  ],
+  "stable_v": 0.02,
+  "stable_w": 0.15,
+  "patch_uv_m": 0.02,
+  "edge_band_m": 0.008,
+  "fixture_face_tol_m": 0.003,
+  "cone_az_deg": 45.0,
+  "cone_el_deg": 30.0,
+  "dir_az_deg": 45.0,
+  "preload_bins_m": [
+   0.006,
+   0.012
+  ],
+  "speed_classes": [
+   0.5,
+   0.8
+  ],
+  "length_bins_m": [
+   0.04,
+   0.08
+  ],
+  "phi_bins_deg": [
+   60.0,
+   95.0
+  ],
+  "novelty_scales": {
+   "s_b": 0.02,
+   "a": 0.5,
+   "d": 0.5,
+   "delta": 0.005,
+   "ms": 0.3,
+   "L": 0.03,
+   "Phi": 0.5
+  },
+  "novelty_threshold": 1.0,
+  "continuous_scales": {
+   "p": 0.05,
+   "rot": 0.5,
+   "logv": 1.0,
+   "logw": 1.0,
+   "gap": 0.05,
+   "margin": 0.05,
+   "overhang": 0.5,
+   "flag": 1.0
+  },
+  "symmetry": "box8: identity, 180deg about c0/c1/c2, +-90deg about c0, 180deg(c1)*+-90deg(c0)",
+  "families": [
+   "slide",
+   "poke",
+   "yawarc",
+   "seat",
+   "hpivot",
+   "tpivot",
+   "recontact",
+   "to_edge",
+   "eflip5",
+   "rand"
+  ],
+  "continuous_names": [
+   "x",
+   "y",
+   "rx",
+   "ry",
+   "rz",
+   "logv",
+   "logw",
+   "step_gap",
+   "edge_margin",
+   "overhang",
+   "table",
+   "fixture",
+   "tool",
+   "stable"
+  ],
+  "sha": "29b34467d20be47a"
+ },
+ "node_merge": "desc51.cell_key at resolution index 1 (10 mm, 15 deg) + partition (stable, support cell, contact flags) + velocity bins; sensitivity at index 0 (5 mm, 5 deg) and 2 (20 mm, 30 deg)",
+ "near_duplicate_audit": "executed transitions whose (source cell, family) share an exact signature key or whose continuous signature distance to an earlier executed one at the same source cell is < novelty_threshold (1.0)",
+ "charged_ticks": "root validation ticks + restore validation ticks + every executed branch's charged ticks (navigation, acquire, core, recovery, release, settle; aborted branches included) + verification repeats (charged, reported separately; they do not add unique coverage or edges)",
+ "budgets": {
+  "smoke_ticks": 400,
+  "dev_ticks": 4000,
+  "confirm_ticks": 8000,
+  "confirm_seeds": [
+   0,
+   1,
+   2
+  ],
+  "dev_seed": 0,
+  "nodedup_ticks": 4000,
+  "nodedup_seeds": [
+   0
+  ],
+  "note": "registered above the spec defaults (2000 / 4000) because a 400-tick smoke executes only ~9 transitions: ~50 charged ticks per transition, so 8000 ticks ~ 160 transitions per run; runs cost ~3 min each"
+ },
+ "mixtures": {
+  "Ours51": {
+   "coverage": 0.35,
+   "connectivity": 0.35,
+   "boundary": 0.2,
+   "fresh": 0.1
+  },
+  "Cov51": {
+   "coverage": 0.9,
+   "fresh": 0.1
+  },
+  "Conn51": {
+   "connectivity": 0.9,
+   "fresh": 0.1
+  }
+ },
+ "collector_cfg": {
+  "k": 4,
+  "k_matched": 8,
+  "p_rand": 0.2,
+  "p_construct": 0.35,
+  "construct_families": [
+   "face",
+   "near_step",
+   "seated",
+   "partial",
+   "balanced",
+   "edge_near",
+   "edge_over"
+  ],
+  "cand_draws": 12,
+  "novelty_tries": 12,
+  "verify_max_repeats": 2,
+  "verify_budget_frac": 0.15,
+  "min_disk_gb": 1.5,
+  "archive_reset_cap": 6,
+  "g0c_root_p": 0.1
+ },
+ "decision_bars": {
+  "near_duplicate_reduction_vs_M51": 0.5,
+  "auc_gain_vs_U51_and_best_graph": 0.2,
+  "route_replay_max_drop_pp": 10,
+  "object_loss_max_increase_pp": 5
+ },
+ "seed_schedule": "root / proposal RNG = default_rng(1_000_003 * seed + 51); scene seed = play5 scene5(seed); identical across collectors for a given seed",
+ "families": "slide, poke, yawarc, seat, hpivot, tpivot, recontact, to_edge, eflip5 (+ bounded random interaction at p 0.2 in uniform / fresh draws); to_edge and eflip5 enabled only after the 5.1.2 smoke validation recorded in RESULTS_51 \u00a7B",
+ "sha": "2422bced14e9fe6d",
+ "confirmation_code": {
+  "play51_sha256_16": "d2461d4ea75abccc",
+  "frozen_at": "2026-11-24 19:22",
+  "cfg_note": "after repairs R1, R1-cap, R2, R3 (repairs51.json)"
+ }
+}

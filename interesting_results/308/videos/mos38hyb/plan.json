@@ -1,0 +1,621 @@
+{
+ "name": "mos38hyb",
+ "out": "results/phase_3_8/videos/mos38hyb",
+ "title": "main",
+ "style": "slimforce",
+ "panels": [
+  {
+   "title": "training-split object and tool",
+   "episodes": [
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_pose_22",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_pose_22.json",
+     "label": "adjustable wrench :g0 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_rot_09",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_rot_09.json",
+     "label": "apple :g0 \u00b7 no fixture \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_rot_27",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_rot_27.json",
+     "label": "screwdriver :g0 \u00b7 no fixture \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_rot_04",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_rot_04.json",
+     "label": "sugar box :g0 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_id_pos_19",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_id_pos_19.json",
+     "label": "large marker :g0 \u00b7 low step 10 mm \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_id_pos_08",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_id_pos_08.json",
+     "label": "spoon :g0 \u00b7 low wall 2 mm \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_pose_11",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_pose_11.json",
+     "label": "banana :g0 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_id_pos_03",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_id_pos_03.json",
+     "label": "fork :g0 \u00b7 low step 10 mm \u00b7 reposi pos \u00b7 failure"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_id_rot_08",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_id_rot_08.json",
+     "label": "tennis ball :g0 \u00b7 low step 2 mm \u00b7 reorie yaw \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "training-split object and tool",
+   "episodes": [
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_pose_04",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_pose_04.json",
+     "label": "tuna fish can :g0 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_pose_10",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_pose_10.json",
+     "label": "spoon :g0 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_rot_08",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_rot_08.json",
+     "label": "tuna fish can :g0 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_pos_06",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_pos_06.json",
+     "label": "tuna fish can :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_ood_pos_19",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_ood_pos_19.json",
+     "label": "tennis ball :g0 \u00b7 low block 10 mm \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_ood_rot_00",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_ood_rot_00.json",
+     "label": "adjustable wrench :g0 \u00b7 low step 2 mm \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_pose_13",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_pose_13.json",
+     "label": "medium clamp :g0 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_id_pose_07",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_id_pose_07.json",
+     "label": "fork :g0 \u00b7 low wall 10 mm \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_ood_rot_24",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_ood_rot_24.json",
+     "label": "tennis ball :g0 \u00b7 low block 2 mm \u00b7 reorie yaw \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "training-split object and tool",
+   "episodes": [
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_pos_26",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_pos_26.json",
+     "label": "adjustable wrench :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_rot_00",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_rot_00.json",
+     "label": "flat screwdriver :g0 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_pose_16",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_pose_16.json",
+     "label": "sponge :g0 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_pos_27",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_pos_27.json",
+     "label": "flat screwdriver :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_ood_pos_23",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_ood_pos_23.json",
+     "label": "flat screwdriver :g0 \u00b7 low step 10 mm \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_id_pos_12",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_id_pos_12.json",
+     "label": "medium clamp :g0 \u00b7 low block 2 mm \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_rot_19",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_rot_19.json",
+     "label": "sugar box :g0 \u00b7 no fixture \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_ood_rot_15",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_ood_rot_15.json",
+     "label": "adjustable wrench :g0 \u00b7 low step 10 mm \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_ood_pose_04",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_ood_pose_04.json",
+     "label": "tuna fish can :g0 \u00b7 low block 2 mm \u00b7 repose yaw \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "training-split object and tool",
+   "episodes": [
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_pos_21",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_pos_21.json",
+     "label": "fork :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_pos_15",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_pos_15.json",
+     "label": "screwdriver :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_rot_11",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_rot_11.json",
+     "label": "tennis ball :g0 \u00b7 no fixture \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_pos_25",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_pos_25.json",
+     "label": "tennis ball :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_id_pose_11",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_id_pose_11.json",
+     "label": "cups :g0 \u00b7 low wall 10 mm \u00b7 repose face \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_ood_pos_08",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_ood_pos_08.json",
+     "label": "spoon :g0 \u00b7 low wall 2 mm \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_pose_02",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_pose_02.json",
+     "label": "tomato soup can :g0 \u00b7 no fixture \u00b7 repose yaw \u00b7 failure"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_ood_pose_07",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_ood_pose_07.json",
+     "label": "flat screwdriver :g0 \u00b7 low rail 10 mm \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_id_pose_01",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_id_pose_01.json",
+     "label": "large marker :g0 \u00b7 low wall 5 mm \u00b7 repose face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "training-split object and tool",
+   "episodes": [
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_rot_13",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_rot_13.json",
+     "label": "spoon :g0 \u00b7 no fixture \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_pos_28",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_pos_28.json",
+     "label": "apple :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_pos_19",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_pos_19.json",
+     "label": "fork :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_pose_06",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_pose_06.json",
+     "label": "tennis ball :g0 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_id_rot_00",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_id_rot_00.json",
+     "label": "cups :g0 \u00b7 low step 2 mm \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_ood_rot_16",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_ood_rot_16.json",
+     "label": "apple :g0 \u00b7 low step 2 mm \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_pose_23",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_pose_23.json",
+     "label": "tennis ball :g0 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_ood_rot_11",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_ood_rot_11.json",
+     "label": "sponge :g0 \u00b7 low wall 10 mm \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_id_rot_01",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_id_rot_01.json",
+     "label": "large marker :g0 \u00b7 low step 5 mm \u00b7 reorie face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "training-split object and tool",
+   "episodes": [
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_pos_00",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_pos_00.json",
+     "label": "screwdriver :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_rot_06",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_rot_06.json",
+     "label": "fork :g0 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_pos_29",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_pos_29.json",
+     "label": "medium clamp :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_id_pos_07",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_id_pos_07.json",
+     "label": "banana :g0 \u00b7 low block 10 mm \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_ood_pos_04",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_ood_pos_04.json",
+     "label": "tennis ball :g0 \u00b7 low rail 2 mm \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_ood_pos_16",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_ood_pos_16.json",
+     "label": "medium clamp :g0 \u00b7 low wall 2 mm \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_none_pose_20",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_none_pose_20.json",
+     "label": "adjustable wrench :g0 \u00b7 no fixture \u00b7 repose yaw \u00b7 failure"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_ood_rot_23",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_ood_rot_23.json",
+     "label": "cups :g0 \u00b7 low rail 10 mm \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trtr_ood_pose_05",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trtr_ood_pose_05.json",
+     "label": "large marker :g0 \u00b7 low wall 5 mm \u00b7 repose face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "test-split object or tool (played goal-free in the development rounds; not unseen)",
+   "episodes": [
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trte_none_pos_11",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_none_pos_11.json",
+     "label": "knife :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trte_none_rot_18",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_none_rot_18.json",
+     "label": "knife :g0 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trte_none_rot_13",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_none_rot_13.json",
+     "label": "knife :g0 \u00b7 no fixture \u00b7 reorie face \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_tetr_none_pos_01",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_tetr_none_pos_01.json",
+     "label": "apple :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_tete_none_pos_23",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_tete_none_pos_23.json",
+     "label": "knife :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trte_none_pos_24",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_none_pos_24.json",
+     "label": "large clamp :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_tete_none_rot_07",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_tete_none_rot_07.json",
+     "label": "baseball :g0 \u00b7 no fixture \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trte_none_pose_16",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_none_pose_16.json",
+     "label": "baseball :g0 \u00b7 no fixture \u00b7 repose yaw \u00b7 failure"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_tetr_none_pose_01",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_tetr_none_pose_01.json",
+     "label": "apple :g0 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "test-split object or tool (played goal-free in the development rounds; not unseen)",
+   "episodes": [
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trte_none_pose_04",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_none_pose_04.json",
+     "label": "large clamp :g0 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trte_none_pose_18",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_none_pose_18.json",
+     "label": "knife :g0 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trte_none_pos_25",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_none_pos_25.json",
+     "label": "toy airplane :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_tetr_none_pose_05",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_tetr_none_pose_05.json",
+     "label": "fork :g0 \u00b7 no fixture \u00b7 repose face \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_tetr_none_pos_15",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_tetr_none_pos_15.json",
+     "label": "large marker :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trte_none_pos_03",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_none_pos_03.json",
+     "label": "toy airplane :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trte_none_pose_29",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_none_pose_29.json",
+     "label": "scissors :g0 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trte_none_pose_19",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_none_pose_19.json",
+     "label": "large clamp :g0 \u00b7 no fixture \u00b7 repose face \u00b7 failure"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_tete_none_pose_18",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_tete_none_pose_18.json",
+     "label": "baseball :g0 \u00b7 no fixture \u00b7 repose yaw \u00b7 failure"
+    }
+   ]
+  },
+  {
+   "title": "test-split object or tool (played goal-free in the development rounds; not unseen)",
+   "episodes": [
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trte_none_rot_08",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_none_rot_08.json",
+     "label": "knife :g0 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trte_none_pose_24",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_none_pose_24.json",
+     "label": "scissors :g0 \u00b7 no fixture \u00b7 repose yaw \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trte_none_rot_04",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_none_rot_04.json",
+     "label": "toy airplane :g0 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trte_none_pos_28",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_none_pos_28.json",
+     "label": "knife :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trte_none_pos_01",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_none_pos_01.json",
+     "label": "knife :g0 \u00b7 no fixture \u00b7 reposi pos \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_tetr_none_rot_22",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_tetr_none_rot_22.json",
+     "label": "medium clamp :g0 \u00b7 no fixture \u00b7 reorie yaw \u00b7 success"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_tete_none_pose_26",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_tete_none_pose_26.json",
+     "label": "knife :g0 \u00b7 no fixture \u00b7 repose yaw \u00b7 failure"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_trte_none_rot_03",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_trte_none_rot_03.json",
+     "label": "knife :g0 \u00b7 no fixture \u00b7 reorie face \u00b7 failure"
+    },
+    {
+     "set": "dev38",
+     "ctrl": "hyb38",
+     "id": "c38_tete_none_rot_25",
+     "rec": "results/phase_3_8/eval/dev/hyb38/c38_tete_none_rot_25.json",
+     "label": "large clamp :g0 \u00b7 no fixture \u00b7 reorie face \u00b7 failure"
+    }
+   ]
+  }
+ ],
+ "rule": "Ours (Phase 3.8) \u2014 Phase 3.6 local MPC anchor + uncertainty-gated macro-model contact routes (hyb38) (hyb38) on SMOKE38_DEV; panels 1-6 training-split object and tool, 7-9 test-split object or tool (manifest cells; these objects and tools were played goal-free during the development rounds, so they are not unseen); per panel 6 successes then 3 failures, distinct real episodes, dealt round robin over fixture height / object / tool; curated, never a rate; 360 valid records (90 training-split, 270 test-split)"
+}

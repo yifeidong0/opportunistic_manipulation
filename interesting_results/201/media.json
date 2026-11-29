@@ -1,0 +1,2468 @@
+{
+ "play_videos": [
+  {
+   "effector": "004_sugar_box",
+   "src": "assets/videos/play21_004_sugar_box.mp4",
+   "poster": "assets/videos/play21_004_sugar_box.jpg",
+   "flips": 2,
+   "caption": "004_sugar_box: goal-free play (Phase 2.1 generator, pass b22), 2 flips in this episode, real physics"
+  },
+  {
+   "effector": "013_apple",
+   "src": "assets/videos/play21_013_apple.mp4",
+   "poster": "assets/videos/play21_013_apple.jpg",
+   "flips": 3,
+   "caption": "013_apple: goal-free play (Phase 2.1 generator, pass b22), 3 flips in this episode, real physics"
+  },
+  {
+   "effector": "005_tomato_soup_can",
+   "src": "assets/videos/play21_005_tomato_soup_can.mp4",
+   "poster": "assets/videos/play21_005_tomato_soup_can.jpg",
+   "flips": 4,
+   "caption": "005_tomato_soup_can: goal-free play (Phase 2.1 generator, pass b22), 4 flips in this episode, real physics"
+  },
+  {
+   "effector": "031_spoon",
+   "src": "assets/videos/play21_031_spoon.mp4",
+   "poster": "assets/videos/play21_031_spoon.jpg",
+   "flips": 1,
+   "caption": "031_spoon: goal-free play (Phase 2.1 generator, pass b23), 1 flips in this episode, real physics"
+  },
+  {
+   "effector": "061_foam_brick",
+   "src": "assets/videos/play21_061_foam_brick.mp4",
+   "poster": "assets/videos/play21_061_foam_brick.jpg",
+   "flips": 2,
+   "caption": "061_foam_brick: goal-free play (Phase 2.1 generator, pass b22), 2 flips in this episode, real physics"
+  },
+  {
+   "effector": "017_orange",
+   "src": "assets/videos/play21_017_orange.mp4",
+   "poster": "assets/videos/play21_017_orange.jpg",
+   "flips": 3,
+   "caption": "017_orange: goal-free play (Phase 2.1 generator, pass b23), 3 flips in this episode, real physics"
+  },
+  {
+   "effector": "044_flat_screwdriver",
+   "src": "assets/videos/play21_044_flat_screwdriver.mp4",
+   "poster": "assets/videos/play21_044_flat_screwdriver.jpg",
+   "flips": 2,
+   "caption": "044_flat_screwdriver: goal-free play (Phase 2.1 generator, pass b22), 2 flips in this episode, real physics"
+  },
+  {
+   "effector": "065-a_cups",
+   "src": "assets/videos/play21_065-a_cups.mp4",
+   "poster": "assets/videos/play21_065-a_cups.jpg",
+   "flips": 4,
+   "caption": "065-a_cups: goal-free play (Phase 2.1 generator, pass a), 4 flips in this episode, real physics"
+  },
+  {
+   "effector": "008_pudding_box",
+   "src": "assets/videos/play21_008_pudding_box.mp4",
+   "poster": "assets/videos/play21_008_pudding_box.jpg",
+   "flips": 2,
+   "caption": "008_pudding_box: goal-free play (Phase 2.1 generator, pass b23), 2 flips in this episode, real physics"
+  },
+  {
+   "effector": "056_tennis_ball",
+   "src": "assets/videos/play21_056_tennis_ball.mp4",
+   "poster": "assets/videos/play21_056_tennis_ball.jpg",
+   "flips": 3,
+   "caption": "056_tennis_ball: goal-free play (Phase 2.1 generator, pass b22), 3 flips in this episode, real physics"
+  },
+  {
+   "effector": "040_large_marker",
+   "src": "assets/videos/play21_040_large_marker.mp4",
+   "poster": "assets/videos/play21_040_large_marker.jpg",
+   "flips": 6,
+   "caption": "040_large_marker: goal-free play (Phase 2.1 generator, pass b22), 6 flips in this episode, real physics"
+  },
+  {
+   "effector": "042_adjustable_wrench",
+   "src": "assets/videos/play21_042_adjustable_wrench.mp4",
+   "poster": "assets/videos/play21_042_adjustable_wrench.jpg",
+   "flips": 1,
+   "caption": "042_adjustable_wrench: goal-free play (Phase 2.1 generator, pass b23), 1 flips in this episode, real physics"
+  },
+  {
+   "effector": "010_potted_meat_can",
+   "src": "assets/videos/play21_010_potted_meat_can.mp4",
+   "poster": "assets/videos/play21_010_potted_meat_can.jpg",
+   "flips": 1,
+   "caption": "010_potted_meat_can: goal-free play (Phase 2.1 generator, pass b23), 1 flips in this episode, real physics"
+  },
+  {
+   "effector": "015_peach",
+   "src": "assets/videos/play21_015_peach.mp4",
+   "poster": "assets/videos/play21_015_peach.jpg",
+   "flips": 4,
+   "caption": "015_peach: goal-free play (Phase 2.1 generator, pass b23), 4 flips in this episode, real physics"
+  },
+  {
+   "effector": "030_fork",
+   "src": "assets/videos/play21_030_fork.mp4",
+   "poster": "assets/videos/play21_030_fork.jpg",
+   "flips": 2,
+   "caption": "030_fork: goal-free play (Phase 2.1 generator, pass b22), 2 flips in this episode, real physics"
+  }
+ ],
+ "panel_videos": {
+  "skill_random/004_sugar_box": [
+   {
+    "src": "assets/videos/panel21_skill_random_004_sugar_box_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 113.22269953673926,
+    "caption": "skill_random \u00b7 004_sugar_box: yaw90, 90 -> 113 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_random_004_sugar_box_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 14.64908179334549,
+    "caption": "skill_random \u00b7 004_sugar_box: flip90, 90 -> 15 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_random_004_sugar_box_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 14.467077644427652,
+    "caption": "skill_random \u00b7 004_sugar_box: flip90, 90 -> 14 deg (success), real physics"
+   }
+  ],
+  "skill_random/013_apple": [
+   {
+    "src": "assets/videos/panel21_skill_random_013_apple_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 117.59679860567486,
+    "caption": "skill_random \u00b7 013_apple: yaw90, 90 -> 118 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_random_013_apple_t01.mp4",
+    "success": false,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 150.84779241352902,
+    "caption": "skill_random \u00b7 013_apple: yaw180, 180 -> 151 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_random_013_apple_t02.mp4",
+    "success": false,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 171.00614910755354,
+    "caption": "skill_random \u00b7 013_apple: flip90, 90 -> 171 deg (failure), real physics"
+   }
+  ],
+  "skill_random/040_large_marker": [
+   {
+    "src": "assets/videos/panel21_skill_random_040_large_marker_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 89.74180140850105,
+    "caption": "skill_random \u00b7 040_large_marker: yaw90, 90 -> 90 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_random_040_large_marker_t01.mp4",
+    "success": false,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 178.93197242015643,
+    "caption": "skill_random \u00b7 040_large_marker: yaw180, 180 -> 179 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_random_040_large_marker_t02.mp4",
+    "success": false,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 124.08455582030435,
+    "caption": "skill_random \u00b7 040_large_marker: flip90, 90 -> 124 deg (failure), real physics"
+   }
+  ],
+  "skill_random/030_fork": [
+   {
+    "src": "assets/videos/panel21_skill_random_030_fork_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 77.9554581873112,
+    "caption": "skill_random \u00b7 030_fork: yaw90, 90 -> 78 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_random_030_fork_t01.mp4",
+    "success": false,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 153.18726684779935,
+    "caption": "skill_random \u00b7 030_fork: yaw180, 180 -> 153 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_random_030_fork_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 78.50892249805028,
+    "caption": "skill_random \u00b7 030_fork: flip90, 90 -> 79 deg (success), real physics"
+   }
+  ],
+  "skill_template/004_sugar_box": [
+   {
+    "src": "assets/videos/panel21_skill_template_004_sugar_box_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 85.28740303527583,
+    "caption": "skill_template \u00b7 004_sugar_box: flip90, 90 -> 85 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_template_004_sugar_box_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 28.264983898672693,
+    "caption": "skill_template \u00b7 004_sugar_box: flip90, 90 -> 28 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_template_004_sugar_box_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 23.07818979266923,
+    "caption": "skill_template \u00b7 004_sugar_box: flip90, 90 -> 23 deg (success), real physics"
+   }
+  ],
+  "skill_template/013_apple": [
+   {
+    "src": "assets/videos/panel21_skill_template_013_apple_t00.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 26.640463639187164,
+    "caption": "skill_template \u00b7 013_apple: yaw90, 90 -> 27 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_template_013_apple_t01.mp4",
+    "success": false,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 168.3400495270306,
+    "caption": "skill_template \u00b7 013_apple: yaw180, 180 -> 168 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_template_013_apple_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 98.99973460117144,
+    "caption": "skill_template \u00b7 013_apple: flip90, 90 -> 99 deg (success), real physics"
+   }
+  ],
+  "skill_template/040_large_marker": [
+   {
+    "src": "assets/videos/panel21_skill_template_040_large_marker_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 75.45168735946534,
+    "caption": "skill_template \u00b7 040_large_marker: flip90, 90 -> 75 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_template_040_large_marker_t06.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999720291619,
+    "th_final": 10.3433674324439,
+    "caption": "skill_template \u00b7 040_large_marker: yaw90, 90 -> 10 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_template_040_large_marker_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 19.296286363173255,
+    "caption": "skill_template \u00b7 040_large_marker: flip90, 90 -> 19 deg (success), real physics"
+   }
+  ],
+  "skill_template/030_fork": [
+   {
+    "src": "assets/videos/panel21_skill_template_030_fork_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 131.45820601634435,
+    "caption": "skill_template \u00b7 030_fork: yaw90, 90 -> 131 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_template_030_fork_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 29.553255341198568,
+    "caption": "skill_template \u00b7 030_fork: flip90, 90 -> 30 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_template_030_fork_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 23.63359023888872,
+    "caption": "skill_template \u00b7 030_fork: flip90, 90 -> 24 deg (success), real physics"
+   }
+  ],
+  "skill_oracle/004_sugar_box": [
+   {
+    "src": "assets/videos/panel21_skill_oracle_004_sugar_box_t01.mp4",
+    "success": true,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 16.978274497250695,
+    "caption": "skill_oracle \u00b7 004_sugar_box: yaw180, 180 -> 17 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_oracle_004_sugar_box_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 15.300731172897747,
+    "caption": "skill_oracle \u00b7 004_sugar_box: flip90, 90 -> 15 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_oracle_004_sugar_box_t08.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000003,
+    "th_final": 11.960644769807782,
+    "caption": "skill_oracle \u00b7 004_sugar_box: flip90, 90 -> 12 deg (success), real physics"
+   }
+  ],
+  "skill_oracle/013_apple": [
+   {
+    "src": "assets/videos/panel21_skill_oracle_013_apple_t00.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 24.557778461976703,
+    "caption": "skill_oracle \u00b7 013_apple: yaw90, 90 -> 25 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_oracle_013_apple_t03.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000129310155,
+    "th_final": 3.349176341972464,
+    "caption": "skill_oracle \u00b7 013_apple: yaw90, 90 -> 3 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_oracle_013_apple_t05.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 19.201527221392038,
+    "caption": "skill_oracle \u00b7 013_apple: flip90, 90 -> 19 deg (success), real physics"
+   }
+  ],
+  "skill_oracle/040_large_marker": [
+   {
+    "src": "assets/videos/panel21_skill_oracle_040_large_marker_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 12.020127361256653,
+    "caption": "skill_oracle \u00b7 040_large_marker: flip90, 90 -> 12 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_oracle_040_large_marker_t05.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 58.01418265824976,
+    "caption": "skill_oracle \u00b7 040_large_marker: flip90, 90 -> 58 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_oracle_040_large_marker_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 13.251476963999954,
+    "caption": "skill_oracle \u00b7 040_large_marker: flip90, 90 -> 13 deg (success), real physics"
+   }
+  ],
+  "skill_oracle/030_fork": [
+   {
+    "src": "assets/videos/panel21_skill_oracle_030_fork_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 14.395751137799577,
+    "caption": "skill_oracle \u00b7 030_fork: flip90, 90 -> 14 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_oracle_030_fork_t04.mp4",
+    "success": true,
+    "goal": "yaw180",
+    "th0": 179.99999870689845,
+    "th_final": 0.8120299632829955,
+    "caption": "skill_oracle \u00b7 030_fork: yaw180, 180 -> 1 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_oracle_030_fork_t06.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999720291619,
+    "th_final": 9.54814001301676,
+    "caption": "skill_oracle \u00b7 030_fork: yaw90, 90 -> 10 deg (success), real physics"
+   }
+  ],
+  "skill_p2wm/004_sugar_box": [
+   {
+    "src": "assets/videos/panel21_skill_p2wm_004_sugar_box_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 79.23044421765523,
+    "caption": "skill_p2wm \u00b7 004_sugar_box: yaw90, 90 -> 79 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_p2wm_004_sugar_box_t01.mp4",
+    "success": false,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 173.7161843909747,
+    "caption": "skill_p2wm \u00b7 004_sugar_box: yaw180, 180 -> 174 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_p2wm_004_sugar_box_t02.mp4",
+    "success": false,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 91.12358158443043,
+    "caption": "skill_p2wm \u00b7 004_sugar_box: flip90, 90 -> 91 deg (failure), real physics"
+   }
+  ],
+  "skill_p2wm/013_apple": [
+   {
+    "src": "assets/videos/panel21_skill_p2wm_013_apple_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 108.25089174599643,
+    "caption": "skill_p2wm \u00b7 013_apple: yaw90, 90 -> 108 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_p2wm_013_apple_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 39.16867002783935,
+    "caption": "skill_p2wm \u00b7 013_apple: flip90, 90 -> 39 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_p2wm_013_apple_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 11.50561573856302,
+    "caption": "skill_p2wm \u00b7 013_apple: flip90, 90 -> 12 deg (success), real physics"
+   }
+  ],
+  "skill_p2wm/040_large_marker": [
+   {
+    "src": "assets/videos/panel21_skill_p2wm_040_large_marker_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 109.39524306185105,
+    "caption": "skill_p2wm \u00b7 040_large_marker: yaw90, 90 -> 109 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_p2wm_040_large_marker_t01.mp4",
+    "success": false,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 179.51526859363588,
+    "caption": "skill_p2wm \u00b7 040_large_marker: yaw180, 180 -> 180 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_p2wm_040_large_marker_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 90.8525963338819,
+    "caption": "skill_p2wm \u00b7 040_large_marker: flip90, 90 -> 91 deg (success), real physics"
+   }
+  ],
+  "skill_p2wm/030_fork": [
+   {
+    "src": "assets/videos/panel21_skill_p2wm_030_fork_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 112.24499807283955,
+    "caption": "skill_p2wm \u00b7 030_fork: yaw90, 90 -> 112 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_p2wm_030_fork_t01.mp4",
+    "success": false,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 157.65865211063834,
+    "caption": "skill_p2wm \u00b7 030_fork: yaw180, 180 -> 158 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_p2wm_030_fork_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 22.589769294456953,
+    "caption": "skill_p2wm \u00b7 030_fork: flip90, 90 -> 23 deg (success), real physics"
+   }
+  ],
+  "skill_mid/004_sugar_box": [
+   {
+    "src": "assets/videos/panel21_skill_mid_004_sugar_box_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 114.25691277737918,
+    "caption": "skill_mid \u00b7 004_sugar_box: yaw90, 90 -> 114 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_mid_004_sugar_box_t01.mp4",
+    "success": false,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 174.74253433273654,
+    "caption": "skill_mid \u00b7 004_sugar_box: yaw180, 180 -> 175 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_mid_004_sugar_box_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 12.162658642085402,
+    "caption": "skill_mid \u00b7 004_sugar_box: flip90, 90 -> 12 deg (success), real physics"
+   }
+  ],
+  "skill_mid/013_apple": [
+   {
+    "src": "assets/videos/panel21_skill_mid_013_apple_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 73.0432801283546,
+    "caption": "skill_mid \u00b7 013_apple: yaw90, 90 -> 73 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_mid_013_apple_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 129.23353025533464,
+    "caption": "skill_mid \u00b7 013_apple: flip90, 90 -> 129 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_mid_013_apple_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 24.82602000730549,
+    "caption": "skill_mid \u00b7 013_apple: flip90, 90 -> 25 deg (success), real physics"
+   }
+  ],
+  "skill_mid/040_large_marker": [
+   {
+    "src": "assets/videos/panel21_skill_mid_040_large_marker_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 34.762230435358724,
+    "caption": "skill_mid \u00b7 040_large_marker: yaw90, 90 -> 35 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_mid_040_large_marker_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 18.159758411839537,
+    "caption": "skill_mid \u00b7 040_large_marker: flip90, 90 -> 18 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_mid_040_large_marker_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 11.000894177548231,
+    "caption": "skill_mid \u00b7 040_large_marker: flip90, 90 -> 11 deg (success), real physics"
+   }
+  ],
+  "skill_mid/030_fork": [
+   {
+    "src": "assets/videos/panel21_skill_mid_030_fork_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 61.157167365540204,
+    "caption": "skill_mid \u00b7 030_fork: yaw90, 90 -> 61 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_mid_030_fork_t01.mp4",
+    "success": false,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 164.72322264462622,
+    "caption": "skill_mid \u00b7 030_fork: yaw180, 180 -> 165 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_mid_030_fork_t09.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000294130797,
+    "th_final": 1.257101138182548,
+    "caption": "skill_mid \u00b7 030_fork: yaw90, 90 -> 1 deg (success), real physics"
+   }
+  ],
+  "skill_big/004_sugar_box": [
+   {
+    "src": "assets/videos/panel21_skill_big_004_sugar_box_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 114.25691277737918,
+    "caption": "skill_big \u00b7 004_sugar_box: yaw90, 90 -> 114 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_big_004_sugar_box_t01.mp4",
+    "success": false,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 165.44172862753692,
+    "caption": "skill_big \u00b7 004_sugar_box: yaw180, 180 -> 165 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_big_004_sugar_box_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 29.846796314781116,
+    "caption": "skill_big \u00b7 004_sugar_box: flip90, 90 -> 30 deg (success), real physics"
+   }
+  ],
+  "skill_big/013_apple": [
+   {
+    "src": "assets/videos/panel21_skill_big_013_apple_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 75.93494341288883,
+    "caption": "skill_big \u00b7 013_apple: yaw90, 90 -> 76 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_big_013_apple_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 13.0058847474733,
+    "caption": "skill_big \u00b7 013_apple: flip90, 90 -> 13 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_big_013_apple_t12.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999925384316,
+    "th_final": 10.27843962021612,
+    "caption": "skill_big \u00b7 013_apple: yaw90, 90 -> 10 deg (success), real physics"
+   }
+  ],
+  "skill_big/040_large_marker": [
+   {
+    "src": "assets/videos/panel21_skill_big_040_large_marker_t00.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 4.991359080068293,
+    "caption": "skill_big \u00b7 040_large_marker: yaw90, 90 -> 5 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_big_040_large_marker_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 21.266007467109446,
+    "caption": "skill_big \u00b7 040_large_marker: flip90, 90 -> 21 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_big_040_large_marker_t09.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000294130797,
+    "th_final": 3.3059824817526615,
+    "caption": "skill_big \u00b7 040_large_marker: yaw90, 90 -> 3 deg (success), real physics"
+   }
+  ],
+  "skill_big/030_fork": [
+   {
+    "src": "assets/videos/panel21_skill_big_030_fork_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 42.34551171104934,
+    "caption": "skill_big \u00b7 030_fork: flip90, 90 -> 42 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_big_030_fork_t03.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000129310155,
+    "th_final": 8.178478098229434,
+    "caption": "skill_big \u00b7 030_fork: yaw90, 90 -> 8 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_big_030_fork_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 11.886381913673508,
+    "caption": "skill_big \u00b7 030_fork: flip90, 90 -> 12 deg (success), real physics"
+   }
+  ],
+  "skill_bigc/004_sugar_box": [
+   {
+    "src": "assets/videos/panel21_skill_bigc_004_sugar_box_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 74.975282219951,
+    "caption": "skill_bigc \u00b7 004_sugar_box: yaw90, 90 -> 75 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_bigc_004_sugar_box_t01.mp4",
+    "success": false,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 165.73076793094998,
+    "caption": "skill_bigc \u00b7 004_sugar_box: yaw180, 180 -> 166 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_bigc_004_sugar_box_t02.mp4",
+    "success": false,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 89.9983759104804,
+    "caption": "skill_bigc \u00b7 004_sugar_box: flip90, 90 -> 90 deg (failure), real physics"
+   }
+  ],
+  "skill_bigc/013_apple": [
+   {
+    "src": "assets/videos/panel21_skill_bigc_013_apple_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 28.810177435434046,
+    "caption": "skill_bigc \u00b7 013_apple: yaw90, 90 -> 29 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_bigc_013_apple_t09.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000294130797,
+    "th_final": 32.27180551585869,
+    "caption": "skill_bigc \u00b7 013_apple: yaw90, 90 -> 32 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_bigc_013_apple_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 13.019215158620485,
+    "caption": "skill_bigc \u00b7 013_apple: flip90, 90 -> 13 deg (success), real physics"
+   }
+  ],
+  "skill_bigc/040_large_marker": [
+   {
+    "src": "assets/videos/panel21_skill_bigc_040_large_marker_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 18.178541088168316,
+    "caption": "skill_bigc \u00b7 040_large_marker: flip90, 90 -> 18 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_bigc_040_large_marker_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 13.000173965511053,
+    "caption": "skill_bigc \u00b7 040_large_marker: flip90, 90 -> 13 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_bigc_040_large_marker_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 29.050518223740344,
+    "caption": "skill_bigc \u00b7 040_large_marker: flip90, 90 -> 29 deg (success), real physics"
+   }
+  ],
+  "skill_bigc/030_fork": [
+   {
+    "src": "assets/videos/panel21_skill_bigc_030_fork_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 15.756795554897757,
+    "caption": "skill_bigc \u00b7 030_fork: flip90, 90 -> 16 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_bigc_030_fork_t03.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000129310155,
+    "th_final": 5.5781071004791585,
+    "caption": "skill_bigc \u00b7 030_fork: yaw90, 90 -> 6 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_skill_bigc_030_fork_t09.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000294130797,
+    "th_final": 11.85454391234535,
+    "caption": "skill_bigc \u00b7 030_fork: yaw90, 90 -> 12 deg (success), real physics"
+   }
+  ],
+  "hyb_p2wm/004_sugar_box": [
+   {
+    "src": "assets/videos/panel21_hyb_p2wm_004_sugar_box_t00.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 28.208929583803993,
+    "caption": "hyb_p2wm \u00b7 004_sugar_box: yaw90, 90 -> 28 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_p2wm_004_sugar_box_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 23.805136179069446,
+    "caption": "hyb_p2wm \u00b7 004_sugar_box: flip90, 90 -> 24 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_p2wm_004_sugar_box_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 11.07825693055642,
+    "caption": "hyb_p2wm \u00b7 004_sugar_box: flip90, 90 -> 11 deg (success), real physics"
+   }
+  ],
+  "hyb_p2wm/013_apple": [
+   {
+    "src": "assets/videos/panel21_hyb_p2wm_013_apple_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 78.0003733702937,
+    "caption": "hyb_p2wm \u00b7 013_apple: yaw90, 90 -> 78 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_p2wm_013_apple_t01.mp4",
+    "success": false,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 168.0021758554018,
+    "caption": "hyb_p2wm \u00b7 013_apple: yaw180, 180 -> 168 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_p2wm_013_apple_t12.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999925384316,
+    "th_final": 17.19289682098534,
+    "caption": "hyb_p2wm \u00b7 013_apple: yaw90, 90 -> 17 deg (success), real physics"
+   }
+  ],
+  "hyb_p2wm/040_large_marker": [
+   {
+    "src": "assets/videos/panel21_hyb_p2wm_040_large_marker_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 81.75929021198213,
+    "caption": "hyb_p2wm \u00b7 040_large_marker: yaw90, 90 -> 82 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_p2wm_040_large_marker_t01.mp4",
+    "success": false,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 173.4673890683819,
+    "caption": "hyb_p2wm \u00b7 040_large_marker: yaw180, 180 -> 173 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_p2wm_040_large_marker_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 18.19942890388255,
+    "caption": "hyb_p2wm \u00b7 040_large_marker: flip90, 90 -> 18 deg (success), real physics"
+   }
+  ],
+  "hyb_p2wm/030_fork": [
+   {
+    "src": "assets/videos/panel21_hyb_p2wm_030_fork_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 109.89471175530818,
+    "caption": "hyb_p2wm \u00b7 030_fork: yaw90, 90 -> 110 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_p2wm_030_fork_t01.mp4",
+    "success": false,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 162.335965315778,
+    "caption": "hyb_p2wm \u00b7 030_fork: yaw180, 180 -> 162 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_p2wm_030_fork_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 91.89348002384293,
+    "caption": "hyb_p2wm \u00b7 030_fork: flip90, 90 -> 92 deg (success), real physics"
+   }
+  ],
+  "hyb_mid/004_sugar_box": [
+   {
+    "src": "assets/videos/panel21_hyb_mid_004_sugar_box_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 118.38789940514918,
+    "caption": "hyb_mid \u00b7 004_sugar_box: yaw90, 90 -> 118 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_mid_004_sugar_box_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 13.014339052373947,
+    "caption": "hyb_mid \u00b7 004_sugar_box: flip90, 90 -> 13 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_mid_004_sugar_box_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 28.75488629240756,
+    "caption": "hyb_mid \u00b7 004_sugar_box: flip90, 90 -> 29 deg (success), real physics"
+   }
+  ],
+  "hyb_mid/013_apple": [
+   {
+    "src": "assets/videos/panel21_hyb_mid_013_apple_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 12.237564070834084,
+    "caption": "hyb_mid \u00b7 013_apple: flip90, 90 -> 12 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_mid_013_apple_t06.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999720291619,
+    "th_final": 21.022252281439396,
+    "caption": "hyb_mid \u00b7 013_apple: yaw90, 90 -> 21 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_mid_013_apple_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 18.932997369621802,
+    "caption": "hyb_mid \u00b7 013_apple: flip90, 90 -> 19 deg (success), real physics"
+   }
+  ],
+  "hyb_mid/040_large_marker": [
+   {
+    "src": "assets/videos/panel21_hyb_mid_040_large_marker_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 12.035009167012795,
+    "caption": "hyb_mid \u00b7 040_large_marker: flip90, 90 -> 12 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_mid_040_large_marker_t08.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000003,
+    "th_final": 44.278411489438994,
+    "caption": "hyb_mid \u00b7 040_large_marker: flip90, 90 -> 44 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_mid_040_large_marker_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 15.854095905635191,
+    "caption": "hyb_mid \u00b7 040_large_marker: flip90, 90 -> 16 deg (success), real physics"
+   }
+  ],
+  "hyb_mid/030_fork": [
+   {
+    "src": "assets/videos/panel21_hyb_mid_030_fork_t06.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999720291619,
+    "th_final": 6.308992025971945,
+    "caption": "hyb_mid \u00b7 030_fork: yaw90, 90 -> 6 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_mid_030_fork_t09.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000294130797,
+    "th_final": 19.92190501913621,
+    "caption": "hyb_mid \u00b7 030_fork: yaw90, 90 -> 20 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_mid_030_fork_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 36.46444001232285,
+    "caption": "hyb_mid \u00b7 030_fork: flip90, 90 -> 36 deg (success), real physics"
+   }
+  ],
+  "hyb_big/004_sugar_box": [
+   {
+    "src": "assets/videos/panel21_hyb_big_004_sugar_box_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 125.29422775731742,
+    "caption": "hyb_big \u00b7 004_sugar_box: yaw90, 90 -> 125 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_big_004_sugar_box_t06.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999720291619,
+    "th_final": 17.620871409005773,
+    "caption": "hyb_big \u00b7 004_sugar_box: yaw90, 90 -> 18 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_big_004_sugar_box_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 32.85542579804508,
+    "caption": "hyb_big \u00b7 004_sugar_box: flip90, 90 -> 33 deg (success), real physics"
+   }
+  ],
+  "hyb_big/013_apple": [
+   {
+    "src": "assets/videos/panel21_hyb_big_013_apple_t03.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000129310155,
+    "th_final": 44.33241417576195,
+    "caption": "hyb_big \u00b7 013_apple: yaw90, 90 -> 44 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_big_013_apple_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 13.08027099005275,
+    "caption": "hyb_big \u00b7 013_apple: flip90, 90 -> 13 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_big_013_apple_t12.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999925384316,
+    "th_final": 25.226624328915587,
+    "caption": "hyb_big \u00b7 013_apple: yaw90, 90 -> 25 deg (success), real physics"
+   }
+  ],
+  "hyb_big/040_large_marker": [
+   {
+    "src": "assets/videos/panel21_hyb_big_040_large_marker_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 25.197745685917223,
+    "caption": "hyb_big \u00b7 040_large_marker: flip90, 90 -> 25 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_big_040_large_marker_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 3.4202087202724223,
+    "caption": "hyb_big \u00b7 040_large_marker: flip90, 90 -> 3 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_big_040_large_marker_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 55.481301081775214,
+    "caption": "hyb_big \u00b7 040_large_marker: flip90, 90 -> 55 deg (success), real physics"
+   }
+  ],
+  "hyb_big/030_fork": [
+   {
+    "src": "assets/videos/panel21_hyb_big_030_fork_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 12.441087342861474,
+    "caption": "hyb_big \u00b7 030_fork: flip90, 90 -> 12 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_big_030_fork_t06.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999720291619,
+    "th_final": 24.28692043550422,
+    "caption": "hyb_big \u00b7 030_fork: yaw90, 90 -> 24 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_big_030_fork_t07.mp4",
+    "success": true,
+    "goal": "yaw180",
+    "th0": 179.9999972029162,
+    "th_final": 22.603916818881363,
+    "caption": "hyb_big \u00b7 030_fork: yaw180, 180 -> 23 deg (success), real physics"
+   }
+  ],
+  "hyb_bigc/004_sugar_box": [
+   {
+    "src": "assets/videos/panel21_hyb_bigc_004_sugar_box_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 122.9728022033683,
+    "caption": "hyb_bigc \u00b7 004_sugar_box: yaw90, 90 -> 123 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_bigc_004_sugar_box_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 13.01447375185973,
+    "caption": "hyb_bigc \u00b7 004_sugar_box: flip90, 90 -> 13 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_bigc_004_sugar_box_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 13.891139897451353,
+    "caption": "hyb_bigc \u00b7 004_sugar_box: flip90, 90 -> 14 deg (success), real physics"
+   }
+  ],
+  "hyb_bigc/013_apple": [
+   {
+    "src": "assets/videos/panel21_hyb_bigc_013_apple_t00.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 9.731934647247856,
+    "caption": "hyb_bigc \u00b7 013_apple: yaw90, 90 -> 10 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_bigc_013_apple_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 11.989399946773078,
+    "caption": "hyb_bigc \u00b7 013_apple: flip90, 90 -> 12 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_bigc_013_apple_t09.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000294130797,
+    "th_final": 3.9706138892111733,
+    "caption": "hyb_bigc \u00b7 013_apple: yaw90, 90 -> 4 deg (success), real physics"
+   }
+  ],
+  "hyb_bigc/040_large_marker": [
+   {
+    "src": "assets/videos/panel21_hyb_bigc_040_large_marker_t00.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 45.756017509564884,
+    "caption": "hyb_bigc \u00b7 040_large_marker: yaw90, 90 -> 46 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_bigc_040_large_marker_t01.mp4",
+    "success": true,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 20.23211832530081,
+    "caption": "hyb_bigc \u00b7 040_large_marker: yaw180, 180 -> 20 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_bigc_040_large_marker_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 19.38634042977228,
+    "caption": "hyb_bigc \u00b7 040_large_marker: flip90, 90 -> 19 deg (success), real physics"
+   }
+  ],
+  "hyb_bigc/030_fork": [
+   {
+    "src": "assets/videos/panel21_hyb_bigc_030_fork_t03.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000129310155,
+    "th_final": 10.686386354712706,
+    "caption": "hyb_bigc \u00b7 030_fork: yaw90, 90 -> 11 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_bigc_030_fork_t06.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999720291619,
+    "th_final": 40.234368540122155,
+    "caption": "hyb_bigc \u00b7 030_fork: yaw90, 90 -> 40 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_hyb_bigc_030_fork_t09.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000294130797,
+    "th_final": 4.288042782879752,
+    "caption": "hyb_bigc \u00b7 030_fork: yaw90, 90 -> 4 deg (success), real physics"
+   }
+  ],
+  "pa_mean/004_sugar_box": [],
+  "pa_mean/013_apple": [],
+  "pa_mean/040_large_marker": [],
+  "pa_mean/030_fork": [],
+  "pa_nopess_noU/004_sugar_box": [],
+  "pa_nopess_noU/013_apple": [],
+  "pa_nopess_noU/040_large_marker": [],
+  "pa_nopess_noU/030_fork": [],
+  "pa_hyb_w05/004_sugar_box": [],
+  "pa_hyb_w05/013_apple": [],
+  "pa_hyb_w05/040_large_marker": [],
+  "pa_hyb_w05/030_fork": [],
+  "pa_hyb_w2/004_sugar_box": [],
+  "pa_hyb_w2/013_apple": [],
+  "pa_hyb_w2/040_large_marker": [],
+  "pa_hyb_w2/030_fork": [],
+  "pa_hyb_mean/004_sugar_box": [],
+  "pa_hyb_mean/013_apple": [],
+  "pa_hyb_mean/040_large_marker": [],
+  "pa_hyb_mean/030_fork": [],
+  "transfer/06_044_flat_screwdriver/2.1 independent": [
+   {
+    "src": "assets/videos/panel21_transfer_06_044_flat_screwdriver_2.1_independent_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 90.06291437365553,
+    "caption": "transfer \u00b7 06_044_flat_screwdriver/2.1 independent: yaw90, 90 -> 90 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_transfer_06_044_flat_screwdriver_2.1_independent_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 32.824206320560116,
+    "caption": "transfer \u00b7 06_044_flat_screwdriver/2.1 independent: flip90, 90 -> 33 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_transfer_06_044_flat_screwdriver_2.1_independent_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 28.15059015006893,
+    "caption": "transfer \u00b7 06_044_flat_screwdriver/2.1 independent: flip90, 90 -> 28 deg (success), real physics"
+   }
+  ],
+  "transfer/06_044_flat_screwdriver/2.1 guided_v2": [
+   {
+    "src": "assets/videos/panel21_transfer_06_044_flat_screwdriver_2.1_guided_v2_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 79.04327880753611,
+    "caption": "transfer \u00b7 06_044_flat_screwdriver/2.1 guided_v2: flip90, 90 -> 79 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_transfer_06_044_flat_screwdriver_2.1_guided_v2_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 22.231919898750228,
+    "caption": "transfer \u00b7 06_044_flat_screwdriver/2.1 guided_v2: flip90, 90 -> 22 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_transfer_06_044_flat_screwdriver_2.1_guided_v2_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 12.782289747980489,
+    "caption": "transfer \u00b7 06_044_flat_screwdriver/2.1 guided_v2: flip90, 90 -> 13 deg (success), real physics"
+   }
+  ],
+  "transfer/14_030_fork/2.1 independent": [
+   {
+    "src": "assets/videos/panel21_transfer_14_030_fork_2.1_independent_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 78.07883683137064,
+    "caption": "transfer \u00b7 14_030_fork/2.1 independent: yaw90, 90 -> 78 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_transfer_14_030_fork_2.1_independent_t01.mp4",
+    "success": false,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 163.48301205474743,
+    "caption": "transfer \u00b7 14_030_fork/2.1 independent: yaw180, 180 -> 163 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_transfer_14_030_fork_2.1_independent_t02.mp4",
+    "success": false,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 84.83967745386892,
+    "caption": "transfer \u00b7 14_030_fork/2.1 independent: flip90, 90 -> 85 deg (failure), real physics"
+   }
+  ],
+  "transfer/14_030_fork/2.1 guided_v2": [
+   {
+    "src": "assets/videos/panel21_transfer_14_030_fork_2.1_guided_v2_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 89.14523718137232,
+    "caption": "transfer \u00b7 14_030_fork/2.1 guided_v2: yaw90, 90 -> 89 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_transfer_14_030_fork_2.1_guided_v2_t01.mp4",
+    "success": false,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 121.48282469560772,
+    "caption": "transfer \u00b7 14_030_fork/2.1 guided_v2: yaw180, 180 -> 121 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_transfer_14_030_fork_2.1_guided_v2_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 16.32119343581752,
+    "caption": "transfer \u00b7 14_030_fork/2.1 guided_v2: flip90, 90 -> 16 deg (success), real physics"
+   }
+  ],
+  "f10:skill_random/004_sugar_box": [
+   {
+    "src": "assets/videos/panel21_f10_skill_random_004_sugar_box_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 113.22269953673926,
+    "caption": "30-trial cell \u00b7 skill_random \u00b7 004_sugar_box: yaw90, 90 -> 113 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_random_004_sugar_box_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 14.64908179334549,
+    "caption": "30-trial cell \u00b7 skill_random \u00b7 004_sugar_box: flip90, 90 -> 15 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_random_004_sugar_box_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 14.467077644427652,
+    "caption": "30-trial cell \u00b7 skill_random \u00b7 004_sugar_box: flip90, 90 -> 14 deg (success), real physics"
+   }
+  ],
+  "f10:skill_random/013_apple": [
+   {
+    "src": "assets/videos/panel21_f10_skill_random_013_apple_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 117.59679860567486,
+    "caption": "30-trial cell \u00b7 skill_random \u00b7 013_apple: yaw90, 90 -> 118 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_random_013_apple_t01.mp4",
+    "success": false,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 150.84779241352902,
+    "caption": "30-trial cell \u00b7 skill_random \u00b7 013_apple: yaw180, 180 -> 151 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_random_013_apple_t20.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 22.565322290508757,
+    "caption": "30-trial cell \u00b7 skill_random \u00b7 013_apple: flip90, 90 -> 23 deg (success), real physics"
+   }
+  ],
+  "f10:skill_random/040_large_marker": [
+   {
+    "src": "assets/videos/panel21_f10_skill_random_040_large_marker_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 89.74180140850105,
+    "caption": "30-trial cell \u00b7 skill_random \u00b7 040_large_marker: yaw90, 90 -> 90 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_random_040_large_marker_t01.mp4",
+    "success": false,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 178.93197242015643,
+    "caption": "30-trial cell \u00b7 skill_random \u00b7 040_large_marker: yaw180, 180 -> 179 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_random_040_large_marker_t27.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000026422998,
+    "th_final": 8.239566167178875,
+    "caption": "30-trial cell \u00b7 skill_random \u00b7 040_large_marker: yaw90, 90 -> 8 deg (success), real physics"
+   }
+  ],
+  "f10:skill_random/030_fork": [
+   {
+    "src": "assets/videos/panel21_f10_skill_random_030_fork_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 77.9554581873112,
+    "caption": "30-trial cell \u00b7 skill_random \u00b7 030_fork: yaw90, 90 -> 78 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_random_030_fork_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 78.50892249805028,
+    "caption": "30-trial cell \u00b7 skill_random \u00b7 030_fork: flip90, 90 -> 79 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_random_030_fork_t16.mp4",
+    "success": true,
+    "goal": "yaw180",
+    "th0": 179.99999868121373,
+    "th_final": 1.6931713340996835,
+    "caption": "30-trial cell \u00b7 skill_random \u00b7 030_fork: yaw180, 180 -> 2 deg (success), real physics"
+   }
+  ],
+  "f10:skill_template/004_sugar_box": [
+   {
+    "src": "assets/videos/panel21_f10_skill_template_004_sugar_box_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 85.28740303527583,
+    "caption": "30-trial cell \u00b7 skill_template \u00b7 004_sugar_box: flip90, 90 -> 85 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_template_004_sugar_box_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 28.264983898672693,
+    "caption": "30-trial cell \u00b7 skill_template \u00b7 004_sugar_box: flip90, 90 -> 28 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_template_004_sugar_box_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 23.07818979266923,
+    "caption": "30-trial cell \u00b7 skill_template \u00b7 004_sugar_box: flip90, 90 -> 23 deg (success), real physics"
+   }
+  ],
+  "f10:skill_template/013_apple": [
+   {
+    "src": "assets/videos/panel21_f10_skill_template_013_apple_t00.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 26.640463639187164,
+    "caption": "30-trial cell \u00b7 skill_template \u00b7 013_apple: yaw90, 90 -> 27 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_template_013_apple_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 98.99973460117144,
+    "caption": "30-trial cell \u00b7 skill_template \u00b7 013_apple: flip90, 90 -> 99 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_template_013_apple_t20.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 14.001246937040083,
+    "caption": "30-trial cell \u00b7 skill_template \u00b7 013_apple: flip90, 90 -> 14 deg (success), real physics"
+   }
+  ],
+  "f10:skill_template/040_large_marker": [
+   {
+    "src": "assets/videos/panel21_f10_skill_template_040_large_marker_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 75.45168735946534,
+    "caption": "30-trial cell \u00b7 skill_template \u00b7 040_large_marker: flip90, 90 -> 75 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_template_040_large_marker_t06.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999720291619,
+    "th_final": 10.3433674324439,
+    "caption": "30-trial cell \u00b7 skill_template \u00b7 040_large_marker: yaw90, 90 -> 10 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_template_040_large_marker_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 19.296286363173255,
+    "caption": "30-trial cell \u00b7 skill_template \u00b7 040_large_marker: flip90, 90 -> 19 deg (success), real physics"
+   }
+  ],
+  "f10:skill_template/030_fork": [
+   {
+    "src": "assets/videos/panel21_f10_skill_template_030_fork_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 29.553255341198568,
+    "caption": "30-trial cell \u00b7 skill_template \u00b7 030_fork: flip90, 90 -> 30 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_template_030_fork_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 23.63359023888872,
+    "caption": "30-trial cell \u00b7 skill_template \u00b7 030_fork: flip90, 90 -> 24 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_template_030_fork_t18.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.0000001794439,
+    "th_final": 24.704150030216947,
+    "caption": "30-trial cell \u00b7 skill_template \u00b7 030_fork: yaw90, 90 -> 25 deg (success), real physics"
+   }
+  ],
+  "f10:skill_big/004_sugar_box": [
+   {
+    "src": "assets/videos/panel21_f10_skill_big_004_sugar_box_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 114.25691277737918,
+    "caption": "30-trial cell \u00b7 skill_big \u00b7 004_sugar_box: yaw90, 90 -> 114 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_big_004_sugar_box_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 29.846796314781116,
+    "caption": "30-trial cell \u00b7 skill_big \u00b7 004_sugar_box: flip90, 90 -> 30 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_big_004_sugar_box_t26.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 11.32972915400501,
+    "caption": "30-trial cell \u00b7 skill_big \u00b7 004_sugar_box: flip90, 90 -> 11 deg (success), real physics"
+   }
+  ],
+  "f10:skill_big/013_apple": [
+   {
+    "src": "assets/videos/panel21_f10_skill_big_013_apple_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 13.0058847474733,
+    "caption": "30-trial cell \u00b7 skill_big \u00b7 013_apple: flip90, 90 -> 13 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_big_013_apple_t12.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999925384316,
+    "th_final": 10.27843962021612,
+    "caption": "30-trial cell \u00b7 skill_big \u00b7 013_apple: yaw90, 90 -> 10 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_big_013_apple_t20.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 15.975003164840402,
+    "caption": "30-trial cell \u00b7 skill_big \u00b7 013_apple: flip90, 90 -> 16 deg (success), real physics"
+   }
+  ],
+  "f10:skill_big/040_large_marker": [
+   {
+    "src": "assets/videos/panel21_f10_skill_big_040_large_marker_t00.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 4.991359080068293,
+    "caption": "30-trial cell \u00b7 skill_big \u00b7 040_large_marker: yaw90, 90 -> 5 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_big_040_large_marker_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 21.266007467109446,
+    "caption": "30-trial cell \u00b7 skill_big \u00b7 040_large_marker: flip90, 90 -> 21 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_big_040_large_marker_t09.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000294130797,
+    "th_final": 3.3059824817526615,
+    "caption": "30-trial cell \u00b7 skill_big \u00b7 040_large_marker: yaw90, 90 -> 3 deg (success), real physics"
+   }
+  ],
+  "f10:skill_big/030_fork": [
+   {
+    "src": "assets/videos/panel21_f10_skill_big_030_fork_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 42.34551171104934,
+    "caption": "30-trial cell \u00b7 skill_big \u00b7 030_fork: flip90, 90 -> 42 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_big_030_fork_t03.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000129310155,
+    "th_final": 8.178478098229434,
+    "caption": "30-trial cell \u00b7 skill_big \u00b7 030_fork: yaw90, 90 -> 8 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_big_030_fork_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 11.886381913673508,
+    "caption": "30-trial cell \u00b7 skill_big \u00b7 030_fork: flip90, 90 -> 12 deg (success), real physics"
+   }
+  ],
+  "f10:hyb_big/004_sugar_box": [
+   {
+    "src": "assets/videos/panel21_f10_hyb_big_004_sugar_box_t06.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999720291619,
+    "th_final": 17.620871409005773,
+    "caption": "30-trial cell \u00b7 hyb_big \u00b7 004_sugar_box: yaw90, 90 -> 18 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_hyb_big_004_sugar_box_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 32.85542579804508,
+    "caption": "30-trial cell \u00b7 hyb_big \u00b7 004_sugar_box: flip90, 90 -> 33 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_hyb_big_004_sugar_box_t15.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000131878623,
+    "th_final": 20.394509383453762,
+    "caption": "30-trial cell \u00b7 hyb_big \u00b7 004_sugar_box: yaw90, 90 -> 20 deg (success), real physics"
+   }
+  ],
+  "f10:hyb_big/013_apple": [
+   {
+    "src": "assets/videos/panel21_f10_hyb_big_013_apple_t03.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000129310155,
+    "th_final": 44.33241417576195,
+    "caption": "30-trial cell \u00b7 hyb_big \u00b7 013_apple: yaw90, 90 -> 44 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_hyb_big_013_apple_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 13.08027099005275,
+    "caption": "30-trial cell \u00b7 hyb_big \u00b7 013_apple: flip90, 90 -> 13 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_hyb_big_013_apple_t12.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999925384316,
+    "th_final": 25.226624328915587,
+    "caption": "30-trial cell \u00b7 hyb_big \u00b7 013_apple: yaw90, 90 -> 25 deg (success), real physics"
+   }
+  ],
+  "f10:hyb_big/040_large_marker": [
+   {
+    "src": "assets/videos/panel21_f10_hyb_big_040_large_marker_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 25.197745685917223,
+    "caption": "30-trial cell \u00b7 hyb_big \u00b7 040_large_marker: flip90, 90 -> 25 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_hyb_big_040_large_marker_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 3.4202087202724223,
+    "caption": "30-trial cell \u00b7 hyb_big \u00b7 040_large_marker: flip90, 90 -> 3 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_hyb_big_040_large_marker_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 55.481301081775214,
+    "caption": "30-trial cell \u00b7 hyb_big \u00b7 040_large_marker: flip90, 90 -> 55 deg (success), real physics"
+   }
+  ],
+  "f10:hyb_big/030_fork": [
+   {
+    "src": "assets/videos/panel21_f10_hyb_big_030_fork_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 12.441087342861474,
+    "caption": "30-trial cell \u00b7 hyb_big \u00b7 030_fork: flip90, 90 -> 12 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_hyb_big_030_fork_t06.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999720291619,
+    "th_final": 24.28692043550422,
+    "caption": "30-trial cell \u00b7 hyb_big \u00b7 030_fork: yaw90, 90 -> 24 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_hyb_big_030_fork_t07.mp4",
+    "success": true,
+    "goal": "yaw180",
+    "th0": 179.9999972029162,
+    "th_final": 22.603916818881363,
+    "caption": "30-trial cell \u00b7 hyb_big \u00b7 030_fork: yaw180, 180 -> 23 deg (success), real physics"
+   }
+  ],
+  "f10:skill_oracle/004_sugar_box": [
+   {
+    "src": "assets/videos/panel21_f10_skill_oracle_004_sugar_box_t01.mp4",
+    "success": true,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 16.978274497250695,
+    "caption": "30-trial cell \u00b7 skill_oracle \u00b7 004_sugar_box: yaw180, 180 -> 17 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_oracle_004_sugar_box_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 15.300731172897747,
+    "caption": "30-trial cell \u00b7 skill_oracle \u00b7 004_sugar_box: flip90, 90 -> 15 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_oracle_004_sugar_box_t08.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000003,
+    "th_final": 11.960644769807782,
+    "caption": "30-trial cell \u00b7 skill_oracle \u00b7 004_sugar_box: flip90, 90 -> 12 deg (success), real physics"
+   }
+  ],
+  "f10:skill_oracle/013_apple": [
+   {
+    "src": "assets/videos/panel21_f10_skill_oracle_013_apple_t00.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 24.557778461976703,
+    "caption": "30-trial cell \u00b7 skill_oracle \u00b7 013_apple: yaw90, 90 -> 25 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_oracle_013_apple_t03.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000129310155,
+    "th_final": 3.349176341972464,
+    "caption": "30-trial cell \u00b7 skill_oracle \u00b7 013_apple: yaw90, 90 -> 3 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_oracle_013_apple_t05.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 19.201527221392038,
+    "caption": "30-trial cell \u00b7 skill_oracle \u00b7 013_apple: flip90, 90 -> 19 deg (success), real physics"
+   }
+  ],
+  "f10:skill_oracle/040_large_marker": [
+   {
+    "src": "assets/videos/panel21_f10_skill_oracle_040_large_marker_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 12.020127361256653,
+    "caption": "30-trial cell \u00b7 skill_oracle \u00b7 040_large_marker: flip90, 90 -> 12 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_oracle_040_large_marker_t05.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 58.01418265824976,
+    "caption": "30-trial cell \u00b7 skill_oracle \u00b7 040_large_marker: flip90, 90 -> 58 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_oracle_040_large_marker_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 13.251476963999954,
+    "caption": "30-trial cell \u00b7 skill_oracle \u00b7 040_large_marker: flip90, 90 -> 13 deg (success), real physics"
+   }
+  ],
+  "f10:skill_oracle/030_fork": [
+   {
+    "src": "assets/videos/panel21_f10_skill_oracle_030_fork_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 14.395751137799577,
+    "caption": "30-trial cell \u00b7 skill_oracle \u00b7 030_fork: flip90, 90 -> 14 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_oracle_030_fork_t04.mp4",
+    "success": true,
+    "goal": "yaw180",
+    "th0": 179.99999870689845,
+    "th_final": 0.8120299632829955,
+    "caption": "30-trial cell \u00b7 skill_oracle \u00b7 030_fork: yaw180, 180 -> 1 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_f10_skill_oracle_030_fork_t06.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999720291619,
+    "th_final": 9.54814001301676,
+    "caption": "30-trial cell \u00b7 skill_oracle \u00b7 030_fork: yaw90, 90 -> 10 deg (success), real physics"
+   }
+  ],
+  "ood:hyb_bigc/009_gelatin_box": [
+   {
+    "src": "assets/videos/panel21_ood_hyb_bigc_009_gelatin_box_t03.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000129310155,
+    "th_final": 23.666750103740878,
+    "caption": "UNSEEN effector, zero-shot \u00b7 hyb_bigc \u00b7 009_gelatin_box: yaw90, 90 -> 24 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_hyb_bigc_009_gelatin_box_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 13.80376105367874,
+    "caption": "UNSEEN effector, zero-shot \u00b7 hyb_bigc \u00b7 009_gelatin_box: flip90, 90 -> 14 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_hyb_bigc_009_gelatin_box_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 28.344465554348982,
+    "caption": "UNSEEN effector, zero-shot \u00b7 hyb_bigc \u00b7 009_gelatin_box: flip90, 90 -> 28 deg (success), real physics"
+   }
+  ],
+  "ood:hyb_bigc/057_racquetball": [
+   {
+    "src": "assets/videos/panel21_ood_hyb_bigc_057_racquetball_t00.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 19.854742286996277,
+    "caption": "UNSEEN effector, zero-shot \u00b7 hyb_bigc \u00b7 057_racquetball: yaw90, 90 -> 20 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_hyb_bigc_057_racquetball_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 12.00571128439421,
+    "caption": "UNSEEN effector, zero-shot \u00b7 hyb_bigc \u00b7 057_racquetball: flip90, 90 -> 12 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_hyb_bigc_057_racquetball_t06.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999720291619,
+    "th_final": 10.692434811469957,
+    "caption": "UNSEEN effector, zero-shot \u00b7 hyb_bigc \u00b7 057_racquetball: yaw90, 90 -> 11 deg (success), real physics"
+   }
+  ],
+  "ood:hyb_bigc/043_phillips_screwdriver": [
+   {
+    "src": "assets/videos/panel21_ood_hyb_bigc_043_phillips_screwdriver_t01.mp4",
+    "success": true,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 4.440779738024428,
+    "caption": "UNSEEN effector, zero-shot \u00b7 hyb_bigc \u00b7 043_phillips_screwdriver: yaw180, 180 -> 4 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_hyb_bigc_043_phillips_screwdriver_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 15.570281196189198,
+    "caption": "UNSEEN effector, zero-shot \u00b7 hyb_bigc \u00b7 043_phillips_screwdriver: flip90, 90 -> 16 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_hyb_bigc_043_phillips_screwdriver_t03.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000129310155,
+    "th_final": 8.142336610373434,
+    "caption": "UNSEEN effector, zero-shot \u00b7 hyb_bigc \u00b7 043_phillips_screwdriver: yaw90, 90 -> 8 deg (success), real physics"
+   }
+  ],
+  "ood:hyb_bigc/007_tuna_fish_can": [
+   {
+    "src": "assets/videos/panel21_ood_hyb_bigc_007_tuna_fish_can_t00.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 18.82786786570919,
+    "caption": "UNSEEN effector, zero-shot \u00b7 hyb_bigc \u00b7 007_tuna_fish_can: yaw90, 90 -> 19 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_hyb_bigc_007_tuna_fish_can_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 17.389546287721448,
+    "caption": "UNSEEN effector, zero-shot \u00b7 hyb_bigc \u00b7 007_tuna_fish_can: flip90, 90 -> 17 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_hyb_bigc_007_tuna_fish_can_t03.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000129310155,
+    "th_final": 59.76608839688922,
+    "caption": "UNSEEN effector, zero-shot \u00b7 hyb_bigc \u00b7 007_tuna_fish_can: yaw90, 90 -> 60 deg (success), real physics"
+   }
+  ],
+  "ood:hyb_bigc/037_scissors": [
+   {
+    "src": "assets/videos/panel21_ood_hyb_bigc_037_scissors_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 18.362814105168606,
+    "caption": "UNSEEN effector, zero-shot \u00b7 hyb_bigc \u00b7 037_scissors: flip90, 90 -> 18 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_hyb_bigc_037_scissors_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 21.554599900009773,
+    "caption": "UNSEEN effector, zero-shot \u00b7 hyb_bigc \u00b7 037_scissors: flip90, 90 -> 22 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_hyb_bigc_037_scissors_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 28.159408802339176,
+    "caption": "UNSEEN effector, zero-shot \u00b7 hyb_bigc \u00b7 037_scissors: flip90, 90 -> 28 deg (success), real physics"
+   }
+  ],
+  "ood:skill_bigc/009_gelatin_box": [
+   {
+    "src": "assets/videos/panel21_ood_skill_bigc_009_gelatin_box_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 76.11130911074923,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_bigc \u00b7 009_gelatin_box: yaw90, 90 -> 76 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_bigc_009_gelatin_box_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 77.02508538697397,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_bigc \u00b7 009_gelatin_box: flip90, 90 -> 77 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_bigc_009_gelatin_box_t12.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999925384316,
+    "th_final": 24.193745393352863,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_bigc \u00b7 009_gelatin_box: yaw90, 90 -> 24 deg (success), real physics"
+   }
+  ],
+  "ood:skill_bigc/057_racquetball": [
+   {
+    "src": "assets/videos/panel21_ood_skill_bigc_057_racquetball_t03.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000129310155,
+    "th_final": 30.731324126175508,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_bigc \u00b7 057_racquetball: yaw90, 90 -> 31 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_bigc_057_racquetball_t06.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999720291619,
+    "th_final": 16.20685371429262,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_bigc \u00b7 057_racquetball: yaw90, 90 -> 16 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_bigc_057_racquetball_t09.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000294130797,
+    "th_final": 12.32873647594027,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_bigc \u00b7 057_racquetball: yaw90, 90 -> 12 deg (success), real physics"
+   }
+  ],
+  "ood:skill_bigc/043_phillips_screwdriver": [
+   {
+    "src": "assets/videos/panel21_ood_skill_bigc_043_phillips_screwdriver_t06.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999720291619,
+    "th_final": 29.53397585004948,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_bigc \u00b7 043_phillips_screwdriver: yaw90, 90 -> 30 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_bigc_043_phillips_screwdriver_t08.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000003,
+    "th_final": 58.561074625263956,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_bigc \u00b7 043_phillips_screwdriver: flip90, 90 -> 59 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_bigc_043_phillips_screwdriver_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 26.783682753993162,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_bigc \u00b7 043_phillips_screwdriver: flip90, 90 -> 27 deg (success), real physics"
+   }
+  ],
+  "ood:skill_bigc/007_tuna_fish_can": [
+   {
+    "src": "assets/videos/panel21_ood_skill_bigc_007_tuna_fish_can_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 20.097285139902862,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_bigc \u00b7 007_tuna_fish_can: flip90, 90 -> 20 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_bigc_007_tuna_fish_can_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 14.514540719210574,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_bigc \u00b7 007_tuna_fish_can: flip90, 90 -> 15 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_bigc_007_tuna_fish_can_t12.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999925384316,
+    "th_final": 22.195376790515258,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_bigc \u00b7 007_tuna_fish_can: yaw90, 90 -> 22 deg (success), real physics"
+   }
+  ],
+  "ood:skill_bigc/037_scissors": [
+   {
+    "src": "assets/videos/panel21_ood_skill_bigc_037_scissors_t00.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 22.50560936914014,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_bigc \u00b7 037_scissors: yaw90, 90 -> 23 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_bigc_037_scissors_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 14.582820382170217,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_bigc \u00b7 037_scissors: flip90, 90 -> 15 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_bigc_037_scissors_t09.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000294130797,
+    "th_final": 16.81852089921484,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_bigc \u00b7 037_scissors: yaw90, 90 -> 17 deg (success), real physics"
+   }
+  ],
+  "ood:skill_template/009_gelatin_box": [
+   {
+    "src": "assets/videos/panel21_ood_skill_template_009_gelatin_box_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 21.932969763994976,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_template \u00b7 009_gelatin_box: flip90, 90 -> 22 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_template_009_gelatin_box_t09.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000294130797,
+    "th_final": 8.671849960512366,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_template \u00b7 009_gelatin_box: yaw90, 90 -> 9 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_template_009_gelatin_box_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 90.59337714958322,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_template \u00b7 009_gelatin_box: flip90, 90 -> 91 deg (success), real physics"
+   }
+  ],
+  "ood:skill_template/057_racquetball": [
+   {
+    "src": "assets/videos/panel21_ood_skill_template_057_racquetball_t00.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 28.689077511800566,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_template \u00b7 057_racquetball: yaw90, 90 -> 29 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_template_057_racquetball_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 33.857610115128985,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_template \u00b7 057_racquetball: flip90, 90 -> 34 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_template_057_racquetball_t03.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000129310155,
+    "th_final": 20.195729376983888,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_template \u00b7 057_racquetball: yaw90, 90 -> 20 deg (success), real physics"
+   }
+  ],
+  "ood:skill_template/043_phillips_screwdriver": [
+   {
+    "src": "assets/videos/panel21_ood_skill_template_043_phillips_screwdriver_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 27.922162548728593,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_template \u00b7 043_phillips_screwdriver: flip90, 90 -> 28 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_template_043_phillips_screwdriver_t06.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999720291619,
+    "th_final": 29.231985029180528,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_template \u00b7 043_phillips_screwdriver: yaw90, 90 -> 29 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_template_043_phillips_screwdriver_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 34.49466875944457,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_template \u00b7 043_phillips_screwdriver: flip90, 90 -> 34 deg (success), real physics"
+   }
+  ],
+  "ood:skill_template/007_tuna_fish_can": [
+   {
+    "src": "assets/videos/panel21_ood_skill_template_007_tuna_fish_can_t06.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999720291619,
+    "th_final": 20.95518964160416,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_template \u00b7 007_tuna_fish_can: yaw90, 90 -> 21 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_template_007_tuna_fish_can_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 90.16819042193747,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_template \u00b7 007_tuna_fish_can: flip90, 90 -> 90 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_template_007_tuna_fish_can_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 11.00093247352125,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_template \u00b7 007_tuna_fish_can: flip90, 90 -> 11 deg (success), real physics"
+   }
+  ],
+  "ood:skill_template/037_scissors": [
+   {
+    "src": "assets/videos/panel21_ood_skill_template_037_scissors_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 131.5950218974544,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_template \u00b7 037_scissors: yaw90, 90 -> 132 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_template_037_scissors_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 13.191570701436115,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_template \u00b7 037_scissors: flip90, 90 -> 13 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_template_037_scissors_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 11.003334088114984,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_template \u00b7 037_scissors: flip90, 90 -> 11 deg (success), real physics"
+   }
+  ],
+  "ood:skill_oracle/009_gelatin_box": [
+   {
+    "src": "assets/videos/panel21_ood_skill_oracle_009_gelatin_box_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 76.55732278725893,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_oracle \u00b7 009_gelatin_box: yaw90, 90 -> 77 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_oracle_009_gelatin_box_t01.mp4",
+    "success": false,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 166.8408349983634,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_oracle \u00b7 009_gelatin_box: yaw180, 180 -> 167 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_oracle_009_gelatin_box_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 11.756108939523823,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_oracle \u00b7 009_gelatin_box: flip90, 90 -> 12 deg (success), real physics"
+   }
+  ],
+  "ood:skill_oracle/057_racquetball": [
+   {
+    "src": "assets/videos/panel21_ood_skill_oracle_057_racquetball_t00.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 9.62511794820519,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_oracle \u00b7 057_racquetball: yaw90, 90 -> 10 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_oracle_057_racquetball_t03.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000129310155,
+    "th_final": 10.257397024299728,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_oracle \u00b7 057_racquetball: yaw90, 90 -> 10 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_oracle_057_racquetball_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 11.04942819089515,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_oracle \u00b7 057_racquetball: flip90, 90 -> 11 deg (success), real physics"
+   }
+  ],
+  "ood:skill_oracle/043_phillips_screwdriver": [
+   {
+    "src": "assets/videos/panel21_ood_skill_oracle_043_phillips_screwdriver_t02.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 1.34762578714525,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_oracle \u00b7 043_phillips_screwdriver: flip90, 90 -> 1 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_oracle_043_phillips_screwdriver_t06.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999720291619,
+    "th_final": 8.630004330160958,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_oracle \u00b7 043_phillips_screwdriver: yaw90, 90 -> 9 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_oracle_043_phillips_screwdriver_t11.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000006,
+    "th_final": 90.11194988236133,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_oracle \u00b7 043_phillips_screwdriver: flip90, 90 -> 90 deg (success), real physics"
+   }
+  ],
+  "ood:skill_oracle/007_tuna_fish_can": [
+   {
+    "src": "assets/videos/panel21_ood_skill_oracle_007_tuna_fish_can_t00.mp4",
+    "success": false,
+    "goal": "yaw90",
+    "th0": 89.99999988033505,
+    "th_final": 73.37882479716693,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_oracle \u00b7 007_tuna_fish_can: yaw90, 90 -> 73 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_oracle_007_tuna_fish_can_t01.mp4",
+    "success": false,
+    "goal": "yaw180",
+    "th0": 179.99999988033505,
+    "th_final": 101.7380722823556,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_oracle \u00b7 007_tuna_fish_can: yaw180, 180 -> 102 deg (failure), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_oracle_007_tuna_fish_can_t14.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.0,
+    "th_final": 24.880499780702202,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_oracle \u00b7 007_tuna_fish_can: flip90, 90 -> 25 deg (success), real physics"
+   }
+  ],
+  "ood:skill_oracle/037_scissors": [
+   {
+    "src": "assets/videos/panel21_ood_skill_oracle_037_scissors_t06.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 89.99999720291619,
+    "th_final": 12.675967700786696,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_oracle \u00b7 037_scissors: yaw90, 90 -> 13 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_oracle_037_scissors_t08.mp4",
+    "success": true,
+    "goal": "flip90",
+    "th0": 90.00000000000003,
+    "th_final": 29.793873386984913,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_oracle \u00b7 037_scissors: flip90, 90 -> 30 deg (success), real physics"
+   },
+   {
+    "src": "assets/videos/panel21_ood_skill_oracle_037_scissors_t09.mp4",
+    "success": true,
+    "goal": "yaw90",
+    "th0": 90.00000294130797,
+    "th_final": 41.87062308822183,
+    "caption": "UNSEEN effector, zero-shot \u00b7 skill_oracle \u00b7 037_scissors: yaw90, 90 -> 42 deg (success), real physics"
+   }
+  ]
+ },
+ "primitive_videos": [
+  {
+   "src": "assets/videos/prim_press_drag_ycb_004_sugar_box.mp4",
+   "caption": "primitive unit test press drag ycb 004 sugar box: closed-loop execution from starts near the step, real physics"
+  },
+  {
+   "src": "assets/videos/prim_press_drag_ycb_013_apple.mp4",
+   "caption": "primitive unit test press drag ycb 013 apple: closed-loop execution from starts near the step, real physics"
+  },
+  {
+   "src": "assets/videos/prim_step_flip_ycb_013_apple.mp4",
+   "caption": "primitive unit test step flip ycb 013 apple: closed-loop execution from starts near the step, real physics"
+  }
+ ],
+ "figures": {},
+ "step_flip_videos": [
+  {
+   "src": "assets/videos/stepflip_013_apple.mp4",
+   "caption": "013_apple: flip while the cube touches the step (goal-free play, pass c24, tick 94), real physics"
+  },
+  {
+   "src": "assets/videos/stepflip_015_peach.mp4",
+   "caption": "015_peach: flip while the cube touches the step (goal-free play, pass c24, tick 197), real physics"
+  },
+  {
+   "src": "assets/videos/stepflip_017_orange.mp4",
+   "caption": "017_orange: flip while the cube touches the step (goal-free play, pass c24, tick 107), real physics"
+  },
+  {
+   "src": "assets/videos/stepflip_044_flat_screwdriver.mp4",
+   "caption": "044_flat_screwdriver: flip while the cube touches the step (goal-free play, pass c24, tick 194), real physics"
+  },
+  {
+   "src": "assets/videos/stepflip_056_tennis_ball.mp4",
+   "caption": "056_tennis_ball: flip while the cube touches the step (goal-free play, pass c24, tick 200), real physics"
+  },
+  {
+   "src": "assets/videos/stepflip_061_foam_brick.mp4",
+   "caption": "061_foam_brick: flip while the cube touches the step (goal-free play, pass c24, tick 57), real physics"
+  },
+  {
+   "src": "assets/videos/stepflip_004_sugar_box.mp4",
+   "caption": "004_sugar_box: flip while the cube touches the step (goal-free play, pass b22, tick 135), real physics"
+  },
+  {
+   "src": "assets/videos/stepflip_005_tomato_soup_can.mp4",
+   "caption": "005_tomato_soup_can: flip while the cube touches the step (goal-free play, pass b22, tick 122), real physics"
+  }
+ ]
+}

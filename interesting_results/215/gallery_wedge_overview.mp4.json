@@ -1,0 +1,16 @@
+{
+ "video": "gallery_wedge_overview.mp4",
+ "clips": [
+  "pair_wedge_t09-Great_Dinos_Tr-ii_s1_sc0.mp4",
+  "pair_wedge_t08-Guardians_of_t-iii_s1_sc2.mp4",
+  "pair_wedge_t03-Guardians_of_t-i_s1_sc1.mp4",
+  "pair_wedge_t12-Wrigley_Orbit_-i_s1_sc0.mp4"
+ ],
+ "separator_s": 0.4,
+ "size": [
+  1540,
+  432
+ ],
+ "fps": "20/1",
+ "note": "concatenation of rule-selected same-scene clips (DECISIONS 16); white separators between episodes"
+}

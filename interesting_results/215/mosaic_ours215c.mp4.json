@@ -1,0 +1,506 @@
+{
+ "cols": 3,
+ "cap": 400,
+ "slot_caps": [
+  400,
+  400,
+  400,
+  400,
+  400,
+  400,
+  200,
+  200
+ ],
+ "title": "ours215c (Phase 2.15): rows reorientation / reposition / repose; columns in-domain / one held-out axis / all held out; 6 successes then 2 failures per panel",
+ "slots": [
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_rot_00.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_rot_00.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_rot_00.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_pos_01.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_pos_01.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_pos_01.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_pose_02.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_pose_07.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_pose_07.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_rot_02.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_rot_02.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_rot_02.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_pos_02.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_pos_02.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_pos_02.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_pose_03.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_pose_14.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_pose_10.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_rot_04.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_rot_04.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_rot_06.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_pos_03.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_pos_04.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_pos_05.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_pose_04.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_pose_16.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_pose_16.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_rot_06.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_rot_05.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_rot_08.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_pos_04.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_pos_05.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_pos_06.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_pose_06.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_pose_18.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_pose_20.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_rot_08.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_rot_06.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_rot_10.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_pos_05.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_pos_07.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_pos_07.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_pose_10.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_pose_19.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_pose_22.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_rot_09.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_rot_08.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_rot_12.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_pos_07.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_pos_08.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_pos_08.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_pose_14.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_pose_22.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_pose_24.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_rot_01.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_rot_01.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_rot_03.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_pos_10.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_none_pos_26.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_pos_13.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_pose_01.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_pose_01.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_pose_01.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   }
+  ],
+  [
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_rot_03.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_rot_03.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_rot_04.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_pos_25.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trte_id_pos_20.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_pos_25.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_trtr_id_pose_05.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "in-domain"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tetr_id_pose_02.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "one held-out axis"
+   },
+   {
+    "rec": "results/phase_2_15/mpc/ours215c/official_t600/o_tete_ood_pose_04.json",
+    "manifest": "official",
+    "style": "slimforce",
+    "label": "all held out"
+   }
+  ]
+ ],
+ "rule": "make_videos210b.py mosaic rule (2026-11-05 revision), slim style",
+ "ns": 6,
+ "nf": 2,
+ "available": {
+  "reorientation|col0": [
+   36,
+   22
+  ],
+  "reorientation|col1": [
+   80,
+   60
+  ],
+  "reorientation|col2": [
+   14,
+   12
+  ],
+  "reposition|col0": [
+   45,
+   3
+  ],
+  "reposition|col1": [
+   114,
+   3
+  ],
+  "reposition|col2": [
+   22,
+   2
+  ],
+  "repose|col0": [
+   21,
+   27
+  ],
+  "repose|col1": [
+   39,
+   77
+  ],
+  "repose|col2": [
+   8,
+   13
+  ]
+ }
+}

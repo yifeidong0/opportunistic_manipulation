@@ -1,0 +1,509 @@
+{
+ "summary": {
+  "run": "results/phase_5_1/runs/confirm/G0c51_s0",
+  "attempted": 10,
+  "completed": 6,
+  "failed_by_mode": {
+   "diverged_pose": 2,
+   "entry_fail": 2
+  },
+  "by_category": {
+   "planar": {
+    "attempted": 2,
+    "completed": 1
+   },
+   "step_contact": {
+    "attempted": 3,
+    "completed": 1
+   },
+   "face_change": {
+    "attempted": 3,
+    "completed": 2
+   },
+   "edge": {
+    "attempted": 2,
+    "completed": 2
+   }
+  }
+ },
+ "chains": [
+  {
+   "category": "planar",
+   "root": "sG0c51s0-000048",
+   "n": 2,
+   "transitions": [
+    "tG0c51s0-000049",
+    "tG0c51s0-000051"
+   ],
+   "steps": [
+    {
+     "transition": "tG0c51s0-000049",
+     "family": "slide",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 49,
+     "dp_mm": 5.5,
+     "dq_deg": 1.1,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tG0c51s0-000051",
+     "family": "slide",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 93,
+     "dp_mm": 5.4,
+     "dq_deg": 1.4,
+     "support_ok": true,
+     "same_node": false
+    }
+   ],
+   "outcome": "completed",
+   "failure": null,
+   "root_restore_dp_mm": 0.005829518360415949,
+   "ticks": 142
+  },
+  {
+   "category": "planar",
+   "root": "sG0c51s0-000048",
+   "n": 2,
+   "transitions": [
+    "tG0c51s0-000049",
+    "tG0c51s0-000052"
+   ],
+   "steps": [
+    {
+     "transition": "tG0c51s0-000049",
+     "family": "slide",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 48,
+     "dp_mm": 9.9,
+     "dq_deg": 2.8,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tG0c51s0-000052",
+     "family": "poke",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 39,
+     "dp_mm": 22.2,
+     "dq_deg": 16.0,
+     "support_ok": true,
+     "same_node": false
+    }
+   ],
+   "outcome": "failed",
+   "failure": "diverged_pose",
+   "root_restore_dp_mm": 0.005829518360415949,
+   "ticks": 87
+  },
+  {
+   "category": "step_contact",
+   "root": "sG0c51s0-000108",
+   "n": 4,
+   "transitions": [
+    "tG0c51s0-000105",
+    "tG0c51s0-000110",
+    "tG0c51s0-000112",
+    "tG0c51s0-000116"
+   ],
+   "steps": [
+    {
+     "transition": "tG0c51s0-000105",
+     "family": "poke",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 34,
+     "dp_mm": 6.4,
+     "dq_deg": 1.2,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tG0c51s0-000110",
+     "family": "rand",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 46,
+     "dp_mm": 9.8,
+     "dq_deg": 3.8,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tG0c51s0-000112",
+     "family": "poke",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 40,
+     "dp_mm": 14.8,
+     "dq_deg": 0.8,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tG0c51s0-000116",
+     "family": "eflip5",
+     "endpoint": "aborted",
+     "reason": "align_no_contact",
+     "ticks": 129,
+     "dp_mm": 27.7,
+     "dq_deg": 8.5,
+     "support_ok": true,
+     "same_node": false
+    }
+   ],
+   "outcome": "failed",
+   "failure": "diverged_pose",
+   "root_restore_dp_mm": 0.005291367623703457,
+   "ticks": 249
+  },
+  {
+   "category": "step_contact",
+   "root": "sG0c51s0-000035",
+   "n": 4,
+   "transitions": [
+    "tG0c51s0-000034",
+    "tG0c51s0-000038",
+    "tG0c51s0-000067",
+    "tG0c51s0-000070"
+   ],
+   "steps": [
+    {
+     "transition": "tG0c51s0-000034",
+     "family": "yawarc",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 41,
+     "dp_mm": 0.4,
+     "dq_deg": 0.5,
+     "support_ok": true,
+     "same_node": true
+    },
+    {
+     "transition": "tG0c51s0-000038",
+     "family": "rand",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 50,
+     "dp_mm": 0.3,
+     "dq_deg": 0.5,
+     "support_ok": true,
+     "same_node": true
+    },
+    {
+     "transition": "tG0c51s0-000067",
+     "family": "tpivot",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 35,
+     "dp_mm": 4.5,
+     "dq_deg": 7.7,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tG0c51s0-000070",
+     "family": "rand",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 38,
+     "dp_mm": 2.7,
+     "dq_deg": 9.6,
+     "support_ok": true,
+     "same_node": true
+    }
+   ],
+   "outcome": "completed",
+   "failure": null,
+   "root_restore_dp_mm": 0.04004627446735413,
+   "ticks": 164
+  },
+  {
+   "category": "step_contact",
+   "root": "sG0c51s0-000108",
+   "n": 4,
+   "transitions": [
+    "tG0c51s0-000105",
+    "tG0c51s0-000110",
+    "tG0c51s0-000112",
+    "tG0c51s0-000115"
+   ],
+   "steps": [
+    {
+     "transition": "tG0c51s0-000105",
+     "family": "poke",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 34,
+     "dp_mm": 6.4,
+     "dq_deg": 1.2,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tG0c51s0-000110",
+     "family": "rand",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 46,
+     "dp_mm": 9.8,
+     "dq_deg": 3.8,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tG0c51s0-000112",
+     "family": "poke",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 40,
+     "dp_mm": 14.8,
+     "dq_deg": 0.8,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tG0c51s0-000115",
+     "family": "rand",
+     "endpoint": "entry_fail",
+     "reason": "kin",
+     "ticks": 0,
+     "dp_mm": 68.6,
+     "dq_deg": 13.1,
+     "support_ok": true,
+     "same_node": false
+    }
+   ],
+   "outcome": "failed",
+   "failure": "entry_fail",
+   "root_restore_dp_mm": 0.005291367623703457,
+   "ticks": 120
+  },
+  {
+   "category": "face_change",
+   "root": "sG0c51s0-000048",
+   "n": 3,
+   "transitions": [
+    "tG0c51s0-000049",
+    "tG0c51s0-000050",
+    "tG0c51s0-000055"
+   ],
+   "steps": [
+    {
+     "transition": "tG0c51s0-000049",
+     "family": "slide",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 48,
+     "dp_mm": 9.9,
+     "dq_deg": 2.8,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tG0c51s0-000050",
+     "family": "eflip5",
+     "endpoint": "timeout",
+     "reason": "max_ticks",
+     "ticks": 450,
+     "dp_mm": 76.7,
+     "dq_deg": 90.2,
+     "support_ok": false,
+     "same_node": false
+    },
+    {
+     "transition": "tG0c51s0-000055",
+     "family": "poke",
+     "endpoint": "entry_fail",
+     "reason": "no_tool_pose",
+     "ticks": 0,
+     "dp_mm": 76.5,
+     "dq_deg": 90.2,
+     "support_ok": false,
+     "same_node": false
+    }
+   ],
+   "outcome": "failed",
+   "failure": "entry_fail",
+   "root_restore_dp_mm": 0.005829518360415949,
+   "ticks": 498
+  },
+  {
+   "category": "face_change",
+   "root": "sG0c51s0-000035",
+   "n": 3,
+   "transitions": [
+    "tG0c51s0-000034",
+    "tG0c51s0-000039",
+    "tG0c51s0-000042"
+   ],
+   "steps": [
+    {
+     "transition": "tG0c51s0-000034",
+     "family": "yawarc",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 41,
+     "dp_mm": 0.4,
+     "dq_deg": 0.1,
+     "support_ok": true,
+     "same_node": true
+    },
+    {
+     "transition": "tG0c51s0-000039",
+     "family": "eflip5",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 163,
+     "dp_mm": 7.2,
+     "dq_deg": 2.4,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tG0c51s0-000042",
+     "family": "slide",
+     "endpoint": "no_contact",
+     "reason": "acq_timeout",
+     "ticks": 56,
+     "dp_mm": 15.5,
+     "dq_deg": 3.4,
+     "support_ok": true,
+     "same_node": false
+    }
+   ],
+   "outcome": "completed",
+   "failure": null,
+   "root_restore_dp_mm": 0.0471209118391901,
+   "ticks": 260
+  },
+  {
+   "category": "face_change",
+   "root": "sG0c51s0-000048",
+   "n": 3,
+   "transitions": [
+    "tG0c51s0-000049",
+    "tG0c51s0-000050",
+    "tG0c51s0-000054"
+   ],
+   "steps": [
+    {
+     "transition": "tG0c51s0-000049",
+     "family": "slide",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 50,
+     "dp_mm": 2.2,
+     "dq_deg": 1.5,
+     "support_ok": true,
+     "same_node": true
+    },
+    {
+     "transition": "tG0c51s0-000050",
+     "family": "eflip5",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 368,
+     "dp_mm": 18.9,
+     "dq_deg": 0.4,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tG0c51s0-000054",
+     "family": "eflip5",
+     "endpoint": "timeout",
+     "reason": "max_ticks",
+     "ticks": 450,
+     "dp_mm": 18.0,
+     "dq_deg": 0.3,
+     "support_ok": true,
+     "same_node": false
+    }
+   ],
+   "outcome": "completed",
+   "failure": null,
+   "root_restore_dp_mm": 0.005812324799237096,
+   "ticks": 868
+  },
+  {
+   "category": "edge",
+   "root": "sG0c51s0-000061",
+   "n": 2,
+   "transitions": [
+    "tG0c51s0-000059",
+    "tG0c51s0-000060"
+   ],
+   "steps": [
+    {
+     "transition": "tG0c51s0-000059",
+     "family": "slide",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 35,
+     "dp_mm": 0.5,
+     "dq_deg": 0.3,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tG0c51s0-000060",
+     "family": "hpivot",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 30,
+     "dp_mm": 10.1,
+     "dq_deg": 6.6,
+     "support_ok": true,
+     "same_node": false
+    }
+   ],
+   "outcome": "completed",
+   "failure": null,
+   "root_restore_dp_mm": 0.14706435557365305,
+   "ticks": 65
+  },
+  {
+   "category": "edge",
+   "root": "sG0c51s0-000061",
+   "n": 2,
+   "transitions": [
+    "tG0c51s0-000059",
+    "tG0c51s0-000061"
+   ],
+   "steps": [
+    {
+     "transition": "tG0c51s0-000059",
+     "family": "slide",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 35,
+     "dp_mm": 0.5,
+     "dq_deg": 0.3,
+     "support_ok": true,
+     "same_node": false
+    },
+    {
+     "transition": "tG0c51s0-000061",
+     "family": "slide",
+     "endpoint": "released_settled",
+     "reason": "settled",
+     "ticks": 45,
+     "dp_mm": 5.0,
+     "dq_deg": 2.4,
+     "support_ok": true,
+     "same_node": false
+    }
+   ],
+   "outcome": "completed",
+   "failure": null,
+   "root_restore_dp_mm": 0.14706435557365305,
+   "ticks": 80
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "runs": [
+  {
+   "run": "results/phase_5_1/runs/confirm/GR51_s0",
+   "arm": "GR51",
+   "seed": 0,
+   "transitions": 125,
+   "charged": 8014
+  },
+  {
+   "run": "results/phase_5_1/runs/confirm/GR51_s1",
+   "arm": "GR51",
+   "seed": 1,
+   "transitions": 125,
+   "charged": 8001
+  },
+  {
+   "run": "results/phase_5_1/runs/confirm/GR51_s2",
+   "arm": "GR51",
+   "seed": 2,
+   "transitions": 103,
+   "charged": 8062
+  }
+ ],
+ "speed": 8.0,
+ "frames": 12290,
+ "seconds": 409.6666666666667,
+ "wall_s": 214.5726602077484
+}

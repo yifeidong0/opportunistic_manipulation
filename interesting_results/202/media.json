@@ -1,0 +1,4128 @@
+{
+ "panel_videos": {
+  "eval/hyb_g1wide_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_hyb_g1wide_a200_004_sugar_box_t09.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g1wide_a200_004_sugar_box_t09.jpg",
+    "trial": 9,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 128,
+    "best": 7.569090588061723
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb_g1wide_a200_004_sugar_box_t12.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g1wide_a200_004_sugar_box_t12.jpg",
+    "trial": 12,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 195,
+    "best": 12.232927440403975
+   }
+  ],
+  "eval/hyb_g1wide_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_hyb_g1wide_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g1wide_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 106,
+    "best": 8.250049009386277
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb_g1wide_a200_013_apple_t02.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g1wide_a200_013_apple_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 100,
+    "best": 17.29737667474353
+   }
+  ],
+  "eval/hyb_g1wide_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_hyb_g1wide_a200_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g1wide_a200_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 194,
+    "best": 29.423593290190958
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb_g1wide_a200_030_fork_t06.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g1wide_a200_030_fork_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 116,
+    "best": 2.2888823241031604
+   }
+  ],
+  "eval/hyb_g1wide_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_hyb_g1wide_a200_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g1wide_a200_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 194,
+    "best": 14.955601303128821
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb_g1wide_a200_040_large_marker_t03.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g1wide_a200_040_large_marker_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 112,
+    "best": 6.93147870027517
+   }
+  ],
+  "eval/lib3_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_lib3_a200_004_sugar_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_lib3_a200_004_sugar_box_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 89.99999988033505
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib3_a200_004_sugar_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval_lib3_a200_004_sugar_box_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": false,
+    "t_success": null,
+    "best": 164.86050034150674
+   }
+  ],
+  "eval/lib3_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_lib3_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_lib3_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 67,
+    "best": 4.825207045996902
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib3_a200_013_apple_t02.mp4",
+    "poster": "assets/videos/panel22_eval_lib3_a200_013_apple_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 104,
+    "best": 9.502330393253954
+   }
+  ],
+  "eval/lib3_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_lib3_a200_030_fork_t01.mp4",
+    "poster": "assets/videos/panel22_eval_lib3_a200_030_fork_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 186,
+    "best": 17.6350014851519
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib3_a200_030_fork_t09.mp4",
+    "poster": "assets/videos/panel22_eval_lib3_a200_030_fork_t09.jpg",
+    "trial": 9,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 51,
+    "best": 24.50697502734927
+   }
+  ],
+  "eval/lib3_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_lib3_a200_040_large_marker_t03.mp4",
+    "poster": "assets/videos/panel22_eval_lib3_a200_040_large_marker_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 50,
+    "best": 9.204906105083706
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib3_a200_040_large_marker_t07.mp4",
+    "poster": "assets/videos/panel22_eval_lib3_a200_040_large_marker_t07.jpg",
+    "trial": 7,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 114,
+    "best": 0.1308638938792031
+   }
+  ],
+  "eval/hyb_g1wide_a300/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_hyb_g1wide_a300_004_sugar_box_t03.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g1wide_a300_004_sugar_box_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 142,
+    "best": 11.482484005499769
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb_g1wide_a300_004_sugar_box_t04.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g1wide_a300_004_sugar_box_t04.jpg",
+    "trial": 4,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 254,
+    "best": 16.75793360210784
+   }
+  ],
+  "eval/hyb_g1wide_a300/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_hyb_g1wide_a300_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g1wide_a300_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 106,
+    "best": 8.250049009386277
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb_g1wide_a300_013_apple_t01.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g1wide_a300_013_apple_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 219,
+    "best": 9.250791767286097
+   }
+  ],
+  "eval/hyb_g1wide_a300/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_hyb_g1wide_a300_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g1wide_a300_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 194,
+    "best": 29.262278608299294
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb_g1wide_a300_030_fork_t01.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g1wide_a300_030_fork_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 209,
+    "best": 11.245616341968779
+   }
+  ],
+  "eval/hyb_g1wide_a300/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_hyb_g1wide_a300_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g1wide_a300_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 194,
+    "best": 14.954563876261606
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb_g1wide_a300_040_large_marker_t01.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g1wide_a300_040_large_marker_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 223,
+    "best": 15.9243575773663
+   }
+  ],
+  "eval/hyb_g2wide_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_hyb_g2wide_a200_004_sugar_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g2wide_a200_004_sugar_box_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 162,
+    "best": 10.953843522822973
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb_g2wide_a200_004_sugar_box_t04.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g2wide_a200_004_sugar_box_t04.jpg",
+    "trial": 4,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 199,
+    "best": 20.09714410767577
+   }
+  ],
+  "eval/hyb_g2wide_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_hyb_g2wide_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g2wide_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 75,
+    "best": 9.726274151026555
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb_g2wide_a200_013_apple_t01.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g2wide_a200_013_apple_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 108,
+    "best": 7.802550933822643
+   }
+  ],
+  "eval/hyb_g2wide_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_hyb_g2wide_a200_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g2wide_a200_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 131,
+    "best": 8.865306820631659
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb_g2wide_a200_030_fork_t01.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g2wide_a200_030_fork_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 155,
+    "best": 3.363695491537268
+   }
+  ],
+  "eval/hyb_g2wide_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_hyb_g2wide_a200_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g2wide_a200_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 118,
+    "best": 7.816427018751494
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb_g2wide_a200_040_large_marker_t03.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_g2wide_a200_040_large_marker_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 123,
+    "best": 4.022636046075996
+   }
+  ],
+  "eval/lib12_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_lib12_a200_004_sugar_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_lib12_a200_004_sugar_box_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 146,
+    "best": 11.91112922258151
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib12_a200_004_sugar_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval_lib12_a200_004_sugar_box_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 157,
+    "best": 22.445240899242194
+   }
+  ],
+  "eval/lib12_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_lib12_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_lib12_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 71,
+    "best": 10.209124616715904
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib12_a200_013_apple_t01.mp4",
+    "poster": "assets/videos/panel22_eval_lib12_a200_013_apple_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 190,
+    "best": 25.613646766296192
+   }
+  ],
+  "eval/lib12_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_lib12_a200_030_fork_t03.mp4",
+    "poster": "assets/videos/panel22_eval_lib12_a200_030_fork_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 40,
+    "best": 0.8240717622902666
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib12_a200_030_fork_t04.mp4",
+    "poster": "assets/videos/panel22_eval_lib12_a200_030_fork_t04.jpg",
+    "trial": 4,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 141,
+    "best": 11.399630041120375
+   }
+  ],
+  "eval/lib12_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_lib12_a200_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval_lib12_a200_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 109,
+    "best": 10.40349364965024
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib12_a200_040_large_marker_t03.mp4",
+    "poster": "assets/videos/panel22_eval_lib12_a200_040_large_marker_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 143,
+    "best": 6.5179160692513864
+   }
+  ],
+  "eval/oracle3_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_oracle3_a200_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval_oracle3_a200_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 147,
+    "best": 8.677559445812356
+   },
+   {
+    "src": "assets/videos/panel22_eval_oracle3_a200_030_fork_t01.mp4",
+    "poster": "assets/videos/panel22_eval_oracle3_a200_030_fork_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 159,
+    "best": 22.733178158593496
+   }
+  ],
+  "eval30/hyb_g1wide_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g1wide_a200_004_sugar_box_t09.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g1wide_a200_004_sugar_box_t09.jpg",
+    "trial": 9,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 128,
+    "best": 7.569090588061723
+   },
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g1wide_a200_004_sugar_box_t12.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g1wide_a200_004_sugar_box_t12.jpg",
+    "trial": 12,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 195,
+    "best": 12.232927440403975
+   }
+  ],
+  "eval30/hyb_g1wide_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g1wide_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g1wide_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 106,
+    "best": 8.250049009386277
+   },
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g1wide_a200_013_apple_t02.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g1wide_a200_013_apple_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 100,
+    "best": 17.29737667474353
+   }
+  ],
+  "eval30/hyb_g1wide_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g1wide_a200_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g1wide_a200_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 194,
+    "best": 29.423593290190958
+   },
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g1wide_a200_030_fork_t06.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g1wide_a200_030_fork_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 116,
+    "best": 2.2888823241031604
+   }
+  ],
+  "eval30/hyb_g1wide_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g1wide_a200_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g1wide_a200_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 194,
+    "best": 14.955601303128821
+   },
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g1wide_a200_040_large_marker_t03.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g1wide_a200_040_large_marker_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 112,
+    "best": 6.93147870027517
+   }
+  ],
+  "eval30/lib3_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval30_lib3_a200_004_sugar_box_t15.mp4",
+    "poster": "assets/videos/panel22_eval30_lib3_a200_004_sugar_box_t15.jpg",
+    "trial": 15,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 149,
+    "best": 0.4046623902921915
+   },
+   {
+    "src": "assets/videos/panel22_eval30_lib3_a200_004_sugar_box_t25.mp4",
+    "poster": "assets/videos/panel22_eval30_lib3_a200_004_sugar_box_t25.jpg",
+    "trial": 25,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 119,
+    "best": 17.70397323928969
+   }
+  ],
+  "eval30/lib3_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval30_lib3_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_lib3_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 67,
+    "best": 4.825207045996902
+   },
+   {
+    "src": "assets/videos/panel22_eval30_lib3_a200_013_apple_t02.mp4",
+    "poster": "assets/videos/panel22_eval30_lib3_a200_013_apple_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 104,
+    "best": 9.502330393253954
+   }
+  ],
+  "eval30/lib3_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval30_lib3_a200_030_fork_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_lib3_a200_030_fork_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 186,
+    "best": 17.6350014851519
+   },
+   {
+    "src": "assets/videos/panel22_eval30_lib3_a200_030_fork_t09.mp4",
+    "poster": "assets/videos/panel22_eval30_lib3_a200_030_fork_t09.jpg",
+    "trial": 9,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 51,
+    "best": 24.50697502734927
+   }
+  ],
+  "eval30/lib3_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval30_lib3_a200_040_large_marker_t03.mp4",
+    "poster": "assets/videos/panel22_eval30_lib3_a200_040_large_marker_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 50,
+    "best": 9.204906105083706
+   },
+   {
+    "src": "assets/videos/panel22_eval30_lib3_a200_040_large_marker_t07.mp4",
+    "poster": "assets/videos/panel22_eval30_lib3_a200_040_large_marker_t07.jpg",
+    "trial": 7,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 114,
+    "best": 0.1308638938792031
+   }
+  ],
+  "eval30/oracle3_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval30_oracle3_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_oracle3_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 67,
+    "best": 10.812687513089628
+   },
+   {
+    "src": "assets/videos/panel22_eval30_oracle3_a200_013_apple_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_oracle3_a200_013_apple_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 178,
+    "best": 11.56200401991535
+   }
+  ],
+  "eval30/oracle3_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval30_oracle3_a200_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_oracle3_a200_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 47,
+    "best": 8.12074558736881
+   },
+   {
+    "src": "assets/videos/panel22_eval30_oracle3_a200_040_large_marker_t03.mp4",
+    "poster": "assets/videos/panel22_eval30_oracle3_a200_040_large_marker_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 92,
+    "best": 7.8969016927411655
+   }
+  ],
+  "eval_long/hyb_g1wide_a400/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_long_hyb_g1wide_a400_004_sugar_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval_long_hyb_g1wide_a400_004_sugar_box_t01.jpg",
+    "trial": 1,
+    "goal": "flip90_yaw90",
+    "success": true,
+    "t_success": 128,
+    "best": 12.003580323976827
+   },
+   {
+    "src": "assets/videos/panel22_eval_long_hyb_g1wide_a400_004_sugar_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_long_hyb_g1wide_a400_004_sugar_box_t00.jpg",
+    "trial": 0,
+    "goal": "flip180",
+    "success": false,
+    "t_success": null,
+    "best": 178.53115624568366
+   }
+  ],
+  "eval_long/hyb_g1wide_a400/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_long_hyb_g1wide_a400_013_apple_t01.mp4",
+    "poster": "assets/videos/panel22_eval_long_hyb_g1wide_a400_013_apple_t01.jpg",
+    "trial": 1,
+    "goal": "flip90_yaw90",
+    "success": true,
+    "t_success": 132,
+    "best": 10.070430795111411
+   },
+   {
+    "src": "assets/videos/panel22_eval_long_hyb_g1wide_a400_013_apple_t02.mp4",
+    "poster": "assets/videos/panel22_eval_long_hyb_g1wide_a400_013_apple_t02.jpg",
+    "trial": 2,
+    "goal": "flip180",
+    "success": true,
+    "t_success": 256,
+    "best": 12.65080384231082
+   }
+  ],
+  "eval_long/hyb_g1wide_a400/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_long_hyb_g1wide_a400_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval_long_hyb_g1wide_a400_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "flip180",
+    "success": false,
+    "t_success": null,
+    "best": 170.6603821010932
+   },
+   {
+    "src": "assets/videos/panel22_eval_long_hyb_g1wide_a400_040_large_marker_t01.mp4",
+    "poster": "assets/videos/panel22_eval_long_hyb_g1wide_a400_040_large_marker_t01.jpg",
+    "trial": 1,
+    "goal": "flip90_yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 82.97050528683764
+   }
+  ],
+  "eval_long/oracle3_a400/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_long_oracle3_a400_013_apple_t08.mp4",
+    "poster": "assets/videos/panel22_eval_long_oracle3_a400_013_apple_t08.jpg",
+    "trial": 8,
+    "goal": "flip180",
+    "success": true,
+    "t_success": 111,
+    "best": 2.3783887075411485
+   },
+   {
+    "src": "assets/videos/panel22_eval_long_oracle3_a400_013_apple_t09.mp4",
+    "poster": "assets/videos/panel22_eval_long_oracle3_a400_013_apple_t09.jpg",
+    "trial": 9,
+    "goal": "flip90_yaw90",
+    "success": true,
+    "t_success": 65,
+    "best": 11.034893598552012
+   }
+  ],
+  "eval_long/oracle3_a400/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_long_oracle3_a400_040_large_marker_t09.mp4",
+    "poster": "assets/videos/panel22_eval_long_oracle3_a400_040_large_marker_t09.jpg",
+    "trial": 9,
+    "goal": "flip90_yaw90",
+    "success": true,
+    "t_success": 83,
+    "best": 1.8202639857282186
+   },
+   {
+    "src": "assets/videos/panel22_eval_long_oracle3_a400_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval_long_oracle3_a400_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "flip180",
+    "success": false,
+    "t_success": null,
+    "best": 141.0840961659097
+   }
+  ],
+  "eval_ood/hyb_g1wide_a200/007_tuna_fish_can": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g1wide_a200_007_tuna_fish_can_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g1wide_a200_007_tuna_fish_can_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 74,
+    "best": 1.2365729109768795
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g1wide_a200_007_tuna_fish_can_t02.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g1wide_a200_007_tuna_fish_can_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 59,
+    "best": 6.488202214290649
+   }
+  ],
+  "eval_ood/hyb_g1wide_a200/009_gelatin_box": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g1wide_a200_009_gelatin_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g1wide_a200_009_gelatin_box_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 136,
+    "best": 9.099141102957457
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g1wide_a200_009_gelatin_box_t02.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g1wide_a200_009_gelatin_box_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 55,
+    "best": 4.877763220859671
+   }
+  ],
+  "eval_ood/hyb_g1wide_a200/037_scissors": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g1wide_a200_037_scissors_t06.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g1wide_a200_037_scissors_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 56,
+    "best": 11.20479437375299
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g1wide_a200_037_scissors_t09.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g1wide_a200_037_scissors_t09.jpg",
+    "trial": 9,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 128,
+    "best": 2.5774067448341462
+   }
+  ],
+  "eval_ood/hyb_g1wide_a200/043_phillips_screwdriver": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g1wide_a200_043_phillips_screwdriver_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g1wide_a200_043_phillips_screwdriver_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 106,
+    "best": 5.461246852028585
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g1wide_a200_043_phillips_screwdriver_t03.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g1wide_a200_043_phillips_screwdriver_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 190,
+    "best": 11.572901753684187
+   }
+  ],
+  "eval_ood/hyb_g1wide_a200/057_racquetball": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g1wide_a200_057_racquetball_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g1wide_a200_057_racquetball_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 37,
+    "best": 2.0042416580141422
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g1wide_a200_057_racquetball_t02.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g1wide_a200_057_racquetball_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 61,
+    "best": 9.2131147191478
+   }
+  ],
+  "eval_ood/hyb_g1wide_few_a200/007_tuna_fish_can": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g1wide_few_a200_007_tuna_fish_can_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g1wide_few_a200_007_tuna_fish_can_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 39,
+    "best": 5.097120649230713
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g1wide_few_a200_007_tuna_fish_can_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g1wide_few_a200_007_tuna_fish_can_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 134,
+    "best": 22.43337186479314
+   }
+  ],
+  "eval_ood/hyb_g1wide_few_a200/009_gelatin_box": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g1wide_few_a200_009_gelatin_box_t03.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g1wide_few_a200_009_gelatin_box_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 157,
+    "best": 24.921052247899528
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g1wide_few_a200_009_gelatin_box_t06.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g1wide_few_a200_009_gelatin_box_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 44,
+    "best": 1.6250861510886974
+   }
+  ],
+  "eval_ood/hyb_g1wide_few_a200/037_scissors": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g1wide_few_a200_037_scissors_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g1wide_few_a200_037_scissors_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 70.1499420491508
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g1wide_few_a200_037_scissors_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g1wide_few_a200_037_scissors_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": false,
+    "t_success": null,
+    "best": 142.80440436235264
+   }
+  ],
+  "eval_ood/hyb_g1wide_few_a200/043_phillips_screwdriver": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g1wide_few_a200_043_phillips_screwdriver_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g1wide_few_a200_043_phillips_screwdriver_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 106,
+    "best": 11.98020468626862
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g1wide_few_a200_043_phillips_screwdriver_t06.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g1wide_few_a200_043_phillips_screwdriver_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 192,
+    "best": 0.28598871239146834
+   }
+  ],
+  "eval_ood/hyb_g1wide_few_a200/057_racquetball": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g1wide_few_a200_057_racquetball_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g1wide_few_a200_057_racquetball_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 45,
+    "best": 0.5192579021207057
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g1wide_few_a200_057_racquetball_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g1wide_few_a200_057_racquetball_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 135,
+    "best": 2.2259787052211455
+   }
+  ],
+  "eval_ood/hyb_g2wide_a200/009_gelatin_box": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a200_009_gelatin_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a200_009_gelatin_box_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 100,
+    "best": 4.632178807830294
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a200_009_gelatin_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a200_009_gelatin_box_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 159,
+    "best": 3.053816322475686
+   }
+  ],
+  "eval_ood/lib3_a200/007_tuna_fish_can": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib3_a200_007_tuna_fish_can_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib3_a200_007_tuna_fish_can_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 74,
+    "best": 8.79173419300957
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib3_a200_007_tuna_fish_can_t02.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib3_a200_007_tuna_fish_can_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 124,
+    "best": 15.764954847561945
+   }
+  ],
+  "eval_ood/lib3_a200/009_gelatin_box": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib3_a200_009_gelatin_box_t03.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib3_a200_009_gelatin_box_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 155,
+    "best": 7.044043111608693
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib3_a200_009_gelatin_box_t04.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib3_a200_009_gelatin_box_t04.jpg",
+    "trial": 4,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 110,
+    "best": 8.345131238536192
+   }
+  ],
+  "eval_ood/lib3_a200/037_scissors": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib3_a200_037_scissors_t09.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib3_a200_037_scissors_t09.jpg",
+    "trial": 9,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 55,
+    "best": 9.509003658654601
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib3_a200_037_scissors_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib3_a200_037_scissors_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 89.99999988033505
+   }
+  ],
+  "eval_ood/lib3_a200/043_phillips_screwdriver": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib3_a200_043_phillips_screwdriver_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib3_a200_043_phillips_screwdriver_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 140,
+    "best": 12.101517657763342
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib3_a200_043_phillips_screwdriver_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib3_a200_043_phillips_screwdriver_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 89.99999988033505
+   }
+  ],
+  "eval_ood/lib3_a200/057_racquetball": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib3_a200_057_racquetball_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib3_a200_057_racquetball_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 37,
+    "best": 8.638346111973036
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib3_a200_057_racquetball_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib3_a200_057_racquetball_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 102,
+    "best": 7.975754867195446
+   }
+  ],
+  "eval/model_g1wide_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_model_g1wide_a200_004_sugar_box_t06.mp4",
+    "poster": "assets/videos/panel22_eval_model_g1wide_a200_004_sugar_box_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 127,
+    "best": 3.874323713898797
+   },
+   {
+    "src": "assets/videos/panel22_eval_model_g1wide_a200_004_sugar_box_t09.mp4",
+    "poster": "assets/videos/panel22_eval_model_g1wide_a200_004_sugar_box_t09.jpg",
+    "trial": 9,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 94,
+    "best": 11.804948365357099
+   }
+  ],
+  "eval/model_g1wide_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_model_g1wide_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_model_g1wide_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 105,
+    "best": 9.88747070195561
+   },
+   {
+    "src": "assets/videos/panel22_eval_model_g1wide_a200_013_apple_t02.mp4",
+    "poster": "assets/videos/panel22_eval_model_g1wide_a200_013_apple_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 103,
+    "best": 12.019107730597055
+   }
+  ],
+  "eval/model_g1wide_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_model_g1wide_a200_030_fork_t01.mp4",
+    "poster": "assets/videos/panel22_eval_model_g1wide_a200_030_fork_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 196,
+    "best": 24.356071603554113
+   },
+   {
+    "src": "assets/videos/panel22_eval_model_g1wide_a200_030_fork_t06.mp4",
+    "poster": "assets/videos/panel22_eval_model_g1wide_a200_030_fork_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 137,
+    "best": 23.768309471019727
+   }
+  ],
+  "eval/model_g1wide_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_model_g1wide_a200_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval_model_g1wide_a200_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 84,
+    "best": 10.892015610986881
+   },
+   {
+    "src": "assets/videos/panel22_eval_model_g1wide_a200_040_large_marker_t03.mp4",
+    "poster": "assets/videos/panel22_eval_model_g1wide_a200_040_large_marker_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 133,
+    "best": 9.295199830737541
+   }
+  ],
+  "eval/oracle3_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_oracle3_a200_004_sugar_box_t03.mp4",
+    "poster": "assets/videos/panel22_eval_oracle3_a200_004_sugar_box_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 128,
+    "best": 1.9624087283008878
+   },
+   {
+    "src": "assets/videos/panel22_eval_oracle3_a200_004_sugar_box_t06.mp4",
+    "poster": "assets/videos/panel22_eval_oracle3_a200_004_sugar_box_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 114,
+    "best": 8.643561321674014
+   }
+  ],
+  "eval/oracle3_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_oracle3_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_oracle3_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 67,
+    "best": 10.812687513089628
+   },
+   {
+    "src": "assets/videos/panel22_eval_oracle3_a200_013_apple_t01.mp4",
+    "poster": "assets/videos/panel22_eval_oracle3_a200_013_apple_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 178,
+    "best": 11.56200401991535
+   }
+  ],
+  "eval/oracle3_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_oracle3_a200_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval_oracle3_a200_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 47,
+    "best": 8.12074558736881
+   },
+   {
+    "src": "assets/videos/panel22_eval_oracle3_a200_040_large_marker_t03.mp4",
+    "poster": "assets/videos/panel22_eval_oracle3_a200_040_large_marker_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 92,
+    "best": 7.8969016927411655
+   }
+  ],
+  "eval30/hyb_g2wide_a300/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a300_004_sugar_box_t03.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a300_004_sugar_box_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 102,
+    "best": 8.917579579139147
+   },
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a300_004_sugar_box_t04.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a300_004_sugar_box_t04.jpg",
+    "trial": 4,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 171,
+    "best": 0.03504838709468536
+   }
+  ],
+  "eval30/hyb_g2wide_a300/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a300_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a300_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 75,
+    "best": 9.726274151026555
+   },
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a300_013_apple_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a300_013_apple_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 108,
+    "best": 7.802550933822643
+   }
+  ],
+  "eval30/hyb_g2wide_a300/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a300_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a300_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 131,
+    "best": 8.865306820631659
+   },
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a300_030_fork_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a300_030_fork_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 155,
+    "best": 3.363695491537268
+   }
+  ],
+  "eval30/hyb_g2wide_a300/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a300_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a300_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 118,
+    "best": 7.816427018751494
+   },
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a300_040_large_marker_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a300_040_large_marker_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 206,
+    "best": 11.407503484712894
+   }
+  ],
+  "eval30/lib12_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval30_lib12_a200_004_sugar_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_lib12_a200_004_sugar_box_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 146,
+    "best": 11.91112922258151
+   },
+   {
+    "src": "assets/videos/panel22_eval30_lib12_a200_004_sugar_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_lib12_a200_004_sugar_box_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 157,
+    "best": 22.445240899242194
+   }
+  ],
+  "eval30/lib12_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval30_lib12_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_lib12_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 71,
+    "best": 10.209124616715904
+   },
+   {
+    "src": "assets/videos/panel22_eval30_lib12_a200_013_apple_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_lib12_a200_013_apple_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 190,
+    "best": 25.613646766296192
+   }
+  ],
+  "eval30/lib12_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval30_lib12_a200_030_fork_t03.mp4",
+    "poster": "assets/videos/panel22_eval30_lib12_a200_030_fork_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 40,
+    "best": 0.8240717622902666
+   },
+   {
+    "src": "assets/videos/panel22_eval30_lib12_a200_030_fork_t04.mp4",
+    "poster": "assets/videos/panel22_eval30_lib12_a200_030_fork_t04.jpg",
+    "trial": 4,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 141,
+    "best": 11.399630041120375
+   }
+  ],
+  "eval30/lib12_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval30_lib12_a200_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_lib12_a200_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 109,
+    "best": 10.40349364965024
+   },
+   {
+    "src": "assets/videos/panel22_eval30_lib12_a200_040_large_marker_t03.mp4",
+    "poster": "assets/videos/panel22_eval30_lib12_a200_040_large_marker_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 143,
+    "best": 6.5179160692513864
+   }
+  ],
+  "eval30/lib12_a300/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval30_lib12_a300_004_sugar_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_lib12_a300_004_sugar_box_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 146,
+    "best": 11.911129222580243
+   },
+   {
+    "src": "assets/videos/panel22_eval30_lib12_a300_004_sugar_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_lib12_a300_004_sugar_box_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 157,
+    "best": 11.493231000622503
+   }
+  ],
+  "eval30/lib12_a300/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval30_lib12_a300_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_lib12_a300_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 71,
+    "best": 10.209124616714877
+   },
+   {
+    "src": "assets/videos/panel22_eval30_lib12_a300_013_apple_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_lib12_a300_013_apple_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 190,
+    "best": 6.680908955784081
+   }
+  ],
+  "eval30/lib12_a300/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval30_lib12_a300_030_fork_t04.mp4",
+    "poster": "assets/videos/panel22_eval30_lib12_a300_030_fork_t04.jpg",
+    "trial": 4,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 141,
+    "best": 7.773588032988128
+   },
+   {
+    "src": "assets/videos/panel22_eval30_lib12_a300_030_fork_t06.mp4",
+    "poster": "assets/videos/panel22_eval30_lib12_a300_030_fork_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 88,
+    "best": 10.90176083217306
+   }
+  ],
+  "eval30/lib12_a300/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval30_lib12_a300_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_lib12_a300_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 109,
+    "best": 10.40349364965024
+   },
+   {
+    "src": "assets/videos/panel22_eval30_lib12_a300_040_large_marker_t03.mp4",
+    "poster": "assets/videos/panel22_eval30_lib12_a300_040_large_marker_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 199,
+    "best": 19.179332995986904
+   }
+  ],
+  "eval30/oracle3_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval30_oracle3_a200_004_sugar_box_t03.mp4",
+    "poster": "assets/videos/panel22_eval30_oracle3_a200_004_sugar_box_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 128,
+    "best": 1.9624087283008878
+   },
+   {
+    "src": "assets/videos/panel22_eval30_oracle3_a200_004_sugar_box_t06.mp4",
+    "poster": "assets/videos/panel22_eval30_oracle3_a200_004_sugar_box_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 114,
+    "best": 8.643561321674014
+   }
+  ],
+  "eval30/oracle3_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval30_oracle3_a200_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_oracle3_a200_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 147,
+    "best": 8.677559445812356
+   },
+   {
+    "src": "assets/videos/panel22_eval30_oracle3_a200_030_fork_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_oracle3_a200_030_fork_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 159,
+    "best": 22.733178158593496
+   }
+  ],
+  "eval_abl/hyb_g1wide_flipboost_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_abl_hyb_g1wide_flipboost_a200_004_sugar_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_abl_hyb_g1wide_flipboost_a200_004_sugar_box_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 83.55318107069847
+   },
+   {
+    "src": "assets/videos/panel22_eval_abl_hyb_g1wide_flipboost_a200_004_sugar_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval_abl_hyb_g1wide_flipboost_a200_004_sugar_box_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": false,
+    "t_success": null,
+    "best": 166.38403061128716
+   }
+  ],
+  "eval_abl/hyb_g1wide_flipboost_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_abl_hyb_g1wide_flipboost_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_abl_hyb_g1wide_flipboost_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 106,
+    "best": 8.250049009386277
+   },
+   {
+    "src": "assets/videos/panel22_eval_abl_hyb_g1wide_flipboost_a200_013_apple_t02.mp4",
+    "poster": "assets/videos/panel22_eval_abl_hyb_g1wide_flipboost_a200_013_apple_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 64,
+    "best": 11.99345783032317
+   }
+  ],
+  "eval_abl/hyb_g1wide_flipboost_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_abl_hyb_g1wide_flipboost_a200_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval_abl_hyb_g1wide_flipboost_a200_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 194,
+    "best": 29.42359017737288
+   },
+   {
+    "src": "assets/videos/panel22_eval_abl_hyb_g1wide_flipboost_a200_030_fork_t06.mp4",
+    "poster": "assets/videos/panel22_eval_abl_hyb_g1wide_flipboost_a200_030_fork_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 116,
+    "best": 1.2121210386637877
+   }
+  ],
+  "eval_abl/hyb_g1wide_flipboost_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_abl_hyb_g1wide_flipboost_a200_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval_abl_hyb_g1wide_flipboost_a200_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 194,
+    "best": 14.955601303128821
+   },
+   {
+    "src": "assets/videos/panel22_eval_abl_hyb_g1wide_flipboost_a200_040_large_marker_t03.mp4",
+    "poster": "assets/videos/panel22_eval_abl_hyb_g1wide_flipboost_a200_040_large_marker_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 100,
+    "best": 1.88643513667345
+   }
+  ],
+  "eval_flip/hyb5_g2wide_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_flip_hyb5_g2wide_a200_004_sugar_box_t03.mp4",
+    "poster": "assets/videos/panel22_eval_flip_hyb5_g2wide_a200_004_sugar_box_t03.jpg",
+    "trial": 3,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 53,
+    "best": 19.555625495271688
+   },
+   {
+    "src": "assets/videos/panel22_eval_flip_hyb5_g2wide_a200_004_sugar_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_flip_hyb5_g2wide_a200_004_sugar_box_t00.jpg",
+    "trial": 0,
+    "goal": "flip90",
+    "success": false,
+    "t_success": null,
+    "best": 89.99997288312561
+   }
+  ],
+  "eval_flip/hyb5_g2wide_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_flip_hyb5_g2wide_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_flip_hyb5_g2wide_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 63,
+    "best": 12.050575791907924
+   },
+   {
+    "src": "assets/videos/panel22_eval_flip_hyb5_g2wide_a200_013_apple_t01.mp4",
+    "poster": "assets/videos/panel22_eval_flip_hyb5_g2wide_a200_013_apple_t01.jpg",
+    "trial": 1,
+    "goal": "flip90",
+    "success": false,
+    "t_success": null,
+    "best": 32.07799345688967
+   }
+  ],
+  "eval_flip/hyb5_g2wide_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_flip_hyb5_g2wide_a200_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval_flip_hyb5_g2wide_a200_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "flip90",
+    "success": false,
+    "t_success": null,
+    "best": 89.999966801681
+   },
+   {
+    "src": "assets/videos/panel22_eval_flip_hyb5_g2wide_a200_030_fork_t01.mp4",
+    "poster": "assets/videos/panel22_eval_flip_hyb5_g2wide_a200_030_fork_t01.jpg",
+    "trial": 1,
+    "goal": "flip90",
+    "success": false,
+    "t_success": null,
+    "best": 90.0
+   }
+  ],
+  "eval_flip/hyb5_g2wide_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_flip_hyb5_g2wide_a200_040_large_marker_t03.mp4",
+    "poster": "assets/videos/panel22_eval_flip_hyb5_g2wide_a200_040_large_marker_t03.jpg",
+    "trial": 3,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 182,
+    "best": 21.284236307896453
+   },
+   {
+    "src": "assets/videos/panel22_eval_flip_hyb5_g2wide_a200_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval_flip_hyb5_g2wide_a200_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "flip90",
+    "success": false,
+    "t_success": null,
+    "best": 57.24697768525641
+   }
+  ],
+  "eval_flip/oracle3_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_flip_oracle3_a200_004_sugar_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_flip_oracle3_a200_004_sugar_box_t00.jpg",
+    "trial": 0,
+    "goal": "flip90",
+    "success": false,
+    "t_success": null,
+    "best": 89.99851616657901
+   },
+   {
+    "src": "assets/videos/panel22_eval_flip_oracle3_a200_004_sugar_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval_flip_oracle3_a200_004_sugar_box_t01.jpg",
+    "trial": 1,
+    "goal": "flip90",
+    "success": false,
+    "t_success": null,
+    "best": 90.0
+   }
+  ],
+  "eval_flip/oracle3_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_flip_oracle3_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_flip_oracle3_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 116,
+    "best": 11.384228948095332
+   },
+   {
+    "src": "assets/videos/panel22_eval_flip_oracle3_a200_013_apple_t02.mp4",
+    "poster": "assets/videos/panel22_eval_flip_oracle3_a200_013_apple_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 160,
+    "best": 22.52805677938168
+   }
+  ],
+  "eval_flip/oracle3_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_flip_oracle3_a200_030_fork_t03.mp4",
+    "poster": "assets/videos/panel22_eval_flip_oracle3_a200_030_fork_t03.jpg",
+    "trial": 3,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 181,
+    "best": 26.454344254185198
+   },
+   {
+    "src": "assets/videos/panel22_eval_flip_oracle3_a200_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval_flip_oracle3_a200_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "flip90",
+    "success": false,
+    "t_success": null,
+    "best": 89.99997231773659
+   }
+  ],
+  "eval_flip/oracle3_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_flip_oracle3_a200_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval_flip_oracle3_a200_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "flip90",
+    "success": false,
+    "t_success": null,
+    "best": 59.592085658207125
+   },
+   {
+    "src": "assets/videos/panel22_eval_flip_oracle3_a200_040_large_marker_t01.mp4",
+    "poster": "assets/videos/panel22_eval_flip_oracle3_a200_040_large_marker_t01.jpg",
+    "trial": 1,
+    "goal": "flip90",
+    "success": false,
+    "t_success": null,
+    "best": 86.37495381715405
+   }
+  ],
+  "eval_flip/oracle5_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_flip_oracle5_a200_004_sugar_box_t03.mp4",
+    "poster": "assets/videos/panel22_eval_flip_oracle5_a200_004_sugar_box_t03.jpg",
+    "trial": 3,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 55,
+    "best": 7.509658737958933
+   },
+   {
+    "src": "assets/videos/panel22_eval_flip_oracle5_a200_004_sugar_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_flip_oracle5_a200_004_sugar_box_t00.jpg",
+    "trial": 0,
+    "goal": "flip90",
+    "success": false,
+    "t_success": null,
+    "best": 89.9894233246446
+   }
+  ],
+  "eval_flip/oracle5_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_flip_oracle5_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_flip_oracle5_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 187,
+    "best": 23.01460897321
+   },
+   {
+    "src": "assets/videos/panel22_eval_flip_oracle5_a200_013_apple_t01.mp4",
+    "poster": "assets/videos/panel22_eval_flip_oracle5_a200_013_apple_t01.jpg",
+    "trial": 1,
+    "goal": "flip90",
+    "success": false,
+    "t_success": null,
+    "best": 33.00853695815224
+   }
+  ],
+  "eval_flip/oracle5_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_flip_oracle5_a200_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval_flip_oracle5_a200_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "flip90",
+    "success": false,
+    "t_success": null,
+    "best": 89.98487483541074
+   },
+   {
+    "src": "assets/videos/panel22_eval_flip_oracle5_a200_030_fork_t01.mp4",
+    "poster": "assets/videos/panel22_eval_flip_oracle5_a200_030_fork_t01.jpg",
+    "trial": 1,
+    "goal": "flip90",
+    "success": false,
+    "t_success": null,
+    "best": 89.84495566518599
+   }
+  ],
+  "eval_flip/oracle5_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_flip_oracle5_a200_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval_flip_oracle5_a200_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "flip90",
+    "success": false,
+    "t_success": null,
+    "best": 89.9565832204557
+   },
+   {
+    "src": "assets/videos/panel22_eval_flip_oracle5_a200_040_large_marker_t01.mp4",
+    "poster": "assets/videos/panel22_eval_flip_oracle5_a200_040_large_marker_t01.jpg",
+    "trial": 1,
+    "goal": "flip90",
+    "success": false,
+    "t_success": null,
+    "best": 56.996555616878744
+   }
+  ],
+  "eval_long/oracle3_a400/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_long_oracle3_a400_004_sugar_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_long_oracle3_a400_004_sugar_box_t00.jpg",
+    "trial": 0,
+    "goal": "flip180",
+    "success": false,
+    "t_success": null,
+    "best": 147.99125421812877
+   },
+   {
+    "src": "assets/videos/panel22_eval_long_oracle3_a400_004_sugar_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval_long_oracle3_a400_004_sugar_box_t01.jpg",
+    "trial": 1,
+    "goal": "flip90_yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 71.55711206876315
+   }
+  ],
+  "eval_ood/hyb_g2wide_a200/007_tuna_fish_can": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a200_007_tuna_fish_can_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a200_007_tuna_fish_can_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 198,
+    "best": 4.880030960087774
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a200_007_tuna_fish_can_t02.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a200_007_tuna_fish_can_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 128,
+    "best": 12.099866373695427
+   }
+  ],
+  "eval_ood/hyb_g2wide_a200/037_scissors": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a200_037_scissors_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a200_037_scissors_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 82,
+    "best": 1.971685134941475
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a200_037_scissors_t03.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a200_037_scissors_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 138,
+    "best": 9.075503444893116
+   }
+  ],
+  "eval_ood/hyb_g2wide_a200/043_phillips_screwdriver": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a200_043_phillips_screwdriver_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a200_043_phillips_screwdriver_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 90,
+    "best": 8.78841311874574
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a200_043_phillips_screwdriver_t06.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a200_043_phillips_screwdriver_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 191,
+    "best": 4.904690916885727
+   }
+  ],
+  "eval_ood/hyb_g2wide_a200/057_racquetball": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a200_057_racquetball_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a200_057_racquetball_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 48,
+    "best": 8.578746388104808
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a200_057_racquetball_t02.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a200_057_racquetball_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 66,
+    "best": 12.000078435621191
+   }
+  ],
+  "eval_ood/hyb_g2wide_a300/007_tuna_fish_can": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a300_007_tuna_fish_can_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a300_007_tuna_fish_can_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 198,
+    "best": 4.880030960087774
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a300_007_tuna_fish_can_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a300_007_tuna_fish_can_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 239,
+    "best": 8.134964527639186
+   }
+  ],
+  "eval_ood/hyb_g2wide_a300/009_gelatin_box": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a300_009_gelatin_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a300_009_gelatin_box_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 100,
+    "best": 4.632178807830294
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a300_009_gelatin_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a300_009_gelatin_box_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 159,
+    "best": 3.053816322475686
+   }
+  ],
+  "eval_ood/hyb_g2wide_a300/037_scissors": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a300_037_scissors_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a300_037_scissors_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 82,
+    "best": 1.971685134941475
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a300_037_scissors_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a300_037_scissors_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 203,
+    "best": 10.041764695945687
+   }
+  ],
+  "eval_ood/hyb_g2wide_a300/043_phillips_screwdriver": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a300_043_phillips_screwdriver_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a300_043_phillips_screwdriver_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 90,
+    "best": 8.78841311874574
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a300_043_phillips_screwdriver_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a300_043_phillips_screwdriver_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 294,
+    "best": 10.5146088215599
+   }
+  ],
+  "eval_ood/hyb_g2wide_a300/057_racquetball": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a300_057_racquetball_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a300_057_racquetball_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 48,
+    "best": 8.57874638810439
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a300_057_racquetball_t03.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a300_057_racquetball_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 148,
+    "best": 7.344850693883967
+   }
+  ],
+  "eval_ood/hyb_g2wide_few_a200/007_tuna_fish_can": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_few_a200_007_tuna_fish_can_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_few_a200_007_tuna_fish_can_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 198,
+    "best": 4.880030960087774
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_few_a200_007_tuna_fish_can_t02.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_few_a200_007_tuna_fish_can_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 128,
+    "best": 12.099866373695427
+   }
+  ],
+  "eval_ood/hyb_g2wide_few_a200/009_gelatin_box": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_few_a200_009_gelatin_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_few_a200_009_gelatin_box_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 100,
+    "best": 5.954130008832958
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_few_a200_009_gelatin_box_t06.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_few_a200_009_gelatin_box_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 112,
+    "best": 10.928307546146913
+   }
+  ],
+  "eval_ood/hyb_g2wide_few_a200/037_scissors": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_few_a200_037_scissors_t03.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_few_a200_037_scissors_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 69,
+    "best": 21.60514141571496
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_few_a200_037_scissors_t09.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_few_a200_037_scissors_t09.jpg",
+    "trial": 9,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 91,
+    "best": 4.797476687476802
+   }
+  ],
+  "eval_ood/hyb_g2wide_few_a200/043_phillips_screwdriver": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_few_a200_043_phillips_screwdriver_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_few_a200_043_phillips_screwdriver_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 90,
+    "best": 8.78841311874574
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_few_a200_043_phillips_screwdriver_t03.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_few_a200_043_phillips_screwdriver_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 140,
+    "best": 18.602484099479682
+   }
+  ],
+  "eval_ood/hyb_g2wide_few_a200/057_racquetball": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_few_a200_057_racquetball_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_few_a200_057_racquetball_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 38,
+    "best": 10.620224875205038
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_few_a200_057_racquetball_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_few_a200_057_racquetball_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 175,
+    "best": 8.450589230681247
+   }
+  ],
+  "eval_ood/lib12_a200/007_tuna_fish_can": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib12_a200_007_tuna_fish_can_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib12_a200_007_tuna_fish_can_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 65,
+    "best": 9.365112803235425
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib12_a200_007_tuna_fish_can_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib12_a200_007_tuna_fish_can_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 110,
+    "best": 10.731388759159847
+   }
+  ],
+  "eval_ood/lib12_a200/009_gelatin_box": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib12_a200_009_gelatin_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib12_a200_009_gelatin_box_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 142,
+    "best": 2.3021622684575744
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib12_a200_009_gelatin_box_t07.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib12_a200_009_gelatin_box_t07.jpg",
+    "trial": 7,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 170,
+    "best": 11.164052331343104
+   }
+  ],
+  "eval_ood/lib12_a200/037_scissors": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib12_a200_037_scissors_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib12_a200_037_scissors_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 139,
+    "best": 10.025783557615444
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib12_a200_037_scissors_t03.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib12_a200_037_scissors_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 156,
+    "best": 11.948488700120395
+   }
+  ],
+  "eval_ood/lib12_a200/043_phillips_screwdriver": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib12_a200_043_phillips_screwdriver_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib12_a200_043_phillips_screwdriver_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 147,
+    "best": 11.883553302281161
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib12_a200_043_phillips_screwdriver_t12.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib12_a200_043_phillips_screwdriver_t12.jpg",
+    "trial": 12,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 191,
+    "best": 6.008213506093381
+   }
+  ],
+  "eval_ood/lib12_a200/057_racquetball": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib12_a200_057_racquetball_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib12_a200_057_racquetball_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 66,
+    "best": 4.474256127778871
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib12_a200_057_racquetball_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib12_a200_057_racquetball_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 123,
+    "best": 15.360271972536765
+   }
+  ],
+  "eval_ood/lib12_a300/007_tuna_fish_can": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib12_a300_007_tuna_fish_can_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib12_a300_007_tuna_fish_can_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 65,
+    "best": 9.365112803235425
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib12_a300_007_tuna_fish_can_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib12_a300_007_tuna_fish_can_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 110,
+    "best": 10.731388759159847
+   }
+  ],
+  "eval_ood/lib12_a300/009_gelatin_box": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib12_a300_009_gelatin_box_t02.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib12_a300_009_gelatin_box_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 78,
+    "best": 12.00001610486326
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib12_a300_009_gelatin_box_t04.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib12_a300_009_gelatin_box_t04.jpg",
+    "trial": 4,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 181,
+    "best": 9.396865326645203
+   }
+  ],
+  "eval_ood/lib12_a300/037_scissors": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib12_a300_037_scissors_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib12_a300_037_scissors_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 139,
+    "best": 10.025783557613382
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib12_a300_037_scissors_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib12_a300_037_scissors_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 260,
+    "best": 19.495420993108414
+   }
+  ],
+  "eval_ood/lib12_a300/043_phillips_screwdriver": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib12_a300_043_phillips_screwdriver_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib12_a300_043_phillips_screwdriver_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 147,
+    "best": 11.883553302265923
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib12_a300_043_phillips_screwdriver_t11.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib12_a300_043_phillips_screwdriver_t11.jpg",
+    "trial": 11,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 248,
+    "best": 21.52455984668021
+   }
+  ],
+  "eval_ood/lib12_a300/057_racquetball": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib12_a300_057_racquetball_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib12_a300_057_racquetball_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 66,
+    "best": 4.474256127778871
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib12_a300_057_racquetball_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib12_a300_057_racquetball_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 123,
+    "best": 9.769385671044333
+   }
+  ],
+  "eval30/hyb_g2wide_a400/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a400_004_sugar_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a400_004_sugar_box_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 105,
+    "best": 9.448342489130592
+   },
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a400_004_sugar_box_t02.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a400_004_sugar_box_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 259,
+    "best": 12.00990228290202
+   }
+  ],
+  "eval30/hyb_g2wide_a400/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a400_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a400_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 75,
+    "best": 9.726274151026487
+   },
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a400_013_apple_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a400_013_apple_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 108,
+    "best": 7.802550933822643
+   }
+  ],
+  "eval30/hyb_g2wide_a400/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a400_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a400_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 131,
+    "best": 8.86530682063157
+   },
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a400_030_fork_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a400_030_fork_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 155,
+    "best": 3.363695491537268
+   }
+  ],
+  "eval30/hyb_g2wide_a400/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a400_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a400_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 118,
+    "best": 7.816427018751494
+   },
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a400_040_large_marker_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a400_040_large_marker_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 206,
+    "best": 11.407503484712807
+   }
+  ],
+  "eval30/hyb_g2wide_a600/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a600_004_sugar_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a600_004_sugar_box_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 105,
+    "best": 9.448342489130592
+   },
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a600_004_sugar_box_t02.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a600_004_sugar_box_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 259,
+    "best": 12.00990228290202
+   }
+  ],
+  "eval30/hyb_g2wide_a600/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a600_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a600_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 75,
+    "best": 9.726274151025743
+   },
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a600_013_apple_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a600_013_apple_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 108,
+    "best": 7.802550933820132
+   }
+  ],
+  "eval30/hyb_g2wide_a600/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a600_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a600_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 131,
+    "best": 8.865306820631476
+   },
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a600_030_fork_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a600_030_fork_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 155,
+    "best": 3.363695491537268
+   }
+  ],
+  "eval30/hyb_g2wide_a600/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a600_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a600_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 118,
+    "best": 7.816427018751494
+   },
+   {
+    "src": "assets/videos/panel22_eval30_hyb_g2wide_a600_040_large_marker_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_hyb_g2wide_a600_040_large_marker_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 206,
+    "best": 11.407503484712167
+   }
+  ],
+  "eval30/oracle12_a300/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval30_oracle12_a300_004_sugar_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_oracle12_a300_004_sugar_box_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 43,
+    "best": 0.7791851879580434
+   },
+   {
+    "src": "assets/videos/panel22_eval30_oracle12_a300_004_sugar_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_oracle12_a300_004_sugar_box_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 172,
+    "best": 11.406184048960027
+   }
+  ],
+  "eval30/oracle12_a300/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval30_oracle12_a300_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_oracle12_a300_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 92,
+    "best": 3.8933792049627507
+   },
+   {
+    "src": "assets/videos/panel22_eval30_oracle12_a300_013_apple_t02.mp4",
+    "poster": "assets/videos/panel22_eval30_oracle12_a300_013_apple_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 63,
+    "best": 11.797774954559214
+   }
+  ],
+  "eval30/oracle12_a300/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval30_oracle12_a300_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_oracle12_a300_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 142,
+    "best": 11.235002384528281
+   },
+   {
+    "src": "assets/videos/panel22_eval30_oracle12_a300_030_fork_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_oracle12_a300_030_fork_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 214,
+    "best": 12.473029778008632
+   }
+  ],
+  "eval30/oracle12_a300/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval30_oracle12_a300_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval30_oracle12_a300_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 57,
+    "best": 7.031639804415791
+   },
+   {
+    "src": "assets/videos/panel22_eval30_oracle12_a300_040_large_marker_t01.mp4",
+    "poster": "assets/videos/panel22_eval30_oracle12_a300_040_large_marker_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 144,
+    "best": 9.740127320323737
+   }
+  ],
+  "eval_ood/hyb_g2wide_a400/007_tuna_fish_can": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a400_007_tuna_fish_can_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a400_007_tuna_fish_can_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 198,
+    "best": 4.880030960087774
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a400_007_tuna_fish_can_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a400_007_tuna_fish_can_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 239,
+    "best": 8.134961871855209
+   }
+  ],
+  "eval_ood/hyb_g2wide_a400/009_gelatin_box": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a400_009_gelatin_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a400_009_gelatin_box_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 100,
+    "best": 4.632178807830294
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a400_009_gelatin_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a400_009_gelatin_box_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 159,
+    "best": 3.0538163224744936
+   }
+  ],
+  "eval_ood/hyb_g2wide_a400/037_scissors": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a400_037_scissors_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a400_037_scissors_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 82,
+    "best": 1.971685134941475
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a400_037_scissors_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a400_037_scissors_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 203,
+    "best": 10.041764695945687
+   }
+  ],
+  "eval_ood/hyb_g2wide_a400/043_phillips_screwdriver": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a400_043_phillips_screwdriver_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a400_043_phillips_screwdriver_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 90,
+    "best": 8.78841311874574
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a400_043_phillips_screwdriver_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a400_043_phillips_screwdriver_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 294,
+    "best": 10.514608074558089
+   }
+  ],
+  "eval_ood/hyb_g2wide_a400/057_racquetball": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a400_057_racquetball_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a400_057_racquetball_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 48,
+    "best": 8.57874638810439
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a400_057_racquetball_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a400_057_racquetball_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 323,
+    "best": 10.561566317304033
+   }
+  ],
+  "eval_ood/hyb_g2wide_a600/007_tuna_fish_can": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a600_007_tuna_fish_can_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a600_007_tuna_fish_can_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 198,
+    "best": 4.880030960087774
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a600_007_tuna_fish_can_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a600_007_tuna_fish_can_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 239,
+    "best": 8.134961871855209
+   }
+  ],
+  "eval_ood/hyb_g2wide_a600/009_gelatin_box": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a600_009_gelatin_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a600_009_gelatin_box_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 100,
+    "best": 4.632178807830294
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a600_009_gelatin_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a600_009_gelatin_box_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 159,
+    "best": 3.0538163224732147
+   }
+  ],
+  "eval_ood/hyb_g2wide_a600/037_scissors": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a600_037_scissors_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a600_037_scissors_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 82,
+    "best": 1.9716851349103333
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a600_037_scissors_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a600_037_scissors_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 203,
+    "best": 10.041764695945687
+   }
+  ],
+  "eval_ood/hyb_g2wide_a600/043_phillips_screwdriver": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a600_043_phillips_screwdriver_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a600_043_phillips_screwdriver_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 90,
+    "best": 8.78841311874574
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a600_043_phillips_screwdriver_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a600_043_phillips_screwdriver_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 294,
+    "best": 10.514608074558089
+   }
+  ],
+  "eval_ood/hyb_g2wide_a600/057_racquetball": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a600_057_racquetball_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a600_057_racquetball_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 48,
+    "best": 8.578738609449058
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_g2wide_a600_057_racquetball_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_g2wide_a600_057_racquetball_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 323,
+    "best": 10.561566317304033
+   }
+  ],
+  "eval/hyb4_g1wide_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_hyb4_g1wide_a200_004_sugar_box_t06.mp4",
+    "poster": "assets/videos/panel22_eval_hyb4_g1wide_a200_004_sugar_box_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 186,
+    "best": 20.747216996871476
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb4_g1wide_a200_004_sugar_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_hyb4_g1wide_a200_004_sugar_box_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 83.64492559267919
+   }
+  ],
+  "eval/hyb4_g1wide_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_hyb4_g1wide_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_hyb4_g1wide_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 106,
+    "best": 8.250049009386277
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb4_g1wide_a200_013_apple_t02.mp4",
+    "poster": "assets/videos/panel22_eval_hyb4_g1wide_a200_013_apple_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 100,
+    "best": 13.654930518750106
+   }
+  ],
+  "eval/hyb4_g1wide_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_hyb4_g1wide_a200_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval_hyb4_g1wide_a200_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 194,
+    "best": 29.423593290190958
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb4_g1wide_a200_030_fork_t06.mp4",
+    "poster": "assets/videos/panel22_eval_hyb4_g1wide_a200_030_fork_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 111,
+    "best": 8.549993984615396
+   }
+  ],
+  "eval/hyb4_g1wide_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_hyb4_g1wide_a200_040_large_marker_t03.mp4",
+    "poster": "assets/videos/panel22_eval_hyb4_g1wide_a200_040_large_marker_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 103,
+    "best": 8.694729250156431
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb4_g1wide_a200_040_large_marker_t06.mp4",
+    "poster": "assets/videos/panel22_eval_hyb4_g1wide_a200_040_large_marker_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 92,
+    "best": 4.644276733502073
+   }
+  ],
+  "eval/hyb_bigft_a120/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_hyb_bigft_a120_004_sugar_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_bigft_a120_004_sugar_box_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 58.7428265753832
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb_bigft_a120_004_sugar_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_bigft_a120_004_sugar_box_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": false,
+    "t_success": null,
+    "best": 143.63708373329195
+   }
+  ],
+  "eval/hyb_bigft_a120/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_hyb_bigft_a120_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_bigft_a120_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 67,
+    "best": 4.972188702689778
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb_bigft_a120_013_apple_t02.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_bigft_a120_013_apple_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 79,
+    "best": 12.006421858361247
+   }
+  ],
+  "eval/hyb_bigft_a120/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_hyb_bigft_a120_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_bigft_a120_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 89.99999988033505
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb_bigft_a120_030_fork_t01.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_bigft_a120_030_fork_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": false,
+    "t_success": null,
+    "best": 109.36657607393728
+   }
+  ],
+  "eval/hyb_bigft_a120/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_hyb_bigft_a120_040_large_marker_t03.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_bigft_a120_040_large_marker_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 118,
+    "best": 12.493433553093718
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb_bigft_a120_040_large_marker_t06.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_bigft_a120_040_large_marker_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 68,
+    "best": 7.521529380421442
+   }
+  ],
+  "eval/hyb_bigft_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_hyb_bigft_a200_004_sugar_box_t13.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_bigft_a200_004_sugar_box_t13.jpg",
+    "trial": 13,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 179,
+    "best": 6.00385586705437
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb_bigft_a200_004_sugar_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_bigft_a200_004_sugar_box_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 66.15390873807999
+   }
+  ],
+  "eval/hyb_bigft_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_hyb_bigft_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_bigft_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 119,
+    "best": 7.248719564135847
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb_bigft_a200_013_apple_t01.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_bigft_a200_013_apple_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 190,
+    "best": 8.142937093599775
+   }
+  ],
+  "eval/hyb_bigft_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_hyb_bigft_a200_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_bigft_a200_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 60.77071329682553
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb_bigft_a200_030_fork_t01.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_bigft_a200_030_fork_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": false,
+    "t_success": null,
+    "best": 145.42770490003937
+   }
+  ],
+  "eval/hyb_bigft_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_hyb_bigft_a200_040_large_marker_t02.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_bigft_a200_040_large_marker_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 76,
+    "best": 12.080473626641057
+   },
+   {
+    "src": "assets/videos/panel22_eval_hyb_bigft_a200_040_large_marker_t03.mp4",
+    "poster": "assets/videos/panel22_eval_hyb_bigft_a200_040_large_marker_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 103,
+    "best": 7.591099790562275
+   }
+  ],
+  "eval/lib2_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_lib2_a200_004_sugar_box_t10.mp4",
+    "poster": "assets/videos/panel22_eval_lib2_a200_004_sugar_box_t10.jpg",
+    "trial": 10,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 166,
+    "best": 22.07121414960402
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib2_a200_004_sugar_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_lib2_a200_004_sugar_box_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 89.99999988033505
+   }
+  ],
+  "eval/lib2_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_lib2_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_lib2_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 188,
+    "best": 21.05828795191417
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib2_a200_013_apple_t01.mp4",
+    "poster": "assets/videos/panel22_eval_lib2_a200_013_apple_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 130,
+    "best": 10.412875098042933
+   }
+  ],
+  "eval/lib2_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_lib2_a200_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval_lib2_a200_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 89.99999988033505
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib2_a200_030_fork_t01.mp4",
+    "poster": "assets/videos/panel22_eval_lib2_a200_030_fork_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": false,
+    "t_success": null,
+    "best": 116.14500026921279
+   }
+  ],
+  "eval/lib2_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_lib2_a200_040_large_marker_t03.mp4",
+    "poster": "assets/videos/panel22_eval_lib2_a200_040_large_marker_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 102,
+    "best": 11.522379566616504
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib2_a200_040_large_marker_t06.mp4",
+    "poster": "assets/videos/panel22_eval_lib2_a200_040_large_marker_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 169,
+    "best": 5.2899584720627475
+   }
+  ],
+  "eval/lib4_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_lib4_a200_004_sugar_box_t09.mp4",
+    "poster": "assets/videos/panel22_eval_lib4_a200_004_sugar_box_t09.jpg",
+    "trial": 9,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 164,
+    "best": 1.6841663785446872
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib4_a200_004_sugar_box_t14.mp4",
+    "poster": "assets/videos/panel22_eval_lib4_a200_004_sugar_box_t14.jpg",
+    "trial": 14,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 156,
+    "best": 11.920425812944652
+   }
+  ],
+  "eval/lib4_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_lib4_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_lib4_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 67,
+    "best": 4.825207045996902
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib4_a200_013_apple_t02.mp4",
+    "poster": "assets/videos/panel22_eval_lib4_a200_013_apple_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 60,
+    "best": 7.56319968710484
+   }
+  ],
+  "eval/lib4_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_lib4_a200_030_fork_t01.mp4",
+    "poster": "assets/videos/panel22_eval_lib4_a200_030_fork_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 200,
+    "best": 23.76539688655096
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib4_a200_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval_lib4_a200_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 55.126979123297204
+   }
+  ],
+  "eval/lib4_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_lib4_a200_040_large_marker_t03.mp4",
+    "poster": "assets/videos/panel22_eval_lib4_a200_040_large_marker_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 50,
+    "best": 5.750455195913494
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib4_a200_040_large_marker_t07.mp4",
+    "poster": "assets/videos/panel22_eval_lib4_a200_040_large_marker_t07.jpg",
+    "trial": 7,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 178,
+    "best": 0.6433159627897495
+   }
+  ],
+  "eval/lib_a120/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_lib_a120_004_sugar_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_lib_a120_004_sugar_box_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 89.99999988033505
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib_a120_004_sugar_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval_lib_a120_004_sugar_box_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": false,
+    "t_success": null,
+    "best": 173.8237129394236
+   }
+  ],
+  "eval/lib_a120/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_lib_a120_013_apple_t09.mp4",
+    "poster": "assets/videos/panel22_eval_lib_a120_013_apple_t09.jpg",
+    "trial": 9,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 107,
+    "best": 20.598379267951756
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib_a120_013_apple_t11.mp4",
+    "poster": "assets/videos/panel22_eval_lib_a120_013_apple_t11.jpg",
+    "trial": 11,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 47,
+    "best": 12.75647310074866
+   }
+  ],
+  "eval/lib_a120/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_lib_a120_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval_lib_a120_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 89.99999988033505
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib_a120_030_fork_t01.mp4",
+    "poster": "assets/videos/panel22_eval_lib_a120_030_fork_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": false,
+    "t_success": null,
+    "best": 179.99999502508555
+   }
+  ],
+  "eval/lib_a120/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_lib_a120_040_large_marker_t07.mp4",
+    "poster": "assets/videos/panel22_eval_lib_a120_040_large_marker_t07.jpg",
+    "trial": 7,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 118,
+    "best": 27.805509234369335
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib_a120_040_large_marker_t12.mp4",
+    "poster": "assets/videos/panel22_eval_lib_a120_040_large_marker_t12.jpg",
+    "trial": 12,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 28,
+    "best": 16.04165192450698
+   }
+  ],
+  "eval/lib_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_lib_a200_004_sugar_box_t03.mp4",
+    "poster": "assets/videos/panel22_eval_lib_a200_004_sugar_box_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 56,
+    "best": 26.245044197345514
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib_a200_004_sugar_box_t09.mp4",
+    "poster": "assets/videos/panel22_eval_lib_a200_004_sugar_box_t09.jpg",
+    "trial": 9,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 200,
+    "best": 14.552828547604541
+   }
+  ],
+  "eval/lib_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_lib_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_lib_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 66,
+    "best": 0.552835052038915
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib_a200_013_apple_t03.mp4",
+    "poster": "assets/videos/panel22_eval_lib_a200_013_apple_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 153,
+    "best": 3.413058087603936
+   }
+  ],
+  "eval/lib_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_lib_a200_030_fork_t03.mp4",
+    "poster": "assets/videos/panel22_eval_lib_a200_030_fork_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 158,
+    "best": 23.688992973165828
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib_a200_030_fork_t09.mp4",
+    "poster": "assets/videos/panel22_eval_lib_a200_030_fork_t09.jpg",
+    "trial": 9,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 51,
+    "best": 17.145588170242803
+   }
+  ],
+  "eval/lib_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_lib_a200_040_large_marker_t03.mp4",
+    "poster": "assets/videos/panel22_eval_lib_a200_040_large_marker_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 50,
+    "best": 13.071063195562125
+   },
+   {
+    "src": "assets/videos/panel22_eval_lib_a200_040_large_marker_t07.mp4",
+    "poster": "assets/videos/panel22_eval_lib_a200_040_large_marker_t07.jpg",
+    "trial": 7,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 188,
+    "best": 5.111838787961133
+   }
+  ],
+  "eval/oracle2_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_oracle2_a200_004_sugar_box_t06.mp4",
+    "poster": "assets/videos/panel22_eval_oracle2_a200_004_sugar_box_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 90,
+    "best": 7.281543411596812
+   },
+   {
+    "src": "assets/videos/panel22_eval_oracle2_a200_004_sugar_box_t09.mp4",
+    "poster": "assets/videos/panel22_eval_oracle2_a200_004_sugar_box_t09.jpg",
+    "trial": 9,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 74,
+    "best": 2.530161477642602
+   }
+  ],
+  "eval/oracle2_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_oracle2_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_oracle2_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 75,
+    "best": 4.164138826584714
+   },
+   {
+    "src": "assets/videos/panel22_eval_oracle2_a200_013_apple_t01.mp4",
+    "poster": "assets/videos/panel22_eval_oracle2_a200_013_apple_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 146,
+    "best": 13.72410117743706
+   }
+  ],
+  "eval/oracle2_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_oracle2_a200_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval_oracle2_a200_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 151,
+    "best": 23.865007014574882
+   },
+   {
+    "src": "assets/videos/panel22_eval_oracle2_a200_030_fork_t11.mp4",
+    "poster": "assets/videos/panel22_eval_oracle2_a200_030_fork_t11.jpg",
+    "trial": 11,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 173,
+    "best": 24.533879348795463
+   }
+  ],
+  "eval/oracle2_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_oracle2_a200_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval_oracle2_a200_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 163,
+    "best": 18.80591182173181
+   },
+   {
+    "src": "assets/videos/panel22_eval_oracle2_a200_040_large_marker_t02.mp4",
+    "poster": "assets/videos/panel22_eval_oracle2_a200_040_large_marker_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 94,
+    "best": 12.083179077570746
+   }
+  ],
+  "eval/oracle4_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_oracle4_a200_004_sugar_box_t02.mp4",
+    "poster": "assets/videos/panel22_eval_oracle4_a200_004_sugar_box_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 137,
+    "best": 19.904707892211505
+   },
+   {
+    "src": "assets/videos/panel22_eval_oracle4_a200_004_sugar_box_t03.mp4",
+    "poster": "assets/videos/panel22_eval_oracle4_a200_004_sugar_box_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 155,
+    "best": 2.6838324107520717
+   }
+  ],
+  "eval/oracle4_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_oracle4_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_oracle4_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 67,
+    "best": 10.812687513089628
+   },
+   {
+    "src": "assets/videos/panel22_eval_oracle4_a200_013_apple_t01.mp4",
+    "poster": "assets/videos/panel22_eval_oracle4_a200_013_apple_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 191,
+    "best": 14.285250208385664
+   }
+  ],
+  "eval/oracle4_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_oracle4_a200_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval_oracle4_a200_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 147,
+    "best": 8.677559445812356
+   },
+   {
+    "src": "assets/videos/panel22_eval_oracle4_a200_030_fork_t01.mp4",
+    "poster": "assets/videos/panel22_eval_oracle4_a200_030_fork_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 159,
+    "best": 22.733178158593496
+   }
+  ],
+  "eval/oracle4_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_oracle4_a200_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval_oracle4_a200_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 47,
+    "best": 10.636194275883964
+   },
+   {
+    "src": "assets/videos/panel22_eval_oracle4_a200_040_large_marker_t01.mp4",
+    "poster": "assets/videos/panel22_eval_oracle4_a200_040_large_marker_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 141,
+    "best": 22.298418071712856
+   }
+  ],
+  "eval/oracle_a120/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_oracle_a120_004_sugar_box_t06.mp4",
+    "poster": "assets/videos/panel22_eval_oracle_a120_004_sugar_box_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 115,
+    "best": 2.287690123048891
+   },
+   {
+    "src": "assets/videos/panel22_eval_oracle_a120_004_sugar_box_t13.mp4",
+    "poster": "assets/videos/panel22_eval_oracle_a120_004_sugar_box_t13.jpg",
+    "trial": 13,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 103,
+    "best": 2.1155440039874907
+   }
+  ],
+  "eval/oracle_a120/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_oracle_a120_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_oracle_a120_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 75,
+    "best": 4.468735087452996
+   },
+   {
+    "src": "assets/videos/panel22_eval_oracle_a120_013_apple_t02.mp4",
+    "poster": "assets/videos/panel22_eval_oracle_a120_013_apple_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 36,
+    "best": 13.97425358606708
+   }
+  ],
+  "eval/oracle_a120/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_oracle_a120_030_fork_t06.mp4",
+    "poster": "assets/videos/panel22_eval_oracle_a120_030_fork_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 68,
+    "best": 8.005480571190763
+   },
+   {
+    "src": "assets/videos/panel22_eval_oracle_a120_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval_oracle_a120_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 44.4376368914033
+   }
+  ],
+  "eval/oracle_a120/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_oracle_a120_040_large_marker_t12.mp4",
+    "poster": "assets/videos/panel22_eval_oracle_a120_040_large_marker_t12.jpg",
+    "trial": 12,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 92,
+    "best": 17.343213044744896
+   },
+   {
+    "src": "assets/videos/panel22_eval_oracle_a120_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval_oracle_a120_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 89.99999988033505
+   }
+  ],
+  "eval/oracle_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_oracle_a200_004_sugar_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_oracle_a200_004_sugar_box_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 51,
+    "best": 5.426452260301408
+   },
+   {
+    "src": "assets/videos/panel22_eval_oracle_a200_004_sugar_box_t03.mp4",
+    "poster": "assets/videos/panel22_eval_oracle_a200_004_sugar_box_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 53,
+    "best": 10.985331524735681
+   }
+  ],
+  "eval/oracle_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_oracle_a200_013_apple_t00.mp4",
+    "poster": "assets/videos/panel22_eval_oracle_a200_013_apple_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 67,
+    "best": 10.812687513089628
+   },
+   {
+    "src": "assets/videos/panel22_eval_oracle_a200_013_apple_t01.mp4",
+    "poster": "assets/videos/panel22_eval_oracle_a200_013_apple_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 178,
+    "best": 11.56200401991535
+   }
+  ],
+  "eval/oracle_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_oracle_a200_030_fork_t03.mp4",
+    "poster": "assets/videos/panel22_eval_oracle_a200_030_fork_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 54,
+    "best": 6.774676011240489
+   },
+   {
+    "src": "assets/videos/panel22_eval_oracle_a200_030_fork_t05.mp4",
+    "poster": "assets/videos/panel22_eval_oracle_a200_030_fork_t05.jpg",
+    "trial": 5,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 92,
+    "best": 22.862453223635168
+   }
+  ],
+  "eval/oracle_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_oracle_a200_040_large_marker_t00.mp4",
+    "poster": "assets/videos/panel22_eval_oracle_a200_040_large_marker_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 171,
+    "best": 20.12985882227908
+   },
+   {
+    "src": "assets/videos/panel22_eval_oracle_a200_040_large_marker_t01.mp4",
+    "poster": "assets/videos/panel22_eval_oracle_a200_040_large_marker_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 165,
+    "best": 1.109936565329492
+   }
+  ],
+  "eval/random_a200/004_sugar_box": [
+   {
+    "src": "assets/videos/panel22_eval_random_a200_004_sugar_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_random_a200_004_sugar_box_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 64.08063761508106
+   },
+   {
+    "src": "assets/videos/panel22_eval_random_a200_004_sugar_box_t01.mp4",
+    "poster": "assets/videos/panel22_eval_random_a200_004_sugar_box_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": false,
+    "t_success": null,
+    "best": 160.95095690278467
+   }
+  ],
+  "eval/random_a200/013_apple": [
+   {
+    "src": "assets/videos/panel22_eval_random_a200_013_apple_t09.mp4",
+    "poster": "assets/videos/panel22_eval_random_a200_013_apple_t09.jpg",
+    "trial": 9,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 136,
+    "best": 26.710866269065114
+   },
+   {
+    "src": "assets/videos/panel22_eval_random_a200_013_apple_t11.mp4",
+    "poster": "assets/videos/panel22_eval_random_a200_013_apple_t11.jpg",
+    "trial": 11,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 39,
+    "best": 13.004932560889356
+   }
+  ],
+  "eval/random_a200/030_fork": [
+   {
+    "src": "assets/videos/panel22_eval_random_a200_030_fork_t00.mp4",
+    "poster": "assets/videos/panel22_eval_random_a200_030_fork_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 89.99999988033505
+   },
+   {
+    "src": "assets/videos/panel22_eval_random_a200_030_fork_t01.mp4",
+    "poster": "assets/videos/panel22_eval_random_a200_030_fork_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": false,
+    "t_success": null,
+    "best": 179.9999873832166
+   }
+  ],
+  "eval/random_a200/040_large_marker": [
+   {
+    "src": "assets/videos/panel22_eval_random_a200_040_large_marker_t06.mp4",
+    "poster": "assets/videos/panel22_eval_random_a200_040_large_marker_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 194,
+    "best": 8.747226951909647
+   },
+   {
+    "src": "assets/videos/panel22_eval_random_a200_040_large_marker_t09.mp4",
+    "poster": "assets/videos/panel22_eval_random_a200_040_large_marker_t09.jpg",
+    "trial": 9,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 197,
+    "best": 13.556512383182255
+   }
+  ],
+  "eval_ood/hyb_bigft_a200/007_tuna_fish_can": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_bigft_a200_007_tuna_fish_can_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_bigft_a200_007_tuna_fish_can_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 92,
+    "best": 8.165468287422215
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_bigft_a200_007_tuna_fish_can_t02.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_bigft_a200_007_tuna_fish_can_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 75,
+    "best": 12.07775254771643
+   }
+  ],
+  "eval_ood/hyb_bigft_a200/009_gelatin_box": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_bigft_a200_009_gelatin_box_t03.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_bigft_a200_009_gelatin_box_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 169,
+    "best": 20.871275715213336
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_bigft_a200_009_gelatin_box_t06.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_bigft_a200_009_gelatin_box_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 96,
+    "best": 7.714764872041269
+   }
+  ],
+  "eval_ood/hyb_bigft_a200/037_scissors": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_bigft_a200_037_scissors_t03.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_bigft_a200_037_scissors_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 110,
+    "best": 10.551477027700201
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_bigft_a200_037_scissors_t07.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_bigft_a200_037_scissors_t07.jpg",
+    "trial": 7,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 192,
+    "best": 0.23492144331745046
+   }
+  ],
+  "eval_ood/hyb_bigft_a200/043_phillips_screwdriver": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_bigft_a200_043_phillips_screwdriver_t09.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_bigft_a200_043_phillips_screwdriver_t09.jpg",
+    "trial": 9,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 123,
+    "best": 11.262984084732667
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_bigft_a200_043_phillips_screwdriver_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_bigft_a200_043_phillips_screwdriver_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 76.19071637734868
+   }
+  ],
+  "eval_ood/hyb_bigft_a200/057_racquetball": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_bigft_a200_057_racquetball_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_bigft_a200_057_racquetball_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 37,
+    "best": 2.5053326599980243
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_bigft_a200_057_racquetball_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_bigft_a200_057_racquetball_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 142,
+    "best": 12.547764243694347
+   }
+  ],
+  "eval_ood/hyb_bigft_few_a200/007_tuna_fish_can": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_bigft_few_a200_007_tuna_fish_can_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_bigft_few_a200_007_tuna_fish_can_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 39,
+    "best": 5.097120649230713
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_bigft_few_a200_007_tuna_fish_can_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_bigft_few_a200_007_tuna_fish_can_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 159,
+    "best": 5.857052749200484
+   }
+  ],
+  "eval_ood/hyb_bigft_few_a200/009_gelatin_box": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_bigft_few_a200_009_gelatin_box_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_bigft_few_a200_009_gelatin_box_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 169,
+    "best": 3.8548932710473385
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_bigft_few_a200_009_gelatin_box_t03.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_bigft_few_a200_009_gelatin_box_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 182,
+    "best": 22.042913994948854
+   }
+  ],
+  "eval_ood/hyb_bigft_few_a200/037_scissors": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_bigft_few_a200_037_scissors_t03.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_bigft_few_a200_037_scissors_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 138,
+    "best": 7.7423010756432324
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_bigft_few_a200_037_scissors_t06.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_bigft_few_a200_037_scissors_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 165,
+    "best": 10.376620433938335
+   }
+  ],
+  "eval_ood/hyb_bigft_few_a200/043_phillips_screwdriver": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_bigft_few_a200_043_phillips_screwdriver_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_bigft_few_a200_043_phillips_screwdriver_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 98,
+    "best": 8.819082597957967
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_bigft_few_a200_043_phillips_screwdriver_t06.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_bigft_few_a200_043_phillips_screwdriver_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 153,
+    "best": 14.429290873311444
+   }
+  ],
+  "eval_ood/hyb_bigft_few_a200/057_racquetball": [
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_bigft_few_a200_057_racquetball_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_bigft_few_a200_057_racquetball_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 39,
+    "best": 11.708507647827279
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_hyb_bigft_few_a200_057_racquetball_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_hyb_bigft_few_a200_057_racquetball_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 141,
+    "best": 11.353076003807985
+   }
+  ],
+  "eval_ood/lib_a200/007_tuna_fish_can": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib_a200_007_tuna_fish_can_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib_a200_007_tuna_fish_can_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 74,
+    "best": 8.79173419300957
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib_a200_007_tuna_fish_can_t02.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib_a200_007_tuna_fish_can_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 124,
+    "best": 15.764954847561945
+   }
+  ],
+  "eval_ood/lib_a200/009_gelatin_box": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib_a200_009_gelatin_box_t03.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib_a200_009_gelatin_box_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 151,
+    "best": 17.32145729258829
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib_a200_009_gelatin_box_t07.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib_a200_009_gelatin_box_t07.jpg",
+    "trial": 7,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 99,
+    "best": 11.054680958850833
+   }
+  ],
+  "eval_ood/lib_a200/037_scissors": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib_a200_037_scissors_t09.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib_a200_037_scissors_t09.jpg",
+    "trial": 9,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 55,
+    "best": 9.509003658654601
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib_a200_037_scissors_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib_a200_037_scissors_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 89.99999988033505
+   }
+  ],
+  "eval_ood/lib_a200/043_phillips_screwdriver": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib_a200_043_phillips_screwdriver_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib_a200_043_phillips_screwdriver_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 89.94584856972725
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib_a200_043_phillips_screwdriver_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib_a200_043_phillips_screwdriver_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": false,
+    "t_success": null,
+    "best": 129.12435555378096
+   }
+  ],
+  "eval_ood/lib_a200/057_racquetball": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib_a200_057_racquetball_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib_a200_057_racquetball_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 37,
+    "best": 11.6317185981302
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib_a200_057_racquetball_t02.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib_a200_057_racquetball_t02.jpg",
+    "trial": 2,
+    "goal": "flip90",
+    "success": true,
+    "t_success": 55,
+    "best": 23.98610892652684
+   }
+  ],
+  "eval_ood/lib_few_a200/007_tuna_fish_can": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib_few_a200_007_tuna_fish_can_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib_few_a200_007_tuna_fish_can_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 39,
+    "best": 4.020508619779302
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib_few_a200_007_tuna_fish_can_t03.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib_few_a200_007_tuna_fish_can_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 139,
+    "best": 0.9317735620833228
+   }
+  ],
+  "eval_ood/lib_few_a200/009_gelatin_box": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib_few_a200_009_gelatin_box_t03.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib_few_a200_009_gelatin_box_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 164,
+    "best": 22.380287714333004
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib_few_a200_009_gelatin_box_t06.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib_few_a200_009_gelatin_box_t06.jpg",
+    "trial": 6,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 52,
+    "best": 4.092348622651749
+   }
+  ],
+  "eval_ood/lib_few_a200/037_scissors": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib_few_a200_037_scissors_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib_few_a200_037_scissors_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": false,
+    "t_success": null,
+    "best": 70.1499420491508
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib_few_a200_037_scissors_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib_few_a200_037_scissors_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": false,
+    "t_success": null,
+    "best": 112.60935506370309
+   }
+  ],
+  "eval_ood/lib_few_a200/043_phillips_screwdriver": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib_few_a200_043_phillips_screwdriver_t01.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib_few_a200_043_phillips_screwdriver_t01.jpg",
+    "trial": 1,
+    "goal": "yaw180",
+    "success": true,
+    "t_success": 106,
+    "best": 10.000280340405038
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib_few_a200_043_phillips_screwdriver_t12.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib_few_a200_043_phillips_screwdriver_t12.jpg",
+    "trial": 12,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 40,
+    "best": 27.620203725787835
+   }
+  ],
+  "eval_ood/lib_few_a200/057_racquetball": [
+   {
+    "src": "assets/videos/panel22_eval_ood_lib_few_a200_057_racquetball_t00.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib_few_a200_057_racquetball_t00.jpg",
+    "trial": 0,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 39,
+    "best": 4.430494878527193
+   },
+   {
+    "src": "assets/videos/panel22_eval_ood_lib_few_a200_057_racquetball_t03.mp4",
+    "poster": "assets/videos/panel22_eval_ood_lib_few_a200_057_racquetball_t03.jpg",
+    "trial": 3,
+    "goal": "yaw90",
+    "success": true,
+    "t_success": 32,
+    "best": 10.004444287254746
+   }
+  ]
+ },
+ "play_videos": [
+  {
+   "src": "assets/videos/play22_g1_004_sugar_box_play_ep0000.mp4",
+   "poster": "assets/videos/play22_g1_004_sugar_box_play_ep0000.jpg",
+   "effector": "004_sugar_box",
+   "flips": 1,
+   "caption": "generic play, 004 sugar box, episode 0000: 1 resting-face changes (real physics, no task)"
+  },
+  {
+   "src": "assets/videos/play22_g1_013_apple_play_ep0000.mp4",
+   "poster": "assets/videos/play22_g1_013_apple_play_ep0000.jpg",
+   "effector": "013_apple",
+   "flips": 1,
+   "caption": "generic play, 013 apple, episode 0000: 1 resting-face changes (real physics, no task)"
+  },
+  {
+   "src": "assets/videos/play22_g1_040_large_marker_play_ep0000.mp4",
+   "poster": "assets/videos/play22_g1_040_large_marker_play_ep0000.jpg",
+   "effector": "040_large_marker",
+   "flips": 0,
+   "caption": "generic play, 040 large marker, episode 0000: 0 resting-face changes (real physics, no task)"
+  },
+  {
+   "src": "assets/videos/play22_g1_030_fork_play_ep0000.mp4",
+   "poster": "assets/videos/play22_g1_030_fork_play_ep0000.jpg",
+   "effector": "030_fork",
+   "flips": 0,
+   "caption": "generic play, 030 fork, episode 0000: 0 resting-face changes (real physics, no task)"
+  },
+  {
+   "src": "assets/videos/play22_g1_017_orange_play_ep0040.mp4",
+   "poster": "assets/videos/play22_g1_017_orange_play_ep0040.jpg",
+   "effector": "017_orange",
+   "flips": 1,
+   "caption": "generic play, 017 orange, episode 0040: 1 resting-face changes (real physics, no task)"
+  },
+  {
+   "src": "assets/videos/play22_g1_061_foam_brick_play_ep0080.mp4",
+   "poster": "assets/videos/play22_g1_061_foam_brick_play_ep0080.jpg",
+   "effector": "061_foam_brick",
+   "flips": 1,
+   "caption": "generic play, 061 foam brick, episode 0080: 1 resting-face changes (real physics, no task)"
+  }
+ ]
+}
