@@ -80,7 +80,7 @@ def scan(cells):
 
 def main():
     cells = json.loads(Path(CELLS).read_text())["cells"]; active = {k: v for k, v in cells.items() if v.get("active", True)}
-    # low-yield rule: a cell with >= 12 issued roots and < 30 transitions is deactivated (results/phase_6_1/inactive.json)
+    # low-yield rule (DW5): a cell with >= 12 roots issued since this start and < 30 transitions gained since this start is deactivated (results/phase_6_1/inactive.json)
     cnt, done, jobs = scan(active); issued = {}; t0 = time.time(); hist = []
     for l in (LEDGER.read_text().splitlines() if LEDGER.exists() else []):
         try:
@@ -99,8 +99,8 @@ def main():
     for c in inact:
         active.pop(c, None)
     run0 = running_units()
+    cnt0 = dict(cnt)                                                                                   # DW5: the low-yield rule judges the current policy only (roots issued and transitions gained since this start)
     for u, j in meta.items():
-        rd[j["cell"]] = rd.get(j["cell"], 0) + len(j["roots"])
         if u not in run0:
             j["counted"] = True
     while True:
@@ -118,8 +118,8 @@ def main():
                 if len(fails) >= 20 and sum(fails) >= 15:
                     (R61 / ".pause").touch(); log("FAILURE STORM: 15 of the last 20 jobs FAILED -> paused (results/phase_6_1/.pause)")
                 hist.append((time.time(), n)); log("finished", u, j["cell"], j["task"], "roots", j["roots"], "->", n, "transitions", "" if roots else "(no completed root)")
-                if j["cell"] in active and rd.get(j["cell"], 0) >= LOW["roots"] and cnt[j["cell"]] < LOW["min_transitions"]:
-                    inact[j["cell"]] = dict(roots=rd[j["cell"]], transitions=cnt[j["cell"]], time=time.strftime("%Y-%m-%d %H:%M:%S"), rule=LOW); active.pop(j["cell"]); atomic(R61 / "inactive.json", inact)
+                if j["cell"] in active and rd.get(j["cell"], 0) >= LOW["roots"] and cnt[j["cell"]] - cnt0.get(j["cell"], 0) < LOW["min_transitions"]:
+                    inact[j["cell"]] = dict(roots_since_start=rd[j["cell"]], transitions_since_start=cnt[j["cell"]] - cnt0.get(j["cell"], 0), transitions=cnt[j["cell"]], time=time.strftime("%Y-%m-%d %H:%M:%S"), rule=LOW); active.pop(j["cell"]); atomic(R61 / "inactive.json", inact)
                     log("LOW-YIELD cell deactivated", j["cell"], inact[j["cell"]])
         if time.time() - last_scan > 3600:                                                               # hourly full rescan (self-healing)
             cnt, done, jobs = scan(active); last_scan = time.time()
