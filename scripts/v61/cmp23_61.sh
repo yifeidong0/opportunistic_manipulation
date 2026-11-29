@@ -6,12 +6,12 @@
 #   bash scripts/guard/launch.sh p61_cmp23 1G --env opman -- bash scripts/v61/cmp23_61.sh
 set -u; cd "$(dirname "$0")/../.."; MD=results/phase_6_1/models; log() { echo "$(date +%H:%M:%S) $*"; }
 E=(env P39_CTX=p55 P39_SCALE=1.0 OPLAY_OBJ_COLLISION=decomp OPLAY_SPLIT=docs/cross_object_2_8b/SPLIT_V3.json PYTHONPATH=src OMP_NUM_THREADS=1)
-if [ ! -f results/phase_6_1/subsets/v3_300k.json ]; then
-  until [ "$(python scripts/v61/subset61.py count | python3 -c 'import json,sys;print(int(json.load(sys.stdin).get("v3",0)>=300000))')" = 1 ]; do sleep 1800; done
-  log "v3 >= 300 000 transitions"
+ok300() { python3 -c "import json,sys;sys.exit(0 if all(json.load(open(f'results/phase_6_1/subsets/{v}_300k.json'))['info']['total'] >= 299000 for v in ('v2','v3')) else 1)" 2>/dev/null; }
+until ok300; do                                                                                    # matched subsets need more raw v3 than 300 000 (shard samples, joint per-cell availability)
+  until [ "$(python scripts/v61/subset61.py count | python3 -c 'import json,sys;print(int(json.load(sys.stdin).get("v3",0)>=340000))')" = 1 ]; do sleep 1800; done
   bash scripts/guard/launch.sh p61_shard_cmp2 10G --env opman --wait -- "${E[@]}" python scripts/v61/shard61.py
-  python scripts/v61/subset61.py build --total 300000; log "subsets built"
-fi
+  python scripts/v61/subset61.py build --total 300000; log "subsets built"; ok300 || { log "matched subsets below 300 000; retry in 30 min"; sleep 1800; }
+done
 for v in v2 v3; do
   [ -f "$MD/CMP_$v/model.pt" ] || systemctl --user is-active --quiet "bdex-p61_train_CMP_$v" || bash scripts/guard/launch.sh "p61_train_CMP_$v" 14G --env opman_gpu -- env OPLAY_DEVICE=cuda PYTHONPATH=src \
     python scripts/v61/train61.py --tag "CMP_$v" --subset "results/phase_6_1/subsets/${v}_300k.json" --family o_dit --steps 80000 --val-every 2000
