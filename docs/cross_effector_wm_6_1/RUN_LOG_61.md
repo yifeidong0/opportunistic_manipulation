@@ -82,3 +82,7 @@
 | 06:25 | Watchdog healthy: 377 179 transitions, 18 / 18 workers, 17.0 k / h, CPU 2.5 GHz, no kills; layer 1000 min cell 570. |
 | 06:55 | Watchdog healthy: 386 818 transitions, 18 / 18 workers, 18.3 k / h, no kills; layer 1000: 182 k to go (min cell 595). |
 | 07:31 | User: offline WM metrics. scripts/v61/evalwm61.py on 11 428 common unseen validation transitions (GPU, 311 s): face AUROC 0.805 / 0.854 / 0.858 / 0.873, face-row rotation error 61.7 / 55.2 / 52.5 / 47.8 deg, COM 3.11 / 2.94 / 2.76 / 2.51 cm for L100 / 200 / 300 / 500 (no motion: 0.5, 87.7 deg, 4.67 cm) -- offline improves while closed loop is flat. Loss head uncalibrated (Brier = base rate). |
+| 07:32 | Watchdog healthy: 397 734 transitions, 16-18 workers, 18.1 k / h, no kills; layer 1000: 171 k to go (min cell 612); GPU cooling down after the 5-min offline evaluation. |
+| 07:55 | Watchdog healthy: 405 031 transitions (400 k passed), 17-18 workers, 17.9 k / h, CPU 2.3 GHz, no kills; layer 1000: 164 k to go (min cell 623). |
+| 08:25 | Watchdog healthy: 414 098 transitions, 16-18 workers, 18.5 k / h, no kills; layer 1000: 155 k to go (min cell 637). |
+| 08:51 | User question: MPC horizon. Checked mpc57sd: one skill, greedy, staging by cost heuristics; sim2 (privileged two-skill lookahead) exists as a diagnostic. Corrected REPORT_61: ranking uses expected hinge cost over the 8 samples, not the representative pose. |

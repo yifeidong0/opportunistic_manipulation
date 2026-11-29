@@ -1,6 +1,6 @@
 # Phase 6.1 report: layered, label-complete data collection (living document)
 
-Updated: 2026-11-29 07:31 CET. Status: **collecting** (since 02:29). Plan: EXECUTION_61.md; decisions: DECISIONS_61.md; chronology:
+Updated: 2026-11-29 08:51 CET. Status: **collecting** (since 02:29). Plan: EXECUTION_61.md; decisions: DECISIONS_61.md; chronology:
 RUN_LOG_61.md; resume: HANDOFF_61.md. Numbers below are copied from results/phase_6_1/{state,datacard}.json at the update time.
 
 ## 1. What is being built
@@ -118,10 +118,18 @@ plateau is not a model-accuracy plateau. As in Phase 3.11b, better prediction do
 predictions are turned into decisions (ranking under the cost, candidate set, execution). (ii) In absolute terms the representative
 prediction is still weak: it recovers half of the face changes (recall 0.51, precision 0.60), and on transitions without a face change its
 rotation error (15.6 deg) is only slightly better than standing still (17.8 deg). The 8 samples cover the outcome much better (best of 8
-5.8 deg), so the information is in the samples but not in the single representative pose. (iii) The loss head ranks losses (AUROC
+5.8 deg). Note (correction 11-29 08:4x): the planner does not rank by the representative pose -- it ranks by the expected hinge cost over
+all 8 samples plus 180 x p(loss) (mpc57sd --sel-cost hinge) -- so representative-pose errors do not directly measure decision quality;
+decision regret does. The uncalibrated loss probability (iii) does enter the ranking directly. (iii) The loss head ranks losses (AUROC
 0.80-0.88, best at 200 / cell) but is not calibrated: its Brier score (0.0145-0.016) is no better than always predicting "not lost" (0.0158).
 Next diagnostic (proposed): decision regret on frozen candidate sets -- the same decision states ranked by the simulator and by each
 milestone model -- to measure whether the accuracy gain changes the chosen skill.
+
+Planner horizon (checked in scripts/v57/mpc57sd.py, 11-29): greedy receding horizon of ONE skill. Each decision scores candidate skills by
+the predicted settled pose after that single skill against the final goal; multi-skill behaviour comes only from hand-designed staging in
+the cost (route choice table / fixture / edge with a preparation-progress bonus, orientation-first position weight 0.25, hinge tolerances).
+Multi-skill lookahead exists only as the privileged diagnostic arm sim2 (two skills, simulator). Candidate Phase 6.2 test: sim2 vs sim
+(privileged) on the test route -- if two-skill lookahead gains clearly, add a learned two-skill lookahead (chain predicted end states).
 
 
 ## 5. Open items
