@@ -103,3 +103,8 @@
 | 13:55 | Watchdog healthy: 494 804 transitions, 17-18 workers, 18.8 k / h, no kills; all 603 cells >= 723 (the 34 re-enabled cells caught up, none deactivated again), layer 800 at 305 / 603; laptop = origin. |
 | 14:25 | Watchdog healthy: 502 739 transitions (500 k passed), 18 / 18 workers, 17.8 k / h, no kills; layer 800 at 341 / 603 (min 728); laptop = origin. |
 | 14:55 | Watchdog healthy: 512 392 transitions, 18 / 18 workers, 17.7 k / h, no kills; layer 800 at 386 / 603 (min 734); laptop = origin. |
+| 15:25 | Watchdog healthy: 520 818 transitions, 18 / 18 workers, 18.3 k / h, no kills; layer 800 at 430 / 603 (min 744). Fast-forwarded the workstation's v2-vs-v3 comparison scripts (subset61, cmp23_61, score4_61, compose61; train61 --subset; not used by collection). |
+| 15:55 | Watchdog healthy: 531 346 transitions, 18 / 18 workers, 19.0 k / h, no kills; layer 800 at 490 / 603 (min 762); disk 95 GB free; laptop = origin. |
+| 16:25 | Watchdog healthy: 540 629 transitions, 18 / 18 workers, 19.8 k / h, no kills; layer 800 at 540 / 603 (min 780); laptop = origin. |
+| 16:55 | Watchdog healthy: 548 300 transitions, 18 / 18 workers, 17.0 k / h, no kills; layer 800 at 579 / 603 (min 785, snapshot L800 soon); laptop = origin. |
+| 17:25 | Watchdog healthy: 556 408 transitions, 17-18 workers, 15.8 k / h (layer-800 tail), no kills; layer 800 at 600 / 603 (min 796); laptop = origin. |
