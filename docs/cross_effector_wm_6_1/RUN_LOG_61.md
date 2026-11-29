@@ -119,3 +119,4 @@
 | 21:55 | Watchdog healthy: 637 809 transitions, 17-18 workers, 17.5 k / h, no kills; layer 1000 at 399 / 603 (min 926); laptop = origin. |
 | 22:25 | Watchdog healthy: 646 298 transitions, 18 / 18 workers, 18.0 k / h, no kills; layer 1000 at 440 / 603 (min 937); laptop = origin. |
 | 22:55 | Watchdog healthy: 654 048 transitions, 18 / 18 workers, 16.8 k / h, no kills; layer 1000 at 482 / 603 (min 950); laptop = origin. (Paper: H2 / H3 evaluation plan written in paper/main.tex at the user's request; not committed.) |
+| 23:25 | Watchdog healthy: 663 345 transitions, 18 / 18 workers, 17.0 k / h, no kills; layer 1000 at 529 / 603 (min 963); disk 92 GB; laptop = origin. |
