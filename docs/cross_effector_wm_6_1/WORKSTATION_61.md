@@ -199,3 +199,22 @@ result table results/phase_6_1/checks/cmp23_score.txt. Resume: `bash scripts/gua
 run4_61.sh (v2-generator routes) resumes. Resume of a v3 route: `bash scripts/guard/launch.sh p61_wsc4v3_W4v3_<m> 1G --env opman -- env
 PYTHONPATH=src python scripts/v61/wscheck61.py --method wm --tag W4v3_<m> --model results/phase_6_1/models/W4_L1200_<m> --trials
 docs/cross_effector_wm_6_1/TEST4_61.json --decisions 48 --contact3 --units 4 --collect 13 --restore 25`.
+
+### Four-model comparison with the v3 controller: result (final 17:33; `python scripts/v61/score4_61.py W4v3_SIM W4v3_o_dit W4v3_o_mlp W4v3_l1mlp W4v3_l1dit W4_SIM W4_o_dit`)
+
+Frozen test set TEST4_61.json, first 25 valid trials per group (in-domain reorient has only 23 valid of 30), 48 decisions. All models trained on the
+L1200 snapshot (v1 + v2 data). v3 controller = `--contact3` at control time.
+
+| Group | v3 privileged ceiling | Outcome DiT | Outcome ensemble MLP | Per-step MLP | Per-step DiT | v2 ceiling | Outcome DiT, v2 controller |
+|---|---|---|---|---|---|---|---|
+| In-domain reorient | 18 / 23 | 17 / 23 | 12 / 23 | 12 / 23 | 13 / 23 | 16 / 23 | 13 / 23 |
+| In-domain reposition | 24 / 25 | 20 / 25 | 18 / 25 | 18 / 25 | 20 / 25 | 19 / 25 | 15 / 25 |
+| In-domain repose | 18 / 25 | 8 / 25 | 7 / 25 | 5 / 25 | 2 / 25 | 9 / 25 | 2 / 25 |
+| OOD (4 kinds) | 22 / 25 | 13 / 25 | 15 / 25 | 12 / 25 | 13 / 25 | 13 / 25 | 11 / 25 |
+| **All** | **82 / 98 (84 %)** | **58 / 98 (59 %)** | **52 / 98 (53 %)** | **47 / 98 (48 %)** | **48 / 98 (49 %)** | 57 / 98 (58 %) | 41 / 98 (42 %) |
+| Lost objects | 3 | 4 | 9 | 12 | 14 | 7 | 8 |
+| Decisions per trial | 9.7 | 20.2 | 23.0 | 23.6 | 21.9 | 19.6 | 28.3 |
+
+Paired sign tests (scored trials): every model below the v3 ceiling (p <= 3e-6). Between models: outcome DiT vs per-step MLP 16 vs 5 (p = 0.027),
+vs per-step DiT 16 vs 6 (p = 0.053), vs outcome MLP 14 vs 8 (p = 0.29); the other pairs p >= 0.38. Outcome DiT with v3 vs v2 controller: 58 vs
+41 / 98. Not corrected for multiple comparisons; 98 trials per method.
