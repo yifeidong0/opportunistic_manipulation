@@ -1,6 +1,6 @@
 # Phase 6.1 report: layered, label-complete data collection (living document)
 
-Updated: 2026-11-29 08:51 CET. Status: **collecting** (since 02:29). Plan: EXECUTION_61.md; decisions: DECISIONS_61.md; chronology:
+Updated: 2026-11-29 11:27 CET. Status: **collecting** (since 02:29). Plan: EXECUTION_61.md; decisions: DECISIONS_61.md; chronology:
 RUN_LOG_61.md; resume: HANDOFF_61.md. Numbers below are copied from results/phase_6_1/{state,datacard}.json at the update time.
 
 ## 1. What is being built
@@ -111,6 +111,7 @@ sample the planner reports (closest to the sample mean). Full table: results/pha
 | 200 / cell (109 k) | 0.854 | 0.46 / 0.60 | 20.0 | 55.2 | 17.9 | 2.94 | 7.1 | 0.88 |
 | 300 / cell (163 k) | 0.858 | 0.49 / 0.59 | 18.7 | 52.5 | 16.9 | 2.76 | 6.5 | 0.85 |
 | 500 / cell (272 k) | 0.873 | 0.51 / 0.60 | 17.4 | 47.8 | 15.6 | 2.51 | 5.8 | 0.82 |
+| all data, check D61_c2 (408 k) | 0.881 | 0.52 / 0.62 | 17.2 | 48.0 | - | 2.47 | 5.8 | 0.90 |
 
 Findings. (i) Offline prediction keeps improving with data on every pose / face metric (face AUROC 0.805 -> 0.873, face-change rotation
 error 61.7 -> 47.8 deg, best-of-8 rotation 7.7 -> 5.8 deg), while closed-loop success stays flat (31 / 36 / 37 / 33 of 85): the
@@ -124,6 +125,13 @@ decision regret does. The uncalibrated loss probability (iii) does enter the ran
 0.80-0.88, best at 200 / cell) but is not calibrated: its Brier score (0.0145-0.016) is no better than always predicting "not lost" (0.0158).
 Next diagnostic (proposed): decision regret on frozen candidate sets -- the same decision states ranked by the simulator and by each
 milestone model -- to measure whether the accuracy gain changes the chosen skill.
+
+Periodic check D61_c2 (11-29 08:59; all data, 408 145 training samples, 40 000 steps): closed loop 30/85 (35 %), losses 9 (in-domain 9/33,
+unseen combination 8/13, OOD tool 4/15, OOD object 4/13, OOD physics 5/11); paired vs D61_L500 6 vs 9 discordant (p = 0.61). Offline it is
+level with or slightly better than L500 (face AUROC 0.881, loss AUROC 0.90). Closed-loop success across 300 / 500 / all data: 37 / 33 / 30 of
+85, losses 4 / 7 / 9 -- each step within noise, but the direction is not upward while offline accuracy is. Possible contributors to test
+in 6.2 (not established): the step cap (40 000 steps means fewer passes per sample as data grows: 32 epochs at L500, 25 at c2), the
+D26 data mix (more fixture / edge flips later in the collection), and the one-skill greedy planner.
 
 Planner horizon (checked in scripts/v57/mpc57sd.py, 11-29): greedy receding horizon of ONE skill. Each decision scores candidate skills by
 the predicted settled pose after that single skill against the final goal; multi-skill behaviour comes only from hand-designed staging in

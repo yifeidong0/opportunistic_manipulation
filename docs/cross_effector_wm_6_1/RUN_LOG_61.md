@@ -91,3 +91,4 @@
 | 09:55 | Watchdog: healthy, 435 509 transitions, 18 workers, 11.6 k / h while D61_c2 trains (step 17 000 / 40 000, throttled; about 11:00), anon 11.1 GB, no kills; layer 1000: 134 k to go. |
 | 10:25 | Watchdog: healthy, 440 153 transitions, 18 workers, 9.2 k / h while D61_c2 trains (step 28 000 / 40 000, about 10:55; CPU 1.13 GHz), anon 10.9 GB, no kills; layer 1000: 129 k to go. |
 | 10:55 | Watchdog: healthy, 445 148 transitions; D61_c2 training done, test route started (workers 12 during the route), no kills; layer 1000: 124 k to go. |
+| 11:27 | D61_c2 (all data, 408 k) done 11:23: 30/85, losses 9 (vs L500 33/85, 6 vs 9 discordant, p 0.61). Offline (evalwm61): face AUROC 0.881, loss AUROC 0.90 -- level / slightly better than L500. Collection 450 k, 17-18 workers, no kills; layer 1000: 119 k to go. Next periodic check about 14:55 (3.5 h after 11:23). |
