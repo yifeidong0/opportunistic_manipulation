@@ -7,7 +7,7 @@ Data (mode data / merge): per cell, the outcome-model samples are rebuilt with p
 set; data58.build joins each sample to its per-tick branch-store episode (from the first tick after navigation, t_acq). Split = train61's
 (sha256(cell|task|root) % 32 == 7 -> val).
   python scripts/v61/l161.py data --milestone 1200 --part k --parts n     -> results/phase_6_1/l1data/L<m>/<cell>.pt
-  python scripts/v61/l161.py merge --milestone 1200                        -> results/phase_6_1/l1data/L<m>.pt
+  python scripts/v61/l161.py merge --milestone 1200                        -> results/phase_6_1/l1data/L<m>.npz
   python scripts/v61/l161.py train --milestone 1200 --family mlp|dit --tag <tag> --steps 80000   -> results/phase_6_1/models/<tag>/model.pt
 Training = l158.train (teacher forcing, input noise 0.02, loss cont + 0.5 mode + 0.2 lost + 0.2 end, batch 1024 transitions per member, AdamW 3e-4
 cosine) + plan-start transitions (--plan-start, DECISIONS_58 I11) + validation loss (teacher forcing on val episodes, fixed noise) every
@@ -66,19 +66,34 @@ def data(a):
 
 
 def merge(a):
-    fs = sorted((OUT / f"L{a.milestone}").glob("*.pt")); M = {}; off = 0; cells = []; checks = {}
+    """Two passes (sizes, then fill preallocated arrays) and an uncompressed npz, so the peak memory is about the merged size (no list copies,
+    no pickle copy)."""
+    fs = sorted((OUT / f"L{a.milestone}").glob("*.pt")); ne = nt = 0; spec = {}; checks = {}
     for f in fs:
-        D = torch.load(f, weights_only=False); n = len(D["pool"]); c = D["cell"]; cells += [c] * n; checks[c] = D["checks"]
-        D["start"] = D["start"] + off; off += len(D["S"])
+        D = torch.load(f, weights_only=False); checks[D["cell"]] = D["checks"]["missing"]; ne += len(D["pool"]); nt += len(D["S"])
         for k, v in D.items():
-            if k in ("checks", "cell"):
-                continue
-            M.setdefault(k, []).append(v)
-    M = {k: np.concatenate(v) for k, v in M.items()}; M["cell"] = np.array(cells)
+            if k not in ("checks", "cell"):
+                v = np.asarray(v); spec[k] = (v.shape[1:], v.dtype if v.dtype.kind != "U" else np.dtype("U32"))
+    TICK = ("S", "MODE", "LOST"); M = {k: np.empty(((nt if k in TICK else ne),) + sh, dt) for k, (sh, dt) in spec.items()}; M["cell"] = np.empty(ne, "U16")
+    e0 = t0 = 0
+    for f in fs:
+        D = torch.load(f, weights_only=False); n = len(D["pool"]); m = len(D["S"])
+        for k in spec:
+            v = np.asarray(D[k]) + t0 if k == "start" else np.asarray(D[k])
+            if k in TICK:
+                M[k][t0:t0 + m] = v
+            else:
+                M[k][e0:e0 + n] = v
+        M["cell"][e0:e0 + n] = D["cell"]; e0 += n; t0 += m; del D
     M["split"] = np.array(["val" if int(hashlib.sha256(f"{c}|{t}|{r}".encode()).hexdigest(), 16) % 32 == 7 else "train" for c, t, r in zip(M["cell"], M["task"], M["root"])])
     M["system"] = np.array([CELLS[c]["system"] for c in M["cell"]]); M["grasp"] = np.array([CELLS[c]["grasp"] for c in M["cell"]]); M["fix"] = np.where(M["fix"] == "none", "rail10", M["fix"])   # as train61
-    M["checks"] = dict(cells=len(fs), episodes=int(len(M["pool"])), ticks=int(len(M["S"])), val_episodes=int((M["split"] == "val").sum()), per_cell_missing={c: v["missing"] for c, v in checks.items()})
-    out = OUT / f"L{a.milestone}.pt"; t = Path(str(out) + ".tmp"); torch.save(M, t); os.replace(t, out); print(json.dumps({k: v for k, v in M["checks"].items() if k != "per_cell_missing"}), flush=True)
+    info = dict(cells=len(fs), episodes=int(ne), ticks=int(nt), val_episodes=int((M["split"] == "val").sum()), per_cell_missing=checks)
+    out = OUT / f"L{a.milestone}.npz"; t = Path(str(out) + ".tmp.npz"); np.savez(t, **M); os.replace(t, out); (OUT / f"L{a.milestone}_info.json").write_text(json.dumps(info))
+    print(json.dumps({k: v for k, v in info.items() if k != "per_cell_missing"}), flush=True)
+
+
+def load_data(m):
+    return dict(np.load(OUT / f"L{m}.npz"))
 
 
 class Geo(nn.Module):
@@ -106,7 +121,7 @@ def train(a):
     if (out / "model.pt").exists():
         print("exists", a.tag); return
     dev = os.environ.get("OPLAY_DEVICE", "cuda"); t0 = time.time(); torch.manual_seed(a.seed); np.random.seed(a.seed)
-    D = torch.load(OUT / f"L{a.milestone}.pt", weights_only=False); TG, ids = T61.tables(dev)
+    D = load_data(a.milestone); TG, ids = T61.tables(dev)
     oid_e = np.array([ids["obj"][s] for s in D["system"]]); gid_e = np.array([ids["grasp"][g] for g in D["grasp"]]); fid_e = np.array([ids["fix"][f] for f in D["fix"]])
     T = L1.Ticks(D, "train"); V = L1.Ticks(D, "val"); st = stats61(T); model = Step61(a.family, st).to(dev); core = model.core
     n_par = sum(p.numel() for p in model.parameters()); print(a.tag, a.family, "params", n_par, "train transitions", len(T.idx), "val transitions", len(V.idx), flush=True)
