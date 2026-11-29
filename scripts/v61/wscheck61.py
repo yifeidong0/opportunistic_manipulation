@@ -16,8 +16,8 @@ import check61 as K
 SIM = "--arm sim --pool full --max-decisions 24 --stop-rot 12 --stop-pos 2.4 --kin-check --refine-multi --sel-cost hinge --pool-mult 2"
 
 
-def route(tag, method, model, units, subset=None, decisions=None):
-    T = K.trials()
+def route(tag, method, model, units, subset=None, decisions=None, trials=None):
+    T = json.loads(Path(trials).read_text())["trials"] if trials else K.trials()
     if subset:                                                                                     # only the trials that ran with a valid goal and failed in <subset>
         F = {(x["suite"], x["cell"], x["task"], x["root"]) for x in json.loads((K.CK / subset / "summary.json").read_text())["rows"] if x.get("valid") and x.get("status") == "DONE" and not x["success"]}
         T = [e for e in T if (e["suite"], e["cell"], e["task"], e["root"]) in F]
@@ -45,11 +45,11 @@ def route(tag, method, model, units, subset=None, decisions=None):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--method", choices=["wm", "sim"], required=True); ap.add_argument("--tag", required=True)
     ap.add_argument("--model", default=None); ap.add_argument("--units", type=int, default=8); ap.add_argument("--collect", type=int, default=21); ap.add_argument("--restore", type=int, default=29)
-    ap.add_argument("--subset", default=None); ap.add_argument("--decisions", type=int, default=None)
+    ap.add_argument("--subset", default=None); ap.add_argument("--decisions", type=int, default=None); ap.add_argument("--trials", default=None)
     a = ap.parse_args(); assert a.method == "sim" or (a.model and (Path(a.model) / "model.pt").exists()), "wm needs a trained model"
     started = time.strftime("%Y-%m-%d %H:%M:%S"); K.set_workers(a.collect)
     try:
-        T = route(a.tag, a.method, a.model, a.units, a.subset, a.decisions)
+        T = route(a.tag, a.method, a.model, a.units, a.subset, a.decisions, a.trials)
     finally:
         K.set_workers(a.restore)
     K.summarize(a.tag, T, started)
