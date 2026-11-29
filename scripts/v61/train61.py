@@ -62,8 +62,12 @@ def tables(dev):
     ids = dict(obj={s: i for i, s in enumerate(g["obj_ids"])}, grasp={s: i for i, s in enumerate(g["grasp_ids"])}, fix={s: i for i, s in enumerate(g["fix_ids"])}); return T, ids
 
 
-def load_data(milestone=None):
+def load_data(milestone=None, subset=None):
+    """milestone: roots of snapshots/L<m>.json, first m per cell; subset: json {cell: {"roots": [[task, root], ...], "n": k}} -> the first k
+    samples of those roots per cell (same order), e.g. a version-matched data set (scripts/v61/subset61.py)."""
     keep = None
+    if subset:
+        SS = json.loads(Path(subset).read_text())["cells"]; keep = {c: {(t, int(r)) for t, r in v["roots"]} for c, v in SS.items()}
     if milestone:
         S = json.loads(Path(f"results/phase_6_1/snapshots/L{milestone}.json").read_text()); keep = {}
         for jd in S["job_dirs"]:
@@ -75,8 +79,8 @@ def load_data(milestone=None):
     for f in sorted(SH.glob("*.pt")):
         S = torch.load(f, weights_only=False); c = S["cell"]
         sel = [i for i, y in enumerate(S["Y"]) if keep is None or (y["task"], int(y["root"])) in keep.get(c, set())]
-        if milestone:                                                                                  # exactly the first `milestone` transitions of the cell in (root, decision, candidate) order
-            sel = sorted(sel, key=lambda i: (int(S["Y"][i]["root"]), int(S["Y"][i]["d"]), int(S["Y"][i]["j"]), S["Y"][i]["task"]))[:milestone]
+        if milestone or subset:                                                                        # the first m (or the subset's n) samples of the cell in (root, decision, candidate) order
+            sel = sorted(sel, key=lambda i: (int(S["Y"][i]["root"]), int(S["Y"][i]["d"]), int(S["Y"][i]["j"]), S["Y"][i]["task"]))[:(SS.get(c, {}).get("n", 0) if subset else milestone)]
         if not sel:
             continue
         X.append(S["X"][sel]); Y += [S["Y"][i] for i in sel]; meta += [(S["system"], S["grasp"], S["fix"][i] if S["fix"][i] != "none" else "rail10", c) for i in sel]
@@ -85,12 +89,12 @@ def load_data(milestone=None):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--tag", required=True); ap.add_argument("--milestone", type=int, default=None); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--steps", type=int, default=None)
-    ap.add_argument("--family", choices=["o_dit", "o_mlp"], default="o_dit"); ap.add_argument("--val-every", type=int, default=2000); a = ap.parse_args()
+    ap.add_argument("--subset", default=None); ap.add_argument("--family", choices=["o_dit", "o_mlp"], default="o_dit"); ap.add_argument("--val-every", type=int, default=2000); a = ap.parse_args()
     out = MD / a.tag; out.mkdir(parents=True, exist_ok=True)
     if (out / "model.pt").exists():
         print("exists", a.tag); return
     dev = os.environ.get("OPLAY_DEVICE", "cuda" if torch.cuda.is_available() else "cpu"); t0 = time.time(); torch.manual_seed(a.seed); np.random.seed(a.seed)
-    X, Y, meta = load_data(a.milestone); T, ids = tables(dev); N = len(Y)
+    X, Y, meta = load_data(a.milestone, a.subset); T, ids = tables(dev); N = len(Y)
     import hashlib
     val = np.array([int(hashlib.sha256(f"{m[3]}|{y['task']}|{y['root']}".encode()).hexdigest(), 16) % 32 == 7 for y, m in zip(Y, meta)]); tr = np.where(~val)[0]; steps = a.steps or int(np.clip(len(tr) / 8, 8000, 40000))
     mu = X[tr].mean(0); sd = X[tr].std(0).clip(1e-2); xt = torch.as_tensor(np.clip((X - mu) / sd, -8, 8), dtype=torch.float32, device=dev)
@@ -117,7 +121,7 @@ def main():
     if ck.exists():
         S = torch.load(ck, weights_only=False, map_location=dev); model.load_state_dict(S["net"]); ema.load_state_dict(S["ema"]); opt.load_state_dict(S["opt"]); brng.bit_generator.state = S["brng"]; gen.set_state(S["gen"].cpu()); log = S["log"]; step0 = S["step"]
         best = S.get("best", best)
-    info = dict(n=int(N), n_train=int(len(tr)), n_val=int(val.sum()), n_val_eval=int(len(vt)), face=int(isf.sum()), lost=int(lost.sum()), cells=len({m[3] for m in meta}), milestone=a.milestone, steps=steps, family=a.family); print(a.tag, json.dumps(info), flush=True); win = []
+    info = dict(n=int(N), n_train=int(len(tr)), n_val=int(val.sum()), n_val_eval=int(len(vt)), face=int(isf.sum()), lost=int(lost.sum()), cells=len({m[3] for m in meta}), milestone=a.milestone, subset=a.subset, steps=steps, family=a.family); print(a.tag, json.dumps(info), flush=True); win = []
     for step in range(step0, steps):
         b = torch.as_tensor(brng.choice(N, 256, p=w), device=dev) if a.family == "o_dit" else [torch.as_tensor(brng.choice(N, 256, p=w), device=dev) for _ in model.nets]; lr_ = 3e-4 * min(1.0, (step + 1) / 300) * (0.5 * (1 + np.cos(np.pi * step / steps)) * 0.95 + 0.05)
         for gp in opt.param_groups:

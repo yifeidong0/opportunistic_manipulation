@@ -183,3 +183,13 @@ rollouts (`bash scripts/guard/launch.sh p61_run4 1G --env opman -- bash scripts/
 models are trained: best validation checkpoint of 80 000 steps: outcome DiT at step 30 000 (val 0.198; later overfitting), outcome MLP at 12 000
 (val 1.413; overfitting after), per-step MLP at 80 000 (val 0.537; still improving), per-step DiT at 78 000 (val 0.254). Validation losses are
 not comparable across families (different targets and losses).
+
+## Data-version comparison (user request 2026-11-29 15:00; waiting for 300 000 v3 transitions)
+
+Question: does v3 (data and controller) beat v2 at equal data size? Model v2: default outcome DiT trained on 300 000 v2 transitions, tested with
+the v2 controller (no `--contact3`). Model v3: the same on 300 000 v3 transitions, tested with the v3 controller (`--contact3`). Both: 80 000
+steps max, best-validation checkpoint, identical per-cell quotas (scripts/v61/subset61.py: q_c = min(cap, v2 available, v3 available), so cells
+that v2 could hardly collect contribute equally little v3 data; the comparison is at matched combination mix), frozen test set TEST4_61.json,
+48 decisions. Reference: the v3 privileged ceiling W4v3_SIM (82 / 98) and the v2 ceiling W4_SIM (57 / 98), not rerun.
+Trigger: v3 >= 300 000 transitions (164 428 at 15:00; about 18:00-19:00 at the current rate). Unit bdex-p61_cmp23 (scripts/v61/cmp23_61.sh);
+result table results/phase_6_1/checks/cmp23_score.txt. Resume: `bash scripts/guard/launch.sh p61_cmp23 1G --env opman -- bash scripts/v61/cmp23_61.sh`.
