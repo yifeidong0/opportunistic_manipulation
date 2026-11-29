@@ -1,6 +1,6 @@
 # Phase 6.1 handoff (read first when resuming, e.g. from another account)
 
-Updated: 2026-11-29 17:25 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D31, DW1-DW5). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
+Updated: 2026-11-29 17:55 CET. Plan: EXECUTION_61.md. Decisions: DECISIONS_61.md (D1-D31, DW1-DW5). Chronology: RUN_LOG_61.md. Nothing is committed (user rule).
 User standing rules: no idle time (fix and relaunch immediately), no questions, all jobs via scripts/guard, avoid OOM, update this file often,
 videos at about 10 h of collection (about 12:30 on 11-28; EXECUTION_61 §9).
 
@@ -16,7 +16,7 @@ videos at about 10 h of collection (about 12:30 on 11-28; EXECUTION_61 §9).
   half). Checks and the four-model comparison run on the workstation (wscheck61.py, run4_61.sh, run4v3_61.sh; WORKSTATION_61.md).
 - Results so far (laptop, D26 data, 94-trial route): L100 31/85, L200 36/85, L300 37/85, L500 33/85, all data (c2) 30/85; privileged
   simulator 56/85; offline accuracy rises with data (REPORT_61, results/phase_6_1/evalwm/summary.md).
-- Pending for the user: MPC comparison of the laptop models with the v3 controller vs the privileged v3 controller (wscheck61 --contact3;
+- v3 controller result on the workstation (17:33): ceiling 57 -> 82 / 98, outcome DiT 41 -> 58 / 98 (REPORT_61). Pending for the user: MPC comparison of the laptop models with the v3 controller vs the privileged v3 controller (wscheck61 --contact3;
   deferred because the user asked for full collection effort -- run on the workstation or when collection may slow); the 100-transition video of v3 collection is DONE 13:2x (results/phase_6_1/videos/play_data_100_v3.mp4, copy in interesting_results/61; made by unit p61_qv3run = `QV3_MIN_CELLS=60 ... quickvid61v3.py run`, started 12:56 because only 71 cells had v3 data while the
   lagging re-enabled cells are served first: 100 transitions from 71 cells (29 second transitions from other roots), fixes
   the selection in results/phase_6_1/videos/quick100_v3/selection.json, renders 4 parts 2 at a time -> results/phase_6_1/videos/play_data_100_v3.mp4

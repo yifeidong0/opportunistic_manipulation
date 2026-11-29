@@ -108,3 +108,4 @@
 | 16:25 | Watchdog healthy: 540 629 transitions, 18 / 18 workers, 19.8 k / h, no kills; layer 800 at 540 / 603 (min 780); laptop = origin. |
 | 16:55 | Watchdog healthy: 548 300 transitions, 18 / 18 workers, 17.0 k / h, no kills; layer 800 at 579 / 603 (min 785, snapshot L800 soon); laptop = origin. |
 | 17:25 | Watchdog healthy: 556 408 transitions, 17-18 workers, 15.8 k / h (layer-800 tail), no kills; layer 800 at 600 / 603 (min 796); laptop = origin. |
+| 17:55 | Watchdog healthy: 565 325 transitions, 18 workers, 17.0 k / h, no kills; layer 800 complete 17:27 (snapshot L800, 558 541 transitions), layer 900 at 336 / 603. Fast-forwarded the workstation's OOD evaluation scripts and its final v3-controller comparison (ceiling 82 / 98 vs 57 with v2 generator; outcome DiT 58 vs 41), noted in REPORT_61. |
