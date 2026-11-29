@@ -1,0 +1,85 @@
+\section{Method}
+\subsection{Overview}
+\method{} models the joint distribution of interaction context, actions, and physical futures. The pipeline is organized from data to deployment. First, graph-guided play gathers executable interactions near diverse contact transitions (Sec.~III-B). Second, a typed token representation preserves the geometry, grasp, support, and temporal relations needed to interpret those interactions (Sec.~III-C). Third, one DiT learns complementary conditional distributions through different diffusion masks (Sec.~III-D). Finally, the same checkpoint is queried either as a direct action generator or as a stochastic predictor inside MPC, with measured contact closing both control loops (Secs.~III-E--III-F). This comparison isolates whether learned action generation adds value beyond multimodal prediction.
+
+\subsection{Graph-Guided Goal-Free Play}
+The collector records physical interaction rather than task demonstrations. A state graph $\mathcal G_s=(V_s,E_s)$ stores restorable continuous states and short executed transitions. Its nodes retain object/tool pose and velocity, grasp, contacts, support, fixture, and root lineage. A coarser transition index groups observed changes in support and contact mode without replacing continuous states. The index is used only to allocate collection and to audit rare transitions; it is not a planner or a success label.
+
+Collection branches from stable starts, fixture-proximal states, table-edge approaches, and validated intermediate support faces. The reset distribution mixes archive-uniform sampling with state novelty and under-covered contact transitions,
+\begin{equation}
+p(v)=\epsilon p_{\rm unif}(v)+(1-\epsilon)
+\frac{\exp(q(v)/T)}{\sum_{u\in V_s}\exp(q(u)/T)},
+\end{equation}
+where $q$ combines bounded coverage priorities and $\epsilon>0$ prevents collapse onto a few unstable states. Successful pivots and flips seed small perturbations in object pose, contact location, and loading, producing paired success/failure evidence near mode boundaries. Uniform and scripted primitive-guided play share the same action ranges and interaction budget as collection baselines.
+
+Each stored action is executable by the deployed system. The repertoire includes translation and yaw adjustment, tabletop pivoting, low-fixture pivoting, transport to a reachable table edge, and supported edge flipping. Executors separate navigation, contact acquisition, manipulation, release, and settling. Once contact is acquired, progress follows measured rotation and force rather than only elapsed reference time; stalls, contact loss, support slip, and excessive loading trigger bounded recovery or termination. Thus a training action and an execution-time action have the same semantics.
+
+\subsection{Interaction Tokens}
+An interaction is represented as a variable typed sequence. Static tokens describe gravity and table bounds; object, tool, and fixture tokens combine local geometry features with pose and declared physical properties; the grasp token gives $T_{GT}$ and exposed tool patches. Dynamic tokens describe recent object/tool motion, compact robot state, and contacts. Contact tokens identify the contacting pair and encode point, normal, impulse or force proxy, tangential speed, and stick/slide/loss state. Action tokens contain a primitive family, its continuous parameters, and temporally indexed tool motion. Future tokens represent eight phase-aware anchors from acquisition to settling, plus termination and loss.
+
+Geometry is expressed in object-local frames with gravity retained explicitly. The initial model projects the existing point/patch encoders into tokens so that architecture is the principal intervention. Type, relation, part, and time embeddings let attention associate, for example, an exposed hammer end with a target edge and a fixture contact. Full-resolution geometry remains outside the network for swept collision checks.
+
+Unlike an instance embedding, the tokenization permits unseen tool--target combinations. It nevertheless assumes that geometry and short interaction history expose the variables relevant to contact. Unobserved friction or compliance can still make identical tokens support different futures. This uncertainty must appear in the conditional distribution rather than be hidden by averaging.
+
+\subsection{Multi-Mask Diffusion Training}
+One DiT learns the joint distribution in Eq.~\eqref{eq:joint}. For a clean token sequence $x_0$, a diffusion step forms
+\begin{equation}
+x_k=\sqrt{\bar\alpha_k}x_0+\sqrt{1-\bar\alpha_k}\,\epsilon,
+\qquad \epsilon\sim\mathcal N(0,I),
+\end{equation}
+only on the token subset selected by a mask. Known tokens remain conditioning context. The model predicts the added noise with a type-aware loss whose physical groups are normalized independently.
+
+Each token type has its own input and output projection around a shared Transformer backbone. Type embeddings distinguish geometry, state, contact, action, and future tokens; entity, part, relation, and time embeddings preserve correspondence across the sequence. Attention is global over valid tokens, while padding tokens are masked. This non-autoregressive construction lets a predicted landing state constrain the entire action chunk and avoids committing to a single left-to-right contact evolution. Gravity-aligned planar transforms augment position, orientation, contact, and action tokens consistently; arbitrary three-dimensional augmentation is not used because gravity and table support break full $\SE$ symmetry.
+
+Let $M$ denote the noised token set and $W_M$ a diagonal normalization defined in physical units. Training minimizes
+\begin{equation}
+\mathcal L(\theta)=\mathbb E_{x_0,k,M,\epsilon}
+\left[\left\|W_M\left(\epsilon-epsilon_\theta(x_k,k,M)\right)\right\|_2^2\right].
+\label{eq:diffusionloss}
+\end{equation}
+Mask type, contact regime, and support transition are sampled jointly so that rare pivots are not erased by common free motion. The mask weights are fixed before evaluation; architecture width and diffusion schedule are selected only from lineage-separated validation data. A parameter-matched deterministic Transformer and the historical ensemble distinguish gains from attention, capacity, and distributional prediction.
+
+Three masks share all parameters. The \emph{future mask} observes context, history, and actions while diffusing future state/contact tokens; it trains the world-model interface. The \emph{action--future mask} observes context, history, and a hindsight future or task goal while diffusing actions and intermediate futures; it trains direct planning. The secondary \emph{configuration mask} diffuses continuous grasp or fixture pose while conditioning on target geometry and desired physical outcome. Discrete tool identity is not diffused: feasible catalog tools are evaluated as separate contexts, preventing a continuous denoiser from inventing a nonexistent category.
+
+\begin{table}[t]
+\centering
+\caption{One joint model, queried through different conditioning masks. Context $c$ contains geometry, grasp, and support; $h$ is measured history; $A$ is an action chunk; $S$ is its physical future.}
+\label{tab:masks}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Query & Conditioned tokens & Diffused tokens \\
+\midrule
+World model & $c,h,A$ & $S$ \\
+Direct planner & $c,h,g$ & $A,S$ \\
+Configuration & target, $h,g$ & grasp/fixture, $A,S$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Training chunks retain a short past and eight future anchors over a bounded interaction. Support changes, contact without motion, sliding, release, and loss are balanced within batches, while ordinary translation and stillness remain represented. Whole root lineages define train/validation splits. This prevents adjacent branches restored from the same simulator state from appearing on both sides. The model predicts physical futures, not $P(\mathrm{task\ success})$; a task enters only as an inference-time cost or conditioning goal.
+
+The architecture follows the compact typed-token pattern of diffusion Transformers~\cite{ha2026transformer}, but data scale is treated as an empirical variable. Transformer Transformer reports tens of millions to billions of simulated steps, whereas our existing archive contains millions. We therefore measure data scaling and rare-mode coverage before increasing model capacity. Additional collection is justified only if held-out ranking continues to improve with more verified interaction data.
+
+\subsection{Direct Diffusion Planning}
+The direct planner conditions on $c$, $h_t$, and $g$, noises action and future tokens, and samples $N$ action--future pairs in parallel. A differentiable physical cost guides denoising toward low goal error while penalizing predicted loss, edge risk, and excessive duration. Guidance changes samples within the learned distribution; it does not certify feasibility. Every generated action is therefore projected to declared ranges and screened by waypoint inverse kinematics, workspace bounds, full-tool collision, and primitive entry conditions.
+
+Among feasible samples, the planner minimizes
+\begin{equation}
+J_{\rm D}(A,S;g)=d_g(s_H)+\lambda_t t_H+
+\lambda_r r(S)+\lambda_c C(S),
+\end{equation}
+where $r$ penalizes predicted loss and unsafe support margins and $C$ penalizes incompatible contact sequences. Only a bounded action prefix is executed. The next plan is generated from measured object and contact state, making the generative planner closed loop even though each sample is a temporally extended prediction.
+
+At each decision, the planner first decides whether the current support relation permits direct tabletop pivoting. If not, samples may establish a low-fixture pivot or a bounded table-edge overhang before rotating. This is not a hand-coded skill order: the diffusion sample contains the proposed contact sequence, while primitive entry conditions reject physically inconsistent starts. After execution, measured support, rotation, and contact replace every predicted token. A completed face change triggers settling followed by yaw and position refinement; contact loss or stalled rotation immediately returns control to replanning rather than consuming the remaining horizon.
+
+\subsection{DiT-Informed Model-Predictive Control}
+The MPC variant retains the historical candidate generator, feasibility filters, objective, and executor. For each candidate chunk $A^i$, the future mask draws $K$ possible physical futures $S^{i,1:K}$. Candidates are ranked by
+\begin{equation}
+J_{\rm MPC}(A^i;g)=\mathbb E[d_g(s_H)]+
+\lambda_{\rm risk}\operatorname{CVaR}_{\beta}(r)
+-\lambda_m P(m_g),
+\end{equation}
+where $m_g$ denotes a support/contact transition consistent with the goal. Scoring samples rather than their Euclidean mean preserves distinct tip directions. The controller executes the same short prefix as the historical baseline, observes the interaction, and replans. Consequently, a gain over the anchor can be attributed to the future model; a gain of direct planning over DiT-MPC instead indicates value from learned action generation.
+
+For UC1, tool and grasp tokens are fixed throughout inference. For UC2, the same model scores a declared finite set of feasible tool categories and diverse rigid grasps; continuous configuration-mask samples can refine grasp or fixture pose after feasibility projection. Search budget and configuration availability are reported explicitly. Unavailable tools or grasps are never treated as free actions in the already-held setting.

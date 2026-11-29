@@ -1,0 +1,55 @@
+# Phase 3.11 — method as implemented
+
+Updated 2026-11-17 21:26 CET. This file describes what the code does now; planned components are marked **planned**. The canonical plan is `CLAUDE_INSTRUCTIONS_311.md`; registered decision rules are in `GATES_311.md`.
+
+## Working name
+**BA-H²MPC** (boundary-aware hierarchical MPC): a geometry-conditioned hierarchical model-predictive controller in which a macro-level dynamics model (L2) searches over sequences of contact-closed primitives (including table-edge flips and second tips) and a tick-level dynamics model (L1) verifies the shortlisted primitive by closed-loop imagination, while the Phase 3.9/3.10 short-horizon MPC (MPC36) remains as the default local controller and as a candidate source.
+
+## Scene (implemented; `src/opportunistic_play/phase311/scene311.py`, `config311.json`)
+- xArm7 with a rigidly attached held tool (tool-to-gripper transform frozen per episode; the idealised attachment of Phase 3.5, no in-hand slip). Control tick 0.1 s (delta end-effector pose commands).
+- Finite table: top at z = 0 for y ≥ −0.22 m (reachable physical edge along x); the TCP may go below the table plane (to z = −0.08 m) only outside the table footprint. Object loss: |x| or |y| > 0.42 m, or z < −0.03 m (falling off the edge counts as loss).
+- Collision: target object = convex decomposition (`objdecomp.py`; YCB collision pieces or CoACD for scans); **tool = convex decomposition (CoACD, threshold 0.04, ≤ 16 pieces)** — Phase 3.10 used the tool's convex hull. Rendering uses the textured scans.
+- Zero or one low fixture (2–10 mm). Randomised physics per trial (Phase 3.9 ranges; mass = density × decomposition volume).
+
+## Primitive repertoire (implemented; frozen as **v2** at 16:03 for the G1 confirmation, collection and control — GATES A3/A5)
+One interface (`phase311/exec311.py`: `make_prim`, `run_prim_full`) shared by play collection, oracles, the macro-segment dataset and the controller. Every primitive is closed-loop: navigation (IK-walk checked), contact acquisition, a contact-driven core, release, settle; terminations are measured (`released_settled`, `handoff`, `lost`, `stalled`, `aborted`, `timeout`, `safety`, `no_contact`).
+
+| Family | Executor (version) | Mechanism |
+|---|---|---|
+| table pivot `tpivot` | Phase 3.8 Prim38 | push high on the object; the commanded contact follows the object-anchored arc under the **measured** rotation with a bounded lead and normal preload; moment-sign check with the simulated contact force; stall → more preload → release; post-critical release; settle |
+| low-step pivot `seat` → `hpivot` | Prim38 | translate against a low fixture until contact, then pivot about the fixture-supported lower edge (support-loss detection) |
+| `poke`, `slide`, `recontact` | Prim38 | bounded pushes (reposition / refinement), contact reacquisition |
+| direction-diverse pivots (tag `dirpiv`) | Prim38 `tpivot` | proposals in 8 horizontal directions from the **measured** state; after a face change the next tip is regenerated from the intermediate support face (second tip) |
+| eccentric yaw push (tag `yaw`) | Prim38 `slide` | side point with a large lever arm about the vertical through the centre of mass |
+| contact-closed yaw arc `yawarc` | `phase311/yaw311b.py` (yawarc_v1b) | Prim38 pivot controller about the vertical axis: tracks the measured yaw, releases at the target yaw (35/70/110°); stall / wrong-moment aborts; releases after 60 mm of support slide without rotation or 8 cm of translation |
+| transport to the edge (tag `to_edge`) | Prim38 `slide` | push toward the reachable edge from the object's +y side, travel = distance to the edge minus 1–2.5 cm (3–15 cm) |
+| table-edge flip `eflip5` | `phase311/edge311.py` (eflip_v5.1) | (1) yaw-align the chosen side face toward the table with yaw arcs (never pushing toward the edge within 8 cm of it; aborted if the centre of mass comes within 3 cm of the edge); (2) transport with up to 10 pushes (5 cm while far, 3 cm near); (3) overhang with the centre of mass ≥ 2.5 cm inside; (4) back off, go below the table plane only outside its footprint, acquire the overhang from below at 55 % of the overhang; (5) lift along the arc about the inner bottom edge with a lead and upward preload (stall → more preload → release); post-critical release; settle. One proposal per support-polygon edge direction; the face that pointed to the table becomes the support after 90° (flat objects can continue to 180°) |
+| bounded random interaction `rand` (collection only) | `phase311/rand311.py` | poke navigation / acquisition, then 10–30 ticks of Ornstein–Uhlenbeck TCP motion, release, settle |
+
+Superseded (kept for provenance): the v1 pool of the stopped G1 run used yaw arc v1 (`yaw311.py`) and edge flip v4 (`phase310/edge310d.py`).
+
+## Coverage oracles (implemented; PRIVILEGED diagnostics, not controllers)
+- `coverage311.py` (v1 run): beam B = 2, depth ≤ 4, ≤ 220 executions per cell, every candidate executed from saved simulator states.
+- `coverage311b.py` (search v2, used for the confirmation on SMOKE311B, both pools): ≤ 18 candidates per node chosen round-robin over proposal groups, beam B = 3 keeping one child per (resting face, near-edge) key first, depth ≤ 4, ≤ 220 executions.
+- Verification: every claimed full-goal route is re-executed as a primitive-parameter sequence from a freshly built scene without any snapshot restore; only reproduced routes count. Single-tip face transitions without a full-goal route are verified the same way (`verifyface311.py`, A6). From-reset execution is deterministic (fresh re-executions reproduced verified routes exactly), whereas restored-snapshot branches can differ (one search branch flipped the cracker box; three fresh re-executions did not).
+
+## Play collection (implemented; seed 0 complete 20:08; `scripts/v311/play311.py`)
+Four collectors with the same geometry, root generator (Phase 3.8 diverse roots + edge-proximal roots), executors, 80 % primitive / 20 % random-interaction mixture, 6 branches per decision, 10 decisions per scene and the same charged simulator-tick budget (7,500 ticks per context, 40 contexts of in-domain tools × in-domain targets): U (uniform), P (scripted primitive sequences: reposition, yaw, tip, two tips, step pivot, edge route = transport → edge flip v5.1 → yaw arc), G1 (state-graph coverage resets), G2 (dual-graph: G1 + macro-transition deficit and continuation bonuses, global resets). Every simulated tick is charged, including aborted branches and restore validation; proposals rejected before simulation ('no tool pose') cost 0 ticks. Records keep the Phase 3.8 two-graph archive (restorable snapshots, state graph, macro graph).
+
+## Models (trained on seed 0; offline gate G2 in RESULTS §5)
+- **L2-311** (`phase311/macro311.py`, macro / primitive-outcome model): the Phase 3.8 geometry-conditioned macro network (object / tool / pair / support / fixture point encoders; no identity embeddings) with the v311 parameter vector (28 dims). Input: measured object, tool and fixture geometry and pose, primitive family and parameters. Output: the settled object pose change, TCP motion, duration, endpoint type and contact flags after the executor finishes. Bootstrap ensemble over root lineages (M = 3), Huber loss, support-change rows weighted ×4 (balance 3, as the historical recipe). Dataset `scripts/v311/seg311.py` (lineage split; contexts with unseen in-domain tool–target–grasp combinations held out). Two variants per collector (GATES A7): from scratch, and historical initialisation from the Phase 3.8 model `l2_38b_all_s0` (first-layer rows of the 6 new parameter inputs zero-initialised, historical normalisation kept; 20 epochs, lr 3·10⁻⁴). **Used in control: the historical-initialisation variant** (`l2_<arm>_s0h`), because no variant passed G2 (A7 tie rule). The common prior means a collector contrast measures each collector's data on top of the Phase 3.8 model, not data alone.
+- **L1** (world model, stepwise future-state prediction): the GeomWM31 tick model (Phase 3.8 trainer `scripts/v38/train38_l1.py`), fine-tuned from `l1_38b` on each collector's ticks (1,500 steps, lr 3·10⁻⁴) → `l1_<arm>_s0`. Offline evaluation (`scripts/v311/wmeval311.py`: free-running open-loop replay of held-out play segments with the recorded actions, settled rotation / position error vs no-motion): running.
+
+## Controllers on the final panel (frozen 21:06, GATES A8; `CONTROLLERS_311.json`, `scripts/v311/eval311.py`)
+All arms run in the same scene with the trial's grasp, the trial's frozen tick cap (by task class) and the same success gate (settled, measured). The local controller is the same everywhere: MPC36 with the historical tick model `l1_38b` runs by default and proposes primitives each decision. The arms differ only in the route level:
+- **Historical anchor port** (`anchor311`): Phase 3.9/3.10 controller (route step scored by the historical L2 `38b_all_s0` over the anchor's proposal pool, top-2 shortlist imagined with `l1_38b`, uncertainty gate 0.6, margin 10, route chunk 80 ticks), original checkpoints, Phase 3.10 edge-aware costs.
+- **Ours: H-G2** (`ours311`, BA-H²MPC): when MPC36 starts a new intention (and ≥ 10 ticks after the last route plan), Planner311 builds the v2 pool at the measured state (anchor pool + direction-diverse pivots, eccentric yaw pushes, yaw arcs v1b, transport to the edge, edge flip v5.1), scores every candidate by depth-2 L2 sequences (second-level proposals generated from the composed predicted state, including second tips, yaw arcs and edge flips), imagines the top 2 with L1 (`l1_G2_s0`) driving each family's own executor (edge flip up to 760 ticks), and executes the best route primitive if its imagined goal error beats MPC36's by the margin of 10 and its L2 spread is ≤ 0.6; route primitives run to their own termination (chunk 450 ticks), then the controller re-plans. L2 and L1 trained on dual-graph play (G2). Orientation-first staging with hysteresis (enter 0.8, exit 1.5 tolerances) is inherited.
+- **Flat-G2** (`flat311`): as Ours without L2 — every route candidate is scored by L1 imagination only (no depth-2 macro search); the margin and the uncertainty gate (L1 member spread) are kept.
+- **H-P / H-U** (`h311_P`, `h311_U`): as Ours with L1 and L2 trained on the primitive-guided / uniform collector's data (matched budget).
+- Defined but not run on the final panel (compute): H-G1, no-edge (Ours without transport-to-edge and edge-flip candidates), Simulator-H (route candidates ranked by their measured outcome from the saved simulator state; privileged upper bound).
+
+## What changed since Phase 3.10 and why
+- Common finite-table scene for every arm; tool decomposition collision (§5.1).
+- Yaw arc added: the interface test of the coverage oracle showed residual vertical-axis rotations of 150–170° after a successful tip that single eccentric pushes do not remove (GATES A2).
+- Second-tip continuations are produced by regenerating direction-diverse pivots from the measured intermediate state (no object rule, no assumed 90° step).
+- Episode caps by task class (§10) instead of a uniform 60 s.

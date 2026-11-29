@@ -1,0 +1,824 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{times}
+\usepackage[numbers]{natbib}
+\usepackage{multicol}
+\usepackage{amsmath,amssymb}
+\usepackage[bookmarks=true]{hyperref}
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+\hypersetup{hidelinks}
+% Added 2026-11-28 (method / evaluation-plan update): method name and placeholder for planned (not yet measured) results.
+\newcommand{\method}{\textsc{Tempo}}
+\newcommand{\tbd}{\textcolor{gray}{--}}
+
+\pdfinfo{
+  /Author (Anonymous Authors)
+  /Title (Contact-Rich Manipulation with Everyday Objects as Temporary End-Effectors)
+  /Subject (Robot manipulation; learned dynamics; extrinsic dexterity)
+  /Keywords (Robot manipulation; learned dynamics; tool use; extrinsic dexterity)
+}
+
+\begin{document}
+
+\title{Contact-Rich Manipulation with Everyday Objects\\
+as Temporary End-Effectors}
+
+% Replace the placeholder below with the OpenReview paper ID when assigned.
+\author{Author Names Omitted for Anonymous Review. Paper-ID [add ID]}
+
+\maketitle
+
+\begin{abstract}
+We study whether a simple parallel-jaw gripper can perform contact-rich
+manipulation by holding everyday objects as temporary end-effectors and by
+exploiting environmental support.  We formulate reorientation, repositioning,
+and full-pose reaching under partial RGB-D observation, with the held tool,
+its grasp pose, and the available support geometry as task variables.  Our
+approach learns cross-category, tool-conditioned dynamics from
+demonstration-free play that emphasizes diverse contact transitions.  The
+learned dynamics support goal-conditioned planning both when the robot must
+use an already-held object and when it may select a tool, grasp pose, or
+fixture configuration.  This formulation tests whether tool-mediated and
+environment-mediated contacts can supply some of the physical capabilities
+usually associated with more articulated hands.
+\end{abstract}
+
+\IEEEpeerreviewmaketitle
+
+\section{Introduction}
+\label{sec:introduction}
+
+Dexterous robotic manipulation often relies on increasingly articulated hands
+that coordinate multiple active contacts.  [cite hand dex manipulation papers.] Yet the physical effects required
+by many manipulation tasks, such as support, rotation, stabilization, and constrained motion, may not be generated exclusively by independently actuated fingers.
+A simple gripper may obtain these capabilities by grasping an everyday object that temporarily serves as an alternative end-effector [cite creative tool use] or by exploiting surrounding surfaces for extrinsic dexterity [cite extrinsic dexterity].
+
+This observation motivates our central research question: can a parallel-jaw gripper
+perform contact-rich tasks, such as object reorientation, by holding everyday
+objects as temporary end-effectors (\emph{tools}) and by exploiting the tabletop, a fixture, or the table edge?
+% The setting covers both using an object that is already in hand and
+% purposefully selecting an object for a use different from its conventional
+% function.
+Two observations of human manipulation strategies inspire the research question: first, manipulate on a whim with a hand already holding something else, therefore using the held object as a tool for manipulation opportunistically. like passing by a switch and switch on light with a coffee mug in hand for convenience.
+second, Purposeful creative tool use (using everyday objects for a purpose other than their original default use), like using an umbrella for object retrieval deep under sofa. 
+
+
+% We propose to approach this problem with [method], a cross-category learned dynamics model conditioned on the geometry of target objects, tools and environmental support.  The model is
+We propose to approach this problem with \method{}, a cross-category learned dynamics model conditioned on the geometry of target objects, tools and environmental support.  The model is
+trained from demonstration- and goal-free play data between diverse tools and
+target objects, and is used for goal-conditioned planning of tool
+selection and use.
+
+Tentative \textbf{contributions} are as follows.
+\begin{itemize}
+  \item we present a first contact-rich benchmark for manipulation with held everyday objects as temporary end-effector and environmental support as contact media;
+  \item we propose a tool-conditioned, cross-category dynamics model trained on large-scale play data containing diverse contact transitions;
+  \item we demonstrate interesting downstream applications with the learned dynamics model, including manipulation planning given a held object, or joint tool selection and use.
+\end{itemize}
+
+
+\textbf{Hypotheses.}
+Our central hypothesis is that the physical effects of tool-mediated and environment-mediated contacts can be captured by a shared dynamics model across diverse object and tool geometries, tool grasp poses, and environmental supports. Such a model enables a parallel-jaw gripper to exploit everyday objects as temporary end-effectors for contact-rich manipulation, either by opportunistically using an already-held object or by purposefully selecting a suitable tool. Specifically, we investigate three hypotheses:
+
+H1: Shared contact dynamics. A shared dynamics model learned from diverse tool–object–environment interactions can predict contact outcomes with sufficient accuracy to enable goal-directed manipulation across both familiar and previously unseen combinations of tools and target objects.
+
+H2: Joint tool, grasp, and support selection. The effectiveness of a tool depends not only on its geometry but also on how it is grasped and what environmental support is available. Jointly optimizing the choice of tool, its grasp pose, and environmental support leads to better manipulation performance than optimizing these factors independently.
+
+H3: Contact-transition diversity. Under a fixed interaction budget, prioritizing the exploration of diverse contact transitions is more important than merely expanding geometric state coverage. The former improves both dynamics prediction and manipulation performance across both in-domain and previously unseen tool–object–environment combinations.
+
+\section{Related Work}
+\label{sec:related_work}
+
+\textbf{Play Data curation for world model training.}
+Learning accurate dynamics models, or world models, for contact-rich manipulation requires diverse interaction data. Human demonstrations provide purposeful and physically feasible behaviors, but task-oriented, success-biased trajectories may underrepresent failures and contact transitions encountered during planning. Goal-free play offers an alternative by collecting diverse interactions without predefined task objectives~\cite{he2026dexterity,yin2026playworld}. Recent work has explored world models for nonprehensile manipulation~\cite{li2025pinwm} and generalization across objects, tools, and contact regimes~\cite{zhu2026more}. However, learning dynamics across combinations of held tools, target objects, grasp configurations, and environmental supports remains challenging, as contact-rich interactions introduce diverse and often discontinuous dynamics that demand extensive data. Rather than relying solely on large-scale collection, we investigate structured play that prioritizes contact-mode transitions, motivated by contact-aware exploration~\cite{sathyanarayan2025behavior}. We hypothesize that such transitions are particularly informative for object reorientation, which often requires changes in support contacts and is more challenging than positional manipulation.
+% \textbf{Learned Dynamics Model for Contact-rich Manipulation.}
+
+\textbf{Creative Tool Use and Extrinsic Dexterity.}
+Grasped tools extend the capabilities of robotic hands, not only through their intended functions but also by creatively repurposing everyday objects as improvised tools. Prior work has explored VLM-based tool selection and affordance grounding \cite{deng2026grow2}, contact-mode reasoning for non-prehensile manipulation with grasped objects \cite{oller2024tactile}, and learned predictive models for tool use \cite{xie2019improvisation,huang2026pointworld}. Beyond tool use, extrinsic dexterity exploits environmental contacts to augment the manipulation capabilities of simple grippers \cite{chavandafle2014extrinsic,hou2020shared}. Building on these directions, we study diverse combinations of held tools, target objects, and environmental supports through a shared world model, capturing how their interactions jointly affect manipulation outcomes. Furthermore, jointly selecting a tool, its grasp, and a manipulation policy is conceptually related to robot co-design \cite{ha2026transformer}: while co-design optimizes the robot's physical embodiment and control, tool and grasp selection effectively modifies the end-effector's contact geometry without changing its hardware. Our setting additionally considers environmental support, which provides additional external contacts for more diverse contact-rich behavior.
+
+\section{Problem Formulation}
+\label{sec:problem}
+
+We consider target objects $\mathcal{O}=\{o_i\}_{i=1}^{N}$ and everyday
+objects $\mathcal{T}=\{\tau_j\}_{j=1}^{M}$ that may serve as tools.  A
+parallel-jaw gripper holds $\tau_j$ at a grasp $g\in\mathcal{G}_j$, which
+defines a rigid tool-to-end-effector transform
+${}^{E}\mathbf{T}_{\tau_j}(g)\in SE(3)$.  The grasp may vary across episodes
+but is fixed within an episode.  Passive environmental supports
+$\mathcal{S}$ comprise the tabletop, table edge, and fixtures.  An episode
+specifies one target object, an initial pose $\mathbf{X}^{o}_0$, and a goal
+pose $\mathbf{X}^{o}_{G}\in SE(3)$.
+
+At time $t$, the robot observes a partial RGB-D point cloud $\mathcal{P}_t$
+and proprioception $\mathbf{q}_t$.  
+Given the observation history, goal, and configuration
+$c=(\tau_j,g,s)$ with $s\in\mathcal{S}$, it selects an end-effector action
+$a_t$.  
+% The configuration may be given, as when an object is already held, or
+% selected from a candidate set.
+
+For the terminal pose
+$\mathbf{X}^{o}_H(A,c)=(\mathbf{p}_H,\mathbf{R}_H)$ induced by
+$A=(a_0,\ldots,a_{H-1})$, we define
+\begin{equation}
+\begin{aligned}
+\mathcal{J}(A,c)={}&
+\lambda_p\|\mathbf{p}_H-\mathbf{p}_G\|_2
++\lambda_R d_{SO(3)}(\mathbf{R}_H,\mathbf{R}_G)\\
+&+\lambda_S C_{\mathrm{safe}}(A,c).
+\end{aligned}
+\label{eq:terminal_cost}
+\end{equation}
+The two task settings are
+\begin{subequations}
+\label{eq:planning_objectives}
+\begin{align}
+A_c^\star
+&=\arg\min_{A\in\mathcal{A}^{H}}
+\mathbb{E}\!\left[\mathcal{J}(A,c)\right],
+\label{eq:conditioned_objective}\\
+(c^\star,A^\star)
+&=\arg\min_{\substack{c\in\mathcal{C}\\A\in\mathcal{A}^{H}}}
+\mathbb{E}\!\left[\mathcal{J}(A,c)\right].
+\label{eq:joint_objective}
+\end{align}
+\end{subequations}
+Eq.~\eqref{eq:conditioned_objective} plans actions for a given tool
+configuration~$c$, whereas Eq.~\eqref{eq:joint_objective} jointly selects the
+configuration and action sequence.  Here $d_{SO(3)}$ is geodesic rotation
+error, and $C_{\mathrm{safe}}$ penalizes object loss, workspace violations,
+and unsafe contact.  We assume calibrated sensing, rigid bodies, and no
+regrasping or in-gripper tool slip.
+
+% ---- Previous version of Sections IV-V (2026-11-28 11:38), replaced 2026-11-28 16:29 after the authors' review. ----
+% \section{Method}
+% \label{sec:method}
+%
+% \subsection{Overview}
+% % The pipeline has three stages: play data collection with broad contact
+% % transitions, learning cross-category tool-conditioned dynamics, and
+% % goal-conditioned manipulation planning.
+% In this section, we describe \method{} (Temporary-End-effector Manipulation via
+% Primitive Outcomes), a geometry-conditioned outcome world model that predicts
+% where an object comes to rest after a tool-mediated contact primitive, used
+% inside a receding-horizon planner.  The design follows four challenges of the
+% task.  \emph{(C1) Discontinuous, multimodal outcomes:} the same push may slide
+% the object, pivot it against the table, or tip it onto another face, depending
+% on millimetre-scale contact geometry and unobserved friction; we therefore
+% predict a distribution of settled outcomes with a diffusion model rather than a
+% mean.  \emph{(C2) Combinatorial diversity:} tools, grasps, target objects and
+% supports combine into thousands of configurations; one model is conditioned on
+% point-cloud embeddings of each part instead of training one model per
+% combination.  \emph{(C3) Long-horizon goals through contact-mode changes:} a
+% repose goal may need a flip followed by refinement pushes; the planner
+% re-plans after every primitive from the observed state.  \emph{(C4) Rare but
+% decisive transitions:} face changes and fixture or edge pivots are a small
+% fraction of random interactions; data collection targets them explicitly.
+% The pipeline has three stages: play-data collection
+% (Sec.~\ref{sec:data}), learning the outcome model (Sec.~\ref{sec:model}), and
+% goal-conditioned planning (Sec.~\ref{sec:mpc}), on top of a library of
+% parameterized contact primitives (Sec.~\ref{sec:prims}).
+%
+% \subsection{Parameterized Contact Primitives}
+% \label{sec:prims}
+% A primitive $u=(f,\theta)$ has a family $f$ and continuous parameters
+% $\theta$ expressed in the object frame: contact point on the object surface,
+% approach and push directions, contact depth, motion length, and pivot angle.
+% The families are slide, poke, yaw arc, table pivot, fixture (step) pivot and
+% seat, and table-edge flip; a fixture \emph{route} chains a preparation push with
+% a pivot over the fixture.  An executor runs each primitive as approach,
+% contact acquisition, push or pivot motion, release, and settling, at a control
+% rate of 10\,Hz (one tick per 0.1\,s); an inverse-kinematics check
+% rejects candidates whose approach is unreachable.  The families provide coarse
+% guidance on \emph{how} contact can be used, but the system is otherwise
+% autonomous: which family to use, where to touch, in which direction, and how
+% primitives are chained are chosen by the planner from the model's
+% predictions, without object- or tool-specific scripts.
+%
+% \subsection{Play Data with Diverse Contact Transitions}
+% \label{sec:data}
+% \textbf{Configurations.}  A parallel-jaw gripper on a 7-DoF arm (ManiSkill3
+% with PhysX~\cite{tao2024maniskill3}) holds one of 14 everyday objects as a tool
+% (fruit, balls, cans, a mug, a sponge, a screwdriver, a fork, scissors, ...)
+% at one of up to five grasps.  Grasps are sampled on the tool mesh and kept
+% only if they survive a simulated acquire, hold and shake test, following
+% ACRONYM~\cite{eppner2021acronym}; the tool is then rigidly attached (no in-hand
+% slip).  Ten target objects (two boxes and eight irregular objects from YCB and
+% Google Scanned Objects) are manipulated by contact only.  Each scene contains
+% either no fixture or one low fixture (rails, a step or a ledge, at most
+% 1.5\,cm tall) at a random pose, and object mass and the friction of
+% object, table, tool and fixture are randomized per episode.  Holding out one
+% target object per tool leaves 603 training cells (tool, grasp, object); the
+% fixture and physical parameters vary within a cell.
+%
+% \textbf{Collection.}  A privileged teacher runs the planner of
+% Sec.~\ref{sec:mpc} with the simulator in place of the model: at every decision
+% it simulates all candidate primitives from the saved state and executes the
+% best one.  Every simulated candidate, chosen or not, is stored as a
+% \emph{transition}.  Episodes start from four sources: ordinary random starts,
+% starts next to the fixture with face-change goals (fixture flips), starts at the
+% table edge for large objects (push to the edge, expose a corner, lift and
+% flip), and starts in the least-visited rest-pose and yaw bins of the cell
+% (coverage); small objects are kept away from the edge to avoid falls.
+% Collection is layered so that the dataset stays balanced at every size: all
+% cells reach 100 transitions before any cell exceeds 100, then 200, and so on
+% up to 2{,}000 per cell (about 1.2\,M transitions).
+%
+% \textbf{Labels.}  Each transition stores, at every tick, the robot joint state,
+% the object, gripper and tool poses and twists, the contact points, normals,
+% impulses and contact modes of the tool, table and fixture pairs, and the
+% planned and executed commands; and at the end, the settled pose, the support
+% face, an object-loss flag, the physical parameters and the scene
+% configuration.  The same data therefore supports both outcome models and
+% per-tick world models.
+%
+% \subsection{Outcome Diffusion Transformer}
+% \label{sec:model}
+% For a candidate $u$ at decision state $\mathbf{x}$, the model predicts the
+% settled outcome $\mathbf{y}=(\Delta\mathbf{p},\mathbf{r})\in\mathbb{R}^9$
+% (centre-of-mass displacement and 6-D relative rotation, expressed in an
+% interaction frame aligned with the approach direction) and the probability of
+% object loss.  The input is a sequence of tokens: the decision-state context
+% (object pose and velocity, fixture pose and size, distance to the table edge),
+% the history of previous decisions, the pre-contact tool pose, the planned
+% 40-tick command, the primitive family and parameters, and three geometry
+% tokens $\mathbf{z}_o,\mathbf{z}_\tau,\mathbf{z}_s$ produced by PointNet
+% encoders~\cite{qi2017pointnet} from surface points of the object (body frame),
+% of the tool and fingers in the gripper frame (which encodes the grasp), and of
+% the fixture.  A diffusion transformer~\cite{peebles2023dit} denoises
+% $\mathbf{y}$ as an additional query token conditioned on all other tokens.
+% Training minimizes
+% \begin{equation}
+% \mathcal{L}=\mathbb{E}_{t,\boldsymbol{\epsilon}}\big\|\boldsymbol{\epsilon}
+% -\boldsymbol{\epsilon}_\phi(\mathbf{y}_t,t\mid\mathbf{x},u,\mathbf{z})\big\|^2
+% +\beta\,\mathrm{BCE}\big(\ell_\phi(\mathbf{x},u,\mathbf{z}),\ell\big),
+% \label{eq:dit_loss}
+% \end{equation}
+% where $\mathbf{y}_t$ is the noised outcome at diffusion step $t$ and $\ell$ is
+% the loss flag.  At planning time, $K{=}8$ outcomes are drawn with DDIM~\cite{song2021ddim}
+% (10 steps).  Intuitively, when a push may either slide the object or tip it onto
+% another face, the samples place probability mass on both landing faces instead
+% of predicting an implausible average between them.  The model has about 3\,M
+% parameters; an ensemble MLP and a per-tick variant are trained on the same
+% data as ablations (Sec.~\ref{sec:evaluation}).
+%
+% \subsection{Goal-Conditioned Model-Predictive Control}
+% \label{sec:mpc}
+% At each decision the planner proposes about 60 candidate primitives (library
+% draws, table pivots, fixture routes, edge flips and small refinement
+% motions), discards unreachable ones, and scores each by the expected terminal
+% cost of Eq.~\eqref{eq:terminal_cost} over the $K$ predicted outcomes, with a
+% tolerance-aware (hinge) goal term, a face-change term for orientation goals,
+% and a loss penalty $\lambda_S\,p_{\mathrm{lost}}$.  It executes the best
+% candidate, re-observes the object, and repeats until the object is within a
+% stopping tolerance of 12$^\circ$ and 2.4\,cm of the goal, or after
+% 24 decisions; success is then evaluated after a 3\,s hold.  For joint selection (Eq.~\eqref{eq:joint_objective}), the same
+% scoring is evaluated for every candidate configuration $c$ (tool, grasp and
+% fixture placement), and the configuration with the lowest predicted cost is
+% used.
+%
+% \textbf{Privileged information.}  The current model uses simulator state that
+% a real robot does not observe directly: the exact object pose and velocity,
+% object, tool and fixture meshes for the geometry tokens, the fixture pose, and
+% contact points, normals and impulses in the history tokens; the teacher
+% additionally ranks candidates by simulation.  Physical parameters are never
+% given to the model, so it learns outcome distributions over them.
+% Section~\ref{sec:limitations} describes how these inputs are to be replaced
+% by observable ones.
+%
+% \section{Evaluation Plan}
+% \label{sec:evaluation}
+%
+% % The evaluation will separately test reorientation, repositioning, and
+% % full-pose reaching.
+% %
+% % [add new, ororganize following ablations and baselines to support each of the 3 hypotheses.]
+% %
+% % we can do
+% % (i) held-tool and environmental-support manipulation against a bare-gripper
+% % condition; (ii) graph-guided play against uniform collection at matched data
+% % budgets; and (iii) learned-dynamics planning against privileged simulation .  We will report final pose error,
+% % support-face-change rate, task success, object-loss rate, and the quality of
+% % action/configuration ranking under matched initial states.
+% %
+% % We will further test on other tasks, like transporting objects onto stairs, on slopes
+% %
+% % \paragraph{Ablations.}
+% % The planned ablations isolate physically grasped tools from rigid frozen
+% % attachments, remove environmental supports, remove tool/grasp selection, and
+% % compare the diffusion-transformer and ensemble-MLP dynamics models.
+% The evaluation is designed to answer one question per hypothesis:
+% \textbf{(Q1)} Does a single geometry-conditioned outcome model plan
+% tool-mediated reorientation, repositioning and repose across familiar and
+% unseen tools, objects and their combinations (H1)?
+% \textbf{(Q2)} Does jointly choosing the tool, grasp and support outperform
+% choosing them independently or semantically (H2)?
+% \textbf{(Q3)} Under a fixed interaction budget, does data that targets contact
+% transitions improve prediction and planning more than data that maximizes
+% state coverage (H3)?
+% All experiments are in simulation; the values in
+% Tables~\ref{tab:h1}--\ref{tab:h2} are \emph{planned} and not yet measured
+% (\tbd).
+%
+% \textbf{Test splits and metrics.}  Methods are compared on identical initial
+% states and goals.  We report five splits: \emph{in-domain} (training cells,
+% unseen starts and goals), \emph{unseen pair} (seen tool and object, held-out
+% combination), \emph{unseen tool} (8 held-out tools), \emph{unseen object}
+% (8 held-out objects), and \emph{held-out physics} (a friction--mass region
+% excluded from training).  Goals that intersect a fixture, leave the table, or
+% are not statically stable are rejected before evaluation and counted
+% separately.  The primary metric is success rate $\mathrm{SR}$ ($\uparrow$):
+% rotation error below 15$^\circ$ (and position error below
+% 3\,cm when position is scored), measured after the object has been held
+% for 3\,s.  We also report
+% face-change success ($\uparrow$), object-loss rate ($\downarrow$), final
+% rotation and position errors ($\downarrow$), and offline ranking regret
+% ($\downarrow$) and face-change AUROC ($\uparrow$) on held-out transitions.
+% Each method--split cell is planned with 72 trials (24 starts $\times$ 3 tasks)
+% and 3 training seeds; we report means with 95\% bootstrap intervals over
+% starts and paired sign tests against the strongest baseline.
+%
+% \subsection{Q1: Shared Contact Dynamics (H1)}
+% \textbf{Baselines.}  We compare \method{} with
+% (i) \emph{simulator MPC}, the same planner with the simulator as model
+% (privileged upper bound);
+% (ii) \emph{random primitive}, the same candidates chosen uniformly (lower
+% bound);
+% (iii) \emph{Diffusion Policy}~\cite{chi2023diffusion}, a visuomotor policy
+% trained on the teacher's executed primitives (model-free imitation);
+% (iv) \emph{probabilistic ensemble MPC} in the spirit of PETS~\cite{chua2018pets},
+% an MLP ensemble that predicts per-tick dynamics and is rolled out to the end
+% of each primitive; and
+% (v) \emph{per-split specialists}, one outcome model per tool--object
+% combination.  All learned models are trained on the same transitions, and all
+% planners share candidates, cost and decision budget, so differences arise from
+% the predictor alone.
+% Table~\ref{tab:h1} lays out the comparison.  We expect \method{} to approach
+% the simulator MPC in-domain and to degrade least on unseen tools and objects,
+% because its geometry tokens let it transfer contact effects between similar
+% shapes; we expect the largest gap to the baselines on face-change goals.
+%
+% \begin{table}[t]
+% \centering
+% \caption{Planned Q1 comparison: success rate (\%) per test split, mean over
+% 72 trials $\times$ 3 seeds (\tbd: not yet measured).}
+% \label{tab:h1}
+% \setlength{\tabcolsep}{3pt}
+% \begin{tabular}{lccccc}
+% \toprule
+% Method & In-dom. & Pair & Tool & Object & Physics \\
+% \midrule
+% Simulator MPC (privileged) & \tbd & \tbd & \tbd & \tbd & \tbd \\
+% Random primitive & \tbd & \tbd & \tbd & \tbd & \tbd \\
+% Diffusion Policy~\cite{chi2023diffusion} & \tbd & \tbd & \tbd & \tbd & \tbd \\
+% Prob.\ ensemble MPC~\cite{chua2018pets} & \tbd & \tbd & \tbd & \tbd & \tbd \\
+% Per-combination models & \tbd & \tbd & \tbd & \tbd & \tbd \\
+% \method{} (ours) & \tbd & \tbd & \tbd & \tbd & \tbd \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+%
+% \textbf{Ablations.}  Table~\ref{tab:abl} removes one design element at a time:
+% the geometry tokens (C2); the diffusion head, replaced by a deterministic MLP
+% ensemble of equal size (C1); outcome prediction, replaced by a per-tick world
+% model of the same family rolled out to the end of the primitive; the loss
+% penalty; and multimodal planning ($K{=}1$).  Each row is trained on the same
+% data and evaluated with the same planner.
+%
+% \begin{table}[t]
+% \centering
+% \caption{Planned ablations of \method{}: success rate (\%), face-change success
+% (\%), and object loss (\%) (\tbd: not yet measured).}
+% \label{tab:abl}
+% \setlength{\tabcolsep}{3pt}
+% \begin{tabular}{lcccc}
+% \toprule
+% Variant & In-dom. & Unseen & Face ch. & Loss \\
+% \midrule
+% \method{} (full) & \tbd & \tbd & \tbd & \tbd \\
+% $-$ geometry tokens & \tbd & \tbd & \tbd & \tbd \\
+% MLP ensemble instead of DiT & \tbd & \tbd & \tbd & \tbd \\
+% Per-tick DiT rollout & \tbd & \tbd & \tbd & \tbd \\
+% $-$ loss penalty & \tbd & \tbd & \tbd & \tbd \\
+% Single sample ($K{=}1$) & \tbd & \tbd & \tbd & \tbd \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+%
+% \subsection{Q2: Joint Tool, Grasp and Support Selection (H2)}
+% Each trial now offers a candidate set of tools, grasps and fixture
+% placements.  We compare (i) the \emph{held tool} (no selection;
+% Eq.~\eqref{eq:conditioned_objective}); (ii) \emph{random} selection;
+% (iii) \emph{semantic} selection with a vision-language tool-grounding model,
+% GROW$^2$~\cite{deng2026grow2}; (iv) \emph{sequential} selection (tool, then
+% grasp, then support, each with the others fixed); (v) \method{} \emph{joint}
+% selection (Eq.~\eqref{eq:joint_objective}); and (vi) joint selection with the
+% simulator (privileged).  We report success, face-change success and selection
+% time (Table~\ref{tab:h2}).  We expect joint selection to matter most for
+% face-change goals, where the useful grasp depends on the available support.
+%
+% \begin{table}[t]
+% \centering
+% \caption{Planned Q2 comparison: configuration selection (\tbd: not yet
+% measured).}
+% \label{tab:h2}
+% \setlength{\tabcolsep}{3pt}
+% \begin{tabular}{lccc}
+% \toprule
+% Selection & SR (\%) & Face ch.\ (\%) & Time (s) \\
+% \midrule
+% Held tool (no selection) & \tbd & \tbd & \tbd \\
+% Random & \tbd & \tbd & \tbd \\
+% Semantic (GROW$^2$~\cite{deng2026grow2}) & \tbd & \tbd & \tbd \\
+% Sequential (tool $\rightarrow$ grasp $\rightarrow$ support) & \tbd & \tbd & \tbd \\
+% Joint, \method{} & \tbd & \tbd & \tbd \\
+% Joint, simulator (privileged) & \tbd & \tbd & \tbd \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+%
+% \subsection{Q3: Contact-Transition Diversity (H3)}
+% Layered collection yields nested datasets with 100, 200, 300, 500, 1{,}000 and
+% 2{,}000 transitions per cell, so data size can be varied without re-collection.
+% At each size we train \method{} on four compositions of equal size drawn from
+% the stored transitions: \emph{uniform} play (all sources equally, in the
+% spirit of~\cite{lynch2020play}); \emph{coverage} (rest-pose and yaw bins
+% equalized); \emph{uncertainty-guided} (transitions of highest ensemble
+% disagreement, as in curiosity-driven
+% exploration~\cite{sancaktar2022ceeus}); and \emph{contact-transition targeted}
+% (fixture flips, edge flips and face changes at 25\%).
+% Figure~\ref{fig:h3} will plot success and face-change AUROC against
+% transitions per cell for the four compositions.  H3 predicts that the targeted
+% composition dominates at small budgets and that the gap narrows as all
+% compositions grow.
+%
+% \begin{figure}[t]
+% \centering
+% \fbox{\parbox{0.92\columnwidth}{\centering\small\vspace{14mm}
+% Planned plot: success rate (left) and face-change AUROC (right) vs.\
+% transitions per cell (100--2{,}000, log scale), one curve per data
+% composition, 95\% bands over 3 seeds.\vspace{14mm}}}
+% \caption{Planned Q3 data-efficiency study (not yet measured).}
+% \label{fig:h3}
+% \end{figure}
+%
+% ---- End of previous version. ----
+
+\section{Method}
+\label{sec:method}
+
+\method{} (Temporary-End-effector Manipulation via Predicted Outcomes) solves
+Eq.~\eqref{eq:planning_objectives} by replacing the unknown terminal pose
+$\mathbf{X}^{o}_H(A,c)$ with a learned predictive distribution, and by
+optimizing over a small vocabulary of contact skills instead of raw
+end-effector actions.  Three properties of the problem shape this design.
+\emph{(C1)~Contact outcomes are discontinuous and multimodal}: the same push
+may slide the object, pivot it, or tip it onto another face, depending on fine
+geometry and on friction that is not observed.  \emph{(C2)~Configurations are
+combinatorially diverse}: tools, grasps, objects and supports combine into
+far more settings than can be modelled one at a time.  \emph{(C3)~Decisive
+transitions are rare}: goals that change the support face are reachable only
+through pivots and flips that undirected interaction seldom produces.  Our
+contributions answer these in turn: a contact-skill action space with a
+skill-level world model that predicts outcome \emph{distributions} (C1,
+Secs.~\ref{sec:skills} and~\ref{sec:model}); conditioning of that model on
+the geometry of the configuration $c$ (C2, Sec.~\ref{sec:model}); and play
+data whose composition is built around contact transitions (C3,
+Sec.~\ref{sec:data}).  Planning then solves
+Eqs.~\eqref{eq:conditioned_objective}--\eqref{eq:joint_objective} directly
+(Sec.~\ref{sec:mpc}).
+
+\subsection{Contact Skills}
+\label{sec:skills}
+We write the action sequence $A$ of Eq.~\eqref{eq:terminal_cost} as a short
+sequence of contact skills, $A=(u_1,\ldots,u_K)$.  A skill $u=(f,\theta)$
+has a family $f$---push, poke, yaw rotation, pivot against the table, pivot
+against a fixture, or flip over the table edge---and continuous parameters
+$\theta$ expressed in the object frame: where to touch, from which direction,
+how deep, how far to move, and by how much to pivot.  A low-level controller
+turns $u$ into end-effector actions $a_t$ over a variable number of steps:
+approach, establish contact, push or pivot, release, and let the object
+settle.  The families only describe \emph{how} contact may be used; which
+skill to apply, where, in which direction, and how to chain skills is left to
+the planner and decided from predicted outcomes, without object- or
+tool-specific scripts.  Skills also shorten the planning horizon: a face
+change that spans hundreds of control steps becomes one or two decisions.
+
+\subsection{Play Data Built Around Contact Transitions}
+\label{sec:data}
+A model that must capture (C1) and (C2) needs data in which rare transitions
+are as well represented as ordinary motion.  We collect play data with a
+privileged teacher in simulation.  For random configurations $c$, start poses
+and goals, the teacher solves Eq.~\eqref{eq:conditioned_objective} with the
+simulator as its model: at every state it visits, it simulates all candidate
+skills and executes the best one.  We keep \emph{every} simulated candidate,
+chosen or not.  Each state therefore contributes a set of counterfactual
+transitions---the same object pose and configuration under many different
+skills---rather than a single trajectory, and failed or unsafe skills are
+recorded next to successful ones, which is exactly the contrast a planner
+needs to rank candidates.
+
+We shape the composition of the data on two levels.  At the skill level,
+candidate sets mix ordinary pushes and slides, yaw rotations, small
+refinement motions near the goal, and pivots against the table, a fixture or
+the table edge.  At the scene level, besides ordinary starts, some episodes
+begin with the object next to a fixture and a goal on another face, or with
+a large object near the table edge, where pivots and flips are physically
+available; others start from rarely visited rest poses.  Geometry, grasp, support placement, friction and mass are
+randomized throughout.  Every transition stores its full per-step history (robot,
+object and tool states; contact points, normals, impulses and contact modes
+of the tool, table and fixture) together with the settled pose, the support
+face and an object-loss flag, so the same data can train skill-level and
+per-step models.
+
+\subsection{Geometry-Conditioned Skill-Level World Model}
+\label{sec:model}
+Rather than predicting the next control step, \method{} predicts what a
+whole skill does.  Let $\mathbf{x}$ be the object state at a decision---its
+pose and velocity together with the support pose, estimated from the
+observations $\mathcal{P}_t$ and $\mathbf{q}_t$.  Given $\mathbf{x}$, the
+configuration $c=(\tau_j,g,s)$ and a skill $u$, the model represents the
+distribution of the settled outcome $\mathbf{y}=(\Delta\mathbf{p},\mathbf{r})$
+---the object's displacement and relative rotation, expressed in a frame
+aligned with the skill---and the probability $\ell$ of losing the object.
+The configuration enters through point-cloud embeddings
+$\mathbf{z}(c)=(\mathbf{z}_o,\mathbf{z}_\tau(g),\mathbf{z}_s)$ of the target
+object, of the held tool and fingers in the gripper frame (which encodes the
+grasp $g$), and of the support, each from a PointNet
+encoder~\cite{qi2017pointnet}.  The state and skill are tokenized (object
+pose and velocity, support pose, skill family and parameters, the planned
+command, and the history of previous decisions), and a diffusion
+transformer~\cite{peebles2023dit} denoises $\mathbf{y}$ conditioned on all
+tokens.  We train it with
+\begin{equation}
+\begin{aligned}
+\mathcal{L}={}&\mathbb{E}_{t,\boldsymbol{\epsilon}}\big\|\boldsymbol{\epsilon}
+-\boldsymbol{\epsilon}_\phi(\mathbf{y}_t,t\mid\mathbf{x},u,\mathbf{z}(c))\big\|^2\\
+&+\beta\,\mathrm{BCE}\big(\ell_\phi(\mathbf{x},u,\mathbf{z}(c)),\ell\big),
+\end{aligned}
+\label{eq:dit_loss}
+\end{equation}
+where $\mathbf{y}_t$ is the outcome noised to diffusion step $t$ and $\ell$
+is the observed loss flag.  At planning time a few outcomes are sampled with
+DDIM~\cite{song2021ddim}.  Intuitively, when a push may either slide the
+object or tip it over, the samples place mass on both landing faces instead
+of averaging them into a pose that never occurs (C1), and because the
+geometry tokens describe the configuration rather than name it, contact
+effects transfer to tools and objects with similar shapes (C2).
+
+Predicting at the level of skills follows the idea of option and skill
+models, which predict the outcome of temporally extended
+actions~\cite{sutton1999options,shi2022skimo}, and of learned push-outcome
+predictors~\cite{li2018pushnet}.  It matches what the cost in
+Eq.~\eqref{eq:terminal_cost} needs---the pose after a skill---and it avoids
+compounding errors over the many control steps of a pivot or flip.  The
+per-step alternative is evaluated on the same data
+(Sec.~\ref{sec:evaluation}).
+
+\subsection{Goal-Conditioned Planning over Skills and Configurations}
+\label{sec:mpc}
+\method{} solves Eq.~\eqref{eq:conditioned_objective} one skill at a time.
+At the current state, it samples candidate skills, removes those whose
+approach is kinematically unreachable, and estimates the expected cost
+$\mathbb{E}[\mathcal{J}]$ of Eq.~\eqref{eq:terminal_cost} for each candidate
+from the sampled outcomes, with $C_{\mathrm{safe}}$ given by the predicted
+loss probability.  It executes the best skill, observes the new state and
+repeats until the goal tolerance is met or the decision budget is spent.
+For Eq.~\eqref{eq:joint_objective}, the same estimate is evaluated for every
+candidate configuration $c$---a tool, a grasp and a support placement---and
+the configuration with the lowest predicted cost is selected before
+execution.
+
+\textbf{Privileged information.}  In simulation, $\mathbf{x}$, the meshes
+behind $\mathbf{z}(c)$ and the contact history are read from the simulator
+rather than estimated; friction and mass are never given to the model, which
+therefore learns outcome distributions over them.
+Section~\ref{sec:limitations} describes how these inputs become observable.
+
+\section{Evaluation Plan and Preliminary Results}
+\label{sec:evaluation}
+
+The evaluation asks one question per hypothesis.
+\textbf{(Q1)}~Does a single geometry-conditioned skill-level world model plan
+reorientation, repositioning and repose across familiar and unseen tools,
+objects and combinations (H1)?
+\textbf{(Q2)}~Does jointly choosing the tool, grasp and support outperform
+choosing them separately or by semantics (H2)?
+\textbf{(Q3)}~At a fixed interaction budget, do contact-transition-rich data
+improve prediction and planning more than data with broader state coverage
+(H3)?
+
+\subsection{Experimental Setup}
+All experiments run in ManiSkill3 with PhysX~\cite{tao2024maniskill3}, with a
+parallel-jaw gripper on a 7-DoF arm.  Fourteen everyday objects serve as
+training tools (fruit, balls, cans, a mug, a sponge, a box, a toy brick, a
+screwdriver, a fork, scissors and a bottle) and eight as unseen tools.  For
+each tool, grasps are sampled on the mesh and kept only if they survive a
+simulated acquire, hold and shake test, following
+ACRONYM~\cite{eppner2021acronym}; up to five grasps per tool are kept and
+then held rigidly.  Ten target objects from YCB and Google Scanned Objects
+(two boxes and eight irregular shapes) are used for training and eight
+others as unseen objects.  Supports are the tabletop, its edge, and at most
+one low fixture (rails, a step or a ledge, at most 1.5\,cm tall) at a random
+pose.  Friction and mass are randomized, and one region of this range is
+excluded from training.  The 14 tools, their grasps and the 10 objects form
+603 training combinations; the teacher collects up to 2{,}000 transitions per
+combination (about 1.2\,M).  We test on five splits: \emph{in-domain}
+(training combinations, new starts and goals), \emph{unseen combination}
+(seen tool and object never paired in training), \emph{out-of-domain tool},
+\emph{out-of-domain object}, and \emph{out-of-domain physics}.  Goals that
+intersect a fixture, leave the table or are not statically stable are
+rejected before evaluation.  A trial succeeds when the object is within
+15$^\circ$ (and 3\,cm when position is scored) of the goal after a 3\,s
+hold.  We also report object loss and face-change success.
+
+\subsection{Preliminary Results}
+\textbf{Data.}  After 14\,h of collection, all productive combinations have
+at least 200 transitions (177\,k in total); 34 combinations whose grasps left
+almost no reachable skill were dropped.  Table pivots account
+for 48\% of the transitions, pushes and slides for 21\%, yaw rotations for
+12\%, pokes for 9\%, fixture pivots for 7\% and edge flips for 4\%.  By
+outcome, 17\% change the support face or pivot the object by more than
+20$^\circ$, 15\% are yaw rotations or refinements, and 68\% are other
+motions.
+
+\textbf{Closed-loop planning.}  Table~\ref{tab:prelim} compares \method{}
+trained on the first 100 transitions of each combination (57\,k) with the
+same planner using the simulator as its model.  \method{} reaches 31 of 85
+valid trials (36\%) against 56 (66\%) for the simulator, and loses the
+object 11 times against twice.  The gap is smallest on repositioning and
+largest on goals that require a face change, which points to face-change and
+loss prediction as the components to improve.  The simulator itself fails a
+third of these trials, indicating that the skill candidates also limit
+performance on irregular objects.  With 11--33 trials per split, these
+numbers indicate trends only.
+
+\begin{table}[t]
+\centering
+\caption{Preliminary closed-loop success (successes / valid trials) of
+\method{} trained on 100 transitions per combination and of the same planner
+with the simulator as model (privileged).  Object losses in parentheses.
+Columns: in-domain, unseen combination, and out-of-domain tool, object and
+physics.}
+\label{tab:prelim}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lccccc}
+\toprule
+Planner model & In-dom. & Comb. & Tool & Object & Physics \\
+\midrule
+Simulator (privileged) & 19/33 (1) & 11/13 (0) & 11/15 (0) & 8/13 (1) & 7/11 (0) \\
+\method{} (100 / comb.) & 10/33 (4) & 5/13 (1) & 5/15 (3) & 6/13 (1) & 5/11 (2) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Q1: Shared Contact Dynamics (H1)}
+We compare \method{} with
+(i)~the simulator-in-the-loop planner (privileged upper bound);
+(ii)~random selection among the same candidates (lower bound);
+(iii)~Diffusion Policy~\cite{chi2023diffusion}, trained to imitate the
+teacher's executed skills (model-free);
+(iv)~a probabilistic ensemble of per-step dynamics models in the spirit of
+PETS~\cite{chua2018pets}, rolled out to the end of each skill; and
+(v)~one model per tool--object combination.  All learned models use the same
+transitions, and all planners share candidates, cost and decision budget, so
+differences come from the predictor.  Table~\ref{tab:h1} shows the planned
+comparison.  We expect \method{} to approach the simulator in-domain and to
+degrade least out of domain, with the largest margin over the baselines on
+face-change goals.  The ablations in Table~\ref{tab:abl} remove one element
+at a time: the geometry tokens (C2); the diffusion head, replaced by a
+deterministic ensemble of equal size (C1); skill-level prediction, replaced
+by a per-step model of the same family; the loss term; and multimodal
+planning with a single sample.
+
+\begin{table}[t]
+\centering
+\caption{Planned Q1 comparison: success rate (\%) per split, mean over
+72 trials $\times$ 3 seeds; columns as in Table~\ref{tab:prelim}
+(\tbd: not yet measured).}
+\label{tab:h1}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lccccc}
+\toprule
+Method & In-dom. & Comb. & Tool & Object & Physics \\
+\midrule
+Simulator (privileged) & \tbd & \tbd & \tbd & \tbd & \tbd \\
+Random skill & \tbd & \tbd & \tbd & \tbd & \tbd \\
+Diffusion Policy~\cite{chi2023diffusion} & \tbd & \tbd & \tbd & \tbd & \tbd \\
+Per-step ensemble~\cite{chua2018pets} & \tbd & \tbd & \tbd & \tbd & \tbd \\
+Per-combination models & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\method{} (ours) & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Planned ablations: success rate (\%), face-change success (\%) and
+object loss (\%) (\tbd: not yet measured).}
+\label{tab:abl}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+Variant & In-dom. & OOD & Face ch. & Loss \\
+\midrule
+\method{} (full) & \tbd & \tbd & \tbd & \tbd \\
+$-$ geometry tokens & \tbd & \tbd & \tbd & \tbd \\
+Ensemble MLP instead of diffusion & \tbd & \tbd & \tbd & \tbd \\
+Per-step instead of skill-level & \tbd & \tbd & \tbd & \tbd \\
+$-$ loss term & \tbd & \tbd & \tbd & \tbd \\
+Single sample & \tbd & \tbd & \tbd & \tbd \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Q2: Joint Tool, Grasp and Support Selection (H2)}
+Each trial offers a set of tools, grasps and support placements.  We compare
+the held tool without selection (Eq.~\eqref{eq:conditioned_objective}),
+random selection, semantic selection with GROW$^2$~\cite{deng2026grow2},
+sequential selection (tool, then grasp, then support), joint selection with
+\method{} (Eq.~\eqref{eq:joint_objective}), and joint selection with the
+simulator (Table~\ref{tab:h2}).  We expect joint selection to matter most for
+face-change goals, where the useful grasp depends on the available support.
+
+\begin{table}[t]
+\centering
+\caption{Planned Q2 comparison (\tbd: not yet measured).}
+\label{tab:h2}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+Selection & Success & Face ch. & Time (s) \\
+\midrule
+Held tool (no selection) & \tbd & \tbd & \tbd \\
+Random & \tbd & \tbd & \tbd \\
+Semantic (GROW$^2$~\cite{deng2026grow2}) & \tbd & \tbd & \tbd \\
+Sequential & \tbd & \tbd & \tbd \\
+Joint, \method{} & \tbd & \tbd & \tbd \\
+Joint, simulator (privileged) & \tbd & \tbd & \tbd \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Q3: Contact-Transition Diversity (H3)}
+Q3 separates two questions.  \emph{Data composition} is tested without new
+collection: because every transition is labelled with its skill family and
+outcome, datasets of equal size with different compositions can be drawn
+from the collected data---the natural mix, a mix uniform over skill
+families, a mix balanced over rest poses and yaw, and a mix enriched in
+pivots, flips and face changes.  \emph{Collection strategy} cannot be
+emulated this way, because the strategy also decides which states are
+visited.  We therefore collect two additional datasets at the same budget
+of 200 transitions per combination: uniform play, with random skills from
+random states in the spirit of~\cite{lynch2020play}, and uncertainty-guided
+play, which applies the skills on which an ensemble of world models
+disagrees most, as in curiosity-driven exploration~\cite{sancaktar2022ceeus}.
+We will plot success and face-change AUROC against data size for each
+variant.  H3 predicts that transition-rich data dominate at small budgets and
+that the gap narrows as all variants grow.
+
+
+\section{Limitations and Sim-to-Real Plan}
+\label{sec:limitations}
+
+
+% Moreover, a planner may visit states that are under-represented in the original play data.
+% Future work will address these limits through targeted collection around rare mode transitions and on-policy data aggregation like DAgger.
+Moreover, a planner may visit states that are under-represented in the
+original play data.  Future work could address this with on-policy data
+aggregation, for example by adding the states reached by the learned planner
+to the teacher's collection, in the spirit of DAgger.
+
+% Current world models are conditioned on privileged information of tool or object geometry - should be somehow distilled to models with partial observability, similar to the condition in the real world. also real world comes with uncertainty of scenes, like physical or geometric properties, assuming we dont know them a priori. However, our tasks are very sensitive to local geometry and object physical properties, especially involving flipping or pivoting. this is another challenge [potential ways of solving this.]
+\textbf{Privileged inputs and sim-to-real plan.}  \method{} currently relies
+on privileged simulator information: exact object pose and velocity, object,
+tool and fixture meshes, the fixture pose, and simulated contact points and
+impulses (Sec.~\ref{sec:mpc}).
+We plan to distill \method{} into a student that receives only observable
+inputs, following teacher--student schemes for privileged
+learning~\cite{chen2019lbc,kumar2021rma}.  The simulator labels remain the
+training targets; only the inputs change: tracked object poses from RGB-D, for example with
+FoundationPose~\cite{wen2024foundationpose}, with tracker-level noise
+injected during training; partial depth point clouds instead of meshes for
+the geometry tokens; and proprioception and wrist force--torque instead of
+simulated contact tokens.  An auxiliary loss aligns the student's latent
+features with the teacher's privileged ones.  We will first measure the cost
+of each removed input in simulation, then evaluate on the same tool--object
+set with physical YCB objects, starting with repositioning.  Since
+friction and mass are already randomized and never given to the model, its
+predicted outcome distributions should cover part of the real-world
+uncertainty.
+
+% \section{Conclusion}
+% \label{sec:conclusion}
+
+
+% \newpage
+% Enable these lines after adding verified entries and citations.
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

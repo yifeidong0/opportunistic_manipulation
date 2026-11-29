@@ -1,0 +1,23 @@
+\section{Introduction}
+Dexterous robotic manipulation is often pursued through increasingly articulated hands that coordinate many active contacts. Such hands can relocate contacts and regulate internal forces, but they also add mechanical, sensing, and control complexity. An overlooked alternative is to change the effective end-effector instead: a simple gripper can use the geometry of an already-held object, together with a table, fixture, or table edge, to obtain support, rotation, stabilization, and constrained motion (Fig.~\ref{fig:concept}). This leads to our central question: \emph{can a parallel-jaw gripper perform contact-rich reorientation by treating a held everyday object and environmental supports as part of its temporary embodiment?}
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.92\columnwidth}{\centering
+\textbf{Object manipulates object.} A held everyday object supplies contact geometry; the table, a low fixture, or a table edge supplies support. Graph-guided play records these interactions. A unified masked DiT either predicts candidate futures for MPC or directly generates action--future samples.}}
+\caption{\method{} treats the held object and its grasp as a temporary embodiment of the gripper. The same physical model supports the already-held setting (UC1) and selection among available tools, grasps, and fixtures (UC2). This placeholder will be replaced by the paper teaser without changing the claimed pipeline.}
+\label{fig:concept}
+\end{figure}
+
+Two everyday use cases motivate the problem. In \emph{UC1}, a person already holding one object unexpectedly uses it to move another rather than putting it down and regrasping; this fixed-tool setting has received less attention than deliberate tool choice. In \emph{UC2}, a person intentionally repurposes an everyday object---for example, an umbrella used to retrieve an item from under a sofa. Both cases require reasoning about what a particular held geometry, grasp, and support arrangement can physically accomplish.
+
+Contact-rich reorientation is difficult because the same push can slide, stick, pivot, topple in either direction, or lose the target. Useful preparation can initially increase pose error: the robot may need to establish fixture contact or expose a safe table-edge overhang before rotation. Mean prediction obscures distinct landing modes, while recursive short-horizon rollout accumulates error.
+
+We propose \method, a single geometry-conditioned Diffusion Transformer for both physical prediction and action generation. The key idea is to model the joint distribution of held-object geometry, grasp, target, support, contact history, action, and future state. Graph-guided goal-free play supplies rare mode transitions. At inference, changing only the conditioning mask makes the model (i) predict multimodal futures for MPC, (ii) directly generate goal-conditioned action--future samples, or (iii) refine a continuous grasp or fixture configuration. Contact feedback closes the execution loop in every mode. This unification is inspired by masked embodiment--dynamics modeling~\cite{ha2026transformer}, but addresses temporary end-effectors and external contact rather than permanent robot design.
+
+Our contributions are threefold:
+\begin{enumerate}
+\item We formulate a contact-rich held-object manipulation benchmark, pairing reorientation and repositioning with tabletop, low-fixture, and table-edge strategies and separating already-held use from deliberate tool selection.
+\item We introduce a demonstration-free graph-guided play procedure and an interaction-token DiT conditioned on tool, grasp, target, fixture, contact history, and action. Multiple diffusion masks expose future prediction and action generation through one reward-agnostic physical model.
+\item We define two closed-loop uses of the same learned dynamics---direct diffusion planning and DiT-informed MPC---and a common evaluation for fixed held tools and co-selection of tool category, grasp pose, and fixture layout. Explicit validation criteria separate the proposed method from measured evidence.
+\end{enumerate}
