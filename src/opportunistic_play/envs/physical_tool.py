@@ -328,6 +328,7 @@ class PhysicalToolGeometry:
     # (Phase 3.2: the working end is whichever end of the tool axis lies farther from the TCP in the realized grasp, region = the 30 % of the length at
     # that end; measured geometry, so head / reversed grasps expose their handle end as the working part). Set by the caller's pipeline.
     DEFAULT_TIP_RULE = "prior"
+    SURFACE_FACES = 0   # collection v3 (DECISIONS_61 D28): extra tool contact points sampled from the tool surface (farthest-point, from the lowest point in the TCP frame, >= 1.5 cm from the fingers); 0 = the 3 working faces only
 
     def __init__(self, tool_id, tool_info, T_GT, n_surface=96, seed=0, working=(0.0, 0.3), tip_rule=None):
         from opportunistic_play.envs.effectors import EffectorGeometry, EFFECTORS, ensure_registered
@@ -360,7 +361,21 @@ class PhysicalToolGeometry:
         self.body = np.concatenate([self.jaw.body, Pt[self.body_idx]], 0); self.bbox = np.stack([self.body.min(0), self.body.max(0)]); self.protrusion = float(max(self.body[:, 2].max(), 0.0))
         tip = Rm @ self.tip_body + t; n_tip = -(Rm @ self.h_ax)
         self.faces = [dict(name="tip", p=tip, n=n_tip / max(np.linalg.norm(n_tip), 1e-9))] + [dict(name=f"side{'+-'[i]}", p=Rm @ self.side_body[i] + t, n=Rm @ self.side_n[i]) for i in range(2)]
+        if self.SURFACE_FACES > 0:
+            self.faces += self._surface_faces(Pt, Nt, self.SURFACE_FACES)
         self.tool_points_tcp = Pt
+
+    def _surface_faces(self, Pt, Nt, k, clear=0.015):
+        """k tool surface points (TCP frame) as extra contact faces: points >= `clear` from every finger point, farthest-point sampling started at the
+        lowest point (max TCP z = farthest along the approach axis), normals from the hull."""
+        from scipy.spatial import cKDTree
+        far = cKDTree(np.asarray(self.jaw.body, float)).query(Pt)[0] >= clear; idx = np.where(far)[0]
+        if not len(idx):
+            return []
+        P = Pt[idx]; sel = [int(np.argmax(P[:, 2]))]; d = np.linalg.norm(P - P[sel[0]], axis=1)
+        while len(sel) < min(k, len(P)):
+            j = int(np.argmax(d)); sel.append(j); d = np.minimum(d, np.linalg.norm(P - P[j], axis=1))
+        return [dict(name=f"s{q}", p=P[j].copy(), n=Nt[idx[j]] / max(np.linalg.norm(Nt[idx[j]]), 1e-9)) for q, j in enumerate(sel)]
 
     def descriptor(self):
         return np.concatenate([self.surface_p, self.surface_n], 1).astype(np.float32)

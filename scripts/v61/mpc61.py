@@ -250,6 +250,34 @@ def inject_grasps():
             P38.CAT["grasps"][gid] = gd
 
 
+def install_contact3(n_tool=12, p_incl=0.3, tries=3):
+    """Collection / control v3 (DECISIONS_61 D28, COLLECTION_V3_61.md): (1) tool contact points = the 3 working faces + n_tool points sampled from
+    the tool surface (physical_tool.SURFACE_FACES); (2) inclined upper-rim object contacts with probability p_incl (prims38.INCLINED); (3) a
+    proposal-time feasibility check: a candidate whose preparation fails (no tool pose, approach from below, ...) is redrawn from the same family up
+    to `tries` times (route / stage / src kept; t1 refinement candidates are kept as they are). The teacher still selects by simulated outcome."""
+    global COLLECTION_VERSION
+    from opportunistic_play.envs import physical_tool as PT
+    from opportunistic_play.phase38 import prims38 as PR
+    PT.PhysicalToolGeometry.SURFACE_FACES = n_tool; PR.INCLINED = p_incl; COLLECTION_VERSION = "v3"; _pool = M7.make_pool
+
+    def make_pool_f(a, C, m, geom, obj, bx, rng, goal, route, need_prep, face_needed, Rm, com):
+        cands = _pool(a, C, m, geom, obj, bx, rng, goal, route, need_prep, face_needed, Rm, com); u_env = C._u_env; st = CUR.setdefault("feas", dict(proposed=0, infeasible=0, redrawn=0))
+        ok = lambda uu: M7.make_prim({k: v for k, v in uu.items() if k not in ("route", "stage", "src")}, geom, obj, bx, u_env).prepare(m)[0]
+        out = []
+        for uu in cands:
+            st["proposed"] += 1
+            if uu.get("src") == "t1_refine" or ok(uu):
+                out.append(uu); continue
+            st["infeasible"] += 1; rep_ = None
+            for _ in range(tries):
+                us = C.one(uu["family"], m, geom, obj, bx, rng)
+                if us and ok(us[0]):
+                    rep_ = dict(us[0], route=uu.get("route"), stage=uu.get("stage"), src=uu.get("src")); break
+            st["redrawn"] += rep_ is not None; out.append(rep_ if rep_ is not None else uu)
+        return out
+    M7.make_pool = make_pool_f
+
+
 def install_pool_v2():
     """Collection v2 (D25), collection only: extra fixture-pivot / push-into-fixture / push-to-edge PROPOSALS from the current geometry
     (fixture gap, edge margin, object width); the teacher still selects by simulated outcome and --rank-all records every candidate."""
@@ -281,9 +309,11 @@ def install_pool_v2():
 def main():
     import argparse
     sys_argv = sys.argv[1:]; ap = argparse.ArgumentParser(add_help=False, allow_abbrev=False); ap.add_argument("--source", default="teacher"); ap.add_argument("--phys", default="train"); ap.add_argument("--cell", required=True)
-    ap.add_argument("--coverage", default=None); ap.add_argument("--splits", default="{}"); ap.add_argument("--pool-rare", action="store_true"); x, rest = ap.parse_known_args(sys_argv)
+    ap.add_argument("--coverage", default=None); ap.add_argument("--splits", default="{}"); ap.add_argument("--pool-rare", action="store_true"); ap.add_argument("--contact3", action="store_true"); x, rest = ap.parse_known_args(sys_argv)
     if x.pool_rare:                                                                                    # collection only (DECISIONS_61 D17): more pivot / flip / route candidates per decision
         M7.POOL.update(tpivot=9, eflip5=5, route=3); install_pool_v2()
+    if x.contact3:                                                                                     # collection and control v3 (D28); after install_pool_v2 so the check covers the v2 proposals too
+        install_contact3()
     inject_grasps(); cov = json.loads(Path(x.coverage).read_text()) if x.coverage and Path(x.coverage).exists() else None
     sys.argv = [sys.argv[0]] + rest; orig_run = M7.run_root
 
@@ -291,10 +321,10 @@ def main():
         f = out_dir / f"root_{r:03d}.json"
         if f.exists():
             return json.loads(f.read_text())
-        v = draw_variant(x.cell, a.task, r, x.source, C.entry["poses"], C._obj61, x.phys, cov); apply_variant(C, v); CUR.pop("goal61", None); CUR["poses"] = C.entry["poses"]
+        v = draw_variant(x.cell, a.task, r, x.source, C.entry["poses"], C._obj61, x.phys, cov); apply_variant(C, v); CUR.pop("goal61", None); CUR.pop("feas", None); CUR["poses"] = C.entry["poses"]
         res = orig_run(a, C, models, r, out_dir, start)
         import socket
-        res["phase61"] = dict(variant=v, goal_validity=CUR.get("goal61"), splits=json.loads(x.splits), runner="mpc61", host=socket.gethostname()); M7.M.atomic(res, f)
+        res["phase61"] = dict(variant=v, goal_validity=CUR.get("goal61"), splits=json.loads(x.splits), runner="mpc61", host=socket.gethostname(), contact3=dict(on=bool(x.contact3), feasibility=CUR.get("feas"))); M7.M.atomic(res, f)
         with open(out_dir / "variants.jsonl", "a") as fh:
             fh.write(json.dumps(dict(root=r, status=res.get("status"), **res["phase61"])) + "\n")
         return res

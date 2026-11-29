@@ -40,11 +40,18 @@ PI = PAIR_IDX
 STANDOFF = 0.025
 LIMITS = dict(nav=45, acq=30, pivot=110, seat=70, push=60, release=10, settle=22, total=200)
 Z = np.array([0.0, 0.0, 1.0])
+INCLINED = 0.0   # collection v3 (DECISIONS_61 D28): probability of an inclined upper-rim contact (approach 30-60 deg below horizontal) for slide / poke / tpivot proposals; 0 = unchanged
 ENDPOINTS = ("released_settled", "handoff", "lost", "stalled", "aborted", "timeout", "safety", "no_contact")
 
 
 def _unit(v):
     v = np.asarray(v, float); n = np.linalg.norm(v); return v / n if n > 1e-9 else v
+
+
+def _inclined(h, rng):
+    """Approach direction from above: horizontal heading h tilted down by 30-60 deg (v3 inclined contacts)."""
+    h = np.array([h[0], h[1], 0.0]); h = _unit(h) if np.linalg.norm(h) > 0.2 else np.array([np.cos(t := rng.uniform(-np.pi, np.pi)), np.sin(t), 0.0])
+    th = np.radians(rng.uniform(30, 60)); return _unit(np.cos(th) * h - np.sin(th) * Z)
 
 
 def _perp(a, rng):
@@ -97,8 +104,10 @@ def propose(family, m, geom, obj, bx, rng, n=4, d_w=None):
             idx, Vh = arc_contacts(obj, Rc, p, q_w, u_w, rng, n=1)
             if not idx:
                 continue
-            i = int(idx[0]); n_w = Nw[i]; a_w = _unit(-n_w + 0.3 * Vh[i] + rng.normal(0, 0.12, 3))
-            if a_w[2] > 0.2 or a_w[2] < -0.5 or Pw[i, 2] < z0 + 0.45 * H or Pw[i, 2] > z0 + 0.85 * H:
+            i = int(idx[0]); n_w = Nw[i]; a_w = _unit(-n_w + 0.3 * Vh[i] + rng.normal(0, 0.12, 3)); incl = INCLINED > 0 and rng.random() < INCLINED
+            if incl:
+                a_w = _inclined(a_w, rng)
+            if a_w[2] > 0.2 or a_w[2] < (-0.87 if incl else -0.5) or Pw[i, 2] < z0 + 0.45 * H or Pw[i, 2] > z0 + 0.85 * H:
                 continue
             out.append(dict(family=family, s=P[i].copy(), a=Rb.apply(a_w), d=Rb.apply(d), psi=float(rng.uniform(-np.pi, np.pi)), delta=float(rng.uniform(0.004, 0.015)), ms=float(rng.choice([0.4, 0.6, 0.9])), Phi=float(np.radians(rng.uniform(75, 110))), L=0.0, th_crit=th_c, version=PRIMS38_SHA))
         elif family == "seat":
@@ -118,6 +127,10 @@ def propose(family, m, geom, obj, bx, rng, n=4, d_w=None):
                 if not len(ok):
                     ok = np.where(Nw[:, 2] > -0.5)[0]
             i = int(rng.choice(ok)); a_w = _unit(-Nw[i] + rng.normal(0, 0.15, 3))
+            if INCLINED > 0 and rng.random() < INCLINED:                                            # v3: touch the upper rim from above (low objects, bulky tools)
+                up = np.where((Pw[:, 2] > z0 + 0.6 * H) & (Nw[:, 2] > -0.2))[0]
+                if len(up):
+                    i = int(rng.choice(up)); a_w = _inclined(-Nw[i], rng)
             if a_w[2] > 0.45:
                 continue
             if d_w is not None and rng.random() < 0.8:
